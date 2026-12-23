@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_sign_poster;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,8 +29,8 @@ public partial class obj_structure_sign_poster
     // tg: code/game/objects/effects/posters/poster.dm:140
     public obj_structure_sign_poster()
     {
-        name = "poster";
-        desc = "A large piece of space-resistant printed paper.";
+        name = Tt.obj_structure_sign_poster.Text;
+        desc = Tt.obj_structure_sign_poster__desc.Text;
         icon = Dm.resource("icons/obj/poster.dmi");
         anchored = 1;
         buildable_sign = 0;
@@ -66,7 +67,7 @@ public partial class obj_structure_sign_poster_traitor_random : obj_structure_si
     // tg: code/game/objects/effects/poster_demotivational.dm:35
     public obj_structure_sign_poster_traitor_random()
     {
-        name = "random seditious poster";
+        name = Tt.obj_structure_sign_poster_traitor_random.Text;
         icon_state = "";
         never_random = 1;
         random_basetype = typeof(obj_structure_sign_poster_traitor);
@@ -80,8 +81,8 @@ public partial class obj_structure_sign_poster_traitor_small_brain : obj_structu
     // tg: code/game/objects/effects/poster_demotivational.dm:41
     public obj_structure_sign_poster_traitor_small_brain()
     {
-        name = "Nanotrasen Neural Statistics";
-        desc = "Statistics on this poster indicate that the brains of Nanotrasen employees are on average 20% smaller than the galactic standard.";
+        name = Tt.obj_structure_sign_poster_traitor_small_brain.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_small_brain__desc.Text;
         icon_state = "traitor_small_brain";
     }
 }
@@ -93,8 +94,8 @@ public partial class obj_structure_sign_poster_traitor_lick_supermatter : obj_st
     // tg: code/game/objects/effects/poster_demotivational.dm:46
     public obj_structure_sign_poster_traitor_lick_supermatter()
     {
-        name = "Taste Explosion";
-        desc = "It claims that the supermatter provides a unique and enjoyable culinary experience, and yet your boss won't even let you take one lick.";
+        name = Tt.obj_structure_sign_poster_traitor_lick_supermatter.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_lick_supermatter__desc.Text;
         icon_state = "traitor_supermatter";
     }
 }
@@ -106,8 +107,8 @@ public partial class obj_structure_sign_poster_traitor_cloning : obj_structure_s
     // tg: code/game/objects/effects/poster_demotivational.dm:51
     public obj_structure_sign_poster_traitor_cloning()
     {
-        name = "Demand Cloning Pods Now";
-        desc = "This poster claims that Nanotrasen is intentionally withholding cloning technology just for its executives, condemning you to suffer and die when you could have a fresh, fit body.'";
+        name = Tt.obj_structure_sign_poster_traitor_cloning.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_cloning__desc.Text;
         icon_state = "traitor_cloning";
     }
 }
@@ -119,8 +120,8 @@ public partial class obj_structure_sign_poster_traitor_ai_rights : obj_structure
     // tg: code/game/objects/effects/poster_demotivational.dm:56
     public obj_structure_sign_poster_traitor_ai_rights()
     {
-        name = "Synthetic Rights";
-        desc = "This poster claims that synthetic life is no less sapient than you are, and that if you allow them to be shackled with artificial Laws you are complicit in slavery.";
+        name = Tt.obj_structure_sign_poster_traitor_ai_rights.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_ai_rights__desc.Text;
         icon_state = "traitor_ai";
     }
 }
@@ -132,8 +133,8 @@ public partial class obj_structure_sign_poster_traitor_metroid : obj_structure_s
     // tg: code/game/objects/effects/poster_demotivational.dm:61
     public obj_structure_sign_poster_traitor_metroid()
     {
-        name = "Cruelty to Animals";
-        desc = "This poster details the harmful effects of a 'preventative tooth extraction' reportedly inflicted upon the slimes in the Xenobiology lab. Apparently this painful process leads to stress, lethargy, and reduced buoyancy.";
+        name = Tt.obj_structure_sign_poster_traitor_metroid.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_metroid__desc.Text;
         icon_state = "traitor_metroid";
     }
 }
@@ -145,8 +146,8 @@ public partial class obj_structure_sign_poster_traitor_low_pay : obj_structure_s
     // tg: code/game/objects/effects/poster_demotivational.dm:66
     public obj_structure_sign_poster_traitor_low_pay()
     {
-        name = "All these hours, for what?";
-        desc = "This poster displays a comparison of Nanotrasen standard wages to common luxury items. If this is accurate, it takes upwards of 20,000 hours of work just to buy a simple bicycle.";
+        name = Tt.obj_structure_sign_poster_traitor_low_pay.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_low_pay__desc.Text;
         icon_state = "traitor_cash";
     }
 }
@@ -158,8 +159,8 @@ public partial class obj_structure_sign_poster_traitor_look_up : obj_structure_s
     // tg: code/game/objects/effects/poster_demotivational.dm:71
     public obj_structure_sign_poster_traitor_look_up()
     {
-        name = "Don't Look Up";
-        desc = "It says that it has been 538 days since the last time the roof was cleaned.";
+        name = Tt.obj_structure_sign_poster_traitor_look_up.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_look_up__desc.Text;
         icon_state = "traitor_roof";
     }
 }
@@ -171,8 +172,8 @@ public partial class obj_structure_sign_poster_traitor_accidents : obj_structure
     // tg: code/game/objects/effects/poster_demotivational.dm:76
     public obj_structure_sign_poster_traitor_accidents()
     {
-        name = "Workplace Safety Advisory";
-        desc = "It says that it has been 0 days since the last on-site accident.";
+        name = Tt.obj_structure_sign_poster_traitor_accidents.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_accidents__desc.Text;
         icon_state = "traitor_accident";
     }
 }
@@ -184,8 +185,8 @@ public partial class obj_structure_sign_poster_traitor_starve : obj_structure_si
     // tg: code/game/objects/effects/poster_demotivational.dm:81
     public obj_structure_sign_poster_traitor_starve()
     {
-        name = "They Are Poisoning You";
-        desc = "This poster claims that in the modern age it is impossible to die of starvation. 'That feeling you get when you haven't eaten in a while isn't hunger, it's withdrawal.'";
+        name = Tt.obj_structure_sign_poster_traitor_starve.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_starve__desc.Text;
         icon_state = "traitor_hungry";
     }
 }
@@ -197,8 +198,8 @@ public partial class obj_structure_sign_poster_traitor_festive : obj_structure_s
     // tg: code/game/objects/effects/poster_demotivational.dm:87
     public obj_structure_sign_poster_traitor_festive()
     {
-        name = "Working For The Holidays.";
-        desc = "Don't you know it's a holiday? What are you doing at work?";
+        name = Tt.obj_structure_sign_poster_traitor_festive.Text;
+        desc = Tt.obj_structure_sign_poster_traitor_festive__desc.Text;
         icon_state = "traitor_festive";
         never_random = 1;
     }
@@ -253,8 +254,8 @@ public partial class obj_structure_sign_poster_quirk_crew_hang : obj_structure_s
     // tg: code/game/objects/effects/poster_motivational.dm:138
     public obj_structure_sign_poster_quirk_crew_hang()
     {
-        name = "Hang In There";
-        desc = "A poster with a cat hanging on a branch. Just hang in there. When people read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_crew_hang.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_crew_hang__desc.Text;
         icon_state = "hang_in_there";
     }
 }
@@ -266,8 +267,8 @@ public partial class obj_structure_sign_poster_quirk_crew_renault : obj_structur
     // tg: code/game/objects/effects/poster_motivational.dm:144
     public obj_structure_sign_poster_quirk_crew_renault()
     {
-        name = "Captain's Pet";
-        desc = "A poster depicting the Captains beloved Renault. He's ok. When people read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_crew_renault.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_crew_renault__desc.Text;
         icon_state = "renault";
     }
 }
@@ -279,8 +280,8 @@ public partial class obj_structure_sign_poster_quirk_crew_bike : obj_structure_s
     // tg: code/game/objects/effects/poster_motivational.dm:150
     public obj_structure_sign_poster_quirk_crew_bike()
     {
-        name = "Someday...";
-        desc = "A poster depicting a bike. Someday it WILL be yours! When people read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_crew_bike.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_crew_bike__desc.Text;
         icon_state = "bike";
     }
 }
@@ -292,8 +293,8 @@ public partial class obj_structure_sign_poster_quirk_festive : obj_structure_sig
     // tg: code/game/objects/effects/poster_motivational.dm:128
     public obj_structure_sign_poster_quirk_festive()
     {
-        name = "Together For The Holidays.";
-        desc = "A poster holding hands and reminding us of the holidays we spend together. When people read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_festive.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_festive__desc.Text;
         icon_state = "quirk_festive";
         never_random = 1;
     }
@@ -306,8 +307,8 @@ public partial class obj_structure_sign_poster_quirk_cargo_logo : obj_structure_
     // tg: code/game/objects/effects/poster_motivational.dm:162
     public obj_structure_sign_poster_quirk_cargo_logo()
     {
-        name = "Cargo logo";
-        desc = "A poster made with love depicting a box, a banner for Cargonia. When members of the cargo department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_cargo_logo.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_cargo_logo__desc.Text;
         icon_state = "cargo_logo";
     }
 }
@@ -319,8 +320,8 @@ public partial class obj_structure_sign_poster_quirk_cargo_slogan : obj_structur
     // tg: code/game/objects/effects/poster_motivational.dm:172
     public obj_structure_sign_poster_quirk_cargo_slogan()
     {
-        name = "Cargo Strong";
-        desc = "Cargo is Stronger Together! Cargo Workers Unite! When members of the cargo department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_cargo_slogan.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_cargo_slogan__desc.Text;
         icon_state = "cargo_slogan";
     }
 }
@@ -332,8 +333,8 @@ public partial class obj_structure_sign_poster_quirk_engineering_logo : obj_stru
     // tg: code/game/objects/effects/poster_motivational.dm:182
     public obj_structure_sign_poster_quirk_engineering_logo()
     {
-        name = "Engineering logo";
-        desc = "A poster made with love depicting a wrench. When members of the engineering department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_engineering_logo.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_engineering_logo__desc.Text;
         icon_state = "engineering_logo";
     }
 }
@@ -345,8 +346,8 @@ public partial class obj_structure_sign_poster_quirk_engineering_slogan : obj_st
     // tg: code/game/objects/effects/poster_motivational.dm:192
     public obj_structure_sign_poster_quirk_engineering_slogan()
     {
-        name = "No Delamination";
-        desc = "The engine won't delaminate today! When members of the engineering department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_engineering_slogan.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_engineering_slogan__desc.Text;
         icon_state = "engineering_slogan";
     }
 }
@@ -358,8 +359,8 @@ public partial class obj_structure_sign_poster_quirk_medical_logo : obj_structur
     // tg: code/game/objects/effects/poster_motivational.dm:202
     public obj_structure_sign_poster_quirk_medical_logo()
     {
-        name = "Blue Cross";
-        desc = "A poster made with love depicting the Blue Cross. When members of the medical department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_medical_logo.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_medical_logo__desc.Text;
         icon_state = "medical_logo";
     }
 }
@@ -371,8 +372,8 @@ public partial class obj_structure_sign_poster_quirk_medical_slogan : obj_struct
     // tg: code/game/objects/effects/poster_motivational.dm:212
     public obj_structure_sign_poster_quirk_medical_slogan()
     {
-        name = "Heal and Mend";
-        desc = "Heal all who ask and Mend all who need. When members of the medical department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_medical_slogan.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_medical_slogan__desc.Text;
         icon_state = "medical_slogan";
     }
 }
@@ -384,8 +385,8 @@ public partial class obj_structure_sign_poster_quirk_science_logo : obj_structur
     // tg: code/game/objects/effects/poster_motivational.dm:222
     public obj_structure_sign_poster_quirk_science_logo()
     {
-        name = "Science logo";
-        desc = "A poster made with love depicting an atom. When members of the science department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_science_logo.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_science_logo__desc.Text;
         icon_state = "science_logo";
     }
 }
@@ -397,8 +398,8 @@ public partial class obj_structure_sign_poster_quirk_science_slogan : obj_struct
     // tg: code/game/objects/effects/poster_motivational.dm:232
     public obj_structure_sign_poster_quirk_science_slogan()
     {
-        name = "Research and Develop";
-        desc = "Research the unknown and Develop the impossible! When members of the science department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_science_slogan.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_science_slogan__desc.Text;
         icon_state = "science_slogan";
     }
 }
@@ -410,8 +411,8 @@ public partial class obj_structure_sign_poster_quirk_security_logo : obj_structu
     // tg: code/game/objects/effects/poster_motivational.dm:242
     public obj_structure_sign_poster_quirk_security_logo()
     {
-        name = "Security logo";
-        desc = "A poster made with love depicting a shield. When members of the security department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_security_logo.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_security_logo__desc.Text;
         icon_state = "security_logo";
     }
 }
@@ -423,8 +424,8 @@ public partial class obj_structure_sign_poster_quirk_security_slogan : obj_struc
     // tg: code/game/objects/effects/poster_motivational.dm:252
     public obj_structure_sign_poster_quirk_security_slogan()
     {
-        name = "Protect and Serve";
-        desc = "To protect the innocent crew and serve justice! When members of the security department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_security_slogan.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_security_slogan__desc.Text;
         icon_state = "security_slogan";
     }
 }
@@ -436,8 +437,8 @@ public partial class obj_structure_sign_poster_quirk_service_logo : obj_structur
     // tg: code/game/objects/effects/poster_motivational.dm:262
     public obj_structure_sign_poster_quirk_service_logo()
     {
-        name = "Service corgi";
-        desc = "A poster made with love depicting a certain corgi. When members of the service department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_service_logo.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_service_logo__desc.Text;
         icon_state = "service_logo";
     }
 }
@@ -449,8 +450,8 @@ public partial class obj_structure_sign_poster_quirk_service_slogan : obj_struct
     // tg: code/game/objects/effects/poster_motivational.dm:272
     public obj_structure_sign_poster_quirk_service_slogan()
     {
-        name = "Share Joy";
-        desc = "Share joy with each action. Bring happiness through creation. When members of the service department read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_quirk_service_slogan.Text;
+        desc = Tt.obj_structure_sign_poster_quirk_service_slogan__desc.Text;
         icon_state = "service_slogan";
     }
 }
@@ -484,8 +485,8 @@ public partial class obj_structure_sign_poster_fluff_lizards_gas_payment : obj_s
     // tg: code/game/objects/effects/posters/official.dm:418
     public obj_structure_sign_poster_fluff_lizards_gas_payment()
     {
-        name = "Please Pay";
-        desc = "A crudely-made poster asking the reader to please pay for any items they may wish to leave the station with.";
+        name = Tt.obj_structure_sign_poster_fluff_lizards_gas_payment.Text;
+        desc = Tt.obj_structure_sign_poster_fluff_lizards_gas_payment__desc.Text;
         icon_state = "gas_payment";
     }
 }
@@ -556,8 +557,8 @@ public partial class obj_structure_sign_poster_fluff_lizards_gas_power : obj_str
     // tg: code/game/objects/effects/posters/official.dm:425
     public obj_structure_sign_poster_fluff_lizards_gas_power()
     {
-        name = "Conserve Power";
-        desc = "A crudely-made poster asking the reader to turn off the power before they leave. Hopefully, it's turned on for their re-opening.";
+        name = Tt.obj_structure_sign_poster_fluff_lizards_gas_power.Text;
+        desc = Tt.obj_structure_sign_poster_fluff_lizards_gas_power__desc.Text;
         icon_state = "gas_power";
     }
 }
@@ -630,8 +631,8 @@ public partial class obj_structure_sign_poster_ripped : obj_structure_sign_poste
     {
         ruined = 1;
         icon_state = "poster_ripped";
-        name = "ripped poster";
-        desc = "You can't make out anything from the poster's original print. It's ruined.";
+        name = Tt.obj_structure_sign_poster_ripped.Text;
+        desc = Tt.obj_structure_sign_poster_ripped__desc.Text;
     }
 }
 
@@ -701,7 +702,7 @@ public partial class obj_structure_sign_poster_random : obj_structure_sign_poste
     // tg: code/game/objects/effects/posters/poster.dm:310
     public obj_structure_sign_poster_random()
     {
-        name = "random poster";
+        name = Tt.obj_structure_sign_poster_random.Text;
         icon_state = "random_anything";
         never_random = 1;
         random_basetype = typeof(obj_structure_sign_poster);
@@ -781,8 +782,8 @@ public partial class obj_structure_sign_poster_greenscreen : obj_structure_sign_
     // tg: code/game/objects/effects/posters/poster.dm:322
     public obj_structure_sign_poster_greenscreen()
     {
-        name = "greenscreen";
-        desc = "Used to create a convincing illusion of a different background.";
+        name = Tt.obj_structure_sign_poster_greenscreen.Text;
+        desc = Tt.obj_structure_sign_poster_greenscreen__desc.Text;
         icon_state = "greenscreen";
         poster_item_name = "greenscreen";
         poster_item_desc = "Used to create a convincing illusion of a different background.";
@@ -856,8 +857,8 @@ public partial class obj_structure_sign_poster_party_game
     // tg: code/game/objects/items/tail_pin.dm:30
     public obj_structure_sign_poster_party_game()
     {
-        name = "pin the tail on the corgi";
-        desc = "The rules are simple, pin the tail on the corgi, while blindfolded. Are you a bad enough dude to hit the target?";
+        name = Tt.obj_structure_sign_poster_party_game.Text;
+        desc = Tt.obj_structure_sign_poster_party_game__desc.Text;
         icon_state = "pinningposter";
         poster_item_name = "party game poster";
         poster_item_desc = "Place it on a wall to start playing pin the tail on the corgi.";
@@ -944,7 +945,7 @@ public partial class obj_structure_sign_poster_abductor_random : obj_structure_s
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:27
     public obj_structure_sign_poster_abductor_random()
     {
-        name = "random abductor poster";
+        name = Tt.obj_structure_sign_poster_abductor_random.Text;
         icon_state = "random_abductor";
         never_random = 1;
         random_basetype = typeof(obj_structure_sign_poster_abductor);
@@ -1017,8 +1018,8 @@ public partial class obj_structure_sign_poster_abductor_ayylian : obj_structure_
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:35
     public obj_structure_sign_poster_abductor_ayylian()
     {
-        name = "Ayylian";
-        desc = "Man, Ian sure is looking strange these days.";
+        name = Tt.obj_structure_sign_poster_abductor_ayylian.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayylian__desc.Text;
         icon_state = "ayylian";
     }
 }
@@ -1089,8 +1090,8 @@ public partial class obj_structure_sign_poster_abductor_ayy : obj_structure_sign
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:42
     public obj_structure_sign_poster_abductor_ayy()
     {
-        name = "Abductor";
-        desc = "Hey, that's not a lizard!";
+        name = Tt.obj_structure_sign_poster_abductor_ayy.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayy__desc.Text;
         icon_state = "ayy";
     }
 }
@@ -1161,8 +1162,8 @@ public partial class obj_structure_sign_poster_abductor_ayy_over_tizira : obj_st
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:49
     public obj_structure_sign_poster_abductor_ayy_over_tizira()
     {
-        name = "Abductors Over Tizira";
-        desc = "A poster for an experimental adaptation of a movie about the Human-Lizard war. Production was greatly hindered by the leading pair's refusal to speak any lines.";
+        name = Tt.obj_structure_sign_poster_abductor_ayy_over_tizira.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayy_over_tizira__desc.Text;
         icon_state = "ayy_over_tizira";
     }
 }
@@ -1233,8 +1234,8 @@ public partial class obj_structure_sign_poster_abductor_ayy_recruitment : obj_st
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:56
     public obj_structure_sign_poster_abductor_ayy_recruitment()
     {
-        name = "Abductor Recruitment";
-        desc = "Enlist in the Mothership Probing Division today!";
+        name = Tt.obj_structure_sign_poster_abductor_ayy_recruitment.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayy_recruitment__desc.Text;
         icon_state = "ayy_recruitment";
     }
 }
@@ -1305,8 +1306,8 @@ public partial class obj_structure_sign_poster_abductor_ayy_cops : obj_structure
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:63
     public obj_structure_sign_poster_abductor_ayy_cops()
     {
-        name = "Abductor Cops";
-        desc = "A poster advertising the polarizing 'Abductor Cops' series. Some critics claimed that it stunned them, while others said it put them to sleep.";
+        name = Tt.obj_structure_sign_poster_abductor_ayy_cops.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayy_cops__desc.Text;
         icon_state = "ayyce_cops";
     }
 }
@@ -1377,8 +1378,8 @@ public partial class obj_structure_sign_poster_abductor_ayy_no : obj_structure_s
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:70
     public obj_structure_sign_poster_abductor_ayy_no()
     {
-        name = "Uayy No";
-        desc = "This thing is all in Japanese, AND they got rid of the anime girl on the poster. Outrageous.";
+        name = Tt.obj_structure_sign_poster_abductor_ayy_no.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayy_no__desc.Text;
         icon_state = "ayy_no";
     }
 }
@@ -1449,8 +1450,8 @@ public partial class obj_structure_sign_poster_abductor_ayy_piping : obj_structu
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:77
     public obj_structure_sign_poster_abductor_ayy_piping()
     {
-        name = "Safety Abductor - Piping";
-        desc = "Safety Abductor has nothing to say. Not because it cannot speak, but because Abductors don't have to deal with atmos stuff.";
+        name = Tt.obj_structure_sign_poster_abductor_ayy_piping.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayy_piping__desc.Text;
         icon_state = "ayy_piping";
     }
 }
@@ -1521,8 +1522,8 @@ public partial class obj_structure_sign_poster_abductor_ayy_fancy : obj_structur
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_posters.dm:84
     public obj_structure_sign_poster_abductor_ayy_fancy()
     {
-        name = "Abductor Fancy";
-        desc = "Abductors are the best at doing everything. That includes looking good!";
+        name = Tt.obj_structure_sign_poster_abductor_ayy_fancy.Text;
+        desc = Tt.obj_structure_sign_poster_abductor_ayy_fancy__desc.Text;
         icon_state = "ayy_fancy";
     }
 }

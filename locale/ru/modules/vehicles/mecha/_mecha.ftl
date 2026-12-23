@@ -5,7 +5,7 @@ equipment-control-unit-has-been-rebooted = Блок управления обо�
 # machine draft
 its-equipped-with = Оборудовано:
 # machine draft
-text = \A { $a1 }.
+text = { CAPITALIZE($a1) }.
 # machine draft
 servo-reduces-movement-power-usage-by = Серво снижает расход энергии на движение на { $a1 }%
 # machine draft

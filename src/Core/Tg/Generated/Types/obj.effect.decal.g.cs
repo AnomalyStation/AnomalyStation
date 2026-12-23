@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_decal;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,7 +16,7 @@ public partial class obj_effect_decal
     // tg: code/game/objects/effects/decals/decal.dm:2
     public obj_effect_decal()
     {
-        name = "decal";
+        name = Tt.obj_effect_decal.Text;
         layer = 10015;
         plane = -6;
         abstract_type = typeof(obj_effect_decal);
@@ -37,7 +38,7 @@ public partial class obj_effect_decal_chempuff
     // tg: code/game/objects/effects/decals/chemspray.dm:3
     public obj_effect_decal_chempuff()
     {
-        name = "chemicals";
+        name = Tt.obj_effect_decal_chempuff.Text;
         icon = Dm.resource("icons/obj/medical/chempuff.dmi");
         pass_flags = 5;
         layer = 5;
@@ -78,8 +79,8 @@ public partial class obj_effect_decal_cleanable_crayon
     // tg: code/game/objects/effects/decals/crayon.dm:2
     public obj_effect_decal_cleanable_crayon()
     {
-        name = "rune";
-        desc = "Graffiti. Damn kids.";
+        name = Tt.obj_effect_decal_cleanable_crayon.Text;
+        desc = Tt.obj_effect_decal_cleanable_crayon__desc.Text;
         icon = Dm.resource("icons/effects/crayondecal.dmi");
         icon_state = "rune1";
         gender = "neuter";
@@ -119,7 +120,7 @@ public partial class obj_effect_decal_cleanable_crayon_x : obj_effect_decal_clea
     public obj_effect_decal_cleanable_crayon_x()
     {
         icon_state = "x";
-        name = "graffiti";
+        name = Tt.obj_effect_decal_cleanable_crayon_x.Text;
         paint_colour = "#FF9300";
     }
 }
@@ -153,7 +154,7 @@ public partial class obj_effect_decal_cleanable_crayon_i_orange : obj_effect_dec
     // tg: code/game/objects/effects/decals/crayon.dm:107
     public obj_effect_decal_cleanable_crayon_i_orange()
     {
-        name = "graffiti";
+        name = Tt.obj_effect_decal_cleanable_crayon_i_orange.Text;
         paint_colour = "#FF9300";
     }
 }
@@ -178,7 +179,7 @@ public partial class obj_effect_decal_cleanable_crayon_puzzle
     // tg: code/game/objects/items/puzzle_pieces.dm:613
     public obj_effect_decal_cleanable_crayon_puzzle()
     {
-        name = "Password character";
+        name = Tt.obj_effect_decal_cleanable_crayon_puzzle.Text;
         icon_state = "0";
     }
 }
@@ -190,7 +191,7 @@ public partial class obj_effect_decal_cleanable_crayon_puzzle_pin
     // tg: code/game/objects/items/puzzle_pieces.dm:641
     public obj_effect_decal_cleanable_crayon_puzzle_pin()
     {
-        name = "PIN number";
+        name = Tt.obj_effect_decal_cleanable_crayon_puzzle_pin.Text;
     }
 }
 
@@ -212,8 +213,8 @@ public partial class obj_effect_decal_cleanable_blood
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:2
     public obj_effect_decal_cleanable_blood()
     {
-        name = "pool of blood";
-        desc = "It's slippery and gooey. Perhaps it's the chef's cooking?";
+        name = Tt.obj_effect_decal_cleanable_blood.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood__desc.Text;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "floor1";
         beauty = -100;
@@ -241,8 +242,8 @@ public partial class obj_effect_decal_cleanable_blood_gibs
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:515
     public obj_effect_decal_cleanable_blood_gibs()
     {
-        name = "gibs";
-        desc = "They look extremely gruesome.";
+        name = Tt.obj_effect_decal_cleanable_blood_gibs.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_gibs__desc.Text;
         icon_state = "gib1";
         layer = 2.85f;
         plane = -4;
@@ -270,8 +271,8 @@ public partial class obj_effect_decal_cleanable_blood_gibs_robot_debris
     // tg: code/game/objects/effects/decals/cleanable/robots.dm:2
     public obj_effect_decal_cleanable_blood_gibs_robot_debris()
     {
-        name = "robot debris";
-        desc = "It's a useless heap of junk... <i>or is it?</i>";
+        name = Tt.obj_effect_decal_cleanable_blood_gibs_robot_debris.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_gibs_robot_debris__desc.Text;
         icon = Dm.resource("icons/mob/silicon/robots.dmi");
         has_overlay = 0;
         squishy = 0;
@@ -293,8 +294,8 @@ public partial class obj_effect_decal_cleanable_blood_gibs_robot_debris_old : ob
     // tg: code/game/objects/effects/decals/remains.dm:82
     public obj_effect_decal_cleanable_blood_gibs_robot_debris_old()
     {
-        name = "dusty robot debris";
-        desc = "Looks like nobody has touched this in a while.";
+        name = Tt.obj_effect_decal_cleanable_blood_gibs_robot_debris_old.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_gibs_robot_debris_old__desc.Text;
     }
 }
 
@@ -359,8 +360,8 @@ public partial class obj_effect_decal_cleanable_blood_gibs_xeno
     // tg: code/game/objects/effects/decals/cleanable/aliens.dm:20
     public obj_effect_decal_cleanable_blood_gibs_xeno()
     {
-        name = "xeno gibs";
-        desc = "Gnarly...";
+        name = Tt.obj_effect_decal_cleanable_blood_gibs_xeno.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_gibs_xeno__desc.Text;
         icon_state = "xgib1";
         color = "#96BB00";
     }
@@ -632,8 +633,8 @@ public partial class obj_effect_decal_cleanable_blood_gibs_old
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:653
     public obj_effect_decal_cleanable_blood_gibs_old()
     {
-        name = "old rotting gibs";
-        desc = "Space Jesus, why didn't anyone clean this up? They smell terrible.";
+        name = Tt.obj_effect_decal_cleanable_blood_gibs_old.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_gibs_old__desc.Text;
         color = "#370404";
         bloodiness = 0;
         dried = 1;
@@ -649,8 +650,8 @@ public partial class obj_effect_decal_cleanable_blood_gibs_bubblegum
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:376
     public obj_effect_decal_cleanable_blood_gibs_bubblegum()
     {
-        name = "thick blood";
-        desc = "Thick, splattered blood.";
+        name = Tt.obj_effect_decal_cleanable_blood_gibs_bubblegum.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_gibs_bubblegum__desc.Text;
         bloodiness = 20;
     }
 
@@ -669,8 +670,8 @@ public partial class obj_effect_decal_cleanable_blood_xeno
     // tg: code/game/objects/effects/decals/cleanable/aliens.dm:4
     public obj_effect_decal_cleanable_blood_xeno()
     {
-        name = "pool of acid";
-        desc = "It's green and acidic. It looks like... <i>blood?</i>";
+        name = Tt.obj_effect_decal_cleanable_blood_xeno.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_xeno__desc.Text;
         color = "#96BB00";
     }
 }
@@ -700,7 +701,7 @@ public partial class obj_effect_decal_cleanable_blood_splatter_xeno
     // tg: code/game/objects/effects/decals/cleanable/aliens.dm:13
     public obj_effect_decal_cleanable_blood_splatter_xeno()
     {
-        name = "pool of acid";
+        name = Tt.obj_effect_decal_cleanable_blood_splatter_xeno.Text;
         color = "#96BB00";
     }
 }
@@ -727,7 +728,7 @@ public partial class obj_effect_decal_cleanable_blood_splatter_oil
     // tg: code/game/objects/effects/decals/cleanable/robots.dm:55
     public obj_effect_decal_cleanable_blood_splatter_oil()
     {
-        name = "motor oil";
+        name = Tt.obj_effect_decal_cleanable_blood_splatter_oil.Text;
         color = "#2C2C2C";
     }
 }
@@ -739,7 +740,7 @@ public partial class obj_effect_decal_cleanable_blood_tracks : obj_effect_decal_
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:283
     public obj_effect_decal_cleanable_blood_tracks()
     {
-        desc = "They look like tracks left by wheels.";
+        desc = Tt.obj_effect_decal_cleanable_blood_tracks__desc.Text;
         icon_state = "tracks";
         beauty = -50;
         base_name = null;
@@ -787,8 +788,8 @@ public partial class obj_effect_decal_cleanable_blood_trail_holder
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:291
     public obj_effect_decal_cleanable_blood_trail_holder()
     {
-        name = "trail of blood";
-        desc = "Your instincts say you shouldn't be following these.";
+        name = Tt.obj_effect_decal_cleanable_blood_trail_holder.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_trail_holder__desc.Text;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "trails_1";
         beauty = -50;
@@ -815,8 +816,8 @@ public partial class obj_effect_decal_cleanable_blood_trail
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:455
     public obj_effect_decal_cleanable_blood_trail()
     {
-        name = "blood trail";
-        desc = "A trail of blood.";
+        name = Tt.obj_effect_decal_cleanable_blood_trail.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_trail__desc.Text;
         icon_state = "ltrails_1";
         vis_flags = 56;
         appearance_flags = 835;
@@ -841,8 +842,8 @@ public partial class obj_effect_decal_cleanable_blood_drip : obj_effect_decal_cl
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:667
     public obj_effect_decal_cleanable_blood_drip()
     {
-        name = "drop of blood";
-        desc = "A spattering.";
+        name = Tt.obj_effect_decal_cleanable_blood_drip.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_drip__desc.Text;
         icon_state = "drip5";
         bloodiness = 0;
         base_name = "drop of";
@@ -869,8 +870,8 @@ public partial class obj_effect_decal_cleanable_blood_footprints
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:676
     public obj_effect_decal_cleanable_blood_footprints()
     {
-        name = "footprints";
-        desc = "WHOSE FOOTPRINTS ARE THESE?";
+        name = Tt.obj_effect_decal_cleanable_blood_footprints.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_footprints__desc.Text;
         icon = Dm.resource("icons/effects/footprints.dmi");
         icon_state = "blood1";
         appearance_flags = 801;
@@ -902,7 +903,7 @@ public partial class obj_effect_decal_cleanable_blood_hitsplatter
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:793
     public obj_effect_decal_cleanable_blood_hitsplatter()
     {
-        name = "blood splatter";
+        name = Tt.obj_effect_decal_cleanable_blood_hitsplatter.Text;
         pass_flags = 5;
         icon_state = "hitsplatter1";
         plane = -4;
@@ -929,8 +930,8 @@ public partial class obj_effect_decal_cleanable_blood_oil
     // tg: code/game/objects/effects/decals/cleanable/robots.dm:42
     public obj_effect_decal_cleanable_blood_oil()
     {
-        name = "motor oil";
-        desc = "It's black and greasy. Looks like Beepsky made another mess.";
+        name = Tt.obj_effect_decal_cleanable_blood_oil.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_oil__desc.Text;
         color = "#2C2C2C";
     }
 }
@@ -946,8 +947,8 @@ public partial class obj_effect_decal_cleanable_blood_innards : obj_effect_decal
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_items.dm:51
     public obj_effect_decal_cleanable_blood_innards()
     {
-        name = "pile of viscera";
-        desc = "A repulsive pile of guts and gore.";
+        name = Tt.obj_effect_decal_cleanable_blood_innards.Text;
+        desc = Tt.obj_effect_decal_cleanable_blood_innards__desc.Text;
         gender = "neuter";
         icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
         icon_state = "innards";
@@ -981,8 +982,8 @@ public partial class obj_effect_decal_cleanable_ants
     // tg: code/game/objects/effects/decals/cleanable/ants.dm:2
     public obj_effect_decal_cleanable_ants()
     {
-        name = "space ants";
-        desc = "A small colony of space ants. They're normally used to the vacuum of space, so they can't climb too well.";
+        name = Tt.obj_effect_decal_cleanable_ants.Text;
+        desc = Tt.obj_effect_decal_cleanable_ants__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "ants";
         beauty = -150;
@@ -1000,8 +1001,8 @@ public partial class obj_effect_decal_cleanable_ants_fire
     // tg: code/game/objects/effects/decals/cleanable/ants.dm:80
     public obj_effect_decal_cleanable_ants_fire()
     {
-        name = "space fire ants";
-        desc = "A small colony no longer. We are the fire nation.";
+        name = Tt.obj_effect_decal_cleanable_ants_fire.Text;
+        desc = Tt.obj_effect_decal_cleanable_ants_fire__desc.Text;
         decal_reagent = typeof(datum_reagent_ants_fire);
         icon_state = "fire_ants";
         mergeable_decal = 0;
@@ -1028,8 +1029,8 @@ public partial class obj_effect_decal_cleanable_food_tomato_smudge
     // tg: code/game/objects/effects/decals/cleanable/food.dm:7
     public obj_effect_decal_cleanable_food_tomato_smudge()
     {
-        name = "tomato smudge";
-        desc = "It's red.";
+        name = Tt.obj_effect_decal_cleanable_food_tomato_smudge.Text;
+        desc = Tt.obj_effect_decal_cleanable_food_tomato_smudge__desc.Text;
         icon_state = "tomato_floor1";
     }
 
@@ -1048,8 +1049,8 @@ public partial class obj_effect_decal_cleanable_food_plant_smudge : obj_effect_d
     // tg: code/game/objects/effects/decals/cleanable/food.dm:16
     public obj_effect_decal_cleanable_food_plant_smudge()
     {
-        name = "plant smudge";
-        desc = "Chlorophyll? More like borophyll!";
+        name = Tt.obj_effect_decal_cleanable_food_plant_smudge.Text;
+        desc = Tt.obj_effect_decal_cleanable_food_plant_smudge__desc.Text;
         icon_state = "smashed_plant";
     }
 }
@@ -1061,8 +1062,8 @@ public partial class obj_effect_decal_cleanable_food_egg_smudge : obj_effect_dec
     // tg: code/game/objects/effects/decals/cleanable/food.dm:21
     public obj_effect_decal_cleanable_food_egg_smudge()
     {
-        name = "smashed egg";
-        desc = "Seems like this one won't hatch.";
+        name = Tt.obj_effect_decal_cleanable_food_egg_smudge.Text;
+        desc = Tt.obj_effect_decal_cleanable_food_egg_smudge__desc.Text;
         icon_state = "smashed_egg1";
     }
 
@@ -1081,8 +1082,8 @@ public partial class obj_effect_decal_cleanable_food_pie_smudge : obj_effect_dec
     // tg: code/game/objects/effects/decals/cleanable/food.dm:27
     public obj_effect_decal_cleanable_food_pie_smudge()
     {
-        name = "smashed pie";
-        desc = "It's pie cream from a cream pie.";
+        name = Tt.obj_effect_decal_cleanable_food_pie_smudge.Text;
+        desc = Tt.obj_effect_decal_cleanable_food_pie_smudge__desc.Text;
         icon_state = "smashed_pie";
     }
 }
@@ -1096,8 +1097,8 @@ public partial class obj_effect_decal_cleanable_food_salt
     // tg: code/game/objects/effects/decals/cleanable/food.dm:32
     public obj_effect_decal_cleanable_food_salt()
     {
-        name = "salt pile";
-        desc = "A sizable pile of table salt. Someone must be upset.";
+        name = Tt.obj_effect_decal_cleanable_food_salt.Text;
+        desc = Tt.obj_effect_decal_cleanable_food_salt__desc.Text;
         icon_state = "salt_pile";
     }
 }
@@ -1109,8 +1110,8 @@ public partial class obj_effect_decal_cleanable_food_flour : obj_effect_decal_cl
     // tg: code/game/objects/effects/decals/cleanable/food.dm:70
     public obj_effect_decal_cleanable_food_flour()
     {
-        name = "flour";
-        desc = "It's still good. Four second rule!";
+        name = Tt.obj_effect_decal_cleanable_food_flour.Text;
+        desc = Tt.obj_effect_decal_cleanable_food_flour__desc.Text;
         icon_state = "flour";
     }
 }
@@ -1122,8 +1123,8 @@ public partial class obj_effect_decal_cleanable_food_squid_ink
     // tg: code/game/objects/effects/decals/cleanable/food.dm:75
     public obj_effect_decal_cleanable_food_squid_ink()
     {
-        name = "ink smear";
-        desc = "a smear from some inky substance...";
+        name = Tt.obj_effect_decal_cleanable_food_squid_ink.Text;
+        desc = Tt.obj_effect_decal_cleanable_food_squid_ink__desc.Text;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "floor1";
         color = "#454545";
@@ -1141,8 +1142,8 @@ public partial class obj_effect_decal_cleanable_fuel_pool
     // tg: code/game/objects/effects/decals/cleanable/fuel.dm:2
     public obj_effect_decal_cleanable_fuel_pool()
     {
-        name = "pool of fuel";
-        desc = "A pool of flammable fuel. Its probably wise to clean this off before something ignites it...";
+        name = Tt.obj_effect_decal_cleanable_fuel_pool.Text;
+        desc = Tt.obj_effect_decal_cleanable_fuel_pool__desc.Text;
         icon_state = "fuel_pool";
         beauty = -50;
         clean_type = 1;
@@ -1169,8 +1170,8 @@ public partial class obj_effect_decal_cleanable_generic : obj_effect_decal_clean
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:2
     public obj_effect_decal_cleanable_generic()
     {
-        name = "clutter";
-        desc = "Someone should clean that up.";
+        name = Tt.obj_effect_decal_cleanable_generic.Text;
+        desc = Tt.obj_effect_decal_cleanable_generic__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "shards";
         beauty = -50;
@@ -1184,8 +1185,8 @@ public partial class obj_effect_decal_cleanable_ash
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:9
     public obj_effect_decal_cleanable_ash()
     {
-        name = "ashes";
-        desc = "Ashes to ashes, dust to dust, and into space.";
+        name = Tt.obj_effect_decal_cleanable_ash.Text;
+        desc = Tt.obj_effect_decal_cleanable_ash__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "ash";
         plane = -4;
@@ -1204,7 +1205,7 @@ public partial class obj_effect_decal_cleanable_ash_large : obj_effect_decal_cle
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:29
     public obj_effect_decal_cleanable_ash_large()
     {
-        name = "large pile of ashes";
+        name = Tt.obj_effect_decal_cleanable_ash_large.Text;
         icon_state = "big_ash";
         beauty = -100;
         decal_reagent = typeof(datum_reagent_ash);
@@ -1226,8 +1227,8 @@ public partial class obj_effect_decal_cleanable_glass
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:36
     public obj_effect_decal_cleanable_glass()
     {
-        name = "tiny shards";
-        desc = "Back to sand.";
+        name = Tt.obj_effect_decal_cleanable_glass.Text;
+        desc = Tt.obj_effect_decal_cleanable_glass__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "tiny";
         beauty = -100;
@@ -1274,8 +1275,8 @@ public partial class obj_effect_decal_cleanable_glass_plastitanium_screws : obj_
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:63
     public obj_effect_decal_cleanable_glass_plastitanium_screws()
     {
-        name = "pile of screws";
-        desc = "Looks like they fell from the ceiling";
+        name = Tt.obj_effect_decal_cleanable_glass_plastitanium_screws.Text;
+        desc = Tt.obj_effect_decal_cleanable_glass_plastitanium_screws__desc.Text;
     }
 }
 
@@ -1288,8 +1289,8 @@ public partial class obj_effect_decal_cleanable_dirt
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:67
     public obj_effect_decal_cleanable_dirt()
     {
-        name = "dirt";
-        desc = "Someone should clean that up.";
+        name = Tt.obj_effect_decal_cleanable_dirt.Text;
+        desc = Tt.obj_effect_decal_cleanable_dirt__desc.Text;
         icon = Dm.resource("icons/effects/dirt_misc.dmi");
         icon_state = "dirt-flat-0";
         base_icon_state = "dirt";
@@ -1308,8 +1309,8 @@ public partial class obj_effect_decal_cleanable_dirt_dust
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:103
     public obj_effect_decal_cleanable_dirt_dust()
     {
-        name = "dust";
-        desc = "A thin layer of dust coating the floor.";
+        name = Tt.obj_effect_decal_cleanable_dirt_dust.Text;
+        desc = Tt.obj_effect_decal_cleanable_dirt_dust__desc.Text;
         icon_state = "dust";
         base_icon_state = "dust";
         is_tileable = 0;
@@ -1323,8 +1324,8 @@ public partial class obj_effect_decal_cleanable_greenglow
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:114
     public obj_effect_decal_cleanable_greenglow()
     {
-        name = "glowing goo";
-        desc = "Jeez. I hope that's not for lunch.";
+        name = Tt.obj_effect_decal_cleanable_greenglow.Text;
+        desc = Tt.obj_effect_decal_cleanable_greenglow__desc.Text;
         icon_state = "greenglow";
         light_power = 3;
         light_range = 2;
@@ -1352,8 +1353,8 @@ public partial class obj_effect_decal_cleanable_greenglow_ecto : obj_effect_deca
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:134
     public obj_effect_decal_cleanable_greenglow_ecto()
     {
-        name = "ectoplasmic puddle";
-        desc = "You know who to call.";
+        name = Tt.obj_effect_decal_cleanable_greenglow_ecto.Text;
+        desc = Tt.obj_effect_decal_cleanable_greenglow_ecto__desc.Text;
         light_power = 2;
     }
 }
@@ -1365,8 +1366,8 @@ public partial class obj_effect_decal_cleanable_greenglow_radioactive
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:139
     public obj_effect_decal_cleanable_greenglow_radioactive()
     {
-        name = "radioactive goo";
-        desc = "Holy crap, stop looking at this and move away immediately! It's radioactive!";
+        name = Tt.obj_effect_decal_cleanable_greenglow_radioactive.Text;
+        desc = Tt.obj_effect_decal_cleanable_greenglow_radioactive__desc.Text;
         light_power = 5;
         light_range = 3;
         light_color = "#78FF78";
@@ -1384,8 +1385,8 @@ public partial class obj_effect_decal_cleanable_greenglow_waste
     // tg: code/game/objects/effects/decals/cleanable/toxic.dm:4
     public obj_effect_decal_cleanable_greenglow_waste()
     {
-        name = "caustic sludge";
-        desc = "A puddle of toxic, industrial waste. Eats through the floor if not cleaned up.";
+        name = Tt.obj_effect_decal_cleanable_greenglow_waste.Text;
+        desc = Tt.obj_effect_decal_cleanable_greenglow_waste__desc.Text;
         icon_state = "waste_spill";
         light_power = 1;
         beauty = -300;
@@ -1404,8 +1405,8 @@ public partial class obj_effect_decal_cleanable_cobweb : obj_effect_decal_cleana
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:157
     public obj_effect_decal_cleanable_cobweb()
     {
-        name = "cobweb";
-        desc = "Somebody should remove that.";
+        name = Tt.obj_effect_decal_cleanable_cobweb.Text;
+        desc = Tt.obj_effect_decal_cleanable_cobweb__desc.Text;
         gender = "neuter";
         plane = -4;
         layer = 4.25f;
@@ -1436,8 +1437,8 @@ public partial class obj_effect_decal_cleanable_molten_object : obj_effect_decal
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:173
     public obj_effect_decal_cleanable_molten_object()
     {
-        name = "gooey grey mass";
-        desc = "It looks like a melted... something.";
+        name = Tt.obj_effect_decal_cleanable_molten_object.Text;
+        desc = Tt.obj_effect_decal_cleanable_molten_object__desc.Text;
         gender = "neuter";
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "molten";
@@ -1456,7 +1457,7 @@ public partial class obj_effect_decal_cleanable_molten_object_large : obj_effect
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:185
     public obj_effect_decal_cleanable_molten_object_large()
     {
-        name = "big gooey grey mass";
+        name = Tt.obj_effect_decal_cleanable_molten_object_large.Text;
         icon_state = "big_molten";
         beauty = -300;
     }
@@ -1468,8 +1469,8 @@ public partial class obj_effect_decal_cleanable_vomit
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:191
     public obj_effect_decal_cleanable_vomit()
     {
-        name = "vomit";
-        desc = "Gosh, how unpleasant.";
+        name = Tt.obj_effect_decal_cleanable_vomit.Text;
+        desc = Tt.obj_effect_decal_cleanable_vomit__desc.Text;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "vomit_1";
         beauty = -150;
@@ -1526,8 +1527,8 @@ public partial class obj_effect_decal_cleanable_vomit_nanites : obj_effect_decal
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:216
     public obj_effect_decal_cleanable_vomit_nanites()
     {
-        name = "nanite-infested vomit";
-        desc = "Gosh, you can see something moving in there.";
+        name = Tt.obj_effect_decal_cleanable_vomit_nanites.Text;
+        desc = Tt.obj_effect_decal_cleanable_vomit_nanites__desc.Text;
         icon_state = "vomitnanite_1";
     }
 
@@ -1546,8 +1547,8 @@ public partial class obj_effect_decal_cleanable_vomit_nebula
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:225
     public obj_effect_decal_cleanable_vomit_nebula()
     {
-        name = "nebula vomit";
-        desc = "Gosh, how... beautiful.";
+        name = Tt.obj_effect_decal_cleanable_vomit_nebula.Text;
+        desc = Tt.obj_effect_decal_cleanable_vomit_nebula__desc.Text;
         icon_state = "vomitnebula_1";
         beauty = 10;
     }
@@ -1571,8 +1572,8 @@ public partial class obj_effect_decal_cleanable_vomit_old
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:258
     public obj_effect_decal_cleanable_vomit_old()
     {
-        name = "crusty dried vomit";
-        desc = "You try not to look at the chunks, and fail.";
+        name = Tt.obj_effect_decal_cleanable_vomit_old.Text;
+        desc = Tt.obj_effect_decal_cleanable_vomit_old__desc.Text;
     }
 }
 
@@ -1583,8 +1584,8 @@ public partial class obj_effect_decal_cleanable_vomit_old_black_bile : obj_effec
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:269
     public obj_effect_decal_cleanable_vomit_old_black_bile()
     {
-        name = "black bile";
-        desc = "There's something wiggling in there...";
+        name = Tt.obj_effect_decal_cleanable_vomit_old_black_bile.Text;
+        desc = Tt.obj_effect_decal_cleanable_vomit_old_black_bile__desc.Text;
         color = "#454545";
     }
 }
@@ -1596,8 +1597,8 @@ public partial class obj_effect_decal_cleanable_chem_pile : obj_effect_decal_cle
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:274
     public obj_effect_decal_cleanable_chem_pile()
     {
-        name = "chemical pile";
-        desc = "A pile of chemicals. You can't quite tell what's inside it.";
+        name = Tt.obj_effect_decal_cleanable_chem_pile.Text;
+        desc = Tt.obj_effect_decal_cleanable_chem_pile__desc.Text;
         gender = "neuter";
         plane = -4;
         layer = 2.55f;
@@ -1613,8 +1614,8 @@ public partial class obj_effect_decal_cleanable_shreds
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:283
     public obj_effect_decal_cleanable_shreds()
     {
-        name = "shreds";
-        desc = "The shredded remains of what appears to be clothing.";
+        name = Tt.obj_effect_decal_cleanable_shreds.Text;
+        desc = Tt.obj_effect_decal_cleanable_shreds__desc.Text;
         icon_state = "shreds";
         gender = "plural";
         mergeable_decal = 0;
@@ -1628,8 +1629,8 @@ public partial class obj_effect_decal_cleanable_glitter
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:304
     public obj_effect_decal_cleanable_glitter()
     {
-        name = "generic glitter pile";
-        desc = "The herpes of arts and crafts.";
+        name = Tt.obj_effect_decal_cleanable_glitter.Text;
+        desc = Tt.obj_effect_decal_cleanable_glitter__desc.Text;
         icon = Dm.resource("icons/effects/glitter.dmi");
         icon_state = "glitter";
         gender = "neuter";
@@ -1644,8 +1645,8 @@ public partial class obj_effect_decal_cleanable_plasma : obj_effect_decal_cleana
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:318
     public obj_effect_decal_cleanable_plasma()
     {
-        name = "stabilized plasma";
-        desc = "A puddle of stabilized plasma.";
+        name = Tt.obj_effect_decal_cleanable_plasma.Text;
+        desc = Tt.obj_effect_decal_cleanable_plasma__desc.Text;
         icon_state = "flour";
         icon = Dm.resource("icons/effects/tomatodecal.dmi");
         color = "#2D2D2D";
@@ -1659,8 +1660,8 @@ public partial class obj_effect_decal_cleanable_insectguts : obj_effect_decal_cl
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:325
     public obj_effect_decal_cleanable_insectguts()
     {
-        name = "insect guts";
-        desc = "One bug squashed. Four more will rise in its place.";
+        name = Tt.obj_effect_decal_cleanable_insectguts.Text;
+        desc = Tt.obj_effect_decal_cleanable_insectguts__desc.Text;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "floor1";
         color = "#96BB00";
@@ -1681,8 +1682,8 @@ public partial class obj_effect_decal_cleanable_confetti : obj_effect_decal_clea
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:333
     public obj_effect_decal_cleanable_confetti()
     {
-        name = "confetti";
-        desc = "Tiny bits of colored paper thrown about for the janitor to enjoy!";
+        name = Tt.obj_effect_decal_cleanable_confetti.Text;
+        desc = Tt.obj_effect_decal_cleanable_confetti__desc.Text;
         icon = Dm.resource("icons/effects/confetti_and_decor.dmi");
         icon_state = "confetti";
         mouse_opacity = 0;
@@ -1696,8 +1697,8 @@ public partial class obj_effect_decal_cleanable_plastic : obj_effect_decal_clean
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:340
     public obj_effect_decal_cleanable_plastic()
     {
-        name = "plastic shreds";
-        desc = "Bits of torn, broken, worthless plastic.";
+        name = Tt.obj_effect_decal_cleanable_plastic.Text;
+        desc = Tt.obj_effect_decal_cleanable_plastic__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "shards";
         color = "#c6f4ff";
@@ -1711,8 +1712,8 @@ public partial class obj_effect_decal_cleanable_wrapping : obj_effect_decal_clea
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:347
     public obj_effect_decal_cleanable_wrapping()
     {
-        name = "wrapping shreds";
-        desc = "Torn pieces of cardboard and paper, left over from a package.";
+        name = Tt.obj_effect_decal_cleanable_wrapping.Text;
+        desc = Tt.obj_effect_decal_cleanable_wrapping__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "paper_shreds";
         plane = -4;
@@ -1727,8 +1728,8 @@ public partial class obj_effect_decal_cleanable_wrapping_pinata : obj_effect_dec
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:355
     public obj_effect_decal_cleanable_wrapping_pinata()
     {
-        name = "pinata shreds";
-        desc = "Torn pieces of papier-mâché, left over from a pinata";
+        name = Tt.obj_effect_decal_cleanable_wrapping_pinata.Text;
+        desc = Tt.obj_effect_decal_cleanable_wrapping_pinata__desc.Text;
         icon_state = "pinata_shreds";
     }
 }
@@ -1762,8 +1763,8 @@ public partial class obj_effect_decal_cleanable_garbage
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:366
     public obj_effect_decal_cleanable_garbage()
     {
-        name = "decomposing garbage";
-        desc = "A split open garbage bag, its stinking content seems to be partially liquified. Yuck!";
+        name = Tt.obj_effect_decal_cleanable_garbage.Text;
+        desc = Tt.obj_effect_decal_cleanable_garbage__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "garbage";
         plane = -4;
@@ -1780,8 +1781,8 @@ public partial class obj_effect_decal_cleanable_rubble
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:382
     public obj_effect_decal_cleanable_rubble()
     {
-        name = "rubble";
-        desc = "A pile of rubble.";
+        name = Tt.obj_effect_decal_cleanable_rubble.Text;
+        desc = Tt.obj_effect_decal_cleanable_rubble__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "rubble";
         mergeable_decal = 0;
@@ -1800,8 +1801,8 @@ public partial class obj_effect_decal_cleanable_can_bits : obj_effect_decal_clea
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:402
     public obj_effect_decal_cleanable_can_bits()
     {
-        name = "shredded can";
-        desc = "This story doesn't hold water anymore.";
+        name = Tt.obj_effect_decal_cleanable_can_bits.Text;
+        desc = Tt.obj_effect_decal_cleanable_can_bits__desc.Text;
     }
 }
 
@@ -1812,8 +1813,8 @@ public partial class obj_effect_decal_cleanable_concrete_dust : obj_effect_decal
     // tg: code/game/objects/effects/decals/cleanable/mess.dm:406
     public obj_effect_decal_cleanable_concrete_dust()
     {
-        name = "concrete dust";
-        desc = "Fine powder generated by breaking concrete structures.";
+        name = Tt.obj_effect_decal_cleanable_concrete_dust.Text;
+        desc = Tt.obj_effect_decal_cleanable_concrete_dust__desc.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "concrete_dust";
         beauty = -20;
@@ -1834,8 +1835,8 @@ public partial class obj_effect_decal_cleanable_traitor_rune
     // tg: code/game/objects/items/syndie_spraycan.dm:157
     public obj_effect_decal_cleanable_traitor_rune()
     {
-        name = "syndicate graffiti";
-        desc = "It looks like it's going to be... the Syndicate logo?";
+        name = Tt.obj_effect_decal_cleanable_traitor_rune.Text;
+        desc = Tt.obj_effect_decal_cleanable_traitor_rune__desc.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "traitor_rune_outline";
         pixel_x = -32;
@@ -1856,8 +1857,8 @@ public partial class obj_effect_decal_cleanable_grand_remains : obj_effect_decal
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:395
     public obj_effect_decal_cleanable_grand_remains()
     {
-        name = "circle of ash";
-        desc = "Looks like someone's been drawing weird shapes with ash on the ground.";
+        name = Tt.obj_effect_decal_cleanable_grand_remains.Text;
+        desc = Tt.obj_effect_decal_cleanable_grand_remains__desc.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "wizard_rune_burned";
         pixel_x = -28;
@@ -1877,8 +1878,8 @@ public partial class obj_effect_decal_cleanable_grand_remains_cheese : obj_effec
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:408
     public obj_effect_decal_cleanable_grand_remains_cheese()
     {
-        name = "cheese soot marks";
-        desc = "The bizarre shapes on the ground turn out to be a cheese crust burned to black tar.";
+        name = Tt.obj_effect_decal_cleanable_grand_remains_cheese.Text;
+        desc = Tt.obj_effect_decal_cleanable_grand_remains_cheese__desc.Text;
         icon_state = "wizard_rune_cheese_burned";
     }
 }
@@ -1890,8 +1891,8 @@ public partial class obj_effect_decal_cleanable_leaper_sludge : obj_effect_decal
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:51
     public obj_effect_decal_cleanable_leaper_sludge()
     {
-        name = "leaper sludge";
-        desc = "A small pool of sludge, containing trace amounts of leaper venom.";
+        name = Tt.obj_effect_decal_cleanable_leaper_sludge.Text;
+        desc = Tt.obj_effect_decal_cleanable_leaper_sludge__desc.Text;
         icon = Dm.resource("icons/effects/tomatodecal.dmi");
         icon_state = "tomato_floor1";
     }
@@ -1904,8 +1905,8 @@ public partial class obj_effect_decal_cleanable_brimdust : obj_effect_decal_clea
     // tg: code/modules/mob/living/basic/lavaland/brimdemon/brimdemon_loot.dm:3
     public obj_effect_decal_cleanable_brimdust()
     {
-        name = "brimdust";
-        desc = "Dust from a brimdemon. It is considered valuable for its botanical abilities.";
+        name = Tt.obj_effect_decal_cleanable_brimdust.Text;
+        desc = Tt.obj_effect_decal_cleanable_brimdust__desc.Text;
         icon_state = "brimdust";
         icon = Dm.resource("icons/obj/mining.dmi");
         plane = -4;
@@ -1923,7 +1924,7 @@ public partial class obj_effect_decal_remains
     // tg: code/game/objects/effects/decals/remains.dm:2
     public obj_effect_decal_remains()
     {
-        name = "remains";
+        name = Tt.obj_effect_decal_remains.Text;
         gender = "plural";
         icon = Dm.resource("icons/effects/blood.dmi");
     }
@@ -1936,7 +1937,7 @@ public partial class obj_effect_decal_remains_human
     // tg: code/game/objects/effects/decals/remains.dm:14
     public obj_effect_decal_remains_human()
     {
-        desc = "They look like human remains. They have a strange aura about them.";
+        desc = Tt.obj_effect_decal_remains_human__desc.Text;
         icon_state = "remains";
     }
 }
@@ -1957,8 +1958,8 @@ public partial class obj_effect_decal_remains_human_smokey_maintenance
     // tg: code/game/objects/effects/decals/remains.dm:56
     public obj_effect_decal_remains_human_smokey_maintenance()
     {
-        name = "smokey remains";
-        desc = "They look like human remains. They have a strange, smokey aura about them... You should tread lightly when walking near this.";
+        name = Tt.obj_effect_decal_remains_human_smokey_maintenance.Text;
+        desc = Tt.obj_effect_decal_remains_human_smokey_maintenance__desc.Text;
     }
 }
 
@@ -1980,7 +1981,7 @@ public partial class obj_effect_decal_remains_xeno : obj_effect_decal_remains
     // tg: code/game/objects/effects/decals/remains.dm:70
     public obj_effect_decal_remains_xeno()
     {
-        desc = "They look like the remains of something... alien. They have a strange aura about them.";
+        desc = Tt.obj_effect_decal_remains_xeno__desc.Text;
         icon_state = "remainsxeno";
     }
 }
@@ -2003,7 +2004,7 @@ public partial class obj_effect_decal_remains_robot : obj_effect_decal_remains
     // tg: code/game/objects/effects/decals/remains.dm:77
     public obj_effect_decal_remains_robot()
     {
-        desc = "They look like the remains of something mechanical. They have a strange aura about them.";
+        desc = Tt.obj_effect_decal_remains_robot__desc.Text;
         icon = Dm.resource("icons/mob/silicon/robots.dmi");
         icon_state = "remainsrobot";
     }
@@ -2016,8 +2017,8 @@ public partial class obj_effect_decal_fakelattice : obj_effect_decal
     // tg: code/game/objects/effects/decals/structure.dm:2
     public obj_effect_decal_fakelattice()
     {
-        name = "lattice";
-        desc = "A lightweight support lattice.";
+        name = Tt.obj_effect_decal_fakelattice.Text;
+        desc = Tt.obj_effect_decal_fakelattice__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/lattice.dmi");
         icon_state = "lattice-255";
         density = 1;
@@ -2051,8 +2052,8 @@ public partial class obj_effect_decal_hammerandsickle
     // tg: code/modules/shuttle/misc/special.dm:393
     public obj_effect_decal_hammerandsickle()
     {
-        name = "hammer and sickle";
-        desc = "Communism powerful force.";
+        name = Tt.obj_effect_decal_hammerandsickle.Text;
+        desc = Tt.obj_effect_decal_hammerandsickle__desc.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "communist";
         pixel_x = -32;

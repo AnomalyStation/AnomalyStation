@@ -1,13 +1,12 @@
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using Anomaly.Core.Locale;
 
 namespace Anomaly.Tools.Locale;
 
 /// <summary>
-/// Collects the English text a player can read out of the code and writes it as gettext templates
-/// (<c>godot/assets/locale/templates/*.pot</c>). The templates are generated, never edited by hand: a new message
+/// Collects the English text of the interface out of the code and writes it as a gettext template
+/// (<c>godot/assets/locale/templates/ui.pot</c>). The template is generated, never edited by hand: a new text
 /// shows up as untranslated in every language the next time <c>update</c> runs.
 /// </summary>
 public static class Extract
@@ -64,33 +63,6 @@ public static class Extract
             }
         }
         return keys;
-    }
-
-    static readonly Regex TypeDefault = new(@"^\s+(name|desc) = (Dm\.text\()?(""(?:[^""\\]|\\.)*"")\)?;\s*$", RegexOptions.Compiled);
-
-    /// <summary>Object names and descriptions: the type-level defaults of <c>name</c> and <c>desc</c> in the generated types.</summary>
-    public static (KeySet Names, KeySet Descriptions) TypeDefaults(string repo)
-    {
-        var names = new KeySet();
-        var descriptions = new KeySet();
-        string folder = Path.Combine(repo, "src", "Core", "Tg", "Generated", "Types");
-        foreach (string file in Directory.GetFiles(folder, "*.g.cs").OrderBy(f => f, StringComparer.Ordinal))
-        {
-            string rel = Path.GetFileName(file);
-            int number = 0;
-            foreach (string line in File.ReadLines(file))
-            {
-                number++;
-                Match m = TypeDefault.Match(line);
-                if (!m.Success) continue;
-                int i = 0;
-                if (!CSharpStrings.TryRead(m.Groups[3].Value, ref i, out string value)) continue;
-                value = Shown(value);
-                if (value == null) continue;
-                (m.Groups[1].Value == "name" ? names : descriptions).Add(value, rel + ":" + number);
-            }
-        }
-        return (names, descriptions);
     }
 
     /// <summary>

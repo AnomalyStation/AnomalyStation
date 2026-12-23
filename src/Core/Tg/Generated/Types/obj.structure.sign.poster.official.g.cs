@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_sign_poster_official;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_structure_sign_poster_official_random : obj_structure_s
     // tg: code/game/objects/effects/posters/official.dm:13
     public obj_structure_sign_poster_official_random()
     {
-        name = "Random Official Poster (ROP)";
+        name = Tt.obj_structure_sign_poster_official_random.Text;
         random_basetype = typeof(obj_structure_sign_poster_official);
         icon_state = "random_official";
         never_random = 1;
@@ -104,8 +105,8 @@ public partial class obj_structure_sign_poster_official_here_for_your_safety : o
     // tg: code/game/objects/effects/posters/official.dm:24
     public obj_structure_sign_poster_official_here_for_your_safety()
     {
-        name = "Here For Your Safety";
-        desc = "A poster glorifying the station's security force.";
+        name = Tt.obj_structure_sign_poster_official_here_for_your_safety.Text;
+        desc = Tt.obj_structure_sign_poster_official_here_for_your_safety__desc.Text;
         icon_state = "here_for_your_safety";
     }
 }
@@ -176,8 +177,8 @@ public partial class obj_structure_sign_poster_official_nanotrasen_logo : obj_st
     // tg: code/game/objects/effects/posters/official.dm:31
     public obj_structure_sign_poster_official_nanotrasen_logo()
     {
-        name = Dm.text("\\improper Nanotrasen logo");
-        desc = "A poster depicting the Nanotrasen logo.";
+        name = Tt.obj_structure_sign_poster_official_nanotrasen_logo.Text;
+        desc = Tt.obj_structure_sign_poster_official_nanotrasen_logo__desc.Text;
         icon_state = "nanotrasen_logo";
     }
 }
@@ -248,8 +249,8 @@ public partial class obj_structure_sign_poster_official_cleanliness : obj_struct
     // tg: code/game/objects/effects/posters/official.dm:38
     public obj_structure_sign_poster_official_cleanliness()
     {
-        name = "Cleanliness";
-        desc = "A poster warning of the dangers of poor hygiene.";
+        name = Tt.obj_structure_sign_poster_official_cleanliness.Text;
+        desc = Tt.obj_structure_sign_poster_official_cleanliness__desc.Text;
         icon_state = "cleanliness";
     }
 }
@@ -320,8 +321,8 @@ public partial class obj_structure_sign_poster_official_help_others : obj_struct
     // tg: code/game/objects/effects/posters/official.dm:45
     public obj_structure_sign_poster_official_help_others()
     {
-        name = "Help Others";
-        desc = "A poster encouraging you to help fellow crewmembers.";
+        name = Tt.obj_structure_sign_poster_official_help_others.Text;
+        desc = Tt.obj_structure_sign_poster_official_help_others__desc.Text;
         icon_state = "help_others";
     }
 }
@@ -392,8 +393,8 @@ public partial class obj_structure_sign_poster_official_build : obj_structure_si
     // tg: code/game/objects/effects/posters/official.dm:52
     public obj_structure_sign_poster_official_build()
     {
-        name = "Build";
-        desc = "A poster glorifying the engineering team.";
+        name = Tt.obj_structure_sign_poster_official_build.Text;
+        desc = Tt.obj_structure_sign_poster_official_build__desc.Text;
         icon_state = "build";
     }
 }
@@ -464,8 +465,8 @@ public partial class obj_structure_sign_poster_official_bless_this_spess : obj_s
     // tg: code/game/objects/effects/posters/official.dm:59
     public obj_structure_sign_poster_official_bless_this_spess()
     {
-        name = "Bless This Spess";
-        desc = "A poster blessing this area.";
+        name = Tt.obj_structure_sign_poster_official_bless_this_spess.Text;
+        desc = Tt.obj_structure_sign_poster_official_bless_this_spess__desc.Text;
         icon_state = "bless_this_spess";
     }
 }
@@ -536,8 +537,8 @@ public partial class obj_structure_sign_poster_official_science : obj_structure_
     // tg: code/game/objects/effects/posters/official.dm:66
     public obj_structure_sign_poster_official_science()
     {
-        name = "Science";
-        desc = "A poster depicting an atom.";
+        name = Tt.obj_structure_sign_poster_official_science.Text;
+        desc = Tt.obj_structure_sign_poster_official_science__desc.Text;
         icon_state = "science";
     }
 }
@@ -608,8 +609,8 @@ public partial class obj_structure_sign_poster_official_ian : obj_structure_sign
     // tg: code/game/objects/effects/posters/official.dm:73
     public obj_structure_sign_poster_official_ian()
     {
-        name = "Ian";
-        desc = "Arf arf. Yap.";
+        name = Tt.obj_structure_sign_poster_official_ian.Text;
+        desc = Tt.obj_structure_sign_poster_official_ian__desc.Text;
         icon_state = "ian";
     }
 }
@@ -680,8 +681,8 @@ public partial class obj_structure_sign_poster_official_obey : obj_structure_sig
     // tg: code/game/objects/effects/posters/official.dm:80
     public obj_structure_sign_poster_official_obey()
     {
-        name = "Obey";
-        desc = "A poster instructing the viewer to obey authority.";
+        name = Tt.obj_structure_sign_poster_official_obey.Text;
+        desc = Tt.obj_structure_sign_poster_official_obey__desc.Text;
         icon_state = "obey";
     }
 }
@@ -752,8 +753,8 @@ public partial class obj_structure_sign_poster_official_walk : obj_structure_sig
     // tg: code/game/objects/effects/posters/official.dm:87
     public obj_structure_sign_poster_official_walk()
     {
-        name = "Walk";
-        desc = "A poster instructing the viewer to walk instead of running.";
+        name = Tt.obj_structure_sign_poster_official_walk.Text;
+        desc = Tt.obj_structure_sign_poster_official_walk__desc.Text;
         icon_state = "walk";
     }
 }
@@ -824,8 +825,8 @@ public partial class obj_structure_sign_poster_official_state_laws : obj_structu
     // tg: code/game/objects/effects/posters/official.dm:94
     public obj_structure_sign_poster_official_state_laws()
     {
-        name = "State Laws";
-        desc = "A poster instructing cyborgs to state their laws.";
+        name = Tt.obj_structure_sign_poster_official_state_laws.Text;
+        desc = Tt.obj_structure_sign_poster_official_state_laws__desc.Text;
         icon_state = "state_laws";
     }
 }
@@ -896,8 +897,8 @@ public partial class obj_structure_sign_poster_official_love_ian : obj_structure
     // tg: code/game/objects/effects/posters/official.dm:101
     public obj_structure_sign_poster_official_love_ian()
     {
-        name = "Love Ian";
-        desc = "Ian is love, Ian is life.";
+        name = Tt.obj_structure_sign_poster_official_love_ian.Text;
+        desc = Tt.obj_structure_sign_poster_official_love_ian__desc.Text;
         icon_state = "love_ian";
     }
 }
@@ -968,8 +969,8 @@ public partial class obj_structure_sign_poster_official_space_cops : obj_structu
     // tg: code/game/objects/effects/posters/official.dm:108
     public obj_structure_sign_poster_official_space_cops()
     {
-        name = "Space Cops.";
-        desc = "A poster advertising the television show Space Cops.";
+        name = Tt.obj_structure_sign_poster_official_space_cops.Text;
+        desc = Tt.obj_structure_sign_poster_official_space_cops__desc.Text;
         icon_state = "space_cops";
     }
 }
@@ -1040,8 +1041,8 @@ public partial class obj_structure_sign_poster_official_ue_no : obj_structure_si
     // tg: code/game/objects/effects/posters/official.dm:115
     public obj_structure_sign_poster_official_ue_no()
     {
-        name = "Ue No.";
-        desc = "This thing is all in Japanese.";
+        name = Tt.obj_structure_sign_poster_official_ue_no.Text;
+        desc = Tt.obj_structure_sign_poster_official_ue_no__desc.Text;
         icon_state = "ue_no";
     }
 }
@@ -1112,8 +1113,8 @@ public partial class obj_structure_sign_poster_official_get_your_legs : obj_stru
     // tg: code/game/objects/effects/posters/official.dm:122
     public obj_structure_sign_poster_official_get_your_legs()
     {
-        name = "Get Your LEGS";
-        desc = "LEGS: Leadership, Experience, Genius, Subordination.";
+        name = Tt.obj_structure_sign_poster_official_get_your_legs.Text;
+        desc = Tt.obj_structure_sign_poster_official_get_your_legs__desc.Text;
         icon_state = "get_your_legs";
     }
 }
@@ -1184,8 +1185,8 @@ public partial class obj_structure_sign_poster_official_do_not_question : obj_st
     // tg: code/game/objects/effects/posters/official.dm:129
     public obj_structure_sign_poster_official_do_not_question()
     {
-        name = "Do Not Question";
-        desc = "A poster instructing the viewer not to ask about things they aren't meant to know.";
+        name = Tt.obj_structure_sign_poster_official_do_not_question.Text;
+        desc = Tt.obj_structure_sign_poster_official_do_not_question__desc.Text;
         icon_state = "do_not_question";
     }
 }
@@ -1256,8 +1257,8 @@ public partial class obj_structure_sign_poster_official_work_for_a_future : obj_
     // tg: code/game/objects/effects/posters/official.dm:136
     public obj_structure_sign_poster_official_work_for_a_future()
     {
-        name = "Work For A Future";
-        desc = " A poster encouraging you to work for your future.";
+        name = Tt.obj_structure_sign_poster_official_work_for_a_future.Text;
+        desc = Tt.obj_structure_sign_poster_official_work_for_a_future__desc.Text;
         icon_state = "work_for_a_future";
     }
 }
@@ -1328,8 +1329,8 @@ public partial class obj_structure_sign_poster_official_soft_cap_pop_art : obj_s
     // tg: code/game/objects/effects/posters/official.dm:143
     public obj_structure_sign_poster_official_soft_cap_pop_art()
     {
-        name = "Soft Cap Pop Art";
-        desc = "A poster reprint of some cheap pop art.";
+        name = Tt.obj_structure_sign_poster_official_soft_cap_pop_art.Text;
+        desc = Tt.obj_structure_sign_poster_official_soft_cap_pop_art__desc.Text;
         icon_state = "soft_cap_pop_art";
     }
 }
@@ -1400,8 +1401,8 @@ public partial class obj_structure_sign_poster_official_safety_internals : obj_s
     // tg: code/game/objects/effects/posters/official.dm:150
     public obj_structure_sign_poster_official_safety_internals()
     {
-        name = "Safety: Internals";
-        desc = "A poster instructing the viewer to wear internals in the rare environments where there is no oxygen or the air has been rendered toxic.";
+        name = Tt.obj_structure_sign_poster_official_safety_internals.Text;
+        desc = Tt.obj_structure_sign_poster_official_safety_internals__desc.Text;
         icon_state = "safety_internals";
     }
 }
@@ -1472,8 +1473,8 @@ public partial class obj_structure_sign_poster_official_safety_eye_protection : 
     // tg: code/game/objects/effects/posters/official.dm:157
     public obj_structure_sign_poster_official_safety_eye_protection()
     {
-        name = "Safety: Eye Protection";
-        desc = "A poster instructing the viewer to wear eye protection when dealing with chemicals, smoke, or bright lights.";
+        name = Tt.obj_structure_sign_poster_official_safety_eye_protection.Text;
+        desc = Tt.obj_structure_sign_poster_official_safety_eye_protection__desc.Text;
         icon_state = "safety_eye_protection";
     }
 }
@@ -1544,8 +1545,8 @@ public partial class obj_structure_sign_poster_official_safety_report : obj_stru
     // tg: code/game/objects/effects/posters/official.dm:164
     public obj_structure_sign_poster_official_safety_report()
     {
-        name = "Safety: Report";
-        desc = "A poster instructing the viewer to report suspicious activity to the security force.";
+        name = Tt.obj_structure_sign_poster_official_safety_report.Text;
+        desc = Tt.obj_structure_sign_poster_official_safety_report__desc.Text;
         icon_state = "safety_report";
     }
 }
@@ -1616,8 +1617,8 @@ public partial class obj_structure_sign_poster_official_report_crimes : obj_stru
     // tg: code/game/objects/effects/posters/official.dm:171
     public obj_structure_sign_poster_official_report_crimes()
     {
-        name = "Report Crimes";
-        desc = "A poster encouraging the swift reporting of crime or seditious behavior to station security.";
+        name = Tt.obj_structure_sign_poster_official_report_crimes.Text;
+        desc = Tt.obj_structure_sign_poster_official_report_crimes__desc.Text;
         icon_state = "report_crimes";
     }
 }
@@ -1688,8 +1689,8 @@ public partial class obj_structure_sign_poster_official_ion_rifle : obj_structur
     // tg: code/game/objects/effects/posters/official.dm:178
     public obj_structure_sign_poster_official_ion_rifle()
     {
-        name = "Ion Rifle";
-        desc = "A poster displaying an Ion Rifle.";
+        name = Tt.obj_structure_sign_poster_official_ion_rifle.Text;
+        desc = Tt.obj_structure_sign_poster_official_ion_rifle__desc.Text;
         icon_state = "ion_rifle";
     }
 }
@@ -1760,8 +1761,8 @@ public partial class obj_structure_sign_poster_official_foam_force_ad : obj_stru
     // tg: code/game/objects/effects/posters/official.dm:185
     public obj_structure_sign_poster_official_foam_force_ad()
     {
-        name = "Foam Force Ad";
-        desc = "Foam Force, it's Foam or be Foamed!";
+        name = Tt.obj_structure_sign_poster_official_foam_force_ad.Text;
+        desc = Tt.obj_structure_sign_poster_official_foam_force_ad__desc.Text;
         icon_state = "foam_force_ad";
     }
 }
@@ -1832,8 +1833,8 @@ public partial class obj_structure_sign_poster_official_cohiba_robusto_ad : obj_
     // tg: code/game/objects/effects/posters/official.dm:192
     public obj_structure_sign_poster_official_cohiba_robusto_ad()
     {
-        name = "Cohiba Robusto Ad";
-        desc = "Cohiba Robusto, the classy cigar.";
+        name = Tt.obj_structure_sign_poster_official_cohiba_robusto_ad.Text;
+        desc = Tt.obj_structure_sign_poster_official_cohiba_robusto_ad__desc.Text;
         icon_state = "cohiba_robusto_ad";
     }
 }
@@ -1904,8 +1905,8 @@ public partial class obj_structure_sign_poster_official_anniversary_vintage_repr
     // tg: code/game/objects/effects/posters/official.dm:199
     public obj_structure_sign_poster_official_anniversary_vintage_reprint()
     {
-        name = "50th Anniversary Vintage Reprint";
-        desc = "A reprint of a poster from 2505, commemorating the 50th Anniversary of Nanoposters Manufacturing, a subsidiary of Nanotrasen.";
+        name = Tt.obj_structure_sign_poster_official_anniversary_vintage_reprint.Text;
+        desc = Tt.obj_structure_sign_poster_official_anniversary_vintage_reprint__desc.Text;
         icon_state = "anniversary_vintage_reprint";
     }
 }
@@ -1976,8 +1977,8 @@ public partial class obj_structure_sign_poster_official_fruit_bowl : obj_structu
     // tg: code/game/objects/effects/posters/official.dm:206
     public obj_structure_sign_poster_official_fruit_bowl()
     {
-        name = "Fruit Bowl";
-        desc = " Simple, yet awe-inspiring.";
+        name = Tt.obj_structure_sign_poster_official_fruit_bowl.Text;
+        desc = Tt.obj_structure_sign_poster_official_fruit_bowl__desc.Text;
         icon_state = "fruit_bowl";
     }
 }
@@ -2048,8 +2049,8 @@ public partial class obj_structure_sign_poster_official_pda_ad : obj_structure_s
     // tg: code/game/objects/effects/posters/official.dm:213
     public obj_structure_sign_poster_official_pda_ad()
     {
-        name = "PDA Ad";
-        desc = "A poster advertising the latest PDA from Nanotrasen suppliers.";
+        name = Tt.obj_structure_sign_poster_official_pda_ad.Text;
+        desc = Tt.obj_structure_sign_poster_official_pda_ad__desc.Text;
         icon_state = "pda_ad";
     }
 }
@@ -2120,8 +2121,8 @@ public partial class obj_structure_sign_poster_official_enlist : obj_structure_s
     // tg: code/game/objects/effects/posters/official.dm:220
     public obj_structure_sign_poster_official_enlist()
     {
-        name = "Enlist";
-        desc = "Enlist in the Nanotrasen Deathsquadron reserves today!";
+        name = Tt.obj_structure_sign_poster_official_enlist.Text;
+        desc = Tt.obj_structure_sign_poster_official_enlist__desc.Text;
         icon_state = "enlist";
     }
 }
@@ -2192,8 +2193,8 @@ public partial class obj_structure_sign_poster_official_nanomichi_ad : obj_struc
     // tg: code/game/objects/effects/posters/official.dm:227
     public obj_structure_sign_poster_official_nanomichi_ad()
     {
-        name = "Nanomichi Ad";
-        desc = " A poster advertising Nanomichi brand audio cassettes.";
+        name = Tt.obj_structure_sign_poster_official_nanomichi_ad.Text;
+        desc = Tt.obj_structure_sign_poster_official_nanomichi_ad__desc.Text;
         icon_state = "nanomichi_ad";
     }
 }
@@ -2264,8 +2265,8 @@ public partial class obj_structure_sign_poster_official_twelve_gauge : obj_struc
     // tg: code/game/objects/effects/posters/official.dm:234
     public obj_structure_sign_poster_official_twelve_gauge()
     {
-        name = "12 Gauge";
-        desc = "A poster boasting about the superiority of 12 gauge shotgun shells.";
+        name = Tt.obj_structure_sign_poster_official_twelve_gauge.Text;
+        desc = Tt.obj_structure_sign_poster_official_twelve_gauge__desc.Text;
         icon_state = "twelve_gauge";
     }
 }
@@ -2336,8 +2337,8 @@ public partial class obj_structure_sign_poster_official_high_class_martini : obj
     // tg: code/game/objects/effects/posters/official.dm:241
     public obj_structure_sign_poster_official_high_class_martini()
     {
-        name = "High-Class Martini";
-        desc = "I told you to shake it, no stirring.";
+        name = Tt.obj_structure_sign_poster_official_high_class_martini.Text;
+        desc = Tt.obj_structure_sign_poster_official_high_class_martini__desc.Text;
         icon_state = "high_class_martini";
     }
 }
@@ -2408,8 +2409,8 @@ public partial class obj_structure_sign_poster_official_the_owl : obj_structure_
     // tg: code/game/objects/effects/posters/official.dm:248
     public obj_structure_sign_poster_official_the_owl()
     {
-        name = "The Owl";
-        desc = "The Owl would do his best to protect the station. Will you?";
+        name = Tt.obj_structure_sign_poster_official_the_owl.Text;
+        desc = Tt.obj_structure_sign_poster_official_the_owl__desc.Text;
         icon_state = "the_owl";
     }
 }
@@ -2482,8 +2483,8 @@ public partial class obj_structure_sign_poster_official_no_erp
     // tg: code/game/objects/effects/posters/official.dm:255
     public obj_structure_sign_poster_official_no_erp()
     {
-        name = "No ERP";
-        desc = "This poster reminds the crew that Enterprise Resource Planning is not allowed by company policy, in accordance with Spinward governmental regulations on megacorporations.";
+        name = Tt.obj_structure_sign_poster_official_no_erp.Text;
+        desc = Tt.obj_structure_sign_poster_official_no_erp__desc.Text;
         icon_state = "no_erp";
     }
 }
@@ -2554,8 +2555,8 @@ public partial class obj_structure_sign_poster_official_wtf_is_co2 : obj_structu
     // tg: code/game/objects/effects/posters/official.dm:281
     public obj_structure_sign_poster_official_wtf_is_co2()
     {
-        name = "Carbon Dioxide";
-        desc = "This informational poster teaches the viewer what carbon dioxide is.";
+        name = Tt.obj_structure_sign_poster_official_wtf_is_co2.Text;
+        desc = Tt.obj_structure_sign_poster_official_wtf_is_co2__desc.Text;
         icon_state = "wtf_is_co2";
     }
 }
@@ -2626,8 +2627,8 @@ public partial class obj_structure_sign_poster_official_dick_gum : obj_structure
     // tg: code/game/objects/effects/posters/official.dm:288
     public obj_structure_sign_poster_official_dick_gum()
     {
-        name = "Dick Gumshue";
-        desc = "A poster advertising the escapades of Dick Gumshue, mouse detective. Encouraging crew to bring the might of justice down upon wire saboteurs.";
+        name = Tt.obj_structure_sign_poster_official_dick_gum.Text;
+        desc = Tt.obj_structure_sign_poster_official_dick_gum__desc.Text;
         icon_state = "dick_gum";
     }
 }
@@ -2698,8 +2699,8 @@ public partial class obj_structure_sign_poster_official_there_is_no_gas_giant : 
     // tg: code/game/objects/effects/posters/official.dm:295
     public obj_structure_sign_poster_official_there_is_no_gas_giant()
     {
-        name = "There Is No Gas Giant";
-        desc = "Nanotrasen has issued posters, like this one, to all stations reminding them that rumours of a gas giant are false.";
+        name = Tt.obj_structure_sign_poster_official_there_is_no_gas_giant.Text;
+        desc = Tt.obj_structure_sign_poster_official_there_is_no_gas_giant__desc.Text;
         icon_state = "there_is_no_gas_giant";
     }
 }
@@ -2770,8 +2771,8 @@ public partial class obj_structure_sign_poster_official_periodic_table : obj_str
     // tg: code/game/objects/effects/posters/official.dm:303
     public obj_structure_sign_poster_official_periodic_table()
     {
-        name = "Periodic Table of the Elements";
-        desc = "A periodic table of the elements, from Hydrogen to Oganesson, and everything inbetween.";
+        name = Tt.obj_structure_sign_poster_official_periodic_table.Text;
+        desc = Tt.obj_structure_sign_poster_official_periodic_table__desc.Text;
         icon_state = "periodic_table";
     }
 }
@@ -2842,8 +2843,8 @@ public partial class obj_structure_sign_poster_official_plasma_effects
     // tg: code/game/objects/effects/posters/official.dm:310
     public obj_structure_sign_poster_official_plasma_effects()
     {
-        name = "Plasma and the Body";
-        desc = "This informational poster provides information on the effects of long-term plasma exposure on the brain.";
+        name = Tt.obj_structure_sign_poster_official_plasma_effects.Text;
+        desc = Tt.obj_structure_sign_poster_official_plasma_effects__desc.Text;
         icon_state = "plasma_effects";
     }
 }
@@ -2914,8 +2915,8 @@ public partial class obj_structure_sign_poster_official_terragov : obj_structure
     // tg: code/game/objects/effects/posters/official.dm:329
     public obj_structure_sign_poster_official_terragov()
     {
-        name = "TerraGov: United for Humanity";
-        desc = "A poster depicting TerraGov's logo and motto, reminding viewers of who's looking out for humankind.";
+        name = Tt.obj_structure_sign_poster_official_terragov.Text;
+        desc = Tt.obj_structure_sign_poster_official_terragov__desc.Text;
         icon_state = "terragov";
     }
 }
@@ -2986,8 +2987,8 @@ public partial class obj_structure_sign_poster_official_corporate_perks_vacation
     // tg: code/game/objects/effects/posters/official.dm:336
     public obj_structure_sign_poster_official_corporate_perks_vacation()
     {
-        name = "Nanotrasen Corporate Perks: Vacation";
-        desc = "This informational poster provides information on some of the prizes available via the NT Corporate Perks program, including a two-week vacation for two on the resort world Idyllus.";
+        name = Tt.obj_structure_sign_poster_official_corporate_perks_vacation.Text;
+        desc = Tt.obj_structure_sign_poster_official_corporate_perks_vacation__desc.Text;
         icon_state = "corporate_perks_vacation";
     }
 }
@@ -3058,8 +3059,8 @@ public partial class obj_structure_sign_poster_official_jim_nortons
     // tg: code/game/objects/effects/posters/official.dm:343
     public obj_structure_sign_poster_official_jim_nortons()
     {
-        name = "Jim Norton's Québécois Coffee";
-        desc = "An advertisement for Jim Norton's, the Québécois coffee joint that's taken the galaxy by storm.";
+        name = Tt.obj_structure_sign_poster_official_jim_nortons.Text;
+        desc = Tt.obj_structure_sign_poster_official_jim_nortons__desc.Text;
         icon_state = "jim_nortons";
     }
 }
@@ -3130,8 +3131,8 @@ public partial class obj_structure_sign_poster_official_twenty_four_seven : obj_
     // tg: code/game/objects/effects/posters/official.dm:358
     public obj_structure_sign_poster_official_twenty_four_seven()
     {
-        name = "24-Seven Supermarkets";
-        desc = "An advertisement for 24-Seven supermarkets, advertising their new 24-Stops as part of their partnership with Nanotrasen.";
+        name = Tt.obj_structure_sign_poster_official_twenty_four_seven.Text;
+        desc = Tt.obj_structure_sign_poster_official_twenty_four_seven__desc.Text;
         icon_state = "twenty_four_seven";
     }
 }
@@ -3202,8 +3203,8 @@ public partial class obj_structure_sign_poster_official_tactical_game_cards : ob
     // tg: code/game/objects/effects/posters/official.dm:365
     public obj_structure_sign_poster_official_tactical_game_cards()
     {
-        name = "Nanotrasen Tactical Game Cards";
-        desc = "An advertisement for Nanotrasen's TCG cards: BUY MORE CARDS.";
+        name = Tt.obj_structure_sign_poster_official_tactical_game_cards.Text;
+        desc = Tt.obj_structure_sign_poster_official_tactical_game_cards__desc.Text;
         icon_state = "tactical_game_cards";
     }
 }
@@ -3274,8 +3275,8 @@ public partial class obj_structure_sign_poster_official_midtown_slice : obj_stru
     // tg: code/game/objects/effects/posters/official.dm:372
     public obj_structure_sign_poster_official_midtown_slice()
     {
-        name = "Midtown Slice Pizza";
-        desc = "An advertisement for Midtown Slice Pizza, the official pizzeria partner of Nanotrasen. Midtown Slice: like a slice of home, no matter where you are.";
+        name = Tt.obj_structure_sign_poster_official_midtown_slice.Text;
+        desc = Tt.obj_structure_sign_poster_official_midtown_slice__desc.Text;
         icon_state = "midtown_slice";
     }
 }
@@ -3346,8 +3347,8 @@ public partial class obj_structure_sign_poster_official_moth_hardhat : obj_struc
     // tg: code/game/objects/effects/posters/official.dm:381
     public obj_structure_sign_poster_official_moth_hardhat()
     {
-        name = "Safety Moth - Hardhats";
-        desc = "This informational poster uses Safety Moth™ to tell the viewer to wear hardhats in cautious areas. \"It's like a lamp for your head!\"";
+        name = Tt.obj_structure_sign_poster_official_moth_hardhat.Text;
+        desc = Tt.obj_structure_sign_poster_official_moth_hardhat__desc.Text;
         icon_state = "aspev_hardhat";
     }
 }
@@ -3418,8 +3419,8 @@ public partial class obj_structure_sign_poster_official_moth_piping : obj_struct
     // tg: code/game/objects/effects/posters/official.dm:388
     public obj_structure_sign_poster_official_moth_piping()
     {
-        name = "Safety Moth - Piping";
-        desc = "This informational poster uses Safety Moth™ to tell atmospheric technicians correct types of piping to be used. \"Pipes, not Pumps! Proper pipe placement prevents poor performance!\"";
+        name = Tt.obj_structure_sign_poster_official_moth_piping.Text;
+        desc = Tt.obj_structure_sign_poster_official_moth_piping__desc.Text;
         icon_state = "aspev_piping";
     }
 }
@@ -3490,8 +3491,8 @@ public partial class obj_structure_sign_poster_official_moth_meth : obj_structur
     // tg: code/game/objects/effects/posters/official.dm:395
     public obj_structure_sign_poster_official_moth_meth()
     {
-        name = "Safety Moth - Methamphetamine";
-        desc = "This informational poster uses Safety Moth™ to tell the viewer to seek CMO approval before cooking methamphetamine. \"Stay close to the target temperature, and never go over!\" ...You shouldn't ever be making this.";
+        name = Tt.obj_structure_sign_poster_official_moth_meth.Text;
+        desc = Tt.obj_structure_sign_poster_official_moth_meth__desc.Text;
         icon_state = "aspev_meth";
     }
 }
@@ -3562,8 +3563,8 @@ public partial class obj_structure_sign_poster_official_moth_epi : obj_structure
     // tg: code/game/objects/effects/posters/official.dm:402
     public obj_structure_sign_poster_official_moth_epi()
     {
-        name = "Safety Moth - Epinephrine";
-        desc = "This informational poster uses Safety Moth™ to inform the viewer to help injured/deceased crewmen with their epinephrine injectors. \"Prevent organ rot with this one simple trick!\"";
+        name = Tt.obj_structure_sign_poster_official_moth_epi.Text;
+        desc = Tt.obj_structure_sign_poster_official_moth_epi__desc.Text;
         icon_state = "aspev_epi";
     }
 }
@@ -3634,8 +3635,8 @@ public partial class obj_structure_sign_poster_official_moth_delam : obj_structu
     // tg: code/game/objects/effects/posters/official.dm:409
     public obj_structure_sign_poster_official_moth_delam()
     {
-        name = "Safety Moth - Delamination Safety Precautions";
-        desc = "This informational poster uses Safety Moth™ to tell the viewer to hide in lockers when the Supermatter Crystal has delaminated, to prevent hallucinations. Evacuating might be a better strategy.";
+        name = Tt.obj_structure_sign_poster_official_moth_delam.Text;
+        desc = Tt.obj_structure_sign_poster_official_moth_delam__desc.Text;
         icon_state = "aspev_delam";
     }
 }
@@ -3706,8 +3707,8 @@ public partial class obj_structure_sign_poster_official_festive : obj_structure_
     // tg: code/game/objects/effects/posters/official.dm:432
     public obj_structure_sign_poster_official_festive()
     {
-        name = "Festive Notice Poster";
-        desc = "A poster that informs of active holidays. None are today, so you should get back to work.";
+        name = Tt.obj_structure_sign_poster_official_festive.Text;
+        desc = Tt.obj_structure_sign_poster_official_festive__desc.Text;
         icon_state = "holiday_none";
     }
 }
@@ -3778,8 +3779,8 @@ public partial class obj_structure_sign_poster_official_boombox : obj_structure_
     // tg: code/game/objects/effects/posters/official.dm:439
     public obj_structure_sign_poster_official_boombox()
     {
-        name = "Boombox";
-        desc = "An outdated poster containing a list of supposed 'kill words' and code phrases. The poster alleges rival corporations use these to remotely deactivate their agents.";
+        name = Tt.obj_structure_sign_poster_official_boombox.Text;
+        desc = Tt.obj_structure_sign_poster_official_boombox__desc.Text;
         icon_state = "boombox";
     }
 }
@@ -3850,8 +3851,8 @@ public partial class obj_structure_sign_poster_official_download : obj_structure
     // tg: code/game/objects/effects/posters/official.dm:446
     public obj_structure_sign_poster_official_download()
     {
-        name = "You Wouldn't Download A Gun";
-        desc = "A poster reminding the crew that corporate secrets should stay in the workplace.";
+        name = Tt.obj_structure_sign_poster_official_download.Text;
+        desc = Tt.obj_structure_sign_poster_official_download__desc.Text;
         icon_state = "download_gun";
     }
 }
@@ -3922,8 +3923,8 @@ public partial class obj_structure_sign_poster_official_mining : obj_structure_s
     // tg: code/game/objects/effects/posters/official.dm:453
     public obj_structure_sign_poster_official_mining()
     {
-        name = "Undiscovered Species";
-        desc = "A poster showing one of the Ash Walker species. We still know very little about them, be a pioneer! When people read this poster they'll feel better!";
+        name = Tt.obj_structure_sign_poster_official_mining.Text;
+        desc = Tt.obj_structure_sign_poster_official_mining__desc.Text;
         icon_state = "ashwalkers";
     }
 }

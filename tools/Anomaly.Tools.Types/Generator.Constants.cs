@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using System.Text.Json;
 
 namespace Anomaly.Tools.Types;
 
@@ -35,7 +34,7 @@ internal sealed partial class Generator
             foreach (Node n in _preorder.Where(Eligible))
             {
                 if (!_emitted.TryGetValue((n, var), out var e)) continue;
-                string encoded = EncodeConstant(e.Value, e.Type);
+                string encoded = HasEntry(var, e.Value) ? "k" : EncodeConstant(e.Value, e.Type);
                 if (encoded == null) continue;
                 rows.Add(index[n].ToString(CultureInfo.InvariantCulture) + "\t" + encoded);
             }
@@ -51,6 +50,7 @@ internal sealed partial class Generator
         var sb = new StringBuilder();
         sb.Append(Header("tg's compile-time var values for T::var reads (types-converter.md 9)"));
         sb.Append(@"using System.Collections.Frozen;
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 using Anomaly.Core.DmShim;
@@ -64,6 +64,29 @@ public static partial class TypeOrder
     // initializer or a constructor assignment), for the classes whose var block is all generated; a class with a
     // hand-written var block, and the shim's types, are stops: there the prototype answers. Decoded once, immutable.
     private static readonly Lazy<ConstantTable> s_constants = new(() => new ConstantTable(EncodedConstants()));
+
+    // The names and descriptions of the types (locale/en/types), by entry name: a row holds only the mark k, so the
+    // table gives the text of the language file, as the class does.
+    private static readonly Lazy<FrozenDictionary<string, TextKey>> s_texts = new(() =>
+        TextKey.All(Array.FindAll(Texts.TextKeyClasses.All, type => type.Name.StartsWith(""types_"", StringComparison.Ordinal))).Values
+            .ToFrozenDictionary(key => key.Id.Substring(key.Id.LastIndexOf('/') + 1), StringComparer.Ordinal));
+
+    // The key of each type's name, by the type's place in Paths: its own entry, else its parent's (a parent comes first).
+    private static readonly Lazy<ImmutableArray<TextKey>> s_nameKeys = new(() =>
+    {
+        var keys = ImmutableArray.CreateBuilder<TextKey>(Paths.Length);
+        for (int i = 0; i < Paths.Length; i++)
+            keys.Add(s_texts.Value.GetValueOrDefault(Paths[i].Substring(1).Replace('/', '-')) ?? (Parents[i] >= 0 ? keys[Parents[i]] : null));
+        return keys.MoveToImmutable();
+    });
+
+    /// <summary>
+    /// The key of the name the type <paramref name=""path""/> has from the nearest type, itself included, whose generated part
+    /// names it; null when there is none. A hand-written class or a var changed at run time may give another name: the
+    /// caller compares the texts.
+    /// </summary>
+    internal static TextKey NameKey(string path)
+        => path != null && s_constants.Value.Index.TryGetValue(path, out int i) ? s_nameKeys.Value[i] : null;
 
     /// <summary>
     /// The compile-time value of <paramref name=""var""/> for the type <paramref name=""path""/>: 1 and the value when the table
@@ -85,7 +108,7 @@ public static partial class TypeOrder
             }
             if (values.TryGetValue(i, out string encoded))
             {
-                value = DecodeConstant(encoded);
+                value = DecodeConstant(encoded, Paths[i], var);
                 return 1;
             }
         }
@@ -112,7 +135,7 @@ public static partial class TypeOrder
         foreach (int i in found) yield return Paths[i];
     }
 
-    private static object DecodeConstant(string encoded)
+    private static object DecodeConstant(string encoded, string path, string var)
     {
         string rest = encoded.Substring(1);
         switch (encoded[0])
@@ -123,6 +146,7 @@ public static partial class TypeOrder
             case 'm': return float.NegativeInfinity;
             case 's': return Unescape(rest);
             case 't': return Dm.text(Unescape(rest));
+            case 'k': return s_texts.Value[path.Substring(1).Replace('/', '-') + (var == ""desc"" ? ""--desc"" : """")].Text;
             case 'r': return Dm.resource(Unescape(rest));
             case 'y': return DmTypes.FromPath(rest);
             default: return null;
@@ -208,20 +232,12 @@ public static partial class TypeOrder
                 if (t.Kind == CsType.K.Object && integral) return "i" + ((long)v.N).ToString(CultureInfo.InvariantCulture);
                 return "f" + v.N.ToString("R", CultureInfo.InvariantCulture);
             case "str":
-                return (CSharpValues.HasMacro(v.S) ? "t" + Escape(TemplateOf(v.S)) : "s" + Escape(v.S));
+                return (CSharpValues.HasMacro(v.S) ? "t" + Escape(CSharpValues.Template(v.S)) : "s" + Escape(v.S));
             case "proc": return "s" + Escape(v.S);
             case "res": return "r" + Escape(v.S);
             case "type": return "y" + v.S;
             default: return null; // lists and objects are runtime-initialized: never in a constructor
         }
-    }
-
-    // The Dm.text template of a text with OpenDream's macro characters (CSharpValues.Text without the C# literal).
-    private static string TemplateOf(string s)
-    {
-        string literal = CSharpValues.Text(s); // Dm.text("...")
-        string inner = literal.Substring("Dm.text(".Length, literal.Length - "Dm.text(".Length - 1);
-        return JsonSerializer.Deserialize<string>(inner);
     }
 
     private static string Escape(string s)

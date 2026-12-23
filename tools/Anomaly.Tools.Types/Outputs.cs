@@ -11,16 +11,16 @@ internal sealed class Outputs
 
     private static readonly UTF8Encoding Utf8 = new(encoderShouldEmitUTF8Identifier: false);
 
-    /// <summary>Directories whose every file the tool owns: a file there that it did not produce is deleted.</summary>
-    private static readonly string[] OwnedDirectories = { Generator.TypesDir, Generator.LivePartialDir };
+    /// <summary>Directories whose every file of a kind the tool owns: a file there that it did not produce is deleted.</summary>
+    private static readonly (string Dir, string Files)[] OwnedDirectories = { (Generator.TypesDir, "*.g.cs"), (Generator.LivePartialDir, "*.g.cs"), (TypeTexts.Dir, "*.ftl") };
 
     private IEnumerable<string> Stale(string repo)
     {
-        foreach (string dir in OwnedDirectories)
+        foreach (var (dir, files) in OwnedDirectories)
         {
             string full = Path.Combine(repo, dir);
             if (!Directory.Exists(full)) continue;
-            foreach (string f in Directory.EnumerateFiles(full, "*.g.cs", SearchOption.AllDirectories))
+            foreach (string f in Directory.EnumerateFiles(full, files, SearchOption.AllDirectories))
             {
                 string rel = Path.GetRelativePath(repo, f).Replace('\\', '/');
                 if (!Files.ContainsKey(rel)) yield return rel;
@@ -57,7 +57,9 @@ internal sealed class Outputs
         {
             string full = Path.Combine(repo, rel);
             if (!File.Exists(full)) { diffs.Add("missing: " + rel); continue; }
-            if (!File.ReadAllBytes(full).AsSpan().SequenceEqual(Utf8.GetBytes(text))) diffs.Add("differs: " + rel);
+            if (rel.StartsWith(TypeTexts.Dir + "/", StringComparison.Ordinal))
+                diffs.AddRange(TypeTexts.Differences(text, File.ReadAllText(full)).Select(d => $"differs: {rel}: {d}"));
+            else if (!File.ReadAllBytes(full).AsSpan().SequenceEqual(Utf8.GetBytes(text))) diffs.Add("differs: " + rel);
         }
         foreach (string rel in Stale(repo)) diffs.Add("stale: " + rel);
         foreach (string d in diffs.Take(50)) log.WriteLine(d);

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_window;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,8 +34,8 @@ public partial class obj_structure_window
     // tg: code/game/objects/structures/window.dm:2
     public obj_structure_window()
     {
-        name = "window";
-        desc = "A directional window.";
+        name = Tt.obj_structure_window.Text;
+        desc = Tt.obj_structure_window__desc.Text;
         icon_state = "window";
         density = 1;
         layer = 3.2f;
@@ -206,8 +207,8 @@ public partial class obj_structure_window_reinforced
     // tg: code/game/objects/structures/window.dm:495
     public obj_structure_window_reinforced()
     {
-        name = "reinforced window";
-        desc = "A window that is reinforced with metal rods.";
+        name = Tt.obj_structure_window_reinforced.Text;
+        desc = Tt.obj_structure_window_reinforced__desc.Text;
         icon_state = "rwindow";
         reinf = 1;
         heat_resistance = 1600;
@@ -374,8 +375,8 @@ public partial class obj_structure_window_reinforced_plasma
     // tg: code/game/objects/structures/window.dm:698
     public obj_structure_window_reinforced_plasma()
     {
-        name = "reinforced plasma window";
-        desc = "A window made out of a plasma-silicate alloy and a rod matrix. It looks hopelessly tough to break and is most likely nigh fireproof.";
+        name = Tt.obj_structure_window_reinforced_plasma.Text;
+        desc = Tt.obj_structure_window_reinforced_plasma__desc.Text;
         icon_state = "plasmarwindow";
         reinf = 1;
         heat_resistance = 50000;
@@ -519,8 +520,8 @@ public partial class obj_structure_window_reinforced_plasma_plastitanium : obj_s
     // tg: code/game/objects/structures/window.dm:950
     public obj_structure_window_reinforced_plasma_plastitanium()
     {
-        name = "plastitanium window";
-        desc = "A durable looking window made of an alloy of plasma and titanium.";
+        name = Tt.obj_structure_window_reinforced_plasma_plastitanium.Text;
+        desc = Tt.obj_structure_window_reinforced_plasma_plastitanium__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/plastitanium_window.dmi");
         icon_state = "plastitanium_window-0";
         base_icon_state = "plastitanium_window";
@@ -562,7 +563,7 @@ public partial class obj_structure_window_reinforced_plasma_plastitanium_indestr
     // tg: code/game/objects/structures/window.dm:978
     public obj_structure_window_reinforced_plasma_plastitanium_indestructible()
     {
-        desc = "A durable looking window made of an alloy of plasma and titanium.";
+        desc = Tt.obj_structure_window_reinforced_plasma_plastitanium_indestructible__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/plastitanium_window.dmi");
         icon_state = "plastitanium_window-0";
         base_icon_state = "plastitanium_window";
@@ -581,7 +582,7 @@ public partial class obj_structure_window_reinforced_plasma_plastitanium_indestr
         glass_amount = 2;
         rad_insulation = 0.5f;
         glass_material_datum = typeof(datum_material_alloy_plastitaniumglass);
-        name = "hardened shuttle window";
+        name = Tt.obj_structure_window_reinforced_plasma_plastitanium_indestructible.Text;
         flags_1 = 8;
         resistance_flags = 115;
     }
@@ -606,7 +607,7 @@ public partial class obj_structure_window_reinforced_tinted : obj_structure_wind
     // tg: code/game/objects/structures/window.dm:729
     public obj_structure_window_reinforced_tinted()
     {
-        name = "tinted window";
+        name = Tt.obj_structure_window_reinforced_tinted.Text;
         icon_state = "twindow";
     }
 }
@@ -681,7 +682,7 @@ public partial class obj_structure_window_reinforced_tinted_frosted : obj_struct
     // tg: code/game/objects/structures/window.dm:735
     public obj_structure_window_reinforced_tinted_frosted()
     {
-        name = "frosted window";
+        name = Tt.obj_structure_window_reinforced_tinted_frosted.Text;
         icon_state = "fwindow";
     }
 }
@@ -777,8 +778,8 @@ public partial class obj_structure_window_reinforced_fulltile
     // tg: code/game/objects/structures/window.dm:803
     public obj_structure_window_reinforced_fulltile()
     {
-        name = "full tile reinforced window";
-        desc = "A full tile window that is reinforced with metal rods.";
+        name = Tt.obj_structure_window_reinforced_fulltile.Text;
+        desc = Tt.obj_structure_window_reinforced_fulltile__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/reinforced_window.dmi");
         icon_state = "reinforced_window-0";
         base_icon_state = "reinforced_window";
@@ -835,7 +836,7 @@ public partial class obj_structure_window_reinforced_fulltile_indestructible : o
     // tg: code/modules/awaymissions/mission_code/murderdome.dm:3
     public obj_structure_window_reinforced_fulltile_indestructible()
     {
-        name = "robust window";
+        name = Tt.obj_structure_window_reinforced_fulltile_indestructible.Text;
         move_resist = 30000;
         flags_1 = 8;
         resistance_flags = 115;
@@ -849,8 +850,8 @@ public partial class obj_structure_window_reinforced_shuttle
     // tg: code/game/objects/structures/window.dm:851
     public obj_structure_window_reinforced_shuttle()
     {
-        name = "shuttle window";
-        desc = "A reinforced, air-locked pod window.";
+        name = Tt.obj_structure_window_reinforced_shuttle.Text;
+        desc = Tt.obj_structure_window_reinforced_shuttle__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/shuttle_window.dmi");
         icon_state = "shuttle_window-0";
         base_icon_state = "shuttle_window";
@@ -904,7 +905,7 @@ public partial class obj_structure_window_reinforced_shuttle_indestructible
     // tg: code/game/objects/structures/window.dm:892
     public obj_structure_window_reinforced_shuttle_indestructible()
     {
-        name = "hardened shuttle window";
+        name = Tt.obj_structure_window_reinforced_shuttle_indestructible.Text;
         flags_1 = 8;
         resistance_flags = 115;
     }
@@ -917,7 +918,7 @@ public partial class obj_structure_window_reinforced_shuttle_survival_pod : obj_
     // tg: code/game/objects/structures/window.dm:922
     public obj_structure_window_reinforced_shuttle_survival_pod()
     {
-        name = "pod window";
+        name = Tt.obj_structure_window_reinforced_shuttle_survival_pod.Text;
         icon = Dm.resource("icons/obj/smooth_structures/pod_window.dmi");
         icon_state = "pod_window-0";
         base_icon_state = "pod_window";
@@ -949,8 +950,8 @@ public partial class obj_structure_window_reinforced_titanium : obj_structure_wi
     // tg: code/game/objects/structures/window.dm:904
     public obj_structure_window_reinforced_titanium()
     {
-        name = "shuttle window";
-        desc = "A reinforced, air-locked pod window.";
+        name = Tt.obj_structure_window_reinforced_titanium.Text;
+        desc = Tt.obj_structure_window_reinforced_titanium__desc.Text;
         icon_state = "titanium_window";
         armor_type = typeof(datum_armor_reinforced_shuttle);
         receive_ricochet_chance_mod = 1.2f;
@@ -1047,7 +1048,7 @@ public partial class obj_structure_window_reinforced_survival_pod : obj_structur
     // tg: code/game/objects/structures/window.dm:938
     public obj_structure_window_reinforced_survival_pod()
     {
-        name = "pod window";
+        name = Tt.obj_structure_window_reinforced_survival_pod.Text;
         icon_state = "plastitanium_window";
         glass_type = typeof(obj_item_stack_sheet_plastitaniumglass);
         glass_material_datum = typeof(datum_material_alloy_plastitaniumglass);
@@ -1136,8 +1137,8 @@ public partial class obj_structure_window_plasma
     // tg: code/game/objects/structures/window.dm:668
     public obj_structure_window_plasma()
     {
-        name = "plasma window";
-        desc = "A window made out of a plasma-silicate alloy. It looks insanely tough to break and burn through.";
+        name = Tt.obj_structure_window_plasma.Text;
+        desc = Tt.obj_structure_window_plasma__desc.Text;
         icon_state = "plasmawindow";
         reinf = 0;
         heat_resistance = 25000;
@@ -1277,8 +1278,8 @@ public partial class obj_structure_window_fulltile
     // tg: code/game/objects/structures/window.dm:743
     public obj_structure_window_fulltile()
     {
-        name = "full tile window";
-        desc = "A full tile window.";
+        name = Tt.obj_structure_window_fulltile.Text;
+        desc = Tt.obj_structure_window_fulltile__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/window.dmi");
         icon_state = "window-0";
         base_icon_state = "window";
@@ -1320,8 +1321,8 @@ public partial class obj_structure_window_fulltile_voidwalker
     // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:2
     public obj_structure_window_fulltile_voidwalker()
     {
-        name = "void-smeared window";
-        desc = "This window darkens the view of the other side, to the point that nothing but the glow of the stars can be made out. Nothing reflects in the pane.";
+        name = Tt.obj_structure_window_fulltile_voidwalker.Text;
+        desc = Tt.obj_structure_window_fulltile_voidwalker__desc.Text;
         max_integrity = 75;
     }
 }
@@ -1333,8 +1334,8 @@ public partial class obj_structure_window_paperframe
     // tg: code/game/objects/structures/window.dm:1013
     public obj_structure_window_paperframe()
     {
-        name = "paper frame";
-        desc = "A fragile separator made of thin wood and paper.";
+        name = Tt.obj_structure_window_paperframe.Text;
+        desc = Tt.obj_structure_window_paperframe__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/paperframes.dmi");
         icon_state = "paperframes-0";
         base_icon_state = "paperframes";
@@ -1367,8 +1368,8 @@ public partial class obj_structure_window_bronze : obj_structure_window
     // tg: code/game/objects/structures/window.dm:1099
     public obj_structure_window_bronze()
     {
-        name = "brass window";
-        desc = "A paper-thin pane of translucent yet reinforced brass. Nevermind, this is just weak bronze!";
+        name = Tt.obj_structure_window_bronze.Text;
+        desc = Tt.obj_structure_window_bronze__desc.Text;
         icon_state = "clockworkwindow";
         glass_type = typeof(obj_item_stack_sheet_bronze);
     }
@@ -1501,8 +1502,8 @@ public partial class obj_structure_window_cult : obj_structure_window
     // tg: code/game/objects/structures/window.dm:1128
     public obj_structure_window_cult()
     {
-        name = "runed window";
-        desc = "A frame of runed metal projecting an arcane blood-red force field, that looks sort of like a window. Peculiar.";
+        name = Tt.obj_structure_window_cult.Text;
+        desc = Tt.obj_structure_window_cult__desc.Text;
         icon_state = "runedwindow";
         glass_type = typeof(obj_item_stack_sheet_runed_metal);
     }

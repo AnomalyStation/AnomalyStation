@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_food_grown;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class obj_item_food_grown_banana
     public obj_item_food_grown_banana()
     {
         seed = typeof(obj_item_seeds_banana);
-        name = "banana";
-        desc = "It's an excellent prop for a clown.";
+        name = Tt.obj_item_food_grown_banana.Text;
+        desc = Tt.obj_item_food_grown_banana__desc.Text;
         icon_state = "banana";
         inhand_icon_state = "banana_peel";
         trash_type = typeof(obj_item_grown_bananapeel);
@@ -73,8 +74,8 @@ public partial class obj_item_food_grown_banana_mime : obj_item_food_grown_banan
     public obj_item_food_grown_banana_mime()
     {
         seed = typeof(obj_item_seeds_banana_mime);
-        name = "mimana";
-        desc = "It's an excellent prop for a mime.";
+        name = Tt.obj_item_food_grown_banana_mime.Text;
+        desc = Tt.obj_item_food_grown_banana_mime__desc.Text;
         icon_state = "mimana";
         trash_type = typeof(obj_item_grown_bananapeel_mimanapeel);
         distill_reagent = typeof(datum_reagent_consumable_ethanol_silencer);
@@ -89,7 +90,7 @@ public partial class obj_item_food_grown_banana_bluespace : obj_item_food_grown_
     public obj_item_food_grown_banana_bluespace()
     {
         seed = typeof(obj_item_seeds_banana_bluespace);
-        name = "bluespace banana";
+        name = Tt.obj_item_food_grown_banana_bluespace.Text;
         icon_state = "bluenana";
         inhand_icon_state = "bluespace_peel";
         trash_type = typeof(obj_item_grown_bananapeel_bluespace);
@@ -114,8 +115,8 @@ public partial class obj_item_food_grown_banana_bunch
     // tg: code/modules/hydroponics/grown/banana.dm:162
     public obj_item_food_grown_banana_bunch()
     {
-        name = "banana bunch";
-        desc = "An exquisite bunch of bananas. The almost otherwordly plumpness steers the mind any discerning entertainer towards the divine.";
+        name = Tt.obj_item_food_grown_banana_bunch.Text;
+        desc = Tt.obj_item_food_grown_banana_bunch__desc.Text;
         icon_state = "banana_bunch";
         bite_consumption_mod = 4;
     }
@@ -128,7 +129,7 @@ public partial class obj_item_food_grown_banana_bunch_monkeybomb
     // tg: code/modules/hydroponics/grown/banana.dm:195
     public obj_item_food_grown_banana_bunch_monkeybomb()
     {
-        desc = "Am exquisite bunch of bananas. Their otherwordly plumpness seems to be hiding something.";
+        desc = Tt.obj_item_food_grown_banana_bunch_monkeybomb__desc.Text;
     }
 }
 
@@ -139,8 +140,8 @@ public partial class obj_item_food_grown_flower : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/flowers.dm:3
     public obj_item_food_grown_flower()
     {
-        name = "Flower";
-        desc = "By any other name...? This doesn't look right, you should tell someone about this.";
+        name = Tt.obj_item_food_grown_flower.Text;
+        desc = Tt.obj_item_food_grown_flower__desc.Text;
         icon_state = "rose";
         abstract_type = typeof(obj_item_food_grown_flower);
         foodtypes = 2;
@@ -156,8 +157,8 @@ public partial class obj_item_food_grown_flower_poppy : obj_item_food_grown_flow
     public obj_item_food_grown_flower_poppy()
     {
         seed = typeof(obj_item_seeds_poppy);
-        name = "poppy";
-        desc = "Long-used as a symbol of rest, peace, and death.";
+        name = Tt.obj_item_food_grown_flower_poppy.Text;
+        desc = Tt.obj_item_food_grown_flower_poppy__desc.Text;
         icon_state = "poppy";
         slot_flags = 64;
         alternate_worn_layer = 2.3f;
@@ -176,8 +177,8 @@ public partial class obj_item_food_grown_flower_poppy_blessed
     // tg: code/modules/antagonists/heretic/items/blessed_poppy.dm:2
     public obj_item_food_grown_flower_poppy_blessed()
     {
-        name = "blessed poppy";
-        desc = "A strange poppy flower, one that has never seen the light of day.";
+        name = Tt.obj_item_food_grown_flower_poppy_blessed.Text;
+        desc = Tt.obj_item_food_grown_flower_poppy_blessed__desc.Text;
         icon_state = "/obj/item/food/grown/flower/poppy/blessed";
         post_init_icon_state = "map_flower";
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
@@ -195,8 +196,8 @@ public partial class obj_item_food_grown_flower_poppy_lily : obj_item_food_grown
     public obj_item_food_grown_flower_poppy_lily()
     {
         seed = typeof(obj_item_seeds_poppy_lily);
-        name = "lily";
-        desc = "A beautiful white flower.";
+        name = Tt.obj_item_food_grown_flower_poppy_lily.Text;
+        desc = Tt.obj_item_food_grown_flower_poppy_lily__desc.Text;
         icon_state = "lily";
     }
 }
@@ -209,8 +210,8 @@ public partial class obj_item_food_grown_flower_poppy_geranium : obj_item_food_g
     public obj_item_food_grown_flower_poppy_geranium()
     {
         seed = typeof(obj_item_seeds_poppy_geranium);
-        name = "geranium";
-        desc = "A beautiful blue flower.";
+        name = Tt.obj_item_food_grown_flower_poppy_geranium.Text;
+        desc = Tt.obj_item_food_grown_flower_poppy_geranium__desc.Text;
         icon_state = "geranium";
     }
 }
@@ -223,8 +224,8 @@ public partial class obj_item_food_grown_flower_poppy_geranium_fraxinella : obj_
     public obj_item_food_grown_flower_poppy_geranium_fraxinella()
     {
         seed = typeof(obj_item_seeds_poppy_geranium_fraxinella);
-        name = "fraxinella";
-        desc = "A beautiful light pink flower.";
+        name = Tt.obj_item_food_grown_flower_poppy_geranium_fraxinella.Text;
+        desc = Tt.obj_item_food_grown_flower_poppy_geranium_fraxinella__desc.Text;
         icon_state = "fraxinella";
         distill_reagent = typeof(datum_reagent_ash);
     }
@@ -238,8 +239,8 @@ public partial class obj_item_food_grown_flower_trumpet : obj_item_food_grown_fl
     public obj_item_food_grown_flower_trumpet()
     {
         seed = typeof(obj_item_seeds_poppy_lily_trumpet);
-        name = "spaceman's trumpet";
-        desc = "A vivid flower that smells faintly of freshly cut grass. Touching the flower seems to stain the skin some time after contact, yet most other surfaces seem to be unaffected by this phenomenon.";
+        name = Tt.obj_item_food_grown_flower_trumpet.Text;
+        desc = Tt.obj_item_food_grown_flower_trumpet__desc.Text;
         icon_state = "spacemanstrumpet";
         bite_consumption_mod = 2;
     }
@@ -253,8 +254,8 @@ public partial class obj_item_food_grown_flower_harebell : obj_item_food_grown_f
     public obj_item_food_grown_flower_harebell()
     {
         seed = typeof(obj_item_seeds_harebell);
-        name = "harebell";
-        desc = "\"I'll sweeten thy sad grave: thou shalt not lack the flower that's like thy face, pale primrose, nor the azured hare-bell, like thy veins; no, nor the leaf of eglantine, whom not to slander, out-sweeten'd not thy breath.\"";
+        name = Tt.obj_item_food_grown_flower_harebell.Text;
+        desc = Tt.obj_item_food_grown_flower_harebell__desc.Text;
         icon_state = "harebell";
         slot_flags = 64;
         alternate_worn_layer = 2.3f;
@@ -271,8 +272,8 @@ public partial class obj_item_food_grown_flower_sunflower
     public obj_item_food_grown_flower_sunflower()
     {
         seed = typeof(obj_item_seeds_sunflower);
-        name = "sunflower";
-        desc = "It's beautiful! A certain person might beat you to death if you trample these.";
+        name = Tt.obj_item_food_grown_flower_sunflower.Text;
+        desc = Tt.obj_item_food_grown_flower_sunflower__desc.Text;
         icon_state = "sunflower";
         inhand_icon_state = "sunflower";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/plants_lefthand.dmi");
@@ -296,8 +297,8 @@ public partial class obj_item_food_grown_flower_moonflower : obj_item_food_grown
     public obj_item_food_grown_flower_moonflower()
     {
         seed = typeof(obj_item_seeds_sunflower_moonflower);
-        name = "moonflower";
-        desc = "Store in a location at least 50 yards away from werewolves.";
+        name = Tt.obj_item_food_grown_flower_moonflower.Text;
+        desc = Tt.obj_item_food_grown_flower_moonflower__desc.Text;
         icon_state = "moonflower";
         inhand_icon_state = "moonflower";
         slot_flags = 64;
@@ -314,8 +315,8 @@ public partial class obj_item_food_grown_flower_rose
     public obj_item_food_grown_flower_rose()
     {
         seed = typeof(obj_item_seeds_rose);
-        name = Dm.text("\\improper rose");
-        desc = "The classic fleur d'amour - flower of love. Watch for its thorns!";
+        name = Tt.obj_item_food_grown_flower_rose.Text;
+        desc = Tt.obj_item_food_grown_flower_rose__desc.Text;
         base_icon_state = "rose";
         icon_state = "rose";
         inhand_icon_state = "rose";
@@ -337,8 +338,8 @@ public partial class obj_item_food_grown_flower_rainbow_flower
     public obj_item_food_grown_flower_rainbow_flower()
     {
         seed = typeof(obj_item_seeds_rainbow_bunch);
-        name = "rainbow flower";
-        desc = "A beautiful flower capable of being used for most dyeing processes.";
+        name = Tt.obj_item_food_grown_flower_rainbow_flower.Text;
+        desc = Tt.obj_item_food_grown_flower_rainbow_flower__desc.Text;
         slot_flags = 64;
         alternate_worn_layer = 2.3f;
         force = 0;
@@ -371,8 +372,8 @@ public partial class obj_item_food_grown_aloe
     public obj_item_food_grown_aloe()
     {
         seed = typeof(obj_item_seeds_aloe);
-        name = "aloe";
-        desc = "Cut leaves from the aloe plant.";
+        name = Tt.obj_item_food_grown_aloe.Text;
+        desc = Tt.obj_item_food_grown_aloe__desc.Text;
         icon_state = "aloe";
         bite_consumption_mod = 3;
         foodtypes = 2;
@@ -388,8 +389,8 @@ public partial class obj_item_food_grown_ambrosia : obj_item_food_grown
     public obj_item_food_grown_ambrosia()
     {
         seed = typeof(obj_item_seeds_ambrosia);
-        name = "ambrosia branch";
-        desc = "This is a plant.";
+        name = Tt.obj_item_food_grown_ambrosia.Text;
+        desc = Tt.obj_item_food_grown_ambrosia__desc.Text;
         icon_state = "ambrosiavulgaris";
         slot_flags = 64;
         bite_consumption_mod = 3;
@@ -412,8 +413,8 @@ public partial class obj_item_food_grown_ambrosia_vulgaris : obj_item_food_grown
     public obj_item_food_grown_ambrosia_vulgaris()
     {
         seed = typeof(obj_item_seeds_ambrosia);
-        name = "ambrosia vulgaris branch";
-        desc = "This is a plant containing various healing chemicals.";
+        name = Tt.obj_item_food_grown_ambrosia_vulgaris.Text;
+        desc = Tt.obj_item_food_grown_ambrosia_vulgaris__desc.Text;
         wine_power = 30;
     }
 }
@@ -426,8 +427,8 @@ public partial class obj_item_food_grown_ambrosia_deus : obj_item_food_grown_amb
     public obj_item_food_grown_ambrosia_deus()
     {
         seed = typeof(obj_item_seeds_ambrosia_deus);
-        name = "ambrosia deus branch";
-        desc = "Eating this makes you feel immortal!";
+        name = Tt.obj_item_food_grown_ambrosia_deus.Text;
+        desc = Tt.obj_item_food_grown_ambrosia_deus__desc.Text;
         icon_state = "ambrosiadeus";
         wine_power = 50;
     }
@@ -440,8 +441,8 @@ public partial class obj_item_food_grown_ambrosia_gaia : obj_item_food_grown_amb
     // tg: code/modules/hydroponics/grown/ambrosia.dm:72
     public obj_item_food_grown_ambrosia_gaia()
     {
-        name = "ambrosia gaia branch";
-        desc = "Eating this <i>makes</i> you immortal.";
+        name = Tt.obj_item_food_grown_ambrosia_gaia.Text;
+        desc = Tt.obj_item_food_grown_ambrosia_gaia__desc.Text;
         icon_state = "ambrosia_gaia";
         light_system = 2;
         light_range = 3;
@@ -465,8 +466,8 @@ public partial class obj_item_food_grown_apple
     public obj_item_food_grown_apple()
     {
         seed = typeof(obj_item_seeds_apple);
-        name = "apple";
-        desc = "It's a little piece of Eden.";
+        name = Tt.obj_item_food_grown_apple.Text;
+        desc = Tt.obj_item_food_grown_apple__desc.Text;
         icon_state = "apple";
         foodtypes = 32;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_hcider);
@@ -488,8 +489,8 @@ public partial class obj_item_food_grown_apple_gold
     public obj_item_food_grown_apple_gold()
     {
         seed = typeof(obj_item_seeds_apple_gold);
-        name = "golden apple";
-        desc = "Emblazoned upon the apple is the word 'Kallisti'.";
+        name = Tt.obj_item_food_grown_apple_gold.Text;
+        desc = Tt.obj_item_food_grown_apple_gold__desc.Text;
         icon_state = "goldapple";
         distill_reagent = null;
         wine_power = 50;
@@ -504,8 +505,8 @@ public partial class obj_item_food_grown_soybeans
     public obj_item_food_grown_soybeans()
     {
         seed = typeof(obj_item_seeds_soya);
-        name = "soybeans";
-        desc = "It's pretty bland, but oh the possibilities...";
+        name = Tt.obj_item_food_grown_soybeans.Text;
+        desc = Tt.obj_item_food_grown_soybeans__desc.Text;
         gender = "plural";
         icon_state = "soybeans";
         foodtypes = 2;
@@ -528,8 +529,8 @@ public partial class obj_item_food_grown_koibeans
     public obj_item_food_grown_koibeans()
     {
         seed = typeof(obj_item_seeds_soya_koi);
-        name = "koibean";
-        desc = "Something about these seems fishy, they seem really soft, almost squeezable!";
+        name = Tt.obj_item_food_grown_koibeans.Text;
+        desc = Tt.obj_item_food_grown_koibeans__desc.Text;
         icon_state = "koibeans";
         foodtypes = 2;
         wine_power = 40;
@@ -551,8 +552,8 @@ public partial class obj_item_food_grown_butterbeans
     public obj_item_food_grown_butterbeans()
     {
         seed = typeof(obj_item_seeds_soya_butter);
-        name = "butterbean";
-        desc = "Soft, creamy and milky... You could almost smear them over toast.";
+        name = Tt.obj_item_food_grown_butterbeans.Text;
+        desc = Tt.obj_item_food_grown_butterbeans__desc.Text;
         icon_state = "butterbeans";
         foodtypes = 66;
         distill_reagent = typeof(datum_reagent_consumable_yoghurt);
@@ -574,8 +575,8 @@ public partial class obj_item_food_grown_greenbeans : obj_item_food_grown
     public obj_item_food_grown_greenbeans()
     {
         seed = typeof(obj_item_seeds_greenbean);
-        name = "green beans";
-        desc = "Simple and healthy, what more do you need?";
+        name = Tt.obj_item_food_grown_greenbeans.Text;
+        desc = Tt.obj_item_food_grown_greenbeans__desc.Text;
         gender = "plural";
         icon_state = "greenbean";
         foodtypes = 32;
@@ -597,8 +598,8 @@ public partial class obj_item_food_grown_jumpingbeans : obj_item_food_grown
     public obj_item_food_grown_jumpingbeans()
     {
         seed = typeof(obj_item_seeds_greenbean_jump);
-        name = "jumping bean";
-        desc = "Umm, what's causing it to move like that?";
+        name = Tt.obj_item_food_grown_jumpingbeans.Text;
+        desc = Tt.obj_item_food_grown_jumpingbeans__desc.Text;
         icon_state = "jumpingbean";
         foodtypes = 262176;
     }
@@ -619,8 +620,8 @@ public partial class obj_item_food_grown_berries
     public obj_item_food_grown_berries()
     {
         seed = typeof(obj_item_seeds_berry);
-        name = "bunch of berries";
-        desc = "Nutritious!";
+        name = Tt.obj_item_food_grown_berries.Text;
+        desc = Tt.obj_item_food_grown_berries__desc.Text;
         icon_state = "berrypile";
         gender = "plural";
         foodtypes = 32;
@@ -643,8 +644,8 @@ public partial class obj_item_food_grown_berries_poison
     public obj_item_food_grown_berries_poison()
     {
         seed = typeof(obj_item_seeds_berry_poison);
-        name = "bunch of poison-berries";
-        desc = "Taste so good, you might die!";
+        name = Tt.obj_item_food_grown_berries_poison.Text;
+        desc = Tt.obj_item_food_grown_berries_poison__desc.Text;
         icon_state = "poisonberrypile";
         bite_consumption_mod = 3;
         foodtypes = 2080;
@@ -668,8 +669,8 @@ public partial class obj_item_food_grown_berries_death
     public obj_item_food_grown_berries_death()
     {
         seed = typeof(obj_item_seeds_berry_death);
-        name = "bunch of death-berries";
-        desc = "Taste so good, you will die!";
+        name = Tt.obj_item_food_grown_berries_death.Text;
+        desc = Tt.obj_item_food_grown_berries_death__desc.Text;
         icon_state = "deathberrypile";
         bite_consumption_mod = 3;
         foodtypes = 2080;
@@ -693,8 +694,8 @@ public partial class obj_item_food_grown_berries_glow : obj_item_food_grown_berr
     public obj_item_food_grown_berries_glow()
     {
         seed = typeof(obj_item_seeds_berry_glow);
-        name = "bunch of glow-berries";
-        desc = "Nutritious!";
+        name = Tt.obj_item_food_grown_berries_glow.Text;
+        desc = Tt.obj_item_food_grown_berries_glow__desc.Text;
         bite_consumption_mod = 3;
         icon_state = "glowberrypile";
         foodtypes = 32;
@@ -718,8 +719,8 @@ public partial class obj_item_food_grown_grapes
     public obj_item_food_grown_grapes()
     {
         seed = typeof(obj_item_seeds_grape);
-        name = "bunch of grapes";
-        desc = "Nutritious!";
+        name = Tt.obj_item_food_grown_grapes.Text;
+        desc = Tt.obj_item_food_grown_grapes__desc.Text;
         icon_state = "grapes";
         bite_consumption_mod = 2;
         foodtypes = 32;
@@ -742,7 +743,7 @@ public partial class obj_item_food_grown_grapes_green : obj_item_food_grown_grap
     public obj_item_food_grown_grapes_green()
     {
         seed = typeof(obj_item_seeds_grape_green);
-        name = "bunch of green grapes";
+        name = Tt.obj_item_food_grown_grapes_green.Text;
         icon_state = "greengrapes";
         bite_consumption_mod = 3;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_cognac);
@@ -764,8 +765,8 @@ public partial class obj_item_food_grown_toechtauese
     public obj_item_food_grown_toechtauese()
     {
         seed = typeof(obj_item_seeds_toechtauese);
-        name = "töchtaüse berries";
-        desc = "A branch with töchtaüse berries on it. They're a favourite on the Mothic Fleet, but not in this form.";
+        name = Tt.obj_item_food_grown_toechtauese.Text;
+        desc = Tt.obj_item_food_grown_toechtauese__desc.Text;
         icon_state = "toechtauese_branch";
         foodtypes = 32;
         distill_reagent = typeof(datum_reagent_toxin_itching_powder);
@@ -787,8 +788,8 @@ public partial class obj_item_food_grown_lanternfruit : obj_item_food_grown
     public obj_item_food_grown_lanternfruit()
     {
         seed = typeof(obj_item_seeds_lanternfruit);
-        name = "lanternfruits";
-        desc = "A softly glowing fruit with a handle-shaped stem, an Ethereal favorite!";
+        name = Tt.obj_item_food_grown_lanternfruit.Text;
+        desc = Tt.obj_item_food_grown_lanternfruit__desc.Text;
         icon_state = "lanternfruit";
         foodtypes = 32;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_wine_voltaic);
@@ -811,8 +812,8 @@ public partial class obj_item_food_grown_cannabis : obj_item_food_grown
     {
         seed = typeof(obj_item_seeds_cannabis);
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
-        name = "cannabis leaf";
-        desc = "Recently legalized in most galaxies.";
+        name = Tt.obj_item_food_grown_cannabis.Text;
+        desc = Tt.obj_item_food_grown_cannabis__desc.Text;
         icon_state = "cannabis";
         bite_consumption_mod = 4;
         foodtypes = 2;
@@ -835,8 +836,8 @@ public partial class obj_item_food_grown_cannabis_rainbow : obj_item_food_grown_
     public obj_item_food_grown_cannabis_rainbow()
     {
         seed = typeof(obj_item_seeds_cannabis_rainbow);
-        name = "rainbow cannabis leaf";
-        desc = "Is it supposed to be glowing like that...?";
+        name = Tt.obj_item_food_grown_cannabis_rainbow.Text;
+        desc = Tt.obj_item_food_grown_cannabis_rainbow__desc.Text;
         icon_state = "megacannabis";
         wine_power = 60;
     }
@@ -850,8 +851,8 @@ public partial class obj_item_food_grown_cannabis_death : obj_item_food_grown_ca
     public obj_item_food_grown_cannabis_death()
     {
         seed = typeof(obj_item_seeds_cannabis_death);
-        name = "death cannabis leaf";
-        desc = "Looks a bit dark. Oh well.";
+        name = Tt.obj_item_food_grown_cannabis_death.Text;
+        desc = Tt.obj_item_food_grown_cannabis_death__desc.Text;
         icon_state = "blackcannabis";
         wine_power = 40;
     }
@@ -865,8 +866,8 @@ public partial class obj_item_food_grown_cannabis_white : obj_item_food_grown_ca
     public obj_item_food_grown_cannabis_white()
     {
         seed = typeof(obj_item_seeds_cannabis_white);
-        name = "white cannabis leaf";
-        desc = "It feels smooth and nice to the touch.";
+        name = Tt.obj_item_food_grown_cannabis_white.Text;
+        desc = Tt.obj_item_food_grown_cannabis_white__desc.Text;
         icon_state = "whitecannabis";
         wine_power = 10;
     }
@@ -880,8 +881,8 @@ public partial class obj_item_food_grown_cannabis_ultimate : obj_item_food_grown
     public obj_item_food_grown_cannabis_ultimate()
     {
         seed = typeof(obj_item_seeds_cannabis_ultimate);
-        name = "omega cannabis leaf";
-        desc = "You feel dizzy looking at it. What the fuck?";
+        name = Tt.obj_item_food_grown_cannabis_ultimate.Text;
+        desc = Tt.obj_item_food_grown_cannabis_ultimate__desc.Text;
         icon_state = "ocannabis";
         bite_consumption_mod = 2;
         wine_power = 90;
@@ -896,8 +897,8 @@ public partial class obj_item_food_grown_cannabis_anti
     public obj_item_food_grown_cannabis_anti()
     {
         seed = typeof(obj_item_seeds_cannabis_anti);
-        name = "anti cannabis leaf";
-        desc = "You feel normal looking at it. What the fuck?";
+        name = Tt.obj_item_food_grown_cannabis_anti.Text;
+        desc = Tt.obj_item_food_grown_cannabis_anti__desc.Text;
         icon_state = "ocannabis";
     }
 }
@@ -910,8 +911,8 @@ public partial class obj_item_food_grown_wheat
     public obj_item_food_grown_wheat()
     {
         seed = typeof(obj_item_seeds_wheat);
-        name = "wheat";
-        desc = "Sigh... wheat... a-grain?";
+        name = Tt.obj_item_food_grown_wheat.Text;
+        desc = Tt.obj_item_food_grown_wheat__desc.Text;
         gender = "plural";
         icon_state = "wheat";
         bite_consumption_mod = 0.5f;
@@ -937,8 +938,8 @@ public partial class obj_item_food_grown_oat
     public obj_item_food_grown_oat()
     {
         seed = typeof(obj_item_seeds_wheat_oat);
-        name = "oat";
-        desc = "Eat oats, do squats.";
+        name = Tt.obj_item_food_grown_oat.Text;
+        desc = Tt.obj_item_food_grown_oat__desc.Text;
         gender = "plural";
         icon_state = "oat";
         bite_consumption_mod = 0.5f;
@@ -962,8 +963,8 @@ public partial class obj_item_food_grown_rice
     public obj_item_food_grown_rice()
     {
         seed = typeof(obj_item_seeds_wheat_rice);
-        name = "rice";
-        desc = "Rice to meet you.";
+        name = Tt.obj_item_food_grown_rice.Text;
+        desc = Tt.obj_item_food_grown_rice__desc.Text;
         gender = "plural";
         icon_state = "rice";
         bite_consumption_mod = 0.5f;
@@ -986,8 +987,8 @@ public partial class obj_item_food_grown_meatwheat
     // tg: code/modules/hydroponics/grown/cereals.dm:96
     public obj_item_food_grown_meatwheat()
     {
-        name = "meatwheat";
-        desc = "Some blood-drenched wheat stalks. You can crush them into what passes for meat if you squint hard enough.";
+        name = Tt.obj_item_food_grown_meatwheat.Text;
+        desc = Tt.obj_item_food_grown_meatwheat__desc.Text;
         icon_state = "meatwheat";
         gender = "plural";
         bite_consumption_mod = 0.5f;
@@ -1014,8 +1015,8 @@ public partial class obj_item_food_grown_cherries
     public obj_item_food_grown_cherries()
     {
         seed = typeof(obj_item_seeds_cherry);
-        name = "cherries";
-        desc = "Great for toppings!";
+        name = Tt.obj_item_food_grown_cherries.Text;
+        desc = Tt.obj_item_food_grown_cherries__desc.Text;
         icon_state = "cherry";
         gender = "plural";
         bite_consumption_mod = 2;
@@ -1039,8 +1040,8 @@ public partial class obj_item_food_grown_bluecherries
     public obj_item_food_grown_bluecherries()
     {
         seed = typeof(obj_item_seeds_cherry_blue);
-        name = "blue cherries";
-        desc = "They're cherries that are blue.";
+        name = Tt.obj_item_food_grown_bluecherries.Text;
+        desc = Tt.obj_item_food_grown_bluecherries__desc.Text;
         icon_state = "bluecherry";
         bite_consumption_mod = 2;
         foodtypes = 32;
@@ -1063,8 +1064,8 @@ public partial class obj_item_food_grown_cherrybulbs
     public obj_item_food_grown_cherrybulbs()
     {
         seed = typeof(obj_item_seeds_cherry_bulb);
-        name = "cherry bulbs";
-        desc = "They're like little Space Christmas lights!";
+        name = Tt.obj_item_food_grown_cherrybulbs.Text;
+        desc = Tt.obj_item_food_grown_cherrybulbs__desc.Text;
         icon_state = "cherry_bulb";
         bite_consumption_mod = 2;
         foodtypes = 32;
@@ -1086,8 +1087,8 @@ public partial class obj_item_food_grown_cherry_bomb : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/cherries.dm:103
     public obj_item_food_grown_cherry_bomb()
     {
-        name = "cherry bombs";
-        desc = "You think you can hear the hissing of a tiny fuse.";
+        name = Tt.obj_item_food_grown_cherry_bomb.Text;
+        desc = Tt.obj_item_food_grown_cherry_bomb__desc.Text;
         icon_state = "cherry_bomb";
         alt_icon = "cherry_bomb_lit";
         seed = typeof(obj_item_seeds_cherry_bomb);
@@ -1104,8 +1105,8 @@ public partial class obj_item_food_grown_chili : obj_item_food_grown
     public obj_item_food_grown_chili()
     {
         seed = typeof(obj_item_seeds_chili);
-        name = "chili";
-        desc = "It's spicy! Wait... IT'S BURNING ME!!";
+        name = Tt.obj_item_food_grown_chili.Text;
+        desc = Tt.obj_item_food_grown_chili__desc.Text;
         icon_state = "chilipepper";
         bite_consumption_mod = 2;
         foodtypes = 2;
@@ -1121,8 +1122,8 @@ public partial class obj_item_food_grown_icepepper : obj_item_food_grown
     public obj_item_food_grown_icepepper()
     {
         seed = typeof(obj_item_seeds_chili_ice);
-        name = "chilly pepper";
-        desc = "It's a mutant strain of chili.";
+        name = Tt.obj_item_food_grown_icepepper.Text;
+        desc = Tt.obj_item_food_grown_icepepper__desc.Text;
         icon_state = "icepepper";
         bite_consumption_mod = 5;
         foodtypes = 2;
@@ -1138,8 +1139,8 @@ public partial class obj_item_food_grown_ghost_chili : obj_item_food_grown
     public obj_item_food_grown_ghost_chili()
     {
         seed = typeof(obj_item_seeds_chili_ghost);
-        name = "ghost chili";
-        desc = "It seems to be vibrating gently.";
+        name = Tt.obj_item_food_grown_ghost_chili.Text;
+        desc = Tt.obj_item_food_grown_ghost_chili__desc.Text;
         icon_state = "ghostchilipepper";
         bite_consumption_mod = 5;
         foodtypes = 2;
@@ -1155,8 +1156,8 @@ public partial class obj_item_food_grown_bell_pepper
     public obj_item_food_grown_bell_pepper()
     {
         seed = typeof(obj_item_seeds_chili_bell_pepper);
-        name = "bell pepper";
-        desc = "A big mild pepper that's good for many things.";
+        name = Tt.obj_item_food_grown_bell_pepper.Text;
+        desc = Tt.obj_item_food_grown_bell_pepper__desc.Text;
         icon_state = "bell_pepper";
         foodtypes = 2;
     }
@@ -1169,8 +1170,8 @@ public partial class obj_item_food_grown_citrus : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/citrus.dm:3
     public obj_item_food_grown_citrus()
     {
-        name = "citrus";
-        desc = "It's so sour, your face will twist.";
+        name = Tt.obj_item_food_grown_citrus.Text;
+        desc = Tt.obj_item_food_grown_citrus__desc.Text;
         icon_state = "lime";
         abstract_type = typeof(obj_item_food_grown_citrus);
         foodtypes = 32;
@@ -1186,8 +1187,8 @@ public partial class obj_item_food_grown_citrus_lime
     public obj_item_food_grown_citrus_lime()
     {
         seed = typeof(obj_item_seeds_lime);
-        name = "lime";
-        desc = "It's so sour, your face will twist.";
+        name = Tt.obj_item_food_grown_citrus_lime.Text;
+        desc = Tt.obj_item_food_grown_citrus_lime__desc.Text;
         icon_state = "lime";
     }
 }
@@ -1200,8 +1201,8 @@ public partial class obj_item_food_grown_citrus_orange
     public obj_item_food_grown_citrus_orange()
     {
         seed = typeof(obj_item_seeds_orange);
-        name = "orange";
-        desc = "It's a tangy fruit.";
+        name = Tt.obj_item_food_grown_citrus_orange.Text;
+        desc = Tt.obj_item_food_grown_citrus_orange__desc.Text;
         icon_state = "orange";
         foodtypes = 131104;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_triple_sec);
@@ -1216,8 +1217,8 @@ public partial class obj_item_food_grown_citrus_lemon
     public obj_item_food_grown_citrus_lemon()
     {
         seed = typeof(obj_item_seeds_lemon);
-        name = "lemon";
-        desc = "When life gives you lemons, make lemonade.";
+        name = Tt.obj_item_food_grown_citrus_lemon.Text;
+        desc = Tt.obj_item_food_grown_citrus_lemon__desc.Text;
         icon_state = "lemon";
     }
 }
@@ -1230,8 +1231,8 @@ public partial class obj_item_food_grown_citrus_orange_3d
     public obj_item_food_grown_citrus_orange_3d()
     {
         seed = typeof(obj_item_seeds_orange_3d);
-        name = "extradimensional orange";
-        desc = "You can hardly wrap your head around this thing.";
+        name = Tt.obj_item_food_grown_citrus_orange_3d.Text;
+        desc = Tt.obj_item_food_grown_citrus_orange_3d__desc.Text;
         icon_state = "orang";
         foodtypes = 131072;
         alt_icon = "orange";
@@ -1255,8 +1256,8 @@ public partial class obj_item_food_grown_firelemon : obj_item_food_grown
     public obj_item_food_grown_firelemon()
     {
         seed = typeof(obj_item_seeds_firelemon);
-        name = "Combustible Lemon";
-        desc = "Made for burning houses down.";
+        name = Tt.obj_item_food_grown_firelemon.Text;
+        desc = Tt.obj_item_food_grown_firelemon__desc.Text;
         icon_state = "firelemon";
         alt_icon = "firelemon_active";
         foodtypes = 32;
@@ -1272,8 +1273,8 @@ public partial class obj_item_food_grown_cocoapod : obj_item_food_grown
     public obj_item_food_grown_cocoapod()
     {
         seed = typeof(obj_item_seeds_cocoapod);
-        name = "cocoa pod";
-        desc = "Fattening... Mmmmm... chucklate.";
+        name = Tt.obj_item_food_grown_cocoapod.Text;
+        desc = Tt.obj_item_food_grown_cocoapod__desc.Text;
         icon_state = "cocoapod";
         bite_consumption_mod = 2;
         foodtypes = 32;
@@ -1296,8 +1297,8 @@ public partial class obj_item_food_grown_vanillapod : obj_item_food_grown
     public obj_item_food_grown_vanillapod()
     {
         seed = typeof(obj_item_seeds_cocoapod_vanillapod);
-        name = "vanilla pod";
-        desc = "Fattening... Mmmmm... vanilla.";
+        name = Tt.obj_item_food_grown_vanillapod.Text;
+        desc = Tt.obj_item_food_grown_vanillapod__desc.Text;
         icon_state = "vanillapod";
         bite_consumption_mod = 2;
         foodtypes = 32;
@@ -1320,8 +1321,8 @@ public partial class obj_item_food_grown_bungofruit
     public obj_item_food_grown_bungofruit()
     {
         seed = typeof(obj_item_seeds_cocoapod_bungotree);
-        name = "bungo fruit";
-        desc = "A strange fruit, tough leathery skin protects its juicy flesh and large poisonous seed.";
+        name = Tt.obj_item_food_grown_bungofruit.Text;
+        desc = Tt.obj_item_food_grown_bungofruit__desc.Text;
         icon_state = "bungo";
         bite_consumption_mod = 2;
         trash_type = typeof(obj_item_food_grown_bungopit);
@@ -1345,10 +1346,10 @@ public partial class obj_item_food_grown_bungopit
     public obj_item_food_grown_bungopit()
     {
         seed = typeof(obj_item_seeds_cocoapod_bungotree);
-        name = "bungo pit";
+        name = Tt.obj_item_food_grown_bungopit.Text;
         icon_state = "bungopit";
         bite_consumption_mod = 5;
-        desc = "A large seed, it is said to be potent enough to be able to stop a mans heart.";
+        desc = Tt.obj_item_food_grown_bungopit__desc.Text;
         w_class = 1;
         throwforce = 5;
         throw_speed = 3;
@@ -1372,8 +1373,8 @@ public partial class obj_item_food_grown_corn
     public obj_item_food_grown_corn()
     {
         seed = typeof(obj_item_seeds_corn);
-        name = "ear of corn";
-        desc = "Needs some butter!";
+        name = Tt.obj_item_food_grown_corn.Text;
+        desc = Tt.obj_item_food_grown_corn__desc.Text;
         icon_state = "corn";
         trash_type = typeof(obj_item_grown_corncob);
         bite_consumption_mod = 2;
@@ -1397,8 +1398,8 @@ public partial class obj_item_food_grown_peppercorn
     public obj_item_food_grown_peppercorn()
     {
         seed = typeof(obj_item_seeds_corn_pepper);
-        name = "ear of pepper-peppercorn";
-        desc = "This dusty monster needs god...";
+        name = Tt.obj_item_food_grown_peppercorn.Text;
+        desc = Tt.obj_item_food_grown_peppercorn__desc.Text;
         icon_state = "peppercorn";
         trash_type = typeof(obj_item_grown_corncob_pepper);
         foodtypes = 2;
@@ -1420,8 +1421,8 @@ public partial class obj_item_food_grown_cucumber
     public obj_item_food_grown_cucumber()
     {
         seed = typeof(obj_item_seeds_cucumber);
-        name = "cucumber";
-        desc = "Oblong and green, with pimples, the standard of salads.";
+        name = Tt.obj_item_food_grown_cucumber.Text;
+        desc = Tt.obj_item_food_grown_cucumber__desc.Text;
         icon_state = "cucumber";
         foodtypes = 2;
     }
@@ -1442,8 +1443,8 @@ public partial class obj_item_food_grown_eggplant : obj_item_food_grown
     public obj_item_food_grown_eggplant()
     {
         seed = typeof(obj_item_seeds_eggplant);
-        name = "eggplant";
-        desc = "Maybe there's a chicken inside?";
+        name = Tt.obj_item_food_grown_eggplant.Text;
+        desc = Tt.obj_item_food_grown_eggplant__desc.Text;
         icon_state = "eggplant";
         foodtypes = 2;
         wine_power = 20;
@@ -1458,8 +1459,8 @@ public partial class obj_item_food_grown_eggy : obj_item_food_grown
     public obj_item_food_grown_eggy()
     {
         seed = typeof(obj_item_seeds_eggplant_eggy);
-        name = "egg-plant";
-        desc = "There MUST be a chicken inside.";
+        name = Tt.obj_item_food_grown_eggy.Text;
+        desc = Tt.obj_item_food_grown_eggy__desc.Text;
         icon_state = "eggyplant";
         trash_type = typeof(obj_item_food_egg);
         foodtypes = 1;
@@ -1475,8 +1476,8 @@ public partial class obj_item_food_grown_garlic : obj_item_food_grown
     public obj_item_food_grown_garlic()
     {
         seed = typeof(obj_item_seeds_garlic);
-        name = "garlic";
-        desc = "Delicious, but with a potentially overwhelming odor.";
+        name = Tt.obj_item_food_grown_garlic.Text;
+        desc = Tt.obj_item_food_grown_garlic__desc.Text;
         icon_state = "garlic";
         wine_power = 10;
         foodtypes = 2;
@@ -1498,8 +1499,8 @@ public partial class obj_item_food_grown_gatfruit
     public obj_item_food_grown_gatfruit()
     {
         seed = typeof(obj_item_seeds_gatfruit);
-        name = "gatfruit";
-        desc = "It smells like burning gunpowder.";
+        name = Tt.obj_item_food_grown_gatfruit.Text;
+        desc = Tt.obj_item_food_grown_gatfruit__desc.Text;
         icon_state = "gatfruit";
         trash_type = typeof(obj_item_gun_ballistic_revolver_peashooter);
         bite_consumption_mod = 2;
@@ -1526,8 +1527,8 @@ public partial class obj_item_food_grown_grass
     public obj_item_food_grown_grass()
     {
         seed = typeof(obj_item_seeds_grass);
-        name = "grass";
-        desc = "Green and lush.";
+        name = Tt.obj_item_food_grown_grass.Text;
+        desc = Tt.obj_item_food_grown_grass__desc.Text;
         icon_state = "grassclump";
         bite_consumption_mod = 0.5f;
         wine_power = 15;
@@ -1542,8 +1543,8 @@ public partial class obj_item_food_grown_grass_fairy : obj_item_food_grown_grass
     public obj_item_food_grown_grass_fairy()
     {
         seed = typeof(obj_item_seeds_grass_fairy);
-        name = "fairygrass";
-        desc = "Blue, glowing, and smells faintly of mushrooms.";
+        name = Tt.obj_item_food_grown_grass_fairy.Text;
+        desc = Tt.obj_item_food_grown_grass_fairy__desc.Text;
         icon_state = "fairygrassclump";
         bite_consumption_mod = 1;
         stacktype = typeof(obj_item_stack_tile_fairygrass);
@@ -1558,8 +1559,8 @@ public partial class obj_item_food_grown_grass_carpet : obj_item_food_grown_gras
     public obj_item_food_grown_grass_carpet()
     {
         seed = typeof(obj_item_seeds_grass_carpet);
-        name = "carpet";
-        desc = "The textile industry's dark secret.";
+        name = Tt.obj_item_food_grown_grass_carpet.Text;
+        desc = Tt.obj_item_food_grown_grass_carpet__desc.Text;
         icon_state = "carpetclump";
         stacktype = typeof(obj_item_stack_tile_carpet);
         can_distill = 0;
@@ -1574,8 +1575,8 @@ public partial class obj_item_food_grown_herbs
     public obj_item_food_grown_herbs()
     {
         seed = typeof(obj_item_seeds_herbs);
-        name = "bundle of herbs";
-        desc = "A bundle of various herbs. Somehow, you're always able to pick what you need out.";
+        name = Tt.obj_item_food_grown_herbs.Text;
+        desc = Tt.obj_item_food_grown_herbs__desc.Text;
         icon_state = "herbs";
         foodtypes = 2;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_fernet);
@@ -1597,8 +1598,8 @@ public partial class obj_item_food_grown_korta_nut
     public obj_item_food_grown_korta_nut()
     {
         seed = typeof(obj_item_seeds_korta_nut);
-        name = "korta nut";
-        desc = "A little nut of great importance. Has a peppery shell which can be ground into flour and a soft, pulpy interior that produces a milky fluid when juiced. Or you can eat them whole, as a quick snack.";
+        name = Tt.obj_item_food_grown_korta_nut.Text;
+        desc = Tt.obj_item_food_grown_korta_nut__desc.Text;
         icon_state = "korta_nut";
         foodtypes = 32768;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_kortara);
@@ -1620,8 +1621,8 @@ public partial class obj_item_food_grown_korta_nut_sweet
     public obj_item_food_grown_korta_nut_sweet()
     {
         seed = typeof(obj_item_seeds_korta_nut_sweet);
-        name = "sweet korta nut";
-        desc = "A sweet treat lizards love to eat.";
+        name = Tt.obj_item_food_grown_korta_nut_sweet.Text;
+        desc = Tt.obj_item_food_grown_korta_nut_sweet__desc.Text;
         icon_state = "korta_nut";
         distill_reagent = typeof(datum_reagent_consumable_ethanol_kortara);
     }
@@ -1642,8 +1643,8 @@ public partial class obj_item_food_grown_kronkus
     public obj_item_food_grown_kronkus()
     {
         seed = typeof(obj_item_seeds_kronkus);
-        name = "kronkus vine segment";
-        desc = "A piece of mature kronkus vine. It exudes a sharp and noxious odor.\n\nIt can be fermented to create a crude extract used by space-barge hobos to keep awake when the engine fumes creeps into their shacks.\n\nFurther processing is said to yield kronkaine, but infoteks regarding this subject are tightly controlled.";
+        name = Tt.obj_item_food_grown_kronkus.Text;
+        desc = Tt.obj_item_food_grown_kronkus__desc.Text;
         icon_state = "kronkus";
         filling_color = "#37946e";
         foodtypes = 2050;
@@ -1665,8 +1666,8 @@ public partial class obj_item_food_grown_melonlike
     // tg: code/modules/hydroponics/grown/melon.dm:2
     public obj_item_food_grown_melonlike()
     {
-        name = "melon?";
-        desc = "You felt like this was a melon, but it definitely isn't. You should tell somebody about this.";
+        name = Tt.obj_item_food_grown_melonlike.Text;
+        desc = Tt.obj_item_food_grown_melonlike__desc.Text;
         icon_state = "watermelon";
         inhand_icon_state = "watermelon";
         abstract_type = typeof(obj_item_food_grown_melonlike);
@@ -1681,8 +1682,8 @@ public partial class obj_item_food_grown_melonlike_watermelon
     public obj_item_food_grown_melonlike_watermelon()
     {
         seed = typeof(obj_item_seeds_watermelon);
-        name = "watermelon";
-        desc = "It's full of watery goodness.";
+        name = Tt.obj_item_food_grown_melonlike_watermelon.Text;
+        desc = Tt.obj_item_food_grown_melonlike_watermelon__desc.Text;
         icon_state = "watermelon";
         inhand_icon_state = "watermelon";
         bite_consumption_mod = 2;
@@ -1706,8 +1707,8 @@ public partial class obj_item_food_grown_melonlike_holymelon
     public obj_item_food_grown_melonlike_holymelon()
     {
         seed = typeof(obj_item_seeds_watermelon_holy);
-        name = "holymelon";
-        desc = "The water within this melon has been blessed by some deity that's particularly fond of watermelon.";
+        name = Tt.obj_item_food_grown_melonlike_holymelon.Text;
+        desc = Tt.obj_item_food_grown_melonlike_holymelon__desc.Text;
         icon_state = "holymelon";
         inhand_icon_state = "holymelon";
         bite_consumption_mod = 2;
@@ -1732,8 +1733,8 @@ public partial class obj_item_food_grown_melonlike_barrelmelon : obj_item_food_g
     public obj_item_food_grown_melonlike_barrelmelon()
     {
         seed = typeof(obj_item_seeds_watermelon_barrel);
-        name = "barrelmelon";
-        desc = "The nutriments within this melon have been compressed and fermented into rich alcohol.";
+        name = Tt.obj_item_food_grown_melonlike_barrelmelon.Text;
+        desc = Tt.obj_item_food_grown_melonlike_barrelmelon__desc.Text;
         icon_state = "barrelmelon";
         inhand_icon_state = "barrelmelon";
         distill_reagent = typeof(datum_reagent_medicine_antihol);
@@ -1753,7 +1754,7 @@ public partial class obj_item_food_grown_mushroom : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/mushrooms.dm:2
     public obj_item_food_grown_mushroom()
     {
-        name = "mushroom";
+        name = Tt.obj_item_food_grown_mushroom.Text;
         abstract_type = typeof(obj_item_food_grown_mushroom);
         bite_consumption_mod = 3;
         foodtypes = 2;
@@ -1770,8 +1771,8 @@ public partial class obj_item_food_grown_mushroom_reishi : obj_item_food_grown_m
     public obj_item_food_grown_mushroom_reishi()
     {
         seed = typeof(obj_item_seeds_reishi);
-        name = "reishi";
-        desc = "<I>Ganoderma lucidum</I>: A special fungus known for its medicinal and stress relieving properties.";
+        name = Tt.obj_item_food_grown_mushroom_reishi.Text;
+        desc = Tt.obj_item_food_grown_mushroom_reishi__desc.Text;
         icon_state = "reishi";
     }
 }
@@ -1784,8 +1785,8 @@ public partial class obj_item_food_grown_mushroom_amanita : obj_item_food_grown_
     public obj_item_food_grown_mushroom_amanita()
     {
         seed = typeof(obj_item_seeds_amanita);
-        name = "fly amanita";
-        desc = "<I>Amanita Muscaria</I>: Learn poisonous mushrooms by heart. Only pick mushrooms you know.";
+        name = Tt.obj_item_food_grown_mushroom_amanita.Text;
+        desc = Tt.obj_item_food_grown_mushroom_amanita__desc.Text;
         icon_state = "amanita";
     }
 }
@@ -1798,8 +1799,8 @@ public partial class obj_item_food_grown_mushroom_angel : obj_item_food_grown_mu
     public obj_item_food_grown_mushroom_angel()
     {
         seed = typeof(obj_item_seeds_angel);
-        name = "destroying angel";
-        desc = "<I>Amanita Virosa</I>: Deadly poisonous basidiomycete fungus filled with alpha amatoxins.";
+        name = Tt.obj_item_food_grown_mushroom_angel.Text;
+        desc = Tt.obj_item_food_grown_mushroom_angel__desc.Text;
         icon_state = "angel";
         wine_power = 60;
     }
@@ -1813,8 +1814,8 @@ public partial class obj_item_food_grown_mushroom_libertycap : obj_item_food_gro
     public obj_item_food_grown_mushroom_libertycap()
     {
         seed = typeof(obj_item_seeds_liberty);
-        name = "liberty-cap";
-        desc = "<I>Psilocybe Semilanceata</I>: Liberate yourself!";
+        name = Tt.obj_item_food_grown_mushroom_libertycap.Text;
+        desc = Tt.obj_item_food_grown_mushroom_libertycap__desc.Text;
         icon_state = "libertycap";
         wine_power = 80;
     }
@@ -1828,8 +1829,8 @@ public partial class obj_item_food_grown_mushroom_plumphelmet : obj_item_food_gr
     public obj_item_food_grown_mushroom_plumphelmet()
     {
         seed = typeof(obj_item_seeds_plump);
-        name = "plump-helmet";
-        desc = "<I>Plumus Hellmus</I>: Plump, soft and s-so inviting~";
+        name = Tt.obj_item_food_grown_mushroom_plumphelmet.Text;
+        desc = Tt.obj_item_food_grown_mushroom_plumphelmet__desc.Text;
         icon_state = "plumphelmet";
         distill_reagent = typeof(datum_reagent_consumable_ethanol_manly_dorf);
     }
@@ -1843,8 +1844,8 @@ public partial class obj_item_food_grown_mushroom_walkingmushroom : obj_item_foo
     public obj_item_food_grown_mushroom_walkingmushroom()
     {
         seed = typeof(obj_item_seeds_plump_walkingmushroom);
-        name = "walking mushroom";
-        desc = "<I>Plumus Locomotus</I>: The beginning of the great walk.";
+        name = Tt.obj_item_food_grown_mushroom_walkingmushroom.Text;
+        desc = Tt.obj_item_food_grown_mushroom_walkingmushroom__desc.Text;
         icon_state = "walkingmushroom";
         can_distill = 0;
     }
@@ -1858,8 +1859,8 @@ public partial class obj_item_food_grown_mushroom_chanterelle
     public obj_item_food_grown_mushroom_chanterelle()
     {
         seed = typeof(obj_item_seeds_chanter);
-        name = "chanterelle cluster";
-        desc = "<I>Cantharellus Cibarius</I>: These jolly yellow little shrooms sure look tasty!";
+        name = Tt.obj_item_food_grown_mushroom_chanterelle.Text;
+        desc = Tt.obj_item_food_grown_mushroom_chanterelle__desc.Text;
         icon_state = "chanterelle";
     }
 }
@@ -1872,8 +1873,8 @@ public partial class obj_item_food_grown_mushroom_jupitercup : obj_item_food_gro
     public obj_item_food_grown_mushroom_jupitercup()
     {
         seed = typeof(obj_item_seeds_chanter_jupitercup);
-        name = "jupiter cup";
-        desc = "A strange red mushroom, its surface is moist and slick. You wonder how many tiny worms have met their fate inside.";
+        name = Tt.obj_item_food_grown_mushroom_jupitercup.Text;
+        desc = Tt.obj_item_food_grown_mushroom_jupitercup__desc.Text;
         icon_state = "jupitercup";
     }
 }
@@ -1888,8 +1889,8 @@ public partial class obj_item_food_grown_mushroom_glowshroom
     public obj_item_food_grown_mushroom_glowshroom()
     {
         seed = typeof(obj_item_seeds_glowshroom);
-        name = "glowshroom cluster";
-        desc = "<I>Mycena Bregprox</I>: This species of mushroom glows in the dark.";
+        name = Tt.obj_item_food_grown_mushroom_glowshroom.Text;
+        desc = Tt.obj_item_food_grown_mushroom_glowshroom__desc.Text;
         icon_state = "glowshroom";
         wine_power = 50;
     }
@@ -1903,8 +1904,8 @@ public partial class obj_item_food_grown_mushroom_glowshroom_glowcap : obj_item_
     public obj_item_food_grown_mushroom_glowshroom_glowcap()
     {
         seed = typeof(obj_item_seeds_glowshroom_glowcap);
-        name = "glowcap cluster";
-        desc = "<I>Mycena Ruthenia</I>: This species of mushroom glows in the dark, but isn't actually bioluminescent. They're warm to the touch...";
+        name = Tt.obj_item_food_grown_mushroom_glowshroom_glowcap.Text;
+        desc = Tt.obj_item_food_grown_mushroom_glowshroom_glowcap__desc.Text;
         icon_state = "glowcap";
         effect_path = typeof(obj_structure_glowshroom_glowcap);
     }
@@ -1925,8 +1926,8 @@ public partial class obj_item_food_grown_mushroom_glowshroom_shadowshroom
     public obj_item_food_grown_mushroom_glowshroom_shadowshroom()
     {
         seed = typeof(obj_item_seeds_glowshroom_shadowshroom);
-        name = "shadowshroom cluster";
-        desc = "<I>Mycena Umbra</I>: This species of mushroom emits shadow instead of light.";
+        name = Tt.obj_item_food_grown_mushroom_glowshroom_shadowshroom.Text;
+        desc = Tt.obj_item_food_grown_mushroom_glowshroom_shadowshroom__desc.Text;
         icon_state = "shadowshroom";
         effect_path = typeof(obj_structure_glowshroom_shadowshroom);
         wine_power = 60;
@@ -1948,8 +1949,8 @@ public partial class obj_item_food_grown_mushroom_odious_puffball : obj_item_foo
     public obj_item_food_grown_mushroom_odious_puffball()
     {
         seed = typeof(obj_item_seeds_odious_puffball);
-        name = "odious puffball";
-        desc = "<I>Lycoperdon Faetidus</I>: This puffball is considered a great nuisance not only because of the highly irritating nature of its spores, but also because of its considerable size and unsightly appearance.";
+        name = Tt.obj_item_food_grown_mushroom_odious_puffball.Text;
+        desc = Tt.obj_item_food_grown_mushroom_odious_puffball__desc.Text;
         icon_state = "odious_puffball";
         wine_power = 50;
     }
@@ -1970,8 +1971,8 @@ public partial class obj_item_food_grown_olive
     public obj_item_food_grown_olive()
     {
         seed = typeof(obj_item_seeds_olive);
-        name = "olive";
-        desc = "A small cylindrical salty fruit closely related to mangoes. Can be ground into a paste and mixed with water to make quality oil.";
+        name = Tt.obj_item_food_grown_olive.Text;
+        desc = Tt.obj_item_food_grown_olive__desc.Text;
         icon_state = "olive";
         foodtypes = 32;
     }
@@ -1992,8 +1993,8 @@ public partial class obj_item_food_grown_onion
     public obj_item_food_grown_onion()
     {
         seed = typeof(obj_item_seeds_onion);
-        name = "onion";
-        desc = "Nothing to cry over.";
+        name = Tt.obj_item_food_grown_onion.Text;
+        desc = Tt.obj_item_food_grown_onion__desc.Text;
         icon_state = "onion";
         wine_power = 30;
         foodtypes = 2;
@@ -2015,8 +2016,8 @@ public partial class obj_item_food_grown_onion_red
     public obj_item_food_grown_onion_red()
     {
         seed = typeof(obj_item_seeds_onion_red);
-        name = "red onion";
-        desc = "Purple despite the name.";
+        name = Tt.obj_item_food_grown_onion_red.Text;
+        desc = Tt.obj_item_food_grown_onion_red__desc.Text;
         icon_state = "onion_red";
         wine_power = 60;
     }
@@ -2030,8 +2031,8 @@ public partial class obj_item_food_grown_peanut
     public obj_item_food_grown_peanut()
     {
         seed = typeof(obj_item_seeds_peanut);
-        name = "peanut";
-        desc = "A tasty pair of groundnuts concealed in a tough shell.";
+        name = Tt.obj_item_food_grown_peanut.Text;
+        desc = Tt.obj_item_food_grown_peanut__desc.Text;
         icon_state = "peanut";
         foodtypes = 32768;
     }
@@ -2052,8 +2053,8 @@ public partial class obj_item_food_grown_peas : obj_item_food_grown
     public obj_item_food_grown_peas()
     {
         seed = typeof(obj_item_seeds_peas);
-        name = "peapod";
-        desc = "Finally... peas.";
+        name = Tt.obj_item_food_grown_peas.Text;
+        desc = Tt.obj_item_food_grown_peas__desc.Text;
         icon_state = "peas";
         foodtypes = 2;
         wine_power = 50;
@@ -2076,8 +2077,8 @@ public partial class obj_item_food_grown_laugh
     public obj_item_food_grown_laugh()
     {
         seed = typeof(obj_item_seeds_peas_laugh);
-        name = "pod of laughin' peas";
-        desc = "Ridens Cicer, guaranteed to improve your mood dramatically upon consumption!";
+        name = Tt.obj_item_food_grown_laugh.Text;
+        desc = Tt.obj_item_food_grown_laugh__desc.Text;
         icon_state = "laughpeas";
         foodtypes = 2;
         wine_power = 90;
@@ -2100,8 +2101,8 @@ public partial class obj_item_food_grown_peace : obj_item_food_grown
     public obj_item_food_grown_peace()
     {
         seed = typeof(obj_item_seeds_peas_laugh_peace);
-        name = "cluster of world peas";
-        desc = "A plant discovered through extensive genetic engineering, and iterative graft work. It's rumored to bring peace to any who consume it. In the wider AgSci community, it's attained the nickname of 'Pax Mundi'.";
+        name = Tt.obj_item_food_grown_peace.Text;
+        desc = Tt.obj_item_food_grown_peace__desc.Text;
         icon_state = "worldpeas";
         bite_consumption_mod = 2;
         foodtypes = 2;
@@ -2125,8 +2126,8 @@ public partial class obj_item_food_grown_pineapple
     public obj_item_food_grown_pineapple()
     {
         seed = typeof(obj_item_seeds_pineapple);
-        name = "pineapples";
-        desc = "Blorble.";
+        name = Tt.obj_item_food_grown_pineapple.Text;
+        desc = Tt.obj_item_food_grown_pineapple__desc.Text;
         icon_state = "pineapple";
         bite_consumption_mod = 2;
         force = 4;
@@ -2157,8 +2158,8 @@ public partial class obj_item_food_grown_plum
     public obj_item_food_grown_plum()
     {
         seed = typeof(obj_item_seeds_plum);
-        name = "plum";
-        desc = "A poet's favorite fruit. Noice.";
+        name = Tt.obj_item_food_grown_plum.Text;
+        desc = Tt.obj_item_food_grown_plum__desc.Text;
         icon_state = "plum";
         foodtypes = 32;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_plumwine);
@@ -2180,8 +2181,8 @@ public partial class obj_item_food_grown_plum_plumb : obj_item_food_grown_plum
     public obj_item_food_grown_plum_plumb()
     {
         seed = typeof(obj_item_seeds_plum_plumb);
-        name = "plumb";
-        desc = "It feels very heavy.";
+        name = Tt.obj_item_food_grown_plum_plumb.Text;
+        desc = Tt.obj_item_food_grown_plum_plumb__desc.Text;
         icon_state = "plumb";
         distill_reagent = null;
         wine_power = 50;
@@ -2196,8 +2197,8 @@ public partial class obj_item_food_grown_potato
     public obj_item_food_grown_potato()
     {
         seed = typeof(obj_item_seeds_potato);
-        name = "potato";
-        desc = "Boil 'em! Mash 'em! Stick 'em in a stew!";
+        name = Tt.obj_item_food_grown_potato.Text;
+        desc = Tt.obj_item_food_grown_potato__desc.Text;
         icon_state = "potato";
         foodtypes = 2;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_vodka);
@@ -2211,8 +2212,8 @@ public partial class obj_item_food_grown_potato_wedges : obj_item_food_grown_pot
     // tg: code/modules/hydroponics/grown/potato.dm:37
     public obj_item_food_grown_potato_wedges()
     {
-        name = "potato wedges";
-        desc = "Slices of neatly cut potato.";
+        name = Tt.obj_item_food_grown_potato_wedges.Text;
+        desc = Tt.obj_item_food_grown_potato_wedges__desc.Text;
         icon_state = "potato_wedges";
         bite_consumption_mod = 100;
     }
@@ -2226,8 +2227,8 @@ public partial class obj_item_food_grown_potato_sweet
     public obj_item_food_grown_potato_sweet()
     {
         seed = typeof(obj_item_seeds_potato_sweet);
-        name = "sweet potato";
-        desc = "It's sweet.";
+        name = Tt.obj_item_food_grown_potato_sweet.Text;
+        desc = Tt.obj_item_food_grown_potato_sweet__desc.Text;
         icon_state = "sweetpotato";
         distill_reagent = typeof(datum_reagent_consumable_ethanol_sbiten);
     }
@@ -2243,8 +2244,8 @@ public partial class obj_item_food_grown_pumpkin
     public obj_item_food_grown_pumpkin()
     {
         seed = typeof(obj_item_seeds_pumpkin);
-        name = "pumpkin";
-        desc = "It's large and scary.";
+        name = Tt.obj_item_food_grown_pumpkin.Text;
+        desc = Tt.obj_item_food_grown_pumpkin__desc.Text;
         icon_state = "pumpkin";
         bite_consumption_mod = 2;
         foodtypes = 2;
@@ -2260,8 +2261,8 @@ public partial class obj_item_food_grown_pumpkin_blumpkin
     public obj_item_food_grown_pumpkin_blumpkin()
     {
         seed = typeof(obj_item_seeds_pumpkin_blumpkin);
-        name = "blumpkin";
-        desc = "The pumpkin's toxic sibling.";
+        name = Tt.obj_item_food_grown_pumpkin_blumpkin.Text;
+        desc = Tt.obj_item_food_grown_pumpkin_blumpkin__desc.Text;
         icon_state = "blumpkin";
         bite_consumption_mod = 3;
         wine_power = 50;
@@ -2277,8 +2278,8 @@ public partial class obj_item_food_grown_random
     public obj_item_food_grown_random()
     {
         seed = typeof(obj_item_seeds_random);
-        name = "strange plant";
-        desc = "What could this even be?";
+        name = Tt.obj_item_food_grown_random.Text;
+        desc = Tt.obj_item_food_grown_random__desc.Text;
         icon_state = "crunchy";
     }
 }
@@ -2291,8 +2292,8 @@ public partial class obj_item_food_grown_cabbage : obj_item_food_grown
     public obj_item_food_grown_cabbage()
     {
         seed = typeof(obj_item_seeds_cabbage);
-        name = "cabbage";
-        desc = "Ewwwwwwwwww. Cabbage.";
+        name = Tt.obj_item_food_grown_cabbage.Text;
+        desc = Tt.obj_item_food_grown_cabbage__desc.Text;
         icon_state = "cabbage";
         foodtypes = 2;
         wine_power = 20;
@@ -2311,8 +2312,8 @@ public partial class obj_item_food_grown_carrotlike
     // tg: code/modules/hydroponics/grown/root.dm:2
     public obj_item_food_grown_carrotlike()
     {
-        name = "carrot?";
-        desc = "What is this? It's not a carrot, that's for sure. You should tell someone about this.";
+        name = Tt.obj_item_food_grown_carrotlike.Text;
+        desc = Tt.obj_item_food_grown_carrotlike__desc.Text;
         icon_state = "carrot";
         abstract_type = typeof(obj_item_food_grown_carrotlike);
     }
@@ -2326,8 +2327,8 @@ public partial class obj_item_food_grown_carrotlike_carrot
     public obj_item_food_grown_carrotlike_carrot()
     {
         seed = typeof(obj_item_seeds_carrot);
-        name = "carrot";
-        desc = "It's good for the eyes!";
+        name = Tt.obj_item_food_grown_carrotlike_carrot.Text;
+        desc = Tt.obj_item_food_grown_carrotlike_carrot__desc.Text;
         icon_state = "carrot";
         bite_consumption_mod = 2;
         foodtypes = 2;
@@ -2346,8 +2347,8 @@ public partial class obj_item_food_grown_carrotlike_parsnip
     public obj_item_food_grown_carrotlike_parsnip()
     {
         seed = typeof(obj_item_seeds_carrot_parsnip);
-        name = "parsnip";
-        desc = "Closely related to carrots.";
+        name = Tt.obj_item_food_grown_carrotlike_parsnip.Text;
+        desc = Tt.obj_item_food_grown_carrotlike_parsnip__desc.Text;
         icon_state = "parsnip";
         foodtypes = 2;
         wine_power = 35;
@@ -2365,8 +2366,8 @@ public partial class obj_item_food_grown_carrotlike_cahnroot
     public obj_item_food_grown_carrotlike_cahnroot()
     {
         seed = typeof(obj_item_seeds_carrot_cahnroot);
-        name = "cahn'root";
-        desc = "Heavily modified version of terran carrot, originally made to survive the scarciest of environments by an enterprising scientist of Moth Flotilla, Cahn'Mang.";
+        name = Tt.obj_item_food_grown_carrotlike_cahnroot.Text;
+        desc = Tt.obj_item_food_grown_carrotlike_cahnroot__desc.Text;
         icon_state = "cahn'root";
         foodtypes = 2;
         distill_reagent = typeof(datum_reagent_consumable_rootbeer);
@@ -2392,8 +2393,8 @@ public partial class obj_item_food_grown_whitebeet : obj_item_food_grown
     public obj_item_food_grown_whitebeet()
     {
         seed = typeof(obj_item_seeds_whitebeet);
-        name = "white-beet";
-        desc = "You can't beat white-beet.";
+        name = Tt.obj_item_food_grown_whitebeet.Text;
+        desc = Tt.obj_item_food_grown_whitebeet__desc.Text;
         icon_state = "whitebeet";
         bite_consumption_mod = 3;
         foodtypes = 2;
@@ -2409,8 +2410,8 @@ public partial class obj_item_food_grown_redbeet : obj_item_food_grown
     public obj_item_food_grown_redbeet()
     {
         seed = typeof(obj_item_seeds_redbeet);
-        name = "red beet";
-        desc = "You can't beat red beet.";
+        name = Tt.obj_item_food_grown_redbeet.Text;
+        desc = Tt.obj_item_food_grown_redbeet__desc.Text;
         icon_state = "redbeet";
         bite_consumption_mod = 2;
         foodtypes = 2;
@@ -2426,8 +2427,8 @@ public partial class obj_item_food_grown_drake_beet : obj_item_food_grown
     public obj_item_food_grown_drake_beet()
     {
         seed = typeof(obj_item_seeds_drake_beet);
-        name = "drake beet";
-        desc = "Despite the intimidating exterior, drakebeets are actually rich in sugars, extracted from the soil. And just slightly spicy.";
+        name = Tt.obj_item_food_grown_drake_beet.Text;
+        desc = Tt.obj_item_food_grown_drake_beet__desc.Text;
         icon_state = "drakebeet";
         bite_consumption_mod = 2;
         foodtypes = 2;
@@ -2443,8 +2444,8 @@ public partial class obj_item_food_grown_sugarcane : obj_item_food_grown
     public obj_item_food_grown_sugarcane()
     {
         seed = typeof(obj_item_seeds_sugarcane);
-        name = "sugarcane";
-        desc = "Sickly sweet.";
+        name = Tt.obj_item_food_grown_sugarcane.Text;
+        desc = Tt.obj_item_food_grown_sugarcane__desc.Text;
         icon_state = "sugarcane";
         bite_consumption_mod = 2;
         foodtypes = 514;
@@ -2460,8 +2461,8 @@ public partial class obj_item_food_grown_sugarcane_saltcane
     public obj_item_food_grown_sugarcane_saltcane()
     {
         seed = typeof(obj_item_seeds_sugarcane_saltcane);
-        name = "saltcane";
-        desc = "Ungodly salty, bane of slugs, treasure of horses.";
+        name = Tt.obj_item_food_grown_sugarcane_saltcane.Text;
+        desc = Tt.obj_item_food_grown_sugarcane_saltcane__desc.Text;
         icon_state = "saltcane";
         foodtypes = 1026;
     }
@@ -2475,8 +2476,8 @@ public partial class obj_item_food_grown_tea
     public obj_item_food_grown_tea()
     {
         seed = typeof(obj_item_seeds_tea);
-        name = "Tea Aspera tips";
-        desc = "These aromatic tips of the tea plant can be dried to make tea.";
+        name = Tt.obj_item_food_grown_tea.Text;
+        desc = Tt.obj_item_food_grown_tea__desc.Text;
         icon_state = "tea_aspera_leaves";
         dry_grind = 1;
         can_distill = 0;
@@ -2491,7 +2492,7 @@ public partial class obj_item_food_grown_tea_astra
     public obj_item_food_grown_tea_astra()
     {
         seed = typeof(obj_item_seeds_tea_astra);
-        name = "Tea Astra tips";
+        name = Tt.obj_item_food_grown_tea_astra.Text;
         icon_state = "tea_astra_leaves";
         bite_consumption_mod = 2;
     }
@@ -2505,8 +2506,8 @@ public partial class obj_item_food_grown_coffee
     public obj_item_food_grown_coffee()
     {
         seed = typeof(obj_item_seeds_coffee);
-        name = "coffee arabica beans";
-        desc = "Dry them out to make coffee.";
+        name = Tt.obj_item_food_grown_coffee.Text;
+        desc = Tt.obj_item_food_grown_coffee__desc.Text;
         icon_state = "coffee_arabica";
         dry_grind = 1;
         distill_reagent = typeof(datum_reagent_consumable_ethanol_kahlua);
@@ -2521,8 +2522,8 @@ public partial class obj_item_food_grown_coffee_robusta
     public obj_item_food_grown_coffee_robusta()
     {
         seed = typeof(obj_item_seeds_coffee_robusta);
-        name = "coffee robusta beans";
-        desc = "Increases robustness by 37 percent!";
+        name = Tt.obj_item_food_grown_coffee_robusta.Text;
+        desc = Tt.obj_item_food_grown_coffee_robusta__desc.Text;
         icon_state = "coffee_robusta";
     }
 }
@@ -2535,8 +2536,8 @@ public partial class obj_item_food_grown_tobacco : obj_item_food_grown
     public obj_item_food_grown_tobacco()
     {
         seed = typeof(obj_item_seeds_tobacco);
-        name = "tobacco leaves";
-        desc = "Dry them out to make some smokes.";
+        name = Tt.obj_item_food_grown_tobacco.Text;
+        desc = Tt.obj_item_food_grown_tobacco__desc.Text;
         icon_state = "tobacco_leaves";
         distill_reagent = typeof(datum_reagent_consumable_ethanol_creme_de_menthe);
     }
@@ -2550,8 +2551,8 @@ public partial class obj_item_food_grown_tobacco_space : obj_item_food_grown_tob
     public obj_item_food_grown_tobacco_space()
     {
         seed = typeof(obj_item_seeds_tobacco_space);
-        name = "space tobacco leaves";
-        desc = "Dry them out to make some space-smokes.";
+        name = Tt.obj_item_food_grown_tobacco_space.Text;
+        desc = Tt.obj_item_food_grown_tobacco_space__desc.Text;
         icon_state = "stobacco_leaves";
         bite_consumption_mod = 2;
         distill_reagent = null;
@@ -2567,8 +2568,8 @@ public partial class obj_item_food_grown_tomato
     public obj_item_food_grown_tomato()
     {
         seed = typeof(obj_item_seeds_tomato);
-        name = "tomato";
-        desc = "I say to-mah-to, you say tom-mae-to.";
+        name = Tt.obj_item_food_grown_tomato.Text;
+        desc = Tt.obj_item_food_grown_tomato__desc.Text;
         icon_state = "tomato";
         splat_type = typeof(obj_effect_decal_cleanable_food_tomato_smudge);
         foodtypes = 2;
@@ -2584,8 +2585,8 @@ public partial class obj_item_food_grown_tomato_blood
     public obj_item_food_grown_tomato_blood()
     {
         seed = typeof(obj_item_seeds_tomato_blood);
-        name = "blood-tomato";
-        desc = "So bloody...so...very...bloody....AHHHH!!!!";
+        name = Tt.obj_item_food_grown_tomato_blood.Text;
+        desc = Tt.obj_item_food_grown_tomato_blood__desc.Text;
         icon_state = "bloodtomato";
         bite_consumption_mod = 3;
         splat_type = typeof(obj_effect_gibspawner_generic);
@@ -2602,8 +2603,8 @@ public partial class obj_item_food_grown_tomato_blue : obj_item_food_grown_tomat
     public obj_item_food_grown_tomato_blue()
     {
         seed = typeof(obj_item_seeds_tomato_blue);
-        name = "blue-tomato";
-        desc = "I say blue-mah-to, you say blue-mae-to.";
+        name = Tt.obj_item_food_grown_tomato_blue.Text;
+        desc = Tt.obj_item_food_grown_tomato_blue__desc.Text;
         icon_state = "bluetomato";
         bite_consumption_mod = 2;
         splat_type = typeof(obj_effect_decal_cleanable_blood_oil);
@@ -2619,8 +2620,8 @@ public partial class obj_item_food_grown_tomato_blue_bluespace : obj_item_food_g
     public obj_item_food_grown_tomato_blue_bluespace()
     {
         seed = typeof(obj_item_seeds_tomato_blue_bluespace);
-        name = Dm.text("\\improper bluespace tomato");
-        desc = "So lubricated, you might slip through space-time.";
+        name = Tt.obj_item_food_grown_tomato_blue_bluespace.Text;
+        desc = Tt.obj_item_food_grown_tomato_blue_bluespace__desc.Text;
         icon_state = "bluespacetomato";
         bite_consumption_mod = 3;
         distill_reagent = null;
@@ -2636,8 +2637,8 @@ public partial class obj_item_food_grown_tomato_killer : obj_item_food_grown_tom
     public obj_item_food_grown_tomato_killer()
     {
         seed = typeof(obj_item_seeds_tomato_killer);
-        name = Dm.text("\\improper killer-tomato");
-        desc = "I say to-mah-to, you say tom-mae-to... OH GOD IT'S EATING MY LEGS!!";
+        name = Tt.obj_item_food_grown_tomato_killer.Text;
+        desc = Tt.obj_item_food_grown_tomato_killer__desc.Text;
         icon_state = "killertomato";
         distill_reagent = typeof(datum_reagent_consumable_ethanol_demonsblood);
     }
@@ -2651,8 +2652,8 @@ public partial class obj_item_food_grown_kudzupod : obj_item_food_grown
     public obj_item_food_grown_kudzupod()
     {
         seed = typeof(obj_item_seeds_kudzu);
-        name = "kudzu pod";
-        desc = "<I>Pueraria Virallis</I>: An invasive species with vines that rapidly creep and wrap around whatever they contact.";
+        name = Tt.obj_item_food_grown_kudzupod.Text;
+        desc = Tt.obj_item_food_grown_kudzupod__desc.Text;
         icon_state = "kudzupod";
         foodtypes = 1026;
         wine_power = 20;
@@ -2674,8 +2675,8 @@ public partial class obj_item_food_grown_nettle
     public obj_item_food_grown_nettle()
     {
         seed = typeof(obj_item_seeds_nettle);
-        name = Dm.text("\\improper nettle");
-        desc = "It's probably <B>not</B> wise to touch it with bare hands...";
+        name = Tt.obj_item_food_grown_nettle.Text;
+        desc = Tt.obj_item_food_grown_nettle__desc.Text;
         icon_state = "nettle";
         inhand_icon_state = "nettle";
         bite_consumption_mod = 2;
@@ -2707,8 +2708,8 @@ public partial class obj_item_food_grown_nettle_death : obj_item_food_grown_nett
     public obj_item_food_grown_nettle_death()
     {
         seed = typeof(obj_item_seeds_nettle_death);
-        name = Dm.text("\\improper deathnettle");
-        desc = "The <span class='danger'>glowing</span> nettle incites <span class='bolddanger'>rage</span> in you just from looking at it!";
+        name = Tt.obj_item_food_grown_nettle_death.Text;
+        desc = Tt.obj_item_food_grown_nettle_death__desc.Text;
         icon_state = "deathnettle";
         inhand_icon_state = "deathnettle";
         bite_consumption_mod = 4;
@@ -2726,8 +2727,8 @@ public partial class obj_item_food_grown_galaxythistle : obj_item_food_grown
     public obj_item_food_grown_galaxythistle()
     {
         seed = typeof(obj_item_seeds_galaxythistle);
-        name = "galaxythistle flower head";
-        desc = "This spiny cluster of florets reminds you of the highlands.";
+        name = Tt.obj_item_food_grown_galaxythistle.Text;
+        desc = Tt.obj_item_food_grown_galaxythistle__desc.Text;
         icon_state = "galaxythistle";
         bite_consumption_mod = 2;
         foodtypes = 2;
@@ -2749,8 +2750,8 @@ public partial class obj_item_food_grown_ash_flora
     // tg: code/modules/mining/lavaland/ash_flora.dm:366
     public obj_item_food_grown_ash_flora()
     {
-        name = "unidentified bits of a wierd plant";
-        desc = "What's this? An intruder, is what it is. Tell somebody about this.";
+        name = Tt.obj_item_food_grown_ash_flora.Text;
+        desc = Tt.obj_item_food_grown_ash_flora__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/ash_flora.dmi");
         icon_state = "mushroom_shavings";
         abstract_type = typeof(obj_item_food_grown_ash_flora);
@@ -2768,8 +2769,8 @@ public partial class obj_item_food_grown_ash_flora_shavings
     // tg: code/modules/mining/lavaland/ash_flora.dm:382
     public obj_item_food_grown_ash_flora_shavings()
     {
-        name = "mushroom shavings";
-        desc = "Some shavings from a tall mushroom. With enough, might serve as a bowl.";
+        name = Tt.obj_item_food_grown_ash_flora_shavings.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_shavings__desc.Text;
         seed = typeof(obj_item_seeds_lavaland_polypore);
         wine_power = 20;
     }
@@ -2782,8 +2783,8 @@ public partial class obj_item_food_grown_ash_flora_mushroom_leaf : obj_item_food
     // tg: code/modules/mining/lavaland/ash_flora.dm:391
     public obj_item_food_grown_ash_flora_mushroom_leaf()
     {
-        name = "mushroom leaf";
-        desc = "A leaf, from a mushroom.";
+        name = Tt.obj_item_food_grown_ash_flora_mushroom_leaf.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_mushroom_leaf__desc.Text;
         icon_state = "mushroom_leaf";
         seed = typeof(obj_item_seeds_lavaland_porcini);
         wine_power = 40;
@@ -2797,8 +2798,8 @@ public partial class obj_item_food_grown_ash_flora_mushroom_cap : obj_item_food_
     // tg: code/modules/mining/lavaland/ash_flora.dm:398
     public obj_item_food_grown_ash_flora_mushroom_cap()
     {
-        name = "mushroom cap";
-        desc = "The cap of a large mushroom.";
+        name = Tt.obj_item_food_grown_ash_flora_mushroom_cap.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_mushroom_cap__desc.Text;
         icon_state = "mushroom_cap";
         seed = typeof(obj_item_seeds_lavaland_inocybe);
         wine_power = 70;
@@ -2812,8 +2813,8 @@ public partial class obj_item_food_grown_ash_flora_mushroom_stem : obj_item_food
     // tg: code/modules/mining/lavaland/ash_flora.dm:405
     public obj_item_food_grown_ash_flora_mushroom_stem()
     {
-        name = "mushroom stem";
-        desc = "A long mushroom stem. It's slightly glowing.";
+        name = Tt.obj_item_food_grown_ash_flora_mushroom_stem.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_mushroom_stem__desc.Text;
         icon_state = "mushroom_stem";
         seed = typeof(obj_item_seeds_lavaland_ember);
         wine_power = 60;
@@ -2827,8 +2828,8 @@ public partial class obj_item_food_grown_ash_flora_cactus_fruit
     // tg: code/modules/mining/lavaland/ash_flora.dm:412
     public obj_item_food_grown_ash_flora_cactus_fruit()
     {
-        name = "cactus fruit";
-        desc = "A cactus fruit covered in a thick, reddish skin. And some ash.";
+        name = Tt.obj_item_food_grown_ash_flora_cactus_fruit.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_cactus_fruit__desc.Text;
         icon_state = "cactus_fruit";
         seed = typeof(obj_item_seeds_lavaland_cactus);
         wine_power = 50;
@@ -2843,8 +2844,8 @@ public partial class obj_item_food_grown_ash_flora_seraka
     // tg: code/modules/mining/lavaland/ash_flora.dm:424
     public obj_item_food_grown_ash_flora_seraka()
     {
-        name = "seraka cap";
-        desc = "Small, deeply flavourful mushrooms originally native to Tizira.";
+        name = Tt.obj_item_food_grown_ash_flora_seraka.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_seraka__desc.Text;
         icon_state = "seraka_cap";
         seed = typeof(obj_item_seeds_lavaland_seraka);
         wine_power = 40;
@@ -2858,8 +2859,8 @@ public partial class obj_item_food_grown_ash_flora_fireblossom
     // tg: code/modules/mining/lavaland/ash_flora.dm:435
     public obj_item_food_grown_ash_flora_fireblossom()
     {
-        name = "fire blossom";
-        desc = "A flower from a fire blossom.";
+        name = Tt.obj_item_food_grown_ash_flora_fireblossom.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_fireblossom__desc.Text;
         icon_state = "fireblossom";
         slot_flags = 64;
         seed = typeof(obj_item_seeds_lavaland_fireblossom);
@@ -2874,8 +2875,8 @@ public partial class obj_item_food_grown_ash_flora_glowgrowth : obj_item_food_gr
     // tg: code/modules/mining/lavaland/ash_flora.dm:448
     public obj_item_food_grown_ash_flora_glowgrowth()
     {
-        name = "glowgrowth sheet";
-        desc = "A thick sheet of glowing fungi.";
+        name = Tt.obj_item_food_grown_ash_flora_glowgrowth.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_glowgrowth__desc.Text;
         icon_state = "glowgrowth";
         seed = typeof(obj_item_seeds_lavaland_glowgrowth);
         wine_power = 50;
@@ -2889,8 +2890,8 @@ public partial class obj_item_food_grown_ash_flora_fonarstolbe : obj_item_food_g
     // tg: code/modules/mining/lavaland/ash_flora.dm:457
     public obj_item_food_grown_ash_flora_fonarstolbe()
     {
-        name = "fonarstolbe fruit";
-        desc = "A fonarstolbe fruit. It's glowing blue, faintly.";
+        name = Tt.obj_item_food_grown_ash_flora_fonarstolbe.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_fonarstolbe__desc.Text;
         icon_state = "fonarstolbe";
         seed = typeof(obj_item_seeds_lavaland_fonarstolbe);
         wine_power = 50;
@@ -2905,8 +2906,8 @@ public partial class obj_item_food_grown_ash_flora_vahrezjia : obj_item_food_gro
     // tg: code/modules/mining/lavaland/ash_flora.dm:465
     public obj_item_food_grown_ash_flora_vahrezjia()
     {
-        name = "vahrezjia stalks";
-        desc = "Bunched together vahrezjia stalks. Suprisingly coarse in texture.";
+        name = Tt.obj_item_food_grown_ash_flora_vahrezjia.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_vahrezjia__desc.Text;
         icon_state = "vahrezjia";
         seed = typeof(obj_item_seeds_lavaland_vahrezjia);
         wine_power = 50;
@@ -2921,8 +2922,8 @@ public partial class obj_item_food_grown_ash_flora_podsneyzka : obj_item_food_gr
     // tg: code/modules/mining/lavaland/ash_flora.dm:473
     public obj_item_food_grown_ash_flora_podsneyzka()
     {
-        name = "podsneyzka bunch";
-        desc = "A bunch of spotted podsneyzka flowers, folded onto themselves. They smell bit like rotten meat.";
+        name = Tt.obj_item_food_grown_ash_flora_podsneyzka.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_podsneyzka__desc.Text;
         icon_state = "podsneyzka";
         seed = typeof(obj_item_seeds_lavaland_podsneyzka);
         wine_power = 50;
@@ -2937,8 +2938,8 @@ public partial class obj_item_food_grown_ash_flora_inozhakust : obj_item_food_gr
     // tg: code/modules/mining/lavaland/ash_flora.dm:481
     public obj_item_food_grown_ash_flora_inozhakust()
     {
-        name = "inozhakust mash";
-        desc = "The mashed up vines of an inozhakust scooped into whatever you had on hand.";
+        name = Tt.obj_item_food_grown_ash_flora_inozhakust.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_inozhakust__desc.Text;
         icon_state = "inozhakust";
         seed = typeof(obj_item_seeds_lavaland_inozhakust);
         distill_reagent = typeof(datum_reagent_consumable_ethanol_mouthwash);
@@ -2953,8 +2954,8 @@ public partial class obj_item_food_grown_ash_flora_plasma_flower
     // tg: code/modules/mining/lavaland/ash_flora.dm:489
     public obj_item_food_grown_ash_flora_plasma_flower()
     {
-        name = "plasma flower";
-        desc = "A bit of vine conected a crystalized plasma flower.";
+        name = Tt.obj_item_food_grown_ash_flora_plasma_flower.Text;
+        desc = Tt.obj_item_food_grown_ash_flora_plasma_flower__desc.Text;
         icon_state = "plasmaflower";
         slot_flags = 64;
         seed = typeof(obj_item_seeds_lavaland_plasma_flower);
@@ -2971,8 +2972,8 @@ public partial class obj_item_food_grown_star_cactus : obj_item_food_grown
     public obj_item_food_grown_star_cactus()
     {
         seed = typeof(obj_item_seeds_star_cactus);
-        name = "star cacti";
-        desc = "A spikey, round cluster of prickly star cacti. And no, it's not called a star cactus because it's in space.";
+        name = Tt.obj_item_food_grown_star_cactus.Text;
+        desc = Tt.obj_item_food_grown_star_cactus__desc.Text;
         icon_state = "starcactus";
         filling_color = "#1c801c";
         foodtypes = 2;

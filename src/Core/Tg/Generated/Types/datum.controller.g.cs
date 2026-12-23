@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -112,7 +113,7 @@ public partial class datum_controller_subsystem_achievements
     // tg: code/controllers/subsystem/achievements.dm:2
     public datum_controller_subsystem_achievements()
     {
-        name = "Achievements";
+        name = Tt.datum_controller_subsystem_achievements.Text;
         ss_flags = 2;
     }
 
@@ -139,7 +140,7 @@ public partial class datum_controller_subsystem_admin_verbs
     // tg: code/controllers/subsystem/admin_verbs.dm:4
     public datum_controller_subsystem_admin_verbs()
     {
-        name = "Admin Verbs";
+        name = Tt.datum_controller_subsystem_admin_verbs.Text;
         ss_flags = 2;
         init_stage = 2;
     }
@@ -182,7 +183,7 @@ public partial class datum_controller_subsystem_ai_controllers
     // tg: code/controllers/subsystem/ai_controllers.dm:6
     public datum_controller_subsystem_ai_controllers()
     {
-        name = "AI Controller Ticker";
+        name = Tt.datum_controller_subsystem_ai_controllers.Text;
         ss_flags = 32;
         priority = 21;
         wait = 2.5f;
@@ -209,7 +210,7 @@ public partial class datum_controller_subsystem_ai_controllers_low_priority_ai_c
     // tg: code/controllers/subsystem/ai_controllers_low_priority.dm:3
     public datum_controller_subsystem_ai_controllers_low_priority_ai_controllers()
     {
-        name = "AI Controller Ticker (Low)";
+        name = Tt.datum_controller_subsystem_ai_controllers_low_priority_ai_controllers.Text;
         ss_flags = 37;
         planning_status = "ai_on_low";
         priority = 19;
@@ -278,7 +279,7 @@ public partial class datum_controller_subsystem_ambience
     // tg: code/controllers/subsystem/ambience.dm:3
     public datum_controller_subsystem_ambience()
     {
-        name = "Ambience";
+        name = Tt.datum_controller_subsystem_ambience.Text;
         ss_flags = 5;
         priority = 10;
         runlevels = 12;
@@ -306,7 +307,7 @@ public partial class datum_controller_subsystem_asset_loading : datum_controller
     // tg: code/controllers/subsystem/asset_loading.dm:5
     public datum_controller_subsystem_asset_loading()
     {
-        name = "Asset Loading";
+        name = Tt.datum_controller_subsystem_asset_loading.Text;
         priority = 20;
         ss_flags = 1;
         runlevels = 15;
@@ -331,7 +332,7 @@ public partial class datum_controller_subsystem_assets : datum_controller_subsys
     // tg: code/controllers/subsystem/assets.dm:2
     public datum_controller_subsystem_assets()
     {
-        name = "Assets";
+        name = Tt.datum_controller_subsystem_assets.Text;
         ss_flags = 2;
     }
 
@@ -357,7 +358,7 @@ public partial class datum_controller_subsystem_augury
     // tg: code/controllers/subsystem/augury.dm:2
     public datum_controller_subsystem_augury()
     {
-        name = "Augury";
+        name = Tt.datum_controller_subsystem_augury.Text;
         ss_flags = 1;
         runlevels = 12;
     }
@@ -381,7 +382,7 @@ public partial class datum_controller_subsystem_ban_cache
     // tg: code/controllers/subsystem/ban_cache.dm:6
     public datum_controller_subsystem_ban_cache()
     {
-        name = "Ban Cache";
+        name = Tt.datum_controller_subsystem_ban_cache.Text;
         init_stage = 4;
         ss_flags = 2;
     }
@@ -413,7 +414,7 @@ public partial class datum_controller_subsystem_processing_blood_drying
     // tg: code/controllers/subsystem/blood_drying.dm:7
     public datum_controller_subsystem_processing_blood_drying()
     {
-        name = "Blood Drying";
+        name = Tt.datum_controller_subsystem_processing_blood_drying.Text;
         ss_flags = 5;
         priority = 10;
         runlevels = 4;
@@ -428,7 +429,7 @@ public partial class datum_controller_subsystem_processing_mood
     // tg: code/controllers/subsystem/moods.dm:2
     public datum_controller_subsystem_processing_mood()
     {
-        name = "Mood";
+        name = Tt.datum_controller_subsystem_processing_mood.Text;
         ss_flags = 5;
         priority = 20;
         wait = 10;
@@ -453,7 +454,7 @@ public partial class datum_controller_subsystem_processing_transport
     // tg: code/controllers/subsystem/transport.dm:2
     public datum_controller_subsystem_processing_transport()
     {
-        name = "Transport";
+        name = Tt.datum_controller_subsystem_processing_transport.Text;
         wait = 0.5f;
         can_fire = 0;
     }
@@ -479,7 +480,7 @@ public partial class datum_controller_subsystem_processing_acid
     // tg: code/controllers/subsystem/processing/acid.dm:3
     public datum_controller_subsystem_processing_acid()
     {
-        name = "Acid";
+        name = Tt.datum_controller_subsystem_processing_acid.Text;
         priority = 40;
         ss_flags = 5;
         runlevels = 12;
@@ -493,7 +494,7 @@ public partial class datum_controller_subsystem_processing_basic_avoidance : dat
     // tg: code/controllers/subsystem/processing/ai_basic_avoidance.dm:2
     public datum_controller_subsystem_processing_basic_avoidance()
     {
-        name = "Basic Avoidance";
+        name = Tt.datum_controller_subsystem_processing_basic_avoidance.Text;
         ss_flags = 1;
         wait = 20;
     }
@@ -506,7 +507,7 @@ public partial class datum_controller_subsystem_processing_antag_hud
     // tg: code/controllers/subsystem/processing/antag_hud.dm:2
     public datum_controller_subsystem_processing_antag_hud()
     {
-        name = "Antag HUDs";
+        name = Tt.datum_controller_subsystem_processing_antag_hud.Text;
         ss_flags = 1;
         wait = 20;
     }
@@ -519,7 +520,7 @@ public partial class datum_controller_subsystem_processing_aura
     // tg: code/controllers/subsystem/processing/aura.dm:3
     public datum_controller_subsystem_processing_aura()
     {
-        name = "Aura";
+        name = Tt.datum_controller_subsystem_processing_aura.Text;
         ss_flags = 21;
         wait = 3;
     }
@@ -532,7 +533,7 @@ public partial class datum_controller_subsystem_processing_clock_component
     // tg: code/controllers/subsystem/processing/clock_component.dm:3
     public datum_controller_subsystem_processing_clock_component()
     {
-        name = "Clock Component";
+        name = Tt.datum_controller_subsystem_processing_clock_component.Text;
         ss_flags = 21;
         wait = 9;
     }
@@ -545,7 +546,7 @@ public partial class datum_controller_subsystem_processing_digital_clock
     // tg: code/controllers/subsystem/processing/digital_clock.dm:3
     public datum_controller_subsystem_processing_digital_clock()
     {
-        name = "Digital Clocks";
+        name = Tt.datum_controller_subsystem_processing_digital_clock.Text;
         ss_flags = 21;
         wait = 10;
     }
@@ -558,7 +559,7 @@ public partial class datum_controller_subsystem_processing_burning
     // tg: code/controllers/subsystem/processing/fire_burning.dm:3
     public datum_controller_subsystem_processing_burning()
     {
-        name = "Burning";
+        name = Tt.datum_controller_subsystem_processing_burning.Text;
         priority = 40;
         ss_flags = 5;
         runlevels = 12;
@@ -579,7 +580,7 @@ public partial class datum_controller_subsystem_processing_fishing
     // tg: code/controllers/subsystem/processing/fishing.dm:3
     public datum_controller_subsystem_processing_fishing()
     {
-        name = "Fishing";
+        name = Tt.datum_controller_subsystem_processing_fishing.Text;
         ss_flags = 4;
         wait = 0.5f;
     }
@@ -607,7 +608,7 @@ public partial class datum_controller_subsystem_processing_instruments
     // tg: code/controllers/subsystem/processing/instruments.dm:2
     public datum_controller_subsystem_processing_instruments()
     {
-        name = "Instruments";
+        name = Tt.datum_controller_subsystem_processing_instruments.Text;
         wait = 0.5f;
         ss_flags = 16;
         priority = 80;
@@ -621,7 +622,7 @@ public partial class datum_controller_subsystem_processing_manufacturing
     // tg: code/controllers/subsystem/processing/manufacturing.dm:2
     public datum_controller_subsystem_processing_manufacturing()
     {
-        name = "Manufacturing Processing";
+        name = Tt.datum_controller_subsystem_processing_manufacturing.Text;
         wait = 10;
         stat_tag = "MN";
     }
@@ -634,7 +635,7 @@ public partial class datum_controller_subsystem_processing_newplayer_info : datu
     // tg: code/controllers/subsystem/processing/newplayer.dm:2
     public datum_controller_subsystem_processing_newplayer_info()
     {
-        name = "New Player Info";
+        name = Tt.datum_controller_subsystem_processing_newplayer_info.Text;
         ss_flags = 5;
         wait = 10;
         runlevels = 15;
@@ -653,7 +654,7 @@ public partial class datum_controller_subsystem_processing_personalities
     // tg: code/controllers/subsystem/processing/personality.dm:2
     public datum_controller_subsystem_processing_personalities()
     {
-        name = "Personalities";
+        name = Tt.datum_controller_subsystem_processing_personalities.Text;
         runlevels = 4;
         ss_flags = 36;
         wait = 30;
@@ -667,7 +668,7 @@ public partial class datum_controller_subsystem_processing_plumbing
     // tg: code/controllers/subsystem/processing/plumbing.dm:2
     public datum_controller_subsystem_processing_plumbing()
     {
-        name = "Plumbing";
+        name = Tt.datum_controller_subsystem_processing_plumbing.Text;
         wait = 10;
         stat_tag = "FD";
         ss_flags = 1;
@@ -684,7 +685,7 @@ public partial class datum_controller_subsystem_processing_projectiles
     // tg: code/controllers/subsystem/processing/projectiles.dm:2
     public datum_controller_subsystem_processing_projectiles()
     {
-        name = "Projectiles";
+        name = Tt.datum_controller_subsystem_processing_projectiles.Text;
         wait = 1;
         stat_tag = "PP";
         ss_flags = 9;
@@ -706,7 +707,7 @@ public partial class datum_controller_subsystem_processing_quirks
     // tg: code/controllers/subsystem/processing/quirks.dm:47
     public datum_controller_subsystem_processing_quirks()
     {
-        name = "Quirks";
+        name = Tt.datum_controller_subsystem_processing_quirks.Text;
         ss_flags = 4;
         runlevels = 4;
         wait = 10;
@@ -736,7 +737,7 @@ public partial class datum_controller_subsystem_processing_singuloprocess
     // tg: code/controllers/subsystem/processing/singulo.dm:3
     public datum_controller_subsystem_processing_singuloprocess()
     {
-        name = "Singularity";
+        name = Tt.datum_controller_subsystem_processing_singuloprocess.Text;
         wait = 0.5f;
         priority = 350;
         stat_tag = "SIN";
@@ -773,7 +774,7 @@ public partial class datum_controller_subsystem_processing_supermatter_cascade
     // tg: code/controllers/subsystem/processing/supermatter_cascade.dm:2
     public datum_controller_subsystem_processing_supermatter_cascade()
     {
-        name = "Supermatter Cascade";
+        name = Tt.datum_controller_subsystem_processing_supermatter_cascade.Text;
         wait = 5;
         stat_tag = "SC";
         can_fire = 0;
@@ -787,7 +788,7 @@ public partial class datum_controller_subsystem_processing_turrets
     // tg: code/controllers/subsystem/processing/turrets.dm:3
     public datum_controller_subsystem_processing_turrets()
     {
-        name = "Turret Processing";
+        name = Tt.datum_controller_subsystem_processing_turrets.Text;
         ss_flags = 17;
         wait = 20;
         runlevels = 12;
@@ -804,7 +805,7 @@ public partial class datum_controller_subsystem_processing_wet_floors
     // tg: code/controllers/subsystem/processing/wet_floors.dm:2
     public datum_controller_subsystem_processing_wet_floors()
     {
-        name = "Wet floors";
+        name = Tt.datum_controller_subsystem_processing_wet_floors.Text;
         priority = 20;
         wait = 10;
         stat_tag = "WFP";
@@ -817,7 +818,7 @@ public partial class datum_controller_subsystem_processing_escape_menu
     // tg: code/modules/escape_menu/subsystem.dm:3
     public datum_controller_subsystem_processing_escape_menu()
     {
-        name = "Escape Menu";
+        name = Tt.datum_controller_subsystem_processing_escape_menu.Text;
         ss_flags = 1;
         runlevels = 16777215;
         wait = 20;
@@ -830,7 +831,7 @@ public partial class datum_controller_subsystem_processing_lobby_menu
     // tg: code/modules/lobby_menu/subsystem.dm:2
     public datum_controller_subsystem_processing_lobby_menu()
     {
-        name = "Lobby Menu";
+        name = Tt.datum_controller_subsystem_processing_lobby_menu.Text;
         ss_flags = 1;
         runlevels = 15;
         wait = 10;
@@ -851,7 +852,7 @@ public partial class datum_controller_subsystem_cameras
     // tg: code/controllers/subsystem/cameras.dm:3
     public datum_controller_subsystem_cameras()
     {
-        name = "Cameras";
+        name = Tt.datum_controller_subsystem_cameras.Text;
         ss_flags = 4;
         priority = 85;
         runlevels = 12;
@@ -918,7 +919,7 @@ public partial class datum_controller_subsystem_discord : datum_controller_subsy
     // tg: code/controllers/subsystem/discord.dm:32
     public datum_controller_subsystem_discord()
     {
-        name = "Discord";
+        name = Tt.datum_controller_subsystem_discord.Text;
         wait = 3000;
         init_stage = 2;
     }
@@ -945,7 +946,7 @@ public partial class datum_controller_subsystem_disease
     // tg: code/controllers/subsystem/disease.dm:2
     public datum_controller_subsystem_disease()
     {
-        name = "Disease";
+        name = Tt.datum_controller_subsystem_disease.Text;
         ss_flags = 2;
     }
 
@@ -965,7 +966,7 @@ public partial class datum_controller_subsystem_early_assets : datum_controller_
     // tg: code/controllers/subsystem/early_assets.dm:7
     public datum_controller_subsystem_early_assets()
     {
-        name = "Early Assets";
+        name = Tt.datum_controller_subsystem_early_assets.Text;
         init_stage = 2;
         ss_flags = 2;
     }
@@ -1012,7 +1013,7 @@ public partial class datum_controller_subsystem_economy
     // tg: code/controllers/subsystem/economy.dm:2
     public datum_controller_subsystem_economy()
     {
-        name = "Economy";
+        name = Tt.datum_controller_subsystem_economy.Text;
         wait = 3000;
         runlevels = 4;
     }
@@ -1048,7 +1049,7 @@ public partial class datum_controller_subsystem_events
     // tg: code/controllers/subsystem/events.dm:2
     public datum_controller_subsystem_events()
     {
-        name = "Events";
+        name = Tt.datum_controller_subsystem_events.Text;
         runlevels = 4;
     }
 
@@ -1092,7 +1093,7 @@ public partial class datum_controller_subsystem_explosions
     // tg: code/controllers/subsystem/explosions.dm:9
     public datum_controller_subsystem_explosions()
     {
-        name = "Explosions";
+        name = Tt.datum_controller_subsystem_explosions.Text;
         priority = 666;
         wait = 1;
         ss_flags = 9;
@@ -1137,7 +1138,7 @@ public partial class datum_controller_subsystem_fluids_smoke
     // tg: code/controllers/subsystem/fluids.dm:242
     public datum_controller_subsystem_fluids_smoke()
     {
-        name = "Smoke";
+        name = Tt.datum_controller_subsystem_fluids_smoke.Text;
         spread_wait = 1;
         effect_wait = 20;
     }
@@ -1150,7 +1151,7 @@ public partial class datum_controller_subsystem_fluids_foam
     // tg: code/controllers/subsystem/fluids.dm:248
     public datum_controller_subsystem_fluids_foam()
     {
-        name = "Foam";
+        name = Tt.datum_controller_subsystem_fluids_foam.Text;
         wait = 1;
         spread_wait = 2;
         effect_wait = 2;
@@ -1164,7 +1165,7 @@ public partial class datum_controller_subsystem_greyscale_previews : datum_contr
     // tg: code/controllers/subsystem/greyscale_previews.dm:2
     public datum_controller_subsystem_greyscale_previews()
     {
-        name = "Greyscale Previews";
+        name = Tt.datum_controller_subsystem_greyscale_previews.Text;
         ss_flags = 2;
         init_stage = 2;
     }
@@ -1197,7 +1198,7 @@ public partial class datum_controller_subsystem_init_profiler
     // tg: code/controllers/subsystem/init_profiler.dm:6
     public datum_controller_subsystem_init_profiler()
     {
-        name = "Init Profiler";
+        name = Tt.datum_controller_subsystem_init_profiler.Text;
         init_stage = 4;
         ss_flags = 2;
     }
@@ -1210,7 +1211,7 @@ public partial class datum_controller_subsystem_verb_manager_speech_controller :
     // tg: code/controllers/subsystem/speech_controller.dm:3
     public datum_controller_subsystem_verb_manager_speech_controller()
     {
-        name = "Speech Controller";
+        name = Tt.datum_controller_subsystem_verb_manager_speech_controller.Text;
         wait = 1;
         priority = 900;
     }
@@ -1227,7 +1228,7 @@ public partial class datum_controller_subsystem_ipintel : datum_controller_subsy
     // tg: code/controllers/subsystem/ipintel.dm:2
     public datum_controller_subsystem_ipintel()
     {
-        name = "XKeyScore";
+        name = Tt.datum_controller_subsystem_ipintel.Text;
         ss_flags = 3;
     }
 
@@ -1252,7 +1253,7 @@ public partial class datum_controller_subsystem_lag_switch
     // tg: code/controllers/subsystem/lag_switch.dm:3
     public datum_controller_subsystem_lag_switch()
     {
-        name = "Lag Switch";
+        name = Tt.datum_controller_subsystem_lag_switch.Text;
         ss_flags = 2;
     }
 
@@ -1278,7 +1279,7 @@ public partial class datum_controller_subsystem_library
     // tg: code/controllers/subsystem/library.dm:3
     public datum_controller_subsystem_library()
     {
-        name = "Library Loading";
+        name = Tt.datum_controller_subsystem_library.Text;
         ss_flags = 2;
     }
 
@@ -1303,7 +1304,7 @@ public partial class datum_controller_subsystem_lighting
     // tg: code/controllers/subsystem/lighting.dm:2
     public datum_controller_subsystem_lighting()
     {
-        name = "Lighting";
+        name = Tt.datum_controller_subsystem_lighting.Text;
         wait = 1;
         ss_flags = 8;
     }
@@ -1334,7 +1335,7 @@ public partial class datum_controller_subsystem_machines
     // tg: code/controllers/subsystem/machines.dm:2
     public datum_controller_subsystem_machines()
     {
-        name = "Machines";
+        name = Tt.datum_controller_subsystem_machines.Text;
         ss_flags = 16;
         wait = 20;
     }
@@ -1363,7 +1364,7 @@ public partial class datum_controller_subsystem_map_previews : datum_controller_
     // tg: code/controllers/subsystem/map_preview.dm:2
     public datum_controller_subsystem_map_previews()
     {
-        name = "Map Previews";
+        name = Tt.datum_controller_subsystem_map_previews.Text;
         ss_flags = 2;
     }
 
@@ -1391,7 +1392,7 @@ public partial class datum_controller_subsystem_map_vote
     // tg: code/controllers/subsystem/map_vote.dm:4
     public datum_controller_subsystem_map_vote()
     {
-        name = "Map Vote";
+        name = Tt.datum_controller_subsystem_map_vote.Text;
         ss_flags = 2;
     }
 }
@@ -1463,7 +1464,7 @@ public partial class datum_controller_subsystem_market
     // tg: code/controllers/subsystem/market.dm:2
     public datum_controller_subsystem_market()
     {
-        name = "Market";
+        name = Tt.datum_controller_subsystem_market.Text;
         ss_flags = 4;
     }
 
@@ -1506,7 +1507,7 @@ public partial class datum_controller_subsystem_minor_mapping
     // tg: code/controllers/subsystem/minor_mapping.dm:4
     public datum_controller_subsystem_minor_mapping()
     {
-        name = "Minor Mapping";
+        name = Tt.datum_controller_subsystem_minor_mapping.Text;
         ss_flags = 2;
     }
 
@@ -1528,7 +1529,7 @@ public partial class datum_controller_subsystem_mouse_entered
     // tg: code/controllers/subsystem/mouse_entered.dm:3
     public datum_controller_subsystem_mouse_entered()
     {
-        name = "MouseEntered";
+        name = Tt.datum_controller_subsystem_mouse_entered.Text;
         wait = 1;
         ss_flags = 9;
         priority = 450;
@@ -1552,7 +1553,7 @@ public partial class datum_controller_subsystem_npcpool
     // tg: code/controllers/subsystem/npcpool.dm:2
     public datum_controller_subsystem_npcpool()
     {
-        name = "NPC Pool";
+        name = Tt.datum_controller_subsystem_npcpool.Text;
         ss_flags = 37;
         priority = 21;
         runlevels = 12;
@@ -1581,7 +1582,7 @@ public partial class datum_controller_subsystem_ore_generation
     // tg: code/controllers/subsystem/ore_generation.dm:3
     public datum_controller_subsystem_ore_generation()
     {
-        name = "Ore Generation";
+        name = Tt.datum_controller_subsystem_ore_generation.Text;
         wait = 600;
         runlevels = 4;
     }
@@ -1610,7 +1611,7 @@ public partial class datum_controller_subsystem_overlays
     // tg: code/controllers/subsystem/overlays.dm:2
     public datum_controller_subsystem_overlays()
     {
-        name = "Overlay";
+        name = Tt.datum_controller_subsystem_overlays.Text;
         ss_flags = 3;
     }
 }
@@ -1626,7 +1627,7 @@ public partial class datum_controller_subsystem_pai
     // tg: code/controllers/subsystem/pai.dm:2
     public datum_controller_subsystem_pai()
     {
-        name = "pAI";
+        name = Tt.datum_controller_subsystem_pai.Text;
         ss_flags = 3;
     }
 
@@ -1651,7 +1652,7 @@ public partial class datum_controller_subsystem_parallax : datum_controller_subs
     // tg: code/controllers/subsystem/parallax.dm:5
     public datum_controller_subsystem_parallax()
     {
-        name = "Parallax";
+        name = Tt.datum_controller_subsystem_parallax.Text;
         ss_flags = 3;
     }
 
@@ -1675,7 +1676,7 @@ public partial class datum_controller_subsystem_pathfinder
     // tg: code/controllers/subsystem/pathfinder.dm:3
     public datum_controller_subsystem_pathfinder()
     {
-        name = "Pathfinder";
+        name = Tt.datum_controller_subsystem_pathfinder.Text;
         priority = 23;
         wait = 0.5f;
     }
@@ -1705,7 +1706,7 @@ public partial class datum_controller_subsystem_persistent_paintings
     // tg: code/controllers/subsystem/persistent_paintings.dm:122
     public datum_controller_subsystem_persistent_paintings()
     {
-        name = "Persistent Paintings";
+        name = Tt.datum_controller_subsystem_persistent_paintings.Text;
         ss_flags = 2;
     }
 
@@ -1732,7 +1733,7 @@ public partial class datum_controller_subsystem_ping : datum_controller_subsyste
     // tg: code/controllers/subsystem/ping.dm:7
     public datum_controller_subsystem_ping()
     {
-        name = "Ping";
+        name = Tt.datum_controller_subsystem_ping.Text;
         priority = 10;
         init_stage = 2;
         wait = 40;
@@ -1760,7 +1761,7 @@ public partial class datum_controller_subsystem_points_of_interest
     // tg: code/controllers/subsystem/points_of_interest.dm:3
     public datum_controller_subsystem_points_of_interest()
     {
-        name = "Points of Interest";
+        name = Tt.datum_controller_subsystem_points_of_interest.Text;
         ss_flags = 3;
     }
 
@@ -1786,7 +1787,7 @@ public partial class datum_controller_subsystem_polling
     // tg: code/controllers/subsystem/polling.dm:2
     public datum_controller_subsystem_polling()
     {
-        name = "Polling";
+        name = Tt.datum_controller_subsystem_polling.Text;
         ss_flags = 5;
         wait = 10;
         runlevels = 12;
@@ -1803,7 +1804,7 @@ public partial class datum_controller_subsystem_profiler
     // tg: code/controllers/subsystem/profiler.dm:2
     public datum_controller_subsystem_profiler()
     {
-        name = "Profiler";
+        name = Tt.datum_controller_subsystem_profiler.Text;
         init_stage = 1;
         runlevels = 15;
         wait = 3000;
@@ -1819,7 +1820,7 @@ public partial class datum_controller_subsystem_queuelinks
     // tg: code/controllers/subsystem/queuelinks.dm:4
     public datum_controller_subsystem_queuelinks()
     {
-        name = "Queue Links";
+        name = Tt.datum_controller_subsystem_queuelinks.Text;
         ss_flags = 3;
     }
 
@@ -1840,7 +1841,7 @@ public partial class datum_controller_subsystem_radiation
     // tg: code/controllers/subsystem/radiation.dm:2
     public datum_controller_subsystem_radiation()
     {
-        name = "Radiation";
+        name = Tt.datum_controller_subsystem_radiation.Text;
         ss_flags = 5;
         wait = 5;
     }
@@ -1862,7 +1863,7 @@ public partial class datum_controller_subsystem_radioactive_nebula
     // tg: code/controllers/subsystem/radioactive_nebula.dm:6
     public datum_controller_subsystem_radioactive_nebula()
     {
-        name = "Radioactive Nebula";
+        name = Tt.datum_controller_subsystem_radioactive_nebula.Text;
         ss_flags = 4;
         wait = 300;
     }
@@ -1886,7 +1887,7 @@ public partial class datum_controller_subsystem_restaurant
     // tg: code/controllers/subsystem/restaurant.dm:6
     public datum_controller_subsystem_restaurant()
     {
-        name = "Restaurant";
+        name = Tt.datum_controller_subsystem_restaurant.Text;
         wait = 200;
         ss_flags = 2;
     }
@@ -1910,7 +1911,7 @@ public partial class datum_controller_subsystem_timer_runechat : datum_controlle
     // tg: code/controllers/subsystem/runechat.dm:2
     public datum_controller_subsystem_timer_runechat()
     {
-        name = "Runechat";
+        name = Tt.datum_controller_subsystem_timer_runechat.Text;
         priority = 410;
     }
 
@@ -1928,7 +1929,7 @@ public partial class datum_controller_subsystem_timer_sound_loops
     // tg: code/controllers/subsystem/sound_loops.dm:2
     public datum_controller_subsystem_timer_sound_loops()
     {
-        name = "Sound Loops";
+        name = Tt.datum_controller_subsystem_timer_sound_loops.Text;
         priority = 800;
     }
 }
@@ -1943,7 +1944,7 @@ public partial class datum_controller_subsystem_security_level
     // tg: code/controllers/subsystem/security_level.dm:2
     public datum_controller_subsystem_security_level()
     {
-        name = "Security Level";
+        name = Tt.datum_controller_subsystem_security_level.Text;
         can_fire = 0;
     }
 
@@ -1968,7 +1969,7 @@ public partial class datum_controller_subsystem_server_maint : datum_controller_
     // tg: code/controllers/subsystem/server_maint.dm:4
     public datum_controller_subsystem_server_maint()
     {
-        name = "Server Tasks";
+        name = Tt.datum_controller_subsystem_server_maint.Text;
         wait = 6;
         ss_flags = 32;
         priority = 10;
@@ -2036,7 +2037,7 @@ public partial class datum_controller_subsystem_shuttle
     // tg: code/controllers/subsystem/shuttle.dm:13
     public datum_controller_subsystem_shuttle()
     {
-        name = "Shuttle";
+        name = Tt.datum_controller_subsystem_shuttle.Text;
         wait = 10;
         ss_flags = 16;
         runlevels = 6;
@@ -2080,7 +2081,7 @@ public partial class datum_controller_subsystem_skills
     // tg: code/controllers/subsystem/skills.dm:6
     public datum_controller_subsystem_skills()
     {
-        name = "Skills";
+        name = Tt.datum_controller_subsystem_skills.Text;
         ss_flags = 2;
     }
 
@@ -2111,7 +2112,7 @@ public partial class datum_controller_subsystem_sounds
     // tg: code/controllers/subsystem/sounds.dm:4
     public datum_controller_subsystem_sounds()
     {
-        name = "Sounds";
+        name = Tt.datum_controller_subsystem_sounds.Text;
         ss_flags = 2;
         init_stage = 2;
     }
@@ -2168,7 +2169,7 @@ public partial class datum_controller_subsystem_accessories
     // tg: code/controllers/subsystem/sprite_accessories.dm:16
     public datum_controller_subsystem_accessories()
     {
-        name = "Sprite Accessories";
+        name = Tt.datum_controller_subsystem_accessories.Text;
         ss_flags = 3;
     }
 }
@@ -2204,7 +2205,7 @@ public partial class datum_controller_subsystem_stickyban : datum_controller_sub
     // tg: code/controllers/subsystem/stickyban.dm:2
     public datum_controller_subsystem_stickyban()
     {
-        name = "PRISM";
+        name = Tt.datum_controller_subsystem_stickyban.Text;
         ss_flags = 2;
     }
 
@@ -2232,7 +2233,7 @@ public partial class datum_controller_subsystem_stock_market
     // tg: code/controllers/subsystem/stock_market.dm:3
     public datum_controller_subsystem_stock_market()
     {
-        name = "Stock Market";
+        name = Tt.datum_controller_subsystem_stock_market.Text;
         wait = 600;
         runlevels = 4;
     }
@@ -2260,7 +2261,7 @@ public partial class datum_controller_subsystem_sun
     // tg: code/controllers/subsystem/sun.dm:2
     public datum_controller_subsystem_sun()
     {
-        name = "Sun";
+        name = Tt.datum_controller_subsystem_sun.Text;
         wait = 600;
     }
 }
@@ -2282,7 +2283,7 @@ public partial class datum_controller_subsystem_trading_card_game
     // tg: code/controllers/subsystem/tcgsetup.dm:2
     public datum_controller_subsystem_trading_card_game()
     {
-        name = "Trading Card Game";
+        name = Tt.datum_controller_subsystem_trading_card_game.Text;
         ss_flags = 2;
     }
 
@@ -2311,7 +2312,7 @@ public partial class datum_controller_subsystem_tgui
     // tg: code/controllers/subsystem/tgui.dm:14
     public datum_controller_subsystem_tgui()
     {
-        name = "tgui";
+        name = Tt.datum_controller_subsystem_tgui.Text;
         wait = 9;
         ss_flags = 1;
         priority = 110;
@@ -2337,7 +2338,7 @@ public partial class datum_controller_subsystem_throwing
     // tg: code/controllers/subsystem/throwing.dm:5
     public datum_controller_subsystem_throwing()
     {
-        name = "Throwing";
+        name = Tt.datum_controller_subsystem_throwing.Text;
         priority = 25;
         wait = 1;
         ss_flags = 9;
@@ -2381,7 +2382,7 @@ public partial class datum_controller_subsystem_title
     // tg: code/controllers/subsystem/title.dm:2
     public datum_controller_subsystem_title()
     {
-        name = "Title Screen";
+        name = Tt.datum_controller_subsystem_title.Text;
         ss_flags = 2;
         init_stage = 2;
     }
@@ -2401,7 +2402,7 @@ public partial class datum_controller_subsystem_traitor
     // tg: code/controllers/subsystem/traitor.dm:2
     public datum_controller_subsystem_traitor()
     {
-        name = "Traitor";
+        name = Tt.datum_controller_subsystem_traitor.Text;
         ss_flags = 2;
     }
 
@@ -2439,7 +2440,7 @@ public partial class datum_controller_subsystem_tts
     // tg: code/controllers/subsystem/tts.dm:5
     public datum_controller_subsystem_tts()
     {
-        name = "Text To Speech";
+        name = Tt.datum_controller_subsystem_tts.Text;
         wait = 0.5f;
         priority = 425;
         runlevels = 15;
@@ -2470,7 +2471,7 @@ public partial class datum_controller_subsystem_tutorials
     // tg: code/controllers/subsystem/tutorials.dm:3
     public datum_controller_subsystem_tutorials()
     {
-        name = "Tutorials";
+        name = Tt.datum_controller_subsystem_tutorials.Text;
         ss_flags = 2;
     }
 
@@ -2493,7 +2494,7 @@ public partial class datum_controller_subsystem_verbs
     // tg: code/controllers/subsystem/verbs.dm:2
     public datum_controller_subsystem_verbs()
     {
-        name = "Verbs";
+        name = Tt.datum_controller_subsystem_verbs.Text;
         ss_flags = 2;
         init_stage = 2;
     }
@@ -2521,7 +2522,7 @@ public partial class datum_controller_subsystem_vote
     // tg: code/controllers/subsystem/vote.dm:5
     public datum_controller_subsystem_vote()
     {
-        name = "Vote";
+        name = Tt.datum_controller_subsystem_vote.Text;
         wait = 10;
         ss_flags = 16;
         runlevels = 15;
@@ -2550,7 +2551,7 @@ public partial class datum_controller_subsystem_weather
     // tg: code/controllers/subsystem/weather.dm:3
     public datum_controller_subsystem_weather()
     {
-        name = "Weather";
+        name = Tt.datum_controller_subsystem_weather.Text;
         ss_flags = 4;
         wait = 10;
         runlevels = 4;
@@ -2597,7 +2598,7 @@ public partial class datum_controller_subsystem_dynamic
     // tg: code/controllers/subsystem/dynamic/dynamic.dm:2
     public datum_controller_subsystem_dynamic()
     {
-        name = "Dynamic";
+        name = Tt.datum_controller_subsystem_dynamic.Text;
         ss_flags = 1;
         wait = 3000;
     }
@@ -2628,7 +2629,7 @@ public partial class datum_controller_subsystem_movement
     // tg: code/controllers/subsystem/movement/movement.dm:2
     public datum_controller_subsystem_movement()
     {
-        name = "Movement Loops";
+        name = Tt.datum_controller_subsystem_movement.Text;
         ss_flags = 9;
         wait = 1;
     }
@@ -2651,7 +2652,7 @@ public partial class datum_controller_subsystem_movement_ai_movement
     // tg: code/controllers/subsystem/movement/ai_movement.dm:3
     public datum_controller_subsystem_movement_ai_movement()
     {
-        name = "AI movement";
+        name = Tt.datum_controller_subsystem_movement_ai_movement.Text;
         ss_flags = 12;
         priority = 22;
         runlevels = 12;
@@ -2667,7 +2668,7 @@ public partial class datum_controller_subsystem_movement_cliff_falling
     // tg: code/controllers/subsystem/movement/cliff_falling.dm:3
     public datum_controller_subsystem_movement_cliff_falling()
     {
-        name = "Cliff Falling";
+        name = Tt.datum_controller_subsystem_movement_cliff_falling.Text;
         priority = 24;
         ss_flags = 9;
         runlevels = 12;
@@ -2688,7 +2689,7 @@ public partial class datum_controller_subsystem_movement_hyperspace_drift
     // tg: code/controllers/subsystem/movement/hyperspace_drift.dm:3
     public datum_controller_subsystem_movement_hyperspace_drift()
     {
-        name = "Hyperspace Drift";
+        name = Tt.datum_controller_subsystem_movement_hyperspace_drift.Text;
         priority = 20;
         ss_flags = 9;
         runlevels = 12;
@@ -2706,7 +2707,7 @@ public partial class datum_controller_subsystem_movement_newtonian_movement
     // tg: code/controllers/subsystem/movement/newtonian_movement.dm:3
     public datum_controller_subsystem_movement_newtonian_movement()
     {
-        name = "Newtonian Movement";
+        name = Tt.datum_controller_subsystem_movement_newtonian_movement.Text;
         ss_flags = 9;
         runlevels = 12;
     }
@@ -2727,7 +2728,7 @@ public partial class datum_controller_subsystem_movement_conveyors
     // tg: code/controllers/subsystem/processing/conveyors.dm:2
     public datum_controller_subsystem_movement_conveyors()
     {
-        name = "Conveyor Belts";
+        name = Tt.datum_controller_subsystem_movement_conveyors.Text;
     }
 }
 
@@ -2740,7 +2741,7 @@ public partial class datum_controller_subsystem_bitrunning
     // tg: code/controllers/subsystem/networks/bitrunning.dm:4
     public datum_controller_subsystem_bitrunning()
     {
-        name = "Bitrunning";
+        name = Tt.datum_controller_subsystem_bitrunning.Text;
         ss_flags = 2;
     }
 
@@ -2767,7 +2768,7 @@ public partial class datum_controller_subsystem_circuit_component
     // tg: code/controllers/subsystem/networks/circuit_component.dm:2
     public datum_controller_subsystem_circuit_component()
     {
-        name = "Circuit Components";
+        name = Tt.datum_controller_subsystem_circuit_component.Text;
         wait = 1;
         priority = 50;
         ss_flags = 1;
@@ -2806,7 +2807,7 @@ public partial class datum_controller_subsystem_id_access
     // tg: code/controllers/subsystem/networks/id_access.dm:5
     public datum_controller_subsystem_id_access()
     {
-        name = "IDs and Access";
+        name = Tt.datum_controller_subsystem_id_access.Text;
         ss_flags = 2;
     }
 
@@ -2847,7 +2848,7 @@ public partial class datum_controller_subsystem_modular_computers
     // tg: code/controllers/subsystem/networks/modular_computers.dm:5
     public datum_controller_subsystem_modular_computers()
     {
-        name = "Modular Computers";
+        name = Tt.datum_controller_subsystem_modular_computers.Text;
         wait = 600;
         runlevels = 4;
     }
@@ -2873,7 +2874,7 @@ public partial class datum_controller_subsystem_radio
     // tg: code/controllers/subsystem/networks/radio.dm:2
     public datum_controller_subsystem_radio()
     {
-        name = "Radio";
+        name = Tt.datum_controller_subsystem_radio.Text;
         ss_flags = 3;
     }
 
@@ -2909,7 +2910,7 @@ public partial class datum_controller_subsystem_research
     // tg: code/controllers/subsystem/networks/research.dm:2
     public datum_controller_subsystem_research()
     {
-        name = "Research";
+        name = Tt.datum_controller_subsystem_research.Text;
         priority = 10;
         wait = 10;
     }
@@ -2946,7 +2947,7 @@ public partial class datum_controller_subsystem_wiremod_composite
     // tg: code/controllers/subsystem/networks/wiremod_composite.dm:9
     public datum_controller_subsystem_wiremod_composite()
     {
-        name = "Wiremod Composite Templates";
+        name = Tt.datum_controller_subsystem_wiremod_composite.Text;
         ss_flags = 2;
     }
 
@@ -2990,7 +2991,7 @@ public partial class datum_controller_subsystem_persistence
     // tg: code/controllers/subsystem/persistence/_persistence.dm:5
     public datum_controller_subsystem_persistence()
     {
-        name = "Persistence";
+        name = Tt.datum_controller_subsystem_persistence.Text;
         ss_flags = 2;
     }
 
@@ -3022,7 +3023,7 @@ public partial class datum_controller_subsystem_looting
     // tg: code/modules/lootpanel/ss_looting.dm:4
     public datum_controller_subsystem_looting()
     {
-        name = "Loot Icon Generation";
+        name = Tt.datum_controller_subsystem_looting.Text;
         ss_flags = 1;
         priority = 25;
         runlevels = 15;

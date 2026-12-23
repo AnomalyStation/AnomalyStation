@@ -1,0 +1,9 @@
+atom-movable-lighting_object = {""}
+atom-movable-mirage_holder = Mirage holder
+atom-movable-plane_master_controller-colorblind = plane_masters_colorblind
+atom-movable-plane_master_controller-game = plane_masters_game
+atom-movable-plane_master_controller-non_master = plane_masters_non_master
+atom-movable-render_step = render step
+atom-movable-render_step-color = color step
+atom-movable-render_step-emissive = emissive
+atom-movable-render_step-emissive_blocker = emissive blocker

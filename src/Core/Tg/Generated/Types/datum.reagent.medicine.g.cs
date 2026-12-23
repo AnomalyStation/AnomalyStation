@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_reagent_medicine;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_reagent_medicine_c2_helbital
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:16
     public datum_reagent_medicine_c2_helbital()
     {
-        name = "Helbital";
+        name = Tt.datum_reagent_medicine_c2_helbital.Text;
         description = "Named after the Norse goddess Hel, this medicine heals the patient's bruises the closer they are to death. Patients will find the medicine 'aids' their healing if not near death by causing asphyxiation.";
         color = "#9400D3";
         taste_description = "cold and lifeless";
@@ -67,7 +68,7 @@ public partial class datum_reagent_medicine_c2_libital
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:103
     public datum_reagent_medicine_c2_libital()
     {
-        name = "Libital";
+        name = Tt.datum_reagent_medicine_c2_libital.Text;
         description = "A bruise reliever. Does minor liver damage.";
         color = "#ECEC8D";
         ph = 8.2f;
@@ -86,7 +87,7 @@ public partial class datum_reagent_medicine_c2_probital
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:122
     public datum_reagent_medicine_c2_probital()
     {
-        name = "Probital";
+        name = Tt.datum_reagent_medicine_c2_probital.Text;
         description = "Originally developed as a prototype gym supplement for those looking for quick workout turnover, this oral medication quickly repairs broken muscle tissue but causes lactic acid buildup, tiring the patient. Overdosing can cause extreme drowsiness. An influx of nutrients promotes the muscle repair even further.";
         color = "#FFFF6B";
         ph = 5.5f;
@@ -105,7 +106,7 @@ public partial class datum_reagent_medicine_c2_lenturi
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:173
     public datum_reagent_medicine_c2_lenturi()
     {
-        name = "Lenturi";
+        name = Tt.datum_reagent_medicine_c2_lenturi.Text;
         description = "Used to treat burns. Applies stomach damage when it leaves your system.";
         color = "#6171FF";
         ph = 4.7f;
@@ -123,7 +124,7 @@ public partial class datum_reagent_medicine_c2_aiuri
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:191
     public datum_reagent_medicine_c2_aiuri()
     {
-        name = "Aiuri";
+        name = Tt.datum_reagent_medicine_c2_aiuri.Text;
         description = "Used to treat burns. Does minor eye damage.";
         color = "#8C93FF";
         ph = 4;
@@ -141,7 +142,7 @@ public partial class datum_reagent_medicine_c2_hercuri
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:209
     public datum_reagent_medicine_c2_hercuri()
     {
-        name = "Hercuri";
+        name = Tt.datum_reagent_medicine_c2_hercuri.Text;
         description = "Not to be confused with element Mercury, this medicine excels in reverting effects of dangerous high-temperature environments. Prolonged exposure can cause hypothermia.";
         color = "#F7FFA5";
         overdose_threshold = 25;
@@ -161,7 +162,7 @@ public partial class datum_reagent_medicine_c2_convermol
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:259
     public datum_reagent_medicine_c2_convermol()
     {
-        name = "Convermol";
+        name = Tt.datum_reagent_medicine_c2_convermol.Text;
         description = "Restores oxygen deprivation while producing a lesser amount of toxic byproducts. Both scale with exposure to the drug and current amount of oxygen deprivation. Overdose causes toxic byproducts regardless of oxygen deprivation.";
         color = "#FF6464";
         overdose_threshold = 35;
@@ -182,7 +183,7 @@ public partial class datum_reagent_medicine_c2_tirimol
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:290
     public datum_reagent_medicine_c2_tirimol()
     {
-        name = "Tirimol";
+        name = Tt.datum_reagent_medicine_c2_tirimol.Text;
         description = "An oxygen deprivation medication that causes fatigue. Prolonged exposure causes the patient to fall asleep once the medicine metabolizes.";
         color = "#FF6464";
         ph = 5.6f;
@@ -202,7 +203,7 @@ public partial class datum_reagent_medicine_c2_seiver
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:324
     public datum_reagent_medicine_c2_seiver()
     {
-        name = "Seiver";
+        name = Tt.datum_reagent_medicine_c2_seiver.Text;
         description = "A medicine that shifts functionality based on temperature. Hotter temperatures will heal more toxicity, while colder temperatures will heal larger amounts of toxicity but only while the patient is irradiated. Damages the heart.";
         ph = 3.7f;
         inverse_chem = typeof(datum_reagent_inverse_technetium);
@@ -219,7 +220,7 @@ public partial class datum_reagent_medicine_c2_multiver
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:370
     public datum_reagent_medicine_c2_multiver()
     {
-        name = "Multiver";
+        name = Tt.datum_reagent_medicine_c2_multiver.Text;
         description = "A chem-purger that becomes more effective the more unique medicines present. Slightly heals toxicity but causes lung damage (mitigatable by unique medicines).";
         inverse_chem = typeof(datum_reagent_inverse_healing_monover);
         inverse_chem_val = 0.35f;
@@ -238,7 +239,7 @@ public partial class datum_reagent_medicine_c2_syriniver
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:407
     public datum_reagent_medicine_c2_syriniver()
     {
-        name = "Syriniver";
+        name = Tt.datum_reagent_medicine_c2_syriniver.Text;
         description = "A potent antidote for intravenous use with a narrow therapeutic index, it is considered an active prodrug of musiver.";
         color = "#8CDF24";
         metabolization_rate = 0.15f;
@@ -258,7 +259,7 @@ public partial class datum_reagent_medicine_c2_musiver
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:455
     public datum_reagent_medicine_c2_musiver()
     {
-        name = "Musiver";
+        name = Tt.datum_reagent_medicine_c2_musiver.Text;
         description = "The active metabolite of syriniver. Causes muscle weakness on overdose";
         color = "#DFD54E";
         metabolization_rate = 0.05f;
@@ -276,7 +277,7 @@ public partial class datum_reagent_medicine_c2_synthflesh
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:497
     public datum_reagent_medicine_c2_synthflesh()
     {
-        name = "Synthflesh";
+        name = Tt.datum_reagent_medicine_c2_synthflesh.Text;
         description = "Heals brute and burn damage at the cost of toxicity (66% of damage healed). Patch, splash, and spray application only. 60u of pure synthflesh or 100u at lower purities can restore corpses husked by burns.";
         color = "#FFEBEB";
         ph = 7.2f;
@@ -292,7 +293,7 @@ public partial class datum_reagent_medicine_c2_penthrite
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:580
     public datum_reagent_medicine_c2_penthrite()
     {
-        name = "Penthrite";
+        name = Tt.datum_reagent_medicine_c2_penthrite.Text;
         description = "An expensive medicine that aids with pumping blood around the body even without a heart, and prevents the heart from slowing down. Mixing it with epinephrine or atropine will cause an explosion.";
         color = "#F5F5F5";
         overdose_threshold = 50;
@@ -311,7 +312,7 @@ public partial class datum_reagent_medicine_leporazine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:19
     public datum_reagent_medicine_leporazine()
     {
-        name = "Leporazine";
+        name = Tt.datum_reagent_medicine_leporazine.Text;
         description = "Leporazine will effectively regulate a patient's body temperature, ensuring it never leaves safe levels.";
         ph = 8.4f;
         color = "#DB90C6";
@@ -329,7 +330,7 @@ public partial class datum_reagent_medicine_adminordrazine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:41
     public datum_reagent_medicine_adminordrazine()
     {
-        name = "Adminordrazine";
+        name = Tt.datum_reagent_medicine_adminordrazine.Text;
         description = "It's magic. We don't have to explain it.";
         color = "#E0BB00";
         taste_description = "badmins";
@@ -351,7 +352,7 @@ public partial class datum_reagent_medicine_adminordrazine_quantum_heal : datum_
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:78
     public datum_reagent_medicine_adminordrazine_quantum_heal()
     {
-        name = "Quantum Medicine";
+        name = Tt.datum_reagent_medicine_adminordrazine_quantum_heal.Text;
         description = "Rare and experimental particles, that apparently swap the user's body with one from an alternate dimension where it's completely healthy.";
         taste_description = "science";
         full_heal_flags = 16512880;
@@ -365,7 +366,7 @@ public partial class datum_reagent_medicine_synaptizine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:84
     public datum_reagent_medicine_synaptizine()
     {
-        name = "Synaptizine";
+        name = Tt.datum_reagent_medicine_synaptizine.Text;
         description = "Increases resistance to stuns as well as reducing drowsiness and hallucinations.";
         color = "#FF00FF";
         ph = 4;
@@ -381,7 +382,7 @@ public partial class datum_reagent_medicine_synaptizine_synaptizinevirusfood : d
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2611
     public datum_reagent_medicine_synaptizine_synaptizinevirusfood()
     {
-        name = "Virus Rations";
+        name = Tt.datum_reagent_medicine_synaptizine_synaptizinevirusfood.Text;
         color = "#D18AA5";
         taste_description = "bitterness";
         chemical_flags = 16;
@@ -396,7 +397,7 @@ public partial class datum_reagent_medicine_synaphydramine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:104
     public datum_reagent_medicine_synaphydramine()
     {
-        name = "Diphen-Synaptizine";
+        name = Tt.datum_reagent_medicine_synaphydramine.Text;
         description = "Reduces drowsiness, hallucinations, and Histamine from body.";
         color = "#EC536D";
         ph = 5.2f;
@@ -412,7 +413,7 @@ public partial class datum_reagent_medicine_sansufentanyl
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:124
     public datum_reagent_medicine_sansufentanyl()
     {
-        name = "Sansufentanyl";
+        name = Tt.datum_reagent_medicine_sansufentanyl.Text;
         description = "Temporary side effects include - nausea, dizziness, impaired motor coordination.";
         color = "#07e4d1";
         ph = 6.2f;
@@ -428,7 +429,7 @@ public partial class datum_reagent_medicine_cryoxadone
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:144
     public datum_reagent_medicine_cryoxadone()
     {
-        name = "Cryoxadone";
+        name = Tt.datum_reagent_medicine_cryoxadone.Text;
         description = "A chemical mixture with almost magical healing powers. Its main limitation is that the patient's body temperature must be under 270K for it to metabolise correctly.";
         color = "#0000C8";
         taste_description = "blue";
@@ -447,7 +448,7 @@ public partial class datum_reagent_medicine_pyroxadone
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:182
     public datum_reagent_medicine_pyroxadone()
     {
-        name = "Pyroxadone";
+        name = Tt.datum_reagent_medicine_pyroxadone.Text;
         description = "A mixture of cryoxadone and slime jelly, that apparently inverses the requirement for its activation.";
         color = "#f7832a";
         taste_description = "spicy jelly";
@@ -464,7 +465,7 @@ public partial class datum_reagent_medicine_rezadone
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:220
     public datum_reagent_medicine_rezadone()
     {
-        name = "Rezadone";
+        name = Tt.datum_reagent_medicine_rezadone.Text;
         description = "A powder derived from fish toxin, Rezadone can effectively restore corpses husked by burns as well as treat minor wounds. Overdose will cause intense nausea and minor toxin damage.";
         color = "#669900";
         overdose_threshold = 30;
@@ -484,7 +485,7 @@ public partial class datum_reagent_medicine_spaceacillin
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:265
     public datum_reagent_medicine_spaceacillin()
     {
-        name = "Spaceacillin";
+        name = Tt.datum_reagent_medicine_spaceacillin.Text;
         description = "Spaceacillin will provide limited resistance against disease and parasites. Also reduces infection in serious burns.";
         color = "#E1F2E6";
         metabolization_rate = 0.020000001f;
@@ -510,7 +511,7 @@ public partial class datum_reagent_medicine_oxandrolone
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:279
     public datum_reagent_medicine_oxandrolone()
     {
-        name = "Oxandrolone";
+        name = Tt.datum_reagent_medicine_oxandrolone.Text;
         description = "Stimulates the healing of severe burns. Extremely rapidly heals severe burns and slowly heals minor ones. Overdose will worsen existing burns.";
         color = "#1E8BFF";
         metabolization_rate = 0.1f;
@@ -533,7 +534,7 @@ public partial class datum_reagent_medicine_salglu_solution
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:307
     public datum_reagent_medicine_salglu_solution()
     {
-        name = "Saline-Glucose Solution";
+        name = Tt.datum_reagent_medicine_salglu_solution.Text;
         description = "Has a 33% chance per metabolism cycle to heal brute and burn damage. Can be used as a temporary blood substitute, as well as slowly speeding blood regeneration.";
         color = "#DCDCDC";
         metabolization_rate = 0.1f;
@@ -552,7 +553,7 @@ public partial class datum_reagent_medicine_mine_salve
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:369
     public datum_reagent_medicine_mine_salve()
     {
-        name = "Miner's Salve";
+        name = Tt.datum_reagent_medicine_mine_salve.Text;
         description = "A powerful painkiller. Restores bruising and burns in addition to making the patient believe they are fully healed. Also great for treating severe burn wounds in a pinch.";
         color = "#6D6374";
         metabolization_rate = 0.080000006f;
@@ -578,7 +579,7 @@ public partial class datum_reagent_medicine_omnizine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:416
     public datum_reagent_medicine_omnizine()
     {
-        name = "Omnizine";
+        name = Tt.datum_reagent_medicine_omnizine.Text;
         description = "Slowly heals all damage types. Overdose will cause damage in all types instead.";
         color = "#DCDCDC";
         metabolization_rate = 0.05f;
@@ -596,7 +597,7 @@ public partial class datum_reagent_medicine_omnizine_protozine : datum_reagent_m
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:449
     public datum_reagent_medicine_omnizine_protozine()
     {
-        name = "Protozine";
+        name = Tt.datum_reagent_medicine_omnizine_protozine.Text;
         description = "A less environmentally friendly and somewhat weaker variant of omnizine.";
         color = "#d8c7b7";
         healing = 0.2f;
@@ -612,7 +613,7 @@ public partial class datum_reagent_medicine_omnizine_godblood : datum_reagent_me
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:540
     public datum_reagent_medicine_omnizine_godblood()
     {
-        name = "Godblood";
+        name = Tt.datum_reagent_medicine_omnizine_godblood.Text;
         description = "Slowly heals all damage types. Has a rather high overdose threshold. Glows with mysterious power.";
         overdose_threshold = 150;
         chemical_flags = 80;
@@ -627,7 +628,7 @@ public partial class datum_reagent_medicine_calomel
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:457
     public datum_reagent_medicine_calomel()
     {
-        name = "Calomel";
+        name = Tt.datum_reagent_medicine_calomel.Text;
         description = "Quickly purges the body of all chemicals except itself. The more health a person has, the more toxin damage it will deal. It can heal toxin damage when people have low enough health.";
         color = "#c85319";
         taste_description = "acid";
@@ -645,7 +646,7 @@ public partial class datum_reagent_medicine_ammoniated_mercury
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:484
     public datum_reagent_medicine_ammoniated_mercury()
     {
-        name = "Ammoniated Mercury";
+        name = Tt.datum_reagent_medicine_ammoniated_mercury.Text;
         description = "Quickly purges the body of toxic chemicals. Heals toxin damage when in a good condition someone has no brute and fire damage. When hurt with brute or fire damage, it can deal a great amount of toxin damage. When there are no toxins present, it starts slowly purging itself.";
         color = "#f3f1f0";
         metabolization_rate = 0.020000001f;
@@ -666,7 +667,7 @@ public partial class datum_reagent_medicine_potass_iodide
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:517
     public datum_reagent_medicine_potass_iodide()
     {
-        name = "Potassium Iodide";
+        name = Tt.datum_reagent_medicine_potass_iodide.Text;
         description = "Heals low toxin damage while the patient is irradiated, and will halt the damaging effects of radiation.";
         color = "#BAA15D";
         metabolization_rate = 0.4f;
@@ -690,7 +691,7 @@ public partial class datum_reagent_medicine_pen_acid
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:533
     public datum_reagent_medicine_pen_acid()
     {
-        name = "Pentetic Acid";
+        name = Tt.datum_reagent_medicine_pen_acid.Text;
         description = "Reduces massive amounts of toxin damage while purging other chemicals from the body.";
         color = "#E6FFF0";
         metabolization_rate = 0.1f;
@@ -716,7 +717,7 @@ public partial class datum_reagent_medicine_sal_acid
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:553
     public datum_reagent_medicine_sal_acid()
     {
-        name = "Salicylic Acid";
+        name = Tt.datum_reagent_medicine_sal_acid.Text;
         description = "Stimulates the healing of severe bruises. Extremely rapidly heals severe bruising and slowly heals minor ones. Overdose will worsen existing bruising.";
         color = "#D2D2D2";
         metabolization_rate = 0.1f;
@@ -736,7 +737,7 @@ public partial class datum_reagent_medicine_salbutamol
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:581
     public datum_reagent_medicine_salbutamol()
     {
-        name = "Salbutamol";
+        name = Tt.datum_reagent_medicine_salbutamol.Text;
         description = "Rapidly restores oxygen deprivation as well as preventing more of it to an extent.";
         color = "#00FFFF";
         metabolization_rate = 0.05f;
@@ -759,7 +760,7 @@ public partial class datum_reagent_medicine_albuterol
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:600
     public datum_reagent_medicine_albuterol()
     {
-        name = "Albuterol";
+        name = Tt.datum_reagent_medicine_albuterol.Text;
         description = "A potent bronchodilator capable of increasing the amount of gas inhaled by the lungs. Is highly effective at shutting down asthma attacks, but only when inhaled. Overdose causes over-dilation, resulting in reduced lung function. ";
         taste_description = "bitter and salty air";
         overdose_threshold = 30;
@@ -779,7 +780,7 @@ public partial class datum_reagent_medicine_ephedrine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:682
     public datum_reagent_medicine_ephedrine()
     {
-        name = "Ephedrine";
+        name = Tt.datum_reagent_medicine_ephedrine.Text;
         description = "Increases resistance to batons and movement speed, giving you hand cramps. Overdose deals toxin damage and inhibits breathing.";
         color = "#D2FFFA";
         metabolization_rate = 0.1f;
@@ -808,7 +809,7 @@ public partial class datum_reagent_medicine_diphenhydramine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:735
     public datum_reagent_medicine_diphenhydramine()
     {
-        name = "Diphenhydramine";
+        name = Tt.datum_reagent_medicine_diphenhydramine.Text;
         description = "Rapidly purges the body of Histamine and reduces jitteriness. Slight chance of causing drowsiness.";
         color = "#64FFE6";
         metabolization_rate = 0.1f;
@@ -825,7 +826,7 @@ public partial class datum_reagent_medicine_morphine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:751
     public datum_reagent_medicine_morphine()
     {
-        name = "Morphine";
+        name = Tt.datum_reagent_medicine_morphine.Text;
         description = "A painkiller that allows the patient to move at full speed even when injured. Causes drowsiness and eventually unconsciousness in high doses. Overdose will cause a variety of effects, ranging from minor to lethal.";
         color = "#A9FBFB";
         taste_description = "a perfumy, bitter vanilla";
@@ -854,7 +855,7 @@ public partial class datum_reagent_medicine_oculine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:807
     public datum_reagent_medicine_oculine()
     {
-        name = "Oculine";
+        name = Tt.datum_reagent_medicine_oculine.Text;
         description = "Quickly restores eye damage, cures nearsightedness, and has a chance to restore vision to the blind.";
         color = "#404040";
         overdose_threshold = 30;
@@ -875,7 +876,7 @@ public partial class datum_reagent_medicine_oculine_flumpuline
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:888
     public datum_reagent_medicine_oculine_flumpuline()
     {
-        name = "Flumpuline";
+        name = Tt.datum_reagent_medicine_oculine_flumpuline.Text;
         description = "Often confused for, or sold as, Oculine or a variation thereof. Slowly transmogrifies the eyes of the patient into grotesque stalks - but you'll never need glasses again.";
         color = "#6c596d";
         metabolization_rate = 0.020000001f;
@@ -897,7 +898,7 @@ public partial class datum_reagent_medicine_inacusiate
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:946
     public datum_reagent_medicine_inacusiate()
     {
-        name = "Inacusiate";
+        name = Tt.datum_reagent_medicine_inacusiate.Text;
         description = "Rapidly repairs damage to the patient's ears to cure deafness, assuming the source of said deafness isn't from genetic mutations, chronic deafness, or a total deficit of ears.";
         color = "#606060";
         ph = 2;
@@ -916,7 +917,7 @@ public partial class datum_reagent_medicine_atropine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:980
     public datum_reagent_medicine_atropine()
     {
-        name = "Atropine";
+        name = Tt.datum_reagent_medicine_atropine.Text;
         description = "If a patient is in critical condition, rapidly heals all damage types as well as regulating oxygen in the body. Excellent for stabilizing wounded patients, and said to neutralize blood-activated internal explosives found amongst clandestine black op agents.";
         color = "#1D3535";
         metabolization_rate = 0.05f;
@@ -943,7 +944,7 @@ public partial class datum_reagent_medicine_epinephrine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1015
     public datum_reagent_medicine_epinephrine()
     {
-        name = "Epinephrine";
+        name = Tt.datum_reagent_medicine_epinephrine.Text;
         description = "Stabilizes and slowly heals patients in critical condition, and slows suffocation. Also provides a very minor boost to stun resistance. Overdose causes weakness and toxin damage.";
         color = "#D2FFFA";
         metabolization_rate = 0.05f;
@@ -973,7 +974,7 @@ public partial class datum_reagent_medicine_strange_reagent
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1066
     public datum_reagent_medicine_strange_reagent()
     {
-        name = "Strange Reagent";
+        name = Tt.datum_reagent_medicine_strange_reagent.Text;
         description = "A miracle drug capable of bringing the dead back to life. Works topically unless anatomically complex, in which case works orally. Cannot revive targets under -%MAXHEALTHRATIO% health.";
         color = "#A0E85E";
         metabolization_rate = 0.25f;
@@ -991,7 +992,7 @@ public partial class datum_reagent_medicine_strange_reagent_instant : datum_reag
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1088
     public datum_reagent_medicine_strange_reagent_instant()
     {
-        name = "Stranger Reagent";
+        name = Tt.datum_reagent_medicine_strange_reagent_instant.Text;
         instant = 1;
         chemical_flags = 0;
     }
@@ -1004,7 +1005,7 @@ public partial class datum_reagent_medicine_strange_reagent_fishy_reagent
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1182
     public datum_reagent_medicine_strange_reagent_fishy_reagent()
     {
-        name = "Fishy Reagent";
+        name = Tt.datum_reagent_medicine_strange_reagent_fishy_reagent.Text;
         description = "This reagent has a chemical composition very similar to that of Strange Reagent, however, it seems to work purely and only on... fish. Or at least, aquatic creatures.";
         color = "#5ee8b3";
         metabolization_rate = 0.25f;
@@ -1022,7 +1023,7 @@ public partial class datum_reagent_medicine_mannitol
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1203
     public datum_reagent_medicine_mannitol()
     {
-        name = "Mannitol";
+        name = Tt.datum_reagent_medicine_mannitol.Text;
         description = "Efficiently restores brain damage.";
         taste_description = "pleasant sweetness";
         color = "#A0A0A0";
@@ -1052,7 +1053,7 @@ public partial class datum_reagent_medicine_neurine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1240
     public datum_reagent_medicine_neurine()
     {
-        name = "Neurine";
+        name = Tt.datum_reagent_medicine_neurine.Text;
         description = "Reacts with neural tissue, helping reform damaged connections. Can cure minor traumas.";
         color = "#C0C0C0";
         chemical_flags = 17;
@@ -1078,7 +1079,7 @@ public partial class datum_reagent_medicine_mutadone
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1282
     public datum_reagent_medicine_mutadone()
     {
-        name = "Mutadone";
+        name = Tt.datum_reagent_medicine_mutadone.Text;
         description = "Removes jitteriness and restores genetic defects.";
         color = "#5096C8";
         taste_description = "acid";
@@ -1095,7 +1096,7 @@ public partial class datum_reagent_medicine_antihol
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1313
     public datum_reagent_medicine_antihol()
     {
-        name = "Antihol";
+        name = Tt.datum_reagent_medicine_antihol.Text;
         description = "Purges alcoholic substance from the patient's body and eliminates its side effects.";
         color = "#00B4C8";
         taste_description = "raw egg";
@@ -1115,7 +1116,7 @@ public partial class datum_reagent_medicine_stimulants
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1349
     public datum_reagent_medicine_stimulants()
     {
-        name = "Stimulants";
+        name = Tt.datum_reagent_medicine_stimulants.Text;
         description = "Increases resistance to batons and movement speed in addition to restoring minor damage and weakness. Overdose causes weakness and toxin damage.";
         color = "#78008C";
         metabolization_rate = 0.1f;
@@ -1141,7 +1142,7 @@ public partial class datum_reagent_medicine_insulin
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1392
     public datum_reagent_medicine_insulin()
     {
-        name = "Insulin";
+        name = Tt.datum_reagent_medicine_insulin.Text;
         description = "Increases sugar depletion rates.";
         color = "#FFFFF0";
         metabolization_rate = 0.1f;
@@ -1158,7 +1159,7 @@ public partial class datum_reagent_medicine_inaprovaline
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1408
     public datum_reagent_medicine_inaprovaline()
     {
-        name = "Inaprovaline";
+        name = Tt.datum_reagent_medicine_inaprovaline.Text;
         description = "Stabilizes the breathing of patients. Good for those in critical condition.";
         color = "#A4D8D8";
         ph = 8.5f;
@@ -1176,7 +1177,7 @@ public partial class datum_reagent_medicine_regen_jelly
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1422
     public datum_reagent_medicine_regen_jelly()
     {
-        name = "Regenerative Jelly";
+        name = Tt.datum_reagent_medicine_regen_jelly.Text;
         description = "Gradually regenerates all types of damage, without harming slime anatomy.";
         color = "#CC23FF";
         taste_description = "jelly";
@@ -1193,7 +1194,7 @@ public partial class datum_reagent_medicine_regen_jelly_diluted : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1453
     public datum_reagent_medicine_regen_jelly_diluted()
     {
-        name = "Diluted Regenerative Jelly";
+        name = Tt.datum_reagent_medicine_regen_jelly_diluted.Text;
         description = "Regenerative slime jelly that has been diluted, resulting in it regenerating tissues slower, but lasting longer with the same volume.";
         metabolization_rate = 0.025f;
         healing = 0.45f;
@@ -1207,7 +1208,7 @@ public partial class datum_reagent_medicine_syndicate_nanites
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1459
     public datum_reagent_medicine_syndicate_nanites()
     {
-        name = "Restorative Nanites";
+        name = Tt.datum_reagent_medicine_syndicate_nanites.Text;
         description = "Miniature medical robots that swiftly restore bodily damage.";
         color = "#555555";
         overdose_threshold = 30;
@@ -1224,7 +1225,7 @@ public partial class datum_reagent_medicine_earthsblood
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1485
     public datum_reagent_medicine_earthsblood()
     {
-        name = "Earthsblood";
+        name = Tt.datum_reagent_medicine_earthsblood.Text;
         description = "Ichor from an extremely powerful plant. Great for restoring wounds, but it's a little heavy on the brain. For some strange reason, it also induces temporary pacifism in those who imbibe it and semi-permanent pacifism in those who overdose on it.";
         color = "#FFAF00";
         overdose_threshold = 25;
@@ -1249,7 +1250,7 @@ public partial class datum_reagent_medicine_haloperidol
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1548
     public datum_reagent_medicine_haloperidol()
     {
-        name = "Haloperidol";
+        name = Tt.datum_reagent_medicine_haloperidol.Text;
         description = "Increases depletion rates for most stimulating/hallucinogenic drugs. Reduces druggy effects and jitteriness. Severe stamina regeneration penalty, causes drowsiness. Small chance of brain damage.";
         color = "#27870a";
         metabolization_rate = 0.080000006f;
@@ -1266,7 +1267,7 @@ public partial class datum_reagent_medicine_changelingadrenaline
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1580
     public datum_reagent_medicine_changelingadrenaline()
     {
-        name = "Changeling Adrenaline";
+        name = Tt.datum_reagent_medicine_changelingadrenaline.Text;
         description = "Reduces the duration of unconsciousness, knockdown and stuns. Restores stamina, but deals toxin damage when overdosed.";
         color = "#C1151D";
         overdose_threshold = 30;
@@ -1281,7 +1282,7 @@ public partial class datum_reagent_medicine_changelinghaste
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1621
     public datum_reagent_medicine_changelinghaste()
     {
-        name = "Changeling Haste";
+        name = Tt.datum_reagent_medicine_changelinghaste.Text;
         description = "Drastically increases movement speed, but deals toxin damage.";
         color = "#AE151D";
         metabolization_rate = 0.5f;
@@ -1297,7 +1298,7 @@ public partial class datum_reagent_medicine_higadrite : datum_reagent_medicine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1642
     public datum_reagent_medicine_higadrite()
     {
-        name = "Higadrite";
+        name = Tt.datum_reagent_medicine_higadrite.Text;
         description = "A medication utilized to treat ailing livers.";
         color = "#FF3542";
         self_consuming = 1;
@@ -1320,7 +1321,7 @@ public partial class datum_reagent_medicine_cordiolis_hepatico
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1651
     public datum_reagent_medicine_cordiolis_hepatico()
     {
-        name = "Cordiolis Hepatico";
+        name = Tt.datum_reagent_medicine_cordiolis_hepatico.Text;
         description = "A strange, pitch-black reagent that seems to absorb all light. Effects unknown.";
         color = "#000000";
         self_consuming = 1;
@@ -1336,7 +1337,7 @@ public partial class datum_reagent_medicine_muscle_stimulant
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1667
     public datum_reagent_medicine_muscle_stimulant()
     {
-        name = "Muscle Stimulant";
+        name = Tt.datum_reagent_medicine_muscle_stimulant.Text;
         description = "A potent chemical that allows someone under its influence to be at full physical ability even when under massive amounts of pain.";
         chemical_flags = 80;
         randomized_spawns = 16777215;
@@ -1359,7 +1360,7 @@ public partial class datum_reagent_medicine_modafinil
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1682
     public datum_reagent_medicine_modafinil()
     {
-        name = "Modafinil";
+        name = Tt.datum_reagent_medicine_modafinil.Text;
         description = "Long-lasting sleep suppressant that very slightly reduces stun and knockdown times. Overdosing has horrendous side effects and deals lethal oxygen damage, will knock you unconscious if not dealt with.";
         color = "#BEF7D8";
         metabolization_rate = 0.020000001f;
@@ -1385,7 +1386,7 @@ public partial class datum_reagent_medicine_psicodine
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1749
     public datum_reagent_medicine_psicodine()
     {
-        name = "Psicodine";
+        name = Tt.datum_reagent_medicine_psicodine.Text;
         description = "Suppresses anxiety and other various forms of mental distress. Overdose causes hallucinations and minor toxin damage.";
         color = "#07E79E";
         metabolization_rate = 0.05f;
@@ -1410,7 +1411,7 @@ public partial class datum_reagent_medicine_metafactor
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1775
     public datum_reagent_medicine_metafactor()
     {
-        name = "Mitogen Metabolism Factor";
+        name = Tt.datum_reagent_medicine_metafactor.Text;
         description = "This enzyme catalyzes the conversion of nutritious food into healing peptides.";
         metabolization_rate = 0.0125f;
         color = "#FFBE00";
@@ -1429,7 +1430,7 @@ public partial class datum_reagent_medicine_silibinin
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1795
     public datum_reagent_medicine_silibinin()
     {
-        name = "Silibinin";
+        name = Tt.datum_reagent_medicine_silibinin.Text;
         description = "A thistle-derived hepatoprotective flavolignan mixture that help reverse damage to the liver.";
         color = "#FFFFD0";
         metabolization_rate = 0.3f;
@@ -1445,7 +1446,7 @@ public partial class datum_reagent_medicine_polypyr
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1808
     public datum_reagent_medicine_polypyr()
     {
-        name = "Polypyrylium Oligomers";
+        name = Tt.datum_reagent_medicine_polypyr.Text;
         description = "A purple mixture of short polyelectrolyte chains not easily synthesized in the laboratory. It is valued as an intermediate in the synthesis of the cutting edge pharmaceuticals.";
         color = "#9423FF";
         metabolization_rate = 0.05f;
@@ -1463,7 +1464,7 @@ public partial class datum_reagent_medicine_granibitaluri
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1838
     public datum_reagent_medicine_granibitaluri()
     {
-        name = "Granibitaluri";
+        name = Tt.datum_reagent_medicine_granibitaluri.Text;
         description = "A mild painkiller useful as an additive alongside more potent medicines. Speeds up the healing of small wounds and burns, but is ineffective at treating severe injuries. Extremely large doses are toxic, and may eventually cause liver failure.";
         color = "#E0E0E0";
         overdose_threshold = 50;
@@ -1491,7 +1492,7 @@ public partial class datum_reagent_medicine_coagulant
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1866
     public datum_reagent_medicine_coagulant()
     {
-        name = "Sanguirite";
+        name = Tt.datum_reagent_medicine_coagulant.Text;
         description = "A proprietary coagulant used to help bleeding wounds clot faster. It is purged by heparin.";
         color = "#bb2424";
         metabolization_rate = 0.05f;
@@ -1515,7 +1516,7 @@ public partial class datum_reagent_medicine_coagulant_banana_peel : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1926
     public datum_reagent_medicine_coagulant_banana_peel()
     {
-        name = "Pulped Banana Peel";
+        name = Tt.datum_reagent_medicine_coagulant_banana_peel.Text;
         description = "Ancient Clown Lore says that pulped banana peels are good for your blood, but are you really going to take medical advice from a clown about bananas?";
         color = "#50531a";
         taste_description = "horribly stringy, bitter pulp";
@@ -1534,7 +1535,7 @@ public partial class datum_reagent_medicine_coagulant_seraka_extract : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1943
     public datum_reagent_medicine_coagulant_seraka_extract()
     {
-        name = "Seraka Extract";
+        name = Tt.datum_reagent_medicine_coagulant_seraka_extract.Text;
         description = "A deeply coloured oil present in small amounts in Seraka Mushrooms. Acts as an effective blood clotting agent, but has a low overdose threshold.";
         color = "#00767C";
         taste_description = "intensely savoury bitterness";
@@ -1552,7 +1553,7 @@ public partial class datum_reagent_medicine_ondansetron
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1958
     public datum_reagent_medicine_ondansetron()
     {
-        name = "Ondansetron";
+        name = Tt.datum_reagent_medicine_ondansetron.Text;
         description = "Prevents nausea and vomiting. May cause drowsiness and wear.";
         color = "#74d3ff";
         metabolization_rate = 0.1f;
@@ -1569,7 +1570,7 @@ public partial class datum_reagent_medicine_naloxone
     // tg: code/modules/reagents/chemistry/reagents/medicine_reagents.dm:1976
     public datum_reagent_medicine_naloxone()
     {
-        name = "Naloxone";
+        name = Tt.datum_reagent_medicine_naloxone.Text;
         description = "Opioid antagonist that purges drowsiness and narcotics from the patient, restores breath loss and accelerates addiction recovery.";
         color = "#f5f5dc";
         metabolization_rate = 0.1f;

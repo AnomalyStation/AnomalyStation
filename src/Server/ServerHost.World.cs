@@ -1535,7 +1535,7 @@ public sealed partial class ServerHost
                     I18n.ArgKind.Nested when nested != null => new TextArg(TextArgKind.Nested, shown, Gender: a.Gender, Nested: nested),
                     // a record too deep to send: its English text; a name keeps its gender
                     I18n.ArgKind.Nested => a.Gender != null ? new TextArg(TextArgKind.Name, shown, Gender: a.Gender) : new TextArg(TextArgKind.Raw, shown),
-                    I18n.ArgKind.Name => new TextArg(TextArgKind.Name, shown, Gender: a.Gender),
+                    I18n.ArgKind.Name => new TextArg(TextArgKind.Name, shown, Gender: a.Gender, Key: a.Key?.Hash ?? 0),
                     I18n.ArgKind.Number => new TextArg(TextArgKind.Number, shown, (float)a.Number),
                     _ => new TextArg(TextArgKind.Raw, shown),
                 };

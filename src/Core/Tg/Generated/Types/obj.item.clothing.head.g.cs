@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing_head;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_clothing_head
     // tg: code/modules/clothing/head/_head.dm:2
     public obj_item_clothing_head()
     {
-        name = "head";
+        name = Tt.obj_item_clothing_head.Text;
         icon = Dm.resource("icons/obj/clothing/head/default.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/default.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/clothing/hats_lefthand.dmi");
@@ -47,8 +48,8 @@ public partial class obj_item_clothing_head_costume_party
     // tg: code/datums/station_traits/neutral_traits.dm:280
     public obj_item_clothing_head_costume_party()
     {
-        name = "party hat";
-        desc = "A crappy paper hat that you are REQUIRED to wear.";
+        name = Tt.obj_item_clothing_head_costume_party.Text;
+        desc = Tt.obj_item_clothing_head_costume_party__desc.Text;
         icon_state = "party_hat";
         greyscale_config = typeof(datum_greyscale_config_party_hat);
         greyscale_config_worn = typeof(datum_greyscale_config_party_hat_worn);
@@ -64,7 +65,7 @@ public partial class obj_item_clothing_head_costume_party_festive : obj_item_clo
     // tg: code/datums/station_traits/neutral_traits.dm:301
     public obj_item_clothing_head_costume_party_festive()
     {
-        name = "festive paper hat";
+        name = Tt.obj_item_clothing_head_costume_party_festive.Text;
         icon_state = "xmashat_grey";
         greyscale_config = typeof(datum_greyscale_config_festive_hat);
         greyscale_config_worn = typeof(datum_greyscale_config_festive_hat_worn);
@@ -78,8 +79,8 @@ public partial class obj_item_clothing_head_costume_kitty
     // tg: code/modules/clothing/head/animalears.dm:2
     public obj_item_clothing_head_costume_kitty()
     {
-        name = "kitty ears";
-        desc = "A pair of kitty ears. Meow!";
+        name = Tt.obj_item_clothing_head_costume_kitty.Text;
+        desc = Tt.obj_item_clothing_head_costume_kitty__desc.Text;
         icon_state = "kitty";
         color = "#999999";
         dog_fashion = typeof(datum_dog_fashion_head_kitty);
@@ -101,7 +102,7 @@ public partial class obj_item_clothing_head_costume_kitty_genuine : obj_item_clo
     // tg: code/modules/clothing/head/animalears.dm:22
     public obj_item_clothing_head_costume_kitty_genuine()
     {
-        desc = "A pair of kitty ears. A tag on the inside says \"Hand made from real cats.\"";
+        desc = Tt.obj_item_clothing_head_costume_kitty_genuine__desc.Text;
     }
 }
 
@@ -112,8 +113,8 @@ public partial class obj_item_clothing_head_costume_rabbitears : obj_item_clothi
     // tg: code/modules/clothing/head/animalears.dm:25
     public obj_item_clothing_head_costume_rabbitears()
     {
-        name = "rabbit ears";
-        desc = "Wearing these makes you look useless, and only good for your sex appeal.";
+        name = Tt.obj_item_clothing_head_costume_rabbitears.Text;
+        desc = Tt.obj_item_clothing_head_costume_rabbitears__desc.Text;
         icon_state = "bunny";
         item_flags = 524288;
         dog_fashion = typeof(datum_dog_fashion_head_rabbit);
@@ -127,8 +128,8 @@ public partial class obj_item_clothing_head_costume_powdered_wig : obj_item_clot
     // tg: code/modules/clothing/head/costume.dm:7
     public obj_item_clothing_head_costume_powdered_wig()
     {
-        name = "powdered wig";
-        desc = "A powdered wig.";
+        name = Tt.obj_item_clothing_head_costume_powdered_wig.Text;
+        desc = Tt.obj_item_clothing_head_costume_powdered_wig__desc.Text;
         icon_state = "pwig";
         inhand_icon_state = "pwig";
     }
@@ -141,8 +142,8 @@ public partial class obj_item_clothing_head_costume_hasturhood : obj_item_clothi
     // tg: code/modules/clothing/head/costume.dm:13
     public obj_item_clothing_head_costume_hasturhood()
     {
-        name = "hastur's hood";
-        desc = "It's <i>unspeakably</i> stylish.";
+        name = Tt.obj_item_clothing_head_costume_hasturhood.Text;
+        desc = Tt.obj_item_clothing_head_costume_hasturhood__desc.Text;
         icon_state = "hasturhood";
         flags_inv = 256;
         flags_cover = 4;
@@ -156,8 +157,8 @@ public partial class obj_item_clothing_head_costume_cueball : obj_item_clothing_
     // tg: code/modules/clothing/head/costume.dm:30
     public obj_item_clothing_head_costume_cueball()
     {
-        name = "cueball helmet";
-        desc = "A large, featureless white orb meant to be worn on your head. How do you even see out of this thing?";
+        name = Tt.obj_item_clothing_head_costume_cueball.Text;
+        desc = Tt.obj_item_clothing_head_costume_cueball__desc.Text;
         icon_state = "cueball";
         inhand_icon_state = null;
         clothing_flags = 128;
@@ -173,8 +174,8 @@ public partial class obj_item_clothing_head_costume_snowman : obj_item_clothing_
     // tg: code/modules/clothing/head/costume.dm:39
     public obj_item_clothing_head_costume_snowman()
     {
-        name = "snowman head";
-        desc = "A ball of white styrofoam. So festive.";
+        name = Tt.obj_item_clothing_head_costume_snowman.Text;
+        desc = Tt.obj_item_clothing_head_costume_snowman__desc.Text;
         icon_state = "snowman_h";
         inhand_icon_state = null;
         clothing_flags = 128;
@@ -190,8 +191,8 @@ public partial class obj_item_clothing_head_costume_witchwig : obj_item_clothing
     // tg: code/modules/clothing/head/costume.dm:48
     public obj_item_clothing_head_costume_witchwig()
     {
-        name = "witch costume wig";
-        desc = "Eeeee~heheheheheheh!";
+        name = Tt.obj_item_clothing_head_costume_witchwig.Text;
+        desc = Tt.obj_item_clothing_head_costume_witchwig__desc.Text;
         icon_state = "witch";
         inhand_icon_state = null;
         flags_inv = 256;
@@ -205,8 +206,8 @@ public partial class obj_item_clothing_head_costume_maid_headband : obj_item_clo
     // tg: code/modules/clothing/head/costume.dm:55
     public obj_item_clothing_head_costume_maid_headband()
     {
-        name = "maid headband";
-        desc = "Just like from one of those chinese cartoons!";
+        name = Tt.obj_item_clothing_head_costume_maid_headband.Text;
+        desc = Tt.obj_item_clothing_head_costume_maid_headband__desc.Text;
         greyscale_colors = "#494955#EEEEEE";
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/maid_headband";
@@ -228,8 +229,8 @@ public partial class obj_item_clothing_head_costume_chicken : obj_item_clothing_
     // tg: code/modules/clothing/head/costume.dm:70
     public obj_item_clothing_head_costume_chicken()
     {
-        name = "chicken suit head";
-        desc = "Bkaw!";
+        name = Tt.obj_item_clothing_head_costume_chicken.Text;
+        desc = Tt.obj_item_clothing_head_costume_chicken__desc.Text;
         icon_state = "chickenhead";
         inhand_icon_state = "chicken_head";
         clothing_flags = 128;
@@ -244,8 +245,8 @@ public partial class obj_item_clothing_head_costume_griffin : obj_item_clothing_
     // tg: code/modules/clothing/head/costume.dm:78
     public obj_item_clothing_head_costume_griffin()
     {
-        name = "griffon head";
-        desc = "Why not 'eagle head'? Who knows.";
+        name = Tt.obj_item_clothing_head_costume_griffin.Text;
+        desc = Tt.obj_item_clothing_head_costume_griffin__desc.Text;
         icon_state = "griffinhat";
         inhand_icon_state = null;
         clothing_flags = 128;
@@ -260,10 +261,10 @@ public partial class obj_item_clothing_head_costume_xenos : obj_item_clothing_he
     // tg: code/modules/clothing/head/costume.dm:86
     public obj_item_clothing_head_costume_xenos()
     {
-        name = "xenos helmet";
+        name = Tt.obj_item_clothing_head_costume_xenos.Text;
         icon_state = "xenos";
         inhand_icon_state = "xenos_helm";
-        desc = "A helmet made out of chitinous alien hide.";
+        desc = Tt.obj_item_clothing_head_costume_xenos__desc.Text;
         clothing_flags = 128;
         flags_inv = 5104;
         flags_cover = 20;
@@ -277,8 +278,8 @@ public partial class obj_item_clothing_head_costume_lobsterhat
     // tg: code/modules/clothing/head/costume.dm:95
     public obj_item_clothing_head_costume_lobsterhat()
     {
-        name = "foam lobster head";
-        desc = "When everything's going to crab, protecting your head is the best choice.";
+        name = Tt.obj_item_clothing_head_costume_lobsterhat.Text;
+        desc = Tt.obj_item_clothing_head_costume_lobsterhat__desc.Text;
         icon_state = "lobster_hat";
         clothing_flags = 128;
         flags_inv = 5104;
@@ -292,8 +293,8 @@ public partial class obj_item_clothing_head_costume_drfreezehat : obj_item_cloth
     // tg: code/modules/clothing/head/costume.dm:106
     public obj_item_clothing_head_costume_drfreezehat()
     {
-        name = "doctor freeze's wig";
-        desc = "A cool wig for cool people.";
+        name = Tt.obj_item_clothing_head_costume_drfreezehat.Text;
+        desc = Tt.obj_item_clothing_head_costume_drfreezehat__desc.Text;
         icon_state = "drfreeze_hat";
         flags_inv = 256;
     }
@@ -306,8 +307,8 @@ public partial class obj_item_clothing_head_costume_shrine_wig : obj_item_clothi
     // tg: code/modules/clothing/head/costume.dm:112
     public obj_item_clothing_head_costume_shrine_wig()
     {
-        name = "shrine maiden's wig";
-        desc = "Purify in style!";
+        name = Tt.obj_item_clothing_head_costume_shrine_wig.Text;
+        desc = Tt.obj_item_clothing_head_costume_shrine_wig__desc.Text;
         flags_inv = 256;
         icon_state = "shrine_wig";
         inhand_icon_state = null;
@@ -322,8 +323,8 @@ public partial class obj_item_clothing_head_costume_cardborg
     // tg: code/modules/clothing/head/costume.dm:120
     public obj_item_clothing_head_costume_cardborg()
     {
-        name = "cardborg helmet";
-        desc = "A helmet made out of a box.";
+        name = Tt.obj_item_clothing_head_costume_cardborg.Text;
+        desc = Tt.obj_item_clothing_head_costume_cardborg__desc.Text;
         icon_state = "cardborg_h";
         inhand_icon_state = "cardborg_h";
         clothing_flags = 128;
@@ -347,8 +348,8 @@ public partial class obj_item_clothing_head_costume_bronze : obj_item_clothing_h
     // tg: code/modules/clothing/head/costume.dm:140
     public obj_item_clothing_head_costume_bronze()
     {
-        name = "bronze hat";
-        desc = "A crude helmet made out of bronze plates. It offers very little in the way of protection.";
+        name = Tt.obj_item_clothing_head_costume_bronze.Text;
+        desc = Tt.obj_item_clothing_head_costume_bronze__desc.Text;
         icon_state = "clockwork_helmet_old";
         clothing_flags = 128;
         flags_inv = 288;
@@ -370,7 +371,7 @@ public partial class obj_item_clothing_head_costume_fancy : obj_item_clothing_he
     // tg: code/modules/clothing/head/costume.dm:149
     public obj_item_clothing_head_costume_fancy()
     {
-        name = "fancy hat";
+        name = Tt.obj_item_clothing_head_costume_fancy.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/fancy";
         post_init_icon_state = "fancy_hat";
@@ -388,7 +389,7 @@ public partial class obj_item_clothing_head_costume_football_helmet : obj_item_c
     // tg: code/modules/clothing/head/costume.dm:159
     public obj_item_clothing_head_costume_football_helmet()
     {
-        name = "football helmet";
+        name = Tt.obj_item_clothing_head_costume_football_helmet.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/football_helmet";
         post_init_icon_state = "football_helmet";
@@ -406,8 +407,8 @@ public partial class obj_item_clothing_head_costume_tv_head : obj_item_clothing_
     // tg: code/modules/clothing/head/costume.dm:169
     public obj_item_clothing_head_costume_tv_head()
     {
-        name = "television helmet";
-        desc = "A mysterious headgear made from the hollowed out remains of a status display. How very retro-retro-futuristic of you.";
+        name = Tt.obj_item_clothing_head_costume_tv_head.Text;
+        desc = Tt.obj_item_clothing_head_costume_tv_head__desc.Text;
         icon_state = "IPC_helmet";
         inhand_icon_state = "syringe_kit";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/medical_lefthand.dmi");
@@ -432,8 +433,8 @@ public partial class obj_item_clothing_head_costume_irs : obj_item_clothing_head
     // tg: code/modules/clothing/head/costume.dm:189
     public obj_item_clothing_head_costume_irs()
     {
-        name = "internal revenue service cap";
-        desc = "Even in space, you can't avoid the tax collectors.";
+        name = Tt.obj_item_clothing_head_costume_irs.Text;
+        desc = Tt.obj_item_clothing_head_costume_irs__desc.Text;
         icon_state = "irs_hat";
         inhand_icon_state = null;
     }
@@ -446,8 +447,8 @@ public partial class obj_item_clothing_head_costume_tmc : obj_item_clothing_head
     // tg: code/modules/clothing/head/costume.dm:195
     public obj_item_clothing_head_costume_tmc()
     {
-        name = "Lost M.C. bandana";
-        desc = "A small, red bandana tied thin.";
+        name = Tt.obj_item_clothing_head_costume_tmc.Text;
+        desc = Tt.obj_item_clothing_head_costume_tmc__desc.Text;
         icon_state = "tmc_hat";
         inhand_icon_state = null;
     }
@@ -460,8 +461,8 @@ public partial class obj_item_clothing_head_costume_deckers : obj_item_clothing_
     // tg: code/modules/clothing/head/costume.dm:201
     public obj_item_clothing_head_costume_deckers()
     {
-        name = "Decker headphones";
-        desc = "A neon-blue pair of headphones. They look neo-futuristic.";
+        name = Tt.obj_item_clothing_head_costume_deckers.Text;
+        desc = Tt.obj_item_clothing_head_costume_deckers__desc.Text;
         icon_state = "decker_hat";
         inhand_icon_state = null;
         equip_sound = "headset_equip";
@@ -477,8 +478,8 @@ public partial class obj_item_clothing_head_costume_yuri : obj_item_clothing_hea
     // tg: code/modules/clothing/head/costume.dm:210
     public obj_item_clothing_head_costume_yuri()
     {
-        name = "yuri initiate helmet";
-        desc = "A strange, whitish helmet with 3 eyeholes.";
+        name = Tt.obj_item_clothing_head_costume_yuri.Text;
+        desc = Tt.obj_item_clothing_head_costume_yuri__desc.Text;
         icon_state = "yuri_helmet";
         inhand_icon_state = null;
         clothing_flags = 128;
@@ -493,8 +494,8 @@ public partial class obj_item_clothing_head_costume_allies : obj_item_clothing_h
     // tg: code/modules/clothing/head/costume.dm:218
     public obj_item_clothing_head_costume_allies()
     {
-        name = "allies helmet";
-        desc = "An ancient military helmet worn by the bravest of warriors. It's only a replica, and probably wouldn't protect you from anything.";
+        name = Tt.obj_item_clothing_head_costume_allies.Text;
+        desc = Tt.obj_item_clothing_head_costume_allies__desc.Text;
         icon_state = "allies_helmet";
         inhand_icon_state = null;
     }
@@ -507,8 +508,8 @@ public partial class obj_item_clothing_head_costume_hairpin : obj_item_clothing_
     // tg: code/modules/clothing/head/costume.dm:225
     public obj_item_clothing_head_costume_hairpin()
     {
-        name = "fancy hairpin";
-        desc = "A delicate hairpin normally paired with traditional clothing";
+        name = Tt.obj_item_clothing_head_costume_hairpin.Text;
+        desc = Tt.obj_item_clothing_head_costume_hairpin__desc.Text;
         icon_state = "hairpin_fancy";
         inhand_icon_state = "hairpin_fancy";
         clothing_flags = 8192;
@@ -522,8 +523,8 @@ public partial class obj_item_clothing_head_costume_snakeeater : obj_item_clothi
     // tg: code/modules/clothing/head/costume.dm:232
     public obj_item_clothing_head_costume_snakeeater()
     {
-        name = "strange bandana";
-        desc = "A bandana. It seems to have a little carp embroidered on the inside, as well as the kanji '魚'.";
+        name = Tt.obj_item_clothing_head_costume_snakeeater.Text;
+        desc = Tt.obj_item_clothing_head_costume_snakeeater__desc.Text;
         icon_state = "snake_eater";
         inhand_icon_state = null;
         clothing_flags = 8192;
@@ -544,8 +545,8 @@ public partial class obj_item_clothing_head_costume_knight : obj_item_clothing_h
     // tg: code/modules/clothing/head/costume.dm:240
     public obj_item_clothing_head_costume_knight()
     {
-        name = "fake medieval helmet";
-        desc = "A classic metal helmet. Though, this one seems to be very obviously fake...";
+        name = Tt.obj_item_clothing_head_costume_knight.Text;
+        desc = Tt.obj_item_clothing_head_costume_knight__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "knight_green";
@@ -563,8 +564,8 @@ public partial class obj_item_clothing_head_costume_crown : obj_item_clothing_he
     // tg: code/modules/clothing/head/crown.dm:2
     public obj_item_clothing_head_costume_crown()
     {
-        name = "crown";
-        desc = "A crown fit for a king, a petty king maybe.";
+        name = Tt.obj_item_clothing_head_costume_crown.Text;
+        desc = Tt.obj_item_clothing_head_costume_crown__desc.Text;
         icon_state = "crown";
         armor_type = typeof(datum_armor_costume_crown);
         resistance_flags = 2;
@@ -585,8 +586,8 @@ public partial class obj_item_clothing_head_costume_crown_fancy : obj_item_cloth
     // tg: code/modules/clothing/head/crown.dm:17
     public obj_item_clothing_head_costume_crown_fancy()
     {
-        name = "magnificent crown";
-        desc = "A crown worn by only the highest emperors of the <s>land</s> space.";
+        name = Tt.obj_item_clothing_head_costume_crown_fancy.Text;
+        desc = Tt.obj_item_clothing_head_costume_crown_fancy__desc.Text;
         icon_state = "fancycrown";
     }
 }
@@ -598,8 +599,8 @@ public partial class obj_item_clothing_head_costume_garland
     // tg: code/modules/clothing/head/garlands.dm:2
     public obj_item_clothing_head_costume_garland()
     {
-        name = "floral garland";
-        desc = "Someone, somewhere, is starving while wearing this. And it's definitely not you.";
+        name = Tt.obj_item_clothing_head_costume_garland.Text;
+        desc = Tt.obj_item_clothing_head_costume_garland__desc.Text;
         icon_state = "garland";
         worn_icon_state = "garland";
     }
@@ -612,8 +613,8 @@ public partial class obj_item_clothing_head_costume_garland_rainbowbunch
     // tg: code/modules/clothing/head/garlands.dm:17
     public obj_item_clothing_head_costume_garland_rainbowbunch()
     {
-        name = "rainbow flower crown";
-        desc = "A flower crown made out of the flowers of the rainbow bunch plant.";
+        name = Tt.obj_item_clothing_head_costume_garland_rainbowbunch.Text;
+        desc = Tt.obj_item_clothing_head_costume_garland_rainbowbunch__desc.Text;
         icon_state = "rainbow_bunch_crown_1";
         base_icon_state = "rainbow_bunch_crown";
     }
@@ -633,8 +634,8 @@ public partial class obj_item_clothing_head_costume_garland_sunflower : obj_item
     // tg: code/modules/clothing/head/garlands.dm:38
     public obj_item_clothing_head_costume_garland_sunflower()
     {
-        name = "sunflower crown";
-        desc = "A bright flower crown made out sunflowers that is sure to brighten up anyone's day!";
+        name = Tt.obj_item_clothing_head_costume_garland_sunflower.Text;
+        desc = Tt.obj_item_clothing_head_costume_garland_sunflower__desc.Text;
         icon_state = "sunflower_crown";
         worn_icon_state = "sunflower_crown";
     }
@@ -654,8 +655,8 @@ public partial class obj_item_clothing_head_costume_garland_poppy : obj_item_clo
     // tg: code/modules/clothing/head/garlands.dm:45
     public obj_item_clothing_head_costume_garland_poppy()
     {
-        name = "poppy crown";
-        desc = "A flower crown made out of a string of bright red poppies.";
+        name = Tt.obj_item_clothing_head_costume_garland_poppy.Text;
+        desc = Tt.obj_item_clothing_head_costume_garland_poppy__desc.Text;
         icon_state = "poppy_crown";
         worn_icon_state = "poppy_crown";
     }
@@ -675,8 +676,8 @@ public partial class obj_item_clothing_head_costume_garland_lily : obj_item_clot
     // tg: code/modules/clothing/head/garlands.dm:52
     public obj_item_clothing_head_costume_garland_lily()
     {
-        name = "lily crown";
-        desc = "A leafy flower crown with a cluster of large white lilies at the front.";
+        name = Tt.obj_item_clothing_head_costume_garland_lily.Text;
+        desc = Tt.obj_item_clothing_head_costume_garland_lily__desc.Text;
         icon_state = "lily_crown";
         worn_icon_state = "lily_crown";
     }
@@ -696,8 +697,8 @@ public partial class obj_item_clothing_head_costume_constable : obj_item_clothin
     // tg: code/modules/clothing/head/hat.dm:25
     public obj_item_clothing_head_costume_constable()
     {
-        name = "constable helmet";
-        desc = "A British-looking helmet.";
+        name = Tt.obj_item_clothing_head_costume_constable.Text;
+        desc = Tt.obj_item_clothing_head_costume_constable__desc.Text;
         icon_state = "constable";
         inhand_icon_state = null;
         custom_price = 150;
@@ -714,8 +715,8 @@ public partial class obj_item_clothing_head_costume_spacepolice : obj_item_cloth
     // tg: code/modules/clothing/head/hat.dm:35
     public obj_item_clothing_head_costume_spacepolice()
     {
-        name = "space police cap";
-        desc = "A blue cap for patrolling the daily beat.";
+        name = Tt.obj_item_clothing_head_costume_spacepolice.Text;
+        desc = Tt.obj_item_clothing_head_costume_spacepolice__desc.Text;
         icon_state = "policecap_families";
         inhand_icon_state = null;
     }
@@ -728,8 +729,8 @@ public partial class obj_item_clothing_head_costume_canada : obj_item_clothing_h
     // tg: code/modules/clothing/head/hat.dm:41
     public obj_item_clothing_head_costume_canada()
     {
-        name = "striped red tophat";
-        desc = "It smells like fresh donut holes. / <i>Il sent comme des trous de beignets frais.</i>";
+        name = Tt.obj_item_clothing_head_costume_canada.Text;
+        desc = Tt.obj_item_clothing_head_costume_canada__desc.Text;
         icon_state = "canada";
         inhand_icon_state = null;
     }
@@ -742,9 +743,9 @@ public partial class obj_item_clothing_head_costume_redcoat : obj_item_clothing_
     // tg: code/modules/clothing/head/hat.dm:47
     public obj_item_clothing_head_costume_redcoat()
     {
-        name = "redcoat's hat";
+        name = Tt.obj_item_clothing_head_costume_redcoat.Text;
         icon_state = "redcoat";
-        desc = "<i>'I guess it's a redhead.'</i>";
+        desc = Tt.obj_item_clothing_head_costume_redcoat__desc.Text;
     }
 }
 
@@ -755,9 +756,9 @@ public partial class obj_item_clothing_head_costume_mailman : obj_item_clothing_
     // tg: code/modules/clothing/head/hat.dm:52
     public obj_item_clothing_head_costume_mailman()
     {
-        name = "mailman's hat";
+        name = Tt.obj_item_clothing_head_costume_mailman.Text;
         icon_state = "mailman";
-        desc = "<i>'Right-on-time'</i> mail service head wear.";
+        desc = Tt.obj_item_clothing_head_costume_mailman__desc.Text;
         custom_premium_price = 50;
     }
 
@@ -776,8 +777,8 @@ public partial class obj_item_clothing_head_costume_nursehat : obj_item_clothing
     // tg: code/modules/clothing/head/hat.dm:74
     public obj_item_clothing_head_costume_nursehat()
     {
-        name = "nurse's hat";
-        desc = "It allows quick identification of trained medical personnel.";
+        name = Tt.obj_item_clothing_head_costume_nursehat.Text;
+        desc = Tt.obj_item_clothing_head_costume_nursehat__desc.Text;
         icon_state = "nursehat";
         dog_fashion = typeof(datum_dog_fashion_head_nurse);
     }
@@ -790,8 +791,8 @@ public partial class obj_item_clothing_head_costume_bearpelt
     // tg: code/modules/clothing/head/hat.dm:86
     public obj_item_clothing_head_costume_bearpelt()
     {
-        name = "bear pelt hat";
-        desc = "Fuzzy.";
+        name = Tt.obj_item_clothing_head_costume_bearpelt.Text;
+        desc = Tt.obj_item_clothing_head_costume_bearpelt__desc.Text;
         icon_state = "bearpelt";
         inhand_icon_state = null;
     }
@@ -804,8 +805,8 @@ public partial class obj_item_clothing_head_costume_santa : obj_item_clothing_he
     // tg: code/modules/clothing/head/hat.dm:195
     public obj_item_clothing_head_costume_santa()
     {
-        name = "santa hat";
-        desc = "On the first day of christmas my employer gave to me!";
+        name = Tt.obj_item_clothing_head_costume_santa.Text;
+        desc = Tt.obj_item_clothing_head_costume_santa__desc.Text;
         icon_state = "santahatnorm";
         inhand_icon_state = "that";
         cold_protection = 4;
@@ -821,8 +822,8 @@ public partial class obj_item_clothing_head_costume_santa_gags : obj_item_clothi
     // tg: code/modules/clothing/head/hat.dm:204
     public obj_item_clothing_head_costume_santa_gags()
     {
-        name = "santa hat";
-        desc = "On the first day of christmas my employer gave to me!";
+        name = Tt.obj_item_clothing_head_costume_santa_gags.Text;
+        desc = Tt.obj_item_clothing_head_costume_santa_gags__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/santa/gags";
         post_init_icon_state = "santa_hat";
@@ -840,8 +841,8 @@ public partial class obj_item_clothing_head_costume_jester : obj_item_clothing_h
     // tg: code/modules/clothing/head/hat.dm:215
     public obj_item_clothing_head_costume_jester()
     {
-        name = "jester hat";
-        desc = "A hat with bells, to add some merriness to the suit.";
+        name = Tt.obj_item_clothing_head_costume_jester.Text;
+        desc = Tt.obj_item_clothing_head_costume_jester__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/jester";
         post_init_icon_state = "jester_map";
@@ -859,8 +860,8 @@ public partial class obj_item_clothing_head_costume_jesteralt : obj_item_clothin
     // tg: code/modules/clothing/head/hat.dm:226
     public obj_item_clothing_head_costume_jesteralt()
     {
-        name = "jester hat";
-        desc = "A hat with bells, to add some merriness to the suit.";
+        name = Tt.obj_item_clothing_head_costume_jesteralt.Text;
+        desc = Tt.obj_item_clothing_head_costume_jesteralt__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/jesteralt";
         post_init_icon_state = "jester_alt";
@@ -880,8 +881,8 @@ public partial class obj_item_clothing_head_costume_rice_hat
     // tg: code/modules/clothing/head/hat.dm:237
     public obj_item_clothing_head_costume_rice_hat()
     {
-        name = "rice hat";
-        desc = "Welcome to the rice fields, motherfucker.";
+        name = Tt.obj_item_clothing_head_costume_rice_hat.Text;
+        desc = Tt.obj_item_clothing_head_costume_rice_hat__desc.Text;
         icon_state = "rice_hat";
         base_icon_state = "rice_hat";
     }
@@ -894,8 +895,8 @@ public partial class obj_item_clothing_head_costume_lizard
     // tg: code/modules/clothing/head/hat.dm:250
     public obj_item_clothing_head_costume_lizard()
     {
-        name = "lizardskin cloche hat";
-        desc = "How many lizards died to make this hat? Not enough.";
+        name = Tt.obj_item_clothing_head_costume_lizard.Text;
+        desc = Tt.obj_item_clothing_head_costume_lizard__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/lizard";
         post_init_icon_state = "lizard_hat";
@@ -912,8 +913,8 @@ public partial class obj_item_clothing_head_costume_scarecrow_hat : obj_item_clo
     // tg: code/modules/clothing/head/hat.dm:267
     public obj_item_clothing_head_costume_scarecrow_hat()
     {
-        name = "scarecrow hat";
-        desc = "A simple straw hat.";
+        name = Tt.obj_item_clothing_head_costume_scarecrow_hat.Text;
+        desc = Tt.obj_item_clothing_head_costume_scarecrow_hat__desc.Text;
         icon_state = "scarecrow_hat";
     }
 }
@@ -925,8 +926,8 @@ public partial class obj_item_clothing_head_costume_pharaoh : obj_item_clothing_
     // tg: code/modules/clothing/head/hat.dm:272
     public obj_item_clothing_head_costume_pharaoh()
     {
-        name = "pharaoh hat";
-        desc = "Walk like an Egyptian.";
+        name = Tt.obj_item_clothing_head_costume_pharaoh.Text;
+        desc = Tt.obj_item_clothing_head_costume_pharaoh__desc.Text;
         icon_state = "pharoah_hat";
         inhand_icon_state = null;
     }
@@ -939,8 +940,8 @@ public partial class obj_item_clothing_head_costume_nemes : obj_item_clothing_he
     // tg: code/modules/clothing/head/hat.dm:278
     public obj_item_clothing_head_costume_nemes()
     {
-        name = "headdress of Nemes";
-        desc = "Lavish space tomb not included.";
+        name = Tt.obj_item_clothing_head_costume_nemes.Text;
+        desc = Tt.obj_item_clothing_head_costume_nemes__desc.Text;
         icon_state = "nemes_headdress";
     }
 }
@@ -952,8 +953,8 @@ public partial class obj_item_clothing_head_costume_delinquent : obj_item_clothi
     // tg: code/modules/clothing/head/hat.dm:283
     public obj_item_clothing_head_costume_delinquent()
     {
-        name = "delinquent hat";
-        desc = "Good grief.";
+        name = Tt.obj_item_clothing_head_costume_delinquent.Text;
+        desc = Tt.obj_item_clothing_head_costume_delinquent__desc.Text;
         icon_state = "delinquent";
         item_flags = 524288;
     }
@@ -966,8 +967,8 @@ public partial class obj_item_clothing_head_costume_jackbros : obj_item_clothing
     // tg: code/modules/clothing/head/hat.dm:311
     public obj_item_clothing_head_costume_jackbros()
     {
-        name = "frosty hat";
-        desc = "Hee-ho!";
+        name = Tt.obj_item_clothing_head_costume_jackbros.Text;
+        desc = Tt.obj_item_clothing_head_costume_jackbros__desc.Text;
         icon_state = "JackFrostHat";
         inhand_icon_state = null;
     }
@@ -980,8 +981,8 @@ public partial class obj_item_clothing_head_costume_weddingveil : obj_item_cloth
     // tg: code/modules/clothing/head/hat.dm:317
     public obj_item_clothing_head_costume_weddingveil()
     {
-        name = "wedding veil";
-        desc = "A gauzy white veil.";
+        name = Tt.obj_item_clothing_head_costume_weddingveil.Text;
+        desc = Tt.obj_item_clothing_head_costume_weddingveil__desc.Text;
         icon_state = "weddingveil";
         inhand_icon_state = null;
     }
@@ -998,8 +999,8 @@ public partial class obj_item_clothing_head_costume_ushanka
     // tg: code/modules/clothing/head/hat.dm:347
     public obj_item_clothing_head_costume_ushanka()
     {
-        name = "ushanka";
-        desc = "Perfect for winter in Siberia, da?";
+        name = Tt.obj_item_clothing_head_costume_ushanka.Text;
+        desc = Tt.obj_item_clothing_head_costume_ushanka__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/ushanka";
         post_init_icon_state = "ushanka_gagdown";
@@ -1022,8 +1023,8 @@ public partial class obj_item_clothing_head_costume_ushanka_polar : obj_item_clo
     // tg: code/modules/clothing/head/hat.dm:379
     public obj_item_clothing_head_costume_ushanka_polar()
     {
-        name = "bear hunter's ushanka";
-        desc = "Handcrafted in Siberia from real polar bears.";
+        name = Tt.obj_item_clothing_head_costume_ushanka_polar.Text;
+        desc = Tt.obj_item_clothing_head_costume_ushanka_polar__desc.Text;
         icon_state = "/obj/item/clothing/head/costume/ushanka/polar";
         greyscale_colors = "#FCFCFD#CCCED1";
         flags_1 = null;
@@ -1037,9 +1038,9 @@ public partial class obj_item_clothing_head_costume_ushanka_sec : obj_item_cloth
     // tg: code/modules/clothing/head/hat.dm:386
     public obj_item_clothing_head_costume_ushanka_sec()
     {
-        name = "security ushanka";
+        name = Tt.obj_item_clothing_head_costume_ushanka_sec.Text;
         icon_state = "/obj/item/clothing/head/costume/ushanka/sec";
-        desc = "A warm and comfortable ushanka, dyed with 'all natural flavors' according to the tag.";
+        desc = Tt.obj_item_clothing_head_costume_ushanka_sec__desc.Text;
         greyscale_colors = "#C7B08B#A52F29";
         armor_type = typeof(datum_armor_cosmetic_sec);
         flags_1 = null;
@@ -1065,8 +1066,8 @@ public partial class obj_item_clothing_head_costume_nightcap_blue : obj_item_clo
     // tg: code/modules/clothing/head/hat.dm:398
     public obj_item_clothing_head_costume_nightcap_blue()
     {
-        name = "blue nightcap";
-        desc = "A blue nightcap for all the dreamers and snoozers out there.";
+        name = Tt.obj_item_clothing_head_costume_nightcap_blue.Text;
+        desc = Tt.obj_item_clothing_head_costume_nightcap_blue__desc.Text;
         icon_state = "sleep_blue";
     }
 }
@@ -1078,8 +1079,8 @@ public partial class obj_item_clothing_head_costume_nightcap_red : obj_item_clot
     // tg: code/modules/clothing/head/hat.dm:403
     public obj_item_clothing_head_costume_nightcap_red()
     {
-        name = "red nightcap";
-        desc = "A red nightcap for all the sleepyheads and dozers out there.";
+        name = Tt.obj_item_clothing_head_costume_nightcap_red.Text;
+        desc = Tt.obj_item_clothing_head_costume_nightcap_red__desc.Text;
         icon_state = "sleep_red";
     }
 }
@@ -1091,8 +1092,8 @@ public partial class obj_item_clothing_head_costume_paper_hat : obj_item_clothin
     // tg: code/modules/clothing/head/hat.dm:408
     public obj_item_clothing_head_costume_paper_hat()
     {
-        name = "paper hat";
-        desc = "A flimsy hat made of paper.";
+        name = Tt.obj_item_clothing_head_costume_paper_hat.Text;
+        desc = Tt.obj_item_clothing_head_costume_paper_hat__desc.Text;
         icon_state = "paper";
         worn_icon_state = "paper";
         dog_fashion = typeof(datum_dog_fashion_head);
@@ -1114,8 +1115,8 @@ public partial class obj_item_clothing_head_costume_paper_hat_savior : obj_item_
     // tg: code/modules/clothing/head/hat.dm:417
     public obj_item_clothing_head_costume_paper_hat_savior()
     {
-        name = "ancient paper hat";
-        desc = "An ancient hat made of paper. \"Savior of the Universe\" is spelled out on the rim in orange marker. ";
+        name = Tt.obj_item_clothing_head_costume_paper_hat_savior.Text;
+        desc = Tt.obj_item_clothing_head_costume_paper_hat_savior__desc.Text;
         icon_state = "paper_savior";
         worn_icon_state = "paper_savior";
     }
@@ -1128,8 +1129,8 @@ public partial class obj_item_clothing_head_costume_justice : obj_item_clothing_
     // tg: code/modules/clothing/head/justice.dm:2
     public obj_item_clothing_head_costume_justice()
     {
-        name = "justice hat";
-        desc = "Fight for what's righteous!";
+        name = Tt.obj_item_clothing_head_costume_justice.Text;
+        desc = Tt.obj_item_clothing_head_costume_justice__desc.Text;
         icon_state = "justicered";
         inhand_icon_state = null;
         clothing_flags = 128;
@@ -1193,8 +1194,8 @@ public partial class obj_item_clothing_head_costume_papersack : obj_item_clothin
     // tg: code/modules/clothing/head/papersack.dm:2
     public obj_item_clothing_head_costume_papersack()
     {
-        name = "paper sack hat";
-        desc = "A paper sack with crude holes cut out for eyes. Useful for hiding one's identity or ugliness.";
+        name = Tt.obj_item_clothing_head_costume_papersack.Text;
+        desc = Tt.obj_item_clothing_head_costume_papersack__desc.Text;
         icon_state = "papersack";
         flags_inv = 4512;
     }
@@ -1214,8 +1215,8 @@ public partial class obj_item_clothing_head_costume_papersack_smiley : obj_item_
     // tg: code/modules/clothing/head/papersack.dm:9
     public obj_item_clothing_head_costume_papersack_smiley()
     {
-        name = "paper sack hat";
-        desc = "A paper sack with crude holes cut out for eyes and a sketchy smile drawn on the front. Not creepy at all.";
+        name = Tt.obj_item_clothing_head_costume_papersack_smiley.Text;
+        desc = Tt.obj_item_clothing_head_costume_papersack_smiley__desc.Text;
         icon_state = "papersack_smile";
     }
 }
@@ -1227,8 +1228,8 @@ public partial class obj_item_clothing_head_costume_pirate
     // tg: code/modules/clothing/head/pirate.dm:2
     public obj_item_clothing_head_costume_pirate()
     {
-        name = "pirate hat";
-        desc = "Yarr.";
+        name = Tt.obj_item_clothing_head_costume_pirate.Text;
+        desc = Tt.obj_item_clothing_head_costume_pirate__desc.Text;
         icon_state = "pirate";
         inhand_icon_state = null;
         dog_fashion = typeof(datum_dog_fashion_head_pirate);
@@ -1255,7 +1256,7 @@ public partial class obj_item_clothing_head_costume_pirate_captain : obj_item_cl
     // tg: code/modules/clothing/head/pirate.dm:42
     public obj_item_clothing_head_costume_pirate_captain()
     {
-        name = "pirate captain hat";
+        name = Tt.obj_item_clothing_head_costume_pirate_captain.Text;
         icon_state = "hgpiratecap";
         inhand_icon_state = null;
     }
@@ -1268,7 +1269,7 @@ public partial class obj_item_clothing_head_costume_pirate_bandana : obj_item_cl
     // tg: code/modules/clothing/head/pirate.dm:47
     public obj_item_clothing_head_costume_pirate_bandana()
     {
-        name = "pirate bandana";
+        name = Tt.obj_item_clothing_head_costume_pirate_bandana.Text;
         icon_state = "bandana";
         inhand_icon_state = null;
     }
@@ -1294,8 +1295,8 @@ public partial class obj_item_clothing_head_costume_sombrero : obj_item_clothing
     // tg: code/modules/clothing/head/sombrero.dm:2
     public obj_item_clothing_head_costume_sombrero()
     {
-        name = "sombrero";
-        desc = "You can practically taste the fiesta.";
+        name = Tt.obj_item_clothing_head_costume_sombrero.Text;
+        desc = Tt.obj_item_clothing_head_costume_sombrero__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/sombrero.dmi");
         icon_state = "sombrero";
         inhand_icon_state = "sombrero";
@@ -1311,8 +1312,8 @@ public partial class obj_item_clothing_head_costume_sombrero_green : obj_item_cl
     // tg: code/modules/clothing/head/sombrero.dm:12
     public obj_item_clothing_head_costume_sombrero_green()
     {
-        name = "green sombrero";
-        desc = "As elegant as a dancing cactus.";
+        name = Tt.obj_item_clothing_head_costume_sombrero_green.Text;
+        desc = Tt.obj_item_clothing_head_costume_sombrero_green__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/sombrero/green";
         post_init_icon_state = "sombrero";
@@ -1334,8 +1335,8 @@ public partial class obj_item_clothing_head_costume_sombrero_shamebrero
     // tg: code/modules/clothing/head/sombrero.dm:27
     public obj_item_clothing_head_costume_sombrero_shamebrero()
     {
-        name = "shamebrero";
-        desc = "Once it's on, it never comes off.";
+        name = Tt.obj_item_clothing_head_costume_sombrero_shamebrero.Text;
+        desc = Tt.obj_item_clothing_head_costume_sombrero_shamebrero__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/costume/sombrero/shamebrero";
         post_init_icon_state = "shamebrero";
@@ -1359,8 +1360,8 @@ public partial class obj_item_clothing_head_costume_foilhat
     // tg: code/modules/clothing/head/tinfoilhat.dm:2
     public obj_item_clothing_head_costume_foilhat()
     {
-        name = "tinfoil hat";
-        desc = "Thought control rays, psychotronic scanning. Don't mind that, I'm protected cause I made this hat.";
+        name = Tt.obj_item_clothing_head_costume_foilhat.Text;
+        desc = Tt.obj_item_clothing_head_costume_foilhat__desc.Text;
         icon_state = "foilhat";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_costume_foilhat);
@@ -1389,8 +1390,8 @@ public partial class obj_item_clothing_head_costume_whoopee
     // tg: code/modules/clothing/head/whoopee.dm:4
     public obj_item_clothing_head_costume_whoopee()
     {
-        name = "whoopee cushion";
-        desc = "A relic of archaic humor technology.";
+        name = Tt.obj_item_clothing_head_costume_whoopee.Text;
+        desc = Tt.obj_item_clothing_head_costume_whoopee__desc.Text;
         icon = Dm.resource("icons/obj/holiday/holiday_misc.dmi");
         icon_state = "whoopee";
         inhand_icon_state = null;
@@ -1419,10 +1420,10 @@ public partial class obj_item_clothing_head_costume_bunnyhead : obj_item_clothin
     // tg: code/modules/events/holiday/easter.dm:53
     public obj_item_clothing_head_costume_bunnyhead()
     {
-        name = "Easter Bunny head";
+        name = Tt.obj_item_clothing_head_costume_bunnyhead.Text;
         icon_state = "bunnyhead";
         inhand_icon_state = null;
-        desc = "Considerably more cute than 'Frank'.";
+        desc = Tt.obj_item_clothing_head_costume_bunnyhead__desc.Text;
         slowdown = -0.3f;
         clothing_flags = 144;
         flags_inv = 5104;
@@ -1436,9 +1437,9 @@ public partial class obj_item_clothing_head_costume_festive : obj_item_clothing_
     // tg: code/modules/events/holiday/xmas.dm:39
     public obj_item_clothing_head_costume_festive()
     {
-        name = "festive paper hat";
+        name = Tt.obj_item_clothing_head_costume_festive.Text;
         icon_state = "xmashat";
-        desc = "A crappy paper hat that you are REQUIRED to wear.";
+        desc = Tt.obj_item_clothing_head_costume_festive__desc.Text;
         flags_inv = 0;
         armor_type = typeof(datum_armor_none);
         dog_fashion = typeof(datum_dog_fashion_head_festive);
@@ -1452,8 +1453,8 @@ public partial class obj_item_clothing_head_pillow_hood : obj_item_clothing_head
     // tg: code/game/objects/items/pillow.dm:214
     public obj_item_clothing_head_pillow_hood()
     {
-        name = "pillow hood";
-        desc = "The final piece of the pillow juggernaut";
+        name = Tt.obj_item_clothing_head_pillow_hood.Text;
+        desc = Tt.obj_item_clothing_head_pillow_hood__desc.Text;
         icon = Dm.resource("icons/obj/bed.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/suits/pillow.dmi");
         icon_state = "pillowcase_hat";
@@ -1477,8 +1478,8 @@ public partial class obj_item_clothing_head_helmet
     // tg: code/modules/clothing/head/helmet.dm:2
     public obj_item_clothing_head_helmet()
     {
-        name = "helmet";
-        desc = "Standard Security gear. Protects the head from impacts.";
+        name = Tt.obj_item_clothing_head_helmet.Text;
+        desc = Tt.obj_item_clothing_head_helmet__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "helmet";
@@ -1509,8 +1510,8 @@ public partial class obj_item_clothing_head_helmet_plate_crusader : obj_item_clo
     // tg: code/game/objects/items/religion.dm:270
     public obj_item_clothing_head_helmet_plate_crusader()
     {
-        name = "Crusader's Hood";
-        desc = "A brownish hood.";
+        name = Tt.obj_item_clothing_head_helmet_plate_crusader.Text;
+        desc = Tt.obj_item_clothing_head_helmet_plate_crusader__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/chaplain.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/chaplain.dmi");
         icon_state = "crusader";
@@ -1552,8 +1553,8 @@ public partial class obj_item_clothing_head_helmet_plate_crusader_prophet : obj_
     // tg: code/game/objects/items/religion.dm:299
     public obj_item_clothing_head_helmet_plate_crusader_prophet()
     {
-        name = "Prophet's Hat";
-        desc = "A religious-looking hat.";
+        name = Tt.obj_item_clothing_head_helmet_plate_crusader_prophet.Text;
+        desc = Tt.obj_item_clothing_head_helmet_plate_crusader_prophet__desc.Text;
         icon_state = null;
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         inhand_icon_state = null;
@@ -1595,8 +1596,8 @@ public partial class obj_item_clothing_head_helmet_abductor
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:624
     public obj_item_clothing_head_helmet_abductor()
     {
-        name = "agent headgear";
-        desc = "Abduct with style - spiky style. Prevents digital tracking.";
+        name = Tt.obj_item_clothing_head_helmet_abductor.Text;
+        desc = Tt.obj_item_clothing_head_helmet_abductor__desc.Text;
         icon_state = "alienhelmet";
         inhand_icon_state = null;
         flags_inv = 5104;
@@ -1614,8 +1615,8 @@ public partial class obj_item_clothing_head_helmet_changeling
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:593
     public obj_item_clothing_head_helmet_changeling()
     {
-        name = "chitinous mass";
-        desc = "A tough, hard covering of black chitin with transparent chitin in front.";
+        name = Tt.obj_item_clothing_head_helmet_changeling.Text;
+        desc = Tt.obj_item_clothing_head_helmet_changeling__desc.Text;
         icon_state = "lingarmorhelmet";
         inhand_icon_state = null;
         item_flags = 32;
@@ -1633,8 +1634,8 @@ public partial class obj_item_clothing_head_helmet_changeling_hivehead
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:630
     public obj_item_clothing_head_helmet_changeling_hivehead()
     {
-        name = "hive head";
-        desc = "A strange, waxy outer coating covering your head. Gives you tinnitus.";
+        name = Tt.obj_item_clothing_head_helmet_changeling_hivehead.Text;
+        desc = Tt.obj_item_clothing_head_helmet_changeling_hivehead__desc.Text;
         icon_state = "hivehead";
         inhand_icon_state = null;
         flash_protect = 1;
@@ -1658,8 +1659,8 @@ public partial class obj_item_clothing_head_helmet_changeling_hivehead_legion : 
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:713
     public obj_item_clothing_head_helmet_changeling_hivehead_legion()
     {
-        name = "legion hive head";
-        desc = "A strange, boney coating covering your head with a fleshy inside. Surprisingly comfortable.";
+        name = Tt.obj_item_clothing_head_helmet_changeling_hivehead_legion.Text;
+        desc = Tt.obj_item_clothing_head_helmet_changeling_hivehead_legion__desc.Text;
         icon_state = "hivehead_legion";
         holds_reagents = 0;
     }
@@ -1679,8 +1680,8 @@ public partial class obj_item_clothing_head_helmet_skull
     // tg: code/modules/mining/equipment/explorer_gear.dm:208
     public obj_item_clothing_head_helmet_skull()
     {
-        name = "skull helmet";
-        desc = "An intimidating tribal helmet, it doesn't look very comfortable.";
+        name = Tt.obj_item_clothing_head_helmet_skull.Text;
+        desc = Tt.obj_item_clothing_head_helmet_skull__desc.Text;
         icon_state = "skull";
         inhand_icon_state = null;
         strip_delay = 100;
@@ -1712,8 +1713,8 @@ public partial class obj_item_clothing_head_helmet_skull_cosmic
     // tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:3
     public obj_item_clothing_head_helmet_skull_cosmic()
     {
-        name = "cosmic skull";
-        desc = "You can see and feel the surrounding space pulsing through it...";
+        name = Tt.obj_item_clothing_head_helmet_skull_cosmic.Text;
+        desc = Tt.obj_item_clothing_head_helmet_skull_cosmic__desc.Text;
         icon = Dm.resource("icons/obj/weapons/voidwalker_items.dmi");
         icon_state = "cosmic_skull_charged";
         light_on = 1;
@@ -1748,8 +1749,8 @@ public partial class obj_item_clothing_head_helmet_press
     // tg: code/modules/clothing/head/helmet.dm:101
     public obj_item_clothing_head_helmet_press()
     {
-        name = "press helmet";
-        desc = "A blue helmet used to distinguish <i>non-combatant</i> \"PRESS\" members, like anyone cares.";
+        name = Tt.obj_item_clothing_head_helmet_press.Text;
+        desc = Tt.obj_item_clothing_head_helmet_press__desc.Text;
         icon_state = "helmet_press";
         base_icon_state = "helmet_press";
         sound_vary = 1;
@@ -1766,8 +1767,8 @@ public partial class obj_item_clothing_head_helmet_alt
     // tg: code/modules/clothing/head/helmet.dm:120
     public obj_item_clothing_head_helmet_alt()
     {
-        name = "bulletproof helmet";
-        desc = "A bulletproof combat helmet that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent.";
+        name = Tt.obj_item_clothing_head_helmet_alt.Text;
+        desc = Tt.obj_item_clothing_head_helmet_alt__desc.Text;
         icon_state = "helmetalt";
         base_icon_state = "helmetalt";
         inhand_icon_state = "helmet";
@@ -1787,8 +1788,8 @@ public partial class obj_item_clothing_head_helmet_marine
     // tg: code/modules/clothing/head/helmet.dm:147
     public obj_item_clothing_head_helmet_marine()
     {
-        name = "tactical combat helmet";
-        desc = "A tactical black helmet, sealed from outside hazards with a plate of glass and not much else.";
+        name = Tt.obj_item_clothing_head_helmet_marine.Text;
+        desc = Tt.obj_item_clothing_head_helmet_marine__desc.Text;
         icon_state = "marine_command";
         base_icon_state = "marine_command";
         inhand_icon_state = "marine_helmet";
@@ -1811,7 +1812,7 @@ public partial class obj_item_clothing_head_helmet_marine_security : obj_item_cl
     // tg: code/modules/clothing/head/helmet.dm:178
     public obj_item_clothing_head_helmet_marine_security()
     {
-        name = "marine heavy helmet";
+        name = Tt.obj_item_clothing_head_helmet_marine_security.Text;
         icon_state = "marine_security";
         base_icon_state = "marine_security";
     }
@@ -1824,7 +1825,7 @@ public partial class obj_item_clothing_head_helmet_marine_engineer : obj_item_cl
     // tg: code/modules/clothing/head/helmet.dm:183
     public obj_item_clothing_head_helmet_marine_engineer()
     {
-        name = "marine utility helmet";
+        name = Tt.obj_item_clothing_head_helmet_marine_engineer.Text;
         icon_state = "marine_engineer";
         base_icon_state = "marine_engineer";
     }
@@ -1837,7 +1838,7 @@ public partial class obj_item_clothing_head_helmet_marine_medic : obj_item_cloth
     // tg: code/modules/clothing/head/helmet.dm:188
     public obj_item_clothing_head_helmet_marine_medic()
     {
-        name = "marine medic helmet";
+        name = Tt.obj_item_clothing_head_helmet_marine_medic.Text;
         icon_state = "marine_medic";
         base_icon_state = "marine_medic";
     }
@@ -1851,7 +1852,7 @@ public partial class obj_item_clothing_head_helmet_marine_pmc : obj_item_clothin
     public obj_item_clothing_head_helmet_marine_pmc()
     {
         icon_state = "marine";
-        desc = "A tactical black helmet, designed to protect one's head from various injuries sustained in operations. Its stellar survivability makes up for its lack of space worthiness";
+        desc = Tt.obj_item_clothing_head_helmet_marine_pmc__desc.Text;
         min_cold_protection_temperature = 160;
         max_heat_protection_temperature = 600;
         // GAP(types): clothing_flags = null (code/modules/clothing/head/helmet.dm:197): null into a float var
@@ -1866,8 +1867,8 @@ public partial class obj_item_clothing_head_helmet_marine_sulaco : obj_item_clot
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:23
     public obj_item_clothing_head_helmet_marine_sulaco()
     {
-        name = "damaged tactical combat helmet";
-        desc = "A tactical black helmet, barely sealed from outside hazards with a plate of glass and not much else. Not as protective as it used to be, but it is still completely functional.";
+        name = Tt.obj_item_clothing_head_helmet_marine_sulaco.Text;
+        desc = Tt.obj_item_clothing_head_helmet_marine_sulaco__desc.Text;
         armor_type = typeof(datum_armor_derelict_marine);
     }
 }
@@ -1879,8 +1880,8 @@ public partial class obj_item_clothing_head_helmet_old : obj_item_clothing_head_
     // tg: code/modules/clothing/head/helmet.dm:201
     public obj_item_clothing_head_helmet_old()
     {
-        name = "degrading helmet";
-        desc = "Standard issue security helmet. Due to degradation the helmet's visor obstructs the users ability to see long distances.";
+        name = Tt.obj_item_clothing_head_helmet_old.Text;
+        desc = Tt.obj_item_clothing_head_helmet_old__desc.Text;
         tint = 2;
         sound_vary = 1;
         equip_sound = Dm.resource("sound/items/handling/helmet/helmet_equip1.ogg");
@@ -1896,8 +1897,8 @@ public partial class obj_item_clothing_head_helmet_blueshirt : obj_item_clothing
     // tg: code/modules/clothing/head/helmet.dm:210
     public obj_item_clothing_head_helmet_blueshirt()
     {
-        name = "blue helmet";
-        desc = "A reliable, blue tinted helmet reminding you that you <i>still</i> owe that engineer a beer.";
+        name = Tt.obj_item_clothing_head_helmet_blueshirt.Text;
+        desc = Tt.obj_item_clothing_head_helmet_blueshirt__desc.Text;
         icon_state = "blueshift";
         inhand_icon_state = "blueshift_helmet";
         custom_premium_price = 100;
@@ -1927,8 +1928,8 @@ public partial class obj_item_clothing_head_helmet_toggleable_riot
     // tg: code/modules/clothing/head/helmet.dm:239
     public obj_item_clothing_head_helmet_toggleable_riot()
     {
-        name = "riot helmet";
-        desc = "It's a helmet specifically designed to protect against close range attacks.";
+        name = Tt.obj_item_clothing_head_helmet_toggleable_riot.Text;
+        desc = Tt.obj_item_clothing_head_helmet_toggleable_riot__desc.Text;
         icon_state = "riot";
         base_icon_state = "riot";
         inhand_icon_state = "riot_helmet";
@@ -1967,8 +1968,8 @@ public partial class obj_item_clothing_head_helmet_toggleable_justice
     // tg: code/modules/clothing/head/helmet.dm:295
     public obj_item_clothing_head_helmet_toggleable_justice()
     {
-        name = "helmet of justice";
-        desc = "WEEEEOOO. WEEEEEOOO. WEEEEOOOO.";
+        name = Tt.obj_item_clothing_head_helmet_toggleable_justice.Text;
+        desc = Tt.obj_item_clothing_head_helmet_toggleable_justice__desc.Text;
         icon_state = "justice";
         base_icon_state = "justice";
         inhand_icon_state = "justice_helmet";
@@ -1997,8 +1998,8 @@ public partial class obj_item_clothing_head_helmet_toggleable_justice_escape : o
     // tg: code/modules/clothing/head/helmet.dm:336
     public obj_item_clothing_head_helmet_toggleable_justice_escape()
     {
-        name = "alarm helmet";
-        desc = "WEEEEOOO. WEEEEEOOO. STOP THAT MONKEY. WEEEOOOO.";
+        name = Tt.obj_item_clothing_head_helmet_toggleable_justice_escape.Text;
+        desc = Tt.obj_item_clothing_head_helmet_toggleable_justice_escape__desc.Text;
         icon_state = "justice2";
         base_icon_state = "justice2";
     }
@@ -2011,8 +2012,8 @@ public partial class obj_item_clothing_head_helmet_balloon : obj_item_clothing_h
     // tg: code/modules/clothing/head/helmet.dm:279
     public obj_item_clothing_head_helmet_balloon()
     {
-        name = "balloon helmet";
-        desc = "A helmet made out of balloons. The like saw great usage in the Great Clown - Mime War. Surprisingly resistant to fire. Mimes were doing unspeakable things.";
+        name = Tt.obj_item_clothing_head_helmet_balloon.Text;
+        desc = Tt.obj_item_clothing_head_helmet_balloon__desc.Text;
         icon_state = "helmet_balloon";
         inhand_icon_state = "helmet_balloon";
         armor_type = typeof(datum_armor_balloon);
@@ -2036,8 +2037,8 @@ public partial class obj_item_clothing_head_helmet_swat
     // tg: code/modules/clothing/head/helmet.dm:342
     public obj_item_clothing_head_helmet_swat()
     {
-        name = Dm.text("\\improper SWAT helmet");
-        desc = "An extremely robust, space-worthy helmet in a nefarious red and black stripe pattern.";
+        name = Tt.obj_item_clothing_head_helmet_swat.Text;
+        desc = Tt.obj_item_clothing_head_helmet_swat__desc.Text;
         icon_state = "swatsyndie";
         inhand_icon_state = "swatsyndie_helmet";
         armor_type = typeof(datum_armor_helmet_swat);
@@ -2070,8 +2071,8 @@ public partial class obj_item_clothing_head_helmet_swat_nanotrasen
     // tg: code/modules/clothing/head/helmet.dm:377
     public obj_item_clothing_head_helmet_swat_nanotrasen()
     {
-        name = Dm.text("\\improper SWAT helmet");
-        desc = "An extremely robust helmet with the Nanotrasen logo emblazoned on the top.";
+        name = Tt.obj_item_clothing_head_helmet_swat_nanotrasen.Text;
+        desc = Tt.obj_item_clothing_head_helmet_swat_nanotrasen__desc.Text;
         icon_state = "swat";
         base_icon_state = "swat";
         inhand_icon_state = "swat_helmet";
@@ -2091,8 +2092,8 @@ public partial class obj_item_clothing_head_helmet_thunderdome : obj_item_clothi
     // tg: code/modules/clothing/head/helmet.dm:394
     public obj_item_clothing_head_helmet_thunderdome()
     {
-        name = Dm.text("\\improper Thunderdome helmet");
-        desc = "<i>'Let the battle commence!'</i>";
+        name = Tt.obj_item_clothing_head_helmet_thunderdome.Text;
+        desc = Tt.obj_item_clothing_head_helmet_thunderdome__desc.Text;
         flags_inv = 288;
         icon_state = "thunderdome";
         inhand_icon_state = "thunderdome_helmet";
@@ -2126,8 +2127,8 @@ public partial class obj_item_clothing_head_helmet_roman : obj_item_clothing_hea
     // tg: code/modules/clothing/head/helmet.dm:427
     public obj_item_clothing_head_helmet_roman()
     {
-        name = Dm.text("\\improper Roman helmet");
-        desc = "An ancient helmet made of bronze and leather.";
+        name = Tt.obj_item_clothing_head_helmet_roman.Text;
+        desc = Tt.obj_item_clothing_head_helmet_roman__desc.Text;
         flags_inv = 288;
         flags_cover = 4;
         armor_type = typeof(datum_armor_helmet_roman);
@@ -2146,7 +2147,7 @@ public partial class obj_item_clothing_head_helmet_roman_fake : obj_item_clothin
     // tg: code/modules/clothing/head/helmet.dm:448
     public obj_item_clothing_head_helmet_roman_fake()
     {
-        desc = "An ancient helmet made of plastic and leather.";
+        desc = Tt.obj_item_clothing_head_helmet_roman_fake__desc.Text;
         armor_type = typeof(datum_armor_none);
     }
 }
@@ -2158,8 +2159,8 @@ public partial class obj_item_clothing_head_helmet_roman_legionnaire : obj_item_
     // tg: code/modules/clothing/head/helmet.dm:452
     public obj_item_clothing_head_helmet_roman_legionnaire()
     {
-        name = Dm.text("\\improper Roman legionnaire helmet");
-        desc = "An ancient helmet made of bronze and leather. Has a red crest on top of it.";
+        name = Tt.obj_item_clothing_head_helmet_roman_legionnaire.Text;
+        desc = Tt.obj_item_clothing_head_helmet_roman_legionnaire__desc.Text;
         icon_state = "roman_c";
     }
 }
@@ -2171,7 +2172,7 @@ public partial class obj_item_clothing_head_helmet_roman_legionnaire_fake : obj_
     // tg: code/modules/clothing/head/helmet.dm:457
     public obj_item_clothing_head_helmet_roman_legionnaire_fake()
     {
-        desc = "An ancient helmet made of plastic and leather. Has a red crest on top of it.";
+        desc = Tt.obj_item_clothing_head_helmet_roman_legionnaire_fake__desc.Text;
         armor_type = typeof(datum_armor_none);
     }
 }
@@ -2183,8 +2184,8 @@ public partial class obj_item_clothing_head_helmet_gladiator : obj_item_clothing
     // tg: code/modules/clothing/head/helmet.dm:461
     public obj_item_clothing_head_helmet_gladiator()
     {
-        name = "gladiator helmet";
-        desc = "Ave, Imperator, morituri te salutant.";
+        name = Tt.obj_item_clothing_head_helmet_gladiator.Text;
+        desc = Tt.obj_item_clothing_head_helmet_gladiator__desc.Text;
         icon_state = "gladiator";
         inhand_icon_state = "gladiator_helmet";
         flags_inv = 368;
@@ -2217,8 +2218,8 @@ public partial class obj_item_clothing_head_helmet_taghelm_red : obj_item_clothi
     // tg: code/modules/clothing/head/helmet.dm:488
     public obj_item_clothing_head_helmet_taghelm_red()
     {
-        name = "red laser tag helmet";
-        desc = "They have chosen their own end.";
+        name = Tt.obj_item_clothing_head_helmet_taghelm_red.Text;
+        desc = Tt.obj_item_clothing_head_helmet_taghelm_red__desc.Text;
         icon_state = "redtaghelm";
         inhand_icon_state = "redtag_helmet";
     }
@@ -2231,8 +2232,8 @@ public partial class obj_item_clothing_head_helmet_taghelm_blue : obj_item_cloth
     // tg: code/modules/clothing/head/helmet.dm:494
     public obj_item_clothing_head_helmet_taghelm_blue()
     {
-        name = "blue laser tag helmet";
-        desc = "They'll need more men.";
+        name = Tt.obj_item_clothing_head_helmet_taghelm_blue.Text;
+        desc = Tt.obj_item_clothing_head_helmet_taghelm_blue__desc.Text;
         icon_state = "bluetaghelm";
         inhand_icon_state = "bluetag_helmet";
     }
@@ -2245,8 +2246,8 @@ public partial class obj_item_clothing_head_helmet_knight
     // tg: code/modules/clothing/head/helmet.dm:500
     public obj_item_clothing_head_helmet_knight()
     {
-        name = "medieval helmet";
-        desc = "A classic metal helmet.";
+        name = Tt.obj_item_clothing_head_helmet_knight.Text;
+        desc = Tt.obj_item_clothing_head_helmet_knight__desc.Text;
         icon_state = "knight_green";
         inhand_icon_state = "knight_helmet";
         armor_type = typeof(datum_armor_helmet_knight);
@@ -2305,8 +2306,8 @@ public partial class obj_item_clothing_head_helmet_knight_greyscale : obj_item_c
     // tg: code/modules/clothing/head/helmet.dm:534
     public obj_item_clothing_head_helmet_knight_greyscale()
     {
-        name = "knight helmet";
-        desc = "A classic medieval helmet, if you hold it upside down you could see that it's actually a bucket.";
+        name = Tt.obj_item_clothing_head_helmet_knight_greyscale.Text;
+        desc = Tt.obj_item_clothing_head_helmet_knight_greyscale__desc.Text;
         icon_state = "knight_greyscale";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_knight_greyscale);
@@ -2321,8 +2322,8 @@ public partial class obj_item_clothing_head_helmet_knight_warlord : obj_item_clo
     // tg: code/modules/clothing/head/helmet.dm:654
     public obj_item_clothing_head_helmet_knight_warlord()
     {
-        name = "golden barbute helmet";
-        desc = "There is no man behind the helmet, only a terrible thought.";
+        name = Tt.obj_item_clothing_head_helmet_knight_warlord.Text;
+        desc = Tt.obj_item_clothing_head_helmet_knight_warlord__desc.Text;
         icon_state = "warlord";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_helmet_warlord);
@@ -2340,8 +2341,8 @@ public partial class obj_item_clothing_head_helmet_durathread : obj_item_clothin
     // tg: code/modules/clothing/head/helmet.dm:542
     public obj_item_clothing_head_helmet_durathread()
     {
-        name = "durathread helmet";
-        desc = "A helmet made from durathread and leather.";
+        name = Tt.obj_item_clothing_head_helmet_durathread.Text;
+        desc = Tt.obj_item_clothing_head_helmet_durathread__desc.Text;
         icon_state = "durathread";
         inhand_icon_state = "durathread_helmet";
         resistance_flags = 4;
@@ -2357,8 +2358,8 @@ public partial class obj_item_clothing_head_helmet_rus_helmet
     // tg: code/modules/clothing/head/helmet.dm:561
     public obj_item_clothing_head_helmet_rus_helmet()
     {
-        name = "russian helmet";
-        desc = "It can hold a bottle of vodka.";
+        name = Tt.obj_item_clothing_head_helmet_rus_helmet.Text;
+        desc = Tt.obj_item_clothing_head_helmet_rus_helmet__desc.Text;
         icon_state = "rus_helmet";
         inhand_icon_state = "rus_helmet";
         armor_type = typeof(datum_armor_helmet_rus_helmet);
@@ -2376,8 +2377,8 @@ public partial class obj_item_clothing_head_helmet_rus_ushanka : obj_item_clothi
     // tg: code/modules/clothing/head/helmet.dm:586
     public obj_item_clothing_head_helmet_rus_ushanka()
     {
-        name = "battle ushanka";
-        desc = "100% bear.";
+        name = Tt.obj_item_clothing_head_helmet_rus_ushanka.Text;
+        desc = Tt.obj_item_clothing_head_helmet_rus_ushanka__desc.Text;
         icon_state = "rus_ushanka";
         inhand_icon_state = "rus_ushanka";
         body_parts_covered = 4;
@@ -2394,8 +2395,8 @@ public partial class obj_item_clothing_head_helmet_elder_atmosian : obj_item_clo
     // tg: code/modules/clothing/head/helmet.dm:607
     public obj_item_clothing_head_helmet_elder_atmosian()
     {
-        name = Dm.text("\\improper Elder Atmosian Helmet");
-        desc = "A superb helmet made with the toughest and rarest materials available to man.";
+        name = Tt.obj_item_clothing_head_helmet_elder_atmosian.Text;
+        desc = Tt.obj_item_clothing_head_helmet_elder_atmosian__desc.Text;
         icon_state = "h2helmet";
         inhand_icon_state = "h2_helmet";
         armor_type = typeof(datum_armor_helmet_elder_atmosian);
@@ -2412,8 +2413,8 @@ public partial class obj_item_clothing_head_helmet_military : obj_item_clothing_
     // tg: code/modules/clothing/head/helmet.dm:628
     public obj_item_clothing_head_helmet_military()
     {
-        name = "Crude Helmet";
-        desc = "A cheaply made kettle helmet with an added faceplate to protect the eyes and mouth.";
+        name = Tt.obj_item_clothing_head_helmet_military.Text;
+        desc = Tt.obj_item_clothing_head_helmet_military__desc.Text;
         icon_state = "military";
         inhand_icon_state = "knight_helmet";
         flags_inv = 4320;
@@ -2440,8 +2441,8 @@ public partial class obj_item_clothing_head_helmet_durability_watermelon : obj_i
     // tg: code/modules/clothing/head/helmet.dm:678
     public obj_item_clothing_head_helmet_durability_watermelon()
     {
-        name = "watermelon helmet";
-        desc = "A helmet cut out from a watermelon. Might take a few hits, but don't expect it to withstand much.";
+        name = Tt.obj_item_clothing_head_helmet_durability_watermelon.Text;
+        desc = Tt.obj_item_clothing_head_helmet_durability_watermelon__desc.Text;
         icon_state = "watermelon";
         inhand_icon_state = "watermelon";
         flags_inv = 32;
@@ -2470,8 +2471,8 @@ public partial class obj_item_clothing_head_helmet_durability_holymelon
     // tg: code/modules/clothing/head/helmet.dm:710
     public obj_item_clothing_head_helmet_durability_holymelon()
     {
-        name = "holymelon helmet";
-        desc = "A helmet from a hollowed out holymelon. Might take a few hits, but don't expect it to withstand much.";
+        name = Tt.obj_item_clothing_head_helmet_durability_holymelon.Text;
+        desc = Tt.obj_item_clothing_head_helmet_durability_holymelon__desc.Text;
         icon_state = "holymelon";
         inhand_icon_state = "holymelon";
         flags_inv = 32;
@@ -2500,8 +2501,8 @@ public partial class obj_item_clothing_head_helmet_durability_barrelmelon : obj_
     // tg: code/modules/clothing/head/helmet.dm:742
     public obj_item_clothing_head_helmet_durability_barrelmelon()
     {
-        name = "barrelmelon helmet";
-        desc = "A helmet made from a hollowed out barrelmelon. As sturdy as actual wood, though its rigid structure makes it break quicker.";
+        name = Tt.obj_item_clothing_head_helmet_durability_barrelmelon.Text;
+        desc = Tt.obj_item_clothing_head_helmet_durability_barrelmelon__desc.Text;
         icon_state = "barrelmelon";
         inhand_icon_state = "barrelmelon";
         flags_inv = 32;
@@ -2530,8 +2531,8 @@ public partial class obj_item_clothing_head_helmet_dragoon : obj_item_clothing_h
     // tg: code/modules/clothing/head/helmet.dm:774
     public obj_item_clothing_head_helmet_dragoon()
     {
-        name = "drachen helmet";
-        desc = "A chainmail helmet with dragon scales attached to the skeleton, with ash-covered mythril plate reinforcement covering it.";
+        name = Tt.obj_item_clothing_head_helmet_dragoon.Text;
+        desc = Tt.obj_item_clothing_head_helmet_dragoon__desc.Text;
         icon_state = "dragoonhelm";
         base_icon_state = "dragoonhelm";
         inhand_icon_state = "dragoonhelm";
@@ -2558,8 +2559,8 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience
     // tg: code/modules/clothing/head/mind_monkey_helmet.dm:5
     public obj_item_clothing_head_helmet_monkey_sentience()
     {
-        name = "monkey mind magnification helmet";
-        desc = "A fragile, circuitry embedded helmet for boosting the intelligence of a monkey to a higher level. You see several warning labels...";
+        name = Tt.obj_item_clothing_head_helmet_monkey_sentience.Text;
+        desc = Tt.obj_item_clothing_head_helmet_monkey_sentience__desc.Text;
         icon_state = "monkeymind";
         inhand_icon_state = null;
         strip_delay = 100;
@@ -2577,8 +2578,8 @@ public partial class obj_item_clothing_head_helmet_perceptomatrix
     // tg: code/modules/clothing/head/perceptomatrix.dm:3
     public obj_item_clothing_head_helmet_perceptomatrix()
     {
-        name = "perceptomatrix helm";
-        desc = "This piece of headgear harnesses the energies of a hallucinatory anomaly to create a safe audiovisual replica of -all- external stimuli directly into the cerebral cortex, granting the user effective immunity to both psychic threats, and anything that would affect their perception - be it ear, eye, or even brain damage. It can also violently discharge said energy, inducing hallucinations in others.";
+        name = Tt.obj_item_clothing_head_helmet_perceptomatrix.Text;
+        desc = Tt.obj_item_clothing_head_helmet_perceptomatrix__desc.Text;
         icon_state = "perceptomatrix_helmet_inactive";
         worn_icon_state = "perceptomatrix_helmet_inactive";
         base_icon_state = "perceptomatrix_helmet";
@@ -2634,12 +2635,12 @@ public partial class obj_item_clothing_head_helmet_space
     // tg: code/modules/clothing/spacesuits/_spacesuits.dm:7
     public obj_item_clothing_head_helmet_space()
     {
-        name = "space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space.Text;
         icon = Dm.resource("icons/obj/clothing/head/spacehelm.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/spacehelm.dmi");
         icon_state = "spaceold";
         inhand_icon_state = "space_helmet";
-        desc = "A special helmet with solar UV shielding to protect your eyes from harmful rays.";
+        desc = Tt.obj_item_clothing_head_helmet_space__desc.Text;
         clothing_flags = 2706;
         armor_type = typeof(datum_armor_helmet_space);
         flags_inv = 5104;
@@ -2683,8 +2684,8 @@ public partial class obj_item_clothing_head_helmet_space_freedom : obj_item_clot
     // tg: code/modules/clothing/spacesuits/freedom.dm:2
     public obj_item_clothing_head_helmet_space_freedom()
     {
-        name = "eagle helmet";
-        desc = "An advanced, space-proof helmet. It appears to be modeled after an old-world eagle.";
+        name = Tt.obj_item_clothing_head_helmet_space_freedom.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_freedom__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "griffinhat";
@@ -2705,8 +2706,8 @@ public partial class obj_item_clothing_head_helmet_space_pirate : obj_item_cloth
     // tg: code/modules/clothing/spacesuits/pirate.dm:2
     public obj_item_clothing_head_helmet_space_pirate()
     {
-        name = "modified EVA helmet";
-        desc = "A modified helmet to allow space pirates to intimidate their customers whilst staying safe from the void. Comes with some additional protection.";
+        name = Tt.obj_item_clothing_head_helmet_space_pirate.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_pirate__desc.Text;
         icon_state = "spacepirate";
         inhand_icon_state = "space_pirate_helmet";
         armor_type = typeof(datum_armor_space_pirate);
@@ -2736,8 +2737,8 @@ public partial class obj_item_clothing_head_helmet_space_pirate_tophat
     // tg: code/modules/clothing/spacesuits/pirate.dm:40
     public obj_item_clothing_head_helmet_space_pirate_tophat()
     {
-        name = "designer pirate helmet";
-        desc = "A modified EVA helmet with a five-thousand credit Lizzy Vuitton hat affixed to the top, proving that working in deep space is no excuse for being poor.";
+        name = Tt.obj_item_clothing_head_helmet_space_pirate_tophat.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_pirate_tophat__desc.Text;
         icon_state = "spacetophat";
     }
 }
@@ -2755,8 +2756,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:75
     public obj_item_clothing_head_helmet_space_plasmaman()
     {
-        name = "plasma envirosuit helmet";
-        desc = "A special containment helmet that allows plasma-based lifeforms to exist safely in an oxygenated environment. It is space-worthy, and may be worn in tandem with other EVA gear.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/plasmaman_hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/plasmaman_head.dmi");
         clothing_flags = 3730;
@@ -2794,8 +2795,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_security : ob
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:224
     public obj_item_clothing_head_helmet_space_plasmaman_security()
     {
-        name = "security plasma envirosuit helmet";
-        desc = "A plasmaman containment helmet designed for security officers, protecting them from burning alive, alongside other undesirables.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_security.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_security__desc.Text;
         icon_state = "security_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_head_helmet_plasmaman);
@@ -2809,8 +2810,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_security_dete
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:236
     public obj_item_clothing_head_helmet_space_plasmaman_security_detective()
     {
-        name = "detective's plasma envirosuit helmet";
-        desc = "A special containment helmet designed for detectives, protecting them from burning alive, alongside other undesirables.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_security_detective.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_security_detective__desc.Text;
         icon_state = "white_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_fedora_det_hat_plasmaman);
@@ -2824,8 +2825,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_security_ward
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:248
     public obj_item_clothing_head_helmet_space_plasmaman_security_warden()
     {
-        name = "warden's plasma envirosuit helmet";
-        desc = "A plasmaman containment helmet designed for the warden. A pair of white stripes being added to differeciate them from other members of security.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_security_warden.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_security_warden__desc.Text;
         icon_state = "warden_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_hats_warden_plasmaman);
@@ -2839,8 +2840,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_security_head
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:260
     public obj_item_clothing_head_helmet_space_plasmaman_security_head_of_security()
     {
-        name = "head of security's plasma envirosuit helmet";
-        desc = "A special containment helmet designed for the Head of Security. A pair of gold stripes are added to differentiate them from other members of security.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_security_head_of_security.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_security_head_of_security__desc.Text;
         icon_state = "hos_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_hats_hos_plasmaman);
@@ -2854,8 +2855,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_prisoner : ob
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:272
     public obj_item_clothing_head_helmet_space_plasmaman_prisoner()
     {
-        name = "prisoner's plasma envirosuit helmet";
-        desc = "A plasmaman containment helmet for prisoners.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_prisoner.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_prisoner__desc.Text;
         icon_state = "prisoner_envirohelm";
         inhand_icon_state = null;
     }
@@ -2868,8 +2869,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_medical : obj
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:278
     public obj_item_clothing_head_helmet_space_plasmaman_medical()
     {
-        name = "medical doctor's plasma envirosuit helmet";
-        desc = "An envirohelmet designed for plasmaman medical doctors, having two stripes down its length to denote as much.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_medical.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_medical__desc.Text;
         icon_state = "doctor_envirohelm";
         inhand_icon_state = null;
     }
@@ -2882,8 +2883,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_coroner : obj
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:284
     public obj_item_clothing_head_helmet_space_plasmaman_coroner()
     {
-        name = "coroners's plasma envirosuit helmet";
-        desc = "An envirohelmet designed for plasmaman coroners, having more edge than the usual model.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_coroner.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_coroner__desc.Text;
         icon_state = "coroner_envirohelm";
         inhand_icon_state = null;
     }
@@ -2896,8 +2897,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_paramedic : o
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:290
     public obj_item_clothing_head_helmet_space_plasmaman_paramedic()
     {
-        name = "paramedic plasma envirosuit helmet";
-        desc = "An envirohelmet designed for plasmaman paramedics, with darker blue stripes compared to the medical model.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_paramedic.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_paramedic__desc.Text;
         icon_state = "paramedic_envirohelm";
         inhand_icon_state = null;
     }
@@ -2910,8 +2911,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_viro : obj_it
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:296
     public obj_item_clothing_head_helmet_space_plasmaman_viro()
     {
-        name = "virology plasma envirosuit helmet";
-        desc = "The helmet worn by the safest people on the station, those who are completely immune to the monstrosities they create.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_viro.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_viro__desc.Text;
         icon_state = "virologist_envirohelm";
         inhand_icon_state = null;
     }
@@ -2924,8 +2925,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_chemist : obj
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:302
     public obj_item_clothing_head_helmet_space_plasmaman_chemist()
     {
-        name = "chemistry plasma envirosuit helmet";
-        desc = "A plasmaman envirosuit designed for chemists, two orange stripes going down its face.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_chemist.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_chemist__desc.Text;
         icon_state = "chemist_envirohelm";
         inhand_icon_state = null;
     }
@@ -2938,8 +2939,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_chief_medical
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:308
     public obj_item_clothing_head_helmet_space_plasmaman_chief_medical_officer()
     {
-        name = "chief medical officer's plasma envirosuit helmet";
-        desc = "A special containment helmet designed for the Chief Medical Officer. A gold stripe applied to differentiate them from other medical staff.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_chief_medical_officer.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_chief_medical_officer__desc.Text;
         icon_state = "cmo_envirohelm";
         inhand_icon_state = null;
     }
@@ -2952,8 +2953,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_science : obj
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:314
     public obj_item_clothing_head_helmet_space_plasmaman_science()
     {
-        name = "science plasma envirosuit helmet";
-        desc = "A plasmaman envirohelmet designed for scientists.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_science.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_science__desc.Text;
         icon_state = "scientist_envirohelm";
         inhand_icon_state = null;
     }
@@ -2966,8 +2967,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_robotics : ob
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:320
     public obj_item_clothing_head_helmet_space_plasmaman_robotics()
     {
-        name = "robotics plasma envirosuit helmet";
-        desc = "A plasmaman envirohelmet designed for roboticists.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_robotics.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_robotics__desc.Text;
         icon_state = "roboticist_envirohelm";
         inhand_icon_state = null;
     }
@@ -2980,8 +2981,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_genetics : ob
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:326
     public obj_item_clothing_head_helmet_space_plasmaman_genetics()
     {
-        name = "geneticist's plasma envirosuit helmet";
-        desc = "A plasmaman envirohelmet designed for geneticists.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_genetics.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_genetics__desc.Text;
         icon_state = "geneticist_envirohelm";
         inhand_icon_state = null;
     }
@@ -2994,8 +2995,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_research_dire
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:332
     public obj_item_clothing_head_helmet_space_plasmaman_research_director()
     {
-        name = "research director's plasma envirosuit helmet";
-        desc = "A special containment helmet designed for the Research Director. A light brown design is applied to differentiate them from other scientists.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_research_director.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_research_director__desc.Text;
         icon_state = "rd_envirohelm";
         inhand_icon_state = null;
     }
@@ -3008,8 +3009,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_engineering :
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:338
     public obj_item_clothing_head_helmet_space_plasmaman_engineering()
     {
-        name = "engineering plasma envirosuit helmet";
-        desc = "A space-worthy helmet specially designed for engineer plasmamen, the usual purple stripes being replaced by engineering's orange.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_engineering.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_engineering__desc.Text;
         icon_state = "engineer_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_space_plasmaman_engineering_atmos);
@@ -3023,8 +3024,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_atmospherics 
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:348
     public obj_item_clothing_head_helmet_space_plasmaman_atmospherics()
     {
-        name = "atmospherics plasma envirosuit helmet";
-        desc = "A space-worthy helmet specially designed for atmos technician plasmamen, the usual purple stripes being replaced by atmos' blue. Has improved thermal shielding.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_atmospherics.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_atmospherics__desc.Text;
         icon_state = "atmos_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_space_plasmaman_engineering_atmos);
@@ -3039,8 +3040,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_chief_enginee
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:356
     public obj_item_clothing_head_helmet_space_plasmaman_chief_engineer()
     {
-        name = "chief engineer's plasma envirosuit helmet";
-        desc = "A special containment helmet designed for the Chief Engineer, the usual purple stripes being replaced by the chief's green. Has improved thermal shielding.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_chief_engineer.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_chief_engineer__desc.Text;
         icon_state = "ce_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_space_plasmaman_engineering_atmos);
@@ -3055,8 +3056,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_cargo : obj_i
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:364
     public obj_item_clothing_head_helmet_space_plasmaman_cargo()
     {
-        name = "cargo plasma envirosuit helmet";
-        desc = "A plasmaman envirohelmet designed for cargo techs and quartermasters.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_cargo.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_cargo__desc.Text;
         icon_state = "cargo_envirohelm";
         inhand_icon_state = null;
     }
@@ -3069,8 +3070,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_mining : obj_
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:370
     public obj_item_clothing_head_helmet_space_plasmaman_mining()
     {
-        name = "mining plasma envirosuit helmet";
-        desc = "A khaki helmet given to plasmamen miners operating on lavaland.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_mining.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_mining__desc.Text;
         icon_state = "explorer_envirohelm";
         inhand_icon_state = null;
         visor_icon = "explorer_envisor";
@@ -3084,8 +3085,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_chaplain : ob
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:377
     public obj_item_clothing_head_helmet_space_plasmaman_chaplain()
     {
-        name = "chaplain's plasma envirosuit helmet";
-        desc = "An envirohelmet specially designed for only the most pious of plasmamen.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_chaplain.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_chaplain__desc.Text;
         icon_state = "chap_envirohelm";
         inhand_icon_state = null;
     }
@@ -3098,8 +3099,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_white : obj_i
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:383
     public obj_item_clothing_head_helmet_space_plasmaman_white()
     {
-        name = "white plasma envirosuit helmet";
-        desc = "A generic white envirohelm.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_white.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_white__desc.Text;
         icon_state = "white_envirohelm";
         inhand_icon_state = null;
     }
@@ -3112,8 +3113,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_curator : obj
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:389
     public obj_item_clothing_head_helmet_space_plasmaman_curator()
     {
-        name = "curator's plasma envirosuit helmet";
-        desc = "A slight modification on a traditional voidsuit helmet, this helmet was Nanotrasen's first solution to the *logistical problems* that come with employing plasmamen. Despite their limitations, these helmets still see use by historians and old-school plasmamen alike.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_curator.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_curator__desc.Text;
         icon_state = "prototype_envirohelm";
         inhand_icon_state = "void_helmet";
         smile_state = "prototype_smile";
@@ -3135,8 +3136,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_botany : obj_
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:398
     public obj_item_clothing_head_helmet_space_plasmaman_botany()
     {
-        name = "botany plasma envirosuit helmet";
-        desc = "A green and blue envirohelmet designating its wearer as a botanist. While not specifically designed for it, it would protect against minor plant-related injuries.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_botany.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_botany__desc.Text;
         icon_state = "botany_envirohelm";
         inhand_icon_state = null;
     }
@@ -3149,8 +3150,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_janitor : obj
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:404
     public obj_item_clothing_head_helmet_space_plasmaman_janitor()
     {
-        name = "janitor's plasma envirosuit helmet";
-        desc = "A grey helmet bearing a pair of purple stripes, designating the wearer as a janitor.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_janitor.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_janitor__desc.Text;
         icon_state = "janitor_envirohelm";
         inhand_icon_state = null;
     }
@@ -3163,8 +3164,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_mime : obj_it
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:410
     public obj_item_clothing_head_helmet_space_plasmaman_mime()
     {
-        name = "mime envirosuit helmet";
-        desc = "The make-up is painted on, it's a miracle it doesn't chip. It's not very colourful.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_mime.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_mime__desc.Text;
         icon_state = "mime_envirohelm";
         inhand_icon_state = null;
         visor_icon = "mime_envisor";
@@ -3178,8 +3179,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_clown
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:417
     public obj_item_clothing_head_helmet_space_plasmaman_clown()
     {
-        name = "clown envirosuit helmet";
-        desc = "The make-up is painted on, it's a miracle it doesn't chip. <i>'HONK!'</i>";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_clown.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_clown__desc.Text;
         icon_state = "clown_envirohelm";
         inhand_icon_state = null;
         visor_icon = "clown_envisor";
@@ -3194,8 +3195,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_head_of_perso
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:429
     public obj_item_clothing_head_helmet_space_plasmaman_head_of_personnel()
     {
-        name = "head of personnel's envirosuit helmet";
-        desc = "A special containment helmet designed for the Head of Personnel. Embarrassingly enough, it looks way too much like the captain's design save for the red stripes.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_head_of_personnel.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_head_of_personnel__desc.Text;
         icon_state = "hop_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_hats_hopcap_plasmaman);
@@ -3209,8 +3210,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_captain : obj
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:441
     public obj_item_clothing_head_helmet_space_plasmaman_captain()
     {
-        name = "captain's plasma envirosuit helmet";
-        desc = "A special containment helmet designed for the Captain. Embarrassingly enough, it looks way too much like the Head of Personnel's design save for the gold stripes. I mean, come on. Gold stripes can fix anything.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_captain.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_captain__desc.Text;
         icon_state = "captain_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_hats_caphat_plasmaman);
@@ -3224,8 +3225,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_centcom_comma
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:453
     public obj_item_clothing_head_helmet_space_plasmaman_centcom_commander()
     {
-        name = "CentCom commander plasma envirosuit helmet";
-        desc = "A special containment helmet designed for the Higher Central Command Staff. Not many of these exist, as CentCom does not usually employ plasmamen to higher staff positions due to their complications.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_centcom_commander.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_centcom_commander__desc.Text;
         icon_state = "commander_envirohelm";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_hats_centhat_plasmaman);
@@ -3239,8 +3240,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_centcom_offic
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:465
     public obj_item_clothing_head_helmet_space_plasmaman_centcom_official()
     {
-        name = "CentCom official plasma envirosuit helmet";
-        desc = "A special containment helmet designed for CentCom Staff. They sure do love their green.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_centcom_official.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_centcom_official__desc.Text;
         icon_state = "official_envirohelm";
         inhand_icon_state = null;
     }
@@ -3253,8 +3254,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_centcom_inter
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:471
     public obj_item_clothing_head_helmet_space_plasmaman_centcom_intern()
     {
-        name = "CentCom intern plasma envirosuit helmet";
-        desc = "A special containment helmet designed for CentCom Staff. You know, so any coffee spills don't kill the poor sod.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_centcom_intern.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_centcom_intern__desc.Text;
         icon_state = "intern_envirohelm";
         inhand_icon_state = null;
     }
@@ -3267,8 +3268,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_syndie : obj_
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:477
     public obj_item_clothing_head_helmet_space_plasmaman_syndie()
     {
-        name = "tacticool envirosuit helmet";
-        desc = "There's no doubt about it, this helmet puts you above ALL of the other plasmamen. If you see another plasmaman wearing a helmet like this, it's either because they're a fellow badass, or they've murdered one of your fellow badasses and have taken it from them as a trophy. Either way, anyone wearing this deserves at least a cursory nod of respect.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_syndie.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_syndie__desc.Text;
         icon_state = "syndie_envirohelm";
         inhand_icon_state = null;
     }
@@ -3281,8 +3282,8 @@ public partial class obj_item_clothing_head_helmet_space_plasmaman_bitrunner : o
     // tg: code/modules/clothing/spacesuits/plasmamen.dm:484
     public obj_item_clothing_head_helmet_space_plasmaman_bitrunner()
     {
-        name = "bitrunner's plasma envirosuit helmet";
-        desc = "An envirohelmet with extended blue light filters for bitrunning plasmamen.";
+        name = Tt.obj_item_clothing_head_helmet_space_plasmaman_bitrunner.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_plasmaman_bitrunner__desc.Text;
         icon_state = "bitrunner_envirohelm";
     }
 }
@@ -3294,8 +3295,8 @@ public partial class obj_item_clothing_head_helmet_space_santahat : obj_item_clo
     // tg: code/modules/clothing/spacesuits/santa.dm:2
     public obj_item_clothing_head_helmet_space_santahat()
     {
-        name = "Santa's hat";
-        desc = "Ho ho ho. Merrry X-mas!";
+        name = Tt.obj_item_clothing_head_helmet_space_santahat.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_santahat__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/wizard.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/wizard.dmi");
         icon_state = "santahat";
@@ -3329,8 +3330,8 @@ public partial class obj_item_clothing_head_helmet_space_nasavoid : obj_item_clo
     // tg: code/modules/clothing/spacesuits/softsuit.dm:3
     public obj_item_clothing_head_helmet_space_nasavoid()
     {
-        name = Dm.text("\\improper NASA void helmet");
-        desc = "An old, NASA CentCom branch designed, dark red space suit helmet.";
+        name = Tt.obj_item_clothing_head_helmet_space_nasavoid.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_nasavoid__desc.Text;
         icon_state = "void";
         inhand_icon_state = "void_helmet";
     }
@@ -3343,8 +3344,8 @@ public partial class obj_item_clothing_head_helmet_space_nasavoid_old : obj_item
     // tg: code/modules/clothing/spacesuits/softsuit.dm:17
     public obj_item_clothing_head_helmet_space_nasavoid_old()
     {
-        name = Dm.text("\\improper engineering void helmet");
-        desc = "A CentCom engineering dark red space suit helmet. While old and dusty, it still gets the job done.";
+        name = Tt.obj_item_clothing_head_helmet_space_nasavoid_old.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_nasavoid_old__desc.Text;
         icon_state = "void";
         visor_dirt = "void_dirt";
     }
@@ -3357,10 +3358,10 @@ public partial class obj_item_clothing_head_helmet_space_eva
     // tg: code/modules/clothing/spacesuits/softsuit.dm:40
     public obj_item_clothing_head_helmet_space_eva()
     {
-        name = Dm.text("\\improper EVA helmet");
+        name = Tt.obj_item_clothing_head_helmet_space_eva.Text;
         icon_state = "space";
         inhand_icon_state = "space_helmet";
-        desc = "A lightweight space helmet with the basic ability to protect the wearer from the vacuum of space during emergencies.";
+        desc = Tt.obj_item_clothing_head_helmet_space_eva__desc.Text;
         flash_protect = 0;
         armor_type = typeof(datum_armor_space_eva);
         visor_dirt = "space_dirt";
@@ -3375,8 +3376,8 @@ public partial class obj_item_clothing_head_helmet_space_fragile : obj_item_clot
     // tg: code/modules/clothing/spacesuits/softsuit.dm:74
     public obj_item_clothing_head_helmet_space_fragile()
     {
-        name = "emergency space helmet";
-        desc = "A bulky, airtight helmet meant to protect the user during emergency situations. It doesn't look very durable.";
+        name = Tt.obj_item_clothing_head_helmet_space_fragile.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_fragile__desc.Text;
         icon_state = "syndicate-helm-orange";
         inhand_icon_state = "syndicate-helm-orange";
         armor_type = typeof(datum_armor_space_fragile);
@@ -3391,8 +3392,8 @@ public partial class obj_item_clothing_head_helmet_space_beret : obj_item_clothi
     // tg: code/modules/clothing/spacesuits/specialops.dm:2
     public obj_item_clothing_head_helmet_space_beret()
     {
-        name = Dm.text("\\improper CentCom officer's beret");
-        desc = "An armored beret commonly used by special operations officers. Uses advanced force field technology to protect the head from space.";
+        name = Tt.obj_item_clothing_head_helmet_space_beret.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_beret__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/helmet/space/beret";
         post_init_icon_state = "beret_badge";
@@ -3420,10 +3421,10 @@ public partial class obj_item_clothing_head_helmet_space_syndicate : obj_item_cl
     // tg: code/modules/clothing/spacesuits/syndi.dm:3
     public obj_item_clothing_head_helmet_space_syndicate()
     {
-        name = "red space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate.Text;
         icon_state = "syndicate";
         inhand_icon_state = "space_syndicate";
-        desc = "Has a tag on it: Totally not property of an enemy corporation, honest!";
+        desc = Tt.obj_item_clothing_head_helmet_space_syndicate__desc.Text;
         armor_type = typeof(datum_armor_space_syndicate);
     }
 }
@@ -3435,7 +3436,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_green : obj_i
     // tg: code/modules/clothing/spacesuits/syndi.dm:49
     public obj_item_clothing_head_helmet_space_syndicate_green()
     {
-        name = "green space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_green.Text;
         icon_state = "syndicate-helm-green";
         inhand_icon_state = "space_helmet_syndicate";
     }
@@ -3448,7 +3449,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_green_dark : 
     // tg: code/modules/clothing/spacesuits/syndi.dm:62
     public obj_item_clothing_head_helmet_space_syndicate_green_dark()
     {
-        name = "dark green space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_green_dark.Text;
         icon_state = "syndicate-helm-green-dark";
         inhand_icon_state = "syndicate-helm-green-dark";
     }
@@ -3461,7 +3462,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_orange : obj_
     // tg: code/modules/clothing/spacesuits/syndi.dm:75
     public obj_item_clothing_head_helmet_space_syndicate_orange()
     {
-        name = "orange space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_orange.Text;
         icon_state = "syndicate-helm-orange";
         inhand_icon_state = "syndicate-helm-orange";
     }
@@ -3474,7 +3475,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_blue : obj_it
     // tg: code/modules/clothing/spacesuits/syndi.dm:88
     public obj_item_clothing_head_helmet_space_syndicate_blue()
     {
-        name = "blue space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_blue.Text;
         icon_state = "syndicate-helm-blue";
         inhand_icon_state = "syndicate-helm-blue";
     }
@@ -3487,7 +3488,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_black : obj_i
     // tg: code/modules/clothing/spacesuits/syndi.dm:101
     public obj_item_clothing_head_helmet_space_syndicate_black()
     {
-        name = "black space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_black.Text;
         icon_state = "syndicate-helm-black";
         inhand_icon_state = "syndicate-helm-black";
     }
@@ -3500,7 +3501,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_black_green :
     // tg: code/modules/clothing/spacesuits/syndi.dm:114
     public obj_item_clothing_head_helmet_space_syndicate_black_green()
     {
-        name = "black space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_black_green.Text;
         icon_state = "syndicate-helm-black-green";
         inhand_icon_state = "syndicate-helm-black-green";
     }
@@ -3513,7 +3514,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_black_blue : 
     // tg: code/modules/clothing/spacesuits/syndi.dm:127
     public obj_item_clothing_head_helmet_space_syndicate_black_blue()
     {
-        name = "black space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_black_blue.Text;
         icon_state = "syndicate-helm-black-blue";
         inhand_icon_state = "syndicate-helm-black-blue";
     }
@@ -3526,7 +3527,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_black_med : o
     // tg: code/modules/clothing/spacesuits/syndi.dm:147
     public obj_item_clothing_head_helmet_space_syndicate_black_med()
     {
-        name = "black medical space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_black_med.Text;
         icon_state = "syndicate-helm-black-med";
         inhand_icon_state = "syndicate-helm-black";
     }
@@ -3539,7 +3540,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_black_orange 
     // tg: code/modules/clothing/spacesuits/syndi.dm:160
     public obj_item_clothing_head_helmet_space_syndicate_black_orange()
     {
-        name = "black space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_black_orange.Text;
         icon_state = "syndicate-helm-black-orange";
         inhand_icon_state = "syndicate-helm-black";
     }
@@ -3552,7 +3553,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_black_red : o
     // tg: code/modules/clothing/spacesuits/syndi.dm:173
     public obj_item_clothing_head_helmet_space_syndicate_black_red()
     {
-        name = "black space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_black_red.Text;
         icon_state = "syndicate-helm-black-red";
         inhand_icon_state = "syndicate-helm-black-red";
     }
@@ -3565,7 +3566,7 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_black_engie :
     // tg: code/modules/clothing/spacesuits/syndi.dm:204
     public obj_item_clothing_head_helmet_space_syndicate_black_engie()
     {
-        name = "black engineering space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_black_engie.Text;
         icon_state = "syndicate-helm-black-engie";
         inhand_icon_state = "syndicate-helm-black";
     }
@@ -3578,8 +3579,8 @@ public partial class obj_item_clothing_head_helmet_space_syndicate_contract : ob
     // tg: code/modules/clothing/spacesuits/syndi.dm:185
     public obj_item_clothing_head_helmet_space_syndicate_contract()
     {
-        name = "contractor helmet";
-        desc = "A specialised black and gold helmet that's more compact than its standard Syndicate counterpart. Can be ultra-compressed into even the tightest of spaces.";
+        name = Tt.obj_item_clothing_head_helmet_space_syndicate_contract.Text;
+        desc = Tt.obj_item_clothing_head_helmet_space_syndicate_contract__desc.Text;
         w_class = 2;
         icon_state = "syndicate-contract-helm";
         inhand_icon_state = "contractor_helmet";
@@ -3595,7 +3596,7 @@ public partial class obj_item_clothing_head_helmet_space_orange : obj_item_cloth
     // tg: code/modules/shuttle/mobile_port/variants/emergency/pods.dm:116
     public obj_item_clothing_head_helmet_space_orange()
     {
-        name = "emergency space helmet";
+        name = Tt.obj_item_clothing_head_helmet_space_orange.Text;
         icon_state = "syndicate-helm-orange";
         inhand_icon_state = "syndicate-helm-orange";
     }
@@ -3608,8 +3609,8 @@ public partial class obj_item_clothing_head_helmet_chaplain : obj_item_clothing_
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:155
     public obj_item_clothing_head_helmet_chaplain()
     {
-        name = "crusader helmet";
-        desc = "Deus Vult.";
+        name = Tt.obj_item_clothing_head_helmet_chaplain.Text;
+        desc = Tt.obj_item_clothing_head_helmet_chaplain__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/chaplain.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/chaplain.dmi");
         icon_state = "knight_templar";
@@ -3629,8 +3630,8 @@ public partial class obj_item_clothing_head_helmet_chaplain_clock : obj_item_clo
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:134
     public obj_item_clothing_head_helmet_chaplain_clock()
     {
-        name = "forgotten helmet";
-        desc = "It has the unyielding gaze of a god eternally forgotten.";
+        name = Tt.obj_item_clothing_head_helmet_chaplain_clock.Text;
+        desc = Tt.obj_item_clothing_head_helmet_chaplain_clock__desc.Text;
         icon_state = "clockwork_helmet";
         inhand_icon_state = null;
         flags_inv = 4592;
@@ -3646,8 +3647,8 @@ public partial class obj_item_clothing_head_helmet_chaplain_cage : obj_item_clot
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:180
     public obj_item_clothing_head_helmet_chaplain_cage()
     {
-        name = "cage";
-        desc = "A cage that restrains the will of the self, allowing one to see the profane world for what it is.";
+        name = Tt.obj_item_clothing_head_helmet_chaplain_cage.Text;
+        desc = Tt.obj_item_clothing_head_helmet_chaplain_cage__desc.Text;
         flags_inv = 0;
         icon_state = "cage";
         inhand_icon_state = null;
@@ -3662,8 +3663,8 @@ public partial class obj_item_clothing_head_helmet_chaplain_ancient
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:188
     public obj_item_clothing_head_helmet_chaplain_ancient()
     {
-        name = "ancient helmet";
-        desc = "None may pass!";
+        name = Tt.obj_item_clothing_head_helmet_chaplain_ancient.Text;
+        desc = Tt.obj_item_clothing_head_helmet_chaplain_ancient__desc.Text;
         icon_state = "knight_ancient";
         inhand_icon_state = null;
     }
@@ -3676,8 +3677,8 @@ public partial class obj_item_clothing_head_helmet_chaplain_witchunter_hat : obj
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:210
     public obj_item_clothing_head_helmet_chaplain_witchunter_hat()
     {
-        name = "witchunter hat";
-        desc = "This hat saw much use back in the day.";
+        name = Tt.obj_item_clothing_head_helmet_chaplain_witchunter_hat.Text;
+        desc = Tt.obj_item_clothing_head_helmet_chaplain_witchunter_hat__desc.Text;
         icon_state = "witchhunterhat";
         inhand_icon_state = null;
         flags_cover = 4;
@@ -3692,8 +3693,8 @@ public partial class obj_item_clothing_head_helmet_chaplain_adept : obj_item_clo
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:218
     public obj_item_clothing_head_helmet_chaplain_adept()
     {
-        name = "adept hood";
-        desc = "Its only heretical when others do it.";
+        name = Tt.obj_item_clothing_head_helmet_chaplain_adept.Text;
+        desc = Tt.obj_item_clothing_head_helmet_chaplain_adept__desc.Text;
         icon_state = "crusader";
         inhand_icon_state = null;
         flags_cover = 4;
@@ -3708,8 +3709,8 @@ public partial class obj_item_clothing_head_helmet_chaplain_heretic
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:262
     public obj_item_clothing_head_helmet_chaplain_heretic()
     {
-        name = "occultist's hood";
-        desc = "Conceals your features from the things that look back at you.";
+        name = Tt.obj_item_clothing_head_helmet_chaplain_heretic.Text;
+        desc = Tt.obj_item_clothing_head_helmet_chaplain_heretic__desc.Text;
         icon_state = "heretichood";
         inhand_icon_state = null;
         flags_cover = 4;
@@ -3724,7 +3725,7 @@ public partial class obj_item_clothing_head_changeling
     // tg: code/modules/antagonists/changeling/powers/transform.dm:60
     public obj_item_clothing_head_changeling()
     {
-        name = "flesh";
+        name = Tt.obj_item_clothing_head_changeling.Text;
         icon_state = null;
         spawn_blacklisted = 1;
         item_flags = 32;
@@ -3749,12 +3750,12 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie : obj_item_clothi
     // tg: code/modules/antagonists/cult/cult_armor.dm:34
     public obj_item_clothing_head_hooded_cult_hoodie()
     {
-        name = "ancient cultist hood";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "culthood";
         inhand_icon_state = "culthood";
-        desc = "A torn, dust-caked hood. Strange letters line the inside.";
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie__desc.Text;
         flags_inv = 416;
         flags_cover = 4;
         armor_type = typeof(datum_armor_hooded_cultrobes);
@@ -3772,8 +3773,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_alt
     // tg: code/modules/antagonists/cult/cult_armor.dm:66
     public obj_item_clothing_head_hooded_cult_hoodie_alt()
     {
-        name = "cultist hood";
-        desc = "An armored hood worn by the followers of Nar'Sie.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_alt.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_alt__desc.Text;
         icon_state = "cult_hoodalt";
         inhand_icon_state = null;
     }
@@ -3786,8 +3787,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_hardened
     // tg: code/modules/antagonists/cult/cult_armor.dm:173
     public obj_item_clothing_head_hooded_cult_hoodie_hardened()
     {
-        name = Dm.text("\\improper Nar'Sien hardened helmet");
-        desc = "A heavily-armored helmet worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_hardened.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_hardened__desc.Text;
         icon_state = "cult_helmet";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_cultrobes_hardened);
@@ -3808,8 +3809,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_cult_shield : obj
     // tg: code/modules/antagonists/cult/cult_armor.dm:242
     public obj_item_clothing_head_hooded_cult_hoodie_cult_shield()
     {
-        name = "empowered cultist helmet";
-        desc = "Empowered helmet which creates a powerful shield around the user.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_cult_shield.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_cult_shield__desc.Text;
         icon_state = "cult_hoodalt";
         armor_type = typeof(datum_armor_cultrobes_cult_shield);
     }
@@ -3824,11 +3825,11 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:68
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch()
     {
-        name = "ominous hood";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "helmet";
-        desc = "A torn, dust-caked hood. Strange eyes line the inside.";
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch__desc.Text;
         flags_inv = 5104;
         flags_cover = 36;
         flash_protect = 4;
@@ -3845,8 +3846,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash : ob
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:194
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash()
     {
-        name = Dm.text("\\improper Scorched Mantle");
-        desc = "Left to burn to tatters, what remains is naught but a blackened echo of the mantle of the Watch. Yet the soot-choked folds turn blade and flame from the form within. A brief reprieve before its gaze turns inwards.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_ash__desc.Text;
         icon_state = "ash_armor";
         armor_type = typeof(datum_armor_eldritch_armor_ash);
         texture_type = typeof(datum_bodypart_texture_mesh_black);
@@ -3860,8 +3861,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade : 
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:324
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade()
     {
-        name = Dm.text("\\improper Shattered Panoply");
-        desc = "The sharpened edges of this ancient suit of armor assert a revelation known to aspirants of battle; a true warrior can not be distinguished from the blade they wield.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade__desc.Text;
         icon_state = "blade_armor";
         armor_type = typeof(datum_armor_eldritch_armor_blade);
         siemens_coefficient = 0;
@@ -3876,8 +3877,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:399
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic()
     {
-        name = Dm.text("\\improper Starwoven Hood");
-        desc = "Gleaming gems conjure forth wisps of power, turning about to illuminate the wearer in a dim radiance. Gazing upon the robe, you cannot help but feel noticed.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_cosmic__desc.Text;
         icon_state = "cosmic_armor";
         armor_type = typeof(datum_armor_eldritch_armor_cosmic);
         clothing_flags = 1042;
@@ -3894,7 +3895,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh : 
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:466
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh()
     {
-        name = Dm.text("\\improper Writhing Embrace");
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_flesh.Text;
         icon_state = "flesh_armor";
         armor_type = typeof(datum_armor_eldritch_armor_flesh);
         texture_type = null;
@@ -3915,7 +3916,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock : o
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:513
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock()
     {
-        name = Dm.text("\\improper Shifting Guise");
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_lock.Text;
         icon_state = "lock_armor";
         armor_type = typeof(datum_armor_eldritch_armor_lock);
         texture_type = typeof(datum_bodypart_texture_mesh_firesuit);
@@ -3929,7 +3930,7 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon : o
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:787
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon()
     {
-        name = Dm.text("\\improper Resplendant Hood");
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_moon.Text;
         icon_state = "moon_armor";
         armor_type = typeof(datum_armor_eldritch_armor_moon);
         texture_type = typeof(datum_bodypart_texture_mesh_firesuit);
@@ -3943,8 +3944,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1013
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust()
     {
-        name = Dm.text("\\improper Salvaged Remains");
-        desc = "Touching the folds of this plain robe seem to fill you with unease. Even looking fills you with a sense of vertigo. Some pulse threatening to pull you within.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust__desc.Text;
         icon_state = "rust_armor";
         armor_type = typeof(datum_armor_eldritch_armor_rust);
     }
@@ -3957,8 +3958,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_eldritch_void : o
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1109
     public obj_item_clothing_head_hooded_cult_hoodie_eldritch_void()
     {
-        name = Dm.text("\\improper Hollow Weave");
-        desc = "At first, the empty canvas of this robe seems to shimmer with a faint, cold light. Yet upon tracking the shape of the folds more carefully, it is better to describe it as the absence of such a thing.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_void.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_eldritch_void__desc.Text;
         icon_state = "void_armor";
         armor_type = typeof(datum_armor_eldritch_armor_void);
         texture_type = null;
@@ -3972,8 +3973,8 @@ public partial class obj_item_clothing_head_hooded_cult_hoodie_void
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1129
     public obj_item_clothing_head_hooded_cult_hoodie_void()
     {
-        name = "void hood";
-        desc = "Black like tar, reflecting no light. Runic symbols line the outside. With each flash you lose comprehension of what you are seeing.";
+        name = Tt.obj_item_clothing_head_hooded_cult_hoodie_void.Text;
+        desc = Tt.obj_item_clothing_head_hooded_cult_hoodie_void__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "void_cloak";
@@ -3992,10 +3993,10 @@ public partial class obj_item_clothing_head_hooded_ablative
     // tg: code/modules/clothing/suits/ablativecoat.dm:2
     public obj_item_clothing_head_hooded_ablative()
     {
-        name = "ablative hood";
+        name = Tt.obj_item_clothing_head_hooded_ablative.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
-        desc = "Hood hopefully belonging to an ablative trenchcoat. Includes a visor for cool-o-vision.";
+        desc = Tt.obj_item_clothing_head_hooded_ablative__desc.Text;
         icon_state = "ablativehood";
         flags_inv = 288;
         armor_type = typeof(datum_armor_hooded_ablative);
@@ -4017,8 +4018,8 @@ public partial class obj_item_clothing_head_hooded_flashsuit
     // tg: code/modules/clothing/suits/costume.dm:17
     public obj_item_clothing_head_hooded_flashsuit()
     {
-        name = "flash button";
-        desc = "You will learn to fear the flash.";
+        name = Tt.obj_item_clothing_head_hooded_flashsuit.Text;
+        desc = Tt.obj_item_clothing_head_hooded_flashsuit__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "flashsuit";
@@ -4034,8 +4035,8 @@ public partial class obj_item_clothing_head_hooded_carp_hood
     // tg: code/modules/clothing/suits/costume.dm:289
     public obj_item_clothing_head_hooded_carp_hood()
     {
-        name = "carp hood";
-        desc = "A hood attached to a carp costume.";
+        name = Tt.obj_item_clothing_head_hooded_carp_hood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_carp_hood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "carp_casual";
@@ -4054,8 +4055,8 @@ public partial class obj_item_clothing_head_hooded_carp_hood_spaceproof
     // tg: code/modules/clothing/suits/costume.dm:338
     public obj_item_clothing_head_hooded_carp_hood_spaceproof()
     {
-        name = "carp helmet";
-        desc = "Spaceworthy and it looks like a space carp's head, smells like one too.";
+        name = Tt.obj_item_clothing_head_hooded_carp_hood_spaceproof.Text;
+        desc = Tt.obj_item_clothing_head_hooded_carp_hood_spaceproof__desc.Text;
         icon_state = "carp_helm";
         armor_type = typeof(datum_armor_carp_hood_spaceproof);
         flags_inv = 800;
@@ -4077,8 +4078,8 @@ public partial class obj_item_clothing_head_hooded_ian_hood : obj_item_clothing_
     // tg: code/modules/clothing/suits/costume.dm:380
     public obj_item_clothing_head_hooded_ian_hood()
     {
-        name = "corgi hood";
-        desc = "A hood that looks just like a corgi's head, it won't guarantee dog biscuits.";
+        name = Tt.obj_item_clothing_head_hooded_ian_hood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_ian_hood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "ian";
@@ -4094,8 +4095,8 @@ public partial class obj_item_clothing_head_hooded_bee_hood : obj_item_clothing_
     // tg: code/modules/clothing/suits/costume.dm:400
     public obj_item_clothing_head_hooded_bee_hood()
     {
-        name = "bee hood";
-        desc = "A hood attached to a bee costume.";
+        name = Tt.obj_item_clothing_head_hooded_bee_hood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_bee_hood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "bee";
@@ -4112,8 +4113,8 @@ public partial class obj_item_clothing_head_hooded_shark_hood
     // tg: code/modules/clothing/suits/costume.dm:425
     public obj_item_clothing_head_hooded_shark_hood()
     {
-        name = "shark hood";
-        desc = "A hood attached to a shark costume.";
+        name = Tt.obj_item_clothing_head_hooded_shark_hood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_shark_hood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "shark";
@@ -4130,8 +4131,8 @@ public partial class obj_item_clothing_head_hooded_shork_hood
     // tg: code/modules/clothing/suits/costume.dm:454
     public obj_item_clothing_head_hooded_shork_hood()
     {
-        name = "shork hood";
-        desc = "A hood attached to a shork costume.";
+        name = Tt.obj_item_clothing_head_hooded_shork_hood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_shork_hood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "sharkcursed";
@@ -4148,8 +4149,8 @@ public partial class obj_item_clothing_head_hooded_human_head : obj_item_clothin
     // tg: code/modules/clothing/suits/costume.dm:481
     public obj_item_clothing_head_hooded_human_head()
     {
-        name = "bloated human head";
-        desc = "A horribly bloated and mismatched human head.";
+        name = Tt.obj_item_clothing_head_hooded_human_head.Text;
+        desc = Tt.obj_item_clothing_head_hooded_human_head__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "lingspacehelmet";
@@ -4174,8 +4175,8 @@ public partial class obj_item_clothing_head_hooded_mysticrobe : obj_item_clothin
     // tg: code/modules/clothing/suits/costume.dm:599
     public obj_item_clothing_head_hooded_mysticrobe()
     {
-        name = "mystic's hood";
-        desc = "The balance of reality tips towards order.";
+        name = Tt.obj_item_clothing_head_hooded_mysticrobe.Text;
+        desc = Tt.obj_item_clothing_head_hooded_mysticrobe__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "mystichood";
@@ -4192,8 +4193,8 @@ public partial class obj_item_clothing_head_hooded_ethereal_rainhood : obj_item_
     // tg: code/modules/clothing/suits/ethereal.dm:50
     public obj_item_clothing_head_hooded_ethereal_rainhood()
     {
-        name = "ethereal rainhood";
-        desc = "Protects against space rain.";
+        name = Tt.obj_item_clothing_head_hooded_ethereal_rainhood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_ethereal_rainhood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/ethereal.dmi");
         icon_state = "eth_rainhood";
         worn_icon = Dm.resource("icons/mob/clothing/head/ethereal.dmi");
@@ -4213,10 +4214,10 @@ public partial class obj_item_clothing_head_hooded_techpriest : obj_item_clothin
     // tg: code/modules/clothing/suits/jobs.dm:420
     public obj_item_clothing_head_hooded_techpriest()
     {
-        name = "techpriest's hood";
+        name = Tt.obj_item_clothing_head_hooded_techpriest.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
-        desc = "A hood for those who REALLY love their toasters.";
+        desc = Tt.obj_item_clothing_head_hooded_techpriest__desc.Text;
         icon_state = "techpriesthood";
         inhand_icon_state = null;
         body_parts_covered = 4;
@@ -4231,8 +4232,8 @@ public partial class obj_item_clothing_head_hooded_winterhood : obj_item_clothin
     // tg: code/modules/clothing/suits/wintercoats.dm:68
     public obj_item_clothing_head_hooded_winterhood()
     {
-        name = "winter hood";
-        desc = "A cozy winter hood attached to a heavy winter jacket.";
+        name = Tt.obj_item_clothing_head_hooded_winterhood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_winterhood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/winterhood.dmi");
         icon_state = "hood_winter";
         worn_icon = Dm.resource("icons/mob/clothing/head/winterhood.dmi");
@@ -4252,8 +4253,8 @@ public partial class obj_item_clothing_head_hooded_winterhood_eva : obj_item_clo
     // tg: code/modules/clothing/suits/wintercoats.dm:113
     public obj_item_clothing_head_hooded_winterhood_eva()
     {
-        name = Dm.text("\\proper Endotherm winter hood");
-        desc = "A thickly padded hood attached to an even thicker coat.";
+        name = Tt.obj_item_clothing_head_hooded_winterhood_eva.Text;
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_eva__desc.Text;
         icon_state = "hood_eva";
         armor_type = typeof(datum_armor_winterhood_eva);
         min_cold_protection_temperature = 2;
@@ -4306,7 +4307,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_hydro : obj_item_c
     // tg: code/modules/clothing/suits/wintercoats.dm:241
     public obj_item_clothing_head_hooded_winterhood_hydro()
     {
-        desc = "A green winter coat hood.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_hydro__desc.Text;
         icon_state = "hood_hydro";
     }
 }
@@ -4318,7 +4319,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_janitor : obj_item
     // tg: code/modules/clothing/suits/wintercoats.dm:263
     public obj_item_clothing_head_hooded_winterhood_janitor()
     {
-        desc = "A purple hood that smells of space cleaner.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_janitor__desc.Text;
         icon_state = "hood_janitor";
     }
 }
@@ -4330,7 +4331,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_security : obj_ite
     // tg: code/modules/clothing/suits/wintercoats.dm:288
     public obj_item_clothing_head_hooded_winterhood_security()
     {
-        desc = "A red, armour-padded winter hood. Definitely not bulletproof, especially not the part where your face goes.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_security__desc.Text;
         icon_state = "hood_security";
         armor_type = typeof(datum_armor_winterhood_security);
     }
@@ -4343,7 +4344,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_medical : obj_item
     // tg: code/modules/clothing/suits/wintercoats.dm:330
     public obj_item_clothing_head_hooded_winterhood_medical()
     {
-        desc = "A white winter coat hood.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_medical__desc.Text;
         icon_state = "hood_medical";
         armor_type = typeof(datum_armor_winterhood_medical);
     }
@@ -4356,7 +4357,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_medical_cmo : obj_
     // tg: code/modules/clothing/suits/wintercoats.dm:360
     public obj_item_clothing_head_hooded_winterhood_medical_cmo()
     {
-        desc = "A blue winter coat hood.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_medical_cmo__desc.Text;
         icon_state = "hood_cmo";
         armor_type = typeof(datum_armor_medical_cmo);
     }
@@ -4369,7 +4370,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_medical_chemistry 
     // tg: code/modules/clothing/suits/wintercoats.dm:377
     public obj_item_clothing_head_hooded_winterhood_medical_chemistry()
     {
-        desc = "A white winter coat hood.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_medical_chemistry__desc.Text;
         icon_state = "hood_chemistry";
     }
 }
@@ -4381,7 +4382,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_medical_coroner : 
     // tg: code/modules/clothing/suits/wintercoats.dm:399
     public obj_item_clothing_head_hooded_winterhood_medical_coroner()
     {
-        desc = "A white winter coat hood.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_medical_coroner__desc.Text;
         icon_state = "hood_coroner";
     }
 }
@@ -4393,7 +4394,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_medical_viro : obj
     // tg: code/modules/clothing/suits/wintercoats.dm:415
     public obj_item_clothing_head_hooded_winterhood_medical_viro()
     {
-        desc = "A white winter coat hood with green markings.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_medical_viro__desc.Text;
         icon_state = "hood_viro";
     }
 }
@@ -4405,7 +4406,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_medical_paramedic 
     // tg: code/modules/clothing/suits/wintercoats.dm:432
     public obj_item_clothing_head_hooded_winterhood_medical_paramedic()
     {
-        desc = "A white winter coat hood with blue markings.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_medical_paramedic__desc.Text;
         icon_state = "hood_paramed";
     }
 }
@@ -4417,7 +4418,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_science : obj_item
     // tg: code/modules/clothing/suits/wintercoats.dm:464
     public obj_item_clothing_head_hooded_winterhood_science()
     {
-        desc = "A white winter coat hood. This one will keep your brain warm. About as much as the others, really.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_science__desc.Text;
         icon_state = "hood_science";
         armor_type = typeof(datum_armor_winterhood_science);
     }
@@ -4430,7 +4431,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_science_rd : obj_i
     // tg: code/modules/clothing/suits/wintercoats.dm:492
     public obj_item_clothing_head_hooded_winterhood_science_rd()
     {
-        desc = "A white winter coat hood. It smells faintly of hair gel.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_science_rd__desc.Text;
         icon_state = "hood_rd";
         armor_type = typeof(datum_armor_science_rd);
     }
@@ -4443,7 +4444,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_science_robotics :
     // tg: code/modules/clothing/suits/wintercoats.dm:505
     public obj_item_clothing_head_hooded_winterhood_science_robotics()
     {
-        desc = "A black winter coat hood. You can pull it down over your eyes and pretend that you're an outdated, late 1980s interpretation of a futuristic mechanized police force. They'll fix you. They fix everything.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_science_robotics__desc.Text;
         icon_state = "hood_robotics";
     }
 }
@@ -4455,7 +4456,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_science_genetics :
     // tg: code/modules/clothing/suits/wintercoats.dm:521
     public obj_item_clothing_head_hooded_winterhood_science_genetics()
     {
-        desc = "A white winter coat hood. It's warm.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_science_genetics__desc.Text;
         icon_state = "hood_genetics";
     }
 }
@@ -4467,7 +4468,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_engineering
     // tg: code/modules/clothing/suits/wintercoats.dm:554
     public obj_item_clothing_head_hooded_winterhood_engineering()
     {
-        desc = "A yellow winter coat hood. Definitely not a replacement for a hard hat.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_engineering__desc.Text;
         icon_state = "hood_engineer";
         armor_type = typeof(datum_armor_winterhood_engineering);
     }
@@ -4480,7 +4481,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_engineering_ce : o
     // tg: code/modules/clothing/suits/wintercoats.dm:586
     public obj_item_clothing_head_hooded_winterhood_engineering_ce()
     {
-        desc = "A white winter coat hood. Feels surprisingly heavy. The tag says that it's not child safe.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_engineering_ce__desc.Text;
         icon_state = "hood_ce";
         armor_type = typeof(datum_armor_engineering_ce);
     }
@@ -4493,7 +4494,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_engineering_atmos 
     // tg: code/modules/clothing/suits/wintercoats.dm:599
     public obj_item_clothing_head_hooded_winterhood_engineering_atmos()
     {
-        desc = "A yellow and blue winter coat hood.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_engineering_atmos__desc.Text;
         icon_state = "hood_atmos";
     }
 }
@@ -4505,7 +4506,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_cargo : obj_item_c
     // tg: code/modules/clothing/suits/wintercoats.dm:616
     public obj_item_clothing_head_hooded_winterhood_cargo()
     {
-        desc = "A grey hood for a winter coat.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_cargo__desc.Text;
         icon_state = "hood_cargo";
     }
 }
@@ -4517,7 +4518,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_cargo_qm : obj_ite
     // tg: code/modules/clothing/suits/wintercoats.dm:634
     public obj_item_clothing_head_hooded_winterhood_cargo_qm()
     {
-        desc = "A dark brown winter hood";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_cargo_qm__desc.Text;
         icon_state = "hood_qm";
     }
 }
@@ -4529,7 +4530,7 @@ public partial class obj_item_clothing_head_hooded_winterhood_miner : obj_item_c
     // tg: code/modules/clothing/suits/wintercoats.dm:661
     public obj_item_clothing_head_hooded_winterhood_miner()
     {
-        desc = "A dusty winter coat hood.";
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_miner__desc.Text;
         icon_state = "hood_miner";
         armor_type = typeof(datum_armor_winterhood_miner);
     }
@@ -4542,8 +4543,8 @@ public partial class obj_item_clothing_head_hooded_winterhood_custom : obj_item_
     // tg: code/modules/clothing/suits/wintercoats.dm:699
     public obj_item_clothing_head_hooded_winterhood_custom()
     {
-        name = "tailored winter coat hood";
-        desc = "A heavy jacket hood made from 'synthetic' animal furs, with custom colors.";
+        name = Tt.obj_item_clothing_head_hooded_winterhood_custom.Text;
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_custom__desc.Text;
         greyscale_config = typeof(datum_greyscale_config_winter_hoods);
         greyscale_config_worn = typeof(datum_greyscale_config_winter_hoods_worn);
         flags_1 = 262144;
@@ -4557,8 +4558,8 @@ public partial class obj_item_clothing_head_hooded_winterhood_pullover : obj_ite
     // tg: code/modules/clothing/suits/wintercoats.dm:727
     public obj_item_clothing_head_hooded_winterhood_pullover()
     {
-        name = "pullover hood";
-        desc = "A colorable pullover hoodie.";
+        name = Tt.obj_item_clothing_head_hooded_winterhood_pullover.Text;
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_pullover__desc.Text;
         icon_state = "hood_pullover";
         worn_icon_state = "hood_pullover";
         hair_mask = typeof(datum_hair_mask_hoodie);
@@ -4576,8 +4577,8 @@ public partial class obj_item_clothing_head_hooded_winterhood_zipup : obj_item_c
     // tg: code/modules/clothing/suits/wintercoats.dm:774
     public obj_item_clothing_head_hooded_winterhood_zipup()
     {
-        name = "zipup hood";
-        desc = "A colorable zipup hoodie.";
+        name = Tt.obj_item_clothing_head_hooded_winterhood_zipup.Text;
+        desc = Tt.obj_item_clothing_head_hooded_winterhood_zipup__desc.Text;
         icon_state = "hood_zipup";
         worn_icon_state = "hood_zipup";
         hair_mask = typeof(datum_hair_mask_hoodie);
@@ -4595,8 +4596,8 @@ public partial class obj_item_clothing_head_hooded_monkhabit : obj_item_clothing
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:98
     public obj_item_clothing_head_hooded_monkhabit()
     {
-        name = "monk's hood";
-        desc = "For when a man wants to cover up his tonsure.";
+        name = Tt.obj_item_clothing_head_hooded_monkhabit.Text;
+        desc = Tt.obj_item_clothing_head_hooded_monkhabit__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/chaplain.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/chaplain.dmi");
         icon_state = "monkhood";
@@ -4613,8 +4614,8 @@ public partial class obj_item_clothing_head_hooded_chaplain_hood : obj_item_clot
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:301
     public obj_item_clothing_head_hooded_chaplain_hood()
     {
-        name = "follower hood";
-        desc = "Hood made for acolytes of the chaplain.";
+        name = Tt.obj_item_clothing_head_hooded_chaplain_hood.Text;
+        desc = Tt.obj_item_clothing_head_hooded_chaplain_hood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/chaplain.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/chaplain.dmi");
         icon_state = "chaplain_hood";
@@ -4630,8 +4631,8 @@ public partial class obj_item_clothing_head_hooded_chaplain_hood_leader : obj_it
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:317
     public obj_item_clothing_head_hooded_chaplain_hood_leader()
     {
-        name = "leader hood";
-        desc = "I mean, you don't /have/ to seek bling water. I just think you should.";
+        name = Tt.obj_item_clothing_head_hooded_chaplain_hood_leader.Text;
+        desc = Tt.obj_item_clothing_head_hooded_chaplain_hood_leader__desc.Text;
         icon_state = "chaplain_hood_leader";
     }
 }
@@ -4643,8 +4644,8 @@ public partial class obj_item_clothing_head_hooded_chaplain_hood_divine_archer :
     // tg: code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:39
     public obj_item_clothing_head_hooded_chaplain_hood_divine_archer()
     {
-        name = "divine archer hood";
-        desc = "A divine hood included, because have you ever got the sun in your eyes during archery? Oh, it's just the worst.";
+        name = Tt.obj_item_clothing_head_hooded_chaplain_hood_divine_archer.Text;
+        desc = Tt.obj_item_clothing_head_hooded_chaplain_hood_divine_archer__desc.Text;
         icon_state = "archerhood";
         armor_type = typeof(datum_armor_chaplainsuit_armor_weaker);
     }
@@ -4657,8 +4658,8 @@ public partial class obj_item_clothing_head_hooded_explorer
     // tg: code/modules/mining/equipment/explorer_gear.dm:35
     public obj_item_clothing_head_hooded_explorer()
     {
-        name = "explorer hood";
-        desc = "An armoured hood for exploring harsh environments.";
+        name = Tt.obj_item_clothing_head_hooded_explorer.Text;
+        desc = Tt.obj_item_clothing_head_hooded_explorer__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/utility.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/utility.dmi");
         icon_state = "explorer";
@@ -4680,8 +4681,8 @@ public partial class obj_item_clothing_head_hooded_explorer_syndicate : obj_item
     // tg: code/modules/mining/equipment/explorer_gear.dm:248
     public obj_item_clothing_head_hooded_explorer_syndicate()
     {
-        name = "syndicate explorer hood";
-        desc = "An armoured hood for exploring harsh environments.";
+        name = Tt.obj_item_clothing_head_hooded_explorer_syndicate.Text;
+        desc = Tt.obj_item_clothing_head_hooded_explorer_syndicate__desc.Text;
         icon_state = "explorer_syndicate";
         armor_type = typeof(datum_armor_hooded_explorer_syndicate);
     }
@@ -4698,11 +4699,11 @@ public partial class obj_item_clothing_head_hooded_cloakhood_goliath
     // tg: code/modules/mining/equipment/explorer_gear.dm:167
     public obj_item_clothing_head_hooded_cloakhood_goliath()
     {
-        name = "goliath cloak hood";
+        name = Tt.obj_item_clothing_head_hooded_cloakhood_goliath.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "golhood";
-        desc = "A protective & concealing hood.";
+        desc = Tt.obj_item_clothing_head_hooded_cloakhood_goliath__desc.Text;
         armor_type = typeof(datum_armor_hooded_goliath);
         body_parts_covered = 4;
         cold_protection = 4;
@@ -4723,11 +4724,11 @@ public partial class obj_item_clothing_head_hooded_cloakhood_godslayer : obj_ite
     // tg: code/modules/mining/lavaland/mining_loot/godslayer.dm:64
     public obj_item_clothing_head_hooded_cloakhood_godslayer()
     {
-        name = "godslayer helm";
+        name = Tt.obj_item_clothing_head_hooded_cloakhood_godslayer.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "godslayer";
-        desc = "The horns and skull of a wendigo, held together by the remaining icy energy of a demonic miner.";
+        desc = Tt.obj_item_clothing_head_hooded_cloakhood_godslayer__desc.Text;
         armor_type = typeof(datum_armor_cloak_godslayer);
         clothing_flags = 146;
         cold_protection = 4;
@@ -4747,11 +4748,11 @@ public partial class obj_item_clothing_head_hooded_cloakhood_drake
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/ash_drake.dm:50
     public obj_item_clothing_head_hooded_cloakhood_drake()
     {
-        name = "drake helm";
+        name = Tt.obj_item_clothing_head_hooded_cloakhood_drake.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "dragon";
-        desc = "The skull of a dragon.";
+        desc = Tt.obj_item_clothing_head_hooded_cloakhood_drake__desc.Text;
         armor_type = typeof(datum_armor_cloak_drake);
         clothing_flags = 128;
         cold_protection = 4;
@@ -4772,8 +4773,8 @@ public partial class obj_item_clothing_head_hooded_berserker
     // tg: code/modules/mining/lavaland/mining_loot/berserker.dm:51
     public obj_item_clothing_head_hooded_berserker()
     {
-        name = "berserker helmet";
-        desc = "This burdensome helmet seems to possess some kind of dark force within; howling in rage, hungry for carnage. The self-sealing stem bolts that allowed this helmet to be spaceworthy have long since corroded. However, the entity sealed within the suit seems to hunger for the fleeting lifeforce found in the remains left in the remains of drakes. Feeding it drake remains seems to empower a suit piece, though turns the remains back to lifeless ash.";
+        name = Tt.obj_item_clothing_head_hooded_berserker.Text;
+        desc = Tt.obj_item_clothing_head_hooded_berserker__desc.Text;
         icon_state = "berserker";
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
@@ -4802,8 +4803,8 @@ public partial class obj_item_clothing_head_hooded_hostile_environment
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/bubblegum.dm:76
     public obj_item_clothing_head_hooded_hostile_environment()
     {
-        name = "H.E.C.K. helmet";
-        desc = "Hostile Environment Cross-Kinetic Helmet: A helmet designed to withstand the wide variety of hazards from Lavaland. It wasn't enough for its last owner.";
+        name = Tt.obj_item_clothing_head_hooded_hostile_environment.Text;
+        desc = Tt.obj_item_clothing_head_hooded_hostile_environment__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/hooded/hostile_environment";
         post_init_icon_state = "hostile_env";
@@ -4839,8 +4840,8 @@ public partial class obj_item_clothing_head_hooded_wolf_coat_hoodie : obj_item_c
     // tg: code/modules/spells/spell_types/shapeshift/wolf.dm:53
     public obj_item_clothing_head_hooded_wolf_coat_hoodie()
     {
-        name = "wolf pelt hood";
-        desc = "A hood made of wolf fur.";
+        name = Tt.obj_item_clothing_head_hooded_wolf_coat_hoodie.Text;
+        desc = Tt.obj_item_clothing_head_hooded_wolf_coat_hoodie__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/winterhood.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/winterhood.dmi");
         icon_state = "icecloak_hood";
@@ -4865,8 +4866,8 @@ public partial class obj_item_clothing_head_wizard
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:2
     public obj_item_clothing_head_wizard()
     {
-        name = "wizard hat";
-        desc = "Strange-looking hat-wear that most certainly belongs to a real magic user.";
+        name = Tt.obj_item_clothing_head_wizard.Text;
+        desc = Tt.obj_item_clothing_head_wizard__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/wizard.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/wizard.dmi");
         icon_state = "wizard";
@@ -4887,8 +4888,8 @@ public partial class obj_item_clothing_head_wizard_red : obj_item_clothing_head_
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:34
     public obj_item_clothing_head_wizard_red()
     {
-        name = "red wizard hat";
-        desc = "Strange-looking red hat-wear that most certainly belongs to a real magic user.";
+        name = Tt.obj_item_clothing_head_wizard_red.Text;
+        desc = Tt.obj_item_clothing_head_wizard_red__desc.Text;
         icon_state = "redwizard";
         dog_fashion = typeof(datum_dog_fashion_head_red_wizard);
     }
@@ -4901,8 +4902,8 @@ public partial class obj_item_clothing_head_wizard_yellow : obj_item_clothing_he
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:40
     public obj_item_clothing_head_wizard_yellow()
     {
-        name = "yellow wizard hat";
-        desc = "Strange-looking yellow hat-wear that most certainly belongs to a powerful magic user.";
+        name = Tt.obj_item_clothing_head_wizard_yellow.Text;
+        desc = Tt.obj_item_clothing_head_wizard_yellow__desc.Text;
         icon_state = "yellowwizard";
         dog_fashion = null;
     }
@@ -4915,8 +4916,8 @@ public partial class obj_item_clothing_head_wizard_black : obj_item_clothing_hea
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:46
     public obj_item_clothing_head_wizard_black()
     {
-        name = "black wizard hat";
-        desc = "Strange-looking black hat-wear that most certainly belongs to a real skeleton. Spooky.";
+        name = Tt.obj_item_clothing_head_wizard_black.Text;
+        desc = Tt.obj_item_clothing_head_wizard_black__desc.Text;
         icon_state = "blackwizard";
         dog_fashion = null;
     }
@@ -4929,8 +4930,8 @@ public partial class obj_item_clothing_head_wizard_fake : obj_item_clothing_head
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:52
     public obj_item_clothing_head_wizard_fake()
     {
-        name = "wizard hat";
-        desc = "It has WIZZARD written across it in sequins. Comes with a cool beard.";
+        name = Tt.obj_item_clothing_head_wizard_fake.Text;
+        desc = Tt.obj_item_clothing_head_wizard_fake__desc.Text;
         icon_state = "wizard-fake";
         armor_type = typeof(datum_armor_none);
         resistance_flags = 4;
@@ -4946,8 +4947,8 @@ public partial class obj_item_clothing_head_wizard_chanterelle : obj_item_clothi
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:61
     public obj_item_clothing_head_wizard_chanterelle()
     {
-        name = "chanterelle hat";
-        desc = "An oversized chanterelle with hollow out space to fit a head in. Kinda looks like wizard's hat.";
+        name = Tt.obj_item_clothing_head_wizard_chanterelle.Text;
+        desc = Tt.obj_item_clothing_head_wizard_chanterelle__desc.Text;
         icon_state = "chanterelle";
         inhand_icon_state = "chanterellehat";
         armor_type = typeof(datum_armor_none);
@@ -4973,8 +4974,8 @@ public partial class obj_item_clothing_head_wizard_marisa : obj_item_clothing_he
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:72
     public obj_item_clothing_head_wizard_marisa()
     {
-        name = "witch hat";
-        desc = "Strange-looking hat-wear. Makes you want to cast fireballs.";
+        name = Tt.obj_item_clothing_head_wizard_marisa.Text;
+        desc = Tt.obj_item_clothing_head_wizard_marisa__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/wizard/marisa";
         post_init_icon_state = "witch_hat";
@@ -4993,7 +4994,7 @@ public partial class obj_item_clothing_head_wizard_marisa_fake : obj_item_clothi
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:207
     public obj_item_clothing_head_wizard_marisa_fake()
     {
-        name = "witch hat";
+        name = Tt.obj_item_clothing_head_wizard_marisa_fake.Text;
         flags_1 = 270336;
         armor_type = typeof(datum_armor_none);
         resistance_flags = 4;
@@ -5008,8 +5009,8 @@ public partial class obj_item_clothing_head_wizard_tape : obj_item_clothing_head
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:84
     public obj_item_clothing_head_wizard_tape()
     {
-        name = "tape hat";
-        desc = "A magically attuned hat made exclusively from duct tape. You can barely see.";
+        name = Tt.obj_item_clothing_head_wizard_tape.Text;
+        desc = Tt.obj_item_clothing_head_wizard_tape__desc.Text;
         icon_state = "tapehat";
         inhand_icon_state = "tapehat";
         dog_fashion = null;
@@ -5026,8 +5027,8 @@ public partial class obj_item_clothing_head_wizard_tape_fake : obj_item_clothing
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:214
     public obj_item_clothing_head_wizard_tape_fake()
     {
-        name = "tape hat";
-        desc = "A hat designed exclusively from duct tape. You can barely see.";
+        name = Tt.obj_item_clothing_head_wizard_tape_fake.Text;
+        desc = Tt.obj_item_clothing_head_wizard_tape_fake__desc.Text;
         armor_type = typeof(datum_armor_none);
         resistance_flags = 4;
         fishing_modifier = -2;
@@ -5041,9 +5042,9 @@ public partial class obj_item_clothing_head_wizard_magus : obj_item_clothing_hea
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:94
     public obj_item_clothing_head_wizard_magus()
     {
-        name = Dm.text("\\improper Magus helm");
+        name = Tt.obj_item_clothing_head_wizard_magus.Text;
         icon_state = "magus";
-        desc = "A mysterious helmet that hums with an unearthly power.";
+        desc = Tt.obj_item_clothing_head_wizard_magus__desc.Text;
         flags_inv = 5088;
         flags_cover = 20;
         inhand_icon_state = null;
@@ -5058,8 +5059,8 @@ public partial class obj_item_clothing_head_wizard_santa : obj_item_clothing_hea
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:103
     public obj_item_clothing_head_wizard_santa()
     {
-        name = "Santa's hat";
-        desc = "Ho ho ho. Merrry X-mas!";
+        name = Tt.obj_item_clothing_head_wizard_santa.Text;
+        desc = Tt.obj_item_clothing_head_wizard_santa__desc.Text;
         icon_state = "santahat";
         inhand_icon_state = "santahat";
         flags_inv = 768;
@@ -5074,7 +5075,7 @@ public partial class obj_item_clothing_head_wizard_hood : obj_item_clothing_head
     // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:111
     public obj_item_clothing_head_wizard_hood()
     {
-        name = "wizard hood";
+        name = Tt.obj_item_clothing_head_wizard_hood.Text;
         icon_state = "wizhood";
     }
 }
@@ -5102,9 +5103,9 @@ public partial class obj_item_clothing_head_utility_radiation
     // tg: code/modules/clothing/suits/utility.dm:190
     public obj_item_clothing_head_utility_radiation()
     {
-        name = "radiation hood";
+        name = Tt.obj_item_clothing_head_utility_radiation.Text;
         icon_state = "rad";
-        desc = "A hood with radiation protective properties. The label reads, 'Made with lead. Please do not consume insulation.'";
+        desc = Tt.obj_item_clothing_head_utility_radiation__desc.Text;
         clothing_flags = 144;
         flags_inv = 5104;
         armor_type = typeof(datum_armor_utility_radiation);
@@ -5122,8 +5123,8 @@ public partial class obj_item_clothing_head_utility_radiation_cbrnhood : obj_ite
     // tg: code/modules/awaymissions/mission_code/heretic/cbrn.dm:2
     public obj_item_clothing_head_utility_radiation_cbrnhood()
     {
-        name = Dm.text("\\improper CBRN hood");
-        desc = "A hood with radiation protective properties along with acidic and biological protective properties. The label reads, 'Made with thin lead sheets, please do not consume.'";
+        name = Tt.obj_item_clothing_head_utility_radiation_cbrnhood.Text;
+        desc = Tt.obj_item_clothing_head_utility_radiation_cbrnhood__desc.Text;
         armor_type = typeof(datum_armor_utility_radiation_cbrn);
     }
 }
@@ -5138,8 +5139,8 @@ public partial class obj_item_clothing_head_utility_hardhat
     // tg: code/modules/clothing/head/hardhat.dm:10
     public obj_item_clothing_head_utility_hardhat()
     {
-        name = "hard hat";
-        desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight.";
+        name = Tt.obj_item_clothing_head_utility_hardhat.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat__desc.Text;
         icon_state = "hardhat0_yellow";
         inhand_icon_state = null;
         armor_type = typeof(datum_armor_utility_hardhat);
@@ -5177,8 +5178,8 @@ public partial class obj_item_clothing_head_utility_hardhat_cakehat
     // tg: code/modules/clothing/head/cakehat.dm:2
     public obj_item_clothing_head_utility_hardhat_cakehat()
     {
-        name = "cakehat";
-        desc = "You put the cake on your head. Brilliant.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_cakehat.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_cakehat__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "hardhat0_cakehat";
@@ -5210,8 +5211,8 @@ public partial class obj_item_clothing_head_utility_hardhat_cakehat_energycake
     // tg: code/modules/clothing/head/cakehat.dm:61
     public obj_item_clothing_head_utility_hardhat_cakehat_energycake()
     {
-        name = "energy cake";
-        desc = "You put the energy sword on your cake. Brilliant.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_cakehat_energycake.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_cakehat_energycake__desc.Text;
         icon_state = "hardhat1_energycake";
         inhand_icon_state = "hardhat0_energycake";
         hat_type = "energycake";
@@ -5250,7 +5251,7 @@ public partial class obj_item_clothing_head_utility_hardhat_red : obj_item_cloth
         inhand_icon_state = null;
         hat_type = "red";
         dog_fashion = null;
-        name = "firefighter helmet";
+        name = Tt.obj_item_clothing_head_utility_hardhat_red.Text;
         clothing_flags = 514;
         heat_protection = 4;
         max_heat_protection_temperature = 30000;
@@ -5266,8 +5267,8 @@ public partial class obj_item_clothing_head_utility_hardhat_red_upgraded : obj_i
     // tg: code/modules/clothing/head/hardhat.dm:95
     public obj_item_clothing_head_utility_hardhat_red_upgraded()
     {
-        name = "workplace-ready firefighter helmet";
-        desc = "By applying state of the art lighting technology to a fire helmet, and using photo-chemical hardening methods, this hardhat will protect you from robust workplace hazards.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_red_upgraded.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_red_upgraded__desc.Text;
         icon_state = "hardhat0_purple";
         inhand_icon_state = null;
         light_range = 5;
@@ -5325,8 +5326,8 @@ public partial class obj_item_clothing_head_utility_hardhat_welding
     // tg: code/modules/clothing/head/hardhat.dm:122
     public obj_item_clothing_head_utility_hardhat_welding()
     {
-        name = "welding hard hat";
-        desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight AND welding shield! The bulb seems a little smaller though.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_welding.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_welding__desc.Text;
         light_range = 3;
         toggle_message = "You pull the visor down.";
         alt_toggle_message = "You push the visor up.";
@@ -5379,7 +5380,7 @@ public partial class obj_item_clothing_head_utility_hardhat_welding_white : obj_
     // tg: code/modules/clothing/head/hardhat.dm:181
     public obj_item_clothing_head_utility_hardhat_welding_white()
     {
-        desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight AND welding shield!";
+        desc = Tt.obj_item_clothing_head_utility_hardhat_welding_white__desc.Text;
         icon_state = "hardhat0_white";
         inhand_icon_state = null;
         light_range = 4;
@@ -5427,8 +5428,8 @@ public partial class obj_item_clothing_head_utility_hardhat_welding_atmos
         inhand_icon_state = null;
         hat_type = "atmos";
         dog_fashion = null;
-        name = "atmospheric firefighter helmet";
-        desc = "A firefighter's helmet, able to keep the user cool in any situation. Comes with a light and a welding visor.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_welding_atmos.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_welding_atmos__desc.Text;
         clothing_flags = 2582;
         heat_protection = 4;
         max_heat_protection_temperature = 35000;
@@ -5451,8 +5452,8 @@ public partial class obj_item_clothing_head_utility_hardhat_pumpkinhead
     // tg: code/modules/clothing/head/hardhat.dm:236
     public obj_item_clothing_head_utility_hardhat_pumpkinhead()
     {
-        name = "carved pumpkin";
-        desc = "A jack o' lantern! Believed to ward off evil spirits.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_pumpkinhead.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_pumpkinhead__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "hardhat0_pumpkin";
@@ -5487,8 +5488,8 @@ public partial class obj_item_clothing_head_utility_hardhat_pumpkinhead_blumpkin
     // tg: code/modules/clothing/head/hardhat.dm:291
     public obj_item_clothing_head_utility_hardhat_pumpkinhead_blumpkin()
     {
-        name = "carved blumpkin";
-        desc = "A very blue jack o' lantern! Believed to ward off vengeful chemists.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_pumpkinhead_blumpkin.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_pumpkinhead_blumpkin__desc.Text;
         icon_state = "hardhat0_blumpkin";
         inhand_icon_state = null;
         hat_type = "blumpkin";
@@ -5504,8 +5505,8 @@ public partial class obj_item_clothing_head_utility_hardhat_reindeer : obj_item_
     // tg: code/modules/clothing/head/hardhat.dm:308
     public obj_item_clothing_head_utility_hardhat_reindeer()
     {
-        name = "novelty reindeer hat";
-        desc = "Some fake antlers and a very fake red nose.";
+        name = Tt.obj_item_clothing_head_utility_hardhat_reindeer.Text;
+        desc = Tt.obj_item_clothing_head_utility_hardhat_reindeer__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "hardhat0_reindeer";
@@ -5536,10 +5537,10 @@ public partial class obj_item_clothing_head_utility_chefhat
     // tg: code/modules/clothing/head/jobs.dm:9
     public obj_item_clothing_head_utility_chefhat()
     {
-        name = "chef's hat";
+        name = Tt.obj_item_clothing_head_utility_chefhat.Text;
         inhand_icon_state = "chefhat";
         icon_state = "chef";
-        desc = "The commander in chef's head wear.";
+        desc = Tt.obj_item_clothing_head_utility_chefhat__desc.Text;
         strip_delay = 10;
         equip_delay_other = 10;
         dog_fashion = typeof(datum_dog_fashion_head_chef);
@@ -5556,7 +5557,7 @@ public partial class obj_item_clothing_head_utility_chefhat_i_am_assuming_direct
     // tg: code/modules/clothing/head/jobs.dm:26
     public obj_item_clothing_head_utility_chefhat_i_am_assuming_direct_control()
     {
-        desc = "The commander in chef's head wear. Upon closer inspection, there seem to be dozens of tiny levers, buttons, dials, and screens inside of this hat. What the hell...?";
+        desc = Tt.obj_item_clothing_head_utility_chefhat_i_am_assuming_direct_control__desc.Text;
         mouse_control_probability = 100;
     }
 }
@@ -5568,9 +5569,9 @@ public partial class obj_item_clothing_head_utility_surgerycap
     // tg: code/modules/clothing/head/jobs.dm:657
     public obj_item_clothing_head_utility_surgerycap()
     {
-        name = "blue surgery cap";
+        name = Tt.obj_item_clothing_head_utility_surgerycap.Text;
         icon_state = "surgicalcap";
-        desc = "A blue medical surgery cap to prevent the surgeon's hair from entering the insides of the patient!";
+        desc = Tt.obj_item_clothing_head_utility_surgerycap__desc.Text;
         flags_inv = 256;
         w_class = 2;
         pickup_sound = "cloth_pickup";
@@ -5587,9 +5588,9 @@ public partial class obj_item_clothing_head_utility_surgerycap_purple : obj_item
     // tg: code/modules/clothing/head/jobs.dm:687
     public obj_item_clothing_head_utility_surgerycap_purple()
     {
-        name = "burgundy surgery cap";
+        name = Tt.obj_item_clothing_head_utility_surgerycap_purple.Text;
         icon_state = "surgicalcapwine";
-        desc = "A burgundy medical surgery cap to prevent the surgeon's hair from entering the insides of the patient!";
+        desc = Tt.obj_item_clothing_head_utility_surgerycap_purple__desc.Text;
     }
 }
 
@@ -5600,9 +5601,9 @@ public partial class obj_item_clothing_head_utility_surgerycap_green : obj_item_
     // tg: code/modules/clothing/head/jobs.dm:692
     public obj_item_clothing_head_utility_surgerycap_green()
     {
-        name = "green surgery cap";
+        name = Tt.obj_item_clothing_head_utility_surgerycap_green.Text;
         icon_state = "surgicalcapgreen";
-        desc = "A green medical surgery cap to prevent the surgeon's hair from entering the insides of the patient!";
+        desc = Tt.obj_item_clothing_head_utility_surgerycap_green__desc.Text;
     }
 }
 
@@ -5613,9 +5614,9 @@ public partial class obj_item_clothing_head_utility_surgerycap_cmo : obj_item_cl
     // tg: code/modules/clothing/head/jobs.dm:697
     public obj_item_clothing_head_utility_surgerycap_cmo()
     {
-        name = "turquoise surgery cap";
+        name = Tt.obj_item_clothing_head_utility_surgerycap_cmo.Text;
         icon_state = "surgicalcapcmo";
-        desc = "The CMO's medical surgery cap to prevent their hair from entering the insides of the patient!";
+        desc = Tt.obj_item_clothing_head_utility_surgerycap_cmo__desc.Text;
     }
 }
 
@@ -5626,9 +5627,9 @@ public partial class obj_item_clothing_head_utility_surgerycap_black : obj_item_
     // tg: code/modules/clothing/head/jobs.dm:702
     public obj_item_clothing_head_utility_surgerycap_black()
     {
-        name = "black surgery cap";
+        name = Tt.obj_item_clothing_head_utility_surgerycap_black.Text;
         icon_state = "surgicalcapblack";
-        desc = "A black medical surgery cap to prevent the surgeon's hair from entering the insides of the patient!";
+        desc = Tt.obj_item_clothing_head_utility_surgerycap_black__desc.Text;
     }
 }
 
@@ -5639,8 +5640,8 @@ public partial class obj_item_clothing_head_utility_head_mirror
     // tg: code/modules/clothing/head/jobs.dm:707
     public obj_item_clothing_head_utility_head_mirror()
     {
-        name = "head mirror";
-        desc = "Used by doctors to look into a patient's eyes, ears, and mouth. A little useless now, given the technology available, but it certainly completes the look.";
+        name = Tt.obj_item_clothing_head_utility_head_mirror.Text;
+        desc = Tt.obj_item_clothing_head_utility_head_mirror__desc.Text;
         icon_state = "headmirror";
         body_parts_covered = 0;
         pickup_sound = null;
@@ -5656,8 +5657,8 @@ public partial class obj_item_clothing_head_utility_welding
     // tg: code/modules/clothing/head/welding.dm:2
     public obj_item_clothing_head_utility_welding()
     {
-        name = "welding helmet";
-        desc = "A head-mounted face cover designed to protect the wearer completely from space-arc eye.";
+        name = Tt.obj_item_clothing_head_utility_welding.Text;
+        desc = Tt.obj_item_clothing_head_utility_welding__desc.Text;
         icon_state = "welding";
         flags_cover = 52;
         inhand_icon_state = "welding";
@@ -5692,8 +5693,8 @@ public partial class obj_item_clothing_head_utility_bomb_hood
     // tg: code/modules/clothing/suits/utility.dm:95
     public obj_item_clothing_head_utility_bomb_hood()
     {
-        name = "bomb hood";
-        desc = "Use in case of bomb.";
+        name = Tt.obj_item_clothing_head_utility_bomb_hood.Text;
+        desc = Tt.obj_item_clothing_head_utility_bomb_hood__desc.Text;
         icon_state = "bombsuit";
         clothing_flags = 144;
         armor_type = typeof(datum_armor_utility_bomb_hood);
@@ -5742,8 +5743,8 @@ public partial class obj_item_clothing_head_utility_beekeeper_head
     // tg: code/modules/hydroponics/beekeeping/beekeeper_suit.dm:3
     public obj_item_clothing_head_utility_beekeeper_head()
     {
-        name = "beekeeper hat";
-        desc = "Keeps the lil buzzing buggers out of your eyes.";
+        name = Tt.obj_item_clothing_head_utility_beekeeper_head.Text;
+        desc = Tt.obj_item_clothing_head_utility_beekeeper_head__desc.Text;
         icon_state = "beekeeper";
         inhand_icon_state = null;
         clothing_flags = 144;
@@ -5760,8 +5761,8 @@ public partial class obj_item_clothing_head_chameleon : obj_item_clothing_head
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:142
     public obj_item_clothing_head_chameleon()
     {
-        name = "grey cap";
-        desc = "It's a baseball hat in a tasteful grey colour.";
+        name = Tt.obj_item_clothing_head_chameleon.Text;
+        desc = Tt.obj_item_clothing_head_chameleon__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hats.dmi");
         icon_state = "greysoft";
@@ -5809,8 +5810,8 @@ public partial class obj_item_clothing_head_beanie : obj_item_clothing_head
     // tg: code/modules/clothing/head/beanie.dm:7
     public obj_item_clothing_head_beanie()
     {
-        name = "beanie";
-        desc = "A stylish beanie. The perfect winter accessory for those with a keen fashion sense, and those who just can't handle a cold breeze on their heads.";
+        name = Tt.obj_item_clothing_head_beanie.Text;
+        desc = Tt.obj_item_clothing_head_beanie__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/beanie.dmi");
         icon_state = "/obj/item/clothing/head/beanie";
@@ -5831,7 +5832,7 @@ public partial class obj_item_clothing_head_beanie_black : obj_item_clothing_hea
     // tg: code/modules/clothing/head/beanie.dm:21
     public obj_item_clothing_head_beanie_black()
     {
-        name = "black beanie";
+        name = Tt.obj_item_clothing_head_beanie_black.Text;
         icon_state = "/obj/item/clothing/head/beanie/black";
         greyscale_colors = "#4A4A4B#4A4A4B";
     }
@@ -5846,8 +5847,8 @@ public partial class obj_item_clothing_head_beanie_black_dboy
     // tg: code/modules/clothing/head/beanie.dm:74
     public obj_item_clothing_head_beanie_black_dboy()
     {
-        name = "test subject beanie";
-        desc = "A dingy and torn black beanie. Is that slime or grease?";
+        name = Tt.obj_item_clothing_head_beanie_black_dboy.Text;
+        desc = Tt.obj_item_clothing_head_beanie_black_dboy__desc.Text;
     }
 }
 
@@ -5858,7 +5859,7 @@ public partial class obj_item_clothing_head_beanie_red : obj_item_clothing_head_
     // tg: code/modules/clothing/head/beanie.dm:26
     public obj_item_clothing_head_beanie_red()
     {
-        name = "red beanie";
+        name = Tt.obj_item_clothing_head_beanie_red.Text;
         icon_state = "/obj/item/clothing/head/beanie/red";
         greyscale_colors = "#D91414#D91414";
     }
@@ -5871,7 +5872,7 @@ public partial class obj_item_clothing_head_beanie_darkblue : obj_item_clothing_
     // tg: code/modules/clothing/head/beanie.dm:31
     public obj_item_clothing_head_beanie_darkblue()
     {
-        name = "dark blue beanie";
+        name = Tt.obj_item_clothing_head_beanie_darkblue.Text;
         icon_state = "/obj/item/clothing/head/beanie/darkblue";
         greyscale_colors = "#1E85BC#1E85BC";
     }
@@ -5884,7 +5885,7 @@ public partial class obj_item_clothing_head_beanie_yellow : obj_item_clothing_he
     // tg: code/modules/clothing/head/beanie.dm:36
     public obj_item_clothing_head_beanie_yellow()
     {
-        name = "yellow beanie";
+        name = Tt.obj_item_clothing_head_beanie_yellow.Text;
         icon_state = "/obj/item/clothing/head/beanie/yellow";
         greyscale_colors = "#E0C14F#E0C14F";
     }
@@ -5897,7 +5898,7 @@ public partial class obj_item_clothing_head_beanie_orange : obj_item_clothing_he
     // tg: code/modules/clothing/head/beanie.dm:41
     public obj_item_clothing_head_beanie_orange()
     {
-        name = "orange beanie";
+        name = Tt.obj_item_clothing_head_beanie_orange.Text;
         icon_state = "/obj/item/clothing/head/beanie/orange";
         greyscale_colors = "#C67A4B#C67A4B";
     }
@@ -5910,7 +5911,7 @@ public partial class obj_item_clothing_head_beanie_christmas : obj_item_clothing
     // tg: code/modules/clothing/head/beanie.dm:46
     public obj_item_clothing_head_beanie_christmas()
     {
-        name = "christmas beanie";
+        name = Tt.obj_item_clothing_head_beanie_christmas.Text;
         icon_state = "/obj/item/clothing/head/beanie/christmas";
         greyscale_colors = "#038000#960000";
     }
@@ -5923,8 +5924,8 @@ public partial class obj_item_clothing_head_beanie_durathread : obj_item_clothin
     // tg: code/modules/clothing/head/beanie.dm:51
     public obj_item_clothing_head_beanie_durathread()
     {
-        name = "durathread beanie";
-        desc = "A beanie made from durathread. Its resilient fibres provide some protection to the wearer.";
+        name = Tt.obj_item_clothing_head_beanie_durathread.Text;
+        desc = Tt.obj_item_clothing_head_beanie_durathread__desc.Text;
         icon_state = "/obj/item/clothing/head/beanie/durathread";
         greyscale_colors = "#8291A1#8291A1";
         armor_type = typeof(datum_armor_beanie_durathread);
@@ -5938,8 +5939,8 @@ public partial class obj_item_clothing_head_rasta : obj_item_clothing_head
     // tg: code/modules/clothing/head/beanie.dm:58
     public obj_item_clothing_head_rasta()
     {
-        name = "rastacap";
-        desc = "Perfect for tucking in those dreadlocks.";
+        name = Tt.obj_item_clothing_head_rasta.Text;
+        desc = Tt.obj_item_clothing_head_rasta__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/beanie.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/beanie.dmi");
         icon_state = "beanierasta";
@@ -5953,8 +5954,8 @@ public partial class obj_item_clothing_head_waldo : obj_item_clothing_head
     // tg: code/modules/clothing/head/beanie.dm:65
     public obj_item_clothing_head_waldo()
     {
-        name = "red striped bobble hat";
-        desc = "If you're going on a worldwide hike, you'll need some cold protection.";
+        name = Tt.obj_item_clothing_head_waldo.Text;
+        desc = Tt.obj_item_clothing_head_waldo__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/beanie.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/beanie.dmi");
         icon_state = "waldo_hat";
@@ -5968,8 +5969,8 @@ public partial class obj_item_clothing_head_collectable
     // tg: code/modules/clothing/head/collectable.dm:5
     public obj_item_clothing_head_collectable()
     {
-        name = "collectable hat";
-        desc = "A rare collectable hat.";
+        name = Tt.obj_item_clothing_head_collectable.Text;
+        desc = Tt.obj_item_clothing_head_collectable__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = null;
@@ -5984,8 +5985,8 @@ public partial class obj_item_clothing_head_collectable_petehat : obj_item_cloth
     // tg: code/modules/clothing/head/collectable.dm:17
     public obj_item_clothing_head_collectable_petehat()
     {
-        name = "ultra rare Pete's hat!";
-        desc = "It smells faintly of plasma.";
+        name = Tt.obj_item_clothing_head_collectable_petehat.Text;
+        desc = Tt.obj_item_clothing_head_collectable_petehat__desc.Text;
         icon_state = "petehat";
     }
 }
@@ -5997,8 +5998,8 @@ public partial class obj_item_clothing_head_collectable_xenom : obj_item_clothin
     // tg: code/modules/clothing/head/collectable.dm:22
     public obj_item_clothing_head_collectable_xenom()
     {
-        name = "collectable xenomorph helmet!";
-        desc = "Hiss hiss hiss!";
+        name = Tt.obj_item_clothing_head_collectable_xenom.Text;
+        desc = Tt.obj_item_clothing_head_collectable_xenom__desc.Text;
         clothing_flags = 128;
         icon_state = "xenom";
     }
@@ -6011,8 +6012,8 @@ public partial class obj_item_clothing_head_collectable_chef : obj_item_clothing
     // tg: code/modules/clothing/head/collectable.dm:28
     public obj_item_clothing_head_collectable_chef()
     {
-        name = "collectable chef's hat";
-        desc = "A rare chef's hat meant for hat collectors!";
+        name = Tt.obj_item_clothing_head_collectable_chef.Text;
+        desc = Tt.obj_item_clothing_head_collectable_chef__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/utility.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/utility.dmi");
         icon_state = "chef";
@@ -6028,8 +6029,8 @@ public partial class obj_item_clothing_head_collectable_paper : obj_item_clothin
     // tg: code/modules/clothing/head/collectable.dm:37
     public obj_item_clothing_head_collectable_paper()
     {
-        name = "collectable paper hat";
-        desc = "What looks like an ordinary paper hat is actually a rare and valuable collector's edition paper hat. Keep away from water, fire, and Curators.";
+        name = Tt.obj_item_clothing_head_collectable_paper.Text;
+        desc = Tt.obj_item_clothing_head_collectable_paper__desc.Text;
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "paper";
         dog_fashion = typeof(datum_dog_fashion_head);
@@ -6044,8 +6045,8 @@ public partial class obj_item_clothing_head_collectable_tophat : obj_item_clothi
     // tg: code/modules/clothing/head/collectable.dm:45
     public obj_item_clothing_head_collectable_tophat()
     {
-        name = "collectable top hat";
-        desc = "A top hat worn by only the most prestigious hat collectors.";
+        name = Tt.obj_item_clothing_head_collectable_tophat.Text;
+        desc = Tt.obj_item_clothing_head_collectable_tophat__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hats.dmi");
         icon_state = "tophat";
@@ -6060,8 +6061,8 @@ public partial class obj_item_clothing_head_collectable_captain : obj_item_cloth
     // tg: code/modules/clothing/head/collectable.dm:53
     public obj_item_clothing_head_collectable_captain()
     {
-        name = "collectable captain's hat";
-        desc = "A collectable hat that'll make you look just like a real comdom!";
+        name = Tt.obj_item_clothing_head_collectable_captain.Text;
+        desc = Tt.obj_item_clothing_head_collectable_captain__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hats.dmi");
         icon_state = "captain";
@@ -6077,8 +6078,8 @@ public partial class obj_item_clothing_head_collectable_police : obj_item_clothi
     // tg: code/modules/clothing/head/collectable.dm:62
     public obj_item_clothing_head_collectable_police()
     {
-        name = "collectable police officer's hat";
-        desc = "A collectable police officer's Hat. This hat emphasizes that you are THE LAW.";
+        name = Tt.obj_item_clothing_head_collectable_police.Text;
+        desc = Tt.obj_item_clothing_head_collectable_police__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hats.dmi");
         icon_state = "policehelm";
@@ -6093,8 +6094,8 @@ public partial class obj_item_clothing_head_collectable_beret : obj_item_clothin
     // tg: code/modules/clothing/head/collectable.dm:70
     public obj_item_clothing_head_collectable_beret()
     {
-        name = "collectable beret";
-        desc = "A collectable red beret. It smells faintly of garlic.";
+        name = Tt.obj_item_clothing_head_collectable_beret.Text;
+        desc = Tt.obj_item_clothing_head_collectable_beret__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/beret.dmi");
         icon_state = "/obj/item/clothing/head/beret";
         post_init_icon_state = "beret";
@@ -6114,8 +6115,8 @@ public partial class obj_item_clothing_head_collectable_welding : obj_item_cloth
     // tg: code/modules/clothing/head/collectable.dm:83
     public obj_item_clothing_head_collectable_welding()
     {
-        name = "collectable welding helmet";
-        desc = "A collectable welding helmet. Now with 80% less lead! Not for actual welding. Any welding done while wearing this helmet is done so at the owner's own risk!";
+        name = Tt.obj_item_clothing_head_collectable_welding.Text;
+        desc = Tt.obj_item_clothing_head_collectable_welding__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/utility.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/utility.dmi");
         icon_state = "welding";
@@ -6133,8 +6134,8 @@ public partial class obj_item_clothing_head_collectable_slime : obj_item_clothin
     // tg: code/modules/clothing/head/collectable.dm:94
     public obj_item_clothing_head_collectable_slime()
     {
-        name = "collectable slime hat";
-        desc = "Just like a real brain slug!";
+        name = Tt.obj_item_clothing_head_collectable_slime.Text;
+        desc = Tt.obj_item_clothing_head_collectable_slime__desc.Text;
         icon_state = "headslime";
         inhand_icon_state = null;
         clothing_flags = 128;
@@ -6148,8 +6149,8 @@ public partial class obj_item_clothing_head_collectable_flatcap : obj_item_cloth
     // tg: code/modules/clothing/head/collectable.dm:101
     public obj_item_clothing_head_collectable_flatcap()
     {
-        name = "collectable flat cap";
-        desc = "A collectible farmer's flat cap!";
+        name = Tt.obj_item_clothing_head_collectable_flatcap.Text;
+        desc = Tt.obj_item_clothing_head_collectable_flatcap__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/flatcap";
         post_init_icon_state = "beret_flat";
@@ -6168,8 +6169,8 @@ public partial class obj_item_clothing_head_collectable_pirate
     // tg: code/modules/clothing/head/collectable.dm:113
     public obj_item_clothing_head_collectable_pirate()
     {
-        name = "collectable pirate hat";
-        desc = "You'd make a great Dread Syndie Roberts!";
+        name = Tt.obj_item_clothing_head_collectable_pirate.Text;
+        desc = Tt.obj_item_clothing_head_collectable_pirate__desc.Text;
         icon_state = "pirate";
         inhand_icon_state = null;
         dog_fashion = typeof(datum_dog_fashion_head_pirate);
@@ -6183,8 +6184,8 @@ public partial class obj_item_clothing_head_collectable_kitty : obj_item_clothin
     // tg: code/modules/clothing/head/collectable.dm:124
     public obj_item_clothing_head_collectable_kitty()
     {
-        name = "collectable kitty ears";
-        desc = "The fur feels... a bit too realistic.";
+        name = Tt.obj_item_clothing_head_collectable_kitty.Text;
+        desc = Tt.obj_item_clothing_head_collectable_kitty__desc.Text;
         icon_state = "kitty";
         inhand_icon_state = null;
         dog_fashion = typeof(datum_dog_fashion_head_kitty);
@@ -6198,8 +6199,8 @@ public partial class obj_item_clothing_head_collectable_rabbitears : obj_item_cl
     // tg: code/modules/clothing/head/collectable.dm:131
     public obj_item_clothing_head_collectable_rabbitears()
     {
-        name = "collectable rabbit ears";
-        desc = "Not as lucky as the feet!";
+        name = Tt.obj_item_clothing_head_collectable_rabbitears.Text;
+        desc = Tt.obj_item_clothing_head_collectable_rabbitears__desc.Text;
         icon_state = "bunny";
         inhand_icon_state = null;
         dog_fashion = typeof(datum_dog_fashion_head_rabbit);
@@ -6213,8 +6214,8 @@ public partial class obj_item_clothing_head_collectable_wizard
     // tg: code/modules/clothing/head/collectable.dm:138
     public obj_item_clothing_head_collectable_wizard()
     {
-        name = "collectable wizard's hat";
-        desc = "NOTE: Any magical powers gained from wearing this hat are purely coincidental.";
+        name = Tt.obj_item_clothing_head_collectable_wizard.Text;
+        desc = Tt.obj_item_clothing_head_collectable_wizard__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/wizard.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/wizard.dmi");
         icon_state = "wizard";
@@ -6229,8 +6230,8 @@ public partial class obj_item_clothing_head_collectable_hardhat : obj_item_cloth
     // tg: code/modules/clothing/head/collectable.dm:150
     public obj_item_clothing_head_collectable_hardhat()
     {
-        name = "collectable hard hat";
-        desc = "WARNING! Offers no real protection, or luminosity, but damn, is it fancy!";
+        name = Tt.obj_item_clothing_head_collectable_hardhat.Text;
+        desc = Tt.obj_item_clothing_head_collectable_hardhat__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/utility.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/utility.dmi");
         clothing_flags = 128;
@@ -6247,8 +6248,8 @@ public partial class obj_item_clothing_head_collectable_hos : obj_item_clothing_
     // tg: code/modules/clothing/head/collectable.dm:160
     public obj_item_clothing_head_collectable_hos()
     {
-        name = "collectable HoS hat";
-        desc = "Now you too can beat prisoners, set silly sentences, and arrest for no reason!";
+        name = Tt.obj_item_clothing_head_collectable_hos.Text;
+        desc = Tt.obj_item_clothing_head_collectable_hos__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hats.dmi");
         icon_state = "hoscap";
@@ -6262,8 +6263,8 @@ public partial class obj_item_clothing_head_collectable_hop : obj_item_clothing_
     // tg: code/modules/clothing/head/collectable.dm:167
     public obj_item_clothing_head_collectable_hop()
     {
-        name = "collectable HoP hat";
-        desc = "It's your turn to demand excessive paperwork, signatures, stamps, and hire more clowns! Papers, please!";
+        name = Tt.obj_item_clothing_head_collectable_hop.Text;
+        desc = Tt.obj_item_clothing_head_collectable_hop__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hats.dmi");
         icon_state = "hopcap";
@@ -6278,8 +6279,8 @@ public partial class obj_item_clothing_head_collectable_thunderdome : obj_item_c
     // tg: code/modules/clothing/head/collectable.dm:175
     public obj_item_clothing_head_collectable_thunderdome()
     {
-        name = "collectable Thunderdome helmet";
-        desc = "Go Red! I mean Green! I mean Red! No Green!";
+        name = Tt.obj_item_clothing_head_collectable_thunderdome.Text;
+        desc = Tt.obj_item_clothing_head_collectable_thunderdome__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "thunderdome";
@@ -6296,8 +6297,8 @@ public partial class obj_item_clothing_head_collectable_swat
     // tg: code/modules/clothing/head/collectable.dm:185
     public obj_item_clothing_head_collectable_swat()
     {
-        name = "collectable SWAT helmet";
-        desc = "That's not real blood. That's red paint.";
+        name = Tt.obj_item_clothing_head_collectable_swat.Text;
+        desc = Tt.obj_item_clothing_head_collectable_swat__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/helmet.dmi");
         icon_state = "swatsyndie";
@@ -6314,8 +6315,8 @@ public partial class obj_item_clothing_head_cone
     // tg: code/modules/clothing/head/cone.dm:2
     public obj_item_clothing_head_cone()
     {
-        desc = "This cone is trying to warn you of something!";
-        name = "warning cone";
+        desc = Tt.obj_item_clothing_head_cone__desc.Text;
+        name = Tt.obj_item_clothing_head_cone.Text;
         icon = Dm.resource("icons/obj/service/janitor.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/utility.dmi");
         icon_state = "cone";
@@ -6348,12 +6349,12 @@ public partial class obj_item_clothing_head_syndicatefake : obj_item_clothing_he
     // tg: code/modules/clothing/head/costume.dm:20
     public obj_item_clothing_head_syndicatefake()
     {
-        name = "black space-helmet replica";
+        name = Tt.obj_item_clothing_head_syndicatefake.Text;
         icon = Dm.resource("icons/obj/clothing/head/spacehelm.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/spacehelm.dmi");
         icon_state = "syndicate-helm-black-red";
         inhand_icon_state = "syndicate-helm-black-red";
-        desc = "A plastic replica of a Syndicate agent's space helmet. You'll look just like a real murderous Syndicate agent in this! This is a toy, it is not made for use in space!";
+        desc = Tt.obj_item_clothing_head_syndicatefake__desc.Text;
         clothing_flags = 640;
         flags_inv = 5104;
     }
@@ -6366,8 +6367,8 @@ public partial class obj_item_clothing_head_fedora
     // tg: code/modules/clothing/head/fedora.dm:2
     public obj_item_clothing_head_fedora()
     {
-        name = "fedora";
-        desc = "A really cool hat if you're a mobster. A really lame hat if you're not.";
+        name = Tt.obj_item_clothing_head_fedora.Text;
+        desc = Tt.obj_item_clothing_head_fedora__desc.Text;
         icon_state = "fedora";
         inhand_icon_state = "fedora";
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
@@ -6383,7 +6384,7 @@ public partial class obj_item_clothing_head_fedora_white : obj_item_clothing_hea
     // tg: code/modules/clothing/head/fedora.dm:16
     public obj_item_clothing_head_fedora_white()
     {
-        name = "white fedora";
+        name = Tt.obj_item_clothing_head_fedora_white.Text;
         icon_state = "fedora_white";
         inhand_icon_state = null;
     }
@@ -6396,7 +6397,7 @@ public partial class obj_item_clothing_head_fedora_beige : obj_item_clothing_hea
     // tg: code/modules/clothing/head/fedora.dm:21
     public obj_item_clothing_head_fedora_beige()
     {
-        name = "beige fedora";
+        name = Tt.obj_item_clothing_head_fedora_beige.Text;
         icon_state = "fedora_beige";
         inhand_icon_state = null;
     }
@@ -6409,8 +6410,8 @@ public partial class obj_item_clothing_head_fedora_beige_press : obj_item_clothi
     // tg: code/modules/clothing/head/fedora.dm:45
     public obj_item_clothing_head_fedora_beige_press()
     {
-        name = "press fedora";
-        desc = "A beige fedora with a piece of paper saying \"PRESS\" stuck in its rim.";
+        name = Tt.obj_item_clothing_head_fedora_beige_press.Text;
+        desc = Tt.obj_item_clothing_head_fedora_beige_press__desc.Text;
         icon_state = "fedora_press";
         inhand_icon_state = null;
     }
@@ -6423,7 +6424,7 @@ public partial class obj_item_clothing_head_fedora_carpskin
     // tg: code/modules/clothing/head/fedora.dm:36
     public obj_item_clothing_head_fedora_carpskin()
     {
-        name = "carpskin fedora";
+        name = Tt.obj_item_clothing_head_fedora_carpskin.Text;
         icon_state = "fedora_carpskin";
         inhand_icon_state = null;
     }
@@ -6454,8 +6455,8 @@ public partial class obj_item_clothing_head_fedora_human_leather : obj_item_clot
     // tg: code/modules/clothing/head/hat.dm:341
     public obj_item_clothing_head_fedora_human_leather()
     {
-        name = "human skin hat";
-        desc = "This will scare them. All will know my power.";
+        name = Tt.obj_item_clothing_head_fedora_human_leather.Text;
+        desc = Tt.obj_item_clothing_head_fedora_human_leather__desc.Text;
         icon_state = "human_leather";
         inhand_icon_state = null;
     }
@@ -6471,8 +6472,8 @@ public partial class obj_item_clothing_head_fedora_det_hat
     // tg: code/modules/clothing/head/jobs.dm:186
     public obj_item_clothing_head_fedora_det_hat()
     {
-        name = "detective's fedora";
-        desc = "There's only one man who can sniff out the dirty stench of crime, and he's likely wearing this hat.";
+        name = Tt.obj_item_clothing_head_fedora_det_hat.Text;
+        desc = Tt.obj_item_clothing_head_fedora_det_hat__desc.Text;
         armor_type = typeof(datum_armor_fedora_det_hat);
         icon_state = "detective";
         inhand_icon_state = "detective";
@@ -6499,8 +6500,8 @@ public partial class obj_item_clothing_head_fedora_det_hat_noir : obj_item_cloth
     // tg: code/modules/clothing/head/jobs.dm:250
     public obj_item_clothing_head_fedora_det_hat_noir()
     {
-        name = "detective's noir fedora";
-        desc = "There's only one man who can recklessly discharge a firearm into a crowded street while trying to stop a criminal, and he's likely wearing this hat.";
+        name = Tt.obj_item_clothing_head_fedora_det_hat_noir.Text;
+        desc = Tt.obj_item_clothing_head_fedora_det_hat_noir__desc.Text;
         icon_state = "fedora";
         inhand_icon_state = "fedora";
     }
@@ -6519,8 +6520,8 @@ public partial class obj_item_clothing_head_fedora_inspector_hat
     // tg: code/modules/clothing/head/jobs.dm:258
     public obj_item_clothing_head_fedora_inspector_hat()
     {
-        name = "inspector's fedora";
-        desc = "There's only one man can try to stop an evil villain.";
+        name = Tt.obj_item_clothing_head_fedora_inspector_hat.Text;
+        desc = Tt.obj_item_clothing_head_fedora_inspector_hat__desc.Text;
         armor_type = typeof(datum_armor_fedora_det_hat);
         icon_state = "detective";
         inhand_icon_state = "detective";
@@ -6544,8 +6545,8 @@ public partial class obj_item_clothing_head_fedora_curator : obj_item_clothing_h
     // tg: code/modules/clothing/head/jobs.dm:808
     public obj_item_clothing_head_fedora_curator()
     {
-        name = "treasure hunter's fedora";
-        desc = "You got red text today kid, but it doesn't mean you have to like it.";
+        name = Tt.obj_item_clothing_head_fedora_curator.Text;
+        desc = Tt.obj_item_clothing_head_fedora_curator__desc.Text;
         icon_state = "curator";
     }
 }
@@ -6557,8 +6558,8 @@ public partial class obj_item_clothing_head_beret : obj_item_clothing_head
     // tg: code/modules/clothing/head/jobs.dm:406
     public obj_item_clothing_head_beret()
     {
-        name = "beret";
-        desc = "A beret, a mime's favorite headwear.";
+        name = Tt.obj_item_clothing_head_beret.Text;
+        desc = Tt.obj_item_clothing_head_beret__desc.Text;
         dog_fashion = typeof(datum_dog_fashion_head_beret);
         icon = Dm.resource("icons/map_icons/clothing/head/beret.dmi");
         icon_state = "/obj/item/clothing/head/beret";
@@ -6578,8 +6579,8 @@ public partial class obj_item_clothing_head_beret_frenchberet
     // tg: code/modules/clothing/head/frenchberet.dm:2
     public obj_item_clothing_head_beret_frenchberet()
     {
-        name = "french beret";
-        desc = "A quality beret, infused with the aroma of chain-smoking, wine-swilling Parisians. You feel less inclined to engage in military conflict, for some reason.";
+        name = Tt.obj_item_clothing_head_beret_frenchberet.Text;
+        desc = Tt.obj_item_clothing_head_beret_frenchberet__desc.Text;
         flags_1 = 262144;
     }
 
@@ -6598,8 +6599,8 @@ public partial class obj_item_clothing_head_beret_sec : obj_item_clothing_head_b
     // tg: code/modules/clothing/head/jobs.dm:586
     public obj_item_clothing_head_beret_sec()
     {
-        name = "security beret";
-        desc = "A robust beret with the security insignia emblazoned on it. Uses reinforced fabric to offer sufficient protection.";
+        name = Tt.obj_item_clothing_head_beret_sec.Text;
+        desc = Tt.obj_item_clothing_head_beret_sec__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/sec";
         post_init_icon_state = "beret_badge";
         greyscale_config = typeof(datum_greyscale_config_beret_badge);
@@ -6619,8 +6620,8 @@ public partial class obj_item_clothing_head_beret_sec_navywarden : obj_item_clot
     // tg: code/modules/clothing/head/jobs.dm:609
     public obj_item_clothing_head_beret_sec_navywarden()
     {
-        name = "warden's beret";
-        desc = "A special beret with the Warden's insignia emblazoned on it. For wardens with class.";
+        name = Tt.obj_item_clothing_head_beret_sec_navywarden.Text;
+        desc = Tt.obj_item_clothing_head_beret_sec_navywarden__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/sec/navywarden";
         greyscale_colors = "#638799#ebebeb";
         strip_delay = 60;
@@ -6634,7 +6635,7 @@ public partial class obj_item_clothing_head_beret_sec_navyofficer : obj_item_clo
     // tg: code/modules/clothing/head/jobs.dm:616
     public obj_item_clothing_head_beret_sec_navyofficer()
     {
-        desc = "A special beret with the security insignia emblazoned on it. For officers with class.";
+        desc = Tt.obj_item_clothing_head_beret_sec_navyofficer__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/sec/navyofficer";
         greyscale_colors = "#638799#a52f29";
     }
@@ -6647,8 +6648,8 @@ public partial class obj_item_clothing_head_beret_science : obj_item_clothing_he
     // tg: code/modules/clothing/head/jobs.dm:622
     public obj_item_clothing_head_beret_science()
     {
-        name = "science beret";
-        desc = "A science-themed beret for our hardworking scientists.";
+        name = Tt.obj_item_clothing_head_beret_science.Text;
+        desc = Tt.obj_item_clothing_head_beret_science__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/science";
         greyscale_colors = "#8D008F";
         flags_1 = 0;
@@ -6662,7 +6663,7 @@ public partial class obj_item_clothing_head_beret_science_rd : obj_item_clothing
     // tg: code/modules/clothing/head/jobs.dm:629
     public obj_item_clothing_head_beret_science_rd()
     {
-        desc = "A purple badge with the insignia of the Research Director attached. For the paper-shuffler in you!";
+        desc = Tt.obj_item_clothing_head_beret_science_rd__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/science/rd";
         post_init_icon_state = "beret_badge";
         greyscale_config = typeof(datum_greyscale_config_beret_badge);
@@ -6678,8 +6679,8 @@ public partial class obj_item_clothing_head_beret_medical : obj_item_clothing_he
     // tg: code/modules/clothing/head/jobs.dm:638
     public obj_item_clothing_head_beret_medical()
     {
-        name = "medical beret";
-        desc = "A medical-flavored beret for the doctor in you!";
+        name = Tt.obj_item_clothing_head_beret_medical.Text;
+        desc = Tt.obj_item_clothing_head_beret_medical__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/medical";
         greyscale_colors = "#FFFFFF";
         flags_1 = 0;
@@ -6693,8 +6694,8 @@ public partial class obj_item_clothing_head_beret_medical_paramedic : obj_item_c
     // tg: code/modules/clothing/head/jobs.dm:645
     public obj_item_clothing_head_beret_medical_paramedic()
     {
-        name = "paramedic beret";
-        desc = "For finding corpses in style!";
+        name = Tt.obj_item_clothing_head_beret_medical_paramedic.Text;
+        desc = Tt.obj_item_clothing_head_beret_medical_paramedic__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/medical/paramedic";
         greyscale_colors = "#16313D";
     }
@@ -6707,8 +6708,8 @@ public partial class obj_item_clothing_head_beret_medical_cmo : obj_item_clothin
     // tg: code/modules/clothing/head/jobs.dm:651
     public obj_item_clothing_head_beret_medical_cmo()
     {
-        name = "chief medical officer beret";
-        desc = "A beret in a distinct surgical turquoise!";
+        name = Tt.obj_item_clothing_head_beret_medical_cmo.Text;
+        desc = Tt.obj_item_clothing_head_beret_medical_cmo__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/medical/cmo";
         greyscale_colors = "#5EB8B8";
     }
@@ -6721,8 +6722,8 @@ public partial class obj_item_clothing_head_beret_engi : obj_item_clothing_head_
     // tg: code/modules/clothing/head/jobs.dm:792
     public obj_item_clothing_head_beret_engi()
     {
-        name = "engineering beret";
-        desc = "Might not protect you from radiation, but definitely will protect you from looking unfashionable!";
+        name = Tt.obj_item_clothing_head_beret_engi.Text;
+        desc = Tt.obj_item_clothing_head_beret_engi__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/engi";
         greyscale_colors = "#FFBC30";
         flags_1 = 0;
@@ -6736,8 +6737,8 @@ public partial class obj_item_clothing_head_beret_cargo : obj_item_clothing_head
     // tg: code/modules/clothing/head/jobs.dm:800
     public obj_item_clothing_head_beret_cargo()
     {
-        name = "cargo beret";
-        desc = "No need to compensate when you can wear this beret!";
+        name = Tt.obj_item_clothing_head_beret_cargo.Text;
+        desc = Tt.obj_item_clothing_head_beret_cargo__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/cargo";
         greyscale_colors = "#b7723d";
         flags_1 = 0;
@@ -6751,8 +6752,8 @@ public partial class obj_item_clothing_head_beret_durathread : obj_item_clothing
     // tg: code/modules/clothing/head/jobs.dm:813
     public obj_item_clothing_head_beret_durathread()
     {
-        name = "durathread beret";
-        desc = "A beret made from durathread, its resilient fibers provide some protection to the wearer.";
+        name = Tt.obj_item_clothing_head_beret_durathread.Text;
+        desc = Tt.obj_item_clothing_head_beret_durathread__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/durathread";
         post_init_icon_state = "beret_badge";
         greyscale_config = typeof(datum_greyscale_config_beret_badge);
@@ -6769,7 +6770,7 @@ public partial class obj_item_clothing_head_beret_highlander
     // tg: code/modules/clothing/head/jobs.dm:833
     public obj_item_clothing_head_beret_highlander()
     {
-        desc = "That was white fabric. <i>Was.</i>";
+        desc = Tt.obj_item_clothing_head_beret_highlander__desc.Text;
         dog_fashion = null;
     }
 }
@@ -6781,8 +6782,8 @@ public partial class obj_item_clothing_head_beret_centcom_formal : obj_item_clot
     // tg: code/modules/clothing/head/jobs.dm:842
     public obj_item_clothing_head_beret_centcom_formal()
     {
-        name = Dm.text("\\improper CentCom Formal Beret");
-        desc = "Sometimes, a compromise between fashion and defense needs to be made. Thanks to Nanotrasen's most recent nano-fabric durability enhancements, this time, it's not the case.";
+        name = Tt.obj_item_clothing_head_beret_centcom_formal.Text;
+        desc = Tt.obj_item_clothing_head_beret_centcom_formal__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/centcom_formal";
         post_init_icon_state = "beret_badge";
         greyscale_config = typeof(datum_greyscale_config_beret_badge);
@@ -6800,8 +6801,8 @@ public partial class obj_item_clothing_head_beret_militia : obj_item_clothing_he
     // tg: code/modules/clothing/head/jobs.dm:871
     public obj_item_clothing_head_beret_militia()
     {
-        name = Dm.text("\\improper Militia General's Beret");
-        desc = "A rallying cry for the inhabitants of the Spinward Sector, the heroes that wear this keep the horrors of the galaxy at bay. Call them, and they'll be there in a minute!";
+        name = Tt.obj_item_clothing_head_beret_militia.Text;
+        desc = Tt.obj_item_clothing_head_beret_militia__desc.Text;
         icon_state = "/obj/item/clothing/head/beret/militia";
         post_init_icon_state = "beret_badge";
         greyscale_config = typeof(datum_greyscale_config_beret_badge);
@@ -6831,9 +6832,9 @@ public partial class obj_item_clothing_head_hats_centhat : obj_item_clothing_hea
     // tg: code/modules/clothing/head/hat.dm:7
     public obj_item_clothing_head_hats_centhat()
     {
-        name = Dm.text("\\improper CentCom hat");
+        name = Tt.obj_item_clothing_head_hats_centhat.Text;
         icon_state = "centcom";
-        desc = "It's good to be emperor.";
+        desc = Tt.obj_item_clothing_head_hats_centhat__desc.Text;
         inhand_icon_state = "that";
         flags_inv = 0;
         armor_type = typeof(datum_armor_hats_centhat);
@@ -6848,8 +6849,8 @@ public partial class obj_item_clothing_head_hats_bowler : obj_item_clothing_head
     // tg: code/modules/clothing/head/hat.dm:80
     public obj_item_clothing_head_hats_bowler()
     {
-        name = "bowler-hat";
-        desc = "Gentleman, elite aboard!";
+        name = Tt.obj_item_clothing_head_hats_bowler.Text;
+        desc = Tt.obj_item_clothing_head_hats_bowler__desc.Text;
         icon_state = "bowler";
         inhand_icon_state = null;
     }
@@ -6862,8 +6863,8 @@ public partial class obj_item_clothing_head_hats_intern : obj_item_clothing_head
     // tg: code/modules/clothing/head/hat.dm:289
     public obj_item_clothing_head_hats_intern()
     {
-        name = Dm.text("\\improper CentCom Head Intern beancap");
-        desc = "A horrifying mix of beanie and softcap in CentCom green. You'd have to be pretty desperate for power over your peers to agree to wear this.";
+        name = Tt.obj_item_clothing_head_hats_intern.Text;
+        desc = Tt.obj_item_clothing_head_hats_intern__desc.Text;
         icon_state = "intern_hat";
         inhand_icon_state = null;
     }
@@ -6876,8 +6877,8 @@ public partial class obj_item_clothing_head_hats_coordinator : obj_item_clothing
     // tg: code/modules/clothing/head/hat.dm:295
     public obj_item_clothing_head_hats_coordinator()
     {
-        name = "coordinator cap";
-        desc = "A cap for a party coordinator, stylish!.";
+        name = Tt.obj_item_clothing_head_hats_coordinator.Text;
+        desc = Tt.obj_item_clothing_head_hats_coordinator__desc.Text;
         icon_state = "capcap";
         inhand_icon_state = "that";
         armor_type = typeof(datum_armor_hats_coordinator);
@@ -6891,9 +6892,9 @@ public partial class obj_item_clothing_head_hats_centcom_cap : obj_item_clothing
     // tg: code/modules/clothing/head/hat.dm:323
     public obj_item_clothing_head_hats_centcom_cap()
     {
-        name = Dm.text("\\improper CentCom commander cap");
+        name = Tt.obj_item_clothing_head_hats_centcom_cap.Text;
         icon_state = "centcom_cap";
-        desc = "Worn by the finest of CentCom commanders. Two faint initials lie inside the lining of the cap.";
+        desc = Tt.obj_item_clothing_head_hats_centcom_cap__desc.Text;
         inhand_icon_state = "that";
         flags_inv = 0;
         armor_type = typeof(datum_armor_hats_centcom_cap);
@@ -6908,8 +6909,8 @@ public partial class obj_item_clothing_head_hats_caphat : obj_item_clothing_head
     // tg: code/modules/clothing/head/jobs.dm:101
     public obj_item_clothing_head_hats_caphat()
     {
-        name = "captain's hat";
-        desc = "It's good being the king.";
+        name = Tt.obj_item_clothing_head_hats_caphat.Text;
+        desc = Tt.obj_item_clothing_head_hats_caphat__desc.Text;
         icon_state = "captain";
         inhand_icon_state = "that";
         flags_inv = 0;
@@ -6926,8 +6927,8 @@ public partial class obj_item_clothing_head_hats_caphat_parade : obj_item_clothi
     // tg: code/modules/clothing/head/jobs.dm:122
     public obj_item_clothing_head_hats_caphat_parade()
     {
-        name = "captain's parade cap";
-        desc = "Worn only by Captains with an abundance of class.";
+        name = Tt.obj_item_clothing_head_hats_caphat_parade.Text;
+        desc = Tt.obj_item_clothing_head_hats_caphat_parade__desc.Text;
         icon_state = "capcap";
         dog_fashion = null;
     }
@@ -6940,8 +6941,8 @@ public partial class obj_item_clothing_head_hats_caphat_bicorne : obj_item_cloth
     // tg: code/modules/clothing/head/jobs.dm:128
     public obj_item_clothing_head_hats_caphat_bicorne()
     {
-        name = "captain's bicorne";
-        desc = "Why be king when you can be Emperor?";
+        name = Tt.obj_item_clothing_head_hats_caphat_bicorne.Text;
+        desc = Tt.obj_item_clothing_head_hats_caphat_bicorne__desc.Text;
         icon_state = "capbicorne";
         dog_fashion = null;
     }
@@ -6954,9 +6955,9 @@ public partial class obj_item_clothing_head_hats_hopcap : obj_item_clothing_head
     // tg: code/modules/clothing/head/jobs.dm:146
     public obj_item_clothing_head_hats_hopcap()
     {
-        name = "head of personnel's cap";
+        name = Tt.obj_item_clothing_head_hats_hopcap.Text;
         icon_state = "hopcap";
-        desc = "The symbol of true bureaucratic micromanagement.";
+        desc = Tt.obj_item_clothing_head_hats_hopcap__desc.Text;
         armor_type = typeof(datum_armor_hats_hopcap);
         dog_fashion = typeof(datum_dog_fashion_head_hop);
     }
@@ -6969,8 +6970,8 @@ public partial class obj_item_clothing_head_hats_hos : obj_item_clothing_head_ha
     // tg: code/modules/clothing/head/jobs.dm:420
     public obj_item_clothing_head_hats_hos()
     {
-        name = "generic head of security hat";
-        desc = "Please contact the Nanotrasen Costuming Department if found.";
+        name = Tt.obj_item_clothing_head_hats_hos.Text;
+        desc = Tt.obj_item_clothing_head_hats_hos__desc.Text;
         abstract_type = typeof(obj_item_clothing_head_hats_hos);
         armor_type = typeof(datum_armor_hats_hos);
         strip_delay = 80;
@@ -6984,8 +6985,8 @@ public partial class obj_item_clothing_head_hats_hos_cap
     // tg: code/modules/clothing/head/jobs.dm:427
     public obj_item_clothing_head_hats_hos_cap()
     {
-        name = "head of security cap";
-        desc = "The robust standard-issue cap of the Head of Security. For showing the officers who's in charge. Looks a bit stout.";
+        name = Tt.obj_item_clothing_head_hats_hos_cap.Text;
+        desc = Tt.obj_item_clothing_head_hats_hos_cap__desc.Text;
         icon_state = "hoscap";
     }
 }
@@ -6997,8 +6998,8 @@ public partial class obj_item_clothing_head_hats_hos_cap_syndicate : obj_item_cl
     // tg: code/modules/clothing/head/jobs.dm:455
     public obj_item_clothing_head_hats_hos_cap_syndicate()
     {
-        name = "syndicate cap";
-        desc = "A black cap fit for a high ranking syndicate officer.";
+        name = Tt.obj_item_clothing_head_hats_hos_cap_syndicate.Text;
+        desc = Tt.obj_item_clothing_head_hats_hos_cap_syndicate__desc.Text;
     }
 }
 
@@ -7009,8 +7010,8 @@ public partial class obj_item_clothing_head_hats_hos_shako : obj_item_clothing_h
     // tg: code/modules/clothing/head/jobs.dm:459
     public obj_item_clothing_head_hats_hos_shako()
     {
-        name = "sturdy shako";
-        desc = "Wearing this makes you want to shout \"Down and give me twenty!\" at someone.";
+        name = Tt.obj_item_clothing_head_hats_hos_shako.Text;
+        desc = Tt.obj_item_clothing_head_hats_hos_shako__desc.Text;
         icon_state = "hosshako";
         worn_icon = Dm.resource("icons/mob/large-worn-icons/64x64/head.dmi");
         worn_x_dimension = 64;
@@ -7032,8 +7033,8 @@ public partial class obj_item_clothing_head_hats_hos_beret : obj_item_clothing_h
     // tg: code/modules/clothing/head/jobs.dm:468
     public obj_item_clothing_head_hats_hos_beret()
     {
-        name = "head of security's beret";
-        desc = "A robust beret for the Head of Security, for looking stylish while not sacrificing protection.";
+        name = Tt.obj_item_clothing_head_hats_hos_beret.Text;
+        desc = Tt.obj_item_clothing_head_hats_hos_beret__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/hats/hos/beret";
         post_init_icon_state = "beret_badge";
@@ -7051,8 +7052,8 @@ public partial class obj_item_clothing_head_hats_hos_beret_navyhos : obj_item_cl
     // tg: code/modules/clothing/head/jobs.dm:479
     public obj_item_clothing_head_hats_hos_beret_navyhos()
     {
-        name = "head of security's formal beret";
-        desc = "A special beret with the Head of Security's insignia emblazoned on it. A symbol of excellence, a badge of courage, a mark of distinction.";
+        name = Tt.obj_item_clothing_head_hats_hos_beret_navyhos.Text;
+        desc = Tt.obj_item_clothing_head_hats_hos_beret_navyhos__desc.Text;
         icon_state = "/obj/item/clothing/head/hats/hos/beret/navyhos";
         greyscale_colors = "#638799#f0cc8f";
     }
@@ -7065,8 +7066,8 @@ public partial class obj_item_clothing_head_hats_hos_beret_syndicate : obj_item_
     // tg: code/modules/clothing/head/jobs.dm:485
     public obj_item_clothing_head_hats_hos_beret_syndicate()
     {
-        name = "syndicate beret";
-        desc = "A black beret with thick armor padding inside. Stylish and robust.";
+        name = Tt.obj_item_clothing_head_hats_hos_beret_syndicate.Text;
+        desc = Tt.obj_item_clothing_head_hats_hos_beret_syndicate__desc.Text;
     }
 }
 
@@ -7077,8 +7078,8 @@ public partial class obj_item_clothing_head_hats_warden : obj_item_clothing_head
     // tg: code/modules/clothing/head/jobs.dm:489
     public obj_item_clothing_head_hats_warden()
     {
-        name = "warden's police hat";
-        desc = "It's a special armored hat issued to the Warden of a security force. Protects the head from impacts.";
+        name = Tt.obj_item_clothing_head_hats_warden.Text;
+        desc = Tt.obj_item_clothing_head_hats_warden__desc.Text;
         icon_state = "policehelm";
         armor_type = typeof(datum_armor_hats_warden);
         strip_delay = 60;
@@ -7093,8 +7094,8 @@ public partial class obj_item_clothing_head_hats_warden_police : obj_item_clothi
     // tg: code/modules/clothing/head/jobs.dm:507
     public obj_item_clothing_head_hats_warden_police()
     {
-        name = "police officer's hat";
-        desc = "A police officer's hat. This hat emphasizes that you are THE LAW.";
+        name = Tt.obj_item_clothing_head_hats_warden_police.Text;
+        desc = Tt.obj_item_clothing_head_hats_warden_police__desc.Text;
     }
 }
 
@@ -7105,8 +7106,8 @@ public partial class obj_item_clothing_head_hats_warden_red : obj_item_clothing_
     // tg: code/modules/clothing/head/jobs.dm:511
     public obj_item_clothing_head_hats_warden_red()
     {
-        name = "warden's hat";
-        desc = "A warden's red hat. Looking at it gives you the feeling of wanting to keep people in cells for as long as possible.";
+        name = Tt.obj_item_clothing_head_hats_warden_red.Text;
+        desc = Tt.obj_item_clothing_head_hats_warden_red__desc.Text;
         icon_state = "wardenhat";
         dog_fashion = typeof(datum_dog_fashion_head_warden_red);
     }
@@ -7121,8 +7122,8 @@ public partial class obj_item_clothing_head_hats_warden_drill
     // tg: code/modules/clothing/head/jobs.dm:517
     public obj_item_clothing_head_hats_warden_drill()
     {
-        name = "warden's campaign hat";
-        desc = "A special armored campaign hat with the security insignia emblazoned on it. Uses reinforced fabric to offer sufficient protection.";
+        name = Tt.obj_item_clothing_head_hats_warden_drill.Text;
+        desc = Tt.obj_item_clothing_head_hats_warden_drill__desc.Text;
         icon_state = "wardendrill";
         inhand_icon_state = null;
         dog_fashion = null;
@@ -7138,8 +7139,8 @@ public partial class obj_item_clothing_head_hats_tophat
     // tg: code/modules/clothing/head/tophat.dm:4
     public obj_item_clothing_head_hats_tophat()
     {
-        name = "top-hat";
-        desc = "It's an amish looking hat.";
+        name = Tt.obj_item_clothing_head_hats_tophat.Text;
+        desc = Tt.obj_item_clothing_head_hats_tophat__desc.Text;
         icon_state = "tophat";
         inhand_icon_state = "that";
         dog_fashion = typeof(datum_dog_fashion_head);
@@ -7154,8 +7155,8 @@ public partial class obj_item_clothing_head_hats_tophat_balloon : obj_item_cloth
     // tg: code/modules/clothing/head/tophat.dm:42
     public obj_item_clothing_head_hats_tophat_balloon()
     {
-        name = "balloon top-hat";
-        desc = "It's a colourful looking top-hat to match your colourful personality.";
+        name = Tt.obj_item_clothing_head_hats_tophat_balloon.Text;
+        desc = Tt.obj_item_clothing_head_hats_tophat_balloon__desc.Text;
         icon_state = "balloon_tophat";
         inhand_icon_state = "balloon_that";
         throwforce = 0;
@@ -7181,8 +7182,8 @@ public partial class obj_item_clothing_head_bio_hood
     // tg: code/modules/clothing/suits/bio.dm:3
     public obj_item_clothing_head_bio_hood()
     {
-        name = "bio hood";
-        desc = "A hood that protects the head and face from biological contaminants.";
+        name = Tt.obj_item_clothing_head_bio_hood.Text;
+        desc = Tt.obj_item_clothing_head_bio_hood__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/bio.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/bio.dmi");
         icon_state = "bio";
@@ -7202,8 +7203,8 @@ public partial class obj_item_clothing_head_bio_hood_plague : obj_item_clothing_
     // tg: code/modules/clothing/head/hat.dm:59
     public obj_item_clothing_head_bio_hood_plague()
     {
-        name = "plague doctor's hat";
-        desc = "These were once used by plague doctors. This hat will only slightly protect you from exposure to the Pestilence.";
+        name = Tt.obj_item_clothing_head_bio_hood_plague.Text;
+        desc = Tt.obj_item_clothing_head_bio_hood_plague__desc.Text;
         icon_state = "plaguedoctor";
         armor_type = typeof(datum_armor_bio_hood_plague);
         flags_inv = 288;
@@ -7290,8 +7291,8 @@ public partial class obj_item_clothing_head_flatcap : obj_item_clothing_head
     // tg: code/modules/clothing/head/hat.dm:102
     public obj_item_clothing_head_flatcap()
     {
-        name = "flat cap";
-        desc = "A working man's cap.";
+        name = Tt.obj_item_clothing_head_flatcap.Text;
+        desc = Tt.obj_item_clothing_head_flatcap__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/flatcap";
         post_init_icon_state = "beret_flat";
@@ -7311,8 +7312,8 @@ public partial class obj_item_clothing_head_cowboy
     // tg: code/modules/clothing/head/hat.dm:113
     public obj_item_clothing_head_cowboy()
     {
-        name = "cowboy hat";
-        desc = "Ain't nobody gonna cheat the hangman in my town.";
+        name = Tt.obj_item_clothing_head_cowboy.Text;
+        desc = Tt.obj_item_clothing_head_cowboy__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/cowboy.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/cowboy.dmi");
         icon_state = "cowboy_hat_brown";
@@ -7330,8 +7331,8 @@ public partial class obj_item_clothing_head_cowboy_bounty : obj_item_clothing_he
     // tg: code/modules/clothing/head/hat.dm:149
     public obj_item_clothing_head_cowboy_bounty()
     {
-        name = "bounty hunting hat";
-        desc = "Reach for the skies, pardner.";
+        name = Tt.obj_item_clothing_head_cowboy_bounty.Text;
+        desc = Tt.obj_item_clothing_head_cowboy_bounty__desc.Text;
         icon_state = "bounty_hunter";
         worn_icon_state = "hunter";
         deflect_chance = 50;
@@ -7345,8 +7346,8 @@ public partial class obj_item_clothing_head_cowboy_black : obj_item_clothing_hea
     // tg: code/modules/clothing/head/hat.dm:156
     public obj_item_clothing_head_cowboy_black()
     {
-        name = "desperado hat";
-        desc = "People with ropes around their necks don't always hang.";
+        name = Tt.obj_item_clothing_head_cowboy_black.Text;
+        desc = Tt.obj_item_clothing_head_cowboy_black__desc.Text;
         icon_state = "cowboy_hat_black";
         worn_icon_state = "cowboy_hat_black";
         inhand_icon_state = "cowboy_hat_black";
@@ -7371,8 +7372,8 @@ public partial class obj_item_clothing_head_cowboy_white : obj_item_clothing_hea
     // tg: code/modules/clothing/head/hat.dm:167
     public obj_item_clothing_head_cowboy_white()
     {
-        name = "ten-gallon hat";
-        desc = "There are two kinds of people in the world: those with guns and those that dig. You dig?";
+        name = Tt.obj_item_clothing_head_cowboy_white.Text;
+        desc = Tt.obj_item_clothing_head_cowboy_white__desc.Text;
         icon_state = "cowboy_hat_white";
         worn_icon_state = "cowboy_hat_white";
         inhand_icon_state = "cowboy_hat_white";
@@ -7386,8 +7387,8 @@ public partial class obj_item_clothing_head_cowboy_grey : obj_item_clothing_head
     // tg: code/modules/clothing/head/hat.dm:174
     public obj_item_clothing_head_cowboy_grey()
     {
-        name = "drifter hat";
-        desc = "The hat for an assistant with no name.";
+        name = Tt.obj_item_clothing_head_cowboy_grey.Text;
+        desc = Tt.obj_item_clothing_head_cowboy_grey__desc.Text;
         icon_state = "cowboy_hat_grey";
         worn_icon_state = "cowboy_hat_grey";
         inhand_icon_state = "cowboy_hat_grey";
@@ -7401,8 +7402,8 @@ public partial class obj_item_clothing_head_cowboy_red : obj_item_clothing_head_
     // tg: code/modules/clothing/head/hat.dm:181
     public obj_item_clothing_head_cowboy_red()
     {
-        name = "deputy hat";
-        desc = "Don't let the garish coloration fool you. This hat has seen some terrible things.";
+        name = Tt.obj_item_clothing_head_cowboy_red.Text;
+        desc = Tt.obj_item_clothing_head_cowboy_red__desc.Text;
         icon_state = "cowboy_hat_red";
         worn_icon_state = "cowboy_hat_red";
         inhand_icon_state = "cowboy_hat_red";
@@ -7416,8 +7417,8 @@ public partial class obj_item_clothing_head_cowboy_brown : obj_item_clothing_hea
     // tg: code/modules/clothing/head/hat.dm:188
     public obj_item_clothing_head_cowboy_brown()
     {
-        name = "sheriff hat";
-        desc = "Reach for the skies, pardner.";
+        name = Tt.obj_item_clothing_head_cowboy_brown.Text;
+        desc = Tt.obj_item_clothing_head_cowboy_brown__desc.Text;
         icon_state = "cowboy_hat_brown";
         worn_icon_state = "cowboy_hat_brown";
         inhand_icon_state = "cowboy_hat_brown";
@@ -7435,8 +7436,8 @@ public partial class obj_item_clothing_head_caphat_beret : obj_item_clothing_hea
     // tg: code/modules/clothing/head/jobs.dm:134
     public obj_item_clothing_head_caphat_beret()
     {
-        name = "captain's beret";
-        desc = "For the Captains known for their sense of fashion.";
+        name = Tt.obj_item_clothing_head_caphat_beret.Text;
+        desc = Tt.obj_item_clothing_head_caphat_beret__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/head/_head.dmi");
         icon_state = "/obj/item/clothing/head/caphat/beret";
         post_init_icon_state = "beret_badge";
@@ -7466,8 +7467,8 @@ public partial class obj_item_clothing_head_chaplain_nun_hood : obj_item_clothin
     // tg: code/modules/clothing/head/jobs.dm:163
     public obj_item_clothing_head_chaplain_nun_hood()
     {
-        name = "nun hood";
-        desc = "Maximum piety in this star system.";
+        name = Tt.obj_item_clothing_head_chaplain_nun_hood.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_nun_hood__desc.Text;
         icon_state = "nun_hood";
         flags_inv = 256;
         flags_cover = 4;
@@ -7481,8 +7482,8 @@ public partial class obj_item_clothing_head_chaplain_habit_veil : obj_item_cloth
     // tg: code/modules/clothing/head/jobs.dm:170
     public obj_item_clothing_head_chaplain_habit_veil()
     {
-        name = "nun veil";
-        desc = "No nunsene clothing.";
+        name = Tt.obj_item_clothing_head_chaplain_habit_veil.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_habit_veil__desc.Text;
         icon_state = "nun_hood_alt";
         inhand_icon_state = "nun_hood_alt";
         flags_inv = 288;
@@ -7497,8 +7498,8 @@ public partial class obj_item_clothing_head_chaplain_bishopmitre : obj_item_clot
     // tg: code/modules/clothing/head/jobs.dm:178
     public obj_item_clothing_head_chaplain_bishopmitre()
     {
-        name = "bishop mitre";
-        desc = "An opulent hat that functions as a radio to God. Or as a lightning rod, depending on who you ask.";
+        name = Tt.obj_item_clothing_head_chaplain_bishopmitre.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_bishopmitre__desc.Text;
         icon_state = "bishopmitre";
     }
 }
@@ -7510,8 +7511,8 @@ public partial class obj_item_clothing_head_chaplain_clownmitre : obj_item_cloth
     // tg: code/modules/clothing/head/religious.dm:6
     public obj_item_clothing_head_chaplain_clownmitre()
     {
-        name = "Hat of the Honkmother";
-        desc = "It's hard for parishioners to see a banana peel on the floor when they're looking up at your glorious chapeau.";
+        name = Tt.obj_item_clothing_head_chaplain_clownmitre.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_clownmitre__desc.Text;
         icon_state = "clownmitre";
     }
 }
@@ -7523,8 +7524,8 @@ public partial class obj_item_clothing_head_chaplain_kippah : obj_item_clothing_
     // tg: code/modules/clothing/head/religious.dm:11
     public obj_item_clothing_head_chaplain_kippah()
     {
-        name = "kippah";
-        desc = "Signals that you follow the Jewish Halakha. Keeps the head covered and the soul extra-Orthodox.";
+        name = Tt.obj_item_clothing_head_chaplain_kippah.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_kippah__desc.Text;
         icon_state = "kippah";
         item_flags = 524288;
     }
@@ -7537,8 +7538,8 @@ public partial class obj_item_clothing_head_chaplain_medievaljewhat : obj_item_c
     // tg: code/modules/clothing/head/religious.dm:17
     public obj_item_clothing_head_chaplain_medievaljewhat()
     {
-        name = "medieval Jewish hat";
-        desc = "A silly looking hat, intended to be placed on the heads of the station's oppressed religious minorities.";
+        name = Tt.obj_item_clothing_head_chaplain_medievaljewhat.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_medievaljewhat__desc.Text;
         icon_state = "medievaljewhat";
         item_flags = 524288;
     }
@@ -7563,8 +7564,8 @@ public partial class obj_item_clothing_head_chaplain_taqiyah_white
     // tg: code/modules/clothing/head/religious.dm:27
     public obj_item_clothing_head_chaplain_taqiyah_white()
     {
-        name = "white taqiyah";
-        desc = "An extra-mustahabb way of showing your devotion to Allah.";
+        name = Tt.obj_item_clothing_head_chaplain_taqiyah_white.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_taqiyah_white__desc.Text;
         icon_state = "taqiyahwhite";
     }
 }
@@ -7576,8 +7577,8 @@ public partial class obj_item_clothing_head_chaplain_taqiyah_red
     // tg: code/modules/clothing/head/religious.dm:37
     public obj_item_clothing_head_chaplain_taqiyah_red()
     {
-        name = "red taqiyah";
-        desc = "An extra-mustahabb way of showing your devotion to Allah.";
+        name = Tt.obj_item_clothing_head_chaplain_taqiyah_red.Text;
+        desc = Tt.obj_item_clothing_head_chaplain_taqiyah_red__desc.Text;
         icon_state = "taqiyahred";
     }
 }
@@ -7589,8 +7590,8 @@ public partial class obj_item_clothing_head_mothcap : obj_item_clothing_head
     // tg: code/modules/clothing/head/moth.dm:2
     public obj_item_clothing_head_mothcap()
     {
-        name = "mothic softcap";
-        desc = "A padded leather cap with goggles, standard issue aboard the moth fleet. Keeps your head warm and debris away from those big eyes.";
+        name = Tt.obj_item_clothing_head_mothcap.Text;
+        desc = Tt.obj_item_clothing_head_mothcap__desc.Text;
         icon_state = "mothcap";
         icon = Dm.resource("icons/obj/clothing/head/moth.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/moth.dmi");
@@ -7608,7 +7609,7 @@ public partial class obj_item_clothing_head_mothcap_original
     // tg: code/modules/clothing/head/moth.dm:13
     public obj_item_clothing_head_mothcap_original()
     {
-        desc = "An authentic, padded leather cap with magnifying goggles, standard issue aboard the moth fleet. Keeps your head warm and debris away from those big eyes.";
+        desc = Tt.obj_item_clothing_head_mothcap_original__desc.Text;
     }
 }
 
@@ -7623,8 +7624,8 @@ public partial class obj_item_clothing_head_soft
     // tg: code/modules/clothing/head/soft_caps.dm:2
     public obj_item_clothing_head_soft()
     {
-        name = "cargo cap";
-        desc = "It's a baseball hat in a tasteful brown colour.";
+        name = Tt.obj_item_clothing_head_soft.Text;
+        desc = Tt.obj_item_clothing_head_soft__desc.Text;
         icon = Dm.resource("icons/obj/clothing/head/hats.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/hats.dmi");
         icon_state = "cargosoft";
@@ -7642,8 +7643,8 @@ public partial class obj_item_clothing_head_soft_red : obj_item_clothing_head_so
     // tg: code/modules/clothing/head/soft_caps.dm:51
     public obj_item_clothing_head_soft_red()
     {
-        name = "red cap";
-        desc = "It's a baseball hat in a tasteless red colour.";
+        name = Tt.obj_item_clothing_head_soft_red.Text;
+        desc = Tt.obj_item_clothing_head_soft_red__desc.Text;
         icon_state = "redsoft";
         soft_type = "red";
         dog_fashion = null;
@@ -7657,8 +7658,8 @@ public partial class obj_item_clothing_head_soft_blue : obj_item_clothing_head_s
     // tg: code/modules/clothing/head/soft_caps.dm:58
     public obj_item_clothing_head_soft_blue()
     {
-        name = "blue cap";
-        desc = "It's a baseball hat in a tasteless blue colour.";
+        name = Tt.obj_item_clothing_head_soft_blue.Text;
+        desc = Tt.obj_item_clothing_head_soft_blue__desc.Text;
         icon_state = "bluesoft";
         soft_type = "blue";
         dog_fashion = null;
@@ -7672,8 +7673,8 @@ public partial class obj_item_clothing_head_soft_green : obj_item_clothing_head_
     // tg: code/modules/clothing/head/soft_caps.dm:65
     public obj_item_clothing_head_soft_green()
     {
-        name = "green cap";
-        desc = "It's a baseball hat in a tasteless green colour.";
+        name = Tt.obj_item_clothing_head_soft_green.Text;
+        desc = Tt.obj_item_clothing_head_soft_green__desc.Text;
         icon_state = "greensoft";
         soft_type = "green";
         dog_fashion = null;
@@ -7687,8 +7688,8 @@ public partial class obj_item_clothing_head_soft_yellow : obj_item_clothing_head
     // tg: code/modules/clothing/head/soft_caps.dm:72
     public obj_item_clothing_head_soft_yellow()
     {
-        name = "yellow cap";
-        desc = "It's a baseball hat in a tasteless yellow colour.";
+        name = Tt.obj_item_clothing_head_soft_yellow.Text;
+        desc = Tt.obj_item_clothing_head_soft_yellow__desc.Text;
         icon_state = "yellowsoft";
         soft_type = "yellow";
         dog_fashion = null;
@@ -7702,8 +7703,8 @@ public partial class obj_item_clothing_head_soft_grey : obj_item_clothing_head_s
     // tg: code/modules/clothing/head/soft_caps.dm:79
     public obj_item_clothing_head_soft_grey()
     {
-        name = "grey cap";
-        desc = "It's a baseball hat in a tasteful grey colour.";
+        name = Tt.obj_item_clothing_head_soft_grey.Text;
+        desc = Tt.obj_item_clothing_head_soft_grey__desc.Text;
         icon_state = "greysoft";
         soft_type = "grey";
         dog_fashion = null;
@@ -7717,8 +7718,8 @@ public partial class obj_item_clothing_head_soft_orange : obj_item_clothing_head
     // tg: code/modules/clothing/head/soft_caps.dm:86
     public obj_item_clothing_head_soft_orange()
     {
-        name = "orange cap";
-        desc = "It's a baseball hat in a tasteless orange colour.";
+        name = Tt.obj_item_clothing_head_soft_orange.Text;
+        desc = Tt.obj_item_clothing_head_soft_orange__desc.Text;
         icon_state = "orangesoft";
         soft_type = "orange";
         dog_fashion = null;
@@ -7732,8 +7733,8 @@ public partial class obj_item_clothing_head_soft_mime : obj_item_clothing_head_s
     // tg: code/modules/clothing/head/soft_caps.dm:93
     public obj_item_clothing_head_soft_mime()
     {
-        name = "white cap";
-        desc = "It's a baseball hat in a tasteless white colour.";
+        name = Tt.obj_item_clothing_head_soft_mime.Text;
+        desc = Tt.obj_item_clothing_head_soft_mime__desc.Text;
         icon_state = "mimesoft";
         soft_type = "mime";
         dog_fashion = null;
@@ -7747,8 +7748,8 @@ public partial class obj_item_clothing_head_soft_purple : obj_item_clothing_head
     // tg: code/modules/clothing/head/soft_caps.dm:100
     public obj_item_clothing_head_soft_purple()
     {
-        name = "purple cap";
-        desc = "It's a baseball hat in a tasteless purple colour.";
+        name = Tt.obj_item_clothing_head_soft_purple.Text;
+        desc = Tt.obj_item_clothing_head_soft_purple__desc.Text;
         icon_state = "purplesoft";
         soft_type = "purple";
         dog_fashion = null;
@@ -7762,8 +7763,8 @@ public partial class obj_item_clothing_head_soft_black : obj_item_clothing_head_
     // tg: code/modules/clothing/head/soft_caps.dm:107
     public obj_item_clothing_head_soft_black()
     {
-        name = "black cap";
-        desc = "It's a baseball hat in a tasteless black colour.";
+        name = Tt.obj_item_clothing_head_soft_black.Text;
+        desc = Tt.obj_item_clothing_head_soft_black__desc.Text;
         icon_state = "blacksoft";
         soft_type = "black";
         dog_fashion = null;
@@ -7777,8 +7778,8 @@ public partial class obj_item_clothing_head_soft_rainbow : obj_item_clothing_hea
     // tg: code/modules/clothing/head/soft_caps.dm:114
     public obj_item_clothing_head_soft_rainbow()
     {
-        name = "rainbow cap";
-        desc = "It's a baseball hat in a bright rainbow of colors.";
+        name = Tt.obj_item_clothing_head_soft_rainbow.Text;
+        desc = Tt.obj_item_clothing_head_soft_rainbow__desc.Text;
         icon_state = "rainbowsoft";
         inhand_icon_state = "rainbow_softcap";
         soft_type = "rainbow";
@@ -7793,8 +7794,8 @@ public partial class obj_item_clothing_head_soft_sec : obj_item_clothing_head_so
     // tg: code/modules/clothing/head/soft_caps.dm:122
     public obj_item_clothing_head_soft_sec()
     {
-        name = "security cap";
-        desc = "It's a robust baseball hat in tasteful red colour.";
+        name = Tt.obj_item_clothing_head_soft_sec.Text;
+        desc = Tt.obj_item_clothing_head_soft_sec__desc.Text;
         icon_state = "secsoft";
         soft_type = "sec";
         armor_type = typeof(datum_armor_cosmetic_sec);
@@ -7810,8 +7811,8 @@ public partial class obj_item_clothing_head_soft_veteran : obj_item_clothing_hea
     // tg: code/modules/clothing/head/soft_caps.dm:131
     public obj_item_clothing_head_soft_veteran()
     {
-        name = "veteran cap";
-        desc = "It's a robust baseball hat in tasteful black colour with a golden connotation to \"REMEMBER\".";
+        name = Tt.obj_item_clothing_head_soft_veteran.Text;
+        desc = Tt.obj_item_clothing_head_soft_veteran__desc.Text;
         icon_state = "veteransoft";
         soft_type = "veteran";
         armor_type = typeof(datum_armor_cosmetic_sec);
@@ -7827,8 +7828,8 @@ public partial class obj_item_clothing_head_soft_paramedic : obj_item_clothing_h
     // tg: code/modules/clothing/head/soft_caps.dm:140
     public obj_item_clothing_head_soft_paramedic()
     {
-        name = "paramedic cap";
-        desc = "It's a baseball hat with a dark turquoise color and a reflective cross on the top.";
+        name = Tt.obj_item_clothing_head_soft_paramedic.Text;
+        desc = Tt.obj_item_clothing_head_soft_paramedic__desc.Text;
         icon_state = "paramedicsoft";
         soft_type = "paramedic";
         dog_fashion = null;
@@ -7842,8 +7843,8 @@ public partial class obj_item_clothing_head_soft_fishing_hat
     // tg: code/modules/clothing/head/soft_caps.dm:147
     public obj_item_clothing_head_soft_fishing_hat()
     {
-        name = "legendary fishing hat";
-        desc = "An ancient relic of a bygone era of bountiful catches and endless rivers. Printed on the front is a poem:<i>\nWomen Fear Me\nFish Fear Me\nMen Turn Their Eyes Away From Me\nAs I Walk No Beast Dares Make A Sound In My Presence\nI Am Alone On This Barren Earth.</i>";
+        name = Tt.obj_item_clothing_head_soft_fishing_hat.Text;
+        desc = Tt.obj_item_clothing_head_soft_fishing_hat__desc.Text;
         icon_state = "fishing_hat";
         soft_type = "fishing_hat";
         inhand_icon_state = "fishing_hat";
@@ -7872,8 +7873,8 @@ public partial class obj_item_clothing_head_soft_propeller_hat
     // tg: code/modules/clothing/head/soft_caps.dm:174
     public obj_item_clothing_head_soft_propeller_hat()
     {
-        name = "propeller hat";
-        desc = "A colorful hat with a spinning propeller sat on top.";
+        name = Tt.obj_item_clothing_head_soft_propeller_hat.Text;
+        desc = Tt.obj_item_clothing_head_soft_propeller_hat__desc.Text;
         icon_state = "propeller_hat";
         soft_type = "propeller_hat";
         inhand_icon_state = "rainbow_softcap";
@@ -7899,8 +7900,8 @@ public partial class obj_item_clothing_head_wig
     // tg: code/modules/clothing/head/wig.dm:2
     public obj_item_clothing_head_wig()
     {
-        name = "wig";
-        desc = "A bunch of hair without a head attached.";
+        name = Tt.obj_item_clothing_head_wig.Text;
+        desc = Tt.obj_item_clothing_head_wig__desc.Text;
         icon = Dm.resource("icons/mob/human/human_face.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "hair_vlong";
@@ -7923,8 +7924,8 @@ public partial class obj_item_clothing_head_wig_natural
     // tg: code/modules/clothing/head/wig.dm:105
     public obj_item_clothing_head_wig_natural()
     {
-        name = "natural wig";
-        desc = "A bunch of hair without a head attached. This one changes color to match the hair of the wearer. Nothing natural about that.";
+        name = Tt.obj_item_clothing_head_wig_natural.Text;
+        desc = Tt.obj_item_clothing_head_wig_natural__desc.Text;
         color = "#FFFFFF";
         adjustablecolor = 0;
         custom_price = 100;
@@ -7938,8 +7939,8 @@ public partial class obj_item_clothing_head_mod
     // tg: code/modules/mod/mod_clothes.dm:2
     public obj_item_clothing_head_mod()
     {
-        name = Dm.text("\\improper MOD helmet");
-        desc = "A helmet for a MODsuit.";
+        name = Tt.obj_item_clothing_head_mod.Text;
+        desc = Tt.obj_item_clothing_head_mod__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_clothing.dmi");
         icon_state = "standard-helmet";
         base_icon_state = "helmet";
@@ -7959,8 +7960,8 @@ public partial class obj_item_clothing_head_peaceflower
     // tg: code/modules/research/xenobiology/crossbreeding/_clothing.dm:101
     public obj_item_clothing_head_peaceflower()
     {
-        name = "heroine bud";
-        desc = "An extremely addictive flower, full of peace magic.";
+        name = Tt.obj_item_clothing_head_peaceflower.Text;
+        desc = Tt.obj_item_clothing_head_peaceflower__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/head/costume.dmi");
         icon_state = "peaceflower";

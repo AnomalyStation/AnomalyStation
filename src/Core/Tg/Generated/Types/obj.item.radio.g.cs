@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_radio;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,8 +51,8 @@ public partial class obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:19
     public obj_item_radio_headset()
     {
-        name = "radio headset";
-        desc = "An updated, modular intercom that fits over the head. Takes encryption keys.";
+        name = Tt.obj_item_radio_headset.Text;
+        desc = Tt.obj_item_radio_headset__desc.Text;
         icon = Dm.resource("icons/obj/clothing/headsets.dmi");
         icon_state = "headset";
         inhand_icon_state = "headset";
@@ -91,8 +92,8 @@ public partial class obj_item_radio_headset_syndicate_alt
     // tg: code/game/objects/items/devices/radio/headset.dm:172
     public obj_item_radio_headset_syndicate_alt()
     {
-        name = "syndicate headset";
-        desc = "A syndicate headset that can be used to hear all radio frequencies. Protects ears from flashbangs.";
+        name = Tt.obj_item_radio_headset_syndicate_alt.Text;
+        desc = Tt.obj_item_radio_headset_syndicate_alt__desc.Text;
         icon_state = "syndie_headset";
         worn_icon_state = "syndie_headset";
     }
@@ -105,7 +106,7 @@ public partial class obj_item_radio_headset_syndicate_alt_leader : obj_item_radi
     // tg: code/game/objects/items/devices/radio/headset.dm:182
     public obj_item_radio_headset_syndicate_alt_leader()
     {
-        name = "team leader headset";
+        name = Tt.obj_item_radio_headset_syndicate_alt_leader.Text;
         command = 1;
     }
 }
@@ -128,8 +129,8 @@ public partial class obj_item_radio_headset_headset_sec : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:189
     public obj_item_radio_headset_headset_sec()
     {
-        name = "security radio headset";
-        desc = "This is used by your elite security force.";
+        name = Tt.obj_item_radio_headset_headset_sec.Text;
+        desc = Tt.obj_item_radio_headset_headset_sec__desc.Text;
         icon_state = "sec_headset";
         worn_icon_state = "sec_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_sec);
@@ -143,8 +144,8 @@ public partial class obj_item_radio_headset_headset_sec_alt
     // tg: code/game/objects/items/devices/radio/headset.dm:196
     public obj_item_radio_headset_headset_sec_alt()
     {
-        name = "security bowman headset";
-        desc = "This is used by your elite security force. Protects ears from flashbangs.";
+        name = Tt.obj_item_radio_headset_headset_sec_alt.Text;
+        desc = Tt.obj_item_radio_headset_headset_sec_alt__desc.Text;
         icon_state = "sec_headset_alt";
         worn_icon_state = "sec_headset_alt";
     }
@@ -209,8 +210,8 @@ public partial class obj_item_radio_headset_headset_eng : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:206
     public obj_item_radio_headset_headset_eng()
     {
-        name = "engineering radio headset";
-        desc = "When the engineers wish to chat like girls.";
+        name = Tt.obj_item_radio_headset_headset_eng.Text;
+        desc = Tt.obj_item_radio_headset_headset_eng__desc.Text;
         icon_state = "eng_headset";
         worn_icon_state = "eng_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_eng);
@@ -224,8 +225,8 @@ public partial class obj_item_radio_headset_headset_rob : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:213
     public obj_item_radio_headset_headset_rob()
     {
-        name = "robotics radio headset";
-        desc = "Made specifically for the roboticists, who cannot decide between departments.";
+        name = Tt.obj_item_radio_headset_headset_rob.Text;
+        desc = Tt.obj_item_radio_headset_headset_rob__desc.Text;
         icon_state = "rob_headset";
         worn_icon_state = "rob_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_rob);
@@ -239,8 +240,8 @@ public partial class obj_item_radio_headset_headset_med : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:220
     public obj_item_radio_headset_headset_med()
     {
-        name = "medical radio headset";
-        desc = "A headset for the trained staff of the medbay.";
+        name = Tt.obj_item_radio_headset_headset_med.Text;
+        desc = Tt.obj_item_radio_headset_headset_med__desc.Text;
         icon_state = "med_headset";
         worn_icon_state = "med_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_med);
@@ -254,8 +255,8 @@ public partial class obj_item_radio_headset_headset_sci : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:227
     public obj_item_radio_headset_headset_sci()
     {
-        name = "science radio headset";
-        desc = "A sciency headset. Like usual.";
+        name = Tt.obj_item_radio_headset_headset_sci.Text;
+        desc = Tt.obj_item_radio_headset_headset_sci__desc.Text;
         icon_state = "sci_headset";
         worn_icon_state = "sci_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_sci);
@@ -269,8 +270,8 @@ public partial class obj_item_radio_headset_headset_medsci : obj_item_radio_head
     // tg: code/game/objects/items/devices/radio/headset.dm:234
     public obj_item_radio_headset_headset_medsci()
     {
-        name = "medical research radio headset";
-        desc = "A headset that is a result of the mating between medical and science.";
+        name = Tt.obj_item_radio_headset_headset_medsci.Text;
+        desc = Tt.obj_item_radio_headset_headset_medsci__desc.Text;
         icon_state = "medsci_headset";
         worn_icon_state = "medsci_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_medsci);
@@ -284,8 +285,8 @@ public partial class obj_item_radio_headset_headset_srvsec : obj_item_radio_head
     // tg: code/game/objects/items/devices/radio/headset.dm:241
     public obj_item_radio_headset_headset_srvsec()
     {
-        name = "law and order headset";
-        desc = "In the criminal justice headset, the encryption key represents two separate but equally important groups. Sec, who investigate crime, and Service, who provide services. These are their comms.";
+        name = Tt.obj_item_radio_headset_headset_srvsec.Text;
+        desc = Tt.obj_item_radio_headset_headset_srvsec__desc.Text;
         icon_state = "srvsec_headset";
         worn_icon_state = "srvsec_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_srvsec);
@@ -299,8 +300,8 @@ public partial class obj_item_radio_headset_headset_srvmed : obj_item_radio_head
     // tg: code/game/objects/items/devices/radio/headset.dm:248
     public obj_item_radio_headset_headset_srvmed()
     {
-        name = "service medical headset";
-        desc = "A headset allowing the wearer to communicate with medbay and service.";
+        name = Tt.obj_item_radio_headset_headset_srvmed.Text;
+        desc = Tt.obj_item_radio_headset_headset_srvmed__desc.Text;
         icon_state = "srv_headset";
         worn_icon_state = "srv_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_srvmed);
@@ -314,8 +315,8 @@ public partial class obj_item_radio_headset_headset_srvent : obj_item_radio_head
     // tg: code/game/objects/items/devices/radio/headset.dm:255
     public obj_item_radio_headset_headset_srvent()
     {
-        name = "press headset";
-        desc = "A headset allowing the wearer to communicate with service and broadcast to entertainment channel.";
+        name = Tt.obj_item_radio_headset_headset_srvent.Text;
+        desc = Tt.obj_item_radio_headset_headset_srvent__desc.Text;
         icon_state = "srvent_headset";
         worn_icon_state = "srv_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_srvent);
@@ -329,8 +330,8 @@ public partial class obj_item_radio_headset_headset_com : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:262
     public obj_item_radio_headset_headset_com()
     {
-        name = "command radio headset";
-        desc = "A headset with a commanding channel.";
+        name = Tt.obj_item_radio_headset_headset_com.Text;
+        desc = Tt.obj_item_radio_headset_headset_com__desc.Text;
         icon_state = "com_headset";
         worn_icon_state = "com_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_com);
@@ -357,8 +358,8 @@ public partial class obj_item_radio_headset_heads_captain : obj_item_radio_heads
     // tg: code/game/objects/items/devices/radio/headset.dm:274
     public obj_item_radio_headset_heads_captain()
     {
-        name = Dm.text("\\proper the captain's headset");
-        desc = "The headset of the king.";
+        name = Tt.obj_item_radio_headset_heads_captain.Text;
+        desc = Tt.obj_item_radio_headset_heads_captain__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_captain);
     }
 }
@@ -370,8 +371,8 @@ public partial class obj_item_radio_headset_heads_captain_alt
     // tg: code/game/objects/items/devices/radio/headset.dm:279
     public obj_item_radio_headset_heads_captain_alt()
     {
-        name = Dm.text("\\proper the captain's bowman headset");
-        desc = "The headset of the boss. Protects ears from flashbangs.";
+        name = Tt.obj_item_radio_headset_heads_captain_alt.Text;
+        desc = Tt.obj_item_radio_headset_heads_captain_alt__desc.Text;
         icon_state = "com_headset_alt";
         worn_icon_state = "com_headset_alt";
     }
@@ -384,8 +385,8 @@ public partial class obj_item_radio_headset_heads_rd : obj_item_radio_headset_he
     // tg: code/game/objects/items/devices/radio/headset.dm:289
     public obj_item_radio_headset_heads_rd()
     {
-        name = Dm.text("\\proper the research director's headset");
-        desc = "Headset of the fellow who keeps society marching towards technological singularity.";
+        name = Tt.obj_item_radio_headset_heads_rd.Text;
+        desc = Tt.obj_item_radio_headset_heads_rd__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_rd);
     }
 }
@@ -397,8 +398,8 @@ public partial class obj_item_radio_headset_heads_hos : obj_item_radio_headset_h
     // tg: code/game/objects/items/devices/radio/headset.dm:294
     public obj_item_radio_headset_heads_hos()
     {
-        name = Dm.text("\\proper the head of security's headset");
-        desc = "The headset of the man in charge of keeping order and protecting the station.";
+        name = Tt.obj_item_radio_headset_heads_hos.Text;
+        desc = Tt.obj_item_radio_headset_heads_hos__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_hos);
     }
 }
@@ -410,8 +411,8 @@ public partial class obj_item_radio_headset_heads_hos_advisor : obj_item_radio_h
     // tg: code/game/objects/items/devices/radio/headset.dm:299
     public obj_item_radio_headset_heads_hos_advisor()
     {
-        name = Dm.text("\\proper the veteran security advisor headset");
-        desc = "The headset of the man who was in charge of keeping order and protecting the station...";
+        name = Tt.obj_item_radio_headset_heads_hos_advisor.Text;
+        desc = Tt.obj_item_radio_headset_heads_hos_advisor__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_hos);
         command = 0;
     }
@@ -424,8 +425,8 @@ public partial class obj_item_radio_headset_heads_hos_alt
     // tg: code/game/objects/items/devices/radio/headset.dm:305
     public obj_item_radio_headset_heads_hos_alt()
     {
-        name = Dm.text("\\proper the head of security's bowman headset");
-        desc = "The headset of the man in charge of keeping order and protecting the station. Protects ears from flashbangs.";
+        name = Tt.obj_item_radio_headset_heads_hos_alt.Text;
+        desc = Tt.obj_item_radio_headset_heads_hos_alt__desc.Text;
         icon_state = "com_headset_alt";
         worn_icon_state = "com_headset_alt";
     }
@@ -438,8 +439,8 @@ public partial class obj_item_radio_headset_heads_ce : obj_item_radio_headset_he
     // tg: code/game/objects/items/devices/radio/headset.dm:315
     public obj_item_radio_headset_heads_ce()
     {
-        name = Dm.text("\\proper the chief engineer's headset");
-        desc = "The headset of the guy in charge of keeping the station powered and undamaged.";
+        name = Tt.obj_item_radio_headset_heads_ce.Text;
+        desc = Tt.obj_item_radio_headset_heads_ce__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_ce);
     }
 }
@@ -451,8 +452,8 @@ public partial class obj_item_radio_headset_heads_cmo : obj_item_radio_headset_h
     // tg: code/game/objects/items/devices/radio/headset.dm:320
     public obj_item_radio_headset_heads_cmo()
     {
-        name = Dm.text("\\proper the chief medical officer's headset");
-        desc = "The headset of the highly trained medical chief.";
+        name = Tt.obj_item_radio_headset_heads_cmo.Text;
+        desc = Tt.obj_item_radio_headset_heads_cmo__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_cmo);
     }
 }
@@ -464,8 +465,8 @@ public partial class obj_item_radio_headset_heads_hop : obj_item_radio_headset_h
     // tg: code/game/objects/items/devices/radio/headset.dm:325
     public obj_item_radio_headset_heads_hop()
     {
-        name = Dm.text("\\proper the head of personnel's headset");
-        desc = "The headset of the guy who will one day be captain.";
+        name = Tt.obj_item_radio_headset_heads_hop.Text;
+        desc = Tt.obj_item_radio_headset_heads_hop__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_hop);
     }
 }
@@ -477,8 +478,8 @@ public partial class obj_item_radio_headset_heads_qm : obj_item_radio_headset_he
     // tg: code/game/objects/items/devices/radio/headset.dm:330
     public obj_item_radio_headset_heads_qm()
     {
-        name = Dm.text("\\proper the quartermaster's headset");
-        desc = "The headset of the guy who runs the cargo department.";
+        name = Tt.obj_item_radio_headset_heads_qm.Text;
+        desc = Tt.obj_item_radio_headset_heads_qm__desc.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_qm);
     }
 }
@@ -490,8 +491,8 @@ public partial class obj_item_radio_headset_headset_cargo : obj_item_radio_heads
     // tg: code/game/objects/items/devices/radio/headset.dm:335
     public obj_item_radio_headset_headset_cargo()
     {
-        name = "supply radio headset";
-        desc = "A headset used by the QM's slaves.";
+        name = Tt.obj_item_radio_headset_headset_cargo.Text;
+        desc = Tt.obj_item_radio_headset_headset_cargo__desc.Text;
         icon_state = "cargo_headset";
         worn_icon_state = "cargo_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_cargo);
@@ -505,8 +506,8 @@ public partial class obj_item_radio_headset_headset_cargo_mining
     // tg: code/game/objects/items/devices/radio/headset.dm:342
     public obj_item_radio_headset_headset_cargo_mining()
     {
-        name = "mining radio headset";
-        desc = "Headset used by shaft miners. It has a mining network uplink which allows the user to quickly transmit commands to their comrades and amplifies their voice in low-pressure environments.";
+        name = Tt.obj_item_radio_headset_headset_cargo_mining.Text;
+        desc = Tt.obj_item_radio_headset_headset_cargo_mining__desc.Text;
         icon_state = "mine_headset";
         worn_icon_state = "mine_headset";
         overlay_speaker_idle = "headset_up";
@@ -522,8 +523,8 @@ public partial class obj_item_radio_headset_headset_srv : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:365
     public obj_item_radio_headset_headset_srv()
     {
-        name = "service radio headset";
-        desc = "Headset used by the service staff, tasked with keeping the station full, happy and clean.";
+        name = Tt.obj_item_radio_headset_headset_srv.Text;
+        desc = Tt.obj_item_radio_headset_headset_srv__desc.Text;
         icon_state = "srv_headset";
         worn_icon_state = "srv_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_service);
@@ -537,8 +538,8 @@ public partial class obj_item_radio_headset_headset_cent : obj_item_radio_headse
     // tg: code/game/objects/items/devices/radio/headset.dm:372
     public obj_item_radio_headset_headset_cent()
     {
-        name = Dm.text("\\improper CentCom headset");
-        desc = "A headset used by the upper echelons of Nanotrasen.";
+        name = Tt.obj_item_radio_headset_headset_cent.Text;
+        desc = Tt.obj_item_radio_headset_headset_cent__desc.Text;
         icon_state = "cent_headset";
         worn_icon_state = "cent_headset";
         keyslot = typeof(obj_item_encryptionkey_headset_cent);
@@ -577,8 +578,8 @@ public partial class obj_item_radio_headset_headset_cent_alt
     // tg: code/game/objects/items/devices/radio/headset.dm:388
     public obj_item_radio_headset_headset_cent_alt()
     {
-        name = Dm.text("\\improper CentCom bowman headset");
-        desc = "A headset especially for emergency response personnel. Protects ears from flashbangs.";
+        name = Tt.obj_item_radio_headset_headset_cent_alt.Text;
+        desc = Tt.obj_item_radio_headset_headset_cent_alt__desc.Text;
         icon_state = "cent_headset_alt";
         worn_icon_state = "cent_headset_alt";
         keyslot2 = null;
@@ -607,7 +608,7 @@ public partial class obj_item_radio_headset_silicon_pai : obj_item_radio_headset
     // tg: code/game/objects/items/devices/radio/headset.dm:402
     public obj_item_radio_headset_silicon_pai()
     {
-        name = Dm.text("\\proper mini Integrated Subspace Transceiver");
+        name = Tt.obj_item_radio_headset_silicon_pai.Text;
         subspace_transmission = 0;
     }
 }
@@ -619,7 +620,7 @@ public partial class obj_item_radio_headset_silicon_ai : obj_item_radio_headset_
     // tg: code/game/objects/items/devices/radio/headset.dm:406
     public obj_item_radio_headset_silicon_ai()
     {
-        name = Dm.text("\\proper Integrated Subspace Transceiver");
+        name = Tt.obj_item_radio_headset_silicon_ai.Text;
         command = 1;
     }
 
@@ -638,7 +639,7 @@ public partial class obj_item_radio_headset_silicon_ai_evil
     // tg: code/game/objects/items/devices/radio/headset.dm:427
     public obj_item_radio_headset_silicon_ai_evil()
     {
-        name = Dm.text("\\proper Evil Integrated Subspace Transceiver");
+        name = Tt.obj_item_radio_headset_silicon_ai_evil.Text;
         command = 0;
     }
 
@@ -657,8 +658,8 @@ public partial class obj_item_radio_headset_silicon_human_ai
     // tg: code/game/objects/items/devices/radio/headset.dm:411
     public obj_item_radio_headset_silicon_human_ai()
     {
-        name = Dm.text("\\proper Disconnected Subspace Transceiver");
-        desc = "A headset that is rumored to be one day implanted into a brain in a jar directly.";
+        name = Tt.obj_item_radio_headset_silicon_human_ai.Text;
+        desc = Tt.obj_item_radio_headset_silicon_human_ai__desc.Text;
         icon_state = "rob_headset";
         worn_icon_state = "rob_headset";
         command = 1;
@@ -679,8 +680,8 @@ public partial class obj_item_radio_headset_abductor
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:518
     public obj_item_radio_headset_abductor()
     {
-        name = "alien headset";
-        desc = "An advanced alien headset designed to monitor communications of human space stations. Why does it have a microphone? No one knows.";
+        name = Tt.obj_item_radio_headset_abductor.Text;
+        desc = Tt.obj_item_radio_headset_abductor__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "abductor_headset";
         keyslot2 = typeof(obj_item_encryptionkey_heads_captain);
@@ -694,8 +695,8 @@ public partial class obj_item_radio_headset_psyker
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:213
     public obj_item_radio_headset_psyker()
     {
-        name = "psychic headset";
-        desc = "A headset designed to boost psychic waves. Protects ears from flashbangs.";
+        name = Tt.obj_item_radio_headset_psyker.Text;
+        desc = Tt.obj_item_radio_headset_psyker__desc.Text;
         icon_state = "psyker_headset";
         worn_icon_state = "syndie_headset";
         freerange = 1;
@@ -709,8 +710,8 @@ public partial class obj_item_radio_headset_psyker_seer
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:236
     public obj_item_radio_headset_psyker_seer()
     {
-        name = "psychic seer headset";
-        desc = "A psychic headset designed for the elite psyker seers.";
+        name = Tt.obj_item_radio_headset_psyker_seer.Text;
+        desc = Tt.obj_item_radio_headset_psyker_seer__desc.Text;
         icon_state = "med_headset_alt";
         worn_icon_state = "med_headset_alt";
         freerange = 1;
@@ -724,7 +725,7 @@ public partial class obj_item_radio_headset_chameleon : obj_item_radio_headset
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:350
     public obj_item_radio_headset_chameleon()
     {
-        name = "radio headset";
+        name = Tt.obj_item_radio_headset_chameleon.Text;
         action_slots = 16777215;
     }
 
@@ -749,8 +750,8 @@ public partial class obj_item_radio_intercom
     // tg: code/game/objects/items/devices/radio/intercom.dm:2
     public obj_item_radio_intercom()
     {
-        name = "station intercom";
-        desc = "A trusty station intercom, ready to spring into action even when the headsets go silent.";
+        name = Tt.obj_item_radio_intercom.Text;
+        desc = Tt.obj_item_radio_intercom__desc.Text;
         icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         icon_state = "intercom";
         anchored = 1;
@@ -783,8 +784,8 @@ public partial class obj_item_radio_intercom_prison
     // tg: code/game/objects/items/devices/radio/intercom.dm:26
     public obj_item_radio_intercom_prison()
     {
-        name = "receive-only intercom";
-        desc = "A station intercom. It looks like it has been modified to not broadcast.";
+        name = Tt.obj_item_radio_intercom_prison.Text;
+        desc = Tt.obj_item_radio_intercom_prison__desc.Text;
         icon_state = "intercom_prison";
         icon_off = "intercom_prison-p";
     }
@@ -856,8 +857,8 @@ public partial class obj_item_radio_intercom_chapel
     // tg: code/game/objects/items/devices/radio/intercom.dm:240
     public obj_item_radio_intercom_chapel()
     {
-        name = "Confessional intercom";
-        desc = "Talk through this... to confess your many sins. Conceals your voice, to keep them secret.";
+        name = Tt.obj_item_radio_intercom_chapel.Text;
+        desc = Tt.obj_item_radio_intercom_chapel__desc.Text;
         anonymize = 1;
         freqlock = 2;
     }
@@ -929,8 +930,8 @@ public partial class obj_item_radio_intercom_command : obj_item_radio_intercom
     // tg: code/game/objects/items/devices/radio/intercom.dm:252
     public obj_item_radio_intercom_command()
     {
-        name = "command intercom";
-        desc = "The command's special free-frequency intercom. It's a versatile tool that can be tuned to any frequency, granting you access to channels you're not supposed to be on. Plus, it comes equipped with a built-in voice amplifier for crystal-clear communication.";
+        name = Tt.obj_item_radio_intercom_command.Text;
+        desc = Tt.obj_item_radio_intercom_command__desc.Text;
         icon_state = "intercom_command";
         freerange = 1;
         command = 1;
@@ -1004,7 +1005,7 @@ public partial class obj_item_radio_intercom_interrogation
     // tg: code/game/objects/items/devices/radio/intercom.dm:261
     public obj_item_radio_intercom_interrogation()
     {
-        name = "interrogation intercom";
+        name = Tt.obj_item_radio_intercom_interrogation.Text;
         abstract_type = typeof(obj_item_radio_intercom_interrogation);
         freqlock = 1;
     }
@@ -1017,7 +1018,7 @@ public partial class obj_item_radio_intercom_interrogation_inside
     // tg: code/game/objects/items/devices/radio/intercom.dm:270
     public obj_item_radio_intercom_interrogation_inside()
     {
-        desc = "An intercom that broadcasts any ongoing interrogation to someone that's probably taking notes.";
+        desc = Tt.obj_item_radio_intercom_interrogation_inside__desc.Text;
     }
 }
 
@@ -1087,7 +1088,7 @@ public partial class obj_item_radio_intercom_interrogation_outside : obj_item_ra
     // tg: code/game/objects/items/devices/radio/intercom.dm:278
     public obj_item_radio_intercom_interrogation_outside()
     {
-        desc = "An intercom that allows communication with the inside of the interrogation room, while scrambling voices for \"privacy\".";
+        desc = Tt.obj_item_radio_intercom_interrogation_outside__desc.Text;
         anonymize = 1;
     }
 }
@@ -1158,8 +1159,8 @@ public partial class obj_item_radio_intercom_freerange : obj_item_radio_intercom
     // tg: code/game/objects/items/devices/radio/intercom.dm:283
     public obj_item_radio_intercom_freerange()
     {
-        name = "free-range intercom";
-        desc = "A special intercom that can be tuned to any frequency, bypassing encryption.";
+        name = Tt.obj_item_radio_intercom_freerange.Text;
+        desc = Tt.obj_item_radio_intercom_freerange__desc.Text;
         freerange = 1;
     }
 }
@@ -1171,7 +1172,7 @@ public partial class obj_item_radio_intercom_freerange_ai_core
     // tg: code/game/objects/items/devices/radio/intercom.dm:289
     public obj_item_radio_intercom_freerange_ai_core()
     {
-        name = Dm.text("\\improper AI free-range intercom");
+        name = Tt.obj_item_radio_intercom_freerange_ai_core.Text;
     }
 }
 
@@ -1300,8 +1301,8 @@ public partial class obj_item_radio_intercom_syndicate : obj_item_radio_intercom
     // tg: code/game/objects/items/devices/radio/intercom.dm:297
     public obj_item_radio_intercom_syndicate()
     {
-        name = "syndicate intercom";
-        desc = "Talk smack through this.";
+        name = Tt.obj_item_radio_intercom_syndicate.Text;
+        desc = Tt.obj_item_radio_intercom_syndicate__desc.Text;
         icon_state = "intercom_syndicate";
         command = 1;
         icon_off = "intercom_syndicate-p";
@@ -1316,8 +1317,8 @@ public partial class obj_item_radio_intercom_syndicate_freerange : obj_item_radi
     // tg: code/game/objects/items/devices/radio/intercom.dm:306
     public obj_item_radio_intercom_syndicate_freerange()
     {
-        name = "syndicate wide-band intercom";
-        desc = "A custom-made Syndicate-issue intercom used to transmit on all Nanotrasen frequencies. Particularly expensive.";
+        name = Tt.obj_item_radio_intercom_syndicate_freerange.Text;
+        desc = Tt.obj_item_radio_intercom_syndicate_freerange__desc.Text;
         freerange = 1;
     }
 }
@@ -1447,8 +1448,8 @@ public partial class obj_item_radio_intercom_mi13 : obj_item_radio_intercom
     // tg: code/game/objects/items/devices/radio/intercom.dm:311
     public obj_item_radio_intercom_mi13()
     {
-        name = "intercom";
-        desc = "Talk through this to talk to whoever is in this facility with you.";
+        name = Tt.obj_item_radio_intercom_mi13.Text;
+        desc = Tt.obj_item_radio_intercom_mi13__desc.Text;
         freerange = 1;
     }
 }
@@ -1519,8 +1520,8 @@ public partial class obj_item_radio_intercom_ai_private
     // tg: code/game/objects/items/devices/radio/intercom.dm:316
     public obj_item_radio_intercom_ai_private()
     {
-        name = Dm.text("\\improper AI private intercom");
-        desc = "An intercom primarily used for a private line directly to the station's AI.";
+        name = Tt.obj_item_radio_intercom_ai_private.Text;
+        desc = Tt.obj_item_radio_intercom_ai_private__desc.Text;
     }
 }
 
@@ -1594,7 +1595,7 @@ public partial class obj_item_radio_intercom_ai_private_freerange
     // tg: code/game/objects/items/devices/radio/intercom.dm:332
     public obj_item_radio_intercom_ai_private_freerange()
     {
-        desc = "An intercom primarily used for a private line directly to the station's AI. This one can be tuned to any frequency, bypassing encryption.";
+        desc = Tt.obj_item_radio_intercom_ai_private_freerange__desc.Text;
         freerange = 1;
     }
 }
@@ -1789,7 +1790,7 @@ public partial class obj_item_radio_intercom_departmental
     // tg: code/game/objects/items/devices/radio/intercom.dm:348
     public obj_item_radio_intercom_departmental()
     {
-        desc = "A station intercom primarily intended for speaking with members of a department.";
+        desc = Tt.obj_item_radio_intercom_departmental__desc.Text;
         keylock = 2;
         abstract_type = typeof(obj_item_radio_intercom_departmental);
     }
@@ -1802,7 +1803,7 @@ public partial class obj_item_radio_intercom_departmental_cargo : obj_item_radio
     // tg: code/game/objects/items/devices/radio/intercom.dm:367
     public obj_item_radio_intercom_departmental_cargo()
     {
-        name = "cargo intercom";
+        name = Tt.obj_item_radio_intercom_departmental_cargo.Text;
         keyslot = typeof(obj_item_encryptionkey_headset_cargo);
         stripe_color = "#956929";
     }
@@ -1874,7 +1875,7 @@ public partial class obj_item_radio_intercom_departmental_command : obj_item_rad
     // tg: code/game/objects/items/devices/radio/intercom.dm:372
     public obj_item_radio_intercom_departmental_command()
     {
-        name = "command intercom";
+        name = Tt.obj_item_radio_intercom_departmental_command.Text;
         keyslot = typeof(obj_item_encryptionkey_headset_com);
         stripe_color = "#486091";
     }
@@ -1946,7 +1947,7 @@ public partial class obj_item_radio_intercom_departmental_engineering : obj_item
     // tg: code/game/objects/items/devices/radio/intercom.dm:377
     public obj_item_radio_intercom_departmental_engineering()
     {
-        name = "engineering intercom";
+        name = Tt.obj_item_radio_intercom_departmental_engineering.Text;
         keyslot = typeof(obj_item_encryptionkey_headset_eng);
         stripe_color = "#EFB341";
     }
@@ -2018,7 +2019,7 @@ public partial class obj_item_radio_intercom_departmental_medical : obj_item_rad
     // tg: code/game/objects/items/devices/radio/intercom.dm:382
     public obj_item_radio_intercom_departmental_medical()
     {
-        name = "medical intercom";
+        name = Tt.obj_item_radio_intercom_departmental_medical.Text;
         keyslot = typeof(obj_item_encryptionkey_headset_med);
         stripe_color = "#52B4E9";
     }
@@ -2090,7 +2091,7 @@ public partial class obj_item_radio_intercom_departmental_science : obj_item_rad
     // tg: code/game/objects/items/devices/radio/intercom.dm:387
     public obj_item_radio_intercom_departmental_science()
     {
-        name = "science intercom";
+        name = Tt.obj_item_radio_intercom_departmental_science.Text;
         keyslot = typeof(obj_item_encryptionkey_headset_sci);
         stripe_color = "#D381C9";
     }
@@ -2162,7 +2163,7 @@ public partial class obj_item_radio_intercom_departmental_security : obj_item_ra
     // tg: code/game/objects/items/devices/radio/intercom.dm:392
     public obj_item_radio_intercom_departmental_security()
     {
-        name = "security intercom";
+        name = Tt.obj_item_radio_intercom_departmental_security.Text;
         keyslot = typeof(obj_item_encryptionkey_headset_sec);
         stripe_color = "#DE3A3A";
     }
@@ -2234,7 +2235,7 @@ public partial class obj_item_radio_intercom_departmental_service : obj_item_rad
     // tg: code/game/objects/items/devices/radio/intercom.dm:397
     public obj_item_radio_intercom_departmental_service()
     {
-        name = "service intercom";
+        name = Tt.obj_item_radio_intercom_departmental_service.Text;
         keyslot = typeof(obj_item_encryptionkey_headset_service);
         stripe_color = "#83ca41";
     }
@@ -2318,7 +2319,7 @@ public partial class obj_item_radio_intercom_departmental_head_ce : obj_item_rad
     // tg: code/game/objects/items/devices/radio/intercom.dm:407
     public obj_item_radio_intercom_departmental_head_ce()
     {
-        name = Dm.text("\\proper the chief engineer's intercom");
+        name = Tt.obj_item_radio_intercom_departmental_head_ce.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_ce);
         stripe_color = "#EFB341";
     }
@@ -2390,7 +2391,7 @@ public partial class obj_item_radio_intercom_departmental_head_cmo : obj_item_ra
     // tg: code/game/objects/items/devices/radio/intercom.dm:412
     public obj_item_radio_intercom_departmental_head_cmo()
     {
-        name = Dm.text("\\proper the chief medical officer's intercom");
+        name = Tt.obj_item_radio_intercom_departmental_head_cmo.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_cmo);
         stripe_color = "#52B4E9";
     }
@@ -2462,7 +2463,7 @@ public partial class obj_item_radio_intercom_departmental_head_hop : obj_item_ra
     // tg: code/game/objects/items/devices/radio/intercom.dm:417
     public obj_item_radio_intercom_departmental_head_hop()
     {
-        name = Dm.text("\\proper the head of personnel's intercom");
+        name = Tt.obj_item_radio_intercom_departmental_head_hop.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_hop);
         stripe_color = "#83ca41";
     }
@@ -2534,7 +2535,7 @@ public partial class obj_item_radio_intercom_departmental_head_hos : obj_item_ra
     // tg: code/game/objects/items/devices/radio/intercom.dm:422
     public obj_item_radio_intercom_departmental_head_hos()
     {
-        name = Dm.text("\\proper the head of security's intercom");
+        name = Tt.obj_item_radio_intercom_departmental_head_hos.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_hos);
         stripe_color = "#DE3A3A";
     }
@@ -2606,7 +2607,7 @@ public partial class obj_item_radio_intercom_departmental_head_qm : obj_item_rad
     // tg: code/game/objects/items/devices/radio/intercom.dm:427
     public obj_item_radio_intercom_departmental_head_qm()
     {
-        name = Dm.text("\\proper the quartermaster's intercom");
+        name = Tt.obj_item_radio_intercom_departmental_head_qm.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_qm);
         stripe_color = "#956929";
     }
@@ -2678,7 +2679,7 @@ public partial class obj_item_radio_intercom_departmental_head_rd : obj_item_rad
     // tg: code/game/objects/items/devices/radio/intercom.dm:432
     public obj_item_radio_intercom_departmental_head_rd()
     {
-        name = Dm.text("\\proper the research director's intercom");
+        name = Tt.obj_item_radio_intercom_departmental_head_rd.Text;
         keyslot = typeof(obj_item_encryptionkey_heads_rd);
         stripe_color = "#D381C9";
     }
@@ -2809,7 +2810,7 @@ public partial class obj_item_radio_borg
     // tg: code/game/objects/items/devices/radio/radio.dm:684
     public obj_item_radio_borg()
     {
-        name = "cyborg radio";
+        name = Tt.obj_item_radio_borg.Text;
         subspace_transmission = 1;
         subspace_switchable = 1;
         dog_fashion = null;
@@ -2847,7 +2848,7 @@ public partial class obj_item_radio_entertainment
     // tg: code/game/objects/items/devices/radio/radio.dm:715
     public obj_item_radio_entertainment()
     {
-        desc = "You should not hold this.";
+        desc = Tt.obj_item_radio_entertainment__desc.Text;
         canhear_range = 7;
         freerange = 1;
         freqlock = 1;
@@ -2874,8 +2875,8 @@ public partial class obj_item_radio_entertainment_speakers_physical : obj_item_r
     // tg: code/game/objects/items/devices/radio/radio.dm:744
     public obj_item_radio_entertainment_speakers_physical()
     {
-        name = "entertainment radio";
-        desc = "A portable one-way radio permanently tuned into entertainment frequency.";
+        name = Tt.obj_item_radio_entertainment_speakers_physical.Text;
+        desc = Tt.obj_item_radio_entertainment_speakers_physical__desc.Text;
         icon_state = "radio";
         inhand_icon_state = "radio";
         worn_icon_state = "radio";
@@ -2904,8 +2905,8 @@ public partial class obj_item_radio_entertainment_microphone_physical : obj_item
     // tg: code/game/objects/items/devices/radio/radio.dm:764
     public obj_item_radio_entertainment_microphone_physical()
     {
-        name = "microphone";
-        desc = "No comments.";
+        name = Tt.obj_item_radio_entertainment_microphone_physical.Text;
+        desc = Tt.obj_item_radio_entertainment_microphone_physical__desc.Text;
         icon = Dm.resource("icons/obj/service/broadcast.dmi");
         icon_state = "microphone";
         inhand_icon_state = "microphone";
@@ -2925,9 +2926,9 @@ public partial class obj_item_radio_weather_monitor
     public obj_item_radio_weather_monitor()
     {
         icon = Dm.resource("icons/obj/devices/miningradio.dmi");
-        name = "mining weather radio";
+        name = Tt.obj_item_radio_weather_monitor.Text;
         icon_state = "miningradio";
-        desc = "A weather radio designed for use in inhospitable environments. Gives audible warnings when storms approach. Has access to cargo channel.";
+        desc = Tt.obj_item_radio_weather_monitor__desc.Text;
         freqlock = 1;
         light_power = 1;
         light_range = 1.6f;

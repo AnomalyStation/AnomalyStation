@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_circuit_component;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_circuit_component
     // tg: code/modules/wiremod/core/component.dm:11
     public obj_item_circuit_component()
     {
-        name = "component";
+        name = Tt.obj_item_circuit_component.Text;
         icon = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         icon_state = "component";
         worn_icon = null;
@@ -70,7 +71,7 @@ public partial class obj_item_circuit_component_firealarm
     public obj_item_circuit_component_firealarm()
     {
         display_name = "Fire Alarm";
-        desc = "Allows you to interface with the Fire Alarm.";
+        desc = Tt.obj_item_circuit_component_firealarm__desc.Text;
     }
 }
 
@@ -92,7 +93,7 @@ public partial class obj_item_circuit_component_bluespace_launchpad
     public obj_item_circuit_component_bluespace_launchpad()
     {
         display_name = "Bluespace Launchpad";
-        desc = "Teleports anything to and from any location on the station. Doesn't use actual GPS coordinates, but rather offsets from the launchpad itself. Can only go as far as the launchpad can go, which depends on its parts.";
+        desc = Tt.obj_item_circuit_component_bluespace_launchpad__desc.Text;
     }
 }
 
@@ -107,7 +108,7 @@ public partial class obj_item_circuit_component_bluespace_launchpad_console
     public obj_item_circuit_component_bluespace_launchpad_console()
     {
         display_name = "Bluespace Launchpad Console";
-        desc = "Teleports anything to and from any location on the station. Doesn't use actual GPS coordinates, but rather offsets from the launchpad itself. Can only go as far as the launchpad can go, which depends on its parts.";
+        desc = Tt.obj_item_circuit_component_bluespace_launchpad_console__desc.Text;
     }
 }
 
@@ -123,7 +124,7 @@ public partial class obj_item_circuit_component_light_switch
     public obj_item_circuit_component_light_switch()
     {
         display_name = "Light Switch";
-        desc = "Allows to control the lights of an area.";
+        desc = Tt.obj_item_circuit_component_light_switch__desc.Text;
         circuit_flags = 1;
     }
 }
@@ -140,7 +141,7 @@ public partial class obj_item_circuit_component_quantumpad
     public obj_item_circuit_component_quantumpad()
     {
         display_name = "Quantum Pad";
-        desc = "A bluespace quantum-linked telepad used for teleporting objects to other quantum pads.";
+        desc = Tt.obj_item_circuit_component_quantumpad__desc.Text;
         circuit_flags = 1;
     }
 }
@@ -161,7 +162,7 @@ public partial class obj_item_circuit_component_status_display
     public obj_item_circuit_component_status_display()
     {
         display_name = "Status Display";
-        desc = "Output text and pictures to a status display.";
+        desc = Tt.obj_item_circuit_component_status_display__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -189,7 +190,7 @@ public partial class obj_item_circuit_component_vitals_monitor
     public obj_item_circuit_component_vitals_monitor()
     {
         display_name = "Vitals Monitor";
-        desc = "Allows you to interface with a vitals monitor to read a patient's status.";
+        desc = Tt.obj_item_circuit_component_vitals_monitor__desc.Text;
     }
 }
 
@@ -206,7 +207,7 @@ public partial class obj_item_circuit_component_advanced_camera
     public obj_item_circuit_component_advanced_camera()
     {
         display_name = "Advanced Camera Console";
-        desc = "Gets the position being viewed through the console.";
+        desc = Tt.obj_item_circuit_component_advanced_camera__desc.Text;
     }
 }
 
@@ -227,7 +228,7 @@ public partial class obj_item_circuit_component_advanced_camera_intercept
     public obj_item_circuit_component_advanced_camera_intercept()
     {
         display_name = "Advanced Camera Target Intercept";
-        desc = "Allows the user to target an entity or position with the console.";
+        desc = Tt.obj_item_circuit_component_advanced_camera_intercept__desc.Text;
     }
 }
 
@@ -242,7 +243,7 @@ public partial class obj_item_circuit_component_medical_console_data
     public obj_item_circuit_component_medical_console_data()
     {
         display_name = "Crew Monitoring Data";
-        desc = "Outputs the medical statuses of people on the crew monitoring computer, where it can then be filtered with a Select Query component.";
+        desc = Tt.obj_item_circuit_component_medical_console_data__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -263,7 +264,7 @@ public partial class obj_item_circuit_component_teleporter_control_console
     public obj_item_circuit_component_teleporter_control_console()
     {
         display_name = "Teleporter Control Console";
-        desc = "Used to control a linked teleportation Hub and Station.";
+        desc = Tt.obj_item_circuit_component_teleporter_control_console__desc.Text;
         circuit_flags = 2;
     }
 }
@@ -280,7 +281,7 @@ public partial class obj_item_circuit_component_arrest_console_data
     public obj_item_circuit_component_arrest_console_data()
     {
         display_name = "Security Records Data";
-        desc = "Outputs the security records data, where it can then be filtered with a Select Query component";
+        desc = Tt.obj_item_circuit_component_arrest_console_data__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -299,7 +300,7 @@ public partial class obj_item_circuit_component_arrest_console_arrest
     public obj_item_circuit_component_arrest_console_arrest()
     {
         display_name = "Security Records Set Status";
-        desc = "Receives a table to use to set people's arrest status. Table should be from the security records data component. If New Status port isn't set, the status will be decided by the options.";
+        desc = Tt.obj_item_circuit_component_arrest_console_arrest__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -315,7 +316,7 @@ public partial class obj_item_circuit_component_reflector
     public obj_item_circuit_component_reflector()
     {
         display_name = "Reflector";
-        desc = "Allows you to adjust the angle of a reflector.";
+        desc = Tt.obj_item_circuit_component_reflector__desc.Text;
         circuit_flags = 1;
     }
 }
@@ -337,7 +338,7 @@ public partial class obj_item_circuit_component_holo_signboard
     public obj_item_circuit_component_holo_signboard()
     {
         display_name = "Holographic Signboard";
-        desc = "Output text to a signboard, insert <br> in the message field to linebreak. Set the color to 0, 0, 0 to reset to default.";
+        desc = Tt.obj_item_circuit_component_holo_signboard__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -358,7 +359,7 @@ public partial class obj_item_circuit_component_air_alarm_general
     public obj_item_circuit_component_air_alarm_general()
     {
         display_name = "Air Alarm";
-        desc = "Outputs basic information that the air alarm has recorded";
+        desc = Tt.obj_item_circuit_component_air_alarm_general__desc.Text;
     }
 }
 
@@ -386,7 +387,7 @@ public partial class obj_item_circuit_component_air_alarm
     public obj_item_circuit_component_air_alarm()
     {
         display_name = "Air Alarm Core Control";
-        desc = "Controls levels of gases and their temperature as well as all vents and scrubbers in the room.";
+        desc = Tt.obj_item_circuit_component_air_alarm__desc.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_circuit.dm:123
@@ -443,7 +444,7 @@ public partial class obj_item_circuit_component_air_alarm_scrubbers
     public obj_item_circuit_component_air_alarm_scrubbers()
     {
         display_name = "Air Alarm Scrubber Core Control";
-        desc = "Controls the scrubbers in the room.";
+        desc = Tt.obj_item_circuit_component_air_alarm_scrubbers__desc.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_circuit.dm:276
@@ -505,7 +506,7 @@ public partial class obj_item_circuit_component_air_alarm_vents
     public obj_item_circuit_component_air_alarm_vents()
     {
         display_name = "Air Alarm Vent Core Control";
-        desc = "Controls the vents in the room.";
+        desc = Tt.obj_item_circuit_component_air_alarm_vents__desc.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_circuit.dm:496
@@ -557,7 +558,7 @@ public partial class obj_item_circuit_component_atmos_pump
     public obj_item_circuit_component_atmos_pump()
     {
         display_name = "Atmospheric Binary Pump";
-        desc = "The interface for communicating with a pump.";
+        desc = Tt.obj_item_circuit_component_atmos_pump__desc.Text;
     }
 }
 
@@ -576,7 +577,7 @@ public partial class obj_item_circuit_component_digital_valve
     public obj_item_circuit_component_digital_valve()
     {
         display_name = "Digital Valve";
-        desc = "The interface for communicating with a digital valve.";
+        desc = Tt.obj_item_circuit_component_digital_valve__desc.Text;
     }
 }
 
@@ -601,7 +602,7 @@ public partial class obj_item_circuit_component_atmos_volume_pump
     public obj_item_circuit_component_atmos_volume_pump()
     {
         display_name = "Atmospheric Volume Pump";
-        desc = "The interface for communicating with a volume pump.";
+        desc = Tt.obj_item_circuit_component_atmos_volume_pump__desc.Text;
     }
 }
 
@@ -618,7 +619,7 @@ public partial class obj_item_circuit_component_atmos_meter
     public obj_item_circuit_component_atmos_meter()
     {
         display_name = "Atmospheric Meter";
-        desc = "Allows to read the pressure and temperature of the pipenet.";
+        desc = Tt.obj_item_circuit_component_atmos_meter__desc.Text;
     }
 }
 
@@ -634,7 +635,7 @@ public partial class obj_item_circuit_component_slime_processor
     public obj_item_circuit_component_slime_processor()
     {
         display_name = "Slime Processor";
-        desc = "Allows to activate process and get the amount of processor contents.";
+        desc = Tt.obj_item_circuit_component_slime_processor__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -662,7 +663,7 @@ public partial class obj_item_circuit_component_hydroponics
     public obj_item_circuit_component_hydroponics()
     {
         display_name = "Hydropnics Tray";
-        desc = "Automate the means of botanical production. Trigger to toggle auto-grow.";
+        desc = Tt.obj_item_circuit_component_hydroponics__desc.Text;
         circuit_flags = 1;
     }
 }
@@ -692,7 +693,7 @@ public partial class obj_item_circuit_component_synth
     public obj_item_circuit_component_synth()
     {
         display_name = "Synthesizer";
-        desc = "An advanced electronic synthesizer that can be used as various instruments.";
+        desc = Tt.obj_item_circuit_component_synth__desc.Text;
     }
 }
 
@@ -704,7 +705,7 @@ public partial class obj_item_circuit_component_synth_headphones : obj_item_circ
     public obj_item_circuit_component_synth_headphones()
     {
         display_name = "Headphones";
-        desc = "An advanced electronic device that plays music into your ears.";
+        desc = Tt.obj_item_circuit_component_synth_headphones__desc.Text;
     }
 }
 
@@ -727,7 +728,7 @@ public partial class obj_item_circuit_component_modpc
     public obj_item_circuit_component_modpc()
     {
         display_name = "Modular Computer";
-        desc = "Circuit for basic functions of a modular computer.";
+        desc = Tt.obj_item_circuit_component_modpc__desc.Text;
     }
 }
 
@@ -744,7 +745,7 @@ public partial class obj_item_circuit_component_mod_program
     public obj_item_circuit_component_mod_program()
     {
         display_name = "Abstract Modular Program";
-        desc = "I've spent lot of time thinking how to get this to work. If you see this, I either failed or someone else did, so report it.";
+        desc = Tt.obj_item_circuit_component_mod_program__desc.Text;
     }
 }
 
@@ -991,7 +992,7 @@ public partial class obj_item_circuit_component_conveyor_switch
     public obj_item_circuit_component_conveyor_switch()
     {
         display_name = "Conveyor Switch";
-        desc = "Allows to control connected conveyor belts.";
+        desc = Tt.obj_item_circuit_component_conveyor_switch__desc.Text;
     }
 }
 
@@ -1007,7 +1008,7 @@ public partial class obj_item_circuit_component_variable
     public obj_item_circuit_component_variable()
     {
         display_name = "Abstract Variable Component";
-        desc = "You shouldn't be seeing this.";
+        desc = Tt.obj_item_circuit_component_variable__desc.Text;
         circuit_size = 0;
     }
 }
@@ -1033,7 +1034,7 @@ public partial class obj_item_circuit_component_variable_assoc_list_list_remove
     public obj_item_circuit_component_variable_assoc_list_list_remove()
     {
         display_name = "Associative List Remove";
-        desc = "Removes a key from an associative list variable.";
+        desc = Tt.obj_item_circuit_component_variable_assoc_list_list_remove__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -1052,7 +1053,7 @@ public partial class obj_item_circuit_component_variable_assoc_list_list_set
     public obj_item_circuit_component_variable_assoc_list_list_set()
     {
         display_name = "Associative List Set";
-        desc = "Sets a string key on an associative list to a specific value.";
+        desc = Tt.obj_item_circuit_component_variable_assoc_list_list_set__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -1082,7 +1083,7 @@ public partial class obj_item_circuit_component_variable_list_listadd
     public obj_item_circuit_component_variable_list_listadd()
     {
         display_name = "List Add";
-        desc = "Adds an element to a list variable.";
+        desc = Tt.obj_item_circuit_component_variable_list_listadd__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -1096,7 +1097,7 @@ public partial class obj_item_circuit_component_variable_list_listclear
     public obj_item_circuit_component_variable_list_listclear()
     {
         display_name = "List Clear";
-        desc = "Clears a list variable.";
+        desc = Tt.obj_item_circuit_component_variable_list_listclear__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -1112,7 +1113,7 @@ public partial class obj_item_circuit_component_variable_list_listremove
     public obj_item_circuit_component_variable_list_listremove()
     {
         display_name = "List Remove";
-        desc = "Removes an element from a list variable.";
+        desc = Tt.obj_item_circuit_component_variable_list_listremove__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -1128,7 +1129,7 @@ public partial class obj_item_circuit_component_variable_getter
     public obj_item_circuit_component_variable_getter()
     {
         display_name = "Variable Getter";
-        desc = "A component that gets a variable globally on the circuit.";
+        desc = Tt.obj_item_circuit_component_variable_getter__desc.Text;
         should_listen = 1;
         circuit_size = 0;
     }
@@ -1144,7 +1145,7 @@ public partial class obj_item_circuit_component_variable_setter
     public obj_item_circuit_component_variable_setter()
     {
         display_name = "Variable Setter";
-        desc = "A component that sets a variable globally on the circuit.";
+        desc = Tt.obj_item_circuit_component_variable_setter__desc.Text;
         circuit_size = 0;
     }
 }
@@ -1157,7 +1158,7 @@ public partial class obj_item_circuit_component_variable_setter_trigger : obj_it
     public obj_item_circuit_component_variable_setter_trigger()
     {
         display_name = "Trigger Variable Setter";
-        desc = "A component that sets a variable globally on the circuit. This one requires input signals and also provides an output signal";
+        desc = Tt.obj_item_circuit_component_variable_setter_trigger__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -1191,7 +1192,7 @@ public partial class obj_item_circuit_component_compare_health_state
     public obj_item_circuit_component_compare_health_state()
     {
         display_name = "Compare Health State";
-        desc = "A component that compares the health state of an organism, and returns true or false.";
+        desc = Tt.obj_item_circuit_component_compare_health_state__desc.Text;
         category = "Entity";
     }
 }
@@ -1208,7 +1209,7 @@ public partial class obj_item_circuit_component_compare_access
     public obj_item_circuit_component_compare_access()
     {
         display_name = "Access Checker";
-        desc = "Performs a basic comparison between two lists of strings, with additional functions that help in using it to check access on IDs.";
+        desc = Tt.obj_item_circuit_component_compare_access__desc.Text;
         category = "ID";
     }
 
@@ -1233,7 +1234,7 @@ public partial class obj_item_circuit_component_compare_comparison
     public obj_item_circuit_component_compare_comparison()
     {
         display_name = "Comparison";
-        desc = "A component that compares two objects.";
+        desc = Tt.obj_item_circuit_component_compare_comparison__desc.Text;
         category = "Math";
     }
 }
@@ -1249,7 +1250,7 @@ public partial class obj_item_circuit_component_compare_logic
     public obj_item_circuit_component_compare_logic()
     {
         display_name = "Logic";
-        desc = "A component with 'and' and 'or' capabilities.";
+        desc = Tt.obj_item_circuit_component_compare_logic__desc.Text;
         category = "Math";
     }
 
@@ -1274,7 +1275,7 @@ public partial class obj_item_circuit_component_compare_toggle
     public obj_item_circuit_component_compare_toggle()
     {
         display_name = "Toggle";
-        desc = "A component that toggles between on and off when triggered. All input ports (except for set toggle) will trigger the component.";
+        desc = Tt.obj_item_circuit_component_compare_toggle__desc.Text;
         category = "Math";
     }
 }
@@ -1290,7 +1291,7 @@ public partial class obj_item_circuit_component_compare_contains
     public obj_item_circuit_component_compare_contains()
     {
         display_name = "String Contains";
-        desc = "Checks if a string contains a word/letter";
+        desc = Tt.obj_item_circuit_component_compare_contains__desc.Text;
         category = "String";
     }
 }
@@ -1305,7 +1306,7 @@ public partial class obj_item_circuit_component_compare_contains_replace
     public obj_item_circuit_component_compare_contains_replace()
     {
         display_name = "String Replace";
-        desc = "Replace any instance of a word/letter in a string with another";
+        desc = Tt.obj_item_circuit_component_compare_contains_replace__desc.Text;
         result_port_type = "string";
     }
 }
@@ -1321,7 +1322,7 @@ public partial class obj_item_circuit_component_compare_typecheck
     public obj_item_circuit_component_compare_typecheck()
     {
         display_name = "Typecheck";
-        desc = "A component that checks the type of its input.";
+        desc = Tt.obj_item_circuit_component_compare_typecheck__desc.Text;
         category = "Utility";
     }
 }
@@ -1340,7 +1341,7 @@ public partial class obj_item_circuit_component_module
     public obj_item_circuit_component_module()
     {
         display_name = "Module";
-        desc = "A component that has other components within it, acting like a function. Use it in your hand to control the amount of input and output ports it has, as well as being able to access the integrated circuit contained inside.";
+        desc = Tt.obj_item_circuit_component_module__desc.Text;
         category = "Abstract";
     }
 
@@ -1363,7 +1364,7 @@ public partial class obj_item_circuit_component_module_input
     public obj_item_circuit_component_module_input()
     {
         display_name = "Input";
-        desc = "A component that receives data from the module it is attached to";
+        desc = Tt.obj_item_circuit_component_module_input__desc.Text;
         removable = 0;
     }
 }
@@ -1378,7 +1379,7 @@ public partial class obj_item_circuit_component_module_output
     public obj_item_circuit_component_module_output()
     {
         display_name = "Output";
-        desc = "A component that outputs data to the module it is attached to.";
+        desc = Tt.obj_item_circuit_component_module_output__desc.Text;
         removable = 0;
     }
 }
@@ -1400,7 +1401,7 @@ public partial class obj_item_circuit_component_camera
     public obj_item_circuit_component_camera()
     {
         display_name = "Camera";
-        desc = "A polaroid camera that takes pictures when triggered. The picture coordinate ports are relative to the position of the camera.";
+        desc = Tt.obj_item_circuit_component_camera__desc.Text;
         circuit_flags = 1;
     }
 }
@@ -1419,7 +1420,7 @@ public partial class obj_item_circuit_component_equipment_action
     public obj_item_circuit_component_equipment_action()
     {
         display_name = "Equipment Action";
-        desc = "Represents an action the user can take when using supported shells.";
+        desc = Tt.obj_item_circuit_component_equipment_action__desc.Text;
     }
 
     // tg: code/modules/wiremod/components/action/equpiment_action.dm:4
@@ -1445,7 +1446,7 @@ public partial class obj_item_circuit_component_laserpointer
     public obj_item_circuit_component_laserpointer()
     {
         display_name = "Laser Pointer";
-        desc = "A component that shines a high powered light at a target.";
+        desc = Tt.obj_item_circuit_component_laserpointer__desc.Text;
         category = "Action";
         circuit_flags = 3;
     }
@@ -1468,7 +1469,7 @@ public partial class obj_item_circuit_component_light
     public obj_item_circuit_component_light()
     {
         display_name = "Light";
-        desc = "A component that emits a light of a specific brightness and colour. Requires a shell.";
+        desc = Tt.obj_item_circuit_component_light__desc.Text;
         category = "Action";
     }
 }
@@ -1500,7 +1501,7 @@ public partial class obj_item_circuit_component_mmi
     public obj_item_circuit_component_mmi()
     {
         display_name = "Man-Machine Interface";
-        desc = "A component that allows an MMI or B.O.R.I.S. module to be inserted into the shell, allowing a brain or artificial intelligence to output signals.";
+        desc = Tt.obj_item_circuit_component_mmi__desc.Text;
         category = "Action";
         circuit_flags = 32;
     }
@@ -1528,7 +1529,7 @@ public partial class obj_item_circuit_component_pathfind
     public obj_item_circuit_component_pathfind()
     {
         display_name = "Pathfinder";
-        desc = "When triggered, the next step to the target's location as an entity. This can be used with the direction component and the drone shell to make it move on its own. The Id Card input port is for considering ID access when pathing, it does not give the shell actual access.";
+        desc = Tt.obj_item_circuit_component_pathfind__desc.Text;
         category = "Action";
         circuit_flags = 3;
     }
@@ -1544,7 +1545,7 @@ public partial class obj_item_circuit_component_pull
     public obj_item_circuit_component_pull()
     {
         display_name = "Start Pulling";
-        desc = "A component that can force the shell to pull entities. Only works for drone shells.";
+        desc = Tt.obj_item_circuit_component_pull__desc.Text;
         category = "Action";
         circuit_flags = 3;
     }
@@ -1567,7 +1568,7 @@ public partial class obj_item_circuit_component_radio
     public obj_item_circuit_component_radio()
     {
         display_name = "Radio";
-        desc = "A component that can listen and send frequencies. If set to private, the component will only receive signals from other components attached to circuitboards with the same owner id.";
+        desc = Tt.obj_item_circuit_component_radio__desc.Text;
         category = "Action";
     }
 }
@@ -1590,7 +1591,7 @@ public partial class obj_item_circuit_component_soundemitter
     public obj_item_circuit_component_soundemitter()
     {
         display_name = "Sound Emitter";
-        desc = "A component that emits a sound when it receives an input. The frequency is a multiplier which determines the speed at which the sound is played";
+        desc = Tt.obj_item_circuit_component_soundemitter__desc.Text;
         category = "Action";
         circuit_flags = 3;
     }
@@ -1608,7 +1609,7 @@ public partial class obj_item_circuit_component_speech
     public obj_item_circuit_component_speech()
     {
         display_name = "Speech";
-        desc = "A component that sends a message. Requires a shell.";
+        desc = Tt.obj_item_circuit_component_speech__desc.Text;
         category = "Action";
         circuit_flags = 3;
     }
@@ -1630,7 +1631,7 @@ public partial class obj_item_circuit_component_begin_animation
     public obj_item_circuit_component_begin_animation()
     {
         display_name = "Begin Animation";
-        desc = "Begins an animation on the target. Create animation steps by chaining \"Animation Step\" components off of the \"Perform Animation\" port.";
+        desc = Tt.obj_item_circuit_component_begin_animation__desc.Text;
         category = "Admin";
         circuit_flags = 23;
     }
@@ -1649,7 +1650,7 @@ public partial class obj_item_circuit_component_animation_step
     public obj_item_circuit_component_animation_step()
     {
         display_name = "Animation Step";
-        desc = "Perform a single animation step. The input of this component should be connected, directly or indirectly, to the \"Perform Animation\" port of a \"Begin Animation\" component.";
+        desc = Tt.obj_item_circuit_component_animation_step__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1668,7 +1669,7 @@ public partial class obj_item_circuit_component_filter_helper
     public obj_item_circuit_component_filter_helper()
     {
         display_name = "Filter Parameter Helper";
-        desc = "Constructs a list of filter parameters from the inputs.";
+        desc = Tt.obj_item_circuit_component_filter_helper__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1696,7 +1697,7 @@ public partial class obj_item_circuit_component_filter_adder
     public obj_item_circuit_component_filter_adder()
     {
         display_name = "Add Filter";
-        desc = "Adds a filter to the target atom.";
+        desc = Tt.obj_item_circuit_component_filter_adder__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1720,7 +1721,7 @@ public partial class obj_item_circuit_component_filter_remover
     public obj_item_circuit_component_filter_remover()
     {
         display_name = "Filter Remover";
-        desc = "Removes the specified filter from the target.";
+        desc = Tt.obj_item_circuit_component_filter_remover__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1740,7 +1741,7 @@ public partial class obj_item_circuit_component_bitflag_helper
     {
         display_name = "Animation & Filter Bitflag Helper";
         category = "Admin";
-        desc = "Allows you to construct bitflags for BYOND animation and filter parameters without having to manually search for the corresponding values.";
+        desc = Tt.obj_item_circuit_component_bitflag_helper__desc.Text;
         circuit_flags = 7;
     }
 
@@ -1766,7 +1767,7 @@ public partial class obj_item_circuit_component_get_variable
     public obj_item_circuit_component_get_variable()
     {
         display_name = "Get Variable";
-        desc = "A component that gets a variable on an object.";
+        desc = Tt.obj_item_circuit_component_get_variable__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1787,7 +1788,7 @@ public partial class obj_item_circuit_component_input_request
     public obj_item_circuit_component_input_request()
     {
         display_name = "Input Request";
-        desc = "Converts a string into a typepath. Useful for adding components.";
+        desc = Tt.obj_item_circuit_component_input_request__desc.Text;
         category = "Admin";
         circuit_flags = 5;
     }
@@ -1808,7 +1809,7 @@ public partial class obj_item_circuit_component_proccall
     public obj_item_circuit_component_proccall()
     {
         display_name = "Proc Call";
-        desc = "A component that calls a proc on an object.";
+        desc = Tt.obj_item_circuit_component_proccall__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1833,7 +1834,7 @@ public partial class obj_item_circuit_component_save_shell
     public obj_item_circuit_component_save_shell()
     {
         display_name = "Save Shell";
-        desc = "A component that saves a shell.";
+        desc = Tt.obj_item_circuit_component_save_shell__desc.Text;
         category = "Admin";
         circuit_flags = 4;
     }
@@ -1850,7 +1851,7 @@ public partial class obj_item_circuit_component_sdql_operation : obj_item_circui
     public obj_item_circuit_component_sdql_operation()
     {
         display_name = "SDQL Operation";
-        desc = "A component that performs an SDQL operation when invoked.";
+        desc = Tt.obj_item_circuit_component_sdql_operation__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1869,7 +1870,7 @@ public partial class obj_item_circuit_component_set_variable
     public obj_item_circuit_component_set_variable()
     {
         display_name = "Set Variable";
-        desc = "A component that sets a variable on an object.";
+        desc = Tt.obj_item_circuit_component_set_variable__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1888,7 +1889,7 @@ public partial class obj_item_circuit_component_spawn_atom
     public obj_item_circuit_component_spawn_atom()
     {
         display_name = "Spawn Atom";
-        desc = "Spawns an atom at a desired location";
+        desc = Tt.obj_item_circuit_component_spawn_atom__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1905,7 +1906,7 @@ public partial class obj_item_circuit_component_to_type
     public obj_item_circuit_component_to_type()
     {
         display_name = "String To Type";
-        desc = "Converts a string into a typepath. Useful for adding components.";
+        desc = Tt.obj_item_circuit_component_to_type__desc.Text;
         category = "Admin";
         circuit_flags = 7;
     }
@@ -1936,7 +1937,7 @@ public partial class obj_item_circuit_component_signal_handler
     public obj_item_circuit_component_signal_handler()
     {
         display_name = "Signal Handler";
-        desc = "A component that listens for signals on an object.";
+        desc = Tt.obj_item_circuit_component_signal_handler__desc.Text;
         category = "Admin";
         circuit_flags = 20;
     }
@@ -1968,7 +1969,7 @@ public partial class obj_item_circuit_component_direction
     public obj_item_circuit_component_direction()
     {
         display_name = "Get Direction";
-        desc = "A component that returns the direction of itself and an entity.";
+        desc = Tt.obj_item_circuit_component_direction__desc.Text;
         category = "Entity";
         circuit_flags = 3;
     }
@@ -1986,7 +1987,7 @@ public partial class obj_item_circuit_component_gps
     public obj_item_circuit_component_gps()
     {
         display_name = "Internal GPS";
-        desc = "A component that returns the xyz co-ordinates of itself.";
+        desc = Tt.obj_item_circuit_component_gps__desc.Text;
         category = "Entity";
         circuit_flags = 3;
     }
@@ -2008,7 +2009,7 @@ public partial class obj_item_circuit_component_health
     public obj_item_circuit_component_health()
     {
         display_name = "Get Health";
-        desc = "A component that returns the health of an organism.";
+        desc = Tt.obj_item_circuit_component_health__desc.Text;
         category = "Entity";
         circuit_flags = 3;
     }
@@ -2029,7 +2030,7 @@ public partial class obj_item_circuit_component_hear
     public obj_item_circuit_component_hear()
     {
         display_name = "Voice Activator";
-        desc = "A component that listens for messages. Requires a shell.";
+        desc = Tt.obj_item_circuit_component_hear__desc.Text;
         category = "Entity";
     }
 }
@@ -2047,7 +2048,7 @@ public partial class obj_item_circuit_component_matscanner
     public obj_item_circuit_component_matscanner()
     {
         display_name = "Material Scanner";
-        desc = "Outputs the material composition of the inputted entity.";
+        desc = Tt.obj_item_circuit_component_matscanner__desc.Text;
         category = "Entity";
         circuit_flags = 3;
     }
@@ -2068,7 +2069,7 @@ public partial class obj_item_circuit_component_pinpointer
     public obj_item_circuit_component_pinpointer()
     {
         display_name = "Proximity Pinpointer";
-        desc = "A component that returns the xyz co-ordinates of its entity input, as long as its in view.";
+        desc = Tt.obj_item_circuit_component_pinpointer__desc.Text;
         category = "Entity";
         circuit_flags = 3;
     }
@@ -2086,7 +2087,7 @@ public partial class obj_item_circuit_component_reagentscanner
     public obj_item_circuit_component_reagentscanner()
     {
         display_name = "Reagents Scanner";
-        desc = "Outputs the reagents found inside the inputted entity.";
+        desc = Tt.obj_item_circuit_component_reagentscanner__desc.Text;
         category = "Entity";
         circuit_flags = 3;
     }
@@ -2118,7 +2119,7 @@ public partial class obj_item_circuit_component_remotecam
     public obj_item_circuit_component_remotecam()
     {
         display_name = "Camera Abstract Type";
-        desc = "This is the abstract parent type - do not use this directly!";
+        desc = Tt.obj_item_circuit_component_remotecam__desc.Text;
         category = "Entity";
         circuit_flags = 64;
     }
@@ -2134,7 +2135,7 @@ public partial class obj_item_circuit_component_remotecam_bci
     public obj_item_circuit_component_remotecam_bci()
     {
         display_name = "BCI Camera";
-        desc = "Digitizes user's sight for surveillance-on-the-go. User must have fully functional eyes for digitizer to work. Camera range input is either 0 (near) or 1 (far). Network field is used for camera network.";
+        desc = Tt.obj_item_circuit_component_remotecam_bci__desc.Text;
         category = "BCI";
         camera_prefix = "BCI";
         camera_signal_move_override = 1;
@@ -2156,7 +2157,7 @@ public partial class obj_item_circuit_component_remotecam_drone
     public obj_item_circuit_component_remotecam_drone()
     {
         display_name = "Remote Camera";
-        desc = "Capture the surrounding environment for surveillance-on-the-go. Camera range input is either 0 (near) or 1 (far). Network field is used for camera network.";
+        desc = Tt.obj_item_circuit_component_remotecam_drone__desc.Text;
         camera_prefix = "Drone";
     }
 }
@@ -2169,7 +2170,7 @@ public partial class obj_item_circuit_component_remotecam_airlock
     public obj_item_circuit_component_remotecam_airlock()
     {
         display_name = "Peephole Camera";
-        desc = "A peephole camera that captures both sides of the airlock. Network field is used for camera network.";
+        desc = Tt.obj_item_circuit_component_remotecam_airlock__desc.Text;
         camera_prefix = "Airlock";
         camera_range_settable = 0;
         current_camera_range = 0;
@@ -2184,7 +2185,7 @@ public partial class obj_item_circuit_component_remotecam_polaroid
     public obj_item_circuit_component_remotecam_polaroid()
     {
         display_name = "Camera Stream Add-On";
-        desc = "Relays a polaroid camera's feed as a digital stream for surveillance-on-the-go. The camera stream will not work if stored inside of a container like a backpack/box. Network field is used for camera network.";
+        desc = Tt.obj_item_circuit_component_remotecam_polaroid__desc.Text;
         camera_prefix = "Polaroid";
         camera_range_settable = 0;
         current_camera_range = 0;
@@ -2202,7 +2203,7 @@ public partial class obj_item_circuit_component_self
     public obj_item_circuit_component_self()
     {
         display_name = "Self";
-        desc = "A component that returns the current shell.";
+        desc = Tt.obj_item_circuit_component_self__desc.Text;
         category = "Entity";
     }
 }
@@ -2218,7 +2219,7 @@ public partial class obj_item_circuit_component_species
     public obj_item_circuit_component_species()
     {
         display_name = "Get Species";
-        desc = "A component that returns the species of its input.";
+        desc = Tt.obj_item_circuit_component_species__desc.Text;
         category = "Entity";
         circuit_flags = 3;
     }
@@ -2236,7 +2237,7 @@ public partial class obj_item_circuit_component_install_detector
     public obj_item_circuit_component_install_detector()
     {
         display_name = "Install Detector";
-        desc = "A component that detects when the circuit is installed or removed from its user.";
+        desc = Tt.obj_item_circuit_component_install_detector__desc.Text;
         category = "Entity";
     }
 
@@ -2260,7 +2261,7 @@ public partial class obj_item_circuit_component_reagent_injector
     public obj_item_circuit_component_reagent_injector()
     {
         display_name = "Reagent Injector";
-        desc = "A component that can inject reagents from the circuit's reagent storage.";
+        desc = Tt.obj_item_circuit_component_reagent_injector__desc.Text;
         category = "Entity";
         circuit_flags = 64;
     }
@@ -2288,7 +2289,7 @@ public partial class obj_item_circuit_component_thought_listener
     public obj_item_circuit_component_thought_listener()
     {
         display_name = "Thought Listener";
-        desc = "A component that allows the user to input a string using their mind. Requires a BCI shell.";
+        desc = Tt.obj_item_circuit_component_thought_listener__desc.Text;
         category = "BCI";
         circuit_flags = 1;
     }
@@ -2314,7 +2315,7 @@ public partial class obj_item_circuit_component_vox
     public obj_item_circuit_component_vox()
     {
         display_name = "VOX Announcement";
-        desc = "A component that plays a local VOX Announcement for the user. Requires a BCI shell.";
+        desc = Tt.obj_item_circuit_component_vox__desc.Text;
         category = "BCI";
         circuit_flags = 1;
     }
@@ -2346,7 +2347,7 @@ public partial class obj_item_circuit_component_object_overlay
     public obj_item_circuit_component_object_overlay()
     {
         display_name = "Object Overlay";
-        desc = "Requires a BCI shell. A component that shows an overlay on top of an object.";
+        desc = Tt.obj_item_circuit_component_object_overlay__desc.Text;
         category = "BCI";
     }
 
@@ -2371,7 +2372,7 @@ public partial class obj_item_circuit_component_object_overlay_bar
     public obj_item_circuit_component_object_overlay_bar()
     {
         display_name = "Bar Overlay";
-        desc = "Requires a BCI shell. A component that shows a bar overlay atop an object, ranging from 0 to 100.";
+        desc = Tt.obj_item_circuit_component_object_overlay_bar__desc.Text;
         category = "BCI";
     }
 }
@@ -2392,7 +2393,7 @@ public partial class obj_item_circuit_component_counter_overlay
     public obj_item_circuit_component_counter_overlay()
     {
         display_name = "Counter Overlay";
-        desc = "A component that shows a three-digit counter. Requires a BCI shell.";
+        desc = Tt.obj_item_circuit_component_counter_overlay__desc.Text;
         category = "BCI";
     }
 
@@ -2417,7 +2418,7 @@ public partial class obj_item_circuit_component_target_intercept
     public obj_item_circuit_component_target_intercept()
     {
         display_name = "Target Intercept";
-        desc = "Requires a BCI shell. When activated, this component will allow user to target an object using their brain and will output the reference to said object.";
+        desc = Tt.obj_item_circuit_component_target_intercept__desc.Text;
         category = "BCI";
     }
 
@@ -2441,7 +2442,7 @@ public partial class obj_item_circuit_component_id_access_reader
     public obj_item_circuit_component_id_access_reader()
     {
         display_name = "Read ID Access";
-        desc = "A component that reads the access on an ID.";
+        desc = Tt.obj_item_circuit_component_id_access_reader__desc.Text;
         category = "ID";
         circuit_flags = 3;
     }
@@ -2460,7 +2461,7 @@ public partial class obj_item_circuit_component_id_getter
     public obj_item_circuit_component_id_getter()
     {
         display_name = "Get ID";
-        desc = "A component that returns the first available ID card on an organism.";
+        desc = Tt.obj_item_circuit_component_id_getter__desc.Text;
         category = "ID";
         circuit_flags = 3;
     }
@@ -2480,7 +2481,7 @@ public partial class obj_item_circuit_component_id_info_reader
     public obj_item_circuit_component_id_info_reader()
     {
         display_name = "Read ID Info";
-        desc = "A component that reads the name, job, and age on an ID.";
+        desc = Tt.obj_item_circuit_component_id_info_reader__desc.Text;
         category = "ID";
         circuit_flags = 3;
     }
@@ -2502,7 +2503,7 @@ public partial class obj_item_circuit_component_list_pick
     public obj_item_circuit_component_list_pick()
     {
         display_name = "List Pick";
-        desc = "A component that lets a user pick 1 element from a list. Returns the selected element.";
+        desc = Tt.obj_item_circuit_component_list_pick__desc.Text;
         category = "List";
         circuit_flags = 1;
     }
@@ -2516,7 +2517,7 @@ public partial class obj_item_circuit_component_list_pick_assoc
     public obj_item_circuit_component_list_pick_assoc()
     {
         display_name = "Associative List Pick";
-        desc = "A component that lets a user pick 1 element from an associative list. Returns the selected element.";
+        desc = Tt.obj_item_circuit_component_list_pick_assoc__desc.Text;
         category = "List";
     }
 }
@@ -2535,7 +2536,7 @@ public partial class obj_item_circuit_component_assoc_literal
     public obj_item_circuit_component_assoc_literal()
     {
         display_name = "Associative List Literal";
-        desc = "A component that returns an associative list consisting of the inputs.";
+        desc = Tt.obj_item_circuit_component_assoc_literal__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -2562,7 +2563,7 @@ public partial class obj_item_circuit_component_concat_list
     public obj_item_circuit_component_concat_list()
     {
         display_name = "Concatenate List";
-        desc = "A component that joins up a list with a separator into a single string.";
+        desc = Tt.obj_item_circuit_component_concat_list__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -2587,7 +2588,7 @@ public partial class obj_item_circuit_component_filter_list
     public obj_item_circuit_component_filter_list()
     {
         display_name = "Filter";
-        desc = "A component that loops through each element in a list and filters them.";
+        desc = Tt.obj_item_circuit_component_filter_list__desc.Text;
         category = "List";
         circuit_flags = 17;
     }
@@ -2618,7 +2619,7 @@ public partial class obj_item_circuit_component_foreach
     public obj_item_circuit_component_foreach()
     {
         display_name = "For Each";
-        desc = "A component that loops through each element in a list.";
+        desc = Tt.obj_item_circuit_component_foreach__desc.Text;
         category = "List";
     }
 }
@@ -2637,7 +2638,7 @@ public partial class obj_item_circuit_component_format
     public obj_item_circuit_component_format()
     {
         display_name = "Format List";
-        desc = "A component that formats lists, replacing %n in the format string with corresponding nth list item.";
+        desc = Tt.obj_item_circuit_component_format__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -2651,7 +2652,7 @@ public partial class obj_item_circuit_component_format_assoc
     public obj_item_circuit_component_format_assoc()
     {
         display_name = "Format Associative List";
-        desc = "A component that formats associative lists, replacing %key in the format string with corresponding list[key] item.";
+        desc = Tt.obj_item_circuit_component_format_assoc__desc.Text;
     }
 }
 
@@ -2669,7 +2670,7 @@ public partial class obj_item_circuit_component_index
     public obj_item_circuit_component_index()
     {
         display_name = "Index List";
-        desc = "A component that returns the value of a list at a given index.";
+        desc = Tt.obj_item_circuit_component_index__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -2683,7 +2684,7 @@ public partial class obj_item_circuit_component_index_assoc_string
     public obj_item_circuit_component_index_assoc_string()
     {
         display_name = "Index Associative List";
-        desc = "A component that is commonly used to access a row from a table. Accesses data from a key, value list.";
+        desc = Tt.obj_item_circuit_component_index_assoc_string__desc.Text;
         index_type = "string";
     }
 }
@@ -2704,7 +2705,7 @@ public partial class obj_item_circuit_component_listin
     public obj_item_circuit_component_listin()
     {
         display_name = "Element Find";
-        desc = "Checks if an element is in a list and returns the index it is as if it is. Index is set to 0 on failure.";
+        desc = Tt.obj_item_circuit_component_listin__desc.Text;
         category = "List";
         circuit_flags = 1;
     }
@@ -2723,7 +2724,7 @@ public partial class obj_item_circuit_component_list_literal
     public obj_item_circuit_component_list_literal()
     {
         display_name = "List Literal";
-        desc = "A component that creates a list from whatever input you give it.";
+        desc = Tt.obj_item_circuit_component_list_literal__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -2747,7 +2748,7 @@ public partial class obj_item_circuit_component_list_literal_ntnet_send
     public obj_item_circuit_component_list_literal_ntnet_send()
     {
         display_name = "NTNet Transmitter List Literal";
-        desc = "Creates a list literal data package and sends it through NTNet. If Encryption Key is set then transmitted data will be only picked up by receivers with the same Encryption Key.";
+        desc = Tt.obj_item_circuit_component_list_literal_ntnet_send__desc.Text;
         category = "NTNet";
     }
 }
@@ -2763,7 +2764,7 @@ public partial class obj_item_circuit_component_list_literal_nfc_send
     public obj_item_circuit_component_list_literal_nfc_send()
     {
         display_name = "NFC Transmitter List Literal";
-        desc = "Creates a list literal data package and sends it through NFC. If Encryption Key is set then transmitted data will be only picked up by receivers with the same Encryption Key.";
+        desc = Tt.obj_item_circuit_component_list_literal_nfc_send__desc.Text;
         category = "Utility";
     }
 }
@@ -2780,7 +2781,7 @@ public partial class obj_item_circuit_component_list_literal_wirenet_send
     public obj_item_circuit_component_list_literal_wirenet_send()
     {
         display_name = "Wirenet Transmitter List Literal";
-        desc = "Creates a list literal data package and sends it through the connected cable network. If Encryption Key is set then transmitted data will be only picked up by receivers with the same Encryption Key.";
+        desc = Tt.obj_item_circuit_component_list_literal_wirenet_send__desc.Text;
         category = "Utility";
     }
 
@@ -2804,7 +2805,7 @@ public partial class obj_item_circuit_component_split
     public obj_item_circuit_component_split()
     {
         display_name = "Split";
-        desc = "Splits a string by the separator, turning it into a list";
+        desc = Tt.obj_item_circuit_component_split__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -2822,7 +2823,7 @@ public partial class obj_item_circuit_component_arctan2
     public obj_item_circuit_component_arctan2()
     {
         display_name = "Arctangent 2 Component";
-        desc = "A two parameter arctan2 component, for calculating any angle you want.";
+        desc = Tt.obj_item_circuit_component_arctan2__desc.Text;
         category = "Math";
         circuit_flags = 3;
     }
@@ -2840,7 +2841,7 @@ public partial class obj_item_circuit_component_arithmetic
     public obj_item_circuit_component_arithmetic()
     {
         display_name = "Arithmetic";
-        desc = "General arithmetic component with arithmetic capabilities.";
+        desc = Tt.obj_item_circuit_component_arithmetic__desc.Text;
         category = "Math";
         circuit_flags = 3;
     }
@@ -2864,7 +2865,7 @@ public partial class obj_item_circuit_component_binary_conversion
     public obj_item_circuit_component_binary_conversion()
     {
         display_name = "Binary Conversion";
-        desc = "Splits a decimal number into an array of binary digits, or bits, represented as 1 or 0 and often used in boolean or binary operations like AND, OR and XOR.";
+        desc = Tt.obj_item_circuit_component_binary_conversion__desc.Text;
         category = "Math";
     }
 
@@ -2888,7 +2889,7 @@ public partial class obj_item_circuit_component_decimal_conversion
     public obj_item_circuit_component_decimal_conversion()
     {
         display_name = "Decimal Conversion";
-        desc = "Merges an array of binary digits, or bits, represented as 1 or 0 and often used in boolean or binary operations, into a decimal number.";
+        desc = Tt.obj_item_circuit_component_decimal_conversion__desc.Text;
         category = "Math";
     }
 
@@ -2912,7 +2913,7 @@ public partial class obj_item_circuit_component_length
     public obj_item_circuit_component_length()
     {
         display_name = "Length";
-        desc = "A component that returns the length of its input.";
+        desc = Tt.obj_item_circuit_component_length__desc.Text;
         category = "Math";
         circuit_flags = 3;
     }
@@ -2929,7 +2930,7 @@ public partial class obj_item_circuit_component_not
     public obj_item_circuit_component_not()
     {
         display_name = "Not";
-        desc = "A component that inverts its input.";
+        desc = Tt.obj_item_circuit_component_not__desc.Text;
         category = "Math";
         circuit_flags = 3;
     }
@@ -2947,7 +2948,7 @@ public partial class obj_item_circuit_component_random
     public obj_item_circuit_component_random()
     {
         display_name = "Random";
-        desc = "A component that returns random values.";
+        desc = Tt.obj_item_circuit_component_random__desc.Text;
         category = "Math";
         circuit_flags = 3;
     }
@@ -2965,7 +2966,7 @@ public partial class obj_item_circuit_component_trigonometry
     public obj_item_circuit_component_trigonometry()
     {
         display_name = "Trigonometry";
-        desc = "General trigonometry component with main and inverse trigonometry functions.";
+        desc = Tt.obj_item_circuit_component_trigonometry__desc.Text;
         category = "Math";
         circuit_flags = 3;
     }
@@ -2983,7 +2984,7 @@ public partial class obj_item_circuit_component_ntnet_receive
     public obj_item_circuit_component_ntnet_receive()
     {
         display_name = "NTNet Receiver";
-        desc = "Receives data packages through NTNet. If Encryption Key is set then only signals with the same Encryption Key will be received.";
+        desc = Tt.obj_item_circuit_component_ntnet_receive__desc.Text;
         category = "NTNet";
         circuit_flags = 2;
     }
@@ -3001,7 +3002,7 @@ public partial class obj_item_circuit_component_ntnet_send
     public obj_item_circuit_component_ntnet_send()
     {
         display_name = "NTNet Transmitter";
-        desc = "Sends a data package through NTNet. If Encryption Key is set then transmitted data will be only picked up by receivers with the same Encryption Key.";
+        desc = Tt.obj_item_circuit_component_ntnet_send__desc.Text;
         category = "NTNet";
         circuit_flags = 1;
     }
@@ -3017,7 +3018,7 @@ public partial class obj_item_circuit_component_pressuresensor
     public obj_item_circuit_component_pressuresensor()
     {
         display_name = "Pressure Sensor";
-        desc = "Outputs the current pressure of the tile";
+        desc = Tt.obj_item_circuit_component_pressuresensor__desc.Text;
         category = "Sensor";
         circuit_flags = 3;
     }
@@ -3033,7 +3034,7 @@ public partial class obj_item_circuit_component_tempsensor
     public obj_item_circuit_component_tempsensor()
     {
         display_name = "Temperature Sensor";
-        desc = "Outputs the current temperature of the tile";
+        desc = Tt.obj_item_circuit_component_tempsensor__desc.Text;
         category = "Sensor";
         circuit_flags = 3;
     }
@@ -3054,7 +3055,7 @@ public partial class obj_item_circuit_component_view_sensor
     public obj_item_circuit_component_view_sensor()
     {
         display_name = "View Sensor";
-        desc = "Outputs a list with all movable objects in it's view. Requires a shell. Max range of 5 tiles.";
+        desc = Tt.obj_item_circuit_component_view_sensor__desc.Text;
         category = "Sensor";
         circuit_flags = 3;
         energy_usage_per_input = 100;
@@ -3072,7 +3073,7 @@ public partial class obj_item_circuit_component_concat
     public obj_item_circuit_component_concat()
     {
         display_name = "Concatenate";
-        desc = "A component that combines strings.";
+        desc = Tt.obj_item_circuit_component_concat__desc.Text;
         category = "String";
         circuit_flags = 3;
     }
@@ -3098,7 +3099,7 @@ public partial class obj_item_circuit_component_textcase
     public obj_item_circuit_component_textcase()
     {
         display_name = "Text Case";
-        desc = "A component that makes its input uppercase or lowercase.";
+        desc = Tt.obj_item_circuit_component_textcase__desc.Text;
         category = "String";
         circuit_flags = 3;
     }
@@ -3115,7 +3116,7 @@ public partial class obj_item_circuit_component_tonumber
     public obj_item_circuit_component_tonumber()
     {
         display_name = "To Number";
-        desc = "A component that converts its input (a string) to a number. If there's text in the input, it'll only consider it if it starts with a number. It will take that number and ignore the rest.";
+        desc = Tt.obj_item_circuit_component_tonumber__desc.Text;
         category = "String";
         circuit_flags = 3;
     }
@@ -3133,7 +3134,7 @@ public partial class obj_item_circuit_component_tostring
     public obj_item_circuit_component_tostring()
     {
         display_name = "To String";
-        desc = "A component that converts its input to text.";
+        desc = Tt.obj_item_circuit_component_tostring__desc.Text;
         category = "String";
         circuit_flags = 3;
     }
@@ -3151,7 +3152,7 @@ public partial class obj_item_circuit_component_get_column
     public obj_item_circuit_component_get_column()
     {
         display_name = "Get Column";
-        desc = "Gets the column of a table and returns it as a regular list.";
+        desc = Tt.obj_item_circuit_component_get_column__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -3169,7 +3170,7 @@ public partial class obj_item_circuit_component_index_table
     public obj_item_circuit_component_index_table()
     {
         display_name = "Index Table";
-        desc = "Gets the row of a table as an associative list using the index inputted. Will return no value if the index is invalid or a proper table is not returned.";
+        desc = Tt.obj_item_circuit_component_index_table__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -3190,7 +3191,7 @@ public partial class obj_item_circuit_component_select
     public obj_item_circuit_component_select()
     {
         display_name = "Select Query";
-        desc = "A component used with USB cables that can perform select queries on a list based on the column name selected. The values are then compared with the comparison input.";
+        desc = Tt.obj_item_circuit_component_select__desc.Text;
         category = "List";
         circuit_flags = 3;
     }
@@ -3210,7 +3211,7 @@ public partial class obj_item_circuit_component_emitter
     public obj_item_circuit_component_emitter()
     {
         display_name = "Emitter";
-        desc = "Allows you to manually fire and get the ready status of an emitter. Must be unlocked to use fired signal.";
+        desc = Tt.obj_item_circuit_component_emitter__desc.Text;
     }
 }
 
@@ -3236,7 +3237,7 @@ public partial class obj_item_circuit_component_atmos_temperature_pump
     public obj_item_circuit_component_atmos_temperature_pump()
     {
         display_name = "Atmospheric Temperature Pump";
-        desc = "The interface for communicating with a temperature pump.";
+        desc = Tt.obj_item_circuit_component_atmos_temperature_pump__desc.Text;
     }
 }
 
@@ -3259,7 +3260,7 @@ public partial class obj_item_circuit_component_thermomachine
     public obj_item_circuit_component_thermomachine()
     {
         display_name = "Temperature Control Unit";
-        desc = "The interface for communicating with a temperature control unit.";
+        desc = Tt.obj_item_circuit_component_thermomachine__desc.Text;
     }
 }
 
@@ -3274,7 +3275,7 @@ public partial class obj_item_circuit_component_clock
     public obj_item_circuit_component_clock()
     {
         display_name = "Clock";
-        desc = "A component that repeatedly fires.";
+        desc = Tt.obj_item_circuit_component_clock__desc.Text;
         category = "Utility";
     }
 }
@@ -3293,7 +3294,7 @@ public partial class obj_item_circuit_component_delay
     public obj_item_circuit_component_delay()
     {
         display_name = "Delay";
-        desc = "A component that delays a signal by a specified duration. Timer gets reset when triggered again.";
+        desc = Tt.obj_item_circuit_component_delay__desc.Text;
         category = "Utility";
     }
 }
@@ -3310,7 +3311,7 @@ public partial class obj_item_circuit_component_nfc_receive
     public obj_item_circuit_component_nfc_receive()
     {
         display_name = "NFC Receiver";
-        desc = "Receives data packages through NFC. If Encryption Key is set then only signals with the same Encryption Key will be received.";
+        desc = Tt.obj_item_circuit_component_nfc_receive__desc.Text;
         category = "Utility";
         circuit_flags = 2;
     }
@@ -3329,7 +3330,7 @@ public partial class obj_item_circuit_component_nfc_send
     public obj_item_circuit_component_nfc_send()
     {
         display_name = "NFC Transmitter";
-        desc = "Sends a data package through NTNet. If Encryption Key is set then transmitted data will be only picked up by receivers with the same Encryption Key.";
+        desc = Tt.obj_item_circuit_component_nfc_send__desc.Text;
         category = "Utility";
         circuit_flags = 1;
     }
@@ -3352,7 +3353,7 @@ public partial class obj_item_circuit_component_router
     public obj_item_circuit_component_router()
     {
         display_name = "Router";
-        desc = "Copies the input chosen by \"Input Selector\" to the output chosen by \"Output Selector\".";
+        desc = Tt.obj_item_circuit_component_router__desc.Text;
         category = "Utility";
         circuit_flags = 3;
     }
@@ -3366,7 +3367,7 @@ public partial class obj_item_circuit_component_router_multiplexer : obj_item_ci
     public obj_item_circuit_component_router_multiplexer()
     {
         display_name = "Multiplexer";
-        desc = "Copies the input chosen by \"Input Selector\" to the output.";
+        desc = Tt.obj_item_circuit_component_router_multiplexer__desc.Text;
         output_port_amount = 1;
     }
 }
@@ -3384,7 +3385,7 @@ public partial class obj_item_circuit_component_timepiece
     public obj_item_circuit_component_timepiece()
     {
         display_name = "Timepiece";
-        desc = "A component that outputs the current station time. The text output port is used for time formats while the numerical output port is used for units of time.";
+        desc = Tt.obj_item_circuit_component_timepiece__desc.Text;
         category = "Utility";
         circuit_flags = 3;
     }
@@ -3403,7 +3404,7 @@ public partial class obj_item_circuit_component_typecast
     public obj_item_circuit_component_typecast()
     {
         display_name = "Typecast";
-        desc = "A component that casts a value to a type if it matches or outputs null.";
+        desc = Tt.obj_item_circuit_component_typecast__desc.Text;
         category = "Utility";
         circuit_flags = 3;
     }
@@ -3421,7 +3422,7 @@ public partial class obj_item_circuit_component_wire_bundle
     public obj_item_circuit_component_wire_bundle()
     {
         display_name = "Wire Bundle";
-        desc = "A bundle of exposed wires that assemblies can be attached to. Ports will only show up once the circuit is inserted into a shell.";
+        desc = Tt.obj_item_circuit_component_wire_bundle__desc.Text;
         category = "Utility";
         circuit_flags = 32;
     }
@@ -3448,7 +3449,7 @@ public partial class obj_item_circuit_component_wirenet_receive
     public obj_item_circuit_component_wirenet_receive()
     {
         display_name = "Wirenet Receiver";
-        desc = "Receives data packets through the connected cable network. If Encryption Key is set then only signals with the same Encryption Key will be received.";
+        desc = Tt.obj_item_circuit_component_wirenet_receive__desc.Text;
         category = "Utility";
         circuit_flags = 2;
     }
@@ -3475,7 +3476,7 @@ public partial class obj_item_circuit_component_wirenet_send
     public obj_item_circuit_component_wirenet_send()
     {
         display_name = "Wirenet Transmitter";
-        desc = "Sends a data package through the connected cable network. If Encryption Key is set then transmitted data will be only picked up by receivers with the same Encryption Key.";
+        desc = Tt.obj_item_circuit_component_wirenet_send__desc.Text;
         category = "Utility";
         circuit_flags = 1;
     }
@@ -3508,7 +3509,7 @@ public partial class obj_item_circuit_component_airlock
     public obj_item_circuit_component_airlock()
     {
         display_name = "Airlock";
-        desc = "The general interface with an airlock. Includes general statuses of the airlock";
+        desc = Tt.obj_item_circuit_component_airlock__desc.Text;
     }
 }
 
@@ -3525,7 +3526,7 @@ public partial class obj_item_circuit_component_airlock_access_event
     public obj_item_circuit_component_airlock_access_event()
     {
         display_name = "Airlock Access Event";
-        desc = "An event that can be handled through circuit components to determine if the door should open or not for an entity that might be trying to access it.";
+        desc = Tt.obj_item_circuit_component_airlock_access_event__desc.Text;
         circuit_flags = 16;
     }
 }
@@ -3540,7 +3541,7 @@ public partial class obj_item_circuit_component_assembly_input
     public obj_item_circuit_component_assembly_input()
     {
         display_name = "Assembly Input";
-        desc = "Triggers when pulsed by an attached wire or assembly.";
+        desc = Tt.obj_item_circuit_component_assembly_input__desc.Text;
     }
 }
 
@@ -3555,7 +3556,7 @@ public partial class obj_item_circuit_component_assembly_output
     public obj_item_circuit_component_assembly_output()
     {
         display_name = "Assembly Output";
-        desc = "Pulses an attached wire or assembly when triggered.";
+        desc = Tt.obj_item_circuit_component_assembly_output__desc.Text;
     }
 }
 
@@ -3570,7 +3571,7 @@ public partial class obj_item_circuit_component_bot
     public obj_item_circuit_component_bot()
     {
         display_name = "Bot";
-        desc = "Triggers when someone interacts with the bot.";
+        desc = Tt.obj_item_circuit_component_bot__desc.Text;
     }
 }
 
@@ -3589,7 +3590,7 @@ public partial class obj_item_circuit_component_bci_core
     public obj_item_circuit_component_bci_core()
     {
         display_name = "BCI Core";
-        desc = "Controls the core operations of the BCI.";
+        desc = Tt.obj_item_circuit_component_bci_core__desc.Text;
     }
 }
 
@@ -3604,7 +3605,7 @@ public partial class obj_item_circuit_component_compact_remote
     public obj_item_circuit_component_compact_remote()
     {
         display_name = "Compact Remote";
-        desc = "Used to receive inputs from the compact remote shell. Use the shell in hand to trigger the output signal.";
+        desc = Tt.obj_item_circuit_component_compact_remote__desc.Text;
     }
 }
 
@@ -3621,7 +3622,7 @@ public partial class obj_item_circuit_component_controller
     public obj_item_circuit_component_controller()
     {
         display_name = "Controller";
-        desc = "Used to receive inputs from the controller shell. Use the shell in hand to trigger the output signal.";
+        desc = Tt.obj_item_circuit_component_controller__desc.Text;
         desc_controls = "Alt-click for the alternate signal. Right click for the extra signal.";
     }
 }
@@ -3641,7 +3642,7 @@ public partial class obj_item_circuit_component_dispenser_bot
     public obj_item_circuit_component_dispenser_bot()
     {
         display_name = "Dispenser";
-        desc = "A dispenser bot that can dispense items ";
+        desc = Tt.obj_item_circuit_component_dispenser_bot__desc.Text;
     }
 
     // tg: code/modules/wiremod/shell/dispenser.dm:108
@@ -3665,7 +3666,7 @@ public partial class obj_item_circuit_component_vendor_component
     public obj_item_circuit_component_vendor_component()
     {
         display_name = "Vend";
-        desc = "A component used to vend out specific objects from the dispenser bot.";
+        desc = Tt.obj_item_circuit_component_vendor_component__desc.Text;
         circuit_flags = 2;
         circuit_size = 0;
     }
@@ -3689,7 +3690,7 @@ public partial class obj_item_circuit_component_bot_circuit
     public obj_item_circuit_component_bot_circuit()
     {
         display_name = "Drone";
-        desc = "Used to send movement output signals to the drone shell.";
+        desc = Tt.obj_item_circuit_component_bot_circuit__desc.Text;
     }
 }
 
@@ -3705,7 +3706,7 @@ public partial class obj_item_circuit_component_wiremod_gun
     public obj_item_circuit_component_wiremod_gun()
     {
         display_name = "Gun";
-        desc = "Used to receive entities hit by projectiles from a gun.";
+        desc = Tt.obj_item_circuit_component_wiremod_gun__desc.Text;
     }
 }
 
@@ -3724,7 +3725,7 @@ public partial class obj_item_circuit_component_implant_core
     public obj_item_circuit_component_implant_core()
     {
         display_name = "Implant Core";
-        desc = "Controls the core operations of the implant.";
+        desc = Tt.obj_item_circuit_component_implant_core__desc.Text;
     }
 }
 
@@ -3740,7 +3741,7 @@ public partial class obj_item_circuit_component_keyboard_shell
     public obj_item_circuit_component_keyboard_shell()
     {
         display_name = "Keyboard Shell";
-        desc = "A handheld shell that allows the user to input a string. Use the shell in hand to open the input panel.";
+        desc = Tt.obj_item_circuit_component_keyboard_shell__desc.Text;
     }
 }
 
@@ -3766,7 +3767,7 @@ public partial class obj_item_circuit_component_mod_adapter_core
     public obj_item_circuit_component_mod_adapter_core()
     {
         display_name = "MOD circuit adapter core";
-        desc = "Provides a reference to the MODsuit's occupant and allows the circuit to toggle the MODsuit.";
+        desc = Tt.obj_item_circuit_component_mod_adapter_core__desc.Text;
     }
 }
 
@@ -3785,7 +3786,7 @@ public partial class obj_item_circuit_component_money_dispenser
     public obj_item_circuit_component_money_dispenser()
     {
         display_name = "Money Dispenser";
-        desc = "Used to dispense money from the money bot. Money is taken from the internal storage of money.";
+        desc = Tt.obj_item_circuit_component_money_dispenser__desc.Text;
         circuit_flags = 3;
     }
 }
@@ -3804,7 +3805,7 @@ public partial class obj_item_circuit_component_money_bot
     public obj_item_circuit_component_money_bot()
     {
         display_name = "Money Bot";
-        desc = "Used to receive input signals when money is inserted into the money bot shell and also keep track of the total money in the shell.";
+        desc = Tt.obj_item_circuit_component_money_bot__desc.Text;
     }
 }
 
@@ -3820,7 +3821,7 @@ public partial class obj_item_circuit_component_wiremod_scanner
     public obj_item_circuit_component_wiremod_scanner()
     {
         display_name = "Scanner";
-        desc = "Used to receive scanned entities from the scanner.";
+        desc = Tt.obj_item_circuit_component_wiremod_scanner__desc.Text;
     }
 }
 
@@ -3835,6 +3836,6 @@ public partial class obj_item_circuit_component_scanner_gate
     public obj_item_circuit_component_scanner_gate()
     {
         display_name = "Scanner Gate";
-        desc = "A gate able to perform mid-depth scans on any object that pass through it.";
+        desc = Tt.obj_item_circuit_component_scanner_gate__desc.Text;
     }
 }

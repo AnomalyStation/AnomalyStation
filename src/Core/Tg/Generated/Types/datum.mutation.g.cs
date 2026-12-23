@@ -6,14 +6,15 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_mutation;
 
 namespace Anomaly.Core.Tg;
 
 // tg: code/datums/mutations/_mutations.dm:24 (the vars the hand-written class does not declare)
 public partial class datum_mutation
 {
-    public string name = "mutation"; // tg: code/datums/mutations/_mutations.dm:24
-    public string desc = "A mutation."; // tg: code/datums/mutations/_mutations.dm:26
+    public string name = Tt.datum_mutation.Text; // tg: code/datums/mutations/_mutations.dm:24
+    public string desc = Tt.datum_mutation__desc.Text; // tg: code/datums/mutations/_mutations.dm:26
     public string text_gain_indication = ""; // tg: code/datums/mutations/_mutations.dm:32
     public string text_lose_indication = ""; // tg: code/datums/mutations/_mutations.dm:34
     public Type power_path; // tg: code/datums/mutations/_mutations.dm:36
@@ -58,8 +59,8 @@ public partial class datum_mutation_adrenaline_rush
     // tg: code/datums/mutations/active.dm:2
     public datum_mutation_adrenaline_rush()
     {
-        name = "Adrenaline Rush";
-        desc = "The subject gains the ability to trigger their body's adrenaline response at will.";
+        name = Tt.datum_mutation_adrenaline_rush.Text;
+        desc = Tt.datum_mutation_adrenaline_rush__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>You feel pumped up!</span>";
         instability = 25;
@@ -77,8 +78,8 @@ public partial class datum_mutation_adaptation
     // tg: code/datums/mutations/adaptation.dm:2
     public datum_mutation_adaptation()
     {
-        name = "Adaptation";
-        desc = "The subject gains immunity to damage from extreme temperatures. Does not protect from vacuums.";
+        name = Tt.datum_mutation_adaptation.Text;
+        desc = Tt.datum_mutation_adaptation__desc.Text;
         quality = 1;
         difficulty = 16;
         text_gain_indication = "<span class='notice'>Your body feels normal!</span>";
@@ -103,8 +104,8 @@ public partial class datum_mutation_adaptation_cold : datum_mutation_adaptation
     // tg: code/datums/mutations/adaptation.dm:18
     public datum_mutation_adaptation_cold()
     {
-        name = "Cold Adaptation";
-        desc = "The subject gains immunity to damage from low temperature environments, as well as stability when navigating on ice.";
+        name = Tt.datum_mutation_adaptation_cold.Text;
+        desc = Tt.datum_mutation_adaptation_cold__desc.Text;
         text_gain_indication = "<span class='notice'>Your body feels refreshingly cold.</span>";
         instability = 25;
         mutation_icon_state = "cold";
@@ -126,8 +127,8 @@ public partial class datum_mutation_adaptation_heat : datum_mutation_adaptation
     // tg: code/datums/mutations/adaptation.dm:27
     public datum_mutation_adaptation_heat()
     {
-        name = "Heat Adaptation";
-        desc = "The subject gains immunity to damage from high temperatures (including fire), as well as resistance to ash storms.";
+        name = Tt.datum_mutation_adaptation_heat.Text;
+        desc = Tt.datum_mutation_adaptation_heat__desc.Text;
         text_gain_indication = "<span class='notice'>Your body feels invigoratingly warm.</span>";
         instability = 25;
         mutation_icon_state = "fire";
@@ -149,8 +150,8 @@ public partial class datum_mutation_adaptation_thermal : datum_mutation_adaptati
     // tg: code/datums/mutations/adaptation.dm:36
     public datum_mutation_adaptation_thermal()
     {
-        name = "Thermal Adaptation";
-        desc = "The subject gains immunity to damage from both low and high temperature environments. Does not protect from high or low pressure environments, nor does it provide stability on ice or resistance to ash storms.";
+        name = Tt.datum_mutation_adaptation_thermal.Text;
+        desc = Tt.datum_mutation_adaptation_thermal__desc.Text;
         difficulty = 32;
         text_gain_indication = "<span class='notice'>Your body feels pleasantly room temperature.</span>";
         instability = 35;
@@ -173,8 +174,8 @@ public partial class datum_mutation_adaptation_pressure : datum_mutation_adaptat
     // tg: code/datums/mutations/adaptation.dm:47
     public datum_mutation_adaptation_pressure()
     {
-        name = "Pressure Adaptation";
-        desc = "The subject gains immunity to damage from both low and high pressure environments. Does not protect from temperature, including the cold of space.";
+        name = Tt.datum_mutation_adaptation_pressure.Text;
+        desc = Tt.datum_mutation_adaptation_pressure__desc.Text;
         text_gain_indication = "<span class='notice'>Your body feels impressively pressurized.</span>";
         instability = 25;
         mutation_icon_state = "pressure";
@@ -198,8 +199,8 @@ public partial class datum_mutation_antenna
     // tg: code/datums/mutations/antenna.dm:2
     public datum_mutation_antenna()
     {
-        name = "Antenna";
-        desc = "The subject sprouts an antenna, which is known to allow them to access common radio channels without any external devices.";
+        name = Tt.datum_mutation_antenna.Text;
+        desc = Tt.datum_mutation_antenna__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>You feel an antenna sprout from your forehead.</span>";
         text_lose_indication = "<span class='notice'>Your antenna shrinks back down.</span>";
@@ -217,8 +218,8 @@ public partial class datum_mutation_mindreader : datum_mutation
     // tg: code/datums/mutations/antenna.dm:39
     public datum_mutation_mindreader()
     {
-        name = "Mind Reader";
-        desc = "The subject can look into the recent memories of others.";
+        name = Tt.datum_mutation_mindreader.Text;
+        desc = Tt.datum_mutation_mindreader__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>You hear distant voices at the corners of your mind.</span>";
         text_lose_indication = "<span class='notice'>The distant voices fade.</span>";
@@ -238,8 +239,8 @@ public partial class datum_mutation_aoe_moodlet
     // tg: code/datums/mutations/aoe_moodlet.dm:2
     public datum_mutation_aoe_moodlet()
     {
-        name = "Extremely Unsightly";
-        desc = "The subject's body - and especially their face - is unnaturally unsightly, causing a negative reaction from those around them. Wearing a mask will dampen the effect.";
+        name = Tt.datum_mutation_aoe_moodlet.Text;
+        desc = Tt.datum_mutation_aoe_moodlet__desc.Text;
         quality = 2;
         instability = -10;
         text_gain_indication = "<span class='warning'>You feel pretty in your own way.</span>";
@@ -255,8 +256,8 @@ public partial class datum_mutation_aoe_moodlet_positive
     // tg: code/datums/mutations/aoe_moodlet.dm:59
     public datum_mutation_aoe_moodlet_positive()
     {
-        name = "Extremely Comely";
-        desc = "The subject's body - and especially their face - is unnaturally comely, causing a positive reaction from those around them. Wearing a mask will dampen the effect.";
+        name = Tt.datum_mutation_aoe_moodlet_positive.Text;
+        desc = Tt.datum_mutation_aoe_moodlet_positive__desc.Text;
         quality = 1;
         instability = 10;
         text_gain_indication = "<span class='notice'>You feel pretty in your own way.</span>";
@@ -272,8 +273,8 @@ public partial class datum_mutation_self_amputation : datum_mutation
     // tg: code/datums/mutations/autotomy.dm:2
     public datum_mutation_self_amputation()
     {
-        name = "Autotomy";
-        desc = "The subject gains the ability to voluntarily discard a random appendage.";
+        name = Tt.datum_mutation_self_amputation.Text;
+        desc = Tt.datum_mutation_self_amputation__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your joints feel loose.</span>";
         instability = 10;
@@ -290,8 +291,8 @@ public partial class datum_mutation_epilepsy
     // tg: code/datums/mutations/body.dm:5
     public datum_mutation_epilepsy()
     {
-        name = "Epilepsy";
-        desc = "The subject sporadically suffers from seizures.";
+        name = Tt.datum_mutation_epilepsy.Text;
+        desc = Tt.datum_mutation_epilepsy__desc.Text;
         instability = -30;
         quality = 2;
         text_gain_indication = "<span class='danger'>You get a headache.</span>";
@@ -307,8 +308,8 @@ public partial class datum_mutation_bad_dna
     // tg: code/datums/mutations/body.dm:53
     public datum_mutation_bad_dna()
     {
-        name = "Unstable DNA";
-        desc = "The subject will randomly mutate other mutations or features.";
+        name = Tt.datum_mutation_bad_dna.Text;
+        desc = Tt.datum_mutation_bad_dna__desc.Text;
         instability = -40;
         quality = 2;
         text_gain_indication = "<span class='danger'>You feel strange.</span>";
@@ -323,8 +324,8 @@ public partial class datum_mutation_cough
     // tg: code/datums/mutations/body.dm:84
     public datum_mutation_cough()
     {
-        name = "Cough";
-        desc = "The subject has a chronic cough.";
+        name = Tt.datum_mutation_cough.Text;
+        desc = Tt.datum_mutation_cough__desc.Text;
         instability = -30;
         quality = 4;
         text_gain_indication = "<span class='danger'>You start coughing.</span>";
@@ -340,8 +341,8 @@ public partial class datum_mutation_paranoia
     // tg: code/datums/mutations/body.dm:102
     public datum_mutation_paranoia()
     {
-        name = "Paranoia";
-        desc = "The subject is easily terrified, and may suffer from hallucinations.";
+        name = Tt.datum_mutation_paranoia.Text;
+        desc = Tt.datum_mutation_paranoia__desc.Text;
         instability = -30;
         quality = 2;
         text_gain_indication = "<span class='danger'>You feel screams echo through your mind...</span>";
@@ -356,8 +357,8 @@ public partial class datum_mutation_dwarfism
     // tg: code/datums/mutations/body.dm:117
     public datum_mutation_dwarfism()
     {
-        name = "Dwarfism";
-        desc = "The subject's cells are more compact, making the subject appear smaller.";
+        name = Tt.datum_mutation_dwarfism.Text;
+        desc = Tt.datum_mutation_dwarfism__desc.Text;
         quality = 1;
         difficulty = 16;
         instability = 10;
@@ -379,8 +380,8 @@ public partial class datum_mutation_acromegaly
     // tg: code/datums/mutations/body.dm:139
     public datum_mutation_acromegaly()
     {
-        name = "Acromegaly";
-        desc = "The subject's cells stack on top of one another, making the subject appear unusually tall.";
+        name = Tt.datum_mutation_acromegaly.Text;
+        desc = Tt.datum_mutation_acromegaly__desc.Text;
         quality = 4;
         difficulty = 16;
         instability = -30;
@@ -402,8 +403,8 @@ public partial class datum_mutation_gigantism
     // tg: code/datums/mutations/body.dm:178
     public datum_mutation_gigantism()
     {
-        name = "Gigantism";
-        desc = "The subject's cells are more spread out, making the subject appear larger.";
+        name = Tt.datum_mutation_gigantism.Text;
+        desc = Tt.datum_mutation_gigantism__desc.Text;
         quality = 4;
         difficulty = 12;
     }
@@ -423,8 +424,8 @@ public partial class datum_mutation_clumsy : datum_mutation
     // tg: code/datums/mutations/body.dm:201
     public datum_mutation_clumsy()
     {
-        name = "Clumsiness";
-        desc = "The subject's brain functions are impaired, causing them to exhibit clown-like behavior.";
+        name = Tt.datum_mutation_clumsy.Text;
+        desc = Tt.datum_mutation_clumsy__desc.Text;
         instability = -40;
         quality = 4;
         text_gain_indication = "<span class='danger'>You feel lightheaded.</span>";
@@ -445,8 +446,8 @@ public partial class datum_mutation_tourettes
     // tg: code/datums/mutations/body.dm:210
     public datum_mutation_tourettes()
     {
-        name = "Tourette's Syndrome";
-        desc = "The subject has a chronic twitching disorder, causing them to involuntarily shout or twitch.";
+        name = Tt.datum_mutation_tourettes.Text;
+        desc = Tt.datum_mutation_tourettes__desc.Text;
         quality = 2;
         instability = 0;
         text_gain_indication = "<span class='danger'>You twitch.</span>";
@@ -461,8 +462,8 @@ public partial class datum_mutation_deaf : datum_mutation
     // tg: code/datums/mutations/body.dm:232
     public datum_mutation_deaf()
     {
-        name = "Deafness";
-        desc = "The subject is completely deaf and cannot hear anything.";
+        name = Tt.datum_mutation_deaf.Text;
+        desc = Tt.datum_mutation_deaf__desc.Text;
         instability = -40;
         quality = 2;
         text_gain_indication = "<span class='danger'>You can't seem to hear anything.</span>";
@@ -486,8 +487,8 @@ public partial class datum_mutation_race
     // tg: code/datums/mutations/body.dm:241
     public datum_mutation_race()
     {
-        name = "Monkified";
-        desc = "A strange genome, believing to be what differentiates monkeys from humans.";
+        name = Tt.datum_mutation_race.Text;
+        desc = Tt.datum_mutation_race__desc.Text;
         text_gain_indication = "<span class='green'>You feel unusually monkey-like.</span>";
         text_lose_indication = "<span class='notice'>You feel like your old self.</span>";
         quality = 2;
@@ -510,8 +511,8 @@ public partial class datum_mutation_glow
     // tg: code/datums/mutations/body.dm:276
     public datum_mutation_glow()
     {
-        name = "Glowy";
-        desc = "The subject's skin emits a soft glow, illuminating the area around them.";
+        name = Tt.datum_mutation_glow.Text;
+        desc = Tt.datum_mutation_glow__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your skin begins to glow softly.</span>";
         instability = 5;
@@ -533,8 +534,8 @@ public partial class datum_mutation_glow_anti
     // tg: code/datums/mutations/body.dm:313
     public datum_mutation_glow_anti()
     {
-        name = "Anti-Glow";
-        desc = "The subject's skin absorbs light, making the area around them darker.";
+        name = Tt.datum_mutation_glow_anti.Text;
+        desc = Tt.datum_mutation_glow_anti__desc.Text;
         text_gain_indication = "<span class='notice'>The light around you seems to disappear.</span>";
         instability = 10;
         locked = 1;
@@ -556,8 +557,8 @@ public partial class datum_mutation_strong : datum_mutation
     // tg: code/datums/mutations/body.dm:325
     public datum_mutation_strong()
     {
-        name = "Strength";
-        desc = "The subject's muscles slightly expand, improving general strength and workout efficiency.";
+        name = Tt.datum_mutation_strong.Text;
+        desc = Tt.datum_mutation_strong__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>You feel strong.</span>";
         instability = 10;
@@ -579,8 +580,8 @@ public partial class datum_mutation_stimmed : datum_mutation
     // tg: code/datums/mutations/body.dm:334
     public datum_mutation_stimmed()
     {
-        name = "Stimmed";
-        desc = "The subject's chemical balance is more robust, improving workout efficiency.";
+        name = Tt.datum_mutation_stimmed.Text;
+        desc = Tt.datum_mutation_stimmed__desc.Text;
         quality = 1;
         instability = 5;
         text_gain_indication = "<span class='notice'>You feel stimmed.</span>";
@@ -602,8 +603,8 @@ public partial class datum_mutation_insulated : datum_mutation
     // tg: code/datums/mutations/body.dm:343
     public datum_mutation_insulated()
     {
-        name = "Insulated";
-        desc = "The subject does not conduct electricity.";
+        name = Tt.datum_mutation_insulated.Text;
+        desc = Tt.datum_mutation_insulated__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your fingertips go numb.</span>";
         text_lose_indication = "<span class='notice'>Your fingertips regain feeling.</span>";
@@ -626,8 +627,8 @@ public partial class datum_mutation_fire
     // tg: code/datums/mutations/body.dm:353
     public datum_mutation_fire()
     {
-        name = "Fiery Sweat";
-        desc = "The subject's skin will randomly combust, though ultimately becomes more resilient to burning.";
+        name = Tt.datum_mutation_fire.Text;
+        desc = Tt.datum_mutation_fire__desc.Text;
         quality = 2;
         text_gain_indication = "<span class='warning'>You feel hot.</span>";
         text_lose_indication = "<span class='notice'>You feel a lot cooler.</span>";
@@ -653,8 +654,8 @@ public partial class datum_mutation_badblink
     // tg: code/datums/mutations/body.dm:380
     public datum_mutation_badblink()
     {
-        name = "Spatial Instability";
-        desc = "The subject has a very weak link to spatial reality, and may be displaced. Often causes extreme nausea.";
+        name = Tt.datum_mutation_badblink.Text;
+        desc = Tt.datum_mutation_badblink__desc.Text;
         quality = 2;
         text_gain_indication = "<span class='warning'>The space around you twists sickeningly.</span>";
         text_lose_indication = "<span class='notice'>The space around you settles back to normal.</span>";
@@ -675,8 +676,8 @@ public partial class datum_mutation_acidflesh
     // tg: code/datums/mutations/body.dm:410
     public datum_mutation_acidflesh()
     {
-        name = "Acidic Flesh";
-        desc = "The subject has acidic chemicals building up underneath the skin. This is often lethal.";
+        name = Tt.datum_mutation_acidflesh.Text;
+        desc = Tt.datum_mutation_acidflesh__desc.Text;
         instability = -40;
         quality = 2;
         text_gain_indication = "<span class='userdanger'>A horrible burning sensation envelops you as your flesh turns to acid!</span>";
@@ -692,8 +693,8 @@ public partial class datum_mutation_spastic
     // tg: code/datums/mutations/body.dm:431
     public datum_mutation_spastic()
     {
-        name = "Spastic";
-        desc = "The subject suffers from muscle spasms.";
+        name = Tt.datum_mutation_spastic.Text;
+        desc = Tt.datum_mutation_spastic__desc.Text;
         instability = -30;
         quality = 2;
         text_gain_indication = "<span class='warning'>You flinch.</span>";
@@ -709,8 +710,8 @@ public partial class datum_mutation_extrastun
     // tg: code/datums/mutations/body.dm:451
     public datum_mutation_extrastun()
     {
-        name = "Two Left Feet";
-        desc = "The subject's right foot is replaced with another left foot. Symptoms include kissing the floor when taking a step.";
+        name = Tt.datum_mutation_extrastun.Text;
+        desc = Tt.datum_mutation_extrastun__desc.Text;
         instability = -30;
         quality = 2;
         text_gain_indication = "<span class='warning'>Your right foot feels... left.</span>";
@@ -726,8 +727,8 @@ public partial class datum_mutation_martyrdom
     // tg: code/datums/mutations/body.dm:483
     public datum_mutation_martyrdom()
     {
-        name = "Internal Martyrdom";
-        desc = "The subject violently tears itself apart when near death. The process is irreversible. The effect is not known to damage anything nearby, but is very, VERY disorienting when observed.";
+        name = Tt.datum_mutation_martyrdom.Text;
+        desc = Tt.datum_mutation_martyrdom__desc.Text;
         instability = -40;
         locked = 1;
         quality = 1;
@@ -743,8 +744,8 @@ public partial class datum_mutation_headless
     // tg: code/datums/mutations/body.dm:532
     public datum_mutation_headless()
     {
-        name = "H.A.R.S.";
-        desc = "Short for \"Head Allergic Rejection Syndrome\", the subject's body rejects the head, causing its brain to recede into the chest. Reversing this mutation is very dangerous, though it will regenerate non-vital head organs.";
+        name = Tt.datum_mutation_headless.Text;
+        desc = Tt.datum_mutation_headless__desc.Text;
         instability = -40;
         difficulty = 12;
         quality = 2;
@@ -764,8 +765,8 @@ public partial class datum_mutation_bloodier
     // tg: code/datums/mutations/body.dm:591
     public datum_mutation_bloodier()
     {
-        name = "Hypermetabolic Blood";
-        desc = "The subject's becomes hypermetabolic, causing it to produce blood at a much faster rate.";
+        name = Tt.datum_mutation_bloodier.Text;
+        desc = Tt.datum_mutation_bloodier__desc.Text;
         quality = 1;
         instability = 10;
         text_gain_indication = "<span class='notice'>You can feel your heartbeat pick up.</span>";
@@ -783,8 +784,8 @@ public partial class datum_mutation_rock_eater : datum_mutation
     // tg: code/datums/mutations/body.dm:643
     public datum_mutation_rock_eater()
     {
-        name = "Rock Eater";
-        desc = "The subject's body is able to digest rocks and minerals.";
+        name = Tt.datum_mutation_rock_eater.Text;
+        desc = Tt.datum_mutation_rock_eater__desc.Text;
         quality = 1;
         instability = 5;
         text_gain_indication = "<span class='notice'>You feel a craving for rocks.</span>";
@@ -808,8 +809,8 @@ public partial class datum_mutation_rock_absorber : datum_mutation
     // tg: code/datums/mutations/body.dm:655
     public datum_mutation_rock_absorber()
     {
-        name = "Rock Absorber";
-        desc = "The subject's body is able to digest rocks and minerals, taking on their properties.";
+        name = Tt.datum_mutation_rock_absorber.Text;
+        desc = Tt.datum_mutation_rock_absorber__desc.Text;
         quality = 1;
         instability = 35;
         text_gain_indication = "<span class='notice'>You feel a supreme craving for rocks.</span>";
@@ -833,8 +834,8 @@ public partial class datum_mutation_inexorable
     // tg: code/datums/mutations/body.dm:667
     public datum_mutation_inexorable()
     {
-        name = "Inexorable";
-        desc = "The subject's body can push on beyond the limits of normal human endurance, though the process causes internal damage to the body.";
+        name = Tt.datum_mutation_inexorable.Text;
+        desc = Tt.datum_mutation_inexorable__desc.Text;
         quality = 1;
         instability = 25;
         text_gain_indication = "<span class='notice'>You feel inexorable.</span>";
@@ -861,8 +862,8 @@ public partial class datum_mutation_limb_regeneration
     // tg: code/datums/mutations/body.dm:713
     public datum_mutation_limb_regeneration()
     {
-        name = "Regeneration";
-        desc = "The subject's body is able to regenerate lost limbs or organs while sleeping, given ample rest and nutrients.";
+        name = Tt.datum_mutation_limb_regeneration.Text;
+        desc = Tt.datum_mutation_limb_regeneration__desc.Text;
         quality = 1;
         instability = 25;
         text_gain_indication = "<span class='notice'>You feel a strange tingling.</span>";
@@ -882,8 +883,8 @@ public partial class datum_mutation_chemical_allergy
     // tg: code/datums/mutations/body.dm:791
     public datum_mutation_chemical_allergy()
     {
-        name = "Chemical Allergy";
-        desc = "The subject's body is allergic to almost all forms of medicine or drug - causing a temporary flux of genetic instability, among other side effects.";
+        name = Tt.datum_mutation_chemical_allergy.Text;
+        desc = Tt.datum_mutation_chemical_allergy__desc.Text;
         quality = 2;
         instability = -40;
         text_gain_indication = "<span class='warning'>You feel a strange irritation in your skin.</span>";
@@ -902,8 +903,8 @@ public partial class datum_mutation_venomous_strikes
     // tg: code/datums/mutations/body.dm:875
     public datum_mutation_venomous_strikes()
     {
-        name = "Venomous";
-        desc = "The subject's body produces a minor toxin that can be injected into others through scratches or bites. They will also filter out the same variety of toxin from their own bloodstream should they be exposed to it themselves.";
+        name = Tt.datum_mutation_venomous_strikes.Text;
+        desc = Tt.datum_mutation_venomous_strikes__desc.Text;
         quality = 1;
         instability = 25;
         text_gain_indication = "<span class='notice'>You teeth and nails feel sharper.</span>";
@@ -918,8 +919,8 @@ public partial class datum_mutation_chameleon
     // tg: code/datums/mutations/chameleon.dm:3
     public datum_mutation_chameleon()
     {
-        name = "Chameleon";
-        desc = "The subject's skin becomes transparent over time while not moving.";
+        name = Tt.datum_mutation_chameleon.Text;
+        desc = Tt.datum_mutation_chameleon__desc.Text;
         quality = 1;
         difficulty = 16;
         text_gain_indication = "<span class='notice'>You feel one with your surroundings.</span>";
@@ -949,8 +950,8 @@ public partial class datum_mutation_geladikinesis : datum_mutation
     // tg: code/datums/mutations/cold.dm:2
     public datum_mutation_geladikinesis()
     {
-        name = "Geladikinesis";
-        desc = "The subject can solidify moisture in the air into snow at will.";
+        name = Tt.datum_mutation_geladikinesis.Text;
+        desc = Tt.datum_mutation_geladikinesis__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your hand feels cold.</span>";
         instability = 10;
@@ -967,8 +968,8 @@ public partial class datum_mutation_cryokinesis : datum_mutation
     // tg: code/datums/mutations/cold.dm:24
     public datum_mutation_cryokinesis()
     {
-        name = "Cryokinesis";
-        desc = "The subject can draw negative energy from the void to fire a bolt of freezing energy at will.";
+        name = Tt.datum_mutation_cryokinesis.Text;
+        desc = Tt.datum_mutation_cryokinesis__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your hand feels cold.</span>";
         instability = 25;
@@ -986,8 +987,8 @@ public partial class datum_mutation_farsight
     // tg: code/datums/mutations/farsight.dm:2
     public datum_mutation_farsight()
     {
-        name = "Farsight";
-        desc = "The subject's eyes are able to see further than normal.";
+        name = Tt.datum_mutation_farsight.Text;
+        desc = Tt.datum_mutation_farsight__desc.Text;
         quality = 1;
         instability = 10;
         text_gain_indication = "<span class='notice'>You feel your eyes tingle.</span>";
@@ -1005,8 +1006,8 @@ public partial class datum_mutation_firebreath
     // tg: code/datums/mutations/fire_breath.dm:2
     public datum_mutation_firebreath()
     {
-        name = "Fire Breath";
-        desc = "The subject can breathe fire at will.";
+        name = Tt.datum_mutation_firebreath.Text;
+        desc = Tt.datum_mutation_firebreath__desc.Text;
         quality = 1;
         difficulty = 12;
         locked = 1;
@@ -1026,8 +1027,8 @@ public partial class datum_mutation_cindikinesis : datum_mutation
     // tg: code/datums/mutations/hot.dm:2
     public datum_mutation_cindikinesis()
     {
-        name = "Cindikinesis";
-        desc = "The subject can draw heat out of the air to produce a pile of ash at will.";
+        name = Tt.datum_mutation_cindikinesis.Text;
+        desc = Tt.datum_mutation_cindikinesis__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your hand feels warm.</span>";
         instability = 10;
@@ -1045,8 +1046,8 @@ public partial class datum_mutation_pyrokinesis : datum_mutation
     // tg: code/datums/mutations/hot.dm:25
     public datum_mutation_pyrokinesis()
     {
-        name = "Pyrokinesis";
-        desc = "The subject can draw positive energy from the environment to fire a bolt of hot energy at will.";
+        name = Tt.datum_mutation_pyrokinesis.Text;
+        desc = Tt.datum_mutation_pyrokinesis__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your hand feels hot!</span>";
         instability = 25;
@@ -1070,8 +1071,8 @@ public partial class datum_mutation_hulk
     // tg: code/datums/mutations/hulk.dm:3
     public datum_mutation_hulk()
     {
-        name = "Hulk";
-        desc = "The subject's muscles expand drastically, granting superhuman strength and resilience, but inhibit speech in the process. This heightened muscle density is more vulnerable to the cold, and cannot be maintained if critically injured.";
+        name = Tt.datum_mutation_hulk.Text;
+        desc = Tt.datum_mutation_hulk__desc.Text;
         quality = 1;
         locked = 1;
         difficulty = 16;
@@ -1097,7 +1098,7 @@ public partial class datum_mutation_hulk_wizardly : datum_mutation_hulk
     // tg: code/datums/mutations/hulk.dm:254
     public datum_mutation_hulk_wizardly()
     {
-        name = "Hulk (Magical)";
+        name = Tt.datum_mutation_hulk_wizardly.Text;
         health_req = 0;
         instability = 0;
         scream_delay = 25;
@@ -1120,7 +1121,7 @@ public partial class datum_mutation_hulk_superhuman
     // tg: code/datums/mutations/hulk.dm:267
     public datum_mutation_hulk_superhuman()
     {
-        name = "Hulk (Super)";
+        name = Tt.datum_mutation_hulk_superhuman.Text;
         health_req = 0;
         instability = 0;
         no_recoil = 0;
@@ -1141,8 +1142,8 @@ public partial class datum_mutation_hulk_ork
     // tg: code/datums/mutations/hulk.dm:286
     public datum_mutation_hulk_ork()
     {
-        name = "Ork";
-        desc = "A variant of the hulk mutation that is also known to inhibit the subject's brain functions.";
+        name = Tt.datum_mutation_hulk_ork.Text;
+        desc = Tt.datum_mutation_hulk_ork__desc.Text;
         text_gain_indication = "<span class='notice'>You feel significantly dumber!</span>";
         bodypart_color = "#828163";
     }
@@ -1162,8 +1163,8 @@ public partial class datum_mutation_olfaction
     // tg: code/datums/mutations/olfaction.dm:2
     public datum_mutation_olfaction()
     {
-        name = "Transcendent Olfaction";
-        desc = "The subject's sense of smell is comparable to that of a canine.";
+        name = Tt.datum_mutation_olfaction.Text;
+        desc = Tt.datum_mutation_olfaction__desc.Text;
         quality = 1;
         difficulty = 12;
         text_gain_indication = "<span class='notice'>Smells begin to make more sense...</span>";
@@ -1181,8 +1182,8 @@ public partial class datum_mutation_biotechcompat
     // tg: code/datums/mutations/passive.dm:2
     public datum_mutation_biotechcompat()
     {
-        name = "Biotech Compatibility";
-        desc = "The subject is compatible with biotechnology such as skillchips.";
+        name = Tt.datum_mutation_biotechcompat.Text;
+        desc = Tt.datum_mutation_biotechcompat__desc.Text;
         quality = 1;
         instability = 5;
     }
@@ -1195,8 +1196,8 @@ public partial class datum_mutation_clever
     // tg: code/datums/mutations/passive.dm:18
     public datum_mutation_clever()
     {
-        name = "Clever";
-        desc = "The subject's intelligence level is raised to that of the average assistant.";
+        name = Tt.datum_mutation_clever.Text;
+        desc = Tt.datum_mutation_clever__desc.Text;
         quality = 1;
         instability = 25;
         text_gain_indication = "<span class='danger'>You feel a little bit smarter.</span>";
@@ -1213,8 +1214,8 @@ public partial class datum_mutation_radioactive
     // tg: code/datums/mutations/radioactive.dm:2
     public datum_mutation_radioactive()
     {
-        name = "Radioactivity";
-        desc = "The subject emits deadly beta radiation, affecting both the host and their surroundings.";
+        name = Tt.datum_mutation_radioactive.Text;
+        desc = Tt.datum_mutation_radioactive__desc.Text;
         quality = 2;
         text_gain_indication = "<span class='warning'>You can feel it in your bones!</span>";
         instability = -40;
@@ -1232,8 +1233,8 @@ public partial class datum_mutation_telekinesis
     // tg: code/datums/mutations/reach.dm:3
     public datum_mutation_telekinesis()
     {
-        name = "Telekinesis";
-        desc = "The subject gains the ability to interact with objects through thought.";
+        name = Tt.datum_mutation_telekinesis.Text;
+        desc = Tt.datum_mutation_telekinesis__desc.Text;
         quality = 1;
         difficulty = 18;
         text_gain_indication = "<span class='notice'>You feel smarter!</span>";
@@ -1250,8 +1251,8 @@ public partial class datum_mutation_elastic_arms
     // tg: code/datums/mutations/reach.dm:36
     public datum_mutation_elastic_arms()
     {
-        name = "Elastic Arms";
-        desc = "The subject's arms become elastic, allowing them to stretch up to a meter away. However, this elasticity makes it difficult to wear gloves, handle complex tasks, or grab large objects.";
+        name = Tt.datum_mutation_elastic_arms.Text;
+        desc = Tt.datum_mutation_elastic_arms__desc.Text;
         quality = 1;
         instability = 35;
         text_gain_indication = "<span class='warning'>You feel armstrong!</span>";
@@ -1274,8 +1275,8 @@ public partial class datum_mutation_nearsight
     // tg: code/datums/mutations/sight.dm:3
     public datum_mutation_nearsight()
     {
-        name = "Near Sightness";
-        desc = "The subject has poor eyesight, and cannot see distant objects.";
+        name = Tt.datum_mutation_nearsight.Text;
+        desc = Tt.datum_mutation_nearsight__desc.Text;
         instability = -30;
         quality = 4;
         text_gain_indication = "<span class='danger'>You can't see very well.</span>";
@@ -1289,8 +1290,8 @@ public partial class datum_mutation_blind
     // tg: code/datums/mutations/sight.dm:22
     public datum_mutation_blind()
     {
-        name = "Blindness";
-        desc = "The subject is completely blind and cannot see anything.";
+        name = Tt.datum_mutation_blind.Text;
+        desc = Tt.datum_mutation_blind__desc.Text;
         instability = -40;
         quality = 2;
         text_gain_indication = "<span class='danger'>You can't seem to see anything.</span>";
@@ -1304,8 +1305,8 @@ public partial class datum_mutation_thermal
     // tg: code/datums/mutations/sight.dm:41
     public datum_mutation_thermal()
     {
-        name = "Thermal Vision";
-        desc = "The subject gains the ability to temporarily focus their eyes, allowing them to perceive human thermal signatures. However, the process is known to cause eye damage on repeat use.";
+        name = Tt.datum_mutation_thermal.Text;
+        desc = Tt.datum_mutation_thermal__desc.Text;
         quality = 1;
         difficulty = 18;
         text_gain_indication = "<span class='notice'>You can see the heat rising off of your skin...</span>";
@@ -1325,8 +1326,8 @@ public partial class datum_mutation_xray
     // tg: code/datums/mutations/sight.dm:110
     public datum_mutation_xray()
     {
-        name = "X Ray Vision";
-        desc = "The subject gains the ability to see between the spaces of walls.";
+        name = Tt.datum_mutation_xray.Text;
+        desc = Tt.datum_mutation_xray__desc.Text;
         text_gain_indication = "<span class='notice'>The walls suddenly disappear!</span>";
         instability = 35;
         locked = 1;
@@ -1340,8 +1341,8 @@ public partial class datum_mutation_laser_eyes
     // tg: code/datums/mutations/sight.dm:130
     public datum_mutation_laser_eyes()
     {
-        name = "Laser Eyes";
-        desc = "The subject gains the ability to reflect concentrated light back from the eyes.";
+        name = Tt.datum_mutation_laser_eyes.Text;
+        desc = Tt.datum_mutation_laser_eyes__desc.Text;
         quality = 1;
         locked = 1;
         difficulty = 16;
@@ -1359,8 +1360,8 @@ public partial class datum_mutation_illiterate
     // tg: code/datums/mutations/sight.dm:175
     public datum_mutation_illiterate()
     {
-        name = "Illiterate";
-        desc = "The subject loses the ability to read or write.";
+        name = Tt.datum_mutation_illiterate.Text;
+        desc = Tt.datum_mutation_illiterate__desc.Text;
         instability = -40;
         quality = 2;
         text_gain_indication = "<span class='danger'>You feel unable to read or write.</span>";
@@ -1375,8 +1376,8 @@ public partial class datum_mutation_night_vision
     // tg: code/datums/mutations/sight.dm:194
     public datum_mutation_night_vision()
     {
-        name = "Night Vision";
-        desc = "The subject can see in the dark.";
+        name = Tt.datum_mutation_night_vision.Text;
+        desc = Tt.datum_mutation_night_vision__desc.Text;
         quality = 1;
         instability = 35;
         text_gain_indication = "<span class='notice'>The darkness of the corners of the room fades away.</span>";
@@ -1391,8 +1392,8 @@ public partial class datum_mutation_nervousness
     // tg: code/datums/mutations/speech.dm:7
     public datum_mutation_nervousness()
     {
-        name = "Nervousness";
-        desc = "The subject gains a nervous stutter.";
+        name = Tt.datum_mutation_nervousness.Text;
+        desc = Tt.datum_mutation_nervousness__desc.Text;
         instability = 0;
         quality = 4;
         text_gain_indication = "<span class='danger'>You feel nervous.</span>";
@@ -1406,8 +1407,8 @@ public partial class datum_mutation_wacky
     // tg: code/datums/mutations/speech.dm:18
     public datum_mutation_wacky()
     {
-        name = "Wacky";
-        desc = "The subject not only becomes a clown, but instead the entire circus.";
+        name = Tt.datum_mutation_wacky.Text;
+        desc = Tt.datum_mutation_wacky__desc.Text;
         instability = 0;
         quality = 4;
         text_gain_indication = "<span class='sans'><span class='notice'>You feel an off sensation in your voicebox.</span></span>";
@@ -1422,8 +1423,8 @@ public partial class datum_mutation_heckacious
     // tg: code/datums/mutations/speech.dm:42
     public datum_mutation_heckacious()
     {
-        name = "Heckacious Larincks";
-        desc = "duge what is WISH your words man...........";
+        name = Tt.datum_mutation_heckacious.Text;
+        desc = Tt.datum_mutation_heckacious__desc.Text;
         quality = 4;
         text_gain_indication = "<span class='sans'>aw SHIT man. your throat feels like FUCKASS.</span>";
         text_lose_indication = "<span class='notice'>The demonic entity possessing your larynx has finally released its grasp.</span>";
@@ -1438,8 +1439,8 @@ public partial class datum_mutation_mute
     // tg: code/datums/mutations/speech.dm:137
     public datum_mutation_mute()
     {
-        name = "Mute";
-        desc = "The subject's vocal section of the brain is completely inhibited.";
+        name = Tt.datum_mutation_mute.Text;
+        desc = Tt.datum_mutation_mute__desc.Text;
         instability = -40;
         quality = 2;
         text_gain_indication = "<span class='danger'>You feel unable to express yourself at all.</span>";
@@ -1454,8 +1455,8 @@ public partial class datum_mutation_unintelligible
     // tg: code/datums/mutations/speech.dm:156
     public datum_mutation_unintelligible()
     {
-        name = "Unintelligible";
-        desc = "The subject's vocal section of the brain is partially inhibited, distorting speech.";
+        name = Tt.datum_mutation_unintelligible.Text;
+        desc = Tt.datum_mutation_unintelligible__desc.Text;
         instability = -30;
         quality = 2;
         text_gain_indication = "<span class='danger'>You can't seem to form any coherent thoughts!</span>";
@@ -1470,8 +1471,8 @@ public partial class datum_mutation_swedish
     // tg: code/datums/mutations/speech.dm:175
     public datum_mutation_swedish()
     {
-        name = "Swedish";
-        desc = "A horrible mutation originating from the distant past, thought to be eradicated after the incident in 2037. The subject's speech becomes difficult to understand, and is often mistaken for a foreign language.";
+        name = Tt.datum_mutation_swedish.Text;
+        desc = Tt.datum_mutation_swedish__desc.Text;
         instability = 0;
         quality = 4;
         text_gain_indication = "<span class='notice'>You feel Swedish, however that works.</span>";
@@ -1486,8 +1487,8 @@ public partial class datum_mutation_chav
     // tg: code/datums/mutations/speech.dm:189
     public datum_mutation_chav()
     {
-        name = "Chav";
-        desc = "An unknown mutation that causes the subject to speak in a very specific dialect. The subject's speech becomes difficult to understand, and is often mistaken for a foreign language.";
+        name = Tt.datum_mutation_chav.Text;
+        desc = Tt.datum_mutation_chav__desc.Text;
         instability = 0;
         quality = 4;
         text_gain_indication = "<span class='notice'>Ye feel like a reet prat like, innit?</span>";
@@ -1502,8 +1503,8 @@ public partial class datum_mutation_elvis
     // tg: code/datums/mutations/speech.dm:202
     public datum_mutation_elvis()
     {
-        name = "Elvis";
-        desc = "A terrifying mutation named after its 'patient-zero'. The subject begins to speak in strange rhythms, and often breaks into dance.";
+        name = Tt.datum_mutation_elvis.Text;
+        desc = Tt.datum_mutation_elvis__desc.Text;
         instability = 0;
         quality = 4;
         text_gain_indication = "<span class='notice'>You feel pretty good, honeydoll.</span>";
@@ -1518,8 +1519,8 @@ public partial class datum_mutation_stoner
     // tg: code/datums/mutations/speech.dm:226
     public datum_mutation_stoner()
     {
-        name = "Stoner";
-        desc = "The subject's intelligence levels drop significantly, causing them to speak in words that only others on a similar level can understand.";
+        name = Tt.datum_mutation_stoner.Text;
+        desc = Tt.datum_mutation_stoner__desc.Text;
         quality = 2;
         text_gain_indication = "<span class='notice'>You feel...totally chill, man!</span>";
         text_lose_indication = "<span class='notice'>You feel like you have a better sense of time.</span>";
@@ -1533,8 +1534,8 @@ public partial class datum_mutation_medieval
     // tg: code/datums/mutations/speech.dm:245
     public datum_mutation_medieval()
     {
-        name = "Medieval";
-        desc = "A horrible mutation originating from the distant past, thought to have once been a common gene in all of old Terran \"Europe\". The subject gains a verbal tick that causes them to speak very particularly.";
+        name = Tt.datum_mutation_medieval.Text;
+        desc = Tt.datum_mutation_medieval__desc.Text;
         instability = 0;
         quality = 4;
         text_gain_indication = "<span class='notice'>You feel like seeking the holy grail!</span>";
@@ -1549,8 +1550,8 @@ public partial class datum_mutation_piglatin
     // tg: code/datums/mutations/speech.dm:288
     public datum_mutation_piglatin()
     {
-        name = "Pig Latin";
-        desc = "Historians say five centuries ago, humanity spoke entirely in this mystical language. The subject becomes forced to speak in said language, which is often difficult to understand.";
+        name = Tt.datum_mutation_piglatin.Text;
+        desc = Tt.datum_mutation_piglatin__desc.Text;
         instability = 0;
         quality = 4;
         text_gain_indication = "<span class='notice'>Omethingsay eelsfay offyay.</span>";
@@ -1565,8 +1566,8 @@ public partial class datum_mutation_telepathy : datum_mutation
     // tg: code/datums/mutations/telepathy.dm:2
     public datum_mutation_telepathy()
     {
-        name = "Telepathy";
-        desc = "The subject gains the abililty to telepathically communicate to others.";
+        name = Tt.datum_mutation_telepathy.Text;
+        desc = Tt.datum_mutation_telepathy__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>You can hear your own voice echoing in your mind!</span>";
         text_lose_indication = "<span class='notice'>You don't hear your mind echo anymore.</span>";
@@ -1584,8 +1585,8 @@ public partial class datum_mutation_tongue_spike : datum_mutation
     // tg: code/datums/mutations/tongue_spike.dm:2
     public datum_mutation_tongue_spike()
     {
-        name = "Tongue Spike";
-        desc = "The subject gains the ability to voluntary shoot their tongue out as a deadly weapon.";
+        name = Tt.datum_mutation_tongue_spike.Text;
+        desc = Tt.datum_mutation_tongue_spike__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your feel like you can throw your voice.</span>";
         instability = 5;
@@ -1602,8 +1603,8 @@ public partial class datum_mutation_tongue_spike_chem : datum_mutation_tongue_sp
     // tg: code/datums/mutations/tongue_spike.dm:91
     public datum_mutation_tongue_spike_chem()
     {
-        name = "Chem Spike";
-        desc = "The subject gains the ability to voluntary shoot their tongue out as biomass, allowing a long range transfer of chemicals.";
+        name = Tt.datum_mutation_tongue_spike_chem.Text;
+        desc = Tt.datum_mutation_tongue_spike_chem__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your feel like you can really connect with people by throwing your voice.</span>";
         instability = 10;
@@ -1621,8 +1622,8 @@ public partial class datum_mutation_shock
     // tg: code/datums/mutations/touch.dm:2
     public datum_mutation_shock()
     {
-        name = "Shock Touch";
-        desc = "The subject gains the ability to channel excess ambient electricity through their hands, allowing them to shock others in a mostly harmless manner.";
+        name = Tt.datum_mutation_shock.Text;
+        desc = Tt.datum_mutation_shock__desc.Text;
         quality = 1;
         locked = 1;
         difficulty = 16;
@@ -1642,8 +1643,8 @@ public partial class datum_mutation_lay_on_hands
     // tg: code/datums/mutations/touch.dm:86
     public datum_mutation_lay_on_hands()
     {
-        name = "Mending Touch";
-        desc = "The subject gains the ability to lay their hands on others to transfer a small amount of their injuries to themselves.";
+        name = Tt.datum_mutation_lay_on_hands.Text;
+        desc = Tt.datum_mutation_lay_on_hands__desc.Text;
         quality = 1;
         locked = 0;
         difficulty = 16;
@@ -1664,8 +1665,8 @@ public partial class datum_mutation_void
     // tg: code/datums/mutations/void_magnet.dm:2
     public datum_mutation_void()
     {
-        name = "Void Magnet";
-        desc = "The subject attracts odd forces which are not usually observed.";
+        name = Tt.datum_mutation_void.Text;
+        desc = Tt.datum_mutation_void__desc.Text;
         quality = 4;
         text_gain_indication = "<span class='notice'>You feel a heavy, dull force just beyond the walls watching you.</span>";
         instability = 25;
@@ -1682,8 +1683,8 @@ public partial class datum_mutation_webbing
     // tg: code/datums/mutations/webbing.dm:3
     public datum_mutation_webbing()
     {
-        name = "Webbing Production";
-        desc = "The subject gains the ability to lay webbing, and travel through it.";
+        name = Tt.datum_mutation_webbing.Text;
+        desc = Tt.datum_mutation_webbing__desc.Text;
         quality = 1;
         text_gain_indication = "<span class='notice'>Your skin feels webby.</span>";
         instability = 25;
@@ -1699,8 +1700,8 @@ public partial class datum_mutation_breathless
     // tg: code/modules/station_goals/vault_mutation.dm:3
     public datum_mutation_breathless()
     {
-        name = "Breathless";
-        desc = "The subject's skin filters and absorbs oxygen from the air, removing the need to breathe.";
+        name = Tt.datum_mutation_breathless.Text;
+        desc = Tt.datum_mutation_breathless__desc.Text;
         text_gain_indication = "<span class='notice'>Your lungs feel great.</span>";
         text_lose_indication = "<span class='warning'>Your lungs feel normal again.</span>";
         locked = 1;
@@ -1714,8 +1715,8 @@ public partial class datum_mutation_quick
     // tg: code/modules/station_goals/vault_mutation.dm:18
     public datum_mutation_quick()
     {
-        name = "Quick";
-        desc = "The subject's leg muscles strengthen, allowing for faster movement.";
+        name = Tt.datum_mutation_quick.Text;
+        desc = Tt.datum_mutation_quick__desc.Text;
         text_gain_indication = "<span class='notice'>Your legs feel faster and stronger.</span>";
         text_lose_indication = "<span class='warning'>Your legs feel weaker and slower.</span>";
         locked = 1;
@@ -1729,8 +1730,8 @@ public partial class datum_mutation_tough
     // tg: code/modules/station_goals/vault_mutation.dm:33
     public datum_mutation_tough()
     {
-        name = "Tough";
-        desc = "The subject gains another layer of epidermis which is more resistant to bruise, cut, or tear.";
+        name = Tt.datum_mutation_tough.Text;
+        desc = Tt.datum_mutation_tough__desc.Text;
         text_gain_indication = "<span class='notice'>Your skin feels tougher.</span>";
         text_lose_indication = "<span class='warning'>Your skin feels weaker.</span>";
         locked = 1;
@@ -1744,8 +1745,8 @@ public partial class datum_mutation_dextrous
     // tg: code/modules/station_goals/vault_mutation.dm:50
     public datum_mutation_dextrous()
     {
-        name = "Dextrous";
-        desc = "The subject's neurons move faster, allowing for more responsive and quicker action.";
+        name = Tt.datum_mutation_dextrous.Text;
+        desc = Tt.datum_mutation_dextrous__desc.Text;
         text_gain_indication = "<span class='notice'>Your limbs feel more dextrous and responsive.</span>";
         text_lose_indication = "<span class='warning'>Your limbs feel less dextrous and responsive.</span>";
         locked = 1;
@@ -1759,8 +1760,8 @@ public partial class datum_mutation_fire_immunity
     // tg: code/modules/station_goals/vault_mutation.dm:65
     public datum_mutation_fire_immunity()
     {
-        name = "Fire Immunity";
-        desc = "The subject becomes completely nonflammable and can withstand higher temperatures.";
+        name = Tt.datum_mutation_fire_immunity.Text;
+        desc = Tt.datum_mutation_fire_immunity__desc.Text;
         text_gain_indication = "<span class='notice'>Your body feels like it can withstand fire.</span>";
         text_lose_indication = "<span class='warning'>Your body feels vulnerable to fire again.</span>";
         locked = 1;
@@ -1774,8 +1775,8 @@ public partial class datum_mutation_quick_recovery
     // tg: code/modules/station_goals/vault_mutation.dm:82
     public datum_mutation_quick_recovery()
     {
-        name = "Quick Recovery";
-        desc = "The subject has fewer nerve endings, allowing them to recover from incapacitation faster.";
+        name = Tt.datum_mutation_quick_recovery.Text;
+        desc = Tt.datum_mutation_quick_recovery__desc.Text;
         text_gain_indication = "<span class='notice'>You feel like you can recover from a fall easier.</span>";
         text_lose_indication = "<span class='warning'>You feel like recovering from a fall is a challenge again.</span>";
         locked = 1;
@@ -1789,8 +1790,8 @@ public partial class datum_mutation_plasmocile
     // tg: code/modules/station_goals/vault_mutation.dm:97
     public datum_mutation_plasmocile()
     {
-        name = "Plasmocile";
-        desc = "The subject's lungs mutate, gaining immunity to viral agents and the toxic nature of plasma.";
+        name = Tt.datum_mutation_plasmocile.Text;
+        desc = Tt.datum_mutation_plasmocile__desc.Text;
         text_gain_indication = "<span class='notice'>Your lungs feel resistant to airborne contaminant.</span>";
         text_lose_indication = "<span class='warning'>Your lungs feel vulnerable to airborne contaminant again.</span>";
         locked = 1;

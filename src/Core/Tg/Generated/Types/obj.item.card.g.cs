@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_card;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class obj_item_card
     // tg: code/game/objects/items/cards_ids.dm:22
     public obj_item_card()
     {
-        name = "card";
-        desc = "Does card things.";
+        name = Tt.obj_item_card.Text;
+        desc = Tt.obj_item_card__desc.Text;
         icon = Dm.resource("icons/obj/card.dmi");
         inhand_icon_state = "card-id";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/idcards_lefthand.dmi");
@@ -77,8 +78,8 @@ public partial class obj_item_card_id_advanced
     // tg: code/game/objects/items/cards_ids.dm:1169
     public obj_item_card_id_advanced()
     {
-        name = "identification card";
-        desc = "A card used to provide ID and determine access across the station. Has an integrated digital display and advanced microchips.";
+        name = Tt.obj_item_card_id_advanced.Text;
+        desc = Tt.obj_item_card_id_advanced__desc.Text;
         icon_state = "card_grey";
         flags_1 = 512;
         trim_changeable = 1;
@@ -99,8 +100,8 @@ public partial class obj_item_card_id_advanced_technician_id : obj_item_card_id_
     // tg: code/datums/station_traits/positive_traits.dm:406
     public obj_item_card_id_advanced_technician_id()
     {
-        name = "Repair Technician ID";
-        desc = "Repair Technician? We don't have those in this sector, just a bunch of lazy engineers! This must have been from the between-shift crew...";
+        name = Tt.obj_item_card_id_advanced_technician_id.Text;
+        desc = Tt.obj_item_card_id_advanced_technician_id__desc.Text;
         registered_name = "Pluoxium LXVII";
         registered_age = 67;
         trim = typeof(datum_id_trim_technician_id);
@@ -114,8 +115,8 @@ public partial class obj_item_card_id_advanced_gold
     // tg: code/game/objects/items/cards_ids.dm:1393
     public obj_item_card_id_advanced_gold()
     {
-        name = "gold identification card";
-        desc = "A golden card which shows power and might.";
+        name = Tt.obj_item_card_id_advanced_gold.Text;
+        desc = Tt.obj_item_card_id_advanced_gold__desc.Text;
         icon_state = "card_gold";
         inhand_icon_state = "gold_id";
         assigned_icon_state = "assigned_silver";
@@ -136,8 +137,8 @@ public partial class obj_item_card_id_advanced_gold_captains_spare
     // tg: code/game/objects/items/cards_ids.dm:1405
     public obj_item_card_id_advanced_gold_captains_spare()
     {
-        name = "captain's spare ID";
-        desc = "The spare ID of the High Lord himself.";
+        name = Tt.obj_item_card_id_advanced_gold_captains_spare.Text;
+        desc = Tt.obj_item_card_id_advanced_gold_captains_spare__desc.Text;
         registered_name = "Captain";
         trim = typeof(datum_id_trim_job_captain);
         registered_age = null;
@@ -152,8 +153,8 @@ public partial class obj_item_card_id_advanced_rainbow : obj_item_card_id_advanc
     // tg: code/game/objects/items/cards_ids.dm:1350
     public obj_item_card_id_advanced_rainbow()
     {
-        name = "rainbow identification card";
-        desc = "A rainbow card, promoting fun in a 'business proper' sense!";
+        name = Tt.obj_item_card_id_advanced_rainbow.Text;
+        desc = Tt.obj_item_card_id_advanced_rainbow__desc.Text;
         icon_state = "card_rainbow";
     }
 }
@@ -165,8 +166,8 @@ public partial class obj_item_card_id_advanced_silver : obj_item_card_id_advance
     // tg: code/game/objects/items/cards_ids.dm:1355
     public obj_item_card_id_advanced_silver()
     {
-        name = "silver identification card";
-        desc = "A silver card which shows honour and dedication.";
+        name = Tt.obj_item_card_id_advanced_silver.Text;
+        desc = Tt.obj_item_card_id_advanced_silver__desc.Text;
         icon_state = "card_silver";
         inhand_icon_state = "silver_id";
         assigned_icon_state = "assigned_silver";
@@ -187,7 +188,7 @@ public partial class obj_item_card_id_advanced_silver_reaper : obj_item_card_id_
     // tg: code/game/objects/items/cards_ids.dm:1376
     public obj_item_card_id_advanced_silver_reaper()
     {
-        name = "Thirteen's ID Card (Reaper)";
+        name = Tt.obj_item_card_id_advanced_silver_reaper.Text;
         trim = typeof(datum_id_trim_maint_reaper);
         registered_name = "Thirteen";
     }
@@ -200,8 +201,8 @@ public partial class obj_item_card_id_advanced_robotic : obj_item_card_id_advanc
     // tg: code/game/objects/items/cards_ids.dm:1363
     public obj_item_card_id_advanced_robotic()
     {
-        name = "magnetic identification card";
-        desc = "An integrated card which shows the work poured into opening doors.";
+        name = Tt.obj_item_card_id_advanced_robotic.Text;
+        desc = Tt.obj_item_card_id_advanced_robotic__desc.Text;
         icon_state = "card_carp";
         inhand_icon_state = "silver_id";
         assigned_icon_state = "assigned_silver";
@@ -222,8 +223,8 @@ public partial class obj_item_card_id_advanced_platinum
     // tg: code/game/objects/items/cards_ids.dm:1381
     public obj_item_card_id_advanced_platinum()
     {
-        name = "platinum identification card";
-        desc = "A platinum card which shows the highest level of dedication.";
+        name = Tt.obj_item_card_id_advanced_platinum.Text;
+        desc = Tt.obj_item_card_id_advanced_platinum__desc.Text;
         icon_state = "card_platinum";
         inhand_icon_state = "platinum_id";
         assigned_icon_state = "assigned_silver";
@@ -244,8 +245,8 @@ public partial class obj_item_card_id_advanced_centcom : obj_item_card_id_advanc
     // tg: code/game/objects/items/cards_ids.dm:1413
     public obj_item_card_id_advanced_centcom()
     {
-        name = Dm.text("\\improper CentCom ID");
-        desc = "An ID straight from Central Command.";
+        name = Tt.obj_item_card_id_advanced_centcom.Text;
+        desc = Tt.obj_item_card_id_advanced_centcom__desc.Text;
         icon_state = "card_centcom";
         assigned_icon_state = "assigned_centcom";
         registered_name = "Central Command";
@@ -268,8 +269,8 @@ public partial class obj_item_card_id_advanced_centcom_ert : obj_item_card_id_ad
     // tg: code/game/objects/items/cards_ids.dm:1423
     public obj_item_card_id_advanced_centcom_ert()
     {
-        name = Dm.text("\\improper CentCom ID");
-        desc = "An ERT ID card.";
+        name = Tt.obj_item_card_id_advanced_centcom_ert.Text;
+        desc = Tt.obj_item_card_id_advanced_centcom_ert__desc.Text;
         registered_age = null;
         registered_name = "Emergency Response Intern";
         trim = typeof(datum_id_trim_centcom_ert);
@@ -391,8 +392,8 @@ public partial class obj_item_card_id_advanced_black : obj_item_card_id_advanced
     // tg: code/game/objects/items/cards_ids.dm:1466
     public obj_item_card_id_advanced_black()
     {
-        name = "black identification card";
-        desc = "This card is telling you one thing and one thing alone. The person holding this card is an utter badass.";
+        name = Tt.obj_item_card_id_advanced_black.Text;
+        desc = Tt.obj_item_card_id_advanced_black__desc.Text;
         icon_state = "card_black";
         assigned_icon_state = "assigned_syndicate";
     }
@@ -412,8 +413,8 @@ public partial class obj_item_card_id_advanced_black_deathsquad : obj_item_card_
     // tg: code/game/objects/items/cards_ids.dm:1473
     public obj_item_card_id_advanced_black_deathsquad()
     {
-        name = Dm.text("\\improper Death Squad ID");
-        desc = "A Death Squad ID card.";
+        name = Tt.obj_item_card_id_advanced_black_deathsquad.Text;
+        desc = Tt.obj_item_card_id_advanced_black_deathsquad__desc.Text;
         registered_name = "Death Commando";
         trim = typeof(datum_id_trim_centcom_deathsquad);
     }
@@ -433,8 +434,8 @@ public partial class obj_item_card_id_advanced_black_syndicate_command : obj_ite
     // tg: code/game/objects/items/cards_ids.dm:1480
     public obj_item_card_id_advanced_black_syndicate_command()
     {
-        name = "syndicate ID card";
-        desc = "An ID straight from the Syndicate.";
+        name = Tt.obj_item_card_id_advanced_black_syndicate_command.Text;
+        desc = Tt.obj_item_card_id_advanced_black_syndicate_command__desc.Text;
         registered_name = "Syndicate";
         registered_age = null;
         trim = typeof(datum_id_trim_syndicom);
@@ -455,8 +456,8 @@ public partial class obj_item_card_id_advanced_black_syndicate_command_crew_id :
     // tg: code/game/objects/items/cards_ids.dm:1488
     public obj_item_card_id_advanced_black_syndicate_command_crew_id()
     {
-        name = "syndicate ID card";
-        desc = "An ID straight from the Syndicate.";
+        name = Tt.obj_item_card_id_advanced_black_syndicate_command_crew_id.Text;
+        desc = Tt.obj_item_card_id_advanced_black_syndicate_command_crew_id__desc.Text;
         registered_name = "Syndicate";
         trim = typeof(datum_id_trim_syndicom_crew);
     }
@@ -469,8 +470,8 @@ public partial class obj_item_card_id_advanced_black_syndicate_command_captain_i
     // tg: code/game/objects/items/cards_ids.dm:1494
     public obj_item_card_id_advanced_black_syndicate_command_captain_id()
     {
-        name = "syndicate captain ID card";
-        desc = "An ID straight from the Syndicate.";
+        name = Tt.obj_item_card_id_advanced_black_syndicate_command_captain_id.Text;
+        desc = Tt.obj_item_card_id_advanced_black_syndicate_command_captain_id__desc.Text;
         registered_name = "Syndicate";
         trim = typeof(datum_id_trim_syndicom_captain);
     }
@@ -483,8 +484,8 @@ public partial class obj_item_card_id_advanced_black_syndicate_command_captain_i
     // tg: code/game/objects/items/cards_ids.dm:1501
     public obj_item_card_id_advanced_black_syndicate_command_captain_id_syndie_spare()
     {
-        name = "syndicate captain's spare ID";
-        desc = "The spare ID of the Dark Lord himself.";
+        name = Tt.obj_item_card_id_advanced_black_syndicate_command_captain_id_syndie_spare.Text;
+        desc = Tt.obj_item_card_id_advanced_black_syndicate_command_captain_id_syndie_spare__desc.Text;
         registered_name = "Captain";
         registered_age = null;
         inherent_assigned_name = "Captain";
@@ -498,8 +499,8 @@ public partial class obj_item_card_id_advanced_debug
     // tg: code/game/objects/items/cards_ids.dm:1508
     public obj_item_card_id_advanced_debug()
     {
-        name = Dm.text("\\improper Debug ID");
-        desc = "A debug ID card. Has ALL the all access and a boatload of money, you really shouldn't have this.";
+        name = Tt.obj_item_card_id_advanced_debug.Text;
+        desc = Tt.obj_item_card_id_advanced_debug__desc.Text;
         icon_state = "card_centcom";
         assigned_icon_state = "assigned_centcom";
         trim = typeof(datum_id_trim_admin);
@@ -526,8 +527,8 @@ public partial class obj_item_card_id_advanced_prisoner
     // tg: code/game/objects/items/cards_ids.dm:1539
     public obj_item_card_id_advanced_prisoner()
     {
-        name = "prisoner ID card";
-        desc = "You are a number, you are not a free man.";
+        name = Tt.obj_item_card_id_advanced_prisoner.Text;
+        desc = Tt.obj_item_card_id_advanced_prisoner__desc.Text;
         icon_state = "card_prisoner";
         inhand_icon_state = "orange-id";
         registered_name = "Scum";
@@ -550,7 +551,7 @@ public partial class obj_item_card_id_advanced_prisoner_one : obj_item_card_id_a
     // tg: code/game/objects/items/cards_ids.dm:1631
     public obj_item_card_id_advanced_prisoner_one()
     {
-        name = "Prisoner #13-001";
+        name = Tt.obj_item_card_id_advanced_prisoner_one.Text;
         registered_name = "Prisoner #13-001";
         trim = typeof(datum_id_trim_job_prisoner_one);
     }
@@ -563,7 +564,7 @@ public partial class obj_item_card_id_advanced_prisoner_two : obj_item_card_id_a
     // tg: code/game/objects/items/cards_ids.dm:1636
     public obj_item_card_id_advanced_prisoner_two()
     {
-        name = "Prisoner #13-002";
+        name = Tt.obj_item_card_id_advanced_prisoner_two.Text;
         registered_name = "Prisoner #13-002";
         trim = typeof(datum_id_trim_job_prisoner_two);
     }
@@ -576,7 +577,7 @@ public partial class obj_item_card_id_advanced_prisoner_three : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:1641
     public obj_item_card_id_advanced_prisoner_three()
     {
-        name = "Prisoner #13-003";
+        name = Tt.obj_item_card_id_advanced_prisoner_three.Text;
         registered_name = "Prisoner #13-003";
         trim = typeof(datum_id_trim_job_prisoner_three);
     }
@@ -589,7 +590,7 @@ public partial class obj_item_card_id_advanced_prisoner_four : obj_item_card_id_
     // tg: code/game/objects/items/cards_ids.dm:1646
     public obj_item_card_id_advanced_prisoner_four()
     {
-        name = "Prisoner #13-004";
+        name = Tt.obj_item_card_id_advanced_prisoner_four.Text;
         registered_name = "Prisoner #13-004";
         trim = typeof(datum_id_trim_job_prisoner_four);
     }
@@ -602,7 +603,7 @@ public partial class obj_item_card_id_advanced_prisoner_five : obj_item_card_id_
     // tg: code/game/objects/items/cards_ids.dm:1651
     public obj_item_card_id_advanced_prisoner_five()
     {
-        name = "Prisoner #13-005";
+        name = Tt.obj_item_card_id_advanced_prisoner_five.Text;
         registered_name = "Prisoner #13-005";
         trim = typeof(datum_id_trim_job_prisoner_five);
     }
@@ -615,7 +616,7 @@ public partial class obj_item_card_id_advanced_prisoner_six : obj_item_card_id_a
     // tg: code/game/objects/items/cards_ids.dm:1656
     public obj_item_card_id_advanced_prisoner_six()
     {
-        name = "Prisoner #13-006";
+        name = Tt.obj_item_card_id_advanced_prisoner_six.Text;
         registered_name = "Prisoner #13-006";
         trim = typeof(datum_id_trim_job_prisoner_six);
     }
@@ -628,7 +629,7 @@ public partial class obj_item_card_id_advanced_prisoner_seven : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:1661
     public obj_item_card_id_advanced_prisoner_seven()
     {
-        name = "Prisoner #13-007";
+        name = Tt.obj_item_card_id_advanced_prisoner_seven.Text;
         registered_name = "Prisoner #13-007";
         trim = typeof(datum_id_trim_job_prisoner_seven);
     }
@@ -641,7 +642,7 @@ public partial class obj_item_card_id_advanced_mining : obj_item_card_id_advance
     // tg: code/game/objects/items/cards_ids.dm:1666
     public obj_item_card_id_advanced_mining()
     {
-        name = "mining ID";
+        name = Tt.obj_item_card_id_advanced_mining.Text;
         trim = typeof(datum_id_trim_job_shaft_miner_spare);
     }
 }
@@ -653,9 +654,9 @@ public partial class obj_item_card_id_advanced_highlander : obj_item_card_id_adv
     // tg: code/game/objects/items/cards_ids.dm:1670
     public obj_item_card_id_advanced_highlander()
     {
-        name = "highlander ID";
+        name = Tt.obj_item_card_id_advanced_highlander.Text;
         registered_name = "Highlander";
-        desc = "There can be only one!";
+        desc = Tt.obj_item_card_id_advanced_highlander__desc.Text;
         icon_state = "card_black";
         assigned_icon_state = "assigned_syndicate";
         trim = typeof(datum_id_trim_highlander);
@@ -678,7 +679,7 @@ public partial class obj_item_card_id_advanced_plainclothes
     // tg: code/game/objects/items/cards_ids.dm:1680
     public obj_item_card_id_advanced_plainclothes()
     {
-        name = "Plainclothes ID";
+        name = Tt.obj_item_card_id_advanced_plainclothes.Text;
     }
 }
 
@@ -693,8 +694,8 @@ public partial class obj_item_card_id_advanced_chameleon
     // tg: code/game/objects/items/cards_ids.dm:1719
     public obj_item_card_id_advanced_chameleon()
     {
-        name = "agent card";
-        desc = "An advanced chameleon ID card. Swipe this card on another ID card, or a person wearing one, to copy access. Has special magnetic properties which force it to the front of wallets.";
+        name = Tt.obj_item_card_id_advanced_chameleon.Text;
+        desc = Tt.obj_item_card_id_advanced_chameleon__desc.Text;
         trim = typeof(datum_id_trim_chameleon);
         trim_changeable = 0;
         action_slots = 16777215;
@@ -727,7 +728,7 @@ public partial class obj_item_card_id_advanced_chameleon_elite : obj_item_card_i
     // tg: code/game/objects/items/cards_ids.dm:2019
     public obj_item_card_id_advanced_chameleon_elite()
     {
-        desc = "A highly advanced chameleon ID card. Swipe this card on another ID card, or a person wearing one, to copy access. Has special magnetic properties which force it to the front of wallets, and an embedded high-end microchip to hold unlimited access codes.";
+        desc = Tt.obj_item_card_id_advanced_chameleon_elite__desc.Text;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:2021
@@ -758,7 +759,7 @@ public partial class obj_item_card_id_advanced_engioutpost : obj_item_card_id_ad
     public obj_item_card_id_advanced_engioutpost()
     {
         registered_name = "George 'Plastic' Miller";
-        desc = "A card used to provide ID and determine access across the station. There's blood dripping from the corner. Ew.";
+        desc = Tt.obj_item_card_id_advanced_engioutpost__desc.Text;
         trim = typeof(datum_id_trim_engioutpost);
         registered_age = 47;
     }
@@ -771,8 +772,8 @@ public partial class obj_item_card_id_advanced_simple_bot : obj_item_card_id_adv
     // tg: code/game/objects/items/cards_ids.dm:2034
     public obj_item_card_id_advanced_simple_bot()
     {
-        name = "simple bot ID card";
-        desc = "An internal ID card used by the station's non-sentient bots. You should report this to a coder if you're holding it.";
+        name = Tt.obj_item_card_id_advanced_simple_bot.Text;
+        desc = Tt.obj_item_card_id_advanced_simple_bot__desc.Text;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:2036
@@ -833,7 +834,7 @@ public partial class obj_item_card_id_advanced_factory : obj_item_card_id_advanc
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:44
     public obj_item_card_id_advanced_factory()
     {
-        name = "factory worker ID";
+        name = Tt.obj_item_card_id_advanced_factory.Text;
         trim = typeof(datum_id_trim_factory);
     }
 }
@@ -845,7 +846,7 @@ public partial class obj_item_card_id_advanced_factory_qm : obj_item_card_id_adv
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:48
     public obj_item_card_id_advanced_factory_qm()
     {
-        name = "factory quartermaster ID";
+        name = Tt.obj_item_card_id_advanced_factory_qm.Text;
         trim = typeof(datum_id_trim_factory_qm);
     }
 }
@@ -857,8 +858,8 @@ public partial class obj_item_card_id_advanced_cargo_gorilla : obj_item_card_id_
     // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla_accessories.dm:3
     public obj_item_card_id_advanced_cargo_gorilla()
     {
-        name = "cargorilla ID";
-        desc = "A card used to provide ID and determine access across the station. A gorilla-sized ID for a gorilla-sized cargo technician.";
+        name = Tt.obj_item_card_id_advanced_cargo_gorilla.Text;
+        desc = Tt.obj_item_card_id_advanced_cargo_gorilla__desc.Text;
         trim = typeof(datum_id_trim_job_cargo_technician);
     }
 }
@@ -873,8 +874,8 @@ public partial class obj_item_card_id_departmental_budget
     // tg: code/game/objects/items/cards_ids.dm:1136
     public obj_item_card_id_departmental_budget()
     {
-        name = "departmental card (ERROR)";
-        desc = "Provides access to the departmental budget.";
+        name = Tt.obj_item_card_id_departmental_budget.Text;
+        desc = Tt.obj_item_card_id_departmental_budget__desc.Text;
         icon_state = "budgetcard";
         registered_age = null;
     }
@@ -900,8 +901,8 @@ public partial class obj_item_card_id_away : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:1084
     public obj_item_card_id_away()
     {
-        name = Dm.text("\\proper a perfectly generic identification card");
-        desc = "A perfectly generic identification card. Looks like it could use some flavor.";
+        name = Tt.obj_item_card_id_away.Text;
+        desc = Tt.obj_item_card_id_away__desc.Text;
         trim = typeof(datum_id_trim_away);
         icon_state = "retro";
         registered_age = null;
@@ -915,8 +916,8 @@ public partial class obj_item_card_id_away_hotel : obj_item_card_id_away
     // tg: code/game/objects/items/cards_ids.dm:1091
     public obj_item_card_id_away_hotel()
     {
-        name = "Staff ID";
-        desc = "A staff ID used to access the hotel's doors.";
+        name = Tt.obj_item_card_id_away_hotel.Text;
+        desc = Tt.obj_item_card_id_away_hotel__desc.Text;
         trim = typeof(datum_id_trim_away_hotel);
     }
 }
@@ -928,7 +929,7 @@ public partial class obj_item_card_id_away_hotel_security : obj_item_card_id_awa
     // tg: code/game/objects/items/cards_ids.dm:1096
     public obj_item_card_id_away_hotel_security()
     {
-        name = "Officer ID";
+        name = Tt.obj_item_card_id_away_hotel_security.Text;
         trim = typeof(datum_id_trim_away_hotel_security);
     }
 }
@@ -940,8 +941,8 @@ public partial class obj_item_card_id_away_old : obj_item_card_id_away
     // tg: code/game/objects/items/cards_ids.dm:1100
     public obj_item_card_id_away_old()
     {
-        name = Dm.text("\\proper a perfectly generic identification card");
-        desc = "A perfectly generic identification card. Looks like it could use some flavor.";
+        name = Tt.obj_item_card_id_away_old.Text;
+        desc = Tt.obj_item_card_id_away_old__desc.Text;
     }
 }
 
@@ -952,8 +953,8 @@ public partial class obj_item_card_id_away_old_sec : obj_item_card_id_away_old
     // tg: code/game/objects/items/cards_ids.dm:1104
     public obj_item_card_id_away_old_sec()
     {
-        name = "Charlie Station Security Officer's ID card";
-        desc = "A faded Charlie Station ID card. You can make out the rank \"Security Officer\".";
+        name = Tt.obj_item_card_id_away_old_sec.Text;
+        desc = Tt.obj_item_card_id_away_old_sec__desc.Text;
         trim = typeof(datum_id_trim_away_old_sec);
     }
 }
@@ -965,8 +966,8 @@ public partial class obj_item_card_id_away_old_sci : obj_item_card_id_away_old
     // tg: code/game/objects/items/cards_ids.dm:1109
     public obj_item_card_id_away_old_sci()
     {
-        name = "Charlie Station Scientist's ID card";
-        desc = "A faded Charlie Station ID card. You can make out the rank \"Scientist\".";
+        name = Tt.obj_item_card_id_away_old_sci.Text;
+        desc = Tt.obj_item_card_id_away_old_sci__desc.Text;
         trim = typeof(datum_id_trim_away_old_sci);
     }
 }
@@ -978,8 +979,8 @@ public partial class obj_item_card_id_away_old_eng : obj_item_card_id_away_old
     // tg: code/game/objects/items/cards_ids.dm:1114
     public obj_item_card_id_away_old_eng()
     {
-        name = "Charlie Station Engineer's ID card";
-        desc = "A faded Charlie Station ID card. You can make out the rank \"Station Engineer\".";
+        name = Tt.obj_item_card_id_away_old_eng.Text;
+        desc = Tt.obj_item_card_id_away_old_eng__desc.Text;
         trim = typeof(datum_id_trim_away_old_eng);
     }
 }
@@ -991,8 +992,8 @@ public partial class obj_item_card_id_away_old_equipment : obj_item_card_id_away
     // tg: code/game/objects/items/cards_ids.dm:1119
     public obj_item_card_id_away_old_equipment()
     {
-        name = "Engineering Equipment Access";
-        desc = "A special ID card that allows access to engineering equipment.";
+        name = Tt.obj_item_card_id_away_old_equipment.Text;
+        desc = Tt.obj_item_card_id_away_old_equipment__desc.Text;
         trim = typeof(datum_id_trim_away_old_equipment);
     }
 }
@@ -1004,8 +1005,8 @@ public partial class obj_item_card_id_away_old_robo : obj_item_card_id_away_old
     // tg: code/game/objects/items/cards_ids.dm:1124
     public obj_item_card_id_away_old_robo()
     {
-        name = "Delta Station Roboticist's ID card";
-        desc = "An ID card that allows access to bots maintenance protocols.";
+        name = Tt.obj_item_card_id_away_old_robo.Text;
+        desc = Tt.obj_item_card_id_away_old_robo__desc.Text;
         trim = typeof(datum_id_trim_away_old_robo);
     }
 }
@@ -1017,7 +1018,7 @@ public partial class obj_item_card_id_away_deep_storage : obj_item_card_id_away
     // tg: code/game/objects/items/cards_ids.dm:1129
     public obj_item_card_id_away_deep_storage()
     {
-        name = "bunker access ID";
+        name = Tt.obj_item_card_id_away_deep_storage.Text;
     }
 }
 
@@ -1028,8 +1029,8 @@ public partial class obj_item_card_id_away_filmstudio : obj_item_card_id_away
     // tg: code/game/objects/items/cards_ids.dm:1132
     public obj_item_card_id_away_filmstudio()
     {
-        name = "Film Studio ID";
-        desc = "An ID card that allows access to the variety of airlocks present in the film studio";
+        name = Tt.obj_item_card_id_away_filmstudio.Text;
+        desc = Tt.obj_item_card_id_away_filmstudio__desc.Text;
     }
 }
 
@@ -1040,8 +1041,8 @@ public partial class obj_item_card_id_away_roroco : obj_item_card_id_away
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:34
     public obj_item_card_id_away_roroco()
     {
-        name = Dm.text("\\improper RoroCo ID Card");
-        desc = "A plastic card that identifies its bearer as an employee of RoroCo. There are electronic chips embedded to communicate with airlocks and other machines. It does not have a name attached.";
+        name = Tt.obj_item_card_id_away_roroco.Text;
+        desc = Tt.obj_item_card_id_away_roroco__desc.Text;
         icon_state = "card_roro";
         trim = typeof(datum_id_trim_away_roroco);
     }
@@ -1054,7 +1055,7 @@ public partial class obj_item_card_id_away_roroco_boss : obj_item_card_id_away_r
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:40
     public obj_item_card_id_away_roroco_boss()
     {
-        desc = "A plastic card that identifies its bearer as a senior employee of RoroCo with enhanced access to secure areas. There are electronic chips embedded to communicate with airlocks and other machines. It does not have a name attached.";
+        desc = Tt.obj_item_card_id_away_roroco_boss__desc.Text;
         icon_state = "card_roroboss";
         trim = typeof(datum_id_trim_away_roroco_boss);
     }
@@ -1067,8 +1068,8 @@ public partial class obj_item_card_id_away_dangerous_research : obj_item_card_id
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:80
     public obj_item_card_id_away_dangerous_research()
     {
-        name = "Mike R. Smith";
-        desc = "An older ID card, it has a label reading \"Researcher\".";
+        name = Tt.obj_item_card_id_away_dangerous_research.Text;
+        desc = Tt.obj_item_card_id_away_dangerous_research__desc.Text;
         trim = typeof(datum_id_trim_away_dangerous_research);
     }
 }
@@ -1080,8 +1081,8 @@ public partial class obj_item_card_id_away_dangerous_research_head_occultist : o
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:85
     public obj_item_card_id_away_dangerous_research_head_occultist()
     {
-        name = "Elias Valentin";
-        desc = "An older ID card, it has a label reading \"Head Occultist\". It's smeared with dried blood.";
+        name = Tt.obj_item_card_id_away_dangerous_research_head_occultist.Text;
+        desc = Tt.obj_item_card_id_away_dangerous_research_head_occultist__desc.Text;
         trim = typeof(datum_id_trim_away_dangerous_research_head_occultist);
     }
 }
@@ -1093,8 +1094,8 @@ public partial class obj_item_card_id_away_donk : obj_item_card_id_away
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:72
     public obj_item_card_id_away_donk()
     {
-        name = Dm.text("\\improper Donk Co. ID Card");
-        desc = "A plastic card that identifies its bearer as an employee of Donk Co. There are electronic chips embedded to communicate with airlocks and other machines. It does not have a name attached.";
+        name = Tt.obj_item_card_id_away_donk.Text;
+        desc = Tt.obj_item_card_id_away_donk__desc.Text;
         icon_state = "card_donk";
         trim = typeof(datum_id_trim_away_hauntedtradingpost);
     }
@@ -1107,7 +1108,7 @@ public partial class obj_item_card_id_away_donk_boss : obj_item_card_id_away_don
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:78
     public obj_item_card_id_away_donk_boss()
     {
-        desc = "A plastic card that identifies its bearer as a senior employee of Donk Co. There are electronic chips embedded to communicate with airlocks and other machines. It does not have a name attached.";
+        desc = Tt.obj_item_card_id_away_donk_boss__desc.Text;
         icon_state = "card_donkboss";
         trim = typeof(datum_id_trim_away_hauntedtradingpost_boss);
     }
@@ -1120,8 +1121,8 @@ public partial class obj_item_card_id_away_the_outlet : obj_item_card_id_away
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:24
     public obj_item_card_id_away_the_outlet()
     {
-        name = "Amos Rodriguez";
-        desc = "an Older model Civilian ID card, this one has the initials  A.R. emblazoned on the back, it seems to be brand new minus it being covered in dust.";
+        name = Tt.obj_item_card_id_away_the_outlet.Text;
+        desc = Tt.obj_item_card_id_away_the_outlet__desc.Text;
         trim = typeof(datum_id_trim_away_the_outlet);
     }
 }
@@ -1133,8 +1134,8 @@ public partial class obj_item_card_id_away_the_outlet_angry_assistant_manager : 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:29
     public obj_item_card_id_away_the_outlet_angry_assistant_manager()
     {
-        name = "Mary Whittaker";
-        desc = "an Older model Civilian ID card, this one has the initials  M.W.  emblazoned on the back, the card smells vaguely of lavender and seems fairly well worn.";
+        name = Tt.obj_item_card_id_away_the_outlet_angry_assistant_manager.Text;
+        desc = Tt.obj_item_card_id_away_the_outlet_angry_assistant_manager__desc.Text;
         trim = typeof(datum_id_trim_away_the_outlet_angry_assistant_manager);
     }
 }
@@ -1146,8 +1147,8 @@ public partial class obj_item_card_id_away_the_outlet_mad_manager : obj_item_car
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:34
     public obj_item_card_id_away_the_outlet_mad_manager()
     {
-        name = "Caleb Whittaker";
-        desc = "an Older model Civilian ID card, this one has the initials  C.W.  emblazoned on the back, it has a thin film of grime and what appears to be blood coating its front.";
+        name = Tt.obj_item_card_id_away_the_outlet_mad_manager.Text;
+        desc = Tt.obj_item_card_id_away_the_outlet_mad_manager__desc.Text;
         trim = typeof(datum_id_trim_away_the_outlet_mad_manager);
     }
 }
@@ -1159,8 +1160,8 @@ public partial class obj_item_card_id_red : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:2039
     public obj_item_card_id_red()
     {
-        name = "Red Team identification card";
-        desc = "A card used to identify members of the red team for CTF";
+        name = Tt.obj_item_card_id_red.Text;
+        desc = Tt.obj_item_card_id_red__desc.Text;
         icon_state = "ctf_red";
     }
 }
@@ -1172,8 +1173,8 @@ public partial class obj_item_card_id_blue : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:2044
     public obj_item_card_id_blue()
     {
-        name = "Blue Team identification card";
-        desc = "A card used to identify members of the blue team for CTF";
+        name = Tt.obj_item_card_id_blue.Text;
+        desc = Tt.obj_item_card_id_blue__desc.Text;
         icon_state = "ctf_blue";
     }
 }
@@ -1185,8 +1186,8 @@ public partial class obj_item_card_id_yellow : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:2049
     public obj_item_card_id_yellow()
     {
-        name = "Yellow Team identification card";
-        desc = "A card used to identify members of the yellow team for CTF";
+        name = Tt.obj_item_card_id_yellow.Text;
+        desc = Tt.obj_item_card_id_yellow__desc.Text;
         icon_state = "ctf_yellow";
     }
 }
@@ -1198,8 +1199,8 @@ public partial class obj_item_card_id_green : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:2054
     public obj_item_card_id_green()
     {
-        name = "Green Team identification card";
-        desc = "A card used to identify members of the green team for CTF";
+        name = Tt.obj_item_card_id_green.Text;
+        desc = Tt.obj_item_card_id_green__desc.Text;
         icon_state = "ctf_green";
     }
 }
@@ -1213,8 +1214,8 @@ public partial class obj_item_card_mining_point_card
     // tg: code/game/machinery/computer/orders/order_computer/mining_order.dm:96
     public obj_item_card_mining_point_card()
     {
-        name = "mining point transfer card";
-        desc = "A small, reusable card for transferring mining points. Swipe your ID card over it to start the process.";
+        name = Tt.obj_item_card_mining_point_card.Text;
+        desc = Tt.obj_item_card_mining_point_card__desc.Text;
         icon_state = "data_1";
     }
 }
@@ -1231,8 +1232,8 @@ public partial class obj_item_card_cardboard
     // tg: code/game/objects/items/cards_ids.dm:2072
     public obj_item_card_cardboard()
     {
-        name = "cardboard identification card";
-        desc = "A card used to provide ID and det- Heeeey, wait a second, this is just a piece of cut cardboard!";
+        name = Tt.obj_item_card_cardboard.Text;
+        desc = Tt.obj_item_card_cardboard__desc.Text;
         icon_state = "cardboard_id";
         inhand_icon_state = "cardboard-id";
         worn_icon_state = "nothing";
@@ -1261,8 +1262,8 @@ public partial class obj_item_card_emag
     // tg: code/game/objects/items/emags.dm:11
     public obj_item_card_emag()
     {
-        desc = "It's a card with a magnetic strip attached to some circuitry.";
-        name = "cryptographic sequencer";
+        desc = Tt.obj_item_card_emag__desc.Text;
+        name = Tt.obj_item_card_emag.Text;
         icon_state = "emag";
         item_flags = 80;
         slot_flags = 256;
@@ -1277,8 +1278,8 @@ public partial class obj_item_card_emag_bluespace : obj_item_card_emag
     // tg: code/game/objects/items/emags.dm:84
     public obj_item_card_emag_bluespace()
     {
-        name = "bluespace cryptographic sequencer";
-        desc = "It's a blue card with a magnetic strip attached to some circuitry. It appears to have some sort of transmitter attached to it.";
+        name = Tt.obj_item_card_emag_bluespace.Text;
+        desc = Tt.obj_item_card_emag_bluespace__desc.Text;
         color = "#2882ff";
         prox_check = 0;
     }
@@ -1302,8 +1303,8 @@ public partial class obj_item_card_emag_halloween : obj_item_card_emag
     // tg: code/game/objects/items/emags.dm:93
     public obj_item_card_emag_halloween()
     {
-        name = "hack-o'-lantern";
-        desc = "It's a pumpkin with a cryptographic sequencer sticking out.";
+        name = Tt.obj_item_card_emag_halloween.Text;
+        desc = Tt.obj_item_card_emag_halloween__desc.Text;
         icon_state = "hack_o_lantern";
     }
 }
@@ -1321,8 +1322,8 @@ public partial class obj_item_card_emag_doorjack
     // tg: code/game/objects/items/emags.dm:173
     public obj_item_card_emag_doorjack()
     {
-        desc = "Commonly known as a \"doorjack\", this device is a specialized cryptographic sequencer specifically designed to override station airlock access codes. Uses self-refilling charges to hack airlocks.";
-        name = "airlock authentication override card";
+        desc = Tt.obj_item_card_emag_doorjack__desc.Text;
+        name = Tt.obj_item_card_emag_doorjack.Text;
         icon_state = "doorjack";
         worn_icon_state = "doorjack";
     }
@@ -1345,8 +1346,8 @@ public partial class obj_item_card_emag_battlecruiser
     // tg: code/game/objects/items/emags.dm:227
     public obj_item_card_emag_battlecruiser()
     {
-        name = "battlecruiser coordinates upload card";
-        desc = "An ominous card that contains the location of the station, and when applied to a communications console, the ability to long-distance contact the Syndicate fleet.";
+        name = Tt.obj_item_card_emag_battlecruiser.Text;
+        desc = Tt.obj_item_card_emag_battlecruiser__desc.Text;
         icon_state = "battlecruisercaller";
         worn_icon_state = "emag";
     }
@@ -1361,8 +1362,8 @@ public partial class obj_item_card_emagfake
     // tg: code/game/objects/items/emags.dm:98
     public obj_item_card_emagfake()
     {
-        name = "cryptographic sequencer";
-        desc = "It's a card with a magnetic strip attached to some circuitry. Closer inspection shows that this card is a poorly made replica, with a \"Donk Co.\" logo stamped on the back.";
+        name = Tt.obj_item_card_emagfake.Text;
+        desc = Tt.obj_item_card_emagfake__desc.Text;
         icon = Dm.resource("icons/obj/card.dmi");
         icon_state = "emag";
         worn_icon_state = "emag";

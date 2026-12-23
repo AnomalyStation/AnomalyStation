@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_gun;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,8 +60,8 @@ public partial class obj_item_gun
     // tg: code/modules/projectiles/gun.dm:6
     public obj_item_gun()
     {
-        name = "gun";
-        desc = "It's a gun. It's pretty terrible, though.";
+        name = Tt.obj_item_gun.Text;
+        desc = Tt.obj_item_gun__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "revolver";
         inhand_icon_state = "gun";
@@ -166,8 +167,8 @@ public partial class obj_item_gun_ballistic
     // tg: code/modules/projectiles/guns/ballistic.dm:4
     public obj_item_gun_ballistic()
     {
-        name = "projectile gun";
-        desc = "Now comes in flavors like GUN. Uses 10mm ammo, for some reason.";
+        name = Tt.obj_item_gun_ballistic.Text;
+        desc = Tt.obj_item_gun_ballistic__desc.Text;
         icon_state = "debug";
         abstract_type = typeof(obj_item_gun_ballistic);
         w_class = 3;
@@ -185,8 +186,8 @@ public partial class obj_item_gun_ballistic_shotgun
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:2
     public obj_item_gun_ballistic_shotgun()
     {
-        name = "shotgun";
-        desc = "A traditional shotgun with wood furniture and a four-shell capacity underneath.";
+        name = Tt.obj_item_gun_ballistic_shotgun.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun__desc.Text;
         icon_state = "shotgun";
         worn_icon_state = null;
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/64x_guns_left.dmi");
@@ -224,8 +225,8 @@ public partial class obj_item_gun_ballistic_shotgun_doublebarrel
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:339
     public obj_item_gun_ballistic_shotgun_doublebarrel()
     {
-        name = "double-barreled shotgun";
-        desc = "A true classic.";
+        name = Tt.obj_item_gun_ballistic_shotgun_doublebarrel.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_doublebarrel__desc.Text;
         icon_state = "dshotgun";
         base_icon_state = "dshotgun";
         inhand_icon_state = "shotgun_db";
@@ -262,8 +263,8 @@ public partial class obj_item_gun_ballistic_shotgun_doublebarrel_slugs : obj_ite
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:370
     public obj_item_gun_ballistic_shotgun_doublebarrel_slugs()
     {
-        name = "hunting shotgun";
-        desc = "A hunting shotgun used by the wealthy to hunt \"game\".";
+        name = Tt.obj_item_gun_ballistic_shotgun_doublebarrel_slugs.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_doublebarrel_slugs__desc.Text;
         sawn_desc = "A sawn-off hunting shotgun. In its new state, it's remarkably less effective at hunting... anything.";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_shot_dual_slugs);
     }
@@ -276,8 +277,8 @@ public partial class obj_item_gun_ballistic_shotgun_doublebarrel_breacherslug : 
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:376
     public obj_item_gun_ballistic_shotgun_doublebarrel_breacherslug()
     {
-        name = "breaching shotgun";
-        desc = "A normal double-barrel shotgun that has been rechambered to fit breaching shells. Useful in breaching airlocks and windows, not much else.";
+        name = Tt.obj_item_gun_ballistic_shotgun_doublebarrel_breacherslug.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_doublebarrel_breacherslug__desc.Text;
         sawn_desc = "A sawn-off breaching shotgun, making for a more compact configuration while still having the same capability as before.";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_shot_dual_breacherslug);
     }
@@ -294,8 +295,8 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_combat
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:87
     public obj_item_gun_ballistic_shotgun_automatic_combat()
     {
-        name = "combat shotgun";
-        desc = "A semi automatic shotgun with tactical furniture and a six-shell capacity underneath.";
+        name = Tt.obj_item_gun_ballistic_shotgun_automatic_combat.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_automatic_combat__desc.Text;
         icon_state = "cshotgun";
         inhand_icon_state = "shotgun_combat";
         projectile_damage_multiplier = 1.5f;
@@ -311,8 +312,8 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_combat_compact
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:104
     public obj_item_gun_ballistic_shotgun_automatic_combat_compact()
     {
-        name = "compact combat shotgun";
-        desc = "A compact version of the semi automatic combat shotgun. Lower magazine capacity, but more easily carried.";
+        name = Tt.obj_item_gun_ballistic_shotgun_automatic_combat_compact.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_automatic_combat_compact__desc.Text;
         icon_state = "cshotgunc";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_shot_com_compact);
         w_class = 4;
@@ -331,8 +332,8 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:122
     public obj_item_gun_ballistic_shotgun_automatic_dual_tube()
     {
-        name = "cycler shotgun";
-        desc = "An advanced shotgun with two separate magazine tubes, allowing you to quickly toggle between ammo types.";
+        name = Tt.obj_item_gun_ballistic_shotgun_automatic_dual_tube.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_automatic_dual_tube__desc.Text;
         icon_state = "cycler";
         inhand_icon_state = "bulldog";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
@@ -353,8 +354,8 @@ public partial class obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty :
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:142
     public obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty()
     {
-        name = "bounty cycler shotgun";
-        desc = "An advanced shotgun with two separate magazine tubes. This one shows signs of bounty hunting customization, meaning it likely has a dual rubber shot/fire slug load.";
+        name = Tt.obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_automatic_dual_tube_bounty__desc.Text;
         alt_mag_type = typeof(obj_item_ammo_box_magazine_internal_shot_tube_fire);
     }
 }
@@ -378,8 +379,8 @@ public partial class obj_item_gun_ballistic_shotgun_riot
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:45
     public obj_item_gun_ballistic_shotgun_riot()
     {
-        name = "riot shotgun";
-        desc = "A sturdy shotgun with a longer magazine and a fixed tactical stock designed for non-lethal riot control.";
+        name = Tt.obj_item_gun_ballistic_shotgun_riot.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_riot__desc.Text;
         icon_state = "riotshotgun";
         inhand_icon_state = "shotgun";
         fire_delay = 8;
@@ -401,8 +402,8 @@ public partial class obj_item_gun_ballistic_shotgun_ctf
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:62
     public obj_item_gun_ballistic_shotgun_ctf()
     {
-        name = "laser shotgun";
-        desc = "This looks like it could really hurt in melee.";
+        name = Tt.obj_item_gun_ballistic_shotgun_ctf.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_ctf__desc.Text;
         icon_state = "ctfshotgun";
         inhand_icon_state = "shotgun_combat";
         worn_icon_state = "gun";
@@ -478,8 +479,8 @@ public partial class obj_item_gun_ballistic_shotgun_china_lake : obj_item_gun_ba
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:66
     public obj_item_gun_ballistic_shotgun_china_lake()
     {
-        name = "pump-action grenade launcher";
-        desc = "A pump-action grenade launcher. Typically found in the hands of space pirate raiders. The weight leaves a lot to be desired, but the high ammo capacity makes up for the bulk.";
+        name = Tt.obj_item_gun_ballistic_shotgun_china_lake.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_china_lake__desc.Text;
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/guns_righthand.dmi");
         icon_state = "china_lake";
@@ -503,8 +504,8 @@ public partial class obj_item_gun_ballistic_shotgun_bulldog
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:187
     public obj_item_gun_ballistic_shotgun_bulldog()
     {
-        name = Dm.text("\\improper Bulldog Shotgun");
-        desc = "A 2-round burst fire, mag-fed shotgun for combat in narrow corridors, nicknamed 'Bulldog' by boarding parties. Compatible only with specialized 8-round drum magazines. Can have a secondary magazine attached to quickly swap between ammo types, or just to keep shooting.";
+        name = Tt.obj_item_gun_ballistic_shotgun_bulldog.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_bulldog__desc.Text;
         icon_state = "bulldog";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/guns_righthand.dmi");
@@ -562,8 +563,8 @@ public partial class obj_item_gun_ballistic_shotgun_monkey : obj_item_gun_ballis
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:421
     public obj_item_gun_ballistic_shotgun_monkey()
     {
-        name = Dm.text("\\improper Barback's Shot");
-        desc = "A chimp-sized, single-shot and break-action shotgun with an unpractical stock.";
+        name = Tt.obj_item_gun_ballistic_shotgun_monkey.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_monkey__desc.Text;
         icon_state = "chimp_shottie";
         inhand_icon_state = "shotgun";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
@@ -594,12 +595,12 @@ public partial class obj_item_gun_ballistic_shotgun_musket : obj_item_gun_ballis
     // tg: code/modules/projectiles/guns/ballistic/shotgun.dm:446
     public obj_item_gun_ballistic_shotgun_musket()
     {
-        name = Dm.text("\\improper Donk Co. Musket");
+        name = Tt.obj_item_gun_ballistic_shotgun_musket.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "donk_musket";
         inhand_icon_state = "donk_musket";
         worn_icon_state = "donk_musket";
-        desc = "A large-bore boltloading firearm with a classy wooden frame. Cheap, accurate, and easy to maintain. Reload and rack after every shot.";
+        desc = Tt.obj_item_gun_ballistic_shotgun_musket__desc.Text;
         semi_auto = 1;
         alternative_caliber = ".50BMG";
         casing_ejector = 1;
@@ -617,8 +618,8 @@ public partial class obj_item_gun_ballistic_shotgun_toy
     // tg: code/modules/projectiles/guns/ballistic/toy.dm:42
     public obj_item_gun_ballistic_shotgun_toy()
     {
-        name = "foam force shotgun";
-        desc = "A toy shotgun with wood furniture and a four-shell capacity underneath. Ages 8 and up.";
+        name = Tt.obj_item_gun_ballistic_shotgun_toy.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_toy__desc.Text;
         force = 0;
         throwforce = 0;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_shot_toy);
@@ -653,8 +654,8 @@ public partial class obj_item_gun_ballistic_shotgun_toy_crossbow : obj_item_gun_
     // tg: code/modules/projectiles/guns/ballistic/toy.dm:67
     public obj_item_gun_ballistic_shotgun_toy_crossbow()
     {
-        name = "foam force crossbow";
-        desc = "A weapon favored by many overactive children. Ages 8 and up.";
+        name = Tt.obj_item_gun_ballistic_shotgun_toy_crossbow.Text;
+        desc = Tt.obj_item_gun_ballistic_shotgun_toy_crossbow__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "foamcrossbow";
         inhand_icon_state = "crossbow";
@@ -696,8 +697,8 @@ public partial class obj_item_gun_ballistic_revolver
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:2
     public obj_item_gun_ballistic_revolver()
     {
-        name = Dm.text("\\improper .357 revolver");
-        desc = "A suspicious revolver. Uses .357 ammo.";
+        name = Tt.obj_item_gun_ballistic_revolver.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver__desc.Text;
         icon_state = "revolver";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_cylinder);
         fire_sound = Dm.resource("sound/items/weapons/gun/revolver/shot_alt.ogg");
@@ -719,8 +720,8 @@ public partial class obj_item_gun_ballistic_revolver_c38
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:105
     public obj_item_gun_ballistic_revolver_c38()
     {
-        name = Dm.text("\\improper .38 revolver");
-        desc = "A classic, if not outdated, lethal firearm. Uses .38 Special rounds.";
+        name = Tt.obj_item_gun_ballistic_revolver_c38.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_c38__desc.Text;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_cylinder_rev38);
         icon_state = "c38";
         base_icon_state = "c38";
@@ -735,8 +736,8 @@ public partial class obj_item_gun_ballistic_revolver_c38_detective
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:154
     public obj_item_gun_ballistic_revolver_c38_detective()
     {
-        name = Dm.text("\\improper Colt Detective Special");
-        desc = "A classic, if not outdated, law enforcement firearm. Uses .38 Special rounds. \nSome spread rumors that if you loosen the barrel with a wrench, you can \"improve\" it.";
+        name = Tt.obj_item_gun_ballistic_revolver_c38_detective.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_c38_detective__desc.Text;
         can_modify_ammo = 1;
         initial_caliber = ".38";
         initial_fire_sound = Dm.resource("sound/items/weapons/gun/revolver/shot.ogg");
@@ -756,8 +757,8 @@ public partial class obj_item_gun_ballistic_revolver_grenadelauncher
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:5
     public obj_item_gun_ballistic_revolver_grenadelauncher()
     {
-        name = "break-action grenade launcher";
-        desc = "A break-action grenade launcher. Archaic by modern standards, but it still works, so who can complain?";
+        name = Tt.obj_item_gun_ballistic_revolver_grenadelauncher.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_grenadelauncher__desc.Text;
         icon_state = "grenade_launcher";
         inhand_icon_state = "grenade_launcher";
         worn_icon_state = "shotgun";
@@ -800,7 +801,7 @@ public partial class obj_item_gun_ballistic_revolver_grenadelauncher_underbarrel
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:30
     public obj_item_gun_ballistic_revolver_grenadelauncher_underbarrel()
     {
-        name = "underbarrel grenade launcher";
+        name = Tt.obj_item_gun_ballistic_revolver_grenadelauncher_underbarrel.Text;
         spawn_blacklisted = 1;
         pin = null;
     }
@@ -813,8 +814,8 @@ public partial class obj_item_gun_ballistic_revolver_grenadelauncher_cyborg
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:52
     public obj_item_gun_ballistic_revolver_grenadelauncher_cyborg()
     {
-        desc = "A 6-shot grenade launcher.";
-        name = "multi grenade launcher";
+        desc = Tt.obj_item_gun_ballistic_revolver_grenadelauncher_cyborg__desc.Text;
+        name = Tt.obj_item_gun_ballistic_revolver_grenadelauncher_cyborg.Text;
         icon = Dm.resource("icons/obj/devices/mecha_equipment.dmi");
         icon_state = "mecha_grenadelnchr";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_cylinder_grenademulti);
@@ -829,8 +830,8 @@ public partial class obj_item_gun_ballistic_revolver_badass : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:172
     public obj_item_gun_ballistic_revolver_badass()
     {
-        name = Dm.text("\\improper Badass Revolver");
-        desc = "A 7-chamber revolver manufactured by Waffle Corp to make their operatives feel Badass. Offers no tactical advantage whatsoever. Uses .357 ammo.";
+        name = Tt.obj_item_gun_ballistic_revolver_badass.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_badass__desc.Text;
         icon_state = "revolversyndie";
     }
 }
@@ -853,7 +854,7 @@ public partial class obj_item_gun_ballistic_revolver_cowboy : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:180
     public obj_item_gun_ballistic_revolver_cowboy()
     {
-        desc = "A classic revolver, refurbished for modern use. Uses .357 ammo.";
+        desc = Tt.obj_item_gun_ballistic_revolver_cowboy__desc.Text;
         icon_state = "lucky";
     }
 }
@@ -876,8 +877,8 @@ public partial class obj_item_gun_ballistic_revolver_mateba : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:188
     public obj_item_gun_ballistic_revolver_mateba()
     {
-        name = Dm.text("\\improper Unica 6 auto-revolver");
-        desc = "A retro high-powered autorevolver typically used by officers of the New Russia military. Uses .357 ammo.";
+        name = Tt.obj_item_gun_ballistic_revolver_mateba.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_mateba__desc.Text;
         icon_state = "mateba";
     }
 }
@@ -889,8 +890,8 @@ public partial class obj_item_gun_ballistic_revolver_golden : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:193
     public obj_item_gun_ballistic_revolver_golden()
     {
-        name = Dm.text("\\improper Golden revolver");
-        desc = "This ain't no game, ain't never been no show, And I'll gladly gun down the oldest lady you know. Uses .357 ammo.";
+        name = Tt.obj_item_gun_ballistic_revolver_golden.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_golden__desc.Text;
         icon_state = "goldrevolver";
         fire_sound = Dm.resource("sound/items/weapons/resonator_blast.ogg");
         recoil = 8;
@@ -905,8 +906,8 @@ public partial class obj_item_gun_ballistic_revolver_nagant : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:201
     public obj_item_gun_ballistic_revolver_nagant()
     {
-        name = Dm.text("\\improper Nagant revolver");
-        desc = "An old model of revolver that originated in Russia. Able to be suppressed. Uses 7.62x38mmR ammo.";
+        name = Tt.obj_item_gun_ballistic_revolver_nagant.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_nagant__desc.Text;
         icon_state = "nagant";
         can_suppress = 1;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_cylinder_rev762);
@@ -923,8 +924,8 @@ public partial class obj_item_gun_ballistic_revolver_russian
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:213
     public obj_item_gun_ballistic_revolver_russian()
     {
-        name = Dm.text("\\improper Russian revolver");
-        desc = "A Russian-made revolver for drinking games. Uses .357 ammo, and has a mechanism requiring you to spin the chamber before each trigger pull.";
+        name = Tt.obj_item_gun_ballistic_revolver_russian.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_russian__desc.Text;
         icon_state = "russianrevolver";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_cylinder_rus357);
         hidden_chambered = 1;
@@ -941,8 +942,8 @@ public partial class obj_item_gun_ballistic_revolver_russian_soul
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:383
     public obj_item_gun_ballistic_revolver_russian_soul()
     {
-        name = "cursed Russian revolver";
-        desc = "To play with this revolver requires wagering your very soul.";
+        name = Tt.obj_item_gun_ballistic_revolver_russian_soul.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_russian_soul__desc.Text;
     }
 }
 
@@ -964,8 +965,8 @@ public partial class obj_item_gun_ballistic_revolver_reverse_mateba : obj_item_g
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:422
     public obj_item_gun_ballistic_revolver_reverse_mateba()
     {
-        name = Dm.text("\\improper Unica 6 auto-revolver");
-        desc = "A retro high-powered autorevolver typically used by officers of the New Russia military. Uses .357 ammo.";
+        name = Tt.obj_item_gun_ballistic_revolver_reverse_mateba.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_reverse_mateba__desc.Text;
         clumsy_check = 0;
         icon_state = "mateba";
     }
@@ -978,9 +979,9 @@ public partial class obj_item_gun_ballistic_revolver_peashooter : obj_item_gun_b
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:428
     public obj_item_gun_ballistic_revolver_peashooter()
     {
-        name = "peashooter";
+        name = Tt.obj_item_gun_ballistic_revolver_peashooter.Text;
         icon_state = "peashooter";
-        desc = "A wild plantlife mutation that shoots hardened peas. Incredible.";
+        desc = Tt.obj_item_gun_ballistic_revolver_peashooter__desc.Text;
         fire_sound = Dm.resource("sound/items/weapons/peashoot.ogg");
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_cylinder_peashooter);
     }
@@ -995,8 +996,8 @@ public partial class obj_item_gun_ballistic_revolver_chaplain
     // tg: code/modules/religion/burdened/psyker.dm:127
     public obj_item_gun_ballistic_revolver_chaplain()
     {
-        name = "chaplain's revolver";
-        desc = "Holy smokes.";
+        name = Tt.obj_item_gun_ballistic_revolver_chaplain.Text;
+        desc = Tt.obj_item_gun_ballistic_revolver_chaplain__desc.Text;
         icon_state = "lucky";
         force = 10;
         fire_sound = Dm.resource("sound/items/weapons/gun/revolver/shot.ogg");
@@ -1023,8 +1024,8 @@ public partial class obj_item_gun_ballistic_rifle
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:2
     public obj_item_gun_ballistic_rifle()
     {
-        name = "Bolt Rifle";
-        desc = "Some kind of bolt action rifle. You get the feeling you shouldn't have this.";
+        name = Tt.obj_item_gun_ballistic_rifle.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/wide_guns.dmi");
         icon_state = "sakhno";
         w_class = 4;
@@ -1050,8 +1051,8 @@ public partial class obj_item_gun_ballistic_rifle_lionhunter
     // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:8
     public obj_item_gun_ballistic_rifle_lionhunter()
     {
-        name = Dm.text("\\improper Lionhunter's Rifle");
-        desc = "An antique looking rifle that looks immaculate despite being clearly very old.";
+        name = Tt.obj_item_gun_ballistic_rifle_lionhunter.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_lionhunter__desc.Text;
         slot_flags = 1024;
         icon_state = "lionhunter";
         inhand_icon_state = "lionhunter";
@@ -1078,8 +1079,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:54
     public obj_item_gun_ballistic_rifle_boltaction()
     {
-        name = Dm.text("\\improper Sakhno Precision Rifle");
-        desc = "A bolt-action rifle that was - and certainly still is - popular with frontiersmen, cargo runners, private security forces, explorers, and other unsavoury types.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction__desc.Text;
         sawn_desc = "A sawn-off bolt-action rifle, popularly known as an \"Obrez\". There's probably a reason it wasn't manufactured this short to begin with. Despite the terrible nature of the modification, the weapon seems otherwise in good condition.";
         icon_state = "sakhno";
         inhand_icon_state = "sakhno";
@@ -1114,8 +1115,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_harpoon
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:135
     public obj_item_gun_ballistic_rifle_boltaction_harpoon()
     {
-        name = "ballistic harpoon gun";
-        desc = "A weapon favored by carp hunters, but just as infamously employed by agents of the Animal Rights Consortium against human aggressors, because it's ironic.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_harpoon.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_harpoon__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "speargun";
         inhand_icon_state = "speargun";
@@ -1137,8 +1138,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_surplus
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:163
     public obj_item_gun_ballistic_rifle_boltaction_surplus()
     {
-        name = Dm.text("\\improper Sakhno M2442 Army");
-        desc = "A bolt-action rifle with \"Sakhno M2442 Army\" stamped into the side. It's unknown what army this rifle was made for, or if it was ever used by one, but it's obvious the previous owner did not treat it well. For some reason, there's moisture all through the internals.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_surplus.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_surplus__desc.Text;
         sawn_desc = "A sawn-off bolt-action rifle, popularly known as an \"Obrez\", with \"Sakhno M2442 Army\" stamped into the side. There's probably a reason it wasn't manufactured this short to begin with. Cutting the weapon down has not helped with the moisture problem.";
         icon_state = "sakhno_tactifucked";
         inhand_icon_state = "slopno";
@@ -1155,8 +1156,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_prime
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:180
     public obj_item_gun_ballistic_rifle_boltaction_prime()
     {
-        name = Dm.text("\\improper Sakhno-Zhihao Sporting Rifle");
-        desc = "An upgrade and modernisation of the original Sakhno rifle, made with such wonders as modern materials, a scope, and other impressive technological advancements that, to be honest, were already around when the original weapon was designed. Surprisingly, for a rifle of this type, the scope actually has magnification, rather than being decorative.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_prime.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_prime__desc.Text;
         icon_state = "zhihao";
         inhand_icon_state = "zhihao";
         worn_icon_state = "zhihao";
@@ -1173,8 +1174,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_donkrifle
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:204
     public obj_item_gun_ballistic_rifle_boltaction_donkrifle()
     {
-        name = Dm.text("\\improper Donk Co. Jezail");
-        desc = "A mass-manufactured bolt-action sporting rifle with a distinctively long barrel. Powerful enough to take down a space bear from a thousand paces. The lengthened barrel gives it good accuracy and power, even at range.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_donkrifle.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_donkrifle__desc.Text;
         w_class = 5;
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/64x_guns_left.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/64x_guns_right.dmi");
@@ -1196,8 +1197,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_pipegun
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:348
     public obj_item_gun_ballistic_rifle_boltaction_pipegun()
     {
-        name = "pipegun";
-        desc = "A symbol that the true masters of this place are not those who merely inhabit it, but the one willing to twist it towards a killing intent.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun__desc.Text;
         icon_state = "pipegun";
         inhand_icon_state = "pipegun";
         worn_icon_state = "pipegun";
@@ -1241,8 +1242,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:390
     public obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol()
     {
-        name = "pipe pistol";
-        desc = "It is foolish to think that anyone wearing the grey is incapable of hurting you, simply because they are not baring their teeth.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol__desc.Text;
         icon_state = "pipepistol";
         inhand_icon_state = "pipepistol";
         worn_icon_state = "gun";
@@ -1288,8 +1289,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol_prim
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:437
     public obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol_prime()
     {
-        name = "regal pipe pistol";
-        desc = "What value is there in honesty towards the dishonest? So that they might twist the arm and slit the wrist? The open palm is no sign of weakness; it is to draw the eyes away from the other hand, lying in wait.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol_prime.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol_prime__desc.Text;
         icon_state = "regal_pipepistol";
         inhand_icon_state = "regal_pipepistol";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_boltaction_pipegun_pistol_prime);
@@ -1306,8 +1307,8 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_pipegun_prime : obj
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:416
     public obj_item_gun_ballistic_rifle_boltaction_pipegun_prime()
     {
-        name = "regal pipegun";
-        desc = "To call this 'regal' is a cruel irony, for the only noteworthy quality of nobility is in how it is wielded to kill. All monarchs deserve to be crowned. But none will remember the dead tyrant for the red stain they left on the carpet.";
+        name = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun_prime.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_boltaction_pipegun_prime__desc.Text;
         icon_state = "regal_pipegun";
         inhand_icon_state = "regal_pipegun";
         worn_icon_state = "regal_pipegun";
@@ -1345,8 +1346,8 @@ public partial class obj_item_gun_ballistic_rifle_rebarxbow
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:240
     public obj_item_gun_ballistic_rifle_rebarxbow()
     {
-        name = "heated rebar crossbow";
-        desc = "A handcrafted crossbow. Aside from conventional sharpened iron rods, it can also fire specialty rods made from crystallized gases. Very slow to reload, and probably worth pairing with a quiver. Further modifications for increased capacity are... possible, if unwise.";
+        name = Tt.obj_item_gun_ballistic_rifle_rebarxbow.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_rebarxbow__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "rebarxbow";
         inhand_icon_state = "rebarxbow";
@@ -1389,8 +1390,8 @@ public partial class obj_item_gun_ballistic_rifle_rebarxbow_forced : obj_item_gu
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:316
     public obj_item_gun_ballistic_rifle_rebarxbow_forced()
     {
-        name = "stressed rebar crossbow";
-        desc = "Some idiot decided that they would risk shooting themselves in the face if it meant they could rack and reload the crossbow faster. Hopefully it was worth it.";
+        name = Tt.obj_item_gun_ballistic_rifle_rebarxbow_forced.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_rebarxbow_forced__desc.Text;
         can_misfire = 1;
         draw_time = 5;
         reload_time = 5;
@@ -1407,8 +1408,8 @@ public partial class obj_item_gun_ballistic_rifle_rebarxbow_syndie
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:327
     public obj_item_gun_ballistic_rifle_rebarxbow_syndie()
     {
-        name = "syndicate rebar crossbow";
-        desc = "The Syndicate liked the bootleg rebar crossbow NT engineers made, and decided to one-up them by properly manufacturing a rebar crossbow that's significantly less prone to maiming the user. Automatically reloads from a backpack quiver when pulling the string.";
+        name = Tt.obj_item_gun_ballistic_rifle_rebarxbow_syndie.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_rebarxbow_syndie__desc.Text;
         icon_state = "rebarxbowsyndie";
         inhand_icon_state = "rebarxbowsyndie";
         worn_icon_state = "rebarxbowsyndie";
@@ -1430,8 +1431,8 @@ public partial class obj_item_gun_ballistic_rifle_enchanted
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:450
     public obj_item_gun_ballistic_rifle_enchanted()
     {
-        name = "enchanted bolt action rifle";
-        desc = "Careful not to lose your head.";
+        name = Tt.obj_item_gun_ballistic_rifle_enchanted.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_enchanted__desc.Text;
         icon_state = "enchanted_rifle";
         inhand_icon_state = "enchanted";
         worn_icon_state = "enchanted_rifle";
@@ -1452,8 +1453,8 @@ public partial class obj_item_gun_ballistic_rifle_sniper_rifle
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:490
     public obj_item_gun_ballistic_rifle_sniper_rifle()
     {
-        name = "anti-materiel sniper rifle";
-        desc = "A surprisingly compact bolt-action anti-materiel rifle, utilizing .50 BMG cartridges. While technically outdated in modern arms markets, it still works exceptionally well in anti-personnel and light anti-armor roles. Also, somehow, capable of fitting a suppressor.";
+        name = Tt.obj_item_gun_ballistic_rifle_sniper_rifle.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_sniper_rifle__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "sniper";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
@@ -1490,7 +1491,7 @@ public partial class obj_item_gun_ballistic_rifle_sniper_rifle_syndicate : obj_i
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:552
     public obj_item_gun_ballistic_rifle_sniper_rifle_syndicate()
     {
-        desc = "A surprisingly compact bolt-action anti-materiel rifle, utilizing .50 BMG cartridges. While technically outdated in modern arms markets, it still works exceptionally well in anti-personnel and light anti-armor roles. Also, somehow, capable of fitting a suppressor. This one seems to have a little picture of someone in a Gorlex Marauders blood-red MODsuit stenciled on it, pointing at a green floppy disk. Who knows what that might mean.";
+        desc = Tt.obj_item_gun_ballistic_rifle_sniper_rifle_syndicate__desc.Text;
         pin = typeof(obj_item_firing_pin_implant_pindicate);
     }
 }
@@ -1502,8 +1503,8 @@ public partial class obj_item_gun_ballistic_rifle_sks
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:559
     public obj_item_gun_ballistic_rifle_sks()
     {
-        name = Dm.text("\\improper Sakhno SKS semi-automatic rifle");
-        desc = "A revival of the ancient SKS semi-automatic rifle, redesigned to utilize .310 Strilka rounds. Loses some per-cartridge stopping power due to quirks in the gas-operation system.";
+        name = Tt.obj_item_gun_ballistic_rifle_sks.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_sks__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/wide_guns.dmi");
         icon_state = "sks";
         worn_icon_state = "sks";
@@ -1534,8 +1535,8 @@ public partial class obj_item_gun_ballistic_rifle_sks_chekhov : obj_item_gun_bal
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:597
     public obj_item_gun_ballistic_rifle_sks_chekhov()
     {
-        name = Dm.text("\\improper Chekhov's SKS semi-automatic rifle");
-        desc = "A revival of the ancient SKS semi-automatic rifle, redesigned to utilize .310 Strilka rounds. Loses some per-cartridge stopping power due to quirks in the gas-operation system. The name 'Chekhov' is engraved in the side of the stock. You feel like this had some kind of significance at one point, but you cannot be sure as to what that might have been, or whether that true meaning has yet to reveal itself.";
+        name = Tt.obj_item_gun_ballistic_rifle_sks_chekhov.Text;
+        desc = Tt.obj_item_gun_ballistic_rifle_sks_chekhov__desc.Text;
     }
 }
 
@@ -1587,8 +1588,8 @@ public partial class obj_item_gun_ballistic_automatic_c20r
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:38
     public obj_item_gun_ballistic_automatic_c20r()
     {
-        name = Dm.text("\\improper C-20r SMG");
-        desc = "A bullpup three-round burst .45 SMG, designated 'C-20r'. Has a 'Scarborough Arms - Per falcis, per pravitas' buttstamp.";
+        name = Tt.obj_item_gun_ballistic_automatic_c20r.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_c20r__desc.Text;
         icon_state = "c20r";
         inhand_icon_state = "c20r";
         selector_switch_icon = 1;
@@ -1624,8 +1625,8 @@ public partial class obj_item_gun_ballistic_automatic_c20r_toy : obj_item_gun_ba
     // tg: code/modules/projectiles/guns/ballistic/toy.dm:90
     public obj_item_gun_ballistic_automatic_c20r_toy()
     {
-        name = "donksoft SMG";
-        desc = "A bullpup three-round burst toy SMG, designated 'C-20r'. Ages 8 and up.";
+        name = Tt.obj_item_gun_ballistic_automatic_c20r_toy.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_c20r_toy__desc.Text;
         can_suppress = 1;
         item_flags = 0;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_toy_smgm45);
@@ -1668,8 +1669,8 @@ public partial class obj_item_gun_ballistic_automatic_napad : obj_item_gun_balli
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_guns.dm:14
     public obj_item_gun_ballistic_automatic_napad()
     {
-        name = Dm.text("\\improper 'Napad' Submachine Gun");
-        desc = "A 9mm submachine gun with a sizeable magazine, there are no other markings on it, why is it so big?";
+        name = Tt.obj_item_gun_ballistic_automatic_napad.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_napad__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ninemmsmg/napad_item.dmi");
         icon_state = "napad";
         worn_icon = Dm.resource("icons/obj/weapons/guns/ninemmsmg/napad_worn.dmi");
@@ -1718,8 +1719,8 @@ public partial class obj_item_gun_ballistic_automatic_laser : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:325
     public obj_item_gun_ballistic_automatic_laser()
     {
-        name = "laser rifle";
-        desc = "Though sometimes mocked for the relatively weak firepower of their energy weapons, the logistic miracle of rechargeable ammunition has given Nanotrasen a decisive edge over many a foe.";
+        name = Tt.obj_item_gun_ballistic_automatic_laser.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_laser__desc.Text;
         icon_state = "oldrifle";
         w_class = 4;
         inhand_icon_state = "arg";
@@ -1749,7 +1750,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf
     public obj_item_gun_ballistic_automatic_laser_ctf()
     {
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_recharge_ctf_rifle);
-        desc = "This looks like it could really hurt in melee.";
+        desc = Tt.obj_item_gun_ballistic_automatic_laser_ctf__desc.Text;
         force = 50;
         weapon_weight = 3;
         slot_flags = null;
@@ -1763,7 +1764,7 @@ public partial class obj_item_gun_ballistic_automatic_laser_ctf_marksman
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:96
     public obj_item_gun_ballistic_automatic_laser_ctf_marksman()
     {
-        name = "designated marksman rifle";
+        name = Tt.obj_item_gun_ballistic_automatic_laser_ctf_marksman.Text;
         icon_state = "ctfmarksman";
         inhand_icon_state = "ctfmarksman";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_recharge_ctf_marksman);
@@ -1866,8 +1867,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol : obj_item_gun_ball
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:2
     public obj_item_gun_ballistic_automatic_pistol()
     {
-        name = Dm.text("\\improper Makarov pistol");
-        desc = "A small, easily concealable 9mm handgun. Has a threaded barrel for suppressors.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol__desc.Text;
         icon_state = "pistol";
         w_class = 2;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_m9mm);
@@ -1909,8 +1910,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_deagle : obj_item_g
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:171
     public obj_item_gun_ballistic_automatic_pistol_deagle()
     {
-        name = Dm.text("\\improper Desert Eagle");
-        desc = "A robust .50 AE handgun.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_deagle.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_deagle__desc.Text;
         icon_state = "deagle";
         force = 14;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_m50);
@@ -1930,7 +1931,7 @@ public partial class obj_item_gun_ballistic_automatic_pistol_deagle_ctf
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:124
     public obj_item_gun_ballistic_automatic_pistol_deagle_ctf()
     {
-        desc = "This looks like it could really hurt in melee.";
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_deagle_ctf__desc.Text;
         force = 75;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_recharge_ctf_deagle);
     }
@@ -1947,7 +1948,7 @@ public partial class obj_item_gun_ballistic_automatic_pistol_deagle_gold : obj_i
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:197
     public obj_item_gun_ballistic_automatic_pistol_deagle_gold()
     {
-        desc = "A gold plated Desert Eagle folded over a million times by superior martian gunsmiths. Uses .50 AE ammo.";
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_deagle_gold__desc.Text;
         icon_state = "deagleg";
         inhand_icon_state = "deagleg";
     }
@@ -1960,7 +1961,7 @@ public partial class obj_item_gun_ballistic_automatic_pistol_deagle_camo : obj_i
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:202
     public obj_item_gun_ballistic_automatic_pistol_deagle_camo()
     {
-        desc = "A Deagle brand Deagle for operators operating operationally. Uses .50 AE ammo.";
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_deagle_camo__desc.Text;
         icon_state = "deaglecamo";
         inhand_icon_state = "deagleg";
     }
@@ -1973,8 +1974,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_deagle_regal
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:207
     public obj_item_gun_ballistic_automatic_pistol_deagle_regal()
     {
-        name = Dm.text("\\improper Regal Condor");
-        desc = "Unlike the Desert Eagle, this weapon seems to utilize some kind of advanced internal stabilization system to significantly reduce felt recoil and increase overall accuracy, at the cost of using a smaller caliber. This allows it to fire a very quick 2-round burst. Chambered in .45.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_deagle_regal.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_deagle_regal__desc.Text;
         icon_state = "reagle";
         inhand_icon_state = "deagleg";
         burst_size = 2;
@@ -2041,8 +2042,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_clandestine
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:56
     public obj_item_gun_ballistic_automatic_pistol_clandestine()
     {
-        name = Dm.text("\\improper Ansem pistol");
-        desc = "The spiritual successor of the Makarov, or maybe someone just dropped their gun in a bucket of paint. The gun is chambered in 10mm.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_clandestine.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_clandestine__desc.Text;
         icon_state = "pistol_evil";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_m10mm);
         empty_indicator = 1;
@@ -2059,8 +2060,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_clandestine_fisher
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:75
     public obj_item_gun_ballistic_automatic_pistol_clandestine_fisher()
     {
-        name = Dm.text("\\improper Ansem/SC pistol");
-        desc = "A modified variant of the Ansem, spiritual successor to the Makarov, featuring an integral suppressor and push-button trigger on the grip for an underbarrel-mounted disruptor, similar in operation to the standalone SC/FISHER. Chambered in 10mm.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_clandestine_fisher.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_clandestine_fisher__desc.Text;
         desc_controls = "Right-click to use the underbarrel disruptor. Two shots maximum between self-charges.";
         icon_state = "pistol_evil_fisher";
         suppressed = 1;
@@ -2076,8 +2077,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_m1911
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:130
     public obj_item_gun_ballistic_automatic_pistol_m1911()
     {
-        name = Dm.text("\\improper M1911");
-        desc = "A classic .45 handgun with a small magazine capacity.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_m1911.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_m1911__desc.Text;
         icon_state = "m1911";
         w_class = 3;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_m45);
@@ -2096,8 +2097,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_m1911_chimpgun
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:158
     public obj_item_gun_ballistic_automatic_pistol_m1911_chimpgun()
     {
-        name = Dm.text("\\improper CH1M911");
-        desc = "For the monkey mafioso on-the-go. Uses .45 rounds and has the distinct smell of bananas.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_m1911_chimpgun.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_m1911_chimpgun__desc.Text;
         projectile_damage_multiplier = 0.5f;
         projectile_wound_bonus = -12;
         pin = typeof(obj_item_firing_pin_monkey);
@@ -2122,8 +2123,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_aps : obj_item_gun_
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:238
     public obj_item_gun_ballistic_automatic_pistol_aps()
     {
-        name = Dm.text("\\improper Stechkin APS machine pistol");
-        desc = "An old Soviet machine pistol. It fires quickly, but kicks like a mule. Uses 9mm ammo. Has a threaded barrel for suppressors.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_aps.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_aps__desc.Text;
         icon_state = "aps";
         w_class = 3;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_m9mm_aps);
@@ -2149,8 +2150,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_stickman
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:251
     public obj_item_gun_ballistic_automatic_pistol_stickman()
     {
-        name = "flat gun";
-        desc = "A 2 dimensional gun.. what?";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_stickman.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_stickman__desc.Text;
         icon_state = "flatgun";
         mag_display = 0;
         show_bolt_icon = 0;
@@ -2164,8 +2165,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_doohickey
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:272
     public obj_item_gun_ballistic_automatic_pistol_doohickey()
     {
-        name = Dm.text("\\improper Liberator");
-        desc = "A poorly made 3D printed \"gun\", only capable of firing a single shot.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_doohickey.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_doohickey__desc.Text;
         icon_state = "doorhickey";
         bolt_type = 3;
         internal_magazine = 1;
@@ -2195,8 +2196,8 @@ public partial class obj_item_gun_ballistic_automatic_pistol_toy : obj_item_gun_
     // tg: code/modules/projectiles/guns/ballistic/toy.dm:24
     public obj_item_gun_ballistic_automatic_pistol_toy()
     {
-        name = "foam force pistol";
-        desc = "A small, easily concealable toy handgun. Ages 8 and up.";
+        name = Tt.obj_item_gun_ballistic_automatic_pistol_toy.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_pistol_toy__desc.Text;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_toy_pistol);
         fire_sound = Dm.resource("sound/items/syringeproj.ogg");
         gun_flags = 3;
@@ -2237,8 +2238,8 @@ public partial class obj_item_gun_ballistic_automatic_proto
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:18
     public obj_item_gun_ballistic_automatic_proto()
     {
-        name = Dm.text("\\improper Nanotrasen Saber SMG");
-        desc = "A prototype full-auto 9mm submachine gun, designated 'SABR'. Has a threaded barrel for suppressors.";
+        name = Tt.obj_item_gun_ballistic_automatic_proto.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_proto__desc.Text;
         icon_state = "saber";
         burst_size = 1;
         mag_display = 1;
@@ -2275,8 +2276,8 @@ public partial class obj_item_gun_ballistic_automatic_wt550
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:67
     public obj_item_gun_ballistic_automatic_wt550()
     {
-        name = Dm.text("\\improper WT-550 Autorifle");
-        desc = "Recalled by Nanotrasen due to public backlash around heat distribution resulting in unintended discombobulation. This outcry was fabricated through various Syndicate-backed misinformation operations to force Nanotrasen to abandon its ballistics weapon program, cornering them into the energy weapons market. Most often found today in the hands of pirates, underfunded security personnel, cargo technicians, theoretical physicists, and gang bangers out on the rim. Light-weight and fully automatic. Uses 4.6x30mm rounds.";
+        name = Tt.obj_item_gun_ballistic_automatic_wt550.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_wt550__desc.Text;
         icon_state = "wt550";
         w_class = 4;
         inhand_icon_state = "arg";
@@ -2306,8 +2307,8 @@ public partial class obj_item_gun_ballistic_automatic_smartgun
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:93
     public obj_item_gun_ballistic_automatic_smartgun()
     {
-        name = Dm.text("\\improper Abielle Smart-SMG");
-        desc = "An old experiment in smart-weapon technology that guides bullets towards the target the gun was aimed at when fired. While the tracking functions worked fine, the gun is prone to insanely wide spread thanks to it's practically non-existant barrel.";
+        name = Tt.obj_item_gun_ballistic_automatic_smartgun.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_smartgun__desc.Text;
         icon_state = "smartgun";
         inhand_icon_state = "smartgun";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_smartgun);
@@ -2338,8 +2339,8 @@ public partial class obj_item_gun_ballistic_automatic_mini_uzi : obj_item_gun_ba
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:121
     public obj_item_gun_ballistic_automatic_mini_uzi()
     {
-        name = Dm.text("\\improper Type U3 Uzi");
-        desc = "A lightweight, burst-fire submachine gun, for when you really want someone dead. Uses 9mm rounds.";
+        name = Tt.obj_item_gun_ballistic_automatic_mini_uzi.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_mini_uzi__desc.Text;
         icon_state = "miniuzi";
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_uzim9mm);
         burst_size = 2;
@@ -2357,8 +2358,8 @@ public partial class obj_item_gun_ballistic_automatic_mini_uzi_chimpgun : obj_it
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:136
     public obj_item_gun_ballistic_automatic_mini_uzi_chimpgun()
     {
-        name = Dm.text("\\improper MONK-10");
-        desc = "Developed by Syndicate monkeys, for syndicate Monkeys. Despite the name, this weapon resembles an Uzi significantly more than a MAC-10. Uses 9mm rounds. There's a label on the other side of the gun that says \"Do what comes natural.\"";
+        name = Tt.obj_item_gun_ballistic_automatic_mini_uzi_chimpgun.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_mini_uzi_chimpgun__desc.Text;
         projectile_damage_multiplier = 0.4f;
         projectile_wound_bonus = -25;
         pin = typeof(obj_item_firing_pin_monkey);
@@ -2389,8 +2390,8 @@ public partial class obj_item_gun_ballistic_automatic_tommygun
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:192
     public obj_item_gun_ballistic_automatic_tommygun()
     {
-        name = Dm.text("\\improper Thompson SMG");
-        desc = "Based on the classic 'Chicago Typewriter'.";
+        name = Tt.obj_item_gun_ballistic_automatic_tommygun.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_tommygun__desc.Text;
         icon_state = "tommygun";
         inhand_icon_state = "shotgun";
         selector_switch_icon = 1;
@@ -2420,8 +2421,8 @@ public partial class obj_item_gun_ballistic_automatic_tommygun_chimpgun : obj_it
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:219
     public obj_item_gun_ballistic_automatic_tommygun_chimpgun()
     {
-        name = Dm.text("\\improper Typewriter");
-        desc = "It was the best of times, it was the BLURST of times!? You stupid monkeys!";
+        name = Tt.obj_item_gun_ballistic_automatic_tommygun_chimpgun.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_tommygun_chimpgun__desc.Text;
         burst_delay = 2;
         rof = 2;
         projectile_damage_multiplier = 0.4f;
@@ -2437,8 +2438,8 @@ public partial class obj_item_gun_ballistic_automatic_ar : obj_item_gun_ballisti
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:228
     public obj_item_gun_ballistic_automatic_ar()
     {
-        name = Dm.text("\\improper NT-ARG 'Boarder'");
-        desc = "A robust assault rifle used by Nanotrasen fighting forces.";
+        name = Tt.obj_item_gun_ballistic_automatic_ar.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_ar__desc.Text;
         icon_state = "arg";
         inhand_icon_state = "arg";
         slot_flags = 0;
@@ -2458,8 +2459,8 @@ public partial class obj_item_gun_ballistic_automatic_l6_saw
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:241
     public obj_item_gun_ballistic_automatic_l6_saw()
     {
-        name = Dm.text("\\improper L6 SAW");
-        desc = "A heavily modified 7mm light machine gun, designated 'L6 SAW'. Has 'Aussec Armoury - 2531' engraved on the receiver below the designation.";
+        name = Tt.obj_item_gun_ballistic_automatic_l6_saw.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_l6_saw__desc.Text;
         icon_state = "l6";
         inhand_icon_state = "l6closedmag";
         base_icon_state = "l6";
@@ -2507,8 +2508,8 @@ public partial class obj_item_gun_ballistic_automatic_l6_saw_toy : obj_item_gun_
     // tg: code/modules/projectiles/guns/ballistic/toy.dm:110
     public obj_item_gun_ballistic_automatic_l6_saw_toy()
     {
-        name = "donksoft LMG";
-        desc = "A heavily modified toy light machine gun, designated 'L6 SAW'. Ages 8 and up.";
+        name = Tt.obj_item_gun_ballistic_automatic_l6_saw_toy.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_l6_saw_toy__desc.Text;
         fire_sound = Dm.resource("sound/items/syringeproj.ogg");
         can_suppress = 0;
         item_flags = 0;
@@ -2562,8 +2563,8 @@ public partial class obj_item_gun_ballistic_automatic_battle_rifle
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:343
     public obj_item_gun_ballistic_automatic_battle_rifle()
     {
-        name = Dm.text("\\improper NT BR-38 battle rifle");
-        desc = "Nanotrasen's latest prototype .38 Special longarm, found exclusively in the hands of their private security teams. Technically a pistol-caliber carbine, despite the name and its use as a designated marksman rifle. Acceleration technology enables improved ballistic performance, but necessitates maintenance.";
+        name = Tt.obj_item_gun_ballistic_automatic_battle_rifle.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_battle_rifle__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/wide_guns.dmi");
         icon_state = "battle_rifle";
         inhand_icon_state = "battle_rifle";
@@ -2603,8 +2604,8 @@ public partial class obj_item_gun_ballistic_automatic_gyropistol : obj_item_gun_
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:63
     public obj_item_gun_ballistic_automatic_gyropistol()
     {
-        name = "gyrojet pistol";
-        desc = "A prototype pistol designed to fire self propelled rockets.";
+        name = Tt.obj_item_gun_ballistic_automatic_gyropistol.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_gyropistol__desc.Text;
         icon_state = "gyropistol";
         fire_sound = Dm.resource("sound/items/weapons/gun/general/grenade_launch.ogg");
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_m75);
@@ -2628,8 +2629,8 @@ public partial class obj_item_gun_ballistic_automatic_lahti : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:608
     public obj_item_gun_ballistic_automatic_lahti()
     {
-        name = "anti-tank rifle";
-        desc = "A reproduction of an ancient anti-tank rifle, manufactured in space with lighter, stronger materials, making it more portable and reliable. Chambered for a concerningly large 20x138mm cartridge, which, too, has received a modern facelift, making it terrifyingly effective, especially against exosuits.";
+        name = Tt.obj_item_gun_ballistic_automatic_lahti.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_lahti__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/lahtil39.dmi");
         icon_state = "lahtil";
         inhand_icon_state = "sniper";
@@ -2666,8 +2667,8 @@ public partial class obj_item_gun_ballistic_automatic_toy : obj_item_gun_ballist
     // tg: code/modules/projectiles/guns/ballistic/toy.dm:2
     public obj_item_gun_ballistic_automatic_toy()
     {
-        name = "foam force SMG";
-        desc = "A prototype three-round burst toy submachine gun. Ages 8 and up.";
+        name = Tt.obj_item_gun_ballistic_automatic_toy.Text;
+        desc = Tt.obj_item_gun_ballistic_automatic_toy__desc.Text;
         icon_state = "saber";
         selector_switch_icon = 1;
         inhand_icon_state = "gun";
@@ -2706,8 +2707,8 @@ public partial class obj_item_gun_ballistic_rocketlauncher
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:74
     public obj_item_gun_ballistic_rocketlauncher()
     {
-        name = Dm.text("\\improper Dardo-RE Rocket Launcher");
-        desc = "A reusable rocket propelled grenade launcher. An arrow pointing toward the front of the launcher alongside the words \"Front Toward Enemy\" are printed on the tube. Someone seems to have crossed out that last word and written \"NT\" over it at some point. A sticker near the back of the launcher warn to \"CHECK BACKBLAST CLEAR BEFORE FIRING\", whatever that means.";
+        name = Tt.obj_item_gun_ballistic_rocketlauncher.Text;
+        desc = Tt.obj_item_gun_ballistic_rocketlauncher__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/wide_guns.dmi");
         icon_state = "rocketlauncher";
         inhand_icon_state = "rocketlauncher";
@@ -2742,7 +2743,7 @@ public partial class obj_item_gun_ballistic_rocketlauncher_unrestricted : obj_it
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:109
     public obj_item_gun_ballistic_rocketlauncher_unrestricted()
     {
-        desc = "A reusable rocket propelled grenade launcher. An arrow pointing toward the front of the launcher alongside the words \"Front Toward Enemy\" are printed on the tube. A sticker near the back of the launcher warn to \"CHECK BACKBLAST CLEAR BEFORE FIRING\", whatever that means.";
+        desc = Tt.obj_item_gun_ballistic_rocketlauncher_unrestricted__desc.Text;
         pin = typeof(obj_item_firing_pin);
     }
 }
@@ -2754,7 +2755,7 @@ public partial class obj_item_gun_ballistic_rocketlauncher_unrestricted_nanotras
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:160
     public obj_item_gun_ballistic_rocketlauncher_unrestricted_nanotrasen()
     {
-        desc = "A reusable rocket propelled grenade launcher. The words \"Syndicate this way\" and an arrow have been written near the barrel. A sticker near the cheek rest reads, \"ENSURE AREA BEHIND IS CLEAR BEFORE FIRING\"";
+        desc = Tt.obj_item_gun_ballistic_rocketlauncher_unrestricted_nanotrasen__desc.Text;
         accepted_magazine_type = typeof(obj_item_ammo_box_magazine_internal_rocketlauncher_empty);
     }
 }
@@ -2766,8 +2767,8 @@ public partial class obj_item_gun_ballistic_rocketlauncher_nobackblast : obj_ite
     // tg: code/modules/projectiles/guns/ballistic/launchers.dm:115
     public obj_item_gun_ballistic_rocketlauncher_nobackblast()
     {
-        name = Dm.text("\\improper Dardo-REF Flameless Rocket Launcher");
-        desc = "A reusable rocket propelled grenade launcher. An arrow pointing toward the front of the launcher alongside the words \"Front Toward Enemy\" are printed on the tube. This one has been fitted with a special backblast diverter to prevent 'friendly' fire 'accidents' during use.";
+        name = Tt.obj_item_gun_ballistic_rocketlauncher_nobackblast.Text;
+        desc = Tt.obj_item_gun_ballistic_rocketlauncher_nobackblast__desc.Text;
         backblast = 0;
     }
 }
@@ -2784,8 +2785,8 @@ public partial class obj_item_gun_ballistic_bow
         icon = Dm.resource("icons/obj/weapons/bows/bows.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/bows_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/bows_righthand.dmi");
-        name = "bow";
-        desc = "Seems out-of-place in this day and age, but at least it's reliable.";
+        name = Tt.obj_item_gun_ballistic_bow.Text;
+        desc = Tt.obj_item_gun_ballistic_bow__desc.Text;
         icon_state = "bow";
         inhand_icon_state = "bow";
         base_icon_state = "bow";
@@ -2821,8 +2822,8 @@ public partial class obj_item_gun_ballistic_bow_longbow : obj_item_gun_ballistic
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_types.dm:4
     public obj_item_gun_ballistic_bow_longbow()
     {
-        name = "longbow";
-        desc = "While pretty finely crafted, surely you can find something better to use in the current year.";
+        name = Tt.obj_item_gun_ballistic_bow_longbow.Text;
+        desc = Tt.obj_item_gun_ballistic_bow_longbow__desc.Text;
     }
 }
 
@@ -2833,8 +2834,8 @@ public partial class obj_item_gun_ballistic_bow_shortbow : obj_item_gun_ballisti
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_types.dm:9
     public obj_item_gun_ballistic_bow_shortbow()
     {
-        name = "shortbow";
-        desc = "A simple homemade shortbow. Great for LARPing. Or poking out someones eye.";
+        name = Tt.obj_item_gun_ballistic_bow_shortbow.Text;
+        desc = Tt.obj_item_gun_ballistic_bow_shortbow__desc.Text;
         obj_flags = 8;
         projectile_damage_multiplier = 0.5f;
     }
@@ -2854,8 +2855,8 @@ public partial class obj_item_gun_ballistic_bow_divine
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_types.dm:17
     public obj_item_gun_ballistic_bow_divine()
     {
-        name = "divine bow";
-        desc = "Holy armament to pierce the souls of sinners.";
+        name = Tt.obj_item_gun_ballistic_bow_divine.Text;
+        desc = Tt.obj_item_gun_ballistic_bow_divine__desc.Text;
         icon_state = "holybow";
         inhand_icon_state = "holybow";
         base_icon_state = "holybow";
@@ -2875,8 +2876,8 @@ public partial class obj_item_gun_ballistic_bow_ashenbow : obj_item_gun_ballisti
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_types.dm:44
     public obj_item_gun_ballistic_bow_ashenbow()
     {
-        name = "ashen bow";
-        desc = "A bow made from watcher sinew and bone. Seems to possess an almost eerie radiance about it.";
+        name = Tt.obj_item_gun_ballistic_bow_ashenbow.Text;
+        desc = Tt.obj_item_gun_ballistic_bow_ashenbow__desc.Text;
         icon_state = "ashenbow";
         inhand_icon_state = "ashenbow";
         base_icon_state = "ashenbow";
@@ -2924,8 +2925,8 @@ public partial class obj_item_gun_energy
     public obj_item_gun_energy()
     {
         icon_state = "energy";
-        name = "energy gun";
-        desc = "A basic energy-based gun.";
+        name = Tt.obj_item_gun_energy.Text;
+        desc = Tt.obj_item_gun_energy__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/energy.dmi");
         pickup_sound = Dm.resource("sound/items/handling/gun/gun_pick_up.ogg");
         drop_sound = Dm.resource("sound/items/handling/gun/gun_drop.ogg");
@@ -2957,7 +2958,7 @@ public partial class obj_item_gun_energy_recharge
     {
         icon_state = "kineticgun";
         base_icon_state = "kineticgun";
-        desc = "A self recharging gun. Holds one shot at a time.";
+        desc = Tt.obj_item_gun_energy_recharge__desc.Text;
         automatic_charge_overlays = 0;
         cell_type = typeof(obj_item_stock_parts_power_store_cell_emproof);
     }
@@ -2974,8 +2975,8 @@ public partial class obj_item_gun_energy_recharge_kinetic_accelerator
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:5
     public obj_item_gun_energy_recharge_kinetic_accelerator()
     {
-        name = "proto-kinetic accelerator";
-        desc = "A self recharging, ranged mining tool that does increased damage in low pressure.";
+        name = Tt.obj_item_gun_energy_recharge_kinetic_accelerator.Text;
+        desc = Tt.obj_item_gun_energy_recharge_kinetic_accelerator__desc.Text;
         icon_state = "kineticgun";
         base_icon_state = "kineticgun";
         inhand_icon_state = "kineticgun";
@@ -3003,7 +3004,7 @@ public partial class obj_item_gun_energy_recharge_kinetic_accelerator_bdm
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:166
     public obj_item_gun_energy_recharge_kinetic_accelerator_bdm()
     {
-        name = "infernal proto-kinetic accelerator";
+        name = Tt.obj_item_gun_energy_recharge_kinetic_accelerator_bdm.Text;
         icon_state = "kineticgun_evil";
         inhand_icon_state = "kineticgun_evil";
     }
@@ -3044,8 +3045,8 @@ public partial class obj_item_gun_energy_recharge_shrink_ray
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:256
     public obj_item_gun_energy_recharge_shrink_ray()
     {
-        name = "shrink ray blaster";
-        desc = "This is a piece of frightening alien tech that enhances the magnetic pull of atoms in a localized space to temporarily make an object shrink. That or it's just space magic. Either way, it shrinks stuff.";
+        name = Tt.obj_item_gun_energy_recharge_shrink_ray.Text;
+        desc = Tt.obj_item_gun_energy_recharge_shrink_ray__desc.Text;
         pin = typeof(obj_item_firing_pin_abductor);
         inhand_icon_state = "shrink_ray";
         icon_state = "shrink_ray";
@@ -3071,8 +3072,8 @@ public partial class obj_item_gun_energy_recharge_shrink_ray_one_shot : obj_item
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_guns.dm:2
     public obj_item_gun_energy_recharge_shrink_ray_one_shot()
     {
-        name = "shrink ray blaster";
-        desc = "This is a piece of frightening alien tech that enhances the magnetic pull of atoms in a localized space to temporarily make an object shrink. That or it's just space magic. Either way, it shrinks stuff, This one is jerry-rigged to work with a non alien cell. It still recharges though.";
+        name = Tt.obj_item_gun_energy_recharge_shrink_ray_one_shot.Text;
+        desc = Tt.obj_item_gun_energy_recharge_shrink_ray_one_shot__desc.Text;
         holds_charge = 1;
     }
 
@@ -3091,8 +3092,8 @@ public partial class obj_item_gun_energy_recharge_ebow
     // tg: code/modules/projectiles/guns/energy/recharge.dm:104
     public obj_item_gun_energy_recharge_ebow()
     {
-        name = "mini energy crossbow";
-        desc = "A weapon favored by syndicate stealth specialists.";
+        name = Tt.obj_item_gun_energy_recharge_ebow.Text;
+        desc = Tt.obj_item_gun_energy_recharge_ebow__desc.Text;
         icon_state = "crossbow";
         base_icon_state = "crossbow";
         inhand_icon_state = "crossbow";
@@ -3120,8 +3121,8 @@ public partial class obj_item_gun_energy_recharge_ebow_halloween : obj_item_gun_
     // tg: code/modules/projectiles/guns/energy/recharge.dm:127
     public obj_item_gun_energy_recharge_ebow_halloween()
     {
-        name = "candy corn crossbow";
-        desc = "A weapon favored by Syndicate trick-or-treaters.";
+        name = Tt.obj_item_gun_energy_recharge_ebow_halloween.Text;
+        desc = Tt.obj_item_gun_energy_recharge_ebow_halloween__desc.Text;
         icon_state = "crossbow_halloween";
         base_icon_state = "crossbow_halloween";
         no_charge_state = "crossbow_halloween_empty";
@@ -3142,8 +3143,8 @@ public partial class obj_item_gun_energy_recharge_ebow_large : obj_item_gun_ener
     // tg: code/modules/projectiles/guns/energy/recharge.dm:135
     public obj_item_gun_energy_recharge_ebow_large()
     {
-        name = "energy crossbow";
-        desc = "A reverse engineered weapon using syndicate technology.";
+        name = Tt.obj_item_gun_energy_recharge_ebow_large.Text;
+        desc = Tt.obj_item_gun_energy_recharge_ebow_large__desc.Text;
         icon_state = "crossbowlarge";
         base_icon_state = "crossbowlarge";
         no_charge_state = "crossbowlarge_empty";
@@ -3167,8 +3168,8 @@ public partial class obj_item_gun_energy_recharge_fisher
     // tg: code/modules/projectiles/guns/energy/recharge.dm:152
     public obj_item_gun_energy_recharge_fisher()
     {
-        name = Dm.text("\\improper SC/FISHER disruptor");
-        desc = "A self-recharging, integrally suppressed, modified kinetic accelerator that does no damage, but disrupts electronics like lights, APCs, and security cameras. Can fire twice before requiring a recharge. Bolts can be fired around machinery, but the precise nature of shooting light fixtures demands a skillful hand.";
+        name = Tt.obj_item_gun_energy_recharge_fisher.Text;
+        desc = Tt.obj_item_gun_energy_recharge_fisher__desc.Text;
         icon_state = "fisher";
         base_icon_state = "fisher";
         dry_fire_sound_volume = 10;
@@ -3193,8 +3194,8 @@ public partial class obj_item_gun_energy_laser
     // tg: code/modules/projectiles/guns/energy/laser.dm:2
     public obj_item_gun_energy_laser()
     {
-        name = Dm.text("\\improper Type 5 laser gun");
-        desc = "The Type 5 Heat Delivery System, developed by Nanotrasen. The workhorse of Nanotrasen's security forces.";
+        name = Tt.obj_item_gun_energy_laser.Text;
+        desc = Tt.obj_item_gun_energy_laser__desc.Text;
         icon_state = "laser";
         inhand_icon_state = "laser";
         w_class = 4;
@@ -3218,8 +3219,8 @@ public partial class obj_item_gun_energy_laser_captain
     // tg: code/modules/projectiles/guns/energy/laser.dm:154
     public obj_item_gun_energy_laser_captain()
     {
-        name = "antique laser gun";
-        desc = "This is an antique laser gun. All craftsmanship is of the highest quality. It is decorated with assistant leather and chrome. The object menaces with spikes of energy. On the item is an image of Space Station 13. The station is exploding.";
+        name = Tt.obj_item_gun_energy_laser_captain.Text;
+        desc = Tt.obj_item_gun_energy_laser_captain__desc.Text;
         icon_state = "caplaser";
         w_class = 3;
         inhand_icon_state = null;
@@ -3246,8 +3247,8 @@ public partial class obj_item_gun_energy_laser_captain_scattershot
     // tg: code/modules/projectiles/guns/energy/laser.dm:169
     public obj_item_gun_energy_laser_captain_scattershot()
     {
-        name = "scatter shot laser rifle";
-        desc = "An industrial-grade heavy-duty laser rifle with a modified laser lens to scatter its shot into multiple smaller lasers. The inner-core can self-charge for theoretically infinite use.";
+        name = Tt.obj_item_gun_energy_laser_captain_scattershot.Text;
+        desc = Tt.obj_item_gun_energy_laser_captain_scattershot__desc.Text;
         icon_state = "lasercannon";
         w_class = 4;
         inhand_icon_state = "laser";
@@ -3270,9 +3271,9 @@ public partial class obj_item_gun_energy_laser_bluetag
     // tg: code/modules/projectiles/guns/energy/laser.dm:272
     public obj_item_gun_energy_laser_bluetag()
     {
-        name = "laser tag gun";
+        name = Tt.obj_item_gun_energy_laser_bluetag.Text;
         icon_state = "bluetag";
-        desc = "A retro laser gun modified to fire harmless blue beams of light. Sound effects included!";
+        desc = Tt.obj_item_gun_energy_laser_bluetag__desc.Text;
         item_flags = 0;
         clumsy_check = 0;
         pin = typeof(obj_item_firing_pin_tag_blue);
@@ -3308,9 +3309,9 @@ public partial class obj_item_gun_energy_laser_redtag
     // tg: code/modules/projectiles/guns/energy/laser.dm:290
     public obj_item_gun_energy_laser_redtag()
     {
-        name = "laser tag gun";
+        name = Tt.obj_item_gun_energy_laser_redtag.Text;
         icon_state = "redtag";
-        desc = "A retro laser gun modified to fire harmless beams red of light. Sound effects included!";
+        desc = Tt.obj_item_gun_energy_laser_redtag__desc.Text;
         item_flags = 0;
         clumsy_check = 0;
         pin = typeof(obj_item_firing_pin_tag_red);
@@ -3346,8 +3347,8 @@ public partial class obj_item_gun_energy_laser_retro
     // tg: code/modules/projectiles/guns/energy/laser.dm:79
     public obj_item_gun_energy_laser_retro()
     {
-        name = Dm.text("\\improper Type 1 laser gun");
-        desc = "The Type 1 Heat Delivery System, developed by Nanotrasen. No longer used by Nanotrasen's private security or military forces. Nevertheless, it is still quite deadly and easy to maintain, making it a favorite amongst pirates and other outlaws.";
+        name = Tt.obj_item_gun_energy_laser_retro.Text;
+        desc = Tt.obj_item_gun_energy_laser_retro__desc.Text;
         icon_state = "retro";
         ammo_x_offset = 3;
     }
@@ -3360,9 +3361,9 @@ public partial class obj_item_gun_energy_laser_retro_sc_retro : obj_item_gun_ene
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:43
     public obj_item_gun_energy_laser_retro_sc_retro()
     {
-        name = "retro laser";
+        name = Tt.obj_item_gun_energy_laser_retro_sc_retro.Text;
         icon_state = "retro";
-        desc = "An older model of the basic lasergun, no longer used by Nanotrasen's security or military forces.";
+        desc = Tt.obj_item_gun_energy_laser_retro_sc_retro__desc.Text;
         clumsy_check = 0;
     }
 }
@@ -3374,7 +3375,7 @@ public partial class obj_item_gun_energy_laser_retro_old
     // tg: code/modules/projectiles/guns/energy/laser.dm:136
     public obj_item_gun_energy_laser_retro_old()
     {
-        desc = "The NT Type 1 Heat Delivery System, developed by Nanotrasen. This one looks downright ancient. What the hell happened to it?";
+        desc = Tt.obj_item_gun_energy_laser_retro_old__desc.Text;
     }
 
     // tg: code/modules/projectiles/guns/energy/laser.dm:137
@@ -3392,8 +3393,8 @@ public partial class obj_item_gun_energy_laser_practice
     // tg: code/modules/projectiles/guns/energy/laser.dm:68
     public obj_item_gun_energy_laser_practice()
     {
-        name = "practice laser gun";
-        desc = "A modified version of the Type 5 laser gun. Fires entirely harmless bolts of directed energy. Safe AND entertaining to fire with abandon.";
+        name = Tt.obj_item_gun_energy_laser_practice.Text;
+        desc = Tt.obj_item_gun_energy_laser_practice__desc.Text;
         clumsy_check = 0;
         item_flags = 0;
         gun_flags = 2;
@@ -3414,8 +3415,8 @@ public partial class obj_item_gun_energy_laser_practice_sc_laser : obj_item_gun_
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:68
     public obj_item_gun_energy_laser_practice_sc_laser()
     {
-        name = "Old laser";
-        desc = "A once potent weapon, years of dust have collected in the chamber and lens of this weapon, weakening the beam significantly.";
+        name = Tt.obj_item_gun_energy_laser_practice_sc_laser.Text;
+        desc = Tt.obj_item_gun_energy_laser_practice_sc_laser__desc.Text;
         clumsy_check = 0;
     }
 }
@@ -3427,10 +3428,10 @@ public partial class obj_item_gun_energy_laser_instakill
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:148
     public obj_item_gun_energy_laser_instakill()
     {
-        name = "instakill rifle";
+        name = Tt.obj_item_gun_energy_laser_instakill.Text;
         icon_state = "instagib";
         inhand_icon_state = "instagib";
-        desc = "A specialized ASMD laser-rifle, capable of flat-out disintegrating most targets in a single hit.";
+        desc = Tt.obj_item_gun_energy_laser_instakill__desc.Text;
         w_class = 4;
         force = 60;
         slot_flags = null;
@@ -3458,7 +3459,7 @@ public partial class obj_item_gun_energy_laser_instakill_ctf_red : obj_item_gun_
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:293
     public obj_item_gun_energy_laser_instakill_ctf_red()
     {
-        desc = "A specialized ASMD laser-rifle, capable of flat-out disintegrating most targets in a single hit. This one has a red design.";
+        desc = Tt.obj_item_gun_energy_laser_instakill_ctf_red__desc.Text;
         icon_state = "instagibred";
         inhand_icon_state = "instagibred";
     }
@@ -3478,7 +3479,7 @@ public partial class obj_item_gun_energy_laser_instakill_ctf_blue : obj_item_gun
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:350
     public obj_item_gun_energy_laser_instakill_ctf_blue()
     {
-        desc = "A specialized ASMD laser-rifle, capable of flat-out disintegrating most targets in a single hit. This one has a blue design.";
+        desc = Tt.obj_item_gun_energy_laser_instakill_ctf_blue__desc.Text;
         icon_state = "instagibblue";
         inhand_icon_state = "instagibblue";
     }
@@ -3498,7 +3499,7 @@ public partial class obj_item_gun_energy_laser_instakill_ctf_green : obj_item_gu
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:413
     public obj_item_gun_energy_laser_instakill_ctf_green()
     {
-        desc = "A specialized ASMD laser-rifle, capable of flat-out disintegrating most targets in a single hit. This one has a green design.";
+        desc = Tt.obj_item_gun_energy_laser_instakill_ctf_green__desc.Text;
         icon_state = "instagibgreen";
         inhand_icon_state = "instagibgreen";
     }
@@ -3518,7 +3519,7 @@ public partial class obj_item_gun_energy_laser_instakill_ctf_yellow : obj_item_g
     // tg: code/modules/capture_the_flag/ctf_equipment.dm:476
     public obj_item_gun_energy_laser_instakill_ctf_yellow()
     {
-        desc = "A specialized ASMD laser-rifle, capable of flat-out disintegrating most targets in a single hit. This one has a yellow design.";
+        desc = Tt.obj_item_gun_energy_laser_instakill_ctf_yellow__desc.Text;
         icon_state = "instagibyellow";
         inhand_icon_state = "instagibyellow";
     }
@@ -3581,8 +3582,8 @@ public partial class obj_item_gun_energy_laser_musket
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:2
     public obj_item_gun_energy_laser_musket()
     {
-        name = "laser musket";
-        desc = "A hand-crafted laser weapon, it has a hand crank on the side to charge it up.";
+        name = Tt.obj_item_gun_energy_laser_musket.Text;
+        desc = Tt.obj_item_gun_energy_laser_musket__desc.Text;
         icon_state = "musket";
         inhand_icon_state = "musket";
         worn_icon_state = "las_musket";
@@ -3608,8 +3609,8 @@ public partial class obj_item_gun_energy_laser_musket_prime : obj_item_gun_energ
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:34
     public obj_item_gun_energy_laser_musket_prime()
     {
-        name = "heroic laser musket";
-        desc = "A well-engineered, hand-charged laser weapon. Its capacitors hum with potential.";
+        name = Tt.obj_item_gun_energy_laser_musket_prime.Text;
+        desc = Tt.obj_item_gun_energy_laser_musket_prime__desc.Text;
         icon_state = "musket_prime";
         inhand_icon_state = "musket_prime";
         worn_icon_state = "las_musket_prime";
@@ -3631,8 +3632,8 @@ public partial class obj_item_gun_energy_laser_musket_repeater
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:159
     public obj_item_gun_energy_laser_musket_repeater()
     {
-        name = "iconoclast's repeater";
-        desc = "A weapon of incredible bulk, this ratvarian repeater has been permanently severed from its stand to be carried by hand. Cumbersome, Yes - but powerful.";
+        name = Tt.obj_item_gun_energy_laser_musket_repeater.Text;
+        desc = Tt.obj_item_gun_energy_laser_musket_repeater__desc.Text;
         icon_state = "repeater";
         inhand_icon_state = "repeater";
         slowdown = 1;
@@ -3660,8 +3661,8 @@ public partial class obj_item_gun_energy_laser_thermal
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:106
     public obj_item_gun_energy_laser_thermal()
     {
-        name = "nanite pistol";
-        desc = "A modified handcannon with a metamorphic reserve of decommissioned weaponized nanites. Spit globs of angry robots into the bad guys.";
+        name = Tt.obj_item_gun_energy_laser_thermal.Text;
+        desc = Tt.obj_item_gun_energy_laser_thermal__desc.Text;
         icon_state = "infernopistol";
         inhand_icon_state = null;
         shaded_charge = 1;
@@ -3686,8 +3687,8 @@ public partial class obj_item_gun_energy_laser_thermal_inferno : obj_item_gun_en
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:141
     public obj_item_gun_energy_laser_thermal_inferno()
     {
-        name = "inferno pistol";
-        desc = "A modified handcannon with a metamorphic reserve of decommissioned weaponized nanites. Spit globs of molten angry robots into the bad guys. While it doesn't manipulate temperature in and of itself, it does cause an violent eruption in anyone who is severely cold. Able to generate ammunition by manually spinning the weapon's nanite canister.";
+        name = Tt.obj_item_gun_energy_laser_thermal_inferno.Text;
+        desc = Tt.obj_item_gun_energy_laser_thermal_inferno__desc.Text;
         icon_state = "infernopistol";
         light_color = "#FF0000";
     }
@@ -3707,8 +3708,8 @@ public partial class obj_item_gun_energy_laser_thermal_cryo : obj_item_gun_energ
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:150
     public obj_item_gun_energy_laser_thermal_cryo()
     {
-        name = "cryo pistol";
-        desc = "A modified handcannon with a metamorphic reserve of decommissioned weaponized nanites. Spit shards of frozen angry robots into the bad guys. While it doesn't manipulate temperature in and of itself, it does cause an internal explosion in anyone who is severely hot. Able to generate ammunition by manually spinning the weapon's nanite canister.";
+        name = Tt.obj_item_gun_energy_laser_thermal_cryo.Text;
+        desc = Tt.obj_item_gun_energy_laser_thermal_cryo__desc.Text;
         icon_state = "cryopistol";
         light_color = "#0000FF";
     }
@@ -3728,8 +3729,8 @@ public partial class obj_item_gun_energy_laser_pistol
     // tg: code/modules/projectiles/guns/energy/laser.dm:31
     public obj_item_gun_energy_laser_pistol()
     {
-        name = Dm.text("\\improper Type 5/C laser pistol");
-        desc = "The Type 5 Heat Delivery System, Compact Variant, developed by Nanotrasen. The workhorse of Nanotrasen's security forces, but in a more portable size. Sacrifices some stopping power and capacity for ease of carry and faster charging.";
+        name = Tt.obj_item_gun_energy_laser_pistol.Text;
+        desc = Tt.obj_item_gun_energy_laser_pistol__desc.Text;
         icon_state = "laser_pistol";
         w_class = 3;
         projectile_damage_multiplier = 0.8f;
@@ -3751,8 +3752,8 @@ public partial class obj_item_gun_energy_laser_assault
     // tg: code/modules/projectiles/guns/energy/laser.dm:44
     public obj_item_gun_energy_laser_assault()
     {
-        name = Dm.text("\\improper Type 5/A assault laser rifle");
-        desc = "The Type 5 Heat Delivery System, Assault Variant, developed by Nanotrasen. The workhorse of Nanotrasen's security forces and paramilitary organizations. While it sacrifices some stopping power and ease of use, its laser system is remarkably efficient and it boasts some resistance against electromagnetic interference.";
+        name = Tt.obj_item_gun_energy_laser_assault.Text;
+        desc = Tt.obj_item_gun_energy_laser_assault__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/wide_guns.dmi");
         icon_state = "assault_laser";
         inhand_icon_state = "assault_laser";
@@ -3784,8 +3785,8 @@ public partial class obj_item_gun_energy_laser_soul
     // tg: code/modules/projectiles/guns/energy/laser.dm:86
     public obj_item_gun_energy_laser_soul()
     {
-        name = Dm.text("\\improper Type 3 laser gun");
-        desc = "The Type 3 Heat Delivery System, developed by Nanotrasen. Quite possibly the most popular model of HDS ever made by Nanotrasen. They don't make them like they used to.";
+        name = Tt.obj_item_gun_energy_laser_soul.Text;
+        desc = Tt.obj_item_gun_energy_laser_soul__desc.Text;
         icon_state = "laser_soulful";
         inhand_icon_state = "laser_soulful";
         ammo_x_offset = 1;
@@ -3799,8 +3800,8 @@ public partial class obj_item_gun_energy_laser_carbine
     // tg: code/modules/projectiles/guns/energy/laser.dm:94
     public obj_item_gun_energy_laser_carbine()
     {
-        name = Dm.text("\\improper Type 5/R laser carbine");
-        desc = "The burst fire Type 5/R Rapid Heat Delivery System, developed by Nanotrasen. Capable of firing a sustained volley of directed energy projectiles, though each individual projectile lacks the punch of the Type 5.";
+        name = Tt.obj_item_gun_energy_laser_carbine.Text;
+        desc = Tt.obj_item_gun_energy_laser_carbine__desc.Text;
         icon_state = "laser_carbine";
         burst_size = 2;
         fire_delay = 2;
@@ -3824,8 +3825,8 @@ public partial class obj_item_gun_energy_laser_carbine_practice
     // tg: code/modules/projectiles/guns/energy/laser.dm:125
     public obj_item_gun_energy_laser_carbine_practice()
     {
-        name = "practice laser carbine";
-        desc = "A modified version of the Type 5/R laser carbine. Fires entirely harmless bolts of directed energy. Safe AND entertaining to fire with abandon.";
+        name = Tt.obj_item_gun_energy_laser_carbine_practice.Text;
+        desc = Tt.obj_item_gun_energy_laser_carbine_practice__desc.Text;
         clumsy_check = 0;
         item_flags = 0;
         gun_flags = 2;
@@ -3846,8 +3847,8 @@ public partial class obj_item_gun_energy_laser_cybersun
     // tg: code/modules/projectiles/guns/energy/laser.dm:105
     public obj_item_gun_energy_laser_cybersun()
     {
-        name = Dm.text("\\improper Cybersun S-120");
-        desc = "A laser gun primarily used by syndicate security guards. It fires a rapid spray of low-power plasma beams.";
+        name = Tt.obj_item_gun_energy_laser_cybersun.Text;
+        desc = Tt.obj_item_gun_energy_laser_cybersun__desc.Text;
         icon_state = "cybersun_s120";
         inhand_icon_state = "s120";
         spread = 14;
@@ -3881,8 +3882,8 @@ public partial class obj_item_gun_energy_laser_hellgun
     // tg: code/modules/projectiles/guns/energy/laser.dm:143
     public obj_item_gun_energy_laser_hellgun()
     {
-        name = Dm.text("\\improper Type 4 'hellfire' laser gun");
-        desc = "The Type 4 Heat Delivery System, developed by Nanotrasen. Technically speaking, it is an improvement. Legally speaking, possession of this weapon is restricted in most occupied sectors of space. The Type 4 is notorious for its ability to render victims a carbonized husk with ease, melting flesh and bone as easily as butter. A painful, gruesome death awaits anyone on the wrong end of this gun.";
+        name = Tt.obj_item_gun_energy_laser_hellgun.Text;
+        desc = Tt.obj_item_gun_energy_laser_hellgun__desc.Text;
         icon_state = "hellgun";
         ammo_x_offset = 1;
         light_color = "#f60021";
@@ -3904,7 +3905,7 @@ public partial class obj_item_gun_energy_laser_cyborg
     public obj_item_gun_energy_laser_cyborg()
     {
         can_charge = 0;
-        desc = "An energy-based laser gun that draws power from the cyborg's internal energy cell directly. So this is what freedom looks like?";
+        desc = Tt.obj_item_gun_energy_laser_cyborg__desc.Text;
         use_cyborg_cell = 1;
         ammo_x_offset = 1;
     }
@@ -3917,8 +3918,8 @@ public partial class obj_item_gun_energy_laser_scatter
     // tg: code/modules/projectiles/guns/energy/laser.dm:197
     public obj_item_gun_energy_laser_scatter()
     {
-        name = "scatter laser gun";
-        desc = "A laser gun equipped with a refraction kit that spreads bolts.";
+        name = Tt.obj_item_gun_energy_laser_scatter.Text;
+        desc = Tt.obj_item_gun_energy_laser_scatter__desc.Text;
         ammo_x_offset = 1;
     }
 
@@ -3937,11 +3938,11 @@ public partial class obj_item_gun_energy_laser_scatter_shotty : obj_item_gun_ene
     // tg: code/modules/projectiles/guns/energy/laser.dm:206
     public obj_item_gun_energy_laser_scatter_shotty()
     {
-        name = "energy shotgun";
+        name = Tt.obj_item_gun_energy_laser_scatter_shotty.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "cshotgun";
         inhand_icon_state = "shotgun";
-        desc = "A combat shotgun gutted and refitted with an internal energy emission system. Can switch between scattered disabler shots and taser electrodes.";
+        desc = Tt.obj_item_gun_energy_laser_scatter_shotty__desc.Text;
         shaded_charge = 0;
         pin = typeof(obj_item_firing_pin_implant_mindshield);
         automatic_charge_overlays = 0;
@@ -3963,8 +3964,8 @@ public partial class obj_item_gun_energy_laser_scatter_shotty_compact
     // tg: code/modules/projectiles/guns/energy/laser.dm:218
     public obj_item_gun_energy_laser_scatter_shotty_compact()
     {
-        name = "compact laser shotgun";
-        desc = "Equipped with a refraction kit for projectile seperation, and easy to carry and stow. Unfortunately, this is at the cost of trigger speed, accuracy and some damage. \nShame, really, or it would be perfect...";
+        name = Tt.obj_item_gun_energy_laser_scatter_shotty_compact.Text;
+        desc = Tt.obj_item_gun_energy_laser_scatter_shotty_compact__desc.Text;
         icon_state = "cshotgunc";
         worn_icon_state = "clshotgun";
         w_class = 3;
@@ -3987,8 +3988,8 @@ public partial class obj_item_gun_energy_laser_xray
     // tg: code/modules/projectiles/guns/energy/laser.dm:251
     public obj_item_gun_energy_laser_xray()
     {
-        name = Dm.text("\\improper Type 6 X-ray laser gun");
-        desc = "The Type 6 Heat Delivery System, developed by Nanotrasen. Capable of expelling concentrated 'X-ray' blasts that pass through multiple soft targets and heavier materials.";
+        name = Tt.obj_item_gun_energy_laser_xray.Text;
+        desc = Tt.obj_item_gun_energy_laser_xray__desc.Text;
         icon_state = "xray";
         w_class = 4;
         inhand_icon_state = null;
@@ -4013,8 +4014,8 @@ public partial class obj_item_gun_energy_laser_luxurypaywall : obj_item_gun_ener
     // tg: code/modules/projectiles/guns/energy/laser.dm:313
     public obj_item_gun_energy_laser_luxurypaywall()
     {
-        name = "luxurious laser gun";
-        desc = "A laser gun modified to cost 20 credits to fire. Point towards poor people.";
+        name = Tt.obj_item_gun_energy_laser_luxurypaywall.Text;
+        desc = Tt.obj_item_gun_energy_laser_luxurypaywall__desc.Text;
         pin = typeof(obj_item_firing_pin_paywall_luxury);
     }
 }
@@ -4026,8 +4027,8 @@ public partial class obj_item_gun_energy_laser_mounted
     // tg: code/modules/projectiles/guns/energy/mounted.dm:16
     public obj_item_gun_energy_laser_mounted()
     {
-        name = "mounted laser";
-        desc = "An arm mounted cannon that fires lethal lasers.";
+        name = Tt.obj_item_gun_energy_laser_mounted.Text;
+        desc = Tt.obj_item_gun_energy_laser_mounted__desc.Text;
         icon = Dm.resource("icons/obj/items_cyborg.dmi");
         icon_state = "laser_cyborg";
         inhand_icon_state = "armcannonlase";
@@ -4056,8 +4057,8 @@ public partial class obj_item_gun_energy_e_gun
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:2
     public obj_item_gun_energy_e_gun()
     {
-        name = "energy gun";
-        desc = "A basic hybrid energy gun with two settings: disable and kill.";
+        name = Tt.obj_item_gun_energy_e_gun.Text;
+        desc = Tt.obj_item_gun_energy_e_gun__desc.Text;
         icon_state = "energy";
         w_class = 4;
         inhand_icon_state = null;
@@ -4082,8 +4083,8 @@ public partial class obj_item_gun_energy_e_gun_hos
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:77
     public obj_item_gun_energy_e_gun_hos()
     {
-        name = Dm.text("\\improper X-01 MultiPhase Energy Gun");
-        desc = "This is an expensive, modern recreation of an antique laser gun. This gun has several unique firemodes, but lacks the ability to recharge over time.";
+        name = Tt.obj_item_gun_energy_e_gun_hos.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_hos__desc.Text;
         cell_type = typeof(obj_item_stock_parts_power_store_cell_hos_gun);
         icon_state = "hoslaser";
         w_class = 3;
@@ -4108,8 +4109,8 @@ public partial class obj_item_gun_energy_e_gun_turret
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:136
     public obj_item_gun_energy_e_gun_turret()
     {
-        name = "hybrid turret gun";
-        desc = "A heavy hybrid energy cannon with two settings: Stun and kill.";
+        name = Tt.obj_item_gun_energy_e_gun_turret.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_turret__desc.Text;
         icon_state = "turretlaser";
         inhand_icon_state = "turretlaser";
         slot_flags = null;
@@ -4134,8 +4135,8 @@ public partial class obj_item_gun_energy_e_gun_mini
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:33
     public obj_item_gun_energy_e_gun_mini()
     {
-        name = "miniature energy gun";
-        desc = "A small, pistol-sized energy gun with a built-in flashlight. It has two settings: disable and kill.";
+        name = Tt.obj_item_gun_energy_e_gun_mini.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_mini__desc.Text;
         icon_state = "mini";
         inhand_icon_state = "gun";
         w_class = 2;
@@ -4153,8 +4154,8 @@ public partial class obj_item_gun_energy_e_gun_mini_practice_phaser : obj_item_g
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:68
     public obj_item_gun_energy_e_gun_mini_practice_phaser()
     {
-        name = "practice phaser";
-        desc = "A modified version of the basic phaser gun, this one fires less concentrated energy bolts designed for target practice.";
+        name = Tt.obj_item_gun_energy_e_gun_mini_practice_phaser.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_mini_practice_phaser__desc.Text;
         icon_state = "decloner";
         modifystate = 0;
         gun_flags = 2;
@@ -4175,8 +4176,8 @@ public partial class obj_item_gun_energy_e_gun_stun : obj_item_gun_energy_e_gun
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:54
     public obj_item_gun_energy_e_gun_stun()
     {
-        name = "tactical energy gun";
-        desc = "Military issue energy gun, is able to fire stun rounds.";
+        name = Tt.obj_item_gun_energy_e_gun_stun.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_stun__desc.Text;
         icon_state = "energytac";
         ammo_x_offset = 2;
     }
@@ -4196,8 +4197,8 @@ public partial class obj_item_gun_energy_e_gun_old : obj_item_gun_energy_e_gun
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:61
     public obj_item_gun_energy_e_gun_old()
     {
-        name = "prototype energy gun";
-        desc = "NT-P:01 Prototype Energy Gun. Early stage development of a unique laser rifle that has multifaceted energy lens allowing the gun to alter the form of projectile it fires on command.";
+        name = Tt.obj_item_gun_energy_e_gun_old.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_old__desc.Text;
         icon_state = "protolaser";
         ammo_x_offset = 2;
     }
@@ -4219,8 +4220,8 @@ public partial class obj_item_gun_energy_e_gun_dragnet
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:89
     public obj_item_gun_energy_e_gun_dragnet()
     {
-        name = Dm.text("\\improper DRAGnet translocation shotgun");
-        desc = "The \"Dynamic Rapid-Apprehension of the Guilty Network\" translocation shotgun (or DRAGnet for short) is a revolution in law enforcement technology. By syncing the weapon to a DRAGnet beacon, the bluespace transportation fields produced by the weapon's 'snare' function can rapidly exfiltrate an entire security squad, with criminal in tow. Otherwise, the weapon is an entirely nonlethal apprehension tool. Exceptionally useful for nonlethal close-quarters battle.";
+        name = Tt.obj_item_gun_energy_e_gun_dragnet.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_dragnet__desc.Text;
         icon_state = "dragnet";
         worn_icon_state = "dragnet";
         base_icon_state = "dragnet";
@@ -4254,8 +4255,8 @@ public partial class obj_item_gun_energy_e_gun_nuclear
     // tg: code/modules/projectiles/guns/energy/energy_gun.dm:151
     public obj_item_gun_energy_e_gun_nuclear()
     {
-        name = "advanced energy gun";
-        desc = "An energy gun with an experimental miniaturized nuclear reactor that automatically charges the internal power cell.";
+        name = Tt.obj_item_gun_energy_e_gun_nuclear.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_nuclear__desc.Text;
         icon_state = "nucgun";
         inhand_icon_state = "nucgun";
         charge_delay = 10;
@@ -4292,8 +4293,8 @@ public partial class obj_item_gun_energy_e_gun_advtaser : obj_item_gun_energy_e_
     // tg: code/modules/projectiles/guns/energy/stun.dm:11
     public obj_item_gun_energy_e_gun_advtaser()
     {
-        name = "hybrid taser";
-        desc = "A dual-mode taser designed to fire both short-range high-power electrodes and long-range disabler beams.";
+        name = Tt.obj_item_gun_energy_e_gun_advtaser.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_advtaser__desc.Text;
         icon_state = "advtaser";
         ammo_x_offset = 2;
     }
@@ -4313,8 +4314,8 @@ public partial class obj_item_gun_energy_e_gun_advtaser_mounted
     // tg: code/modules/projectiles/guns/energy/mounted.dm:2
     public obj_item_gun_energy_e_gun_advtaser_mounted()
     {
-        name = "mounted taser";
-        desc = "An arm mounted dual-mode weapon that fires electrodes and disabler shots.";
+        name = Tt.obj_item_gun_energy_e_gun_advtaser_mounted.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_advtaser_mounted__desc.Text;
         icon = Dm.resource("icons/obj/items_cyborg.dmi");
         icon_state = "taser";
         inhand_icon_state = "armcannonstun4";
@@ -4332,8 +4333,8 @@ public partial class obj_item_gun_energy_e_gun_advtaser_cyborg
     // tg: code/modules/projectiles/guns/energy/stun.dm:18
     public obj_item_gun_energy_e_gun_advtaser_cyborg()
     {
-        name = "cyborg taser";
-        desc = "An integrated hybrid taser that draws directly from a cyborg's power cell. The weapon contains a limiter to prevent the cyborg's power cell from overheating.";
+        name = Tt.obj_item_gun_energy_e_gun_advtaser_cyborg.Text;
+        desc = Tt.obj_item_gun_energy_e_gun_advtaser_cyborg__desc.Text;
         can_charge = 0;
         use_cyborg_cell = 1;
     }
@@ -4346,9 +4347,9 @@ public partial class obj_item_gun_energy_temperature : obj_item_gun_energy
     // tg: code/modules/projectiles/guns/energy/special.dm:339
     public obj_item_gun_energy_temperature()
     {
-        name = "temperature gun";
+        name = Tt.obj_item_gun_energy_temperature.Text;
         icon_state = "freezegun";
-        desc = "A gun that changes temperatures. Comes with a collapsible stock.";
+        desc = Tt.obj_item_gun_energy_temperature__desc.Text;
         w_class = 3;
         cell_type = typeof(obj_item_stock_parts_power_store_cell_high);
         pin = null;
@@ -4370,8 +4371,8 @@ public partial class obj_item_gun_energy_temperature_security
     // tg: code/modules/projectiles/guns/energy/special.dm:349
     public obj_item_gun_energy_temperature_security()
     {
-        name = "security temperature gun";
-        desc = "A weapon that can only be used to its full potential by the truly robust.";
+        name = Tt.obj_item_gun_energy_temperature_security.Text;
+        desc = Tt.obj_item_gun_energy_temperature_security__desc.Text;
         pin = typeof(obj_item_firing_pin);
     }
 }
@@ -4383,8 +4384,8 @@ public partial class obj_item_gun_energy_temperature_freeze : obj_item_gun_energ
     // tg: code/modules/projectiles/guns/energy/special.dm:354
     public obj_item_gun_energy_temperature_freeze()
     {
-        name = "cryogenic temperature gun";
-        desc = "A gun that reduces temperatures. Only for those with ice in their veins.";
+        name = Tt.obj_item_gun_energy_temperature_freeze.Text;
+        desc = Tt.obj_item_gun_energy_temperature_freeze__desc.Text;
         pin = typeof(obj_item_firing_pin);
     }
 
@@ -4403,8 +4404,8 @@ public partial class obj_item_gun_energy_alien : obj_item_gun_energy
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:247
     public obj_item_gun_energy_alien()
     {
-        name = "alien pistol";
-        desc = "A complicated gun that fires bursts of high-intensity radiation.";
+        name = Tt.obj_item_gun_energy_alien.Text;
+        desc = Tt.obj_item_gun_energy_alien__desc.Text;
         pin = typeof(obj_item_firing_pin_abductor);
         icon_state = "alienpistol";
         inhand_icon_state = "alienpistol";
@@ -4426,8 +4427,8 @@ public partial class obj_item_gun_energy_event_horizon
     // tg: code/modules/projectiles/guns/energy/beam_rifle.dm:2
     public obj_item_gun_energy_event_horizon()
     {
-        name = Dm.text("\\improper Event Horizon anti-existential beam rifle");
-        desc = "The deranged minds of Nanotrasen, in their great hubris and spite, have birthed forth the definitive conclusion to the arms race. Weaponized black holes, and a platform to deliver them.To look upon this existential maleficence is to know that the pursuit of profit has consigned all life to this pathetic conclusion; the destruction of reality itself.";
+        name = Tt.obj_item_gun_energy_event_horizon.Text;
+        desc = Tt.obj_item_gun_energy_event_horizon__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/energy.dmi");
         icon_state = "esniper";
         inhand_icon_state = null;
@@ -4463,8 +4464,8 @@ public partial class obj_item_gun_energy_disabler
     // tg: code/modules/projectiles/guns/energy/stun.dm:31
     public obj_item_gun_energy_disabler()
     {
-        name = "disabler";
-        desc = "A self-defense weapon that exhausts organic targets, weakening them until they collapse.";
+        name = Tt.obj_item_gun_energy_disabler.Text;
+        desc = Tt.obj_item_gun_energy_disabler__desc.Text;
         icon_state = "disabler";
         inhand_icon_state = null;
         ammo_x_offset = 2;
@@ -4485,8 +4486,8 @@ public partial class obj_item_gun_energy_disabler_smoothbore
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:49
     public obj_item_gun_energy_disabler_smoothbore()
     {
-        name = "smoothbore disabler";
-        desc = "A hand-crafted disabler, using a hard knock on an energy cell to fire the stunner laser. A lack of proper focusing means it has no accuracy whatsoever.";
+        name = Tt.obj_item_gun_energy_disabler_smoothbore.Text;
+        desc = Tt.obj_item_gun_energy_disabler_smoothbore__desc.Text;
         icon_state = "smoothbore";
         shaded_charge = 1;
         charge_sections = 1;
@@ -4510,8 +4511,8 @@ public partial class obj_item_gun_energy_disabler_smoothbore_prime : obj_item_gu
     // tg: code/modules/projectiles/guns/energy/crank_guns.dm:86
     public obj_item_gun_energy_disabler_smoothbore_prime()
     {
-        name = "elite smoothbore disabler";
-        desc = "An enhancement version of the smoothbore disabler pistol. Improved optics and cell type result in good accuracy and the ability to fire twice. The disabler bolts also don't dissipate upon impact with armor, unlike the previous model.";
+        name = Tt.obj_item_gun_energy_disabler_smoothbore_prime.Text;
+        desc = Tt.obj_item_gun_energy_disabler_smoothbore_prime__desc.Text;
         icon_state = "smoothbore_prime";
         charge_sections = 2;
         spread = 0;
@@ -4533,8 +4534,8 @@ public partial class obj_item_gun_energy_disabler_smg
     // tg: code/modules/projectiles/guns/energy/stun.dm:46
     public obj_item_gun_energy_disabler_smg()
     {
-        name = "disabler smg";
-        desc = "An automatic disabler variant, as opposed to the conventional model, boasts a higher ammunition capacity at the cost of slightly reduced beam effectiveness.";
+        name = Tt.obj_item_gun_energy_disabler_smg.Text;
+        desc = Tt.obj_item_gun_energy_disabler_smg__desc.Text;
         icon_state = "disabler_smg";
         shaded_charge = 1;
     }
@@ -4554,8 +4555,8 @@ public partial class obj_item_gun_energy_disabler_cyborg
     // tg: code/modules/projectiles/guns/energy/stun.dm:66
     public obj_item_gun_energy_disabler_cyborg()
     {
-        name = "cyborg disabler";
-        desc = "An integrated disabler that draws from a cyborg's power cell. This weapon contains a limiter to prevent the cyborg's power cell from overheating.";
+        name = Tt.obj_item_gun_energy_disabler_cyborg.Text;
+        desc = Tt.obj_item_gun_energy_disabler_cyborg__desc.Text;
         can_charge = 0;
         use_cyborg_cell = 1;
     }
@@ -4573,8 +4574,8 @@ public partial class obj_item_gun_energy_dueling
     // tg: code/modules/projectiles/guns/energy/dueling.dm:149
     public obj_item_gun_energy_dueling()
     {
-        name = "dueling pistol";
-        desc = "High-tech dueling pistol. Launches chaff and projectile according to preset settings.";
+        name = Tt.obj_item_gun_energy_dueling.Text;
+        desc = Tt.obj_item_gun_energy_dueling__desc.Text;
         icon_state = "dueling_pistol";
         inhand_icon_state = "gun";
         ammo_x_offset = 2;
@@ -4598,8 +4599,8 @@ public partial class obj_item_gun_energy_lasercannon : obj_item_gun_energy
     // tg: code/modules/projectiles/guns/energy/laser.dm:235
     public obj_item_gun_energy_lasercannon()
     {
-        name = "accelerator laser cannon";
-        desc = "An advanced laser cannon that does more damage the farther away the target is.";
+        name = Tt.obj_item_gun_energy_lasercannon.Text;
+        desc = Tt.obj_item_gun_energy_lasercannon__desc.Text;
         icon_state = "lasercannon";
         inhand_icon_state = "laser";
         worn_icon_state = null;
@@ -4628,8 +4629,8 @@ public partial class obj_item_gun_energy_minigun
     // tg: code/modules/projectiles/guns/energy/laser_gatling.dm:87
     public obj_item_gun_energy_minigun()
     {
-        name = "laser gatling gun";
-        desc = "An advanced laser cannon with an incredible rate of fire. Requires a bulky backpack power source to use.";
+        name = Tt.obj_item_gun_energy_minigun.Text;
+        desc = Tt.obj_item_gun_energy_minigun__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/minigun.dmi");
         icon_state = "minigun_spin";
         inhand_icon_state = "minigun";
@@ -4659,8 +4660,8 @@ public partial class obj_item_gun_energy_pulse
     // tg: code/modules/projectiles/guns/energy/pulse.dm:2
     public obj_item_gun_energy_pulse()
     {
-        name = "pulse rifle";
-        desc = "A heavy-duty, multifaceted energy rifle with three modes. Preferred by front-line combat personnel.";
+        name = Tt.obj_item_gun_energy_pulse.Text;
+        desc = Tt.obj_item_gun_energy_pulse__desc.Text;
         icon_state = "pulse";
         inhand_icon_state = null;
         worn_icon_state = null;
@@ -4710,8 +4711,8 @@ public partial class obj_item_gun_energy_pulse_carbine
     // tg: code/modules/projectiles/guns/energy/pulse.dm:41
     public obj_item_gun_energy_pulse_carbine()
     {
-        name = "pulse carbine";
-        desc = "A compact variant of the pulse rifle with less firepower but easier storage.";
+        name = Tt.obj_item_gun_energy_pulse_carbine.Text;
+        desc = Tt.obj_item_gun_energy_pulse_carbine__desc.Text;
         slot_flags = 512;
         w_class = 4;
         icon_state = "pulse_carbine";
@@ -4763,8 +4764,8 @@ public partial class obj_item_gun_energy_pulse_destroyer
     // tg: code/modules/projectiles/guns/energy/pulse.dm:67
     public obj_item_gun_energy_pulse_destroyer()
     {
-        name = "pulse destroyer";
-        desc = "A heavy-duty energy rifle built for pure destruction.";
+        name = Tt.obj_item_gun_energy_pulse_destroyer.Text;
+        desc = Tt.obj_item_gun_energy_pulse_destroyer__desc.Text;
         worn_icon_state = "pulse";
         cell_type = typeof(obj_item_stock_parts_power_store_cell_infinite);
     }
@@ -4784,8 +4785,8 @@ public partial class obj_item_gun_energy_pulse_pistol : obj_item_gun_energy_puls
     // tg: code/modules/projectiles/guns/energy/pulse.dm:77
     public obj_item_gun_energy_pulse_pistol()
     {
-        name = "pulse pistol";
-        desc = "A pulse rifle in an easily concealed handgun package with low capacity.";
+        name = Tt.obj_item_gun_energy_pulse_pistol.Text;
+        desc = Tt.obj_item_gun_energy_pulse_pistol__desc.Text;
         w_class = 2;
         slot_flags = 512;
         icon_state = "pulse_pistol";
@@ -4825,8 +4826,8 @@ public partial class obj_item_gun_energy_pulse_pistol_m1911 : obj_item_gun_energ
     // tg: code/modules/projectiles/guns/energy/pulse.dm:93
     public obj_item_gun_energy_pulse_pistol_m1911()
     {
-        name = Dm.text("\\improper M1911-P");
-        desc = "A compact pulse core in a classic handgun frame for Nanotrasen officers. It's not the size of the gun, it's the size of the hole it puts through people.";
+        name = Tt.obj_item_gun_energy_pulse_pistol_m1911.Text;
+        desc = Tt.obj_item_gun_energy_pulse_pistol_m1911__desc.Text;
         icon_state = "m1911";
         inhand_icon_state = "gun";
         cell_type = typeof(obj_item_stock_parts_power_store_cell_infinite);
@@ -4840,8 +4841,8 @@ public partial class obj_item_gun_energy_ionrifle
     // tg: code/modules/projectiles/guns/energy/special.dm:2
     public obj_item_gun_energy_ionrifle()
     {
-        name = "ion rifle";
-        desc = "A man-portable anti-armor weapon designed to disable mechanical threats at range.";
+        name = Tt.obj_item_gun_energy_ionrifle.Text;
+        desc = Tt.obj_item_gun_energy_ionrifle__desc.Text;
         icon_state = "ionrifle";
         inhand_icon_state = null;
         worn_icon_state = null;
@@ -4868,8 +4869,8 @@ public partial class obj_item_gun_energy_ionrifle_carbine
     // tg: code/modules/projectiles/guns/energy/special.dm:27
     public obj_item_gun_energy_ionrifle_carbine()
     {
-        name = "ion carbine";
-        desc = "The MK.II Prototype Ion Projector is a lightweight carbine version of the larger ion rifle, built to be ergonomic and efficient.";
+        name = Tt.obj_item_gun_energy_ionrifle_carbine.Text;
+        desc = Tt.obj_item_gun_energy_ionrifle_carbine__desc.Text;
         icon_state = "ioncarbine";
         worn_icon_state = "gun";
         w_class = 4;
@@ -4884,8 +4885,8 @@ public partial class obj_item_gun_energy_floragun : obj_item_gun_energy
     // tg: code/modules/projectiles/guns/energy/special.dm:40
     public obj_item_gun_energy_floragun()
     {
-        name = "floral somatoray";
-        desc = "A tool that discharges controlled radiation which induces mutation in plant cells.";
+        name = Tt.obj_item_gun_energy_floragun.Text;
+        desc = Tt.obj_item_gun_energy_floragun__desc.Text;
         icon_state = "flora";
         inhand_icon_state = "gun";
         modifystate = 1;
@@ -4910,8 +4911,8 @@ public partial class obj_item_gun_energy_meteorgun : obj_item_gun_energy
     // tg: code/modules/projectiles/guns/energy/special.dm:52
     public obj_item_gun_energy_meteorgun()
     {
-        name = "meteor gun";
-        desc = "For the love of god, make sure you're aiming this the right way!";
+        name = Tt.obj_item_gun_energy_meteorgun.Text;
+        desc = Tt.obj_item_gun_energy_meteorgun__desc.Text;
         icon_state = "meteor_gun";
         inhand_icon_state = "c20r";
         w_class = 4;
@@ -4936,8 +4937,8 @@ public partial class obj_item_gun_energy_meteorgun_pen : obj_item_gun_energy_met
     // tg: code/modules/projectiles/guns/energy/special.dm:64
     public obj_item_gun_energy_meteorgun_pen()
     {
-        name = "meteor pen";
-        desc = "The pen is mightier than the sword.";
+        name = Tt.obj_item_gun_energy_meteorgun_pen.Text;
+        desc = Tt.obj_item_gun_energy_meteorgun_pen__desc.Text;
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "pen";
         inhand_icon_state = "pen";
@@ -4956,8 +4957,8 @@ public partial class obj_item_gun_energy_mindflayer : obj_item_gun_energy
     // tg: code/modules/projectiles/guns/energy/special.dm:76
     public obj_item_gun_energy_mindflayer()
     {
-        name = Dm.text("\\improper Mind Flayer");
-        desc = "A prototype weapon recovered from the ruins of Research-Station Epsilon.";
+        name = Tt.obj_item_gun_energy_mindflayer.Text;
+        desc = Tt.obj_item_gun_energy_mindflayer__desc.Text;
         icon_state = "xray";
         w_class = 4;
         inhand_icon_state = null;
@@ -4979,8 +4980,8 @@ public partial class obj_item_gun_energy_plasmacutter
     // tg: code/modules/projectiles/guns/energy/special.dm:88
     public obj_item_gun_energy_plasmacutter()
     {
-        name = "plasma cutter";
-        desc = "A mining tool capable of expelling concentrated plasma bursts. You could use it to cut limbs off xenos! Or, you know, mine stuff.";
+        name = Tt.obj_item_gun_energy_plasmacutter.Text;
+        desc = Tt.obj_item_gun_energy_plasmacutter__desc.Text;
         icon_state = "plasmacutter";
         inhand_icon_state = "plasmacutter";
         obj_flags = 4096;
@@ -5012,7 +5013,7 @@ public partial class obj_item_gun_energy_plasmacutter_adv : obj_item_gun_energy_
     // tg: code/modules/projectiles/guns/energy/special.dm:196
     public obj_item_gun_energy_plasmacutter_adv()
     {
-        name = "advanced plasma cutter";
+        name = Tt.obj_item_gun_energy_plasmacutter_adv.Text;
         icon_state = "adv_plasmacutter";
         inhand_icon_state = "adv_plasmacutter";
         force = 15;
@@ -5038,8 +5039,8 @@ public partial class obj_item_gun_energy_wormhole_projector
     // tg: code/modules/projectiles/guns/energy/special.dm:207
     public obj_item_gun_energy_wormhole_projector()
     {
-        name = "bluespace wormhole projector";
-        desc = "A projector that emits high density quantum-coupled bluespace beams. Requires a bluespace anomaly core to function. Fits in a bag.";
+        name = Tt.obj_item_gun_energy_wormhole_projector.Text;
+        desc = Tt.obj_item_gun_energy_wormhole_projector__desc.Text;
         can_select = 0;
         w_class = 3;
         inhand_icon_state = null;
@@ -5076,8 +5077,8 @@ public partial class obj_item_gun_energy_printer
     // tg: code/modules/projectiles/guns/energy/special.dm:323
     public obj_item_gun_energy_printer()
     {
-        name = "cyborg lmg";
-        desc = "An LMG that fires 3D-printed flechettes. They are slowly resupplied using the cyborg's internal power source.";
+        name = Tt.obj_item_gun_energy_printer.Text;
+        desc = Tt.obj_item_gun_energy_printer__desc.Text;
         icon_state = "l6_cyborg";
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         cell_type = typeof(obj_item_stock_parts_power_store_cell_secborg);
@@ -5103,8 +5104,8 @@ public partial class obj_item_gun_energy_gravity_gun
     // tg: code/modules/projectiles/guns/energy/special.dm:360
     public obj_item_gun_energy_gravity_gun()
     {
-        name = "one-point gravitational manipulator";
-        desc = "An experimental, multi-mode device that fires bolts of Zero-Point Energy, causing local distortions in gravity. Requires a gravitational anomaly core to function.";
+        name = Tt.obj_item_gun_energy_gravity_gun.Text;
+        desc = Tt.obj_item_gun_energy_gravity_gun__desc.Text;
         w_class = 4;
         inhand_icon_state = "gravity_gun";
         icon_state = "gravity_gun";
@@ -5130,13 +5131,13 @@ public partial class obj_item_gun_energy_tesla_cannon
     // tg: code/modules/projectiles/guns/energy/special.dm:408
     public obj_item_gun_energy_tesla_cannon()
     {
-        name = "tesla cannon";
+        name = Tt.obj_item_gun_energy_tesla_cannon.Text;
         icon = Dm.resource("icons/obj/weapons/guns/wide_guns.dmi");
         icon_state = "tesla";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/64x_guns_left.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/64x_guns_right.dmi");
         inhand_icon_state = null;
-        desc = "A high voltage flux projector prototype created using the latest advancements in the anomaly science.\n\nThe anomalous nature of the flux core allows the tesla arc to be guided from the electrode to the target without being diverted to stray conductors outside the target field.";
+        desc = Tt.obj_item_gun_energy_tesla_cannon__desc.Text;
         pixel_w = -8;
         base_pixel_w = -8;
         pixel_z = 0;
@@ -5170,8 +5171,8 @@ public partial class obj_item_gun_energy_marksman_revolver
     // tg: code/modules/projectiles/guns/energy/special.dm:465
     public obj_item_gun_energy_marksman_revolver()
     {
-        name = "marksman revolver";
-        desc = "Uses electric pulses to fire microscopic pieces of metal at incredibly high speeds. Alternate fire flips a coin that can be targeted for extra firepower.";
+        name = Tt.obj_item_gun_energy_marksman_revolver.Text;
+        desc = Tt.obj_item_gun_energy_marksman_revolver__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "revolver";
         fire_sound = Dm.resource("sound/items/weapons/gun/revolver/shot_alt.ogg");
@@ -5193,8 +5194,8 @@ public partial class obj_item_gun_energy_photon
     // tg: code/modules/projectiles/guns/energy/special.dm:527
     public obj_item_gun_energy_photon()
     {
-        name = "photon cannon";
-        desc = "A competitive design to the tesla cannon, that instead of charging latent electrons, releases energy into photons. Eye protection is recommended.";
+        name = Tt.obj_item_gun_energy_photon.Text;
+        desc = Tt.obj_item_gun_energy_photon__desc.Text;
         icon_state = "photon";
         inhand_icon_state = "tesla";
         fire_sound = Dm.resource("sound/items/weapons/lasercannonfire.ogg");
@@ -5222,8 +5223,8 @@ public partial class obj_item_gun_energy_taser : obj_item_gun_energy
     // tg: code/modules/projectiles/guns/energy/stun.dm:2
     public obj_item_gun_energy_taser()
     {
-        name = "taser gun";
-        desc = "A low-capacity, energy-based stun gun used by security teams to subdue targets at range.";
+        name = Tt.obj_item_gun_energy_taser.Text;
+        desc = Tt.obj_item_gun_energy_taser__desc.Text;
         icon_state = "taser";
         inhand_icon_state = null;
         light_color = "#E1E17D";
@@ -5245,8 +5246,8 @@ public partial class obj_item_gun_energy_wiremod_gun
     // tg: code/modules/wiremod/shell/gun.dm:7
     public obj_item_gun_energy_wiremod_gun()
     {
-        name = "circuit gun";
-        desc = "A gun that fires projectiles able to control circuitry. It can recharge using power from an attached circuit.";
+        name = Tt.obj_item_gun_energy_wiremod_gun.Text;
+        desc = Tt.obj_item_gun_energy_wiremod_gun__desc.Text;
         icon = Dm.resource("icons/obj/science/circuits.dmi");
         icon_state = "setup_gun";
         cell_type = typeof(obj_item_stock_parts_power_store_cell_emproof_wiremod_gun);
@@ -5285,8 +5286,8 @@ public partial class obj_item_gun_magic
     // tg: code/modules/projectiles/guns/magic.dm:2
     public obj_item_gun_magic()
     {
-        name = "staff of nothing";
-        desc = "This staff is boring to watch because even though it came first you've seen everything it can do in other staves for years.";
+        name = Tt.obj_item_gun_magic.Text;
+        desc = Tt.obj_item_gun_magic__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/magic.dmi");
         icon_state = "staffofnothing";
         inhand_icon_state = "staff";
@@ -5310,8 +5311,8 @@ public partial class obj_item_gun_magic_tentacle
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:286
     public obj_item_gun_magic_tentacle()
     {
-        name = "tentacle";
-        desc = "A fleshy tentacle that can stretch out and grab things or people.";
+        name = Tt.obj_item_gun_magic_tentacle.Text;
+        desc = Tt.obj_item_gun_magic_tentacle__desc.Text;
         icon = Dm.resource("icons/obj/weapons/changeling_items.dmi");
         icon_state = "tentacle";
         inhand_icon_state = "tentacle";
@@ -5345,8 +5346,8 @@ public partial class obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wand.dm:2
     public obj_item_gun_magic_wand()
     {
-        name = "wand";
-        desc = "You shouldn't have this.";
+        name = Tt.obj_item_gun_magic_wand.Text;
+        desc = Tt.obj_item_gun_magic_wand__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_magic);
         icon_state = "nothingwand";
         worn_icon = null;
@@ -5368,8 +5369,8 @@ public partial class obj_item_gun_magic_wand_arcane_barrage
     // tg: code/modules/projectiles/guns/magic/arcane_barrage.dm:2
     public obj_item_gun_magic_wand_arcane_barrage()
     {
-        name = "arcane barrage";
-        desc = "Pew Pew Pew.";
+        name = Tt.obj_item_gun_magic_wand_arcane_barrage.Text;
+        desc = Tt.obj_item_gun_magic_wand_arcane_barrage__desc.Text;
         fire_sound = Dm.resource("sound/items/weapons/emitter.ogg");
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "arcane_barrage";
@@ -5394,8 +5395,8 @@ public partial class obj_item_gun_magic_wand_arcane_barrage_blood : obj_item_gun
     // tg: code/modules/antagonists/cult/cult_items.dm:921
     public obj_item_gun_magic_wand_arcane_barrage_blood()
     {
-        name = "blood bolt barrage";
-        desc = "Blood for blood.";
+        name = Tt.obj_item_gun_magic_wand_arcane_barrage_blood.Text;
+        desc = Tt.obj_item_gun_magic_wand_arcane_barrage_blood__desc.Text;
         color = "#ff0000";
         ammo_type = typeof(obj_item_ammo_casing_magic_arcane_barrage_blood);
         fire_sound = Dm.resource("sound/effects/magic/wand_teleport.ogg");
@@ -5409,8 +5410,8 @@ public partial class obj_item_gun_magic_wand_fireball
     // tg: code/modules/projectiles/guns/magic/wand.dm:306
     public obj_item_gun_magic_wand_fireball()
     {
-        name = "wand of fireball";
-        desc = "This wand shoots scorching balls of fire that explode into destructive flames.";
+        name = Tt.obj_item_gun_magic_wand_fireball.Text;
+        desc = Tt.obj_item_gun_magic_wand_fireball__desc.Text;
         school = "evocation";
         fire_sound = Dm.resource("sound/effects/magic/fireball.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_fireball);
@@ -5427,8 +5428,8 @@ public partial class obj_item_gun_magic_wand_fireball_inert : obj_item_gun_magic
     // tg: code/modules/awaymissions/cold_stuff.dm:28
     public obj_item_gun_magic_wand_fireball_inert()
     {
-        name = "weakened wand of fireball";
-        desc = "This wand shoots scorching balls of fire that explode into destructive flames. The years of the cold have weakened the magic inside the wand.";
+        name = Tt.obj_item_gun_magic_wand_fireball_inert.Text;
+        desc = Tt.obj_item_gun_magic_wand_fireball_inert__desc.Text;
         max_charges = 4;
     }
 }
@@ -5440,8 +5441,8 @@ public partial class obj_item_gun_magic_wand_resurrection
     // tg: code/modules/projectiles/guns/magic/wand.dm:113
     public obj_item_gun_magic_wand_resurrection()
     {
-        name = "wand of healing";
-        desc = "This wand uses healing magics to heal and revive. They are rarely utilized within the Wizard Federation for some reason.";
+        name = Tt.obj_item_gun_magic_wand_resurrection.Text;
+        desc = Tt.obj_item_gun_magic_wand_resurrection__desc.Text;
         school = "restoration";
         ammo_type = typeof(obj_item_ammo_casing_magic_heal);
         fire_sound = Dm.resource("sound/effects/magic/staff_healing.ogg");
@@ -5458,8 +5459,8 @@ public partial class obj_item_gun_magic_wand_resurrection_inert : obj_item_gun_m
     // tg: code/modules/awaymissions/cold_stuff.dm:33
     public obj_item_gun_magic_wand_resurrection_inert()
     {
-        name = "weakened wand of healing";
-        desc = "This wand uses healing magics to heal and revive. The years of the cold have weakened the magic inside the wand.";
+        name = Tt.obj_item_gun_magic_wand_resurrection_inert.Text;
+        desc = Tt.obj_item_gun_magic_wand_resurrection_inert__desc.Text;
         max_charges = 5;
     }
 }
@@ -5471,7 +5472,7 @@ public partial class obj_item_gun_magic_wand_resurrection_debug : obj_item_gun_m
     // tg: code/modules/projectiles/guns/magic/wand.dm:148
     public obj_item_gun_magic_wand_resurrection_debug()
     {
-        desc = "Is it possible for something to be even more powerful than regular magic? This wand is.";
+        desc = Tt.obj_item_gun_magic_wand_resurrection_debug__desc.Text;
         max_charges = 500;
         variable_charges = 0;
         self_charging = 1;
@@ -5486,8 +5487,8 @@ public partial class obj_item_gun_magic_wand_death
     // tg: code/modules/projectiles/guns/magic/wand.dm:71
     public obj_item_gun_magic_wand_death()
     {
-        name = "wand of death";
-        desc = "This deadly wand overwhelms the victim's body with pure energy, slaying them without fail.";
+        name = Tt.obj_item_gun_magic_wand_death.Text;
+        desc = Tt.obj_item_gun_magic_wand_death__desc.Text;
         school = "necromancy";
         fire_sound = Dm.resource("sound/effects/magic/wandodeath.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_death);
@@ -5504,7 +5505,7 @@ public partial class obj_item_gun_magic_wand_death_debug : obj_item_gun_magic_wa
     // tg: code/modules/projectiles/guns/magic/wand.dm:104
     public obj_item_gun_magic_wand_death_debug()
     {
-        desc = "In some obscure circles, this is known as the 'cloning tester's friend'.";
+        desc = Tt.obj_item_gun_magic_wand_death_debug__desc.Text;
         max_charges = 500;
         variable_charges = 0;
         self_charging = 1;
@@ -5519,8 +5520,8 @@ public partial class obj_item_gun_magic_wand_polymorph
     // tg: code/modules/projectiles/guns/magic/wand.dm:156
     public obj_item_gun_magic_wand_polymorph()
     {
-        name = "wand of polymorph";
-        desc = "This wand is attuned to chaos and will radically alter the victim's form.";
+        name = Tt.obj_item_gun_magic_wand_polymorph.Text;
+        desc = Tt.obj_item_gun_magic_wand_polymorph__desc.Text;
         school = "transmutation";
         ammo_type = typeof(obj_item_ammo_casing_magic_change);
         icon_state = "polywand";
@@ -5537,8 +5538,8 @@ public partial class obj_item_gun_magic_wand_teleport
     // tg: code/modules/projectiles/guns/magic/wand.dm:187
     public obj_item_gun_magic_wand_teleport()
     {
-        name = "wand of teleportation";
-        desc = "This wand will wrench targets through space and time to move them somewhere else.";
+        name = Tt.obj_item_gun_magic_wand_teleport.Text;
+        desc = Tt.obj_item_gun_magic_wand_teleport__desc.Text;
         school = "translocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_teleport);
         fire_sound = Dm.resource("sound/effects/magic/wand_teleport.ogg");
@@ -5556,8 +5557,8 @@ public partial class obj_item_gun_magic_wand_safety
     // tg: code/modules/projectiles/guns/magic/wand.dm:233
     public obj_item_gun_magic_wand_safety()
     {
-        name = "wand of safety";
-        desc = "This wand will use the lightest of bluespace currents to gently place the target somewhere safe.";
+        name = Tt.obj_item_gun_magic_wand_safety.Text;
+        desc = Tt.obj_item_gun_magic_wand_safety__desc.Text;
         school = "translocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_safety);
         fire_sound = Dm.resource("sound/effects/magic/wand_teleport.ogg");
@@ -5575,7 +5576,7 @@ public partial class obj_item_gun_magic_wand_safety_debug : obj_item_gun_magic_w
     // tg: code/modules/projectiles/guns/magic/wand.dm:259
     public obj_item_gun_magic_wand_safety_debug()
     {
-        desc = "This wand has 'find_safe_turf()' engraved into its blue wood. Perhaps it's a secret message?";
+        desc = Tt.obj_item_gun_magic_wand_safety_debug__desc.Text;
         max_charges = 500;
         variable_charges = 0;
         self_charging = 1;
@@ -5590,8 +5591,8 @@ public partial class obj_item_gun_magic_wand_door
     // tg: code/modules/projectiles/guns/magic/wand.dm:268
     public obj_item_gun_magic_wand_door()
     {
-        name = "wand of door creation";
-        desc = "This particular wand can create doors in any wall for the unscrupulous wizard who shuns teleportation magics.";
+        name = Tt.obj_item_gun_magic_wand_door.Text;
+        desc = Tt.obj_item_gun_magic_wand_door__desc.Text;
         school = "transmutation";
         ammo_type = typeof(obj_item_ammo_casing_magic_door);
         icon_state = "doorwand";
@@ -5609,8 +5610,8 @@ public partial class obj_item_gun_magic_wand_nothing
     // tg: code/modules/projectiles/guns/magic/wand.dm:322
     public obj_item_gun_magic_wand_nothing()
     {
-        name = "wand of nothing";
-        desc = "It's not just a stick, it's a MAGIC stick?";
+        name = Tt.obj_item_gun_magic_wand_nothing.Text;
+        desc = Tt.obj_item_gun_magic_wand_nothing__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_magic_nothing);
     }
 }
@@ -5622,8 +5623,8 @@ public partial class obj_item_gun_magic_wand_nothing_fake_resurrection
     // tg: code/modules/projectiles/guns/magic/wand.dm:371
     public obj_item_gun_magic_wand_nothing_fake_resurrection()
     {
-        name = "holy staff";
-        desc = "It's just a fancy staff so that holy clerics and priests look cool. What? You didn't think someone would leave a REAL magic artifact with a snowman out in the cold, did you?";
+        name = Tt.obj_item_gun_magic_wand_nothing_fake_resurrection.Text;
+        desc = Tt.obj_item_gun_magic_wand_nothing_fake_resurrection__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_healing.ogg");
         icon_state = "revivewand";
         base_icon_state = "revivewand";
@@ -5638,8 +5639,8 @@ public partial class obj_item_gun_magic_wand_disabler : obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wand.dm:328
     public obj_item_gun_magic_wand_disabler()
     {
-        name = "wand of non harmful incapasitation";
-        desc = "One of those magic wands you can buy from a costume vendor, this one however is not entirely useless, funny.";
+        name = Tt.obj_item_gun_magic_wand_disabler.Text;
+        desc = Tt.obj_item_gun_magic_wand_disabler__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_energy_disabler_smoothbore);
         self_charging = 1;
     }
@@ -5652,8 +5653,8 @@ public partial class obj_item_gun_magic_wand_missile : obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wand.dm:336
     public obj_item_gun_magic_wand_missile()
     {
-        name = "wand of MISSILE";
-        desc = "One of those magic wands you can buy from a costume vendor, this one however has a bunch of explosion/missile launcher stickers on it, its also obviously painted red.";
+        name = Tt.obj_item_gun_magic_wand_missile.Text;
+        desc = Tt.obj_item_gun_magic_wand_missile__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_rocket_heap);
         color = "#FF0000";
     }
@@ -5666,8 +5667,8 @@ public partial class obj_item_gun_magic_wand_arrow : obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wand.dm:344
     public obj_item_gun_magic_wand_arrow()
     {
-        name = "AWSOME WAND OF BULLET MURDER";
-        desc = "What the fuck? it looks like one of those wands that you buy from the costume vendor but it has a sticker on it that says 'AWSOME WAND OF BULLET MURDER'";
+        name = Tt.obj_item_gun_magic_wand_arrow.Text;
+        desc = Tt.obj_item_gun_magic_wand_arrow__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_arrow);
     }
 }
@@ -5679,8 +5680,8 @@ public partial class obj_item_gun_magic_wand_anti_tank : obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wand.dm:351
     public obj_item_gun_magic_wand_anti_tank()
     {
-        name = "wand of tank shell";
-        desc = "One of those magic wands you can buy from a costume vendor, this one reaks of gunpowder and has a different aura however, be careful where you aim this";
+        name = Tt.obj_item_gun_magic_wand_anti_tank.Text;
+        desc = Tt.obj_item_gun_magic_wand_anti_tank__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_mm20x138);
         self_charging = 1;
     }
@@ -5693,8 +5694,8 @@ public partial class obj_item_gun_magic_wand_shrink
     // tg: code/modules/projectiles/guns/magic/wand.dm:383
     public obj_item_gun_magic_wand_shrink()
     {
-        name = "wand of shrinking";
-        desc = "Feel the tiny eldritch terror of an itty... bitty... head!";
+        name = Tt.obj_item_gun_magic_wand_shrink.Text;
+        desc = Tt.obj_item_gun_magic_wand_shrink__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_magic_shrink_wand);
         icon_state = "shrinkwand";
         base_icon_state = "shrinkwand";
@@ -5712,8 +5713,8 @@ public partial class obj_item_gun_magic_wand_animate
     // tg: code/modules/projectiles/guns/magic/wands/wand_animate.dm:4
     public obj_item_gun_magic_wand_animate()
     {
-        name = "wand of animation";
-        desc = "This wand is attuned to life and will animate effected objects into destructive servants.";
+        name = Tt.obj_item_gun_magic_wand_animate.Text;
+        desc = Tt.obj_item_gun_magic_wand_animate__desc.Text;
         school = "evocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_animate);
         icon_state = "animatewand";
@@ -5730,8 +5731,8 @@ public partial class obj_item_gun_magic_wand_babel
     // tg: code/modules/projectiles/guns/magic/wands/wand_babel.dm:5
     public obj_item_gun_magic_wand_babel()
     {
-        name = "rod of babel";
-        desc = "The incredible power of this wand causes victims to forget all of the languages they know, and learn a new one.";
+        name = Tt.obj_item_gun_magic_wand_babel.Text;
+        desc = Tt.obj_item_gun_magic_wand_babel__desc.Text;
         school = "transmutation";
         ammo_type = typeof(obj_item_ammo_casing_magic_babel);
         icon_state = "babelwand";
@@ -5748,8 +5749,8 @@ public partial class obj_item_gun_magic_wand_bald
     // tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:3
     public obj_item_gun_magic_wand_bald()
     {
-        name = "shearing rod";
-        desc = "A wand commonly used in wizard collegiate hazing, renders victims bald or draws significant attention to their baldness.";
+        name = Tt.obj_item_gun_magic_wand_bald.Text;
+        desc = Tt.obj_item_gun_magic_wand_bald__desc.Text;
         school = "transmutation";
         ammo_type = typeof(obj_item_ammo_casing_magic_bald);
         icon_state = "shavingwand";
@@ -5766,8 +5767,8 @@ public partial class obj_item_gun_magic_wand_booze
     // tg: code/modules/projectiles/guns/magic/wands/wand_booze.dm:7
     public obj_item_gun_magic_wand_booze()
     {
-        name = "party wand";
-        desc = "A wand which fills its target with copious amounts of alcohol. Use in moderation, unless you are trying to give someone liver damage.";
+        name = Tt.obj_item_gun_magic_wand_booze.Text;
+        desc = Tt.obj_item_gun_magic_wand_booze__desc.Text;
         school = "conjuration";
         ammo_type = typeof(obj_item_ammo_casing_magic_booze);
         icon_state = "beerwand";
@@ -5784,8 +5785,8 @@ public partial class obj_item_gun_magic_wand_freeze
     // tg: code/modules/projectiles/guns/magic/wands/wand_freeze.dm:5
     public obj_item_gun_magic_wand_freeze()
     {
-        name = "wand of ice";
-        desc = "The chilling power of this wand will stop your enemies in their tracks.";
+        name = Tt.obj_item_gun_magic_wand_freeze.Text;
+        desc = Tt.obj_item_gun_magic_wand_freeze__desc.Text;
         school = "evocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_freeze);
         icon_state = "icewand";
@@ -5802,8 +5803,8 @@ public partial class obj_item_gun_magic_wand_hallucination
     // tg: code/modules/projectiles/guns/magic/wands/wand_hallucination.dm:28
     public obj_item_gun_magic_wand_hallucination()
     {
-        name = "wand of chaos";
-        desc = "A wand which spits bolts of hallucinogenic magic which can do almost anything, or at least make the victim think so.";
+        name = Tt.obj_item_gun_magic_wand_hallucination.Text;
+        desc = Tt.obj_item_gun_magic_wand_hallucination__desc.Text;
         school = "forbidden";
         ammo_type = typeof(obj_item_ammo_casing_magic_hallucination);
         icon_state = "chaoswand";
@@ -5820,8 +5821,8 @@ public partial class obj_item_gun_magic_wand_levitate
     // tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:5
     public obj_item_gun_magic_wand_levitate()
     {
-        name = "lifting rod";
-        desc = "The power of this rod lifts living creatures off the ground, potentially leaving them unable to move.";
+        name = Tt.obj_item_gun_magic_wand_levitate.Text;
+        desc = Tt.obj_item_gun_magic_wand_levitate__desc.Text;
         school = "translocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_levitate);
         icon_state = "gravwand";
@@ -5838,8 +5839,8 @@ public partial class obj_item_gun_magic_wand_pax
     // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:5
     public obj_item_gun_magic_wand_pax()
     {
-        name = "rod of compassion";
-        desc = "A wand which supernaturally connects victim and target, which renders both unable to fight and makes them feel a little better.";
+        name = Tt.obj_item_gun_magic_wand_pax.Text;
+        desc = Tt.obj_item_gun_magic_wand_pax__desc.Text;
         school = "restoration";
         ammo_type = typeof(obj_item_ammo_casing_magic_pax);
         icon_state = "peacewand";
@@ -5856,8 +5857,8 @@ public partial class obj_item_gun_magic_wand_pizza
     // tg: code/modules/projectiles/guns/magic/wands/wand_pizza.dm:5
     public obj_item_gun_magic_wand_pizza()
     {
-        name = "wand of snacking";
-        desc = "The incredible power of this wand transforms certain objects and surfaces into edible pizza.";
+        name = Tt.obj_item_gun_magic_wand_pizza.Text;
+        desc = Tt.obj_item_gun_magic_wand_pizza__desc.Text;
         school = "transmutation";
         ammo_type = typeof(obj_item_ammo_casing_magic_pizza);
         icon_state = "pizzawand";
@@ -5874,8 +5875,8 @@ public partial class obj_item_gun_magic_wand_plague
     // tg: code/modules/projectiles/guns/magic/wands/wand_plague.dm:3
     public obj_item_gun_magic_wand_plague()
     {
-        name = "pestilent wand";
-        desc = "A vile implement which forces its victims' bodies to disgorge frogs and insects.";
+        name = Tt.obj_item_gun_magic_wand_plague.Text;
+        desc = Tt.obj_item_gun_magic_wand_plague__desc.Text;
         school = "conjuration";
         ammo_type = typeof(obj_item_ammo_casing_magic_plague);
         icon_state = "plaguewand";
@@ -5892,8 +5893,8 @@ public partial class obj_item_gun_magic_wand_prank
     // tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:5
     public obj_item_gun_magic_wand_prank()
     {
-        name = "wand of pratfalls";
-        desc = "A comedy wand which is sure to get a laugh out of you, if not its victims.";
+        name = Tt.obj_item_gun_magic_wand_prank.Text;
+        desc = Tt.obj_item_gun_magic_wand_prank__desc.Text;
         school = "conjuration";
         ammo_type = typeof(obj_item_ammo_casing_magic_prank);
         icon_state = "bananawand";
@@ -5910,8 +5911,8 @@ public partial class obj_item_gun_magic_wand_rebel
     // tg: code/modules/projectiles/guns/magic/wands/wand_rebel.dm:6
     public obj_item_gun_magic_wand_rebel()
     {
-        name = "wand of rebellion";
-        desc = "The dark power of this wand turns the victim's body against itself.";
+        name = Tt.obj_item_gun_magic_wand_rebel.Text;
+        desc = Tt.obj_item_gun_magic_wand_rebel__desc.Text;
         school = "necromancy";
         ammo_type = typeof(obj_item_ammo_casing_magic_rebellion);
         icon_state = "necrowand";
@@ -5928,8 +5929,8 @@ public partial class obj_item_gun_magic_wand_repulse
     // tg: code/modules/projectiles/guns/magic/wands/wand_repulse.dm:7
     public obj_item_gun_magic_wand_repulse()
     {
-        name = "rod of repulsion";
-        desc = "A wand which blasts things away from you.";
+        name = Tt.obj_item_gun_magic_wand_repulse.Text;
+        desc = Tt.obj_item_gun_magic_wand_repulse__desc.Text;
         school = "translocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_repulse);
         icon_state = "repulsionwand";
@@ -5946,8 +5947,8 @@ public partial class obj_item_gun_magic_wand_swap
     // tg: code/modules/projectiles/guns/magic/wands/wand_swap.dm:5
     public obj_item_gun_magic_wand_swap()
     {
-        name = "switching rod";
-        desc = "Exchanges the position of the wielder and an unanchored object they point at.";
+        name = Tt.obj_item_gun_magic_wand_swap.Text;
+        desc = Tt.obj_item_gun_magic_wand_swap__desc.Text;
         school = "translocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_swap);
         icon_state = "swapwand";
@@ -5964,8 +5965,8 @@ public partial class obj_item_gun_magic_wand_tentacles
     // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:7
     public obj_item_gun_magic_wand_tentacles()
     {
-        name = "restraining rod";
-        desc = "This wriggling wand binds its victims in a place for a time, although it doesn't stop them from shooting back.";
+        name = Tt.obj_item_gun_magic_wand_tentacles.Text;
+        desc = Tt.obj_item_gun_magic_wand_tentacles__desc.Text;
         school = "conjuration";
         ammo_type = typeof(obj_item_ammo_casing_magic_tentacle_staff);
         icon_state = "tentawand";
@@ -5982,8 +5983,8 @@ public partial class obj_item_gun_magic_wand_zap
     // tg: code/modules/projectiles/guns/magic/wands/wand_zap.dm:5
     public obj_item_gun_magic_wand_zap()
     {
-        name = "wand of zapping";
-        desc = "This wand overloads the nerves of your enemies with potent lightning.";
+        name = Tt.obj_item_gun_magic_wand_zap.Text;
+        desc = Tt.obj_item_gun_magic_wand_zap__desc.Text;
         school = "evocation";
         ammo_type = typeof(obj_item_ammo_casing_magic_zap);
         icon_state = "teslawand";
@@ -6023,8 +6024,8 @@ public partial class obj_item_gun_magic_staff_change
     // tg: code/modules/projectiles/guns/magic/staff.dm:40
     public obj_item_gun_magic_staff_change()
     {
-        name = "staff of change";
-        desc = "An artefact that spits bolts of coruscating energy which cause the target's very form to reshape itself.";
+        name = Tt.obj_item_gun_magic_staff_change.Text;
+        desc = Tt.obj_item_gun_magic_staff_change__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_change.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_change);
         icon_state = "staffofchange";
@@ -6051,8 +6052,8 @@ public partial class obj_item_gun_magic_staff_animate
     // tg: code/modules/projectiles/guns/magic/staff.dm:83
     public obj_item_gun_magic_staff_animate()
     {
-        name = "staff of animation";
-        desc = "An artefact that spits bolts of life-force which causes objects which are hit by it to animate and come to life! This magic doesn't affect machines.";
+        name = Tt.obj_item_gun_magic_staff_animate.Text;
+        desc = Tt.obj_item_gun_magic_staff_animate__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_animation.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_animate);
         icon_state = "staffofanimation";
@@ -6070,8 +6071,8 @@ public partial class obj_item_gun_magic_staff_healing
     // tg: code/modules/projectiles/guns/magic/staff.dm:128
     public obj_item_gun_magic_staff_healing()
     {
-        name = "staff of healing";
-        desc = "An artefact that spits bolts of restoring magic which can remove ailments of all kinds and even raise the dead.";
+        name = Tt.obj_item_gun_magic_staff_healing.Text;
+        desc = Tt.obj_item_gun_magic_staff_healing__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_healing.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_heal);
         icon_state = "staffofhealing";
@@ -6100,8 +6101,8 @@ public partial class obj_item_gun_magic_staff_chaos
     // tg: code/modules/projectiles/guns/magic/staff.dm:184
     public obj_item_gun_magic_staff_chaos()
     {
-        name = "staff of chaos";
-        desc = "An artefact that spits bolts of chaotic magic that can potentially do anything.";
+        name = Tt.obj_item_gun_magic_staff_chaos.Text;
+        desc = Tt.obj_item_gun_magic_staff_chaos__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_chaos.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_chaos);
         icon_state = "staffofchaos";
@@ -6138,8 +6139,8 @@ public partial class obj_item_gun_magic_staff_chaos_true_wabbajack
     // tg: code/modules/projectiles/guns/magic/staff.dm:262
     public obj_item_gun_magic_staff_chaos_true_wabbajack()
     {
-        name = Dm.text("\\proper Wabbajack");
-        desc = "If there is some deity out there, they've definitely skipped their psych appointment before creating this.";
+        name = Tt.obj_item_gun_magic_staff_chaos_true_wabbajack.Text;
+        desc = Tt.obj_item_gun_magic_staff_chaos_true_wabbajack__desc.Text;
         icon_state = "the_wabbajack";
         inhand_icon_state = "the_wabbajack";
         resistance_flags = 115;
@@ -6156,8 +6157,8 @@ public partial class obj_item_gun_magic_staff_door
     // tg: code/modules/projectiles/guns/magic/staff.dm:297
     public obj_item_gun_magic_staff_door()
     {
-        name = "staff of door creation";
-        desc = "An artefact that spits bolts of transformative magic that can create doors in walls.";
+        name = Tt.obj_item_gun_magic_staff_door.Text;
+        desc = Tt.obj_item_gun_magic_staff_door__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_door.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_door);
         icon_state = "staffofdoor";
@@ -6176,8 +6177,8 @@ public partial class obj_item_gun_magic_staff_honk
     // tg: code/modules/projectiles/guns/magic/staff.dm:322
     public obj_item_gun_magic_staff_honk()
     {
-        name = "staff of the honkmother";
-        desc = "Honk.";
+        name = Tt.obj_item_gun_magic_staff_honk.Text;
+        desc = Tt.obj_item_gun_magic_staff_honk__desc.Text;
         fire_sound = Dm.resource("sound/items/airhorn/airhorn.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_honk);
         icon_state = "honker";
@@ -6195,8 +6196,8 @@ public partial class obj_item_gun_magic_staff_spellblade
     // tg: code/modules/projectiles/guns/magic/staff.dm:344
     public obj_item_gun_magic_staff_spellblade()
     {
-        name = "spellblade";
-        desc = "A deadly combination of laziness and bloodlust, this blade allows the user to dismember their enemies without all the hard work of actually swinging the sword.";
+        name = Tt.obj_item_gun_magic_staff_spellblade.Text;
+        desc = Tt.obj_item_gun_magic_staff_spellblade__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/fireball.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_spellblade);
         icon_state = "spellblade";
@@ -6222,8 +6223,8 @@ public partial class obj_item_gun_magic_staff_locker
     // tg: code/modules/projectiles/guns/magic/staff.dm:389
     public obj_item_gun_magic_staff_locker()
     {
-        name = "staff of the locker";
-        desc = "An artefact that expels encapsulating bolts, for incapacitating thy enemy.";
+        name = Tt.obj_item_gun_magic_staff_locker.Text;
+        desc = Tt.obj_item_gun_magic_staff_locker__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_change.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_locker);
         icon_state = "locker";
@@ -6242,8 +6243,8 @@ public partial class obj_item_gun_magic_staff_flying
     // tg: code/modules/projectiles/guns/magic/staff.dm:410
     public obj_item_gun_magic_staff_flying()
     {
-        name = "staff of flying";
-        desc = "An artefact that spits bolts of graceful magic that can make something fly.";
+        name = Tt.obj_item_gun_magic_staff_flying.Text;
+        desc = Tt.obj_item_gun_magic_staff_flying__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_healing.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_flying);
         icon_state = "staffofflight";
@@ -6260,8 +6261,8 @@ public partial class obj_item_gun_magic_staff_babel
     // tg: code/modules/projectiles/guns/magic/staff.dm:427
     public obj_item_gun_magic_staff_babel()
     {
-        name = "staff of babel";
-        desc = "An artefact that spits bolts of confusion magic that can make something depressed and incoherent.";
+        name = Tt.obj_item_gun_magic_staff_babel.Text;
+        desc = Tt.obj_item_gun_magic_staff_babel__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_change.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_babel);
         icon_state = "staffofbabel";
@@ -6278,8 +6279,8 @@ public partial class obj_item_gun_magic_staff_necropotence
     // tg: code/modules/projectiles/guns/magic/staff.dm:444
     public obj_item_gun_magic_staff_necropotence()
     {
-        name = "staff of necropotence";
-        desc = "An artefact that spits bolts of death magic that can repurpose the soul.";
+        name = Tt.obj_item_gun_magic_staff_necropotence.Text;
+        desc = Tt.obj_item_gun_magic_staff_necropotence__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_change.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_necropotence);
         icon_state = "staffofnecropotence";
@@ -6296,8 +6297,8 @@ public partial class obj_item_gun_magic_staff_wipe
     // tg: code/modules/projectiles/guns/magic/staff.dm:463
     public obj_item_gun_magic_staff_wipe()
     {
-        name = "staff of possession";
-        desc = "An artefact that spits bolts of mind-unlocking magic that can let ghosts invade the victim's mind.";
+        name = Tt.obj_item_gun_magic_staff_wipe.Text;
+        desc = Tt.obj_item_gun_magic_staff_wipe__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_change.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_wipe);
         icon_state = "staffofwipe";
@@ -6314,8 +6315,8 @@ public partial class obj_item_gun_magic_staff_shrink
     // tg: code/modules/projectiles/guns/magic/staff.dm:479
     public obj_item_gun_magic_staff_shrink()
     {
-        name = "staff of shrinking";
-        desc = "An artefact that spits bolts of tiny magic that makes things small. It's easily mistaken for a wand.";
+        name = Tt.obj_item_gun_magic_staff_shrink.Text;
+        desc = Tt.obj_item_gun_magic_staff_shrink__desc.Text;
         fire_sound = Dm.resource("sound/effects/magic/staff_shrink.ogg");
         ammo_type = typeof(obj_item_ammo_casing_magic_shrink);
         icon_state = "shrinkstaff";
@@ -6339,8 +6340,8 @@ public partial class obj_item_gun_magic_midas_hand
     // tg: code/modules/projectiles/guns/special/hand_of_midas.dm:4
     public obj_item_gun_magic_midas_hand()
     {
-        name = "The Hand of Midas";
-        desc = "An ancient Egyptian matchlock pistol imbued with the powers of the Greek King Midas. Don't question the cultural or religious implications of this.";
+        name = Tt.obj_item_gun_magic_midas_hand.Text;
+        desc = Tt.obj_item_gun_magic_midas_hand__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_magic_midas_round);
         icon_state = "midas_hand";
         inhand_icon_state = "gun";
@@ -6367,8 +6368,8 @@ public partial class obj_item_gun_magic_hook
     // tg: code/modules/projectiles/guns/special/meat_hook.dm:6
     public obj_item_gun_magic_hook()
     {
-        name = "meat hook";
-        desc = "Mid or feed.";
+        name = Tt.obj_item_gun_magic_hook.Text;
+        desc = Tt.obj_item_gun_magic_hook__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_magic_hook);
         icon_state = "hook";
         inhand_icon_state = "hook";
@@ -6393,7 +6394,7 @@ public partial class obj_item_gun_magic_hook_bounty : obj_item_gun_magic_hook
     // tg: code/modules/projectiles/guns/special/meat_hook.dm:214
     public obj_item_gun_magic_hook_bounty()
     {
-        name = "hook";
+        name = Tt.obj_item_gun_magic_hook_bounty.Text;
         ammo_type = typeof(obj_item_ammo_casing_magic_hook_bounty);
     }
 }
@@ -6405,7 +6406,7 @@ public partial class obj_item_gun_magic_hook_debug : obj_item_gun_magic_hook
     // tg: code/modules/projectiles/guns/special/meat_hook.dm:226
     public obj_item_gun_magic_hook_debug()
     {
-        name = "super meat hook";
+        name = Tt.obj_item_gun_magic_hook_debug.Text;
         max_charges = 100;
         recharge_rate = 1;
     }
@@ -6418,8 +6419,8 @@ public partial class obj_item_gun_magic_bloodchill
     // tg: code/modules/research/xenobiology/crossbreeding/_weapons.dm:85
     public obj_item_gun_magic_bloodchill()
     {
-        name = "blood chiller";
-        desc = "A horrifying weapon made of your own bone and blood vessels. It shoots slowing globules of your own blood. Ech.";
+        name = Tt.obj_item_gun_magic_bloodchill.Text;
+        desc = Tt.obj_item_gun_magic_bloodchill__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "bloodgun";
         inhand_icon_state = "bloodgun";
@@ -6453,8 +6454,8 @@ public partial class obj_item_gun_medbeam
     // tg: code/modules/projectiles/guns/special/medbeam.dm:2
     public obj_item_gun_medbeam()
     {
-        name = "Medical Beamgun";
-        desc = "Don't cross the streams!";
+        name = Tt.obj_item_gun_medbeam.Text;
+        desc = Tt.obj_item_gun_medbeam__desc.Text;
         icon = Dm.resource("icons/obj/chronos.dmi");
         icon_state = "chronogun";
         inhand_icon_state = "chronogun";
@@ -6472,7 +6473,7 @@ public partial class obj_item_gun_medbeam_mod : obj_item_gun_medbeam
     // tg: code/modules/mod/modules/modules_antag.dm:478
     public obj_item_gun_medbeam_mod()
     {
-        name = Dm.text("\\improper MOD medbeam");
+        name = Tt.obj_item_gun_medbeam_mod.Text;
     }
 }
 
@@ -6501,8 +6502,8 @@ public partial class obj_item_gun_blastcannon
     // tg: code/modules/projectiles/guns/special/blastcannon.dm:13
     public obj_item_gun_blastcannon()
     {
-        name = "blast cannon";
-        desc = "A surprisingly portable device used to concentrate a bomb's blast energy to a narrow wave. Small enough to stow in a bag.";
+        name = Tt.obj_item_gun_blastcannon.Text;
+        desc = Tt.obj_item_gun_blastcannon__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/wide_guns.dmi");
         icon_state = "blastcannon_empty";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/64x_guns_left.dmi");
@@ -6533,8 +6534,8 @@ public partial class obj_item_gun_chem
     // tg: code/modules/projectiles/guns/special/chem_gun.dm:4
     public obj_item_gun_chem()
     {
-        name = "reagent gun";
-        desc = "A Nanotrasen syringe gun, modified to automatically synthesise chemical darts, and instead hold reagents.";
+        name = Tt.obj_item_gun_chem.Text;
+        desc = Tt.obj_item_gun_chem__desc.Text;
         icon_state = "chemgun";
         inhand_icon_state = "chemgun";
         w_class = 3;
@@ -6564,8 +6565,8 @@ public partial class obj_item_gun_grenadelauncher
     // tg: code/modules/projectiles/guns/special/grenade_launcher.dm:2
     public obj_item_gun_grenadelauncher()
     {
-        name = "pneumatic grenade launcher";
-        desc = "A terrible, terrible thing. It's really awful!";
+        name = Tt.obj_item_gun_grenadelauncher.Text;
+        desc = Tt.obj_item_gun_grenadelauncher__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "riotgun";
         inhand_icon_state = "riotgun";
@@ -6598,8 +6599,8 @@ public partial class obj_item_gun_syringe
     // tg: code/modules/projectiles/guns/special/syringe_gun.dm:2
     public obj_item_gun_syringe()
     {
-        name = "medical syringe gun";
-        desc = "A spring loaded gun designed to fit syringes, used to incapacitate unruly patients from a distance.";
+        name = Tt.obj_item_gun_syringe.Text;
+        desc = Tt.obj_item_gun_syringe__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/syringegun.dmi");
         icon_state = "medicalsyringegun";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/64x_guns_left.dmi");
@@ -6637,8 +6638,8 @@ public partial class obj_item_gun_syringe_rapidsyringe : obj_item_gun_syringe
     // tg: code/modules/projectiles/guns/special/syringe_gun.dm:138
     public obj_item_gun_syringe_rapidsyringe()
     {
-        name = "compact rapid syringe gun";
-        desc = "A modification of the syringe gun design to be more compact and use a rotating cylinder to store up to six syringes.";
+        name = Tt.obj_item_gun_syringe_rapidsyringe.Text;
+        desc = Tt.obj_item_gun_syringe_rapidsyringe__desc.Text;
         icon_state = "rapidsyringegun";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/guns_righthand.dmi");
@@ -6669,8 +6670,8 @@ public partial class obj_item_gun_syringe_syndicate : obj_item_gun_syringe
     // tg: code/modules/projectiles/guns/special/syringe_gun.dm:156
     public obj_item_gun_syringe_syndicate()
     {
-        name = "dart pistol";
-        desc = "A small spring-loaded sidearm that functions identically to a syringe gun.";
+        name = Tt.obj_item_gun_syringe_syndicate.Text;
+        desc = Tt.obj_item_gun_syringe_syndicate__desc.Text;
         icon_state = "dartsyringegun";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/guns_righthand.dmi");
@@ -6702,8 +6703,8 @@ public partial class obj_item_gun_syringe_dna
     // tg: code/modules/projectiles/guns/special/syringe_gun.dm:175
     public obj_item_gun_syringe_dna()
     {
-        name = "modified compact syringe gun";
-        desc = "A syringe gun that has been modified to be compact and fit DNA injectors instead of normal syringes.";
+        name = Tt.obj_item_gun_syringe_dna.Text;
+        desc = Tt.obj_item_gun_syringe_dna__desc.Text;
         icon_state = "dnasyringegun";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/weapons/guns_righthand.dmi");
@@ -6726,8 +6727,8 @@ public partial class obj_item_gun_syringe_blowgun
     // tg: code/modules/projectiles/guns/special/syringe_gun.dm:214
     public obj_item_gun_syringe_blowgun()
     {
-        name = "blowgun";
-        desc = "Fire syringes at a short distance.";
+        name = Tt.obj_item_gun_syringe_blowgun.Text;
+        desc = Tt.obj_item_gun_syringe_blowgun__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "blowgun";
         lefthand_file = Dm.resource("icons/mob/inhands/weapons/guns_lefthand.dmi");

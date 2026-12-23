@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_fluff;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:7
     public obj_structure_fluff()
     {
-        name = "fluff structure";
-        desc = "Fluffier than a sheep. This shouldn't exist.";
+        name = Tt.obj_structure_fluff.Text;
+        desc = Tt.obj_structure_fluff__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "minibar";
         anchored = 1;
@@ -37,8 +38,8 @@ public partial class obj_structure_fluff_airlock_filler
     // tg: code/game/machinery/doors/airlock.dm:2595
     public obj_structure_fluff_airlock_filler()
     {
-        name = "airlock fluff";
-        desc = "You shouldn't be able to see this fluff!";
+        name = Tt.obj_structure_fluff_airlock_filler.Text;
+        desc = Tt.obj_structure_fluff_airlock_filler__desc.Text;
         icon = null;
         icon_state = null;
         density = 1;
@@ -56,8 +57,8 @@ public partial class obj_structure_fluff_empty_terrarium : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:35
     public obj_structure_fluff_empty_terrarium()
     {
-        name = "empty terrarium";
-        desc = "An ancient machine that seems to be used for storing plant matter. Its hatch is ajar.";
+        name = Tt.obj_structure_fluff_empty_terrarium.Text;
+        desc = Tt.obj_structure_fluff_empty_terrarium__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/spawners.dmi");
         icon_state = "terrarium_open";
         density = 1;
@@ -71,8 +72,8 @@ public partial class obj_structure_fluff_empty_sleeper : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:45
     public obj_structure_fluff_empty_sleeper()
     {
-        name = "empty sleeper";
-        desc = "An open sleeper. It looks as though it would be awaiting another patient, were it not broken.";
+        name = Tt.obj_structure_fluff_empty_sleeper.Text;
+        desc = Tt.obj_structure_fluff_empty_sleeper__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper-open";
     }
@@ -85,8 +86,8 @@ public partial class obj_structure_fluff_empty_sleeper_nanotrasen : obj_structur
     // tg: code/game/objects/structures/fluff.dm:51
     public obj_structure_fluff_empty_sleeper_nanotrasen()
     {
-        name = "broken hypersleep chamber";
-        desc = "A Nanotrasen hypersleep chamber - this one appears broken. There are exposed bolts for easy disassembly using a wrench.";
+        name = Tt.obj_structure_fluff_empty_sleeper_nanotrasen.Text;
+        desc = Tt.obj_structure_fluff_empty_sleeper_nanotrasen__desc.Text;
         icon_state = "sleeper-o";
     }
 }
@@ -122,8 +123,8 @@ public partial class obj_structure_fluff_empty_cryostasis_sleeper : obj_structur
     // tg: code/game/objects/structures/fluff.dm:63
     public obj_structure_fluff_empty_cryostasis_sleeper()
     {
-        name = "empty cryostasis sleeper";
-        desc = "Although comfortable, this sleeper won't function as anything but a bed ever again.";
+        name = Tt.obj_structure_fluff_empty_cryostasis_sleeper.Text;
+        desc = Tt.obj_structure_fluff_empty_cryostasis_sleeper__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/spawners.dmi");
         icon_state = "cryostasis_sleeper_open";
     }
@@ -136,8 +137,8 @@ public partial class obj_structure_fluff_drake_statue : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:72
     public obj_structure_fluff_drake_statue()
     {
-        name = "drake statue";
-        desc = "A towering basalt sculpture of a proud and regal drake. Its eyes are six glowing gemstones.";
+        name = Tt.obj_structure_fluff_drake_statue.Text;
+        desc = Tt.obj_structure_fluff_drake_statue__desc.Text;
         icon = Dm.resource("icons/effects/64x64.dmi");
         icon_state = "drake_statue";
         pixel_x = -16;
@@ -156,7 +157,7 @@ public partial class obj_structure_fluff_drake_statue_falling : obj_structure_fl
     // tg: code/game/objects/structures/fluff.dm:98
     public obj_structure_fluff_drake_statue_falling()
     {
-        desc = "A towering basalt sculpture of a drake. Cracks run down its surface and parts of it have fallen off.";
+        desc = Tt.obj_structure_fluff_drake_statue_falling__desc.Text;
         icon_state = "drake_statue_falling";
     }
 }
@@ -168,8 +169,8 @@ public partial class obj_structure_fluff_shower_drain : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:87
     public obj_structure_fluff_shower_drain()
     {
-        name = "shower drain";
-        desc = "Ew, I think I see a hairball.";
+        name = Tt.obj_structure_fluff_shower_drain.Text;
+        desc = Tt.obj_structure_fluff_shower_drain__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/survival_pod.dmi");
         icon_state = "fan_tiny";
         plane = -6;
@@ -184,8 +185,8 @@ public partial class obj_structure_fluff_bus : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:103
     public obj_structure_fluff_bus()
     {
-        name = "bus";
-        desc = "GO TO SCHOOL. READ A BOOK.";
+        name = Tt.obj_structure_fluff_bus.Text;
+        desc = Tt.obj_structure_fluff_bus__desc.Text;
         icon = Dm.resource("icons/obj/fluff/bus.dmi");
         icon_state = null;
         density = 1;
@@ -201,7 +202,7 @@ public partial class obj_structure_fluff_bus_dense : obj_structure_fluff_bus
     // tg: code/game/objects/structures/fluff.dm:112
     public obj_structure_fluff_bus_dense()
     {
-        name = "bus";
+        name = Tt.obj_structure_fluff_bus_dense.Text;
         icon_state = "backwall";
     }
 }
@@ -213,7 +214,7 @@ public partial class obj_structure_fluff_bus_passable : obj_structure_fluff_bus
     // tg: code/game/objects/structures/fluff.dm:116
     public obj_structure_fluff_bus_passable()
     {
-        name = "bus";
+        name = Tt.obj_structure_fluff_bus_passable.Text;
         icon_state = "frontwalltop";
         density = 0;
         layer = 4.7f;
@@ -228,8 +229,8 @@ public partial class obj_structure_fluff_bus_passable_seat : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:124
     public obj_structure_fluff_bus_passable_seat()
     {
-        name = "seat";
-        desc = "Buckle up! ...What do you mean, there's no seatbelts?!";
+        name = Tt.obj_structure_fluff_bus_passable_seat.Text;
+        desc = Tt.obj_structure_fluff_bus_passable_seat__desc.Text;
         icon_state = "backseat";
         pixel_y = 17;
         layer = 3;
@@ -244,8 +245,8 @@ public partial class obj_structure_fluff_bus_passable_seat_driver
     // tg: code/game/objects/structures/fluff.dm:133
     public obj_structure_fluff_bus_passable_seat_driver()
     {
-        name = "driver's seat";
-        desc = "Space Jesus is my copilot.";
+        name = Tt.obj_structure_fluff_bus_passable_seat_driver.Text;
+        desc = Tt.obj_structure_fluff_bus_passable_seat_driver__desc.Text;
         icon_state = "driverseat";
     }
 }
@@ -257,8 +258,8 @@ public partial class obj_structure_fluff_paper : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:142
     public obj_structure_fluff_paper()
     {
-        name = "dense lining of papers";
-        desc = "A lining of paper scattered across the bottom of a wall.";
+        name = Tt.obj_structure_fluff_paper.Text;
+        desc = Tt.obj_structure_fluff_paper__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "paper";
         deconstructible = 0;
@@ -283,8 +284,8 @@ public partial class obj_structure_fluff_paper_stack : obj_structure_fluff_paper
     // tg: code/game/objects/structures/fluff.dm:152
     public obj_structure_fluff_paper_stack()
     {
-        name = "dense stack of papers";
-        desc = "A stack of various papers, childish scribbles scattered across each page.";
+        name = Tt.obj_structure_fluff_paper_stack.Text;
+        desc = Tt.obj_structure_fluff_paper_stack__desc.Text;
         icon_state = "paperstack";
     }
 }
@@ -296,7 +297,7 @@ public partial class obj_structure_fluff_divine : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:158
     public obj_structure_fluff_divine()
     {
-        name = "Miracle";
+        name = Tt.obj_structure_fluff_divine.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "error";
         anchored = 1;
@@ -311,8 +312,8 @@ public partial class obj_structure_fluff_divine_nexus : obj_structure_fluff_divi
     // tg: code/game/objects/structures/fluff.dm:165
     public obj_structure_fluff_divine_nexus()
     {
-        name = "nexus";
-        desc = "It anchors a deity to this world. It radiates an unusual aura. It looks well protected from explosive shock.";
+        name = Tt.obj_structure_fluff_divine_nexus.Text;
+        desc = Tt.obj_structure_fluff_divine_nexus__desc.Text;
         icon_state = "nexus";
     }
 }
@@ -324,8 +325,8 @@ public partial class obj_structure_fluff_divine_conduit : obj_structure_fluff_di
     // tg: code/game/objects/structures/fluff.dm:170
     public obj_structure_fluff_divine_conduit()
     {
-        name = "conduit";
-        desc = "It allows a deity to extend their reach.  Their powers are just as potent near a conduit as a nexus.";
+        name = Tt.obj_structure_fluff_divine_conduit.Text;
+        desc = Tt.obj_structure_fluff_divine_conduit__desc.Text;
         icon_state = "conduit";
     }
 }
@@ -337,8 +338,8 @@ public partial class obj_structure_fluff_divine_convertaltar : obj_structure_flu
     // tg: code/game/objects/structures/fluff.dm:175
     public obj_structure_fluff_divine_convertaltar()
     {
-        name = "conversion altar";
-        desc = "An altar dedicated to a deity.";
+        name = Tt.obj_structure_fluff_divine_convertaltar.Text;
+        desc = Tt.obj_structure_fluff_divine_convertaltar__desc.Text;
         icon_state = "convertaltar";
         density = 0;
         can_buckle = 1;
@@ -352,8 +353,8 @@ public partial class obj_structure_fluff_divine_powerpylon : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:182
     public obj_structure_fluff_divine_powerpylon()
     {
-        name = "power pylon";
-        desc = "A pylon which increases the deity's rate it can influence the world.";
+        name = Tt.obj_structure_fluff_divine_powerpylon.Text;
+        desc = Tt.obj_structure_fluff_divine_powerpylon__desc.Text;
         icon_state = "powerpylon";
         can_buckle = 1;
     }
@@ -366,8 +367,8 @@ public partial class obj_structure_fluff_divine_defensepylon : obj_structure_flu
     // tg: code/game/objects/structures/fluff.dm:188
     public obj_structure_fluff_divine_defensepylon()
     {
-        name = "defense pylon";
-        desc = "A pylon which is blessed to withstand many blows, and fire strong bolts at nonbelievers. A god can toggle it.";
+        name = Tt.obj_structure_fluff_divine_defensepylon.Text;
+        desc = Tt.obj_structure_fluff_divine_defensepylon__desc.Text;
         icon_state = "defensepylon";
     }
 }
@@ -379,8 +380,8 @@ public partial class obj_structure_fluff_divine_shrine : obj_structure_fluff_div
     // tg: code/game/objects/structures/fluff.dm:193
     public obj_structure_fluff_divine_shrine()
     {
-        name = "shrine";
-        desc = "A shrine dedicated to a deity.";
+        name = Tt.obj_structure_fluff_divine_shrine.Text;
+        desc = Tt.obj_structure_fluff_divine_shrine__desc.Text;
         icon_state = "shrine";
     }
 }
@@ -392,8 +393,8 @@ public partial class obj_structure_fluff_fokoff_sign : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:198
     public obj_structure_fluff_fokoff_sign()
     {
-        name = "crude sign";
-        desc = "A crudely-made sign with the words 'fok of' written in some sort of red paint.";
+        name = Tt.obj_structure_fluff_fokoff_sign.Text;
+        desc = Tt.obj_structure_fluff_fokoff_sign__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "fokof";
     }
@@ -406,8 +407,8 @@ public partial class obj_structure_fluff_big_chain : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:204
     public obj_structure_fluff_big_chain()
     {
-        name = "giant chain";
-        desc = "A towering link of chains leading up to the ceiling.";
+        name = Tt.obj_structure_fluff_big_chain.Text;
+        desc = Tt.obj_structure_fluff_big_chain__desc.Text;
         icon = Dm.resource("icons/effects/32x96.dmi");
         icon_state = "chain";
         anchored = 1;
@@ -425,8 +426,8 @@ public partial class obj_structure_fluff_beach_towel : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:215
     public obj_structure_fluff_beach_towel()
     {
-        name = "beach towel";
-        desc = "A towel decorated in various beach-themed designs.";
+        name = Tt.obj_structure_fluff_beach_towel.Text;
+        desc = Tt.obj_structure_fluff_beach_towel__desc.Text;
         icon = Dm.resource("icons/obj/railings.dmi");
         icon_state = "railing";
         density = 0;
@@ -442,8 +443,8 @@ public partial class obj_structure_fluff_beach_umbrella : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:224
     public obj_structure_fluff_beach_umbrella()
     {
-        name = "beach umbrella";
-        desc = "A fancy umbrella designed to keep the sun off beach-goers.";
+        name = Tt.obj_structure_fluff_beach_umbrella.Text;
+        desc = Tt.obj_structure_fluff_beach_umbrella__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "brella";
         density = 0;
@@ -514,7 +515,7 @@ public partial class obj_structure_fluff_clockwork : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:248
     public obj_structure_fluff_clockwork()
     {
-        name = "Clockwork Fluff";
+        name = Tt.obj_structure_fluff_clockwork.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "error";
         deconstructible = 0;
@@ -528,8 +529,8 @@ public partial class obj_structure_fluff_clockwork_alloy_shards : obj_structure_
     // tg: code/game/objects/structures/fluff.dm:254
     public obj_structure_fluff_clockwork_alloy_shards()
     {
-        name = "replicant alloy shards";
-        desc = "Broken shards of some oddly malleable metal. They occasionally move and seem to glow.";
+        name = Tt.obj_structure_fluff_clockwork_alloy_shards.Text;
+        desc = Tt.obj_structure_fluff_clockwork_alloy_shards__desc.Text;
         icon_state = "alloy_shards";
     }
 }
@@ -585,8 +586,8 @@ public partial class obj_structure_fluff_clockwork_blind_eye : obj_structure_flu
     // tg: code/game/objects/structures/fluff.dm:271
     public obj_structure_fluff_clockwork_blind_eye()
     {
-        name = "blind eye";
-        desc = "A heavy brass eye, its red iris fallen dark.";
+        name = Tt.obj_structure_fluff_clockwork_blind_eye.Text;
+        desc = Tt.obj_structure_fluff_clockwork_blind_eye__desc.Text;
         icon_state = "blind_eye";
     }
 }
@@ -598,8 +599,8 @@ public partial class obj_structure_fluff_clockwork_fallen_armor : obj_structure_
     // tg: code/game/objects/structures/fluff.dm:276
     public obj_structure_fluff_clockwork_fallen_armor()
     {
-        name = "fallen armor";
-        desc = "Lifeless chunks of armor. They're designed in a strange way and won't fit on you.";
+        name = Tt.obj_structure_fluff_clockwork_fallen_armor.Text;
+        desc = Tt.obj_structure_fluff_clockwork_fallen_armor__desc.Text;
         icon_state = "fallen_armor";
     }
 }
@@ -611,8 +612,8 @@ public partial class obj_structure_fluff_clockwork_clockgolem_remains : obj_stru
     // tg: code/game/objects/structures/fluff.dm:281
     public obj_structure_fluff_clockwork_clockgolem_remains()
     {
-        name = "clockwork golem scrap";
-        desc = "A pile of scrap metal. It seems damaged beyond repair.";
+        name = Tt.obj_structure_fluff_clockwork_clockgolem_remains.Text;
+        desc = Tt.obj_structure_fluff_clockwork_clockgolem_remains__desc.Text;
         icon_state = "clockgolem_dead";
     }
 }
@@ -624,8 +625,8 @@ public partial class obj_structure_fluff_tram_rail
     // tg: code/game/objects/structures/fluff.dm:286
     public obj_structure_fluff_tram_rail()
     {
-        name = "tram rail";
-        desc = "Great for trams, not so great for skating.";
+        name = Tt.obj_structure_fluff_tram_rail.Text;
+        desc = Tt.obj_structure_fluff_tram_rail__desc.Text;
         icon = Dm.resource("icons/obj/tram/tram_rails.dmi");
         icon_state = "rail";
         layer = 10014;
@@ -645,7 +646,7 @@ public partial class obj_structure_fluff_tram_rail_floor : obj_structure_fluff_t
     // tg: code/game/objects/structures/fluff.dm:315
     public obj_structure_fluff_tram_rail_floor()
     {
-        name = "tram rail protective cover";
+        name = Tt.obj_structure_fluff_tram_rail_floor.Text;
         icon_state = "rail_floor";
     }
 }
@@ -668,7 +669,7 @@ public partial class obj_structure_fluff_tram_rail_anchor : obj_structure_fluff_
     // tg: code/game/objects/structures/fluff.dm:322
     public obj_structure_fluff_tram_rail_anchor()
     {
-        name = "tram rail anchor";
+        name = Tt.obj_structure_fluff_tram_rail_anchor.Text;
         icon_state = "anchor";
     }
 }
@@ -682,7 +683,7 @@ public partial class obj_structure_fluff_tram_rail_electric
     // tg: code/game/objects/structures/fluff.dm:326
     public obj_structure_fluff_tram_rail_electric()
     {
-        desc = "Great for trams, not so great for skating. This one is a power rail.";
+        desc = Tt.obj_structure_fluff_tram_rail_electric__desc.Text;
     }
 }
 
@@ -693,7 +694,7 @@ public partial class obj_structure_fluff_tram_rail_electric_anchor : obj_structu
     // tg: code/game/objects/structures/fluff.dm:331
     public obj_structure_fluff_tram_rail_electric_anchor()
     {
-        name = "tram rail anchor";
+        name = Tt.obj_structure_fluff_tram_rail_electric_anchor.Text;
         icon_state = "anchor";
     }
 }
@@ -705,8 +706,8 @@ public partial class obj_structure_fluff_broken_canister_frame : obj_structure_f
     // tg: code/game/objects/structures/fluff.dm:354
     public obj_structure_fluff_broken_canister_frame()
     {
-        name = "broken canister frame";
-        desc = "A torn apart canister. It looks like some metal can be salvaged with a wrench.";
+        name = Tt.obj_structure_fluff_broken_canister_frame.Text;
+        desc = Tt.obj_structure_fluff_broken_canister_frame__desc.Text;
         icon_state = "broken_canister";
         anchored = 0;
         density = 1;
@@ -721,8 +722,8 @@ public partial class obj_structure_fluff_wallsign : obj_structure_fluff
     // tg: code/game/objects/structures/fluff.dm:362
     public obj_structure_fluff_wallsign()
     {
-        name = "direction sign";
-        desc = "Now, where to go?";
+        name = Tt.obj_structure_fluff_wallsign.Text;
+        desc = Tt.obj_structure_fluff_wallsign__desc.Text;
         density = 0;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "wallsign";
@@ -795,8 +796,8 @@ public partial class obj_structure_fluff_arc : obj_structure_fluff
     // tg: code/game/objects/structures/memorial.dm:15
     public obj_structure_fluff_arc()
     {
-        name = "Tomb of the Unknown Employee";
-        desc = "Here rests an unknown employee\nUnknown by name or rank\nWhose acts will not be forgotten";
+        name = Tt.obj_structure_fluff_arc.Text;
+        desc = Tt.obj_structure_fluff_arc__desc.Text;
         icon = Dm.resource("icons/obj/fluff/tomb.dmi");
         icon_state = "memorial";
         density = 1;
@@ -812,8 +813,8 @@ public partial class obj_structure_fluff_iced_abductor
     // tg: code/modules/antagonists/abductor/ice_abductor.dm:2
     public obj_structure_fluff_iced_abductor()
     {
-        name = "Mysterious Block of Ice";
-        desc = "A shadowy figure lies in this sturdy-looking block of ice. Who knows where it came from?";
+        name = Tt.obj_structure_fluff_iced_abductor.Text;
+        desc = Tt.obj_structure_fluff_iced_abductor__desc.Text;
         icon = Dm.resource("icons/effects/freeze.dmi");
         icon_state = "ice_ayy";
         density = 1;
@@ -828,8 +829,8 @@ public partial class obj_structure_fluff_minepost : obj_structure_fluff
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:4
     public obj_structure_fluff_minepost()
     {
-        name = "wooden post";
-        desc = "A sturdy space-wood post, capable of holding up a mineshaft.";
+        name = Tt.obj_structure_fluff_minepost.Text;
+        desc = Tt.obj_structure_fluff_minepost__desc.Text;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
         icon_state = "minepost";
         density = 0;
@@ -843,8 +844,8 @@ public partial class obj_structure_fluff_meteor : obj_structure_fluff
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:80
     public obj_structure_fluff_meteor()
     {
-        name = "meteor";
-        desc = "Khonsu 19 is known for it's relatively high specific gravity, resulting in constant meteor showers and impacts.";
+        name = Tt.obj_structure_fluff_meteor.Text;
+        desc = Tt.obj_structure_fluff_meteor__desc.Text;
         icon = Dm.resource("icons/obj/meteor.dmi");
         icon_state = "small";
         density = 1;
@@ -858,8 +859,8 @@ public partial class obj_structure_fluff_meteor_large : obj_structure_fluff_mete
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:87
     public obj_structure_fluff_meteor_large()
     {
-        name = "large meteor";
-        desc = "Something this large would probably rip a space station in half. It's a good thing it landed here instead!";
+        name = Tt.obj_structure_fluff_meteor_large.Text;
+        desc = Tt.obj_structure_fluff_meteor_large__desc.Text;
         icon = Dm.resource("icons/obj/meteor.dmi");
         icon_state = "large";
     }
@@ -872,8 +873,8 @@ public partial class obj_structure_fluff_meteor_sharp : obj_structure_fluff_mete
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:93
     public obj_structure_fluff_meteor_sharp()
     {
-        name = "rocky meteor";
-        desc = "A big, rocky ourcrop. More common in space than on a moon like this.";
+        name = Tt.obj_structure_fluff_meteor_sharp.Text;
+        desc = Tt.obj_structure_fluff_meteor_sharp__desc.Text;
         icon = Dm.resource("icons/obj/meteor.dmi");
         icon_state = "sharp";
     }
@@ -886,8 +887,8 @@ public partial class obj_structure_fluff_dnamod : obj_structure_fluff
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:45
     public obj_structure_fluff_dnamod()
     {
-        name = "DNA Modifier";
-        desc = "DNA Manipulator replica. Essentially just a box of cool lights.";
+        name = Tt.obj_structure_fluff_dnamod.Text;
+        desc = Tt.obj_structure_fluff_dnamod__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "dnamod";
         density = 1;
@@ -901,8 +902,8 @@ public partial class obj_structure_fluff_preserved_borer : obj_structure_fluff
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:52
     public obj_structure_fluff_preserved_borer()
     {
-        name = "preserved borer exhibit";
-        desc = "A preserved cortical borer. Probably been there long enough to not last long outside the exhibit.";
+        name = Tt.obj_structure_fluff_preserved_borer.Text;
+        desc = Tt.obj_structure_fluff_preserved_borer__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "preservedborer";
         density = 1;
@@ -916,8 +917,8 @@ public partial class obj_structure_fluff_balloon_nuke
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:59
     public obj_structure_fluff_balloon_nuke()
     {
-        name = "nuclear balloon explosive";
-        desc = "You probably shouldn't stick around to see if this is inflated.";
+        name = Tt.obj_structure_fluff_balloon_nuke.Text;
+        desc = Tt.obj_structure_fluff_balloon_nuke__desc.Text;
         icon = Dm.resource("icons/obj/machines/nuke.dmi");
         icon_state = "nuclearbomb_base";
         density = 1;
@@ -932,8 +933,8 @@ public partial class obj_structure_fluff_fake_camera : obj_structure_fluff
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:71
     public obj_structure_fluff_fake_camera()
     {
-        name = "security camera";
-        desc = "It's used to monitor rooms.";
+        name = Tt.obj_structure_fluff_fake_camera.Text;
+        desc = Tt.obj_structure_fluff_fake_camera__desc.Text;
         icon = Dm.resource("icons/obj/machines/camera.dmi");
         icon_state = "camera";
     }
@@ -946,8 +947,8 @@ public partial class obj_structure_fluff_fake_scrubber : obj_structure_fluff
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:77
     public obj_structure_fluff_fake_scrubber()
     {
-        name = "air scrubber";
-        desc = "Has a valve and pump attached to it.";
+        name = Tt.obj_structure_fluff_fake_scrubber.Text;
+        desc = Tt.obj_structure_fluff_fake_scrubber__desc.Text;
         icon = Dm.resource("icons/obj/machines/atmospherics/unary_devices.dmi");
         layer = 10015;
         plane = -6;
@@ -962,8 +963,8 @@ public partial class obj_structure_fluff_fake_vent : obj_structure_fluff
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:85
     public obj_structure_fluff_fake_vent()
     {
-        name = "air vent";
-        desc = "Has a valve and pump attached to it.";
+        name = Tt.obj_structure_fluff_fake_vent.Text;
+        desc = Tt.obj_structure_fluff_fake_vent__desc.Text;
         icon = Dm.resource("icons/obj/machines/atmospherics/unary_devices.dmi");
         layer = 10015;
         plane = -6;
@@ -978,8 +979,8 @@ public partial class obj_structure_fluff_commsbuoy_receiver : obj_structure_fluf
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:2
     public obj_structure_fluff_commsbuoy_receiver()
     {
-        name = "interstellar receiver";
-        desc = "A dish-shaped component of the Comms Buoy used to detect and record interstellar signals.";
+        name = Tt.obj_structure_fluff_commsbuoy_receiver.Text;
+        desc = Tt.obj_structure_fluff_commsbuoy_receiver__desc.Text;
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
         icon_state = "broadcast receiver";
     }
@@ -992,8 +993,8 @@ public partial class obj_structure_fluff_commsbuoy_processor : obj_structure_flu
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:8
     public obj_structure_fluff_commsbuoy_processor()
     {
-        name = "comms buoy processor unit";
-        desc = "This machine is used to process and unscramble interstellar transmissions, to then be relayed and broadcast.";
+        name = Tt.obj_structure_fluff_commsbuoy_processor.Text;
+        desc = Tt.obj_structure_fluff_commsbuoy_processor__desc.Text;
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
         icon_state = "processor";
     }
@@ -1006,8 +1007,8 @@ public partial class obj_structure_fluff_commsbuoy_broadcaster : obj_structure_f
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:14
     public obj_structure_fluff_commsbuoy_broadcaster()
     {
-        name = "interstellar broadcaster";
-        desc = "A dish-shaped component of the  Comms Buoy used to broadcast processed interstellar signals.";
+        name = Tt.obj_structure_fluff_commsbuoy_broadcaster.Text;
+        desc = Tt.obj_structure_fluff_commsbuoy_broadcaster__desc.Text;
         icon = Dm.resource("icons/obj/machines/telecomms.dmi");
         icon_state = "broadcaster";
     }
@@ -1020,8 +1021,8 @@ public partial class obj_structure_fluff_sat_dish : obj_structure_fluff
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:20
     public obj_structure_fluff_sat_dish()
     {
-        name = "satellite dish";
-        desc = "I wonder if they get any sports channels out here.";
+        name = Tt.obj_structure_fluff_sat_dish.Text;
+        desc = Tt.obj_structure_fluff_sat_dish__desc.Text;
         density = 0;
         deconstructible = 1;
         icon = Dm.resource("icons/obj/fluff/general.dmi");
@@ -1036,8 +1037,8 @@ public partial class obj_structure_fluff_oldturret : obj_structure_fluff
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:177
     public obj_structure_fluff_oldturret()
     {
-        name = "broken turret";
-        desc = "An obsolete model of turret, long non-functional.";
+        name = Tt.obj_structure_fluff_oldturret.Text;
+        desc = Tt.obj_structure_fluff_oldturret__desc.Text;
         icon = Dm.resource("icons/obj/weapons/turrets.dmi");
         icon_state = "turretCover";
         density = 1;

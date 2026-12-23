@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_action_innate;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_action_innate_augury
     // tg: code/controllers/subsystem/augury.dm:62
     public datum_action_innate_augury()
     {
-        name = "Auto Follow Debris";
+        name = Tt.datum_action_innate_augury.Text;
         button_icon = Dm.resource("icons/obj/meteor.dmi");
         button_icon_state = "flaming";
     }
@@ -56,8 +57,8 @@ public partial class datum_action_innate_dash
     // tg: code/datums/dash_weapon.dm:3
     public datum_action_innate_dash()
     {
-        name = "Dash";
-        desc = "Teleport to the targeted location.";
+        name = Tt.datum_action_innate_dash.Text;
+        desc = Tt.datum_action_innate_dash__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "jetboot";
     }
@@ -70,8 +71,8 @@ public partial class datum_action_innate_dash_cult
     // tg: code/modules/antagonists/cult/cult_items.dm:519
     public datum_action_innate_dash_cult()
     {
-        name = "Rend the Veil";
-        desc = "Use the sword to shear open the flimsy fabric of this reality and teleport to your target.";
+        name = Tt.datum_action_innate_dash_cult.Text;
+        desc = Tt.datum_action_innate_dash_cult__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
         button_icon_state = "phaseshift";
         dash_sound = Dm.resource("sound/effects/magic/enter_blood.ogg");
@@ -123,7 +124,7 @@ public partial class datum_action_innate_end_holocall
     // tg: code/datums/holocall.dm:189
     public datum_action_innate_end_holocall()
     {
-        name = "End Holocall";
+        name = Tt.datum_action_innate_end_holocall.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "camera_off";
     }
@@ -136,7 +137,7 @@ public partial class datum_action_innate_change_name
     // tg: code/datums/actions/items/change_name.dm:2
     public datum_action_innate_change_name()
     {
-        name = "Change Name";
+        name = Tt.datum_action_innate_change_name.Text;
         button_icon_state = "ghost";
     }
 }
@@ -148,10 +149,10 @@ public partial class datum_action_innate_sign_language
     // tg: code/datums/actions/mobs/sign_language.dm:13
     public datum_action_innate_sign_language()
     {
-        name = "Sign Language";
+        name = Tt.datum_action_innate_sign_language.Text;
         button_icon = Dm.resource("icons/hud/actions.dmi");
         button_icon_state = "sign_language";
-        desc = "Allows you to communicate via sign language.";
+        desc = Tt.datum_action_innate_sign_language__desc.Text;
         owner_has_control = 0;
     }
 }
@@ -163,8 +164,8 @@ public partial class datum_action_innate_imaginary_join
     // tg: code/datums/brain_damage/imaginary_friend.dm:453
     public datum_action_innate_imaginary_join()
     {
-        name = "Join";
-        desc = "Join your owner, following them from inside their mind.";
+        name = Tt.datum_action_innate_imaginary_join.Text;
+        desc = Tt.datum_action_innate_imaginary_join__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
@@ -179,8 +180,8 @@ public partial class datum_action_innate_imaginary_hide
     // tg: code/datums/brain_damage/imaginary_friend.dm:465
     public datum_action_innate_imaginary_hide()
     {
-        name = "Hide";
-        desc = "Hide yourself from your owner's sight.";
+        name = Tt.datum_action_innate_imaginary_hide.Text;
+        desc = Tt.datum_action_innate_imaginary_hide__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
@@ -195,10 +196,10 @@ public partial class datum_action_innate_listen_prayers
     // tg: code/datums/components/listen_prayers.dm:69
     public datum_action_innate_listen_prayers()
     {
-        name = "Listen Prayers";
+        name = Tt.datum_action_innate_listen_prayers.Text;
         button_icon = Dm.resource("icons/hud/actions.dmi");
         button_icon_state = "pray";
-        desc = "Allows you to eavesdrop on prayers from the world around you.";
+        desc = Tt.datum_action_innate_listen_prayers__desc.Text;
         active = 1;
     }
 }
@@ -210,8 +211,8 @@ public partial class datum_action_innate_linked_speech
     // tg: code/datums/components/mind_linker.dm:223
     public datum_action_innate_linked_speech()
     {
-        name = "Mind Link Speech";
-        desc = "Send a psychic message to everyone connected to your Link.";
+        name = Tt.datum_action_innate_linked_speech.Text;
+        desc = Tt.datum_action_innate_linked_speech__desc.Text;
         button_icon_state = "link_speech";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
         background_icon_state = "bg_alien";
@@ -226,7 +227,7 @@ public partial class datum_action_innate_camera_off
     // tg: code/game/machinery/computer/camera_advanced.dm:213
     public datum_action_innate_camera_off()
     {
-        name = "End Camera View";
+        name = Tt.datum_action_innate_camera_off.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "camera_off";
     }
@@ -239,7 +240,7 @@ public partial class datum_action_innate_camera_off_base_construction : datum_ac
     // tg: code/game/objects/structures/construction_console/construction_actions.dm:2
     public datum_action_innate_camera_off_base_construction()
     {
-        name = "Log out";
+        name = Tt.datum_action_innate_camera_off_base_construction.Text;
     }
 }
 
@@ -250,7 +251,7 @@ public partial class datum_action_innate_camera_jump
     // tg: code/game/machinery/computer/camera_advanced.dm:225
     public datum_action_innate_camera_jump()
     {
-        name = "Jump To Camera";
+        name = Tt.datum_action_innate_camera_jump.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "camera_jump";
     }
@@ -263,7 +264,7 @@ public partial class datum_action_innate_camera_jump_shuttle_docker
     // tg: code/modules/shuttle/shuttle_consoles/navigation_computer.dm:432
     public datum_action_innate_camera_jump_shuttle_docker()
     {
-        name = "Jump to Location";
+        name = Tt.datum_action_innate_camera_jump_shuttle_docker.Text;
         button_icon_state = "camera_jump";
     }
 }
@@ -275,7 +276,7 @@ public partial class datum_action_innate_camera_multiz_up
     // tg: code/game/machinery/computer/camera_advanced.dm:255
     public datum_action_innate_camera_multiz_up()
     {
-        name = "Move up a floor";
+        name = Tt.datum_action_innate_camera_multiz_up.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "move_up";
     }
@@ -288,7 +289,7 @@ public partial class datum_action_innate_camera_multiz_down
     // tg: code/game/machinery/computer/camera_advanced.dm:269
     public datum_action_innate_camera_multiz_down()
     {
-        name = "Move down a floor";
+        name = Tt.datum_action_innate_camera_multiz_down.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "move_down";
     }
@@ -301,8 +302,8 @@ public partial class datum_action_innate_origami
     // tg: code/game/objects/items/granters/oragami.dm:18
     public datum_action_innate_origami()
     {
-        name = "Origami Folding";
-        desc = "Toggles your ability to fold and catch robust paper airplanes.";
+        name = Tt.datum_action_innate_origami.Text;
+        desc = Tt.datum_action_innate_origami__desc.Text;
         button_icon_state = "origami_off";
         check_flags = 0;
     }
@@ -317,8 +318,8 @@ public partial class datum_action_innate_blade_counter
     // tg: code/game/objects/items/storage/belt.dm:734
     public datum_action_innate_blade_counter()
     {
-        name = "Counterattack";
-        desc = "Anticipate an enemy's attack and strike back with your sheathed blade.";
+        name = Tt.datum_action_innate_blade_counter.Text;
+        desc = Tt.datum_action_innate_blade_counter__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "declaration";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/honorbound.dmi");
@@ -337,8 +338,8 @@ public partial class datum_action_innate_blade_counter_gunpowered
     // tg: code/game/objects/items/storage/belt.dm:830
     public datum_action_innate_blade_counter_gunpowered()
     {
-        name = "Powered Counterattack";
-        desc = "Anticipate an enemy's attack and attempt to strike back, at great risk to yourself. The firing angle requires it be held on your hip.";
+        name = Tt.datum_action_innate_blade_counter_gunpowered.Text;
+        desc = Tt.datum_action_innate_blade_counter_gunpowered__desc.Text;
     }
 }
 
@@ -364,7 +365,7 @@ public partial class datum_action_innate_construction_build
     // tg: code/game/objects/structures/construction_console/construction_actions.dm:43
     public datum_action_innate_construction_build()
     {
-        name = "Build";
+        name = Tt.datum_action_innate_construction_build.Text;
         button_icon_state = "build";
     }
 }
@@ -376,7 +377,7 @@ public partial class datum_action_innate_construction_configure_mode
     // tg: code/game/objects/structures/construction_console/construction_actions.dm:63
     public datum_action_innate_construction_configure_mode()
     {
-        name = "Configure RCD";
+        name = Tt.datum_action_innate_construction_configure_mode.Text;
         button_icon = Dm.resource("icons/obj/tools.dmi");
         button_icon_state = "rcd";
     }
@@ -393,7 +394,7 @@ public partial class datum_action_innate_construction_place_structure
     // tg: code/game/objects/structures/construction_console/construction_actions.dm:76
     public datum_action_innate_construction_place_structure()
     {
-        name = "Place Generic Structure";
+        name = Tt.datum_action_innate_construction_place_structure.Text;
     }
 }
 
@@ -404,7 +405,7 @@ public partial class datum_action_innate_construction_place_structure_fan
     // tg: code/game/objects/structures/construction_console/construction_actions.dm:109
     public datum_action_innate_construction_place_structure_fan()
     {
-        name = "Place Tiny Fan";
+        name = Tt.datum_action_innate_construction_place_structure_fan.Text;
         button_icon_state = "build_fan";
         structure_name = "fans";
         structure_path = typeof(obj_structure_fans_tiny);
@@ -419,7 +420,7 @@ public partial class datum_action_innate_construction_place_structure_turret
     // tg: code/game/objects/structures/construction_console/construction_actions.dm:119
     public datum_action_innate_construction_place_structure_turret()
     {
-        name = "Install Plasma Anti-Wildlife Turret";
+        name = Tt.datum_action_innate_construction_place_structure_turret.Text;
         button_icon_state = "build_turret";
         structure_name = "turrets";
         structure_path = typeof(obj_machinery_porta_turret_aux_base);
@@ -457,7 +458,7 @@ public partial class datum_action_innate_path_debug_jps
     // tg: code/modules/admin/verbs/path_debugger.dm:112
     public datum_action_innate_path_debug_jps()
     {
-        name = "JPS Test";
+        name = Tt.datum_action_innate_path_debug_jps.Text;
         button_icon = Dm.resource("icons/turf/debug.dmi");
         button_icon_state = "jps";
     }
@@ -477,7 +478,7 @@ public partial class datum_action_innate_path_debug_sssp
     // tg: code/modules/admin/verbs/path_debugger.dm:182
     public datum_action_innate_path_debug_sssp()
     {
-        name = "Pathmap Test";
+        name = Tt.datum_action_innate_path_debug_sssp.Text;
         button_icon = Dm.resource("icons/turf/debug.dmi");
         button_icon_state = "sssp";
     }
@@ -493,7 +494,7 @@ public partial class datum_action_innate_teleport_in
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:50
     public datum_action_innate_teleport_in()
     {
-        name = "Send To";
+        name = Tt.datum_action_innate_teleport_in.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "beam_down_pad";
     }
@@ -506,7 +507,7 @@ public partial class datum_action_innate_teleport_out
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:79
     public datum_action_innate_teleport_out()
     {
-        name = "Retrieve";
+        name = Tt.datum_action_innate_teleport_out.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "beam_up";
     }
@@ -522,7 +523,7 @@ public partial class datum_action_innate_teleport_self
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:94
     public datum_action_innate_teleport_self()
     {
-        name = "Send Self";
+        name = Tt.datum_action_innate_teleport_self.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "beam_down";
     }
@@ -535,7 +536,7 @@ public partial class datum_action_innate_vest_mode_swap
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:123
     public datum_action_innate_vest_mode_swap()
     {
-        name = "Switch Vest Mode";
+        name = Tt.datum_action_innate_vest_mode_swap.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "vest_mode";
     }
@@ -548,7 +549,7 @@ public partial class datum_action_innate_vest_disguise_swap
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:135
     public datum_action_innate_vest_disguise_swap()
     {
-        name = "Switch Vest Disguise";
+        name = Tt.datum_action_innate_vest_disguise_swap.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "vest_disguise";
     }
@@ -561,7 +562,7 @@ public partial class datum_action_innate_set_droppoint
     // tg: code/modules/antagonists/abductor/machinery/camera.dm:146
     public datum_action_innate_set_droppoint()
     {
-        name = "Set Experiment Release Point";
+        name = Tt.datum_action_innate_set_droppoint.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "set_drop";
     }
@@ -576,8 +577,8 @@ public partial class datum_action_innate_blobpop
     // tg: code/modules/antagonists/blob/blob_antag.dm:92
     public datum_action_innate_blobpop()
     {
-        name = "Pop";
-        desc = "Unleash the blob!";
+        name = Tt.datum_action_innate_blobpop.Text;
+        desc = Tt.datum_action_innate_blobpop__desc.Text;
         button_icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
         button_icon_state = "blob";
     }
@@ -590,8 +591,8 @@ public partial class datum_action_innate_exit_hivemind
     // tg: code/modules/antagonists/changeling/powers/absorb.dm:257
     public datum_action_innate_exit_hivemind()
     {
-        name = "Exit Hivemind";
-        desc = "Exit the changeling hivemind permanently. You may still be revived later.";
+        name = Tt.datum_action_innate_exit_hivemind.Text;
+        desc = Tt.datum_action_innate_exit_hivemind__desc.Text;
     }
 }
 
@@ -622,9 +623,9 @@ public partial class datum_action_innate_cult_blood_magic
     // tg: code/modules/antagonists/cult/blood_magic.dm:9
     public datum_action_innate_cult_blood_magic()
     {
-        name = "Prepare Blood Magic";
+        name = Tt.datum_action_innate_cult_blood_magic.Text;
         button_icon_state = "carve";
-        desc = "Prepare blood magic by carving runes into your flesh. This is easier with an <b>empowering rune</b>.";
+        desc = Tt.datum_action_innate_cult_blood_magic__desc.Text;
         default_button_position = "6:-29,4:+15";
     }
 
@@ -653,9 +654,9 @@ public partial class datum_action_innate_cult_blood_spell
     // tg: code/modules/antagonists/cult/blood_magic.dm:108
     public datum_action_innate_cult_blood_spell()
     {
-        name = "Blood Magic";
+        name = Tt.datum_action_innate_cult_blood_spell.Text;
         button_icon_state = "telerune";
-        desc = "Fear the Old Blood.";
+        desc = Tt.datum_action_innate_cult_blood_spell__desc.Text;
     }
 }
 
@@ -666,8 +667,8 @@ public partial class datum_action_innate_cult_blood_spell_stun : datum_action_in
     // tg: code/modules/antagonists/cult/blood_magic.dm:162
     public datum_action_innate_cult_blood_spell_stun()
     {
-        name = "Stun";
-        desc = "Empowers your hand to stun and mute a victim on contact. Gets weaker depending on how many have joined the Cult.";
+        name = Tt.datum_action_innate_cult_blood_spell_stun.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_stun__desc.Text;
         button_icon_state = "hand";
         magic_path = typeof(obj_item_melee_blood_magic_stun);
         health_cost = 10;
@@ -681,8 +682,8 @@ public partial class datum_action_innate_cult_blood_spell_teleport : datum_actio
     // tg: code/modules/antagonists/cult/blood_magic.dm:169
     public datum_action_innate_cult_blood_spell_teleport()
     {
-        name = "Teleport";
-        desc = "Empowers your hand to teleport yourself or another cultist to a teleport rune on contact.";
+        name = Tt.datum_action_innate_cult_blood_spell_teleport.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_teleport__desc.Text;
         button_icon_state = "tele";
         magic_path = typeof(obj_item_melee_blood_magic_teleport);
         health_cost = 7;
@@ -696,8 +697,8 @@ public partial class datum_action_innate_cult_blood_spell_emp
     // tg: code/modules/antagonists/cult/blood_magic.dm:176
     public datum_action_innate_cult_blood_spell_emp()
     {
-        name = "Electromagnetic Pulse";
-        desc = "Emits a large electromagnetic pulse.";
+        name = Tt.datum_action_innate_cult_blood_spell_emp.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_emp__desc.Text;
         button_icon_state = "emp";
         health_cost = 10;
         invocation = "Ta'gh fara'qha fel d'amar det!";
@@ -711,8 +712,8 @@ public partial class datum_action_innate_cult_blood_spell_shackles : datum_actio
     // tg: code/modules/antagonists/cult/blood_magic.dm:193
     public datum_action_innate_cult_blood_spell_shackles()
     {
-        name = "Shadow Shackles";
-        desc = "Empowers your hand to start handcuffing victim on contact, and mute them if successful.";
+        name = Tt.datum_action_innate_cult_blood_spell_shackles.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_shackles__desc.Text;
         button_icon_state = "cuff";
         charges = 4;
         magic_path = typeof(obj_item_melee_blood_magic_shackles);
@@ -726,8 +727,8 @@ public partial class datum_action_innate_cult_blood_spell_construction : datum_a
     // tg: code/modules/antagonists/cult/blood_magic.dm:200
     public datum_action_innate_cult_blood_spell_construction()
     {
-        name = "Twisted Construction";
-        desc = "Empowers your hand to corrupt certain metallic objects.<br><u>Converts:</u><br>Plasteel into runed metal<br>50 metal into a construct shell<br>Living cyborgs into constructs after a delay<br>Cyborg shells into construct shells<br>Purified soulstones (and any shades inside) into cultist soulstones<br>Airlocks into brittle runed airlocks after a delay (harm intent)";
+        name = Tt.datum_action_innate_cult_blood_spell_construction.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_construction__desc.Text;
         button_icon_state = "transmute";
         magic_path = typeof(obj_item_melee_blood_magic_construction);
         health_cost = 12;
@@ -741,8 +742,8 @@ public partial class datum_action_innate_cult_blood_spell_equipment : datum_acti
     // tg: code/modules/antagonists/cult/blood_magic.dm:207
     public datum_action_innate_cult_blood_spell_equipment()
     {
-        name = "Summon Combat Equipment";
-        desc = "Empowers your hand to summon combat gear onto a cultist you touch, including cult armor, a cult bola, and a cult sword. Not recommended for use before the blood cult's presence has been revealed.";
+        name = Tt.datum_action_innate_cult_blood_spell_equipment.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_equipment__desc.Text;
         button_icon_state = "equip";
         magic_path = typeof(obj_item_melee_blood_magic_armor);
     }
@@ -757,8 +758,8 @@ public partial class datum_action_innate_cult_blood_spell_dagger
     // tg: code/modules/antagonists/cult/blood_magic.dm:213
     public datum_action_innate_cult_blood_spell_dagger()
     {
-        name = "Summon Ritual Dagger";
-        desc = "Allows you to summon a ritual dagger, in case you've lost the dagger that was given to you.";
+        name = Tt.datum_action_innate_cult_blood_spell_dagger.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_dagger__desc.Text;
         invocation = "Wur d'dai leev'mai k'sagan!";
         button_icon_state = "equip";
     }
@@ -771,8 +772,8 @@ public partial class datum_action_innate_cult_blood_spell_horror
     // tg: code/modules/antagonists/cult/blood_magic.dm:238
     public datum_action_innate_cult_blood_spell_horror()
     {
-        name = "Hallucinations";
-        desc = "Gives hallucinations to a target at range. A silent and invisible spell.";
+        name = Tt.datum_action_innate_cult_blood_spell_horror.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_horror__desc.Text;
         button_icon_state = "horror";
         charges = 4;
         click_action = 1;
@@ -790,8 +791,8 @@ public partial class datum_action_innate_cult_blood_spell_veiling
     // tg: code/modules/antagonists/cult/blood_magic.dm:283
     public datum_action_innate_cult_blood_spell_veiling()
     {
-        name = "Conceal Presence";
-        desc = "Alternates between hiding and revealing nearby cult structures and runes.";
+        name = Tt.datum_action_innate_cult_blood_spell_veiling.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_veiling__desc.Text;
         invocation = "Kla'atu barada nikt'o!";
         button_icon_state = "gone";
         charges = 10;
@@ -805,8 +806,8 @@ public partial class datum_action_innate_cult_blood_spell_manipulation : datum_a
     // tg: code/modules/antagonists/cult/blood_magic.dm:337
     public datum_action_innate_cult_blood_spell_manipulation()
     {
-        name = "Blood Rites";
-        desc = "Empowers your hand to absorb blood to be used for advanced rites, or heal a cultist on contact. Use the spell in-hand to cast advanced rites.";
+        name = Tt.datum_action_innate_cult_blood_spell_manipulation.Text;
+        desc = Tt.datum_action_innate_cult_blood_spell_manipulation__desc.Text;
         invocation = "Fel'th Dol Ab'orod!";
         button_icon_state = "manip";
         charges = 5;
@@ -822,8 +823,8 @@ public partial class datum_action_innate_cult_comm
     // tg: code/modules/antagonists/cult/cult_comms.dm:18
     public datum_action_innate_cult_comm()
     {
-        name = "Communion";
-        desc = "Whispered words that all cultists can hear.<br><b>Warning:</b>Nearby non-cultists can still hear you.";
+        name = Tt.datum_action_innate_cult_comm.Text;
+        desc = Tt.datum_action_innate_cult_comm__desc.Text;
         button_icon_state = "cult_comms";
         check_flags = 24;
     }
@@ -836,8 +837,8 @@ public partial class datum_action_innate_cult_comm_spirit
     // tg: code/modules/antagonists/cult/cult_comms.dm:72
     public datum_action_innate_cult_comm_spirit()
     {
-        name = "Spiritual Communion";
-        desc = "Conveys a message from the spirit realm that all cultists can hear.";
+        name = Tt.datum_action_innate_cult_comm_spirit.Text;
+        desc = Tt.datum_action_innate_cult_comm_spirit__desc.Text;
     }
 }
 
@@ -852,8 +853,8 @@ public partial class datum_action_innate_cult_master_pass_role
     // tg: code/modules/antagonists/cult/cult_comms.dm:101
     public datum_action_innate_cult_master_pass_role()
     {
-        name = "Pass the Mantle";
-        desc = "Pass the Master role onto another willing cultist. This can only be done once!";
+        name = Tt.datum_action_innate_cult_master_pass_role.Text;
+        desc = Tt.datum_action_innate_cult_master_pass_role__desc.Text;
         button_icon_state = "cultvote";
         check_flags = 25;
     }
@@ -866,8 +867,8 @@ public partial class datum_action_innate_cult_master_finalreck
     // tg: code/modules/antagonists/cult/cult_comms.dm:158
     public datum_action_innate_cult_master_finalreck()
     {
-        name = "Final Reckoning";
-        desc = "A single-use spell that brings the entire cult to the master's location.";
+        name = Tt.datum_action_innate_cult_master_finalreck.Text;
+        desc = Tt.datum_action_innate_cult_master_finalreck__desc.Text;
         button_icon_state = "sintouch";
     }
 }
@@ -883,8 +884,8 @@ public partial class datum_action_innate_cult_master_cultmark
     // tg: code/modules/antagonists/cult/cult_comms.dm:228
     public datum_action_innate_cult_master_cultmark()
     {
-        name = "Mark Target";
-        desc = "Marks a target for the cult.";
+        name = Tt.datum_action_innate_cult_master_cultmark.Text;
+        desc = Tt.datum_action_innate_cult_master_cultmark__desc.Text;
         button_icon_state = "cult_mark";
         click_action = 1;
         enable_text = "<span class='cult'>You prepare to mark a target for your cult. <b>Click a target to mark them!</b></span>";
@@ -903,8 +904,8 @@ public partial class datum_action_innate_cult_master_pulse
     // tg: code/modules/antagonists/cult/cult_comms.dm:357
     public datum_action_innate_cult_master_pulse()
     {
-        name = "Eldritch Pulse";
-        desc = "Seize upon a fellow cultist or cult structure and teleport it to a nearby location.";
+        name = Tt.datum_action_innate_cult_master_pulse.Text;
+        desc = Tt.datum_action_innate_cult_master_pulse__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "arcane_barrage";
         click_action = 1;
@@ -924,8 +925,8 @@ public partial class datum_action_innate_cult_ghostmark
     // tg: code/modules/antagonists/cult/cult_comms.dm:278
     public datum_action_innate_cult_ghostmark()
     {
-        name = "Blood Mark your Target";
-        desc = "Marks whatever you are orbiting for the entire cult to track.";
+        name = Tt.datum_action_innate_cult_ghostmark.Text;
+        desc = Tt.datum_action_innate_cult_ghostmark__desc.Text;
         button_icon_state = "cult_mark";
         check_flags = 0;
     }
@@ -941,8 +942,8 @@ public partial class datum_action_innate_cult_halberd
     // tg: code/modules/antagonists/cult/cult_items.dm:890
     public datum_action_innate_cult_halberd()
     {
-        name = "Bloody Bond";
-        desc = "Call the bloody halberd back to your hand!";
+        name = Tt.datum_action_innate_cult_halberd.Text;
+        desc = Tt.datum_action_innate_cult_halberd__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         button_icon_state = "bloodspear";
@@ -968,8 +969,8 @@ public partial class datum_action_innate_cult_create_rune
     // tg: code/modules/antagonists/cult/rune_spawn_action.dm:3
     public datum_action_innate_cult_create_rune()
     {
-        name = "Summon Rune";
-        desc = "Summons a rune";
+        name = Tt.datum_action_innate_cult_create_rune.Text;
+        desc = Tt.datum_action_innate_cult_create_rune__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
     }
@@ -982,8 +983,8 @@ public partial class datum_action_innate_cult_create_rune_tele : datum_action_in
     // tg: code/modules/antagonists/cult/rune_spawn_action.dm:96
     public datum_action_innate_cult_create_rune_tele()
     {
-        name = "Summon Teleport Rune";
-        desc = "Summons a teleport rune to your location, as though it has been there all along...";
+        name = Tt.datum_action_innate_cult_create_rune_tele.Text;
+        desc = Tt.datum_action_innate_cult_create_rune_tele__desc.Text;
         button_icon_state = "telerune";
         rune_type = typeof(obj_effect_rune_teleport);
         rune_word_type = typeof(obj_effect_temp_visual_cult_rune_spawn_rune2);
@@ -1000,8 +1001,8 @@ public partial class datum_action_innate_cult_create_rune_wall : datum_action_in
     // tg: code/modules/antagonists/cult/rune_spawn_action.dm:106
     public datum_action_innate_cult_create_rune_wall()
     {
-        name = "Summon Barrier Rune";
-        desc = "Summons an active barrier rune to your location, as though it has been there all along...";
+        name = Tt.datum_action_innate_cult_create_rune_wall.Text;
+        desc = Tt.datum_action_innate_cult_create_rune_wall__desc.Text;
         button_icon_state = "barrier";
         rune_type = typeof(obj_effect_rune_wall);
         rune_word_type = typeof(obj_effect_temp_visual_cult_rune_spawn_rune4);
@@ -1018,8 +1019,8 @@ public partial class datum_action_innate_cult_create_rune_revive : datum_action_
     // tg: code/modules/antagonists/cult/rune_spawn_action.dm:116
     public datum_action_innate_cult_create_rune_revive()
     {
-        name = "Summon Revive Rune";
-        desc = "Summons a revive rune to your location, as though it has been there all along...";
+        name = Tt.datum_action_innate_cult_create_rune_revive.Text;
+        desc = Tt.datum_action_innate_cult_create_rune_revive__desc.Text;
         button_icon_state = "revive";
         rune_type = typeof(obj_effect_rune_raise_dead);
         rune_word_type = typeof(obj_effect_temp_visual_cult_rune_spawn_rune1);
@@ -1039,8 +1040,8 @@ public partial class datum_action_innate_expand_sight
     // tg: code/modules/antagonists/heretic/magic/expand_sight.dm:3
     public datum_action_innate_expand_sight()
     {
-        name = "Expand Sight";
-        desc = "Boosts your sight range considerably, allowing you to see enemies from much further away.";
+        name = Tt.datum_action_innate_expand_sight.Text;
+        desc = Tt.datum_action_innate_expand_sight__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
         button_icon_state = "eye";
         background_icon_state = "bg_heretic";
@@ -1060,8 +1061,8 @@ public partial class datum_action_innate_ai
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:60
     public datum_action_innate_ai()
     {
-        name = "AI Action";
-        desc = "You aren't entirely sure what this does, but it's very beepy and boopy.";
+        name = Tt.datum_action_innate_ai.Text;
+        desc = Tt.datum_action_innate_ai__desc.Text;
         background_icon_state = "bg_tech_blue";
         overlay_icon_state = "bg_tech_blue_border";
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
@@ -1075,7 +1076,7 @@ public partial class datum_action_innate_ai_ranged
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:107
     public datum_action_innate_ai_ranged()
     {
-        name = "Ranged AI Action";
+        name = Tt.datum_action_innate_ai_ranged.Text;
         auto_use_uses = 0;
         click_action = 1;
     }
@@ -1088,8 +1089,8 @@ public partial class datum_action_innate_ai_ranged_override_machine
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:449
     public datum_action_innate_ai_ranged_override_machine()
     {
-        name = "Override Machine";
-        desc = "Animates a targeted machine, causing it to attack anyone nearby.";
+        name = Tt.datum_action_innate_ai_ranged_override_machine.Text;
+        desc = Tt.datum_action_innate_ai_ranged_override_machine__desc.Text;
         button_icon_state = "override_machine";
         uses = 4;
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/override_machine_target.dmi");
@@ -1105,8 +1106,8 @@ public partial class datum_action_innate_ai_ranged_overload_machine
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:532
     public datum_action_innate_ai_ranged_overload_machine()
     {
-        name = "Overload Machine";
-        desc = "Overheats a machine, causing a small explosion after a short time.";
+        name = Tt.datum_action_innate_ai_ranged_overload_machine.Text;
+        desc = Tt.datum_action_innate_ai_ranged_overload_machine__desc.Text;
         button_icon_state = "overload_machine";
         uses = 2;
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/overload_machine_target.dmi");
@@ -1122,8 +1123,8 @@ public partial class datum_action_innate_ai_ranged_emag
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:1087
     public datum_action_innate_ai_ranged_emag()
     {
-        name = "Targeted Safeties Override";
-        desc = "Allows you to effectively emag anything you click on.";
+        name = Tt.datum_action_innate_ai_ranged_emag.Text;
+        desc = Tt.datum_action_innate_ai_ranged_emag__desc.Text;
         button_icon = Dm.resource("icons/obj/card.dmi");
         button_icon_state = "emag";
         uses = 7;
@@ -1145,9 +1146,9 @@ public partial class datum_action_innate_ai_ranged_core_tilt
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:1182
     public datum_action_innate_ai_ranged_core_tilt()
     {
-        name = "Roll over";
+        name = Tt.datum_action_innate_ai_ranged_core_tilt.Text;
         button_icon_state = "roll_over";
-        desc = "Allows you to roll over in the direction of your choosing, crushing anything in your way.";
+        desc = Tt.datum_action_innate_ai_ranged_core_tilt__desc.Text;
         auto_use_uses = 0;
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/supplypod_target.dmi");
         uses = 20;
@@ -1165,8 +1166,8 @@ public partial class datum_action_innate_ai_ranged_remote_vendor_tilt
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:1281
     public datum_action_innate_ai_ranged_remote_vendor_tilt()
     {
-        name = "Remotely tilt vendor";
-        desc = "Use to remotely tilt a vendor in any direction you desire.";
+        name = Tt.datum_action_innate_ai_ranged_remote_vendor_tilt.Text;
+        desc = Tt.datum_action_innate_ai_ranged_remote_vendor_tilt__desc.Text;
         button_icon_state = "vendor_tilt";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/supplypod_target.dmi");
         uses = 8;
@@ -1182,8 +1183,8 @@ public partial class datum_action_innate_ai_ranged_power_apc
     // tg: code/modules/mob/living/silicon/ai/ai_actions/remote_power.dm:9
     public datum_action_innate_ai_ranged_power_apc()
     {
-        name = "remotely power APC";
-        desc = "Use to remotely power an APC.";
+        name = Tt.datum_action_innate_ai_ranged_power_apc.Text;
+        desc = Tt.datum_action_innate_ai_ranged_power_apc__desc.Text;
         button_icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         button_icon_state = "apc0";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/supplypod_target.dmi");
@@ -1199,8 +1200,8 @@ public partial class datum_action_innate_ai_nuke_station
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:179
     public datum_action_innate_ai_nuke_station()
     {
-        name = "Doomsday Device";
-        desc = "Activates the doomsday device. This is not reversible.";
+        name = Tt.datum_action_innate_ai_nuke_station.Text;
+        desc = Tt.datum_action_innate_ai_nuke_station__desc.Text;
         button_icon = Dm.resource("icons/obj/machines/nuke_terminal.dmi");
         button_icon_state = "nuclearbomb_timing";
         auto_use_uses = 0;
@@ -1216,8 +1217,8 @@ public partial class datum_action_innate_ai_lockdown
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:397
     public datum_action_innate_ai_lockdown()
     {
-        name = "Lockdown";
-        desc = "Closes, bolts, and electrifies every airlock, firelock, and blast door on the station. After 90 seconds, they will reset themselves.";
+        name = Tt.datum_action_innate_ai_lockdown.Text;
+        desc = Tt.datum_action_innate_ai_lockdown__desc.Text;
         button_icon_state = "lockdown";
         uses = 1;
     }
@@ -1230,8 +1231,8 @@ public partial class datum_action_innate_ai_destroy_rcds
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:507
     public datum_action_innate_ai_destroy_rcds()
     {
-        name = "Destroy RCDs";
-        desc = "Detonate all non-cyborg RCDs on the station.";
+        name = Tt.datum_action_innate_ai_destroy_rcds.Text;
+        desc = Tt.datum_action_innate_ai_destroy_rcds__desc.Text;
         button_icon_state = "detonate_rcds";
         uses = 1;
         cooldown_period = 100;
@@ -1245,8 +1246,8 @@ public partial class datum_action_innate_ai_blackout
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:593
     public datum_action_innate_ai_blackout()
     {
-        name = "Blackout";
-        desc = "Overloads random lights across the station.";
+        name = Tt.datum_action_innate_ai_blackout.Text;
+        desc = Tt.datum_action_innate_ai_blackout__desc.Text;
         button_icon_state = "blackout";
         uses = 3;
         auto_use_uses = 0;
@@ -1260,8 +1261,8 @@ public partial class datum_action_innate_ai_honk
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:627
     public datum_action_innate_ai_honk()
     {
-        name = "Percussive Intercomm Interference";
-        desc = "Rock the station's intercom system with an obnoxious HONK!";
+        name = Tt.datum_action_innate_ai_honk.Text;
+        desc = Tt.datum_action_innate_ai_honk__desc.Text;
         button_icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         button_icon_state = "intercom";
         uses = 2;
@@ -1277,8 +1278,8 @@ public partial class datum_action_innate_ai_place_transformer
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:660
     public datum_action_innate_ai_place_transformer()
     {
-        name = "Place Robotics Factory";
-        desc = "Places a machine that converts humans into cyborgs. Conveyor belts included!";
+        name = Tt.datum_action_innate_ai_place_transformer.Text;
+        desc = Tt.datum_action_innate_ai_place_transformer__desc.Text;
         button_icon_state = "robotic_factory";
         uses = 1;
         auto_use_uses = 0;
@@ -1292,8 +1293,8 @@ public partial class datum_action_innate_ai_break_air_alarms
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:736
     public datum_action_innate_ai_break_air_alarms()
     {
-        name = "Override Air Alarm Safeties";
-        desc = "Enables extremely dangerous settings on all air alarms.";
+        name = Tt.datum_action_innate_ai_break_air_alarms.Text;
+        desc = Tt.datum_action_innate_ai_break_air_alarms__desc.Text;
         button_icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         button_icon_state = "alarmx";
         uses = 1;
@@ -1307,8 +1308,8 @@ public partial class datum_action_innate_ai_break_fire_alarms
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:763
     public datum_action_innate_ai_break_fire_alarms()
     {
-        name = "Override Thermal Sensors";
-        desc = "Disables the automatic temperature sensing on all fire alarms, making them effectively useless.";
+        name = Tt.datum_action_innate_ai_break_fire_alarms.Text;
+        desc = Tt.datum_action_innate_ai_break_fire_alarms__desc.Text;
         button_icon_state = "break_fire_alarms";
         uses = 1;
     }
@@ -1321,8 +1322,8 @@ public partial class datum_action_innate_ai_emergency_lights
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:793
     public datum_action_innate_ai_emergency_lights()
     {
-        name = "Disable Emergency Lights";
-        desc = "Disables all emergency lighting. Note that emergency lights can be restored through reboot at an APC.";
+        name = Tt.datum_action_innate_ai_emergency_lights.Text;
+        desc = Tt.datum_action_innate_ai_emergency_lights__desc.Text;
         button_icon = Dm.resource("icons/obj/lighting.dmi");
         button_icon_state = "floor_emergency";
         uses = 1;
@@ -1336,8 +1337,8 @@ public partial class datum_action_innate_ai_reactivate_cameras
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:820
     public datum_action_innate_ai_reactivate_cameras()
     {
-        name = "Reactivate Cameras";
-        desc = "Reactivates disabled cameras across the station; remaining uses can be used later.";
+        name = Tt.datum_action_innate_ai_reactivate_cameras.Text;
+        desc = Tt.datum_action_innate_ai_reactivate_cameras__desc.Text;
         button_icon_state = "reactivate_cameras";
         uses = 30;
         auto_use_uses = 0;
@@ -1354,9 +1355,9 @@ public partial class datum_action_innate_ai_voice_changer
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:950
     public datum_action_innate_ai_voice_changer()
     {
-        name = "Voice Changer";
+        name = Tt.datum_action_innate_ai_voice_changer.Text;
         button_icon_state = "voice_changer";
-        desc = "Allows you to change the AI's voice.";
+        desc = Tt.datum_action_innate_ai_voice_changer__desc.Text;
         auto_use_uses = 0;
     }
 }
@@ -1368,8 +1369,8 @@ public partial class datum_action_innate_summon_rift
     // tg: code/modules/antagonists/space_dragon/carp_rift.dm:9
     public datum_action_innate_summon_rift()
     {
-        name = "Summon Rift";
-        desc = "Summon a rift to bring forth a horde of space carp.";
+        name = Tt.datum_action_innate_summon_rift.Text;
+        desc = Tt.datum_action_innate_summon_rift__desc.Text;
         background_icon_state = "bg_default";
         overlay_icon_state = "bg_default_border";
         button_icon = Dm.resource("icons/mob/actions/actions_space_dragon.dmi");
@@ -1384,8 +1385,8 @@ public partial class datum_action_innate_locate_rift
     // tg: code/modules/antagonists/space_dragon/carp_rift.dm:57
     public datum_action_innate_locate_rift()
     {
-        name = "Locate Rift";
-        desc = "Find out where a potential rift location is.";
+        name = Tt.datum_action_innate_locate_rift.Text;
+        desc = Tt.datum_action_innate_locate_rift__desc.Text;
         background_icon_state = "bg_default";
         overlay_icon_state = "bg_default_border";
         button_icon = Dm.resource("icons/mob/actions/actions_space_dragon.dmi");
@@ -1402,8 +1403,8 @@ public partial class datum_action_innate_timeout
     // tg: code/modules/basketball/referee.dm:9
     public datum_action_innate_timeout()
     {
-        name = "Call foul";
-        desc = "Puts a person in a timeout for a few seconds.";
+        name = Tt.datum_action_innate_timeout.Text;
+        desc = Tt.datum_action_innate_timeout__desc.Text;
         button_icon = Dm.resource("icons/obj/clothing/masks.dmi");
         button_icon_state = "whistle";
         click_action = 1;
@@ -1421,8 +1422,8 @@ public partial class datum_action_innate_mafia_panel
     // tg: code/modules/mafia/controller.dm:857
     public datum_action_innate_mafia_panel()
     {
-        name = "Mafia Panel";
-        desc = "Use this to play.";
+        name = Tt.datum_action_innate_mafia_panel.Text;
+        desc = Tt.datum_action_innate_mafia_panel__desc.Text;
         button_icon = Dm.resource("icons/obj/mafia.dmi");
         button_icon_state = "board";
     }
@@ -1435,8 +1436,8 @@ public partial class datum_action_innate_brain_undeployment
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/the_thing.dm:2
     public datum_action_innate_brain_undeployment()
     {
-        name = "Disconnect from shell";
-        desc = "Stop controlling your shell and resume normal core operations.";
+        name = Tt.datum_action_innate_brain_undeployment.Text;
+        desc = Tt.datum_action_innate_brain_undeployment__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "ai_core";
     }
@@ -1452,8 +1453,8 @@ public partial class datum_action_innate_seek_master
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:60
     public datum_action_innate_seek_master()
     {
-        name = "Seek your Master";
-        desc = "You and your master share a soul-link that informs you of their location";
+        name = Tt.datum_action_innate_seek_master.Text;
+        desc = Tt.datum_action_innate_seek_master__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         buttontooltipstyle = "cult";
@@ -1469,8 +1470,8 @@ public partial class datum_action_innate_seek_master_heretic
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:229
     public datum_action_innate_seek_master_heretic()
     {
-        name = "Seek your Master";
-        desc = "Use your direct link to the Mansus to sense where your master is located via the arrow on the top-right of your HUD.";
+        name = Tt.datum_action_innate_seek_master_heretic.Text;
+        desc = Tt.datum_action_innate_seek_master_heretic__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
@@ -1485,8 +1486,8 @@ public partial class datum_action_innate_seek_prey
     // tg: code/modules/mob/living/basic/cult/constructs/harvester.dm:101
     public datum_action_innate_seek_prey()
     {
-        name = "Seek the Harvest";
-        desc = "None can hide from Nar'Sie, activate to track a survivor attempting to flee the red harvest!";
+        name = Tt.datum_action_innate_seek_prey.Text;
+        desc = Tt.datum_action_innate_seek_prey__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
@@ -1502,7 +1503,7 @@ public partial class datum_action_innate_raptor_wings
     // tg: code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:330
     public datum_action_innate_raptor_wings()
     {
-        name = "Toggle Flight";
+        name = Tt.datum_action_innate_raptor_wings.Text;
         check_flags = 26;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "raptor_wings";
@@ -1518,8 +1519,8 @@ public partial class datum_action_innate_deliver_gondola_package
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:67
     public datum_action_innate_deliver_gondola_package()
     {
-        name = "Deliver";
-        desc = "Open your pod and release any contents stored within.";
+        name = Tt.datum_action_innate_deliver_gondola_package.Text;
+        desc = Tt.datum_action_innate_deliver_gondola_package__desc.Text;
         button_icon = Dm.resource("icons/hud/screen_gen.dmi");
         button_icon_state = "arrow";
         check_flags = 32;
@@ -1533,8 +1534,8 @@ public partial class datum_action_innate_check_gondola_contents
     // tg: code/modules/mob/living/basic/pets/gondolas/gondolapod.dm:87
     public datum_action_innate_check_gondola_contents()
     {
-        name = "Check contents";
-        desc = "See how many items you are currently holding in your pod.";
+        name = Tt.datum_action_innate_check_gondola_contents.Text;
+        desc = Tt.datum_action_innate_check_gondola_contents__desc.Text;
         button_icon = Dm.resource("icons/hud/implants.dmi");
         button_icon_state = "storage";
         check_flags = 32;
@@ -1548,8 +1549,8 @@ public partial class datum_action_innate_mimic_lock__2 : datum_action_innate
     // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:239
     public datum_action_innate_mimic_lock__2()
     {
-        name = "Lock/Unlock";
-        desc = "Toggle preventing yourself from being opened or closed.";
+        name = Tt.datum_action_innate_mimic_lock.Text;
+        desc = Tt.datum_action_innate_mimic_lock__desc.Text;
         button_icon = Dm.resource("icons/hud/radial.dmi");
         button_icon_state = "radial_lock";
         background_icon_state = "bg_default";
@@ -1587,9 +1588,9 @@ public partial class datum_action_innate_slime_evolve
     // tg: code/modules/mob/living/basic/slime/actions.dm:39
     public datum_action_innate_slime_evolve()
     {
-        name = "Evolve";
+        name = Tt.datum_action_innate_slime_evolve.Text;
         button_icon_state = "slimegrow";
-        desc = "This will let you evolve from baby to adult slime.";
+        desc = Tt.datum_action_innate_slime_evolve__desc.Text;
         life_stage_required = "baby";
         needs_growth = 1;
         nutrition_cost = 100;
@@ -1603,9 +1604,9 @@ public partial class datum_action_innate_slime_reproduce
     // tg: code/modules/mob/living/basic/slime/actions.dm:87
     public datum_action_innate_slime_reproduce()
     {
-        name = "Reproduce";
+        name = Tt.datum_action_innate_slime_reproduce.Text;
         button_icon_state = "slimesplit";
-        desc = "This will make you split into four slimes.";
+        desc = Tt.datum_action_innate_slime_reproduce__desc.Text;
         life_stage_required = "adult";
         needs_growth = 1;
     }
@@ -1618,8 +1619,8 @@ public partial class datum_action_innate_toggle_passthrough
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:166
     public datum_action_innate_toggle_passthrough()
     {
-        name = "Toggle passthrough";
-        desc = "Toggles your ability to phase through everything, including your gear and any incompatible organs/limbs.";
+        name = Tt.datum_action_innate_toggle_passthrough.Text;
+        desc = Tt.datum_action_innate_toggle_passthrough__desc.Text;
         button_icon = Dm.resource("icons/hud/actions.dmi");
         button_icon_state = "ghost";
     }
@@ -1634,7 +1635,7 @@ public partial class datum_action_innate_regenerate_limbs
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:169
     public datum_action_innate_regenerate_limbs()
     {
-        name = "Regenerate Limbs";
+        name = Tt.datum_action_innate_regenerate_limbs.Text;
         check_flags = 8;
         button_icon_state = "slimeheal";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -1650,7 +1651,7 @@ public partial class datum_action_innate_split_body
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:304
     public datum_action_innate_split_body()
     {
-        name = "Split Body";
+        name = Tt.datum_action_innate_split_body.Text;
         check_flags = 8;
         button_icon_state = "slimesplit";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -1666,7 +1667,7 @@ public partial class datum_action_innate_swap_body
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:375
     public datum_action_innate_swap_body()
     {
-        name = "Swap Body";
+        name = Tt.datum_action_innate_swap_body.Text;
         check_flags = 0;
         button_icon_state = "slimeswap";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -1682,8 +1683,8 @@ public partial class datum_action_innate_integrate_extract
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:590
     public datum_action_innate_integrate_extract()
     {
-        name = "Integrate Extract";
-        desc = "Eat a slime extract to use its properties.";
+        name = Tt.datum_action_innate_integrate_extract.Text;
+        desc = Tt.datum_action_innate_integrate_extract__desc.Text;
         check_flags = 8;
         button_icon_state = "slimeconsume";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -1701,8 +1702,8 @@ public partial class datum_action_innate_use_extract
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:659
     public datum_action_innate_use_extract()
     {
-        name = "Extract Minor Activation";
-        desc = "Pulse the slime extract with energized jelly to activate it.";
+        name = Tt.datum_action_innate_use_extract.Text;
+        desc = Tt.datum_action_innate_use_extract__desc.Text;
         check_flags = 8;
         button_icon_state = "slimeuse1";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -1718,8 +1719,8 @@ public partial class datum_action_innate_use_extract_major : datum_action_innate
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:701
     public datum_action_innate_use_extract_major()
     {
-        name = "Extract Major Activation";
-        desc = "Pulse the slime extract with plasma jelly to activate it.";
+        name = Tt.datum_action_innate_use_extract_major.Text;
+        desc = Tt.datum_action_innate_use_extract_major__desc.Text;
         button_icon_state = "slimeuse2";
         activation_type = 2;
     }
@@ -1732,8 +1733,8 @@ public partial class datum_action_innate_project_thought
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:745
     public datum_action_innate_project_thought()
     {
-        name = "Send Thought";
-        desc = "Send a private psychic message to someone you can see.";
+        name = Tt.datum_action_innate_project_thought.Text;
+        desc = Tt.datum_action_innate_project_thought__desc.Text;
         button_icon_state = "send_mind";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
         background_icon_state = "bg_alien";
@@ -1751,8 +1752,8 @@ public partial class datum_action_innate_link_minds
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:787
     public datum_action_innate_link_minds()
     {
-        name = "Link Minds";
-        desc = "Link someone's mind to your Slime Link, allowing them to communicate telepathically with other linked minds.";
+        name = Tt.datum_action_innate_link_minds.Text;
+        desc = Tt.datum_action_innate_link_minds__desc.Text;
         button_icon_state = "mindlink";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
         background_icon_state = "bg_alien";
@@ -1767,8 +1768,8 @@ public partial class datum_action_innate_core_return
     // tg: code/modules/mob/living/silicon/ai/ai.dm:696
     public datum_action_innate_core_return()
     {
-        name = "Return to Main Core";
-        desc = "Leave the APC and resume normal core operations.";
+        name = Tt.datum_action_innate_core_return.Text;
+        desc = Tt.datum_action_innate_core_return__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "ai_malf_core";
     }
@@ -1783,8 +1784,8 @@ public partial class datum_action_innate_choose_modules
     // tg: code/modules/mob/living/silicon/ai/ai.dm:873
     public datum_action_innate_choose_modules()
     {
-        name = "Malfunction Modules";
-        desc = "Choose from a variety of insidious modules to aid you.";
+        name = Tt.datum_action_innate_choose_modules.Text;
+        desc = Tt.datum_action_innate_choose_modules__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "modules_menu";
     }
@@ -1797,8 +1798,8 @@ public partial class datum_action_innate_deploy_shell
     // tg: code/modules/mob/living/silicon/ai/ai.dm:1022
     public datum_action_innate_deploy_shell()
     {
-        name = "Deploy to AI Shell";
-        desc = "Wirelessly control a specialized cyborg shell.";
+        name = Tt.datum_action_innate_deploy_shell.Text;
+        desc = Tt.datum_action_innate_deploy_shell__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "ai_shell";
     }
@@ -1813,8 +1814,8 @@ public partial class datum_action_innate_deploy_last_shell
     // tg: code/modules/mob/living/silicon/ai/ai.dm:1036
     public datum_action_innate_deploy_last_shell()
     {
-        name = "Reconnect to shell";
-        desc = "Reconnect to the most recently used AI shell.";
+        name = Tt.datum_action_innate_deploy_last_shell.Text;
+        desc = Tt.datum_action_innate_deploy_last_shell__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "ai_last_shell";
     }
@@ -1827,8 +1828,8 @@ public partial class datum_action_innate_undeployment
     // tg: code/modules/mob/living/silicon/robot/robot.dm:881
     public datum_action_innate_undeployment()
     {
-        name = "Disconnect from shell";
-        desc = "Stop controlling your shell and resume normal core operations.";
+        name = Tt.datum_action_innate_undeployment.Text;
+        desc = Tt.datum_action_innate_undeployment__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "ai_core";
     }
@@ -1844,7 +1845,7 @@ public partial class datum_action_innate_megafauna_attack
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/_megafauna.dm:198
     public datum_action_innate_megafauna_attack()
     {
-        name = "Megafauna Attack";
+        name = Tt.datum_action_innate_megafauna_attack.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "";
     }
@@ -1857,7 +1858,7 @@ public partial class datum_action_innate_megafauna_attack_blink : datum_action_i
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:112
     public datum_action_innate_megafauna_attack_blink()
     {
-        name = "Blink To Target";
+        name = Tt.datum_action_innate_megafauna_attack_blink.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
         chosen_message = "<span class='colossus'>You are now blinking to your target.</span>";
@@ -1872,7 +1873,7 @@ public partial class datum_action_innate_megafauna_attack_chaser_swarm : datum_a
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:119
     public datum_action_innate_megafauna_attack_chaser_swarm()
     {
-        name = "Chaser Swarm";
+        name = Tt.datum_action_innate_megafauna_attack_chaser_swarm.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "hierophant_squares_indefinite";
         chosen_message = "<span class='colossus'>You are firing a chaser swarm at your target.</span>";
@@ -1887,7 +1888,7 @@ public partial class datum_action_innate_megafauna_attack_cross_blasts : datum_a
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:126
     public datum_action_innate_megafauna_attack_cross_blasts()
     {
-        name = "Cross Blasts";
+        name = Tt.datum_action_innate_megafauna_attack_cross_blasts.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "hierophant_blast_indefinite";
         chosen_message = "<span class='colossus'>You are now firing cross blasts at your target.</span>";
@@ -1902,7 +1903,7 @@ public partial class datum_action_innate_megafauna_attack_blink_spam : datum_act
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:133
     public datum_action_innate_megafauna_attack_blink_spam()
     {
-        name = "Blink Chase";
+        name = Tt.datum_action_innate_megafauna_attack_blink_spam.Text;
         button_icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         button_icon_state = "hierophant_club_ready_beacon";
         chosen_message = "<span class='colossus'>You are now repeatedly blinking at your target.</span>";
@@ -1920,7 +1921,7 @@ public partial class datum_action_innate_elite_attack
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/elite.dm:71
     public datum_action_innate_elite_attack()
     {
-        name = "Elite Attack";
+        name = Tt.datum_action_innate_elite_attack.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_elites.dmi");
         button_icon_state = "";
         background_icon_state = "bg_default";
@@ -1935,7 +1936,7 @@ public partial class datum_action_innate_elite_attack_tentacle_patch : datum_act
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/goliath_broodmother.dm:61
     public datum_action_innate_elite_attack_tentacle_patch()
     {
-        name = "Tentacle Patch";
+        name = Tt.datum_action_innate_elite_attack_tentacle_patch.Text;
         button_icon_state = "tentacle_patch";
         chosen_message = "<span class='boldwarning'>You are now attacking with a patch of tentacles.</span>";
         chosen_attack_num = 1;
@@ -1949,7 +1950,7 @@ public partial class datum_action_innate_elite_attack_spawn_children : datum_act
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/goliath_broodmother.dm:67
     public datum_action_innate_elite_attack_spawn_children()
     {
-        name = "Spawn Children";
+        name = Tt.datum_action_innate_elite_attack_spawn_children.Text;
         button_icon_state = "spawn_children";
         chosen_message = "<span class='boldwarning'>You will spawn two children at your location to assist you in combat. You can have up to 8.</span>";
         chosen_attack_num = 2;
@@ -1963,7 +1964,7 @@ public partial class datum_action_innate_elite_attack_rage : datum_action_innate
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/goliath_broodmother.dm:73
     public datum_action_innate_elite_attack_rage()
     {
-        name = "Rage";
+        name = Tt.datum_action_innate_elite_attack_rage.Text;
         button_icon_state = "rage";
         chosen_message = "<span class='boldwarning'>You will temporarily increase your movement speed.</span>";
         chosen_attack_num = 3;
@@ -1977,7 +1978,7 @@ public partial class datum_action_innate_elite_attack_call_children : datum_acti
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/goliath_broodmother.dm:79
     public datum_action_innate_elite_attack_call_children()
     {
-        name = "Call Children";
+        name = Tt.datum_action_innate_elite_attack_call_children.Text;
         button_icon_state = "call_children";
         chosen_message = "<span class='boldwarning'>You will summon your children to your location.</span>";
         chosen_attack_num = 4;
@@ -1991,7 +1992,7 @@ public partial class datum_action_innate_elite_attack_herald_trishot : datum_act
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:74
     public datum_action_innate_elite_attack_herald_trishot()
     {
-        name = "Triple Shot";
+        name = Tt.datum_action_innate_elite_attack_herald_trishot.Text;
         button_icon_state = "herald_trishot";
         chosen_message = "<span class='boldwarning'>You are now firing three shots in your chosen direction.</span>";
         chosen_attack_num = 1;
@@ -2005,7 +2006,7 @@ public partial class datum_action_innate_elite_attack_herald_directionalshot : d
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:80
     public datum_action_innate_elite_attack_herald_directionalshot()
     {
-        name = "Circular Shot";
+        name = Tt.datum_action_innate_elite_attack_herald_directionalshot.Text;
         button_icon_state = "herald_directionalshot";
         chosen_message = "<span class='boldwarning'>You are firing projectiles in all directions.</span>";
         chosen_attack_num = 2;
@@ -2019,7 +2020,7 @@ public partial class datum_action_innate_elite_attack_herald_teleshot : datum_ac
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:86
     public datum_action_innate_elite_attack_herald_teleshot()
     {
-        name = "Teleport Shot";
+        name = Tt.datum_action_innate_elite_attack_herald_teleshot.Text;
         button_icon_state = "herald_teleshot";
         chosen_message = "<span class='boldwarning'>You will now fire a shot which teleports you where it lands.</span>";
         chosen_attack_num = 3;
@@ -2033,7 +2034,7 @@ public partial class datum_action_innate_elite_attack_herald_mirror : datum_acti
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:92
     public datum_action_innate_elite_attack_herald_mirror()
     {
-        name = "Summon Mirror";
+        name = Tt.datum_action_innate_elite_attack_herald_mirror.Text;
         button_icon_state = "herald_mirror";
         chosen_message = "<span class='boldwarning'>You will spawn a mirror which duplicates your attacks.</span>";
         chosen_attack_num = 4;
@@ -2047,7 +2048,7 @@ public partial class datum_action_innate_elite_attack_legionnaire_charge : datum
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:57
     public datum_action_innate_elite_attack_legionnaire_charge()
     {
-        name = "Legionnaire Charge";
+        name = Tt.datum_action_innate_elite_attack_legionnaire_charge.Text;
         button_icon_state = "legionnaire_charge";
         chosen_message = "<span class='boldwarning'>You will attempt to grab your opponent and throw them.</span>";
         chosen_attack_num = 1;
@@ -2061,7 +2062,7 @@ public partial class datum_action_innate_elite_attack_head_detach : datum_action
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:63
     public datum_action_innate_elite_attack_head_detach()
     {
-        name = "Release Head";
+        name = Tt.datum_action_innate_elite_attack_head_detach.Text;
         button_icon_state = "head_detach";
         chosen_message = "<span class='boldwarning'>You will now detach your head or kill it if it is already released.</span>";
         chosen_attack_num = 2;
@@ -2075,7 +2076,7 @@ public partial class datum_action_innate_elite_attack_bonfire_teleport : datum_a
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:69
     public datum_action_innate_elite_attack_bonfire_teleport()
     {
-        name = "Bonfire Teleport";
+        name = Tt.datum_action_innate_elite_attack_bonfire_teleport.Text;
         button_icon_state = "bonfire_teleport";
         chosen_message = "<span class='boldwarning'>You will leave a bonfire.  Second use will let you swap positions with it indefinitely.  Using this move on the same tile as your active bonfire removes it.</span>";
         chosen_attack_num = 3;
@@ -2089,7 +2090,7 @@ public partial class datum_action_innate_elite_attack_spew_smoke : datum_action_
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:75
     public datum_action_innate_elite_attack_spew_smoke()
     {
-        name = "Spew Smoke";
+        name = Tt.datum_action_innate_elite_attack_spew_smoke.Text;
         button_icon_state = "spew_smoke";
         chosen_message = "<span class='boldwarning'>Your head will spew smoke in an area, wherever it may be.</span>";
         chosen_attack_num = 4;
@@ -2103,7 +2104,7 @@ public partial class datum_action_innate_elite_attack_singular_shot : datum_acti
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm:53
     public datum_action_innate_elite_attack_singular_shot()
     {
-        name = "Singular Shot";
+        name = Tt.datum_action_innate_elite_attack_singular_shot.Text;
         button_icon_state = "singular_shot";
         chosen_message = "<span class='boldwarning'>You are now creating a single linear magic square.</span>";
         chosen_attack_num = 1;
@@ -2117,7 +2118,7 @@ public partial class datum_action_innate_elite_attack_magic_box : datum_action_i
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm:59
     public datum_action_innate_elite_attack_magic_box()
     {
-        name = "Magic Box";
+        name = Tt.datum_action_innate_elite_attack_magic_box.Text;
         button_icon_state = "magic_box";
         chosen_message = "<span class='boldwarning'>You are now attacking with a box of magic squares.</span>";
         chosen_attack_num = 2;
@@ -2131,7 +2132,7 @@ public partial class datum_action_innate_elite_attack_pandora_teleport : datum_a
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm:65
     public datum_action_innate_elite_attack_pandora_teleport()
     {
-        name = "Line Teleport";
+        name = Tt.datum_action_innate_elite_attack_pandora_teleport.Text;
         button_icon_state = "pandora_teleport";
         chosen_message = "<span class='boldwarning'>You will now teleport to your target.</span>";
         chosen_attack_num = 3;
@@ -2145,7 +2146,7 @@ public partial class datum_action_innate_elite_attack_aoe_squares : datum_action
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/pandora.dm:71
     public datum_action_innate_elite_attack_aoe_squares()
     {
-        name = "AOE Blast";
+        name = Tt.datum_action_innate_elite_attack_aoe_squares.Text;
         button_icon_state = "aoe_squares";
         chosen_message = "<span class='boldwarning'>Your attacks will spawn an AOE blast at your target location.</span>";
         chosen_attack_num = 4;
@@ -2161,7 +2162,7 @@ public partial class datum_action_innate_pai
     // tg: code/modules/pai/actions.dm:2
     public datum_action_innate_pai()
     {
-        name = "PAI Action";
+        name = Tt.datum_action_innate_pai.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
     }
 }
@@ -2173,7 +2174,7 @@ public partial class datum_action_innate_pai_software
     // tg: code/modules/pai/actions.dm:13
     public datum_action_innate_pai_software()
     {
-        name = "Software Interface";
+        name = Tt.datum_action_innate_pai_software.Text;
         button_icon_state = "pai";
         background_icon_state = "bg_tech";
         overlay_icon_state = "bg_tech_border";
@@ -2187,7 +2188,7 @@ public partial class datum_action_innate_pai_shell
     // tg: code/modules/pai/actions.dm:25
     public datum_action_innate_pai_shell()
     {
-        name = "Toggle Holoform";
+        name = Tt.datum_action_innate_pai_shell.Text;
         button_icon_state = "pai_holoform";
         background_icon_state = "bg_tech";
         overlay_icon_state = "bg_tech_border";
@@ -2201,7 +2202,7 @@ public partial class datum_action_innate_pai_chassis
     // tg: code/modules/pai/actions.dm:40
     public datum_action_innate_pai_chassis()
     {
-        name = "Holochassis Appearance Composite";
+        name = Tt.datum_action_innate_pai_chassis.Text;
         button_icon_state = "pai_chassis";
         background_icon_state = "bg_tech";
         overlay_icon_state = "bg_tech_border";
@@ -2215,7 +2216,7 @@ public partial class datum_action_innate_pai_rest
     // tg: code/modules/pai/actions.dm:52
     public datum_action_innate_pai_rest()
     {
-        name = "Rest";
+        name = Tt.datum_action_innate_pai_rest.Text;
         button_icon_state = "pai_rest";
         background_icon_state = "bg_tech";
         overlay_icon_state = "bg_tech_border";
@@ -2229,7 +2230,7 @@ public partial class datum_action_innate_pai_light
     // tg: code/modules/pai/actions.dm:64
     public datum_action_innate_pai_light()
     {
-        name = "Toggle Integrated Lights";
+        name = Tt.datum_action_innate_pai_light.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "emp";
         background_icon_state = "bg_tech";
@@ -2244,7 +2245,7 @@ public partial class datum_action_innate_pai_messenger
     // tg: code/modules/pai/actions.dm:77
     public datum_action_innate_pai_messenger()
     {
-        name = "Interact with PDA";
+        name = Tt.datum_action_innate_pai_messenger.Text;
         button_icon_state = "pda";
         background_icon_state = "bg_tech";
         overlay_icon_state = "bg_tech_border";
@@ -2272,8 +2273,8 @@ public partial class datum_action_innate_proto_emitter_firing
     // tg: code/modules/power/singularity/emitter.dm:527
     public datum_action_innate_proto_emitter_firing()
     {
-        name = "Switch to Manual Firing";
-        desc = "The emitter will only fire on your command and at your designated target";
+        name = Tt.datum_action_innate_proto_emitter_firing.Text;
+        desc = Tt.datum_action_innate_proto_emitter_firing__desc.Text;
         button_icon_state = "mech_zoom_on";
     }
 }
@@ -2285,8 +2286,8 @@ public partial class datum_action_innate_stop_projection
     // tg: code/modules/religion/dreams/dream_projection.dm:180
     public datum_action_innate_stop_projection()
     {
-        name = "Stop Projection";
-        desc = "Stop astrally projecting and return to your body.";
+        name = Tt.datum_action_innate_stop_projection.Text;
+        desc = Tt.datum_action_innate_stop_projection__desc.Text;
     }
 }
 
@@ -2297,7 +2298,7 @@ public partial class datum_action_innate_slime_place
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:354
     public datum_action_innate_slime_place()
     {
-        name = "Place Slimes";
+        name = Tt.datum_action_innate_slime_place.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "slime_down";
     }
@@ -2310,7 +2311,7 @@ public partial class datum_action_innate_slime_pick_up
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:371
     public datum_action_innate_slime_pick_up()
     {
-        name = "Pick up Slime";
+        name = Tt.datum_action_innate_slime_pick_up.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "slime_up";
     }
@@ -2323,7 +2324,7 @@ public partial class datum_action_innate_feed_slime
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:390
     public datum_action_innate_feed_slime()
     {
-        name = "Feed Slimes";
+        name = Tt.datum_action_innate_feed_slime.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "monkey_down";
     }
@@ -2336,7 +2337,7 @@ public partial class datum_action_innate_monkey_recycle
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:408
     public datum_action_innate_monkey_recycle()
     {
-        name = "Recycle Monkeys";
+        name = Tt.datum_action_innate_monkey_recycle.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "monkey_up";
     }
@@ -2349,7 +2350,7 @@ public partial class datum_action_innate_slime_scan
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:425
     public datum_action_innate_slime_scan()
     {
-        name = "Scan Slime";
+        name = Tt.datum_action_innate_slime_scan.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "slime_scan";
     }
@@ -2362,7 +2363,7 @@ public partial class datum_action_innate_feed_potion
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:443
     public datum_action_innate_feed_potion()
     {
-        name = "Apply Potion";
+        name = Tt.datum_action_innate_feed_potion.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "slime_potion";
     }
@@ -2375,7 +2376,7 @@ public partial class datum_action_innate_hotkey_help
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:471
     public datum_action_innate_hotkey_help()
     {
-        name = "Hotkey Help";
+        name = Tt.datum_action_innate_hotkey_help.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_silicon.dmi");
         button_icon_state = "hotkey_help";
     }
@@ -2388,7 +2389,7 @@ public partial class datum_action_innate_shuttledocker_rotate
     // tg: code/modules/shuttle/shuttle_consoles/navigation_computer.dm:408
     public datum_action_innate_shuttledocker_rotate()
     {
-        name = "Rotate";
+        name = Tt.datum_action_innate_shuttledocker_rotate.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_mecha.dmi");
         button_icon_state = "mech_cycle_equip_off";
     }
@@ -2401,7 +2402,7 @@ public partial class datum_action_innate_shuttledocker_place
     // tg: code/modules/shuttle/shuttle_consoles/navigation_computer.dm:420
     public datum_action_innate_shuttledocker_place()
     {
-        name = "Place";
+        name = Tt.datum_action_innate_shuttledocker_place.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_mecha.dmi");
         button_icon_state = "mech_zoom_off";
     }
@@ -2414,7 +2415,7 @@ public partial class datum_action_innate_flight
     // tg: code/modules/surgery/organs/external/wings/wings.dm:261
     public datum_action_innate_flight()
     {
-        name = "Toggle Flight";
+        name = Tt.datum_action_innate_flight.Text;
         check_flags = 26;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "flight";
@@ -2430,7 +2431,7 @@ public partial class datum_action_innate_circuit_equipment_action
     // tg: code/modules/wiremod/components/action/equpiment_action.dm:95
     public datum_action_innate_circuit_equipment_action()
     {
-        name = "Action";
+        name = Tt.datum_action_innate_circuit_equipment_action.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "bci_power";
         check_flags = 8;
@@ -2444,8 +2445,8 @@ public partial class datum_action_innate_mmi_comp_disconnect
     // tg: code/modules/wiremod/components/action/mmi.dm:4
     public datum_action_innate_mmi_comp_disconnect()
     {
-        name = "Disconnect from remote circuit";
-        desc = "Stop controlling an integrated circuit";
+        name = Tt.datum_action_innate_mmi_comp_disconnect.Text;
+        desc = Tt.datum_action_innate_mmi_comp_disconnect__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "ai_core";
     }
@@ -2460,7 +2461,7 @@ public partial class datum_action_innate_bci_charge_action
     // tg: code/modules/wiremod/shell/brain_computer_interface.dm:198
     public datum_action_innate_bci_charge_action()
     {
-        name = "Check BCI Charge";
+        name = Tt.datum_action_innate_bci_charge_action.Text;
         check_flags = 0;
         button_icon = Dm.resource("icons/obj/machines/cell_charger.dmi");
         button_icon_state = "cell";
@@ -2476,7 +2477,7 @@ public partial class datum_action_innate_implant_charge_action
     // tg: code/modules/wiremod/shell/implant.dm:187
     public datum_action_innate_implant_charge_action()
     {
-        name = "Check Implant Charge";
+        name = Tt.datum_action_innate_implant_charge_action.Text;
         check_flags = 0;
         button_icon = Dm.resource("icons/obj/machines/cell_charger.dmi");
         button_icon_state = "cell";

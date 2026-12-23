@@ -13,8 +13,7 @@ public static class Catalogs
 
     /// <summary>
     /// Brings each language's <c>.po</c> files up to the templates: a key the code no longer has is dropped, a new
-    /// key is added with no translation, and everything else keeps its translation, flag and comments. The names
-    /// template is merged only for a language that keeps a <c>names.po</c> (one that needs no forms of a name).
+    /// key is added with no translation, and everything else keeps its translation, flag and comments.
     /// </summary>
     public static int Update(string locale, string only)
     {
@@ -22,8 +21,6 @@ public static class Catalogs
             foreach (string pot in Directory.GetFiles(Path.Combine(locale, "templates"), "*.pot").OrderBy(f => f, StringComparer.Ordinal))
             {
                 string po = Path.Combine(folder, Path.GetFileNameWithoutExtension(pot) + ".po");
-                bool isNames = Path.GetFileName(pot) == "names.pot";
-                if (isNames && !File.Exists(po)) continue;
                 PoFile template = PoFile.Load(pot);
                 PoFile old = File.Exists(po) ? PoFile.Load(po) : new PoFile { Header = template.Header };
                 var have = new Dictionary<(string, string), PoEntry>();
@@ -70,17 +67,6 @@ public static class Catalogs
                 if (listMachine)
                     foreach (PoEntry e in file.Entries.Where(e => e.Str.Length > 0 && e.Machine)) Console.WriteLine($"  {e.Id}\t{e.Str}".Replace("\n", "\\n"));
             }
-            string names = Path.Combine(folder, "names.toml"), pot = Path.Combine(locale, "templates", "names.pot");
-            if (!File.Exists(names) || !File.Exists(pot)) continue;
-            var forms = NamesFile.Load(names);
-            var lower = new Dictionary<string, NameForms>();
-            foreach (var pair in forms) lower.TryAdd(pair.Key.ToLowerInvariant(), pair.Value);
-            PoFile template = PoFile.Load(pot);
-            int found = 0, machineNames = 0;
-            foreach (PoEntry e in template.Entries)
-                if (lower.TryGetValue(e.Id.ToLowerInvariant(), out NameForms f)) { found++; if (f.Machine) machineNames++; }
-            int all = template.Entries.Count;
-            Console.WriteLine($"{code}/names.toml: {forms.Count} names; of the game's {all}: {found - machineNames} human ({Percent(found - machineNames, all)}), {machineNames} machine drafts ({Percent(machineNames, all)}), {all - found} untranslated ({Percent(all - found, all)})");
         }
         return 0;
     }
@@ -93,14 +79,26 @@ public static class Catalogs
     public static List<string> Problems(string id, string str)
     {
         var problems = new List<string>();
-        int args = LocaleTemplate.Positions(id).Count;
-        foreach (int position in LocaleTemplate.Positions(str))
+        int args = Positions(id).Count;
+        foreach (int position in Positions(str))
             if (position > args) { problems.Add($"argument [{position}] but the English text has {args}"); break; }
         if (Tags(id) != Tags(str)) problems.Add("HTML tags differ from the English text");
         if (id.EndsWith('\n') != str.EndsWith('\n')) problems.Add("line break at the end differs");
         if (Tokens(id) != Tokens(str)) problems.Add("%TOKENS differ from the English text");
         if (MixedScript(str) is { } word) problems.Add("the word '" + word + "' mixes Latin letters with another script");
         return problems;
+    }
+
+    static readonly Regex Slot = new(@"\\.|\[(?:([0-9]{1,3})(?:[:?#][^\]]*)?)?\]", RegexOptions.Compiled | RegexOptions.Singleline);
+
+    // the 1-based argument numbers a text uses: [] is the next one in order, [2] or [2:form] the second
+    static List<int> Positions(string template)
+    {
+        var used = new List<int>();
+        int next = 0;
+        foreach (Match m in Slot.Matches(template))
+            if (m.Value[0] != '\\') used.Add(m.Groups[1].Success ? int.Parse(m.Groups[1].Value) : ++next);
+        return used;
     }
 
     static readonly Regex Token = new(@"%[A-Z][A-Z_]+%?", RegexOptions.Compiled);
@@ -218,62 +216,6 @@ public static class Catalogs
         }
         file.Save(po);
         Console.WriteLine($"{Path.GetFileName(po)}: {applied} drafts applied, {rejected} rejected by the checks, {kept} keys already translated");
-        return 0;
-    }
-
-    /// <summary>
-    /// Writes the names of the template that the language's <c>names.toml</c> lacks, as numbered lists like
-    /// <see cref="DraftExport"/>'s (<c>names.001.en.tsv</c>).
-    /// </summary>
-    public static int DraftExportNames(string locale, string code, string outFolder, int size)
-    {
-        Directory.CreateDirectory(outFolder);
-        string path = Path.Combine(locale, code, "names.toml");
-        var have = new HashSet<string>((File.Exists(path) ? NamesFile.Load(path) : new Dictionary<string, NameForms>()).Keys.Select(k => k.ToLowerInvariant()));
-        var todo = PoFile.Load(Path.Combine(locale, "templates", "names.pot")).Entries.Where(e => !have.Contains(e.Id.ToLowerInvariant())).ToList();
-        int files = 0;
-        for (int at = 0; at < todo.Count; at += size, files++)
-            File.WriteAllLines(Path.Combine(outFolder, $"names.{files + 1:000}.en.tsv"), todo.Skip(at).Take(size).Select((e, i) => (at + i + 1) + "\t" + Tsv(e.Id)));
-        Console.WriteLine($"{todo.Count} names without forms in {files} files under {outFolder}");
-        return 0;
-    }
-
-    /// <summary>
-    /// Puts drafted names into <c>names.toml</c>, marked as machine drafts. A draft line is a number, a tab, and
-    /// the forms separated by <c>|</c> in the order of <paramref name="forms"/>, with the gender last. A name
-    /// that already has an entry is left alone.
-    /// </summary>
-    public static int DraftApplyNames(string locale, string code, string folder, string[] forms)
-    {
-        string path = Path.Combine(locale, code, "names.toml");
-        var names = File.Exists(path) ? NamesFile.Load(path) : new Dictionary<string, NameForms>();
-        var have = new HashSet<string>(names.Keys.Select(k => k.ToLowerInvariant()));
-        int applied = 0, rejected = 0;
-        foreach (string english in Directory.GetFiles(folder, "names.*.en.tsv").OrderBy(f => f, StringComparer.Ordinal))
-        {
-            string draft = english.Substring(0, english.Length - "en.tsv".Length) + code + ".tsv";
-            if (!File.Exists(draft)) continue;
-            var ids = new Dictionary<string, string>();
-            foreach (string line in File.ReadLines(english))
-            {
-                int tab = line.IndexOf('\t');
-                if (tab > 0) ids[line.Substring(0, tab)] = UnTsv(line.Substring(tab + 1));
-            }
-            foreach (string line in File.ReadLines(draft))
-            {
-                int tab = line.IndexOf('\t');
-                if (tab <= 0 || !ids.TryGetValue(line.Substring(0, tab).Trim(), out string id) || have.Contains(id.ToLowerInvariant())) continue;
-                string[] parts = line.Substring(tab + 1).Split('|');
-                if (parts.Length != forms.Length + 1 || parts.Any(p => p.Trim().Length == 0) || parts[0].Trim() == id || parts.Any(p => MixedScript(p) != null)) { rejected++; continue; }
-                var entry = new NameForms { Gender = parts[^1].Trim(), Machine = true };
-                for (int i = 0; i < forms.Length; i++) entry.Forms.Add(new KeyValuePair<string, string>(forms[i], parts[i].Trim()));
-                names[id] = entry;
-                have.Add(id.ToLowerInvariant());
-                applied++;
-            }
-        }
-        File.WriteAllText(path, NamesFile.Write(names), new System.Text.UTF8Encoding(false));
-        Console.WriteLine($"names.toml: {applied} drafts applied, {rejected} left out (malformed, the same as the English, or a word of mixed scripts)");
         return 0;
     }
 }

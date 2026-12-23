@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_door;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,8 +48,8 @@ public partial class obj_machinery_door
     // tg: code/game/machinery/doors/door.dm:7
     public obj_machinery_door()
     {
-        name = "door";
-        desc = "It opens and closes.";
+        name = Tt.obj_machinery_door.Text;
+        desc = Tt.obj_machinery_door__desc.Text;
         icon = Dm.resource("icons/obj/doors/doorint.dmi");
         icon_state = "door_closed";
         base_icon_state = "door";
@@ -127,7 +128,7 @@ public partial class obj_machinery_door_airlock_command : obj_machinery_door_air
     // tg: code/game/machinery/doors/airlock.dm:1952
     public obj_machinery_door_airlock_command()
     {
-        name = "command airlock";
+        name = Tt.obj_machinery_door_airlock_command.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/command.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_com);
         normal_integrity = 450;
@@ -141,7 +142,7 @@ public partial class obj_machinery_door_airlock_command_glass : obj_machinery_do
     // tg: code/game/machinery/doors/airlock.dm:2042
     public obj_machinery_door_airlock_command_glass()
     {
-        name = "command glass airlock";
+        name = Tt.obj_machinery_door_airlock_command_glass.Text;
         opacity = 0;
         glass = 1;
         normal_integrity = 400;
@@ -157,7 +158,7 @@ public partial class obj_machinery_door_airlock_security : obj_machinery_door_ai
     // tg: code/game/machinery/doors/airlock.dm:1958
     public obj_machinery_door_airlock_security()
     {
-        name = "security airlock";
+        name = Tt.obj_machinery_door_airlock_security.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/security.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_sec);
         normal_integrity = 450;
@@ -171,7 +172,7 @@ public partial class obj_machinery_door_airlock_security_glass : obj_machinery_d
     // tg: code/game/machinery/doors/airlock.dm:2056
     public obj_machinery_door_airlock_security_glass()
     {
-        name = "security glass airlock";
+        name = Tt.obj_machinery_door_airlock_security_glass.Text;
         opacity = 0;
         glass = 1;
         normal_integrity = 400;
@@ -185,7 +186,7 @@ public partial class obj_machinery_door_airlock_engineering : obj_machinery_door
     // tg: code/game/machinery/doors/airlock.dm:1965
     public obj_machinery_door_airlock_engineering()
     {
-        name = "engineering airlock";
+        name = Tt.obj_machinery_door_airlock_engineering.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/engineering.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_eng);
     }
@@ -198,7 +199,7 @@ public partial class obj_machinery_door_airlock_engineering_glass : obj_machiner
     // tg: code/game/machinery/doors/airlock.dm:2048
     public obj_machinery_door_airlock_engineering_glass()
     {
-        name = "engineering glass airlock";
+        name = Tt.obj_machinery_door_airlock_engineering_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -222,7 +223,7 @@ public partial class obj_machinery_door_airlock_medical : obj_machinery_door_air
     // tg: code/game/machinery/doors/airlock.dm:1970
     public obj_machinery_door_airlock_medical()
     {
-        name = "medical airlock";
+        name = Tt.obj_machinery_door_airlock_medical.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/medical.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_med);
     }
@@ -235,7 +236,7 @@ public partial class obj_machinery_door_airlock_medical_glass : obj_machinery_do
     // tg: code/game/machinery/doors/airlock.dm:2062
     public obj_machinery_door_airlock_medical_glass()
     {
-        name = "medical glass airlock";
+        name = Tt.obj_machinery_door_airlock_medical_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -248,7 +249,7 @@ public partial class obj_machinery_door_airlock_hydroponics : obj_machinery_door
     // tg: code/game/machinery/doors/airlock.dm:1975
     public obj_machinery_door_airlock_hydroponics()
     {
-        name = "hydroponics airlock";
+        name = Tt.obj_machinery_door_airlock_hydroponics.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/hydroponics.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_hydro);
     }
@@ -261,7 +262,7 @@ public partial class obj_machinery_door_airlock_hydroponics_glass : obj_machiner
     // tg: code/game/machinery/doors/airlock.dm:2067
     public obj_machinery_door_airlock_hydroponics_glass()
     {
-        name = "hydroponics glass airlock";
+        name = Tt.obj_machinery_door_airlock_hydroponics_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -274,7 +275,7 @@ public partial class obj_machinery_door_airlock_maintenance : obj_machinery_door
     // tg: code/game/machinery/doors/airlock.dm:1980
     public obj_machinery_door_airlock_maintenance()
     {
-        name = "maintenance access";
+        name = Tt.obj_machinery_door_airlock_maintenance.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/maintenance.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_mai);
         normal_integrity = 250;
@@ -288,7 +289,7 @@ public partial class obj_machinery_door_airlock_maintenance_external : obj_machi
     // tg: code/game/machinery/doors/airlock.dm:1986
     public obj_machinery_door_airlock_maintenance_external()
     {
-        name = "external airlock access";
+        name = Tt.obj_machinery_door_airlock_maintenance_external.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/maintenanceexternal.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_extmai);
     }
@@ -301,7 +302,7 @@ public partial class obj_machinery_door_airlock_maintenance_external_glass : obj
     // tg: code/game/machinery/doors/airlock.dm:2117
     public obj_machinery_door_airlock_maintenance_external_glass()
     {
-        name = "maintenance external glass airlock";
+        name = Tt.obj_machinery_door_airlock_maintenance_external_glass.Text;
         opacity = 0;
         glass = 1;
         normal_integrity = 200;
@@ -315,7 +316,7 @@ public partial class obj_machinery_door_airlock_maintenance_glass : obj_machiner
     // tg: code/game/machinery/doors/airlock.dm:2112
     public obj_machinery_door_airlock_maintenance_glass()
     {
-        name = "maintenance glass airlock";
+        name = Tt.obj_machinery_door_airlock_maintenance_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -328,7 +329,7 @@ public partial class obj_machinery_door_airlock_mining : obj_machinery_door_airl
     // tg: code/game/machinery/doors/airlock.dm:1991
     public obj_machinery_door_airlock_mining()
     {
-        name = "mining airlock";
+        name = Tt.obj_machinery_door_airlock_mining.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/mining.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_min);
     }
@@ -341,7 +342,7 @@ public partial class obj_machinery_door_airlock_mining_glass : obj_machinery_doo
     // tg: code/game/machinery/doors/airlock.dm:2089
     public obj_machinery_door_airlock_mining_glass()
     {
-        name = "mining glass airlock";
+        name = Tt.obj_machinery_door_airlock_mining_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -354,7 +355,7 @@ public partial class obj_machinery_door_airlock_atmos : obj_machinery_door_airlo
     // tg: code/game/machinery/doors/airlock.dm:1996
     public obj_machinery_door_airlock_atmos()
     {
-        name = "atmospherics airlock";
+        name = Tt.obj_machinery_door_airlock_atmos.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/atmos.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_atmo);
     }
@@ -367,7 +368,7 @@ public partial class obj_machinery_door_airlock_atmos_glass : obj_machinery_door
     // tg: code/game/machinery/doors/airlock.dm:2094
     public obj_machinery_door_airlock_atmos_glass()
     {
-        name = "atmospheric glass airlock";
+        name = Tt.obj_machinery_door_airlock_atmos_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -391,7 +392,7 @@ public partial class obj_machinery_door_airlock_research : obj_machinery_door_ai
     // tg: code/game/machinery/doors/airlock.dm:2001
     public obj_machinery_door_airlock_research()
     {
-        name = "research airlock";
+        name = Tt.obj_machinery_door_airlock_research.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/research.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_research);
     }
@@ -404,7 +405,7 @@ public partial class obj_machinery_door_airlock_research_glass : obj_machinery_d
     // tg: code/game/machinery/doors/airlock.dm:2072
     public obj_machinery_door_airlock_research_glass()
     {
-        name = "research glass airlock";
+        name = Tt.obj_machinery_door_airlock_research_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -429,7 +430,7 @@ public partial class obj_machinery_door_airlock_research_glass_incinerator_ordmi
     // tg: code/game/machinery/doors/airlock.dm:2081
     public obj_machinery_door_airlock_research_glass_incinerator_ordmix_interior()
     {
-        name = "Mixing Room Interior Airlock";
+        name = Tt.obj_machinery_door_airlock_research_glass_incinerator_ordmix_interior.Text;
         id_tag = "ordmix_airlock_interior";
     }
 }
@@ -441,7 +442,7 @@ public partial class obj_machinery_door_airlock_research_glass_incinerator_ordmi
     // tg: code/game/machinery/doors/airlock.dm:2085
     public obj_machinery_door_airlock_research_glass_incinerator_ordmix_exterior()
     {
-        name = "Mixing Room Exterior Airlock";
+        name = Tt.obj_machinery_door_airlock_research_glass_incinerator_ordmix_exterior.Text;
         id_tag = "ordmix_airlock_exterior";
     }
 }
@@ -453,7 +454,7 @@ public partial class obj_machinery_door_airlock_freezer : obj_machinery_door_air
     // tg: code/game/machinery/doors/airlock.dm:2006
     public obj_machinery_door_airlock_freezer()
     {
-        name = "freezer airlock";
+        name = Tt.obj_machinery_door_airlock_freezer.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/freezer.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_fre);
         can_be_glass = 0;
@@ -467,7 +468,7 @@ public partial class obj_machinery_door_airlock_science : obj_machinery_door_air
     // tg: code/game/machinery/doors/airlock.dm:2012
     public obj_machinery_door_airlock_science()
     {
-        name = "science airlock";
+        name = Tt.obj_machinery_door_airlock_science.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/science.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_science);
     }
@@ -480,7 +481,7 @@ public partial class obj_machinery_door_airlock_science_glass : obj_machinery_do
     // tg: code/game/machinery/doors/airlock.dm:2102
     public obj_machinery_door_airlock_science_glass()
     {
-        name = "science glass airlock";
+        name = Tt.obj_machinery_door_airlock_science_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -493,7 +494,7 @@ public partial class obj_machinery_door_airlock_virology : obj_machinery_door_ai
     // tg: code/game/machinery/doors/airlock.dm:2017
     public obj_machinery_door_airlock_virology()
     {
-        name = "virology airlock";
+        name = Tt.obj_machinery_door_airlock_virology.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/virology.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_viro);
     }
@@ -506,7 +507,7 @@ public partial class obj_machinery_door_airlock_virology_glass : obj_machinery_d
     // tg: code/game/machinery/doors/airlock.dm:2107
     public obj_machinery_door_airlock_virology_glass()
     {
-        name = "virology glass airlock";
+        name = Tt.obj_machinery_door_airlock_virology_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -519,7 +520,7 @@ public partial class obj_machinery_door_airlock_glass : obj_machinery_door_airlo
     // tg: code/game/machinery/doors/airlock.dm:2024
     public obj_machinery_door_airlock_glass()
     {
-        name = "glass airlock";
+        name = Tt.obj_machinery_door_airlock_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -551,7 +552,7 @@ public partial class obj_machinery_door_airlock_glass_incinerator_syndicatelava_
     // tg: code/game/machinery/doors/airlock.dm:2034
     public obj_machinery_door_airlock_glass_incinerator_syndicatelava_interior()
     {
-        name = "Turbine Interior Airlock";
+        name = Tt.obj_machinery_door_airlock_glass_incinerator_syndicatelava_interior.Text;
         id_tag = "syndicatelava_airlock_interior";
     }
 }
@@ -563,7 +564,7 @@ public partial class obj_machinery_door_airlock_glass_incinerator_syndicatelava_
     // tg: code/game/machinery/doors/airlock.dm:2038
     public obj_machinery_door_airlock_glass_incinerator_syndicatelava_exterior()
     {
-        name = "Turbine Exterior Airlock";
+        name = Tt.obj_machinery_door_airlock_glass_incinerator_syndicatelava_exterior.Text;
         id_tag = "syndicatelava_airlock_exterior";
     }
 }
@@ -575,7 +576,7 @@ public partial class obj_machinery_door_airlock_gold : obj_machinery_door_airloc
     // tg: code/game/machinery/doors/airlock.dm:2125
     public obj_machinery_door_airlock_gold()
     {
-        name = "gold airlock";
+        name = Tt.obj_machinery_door_airlock_gold.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/gold.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_gold);
     }
@@ -613,7 +614,7 @@ public partial class obj_machinery_door_airlock_silver : obj_machinery_door_airl
     // tg: code/game/machinery/doors/airlock.dm:2148
     public obj_machinery_door_airlock_silver()
     {
-        name = "silver airlock";
+        name = Tt.obj_machinery_door_airlock_silver.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/silver.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_silver);
     }
@@ -638,7 +639,7 @@ public partial class obj_machinery_door_airlock_diamond : obj_machinery_door_air
     // tg: code/game/machinery/doors/airlock.dm:2157
     public obj_machinery_door_airlock_diamond()
     {
-        name = "diamond airlock";
+        name = Tt.obj_machinery_door_airlock_diamond.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/diamond.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_diamond);
         normal_integrity = 1000;
@@ -669,7 +670,7 @@ public partial class obj_machinery_door_airlock_uranium
     // tg: code/game/machinery/doors/airlock.dm:2169
     public obj_machinery_door_airlock_uranium()
     {
-        name = "uranium airlock";
+        name = Tt.obj_machinery_door_airlock_uranium.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/uranium.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_uranium);
     }
@@ -716,8 +717,8 @@ public partial class obj_machinery_door_airlock_plasma
     // tg: code/game/machinery/doors/airlock.dm:2202
     public obj_machinery_door_airlock_plasma()
     {
-        name = "plasma airlock";
-        desc = "No way this can end badly.";
+        name = Tt.obj_machinery_door_airlock_plasma.Text;
+        desc = Tt.obj_machinery_door_airlock_plasma__desc.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/plasma.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_plasma);
         material_flags = 1;
@@ -744,8 +745,8 @@ public partial class obj_machinery_door_airlock_bananium : obj_machinery_door_ai
     // tg: code/game/machinery/doors/airlock.dm:2221
     public obj_machinery_door_airlock_bananium()
     {
-        name = "bananium airlock";
-        desc = "Honkhonkhonk";
+        name = Tt.obj_machinery_door_airlock_bananium.Text;
+        desc = Tt.obj_machinery_door_airlock_bananium__desc.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/bananium.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_bananium);
         doorOpen = Dm.resource("sound/items/bikehorn.ogg");
@@ -771,7 +772,7 @@ public partial class obj_machinery_door_airlock_sandstone : obj_machinery_door_a
     // tg: code/game/machinery/doors/airlock.dm:2232
     public obj_machinery_door_airlock_sandstone()
     {
-        name = "sandstone airlock";
+        name = Tt.obj_machinery_door_airlock_sandstone.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/sandstone.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_sandstone);
     }
@@ -796,7 +797,7 @@ public partial class obj_machinery_door_airlock_wood : obj_machinery_door_airloc
     // tg: code/game/machinery/doors/airlock.dm:2241
     public obj_machinery_door_airlock_wood()
     {
-        name = "wooden airlock";
+        name = Tt.obj_machinery_door_airlock_wood.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/station/wood.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_wood);
     }
@@ -821,7 +822,7 @@ public partial class obj_machinery_door_airlock_titanium : obj_machinery_door_ai
     // tg: code/game/machinery/doors/airlock.dm:2250
     public obj_machinery_door_airlock_titanium()
     {
-        name = "shuttle airlock";
+        name = Tt.obj_machinery_door_airlock_titanium.Text;
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_titanium);
         icon = Dm.resource("icons/obj/doors/airlocks/shuttle/shuttle.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/shuttle/overlays.dmi");
@@ -849,7 +850,7 @@ public partial class obj_machinery_door_airlock_bronze : obj_machinery_door_airl
     // tg: code/game/machinery/doors/airlock.dm:2262
     public obj_machinery_door_airlock_bronze()
     {
-        name = "bronze airlock";
+        name = Tt.obj_machinery_door_airlock_bronze.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/clockwork/pinion_airlock.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/clockwork/overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_bronze);
@@ -876,7 +877,7 @@ public partial class obj_machinery_door_airlock_public : obj_machinery_door_airl
     // tg: code/game/machinery/doors/airlock.dm:2276
     public obj_machinery_door_airlock_public()
     {
-        name = "public airlock";
+        name = Tt.obj_machinery_door_airlock_public.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/public/glass.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/public/overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_public);
@@ -890,7 +891,7 @@ public partial class obj_machinery_door_airlock_public_glass : obj_machinery_doo
     // tg: code/game/machinery/doors/airlock.dm:2282
     public obj_machinery_door_airlock_public_glass()
     {
-        name = "public glass airlock";
+        name = Tt.obj_machinery_door_airlock_public_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -915,7 +916,7 @@ public partial class obj_machinery_door_airlock_public_glass_incinerator_atmos_i
     // tg: code/game/machinery/doors/airlock.dm:2291
     public obj_machinery_door_airlock_public_glass_incinerator_atmos_interior()
     {
-        name = "Turbine Interior Airlock";
+        name = Tt.obj_machinery_door_airlock_public_glass_incinerator_atmos_interior.Text;
         id_tag = "atmos_incinerator_airlock_interior";
     }
 }
@@ -927,7 +928,7 @@ public partial class obj_machinery_door_airlock_public_glass_incinerator_atmos_e
     // tg: code/game/machinery/doors/airlock.dm:2295
     public obj_machinery_door_airlock_public_glass_incinerator_atmos_exterior()
     {
-        name = "Turbine Exterior Airlock";
+        name = Tt.obj_machinery_door_airlock_public_glass_incinerator_atmos_exterior.Text;
         id_tag = "atmos_incinerator_airlock_exterior";
     }
 }
@@ -941,7 +942,7 @@ public partial class obj_machinery_door_airlock_external
     // tg: code/game/machinery/doors/airlock.dm:2301
     public obj_machinery_door_airlock_external()
     {
-        name = "external airlock";
+        name = Tt.obj_machinery_door_airlock_external.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/external/external.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/external/overlays.dmi");
         note_overlay_file = Dm.resource("icons/obj/doors/airlocks/external/overlays.dmi");
@@ -960,7 +961,7 @@ public partial class obj_machinery_door_airlock_external_glass : obj_machinery_d
     // tg: code/game/machinery/doors/airlock.dm:2353
     public obj_machinery_door_airlock_external_glass()
     {
-        name = "external glass airlock";
+        name = Tt.obj_machinery_door_airlock_external_glass.Text;
         opacity = 0;
         glass = 1;
     }
@@ -1008,7 +1009,7 @@ public partial class obj_machinery_door_airlock_vault : obj_machinery_door_airlo
     // tg: code/game/machinery/doors/airlock.dm:2380
     public obj_machinery_door_airlock_vault()
     {
-        name = "vault door";
+        name = Tt.obj_machinery_door_airlock_vault.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/vault/vault.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/vault/overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_vault);
@@ -1042,7 +1043,7 @@ public partial class obj_machinery_door_airlock_hatch : obj_machinery_door_airlo
     // tg: code/game/machinery/doors/airlock.dm:2393
     public obj_machinery_door_airlock_hatch()
     {
-        name = "airtight hatch";
+        name = Tt.obj_machinery_door_airlock_hatch.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/hatch/centcom.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/hatch/overlays.dmi");
         note_overlay_file = Dm.resource("icons/obj/doors/airlocks/hatch/overlays.dmi");
@@ -1058,7 +1059,7 @@ public partial class obj_machinery_door_airlock_maintenance_hatch : obj_machiner
     // tg: code/game/machinery/doors/airlock.dm:2401
     public obj_machinery_door_airlock_maintenance_hatch()
     {
-        name = "maintenance hatch";
+        name = Tt.obj_machinery_door_airlock_maintenance_hatch.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/hatch/maintenance.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/hatch/overlays.dmi");
         note_overlay_file = Dm.resource("icons/obj/doors/airlocks/hatch/overlays.dmi");
@@ -1074,7 +1075,7 @@ public partial class obj_machinery_door_airlock_highsecurity : obj_machinery_doo
     // tg: code/game/machinery/doors/airlock.dm:2411
     public obj_machinery_door_airlock_highsecurity()
     {
-        name = "high tech security airlock";
+        name = Tt.obj_machinery_door_airlock_highsecurity.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/highsec/highsec.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/highsec/overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_highsecurity);
@@ -1105,7 +1106,7 @@ public partial class obj_machinery_door_airlock_shuttle : obj_machinery_door_air
     // tg: code/game/machinery/doors/airlock.dm:2428
     public obj_machinery_door_airlock_shuttle()
     {
-        name = "shuttle airlock";
+        name = Tt.obj_machinery_door_airlock_shuttle.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/shuttle/shuttle.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/shuttle/overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_shuttle);
@@ -1131,8 +1132,8 @@ public partial class obj_machinery_door_airlock_abductor : obj_machinery_door_ai
     // tg: code/game/machinery/doors/airlock.dm:2438
     public obj_machinery_door_airlock_abductor()
     {
-        name = "alien airlock";
-        desc = "With humanity's current technological level, it could take years to hack this advanced airlock... or maybe we should give a screwdriver a try?";
+        name = Tt.obj_machinery_door_airlock_abductor.Text;
+        desc = Tt.obj_machinery_door_airlock_abductor__desc.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/abductor/abductor_airlock.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/abductor/overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_abductor);
@@ -1158,7 +1159,7 @@ public partial class obj_machinery_door_airlock_cult
     // tg: code/game/machinery/doors/airlock.dm:2455
     public obj_machinery_door_airlock_cult()
     {
-        name = "cult airlock";
+        name = Tt.obj_machinery_door_airlock_cult.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/cult/runed/cult.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/cult/runed/overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_cult);
@@ -1265,8 +1266,8 @@ public partial class obj_machinery_door_airlock_cult_weak : obj_machinery_door_a
     // tg: code/game/machinery/doors/airlock.dm:2549
     public obj_machinery_door_airlock_cult_weak()
     {
-        name = "brittle cult airlock";
-        desc = "An airlock hastily corrupted by blood magic, it is unusually brittle in this state.";
+        name = Tt.obj_machinery_door_airlock_cult_weak.Text;
+        desc = Tt.obj_machinery_door_airlock_cult_weak__desc.Text;
         normal_integrity = 150;
         damage_deflection = 5;
         armor_type = typeof(datum_armor_none);
@@ -1280,7 +1281,7 @@ public partial class obj_machinery_door_airlock_material
     // tg: code/game/machinery/doors/airlock.dm:2558
     public obj_machinery_door_airlock_material()
     {
-        name = "Airlock";
+        name = Tt.obj_machinery_door_airlock_material.Text;
         material_flags = 29;
         greyscale_config = typeof(datum_greyscale_config_material_airlock);
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_material);
@@ -1346,7 +1347,7 @@ public partial class obj_machinery_door_airlock_survival_pod : obj_machinery_doo
     // tg: code/modules/mining/equipment/survival_pod.dm:155
     public obj_machinery_door_airlock_survival_pod()
     {
-        name = "Airlock";
+        name = Tt.obj_machinery_door_airlock_survival_pod.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/survival/survival.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/survival/survival_overlays.dmi");
         assemblytype = typeof(obj_structure_door_assembly_door_assembly_pod);
@@ -1378,7 +1379,7 @@ public partial class obj_machinery_door_airlock_tram
     // tg: code/modules/transport/tram/tram_doors.dm:5
     public obj_machinery_door_airlock_tram()
     {
-        name = "tram door";
+        name = Tt.obj_machinery_door_airlock_tram.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/tram/tram.dmi");
         overlays_file = Dm.resource("icons/obj/doors/airlocks/tram/tram-overlays.dmi");
         multi_tile = 1;
@@ -1409,7 +1410,7 @@ public partial class obj_machinery_door_airlock_shell
     // tg: code/modules/wiremod/shell/airlock.dm:12
     public obj_machinery_door_airlock_shell()
     {
-        name = "circuit airlock";
+        name = Tt.obj_machinery_door_airlock_shell.Text;
         autoclose = 0;
     }
 }
@@ -1451,8 +1452,8 @@ public partial class obj_machinery_door_firedoor
     // tg: code/game/machinery/doors/firedoor.dm:7
     public obj_machinery_door_firedoor()
     {
-        name = "firelock";
-        desc = "Apply crowbar.";
+        name = Tt.obj_machinery_door_firedoor.Text;
+        desc = Tt.obj_machinery_door_firedoor__desc.Text;
         icon = Dm.resource("icons/obj/doors/doorfireglass.dmi");
         icon_state = "door_open";
         opacity = 0;
@@ -1520,7 +1521,7 @@ public partial class obj_machinery_door_firedoor_heavy : obj_machinery_door_fire
     // tg: code/game/machinery/doors/firedoor.dm:794
     public obj_machinery_door_firedoor_heavy()
     {
-        name = "heavy firelock";
+        name = Tt.obj_machinery_door_firedoor_heavy.Text;
         icon = Dm.resource("icons/obj/doors/doorfire.dmi");
         glass = 0;
         explosion_block = 2;
@@ -1543,8 +1544,8 @@ public partial class obj_machinery_door_password
     // tg: code/game/machinery/doors/passworddoor.dm:2
     public obj_machinery_door_password()
     {
-        name = "door";
-        desc = "This door only opens when provided a password.";
+        name = Tt.obj_machinery_door_password.Text;
+        desc = Tt.obj_machinery_door_password__desc.Text;
         icon = Dm.resource("icons/obj/doors/blastdoor.dmi");
         icon_state = "closed";
         explosion_block = 3;
@@ -1574,8 +1575,8 @@ public partial class obj_machinery_door_password_voice_sfc
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:10
     public obj_machinery_door_password_voice_sfc()
     {
-        name = "Voice-activated Vault door";
-        desc = "You'll need special syndicate passcode to open this one.";
+        name = Tt.obj_machinery_door_password_voice_sfc.Text;
+        desc = Tt.obj_machinery_door_password_voice_sfc__desc.Text;
     }
 }
 
@@ -1593,8 +1594,8 @@ public partial class obj_machinery_door_poddoor
     // tg: code/game/machinery/doors/poddoor.dm:2
     public obj_machinery_door_poddoor()
     {
-        name = "blast door";
-        desc = "A heavy duty blast door that opens mechanically.";
+        name = Tt.obj_machinery_door_poddoor.Text;
+        desc = Tt.obj_machinery_door_poddoor__desc.Text;
         icon = Dm.resource("icons/obj/doors/blastdoor.dmi");
         icon_state = "closed";
         layer = 2.65f;
@@ -1638,8 +1639,8 @@ public partial class obj_machinery_door_poddoor_ert : obj_machinery_door_poddoor
     // tg: code/game/machinery/doors/poddoor.dm:284
     public obj_machinery_door_poddoor_ert()
     {
-        name = "hardened blast door";
-        desc = "A heavy duty blast door that only opens for dire emergencies.";
+        name = Tt.obj_machinery_door_poddoor_ert.Text;
+        desc = Tt.obj_machinery_door_poddoor_ert__desc.Text;
         resistance_flags = 115;
     }
 }
@@ -1659,7 +1660,7 @@ public partial class obj_machinery_door_poddoor_incinerator_ordmix : obj_machine
     // tg: code/game/machinery/doors/poddoor.dm:301
     public obj_machinery_door_poddoor_incinerator_ordmix()
     {
-        name = "combustion chamber vent";
+        name = Tt.obj_machinery_door_poddoor_incinerator_ordmix.Text;
         id = "ordmix_vent";
     }
 }
@@ -1671,7 +1672,7 @@ public partial class obj_machinery_door_poddoor_incinerator_atmos_main : obj_mac
     // tg: code/game/machinery/doors/poddoor.dm:305
     public obj_machinery_door_poddoor_incinerator_atmos_main()
     {
-        name = "turbine vent";
+        name = Tt.obj_machinery_door_poddoor_incinerator_atmos_main.Text;
         id = "atmos_incinerator_mainvent";
     }
 }
@@ -1683,7 +1684,7 @@ public partial class obj_machinery_door_poddoor_incinerator_atmos_aux : obj_mach
     // tg: code/game/machinery/doors/poddoor.dm:309
     public obj_machinery_door_poddoor_incinerator_atmos_aux()
     {
-        name = "combustion chamber vent";
+        name = Tt.obj_machinery_door_poddoor_incinerator_atmos_aux.Text;
         id = "atmos_incinerator_auxvent";
     }
 }
@@ -1695,7 +1696,7 @@ public partial class obj_machinery_door_poddoor_atmos_test_room_mainvent_1 : obj
     // tg: code/game/machinery/doors/poddoor.dm:313
     public obj_machinery_door_poddoor_atmos_test_room_mainvent_1()
     {
-        name = "test chamber 1 vent";
+        name = Tt.obj_machinery_door_poddoor_atmos_test_room_mainvent_1.Text;
         id = "atmos_test_room_mainvent_1";
     }
 }
@@ -1707,7 +1708,7 @@ public partial class obj_machinery_door_poddoor_atmos_test_room_mainvent_2 : obj
     // tg: code/game/machinery/doors/poddoor.dm:317
     public obj_machinery_door_poddoor_atmos_test_room_mainvent_2()
     {
-        name = "test chamber 2 vent";
+        name = Tt.obj_machinery_door_poddoor_atmos_test_room_mainvent_2.Text;
         id = "atmos_test_room_mainvent_2";
     }
 }
@@ -1719,7 +1720,7 @@ public partial class obj_machinery_door_poddoor_incinerator_syndicatelava_main :
     // tg: code/game/machinery/doors/poddoor.dm:321
     public obj_machinery_door_poddoor_incinerator_syndicatelava_main()
     {
-        name = "turbine vent";
+        name = Tt.obj_machinery_door_poddoor_incinerator_syndicatelava_main.Text;
         id = "syndicatelava_mainvent";
     }
 }
@@ -1731,7 +1732,7 @@ public partial class obj_machinery_door_poddoor_incinerator_syndicatelava_aux : 
     // tg: code/game/machinery/doors/poddoor.dm:325
     public obj_machinery_door_poddoor_incinerator_syndicatelava_aux()
     {
-        name = "combustion chamber vent";
+        name = Tt.obj_machinery_door_poddoor_incinerator_syndicatelava_aux.Text;
         id = "syndicatelava_auxvent";
     }
 }
@@ -1743,7 +1744,7 @@ public partial class obj_machinery_door_poddoor_massdriver_ordnance : obj_machin
     // tg: code/game/machinery/doors/poddoor.dm:329
     public obj_machinery_door_poddoor_massdriver_ordnance()
     {
-        name = "Ordnance Launcher Bay Door";
+        name = Tt.obj_machinery_door_poddoor_massdriver_ordnance.Text;
         id = "ordnancedriver";
     }
 }
@@ -1755,7 +1756,7 @@ public partial class obj_machinery_door_poddoor_massdriver_chapel : obj_machiner
     // tg: code/game/machinery/doors/poddoor.dm:333
     public obj_machinery_door_poddoor_massdriver_chapel()
     {
-        name = "Chapel Launcher Bay Door";
+        name = Tt.obj_machinery_door_poddoor_massdriver_chapel.Text;
         id = "chapelgun";
     }
 }
@@ -1767,7 +1768,7 @@ public partial class obj_machinery_door_poddoor_massdriver_trash : obj_machinery
     // tg: code/game/machinery/doors/poddoor.dm:337
     public obj_machinery_door_poddoor_massdriver_trash()
     {
-        name = "Disposals Launcher Bay Door";
+        name = Tt.obj_machinery_door_poddoor_massdriver_trash.Text;
         id = "trash";
     }
 }
@@ -1780,8 +1781,8 @@ public partial class obj_machinery_door_poddoor_shutters
     public obj_machinery_door_poddoor_shutters()
     {
         gender = "plural";
-        name = "shutters";
-        desc = "Heavy duty mechanical shutters with an atmospheric seal that keeps them airtight once closed.";
+        name = Tt.obj_machinery_door_poddoor_shutters.Text;
+        desc = Tt.obj_machinery_door_poddoor_shutters__desc.Text;
         icon = Dm.resource("icons/obj/doors/shutters.dmi");
         layer = 3.3f;
         closingLayer = 3.3f;
@@ -1839,7 +1840,7 @@ public partial class obj_machinery_door_poddoor_shutters_indestructible : obj_ma
     // tg: code/game/machinery/doors/shutters.dm:44
     public obj_machinery_door_poddoor_shutters_indestructible()
     {
-        name = "hardened shutters";
+        name = Tt.obj_machinery_door_poddoor_shutters_indestructible.Text;
         resistance_flags = 115;
     }
 }
@@ -1864,8 +1865,8 @@ public partial class obj_machinery_door_poddoor_shutters_radiation
     // tg: code/game/machinery/doors/shutters.dm:53
     public obj_machinery_door_poddoor_shutters_radiation()
     {
-        name = "radiation shutters";
-        desc = "Lead-lined shutters with a radiation hazard symbol. Whilst this won't stop you getting irradiated, especially by a supermatter crystal, it will stop radiation travelling as far.";
+        name = Tt.obj_machinery_door_poddoor_shutters_radiation.Text;
+        desc = Tt.obj_machinery_door_poddoor_shutters_radiation__desc.Text;
         icon = Dm.resource("icons/obj/doors/shutters_radiation.dmi");
         icon_state = "closed";
         rad_insulation = 0.5f;
@@ -1893,8 +1894,8 @@ public partial class obj_machinery_door_poddoor_shutters_window : obj_machinery_
     // tg: code/game/machinery/doors/shutters.dm:83
     public obj_machinery_door_poddoor_shutters_window()
     {
-        name = "windowed shutters";
-        desc = "A shutter with a thick see-through polycarbonate window.";
+        name = Tt.obj_machinery_door_poddoor_shutters_window.Text;
+        desc = Tt.obj_machinery_door_poddoor_shutters_window__desc.Text;
         icon = Dm.resource("icons/obj/doors/shutters_window.dmi");
         icon_state = "closed";
         opacity = 0;
@@ -1921,7 +1922,7 @@ public partial class obj_machinery_door_poddoor_shutters_window_indestructible :
     // tg: code/game/machinery/doors/shutters.dm:95
     public obj_machinery_door_poddoor_shutters_window_indestructible()
     {
-        name = "hardened windowed shutters";
+        name = Tt.obj_machinery_door_poddoor_shutters_window_indestructible.Text;
         resistance_flags = 115;
     }
 }
@@ -1970,7 +1971,7 @@ public partial class obj_machinery_door_poddoor_shutters_syndicate_indestructibl
     // tg: code/game/machinery/doors/shutters.dm:112
     public obj_machinery_door_poddoor_shutters_syndicate_indestructible()
     {
-        name = "hardened syndicate shutters";
+        name = Tt.obj_machinery_door_poddoor_shutters_syndicate_indestructible.Text;
         resistance_flags = 64;
     }
 }
@@ -1982,8 +1983,8 @@ public partial class obj_machinery_door_poddoor_lift
     // tg: code/modules/transport/transport_module.dm:775
     public obj_machinery_door_poddoor_lift()
     {
-        name = "elevator door";
-        desc = "Keeps idiots like you from walking into an open elevator shaft.";
+        name = Tt.obj_machinery_door_poddoor_lift.Text;
+        desc = Tt.obj_machinery_door_poddoor_lift__desc.Text;
         icon = Dm.resource("icons/obj/doors/liftdoor.dmi");
         opacity = 0;
         glass = 1;
@@ -2017,8 +2018,8 @@ public partial class obj_machinery_door_window
     // tg: code/game/machinery/doors/windowdoor.dm:2
     public obj_machinery_door_window()
     {
-        name = "interior door";
-        desc = "A strong door.";
+        name = Tt.obj_machinery_door_window.Text;
+        desc = Tt.obj_machinery_door_window__desc.Text;
         icon = Dm.resource("icons/obj/doors/windoor.dmi");
         icon_state = "left";
         layer = 3.3f;
@@ -2048,7 +2049,7 @@ public partial class obj_machinery_door_window_brigdoor : obj_machinery_door_win
     // tg: code/game/machinery/doors/windowdoor.dm:497
     public obj_machinery_door_window_brigdoor()
     {
-        name = "secure door";
+        name = Tt.obj_machinery_door_window_brigdoor.Text;
         icon_state = "leftsecure";
         base_state = "leftsecure";
         max_integrity = 300;
@@ -2068,8 +2069,8 @@ public partial class obj_machinery_door_window_brigdoor_security_cell : obj_mach
     // tg: code/game/machinery/doors/windowdoor.dm:506
     public obj_machinery_door_window_brigdoor_security_cell()
     {
-        name = "cell door";
-        desc = "For keeping in criminal scum.";
+        name = Tt.obj_machinery_door_window_brigdoor_security_cell.Text;
+        desc = Tt.obj_machinery_door_window_brigdoor_security_cell__desc.Text;
     }
 
     // tg: code/game/machinery/doors/windowdoor.dm:508
@@ -2221,7 +2222,7 @@ public partial class obj_machinery_door_window_brigdoor_security_holding : obj_m
     // tg: code/game/machinery/doors/windowdoor.dm:511
     public obj_machinery_door_window_brigdoor_security_holding()
     {
-        name = "holding cell door";
+        name = Tt.obj_machinery_door_window_brigdoor_security_holding.Text;
     }
 
     // tg: code/game/machinery/doors/windowdoor.dm:512
@@ -2373,8 +2374,8 @@ public partial class obj_machinery_door_window_brigdoor_security_holodeck : obj_
     // tg: code/game/machinery/doors/windowdoor.dm:543
     public obj_machinery_door_window_brigdoor_security_holodeck()
     {
-        name = "cell door";
-        desc = "For keeping in criminal scum.";
+        name = Tt.obj_machinery_door_window_brigdoor_security_holodeck.Text;
+        desc = Tt.obj_machinery_door_window_brigdoor_security_holodeck__desc.Text;
     }
 
     // tg: code/game/machinery/doors/windowdoor.dm:545
@@ -2874,8 +2875,8 @@ public partial class obj_machinery_door_window_elevator : obj_machinery_door_win
     // tg: code/modules/transport/elevator/elev_doors.dm:4
     public obj_machinery_door_window_elevator()
     {
-        name = "elevator door";
-        desc = "Keeps idiots like you from walking into an open elevator shaft.";
+        name = Tt.obj_machinery_door_window_elevator.Text;
+        desc = Tt.obj_machinery_door_window_elevator__desc.Text;
         icon_state = "left";
         base_state = "left";
         can_atmos_pass = -2;
@@ -3034,8 +3035,8 @@ public partial class obj_machinery_door_puzzle
     // tg: code/game/objects/items/puzzle_pieces.dm:40
     public obj_machinery_door_puzzle()
     {
-        name = "locked door";
-        desc = "This door only opens under certain conditions. It looks virtually indestructible.";
+        name = Tt.obj_machinery_door_puzzle.Text;
+        desc = Tt.obj_machinery_door_puzzle__desc.Text;
         icon = Dm.resource("icons/obj/doors/puzzledoor/default.dmi");
         icon_state = "door_closed";
         explosion_block = 3;
@@ -3056,7 +3057,7 @@ public partial class obj_machinery_door_puzzle_keycard
     // tg: code/game/objects/items/puzzle_pieces.dm:124
     public obj_machinery_door_puzzle_keycard()
     {
-        desc = "This door only opens when a keycard is swiped. It looks virtually indestructible.";
+        desc = Tt.obj_machinery_door_puzzle_keycard__desc.Text;
         uses_queuelinks = 0;
     }
 }
@@ -3068,8 +3069,8 @@ public partial class obj_machinery_door_puzzle_keycard_yellow_required : obj_mac
     // tg: code/game/objects/items/puzzle_pieces.dm:137
     public obj_machinery_door_puzzle_keycard_yellow_required()
     {
-        name = "blue airlock";
-        desc = "It looks like it requires a yellow keycard.";
+        name = Tt.obj_machinery_door_puzzle_keycard_yellow_required.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_yellow_required__desc.Text;
         puzzle_id = "yellow";
     }
 }
@@ -3081,8 +3082,8 @@ public partial class obj_machinery_door_puzzle_keycard_blue_required : obj_machi
     // tg: code/game/objects/items/puzzle_pieces.dm:142
     public obj_machinery_door_puzzle_keycard_blue_required()
     {
-        name = "blue airlock";
-        desc = "It looks like it requires a blue keycard.";
+        name = Tt.obj_machinery_door_puzzle_keycard_blue_required.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_blue_required__desc.Text;
         puzzle_id = "blue";
     }
 }
@@ -3094,7 +3095,7 @@ public partial class obj_machinery_door_puzzle_keycard_heretic_entrance : obj_ma
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:8
     public obj_machinery_door_puzzle_keycard_heretic_entrance()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_heretic_entrance.Text;
         puzzle_id = "heretic_gateway0";
     }
 }
@@ -3106,7 +3107,7 @@ public partial class obj_machinery_door_puzzle_keycard_highsec_access : obj_mach
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:18
     public obj_machinery_door_puzzle_keycard_highsec_access()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_highsec_access.Text;
         puzzle_id = "heretic_gateway1";
     }
 }
@@ -3118,7 +3119,7 @@ public partial class obj_machinery_door_puzzle_keycard_cbrn_area : obj_machinery
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:28
     public obj_machinery_door_puzzle_keycard_cbrn_area()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_cbrn_area.Text;
         puzzle_id = "heretic_gateway2";
     }
 }
@@ -3130,7 +3131,7 @@ public partial class obj_machinery_door_puzzle_keycard_biological_anomalies : ob
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:38
     public obj_machinery_door_puzzle_keycard_biological_anomalies()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_biological_anomalies.Text;
         puzzle_id = "heretic_gateway3";
     }
 }
@@ -3142,7 +3143,7 @@ public partial class obj_machinery_door_puzzle_keycard_weapon_anomalies : obj_ma
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:48
     public obj_machinery_door_puzzle_keycard_weapon_anomalies()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_weapon_anomalies.Text;
         puzzle_id = "heretic_gateway4";
     }
 }
@@ -3154,7 +3155,7 @@ public partial class obj_machinery_door_puzzle_keycard_misc_anomalies : obj_mach
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:58
     public obj_machinery_door_puzzle_keycard_misc_anomalies()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_misc_anomalies.Text;
         puzzle_id = "heretic_gateway5";
     }
 }
@@ -3166,8 +3167,8 @@ public partial class obj_machinery_door_puzzle_keycard_syndicate_bomb : obj_mach
     // tg: code/modules/mapfluff/centcom/nuke_ops.dm:34
     public obj_machinery_door_puzzle_keycard_syndicate_bomb()
     {
-        name = "Syndicate Ordinance Laboratory";
-        desc = "Locked. Looks like you'll need a special access key to get in.";
+        name = Tt.obj_machinery_door_puzzle_keycard_syndicate_bomb.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_syndicate_bomb__desc.Text;
         puzzle_id = "syndicate_bomb";
     }
 }
@@ -3179,8 +3180,8 @@ public partial class obj_machinery_door_puzzle_keycard_syndicate_bio : obj_machi
     // tg: code/modules/mapfluff/centcom/nuke_ops.dm:39
     public obj_machinery_door_puzzle_keycard_syndicate_bio()
     {
-        name = "Syndicate Bio-Weapon Laboratory";
-        desc = "Locked. Looks like you'll need a special access key to get in.";
+        name = Tt.obj_machinery_door_puzzle_keycard_syndicate_bio.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_syndicate_bio__desc.Text;
         puzzle_id = "syndicate_bio";
     }
 }
@@ -3192,8 +3193,8 @@ public partial class obj_machinery_door_puzzle_keycard_syndicate_chem : obj_mach
     // tg: code/modules/mapfluff/centcom/nuke_ops.dm:44
     public obj_machinery_door_puzzle_keycard_syndicate_chem()
     {
-        name = "Syndicate Chemical Manufacturing Plant";
-        desc = "Locked. Looks like you'll need a special access key to get in";
+        name = Tt.obj_machinery_door_puzzle_keycard_syndicate_chem.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_syndicate_chem__desc.Text;
         puzzle_id = "syndicate_chem";
     }
 }
@@ -3205,8 +3206,8 @@ public partial class obj_machinery_door_puzzle_keycard_syndicate_fridge : obj_ma
     // tg: code/modules/mapfluff/centcom/nuke_ops.dm:49
     public obj_machinery_door_puzzle_keycard_syndicate_fridge()
     {
-        name = "The Walk-In Fridge";
-        desc = "Locked. Lopez sure runs a tight galley.";
+        name = Tt.obj_machinery_door_puzzle_keycard_syndicate_fridge.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_syndicate_fridge__desc.Text;
         puzzle_id = "syndicate_fridge";
     }
 }
@@ -3218,8 +3219,8 @@ public partial class obj_machinery_door_puzzle_keycard_syndicate_custodial : obj
     // tg: code/modules/mapfluff/centcom/nuke_ops.dm:54
     public obj_machinery_door_puzzle_keycard_syndicate_custodial()
     {
-        name = "Syndicate Custodial Closet";
-        desc = "Locked. Looks like you'll need a special access key to get in";
+        name = Tt.obj_machinery_door_puzzle_keycard_syndicate_custodial.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_syndicate_custodial__desc.Text;
         puzzle_id = "syndicate_custodial";
     }
 }
@@ -3231,8 +3232,8 @@ public partial class obj_machinery_door_puzzle_keycard_library
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/library.dm:2
     public obj_machinery_door_puzzle_keycard_library()
     {
-        name = "wooden door";
-        desc = "A dusty, scratched door with a thick lock attached.";
+        name = Tt.obj_machinery_door_puzzle_keycard_library.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_library__desc.Text;
         icon = Dm.resource("icons/obj/doors/puzzledoor/wood.dmi");
         puzzle_id = "library";
         open_message = "The door opens with a loud creak.";
@@ -3250,8 +3251,8 @@ public partial class obj_machinery_door_puzzle_keycard_icebox_office : obj_machi
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mailroom.dm:2
     public obj_machinery_door_puzzle_keycard_icebox_office()
     {
-        name = "secure airlock";
-        desc = "Be aware, dear crew, find my lost key. You'll find it in a direction that's wheast.";
+        name = Tt.obj_machinery_door_puzzle_keycard_icebox_office.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_icebox_office__desc.Text;
         puzzle_id = "Puzzle1";
     }
 }
@@ -3263,8 +3264,8 @@ public partial class obj_machinery_door_puzzle_keycard_icebox_processing : obj_m
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mailroom.dm:13
     public obj_machinery_door_puzzle_keycard_icebox_processing()
     {
-        name = "secure airlock";
-        desc = "There's a note attached, 'Which one of you dumbasses shipped out my fucking office key?'.";
+        name = Tt.obj_machinery_door_puzzle_keycard_icebox_processing.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_icebox_processing__desc.Text;
         puzzle_id = "Puzzle2";
     }
 }
@@ -3276,8 +3277,8 @@ public partial class obj_machinery_door_puzzle_keycard_roro : obj_machinery_door
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:2
     public obj_machinery_door_puzzle_keycard_roro()
     {
-        name = "Fabric Processing";
-        desc = "A dusty, scratched door with a thick lock attached.";
+        name = Tt.obj_machinery_door_puzzle_keycard_roro.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_roro__desc.Text;
         puzzle_id = "roroco";
     }
 }
@@ -3289,7 +3290,7 @@ public partial class obj_machinery_door_puzzle_keycard_nt_commsbuoy : obj_machin
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:35
     public obj_machinery_door_puzzle_keycard_nt_commsbuoy()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_nt_commsbuoy.Text;
         puzzle_id = "nt_commsbuoy";
     }
 }
@@ -3301,8 +3302,8 @@ public partial class obj_machinery_door_puzzle_keycard_office : obj_machinery_do
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hellfactory.dm:2
     public obj_machinery_door_puzzle_keycard_office()
     {
-        name = "management airlock";
-        desc = "The boss man gets the best stuff. Always and forever.";
+        name = Tt.obj_machinery_door_puzzle_keycard_office.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_office__desc.Text;
         puzzle_id = "factory1";
     }
 }
@@ -3314,8 +3315,8 @@ public partial class obj_machinery_door_puzzle_keycard_stockroom : obj_machinery
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hellfactory.dm:13
     public obj_machinery_door_puzzle_keycard_stockroom()
     {
-        name = "stockroom airlock";
-        desc = "The boss man gets the best stuff. Always and forever.";
+        name = Tt.obj_machinery_door_puzzle_keycard_stockroom.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_stockroom__desc.Text;
         puzzle_id = "factory2";
     }
 }
@@ -3327,8 +3328,8 @@ public partial class obj_machinery_door_puzzle_keycard_entry : obj_machinery_doo
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hellfactory.dm:24
     public obj_machinery_door_puzzle_keycard_entry()
     {
-        name = "secure airlock";
-        desc = "The boss man gets the best stuff. Always and forever.";
+        name = Tt.obj_machinery_door_puzzle_keycard_entry.Text;
+        desc = Tt.obj_machinery_door_puzzle_keycard_entry__desc.Text;
         puzzle_id = "factory3";
     }
 }
@@ -3340,7 +3341,7 @@ public partial class obj_machinery_door_puzzle_keycard_hilbert : obj_machinery_d
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:632
     public obj_machinery_door_puzzle_keycard_hilbert()
     {
-        name = "secure airlock";
+        name = Tt.obj_machinery_door_puzzle_keycard_hilbert.Text;
         puzzle_id = "hilbert_office";
     }
 }
@@ -3352,7 +3353,7 @@ public partial class obj_machinery_door_puzzle_light : obj_machinery_door_puzzle
     // tg: code/game/objects/items/puzzle_pieces.dm:147
     public obj_machinery_door_puzzle_light()
     {
-        desc = "This door only opens when a linked mechanism is powered. It looks virtually indestructible.";
+        desc = Tt.obj_machinery_door_puzzle_light__desc.Text;
     }
 }
 
@@ -3363,8 +3364,8 @@ public partial class obj_machinery_door_puzzle_meatderelict : obj_machinery_door
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:44
     public obj_machinery_door_puzzle_meatderelict()
     {
-        name = "lockdown door";
-        desc = "A beaten door, still sturdy. Impervious to conventional methods of destruction, must be a way to open it nearby.";
+        name = Tt.obj_machinery_door_puzzle_meatderelict.Text;
+        desc = Tt.obj_machinery_door_puzzle_meatderelict__desc.Text;
         icon = Dm.resource("icons/obj/doors/puzzledoor/danger.dmi");
         puzzle_id = "md_prevault";
     }

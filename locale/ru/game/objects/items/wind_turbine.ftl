@@ -34,7 +34,7 @@ the-wind-turbine-is-currently-storing-kj = Ветрогенератор сейч
 # BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
 contains = { CAPITALIZE(CASE($a1, "nom")) } содержит:
 # machine draft
-text = - \A { $a1 }.
+text = - { CAPITALIZE($a1) }.
 # machine draft
 remove-the-first = сначала снимите { CASE($a1, "acc") }!
 # machine draft

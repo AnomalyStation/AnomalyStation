@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_ammo_box;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,8 +30,8 @@ public partial class obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/_box_magazine.dm:3
     public obj_item_ammo_box()
     {
-        name = "ammo box (null_reference_exception)";
-        desc = "A box of ammo.";
+        name = Tt.obj_item_ammo_box.Text;
+        desc = Tt.obj_item_ammo_box__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ammo.dmi");
         abstract_type = typeof(obj_item_ammo_box);
         obj_flags = 4096;
@@ -62,8 +63,8 @@ public partial class obj_item_ammo_box_magazine
     // tg: code/modules/projectiles/boxes_magazines/_box_magazine.dm:305
     public obj_item_ammo_box_magazine()
     {
-        name = "A magazine (what?)";
-        desc = "A magazine of rounds, they look like error signs... this should probably be reported somewhere.";
+        name = Tt.obj_item_ammo_box_magazine.Text;
+        desc = Tt.obj_item_ammo_box_magazine__desc.Text;
         abstract_type = typeof(obj_item_ammo_box_magazine);
         ammo_box_multiload = 1;
         drop_sound = Dm.resource("sound/items/handling/gun/ballistics/magazine/magazine_drop1.ogg");
@@ -78,7 +79,7 @@ public partial class obj_item_ammo_box_magazine_internal
     // tg: code/modules/projectiles/boxes_magazines/internal/_internal.dm:2
     public obj_item_ammo_box_magazine_internal()
     {
-        desc = "Oh god, this shouldn't be here";
+        desc = Tt.obj_item_ammo_box_magazine_internal__desc.Text;
         abstract_type = typeof(obj_item_ammo_box_magazine_internal);
         spawn_blacklisted = 1;
         obj_flags = 4096;
@@ -100,8 +101,8 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction : obj_item_a
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:2
     public obj_item_ammo_box_magazine_internal_boltaction()
     {
-        name = "bolt action rifle internal magazine";
-        desc = "Oh god, this shouldn't be here";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction.Text;
+        desc = Tt.obj_item_ammo_box_magazine_internal_boltaction__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_strilka310);
         caliber = ".310 strilka";
         max_ammo = 5;
@@ -115,7 +116,7 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction_lionhunter :
     // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:24
     public obj_item_ammo_box_magazine_internal_boltaction_lionhunter()
     {
-        name = "lionhunter rifle internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction_lionhunter.Text;
         ammo_type = typeof(obj_item_ammo_casing_strilka310_lionhunter);
         caliber = ".310 strilka";
         max_ammo = 3;
@@ -151,7 +152,7 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction_pipegun : ob
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:15
     public obj_item_ammo_box_magazine_internal_boltaction_pipegun()
     {
-        name = "pipegun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction_pipegun.Text;
         caliber = "junk";
         ammo_type = typeof(obj_item_ammo_casing_junk);
         max_ammo = 1;
@@ -176,7 +177,7 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction_pipegun_pist
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:24
     public obj_item_ammo_box_magazine_internal_boltaction_pipegun_pistol()
     {
-        name = "pipe pistol internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction_pipegun_pistol.Text;
         max_ammo = 3;
     }
 }
@@ -199,7 +200,7 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction_pipegun_pist
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:39
     public obj_item_ammo_box_magazine_internal_boltaction_pipegun_pistol_prime()
     {
-        name = "regal pipe pistol internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction_pipegun_pistol_prime.Text;
         max_ammo = 6;
         ammo_type = typeof(obj_item_ammo_casing_junk_reaper);
     }
@@ -212,7 +213,7 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction_pipegun_prim
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:31
     public obj_item_ammo_box_magazine_internal_boltaction_pipegun_prime()
     {
-        name = "regal pipegun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction_pipegun_prime.Text;
         max_ammo = 4;
         ammo_type = typeof(obj_item_ammo_casing_junk_reaper);
     }
@@ -264,7 +265,7 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction_rebarxbow_no
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:57
     public obj_item_ammo_box_magazine_internal_boltaction_rebarxbow_normal()
     {
-        name = "rebar crossbow magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction_rebarxbow_normal.Text;
         max_ammo = 2;
         caliber = "sharpened rod";
         ammo_type = typeof(obj_item_ammo_casing_rebar);
@@ -278,7 +279,7 @@ public partial class obj_item_ammo_box_magazine_internal_boltaction_rebarxbow_fo
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:63
     public obj_item_ammo_box_magazine_internal_boltaction_rebarxbow_forced()
     {
-        name = "stressed rebar crossbow magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_boltaction_rebarxbow_forced.Text;
         max_ammo = 3;
         caliber = "sharpened rod";
         ammo_type = typeof(obj_item_ammo_casing_rebar);
@@ -305,7 +306,7 @@ public partial class obj_item_ammo_box_magazine_internal_cylinder
     // tg: code/modules/projectiles/boxes_magazines/internal/_cylinder.dm:2
     public obj_item_ammo_box_magazine_internal_cylinder()
     {
-        name = "revolver cylinder";
+        name = Tt.obj_item_ammo_box_magazine_internal_cylinder.Text;
         ammo_type = typeof(obj_item_ammo_casing_c357);
         caliber = ".357";
         max_ammo = 7;
@@ -319,7 +320,7 @@ public partial class obj_item_ammo_box_magazine_internal_cylinder_grenademulti :
     // tg: code/modules/projectiles/boxes_magazines/internal/grenade.dm:2
     public obj_item_ammo_box_magazine_internal_cylinder_grenademulti()
     {
-        name = "grenade launcher internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_cylinder_grenademulti.Text;
         ammo_type = typeof(obj_item_ammo_casing_a40mm);
         caliber = "40mm";
         max_ammo = 6;
@@ -333,7 +334,7 @@ public partial class obj_item_ammo_box_magazine_internal_cylinder_rev38 : obj_it
     // tg: code/modules/projectiles/boxes_magazines/internal/revolver.dm:2
     public obj_item_ammo_box_magazine_internal_cylinder_rev38()
     {
-        name = "detective revolver cylinder";
+        name = Tt.obj_item_ammo_box_magazine_internal_cylinder_rev38.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38);
         caliber = ".38";
         max_ammo = 6;
@@ -347,7 +348,7 @@ public partial class obj_item_ammo_box_magazine_internal_cylinder_rev762 : obj_i
     // tg: code/modules/projectiles/boxes_magazines/internal/revolver.dm:8
     public obj_item_ammo_box_magazine_internal_cylinder_rev762()
     {
-        name = Dm.text("\\improper Nagant revolver cylinder");
+        name = Tt.obj_item_ammo_box_magazine_internal_cylinder_rev762.Text;
         ammo_type = typeof(obj_item_ammo_casing_n762);
         caliber = "n762";
         max_ammo = 7;
@@ -361,7 +362,7 @@ public partial class obj_item_ammo_box_magazine_internal_cylinder_rus357
     // tg: code/modules/projectiles/boxes_magazines/internal/revolver.dm:14
     public obj_item_ammo_box_magazine_internal_cylinder_rus357()
     {
-        name = Dm.text("\\improper Russian revolver cylinder");
+        name = Tt.obj_item_ammo_box_magazine_internal_cylinder_rus357.Text;
         ammo_type = typeof(obj_item_ammo_casing_c357);
         caliber = ".357";
         max_ammo = 6;
@@ -377,7 +378,7 @@ public partial class obj_item_ammo_box_magazine_internal_cylinder_peashooter : o
     // tg: code/modules/projectiles/boxes_magazines/internal/revolver.dm:28
     public obj_item_ammo_box_magazine_internal_cylinder_peashooter()
     {
-        name = "peashooter cylinder";
+        name = Tt.obj_item_ammo_box_magazine_internal_cylinder_peashooter.Text;
         ammo_type = typeof(obj_item_ammo_casing_pea);
         caliber = "pea";
         max_ammo = 7;
@@ -391,7 +392,7 @@ public partial class obj_item_ammo_box_magazine_internal_cylinder_revchap : obj_
     // tg: code/modules/religion/burdened/psyker.dm:218
     public obj_item_ammo_box_magazine_internal_cylinder_revchap()
     {
-        name = "chaplain revolver cylinder";
+        name = Tt.obj_item_ammo_box_magazine_internal_cylinder_revchap.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_holy);
         caliber = ".38";
         max_ammo = 5;
@@ -405,7 +406,7 @@ public partial class obj_item_ammo_box_magazine_internal_grenadelauncher : obj_i
     // tg: code/modules/projectiles/boxes_magazines/internal/grenade.dm:8
     public obj_item_ammo_box_magazine_internal_grenadelauncher()
     {
-        name = "grenade launcher internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_grenadelauncher.Text;
         ammo_type = typeof(obj_item_ammo_casing_a40mm);
         caliber = "40mm";
         max_ammo = 1;
@@ -430,7 +431,7 @@ public partial class obj_item_ammo_box_magazine_internal_rocketlauncher : obj_it
     // tg: code/modules/projectiles/boxes_magazines/internal/grenade.dm:17
     public obj_item_ammo_box_magazine_internal_rocketlauncher()
     {
-        name = "rocket launcher internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_rocketlauncher.Text;
         ammo_type = typeof(obj_item_ammo_casing_rocket);
         caliber = "84mm";
         max_ammo = 1;
@@ -455,7 +456,7 @@ public partial class obj_item_ammo_box_magazine_internal_hook : obj_item_ammo_bo
     // tg: code/modules/projectiles/boxes_magazines/internal/meathook.dm:2
     public obj_item_ammo_box_magazine_internal_hook()
     {
-        name = "hook internal tube";
+        name = Tt.obj_item_ammo_box_magazine_internal_hook.Text;
         ammo_type = typeof(obj_item_ammo_casing_magic_hook);
         caliber = "hook";
         max_ammo = 1;
@@ -469,7 +470,7 @@ public partial class obj_item_ammo_box_magazine_internal_doorhickey : obj_item_a
     // tg: code/modules/projectiles/boxes_magazines/internal/pistol.dm:2
     public obj_item_ammo_box_magazine_internal_doorhickey()
     {
-        name = "single-shot barrel";
+        name = Tt.obj_item_ammo_box_magazine_internal_doorhickey.Text;
         ammo_type = typeof(obj_item_ammo_casing_c10mm);
         caliber = "10mm";
         max_ammo = 1;
@@ -496,8 +497,8 @@ public partial class obj_item_ammo_box_magazine_internal_sks : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/internal/rifle.dm:75
     public obj_item_ammo_box_magazine_internal_sks()
     {
-        name = Dm.text("\\improper SKS rifle internal magazine");
-        desc = "Oh god, this shouldn't be here";
+        name = Tt.obj_item_ammo_box_magazine_internal_sks.Text;
+        desc = Tt.obj_item_ammo_box_magazine_internal_sks__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_strilka310);
         caliber = ".310 strilka";
         max_ammo = 10;
@@ -522,7 +523,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot : obj_item_ammo_bo
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:2
     public obj_item_ammo_box_magazine_internal_shot()
     {
-        name = "shotgun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun_beanbag);
         caliber = "shotgun";
         max_ammo = 4;
@@ -536,7 +537,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_tube : obj_item_am
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:10
     public obj_item_ammo_box_magazine_internal_shot_tube()
     {
-        name = "dual feed shotgun internal tube";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_tube.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun_rubbershot);
         max_ammo = 4;
     }
@@ -593,7 +594,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_com : obj_item_amm
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:27
     public obj_item_ammo_box_magazine_internal_shot_com()
     {
-        name = "combat shotgun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_com.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun_rubbershot);
         max_ammo = 6;
     }
@@ -606,7 +607,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_com_compact : obj_
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:32
     public obj_item_ammo_box_magazine_internal_shot_com_compact()
     {
-        name = "compact shotgun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_com_compact.Text;
         max_ammo = 5;
     }
 }
@@ -618,7 +619,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_dual : obj_item_am
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:36
     public obj_item_ammo_box_magazine_internal_shot_dual()
     {
-        name = "double-barrel shotgun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_dual.Text;
         max_ammo = 2;
     }
 }
@@ -630,7 +631,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_dual_slugs : obj_i
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:40
     public obj_item_ammo_box_magazine_internal_shot_dual_slugs()
     {
-        name = "double-barrel shotgun internal magazine (slugs)";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_dual_slugs.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun);
     }
 }
@@ -642,7 +643,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_dual_breacherslug 
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:44
     public obj_item_ammo_box_magazine_internal_shot_dual_breacherslug()
     {
-        name = "double-barrel shotgun internal magazine (breacher)";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_dual_breacherslug.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun_breacher);
     }
 }
@@ -654,7 +655,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_riot : obj_item_am
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:48
     public obj_item_ammo_box_magazine_internal_shot_riot()
     {
-        name = "riot shotgun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_riot.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun_rubbershot);
         max_ammo = 6;
     }
@@ -667,7 +668,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_lake : obj_item_am
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:53
     public obj_item_ammo_box_magazine_internal_shot_lake()
     {
-        name = "pump-action grenade launcher internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_lake.Text;
         ammo_type = typeof(obj_item_ammo_casing_a40mm);
         caliber = "40mm";
         max_ammo = 3;
@@ -681,7 +682,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_bounty : obj_item_
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:59
     public obj_item_ammo_box_magazine_internal_shot_bounty()
     {
-        name = "triple-barrel shotgun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_bounty.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun_incapacitate);
         max_ammo = 3;
     }
@@ -694,7 +695,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_single : obj_item_
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:64
     public obj_item_ammo_box_magazine_internal_shot_single()
     {
-        name = "single-barrel shotgun internal magazine";
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_single.Text;
         max_ammo = 1;
     }
 }
@@ -706,7 +707,7 @@ public partial class obj_item_ammo_box_magazine_internal_shot_single_musket : ob
     // tg: code/modules/projectiles/boxes_magazines/internal/shotgun.dm:68
     public obj_item_ammo_box_magazine_internal_shot_single_musket()
     {
-        name = Dm.text("\\improper Donk Co. musket internal magazine");
+        name = Tt.obj_item_ammo_box_magazine_internal_shot_single_musket.Text;
         ammo_type = typeof(obj_item_ammo_casing_shotgun_flechette_donk);
     }
 }
@@ -764,7 +765,7 @@ public partial class obj_item_ammo_box_magazine_internal_bow : obj_item_ammo_box
     // tg: code/modules/projectiles/guns/ballistic/bows/_bow.dm:111
     public obj_item_ammo_box_magazine_internal_bow()
     {
-        name = "bowstring";
+        name = Tt.obj_item_ammo_box_magazine_internal_bow.Text;
         ammo_type = typeof(obj_item_ammo_casing_arrow);
         max_ammo = 1;
         start_empty = 1;
@@ -779,7 +780,7 @@ public partial class obj_item_ammo_box_magazine_internal_bow_holy : obj_item_amm
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_types.dm:30
     public obj_item_ammo_box_magazine_internal_bow_holy()
     {
-        name = "divine bowstring";
+        name = Tt.obj_item_ammo_box_magazine_internal_bow_holy.Text;
         ammo_type = typeof(obj_item_ammo_casing_arrow_holy);
     }
 }
@@ -791,8 +792,8 @@ public partial class obj_item_ammo_box_magazine_napad : obj_item_ammo_box_magazi
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_guns.dm:42
     public obj_item_ammo_box_magazine_napad()
     {
-        name = Dm.text("\\improper Napad submachinegun magazine");
-        desc = "A magazine for a submachine gun. Holds twenty five rounds of 9mm ammunition.";
+        name = Tt.obj_item_ammo_box_magazine_napad.Text;
+        desc = Tt.obj_item_ammo_box_magazine_napad__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ammo.dmi");
         icon_state = "napad_mag";
         w_class = 3;
@@ -821,8 +822,8 @@ public partial class obj_item_ammo_box_magazine_recharge
     // tg: code/modules/projectiles/boxes_magazines/external/rechargable.dm:2
     public obj_item_ammo_box_magazine_recharge()
     {
-        name = "power pack";
-        desc = "A rechargeable, detachable battery that serves as a magazine for laser rifles.";
+        name = Tt.obj_item_ammo_box_magazine_recharge.Text;
+        desc = Tt.obj_item_ammo_box_magazine_recharge__desc.Text;
         icon_state = "oldrifle-20";
         base_icon_state = "oldrifle";
         ammo_type = typeof(obj_item_ammo_casing_laser);
@@ -1028,8 +1029,8 @@ public partial class obj_item_ammo_box_magazine_m75 : obj_item_ammo_box_magazine
     // tg: code/modules/projectiles/boxes_magazines/external/grenade.dm:2
     public obj_item_ammo_box_magazine_m75()
     {
-        name = "specialized magazine (.75)";
-        desc = "A .75 gyrojet magazine, suitable for use in the Gyrojet pistol.";
+        name = Tt.obj_item_ammo_box_magazine_m75.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m75__desc.Text;
         icon_state = "75";
         ammo_type = typeof(obj_item_ammo_casing_a75);
         caliber = ".75";
@@ -1045,8 +1046,8 @@ public partial class obj_item_ammo_box_magazine_m7mm
     // tg: code/modules/projectiles/boxes_magazines/external/lmg.dm:2
     public obj_item_ammo_box_magazine_m7mm()
     {
-        name = "box magazine (7mm)";
-        desc = "A sizeable 7mm box magazine, suitable for the L6 SAW.";
+        name = Tt.obj_item_ammo_box_magazine_m7mm.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m7mm__desc.Text;
         icon_state = "a7mm";
         ammo_band_icon = "+a7mmab";
         ammo_type = typeof(obj_item_ammo_casing_m7mm);
@@ -1062,9 +1063,9 @@ public partial class obj_item_ammo_box_magazine_m7mm_hollow : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/lmg.dm:11
     public obj_item_ammo_box_magazine_m7mm_hollow()
     {
-        name = "box magazine (7mm HP)";
+        name = Tt.obj_item_ammo_box_magazine_m7mm_hollow.Text;
         ammo_band_color = "#ff9900";
-        desc = "A sizeable 7mm box magazine, suitable for the L6 SAW.<br>Carries hollow-point rounds which are effective against unarmored targets, but suffer greatly against armor.";
+        desc = Tt.obj_item_ammo_box_magazine_m7mm_hollow__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_m7mm_hollow);
     }
 }
@@ -1076,9 +1077,9 @@ public partial class obj_item_ammo_box_magazine_m7mm_ap : obj_item_ammo_box_maga
     // tg: code/modules/projectiles/boxes_magazines/external/lmg.dm:16
     public obj_item_ammo_box_magazine_m7mm_ap()
     {
-        name = "box magazine (7mm AP)";
+        name = Tt.obj_item_ammo_box_magazine_m7mm_ap.Text;
         ammo_band_color = "#d9d9d9";
-        desc = "A sizeable 7mm box magazine, suitable for the L6 SAW.<br>Carries armor-piercing rounds which are effective against armored targets, but less effective against unarmored targets.";
+        desc = Tt.obj_item_ammo_box_magazine_m7mm_ap__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_m7mm_ap);
     }
 }
@@ -1090,9 +1091,9 @@ public partial class obj_item_ammo_box_magazine_m7mm_incen : obj_item_ammo_box_m
     // tg: code/modules/projectiles/boxes_magazines/external/lmg.dm:21
     public obj_item_ammo_box_magazine_m7mm_incen()
     {
-        name = "box magazine (7mm Incendiary)";
+        name = Tt.obj_item_ammo_box_magazine_m7mm_incen.Text;
         ammo_band_color = "#f4001f";
-        desc = "A sizeable 7mm box magazine, suitable for the L6 SAW.<br>Carries rounds which ignite targets and leave flaming trails, but inflict less damage.";
+        desc = Tt.obj_item_ammo_box_magazine_m7mm_incen__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_m7mm_incen);
     }
 }
@@ -1104,9 +1105,9 @@ public partial class obj_item_ammo_box_magazine_m7mm_match : obj_item_ammo_box_m
     // tg: code/modules/projectiles/boxes_magazines/external/lmg.dm:26
     public obj_item_ammo_box_magazine_m7mm_match()
     {
-        name = "box magazine (7mm Match)";
+        name = Tt.obj_item_ammo_box_magazine_m7mm_match.Text;
         ammo_band_color = "#ff0000a8";
-        desc = "A sizeable 7mm box magazine, suitable for the L6 SAW.<br>Carries match-grade rounds, which are designed to ricochet off walls in an exceedingly stylish, but possibly user-unfriendly manner.";
+        desc = Tt.obj_item_ammo_box_magazine_m7mm_match__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_m7mm_match);
     }
 }
@@ -1118,9 +1119,9 @@ public partial class obj_item_ammo_box_magazine_m7mm_bouncy : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/lmg.dm:32
     public obj_item_ammo_box_magazine_m7mm_bouncy()
     {
-        name = "box magazine (7mm Rubber)";
+        name = Tt.obj_item_ammo_box_magazine_m7mm_bouncy.Text;
         ammo_band_color = "#ff0000a8";
-        desc = "A sizeable 7mm box magazine, suitable for the L6 SAW.<br>Carries lethal rubber rounds, which deal less damage and bounce off everything in an incredibly irresponsible, user-unfriendly manner.";
+        desc = Tt.obj_item_ammo_box_magazine_m7mm_bouncy__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_m7mm_bouncy);
     }
 }
@@ -1132,8 +1133,8 @@ public partial class obj_item_ammo_box_magazine_m7mm_bouncy_hicap : obj_item_amm
     // tg: code/modules/projectiles/boxes_magazines/external/lmg.dm:38
     public obj_item_ammo_box_magazine_m7mm_bouncy_hicap()
     {
-        name = "hi-cap box magazine (7mm Rubber)";
-        desc = "A very concerningly sizeable 7mm box magazine, suitable for the L6 SAW.<br>Carries lethal rubber rounds, which deal less damage and bounce off everything in an incredibly irresponsible, user-unfriendly manner.";
+        name = Tt.obj_item_ammo_box_magazine_m7mm_bouncy_hicap.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m7mm_bouncy_hicap__desc.Text;
         max_ammo = 150;
     }
 }
@@ -1145,10 +1146,10 @@ public partial class obj_item_ammo_box_magazine_m9mm : obj_item_ammo_box_magazin
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:5
     public obj_item_ammo_box_magazine_m9mm()
     {
-        name = "pistol magazine (9mm)";
+        name = Tt.obj_item_ammo_box_magazine_m9mm.Text;
         icon_state = "9x19p";
         base_icon_state = "9x19p";
-        desc = "A 9mm handgun magazine, suitable for the Makarov pistol.";
+        desc = Tt.obj_item_ammo_box_magazine_m9mm__desc.Text;
         ammo_band_icon = "+9x19ab";
         ammo_band_color = null;
         ammo_type = typeof(obj_item_ammo_casing_c9mm);
@@ -1166,9 +1167,9 @@ public partial class obj_item_ammo_box_magazine_m9mm_fire : obj_item_ammo_box_ma
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:18
     public obj_item_ammo_box_magazine_m9mm_fire()
     {
-        name = "pistol magazine (9mm incendiary)";
+        name = Tt.obj_item_ammo_box_magazine_m9mm_fire.Text;
         ammo_band_color = "#f4001f";
-        desc = "A 9mm handgun magazine, suitable for the Makarov pistol.<br>Carries rounds which ignite targets and leave flaming trails, but inflict less damage.";
+        desc = Tt.obj_item_ammo_box_magazine_m9mm_fire__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_fire);
     }
 }
@@ -1180,9 +1181,9 @@ public partial class obj_item_ammo_box_magazine_m9mm_hp : obj_item_ammo_box_maga
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:23
     public obj_item_ammo_box_magazine_m9mm_hp()
     {
-        name = "pistol magazine (9mm HP)";
+        name = Tt.obj_item_ammo_box_magazine_m9mm_hp.Text;
         ammo_band_color = "#ff9900";
-        desc = "A 9mm handgun magazine, suitable for the Makarov pistol.<br>Carries hollow-point rounds which are effective against unarmored targets, but suffer greatly against armor.";
+        desc = Tt.obj_item_ammo_box_magazine_m9mm_hp__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_hp);
     }
 }
@@ -1194,9 +1195,9 @@ public partial class obj_item_ammo_box_magazine_m9mm_ap : obj_item_ammo_box_maga
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:28
     public obj_item_ammo_box_magazine_m9mm_ap()
     {
-        name = "pistol magazine (9mm AP)";
+        name = Tt.obj_item_ammo_box_magazine_m9mm_ap.Text;
         ammo_band_color = "#d9d9d9";
-        desc = "A 9mm handgun magazine, suitable for the Makarov pistol.<br>Carries armor-piercing rounds which are effective against armored targets, but less effective against unarmored targets.";
+        desc = Tt.obj_item_ammo_box_magazine_m9mm_ap__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_ap);
     }
 }
@@ -1208,8 +1209,8 @@ public partial class obj_item_ammo_box_magazine_m9mm_aps
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:35
     public obj_item_ammo_box_magazine_m9mm_aps()
     {
-        name = "stechkin pistol magazine (9mm)";
-        desc = "A 9mm handgun magazine, suitable for the Stechkin APS machine pistol.";
+        name = Tt.obj_item_ammo_box_magazine_m9mm_aps.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m9mm_aps__desc.Text;
         icon_state = "9mmaps-15";
         base_icon_state = "9mmaps";
         ammo_band_icon = "+9mmapsab";
@@ -1227,9 +1228,9 @@ public partial class obj_item_ammo_box_magazine_m9mm_aps_fire : obj_item_ammo_bo
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:50
     public obj_item_ammo_box_magazine_m9mm_aps_fire()
     {
-        name = "stechkin pistol magazine (9mm incendiary)";
+        name = Tt.obj_item_ammo_box_magazine_m9mm_aps_fire.Text;
         ammo_band_color = "#f4001f";
-        desc = "A 9mm handgun magazine, suitable for the Stechkin APS machine pistol.<br>Carries rounds which ignite targets and leave flaming trails, but inflict less damage.";
+        desc = Tt.obj_item_ammo_box_magazine_m9mm_aps_fire__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_fire);
     }
 }
@@ -1241,9 +1242,9 @@ public partial class obj_item_ammo_box_magazine_m9mm_aps_hp : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:55
     public obj_item_ammo_box_magazine_m9mm_aps_hp()
     {
-        name = "stechkin pistol magazine (9mm HP)";
+        name = Tt.obj_item_ammo_box_magazine_m9mm_aps_hp.Text;
         ammo_band_color = "#ff9900";
-        desc = "A 9mm handgun magazine, suitable for the Stechkin APS machine pistol.<br>Carries hollow-point rounds which are effective against unarmored targets, but suffer greatly against armor.";
+        desc = Tt.obj_item_ammo_box_magazine_m9mm_aps_hp__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_hp);
     }
 }
@@ -1255,9 +1256,9 @@ public partial class obj_item_ammo_box_magazine_m9mm_aps_ap : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:60
     public obj_item_ammo_box_magazine_m9mm_aps_ap()
     {
-        name = "stechkin pistol magazine (9mm AP)";
+        name = Tt.obj_item_ammo_box_magazine_m9mm_aps_ap.Text;
         ammo_band_color = "#d9d9d9";
-        desc = "A 9mm handgun magazine, suitable for the Stechkin APS machine pistol.<br>Carries armor-piercing rounds which are effective against armored targets, but less effective against unarmored targets.";
+        desc = Tt.obj_item_ammo_box_magazine_m9mm_aps_ap__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_ap);
     }
 }
@@ -1269,8 +1270,8 @@ public partial class obj_item_ammo_box_magazine_m10mm : obj_item_ammo_box_magazi
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:67
     public obj_item_ammo_box_magazine_m10mm()
     {
-        name = "pistol magazine (10mm)";
-        desc = "A 10mm handgun magazine, suitable for the Ansem pistol.";
+        name = Tt.obj_item_ammo_box_magazine_m10mm.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m10mm__desc.Text;
         icon_state = "9x19p";
         base_icon_state = "9x19p";
         ammo_band_icon = "+9x19ab";
@@ -1290,9 +1291,9 @@ public partial class obj_item_ammo_box_magazine_m10mm_fire : obj_item_ammo_box_m
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:81
     public obj_item_ammo_box_magazine_m10mm_fire()
     {
-        name = "pistol magazine (10mm incendiary)";
+        name = Tt.obj_item_ammo_box_magazine_m10mm_fire.Text;
         ammo_band_color = "#f4001f";
-        desc = "A 10mm handgun magazine, suitable for the Ansem pistol.<br>Carries rounds which ignite targets and leave flaming trails, but inflict less damage.";
+        desc = Tt.obj_item_ammo_box_magazine_m10mm_fire__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c10mm_fire);
     }
 }
@@ -1304,9 +1305,9 @@ public partial class obj_item_ammo_box_magazine_m10mm_hp : obj_item_ammo_box_mag
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:86
     public obj_item_ammo_box_magazine_m10mm_hp()
     {
-        name = "pistol magazine (10mm HP)";
+        name = Tt.obj_item_ammo_box_magazine_m10mm_hp.Text;
         ammo_band_color = "#ff9900";
-        desc = "A 10mm handgun magazine, suitable for the Ansem pistol.<br>Carries hollow-point rounds which are effective against unarmored targets, but suffer greatly against armor.";
+        desc = Tt.obj_item_ammo_box_magazine_m10mm_hp__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c10mm_hp);
     }
 }
@@ -1318,9 +1319,9 @@ public partial class obj_item_ammo_box_magazine_m10mm_ap : obj_item_ammo_box_mag
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:91
     public obj_item_ammo_box_magazine_m10mm_ap()
     {
-        name = "pistol magazine (10mm AP)";
+        name = Tt.obj_item_ammo_box_magazine_m10mm_ap.Text;
         ammo_band_color = "#d9d9d9";
-        desc = "A 10mm handgun magazine, suitable for the Ansem pistol.<br>Carries armor-piercing rounds which are effective against armored targets, but less effective against unarmored targets.";
+        desc = Tt.obj_item_ammo_box_magazine_m10mm_ap__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c10mm_ap);
     }
 }
@@ -1332,8 +1333,8 @@ public partial class obj_item_ammo_box_magazine_m45 : obj_item_ammo_box_magazine
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:98
     public obj_item_ammo_box_magazine_m45()
     {
-        name = "handgun magazine (.45)";
-        desc = "A .45 handgun magazine, suitable for the M1911.";
+        name = Tt.obj_item_ammo_box_magazine_m45.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m45__desc.Text;
         icon_state = "45-8";
         base_icon_state = "45";
         ammo_type = typeof(obj_item_ammo_casing_c45);
@@ -1351,8 +1352,8 @@ public partial class obj_item_ammo_box_magazine_m50 : obj_item_ammo_box_magazine
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:111
     public obj_item_ammo_box_magazine_m50()
     {
-        name = "handgun magazine (.50 AE)";
-        desc = "A .50 AE handgun magazine, suitable for the Desert Eagle.";
+        name = Tt.obj_item_ammo_box_magazine_m50.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m50__desc.Text;
         icon_state = "50ae";
         ammo_type = typeof(obj_item_ammo_casing_a50ae);
         caliber = ".50AE";
@@ -1368,8 +1369,8 @@ public partial class obj_item_ammo_box_magazine_r45 : obj_item_ammo_box_magazine
     // tg: code/modules/projectiles/boxes_magazines/external/pistol.dm:122
     public obj_item_ammo_box_magazine_r45()
     {
-        name = "regal condor magazine (.45 Reaper)";
-        desc = "A very expensive .45 handgun magazine, suitable for the Regal Condor. Loaded with \"reaper\" rounds, which are dangerously effective against everything.";
+        name = Tt.obj_item_ammo_box_magazine_r45.Text;
+        desc = Tt.obj_item_ammo_box_magazine_r45__desc.Text;
         icon_state = "r45-8";
         base_icon_state = "r45";
         ammo_type = typeof(obj_item_ammo_casing_c45_reaper);
@@ -1394,8 +1395,8 @@ public partial class obj_item_ammo_box_magazine_m223 : obj_item_ammo_box_magazin
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:2
     public obj_item_ammo_box_magazine_m223()
     {
-        name = "toploader magazine (.223)";
-        desc = "A top-loading .223 magazine, suitable for the M-90gl carbine.";
+        name = Tt.obj_item_ammo_box_magazine_m223.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m223__desc.Text;
         icon_state = ".223";
         ammo_band_icon = "+.223ab";
         ammo_type = typeof(obj_item_ammo_casing_a223);
@@ -1412,8 +1413,8 @@ public partial class obj_item_ammo_box_magazine_m223_phasic : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:12
     public obj_item_ammo_box_magazine_m223_phasic()
     {
-        name = "toploader magazine (.223 Phasic)";
-        desc = "A top-loading .223 magazine, suitable for the M-90gl carbine.<br>Carries phasic rounds, which completely ignore armor and phase through cover, but not targets.";
+        name = Tt.obj_item_ammo_box_magazine_m223_phasic.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m223_phasic__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_a223_phasic);
     }
 }
@@ -1425,8 +1426,8 @@ public partial class obj_item_ammo_box_magazine_m38
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:19
     public obj_item_ammo_box_magazine_m38()
     {
-        name = "battle rifle magazine (.38)";
-        desc = "A .38 magazine for a BR-38 battle rifle.";
+        name = Tt.obj_item_ammo_box_magazine_m38.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38__desc.Text;
         icon_state = "38mag";
         base_icon_state = "38mag";
         w_class = 3;
@@ -1463,8 +1464,8 @@ public partial class obj_item_ammo_box_magazine_m38_trac : obj_item_ammo_box_mag
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:39
     public obj_item_ammo_box_magazine_m38_trac()
     {
-        name = "battle rifle magazine (.38 TRAC)";
-        desc = "A .38 magazine for a BR-38 battle rifle. TRAC bullets embed a tracking implant within the target's body and are entirely nonlethal.";
+        name = Tt.obj_item_ammo_box_magazine_m38_trac.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_trac__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_trac);
         ammo_band_color = "#bd0ed4";
     }
@@ -1484,8 +1485,8 @@ public partial class obj_item_ammo_box_magazine_m38_match : obj_item_ammo_box_ma
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:46
     public obj_item_ammo_box_magazine_m38_match()
     {
-        name = "battle rifle magazine (.38 Match)";
-        desc = "A .38 magazine for a BR-38 battle rifle. These rounds are manufactured within extremely tight tolerances, making them easy to show off trickshots with.";
+        name = Tt.obj_item_ammo_box_magazine_m38_match.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_match__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_match);
         ammo_band_color = "#ff0000a8";
     }
@@ -1498,8 +1499,8 @@ public partial class obj_item_ammo_box_magazine_m38_match_bouncy : obj_item_ammo
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:52
     public obj_item_ammo_box_magazine_m38_match_bouncy()
     {
-        name = "battle rifle magazine (.38 Rubber)";
-        desc = "A .38 magazine for a BR-38 battle rifle. These rounds are manufactured within extremely tight tolerances, making them easy to show off trickshots with. These rounds are incredibly bouncy and MOSTLY nonlethal, making them great to show off trickshots with.";
+        name = Tt.obj_item_ammo_box_magazine_m38_match_bouncy.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_match_bouncy__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_match_bouncy);
         ammo_band_color = "#3d3181";
     }
@@ -1519,8 +1520,8 @@ public partial class obj_item_ammo_box_magazine_m38_true : obj_item_ammo_box_mag
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:59
     public obj_item_ammo_box_magazine_m38_true()
     {
-        name = "battle rifle magazine (.38 True Strike)";
-        desc = "A .38 magazine for a BR-38 battle rifle. Bullets bounce towards new targets with surprising accuracy and can strike through armored target";
+        name = Tt.obj_item_ammo_box_magazine_m38_true.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_true__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_match_true);
         ammo_band_color = "#ff05de";
     }
@@ -1540,8 +1541,8 @@ public partial class obj_item_ammo_box_magazine_m38_dumdum : obj_item_ammo_box_m
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:66
     public obj_item_ammo_box_magazine_m38_dumdum()
     {
-        name = "battle rifle magazine (.38 DumDum)";
-        desc = "A .38 magazine for a BR-38 battle rifle. These rounds expand on impact, allowing them to shred the target and cause massive bleeding. Very weak against armor and distant targets.";
+        name = Tt.obj_item_ammo_box_magazine_m38_dumdum.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_dumdum__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_dumdum);
         ammo_band_color = "#ffe601";
     }
@@ -1554,8 +1555,8 @@ public partial class obj_item_ammo_box_magazine_m38_hotshot : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:72
     public obj_item_ammo_box_magazine_m38_hotshot()
     {
-        name = "battle rifle magazine (.38 Hot Shot)";
-        desc = "A .38 magazine for a BR-38 battle rifle. Hot Shot bullets contain an incendiary payload.";
+        name = Tt.obj_item_ammo_box_magazine_m38_hotshot.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_hotshot__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_hotshot);
         ammo_band_color = "#ff7b00";
     }
@@ -1575,8 +1576,8 @@ public partial class obj_item_ammo_box_magazine_m38_iceblox : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:79
     public obj_item_ammo_box_magazine_m38_iceblox()
     {
-        name = "battle rifle magazine (.38 Iceblox)";
-        desc = "A .38 magazine for a BR-38 battle rifle. Iceblox bullets contain a cryogenic payload.";
+        name = Tt.obj_item_ammo_box_magazine_m38_iceblox.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_iceblox__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_iceblox);
         ammo_band_color = "#0de3ff";
     }
@@ -1596,8 +1597,8 @@ public partial class obj_item_ammo_box_magazine_m38_flare : obj_item_ammo_box_ma
     // tg: code/modules/projectiles/boxes_magazines/external/rifle.dm:86
     public obj_item_ammo_box_magazine_m38_flare()
     {
-        name = "battle rifle magazine (.38 Flare)";
-        desc = "A .38 magazine for a BR-38 battle rifle. Flare casings launch a concentrated particle beam towards a target, lighting them up for everyone to see.";
+        name = Tt.obj_item_ammo_box_magazine_m38_flare.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m38_flare__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_flare);
         ammo_band_color = "#f60021";
     }
@@ -1617,8 +1618,8 @@ public partial class obj_item_ammo_box_magazine_m12g
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:2
     public obj_item_ammo_box_magazine_m12g()
     {
-        name = "shotgun magazine (12g buckshot shells)";
-        desc = "A drum magazine of shotgun shells, suitable for the Bulldog combat shotgun.";
+        name = Tt.obj_item_ammo_box_magazine_m12g.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m12g__desc.Text;
         icon_state = "m12gb";
         base_icon_state = "m12gb";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_buckshot_milspec);
@@ -1635,7 +1636,7 @@ public partial class obj_item_ammo_box_magazine_m12g_stun : obj_item_ammo_box_ma
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:16
     public obj_item_ammo_box_magazine_m12g_stun()
     {
-        name = "shotgun magazine (12g taser slugs)";
+        name = Tt.obj_item_ammo_box_magazine_m12g_stun.Text;
         icon_state = "m12gs";
         base_icon_state = "m12gs";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_stunslug);
@@ -1649,7 +1650,7 @@ public partial class obj_item_ammo_box_magazine_m12g_slug : obj_item_ammo_box_ma
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:22
     public obj_item_ammo_box_magazine_m12g_slug()
     {
-        name = "shotgun magazine (12g slugs)";
+        name = Tt.obj_item_ammo_box_magazine_m12g_slug.Text;
         icon_state = "m12gsl";
         base_icon_state = "m12gsl";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_milspec);
@@ -1663,7 +1664,7 @@ public partial class obj_item_ammo_box_magazine_m12g_dragon : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:28
     public obj_item_ammo_box_magazine_m12g_dragon()
     {
-        name = "shotgun magazine (12g dragon's breath)";
+        name = Tt.obj_item_ammo_box_magazine_m12g_dragon.Text;
         icon_state = "m12gf";
         base_icon_state = "m12gf";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_dragonsbreath);
@@ -1677,7 +1678,7 @@ public partial class obj_item_ammo_box_magazine_m12g_bioterror : obj_item_ammo_b
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:34
     public obj_item_ammo_box_magazine_m12g_bioterror()
     {
-        name = "shotgun magazine (12g bioterror)";
+        name = Tt.obj_item_ammo_box_magazine_m12g_bioterror.Text;
         icon_state = "m12gt";
         base_icon_state = "m12gt";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_dart_bioterror);
@@ -1691,7 +1692,7 @@ public partial class obj_item_ammo_box_magazine_m12g_meteor : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:40
     public obj_item_ammo_box_magazine_m12g_meteor()
     {
-        name = "shotgun magazine (12g meteor slugs)";
+        name = Tt.obj_item_ammo_box_magazine_m12g_meteor.Text;
         icon_state = "m12gbc";
         base_icon_state = "m12gbc";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_meteorslug);
@@ -1705,7 +1706,7 @@ public partial class obj_item_ammo_box_magazine_m12g_flechette : obj_item_ammo_b
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:46
     public obj_item_ammo_box_magazine_m12g_flechette()
     {
-        name = "shotgun magazine (12g flechette)";
+        name = Tt.obj_item_ammo_box_magazine_m12g_flechette.Text;
         icon_state = "m12gfl";
         base_icon_state = "m12gfl";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_flechette);
@@ -1719,8 +1720,8 @@ public partial class obj_item_ammo_box_magazine_m12g_donk
     // tg: code/modules/projectiles/boxes_magazines/external/shotgun.dm:52
     public obj_item_ammo_box_magazine_m12g_donk()
     {
-        name = "shotgun magazine (12g Donk Co. 'Donk Spike' flechette)";
-        desc = "A drum magazine of shotgun shells, suitable for the Bulldog combat shotgun. It is covered in Donk Co. scratch-and-sniff stickers. You're not sure you want to try and get a whiff...";
+        name = Tt.obj_item_ammo_box_magazine_m12g_donk.Text;
+        desc = Tt.obj_item_ammo_box_magazine_m12g_donk__desc.Text;
         icon_state = "m12gd";
         base_icon_state = "m12gd";
         ammo_type = typeof(obj_item_ammo_casing_shotgun_flechette_donk);
@@ -1734,8 +1735,8 @@ public partial class obj_item_ammo_box_magazine_wt550m9
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:2
     public obj_item_ammo_box_magazine_wt550m9()
     {
-        name = Dm.text("\\improper WT-550 magazine (4.6x30mm)");
-        desc = "A top-loading 4.6x30mm magazine, specifically for the WT-550 autorifle.";
+        name = Tt.obj_item_ammo_box_magazine_wt550m9.Text;
+        desc = Tt.obj_item_ammo_box_magazine_wt550m9__desc.Text;
         icon_state = "46x30mmt-20";
         base_icon_state = "46x30mmt";
         ammo_band_icon = "+46x30mmab";
@@ -1760,9 +1761,9 @@ public partial class obj_item_ammo_box_magazine_wt550m9_wtap : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:18
     public obj_item_ammo_box_magazine_wt550m9_wtap()
     {
-        name = Dm.text("\\improper WT-550 magazine (4.6x30mm AP)");
+        name = Tt.obj_item_ammo_box_magazine_wt550m9_wtap.Text;
         ammo_band_color = "#d9d9d9";
-        desc = "A top-loading 4.6x30mm magazine, specifically for the WT-550 autorifle.<br>Carries armor-piercing rounds which are effective against armored targets, but less effective against unarmored targets.";
+        desc = Tt.obj_item_ammo_box_magazine_wt550m9_wtap__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c46x30mm_ap);
     }
 
@@ -1781,9 +1782,9 @@ public partial class obj_item_ammo_box_magazine_wt550m9_wtic : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:24
     public obj_item_ammo_box_magazine_wt550m9_wtic()
     {
-        name = Dm.text("\\improper WT-550 magazine (4.6x30mm incendiary)");
+        name = Tt.obj_item_ammo_box_magazine_wt550m9_wtic.Text;
         ammo_band_color = "#f4001f";
-        desc = "A top-loading 4.6x30mm magazine, specifically for the WT-550 autorifle.<br>Carries rounds which ignite targets and leave flaming trails, but inflict less damage.";
+        desc = Tt.obj_item_ammo_box_magazine_wt550m9_wtic__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c46x30mm_inc);
     }
 
@@ -1802,8 +1803,8 @@ public partial class obj_item_ammo_box_magazine_smartgun : obj_item_ammo_box_mag
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:31
     public obj_item_ammo_box_magazine_smartgun()
     {
-        name = "Abielle magazine (.160 Smart)";
-        desc = "A deep .160 Smart magazine, suitable for the Abielle smart-SMG.";
+        name = Tt.obj_item_ammo_box_magazine_smartgun.Text;
+        desc = Tt.obj_item_ammo_box_magazine_smartgun__desc.Text;
         icon_state = "smartgun";
         base_icon_state = "smartgun";
         ammo_type = typeof(obj_item_ammo_casing_c160smart);
@@ -1821,8 +1822,8 @@ public partial class obj_item_ammo_box_magazine_uzim9mm
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:42
     public obj_item_ammo_box_magazine_uzim9mm()
     {
-        name = Dm.text("\\improper Uzi magazine (9mm)");
-        desc = "A long 9mm magazine, suitable for the Uzi SMG.";
+        name = Tt.obj_item_ammo_box_magazine_uzim9mm.Text;
+        desc = Tt.obj_item_ammo_box_magazine_uzim9mm__desc.Text;
         icon_state = "uzi9mm-32";
         base_icon_state = "uzi9mm";
         ammo_type = typeof(obj_item_ammo_casing_c9mm);
@@ -1838,8 +1839,8 @@ public partial class obj_item_ammo_box_magazine_smgm9mm
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:55
     public obj_item_ammo_box_magazine_smgm9mm()
     {
-        name = Dm.text("\\improper SMG magazine (9mm)");
-        desc = "A sleek 9mm magazine, suitable for the Nanotrasen Saber SMG.";
+        name = Tt.obj_item_ammo_box_magazine_smgm9mm.Text;
+        desc = Tt.obj_item_ammo_box_magazine_smgm9mm__desc.Text;
         icon_state = "smg9mm";
         base_icon_state = "smg9mm";
         ammo_type = typeof(obj_item_ammo_casing_c9mm);
@@ -1855,9 +1856,9 @@ public partial class obj_item_ammo_box_magazine_smgm9mm_ap : obj_item_ammo_box_m
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:68
     public obj_item_ammo_box_magazine_smgm9mm_ap()
     {
-        name = "SMG magazine (9mm AP)";
+        name = Tt.obj_item_ammo_box_magazine_smgm9mm_ap.Text;
         ammo_band_color = "#d9d9d9";
-        desc = "A sleek 9mm magazine, suitable for the Nanotrasen Saber SMG.<br>Carries armor-piercing rounds which are effective against armored targets, but less effective against unarmored targets.";
+        desc = Tt.obj_item_ammo_box_magazine_smgm9mm_ap__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_ap);
     }
 }
@@ -1869,9 +1870,9 @@ public partial class obj_item_ammo_box_magazine_smgm9mm_fire : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:73
     public obj_item_ammo_box_magazine_smgm9mm_fire()
     {
-        name = "SMG magazine (9mm incendiary)";
+        name = Tt.obj_item_ammo_box_magazine_smgm9mm_fire.Text;
         ammo_band_color = "#f4001f";
-        desc = "A sleek 9mm magazine, suitable for the Nanotrasen Saber SMG.<br>Carries rounds which ignite targets and leave flaming trails, but inflict less damage.";
+        desc = Tt.obj_item_ammo_box_magazine_smgm9mm_fire__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c9mm_fire);
     }
 }
@@ -1883,8 +1884,8 @@ public partial class obj_item_ammo_box_magazine_smgm45
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:78
     public obj_item_ammo_box_magazine_smgm45()
     {
-        name = "SMG magazine (.45)";
-        desc = "A long .45 magazine, suitable for the C-20r SMG.";
+        name = Tt.obj_item_ammo_box_magazine_smgm45.Text;
+        desc = Tt.obj_item_ammo_box_magazine_smgm45__desc.Text;
         icon_state = "c20r45";
         base_icon_state = "c20r45";
         ammo_band_icon = "+c20rab";
@@ -1902,9 +1903,9 @@ public partial class obj_item_ammo_box_magazine_smgm45_ap : obj_item_ammo_box_ma
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:93
     public obj_item_ammo_box_magazine_smgm45_ap()
     {
-        name = "SMG magazine (.45 AP)";
+        name = Tt.obj_item_ammo_box_magazine_smgm45_ap.Text;
         ammo_band_color = "#d9d9d9";
-        desc = "A long .45 magazine, suitable for the C-20r SMG.<br>Carries armor-piercing rounds which are effective against armored targets, but less effective against unarmored targets.";
+        desc = Tt.obj_item_ammo_box_magazine_smgm45_ap__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c45_ap);
     }
 }
@@ -1916,9 +1917,9 @@ public partial class obj_item_ammo_box_magazine_smgm45_hp : obj_item_ammo_box_ma
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:98
     public obj_item_ammo_box_magazine_smgm45_hp()
     {
-        name = "SMG magazine (.45 HP)";
+        name = Tt.obj_item_ammo_box_magazine_smgm45_hp.Text;
         ammo_band_color = "#ff9900";
-        desc = "A long .45 magazine, suitable for the C-20r SMG.<br>Carries hollow-point rounds which are effective against unarmored targets, but suffer greatly against armor.";
+        desc = Tt.obj_item_ammo_box_magazine_smgm45_hp__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c45_hp);
     }
 }
@@ -1930,9 +1931,9 @@ public partial class obj_item_ammo_box_magazine_smgm45_incen : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:103
     public obj_item_ammo_box_magazine_smgm45_incen()
     {
-        name = "SMG magazine (.45 incendiary)";
+        name = Tt.obj_item_ammo_box_magazine_smgm45_incen.Text;
         ammo_band_color = "#f4001f";
-        desc = "A long .45 magazine, suitable for the C-20r SMG.<br>Carries rounds which ignite targets and leave flaming trails, but inflict less damage.";
+        desc = Tt.obj_item_ammo_box_magazine_smgm45_incen__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c45_inc);
     }
 }
@@ -1944,7 +1945,7 @@ public partial class obj_item_ammo_box_magazine_tommygunm45 : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/external/smg.dm:108
     public obj_item_ammo_box_magazine_tommygunm45()
     {
-        name = "drum magazine (.45)";
+        name = Tt.obj_item_ammo_box_magazine_tommygunm45.Text;
         icon_state = "drum45";
         ammo_type = typeof(obj_item_ammo_casing_c45);
         caliber = ".45";
@@ -1959,8 +1960,8 @@ public partial class obj_item_ammo_box_magazine_sniper_rounds
     // tg: code/modules/projectiles/boxes_magazines/external/sniper.dm:2
     public obj_item_ammo_box_magazine_sniper_rounds()
     {
-        name = "anti-materiel sniper rounds (.50 BMG)";
-        desc = "A .50 BMG box magazine suitable for anti-materiel sniper rifles.";
+        name = Tt.obj_item_ammo_box_magazine_sniper_rounds.Text;
+        desc = Tt.obj_item_ammo_box_magazine_sniper_rounds__desc.Text;
         icon_state = ".50mag";
         base_icon_state = ".50mag";
         ammo_type = typeof(obj_item_ammo_casing_p50);
@@ -1976,8 +1977,8 @@ public partial class obj_item_ammo_box_magazine_sniper_rounds_surplus : obj_item
     // tg: code/modules/projectiles/boxes_magazines/external/sniper.dm:15
     public obj_item_ammo_box_magazine_sniper_rounds_surplus()
     {
-        name = "anti-materiel sniper rounds (.50 BMG Surplus)";
-        desc = "A .50 BMG box magazine suitable for anti-materiel sniper rifles. Improper storage means they don't punch through armor, dismember, or stun like fresh ammo, but they're still very good at killing people.";
+        name = Tt.obj_item_ammo_box_magazine_sniper_rounds_surplus.Text;
+        desc = Tt.obj_item_ammo_box_magazine_sniper_rounds_surplus__desc.Text;
         icon_state = "surplus";
         base_icon_state = "surplus";
         ammo_type = typeof(obj_item_ammo_casing_p50_surplus);
@@ -1991,8 +1992,8 @@ public partial class obj_item_ammo_box_magazine_sniper_rounds_disruptor : obj_it
     // tg: code/modules/projectiles/boxes_magazines/external/sniper.dm:22
     public obj_item_ammo_box_magazine_sniper_rounds_disruptor()
     {
-        name = "anti-materiel sniper rounds (.50 BMG Bzzt)";
-        desc = "A .50 BMG box magazine suitable for anti-materiel sniper rifles. Loaded with disruptor sniper rounds, filled with a special blend of soporific chemicals and a electromagnetic payload to cause anything hit to come to a grinding halt.";
+        name = Tt.obj_item_ammo_box_magazine_sniper_rounds_disruptor.Text;
+        desc = Tt.obj_item_ammo_box_magazine_sniper_rounds_disruptor__desc.Text;
         base_icon_state = "disruptor";
         ammo_type = typeof(obj_item_ammo_casing_p50_disruptor);
     }
@@ -2005,8 +2006,8 @@ public partial class obj_item_ammo_box_magazine_sniper_rounds_incendiary : obj_i
     // tg: code/modules/projectiles/boxes_magazines/external/sniper.dm:29
     public obj_item_ammo_box_magazine_sniper_rounds_incendiary()
     {
-        name = "anti-materiel sniper rounds (.50 BMG incendiary)";
-        desc = "A .50 BMG box magazine suitable for anti-materiel sniper rifles. Loaded with incendiary sniper rounds, which cause massive combustion at the site of impact.";
+        name = Tt.obj_item_ammo_box_magazine_sniper_rounds_incendiary.Text;
+        desc = Tt.obj_item_ammo_box_magazine_sniper_rounds_incendiary__desc.Text;
         base_icon_state = "incendiary";
         ammo_type = typeof(obj_item_ammo_casing_p50_incendiary);
     }
@@ -2019,8 +2020,8 @@ public partial class obj_item_ammo_box_magazine_sniper_rounds_penetrator : obj_i
     // tg: code/modules/projectiles/boxes_magazines/external/sniper.dm:35
     public obj_item_ammo_box_magazine_sniper_rounds_penetrator()
     {
-        name = "anti-materiel sniper rounds (.50 BMG penetrator)";
-        desc = "A .50 BMG box magazine suitable for anti-materiel sniper rifles. Loaded with extremely powerful penetrator rounds, capable of passing straight through cover and anyone unfortunate enough to be behind it.";
+        name = Tt.obj_item_ammo_box_magazine_sniper_rounds_penetrator.Text;
+        desc = Tt.obj_item_ammo_box_magazine_sniper_rounds_penetrator__desc.Text;
         base_icon_state = "penetrator";
         ammo_type = typeof(obj_item_ammo_casing_p50_penetrator);
     }
@@ -2033,8 +2034,8 @@ public partial class obj_item_ammo_box_magazine_sniper_rounds_marksman : obj_ite
     // tg: code/modules/projectiles/boxes_magazines/external/sniper.dm:41
     public obj_item_ammo_box_magazine_sniper_rounds_marksman()
     {
-        name = "anti-materiel sniper rounds (.50 BMG marksman)";
-        desc = "A .50 BMG box magazine suitable for anti-materiel sniper rifles. Loaded with extremely fast marksman rounds, able to pretty much instantly hit their targets.";
+        name = Tt.obj_item_ammo_box_magazine_sniper_rounds_marksman.Text;
+        desc = Tt.obj_item_ammo_box_magazine_sniper_rounds_marksman__desc.Text;
         base_icon_state = "marksman";
         ammo_type = typeof(obj_item_ammo_casing_p50_marksman);
     }
@@ -2047,8 +2048,8 @@ public partial class obj_item_ammo_box_magazine_lahtimagazine : obj_item_ammo_bo
     // tg: code/modules/projectiles/boxes_magazines/external/sniper.dm:49
     public obj_item_ammo_box_magazine_lahtimagazine()
     {
-        name = Dm.text("\\improper Lahti sniper rounds (20x138mm)");
-        desc = "A 20x138mm magazine suitable ammo for anti kaiju-rifles.";
+        name = Tt.obj_item_ammo_box_magazine_lahtimagazine.Text;
+        desc = Tt.obj_item_ammo_box_magazine_lahtimagazine__desc.Text;
         icon_state = ".50mag";
         base_icon_state = ".50mag";
         ammo_type = typeof(obj_item_ammo_casing_mm20x138);
@@ -2064,8 +2065,8 @@ public partial class obj_item_ammo_box_magazine_toy : obj_item_ammo_box_magazine
     // tg: code/modules/projectiles/boxes_magazines/external/toy.dm:2
     public obj_item_ammo_box_magazine_toy()
     {
-        name = "foam force META magazine";
-        desc = "A magazine specifically designed for foam force \"firearms\". Probably not great for actually killing your fellow spaceman.";
+        name = Tt.obj_item_ammo_box_magazine_toy.Text;
+        desc = Tt.obj_item_ammo_box_magazine_toy__desc.Text;
         abstract_type = typeof(obj_item_ammo_box_magazine_toy);
         ammo_type = typeof(obj_item_ammo_casing_foam_dart);
         caliber = "foam force";
@@ -2079,7 +2080,7 @@ public partial class obj_item_ammo_box_magazine_toy_smg
     // tg: code/modules/projectiles/boxes_magazines/external/toy.dm:9
     public obj_item_ammo_box_magazine_toy_smg()
     {
-        name = "foam force SMG magazine";
+        name = Tt.obj_item_ammo_box_magazine_toy_smg.Text;
         icon_state = "smg9mm";
         base_icon_state = "smg9mm";
         ammo_type = typeof(obj_item_ammo_casing_foam_dart);
@@ -2105,7 +2106,7 @@ public partial class obj_item_ammo_box_magazine_toy_pistol : obj_item_ammo_box_m
     // tg: code/modules/projectiles/boxes_magazines/external/toy.dm:23
     public obj_item_ammo_box_magazine_toy_pistol()
     {
-        name = "foam force pistol magazine";
+        name = Tt.obj_item_ammo_box_magazine_toy_pistol.Text;
         icon_state = "9x19p";
         max_ammo = 12;
         multiple_sprites = 2;
@@ -2130,7 +2131,7 @@ public partial class obj_item_ammo_box_magazine_toy_smgm45
     // tg: code/modules/projectiles/boxes_magazines/external/toy.dm:32
     public obj_item_ammo_box_magazine_toy_smgm45()
     {
-        name = "donksoft SMG magazine";
+        name = Tt.obj_item_ammo_box_magazine_toy_smgm45.Text;
         icon_state = "c20r45-toy";
         base_icon_state = "c20r45-toy";
         caliber = "foam force";
@@ -2159,7 +2160,7 @@ public partial class obj_item_ammo_box_magazine_toy_m762
     // tg: code/modules/projectiles/boxes_magazines/external/toy.dm:61
     public obj_item_ammo_box_magazine_toy_m762()
     {
-        name = "donksoft box magazine";
+        name = Tt.obj_item_ammo_box_magazine_toy_m762.Text;
         icon_state = "a7mm-toy";
         base_icon_state = "a7mm";
         ammo_type = typeof(obj_item_ammo_casing_foam_dart);
@@ -2186,8 +2187,8 @@ public partial class obj_item_ammo_box_speedloader : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:2
     public obj_item_ammo_box_speedloader()
     {
-        name = "speed loader (base type)";
-        desc = "This shouldn't be here. Report this to a coder, thanks!";
+        name = Tt.obj_item_ammo_box_speedloader.Text;
+        desc = Tt.obj_item_ammo_box_speedloader__desc.Text;
         multiple_sprites = 1;
         ammo_box_multiload = 5;
     }
@@ -2200,8 +2201,8 @@ public partial class obj_item_ammo_box_speedloader_strilka310 : obj_item_ammo_bo
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:122
     public obj_item_ammo_box_speedloader_strilka310()
     {
-        name = "stripper clip (.310 Strilka)";
-        desc = "A five-round stripper clip for .310 Strilka rifles.";
+        name = Tt.obj_item_ammo_box_speedloader_strilka310.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_strilka310__desc.Text;
         icon_state = "310_strip";
         ammo_type = typeof(obj_item_ammo_casing_strilka310);
         max_ammo = 5;
@@ -2217,8 +2218,8 @@ public partial class obj_item_ammo_box_speedloader_strilka310_lionhunter : obj_i
     // tg: code/modules/antagonists/heretic/items/hunter_rifle.dm:178
     public obj_item_ammo_box_speedloader_strilka310_lionhunter()
     {
-        name = "stripper clip (.310 hunter)";
-        desc = "A stripper clip of mysterious, atypical ammo. It doesn't fit into normal ballistic rifles.";
+        name = Tt.obj_item_ammo_box_speedloader_strilka310_lionhunter.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_strilka310_lionhunter__desc.Text;
         icon_state = "lionhunter_strip";
         ammo_type = typeof(obj_item_ammo_casing_strilka310_lionhunter);
         max_ammo = 3;
@@ -2233,8 +2234,8 @@ public partial class obj_item_ammo_box_speedloader_strilka310_surplus : obj_item
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:131
     public obj_item_ammo_box_speedloader_strilka310_surplus()
     {
-        name = "stripper clip (.310 Surplus)";
-        desc = "A five-round stripper clip for .310 Strilka rifles. This one has a few spots of rust where there's not excessive amounts of gun grease.";
+        name = Tt.obj_item_ammo_box_speedloader_strilka310_surplus.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_strilka310_surplus__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_strilka310_surplus);
     }
 }
@@ -2246,8 +2247,8 @@ public partial class obj_item_ammo_box_speedloader_strilka310_phasic : obj_item_
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:136
     public obj_item_ammo_box_speedloader_strilka310_phasic()
     {
-        name = "stripper clip (.310 Phasic)";
-        desc = "A five-round stripper clip for .310 Strilka rifles. These should come with phasic bullets, hastily developed after an incident where a misfire resulted in the destruction of Atrakor Silverscale's priceless Vigoxian Fabergé egg. These fancy bullets pass right though valuables until they end up in a far less expensive human skull.";
+        name = Tt.obj_item_ammo_box_speedloader_strilka310_phasic.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_strilka310_phasic__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_strilka310_phasic);
     }
 }
@@ -2259,8 +2260,8 @@ public partial class obj_item_ammo_box_speedloader_c357 : obj_item_ammo_box_spee
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:11
     public obj_item_ammo_box_speedloader_c357()
     {
-        name = "speed loader (.357)";
-        desc = "Designed to quickly reload seven-chamber .357 revolvers.";
+        name = Tt.obj_item_ammo_box_speedloader_c357.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c357__desc.Text;
         icon_state = "357";
         ammo_type = typeof(obj_item_ammo_casing_c357);
         max_ammo = 7;
@@ -2278,8 +2279,8 @@ public partial class obj_item_ammo_box_speedloader_c357_match : obj_item_ammo_bo
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:22
     public obj_item_ammo_box_speedloader_c357_match()
     {
-        name = "speed loader (.357 Match)";
-        desc = "Designed to quickly reload seven-chamber .357 revolvers. Match rounds are manufactured within extremely tight tolerances, making them easy to show off trickshots with.";
+        name = Tt.obj_item_ammo_box_speedloader_c357_match.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c357_match__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c357_match);
         ammo_band_color = "#77828a";
     }
@@ -2292,8 +2293,8 @@ public partial class obj_item_ammo_box_speedloader_c357_phasic : obj_item_ammo_b
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:28
     public obj_item_ammo_box_speedloader_c357_phasic()
     {
-        name = "speed loader (.357 Phasic)";
-        desc = "Designed to quickly reload seven-chamber .357 revolvers. Phasic rounds, also known as 'Ghost Lead', are specially manufactured to pass through non-organic material. Somehow.";
+        name = Tt.obj_item_ammo_box_speedloader_c357_phasic.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c357_phasic__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c357_phasic);
         ammo_band_color = "#693a6a";
     }
@@ -2306,8 +2307,8 @@ public partial class obj_item_ammo_box_speedloader_c357_heartseeker : obj_item_a
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:34
     public obj_item_ammo_box_speedloader_c357_heartseeker()
     {
-        name = "speed loader (.357 Heartseeker)";
-        desc = "Designed to quickly reload seven-chamber .357 revolvers. Heartseeker rounds veer into targets with exceptional precision using an unknown method. It apparently predicts movement using neural pulses in the brain, but that's less marketable. As seen in the hit NTFlik horror-space western film, Forget-Me-Not, brought to you by Roseus Galactic!";
+        name = Tt.obj_item_ammo_box_speedloader_c357_heartseeker.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c357_heartseeker__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c357_heartseeker);
         ammo_band_color = "#a91e1e";
     }
@@ -2320,8 +2321,8 @@ public partial class obj_item_ammo_box_speedloader_c38
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:42
     public obj_item_ammo_box_speedloader_c38()
     {
-        name = "speed loader (.38)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers.";
+        name = Tt.obj_item_ammo_box_speedloader_c38.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38__desc.Text;
         icon_state = "38";
         base_icon_state = "38";
         ammo_type = typeof(obj_item_ammo_casing_c38);
@@ -2346,8 +2347,8 @@ public partial class obj_item_ammo_box_speedloader_c38_trac : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:66
     public obj_item_ammo_box_speedloader_c38_trac()
     {
-        name = "speed loader (.38 TRAC)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. TRAC bullets embed a tracking implant within the target's body.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_trac.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_trac__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_trac);
         ammo_band_color = "#bd0ed4";
     }
@@ -2367,8 +2368,8 @@ public partial class obj_item_ammo_box_speedloader_c38_match : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:73
     public obj_item_ammo_box_speedloader_c38_match()
     {
-        name = "speed loader (.38 Match)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. Match bullets are manufactured within extremely tight tolerances, making them easy to show off trickshots with.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_match.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_match__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_match);
         ammo_band_color = "#ff0000a8";
     }
@@ -2381,8 +2382,8 @@ public partial class obj_item_ammo_box_speedloader_c38_match_bouncy : obj_item_a
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:79
     public obj_item_ammo_box_speedloader_c38_match_bouncy()
     {
-        name = "speed loader (.38 Rubber)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. Match bullets are manufactured within extremely tight tolerances, making them easy to show off trickshots with. Rubber rounds are incredibly bouncy and MOSTLY less-lethal, making them great to show off trickshots with.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_match_bouncy.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_match_bouncy__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_match_bouncy);
         ammo_band_color = "#3d3181";
     }
@@ -2402,8 +2403,8 @@ public partial class obj_item_ammo_box_speedloader_c38_true : obj_item_ammo_box_
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:86
     public obj_item_ammo_box_speedloader_c38_true()
     {
-        name = "speed loader (.38 True Strike)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. True Strike bullets bounce towards new targets with surprising accuracy after ricocheting.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_true.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_true__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_match_true);
         ammo_band_color = "#ff05de";
     }
@@ -2423,8 +2424,8 @@ public partial class obj_item_ammo_box_speedloader_c38_dumdum : obj_item_ammo_bo
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:93
     public obj_item_ammo_box_speedloader_c38_dumdum()
     {
-        name = "speed loader (.38 DumDum)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. DumDum bullets expand on impact, reducing outright stopping power but shredding targets and causing massive bleeding in close range, at the cost of suffering greatly against armor and distant targets.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_dumdum.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_dumdum__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_dumdum);
         ammo_band_color = "#ffe601";
     }
@@ -2437,8 +2438,8 @@ public partial class obj_item_ammo_box_speedloader_c38_hotshot : obj_item_ammo_b
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:101
     public obj_item_ammo_box_speedloader_c38_hotshot()
     {
-        name = "speed loader (.38 Hot Shot)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. Hot Shot bullets contain an incendiary payload that ignites struck targets.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_hotshot.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_hotshot__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_hotshot);
         ammo_band_color = "#ff7b00";
     }
@@ -2458,8 +2459,8 @@ public partial class obj_item_ammo_box_speedloader_c38_iceblox : obj_item_ammo_b
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:108
     public obj_item_ammo_box_speedloader_c38_iceblox()
     {
-        name = "speed loader (.38 Iceblox)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. Iceblox bullets contain a cryogenic payload that lower the body temperature of struck targets.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_iceblox.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_iceblox__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_iceblox);
         ammo_band_color = "#0de3ff";
     }
@@ -2479,8 +2480,8 @@ public partial class obj_item_ammo_box_speedloader_c38_flare : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/speedloaders.dm:115
     public obj_item_ammo_box_speedloader_c38_flare()
     {
-        name = "speed loader (.38 Flare)";
-        desc = "Designed to quickly reload six-chamber .38 Special revolvers. Flare casings launch a concentrated particle beam towards a target, lighting them up for everyone to see.";
+        name = Tt.obj_item_ammo_box_speedloader_c38_flare.Text;
+        desc = Tt.obj_item_ammo_box_speedloader_c38_flare__desc.Text;
         ammo_type = typeof(obj_item_ammo_casing_c38_flare);
         ammo_band_color = "#f60021";
     }
@@ -2500,7 +2501,7 @@ public partial class obj_item_ammo_box_c9mm : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:2
     public obj_item_ammo_box_c9mm()
     {
-        name = "ammo box (9mm)";
+        name = Tt.obj_item_ammo_box_c9mm.Text;
         icon_state = "9mmbox";
         ammo_type = typeof(obj_item_ammo_casing_c9mm);
         max_ammo = 30;
@@ -2514,7 +2515,7 @@ public partial class obj_item_ammo_box_c10mm : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:8
     public obj_item_ammo_box_c10mm()
     {
-        name = "ammo box (10mm)";
+        name = Tt.obj_item_ammo_box_c10mm.Text;
         icon_state = "10mmbox";
         ammo_type = typeof(obj_item_ammo_casing_c10mm);
         max_ammo = 20;
@@ -2528,7 +2529,7 @@ public partial class obj_item_ammo_box_c45 : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:14
     public obj_item_ammo_box_c45()
     {
-        name = "ammo box (.45)";
+        name = Tt.obj_item_ammo_box_c45.Text;
         icon_state = "45box";
         ammo_type = typeof(obj_item_ammo_casing_c45);
         max_ammo = 20;
@@ -2542,7 +2543,7 @@ public partial class obj_item_ammo_box_a40mm : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:20
     public obj_item_ammo_box_a40mm()
     {
-        name = "ammo box (40mm grenades)";
+        name = Tt.obj_item_ammo_box_a40mm.Text;
         icon_state = "40mm";
         ammo_type = typeof(obj_item_ammo_casing_a40mm);
         max_ammo = 4;
@@ -2557,7 +2558,7 @@ public partial class obj_item_ammo_box_a40mm_rubber : obj_item_ammo_box_a40mm
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:27
     public obj_item_ammo_box_a40mm_rubber()
     {
-        name = "ammo box (40mm rubber puck)";
+        name = Tt.obj_item_ammo_box_a40mm_rubber.Text;
         ammo_type = typeof(obj_item_ammo_casing_a40mm_rubber);
     }
 }
@@ -2569,7 +2570,7 @@ public partial class obj_item_ammo_box_a40mm_flak : obj_item_ammo_box_a40mm
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:31
     public obj_item_ammo_box_a40mm_flak()
     {
-        name = "ammo box (40mm titanium flak)";
+        name = Tt.obj_item_ammo_box_a40mm_flak.Text;
         ammo_type = typeof(obj_item_ammo_casing_a40mm_flak);
     }
 }
@@ -2581,7 +2582,7 @@ public partial class obj_item_ammo_box_a40mm_incendiary : obj_item_ammo_box_a40m
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:35
     public obj_item_ammo_box_a40mm_incendiary()
     {
-        name = "ammo box (40mm incendiary grenade)";
+        name = Tt.obj_item_ammo_box_a40mm_incendiary.Text;
         ammo_type = typeof(obj_item_ammo_casing_a40mm_incendiary);
     }
 }
@@ -2593,7 +2594,7 @@ public partial class obj_item_ammo_box_a40mm_tear_gas : obj_item_ammo_box_a40mm
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:39
     public obj_item_ammo_box_a40mm_tear_gas()
     {
-        name = "ammo box (40mm tear gas grenade)";
+        name = Tt.obj_item_ammo_box_a40mm_tear_gas.Text;
         ammo_type = typeof(obj_item_ammo_casing_a40mm_tear_gas);
     }
 }
@@ -2605,7 +2606,7 @@ public partial class obj_item_ammo_box_rocket
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:43
     public obj_item_ammo_box_rocket()
     {
-        name = "rocket bouquet (84mm HE)";
+        name = Tt.obj_item_ammo_box_rocket.Text;
         icon_state = "rocketbundle";
         ammo_type = typeof(obj_item_ammo_casing_rocket);
         max_ammo = 3;
@@ -2620,7 +2621,7 @@ public partial class obj_item_ammo_box_n762 : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:53
     public obj_item_ammo_box_n762()
     {
-        name = "ammo box (7.62x38mmR)";
+        name = Tt.obj_item_ammo_box_n762.Text;
         icon_state = "10mmbox";
         ammo_type = typeof(obj_item_ammo_casing_n762);
         max_ammo = 14;
@@ -2634,7 +2635,7 @@ public partial class obj_item_ammo_box_foambox : obj_item_ammo_box
     // tg: code/modules/projectiles/boxes_magazines/ammo_boxes.dm:59
     public obj_item_ammo_box_foambox()
     {
-        name = "ammo box (Foam Darts)";
+        name = Tt.obj_item_ammo_box_foambox.Text;
         icon = Dm.resource("icons/obj/weapons/guns/toy.dmi");
         icon_state = "foambox";
         ammo_type = typeof(obj_item_ammo_casing_foam_dart);

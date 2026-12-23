@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_stack;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,8 +56,8 @@ public partial class obj_item_stack_circuit_stack
     // tg: code/game/objects/items/devices/polycircuit.dm:2
     public obj_item_stack_circuit_stack()
     {
-        name = "polycircuit aggregate";
-        desc = "A dense, overdesigned cluster of electronics which attempted to function as a multipurpose circuit electronic. Circuits can be removed from it... if you don't bleed out in the process.";
+        name = Tt.obj_item_stack_circuit_stack.Text;
+        desc = Tt.obj_item_stack_circuit_stack__desc.Text;
         icon_state = "circuit_mess";
         inhand_icon_state = "rods";
         w_class = 1;
@@ -84,8 +85,8 @@ public partial class obj_item_stack_ammonia_crystals
     // tg: code/game/objects/items/stacks/ammonia_crystals.dm:2
     public obj_item_stack_ammonia_crystals()
     {
-        name = "ammonia crystals";
-        desc = "Crystallized ammonia. Valuable for someone, but probably not you.";
+        name = Tt.obj_item_stack_ammonia_crystals.Text;
+        desc = Tt.obj_item_stack_ammonia_crystals__desc.Text;
         singular_name = "ammonia crystal";
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "ammonia_crystal";
@@ -114,7 +115,7 @@ public partial class obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:6
     public obj_item_stack_ore()
     {
-        name = "rock";
+        name = Tt.obj_item_stack_ore.Text;
         icon = Dm.resource("icons/obj/ore.dmi");
         icon_state = "ore";
         inhand_icon_state = null;
@@ -137,8 +138,8 @@ public partial class obj_item_stack_ore_bluespace_crystal
     // tg: code/game/objects/items/stacks/bscrystal.dm:3
     public obj_item_stack_ore_bluespace_crystal()
     {
-        name = "bluespace crystal";
-        desc = "A glowing bluespace crystal, not much is known about how they work. It looks very delicate.";
+        name = Tt.obj_item_stack_ore_bluespace_crystal.Text;
+        desc = Tt.obj_item_stack_ore_bluespace_crystal__desc.Text;
         icon = Dm.resource("icons/obj/ore.dmi");
         icon_state = "bluespace_crystal";
         singular_name = "bluespace crystal";
@@ -170,7 +171,7 @@ public partial class obj_item_stack_ore_bluespace_crystal_refined : obj_item_sta
     // tg: code/game/objects/items/stacks/bscrystal.dm:24
     public obj_item_stack_ore_bluespace_crystal_refined()
     {
-        name = "refined bluespace crystal";
+        name = Tt.obj_item_stack_ore_bluespace_crystal_refined.Text;
         points = 0;
         refined_type = null;
         merge_type = typeof(obj_item_stack_ore_bluespace_crystal_refined);
@@ -186,8 +187,8 @@ public partial class obj_item_stack_ore_bluespace_crystal_artificial : obj_item_
     // tg: code/game/objects/items/stacks/bscrystal.dm:66
     public obj_item_stack_ore_bluespace_crystal_artificial()
     {
-        name = "artificial bluespace crystal";
-        desc = "An artificially made bluespace crystal, it looks delicate.";
+        name = Tt.obj_item_stack_ore_bluespace_crystal_artificial.Text;
+        desc = Tt.obj_item_stack_ore_bluespace_crystal_artificial__desc.Text;
         blink_range = 4;
         points = 0;
         refined_type = null;
@@ -211,7 +212,7 @@ public partial class obj_item_stack_ore_uranium : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:93
     public obj_item_stack_ore_uranium()
     {
-        name = "uranium ore";
+        name = Tt.obj_item_stack_ore_uranium.Text;
         icon_state = "uranium";
         singular_name = "uranium ore chunk";
         points = 30;
@@ -242,7 +243,7 @@ public partial class obj_item_stack_ore_iron : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:110
     public obj_item_stack_ore_iron()
     {
-        name = "iron ore";
+        name = Tt.obj_item_stack_ore_iron.Text;
         icon_state = "iron";
         singular_name = "iron ore chunk";
         points = 1;
@@ -270,7 +271,7 @@ public partial class obj_item_stack_ore_glass
     // tg: code/modules/mining/ores_coins.dm:124
     public obj_item_stack_ore_glass()
     {
-        name = "sand pile";
+        name = Tt.obj_item_stack_ore_glass.Text;
         icon_state = "glass";
         singular_name = "sand pile";
         points = 1;
@@ -308,7 +309,7 @@ public partial class obj_item_stack_ore_glass_basalt : obj_item_stack_ore_glass
     // tg: code/modules/mining/ores_coins.dm:202
     public obj_item_stack_ore_glass_basalt()
     {
-        name = "volcanic ash";
+        name = Tt.obj_item_stack_ore_glass_basalt.Text;
         icon_state = "volcanic_sand";
         singular_name = "volcanic ash pile";
         mine_experience = 0;
@@ -323,7 +324,7 @@ public partial class obj_item_stack_ore_glass_siderite : obj_item_stack_ore_glas
     // tg: code/modules/mining/ores_coins.dm:209
     public obj_item_stack_ore_glass_siderite()
     {
-        name = "siderite dust";
+        name = Tt.obj_item_stack_ore_glass_siderite.Text;
         icon_state = "siderite_sand";
         singular_name = "siderite dust pile";
         mine_experience = 0;
@@ -338,7 +339,7 @@ public partial class obj_item_stack_ore_glass_concrete_powder : obj_item_stack_o
     // tg: code/modules/mining/ores_coins.dm:216
     public obj_item_stack_ore_glass_concrete_powder()
     {
-        name = "concrete powder";
+        name = Tt.obj_item_stack_ore_glass_concrete_powder.Text;
         icon_state = "concrete_powder";
         singular_name = "concrete powder pile";
         mine_experience = 0;
@@ -353,7 +354,7 @@ public partial class obj_item_stack_ore_plasma
     // tg: code/modules/mining/ores_coins.dm:223
     public obj_item_stack_ore_plasma()
     {
-        name = "plasma ore";
+        name = Tt.obj_item_stack_ore_plasma.Text;
         icon_state = "plasma";
         singular_name = "plasma ore chunk";
         points = 15;
@@ -382,7 +383,7 @@ public partial class obj_item_stack_ore_silver : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:242
     public obj_item_stack_ore_silver()
     {
-        name = "silver ore";
+        name = Tt.obj_item_stack_ore_silver.Text;
         icon_state = "silver";
         singular_name = "silver ore chunk";
         points = 16;
@@ -411,7 +412,7 @@ public partial class obj_item_stack_ore_gold : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:257
     public obj_item_stack_ore_gold()
     {
-        name = "gold ore";
+        name = Tt.obj_item_stack_ore_gold.Text;
         icon_state = "gold";
         singular_name = "gold ore chunk";
         points = 18;
@@ -441,7 +442,7 @@ public partial class obj_item_stack_ore_diamond
     // tg: code/modules/mining/ores_coins.dm:273
     public obj_item_stack_ore_diamond()
     {
-        name = "diamond ore";
+        name = Tt.obj_item_stack_ore_diamond.Text;
         icon_state = "diamond";
         singular_name = "diamond ore chunk";
         points = 50;
@@ -482,7 +483,7 @@ public partial class obj_item_stack_ore_bananium : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:296
     public obj_item_stack_ore_bananium()
     {
-        name = "bananium ore";
+        name = Tt.obj_item_stack_ore_bananium.Text;
         icon_state = "bananium";
         singular_name = "bananium ore chunk";
         points = 60;
@@ -512,7 +513,7 @@ public partial class obj_item_stack_ore_titanium : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:312
     public obj_item_stack_ore_titanium()
     {
-        name = "titanium ore";
+        name = Tt.obj_item_stack_ore_titanium.Text;
         icon_state = "titanium";
         singular_name = "titanium ore chunk";
         points = 50;
@@ -540,8 +541,8 @@ public partial class obj_item_stack_ore_slag : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:326
     public obj_item_stack_ore_slag()
     {
-        name = "slag";
-        desc = "Completely useless.";
+        name = Tt.obj_item_stack_ore_slag.Text;
+        desc = Tt.obj_item_stack_ore_slag__desc.Text;
         icon_state = "slag";
         singular_name = "slag chunk";
         merge_type = typeof(obj_item_stack_ore_slag);
@@ -557,7 +558,7 @@ public partial class obj_item_stack_spacecash
     // tg: code/game/objects/items/stacks/cash.dm:2
     public obj_item_stack_spacecash()
     {
-        name = "space cash";
+        name = Tt.obj_item_stack_spacecash.Text;
         singular_name = "bill";
         icon = Dm.resource("icons/obj/economy.dmi");
         icon_state = null;
@@ -706,8 +707,8 @@ public partial class obj_item_stack_license_plates : obj_item_stack
     // tg: code/game/objects/items/stacks/license_plates.dm:2
     public obj_item_stack_license_plates()
     {
-        name = "invalid plate";
-        desc = "someone fucked up";
+        name = Tt.obj_item_stack_license_plates.Text;
+        desc = Tt.obj_item_stack_license_plates__desc.Text;
         icon = Dm.resource("icons/obj/machines/prison.dmi");
         icon_state = "empty_plate";
         novariants = 0;
@@ -723,9 +724,9 @@ public partial class obj_item_stack_license_plates_empty : obj_item_stack_licens
     // tg: code/game/objects/items/stacks/license_plates.dm:11
     public obj_item_stack_license_plates_empty()
     {
-        name = "empty license plate";
+        name = Tt.obj_item_stack_license_plates_empty.Text;
         singular_name = "empty license plate";
-        desc = "Instead of a license plate number, this could contain a quote like \"Live laugh love\".";
+        desc = Tt.obj_item_stack_license_plates_empty__desc.Text;
         merge_type = typeof(obj_item_stack_license_plates_empty);
     }
 }
@@ -748,9 +749,9 @@ public partial class obj_item_stack_license_plates_filled
     // tg: code/game/objects/items/stacks/license_plates.dm:20
     public obj_item_stack_license_plates_filled()
     {
-        name = "license plate";
+        name = Tt.obj_item_stack_license_plates_filled.Text;
         singular_name = "license plate";
-        desc = "Prison labor paying off.";
+        desc = Tt.obj_item_stack_license_plates_filled__desc.Text;
         icon_state = "filled_plate_1_1";
         merge_type = typeof(obj_item_stack_license_plates_filled);
     }
@@ -781,7 +782,7 @@ public partial class obj_item_stack_medical
     // tg: code/game/objects/items/stacks/medical.dm:2
     public obj_item_stack_medical()
     {
-        name = "medical pack";
+        name = Tt.obj_item_stack_medical.Text;
         singular_name = "medical pack";
         icon = Dm.resource("icons/obj/medical/stack_medical.dmi");
         worn_icon_state = "nothing";
@@ -808,9 +809,9 @@ public partial class obj_item_stack_medical_bruise_pack
     // tg: code/game/objects/items/stacks/medical.dm:375
     public obj_item_stack_medical_bruise_pack()
     {
-        name = "bruise pack";
+        name = Tt.obj_item_stack_medical_bruise_pack.Text;
         singular_name = "bruise pack";
-        desc = "A therapeutic gel pack and bandages designed to treat blunt-force trauma.";
+        desc = Tt.obj_item_stack_medical_bruise_pack__desc.Text;
         icon_state = "brutepack";
         inhand_icon_state = "brutepack";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/medical_lefthand.dmi");
@@ -832,8 +833,8 @@ public partial class obj_item_stack_medical_wrap
     // tg: code/game/objects/items/stacks/medical.dm:396
     public obj_item_stack_medical_wrap()
     {
-        name = "wrap";
-        desc = "Something you can wrap around someone, like a hug.";
+        name = Tt.obj_item_stack_medical_wrap.Text;
+        desc = Tt.obj_item_stack_medical_wrap__desc.Text;
         gender = "plural";
         icon_state = "gauze";
         apply_verb = "wrapping";
@@ -850,8 +851,8 @@ public partial class obj_item_stack_medical_wrap_gauze
     // tg: code/game/objects/items/stacks/medical.dm:572
     public obj_item_stack_medical_wrap_gauze()
     {
-        name = "medical gauze";
-        desc = "A roll of elastic cloth, perfect for stabilizing all kinds of wounds, from cuts and burns, to broken bones.";
+        name = Tt.obj_item_stack_medical_wrap_gauze.Text;
+        desc = Tt.obj_item_stack_medical_wrap_gauze__desc.Text;
         singular_name = "medical gauze";
         self_delay = 50;
         other_delay = 20;
@@ -897,9 +898,9 @@ public partial class obj_item_stack_medical_wrap_gauze_improvised : obj_item_sta
     // tg: code/game/objects/items/stacks/medical.dm:667
     public obj_item_stack_medical_wrap_gauze_improvised()
     {
-        name = "improvised gauze";
+        name = Tt.obj_item_stack_medical_wrap_gauze_improvised.Text;
         singular_name = "improvised gauze";
-        desc = "A roll of cloth roughly cut from something that does a decent job of stabilizing wounds, but less efficiently so than real medical gauze.";
+        desc = Tt.obj_item_stack_medical_wrap_gauze_improvised__desc.Text;
         icon_state = "gauze_imp";
         self_delay = 60;
         other_delay = 30;
@@ -924,9 +925,9 @@ public partial class obj_item_stack_medical_wrap_sticky_tape
     // tg: code/game/objects/items/stacks/tape.dm:2
     public obj_item_stack_medical_wrap_sticky_tape()
     {
-        name = "sticky tape";
+        name = Tt.obj_item_stack_medical_wrap_sticky_tape.Text;
         singular_name = "sticky tape";
-        desc = "Used for sticking to things for sticking said things to people.";
+        desc = Tt.obj_item_stack_medical_wrap_sticky_tape__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/stack/medical/wrap/sticky_tape";
         post_init_icon_state = "tape";
@@ -960,9 +961,9 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_super : obj_item_st
     // tg: code/game/objects/items/stacks/tape.dm:96
     public obj_item_stack_medical_wrap_sticky_tape_super()
     {
-        name = "super sticky tape";
+        name = Tt.obj_item_stack_medical_wrap_sticky_tape_super.Text;
         singular_name = "super sticky tape";
-        desc = "Quite possibly the most mischievous substance in the galaxy. Use with extreme lack of caution.";
+        desc = Tt.obj_item_stack_medical_wrap_sticky_tape_super__desc.Text;
         prefix = "super sticky";
         conferred_embed = typeof(datum_embedding_sticky_tape_super);
         splint_factor = 0.4f;
@@ -986,12 +987,12 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_pointy : obj_item_s
     // tg: code/game/objects/items/stacks/tape.dm:112
     public obj_item_stack_medical_wrap_sticky_tape_pointy()
     {
-        name = "pointy tape";
+        name = Tt.obj_item_stack_medical_wrap_sticky_tape_pointy.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/stack/medical/wrap/sticky_tape/pointy";
         post_init_icon_state = "tape_spikes";
         singular_name = "pointy tape";
-        desc = "Used for sticking to things for sticking said things inside people.";
+        desc = Tt.obj_item_stack_medical_wrap_sticky_tape_pointy__desc.Text;
         prefix = "pointy";
         conferred_embed = typeof(datum_embedding_pointy_tape);
         merge_type = typeof(obj_item_stack_medical_wrap_sticky_tape_pointy);
@@ -1015,9 +1016,9 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_pointy_super : obj_
     // tg: code/game/objects/items/stacks/tape.dm:130
     public obj_item_stack_medical_wrap_sticky_tape_pointy_super()
     {
-        name = "super pointy tape";
+        name = Tt.obj_item_stack_medical_wrap_sticky_tape_pointy_super.Text;
         singular_name = "super pointy tape";
-        desc = "You didn't know tape could look so sinister. Welcome to Space Station 13.";
+        desc = Tt.obj_item_stack_medical_wrap_sticky_tape_pointy_super__desc.Text;
         prefix = "super pointy";
         conferred_embed = typeof(datum_embedding_pointy_tape_super);
         merge_type = typeof(obj_item_stack_medical_wrap_sticky_tape_pointy_super);
@@ -1040,9 +1041,9 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_surgical
     // tg: code/game/objects/items/stacks/tape.dm:144
     public obj_item_stack_medical_wrap_sticky_tape_surgical()
     {
-        name = "surgical tape";
+        name = Tt.obj_item_stack_medical_wrap_sticky_tape_surgical.Text;
         singular_name = "surgical tape";
-        desc = "Made for patching broken bones back together alongside bone gel, not for playing pranks.";
+        desc = Tt.obj_item_stack_medical_wrap_sticky_tape_surgical__desc.Text;
         prefix = "surgical";
         conferred_embed = typeof(datum_embedding_sticky_tape_surgical);
         splint_factor = 0.5f;
@@ -1062,9 +1063,9 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_duct
     // tg: code/game/objects/items/stacks/tape.dm:162
     public obj_item_stack_medical_wrap_sticky_tape_duct()
     {
-        name = "duct tape";
+        name = Tt.obj_item_stack_medical_wrap_sticky_tape_duct.Text;
         singular_name = "duct tape";
-        desc = "Tape designed for sealing punctures, holes and breakages in objects. Engineers swear by this stuff for practically all kinds of repairs. Maybe a little TOO much...";
+        desc = Tt.obj_item_stack_medical_wrap_sticky_tape_duct__desc.Text;
         prefix = "duct taped";
         conferred_embed = typeof(datum_embedding_sticky_tape_duct);
         merge_type = typeof(obj_item_stack_medical_wrap_sticky_tape_duct);
@@ -1080,8 +1081,8 @@ public partial class obj_item_stack_medical_suture
     // tg: code/game/objects/items/stacks/medical.dm:690
     public obj_item_stack_medical_suture()
     {
-        name = "suture";
-        desc = "Basic sterile sutures used to seal up cuts and lacerations and stop bleeding.";
+        name = Tt.obj_item_stack_medical_suture.Text;
+        desc = Tt.obj_item_stack_medical_suture__desc.Text;
         gender = "plural";
         singular_name = "suture";
         icon_state = "suture";
@@ -1115,9 +1116,9 @@ public partial class obj_item_stack_medical_suture_medicated
     // tg: code/game/objects/items/stacks/medical.dm:714
     public obj_item_stack_medical_suture_medicated()
     {
-        name = "medicated suture";
+        name = Tt.obj_item_stack_medical_suture_medicated.Text;
         icon_state = "suture_purp";
-        desc = "A suture infused with drugs that speed up wound healing of the treated laceration.";
+        desc = Tt.obj_item_stack_medical_suture_medicated__desc.Text;
         heal_brute = 15;
         stop_bleeding = 0.75f;
         merge_type = typeof(obj_item_stack_medical_suture_medicated);
@@ -1131,8 +1132,8 @@ public partial class obj_item_stack_medical_ointment
     // tg: code/game/objects/items/stacks/medical.dm:725
     public obj_item_stack_medical_ointment()
     {
-        name = "ointment";
-        desc = "Basic burn ointment, rated effective for second degree burns with proper bandaging, though it's still an effective stabilizer for worse burns. Not terribly good at outright healing burns though.";
+        name = Tt.obj_item_stack_medical_ointment.Text;
+        desc = Tt.obj_item_stack_medical_ointment__desc.Text;
         gender = "plural";
         singular_name = "ointment";
         icon_state = "ointment";
@@ -1160,8 +1161,8 @@ public partial class obj_item_stack_medical_mesh
     // tg: code/game/objects/items/stacks/medical.dm:751
     public obj_item_stack_medical_mesh()
     {
-        name = "regenerative mesh";
-        desc = "A bacteriostatic mesh used to dress burns.";
+        name = Tt.obj_item_stack_medical_mesh.Text;
+        desc = Tt.obj_item_stack_medical_mesh__desc.Text;
         gender = "plural";
         singular_name = "mesh piece";
         icon_state = "regen_mesh";
@@ -1189,8 +1190,8 @@ public partial class obj_item_stack_medical_mesh_advanced
     // tg: code/game/objects/items/stacks/medical.dm:817
     public obj_item_stack_medical_mesh_advanced()
     {
-        name = "advanced regenerative mesh";
-        desc = "An advanced mesh made with aloe extracts and sterilizing chemicals, used to treat burns.";
+        name = Tt.obj_item_stack_medical_mesh_advanced.Text;
+        desc = Tt.obj_item_stack_medical_mesh_advanced__desc.Text;
         gender = "plural";
         icon_state = "aloe_mesh";
         heal_burn = 15;
@@ -1207,8 +1208,8 @@ public partial class obj_item_stack_medical_aloe
     // tg: code/game/objects/items/stacks/medical.dm:835
     public obj_item_stack_medical_aloe()
     {
-        name = "aloe cream";
-        desc = "A healing paste for minor cuts and burns.";
+        name = Tt.obj_item_stack_medical_aloe.Text;
+        desc = Tt.obj_item_stack_medical_aloe__desc.Text;
         gender = "plural";
         singular_name = "aloe cream";
         icon_state = "aloe_paste";
@@ -1243,9 +1244,9 @@ public partial class obj_item_stack_medical_bone_gel
     // tg: code/game/objects/items/stacks/medical.dm:862
     public obj_item_stack_medical_bone_gel()
     {
-        name = "bone gel";
+        name = Tt.obj_item_stack_medical_bone_gel.Text;
         singular_name = "bone gel";
-        desc = "A potent medical gel that, when applied to a damaged bone in a proper surgical setting, triggers an intense melding reaction to repair the wound. Can be directly applied alongside surgical sticky tape to a broken bone in dire circumstances, though this is very harmful to the patient and not recommended.";
+        desc = Tt.obj_item_stack_medical_bone_gel__desc.Text;
         icon = Dm.resource("icons/obj/medical/surgery_tools.dmi");
         icon_state = "bone-gel";
         inhand_icon_state = "bone-gel";
@@ -1277,9 +1278,9 @@ public partial class obj_item_stack_medical_poultice
     // tg: code/game/objects/items/stacks/medical.dm:911
     public obj_item_stack_medical_poultice()
     {
-        name = "mourning poultices";
+        name = Tt.obj_item_stack_medical_poultice.Text;
         singular_name = "mourning poultice";
-        desc = "A type of primitive herbal poultice.\nWhile traditionally used to prepare corpses for the mourning feast, it can also treat scrapes and burns on the living, however, it is liable to cause shortness of breath when employed in this manner.\nIt is imbued with ancient wisdom.";
+        desc = Tt.obj_item_stack_medical_poultice__desc.Text;
         icon_state = "poultice";
         amount = 15;
         max_amount = 15;
@@ -1304,8 +1305,8 @@ public partial class obj_item_stack_medical_bandage
     // tg: code/game/objects/items/stacks/medical.dm:939
     public obj_item_stack_medical_bandage()
     {
-        name = "first aid bandage";
-        desc = "A DeForest brand bandage designed for basic first aid on blunt-force trauma.";
+        name = Tt.obj_item_stack_medical_bandage.Text;
+        desc = Tt.obj_item_stack_medical_bandage__desc.Text;
         icon_state = "bandage";
         inhand_icon_state = "bandage";
         novariants = 1;
@@ -1329,8 +1330,8 @@ public partial class obj_item_stack_medical_bandage_makeshift : obj_item_stack_m
     // tg: code/game/objects/items/stacks/medical.dm:959
     public obj_item_stack_medical_bandage_makeshift()
     {
-        name = "makeshift bandage";
-        desc = "A hastily constructed bandage designed for basic first aid on blunt-force trauma.";
+        name = Tt.obj_item_stack_medical_bandage_makeshift.Text;
+        desc = Tt.obj_item_stack_medical_bandage_makeshift__desc.Text;
         icon_state = "bandage_makeshift";
         icon_state_preview = "bandage_makeshift";
         inhand_icon_state = "bandage";
@@ -1344,8 +1345,8 @@ public partial class obj_item_stack_rods
     // tg: code/game/objects/items/stacks/rods.dm:19
     public obj_item_stack_rods()
     {
-        name = "iron rod";
-        desc = "Some rods. Can be used for building or something.";
+        name = Tt.obj_item_stack_rods.Text;
+        desc = Tt.obj_item_stack_rods__desc.Text;
         singular_name = "iron rod";
         icon_state = "rods";
         inhand_icon_state = "rods";
@@ -1435,8 +1436,8 @@ public partial class obj_item_stack_rods_lava : obj_item_stack_rods
     // tg: code/game/objects/items/stacks/rods.dm:134
     public obj_item_stack_rods_lava()
     {
-        name = "heat resistant rod";
-        desc = "Treated, specialized iron rods. When exposed to the vacuum of space their coating breaks off, but they can hold up against the extreme heat of active lava.";
+        name = Tt.obj_item_stack_rods_lava.Text;
+        desc = Tt.obj_item_stack_rods_lava__desc.Text;
         singular_name = "heat resistant rod";
         icon_state = "lavarods";
         inhand_icon_state = "rods";
@@ -1474,8 +1475,8 @@ public partial class obj_item_stack_rods_shuttle : obj_item_stack_rods
     // tg: code/game/objects/items/stacks/rods.dm:151
     public obj_item_stack_rods_shuttle()
     {
-        name = "shuttle frame rods";
-        desc = "Treated, specialized iron rods suitable for the construction of shuttle frames or the expansion of existing shuttles.";
+        name = Tt.obj_item_stack_rods_shuttle.Text;
+        desc = Tt.obj_item_stack_rods_shuttle__desc.Text;
         singular_name = "shuttle frame rod";
         icon_state = "shuttlerods";
         merge_type = typeof(obj_item_stack_rods_shuttle);
@@ -1540,8 +1541,8 @@ public partial class obj_item_stack_telecrystal
     // tg: code/game/objects/items/stacks/telecrystal.dm:2
     public obj_item_stack_telecrystal()
     {
-        name = "telecrystal";
-        desc = "Covered in a web of finely engraved geometrical patterns, pulsing with suspiciously enticing energies.";
+        name = Tt.obj_item_stack_telecrystal.Text;
+        desc = Tt.obj_item_stack_telecrystal__desc.Text;
         singular_name = "telecrystal";
         icon_state = "telecrystal";
         dye_color = "syndicate";
@@ -1591,8 +1592,8 @@ public partial class obj_item_stack_arcadeticket
     // tg: code/game/objects/items/stacks/tickets.dm:2
     public obj_item_stack_arcadeticket()
     {
-        name = "arcade tickets";
-        desc = "Wow! With enough of these, you could buy a bike! ...Pssh, yeah right.";
+        name = Tt.obj_item_stack_arcadeticket.Text;
+        desc = Tt.obj_item_stack_arcadeticket__desc.Text;
         singular_name = "arcade ticket";
         icon_state = "arcade-ticket";
         inhand_icon_state = "tickets";
@@ -1623,9 +1624,9 @@ public partial class obj_item_stack_wall_filling
     // tg: code/game/objects/items/stacks/wall_filling.dm:4
     public obj_item_stack_wall_filling()
     {
-        name = "wall filling";
+        name = Tt.obj_item_stack_wall_filling.Text;
         singular_name = "wall filler";
-        desc = "An empty wall filling. This should not exist.";
+        desc = Tt.obj_item_stack_wall_filling__desc.Text;
         lefthand_file = Dm.resource("icons/mob/inhands/items/sheets_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/sheets_righthand.dmi");
         icon = Dm.resource("icons/obj/stack_objects.dmi");
@@ -1649,9 +1650,9 @@ public partial class obj_item_stack_wall_filling_plastitanium : obj_item_stack_w
     // tg: code/game/objects/items/stacks/wall_filling.dm:97
     public obj_item_stack_wall_filling_plastitanium()
     {
-        name = "plastitanium wall filling";
+        name = Tt.obj_item_stack_wall_filling_plastitanium.Text;
         singular_name = "plastitanium wall filler";
-        desc = "A filling for a standard plastitanium wall.";
+        desc = Tt.obj_item_stack_wall_filling_plastitanium__desc.Text;
         icon_state = "plastitanium-wall-fill";
         inhand_icon_state = "sheet-plastitanium";
         merge_type = typeof(obj_item_stack_wall_filling_plastitanium);
@@ -1685,10 +1686,10 @@ public partial class obj_item_stack_wall_filling_plastitanium_survivalpod : obj_
     // tg: code/game/objects/items/stacks/wall_filling.dm:116
     public obj_item_stack_wall_filling_plastitanium_survivalpod()
     {
-        name = "survival pod wall filling";
+        name = Tt.obj_item_stack_wall_filling_plastitanium_survivalpod.Text;
         singular_name = "survival pod wall filler";
         icon_state = "survivalpod-wall-fill";
-        desc = "A filling for a survival pod wall, often usen for mining in hostile enviroments.";
+        desc = Tt.obj_item_stack_wall_filling_plastitanium_survivalpod__desc.Text;
         merge_type = typeof(obj_item_stack_wall_filling_plastitanium_survivalpod);
     }
 }
@@ -1700,10 +1701,10 @@ public partial class obj_item_stack_wall_filling_plastitanium_pod : obj_item_sta
     // tg: code/game/objects/items/stacks/wall_filling.dm:123
     public obj_item_stack_wall_filling_plastitanium_pod()
     {
-        name = "dark shuttle wall filling";
+        name = Tt.obj_item_stack_wall_filling_plastitanium_pod.Text;
         singular_name = "dark shuttle wall filler";
         icon_state = "pod-wall-fill";
-        desc = "A filling for a dark shuttle wall. Dark mode on.";
+        desc = Tt.obj_item_stack_wall_filling_plastitanium_pod__desc.Text;
         merge_type = typeof(obj_item_stack_wall_filling_plastitanium_pod);
     }
 }
@@ -1715,10 +1716,10 @@ public partial class obj_item_stack_wall_filling_plastitanium_redpod : obj_item_
     // tg: code/game/objects/items/stacks/wall_filling.dm:130
     public obj_item_stack_wall_filling_plastitanium_redpod()
     {
-        name = "red dark shuttle wall filling";
+        name = Tt.obj_item_stack_wall_filling_plastitanium_redpod.Text;
         singular_name = "red dark shuttle wall filler";
         icon_state = "redpod-wall-fill";
-        desc = "A filling for a red dark shuttle wall. Quite the menacing vibe.";
+        desc = Tt.obj_item_stack_wall_filling_plastitanium_redpod__desc.Text;
         merge_type = typeof(obj_item_stack_wall_filling_plastitanium_redpod);
     }
 }
@@ -1730,9 +1731,9 @@ public partial class obj_item_stack_wall_filling_plastitaniumglass : obj_item_st
     // tg: code/game/objects/items/stacks/wall_filling.dm:139
     public obj_item_stack_wall_filling_plastitaniumglass()
     {
-        name = "plastitaniumglass window filling";
+        name = Tt.obj_item_stack_wall_filling_plastitaniumglass.Text;
         singular_name = "plastitanium window filler";
-        desc = "A filling for a standard plastitanium glass window.";
+        desc = Tt.obj_item_stack_wall_filling_plastitaniumglass__desc.Text;
         icon_state = "plastitanium-window-fill";
         inhand_icon_state = "sheet-plastitaniumglass";
         merge_type = typeof(obj_item_stack_wall_filling_plastitaniumglass);
@@ -1766,10 +1767,10 @@ public partial class obj_item_stack_wall_filling_plastitaniumglass_pod : obj_ite
     // tg: code/game/objects/items/stacks/wall_filling.dm:156
     public obj_item_stack_wall_filling_plastitaniumglass_pod()
     {
-        name = "pod window filling";
+        name = Tt.obj_item_stack_wall_filling_plastitaniumglass_pod.Text;
         singular_name = "pod window filler";
         icon_state = "pod-window-fill";
-        desc = "A filling for a elegant yet formidable window. Mostly seen in hostile enviroments.";
+        desc = Tt.obj_item_stack_wall_filling_plastitaniumglass_pod__desc.Text;
         merge_type = typeof(obj_item_stack_wall_filling_plastitaniumglass_pod);
     }
 }
@@ -1781,8 +1782,8 @@ public partial class obj_item_stack_wrapping_paper
     // tg: code/game/objects/items/stacks/wrap.dm:8
     public obj_item_stack_wrapping_paper()
     {
-        name = "wrapping paper";
-        desc = "Wrap packages with this festive paper to make gifts.";
+        name = Tt.obj_item_stack_wrapping_paper.Text;
+        desc = Tt.obj_item_stack_wrapping_paper__desc.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "wrap_paper";
         inhand_icon_state = "wrap_paper";
@@ -1821,7 +1822,7 @@ public partial class obj_item_stack_wrapping_paper_small : obj_item_stack_wrappi
     // tg: code/game/objects/items/stacks/wrap.dm:78
     public obj_item_stack_wrapping_paper_small()
     {
-        desc = "Wrap packages with this festive paper to make gifts. This roll looks a bit skimpy.";
+        desc = Tt.obj_item_stack_wrapping_paper_small__desc.Text;
         amount = 10;
         merge_type = typeof(obj_item_stack_wrapping_paper_small);
     }
@@ -1834,9 +1835,9 @@ public partial class obj_item_stack_package_wrap
     // tg: code/game/objects/items/stacks/wrap.dm:87
     public obj_item_stack_package_wrap()
     {
-        name = "package wrapper";
+        name = Tt.obj_item_stack_package_wrap.Text;
         singular_name = "wrapping sheet";
-        desc = "You can use this to wrap items in.";
+        desc = Tt.obj_item_stack_package_wrap__desc.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "deliveryPaper";
         item_flags = 64;
@@ -1861,7 +1862,7 @@ public partial class obj_item_stack_package_wrap_small : obj_item_stack_package_
     // tg: code/game/objects/items/stacks/wrap.dm:218
     public obj_item_stack_package_wrap_small()
     {
-        desc = "You can use this to wrap items in. This roll looks a bit skimpy.";
+        desc = Tt.obj_item_stack_package_wrap_small__desc.Text;
         w_class = 2;
         amount = 5;
         merge_type = typeof(obj_item_stack_package_wrap_small);
@@ -1886,9 +1887,9 @@ public partial class obj_item_stack_light_w
     // tg: code/game/objects/items/stacks/sheets/light.dm:2
     public obj_item_stack_light_w()
     {
-        name = "wired glass tile";
+        name = Tt.obj_item_stack_light_w.Text;
         singular_name = "wired glass floor tile";
-        desc = "A glass tile, which is wired, somehow.";
+        desc = Tt.obj_item_stack_light_w__desc.Text;
         icon = Dm.resource("icons/obj/tiles.dmi");
         icon_state = "glass_wire";
         w_class = 3;
@@ -1918,8 +1919,8 @@ public partial class obj_item_stack_cannonball
     // tg: code/game/objects/structures/cannons/cannonballs.dm:2
     public obj_item_stack_cannonball()
     {
-        name = "cannonballs";
-        desc = "A stack of heavy plasteel cannonballs. Gunnery for the space age!";
+        name = Tt.obj_item_stack_cannonball.Text;
+        desc = Tt.obj_item_stack_cannonball__desc.Text;
         icon_state = "cannonballs";
         base_icon_state = "cannonballs";
         max_amount = 14;
@@ -1969,9 +1970,9 @@ public partial class obj_item_stack_cannonball_shellball : obj_item_stack_cannon
     // tg: code/game/objects/structures/cannons/cannonballs.dm:29
     public obj_item_stack_cannonball_shellball()
     {
-        name = "explosive shellballs";
+        name = Tt.obj_item_stack_cannonball_shellball.Text;
         singular_name = "explosive shellball";
-        desc = "An explosive anti-materiel and counter-battery projectile cannonball. Makes great work out of any wall, for easy entrances.";
+        desc = Tt.obj_item_stack_cannonball_shellball__desc.Text;
         color = "#FF0000";
         merge_type = typeof(obj_item_stack_cannonball_shellball);
         projectile_type = typeof(obj_projectile_bullet_cannonball_explosive);
@@ -2007,11 +2008,11 @@ public partial class obj_item_stack_cannonball_emp : obj_item_stack_cannonball
     // tg: code/game/objects/structures/cannons/cannonballs.dm:43
     public obj_item_stack_cannonball_emp()
     {
-        name = "malfunction shots";
+        name = Tt.obj_item_stack_cannonball_emp.Text;
         singular_name = "malfunction shot";
         icon_state = "emp_cannonballs";
         base_icon_state = "emp_cannonballs";
-        desc = "A shot filled with two chambers that combine on impact, creating a chemical EMP. What does any of that mean? Who knows. Modern piracy really lost its soul with these newfangled things.";
+        desc = Tt.obj_item_stack_cannonball_emp__desc.Text;
         max_amount = 4;
         merge_type = typeof(obj_item_stack_cannonball_emp);
         projectile_type = typeof(obj_projectile_bullet_cannonball_emp);
@@ -2025,9 +2026,9 @@ public partial class obj_item_stack_cannonball_the_big_one : obj_item_stack_cann
     // tg: code/game/objects/structures/cannons/cannonballs.dm:53
     public obj_item_stack_cannonball_the_big_one()
     {
-        name = "\"The Biggest Ones\"";
+        name = Tt.obj_item_stack_cannonball_the_big_one.Text;
         singular_name = "\"The Biggest One\"";
-        desc = "An insane amount of explosives jammed into a massive cannonball. The last cannonball you'll ever fire in a fight, mostly because there'll be nothing left to shoot at afterwards.";
+        desc = Tt.obj_item_stack_cannonball_the_big_one__desc.Text;
         max_amount = 5;
         icon_state = "biggest_cannonballs";
         base_icon_state = "biggest_cannonballs";
@@ -2054,9 +2055,9 @@ public partial class obj_item_stack_cannonball_trashball : obj_item_stack_cannon
     // tg: code/game/objects/structures/cannons/cannonballs.dm:66
     public obj_item_stack_cannonball_trashball()
     {
-        name = "trashballs";
+        name = Tt.obj_item_stack_cannonball_trashball.Text;
         singular_name = "trashball";
-        desc = "A clump of tightly packed garbage. It'll work as a cannonball, but it may be unhealthy to actually put this in a real cannon.";
+        desc = Tt.obj_item_stack_cannonball_trashball__desc.Text;
         max_amount = 4;
         icon_state = "trashballs";
         base_icon_state = "trashballs";
@@ -2092,9 +2093,9 @@ public partial class obj_item_stack_marker_beacon
     // tg: code/modules/mining/equipment/marker_beacons.dm:18
     public obj_item_stack_marker_beacon()
     {
-        name = "marker beacon";
+        name = Tt.obj_item_stack_marker_beacon.Text;
         singular_name = "marker beacon";
-        desc = "Prism-brand path illumination devices. Used by miners to mark paths and warn of danger.";
+        desc = Tt.obj_item_stack_marker_beacon__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "marker";
         merge_type = typeof(obj_item_stack_marker_beacon);
@@ -2136,9 +2137,9 @@ public partial class obj_item_stack_candela_beacon
     // tg: code/modules/mining/equipment/candela_network/candela_beacons.dm:2
     public obj_item_stack_candela_beacon()
     {
-        name = "mining navigation beacon";
+        name = Tt.obj_item_stack_candela_beacon.Text;
         singular_name = "mining navigation beacon";
-        desc = "\"Candela\"-type extending mining beacon, capable of linking with nearby beacons and devices to form a satellite-free navigation network.";
+        desc = Tt.obj_item_stack_candela_beacon__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "candela_beacon";
         w_class = 2;
@@ -2181,8 +2182,8 @@ public partial class obj_item_stack_ducts
     // tg: code/modules/plumbing/ducts.dm:261
     public obj_item_stack_ducts()
     {
-        name = "stack of duct";
-        desc = "A stack of fluid ducts.";
+        name = Tt.obj_item_stack_ducts.Text;
+        desc = Tt.obj_item_stack_ducts__desc.Text;
         singular_name = "duct";
         icon = Dm.resource("icons/obj/pipes_n_cables/hydrochem/fluid_ducts.dmi");
         icon_state = "ducts";
@@ -2224,7 +2225,7 @@ public partial class obj_item_stack_cable_coil
     // tg: code/modules/power/cable.dm:482
     public obj_item_stack_cable_coil()
     {
-        name = "cable coil";
+        name = Tt.obj_item_stack_cable_coil.Text;
         custom_price = 20;
         gender = "neuter";
         icon = Dm.resource("icons/obj/stack_objects.dmi");
@@ -2238,7 +2239,7 @@ public partial class obj_item_stack_cable_coil
         amount = 30;
         merge_type = typeof(obj_item_stack_cable_coil);
         color = "#FFFF00";
-        desc = "A coil of insulated power cable.";
+        desc = Tt.obj_item_stack_cable_coil__desc.Text;
         throwforce = 0;
         w_class = 2;
         throw_speed = 3;
@@ -2306,8 +2307,8 @@ public partial class obj_item_stack_pipe_cleaner_coil
     // tg: code/modules/power/pipecleaners.dm:181
     public obj_item_stack_pipe_cleaner_coil()
     {
-        name = "pipe cleaner coil";
-        desc = "A coil of pipe cleaners. Good for arts and crafts, not to build with.";
+        name = Tt.obj_item_stack_pipe_cleaner_coil.Text;
+        desc = Tt.obj_item_stack_pipe_cleaner_coil__desc.Text;
         custom_price = 25;
         gender = "neuter";
         icon = Dm.resource("icons/obj/stack_objects.dmi");
@@ -2617,8 +2618,8 @@ public partial class obj_item_stack_conveyor
     // tg: code/modules/recycling/conveyor.dm:651
     public obj_item_stack_conveyor()
     {
-        name = "conveyor belt assembly";
-        desc = "A conveyor belt assembly.";
+        name = Tt.obj_item_stack_conveyor.Text;
+        desc = Tt.obj_item_stack_conveyor__desc.Text;
         icon = Dm.resource("icons/obj/machines/recycling.dmi");
         icon_state = "conveyor_construct";
         max_amount = 30;
@@ -2654,9 +2655,9 @@ public partial class obj_item_stack_thermoplastic
     // tg: code/modules/transport/tram/tram_floors.dm:292
     public obj_item_stack_thermoplastic()
     {
-        name = "thermoplastic tram tile";
+        name = Tt.obj_item_stack_thermoplastic.Text;
         singular_name = "thermoplastic tram tile";
-        desc = "A high-traction floor tile. It sparkles in the light.";
+        desc = Tt.obj_item_stack_thermoplastic__desc.Text;
         icon = Dm.resource("icons/obj/tiles.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/items/tiles_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/tiles_righthand.dmi");

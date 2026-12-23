@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_sign_directions;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,8 +21,8 @@ public partial class obj_structure_sign_directions_science : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_maps.dm:30
     public obj_structure_sign_directions_science()
     {
-        name = "science department sign";
-        desc = "A direction sign, pointing out which way the Science department is.";
+        name = Tt.obj_structure_sign_directions_science.Text;
+        desc = Tt.obj_structure_sign_directions_science__desc.Text;
         icon_state = "direction_sci";
     }
 }
@@ -92,8 +93,8 @@ public partial class obj_structure_sign_directions_engineering : obj_structure_s
     // tg: code/game/objects/structures/signs/signs_maps.dm:37
     public obj_structure_sign_directions_engineering()
     {
-        name = "engineering department sign";
-        desc = "A direction sign, pointing out which way the Engineering department is.";
+        name = Tt.obj_structure_sign_directions_engineering.Text;
+        desc = Tt.obj_structure_sign_directions_engineering__desc.Text;
         icon_state = "direction_eng";
     }
 }
@@ -164,8 +165,8 @@ public partial class obj_structure_sign_directions_security : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_maps.dm:44
     public obj_structure_sign_directions_security()
     {
-        name = "security department sign";
-        desc = "A direction sign, pointing out which way the Security department is.";
+        name = Tt.obj_structure_sign_directions_security.Text;
+        desc = Tt.obj_structure_sign_directions_security__desc.Text;
         icon_state = "direction_sec";
     }
 }
@@ -236,8 +237,8 @@ public partial class obj_structure_sign_directions_medical : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_maps.dm:51
     public obj_structure_sign_directions_medical()
     {
-        name = "medbay sign";
-        desc = "A direction sign, pointing out which way the Medbay is.";
+        name = Tt.obj_structure_sign_directions_medical.Text;
+        desc = Tt.obj_structure_sign_directions_medical__desc.Text;
         icon_state = "direction_med";
     }
 }
@@ -308,8 +309,8 @@ public partial class obj_structure_sign_directions_evac : obj_structure_sign_dir
     // tg: code/game/objects/structures/signs/signs_maps.dm:58
     public obj_structure_sign_directions_evac()
     {
-        name = "evacuation sign";
-        desc = "A direction sign, pointing out which way the escape shuttle dock is.";
+        name = Tt.obj_structure_sign_directions_evac.Text;
+        desc = Tt.obj_structure_sign_directions_evac__desc.Text;
         icon_state = "direction_evac";
     }
 }
@@ -380,8 +381,8 @@ public partial class obj_structure_sign_directions_supply : obj_structure_sign_d
     // tg: code/game/objects/structures/signs/signs_maps.dm:65
     public obj_structure_sign_directions_supply()
     {
-        name = "cargo sign";
-        desc = "A direction sign, pointing out which way the Cargo Bay is.";
+        name = Tt.obj_structure_sign_directions_supply.Text;
+        desc = Tt.obj_structure_sign_directions_supply__desc.Text;
         icon_state = "direction_supply";
     }
 }
@@ -452,8 +453,8 @@ public partial class obj_structure_sign_directions_command : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_maps.dm:72
     public obj_structure_sign_directions_command()
     {
-        name = "command department sign";
-        desc = "A direction sign, pointing out which way the Command department is.";
+        name = Tt.obj_structure_sign_directions_command.Text;
+        desc = Tt.obj_structure_sign_directions_command__desc.Text;
         icon_state = "direction_bridge";
     }
 }
@@ -524,8 +525,8 @@ public partial class obj_structure_sign_directions_vault : obj_structure_sign_di
     // tg: code/game/objects/structures/signs/signs_maps.dm:79
     public obj_structure_sign_directions_vault()
     {
-        name = "vault sign";
-        desc = "A direction sign, pointing out which way the station's Vault is.";
+        name = Tt.obj_structure_sign_directions_vault.Text;
+        desc = Tt.obj_structure_sign_directions_vault__desc.Text;
         icon_state = "direction_vault";
     }
 }
@@ -596,8 +597,8 @@ public partial class obj_structure_sign_directions_upload : obj_structure_sign_d
     // tg: code/game/objects/structures/signs/signs_maps.dm:86
     public obj_structure_sign_directions_upload()
     {
-        name = "upload sign";
-        desc = "A direction sign, pointing out which way the station's AI Upload is.";
+        name = Tt.obj_structure_sign_directions_upload.Text;
+        desc = Tt.obj_structure_sign_directions_upload__desc.Text;
         icon_state = "direction_upload";
     }
 }
@@ -668,8 +669,8 @@ public partial class obj_structure_sign_directions_dorms : obj_structure_sign_di
     // tg: code/game/objects/structures/signs/signs_maps.dm:93
     public obj_structure_sign_directions_dorms()
     {
-        name = "dormitories sign";
-        desc = "A direction sign, pointing out which way the dormitories are.";
+        name = Tt.obj_structure_sign_directions_dorms.Text;
+        desc = Tt.obj_structure_sign_directions_dorms__desc.Text;
         icon_state = "direction_dorms";
     }
 }
@@ -740,8 +741,8 @@ public partial class obj_structure_sign_directions_lavaland : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_maps.dm:100
     public obj_structure_sign_directions_lavaland()
     {
-        name = "lava sign";
-        desc = "A direction sign, pointing out which way the hot stuff is.";
+        name = Tt.obj_structure_sign_directions_lavaland.Text;
+        desc = Tt.obj_structure_sign_directions_lavaland__desc.Text;
         icon_state = "direction_lavaland";
     }
 }
@@ -812,8 +813,8 @@ public partial class obj_structure_sign_directions_arrival : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_maps.dm:107
     public obj_structure_sign_directions_arrival()
     {
-        name = "arrivals sign";
-        desc = "A direction sign, pointing out which way the arrivals shuttle dock is.";
+        name = Tt.obj_structure_sign_directions_arrival.Text;
+        desc = Tt.obj_structure_sign_directions_arrival__desc.Text;
         icon_state = "direction_arrival";
     }
 }

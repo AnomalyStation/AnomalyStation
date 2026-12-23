@@ -29,8 +29,8 @@ public sealed class PoEntry
 
 /// <summary>
 /// A gettext PO file: the format translation tools (Poedit, Weblate) read and write. Only what the game uses is
-/// kept: context, id, translation, the fuzzy flag and comments. Plural entries are read as their first form, since
-/// the game's templates carry their own number forms (<see cref="LocaleTemplate"/>).
+/// kept: context, id, translation, the fuzzy flag and comments. Plural entries are read as their first form: the
+/// interface's texts have no number forms.
 /// </summary>
 public sealed class PoFile
 {

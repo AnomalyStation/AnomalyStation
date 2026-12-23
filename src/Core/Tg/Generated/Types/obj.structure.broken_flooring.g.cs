@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_broken_flooring;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class obj_structure_broken_flooring
     // tg: code/game/objects/structures/broken_flooring.dm:2
     public obj_structure_broken_flooring()
     {
-        name = "broken tiling";
-        desc = "A segment of broken flooring.";
+        name = Tt.obj_structure_broken_flooring.Text;
+        desc = Tt.obj_structure_broken_flooring__desc.Text;
         icon = Dm.resource("icons/obj/fluff/brokentiling.dmi");
         icon_state = "corner";
         anchored = 1;

@@ -1,2 +1,2 @@
 # machine draft
-text = \a { $a1 }
+text = { $a1 }

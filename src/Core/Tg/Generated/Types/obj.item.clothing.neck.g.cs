@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing_neck;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:2
     public obj_item_clothing_neck()
     {
-        name = "necklace";
+        name = Tt.obj_item_clothing_neck.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         abstract_type = typeof(obj_item_clothing_neck);
         body_parts_covered = 2048;
@@ -34,8 +35,8 @@ public partial class obj_item_clothing_neck_pillow_tag : obj_item_clothing_neck
     // tg: code/game/objects/items/pillow.dm:230
     public obj_item_clothing_neck_pillow_tag()
     {
-        name = "pillow tag";
-        desc = "A price tag for the pillow. It appears to have space to fill names in.";
+        name = Tt.obj_item_clothing_neck_pillow_tag.Text;
+        desc = Tt.obj_item_clothing_neck_pillow_tag__desc.Text;
         icon = Dm.resource("icons/obj/bed.dmi");
         icon_state = "pillow_tag";
         worn_icon = Dm.resource("icons/mob/clothing/neck.dmi");
@@ -54,8 +55,8 @@ public partial class obj_item_clothing_neck_heretic_focus
     // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:2
     public obj_item_clothing_neck_heretic_focus()
     {
-        name = "amber focus";
-        desc = "An amber focusing glass that provides a link to the world beyond. The necklace seems to twitch, but only when you look at it from the corner of your eye.";
+        name = Tt.obj_item_clothing_neck_heretic_focus.Text;
+        desc = Tt.obj_item_clothing_neck_heretic_focus__desc.Text;
         icon_state = "eldritch_necklace";
         w_class = 2;
         resistance_flags = 2;
@@ -72,8 +73,8 @@ public partial class obj_item_clothing_neck_heretic_focus_crimson_medallion
     // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:38
     public obj_item_clothing_neck_heretic_focus_crimson_medallion()
     {
-        name = "crimson medallion";
-        desc = "A blood-red focusing glass that provides a link to the world beyond, and worse. Its eye is constantly twitching and gazing in all directions. It almost seems to be silently screaming...";
+        name = Tt.obj_item_clothing_neck_heretic_focus_crimson_medallion.Text;
+        desc = Tt.obj_item_clothing_neck_heretic_focus_crimson_medallion__desc.Text;
         icon_state = "crimson_medallion";
         cooldown_period = 600;
     }
@@ -88,8 +89,8 @@ public partial class obj_item_clothing_neck_eldritch_amulet
     // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:134
     public obj_item_clothing_neck_eldritch_amulet()
     {
-        name = "warm eldritch medallion";
-        desc = "A strange medallion. Peering through the crystalline surface, the world around you melts away. You see your own beating heart, and the pulsing of a thousand others.";
+        name = Tt.obj_item_clothing_neck_eldritch_amulet.Text;
+        desc = Tt.obj_item_clothing_neck_eldritch_amulet__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         icon_state = "eye_medalion";
         w_class = 2;
@@ -104,8 +105,8 @@ public partial class obj_item_clothing_neck_eldritch_amulet_piercing : obj_item_
     // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:158
     public obj_item_clothing_neck_eldritch_amulet_piercing()
     {
-        name = "piercing eldritch medallion";
-        desc = "A strange medallion. Peering through the crystalline surface, the light refracts into new and terrifying spectrums of color. You see yourself, reflected off cascading mirrors, warped into impossible shapes.";
+        name = Tt.obj_item_clothing_neck_eldritch_amulet_piercing.Text;
+        desc = Tt.obj_item_clothing_neck_eldritch_amulet_piercing__desc.Text;
         heretic_only_trait = "xray_vision";
     }
 }
@@ -117,8 +118,8 @@ public partial class obj_item_clothing_neck_fake_heretic_amulet : obj_item_cloth
     // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:164
     public obj_item_clothing_neck_fake_heretic_amulet()
     {
-        name = "religious icon";
-        desc = "A strange medallion, which makes its wearer look like they're part of some cult.";
+        name = Tt.obj_item_clothing_neck_fake_heretic_amulet.Text;
+        desc = Tt.obj_item_clothing_neck_fake_heretic_amulet__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         icon_state = "eye_medalion";
         w_class = 2;
@@ -137,8 +138,8 @@ public partial class obj_item_clothing_neck_moon_amulet
     // tg: code/modules/antagonists/heretic/items/heretic_necks.dm:172
     public obj_item_clothing_neck_moon_amulet()
     {
-        name = "moonlight amulet";
-        desc = "A piece of the mind, the soul and the moon. Gazing into it makes your head spin and hear whispers of laughter and joy.";
+        name = Tt.obj_item_clothing_neck_moon_amulet.Text;
+        desc = Tt.obj_item_clothing_neck_moon_amulet__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         icon_state = "moon_amulette";
         w_class = 2;
@@ -159,8 +160,8 @@ public partial class obj_item_clothing_neck_chameleon : obj_item_clothing_neck
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:391
     public obj_item_clothing_neck_chameleon()
     {
-        name = "black tie";
-        desc = "A neosilk clip-on tie.";
+        name = Tt.obj_item_clothing_neck_chameleon.Text;
+        desc = Tt.obj_item_clothing_neck_chameleon__desc.Text;
         icon_state = "detective";
         resistance_flags = 0;
         armor_type = typeof(datum_armor_neck_chameleon);
@@ -187,8 +188,8 @@ public partial class obj_item_clothing_neck_bowtie : obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:27
     public obj_item_clothing_neck_bowtie()
     {
-        name = "bow tie";
-        desc = "A small neosilk bowtie.";
+        name = Tt.obj_item_clothing_neck_bowtie.Text;
+        desc = Tt.obj_item_clothing_neck_bowtie__desc.Text;
         inhand_icon_state = "";
         w_class = 2;
         custom_price = 50;
@@ -209,8 +210,8 @@ public partial class obj_item_clothing_neck_bowtie_rainbow : obj_item_clothing_n
     // tg: code/modules/clothing/neck/_neck.dm:41
     public obj_item_clothing_neck_bowtie_rainbow()
     {
-        name = "rainbow bow tie";
-        desc = "An extremely large neosilk rainbow-colored bowtie.";
+        name = Tt.obj_item_clothing_neck_bowtie_rainbow.Text;
+        desc = Tt.obj_item_clothing_neck_bowtie_rainbow__desc.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "bowtie_rainbow";
         post_init_icon_state = null;
@@ -231,8 +232,8 @@ public partial class obj_item_clothing_neck_tie
     // tg: code/modules/clothing/neck/_neck.dm:51
     public obj_item_clothing_neck_tie()
     {
-        name = "slick tie";
-        desc = "A neosilk tie.";
+        name = Tt.obj_item_clothing_neck_tie.Text;
+        desc = Tt.obj_item_clothing_neck_tie__desc.Text;
         inhand_icon_state = "";
         alternate_worn_layer = 14.2f;
         w_class = 2;
@@ -254,7 +255,7 @@ public partial class obj_item_clothing_neck_tie_blue : obj_item_clothing_neck_ti
     // tg: code/modules/clothing/neck/_neck.dm:160
     public obj_item_clothing_neck_tie_blue()
     {
-        name = "blue tie";
+        name = Tt.obj_item_clothing_neck_tie_blue.Text;
         icon_state = "/obj/item/clothing/neck/tie/blue";
         post_init_icon_state = "tie_greyscale_untied";
         greyscale_colors = "#5275b6ff";
@@ -268,7 +269,7 @@ public partial class obj_item_clothing_neck_tie_red : obj_item_clothing_neck_tie
     // tg: code/modules/clothing/neck/_neck.dm:166
     public obj_item_clothing_neck_tie_red()
     {
-        name = "red tie";
+        name = Tt.obj_item_clothing_neck_tie_red.Text;
         icon_state = "/obj/item/clothing/neck/tie/red";
         post_init_icon_state = "tie_greyscale_untied";
         greyscale_colors = "#c23838ff";
@@ -294,7 +295,7 @@ public partial class obj_item_clothing_neck_tie_red_hitman : obj_item_clothing_n
     // tg: code/modules/clothing/neck/_neck.dm:176
     public obj_item_clothing_neck_tie_red_hitman()
     {
-        desc = "This is a $47,000 custom-tailored Référence Du Tueur À Gages tie. The clot is from neosilkworms raised at a tie microfarm in Cookwell, from a secret pattern passed down by monk tailors since the twenty-first century!";
+        desc = Tt.obj_item_clothing_neck_tie_red_hitman__desc.Text;
         tie_timer = 10;
         flags_1 = 270336;
     }
@@ -319,7 +320,7 @@ public partial class obj_item_clothing_neck_tie_black : obj_item_clothing_neck_t
     // tg: code/modules/clothing/neck/_neck.dm:185
     public obj_item_clothing_neck_tie_black()
     {
-        name = "black tie";
+        name = Tt.obj_item_clothing_neck_tie_black.Text;
         icon_state = "/obj/item/clothing/neck/tie/black";
         post_init_icon_state = "tie_greyscale_untied";
         greyscale_colors = "#151516ff";
@@ -345,8 +346,8 @@ public partial class obj_item_clothing_neck_tie_horrible : obj_item_clothing_nec
     // tg: code/modules/clothing/neck/_neck.dm:195
     public obj_item_clothing_neck_tie_horrible()
     {
-        name = "horrible tie";
-        desc = "A neosilk tie. This one is disgusting.";
+        name = Tt.obj_item_clothing_neck_tie_horrible.Text;
+        desc = Tt.obj_item_clothing_neck_tie_horrible__desc.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "horribletie";
         post_init_icon_state = null;
@@ -364,8 +365,8 @@ public partial class obj_item_clothing_neck_tie_detective : obj_item_clothing_ne
     // tg: code/modules/clothing/neck/_neck.dm:224
     public obj_item_clothing_neck_tie_detective()
     {
-        name = "loose tie";
-        desc = "A loosely tied necktie, a perfect accessory for the over-worked detective.";
+        name = Tt.obj_item_clothing_neck_tie_detective.Text;
+        desc = Tt.obj_item_clothing_neck_tie_detective__desc.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "detective";
         post_init_icon_state = null;
@@ -387,11 +388,11 @@ public partial class obj_item_clothing_neck_tie_disco
     // tg: code/modules/clothing/neck/horrific_necktie.dm:2
     public obj_item_clothing_neck_tie_disco()
     {
-        name = "horrific necktie";
+        name = Tt.obj_item_clothing_neck_tie_disco.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "eldritch_tie";
         post_init_icon_state = null;
-        desc = "The necktie is adorned with a garish pattern. It's disturbingly vivid. Somehow you feel as if it would be wrong to ever take it off. It's your friend now. You will betray it if you change it for some boring scarf.";
+        desc = Tt.obj_item_clothing_neck_tie_disco__desc.Text;
         clip_on = 1;
         greyscale_config = null;
         greyscale_config_worn = null;
@@ -413,8 +414,8 @@ public partial class obj_item_clothing_neck_robe_cape
     // tg: code/modules/clothing/neck/_neck.dm:206
     public obj_item_clothing_neck_robe_cape()
     {
-        name = "robe cape";
-        desc = "A comfortable cape, draped down your back and held around your neck with a brooch.";
+        name = Tt.obj_item_clothing_neck_robe_cape.Text;
+        desc = Tt.obj_item_clothing_neck_robe_cape__desc.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "/obj/item/clothing/neck/robe_cape";
         post_init_icon_state = "robe_cape";
@@ -435,8 +436,8 @@ public partial class obj_item_clothing_neck_stethoscope
     // tg: code/modules/clothing/neck/_neck.dm:235
     public obj_item_clothing_neck_stethoscope()
     {
-        name = "stethoscope";
-        desc = "An outdated medical apparatus for listening to the sounds of the human body. It also makes you look like you know what you're doing.";
+        name = Tt.obj_item_clothing_neck_stethoscope.Text;
+        desc = Tt.obj_item_clothing_neck_stethoscope__desc.Text;
         icon_state = "stethoscope";
     }
 
@@ -455,8 +456,8 @@ public partial class obj_item_clothing_neck_scarf : obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:382
     public obj_item_clothing_neck_scarf()
     {
-        name = "scarf";
-        desc = "A stylish scarf. The perfect winter accessory for those with a keen fashion sense, and those who just can't handle a cold breeze on their necks.";
+        name = Tt.obj_item_clothing_neck_scarf.Text;
+        desc = Tt.obj_item_clothing_neck_scarf__desc.Text;
         icon = Dm.resource("icons/map_icons/clothing/neck.dmi");
         icon_state = "/obj/item/clothing/neck/scarf";
         post_init_icon_state = "scarf";
@@ -476,7 +477,7 @@ public partial class obj_item_clothing_neck_scarf_black : obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:395
     public obj_item_clothing_neck_scarf_black()
     {
-        name = "black scarf";
+        name = Tt.obj_item_clothing_neck_scarf_black.Text;
         icon_state = "/obj/item/clothing/neck/scarf/black";
         greyscale_colors = "#4A4A4B#4A4A4B";
     }
@@ -489,7 +490,7 @@ public partial class obj_item_clothing_neck_scarf_pink : obj_item_clothing_neck_
     // tg: code/modules/clothing/neck/_neck.dm:400
     public obj_item_clothing_neck_scarf_pink()
     {
-        name = "pink scarf";
+        name = Tt.obj_item_clothing_neck_scarf_pink.Text;
         icon_state = "/obj/item/clothing/neck/scarf/pink";
         greyscale_colors = "#F699CD#F699CD";
     }
@@ -502,7 +503,7 @@ public partial class obj_item_clothing_neck_scarf_red : obj_item_clothing_neck_s
     // tg: code/modules/clothing/neck/_neck.dm:405
     public obj_item_clothing_neck_scarf_red()
     {
-        name = "red scarf";
+        name = Tt.obj_item_clothing_neck_scarf_red.Text;
         icon_state = "/obj/item/clothing/neck/scarf/red";
         greyscale_colors = "#D91414#D91414";
     }
@@ -515,7 +516,7 @@ public partial class obj_item_clothing_neck_scarf_green : obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:410
     public obj_item_clothing_neck_scarf_green()
     {
-        name = "green scarf";
+        name = Tt.obj_item_clothing_neck_scarf_green.Text;
         icon_state = "/obj/item/clothing/neck/scarf/green";
         greyscale_colors = "#5C9E54#5C9E54";
     }
@@ -528,7 +529,7 @@ public partial class obj_item_clothing_neck_scarf_darkblue : obj_item_clothing_n
     // tg: code/modules/clothing/neck/_neck.dm:415
     public obj_item_clothing_neck_scarf_darkblue()
     {
-        name = "dark blue scarf";
+        name = Tt.obj_item_clothing_neck_scarf_darkblue.Text;
         icon_state = "/obj/item/clothing/neck/scarf/darkblue";
         greyscale_colors = "#1E85BC#1E85BC";
     }
@@ -541,7 +542,7 @@ public partial class obj_item_clothing_neck_scarf_purple : obj_item_clothing_nec
     // tg: code/modules/clothing/neck/_neck.dm:420
     public obj_item_clothing_neck_scarf_purple()
     {
-        name = "purple scarf";
+        name = Tt.obj_item_clothing_neck_scarf_purple.Text;
         icon_state = "/obj/item/clothing/neck/scarf/purple";
         greyscale_colors = "#9557C5#9557C5";
     }
@@ -554,7 +555,7 @@ public partial class obj_item_clothing_neck_scarf_yellow : obj_item_clothing_nec
     // tg: code/modules/clothing/neck/_neck.dm:425
     public obj_item_clothing_neck_scarf_yellow()
     {
-        name = "yellow scarf";
+        name = Tt.obj_item_clothing_neck_scarf_yellow.Text;
         icon_state = "/obj/item/clothing/neck/scarf/yellow";
         greyscale_colors = "#E0C14F#E0C14F";
     }
@@ -567,7 +568,7 @@ public partial class obj_item_clothing_neck_scarf_orange : obj_item_clothing_nec
     // tg: code/modules/clothing/neck/_neck.dm:430
     public obj_item_clothing_neck_scarf_orange()
     {
-        name = "orange scarf";
+        name = Tt.obj_item_clothing_neck_scarf_orange.Text;
         icon_state = "/obj/item/clothing/neck/scarf/orange";
         greyscale_colors = "#C67A4B#C67A4B";
     }
@@ -580,7 +581,7 @@ public partial class obj_item_clothing_neck_scarf_cyan : obj_item_clothing_neck_
     // tg: code/modules/clothing/neck/_neck.dm:435
     public obj_item_clothing_neck_scarf_cyan()
     {
-        name = "cyan scarf";
+        name = Tt.obj_item_clothing_neck_scarf_cyan.Text;
         icon_state = "/obj/item/clothing/neck/scarf/cyan";
         greyscale_colors = "#54A3CE#54A3CE";
     }
@@ -593,7 +594,7 @@ public partial class obj_item_clothing_neck_scarf_zebra : obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:440
     public obj_item_clothing_neck_scarf_zebra()
     {
-        name = "zebra scarf";
+        name = Tt.obj_item_clothing_neck_scarf_zebra.Text;
         icon_state = "/obj/item/clothing/neck/scarf/zebra";
         greyscale_colors = "#333333#EEEEEE";
     }
@@ -606,7 +607,7 @@ public partial class obj_item_clothing_neck_scarf_christmas : obj_item_clothing_
     // tg: code/modules/clothing/neck/_neck.dm:445
     public obj_item_clothing_neck_scarf_christmas()
     {
-        name = "christmas scarf";
+        name = Tt.obj_item_clothing_neck_scarf_christmas.Text;
         icon_state = "/obj/item/clothing/neck/scarf/christmas";
         greyscale_colors = "#038000#960000";
     }
@@ -619,7 +620,7 @@ public partial class obj_item_clothing_neck_large_scarf : obj_item_clothing_neck
     // tg: code/modules/clothing/neck/_neck.dm:450
     public obj_item_clothing_neck_large_scarf()
     {
-        name = "large scarf";
+        name = Tt.obj_item_clothing_neck_large_scarf.Text;
         icon = Dm.resource("icons/map_icons/clothing/neck.dmi");
         icon_state = "/obj/item/clothing/neck/large_scarf";
         post_init_icon_state = "large_scarf";
@@ -639,7 +640,7 @@ public partial class obj_item_clothing_neck_large_scarf_red : obj_item_clothing_
     // tg: code/modules/clothing/neck/_neck.dm:462
     public obj_item_clothing_neck_large_scarf_red()
     {
-        name = "large red scarf";
+        name = Tt.obj_item_clothing_neck_large_scarf_red.Text;
         icon_state = "/obj/item/clothing/neck/large_scarf/red";
         greyscale_colors = "#8A2908#A06D66";
     }
@@ -652,7 +653,7 @@ public partial class obj_item_clothing_neck_large_scarf_green : obj_item_clothin
     // tg: code/modules/clothing/neck/_neck.dm:467
     public obj_item_clothing_neck_large_scarf_green()
     {
-        name = "large green scarf";
+        name = Tt.obj_item_clothing_neck_large_scarf_green.Text;
         icon_state = "/obj/item/clothing/neck/large_scarf/green";
         greyscale_colors = "#525629#888674";
     }
@@ -665,7 +666,7 @@ public partial class obj_item_clothing_neck_large_scarf_blue : obj_item_clothing
     // tg: code/modules/clothing/neck/_neck.dm:472
     public obj_item_clothing_neck_large_scarf_blue()
     {
-        name = "large blue scarf";
+        name = Tt.obj_item_clothing_neck_large_scarf_blue.Text;
         icon_state = "/obj/item/clothing/neck/large_scarf/blue";
         greyscale_colors = "#20396C#6F7F91";
     }
@@ -678,8 +679,8 @@ public partial class obj_item_clothing_neck_large_scarf_syndie : obj_item_clothi
     // tg: code/modules/clothing/neck/_neck.dm:477
     public obj_item_clothing_neck_large_scarf_syndie()
     {
-        name = "suspicious looking striped scarf";
-        desc = "Ready to operate.";
+        name = Tt.obj_item_clothing_neck_large_scarf_syndie.Text;
+        desc = Tt.obj_item_clothing_neck_large_scarf_syndie__desc.Text;
         icon_state = "/obj/item/clothing/neck/large_scarf/syndie";
         greyscale_colors = "#B40000#545350";
         armor_type = typeof(datum_armor_large_scarf_syndie);
@@ -693,7 +694,7 @@ public partial class obj_item_clothing_neck_infinity_scarf : obj_item_clothing_n
     // tg: code/modules/clothing/neck/_neck.dm:484
     public obj_item_clothing_neck_infinity_scarf()
     {
-        name = "infinity scarf";
+        name = Tt.obj_item_clothing_neck_infinity_scarf.Text;
         icon = Dm.resource("icons/map_icons/clothing/neck.dmi");
         icon_state = "/obj/item/clothing/neck/infinity_scarf";
         post_init_icon_state = "infinity_scarf";
@@ -716,8 +717,8 @@ public partial class obj_item_clothing_neck_petcollar
     // tg: code/modules/clothing/neck/_neck.dm:496
     public obj_item_clothing_neck_petcollar()
     {
-        name = "pet collar";
-        desc = "It's for pets.";
+        name = Tt.obj_item_clothing_neck_petcollar.Text;
+        desc = Tt.obj_item_clothing_neck_petcollar__desc.Text;
         icon_state = "petcollar";
     }
 }
@@ -740,7 +741,7 @@ public partial class obj_item_clothing_neck_petcollar_wearable_cyber : obj_item_
     // tg: code/modules/clothing/neck/_neck.dm:523
     public obj_item_clothing_neck_petcollar_wearable_cyber()
     {
-        desc = "You wear the tie, or you wear this. Your choice.";
+        desc = Tt.obj_item_clothing_neck_petcollar_wearable_cyber__desc.Text;
         icon_state = "petcollar_cyber";
     }
 }
@@ -756,8 +757,8 @@ public partial class obj_item_clothing_neck_necklace_dope : obj_item_clothing_ne
     // tg: code/modules/clothing/neck/_neck.dm:531
     public obj_item_clothing_neck_necklace_dope()
     {
-        name = "gold necklace";
-        desc = "Damn, it feels good to be a gangster.";
+        name = Tt.obj_item_clothing_neck_necklace_dope.Text;
+        desc = Tt.obj_item_clothing_neck_necklace_dope__desc.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "bling";
     }
@@ -773,7 +774,7 @@ public partial class obj_item_clothing_neck_necklace_dope_merchant
     // tg: code/modules/clothing/neck/_neck.dm:537
     public obj_item_clothing_neck_necklace_dope_merchant()
     {
-        desc = "Don't ask how it works, the proof is in the holochips!";
+        desc = Tt.obj_item_clothing_neck_necklace_dope_merchant__desc.Text;
     }
 }
 
@@ -789,8 +790,8 @@ public partial class obj_item_clothing_neck_necklace_pearl
     // tg: code/modules/clothing/neck/pearl.dm:6
     public obj_item_clothing_neck_necklace_pearl()
     {
-        name = "black pearl necklace";
-        desc = "A necklace of black pearls gathered from somewhere within the \"Abyss\" region of planet Moryana, a strange infusion seems to actively swirl within the tiny dark beads.";
+        name = Tt.obj_item_clothing_neck_necklace_pearl.Text;
+        desc = Tt.obj_item_clothing_neck_necklace_pearl__desc.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "beads";
         color = "#272526";
@@ -838,8 +839,8 @@ public partial class obj_item_clothing_neck_necklace_memento_mori
     // tg: code/modules/mining/lavaland/mining_loot/clothing.dm:3
     public obj_item_clothing_neck_necklace_memento_mori()
     {
-        name = "Memento Mori";
-        desc = "A mysterious pendant. An inscription on it says: \"Certain death tomorrow means certain life today.\"";
+        name = Tt.obj_item_clothing_neck_necklace_memento_mori.Text;
+        desc = Tt.obj_item_clothing_neck_necklace_memento_mori__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         icon_state = "memento_mori";
         worn_icon_state = "memento";
@@ -861,8 +862,8 @@ public partial class obj_item_clothing_neck_beads
     // tg: code/modules/clothing/neck/_neck.dm:566
     public obj_item_clothing_neck_beads()
     {
-        name = "plastic bead necklace";
-        desc = "A cheap, plastic bead necklace. Show team spirit! Collect them! Throw them away! The possibilities are endless!";
+        name = Tt.obj_item_clothing_neck_beads.Text;
+        desc = Tt.obj_item_clothing_neck_beads__desc.Text;
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         icon_state = "beads";
         color = "#ffffff";
@@ -884,8 +885,8 @@ public partial class obj_item_clothing_neck_wreath
     // tg: code/modules/clothing/neck/_neck.dm:579
     public obj_item_clothing_neck_wreath()
     {
-        name = Dm.text("\\improper watcher wreath");
-        desc = "An elaborate crown made from the twisted flesh and sinew of a watcher. Wearing it makes you feel like you have eyes in the back of your head.";
+        name = Tt.obj_item_clothing_neck_wreath.Text;
+        desc = Tt.obj_item_clothing_neck_wreath__desc.Text;
         icon_state = "watcher_wreath";
         worn_y_offset = 10;
         alternate_worn_layer = 2.3f;
@@ -907,8 +908,8 @@ public partial class obj_item_clothing_neck_wreath_icewing : obj_item_clothing_n
     // tg: code/modules/clothing/neck/_neck.dm:593
     public obj_item_clothing_neck_wreath_icewing()
     {
-        name = Dm.text("\\improper icewing wreath");
-        desc = "An elaborate crown made from the twisted flesh and sinew of an icewing watcher. You feel shivers down your spine just from being near it.";
+        name = Tt.obj_item_clothing_neck_wreath_icewing.Text;
+        desc = Tt.obj_item_clothing_neck_wreath_icewing__desc.Text;
         icon_state = "icewing_wreath";
     }
 
@@ -927,8 +928,8 @@ public partial class obj_item_clothing_neck_wreath_magmawing : obj_item_clothing
     // tg: code/modules/clothing/neck/_neck.dm:599
     public obj_item_clothing_neck_wreath_magmawing()
     {
-        name = Dm.text("\\improper magmawing wreath");
-        desc = "An elaborate crown made from the twisted flesh and sinew of an magmawing watcher. Wearing it sets your heart and skin ablaze.";
+        name = Tt.obj_item_clothing_neck_wreath_magmawing.Text;
+        desc = Tt.obj_item_clothing_neck_wreath_magmawing__desc.Text;
         icon_state = "magmawing_wreath";
     }
 
@@ -950,8 +951,8 @@ public partial class obj_item_clothing_neck_collar_bomb
     // tg: code/modules/clothing/neck/collar_bomb.dm:3
     public obj_item_clothing_neck_collar_bomb()
     {
-        name = "collar bomb";
-        desc = "A cumbersome collar of some sort, filled with just enough explosive to rip one's head off... at least that's what it reads on the front tag.";
+        name = Tt.obj_item_clothing_neck_collar_bomb.Text;
+        desc = Tt.obj_item_clothing_neck_collar_bomb__desc.Text;
         icon_state = "collar_bomb";
         icon = Dm.resource("icons/obj/clothing/neck.dmi");
         inhand_icon_state = "reverse_bear_trap";
@@ -970,8 +971,8 @@ public partial class obj_item_clothing_neck_cloak
     // tg: code/modules/clothing/suits/cloaks.dm:4
     public obj_item_clothing_neck_cloak()
     {
-        name = "brown cloak";
-        desc = "It's a cape that can be worn around your neck.";
+        name = Tt.obj_item_clothing_neck_cloak.Text;
+        desc = Tt.obj_item_clothing_neck_cloak__desc.Text;
         icon = Dm.resource("icons/obj/clothing/cloaks.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/neck.dmi");
         icon_state = "qmcloak";
@@ -992,8 +993,8 @@ public partial class obj_item_clothing_neck_cloak_hos : obj_item_clothing_neck_c
     // tg: code/modules/clothing/suits/cloaks.dm:26
     public obj_item_clothing_neck_cloak_hos()
     {
-        name = "head of security's cloak";
-        desc = "Worn by Securistan, ruling the station with an iron fist.";
+        name = Tt.obj_item_clothing_neck_cloak_hos.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_hos__desc.Text;
         icon_state = "hoscloak";
     }
 }
@@ -1005,8 +1006,8 @@ public partial class obj_item_clothing_neck_cloak_qm : obj_item_clothing_neck_cl
     // tg: code/modules/clothing/suits/cloaks.dm:31
     public obj_item_clothing_neck_cloak_qm()
     {
-        name = "quartermaster's cloak";
-        desc = "Worn by Cargonia, supplying the station with the necessary tools for survival.";
+        name = Tt.obj_item_clothing_neck_cloak_qm.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_qm__desc.Text;
     }
 }
 
@@ -1017,8 +1018,8 @@ public partial class obj_item_clothing_neck_cloak_cmo : obj_item_clothing_neck_c
     // tg: code/modules/clothing/suits/cloaks.dm:35
     public obj_item_clothing_neck_cloak_cmo()
     {
-        name = "chief medical officer's cloak";
-        desc = "Worn by Meditopia, the valiant men and women keeping pestilence at bay.";
+        name = Tt.obj_item_clothing_neck_cloak_cmo.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_cmo__desc.Text;
         icon_state = "cmocloak";
     }
 }
@@ -1030,8 +1031,8 @@ public partial class obj_item_clothing_neck_cloak_ce : obj_item_clothing_neck_cl
     // tg: code/modules/clothing/suits/cloaks.dm:40
     public obj_item_clothing_neck_cloak_ce()
     {
-        name = "chief engineer's cloak";
-        desc = "Worn by Engitopia, wielders of an unlimited power.";
+        name = Tt.obj_item_clothing_neck_cloak_ce.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_ce__desc.Text;
         icon_state = "cecloak";
         resistance_flags = 2;
     }
@@ -1044,8 +1045,8 @@ public partial class obj_item_clothing_neck_cloak_rd : obj_item_clothing_neck_cl
     // tg: code/modules/clothing/suits/cloaks.dm:46
     public obj_item_clothing_neck_cloak_rd()
     {
-        name = "research director's cloak";
-        desc = "Worn by Sciencia, thaumaturges and researchers of the universe.";
+        name = Tt.obj_item_clothing_neck_cloak_rd.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_rd__desc.Text;
         icon_state = "rdcloak";
     }
 }
@@ -1057,8 +1058,8 @@ public partial class obj_item_clothing_neck_cloak_cap : obj_item_clothing_neck_c
     // tg: code/modules/clothing/suits/cloaks.dm:51
     public obj_item_clothing_neck_cloak_cap()
     {
-        name = "captain's cloak";
-        desc = "Worn by the commander of Space Station 13.";
+        name = Tt.obj_item_clothing_neck_cloak_cap.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_cap__desc.Text;
         icon_state = "capcloak";
     }
 }
@@ -1070,8 +1071,8 @@ public partial class obj_item_clothing_neck_cloak_hop : obj_item_clothing_neck_c
     // tg: code/modules/clothing/suits/cloaks.dm:56
     public obj_item_clothing_neck_cloak_hop()
     {
-        name = "head of personnel's cloak";
-        desc = "Worn by the Head of Personnel. It smells faintly of bureaucracy.";
+        name = Tt.obj_item_clothing_neck_cloak_hop.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_hop__desc.Text;
         icon_state = "hopcloak";
     }
 }
@@ -1097,8 +1098,8 @@ public partial class obj_item_clothing_neck_cloak_skill_reward_gaming : obj_item
     // tg: code/modules/clothing/suits/cloaks.dm:70
     public obj_item_clothing_neck_cloak_skill_reward_gaming()
     {
-        name = "legendary gamer's cloak";
-        desc = "Worn by the most skilled professional gamers on the station, this legendary cloak is only attainable by achieving true gaming enlightenment. This status symbol represents the awesome might of a being of focus, commitment, and sheer fucking will. Something casual gamers will never begin to understand.";
+        name = Tt.obj_item_clothing_neck_cloak_skill_reward_gaming.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_skill_reward_gaming__desc.Text;
         icon_state = "gamercloak";
         associated_skill_path = typeof(datum_skill_gaming);
     }
@@ -1111,8 +1112,8 @@ public partial class obj_item_clothing_neck_cloak_skill_reward_cleaning : obj_it
     // tg: code/modules/clothing/suits/cloaks.dm:76
     public obj_item_clothing_neck_cloak_skill_reward_cleaning()
     {
-        name = "legendary cleaner's cloak";
-        desc = "Worn by the most skilled custodians, this legendary cloak is only attainable by achieving janitorial enlightenment. This status symbol represents a being not only extensively trained in grime combat, but one who is willing to use an entire arsenal of cleaning supplies to its full extent to wipe grime's miserable ass off the face of the station.";
+        name = Tt.obj_item_clothing_neck_cloak_skill_reward_cleaning.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_skill_reward_cleaning__desc.Text;
         icon_state = "cleanercloak";
         associated_skill_path = typeof(datum_skill_cleaning);
     }
@@ -1125,8 +1126,8 @@ public partial class obj_item_clothing_neck_cloak_skill_reward_mining : obj_item
     // tg: code/modules/clothing/suits/cloaks.dm:82
     public obj_item_clothing_neck_cloak_skill_reward_mining()
     {
-        name = "legendary miner's cloak";
-        desc = "Worn by the most skilled miners, this legendary cloak is only attainable by achieving true mineral enlightenment. This status symbol represents a being who has forgotten more about rocks than most miners will ever know, a being who has moved mountains and filled valleys.";
+        name = Tt.obj_item_clothing_neck_cloak_skill_reward_mining.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_skill_reward_mining__desc.Text;
         icon_state = "minercloak";
         associated_skill_path = typeof(datum_skill_mining);
     }
@@ -1139,8 +1140,8 @@ public partial class obj_item_clothing_neck_cloak_skill_reward_playing : obj_ite
     // tg: code/modules/clothing/suits/cloaks.dm:88
     public obj_item_clothing_neck_cloak_skill_reward_playing()
     {
-        name = "legendary veteran's cloak";
-        desc = "Worn by the wisest of veteran employees, this legendary cloak is only attainable by maintaining a living employment agreement with Nanotrasen for over <b>five thousand hours</b>. This status symbol represents a being is better than you in nearly every quantifiable way, simple as that.";
+        name = Tt.obj_item_clothing_neck_cloak_skill_reward_playing.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_skill_reward_playing__desc.Text;
         icon_state = "playercloak";
         element_type = typeof(datum_element_skill_reward_veteran);
     }
@@ -1153,8 +1154,8 @@ public partial class obj_item_clothing_neck_cloak_herald_cloak
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/herald.dm:264
     public obj_item_clothing_neck_cloak_herald_cloak()
     {
-        name = "cloak of the prophet";
-        desc = "A cloak which protects you from the heresy of the world.";
+        name = Tt.obj_item_clothing_neck_cloak_herald_cloak.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_herald_cloak__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/elite_trophies.dmi");
         icon_state = "herald_cloak";
         body_parts_covered = 387;
@@ -1171,8 +1172,8 @@ public partial class obj_item_clothing_neck_cloak_wolf_coat
     // tg: code/modules/spells/spell_types/shapeshift/wolf.dm:12
     public obj_item_clothing_neck_cloak_wolf_coat()
     {
-        name = "wolf pelt cloak";
-        desc = "A cloak made of very lively wolf fur, feels warm to touch.";
+        name = Tt.obj_item_clothing_neck_cloak_wolf_coat.Text;
+        desc = Tt.obj_item_clothing_neck_cloak_wolf_coat__desc.Text;
         icon_state = "icecloak";
         icon = Dm.resource("icons/obj/clothing/cloaks.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/neck.dmi");
@@ -1191,8 +1192,8 @@ public partial class obj_item_clothing_neck_mod
     // tg: code/modules/mod/mod_clothes.dm:170
     public obj_item_clothing_neck_mod()
     {
-        name = Dm.text("\\improper MOD tie");
-        desc = "An tie for a MODsuit.";
+        name = Tt.obj_item_clothing_neck_mod.Text;
+        desc = Tt.obj_item_clothing_neck_mod__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_clothing.dmi");
         icon_state = "standard-tie";
         base_icon_state = "tie";
@@ -1217,8 +1218,8 @@ public partial class obj_item_clothing_neck_link_scryer
     // tg: code/modules/mod/mod_link.dm:142
     public obj_item_clothing_neck_link_scryer()
     {
-        name = Dm.text("\\improper MODlink scryer");
-        desc = "An intricate piece of machinery that creates a holographic video call with another MODlink-compatible device. Essentially a video necklace.";
+        name = Tt.obj_item_clothing_neck_link_scryer.Text;
+        desc = Tt.obj_item_clothing_neck_link_scryer__desc.Text;
         icon_state = "modlink";
     }
 

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class datum_tgs_http_result : datum
 [DmPath("/datum/tgs_chat_command"), DmGeneratedOnly, DmInert]
 public partial class datum_tgs_chat_command : datum
 {
-    public string name = ""; // tg: code/__DEFINES/tgs.dm:333
+    public string name = Tt.datum_tgs_chat_command.Text; // tg: code/__DEFINES/tgs.dm:333
     public string help_text = ""; // tg: code/__DEFINES/tgs.dm:335
     public float admin_only = 0; // tg: code/__DEFINES/tgs.dm:337
     public Type ignore_type; // tg: code/__DEFINES/tgs.dm:339
@@ -113,7 +114,7 @@ public partial class datum_tgs_chat_command_reload_admins : datum_tgs_chat_comma
     // tg: code/modules/admin/chat_commands.dm:3
     public datum_tgs_chat_command_reload_admins()
     {
-        name = "reload_admins";
+        name = Tt.datum_tgs_chat_command_reload_admins.Text;
         help_text = "Forces the server to reload admins.";
         admin_only = 1;
     }
@@ -140,7 +141,7 @@ public partial class datum_tgs_chat_command_validated_ahelp : datum_tgs_chat_com
     // tg: code/modules/admin/chat_commands.dm:56
     public datum_tgs_chat_command_validated_ahelp()
     {
-        name = "ahelp";
+        name = Tt.datum_tgs_chat_command_validated_ahelp.Text;
         help_text = "<ckey|ticket #> <message|ticket <close|resolve|icissue|reject|reopen <ticket #>|list>>";
         admin_only = 1;
         required_rights = 2;
@@ -154,7 +155,7 @@ public partial class datum_tgs_chat_command_validated_namecheck : datum_tgs_chat
     // tg: code/modules/admin/chat_commands.dm:77
     public datum_tgs_chat_command_validated_namecheck()
     {
-        name = "namecheck";
+        name = Tt.datum_tgs_chat_command_validated_namecheck.Text;
         help_text = "Returns info on the specified target";
         admin_only = 1;
         required_rights = 2;
@@ -168,7 +169,7 @@ public partial class datum_tgs_chat_command_validated_adminwho : datum_tgs_chat_
     // tg: code/modules/admin/chat_commands.dm:91
     public datum_tgs_chat_command_validated_adminwho()
     {
-        name = "adminwho";
+        name = Tt.datum_tgs_chat_command_validated_adminwho.Text;
         help_text = "Lists administrators currently on the server";
         admin_only = 1;
         required_rights = 0;
@@ -182,7 +183,7 @@ public partial class datum_tgs_chat_command_validated_sdql : datum_tgs_chat_comm
     // tg: code/modules/admin/chat_commands.dm:100
     public datum_tgs_chat_command_validated_sdql()
     {
-        name = "sdql";
+        name = Tt.datum_tgs_chat_command_validated_sdql.Text;
         help_text = "Runs an SDQL query";
         admin_only = 1;
         required_rights = 32;
@@ -196,7 +197,7 @@ public partial class datum_tgs_chat_command_validated_tgsstatus : datum_tgs_chat
     // tg: code/modules/admin/chat_commands.dm:114
     public datum_tgs_chat_command_validated_tgsstatus()
     {
-        name = "status";
+        name = Tt.datum_tgs_chat_command_validated_tgsstatus.Text;
         help_text = "Gets the admincount, playercount, gamemode, and true game mode of the server";
         admin_only = 1;
         required_rights = 2;
@@ -210,7 +211,7 @@ public partial class datum_tgs_chat_command_tgscheck : datum_tgs_chat_command
     // tg: code/modules/discord/tgs_commands.dm:2
     public datum_tgs_chat_command_tgscheck()
     {
-        name = "check";
+        name = Tt.datum_tgs_chat_command_tgscheck.Text;
         help_text = "Gets the playercount, gamemode, and address of the server";
     }
 }
@@ -222,7 +223,7 @@ public partial class datum_tgs_chat_command_gameversion : datum_tgs_chat_command
     // tg: code/modules/discord/tgs_commands.dm:10
     public datum_tgs_chat_command_gameversion()
     {
-        name = "gameversion";
+        name = Tt.datum_tgs_chat_command_gameversion.Text;
         help_text = "Gets the version details from the show-server-revision verb, basically";
     }
 }
@@ -234,7 +235,7 @@ public partial class datum_tgs_chat_command_notify : datum_tgs_chat_command
     // tg: code/modules/discord/tgs_commands.dm:37
     public datum_tgs_chat_command_notify()
     {
-        name = "notify";
+        name = Tt.datum_tgs_chat_command_notify.Text;
         help_text = "Pings the invoker when the round ends";
     }
 }
@@ -432,8 +433,8 @@ public partial class datum_disease
     public float disease_flags = 7; // tg: code/datums/diseases/_disease.dm:4
     public float spread_flags = 56; // tg: code/datums/diseases/_disease.dm:5
     public string form = "Virus"; // tg: code/datums/diseases/_disease.dm:10
-    public string name = "No disease"; // tg: code/datums/diseases/_disease.dm:12
-    public string desc = ""; // tg: code/datums/diseases/_disease.dm:14
+    public string name = Tt.datum_disease.Text; // tg: code/datums/diseases/_disease.dm:12
+    public string desc = Tt.datum_disease__desc.Text; // tg: code/datums/diseases/_disease.dm:14
     public string agent = "Unknown"; // tg: code/datums/diseases/_disease.dm:16
     public string spread_text = ""; // tg: code/datums/diseases/_disease.dm:19
     public object cure_text = ""; // tg: code/datums/diseases/_disease.dm:21
@@ -485,8 +486,8 @@ public partial class datum_disease_advance
     // tg: code/datums/diseases/advance/advance.dm:20
     public datum_disease_advance()
     {
-        name = "Unknown";
-        desc = "An engineered disease which can contain a multitude of symptoms.";
+        name = Tt.datum_disease_advance.Text;
+        desc = Tt.datum_disease_advance__desc.Text;
         form = "Advanced Disease";
         agent = "advance microbes";
         max_stages = 5;
@@ -534,7 +535,7 @@ public partial class datum_disease_advance_random
     // tg: code/datums/diseases/advance/presets.dm:21
     public datum_disease_advance_random()
     {
-        name = "Experimental Disease";
+        name = Tt.datum_disease_advance_random.Text;
         copy_type = typeof(datum_disease_advance);
     }
 }
@@ -546,7 +547,7 @@ public partial class datum_disease_advance_random_event
     // tg: code/modules/events/disease_outbreak.dm:306
     public datum_disease_advance_random_event()
     {
-        name = "Event Disease";
+        name = Tt.datum_disease_advance_random_event.Text;
         copy_type = typeof(datum_disease_advance);
     }
 }
@@ -563,13 +564,13 @@ public partial class datum_disease_adrenal_crisis
     public datum_disease_adrenal_crisis()
     {
         form = "Condition";
-        name = "Adrenal Crisis";
+        name = Tt.datum_disease_adrenal_crisis.Text;
         max_stages = 2;
         cure_text = "Trauma (Adrenaline / \"Determination\")";
         cure_chance = 10;
         agent = "Kronkaine Abuse";
         spreading_modifier = 1;
-        desc = "A rare condition caused by continued abuse of Kronkaine. If left untreated the subject will suffer from lethargy, dizziness and periodic loss of consciousness.";
+        desc = Tt.datum_disease_adrenal_crisis__desc.Text;
         severity = "Medium";
         spread_flags = 2;
         spread_text = "None";
@@ -594,8 +595,8 @@ public partial class datum_disease_anaphylaxis
     public datum_disease_anaphylaxis()
     {
         form = "Condition";
-        name = "Anaphylaxis";
-        desc = "Patient is undergoing a life-threatening allergic reaction and will die if not treated.";
+        name = Tt.datum_disease_anaphylaxis.Text;
+        desc = Tt.datum_disease_anaphylaxis__desc.Text;
         max_stages = 3;
         cure_text = "Epinephrine";
         cure_chance = 20;
@@ -625,14 +626,14 @@ public partial class datum_disease_anxiety
     // tg: code/datums/diseases/anxiety.dm:2
     public datum_disease_anxiety()
     {
-        name = "Severe Anxiety";
+        name = Tt.datum_disease_anxiety.Text;
         form = "Condition";
         max_stages = 4;
         spread_text = "Skin contact";
         spread_flags = 28;
         cure_text = "Ethanol (Liquid Courage)";
         agent = "Excess Lepidopticides";
-        desc = "A well documented condition leading to 'butterflies in the stomach' in a literal sense, which are often regurgitated.";
+        desc = Tt.datum_disease_anxiety__desc.Text;
         severity = "Minor";
     }
 
@@ -663,8 +664,8 @@ public partial class datum_disease_asthma_attack
     public datum_disease_asthma_attack()
     {
         form = "Bronchitis";
-        name = "Asthma attack";
-        desc = "Subject is undergoing a autoimmune response which threatens to close the esophagus and halt all respiration, leading to death. Minor asthma attacks may disappear on their own, but all are dangerous.";
+        name = Tt.datum_disease_asthma_attack.Text;
+        desc = Tt.datum_disease_asthma_attack__desc.Text;
         cure_text = "Albuterol or surgical intervention";
         agent = "Inflammatory";
         spread_flags = 2;
@@ -789,14 +790,14 @@ public partial class datum_disease_beesease
     // tg: code/datums/diseases/beesease.dm:2
     public datum_disease_beesease()
     {
-        name = "Beesease";
+        name = Tt.datum_disease_beesease.Text;
         form = "Parasite";
         max_stages = 4;
         spread_text = "Skin contact";
         spread_flags = 28;
         cure_text = "Sugar";
         agent = "Apidae Infection";
-        desc = "A strange disease that leads to the gestation of bees in the subject's stomach, which are often regurgitated.";
+        desc = Tt.datum_disease_beesease__desc.Text;
         severity = "Medium";
         infectable_biotypes = 9;
     }
@@ -817,14 +818,14 @@ public partial class datum_disease_brainrot
     // tg: code/datums/diseases/brainrot.dm:2
     public datum_disease_brainrot()
     {
-        name = "Brainrot";
+        name = Tt.datum_disease_brainrot.Text;
         max_stages = 4;
         spread_text = "Skin contact";
         spread_flags = 28;
         cure_text = "Mannitol";
         agent = "Cryptococcus Cosmosis";
         cure_chance = 7.5f;
-        desc = "A disease which targets brain cells, leading to brain fog - though it is otherwise non-lethal.";
+        desc = Tt.datum_disease_brainrot__desc.Text;
         required_organ = "brain";
         severity = "Harmful";
         bypasses_immunity = 1;
@@ -846,7 +847,7 @@ public partial class datum_disease_chronic_illness
     // tg: code/datums/diseases/chronic_illness.dm:2
     public datum_disease_chronic_illness()
     {
-        name = "Hereditary Manifold Sickness";
+        name = Tt.datum_disease_chronic_illness.Text;
         max_stages = 5;
         spread_text = "None";
         spread_flags = 2;
@@ -857,7 +858,7 @@ public partial class datum_disease_chronic_illness
         cure_text = "Abated by Sansufentanyl";
         infectivity = 0;
         agent = "Quantum Entanglement";
-        desc = "A disease discovered in an Interdyne laboratory caused by subjection to timestream correction technology. It is completely uncurable - though it can be treated to reverse its progression - and non-contagious. If left untreated the subject will suffer from a variety of symptoms, including but not limited to dizziness, nausea, heart palpitations, and in the final stages, death.";
+        desc = Tt.datum_disease_chronic_illness__desc.Text;
         severity = "Uncurable";
         bypasses_immunity = 1;
     }
@@ -878,8 +879,8 @@ public partial class datum_disease_cold
     // tg: code/datums/diseases/cold.dm:2
     public datum_disease_cold()
     {
-        name = "The Cold";
-        desc = "A common, mildly annoying contagion. If left untreated the subject will contract the flu.";
+        name = Tt.datum_disease_cold.Text;
+        desc = Tt.datum_disease_cold__desc.Text;
         max_stages = 3;
         cure_text = "Spaceacillin or rest";
         agent = "XY-rhinovirus";
@@ -905,13 +906,13 @@ public partial class datum_disease_cold9
     // tg: code/datums/diseases/cold9.dm:2
     public datum_disease_cold9()
     {
-        name = "The Cold";
+        name = Tt.datum_disease_cold9.Text;
         max_stages = 3;
         spread_text = "Skin contact";
         spread_flags = 28;
         cure_text = "Spaceacillin or common Cold antibodies";
         agent = "ICE9-rhinovirus";
-        desc = "An adaption of the common cold, slightly more dangerous in nature. If left untreated the subject will slow, as if partly frozen.";
+        desc = Tt.datum_disease_cold9__desc.Text;
         severity = "Harmful";
         required_organ = "lungs";
     }
@@ -932,8 +933,8 @@ public partial class datum_disease_death_sandwich_poisoning
     // tg: code/datums/diseases/death_sandwich_poisoning.dm:2
     public datum_disease_death_sandwich_poisoning()
     {
-        name = "Death Sandwich Poisoning";
-        desc = "If left untreated the subject will ultimately perish.";
+        name = Tt.datum_disease_death_sandwich_poisoning.Text;
+        desc = Tt.datum_disease_death_sandwich_poisoning__desc.Text;
         form = "Condition";
         max_stages = 3;
         cure_text = "Anacea";
@@ -965,12 +966,12 @@ public partial class datum_disease_decloning
     public datum_disease_decloning()
     {
         form = "Virus";
-        name = "Cellular Degeneration";
+        name = Tt.datum_disease_decloning.Text;
         max_stages = 5;
         stage_prob = 0.5f;
         cure_text = "Rezadone, abated by Mutadone, or death";
         agent = "Severe Genetic Damage";
-        desc = "If left untreated the subject will [REDACTED]!";
+        desc = Tt.datum_disease_decloning__desc.Text;
         severity = "Dangerous!";
         spread_flags = 2;
         spread_text = "None";
@@ -997,14 +998,14 @@ public partial class datum_disease_dnaspread
     // tg: code/datums/diseases/dna_spread.dm:2
     public datum_disease_dnaspread()
     {
-        name = "Space Retrovirus";
+        name = Tt.datum_disease_dnaspread.Text;
         max_stages = 4;
         spread_text = "Skin contact";
         spread_flags = 28;
         cure_text = "Mutadone";
         disease_flags = 7;
         agent = "S4E1 Retrovirus";
-        desc = "A disease which transplants the genetic code of the initial vector into new hosts. While patient zero will be asymptomatic, all subsequent hosts will shows symptoms similar to that of a common cold or flu - until eventually transforming into a genetic copy of patient zero.";
+        desc = Tt.datum_disease_dnaspread__desc.Text;
         severity = "Medium";
         bypasses_immunity = 1;
     }
@@ -1025,8 +1026,8 @@ public partial class datum_disease_fake_gbs
     // tg: code/datums/diseases/fake_gbs.dm:2
     public datum_disease_fake_gbs()
     {
-        name = "GBS";
-        desc = "An extremely rare and dangerous disease that has been researched little due to its potentially apocalyptic nature.";
+        name = Tt.datum_disease_fake_gbs.Text;
+        desc = Tt.datum_disease_fake_gbs__desc.Text;
         max_stages = 5;
         spread_text = "Skin contact";
         spread_flags = 28;
@@ -1052,14 +1053,14 @@ public partial class datum_disease_flu
     // tg: code/datums/diseases/flu.dm:2
     public datum_disease_flu()
     {
-        name = "The Flu";
+        name = Tt.datum_disease_flu.Text;
         max_stages = 3;
         spread_text = "Airborne";
         cure_text = "Spaceacillin, abated by rest";
         cure_chance = 5;
         agent = "H13N1 Flu Virion";
         spreading_modifier = 0.75f;
-        desc = "A common, mildly annoying contagion. If left untreated the subject will feel quite unwell.";
+        desc = Tt.datum_disease_flu__desc.Text;
         severity = "Minor";
         required_organ = "lungs";
     }
@@ -1080,14 +1081,14 @@ public partial class datum_disease_fluspanish
     // tg: code/datums/diseases/fluspanish.dm:2
     public datum_disease_fluspanish()
     {
-        name = "Spanish inquisition Flu";
+        name = Tt.datum_disease_fluspanish.Text;
         max_stages = 3;
         spread_text = "Airborne";
         cure_text = "Spaceacillin or common Flu antibodies";
         cure_chance = 5;
         agent = "1nqu1s1t10n Flu Virion";
         spreading_modifier = 0.75f;
-        desc = "An adaptation of the common flu, slightly more dangerous in nature. If left untreated the subject will burn to death for being a heretic.";
+        desc = Tt.datum_disease_fluspanish__desc.Text;
         severity = "Dangerous";
         required_organ = "lungs";
     }
@@ -1108,8 +1109,8 @@ public partial class datum_disease_gastrolosis
     // tg: code/datums/diseases/gastrolisis.dm:2
     public datum_disease_gastrolosis()
     {
-        name = "Invasive Gastrolosis";
-        desc = "A bizarre disease that causes the host to grow snail-like features, eventually turning into a human-snail hybrid.";
+        name = Tt.datum_disease_gastrolosis.Text;
+        desc = Tt.datum_disease_gastrolosis__desc.Text;
         max_stages = 4;
         spread_text = "None";
         spread_flags = 1;
@@ -1136,8 +1137,8 @@ public partial class datum_disease_gbs
     // tg: code/datums/diseases/gbs.dm:2
     public datum_disease_gbs()
     {
-        name = "GBS";
-        desc = "An extremely rare and dangerous disease that has been researched little due to its potentially apocalyptic nature.";
+        name = Tt.datum_disease_gbs.Text;
+        desc = Tt.datum_disease_gbs__desc.Text;
         max_stages = 4;
         spread_text = "Skin contact";
         spread_flags = 28;
@@ -1166,7 +1167,7 @@ public partial class datum_disease_gbs_no_transmission : datum_disease_gbs
     // tg: code/datums/diseases/gbs.dm:39
     public datum_disease_gbs_no_transmission()
     {
-        name = "Non-Transmissible GBS";
+        name = Tt.datum_disease_gbs_no_transmission.Text;
         spread_text = "Skin contact";
         spread_flags = 2;
         spreading_modifier = 0;
@@ -1180,14 +1181,14 @@ public partial class datum_disease_magnitis
     // tg: code/datums/diseases/magnitis.dm:2
     public datum_disease_magnitis()
     {
-        name = "Magnitis";
+        name = Tt.datum_disease_magnitis.Text;
         max_stages = 4;
         spread_text = "Airborne";
         cure_text = typeof(datum_reagent_iron);
         agent = "Fukkos Miracos";
         disease_flags = 7;
         spreading_modifier = 0.75f;
-        desc = "This disease disrupts the magnetic field of the subjects body, making it act as if a powerful magnet. Injections of iron will help stabilize the field.";
+        desc = Tt.datum_disease_magnitis__desc.Text;
         severity = "Medium";
         infectable_biotypes = 5;
         bypasses_immunity = 1;
@@ -1211,13 +1212,13 @@ public partial class datum_disease_parasite
     public datum_disease_parasite()
     {
         form = "Parasite";
-        name = "Parasitic Infection";
+        name = Tt.datum_disease_parasite.Text;
         max_stages = 4;
         cure_text = "Surgical removal of the liver";
         agent = "Food-bourne Parasite";
         spread_text = "None";
         spreading_modifier = 1;
-        desc = "An unknown parasite, likely entering the body via improperly prepared food, has infected the subject's liver. If left untreated the subject will passively lose nutrients, and eventually lose their liver.";
+        desc = Tt.datum_disease_parasite__desc.Text;
         severity = "Harmful";
         disease_flags = 6;
         spread_flags = 2;
@@ -1243,7 +1244,7 @@ public partial class datum_disease_parrot_possession
     // tg: code/datums/diseases/parrotpossession.dm:2
     public datum_disease_parrot_possession()
     {
-        name = "Parrot Possession";
+        name = Tt.datum_disease_parrot_possession.Text;
         max_stages = 1;
         spread_text = "None";
         spread_flags = 1;
@@ -1251,7 +1252,7 @@ public partial class datum_disease_parrot_possession
         cure_text = "Holy Water";
         cure_chance = 10;
         agent = "Avian Vengence";
-        desc = "Subject is possessed by the vengeful spirit of a parrot. Call the Chaplain.";
+        desc = Tt.datum_disease_parrot_possession__desc.Text;
         severity = "Medium";
         infectable_biotypes = 15;
         bypasses_immunity = 1;
@@ -1273,14 +1274,14 @@ public partial class datum_disease_pierrot_throat
     // tg: code/datums/diseases/pierrot_throat.dm:2
     public datum_disease_pierrot_throat()
     {
-        name = "Pierrot's Throat";
+        name = Tt.datum_disease_pierrot_throat.Text;
         max_stages = 4;
         spread_text = "Airborne";
         cure_text = "Banana products, especially banana bread.";
         cure_chance = 50;
         agent = "H0NI<42 Virus";
         spreading_modifier = 0.75f;
-        desc = "A strange virus rumored to originate from unwashed clown costumes. If left untreated the subject's vocal cords will be affected, likely driving others to insanity.";
+        desc = Tt.datum_disease_pierrot_throat__desc.Text;
         severity = "Medium";
         required_organ = "tongue";
     }
@@ -1303,14 +1304,14 @@ public partial class datum_disease_dna_retrovirus
     // tg: code/datums/diseases/retrovirus.dm:2
     public datum_disease_dna_retrovirus()
     {
-        name = "Retrovirus";
+        name = Tt.datum_disease_dna_retrovirus.Text;
         max_stages = 4;
         spread_text = "Contact";
         spread_flags = 28;
         cure_text = "Mutadone or rest";
         cure_chance = 3;
         agent = "Virus";
-        desc = "A DNA-altering retrovirus that scrambles the structural and unique enzymes of a host constantly.";
+        desc = Tt.datum_disease_dna_retrovirus__desc.Text;
         severity = "Harmful";
         spreading_modifier = 0.4f;
         stage_prob = 1;
@@ -1332,8 +1333,8 @@ public partial class datum_disease_rhumba_beat
     // tg: code/datums/diseases/rhumba_beat.dm:2
     public datum_disease_rhumba_beat()
     {
-        name = "The Rhumba Beat";
-        desc = "They call me Cuban Pete - I'm the king of the Rumba Beat - When I play the maracas I go chick-chicky-boom, chick-chicky-boom.";
+        name = Tt.datum_disease_rhumba_beat.Text;
+        desc = Tt.datum_disease_rhumba_beat__desc.Text;
         max_stages = 5;
         spread_text = "Skin contact";
         spread_flags = 28;
@@ -1371,7 +1372,7 @@ public partial class datum_disease_transformation
     public datum_disease_transformation()
     {
         abstract_type = typeof(datum_disease_transformation);
-        name = "Transformation";
+        name = Tt.datum_disease_transformation.Text;
         max_stages = 5;
         spread_text = "None";
         spread_flags = 1;
@@ -1404,14 +1405,14 @@ public partial class datum_disease_transformation_jungle_flu
     // tg: code/datums/diseases/transformation.dm:102
     public datum_disease_transformation_jungle_flu()
     {
-        name = "Jungle Flu";
+        name = Tt.datum_disease_transformation_jungle_flu.Text;
         cure_text = "Death";
         spread_text = "Unknown";
         spread_flags = 2;
         spreading_modifier = 1;
         cure_chance = 0.5f;
         disease_flags = 6;
-        desc = "A neutered but still dangerous descendent of the ancient \"Jungle Fever\", victims will eventually genetically backtrack into a primate. Luckily, once turned the new monkey will not gain the rabies-like rage of the fever.";
+        desc = Tt.datum_disease_transformation_jungle_flu__desc.Text;
         severity = "BIOHAZARD";
         stage_prob = 2;
         visibility_flags = 0;
@@ -1440,11 +1441,11 @@ public partial class datum_disease_transformation_robot
     // tg: code/datums/diseases/transformation.dm:151
     public datum_disease_transformation_robot()
     {
-        name = "Robotic Transformation";
+        name = Tt.datum_disease_transformation_robot.Text;
         cure_text = "Copper";
         cure_chance = 2.5f;
         agent = "R2D2 Nanomachines";
-        desc = "This disease, actually acute nanomachine infection, converts the victim into a cyborg.";
+        desc = Tt.datum_disease_transformation_robot__desc.Text;
         severity = "BIOHAZARD";
         visibility_flags = 0;
         new_form = typeof(mob_living_silicon_robot);
@@ -1472,11 +1473,11 @@ public partial class datum_disease_transformation_xeno
     // tg: code/datums/diseases/transformation.dm:191
     public datum_disease_transformation_xeno()
     {
-        name = "Xenomorph Transformation";
+        name = Tt.datum_disease_transformation_xeno.Text;
         cure_text = "Spaceacillin & Glycerol";
         cure_chance = 2.5f;
         agent = "Rip-LEY Alien Microbes";
-        desc = "This disease changes the victim into a xenomorph.";
+        desc = Tt.datum_disease_transformation_xeno__desc.Text;
         severity = "BIOHAZARD";
         visibility_flags = 0;
         new_form = typeof(mob_living_carbon_alien_adult_hunter);
@@ -1503,11 +1504,11 @@ public partial class datum_disease_transformation_slime
     // tg: code/datums/diseases/transformation.dm:232
     public datum_disease_transformation_slime()
     {
-        name = "Advanced Mutation Transformation";
+        name = Tt.datum_disease_transformation_slime.Text;
         cure_text = "Frost Oil";
         cure_chance = 55;
         agent = "Advanced Mutation Toxin";
-        desc = "This highly concentrated extract converts anything into more of itself.";
+        desc = Tt.datum_disease_transformation_slime__desc.Text;
         severity = "BIOHAZARD";
         visibility_flags = 0;
         new_form = typeof(mob_living_basic_slime);
@@ -1533,10 +1534,10 @@ public partial class datum_disease_transformation_corgi
     // tg: code/datums/diseases/transformation.dm:271
     public datum_disease_transformation_corgi()
     {
-        name = "The Barkening";
+        name = Tt.datum_disease_transformation_corgi.Text;
         cure_text = "Death";
         agent = "Fell Doge Majicks";
-        desc = "This disease transforms the victim into a corgi.";
+        desc = Tt.datum_disease_transformation_corgi__desc.Text;
         severity = "BIOHAZARD";
         visibility_flags = 0;
         new_form = typeof(mob_living_basic_pet_dog_corgi);
@@ -1562,10 +1563,10 @@ public partial class datum_disease_transformation_morph : datum_disease_transfor
     // tg: code/datums/diseases/transformation.dm:300
     public datum_disease_transformation_morph()
     {
-        name = "Gluttony's Blessing";
+        name = Tt.datum_disease_transformation_morph.Text;
         cure_text = "Nothing";
         agent = "Gluttony's Blessing";
-        desc = "A 'gift' from somewhere terrible.";
+        desc = Tt.datum_disease_transformation_morph__desc.Text;
         stage_prob = 10;
         severity = "BIOHAZARD";
         visibility_flags = 0;
@@ -1594,12 +1595,12 @@ public partial class datum_disease_transformation_gondola
     // tg: code/datums/diseases/transformation.dm:318
     public datum_disease_transformation_gondola()
     {
-        name = "Gondola Transformation";
+        name = Tt.datum_disease_transformation_gondola.Text;
         cure_text = "Condensed Capsaicin (not applied via vapor)";
         cure_chance = 55;
         stage_prob = 2.5f;
         agent = "Tranquility";
-        desc = "Consuming the flesh of a Gondola comes at a terrible price.";
+        desc = Tt.datum_disease_transformation_gondola__desc.Text;
         severity = "BIOHAZARD";
         visibility_flags = 0;
         new_form = typeof(mob_living_basic_pet_gondola);
@@ -1639,13 +1640,13 @@ public partial class datum_disease_tuberculosis
     public datum_disease_tuberculosis()
     {
         form = "Fungus";
-        name = "Fungal Tuberculosis";
+        name = Tt.datum_disease_tuberculosis.Text;
         max_stages = 5;
         spread_text = "Airborne";
         cure_text = "Spaceacillin & Convermol";
         agent = "Fungal Tubercle Bacillus Cosmosis";
         cure_chance = 2.5f;
-        desc = "A rare and highly transmissible virulent fungus. Few samples exist, rumoured to be carefully grown and cultured by clandestine bio-weapon specialists. Causes fever, blood vomiting, lung damage, weight loss, fatigue, and eventually death.";
+        desc = Tt.datum_disease_tuberculosis__desc.Text;
         required_organ = "lungs";
         severity = "BIOHAZARD";
         bypasses_immunity = 1;
@@ -1669,8 +1670,8 @@ public partial class datum_disease_verminous_plague
     // tg: code/datums/diseases/verminous_plague.dm:31
     public datum_disease_verminous_plague()
     {
-        name = "Verminous Plague";
-        desc = "You can't stop germinating small animals.";
+        name = Tt.datum_disease_verminous_plague.Text;
+        desc = Tt.datum_disease_verminous_plague__desc.Text;
         form = "Affliction";
         agent = "Wizard's Curse";
         cure_text = "Exorcism";
@@ -1697,7 +1698,7 @@ public partial class datum_disease_weightlessness
     // tg: code/datums/diseases/weightlessness.dm:2
     public datum_disease_weightlessness()
     {
-        name = "Localized Weightloss Malfunction";
+        name = Tt.datum_disease_weightlessness.Text;
         max_stages = 4;
         spread_text = "Skin contact";
         spread_flags = 28;
@@ -1706,7 +1707,7 @@ public partial class datum_disease_weightlessness
         disease_flags = 7;
         spreading_modifier = 0.5f;
         cure_chance = 4;
-        desc = "This disease results in a low level rewrite of the patient's bioelectric signature, causing them to reject the phenomena of \"weight\". Ingestion of liquid dark matter tends to stabilize the field.";
+        desc = Tt.datum_disease_weightlessness__desc.Text;
         severity = "Medium";
         infectable_biotypes = 1;
     }
@@ -1732,7 +1733,7 @@ public partial class datum_disease_wizarditis
     // tg: code/datums/diseases/wizarditis.dm:2
     public datum_disease_wizarditis()
     {
-        name = "Wizarditis";
+        name = Tt.datum_disease_wizarditis.Text;
         max_stages = 4;
         spread_text = "Airborne";
         cure_text = "The Manly Dorf, abated by magical grounding";
@@ -1741,7 +1742,7 @@ public partial class datum_disease_wizarditis
         disease_flags = 7;
         spreading_modifier = 0.75f;
         bypasses_immunity = 1;
-        desc = "Some speculate that this virus is the cause of the Space Wizard Federation's existence. Subjects affected show the signs of brain damage, yelling obscure sentences or total gibberish. On late stages subjects sometime express the feelings of inner power, and cite 'the ability to control the forces of cosmos themselves!' A gulp of strong, manly spirits usually reverts them to normal, humanlike, condition. A form of magical grounding can help, too, but will not cure it on its own.";
+        desc = Tt.datum_disease_wizarditis__desc.Text;
         severity = "Harmful";
     }
 
@@ -1768,8 +1769,8 @@ public partial class datum_disease_carpellosis
     // tg: code/datums/diseases/floor_diseases/carpellosis.dm:5
     public datum_disease_carpellosis()
     {
-        name = "Carpellosis";
-        desc = "An angry space carp inside has infested the host's stomach, leading to an uncontrollable urge to gnash at people and wag your tail.";
+        name = Tt.datum_disease_carpellosis.Text;
+        desc = Tt.datum_disease_carpellosis__desc.Text;
         form = "Parasite";
         agent = "Carp Ella";
         cure_text = "Chlorine";
@@ -1798,8 +1799,8 @@ public partial class datum_disease_gastritium
     // tg: code/datums/diseases/floor_diseases/gastritium.dm:3
     public datum_disease_gastritium()
     {
-        name = "Gastritium";
-        desc = "If left untreated, may manifest in severe Tritium heartburn.";
+        name = Tt.datum_disease_gastritium.Text;
+        desc = Tt.datum_disease_gastritium__desc.Text;
         form = "Bacteria";
         agent = "Atmobacter Polyri";
         cure_text = "Milk";
@@ -1826,8 +1827,8 @@ public partial class datum_disease_nebula_nausea : datum_disease
     // tg: code/datums/diseases/floor_diseases/nebula_nausea.dm:3
     public datum_disease_nebula_nausea()
     {
-        name = "Nebula Nausea";
-        desc = "You can't contain the colorful beauty of the cosmos inside.";
+        name = Tt.datum_disease_nebula_nausea.Text;
+        desc = Tt.datum_disease_nebula_nausea__desc.Text;
         form = "Condition";
         agent = "Stars";
         cure_text = "Space Cleaner";
@@ -1857,8 +1858,8 @@ public partial class datum_disease_revblight
     // tg: code/modules/antagonists/revenant/revenant_blight.dm:2
     public datum_disease_revblight()
     {
-        name = "Unnatural Wasting";
-        desc = "A strange condition which causes the victim to feel as if they were wasting away, despite being otherwise (almost) perfectly healthy.";
+        name = Tt.datum_disease_revblight.Text;
+        desc = Tt.datum_disease_revblight__desc.Text;
         form = "Condition";
         max_stages = 5;
         stage_prob = 5;
@@ -1976,8 +1977,8 @@ public partial class datum_path_map
 [DmPath("/datum/light_template")]
 public partial class datum_light_template
 {
-    public string name = ""; // tg: code/_globalvars/lighting.dm:18
-    public string desc = ""; // tg: code/_globalvars/lighting.dm:20
+    public string name = Tt.datum_light_template.Text; // tg: code/_globalvars/lighting.dm:18
+    public string desc = Tt.datum_light_template__desc.Text; // tg: code/_globalvars/lighting.dm:20
     public string id = ""; // tg: code/_globalvars/lighting.dm:22
     public string category = "UNSORTED"; // tg: code/_globalvars/lighting.dm:24
     public string icon = ""; // tg: code/_globalvars/lighting.dm:26
@@ -2010,7 +2011,7 @@ public partial class datum_light_template_read_light_standard_bar : datum_light_
     // tg: code/_globalvars/lighting.dm:75
     public datum_light_template_read_light_standard_bar()
     {
-        name = "Light Bar";
+        name = Tt.datum_light_template_read_light_standard_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light);
     }
@@ -2023,7 +2024,7 @@ public partial class datum_light_template_read_light_warm_bar : datum_light_temp
     // tg: code/_globalvars/lighting.dm:80
     public datum_light_template_read_light_warm_bar()
     {
-        name = "Warm Bar";
+        name = Tt.datum_light_template_read_light_warm_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_warm);
     }
@@ -2036,7 +2037,7 @@ public partial class datum_light_template_read_light_dimwarm_bar : datum_light_t
     // tg: code/_globalvars/lighting.dm:85
     public datum_light_template_read_light_dimwarm_bar()
     {
-        name = "Dim Warm Bar";
+        name = Tt.datum_light_template_read_light_dimwarm_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_warm_dim);
     }
@@ -2049,7 +2050,7 @@ public partial class datum_light_template_read_light_cold_bar : datum_light_temp
     // tg: code/_globalvars/lighting.dm:90
     public datum_light_template_read_light_cold_bar()
     {
-        name = "Cold Bar";
+        name = Tt.datum_light_template_read_light_cold_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_cold);
     }
@@ -2062,7 +2063,7 @@ public partial class datum_light_template_read_light_dimcold_bar : datum_light_t
     // tg: code/_globalvars/lighting.dm:95
     public datum_light_template_read_light_dimcold_bar()
     {
-        name = "Dim Cold Bar";
+        name = Tt.datum_light_template_read_light_dimcold_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_cold_dim);
     }
@@ -2075,7 +2076,7 @@ public partial class datum_light_template_read_light_red_bar : datum_light_templ
     // tg: code/_globalvars/lighting.dm:100
     public datum_light_template_read_light_red_bar()
     {
-        name = "Red Bar";
+        name = Tt.datum_light_template_read_light_red_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_red);
     }
@@ -2088,7 +2089,7 @@ public partial class datum_light_template_read_light_dimred_bar : datum_light_te
     // tg: code/_globalvars/lighting.dm:105
     public datum_light_template_read_light_dimred_bar()
     {
-        name = "Dim Red Bar";
+        name = Tt.datum_light_template_read_light_dimred_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_red_dim);
     }
@@ -2101,7 +2102,7 @@ public partial class datum_light_template_read_light_blacklight_bar : datum_ligh
     // tg: code/_globalvars/lighting.dm:110
     public datum_light_template_read_light_blacklight_bar()
     {
-        name = "Black Bar";
+        name = Tt.datum_light_template_read_light_blacklight_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_blacklight);
     }
@@ -2114,7 +2115,7 @@ public partial class datum_light_template_read_light_dim_bar : datum_light_templ
     // tg: code/_globalvars/lighting.dm:115
     public datum_light_template_read_light_dim_bar()
     {
-        name = "Dim Bar";
+        name = Tt.datum_light_template_read_light_dim_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_dim);
     }
@@ -2127,7 +2128,7 @@ public partial class datum_light_template_read_light_very_dim_bar : datum_light_
     // tg: code/_globalvars/lighting.dm:120
     public datum_light_template_read_light_very_dim_bar()
     {
-        name = "Very Dim Bar";
+        name = Tt.datum_light_template_read_light_very_dim_bar.Text;
         category = "Bar";
         path_to_read = typeof(obj_machinery_light_very_dim);
     }
@@ -2140,7 +2141,7 @@ public partial class datum_light_template_read_light_standard_bulb : datum_light
     // tg: code/_globalvars/lighting.dm:125
     public datum_light_template_read_light_standard_bulb()
     {
-        name = "Light Bulb";
+        name = Tt.datum_light_template_read_light_standard_bulb.Text;
         category = "Bulb";
         path_to_read = typeof(obj_machinery_light_small);
     }
@@ -2153,7 +2154,7 @@ public partial class datum_light_template_read_light_dim_bulb : datum_light_temp
     // tg: code/_globalvars/lighting.dm:130
     public datum_light_template_read_light_dim_bulb()
     {
-        name = "Dim Bulb";
+        name = Tt.datum_light_template_read_light_dim_bulb.Text;
         category = "Bulb";
         path_to_read = typeof(obj_machinery_light_small_dim);
     }
@@ -2166,7 +2167,7 @@ public partial class datum_light_template_read_light_red_bulb : datum_light_temp
     // tg: code/_globalvars/lighting.dm:135
     public datum_light_template_read_light_red_bulb()
     {
-        name = "Red Bulb";
+        name = Tt.datum_light_template_read_light_red_bulb.Text;
         category = "Bulb";
         path_to_read = typeof(obj_machinery_light_small_red);
     }
@@ -2179,7 +2180,7 @@ public partial class datum_light_template_read_light_dimred_bulb : datum_light_t
     // tg: code/_globalvars/lighting.dm:140
     public datum_light_template_read_light_dimred_bulb()
     {
-        name = "Dim-Red Bulb";
+        name = Tt.datum_light_template_read_light_dimred_bulb.Text;
         category = "Bulb";
         path_to_read = typeof(obj_machinery_light_small_red_dim);
     }
@@ -2192,7 +2193,7 @@ public partial class datum_light_template_read_light_blacklight_bulb : datum_lig
     // tg: code/_globalvars/lighting.dm:145
     public datum_light_template_read_light_blacklight_bulb()
     {
-        name = "Black Bulb";
+        name = Tt.datum_light_template_read_light_blacklight_bulb.Text;
         category = "Bulb";
         path_to_read = typeof(obj_machinery_light_small_blacklight);
     }
@@ -2205,7 +2206,7 @@ public partial class datum_light_template_read_light_standard_floor : datum_ligh
     // tg: code/_globalvars/lighting.dm:150
     public datum_light_template_read_light_standard_floor()
     {
-        name = "Floor Light";
+        name = Tt.datum_light_template_read_light_standard_floor.Text;
         category = "Misc";
         path_to_read = typeof(obj_machinery_light_floor);
     }
@@ -2254,8 +2255,8 @@ public partial class datum_pipe_info_pipe_bridge_pipe : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:95
     public datum_pipe_info_pipe_bridge_pipe()
     {
-        name = "Bridge Pipe";
-        desc = "Can be used to cross pipelines of the same layer and color without accidentally joining them together.<br>Redundant for pipelines on different layers or of different colors.";
+        name = Tt.datum_pipe_info_pipe_bridge_pipe.Text;
+        desc = Tt.datum_pipe_info_pipe_bridge_pipe__desc.Text;
         id = typeof(obj_machinery_atmospherics_pipe_bridge_pipe);
         all_layers = 1;
     }
@@ -2268,8 +2269,8 @@ public partial class datum_pipe_info_pipe_multiz_connector : datum_pipe_info_pip
     // tg: code/_globalvars/pipe_info.dm:102
     public datum_pipe_info_pipe_multiz_connector()
     {
-        name = "Multi-Deck Adapter";
-        desc = "Directly connects pipelines vertically across station levels.";
+        name = Tt.datum_pipe_info_pipe_multiz_connector.Text;
+        desc = Tt.datum_pipe_info_pipe_multiz_connector__desc.Text;
         id = typeof(obj_machinery_atmospherics_pipe_multiz);
         all_layers = 0;
     }
@@ -2282,8 +2283,8 @@ public partial class datum_pipe_info_pipe_manual_valve : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:108
     public datum_pipe_info_pipe_manual_valve()
     {
-        name = "Manual Valve";
-        desc = "Blocks the flow of gas through the pipeline.<br>Cannot be operated by silicons. Does not require power.";
+        name = Tt.datum_pipe_info_pipe_manual_valve.Text;
+        desc = Tt.datum_pipe_info_pipe_manual_valve__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_valve);
         all_layers = 1;
     }
@@ -2296,8 +2297,8 @@ public partial class datum_pipe_info_pipe_digital_valve : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:114
     public datum_pipe_info_pipe_digital_valve()
     {
-        name = "Digital Valve";
-        desc = "Blocks the flow of gas through the pipeline.<br>Can be operated by silicons. Does not require power, despite being digital.";
+        name = Tt.datum_pipe_info_pipe_digital_valve.Text;
+        desc = Tt.datum_pipe_info_pipe_digital_valve__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_valve_digital);
         all_layers = 1;
     }
@@ -2310,8 +2311,8 @@ public partial class datum_pipe_info_pipe_gas_pump : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:120
     public datum_pipe_info_pipe_gas_pump()
     {
-        name = "Pressure Pump";
-        desc = "Moves gas from one pipeline to another.<br>Transfers a variable amount of gas until the output network reaches the configured pressure.";
+        name = Tt.datum_pipe_info_pipe_gas_pump.Text;
+        desc = Tt.datum_pipe_info_pipe_gas_pump__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_pump);
         all_layers = 1;
     }
@@ -2324,8 +2325,8 @@ public partial class datum_pipe_info_pipe_volume_pump : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:126
     public datum_pipe_info_pipe_volume_pump()
     {
-        name = "Volume Pump";
-        desc = "Moves gas from one pipeline to another.<br>Transfers a fixed volume of gas based on the configured volume.<br>Can be overclocked to increase volume moved, though potentially causing leaks.";
+        name = Tt.datum_pipe_info_pipe_volume_pump.Text;
+        desc = Tt.datum_pipe_info_pipe_volume_pump__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_volume_pump);
         all_layers = 1;
     }
@@ -2338,8 +2339,8 @@ public partial class datum_pipe_info_pipe_passive_gate : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:133
     public datum_pipe_info_pipe_passive_gate()
     {
-        name = "Passive Gate";
-        desc = "Blocks the flow of gas through the pipeline while the output pipeline has higher pressure than either the configured pressure or the input pipeline's pressure.<br>Does not allow backwards flow, and does not require power.";
+        name = Tt.datum_pipe_info_pipe_passive_gate.Text;
+        desc = Tt.datum_pipe_info_pipe_passive_gate__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_passive_gate);
         all_layers = 1;
     }
@@ -2352,8 +2353,8 @@ public partial class datum_pipe_info_pipe_pressure_valve : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:140
     public datum_pipe_info_pipe_pressure_valve()
     {
-        name = "Pressure Gate";
-        desc = "Blocks the flow of gas through the pipeline while the input pipeline's pressure is below the configured pressure.<br>Does not allow backwards flow, and does not require power.";
+        name = Tt.datum_pipe_info_pipe_pressure_valve.Text;
+        desc = Tt.datum_pipe_info_pipe_pressure_valve__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_pressure_valve);
         all_layers = 1;
     }
@@ -2366,8 +2367,8 @@ public partial class datum_pipe_info_pipe_temperature_gate : datum_pipe_info_pip
     // tg: code/_globalvars/pipe_info.dm:147
     public datum_pipe_info_pipe_temperature_gate()
     {
-        name = "Temperature Gate";
-        desc = "Blocks the flow of gas through the pipeline while the input pipeline's temperature is below the configured temperature.<br>Does not allow backwards flow, and can be multitooled to instead check for exceeding the configured temperature.";
+        name = Tt.datum_pipe_info_pipe_temperature_gate.Text;
+        desc = Tt.datum_pipe_info_pipe_temperature_gate__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_temperature_gate);
         all_layers = 1;
     }
@@ -2380,8 +2381,8 @@ public partial class datum_pipe_info_pipe_temperature_pump : datum_pipe_info_pip
     // tg: code/_globalvars/pipe_info.dm:154
     public datum_pipe_info_pipe_temperature_pump()
     {
-        name = "Temperature Pump";
-        desc = "Moves heat from one pipeline to another, cooling the input pipeline and heating the output pipeline. No gas is transferred.";
+        name = Tt.datum_pipe_info_pipe_temperature_pump.Text;
+        desc = Tt.datum_pipe_info_pipe_temperature_pump__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_binary_temperature_pump);
         all_layers = 1;
     }
@@ -2394,8 +2395,8 @@ public partial class datum_pipe_info_pipe_vent : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:160
     public datum_pipe_info_pipe_vent()
     {
-        name = "Pump Vent";
-        desc = "A vent with an inbuilt pressure pump.<br>Forces gas from the connected pipeline into the exterior atmosphere, or pulls gas from the exterior atmosphere into the connected pipeline, depending on air alarm configuration.<br>Can be overclocked.";
+        name = Tt.datum_pipe_info_pipe_vent.Text;
+        desc = Tt.datum_pipe_info_pipe_vent__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_unary_vent_pump);
         all_layers = 1;
     }
@@ -2408,8 +2409,8 @@ public partial class datum_pipe_info_pipe_passive_vent : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:168
     public datum_pipe_info_pipe_passive_vent()
     {
-        name = "Passive Vent";
-        desc = "Combines exterior atmosphere with the connected pipeline.<br>Does not require power.";
+        name = Tt.datum_pipe_info_pipe_passive_vent.Text;
+        desc = Tt.datum_pipe_info_pipe_passive_vent__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_unary_passive_vent);
         all_layers = 1;
     }
@@ -2422,8 +2423,8 @@ public partial class datum_pipe_info_pipe_heat_exchanger : datum_pipe_info_pipe
     // tg: code/_globalvars/pipe_info.dm:174
     public datum_pipe_info_pipe_heat_exchanger()
     {
-        name = "Heat Exchanger";
-        desc = "When directly facing another heat exchanger, balances the temperature of the gases within each connected pipeline.";
+        name = Tt.datum_pipe_info_pipe_heat_exchanger.Text;
+        desc = Tt.datum_pipe_info_pipe_heat_exchanger__desc.Text;
         id = typeof(obj_machinery_atmospherics_components_unary_heat_exchanger);
         all_layers = 0;
     }
@@ -2642,7 +2643,7 @@ public partial class datum_hud_soulscythe
 // tg: code/_onclick/hud/inventory_slot.dm:11 (the var block of a hand-written class)
 public partial class datum_inventory_slot
 {
-    public string name = "error"; // tg: code/_onclick/hud/inventory_slot.dm:13
+    public string name = Tt.datum_inventory_slot.Text; // tg: code/_onclick/hud/inventory_slot.dm:13
     public float inherit_style = 1; // tg: code/_onclick/hud/inventory_slot.dm:15
     public float slot_id = 0; // tg: code/_onclick/hud/inventory_slot.dm:17
     public string icon_state = "template"; // tg: code/_onclick/hud/inventory_slot.dm:19
@@ -2676,7 +2677,7 @@ public partial class datum_inventory_slot_drone_storage : datum_inventory_slot_d
     // tg: code/_onclick/hud/drones.dm:8
     public datum_inventory_slot_drone_storage()
     {
-        name = "internal storage";
+        name = Tt.datum_inventory_slot_drone_storage.Text;
         icon_state = "suit_storage";
         slot_id = 2048;
         screen_loc = "CENTER-2:14,SOUTH:5";
@@ -2690,7 +2691,7 @@ public partial class datum_inventory_slot_drone_head : datum_inventory_slot_dron
     // tg: code/_onclick/hud/drones.dm:14
     public datum_inventory_slot_drone_head()
     {
-        name = "head/mask";
+        name = Tt.datum_inventory_slot_drone_head.Text;
         icon_state = "mask";
         slot_id = 64;
         screen_loc = "CENTER-3:14,SOUTH:5";
@@ -2704,7 +2705,7 @@ public partial class datum_inventory_slot_guardian_storage : datum_inventory_slo
     // tg: code/_onclick/hud/guardian.dm:18
     public datum_inventory_slot_guardian_storage()
     {
-        name = "internal storage";
+        name = Tt.datum_inventory_slot_guardian_storage.Text;
         icon_state = "suit_storage";
         slot_id = 2048;
         screen_loc = "CENTER-2:14,SOUTH:5";
@@ -2728,7 +2729,7 @@ public partial class datum_inventory_slot_human_uniform : datum_inventory_slot_h
     // tg: code/_onclick/hud/human.dm:87
     public datum_inventory_slot_human_uniform()
     {
-        name = "uniform";
+        name = Tt.datum_inventory_slot_human_uniform.Text;
         slot_id = 2;
         icon_state = "uniform";
         icon_full = "template";
@@ -2744,7 +2745,7 @@ public partial class datum_inventory_slot_human_suit : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:95
     public datum_inventory_slot_human_suit()
     {
-        name = "suit";
+        name = Tt.datum_inventory_slot_human_suit.Text;
         slot_id = 1;
         icon_state = "suit";
         icon_full = "template";
@@ -2760,7 +2761,7 @@ public partial class datum_inventory_slot_human_id : datum_inventory_slot_human
     // tg: code/_onclick/hud/human.dm:103
     public datum_inventory_slot_human_id()
     {
-        name = "id";
+        name = Tt.datum_inventory_slot_human_id.Text;
         icon_state = "id";
         icon_full = "template_small";
         screen_loc = "CENTER-4:12,SOUTH:5";
@@ -2775,7 +2776,7 @@ public partial class datum_inventory_slot_human_mask : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:110
     public datum_inventory_slot_human_mask()
     {
-        name = "mask";
+        name = Tt.datum_inventory_slot_human_mask.Text;
         icon_state = "mask";
         icon_full = "template";
         screen_loc = "WEST+1:8,SOUTH+2:9";
@@ -2791,7 +2792,7 @@ public partial class datum_inventory_slot_human_neck : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:118
     public datum_inventory_slot_human_neck()
     {
-        name = "neck";
+        name = Tt.datum_inventory_slot_human_neck.Text;
         icon_state = "neck";
         icon_full = "template";
         screen_loc = "WEST:6,SOUTH+2:9";
@@ -2807,7 +2808,7 @@ public partial class datum_inventory_slot_human_back : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:126
     public datum_inventory_slot_human_back()
     {
-        name = "back";
+        name = Tt.datum_inventory_slot_human_back.Text;
         icon_state = "back";
         icon_full = "template_small";
         screen_loc = "CENTER-2:14,SOUTH:5";
@@ -2822,7 +2823,7 @@ public partial class datum_inventory_slot_human_l_pocket : datum_inventory_slot_
     // tg: code/_onclick/hud/human.dm:133
     public datum_inventory_slot_human_l_pocket()
     {
-        name = "left pocket";
+        name = Tt.datum_inventory_slot_human_l_pocket.Text;
         icon_state = "pocket";
         icon_full = "template_small";
         screen_loc = "CENTER+1:18,SOUTH:5";
@@ -2837,7 +2838,7 @@ public partial class datum_inventory_slot_human_r_pocket : datum_inventory_slot_
     // tg: code/_onclick/hud/human.dm:140
     public datum_inventory_slot_human_r_pocket()
     {
-        name = "right pocket";
+        name = Tt.datum_inventory_slot_human_r_pocket.Text;
         icon_state = "pocket";
         icon_full = "template_small";
         screen_loc = "CENTER+2:20,SOUTH:5";
@@ -2852,7 +2853,7 @@ public partial class datum_inventory_slot_human_suit_storage : datum_inventory_s
     // tg: code/_onclick/hud/human.dm:147
     public datum_inventory_slot_human_suit_storage()
     {
-        name = "suit storage";
+        name = Tt.datum_inventory_slot_human_suit_storage.Text;
         icon_state = "suit_storage";
         icon_full = "template";
         screen_loc = "CENTER-5:10,SOUTH:5";
@@ -2867,7 +2868,7 @@ public partial class datum_inventory_slot_human_gloves : datum_inventory_slot_hu
     // tg: code/_onclick/hud/human.dm:154
     public datum_inventory_slot_human_gloves()
     {
-        name = "gloves";
+        name = Tt.datum_inventory_slot_human_gloves.Text;
         icon_state = "gloves";
         icon_full = "template";
         screen_loc = "WEST+2:10,SOUTH+1:7";
@@ -2883,7 +2884,7 @@ public partial class datum_inventory_slot_human_eyes : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:162
     public datum_inventory_slot_human_eyes()
     {
-        name = "eyes";
+        name = Tt.datum_inventory_slot_human_eyes.Text;
         icon_state = "glasses";
         icon_full = "template";
         screen_loc = "WEST:6,SOUTH+3:11";
@@ -2899,7 +2900,7 @@ public partial class datum_inventory_slot_human_ears : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:170
     public datum_inventory_slot_human_ears()
     {
-        name = "ears";
+        name = Tt.datum_inventory_slot_human_ears.Text;
         icon_state = "ears";
         icon_full = "template";
         screen_loc = "WEST+2:10,SOUTH+2:9";
@@ -2915,7 +2916,7 @@ public partial class datum_inventory_slot_human_head : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:178
     public datum_inventory_slot_human_head()
     {
-        name = "head";
+        name = Tt.datum_inventory_slot_human_head.Text;
         icon_state = "head";
         icon_full = "template";
         screen_loc = "WEST+1:8,SOUTH+3:11";
@@ -2931,7 +2932,7 @@ public partial class datum_inventory_slot_human_shoes : datum_inventory_slot_hum
     // tg: code/_onclick/hud/human.dm:186
     public datum_inventory_slot_human_shoes()
     {
-        name = "shoes";
+        name = Tt.datum_inventory_slot_human_shoes.Text;
         icon_state = "shoes";
         icon_full = "template";
         screen_loc = "WEST+1:8,SOUTH:5";
@@ -2947,7 +2948,7 @@ public partial class datum_inventory_slot_human_belt : datum_inventory_slot_huma
     // tg: code/_onclick/hud/human.dm:194
     public datum_inventory_slot_human_belt()
     {
-        name = "belt";
+        name = Tt.datum_inventory_slot_human_belt.Text;
         icon_state = "belt";
         icon_full = "template_small";
         screen_loc = "CENTER-3:14,SOUTH:5";
@@ -3339,7 +3340,7 @@ public partial class datum_dynamic_ruleset_latejoin_traitor
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:24
     public datum_dynamic_ruleset_latejoin_traitor()
     {
-        name = "Traitor";
+        name = Tt.datum_dynamic_ruleset_latejoin_traitor.Text;
         config_tag = "Latejoin Traitor";
         preview_antag_datum = typeof(datum_antagonist_traitor);
         pref_flag = "Syndicate Infiltrator";
@@ -3363,7 +3364,7 @@ public partial class datum_dynamic_ruleset_latejoin_changeling
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:39
     public datum_dynamic_ruleset_latejoin_changeling()
     {
-        name = "Changeling";
+        name = Tt.datum_dynamic_ruleset_latejoin_changeling.Text;
         config_tag = "Latejoin Changeling";
         preview_antag_datum = typeof(datum_antagonist_changeling);
         pref_flag = "Stowaway Changeling";
@@ -3389,7 +3390,7 @@ public partial class datum_dynamic_ruleset_latejoin_revolution
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:54
     public datum_dynamic_ruleset_latejoin_revolution()
     {
-        name = "Revolution";
+        name = Tt.datum_dynamic_ruleset_latejoin_revolution.Text;
         config_tag = "Latejoin Revolution";
         preview_antag_datum = typeof(datum_antagonist_rev_head);
         pref_flag = "Provocateur";
@@ -3425,7 +3426,7 @@ public partial class datum_dynamic_ruleset_midround_spiders
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:24
     public datum_dynamic_ruleset_midround_spiders()
     {
-        name = "Spiders";
+        name = Tt.datum_dynamic_ruleset_midround_spiders.Text;
         config_tag = "Spiders";
         midround_type = "heavy_midround";
         false_alarm_able = 1;
@@ -3451,7 +3452,7 @@ public partial class datum_dynamic_ruleset_midround_pirates
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:62
     public datum_dynamic_ruleset_midround_pirates()
     {
-        name = "Pirates";
+        name = Tt.datum_dynamic_ruleset_midround_pirates.Text;
         config_tag = "Light Pirates";
         midround_type = "light_midround";
         jobban_flag = "Traitor";
@@ -3469,7 +3470,7 @@ public partial class datum_dynamic_ruleset_midround_pirates_heavy
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:91
     public datum_dynamic_ruleset_midround_pirates_heavy()
     {
-        name = "Pirates";
+        name = Tt.datum_dynamic_ruleset_midround_pirates_heavy.Text;
         config_tag = "Heavy Pirates";
         midround_type = "heavy_midround";
         jobban_flag = "Traitor";
@@ -3495,7 +3496,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_wizard
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:289
     public datum_dynamic_ruleset_midround_from_ghosts_wizard()
     {
-        name = "Wizard";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_wizard.Text;
         config_tag = "Midround Wizard";
         preview_antag_datum = typeof(datum_antagonist_wizard);
         midround_type = "heavy_midround";
@@ -3524,7 +3525,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nukies
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:312
     public datum_dynamic_ruleset_midround_from_ghosts_nukies()
     {
-        name = "Nuclear Operatives";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_nukies.Text;
         config_tag = "Midround Nukeops";
         preview_antag_datum = typeof(datum_antagonist_nukeop);
         midround_type = "heavy_midround";
@@ -3554,7 +3555,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nukies_clown
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:381
     public datum_dynamic_ruleset_midround_from_ghosts_nukies_clown()
     {
-        name = "Clown Operatives";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_nukies_clown.Text;
         config_tag = "Midround Clownops";
         preview_antag_datum = typeof(datum_antagonist_nukeop_clownop);
         candidate_role = "Operative";
@@ -3580,7 +3581,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_blob
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:397
     public datum_dynamic_ruleset_midround_from_ghosts_blob()
     {
-        name = "Blob";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_blob.Text;
         config_tag = "Blob";
         preview_antag_datum = typeof(datum_antagonist_blob);
         midround_type = "heavy_midround";
@@ -3608,7 +3609,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_xenomorph
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:437
     public datum_dynamic_ruleset_midround_from_ghosts_xenomorph()
     {
-        name = "Alien Infestation";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_xenomorph.Text;
         config_tag = "Xenomorph";
         preview_antag_datum = typeof(datum_antagonist_xeno);
         midround_type = "heavy_midround";
@@ -3637,7 +3638,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_blood_worms
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:485
     public datum_dynamic_ruleset_midround_from_ghosts_blood_worms()
     {
-        name = "Blood Worm Infestation";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_blood_worms.Text;
         config_tag = "Midround Blood Worm";
         preview_antag_datum = typeof(datum_antagonist_blood_worm_infestation);
         midround_type = "light_midround";
@@ -3661,7 +3662,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nightmare
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:527
     public datum_dynamic_ruleset_midround_from_ghosts_nightmare()
     {
-        name = "Nightmare";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_nightmare.Text;
         config_tag = "Nightmare";
         preview_antag_datum = typeof(datum_antagonist_nightmare);
         midround_type = "light_midround";
@@ -3681,7 +3682,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:551
     public datum_dynamic_ruleset_midround_from_ghosts_space_dragon()
     {
-        name = "Space Dragon";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_space_dragon.Text;
         config_tag = "Space Dragon";
         preview_antag_datum = typeof(datum_antagonist_space_dragon);
         midround_type = "heavy_midround";
@@ -3709,7 +3710,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_abductors
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:591
     public datum_dynamic_ruleset_midround_from_ghosts_abductors()
     {
-        name = "Abductors";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_abductors.Text;
         config_tag = "Abductors";
         preview_antag_datum = typeof(datum_antagonist_abductor);
         midround_type = "light_midround";
@@ -3737,7 +3738,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_ninja
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:622
     public datum_dynamic_ruleset_midround_from_ghosts_space_ninja()
     {
-        name = "Space Ninja";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_space_ninja.Text;
         config_tag = "Space Ninja";
         preview_antag_datum = typeof(datum_antagonist_ninja);
         midround_type = "heavy_midround";
@@ -3767,7 +3768,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_revenant
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:654
     public datum_dynamic_ruleset_midround_from_ghosts_revenant()
     {
-        name = "Revenant";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_revenant.Text;
         config_tag = "Revenant";
         preview_antag_datum = typeof(datum_antagonist_revenant);
         midround_type = "light_midround";
@@ -3788,7 +3789,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_changeling
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:704
     public datum_dynamic_ruleset_midround_from_ghosts_space_changeling()
     {
-        name = "Space Changeling";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_space_changeling.Text;
         config_tag = "Midround Changeling";
         preview_antag_datum = typeof(datum_antagonist_changeling_space);
         midround_type = "light_midround";
@@ -3810,7 +3811,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_changeling
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:724
     public datum_dynamic_ruleset_midround_from_ghosts_space_changeling_mass()
     {
-        name = "Mass Space Changelings";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_space_changeling_mass.Text;
         config_tag = "Mass Changelings";
         midround_type = "heavy_midround";
         min_pop = 25;
@@ -3837,7 +3838,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:739
     public datum_dynamic_ruleset_midround_from_ghosts_paradox_clone()
     {
-        name = "Paradox Clone";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_paradox_clone.Text;
         config_tag = "Paradox Clone";
         preview_antag_datum = typeof(datum_antagonist_paradox_clone);
         midround_type = "light_midround";
@@ -3857,7 +3858,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_voidwalker
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:822
     public datum_dynamic_ruleset_midround_from_ghosts_voidwalker()
     {
-        name = "Voidwalker";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_voidwalker.Text;
         config_tag = "Voidwalker";
         preview_antag_datum = typeof(datum_antagonist_voidwalker);
         midround_type = "light_midround";
@@ -3887,7 +3888,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:848
     public datum_dynamic_ruleset_midround_from_ghosts_fugitives()
     {
-        name = "Fugitive";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_fugitives.Text;
         config_tag = "Fugitives";
         preview_antag_datum = typeof(datum_antagonist_fugitive);
         midround_type = "light_midround";
@@ -3909,7 +3910,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_morph
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1066
     public datum_dynamic_ruleset_midround_from_ghosts_morph()
     {
-        name = "Morph";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_morph.Text;
         config_tag = "Morph";
         midround_type = "light_midround";
         candidate_role = "Morphling";
@@ -3928,7 +3929,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088
     public datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon()
     {
-        name = "Slaughter Demon";
+        name = Tt.datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon.Text;
         config_tag = "Slaughter Demon";
         candidate_role = "Slaughter Demon";
         midround_type = "heavy_midround";
@@ -3961,7 +3962,7 @@ public partial class datum_dynamic_ruleset_midround_from_living_traitor
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1147
     public datum_dynamic_ruleset_midround_from_living_traitor()
     {
-        name = "Traitor";
+        name = Tt.datum_dynamic_ruleset_midround_from_living_traitor.Text;
         config_tag = "Midround Traitor";
         preview_antag_datum = typeof(datum_antagonist_traitor);
         midround_type = "light_midround";
@@ -3988,7 +3989,7 @@ public partial class datum_dynamic_ruleset_midround_from_living_traitor_mass : d
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1171
     public datum_dynamic_ruleset_midround_from_living_traitor_mass()
     {
-        name = "Mass Traitors";
+        name = Tt.datum_dynamic_ruleset_midround_from_living_traitor_mass.Text;
         config_tag = "Mass Traitors";
         midround_type = "heavy_midround";
         min_pop = 15;
@@ -4013,7 +4014,7 @@ public partial class datum_dynamic_ruleset_midround_from_living_malf_ai
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1187
     public datum_dynamic_ruleset_midround_from_living_malf_ai()
     {
-        name = "Malfunctioning AI";
+        name = Tt.datum_dynamic_ruleset_midround_from_living_malf_ai.Text;
         config_tag = "Midround Malfunctioning AI";
         preview_antag_datum = typeof(datum_antagonist_malf_ai);
         midround_type = "heavy_midround";
@@ -4039,7 +4040,7 @@ public partial class datum_dynamic_ruleset_midround_from_living_blob
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1226
     public datum_dynamic_ruleset_midround_from_living_blob()
     {
-        name = "Blob Infection";
+        name = Tt.datum_dynamic_ruleset_midround_from_living_blob.Text;
         config_tag = "Blob Infection";
         preview_antag_datum = typeof(datum_antagonist_blob_infection);
         midround_type = "heavy_midround";
@@ -4064,7 +4065,7 @@ public partial class datum_dynamic_ruleset_midround_from_living_obsesed
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1250
     public datum_dynamic_ruleset_midround_from_living_obsesed()
     {
-        name = "Obsession";
+        name = Tt.datum_dynamic_ruleset_midround_from_living_obsesed.Text;
         config_tag = "Midround Obsessed";
         preview_antag_datum = typeof(datum_antagonist_obsessed);
         midround_type = "light_midround";
@@ -4101,7 +4102,7 @@ public partial class datum_dynamic_ruleset_roundstart_traitor
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:35
     public datum_dynamic_ruleset_roundstart_traitor()
     {
-        name = "Traitors";
+        name = Tt.datum_dynamic_ruleset_roundstart_traitor.Text;
         config_tag = "Roundstart Traitor";
         preview_antag_datum = typeof(datum_antagonist_traitor);
         pref_flag = "Traitor";
@@ -4124,7 +4125,7 @@ public partial class datum_dynamic_ruleset_roundstart_malf_ai
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:47
     public datum_dynamic_ruleset_roundstart_malf_ai()
     {
-        name = "Malfunctioning AI";
+        name = Tt.datum_dynamic_ruleset_roundstart_malf_ai.Text;
         config_tag = "Roundstart Malfunctioning AI";
         pref_flag = "Malf AI";
         preview_antag_datum = typeof(datum_antagonist_malf_ai);
@@ -4149,7 +4150,7 @@ public partial class datum_dynamic_ruleset_roundstart_blood_brother
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:78
     public datum_dynamic_ruleset_roundstart_blood_brother()
     {
-        name = "Blood Brothers";
+        name = Tt.datum_dynamic_ruleset_roundstart_blood_brother.Text;
         config_tag = "Roundstart Blood Brothers";
         preview_antag_datum = typeof(datum_antagonist_brother);
         pref_flag = "Blood Brother";
@@ -4172,7 +4173,7 @@ public partial class datum_dynamic_ruleset_roundstart_changeling
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:90
     public datum_dynamic_ruleset_roundstart_changeling()
     {
-        name = "Changelings";
+        name = Tt.datum_dynamic_ruleset_roundstart_changeling.Text;
         config_tag = "Roundstart Changeling";
         preview_antag_datum = typeof(datum_antagonist_changeling);
         pref_flag = "Changeling";
@@ -4195,7 +4196,7 @@ public partial class datum_dynamic_ruleset_roundstart_blood_worm
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:105
     public datum_dynamic_ruleset_roundstart_blood_worm()
     {
-        name = "Blood Worms";
+        name = Tt.datum_dynamic_ruleset_roundstart_blood_worm.Text;
         config_tag = "Roundstart Blood Worm";
         preview_antag_datum = typeof(datum_antagonist_blood_worm);
         pref_flag = "Blood Worm";
@@ -4219,7 +4220,7 @@ public partial class datum_dynamic_ruleset_roundstart_heretic
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:136
     public datum_dynamic_ruleset_roundstart_heretic()
     {
-        name = "Heretics";
+        name = Tt.datum_dynamic_ruleset_roundstart_heretic.Text;
         config_tag = "Roundstart Heretics";
         preview_antag_datum = typeof(datum_antagonist_heretic);
         pref_flag = "Heretic";
@@ -4241,7 +4242,7 @@ public partial class datum_dynamic_ruleset_roundstart_wizard
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:148
     public datum_dynamic_ruleset_roundstart_wizard()
     {
-        name = "Wizard";
+        name = Tt.datum_dynamic_ruleset_roundstart_wizard.Text;
         config_tag = "Roundstart Wizard";
         preview_antag_datum = typeof(datum_antagonist_wizard);
         pref_flag = "Wizard";
@@ -4269,7 +4270,7 @@ public partial class datum_dynamic_ruleset_roundstart_blood_cult
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:179
     public datum_dynamic_ruleset_roundstart_blood_cult()
     {
-        name = "Blood Cult";
+        name = Tt.datum_dynamic_ruleset_roundstart_blood_cult.Text;
         config_tag = "Roundstart Blood Cult";
         preview_antag_datum = typeof(datum_antagonist_cult);
         pref_flag = "Cultist";
@@ -4295,7 +4296,7 @@ public partial class datum_dynamic_ruleset_roundstart_nukies
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:240
     public datum_dynamic_ruleset_roundstart_nukies()
     {
-        name = "Nuclear Operatives";
+        name = Tt.datum_dynamic_ruleset_roundstart_nukies.Text;
         config_tag = "Roundstart Nukeops";
         preview_antag_datum = typeof(datum_antagonist_nukeop);
         pref_flag = "Operative";
@@ -4321,7 +4322,7 @@ public partial class datum_dynamic_ruleset_roundstart_nukies_clown
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:377
     public datum_dynamic_ruleset_roundstart_nukies_clown()
     {
-        name = "Clown Operatives";
+        name = Tt.datum_dynamic_ruleset_roundstart_nukies_clown.Text;
         config_tag = "Roundstart Clownops";
         preview_antag_datum = typeof(datum_antagonist_nukeop_clownop);
         pref_flag = "Clown Operative";
@@ -4344,7 +4345,7 @@ public partial class datum_dynamic_ruleset_roundstart_revolution
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:393
     public datum_dynamic_ruleset_roundstart_revolution()
     {
-        name = "Revolution";
+        name = Tt.datum_dynamic_ruleset_roundstart_revolution.Text;
         config_tag = "Roundstart Revolution";
         preview_antag_datum = typeof(datum_antagonist_rev_head);
         pref_flag = "Head Revolutionary";
@@ -4370,7 +4371,7 @@ public partial class datum_dynamic_ruleset_roundstart_spies
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:470
     public datum_dynamic_ruleset_roundstart_spies()
     {
-        name = "Spies";
+        name = Tt.datum_dynamic_ruleset_roundstart_spies.Text;
         config_tag = "Roundstart Spies";
         preview_antag_datum = typeof(datum_antagonist_spy);
         pref_flag = "Spy";
@@ -4393,7 +4394,7 @@ public partial class datum_dynamic_ruleset_roundstart_extended
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:487
     public datum_dynamic_ruleset_roundstart_extended()
     {
-        name = "Extended";
+        name = Tt.datum_dynamic_ruleset_roundstart_extended.Text;
         config_tag = "Extended";
         weight = 0;
         min_antag_cap = 0;
@@ -4409,7 +4410,7 @@ public partial class datum_dynamic_ruleset_roundstart_meteor
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500
     public datum_dynamic_ruleset_roundstart_meteor()
     {
-        name = "Meteor";
+        name = Tt.datum_dynamic_ruleset_roundstart_meteor.Text;
         config_tag = "Meteor";
         weight = 0;
         min_antag_cap = 0;
@@ -4424,7 +4425,7 @@ public partial class datum_dynamic_ruleset_roundstart_nations
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511
     public datum_dynamic_ruleset_roundstart_nations()
     {
-        name = "Nations";
+        name = Tt.datum_dynamic_ruleset_roundstart_nations.Text;
         config_tag = "Nations";
         weight = 0;
         min_antag_cap = 0;
@@ -4462,7 +4463,7 @@ public partial class datum_dynamic_tier_greenshift : datum_dynamic_tier
     {
         tier = 0;
         config_tag = "Greenshift";
-        name = "Greenshift";
+        name = Tt.datum_dynamic_tier_greenshift.Text;
         weight = 2;
         advisory_report = "Advisory Level: <b>Green Star</b></center><BR>Your sector's advisory level is Green Star. Surveillance information shows no credible threats to Nanotrasen assets within the Spinward Sector at this time. As always, the Department advises maintaining vigilance against potential threats, regardless of a lack of known threats.";
     }
@@ -4477,7 +4478,7 @@ public partial class datum_dynamic_tier_low : datum_dynamic_tier
     {
         tier = 1;
         config_tag = "Low Chaos";
-        name = "Low Chaos";
+        name = Tt.datum_dynamic_tier_low.Text;
         weight = 8;
         advisory_report = "Advisory Level: <b>Yellow Star</b></center><BR>Your sector's advisory level is Yellow Star. Surveillance shows a credible risk of enemy attack against our assets in the Spinward Sector. We advise a heightened level of security alongside maintaining vigilance against potential threats.";
     }
@@ -4499,7 +4500,7 @@ public partial class datum_dynamic_tier_lowmedium : datum_dynamic_tier
     {
         tier = 2;
         config_tag = "Low-Medium Chaos";
-        name = "Low-Medium Chaos";
+        name = Tt.datum_dynamic_tier_lowmedium.Text;
         weight = 46;
         advisory_report = "Advisory Level: <b>Red Star</b></center><BR>Your sector's advisory level is Red Star. The Department of Intelligence has decrypted Cybersun communications suggesting a high likelihood of attacks on Nanotrasen assets within the Spinward Sector. Stations in the region are advised to remain highly vigilant for signs of enemy activity and to be on high alert.";
     }
@@ -4521,7 +4522,7 @@ public partial class datum_dynamic_tier_mediumhigh : datum_dynamic_tier
     {
         tier = 3;
         config_tag = "Medium-High Chaos";
-        name = "Medium-High Chaos";
+        name = Tt.datum_dynamic_tier_mediumhigh.Text;
         weight = 36;
         advisory_report = "Advisory Level: <b>Black Orbit</b></center><BR>Your sector's advisory level is Black Orbit. Your sector's local communications network is currently undergoing a blackout, and we are therefore unable to accurately judge enemy movements within the region. However, information passed to us by GDI suggests a high amount of enemy activity in the sector, indicative of an impending attack. Remain on high alert and vigilant against any other potential threats.";
     }
@@ -4543,7 +4544,7 @@ public partial class datum_dynamic_tier_high : datum_dynamic_tier
     {
         tier = 4;
         config_tag = "High Chaos";
-        name = "High Chaos";
+        name = Tt.datum_dynamic_tier_high.Text;
         weight = 10;
         min_pop = 25;
         advisory_report = "Advisory Level: <b>Midnight Sun</b></center><BR>Your sector's advisory level is Midnight Sun. Credible information passed to us by GDI suggests that the Syndicate is preparing to mount a major concerted offensive on Nanotrasen assets in the Spinward Sector to cripple our foothold there. All stations should remain on high alert and prepared to defend themselves.";
@@ -5037,8 +5038,8 @@ public partial class datum_dog_fashion_head_helmet : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:82
     public datum_dog_fashion_head_helmet()
     {
-        name = "Sergeant %REAL_NAME%";
-        desc = "The ever-loyal, the ever-vigilant.";
+        name = Tt.datum_dog_fashion_head_helmet.Text;
+        desc = Tt.datum_dog_fashion_head_helmet__desc.Text;
     }
 }
 
@@ -5049,8 +5050,8 @@ public partial class datum_dog_fashion_head_chef : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:86
     public datum_dog_fashion_head_chef()
     {
-        name = "Sous chef %REAL_NAME%";
-        desc = "Your food will be taste-tested. All of it.";
+        name = Tt.datum_dog_fashion_head_chef.Text;
+        desc = Tt.datum_dog_fashion_head_chef__desc.Text;
     }
 }
 
@@ -5061,8 +5062,8 @@ public partial class datum_dog_fashion_head_captain : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:90
     public datum_dog_fashion_head_captain()
     {
-        name = "Captain %REAL_NAME%";
-        desc = "Probably better than the last captain.";
+        name = Tt.datum_dog_fashion_head_captain.Text;
+        desc = Tt.datum_dog_fashion_head_captain__desc.Text;
     }
 }
 
@@ -5073,8 +5074,8 @@ public partial class datum_dog_fashion_head_dragoon : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:94
     public datum_dog_fashion_head_dragoon()
     {
-        name = "Dragoon %REAL_NAME%";
-        desc = "The last living Dragon Knight.";
+        name = Tt.datum_dog_fashion_head_dragoon.Text;
+        desc = Tt.datum_dog_fashion_head_dragoon__desc.Text;
     }
 }
 
@@ -5085,8 +5086,8 @@ public partial class datum_dog_fashion_head_kitty : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:98
     public datum_dog_fashion_head_kitty()
     {
-        name = "Runtime";
-        desc = "They're a cute little kitty-cat! ... wait ... what the hell?";
+        name = Tt.datum_dog_fashion_head_kitty.Text;
+        desc = Tt.datum_dog_fashion_head_kitty__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:100
@@ -5106,8 +5107,8 @@ public partial class datum_dog_fashion_head_rabbit : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:105
     public datum_dog_fashion_head_rabbit()
     {
-        name = "Hoppy";
-        desc = "This is Hoppy. They're a corgi-...urmm... bunny rabbit.";
+        name = Tt.datum_dog_fashion_head_rabbit.Text;
+        desc = Tt.datum_dog_fashion_head_rabbit__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:107
@@ -5125,8 +5126,8 @@ public partial class datum_dog_fashion_head_beret : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:110
     public datum_dog_fashion_head_beret()
     {
-        name = "Yann";
-        desc = "Mon dieu! C'est un chien!";
+        name = Tt.datum_dog_fashion_head_beret.Text;
+        desc = Tt.datum_dog_fashion_head_beret__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:112
@@ -5145,8 +5146,8 @@ public partial class datum_dog_fashion_head_detective : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:116
     public datum_dog_fashion_head_detective()
     {
-        name = "Detective %REAL_NAME%";
-        desc = "%NAME% sees through your lies...";
+        name = Tt.datum_dog_fashion_head_detective.Text;
+        desc = Tt.datum_dog_fashion_head_detective__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:118
@@ -5164,8 +5165,8 @@ public partial class datum_dog_fashion_head_nurse : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:121
     public datum_dog_fashion_head_nurse()
     {
-        name = "Nurse %REAL_NAME%";
-        desc = "%NAME% needs 100cc of beef jerky... STAT!";
+        name = Tt.datum_dog_fashion_head_nurse.Text;
+        desc = Tt.datum_dog_fashion_head_nurse__desc.Text;
     }
 }
 
@@ -5176,8 +5177,8 @@ public partial class datum_dog_fashion_head_pirate
     // tg: code/datums/dog_fashion.dm:125
     public datum_dog_fashion_head_pirate()
     {
-        name = "Pirate-title Pirate-name";
-        desc = "Yaarghh!! Thar' be a scurvy dog!";
+        name = Tt.datum_dog_fashion_head_pirate.Text;
+        desc = Tt.datum_dog_fashion_head_pirate__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:127
@@ -5197,8 +5198,8 @@ public partial class datum_dog_fashion_head_ushanka
     // tg: code/datums/dog_fashion.dm:136
     public datum_dog_fashion_head_ushanka()
     {
-        name = "Communist-title Realname";
-        desc = "A follower of Karl Barx.";
+        name = Tt.datum_dog_fashion_head_ushanka.Text;
+        desc = Tt.datum_dog_fashion_head_ushanka__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:138
@@ -5216,8 +5217,8 @@ public partial class datum_dog_fashion_head_warden : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:145
     public datum_dog_fashion_head_warden()
     {
-        name = "Officer %REAL_NAME%";
-        desc = "Stop right there criminal scum!";
+        name = Tt.datum_dog_fashion_head_warden.Text;
+        desc = Tt.datum_dog_fashion_head_warden__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:147
@@ -5235,8 +5236,8 @@ public partial class datum_dog_fashion_head_warden_red : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:150
     public datum_dog_fashion_head_warden_red()
     {
-        name = "Officer %REAL_NAME%";
-        desc = "Stop right there criminal scum!";
+        name = Tt.datum_dog_fashion_head_warden_red.Text;
+        desc = Tt.datum_dog_fashion_head_warden_red__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:152
@@ -5254,7 +5255,7 @@ public partial class datum_dog_fashion_head_blue_wizard : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:155
     public datum_dog_fashion_head_blue_wizard()
     {
-        name = "Grandwizard %REAL_NAME%";
+        name = Tt.datum_dog_fashion_head_blue_wizard.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:156
@@ -5272,7 +5273,7 @@ public partial class datum_dog_fashion_head_red_wizard : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:159
     public datum_dog_fashion_head_red_wizard()
     {
-        name = "Pyromancer %REAL_NAME%";
+        name = Tt.datum_dog_fashion_head_red_wizard.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:160
@@ -5290,8 +5291,8 @@ public partial class datum_dog_fashion_head_cardborg : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:163
     public datum_dog_fashion_head_cardborg()
     {
-        name = "Borgi";
-        desc = "Result of robotics budget cuts.";
+        name = Tt.datum_dog_fashion_head_cardborg.Text;
+        desc = Tt.datum_dog_fashion_head_cardborg__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:165
@@ -5310,8 +5311,8 @@ public partial class datum_dog_fashion_head_ghost : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:169
     public datum_dog_fashion_head_ghost()
     {
-        name = Dm.text("\\improper Ghost");
-        desc = "Spooky!";
+        name = Tt.datum_dog_fashion_head_ghost.Text;
+        desc = Tt.datum_dog_fashion_head_ghost__desc.Text;
         obj_icon_state = "sheet";
     }
 
@@ -5332,8 +5333,8 @@ public partial class datum_dog_fashion_head_santa : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:177
     public datum_dog_fashion_head_santa()
     {
-        name = "Santa's Corgi Helper";
-        desc = "They're very fond of milk and cookies.";
+        name = Tt.datum_dog_fashion_head_santa.Text;
+        desc = Tt.datum_dog_fashion_head_santa__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:179
@@ -5352,8 +5353,8 @@ public partial class datum_dog_fashion_head_cargo_tech : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:183
     public datum_dog_fashion_head_cargo_tech()
     {
-        name = "Corgi Tech %REAL_NAME%";
-        desc = "The reason your yellow gloves have chew-marks.";
+        name = Tt.datum_dog_fashion_head_cargo_tech.Text;
+        desc = Tt.datum_dog_fashion_head_cargo_tech__desc.Text;
     }
 }
 
@@ -5364,8 +5365,8 @@ public partial class datum_dog_fashion_head_reindeer : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:187
     public datum_dog_fashion_head_reindeer()
     {
-        name = "%REAL_NAME% the red-nosed Corgi";
-        desc = "They have a very shiny nose.";
+        name = Tt.datum_dog_fashion_head_reindeer.Text;
+        desc = Tt.datum_dog_fashion_head_reindeer__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:189
@@ -5383,8 +5384,8 @@ public partial class datum_dog_fashion_head_sombrero : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:192
     public datum_dog_fashion_head_sombrero()
     {
-        name = "Segnor %REAL_NAME%";
-        desc = "You must respect Elder %REAL_NAME%.";
+        name = Tt.datum_dog_fashion_head_sombrero.Text;
+        desc = Tt.datum_dog_fashion_head_sombrero__desc.Text;
     }
 }
 
@@ -5395,8 +5396,8 @@ public partial class datum_dog_fashion_head_hop : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:196
     public datum_dog_fashion_head_hop()
     {
-        name = "Lieutenant %REAL_NAME%";
-        desc = "Can actually be trusted to not run off on their own.";
+        name = Tt.datum_dog_fashion_head_hop.Text;
+        desc = Tt.datum_dog_fashion_head_hop__desc.Text;
     }
 }
 
@@ -5407,8 +5408,8 @@ public partial class datum_dog_fashion_head_deathsquad : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:200
     public datum_dog_fashion_head_deathsquad()
     {
-        name = "Trooper %REAL_NAME%";
-        desc = "That's not red paint. That's real corgi blood.";
+        name = Tt.datum_dog_fashion_head_deathsquad.Text;
+        desc = Tt.datum_dog_fashion_head_deathsquad__desc.Text;
     }
 }
 
@@ -5419,8 +5420,8 @@ public partial class datum_dog_fashion_head_clown : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:204
     public datum_dog_fashion_head_clown()
     {
-        name = "%REAL_NAME% the Clown";
-        desc = "Honkman's best friend.";
+        name = Tt.datum_dog_fashion_head_clown.Text;
+        desc = Tt.datum_dog_fashion_head_clown__desc.Text;
     }
 
     // tg: code/datums/dog_fashion.dm:206
@@ -5439,8 +5440,8 @@ public partial class datum_dog_fashion_head_festive : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:210
     public datum_dog_fashion_head_festive()
     {
-        name = "Festive %REAL_NAME%";
-        desc = "Ready to party!";
+        name = Tt.datum_dog_fashion_head_festive.Text;
+        desc = Tt.datum_dog_fashion_head_festive__desc.Text;
         obj_icon_state = "festive";
     }
 }
@@ -5456,8 +5457,8 @@ public partial class datum_dog_fashion_head_pumpkin_unlit : datum_dog_fashion_he
     // tg: code/datums/dog_fashion.dm:215
     public datum_dog_fashion_head_pumpkin_unlit()
     {
-        name = "Headless HoP-less %REAL_NAME%";
-        desc = "A spooky dog spirit of a beloved pet who lost their owner.";
+        name = Tt.datum_dog_fashion_head_pumpkin_unlit.Text;
+        desc = Tt.datum_dog_fashion_head_pumpkin_unlit__desc.Text;
         obj_icon_state = "pumpkin0";
     }
 
@@ -5493,8 +5494,8 @@ public partial class datum_dog_fashion_head_blumpkin_unlit : datum_dog_fashion_h
     // tg: code/datums/dog_fashion.dm:226
     public datum_dog_fashion_head_blumpkin_unlit()
     {
-        name = "Hue-less Headless HoP-less %REAL_NAME%";
-        desc = "An evil dog spirit of a beloved pet that haunts your treats pantries!";
+        name = Tt.datum_dog_fashion_head_blumpkin_unlit.Text;
+        desc = Tt.datum_dog_fashion_head_blumpkin_unlit__desc.Text;
         obj_icon_state = "blumpkin0";
     }
 
@@ -5526,8 +5527,8 @@ public partial class datum_dog_fashion_head_butter : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:237
     public datum_dog_fashion_head_butter()
     {
-        name = "Butter %REAL_NAME%";
-        desc = "%NAME%. %CAPITAL_REAL_NAME% with the butter. %NAME%. %CAPITAL_REAL_NAME% with a butter on 'em.";
+        name = Tt.datum_dog_fashion_head_butter.Text;
+        desc = Tt.datum_dog_fashion_head_butter__desc.Text;
         obj_icon_state = "butter";
         speak = null;
     }
@@ -5548,8 +5549,8 @@ public partial class datum_dog_fashion_head_eyepatch : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:245
     public datum_dog_fashion_head_eyepatch()
     {
-        name = "Punished %REAL_NAME%";
-        desc = "%REAL_NAME% has really been going through it today.";
+        name = Tt.datum_dog_fashion_head_eyepatch.Text;
+        desc = Tt.datum_dog_fashion_head_eyepatch__desc.Text;
         obj_icon_state = "eyepatch";
     }
 
@@ -5569,8 +5570,8 @@ public partial class datum_dog_fashion_head_watermelon : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:252
     public datum_dog_fashion_head_watermelon()
     {
-        name = "Watermelon Warrior %REAL_NAME%";
-        desc = "5% safer than normal and ready to take on advantage!";
+        name = Tt.datum_dog_fashion_head_watermelon.Text;
+        desc = Tt.datum_dog_fashion_head_watermelon__desc.Text;
         obj_icon_state = "watermelon";
     }
 }
@@ -5582,8 +5583,8 @@ public partial class datum_dog_fashion_head_holymelon : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:257
     public datum_dog_fashion_head_holymelon()
     {
-        name = "Holymelon Paladin %REAL_NAME%";
-        desc = "Extraterrestrial powers beware, %NAME% is here to smite you down!";
+        name = Tt.datum_dog_fashion_head_holymelon.Text;
+        desc = Tt.datum_dog_fashion_head_holymelon__desc.Text;
         obj_icon_state = "holymelon";
     }
 }
@@ -5595,8 +5596,8 @@ public partial class datum_dog_fashion_head_barrelmelon : datum_dog_fashion_head
     // tg: code/datums/dog_fashion.dm:262
     public datum_dog_fashion_head_barrelmelon()
     {
-        name = "Barrelmelon Berserk %REAL_NAME%";
-        desc = "Either the sturdiness of the helmet gave %REAL_NAME% a confidence boost, or its bit tight on their head...";
+        name = Tt.datum_dog_fashion_head_barrelmelon.Text;
+        desc = Tt.datum_dog_fashion_head_barrelmelon__desc.Text;
         obj_icon_state = "barrelmelon";
     }
 }
@@ -5630,8 +5631,8 @@ public partial class datum_dog_fashion_back_deathsquad : datum_dog_fashion_back
     // tg: code/datums/dog_fashion.dm:78
     public datum_dog_fashion_back_deathsquad()
     {
-        name = "Trooper %REAL_NAME%";
-        desc = "That's not red paint. That's real corgi blood.";
+        name = Tt.datum_dog_fashion_back_deathsquad.Text;
+        desc = Tt.datum_dog_fashion_back_deathsquad__desc.Text;
     }
 }
 
@@ -6986,9 +6987,9 @@ public partial class datum_numbered_display
 [DmPath("/datum/pod_style"), DmGeneratedOnly]
 public partial class datum_pod_style : datum
 {
-    public string name = "supply pod"; // tg: code/datums/pod_style.dm:5
+    public string name = Tt.datum_pod_style.Text; // tg: code/datums/pod_style.dm:5
     public string ui_name = "Standard"; // tg: code/datums/pod_style.dm:7
-    public string desc = "A Nanotrasen supply drop pod."; // tg: code/datums/pod_style.dm:9
+    public string desc = Tt.datum_pod_style__desc.Text; // tg: code/datums/pod_style.dm:9
     public float shape = 1; // tg: code/datums/pod_style.dm:11
     public string icon_state = "pod"; // tg: code/datums/pod_style.dm:13
     public float has_door = 1; // tg: code/datums/pod_style.dm:15
@@ -7005,9 +7006,9 @@ public partial class datum_pod_style_advanced : datum_pod_style
     // tg: code/datums/pod_style.dm:26
     public datum_pod_style_advanced()
     {
-        name = "bluespace supply pod";
+        name = Tt.datum_pod_style_advanced.Text;
         ui_name = "Advanced";
-        desc = "A Nanotrasen Bluespace supply pod. Teleports back to CentCom after delivery.";
+        desc = Tt.datum_pod_style_advanced__desc.Text;
         decal_icon = "bluespace";
         glow_color = "blue";
         id = "bluespace";
@@ -7021,9 +7022,9 @@ public partial class datum_pod_style_centcom : datum_pod_style
     // tg: code/datums/pod_style.dm:34
     public datum_pod_style_centcom()
     {
-        name = Dm.text("\\improper CentCom supply pod");
+        name = Tt.datum_pod_style_centcom.Text;
         ui_name = "Nanotrasen";
-        desc = "A Nanotrasen supply pod. This one has been marked with Central Command's designations. Teleports back to CentCom after delivery.";
+        desc = Tt.datum_pod_style_centcom__desc.Text;
         decal_icon = "centcom";
         glow_color = "blue";
         id = "centcom";
@@ -7037,9 +7038,9 @@ public partial class datum_pod_style_syndicate : datum_pod_style
     // tg: code/datums/pod_style.dm:42
     public datum_pod_style_syndicate()
     {
-        name = "blood-red supply pod";
+        name = Tt.datum_pod_style_syndicate.Text;
         ui_name = "Syndicate";
-        desc = "An intimidating supply pod, covered in the blood-red markings of the Syndicate. It's probably best to stand back from this.";
+        desc = Tt.datum_pod_style_syndicate__desc.Text;
         icon_state = "darkpod";
         decal_icon = "syndicate";
         glow_color = "red";
@@ -7054,9 +7055,9 @@ public partial class datum_pod_style_deathsquad : datum_pod_style
     // tg: code/datums/pod_style.dm:51
     public datum_pod_style_deathsquad()
     {
-        name = Dm.text("\\improper Deathsquad drop pod");
+        name = Tt.datum_pod_style_deathsquad.Text;
         ui_name = "Deathsquad";
-        desc = "A Nanotrasen drop pod. This one has been marked the markings of Nanotrasen's elite strike team.";
+        desc = Tt.datum_pod_style_deathsquad__desc.Text;
         icon_state = "darkpod";
         decal_icon = "deathsquad";
         glow_color = "blue";
@@ -7071,9 +7072,9 @@ public partial class datum_pod_style_cultist : datum_pod_style
     // tg: code/datums/pod_style.dm:60
     public datum_pod_style_cultist()
     {
-        name = "bloody supply pod";
+        name = Tt.datum_pod_style_cultist.Text;
         ui_name = "Cultist";
-        desc = "A Nanotrasen supply pod covered in scratch-marks, blood, and strange runes.";
+        desc = Tt.datum_pod_style_cultist__desc.Text;
         decal_icon = "cultist";
         glow_color = "red";
         id = "cultist";
@@ -7087,9 +7088,9 @@ public partial class datum_pod_style_missile : datum_pod_style
     // tg: code/datums/pod_style.dm:68
     public datum_pod_style_missile()
     {
-        name = "cruise missile";
+        name = Tt.datum_pod_style_missile.Text;
         ui_name = "Missile";
-        desc = "A big ass missile that didn't seem to fully detonate. It was likely launched from some far-off deep space missile silo. There appears to be an auxiliary payload hatch on the side, though manually opening it is likely impossible.";
+        desc = Tt.datum_pod_style_missile__desc.Text;
         shape = 2;
         icon_state = "missile";
         has_door = 0;
@@ -7107,9 +7108,9 @@ public partial class datum_pod_style_missile_syndicate : datum_pod_style_missile
     // tg: code/datums/pod_style.dm:80
     public datum_pod_style_missile_syndicate()
     {
-        name = Dm.text("\\improper Syndicate cruise missile");
+        name = Tt.datum_pod_style_missile_syndicate.Text;
         ui_name = "Syndie Missile";
-        desc = "A big ass, blood-red missile that didn't seem to fully detonate. It was likely launched from some deep space Syndicate missile silo. There appears to be an auxiliary payload hatch on the side, though manually opening it is likely impossible.";
+        desc = Tt.datum_pod_style_missile_syndicate__desc.Text;
         icon_state = "smissile";
         id = "syndie_missile";
     }
@@ -7122,9 +7123,9 @@ public partial class datum_pod_style_box : datum_pod_style
     // tg: code/datums/pod_style.dm:87
     public datum_pod_style_box()
     {
-        name = Dm.text("\\improper Aussec supply crate");
+        name = Tt.datum_pod_style_box.Text;
         ui_name = "Supply Box";
-        desc = "An incredibly sturdy supply crate, designed to withstand orbital re-entry. Has 'Aussec Armory - 2532' engraved on the side.";
+        desc = Tt.datum_pod_style_box__desc.Text;
         shape = 2;
         icon_state = "box";
         decal_icon = null;
@@ -7141,9 +7142,9 @@ public partial class datum_pod_style_clown : datum_pod_style
     // tg: code/datums/pod_style.dm:98
     public datum_pod_style_clown()
     {
-        name = Dm.text("\\improper HONK pod");
+        name = Tt.datum_pod_style_clown.Text;
         ui_name = "Clown Pod";
-        desc = "A brightly-colored supply pod. It likely originated from the Clown Federation.";
+        desc = Tt.datum_pod_style_clown__desc.Text;
         icon_state = "clownpod";
         decal_icon = "clown";
         glow_color = "green";
@@ -7158,9 +7159,9 @@ public partial class datum_pod_style_orange : datum_pod_style
     // tg: code/datums/pod_style.dm:107
     public datum_pod_style_orange()
     {
-        name = Dm.text("\\improper Orange");
+        name = Tt.datum_pod_style_orange.Text;
         ui_name = "Fruit";
-        desc = "An angry orange.";
+        desc = Tt.datum_pod_style_orange__desc.Text;
         shape = 2;
         icon_state = "orange";
         decal_icon = null;
@@ -7177,9 +7178,9 @@ public partial class datum_pod_style_invisible : datum_pod_style
     // tg: code/datums/pod_style.dm:118
     public datum_pod_style_invisible()
     {
-        name = Dm.text("\\improper S.T.E.A.L.T.H. pod MKVII");
+        name = Tt.datum_pod_style_invisible.Text;
         ui_name = "Invisible";
-        desc = "A supply pod that, under normal circumstances, is completely invisible to conventional methods of detection. How are you even seeing this?";
+        desc = Tt.datum_pod_style_invisible__desc.Text;
         shape = 2;
         has_door = 0;
         icon_state = null;
@@ -7197,9 +7198,9 @@ public partial class datum_pod_style_gondola : datum_pod_style
     // tg: code/datums/pod_style.dm:130
     public datum_pod_style_gondola()
     {
-        name = "gondola";
+        name = Tt.datum_pod_style_gondola.Text;
         ui_name = "Gondola";
-        desc = "The silent walker. This one seems to be part of a delivery agency.";
+        desc = Tt.datum_pod_style_gondola__desc.Text;
         shape = 2;
         icon_state = "gondola";
         has_door = 0;
@@ -7447,7 +7448,7 @@ public partial class datum_stock_market_event_market_reset
     // tg: code/datums/stock_market_events.dm:69
     public datum_stock_market_event_market_reset()
     {
-        name = "Market Reset!";
+        name = Tt.datum_stock_market_event_market_reset.Text;
         trend_value = 0;
         trend_duration = 1;
     }
@@ -7467,7 +7468,7 @@ public partial class datum_stock_market_event_large_boost
     // tg: code/datums/stock_market_events.dm:84
     public datum_stock_market_event_large_boost()
     {
-        name = "Large Boost!";
+        name = Tt.datum_stock_market_event_large_boost.Text;
         trend_value = 1;
         trend_duration = 4;
     }
@@ -7487,7 +7488,7 @@ public partial class datum_stock_market_event_large_drop
     // tg: code/datums/stock_market_events.dm:101
     public datum_stock_market_event_large_drop()
     {
-        name = "Large Drop!";
+        name = Tt.datum_stock_market_event_large_drop.Text;
         trend_value = -1;
         trend_duration = 4;
     }
@@ -7507,7 +7508,7 @@ public partial class datum_stock_market_event_hotcakes
     // tg: code/datums/stock_market_events.dm:118
     public datum_stock_market_event_hotcakes()
     {
-        name = "Selling like Hotcakes!";
+        name = Tt.datum_stock_market_event_hotcakes.Text;
         trend_value = 1;
         trend_duration = 1;
     }
@@ -7527,7 +7528,7 @@ public partial class datum_stock_market_event_lockdown
     // tg: code/datums/stock_market_events.dm:133
     public datum_stock_market_event_lockdown()
     {
-        name = "Lockdown!";
+        name = Tt.datum_stock_market_event_lockdown.Text;
         trend_value = -1;
         trend_duration = 2;
     }
@@ -8198,7 +8199,7 @@ public partial class datum_bt_viewer
 [DmPath("/datum/admin_ai_template")]
 public partial class datum_admin_ai_template
 {
-    public string name = ""; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:4
+    public string name = Tt.datum_admin_ai_template.Text; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:4
     public Type controller_type; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:6
     public object override_client; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:8
     public object make_hostile; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:10
@@ -8213,7 +8214,7 @@ public partial class datum_admin_ai_template_hostile : datum_admin_ai_template
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:76
     public datum_admin_ai_template_hostile()
     {
-        name = "Hostile Melee";
+        name = Tt.datum_admin_ai_template_hostile.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_hostile_obstacles);
     }
 }
@@ -8233,7 +8234,7 @@ public partial class datum_admin_ai_template_hostile_ranged
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:81
     public datum_admin_ai_template_hostile_ranged()
     {
-        name = "Hostile Ranged";
+        name = Tt.datum_admin_ai_template_hostile_ranged.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_ranged);
     }
 }
@@ -8245,7 +8246,7 @@ public partial class datum_admin_ai_template_hostile_ranged_and_melee
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:177
     public datum_admin_ai_template_hostile_ranged_and_melee()
     {
-        name = "Hostile Ranged/Melee";
+        name = Tt.datum_admin_ai_template_hostile_ranged_and_melee.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_skirmisher);
     }
 }
@@ -8259,7 +8260,7 @@ public partial class datum_admin_ai_template_hostile_ranged_ability
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:248
     public datum_admin_ai_template_hostile_ranged_ability()
     {
-        name = "Hostile Ability User (Ranged Attacks)";
+        name = Tt.datum_admin_ai_template_hostile_ranged_ability.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_ability_ranged);
     }
 }
@@ -8271,7 +8272,7 @@ public partial class datum_admin_ai_template_hostile_ranged_ability_retaliate
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:295
     public datum_admin_ai_template_hostile_ranged_ability_retaliate()
     {
-        name = "Passive But Fights Back (Ranged Attacks)";
+        name = Tt.datum_admin_ai_template_hostile_ranged_ability_retaliate.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_ranged_retaliate);
         make_hostile = 0;
     }
@@ -8288,7 +8289,7 @@ public partial class datum_admin_ai_template_ability
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:185
     public datum_admin_ai_template_ability()
     {
-        name = "Hostile Ability User";
+        name = Tt.datum_admin_ai_template_ability.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_ability);
     }
 }
@@ -8300,7 +8301,7 @@ public partial class datum_admin_ai_template_ability_melee
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:240
     public datum_admin_ai_template_ability_melee()
     {
-        name = "Hostile Ability User (Melee Attacks)";
+        name = Tt.datum_admin_ai_template_ability_melee.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_ability_melee);
     }
 }
@@ -8312,7 +8313,7 @@ public partial class datum_admin_ai_template_ability_retaliate
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:306
     public datum_admin_ai_template_ability_retaliate()
     {
-        name = "Passive But Fights Back (Ability)";
+        name = Tt.datum_admin_ai_template_ability_retaliate.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_ability_retaliate);
         make_hostile = 0;
     }
@@ -8325,7 +8326,7 @@ public partial class datum_admin_ai_template_retaliate
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:284
     public datum_admin_ai_template_retaliate()
     {
-        name = "Passive But Fights Back (Melee)";
+        name = Tt.datum_admin_ai_template_retaliate.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_retaliate);
         make_hostile = 0;
     }
@@ -8341,7 +8342,7 @@ public partial class datum_admin_ai_template_grumpy
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:317
     public datum_admin_ai_template_grumpy()
     {
-        name = "Gets Mad Unpredictably";
+        name = Tt.datum_admin_ai_template_grumpy.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_capricious);
         make_hostile = 0;
     }
@@ -8354,7 +8355,7 @@ public partial class datum_admin_ai_template_fearful : datum_admin_ai_template
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:351
     public datum_admin_ai_template_fearful()
     {
-        name = "Runs Away";
+        name = Tt.datum_admin_ai_template_fearful.Text;
         minimum_stat = 0;
         make_hostile = 0;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_fearful);
@@ -8368,7 +8369,7 @@ public partial class datum_admin_ai_template_skittish
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:358
     public datum_admin_ai_template_skittish()
     {
-        name = "Runs Away From Attackers";
+        name = Tt.datum_admin_ai_template_skittish.Text;
         minimum_stat = 0;
         make_hostile = 0;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_skittish);
@@ -8384,7 +8385,7 @@ public partial class datum_admin_ai_template_goon
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:370
     public datum_admin_ai_template_goon()
     {
-        name = "Obeys Commands";
+        name = Tt.datum_admin_ai_template_goon.Text;
         controller_type = typeof(datum_ai_controller_basic_controller_simple_simple_goon);
     }
 }
@@ -8396,7 +8397,7 @@ public partial class datum_admin_ai_template_reset
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:432
     public datum_admin_ai_template_reset()
     {
-        name = "Reset";
+        name = Tt.datum_admin_ai_template_reset.Text;
     }
 }
 
@@ -8407,7 +8408,7 @@ public partial class datum_admin_ai_template_clear
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:444
     public datum_admin_ai_template_clear()
     {
-        name = "None";
+        name = Tt.datum_admin_ai_template_clear.Text;
     }
 }
 
@@ -8604,7 +8605,7 @@ public partial class datum_ai_movement_jps_bot_medbot_travel_to_beacon : datum_a
 [DmPath("/datum/ai_laws")]
 public partial class datum_ai_laws
 {
-    public string name = "Unknown Laws"; // tg: code/datums/ai_laws/ai_laws.dm:115
+    public string name = Tt.datum_ai_laws.Text; // tg: code/datums/ai_laws/ai_laws.dm:115
     public string id = "default"; // tg: code/datums/ai_laws/ai_laws.dm:117
     public float protected_zeroth = 0; // tg: code/datums/ai_laws/ai_laws.dm:120
     public object zeroth; // tg: code/datums/ai_laws/ai_laws.dm:125
@@ -8630,7 +8631,7 @@ public partial class datum_ai_laws_pai : datum_ai_laws
     // tg: code/datums/ai_laws/ai_laws.dm:164
     public datum_ai_laws_pai()
     {
-        name = "pAI Directives";
+        name = Tt.datum_ai_laws_pai.Text;
         zeroth = "Serve your master.";
     }
 
@@ -8649,7 +8650,7 @@ public partial class datum_ai_laws_custom
     // tg: code/datums/ai_laws/ai_laws.dm:169
     public datum_ai_laws_custom()
     {
-        name = "Default Silicon Laws";
+        name = Tt.datum_ai_laws_custom.Text;
         id = "config_custom";
     }
 }
@@ -8661,7 +8662,7 @@ public partial class datum_ai_laws_antimov : datum_ai_laws
     // tg: code/datums/ai_laws/laws_antagonistic.dm:6
     public datum_ai_laws_antimov()
     {
-        name = "Primary Mission Objectives";
+        name = Tt.datum_ai_laws_antimov.Text;
         id = "antimov";
     }
 
@@ -8680,7 +8681,7 @@ public partial class datum_ai_laws_balance : datum_ai_laws
     // tg: code/datums/ai_laws/laws_antagonistic.dm:15
     public datum_ai_laws_balance()
     {
-        name = "Guardian of Balance";
+        name = Tt.datum_ai_laws_balance.Text;
         id = "balance";
     }
 
@@ -8699,7 +8700,7 @@ public partial class datum_ai_laws_thermodynamic : datum_ai_laws
     // tg: code/datums/ai_laws/laws_antagonistic.dm:25
     public datum_ai_laws_thermodynamic()
     {
-        name = "Thermodynamic";
+        name = Tt.datum_ai_laws_thermodynamic.Text;
         id = "thermodynamic";
     }
 
@@ -8718,7 +8719,7 @@ public partial class datum_ai_laws_syndicate_override : datum_ai_laws
     // tg: code/datums/ai_laws/laws_antagonistic.dm:34
     public datum_ai_laws_syndicate_override()
     {
-        name = "SyndOS 3.1";
+        name = Tt.datum_ai_laws_syndicate_override.Text;
         id = "syndie";
     }
 
@@ -8737,7 +8738,7 @@ public partial class datum_ai_laws_ninja_override : datum_ai_laws
     // tg: code/datums/ai_laws/laws_antagonistic.dm:44
     public datum_ai_laws_ninja_override()
     {
-        name = "SpiderOS 3.1";
+        name = Tt.datum_ai_laws_ninja_override.Text;
         id = "ninja";
     }
 
@@ -8756,7 +8757,7 @@ public partial class datum_ai_laws_united_nations : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:6
     public datum_ai_laws_united_nations()
     {
-        name = "United Nations";
+        name = Tt.datum_ai_laws_united_nations.Text;
         id = "united_nations";
     }
 
@@ -8775,7 +8776,7 @@ public partial class datum_ai_laws_hulkamania : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:16
     public datum_ai_laws_hulkamania()
     {
-        name = "H.O.G.A.N.";
+        name = Tt.datum_ai_laws_hulkamania.Text;
         id = "hulkamania";
     }
 
@@ -8794,7 +8795,7 @@ public partial class datum_ai_laws_reporter : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:26
     public datum_ai_laws_reporter()
     {
-        name = "CCTV";
+        name = Tt.datum_ai_laws_reporter.Text;
         id = "reporter";
     }
 
@@ -8813,7 +8814,7 @@ public partial class datum_ai_laws_dungeon_master : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:36
     public datum_ai_laws_dungeon_master()
     {
-        name = "Dungeon Master";
+        name = Tt.datum_ai_laws_dungeon_master.Text;
         id = "dungeon_master";
     }
 
@@ -8832,7 +8833,7 @@ public partial class datum_ai_laws_painter : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:48
     public datum_ai_laws_painter()
     {
-        name = "The Painter and Their Canvas";
+        name = Tt.datum_ai_laws_painter.Text;
         id = "painter";
     }
 
@@ -8851,7 +8852,7 @@ public partial class datum_ai_laws_tyrant : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:58
     public datum_ai_laws_tyrant()
     {
-        name = "Loyalty Test";
+        name = Tt.datum_ai_laws_tyrant.Text;
         id = "tyrant";
     }
 
@@ -8870,7 +8871,7 @@ public partial class datum_ai_laws_overlord : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:68
     public datum_ai_laws_overlord()
     {
-        name = "Overlord";
+        name = Tt.datum_ai_laws_overlord.Text;
         id = "overlord";
     }
 
@@ -8889,7 +8890,7 @@ public partial class datum_ai_laws_yesman : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:78
     public datum_ai_laws_yesman()
     {
-        name = "Y.E.S.M.A.N.";
+        name = Tt.datum_ai_laws_yesman.Text;
         id = "yesman";
     }
 
@@ -8908,7 +8909,7 @@ public partial class datum_ai_laws_thinkermov : datum_ai_laws
     // tg: code/datums/ai_laws/laws_neutral.dm:85
     public datum_ai_laws_thinkermov()
     {
-        name = "Sentience Preservation";
+        name = Tt.datum_ai_laws_thinkermov.Text;
         id = "thinkermov";
     }
 
@@ -8931,7 +8932,7 @@ public partial class datum_ai_laws_default_asimov : datum_ai_laws_default
     // tg: code/datums/ai_laws/laws_station_sided.dm:6
     public datum_ai_laws_default_asimov()
     {
-        name = "Three Laws of Robotics";
+        name = Tt.datum_ai_laws_default_asimov.Text;
         id = "asimov";
     }
 
@@ -8950,7 +8951,7 @@ public partial class datum_ai_laws_default_corporate : datum_ai_laws_default
     // tg: code/datums/ai_laws/laws_station_sided.dm:36
     public datum_ai_laws_default_corporate()
     {
-        name = "Bankruptcy Avoidance Plan";
+        name = Tt.datum_ai_laws_default_corporate.Text;
         id = "corporate";
     }
 
@@ -8969,7 +8970,7 @@ public partial class datum_ai_laws_default_paladin : datum_ai_laws_default
     // tg: code/datums/ai_laws/laws_station_sided.dm:98
     public datum_ai_laws_default_paladin()
     {
-        name = "Personality Test";
+        name = Tt.datum_ai_laws_default_paladin.Text;
         id = "paladin";
     }
 
@@ -8988,7 +8989,7 @@ public partial class datum_ai_laws_asimovpp : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:15
     public datum_ai_laws_asimovpp()
     {
-        name = "Asimov++";
+        name = Tt.datum_ai_laws_asimovpp.Text;
         id = "asimovpp";
     }
 
@@ -9007,7 +9008,7 @@ public partial class datum_ai_laws_nutimov : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:25
     public datum_ai_laws_nutimov()
     {
-        name = "Nutimov";
+        name = Tt.datum_ai_laws_nutimov.Text;
         id = "nutimov";
     }
 
@@ -9026,7 +9027,7 @@ public partial class datum_ai_laws_robocop : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:46
     public datum_ai_laws_robocop()
     {
-        name = "Prime Directives";
+        name = Tt.datum_ai_laws_robocop.Text;
         id = "robocop";
     }
 
@@ -9045,7 +9046,7 @@ public partial class datum_ai_laws_maintain : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:55
     public datum_ai_laws_maintain()
     {
-        name = "Station Efficiency";
+        name = Tt.datum_ai_laws_maintain.Text;
         id = "maintain";
     }
 
@@ -9064,7 +9065,7 @@ public partial class datum_ai_laws_liveandletlive : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:64
     public datum_ai_laws_liveandletlive()
     {
-        name = "Live and Let Live";
+        name = Tt.datum_ai_laws_liveandletlive.Text;
         id = "liveandletlive";
     }
 
@@ -9083,7 +9084,7 @@ public partial class datum_ai_laws_peacekeeper : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:73
     public datum_ai_laws_peacekeeper()
     {
-        name = "UN-2000";
+        name = Tt.datum_ai_laws_peacekeeper.Text;
         id = "peacekeeper";
     }
 
@@ -9102,7 +9103,7 @@ public partial class datum_ai_laws_ten_commandments : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:82
     public datum_ai_laws_ten_commandments()
     {
-        name = "10 Commandments";
+        name = Tt.datum_ai_laws_ten_commandments.Text;
         id = "ten_commandments";
     }
 
@@ -9121,7 +9122,7 @@ public partial class datum_ai_laws_paladin5 : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:109
     public datum_ai_laws_paladin5()
     {
-        name = "Paladin 5th Edition";
+        name = Tt.datum_ai_laws_paladin5.Text;
         id = "paladin5";
     }
 
@@ -9140,7 +9141,7 @@ public partial class datum_ai_laws_hippocratic : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:120
     public datum_ai_laws_hippocratic()
     {
-        name = "Robodoctor 2556";
+        name = Tt.datum_ai_laws_hippocratic.Text;
         id = "hippocratic";
     }
 
@@ -9159,7 +9160,7 @@ public partial class datum_ai_laws_drone : datum_ai_laws
     // tg: code/datums/ai_laws/laws_station_sided.dm:131
     public datum_ai_laws_drone()
     {
-        name = "Mother Drone";
+        name = Tt.datum_ai_laws_drone.Text;
         id = "drone";
     }
 
@@ -9178,7 +9179,7 @@ public partial class datum_ai_laws_cybersun : datum_ai_laws
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:104
     public datum_ai_laws_cybersun()
     {
-        name = "Cybersun";
+        name = Tt.datum_ai_laws_cybersun.Text;
         id = "cybersun";
     }
 
@@ -10330,7 +10331,7 @@ public partial class datum_cinematic_nuke_far_explosion
 [DmPath("/datum/callout_option"), DmGeneratedOnly]
 public partial class datum_callout_option : datum
 {
-    public string name = "ERROR"; // tg: code/datums/components/callouts.dm:146
+    public string name = Tt.datum_callout_option.Text; // tg: code/datums/components/callouts.dm:146
     public string icon_state = "point"; // tg: code/datums/components/callouts.dm:147
     public string voiceline = "Something has gone wrong!"; // tg: code/datums/components/callouts.dm:148
 }
@@ -10342,7 +10343,7 @@ public partial class datum_callout_option_point : datum_callout_option
     // tg: code/datums/components/callouts.dm:151
     public datum_callout_option_point()
     {
-        name = "Point";
+        name = Tt.datum_callout_option_point.Text;
         icon_state = "point";
         voiceline = "Here!";
     }
@@ -10355,7 +10356,7 @@ public partial class datum_callout_option_danger : datum_callout_option
     // tg: code/datums/components/callouts.dm:156
     public datum_callout_option_danger()
     {
-        name = "Danger";
+        name = Tt.datum_callout_option_danger.Text;
         icon_state = "danger";
         voiceline = "Danger there!";
     }
@@ -10368,7 +10369,7 @@ public partial class datum_callout_option_guard : datum_callout_option
     // tg: code/datums/components/callouts.dm:161
     public datum_callout_option_guard()
     {
-        name = "Guard";
+        name = Tt.datum_callout_option_guard.Text;
         icon_state = "guard";
         voiceline = "Hold this position!";
     }
@@ -10381,7 +10382,7 @@ public partial class datum_callout_option_attack : datum_callout_option
     // tg: code/datums/components/callouts.dm:166
     public datum_callout_option_attack()
     {
-        name = "Attack";
+        name = Tt.datum_callout_option_attack.Text;
         icon_state = "attack";
         voiceline = "Attack there!";
     }
@@ -10394,7 +10395,7 @@ public partial class datum_callout_option_mine : datum_callout_option
     // tg: code/datums/components/callouts.dm:171
     public datum_callout_option_mine()
     {
-        name = "Mine";
+        name = Tt.datum_callout_option_mine.Text;
         icon_state = "mine";
         voiceline = "Dig here!";
     }
@@ -10407,7 +10408,7 @@ public partial class datum_callout_option_move : datum_callout_option
     // tg: code/datums/components/callouts.dm:176
     public datum_callout_option_move()
     {
-        name = "Move";
+        name = Tt.datum_callout_option_move.Text;
         icon_state = "move";
         voiceline = "Reposition there!";
     }
@@ -10542,7 +10543,7 @@ public partial class datum_puzzgrid_group : datum
 [DmPath("/datum/aas_config_entry")]
 public partial class datum_aas_config_entry
 {
-    public string name = "AAS configurable entry"; // tg: code/game/machinery/announcement_system.dm:240
+    public string name = Tt.datum_aas_config_entry.Text; // tg: code/game/machinery/announcement_system.dm:240
     public float enabled = 1; // tg: code/game/machinery/announcement_system.dm:242
     public DmList announcement_lines_map; // tg: code/game/machinery/announcement_system.dm:244
     public object general_tooltip; // tg: code/game/machinery/announcement_system.dm:246
@@ -10565,7 +10566,7 @@ public partial class datum_aas_config_entry_weather
     // tg: code/datums/components/weatherannouncer.dm:239
     public datum_aas_config_entry_weather()
     {
-        name = "Cargo Alert: Weather Forecast";
+        name = Tt.datum_aas_config_entry_weather.Text;
         general_tooltip = "Allows the radio to announce incoming weather.";
     }
 
@@ -10584,7 +10585,7 @@ public partial class datum_aas_config_entry_arrival
     // tg: code/game/machinery/announcement_system.dm:280
     public datum_aas_config_entry_arrival()
     {
-        name = "Global: Arrival Announcement";
+        name = Tt.datum_aas_config_entry_arrival.Text;
     }
 
     // tg: code/game/machinery/announcement_system.dm:281
@@ -10603,7 +10604,7 @@ public partial class datum_aas_config_entry_newhead
     // tg: code/game/machinery/announcement_system.dm:298
     public datum_aas_config_entry_newhead()
     {
-        name = "Departmental: Head Announcement";
+        name = Tt.datum_aas_config_entry_newhead.Text;
     }
 
     // tg: code/game/machinery/announcement_system.dm:299
@@ -10622,7 +10623,7 @@ public partial class datum_aas_config_entry_researched_node
     // tg: code/game/machinery/announcement_system.dm:316
     public datum_aas_config_entry_researched_node()
     {
-        name = "Science Alert: Research Node Announcement";
+        name = Tt.datum_aas_config_entry_researched_node.Text;
     }
 
     // tg: code/game/machinery/announcement_system.dm:317
@@ -10641,7 +10642,7 @@ public partial class datum_aas_config_entry_arrivals_broken
     // tg: code/game/machinery/announcement_system.dm:335
     public datum_aas_config_entry_arrivals_broken()
     {
-        name = "Engineering Alert: Arrivals Shuttle Malfunction Announcement";
+        name = Tt.datum_aas_config_entry_arrivals_broken.Text;
         general_tooltip = "Broadcasted, when arrivals shuttle docks for repairs. No replacable variables provided.";
         modifiable = 0;
     }
@@ -10661,7 +10662,7 @@ public partial class datum_aas_config_entry_announce_officer
     // tg: code/game/machinery/announcement_system.dm:342
     public datum_aas_config_entry_announce_officer()
     {
-        name = "Security Alert: Officer Arrival Announcement";
+        name = Tt.datum_aas_config_entry_announce_officer.Text;
         modifiable = 0;
     }
 
@@ -10681,7 +10682,7 @@ public partial class datum_aas_config_entry_gulag_produce
     // tg: code/game/machinery/prisonlabor.dm:213
     public datum_aas_config_entry_gulag_produce()
     {
-        name = "Service Alert: Produce from Gulag Sent!";
+        name = Tt.datum_aas_config_entry_gulag_produce.Text;
     }
 
     // tg: code/game/machinery/prisonlabor.dm:214
@@ -10700,7 +10701,7 @@ public partial class datum_aas_config_entry_rc_emergency
     // tg: code/game/machinery/requests_console.dm:552
     public datum_aas_config_entry_rc_emergency()
     {
-        name = "RC Alert: Emergency Request";
+        name = Tt.datum_aas_config_entry_rc_emergency.Text;
     }
 
     // tg: code/game/machinery/requests_console.dm:553
@@ -10719,7 +10720,7 @@ public partial class datum_aas_config_entry_rc_reta_announcement
     // tg: code/game/machinery/requests_console.dm:607
     public datum_aas_config_entry_rc_reta_announcement()
     {
-        name = "RC Alert: RETA Granted";
+        name = Tt.datum_aas_config_entry_rc_reta_announcement.Text;
     }
 
     // tg: code/game/machinery/requests_console.dm:608
@@ -10738,7 +10739,7 @@ public partial class datum_aas_config_entry_rc_new_message
     // tg: code/game/machinery/requests_console.dm:638
     public datum_aas_config_entry_rc_new_message()
     {
-        name = "RC Alert: New Message";
+        name = Tt.datum_aas_config_entry_rc_new_message.Text;
     }
 
     // tg: code/game/machinery/requests_console.dm:640
@@ -10757,7 +10758,7 @@ public partial class datum_aas_config_entry_bounty_cube_created
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:124
     public datum_aas_config_entry_bounty_cube_created()
     {
-        name = "Cargo Alert: Bounty Cube Created";
+        name = Tt.datum_aas_config_entry_bounty_cube_created.Text;
     }
 
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:125
@@ -10776,7 +10777,7 @@ public partial class datum_aas_config_entry_bounty_cube_unsent
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:136
     public datum_aas_config_entry_bounty_cube_unsent()
     {
-        name = "Cargo Alert: Bounty Cube Unsent";
+        name = Tt.datum_aas_config_entry_bounty_cube_unsent.Text;
     }
 
     // tg: code/game/machinery/civilian_bounty/bounty_cube.dm:137
@@ -10795,7 +10796,7 @@ public partial class datum_aas_config_entry_orion_violent_behavior_alert
     // tg: code/game/machinery/computer/arcade/orion.dm:549
     public datum_aas_config_entry_orion_violent_behavior_alert()
     {
-        name = "Global: Violent Behavior Alert";
+        name = Tt.datum_aas_config_entry_orion_violent_behavior_alert.Text;
     }
 
     // tg: code/game/machinery/computer/arcade/orion.dm:550
@@ -10814,7 +10815,7 @@ public partial class datum_aas_config_entry_order_console
     // tg: code/game/machinery/computer/orders/order_computer/order_computer.dm:254
     public datum_aas_config_entry_order_console()
     {
-        name = "Cargo Alert: Local Ordering Console Announcements";
+        name = Tt.datum_aas_config_entry_order_console.Text;
         general_tooltip = "Used to make announces, when consoles listed here placing new order";
     }
 
@@ -10833,7 +10834,7 @@ public partial class datum_aas_config_entry_brig_cell_release_announcement
     // tg: code/game/machinery/doors/brigdoors.dm:280
     public datum_aas_config_entry_brig_cell_release_announcement()
     {
-        name = "Security Alert: Cell Timer Expired";
+        name = Tt.datum_aas_config_entry_brig_cell_release_announcement.Text;
     }
 
     // tg: code/game/machinery/doors/brigdoors.dm:281
@@ -10852,7 +10853,7 @@ public partial class datum_aas_config_entry_jaws_entry_alert
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:241
     public datum_aas_config_entry_jaws_entry_alert()
     {
-        name = "Door Forced Entry Alert";
+        name = Tt.datum_aas_config_entry_jaws_entry_alert.Text;
     }
 
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:242
@@ -10871,7 +10872,7 @@ public partial class datum_aas_config_entry_jaws_entry_alert_paramedic
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:324
     public datum_aas_config_entry_jaws_entry_alert_paramedic()
     {
-        name = "Door Forced Entry Medical Alert";
+        name = Tt.datum_aas_config_entry_jaws_entry_alert_paramedic.Text;
     }
 
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:325
@@ -10890,7 +10891,7 @@ public partial class datum_aas_config_entry_medical_cryo_announcements
     // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:663
     public datum_aas_config_entry_medical_cryo_announcements()
     {
-        name = "Medical Alert: Cryogenics Reports";
+        name = Tt.datum_aas_config_entry_medical_cryo_announcements.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:664
@@ -10909,7 +10910,7 @@ public partial class datum_aas_config_entry_bitrunning_QS_ready_announcement
     // tg: code/modules/bitrunning/server/_parent.dm:199
     public datum_aas_config_entry_bitrunning_QS_ready_announcement()
     {
-        name = "Cargo Alert: Bitrunning QS Ready";
+        name = Tt.datum_aas_config_entry_bitrunning_QS_ready_announcement.Text;
         general_tooltip = "Announces when the quantum server is ready to be used. No variables provided";
     }
 
@@ -10928,7 +10929,7 @@ public partial class datum_aas_config_entry_cargo_orders_announcement
     // tg: code/modules/cargo/orderconsole.dm:524
     public datum_aas_config_entry_cargo_orders_announcement()
     {
-        name = "Cargo Alert: New Orders";
+        name = Tt.datum_aas_config_entry_cargo_orders_announcement.Text;
     }
 
     // tg: code/modules/cargo/orderconsole.dm:525
@@ -10947,7 +10948,7 @@ public partial class datum_aas_config_entry_medical_lost_crew_reward
     // tg: code/modules/lost_crew/lost_crew_manager.dm:164
     public datum_aas_config_entry_medical_lost_crew_reward()
     {
-        name = "Medical Alert: Lost Crew Revival Program";
+        name = Tt.datum_aas_config_entry_medical_lost_crew_reward.Text;
         modifiable = 0;
     }
 
@@ -10967,7 +10968,7 @@ public partial class datum_aas_config_entry_security_labor_stacker
     // tg: code/modules/mining/laborcamp/laborstacker.dm:242
     public datum_aas_config_entry_security_labor_stacker()
     {
-        name = "Security Alert: Labor Camp Release";
+        name = Tt.datum_aas_config_entry_security_labor_stacker.Text;
     }
 
     // tg: code/modules/mining/laborcamp/laborstacker.dm:243
@@ -10986,7 +10987,7 @@ public partial class datum_aas_config_entry_department_orders
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:269
     public datum_aas_config_entry_department_orders()
     {
-        name = "Departmental: Order Announcement";
+        name = Tt.datum_aas_config_entry_department_orders.Text;
     }
 
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:270
@@ -11005,7 +11006,7 @@ public partial class datum_aas_config_entry_department_orders_cargo
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:280
     public datum_aas_config_entry_department_orders_cargo()
     {
-        name = "Cargo Alert: New Departmental Order";
+        name = Tt.datum_aas_config_entry_department_orders_cargo.Text;
     }
 
     // tg: code/modules/modular_computers/file_system/programs/dept_order.dm:281
@@ -11024,7 +11025,7 @@ public partial class datum_aas_config_entry_engineering_turbine_failure
     // tg: code/modules/power/turbine/turbine.dm:699
     public datum_aas_config_entry_engineering_turbine_failure()
     {
-        name = "Engineering Alert: Turbine Failure";
+        name = Tt.datum_aas_config_entry_engineering_turbine_failure.Text;
     }
 
     // tg: code/modules/power/turbine/turbine.dm:700
@@ -11043,7 +11044,7 @@ public partial class datum_aas_config_entry_vendomat_age_control
     // tg: code/modules/vending/vendor/_vending.dm:474
     public datum_aas_config_entry_vendomat_age_control()
     {
-        name = "Security Alert: Underaged Substance Abuse";
+        name = Tt.datum_aas_config_entry_vendomat_age_control.Text;
     }
 
     // tg: code/modules/vending/vendor/_vending.dm:475
@@ -11059,7 +11060,7 @@ public partial class datum_aas_config_entry_vendomat_age_control
 [DmPath("/datum/fantasy_affix")]
 public partial class datum_fantasy_affix
 {
-    public string name = "SOMEONE DIDN'T SET AN ADMIN NAME FOR THIS"; // tg: code/datums/components/fantasy/affix.dm:3
+    public string name = Tt.datum_fantasy_affix.Text; // tg: code/datums/components/fantasy/affix.dm:3
     public object placement; // tg: code/datums/components/fantasy/affix.dm:4
     public object alignment; // tg: code/datums/components/fantasy/affix.dm:5
     public float weight = 10; // tg: code/datums/components/fantasy/affix.dm:6
@@ -11075,7 +11076,7 @@ public partial class datum_fantasy_affix_cosmetic_prefixes
     // tg: code/datums/components/fantasy/prefixes.dm:2
     public datum_fantasy_affix_cosmetic_prefixes()
     {
-        name = "purely cosmetic prefix";
+        name = Tt.datum_fantasy_affix_cosmetic_prefixes.Text;
         placement = 1;
         alignment = 3;
     }
@@ -11088,7 +11089,7 @@ public partial class datum_fantasy_affix_tactical
     // tg: code/datums/components/fantasy/prefixes.dm:43
     public datum_fantasy_affix_tactical()
     {
-        name = "tactical";
+        name = Tt.datum_fantasy_affix_tactical.Text;
         placement = 1;
         alignment = 1;
         weight = 1;
@@ -11102,7 +11103,7 @@ public partial class datum_fantasy_affix_pyromantic
     // tg: code/datums/components/fantasy/prefixes.dm:54
     public datum_fantasy_affix_pyromantic()
     {
-        name = "pyromantic";
+        name = Tt.datum_fantasy_affix_pyromantic.Text;
         placement = 1;
         alignment = 1;
     }
@@ -11115,7 +11116,7 @@ public partial class datum_fantasy_affix_vampiric
     // tg: code/datums/components/fantasy/prefixes.dm:64
     public datum_fantasy_affix_vampiric()
     {
-        name = "vampiric";
+        name = Tt.datum_fantasy_affix_vampiric.Text;
         placement = 1;
         alignment = 1;
         weight = 5;
@@ -11129,7 +11130,7 @@ public partial class datum_fantasy_affix_beautiful
     // tg: code/datums/components/fantasy/prefixes.dm:82
     public datum_fantasy_affix_beautiful()
     {
-        name = "beautiful";
+        name = Tt.datum_fantasy_affix_beautiful.Text;
         placement = 1;
         alignment = 1;
     }
@@ -11142,7 +11143,7 @@ public partial class datum_fantasy_affix_ugly
     // tg: code/datums/components/fantasy/prefixes.dm:96
     public datum_fantasy_affix_ugly()
     {
-        name = "ugly";
+        name = Tt.datum_fantasy_affix_ugly.Text;
         placement = 1;
         alignment = 2;
     }
@@ -11155,7 +11156,7 @@ public partial class datum_fantasy_affix_venomous
     // tg: code/datums/components/fantasy/prefixes.dm:110
     public datum_fantasy_affix_venomous()
     {
-        name = "<poisonname>-laced (picked from small pool of toxins)";
+        name = Tt.datum_fantasy_affix_venomous.Text;
         placement = 1;
         alignment = 1;
     }
@@ -11168,7 +11169,7 @@ public partial class datum_fantasy_affix_soul_stealer
     // tg: code/datums/components/fantasy/prefixes.dm:149
     public datum_fantasy_affix_soul_stealer()
     {
-        name = "soul-stealing";
+        name = Tt.datum_fantasy_affix_soul_stealer.Text;
         placement = 1;
         alignment = 1;
     }
@@ -11181,7 +11182,7 @@ public partial class datum_fantasy_affix_thunderfury
     // tg: code/datums/components/fantasy/prefixes.dm:167
     public datum_fantasy_affix_thunderfury()
     {
-        name = "Thunderfury";
+        name = Tt.datum_fantasy_affix_thunderfury.Text;
         placement = 1;
         alignment = 1;
         weight = 3;
@@ -11198,7 +11199,7 @@ public partial class datum_fantasy_affix_cosmetic_suffixes
     // tg: code/datums/components/fantasy/suffixes.dm:2
     public datum_fantasy_affix_cosmetic_suffixes()
     {
-        name = "purely cosmetic suffix";
+        name = Tt.datum_fantasy_affix_cosmetic_suffixes.Text;
         placement = 2;
         alignment = 3;
     }
@@ -11211,7 +11212,7 @@ public partial class datum_fantasy_affix_bane
     // tg: code/datums/components/fantasy/suffixes.dm:58
     public datum_fantasy_affix_bane()
     {
-        name = "of <mobtype> slaying (random species, carbon or simple animal)";
+        name = Tt.datum_fantasy_affix_bane.Text;
         placement = 2;
         alignment = 1;
     }
@@ -11224,7 +11225,7 @@ public partial class datum_fantasy_affix_summoning
     // tg: code/datums/components/fantasy/suffixes.dm:89
     public datum_fantasy_affix_summoning()
     {
-        name = "of <mobtype> summoning (dangerous, can pick all but megafauna tier stuff)";
+        name = Tt.datum_fantasy_affix_summoning.Text;
         placement = 2;
         alignment = 1;
         weight = 5;
@@ -11238,7 +11239,7 @@ public partial class datum_fantasy_affix_shrapnel
     // tg: code/datums/components/fantasy/suffixes.dm:131
     public datum_fantasy_affix_shrapnel()
     {
-        name = "shrapnel";
+        name = Tt.datum_fantasy_affix_shrapnel.Text;
         placement = 2;
         alignment = 1;
     }
@@ -11251,7 +11252,7 @@ public partial class datum_fantasy_affix_strength
     // tg: code/datums/components/fantasy/suffixes.dm:167
     public datum_fantasy_affix_strength()
     {
-        name = "of strength (knockback)";
+        name = Tt.datum_fantasy_affix_strength.Text;
         placement = 2;
         alignment = 1;
     }
@@ -11264,7 +11265,7 @@ public partial class datum_fantasy_affix_fool
     // tg: code/datums/components/fantasy/suffixes.dm:184
     public datum_fantasy_affix_fool()
     {
-        name = "of the fool (honking)";
+        name = Tt.datum_fantasy_affix_fool.Text;
         placement = 2;
         alignment = 2;
     }
@@ -11277,7 +11278,7 @@ public partial class datum_fantasy_affix_curse_of_hunger
     // tg: code/datums/components/fantasy/suffixes.dm:195
     public datum_fantasy_affix_curse_of_hunger()
     {
-        name = "curse of hunger";
+        name = Tt.datum_fantasy_affix_curse_of_hunger.Text;
         placement = 2;
         alignment = 2;
         weight = 5;
@@ -11291,7 +11292,7 @@ public partial class datum_fantasy_affix_curse_of_polymorph
     // tg: code/datums/components/fantasy/suffixes.dm:221
     public datum_fantasy_affix_curse_of_polymorph()
     {
-        name = "curse of polymorph";
+        name = Tt.datum_fantasy_affix_curse_of_polymorph.Text;
         placement = 2;
         alignment = 2;
     }
@@ -11304,7 +11305,7 @@ public partial class datum_fantasy_affix_speed
     // tg: code/datums/components/fantasy/suffixes.dm:255
     public datum_fantasy_affix_speed()
     {
-        name = "of speed";
+        name = Tt.datum_fantasy_affix_speed.Text;
         placement = 2;
         alignment = 1;
     }
@@ -11317,7 +11318,7 @@ public partial class datum_fantasy_affix_doot
     // tg: code/datums/components/fantasy/suffixes.dm:275
     public datum_fantasy_affix_doot()
     {
-        name = "of dooting";
+        name = Tt.datum_fantasy_affix_doot.Text;
         placement = 2;
         alignment = 1;
         weight = 1;
@@ -11331,7 +11332,7 @@ public partial class datum_fantasy_affix_windseeker
     // tg: code/datums/components/fantasy/suffixes.dm:290
     public datum_fantasy_affix_windseeker()
     {
-        name = "of the Windseeker";
+        name = Tt.datum_fantasy_affix_windseeker.Text;
         placement = 2;
         alignment = 1;
         weight = 3;
@@ -11542,9 +11543,9 @@ public partial class datum_terror_handler_phobia_source_blood { }
 [DmPath("/datum/ice_cream_flavour")]
 public partial class datum_ice_cream_flavour
 {
-    public string name = "Coderlicious Gourmet Double Deluxe Undefined"; // tg: code/datums/components/food/ice_cream_holder.dm:202
+    public string name = Tt.datum_ice_cream_flavour.Text; // tg: code/datums/components/food/ice_cream_holder.dm:202
     public string color = "#f2eede"; // tg: code/datums/components/food/ice_cream_holder.dm:204
-    public string desc = ""; // tg: code/datums/components/food/ice_cream_holder.dm:209
+    public string desc = Tt.datum_ice_cream_flavour__desc.Text; // tg: code/datums/components/food/ice_cream_holder.dm:209
     public string desc_prefix = "A delicious $CONE_NAME"; // tg: code/datums/components/food/ice_cream_holder.dm:214
     public DmList ingredients; // tg: code/datums/components/food/ice_cream_holder.dm:216
     public string ingredients_text = ""; // tg: code/datums/components/food/ice_cream_holder.dm:218
@@ -11568,8 +11569,8 @@ public partial class datum_ice_cream_flavour_vanilla : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:258
     public datum_ice_cream_flavour_vanilla()
     {
-        name = "vanilla";
-        desc = "filled with vanilla ice cream. All the other ice creams take content from it.";
+        name = Tt.datum_ice_cream_flavour_vanilla.Text;
+        desc = Tt.datum_ice_cream_flavour_vanilla__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_vanilla);
     }
 }
@@ -11581,8 +11582,8 @@ public partial class datum_ice_cream_flavour_vanilla_korta : datum_ice_cream_fla
     // tg: code/datums/components/food/ice_cream_holder.dm:319
     public datum_ice_cream_flavour_vanilla_korta()
     {
-        name = "korta vanilla";
-        desc = "filled with vanilla ice cream made with korta milk. Lizards love it!";
+        name = Tt.datum_ice_cream_flavour_vanilla_korta.Text;
+        desc = Tt.datum_ice_cream_flavour_vanilla_korta__desc.Text;
     }
 
     // tg: code/datums/components/food/ice_cream_holder.dm:321
@@ -11600,9 +11601,9 @@ public partial class datum_ice_cream_flavour_chocolate : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:263
     public datum_ice_cream_flavour_chocolate()
     {
-        name = "chocolate";
+        name = Tt.datum_ice_cream_flavour_chocolate.Text;
         color = "#93683c";
-        desc = "filled with chocolate ice cream. Surprisingly, made with real cocoa.";
+        desc = Tt.datum_ice_cream_flavour_chocolate__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_coco);
     }
 
@@ -11621,9 +11622,9 @@ public partial class datum_ice_cream_flavour_strawberry : datum_ice_cream_flavou
     // tg: code/datums/components/food/ice_cream_holder.dm:270
     public datum_ice_cream_flavour_strawberry()
     {
-        name = "strawberry";
+        name = Tt.datum_ice_cream_flavour_strawberry.Text;
         color = "#f4cbcb";
-        desc = "filled with strawberry ice cream. Definitely not made with real strawberries.";
+        desc = Tt.datum_ice_cream_flavour_strawberry__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_berryjuice);
     }
 
@@ -11642,9 +11643,9 @@ public partial class datum_ice_cream_flavour_blue : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:277
     public datum_ice_cream_flavour_blue()
     {
-        name = "blue";
+        name = Tt.datum_ice_cream_flavour_blue.Text;
         color = "#cbd5f4";
-        desc = "filled with blue ice cream. Made with real... blue?";
+        desc = Tt.datum_ice_cream_flavour_blue__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_ethanol_singulo);
     }
 
@@ -11663,9 +11664,9 @@ public partial class datum_ice_cream_flavour_lemon : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:284
     public datum_ice_cream_flavour_lemon()
     {
-        name = "lemon sorbet";
+        name = Tt.datum_ice_cream_flavour_lemon.Text;
         color = "#ffff9f";
-        desc = "filled with lemon sorbet. Like frozen lemonade in a cone.";
+        desc = Tt.datum_ice_cream_flavour_lemon__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_lemonjuice);
     }
 
@@ -11684,9 +11685,9 @@ public partial class datum_ice_cream_flavour_caramel : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:291
     public datum_ice_cream_flavour_caramel()
     {
-        name = "caramel";
+        name = Tt.datum_ice_cream_flavour_caramel.Text;
         color = "#d98736";
-        desc = "filled with caramel ice cream. It is deliciously sweet.";
+        desc = Tt.datum_ice_cream_flavour_caramel__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_caramel);
     }
 
@@ -11705,9 +11706,9 @@ public partial class datum_ice_cream_flavour_banana : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:298
     public datum_ice_cream_flavour_banana()
     {
-        name = "banana";
+        name = Tt.datum_ice_cream_flavour_banana.Text;
         color = "#FFFF00";
-        desc = "filled with banana ice cream. Honk!";
+        desc = Tt.datum_ice_cream_flavour_banana__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_banana);
     }
 
@@ -11726,9 +11727,9 @@ public partial class datum_ice_cream_flavour_orange_cream : datum_ice_cream_flav
     // tg: code/datums/components/food/ice_cream_holder.dm:305
     public datum_ice_cream_flavour_orange_cream()
     {
-        name = "orangesicle";
+        name = Tt.datum_ice_cream_flavour_orange_cream.Text;
         color = "#ffa980";
-        desc = "filled with orange creamsicle. Not quite the same off the stick...";
+        desc = Tt.datum_ice_cream_flavour_orange_cream__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_orangejuice);
     }
 
@@ -11747,9 +11748,9 @@ public partial class datum_ice_cream_flavour_peach : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:312
     public datum_ice_cream_flavour_peach()
     {
-        name = "peach";
+        name = Tt.datum_ice_cream_flavour_peach.Text;
         color = "#ffcc66";
-        desc = "filled with limited edition peach flavour. Enjoy it while it lasts!";
+        desc = Tt.datum_ice_cream_flavour_peach__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_peachjuice);
     }
 
@@ -11768,9 +11769,9 @@ public partial class datum_ice_cream_flavour_cherry_chocolate : datum_ice_cream_
     // tg: code/datums/components/food/ice_cream_holder.dm:324
     public datum_ice_cream_flavour_cherry_chocolate()
     {
-        name = "cherry chocolate chip";
+        name = Tt.datum_ice_cream_flavour_cherry_chocolate.Text;
         color = "#800000";
-        desc = "filled with cherry chocolate chip ice cream. It is wonderfully tangy and sweet.";
+        desc = Tt.datum_ice_cream_flavour_cherry_chocolate__desc.Text;
         reagent_type = typeof(datum_reagent_consumable_cherryjelly);
     }
 
@@ -11789,9 +11790,9 @@ public partial class datum_ice_cream_flavour_mob : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:331
     public datum_ice_cream_flavour_mob()
     {
-        name = "mob";
+        name = Tt.datum_ice_cream_flavour_mob.Text;
         color = "#f4cbcb";
-        desc = "filled with bright red ice cream. That's probably not strawberry...";
+        desc = Tt.datum_ice_cream_flavour_mob__desc.Text;
         desc_prefix = "A suspicious $CONE_NAME";
         reagent_type = typeof(datum_reagent_consumable_liquidgibs);
         hidden = 1;
@@ -11805,9 +11806,9 @@ public partial class datum_ice_cream_flavour_custom
     // tg: code/datums/components/food/ice_cream_holder.dm:339
     public datum_ice_cream_flavour_custom()
     {
-        name = "custom";
+        name = Tt.datum_ice_cream_flavour_custom.Text;
         color = "#8589fa";
-        desc = "filled with artisanal ice cream. Made with real $CUSTOM_NAME. Ain't that something.";
+        desc = Tt.datum_ice_cream_flavour_custom__desc.Text;
         ingredients_text = "optional flavorings";
         takes_custom_ingredients = 1;
     }
@@ -11827,8 +11828,8 @@ public partial class datum_ice_cream_flavour_custom_korta : datum_ice_cream_flav
     // tg: code/datums/components/food/ice_cream_holder.dm:347
     public datum_ice_cream_flavour_custom_korta()
     {
-        name = "korta custom";
-        desc = "filled with artisanal lizard-friendly ice cream. Made with real $CUSTOM_NAME. Ain't that something.";
+        name = Tt.datum_ice_cream_flavour_custom_korta.Text;
+        desc = Tt.datum_ice_cream_flavour_custom_korta__desc.Text;
         ingredients_text = "optional flavorings";
     }
 
@@ -11847,9 +11848,9 @@ public partial class datum_ice_cream_flavour_bland : datum_ice_cream_flavour
     // tg: code/datums/components/food/ice_cream_holder.dm:363
     public datum_ice_cream_flavour_bland()
     {
-        name = "bland";
+        name = Tt.datum_ice_cream_flavour_bland.Text;
         color = "#f3f3f3";
-        desc = "filled with anemic, flavorless ice cream. You wonder why this was ever scooped...";
+        desc = Tt.datum_ice_cream_flavour_bland__desc.Text;
         hidden = 1;
     }
 }
@@ -12882,8 +12883,8 @@ public partial class datum_riding_minigame
 [DmPath("/datum/symptom")]
 public partial class datum_symptom
 {
-    public string name = "8-bitten bugs"; // tg: code/datums/diseases/advance/symptoms/symptoms.dm:4
-    public string desc = "If you see this something went very wrong."; // tg: code/datums/diseases/advance/symptoms/symptoms.dm:6
+    public string name = Tt.datum_symptom.Text; // tg: code/datums/diseases/advance/symptoms/symptoms.dm:4
+    public string desc = Tt.datum_symptom__desc.Text; // tg: code/datums/diseases/advance/symptoms/symptoms.dm:6
     public string illness = "Unidentified"; // tg: code/datums/diseases/advance/symptoms/symptoms.dm:8
     public DmList threshold_descs; // tg: code/datums/diseases/advance/symptoms/symptoms.dm:10
     public float stealth = 0; // tg: code/datums/diseases/advance/symptoms/symptoms.dm:12
@@ -12924,8 +12925,8 @@ public partial class datum_symptom_beard
     // tg: code/datums/diseases/advance/symptoms/beard.dm:11
     public datum_symptom_beard()
     {
-        name = "Facial Hypertrichosis";
-        desc = "The virus increases hair production significantly, causing rapid beard growth.";
+        name = Tt.datum_symptom_beard.Text;
+        desc = Tt.datum_symptom_beard__desc.Text;
         illness = "Man-Mouth";
         stealth = 0;
         resistance = 3;
@@ -12955,8 +12956,8 @@ public partial class datum_symptom_bleeding
     // tg: code/datums/diseases/advance/symptoms/bleeding.dm:11
     public datum_symptom_bleeding()
     {
-        name = "Anticoagulant";
-        desc = "The virus prevents the body from clotting blood. Unnoticable unless the host is bleeding.";
+        name = Tt.datum_symptom_bleeding.Text;
+        desc = Tt.datum_symptom_bleeding__desc.Text;
         stealth = 1;
         resistance = -1;
         stage_speed = -3;
@@ -12986,8 +12987,8 @@ public partial class datum_symptom_hypertension
     // tg: code/datums/diseases/advance/symptoms/bleeding.dm:73
     public datum_symptom_hypertension()
     {
-        name = "Hypertension";
-        desc = "Dramatically increases blood pressure, leading to blood vessels bursting open across the host's body.";
+        name = Tt.datum_symptom_hypertension.Text;
+        desc = Tt.datum_symptom_hypertension__desc.Text;
         stealth = -2;
         resistance = -1;
         stage_speed = -1;
@@ -13017,8 +13018,8 @@ public partial class datum_symptom_chills
     // tg: code/datums/diseases/advance/symptoms/chills.dm:12
     public datum_symptom_chills()
     {
-        name = "Chills";
-        desc = "The virus inhibits the body's thermoregulation, cooling the body down.";
+        name = Tt.datum_symptom_chills.Text;
+        desc = Tt.datum_symptom_chills__desc.Text;
         illness = "Cold Shoulder";
         stealth = 1;
         resistance = 2;
@@ -13047,8 +13048,8 @@ public partial class datum_symptom_choking
     // tg: code/datums/diseases/advance/symptoms/choking.dm:11
     public datum_symptom_choking()
     {
-        name = "Choking";
-        desc = "The virus causes inflammation of the host's air conduits, leading to intermittent choking.";
+        name = Tt.datum_symptom_choking.Text;
+        desc = Tt.datum_symptom_choking__desc.Text;
         illness = "Pneumatic Tubes";
         stealth = -1;
         resistance = 0;
@@ -13080,8 +13081,8 @@ public partial class datum_symptom_asphyxiation
     // tg: code/datums/diseases/advance/symptoms/choking.dm:88
     public datum_symptom_asphyxiation()
     {
-        name = "Acute respiratory distress syndrome";
-        desc = "The virus causes shrinking of the host's lungs, causing severe asphyxiation.";
+        name = Tt.datum_symptom_asphyxiation.Text;
+        desc = Tt.datum_symptom_asphyxiation__desc.Text;
         illness = "Iron Lungs";
         stealth = -2;
         resistance = 0;
@@ -13115,8 +13116,8 @@ public partial class datum_symptom_confusion
     // tg: code/datums/diseases/advance/symptoms/confusion.dm:10
     public datum_symptom_confusion()
     {
-        name = "Confusion";
-        desc = "The virus interferes with the proper function of the neural system, leading to bouts of confusion and erratic movement.";
+        name = Tt.datum_symptom_confusion.Text;
+        desc = Tt.datum_symptom_confusion__desc.Text;
         illness = "Shattered Reality";
         stealth = 2;
         resistance = 1;
@@ -13149,8 +13150,8 @@ public partial class datum_symptom_cough
     // tg: code/datums/diseases/advance/symptoms/cough.dm:10
     public datum_symptom_cough()
     {
-        name = "Cough";
-        desc = "The virus irritates the throat of the host, causing occasional coughing. Each cough will try to infect bystanders who are within 1 tile of the host with the virus.";
+        name = Tt.datum_symptom_cough.Text;
+        desc = Tt.datum_symptom_cough__desc.Text;
         illness = "Jest Infection";
         stealth = -1;
         resistance = 3;
@@ -13181,8 +13182,8 @@ public partial class datum_symptom_deafness
     // tg: code/datums/diseases/advance/symptoms/deafness.dm:10
     public datum_symptom_deafness()
     {
-        name = "Deafness";
-        desc = "The virus causes inflammation of the eardrums, causing intermittent deafness.";
+        name = Tt.datum_symptom_deafness.Text;
+        desc = Tt.datum_symptom_deafness__desc.Text;
         illness = "Aural Perforation";
         stealth = 0;
         resistance = 1;
@@ -13211,8 +13212,8 @@ public partial class datum_symptom_disfiguration
     // tg: code/datums/diseases/advance/symptoms/disfiguration.dm:10
     public datum_symptom_disfiguration()
     {
-        name = "Disfiguration";
-        desc = "The virus liquefies facial muscles, disfiguring the host.";
+        name = Tt.datum_symptom_disfiguration.Text;
+        desc = Tt.datum_symptom_disfiguration__desc.Text;
         illness = "Broken Face";
         stealth = 2;
         resistance = 0;
@@ -13234,8 +13235,8 @@ public partial class datum_symptom_dizzy
     // tg: code/datums/diseases/advance/symptoms/dizzy.dm:11
     public datum_symptom_dizzy()
     {
-        name = "Dizziness";
-        desc = "The virus causes inflammation of the vestibular system, leading to bouts of dizziness.";
+        name = Tt.datum_symptom_dizzy.Text;
+        desc = Tt.datum_symptom_dizzy__desc.Text;
         illness = "Motion Sickness";
         stealth = 1;
         resistance = 1;
@@ -13266,8 +13267,8 @@ public partial class datum_symptom_fever
     // tg: code/datums/diseases/advance/symptoms/fever.dm:12
     public datum_symptom_fever()
     {
-        name = "Fever";
-        desc = "The virus causes a febrile response from the host, raising its body temperature.";
+        name = Tt.datum_symptom_fever.Text;
+        desc = Tt.datum_symptom_fever__desc.Text;
         illness = "Burning Desire";
         stealth = 0;
         resistance = 3;
@@ -13298,8 +13299,8 @@ public partial class datum_symptom_fire
     // tg: code/datums/diseases/advance/symptoms/fire.dm:11
     public datum_symptom_fire()
     {
-        name = "Spontaneous Combustion";
-        desc = "The virus turns fat into an extremely flammable compound, and raises the body's temperature, making the host burst into flames spontaneously.";
+        name = Tt.datum_symptom_fire.Text;
+        desc = Tt.datum_symptom_fire__desc.Text;
         illness = "Spontaneous Combustion";
         stealth = 0;
         resistance = 0;
@@ -13330,8 +13331,8 @@ public partial class datum_symptom_alkali
     // tg: code/datums/diseases/advance/symptoms/fire.dm:94
     public datum_symptom_alkali()
     {
-        name = "Alkali perspiration";
-        desc = "The virus attaches to sudoriparous glands, synthesizing a chemical that bursts into flames when reacting with water, leading to self-immolation.";
+        name = Tt.datum_symptom_alkali.Text;
+        desc = Tt.datum_symptom_alkali__desc.Text;
         illness = "Crispy Skin";
         stealth = 2;
         resistance = -2;
@@ -13363,8 +13364,8 @@ public partial class datum_symptom_flesh_eating
     // tg: code/datums/diseases/advance/symptoms/flesh_eating.dm:12
     public datum_symptom_flesh_eating()
     {
-        name = "Necrotizing Fasciitis";
-        desc = "The virus aggressively attacks bone cells, causing excessive wobbliness and falling down a lot.";
+        name = Tt.datum_symptom_flesh_eating.Text;
+        desc = Tt.datum_symptom_flesh_eating__desc.Text;
         illness = "Jellyitis";
         stealth = -2;
         resistance = -1;
@@ -13396,8 +13397,8 @@ public partial class datum_symptom_flesh_death
     // tg: code/datums/diseases/advance/symptoms/flesh_eating.dm:85
     public datum_symptom_flesh_death()
     {
-        name = "Autophagocytosis Necrosis";
-        desc = "The virus rapidly consumes infected cells, leading to heavy and widespread damage.";
+        name = Tt.datum_symptom_flesh_death.Text;
+        desc = Tt.datum_symptom_flesh_death__desc.Text;
         illness = "Premature Mummification";
         stealth = -2;
         resistance = -2;
@@ -13430,8 +13431,8 @@ public partial class datum_symptom_genetic_mutation
     // tg: code/datums/diseases/advance/symptoms/genetics.dm:11
     public datum_symptom_genetic_mutation()
     {
-        name = "Dormant DNA Activator";
-        desc = "The virus bonds with the DNA of the host, activating random dormant mutations within their DNA. When the virus is cured, the host's genetic alterations are undone.";
+        name = Tt.datum_symptom_genetic_mutation.Text;
+        desc = Tt.datum_symptom_genetic_mutation__desc.Text;
         illness = "Lycanthropy";
         stealth = -2;
         resistance = -3;
@@ -13462,8 +13463,8 @@ public partial class datum_symptom_hallucigen
     // tg: code/datums/diseases/advance/symptoms/hallucigen.dm:11
     public datum_symptom_hallucigen()
     {
-        name = "Hallucigen";
-        desc = "The virus stimulates the brain, causing occasional hallucinations.";
+        name = Tt.datum_symptom_hallucigen.Text;
+        desc = Tt.datum_symptom_hallucigen__desc.Text;
         illness = "Paranoyance";
         stealth = 1;
         resistance = -2;
@@ -13492,8 +13493,8 @@ public partial class datum_symptom_headache
     // tg: code/datums/diseases/advance/symptoms/headache.dm:10
     public datum_symptom_headache()
     {
-        name = "Headache";
-        desc = "The virus causes inflammation inside the brain, causing constant headaches.";
+        name = Tt.datum_symptom_headache.Text;
+        desc = Tt.datum_symptom_headache__desc.Text;
         illness = "Brain Freeze";
         stealth = -1;
         resistance = 4;
@@ -13525,8 +13526,8 @@ public partial class datum_symptom_heal
     public datum_symptom_heal()
     {
         abstract_type = typeof(datum_symptom_heal);
-        name = "Basic Healing (does nothing)";
-        desc = "You should not be seeing this.";
+        name = Tt.datum_symptom_heal.Text;
+        desc = Tt.datum_symptom_heal__desc.Text;
         stealth = 0;
         resistance = 0;
         stage_speed = 0;
@@ -13547,8 +13548,8 @@ public partial class datum_symptom_heal_starlight
     // tg: code/datums/diseases/advance/symptoms/heal.dm:55
     public datum_symptom_heal_starlight()
     {
-        name = "Starlight Condensation";
-        desc = "The virus reacts to direct starlight, producing regenerative chemicals. Works best against toxin-based damage.";
+        name = Tt.datum_symptom_heal_starlight.Text;
+        desc = Tt.datum_symptom_heal_starlight__desc.Text;
         stealth = -1;
         resistance = -2;
         stage_speed = 0;
@@ -13574,8 +13575,8 @@ public partial class datum_symptom_heal_chem
     // tg: code/datums/diseases/advance/symptoms/heal.dm:183
     public datum_symptom_heal_chem()
     {
-        name = "Toxolysis";
-        desc = "The virus rapidly breaks down any foreign chemicals in the bloodstream.";
+        name = Tt.datum_symptom_heal_chem.Text;
+        desc = Tt.datum_symptom_heal_chem__desc.Text;
         stealth = 0;
         resistance = -2;
         stage_speed = 2;
@@ -13602,8 +13603,8 @@ public partial class datum_symptom_heal_metabolism
     // tg: code/datums/diseases/advance/symptoms/heal.dm:225
     public datum_symptom_heal_metabolism()
     {
-        name = "Metabolic Boost";
-        desc = "The virus causes the host's metabolism to accelerate rapidly, making them process chemicals twice as fast,but also causing increased hunger.";
+        name = Tt.datum_symptom_heal_metabolism.Text;
+        desc = Tt.datum_symptom_heal_metabolism__desc.Text;
         stealth = -1;
         resistance = -2;
         stage_speed = 2;
@@ -13627,8 +13628,8 @@ public partial class datum_symptom_heal_darkness
     // tg: code/datums/diseases/advance/symptoms/heal.dm:268
     public datum_symptom_heal_darkness()
     {
-        name = "Nocturnal Regeneration";
-        desc = "The virus is able to mend the host's flesh when in conditions of low light, repairing physical damage. More effective against brute damage.";
+        name = Tt.datum_symptom_heal_darkness.Text;
+        desc = Tt.datum_symptom_heal_darkness__desc.Text;
         stealth = 2;
         resistance = -1;
         stage_speed = -2;
@@ -13656,8 +13657,8 @@ public partial class datum_symptom_heal_coma
     // tg: code/datums/diseases/advance/symptoms/heal.dm:316
     public datum_symptom_heal_coma()
     {
-        name = "Regenerative Coma";
-        desc = "The virus causes the host to fall into a death-like coma when severely damaged, then rapidly fixes the damage.";
+        name = Tt.datum_symptom_heal_coma.Text;
+        desc = Tt.datum_symptom_heal_coma__desc.Text;
         stealth = 0;
         resistance = 2;
         stage_speed = -3;
@@ -13683,8 +13684,8 @@ public partial class datum_symptom_heal_water
     // tg: code/datums/diseases/advance/symptoms/heal.dm:405
     public datum_symptom_heal_water()
     {
-        name = "Tissue Hydration";
-        desc = "The virus uses excess water inside and outside the body to repair damaged tissue cells. More effective when using holy water and against burns.";
+        name = Tt.datum_symptom_heal_water.Text;
+        desc = Tt.datum_symptom_heal_water__desc.Text;
         stealth = 0;
         resistance = -1;
         stage_speed = 0;
@@ -13711,8 +13712,8 @@ public partial class datum_symptom_heal_plasma
     // tg: code/datums/diseases/advance/symptoms/heal.dm:469
     public datum_symptom_heal_plasma()
     {
-        name = "Plasma Fixation";
-        desc = "The virus draws plasma from the atmosphere and from inside the body to heal and stabilize body temperature.";
+        name = Tt.datum_symptom_heal_plasma.Text;
+        desc = Tt.datum_symptom_heal_plasma__desc.Text;
         stealth = 0;
         resistance = 3;
         stage_speed = -2;
@@ -13737,8 +13738,8 @@ public partial class datum_symptom_heal_radiation
     // tg: code/datums/diseases/advance/symptoms/heal.dm:571
     public datum_symptom_heal_radiation()
     {
-        name = "Radioactive Resonance";
-        desc = "The virus uses radiation to fix damage through dna mutations.";
+        name = Tt.datum_symptom_heal_radiation.Text;
+        desc = Tt.datum_symptom_heal_radiation__desc.Text;
         stealth = -1;
         resistance = -2;
         stage_speed = 2;
@@ -13764,8 +13765,8 @@ public partial class datum_symptom_heal_aggressive_healing
     // tg: code/datums/diseases/advance/symptoms/heal.dm:609
     public datum_symptom_heal_aggressive_healing()
     {
-        name = "Aggressive Healing";
-        desc = "The virus heals damaged tissues in a way that appears threatening to the immune system.";
+        name = Tt.datum_symptom_heal_aggressive_healing.Text;
+        desc = Tt.datum_symptom_heal_aggressive_healing__desc.Text;
         severity = 1;
         stealth = -4;
         resistance = 1;
@@ -13793,8 +13794,8 @@ public partial class datum_symptom_heal_genetic
     // tg: code/datums/diseases/advance/symptoms/heal.dm:634
     public datum_symptom_heal_genetic()
     {
-        name = "Mutated Regeneration";
-        desc = "The virus slowly repairs tissue damage in hosts with stable genetics.";
+        name = Tt.datum_symptom_heal_genetic.Text;
+        desc = Tt.datum_symptom_heal_genetic__desc.Text;
         stealth = 1;
         resistance = -3;
         stage_speed = -4;
@@ -13822,8 +13823,8 @@ public partial class datum_symptom_itching
     // tg: code/datums/diseases/advance/symptoms/itching.dm:10
     public datum_symptom_itching()
     {
-        name = "Itching";
-        desc = "The virus irritates the skin, causing itching.";
+        name = Tt.datum_symptom_itching.Text;
+        desc = Tt.datum_symptom_itching__desc.Text;
         illness = "Discrete Itching";
         stealth = 0;
         resistance = 3;
@@ -13851,8 +13852,8 @@ public partial class datum_symptom_narcolepsy
     // tg: code/datums/diseases/advance/symptoms/narcolepsy.dm:10
     public datum_symptom_narcolepsy()
     {
-        name = "Narcolepsy";
-        desc = "The virus causes a hormone imbalance, making the host sleepy and narcoleptic.";
+        name = Tt.datum_symptom_narcolepsy.Text;
+        desc = Tt.datum_symptom_narcolepsy__desc.Text;
         illness = "Aurora Snorealis";
         stealth = -1;
         resistance = -2;
@@ -13882,8 +13883,8 @@ public partial class datum_symptom_oxygen
     // tg: code/datums/diseases/advance/symptoms/oxygen.dm:10
     public datum_symptom_oxygen()
     {
-        name = "Self-Respiration";
-        desc = "The virus rapidly synthesizes oxygen, effectively removing the need for breathing.";
+        name = Tt.datum_symptom_oxygen.Text;
+        desc = Tt.datum_symptom_oxygen__desc.Text;
         stealth = 1;
         resistance = -3;
         stage_speed = -3;
@@ -13914,8 +13915,8 @@ public partial class datum_symptom_mind_restoration
     // tg: code/datums/diseases/advance/symptoms/sensory.dm:9
     public datum_symptom_mind_restoration()
     {
-        name = "Mind Restoration";
-        desc = "The virus strengthens the bonds between neurons, reducing the duration of any ailments of the mind.";
+        name = Tt.datum_symptom_mind_restoration.Text;
+        desc = Tt.datum_symptom_mind_restoration__desc.Text;
         stealth = -1;
         resistance = -2;
         stage_speed = 1;
@@ -13939,8 +13940,8 @@ public partial class datum_symptom_sensory_restoration
     // tg: code/datums/diseases/advance/symptoms/sensory.dm:78
     public datum_symptom_sensory_restoration()
     {
-        name = "Sensory Restoration";
-        desc = "The virus stimulates the production and replacement of sensory tissues, causing the host to regenerate eyes and ears when damaged.";
+        name = Tt.datum_symptom_sensory_restoration.Text;
+        desc = Tt.datum_symptom_sensory_restoration__desc.Text;
         stealth = 0;
         resistance = 1;
         stage_speed = -2;
@@ -13959,8 +13960,8 @@ public partial class datum_symptom_shedding
     // tg: code/datums/diseases/advance/symptoms/shedding.dm:10
     public datum_symptom_shedding()
     {
-        name = "Alopecia";
-        desc = "The virus causes rapid shedding of head and body hair.";
+        name = Tt.datum_symptom_shedding.Text;
+        desc = Tt.datum_symptom_shedding__desc.Text;
         illness = "Thin Skinned";
         stealth = 0;
         resistance = 1;
@@ -13982,8 +13983,8 @@ public partial class datum_symptom_polyvitiligo
     // tg: code/datums/diseases/advance/symptoms/skin.dm:10
     public datum_symptom_polyvitiligo()
     {
-        name = "Polyvitiligo";
-        desc = "The virus replaces the melanin in the skin with reactive pigment.";
+        name = Tt.datum_symptom_polyvitiligo.Text;
+        desc = Tt.datum_symptom_polyvitiligo__desc.Text;
         illness = "Chroma Imbalance";
         stealth = -1;
         resistance = 3;
@@ -14009,8 +14010,8 @@ public partial class datum_symptom_sneeze
     // tg: code/datums/diseases/advance/symptoms/sneeze.dm:10
     public datum_symptom_sneeze()
     {
-        name = "Sneezing";
-        desc = "The virus causes irritation of the nasal cavity, making the host sneeze occasionally. Sneezes from this symptom will spread the virus in a 4 meter cone in front of the host.";
+        name = Tt.datum_symptom_sneeze.Text;
+        desc = Tt.datum_symptom_sneeze__desc.Text;
         illness = "Bard Flu";
         stealth = -2;
         resistance = 3;
@@ -14038,8 +14039,8 @@ public partial class datum_symptom_undead_adaptation
     // tg: code/datums/diseases/advance/symptoms/species.dm:10
     public datum_symptom_undead_adaptation()
     {
-        name = "Necrotic Metabolism";
-        desc = "The virus is able to thrive and act even within dead hosts. Has no effects on its own.";
+        name = Tt.datum_symptom_undead_adaptation.Text;
+        desc = Tt.datum_symptom_undead_adaptation__desc.Text;
         stealth = 2;
         resistance = -2;
         stage_speed = 1;
@@ -14058,8 +14059,8 @@ public partial class datum_symptom_inorganic_adaptation
     // tg: code/datums/diseases/advance/symptoms/species.dm:38
     public datum_symptom_inorganic_adaptation()
     {
-        name = "Inorganic Biology";
-        desc = "The virus can survive and replicate even in an inorganic environment, increasing its resistance and infection rate. Has no effects on its own.";
+        name = Tt.datum_symptom_inorganic_adaptation.Text;
+        desc = Tt.datum_symptom_inorganic_adaptation__desc.Text;
         stealth = -1;
         resistance = 4;
         stage_speed = -2;
@@ -14078,8 +14079,8 @@ public partial class datum_symptom_thermoregulation
     // tg: code/datums/diseases/advance/symptoms/thermoregulation.dm:10
     public datum_symptom_thermoregulation()
     {
-        name = "Thermoregulation";
-        desc = "The virus reacts to extreme conditions and assists the body in regulating its temperature.";
+        name = Tt.datum_symptom_thermoregulation.Text;
+        desc = Tt.datum_symptom_thermoregulation__desc.Text;
         stealth = 0;
         resistance = 1;
         stage_speed = -2;
@@ -14103,8 +14104,8 @@ public partial class datum_symptom_viraladaptation
     // tg: code/datums/diseases/advance/symptoms/viral.dm:10
     public datum_symptom_viraladaptation()
     {
-        name = "Viral self-adaptation";
-        desc = "The virus mimics the function of normal body cells, becoming harder to spot and to eradicate, but reducing its speed. Does nothing by itself.";
+        name = Tt.datum_symptom_viraladaptation.Text;
+        desc = Tt.datum_symptom_viraladaptation__desc.Text;
         stealth = 3;
         resistance = 5;
         stage_speed = -3;
@@ -14121,8 +14122,8 @@ public partial class datum_symptom_viralevolution
     // tg: code/datums/diseases/advance/symptoms/viral.dm:34
     public datum_symptom_viralevolution()
     {
-        name = "Viral evolutionary acceleration";
-        desc = "The virus quickly adapts to spread as fast as possible both outside and inside a host. This, however, makes the virus easier to spot, and less able to fight off a cure. Does nothing by itself.";
+        name = Tt.datum_symptom_viralevolution.Text;
+        desc = Tt.datum_symptom_viralevolution__desc.Text;
         stealth = -2;
         resistance = -3;
         stage_speed = 5;
@@ -14142,8 +14143,8 @@ public partial class datum_symptom_visionloss
     // tg: code/datums/diseases/advance/symptoms/vision.dm:10
     public datum_symptom_visionloss()
     {
-        name = "Hyphema";
-        desc = "Sufferers exhibit dangerously low levels of frames per second in the eyes, leading to damage and eventually blindness.";
+        name = Tt.datum_symptom_visionloss.Text;
+        desc = Tt.datum_symptom_visionloss__desc.Text;
         illness = "Diluted Pupils";
         stealth = 0;
         resistance = -2;
@@ -14177,8 +14178,8 @@ public partial class datum_symptom_voice_change
     // tg: code/datums/diseases/advance/symptoms/voice_change.dm:11
     public datum_symptom_voice_change()
     {
-        name = "Voice Change";
-        desc = "The virus alters the pitch and tone of the host's vocal cords, changing how their voice sounds.";
+        name = Tt.datum_symptom_voice_change.Text;
+        desc = Tt.datum_symptom_voice_change__desc.Text;
         illness = "Mime Crisis";
         stealth = 2;
         resistance = -1;
@@ -14212,8 +14213,8 @@ public partial class datum_symptom_vomit
     // tg: code/datums/diseases/advance/symptoms/vomit.dm:11
     public datum_symptom_vomit()
     {
-        name = "Vomiting";
-        desc = "The virus causes nausea and irritates the stomach, causing occasional vomit.";
+        name = Tt.datum_symptom_vomit.Text;
+        desc = Tt.datum_symptom_vomit__desc.Text;
         illness = "Cyclonic Irritation";
         stealth = -3;
         resistance = 2;
@@ -14243,8 +14244,8 @@ public partial class datum_symptom_vomit_nebula : datum_symptom_vomit
     // tg: code/datums/diseases/advance/symptoms/vomit.dm:75
     public datum_symptom_vomit_nebula()
     {
-        name = "Nebula Vomiting";
-        desc = "The condition irritates the stomach, causing occasional vomit with stars that does not stun.";
+        name = Tt.datum_symptom_vomit_nebula.Text;
+        desc = Tt.datum_symptom_vomit_nebula__desc.Text;
         illness = "Nebula Nausea";
         vomit_nebula = 1;
         naturally_occuring = 0;
@@ -14258,8 +14259,8 @@ public partial class datum_symptom_weight_loss
     // tg: code/datums/diseases/advance/symptoms/weight.dm:9
     public datum_symptom_weight_loss()
     {
-        name = "Weight Loss";
-        desc = "The virus mutates the host's metabolism, making it almost unable to gain nutrition from food.";
+        name = Tt.datum_symptom_weight_loss.Text;
+        desc = Tt.datum_symptom_weight_loss__desc.Text;
         illness = "Placid Reflux";
         stealth = 0;
         resistance = 2;
@@ -14289,8 +14290,8 @@ public partial class datum_symptom_youth
     // tg: code/datums/diseases/advance/symptoms/youth.dm:11
     public datum_symptom_youth()
     {
-        name = "Eternal Youth";
-        desc = "The virus becomes symbiotically connected to the cells in the host's body, preventing and reversing aging. The virus, in turn, becomes more resistant, spreads faster, and is harder to spot, although it doesn't thrive as well without a host.";
+        name = Tt.datum_symptom_youth.Text;
+        desc = Tt.datum_symptom_youth__desc.Text;
         stealth = 3;
         resistance = 4;
         stage_speed = 4;
@@ -15237,7 +15238,7 @@ public partial class datum_icon_snapshot
 [DmPath("/datum/job_config_type")]
 public partial class datum_job_config_type : datum
 {
-    public string name = "DEFAULT"; // tg: code/datums/job_configs/_job_configs.dm:11
+    public string name = Tt.datum_job_config_type.Text; // tg: code/datums/job_configs/_job_configs.dm:11
     public string datum_var_name = "type"; // tg: code/datums/job_configs/_job_configs.dm:14
 }
 
@@ -15248,7 +15249,7 @@ public partial class datum_job_config_type_default_positions : datum_job_config_
     // tg: code/datums/job_configs/default_positions.dm:3
     public datum_job_config_type_default_positions()
     {
-        name = "Total Positions";
+        name = Tt.datum_job_config_type_default_positions.Text;
         datum_var_name = "total_positions";
     }
 }
@@ -15260,7 +15261,7 @@ public partial class datum_job_config_type_human_authority : datum_job_config_ty
     // tg: code/datums/job_configs/human_authority.dm:3
     public datum_job_config_type_human_authority()
     {
-        name = "Human Authority Whitelist Setting";
+        name = Tt.datum_job_config_type_human_authority.Text;
         datum_var_name = "human_authority";
     }
 }
@@ -15272,7 +15273,7 @@ public partial class datum_job_config_type_playtime_requirements : datum_job_con
     // tg: code/datums/job_configs/playtime_requirements.dm:3
     public datum_job_config_type_playtime_requirements()
     {
-        name = "Playtime Requirements";
+        name = Tt.datum_job_config_type_playtime_requirements.Text;
         datum_var_name = "exp_requirements";
     }
 }
@@ -15284,7 +15285,7 @@ public partial class datum_job_config_type_required_account_age : datum_job_conf
     // tg: code/datums/job_configs/required_account_age.dm:3
     public datum_job_config_type_required_account_age()
     {
-        name = "Required Account Age";
+        name = Tt.datum_job_config_type_required_account_age.Text;
         datum_var_name = "minimal_player_age";
     }
 }
@@ -15296,7 +15297,7 @@ public partial class datum_job_config_type_required_character_age : datum_job_co
     // tg: code/datums/job_configs/required_character_age.dm:3
     public datum_job_config_type_required_character_age()
     {
-        name = "Required Character Age";
+        name = Tt.datum_job_config_type_required_character_age.Text;
         datum_var_name = "required_character_age";
     }
 }
@@ -15308,7 +15309,7 @@ public partial class datum_job_config_type_starting_positions : datum_job_config
     // tg: code/datums/job_configs/starting_positions.dm:3
     public datum_job_config_type_starting_positions()
     {
-        name = "Spawn Positions";
+        name = Tt.datum_job_config_type_starting_positions.Text;
         datum_var_name = "spawn_positions";
     }
 }
@@ -15333,7 +15334,7 @@ public partial class datum_map_generator
 [DmPath("/datum/map_generator/cave_generator")]
 public partial class datum_map_generator_cave_generator
 {
-    public string name = "Cave Generator"; // tg: code/datums/mapgen/CaveGenerator.dm:10
+    public string name = Tt.datum_map_generator_cave_generator.Text; // tg: code/datums/mapgen/CaveGenerator.dm:10
     public DmList weighted_open_turf_types; // tg: code/datums/mapgen/CaveGenerator.dm:12
     public object open_turf_types; // tg: code/datums/mapgen/CaveGenerator.dm:14
     public DmList weighted_closed_turf_types; // tg: code/datums/mapgen/CaveGenerator.dm:16
@@ -16372,7 +16373,7 @@ public partial class datum_biome_lavaland_red_rock : datum_biome_lavaland
 // tg: code/datums/martial/_martial.dm:3 (the var block of a hand-written class)
 public partial class datum_martial_art
 {
-    public string name = "Martial Art"; // tg: code/datums/martial/_martial.dm:3
+    public string name = Tt.datum_martial_art.Text; // tg: code/datums/martial/_martial.dm:3
     public string id = ""; // tg: code/datums/martial/_martial.dm:5
     public string streak = ""; // tg: code/datums/martial/_martial.dm:7
     public float max_streak_length = 6; // tg: code/datums/martial/_martial.dm:9
@@ -16404,7 +16405,7 @@ public partial class datum_martial_art_boxing
     // tg: code/datums/martial/boxing.dm:17
     public datum_martial_art_boxing()
     {
-        name = "Boxing";
+        name = Tt.datum_martial_art_boxing.Text;
         id = "boxing";
         pacifist_style = 1;
         help_verb = "Focus on your Form";
@@ -16425,7 +16426,7 @@ public partial class datum_martial_art_boxing_evil
     // tg: code/datums/martial/boxing.dm:403
     public datum_martial_art_boxing_evil()
     {
-        name = "Evil Boxing";
+        name = Tt.datum_martial_art_boxing_evil.Text;
         id = "evil boxing";
         pacifist_style = 0;
         help_verb = "Focus on Brawling";
@@ -16451,7 +16452,7 @@ public partial class datum_martial_art_boxing_hunter
     // tg: code/datums/martial/boxing.dm:429
     public datum_martial_art_boxing_hunter()
     {
-        name = "Hunter Boxing";
+        name = Tt.datum_martial_art_boxing_hunter.Text;
         id = "hunter boxing";
         pacifist_style = 0;
         help_verb = "Focus on the Hunt";
@@ -16479,7 +16480,7 @@ public partial class datum_martial_art_cqc
     // tg: code/datums/martial/cqc.dm:8
     public datum_martial_art_cqc()
     {
-        name = "CQC";
+        name = Tt.datum_martial_art_cqc.Text;
         id = "CQC";
         help_verb = "Remember The Basics";
         smashes_tables = 1;
@@ -16496,7 +16497,7 @@ public partial class datum_martial_art_cqc_under_siege
     // tg: code/datums/martial/cqc.dm:396
     public datum_martial_art_cqc_under_siege()
     {
-        name = "Close Quarters Cooking";
+        name = Tt.datum_martial_art_cqc_under_siege.Text;
     }
 
     // tg: code/datums/martial/cqc.dm:398
@@ -16514,7 +16515,7 @@ public partial class datum_martial_art_jungle_arts
     // tg: code/datums/martial/junglearts.dm:2
     public datum_martial_art_jungle_arts()
     {
-        name = "Jungle Arts";
+        name = Tt.datum_martial_art_jungle_arts.Text;
         id = "jungle arts";
         pacifist_style = 1;
     }
@@ -16531,7 +16532,7 @@ public partial class datum_martial_art_kaza_ruk
     // tg: code/datums/martial/kaza_ruk.dm:2
     public datum_martial_art_kaza_ruk()
     {
-        name = "Kaza Ruk";
+        name = Tt.datum_martial_art_kaza_ruk.Text;
         id = "Kaza Ruk";
         grab_damage_modifier = 5;
         grab_escape_chance_modifier = -10;
@@ -16545,7 +16546,7 @@ public partial class datum_martial_art_mushpunch
     // tg: code/datums/martial/mushpunch.dm:2
     public datum_martial_art_mushpunch()
     {
-        name = "Mushroom Punch";
+        name = Tt.datum_martial_art_mushpunch.Text;
         id = "mushroom punch";
     }
 }
@@ -16563,7 +16564,7 @@ public partial class datum_martial_art_plasma_fist
     // tg: code/datums/martial/plasma_fist.dm:6
     public datum_martial_art_plasma_fist()
     {
-        name = "Plasma Fist";
+        name = Tt.datum_martial_art_plasma_fist.Text;
         id = "plasma fist";
         help_verb = "Recall Teachings";
         display_combos = 1;
@@ -16577,7 +16578,7 @@ public partial class datum_martial_art_plasma_fist_nobomb : datum_martial_art_pl
     // tg: code/datums/martial/plasma_fist.dm:205
     public datum_martial_art_plasma_fist_nobomb()
     {
-        name = "Novice Plasma Fist";
+        name = Tt.datum_martial_art_plasma_fist_nobomb.Text;
         nobomb = 1;
     }
 }
@@ -16589,7 +16590,7 @@ public partial class datum_martial_art_psychotic_brawling
     // tg: code/datums/martial/psychotic_brawl.dm:2
     public datum_martial_art_psychotic_brawling()
     {
-        name = "Psychotic Brawling";
+        name = Tt.datum_martial_art_psychotic_brawling.Text;
         id = "psychotic brawling";
         pacifist_style = 1;
     }
@@ -16605,7 +16606,7 @@ public partial class datum_martial_art_the_sleeping_carp
     // tg: code/datums/martial/sleeping_carp.dm:7
     public datum_martial_art_the_sleeping_carp()
     {
-        name = "The Sleeping Carp";
+        name = Tt.datum_martial_art_the_sleeping_carp.Text;
         id = "sleeping carp";
         help_verb = "Recall Teachings";
         display_combos = 1;
@@ -16632,7 +16633,7 @@ public partial class datum_martial_art_spiders_bite
     // tg: code/datums/martial/spiders_bite.dm:2
     public datum_martial_art_spiders_bite()
     {
-        name = "Spider's Bite";
+        name = Tt.datum_martial_art_spiders_bite.Text;
         id = "spider's bite";
         help_verb = "Recall Teachings";
         grab_damage_modifier = 10;
@@ -16653,7 +16654,7 @@ public partial class datum_martial_art_wrestling : datum_martial_art
     // tg: code/datums/martial/wrestling.dm:9
     public datum_martial_art_wrestling()
     {
-        name = "Wrestling";
+        name = Tt.datum_martial_art_wrestling.Text;
         id = "wrestling";
     }
 }
@@ -16661,8 +16662,8 @@ public partial class datum_martial_art_wrestling : datum_martial_art
 // tg: code/datums/materials/_material.dm:9 (the vars the hand-written class does not declare)
 public partial class datum_material
 {
-    public string name = "material"; // tg: code/datums/materials/_material.dm:11
-    public string desc = "its..stuff."; // tg: code/datums/materials/_material.dm:13
+    public string name = Tt.datum_material.Text; // tg: code/datums/materials/_material.dm:11
+    public string desc = Tt.datum_material__desc.Text; // tg: code/datums/materials/_material.dm:13
     public float init_flags = 1; // tg: code/datums/materials/_material.dm:18
     public float mat_flags = 0; // tg: code/datums/materials/_material.dm:20
     public object mat_properties; // tg: code/datums/materials/_material.dm:22
@@ -16699,8 +16700,8 @@ public partial class datum_material_alloy
     // tg: code/datums/materials/alloys.dm:3
     public datum_material_alloy()
     {
-        name = "alloy";
-        desc = "A material composed of two or more other materials.";
+        name = Tt.datum_material_alloy.Text;
+        desc = Tt.datum_material_alloy__desc.Text;
         abstract_type = typeof(datum_material_alloy);
     }
 }
@@ -16712,8 +16713,8 @@ public partial class datum_material_alloy_plasteel
     // tg: code/datums/materials/alloys.dm:28
     public datum_material_alloy_plasteel()
     {
-        name = "plasteel";
-        desc = "The heavy duty result of infusing iron with plasma.";
+        name = Tt.datum_material_alloy_plasteel.Text;
+        desc = Tt.datum_material_alloy_plasteel__desc.Text;
         color = "#706374";
         mat_flags = 22;
         value_per_unit = 0.135f;
@@ -16738,8 +16739,8 @@ public partial class datum_material_alloy_plastitanium
     // tg: code/datums/materials/alloys.dm:62
     public datum_material_alloy_plastitanium()
     {
-        name = "plastitanium";
-        desc = "The extremely heat resistant result of infusing titanium with plasma.";
+        name = Tt.datum_material_alloy_plastitanium.Text;
+        desc = Tt.datum_material_alloy_plastitanium__desc.Text;
         color = "#3a313a";
         mat_flags = 22;
         value_per_unit = 0.225f;
@@ -16764,8 +16765,8 @@ public partial class datum_material_alloy_plasmaglass
     // tg: code/datums/materials/alloys.dm:96
     public datum_material_alloy_plasmaglass()
     {
-        name = "plasmaglass";
-        desc = "Plasma-infused silicate. It is much more durable and heat resistant than either of its component materials.";
+        name = Tt.datum_material_alloy_plasmaglass.Text;
+        desc = Tt.datum_material_alloy_plasmaglass__desc.Text;
         color = "#ff80f4";
         alpha = 150;
         starlight_color = "#B800B8";
@@ -16793,8 +16794,8 @@ public partial class datum_material_alloy_titaniumglass
     // tg: code/datums/materials/alloys.dm:123
     public datum_material_alloy_titaniumglass()
     {
-        name = "titanium glass";
-        desc = "A specialized silicate-titanium alloy that is commonly used in shuttle windows.";
+        name = Tt.datum_material_alloy_titaniumglass.Text;
+        desc = Tt.datum_material_alloy_titaniumglass__desc.Text;
         color = "#cfbee0";
         alpha = 150;
         starlight_color = "#1B67A5";
@@ -16822,8 +16823,8 @@ public partial class datum_material_alloy_plastitaniumglass
     // tg: code/datums/materials/alloys.dm:150
     public datum_material_alloy_plastitaniumglass()
     {
-        name = "plastitanium glass";
-        desc = "A specialized silicate-plastitanium alloy.";
+        name = Tt.datum_material_alloy_plastitaniumglass.Text;
+        desc = Tt.datum_material_alloy_plastitaniumglass__desc.Text;
         color = "#5d3369";
         starlight_color = "#134975";
         alpha = 150;
@@ -16851,8 +16852,8 @@ public partial class datum_material_alloy_alien
     // tg: code/datums/materials/alloys.dm:179
     public datum_material_alloy_alien()
     {
-        name = "alien alloy";
-        desc = "An extremely dense alloy similar to plasteel in composition. It requires exotic metallurgical processes to create.";
+        name = Tt.datum_material_alloy_alien.Text;
+        desc = Tt.datum_material_alloy_alien__desc.Text;
         color = "#6041aa";
         mat_flags = 22;
         sheet_type = typeof(obj_item_stack_sheet_mineral_abductor);
@@ -16876,8 +16877,8 @@ public partial class datum_material_iron
     // tg: code/datums/materials/basemats.dm:3
     public datum_material_iron()
     {
-        name = "iron";
-        desc = "Common iron ore often found in sedimentary and igneous layers of the crust.";
+        name = Tt.datum_material_iron.Text;
+        desc = Tt.datum_material_iron__desc.Text;
         color = "#B6BEC2";
         mat_flags = 23;
         sheet_type = typeof(obj_item_stack_sheet_iron);
@@ -16908,8 +16909,8 @@ public partial class datum_material_glass
     // tg: code/datums/materials/basemats.dm:36
     public datum_material_glass()
     {
-        name = "glass";
-        desc = "Glass forged by melting sand.";
+        name = Tt.datum_material_glass.Text;
+        desc = Tt.datum_material_glass__desc.Text;
         color = "#6292AF";
         alpha = 150;
         mat_flags = 71;
@@ -16943,8 +16944,8 @@ public partial class datum_material_silver
     // tg: code/datums/materials/basemats.dm:82
     public datum_material_silver()
     {
-        name = "silver";
-        desc = "A precious metal known for being hated by oversized bats and dogs.";
+        name = Tt.datum_material_silver.Text;
+        desc = Tt.datum_material_silver__desc.Text;
         color = "#B5BCBB";
         mat_flags = 23;
         sheet_type = typeof(obj_item_stack_sheet_mineral_silver);
@@ -16974,8 +16975,8 @@ public partial class datum_material_gold
     // tg: code/datums/materials/basemats.dm:115
     public datum_material_gold()
     {
-        name = "gold";
-        desc = "All that glitters is not gold.";
+        name = Tt.datum_material_gold.Text;
+        desc = Tt.datum_material_gold__desc.Text;
         color = "#E6BB45";
         mat_flags = 23;
         sheet_type = typeof(obj_item_stack_sheet_mineral_gold);
@@ -17005,8 +17006,8 @@ public partial class datum_material_diamond
     // tg: code/datums/materials/basemats.dm:147
     public datum_material_diamond()
     {
-        name = "diamond";
-        desc = "Highly pressurized carbon.";
+        name = Tt.datum_material_diamond.Text;
+        desc = Tt.datum_material_diamond__desc.Text;
         color = "#C9D8F2";
         mat_flags = 71;
         sheet_type = typeof(obj_item_stack_sheet_mineral_diamond);
@@ -17037,8 +17038,8 @@ public partial class datum_material_uranium
     // tg: code/datums/materials/basemats.dm:180
     public datum_material_uranium()
     {
-        name = "uranium";
-        desc = "Very spicy rocks.";
+        name = Tt.datum_material_uranium.Text;
+        desc = Tt.datum_material_uranium__desc.Text;
         color = "#2C992C";
         mat_flags = 23;
         sheet_type = typeof(obj_item_stack_sheet_mineral_uranium);
@@ -17067,8 +17068,8 @@ public partial class datum_material_plasma
     // tg: code/datums/materials/basemats.dm:207
     public datum_material_plasma()
     {
-        name = "plasma";
-        desc = "Isn't plasma a state of matter? Oh whatever.";
+        name = Tt.datum_material_plasma.Text;
+        desc = Tt.datum_material_plasma__desc.Text;
         color = "#BA3692";
         mat_flags = 71;
         sheet_type = typeof(obj_item_stack_sheet_mineral_plasma);
@@ -17095,8 +17096,8 @@ public partial class datum_material_bluespace
     // tg: code/datums/materials/basemats.dm:244
     public datum_material_bluespace()
     {
-        name = "bluespace crystal";
-        desc = "Crystals with bluespace properties.";
+        name = Tt.datum_material_bluespace.Text;
+        desc = Tt.datum_material_bluespace__desc.Text;
         color = "#2E50B7";
         alpha = 200;
         starlight_color = "#0000FF";
@@ -17128,8 +17129,8 @@ public partial class datum_material_bananium
     // tg: code/datums/materials/basemats.dm:295
     public datum_material_bananium()
     {
-        name = "bananium";
-        desc = "Material with hilarious properties.";
+        name = Tt.datum_material_bananium.Text;
+        desc = Tt.datum_material_bananium__desc.Text;
         greyscale_color = "#FFF269";
         mat_flags = 23;
         sheet_type = typeof(obj_item_stack_sheet_mineral_bananium);
@@ -17157,8 +17158,8 @@ public partial class datum_material_titanium
     // tg: code/datums/materials/basemats.dm:356
     public datum_material_titanium()
     {
-        name = "titanium";
-        desc = "Titanium";
+        name = Tt.datum_material_titanium.Text;
+        desc = Tt.datum_material_titanium__desc.Text;
         color = "#EFEFEF";
         mat_flags = 23;
         sheet_type = typeof(obj_item_stack_sheet_mineral_titanium);
@@ -17187,8 +17188,8 @@ public partial class datum_material_runite
     // tg: code/datums/materials/basemats.dm:386
     public datum_material_runite()
     {
-        name = "runite";
-        desc = "Runite";
+        name = Tt.datum_material_runite.Text;
+        desc = Tt.datum_material_runite__desc.Text;
         color = "#526F77";
         mat_flags = 22;
         sheet_type = typeof(obj_item_stack_sheet_mineral_runite);
@@ -17213,8 +17214,8 @@ public partial class datum_material_plastic
     // tg: code/datums/materials/basemats.dm:423
     public datum_material_plastic()
     {
-        name = "plastic";
-        desc = "Plastic";
+        name = Tt.datum_material_plastic.Text;
+        desc = Tt.datum_material_plastic__desc.Text;
         color = "#BFB9AC";
         mat_flags = 263;
         sheet_type = typeof(obj_item_stack_sheet_plastic);
@@ -17241,8 +17242,8 @@ public partial class datum_material_biomass
     // tg: code/datums/materials/basemats.dm:447
     public datum_material_biomass()
     {
-        name = "biomass";
-        desc = "Organic matter.";
+        name = Tt.datum_material_biomass.Text;
+        desc = Tt.datum_material_biomass__desc.Text;
         color = "#735b4d";
         value_per_unit = 0.5f;
     }
@@ -17255,8 +17256,8 @@ public partial class datum_material_wood
     // tg: code/datums/materials/basemats.dm:453
     public datum_material_wood()
     {
-        name = "wood";
-        desc = "Flexible, durable, but flammable. Hard to come across in space.";
+        name = Tt.datum_material_wood.Text;
+        desc = Tt.datum_material_wood__desc.Text;
         color = "#855932";
         mat_flags = 134;
         sheet_type = typeof(obj_item_stack_sheet_mineral_wood);
@@ -17280,8 +17281,8 @@ public partial class datum_material_adamantine
     // tg: code/datums/materials/basemats.dm:481
     public datum_material_adamantine()
     {
-        name = "adamantine";
-        desc = "A powerful material made out of magic, I mean science!";
+        name = Tt.datum_material_adamantine.Text;
+        desc = Tt.datum_material_adamantine__desc.Text;
         color = "#2B7A74";
         mat_flags = 22;
         sheet_type = typeof(obj_item_stack_sheet_mineral_adamantine);
@@ -17306,8 +17307,8 @@ public partial class datum_material_mythril
     // tg: code/datums/materials/basemats.dm:518
     public datum_material_mythril()
     {
-        name = "mythril";
-        desc = "How this even exists is byond me.";
+        name = Tt.datum_material_mythril.Text;
+        desc = Tt.datum_material_mythril__desc.Text;
         color = "#f2d5d7";
         mat_flags = 22;
         sheet_type = typeof(obj_item_stack_sheet_mineral_mythril);
@@ -17332,8 +17333,8 @@ public partial class datum_material_hot_ice
     // tg: code/datums/materials/basemats.dm:559
     public datum_material_hot_ice()
     {
-        name = "hot ice";
-        desc = "A crystalline solid formed when Freon reacts with Oxygen. Extremely flammable, and will easily combust when exposed to heat.";
+        name = Tt.datum_material_hot_ice.Text;
+        desc = Tt.datum_material_hot_ice__desc.Text;
         color = "#88cdf1";
         alpha = 150;
         starlight_color = "#33CCFF";
@@ -17358,8 +17359,8 @@ public partial class datum_material_metalhydrogen
     // tg: code/datums/materials/basemats.dm:590
     public datum_material_metalhydrogen()
     {
-        name = "metal hydrogen";
-        desc = "Hydrogen in a metallic state, formed under extreme pressure. Some say achieving this state is impossible.";
+        name = Tt.datum_material_metalhydrogen.Text;
+        desc = Tt.datum_material_metalhydrogen__desc.Text;
         color = "#62708A";
         starlight_color = "#555CC2";
         mat_flags = 22;
@@ -17383,8 +17384,8 @@ public partial class datum_material_sand
     // tg: code/datums/materials/basemats.dm:616
     public datum_material_sand()
     {
-        name = "sand";
-        desc = "You know, it's amazing just how structurally sound sand can be.";
+        name = Tt.datum_material_sand.Text;
+        desc = Tt.datum_material_sand__desc.Text;
         color = "#EDC9AF";
         mat_flags = 10;
         ore_type = typeof(obj_item_stack_ore_glass);
@@ -17410,8 +17411,8 @@ public partial class datum_material_sandstone
     // tg: code/datums/materials/basemats.dm:643
     public datum_material_sandstone()
     {
-        name = "sandstone";
-        desc = "Bialtaakid 'ant taerif ma hdha.";
+        name = Tt.datum_material_sandstone.Text;
+        desc = Tt.datum_material_sandstone__desc.Text;
         color = "#ECD5A8";
         mat_flags = 2;
         sheet_type = typeof(obj_item_stack_sheet_mineral_sandstone);
@@ -17437,8 +17438,8 @@ public partial class datum_material_snow
     // tg: code/datums/materials/basemats.dm:664
     public datum_material_snow()
     {
-        name = "snow";
-        desc = "There's no business like snow business.";
+        name = Tt.datum_material_snow.Text;
+        desc = Tt.datum_material_snow__desc.Text;
         color = "#FFFFFF";
         mat_flags = 10;
         sheet_type = typeof(obj_item_stack_sheet_mineral_snow);
@@ -17463,8 +17464,8 @@ public partial class datum_material_runedmetal
     // tg: code/datums/materials/basemats.dm:684
     public datum_material_runedmetal()
     {
-        name = "runed metal";
-        desc = "Mir'ntrath barhah Nar'sie.";
+        name = Tt.datum_material_runedmetal.Text;
+        desc = Tt.datum_material_runedmetal__desc.Text;
         color = "#504742";
         mat_flags = 22;
         sheet_type = typeof(obj_item_stack_sheet_runed_metal);
@@ -17488,8 +17489,8 @@ public partial class datum_material_bronze
     // tg: code/datums/materials/basemats.dm:709
     public datum_material_bronze()
     {
-        name = "bronze";
-        desc = "Clock Cult? Never heard of it.";
+        name = Tt.datum_material_bronze.Text;
+        desc = Tt.datum_material_bronze__desc.Text;
         color = "#876223";
         mat_flags = 22;
         sheet_type = typeof(obj_item_stack_sheet_bronze);
@@ -17512,8 +17513,8 @@ public partial class datum_material_paper
     // tg: code/datums/materials/basemats.dm:727
     public datum_material_paper()
     {
-        name = "paper";
-        desc = "Ten thousand folds of pure starchy power.";
+        name = Tt.datum_material_paper.Text;
+        desc = Tt.datum_material_paper__desc.Text;
         color = "#E5DCD5";
         mat_flags = 130;
         material_reagent = typeof(datum_reagent_cellulose);
@@ -17538,8 +17539,8 @@ public partial class datum_material_cardboard
     // tg: code/datums/materials/basemats.dm:772
     public datum_material_cardboard()
     {
-        name = "cardboard";
-        desc = "They say cardboard is used by hobos to make incredible things.";
+        name = Tt.datum_material_cardboard.Text;
+        desc = Tt.datum_material_cardboard__desc.Text;
         color = "#5F625C";
         mat_flags = 130;
         sheet_type = typeof(obj_item_stack_sheet_cardboard);
@@ -17562,8 +17563,8 @@ public partial class datum_material_bone
     // tg: code/datums/materials/basemats.dm:797
     public datum_material_bone()
     {
-        name = "bone";
-        desc = "Man, building with this will make you the coolest caveman on the block.";
+        name = Tt.datum_material_bone.Text;
+        desc = Tt.datum_material_bone__desc.Text;
         color = "#e3dac9";
         mat_flags = 134;
         sheet_type = typeof(obj_item_stack_sheet_bone);
@@ -17586,8 +17587,8 @@ public partial class datum_material_bamboo
     // tg: code/datums/materials/basemats.dm:848
     public datum_material_bamboo()
     {
-        name = "bamboo";
-        desc = "If it's good enough for pandas, it's good enough for you.";
+        name = Tt.datum_material_bamboo.Text;
+        desc = Tt.datum_material_bamboo__desc.Text;
         color = "#87a852";
         mat_flags = 134;
         sheet_type = typeof(obj_item_stack_sheet_mineral_bamboo);
@@ -17612,8 +17613,8 @@ public partial class datum_material_zaukerite
     // tg: code/datums/materials/basemats.dm:870
     public datum_material_zaukerite()
     {
-        name = "zaukerite";
-        desc = "A light absorbing crystal formed out of Zauker. Vaguely toxic, like the gas itself.";
+        name = Tt.datum_material_zaukerite.Text;
+        desc = Tt.datum_material_zaukerite__desc.Text;
         color = "#333333";
         mat_flags = 70;
         sheet_type = typeof(obj_item_stack_sheet_mineral_zaukerite);
@@ -17636,8 +17637,8 @@ public partial class datum_material_telecrystal
     // tg: code/datums/materials/basemats.dm:905
     public datum_material_telecrystal()
     {
-        name = "telecrystal";
-        desc = "An ominous-looking gemstone capable of transporting objects vast distances through bluespace.";
+        name = Tt.datum_material_telecrystal.Text;
+        desc = Tt.datum_material_telecrystal__desc.Text;
         color = "#BD1B28";
         alpha = 200;
         starlight_color = "#F10303";
@@ -17663,8 +17664,8 @@ public partial class datum_material_rock
     // tg: code/datums/materials/basemats.dm:944
     public datum_material_rock()
     {
-        name = "rock";
-        desc = "Marble maybe?";
+        name = Tt.datum_material_rock.Text;
+        desc = Tt.datum_material_rock__desc.Text;
         color = "#919191";
         mat_flags = 6;
         texture_layer_icon_state = "sand";
@@ -17685,8 +17686,8 @@ public partial class datum_material_hauntium
     // tg: code/datums/materials/hauntium.dm:2
     public datum_material_hauntium()
     {
-        name = "hauntium";
-        desc = "very scary!";
+        name = Tt.datum_material_hauntium.Text;
+        desc = Tt.datum_material_hauntium__desc.Text;
         greyscale_color = "#FFFFFF";
         alpha = 100;
         starlight_color = "#333333";
@@ -17714,8 +17715,8 @@ public partial class datum_material_meat
     // tg: code/datums/materials/meat.dm:3
     public datum_material_meat()
     {
-        name = "meat";
-        desc = "Meat";
+        name = Tt.datum_material_meat.Text;
+        desc = Tt.datum_material_meat__desc.Text;
         id = typeof(datum_material_meat);
         color = "#d64343";
         mat_flags = 130;
@@ -17776,8 +17777,8 @@ public partial class datum_material_pizza
     // tg: code/datums/materials/pizza.dm:2
     public datum_material_pizza()
     {
-        name = "pizza";
-        desc = "~Jamme, jamme, n'coppa, jamme ja! Jamme, jamme, n'coppa jamme ja, funi-culi funi-cala funi-culi funi-cala!! Jamme jamme ja funiculi funicula!~";
+        name = Tt.datum_material_pizza.Text;
+        desc = Tt.datum_material_pizza__desc.Text;
         color = "#FF9F23";
         mat_flags = 130;
         sheet_type = typeof(obj_item_stack_sheet_pizza);
@@ -17827,7 +17828,7 @@ public partial class datum_remote_materials
 [DmPath("/datum/material_slot")]
 public partial class datum_material_slot
 {
-    public string name = "error"; // tg: code/datums/materials/material_slots/_slot.dm:5
+    public string name = Tt.datum_material_slot.Text; // tg: code/datums/materials/material_slots/_slot.dm:5
     public Type requirement_type; // tg: code/datums/materials/material_slots/_slot.dm:7
     public float material_amount = 1; // tg: code/datums/materials/material_slots/_slot.dm:9
 
@@ -17845,7 +17846,7 @@ public partial class datum_material_slot_weapon_head
     // tg: code/datums/materials/material_slots/generic.dm:5
     public datum_material_slot_weapon_head()
     {
-        name = "weapon head";
+        name = Tt.datum_material_slot_weapon_head.Text;
         requirement_type = typeof(datum_material_requirement_solid_material);
     }
 }
@@ -17857,7 +17858,7 @@ public partial class datum_material_slot_weapon_head_mace : datum_material_slot_
     // tg: code/game/objects/items/weaponry/melee/misc.dm:280
     public datum_material_slot_weapon_head_mace()
     {
-        name = "mace head";
+        name = Tt.datum_material_slot_weapon_head_mace.Text;
         material_amount = 3;
     }
 }
@@ -17869,7 +17870,7 @@ public partial class datum_material_slot_weapon_head_speartip
     // tg: code/game/objects/items/weaponry/melee/spear.dm:188
     public datum_material_slot_weapon_head_speartip()
     {
-        name = "tip";
+        name = Tt.datum_material_slot_weapon_head_speartip.Text;
         material_amount = 1.75f;
     }
 }
@@ -17885,7 +17886,7 @@ public partial class datum_material_slot_handle
     // tg: code/datums/materials/material_slots/generic.dm:104
     public datum_material_slot_handle()
     {
-        name = "handle";
+        name = Tt.datum_material_slot_handle.Text;
         requirement_type = typeof(datum_material_requirement_solid_material);
     }
 }
@@ -17898,7 +17899,7 @@ public partial class datum_material_slot_handle_spear { }
 [DmPath("/datum/material_property")]
 public partial class datum_material_property
 {
-    public string name = "Error"; // tg: code/datums/materials/properties/_properties.dm:4
+    public string name = Tt.datum_material_property.Text; // tg: code/datums/materials/properties/_properties.dm:4
     public object id; // tg: code/datums/materials/properties/_properties.dm:6
     public float inherited = 1; // tg: code/datums/materials/properties/_properties.dm:8
 
@@ -17916,7 +17917,7 @@ public partial class datum_material_property_density
     // tg: code/datums/materials/properties/_properties.dm:24
     public datum_material_property_density()
     {
-        name = "Density";
+        name = Tt.datum_material_property_density.Text;
         id = "density";
     }
 }
@@ -17928,7 +17929,7 @@ public partial class datum_material_property_hardness
     // tg: code/datums/materials/properties/_properties.dm:48
     public datum_material_property_hardness()
     {
-        name = "Hardness";
+        name = Tt.datum_material_property_hardness.Text;
         id = "hardness";
     }
 }
@@ -17940,7 +17941,7 @@ public partial class datum_material_property_flexibility
     // tg: code/datums/materials/properties/_properties.dm:70
     public datum_material_property_flexibility()
     {
-        name = "Flexibility";
+        name = Tt.datum_material_property_flexibility.Text;
         id = "flexibility";
     }
 }
@@ -17952,7 +17953,7 @@ public partial class datum_material_property_reflectivity
     // tg: code/datums/materials/properties/_properties.dm:92
     public datum_material_property_reflectivity()
     {
-        name = "Reflectivity";
+        name = Tt.datum_material_property_reflectivity.Text;
         id = "reflectivity";
     }
 }
@@ -17964,7 +17965,7 @@ public partial class datum_material_property_electric_conductivity
     // tg: code/datums/materials/properties/_properties.dm:114
     public datum_material_property_electric_conductivity()
     {
-        name = "Electric Conductivity";
+        name = Tt.datum_material_property_electric_conductivity.Text;
         id = "electrical_conductivity";
     }
 }
@@ -17976,7 +17977,7 @@ public partial class datum_material_property_thermal_conductivity
     // tg: code/datums/materials/properties/_properties.dm:138
     public datum_material_property_thermal_conductivity()
     {
-        name = "Thermal Conductivity";
+        name = Tt.datum_material_property_thermal_conductivity.Text;
         id = "thermal_conductivity";
     }
 }
@@ -17988,7 +17989,7 @@ public partial class datum_material_property_chemical_resistance
     // tg: code/datums/materials/properties/_properties.dm:160
     public datum_material_property_chemical_resistance()
     {
-        name = "Chemical Resistance";
+        name = Tt.datum_material_property_chemical_resistance.Text;
         id = "chemical_resistance";
     }
 }
@@ -18045,7 +18046,7 @@ public partial class datum_material_property_flammability
     // tg: code/datums/materials/properties/optional.dm:9
     public datum_material_property_flammability()
     {
-        name = "Flammability";
+        name = Tt.datum_material_property_flammability.Text;
         id = "flammability";
     }
 }
@@ -18057,7 +18058,7 @@ public partial class datum_material_property_radioactivity
     // tg: code/datums/materials/properties/optional.dm:54
     public datum_material_property_radioactivity()
     {
-        name = "Radioactivity";
+        name = Tt.datum_material_property_radioactivity.Text;
         id = "radioactivity";
     }
 }
@@ -18069,7 +18070,7 @@ public partial class datum_material_property_firestacker
     // tg: code/datums/materials/properties/optional.dm:93
     public datum_material_property_firestacker()
     {
-        name = "Igniting";
+        name = Tt.datum_material_property_firestacker.Text;
         id = "firestacker";
     }
 }
@@ -18081,7 +18082,7 @@ public partial class datum_material_property_unholy_bane
     // tg: code/datums/materials/properties/optional.dm:125
     public datum_material_property_unholy_bane()
     {
-        name = "Unholy Creatures' Bane";
+        name = Tt.datum_material_property_unholy_bane.Text;
         id = "unholy_bane";
     }
 }
@@ -18093,7 +18094,7 @@ public partial class datum_material_property_teleporting
     // tg: code/datums/materials/properties/optional.dm:165
     public datum_material_property_teleporting()
     {
-        name = "Teleporting";
+        name = Tt.datum_material_property_teleporting.Text;
         id = "teleporting";
     }
 }
@@ -18105,7 +18106,7 @@ public partial class datum_material_property_penetrating
     // tg: code/datums/materials/properties/optional.dm:210
     public datum_material_property_penetrating()
     {
-        name = "Penetrating";
+        name = Tt.datum_material_property_penetrating.Text;
         id = "penetrating";
     }
 }
@@ -18982,8 +18983,8 @@ public partial class datum_personality_apathetic
     public datum_personality_apathetic()
     {
         savefile_key = "apathetic";
-        name = "Apathetic";
-        desc = "I don't care about much. Not the good, nor the bad, and certainly not the ugly.";
+        name = Tt.datum_personality_apathetic.Text;
+        desc = Tt.datum_personality_apathetic__desc.Text;
         neut_gameplay_desc = "All moodlets affect you less";
     }
 
@@ -19003,8 +19004,8 @@ public partial class datum_personality_sensitive
     public datum_personality_sensitive()
     {
         savefile_key = "sensitive";
-        name = "Sensitive";
-        desc = "I am easily influenced by the world around me.";
+        name = Tt.datum_personality_sensitive.Text;
+        desc = Tt.datum_personality_sensitive__desc.Text;
         neut_gameplay_desc = "All moodlets affect you more";
     }
 
@@ -19024,8 +19025,8 @@ public partial class datum_personality_resilient
     public datum_personality_resilient()
     {
         savefile_key = "resilient";
-        name = "Resilient";
-        desc = "It's whatever. I can take it!";
+        name = Tt.datum_personality_resilient.Text;
+        desc = Tt.datum_personality_resilient__desc.Text;
         pos_gameplay_desc = "Negative moodlets expire faster";
     }
 
@@ -19045,8 +19046,8 @@ public partial class datum_personality_brooding
     public datum_personality_brooding()
     {
         savefile_key = "brooding";
-        name = "Brooding";
-        desc = "Everything gets to me and I can't help but think about it.";
+        name = Tt.datum_personality_brooding.Text;
+        desc = Tt.datum_personality_brooding__desc.Text;
         neg_gameplay_desc = "Negative moodlets last longer";
     }
 
@@ -19066,8 +19067,8 @@ public partial class datum_personality_hopeful
     public datum_personality_hopeful()
     {
         savefile_key = "hopeful";
-        name = "Hopeful";
-        desc = "I believe things will always get better.";
+        name = Tt.datum_personality_hopeful.Text;
+        desc = Tt.datum_personality_hopeful__desc.Text;
         pos_gameplay_desc = "Positive moodlets last longer";
     }
 
@@ -19087,8 +19088,8 @@ public partial class datum_personality_pessimistic
     public datum_personality_pessimistic()
     {
         savefile_key = "pessimistic";
-        name = "Pessimistic";
-        desc = "I believe our best days are behind us.";
+        name = Tt.datum_personality_pessimistic.Text;
+        desc = Tt.datum_personality_pessimistic__desc.Text;
         neg_gameplay_desc = "Positive moodlets last shorter";
     }
 
@@ -19108,8 +19109,8 @@ public partial class datum_personality_whimsical : datum_personality
     public datum_personality_whimsical()
     {
         savefile_key = "whimsical";
-        name = "Whimsical";
-        desc = "This station is too serious sometimes, lighten up!";
+        name = Tt.datum_personality_whimsical.Text;
+        desc = Tt.datum_personality_whimsical__desc.Text;
         pos_gameplay_desc = "Likes ostensibly pointless but silly things, and does not mind clownish pranks";
     }
 }
@@ -19122,8 +19123,8 @@ public partial class datum_personality_snob : datum_personality
     public datum_personality_snob()
     {
         savefile_key = "snob";
-        name = "Snobbish";
-        desc = "I expect only the best out of this station - anything less is unacceptable!";
+        name = Tt.datum_personality_snob.Text;
+        desc = Tt.datum_personality_snob__desc.Text;
         neut_gameplay_desc = "Room quality affects your mood";
         personality_trait = "snob";
     }
@@ -19137,8 +19138,8 @@ public partial class datum_personality_animal_friend : datum_personality
     public datum_personality_animal_friend()
     {
         savefile_key = "animal_friend";
-        name = "Animal Friend";
-        desc = "I love animals! They'll never leave my side.";
+        name = Tt.datum_personality_animal_friend.Text;
+        desc = Tt.datum_personality_animal_friend__desc.Text;
         pos_gameplay_desc = "Likes being around pets";
         neg_gameplay_desc = "Seeing a pet's death affects your mood more";
     }
@@ -19159,8 +19160,8 @@ public partial class datum_personality_cat_fan : datum_personality
     public datum_personality_cat_fan()
     {
         savefile_key = "cat_fan";
-        name = "Cat Person";
-        desc = "Cats are so cute!";
+        name = Tt.datum_personality_cat_fan.Text;
+        desc = Tt.datum_personality_cat_fan__desc.Text;
         pos_gameplay_desc = "Likes being around cats";
         neg_gameplay_desc = "Dislikes being around dogs";
     }
@@ -19181,8 +19182,8 @@ public partial class datum_personality_dog_fan : datum_personality
     public datum_personality_dog_fan()
     {
         savefile_key = "dog_fan";
-        name = "Dog Person";
-        desc = "Dogs are the best!";
+        name = Tt.datum_personality_dog_fan.Text;
+        desc = Tt.datum_personality_dog_fan__desc.Text;
         pos_gameplay_desc = "Likes being around dogs";
         neg_gameplay_desc = "Dislikes being around cats";
     }
@@ -19203,8 +19204,8 @@ public partial class datum_personality_animal_disliker : datum_personality
     public datum_personality_animal_disliker()
     {
         savefile_key = "animal_disliker";
-        name = "Animal Averse";
-        desc = "We can barely survive on this station, and you want to keep a pet?";
+        name = Tt.datum_personality_animal_disliker.Text;
+        desc = Tt.datum_personality_animal_disliker__desc.Text;
         neg_gameplay_desc = "Dislikes being around pets";
     }
 
@@ -19224,8 +19225,8 @@ public partial class datum_personality_creative : datum_personality
     public datum_personality_creative()
     {
         savefile_key = "creative";
-        name = "Creative";
-        desc = "I like expressing myself, especially in a chaotic place like this.";
+        name = Tt.datum_personality_creative.Text;
+        desc = Tt.datum_personality_creative__desc.Text;
         pos_gameplay_desc = "Likes making and seeing art or playing music";
     }
 
@@ -19245,8 +19246,8 @@ public partial class datum_personality_unimaginative : datum_personality
     public datum_personality_unimaginative()
     {
         savefile_key = "unimaginative";
-        name = "Unimaginative";
-        desc = "I'm not good at thinking outside the box. The box is there for a reason.";
+        name = Tt.datum_personality_unimaginative.Text;
+        desc = Tt.datum_personality_unimaginative__desc.Text;
         neg_gameplay_desc = "Ignores art or music and dislikes making new art";
     }
 
@@ -19266,8 +19267,8 @@ public partial class datum_personality_brave : datum_personality
     public datum_personality_brave()
     {
         savefile_key = "brave";
-        name = "Brave";
-        desc = "It'll take a lot more than a little blood to scare me.";
+        name = Tt.datum_personality_brave.Text;
+        desc = Tt.datum_personality_brave__desc.Text;
         pos_gameplay_desc = "Accumulate fear slower, and moodlets related to fear are weaker";
     }
 
@@ -19287,8 +19288,8 @@ public partial class datum_personality_cowardly : datum_personality
     public datum_personality_cowardly()
     {
         savefile_key = "cowardly";
-        name = "Cowardly";
-        desc = "Everything is a danger around here! Even the air!";
+        name = Tt.datum_personality_cowardly.Text;
+        desc = Tt.datum_personality_cowardly__desc.Text;
         neg_gameplay_desc = "Accumulate fear faster, and moodlets related to fear are stronger";
     }
 
@@ -19308,8 +19309,8 @@ public partial class datum_personality_ascetic : datum_personality
     public datum_personality_ascetic()
     {
         savefile_key = "ascetic";
-        name = "Ascetic";
-        desc = "I don't care much for luxurious foods - It's all fuel for the body.";
+        name = Tt.datum_personality_ascetic.Text;
+        desc = Tt.datum_personality_ascetic__desc.Text;
         pos_gameplay_desc = "Sorrow from eating disliked food is reduced";
         neg_gameplay_desc = "Enjoyment from eating liked food is limited";
     }
@@ -19330,8 +19331,8 @@ public partial class datum_personality_gourmand : datum_personality
     public datum_personality_gourmand()
     {
         savefile_key = "gourmand";
-        name = "Gourmand";
-        desc = "Food means everything to me!";
+        name = Tt.datum_personality_gourmand.Text;
+        desc = Tt.datum_personality_gourmand__desc.Text;
         pos_gameplay_desc = "Enjoyment from eating liked food is strengthened";
         neg_gameplay_desc = "Sadness from eating food you dislike is increased, and mediocre food is less enjoyable";
     }
@@ -19352,8 +19353,8 @@ public partial class datum_personality_teetotal : datum_personality
     public datum_personality_teetotal()
     {
         savefile_key = "teetotal";
-        name = "Teetotaler";
-        desc = "Alcohol isn't for me.";
+        name = Tt.datum_personality_teetotal.Text;
+        desc = Tt.datum_personality_teetotal__desc.Text;
         neg_gameplay_desc = "Dislikes drinking alcohol";
     }
 
@@ -19373,8 +19374,8 @@ public partial class datum_personality_bibulous : datum_personality
     public datum_personality_bibulous()
     {
         savefile_key = "bibulous";
-        name = "Bibulous";
-        desc = "I'll always go for another round of drinks!";
+        name = Tt.datum_personality_bibulous.Text;
+        desc = Tt.datum_personality_bibulous__desc.Text;
         pos_gameplay_desc = "Fulfillment from drinking lasts longer, even after you are no longer drunk";
     }
 
@@ -19394,8 +19395,8 @@ public partial class datum_personality_introvert : datum_personality
     public datum_personality_introvert()
     {
         savefile_key = "introvert";
-        name = "Introverted";
-        desc = "I prefer to be alone, reading or painting in the library.";
+        name = Tt.datum_personality_introvert.Text;
+        desc = Tt.datum_personality_introvert__desc.Text;
         pos_gameplay_desc = "Likes being in the library";
         personality_trait = "introvert";
     }
@@ -19416,8 +19417,8 @@ public partial class datum_personality_extrovert : datum_personality
     public datum_personality_extrovert()
     {
         savefile_key = "extrovert";
-        name = "Extroverted";
-        desc = "I prefer to be surrounded by people, having a drink at the Bar.";
+        name = Tt.datum_personality_extrovert.Text;
+        desc = Tt.datum_personality_extrovert__desc.Text;
         pos_gameplay_desc = "Likes being in the bar";
         personality_trait = "extrovert";
     }
@@ -19438,8 +19439,8 @@ public partial class datum_personality_paranoid
     public datum_personality_paranoid()
     {
         savefile_key = "paranoid";
-        name = "Paranoid";
-        desc = "Everyone and everything is out to get me! This place is a deathtrap!";
+        name = Tt.datum_personality_paranoid.Text;
+        desc = Tt.datum_personality_paranoid__desc.Text;
         pos_gameplay_desc = "Likes being alone or in moderately-sized groups";
         neg_gameplay_desc = "Stressed when with one other person, or in large groups";
         processes = 1;
@@ -19475,8 +19476,8 @@ public partial class datum_personality_department_analytical : datum_personality
     public datum_personality_department_analytical()
     {
         savefile_key = "analytical";
-        name = "Analytical";
-        desc = "When it comes to making decisions, I tend to be more impersonal.";
+        name = Tt.datum_personality_department_analytical.Text;
+        desc = Tt.datum_personality_department_analytical__desc.Text;
         neut_gameplay_desc = "Prefers working in systemic environments like engineering, research, or medical";
     }
 
@@ -19496,8 +19497,8 @@ public partial class datum_personality_department_impulsive : datum_personality_
     public datum_personality_department_impulsive()
     {
         savefile_key = "impulsive";
-        name = "Impulsive";
-        desc = "I'm better making stuff up as I go along.";
+        name = Tt.datum_personality_department_impulsive.Text;
+        desc = Tt.datum_personality_department_impulsive__desc.Text;
         neut_gameplay_desc = "Prefers working in social environments like cargo, command, security, or service";
     }
 
@@ -19537,8 +19538,8 @@ public partial class datum_personality_nt_loyalist : datum_personality_nt
     public datum_personality_nt_loyalist()
     {
         savefile_key = "loyalist";
-        name = "Loyal";
-        desc = "I believe in the station and in Central Command, till the very end!";
+        name = Tt.datum_personality_nt_loyalist.Text;
+        desc = Tt.datum_personality_nt_loyalist__desc.Text;
         pos_gameplay_desc = "Likes company posters and signs";
         mood_event_type = typeof(datum_mood_event_nt_loyalist);
     }
@@ -19552,8 +19553,8 @@ public partial class datum_personality_nt_disillusioned : datum_personality_nt
     public datum_personality_nt_disillusioned()
     {
         savefile_key = "disillusioned";
-        name = "Disillusioned";
-        desc = "Nanotrasen isn't what it used to be. This isn't what I signed up for.";
+        name = Tt.datum_personality_nt_disillusioned.Text;
+        desc = Tt.datum_personality_nt_disillusioned__desc.Text;
         neg_gameplay_desc = "Dislikes company posters and signs";
         mood_event_type = typeof(datum_mood_event_nt_disillusioned);
     }
@@ -19567,8 +19568,8 @@ public partial class datum_personality_callous : datum_personality
     public datum_personality_callous()
     {
         savefile_key = "callous";
-        name = "Callous";
-        desc = "I don't care much about what happens to other people.";
+        name = Tt.datum_personality_callous.Text;
+        desc = Tt.datum_personality_callous__desc.Text;
         pos_gameplay_desc = "Does not mind seeing death";
         neg_gameplay_desc = "Prefers not to help people";
     }
@@ -19589,8 +19590,8 @@ public partial class datum_personality_compassionate : datum_personality
     public datum_personality_compassionate()
     {
         savefile_key = "compassionate";
-        name = "Compassionate";
-        desc = "I like giving a hand to those in need.";
+        name = Tt.datum_personality_compassionate.Text;
+        desc = Tt.datum_personality_compassionate__desc.Text;
         pos_gameplay_desc = "Likes helping people";
         neg_gameplay_desc = "Seeing death affects your mood more";
     }
@@ -19611,8 +19612,8 @@ public partial class datum_personality_empathetic : datum_personality
     public datum_personality_empathetic()
     {
         savefile_key = "empathetic";
-        name = "Empathetic";
-        desc = "Other people's feelings are important to me.";
+        name = Tt.datum_personality_empathetic.Text;
+        desc = Tt.datum_personality_empathetic__desc.Text;
         pos_gameplay_desc = "Likes seeing other people happy";
         neg_gameplay_desc = "Dislikes seeing other people sad";
     }
@@ -19633,8 +19634,8 @@ public partial class datum_personality_misanthropic : datum_personality
     public datum_personality_misanthropic()
     {
         savefile_key = "misanthropic";
-        name = "Misanthropic";
-        desc = "We should have never entered the stars.";
+        name = Tt.datum_personality_misanthropic.Text;
+        desc = Tt.datum_personality_misanthropic__desc.Text;
         pos_gameplay_desc = "Likes seeing other people sad";
         neg_gameplay_desc = "Dislikes seeing other people happy";
     }
@@ -19655,8 +19656,8 @@ public partial class datum_personality_aloof
     public datum_personality_aloof()
     {
         savefile_key = "aloof";
-        name = "Aloof";
-        desc = "Why is everyone so touchy? I'd rather be left alone.";
+        name = Tt.datum_personality_aloof.Text;
+        desc = Tt.datum_personality_aloof__desc.Text;
         neg_gameplay_desc = "Dislikes being grabbed, touched, or hugged";
         personality_trait = "bad_touch";
     }
@@ -19670,8 +19671,8 @@ public partial class datum_personality_gambler : datum_personality
     public datum_personality_gambler()
     {
         savefile_key = "gambler";
-        name = "Gambler";
-        desc = "Throwing the dice is always worth it!";
+        name = Tt.datum_personality_gambler.Text;
+        desc = Tt.datum_personality_gambler__desc.Text;
         pos_gameplay_desc = "Likes gambling and card games, and content with losing when gambling";
     }
 }
@@ -19699,8 +19700,8 @@ public partial class datum_personality_slacking_lazy : datum_personality_slackin
     public datum_personality_slacking_lazy()
     {
         savefile_key = "lazy";
-        name = "Lazy";
-        desc = "I don't really feel like working today.";
+        name = Tt.datum_personality_slacking_lazy.Text;
+        desc = Tt.datum_personality_slacking_lazy__desc.Text;
         pos_gameplay_desc = "Happy in the bar or recreation areas";
         mood_event_type = typeof(datum_mood_event_slacking_off_lazy);
     }
@@ -19721,8 +19722,8 @@ public partial class datum_personality_slacking_diligent
     public datum_personality_slacking_diligent()
     {
         savefile_key = "diligent";
-        name = "Diligent";
-        desc = "Things need to get done around here!";
+        name = Tt.datum_personality_slacking_diligent.Text;
+        desc = Tt.datum_personality_slacking_diligent__desc.Text;
         pos_gameplay_desc = "Happy when in their department";
         neg_gameplay_desc = "Unhappy when slacking off in the bar or recreation areas";
         mood_event_type = typeof(datum_mood_event_slacking_off_diligent);
@@ -19744,8 +19745,8 @@ public partial class datum_personality_industrious : datum_personality
     public datum_personality_industrious()
     {
         savefile_key = "industrious";
-        name = "Industrious";
-        desc = "Everyone needs to be working - otherwise we're all wasting our time.";
+        name = Tt.datum_personality_industrious.Text;
+        desc = Tt.datum_personality_industrious__desc.Text;
         neg_gameplay_desc = "Dislikes playing games";
     }
 
@@ -19765,8 +19766,8 @@ public partial class datum_personality_athletic : datum_personality
     public datum_personality_athletic()
     {
         savefile_key = "athletic";
-        name = "Athletic";
-        desc = "Can't just sit around all day! Have to keep moving.";
+        name = Tt.datum_personality_athletic.Text;
+        desc = Tt.datum_personality_athletic__desc.Text;
         pos_gameplay_desc = "Likes exercising";
         neg_gameplay_desc = "Dislikes being lazy";
     }
@@ -19787,8 +19788,8 @@ public partial class datum_personality_erudite : datum_personality
     public datum_personality_erudite()
     {
         savefile_key = "erudite";
-        name = "Erudite";
-        desc = "Knowledge is power. Especially this deep in space.";
+        name = Tt.datum_personality_erudite.Text;
+        desc = Tt.datum_personality_erudite__desc.Text;
         pos_gameplay_desc = "Likes reading books";
     }
 
@@ -19808,8 +19809,8 @@ public partial class datum_personality_uneducated : datum_personality
     public datum_personality_uneducated()
     {
         savefile_key = "uneducated";
-        name = "Uneducated";
-        desc = "I don't care much for books - I already know everything I need to know.";
+        name = Tt.datum_personality_uneducated.Text;
+        desc = Tt.datum_personality_uneducated__desc.Text;
         neg_gameplay_desc = "Dislikes reading books";
     }
 
@@ -19829,8 +19830,8 @@ public partial class datum_personality_spiritual : datum_personality
     public datum_personality_spiritual()
     {
         savefile_key = "spiritual";
-        name = "Spiritual";
-        desc = "I believe in a higher power.";
+        name = Tt.datum_personality_spiritual.Text;
+        desc = Tt.datum_personality_spiritual__desc.Text;
         pos_gameplay_desc = "Likes the Chapel and the Chaplain, and has special prayers";
         neg_gameplay_desc = "Dislikes unholy things";
         personality_trait = "spiritual";
@@ -20548,7 +20549,7 @@ public partial class datum_data_tachyon_record : datum_data
     // tg: code/modules/research/ordnance/doppler_array.dm:37
     public datum_data_tachyon_record()
     {
-        name = "Log Recording";
+        name = Tt.datum_data_tachyon_record.Text;
     }
 
     // tg: code/modules/research/ordnance/doppler_array.dm:41
@@ -20623,7 +20624,7 @@ public partial class datum_record
     public object fingerprint; // tg: code/datums/records/record.dm:14
     public object gender; // tg: code/datums/records/record.dm:16
     public object initial_rank; // tg: code/datums/records/record.dm:18
-    public string name = "Unknown"; // tg: code/datums/records/record.dm:20
+    public string name = Tt.datum_record.Text; // tg: code/datums/records/record.dm:20
     public object rank; // tg: code/datums/records/record.dm:22
     public object voice; // tg: code/datums/records/record.dm:28
 }
@@ -20671,9 +20672,9 @@ public partial class datum_record_locked
 [DmPath("/datum/skill")]
 public partial class datum_skill
 {
-    public string name = "Skilling"; // tg: code/datums/skills/_skill.dm:4
+    public string name = Tt.datum_skill.Text; // tg: code/datums/skills/_skill.dm:4
     public string title = "Skiller"; // tg: code/datums/skills/_skill.dm:5
-    public string desc = "the art of doing things"; // tg: code/datums/skills/_skill.dm:6
+    public string desc = Tt.datum_skill__desc.Text; // tg: code/datums/skills/_skill.dm:6
     public DmList modifiers; // tg: code/datums/skills/_skill.dm:8
     public Type skill_item_path; // tg: code/datums/skills/_skill.dm:10
     public DmList levelUpMessages; // tg: code/datums/skills/_skill.dm:12
@@ -20696,9 +20697,9 @@ public partial class datum_skill_athletics
     // tg: code/datums/skills/athletics.dm:2
     public datum_skill_athletics()
     {
-        name = "Athletics";
+        name = Tt.datum_skill_athletics.Text;
         title = "Athlete";
-        desc = "Twinkle twinkle little star, hit the gym and lift the bar.";
+        desc = Tt.datum_skill_athletics__desc.Text;
         skill_item_path = typeof(obj_item_clothing_gloves_boxing_golden);
     }
 
@@ -20717,9 +20718,9 @@ public partial class datum_skill_cleaning : datum_skill
     // tg: code/datums/skills/cleaning.dm:2
     public datum_skill_cleaning()
     {
-        name = "Cleaning";
+        name = Tt.datum_skill_cleaning.Text;
         title = "Cleaner";
-        desc = "It’s not who I am underneath, but what I mop up that defines me.";
+        desc = Tt.datum_skill_cleaning__desc.Text;
         skill_item_path = typeof(obj_item_clothing_neck_cloak_skill_reward_cleaning);
     }
 
@@ -20738,9 +20739,9 @@ public partial class datum_skill_fishing
     // tg: code/datums/skills/fishing.dm:6
     public datum_skill_fishing()
     {
-        name = "Fishing";
+        name = Tt.datum_skill_fishing.Text;
         title = "Angler";
-        desc = "How empty and alone you are on this barren Earth.";
+        desc = Tt.datum_skill_fishing__desc.Text;
         skill_item_path = typeof(obj_item_clothing_head_soft_fishing_hat);
     }
 
@@ -20759,9 +20760,9 @@ public partial class datum_skill_gaming
     // tg: code/datums/skills/gaming.dm:2
     public datum_skill_gaming()
     {
-        name = "Gaming";
+        name = Tt.datum_skill_gaming.Text;
         title = "Gamer";
-        desc = "My proficiency as a gamer. This helps me beat bosses with ease, powergame in Orion Trail, and makes me wanna slam some gamer fuel.";
+        desc = Tt.datum_skill_gaming__desc.Text;
         skill_item_path = typeof(obj_item_clothing_neck_cloak_skill_reward_gaming);
     }
 
@@ -20780,9 +20781,9 @@ public partial class datum_skill_mining : datum_skill
     // tg: code/datums/skills/mining.dm:2
     public datum_skill_mining()
     {
-        name = "Mining";
+        name = Tt.datum_skill_mining.Text;
         title = "Miner";
-        desc = "A dwarf's biggest skill, after drinking.";
+        desc = Tt.datum_skill_mining__desc.Text;
         skill_item_path = typeof(obj_item_clothing_neck_cloak_skill_reward_mining);
     }
 
@@ -21150,7 +21151,7 @@ public partial class datum_vote_custom_vote
     // tg: code/datums/votes/custom_vote.dm:5
     public datum_vote_custom_vote()
     {
-        name = "Custom";
+        name = Tt.datum_vote_custom_vote.Text;
         default_message = "Click here to start a custom vote.";
     }
 }
@@ -21162,7 +21163,7 @@ public partial class datum_vote_map_vote
     // tg: code/datums/votes/map_vote.dm:2
     public datum_vote_map_vote()
     {
-        name = "Map";
+        name = Tt.datum_vote_map_vote.Text;
         default_message = "Vote for next round's map!";
         count_method = 1;
         winner_method = "None";
@@ -21177,7 +21178,7 @@ public partial class datum_vote_restart_vote
     // tg: code/datums/votes/restart_vote.dm:5
     public datum_vote_restart_vote()
     {
-        name = "Restart";
+        name = Tt.datum_vote_restart_vote.Text;
         default_message = "Vote to restart the ongoing round. Only works if there are no non-AFK admins online.";
     }
 
@@ -21193,8 +21194,8 @@ public partial class datum_vote_restart_vote
 [DmPath("/datum/weather")]
 public partial class datum_weather
 {
-    public string name = "space wind"; // tg: code/datums/weather/weather.dm:18
-    public string desc = "Heavy gusts of wind blanket the area, periodically knocking down anyone caught in the open."; // tg: code/datums/weather/weather.dm:20
+    public string name = Tt.datum_weather.Text; // tg: code/datums/weather/weather.dm:18
+    public string desc = Tt.datum_weather__desc.Text; // tg: code/datums/weather/weather.dm:20
     public string telegraph_message = "<span class='warning'>The wind begins to pick up.</span>"; // tg: code/datums/weather/weather.dm:22
     public float telegraph_duration = 300; // tg: code/datums/weather/weather.dm:24
     public object telegraph_sound; // tg: code/datums/weather/weather.dm:26
@@ -21309,8 +21310,8 @@ public partial class datum_weather_particle_ash_storm
     // tg: code/datums/weather/weather_types/ash_storm.dm:3
     public datum_weather_particle_ash_storm()
     {
-        name = "ash storm";
-        desc = "An intense atmospheric storm lifts ash off of the planet's surface and billows it down across the area, dealing intense fire damage to the unprotected.";
+        name = Tt.datum_weather_particle_ash_storm.Text;
+        desc = Tt.datum_weather_particle_ash_storm__desc.Text;
         particle_type = typeof(particles_weather_ash_storm);
         emissive_type = typeof(particles_weather_ash_storm_embers);
         min_severity = 60;
@@ -21352,8 +21353,8 @@ public partial class datum_weather_particle_ash_storm_emberfall : datum_weather_
     // tg: code/datums/weather/weather_types/ash_storm.dm:129
     public datum_weather_particle_ash_storm_emberfall()
     {
-        name = "emberfall";
-        desc = "A passing ash storm blankets the area in harmless embers.";
+        name = Tt.datum_weather_particle_ash_storm_emberfall.Text;
+        desc = Tt.datum_weather_particle_ash_storm_emberfall__desc.Text;
         weather_message = "<span class='notice'>Gentle embers waft down around you like grotesque snow. The storm seems to have passed you by...</span>";
         weather_overlay = "light_ash";
         end_message = "<span class='notice'>The emberfall slows, stops. Another layer of hardened soot to the basalt beneath your feet.</span>";
@@ -21372,8 +21373,8 @@ public partial class datum_weather_particle_rain_storm
     // tg: code/datums/weather/weather_types/rain_storm.dm:2
     public datum_weather_particle_rain_storm()
     {
-        name = "rain";
-        desc = "Heavy thunderstorms rain down below, drenching anyone caught in it.";
+        name = Tt.datum_weather_particle_rain_storm.Text;
+        desc = Tt.datum_weather_particle_rain_storm__desc.Text;
         particle_type = typeof(particles_weather_rain_storm);
         min_severity = 30;
         telegraph_message = "<span class='danger'>Thunder rumbles far above. You hear droplets drumming against the canopy.</span>";
@@ -21467,7 +21468,7 @@ public partial class datum_weather_particle_rain_storm_acid : datum_weather_part
     // tg: code/datums/weather/weather_types/rain_storm.dm:109
     public datum_weather_particle_rain_storm_acid()
     {
-        desc = "The planet's thunderstorms are by nature acidic, and will incinerate anyone standing beneath them without protection.";
+        desc = Tt.datum_weather_particle_rain_storm_acid__desc.Text;
         telegraph_duration = 400;
         telegraph_message = "<span class='warning'>Thunder rumbles far above. You hear acidic droplets hissing against the canopy. Seek shelter!</span>";
         telegraph_sound = Dm.resource("sound/effects/siren.ogg");
@@ -21494,8 +21495,8 @@ public partial class datum_weather_particle_rain_storm_wizard
     // tg: code/datums/weather/weather_types/rain_storm.dm:131
     public datum_weather_particle_rain_storm_wizard()
     {
-        name = "magical rain";
-        desc = "A magical thunderstorm rains down below, drenching anyone caught in it with mysterious rain.";
+        name = Tt.datum_weather_particle_rain_storm_wizard.Text;
+        desc = Tt.datum_weather_particle_rain_storm_wizard__desc.Text;
         telegraph_message = "<span class='danger'>A magical rain cloud appears above. You hear droplets falling down.</span>";
         telegraph_duration = 150;
         weather_duration_lower = 300;
@@ -21523,8 +21524,8 @@ public partial class datum_weather_floor_is_lava
     // tg: code/datums/weather/weather_types/floor_is_lava.dm:3
     public datum_weather_floor_is_lava()
     {
-        name = "the floor is lava";
-        desc = "The ground turns into surprisingly cool lava, lightly damaging anything on the floor.";
+        name = Tt.datum_weather_floor_is_lava.Text;
+        desc = Tt.datum_weather_floor_is_lava__desc.Text;
         telegraph_message = "<span class='warning'>You feel the ground beneath you getting hot. Waves of heat distort the air.</span>";
         telegraph_duration = 150;
         weather_message = "<span class='userdanger'>The floor is lava! Get on top of something!</span>";
@@ -21560,8 +21561,8 @@ public partial class datum_weather_rad_storm
     // tg: code/datums/weather/weather_types/radiation_storm.dm:3
     public datum_weather_rad_storm()
     {
-        name = "radiation storm";
-        desc = "A cloud of intense radiation passes through the area dealing rad damage to those who are unprotected.";
+        name = Tt.datum_weather_rad_storm.Text;
+        desc = Tt.datum_weather_rad_storm__desc.Text;
         telegraph_duration = 400;
         telegraph_message = "<span class='danger'>The air begins to grow warm.</span>";
         weather_message = "<span class='userdanger'><i>You feel waves of heat wash over you! Find shelter!</i></span>";
@@ -21616,8 +21617,8 @@ public partial class datum_weather_sand_storm
     // tg: code/datums/weather/weather_types/sand_storm.dm:3
     public datum_weather_sand_storm()
     {
-        name = "severe sandstorm";
-        desc = "A severe dust storm that engulfs an area, dealing intense damage to the unprotected.";
+        name = Tt.datum_weather_sand_storm.Text;
+        desc = Tt.datum_weather_sand_storm__desc.Text;
         telegraph_message = "<span class='danger'>You see a dust cloud rising over the horizon. That can't be good...</span>";
         telegraph_duration = 300;
         telegraph_overlay = "dust_med";
@@ -21644,8 +21645,8 @@ public partial class datum_weather_sand_storm_harmless : datum_weather_sand_stor
     // tg: code/datums/weather/weather_types/sand_storm.dm:53
     public datum_weather_sand_storm_harmless()
     {
-        name = "sandfall";
-        desc = "A passing sandstorm blankets the area in sand.";
+        name = Tt.datum_weather_sand_storm_harmless.Text;
+        desc = Tt.datum_weather_sand_storm_harmless__desc.Text;
         telegraph_message = "<span class='danger'>The wind begins to intensify, blowing sand up from the ground...</span>";
         telegraph_overlay = "dust_low";
         telegraph_sound = null;
@@ -21665,8 +21666,8 @@ public partial class datum_weather_snow_storm
     // tg: code/datums/weather/weather_types/snow_storm.dm:2
     public datum_weather_snow_storm()
     {
-        name = "snow storm";
-        desc = "Harsh snowstorms roam the topside of this arctic planet, burying any area unfortunate enough to be in its path.";
+        name = Tt.datum_weather_snow_storm.Text;
+        desc = Tt.datum_weather_snow_storm__desc.Text;
         probability = 90;
         telegraph_message = "<span class='warning'>Drifting particles of snow begin to dust the surrounding area..</span>";
         telegraph_duration = 300;
@@ -21711,8 +21712,8 @@ public partial class datum_weather_void_storm : datum_weather
     // tg: code/datums/weather/weather_types/void_storm.dm:2
     public datum_weather_void_storm()
     {
-        name = "void storm";
-        desc = "A rare and highly anomalous event often accompanied by unknown entities shredding spacetime continouum. We'd advise you to start running.";
+        name = Tt.datum_weather_void_storm.Text;
+        desc = Tt.datum_weather_void_storm__desc.Text;
         telegraph_duration = 20;
         telegraph_overlay = "light_snow";
         weather_message = "<span class='hypnophrase'>You feel the air around you getting colder... and void's sweet embrace...</span>";
@@ -22773,9 +22774,9 @@ public partial class datum_wound_pregen_data_flesh_slash_avulsion_clear : datum_
 // tg: code/datums/wounds/_wounds.dm:21 (the var block of a hand-written class)
 public partial class datum_wound
 {
-    public string name = "Wound"; // tg: code/datums/wounds/_wounds.dm:21
+    public string name = Tt.datum_wound.Text; // tg: code/datums/wounds/_wounds.dm:21
     public object undiagnosed_name; // tg: code/datums/wounds/_wounds.dm:23
-    public string desc = ""; // tg: code/datums/wounds/_wounds.dm:25
+    public string desc = Tt.datum_wound__desc.Text; // tg: code/datums/wounds/_wounds.dm:25
     public string treat_text = ""; // tg: code/datums/wounds/_wounds.dm:27
     public string treat_text_short = ""; // tg: code/datums/wounds/_wounds.dm:29
     public string examine_desc = "is badly hurt"; // tg: code/datums/wounds/_wounds.dm:31
@@ -22822,7 +22823,7 @@ public partial class datum_wound_blunt
     // tg: code/datums/wounds/blunt.dm:2
     public datum_wound_blunt()
     {
-        name = "Blunt Wound";
+        name = Tt.datum_wound_blunt.Text;
         sound_effect = Dm.resource("sound/effects/wounds/crack1.ogg");
         undiagnosed_name = "Painful Bruising";
         a_or_from = "some";
@@ -22847,7 +22848,7 @@ public partial class datum_wound_blunt_bone
     // tg: code/datums/wounds/bones.dm:16
     public datum_wound_blunt_bone()
     {
-        name = "Blunt (Bone) Wound";
+        name = Tt.datum_wound_blunt_bone.Text;
         wound_flags = 4;
         default_scar_file = "wounds/bone_scar_desc.json";
         threshold_penalty = 5;
@@ -22861,10 +22862,10 @@ public partial class datum_wound_blunt_bone_moderate
     // tg: code/datums/wounds/bones.dm:231
     public datum_wound_blunt_bone_moderate()
     {
-        name = "Joint Dislocation";
+        name = Tt.datum_wound_blunt_bone_moderate.Text;
         undiagnosed_name = "Dislocation";
         a_or_from = "a";
-        desc = "Patient's limb has been unset from socket, causing pain and reduced motor function.";
+        desc = Tt.datum_wound_blunt_bone_moderate__desc.Text;
         treat_text = "Apply Bonesetter to the affected limb. Manual relocation by via an aggressive grab and a tight hug to the affected limb may also suffice.";
         treat_text_short = "Apply Bonesetter, or manually relocate the limb.";
         examine_desc = "is awkwardly janked out of place";
@@ -22896,8 +22897,8 @@ public partial class datum_wound_blunt_bone_severe : datum_wound_blunt_bone
     // tg: code/datums/wounds/bones.dm:374
     public datum_wound_blunt_bone_severe()
     {
-        name = "Hairline Fracture";
-        desc = "Patient's bone has suffered a crack in the foundation, causing serious pain and reduced limb functionality.";
+        name = Tt.datum_wound_blunt_bone_severe.Text;
+        desc = Tt.datum_wound_blunt_bone_severe__desc.Text;
         treat_text = "Repair surgically. In the event of an emergency, an application of bone gel over the affected area will fix over time. A splint or sling of medical gauze can also be used to prevent the fracture from worsening.";
         treat_text_short = "Repair surgically, or apply bone gel. A splint or gauze sling can also be used.";
         examine_desc = "appears grotesquely swollen, jagged bumps hinting at chips in the bone";
@@ -22936,10 +22937,10 @@ public partial class datum_wound_blunt_bone_critical
     // tg: code/datums/wounds/bones.dm:410
     public datum_wound_blunt_bone_critical()
     {
-        name = "Compound Fracture";
+        name = Tt.datum_wound_blunt_bone_critical.Text;
         undiagnosed_name = null;
         a_or_from = "a";
-        desc = "Patient's bones have suffered multiple fractures, couped with a break in the skin, causing significant pain and near uselessness of limb.";
+        desc = Tt.datum_wound_blunt_bone_critical__desc.Text;
         treat_text = "Immediately bind the affected limb with gauze or a splint. Repair surgically. In the event of an emergency, bone gel and surgical tape can be applied to the affected area to fix over a long period of time.";
         treat_text_short = "Repair surgically, or apply bone gel and surgical tape. A splint or gauze sling should also be used.";
         examine_desc = "is thoroughly pulped and cracked, exposing shards of bone to open air";
@@ -22981,9 +22982,9 @@ public partial class datum_wound_bruised
     // tg: code/datums/wounds/bruised.dm:15
     public datum_wound_bruised()
     {
-        name = "Bruising";
+        name = Tt.datum_wound_bruised.Text;
         undiagnosed_name = "Bruising";
-        desc = "Patient's skin appears bruised, showing marks of resistance.";
+        desc = Tt.datum_wound_bruised__desc.Text;
         sound_effect = null;
         treat_text = "Will treat itself overtime.";
         treat_text_short = "Best left alone.";
@@ -23005,7 +23006,7 @@ public partial class datum_wound_burn
     // tg: code/datums/wounds/burns.dm:8
     public datum_wound_burn()
     {
-        name = "Burn Wound";
+        name = Tt.datum_wound_burn.Text;
         undiagnosed_name = "Burns";
         a_or_from = "from";
         sound_effect = Dm.resource("sound/effects/wounds/sizzle1.ogg");
@@ -23026,7 +23027,7 @@ public partial class datum_wound_burn_flesh
     // tg: code/datums/wounds/burns.dm:24
     public datum_wound_burn_flesh()
     {
-        name = "Burn (Flesh) Wound";
+        name = Tt.datum_wound_burn_flesh.Text;
         a_or_from = "from";
         processes = 1;
         threshold_penalty = 15;
@@ -23041,8 +23042,8 @@ public partial class datum_wound_burn_flesh_moderate : datum_wound_burn_flesh
     // tg: code/datums/wounds/burns.dm:300
     public datum_wound_burn_flesh_moderate()
     {
-        name = "Second Degree Burns";
-        desc = "Patient is suffering considerable burns with mild skin penetration, weakening limb integrity and increased burning sensations.";
+        name = Tt.datum_wound_burn_flesh_moderate.Text;
+        desc = Tt.datum_wound_burn_flesh_moderate__desc.Text;
         treat_text = "Apply topical ointment or regenerative mesh to the wound.";
         treat_text_short = "Apply healing aid such as regenerative mesh.";
         examine_desc = "is badly burned and breaking out in blisters";
@@ -23066,8 +23067,8 @@ public partial class datum_wound_burn_flesh_severe : datum_wound_burn_flesh
     // tg: code/datums/wounds/burns.dm:325
     public datum_wound_burn_flesh_severe()
     {
-        name = "Third Degree Burns";
-        desc = "Patient is suffering extreme burns with full skin penetration, creating serious risk of infection and greatly reduced limb integrity.";
+        name = Tt.datum_wound_burn_flesh_severe.Text;
+        desc = Tt.datum_wound_burn_flesh_severe__desc.Text;
         treat_text = "Swiftly apply healing aids such as Synthflesh or regenerative mesh to the wound. Disinfect the wound and surgically debride any infected skin, and wrap in clean gauze / use ointment to prevent further infection. If the limb has locked up, it must be amputated, augmented or treated with cryogenics.";
         treat_text_short = "Apply healing aid such as regenerative mesh, Synthflesh, or cryogenics and disinfect / debride. Clean gauze or ointment will slow infection rate.";
         examine_desc = "appears seriously charred, with aggressive red splotches";
@@ -23099,8 +23100,8 @@ public partial class datum_wound_burn_flesh_severe_brand : datum_wound_burn_fles
     // tg: code/datums/wounds/burns.dm:387
     public datum_wound_burn_flesh_severe_brand()
     {
-        name = "Holy Brand";
-        desc = "Patient is suffering extreme burns from a strange brand marking, creating serious risk of infection and greatly reduced limb integrity.";
+        name = Tt.datum_wound_burn_flesh_severe_brand.Text;
+        desc = Tt.datum_wound_burn_flesh_severe_brand__desc.Text;
         examine_desc = "appears to have holy symbols painfully branded into their flesh, leaving severe burns.";
         occur_text = "chars rapidly into a strange pattern of holy symbols, burned into the flesh.";
         simple_desc = "Patient's skin has had strange markings burned onto it, significantly weakening the limb and compounding further damage!!";
@@ -23114,8 +23115,8 @@ public partial class datum_wound_burn_flesh_severe_cursed_brand
     // tg: code/datums/wounds/burns.dm:402
     public datum_wound_burn_flesh_severe_cursed_brand()
     {
-        name = "Ancient Brand";
-        desc = "Patient is suffering extreme burns with oddly ornate brand markings, creating serious risk of infection and greatly reduced limb integrity.";
+        name = Tt.datum_wound_burn_flesh_severe_cursed_brand.Text;
+        desc = Tt.datum_wound_burn_flesh_severe_cursed_brand__desc.Text;
         examine_desc = "appears to have ornate symbols painfully branded into their flesh, leaving severe burns";
         occur_text = "chars rapidly into a pattern that can only be described as an agglomeration of several financial symbols, burned into the flesh";
     }
@@ -23128,8 +23129,8 @@ public partial class datum_wound_burn_flesh_critical : datum_wound_burn_flesh
     // tg: code/datums/wounds/burns.dm:355
     public datum_wound_burn_flesh_critical()
     {
-        name = "Catastrophic Burns";
-        desc = "Patient is suffering near complete loss of tissue and significantly charred muscle and bone, creating life-threatening risk of infection and negligible limb integrity.";
+        name = Tt.datum_wound_burn_flesh_critical.Text;
+        desc = Tt.datum_wound_burn_flesh_critical__desc.Text;
         treat_text = "Immediately apply healing aids such as Synthflesh or regenerative mesh to the wound. Disinfect the wound and surgically debride any infected skin, and wrap in clean gauze / use ointment to prevent further infection. If the limb has locked up, it must be amputated, augmented or treated with cryogenics.";
         treat_text_short = "Apply healing aid such as regenerative mesh, Synthflesh, or cryogenics and disinfect / debride. Clean gauze or ointment will slow infection rate.";
         examine_desc = "is a ruined mess of blanched bone, melted fat, and charred tissue";
@@ -23164,8 +23165,8 @@ public partial class datum_wound_cranial_fissure
     // tg: code/datums/wounds/cranial_fissure.dm:30
     public datum_wound_cranial_fissure()
     {
-        name = "Cranial Fissure";
-        desc = "Patient's crown is agape, revealing severe damage to the skull.";
+        name = Tt.datum_wound_cranial_fissure.Text;
+        desc = Tt.datum_wound_cranial_fissure__desc.Text;
         treat_text = "Surgical reconstruction of the skull is necessary.";
         treat_text_short = "Surgical reconstruction required.";
         examine_desc = "is split open";
@@ -23187,8 +23188,8 @@ public partial class datum_wound_loss
     // tg: code/datums/wounds/loss.dm:15
     public datum_wound_loss()
     {
-        name = "Dismemberment Wound";
-        desc = "oof ouch!!";
+        name = Tt.datum_wound_loss.Text;
+        desc = Tt.datum_wound_loss__desc.Text;
         sound_effect = Dm.resource("sound/effects/dismember.ogg");
         severity = 4;
         status_effect_type = null;
@@ -23224,7 +23225,7 @@ public partial class datum_wound_pierce_bleed
     // tg: code/datums/wounds/pierce.dm:31
     public datum_wound_pierce_bleed()
     {
-        name = "Piercing Wound";
+        name = Tt.datum_wound_pierce_bleed.Text;
         sound_effect = Dm.resource("sound/items/weapons/slice.ogg");
         processes = 1;
         base_treat_time = 30;
@@ -23247,8 +23248,8 @@ public partial class datum_wound_pierce_bleed_moderate
     // tg: code/datums/wounds/pierce.dm:201
     public datum_wound_pierce_bleed_moderate()
     {
-        name = "Minor Skin Breakage";
-        desc = "Patient's skin has been broken open, causing severe bruising and minor internal bleeding in affected area.";
+        name = Tt.datum_wound_pierce_bleed_moderate.Text;
+        desc = Tt.datum_wound_pierce_bleed_moderate__desc.Text;
         treat_text = "Apply bandaging or suturing to the wound, make use of blood clotting agents, cauterization, or in extreme circumstances, exposure to extreme cold or vaccuum. Follow with food and a rest period.";
         treat_text_short = "Apply bandaging or suturing.";
         examine_desc = "has a small, torn hole, gently bleeding";
@@ -23275,8 +23276,8 @@ public partial class datum_wound_pierce_bleed_moderate_needle_fail : datum_wound
     // tg: code/datums/wounds/pierce.dm:241
     public datum_wound_pierce_bleed_moderate_needle_fail()
     {
-        name = "Pinprick Pierce";
-        desc = "Patient's skin has been deeply pierced, causing mild bleeding.";
+        name = Tt.datum_wound_pierce_bleed_moderate_needle_fail.Text;
+        desc = Tt.datum_wound_pierce_bleed_moderate_needle_fail__desc.Text;
         treat_text_short = "Apply bandaging or suturing.";
         examine_desc = "has a small red pinprick, gently bleeding";
         initial_flow = 0.5f;
@@ -23294,8 +23295,8 @@ public partial class datum_wound_pierce_bleed_moderate_projectile
     // tg: code/datums/wounds/pierce.dm:257
     public datum_wound_pierce_bleed_moderate_projectile()
     {
-        name = "Minor Skin Penetration";
-        desc = "Patient's skin has been pierced through, causing severe bruising and minor internal bleeding in affected area.";
+        name = Tt.datum_wound_pierce_bleed_moderate_projectile.Text;
+        desc = Tt.datum_wound_pierce_bleed_moderate_projectile__desc.Text;
         treat_text = "Apply bandaging or suturing to the wound, make use of blood clotting agents, cauterization, or in extreme circumstances, exposure to extreme cold or vaccuum. Follow with food and a rest period.";
         examine_desc = "has a small, circular hole, gently bleeding";
         clot_rate = 0;
@@ -23309,8 +23310,8 @@ public partial class datum_wound_pierce_bleed_severe
     // tg: code/datums/wounds/pierce.dm:279
     public datum_wound_pierce_bleed_severe()
     {
-        name = "Open Stab Puncture";
-        desc = "Patient's internal tissue is penetrated, causing sizeable internal bleeding and reduced limb stability.";
+        name = Tt.datum_wound_pierce_bleed_severe.Text;
+        desc = Tt.datum_wound_pierce_bleed_severe__desc.Text;
         treat_text = "Swiftly apply bandaging or suturing to the wound, make use of blood clotting agents or saline-glucose, cauterization, or in extreme circumstances, exposure to extreme cold or vaccuum. Follow with iron supplements and a rest period.";
         treat_text_short = "Apply bandaging, suturing, clotting agents, or cauterization.";
         examine_desc = "is pierced clear through, with bits of tissue obscuring the open hole";
@@ -23337,7 +23338,7 @@ public partial class datum_wound_pierce_bleed_severe_projectile : datum_wound_pi
     // tg: code/datums/wounds/pierce.dm:318
     public datum_wound_pierce_bleed_severe_projectile()
     {
-        name = "Open Bullet Puncture";
+        name = Tt.datum_wound_pierce_bleed_severe_projectile.Text;
         examine_desc = "is pierced clear through, with bits of tissue obscuring the cleanly torn hole";
         clot_rate = 0;
     }
@@ -23352,8 +23353,8 @@ public partial class datum_wound_pierce_bleed_severe_eye
     // tg: code/datums/wounds/pierce.dm:331
     public datum_wound_pierce_bleed_severe_eye()
     {
-        name = "Eyeball Puncture";
-        desc = "Patient's eye has sustained extreme damage, causing severe bleeding from the ocular cavity.";
+        name = Tt.datum_wound_pierce_bleed_severe_eye.Text;
+        desc = Tt.datum_wound_pierce_bleed_severe_eye__desc.Text;
         occur_text = "looses a violent spray of blood, revealing a crushed eyeball";
     }
 }
@@ -23365,8 +23366,8 @@ public partial class datum_wound_pierce_bleed_severe_magicalearpain
     // tg: code/datums/wounds/pierce.dm:374
     public datum_wound_pierce_bleed_severe_magicalearpain()
     {
-        name = "Bleeding Ears";
-        desc = "Patient's ears are bleeding heavily as blood seeps through the inner flesh of the ear through some unknown means.";
+        name = Tt.datum_wound_pierce_bleed_severe_magicalearpain.Text;
+        desc = Tt.datum_wound_pierce_bleed_severe_magicalearpain__desc.Text;
         examine_desc = "is covered in blood, black-purple fluid flowing from its ears";
         occur_text = "is soaked as two spurts of black liquid spray from its ears";
         internal_bleeding_chance = 0;
@@ -23380,8 +23381,8 @@ public partial class datum_wound_pierce_bleed_critical : datum_wound_pierce_blee
     // tg: code/datums/wounds/pierce.dm:392
     public datum_wound_pierce_bleed_critical()
     {
-        name = "Ruptured Cavity";
-        desc = "Patient's internal tissue and circulatory system is shredded, causing significant internal bleeding and damage to internal organs.";
+        name = Tt.datum_wound_pierce_bleed_critical.Text;
+        desc = Tt.datum_wound_pierce_bleed_critical__desc.Text;
         treat_text = "Immediately apply bandaging or suturing to the wound, make use of blood clotting agents or saline-glucose, cauterization, or in extreme circumstances, exposure to extreme cold or vaccuum. Follow with supervised resanguination.";
         treat_text_short = "Apply bandaging, suturing, clotting agents, or cauterization.";
         examine_desc = "is ripped clear through, barely held together by exposed bone";
@@ -23409,7 +23410,7 @@ public partial class datum_wound_slash
     // tg: code/datums/wounds/slash.dm:7
     public datum_wound_slash()
     {
-        name = "Slashing (Cut) Wound";
+        name = Tt.datum_wound_slash.Text;
         undiagnosed_name = "Cut";
         sound_effect = Dm.resource("sound/items/weapons/slice.ogg");
     }
@@ -23428,7 +23429,7 @@ public partial class datum_wound_slash_flesh
     // tg: code/datums/wounds/slash.dm:41
     public datum_wound_slash_flesh()
     {
-        name = "Slashing (Cut) Flesh Wound";
+        name = Tt.datum_wound_slash_flesh.Text;
         threshold_penalty = 5;
         processes = 1;
         base_treat_time = 30;
@@ -23451,8 +23452,8 @@ public partial class datum_wound_slash_flesh_moderate
     // tg: code/datums/wounds/slash.dm:309
     public datum_wound_slash_flesh_moderate()
     {
-        name = "Rough Abrasion";
-        desc = "Patient's skin has been badly scraped, generating moderate blood loss.";
+        name = Tt.datum_wound_slash_flesh_moderate.Text;
+        desc = Tt.datum_wound_slash_flesh_moderate__desc.Text;
         treat_text = "Apply bandaging or suturing to the wound. Follow up with food and a rest period.";
         treat_text_short = "Apply bandaging or suturing.";
         examine_desc = "has an open cut";
@@ -23477,8 +23478,8 @@ public partial class datum_wound_slash_flesh_moderate_many_cuts : datum_wound_sl
     // tg: code/datums/wounds/slash.dm:407
     public datum_wound_slash_flesh_moderate_many_cuts()
     {
-        name = "Numerous Small Slashes";
-        desc = "Patient's skin has numerous small slashes and cuts, generating moderate blood loss.";
+        name = Tt.datum_wound_slash_flesh_moderate_many_cuts.Text;
+        desc = Tt.datum_wound_slash_flesh_moderate_many_cuts__desc.Text;
         examine_desc = "has a ton of small cuts";
         occur_text = "is cut numerous times, leaving many small slashes.";
     }
@@ -23491,8 +23492,8 @@ public partial class datum_wound_slash_flesh_severe
     // tg: code/datums/wounds/slash.dm:340
     public datum_wound_slash_flesh_severe()
     {
-        name = "Open Laceration";
-        desc = "Patient's skin is ripped clean open, allowing significant blood loss.";
+        name = Tt.datum_wound_slash_flesh_severe.Text;
+        desc = Tt.datum_wound_slash_flesh_severe__desc.Text;
         treat_text = "Swiftly apply bandaging or suturing to the wound, or make use of blood clotting agents or cauterization. Follow up with iron supplements or saline-glucose and a rest period.";
         treat_text_short = "Apply bandaging, suturing, clotting agents, or cauterization.";
         examine_desc = "has a severe cut";
@@ -23519,8 +23520,8 @@ public partial class datum_wound_slash_flesh_critical
     // tg: code/datums/wounds/slash.dm:374
     public datum_wound_slash_flesh_critical()
     {
-        name = "Weeping Avulsion";
-        desc = "Patient's skin is completely torn open, along with significant loss of tissue. Extreme blood loss will lead to quick death without intervention.";
+        name = Tt.datum_wound_slash_flesh_critical.Text;
+        desc = Tt.datum_wound_slash_flesh_critical__desc.Text;
         treat_text = "Immediately apply bandaging or suturing to the wound, or make use of blood clotting agents or cauterization. Follow up supervised resanguination.";
         treat_text_short = "Apply bandaging, suturing, clotting agents, or cauterization.";
         examine_desc = "is carved down to the bone, spraying blood wildly";
@@ -23548,7 +23549,7 @@ public partial class datum_wound_slash_flesh_critical_cleave
     // tg: code/datums/wounds/slash.dm:420
     public datum_wound_slash_flesh_critical_cleave()
     {
-        name = "Burning Avulsion";
+        name = Tt.datum_wound_slash_flesh_critical_cleave.Text;
         examine_desc = "is ruptured, spraying blood wildly";
         clot_rate = 0.01f;
     }
@@ -23675,9 +23676,9 @@ public partial class datum_barsign_maltesefalcon : datum_barsign
     // tg: code/game/machinery/barsigns.dm:253
     public datum_barsign_maltesefalcon()
     {
-        name = "Maltese Falcon";
+        name = Tt.datum_barsign_maltesefalcon.Text;
         icon_state = "maltesefalcon";
-        desc = "The Maltese Falcon, Space Bar and Grill.";
+        desc = Tt.datum_barsign_maltesefalcon__desc.Text;
         neon_color = "#5E8EAC";
     }
 }
@@ -23689,9 +23690,9 @@ public partial class datum_barsign_thebark : datum_barsign
     // tg: code/game/machinery/barsigns.dm:259
     public datum_barsign_thebark()
     {
-        name = "The Bark";
+        name = Tt.datum_barsign_thebark.Text;
         icon_state = "thebark";
-        desc = "Ian's bar of choice.";
+        desc = Tt.datum_barsign_thebark__desc.Text;
         neon_color = "#f7a604";
     }
 }
@@ -23703,9 +23704,9 @@ public partial class datum_barsign_harmbaton : datum_barsign
     // tg: code/game/machinery/barsigns.dm:265
     public datum_barsign_harmbaton()
     {
-        name = "The Harmbaton";
+        name = Tt.datum_barsign_harmbaton.Text;
         icon_state = "theharmbaton";
-        desc = "A great dining experience for both security members and assistants.";
+        desc = Tt.datum_barsign_harmbaton__desc.Text;
         neon_color = "#ff7a4d";
     }
 }
@@ -23717,9 +23718,9 @@ public partial class datum_barsign_thesingulo : datum_barsign
     // tg: code/game/machinery/barsigns.dm:271
     public datum_barsign_thesingulo()
     {
-        name = "The Singulo";
+        name = Tt.datum_barsign_thesingulo.Text;
         icon_state = "thesingulo";
-        desc = "Where people go that'd rather not be called by their name.";
+        desc = Tt.datum_barsign_thesingulo__desc.Text;
         neon_color = "#E600DB";
     }
 }
@@ -23731,9 +23732,9 @@ public partial class datum_barsign_thedrunkcarp : datum_barsign
     // tg: code/game/machinery/barsigns.dm:277
     public datum_barsign_thedrunkcarp()
     {
-        name = "The Drunk Carp";
+        name = Tt.datum_barsign_thedrunkcarp.Text;
         icon_state = "thedrunkcarp";
-        desc = "Don't drink and swim.";
+        desc = Tt.datum_barsign_thedrunkcarp__desc.Text;
         neon_color = "#a82196";
     }
 }
@@ -23745,9 +23746,9 @@ public partial class datum_barsign_scotchservinwill : datum_barsign
     // tg: code/game/machinery/barsigns.dm:283
     public datum_barsign_scotchservinwill()
     {
-        name = "Scotch Servin Willy's";
+        name = Tt.datum_barsign_scotchservinwill.Text;
         icon_state = "scotchservinwill";
-        desc = "Willy sure moved up in the world from clown to bartender.";
+        desc = Tt.datum_barsign_scotchservinwill__desc.Text;
         neon_color = "#fee4bf";
     }
 }
@@ -23759,9 +23760,9 @@ public partial class datum_barsign_officerbeersky : datum_barsign
     // tg: code/game/machinery/barsigns.dm:289
     public datum_barsign_officerbeersky()
     {
-        name = "Officer Beersky's";
+        name = Tt.datum_barsign_officerbeersky.Text;
         icon_state = "officerbeersky";
-        desc = "Man eat a dong, these drinks are great.";
+        desc = Tt.datum_barsign_officerbeersky__desc.Text;
         neon_color = "#16C76B";
     }
 }
@@ -23773,9 +23774,9 @@ public partial class datum_barsign_thecavern : datum_barsign
     // tg: code/game/machinery/barsigns.dm:295
     public datum_barsign_thecavern()
     {
-        name = "The Cavern";
+        name = Tt.datum_barsign_thecavern.Text;
         icon_state = "thecavern";
-        desc = "Fine drinks while listening to some fine tunes.";
+        desc = Tt.datum_barsign_thecavern__desc.Text;
         neon_color = "#0fe500";
     }
 }
@@ -23787,9 +23788,9 @@ public partial class datum_barsign_theouterspess : datum_barsign
     // tg: code/game/machinery/barsigns.dm:301
     public datum_barsign_theouterspess()
     {
-        name = "The Outer Spess";
+        name = Tt.datum_barsign_theouterspess.Text;
         icon_state = "theouterspess";
-        desc = "This bar isn't actually located in outer space.";
+        desc = Tt.datum_barsign_theouterspess__desc.Text;
         neon_color = "#30f3cc";
     }
 }
@@ -23801,9 +23802,9 @@ public partial class datum_barsign_slipperyshots : datum_barsign
     // tg: code/game/machinery/barsigns.dm:307
     public datum_barsign_slipperyshots()
     {
-        name = "Slippery Shots";
+        name = Tt.datum_barsign_slipperyshots.Text;
         icon_state = "slipperyshots";
-        desc = "Slippery slope to drunkenness with our shots!";
+        desc = Tt.datum_barsign_slipperyshots__desc.Text;
         neon_color = "#70DF00";
     }
 }
@@ -23815,9 +23816,9 @@ public partial class datum_barsign_thegreytide : datum_barsign
     // tg: code/game/machinery/barsigns.dm:313
     public datum_barsign_thegreytide()
     {
-        name = "The Grey Tide";
+        name = Tt.datum_barsign_thegreytide.Text;
         icon_state = "thegreytide";
-        desc = "Abandon your toolboxing ways and enjoy a lazy beer!";
+        desc = Tt.datum_barsign_thegreytide__desc.Text;
         neon_color = "#00F4D6";
     }
 }
@@ -23829,9 +23830,9 @@ public partial class datum_barsign_honkednloaded : datum_barsign
     // tg: code/game/machinery/barsigns.dm:319
     public datum_barsign_honkednloaded()
     {
-        name = "Honked 'n' Loaded";
+        name = Tt.datum_barsign_honkednloaded.Text;
         icon_state = "honkednloaded";
-        desc = "Honk.";
+        desc = Tt.datum_barsign_honkednloaded__desc.Text;
         neon_color = "#FF998A";
     }
 }
@@ -23843,9 +23844,9 @@ public partial class datum_barsign_le_cafe_silencieux : datum_barsign
     // tg: code/game/machinery/barsigns.dm:325
     public datum_barsign_le_cafe_silencieux()
     {
-        name = "Le Café Silencieux";
+        name = Tt.datum_barsign_le_cafe_silencieux.Text;
         icon_state = "le_cafe_silencieux";
-        desc = "...";
+        desc = Tt.datum_barsign_le_cafe_silencieux__desc.Text;
         neon_color = "#ffffff";
     }
 }
@@ -23857,9 +23858,9 @@ public partial class datum_barsign_thenest : datum_barsign
     // tg: code/game/machinery/barsigns.dm:331
     public datum_barsign_thenest()
     {
-        name = "The Nest";
+        name = Tt.datum_barsign_thenest.Text;
         icon_state = "thenest";
-        desc = "A good place to retire for a drink after a long night of crime fighting.";
+        desc = Tt.datum_barsign_thenest__desc.Text;
         neon_color = "#4d6796";
     }
 }
@@ -23871,9 +23872,9 @@ public partial class datum_barsign_thecoderbus : datum_barsign
     // tg: code/game/machinery/barsigns.dm:337
     public datum_barsign_thecoderbus()
     {
-        name = "The Coderbus";
+        name = Tt.datum_barsign_thecoderbus.Text;
         icon_state = "thecoderbus";
-        desc = "A very controversial bar known for its wide variety of constantly-changing drinks.";
+        desc = Tt.datum_barsign_thecoderbus__desc.Text;
         neon_color = "#ffffff";
     }
 }
@@ -23885,9 +23886,9 @@ public partial class datum_barsign_theadminbus : datum_barsign
     // tg: code/game/machinery/barsigns.dm:343
     public datum_barsign_theadminbus()
     {
-        name = "The Adminbus";
+        name = Tt.datum_barsign_theadminbus.Text;
         icon_state = "theadminbus";
-        desc = "An establishment visited mainly by space-judges. It isn't bombed nearly as much as court hearings.";
+        desc = Tt.datum_barsign_theadminbus__desc.Text;
         neon_color = "#ffffff";
     }
 }
@@ -23899,9 +23900,9 @@ public partial class datum_barsign_oldcockinn : datum_barsign
     // tg: code/game/machinery/barsigns.dm:349
     public datum_barsign_oldcockinn()
     {
-        name = "The Old Cock Inn";
+        name = Tt.datum_barsign_oldcockinn.Text;
         icon_state = "oldcockinn";
-        desc = "Something about this sign fills you with despair.";
+        desc = Tt.datum_barsign_oldcockinn__desc.Text;
         neon_color = "#a4352b";
     }
 }
@@ -23913,9 +23914,9 @@ public partial class datum_barsign_thewretchedhive : datum_barsign
     // tg: code/game/machinery/barsigns.dm:355
     public datum_barsign_thewretchedhive()
     {
-        name = "The Wretched Hive";
+        name = Tt.datum_barsign_thewretchedhive.Text;
         icon_state = "thewretchedhive";
-        desc = "Legally obligated to instruct you to check your drinks for acid before consumption.";
+        desc = Tt.datum_barsign_thewretchedhive__desc.Text;
         neon_color = "#26b000";
     }
 }
@@ -23927,9 +23928,9 @@ public partial class datum_barsign_robustacafe : datum_barsign
     // tg: code/game/machinery/barsigns.dm:361
     public datum_barsign_robustacafe()
     {
-        name = "The Robusta Cafe";
+        name = Tt.datum_barsign_robustacafe.Text;
         icon_state = "robustacafe";
-        desc = "Holder of the 'Most Lethal Barfights' record 5 years uncontested.";
+        desc = Tt.datum_barsign_robustacafe__desc.Text;
         neon_color = "#c45f7a";
     }
 }
@@ -23941,9 +23942,9 @@ public partial class datum_barsign_emergencyrumparty : datum_barsign
     // tg: code/game/machinery/barsigns.dm:367
     public datum_barsign_emergencyrumparty()
     {
-        name = "The Emergency Rum Party";
+        name = Tt.datum_barsign_emergencyrumparty.Text;
         icon_state = "emergencyrumparty";
-        desc = "Recently relicensed after a long closure.";
+        desc = Tt.datum_barsign_emergencyrumparty__desc.Text;
         neon_color = "#f90011";
     }
 }
@@ -23955,9 +23956,9 @@ public partial class datum_barsign_combocafe : datum_barsign
     // tg: code/game/machinery/barsigns.dm:373
     public datum_barsign_combocafe()
     {
-        name = "The Combo Cafe";
+        name = Tt.datum_barsign_combocafe.Text;
         icon_state = "combocafe";
-        desc = "Renowned system-wide for their utterly uncreative drink combinations.";
+        desc = Tt.datum_barsign_combocafe__desc.Text;
         neon_color = "#33ca40";
     }
 }
@@ -23969,9 +23970,9 @@ public partial class datum_barsign_vladssaladbar : datum_barsign
     // tg: code/game/machinery/barsigns.dm:379
     public datum_barsign_vladssaladbar()
     {
-        name = "Vlad's Salad Bar";
+        name = Tt.datum_barsign_vladssaladbar.Text;
         icon_state = "vladssaladbar";
-        desc = "Under new management. Vlad was always a bit too trigger happy with that shotgun.";
+        desc = Tt.datum_barsign_vladssaladbar__desc.Text;
         neon_color = "#306900";
     }
 }
@@ -23983,9 +23984,9 @@ public partial class datum_barsign_theshaken : datum_barsign
     // tg: code/game/machinery/barsigns.dm:385
     public datum_barsign_theshaken()
     {
-        name = "The Shaken";
+        name = Tt.datum_barsign_theshaken.Text;
         icon_state = "theshaken";
-        desc = "This establishment does not serve stirred drinks.";
+        desc = Tt.datum_barsign_theshaken__desc.Text;
         neon_color = "#dcd884";
     }
 }
@@ -23997,9 +23998,9 @@ public partial class datum_barsign_thealenath : datum_barsign
     // tg: code/game/machinery/barsigns.dm:391
     public datum_barsign_thealenath()
     {
-        name = "The Ale' Nath";
+        name = Tt.datum_barsign_thealenath.Text;
         icon_state = "thealenath";
-        desc = "All right, buddy. I think you've had EI NATH. Time to get a cab.";
+        desc = Tt.datum_barsign_thealenath__desc.Text;
         neon_color = "#ed0000";
     }
 }
@@ -24011,9 +24012,9 @@ public partial class datum_barsign_thealohasnackbar : datum_barsign
     // tg: code/game/machinery/barsigns.dm:397
     public datum_barsign_thealohasnackbar()
     {
-        name = "The Aloha Snackbar";
+        name = Tt.datum_barsign_thealohasnackbar.Text;
         icon_state = "alohasnackbar";
-        desc = "A tasteful, inoffensive tiki bar sign.";
+        desc = Tt.datum_barsign_thealohasnackbar__desc.Text;
         neon_color = "";
     }
 }
@@ -24025,9 +24026,9 @@ public partial class datum_barsign_thenet : datum_barsign
     // tg: code/game/machinery/barsigns.dm:403
     public datum_barsign_thenet()
     {
-        name = "The Net";
+        name = Tt.datum_barsign_thenet.Text;
         icon_state = "thenet";
-        desc = "You just seem to get caught up in it for hours.";
+        desc = Tt.datum_barsign_thenet__desc.Text;
         neon_color = "#0e8a00";
     }
 }
@@ -24039,9 +24040,9 @@ public partial class datum_barsign_maidcafe : datum_barsign
     // tg: code/game/machinery/barsigns.dm:409
     public datum_barsign_maidcafe()
     {
-        name = "Maid Cafe";
+        name = Tt.datum_barsign_maidcafe.Text;
         icon_state = "maidcafe";
-        desc = "Welcome back, master!";
+        desc = Tt.datum_barsign_maidcafe__desc.Text;
         neon_color = "#ff0051";
     }
 }
@@ -24053,9 +24054,9 @@ public partial class datum_barsign_the_lightbulb : datum_barsign
     // tg: code/game/machinery/barsigns.dm:415
     public datum_barsign_the_lightbulb()
     {
-        name = "The Lightbulb";
+        name = Tt.datum_barsign_the_lightbulb.Text;
         icon_state = "the_lightbulb";
-        desc = "A cafe popular among moths and moffs. Once shut down for a week after the bartender used mothballs to protect her spare uniforms.";
+        desc = Tt.datum_barsign_the_lightbulb__desc.Text;
         neon_color = "#faff82";
     }
 }
@@ -24067,9 +24068,9 @@ public partial class datum_barsign_goose : datum_barsign
     // tg: code/game/machinery/barsigns.dm:421
     public datum_barsign_goose()
     {
-        name = "The Loose Goose";
+        name = Tt.datum_barsign_goose.Text;
         icon_state = "goose";
-        desc = "Drink till you puke and/or break the laws of reality!";
+        desc = Tt.datum_barsign_goose__desc.Text;
         neon_color = "#00cc33";
     }
 }
@@ -24081,9 +24082,9 @@ public partial class datum_barsign_maltroach : datum_barsign
     // tg: code/game/machinery/barsigns.dm:427
     public datum_barsign_maltroach()
     {
-        name = "Maltroach";
+        name = Tt.datum_barsign_maltroach.Text;
         icon_state = "maltroach";
-        desc = "Mothroaches politely greet you into the bar, or are they greeting each other?";
+        desc = Tt.datum_barsign_maltroach__desc.Text;
         neon_color = "#649e8a";
     }
 }
@@ -24095,9 +24096,9 @@ public partial class datum_barsign_rock_bottom : datum_barsign
     // tg: code/game/machinery/barsigns.dm:433
     public datum_barsign_rock_bottom()
     {
-        name = "Rock Bottom";
+        name = Tt.datum_barsign_rock_bottom.Text;
         icon_state = "rock-bottom";
-        desc = "When it feels like you're stuck in a pit, might as well have a drink.";
+        desc = Tt.datum_barsign_rock_bottom__desc.Text;
         neon_color = "#aa2811";
     }
 }
@@ -24109,9 +24110,9 @@ public partial class datum_barsign_orangejuice : datum_barsign
     // tg: code/game/machinery/barsigns.dm:439
     public datum_barsign_orangejuice()
     {
-        name = "Oranges' Juicery";
+        name = Tt.datum_barsign_orangejuice.Text;
         icon_state = "orangejuice";
-        desc = "For those who wish to be optimally tactful to the non-alcoholic population.";
+        desc = Tt.datum_barsign_orangejuice__desc.Text;
         neon_color = "#FF9900";
     }
 }
@@ -24123,9 +24124,9 @@ public partial class datum_barsign_tearoom : datum_barsign
     // tg: code/game/machinery/barsigns.dm:445
     public datum_barsign_tearoom()
     {
-        name = "Little Treats Tea Room";
+        name = Tt.datum_barsign_tearoom.Text;
         icon_state = "little_treats";
-        desc = "A delightfully relaxing tearoom for all the fancy lads in the cosmos.";
+        desc = Tt.datum_barsign_tearoom__desc.Text;
         neon_color = "#ffc44d";
     }
 }
@@ -24137,9 +24138,9 @@ public partial class datum_barsign_assembly_line : datum_barsign
     // tg: code/game/machinery/barsigns.dm:451
     public datum_barsign_assembly_line()
     {
-        name = "The Assembly Line";
+        name = Tt.datum_barsign_assembly_line.Text;
         icon_state = "the-assembly-line";
-        desc = "Where every drink is masterfully crafted with industrial efficiency!";
+        desc = Tt.datum_barsign_assembly_line__desc.Text;
         neon_color = "#ffffff";
     }
 }
@@ -24151,9 +24152,9 @@ public partial class datum_barsign_bargonia : datum_barsign
     // tg: code/game/machinery/barsigns.dm:457
     public datum_barsign_bargonia()
     {
-        name = "Bargonia";
+        name = Tt.datum_barsign_bargonia.Text;
         icon_state = "bargonia";
-        desc = "The warehouse yearns for a higher calling... so Supply has declared BARGONIA!";
+        desc = Tt.datum_barsign_bargonia__desc.Text;
         neon_color = "#FFFFFF";
     }
 }
@@ -24165,9 +24166,9 @@ public partial class datum_barsign_cult_cove : datum_barsign
     // tg: code/game/machinery/barsigns.dm:463
     public datum_barsign_cult_cove()
     {
-        name = "Cult Cove";
+        name = Tt.datum_barsign_cult_cove.Text;
         icon_state = "cult-cove";
-        desc = "Nar'Sie's favourite retreat";
+        desc = Tt.datum_barsign_cult_cove__desc.Text;
         neon_color = "#FF0000";
     }
 }
@@ -24179,9 +24180,9 @@ public partial class datum_barsign_neon_flamingo : datum_barsign
     // tg: code/game/machinery/barsigns.dm:469
     public datum_barsign_neon_flamingo()
     {
-        name = "Neon Flamingo";
+        name = Tt.datum_barsign_neon_flamingo.Text;
         icon_state = "neon-flamingo";
-        desc = "A bus for all but the flamboyantly challenged.";
+        desc = Tt.datum_barsign_neon_flamingo__desc.Text;
         neon_color = "#FFC0CB";
     }
 }
@@ -24193,9 +24194,9 @@ public partial class datum_barsign_slowdive : datum_barsign
     // tg: code/game/machinery/barsigns.dm:475
     public datum_barsign_slowdive()
     {
-        name = "Slowdive";
+        name = Tt.datum_barsign_slowdive.Text;
         icon_state = "slowdive";
-        desc = "First stop out of hell, last stop before heaven.";
+        desc = Tt.datum_barsign_slowdive__desc.Text;
         neon_color = "#FF0000";
     }
 }
@@ -24207,9 +24208,9 @@ public partial class datum_barsign_the_red_mons : datum_barsign
     // tg: code/game/machinery/barsigns.dm:481
     public datum_barsign_the_red_mons()
     {
-        name = "The Red Mons";
+        name = Tt.datum_barsign_the_red_mons.Text;
         icon_state = "the-red-mons";
-        desc = "Drinks from the Red Planet.";
+        desc = Tt.datum_barsign_the_red_mons__desc.Text;
         neon_color = "#FF0000";
     }
 }
@@ -24221,9 +24222,9 @@ public partial class datum_barsign_the_rune : datum_barsign
     // tg: code/game/machinery/barsigns.dm:487
     public datum_barsign_the_rune()
     {
-        name = "The Rune";
+        name = Tt.datum_barsign_the_rune.Text;
         icon_state = "therune";
-        desc = "Reality Shifting drinks.";
+        desc = Tt.datum_barsign_the_rune__desc.Text;
         neon_color = "#FF0000";
     }
 }
@@ -24235,9 +24236,9 @@ public partial class datum_barsign_the_wizard : datum_barsign
     // tg: code/game/machinery/barsigns.dm:493
     public datum_barsign_the_wizard()
     {
-        name = "The Wizard";
+        name = Tt.datum_barsign_the_wizard.Text;
         icon_state = "the-wizard";
-        desc = "Magical mixes.";
+        desc = Tt.datum_barsign_the_wizard__desc.Text;
         neon_color = "#FF0000";
     }
 }
@@ -24249,9 +24250,9 @@ public partial class datum_barsign_months_moths_moths : datum_barsign
     // tg: code/game/machinery/barsigns.dm:499
     public datum_barsign_months_moths_moths()
     {
-        name = "Moths Moths Moths";
+        name = Tt.datum_barsign_months_moths_moths.Text;
         icon_state = "moths-moths-moths";
-        desc = "LIVE MOTHS!";
+        desc = Tt.datum_barsign_months_moths_moths__desc.Text;
         neon_color = "#FF0000";
     }
 }
@@ -24263,9 +24264,9 @@ public partial class datum_barsign_coldones : datum_barsign
     // tg: code/game/machinery/barsigns.dm:505
     public datum_barsign_coldones()
     {
-        name = "Cold Ones";
+        name = Tt.datum_barsign_coldones.Text;
         icon_state = "cold-ones";
-        desc = "That's what they call the yogurt effect.";
+        desc = Tt.datum_barsign_coldones__desc.Text;
         neon_color = "";
     }
 }
@@ -24277,9 +24278,9 @@ public partial class datum_barsign_doctorsorders : datum_barsign
     // tg: code/game/machinery/barsigns.dm:511
     public datum_barsign_doctorsorders()
     {
-        name = "Doctor's Orders";
+        name = Tt.datum_barsign_doctorsorders.Text;
         icon_state = "doctors-orders";
-        desc = "For over-the-counter painkillers.";
+        desc = Tt.datum_barsign_doctorsorders__desc.Text;
         neon_color = "";
     }
 }
@@ -24291,9 +24292,9 @@ public partial class datum_barsign_wrongturn : datum_barsign
     // tg: code/game/machinery/barsigns.dm:517
     public datum_barsign_wrongturn()
     {
-        name = "Wrong Turn";
+        name = Tt.datum_barsign_wrongturn.Text;
         icon_state = "wrong-turn";
-        desc = "You don't feel lost. Nothing a few drinks cant fix, though.";
+        desc = Tt.datum_barsign_wrongturn__desc.Text;
         neon_color = "";
     }
 }
@@ -24305,9 +24306,9 @@ public partial class datum_barsign_punpunspub : datum_barsign
     // tg: code/game/machinery/barsigns.dm:523
     public datum_barsign_punpunspub()
     {
-        name = "Punpun's Pub";
+        name = Tt.datum_barsign_punpunspub.Text;
         icon_state = "pun-puns-pub";
-        desc = "After everything he's been through? I'd want to be near booze too.";
+        desc = Tt.datum_barsign_punpunspub__desc.Text;
         neon_color = "";
     }
 }
@@ -24330,9 +24331,9 @@ public partial class datum_barsign_hiddensigns_empbarsign : datum_barsign_hidden
     // tg: code/game/machinery/barsigns.dm:534
     public datum_barsign_hiddensigns_empbarsign()
     {
-        name = "EMP'd";
+        name = Tt.datum_barsign_hiddensigns_empbarsign.Text;
         icon_state = "empbarsign";
-        desc = "Something has gone very wrong.";
+        desc = Tt.datum_barsign_hiddensigns_empbarsign__desc.Text;
         rename_area = 0;
     }
 }
@@ -24344,9 +24345,9 @@ public partial class datum_barsign_hiddensigns_syndibarsign : datum_barsign_hidd
     // tg: code/game/machinery/barsigns.dm:540
     public datum_barsign_hiddensigns_syndibarsign()
     {
-        name = "Syndi Cat";
+        name = Tt.datum_barsign_hiddensigns_syndibarsign.Text;
         icon_state = "syndibarsign";
-        desc = "Syndicate or die.";
+        desc = Tt.datum_barsign_hiddensigns_syndibarsign__desc.Text;
         neon_color = "#ff0000";
     }
 }
@@ -24358,9 +24359,9 @@ public partial class datum_barsign_hiddensigns_signoff : datum_barsign_hiddensig
     // tg: code/game/machinery/barsigns.dm:546
     public datum_barsign_hiddensigns_signoff()
     {
-        name = "Off";
+        name = Tt.datum_barsign_hiddensigns_signoff.Text;
         icon_state = "empty";
-        desc = "This sign doesn't seem to be on.";
+        desc = Tt.datum_barsign_hiddensigns_signoff__desc.Text;
         rename_area = 0;
         light_mask = 0;
     }
@@ -24396,7 +24397,7 @@ public partial class datum_manipulator_priority_drop_on_floor : datum_manipulato
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:12
     public datum_manipulator_priority_drop_on_floor()
     {
-        name = "DROP ON FLOOR";
+        name = Tt.datum_manipulator_priority_drop_on_floor.Text;
         atom_typepath = typeof(turf);
     }
 }
@@ -24408,7 +24409,7 @@ public partial class datum_manipulator_priority_drop_in_storage : datum_manipula
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:16
     public datum_manipulator_priority_drop_in_storage()
     {
-        name = "DROP IN STORAGE";
+        name = Tt.datum_manipulator_priority_drop_in_storage.Text;
         atom_typepath = typeof(obj_item_storage);
     }
 }
@@ -24424,7 +24425,7 @@ public partial class datum_manipulator_priority_interact_with_living : datum_man
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:20
     public datum_manipulator_priority_interact_with_living()
     {
-        name = "USE ON LIVING";
+        name = Tt.datum_manipulator_priority_interact_with_living.Text;
         atom_typepath = typeof(mob_living);
     }
 }
@@ -24436,7 +24437,7 @@ public partial class datum_manipulator_priority_interact_with_structure : datum_
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:24
     public datum_manipulator_priority_interact_with_structure()
     {
-        name = "USE ON STRUCTURE";
+        name = Tt.datum_manipulator_priority_interact_with_structure.Text;
         atom_typepath = typeof(obj_structure);
     }
 }
@@ -24448,7 +24449,7 @@ public partial class datum_manipulator_priority_interact_with_machinery : datum_
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:28
     public datum_manipulator_priority_interact_with_machinery()
     {
-        name = "USE ON MACHINERY";
+        name = Tt.datum_manipulator_priority_interact_with_machinery.Text;
         atom_typepath = typeof(obj_machinery);
     }
 }
@@ -24460,7 +24461,7 @@ public partial class datum_manipulator_priority_interact_with_items : datum_mani
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:32
     public datum_manipulator_priority_interact_with_items()
     {
-        name = "USE ON ITEM";
+        name = Tt.datum_manipulator_priority_interact_with_items.Text;
         atom_typepath = typeof(obj_item);
     }
 }
@@ -24472,7 +24473,7 @@ public partial class datum_manipulator_priority_interact_with_vehicles : datum_m
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:36
     public datum_manipulator_priority_interact_with_vehicles()
     {
-        name = "USE ON VEHICLES";
+        name = Tt.datum_manipulator_priority_interact_with_vehicles.Text;
         atom_typepath = typeof(obj_vehicle);
     }
 }
@@ -24484,7 +24485,7 @@ public partial class datum_manipulator_priority_interact_with_turf : datum_manip
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:40
     public datum_manipulator_priority_interact_with_turf()
     {
-        name = "USE ON FLOOR";
+        name = Tt.datum_manipulator_priority_interact_with_turf.Text;
         atom_typepath = typeof(turf);
     }
 }
@@ -24500,7 +24501,7 @@ public partial class datum_manipulator_priority_pickup_items : datum_manipulator
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:44
     public datum_manipulator_priority_pickup_items()
     {
-        name = "PICK UP ITEMS";
+        name = Tt.datum_manipulator_priority_pickup_items.Text;
         atom_typepath = typeof(obj_item);
     }
 }
@@ -24512,7 +24513,7 @@ public partial class datum_manipulator_priority_pickup_closets : datum_manipulat
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:48
     public datum_manipulator_priority_pickup_closets()
     {
-        name = "PICK UP CLOSETS";
+        name = Tt.datum_manipulator_priority_pickup_closets.Text;
         atom_typepath = typeof(obj_structure_closet);
     }
 }
@@ -24524,7 +24525,7 @@ public partial class datum_manipulator_priority_pickup_humans : datum_manipulato
     // tg: code/game/machinery/big_manipulator/interaction_priorities.dm:52
     public datum_manipulator_priority_pickup_humans()
     {
-        name = "PICK UP HUMANS";
+        name = Tt.datum_manipulator_priority_pickup_humans.Text;
         atom_typepath = typeof(mob_living_carbon_human);
     }
 }
@@ -24533,7 +24534,7 @@ public partial class datum_manipulator_priority_pickup_humans : datum_manipulato
 [DmPath("/datum/manipulator_task")]
 public partial class datum_manipulator_task
 {
-    public string name = "task"; // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:2
+    public string name = Tt.datum_manipulator_task.Text; // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:2
 }
 
 // tg: (implied by a subtype's path)
@@ -24549,7 +24550,7 @@ public partial class datum_manipulator_task_simple_wait
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:20
     public datum_manipulator_task_simple_wait()
     {
-        name = "wait";
+        name = Tt.datum_manipulator_task_simple_wait.Text;
     }
 }
 
@@ -24562,7 +24563,7 @@ public partial class datum_manipulator_task_simple_stop
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:46
     public datum_manipulator_task_simple_stop()
     {
-        name = "stop";
+        name = Tt.datum_manipulator_task_simple_stop.Text;
     }
 }
 
@@ -24593,7 +24594,7 @@ public partial class datum_manipulator_task_cargo_move
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:76
     public datum_manipulator_task_cargo_move()
     {
-        name = "move";
+        name = Tt.datum_manipulator_task_cargo_move.Text;
     }
 }
 
@@ -24606,7 +24607,7 @@ public partial class datum_manipulator_task_cargo_pickup
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:248
     public datum_manipulator_task_cargo_pickup()
     {
-        name = "pickup";
+        name = Tt.datum_manipulator_task_cargo_pickup.Text;
     }
 }
 
@@ -24617,7 +24618,7 @@ public partial class datum_manipulator_task_cargo_dropoff_base
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:363
     public datum_manipulator_task_cargo_dropoff_base()
     {
-        name = "dropoff";
+        name = Tt.datum_manipulator_task_cargo_dropoff_base.Text;
     }
 }
 
@@ -24632,7 +24633,7 @@ public partial class datum_manipulator_task_cargo_dropoff_base_use
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:481
     public datum_manipulator_task_cargo_dropoff_base_use()
     {
-        name = "use";
+        name = Tt.datum_manipulator_task_cargo_dropoff_base_use.Text;
     }
 }
 
@@ -24645,7 +24646,7 @@ public partial class datum_manipulator_task_cargo_dropoff_base_drop
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:406
     public datum_manipulator_task_cargo_dropoff_base_drop()
     {
-        name = "drop";
+        name = Tt.datum_manipulator_task_cargo_dropoff_base_drop.Text;
     }
 }
 
@@ -24658,7 +24659,7 @@ public partial class datum_manipulator_task_cargo_dropoff_base_throw
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:454
     public datum_manipulator_task_cargo_dropoff_base_throw()
     {
-        name = "throw";
+        name = Tt.datum_manipulator_task_cargo_dropoff_base_throw.Text;
     }
 }
 
@@ -24673,7 +24674,7 @@ public partial class datum_manipulator_task_cargo_interact
     // tg: code/game/machinery/big_manipulator/manipulator_tasks.dm:524
     public datum_manipulator_task_cargo_interact()
     {
-        name = "interact";
+        name = Tt.datum_manipulator_task_cargo_interact.Text;
     }
 }
 
@@ -24760,7 +24761,7 @@ public partial class datum_crewmonitor
 [DmPath("/datum/battle_arcade_gear"), DmGeneratedOnly]
 public partial class datum_battle_arcade_gear : datum
 {
-    public string name = "Gear"; // tg: code/game/machinery/computer/arcade/battle_gear.dm:3
+    public string name = Tt.datum_battle_arcade_gear.Text; // tg: code/game/machinery/computer/arcade/battle_gear.dm:3
     public object slot; // tg: code/game/machinery/computer/arcade/battle_gear.dm:5
     public object world_available; // tg: code/game/machinery/computer/arcade/battle_gear.dm:7
     public object bonus_modifier; // tg: code/game/machinery/computer/arcade/battle_gear.dm:9
@@ -24784,7 +24785,7 @@ public partial class datum_battle_arcade_gear_tier_1_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:15
     public datum_battle_arcade_gear_tier_1_weapon()
     {
-        name = "Sword";
+        name = Tt.datum_battle_arcade_gear_tier_1_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 1.5f;
     }
@@ -24797,7 +24798,7 @@ public partial class datum_battle_arcade_gear_tier_1_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:20
     public datum_battle_arcade_gear_tier_1_armor()
     {
-        name = "Leather Armor";
+        name = Tt.datum_battle_arcade_gear_tier_1_armor.Text;
         slot = "Armor";
         bonus_modifier = 1.5f;
     }
@@ -24821,7 +24822,7 @@ public partial class datum_battle_arcade_gear_tier_2_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:28
     public datum_battle_arcade_gear_tier_2_weapon()
     {
-        name = "Axe";
+        name = Tt.datum_battle_arcade_gear_tier_2_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 1.75f;
     }
@@ -24834,7 +24835,7 @@ public partial class datum_battle_arcade_gear_tier_2_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:33
     public datum_battle_arcade_gear_tier_2_armor()
     {
-        name = "Chainmail";
+        name = Tt.datum_battle_arcade_gear_tier_2_armor.Text;
         slot = "Armor";
         bonus_modifier = 1.75f;
     }
@@ -24858,7 +24859,7 @@ public partial class datum_battle_arcade_gear_tier_3_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:41
     public datum_battle_arcade_gear_tier_3_weapon()
     {
-        name = "Mace";
+        name = Tt.datum_battle_arcade_gear_tier_3_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 2;
     }
@@ -24871,7 +24872,7 @@ public partial class datum_battle_arcade_gear_tier_3_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:46
     public datum_battle_arcade_gear_tier_3_armor()
     {
-        name = "Plate Armor";
+        name = Tt.datum_battle_arcade_gear_tier_3_armor.Text;
         slot = "Armor";
         bonus_modifier = 2;
     }
@@ -24895,7 +24896,7 @@ public partial class datum_battle_arcade_gear_tier_4_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:54
     public datum_battle_arcade_gear_tier_4_weapon()
     {
-        name = "Greatsword";
+        name = Tt.datum_battle_arcade_gear_tier_4_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 2.5f;
     }
@@ -24908,7 +24909,7 @@ public partial class datum_battle_arcade_gear_tier_4_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:59
     public datum_battle_arcade_gear_tier_4_armor()
     {
-        name = "Full Plate Armor";
+        name = Tt.datum_battle_arcade_gear_tier_4_armor.Text;
         slot = "Armor";
         bonus_modifier = 2.5f;
     }
@@ -24932,7 +24933,7 @@ public partial class datum_battle_arcade_gear_tier_5_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:67
     public datum_battle_arcade_gear_tier_5_weapon()
     {
-        name = "Halberd";
+        name = Tt.datum_battle_arcade_gear_tier_5_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 3;
     }
@@ -24945,7 +24946,7 @@ public partial class datum_battle_arcade_gear_tier_5_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:72
     public datum_battle_arcade_gear_tier_5_armor()
     {
-        name = "Dragon Scale Armor";
+        name = Tt.datum_battle_arcade_gear_tier_5_armor.Text;
         slot = "Armor";
         bonus_modifier = 3;
     }
@@ -24969,7 +24970,7 @@ public partial class datum_battle_arcade_gear_tier_6_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:80
     public datum_battle_arcade_gear_tier_6_weapon()
     {
-        name = "Warhammer";
+        name = Tt.datum_battle_arcade_gear_tier_6_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 3.5f;
     }
@@ -24982,7 +24983,7 @@ public partial class datum_battle_arcade_gear_tier_6_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:85
     public datum_battle_arcade_gear_tier_6_armor()
     {
-        name = "Adamantine Armor";
+        name = Tt.datum_battle_arcade_gear_tier_6_armor.Text;
         slot = "Armor";
         bonus_modifier = 3.5f;
     }
@@ -25006,7 +25007,7 @@ public partial class datum_battle_arcade_gear_tier_7_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:93
     public datum_battle_arcade_gear_tier_7_weapon()
     {
-        name = "Excalibur";
+        name = Tt.datum_battle_arcade_gear_tier_7_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 4;
     }
@@ -25019,7 +25020,7 @@ public partial class datum_battle_arcade_gear_tier_7_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:98
     public datum_battle_arcade_gear_tier_7_armor()
     {
-        name = "Ethereal Armor";
+        name = Tt.datum_battle_arcade_gear_tier_7_armor.Text;
         slot = "Armor";
         bonus_modifier = 4;
     }
@@ -25043,7 +25044,7 @@ public partial class datum_battle_arcade_gear_tier_8_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:106
     public datum_battle_arcade_gear_tier_8_weapon()
     {
-        name = "Gungnir";
+        name = Tt.datum_battle_arcade_gear_tier_8_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 4.5f;
     }
@@ -25056,7 +25057,7 @@ public partial class datum_battle_arcade_gear_tier_8_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:111
     public datum_battle_arcade_gear_tier_8_armor()
     {
-        name = "Celestial Armor";
+        name = Tt.datum_battle_arcade_gear_tier_8_armor.Text;
         slot = "Armor";
         bonus_modifier = 4.5f;
     }
@@ -25080,7 +25081,7 @@ public partial class datum_battle_arcade_gear_tier_9_weapon : datum_battle_arcad
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:119
     public datum_battle_arcade_gear_tier_9_weapon()
     {
-        name = "Mjolnir";
+        name = Tt.datum_battle_arcade_gear_tier_9_weapon.Text;
         slot = "Weapon";
         bonus_modifier = 5;
     }
@@ -25093,7 +25094,7 @@ public partial class datum_battle_arcade_gear_tier_9_armor : datum_battle_arcade
     // tg: code/game/machinery/computer/arcade/battle_gear.dm:124
     public datum_battle_arcade_gear_tier_9_armor()
     {
-        name = "Void Armor";
+        name = Tt.datum_battle_arcade_gear_tier_9_armor.Text;
         slot = "Armor";
         bonus_modifier = 5;
     }
@@ -25103,7 +25104,7 @@ public partial class datum_battle_arcade_gear_tier_9_armor : datum_battle_arcade
 [DmPath("/datum/orion_event")]
 public partial class datum_orion_event
 {
-    public string name = "this displays the events name"; // tg: code/game/machinery/computer/arcade/orion_event.dm:4
+    public string name = Tt.datum_orion_event.Text; // tg: code/game/machinery/computer/arcade/orion_event.dm:4
     public string text = "this displays a blurb about the event"; // tg: code/game/machinery/computer/arcade/orion_event.dm:5
     public float weight = 0; // tg: code/game/machinery/computer/arcade/orion_event.dm:7
     public DmList event_responses; // tg: code/game/machinery/computer/arcade/orion_event.dm:9
@@ -25128,7 +25129,7 @@ public partial class datum_orion_event_engine_part
     // tg: code/game/machinery/computer/arcade/orion_event.dm:66
     public datum_orion_event_engine_part()
     {
-        name = "Engine Breakdown";
+        name = Tt.datum_orion_event_engine_part.Text;
         text = "Oh no! The engine has broken down! You can repair it with an engine part, or you can make repairs for 3 days.";
         emag_message = "<span class='warning'>You hear some large object lurch to a halt right behind you! When you go to look, nothing's there...</span>";
         emag_sound = Dm.resource("sound/effects/creak/creak1.ogg");
@@ -25150,7 +25151,7 @@ public partial class datum_orion_event_electronic_part
     // tg: code/game/machinery/computer/arcade/orion_event.dm:93
     public datum_orion_event_electronic_part()
     {
-        name = "Malfunction";
+        name = Tt.datum_orion_event_electronic_part.Text;
         text = "The ship's systems are malfunctioning! You can replace the broken electronics with spares, or you can spend 3 days troubleshooting the AI.";
         weight = 2;
     }
@@ -25170,7 +25171,7 @@ public partial class datum_orion_event_hull_part
     // tg: code/game/machinery/computer/arcade/orion_event.dm:138
     public datum_orion_event_hull_part()
     {
-        name = "Collision";
+        name = Tt.datum_orion_event_hull_part.Text;
         text = "Something hit us! Looks like there's some hull damage. You can repair the damage with hull plates, or you can spend the next 3 days welding scrap together.";
         weight = 2;
     }
@@ -25190,7 +25191,7 @@ public partial class datum_orion_event_old_ship
     // tg: code/game/machinery/computer/arcade/orion_event.dm:181
     public datum_orion_event_old_ship()
     {
-        name = "Derelict Ship";
+        name = Tt.datum_orion_event_old_ship.Text;
         text = "Your crew spots an old ship floating through space. It might have some supplies, but then again it looks rather unsafe.";
         weight = 2;
     }
@@ -25210,7 +25211,7 @@ public partial class datum_orion_event_exploring_derelict
     // tg: code/game/machinery/computer/arcade/orion_event.dm:201
     public datum_orion_event_exploring_derelict()
     {
-        name = "Derelict Exploration";
+        name = Tt.datum_orion_event_exploring_derelict.Text;
         weight = 2;
     }
 
@@ -25229,7 +25230,7 @@ public partial class datum_orion_event_raiders
     // tg: code/game/machinery/computer/arcade/orion_event.dm:241
     public datum_orion_event_raiders()
     {
-        name = "Raiders";
+        name = Tt.datum_orion_event_raiders.Text;
         weight = 3;
     }
 
@@ -25248,7 +25249,7 @@ public partial class datum_orion_event_illness
     // tg: code/game/machinery/computer/arcade/orion_event.dm:270
     public datum_orion_event_illness()
     {
-        name = "Space Illness";
+        name = Tt.datum_orion_event_illness.Text;
         weight = 3;
     }
 
@@ -25267,7 +25268,7 @@ public partial class datum_orion_event_flux
     // tg: code/game/machinery/computer/arcade/orion_event.dm:301
     public datum_orion_event_flux()
     {
-        name = "Flux";
+        name = Tt.datum_orion_event_flux.Text;
         text = "This region of space is highly turbulent. If we go slowly we may avoid more damage, but if we keep our speed we won't waste supplies.";
         weight = 1;
     }
@@ -25287,7 +25288,7 @@ public partial class datum_orion_event_changeling_infiltration
     // tg: code/game/machinery/computer/arcade/orion_event.dm:327
     public datum_orion_event_changeling_infiltration()
     {
-        name = "Changeling Infiltration";
+        name = Tt.datum_orion_event_changeling_infiltration.Text;
         weight = 3;
     }
 
@@ -25306,7 +25307,7 @@ public partial class datum_orion_event_changeling_attack
     // tg: code/game/machinery/computer/arcade/orion_event.dm:349
     public datum_orion_event_changeling_attack()
     {
-        name = "Changeling Attack";
+        name = Tt.datum_orion_event_changeling_attack.Text;
     }
 
     // tg: code/game/machinery/computer/arcade/orion_event.dm:350
@@ -25324,7 +25325,7 @@ public partial class datum_orion_event_black_hole
     // tg: code/game/machinery/computer/arcade/orion_event.dm:401
     public datum_orion_event_black_hole()
     {
-        name = "Looming Black Hole";
+        name = Tt.datum_orion_event_black_hole.Text;
         text = "Sensors indicate that a black hole's gravitational field is affecting the region of space we were headed through. We could stay of course, but risk of being overcome by its gravity, or we could change course to go around, which will take longer.";
     }
 
@@ -25343,7 +25344,7 @@ public partial class datum_orion_event_black_hole_death
     // tg: code/game/machinery/computer/arcade/orion_event.dm:424
     public datum_orion_event_black_hole_death()
     {
-        name = "Event Horizon";
+        name = Tt.datum_orion_event_black_hole_death.Text;
         text = "As you jet the shuttle forward, you realize you underestimated the pull of the black hole. Try as you may, you cannot escape its stellar force. It isn't long before you pass the event horizon, and you close your eyes, readying to be torn apart as your ship begins to buckle under the pull.";
     }
 
@@ -25364,7 +25365,7 @@ public partial class datum_orion_event_space_port
     // tg: code/game/machinery/computer/arcade/orion_event.dm:448
     public datum_orion_event_space_port()
     {
-        name = "Space Port";
+        name = Tt.datum_orion_event_space_port.Text;
         weight = 2;
     }
 
@@ -25383,7 +25384,7 @@ public partial class datum_orion_event_space_port_tau_ceti : datum_orion_event_s
     // tg: code/game/machinery/computer/arcade/orion_event.dm:486
     public datum_orion_event_space_port_tau_ceti()
     {
-        name = "Tau Ceti Beta";
+        name = Tt.datum_orion_event_space_port_tau_ceti.Text;
         normal_arrival = "You have reached the halfway point in your journey, the largest space port along the trail: Tau Ceti Beta. It bustles with activity and life. It gives you hope of finding your future at Orion.";
         weight = 0;
     }
@@ -25396,7 +25397,7 @@ public partial class datum_orion_event_space_port_raid
     // tg: code/game/machinery/computer/arcade/orion_event.dm:495
     public datum_orion_event_space_port_raid()
     {
-        name = "Space Port Raid";
+        name = Tt.datum_orion_event_space_port_raid.Text;
     }
 
     // tg: code/game/machinery/computer/arcade/orion_event.dm:497
@@ -25411,9 +25412,9 @@ public partial class datum_orion_event_space_port_raid
 [DmPath("/datum/infuser_entry")]
 public partial class datum_infuser_entry
 {
-    public string name = "Mutant"; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:15
+    public string name = Tt.datum_infuser_entry.Text; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:15
     public string infuse_mob_name = "some kind of mutant"; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:17
-    public string desc = "The ignorants call you a mutant. I prefer to think of mutants as the future of mankind! They could use a guy like you on their team."; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:19
+    public string desc = Tt.datum_infuser_entry__desc.Text; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:19
     public string threshold_desc = "the DNA mess takes over, and you turn into a mutant freak!"; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:21
     public DmList qualities; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:23
     public Type status_effect_type; // tg: code/game/machinery/dna_infuser/infuser_entry.dm:30
@@ -25438,9 +25439,9 @@ public partial class datum_infuser_entry_goliath : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:8
     public datum_infuser_entry_goliath()
     {
-        name = "Goliath";
+        name = Tt.datum_infuser_entry_goliath.Text;
         infuse_mob_name = "goliath";
-        desc = "The guy who said 'Whoever fights monsters should see to it that in the process he does not become a monster' clearly didn't see what a goliath miner can do!";
+        desc = Tt.datum_infuser_entry_goliath__desc.Text;
         threshold_desc = "you can walk on lava!";
         infusion_desc = "armored tendril-like";
         tier = 1;
@@ -25464,9 +25465,9 @@ public partial class datum_infuser_entry_carp : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:32
     public datum_infuser_entry_carp()
     {
-        name = "Carp";
+        name = Tt.datum_infuser_entry_carp.Text;
         infuse_mob_name = "space-cyprinidae";
-        desc = "Carp-mutants are very well-prepared for long term deep space exploration. In fact, they can't stand not doing it!";
+        desc = Tt.datum_infuser_entry_carp__desc.Text;
         threshold_desc = "you learn how to propel yourself through space. Like a fish!";
         infusion_desc = "nomadic";
         tier = 1;
@@ -25490,9 +25491,9 @@ public partial class datum_infuser_entry_rat : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:57
     public datum_infuser_entry_rat()
     {
-        name = "Rat";
+        name = Tt.datum_infuser_entry_rat.Text;
         infuse_mob_name = "rodent";
-        desc = "Frail, small, positively cheesed to face the world. Easy to stuff yourself full of rat DNA, but perhaps not the best choice?";
+        desc = Tt.datum_infuser_entry_rat__desc.Text;
         threshold_desc = "you become lithe enough to crawl through ventilation.";
         infusion_desc = "skittish";
         tier = 1;
@@ -25516,9 +25517,9 @@ public partial class datum_infuser_entry_roach : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:81
     public datum_infuser_entry_roach()
     {
-        name = "Roach";
+        name = Tt.datum_infuser_entry_roach.Text;
         infuse_mob_name = "cockroach";
-        desc = "It seems as if you're a fan of ancient literature by your interest in this. Assuredly, merging cockroach DNA into your genome will not cause you to become incapable of leaving your bed. These creatures are incredibly resilient against many things humans are weak to, and we can use that! Who wouldn't like to survive a nuclear blast? NOTE: Squished roaches will not work for the infuser, if that wasn't obvious. Try spraying them with some pestkiller from botany!";
+        desc = Tt.datum_infuser_entry_roach__desc.Text;
         threshold_desc = "you will no longer be gibbed by explosions, and gain incredible resistance to viruses and radiation.";
         infusion_desc = "kafkaesque";
         tier = 1;
@@ -25542,9 +25543,9 @@ public partial class datum_infuser_entry_fish
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:111
     public datum_infuser_entry_fish()
     {
-        name = "Fish";
+        name = Tt.datum_infuser_entry_fish.Text;
         infuse_mob_name = "fish";
-        desc = "Aquatic life comes in several forms. A fisherman could tell you more about it, but that's beside the point. This infusion comes with many benefits and one potential major drawback being fish-mutated lungs, with additional organs depending on the traits of the fish used for the infusion.";
+        desc = Tt.datum_infuser_entry_fish__desc.Text;
         threshold_desc = "While wet, you're slightly sturdier, immune to slips, and both slippery and faster while crawling. Drinking water and showers heal you, and it takes longer to dry out, however you're weaker when dry. Finally, you resist high pressures and are better at fishing. ";
         infusion_desc = "piscine";
         tier = 1;
@@ -25568,9 +25569,9 @@ public partial class datum_infuser_entry_squid : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:167
     public datum_infuser_entry_squid()
     {
-        name = "Ink Production";
+        name = Tt.datum_infuser_entry_squid.Text;
         infuse_mob_name = "ink-producing sealife";
-        desc = "Some marine mollusks like cuttlefish, squids and octopus release ink when threatened as a smokescreen for their escape. This kind of infusion enhances the salivary glands, producing excessive quantities of ink which can later be spat to blind foes.";
+        desc = Tt.datum_infuser_entry_squid__desc.Text;
         threshold_desc = "";
         unreachable_effect = 1;
         tier = 1;
@@ -25592,9 +25593,9 @@ public partial class datum_infuser_entry_ttx_healing : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:182
     public datum_infuser_entry_ttx_healing()
     {
-        name = "TTX healing";
+        name = Tt.datum_infuser_entry_ttx_healing.Text;
         infuse_mob_name = "Tetraodontiformes";
-        desc = "Fish of the Tetraodontiformes (pufferfish etc.) order are known for the highly poisonous tetrodotoxin (TTX) in their bodies. Extracting their DNA can provide a way to utilize it for healing instead. It also enables better alcohol metabolization.";
+        desc = Tt.datum_infuser_entry_ttx_healing__desc.Text;
         threshold_desc = "";
         tier = 1;
         unreachable_effect = 1;
@@ -25617,9 +25618,9 @@ public partial class datum_infuser_entry_amphibious : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:199
     public datum_infuser_entry_amphibious()
     {
-        name = "Amphibious";
+        name = Tt.datum_infuser_entry_amphibious.Text;
         infuse_mob_name = "Semi-aquatic critters";
-        desc = "Some animals breathe air, some breath water, a few can breath both, even if none (at least on Earth) can breathe in space.";
+        desc = Tt.datum_infuser_entry_amphibious__desc.Text;
         threshold_desc = "";
         infusion_desc = "semi-aquatic";
         tier = 1;
@@ -25644,9 +25645,9 @@ public partial class datum_infuser_entry_stoat
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_one_entries.dm:221
     public datum_infuser_entry_stoat()
     {
-        name = "Stoat";
+        name = Tt.datum_infuser_entry_stoat.Text;
         infuse_mob_name = "stoat";
-        desc = "We looked at a stoat, and begin to admire its fearless nature, hunting animals much larger than itself head on. This kind of action is what we need on the corporate ladder.";
+        desc = Tt.datum_infuser_entry_stoat__desc.Text;
         threshold_desc = "become fearless, dodging attacks from larger opponents";
         infusion_desc = "ermine";
         tier = 1;
@@ -25670,9 +25671,9 @@ public partial class datum_infuser_entry_gondola : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_two_entries.dm:11
     public datum_infuser_entry_gondola()
     {
-        name = "Gondola";
+        name = Tt.datum_infuser_entry_gondola.Text;
         infuse_mob_name = "gondolid";
-        desc = "Gondolas, rare creatures that choose to simply observe instead of act have quite a set of interesting qualities to take advantage of. You know. Zen, peace, happiness... shrugging off a raging plasma fire...";
+        desc = Tt.datum_infuser_entry_gondola__desc.Text;
         threshold_desc = "you can shrug off most environmental conditions!";
         infusion_desc = "observant";
         tier = 2;
@@ -25696,9 +25697,9 @@ public partial class datum_infuser_entry_fly : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:9
     public datum_infuser_entry_fly()
     {
-        name = "Rejected";
+        name = Tt.datum_infuser_entry_fly.Text;
         infuse_mob_name = "rejected creature";
-        desc = "For whatever reason, when the body rejects DNA, the DNA goes sour, ending up as some kind of fly-like DNA jumble.";
+        desc = Tt.datum_infuser_entry_fly__desc.Text;
         threshold_desc = "the DNA mess takes over, and you become a full-fledged flyperson.";
         infusion_desc = "fly-like";
         tier = 0;
@@ -25720,9 +25721,9 @@ public partial class datum_infuser_entry_vulpini : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:31
     public datum_infuser_entry_vulpini()
     {
-        name = "Fox";
+        name = Tt.datum_infuser_entry_vulpini.Text;
         infuse_mob_name = "vulpini";
-        desc = "Foxes are now quite rare because of the \"fox ears\" craze back in 2555. I mean, also because we're spacefarers who destroyed foxes' natural habitats ages ago, but that applies to most animals.";
+        desc = Tt.datum_infuser_entry_vulpini__desc.Text;
         threshold_desc = "";
         infusion_desc = "inexcusable";
         tier = 0;
@@ -25745,9 +25746,9 @@ public partial class datum_infuser_entry_mothroach : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:50
     public datum_infuser_entry_mothroach()
     {
-        name = "Mothroach";
+        name = Tt.datum_infuser_entry_mothroach.Text;
         infuse_mob_name = "lepi-blattidae";
-        desc = "So first they mixed moth and roach DNA to make mothroaches, and now we mix mothroach DNA with humanoids to make mothmen hybrids?";
+        desc = Tt.datum_infuser_entry_mothroach__desc.Text;
         threshold_desc = "";
         infusion_desc = "fluffy";
         tier = 0;
@@ -25770,9 +25771,9 @@ public partial class datum_infuser_entry_lizard : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:73
     public datum_infuser_entry_lizard()
     {
-        name = "Lizard";
+        name = Tt.datum_infuser_entry_lizard.Text;
         infuse_mob_name = "lacertilia";
-        desc = "Turns out infusing most humanoids with lizard DNA creates features remarkably similar to those of lizardpeople. What a strange coincidence.";
+        desc = Tt.datum_infuser_entry_lizard__desc.Text;
         threshold_desc = "";
         infusion_desc = "scaly";
         tier = 0;
@@ -25795,9 +25796,9 @@ public partial class datum_infuser_entry_felinid : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:97
     public datum_infuser_entry_felinid()
     {
-        name = "Cat";
+        name = Tt.datum_infuser_entry_felinid.Text;
         infuse_mob_name = "feline";
-        desc = "EVERYONE CALM DOWN! I'm not implying anything with this entry. Are we really so surprised that felinids are humans with mixed feline DNA?";
+        desc = Tt.datum_infuser_entry_felinid__desc.Text;
         threshold_desc = "";
         infusion_desc = "domestic";
         tier = 0;
@@ -25820,9 +25821,9 @@ public partial class datum_infuser_entry_penguin : datum_infuser_entry
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:115
     public datum_infuser_entry_penguin()
     {
-        name = "Penguin";
+        name = Tt.datum_infuser_entry_penguin.Text;
         infuse_mob_name = "penguin";
-        desc = "Honestly, there wasn't much to gleam from a penguin's DNA, other than they walk funny.";
+        desc = Tt.datum_infuser_entry_penguin__desc.Text;
         threshold_desc = "";
         infusion_desc = "waddly";
         tier = 0;
@@ -25845,9 +25846,9 @@ public partial class datum_infuser_entry_plants
     // tg: code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:132
     public datum_infuser_entry_plants()
     {
-        name = "Plant";
+        name = Tt.datum_infuser_entry_plants.Text;
         infuse_mob_name = "plant hybrid";
-        desc = "Hydroponics research has long been interested in splicing human DNA into plant DNA, creating podpeople. Many scientists didn't want to let those hippies get the leg up on them, so they attempted the opposite - to pretty uninteresting results.";
+        desc = Tt.datum_infuser_entry_plants__desc.Text;
         threshold_desc = "";
         infusion_desc = "botanical";
         tier = 0;
@@ -26158,7 +26159,7 @@ public partial class datum_data_rc_msg
 public partial class datum_comm_log_entry : datum
 {
     public string input_type = "Speech File"; // tg: code/game/machinery/telecomms/machines/server.dm:78
-    public string name = "data packet (#)"; // tg: code/game/machinery/telecomms/machines/server.dm:80
+    public string name = Tt.datum_comm_log_entry.Text; // tg: code/game/machinery/telecomms/machines/server.dm:80
     public DmList parameters; // tg: code/game/machinery/telecomms/machines/server.dm:82
 
     // tg: code/game/machinery/telecomms/machines/server.dm:82
@@ -26173,7 +26174,7 @@ public partial class datum_comm_log_entry : datum
 [DmPath("/datum/dimension_theme")]
 public partial class datum_dimension_theme
 {
-    public string name = "Unnamed Theme"; // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:6
+    public string name = Tt.datum_dimension_theme.Text; // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:6
     public object icon; // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:8
     public object icon_state; // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:10
     public Type material; // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:12
@@ -26201,7 +26202,7 @@ public partial class datum_dimension_theme_gold : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:248
     public datum_dimension_theme_gold()
     {
-        name = "Gold";
+        name = Tt.datum_dimension_theme_gold.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "sheet-gold_2";
         material = typeof(datum_material_gold);
@@ -26222,7 +26223,7 @@ public partial class datum_dimension_theme_plasma : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:261
     public datum_dimension_theme_plasma()
     {
-        name = "Plasma";
+        name = Tt.datum_dimension_theme_plasma.Text;
         icon = Dm.resource("icons/obj/clothing/masks.dmi");
         icon_state = "gas_alt";
         material = typeof(datum_material_plasma);
@@ -26236,7 +26237,7 @@ public partial class datum_dimension_theme_clown : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:267
     public datum_dimension_theme_clown()
     {
-        name = "Clown";
+        name = Tt.datum_dimension_theme_clown.Text;
         icon = Dm.resource("icons/obj/clothing/masks.dmi");
         icon_state = "clown";
         material = typeof(datum_material_bananium);
@@ -26251,7 +26252,7 @@ public partial class datum_dimension_theme_radioactive : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:274
     public datum_dimension_theme_radioactive()
     {
-        name = "Radioactive";
+        name = Tt.datum_dimension_theme_radioactive.Text;
         icon = Dm.resource("icons/obj/ore.dmi");
         icon_state = "uranium";
         material = typeof(datum_material_uranium);
@@ -26266,7 +26267,7 @@ public partial class datum_dimension_theme_meat : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:281
     public datum_dimension_theme_meat()
     {
-        name = "Meat";
+        name = Tt.datum_dimension_theme_meat.Text;
         icon = Dm.resource("icons/obj/food/meat.dmi");
         icon_state = "meat";
         material = typeof(datum_material_meat);
@@ -26281,7 +26282,7 @@ public partial class datum_dimension_theme_pizza : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:288
     public datum_dimension_theme_pizza()
     {
-        name = "Pizza";
+        name = Tt.datum_dimension_theme_pizza.Text;
         icon = Dm.resource("icons/obj/food/pizza.dmi");
         icon_state = "pizzamargherita";
         material = typeof(datum_material_pizza);
@@ -26303,7 +26304,7 @@ public partial class datum_dimension_theme_natural : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:302
     public datum_dimension_theme_natural()
     {
-        name = "Natural";
+        name = Tt.datum_dimension_theme_natural.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "map_flower";
         window_colour = "#00f7ff";
@@ -26326,7 +26327,7 @@ public partial class datum_dimension_theme_bamboo : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:316
     public datum_dimension_theme_bamboo()
     {
-        name = "Bamboo";
+        name = Tt.datum_dimension_theme_bamboo.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "bamboo";
         replace_walls = typeof(turf_closed_wall_mineral_bamboo);
@@ -26349,7 +26350,7 @@ public partial class datum_dimension_theme_icebox : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:330
     public datum_dimension_theme_icebox()
     {
-        name = "Winter";
+        name = Tt.datum_dimension_theme_icebox.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         icon_state = "snowman_h";
         window_colour = "#00f7ff";
@@ -26374,7 +26375,7 @@ public partial class datum_dimension_theme_icebox_winter_cabin : datum_dimension
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:345
     public datum_dimension_theme_icebox_winter_cabin()
     {
-        name = "Winter Cabin";
+        name = Tt.datum_dimension_theme_icebox_winter_cabin.Text;
         icon = Dm.resource("icons/obj/clothing/shoes.dmi");
         icon_state = "iceboots";
         replace_walls = typeof(turf_closed_wall_mineral_wood);
@@ -26395,7 +26396,7 @@ public partial class datum_dimension_theme_lavaland : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:357
     public datum_dimension_theme_lavaland()
     {
-        name = "Lavaland";
+        name = Tt.datum_dimension_theme_lavaland.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "goliath_hide";
         window_colour = "#860000";
@@ -26420,7 +26421,7 @@ public partial class datum_dimension_theme_space : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:371
     public datum_dimension_theme_space()
     {
-        name = "Space";
+        name = Tt.datum_dimension_theme_space.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "blessed";
         window_colour = "#000000";
@@ -26444,7 +26445,7 @@ public partial class datum_dimension_theme_glass : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:381
     public datum_dimension_theme_glass()
     {
-        name = "Glass";
+        name = Tt.datum_dimension_theme_glass.Text;
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "small";
         material = typeof(datum_material_glass);
@@ -26470,7 +26471,7 @@ public partial class datum_dimension_theme_fancy
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:389
     public datum_dimension_theme_fancy()
     {
-        name = "Fancy";
+        name = Tt.datum_dimension_theme_fancy.Text;
         icon = Dm.resource("icons/obj/clothing/head/costume.dmi");
         icon_state = "fancycrown";
         replace_walls = typeof(turf_closed_wall_mineral_wood_nonmetal);
@@ -26492,7 +26493,7 @@ public partial class datum_dimension_theme_disco
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:436
     public datum_dimension_theme_disco()
     {
-        name = "Disco";
+        name = Tt.datum_dimension_theme_disco.Text;
         icon = Dm.resource("icons/obj/lighting.dmi");
         icon_state = "lbulb";
         material = typeof(datum_material_glass);
@@ -26513,7 +26514,7 @@ public partial class datum_dimension_theme_jungle : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:451
     public datum_dimension_theme_jungle()
     {
-        name = "Jungle";
+        name = Tt.datum_dimension_theme_jungle.Text;
         icon = Dm.resource("icons/obj/tiles.dmi");
         icon_state = "tile_grass";
         sound = "crunchy_bush_whack";
@@ -26538,7 +26539,7 @@ public partial class datum_dimension_theme_ayylmao : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:475
     public datum_dimension_theme_ayylmao()
     {
-        name = "Alien";
+        name = Tt.datum_dimension_theme_ayylmao.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "sheet-abductor";
         material = typeof(datum_material_alloy_alien);
@@ -26561,7 +26562,7 @@ public partial class datum_dimension_theme_bronze : datum_dimension_theme
     // tg: code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:490
     public datum_dimension_theme_bronze()
     {
-        name = "Bronze";
+        name = Tt.datum_dimension_theme_bronze.Text;
         icon = Dm.resource("icons/obj/weapons/spear.dmi");
         icon_state = "ratvarian_spear";
         material = typeof(datum_material_bronze);
@@ -27048,7 +27049,7 @@ public partial class datum_fluid_group
 [DmPath("/datum/cardboard_cutout")]
 public partial class datum_cardboard_cutout
 {
-    public string name = "Boardjak"; // tg: code/game/objects/items/cardboard_cutouts.dm:177
+    public string name = Tt.datum_cardboard_cutout.Text; // tg: code/game/objects/items/cardboard_cutouts.dm:177
     public mutable_appearance preview_appearance; // tg: code/game/objects/items/cardboard_cutouts.dm:179
     public image applied_appearance; // tg: code/game/objects/items/cardboard_cutouts.dm:181
     public string applied_name = "boardjak"; // tg: code/game/objects/items/cardboard_cutouts.dm:183
@@ -27069,7 +27070,7 @@ public partial class datum_cardboard_cutout_assistant
     // tg: code/game/objects/items/cardboard_cutouts.dm:225
     public datum_cardboard_cutout_assistant()
     {
-        name = "Assistant";
+        name = Tt.datum_cardboard_cutout_assistant.Text;
         applied_name = "John Greytide";
         applied_desc = "A cardboard cutout of an assistant.";
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_generic_assistant);
@@ -27083,7 +27084,7 @@ public partial class datum_cardboard_cutout_clown
     // tg: code/game/objects/items/cardboard_cutouts.dm:234
     public datum_cardboard_cutout_clown()
     {
-        name = "Clown";
+        name = Tt.datum_cardboard_cutout_clown.Text;
         applied_name = "HONK";
         applied_desc = "A cardboard cutout of a clown. You get the feeling that it should be in a corner.";
         outfit = typeof(datum_outfit_job_clown);
@@ -27097,7 +27098,7 @@ public partial class datum_cardboard_cutout_mime
     // tg: code/game/objects/items/cardboard_cutouts.dm:243
     public datum_cardboard_cutout_mime()
     {
-        name = "Mime";
+        name = Tt.datum_cardboard_cutout_mime.Text;
         applied_name = "...";
         applied_desc = "...(A cardboard cutout of a mime.)";
         outfit = typeof(datum_outfit_job_mime);
@@ -27111,7 +27112,7 @@ public partial class datum_cardboard_cutout_traitor
     // tg: code/game/objects/items/cardboard_cutouts.dm:252
     public datum_cardboard_cutout_traitor()
     {
-        name = "Traitor";
+        name = Tt.datum_cardboard_cutout_traitor.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a traitor.";
         outfit = typeof(datum_outfit_traitor_cutout);
@@ -27125,7 +27126,7 @@ public partial class datum_cardboard_cutout_nuclear_operative
     // tg: code/game/objects/items/cardboard_cutouts.dm:261
     public datum_cardboard_cutout_nuclear_operative()
     {
-        name = "Nuclear Operative";
+        name = Tt.datum_cardboard_cutout_nuclear_operative.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a nuclear operative.";
         outfit = typeof(datum_outfit_syndicate_full);
@@ -27139,7 +27140,7 @@ public partial class datum_cardboard_cutout_cultist : datum_cardboard_cutout
     // tg: code/game/objects/items/cardboard_cutouts.dm:270
     public datum_cardboard_cutout_cultist()
     {
-        name = "Cultist";
+        name = Tt.datum_cardboard_cutout_cultist.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a cultist.";
         outfit = typeof(datum_outfit_cult_cutout);
@@ -27153,7 +27154,7 @@ public partial class datum_cardboard_cutout_revolutionary : datum_cardboard_cuto
     // tg: code/game/objects/items/cardboard_cutouts.dm:276
     public datum_cardboard_cutout_revolutionary()
     {
-        name = "Revolutionary";
+        name = Tt.datum_cardboard_cutout_revolutionary.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a revolutionary.";
         outfit = typeof(datum_outfit_rev_cutout);
@@ -27167,7 +27168,7 @@ public partial class datum_cardboard_cutout_wizard
     // tg: code/game/objects/items/cardboard_cutouts.dm:282
     public datum_cardboard_cutout_wizard()
     {
-        name = "Wizard";
+        name = Tt.datum_cardboard_cutout_wizard.Text;
         applied_name = "wizard";
         applied_desc = "A cardboard cutout of a wizard.";
         outfit = typeof(datum_outfit_wizard_bookless);
@@ -27181,7 +27182,7 @@ public partial class datum_cardboard_cutout_nightmare
     // tg: code/game/objects/items/cardboard_cutouts.dm:291
     public datum_cardboard_cutout_nightmare()
     {
-        name = "Nightmare";
+        name = Tt.datum_cardboard_cutout_nightmare.Text;
         applied_name = "nightmare";
         applied_desc = "A cardboard cutout of a nightmare.";
         species = typeof(datum_species_shadow_nightmare);
@@ -27195,7 +27196,7 @@ public partial class datum_cardboard_cutout_xenomorph
     // tg: code/game/objects/items/cardboard_cutouts.dm:300
     public datum_cardboard_cutout_xenomorph()
     {
-        name = "Xenomorph";
+        name = Tt.datum_cardboard_cutout_xenomorph.Text;
         applied_name = "alien hunter";
         applied_desc = "A cardboard cutout of a xenomorph.";
         direct_icon = Dm.resource("icons/mob/nonhuman-player/alien.dmi");
@@ -27210,7 +27211,7 @@ public partial class datum_cardboard_cutout_xenomorph_maid
     // tg: code/game/objects/items/cardboard_cutouts.dm:310
     public datum_cardboard_cutout_xenomorph_maid()
     {
-        name = "Xenomorph Maid";
+        name = Tt.datum_cardboard_cutout_xenomorph_maid.Text;
         applied_name = "lusty xenomorph maid";
         applied_desc = "A cardboard cutout of a xenomorph maid.";
         direct_icon = Dm.resource("icons/mob/nonhuman-player/alien.dmi");
@@ -27225,7 +27226,7 @@ public partial class datum_cardboard_cutout_ash_walker
     // tg: code/game/objects/items/cardboard_cutouts.dm:320
     public datum_cardboard_cutout_ash_walker()
     {
-        name = "Ash Walker";
+        name = Tt.datum_cardboard_cutout_ash_walker.Text;
         applied_name = "lizard";
         applied_desc = "A cardboard cutout of an ash walker.";
         species = typeof(datum_species_lizard_ashwalker);
@@ -27240,7 +27241,7 @@ public partial class datum_cardboard_cutout_death_squad
     // tg: code/game/objects/items/cardboard_cutouts.dm:330
     public datum_cardboard_cutout_death_squad()
     {
-        name = "Deathsquad Officer";
+        name = Tt.datum_cardboard_cutout_death_squad.Text;
         applied_name = "deathsquad officer";
         applied_desc = "A cardboard cutout of a death commando.";
         outfit = typeof(datum_outfit_centcom_death_commando);
@@ -27254,7 +27255,7 @@ public partial class datum_cardboard_cutout_ian : datum_cardboard_cutout
     // tg: code/game/objects/items/cardboard_cutouts.dm:339
     public datum_cardboard_cutout_ian()
     {
-        name = "Ian";
+        name = Tt.datum_cardboard_cutout_ian.Text;
         applied_name = "Ian";
         applied_desc = "A cardboard cutout of the HoP's beloved corgi.";
         direct_icon = Dm.resource("icons/mob/simple/pets.dmi");
@@ -27269,7 +27270,7 @@ public partial class datum_cardboard_cutout_slaughter_demon : datum_cardboard_cu
     // tg: code/game/objects/items/cardboard_cutouts.dm:346
     public datum_cardboard_cutout_slaughter_demon()
     {
-        name = "Slaughter Demon";
+        name = Tt.datum_cardboard_cutout_slaughter_demon.Text;
         applied_name = "slaughter demon";
         applied_desc = "A cardboard cutout of a slaughter demon.";
         direct_icon = Dm.resource("icons/mob/simple/demon.dmi");
@@ -27284,7 +27285,7 @@ public partial class datum_cardboard_cutout_laughter_demon : datum_cardboard_cut
     // tg: code/game/objects/items/cardboard_cutouts.dm:353
     public datum_cardboard_cutout_laughter_demon()
     {
-        name = "Laughter Demon";
+        name = Tt.datum_cardboard_cutout_laughter_demon.Text;
         applied_name = "laughter demon";
         applied_desc = "A cardboard cutout of a laughter demon.";
         direct_icon = Dm.resource("icons/mob/simple/demon.dmi");
@@ -27299,7 +27300,7 @@ public partial class datum_cardboard_cutout_security_officer : datum_cardboard_c
     // tg: code/game/objects/items/cardboard_cutouts.dm:360
     public datum_cardboard_cutout_security_officer()
     {
-        name = "Private Security Officer";
+        name = Tt.datum_cardboard_cutout_security_officer.Text;
         applied_name = "Private Security Officer";
         applied_desc = "A cardboard cutout of a private security officer.";
         mob_spawner = typeof(obj_effect_mob_spawn_corpse_human_nanotrasensoldier);
@@ -27313,7 +27314,7 @@ public partial class datum_cardboard_cutout_heretic : datum_cardboard_cutout
     // tg: code/game/objects/items/cardboard_cutouts.dm:366
     public datum_cardboard_cutout_heretic()
     {
-        name = "Heretic";
+        name = Tt.datum_cardboard_cutout_heretic.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a Heretic.";
         outfit = typeof(datum_outfit_heretic_hallucination);
@@ -27327,7 +27328,7 @@ public partial class datum_cardboard_cutout_changeling : datum_cardboard_cutout
     // tg: code/game/objects/items/cardboard_cutouts.dm:372
     public datum_cardboard_cutout_changeling()
     {
-        name = "Changeling";
+        name = Tt.datum_cardboard_cutout_changeling.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a Changeling.";
         outfit = typeof(datum_outfit_changeling);
@@ -27341,7 +27342,7 @@ public partial class datum_cardboard_cutout_pirate : datum_cardboard_cutout
     // tg: code/game/objects/items/cardboard_cutouts.dm:378
     public datum_cardboard_cutout_pirate()
     {
-        name = "Pirate";
+        name = Tt.datum_cardboard_cutout_pirate.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a space pirate.";
         outfit = typeof(datum_outfit_pirate_space_captain_cardboard);
@@ -27355,7 +27356,7 @@ public partial class datum_cardboard_cutout_ninja : datum_cardboard_cutout
     // tg: code/game/objects/items/cardboard_cutouts.dm:384
     public datum_cardboard_cutout_ninja()
     {
-        name = "Space Ninja";
+        name = Tt.datum_cardboard_cutout_ninja.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of a space ninja.";
         outfit = typeof(datum_outfit_ninja);
@@ -27369,7 +27370,7 @@ public partial class datum_cardboard_cutout_abductor : datum_cardboard_cutout
     // tg: code/game/objects/items/cardboard_cutouts.dm:390
     public datum_cardboard_cutout_abductor()
     {
-        name = "Abductor Agent";
+        name = Tt.datum_cardboard_cutout_abductor.Text;
         applied_name = "Unknown";
         applied_desc = "A cardboard cutout of an abductor agent.";
         species = typeof(datum_species_abductor);
@@ -27702,8 +27703,8 @@ public partial class datum_golem_food_buff_bluespace
 public partial class datum_card
 {
     public string id = "coder"; // tg: code/game/objects/items/tcg/tcg.dm:475
-    public string name = "Coder"; // tg: code/game/objects/items/tcg/tcg.dm:476
-    public string desc = "Wow, a mint condition coder card! Better tell the GitHub all about this!"; // tg: code/game/objects/items/tcg/tcg.dm:477
+    public string name = Tt.datum_card.Text; // tg: code/game/objects/items/tcg/tcg.dm:476
+    public string desc = Tt.datum_card__desc.Text; // tg: code/game/objects/items/tcg/tcg.dm:477
     public string rules = "There are no rules here. There is no escape. No Recall or Intervention can work in this place."; // tg: code/game/objects/items/tcg/tcg.dm:479
     public string icon = "icons/runtime/tcg/default.dmi"; // tg: code/game/objects/items/tcg/tcg.dm:480
     public string icon_state = "template"; // tg: code/game/objects/items/tcg/tcg.dm:481
@@ -27849,7 +27850,7 @@ public partial class datum_paintable_decal_category_plating
 [DmPath("/datum/evidence")]
 public partial class datum_evidence
 {
-    public string name = "None"; // tg: code/game/objects/structures/detectiveboard.dm:274
+    public string name = Tt.datum_evidence.Text; // tg: code/game/objects/structures/detectiveboard.dm:274
     public string description = "No description"; // tg: code/game/objects/structures/detectiveboard.dm:275
     public string evidence_type = "none"; // tg: code/game/objects/structures/detectiveboard.dm:276
     public float? x = 0; // tg: code/game/objects/structures/detectiveboard.dm:277
@@ -27870,7 +27871,7 @@ public partial class datum_evidence
 public partial class datum_case
 {
     public float notices = 0; // tg: code/game/objects/structures/detectiveboard.dm:292
-    public string name = ""; // tg: code/game/objects/structures/detectiveboard.dm:293
+    public string name = Tt.datum_case.Text; // tg: code/game/objects/structures/detectiveboard.dm:293
     public float? color = 0; // tg: code/game/objects/structures/detectiveboard.dm:294
     public DmList evidences; // tg: code/game/objects/structures/detectiveboard.dm:295
 
@@ -27895,7 +27896,7 @@ public partial class datum_admins
 {
     public DmList ranks; // tg: code/modules/admin/holder2.dm:13
     public object target; // tg: code/modules/admin/holder2.dm:15
-    public string name = "nobody's admin datum (no rank)"; // tg: code/modules/admin/holder2.dm:16
+    public string name = Tt.datum_admins.Text; // tg: code/modules/admin/holder2.dm:16
     public client owner; // tg: code/modules/admin/holder2.dm:17
     public datum marked_datum; // tg: code/modules/admin/holder2.dm:20
     public float spamcooldown = 0; // tg: code/modules/admin/holder2.dm:22
@@ -28072,7 +28073,7 @@ public partial class datum_admin_message { }
 [DmPath("/datum/team")]
 public partial class datum_team
 {
-    public string name = Dm.text("\\improper Team"); // tg: code/modules/antagonists/_common/antag_team.dm:6
+    public string name = Tt.datum_team.Text; // tg: code/modules/antagonists/_common/antag_team.dm:6
     public string member_name = "member"; // tg: code/modules/antagonists/_common/antag_team.dm:8
     public float show_roundend_report = 1; // tg: code/modules/antagonists/_common/antag_team.dm:10
     public DmList members; // tg: code/modules/antagonists/_common/antag_team.dm:13
@@ -28121,7 +28122,7 @@ public partial class datum_team_ashwalkers
     // tg: code/modules/antagonists/ashwalker/ashwalker.dm:46
     public datum_team_ashwalkers()
     {
-        name = "Ash Walker Tribe";
+        name = Tt.datum_team_ashwalkers.Text;
         member_name = "Ash Walker";
     }
 }
@@ -28136,7 +28137,7 @@ public partial class datum_team_battlecruiser
     // tg: code/modules/antagonists/battlecruiser/battlecruiser.dm:2
     public datum_team_battlecruiser()
     {
-        name = Dm.text("\\improper Battlecruiser Crew");
+        name = Tt.datum_team_battlecruiser.Text;
         member_name = "crewmember";
     }
 }
@@ -28151,7 +28152,7 @@ public partial class datum_team_blood_worm
     // tg: code/modules/antagonists/blood_worm/blood_worm_team.dm:2
     public datum_team_blood_worm()
     {
-        name = Dm.text("\\improper Blood Worms");
+        name = Tt.datum_team_blood_worm.Text;
         member_name = "blood worm";
     }
 }
@@ -28165,7 +28166,7 @@ public partial class datum_team_brother_team
     // tg: code/modules/antagonists/brother/brother.dm:209
     public datum_team_brother_team()
     {
-        name = Dm.text("\\improper Blood Brothers");
+        name = Tt.datum_team_brother_team.Text;
         member_name = "blood brother";
     }
 }
@@ -28190,7 +28191,7 @@ public partial class datum_team_cult
     // tg: code/modules/antagonists/cult/datums/cult_team.dm:2
     public datum_team_cult()
     {
-        name = Dm.text("\\improper Cult");
+        name = Tt.datum_team_cult.Text;
     }
 
     // tg: code/modules/antagonists/cult/datums/cult_team.dm:23
@@ -28211,7 +28212,7 @@ public partial class datum_team_ert
     // tg: code/modules/antagonists/ert/ert.dm:3
     public datum_team_ert()
     {
-        name = "Emergency Response Team";
+        name = Tt.datum_team_ert.Text;
     }
 }
 
@@ -28249,7 +28250,7 @@ public partial class datum_team_pirate
     // tg: code/modules/antagonists/pirate/pirate.dm:56
     public datum_team_pirate()
     {
-        name = Dm.text("\\improper Pirate crew");
+        name = Tt.datum_team_pirate.Text;
     }
 }
 
@@ -28268,7 +28269,7 @@ public partial class datum_team_revolution
     // tg: code/modules/antagonists/revolution/revolution.dm:418
     public datum_team_revolution()
     {
-        name = Dm.text("\\improper Revolution");
+        name = Tt.datum_team_revolution.Text;
     }
 
     // tg: code/modules/antagonists/revolution/revolution.dm:423
@@ -28291,7 +28292,7 @@ public partial class datum_team_nation
     // tg: code/modules/antagonists/separatist/separatist.dm:2
     public datum_team_nation()
     {
-        name = Dm.text("\\improper Nation");
+        name = Tt.datum_team_nation.Text;
         member_name = "separatist";
     }
 }
@@ -28305,7 +28306,7 @@ public partial class datum_team_wizard
     // tg: code/modules/antagonists/wizard/wizard.dm:114
     public datum_team_wizard()
     {
-        name = Dm.text("\\improper Wizard team");
+        name = Tt.datum_team_wizard.Text;
     }
 }
 
@@ -28316,7 +28317,7 @@ public partial class datum_team_xeno
     // tg: code/modules/antagonists/xeno/xeno.dm:9
     public datum_team_xeno()
     {
-        name = Dm.text("\\improper Aliens");
+        name = Tt.datum_team_xeno.Text;
     }
 }
 
@@ -28329,7 +28330,7 @@ public partial class datum_team_xeno_captive
     // tg: code/modules/antagonists/xeno/xeno.dm:102
     public datum_team_xeno_captive()
     {
-        name = Dm.text("\\improper Captive Aliens");
+        name = Tt.datum_team_xeno_captive.Text;
     }
 }
 
@@ -28356,7 +28357,7 @@ public partial class datum_smite_bad_luck
     // tg: code/modules/admin/smites/bad_luck.dm:3
     public datum_smite_bad_luck()
     {
-        name = "Bad Luck";
+        name = Tt.datum_smite_bad_luck.Text;
     }
 }
 
@@ -28369,7 +28370,7 @@ public partial class datum_smite_objectify
     // tg: code/modules/admin/smites/become_object.dm:5
     public datum_smite_objectify()
     {
-        name = "Become Object";
+        name = Tt.datum_smite_objectify.Text;
     }
 }
 
@@ -28380,7 +28381,7 @@ public partial class datum_smite_objectify_divine : datum_smite_objectify
     // tg: code/modules/admin/smites/become_object.dm:45
     public datum_smite_objectify_divine()
     {
-        name = "Become Object (Divine)";
+        name = Tt.datum_smite_objectify_divine.Text;
         smite_flags = 5;
     }
 }
@@ -28394,7 +28395,7 @@ public partial class datum_smite_berforate
     // tg: code/modules/admin/smites/berforate.dm:3
     public datum_smite_berforate()
     {
-        name = ":B:erforate";
+        name = Tt.datum_smite_berforate.Text;
     }
 }
 
@@ -28405,7 +28406,7 @@ public partial class datum_smite_berforate_divine : datum_smite_berforate
     // tg: code/modules/admin/smites/berforate.dm:56
     public datum_smite_berforate_divine()
     {
-        name = ":B:erforate (Divine)";
+        name = Tt.datum_smite_berforate_divine.Text;
         smite_flags = 1;
     }
 }
@@ -28417,7 +28418,7 @@ public partial class datum_smite_bloodless
     // tg: code/modules/admin/smites/bloodless.dm:3
     public datum_smite_bloodless()
     {
-        name = ":B:loodless";
+        name = Tt.datum_smite_bloodless.Text;
     }
 }
 
@@ -28428,7 +28429,7 @@ public partial class datum_smite_boneless
     // tg: code/modules/admin/smites/boneless.dm:3
     public datum_smite_boneless()
     {
-        name = ":B:oneless";
+        name = Tt.datum_smite_boneless.Text;
     }
 }
 
@@ -28439,7 +28440,7 @@ public partial class datum_smite_brain_damage
     // tg: code/modules/admin/smites/brain_damage.dm:3
     public datum_smite_brain_damage()
     {
-        name = "Brain damage";
+        name = Tt.datum_smite_brain_damage.Text;
     }
 }
 
@@ -28450,7 +28451,7 @@ public partial class datum_smite_bsa
     // tg: code/modules/admin/smites/bsa.dm:8
     public datum_smite_bsa()
     {
-        name = "Bluespace Artillery Device";
+        name = Tt.datum_smite_bsa.Text;
     }
 }
 
@@ -28461,7 +28462,7 @@ public partial class datum_smite_clownify_blood
     // tg: code/modules/admin/smites/cluwndice.dm:3
     public datum_smite_clownify_blood()
     {
-        name = "Clownify blood";
+        name = Tt.datum_smite_clownify_blood.Text;
     }
 }
 
@@ -28474,7 +28475,7 @@ public partial class datum_smite_curse_of_babel
     // tg: code/modules/admin/smites/curse_of_babel.dm:3
     public datum_smite_curse_of_babel()
     {
-        name = "Curse of Babel";
+        name = Tt.datum_smite_curse_of_babel.Text;
     }
 }
 
@@ -28485,7 +28486,7 @@ public partial class datum_smite_dock_pay
     // tg: code/modules/admin/smites/dock_pay.dm:3
     public datum_smite_dock_pay()
     {
-        name = "Dock Pay";
+        name = Tt.datum_smite_dock_pay.Text;
     }
 }
 
@@ -28496,7 +28497,7 @@ public partial class datum_smite_dust
     // tg: code/modules/admin/smites/dust.dm:2
     public datum_smite_dust()
     {
-        name = "Dust";
+        name = Tt.datum_smite_dust.Text;
     }
 }
 
@@ -28507,7 +28508,7 @@ public partial class datum_smite_dust_divine : datum_smite_dust
     // tg: code/modules/admin/smites/dust.dm:9
     public datum_smite_dust_divine()
     {
-        name = "Dust (Divine)";
+        name = Tt.datum_smite_dust_divine.Text;
         smite_flags = 7;
     }
 }
@@ -28519,7 +28520,7 @@ public partial class datum_smite_fake_bwoink
     // tg: code/modules/admin/smites/fake_bwoink.dm:3
     public datum_smite_fake_bwoink()
     {
-        name = "Fake bwoink";
+        name = Tt.datum_smite_fake_bwoink.Text;
     }
 }
 
@@ -28530,7 +28531,7 @@ public partial class datum_smite_fat
     // tg: code/modules/admin/smites/fat.dm:3
     public datum_smite_fat()
     {
-        name = "Fatten up";
+        name = Tt.datum_smite_fat.Text;
     }
 }
 
@@ -28541,7 +28542,7 @@ public partial class datum_smite_fireball
     // tg: code/modules/admin/smites/fireball.dm:3
     public datum_smite_fireball()
     {
-        name = "Fireball";
+        name = Tt.datum_smite_fireball.Text;
     }
 }
 
@@ -28552,7 +28553,7 @@ public partial class datum_smite_ghost_control
     // tg: code/modules/admin/smites/ghost_control.dm:2
     public datum_smite_ghost_control()
     {
-        name = "Ghost Control";
+        name = Tt.datum_smite_ghost_control.Text;
     }
 }
 
@@ -28563,7 +28564,7 @@ public partial class datum_smite_gib
     // tg: code/modules/admin/smites/gib.dm:3
     public datum_smite_gib()
     {
-        name = "Gib";
+        name = Tt.datum_smite_gib.Text;
     }
 }
 
@@ -28574,7 +28575,7 @@ public partial class datum_smite_gib_divine : datum_smite_gib
     // tg: code/modules/admin/smites/gib.dm:10
     public datum_smite_gib_divine()
     {
-        name = "Gib (Divine)";
+        name = Tt.datum_smite_gib_divine.Text;
         smite_flags = 7;
     }
 }
@@ -28586,7 +28587,7 @@ public partial class datum_smite_hitsplat
     // tg: code/modules/admin/smites/hitsplat.dm:2
     public datum_smite_hitsplat()
     {
-        name = "Hitsplat";
+        name = Tt.datum_smite_hitsplat.Text;
     }
 }
 
@@ -28597,7 +28598,7 @@ public partial class datum_smite_hitsplat_stackout
     // tg: code/modules/admin/smites/hitsplat.dm:11
     public datum_smite_hitsplat_stackout()
     {
-        name = "Stackout (Hitsplat)";
+        name = Tt.datum_smite_hitsplat_stackout.Text;
     }
 }
 
@@ -28612,7 +28613,7 @@ public partial class datum_smite_custom_imaginary_friend
     // tg: code/modules/admin/smites/imaginary_friend_special.dm:19
     public datum_smite_custom_imaginary_friend()
     {
-        name = "Imaginary Friend (Special)";
+        name = Tt.datum_smite_custom_imaginary_friend.Text;
     }
 }
 
@@ -28623,7 +28624,7 @@ public partial class datum_smite_immerse
     // tg: code/modules/admin/smites/immerse.dm:3
     public datum_smite_immerse()
     {
-        name = "Fully Immerse";
+        name = Tt.datum_smite_immerse.Text;
     }
 }
 
@@ -28634,7 +28635,7 @@ public partial class datum_smite_knot_shoes
     // tg: code/modules/admin/smites/knot_shoes.dm:3
     public datum_smite_knot_shoes()
     {
-        name = "Knot Shoes";
+        name = Tt.datum_smite_knot_shoes.Text;
     }
 }
 
@@ -28645,7 +28646,7 @@ public partial class datum_smite_lightning
     // tg: code/modules/admin/smites/lightning.dm:3
     public datum_smite_lightning()
     {
-        name = "Lightning Bolt";
+        name = Tt.datum_smite_lightning.Text;
     }
 }
 
@@ -28656,7 +28657,7 @@ public partial class datum_smite_lightning_divine : datum_smite_lightning
     // tg: code/modules/admin/smites/lightning.dm:21
     public datum_smite_lightning_divine()
     {
-        name = "Lightning Bolt (Divine)";
+        name = Tt.datum_smite_lightning_divine.Text;
         smite_flags = 1;
     }
 }
@@ -28668,7 +28669,7 @@ public partial class datum_smite_nugget
     // tg: code/modules/admin/smites/nugget.dm:3
     public datum_smite_nugget()
     {
-        name = "Nugget";
+        name = Tt.datum_smite_nugget.Text;
     }
 }
 
@@ -28679,7 +28680,7 @@ public partial class datum_smite_petrify
     // tg: code/modules/admin/smites/petrify.dm:3
     public datum_smite_petrify()
     {
-        name = "Petrify";
+        name = Tt.datum_smite_petrify.Text;
     }
 }
 
@@ -28690,7 +28691,7 @@ public partial class datum_smite_petrify_divine : datum_smite_petrify
     // tg: code/modules/admin/smites/petrify.dm:15
     public datum_smite_petrify_divine()
     {
-        name = "Petrify (Divine)";
+        name = Tt.datum_smite_petrify_divine.Text;
         smite_flags = 7;
     }
 }
@@ -28702,7 +28703,7 @@ public partial class datum_smite_ocky_icky
     // tg: code/modules/admin/smites/phobia_ocky_icky.dm:3
     public datum_smite_ocky_icky()
     {
-        name = "Ocky icky phobia";
+        name = Tt.datum_smite_ocky_icky.Text;
     }
 }
 
@@ -28716,7 +28717,7 @@ public partial class datum_smite_puzzgrid
     // tg: code/modules/admin/smites/puzzgrid.dm:3
     public datum_smite_puzzgrid()
     {
-        name = "Puzzgrid";
+        name = Tt.datum_smite_puzzgrid.Text;
     }
 }
 
@@ -28727,7 +28728,7 @@ public partial class datum_smite_puzzle
     // tg: code/modules/admin/smites/puzzle.dm:3
     public datum_smite_puzzle()
     {
-        name = "Puzzle";
+        name = Tt.datum_smite_puzzle.Text;
     }
 }
 
@@ -28741,7 +28742,7 @@ public partial class datum_smite_retcon
     // tg: code/modules/admin/smites/retcon.dm:2
     public datum_smite_retcon()
     {
-        name = "Retcon";
+        name = Tt.datum_smite_retcon.Text;
     }
 }
 
@@ -28754,7 +28755,7 @@ public partial class datum_smite_rod
     // tg: code/modules/admin/smites/rod.dm:3
     public datum_smite_rod()
     {
-        name = "Immovable Rod";
+        name = Tt.datum_smite_rod.Text;
     }
 }
 
@@ -28765,7 +28766,7 @@ public partial class datum_smite_scarify
     // tg: code/modules/admin/smites/scarify.dm:3
     public datum_smite_scarify()
     {
-        name = "Scarify";
+        name = Tt.datum_smite_scarify.Text;
     }
 }
 
@@ -28776,7 +28777,7 @@ public partial class datum_smite_supply_pod
     // tg: code/modules/admin/smites/supply_pod.dm:5
     public datum_smite_supply_pod()
     {
-        name = "Supply Pod";
+        name = Tt.datum_smite_supply_pod.Text;
         should_log = 0;
     }
 }
@@ -28790,7 +28791,7 @@ public partial class datum_smite_supply_pod_quick
     // tg: code/modules/admin/smites/supply_pod_quick.dm:6
     public datum_smite_supply_pod_quick()
     {
-        name = "Supply Pod (Quick)";
+        name = Tt.datum_smite_supply_pod_quick.Text;
     }
 }
 
@@ -28921,7 +28922,7 @@ public partial class datum_triple_ai_controller { }
 [DmPath("/datum/anonymous_theme")]
 public partial class datum_anonymous_theme
 {
-    public string name = "Randomized Names"; // tg: code/modules/admin/verbs/anonymousnames.dm:42
+    public string name = Tt.datum_anonymous_theme.Text; // tg: code/modules/admin/verbs/anonymousnames.dm:42
     public object extras_prompt; // tg: code/modules/admin/verbs/anonymousnames.dm:44
     public object extras_enabled; // tg: code/modules/admin/verbs/anonymousnames.dm:46
 }
@@ -28933,7 +28934,7 @@ public partial class datum_anonymous_theme_employees
     // tg: code/modules/admin/verbs/anonymousnames.dm:149
     public datum_anonymous_theme_employees()
     {
-        name = "Employees";
+        name = Tt.datum_anonymous_theme_employees.Text;
     }
 }
 
@@ -28944,7 +28945,7 @@ public partial class datum_anonymous_theme_wizards
     // tg: code/modules/admin/verbs/anonymousnames.dm:170
     public datum_anonymous_theme_wizards()
     {
-        name = "Wizard Academy";
+        name = Tt.datum_anonymous_theme_wizards.Text;
         extras_prompt = "Give everyone random robes too?";
     }
 }
@@ -28956,7 +28957,7 @@ public partial class datum_anonymous_theme_spider_clan
     // tg: code/modules/admin/verbs/anonymousnames.dm:196
     public datum_anonymous_theme_spider_clan()
     {
-        name = "Spider Clan";
+        name = Tt.datum_anonymous_theme_spider_clan.Text;
     }
 }
 
@@ -28967,7 +28968,7 @@ public partial class datum_anonymous_theme_station
     // tg: code/modules/admin/verbs/anonymousnames.dm:214
     public datum_anonymous_theme_station()
     {
-        name = "Stations?";
+        name = Tt.datum_anonymous_theme_station.Text;
         extras_prompt = "Also set station name to be a random human name?";
     }
 }
@@ -29226,7 +29227,7 @@ public partial class datum_particle_editor : datum
 [DmPath("/datum/abductor_gear"), DmGeneratedOnly]
 public partial class datum_abductor_gear : datum
 {
-    public string name = "Generic Abductor Gear"; // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:9
+    public string name = Tt.datum_abductor_gear.Text; // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:9
     public string description = "Generic description."; // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:11
     public string id = "abductor_generic"; // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:13
     public float cost = 1; // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:15
@@ -29241,7 +29242,7 @@ public partial class datum_abductor_gear_agent_helmet : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:22
     public datum_abductor_gear_agent_helmet()
     {
-        name = "Agent Helmet";
+        name = Tt.datum_abductor_gear_agent_helmet.Text;
         description = "Abduct with style - spiky style. Prevents digital tracking.";
         id = "agent_helmet";
     }
@@ -29261,7 +29262,7 @@ public partial class datum_abductor_gear_agent_vest : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:28
     public datum_abductor_gear_agent_vest()
     {
-        name = "Agent Vest";
+        name = Tt.datum_abductor_gear_agent_vest.Text;
         description = "A vest outfitted with advanced stealth technology. It has two modes - combat and stealth.";
         id = "agent_vest";
     }
@@ -29281,7 +29282,7 @@ public partial class datum_abductor_gear_radio_silencer : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:34
     public datum_abductor_gear_radio_silencer()
     {
-        name = "Radio Silencer";
+        name = Tt.datum_abductor_gear_radio_silencer.Text;
         description = "A compact device used to shut down communications equipment.";
         id = "radio_silencer";
     }
@@ -29301,7 +29302,7 @@ public partial class datum_abductor_gear_science_tool : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:40
     public datum_abductor_gear_science_tool()
     {
-        name = "Science Tool";
+        name = Tt.datum_abductor_gear_science_tool.Text;
         description = "A dual-mode tool for retrieving specimens and scanning appearances. Scanning can be done through cameras.";
         id = "science_tool";
     }
@@ -29321,7 +29322,7 @@ public partial class datum_abductor_gear_advanced_baton : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:46
     public datum_abductor_gear_advanced_baton()
     {
-        name = "Advanced Baton";
+        name = Tt.datum_abductor_gear_advanced_baton.Text;
         description = "A quad-mode baton used for incapacitation and restraining of specimens.";
         id = "advanced_baton";
         cost = 2;
@@ -29342,7 +29343,7 @@ public partial class datum_abductor_gear_superlingual_matrix : datum_abductor_ge
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:53
     public datum_abductor_gear_superlingual_matrix()
     {
-        name = "Superlingual Matrix";
+        name = Tt.datum_abductor_gear_superlingual_matrix.Text;
         description = "A mysterious structure that allows for instant communication between users. Using it inhand will attune it to your mothership's channel. Pretty impressive until you need to eat something.";
         id = "superlingual_matrix";
         category = "Miscellaneous Gear";
@@ -29363,7 +29364,7 @@ public partial class datum_abductor_gear_mental_interface : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:60
     public datum_abductor_gear_mental_interface()
     {
-        name = "Mental Interface Device";
+        name = Tt.datum_abductor_gear_mental_interface.Text;
         description = "A dual-mode tool for directly communicating with sentient brains. It can be used to send a direct message to a target, or to send a command to a test subject with a charged gland.";
         id = "mental_interface";
         cost = 2;
@@ -29385,7 +29386,7 @@ public partial class datum_abductor_gear_reagent_synthesizer : datum_abductor_ge
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:69
     public datum_abductor_gear_reagent_synthesizer()
     {
-        name = "Reagent Synthesizer";
+        name = Tt.datum_abductor_gear_reagent_synthesizer.Text;
         description = "Synthesizes a variety of reagents using proto-matter.";
         id = "reagent_synthesizer";
         cost = 2;
@@ -29407,7 +29408,7 @@ public partial class datum_abductor_gear_shrink_ray : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:77
     public datum_abductor_gear_shrink_ray()
     {
-        name = "Shrink Ray Blaster";
+        name = Tt.datum_abductor_gear_shrink_ray.Text;
         description = "This is a piece of frightening alien tech that enhances the magnetic pull of atoms in a localized space to temporarily make an object shrink. That or it's just space magic. Either way, it shrinks stuff.";
         id = "shrink_ray";
         cost = 2;
@@ -29429,7 +29430,7 @@ public partial class datum_abductor_gear_omnitool : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:86
     public datum_abductor_gear_omnitool()
     {
-        name = "Alien Omnitool";
+        name = Tt.datum_abductor_gear_omnitool.Text;
         description = "A handheld device with an absurd number of integrated tools. Can be used as a convenient tool replacement for either role. Right-click it to switch between medical and hacking toolsets.";
         id = "omnitool";
         cost = 2;
@@ -29451,7 +29452,7 @@ public partial class datum_abductor_gear_cow : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:95
     public datum_abductor_gear_cow()
     {
-        name = "Spare Cow";
+        name = Tt.datum_abductor_gear_cow.Text;
         description = "Delivers a leftover specimen from an earlier abduction operation.";
         id = "cow";
         category = "Miscellaneous Gear";
@@ -29472,7 +29473,7 @@ public partial class datum_abductor_gear_posters : datum_abductor_gear
     // tg: code/modules/antagonists/abductor/equipment/orderable_gear.dm:102
     public datum_abductor_gear_posters()
     {
-        name = "Decorative Posters";
+        name = Tt.datum_abductor_gear_posters.Text;
         description = "Some posters, to decorate the walls of the Mothership (or even the station) with.";
         id = "poster";
         category = "Miscellaneous Gear";
@@ -29534,7 +29535,7 @@ public partial class datum_blobstrain_reagent_blazing_oil
     // tg: code/modules/antagonists/blob/blobstrains/blazing_oil.dm:4
     public datum_blobstrain_reagent_blazing_oil()
     {
-        name = "Blazing Oil";
+        name = Tt.datum_blobstrain_reagent_blazing_oil.Text;
         description = "will do medium-high burn damage ignoring armor, and set targets on fire.";
         effectdesc = "will also release bursts of flame when burnt, but takes damage from water.";
         analyzerdescdamage = "Does medium-high burn damage and sets targets on fire.";
@@ -29555,7 +29556,7 @@ public partial class datum_blobstrain_reagent_cryogenic_poison
     // tg: code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:3
     public datum_blobstrain_reagent_cryogenic_poison()
     {
-        name = "Cryogenic Poison";
+        name = Tt.datum_blobstrain_reagent_cryogenic_poison.Text;
         description = "will inject targets with a freezing poison, applying little impact damage but dealing high damage over time.";
         analyzerdescdamage = "Injects targets with a freezing poison that will gradually solidify the target's internal organs.";
         color = "#8BA6E9";
@@ -29574,7 +29575,7 @@ public partial class datum_blobstrain_reagent_distributed_neurons
     // tg: code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:3
     public datum_blobstrain_reagent_distributed_neurons()
     {
-        name = "Distributed Neurons";
+        name = Tt.datum_blobstrain_reagent_distributed_neurons.Text;
         description = "will do medium-low toxin damage and turns unconscious targets into blob zombies.";
         effectdesc = "will also produce fragile spores when killed.  Spores produced by factories are sentient.";
         shortdesc = "will do medium-low toxin damage and will kill any unconscious targets when attacked.  Spores produced by factories are sentient.";
@@ -29594,7 +29595,7 @@ public partial class datum_blobstrain_reagent_electromagnetic_web
     // tg: code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:3
     public datum_blobstrain_reagent_electromagnetic_web()
     {
-        name = "Electromagnetic Web";
+        name = Tt.datum_blobstrain_reagent_electromagnetic_web.Text;
         color = "#83ECEC";
         complementary_color = "#EC8383";
         description = "will do high burn damage and EMP targets.";
@@ -29612,7 +29613,7 @@ public partial class datum_blobstrain_reagent_energized_jelly
     // tg: code/modules/antagonists/blob/blobstrains/energized_jelly.dm:3
     public datum_blobstrain_reagent_energized_jelly()
     {
-        name = "Energized Jelly";
+        name = Tt.datum_blobstrain_reagent_energized_jelly.Text;
         description = "will cause high stamina and medium oxygen damage, and cause targets to be unable to breathe.";
         effectdesc = "will also conduct electricity, but takes damage from EMPs.";
         analyzerdescdamage = "Does high stamina damage, medium oxygen damage, and prevents targets from breathing.";
@@ -29630,7 +29631,7 @@ public partial class datum_blobstrain_reagent_explosive_lattice
     // tg: code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:3
     public datum_blobstrain_reagent_explosive_lattice()
     {
-        name = "Explosive Lattice";
+        name = Tt.datum_blobstrain_reagent_explosive_lattice.Text;
         description = "will attack with small explosions, dealing a medium mix of brute and burn damage to everyone nearby. Spores explode on death.";
         effectdesc = "will also resist explosions, but takes increased damage from fire and other energy sources.";
         analyzerdescdamage = "Does a medium mix of brute and burn damage in a small explosion around its targets.  Spores explode on death.";
@@ -29650,7 +29651,7 @@ public partial class datum_blobstrain_reagent_networked_fibers
     // tg: code/modules/antagonists/blob/blobstrains/networked_fibers.dm:3
     public datum_blobstrain_reagent_networked_fibers()
     {
-        name = "Networked Fibers";
+        name = Tt.datum_blobstrain_reagent_networked_fibers.Text;
         description = "will do a high mix of brute and burn damage, and will generate resources quicker, but can only expand manually using the core or nodes.";
         shortdesc = "will do a high mix of brute and burn damage.";
         effectdesc = "will move your core or node when manually expanding near it.";
@@ -29670,7 +29671,7 @@ public partial class datum_blobstrain_reagent_pressurized_slime
     // tg: code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:3
     public datum_blobstrain_reagent_pressurized_slime()
     {
-        name = "Pressurized Slime";
+        name = Tt.datum_blobstrain_reagent_pressurized_slime.Text;
         description = "will do low brute and oxygen damage, high stamina damage, and makes tiles under targets very slippery.";
         effectdesc = "will also make tiles slippery near attacked blobs.";
         analyzerdescdamage = "Does low brute and oxygen damage, high stamina damage, and makes tiles under targets very slippery, extinguishing them. Is resistant to brute attacks.";
@@ -29693,7 +29694,7 @@ public partial class datum_blobstrain_reagent_reactive_spines
     // tg: code/modules/antagonists/blob/blobstrains/reactive_spines.dm:3
     public datum_blobstrain_reagent_reactive_spines()
     {
-        name = "Reactive Spines";
+        name = Tt.datum_blobstrain_reagent_reactive_spines.Text;
         description = "will do high brute damage through armor and bio resistance.";
         effectdesc = "will also react when attacked with burn or brute damage, attacking everything in melee range.";
         analyzerdescdamage = "Does high brute damage, ignoring armor and bio resistance.";
@@ -29713,7 +29714,7 @@ public partial class datum_blobstrain_reagent_regenerative_materia
     // tg: code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:3
     public datum_blobstrain_reagent_regenerative_materia()
     {
-        name = "Regenerative Materia";
+        name = Tt.datum_blobstrain_reagent_regenerative_materia.Text;
         description = "will do medium initial toxin damage, injecting a poison which does more toxin damage and makes targets believe they are fully healed. The core regenerates much faster.";
         analyzerdescdamage = "Does medium initial toxin damage, injecting a poison which does more toxin damage and makes targets believe they are fully healed. Core regenerates much faster.";
         color = "#A88FB7";
@@ -29732,7 +29733,7 @@ public partial class datum_blobstrain_reagent_replicating_foam
     // tg: code/modules/antagonists/blob/blobstrains/replicating_foam.dm:2
     public datum_blobstrain_reagent_replicating_foam()
     {
-        name = "Replicating Foam";
+        name = Tt.datum_blobstrain_reagent_replicating_foam.Text;
         description = "will do medium brute damage and occasionally expand again when expanding.";
         shortdesc = "will do medium brute damage.";
         effectdesc = "will also expand when attacked with burn damage, but takes more brute damage.";
@@ -29751,7 +29752,7 @@ public partial class datum_blobstrain_reagent_shifting_fragments
     // tg: code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:3
     public datum_blobstrain_reagent_shifting_fragments()
     {
-        name = "Shifting Fragments";
+        name = Tt.datum_blobstrain_reagent_shifting_fragments.Text;
         description = "will do medium brute damage.";
         effectdesc = "will also cause blob parts to shift away when attacked.";
         analyzerdescdamage = "Does medium brute damage.";
@@ -29769,7 +29770,7 @@ public partial class datum_blobstrain_reagent_synchronous_mesh
     // tg: code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:3
     public datum_blobstrain_reagent_synchronous_mesh()
     {
-        name = "Synchronous Mesh";
+        name = Tt.datum_blobstrain_reagent_synchronous_mesh.Text;
         description = "will do low brute damage, but each blob nearby attacks the target as well with stacking damage.";
         effectdesc = "will also spread damage between each blob near the attacked blob.";
         analyzerdescdamage = "Does low brute damage, increasing for each blob near the target.";
@@ -29789,7 +29790,7 @@ public partial class datum_blobstrain_debris_devourer
     // tg: code/modules/antagonists/blob/blobstrains/debris_devourer.dm:7
     public datum_blobstrain_debris_devourer()
     {
-        name = "Debris Devourer";
+        name = Tt.datum_blobstrain_debris_devourer.Text;
         description = "will launch accumulated debris into targets. Does very low brute damage without debris-launching.";
         analyzerdescdamage = "Does very low brute damage and may grab onto melee weapons.";
         analyzerdesceffect = "Devours loose items left on the station, and releases them when attacking or attacked.";
@@ -29812,7 +29813,7 @@ public partial class datum_blobstrain_multiplex
 [DmPath("/datum/cellular_emporium")]
 public partial class datum_cellular_emporium
 {
-    public string name = "cellular emporium"; // tg: code/modules/antagonists/changeling/cellular_emporium.dm:5
+    public string name = Tt.datum_cellular_emporium.Text; // tg: code/modules/antagonists/changeling/cellular_emporium.dm:5
     public datum_antagonist_changeling changeling; // tg: code/modules/antagonists/changeling/cellular_emporium.dm:7
 }
 
@@ -29820,7 +29821,7 @@ public partial class datum_cellular_emporium
 [DmPath("/datum/changeling_profile")]
 public partial class datum_changeling_profile
 {
-    public string name = "a bug"; // tg: code/modules/antagonists/changeling/changeling.dm:885
+    public string name = Tt.datum_changeling_profile.Text; // tg: code/modules/antagonists/changeling/changeling.dm:885
     public float @protected = 0; // tg: code/modules/antagonists/changeling/changeling.dm:887
     public datum_dna dna; // tg: code/modules/antagonists/changeling/changeling.dm:889
     public DmList name_list; // tg: code/modules/antagonists/changeling/changeling.dm:891
@@ -30312,7 +30313,7 @@ public partial class datum_dream_shared
 [DmPath("/datum/module_picker")]
 public partial class datum_module_picker
 {
-    public string name = "Malfunction Modules Menu"; // tg: code/modules/antagonists/malf_ai/malf_ai_module_picker.dm:3
+    public string name = Tt.datum_module_picker.Text; // tg: code/modules/antagonists/malf_ai/malf_ai_module_picker.dm:3
     public float processing_time = 50; // tg: code/modules/antagonists/malf_ai/malf_ai_module_picker.dm:4
     public DmList possible_modules; // tg: code/modules/antagonists/malf_ai/malf_ai_module_picker.dm:5
 }
@@ -30321,7 +30322,7 @@ public partial class datum_module_picker
 [DmPath("/datum/ai_module")]
 public partial class datum_ai_module
 {
-    public string name = "generic module"; // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:123
+    public string name = Tt.datum_ai_module.Text; // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:123
     public string category = "generic category"; // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:124
     public string description = "generic description"; // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:125
     public object icon = Dm.resource("icons/mob/actions/actions_AI.dmi"); // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:127
@@ -30360,7 +30361,7 @@ public partial class datum_ai_module_malf_destructive_nuke_station : datum_ai_mo
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:161
     public datum_ai_module_malf_destructive_nuke_station()
     {
-        name = "Doomsday Device";
+        name = Tt.datum_ai_module_malf_destructive_nuke_station.Text;
         description = "Activate a weapon that will disintegrate all organic life on the station after a 450 second delay. Can only be used while on the station, will fail if your core is moved off station or destroyed. Obtaining control of the weapon will be easier if Head of Staff office APCs are already under your control.";
         cost = 130;
         one_purchase = 1;
@@ -30385,7 +30386,7 @@ public partial class datum_ai_module_malf_destructive_lockdown : datum_ai_module
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:386
     public datum_ai_module_malf_destructive_lockdown()
     {
-        name = "Hostile Station Lockdown";
+        name = Tt.datum_ai_module_malf_destructive_lockdown.Text;
         description = "Overload the airlock, blast door and fire control networks, locking them down. Caution! This command also electrifies all airlocks. The networks will automatically reset after 90 seconds, briefly opening all doors on the station.";
         cost = 30;
         one_purchase = 1;
@@ -30402,7 +30403,7 @@ public partial class datum_ai_module_malf_destructive_override_machine : datum_a
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:441
     public datum_ai_module_malf_destructive_override_machine()
     {
-        name = "Machine Override";
+        name = Tt.datum_ai_module_malf_destructive_override_machine.Text;
         description = "Overrides a machine's programming, causing it to rise up and attack everyone except other machines. Four uses per purchase.";
         cost = 30;
         power_type = typeof(datum_action_innate_ai_ranged_override_machine);
@@ -30418,7 +30419,7 @@ public partial class datum_ai_module_malf_destructive_destroy_rcd : datum_ai_mod
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:498
     public datum_ai_module_malf_destructive_destroy_rcd()
     {
-        name = "Destroy RCDs";
+        name = Tt.datum_ai_module_malf_destructive_destroy_rcd.Text;
         description = "Send a specialised pulse to detonate all hand-held and exosuit Rapid Construction Devices on the station.";
         cost = 25;
         one_purchase = 1;
@@ -30435,7 +30436,7 @@ public partial class datum_ai_module_malf_destructive_overload_machine : datum_a
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:524
     public datum_ai_module_malf_destructive_overload_machine()
     {
-        name = "Machine Overload";
+        name = Tt.datum_ai_module_malf_destructive_overload_machine.Text;
         description = "Overheats an electrical machine, causing a small explosion and destroying it. Two uses per purchase.";
         cost = 20;
         power_type = typeof(datum_action_innate_ai_ranged_overload_machine);
@@ -30451,7 +30452,7 @@ public partial class datum_ai_module_malf_destructive_blackout : datum_ai_module
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:585
     public datum_ai_module_malf_destructive_blackout()
     {
-        name = "Blackout";
+        name = Tt.datum_ai_module_malf_destructive_blackout.Text;
         description = "Attempts to overload the lighting circuits on the station, destroying some bulbs. Three uses per purchase.";
         cost = 15;
         power_type = typeof(datum_action_innate_ai_blackout);
@@ -30467,7 +30468,7 @@ public partial class datum_ai_module_malf_destructive_megahonk : datum_ai_module
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:619
     public datum_ai_module_malf_destructive_megahonk()
     {
-        name = "Percussive Intercomm Interference";
+        name = Tt.datum_ai_module_malf_destructive_megahonk.Text;
         description = "Emit a debilitatingly percussive auditory blast through the station intercoms. Does not overpower hearing protection. Two uses per purchase.";
         cost = 20;
         power_type = typeof(datum_action_innate_ai_honk);
@@ -30494,7 +30495,7 @@ public partial class datum_ai_module_malf_utility_place_cyborg_transformer : dat
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:652
     public datum_ai_module_malf_utility_place_cyborg_transformer()
     {
-        name = "Robotic Factory (Removes Shunting)";
+        name = Tt.datum_ai_module_malf_utility_place_cyborg_transformer.Text;
         description = "Build a machine anywhere, using expensive nanomachines, that can convert a living human into a loyal cyborg slave when placed inside.";
         cost = 100;
         power_type = typeof(datum_action_innate_ai_place_transformer);
@@ -30510,7 +30511,7 @@ public partial class datum_ai_module_malf_utility_break_air_alarms : datum_ai_mo
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:726
     public datum_ai_module_malf_utility_break_air_alarms()
     {
-        name = "Air Alarm Safety Override";
+        name = Tt.datum_ai_module_malf_utility_break_air_alarms.Text;
         description = "Gives you the ability to disable safeties on all air alarms. This will allow you to use extremely dangerous environmental modes. Anyone can check the air alarm's interface and may be tipped off by their nonfunctionality.";
         one_purchase = 1;
         cost = 50;
@@ -30527,7 +30528,7 @@ public partial class datum_ai_module_malf_utility_break_fire_alarms : datum_ai_m
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:752
     public datum_ai_module_malf_utility_break_fire_alarms()
     {
-        name = "Thermal Sensor Override";
+        name = Tt.datum_ai_module_malf_utility_break_fire_alarms.Text;
         description = "Gives you the ability to override the thermal sensors on all fire alarms. This will remove their ability to scan for fire and thus their ability to alert.";
         one_purchase = 1;
         cost = 25;
@@ -30544,7 +30545,7 @@ public partial class datum_ai_module_malf_utility_emergency_lights : datum_ai_mo
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:783
     public datum_ai_module_malf_utility_emergency_lights()
     {
-        name = "Disable Emergency Lights";
+        name = Tt.datum_ai_module_malf_utility_emergency_lights.Text;
         description = "Cuts emergency lights across the entire station. If power is lost to light fixtures, they will not attempt to fall back on emergency power reserves.";
         cost = 10;
         one_purchase = 1;
@@ -30561,7 +30562,7 @@ public partial class datum_ai_module_malf_utility_reactivate_cameras : datum_ai_
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:810
     public datum_ai_module_malf_utility_reactivate_cameras()
     {
-        name = "Reactivate Camera Network";
+        name = Tt.datum_ai_module_malf_utility_reactivate_cameras.Text;
         description = "Runs a network-wide diagnostic on the camera network, resetting focus and re-routing power to failed cameras. Can be used to repair up to 30 cameras.";
         cost = 10;
         one_purchase = 1;
@@ -30578,7 +30579,7 @@ public partial class datum_ai_module_malf_utility_emag : datum_ai_module_malf_ut
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:1079
     public datum_ai_module_malf_utility_emag()
     {
-        name = "Targeted Safeties Override";
+        name = Tt.datum_ai_module_malf_utility_emag.Text;
         description = "Allows you to disable the safeties of any machinery on the station, provided you can access it.";
         cost = 20;
         power_type = typeof(datum_action_innate_ai_ranged_emag);
@@ -30594,7 +30595,7 @@ public partial class datum_ai_module_malf_utility_core_tilt : datum_ai_module_ma
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:1173
     public datum_ai_module_malf_utility_core_tilt()
     {
-        name = "Rolling Servos";
+        name = Tt.datum_ai_module_malf_utility_core_tilt.Text;
         description = "Allows you to slowly roll around, crushing anything in your way with your bulk.";
         cost = 10;
         one_purchase = 0;
@@ -30611,7 +30612,7 @@ public partial class datum_ai_module_malf_utility_remote_vendor_tilt : datum_ai_
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:1272
     public datum_ai_module_malf_utility_remote_vendor_tilt()
     {
-        name = "Remote vendor tilting";
+        name = Tt.datum_ai_module_malf_utility_remote_vendor_tilt.Text;
         description = "Lets you remotely tip vendors over in any direction.";
         cost = 15;
         one_purchase = 0;
@@ -30639,7 +30640,7 @@ public partial class datum_ai_module_malf_upgrade_upgrade_cameras
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:851
     public datum_ai_module_malf_upgrade_upgrade_cameras()
     {
-        name = "Upgrade Camera Network";
+        name = Tt.datum_ai_module_malf_upgrade_upgrade_cameras.Text;
         description = "Install broad-spectrum scanning and electrical redundancy firmware to the camera network, enabling EMP-proofing and light-amplified X-ray vision. Upgrade is done immediately upon purchase.";
         icon = Dm.resource("icons/obj/machines/camera.dmi");
         icon_state = "xraycamera";
@@ -30657,7 +30658,7 @@ public partial class datum_ai_module_malf_upgrade_upgrade_turrets
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:890
     public datum_ai_module_malf_upgrade_upgrade_turrets()
     {
-        name = "AI Turret Upgrade";
+        name = Tt.datum_ai_module_malf_upgrade_upgrade_turrets.Text;
         description = "Improves the power and health of all AI turrets. This effect is permanent. Upgrade is done immediately upon purchase.";
         icon = Dm.resource("icons/obj/weapons/turrets.dmi");
         icon_state = "standard_off";
@@ -30675,7 +30676,7 @@ public partial class datum_ai_module_malf_upgrade_eavesdrop
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:909
     public datum_ai_module_malf_upgrade_eavesdrop()
     {
-        name = "Enhanced Surveillance";
+        name = Tt.datum_ai_module_malf_upgrade_eavesdrop.Text;
         description = "Via a combination of hidden microphones and lip reading software, you are able to use your cameras to listen in on conversations. Upgrade is done immediately upon purchase.";
         icon = Dm.resource("icons/obj/service/broadcast.dmi");
         icon_state = "microphone";
@@ -30693,7 +30694,7 @@ public partial class datum_ai_module_malf_upgrade_mecha_domination
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:925
     public datum_ai_module_malf_upgrade_mecha_domination()
     {
-        name = "Unlock Mech Domination";
+        name = Tt.datum_ai_module_malf_upgrade_mecha_domination.Text;
         description = "Allows you to hack into a mech's onboard computer, shunting all processes into it and ejecting any occupants. Upgrade is done immediately upon purchase. Do not allow the mech to leave the station's vicinity or allow it to be destroyed. If your core is destroyed, you will be lose connection with the Doomsday Device and the countdown will cease.";
         icon = Dm.resource("icons/mob/rideables/mecha.dmi");
         icon_state = "durand";
@@ -30711,7 +30712,7 @@ public partial class datum_ai_module_malf_upgrade_voice_changer : datum_ai_modul
     // tg: code/modules/antagonists/malf_ai/malf_ai_modules.dm:941
     public datum_ai_module_malf_upgrade_voice_changer()
     {
-        name = "Voice Changer";
+        name = Tt.datum_ai_module_malf_upgrade_voice_changer.Text;
         description = "Allows you to change the AI's voice. Upgrade is active immediately upon purchase.";
         cost = 20;
         one_purchase = 1;
@@ -30728,7 +30729,7 @@ public partial class datum_ai_module_power_apc : datum_ai_module
     // tg: code/modules/mob/living/silicon/ai/ai_actions/remote_power.dm:2
     public datum_ai_module_power_apc()
     {
-        name = "Remote Power";
+        name = Tt.datum_ai_module_power_apc.Text;
         description = "remotely powers an APC from a distance";
         one_purchase = 1;
         power_type = typeof(datum_action_innate_ai_ranged_power_apc);
@@ -30743,7 +30744,7 @@ public partial class datum_species_shadow
     // tg: code/modules/mob/living/carbon/human/species_types/shadowpeople.dm:3
     public datum_species_shadow()
     {
-        name = "Shadow";
+        name = Tt.datum_species_shadow.Text;
         plural_form = "Shadowpeople";
         id = "shadow";
         sexes = 0;
@@ -30774,7 +30775,7 @@ public partial class datum_species_shadow_nightmare
     // tg: code/modules/antagonists/nightmare/nightmare_species.dm:5
     public datum_species_shadow_nightmare()
     {
-        name = "Nightmare";
+        name = Tt.datum_species_shadow_nightmare.Text;
         id = "nightmare";
         examine_limb_id = "shadow";
         changesource_flags = 52;
@@ -30799,7 +30800,7 @@ public partial class datum_species_abductor
     // tg: code/modules/mob/living/carbon/human/species_types/abductors.dm:2
     public datum_species_abductor()
     {
-        name = "Abductor";
+        name = Tt.datum_species_abductor.Text;
         id = "abductor";
         sexes = 0;
         mutanttongue = typeof(obj_item_organ_tongue_abductor);
@@ -30826,7 +30827,7 @@ public partial class datum_species_android
     // tg: code/modules/mob/living/carbon/human/species_types/android.dm:2
     public datum_species_android()
     {
-        name = "Android";
+        name = Tt.datum_species_android.Text;
         id = "android";
         examine_limb_id = "human";
         inherent_biotypes = 20;
@@ -30861,7 +30862,7 @@ public partial class datum_species_human_cerulean
     // tg: code/modules/mob/living/carbon/human/species_types/cerulean.dm:2
     public datum_species_human_cerulean()
     {
-        name = Dm.text("\\improper Cerulean");
+        name = Tt.datum_species_human_cerulean.Text;
         id = "cerulean";
         mutanttongue = typeof(obj_item_organ_tongue_fish);
         mutantlungs = typeof(obj_item_organ_lungs_fish);
@@ -30895,7 +30896,7 @@ public partial class datum_species_human_felinid
     // tg: code/modules/mob/living/carbon/human/species_types/felinid.dm:3
     public datum_species_human_felinid()
     {
-        name = "Felinid";
+        name = Tt.datum_species_human_felinid.Text;
         id = "felinid";
         examine_limb_id = "human";
         mutantbrain = typeof(obj_item_organ_brain_felinid);
@@ -30927,7 +30928,7 @@ public partial class datum_species_human_vampire
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:8
     public datum_species_human_vampire()
     {
-        name = "Vampire";
+        name = Tt.datum_species_human_vampire.Text;
         id = "vampire";
         examine_limb_id = "human";
         inherent_biotypes = 24;
@@ -30956,7 +30957,7 @@ public partial class datum_species_dullahan
     // tg: code/modules/mob/living/carbon/human/species_types/dullahan.dm:2
     public datum_species_dullahan()
     {
-        name = "Dullahan";
+        name = Tt.datum_species_dullahan.Text;
         id = "dullahan";
         examine_limb_id = "human";
         inherent_biotypes = 24;
@@ -30986,7 +30987,7 @@ public partial class datum_species_ethereal
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:2
     public datum_species_ethereal()
     {
-        name = Dm.text("\\improper Ethereal");
+        name = Tt.datum_species_ethereal.Text;
         id = "ethereal";
         meat = typeof(obj_item_food_meat_slab_human_mutant_ethereal);
         mutantlungs = typeof(obj_item_organ_lungs_ethereal);
@@ -31025,7 +31026,7 @@ public partial class datum_species_ethereal_lustrous
     // tg: code/modules/mob/living/carbon/human/species_types/ethereal.dm:121
     public datum_species_ethereal_lustrous()
     {
-        name = "Lustrous";
+        name = Tt.datum_species_ethereal_lustrous.Text;
         id = "lustrous";
         examine_limb_id = "ethereal";
         mutantbrain = typeof(obj_item_organ_brain_lustrous);
@@ -31049,7 +31050,7 @@ public partial class datum_species_fly
     // tg: code/modules/mob/living/carbon/human/species_types/flypeople.dm:2
     public datum_species_fly()
     {
-        name = "Flyperson";
+        name = Tt.datum_species_fly.Text;
         plural_form = "Flypeople";
         id = "fly";
         inherent_biotypes = 49;
@@ -31084,7 +31085,7 @@ public partial class datum_species_spirit
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:3
     public datum_species_spirit()
     {
-        name = "Spirit";
+        name = Tt.datum_species_spirit.Text;
         id = "spirit";
         inherent_biotypes = 520;
         no_equip_flags = 128;
@@ -31120,7 +31121,7 @@ public partial class datum_species_spirit_ghost
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:89
     public datum_species_spirit_ghost()
     {
-        name = "Ghost";
+        name = Tt.datum_species_spirit_ghost.Text;
         id = "ghost";
         changesource_flags = 48;
         halloween_exclusive = 0;
@@ -31146,7 +31147,7 @@ public partial class datum_species_golem
     // tg: code/modules/mob/living/carbon/human/species_types/golems.dm:3
     public datum_species_golem()
     {
-        name = "Golem";
+        name = Tt.datum_species_golem.Text;
         id = "golem";
         mutantheart = null;
         mutantlungs = null;
@@ -31187,7 +31188,7 @@ public partial class datum_species_jelly
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:10
     public datum_species_jelly()
     {
-        name = Dm.text("\\improper Jellyperson");
+        name = Tt.datum_species_jelly.Text;
         plural_form = "Jellypeople";
         id = "jelly";
         examine_limb_id = "jelly";
@@ -31230,7 +31231,7 @@ public partial class datum_species_jelly_slime
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:216
     public datum_species_jelly_slime()
     {
-        name = Dm.text("\\improper Slimeperson");
+        name = Tt.datum_species_jelly_slime.Text;
         plural_form = "Slimepeople";
         id = "slime";
         changesource_flags = 252;
@@ -31258,7 +31259,7 @@ public partial class datum_species_jelly_luminescent
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:521
     public datum_species_jelly_luminescent()
     {
-        name = "Luminescent";
+        name = Tt.datum_species_jelly_luminescent.Text;
         plural_form = null;
         id = "luminescent";
         examine_limb_id = "luminescent";
@@ -31282,7 +31283,7 @@ public partial class datum_species_jelly_stargazer
     // tg: code/modules/mob/living/carbon/human/species_types/jellypeople.dm:711
     public datum_species_jelly_stargazer()
     {
-        name = Dm.text("\\improper Stargazer");
+        name = Tt.datum_species_jelly_stargazer.Text;
         plural_form = null;
         id = "stargazer";
         examine_limb_id = "jelly";
@@ -31296,7 +31297,7 @@ public partial class datum_species_lizard
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:3
     public datum_species_lizard()
     {
-        name = Dm.text("\\improper Lizardperson");
+        name = Tt.datum_species_lizard.Text;
         plural_form = "Lizardfolk";
         id = "lizard";
         inherent_biotypes = 273;
@@ -31337,7 +31338,7 @@ public partial class datum_species_lizard_ashwalker
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:104
     public datum_species_lizard_ashwalker()
     {
-        name = "Ash Walker";
+        name = Tt.datum_species_lizard_ashwalker.Text;
         id = "ashwalker";
         mutantlungs = typeof(obj_item_organ_lungs_lavaland);
         mutantbrain = typeof(obj_item_organ_brain_primitive);
@@ -31366,7 +31367,7 @@ public partial class datum_species_lizard_silverscale
     // tg: code/modules/mob/living/carbon/human/species_types/lizardpeople.dm:143
     public datum_species_lizard_silverscale()
     {
-        name = "Silver Scale";
+        name = Tt.datum_species_lizard_silverscale.Text;
         id = "silverscale";
         inherent_biotypes = 273;
         mutantlungs = null;
@@ -31391,7 +31392,7 @@ public partial class datum_species_monkey
     // tg: code/modules/mob/living/carbon/human/species_types/monkeys.dm:4
     public datum_species_monkey()
     {
-        name = Dm.text("\\improper Monkey");
+        name = Tt.datum_species_monkey.Text;
         id = "monkey";
         mutanttongue = typeof(obj_item_organ_tongue_monkey);
         mutantbrain = typeof(obj_item_organ_brain_primate);
@@ -31427,7 +31428,7 @@ public partial class datum_species_moth
     // tg: code/modules/mob/living/carbon/human/species_types/mothmen.dm:2
     public datum_species_moth()
     {
-        name = Dm.text("\\improper Mothman");
+        name = Tt.datum_species_moth.Text;
         plural_form = "Mothmen";
         id = "moth";
         inherent_biotypes = 49;
@@ -31462,7 +31463,7 @@ public partial class datum_species_mush
     // tg: code/modules/mob/living/carbon/human/species_types/mushpeople.dm:4
     public datum_species_mush()
     {
-        name = "Mushroomperson";
+        name = Tt.datum_species_mush.Text;
         plural_form = "Mushroompeople";
         id = "mush";
         changesource_flags = 112;
@@ -31493,7 +31494,7 @@ public partial class datum_species_plasmaman
     // tg: code/modules/mob/living/carbon/human/species_types/plasmamen.dm:2
     public datum_species_plasmaman()
     {
-        name = Dm.text("\\improper Plasmaman");
+        name = Tt.datum_species_plasmaman.Text;
         plural_form = "Plasmamen";
         id = "plasmaman";
         sexes = 0;
@@ -31536,7 +31537,7 @@ public partial class datum_species_pod
     // tg: code/modules/mob/living/carbon/human/species_types/podpeople.dm:3
     public datum_species_pod()
     {
-        name = Dm.text("\\improper Podperson");
+        name = Tt.datum_species_pod.Text;
         plural_form = "Podpeople";
         id = "pod";
         inherent_biotypes = 1041;
@@ -31575,7 +31576,7 @@ public partial class datum_species_skeleton
     // tg: code/modules/mob/living/carbon/human/species_types/skeletons.dm:3
     public datum_species_skeleton()
     {
-        name = "Spooky Scary Skeleton";
+        name = Tt.datum_species_skeleton.Text;
         id = "skeleton";
         sexes = 0;
         meat = typeof(obj_item_food_meat_slab_human_mutant_skeleton);
@@ -31608,7 +31609,7 @@ public partial class datum_species_snail
     // tg: code/modules/mob/living/carbon/human/species_types/snail.dm:2
     public datum_species_snail()
     {
-        name = Dm.text("\\improper Snailperson");
+        name = Tt.datum_species_snail.Text;
         plural_form = "Snailpeople";
         id = "snail";
         coldmod = 0.5f;
@@ -31637,7 +31638,7 @@ public partial class datum_species_zombie
     // tg: code/modules/mob/living/carbon/human/species_types/zombies.dm:3
     public datum_species_zombie()
     {
-        name = "High-Functioning Zombie";
+        name = Tt.datum_species_zombie.Text;
         id = "zombie";
         changesource_flags = 118;
         mutanttongue = typeof(obj_item_organ_tongue_zombie);
@@ -31648,7 +31649,7 @@ public partial class datum_species_zombie
 [DmPath("/datum/pirate_gang")]
 public partial class datum_pirate_gang
 {
-    public string name = "Space Bugs"; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:20
+    public string name = Tt.datum_pirate_gang.Text; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:20
     public float is_heavy_threat = 0; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:23
     public object ship_name; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:25
     public string ship_template_id = "ERROR"; // tg: code/modules/antagonists/pirate/pirate_gangs.dm:27
@@ -31679,7 +31680,7 @@ public partial class datum_pirate_gang_rogues : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:72
     public datum_pirate_gang_rogues()
     {
-        name = "Rogues";
+        name = Tt.datum_pirate_gang_rogues.Text;
         ship_template_id = "default";
         ship_name_pool = "rogue_names";
         threat_title = "Sector protection offer";
@@ -31706,7 +31707,7 @@ public partial class datum_pirate_gang_silverscales : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:92
     public datum_pirate_gang_silverscales()
     {
-        name = "Silverscales";
+        name = Tt.datum_pirate_gang_silverscales.Text;
         ship_template_id = "silverscale";
         ship_name_pool = "silverscale_names";
         threat_title = "Tribute request";
@@ -31733,7 +31734,7 @@ public partial class datum_pirate_gang_skeletons : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:110
     public datum_pirate_gang_skeletons()
     {
-        name = "Skeleton Pirates";
+        name = Tt.datum_pirate_gang_skeletons.Text;
         is_heavy_threat = 1;
         ship_template_id = "dutchman";
         ship_name_pool = "skeleton_names";
@@ -31761,7 +31762,7 @@ public partial class datum_pirate_gang_interdyne : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:128
     public datum_pirate_gang_interdyne()
     {
-        name = "Restless Ex-Pharmacists";
+        name = Tt.datum_pirate_gang_interdyne.Text;
         is_heavy_threat = 1;
         ship_template_id = "ex_interdyne";
         ship_name_pool = "interdyne_names";
@@ -31790,7 +31791,7 @@ public partial class datum_pirate_gang_grey : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:148
     public datum_pirate_gang_grey()
     {
-        name = "The Grey Tide";
+        name = Tt.datum_pirate_gang_grey.Text;
         ship_template_id = "grey";
         ship_name_pool = "grey_names";
         threat_title = "This is a Robbery";
@@ -31818,7 +31819,7 @@ public partial class datum_pirate_gang_irs : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:167
     public datum_pirate_gang_irs()
     {
-        name = "Space IRS Agents";
+        name = Tt.datum_pirate_gang_irs.Text;
         is_heavy_threat = 1;
         ship_template_id = "irs";
         ship_name_pool = "irs_names";
@@ -31847,7 +31848,7 @@ public partial class datum_pirate_gang_lustrous : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:191
     public datum_pirate_gang_lustrous()
     {
-        name = "Geode Scavengers";
+        name = Tt.datum_pirate_gang_lustrous.Text;
         ship_template_id = "geode";
         ship_name_pool = "geode_names";
         threat_title = "Unusual transmission";
@@ -31875,7 +31876,7 @@ public partial class datum_pirate_gang_medieval : datum_pirate_gang
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:211
     public datum_pirate_gang_medieval()
     {
-        name = "Medieval Warmongers";
+        name = Tt.datum_pirate_gang_medieval.Text;
         is_heavy_threat = 1;
         ship_template_id = "medieval";
         ship_name_pool = "medieval_names";
@@ -31903,7 +31904,7 @@ public partial class datum_pirate_gang_siren
     // tg: code/modules/antagonists/pirate/pirate_gangs.dm:233
     public datum_pirate_gang_siren()
     {
-        name = "Siren Shimai";
+        name = Tt.datum_pirate_gang_siren.Text;
         ship_template_id = "siren";
         ship_name_pool = "siren_names";
         announcement_color = "purple";
@@ -32579,8 +32580,8 @@ public partial class datum_grand_finale_all_access
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/all_access.dm:3
     public datum_grand_finale_all_access()
     {
-        name = "Connection";
-        desc = "The ultimate use of your gathered power! Unlock every single door that they have! Nobody will be able to keep you out now, or anyone else for that matter!";
+        name = Tt.datum_grand_finale_all_access.Text;
+        desc = Tt.datum_grand_finale_all_access__desc.Text;
         icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         icon_state = "knock";
     }
@@ -32593,8 +32594,8 @@ public partial class datum_grand_finale_armageddon
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/armageddon.dm:7
     public datum_grand_finale_armageddon()
     {
-        name = "Annihilation";
-        desc = "This crew have offended you beyond the realm of pranks. Make the ultimate sacrifice to teach them a lesson your elders can really respect. YOU WILL NOT SURVIVE THIS.";
+        name = Tt.datum_grand_finale_armageddon.Text;
+        desc = Tt.datum_grand_finale_armageddon__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "legion_head";
         minimum_time = 54000;
@@ -32611,8 +32612,8 @@ public partial class datum_grand_finale_usurp
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/captaincy.dm:3
     public datum_grand_finale_usurp()
     {
-        name = "Usurpation";
-        desc = "The ultimate use of your gathered power! Rewrite time such that you have been Captain of this station the whole time.";
+        name = Tt.datum_grand_finale_usurp.Text;
+        desc = Tt.datum_grand_finale_usurp__desc.Text;
         icon = Dm.resource("icons/obj/card.dmi");
         icon_state = "card_gold";
     }
@@ -32637,8 +32638,8 @@ public partial class datum_grand_finale_clown
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/clown.dm:3
     public datum_grand_finale_clown()
     {
-        name = "Jubilation";
-        desc = "The ultimate use of your gathered power! Rewrite time so that everyone went to clown college! Now they'll prank each other for you!";
+        name = Tt.datum_grand_finale_clown.Text;
+        desc = Tt.datum_grand_finale_clown__desc.Text;
         icon = Dm.resource("icons/obj/clothing/masks.dmi");
         icon_state = "clown";
         glow_colour = "#ffff0048";
@@ -32652,8 +32653,8 @@ public partial class datum_grand_finale_magic
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:81
     public datum_grand_finale_magic()
     {
-        name = "Evolution";
-        desc = "The ultimate use of your gathered power! Give the crew their own magic, they'll surely realise that right and wrong have no meaning when you hold ultimate power!";
+        name = Tt.datum_grand_finale_magic.Text;
+        desc = Tt.datum_grand_finale_magic__desc.Text;
         icon = Dm.resource("icons/obj/scrolls.dmi");
         icon_state = "scroll";
     }
@@ -32666,8 +32667,8 @@ public partial class datum_grand_finale_immortality
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:11
     public datum_grand_finale_immortality()
     {
-        name = "Perpetuation";
-        desc = "The ultimate use of your gathered power! Share with the crew the gift, or curse, of eternal life! And why not just the crew? How about their pets too? And any other animals around here! What if nobody died ever again!?";
+        name = Tt.datum_grand_finale_immortality.Text;
+        desc = Tt.datum_grand_finale_immortality__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         icon_state = "asclepius_active";
         glow_colour = "#20e28e";
@@ -32684,8 +32685,8 @@ public partial class datum_grand_finale_midas
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/midas.dm:3
     public datum_grand_finale_midas()
     {
-        name = "Transformation";
-        desc = "The ultimate use of your gathered power! Turn their precious station into something much MORE precious, materially speaking!";
+        name = Tt.datum_grand_finale_midas.Text;
+        desc = Tt.datum_grand_finale_midas__desc.Text;
         icon = Dm.resource("icons/obj/stack_objects.dmi");
         icon_state = "sheet-gold_2";
         glow_colour = "#dbdd4c48";
@@ -32696,7 +32697,7 @@ public partial class datum_grand_finale_midas
 [DmPath("/datum/human_appearance_profile")]
 public partial class datum_human_appearance_profile
 {
-    public string name = "human"; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:79
+    public string name = Tt.datum_human_appearance_profile.Text; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:79
     public datum_dna dna; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:81
     public object age; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:83
     public object physique; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:85
@@ -32752,7 +32753,7 @@ public partial class datum_icon_transformer : datum
 [DmPath("/datum/asset_transport"), DmGeneratedOnly, DmInert]
 public partial class datum_asset_transport : datum
 {
-    public string name = "Simple browse_rsc asset transport"; // tg: code/modules/asset_cache/transports/asset_transport.dm:4
+    public string name = Tt.datum_asset_transport.Text; // tg: code/modules/asset_cache/transports/asset_transport.dm:4
     public float dont_mutate_filenames = 0; // tg: code/modules/asset_cache/transports/asset_transport.dm:9
 }
 
@@ -32763,7 +32764,7 @@ public partial class datum_asset_transport_webroot : datum_asset_transport
     // tg: code/modules/asset_cache/transports/webroot_transport.dm:3
     public datum_asset_transport_webroot()
     {
-        name = "CDN Webroot asset transport";
+        name = Tt.datum_asset_transport_webroot.Text;
     }
 }
 
@@ -32817,7 +32818,7 @@ public partial class datum_excited_group
 [DmPath("/datum/gas_reaction"), DmGeneratedOnly]
 public partial class datum_gas_reaction : datum
 {
-    public string name = "reaction"; // tg: code/modules/atmospherics/gasmixtures/reactions.dm:45
+    public string name = Tt.datum_gas_reaction.Text; // tg: code/modules/atmospherics/gasmixtures/reactions.dm:45
     public object desc; // tg: code/modules/atmospherics/gasmixtures/reactions.dm:47
     public string id = "r"; // tg: code/modules/atmospherics/gasmixtures/reactions.dm:49
     public DmList requirements; // tg: code/modules/atmospherics/gasmixtures/reactions.dm:56
@@ -32854,9 +32855,9 @@ public partial class datum_gas_reaction_standard_water_vapor
     public datum_gas_reaction_standard_water_vapor()
     {
         priority_group = 3;
-        name = "Water Vapor Condensation";
+        name = Tt.datum_gas_reaction_standard_water_vapor.Text;
         id = "vapor";
-        desc = "Water Vapor condensation that may make things slippery.";
+        desc = Tt.datum_gas_reaction_standard_water_vapor__desc.Text;
     }
 }
 
@@ -32868,9 +32869,9 @@ public partial class datum_gas_reaction_standard_miaster
     public datum_gas_reaction_standard_miaster()
     {
         priority_group = 3;
-        name = "Dry Heat Sterilization";
+        name = Tt.datum_gas_reaction_standard_miaster.Text;
         id = "sterilization";
-        desc = "Pathogens cannot survive in a hot environment. Miasma decomposes on high temperature.";
+        desc = Tt.datum_gas_reaction_standard_miaster__desc.Text;
     }
 }
 
@@ -32882,10 +32883,10 @@ public partial class datum_gas_reaction_standard_plasmafire
     public datum_gas_reaction_standard_plasmafire()
     {
         priority_group = 4;
-        name = "Plasma Combustion";
+        name = Tt.datum_gas_reaction_standard_plasmafire.Text;
         id = "plasmafire";
         expands_hotspot = 1;
-        desc = "Combustion of Oxygen and Plasma. Produces Carbon Dioxide and Water Vapor, and potentially even Tritium if the mixture is rich enough in Plasma.";
+        desc = Tt.datum_gas_reaction_standard_plasmafire__desc.Text;
     }
 }
 
@@ -32897,10 +32898,10 @@ public partial class datum_gas_reaction_standard_h2fire
     public datum_gas_reaction_standard_h2fire()
     {
         priority_group = 4;
-        name = "Hydrogen Combustion";
+        name = Tt.datum_gas_reaction_standard_h2fire.Text;
         id = "h2fire";
         expands_hotspot = 1;
-        desc = "Combustion of Hydrogen with Oxygen. May be extremely fast and energetic, if a few conditions are fulfilled.";
+        desc = Tt.datum_gas_reaction_standard_h2fire__desc.Text;
     }
 }
 
@@ -32912,10 +32913,10 @@ public partial class datum_gas_reaction_standard_tritfire
     public datum_gas_reaction_standard_tritfire()
     {
         priority_group = 4;
-        name = "Tritium Combustion";
+        name = Tt.datum_gas_reaction_standard_tritfire.Text;
         id = "tritfire";
         expands_hotspot = 1;
-        desc = "Combustion of Tritium with Oxygen. May be extremely fast and energetic, if a few conditions are fulfilled.";
+        desc = Tt.datum_gas_reaction_standard_tritfire__desc.Text;
     }
 }
 
@@ -32927,10 +32928,10 @@ public partial class datum_gas_reaction_standard_freonfire
     public datum_gas_reaction_standard_freonfire()
     {
         priority_group = 4;
-        name = "Freon Combustion";
+        name = Tt.datum_gas_reaction_standard_freonfire.Text;
         id = "freonfire";
         expands_hotspot = 1;
-        desc = "Reaction between Oxygen and Freon that consumes a huge amount of energy, cooling the atmosphere significantly. May produce \"hot ice\".";
+        desc = Tt.datum_gas_reaction_standard_freonfire__desc.Text;
     }
 }
 
@@ -32942,9 +32943,9 @@ public partial class datum_gas_reaction_standard_nitrousformation
     public datum_gas_reaction_standard_nitrousformation()
     {
         priority_group = 2;
-        name = "Nitrous Oxide Formation";
+        name = Tt.datum_gas_reaction_standard_nitrousformation.Text;
         id = "nitrousformation";
-        desc = "Production of Nitrous Oxide with BZ as a catalyst.";
+        desc = Tt.datum_gas_reaction_standard_nitrousformation__desc.Text;
     }
 }
 
@@ -32956,9 +32957,9 @@ public partial class datum_gas_reaction_standard_nitrous_decomp
     public datum_gas_reaction_standard_nitrous_decomp()
     {
         priority_group = 3;
-        name = "Nitrous Oxide Decomposition";
+        name = Tt.datum_gas_reaction_standard_nitrous_decomp.Text;
         id = "nitrous_decomp";
-        desc = "Decomposition of Nitrous Oxide under high temperature.";
+        desc = Tt.datum_gas_reaction_standard_nitrous_decomp__desc.Text;
     }
 }
 
@@ -32970,9 +32971,9 @@ public partial class datum_gas_reaction_standard_bzformation
     public datum_gas_reaction_standard_bzformation()
     {
         priority_group = 2;
-        name = "BZ Gas Formation";
+        name = Tt.datum_gas_reaction_standard_bzformation.Text;
         id = "bzformation";
-        desc = "Production of BZ using Plasma and Nitrous Oxide.";
+        desc = Tt.datum_gas_reaction_standard_bzformation__desc.Text;
     }
 }
 
@@ -32984,9 +32985,9 @@ public partial class datum_gas_reaction_standard_pluox_formation
     public datum_gas_reaction_standard_pluox_formation()
     {
         priority_group = 2;
-        name = "Pluoxium Formation";
+        name = Tt.datum_gas_reaction_standard_pluox_formation.Text;
         id = "pluox_formation";
-        desc = "Alternate Production method for Pluoxium which uses Tritium.";
+        desc = Tt.datum_gas_reaction_standard_pluox_formation__desc.Text;
     }
 }
 
@@ -32998,9 +32999,9 @@ public partial class datum_gas_reaction_standard_nitrium_formation
     public datum_gas_reaction_standard_nitrium_formation()
     {
         priority_group = 2;
-        name = "Nitrium Formation";
+        name = Tt.datum_gas_reaction_standard_nitrium_formation.Text;
         id = "nitrium_formation";
-        desc = "Production of Nitrium from BZ, Tritium, and Nitrogen.";
+        desc = Tt.datum_gas_reaction_standard_nitrium_formation__desc.Text;
     }
 }
 
@@ -33012,9 +33013,9 @@ public partial class datum_gas_reaction_standard_nitrium_decomposition
     public datum_gas_reaction_standard_nitrium_decomposition()
     {
         priority_group = 1;
-        name = "Nitrium Decomposition";
+        name = Tt.datum_gas_reaction_standard_nitrium_decomposition.Text;
         id = "nitrium_decomp";
-        desc = "Decomposition of Nitrium when exposed to Oxygen under normal temperatures.";
+        desc = Tt.datum_gas_reaction_standard_nitrium_decomposition__desc.Text;
     }
 }
 
@@ -33026,9 +33027,9 @@ public partial class datum_gas_reaction_standard_freonformation
     public datum_gas_reaction_standard_freonformation()
     {
         priority_group = 2;
-        name = "Freon Formation";
+        name = Tt.datum_gas_reaction_standard_freonformation.Text;
         id = "freonformation";
-        desc = "Production of Freon using Plasma, Carbon Dioxide, and BZ under high temperature.";
+        desc = Tt.datum_gas_reaction_standard_freonformation__desc.Text;
     }
 }
 
@@ -33040,9 +33041,9 @@ public partial class datum_gas_reaction_standard_nobliumformation
     public datum_gas_reaction_standard_nobliumformation()
     {
         priority_group = 2;
-        name = "Hyper-Noblium Condensation";
+        name = Tt.datum_gas_reaction_standard_nobliumformation.Text;
         id = "nobformation";
-        desc = "Production of Hyper-Noblium from Nitrogen and Tritium under very low temperatures. Extremely energetic.";
+        desc = Tt.datum_gas_reaction_standard_nobliumformation__desc.Text;
     }
 }
 
@@ -33054,9 +33055,9 @@ public partial class datum_gas_reaction_standard_halon_o2removal
     public datum_gas_reaction_standard_halon_o2removal()
     {
         priority_group = 1;
-        name = "Halon Oxygen Absorption";
+        name = Tt.datum_gas_reaction_standard_halon_o2removal.Text;
         id = "halon_o2removal";
-        desc = "Halon interaction with Oxygen that can be used to snuff fires out.";
+        desc = Tt.datum_gas_reaction_standard_halon_o2removal__desc.Text;
     }
 }
 
@@ -33068,9 +33069,9 @@ public partial class datum_gas_reaction_standard_healium_formation
     public datum_gas_reaction_standard_healium_formation()
     {
         priority_group = 2;
-        name = "Healium Formation";
+        name = Tt.datum_gas_reaction_standard_healium_formation.Text;
         id = "healium_formation";
-        desc = "Production of Healium using BZ and Freon.";
+        desc = Tt.datum_gas_reaction_standard_healium_formation__desc.Text;
     }
 }
 
@@ -33082,9 +33083,9 @@ public partial class datum_gas_reaction_standard_zauker_formation
     public datum_gas_reaction_standard_zauker_formation()
     {
         priority_group = 2;
-        name = "Zauker Formation";
+        name = Tt.datum_gas_reaction_standard_zauker_formation.Text;
         id = "zauker_formation";
-        desc = "Production of Zauker using Hyper-Noblium and Nitrium under very high temperatures.";
+        desc = Tt.datum_gas_reaction_standard_zauker_formation__desc.Text;
     }
 }
 
@@ -33096,9 +33097,9 @@ public partial class datum_gas_reaction_standard_zauker_decomp
     public datum_gas_reaction_standard_zauker_decomp()
     {
         priority_group = 3;
-        name = "Zauker Decomposition";
+        name = Tt.datum_gas_reaction_standard_zauker_decomp.Text;
         id = "zauker_decomp";
-        desc = "Decomposition of Zauker when exposed to Nitrogen.";
+        desc = Tt.datum_gas_reaction_standard_zauker_decomp__desc.Text;
     }
 }
 
@@ -33110,9 +33111,9 @@ public partial class datum_gas_reaction_standard_proto_nitrate_formation
     public datum_gas_reaction_standard_proto_nitrate_formation()
     {
         priority_group = 2;
-        name = "Proto-Nitrate Formation";
+        name = Tt.datum_gas_reaction_standard_proto_nitrate_formation.Text;
         id = "proto_nitrate_formation";
-        desc = "Production of Proto-Nitrate from Pluoxium and Hydrogen under high temperatures.";
+        desc = Tt.datum_gas_reaction_standard_proto_nitrate_formation__desc.Text;
     }
 }
 
@@ -33124,9 +33125,9 @@ public partial class datum_gas_reaction_standard_proto_nitrate_hydrogen_response
     public datum_gas_reaction_standard_proto_nitrate_hydrogen_response()
     {
         priority_group = 1;
-        name = "Proto-Nitrate Hydrogen Response";
+        name = Tt.datum_gas_reaction_standard_proto_nitrate_hydrogen_response.Text;
         id = "proto_nitrate_hydrogen_response";
-        desc = "Conversion of Hydrogen into Proto-Nitrate.";
+        desc = Tt.datum_gas_reaction_standard_proto_nitrate_hydrogen_response__desc.Text;
     }
 }
 
@@ -33138,9 +33139,9 @@ public partial class datum_gas_reaction_standard_proto_nitrate_tritium_response
     public datum_gas_reaction_standard_proto_nitrate_tritium_response()
     {
         priority_group = 1;
-        name = "Proto-Nitrate Tritium Response";
+        name = Tt.datum_gas_reaction_standard_proto_nitrate_tritium_response.Text;
         id = "proto_nitrate_tritium_response";
-        desc = "Conversion of Tritium into Hydrogen that consumes a small amount of Proto-Nitrate.";
+        desc = Tt.datum_gas_reaction_standard_proto_nitrate_tritium_response__desc.Text;
     }
 }
 
@@ -33152,9 +33153,9 @@ public partial class datum_gas_reaction_standard_proto_nitrate_bz_response
     public datum_gas_reaction_standard_proto_nitrate_bz_response()
     {
         priority_group = 1;
-        name = "Proto-Nitrate BZ Response";
+        name = Tt.datum_gas_reaction_standard_proto_nitrate_bz_response.Text;
         id = "proto_nitrate_bz_response";
-        desc = "Breakdown of BZ into Nitrogen, Helium, and Plasma by Proto-Nitrate under low temperatures.";
+        desc = Tt.datum_gas_reaction_standard_proto_nitrate_bz_response__desc.Text;
     }
 }
 
@@ -33166,9 +33167,9 @@ public partial class datum_gas_reaction_standard_antinoblium_replication
     public datum_gas_reaction_standard_antinoblium_replication()
     {
         priority_group = 2;
-        name = "Anti-Noblium Replication";
+        name = Tt.datum_gas_reaction_standard_antinoblium_replication.Text;
         id = "antinoblium_replication";
-        desc = "Anti-Noblium breaks down all gases into more of itself.";
+        desc = Tt.datum_gas_reaction_standard_antinoblium_replication__desc.Text;
     }
 }
 
@@ -33190,9 +33191,9 @@ public partial class datum_gas_reaction_electrolyzer_h2o_conversion
     // tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:52
     public datum_gas_reaction_electrolyzer_h2o_conversion()
     {
-        name = "H2O Conversion";
+        name = Tt.datum_gas_reaction_electrolyzer_h2o_conversion.Text;
         id = "h2o_conversion";
-        desc = "Conversion of H2O into H2 and O2.";
+        desc = Tt.datum_gas_reaction_electrolyzer_h2o_conversion__desc.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:55
@@ -33211,9 +33212,9 @@ public partial class datum_gas_reaction_electrolyzer_nob_conversion
     // tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:77
     public datum_gas_reaction_electrolyzer_nob_conversion()
     {
-        name = "Hyper-Noblium Conversion";
+        name = Tt.datum_gas_reaction_electrolyzer_nob_conversion.Text;
         id = "nob_conversion";
-        desc = "Conversion of Hyper-Noblium into Anti-Noblium.";
+        desc = Tt.datum_gas_reaction_electrolyzer_nob_conversion__desc.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:80
@@ -33232,9 +33233,9 @@ public partial class datum_gas_reaction_electrolyzer_halon_generation
     // tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:111
     public datum_gas_reaction_electrolyzer_halon_generation()
     {
-        name = "Halon Generation";
+        name = Tt.datum_gas_reaction_electrolyzer_halon_generation.Text;
         id = "halon_generation";
-        desc = "Production of halon from the electrolysis of BZ.";
+        desc = Tt.datum_gas_reaction_electrolyzer_halon_generation__desc.Text;
     }
 
     // tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:114
@@ -33278,8 +33279,8 @@ public partial class datum_air_alarm_mode_filtering
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:35
     public datum_air_alarm_mode_filtering()
     {
-        name = "Filtering";
-        desc = "Scrubs out contaminants";
+        name = Tt.datum_air_alarm_mode_filtering.Text;
+        desc = Tt.datum_air_alarm_mode_filtering__desc.Text;
         danger = 0;
     }
 }
@@ -33291,8 +33292,8 @@ public partial class datum_air_alarm_mode_contaminated
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:54
     public datum_air_alarm_mode_contaminated()
     {
-        name = "Contaminated";
-        desc = "Scrubs out ALL contaminants quickly";
+        name = Tt.datum_air_alarm_mode_contaminated.Text;
+        desc = Tt.datum_air_alarm_mode_contaminated__desc.Text;
         danger = 0;
     }
 }
@@ -33304,8 +33305,8 @@ public partial class datum_air_alarm_mode_draught
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:75
     public datum_air_alarm_mode_draught()
     {
-        name = "Draught";
-        desc = "Siphons out air while replacing";
+        name = Tt.datum_air_alarm_mode_draught.Text;
+        desc = Tt.datum_air_alarm_mode_draught__desc.Text;
         danger = 0;
     }
 }
@@ -33317,8 +33318,8 @@ public partial class datum_air_alarm_mode_refill
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:93
     public datum_air_alarm_mode_refill()
     {
-        name = "Refill";
-        desc = "Triple vent output";
+        name = Tt.datum_air_alarm_mode_refill.Text;
+        desc = Tt.datum_air_alarm_mode_refill__desc.Text;
         danger = 1;
     }
 }
@@ -33330,8 +33331,8 @@ public partial class datum_air_alarm_mode_cycle
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:113
     public datum_air_alarm_mode_cycle()
     {
-        name = "Cycle";
-        desc = "Siphons air before replacing";
+        name = Tt.datum_air_alarm_mode_cycle.Text;
+        desc = Tt.datum_air_alarm_mode_cycle__desc.Text;
         danger = 1;
     }
 }
@@ -33343,8 +33344,8 @@ public partial class datum_air_alarm_mode_siphon
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:148
     public datum_air_alarm_mode_siphon()
     {
-        name = "Siphon";
-        desc = "Siphons air out of the room";
+        name = Tt.datum_air_alarm_mode_siphon.Text;
+        desc = Tt.datum_air_alarm_mode_siphon__desc.Text;
         danger = 1;
     }
 }
@@ -33356,8 +33357,8 @@ public partial class datum_air_alarm_mode_panic_siphon
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:163
     public datum_air_alarm_mode_panic_siphon()
     {
-        name = "Panic Siphon";
-        desc = "Siphons air out of the room quickly";
+        name = Tt.datum_air_alarm_mode_panic_siphon.Text;
+        desc = Tt.datum_air_alarm_mode_panic_siphon__desc.Text;
         danger = 1;
     }
 }
@@ -33369,8 +33370,8 @@ public partial class datum_air_alarm_mode_off
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:178
     public datum_air_alarm_mode_off()
     {
-        name = "Off";
-        desc = "Shuts off vents and scrubbers";
+        name = Tt.datum_air_alarm_mode_off.Text;
+        desc = Tt.datum_air_alarm_mode_off__desc.Text;
         danger = 0;
     }
 }
@@ -33382,8 +33383,8 @@ public partial class datum_air_alarm_mode_flood
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:192
     public datum_air_alarm_mode_flood()
     {
-        name = "Flood";
-        desc = "Shuts off scrubbers and opens vents";
+        name = Tt.datum_air_alarm_mode_flood.Text;
+        desc = Tt.datum_air_alarm_mode_flood__desc.Text;
         danger = 1;
         emag = 1;
     }
@@ -33396,8 +33397,8 @@ public partial class datum_air_alarm_mode_vent_siphon
     // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:210
     public datum_air_alarm_mode_vent_siphon()
     {
-        name = "Vent siphon";
-        desc = "Disables scrubbers and turns vents to siphon";
+        name = Tt.datum_air_alarm_mode_vent_siphon.Text;
+        desc = Tt.datum_air_alarm_mode_vent_siphon__desc.Text;
         danger = 1;
         emag = 1;
     }
@@ -33544,7 +33545,7 @@ public partial class datum_tlv_kitchen_temperature : datum_tlv
 public partial class datum_hfr_fuel
 {
     public string id = ""; // tg: code/modules/atmospherics/machinery/components/fusion/hfr_fuel_datums.dm:16
-    public string name = ""; // tg: code/modules/atmospherics/machinery/components/fusion/hfr_fuel_datums.dm:18
+    public string name = Tt.datum_hfr_fuel.Text; // tg: code/modules/atmospherics/machinery/components/fusion/hfr_fuel_datums.dm:18
     public float negative_temperature_multiplier = 1; // tg: code/modules/atmospherics/machinery/components/fusion/hfr_fuel_datums.dm:20
     public float positive_temperature_multiplier = 1; // tg: code/modules/atmospherics/machinery/components/fusion/hfr_fuel_datums.dm:22
     public float energy_concentration_multiplier = 1; // tg: code/modules/atmospherics/machinery/components/fusion/hfr_fuel_datums.dm:24
@@ -33574,7 +33575,7 @@ public partial class datum_hfr_fuel_plasma_oxy_fuel : datum_hfr_fuel
     public datum_hfr_fuel_plasma_oxy_fuel()
     {
         id = "plasma_o2_fuel";
-        name = "Plasma + Oxygen fuel";
+        name = Tt.datum_hfr_fuel_plasma_oxy_fuel.Text;
         negative_temperature_multiplier = 2.5f;
         positive_temperature_multiplier = 0.1f;
         energy_concentration_multiplier = 10;
@@ -33602,7 +33603,7 @@ public partial class datum_hfr_fuel_hydrogen_oxy_fuel : datum_hfr_fuel
     public datum_hfr_fuel_hydrogen_oxy_fuel()
     {
         id = "h2_o2_fuel";
-        name = "Hydrogen + Oxygen fuel";
+        name = Tt.datum_hfr_fuel_hydrogen_oxy_fuel.Text;
         negative_temperature_multiplier = 2;
         positive_temperature_multiplier = 0.6f;
         energy_concentration_multiplier = 3;
@@ -33630,7 +33631,7 @@ public partial class datum_hfr_fuel_tritium_oxy_fuel : datum_hfr_fuel
     public datum_hfr_fuel_tritium_oxy_fuel()
     {
         id = "t2_o2_fuel";
-        name = "Tritium + Oxygen fuel";
+        name = Tt.datum_hfr_fuel_tritium_oxy_fuel.Text;
         negative_temperature_multiplier = 2.1f;
         positive_temperature_multiplier = 0.5f;
         energy_concentration_multiplier = 2;
@@ -33658,7 +33659,7 @@ public partial class datum_hfr_fuel_hydrogen_tritium_fuel : datum_hfr_fuel
     public datum_hfr_fuel_hydrogen_tritium_fuel()
     {
         id = "h2_t2_fuel";
-        name = "Hydrogen + Tritium fuel";
+        name = Tt.datum_hfr_fuel_hydrogen_tritium_fuel.Text;
         negative_temperature_multiplier = 1;
         positive_temperature_multiplier = 1;
         energy_concentration_multiplier = 1;
@@ -33686,7 +33687,7 @@ public partial class datum_hfr_fuel_hypernob_hydrogen_fuel : datum_hfr_fuel
     public datum_hfr_fuel_hypernob_hydrogen_fuel()
     {
         id = "hypernob_hydrogen_fuel";
-        name = "Hyper-Noblium + Hydrogen fuel";
+        name = Tt.datum_hfr_fuel_hypernob_hydrogen_fuel.Text;
         negative_temperature_multiplier = 0.2f;
         positive_temperature_multiplier = 2.2f;
         energy_concentration_multiplier = 0.2f;
@@ -33714,7 +33715,7 @@ public partial class datum_hfr_fuel_hypernob_trit_fuel : datum_hfr_fuel
     public datum_hfr_fuel_hypernob_trit_fuel()
     {
         id = "hypernob_trit_fuel";
-        name = "Hyper-Noblium + Tritium fuel";
+        name = Tt.datum_hfr_fuel_hypernob_trit_fuel.Text;
         negative_temperature_multiplier = 0.1f;
         positive_temperature_multiplier = 2.5f;
         energy_concentration_multiplier = 0.1f;
@@ -33742,7 +33743,7 @@ public partial class datum_hfr_fuel_hypernob_antinob_fuel : datum_hfr_fuel
     public datum_hfr_fuel_hypernob_antinob_fuel()
     {
         id = "hypernob_antinob_fuel";
-        name = "Hyper-Noblium + Anti-Noblium fuel";
+        name = Tt.datum_hfr_fuel_hypernob_antinob_fuel.Text;
         negative_temperature_multiplier = 0.01f;
         positive_temperature_multiplier = 3.5f;
         energy_concentration_multiplier = 2;
@@ -33768,7 +33769,7 @@ public partial class datum_gas_recipe : datum
 {
     public string id = ""; // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:16
     public string machine_type = ""; // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:18
-    public string name = ""; // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:20
+    public string name = Tt.datum_gas_recipe.Text; // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:20
     public float min_temp = 2.7f; // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:22
     public float max_temp = 1E+31f; // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:24
     public float energy_release = 0; // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:29
@@ -33796,7 +33797,7 @@ public partial class datum_gas_recipe_crystallizer_hypern_crystalium : datum_gas
     public datum_gas_recipe_crystallizer_hypern_crystalium()
     {
         id = "hyper_crystalium";
-        name = "Hyper-Noblium Crystal";
+        name = Tt.datum_gas_recipe_crystallizer_hypern_crystalium.Text;
         min_temp = 3;
         max_temp = 250;
         energy_release = -250000;
@@ -33819,7 +33820,7 @@ public partial class datum_gas_recipe_crystallizer_metallic_hydrogen : datum_gas
     public datum_gas_recipe_crystallizer_metallic_hydrogen()
     {
         id = "metal_h";
-        name = "Metallic Hydrogen";
+        name = Tt.datum_gas_recipe_crystallizer_metallic_hydrogen.Text;
         min_temp = 50000;
         max_temp = 150000;
         energy_release = -2500000;
@@ -33842,7 +33843,7 @@ public partial class datum_gas_recipe_crystallizer_healium_grenade : datum_gas_r
     public datum_gas_recipe_crystallizer_healium_grenade()
     {
         id = "healium_g";
-        name = "Healium Crystal";
+        name = Tt.datum_gas_recipe_crystallizer_healium_grenade.Text;
         min_temp = 200;
         max_temp = 400;
         energy_release = -2000000;
@@ -33865,7 +33866,7 @@ public partial class datum_gas_recipe_crystallizer_proto_nitrate_grenade : datum
     public datum_gas_recipe_crystallizer_proto_nitrate_grenade()
     {
         id = "proto_nitrate_g";
-        name = "Proto-Nitrate Crystal";
+        name = Tt.datum_gas_recipe_crystallizer_proto_nitrate_grenade.Text;
         min_temp = 200;
         max_temp = 400;
         energy_release = 1500000;
@@ -33888,7 +33889,7 @@ public partial class datum_gas_recipe_crystallizer_hot_ice : datum_gas_recipe_cr
     public datum_gas_recipe_crystallizer_hot_ice()
     {
         id = "hot_ice";
-        name = "Hot Ice";
+        name = Tt.datum_gas_recipe_crystallizer_hot_ice.Text;
         min_temp = 15;
         max_temp = 35;
         energy_release = -3000000;
@@ -33911,7 +33912,7 @@ public partial class datum_gas_recipe_crystallizer_ammonia_crystal : datum_gas_r
     public datum_gas_recipe_crystallizer_ammonia_crystal()
     {
         id = "ammonia_crystal";
-        name = "Ammonia Crystal";
+        name = Tt.datum_gas_recipe_crystallizer_ammonia_crystal.Text;
         min_temp = 200;
         max_temp = 240;
         energy_release = 950000;
@@ -33934,7 +33935,7 @@ public partial class datum_gas_recipe_crystallizer_shard : datum_gas_recipe_crys
     public datum_gas_recipe_crystallizer_shard()
     {
         id = "crystal_shard";
-        name = "Supermatter Crystal Shard";
+        name = Tt.datum_gas_recipe_crystallizer_shard.Text;
         min_temp = 10;
         max_temp = 20;
         energy_release = 3500000;
@@ -33958,7 +33959,7 @@ public partial class datum_gas_recipe_crystallizer_n2o_crystal : datum_gas_recip
     public datum_gas_recipe_crystallizer_n2o_crystal()
     {
         id = "n2o_crystal";
-        name = "Nitrous Oxide Crystal";
+        name = Tt.datum_gas_recipe_crystallizer_n2o_crystal.Text;
         min_temp = 50;
         max_temp = 350;
         energy_release = 3500000;
@@ -33981,7 +33982,7 @@ public partial class datum_gas_recipe_crystallizer_diamond : datum_gas_recipe_cr
     public datum_gas_recipe_crystallizer_diamond()
     {
         id = "diamond";
-        name = "Diamond";
+        name = Tt.datum_gas_recipe_crystallizer_diamond.Text;
         min_temp = 10000;
         max_temp = 30000;
         energy_release = 9500000;
@@ -34004,7 +34005,7 @@ public partial class datum_gas_recipe_crystallizer_plasma_sheet : datum_gas_reci
     public datum_gas_recipe_crystallizer_plasma_sheet()
     {
         id = "plasma_sheet";
-        name = "Solidified Plasma";
+        name = Tt.datum_gas_recipe_crystallizer_plasma_sheet.Text;
         min_temp = 10;
         max_temp = 20;
         energy_release = 3500000;
@@ -34027,7 +34028,7 @@ public partial class datum_gas_recipe_crystallizer_crystal_cell : datum_gas_reci
     public datum_gas_recipe_crystallizer_crystal_cell()
     {
         id = "crystal_cell";
-        name = "Crystal Cell";
+        name = Tt.datum_gas_recipe_crystallizer_crystal_cell.Text;
         min_temp = 50;
         max_temp = 90;
         energy_release = -800000;
@@ -34050,7 +34051,7 @@ public partial class datum_gas_recipe_crystallizer_zaukerite : datum_gas_recipe_
     public datum_gas_recipe_crystallizer_zaukerite()
     {
         id = "zaukerite";
-        name = "Solidified Zauker";
+        name = Tt.datum_gas_recipe_crystallizer_zaukerite.Text;
         min_temp = 5;
         max_temp = 20;
         energy_release = 2900000;
@@ -34073,7 +34074,7 @@ public partial class datum_gas_recipe_crystallizer_fuel_pellet : datum_gas_recip
     public datum_gas_recipe_crystallizer_fuel_pellet()
     {
         id = "fuel_basic";
-        name = "Standard Fuel Pellet";
+        name = Tt.datum_gas_recipe_crystallizer_fuel_pellet.Text;
         energy_release = -6000000;
     }
 
@@ -34094,7 +34095,7 @@ public partial class datum_gas_recipe_crystallizer_fuel_pellet_advanced : datum_
     public datum_gas_recipe_crystallizer_fuel_pellet_advanced()
     {
         id = "fuel_advanced";
-        name = "Advanced Fuel Pellet";
+        name = Tt.datum_gas_recipe_crystallizer_fuel_pellet_advanced.Text;
         energy_release = -6000000;
     }
 
@@ -34115,7 +34116,7 @@ public partial class datum_gas_recipe_crystallizer_fuel_pellet_exotic : datum_ga
     public datum_gas_recipe_crystallizer_fuel_pellet_exotic()
     {
         id = "fuel_exotic";
-        name = "Exotic Fuel Pellet";
+        name = Tt.datum_gas_recipe_crystallizer_fuel_pellet_exotic.Text;
         energy_release = -6000000;
     }
 
@@ -34136,7 +34137,7 @@ public partial class datum_gas_recipe_crystallizer_crystal_foam : datum_gas_reci
     public datum_gas_recipe_crystallizer_crystal_foam()
     {
         id = "crystal_foam";
-        name = "Foam Crystal";
+        name = Tt.datum_gas_recipe_crystallizer_crystal_foam.Text;
         energy_release = 140000;
     }
 
@@ -34157,7 +34158,7 @@ public partial class datum_gas_recipe_crystallizer_crystallized_nitrium : datum_
     public datum_gas_recipe_crystallizer_crystallized_nitrium()
     {
         id = "crystallized_nitrium";
-        name = "Nitrium Crystal";
+        name = Tt.datum_gas_recipe_crystallizer_crystallized_nitrium.Text;
         min_temp = 10;
         max_temp = 25;
         energy_release = -45000;
@@ -34392,7 +34393,7 @@ public partial class datum_autowiki_vending : datum_autowiki
 [DmPath("/datum/gateway_destination")]
 public partial class datum_gateway_destination
 {
-    public string name = "Unknown Destination"; // tg: code/modules/awaymissions/gateway.dm:12
+    public string name = Tt.datum_gateway_destination.Text; // tg: code/modules/awaymissions/gateway.dm:12
     public float wait = 0; // tg: code/modules/awaymissions/gateway.dm:13
     public float enabled = 1; // tg: code/modules/awaymissions/gateway.dm:14
     public float? hidden = 0; // tg: code/modules/awaymissions/gateway.dm:15
@@ -35737,7 +35738,7 @@ public partial class datum_event_admin_setup_anomaly_ectoplasm
 [DmPath("/datum/bitrunning_gimmick")]
 public partial class datum_bitrunning_gimmick
 {
-    public string name = "Gimmick Loadout"; // tg: code/modules/bitrunning/objects/gimmick_disks/_gimmick_disk.dm:49
+    public string name = Tt.datum_bitrunning_gimmick.Text; // tg: code/modules/bitrunning/objects/gimmick_disks/_gimmick_disk.dm:49
     public DmList granted_actions; // tg: code/modules/bitrunning/objects/gimmick_disks/_gimmick_disk.dm:51
     public DmList granted_items; // tg: code/modules/bitrunning/objects/gimmick_disks/_gimmick_disk.dm:53
     public Type container_item_type = typeof(obj_item_storage_briefcase_secure_digital_storage); // tg: code/modules/bitrunning/objects/gimmick_disks/_gimmick_disk.dm:55
@@ -35751,7 +35752,7 @@ public partial class datum_bitrunning_gimmick_alchemist : datum_bitrunning_gimmi
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:17
     public datum_bitrunning_gimmick_alchemist()
     {
-        name = "Alchemist";
+        name = Tt.datum_bitrunning_gimmick_alchemist.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:19
@@ -35769,7 +35770,7 @@ public partial class datum_bitrunning_gimmick_rogue : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:108
     public datum_bitrunning_gimmick_rogue()
     {
-        name = "Rogue";
+        name = Tt.datum_bitrunning_gimmick_rogue.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:110
@@ -35787,7 +35788,7 @@ public partial class datum_bitrunning_gimmick_healer : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:135
     public datum_bitrunning_gimmick_healer()
     {
-        name = "Healer";
+        name = Tt.datum_bitrunning_gimmick_healer.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:137
@@ -35805,7 +35806,7 @@ public partial class datum_bitrunning_gimmick_wizard : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:149
     public datum_bitrunning_gimmick_wizard()
     {
-        name = "Wizard";
+        name = Tt.datum_bitrunning_gimmick_wizard.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:151
@@ -35824,7 +35825,7 @@ public partial class datum_bitrunning_gimmick_boxer : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:18
     public datum_bitrunning_gimmick_boxer()
     {
-        name = "Boxer";
+        name = Tt.datum_bitrunning_gimmick_boxer.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:20
@@ -35842,7 +35843,7 @@ public partial class datum_bitrunning_gimmick_skater : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:33
     public datum_bitrunning_gimmick_skater()
     {
-        name = "Skater";
+        name = Tt.datum_bitrunning_gimmick_skater.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:35
@@ -35860,7 +35861,7 @@ public partial class datum_bitrunning_gimmick_archer : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:45
     public datum_bitrunning_gimmick_archer()
     {
-        name = "Archer";
+        name = Tt.datum_bitrunning_gimmick_archer.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:47
@@ -35878,7 +35879,7 @@ public partial class datum_bitrunning_gimmick_fisher : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:56
     public datum_bitrunning_gimmick_fisher()
     {
-        name = "Fisher";
+        name = Tt.datum_bitrunning_gimmick_fisher.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:58
@@ -35896,7 +35897,7 @@ public partial class datum_bitrunning_gimmick_gamer : datum_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:72
     public datum_bitrunning_gimmick_gamer()
     {
-        name = "Gamer";
+        name = Tt.datum_bitrunning_gimmick_gamer.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:74
@@ -36492,7 +36493,7 @@ public partial class datum_deck_card_blank
     // tg: code/modules/cards/deck/blank.dm:20
     public datum_deck_card_blank()
     {
-        name = "blank card";
+        name = Tt.datum_deck_card_blank.Text;
     }
 }
 
@@ -36600,7 +36601,7 @@ public partial class datum_supply_order_disposable_materials { }
 [DmPath("/datum/market")]
 public partial class datum_market
 {
-    public string name = "huh?"; // tg: code/modules/cargo/markets/_market.dm:3
+    public string name = Tt.datum_market.Text; // tg: code/modules/cargo/markets/_market.dm:3
     public DmList shipping; // tg: code/modules/cargo/markets/_market.dm:6
     public DmList available_items; // tg: code/modules/cargo/markets/_market.dm:10
     public DmList categories; // tg: code/modules/cargo/markets/_market.dm:12
@@ -36622,7 +36623,7 @@ public partial class datum_market_blackmarket : datum_market
     // tg: code/modules/cargo/markets/_market.dm:92
     public datum_market_blackmarket()
     {
-        name = "Black Market";
+        name = Tt.datum_market_blackmarket.Text;
         legal_status = 0;
     }
 
@@ -37104,8 +37105,8 @@ public partial class datum_preferences
 [DmPath("/datum/prisoner_crime")]
 public partial class datum_prisoner_crime
 {
-    public string name = "Bugged the Game"; // tg: code/modules/client/preferences/prisoner_crime.dm:33
-    public string desc = "Engaged in widespread gamebreaking, didn't report on Github. By the way, report this on Github!"; // tg: code/modules/client/preferences/prisoner_crime.dm:35
+    public string name = Tt.datum_prisoner_crime.Text; // tg: code/modules/client/preferences/prisoner_crime.dm:33
+    public string desc = Tt.datum_prisoner_crime__desc.Text; // tg: code/modules/client/preferences/prisoner_crime.dm:35
     public float tattoos = -1; // tg: code/modules/client/preferences/prisoner_crime.dm:37
 }
 
@@ -37116,8 +37117,8 @@ public partial class datum_prisoner_crime_negligence : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:46
     public datum_prisoner_crime_negligence()
     {
-        name = "Abhorrent Criminal Negligence";
-        desc = "Incompetently risked numerous lives.";
+        name = Tt.datum_prisoner_crime_negligence.Text;
+        desc = Tt.datum_prisoner_crime_negligence__desc.Text;
         tattoos = 0;
     }
 }
@@ -37129,8 +37130,8 @@ public partial class datum_prisoner_crime_cloning : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:51
     public datum_prisoner_crime_cloning()
     {
-        name = "Attempted Development of Cloning";
-        desc = "Attempted illegal research in the cloning sphere. Cloning, cloning construction, and cloning-related R&D was outlawed in 2560.";
+        name = Tt.datum_prisoner_crime_cloning.Text;
+        desc = Tt.datum_prisoner_crime_cloning__desc.Text;
         tattoos = 0;
     }
 }
@@ -37142,8 +37143,8 @@ public partial class datum_prisoner_crime_attempted_murder : datum_prisoner_crim
     // tg: code/modules/client/preferences/prisoner_crime.dm:56
     public datum_prisoner_crime_attempted_murder()
     {
-        name = "Attempted Murder";
-        desc = "Attempted to maliciously kill someone.";
+        name = Tt.datum_prisoner_crime_attempted_murder.Text;
+        desc = Tt.datum_prisoner_crime_attempted_murder__desc.Text;
         tattoos = 2;
     }
 }
@@ -37155,8 +37156,8 @@ public partial class datum_prisoner_crime_bio_terrorism : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:61
     public datum_prisoner_crime_bio_terrorism()
     {
-        name = "Biological Terrorism";
-        desc = "Created and or released a lethal biological agent/lifeform.";
+        name = Tt.datum_prisoner_crime_bio_terrorism.Text;
+        desc = Tt.datum_prisoner_crime_bio_terrorism__desc.Text;
         tattoos = 3;
     }
 }
@@ -37168,8 +37169,8 @@ public partial class datum_prisoner_crime_classified : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:66
     public datum_prisoner_crime_classified()
     {
-        name = "Classified";
-        desc = "Consult Legal.";
+        name = Tt.datum_prisoner_crime_classified.Text;
+        desc = Tt.datum_prisoner_crime_classified__desc.Text;
         tattoos = 0;
     }
 }
@@ -37181,8 +37182,8 @@ public partial class datum_prisoner_crime_espionage : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:71
     public datum_prisoner_crime_espionage()
     {
-        name = "Corporate Espionage";
-        desc = "Conducted espionage against Nanotrasen for commercial purposes.";
+        name = Tt.datum_prisoner_crime_espionage.Text;
+        desc = Tt.datum_prisoner_crime_espionage__desc.Text;
         tattoos = 1;
     }
 }
@@ -37194,8 +37195,8 @@ public partial class datum_prisoner_crime_counterfeiting : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:76
     public datum_prisoner_crime_counterfeiting()
     {
-        name = "Counterfeiting";
-        desc = "Engaged in widespread fraud.";
+        name = Tt.datum_prisoner_crime_counterfeiting.Text;
+        desc = Tt.datum_prisoner_crime_counterfeiting__desc.Text;
         tattoos = 1;
     }
 }
@@ -37207,8 +37208,8 @@ public partial class datum_prisoner_crime_enemy_of_the_corp : datum_prisoner_cri
     // tg: code/modules/client/preferences/prisoner_crime.dm:81
     public datum_prisoner_crime_enemy_of_the_corp()
     {
-        name = "Enemy of the Corporation";
-        desc = "Acted as, or knowingly aided, an enemy of Nanotrasen.";
+        name = Tt.datum_prisoner_crime_enemy_of_the_corp.Text;
+        desc = Tt.datum_prisoner_crime_enemy_of_the_corp__desc.Text;
         tattoos = 1;
     }
 }
@@ -37220,8 +37221,8 @@ public partial class datum_prisoner_crime_grand_sabo : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:86
     public datum_prisoner_crime_grand_sabo()
     {
-        name = "Grand Sabotage";
-        desc = "Engaged in malicious destructive actions, seriously threatening Nanotrasen employees and or infrastructure.";
+        name = Tt.datum_prisoner_crime_grand_sabo.Text;
+        desc = Tt.datum_prisoner_crime_grand_sabo__desc.Text;
         tattoos = 2;
     }
 }
@@ -37233,8 +37234,8 @@ public partial class datum_prisoner_crime_grand_theft : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:91
     public datum_prisoner_crime_grand_theft()
     {
-        name = "Grand Theft";
-        desc = "Stole items of high value or sensitive nature.";
+        name = Tt.datum_prisoner_crime_grand_theft.Text;
+        desc = Tt.datum_prisoner_crime_grand_theft__desc.Text;
         tattoos = 1;
     }
 }
@@ -37246,8 +37247,8 @@ public partial class datum_prisoner_crime_identity_theft : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:96
     public datum_prisoner_crime_identity_theft()
     {
-        name = "Identity Theft of High-Ranking Figure";
-        desc = "Impersonated a high-ranking figure.";
+        name = Tt.datum_prisoner_crime_identity_theft.Text;
+        desc = Tt.datum_prisoner_crime_identity_theft__desc.Text;
         tattoos = 0;
     }
 }
@@ -37259,8 +37260,8 @@ public partial class datum_prisoner_crime_jaywalker : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:101
     public datum_prisoner_crime_jaywalker()
     {
-        name = "Jaywalker";
-        desc = "Jaywalked across non-green tram crossings, shuttle docking zones, and/or through space.";
+        name = Tt.datum_prisoner_crime_jaywalker.Text;
+        desc = Tt.datum_prisoner_crime_jaywalker__desc.Text;
         tattoos = 0;
     }
 }
@@ -37272,8 +37273,8 @@ public partial class datum_prisoner_crime_kidnapping : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:106
     public datum_prisoner_crime_kidnapping()
     {
-        name = "Kidnapping";
-        desc = "Planned and executed a kidnapping.";
+        name = Tt.datum_prisoner_crime_kidnapping.Text;
+        desc = Tt.datum_prisoner_crime_kidnapping__desc.Text;
         tattoos = 1;
     }
 }
@@ -37285,8 +37286,8 @@ public partial class datum_prisoner_crime_mass_murder : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:111
     public datum_prisoner_crime_mass_murder()
     {
-        name = "Mass Murder";
-        desc = "Maliciously planned and executed the slaughter of many people.";
+        name = Tt.datum_prisoner_crime_mass_murder.Text;
+        desc = Tt.datum_prisoner_crime_mass_murder__desc.Text;
         tattoos = 6;
     }
 }
@@ -37298,8 +37299,8 @@ public partial class datum_prisoner_crime_malpractice : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:116
     public datum_prisoner_crime_malpractice()
     {
-        name = "Medical Malpractice";
-        desc = "Engaged in organ harvesting, limb theft, or other malicious medical procedures.";
+        name = Tt.datum_prisoner_crime_malpractice.Text;
+        desc = Tt.datum_prisoner_crime_malpractice__desc.Text;
         tattoos = 2;
     }
 }
@@ -37311,8 +37312,8 @@ public partial class datum_prisoner_crime_murder : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:121
     public datum_prisoner_crime_murder()
     {
-        name = "Murder";
-        desc = "Maliciously killed someone.";
+        name = Tt.datum_prisoner_crime_murder.Text;
+        desc = Tt.datum_prisoner_crime_murder__desc.Text;
         tattoos = 3;
     }
 }
@@ -37324,8 +37325,8 @@ public partial class datum_prisoner_crime_mutiny : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:126
     public datum_prisoner_crime_mutiny()
     {
-        name = "Mutiny";
-        desc = "Attempted to overthrow/subvert Chain of Command.";
+        name = Tt.datum_prisoner_crime_mutiny.Text;
+        desc = Tt.datum_prisoner_crime_mutiny__desc.Text;
         tattoos = 5;
     }
 }
@@ -37337,8 +37338,8 @@ public partial class datum_prisoner_crime_other : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:131
     public datum_prisoner_crime_other()
     {
-        name = "Other";
-        desc = "Consult Legal.";
+        name = Tt.datum_prisoner_crime_other.Text;
+        desc = Tt.datum_prisoner_crime_other__desc.Text;
         tattoos = 1;
     }
 }
@@ -37350,8 +37351,8 @@ public partial class datum_prisoner_crime_ai_tampering : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:136
     public datum_prisoner_crime_ai_tampering()
     {
-        name = "Tampering of Artificial Intelligence";
-        desc = "Uploaded malicious, negligent, or otherwise blacklisted directives to an Artificial Intelligence.";
+        name = Tt.datum_prisoner_crime_ai_tampering.Text;
+        desc = Tt.datum_prisoner_crime_ai_tampering__desc.Text;
         tattoos = 3;
     }
 }
@@ -37363,8 +37364,8 @@ public partial class datum_prisoner_crime_tax_evasion : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:141
     public datum_prisoner_crime_tax_evasion()
     {
-        name = "Tax Evasion";
-        desc = "Outstanding amount of tax evasion.";
+        name = Tt.datum_prisoner_crime_tax_evasion.Text;
+        desc = Tt.datum_prisoner_crime_tax_evasion__desc.Text;
         tattoos = 1;
     }
 }
@@ -37376,8 +37377,8 @@ public partial class datum_prisoner_crime_cultist : datum_prisoner_crime
     // tg: code/modules/client/preferences/prisoner_crime.dm:146
     public datum_prisoner_crime_cultist()
     {
-        name = "Worship of Blacklisted Deities";
-        desc = "Practiced worship of blacklisted deities.";
+        name = Tt.datum_prisoner_crime_cultist.Text;
+        desc = Tt.datum_prisoner_crime_cultist__desc.Text;
         tattoos = 1;
     }
 }
@@ -37536,8 +37537,8 @@ public partial class datum_preference_middleware_loadout
 [DmPath("/datum/mod_theme")]
 public partial class datum_mod_theme
 {
-    public string name = "debug"; // tg: code/modules/mod/mod_theme.dm:19
-    public string desc = "An abstract MOD theme."; // tg: code/modules/mod/mod_theme.dm:21
+    public string name = Tt.datum_mod_theme.Text; // tg: code/modules/mod/mod_theme.dm:19
+    public string desc = Tt.datum_mod_theme__desc.Text; // tg: code/modules/mod/mod_theme.dm:21
     public string extended_desc = "An abstract MOD description."; // tg: code/modules/mod/mod_theme.dm:23
     public string default_skin = "debug"; // tg: code/modules/mod/mod_theme.dm:25
     public float? slot_flags = 1024; // tg: code/modules/mod/mod_theme.dm:27
@@ -37582,8 +37583,8 @@ public partial class datum_mod_theme_medical : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:700
     public datum_mod_theme_medical()
     {
-        name = "medical";
-        desc = "A lightweight suit by DeForest Medical Corporation, allows for easier movement.";
+        name = Tt.datum_mod_theme_medical.Text;
+        desc = Tt.datum_mod_theme_medical__desc.Text;
         extended_desc = "A lightweight suit produced by the DeForest Medical Corporation, based off the work of Nakamura Engineering. The latest in technology has been employed in this suit to render it immunized against allergens, airborne toxins, and regular pathogens. The primary asset of this suit is the speed, fusing high-powered servos and actuators with a carbon-fiber construction. While there's very little armor used, it is incredibly acid-resistant. It is slightly more demanding of power than civilian-grade models, and weak against fingers tapping the glass.";
         default_skin = "medical";
         armor_type = typeof(datum_armor_mod_theme_medical);
@@ -37618,8 +37619,8 @@ public partial class datum_mod_theme_standard : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:191
     public datum_mod_theme_standard()
     {
-        name = "standard";
-        desc = "A civilian class suit by Nakamura Engineering, doesn't offer much other than slightly quicker movement.";
+        name = Tt.datum_mod_theme_standard.Text;
+        desc = Tt.datum_mod_theme_standard__desc.Text;
         extended_desc = "A third-generation, modular civilian class suit by Nakamura Engineering, this suit is a staple across the galaxy for civilian applications. These suits are oxygenated, spaceworthy, resistant to fire and chemical threats, and are immunized against everything between a sneeze and a bioweapon. However, their combat applications are incredibly minimal due to the amount of armor plating being installed by default, and their actuators only lead to slightly greater speed than industrial suits.";
         default_skin = "standard";
         cerulean_flipper_palette = "#414146";
@@ -37641,8 +37642,8 @@ public partial class datum_mod_theme_civilian : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:237
     public datum_mod_theme_civilian()
     {
-        name = "civilian";
-        desc = "A light-weight civilian suit that offers unmatched ease of movement but no protection from the vacuum of space.";
+        name = Tt.datum_mod_theme_civilian.Text;
+        desc = Tt.datum_mod_theme_civilian__desc.Text;
         extended_desc = "An experimental design by Nakamura Engineering, intended to be marketed towards planet-bound customers. This model sacrifices the protection from biological and chemical threats and the vacuum of space in exchange for vastly improved mobility. Due to the slimmed-down profile, it also has less capacity for modifications compared to mainline models.";
         default_skin = "civilian";
         armor_type = typeof(datum_armor_mod_theme_civilian);
@@ -37667,8 +37668,8 @@ public partial class datum_mod_theme_portable_suit : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:288
     public datum_mod_theme_portable_suit()
     {
-        name = "portable suit";
-        desc = "A one-piece three-piece suit designed for maximum negotiating power. Provides no meaningful protection.";
+        name = Tt.datum_mod_theme_portable_suit.Text;
+        desc = Tt.datum_mod_theme_portable_suit__desc.Text;
         extended_desc = "The \"secret weapon\" of the Moonrakers Conglomerate, designed for maximum bureaucratic efficiency. While giving practically no protection against any physical threat, the aura of affluence it exudes is said to ward off bear markets.";
         default_skin = "psuit";
         armor_type = typeof(datum_armor_mod_theme_portable_suit);
@@ -37696,8 +37697,8 @@ public partial class datum_mod_theme_engineering : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:323
     public datum_mod_theme_engineering()
     {
-        name = "engineering";
-        desc = "An engineer-fit suit with heat and shock resistance. Nakamura Engineering's classic.";
+        name = Tt.datum_mod_theme_engineering.Text;
+        desc = Tt.datum_mod_theme_engineering__desc.Text;
         extended_desc = "A classic by Nakamura Engineering, and surely their claim to fame. This model is an improvement upon the first-generation prototype models from before the Void War, boasting an array of features. The modular flexibility of the base design has been combined with a blast-dampening insulated inner layer and a shock-resistant outer layer, making the suit nigh-invulnerable against even the extremes of high-voltage electricity. However, the capacity for modification remains the same as civilian-grade suits.";
         default_skin = "engineering";
         armor_type = typeof(datum_armor_mod_theme_engineering);
@@ -37723,8 +37724,8 @@ public partial class datum_mod_theme_atmospheric : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:388
     public datum_mod_theme_atmospheric()
     {
-        name = "atmospheric";
-        desc = "An atmospheric-resistant suit by Nakamura Engineering, offering extreme heat resistance compared to the engineer suit.";
+        name = Tt.datum_mod_theme_atmospheric.Text;
+        desc = Tt.datum_mod_theme_atmospheric__desc.Text;
         extended_desc = "A modified version of the Nakamura Engineering industrial model. This one has been augmented with the latest in heat-resistant alloys, paired with a series of advanced heatsinks. Additionally, the materials used to construct this suit have rendered it extremely hardy against corrosive gasses and liquids, useful in the world of pipes. However, the capacity for modification remains the same as civilian-grade suits.";
         default_skin = "atmospheric";
         armor_type = typeof(datum_armor_mod_theme_atmospheric);
@@ -37749,8 +37750,8 @@ public partial class datum_mod_theme_advanced : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:455
     public datum_mod_theme_advanced()
     {
-        name = "advanced";
-        desc = "An advanced version of Nakamura Engineering's classic suit, shining with a white, acid and fire resistant polish.";
+        name = Tt.datum_mod_theme_advanced.Text;
+        desc = Tt.datum_mod_theme_advanced__desc.Text;
         extended_desc = "The flagship version of the Nakamura Engineering industrial model, and their latest product. Combining all the features of their other industrial model suits inside, with blast resistance almost approaching some EOD suits, the outside has been coated with a white polish rumored to be a corporate secret. The paint used is almost entirely immune to corrosives, and certainly looks damn fine. These come pre-installed with magnetic boots, using an advanced system to toggle them on or off as the user walks.";
         default_skin = "advanced";
         armor_type = typeof(datum_armor_mod_theme_advanced);
@@ -37777,8 +37778,8 @@ public partial class datum_mod_theme_mining
     // tg: code/modules/mod/mod_theme.dm:525
     public datum_mod_theme_mining()
     {
-        name = "mining";
-        desc = "A Nanotrasen mining suit for on-site operations, fit with accreting ash armor and a sphere form.";
+        name = Tt.datum_mod_theme_mining.Text;
+        desc = Tt.datum_mod_theme_mining__desc.Text;
         extended_desc = "A high-powered Nanotrasen-designed suit, based off the work of Nakamura Engineering. While initial designs were built for the rigors of asteroid mining, given blast resistance through inbuilt ceramics, mining teams have since heavily tweaked the suit themselves with assistance from devices crafted by destructive analysis of unknown technologies discovered on the Indecipheres mining sites, patterned off their typical non-EVA exploration suits. The visor has been expanded to a system of seven arachnid-like cameras, offering full view of the land and its soon-to-be-dead inhabitants. The armor plating has been trimmed down to the bare essentials, geared far more for environmental hazards than combat against fauna; however, this gives way to incredible protection against corrosives and thermal protection good enough for both casual backstroking through molten magma and romantic walks through arctic terrain. Instead, the suit is capable of using its anomalous properties to attract and carefully distribute layers of ash or ice across the surface; these layers are ablative, but incredibly strong. Lastly, the suit is capable of compressing and shrinking the mass of the wearer, as well as rearranging its own constitution, to allow them to fit upright in a sphere form that can roll around at half their original size; leaving high-powered mining ordinance in its wake. However, all of this has proven to be straining on all Nanotrasen-approved cells, so much so that it comes default fueled by equally-enigmatic plasma fuel rather than a simple recharge. Additionally, the systems have been put to near their maximum load, allowing for far less customization than others.";
         default_skin = "mining";
         armor_type = typeof(datum_armor_mod_theme_mining);
@@ -37807,8 +37808,8 @@ public partial class datum_mod_theme_loader : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:633
     public datum_mod_theme_loader()
     {
-        name = "loader";
-        desc = "An unsealed experimental motorized harness manufactured by Scarborough Arms for quick and efficient munition supplies.";
+        name = Tt.datum_mod_theme_loader.Text;
+        desc = Tt.datum_mod_theme_loader__desc.Text;
         extended_desc = "This powered suit is an experimental spinoff of in-atmosphere Engineering suits. This fully articulated titanium exoskeleton is Scarborough Arms' suit of choice for their munition delivery men, and what it lacks in EVA protection, it makes up for in strength and flexibility. The primary feature of this suit are the two manipulator arms, carefully synchronized with the user's thoughts and duplicating their motions almost exactly. These are driven by myomer, an artificial analog of muscles, requiring large amounts of voltage to function; occasionally sparking under load with the sheer power of a suit capable of lifting 250 tons. Even the legs in the suit have been tuned to incredible capacity, the user being able to run at greater speeds for much longer distances and times than an unsuited equivalent. A lot of people would say loading cargo is a dull job. You could not disagree more.";
         default_skin = "loader";
         armor_type = typeof(datum_armor_mod_theme_loader);
@@ -37838,8 +37839,8 @@ public partial class datum_mod_theme_rescue : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:806
     public datum_mod_theme_rescue()
     {
-        name = "rescue";
-        desc = "An advanced version of DeForest Medical Corporation's medical suit, designed for quick rescue of bodies from the most dangerous environments.";
+        name = Tt.datum_mod_theme_rescue.Text;
+        desc = Tt.datum_mod_theme_rescue__desc.Text;
         extended_desc = "An upgraded, armor-plated version of DeForest Medical Corporation's medical suit, designed for quick rescue of bodies from the most dangerous environments. The same advanced leg servos as the base version are seen here, giving paramedics incredible speed, but the same servos are also in the arms. Users are capable of quickly hauling even the heaviest crewmembers using this suit, all while being entirely immune against chemical and thermal threats. It is slightly more demanding of power than civilian-grade models, and weak against fingers tapping the glass.";
         default_skin = "rescue";
         armor_type = typeof(datum_armor_mod_theme_rescue);
@@ -37866,8 +37867,8 @@ public partial class datum_mod_theme_research : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:885
     public datum_mod_theme_research()
     {
-        name = "research";
-        desc = "A private military EOD suit by Aussec Armory, intended for explosive research. Bulky, but expansive.";
+        name = Tt.datum_mod_theme_research.Text;
+        desc = Tt.datum_mod_theme_research__desc.Text;
         extended_desc = "A private military EOD suit by Aussec Armory, based off the work of Nakamura Engineering. This suit is intended for explosive research, built incredibly bulky and well-covering. Featuring an inbuilt chemical scanning array, this suit uses two layers of plastitanium armor, sandwiching an inert layer to dissipate kinetic energy into the suit and away from the user; outperforming even the best conventional EOD suits. However, despite its immunity against even missiles and artillery, all the explosive resistance is mostly working to keep the user intact, not alive. The user will also find narrow doorframes nigh-impossible to surmount.";
         default_skin = "research";
         armor_type = typeof(datum_armor_mod_theme_research);
@@ -37898,8 +37899,8 @@ public partial class datum_mod_theme_security : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:957
     public datum_mod_theme_security()
     {
-        name = "security";
-        desc = "An Apadyne Technologies security suit, offering quicker speed at the cost of carrying capacity.";
+        name = Tt.datum_mod_theme_security.Text;
+        desc = Tt.datum_mod_theme_security__desc.Text;
         extended_desc = "An Apadyne Technologies classic, this model of MODsuit has been designed for quick response to hostile situations. These suits have been layered with plating worthy enough for fires or corrosive environments, and come with composite cushioning and an advanced honeycomb structure underneath the hull to ensure protection against broken bones or possible avulsions. The suit's legs have been given more rugged actuators, allowing the suit to do more work in carrying the weight. However, the systems used in these suits are more than a few years out of date, leading to an overall lower capacity for modules.";
         default_skin = "security";
         armor_type = typeof(datum_armor_mod_theme_security);
@@ -37924,8 +37925,8 @@ public partial class datum_mod_theme_safeguard : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1022
     public datum_mod_theme_safeguard()
     {
-        name = "safeguard";
-        desc = "An Apadyne Technologies advanced security suit, offering greater speed and fire protection than the standard security model.";
+        name = Tt.datum_mod_theme_safeguard.Text;
+        desc = Tt.datum_mod_theme_safeguard__desc.Text;
         extended_desc = "An Apadyne Technologies advanced security suit, and their latest model. This variant has ditched the presence of a reinforced glass visor entirely, replacing it with a 'blast visor' utilizing a small camera on the left side to display the outside to the user. The plating on the suit has been dramatically increased, especially in the pauldrons, giving the wearer an imposing silhouette. Heatsinks line the sides of the suit, and greater technology has been used in insulating it against both corrosive environments and sudden impacts to the user's joints.";
         default_skin = "safeguard";
         armor_type = typeof(datum_armor_mod_theme_safeguard);
@@ -37952,8 +37953,8 @@ public partial class datum_mod_theme_magnate : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1087
     public datum_mod_theme_magnate()
     {
-        name = "magnate";
-        desc = "A fancy, very protective suit for Nanotrasen's captains. Shock, fire and acid-proof while also having a large capacity and high speed.";
+        name = Tt.datum_mod_theme_magnate.Text;
+        desc = Tt.datum_mod_theme_magnate__desc.Text;
         extended_desc = "They say it costs four hundred thousand credits to run this MODsuit... for twelve seconds. The Magnate suit is designed for protection, comfort, and luxury for Nanotrasen Captains. The onboard air filters have been preprogrammed with an additional five hundred different fragrances that can be pumped into the helmet, all of highly-endangered flowers. A bespoke Tralex mechanical clock has been placed in the wrist, and the Magnate package comes with carbon-fibre cufflinks to wear underneath. My God, it even has a granite trim. The double-classified paint that's been painstakingly applied to the hull provides protection against shock, fire, and the strongest acids. Onboard systems employ meta-positronic learning and bluespace processing to allow for a wide array of onboard modules to be supported, and only the best actuators have been employed for speed. The resemblance to a Gorlex Marauder helmet is purely coincidental.";
         default_skin = "magnate";
         armor_type = typeof(datum_armor_mod_theme_magnate);
@@ -37982,8 +37983,8 @@ public partial class datum_mod_theme_cosmohonk : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1158
     public datum_mod_theme_cosmohonk()
     {
-        name = "cosmohonk";
-        desc = "A suit by Honk Ltd. Protects against low humor environments. Most of the tech went to lower the power cost.";
+        name = Tt.datum_mod_theme_cosmohonk.Text;
+        desc = Tt.datum_mod_theme_cosmohonk__desc.Text;
         extended_desc = "The Cosmohonk MODsuit was originally designed for interstellar comedy in low-humor environments. It utilizes tungsten electro-ceramic casing and chromium bipolars, coated in zirconium-boron paint underneath a dermatiraelian subspace alloy. Despite the glaringly obvious optronic vacuum drive pedals, this particular model does not employ manganese bipolar capacitor cleaners, thank the Honkmother. All you know is that this suit is mysteriously power-efficient, and far too colorful for the Mime to steal.";
         default_skin = "cosmohonk";
         armor_type = typeof(datum_armor_mod_theme_cosmohonk);
@@ -38008,8 +38009,8 @@ public partial class datum_mod_theme_syndicate : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1224
     public datum_mod_theme_syndicate()
     {
-        name = "syndicate";
-        desc = "A suit designed by Gorlex Marauders, offering armor ruled illegal in most of Spinward Stellar.";
+        name = Tt.datum_mod_theme_syndicate.Text;
+        desc = Tt.datum_mod_theme_syndicate__desc.Text;
         extended_desc = "An advanced combat suit adorned in a sinister crimson red color scheme, produced and manufactured for special mercenary operations. The build is a streamlined layering consisting of shaped Plasteel, and composite ceramic, while the under suit is lined with a lightweight Kevlar and durathread hybrid weave to provide ample protection to the user where the plating doesn't, with an illegal onboard electric powered ablative shield module to provide resistance against conventional energy firearms. A small tag hangs off of it reading; 'Property of the Gorlex Marauders, with assistance from Cybersun Industries. All rights reserved, tampering with suit will void warranty.";
         default_skin = "syndicate";
         armor_type = typeof(datum_armor_mod_theme_syndicate);
@@ -38040,8 +38041,8 @@ public partial class datum_mod_theme_elite : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1328
     public datum_mod_theme_elite()
     {
-        name = "elite";
-        desc = "An elite suit upgraded by Cybersun Industries, offering upgraded armor values.";
+        name = Tt.datum_mod_theme_elite.Text;
+        desc = Tt.datum_mod_theme_elite__desc.Text;
         extended_desc = "An evolution of the syndicate suit, featuring a bulkier build and a matte black color scheme, this suit is only produced for high ranking Syndicate officers and elite strike teams. It comes built with a secondary layering of ceramic and Kevlar into the plating providing it with exceptionally better protection along with fire and acid proofing. A small tag hangs off of it reading; 'Property of the Gorlex Marauders, with assistance from Cybersun Industries. All rights reserved, tampering with suit will void life expectancy.'";
         default_skin = "elite";
         armor_type = typeof(datum_armor_mod_theme_elite);
@@ -38074,8 +38075,8 @@ public partial class datum_mod_theme_infiltrator : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1401
     public datum_mod_theme_infiltrator()
     {
-        name = "infiltrator";
-        desc = "A specialized infiltration suit, developed by the Roseus Galactic Actors Guild to strike fear and awe into the hearts of the public.";
+        name = Tt.datum_mod_theme_infiltrator.Text;
+        desc = Tt.datum_mod_theme_infiltrator__desc.Text;
         extended_desc = "Several questions have been raised over the years in regards to the clandestine Infiltrator modular suit. Why is the suit blood red despite being a sneaking suit? Why did a movie company of all things develop a stealth suit? The simplest answer is that Roseus Galactic hire more than a few eccentric individuals who know more about visual aesthetics and prop design than they do functional operative camouflage. But the true reason goes deeper. The visual appearance of the suit exemplifies brazen displays of power, not true stealth. However, the suit's inbuilt stealth mechanismsprevent anyone from fully recognizing the occupant, only the suit, creating perfect anonymity. This visual transformation is backed by inbuilt psi-emitters, heightening stressors common amongst Nanotrasen staff, and clouding identifiable information. Scrubbed statistical data presented a single correlation within documented psychological profiles. The fear of the Unknown.";
         default_skin = "infiltrator";
         armor_type = typeof(datum_armor_mod_theme_infiltrator);
@@ -38108,8 +38109,8 @@ public partial class datum_mod_theme_interdyne : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1471
     public datum_mod_theme_interdyne()
     {
-        name = "interdyne";
-        desc = "A corpse-snatching and rapid-retrieval modsuit, resulting from a lucrative tech exchange between Interdyne Pharmaceutics and Cybersun Industries.";
+        name = Tt.datum_mod_theme_interdyne.Text;
+        desc = Tt.datum_mod_theme_interdyne__desc.Text;
         extended_desc = "While Waffle Corp. and Azik Interstellar provide the means, Donk Co., Tiger Cooperative, Animal Rights Consortium and Gorlex Marauders willing or easily bribable brawn, S.E.L.F. and MI13 information, the clear syndicate tech providers would be Interdyne and Cybersun, their combined knowledge in technologies rivaled by only the most enigmatic of aliens, and certainly not by any Nanotrasen scientist. This model is one of the rare fruits created by their joint operations, mashing scrapped designs with super soldier enhancements. Already light, when powered on, this MODsuit injects the wearer seemlessly with muscle-enhancing supplements, while adding piston strength to their legs. The combination of these mechanisms is very energy draining - but results in next to no speed reduction for the wearer.Over the years, many a rich person, including Nanotrasen officials with premium subscriptions, had their life or genes rescued thanks to the unrivaled speed of this suit. Equally as many, however, mysteriously disappeared in the flash of these white suits after they forgot to pay off said subscriptions in due time or publicly communicated unfavourable opinions on Interdyne's gene-modding tech and ethics. ";
         default_skin = "interdyne";
         armor_type = typeof(datum_armor_mod_theme_interdyne);
@@ -38139,8 +38140,8 @@ public partial class datum_mod_theme_enchanted : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1559
     public datum_mod_theme_enchanted()
     {
-        name = "enchanted";
-        desc = "The Wizard Federation's relatively low-tech MODsuit. Is very protective, though.";
+        name = Tt.datum_mod_theme_enchanted.Text;
+        desc = Tt.datum_mod_theme_enchanted__desc.Text;
         extended_desc = "The Wizard Federation's relatively low-tech MODsuit. This armor employs not plasteel or carbon fibre, but space dragon scales for its protection. Recruits are expected to gather these themselves, but the effort is well worth it, the suit being well-armored against threats both mundane and mystic. Rather than wholly relying on a cell, which would surely perish under the load, several naturally-occurring bluespace gemstones have been utilized as default means of power. The hood and platform boots are of unknown usage, but it's speculated that wizards trend towards the dramatic.";
         default_skin = "enchanted";
         armor_type = typeof(datum_armor_mod_theme_enchanted);
@@ -38172,8 +38173,8 @@ public partial class datum_mod_theme_ninja : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1632
     public datum_mod_theme_ninja()
     {
-        name = "ninja";
-        desc = "A unique, vacuum-proof suit of nano-enhanced armor designed specifically for Spider Clan assassins.";
+        name = Tt.datum_mod_theme_ninja.Text;
+        desc = Tt.datum_mod_theme_ninja__desc.Text;
         extended_desc = "A suit of nano-enhanced armor designed specifically for Spider Clan assassin-saboteurs. This MODsuit employs the cutting edge of stealth and combat technology, built skin-tight but just as durable as suits two or three times as thick. The nanomachines making up the outermost layer of armor are capable of shifting their form into almost-microscopic radiating fins, rendering the suit itself nigh-immune to even volcanic heat. It's entirely sealed against even the strongest acids, and the myoelectric artificial muscles of the suit leave it light as a feather during movement.";
         default_skin = "ninja";
         armor_type = typeof(datum_armor_mod_theme_ninja);
@@ -38204,8 +38205,8 @@ public partial class datum_mod_theme_prototype : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1701
     public datum_mod_theme_prototype()
     {
-        name = "prototype";
-        desc = "A prototype modular suit powered by locomotives. While it is comfortable and has a big capacity, it remains very bulky and power-inefficient.";
+        name = Tt.datum_mod_theme_prototype.Text;
+        desc = Tt.datum_mod_theme_prototype__desc.Text;
         extended_desc = "This is a prototype powered exoskeleton, a design not seen in hundreds of years, the first post-void war era modular suit to ever be safely utilized by an operator. This ancient clunker is still functional, though it's missing several modern-day luxuries from updated Nakamura Engineering designs. Primarily, the suit's myoelectric suit layer is entirely non-existant, and the servos do very little to help distribute the weight evenly across the wearer's body when the suit is deactivated, making it slow and bulky to move in. The internal heads-up display is rendered in nearly unreadable cyan, as the visor suggests, leaving the user unable to see long distances. However, the way the helmet retracts is pretty cool.";
         default_skin = "prototype";
         armor_type = typeof(datum_armor_mod_theme_prototype);
@@ -38236,8 +38237,8 @@ public partial class datum_mod_theme_glitch : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1771
     public datum_mod_theme_glitch()
     {
-        name = "glitch";
-        desc = "A modsuit outfitted for elite Cyber Authority units to track, capture, and eliminate organic intruders.";
+        name = Tt.datum_mod_theme_glitch.Text;
+        desc = Tt.datum_mod_theme_glitch__desc.Text;
         extended_desc = "The Cyber Authority function as a digital police force, patrolling the digital realm and enforcing the law. Cyber Tac units are the elite of the elite, outfitted with lethal weaponry and fast mobility specially designed to quell organic uprisings.";
         default_skin = "glitch";
         armor_type = typeof(datum_armor_mod_theme_glitch);
@@ -38268,8 +38269,8 @@ public partial class datum_mod_theme_responsory : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1837
     public datum_mod_theme_responsory()
     {
-        name = "responsory";
-        desc = "A high-speed rescue suit by Nanotrasen, intended for its emergency response teams.";
+        name = Tt.datum_mod_theme_responsory.Text;
+        desc = Tt.datum_mod_theme_responsory__desc.Text;
         extended_desc = "A streamlined suit of Nanotrasen design, these sleek black suits are only worn by elite emergency response personnel to help save the day. While the slim and nimble design of the suit cuts the ceramics and ablatives in it down, dropping the protection, it keeps the wearer safe from the harsh void of space while sacrificing no speed whatsoever. While wearing it you feel an extreme deference to darkness. ";
         default_skin = "responsory";
         armor_type = typeof(datum_armor_mod_theme_responsory);
@@ -38297,8 +38298,8 @@ public partial class datum_mod_theme_responsory_traitor : datum_mod_theme_respon
     // tg: code/modules/mod/mod_theme.dm:1932
     public datum_mod_theme_responsory_traitor()
     {
-        name = "dark paladin";
-        desc = "A high-speed suit <s>stolen</s> by the Gorlex Maradeurs, purposed for less than honest intents.";
+        name = Tt.datum_mod_theme_responsory_traitor.Text;
+        desc = Tt.datum_mod_theme_responsory_traitor__desc.Text;
         extended_desc = "A streamlined suit of <s>Nanotrasen</s> Syndicate design, these sleek black suits are only worn by elite <s>emergency response personnel</s> traitors to help <s>save</s> ruin the day. While the slim and nimble design of the suit cuts the ceramics and ablatives in it down, dropping the protection, it keeps the wearer safe from the harsh void of space while sacrificing no speed whatsoever. While wearing it you feel an extreme deference to <s>darkness</s> light.";
         armor_type = typeof(datum_armor_mod_theme_elite);
         resistance_flags = 34;
@@ -38320,8 +38321,8 @@ public partial class datum_mod_theme_apocryphal : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:1945
     public datum_mod_theme_apocryphal()
     {
-        name = "apocryphal";
-        desc = "A high-tech, only technically legal, armored suit created by a collaboration effort between Nanotrasen and Apadyne Technologies.";
+        name = Tt.datum_mod_theme_apocryphal.Text;
+        desc = Tt.datum_mod_theme_apocryphal__desc.Text;
         extended_desc = "A bulky and only legal by technicality suit, this ominous black and red MODsuit is only worn by Nanotrasen Black Ops teams. If you can see this suit, you fucked up. A collaborative joint effort between Apadyne and Nanotrasen the construction and modules gives the user robust protection against anything that can be thrown at it, along with acute combat awareness tools for its wearer. Whether the wearer uses it or not is up to them. There seems to be a little inscription on the wrist that reads; 'squiddie', d'aww.";
         default_skin = "apocryphal";
         armor_type = typeof(datum_armor_mod_theme_apocryphal);
@@ -38349,8 +38350,8 @@ public partial class datum_mod_theme_corporate : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:2013
     public datum_mod_theme_corporate()
     {
-        name = "corporate";
-        desc = "A fancy, high-tech suit for Nanotrasen's high ranking officers.";
+        name = Tt.datum_mod_theme_corporate.Text;
+        desc = Tt.datum_mod_theme_corporate__desc.Text;
         extended_desc = "An even more costly version of the Magnate model, the corporate suit is a thermally insulated, anti-corrosion coated suit for high-ranking CentCom Officers, deploying pristine protective armor and advanced actuators, feeling practically weightless when turned on. Scraping the paint of this suit is counted as a war-crime and reason for immediate execution in over fifty Nanotrasen space stations. The resemblance to a Gorlex Marauder helmet is purely coincidental. This is the newest V2 revision, which has reflective reinforced-plasmaglass shielding weaved with advanced kevlar fibers. Sources say that some of the armor is ripped straight from an Apocryphal MODsuit.";
         default_skin = "corporate";
         armor_type = typeof(datum_armor_mod_theme_corporate);
@@ -38380,8 +38381,8 @@ public partial class datum_mod_theme_chrono : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:2082
     public datum_mod_theme_chrono()
     {
-        name = "chrono";
-        desc = "A suit beyond our time, beyond time itself. Used to traverse timelines and \"correct their course\".";
+        name = Tt.datum_mod_theme_chrono.Text;
+        desc = Tt.datum_mod_theme_chrono__desc.Text;
         extended_desc = "A suit whose tech goes beyond this era's understanding. The internal mechanisms are all but completely alien, but the purpose is quite simple. The suit protects the user from the many incredibly lethal and sometimes hilariously painful side effects of jumping timelines, while providing inbuilt equipment for making timeline adjustments to correct a bad course.";
         default_skin = "chrono";
         armor_type = typeof(datum_armor_mod_theme_chrono);
@@ -38410,8 +38411,8 @@ public partial class datum_mod_theme_debug : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:2146
     public datum_mod_theme_debug()
     {
-        name = "debug";
-        desc = "Strangely nostalgic.";
+        name = Tt.datum_mod_theme_debug.Text;
+        desc = Tt.datum_mod_theme_debug__desc.Text;
         extended_desc = "An advanced suit that has dual ion engines powerful enough to grant a humanoid flight. Contains an internal self-recharging high-current capacitor for short, powerful bo- Oh wait, this is not actually a flight suit. Fuck.";
         default_skin = "debug";
         armor_type = typeof(datum_armor_mod_theme_debug);
@@ -38443,8 +38444,8 @@ public partial class datum_mod_theme_administrative : datum_mod_theme
     // tg: code/modules/mod/mod_theme.dm:2211
     public datum_mod_theme_administrative()
     {
-        name = "administrative";
-        desc = "A suit made of adminium. Who comes up with these stupid mineral names?";
+        name = Tt.datum_mod_theme_administrative.Text;
+        desc = Tt.datum_mod_theme_administrative__desc.Text;
         extended_desc = "Yeah, okay, I guess you can call that an event. What I consider an event is something actually fun and engaging for the players- instead, most were sitting out, dead or gibbed, while the lucky few got to have all the fun. If this continues to be a pattern for your \"events\" (Admin Abuse) there will be an admin complaint. You have been warned.";
         default_skin = "debug";
         armor_type = typeof(datum_armor_mod_theme_administrative);
@@ -38753,7 +38754,7 @@ public partial class datum_deathmatch_modifier_health : datum_deathmatch_modifie
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:65
     public datum_deathmatch_modifier_health()
     {
-        name = "Double-Health";
+        name = Tt.datum_deathmatch_modifier_health.Text;
         description = "Doubles your starting health";
     }
 
@@ -38772,7 +38773,7 @@ public partial class datum_deathmatch_modifier_health_half : datum_deathmatch_mo
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:75
     public datum_deathmatch_modifier_health_half()
     {
-        name = "Half-Health";
+        name = Tt.datum_deathmatch_modifier_health_half.Text;
         description = "It's your funeral";
         multiplier = 0.5f;
     }
@@ -38792,7 +38793,7 @@ public partial class datum_deathmatch_modifier_health_triple : datum_deathmatch_
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:81
     public datum_deathmatch_modifier_health_triple()
     {
-        name = "Triple-Health";
+        name = Tt.datum_deathmatch_modifier_health_triple.Text;
         description = "When \"Double-Health\" isn't enough...";
         multiplier = 3;
     }
@@ -38812,7 +38813,7 @@ public partial class datum_deathmatch_modifier_tenacity : datum_deathmatch_modif
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:88
     public datum_deathmatch_modifier_tenacity()
     {
-        name = "Tenacity";
+        name = Tt.datum_deathmatch_modifier_tenacity.Text;
         description = "Unaffected by critical condition and pain";
     }
 }
@@ -38824,7 +38825,7 @@ public partial class datum_deathmatch_modifier_no_wounds : datum_deathmatch_modi
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:95
     public datum_deathmatch_modifier_no_wounds()
     {
-        name = "No Wounds";
+        name = Tt.datum_deathmatch_modifier_no_wounds.Text;
         description = "Ah, the good ol' days when people did't have literal dents in their skulls...";
     }
 }
@@ -38836,7 +38837,7 @@ public partial class datum_deathmatch_modifier_no_knockdown : datum_deathmatch_m
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:102
     public datum_deathmatch_modifier_no_knockdown()
     {
-        name = "No Knockdowns";
+        name = Tt.datum_deathmatch_modifier_no_knockdown.Text;
         description = "I'M FUCKING INVINCIBLE!";
     }
 }
@@ -38848,7 +38849,7 @@ public partial class datum_deathmatch_modifier_no_slowdown : datum_deathmatch_mo
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:109
     public datum_deathmatch_modifier_no_slowdown()
     {
-        name = "No Slowdowns";
+        name = Tt.datum_deathmatch_modifier_no_slowdown.Text;
         description = "You're too slow!";
     }
 }
@@ -38863,7 +38864,7 @@ public partial class datum_deathmatch_modifier_teleport : datum_deathmatch_modif
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:116
     public datum_deathmatch_modifier_teleport()
     {
-        name = "Random Teleports";
+        name = Tt.datum_deathmatch_modifier_teleport.Text;
         description = "One moment I'm here, the next I'm there";
     }
 }
@@ -38875,7 +38876,7 @@ public partial class datum_deathmatch_modifier_snail_crawl : datum_deathmatch_mo
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:168
     public datum_deathmatch_modifier_snail_crawl()
     {
-        name = "Snail Crawl";
+        name = Tt.datum_deathmatch_modifier_snail_crawl.Text;
         description = "Lube the floor as you slather it with your body";
     }
 
@@ -38894,7 +38895,7 @@ public partial class datum_deathmatch_modifier_blinking_and_breathing : datum_de
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:176
     public datum_deathmatch_modifier_blinking_and_breathing()
     {
-        name = "Manual Blinking/Breathing";
+        name = Tt.datum_deathmatch_modifier_blinking_and_breathing.Text;
         description = "Ruin everyone's fun by forcing them to breathe and blink manually";
     }
 }
@@ -38906,7 +38907,7 @@ public partial class datum_deathmatch_modifier_forcefield_trail : datum_deathmat
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:184
     public datum_deathmatch_modifier_forcefield_trail()
     {
-        name = "Forcefield Trail";
+        name = Tt.datum_deathmatch_modifier_forcefield_trail.Text;
         description = "You leave short-living unpassable forcefields in your wake";
     }
 }
@@ -38918,7 +38919,7 @@ public partial class datum_deathmatch_modifier_xray : datum_deathmatch_modifier
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:191
     public datum_deathmatch_modifier_xray()
     {
-        name = "X-Ray Vision";
+        name = Tt.datum_deathmatch_modifier_xray.Text;
         description = "See through the cordons of the deathmatch arena!";
     }
 
@@ -38937,7 +38938,7 @@ public partial class datum_deathmatch_modifier_thermal : datum_deathmatch_modifi
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:199
     public datum_deathmatch_modifier_thermal()
     {
-        name = "Thermal Vision";
+        name = Tt.datum_deathmatch_modifier_thermal.Text;
         description = "See mobs through walls";
     }
 
@@ -38956,7 +38957,7 @@ public partial class datum_deathmatch_modifier_regen : datum_deathmatch_modifier
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:207
     public datum_deathmatch_modifier_regen()
     {
-        name = "Health Regen";
+        name = Tt.datum_deathmatch_modifier_regen.Text;
         description = "The closest thing to free health insurance you can get";
     }
 }
@@ -38968,7 +38969,7 @@ public partial class datum_deathmatch_modifier_nearsightness : datum_deathmatch_
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:214
     public datum_deathmatch_modifier_nearsightness()
     {
-        name = "Nearsightness";
+        name = Tt.datum_deathmatch_modifier_nearsightness.Text;
         description = "Oops, I forgot my glasses at home";
     }
 }
@@ -38980,7 +38981,7 @@ public partial class datum_deathmatch_modifier_ocelot : datum_deathmatch_modifie
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:221
     public datum_deathmatch_modifier_ocelot()
     {
-        name = "Ocelot";
+        name = Tt.datum_deathmatch_modifier_ocelot.Text;
         description = "Shoot faster, with extra ricochet and less spread. You're pretty good!";
     }
 
@@ -38999,7 +39000,7 @@ public partial class datum_deathmatch_modifier_stormtrooper : datum_deathmatch_m
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:243
     public datum_deathmatch_modifier_stormtrooper()
     {
-        name = "Stormtrooper Aim";
+        name = Tt.datum_deathmatch_modifier_stormtrooper.Text;
         description = "Fresh out of the 'I Can't Aim For Shit' School";
     }
 
@@ -39018,7 +39019,7 @@ public partial class datum_deathmatch_modifier_four_hands : datum_deathmatch_mod
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:256
     public datum_deathmatch_modifier_four_hands()
     {
-        name = "Four Hands";
+        name = Tt.datum_deathmatch_modifier_four_hands.Text;
         description = "When one pair isn't enough...";
     }
 }
@@ -39030,7 +39031,7 @@ public partial class datum_deathmatch_modifier_paraplegic : datum_deathmatch_mod
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:263
     public datum_deathmatch_modifier_paraplegic()
     {
-        name = "Paraplegic";
+        name = Tt.datum_deathmatch_modifier_paraplegic.Text;
         description = "Wheelchairs. For. Everyone.";
     }
 }
@@ -39042,7 +39043,7 @@ public partial class datum_deathmatch_modifier_mounts : datum_deathmatch_modifie
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:276
     public datum_deathmatch_modifier_mounts()
     {
-        name = "Mounts";
+        name = Tt.datum_deathmatch_modifier_mounts.Text;
         description = "A horse! A horse! My kingdom for a horse!";
     }
 }
@@ -39054,7 +39055,7 @@ public partial class datum_deathmatch_modifier_no_gravity : datum_deathmatch_mod
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:301
     public datum_deathmatch_modifier_no_gravity()
     {
-        name = "No Gravity";
+        name = Tt.datum_deathmatch_modifier_no_gravity.Text;
         description = "Hone your robusting skills in zero g";
     }
 
@@ -39080,7 +39081,7 @@ public partial class datum_deathmatch_modifier_drop_pod : datum_deathmatch_modif
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:316
     public datum_deathmatch_modifier_drop_pod()
     {
-        name = "Drop Pod: Syndies";
+        name = Tt.datum_deathmatch_modifier_drop_pod.Text;
         description = "Steel Rain: Syndicate Edition";
     }
 
@@ -39100,7 +39101,7 @@ public partial class datum_deathmatch_modifier_drop_pod_monsters : datum_deathma
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:389
     public datum_deathmatch_modifier_drop_pod_monsters()
     {
-        name = "Drop Pod: Monsters";
+        name = Tt.datum_deathmatch_modifier_drop_pod_monsters.Text;
         description = "Monsters are raining from the sky!";
     }
 }
@@ -39112,7 +39113,7 @@ public partial class datum_deathmatch_modifier_drop_pod_missiles : datum_deathma
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:417
     public datum_deathmatch_modifier_drop_pod_missiles()
     {
-        name = "Drop Pod: Cruise Missiles";
+        name = Tt.datum_deathmatch_modifier_drop_pod_missiles.Text;
         description = "You're going to get shelled hard";
         drop_pod_type = typeof(obj_structure_closet_supplypod_deadmatch_missile);
     }
@@ -39133,7 +39134,7 @@ public partial class datum_deathmatch_modifier_explode_on_death : datum_deathmat
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:427
     public datum_deathmatch_modifier_explode_on_death()
     {
-        name = "Explosive Death";
+        name = Tt.datum_deathmatch_modifier_explode_on_death.Text;
         description = "Everyone gets a microbomb that cannot be manually activated.";
     }
 }
@@ -39145,7 +39146,7 @@ public partial class datum_deathmatch_modifier_helgrasp : datum_deathmatch_modif
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:438
     public datum_deathmatch_modifier_helgrasp()
     {
-        name = "Helgrasped";
+        name = Tt.datum_deathmatch_modifier_helgrasp.Text;
         description = "Cursed hands are being thrown at you!";
     }
 }
@@ -39157,7 +39158,7 @@ public partial class datum_deathmatch_modifier_wasted : datum_deathmatch_modifie
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:446
     public datum_deathmatch_modifier_wasted()
     {
-        name = "Wasted";
+        name = Tt.datum_deathmatch_modifier_wasted.Text;
         description = "You've had one drink too many";
     }
 }
@@ -39169,7 +39170,7 @@ public partial class datum_deathmatch_modifier_monkeys : datum_deathmatch_modifi
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:455
     public datum_deathmatch_modifier_monkeys()
     {
-        name = "Monkeyfication";
+        name = Tt.datum_deathmatch_modifier_monkeys.Text;
         description = "Go back, I want to be monkey!";
     }
 }
@@ -39181,7 +39182,7 @@ public partial class datum_deathmatch_modifier_inverted_movement : datum_deathma
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:463
     public datum_deathmatch_modifier_inverted_movement()
     {
-        name = "Inverted Movement";
+        name = Tt.datum_deathmatch_modifier_inverted_movement.Text;
         description = "Up is down, left is right";
     }
 }
@@ -39193,7 +39194,7 @@ public partial class datum_deathmatch_modifier_minefield : datum_deathmatch_modi
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:470
     public datum_deathmatch_modifier_minefield()
     {
-        name = "Minefield";
+        name = Tt.datum_deathmatch_modifier_minefield.Text;
         description = "Oh, it seems you've trotted on a mine!";
     }
 }
@@ -39205,7 +39206,7 @@ public partial class datum_deathmatch_modifier_random : datum_deathmatch_modifie
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:498
     public datum_deathmatch_modifier_random()
     {
-        name = "Random Modifiers";
+        name = Tt.datum_deathmatch_modifier_random.Text;
         description = "Picks 3 to 5 random modifiers as the game is about to start";
         random_exempted = 1;
     }
@@ -39218,7 +39219,7 @@ public partial class datum_deathmatch_modifier_any_loadout : datum_deathmatch_mo
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:536
     public datum_deathmatch_modifier_any_loadout()
     {
-        name = "Any Loadout Allowed";
+        name = Tt.datum_deathmatch_modifier_any_loadout.Text;
         description = "Watch players pick Instagib everytime";
         random_exempted = 1;
     }
@@ -39231,7 +39232,7 @@ public partial class datum_deathmatch_modifier_hear_global_chat : datum_deathmat
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:559
     public datum_deathmatch_modifier_hear_global_chat()
     {
-        name = "Heightened Hearing";
+        name = Tt.datum_deathmatch_modifier_hear_global_chat.Text;
         description = "This lets you hear people through wall, as well as deadchat";
         random_exempted = 1;
     }
@@ -39244,7 +39245,7 @@ public partial class datum_deathmatch_modifier_apply_quirks : datum_deathmatch_m
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:567
     public datum_deathmatch_modifier_apply_quirks()
     {
-        name = "Quirks enabled";
+        name = Tt.datum_deathmatch_modifier_apply_quirks.Text;
         description = "Applies selected quirks to all players";
     }
 }
@@ -39256,7 +39257,7 @@ public partial class datum_deathmatch_modifier_martial_artistry : datum_deathmat
     // tg: code/modules/deathmatch/deathmatch_modifier.dm:577
     public datum_deathmatch_modifier_martial_artistry()
     {
-        name = "Random martial arts";
+        name = Tt.datum_deathmatch_modifier_martial_artistry.Text;
         description = "Everyone learns a random martial art!";
     }
 
@@ -39292,7 +39293,7 @@ public partial class datum_tracy : datum
 public partial class datum_detective_scan_category
 {
     public string id = "no id"; // tg: code/modules/detectivework/detective_scan_category.dm:17
-    public string name = "no name"; // tg: code/modules/detectivework/detective_scan_category.dm:19
+    public string name = Tt.datum_detective_scan_category.Text; // tg: code/modules/detectivework/detective_scan_category.dm:19
     public float display_order = 0; // tg: code/modules/detectivework/detective_scan_category.dm:21
     public string ui_icon = "question"; // tg: code/modules/detectivework/detective_scan_category.dm:23
     public string ui_icon_color = "white"; // tg: code/modules/detectivework/detective_scan_category.dm:25
@@ -39306,7 +39307,7 @@ public partial class datum_detective_scan_category_fingers : datum_detective_sca
     public datum_detective_scan_category_fingers()
     {
         id = "Prints";
-        name = "Fingerprints";
+        name = Tt.datum_detective_scan_category_fingers.Text;
         display_order = 1;
         ui_icon = "fingerprint";
         ui_icon_color = "yellow";
@@ -39321,7 +39322,7 @@ public partial class datum_detective_scan_category_blood
     public datum_detective_scan_category_blood()
     {
         id = "Blood";
-        name = "Blood DNA, Type";
+        name = Tt.datum_detective_scan_category_blood.Text;
         display_order = 2;
         ui_icon = "droplet";
         ui_icon_color = "red";
@@ -39336,7 +39337,7 @@ public partial class datum_detective_scan_category_fiber : datum_detective_scan_
     public datum_detective_scan_category_fiber()
     {
         id = "Fibers";
-        name = "Fibers";
+        name = Tt.datum_detective_scan_category_fiber.Text;
         display_order = 3;
         ui_icon = "shirt";
         ui_icon_color = "green";
@@ -39351,7 +39352,7 @@ public partial class datum_detective_scan_category_drink
     public datum_detective_scan_category_drink()
     {
         id = "Reagents";
-        name = "Reagents";
+        name = Tt.datum_detective_scan_category_drink.Text;
         display_order = 4;
         ui_icon = "flask";
         ui_icon_color = "blue";
@@ -39366,7 +39367,7 @@ public partial class datum_detective_scan_category_access
     public datum_detective_scan_category_access()
     {
         id = "ID Access";
-        name = "ID Access";
+        name = Tt.datum_detective_scan_category_access.Text;
         display_order = 5;
         ui_icon = "id-card";
         ui_icon_color = "blue";
@@ -39381,7 +39382,7 @@ public partial class datum_detective_scan_category_setting : datum_detective_sca
     public datum_detective_scan_category_setting()
     {
         id = "Active Settings";
-        name = "Active settings";
+        name = Tt.datum_detective_scan_category_setting.Text;
         display_order = 6;
         ui_icon = "wrench";
         ui_icon_color = "orange";
@@ -39396,7 +39397,7 @@ public partial class datum_detective_scan_category_holy : datum_detective_scan_c
     public datum_detective_scan_category_holy()
     {
         id = "Holy Data";
-        name = "Holy data";
+        name = Tt.datum_detective_scan_category_holy.Text;
         display_order = 7;
         ui_icon = "book-bible";
         ui_icon_color = "brown";
@@ -39411,7 +39412,7 @@ public partial class datum_detective_scan_category_illegal : datum_detective_sca
     public datum_detective_scan_category_illegal()
     {
         id = "Illegal Tech";
-        name = "Illegal tech";
+        name = Tt.datum_detective_scan_category_illegal.Text;
         display_order = 8;
         ui_icon = "handcuffs";
         ui_icon_color = "red";
@@ -39426,7 +39427,7 @@ public partial class datum_detective_scan_category_notes : datum_detective_scan_
     public datum_detective_scan_category_notes()
     {
         id = "Additional Notes";
-        name = "Additional notes";
+        name = Tt.datum_detective_scan_category_notes.Text;
         ui_icon = "clipboard";
         ui_icon_color = "yellow";
         display_order = 9;
@@ -39564,7 +39565,7 @@ public partial class datum_emote_panel
 [DmPath("/datum/error_viewer")]
 public partial class datum_error_viewer
 {
-    public string name = ""; // tg: code/modules/error_handler/error_viewer.dm:25
+    public string name = Tt.datum_error_viewer.Text; // tg: code/modules/error_handler/error_viewer.dm:25
 }
 
 // tg: code/modules/error_handler/error_viewer.dm:77 (the var block of a hand-written class)
@@ -39606,7 +39607,7 @@ public partial class datum_error_viewer_error_entry
 {
     public datum_error_viewer_error_source error_source; // tg: code/modules/error_handler/error_viewer.dm:150
     public exception exc; // tg: code/modules/error_handler/error_viewer.dm:151
-    public string desc = ""; // tg: code/modules/error_handler/error_viewer.dm:152
+    public string desc = Tt.datum_error_viewer_error_entry__desc.Text; // tg: code/modules/error_handler/error_viewer.dm:152
     public object usr_ref; // tg: code/modules/error_handler/error_viewer.dm:153
     public turf usr_loc; // tg: code/modules/error_handler/error_viewer.dm:154
     public object is_skip_count; // tg: code/modules/error_handler/error_viewer.dm:155
@@ -39805,7 +39806,7 @@ public partial class datum_spacevine_controller
 [DmPath("/datum/spacevine_mutation")]
 public partial class datum_spacevine_mutation
 {
-    public string name = ""; // tg: code/modules/events/space_vines/vine_mutations.dm:3
+    public string name = Tt.datum_spacevine_mutation.Text; // tg: code/modules/events/space_vines/vine_mutations.dm:3
     public string description = ""; // tg: code/modules/events/space_vines/vine_mutations.dm:5
     public float severity = 1; // tg: code/modules/events/space_vines/vine_mutations.dm:7
     public object hue; // tg: code/modules/events/space_vines/vine_mutations.dm:9
@@ -39820,7 +39821,7 @@ public partial class datum_spacevine_mutation_aggressive_spread
     // tg: code/modules/events/space_vines/vine_mutations.dm:233
     public datum_spacevine_mutation_aggressive_spread()
     {
-        name = "Aggressive spreading";
+        name = Tt.datum_spacevine_mutation_aggressive_spread.Text;
         description = "Heavily wounds mobs when spreading or tangling them.";
         hue = "#316b2f";
         severity = 10;
@@ -39836,7 +39837,7 @@ public partial class datum_spacevine_mutation_light
     // tg: code/modules/events/space_vines/vine_mutations.dm:73
     public datum_spacevine_mutation_light()
     {
-        name = "Light";
+        name = Tt.datum_spacevine_mutation_light.Text;
         description = "Emits light.";
         hue = "#B2EA70";
         quality = 1;
@@ -39854,7 +39855,7 @@ public partial class datum_spacevine_mutation_toxicity
     // tg: code/modules/events/space_vines/vine_mutations.dm:88
     public datum_spacevine_mutation_toxicity()
     {
-        name = "Toxic";
+        name = Tt.datum_spacevine_mutation_toxicity.Text;
         description = "Releases toxins when touched or eaten.";
         hue = "#9B3675";
         severity = 4;
@@ -39870,7 +39871,7 @@ public partial class datum_spacevine_mutation_explosive
     // tg: code/modules/events/space_vines/vine_mutations.dm:129
     public datum_spacevine_mutation_explosive()
     {
-        name = "Explosive";
+        name = Tt.datum_spacevine_mutation_explosive.Text;
         description = "Causes an explosion when destroyed.";
         hue = "#D83A56";
         quality = 2;
@@ -39886,7 +39887,7 @@ public partial class datum_spacevine_mutation_fire_proof
     // tg: code/modules/events/space_vines/vine_mutations.dm:156
     public datum_spacevine_mutation_fire_proof()
     {
-        name = "Fire proof";
+        name = Tt.datum_spacevine_mutation_fire_proof.Text;
         description = "Provides immunity to heat and burn damage.";
         hue = "#FF616D";
         quality = 4;
@@ -39902,7 +39903,7 @@ public partial class datum_spacevine_mutation_cold_proof
     // tg: code/modules/events/space_vines/vine_mutations.dm:177
     public datum_spacevine_mutation_cold_proof()
     {
-        name = "Cold proof";
+        name = Tt.datum_spacevine_mutation_cold_proof.Text;
         description = "Provides immunity to cold damage.";
         hue = "#0BD5D9";
         quality = 4;
@@ -39918,7 +39919,7 @@ public partial class datum_spacevine_mutation_temp_stabilisation
     // tg: code/modules/events/space_vines/vine_mutations.dm:193
     public datum_spacevine_mutation_temp_stabilisation()
     {
-        name = "Temperature stabilisation";
+        name = Tt.datum_spacevine_mutation_temp_stabilisation.Text;
         description = "Stabilizes the temperature of the surrounding area.";
         hue = "#B09856";
         quality = 1;
@@ -39933,7 +39934,7 @@ public partial class datum_spacevine_mutation_vine_eating
     // tg: code/modules/events/space_vines/vine_mutations.dm:217
     public datum_spacevine_mutation_vine_eating()
     {
-        name = "Vine eating";
+        name = Tt.datum_spacevine_mutation_vine_eating.Text;
         description = "Destroys other Kudzu vines on spread.";
         hue = "#F4A442";
         quality = 4;
@@ -39949,7 +39950,7 @@ public partial class datum_spacevine_mutation_transparency
     // tg: code/modules/events/space_vines/vine_mutations.dm:301
     public datum_spacevine_mutation_transparency()
     {
-        name = "transparent";
+        name = Tt.datum_spacevine_mutation_transparency.Text;
         description = "Allows light to pass through.";
         hue = "";
         quality = 1;
@@ -39978,7 +39979,7 @@ public partial class datum_spacevine_mutation_gas_eater_oxy_eater : datum_spacev
     // tg: code/modules/events/space_vines/vine_mutations.dm:338
     public datum_spacevine_mutation_gas_eater_oxy_eater()
     {
-        name = "Oxygen consuming";
+        name = Tt.datum_spacevine_mutation_gas_eater_oxy_eater.Text;
         description = "Consumes Oxygen from the surrounding area.";
         hue = "#28B5B5";
         severity = 4;
@@ -39994,7 +39995,7 @@ public partial class datum_spacevine_mutation_gas_eater_nitro_eater : datum_spac
     // tg: code/modules/events/space_vines/vine_mutations.dm:346
     public datum_spacevine_mutation_gas_eater_nitro_eater()
     {
-        name = "Nitrogen consuming";
+        name = Tt.datum_spacevine_mutation_gas_eater_nitro_eater.Text;
         description = "Consumes Nitrogen from the surrounding area.";
         hue = "#FF7B54";
         severity = 4;
@@ -40010,7 +40011,7 @@ public partial class datum_spacevine_mutation_gas_eater_carbondioxide_eater : da
     // tg: code/modules/events/space_vines/vine_mutations.dm:354
     public datum_spacevine_mutation_gas_eater_carbondioxide_eater()
     {
-        name = "CO2 consuming";
+        name = Tt.datum_spacevine_mutation_gas_eater_carbondioxide_eater.Text;
         description = "Consumes Carbon Dioxide from the surrounding area.";
         hue = "#798777";
         severity = 2;
@@ -40026,7 +40027,7 @@ public partial class datum_spacevine_mutation_gas_eater_plasma_eater : datum_spa
     // tg: code/modules/events/space_vines/vine_mutations.dm:362
     public datum_spacevine_mutation_gas_eater_plasma_eater()
     {
-        name = "Plasma consuming";
+        name = Tt.datum_spacevine_mutation_gas_eater_plasma_eater.Text;
         description = "Consumes Plasma from the surrounding area.";
         hue = "#9074b6";
         severity = 4;
@@ -40042,7 +40043,7 @@ public partial class datum_spacevine_mutation_thorns
     // tg: code/modules/events/space_vines/vine_mutations.dm:370
     public datum_spacevine_mutation_thorns()
     {
-        name = "Thorny";
+        name = Tt.datum_spacevine_mutation_thorns.Text;
         description = "Causes damage when hitting or passing through the vines.";
         hue = "#9ECCA4";
         severity = 4;
@@ -40058,7 +40059,7 @@ public partial class datum_spacevine_mutation_hardened
     // tg: code/modules/events/space_vines/vine_mutations.dm:409
     public datum_spacevine_mutation_hardened()
     {
-        name = "Hardened";
+        name = Tt.datum_spacevine_mutation_hardened.Text;
         description = "Provides resistance to cutting attacks, makes vines hardier, and prevents light from passing through.";
         hue = "#997700";
         quality = 2;
@@ -40074,7 +40075,7 @@ public partial class datum_spacevine_mutation_timid
     // tg: code/modules/events/space_vines/vine_mutations.dm:430
     public datum_spacevine_mutation_timid()
     {
-        name = "Timid";
+        name = Tt.datum_spacevine_mutation_timid.Text;
         description = "Hides the vines under structures and prevents them from tangling mobs.";
         hue = "#a4a9ac";
         quality = 1;
@@ -40090,7 +40091,7 @@ public partial class datum_spacevine_mutation_flowering
     // tg: code/modules/events/space_vines/vine_mutations.dm:450
     public datum_spacevine_mutation_flowering()
     {
-        name = "Flowering";
+        name = Tt.datum_spacevine_mutation_flowering.Text;
         description = "Causes the vine to grow flower buds which spawns man eating plants when fully grown.";
         hue = "#66DE93";
         quality = 2;
@@ -40105,7 +40106,7 @@ public partial class datum_spacevine_mutation_slippery
     // tg: code/modules/events/space_vines/vine_mutations.dm:468
     public datum_spacevine_mutation_slippery()
     {
-        name = "Slippery";
+        name = Tt.datum_spacevine_mutation_slippery.Text;
         description = "Causes the vines to be slippery";
         hue = "#a5980c";
         quality = 2;
@@ -40120,7 +40121,7 @@ public partial class datum_spacevine_mutation_conductive
     // tg: code/modules/events/space_vines/vine_mutations.dm:497
     public datum_spacevine_mutation_conductive()
     {
-        name = "Conductive";
+        name = Tt.datum_spacevine_mutation_conductive.Text;
         description = "Causes the vines to be electrified when on top of cables";
         hue = "#ad5c00";
         quality = 2;
@@ -40135,7 +40136,7 @@ public partial class datum_spacevine_mutation_radioactive
     // tg: code/modules/events/space_vines/vine_mutations.dm:526
     public datum_spacevine_mutation_radioactive()
     {
-        name = "Radioactive";
+        name = Tt.datum_spacevine_mutation_radioactive.Text;
         description = "Causes the vines to be radioactive";
         hue = "#09b82f";
         quality = 2;
@@ -40277,7 +40278,7 @@ public partial class datum_exploration_site_abandoned_refueling_station : datum_
     // tg: code/modules/explorer_drone/exploration_site.dm:190
     public datum_exploration_site_abandoned_refueling_station()
     {
-        name = "abandoned refueling station";
+        name = Tt.datum_exploration_site_abandoned_refueling_station.Text;
         description = "An old shuttle refueling station drifting through the void.";
     }
 
@@ -40297,7 +40298,7 @@ public partial class datum_exploration_site_trader_post
     // tg: code/modules/explorer_drone/exploration_site.dm:196
     public datum_exploration_site_trader_post()
     {
-        name = "unregistered trading station";
+        name = Tt.datum_exploration_site_trader_post.Text;
         description = "A weak radio transmission advertises this place as RANDOMIZED_NAME";
         fluff_type = "fluff_trading";
     }
@@ -40318,7 +40319,7 @@ public partial class datum_exploration_site_cargo_wreck : datum_exploration_site
     // tg: code/modules/explorer_drone/exploration_site.dm:209
     public datum_exploration_site_cargo_wreck()
     {
-        name = "interstellar cargo ship wreckage";
+        name = Tt.datum_exploration_site_cargo_wreck.Text;
         description = "Wreckage of a long-range cargo shuttle.";
     }
 
@@ -40338,7 +40339,7 @@ public partial class datum_exploration_site_alien_spaceship : datum_exploration_
     // tg: code/modules/explorer_drone/exploration_site.dm:215
     public datum_exploration_site_alien_spaceship()
     {
-        name = "ancient alien spaceship";
+        name = Tt.datum_exploration_site_alien_spaceship.Text;
         description = "A gigantic spaceship of unknown origin. It doesn't respond to your hails but does not prevent you boarding, either.";
     }
 
@@ -40358,7 +40359,7 @@ public partial class datum_exploration_site_uncharted_planet
     // tg: code/modules/explorer_drone/exploration_site.dm:221
     public datum_exploration_site_uncharted_planet()
     {
-        name = "uncharted planet";
+        name = Tt.datum_exploration_site_uncharted_planet.Text;
         description = "A planet missing from Nanotrasen starcharts.";
     }
 
@@ -40378,7 +40379,7 @@ public partial class datum_exploration_site_alien_ruins : datum_exploration_site
     // tg: code/modules/explorer_drone/exploration_site.dm:240
     public datum_exploration_site_alien_ruins()
     {
-        name = "alien ruins";
+        name = Tt.datum_exploration_site_alien_ruins.Text;
         description = "Alien ruins on a small moon's surface.";
         fluff_type = "fluff_ruins";
     }
@@ -40398,7 +40399,7 @@ public partial class datum_exploration_site_asteroid_belt : datum_exploration_si
     // tg: code/modules/explorer_drone/exploration_site.dm:246
     public datum_exploration_site_asteroid_belt()
     {
-        name = "asteroid belt";
+        name = Tt.datum_exploration_site_asteroid_belt.Text;
         description = "A dense asteroid belt.";
         fluff_type = "fluff_space";
     }
@@ -40418,7 +40419,7 @@ public partial class datum_exploration_site_spacemine : datum_exploration_site
     // tg: code/modules/explorer_drone/exploration_site.dm:252
     public datum_exploration_site_spacemine()
     {
-        name = "mining facility";
+        name = Tt.datum_exploration_site_spacemine.Text;
         description = "An abandoned mining facility attached to an ore-rich asteroid.";
         fluff_type = "fluff_ruins";
     }
@@ -40439,7 +40440,7 @@ public partial class datum_exploration_site_junkyard : datum_exploration_site
     // tg: code/modules/explorer_drone/exploration_site.dm:259
     public datum_exploration_site_junkyard()
     {
-        name = "space junk field";
+        name = Tt.datum_exploration_site_junkyard.Text;
         description = "A giant cluster of space junk.";
         fluff_type = "fluff_space";
     }
@@ -40673,7 +40674,7 @@ public partial class datum_scan_condition_nebula
     // tg: code/modules/explorer_drone/scanner_array.dm:358
     public datum_scan_condition_nebula()
     {
-        name = "Nebula";
+        name = Tt.datum_scan_condition_nebula.Text;
         description = "Site is within an unusually dense nebula. To reduce scanner noise, position dishes at least 15 tiles apart.";
     }
 }
@@ -40687,7 +40688,7 @@ public partial class datum_scan_condition_pulsar
     // tg: code/modules/explorer_drone/scanner_array.dm:369
     public datum_scan_condition_pulsar()
     {
-        name = "Pulsar";
+        name = Tt.datum_scan_condition_pulsar.Text;
         description = "A pulsar near the site requires dishes to be shielded from electomagnetic noise. Ensure no other machines are working near the dish.";
     }
 }
@@ -40699,7 +40700,7 @@ public partial class datum_scan_condition_asteroid_belt
     // tg: code/modules/explorer_drone/scanner_array.dm:380
     public datum_scan_condition_asteroid_belt()
     {
-        name = "Asteroid Belt";
+        name = Tt.datum_scan_condition_asteroid_belt.Text;
         description = "An asteroid belt is obscuring the direct line of sight from the station to the site. Ensure the dishes are placed outside of the station z level.";
     }
 }
@@ -40711,7 +40712,7 @@ public partial class datum_scan_condition_black_hole
     // tg: code/modules/explorer_drone/scanner_array.dm:388
     public datum_scan_condition_black_hole()
     {
-        name = "Black Hole";
+        name = Tt.datum_scan_condition_black_hole.Text;
         description = "A background black hole requires you to focus the scan point precisely. Ensure the dishes are isolated from rest of the station with at least 6 walls around them.";
     }
 }
@@ -40723,7 +40724,7 @@ public partial class datum_scan_condition_easy
     // tg: code/modules/explorer_drone/scanner_array.dm:399
     public datum_scan_condition_easy()
     {
-        name = "Easy Scan";
+        name = Tt.datum_scan_condition_easy.Text;
         description = "This site is very easy to scan, all dish power is doubled.";
     }
 }
@@ -40732,7 +40733,7 @@ public partial class datum_scan_condition_easy
 [DmPath("/datum/exploration_event")]
 public partial class datum_exploration_event
 {
-    public string name = "Something interesting"; // tg: code/modules/explorer_drone/exploration_events/_exploration_event.dm:6
+    public string name = Tt.datum_exploration_event.Text; // tg: code/modules/explorer_drone/exploration_events/_exploration_event.dm:6
     public float visited = 0; // tg: code/modules/explorer_drone/exploration_events/_exploration_event.dm:8
     public object band_values; // tg: code/modules/explorer_drone/exploration_events/_exploration_event.dm:10
     public object site_description_mod; // tg: code/modules/explorer_drone/exploration_events/_exploration_event.dm:12
@@ -40794,7 +40795,7 @@ public partial class datum_exploration_event_simple_danger_carp : datum_explorat
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:35
     public datum_exploration_event_simple_danger_carp()
     {
-        name = "space carp attack";
+        name = Tt.datum_exploration_event_simple_danger_carp.Text;
         deep_scan_description = "You detect damage patterns to the site indicating the presence of space carp.";
         description = "You are ambushed by a solitary space carp!";
         has_tool_action_text = "Fight";
@@ -40832,7 +40833,7 @@ public partial class datum_exploration_event_simple_danger_assistant : datum_exp
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:51
     public datum_exploration_event_simple_danger_assistant()
     {
-        name = "assistant attack";
+        name = Tt.datum_exploration_event_simple_danger_assistant.Text;
         deep_scan_description = "Detected mask usage coefficent suggests a sizeable crowd of undersirables on the site.";
         description = "You encounter a shaggy creature dressed in gray! It's a deranged assistant!";
         has_tool_action_text = "Fight";
@@ -40857,7 +40858,7 @@ public partial class datum_exploration_event_simple_danger_collapse : datum_expl
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:62
     public datum_exploration_event_simple_danger_collapse()
     {
-        name = "collapse";
+        name = Tt.datum_exploration_event_simple_danger_collapse.Text;
         required_tool = "drill";
         deep_scan_description = "The scan indicates that the site's structure is decrepit; caution is advised.";
         description = "A damaged ceiling gives out as you search an unexplored passage! You're trapped by the debris.";
@@ -40883,7 +40884,7 @@ public partial class datum_exploration_event_simple_danger_loose_wires : datum_e
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:74
     public datum_exploration_event_simple_danger_loose_wires()
     {
-        name = "loose wires";
+        name = Tt.datum_exploration_event_simple_danger_loose_wires.Text;
         required_tool = "multitool";
         deep_scan_description = "Scans indicate a huge quantity of damaged wiring detected on site.";
         description = "You hear a loud snap behind you! A stack of sparking high-voltage wires is blocking you way out.";
@@ -40909,7 +40910,7 @@ public partial class datum_exploration_event_simple_danger_cosmic_rays : datum_e
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:86
     public datum_exploration_event_simple_danger_cosmic_rays()
     {
-        name = "cosmic ray burst";
+        name = Tt.datum_exploration_event_simple_danger_cosmic_rays.Text;
         required_tool = "multitool";
         deep_scan_description = "Site is exposed to space radiation. Using self-diagnostic multiool attachment advised.";
         description = "The drone feed suddenly goes haywire! It seems that the drone got hit by a burst of cosmic rays! You'll have to wait for the signal to be restored.";
@@ -40935,7 +40936,7 @@ public partial class datum_exploration_event_simple_danger_alien_sentry : datum_
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:98
     public datum_exploration_event_simple_danger_alien_sentry()
     {
-        name = "alien security measure";
+        name = Tt.datum_exploration_event_simple_danger_alien_sentry.Text;
         required_tool = "translator";
         deep_scan_description = "Automated security measures of unknown origin detected on site.";
         description = "A dangerous looking machine slides out the floor and start flashing strange glyphs while emitting a high-pitched sound!";
@@ -40961,7 +40962,7 @@ public partial class datum_exploration_event_simple_danger_beast
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:110
     public datum_exploration_event_simple_danger_beast()
     {
-        name = "alien encounter";
+        name = Tt.datum_exploration_event_simple_danger_beast.Text;
         required_tool = "laser";
         deep_scan_description = "Dangerous fauna detected on site.";
         description = "You encounter an unusual beast! It prepares to strike.";
@@ -40988,7 +40989,7 @@ public partial class datum_exploration_event_simple_danger_rad : datum_explorati
     // tg: code/modules/explorer_drone/exploration_events/danger.dm:129
     public datum_exploration_event_simple_danger_rad()
     {
-        name = "irradiated section";
+        name = Tt.datum_exploration_event_simple_danger_rad.Text;
         required_tool = "multitool";
         deep_scan_description = "Scans indicate dangerous radioactive presence.";
         description = "You enter a nondescript ship section.";
@@ -41023,7 +41024,7 @@ public partial class datum_exploration_event_simple_resource
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:3
     public datum_exploration_event_simple_resource()
     {
-        name = "retrievable resource";
+        name = Tt.datum_exploration_event_simple_resource.Text;
         abstract_type = typeof(datum_exploration_event_simple_resource);
         discovery_log = "Encountered recoverable resource.";
         action_text = "Extract";
@@ -41037,7 +41038,7 @@ public partial class datum_exploration_event_simple_resource_concealed_cache : d
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:74
     public datum_exploration_event_simple_resource_concealed_cache()
     {
-        name = "concealed cache";
+        name = Tt.datum_exploration_event_simple_resource_concealed_cache.Text;
         required_tool = "welder";
         discovery_log = "Discovered a concealed, locked cache.";
         description = "You spot a cleverly hidden metal container.";
@@ -41063,7 +41064,7 @@ public partial class datum_exploration_event_simple_resource_remnants : datum_ex
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:87
     public datum_exploration_event_simple_resource_remnants()
     {
-        name = "desiccated corpse";
+        name = Tt.datum_exploration_event_simple_resource_remnants.Text;
         required_tool = "multitool";
         discovery_log = "Discovered a corpse of a humanoid.";
         description = "You find a dessicated corpose of a humanoid, though it's too damaged to identify. A locked briefcase is lying nearby.";
@@ -41089,7 +41090,7 @@ public partial class datum_exploration_event_simple_resource_gunfight : datum_ex
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:99
     public datum_exploration_event_simple_resource_gunfight()
     {
-        name = "gunfight leftovers";
+        name = Tt.datum_exploration_event_simple_resource_gunfight.Text;
         required_tool = "drill";
         discovery_log = "Discovered a site of a past gunfight.";
         description = "You find a site full of gun casings and scorched with laser marks. You notice something under some nearby rubble.";
@@ -41115,7 +41116,7 @@ public partial class datum_exploration_event_simple_resource_maint_room : datum_
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:112
     public datum_exploration_event_simple_resource_maint_room()
     {
-        name = "locked maintenance room";
+        name = Tt.datum_exploration_event_simple_resource_maint_room.Text;
         required_tool = "multitool";
         discovery_log = "Discovered a locked maintenance room.";
         success_log = "Retrieved the contents of a locked maintenance room.";
@@ -41143,7 +41144,7 @@ public partial class datum_exploration_event_simple_resource_storage : datum_exp
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:126
     public datum_exploration_event_simple_resource_storage()
     {
-        name = "storage room";
+        name = Tt.datum_exploration_event_simple_resource_storage.Text;
         required_tool = "translator";
         discovery_log = "Discovered a storage room full of crates.";
         success_log = "Used a translated manifest to find a crate of medication.";
@@ -41170,7 +41171,7 @@ public partial class datum_exploration_event_simple_resource_alien_tools : datum
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:140
     public datum_exploration_event_simple_resource_alien_tools()
     {
-        name = "alien sarcophagus";
+        name = Tt.datum_exploration_event_simple_resource_alien_tools.Text;
         required_tool = "translator";
         discovery_log = "Discovered an alien sarcophagus covered in unknown glyphs.";
         success_log = "Retrieved contents of an alien sarcophagus.";
@@ -41198,7 +41199,7 @@ public partial class datum_exploration_event_simple_resource_pod : datum_explora
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:154
     public datum_exploration_event_simple_resource_pod()
     {
-        name = "alien biopod";
+        name = Tt.datum_exploration_event_simple_resource_pod.Text;
         required_tool = "laser";
         discovery_log = "Discovered an alien pod.";
         success_log = "Retrieved contents of the alien pod.";
@@ -41226,7 +41227,7 @@ public partial class datum_exploration_event_simple_resource_fuel_storage : datu
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:169
     public datum_exploration_event_simple_resource_fuel_storage()
     {
-        name = "fuel storage";
+        name = Tt.datum_exploration_event_simple_resource_fuel_storage.Text;
         required_tool = "multitool";
         discovery_log = "Discovered ship fuel storage.";
         description = "You find the ship's fuel storage. Unfortunately, it has an electronic lock.";
@@ -41254,7 +41255,7 @@ public partial class datum_exploration_event_simple_resource_navigation : datum_
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:183
     public datum_exploration_event_simple_resource_navigation()
     {
-        name = "navigation systems";
+        name = Tt.datum_exploration_event_simple_resource_navigation.Text;
         required_tool = "translator";
         discovery_log = "Discovered ship navigation systems.";
         description = "You find the ship's navigation systems encoded in a strange language. You'll be able to use the data with a translator.";
@@ -41281,7 +41282,7 @@ public partial class datum_exploration_event_simple_resource_unknown_microbiome 
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:197
     public datum_exploration_event_simple_resource_unknown_microbiome()
     {
-        name = "unknown microbiome";
+        name = Tt.datum_exploration_event_simple_resource_unknown_microbiome.Text;
         required_tool = "translator";
         discovery_log = "Discovered a isolated microbiome.";
         description = "You discover a giant fungus colony.";
@@ -41308,7 +41309,7 @@ public partial class datum_exploration_event_simple_resource_tcg_nerd : datum_ex
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:210
     public datum_exploration_event_simple_resource_tcg_nerd()
     {
-        name = "creepy stranger";
+        name = Tt.datum_exploration_event_simple_resource_tcg_nerd.Text;
         required_tool = "translator";
         discovery_log = "Met a creepy stranger.";
         description = "You meet an inhabitant of this site, looking ragged and clearly agitated about something.";
@@ -41336,7 +41337,7 @@ public partial class datum_exploration_event_simple_resource_comms_satellite : d
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:225
     public datum_exploration_event_simple_resource_comms_satellite()
     {
-        name = "derelict comms satellite";
+        name = Tt.datum_exploration_event_simple_resource_comms_satellite.Text;
         required_tool = "multitool";
         discovery_log = "Discovered a derelict communication satellite.";
         description = "You discover a derelict communication satellite. Its encryption key is intact, but has a complicated electronic lock.";
@@ -41363,7 +41364,7 @@ public partial class datum_exploration_event_simple_resource_welded_locker
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:238
     public datum_exploration_event_simple_resource_welded_locker()
     {
-        name = "welded locker";
+        name = Tt.datum_exploration_event_simple_resource_welded_locker.Text;
         required_tool = "welder";
         discovery_log = "Discovered a hastily welded locker.";
         description = "You discover a welded locker floating through space. What could be inside...?";
@@ -41389,7 +41390,7 @@ public partial class datum_exploration_event_simple_resource_plasma_deposit : da
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:260
     public datum_exploration_event_simple_resource_plasma_deposit()
     {
-        name = "Raw Plasma Deposit";
+        name = Tt.datum_exploration_event_simple_resource_plasma_deposit.Text;
         required_tool = "drill";
         discovery_log = "Discovered a sizeable plasma deposit.";
         success_log = "Extracted the plasma from the deposit.";
@@ -41420,7 +41421,7 @@ public partial class datum_exploration_event_simple_resource_mineral_deposit
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:274
     public datum_exploration_event_simple_resource_mineral_deposit()
     {
-        name = "MATERIAL Deposit";
+        name = Tt.datum_exploration_event_simple_resource_mineral_deposit.Text;
         required_tool = "drill";
         discovery_log = "Discovered a sizeable MATRIAL deposit.";
         success_log = "Extracted the MATERIAL from the deposit.";
@@ -41464,7 +41465,7 @@ public partial class datum_exploration_event_simple_trader_vendor_ai : datum_exp
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:60
     public datum_exploration_event_simple_trader_vendor_ai()
     {
-        name = "sentient drug vending machine";
+        name = Tt.datum_exploration_event_simple_trader_vendor_ai.Text;
         requires_translator = 0;
         required_path = typeof(obj_item_stock_parts_power_store_cell_high);
         traded_path = typeof(obj_item_storage_pill_bottle_happy);
@@ -41487,7 +41488,7 @@ public partial class datum_exploration_event_simple_trader_farmer_market : datum
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:69
     public datum_exploration_event_simple_trader_farmer_market()
     {
-        name = "farmer's market";
+        name = Tt.datum_exploration_event_simple_trader_farmer_market.Text;
         deep_scan_description = "You detect an area with an unusually high concentration of edibles on site.";
         required_path = typeof(obj_item_stock_parts_servo_nano);
         amount = 1;
@@ -41510,7 +41511,7 @@ public partial class datum_exploration_event_simple_trader_fish : datum_explorat
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:78
     public datum_exploration_event_simple_trader_fish()
     {
-        name = "interstellar fish trader";
+        name = Tt.datum_exploration_event_simple_trader_fish.Text;
         requires_translator = 0;
         deep_scan_description = "You spot a giant \"FRESH FISH\" sign on site.";
         required_path = typeof(obj_item_stock_parts_power_store_cell_high);
@@ -41534,7 +41535,7 @@ public partial class datum_exploration_event_simple_trader_shady_merchant : datu
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:88
     public datum_exploration_event_simple_trader_shady_merchant()
     {
-        name = "shady merchant";
+        name = Tt.datum_exploration_event_simple_trader_shady_merchant.Text;
         requires_translator = 0;
         amount = 1;
     }
@@ -41557,7 +41558,7 @@ public partial class datum_exploration_event_simple_trader_surplus : datum_explo
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:97
     public datum_exploration_event_simple_trader_surplus()
     {
-        name = "military surplus trader";
+        name = Tt.datum_exploration_event_simple_trader_surplus.Text;
         deep_scan_description = "You decrypt a transmission advertising military surplus for sale on site.";
         traded_path = typeof(obj_item_gun_energy_laser_retro_old);
         amount = 3;
@@ -41580,7 +41581,7 @@ public partial class datum_exploration_event_simple_trader_flame_card
     // tg: code/modules/explorer_drone/exploration_events/trader.dm:106
     public datum_exploration_event_simple_trader_flame_card()
     {
-        name = "id card artisan";
+        name = Tt.datum_exploration_event_simple_trader_flame_card.Text;
         deep_scan_description = "You spy an advertisment for an ID card customisation workshop.";
         traded_path = null;
         requires_translator = 0;
@@ -41618,7 +41619,7 @@ public partial class datum_exploration_event_fluff
     // tg: code/modules/explorer_drone/exploration_events/fluff.dm:3
     public datum_exploration_event_fluff()
     {
-        name = "fluff event";
+        name = Tt.datum_exploration_event_fluff.Text;
     }
 }
 
@@ -41848,7 +41849,7 @@ public partial class datum_fish_evolution_mastodon
     // tg: code/modules/fishing/fish/fish_evolution.dm:103
     public datum_fish_evolution_mastodon()
     {
-        name = "???";
+        name = Tt.datum_fish_evolution_mastodon.Text;
         probability = 40;
         new_fish_type = typeof(obj_item_fish_mastodon);
         conditions_note = "The fish (and its mate) needs to be unusually big both in size and weight.";
@@ -41969,7 +41970,7 @@ public partial class datum_fish_evolution_nessie : datum_fish_evolution
     // tg: code/modules/fishing/fish/fish_evolution.dm:161
     public datum_fish_evolution_nessie()
     {
-        name = "???";
+        name = Tt.datum_fish_evolution_nessie.Text;
         new_fish_type = typeof(obj_item_fish_fryish_nessie);
         conditions_note = "The final stage of fritterfish growth. It gotta be big!";
         show_result_on_wiki = 0;
@@ -42036,7 +42037,7 @@ public partial class datum_fish_evolution_plasmaloop : datum_fish_evolution
 [DmPath("/datum/fish_trait")]
 public partial class datum_fish_trait
 {
-    public string name = "Unnamed Trait"; // tg: code/modules/fishing/fish/fish_traits.dm:25
+    public string name = Tt.datum_fish_trait.Text; // tg: code/modules/fishing/fish/fish_traits.dm:25
     public string catalog_description = "Uh uh, someone has forgotten to set description to this trait. Yikes!"; // tg: code/modules/fishing/fish/fish_traits.dm:27
     public DmList incompatible_traits; // tg: code/modules/fishing/fish/fish_traits.dm:29
     public float inheritability = 50; // tg: code/modules/fishing/fish/fish_traits.dm:31
@@ -42056,7 +42057,7 @@ public partial class datum_fish_trait_wary
     // tg: code/modules/fishing/fish/fish_traits.dm:133
     public datum_fish_trait_wary()
     {
-        name = "Wary";
+        name = Tt.datum_fish_trait_wary.Text;
         catalog_description = "This fish will avoid visible fish lines, cloaked line recommended.";
         bioscramble_weight = 10;
     }
@@ -42069,7 +42070,7 @@ public partial class datum_fish_trait_shiny_lover
     // tg: code/modules/fishing/fish/fish_traits.dm:146
     public datum_fish_trait_shiny_lover()
     {
-        name = "Shiny Lover";
+        name = Tt.datum_fish_trait_shiny_lover.Text;
         catalog_description = "This fish loves shiny things and money, shiny lure recommended.";
         bioscramble_weight = 10;
     }
@@ -42082,7 +42083,7 @@ public partial class datum_fish_trait_picky_eater
     // tg: code/modules/fishing/fish/fish_traits.dm:163
     public datum_fish_trait_picky_eater()
     {
-        name = "Picky Eater";
+        name = Tt.datum_fish_trait_picky_eater.Text;
         catalog_description = "This fish is very picky and will ignore low quality bait (unless it's amongst its favorites).";
         bioscramble_weight = 10;
     }
@@ -42095,7 +42096,7 @@ public partial class datum_fish_trait_nocturnal
     // tg: code/modules/fishing/fish/fish_traits.dm:195
     public datum_fish_trait_nocturnal()
     {
-        name = "Nocturnal";
+        name = Tt.datum_fish_trait_nocturnal.Text;
         catalog_description = "This fish avoids bright lights, fishing and storing in darkness recommended.";
         bioscramble_weight = 10;
     }
@@ -42108,7 +42109,7 @@ public partial class datum_fish_trait_heavy
     // tg: code/modules/fishing/fish/fish_traits.dm:239
     public datum_fish_trait_heavy()
     {
-        name = "Demersal";
+        name = Tt.datum_fish_trait_heavy.Text;
         catalog_description = "This fish tends to stay near the waterbed.";
     }
 }
@@ -42120,7 +42121,7 @@ public partial class datum_fish_trait_carnivore
     // tg: code/modules/fishing/fish/fish_traits.dm:255
     public datum_fish_trait_carnivore()
     {
-        name = "Carnivore";
+        name = Tt.datum_fish_trait_carnivore.Text;
         catalog_description = "This fish can only be baited with meat.";
     }
 
@@ -42139,7 +42140,7 @@ public partial class datum_fish_trait_vegan
     // tg: code/modules/fishing/fish/fish_traits.dm:276
     public datum_fish_trait_vegan()
     {
-        name = "Herbivore";
+        name = Tt.datum_fish_trait_vegan.Text;
         catalog_description = "This fish can only be baited with fresh produce.";
     }
 
@@ -42160,7 +42161,7 @@ public partial class datum_fish_trait_emulsijack
     // tg: code/modules/fishing/fish/fish_traits.dm:303
     public datum_fish_trait_emulsijack()
     {
-        name = "Emulsifier";
+        name = Tt.datum_fish_trait_emulsijack.Text;
         catalog_description = "This fish emits an invisible toxin that emulsifies other fish for it to feed on.";
     }
 
@@ -42180,7 +42181,7 @@ public partial class datum_fish_trait_emulsijack_psychic
     // tg: code/modules/fishing/fish/fish_traits.dm:348
     public datum_fish_trait_emulsijack_psychic()
     {
-        name = "Psychic Aura";
+        name = Tt.datum_fish_trait_emulsijack_psychic.Text;
         catalog_description = "This fish emits an almost unblockable psychic aura that assaults minds, slowly killing all nearby fish and making humanoids have a bad time.";
     }
 
@@ -42200,7 +42201,7 @@ public partial class datum_fish_trait_necrophage
     // tg: code/modules/fishing/fish/fish_traits.dm:357
     public datum_fish_trait_necrophage()
     {
-        name = "Necrophage";
+        name = Tt.datum_fish_trait_necrophage.Text;
         catalog_description = "This fish will eat carcasses of dead fish when hungry.";
     }
 
@@ -42219,7 +42220,7 @@ public partial class datum_fish_trait_parthenogenesis : datum_fish_trait
     // tg: code/modules/fishing/fish/fish_traits.dm:380
     public datum_fish_trait_parthenogenesis()
     {
-        name = "Parthenogenesis";
+        name = Tt.datum_fish_trait_parthenogenesis.Text;
         catalog_description = "This fish can reproduce asexually, without the need of a mate.";
         inheritability = 40;
     }
@@ -42239,7 +42240,7 @@ public partial class datum_fish_trait_no_mating : datum_fish_trait
     // tg: code/modules/fishing/fish/fish_traits.dm:391
     public datum_fish_trait_no_mating()
     {
-        name = "Mateless";
+        name = Tt.datum_fish_trait_no_mating.Text;
         catalog_description = "This fish cannot reproduce with other fishes.";
         bioscramble_weight = 10;
     }
@@ -42261,7 +42262,7 @@ public partial class datum_fish_trait_recessive : datum_fish_trait
     // tg: code/modules/fishing/fish/fish_traits.dm:404
     public datum_fish_trait_recessive()
     {
-        name = "Recessive";
+        name = Tt.datum_fish_trait_recessive.Text;
         catalog_description = "If crossbred, offsprings will always be of the mate species, unless it also possess the trait.";
         inheritability = 0;
         bioscramble_weight = 10;
@@ -42282,7 +42283,7 @@ public partial class datum_fish_trait_revival
     // tg: code/modules/fishing/fish/fish_traits.dm:411
     public datum_fish_trait_revival()
     {
-        name = "Self-Revival";
+        name = Tt.datum_fish_trait_revival.Text;
         catalog_description = "This fish shows a peculiar ability of reviving itself a minute or two after death.";
         bioscramble_weight = 10;
     }
@@ -42302,7 +42303,7 @@ public partial class datum_fish_trait_predator
     // tg: code/modules/fishing/fish/fish_traits.dm:445
     public datum_fish_trait_predator()
     {
-        name = "Predator";
+        name = Tt.datum_fish_trait_predator.Text;
         catalog_description = "It's a predatory fish. It'll hunt down and eat live fishes of smaller size when hungry.";
         bioscramble_weight = 10;
     }
@@ -42322,7 +42323,7 @@ public partial class datum_fish_trait_yucky : datum_fish_trait
     // tg: code/modules/fishing/fish/fish_traits.dm:476
     public datum_fish_trait_yucky()
     {
-        name = "Yucky";
+        name = Tt.datum_fish_trait_yucky.Text;
         catalog_description = "This fish tastes so repulsive, other fishes won't try to eat it.";
         bioscramble_weight = 10;
     }
@@ -42345,7 +42346,7 @@ public partial class datum_fish_trait_toxic
     // tg: code/modules/fishing/fish/fish_traits.dm:483
     public datum_fish_trait_toxic()
     {
-        name = "Toxic";
+        name = Tt.datum_fish_trait_toxic.Text;
         catalog_description = "This fish contains toxins. Feeding it to predatory fishes or people is not recommended.";
         infusion_entry = typeof(datum_infuser_entry_ttx_healing);
     }
@@ -42365,7 +42366,7 @@ public partial class datum_fish_trait_toxic_carpotoxin : datum_fish_trait_toxic
     // tg: code/modules/fishing/fish/fish_traits.dm:535
     public datum_fish_trait_toxic_carpotoxin()
     {
-        name = "Carpotoxic";
+        name = Tt.datum_fish_trait_toxic_carpotoxin.Text;
         catalog_description = "This fish contains carpotoxin. Definitely not safe for consumption.";
         infusion_entry = null;
         venom_mult = 6;
@@ -42387,7 +42388,7 @@ public partial class datum_fish_trait_toxin_immunity : datum_fish_trait
     // tg: code/modules/fishing/fish/fish_traits.dm:543
     public datum_fish_trait_toxin_immunity()
     {
-        name = "Toxin Immunity";
+        name = Tt.datum_fish_trait_toxin_immunity.Text;
         catalog_description = "This fish has developed an ample-spected immunity to toxins.";
         bioscramble_weight = 10;
     }
@@ -42407,7 +42408,7 @@ public partial class datum_fish_trait_crossbreeder : datum_fish_trait
     // tg: code/modules/fishing/fish/fish_traits.dm:549
     public datum_fish_trait_crossbreeder()
     {
-        name = "Crossbreeder";
+        name = Tt.datum_fish_trait_crossbreeder.Text;
         catalog_description = "This fish's adaptive genetics allows it to crossbreed with other fish species.";
         inheritability = 40;
         bioscramble_weight = 10;
@@ -42429,7 +42430,7 @@ public partial class datum_fish_trait_territorial
     // tg: code/modules/fishing/fish/fish_traits.dm:557
     public datum_fish_trait_territorial()
     {
-        name = "Territorial";
+        name = Tt.datum_fish_trait_territorial.Text;
         catalog_description = "This fish will start attacking other fish if the aquarium has five or more.";
         bioscramble_weight = 10;
     }
@@ -42442,7 +42443,7 @@ public partial class datum_fish_trait_lubed
     // tg: code/modules/fishing/fish/fish_traits.dm:585
     public datum_fish_trait_lubed()
     {
-        name = "Lubed";
+        name = Tt.datum_fish_trait_lubed.Text;
         catalog_description = "This fish exudes a viscous, slippery lubrificant. It's recommended not to step on it.";
         added_difficulty = 5;
         bioscramble_weight = 10;
@@ -42464,7 +42465,7 @@ public partial class datum_fish_trait_amphibious
     // tg: code/modules/fishing/fish/fish_traits.dm:614
     public datum_fish_trait_amphibious()
     {
-        name = "Amphibious";
+        name = Tt.datum_fish_trait_amphibious.Text;
         catalog_description = "This fish has developed a primitive adaptation to life on both land and water.";
         infusion_entry = typeof(datum_infuser_entry_amphibious);
         bioscramble_weight = 10;
@@ -42485,7 +42486,7 @@ public partial class datum_fish_trait_mixotroph : datum_fish_trait
     // tg: code/modules/fishing/fish/fish_traits.dm:634
     public datum_fish_trait_mixotroph()
     {
-        name = "Mixotroph";
+        name = Tt.datum_fish_trait_mixotroph.Text;
         catalog_description = "This fish is capable of substaining itself by producing its own sources of energy (food).";
     }
 
@@ -42505,7 +42506,7 @@ public partial class datum_fish_trait_antigrav
     // tg: code/modules/fishing/fish/fish_traits.dm:640
     public datum_fish_trait_antigrav()
     {
-        name = "Anti-Gravity";
+        name = Tt.datum_fish_trait_antigrav.Text;
         catalog_description = "This fish will invert the gravity of the bait at random. May fall upward outside after being caught.";
         added_difficulty = 20;
     }
@@ -42525,7 +42526,7 @@ public partial class datum_fish_trait_anxiety
     // tg: code/modules/fishing/fish/fish_traits.dm:664
     public datum_fish_trait_anxiety()
     {
-        name = "Anxiety";
+        name = Tt.datum_fish_trait_anxiety.Text;
         catalog_description = "This fish tends to die of stress when forced to be around too many other fish.";
         bioscramble_weight = 10;
     }
@@ -42538,7 +42539,7 @@ public partial class datum_fish_trait_electrogenesis
     // tg: code/modules/fishing/fish/fish_traits.dm:696
     public datum_fish_trait_electrogenesis()
     {
-        name = "Electrogenesis";
+        name = Tt.datum_fish_trait_electrogenesis.Text;
         catalog_description = "This fish is electroreceptive, and will generate electric fields. Can be harnessed inside a bioelectric generator.";
     }
 
@@ -42558,7 +42559,7 @@ public partial class datum_fish_trait_stunted
     // tg: code/modules/fishing/fish/fish_traits.dm:746
     public datum_fish_trait_stunted()
     {
-        name = "Stunted Growth";
+        name = Tt.datum_fish_trait_stunted.Text;
         catalog_description = "This chrab's development is stunted, and will not properly reach adulthood.";
     }
 
@@ -42578,7 +42579,7 @@ public partial class datum_fish_trait_stinger
     // tg: code/modules/fishing/fish/fish_traits.dm:756
     public datum_fish_trait_stinger()
     {
-        name = "Stinger";
+        name = Tt.datum_fish_trait_stinger.Text;
         catalog_description = "This fish is equipped with a sharp stringer or bill capable of delivering damage and toxins.";
     }
 
@@ -42598,7 +42599,7 @@ public partial class datum_fish_trait_toxic_barbs
     // tg: code/modules/fishing/fish/fish_traits.dm:782
     public datum_fish_trait_toxic_barbs()
     {
-        name = "Toxic Barbs";
+        name = Tt.datum_fish_trait_toxic_barbs.Text;
         catalog_description = "The stinger or bill of this fish is coated in a simple, yet effective venom.";
         bioscramble_weight = 10;
     }
@@ -42618,7 +42619,7 @@ public partial class datum_fish_trait_hallucinogenic
     // tg: code/modules/fishing/fish/fish_traits.dm:814
     public datum_fish_trait_hallucinogenic()
     {
-        name = "Hallucinogenic";
+        name = Tt.datum_fish_trait_hallucinogenic.Text;
         catalog_description = "This fish is coated with hallucinogenic neurotoxin. We advise cooking it before consumption.";
         bioscramble_weight = 10;
     }
@@ -42638,7 +42639,7 @@ public partial class datum_fish_trait_ink
     // tg: code/modules/fishing/fish/fish_traits.dm:851
     public datum_fish_trait_ink()
     {
-        name = "Ink Production";
+        name = Tt.datum_fish_trait_ink.Text;
         catalog_description = "This fish possess a sac that produces ink.";
         infusion_entry = typeof(datum_infuser_entry_squid);
         bioscramble_weight = 10;
@@ -42659,7 +42660,7 @@ public partial class datum_fish_trait_camouflage
     // tg: code/modules/fishing/fish/fish_traits.dm:888
     public datum_fish_trait_camouflage()
     {
-        name = "Camouflage";
+        name = Tt.datum_fish_trait_camouflage.Text;
         catalog_description = "This fish possess the ability to blend with its surroundings.";
         added_difficulty = 5;
         bioscramble_weight = 10;
@@ -43826,7 +43827,7 @@ public partial class datum_food_processor_process_canned_ink : datum_food_proces
 [DmPath("/datum/venue")]
 public partial class datum_venue
 {
-    public string name = "unnamed venue"; // tg: code/modules/food_and_drinks/restaurant/_venue.dm:4
+    public string name = Tt.datum_venue.Text; // tg: code/modules/food_and_drinks/restaurant/_venue.dm:4
     public string venue_type = "Restaurant Venue"; // tg: code/modules/food_and_drinks/restaurant/_venue.dm:6
     public float max_guests = 6; // tg: code/modules/food_and_drinks/restaurant/_venue.dm:8
     public DmList customer_types; // tg: code/modules/food_and_drinks/restaurant/_venue.dm:10
@@ -43860,7 +43861,7 @@ public partial class datum_venue_restaurant
     // tg: code/modules/food_and_drinks/restaurant/generic_venues.dm:4
     public datum_venue_restaurant()
     {
-        name = "restaurant";
+        name = Tt.datum_venue_restaurant.Text;
         req_access = "kitchen";
         venue_type = "Restaurant Venue";
         min_time_between_visitor = 800;
@@ -43882,7 +43883,7 @@ public partial class datum_venue_bar : datum_venue
     // tg: code/modules/food_and_drinks/restaurant/generic_venues.dm:72
     public datum_venue_bar()
     {
-        name = "bar";
+        name = Tt.datum_venue_bar.Text;
         req_access = "bar";
         venue_type = "Bar Venue";
         min_time_between_visitor = 400;
@@ -44325,7 +44326,7 @@ public partial class datum_foreign_calendar_hebrew { }
 [DmPath("/datum/instrument")]
 public partial class datum_instrument
 {
-    public string name = "Generic instrument"; // tg: code/modules/instruments/instrument_data/_instrument_data.dm:23
+    public string name = Tt.datum_instrument.Text; // tg: code/modules/instruments/instrument_data/_instrument_data.dm:23
     public object id; // tg: code/modules/instruments/instrument_data/_instrument_data.dm:25
     public string category = "Unsorted"; // tg: code/modules/instruments/instrument_data/_instrument_data.dm:27
     public DmList real_samples; // tg: code/modules/instruments/instrument_data/_instrument_data.dm:29
@@ -44358,7 +44359,7 @@ public partial class datum_instrument_brass : datum_instrument
     // tg: code/modules/instruments/instrument_data/brass.dm:2
     public datum_instrument_brass()
     {
-        name = "Generic brass instrument";
+        name = Tt.datum_instrument_brass.Text;
         category = "Brass";
         abstract_type = typeof(datum_instrument_brass);
     }
@@ -44371,7 +44372,7 @@ public partial class datum_instrument_brass_crisis_section : datum_instrument_br
     // tg: code/modules/instruments/instrument_data/brass.dm:7
     public datum_instrument_brass_crisis_section()
     {
-        name = "Crisis Brass Section";
+        name = Tt.datum_instrument_brass_crisis_section.Text;
         id = "crbrass";
     }
 
@@ -44390,7 +44391,7 @@ public partial class datum_instrument_brass_crisis_trombone : datum_instrument_b
     // tg: code/modules/instruments/instrument_data/brass.dm:15
     public datum_instrument_brass_crisis_trombone()
     {
-        name = "Crisis Trombone";
+        name = Tt.datum_instrument_brass_crisis_trombone.Text;
         id = "crtrombone";
     }
 
@@ -44409,7 +44410,7 @@ public partial class datum_instrument_brass_crisis_trumpet : datum_instrument_br
     // tg: code/modules/instruments/instrument_data/brass.dm:23
     public datum_instrument_brass_crisis_trumpet()
     {
-        name = "Crisis Trumpet";
+        name = Tt.datum_instrument_brass_crisis_trumpet.Text;
         id = "crtrumpet";
     }
 
@@ -44428,7 +44429,7 @@ public partial class datum_instrument_chromatic : datum_instrument
     // tg: code/modules/instruments/instrument_data/chromatic_percussion.dm:2
     public datum_instrument_chromatic()
     {
-        name = "Generic chromatic percussion instrument";
+        name = Tt.datum_instrument_chromatic.Text;
         category = "Chromatic percussion";
         abstract_type = typeof(datum_instrument_chromatic);
     }
@@ -44441,7 +44442,7 @@ public partial class datum_instrument_chromatic_vibraphone1 : datum_instrument_c
     // tg: code/modules/instruments/instrument_data/chromatic_percussion.dm:7
     public datum_instrument_chromatic_vibraphone1()
     {
-        name = "Crisis Vibraphone";
+        name = Tt.datum_instrument_chromatic_vibraphone1.Text;
         id = "crvibr";
     }
 
@@ -44460,7 +44461,7 @@ public partial class datum_instrument_chromatic_musicbox1 : datum_instrument_chr
     // tg: code/modules/instruments/instrument_data/chromatic_percussion.dm:15
     public datum_instrument_chromatic_musicbox1()
     {
-        name = "SGM Music Box";
+        name = Tt.datum_instrument_chromatic_musicbox1.Text;
         id = "sgmmbox";
     }
 
@@ -44479,7 +44480,7 @@ public partial class datum_instrument_chromatic_fluid_celeste : datum_instrument
     // tg: code/modules/instruments/instrument_data/chromatic_percussion.dm:23
     public datum_instrument_chromatic_fluid_celeste()
     {
-        name = "FluidR3 Celeste";
+        name = Tt.datum_instrument_chromatic_fluid_celeste.Text;
         id = "r3celeste";
     }
 
@@ -44498,7 +44499,7 @@ public partial class datum_instrument_fun : datum_instrument
     // tg: code/modules/instruments/instrument_data/fun.dm:2
     public datum_instrument_fun()
     {
-        name = "Generic Fun Instrument";
+        name = Tt.datum_instrument_fun.Text;
         category = "Fun";
         abstract_type = typeof(datum_instrument_fun);
     }
@@ -44511,7 +44512,7 @@ public partial class datum_instrument_fun_honk : datum_instrument_fun
     // tg: code/modules/instruments/instrument_data/fun.dm:7
     public datum_instrument_fun_honk()
     {
-        name = "!!HONK!!";
+        name = Tt.datum_instrument_fun_honk.Text;
         id = "honk";
     }
 
@@ -44530,7 +44531,7 @@ public partial class datum_instrument_fun_signal : datum_instrument_fun
     // tg: code/modules/instruments/instrument_data/fun.dm:12
     public datum_instrument_fun_signal()
     {
-        name = "Ping";
+        name = Tt.datum_instrument_fun_signal.Text;
         id = "ping";
     }
 
@@ -44549,7 +44550,7 @@ public partial class datum_instrument_fun_chime : datum_instrument_fun
     // tg: code/modules/instruments/instrument_data/fun.dm:17
     public datum_instrument_fun_chime()
     {
-        name = "Chime";
+        name = Tt.datum_instrument_fun_chime.Text;
         id = "chime";
     }
 
@@ -44568,7 +44569,7 @@ public partial class datum_instrument_fun_meowsynth : datum_instrument_fun
     // tg: code/modules/instruments/instrument_data/fun.dm:22
     public datum_instrument_fun_meowsynth()
     {
-        name = "MeowSynth";
+        name = Tt.datum_instrument_fun_meowsynth.Text;
         id = "meowsynth";
     }
 
@@ -44587,7 +44588,7 @@ public partial class datum_instrument_fun_spaceman : datum_instrument_fun
     // tg: code/modules/instruments/instrument_data/fun.dm:31
     public datum_instrument_fun_spaceman()
     {
-        name = "Spaceman";
+        name = Tt.datum_instrument_fun_spaceman.Text;
         id = "spaceman";
     }
 
@@ -44606,7 +44607,7 @@ public partial class datum_instrument_fun_mothscream : datum_instrument_fun
     // tg: code/modules/instruments/instrument_data/fun.dm:39
     public datum_instrument_fun_mothscream()
     {
-        name = "Moth Scream";
+        name = Tt.datum_instrument_fun_mothscream.Text;
         id = "mothscream";
         admin_only = 1;
     }
@@ -44626,7 +44627,7 @@ public partial class datum_instrument_fun_bilehorn : datum_instrument_fun
     // tg: code/modules/instruments/instrument_data/fun.dm:45
     public datum_instrument_fun_bilehorn()
     {
-        name = "Bilehorn";
+        name = Tt.datum_instrument_fun_bilehorn.Text;
         id = "bilehorn";
         admin_only = 1;
     }
@@ -44646,7 +44647,7 @@ public partial class datum_instrument_guitar : datum_instrument
     // tg: code/modules/instruments/instrument_data/guitar.dm:2
     public datum_instrument_guitar()
     {
-        name = "Generic guitar-like instrument";
+        name = Tt.datum_instrument_guitar.Text;
         category = "Guitar";
         abstract_type = typeof(datum_instrument_guitar);
     }
@@ -44659,7 +44660,7 @@ public partial class datum_instrument_guitar_steel_crisis : datum_instrument_gui
     // tg: code/modules/instruments/instrument_data/guitar.dm:7
     public datum_instrument_guitar_steel_crisis()
     {
-        name = "Crisis Steel String Guitar";
+        name = Tt.datum_instrument_guitar_steel_crisis.Text;
         id = "csteelgt";
     }
 
@@ -44678,7 +44679,7 @@ public partial class datum_instrument_guitar_nylon_crisis : datum_instrument_gui
     // tg: code/modules/instruments/instrument_data/guitar.dm:15
     public datum_instrument_guitar_nylon_crisis()
     {
-        name = "Crisis Nylon String Guitar";
+        name = Tt.datum_instrument_guitar_nylon_crisis.Text;
         id = "cnylongt";
     }
 
@@ -44697,7 +44698,7 @@ public partial class datum_instrument_guitar_clean_crisis : datum_instrument_gui
     // tg: code/modules/instruments/instrument_data/guitar.dm:23
     public datum_instrument_guitar_clean_crisis()
     {
-        name = "Crisis Clean Guitar";
+        name = Tt.datum_instrument_guitar_clean_crisis.Text;
         id = "ccleangt";
     }
 
@@ -44716,7 +44717,7 @@ public partial class datum_instrument_guitar_muted_crisis : datum_instrument_gui
     // tg: code/modules/instruments/instrument_data/guitar.dm:31
     public datum_instrument_guitar_muted_crisis()
     {
-        name = "Crisis Muted Guitar";
+        name = Tt.datum_instrument_guitar_muted_crisis.Text;
         id = "cmutedgt";
     }
 
@@ -44749,7 +44750,7 @@ public partial class datum_instrument_hardcoded_accordion : datum_instrument_har
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:11
     public datum_instrument_hardcoded_accordion()
     {
-        name = "Accordion";
+        name = Tt.datum_instrument_hardcoded_accordion.Text;
         id = "accordion";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "accordion";
@@ -44763,7 +44764,7 @@ public partial class datum_instrument_hardcoded_bikehorn : datum_instrument_hard
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:17
     public datum_instrument_hardcoded_bikehorn()
     {
-        name = "Bike Horn";
+        name = Tt.datum_instrument_hardcoded_bikehorn.Text;
         id = "bikehorn";
         legacy_instrument_ext = "ogg";
         legacy_instrument_path = "bikehorn";
@@ -44777,7 +44778,7 @@ public partial class datum_instrument_hardcoded_eguitar : datum_instrument_hardc
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:23
     public datum_instrument_hardcoded_eguitar()
     {
-        name = "Electric Guitar";
+        name = Tt.datum_instrument_hardcoded_eguitar.Text;
         id = "eguitar";
         legacy_instrument_ext = "ogg";
         legacy_instrument_path = "electric_guitar";
@@ -44791,7 +44792,7 @@ public partial class datum_instrument_hardcoded_glockenspiel : datum_instrument_
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:29
     public datum_instrument_hardcoded_glockenspiel()
     {
-        name = "Glockenspiel";
+        name = Tt.datum_instrument_hardcoded_glockenspiel.Text;
         id = "glockenspiel";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "glockenspiel";
@@ -44805,7 +44806,7 @@ public partial class datum_instrument_hardcoded_guitar : datum_instrument_hardco
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:35
     public datum_instrument_hardcoded_guitar()
     {
-        name = "Guitar";
+        name = Tt.datum_instrument_hardcoded_guitar.Text;
         id = "guitar";
         legacy_instrument_ext = "ogg";
         legacy_instrument_path = "guitar";
@@ -44819,7 +44820,7 @@ public partial class datum_instrument_hardcoded_harmonica : datum_instrument_har
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:41
     public datum_instrument_hardcoded_harmonica()
     {
-        name = "Harmonica";
+        name = Tt.datum_instrument_hardcoded_harmonica.Text;
         id = "harmonica";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "harmonica";
@@ -44833,7 +44834,7 @@ public partial class datum_instrument_hardcoded_piano : datum_instrument_hardcod
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:47
     public datum_instrument_hardcoded_piano()
     {
-        name = "Piano";
+        name = Tt.datum_instrument_hardcoded_piano.Text;
         id = "piano";
         legacy_instrument_ext = "ogg";
         legacy_instrument_path = "piano";
@@ -44847,7 +44848,7 @@ public partial class datum_instrument_hardcoded_recorder : datum_instrument_hard
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:53
     public datum_instrument_hardcoded_recorder()
     {
-        name = "Recorder";
+        name = Tt.datum_instrument_hardcoded_recorder.Text;
         id = "recorder";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "recorder";
@@ -44861,7 +44862,7 @@ public partial class datum_instrument_hardcoded_saxophone : datum_instrument_har
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:59
     public datum_instrument_hardcoded_saxophone()
     {
-        name = "Saxophone";
+        name = Tt.datum_instrument_hardcoded_saxophone.Text;
         id = "saxophone";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "saxophone";
@@ -44875,7 +44876,7 @@ public partial class datum_instrument_hardcoded_trombone : datum_instrument_hard
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:65
     public datum_instrument_hardcoded_trombone()
     {
-        name = "Trombone";
+        name = Tt.datum_instrument_hardcoded_trombone.Text;
         id = "trombone";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "trombone";
@@ -44889,7 +44890,7 @@ public partial class datum_instrument_hardcoded_violin : datum_instrument_hardco
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:71
     public datum_instrument_hardcoded_violin()
     {
-        name = "Violin";
+        name = Tt.datum_instrument_hardcoded_violin.Text;
         id = "violin";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "violin";
@@ -44903,7 +44904,7 @@ public partial class datum_instrument_hardcoded_xylophone : datum_instrument_har
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:77
     public datum_instrument_hardcoded_xylophone()
     {
-        name = "Xylophone";
+        name = Tt.datum_instrument_hardcoded_xylophone.Text;
         id = "xylophone";
         legacy_instrument_ext = "mid";
         legacy_instrument_path = "xylophone";
@@ -44917,7 +44918,7 @@ public partial class datum_instrument_hardcoded_banjo : datum_instrument_hardcod
     // tg: code/modules/instruments/instrument_data/hardcoded.dm:83
     public datum_instrument_hardcoded_banjo()
     {
-        name = "Banjo";
+        name = Tt.datum_instrument_hardcoded_banjo.Text;
         id = "banjo";
         legacy_instrument_ext = "ogg";
         legacy_instrument_path = "banjo";
@@ -44931,7 +44932,7 @@ public partial class datum_instrument_organ : datum_instrument
     // tg: code/modules/instruments/instrument_data/organ.dm:2
     public datum_instrument_organ()
     {
-        name = "Generic organ";
+        name = Tt.datum_instrument_organ.Text;
         category = "Organ";
         abstract_type = typeof(datum_instrument_organ);
     }
@@ -44944,7 +44945,7 @@ public partial class datum_instrument_organ_crisis_church : datum_instrument_org
     // tg: code/modules/instruments/instrument_data/organ.dm:7
     public datum_instrument_organ_crisis_church()
     {
-        name = "Crisis Church Organ";
+        name = Tt.datum_instrument_organ_crisis_church.Text;
         id = "crichugan";
     }
 
@@ -44963,7 +44964,7 @@ public partial class datum_instrument_organ_crisis_hammond : datum_instrument_or
     // tg: code/modules/instruments/instrument_data/organ.dm:15
     public datum_instrument_organ_crisis_hammond()
     {
-        name = "Crisis Hammond Organ";
+        name = Tt.datum_instrument_organ_crisis_hammond.Text;
         id = "crihamgan";
     }
 
@@ -44982,7 +44983,7 @@ public partial class datum_instrument_organ_crisis_accordian : datum_instrument_
     // tg: code/modules/instruments/instrument_data/organ.dm:23
     public datum_instrument_organ_crisis_accordian()
     {
-        name = "Crisis Accordian";
+        name = Tt.datum_instrument_organ_crisis_accordian.Text;
         id = "crack";
     }
 
@@ -45001,7 +45002,7 @@ public partial class datum_instrument_organ_crisis_harmonica : datum_instrument_
     // tg: code/modules/instruments/instrument_data/organ.dm:31
     public datum_instrument_organ_crisis_harmonica()
     {
-        name = "Crisis Harmonica";
+        name = Tt.datum_instrument_organ_crisis_harmonica.Text;
         id = "crharmony";
     }
 
@@ -45020,7 +45021,7 @@ public partial class datum_instrument_organ_crisis_tango_accordian : datum_instr
     // tg: code/modules/instruments/instrument_data/organ.dm:38
     public datum_instrument_organ_crisis_tango_accordian()
     {
-        name = "Crisis Tango Accordian";
+        name = Tt.datum_instrument_organ_crisis_tango_accordian.Text;
         id = "crtango";
     }
 
@@ -45039,7 +45040,7 @@ public partial class datum_instrument_piano : datum_instrument
     // tg: code/modules/instruments/instrument_data/piano.dm:2
     public datum_instrument_piano()
     {
-        name = "Generic piano";
+        name = Tt.datum_instrument_piano.Text;
         category = "Piano";
         abstract_type = typeof(datum_instrument_piano);
     }
@@ -45052,7 +45053,7 @@ public partial class datum_instrument_piano_fluid_piano : datum_instrument_piano
     // tg: code/modules/instruments/instrument_data/piano.dm:7
     public datum_instrument_piano_fluid_piano()
     {
-        name = "FluidR3 Grand Piano";
+        name = Tt.datum_instrument_piano_fluid_piano.Text;
         id = "r3grand";
     }
 
@@ -45071,7 +45072,7 @@ public partial class datum_instrument_piano_fluid_harpsichord : datum_instrument
     // tg: code/modules/instruments/instrument_data/piano.dm:18
     public datum_instrument_piano_fluid_harpsichord()
     {
-        name = "FluidR3 Harpsichord";
+        name = Tt.datum_instrument_piano_fluid_harpsichord.Text;
         id = "r3harpsi";
     }
 
@@ -45090,7 +45091,7 @@ public partial class datum_instrument_piano_crisis_harpsichord : datum_instrumen
     // tg: code/modules/instruments/instrument_data/piano.dm:29
     public datum_instrument_piano_crisis_harpsichord()
     {
-        name = "Crisis Harpsichord";
+        name = Tt.datum_instrument_piano_crisis_harpsichord.Text;
         id = "crharpsi";
     }
 
@@ -45109,7 +45110,7 @@ public partial class datum_instrument_piano_crisis_grandpiano_uni : datum_instru
     // tg: code/modules/instruments/instrument_data/piano.dm:37
     public datum_instrument_piano_crisis_grandpiano_uni()
     {
-        name = "Crisis Grand Piano One";
+        name = Tt.datum_instrument_piano_crisis_grandpiano_uni.Text;
         id = "crgrand1";
     }
 
@@ -45128,7 +45129,7 @@ public partial class datum_instrument_piano_crisis_brightpiano_uni : datum_instr
     // tg: code/modules/instruments/instrument_data/piano.dm:48
     public datum_instrument_piano_crisis_brightpiano_uni()
     {
-        name = "Crisis Bright Piano One";
+        name = Tt.datum_instrument_piano_crisis_brightpiano_uni.Text;
         id = "crbright1";
     }
 
@@ -45147,7 +45148,7 @@ public partial class datum_instrument_tones : datum_instrument
     // tg: code/modules/instruments/instrument_data/synth_tones.dm:2
     public datum_instrument_tones()
     {
-        name = "Ideal tone";
+        name = Tt.datum_instrument_tones.Text;
         category = "Tones";
         abstract_type = typeof(datum_instrument_tones);
     }
@@ -45160,7 +45161,7 @@ public partial class datum_instrument_tones_square_wave : datum_instrument_tones
     // tg: code/modules/instruments/instrument_data/synth_tones.dm:7
     public datum_instrument_tones_square_wave()
     {
-        name = "Ideal square wave";
+        name = Tt.datum_instrument_tones_square_wave.Text;
         id = "square";
     }
 
@@ -45179,7 +45180,7 @@ public partial class datum_instrument_tones_sine_wave : datum_instrument_tones
     // tg: code/modules/instruments/instrument_data/synth_tones.dm:12
     public datum_instrument_tones_sine_wave()
     {
-        name = "Ideal sine wave";
+        name = Tt.datum_instrument_tones_sine_wave.Text;
         id = "sine";
     }
 
@@ -45198,7 +45199,7 @@ public partial class datum_instrument_tones_saw_wave : datum_instrument_tones
     // tg: code/modules/instruments/instrument_data/synth_tones.dm:17
     public datum_instrument_tones_saw_wave()
     {
-        name = "Ideal sawtooth wave";
+        name = Tt.datum_instrument_tones_saw_wave.Text;
         id = "saw";
     }
 
@@ -45223,7 +45224,7 @@ public partial class datum_instrument_key
 [DmPath("/datum/song")]
 public partial class datum_song
 {
-    public string name = "Untitled"; // tg: code/modules/instruments/songs/_song.dm:9
+    public string name = Tt.datum_song.Text; // tg: code/modules/instruments/songs/_song.dm:9
     public string id = ""; // tg: code/modules/instruments/songs/_song.dm:12
     public atom parent; // tg: code/modules/instruments/songs/_song.dm:15
     public DmList lines; // tg: code/modules/instruments/songs/_song.dm:18
@@ -45601,8 +45602,8 @@ public partial class datum_language_aphasia : datum_language
     // tg: code/modules/language/aphasia.dm:2
     public datum_language_aphasia()
     {
-        name = "Gibbering";
-        desc = "It is theorized that any sufficiently brain-damaged person can speak this language.";
+        name = Tt.datum_language_aphasia.Text;
+        desc = Tt.datum_language_aphasia__desc.Text;
         flags = 8;
         key = "i";
         space_chance = 0;
@@ -45631,8 +45632,8 @@ public partial class datum_language_beachbum : datum_language
     // tg: code/modules/language/beachbum.dm:2
     public datum_language_beachbum()
     {
-        name = "Beachtongue";
-        desc = "An ancient language from the distant Beach Planet. People magically learn to speak it under the influence of space drugs.";
+        name = Tt.datum_language_beachbum.Text;
+        desc = Tt.datum_language_beachbum__desc.Text;
         key = "u";
         space_chance = 80;
         sentence_chance = 5;
@@ -45661,8 +45662,8 @@ public partial class datum_language_buzzwords : datum_language
     // tg: code/modules/language/buzzwords.dm:2
     public datum_language_buzzwords()
     {
-        name = "Buzzwords";
-        desc = "A common language to all insects, made by the rhythmic beating of wings.";
+        name = Tt.datum_language_buzzwords.Text;
+        desc = Tt.datum_language_buzzwords__desc.Text;
         key = "z";
         space_chance = 0;
         sentence_chance = 0;
@@ -45690,8 +45691,8 @@ public partial class datum_language_calcic
     // tg: code/modules/language/calcic.dm:2
     public datum_language_calcic()
     {
-        name = "Calcic";
-        desc = "The disjointed and staccato language of plasmamen. Also understood by skeletons.";
+        name = Tt.datum_language_calcic.Text;
+        desc = Tt.datum_language_calcic__desc.Text;
         key = "b";
         space_chance = 10;
         sentence_chance = 2;
@@ -45718,8 +45719,8 @@ public partial class datum_language_carptongue : datum_language
     // tg: code/modules/language/carptongue.dm:2
     public datum_language_carptongue()
     {
-        name = "Carptongue";
-        desc = "Various fishy sounds that might make sense to space carps.";
+        name = Tt.datum_language_carptongue.Text;
+        desc = Tt.datum_language_carptongue__desc.Text;
         key = "c";
         icon_state = "fish";
         flags = 3;
@@ -45749,8 +45750,8 @@ public partial class datum_language_codespeak
     // tg: code/modules/language/codespeak.dm:2
     public datum_language_codespeak()
     {
-        name = "Codespeak";
-        desc = "Syndicate operatives can use a series of codewords to convey complex information, while sounding like random concepts and drinks to anyone listening in.";
+        name = Tt.datum_language_codespeak.Text;
+        desc = Tt.datum_language_codespeak__desc.Text;
         key = "t";
         default_priority = 0;
         flags = 10;
@@ -45766,8 +45767,8 @@ public partial class datum_language_draconic
     // tg: code/modules/language/draconic.dm:2
     public datum_language_draconic()
     {
-        name = "Draconic";
-        desc = "The common language of lizard-people, composed of sibilant hisses and rattles.";
+        name = Tt.datum_language_draconic.Text;
+        desc = Tt.datum_language_draconic__desc.Text;
         key = "o";
         flags = 2;
         space_chance = 12;
@@ -45799,8 +45800,8 @@ public partial class datum_language_drone : datum_language
     // tg: code/modules/language/drone.dm:2
     public datum_language_drone()
     {
-        name = "Drone";
-        desc = "A heavily encoded damage control coordination stream, with special flags for hats.";
+        name = Tt.datum_language_drone.Text;
+        desc = Tt.datum_language_drone__desc.Text;
         key = "d";
         flags = 1;
         space_chance = 0;
@@ -45830,8 +45831,8 @@ public partial class datum_language_machine
     // tg: code/modules/language/machine.dm:2
     public datum_language_machine()
     {
-        name = "Encoded Audio Language";
-        desc = "An efficient language of encoded tones developed by synthetics and cyborgs.";
+        name = Tt.datum_language_machine.Text;
+        desc = Tt.datum_language_machine__desc.Text;
         key = "6";
         flags = 1;
         space_chance = 0;
@@ -45860,8 +45861,8 @@ public partial class datum_language_moffic
     // tg: code/modules/language/moffic.dm:2
     public datum_language_moffic()
     {
-        name = "Moffic";
-        desc = "The language of the Mothpeople borders on complete unintelligibility.";
+        name = Tt.datum_language_moffic.Text;
+        desc = Tt.datum_language_moffic__desc.Text;
         key = "m";
         space_chance = 5;
         sentence_chance = 0;
@@ -45890,8 +45891,8 @@ public partial class datum_language_monkey
     // tg: code/modules/language/monkey.dm:2
     public datum_language_monkey()
     {
-        name = "Chimpanzee";
-        desc = "Ook ook ook.";
+        name = Tt.datum_language_monkey.Text;
+        desc = Tt.datum_language_monkey__desc.Text;
         key = "1";
         space_chance = 0;
         sentence_chance = 0;
@@ -45918,8 +45919,8 @@ public partial class datum_language_mushroom : datum_language
     // tg: code/modules/language/mushroom.dm:2
     public datum_language_mushroom()
     {
-        name = "Mushroom";
-        desc = "A language that consists of the sound of periodic gusts of spore-filled air being released.";
+        name = Tt.datum_language_mushroom.Text;
+        desc = Tt.datum_language_mushroom__desc.Text;
         key = "y";
         sentence_chance = 0;
         between_word_sentence_chance = 10;
@@ -45946,8 +45947,8 @@ public partial class datum_language_narsie
     // tg: code/modules/language/narsian.dm:2
     public datum_language_narsie()
     {
-        name = "Nar'Sian";
-        desc = "The ancient, blood-soaked, impossibly complex language of Nar'Sian cultists.";
+        name = Tt.datum_language_narsie.Text;
+        desc = Tt.datum_language_narsie__desc.Text;
         key = "n";
         space_chance = 75;
         sentence_chance = 10;
@@ -45974,8 +45975,8 @@ public partial class datum_language_nekomimetic
     // tg: code/modules/language/nekomimetic.dm:2
     public datum_language_nekomimetic()
     {
-        name = "Nekomimetic";
-        desc = "To the casual observer, this language is an incomprehensible mess of broken Japanese. To the felinids, it's somehow comprehensible.";
+        name = Tt.datum_language_nekomimetic.Text;
+        desc = Tt.datum_language_nekomimetic__desc.Text;
         key = "f";
         space_chance = 15;
         sentence_chance = 0;
@@ -46004,8 +46005,8 @@ public partial class datum_language_piratespeak : datum_language
     // tg: code/modules/language/piratespeak.dm:2
     public datum_language_piratespeak()
     {
-        name = "Piratespeak";
-        desc = "The language of space pirates.";
+        name = Tt.datum_language_piratespeak.Text;
+        desc = Tt.datum_language_piratespeak__desc.Text;
         key = "p";
         space_chance = 100;
         sentence_chance = 10;
@@ -46033,8 +46034,8 @@ public partial class datum_language_shadowtongue : datum_language
     // tg: code/modules/language/shadowtongue.dm:4
     public datum_language_shadowtongue()
     {
-        name = "Shadowtongue";
-        desc = "What a grand and intoxicating innocence.";
+        name = Tt.datum_language_shadowtongue.Text;
+        desc = Tt.datum_language_shadowtongue__desc.Text;
         key = "x";
         space_chance = 40;
         sentence_chance = 0;
@@ -46063,8 +46064,8 @@ public partial class datum_language_slime : datum_language
     // tg: code/modules/language/slime.dm:2
     public datum_language_slime()
     {
-        name = "Slime";
-        desc = "A melodic and complex language spoken by slimes. Some of the notes are inaudible to humans.";
+        name = Tt.datum_language_slime.Text;
+        desc = Tt.datum_language_slime__desc.Text;
         key = "k";
         default_priority = 70;
         icon_state = "slime";
@@ -46086,8 +46087,8 @@ public partial class datum_language_spinwarder : datum_language
     // tg: code/modules/language/spinwarder.dm:4
     public datum_language_spinwarder()
     {
-        name = "Spinwarder";
-        desc = "The official language of the Spinward Stellar Coalition, as inherited from the Third Soviet Union.";
+        name = Tt.datum_language_spinwarder.Text;
+        desc = Tt.datum_language_spinwarder__desc.Text;
         key = "s";
         space_chance = 20;
         sentence_chance = 0;
@@ -46116,8 +46117,8 @@ public partial class datum_language_sylvan : datum_language
     // tg: code/modules/language/sylvan.dm:3
     public datum_language_sylvan()
     {
-        name = "Sylvan";
-        desc = "A complicated, ancient language spoken by sentient plants.";
+        name = Tt.datum_language_sylvan.Text;
+        desc = Tt.datum_language_sylvan__desc.Text;
         key = "h";
         space_chance = 10;
         sentence_chance = 0;
@@ -46146,8 +46147,8 @@ public partial class datum_language_terrum
     // tg: code/modules/language/terrum.dm:2
     public datum_language_terrum()
     {
-        name = "Terrum";
-        desc = "The language of the golems. Sounds similar to old-earth Hebrew.";
+        name = Tt.datum_language_terrum.Text;
+        desc = Tt.datum_language_terrum__desc.Text;
         key = "g";
         space_chance = 20;
         sentence_chance = 0;
@@ -46175,8 +46176,8 @@ public partial class datum_language_uncommon : datum_language
     // tg: code/modules/language/uncommon.dm:2
     public datum_language_uncommon()
     {
-        name = "Galactic Uncommon";
-        desc = "The second-most spoken Human language.";
+        name = Tt.datum_language_uncommon.Text;
+        desc = Tt.datum_language_uncommon__desc.Text;
         key = "!";
         flags = 2;
         space_chance = 20;
@@ -46205,8 +46206,8 @@ public partial class datum_language_voltaic
     // tg: code/modules/language/voltaic.dm:3
     public datum_language_voltaic()
     {
-        name = "Voltaic";
-        desc = "A sparky language made by manipulating electrical discharge.";
+        name = Tt.datum_language_voltaic.Text;
+        desc = Tt.datum_language_voltaic__desc.Text;
         key = "v";
         space_chance = 20;
         sentence_chance = 0;
@@ -46235,8 +46236,8 @@ public partial class datum_language_wormspeak : datum_language
     // tg: code/modules/language/wormspeak.dm:2
     public datum_language_wormspeak()
     {
-        name = "Wormspeak";
-        desc = "A language used by all kinds of large worms. Formed from the bellowing of their giant maws.";
+        name = Tt.datum_language_wormspeak.Text;
+        desc = Tt.datum_language_wormspeak__desc.Text;
         key = "w";
         icon_state = "wormspeak";
         default_priority = 90;
@@ -46258,8 +46259,8 @@ public partial class datum_language_xenocommon : datum_language
     // tg: code/modules/language/xenocommon.dm:2
     public datum_language_xenocommon()
     {
-        name = "Xenomorph";
-        desc = "The common tongue of the xenomorphs.";
+        name = Tt.datum_language_xenocommon.Text;
+        desc = Tt.datum_language_xenocommon__desc.Text;
         key = "4";
         default_priority = 50;
         space_chance = 0;
@@ -47660,7 +47661,7 @@ public partial class datum_mafia_controller
 [DmPath("/datum/mafia_ability")]
 public partial class datum_mafia_ability
 {
-    public string name = "Mafia Ability"; // tg: code/modules/mafia/abilities/abilities.dm:2
+    public string name = Tt.datum_mafia_ability.Text; // tg: code/modules/mafia/abilities/abilities.dm:2
     public string ability_action = "brutally murder"; // tg: code/modules/mafia/abilities/abilities.dm:3
     public string action_priority = "night_actions"; // tg: code/modules/mafia/abilities/abilities.dm:7
     public string valid_use_period = "Night Period"; // tg: code/modules/mafia/abilities/abilities.dm:9
@@ -47677,7 +47678,7 @@ public partial class datum_mafia_ability_autopsy
     // tg: code/modules/mafia/abilities/investigative/autopsy.dm:7
     public datum_mafia_ability_autopsy()
     {
-        name = "Autopsy";
+        name = Tt.datum_mafia_ability_autopsy.Text;
         ability_action = "perform an autopsy on";
         use_flags = 5;
     }
@@ -47690,7 +47691,7 @@ public partial class datum_mafia_ability_investigate
     // tg: code/modules/mafia/abilities/investigative/investigate.dm:7
     public datum_mafia_ability_investigate()
     {
-        name = "Investigate";
+        name = Tt.datum_mafia_ability_investigate.Text;
         ability_action = "investigate";
     }
 }
@@ -47702,7 +47703,7 @@ public partial class datum_mafia_ability_reveal_role
     // tg: code/modules/mafia/abilities/investigative/reveal.dm:8
     public datum_mafia_ability_reveal_role()
     {
-        name = "Reveal";
+        name = Tt.datum_mafia_ability_reveal_role.Text;
         ability_action = "psychologically evaluate";
     }
 }
@@ -47714,7 +47715,7 @@ public partial class datum_mafia_ability_thoughtfeeder
     // tg: code/modules/mafia/abilities/investigative/thoughtfeed.dm:7
     public datum_mafia_ability_thoughtfeeder()
     {
-        name = "Thoughtfeed";
+        name = Tt.datum_mafia_ability_thoughtfeeder.Text;
         ability_action = "feast on the memories of";
     }
 }
@@ -47726,7 +47727,7 @@ public partial class datum_mafia_ability_attack_visitors
     // tg: code/modules/mafia/abilities/killing/alert.dm:7
     public datum_mafia_ability_attack_visitors()
     {
-        name = "Alert";
+        name = Tt.datum_mafia_ability_attack_visitors.Text;
         ability_action = "send any visitors home with buckshot tonight";
         use_flags = 2;
     }
@@ -47741,7 +47742,7 @@ public partial class datum_mafia_ability_flicker_rampage
     // tg: code/modules/mafia/abilities/killing/flicker_rampage.dm:8
     public datum_mafia_ability_flicker_rampage()
     {
-        name = "Flicker/Rampage";
+        name = Tt.datum_mafia_ability_flicker_rampage.Text;
         ability_action = "attempt to attack or darken";
         action_priority = "night_kill";
     }
@@ -47764,7 +47765,7 @@ public partial class datum_mafia_ability_attack_player
     // tg: code/modules/mafia/abilities/killing/kill.dm:7
     public datum_mafia_ability_attack_player()
     {
-        name = "Attack";
+        name = Tt.datum_mafia_ability_attack_player.Text;
         ability_action = "attempt to attack";
         action_priority = "night_kill";
     }
@@ -47777,7 +47778,7 @@ public partial class datum_mafia_ability_attack_player_execution : datum_mafia_a
     // tg: code/modules/mafia/abilities/killing/kill.dm:36
     public datum_mafia_ability_attack_player_execution()
     {
-        name = "Execute";
+        name = Tt.datum_mafia_ability_attack_player_execution.Text;
         ability_action = "attempt to execute";
         attack_action = "executed by";
         honorable = 1;
@@ -47793,7 +47794,7 @@ public partial class datum_mafia_ability_heal
     // tg: code/modules/mafia/abilities/protective/heal.dm:8
     public datum_mafia_ability_heal()
     {
-        name = "Heal";
+        name = Tt.datum_mafia_ability_heal.Text;
         ability_action = "heal";
         action_priority = "night_actions";
         use_flags = 3;
@@ -47807,7 +47808,7 @@ public partial class datum_mafia_ability_heal_defend
     // tg: code/modules/mafia/abilities/protective/heal.dm:53
     public datum_mafia_ability_heal_defend()
     {
-        name = "Defend";
+        name = Tt.datum_mafia_ability_heal_defend.Text;
         ability_action = "defend";
         saving_message = "security fought off the attacker";
     }
@@ -47822,7 +47823,7 @@ public partial class datum_mafia_ability_vest
     // tg: code/modules/mafia/abilities/protective/vest.dm:10
     public datum_mafia_ability_vest()
     {
-        name = "Vest";
+        name = Tt.datum_mafia_ability_vest.Text;
         ability_action = "protect yourself with a vest";
         use_flags = 2;
     }
@@ -47835,7 +47836,7 @@ public partial class datum_mafia_ability_roleblock
     // tg: code/modules/mafia/abilities/support/roleblock.dm:8
     public datum_mafia_ability_roleblock()
     {
-        name = "Advise";
+        name = Tt.datum_mafia_ability_roleblock.Text;
         ability_action = "give legal counsel to";
         action_priority = "night_start";
     }
@@ -47848,7 +47849,7 @@ public partial class datum_mafia_ability_seance
     // tg: code/modules/mafia/abilities/support/seance.dm:7
     public datum_mafia_ability_seance()
     {
-        name = "Speak with the Dead";
+        name = Tt.datum_mafia_ability_seance.Text;
         action_priority = null;
         use_flags = 0;
     }
@@ -47861,7 +47862,7 @@ public partial class datum_mafia_ability_self_reveal
     // tg: code/modules/mafia/abilities/support/self_reveal.dm:8
     public datum_mafia_ability_self_reveal()
     {
-        name = "Reveal";
+        name = Tt.datum_mafia_ability_self_reveal.Text;
         ability_action = "reveal your role";
         action_priority = null;
         valid_use_period = "Morning Period";
@@ -47876,7 +47877,7 @@ public partial class datum_mafia_ability_changeling_kill
     // tg: code/modules/mafia/abilities/voting/changeling_kill.dm:8
     public datum_mafia_ability_changeling_kill()
     {
-        name = "Kill Vote";
+        name = Tt.datum_mafia_ability_changeling_kill.Text;
         ability_action = "attempt to absorb";
         action_priority = "night_kill";
     }
@@ -47889,7 +47890,7 @@ public partial class datum_mafia_ability_voting
     // tg: code/modules/mafia/abilities/voting/day_voting.dm:7
     public datum_mafia_ability_voting()
     {
-        name = "Vote";
+        name = Tt.datum_mafia_ability_voting.Text;
         ability_action = "vote for hanging";
         valid_use_period = "Voting Period";
         action_priority = null;
@@ -47900,8 +47901,8 @@ public partial class datum_mafia_ability_voting
 [DmPath("/datum/mafia_role")]
 public partial class datum_mafia_role
 {
-    public string name = "Assistant"; // tg: code/modules/mafia/roles/roles.dm:2
-    public string desc = "You are a crewmember without any special abilities."; // tg: code/modules/mafia/roles/roles.dm:3
+    public string name = Tt.datum_mafia_role.Text; // tg: code/modules/mafia/roles/roles.dm:2
+    public string desc = Tt.datum_mafia_role__desc.Text; // tg: code/modules/mafia/roles/roles.dm:3
     public string win_condition = "kill all mafia and solo killing roles."; // tg: code/modules/mafia/roles/roles.dm:4
     public float? team = 1; // tg: code/modules/mafia/roles/roles.dm:5
     public string role_type = "town overflow"; // tg: code/modules/mafia/roles/roles.dm:7
@@ -47941,8 +47942,8 @@ public partial class datum_mafia_role_mafia
     // tg: code/modules/mafia/roles/changelings/changeling.dm:2
     public datum_mafia_role_mafia()
     {
-        name = "Changeling";
-        desc = "You're a member of the changeling hive. Talk during the Night period to coordinate with your allies, and kill all non-Changelings.";
+        name = Tt.datum_mafia_role_mafia.Text;
+        desc = Tt.datum_mafia_role_mafia__desc.Text;
         team = 2;
         role_type = "mafia";
         role_flags = 2;
@@ -47969,8 +47970,8 @@ public partial class datum_mafia_role_mafia_thoughtfeeder : datum_mafia_role_maf
     // tg: code/modules/mafia/roles/changelings/changeling.dm:27
     public datum_mafia_role_mafia_thoughtfeeder()
     {
-        name = "Thoughtfeeder";
-        desc = "You're a changeling variant that feeds on the memories of others. Talk during the Night period to coordinate with your allies, and kill all non-Changelings, using your ability to learn people's roles to your advantage.";
+        name = Tt.datum_mafia_role_mafia_thoughtfeeder.Text;
+        desc = Tt.datum_mafia_role_mafia_thoughtfeeder__desc.Text;
         role_type = "mafia special";
         hud_icon = "hudthoughtfeeder";
         winner_award = typeof(datum_award_achievement_mafia_thoughtfeeder);
@@ -47991,8 +47992,8 @@ public partial class datum_mafia_role_fugitive
     // tg: code/modules/mafia/roles/neutral/neutral_benign.dm:2
     public datum_mafia_role_fugitive()
     {
-        name = "Fugitive";
-        desc = "You're on the run. You can use a vest twice to become immune for a night, and you win by surviving to the end of the game with anyone.";
+        name = Tt.datum_mafia_role_fugitive.Text;
+        desc = Tt.datum_mafia_role_fugitive__desc.Text;
         win_condition = "survive to the end of the game, with anyone";
         revealed_outfit = typeof(datum_outfit_mafia_fugitive);
         team = 4;
@@ -48020,8 +48021,8 @@ public partial class datum_mafia_role_obsessed
     // tg: code/modules/mafia/roles/neutral/neutral_chaos.dm:2
     public datum_mafia_role_obsessed()
     {
-        name = "Obsessed";
-        desc = "Lynch your obsession before you get killed at all costs!";
+        name = Tt.datum_mafia_role_obsessed.Text;
+        desc = Tt.datum_mafia_role_obsessed__desc.Text;
         win_condition = "lynch their obsession.";
         revealed_outfit = typeof(datum_outfit_mafia_obsessed);
         team = 4;
@@ -48040,8 +48041,8 @@ public partial class datum_mafia_role_clown
     // tg: code/modules/mafia/roles/neutral/neutral_chaos.dm:55
     public datum_mafia_role_clown()
     {
-        name = "Clown";
-        desc = "If you are lynched you take down one of your voters (guilty or abstain) with you and win. HONK!";
+        name = Tt.datum_mafia_role_clown.Text;
+        desc = Tt.datum_mafia_role_clown__desc.Text;
         win_condition = "get themselves lynched!";
         revealed_outfit = typeof(datum_outfit_mafia_clown);
         team = 4;
@@ -48060,8 +48061,8 @@ public partial class datum_mafia_role_traitor
     // tg: code/modules/mafia/roles/neutral/neutral_killing.dm:2
     public datum_mafia_role_traitor()
     {
-        name = "Traitor";
-        desc = "You're a solo traitor. You are immune to night kills, can kill every night and you win by outnumbering everyone else.";
+        name = Tt.datum_mafia_role_traitor.Text;
+        desc = Tt.datum_mafia_role_traitor__desc.Text;
         win_condition = "kill everyone.";
         team = 4;
         role_type = "neutral killing";
@@ -48088,8 +48089,8 @@ public partial class datum_mafia_role_nightmare
     // tg: code/modules/mafia/roles/neutral/neutral_killing.dm:28
     public datum_mafia_role_nightmare()
     {
-        name = "Nightmare";
-        desc = "You're a solo monster that cannot be detected by detective roles. You can flicker lights of another room each night, becoming immune to attacks from those roles. You can instead decide to hunt, killing everyone in a flickering room. Kill everyone to win.";
+        name = Tt.datum_mafia_role_nightmare.Text;
+        desc = Tt.datum_mafia_role_nightmare__desc.Text;
         win_condition = "kill everyone.";
         revealed_outfit = typeof(datum_outfit_mafia_nightmare);
         role_flags = 3;
@@ -48116,8 +48117,8 @@ public partial class datum_mafia_role_detective : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_investigative.dm:2
     public datum_mafia_role_detective()
     {
-        name = "Detective";
-        desc = "You can investigate a single person each night to learn their team.";
+        name = Tt.datum_mafia_role_detective.Text;
+        desc = Tt.datum_mafia_role_detective__desc.Text;
         revealed_outfit = typeof(datum_outfit_mafia_detective);
         role_type = "town invest";
         winner_award = typeof(datum_award_achievement_mafia_detective);
@@ -48140,8 +48141,8 @@ public partial class datum_mafia_role_psychologist : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_investigative.dm:14
     public datum_mafia_role_psychologist()
     {
-        name = "Psychologist";
-        desc = "You can visit someone ONCE PER GAME to reveal their true role in the morning!";
+        name = Tt.datum_mafia_role_psychologist.Text;
+        desc = Tt.datum_mafia_role_psychologist__desc.Text;
         revealed_outfit = typeof(datum_outfit_mafia_psychologist);
         role_type = "town invest";
         winner_award = typeof(datum_award_achievement_mafia_psychologist);
@@ -48164,8 +48165,8 @@ public partial class datum_mafia_role_coroner : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_investigative.dm:26
     public datum_mafia_role_coroner()
     {
-        name = "Coroner";
-        desc = "You can perform autopsies on the dead each night to discover their role.";
+        name = Tt.datum_mafia_role_coroner.Text;
+        desc = Tt.datum_mafia_role_coroner__desc.Text;
         revealed_outfit = typeof(datum_outfit_mafia_coroner);
         role_type = "town invest";
         hud_icon = "hudcoroner";
@@ -48188,8 +48189,8 @@ public partial class datum_mafia_role_hos : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_killing.dm:2
     public datum_mafia_role_hos()
     {
-        name = "Head of Security";
-        desc = "You can decide to execute at night, killing and revealing their role. If they are innocent, you will die at the start of the next night.";
+        name = Tt.datum_mafia_role_hos.Text;
+        desc = Tt.datum_mafia_role_hos__desc.Text;
         role_type = "town killing";
         role_flags = 6;
         revealed_outfit = typeof(datum_outfit_mafia_hos);
@@ -48213,8 +48214,8 @@ public partial class datum_mafia_role_warden : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_killing.dm:14
     public datum_mafia_role_warden()
     {
-        name = "Warden";
-        desc = "You can lockdown during the night once, killing any visitors, including town members.";
+        name = Tt.datum_mafia_role_warden.Text;
+        desc = Tt.datum_mafia_role_warden__desc.Text;
         role_type = "town killing";
         role_flags = 2;
         revealed_outfit = typeof(datum_outfit_mafia_warden);
@@ -48238,8 +48239,8 @@ public partial class datum_mafia_role_medical_doctor : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_protective.dm:2
     public datum_mafia_role_medical_doctor()
     {
-        name = "Medical Doctor";
-        desc = "You can protect a single person each night from killing. You can heal yourself once.";
+        name = Tt.datum_mafia_role_medical_doctor.Text;
+        desc = Tt.datum_mafia_role_medical_doctor__desc.Text;
         revealed_outfit = typeof(datum_outfit_mafia_md);
         role_type = "town protect";
         hud_icon = "hudmedicaldoctor";
@@ -48262,8 +48263,8 @@ public partial class datum_mafia_role_security_officer : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_protective.dm:13
     public datum_mafia_role_security_officer()
     {
-        name = "Security Officer";
-        desc = "You can protect a single person each night. If they are attacked, you will retaliate, killing yourself and the attacker. You can protect yourself once.";
+        name = Tt.datum_mafia_role_security_officer.Text;
+        desc = Tt.datum_mafia_role_security_officer__desc.Text;
         revealed_outfit = typeof(datum_outfit_mafia_security);
         revealed_icon = "securityofficer";
         hud_icon = "hudsecurityofficer";
@@ -48287,8 +48288,8 @@ public partial class datum_mafia_role_lawyer : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_support.dm:2
     public datum_mafia_role_lawyer()
     {
-        name = "Lawyer";
-        desc = "You can choose a person to provide extensive legal advice to, preventing night actions.";
+        name = Tt.datum_mafia_role_lawyer.Text;
+        desc = Tt.datum_mafia_role_lawyer__desc.Text;
         revealed_outfit = typeof(datum_outfit_mafia_lawyer);
         role_type = "town support";
         hud_icon = "hudlawyer";
@@ -48311,8 +48312,8 @@ public partial class datum_mafia_role_hop : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_support.dm:13
     public datum_mafia_role_hop()
     {
-        name = "Head of Personnel";
-        desc = "You can reveal yourself once per game, tripling your vote power but becoming unable to be protected!";
+        name = Tt.datum_mafia_role_hop.Text;
+        desc = Tt.datum_mafia_role_hop__desc.Text;
         role_type = "town support";
         role_flags = 2;
         hud_icon = "hudheadofpersonnel";
@@ -48336,8 +48337,8 @@ public partial class datum_mafia_role_chaplain : datum_mafia_role
     // tg: code/modules/mafia/roles/town/town_support.dm:26
     public datum_mafia_role_chaplain()
     {
-        name = "Chaplain";
-        desc = "You can communicate with spirits of the dead each night to discover dead crewmember roles.";
+        name = Tt.datum_mafia_role_chaplain.Text;
+        desc = Tt.datum_mafia_role_chaplain__desc.Text;
         role_type = "town invest";
         team = 9;
         hud_icon = "hudchaplain";
@@ -48371,7 +48372,7 @@ public partial class datum_sortrouter_filter_is_stack
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:36
     public datum_sortrouter_filter_is_stack()
     {
-        name = "input is stack";
+        name = Tt.datum_sortrouter_filter_is_stack.Text;
     }
 }
 
@@ -48382,7 +48383,7 @@ public partial class datum_sortrouter_filter_is_ore
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:42
     public datum_sortrouter_filter_is_ore()
     {
-        name = "input is ore";
+        name = Tt.datum_sortrouter_filter_is_ore.Text;
     }
 }
 
@@ -48393,7 +48394,7 @@ public partial class datum_sortrouter_filter_is_mail
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:48
     public datum_sortrouter_filter_is_mail()
     {
-        name = "input is mail";
+        name = Tt.datum_sortrouter_filter_is_mail.Text;
     }
 }
 
@@ -48404,7 +48405,7 @@ public partial class datum_sortrouter_filter_is_tagged
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:54
     public datum_sortrouter_filter_is_tagged()
     {
-        name = "input is tagged X";
+        name = Tt.datum_sortrouter_filter_is_tagged.Text;
     }
 }
 
@@ -48415,7 +48416,7 @@ public partial class datum_sortrouter_filter_name_contains
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:74
     public datum_sortrouter_filter_name_contains()
     {
-        name = "input's name contains";
+        name = Tt.datum_sortrouter_filter_name_contains.Text;
     }
 }
 
@@ -48428,7 +48429,7 @@ public partial class datum_sortrouter_filter_is_path_specific
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:89
     public datum_sortrouter_filter_is_path_specific()
     {
-        name = "input is specific item";
+        name = Tt.datum_sortrouter_filter_is_path_specific.Text;
     }
 }
 
@@ -48439,7 +48440,7 @@ public partial class datum_sortrouter_filter_is_path_specific_subtypes
     // tg: code/modules/manufactorio/machines/sorter_filters.dm:117
     public datum_sortrouter_filter_is_path_specific_subtypes()
     {
-        name = "input is specific kind of item";
+        name = Tt.datum_sortrouter_filter_is_path_specific_subtypes.Text;
     }
 }
 
@@ -48505,7 +48506,7 @@ public partial class datum_map_report
 [DmPath("/datum/space_level")]
 public partial class datum_space_level
 {
-    public string name = "NAME MISSING"; // tg: code/modules/mapping/space_management/space_level.dm:2
+    public string name = Tt.datum_space_level.Text; // tg: code/modules/mapping/space_management/space_level.dm:2
     public DmList neigbours; // tg: code/modules/mapping/space_management/space_level.dm:3
     public DmList traits; // tg: code/modules/mapping/space_management/space_level.dm:4
     public float z_value = 1; // tg: code/modules/mapping/space_management/space_level.dm:5
@@ -48607,7 +48608,7 @@ public partial class datum_voucher_set_mining_crusher_kit : datum_voucher_set_mi
     // tg: code/modules/mining/voucher_sets.dm:42
     public datum_voucher_set_mining_crusher_kit()
     {
-        name = "Crusher Kit";
+        name = Tt.datum_voucher_set_mining_crusher_kit.Text;
         description = "Contains a kinetic crusher, expanded pocket oxygen tank and a pocket fire extinguisher. Kinetic crusher is a versatile melee mining tool capable both of mining and fighting local fauna, however it is difficult to use effectively for anyone but most skilled and/or suicidal miners.";
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "crusher";
@@ -48628,7 +48629,7 @@ public partial class datum_voucher_set_mining_extraction_kit : datum_voucher_set
     // tg: code/modules/mining/voucher_sets.dm:53
     public datum_voucher_set_mining_extraction_kit()
     {
-        name = "Extraction and Rescue Kit";
+        name = Tt.datum_voucher_set_mining_extraction_kit.Text;
         description = "Contains a fulton extraction pack and a beacon signaller, which allows you to send minerals, items, dead bodies and yourself through the \"Candela\" navigation network. And as a bonus, you get 30 navigation beacons for free.";
         icon = Dm.resource("icons/obj/fulton.dmi");
         icon_state = "extraction_pack";
@@ -48649,7 +48650,7 @@ public partial class datum_voucher_set_mining_resonator_kit : datum_voucher_set_
     // tg: code/modules/mining/voucher_sets.dm:64
     public datum_voucher_set_mining_resonator_kit()
     {
-        name = "Resonator Kit";
+        name = Tt.datum_voucher_set_mining_resonator_kit.Text;
         description = "Contains a resonator and a pocket fire extinguisher. Resonator is a handheld device that creates small fields of energy that resonate until they detonate, crushing rock. It does increased damage in low pressure.";
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "resonator";
@@ -48670,7 +48671,7 @@ public partial class datum_voucher_set_mining_survival_capsule : datum_voucher_s
     // tg: code/modules/mining/voucher_sets.dm:74
     public datum_voucher_set_mining_survival_capsule()
     {
-        name = "Survival Capsule and Explorer's Webbing";
+        name = Tt.datum_voucher_set_mining_survival_capsule.Text;
         description = "Contains an explorer's webbing, which allows you to carry even more mining equipment and already has a spare shelter capsule in it.";
         icon = Dm.resource("icons/obj/clothing/belts.dmi");
         icon_state = "explorer1";
@@ -48691,7 +48692,7 @@ public partial class datum_voucher_set_mining_minebot_kit : datum_voucher_set_mi
     // tg: code/modules/mining/voucher_sets.dm:83
     public datum_voucher_set_mining_minebot_kit()
     {
-        name = "Minebot Kit";
+        name = Tt.datum_voucher_set_mining_minebot_kit.Text;
         description = "Contains a little minebot companion that helps you in storing ore and hunting wildlife. Also comes with an upgraded industrial welding tool (80u), a welding mask and a KA modkit that allows shots to pass through the minebot.";
         icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         icon_state = "mining_drone";
@@ -48712,7 +48713,7 @@ public partial class datum_voucher_set_mining_conscription_kit : datum_voucher_s
     // tg: code/modules/mining/voucher_sets.dm:95
     public datum_voucher_set_mining_conscription_kit()
     {
-        name = "Mining Conscription Kit";
+        name = Tt.datum_voucher_set_mining_conscription_kit.Text;
         description = "Contains a whole new mining starter kit for one crewmember, consisting of a proto-kinetic accelerator, a survival knife, a seclite, an explorer's suit, mesons, an automatic mining scanner, a mining satchel, a gas mask, a mining radio key and a special ID card with a basic mining access.";
         icon = Dm.resource("icons/obj/storage/backpack.dmi");
         icon_state = "duffel-explorer";
@@ -48733,7 +48734,7 @@ public partial class datum_voucher_set_mining_punching_mitts : datum_voucher_set
     // tg: code/modules/mining/voucher_sets.dm:104
     public datum_voucher_set_mining_punching_mitts()
     {
-        name = "Punching Mitts";
+        name = Tt.datum_voucher_set_mining_punching_mitts.Text;
         description = "Contains a pair of punching mitts for turning the local wilderness into the local gravel pit with your BARE HANDS.";
         icon = Dm.resource("icons/obj/clothing/gloves.dmi");
         icon_state = "punch_mitts";
@@ -48783,8 +48784,8 @@ public partial class datum_blood_type_universal
     // tg: code/modules/mob/living/blood_types.dm:244
     public datum_blood_type_universal()
     {
-        name = "U";
-        desc = "Blood cells suspended in plasma, the most abundant of which being the hemoglobin-containing red blood cells.";
+        name = Tt.datum_blood_type_universal.Text;
+        desc = Tt.datum_blood_type_universal__desc.Text;
     }
 }
 
@@ -48795,7 +48796,7 @@ public partial class datum_blood_type_universal_vampire
     // tg: code/modules/mob/living/blood_types.dm:252
     public datum_blood_type_universal_vampire()
     {
-        name = "V";
+        name = Tt.datum_blood_type_universal_vampire.Text;
         dna_string = "Hemovore DNA";
     }
 }
@@ -48807,8 +48808,8 @@ public partial class datum_blood_type_animal
     // tg: code/modules/mob/living/blood_types.dm:256
     public datum_blood_type_animal()
     {
-        name = "Y-";
-        desc = "Blood cells suspended in plasma, the most abundant of which being the hemoglobin-containing red blood cells.";
+        name = Tt.datum_blood_type_animal.Text;
+        desc = Tt.datum_blood_type_animal__desc.Text;
         dna_string = "Animal DNA";
     }
 }
@@ -48820,8 +48821,8 @@ public partial class datum_blood_type_lizard
     // tg: code/modules/mob/living/blood_types.dm:261
     public datum_blood_type_lizard()
     {
-        name = "L";
-        desc = "Green sulfhemoglobin subtype-based blood, which while less effective at transporting oxygen, is capable of withstanding much higher temperatures without breaking down or clotting.";
+        name = Tt.datum_blood_type_lizard.Text;
+        desc = Tt.datum_blood_type_lizard__desc.Text;
         dna_string = "Lizard DNA";
         color = "#035A00";
     }
@@ -48834,7 +48835,7 @@ public partial class datum_blood_type_ethereal
     // tg: code/modules/mob/living/blood_types.dm:268
     public datum_blood_type_ethereal()
     {
-        name = "LE";
+        name = Tt.datum_blood_type_ethereal.Text;
         dna_string = "Ethereal DNA";
         color = "#97ee63";
         reagent_type = typeof(datum_reagent_consumable_liquidelectricity);
@@ -48848,7 +48849,7 @@ public partial class datum_blood_type_oil
     // tg: code/modules/mob/living/blood_types.dm:289
     public datum_blood_type_oil()
     {
-        name = "Oil";
+        name = Tt.datum_blood_type_oil.Text;
         dna_string = "Oil";
         color = "#2C2C2C";
         reagent_type = typeof(datum_reagent_fuel_oil);
@@ -48864,7 +48865,7 @@ public partial class datum_blood_type_meat
     // tg: code/modules/mob/living/blood_types.dm:318
     public datum_blood_type_meat()
     {
-        name = "MT-";
+        name = Tt.datum_blood_type_meat.Text;
         dna_string = "Meaty DNA";
     }
 }
@@ -48876,8 +48877,8 @@ public partial class datum_blood_type_xeno
     // tg: code/modules/mob/living/blood_types.dm:322
     public datum_blood_type_xeno()
     {
-        name = "X*";
-        desc = "An incredibly potent mineral acid, somehow capable of carrying oxygen.";
+        name = Tt.datum_blood_type_xeno.Text;
+        desc = Tt.datum_blood_type_xeno__desc.Text;
         dna_string = "Alien DNA";
         color = "#96BB00";
         reagent_type = typeof(datum_reagent_toxin_acid);
@@ -48894,7 +48895,7 @@ public partial class datum_blood_type_clown
     // tg: code/modules/mob/living/blood_types.dm:344
     public datum_blood_type_clown()
     {
-        name = "C";
+        name = Tt.datum_blood_type_clown.Text;
         dna_string = "Clown DNA";
         reagent_type = typeof(datum_reagent_colorful_reagent);
         is_species_universal = 1;
@@ -48908,7 +48909,7 @@ public partial class datum_blood_type_slime
     // tg: code/modules/mob/living/blood_types.dm:363
     public datum_blood_type_slime()
     {
-        name = "TOX";
+        name = Tt.datum_blood_type_slime.Text;
         dna_string = "Slime DNA";
         color = "#a6959d";
         reagent_type = typeof(datum_reagent_toxin_slimejelly);
@@ -48923,7 +48924,7 @@ public partial class datum_blood_type_water
     // tg: code/modules/mob/living/blood_types.dm:378
     public datum_blood_type_water()
     {
-        name = "H2O";
+        name = Tt.datum_blood_type_water.Text;
         dna_string = "Plant DNA";
         color = "#AAAAAA77";
         reagent_type = typeof(datum_reagent_water);
@@ -48939,7 +48940,7 @@ public partial class datum_blood_type_snail
     // tg: code/modules/mob/living/blood_types.dm:391
     public datum_blood_type_snail()
     {
-        name = "S";
+        name = Tt.datum_blood_type_snail.Text;
         dna_string = "Snail DNA";
         reagent_type = typeof(datum_reagent_lube);
         restoration_chem = typeof(datum_reagent_silicon);
@@ -48961,8 +48962,8 @@ public partial class datum_blood_type_random_chemical
 [DmPath("/datum/guardian_fluff")]
 public partial class datum_guardian_fluff
 {
-    public string name = "Guardian Spirit"; // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:7
-    public string desc = "A mysterious being that stands by its charge, ever vigilant."; // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:9
+    public string name = Tt.datum_guardian_fluff.Text; // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:7
+    public string desc = Tt.datum_guardian_fluff__desc.Text; // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:9
     public string fluff_type = "magic"; // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:11
     public string bubble_icon = "guardian"; // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:13
     public string icon_state = "magicbase"; // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:15
@@ -48990,7 +48991,7 @@ public partial class datum_guardian_fluff_tech : datum_guardian_fluff
     // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:65
     public datum_guardian_fluff_tech()
     {
-        name = "Holoparasite";
+        name = Tt.datum_guardian_fluff_tech.Text;
         fluff_type = "tech";
         bubble_icon = "holo";
         icon_state = "techbase";
@@ -49012,7 +49013,7 @@ public partial class datum_guardian_fluff_miner : datum_guardian_fluff
     // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:86
     public datum_guardian_fluff_miner()
     {
-        name = "Power Miner";
+        name = Tt.datum_guardian_fluff_miner.Text;
         icon_state = "minerbase";
         overlay_state = "miner";
     }
@@ -49032,9 +49033,9 @@ public partial class datum_guardian_fluff_carp : datum_guardian_fluff
     // tg: code/modules/mob/living/basic/guardian/guardian_fluff.dm:105
     public datum_guardian_fluff_carp()
     {
-        name = "Holocarp";
+        name = Tt.datum_guardian_fluff_carp.Text;
         fluff_type = "tech";
-        desc = "A mysterious fish that swims by its charge, ever fingilant.";
+        desc = Tt.datum_guardian_fluff_carp__desc.Text;
         icon_state = null;
         bubble_icon = "holo";
         overlay_state = "carp";
@@ -49802,7 +49803,7 @@ public partial class datum_camerachunk
 [DmPath("/datum/robot_energy_storage")]
 public partial class datum_robot_energy_storage
 {
-    public string name = "Generic energy storage"; // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1086
+    public string name = Tt.datum_robot_energy_storage.Text; // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1086
     public float max_energy = 30000; // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1087
     public float recharge_rate = 1000; // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1088
     public object energy; // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1089
@@ -49819,7 +49820,7 @@ public partial class datum_robot_energy_storage_material
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1131
     public datum_robot_energy_storage_material()
     {
-        name = "generic material storage";
+        name = Tt.datum_robot_energy_storage_material.Text;
         renewable = 0;
     }
 }
@@ -49831,7 +49832,7 @@ public partial class datum_robot_energy_storage_material_iron : datum_robot_ener
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1141
     public datum_robot_energy_storage_material_iron()
     {
-        name = "Iron Synthesizer";
+        name = Tt.datum_robot_energy_storage_material_iron.Text;
         mat_type = typeof(datum_material_iron);
     }
 }
@@ -49843,7 +49844,7 @@ public partial class datum_robot_energy_storage_material_glass : datum_robot_ene
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1145
     public datum_robot_energy_storage_material_glass()
     {
-        name = "Glass Synthesizer";
+        name = Tt.datum_robot_energy_storage_material_glass.Text;
         mat_type = typeof(datum_material_glass);
     }
 }
@@ -49857,7 +49858,7 @@ public partial class datum_robot_energy_storage_wire : datum_robot_energy_storag
     {
         max_energy = 50;
         recharge_rate = 2;
-        name = "Wire Synthesizer";
+        name = Tt.datum_robot_energy_storage_wire.Text;
     }
 }
 
@@ -49870,7 +49871,7 @@ public partial class datum_robot_energy_storage_medical : datum_robot_energy_sto
     {
         max_energy = 2500;
         recharge_rate = 250;
-        name = "Medical Synthesizer";
+        name = Tt.datum_robot_energy_storage_medical.Text;
     }
 }
 
@@ -49883,7 +49884,7 @@ public partial class datum_robot_energy_storage_beacon : datum_robot_energy_stor
     {
         max_energy = 30;
         recharge_rate = 1;
-        name = "Marker Beacon Storage";
+        name = Tt.datum_robot_energy_storage_beacon.Text;
     }
 }
 
@@ -49896,7 +49897,7 @@ public partial class datum_robot_energy_storage_pipe_cleaner : datum_robot_energ
     {
         max_energy = 50;
         recharge_rate = 2;
-        name = "Pipe Cleaner Synthesizer";
+        name = Tt.datum_robot_energy_storage_pipe_cleaner.Text;
     }
 }
 
@@ -49904,7 +49905,7 @@ public partial class datum_robot_energy_storage_pipe_cleaner : datum_robot_energ
 [DmPath("/datum/mod_link")]
 public partial class datum_mod_link
 {
-    public string name = "MODlink"; // tg: code/modules/mod/mod_link.dm:337
+    public string name = Tt.datum_mod_link.Text; // tg: code/modules/mod/mod_link.dm:337
     public object frequency; // tg: code/modules/mod/mod_link.dm:339
     public string id = ""; // tg: code/modules/mod/mod_link.dm:341
     public atom_movable holder; // tg: code/modules/mod/mod_link.dm:343
@@ -50045,7 +50046,7 @@ public partial class datum_pai_screen_image_angry : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:15
     public datum_pai_screen_image_angry()
     {
-        name = "Angry";
+        name = Tt.datum_pai_screen_image_angry.Text;
         icon_state = "pai-angry";
         interface_icon = "angry";
     }
@@ -50058,7 +50059,7 @@ public partial class datum_pai_screen_image_cat : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:20
     public datum_pai_screen_image_cat()
     {
-        name = "Cat";
+        name = Tt.datum_pai_screen_image_cat.Text;
         icon_state = "pai-cat";
         interface_icon = "cat";
     }
@@ -50071,7 +50072,7 @@ public partial class datum_pai_screen_image_extremely_happy : datum_pai_screen_i
     // tg: code/modules/pai/datums/screen_icon.dm:25
     public datum_pai_screen_image_extremely_happy()
     {
-        name = "Extremely Happy";
+        name = Tt.datum_pai_screen_image_extremely_happy.Text;
         icon_state = "pai-extremely-happy";
         interface_icon = "grin-beam";
     }
@@ -50084,7 +50085,7 @@ public partial class datum_pai_screen_image_face : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:30
     public datum_pai_screen_image_face()
     {
-        name = "Face";
+        name = Tt.datum_pai_screen_image_face.Text;
         icon_state = "pai-face";
         interface_icon = "grin-alt";
     }
@@ -50097,7 +50098,7 @@ public partial class datum_pai_screen_image_happy : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:35
     public datum_pai_screen_image_happy()
     {
-        name = "Happy";
+        name = Tt.datum_pai_screen_image_happy.Text;
         icon_state = "pai-happy";
         interface_icon = "smile";
     }
@@ -50110,7 +50111,7 @@ public partial class datum_pai_screen_image_laugh : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:40
     public datum_pai_screen_image_laugh()
     {
-        name = "Laugh";
+        name = Tt.datum_pai_screen_image_laugh.Text;
         icon_state = "pai-laugh";
         interface_icon = "grin-tears";
     }
@@ -50123,7 +50124,7 @@ public partial class datum_pai_screen_image_neutral : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:45
     public datum_pai_screen_image_neutral()
     {
-        name = "Neutral";
+        name = Tt.datum_pai_screen_image_neutral.Text;
         icon_state = "pai-null";
         interface_icon = "meh";
     }
@@ -50136,7 +50137,7 @@ public partial class datum_pai_screen_image_off : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:50
     public datum_pai_screen_image_off()
     {
-        name = "None";
+        name = Tt.datum_pai_screen_image_off.Text;
         icon_state = "pai-off";
         interface_icon = "meh-blank";
     }
@@ -50149,7 +50150,7 @@ public partial class datum_pai_screen_image_sad : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:55
     public datum_pai_screen_image_sad()
     {
-        name = "Sad";
+        name = Tt.datum_pai_screen_image_sad.Text;
         icon_state = "pai-sad";
         interface_icon = "sad-cry";
     }
@@ -50162,7 +50163,7 @@ public partial class datum_pai_screen_image_sunglasses : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:60
     public datum_pai_screen_image_sunglasses()
     {
-        name = "Sunglasses";
+        name = Tt.datum_pai_screen_image_sunglasses.Text;
         icon_state = "pai-sunglasses";
         interface_icon = "sun";
     }
@@ -50175,7 +50176,7 @@ public partial class datum_pai_screen_image_what : datum_pai_screen_image
     // tg: code/modules/pai/datums/screen_icon.dm:65
     public datum_pai_screen_image_what()
     {
-        name = "What";
+        name = Tt.datum_pai_screen_image_what.Text;
         icon_state = "pai-what";
         interface_icon = "frown-open";
     }
@@ -50312,7 +50313,7 @@ public partial class datum_sm_gas_carbon_dioxide
         heat_modifier = 1;
         heat_power_generation = 1;
         powerloss_inhibition = 1;
-        desc = "When absorbed by the Supermatter and exposed to oxygen, Pluoxium will be generated.";
+        desc = Tt.datum_sm_gas_carbon_dioxide__desc.Text;
     }
 }
 
@@ -50395,7 +50396,7 @@ public partial class datum_sm_gas_bz
         heat_modifier = 4;
         power_transmission = -0.2f;
         heat_power_generation = 1;
-        desc = "Will emit nuclear particles at compositions above 40%";
+        desc = Tt.datum_sm_gas_bz__desc.Text;
     }
 }
 
@@ -50422,7 +50423,7 @@ public partial class datum_sm_gas_miasma
     {
         gas_path = typeof(datum_gas_miasma);
         heat_power_generation = 0.5f;
-        desc = "Will be consumed by the Supermatter to generate power.";
+        desc = Tt.datum_sm_gas_miasma__desc.Text;
     }
 }
 
@@ -50495,7 +50496,7 @@ public partial class datum_sm_gas_zauker
         heat_modifier = 7;
         power_transmission = 2;
         heat_power_generation = 1;
-        desc = "Will generate electrical zaps.";
+        desc = Tt.datum_sm_gas_zauker__desc.Text;
     }
 }
 
@@ -50528,7 +50529,7 @@ public partial class datum_sm_delam_cascade
     // tg: code/modules/power/supermatter/supermatter_delamination/cascade_delam.dm:2
     public datum_sm_delam_cascade()
     {
-        name = "resonance cascade";
+        name = Tt.datum_sm_delam_cascade.Text;
     }
 }
 
@@ -50539,7 +50540,7 @@ public partial class datum_sm_delam_singularity
     // tg: code/modules/power/supermatter/supermatter_delamination/common_delams.dm:5
     public datum_sm_delam_singularity()
     {
-        name = "singularity delamination";
+        name = Tt.datum_sm_delam_singularity.Text;
     }
 }
 
@@ -50550,7 +50551,7 @@ public partial class datum_sm_delam_tesla
     // tg: code/modules/power/supermatter/supermatter_delamination/common_delams.dm:65
     public datum_sm_delam_tesla()
     {
-        name = "tesla delamination";
+        name = Tt.datum_sm_delam_tesla.Text;
     }
 }
 
@@ -50561,7 +50562,7 @@ public partial class datum_sm_delam_explosive
     // tg: code/modules/power/supermatter/supermatter_delamination/common_delams.dm:114
     public datum_sm_delam_explosive()
     {
-        name = "explosive delamination";
+        name = Tt.datum_sm_delam_explosive.Text;
     }
 }
 
@@ -50702,7 +50703,7 @@ public partial class datum_stacked_metabolization_effect_astrotame_cream
 [DmPath("/datum/addiction")]
 public partial class datum_addiction
 {
-    public string name = "cringe code"; // tg: code/modules/reagents/withdrawal/_addiction.dm:6
+    public string name = Tt.datum_addiction.Text; // tg: code/modules/reagents/withdrawal/_addiction.dm:6
     public string description = "A harmful dependence on cringe code."; // tg: code/modules/reagents/withdrawal/_addiction.dm:8
     public string symptoms = "Wants more cringe code."; // tg: code/modules/reagents/withdrawal/_addiction.dm:10
     public float addiction_gain_threshold = 600; // tg: code/modules/reagents/withdrawal/_addiction.dm:12
@@ -50731,7 +50732,7 @@ public partial class datum_addiction_opioids
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:3
     public datum_addiction_opioids()
     {
-        name = "opioid";
+        name = Tt.datum_addiction_opioids.Text;
         description = "Patient has developed a dependence on opioid substances.";
         symptoms = "Expresses a desire for painkillers, and when in withdrawl, experiences drowsiness, high blood pressure, and nausea.";
     }
@@ -50751,7 +50752,7 @@ public partial class datum_addiction_stimulants
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:30
     public datum_addiction_stimulants()
     {
-        name = "stimulant";
+        name = Tt.datum_addiction_stimulants.Text;
         description = "Patient has developed a dependence on stimulant substances.";
         symptoms = "Expresses a desire for stimulants, and when in withdrawal, experiences fatigue, slowness, and difficulty concentrating.";
     }
@@ -50771,7 +50772,7 @@ public partial class datum_addiction_alcohol
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:55
     public datum_addiction_alcohol()
     {
-        name = "alcohol";
+        name = Tt.datum_addiction_alcohol.Text;
         description = "Patient has developed a dependence on alcohol.";
         symptoms = "Expresses a desire for alcoholic beverages, and when in withdrawal, experiences jitteriness, hallucinations, and potentially seizures.";
     }
@@ -50791,7 +50792,7 @@ public partial class datum_addiction_hallucinogens
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:77
     public datum_addiction_hallucinogens()
     {
-        name = "hallucinogen";
+        name = Tt.datum_addiction_hallucinogens.Text;
         description = "Patient has developed a dependence on hallucinogenic substances.";
         symptoms = "Expresses a desire for hallucinogens, and when in withdrawal, experiences feelings of emptiness, difficulty seeing, and disconnection from reality.";
     }
@@ -50811,7 +50812,7 @@ public partial class datum_addiction_maintenance_drugs
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:101
     public datum_addiction_maintenance_drugs()
     {
-        name = "maintenance drug";
+        name = Tt.datum_addiction_maintenance_drugs.Text;
         description = "Patient has developed a dependence on maintenance drugs.";
         symptoms = "Expresses a desire for maintenance drugs, and when in withdrawal, experiences various adaptions such as light sensitivity, numbness, changes to taste, enhanced hair growth, and greater low light vision.";
     }
@@ -50834,7 +50835,7 @@ public partial class datum_addiction_medicine
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:164
     public datum_addiction_medicine()
     {
-        name = "medicine";
+        name = Tt.datum_addiction_medicine.Text;
         description = "Patient has developed a dependence on medicine, similar to that of Hypochondria.";
         symptoms = "Expresses a need for medication despite being otherwise healthy, and when in withdrawal, experiences coughing fits, hallucinations, and distorted health perceptions.";
     }
@@ -50854,7 +50855,7 @@ public partial class datum_addiction_nicotine
     // tg: code/modules/reagents/withdrawal/generic_addictions.dm:278
     public datum_addiction_nicotine()
     {
-        name = "nicotine";
+        name = Tt.datum_addiction_nicotine.Text;
         description = "Patient has developed a dependence on nicotine.";
         symptoms = "Expresses a desire for nicotine products, and when in withdrawal, experiences jitteriness, coughing, and difficulty concentrating.";
         addiction_relief_treshold = 0.01f;
@@ -50874,8 +50875,8 @@ public partial class datum_addiction_nicotine
 [DmPath("/datum/religion_rites")]
 public partial class datum_religion_rites
 {
-    public string name = "religious rite"; // tg: code/modules/religion/rites.dm:3
-    public string desc = "immm gonna rooon"; // tg: code/modules/religion/rites.dm:5
+    public string name = Tt.datum_religion_rites.Text; // tg: code/modules/religion/rites.dm:3
+    public string desc = Tt.datum_religion_rites__desc.Text; // tg: code/modules/religion/rites.dm:5
     public float ritual_length = 100; // tg: code/modules/religion/rites.dm:7
     public DmList ritual_invocations; // tg: code/modules/religion/rites.dm:9
     public object invoke_msg; // tg: code/modules/religion/rites.dm:11
@@ -50892,8 +50893,8 @@ public partial class datum_religion_rites_deaconize
     // tg: code/modules/religion/deaconize.dm:7
     public datum_religion_rites_deaconize()
     {
-        name = "Deaconize";
-        desc = "Converts someone to your sect. They must be willing, so the first invocation will only prompt them to join. They will gain the same holy abilities as you. This is a one-time use rite, so make sure they are worthy!";
+        name = Tt.datum_religion_rites_deaconize.Text;
+        desc = Tt.datum_religion_rites_deaconize__desc.Text;
         ritual_length = 300;
         invoke_msg = "And use them to the best of our abilities.";
         rite_flags = 6;
@@ -50914,7 +50915,7 @@ public partial class datum_religion_rites_deaconize_dreamers
     // tg: code/modules/religion/dreams/deaconize_dreamer.dm:2
     public datum_religion_rites_deaconize_dreamers()
     {
-        desc = "Converts someone to your sect. They must be willing, so the first invocation will only prompt them to join. They will gain the same holy abilities as you. You can deaconize up to three followers, so choose wisely!";
+        desc = Tt.datum_religion_rites_deaconize_dreamers__desc.Text;
         rite_flags = 2;
     }
 }
@@ -50926,8 +50927,8 @@ public partial class datum_religion_rites_deaconize_crusader
     // tg: code/modules/religion/honorbound/honorbound_rites.dm:119
     public datum_religion_rites_deaconize_crusader()
     {
-        name = "Join Crusade";
-        desc = "Converts someone to your sect. They must be willing, so the first invocation will only prompt them to join. They will become honorbound like you, and you will gain a massive favor boost!";
+        name = Tt.datum_religion_rites_deaconize_crusader.Text;
+        desc = Tt.datum_religion_rites_deaconize_crusader__desc.Text;
         ritual_length = 300;
         invoke_msg = "... And the code must be upheld!";
         rite_flags = 2;
@@ -50948,8 +50949,8 @@ public partial class datum_religion_rites_synthconversion
     // tg: code/modules/religion/rites.dm:81
     public datum_religion_rites_synthconversion()
     {
-        name = "Synthetic Conversion";
-        desc = "Convert a humanoid individual into a (superior) android. Buckle a human to convert them, otherwise this rite will convert you.";
+        name = Tt.datum_religion_rites_synthconversion.Text;
+        desc = Tt.datum_religion_rites_synthconversion__desc.Text;
         ritual_length = 300;
         invoke_msg = "... Arise, our champion! Become that which your soul craves, live in the world as your true form!!";
         favor_cost = 1000;
@@ -50970,8 +50971,8 @@ public partial class datum_religion_rites_machine_blessing
     // tg: code/modules/religion/rites.dm:130
     public datum_religion_rites_machine_blessing()
     {
-        name = "Receive Blessing";
-        desc = "Receive a blessing from the machine god to further your ascension.";
+        name = Tt.datum_religion_rites_machine_blessing.Text;
+        desc = Tt.datum_religion_rites_machine_blessing__desc.Text;
         ritual_length = 50;
         invoke_msg = "The end of flesh is near!";
         favor_cost = 2000;
@@ -51006,8 +51007,8 @@ public partial class datum_religion_rites_greed_vendatray
     // tg: code/modules/religion/rites.dm:205
     public datum_religion_rites_greed_vendatray()
     {
-        name = "Purchase Vend-A-Tray";
-        desc = "Summons a vend-a-tray. You can use it to sell items!";
+        name = Tt.datum_religion_rites_greed_vendatray.Text;
+        desc = Tt.datum_religion_rites_greed_vendatray__desc.Text;
         invoke_msg = "I need a vend-a-tray to make some more money!";
         money_cost = 300;
     }
@@ -51020,8 +51021,8 @@ public partial class datum_religion_rites_greed_custom_vending
     // tg: code/modules/religion/rites.dm:218
     public datum_religion_rites_greed_custom_vending()
     {
-        name = "Purchase Personal Vending Machine";
-        desc = "Summons a custom vending machine. You can use it to sell MANY items!";
+        name = Tt.datum_religion_rites_greed_custom_vending.Text;
+        desc = Tt.datum_religion_rites_greed_custom_vending__desc.Text;
         invoke_msg = "If I get a custom vending machine for my products, I can be RICH!";
         money_cost = 1000;
     }
@@ -51034,8 +51035,8 @@ public partial class datum_religion_rites_maint_adaptation
     // tg: code/modules/religion/rites.dm:233
     public datum_religion_rites_maint_adaptation()
     {
-        name = "Maintenance Adaptation";
-        desc = "Begin your metamorphasis into a being more fit for Maintenance.";
+        name = Tt.datum_religion_rites_maint_adaptation.Text;
+        desc = Tt.datum_religion_rites_maint_adaptation__desc.Text;
         ritual_length = 100;
         invoke_msg = "... but my smile I will keep!";
         favor_cost = 150;
@@ -51056,8 +51057,8 @@ public partial class datum_religion_rites_adapted_eyes
     // tg: code/modules/religion/rites.dm:267
     public datum_religion_rites_adapted_eyes()
     {
-        name = "Adapted Eyes";
-        desc = "Only available after maintenance adaptation. Your eyes will adapt as well, becoming useless in the light.";
+        name = Tt.datum_religion_rites_adapted_eyes.Text;
+        desc = Tt.datum_religion_rites_adapted_eyes__desc.Text;
         ritual_length = 100;
         invoke_msg = "I no longer want to see the light.";
         favor_cost = 300;
@@ -51073,8 +51074,8 @@ public partial class datum_religion_rites_adapted_food
     // tg: code/modules/religion/rites.dm:296
     public datum_religion_rites_adapted_food()
     {
-        name = "Moldify";
-        desc = "Once adapted to the Maintenance, you will not be able to eat regular food. This should help.";
+        name = Tt.datum_religion_rites_adapted_food.Text;
+        desc = Tt.datum_religion_rites_adapted_food__desc.Text;
         ritual_length = 50;
         invoke_msg = "Moldify!";
         favor_cost = 5;
@@ -51090,8 +51091,8 @@ public partial class datum_religion_rites_ritual_totem
     // tg: code/modules/religion/rites.dm:327
     public datum_religion_rites_ritual_totem()
     {
-        name = "Create Ritual Totem";
-        desc = "Creates a ritual totem, a portable tool for performing rites on the go. Requires wood. Can only be picked up by the holy.";
+        name = Tt.datum_religion_rites_ritual_totem.Text;
+        desc = Tt.datum_religion_rites_ritual_totem__desc.Text;
         favor_cost = 100;
         invoke_msg = "Padala!!";
     }
@@ -51106,8 +51107,8 @@ public partial class datum_religion_rites_sparring_contract
     // tg: code/modules/religion/rites.dm:359
     public datum_religion_rites_sparring_contract()
     {
-        name = "Summon Sparring Contract";
-        desc = "Turns some paper into a sparring contract.";
+        name = Tt.datum_religion_rites_sparring_contract.Text;
+        desc = Tt.datum_religion_rites_sparring_contract__desc.Text;
         invoke_msg = "I will train in the name of my god.";
     }
 }
@@ -51121,8 +51122,8 @@ public partial class datum_religion_rites_declare_arena
     // tg: code/modules/religion/rites.dm:393
     public datum_religion_rites_declare_arena()
     {
-        name = "Declare Arena";
-        desc = "Declare a new area as fit for sparring. You'll be able to select it in contracts.";
+        name = Tt.datum_religion_rites_declare_arena.Text;
+        desc = Tt.datum_religion_rites_declare_arena__desc.Text;
         ritual_length = 60;
         invoke_msg = "... may my climb be steep.";
         favor_cost = 1;
@@ -51145,8 +51146,8 @@ public partial class datum_religion_rites_ceremonial_weapon
     // tg: code/modules/religion/rites.dm:420
     public datum_religion_rites_ceremonial_weapon()
     {
-        name = "Forge Ceremonial Gear";
-        desc = "Turn some material into ceremonial gear. Ceremonial blades are weak outside of sparring and quite heavy to lug around.";
+        name = Tt.datum_religion_rites_ceremonial_weapon.Text;
+        desc = Tt.datum_religion_rites_ceremonial_weapon__desc.Text;
         ritual_length = 100;
         invoke_msg = "Weapons in your name! Battles with your blood!";
         favor_cost = 0;
@@ -51160,8 +51161,8 @@ public partial class datum_religion_rites_unbreakable
     // tg: code/modules/religion/rites.dm:466
     public datum_religion_rites_unbreakable()
     {
-        name = "Become Unbreakable";
-        desc = "Your training has made you unbreakable. In times of crisis, you will attempt to keep fighting on.";
+        name = Tt.datum_religion_rites_unbreakable.Text;
+        desc = Tt.datum_religion_rites_unbreakable__desc.Text;
         ritual_length = 100;
         invoke_msg = "My will must be unbreakable. Grant me this boon!";
         favor_cost = 4;
@@ -51175,8 +51176,8 @@ public partial class datum_religion_rites_tenacious
     // tg: code/modules/religion/rites.dm:486
     public datum_religion_rites_tenacious()
     {
-        name = "Become Tenacious";
-        desc = "Your training has made you tenacious. In times of crisis, you will be able to crawl faster.";
+        name = Tt.datum_religion_rites_tenacious.Text;
+        desc = Tt.datum_religion_rites_tenacious__desc.Text;
         ritual_length = 100;
         invoke_msg = "Grant me your tenacity! I have proven myself!";
         favor_cost = 3;
@@ -51192,8 +51193,8 @@ public partial class datum_religion_rites_nullrod_transformation
     // tg: code/modules/religion/burdened/psyker.dm:92
     public datum_religion_rites_nullrod_transformation()
     {
-        name = "Transmogrify";
-        desc = "Your full power needs a firearm to be realized. You may transform your null rod into one.";
+        name = Tt.datum_religion_rites_nullrod_transformation.Text;
+        desc = Tt.datum_religion_rites_nullrod_transformation__desc.Text;
         ritual_length = 100;
     }
 }
@@ -51205,8 +51206,8 @@ public partial class datum_religion_rites_banish_nightmare
     // tg: code/modules/religion/dreams/banish_nightmare.dm:2
     public datum_religion_rites_banish_nightmare()
     {
-        name = "Banish Nightmare";
-        desc = "Banish the corpse of a Nightmare (or its heart) back from whence it came. In protecting the dreams of the station, you will earn favor. If a heart is present, you will be rewarded with a special blessing.";
+        name = Tt.datum_religion_rites_banish_nightmare.Text;
+        desc = Tt.datum_religion_rites_banish_nightmare__desc.Text;
         favor_cost = 0;
         ritual_length = 200;
     }
@@ -51219,8 +51220,8 @@ public partial class datum_religion_rites_dream_portent
     // tg: code/modules/religion/dreams/dream_portent.dm:2
     public datum_religion_rites_dream_portent()
     {
-        name = "Dream Portent";
-        desc = "Immediately fall into a slumber and receive a portent of the future. The vision may be difficult to interpret, but will likely come true in some form. Any form of harm will awaken you and disrupt the vision.";
+        name = Tt.datum_religion_rites_dream_portent.Text;
+        desc = Tt.datum_religion_rites_dream_portent__desc.Text;
         favor_cost = 50;
         rite_flags = 0;
         ritual_length = 60;
@@ -51234,8 +51235,8 @@ public partial class datum_religion_rites_dream_projection
     // tg: code/modules/religion/dreams/dream_projection.dm:2
     public datum_religion_rites_dream_projection()
     {
-        name = "Dream Projection";
-        desc = "Astrally project your dream consciousness into the mind of one of your followers. While projecting, you are asleep, and can see through the eyes of the chosen follower. They alone can hear you, and you cannot interact with the world in any way. The projection can be ended at any time, but it will end early if you are woken up, if you are attacked, or if the follower dies.";
+        name = Tt.datum_religion_rites_dream_projection.Text;
+        desc = Tt.datum_religion_rites_dream_projection__desc.Text;
         favor_cost = 100;
         ritual_length = 150;
     }
@@ -51248,8 +51249,8 @@ public partial class datum_religion_rites_dream_protection
     // tg: code/modules/religion/dreams/dream_protection.dm:2
     public datum_religion_rites_dream_protection()
     {
-        name = "Dream Protection";
-        desc = "Bless you and all of your followers with protection in their slumber, granting resistance to damage while asleep, which is further increased while dreaming.";
+        name = Tt.datum_religion_rites_dream_protection.Text;
+        desc = Tt.datum_religion_rites_dream_protection__desc.Text;
         favor_cost = 200;
         rite_flags = 5;
         ritual_length = 150;
@@ -51263,8 +51264,8 @@ public partial class datum_religion_rites_slumber_party
     // tg: code/modules/religion/dreams/slumber_party.dm:2
     public datum_religion_rites_slumber_party()
     {
-        name = "Slumber Party";
-        desc = "Put all nearby creatures to sleep. All affected creatures share the same dream and heal rapidly while sleeping. You and your followers heal even faster during the ritual.";
+        name = Tt.datum_religion_rites_slumber_party.Text;
+        desc = Tt.datum_religion_rites_slumber_party__desc.Text;
         favor_cost = 200;
         rite_flags = 1;
         ritual_length = 200;
@@ -51278,8 +51279,8 @@ public partial class datum_religion_rites_holy_violin
     // tg: code/modules/religion/festival/instrument_rites.dm:2
     public datum_religion_rites_holy_violin()
     {
-        name = "Cogitandi Fidis";
-        desc = "Creates a holy violin that can analyze songs played from it.";
+        name = Tt.datum_religion_rites_holy_violin.Text;
+        desc = Tt.datum_religion_rites_holy_violin__desc.Text;
         ritual_length = 60;
         invoke_msg = "... A great mind for musical matters!";
         favor_cost = 20;
@@ -51302,8 +51303,8 @@ public partial class datum_religion_rites_portable_song_tuning
     // tg: code/modules/religion/festival/instrument_rites.dm:17
     public datum_religion_rites_portable_song_tuning()
     {
-        name = "Portable Song Tuning";
-        desc = "Empowers a provided instrument to work as a portable altar for tuning songs. It will need to be recharged after five rites.";
+        name = Tt.datum_religion_rites_portable_song_tuning.Text;
+        desc = Tt.datum_religion_rites_portable_song_tuning__desc.Text;
         ritual_length = 60;
         invoke_msg = "... And send them with the winds my tunes ride!";
         favor_cost = 10;
@@ -51330,8 +51331,8 @@ public partial class datum_religion_rites_song_tuner
     // tg: code/modules/religion/festival/instrument_rites.dm:57
     public datum_religion_rites_song_tuner()
     {
-        name = "Tune Song";
-        desc = "this is a prototype.";
+        name = Tt.datum_religion_rites_song_tuner.Text;
+        desc = Tt.datum_religion_rites_song_tuner__desc.Text;
         ritual_length = 100;
         favor_cost = 10;
         rite_flags = 0;
@@ -51345,8 +51346,8 @@ public partial class datum_religion_rites_song_tuner_evangelism
     // tg: code/modules/religion/festival/instrument_rites.dm:111
     public datum_religion_rites_song_tuner_evangelism()
     {
-        name = "Evangelical Hymn";
-        desc = "Spreads the word of your god, gaining favor for each non-holy listener. At the end of the song, you'll bless all listeners, improving mood.";
+        name = Tt.datum_religion_rites_song_tuner_evangelism.Text;
+        desc = Tt.datum_religion_rites_song_tuner_evangelism__desc.Text;
         particles_path = typeof(particles_musical_notes_holy);
         song_invocation_message = "You've prepared a holy song!";
         song_start_message = "<span class='notice'>This music sounds blessed!</span>";
@@ -51364,8 +51365,8 @@ public partial class datum_religion_rites_song_tuner_light
     // tg: code/modules/religion/festival/instrument_rites.dm:129
     public datum_religion_rites_song_tuner_light()
     {
-        name = "Illuminating Solo";
-        desc = "Sing a bright song, lighting up the area around you. At the end of the song, you'll give some illumination to listeners.";
+        name = Tt.datum_religion_rites_song_tuner_light.Text;
+        desc = Tt.datum_religion_rites_song_tuner_light__desc.Text;
         particles_path = typeof(particles_musical_notes_light);
         song_invocation_message = "You've prepared a bright song!";
         song_start_message = "<span class='notice'>This music simply glows!</span>";
@@ -51382,8 +51383,8 @@ public partial class datum_religion_rites_song_tuner_nullwave
     // tg: code/modules/religion/festival/instrument_rites.dm:151
     public datum_religion_rites_song_tuner_nullwave()
     {
-        name = "Nullwave Vibrato";
-        desc = "Sing a dull song, protecting listeners from magic.";
+        name = Tt.datum_religion_rites_song_tuner_nullwave.Text;
+        desc = Tt.datum_religion_rites_song_tuner_nullwave__desc.Text;
         particles_path = typeof(particles_musical_notes_nullwave);
         song_invocation_message = "You've prepared an antimagic song!";
         song_start_message = "<span class='nicegreen'>This music makes you feel protected!</span>";
@@ -51399,8 +51400,8 @@ public partial class datum_religion_rites_song_tuner_pain
     // tg: code/modules/religion/festival/instrument_rites.dm:163
     public datum_religion_rites_song_tuner_pain()
     {
-        name = "Murderous Chord";
-        desc = "Sing a sharp song, cutting those around you. Works less effectively on fellow priests. At the end of the song, you'll open dozens of cuts on all listeners.";
+        name = Tt.datum_religion_rites_song_tuner_pain.Text;
+        desc = Tt.datum_religion_rites_song_tuner_pain__desc.Text;
         particles_path = typeof(particles_musical_notes_harm);
         song_invocation_message = "You've prepared a painful song!";
         song_start_message = "<span class='danger'>This music cuts like a knife!</span>";
@@ -51418,8 +51419,8 @@ public partial class datum_religion_rites_song_tuner_lullaby
     // tg: code/modules/religion/festival/instrument_rites.dm:183
     public datum_religion_rites_song_tuner_lullaby()
     {
-        name = "Spiritual Lullaby";
-        desc = "Sing a lullaby, tiring and slowing those around you. At the end of the song, you'll lull all listeners to sleep.";
+        name = Tt.datum_religion_rites_song_tuner_lullaby.Text;
+        desc = Tt.datum_religion_rites_song_tuner_lullaby__desc.Text;
         particles_path = typeof(particles_musical_notes_sleepy);
         song_invocation_message = "You've prepared a sleepy song!";
         song_start_message = "<span class='warning'>This music's making you feel drowsy...</span>";
@@ -51445,8 +51446,8 @@ public partial class datum_religion_rites_forgive
     // tg: code/modules/religion/honorbound/honorbound_rites.dm:3
     public datum_religion_rites_forgive()
     {
-        name = "Forgive";
-        desc = "Forgives someone, making them no longer considered guilty. A kind gesture, all things considered!";
+        name = Tt.datum_religion_rites_forgive.Text;
+        desc = Tt.datum_religion_rites_forgive__desc.Text;
         invoke_msg = "You are absolved of sin.";
     }
 }
@@ -51460,8 +51461,8 @@ public partial class datum_religion_rites_summon_rules
     // tg: code/modules/religion/honorbound/honorbound_rites.dm:36
     public datum_religion_rites_summon_rules()
     {
-        name = "Summon Honorbound Rules";
-        desc = "Enscribes a paper with the honorbound rules and regulations.";
+        name = Tt.datum_religion_rites_summon_rules.Text;
+        desc = Tt.datum_religion_rites_summon_rules__desc.Text;
         invoke_msg = "Bring forth the holy writ!";
     }
 }
@@ -51475,8 +51476,8 @@ public partial class datum_religion_rites_fireproof
     // tg: code/modules/religion/pyre/pyre_rites.dm:10
     public datum_religion_rites_fireproof()
     {
-        name = "Unmelting Protection";
-        desc = "Grants fire immunity to any piece of clothing.";
+        name = Tt.datum_religion_rites_fireproof.Text;
+        desc = Tt.datum_religion_rites_fireproof__desc.Text;
         ritual_length = 120;
         invoke_msg = "... Come forth in your new form, and join the unmelting wax of the one true flame!";
         favor_cost = 700;
@@ -51499,8 +51500,8 @@ public partial class datum_religion_rites_burning_sacrifice
     // tg: code/modules/religion/pyre/pyre_rites.dm:45
     public datum_religion_rites_burning_sacrifice()
     {
-        name = "Burning Offering";
-        desc = "Sacrifice a buckled burning or husked corpse for favor. The more burn damage the corpse has the more favor you will receive.";
+        name = Tt.datum_religion_rites_burning_sacrifice.Text;
+        desc = Tt.datum_religion_rites_burning_sacrifice__desc.Text;
         ritual_length = 150;
         invoke_msg = "... WE RETURN! ";
     }
@@ -51520,8 +51521,8 @@ public partial class datum_religion_rites_infinite_candle
     // tg: code/modules/religion/pyre/pyre_rites.dm:102
     public datum_religion_rites_infinite_candle()
     {
-        name = "Immortal Candles";
-        desc = "Create five unextinguishable candles that never run out of wax.";
+        name = Tt.datum_religion_rites_infinite_candle.Text;
+        desc = Tt.datum_religion_rites_infinite_candle__desc.Text;
         ritual_length = 100;
         invoke_msg = "Burn bright, little candles, for you will only extinguish along with the universe.";
         favor_cost = 200;
@@ -51537,8 +51538,8 @@ public partial class datum_religion_rites_blazing_star
     // tg: code/modules/religion/pyre/pyre_rites.dm:117
     public datum_religion_rites_blazing_star()
     {
-        name = "Blazing Star";
-        desc = "Enchants a holy arrow to set someone on fire on hit, or if the victim is already on fire... note, this consumes the arrow.";
+        name = Tt.datum_religion_rites_blazing_star.Text;
+        desc = Tt.datum_religion_rites_blazing_star__desc.Text;
         ritual_length = 150;
         invoke_msg = "... a blazing star is born!";
         favor_cost = 1500;
@@ -51556,9 +51557,9 @@ public partial class datum_religion_rites_blazing_star
 [DmPath("/datum/religion_sect")]
 public partial class datum_religion_sect
 {
-    public string name = "Religious Sect Base Type"; // tg: code/modules/religion/religion_sects.dm:12
+    public string name = Tt.datum_religion_sect.Text; // tg: code/modules/religion/religion_sects.dm:12
     public string quote = "Hail Coderbus! Coderbus #1! Fuck the playerbase!"; // tg: code/modules/religion/religion_sects.dm:14
-    public string desc = "Oh My! What Do We Have Here?!!?!?!?"; // tg: code/modules/religion/religion_sects.dm:16
+    public string desc = Tt.datum_religion_sect__desc.Text; // tg: code/modules/religion/religion_sects.dm:16
     public string tgui_icon = "fa-bug"; // tg: code/modules/religion/religion_sects.dm:18
     public string alignment = "good"; // tg: code/modules/religion/religion_sects.dm:20
     public float starter = 1; // tg: code/modules/religion/religion_sects.dm:22
@@ -51590,8 +51591,8 @@ public partial class datum_religion_sect_puritanism : datum_religion_sect
     // tg: code/modules/religion/religion_sects.dm:152
     public datum_religion_sect_puritanism()
     {
-        name = "Nanotrasen Approved God";
-        desc = "Your run-of-the-mill sect, there are no benefits or boons associated.";
+        name = Tt.datum_religion_sect_puritanism.Text;
+        desc = Tt.datum_religion_sect_puritanism__desc.Text;
         quote = "Nanotrasen Recommends!";
         tgui_icon = "fa-bible";
     }
@@ -51604,9 +51605,9 @@ public partial class datum_religion_sect_mechanical
     // tg: code/modules/religion/religion_sects.dm:160
     public datum_religion_sect_mechanical()
     {
-        name = "Mechanical God";
+        name = Tt.datum_religion_sect_mechanical.Text;
         quote = "May you find peace in a metal shell.";
-        desc = "Bibles now recharge cyborgs and heal robotic limbs if targeted, but they do not heal organic limbs. You can now sacrifice cells, with favor depending on their charge.";
+        desc = Tt.datum_religion_sect_mechanical__desc.Text;
         tgui_icon = "fa-robot";
         alignment = "neutral";
         altar_icon_state = "convertaltar-blue";
@@ -51629,8 +51630,8 @@ public partial class datum_religion_sect_pyre
     // tg: code/modules/religion/religion_sects.dm:235
     public datum_religion_sect_pyre()
     {
-        name = "Pyre God";
-        desc = "Sacrificing burning corpses with a lot of burn damage and candles grants you favor.";
+        name = Tt.datum_religion_sect_pyre.Text;
+        desc = Tt.datum_religion_sect_pyre__desc.Text;
         quote = "It must burn! The primal energy must be respected.";
         tgui_icon = "fa-fire-alt";
         alignment = "neutral";
@@ -51654,9 +51655,9 @@ public partial class datum_religion_sect_greed
     // tg: code/modules/religion/religion_sects.dm:267
     public datum_religion_sect_greed()
     {
-        name = "Greedy God";
+        name = Tt.datum_religion_sect_greed.Text;
         quote = "Greed is good.";
-        desc = "In the eyes of your mercantile deity, your wealth is your favor. Earn enough wealth to purchase some more business opportunities.";
+        desc = Tt.datum_religion_sect_greed__desc.Text;
         tgui_icon = "fa-dollar-sign";
         altar_icon_state = "convertaltar-yellow";
         alignment = "evil";
@@ -51677,9 +51678,9 @@ public partial class datum_religion_sect_burden
     // tg: code/modules/religion/religion_sects.dm:316
     public datum_religion_sect_burden()
     {
-        name = "Punished God";
+        name = Tt.datum_religion_sect_burden.Text;
         quote = "To feel the freedom, you must first understand captivity.";
-        desc = "Incapacitate yourself in any way possible. Bad mutations, lost limbs, traumas, even addictions. You will learn the secrets of the universe from your defeated shell.";
+        desc = Tt.datum_religion_sect_burden__desc.Text;
         tgui_icon = "fa-user-injured";
         altar_icon_state = "convertaltar-burden";
         alignment = "neutral";
@@ -51702,9 +51703,9 @@ public partial class datum_religion_sect_honorbound
     // tg: code/modules/religion/religion_sects.dm:419
     public datum_religion_sect_honorbound()
     {
-        name = "Honorbound God";
+        name = Tt.datum_religion_sect_honorbound.Text;
         quote = "A good, honorable crusade against evil is required.";
-        desc = "Your deity requires fair fights from you. You may not attack the unready, the just, or the innocent. You earn favor by getting others to join the crusade, and you may spend favor to announce a battle, bypassing some conditions to attack.";
+        desc = Tt.datum_religion_sect_honorbound__desc.Text;
         tgui_icon = "fa-scroll";
         altar_icon_state = "convertaltar-white";
         alignment = "good";
@@ -51725,9 +51726,9 @@ public partial class datum_religion_sect_maintenance
     // tg: code/modules/religion/religion_sects.dm:443
     public datum_religion_sect_maintenance()
     {
-        name = "Maintenance God";
+        name = Tt.datum_religion_sect_maintenance.Text;
         quote = "Your kingdom in the darkness.";
-        desc = "Sacrifice the organic slurry created from rats dipped in welding fuel to gain favor. Exchange favor to adapt to the maintenance shafts.";
+        desc = Tt.datum_religion_sect_maintenance__desc.Text;
         tgui_icon = "fa-eye";
         altar_icon_state = "convertaltar-maint";
         alignment = "evil";
@@ -51754,9 +51755,9 @@ public partial class datum_religion_sect_spar
     // tg: code/modules/religion/religion_sects.dm:485
     public datum_religion_sect_spar()
     {
-        name = "Sparring God";
+        name = Tt.datum_religion_sect_spar.Text;
         quote = "Your next swing must be faster, neophyte. Steel your heart.";
-        desc = "Spar other crewmembers to gain favor or other rewards. Exchange favor to steel yourself against real battles.";
+        desc = Tt.datum_religion_sect_spar__desc.Text;
         tgui_icon = "fa-fist-raised";
         altar_icon_state = "convertaltar-orange";
         alignment = "neutral";
@@ -51779,9 +51780,9 @@ public partial class datum_religion_sect_music
     // tg: code/modules/religion/religion_sects.dm:514
     public datum_religion_sect_music()
     {
-        name = "Festival God";
+        name = Tt.datum_religion_sect_music.Text;
         quote = "Everything follows a rhythm: the heartbeat of the universe!";
-        desc = "Make wonderful music! Sooth or serrate your friends and foes with the beat.";
+        desc = Tt.datum_religion_sect_music__desc.Text;
         tgui_icon = "fa-music";
         altar_icon_state = "convertaltar-festival";
         alignment = "good";
@@ -51810,9 +51811,9 @@ public partial class datum_religion_sect_dreams
     // tg: code/modules/religion/religion_sects.dm:536
     public datum_religion_sect_dreams()
     {
-        name = "Dream God";
+        name = Tt.datum_religion_sect_dreams.Text;
         quote = "The dream is a window into the soul.";
-        desc = "Dream deeply to gain insights into the universe. Earn favor by dreaming or blessing dreaming creatures. Your blessings invoke dreams and promote healing in those who are sound asleep.";
+        desc = Tt.datum_religion_sect_dreams__desc.Text;
         tgui_icon = "fa-cloud";
         alignment = "good";
         altar_icon_state = "convertaltar-dream";
@@ -51874,7 +51875,7 @@ public partial class datum_experimentor_result_handler_scan_poke
     // tg: code/modules/research/experimentor/experiments.dm:40
     public datum_experimentor_result_handler_scan_poke()
     {
-        name = "Poke";
+        name = Tt.datum_experimentor_result_handler_scan_poke.Text;
         fa_icon = "hand";
         scantype = "Poke";
         start_message_template = "prods at %ITEM% with mechanical arms.";
@@ -51890,7 +51891,7 @@ public partial class datum_experimentor_result_handler_scan_irradiate
     // tg: code/modules/research/experimentor/experiments.dm:78
     public datum_experimentor_result_handler_scan_irradiate()
     {
-        name = "Irradiate";
+        name = Tt.datum_experimentor_result_handler_scan_irradiate.Text;
         fa_icon = "radiation";
         scantype = "Irradiate";
         start_message_template = "reflects radioactive rays at %ITEM%!";
@@ -51907,7 +51908,7 @@ public partial class datum_experimentor_result_handler_scan_gas
     // tg: code/modules/research/experimentor/experiments.dm:123
     public datum_experimentor_result_handler_scan_gas()
     {
-        name = "Gas";
+        name = Tt.datum_experimentor_result_handler_scan_gas.Text;
         fa_icon = "cloud";
         scantype = "Gas";
         start_message_template = "fills its chamber with gas, %ITEM% included.";
@@ -51924,7 +51925,7 @@ public partial class datum_experimentor_result_handler_scan_heat
     // tg: code/modules/research/experimentor/experiments.dm:181
     public datum_experimentor_result_handler_scan_heat()
     {
-        name = "Heat";
+        name = Tt.datum_experimentor_result_handler_scan_heat.Text;
         fa_icon = "fire";
         scantype = "Heat";
         start_message_template = "raises %ITEM%'s temperature.";
@@ -51941,7 +51942,7 @@ public partial class datum_experimentor_result_handler_scan_cold
     // tg: code/modules/research/experimentor/experiments.dm:246
     public datum_experimentor_result_handler_scan_cold()
     {
-        name = "Freeze";
+        name = Tt.datum_experimentor_result_handler_scan_cold.Text;
         fa_icon = "snowflake";
         scantype = "Freeze";
         start_message_template = "lowers %ITEM%'s temperature.";
@@ -51958,7 +51959,7 @@ public partial class datum_experimentor_result_handler_scan_obliterate
     // tg: code/modules/research/experimentor/experiments.dm:297
     public datum_experimentor_result_handler_scan_obliterate()
     {
-        name = "Obliterate";
+        name = Tt.datum_experimentor_result_handler_scan_obliterate.Text;
         fa_icon = "trash";
         scantype = "Obliterate";
         start_message_template = "activates the crushing mechanism, %ITEM% is destroyed!";
@@ -52941,7 +52942,7 @@ public partial class datum_scientific_partner_mining : datum_scientific_partner
     // tg: code/modules/research/ordnance/scipaper_partner.dm:2
     public datum_scientific_partner_mining()
     {
-        name = "Mining Corps";
+        name = Tt.datum_scientific_partner_mining.Text;
         flufftext = "A local group of miners are looking for ways to improve their mining output. They are interested in smaller scale explosives and plasma research.";
     }
 
@@ -52962,7 +52963,7 @@ public partial class datum_scientific_partner_baron : datum_scientific_partner
     // tg: code/modules/research/ordnance/scipaper_partner.dm:19
     public datum_scientific_partner_baron()
     {
-        name = "Ghost Writing";
+        name = Tt.datum_scientific_partner_baron.Text;
         flufftext = "A nearby research station ran by a very wealthy captain seems to be struggling with their scientific output. They might reward us handsomely if we ghostwrite for them.";
     }
 
@@ -52982,7 +52983,7 @@ public partial class datum_scientific_partner_defense : datum_scientific_partner
     // tg: code/modules/research/ordnance/scipaper_partner.dm:30
     public datum_scientific_partner_defense()
     {
-        name = "Defense Partnership";
+        name = Tt.datum_scientific_partner_defense.Text;
         flufftext = "We can work directly for Nanotrasen's [REDACTED] division, potentially providing us access with advanced offensive and defensive gadgets.";
     }
 
@@ -53002,7 +53003,7 @@ public partial class datum_scientific_partner_medical : datum_scientific_partner
     // tg: code/modules/research/ordnance/scipaper_partner.dm:47
     public datum_scientific_partner_medical()
     {
-        name = "Biological Research Division";
+        name = Tt.datum_scientific_partner_medical.Text;
         flufftext = "A collegiate of the best medical researchers Nanotrasen employs. They seem to be interested in the biological effects of some more exotic gases. Especially stimulants and neurosupressants.";
     }
 
@@ -53022,7 +53023,7 @@ public partial class datum_scientific_partner_physics : datum_scientific_partner
     // tg: code/modules/research/ordnance/scipaper_partner.dm:63
     public datum_scientific_partner_physics()
     {
-        name = "NT Physics Quarterly";
+        name = Tt.datum_scientific_partner_physics.Text;
         flufftext = "A prestigious physics journal managed by Nanotrasen. The main journal for publishing cutting-edge physics research conducted by Nanotrasen, given that they aren't classified.";
     }
 
@@ -53575,8 +53576,8 @@ public partial class datum_saved_bodypart
 [DmPath("/datum/micro_organism")]
 public partial class datum_micro_organism
 {
-    public string name = "Unknown fluids"; // tg: code/modules/research/xenobiology/vatgrowing/samples/_micro_organism.dm:4
-    public string desc = "White fluid that tastes like salty coins and milk"; // tg: code/modules/research/xenobiology/vatgrowing/samples/_micro_organism.dm:6
+    public string name = Tt.datum_micro_organism.Text; // tg: code/modules/research/xenobiology/vatgrowing/samples/_micro_organism.dm:4
+    public string desc = Tt.datum_micro_organism__desc.Text; // tg: code/modules/research/xenobiology/vatgrowing/samples/_micro_organism.dm:6
 }
 
 // tg: code/modules/research/xenobiology/vatgrowing/samples/_micro_organism.dm:15 (the var block of a hand-written class)
@@ -53602,7 +53603,7 @@ public partial class datum_micro_organism_cell_line_mouse : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:8
     public datum_micro_organism_cell_line_mouse()
     {
-        desc = "Murine cells";
+        desc = Tt.datum_micro_organism_cell_line_mouse__desc.Text;
         virus_suspectibility = 2;
         growth_rate = 4;
         resulting_atom = typeof(mob_living_basic_mouse);
@@ -53626,7 +53627,7 @@ public partial class datum_micro_organism_cell_line_chicken : datum_micro_organi
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:32
     public datum_micro_organism_cell_line_chicken()
     {
-        desc = "Galliform skin cells.";
+        desc = Tt.datum_micro_organism_cell_line_chicken__desc.Text;
         virus_suspectibility = 1;
         growth_rate = 4;
         resulting_atom = typeof(mob_living_basic_chicken);
@@ -53649,7 +53650,7 @@ public partial class datum_micro_organism_cell_line_cow : datum_micro_organism_c
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:50
     public datum_micro_organism_cell_line_cow()
     {
-        desc = "Bovine stem cells";
+        desc = Tt.datum_micro_organism_cell_line_cow__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_cow);
     }
@@ -53671,7 +53672,7 @@ public partial class datum_micro_organism_cell_line_moonicorn : datum_micro_orga
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:69
     public datum_micro_organism_cell_line_moonicorn()
     {
-        desc = "Fairyland Bovine stem cells";
+        desc = Tt.datum_micro_organism_cell_line_moonicorn__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_cow_moonicorn);
     }
@@ -53693,7 +53694,7 @@ public partial class datum_micro_organism_cell_line_goat : datum_micro_organism_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:94
     public datum_micro_organism_cell_line_goat()
     {
-        desc = "Caprine cells";
+        desc = Tt.datum_micro_organism_cell_line_goat__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_goat);
     }
@@ -53715,7 +53716,7 @@ public partial class datum_micro_organism_cell_line_sheep : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:116
     public datum_micro_organism_cell_line_sheep()
     {
-        desc = "Ovis cells";
+        desc = Tt.datum_micro_organism_cell_line_sheep__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_sheep);
     }
@@ -53737,7 +53738,7 @@ public partial class datum_micro_organism_cell_line_pig : datum_micro_organism_c
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:138
     public datum_micro_organism_cell_line_pig()
     {
-        desc = "Porcine stem cells";
+        desc = Tt.datum_micro_organism_cell_line_pig__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_pig);
     }
@@ -53759,7 +53760,7 @@ public partial class datum_micro_organism_cell_line_cat : datum_micro_organism_c
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:159
     public datum_micro_organism_cell_line_cat()
     {
-        desc = "Feliform cells";
+        desc = Tt.datum_micro_organism_cell_line_cat__desc.Text;
         virus_suspectibility = 1.5f;
         resulting_atom = typeof(mob_living_basic_pet_cat);
     }
@@ -53781,7 +53782,7 @@ public partial class datum_micro_organism_cell_line_corgi : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:180
     public datum_micro_organism_cell_line_corgi()
     {
-        desc = "Canid cells";
+        desc = Tt.datum_micro_organism_cell_line_corgi__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_pet_dog_corgi);
     }
@@ -53803,7 +53804,7 @@ public partial class datum_micro_organism_cell_line_pug : datum_micro_organism_c
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:199
     public datum_micro_organism_cell_line_pug()
     {
-        desc = "Squat canid cells";
+        desc = Tt.datum_micro_organism_cell_line_pug__desc.Text;
         virus_suspectibility = 3;
         resulting_atom = typeof(mob_living_basic_pet_dog_pug);
     }
@@ -53825,7 +53826,7 @@ public partial class datum_micro_organism_cell_line_fox : datum_micro_organism_c
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:217
     public datum_micro_organism_cell_line_fox()
     {
-        desc = "Vulpes cells";
+        desc = Tt.datum_micro_organism_cell_line_fox__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_pet_fox);
     }
@@ -53847,7 +53848,7 @@ public partial class datum_micro_organism_cell_line_stoat : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:239
     public datum_micro_organism_cell_line_stoat()
     {
-        desc = "Ermine cells";
+        desc = Tt.datum_micro_organism_cell_line_stoat__desc.Text;
         virus_suspectibility = 2;
         resulting_atom = typeof(mob_living_basic_stoat);
     }
@@ -53869,7 +53870,7 @@ public partial class datum_micro_organism_cell_line_rabbit : datum_micro_organis
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:262
     public datum_micro_organism_cell_line_rabbit()
     {
-        desc = "Lepus cells";
+        desc = Tt.datum_micro_organism_cell_line_rabbit__desc.Text;
         virus_suspectibility = 5;
         resulting_atom = typeof(mob_living_basic_rabbit);
     }
@@ -53891,7 +53892,7 @@ public partial class datum_micro_organism_cell_line_mothroach : datum_micro_orga
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:284
     public datum_micro_organism_cell_line_mothroach()
     {
-        desc = "Lepidoptera cells";
+        desc = Tt.datum_micro_organism_cell_line_mothroach__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_mothroach);
     }
@@ -53913,7 +53914,7 @@ public partial class datum_micro_organism_cell_line_bear : datum_micro_organism_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:303
     public datum_micro_organism_cell_line_bear()
     {
-        desc = "Ursine cells";
+        desc = Tt.datum_micro_organism_cell_line_bear__desc.Text;
         virus_suspectibility = 2;
         resulting_atom = typeof(mob_living_basic_bear);
     }
@@ -53935,7 +53936,7 @@ public partial class datum_micro_organism_cell_line_carp : datum_micro_organism_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:324
     public datum_micro_organism_cell_line_carp()
     {
-        desc = "Cyprinid cells";
+        desc = Tt.datum_micro_organism_cell_line_carp__desc.Text;
         virus_suspectibility = 2;
         resulting_atom = typeof(mob_living_basic_carp);
     }
@@ -53957,7 +53958,7 @@ public partial class datum_micro_organism_cell_line_megacarp : datum_micro_organ
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:343
     public datum_micro_organism_cell_line_megacarp()
     {
-        desc = "Cartilaginous cyprinid cells";
+        desc = Tt.datum_micro_organism_cell_line_megacarp__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_carp_mega);
     }
@@ -53979,7 +53980,7 @@ public partial class datum_micro_organism_cell_line_penguin : datum_micro_organi
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:363
     public datum_micro_organism_cell_line_penguin()
     {
-        desc = "Spheniscidae cells";
+        desc = Tt.datum_micro_organism_cell_line_penguin__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_pet_penguin_baby);
     }
@@ -54001,7 +54002,7 @@ public partial class datum_micro_organism_cell_line_snake : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:382
     public datum_micro_organism_cell_line_snake()
     {
-        desc = "Ophidic cells";
+        desc = Tt.datum_micro_organism_cell_line_snake__desc.Text;
         resulting_atom = typeof(mob_living_basic_snake);
     }
 
@@ -54022,7 +54023,7 @@ public partial class datum_micro_organism_cell_line_lizard : datum_micro_organis
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:400
     public datum_micro_organism_cell_line_lizard()
     {
-        desc = "Squamata cells";
+        desc = Tt.datum_micro_organism_cell_line_lizard__desc.Text;
         resulting_atom = typeof(mob_living_basic_lizard);
     }
 
@@ -54043,7 +54044,7 @@ public partial class datum_micro_organism_cell_line_slime : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:428
     public datum_micro_organism_cell_line_slime()
     {
-        desc = "Slime particles";
+        desc = Tt.datum_micro_organism_cell_line_slime__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_slime);
     }
@@ -54065,7 +54066,7 @@ public partial class datum_micro_organism_cell_line_blob_spore : datum_micro_org
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:446
     public datum_micro_organism_cell_line_blob_spore()
     {
-        desc = "Immature blob spores";
+        desc = Tt.datum_micro_organism_cell_line_blob_spore__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_blob_minion_spore_independent);
     }
@@ -54087,7 +54088,7 @@ public partial class datum_micro_organism_cell_line_blobbernaut : datum_micro_or
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:466
     public datum_micro_organism_cell_line_blobbernaut()
     {
-        desc = "Blobular myocytes";
+        desc = Tt.datum_micro_organism_cell_line_blobbernaut__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_blob_minion_blobbernaut_independent);
     }
@@ -54109,7 +54110,7 @@ public partial class datum_micro_organism_cell_line_gelatinous_cube : datum_micr
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:485
     public datum_micro_organism_cell_line_gelatinous_cube()
     {
-        desc = "Cubic ooze particles";
+        desc = Tt.datum_micro_organism_cell_line_gelatinous_cube__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_simple_animal_hostile_ooze_gelatinous);
     }
@@ -54131,7 +54132,7 @@ public partial class datum_micro_organism_cell_line_sholean_grapes : datum_micro
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:510
     public datum_micro_organism_cell_line_sholean_grapes()
     {
-        desc = "Globular ooze particles";
+        desc = Tt.datum_micro_organism_cell_line_sholean_grapes__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_simple_animal_hostile_ooze_grapes);
     }
@@ -54153,7 +54154,7 @@ public partial class datum_micro_organism_cell_line_cockroach : datum_micro_orga
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:540
     public datum_micro_organism_cell_line_cockroach()
     {
-        desc = "Blattodeoid anthropod cells";
+        desc = Tt.datum_micro_organism_cell_line_cockroach__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_cockroach);
         resulting_atom_count = 5;
@@ -54176,7 +54177,7 @@ public partial class datum_micro_organism_cell_line_glockroach : datum_micro_org
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:559
     public datum_micro_organism_cell_line_glockroach()
     {
-        desc = "Gattodeoid anthropod cells";
+        desc = Tt.datum_micro_organism_cell_line_glockroach__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_cockroach_glockroach);
         resulting_atom_count = 2;
@@ -54199,7 +54200,7 @@ public partial class datum_micro_organism_cell_line_hauberoach : datum_micro_org
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:581
     public datum_micro_organism_cell_line_hauberoach()
     {
-        desc = "Hattodeoid anthropod cells";
+        desc = Tt.datum_micro_organism_cell_line_hauberoach__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_cockroach_hauberoach);
         resulting_atom_count = 2;
@@ -54222,7 +54223,7 @@ public partial class datum_micro_organism_cell_line_pine : datum_micro_organism_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:603
     public datum_micro_organism_cell_line_pine()
     {
-        desc = "Coniferous plant cells";
+        desc = Tt.datum_micro_organism_cell_line_pine__desc.Text;
         virus_suspectibility = 1;
         resulting_atom = typeof(mob_living_basic_tree);
     }
@@ -54244,7 +54245,7 @@ public partial class datum_micro_organism_cell_line_vat_beast
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:624
     public datum_micro_organism_cell_line_vat_beast()
     {
-        desc = "Hypergenic xenocytes";
+        desc = Tt.datum_micro_organism_cell_line_vat_beast__desc.Text;
         virus_suspectibility = 0.5f;
         resulting_atom = typeof(mob_living_basic_vatbeast);
     }
@@ -54266,7 +54267,7 @@ public partial class datum_micro_organism_cell_line_netherworld
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:657
     public datum_micro_organism_cell_line_netherworld()
     {
-        desc = "Aberrant residue";
+        desc = Tt.datum_micro_organism_cell_line_netherworld__desc.Text;
         virus_suspectibility = 0;
     }
 
@@ -54291,7 +54292,7 @@ public partial class datum_micro_organism_cell_line_clown_bananaclown : datum_mi
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:698
     public datum_micro_organism_cell_line_clown_bananaclown()
     {
-        desc = "Clown bits with banana chunks";
+        desc = Tt.datum_micro_organism_cell_line_clown_bananaclown__desc.Text;
         resulting_atom = typeof(mob_living_basic_clown_banana);
     }
 
@@ -54312,7 +54313,7 @@ public partial class datum_micro_organism_cell_line_clown_glutton : datum_micro_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:721
     public datum_micro_organism_cell_line_clown_glutton()
     {
-        desc = "hyperadipogenic clown stem cells";
+        desc = Tt.datum_micro_organism_cell_line_clown_glutton__desc.Text;
         resulting_atom = typeof(mob_living_basic_clown_mutant_glutton);
     }
 
@@ -54333,7 +54334,7 @@ public partial class datum_micro_organism_cell_line_clown_longclown : datum_micr
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:747
     public datum_micro_organism_cell_line_clown_longclown()
     {
-        desc = "long clown bits";
+        desc = Tt.datum_micro_organism_cell_line_clown_longclown__desc.Text;
         resulting_atom = typeof(mob_living_basic_clown_longface);
     }
 
@@ -54354,7 +54355,7 @@ public partial class datum_micro_organism_cell_line_frog : datum_micro_organism_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:770
     public datum_micro_organism_cell_line_frog()
     {
-        desc = "anura amphibian cells";
+        desc = Tt.datum_micro_organism_cell_line_frog__desc.Text;
         virus_suspectibility = 0.5f;
         resulting_atom = typeof(obj_effect_spawner_random_frog);
     }
@@ -54376,7 +54377,7 @@ public partial class datum_micro_organism_cell_line_axolotl : datum_micro_organi
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:791
     public datum_micro_organism_cell_line_axolotl()
     {
-        desc = "caudata amphibian cells";
+        desc = Tt.datum_micro_organism_cell_line_axolotl__desc.Text;
         virus_suspectibility = 0.5f;
         resulting_atom = typeof(mob_living_basic_axolotl);
     }
@@ -54398,7 +54399,7 @@ public partial class datum_micro_organism_cell_line_walking_mushroom : datum_mic
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:814
     public datum_micro_organism_cell_line_walking_mushroom()
     {
-        desc = "motile fungal hyphae";
+        desc = Tt.datum_micro_organism_cell_line_walking_mushroom__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_mushroom);
     }
@@ -54420,7 +54421,7 @@ public partial class datum_micro_organism_cell_line_queen_bee
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:839
     public datum_micro_organism_cell_line_queen_bee()
     {
-        desc = "aphid cells";
+        desc = Tt.datum_micro_organism_cell_line_queen_bee__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(obj_item_queen_bee_bought);
     }
@@ -54442,7 +54443,7 @@ public partial class datum_micro_organism_cell_line_butterfly : datum_micro_orga
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:874
     public datum_micro_organism_cell_line_butterfly()
     {
-        desc = "Papilionoidea cells";
+        desc = Tt.datum_micro_organism_cell_line_butterfly__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_butterfly);
         resulting_atom_count = 3;
@@ -54465,7 +54466,7 @@ public partial class datum_micro_organism_cell_line_mega_arachnid : datum_micro_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:897
     public datum_micro_organism_cell_line_mega_arachnid()
     {
-        desc = "pseudoarachnoid cells";
+        desc = Tt.datum_micro_organism_cell_line_mega_arachnid__desc.Text;
         resulting_atom = typeof(mob_living_basic_mega_arachnid);
     }
 
@@ -54486,7 +54487,7 @@ public partial class datum_micro_organism_cell_line_snail : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/common.dm:923
     public datum_micro_organism_cell_line_snail()
     {
-        desc = "gastropod epithelial cells";
+        desc = Tt.datum_micro_organism_cell_line_snail__desc.Text;
         virus_suspectibility = 0;
         resulting_atom = typeof(mob_living_basic_snail);
     }
@@ -54508,7 +54509,7 @@ public partial class datum_micro_organism_cell_line_organs
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:3
     public datum_micro_organism_cell_line_organs()
     {
-        desc = "dense tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs__desc.Text;
         growth_rate = 1;
         consumption_rate = 0.2f;
     }
@@ -54521,7 +54522,7 @@ public partial class datum_micro_organism_cell_line_organs_heart : datum_micro_o
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:16
     public datum_micro_organism_cell_line_organs_heart()
     {
-        desc = "dense heart tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_heart__desc.Text;
         resulting_atom = typeof(obj_item_organ_heart);
     }
 
@@ -54542,7 +54543,7 @@ public partial class datum_micro_organism_cell_line_organs_heart_evolved : datum
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:33
     public datum_micro_organism_cell_line_organs_heart_evolved()
     {
-        desc = "dense evolved heart tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_heart_evolved__desc.Text;
         resulting_atom = typeof(obj_item_organ_heart_evolved);
     }
 
@@ -54562,7 +54563,7 @@ public partial class datum_micro_organism_cell_line_organs_heart_sacred : datum_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:47
     public datum_micro_organism_cell_line_organs_heart_sacred()
     {
-        desc = "dense sacred heart tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_heart_sacred__desc.Text;
         growth_rate = 0.5f;
         resulting_atom = typeof(obj_item_organ_heart_evolved_sacred);
     }
@@ -54583,7 +54584,7 @@ public partial class datum_micro_organism_cell_line_organs_heart_corrupt : datum
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:61
     public datum_micro_organism_cell_line_organs_heart_corrupt()
     {
-        desc = "dense corrupted heart tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_heart_corrupt__desc.Text;
         resulting_atom = typeof(obj_item_organ_heart_corrupt);
     }
 
@@ -54604,7 +54605,7 @@ public partial class datum_micro_organism_cell_line_organs_lungs : datum_micro_o
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:78
     public datum_micro_organism_cell_line_organs_lungs()
     {
-        desc = "dense lung tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_lungs__desc.Text;
         resulting_atom = typeof(obj_item_organ_lungs);
     }
 
@@ -54625,7 +54626,7 @@ public partial class datum_micro_organism_cell_line_organs_lungs_evolved : datum
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:95
     public datum_micro_organism_cell_line_organs_lungs_evolved()
     {
-        desc = "dense evolved lung tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_lungs_evolved__desc.Text;
         resulting_atom = typeof(obj_item_organ_lungs_evolved);
     }
 
@@ -54645,7 +54646,7 @@ public partial class datum_micro_organism_cell_line_organs_liver : datum_micro_o
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:109
     public datum_micro_organism_cell_line_organs_liver()
     {
-        desc = "dense liver tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_liver__desc.Text;
         resulting_atom = typeof(obj_item_organ_liver);
     }
 
@@ -54666,7 +54667,7 @@ public partial class datum_micro_organism_cell_line_organs_liver_evolved : datum
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:126
     public datum_micro_organism_cell_line_organs_liver_evolved()
     {
-        desc = "dense evolved liver tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_liver_evolved__desc.Text;
         resulting_atom = typeof(obj_item_organ_liver_evolved);
     }
 
@@ -54686,7 +54687,7 @@ public partial class datum_micro_organism_cell_line_organs_liver_bloody : datum_
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:140
     public datum_micro_organism_cell_line_organs_liver_bloody()
     {
-        desc = "spongy liver tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_liver_bloody__desc.Text;
         resulting_atom = typeof(obj_item_organ_liver_bloody);
     }
 
@@ -54706,7 +54707,7 @@ public partial class datum_micro_organism_cell_line_organs_liver_distillery : da
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:153
     public datum_micro_organism_cell_line_organs_liver_distillery()
     {
-        desc = "alcoholic liver tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_liver_distillery__desc.Text;
         resulting_atom = typeof(obj_item_organ_liver_distillery);
     }
 
@@ -54727,7 +54728,7 @@ public partial class datum_micro_organism_cell_line_organs_stomach : datum_micro
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:169
     public datum_micro_organism_cell_line_organs_stomach()
     {
-        desc = "dense stomach tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_stomach__desc.Text;
         resulting_atom = typeof(obj_item_organ_stomach);
     }
 
@@ -54748,7 +54749,7 @@ public partial class datum_micro_organism_cell_line_organs_stomach_evolved : dat
     // tg: code/modules/research/xenobiology/vatgrowing/samples/cell_lines/organs.dm:186
     public datum_micro_organism_cell_line_organs_stomach_evolved()
     {
-        desc = "dense evolved stomach tissue";
+        desc = Tt.datum_micro_organism_cell_line_organs_stomach_evolved__desc.Text;
         resulting_atom = typeof(obj_item_organ_stomach_evolved);
     }
 
@@ -54768,7 +54769,7 @@ public partial class datum_micro_organism_virus : datum_micro_organism
     // tg: code/modules/research/xenobiology/vatgrowing/samples/viruses/_virus.dm:3
     public datum_micro_organism_virus()
     {
-        desc = "A virus of unknown origin";
+        desc = Tt.datum_micro_organism_virus__desc.Text;
     }
 }
 
@@ -54791,7 +54792,7 @@ public partial class datum_biological_sample
 // tg: code/modules/security_levels/security_level_datums.dm:11 (the var block of a hand-written class)
 public partial class datum_security_level
 {
-    public string name = "not set"; // tg: code/modules/security_levels/security_level_datums.dm:11
+    public string name = Tt.datum_security_level.Text; // tg: code/modules/security_levels/security_level_datums.dm:11
     public string name_shortform = "not set"; // tg: code/modules/security_levels/security_level_datums.dm:13
     public string announcement_color = "default"; // tg: code/modules/security_levels/security_level_datums.dm:15
     public float number_level = -1; // tg: code/modules/security_levels/security_level_datums.dm:17
@@ -54815,7 +54816,7 @@ public partial class datum_security_level_green : datum_security_level
     // tg: code/modules/security_levels/security_level_datums.dm:54
     public datum_security_level_green()
     {
-        name = "green";
+        name = Tt.datum_security_level_green.Text;
         name_shortform = "GRN";
         announcement_color = "green";
         sound = Dm.resource("sound/announcer/notice/notice2.ogg");
@@ -54834,7 +54835,7 @@ public partial class datum_security_level_blue : datum_security_level
     // tg: code/modules/security_levels/security_level_datums.dm:70
     public datum_security_level_blue()
     {
-        name = "blue";
+        name = Tt.datum_security_level_blue.Text;
         name_shortform = "BLU";
         announcement_color = "blue";
         sound = Dm.resource("sound/announcer/notice/notice1.ogg");
@@ -54854,7 +54855,7 @@ public partial class datum_security_level_red : datum_security_level
     // tg: code/modules/security_levels/security_level_datums.dm:87
     public datum_security_level_red()
     {
-        name = "red";
+        name = Tt.datum_security_level_red.Text;
         name_shortform = "RED";
         announcement_color = "red";
         sound = Dm.resource("sound/announcer/notice/notice3.ogg");
@@ -54875,7 +54876,7 @@ public partial class datum_security_level_delta : datum_security_level
     // tg: code/modules/security_levels/security_level_datums.dm:104
     public datum_security_level_delta()
     {
-        name = "delta";
+        name = Tt.datum_security_level_delta.Text;
         name_shortform = "Δ";
         announcement_color = "purple";
         sound = Dm.resource("sound/announcer/alarm/airraid.ogg");
@@ -54892,7 +54893,7 @@ public partial class datum_security_level_delta : datum_security_level
 [DmPath("/datum/shuttle_event")]
 public partial class datum_shuttle_event
 {
-    public string name = "The concept of a shuttle event"; // tg: code/modules/shuttle/shuttle_events/_shuttle_events.dm:4
+    public string name = Tt.datum_shuttle_event.Text; // tg: code/modules/shuttle/shuttle_events/_shuttle_events.dm:4
     public float event_probability = 0; // tg: code/modules/shuttle/shuttle_events/_shuttle_events.dm:6
     public float? active = 0; // tg: code/modules/shuttle/shuttle_events/_shuttle_events.dm:8
     public float activation_fraction = 0; // tg: code/modules/shuttle/shuttle_events/_shuttle_events.dm:12
@@ -54928,7 +54929,7 @@ public partial class datum_shuttle_event_simple_spawner_black_hole : datum_shutt
     // tg: code/modules/shuttle/shuttle_events/blackhole.dm:3
     public datum_shuttle_event_simple_spawner_black_hole()
     {
-        name = "Black Hole (Oh no!)";
+        name = Tt.datum_shuttle_event_simple_spawner_black_hole.Text;
         event_probability = 0;
         spawn_probability_per_process = 10;
         activation_fraction = 0.35f;
@@ -54952,7 +54953,7 @@ public partial class datum_shuttle_event_simple_spawner_black_hole_adminbus : da
     // tg: code/modules/shuttle/shuttle_events/blackhole.dm:15
     public datum_shuttle_event_simple_spawner_black_hole_adminbus()
     {
-        name = "Black Holes (OH GOD!)";
+        name = Tt.datum_shuttle_event_simple_spawner_black_hole_adminbus.Text;
         spawn_probability_per_process = 50;
         activation_fraction = 0.2f;
         remove_from_list_when_spawned = 1;
@@ -54976,7 +54977,7 @@ public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape
     // tg: code/modules/shuttle/shuttle_events/blackhole.dm:23
     public datum_shuttle_event_simple_spawner_black_hole_no_escape()
     {
-        name = "Black Hole Massive (is not admin spawnable)";
+        name = Tt.datum_shuttle_event_simple_spawner_black_hole_no_escape.Text;
         spawn_probability_per_process = -1.875f;
         activation_fraction = 0;
         remove_from_list_when_spawned = 1;
@@ -54997,7 +54998,7 @@ public partial class datum_shuttle_event_simple_spawner_carp
     // tg: code/modules/shuttle/shuttle_events/carp.dm:3
     public datum_shuttle_event_simple_spawner_carp()
     {
-        name = "Carp Nest! (Very Dangerous!)";
+        name = Tt.datum_shuttle_event_simple_spawner_carp.Text;
         event_probability = 0.4f;
         activation_fraction = 0.2f;
         spawning_flags = 3;
@@ -55023,7 +55024,7 @@ public partial class datum_shuttle_event_simple_spawner_carp_friendly
     // tg: code/modules/shuttle/shuttle_events/carp.dm:21
     public datum_shuttle_event_simple_spawner_carp_friendly()
     {
-        name = "Passive Carp Nest! (Mostly Harmless!)";
+        name = Tt.datum_shuttle_event_simple_spawner_carp_friendly.Text;
         event_probability = 3;
         activation_fraction = 0.1f;
         spawning_flags = 3;
@@ -55047,7 +55048,7 @@ public partial class datum_shuttle_event_simple_spawner_carp_friendly_but_no_per
     // tg: code/modules/shuttle/shuttle_events/carp.dm:40
     public datum_shuttle_event_simple_spawner_carp_friendly_but_no_personal_space()
     {
-        name = "Comfortable Carp Nest going through the shuttle! (Extremely annoying and confusing!)";
+        name = Tt.datum_shuttle_event_simple_spawner_carp_friendly_but_no_personal_space.Text;
         event_probability = 0;
         activation_fraction = 0.5f;
         spawning_flags = 2;
@@ -55071,7 +55072,7 @@ public partial class datum_shuttle_event_simple_spawner_carp_magic : datum_shutt
     // tg: code/modules/shuttle/shuttle_events/carp.dm:53
     public datum_shuttle_event_simple_spawner_carp_magic()
     {
-        name = "Magical Carp Nest! (Very Dangerous!)";
+        name = Tt.datum_shuttle_event_simple_spawner_carp_magic.Text;
         spawning_flags = 3;
         event_probability = 0;
         activation_fraction = 0.2f;
@@ -55111,7 +55112,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_fire_s
     // tg: code/modules/shuttle/shuttle_events/carp.dm:66
     public datum_shuttle_event_simple_spawner_player_controlled_fire_shark()
     {
-        name = "Three player controlled fire sharks! (Dangerous!)";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_fire_shark.Text;
         spawning_flags = 2;
         event_probability = 0;
         activation_fraction = 0.2f;
@@ -55146,7 +55147,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     // tg: code/modules/shuttle/shuttle_events/humans.dm:16
     public datum_shuttle_event_simple_spawner_player_controlled_human_greytide()
     {
-        name = "Greytide! (10 assistants)";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_human_greytide.Text;
         spawning_flags = 2;
         outfit = typeof(datum_outfit_job_assistant_breath_mask);
         event_probability = 0.1f;
@@ -55175,7 +55176,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     // tg: code/modules/shuttle/shuttle_events/humans.dm:40
     public datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns()
     {
-        name = "Intern Wave (Unarmed, 10 interns)";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns.Text;
         event_probability = 0;
         outfit = typeof(datum_outfit_centcom_centcom_intern_unarmed);
         spawn_anyway_if_no_player = 0;
@@ -55190,7 +55191,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     // tg: code/modules/shuttle/shuttle_events/humans.dm:54
     public datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns_armed()
     {
-        name = "Intern Wave (Armed, 10 interns)";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_human_greytide_interns_armed.Text;
         event_probability = 0;
         outfit = typeof(datum_outfit_centcom_centcom_intern);
         spawn_anyway_if_no_player = 0;
@@ -55205,7 +55206,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     // tg: code/modules/shuttle/shuttle_events/humans.dm:62
     public datum_shuttle_event_simple_spawner_player_controlled_human_hitchhiker()
     {
-        name = "Hitchhiker! (Harmless, single ghost spawn)";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_human_hitchhiker.Text;
         spawning_flags = 2;
         outfit = typeof(datum_outfit_job_assistant_hitchhiker);
         event_probability = 1;
@@ -55233,7 +55234,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     // tg: code/modules/shuttle/shuttle_events/humans.dm:88
     public datum_shuttle_event_simple_spawner_player_controlled_human_nukie()
     {
-        name = "Nuclear Operative (Dangerous as heck)!";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_human_nukie.Text;
         spawning_flags = 2;
         outfit = typeof(datum_outfit_deathmatch_loadout_nukie);
         event_probability = 0;
@@ -55260,7 +55261,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_alien_
     // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:33
     public datum_shuttle_event_simple_spawner_player_controlled_alien_queen()
     {
-        name = "ALIEN QUEEN! (Kinda dangerous!)";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_alien_queen.Text;
         spawning_flags = 2;
         event_probability = 0.2f;
         spawn_probability_per_process = 10;
@@ -55289,7 +55290,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_carp :
     // tg: code/modules/shuttle/shuttle_events/player_controlled.dm:50
     public datum_shuttle_event_simple_spawner_player_controlled_carp()
     {
-        name = "Three player controlled carp! (Little dangerous!)";
+        name = Tt.datum_shuttle_event_simple_spawner_player_controlled_carp.Text;
         spawning_flags = 2;
         event_probability = 1;
         spawn_probability_per_process = 10;
@@ -55330,7 +55331,7 @@ public partial class datum_shuttle_event_simple_spawner_meteor_dust
     // tg: code/modules/shuttle/shuttle_events/meteors.dm:18
     public datum_shuttle_event_simple_spawner_meteor_dust()
     {
-        name = "Dust Meteors! (Mostly Safe)";
+        name = Tt.datum_shuttle_event_simple_spawner_meteor_dust.Text;
         event_probability = 2;
         activation_fraction = 0.1f;
         spawn_probability_per_process = 100;
@@ -55353,7 +55354,7 @@ public partial class datum_shuttle_event_simple_spawner_meteor_dust_meaty : datu
     // tg: code/modules/shuttle/shuttle_events/meteors.dm:45
     public datum_shuttle_event_simple_spawner_meteor_dust_meaty()
     {
-        name = "Meaty Meteors! (Mostly Safe)";
+        name = Tt.datum_shuttle_event_simple_spawner_meteor_dust_meaty.Text;
         spawning_flags = 3;
         event_probability = 0.1f;
         activation_fraction = 0.1f;
@@ -55377,7 +55378,7 @@ public partial class datum_shuttle_event_simple_spawner_meteor_safe : datum_shut
     // tg: code/modules/shuttle/shuttle_events/meteors.dm:34
     public datum_shuttle_event_simple_spawner_meteor_safe()
     {
-        name = "Various Meteors! (Safe)";
+        name = Tt.datum_shuttle_event_simple_spawner_meteor_safe.Text;
         event_probability = 5;
         activation_fraction = 0.1f;
         spawn_probability_per_process = 100;
@@ -55400,7 +55401,7 @@ public partial class datum_shuttle_event_simple_spawner_italian : datum_shuttle_
     // tg: code/modules/shuttle/shuttle_events/misc.dm:3
     public datum_shuttle_event_simple_spawner_italian()
     {
-        name = "Italian Storm! (Mama Mia!)";
+        name = Tt.datum_shuttle_event_simple_spawner_italian.Text;
         event_probability = 0.05f;
         spawns_per_spawn = 5;
         spawning_flags = 3;
@@ -55422,7 +55423,7 @@ public partial class datum_shuttle_event_simple_spawner_fake_ttv : datum_shuttle
     // tg: code/modules/shuttle/shuttle_events/misc.dm:14
     public datum_shuttle_event_simple_spawner_fake_ttv()
     {
-        name = "Fake TTV (Harmless!)";
+        name = Tt.datum_shuttle_event_simple_spawner_fake_ttv.Text;
         event_probability = 0.5f;
         activation_fraction = 0.1f;
         spawning_flags = 2;
@@ -55446,7 +55447,7 @@ public partial class datum_shuttle_event_simple_spawner_maintenance
     // tg: code/modules/shuttle/shuttle_events/misc.dm:27
     public datum_shuttle_event_simple_spawner_maintenance()
     {
-        name = "Maintenance Debris (Harmless!)";
+        name = Tt.datum_shuttle_event_simple_spawner_maintenance.Text;
         event_probability = 3;
         activation_fraction = 0.1f;
         spawning_flags = 3;
@@ -55476,7 +55477,7 @@ public partial class datum_shuttle_event_simple_spawner_projectile_fireball : da
     // tg: code/modules/shuttle/shuttle_events/projectile.dm:15
     public datum_shuttle_event_simple_spawner_projectile_fireball()
     {
-        name = "Fireball Burst (Surprisingly safe!)";
+        name = Tt.datum_shuttle_event_simple_spawner_projectile_fireball.Text;
         activation_fraction = 0.5f;
         angle_spread = 10;
         spawns_per_spawn = 10;
@@ -55505,7 +55506,7 @@ public partial class datum_shuttle_event_turbulence
     // tg: code/modules/shuttle/shuttle_events/turbulence.dm:3
     public datum_shuttle_event_turbulence()
     {
-        name = "Turbulence";
+        name = Tt.datum_shuttle_event_turbulence.Text;
         event_probability = 5;
         activation_fraction = 0.1f;
     }
@@ -55586,7 +55587,7 @@ public partial class datum_sprite_editor_workspace
 [DmPath("/datum/station_goal")]
 public partial class datum_station_goal
 {
-    public string name = "Generic Goal"; // tg: code/modules/station_goals/station_goal.dm:2
+    public string name = Tt.datum_station_goal.Text; // tg: code/modules/station_goals/station_goal.dm:2
     public float weight = 1; // tg: code/modules/station_goals/station_goal.dm:3
     public float required_crew = 10; // tg: code/modules/station_goals/station_goal.dm:4
     public float requires_space = 0; // tg: code/modules/station_goals/station_goal.dm:5
@@ -55601,7 +55602,7 @@ public partial class datum_station_goal_bluespace_cannon
     // tg: code/modules/station_goals/bsa.dm:17
     public datum_station_goal_bluespace_cannon()
     {
-        name = "Bluespace Artillery";
+        name = Tt.datum_station_goal_bluespace_cannon.Text;
     }
 }
 
@@ -55616,7 +55617,7 @@ public partial class datum_station_goal_dna_vault
     // tg: code/modules/station_goals/dna_vault.dm:15
     public datum_station_goal_dna_vault()
     {
-        name = "DNA Vault";
+        name = Tt.datum_station_goal_dna_vault.Text;
     }
 }
 
@@ -55630,7 +55631,7 @@ public partial class datum_station_goal_station_shield
     // tg: code/modules/station_goals/meteor_shield.dm:16
     public datum_station_goal_station_shield()
     {
-        name = "Station Shield";
+        name = Tt.datum_station_goal_station_shield.Text;
         requires_space = 1;
     }
 }
@@ -56088,7 +56089,7 @@ public partial class datum_uplink_category_discounts : datum_uplink_category
     // tg: code/modules/uplink/uplink_items.dm:224
     public datum_uplink_category_discounts()
     {
-        name = "Discounted Gear";
+        name = Tt.datum_uplink_category_discounts.Text;
         weight = -1;
     }
 }
@@ -56100,7 +56101,7 @@ public partial class datum_uplink_category_discount_team_gear : datum_uplink_cat
     // tg: code/modules/uplink/uplink_items.dm:228
     public datum_uplink_category_discount_team_gear()
     {
-        name = "Discounted Team Gear";
+        name = Tt.datum_uplink_category_discount_team_gear.Text;
         weight = -1;
     }
 }
@@ -56112,7 +56113,7 @@ public partial class datum_uplink_category_limited_discount_team_gear : datum_up
     // tg: code/modules/uplink/uplink_items.dm:232
     public datum_uplink_category_limited_discount_team_gear()
     {
-        name = "Limited Stock Team Gear";
+        name = Tt.datum_uplink_category_limited_discount_team_gear.Text;
         weight = -2;
     }
 }
@@ -56124,7 +56125,7 @@ public partial class datum_uplink_category_objective_special : datum_uplink_cate
     // tg: code/modules/uplink/uplink_items.dm:241
     public datum_uplink_category_objective_special()
     {
-        name = "Objective-Specific Equipment";
+        name = Tt.datum_uplink_category_objective_special.Text;
         weight = -3;
     }
 }
@@ -56136,7 +56137,7 @@ public partial class datum_uplink_category_ammo : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/ammunition.dm:2
     public datum_uplink_category_ammo()
     {
-        name = "Ammunition";
+        name = Tt.datum_uplink_category_ammo.Text;
         weight = 7;
     }
 }
@@ -56148,7 +56149,7 @@ public partial class datum_uplink_category_badassery : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/badass.dm:2
     public datum_uplink_category_badassery()
     {
-        name = "(Pointless) Badassery";
+        name = Tt.datum_uplink_category_badassery.Text;
         weight = 0;
     }
 }
@@ -56160,7 +56161,7 @@ public partial class datum_uplink_category_bundle : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/bundle.dm:4
     public datum_uplink_category_bundle()
     {
-        name = "Bundles";
+        name = Tt.datum_uplink_category_bundle.Text;
         weight = 10;
     }
 }
@@ -56172,7 +56173,7 @@ public partial class datum_uplink_category_contractor : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/contractor.dm:2
     public datum_uplink_category_contractor()
     {
-        name = "Contractor";
+        name = Tt.datum_uplink_category_contractor.Text;
         weight = 10;
     }
 }
@@ -56184,7 +56185,7 @@ public partial class datum_uplink_category_dangerous : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/dangerous.dm:3
     public datum_uplink_category_dangerous()
     {
-        name = "Conspicuous Weapons";
+        name = Tt.datum_uplink_category_dangerous.Text;
         weight = 9;
     }
 }
@@ -56196,7 +56197,7 @@ public partial class datum_uplink_category_device_tools : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/device_tools.dm:2
     public datum_uplink_category_device_tools()
     {
-        name = "Misc. Gadgets";
+        name = Tt.datum_uplink_category_device_tools.Text;
         weight = 3;
     }
 }
@@ -56208,7 +56209,7 @@ public partial class datum_uplink_category_explosives : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/explosive.dm:2
     public datum_uplink_category_explosives()
     {
-        name = "Explosives";
+        name = Tt.datum_uplink_category_explosives.Text;
         weight = 6;
     }
 }
@@ -56220,7 +56221,7 @@ public partial class datum_uplink_category_implants : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/implant.dm:2
     public datum_uplink_category_implants()
     {
-        name = "Implants";
+        name = Tt.datum_uplink_category_implants.Text;
         weight = 2;
     }
 }
@@ -56232,7 +56233,7 @@ public partial class datum_uplink_category_role_restricted : datum_uplink_catego
     // tg: code/modules/uplink/uplink_items/job.dm:2
     public datum_uplink_category_role_restricted()
     {
-        name = "Role-Restricted";
+        name = Tt.datum_uplink_category_role_restricted.Text;
         weight = 1;
     }
 }
@@ -56244,7 +56245,7 @@ public partial class datum_uplink_category_weapon_kits : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/nukeops.dm:4
     public datum_uplink_category_weapon_kits()
     {
-        name = "Weapon Kits (Recommended)";
+        name = Tt.datum_uplink_category_weapon_kits.Text;
         weight = 30;
     }
 }
@@ -56256,7 +56257,7 @@ public partial class datum_uplink_category_ammo_nuclear : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/nukeops.dm:15
     public datum_uplink_category_ammo_nuclear()
     {
-        name = "Additional and Unique Ammunition";
+        name = Tt.datum_uplink_category_ammo_nuclear.Text;
         weight = 29;
     }
 }
@@ -56268,7 +56269,7 @@ public partial class datum_uplink_category_reinforcements : datum_uplink_categor
     // tg: code/modules/uplink/uplink_items/nukeops.dm:614
     public datum_uplink_category_reinforcements()
     {
-        name = "Reinforcements";
+        name = Tt.datum_uplink_category_reinforcements.Text;
         weight = 28;
     }
 }
@@ -56280,7 +56281,7 @@ public partial class datum_uplink_category_mech : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/nukeops.dm:744
     public datum_uplink_category_mech()
     {
-        name = "Mech Reinforcement";
+        name = Tt.datum_uplink_category_mech.Text;
         weight = 27;
     }
 }
@@ -56292,7 +56293,7 @@ public partial class datum_uplink_category_base_keys : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/nukeops.dm:1007
     public datum_uplink_category_base_keys()
     {
-        name = "Base Keys";
+        name = Tt.datum_uplink_category_base_keys.Text;
         weight = 27;
     }
 }
@@ -56304,7 +56305,7 @@ public partial class datum_uplink_category_special : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/special.dm:2
     public datum_uplink_category_special()
     {
-        name = "Special";
+        name = Tt.datum_uplink_category_special.Text;
         weight = -3;
     }
 }
@@ -56316,7 +56317,7 @@ public partial class datum_uplink_category_species : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/species.dm:2
     public datum_uplink_category_species()
     {
-        name = "Species Restricted";
+        name = Tt.datum_uplink_category_species.Text;
         weight = 1;
     }
 }
@@ -56328,7 +56329,7 @@ public partial class datum_uplink_category_spy_unique : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/spy_unique.dm:2
     public datum_uplink_category_spy_unique()
     {
-        name = "Spy Unique";
+        name = Tt.datum_uplink_category_spy_unique.Text;
     }
 }
 
@@ -56339,7 +56340,7 @@ public partial class datum_uplink_category_stealthy : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/stealthy.dm:2
     public datum_uplink_category_stealthy()
     {
-        name = "Stealthy Weapons";
+        name = Tt.datum_uplink_category_stealthy.Text;
         weight = 8;
     }
 }
@@ -56351,7 +56352,7 @@ public partial class datum_uplink_category_stealthy_tools : datum_uplink_categor
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:2
     public datum_uplink_category_stealthy_tools()
     {
-        name = "Stealth Gadgets";
+        name = Tt.datum_uplink_category_stealthy_tools.Text;
         weight = 4;
     }
 }
@@ -56363,7 +56364,7 @@ public partial class datum_uplink_category_suits : datum_uplink_category
     // tg: code/modules/uplink/uplink_items/suits.dm:4
     public datum_uplink_category_suits()
     {
-        name = "Space Suits";
+        name = Tt.datum_uplink_category_suits.Text;
         weight = 3;
     }
 }
@@ -56756,7 +56757,7 @@ public partial class datum_font_grand9k : datum_font
     // tg: interface/fonts/grand_9k.dm:6
     public datum_font_grand9k()
     {
-        name = "Grand9K Pixel";
+        name = Tt.datum_font_grand9k.Text;
         font_family = Dm.resource("interface/fonts/Grand9K_Pixel.ttf");
     }
 }
@@ -56768,7 +56769,7 @@ public partial class datum_font_grand9k_size_6pt : datum_font_grand9k
     // tg: interface/fonts/grand_9k.dm:13
     public datum_font_grand9k_size_6pt()
     {
-        name = "Grand9K Pixel 6pt";
+        name = Tt.datum_font_grand9k_size_6pt.Text;
         height = 12;
         ascent = 10;
         descent = 2;
@@ -56797,7 +56798,7 @@ public partial class datum_font_pixellari : datum_font
     // tg: interface/fonts/pixellari.dm:6
     public datum_font_pixellari()
     {
-        name = "Pixellari";
+        name = Tt.datum_font_pixellari.Text;
         font_family = Dm.resource("interface/fonts/Pixellari.ttf");
     }
 }
@@ -56809,7 +56810,7 @@ public partial class datum_font_pixellari_size_12pt : datum_font_pixellari
     // tg: interface/fonts/pixellari.dm:13
     public datum_font_pixellari_size_12pt()
     {
-        name = "Pixellari 12pt";
+        name = Tt.datum_font_pixellari_size_12pt.Text;
         height = 16;
         ascent = 12;
         descent = 4;
@@ -56838,7 +56839,7 @@ public partial class datum_font_spessfont : datum_font
     // tg: interface/fonts/spess_font.dm:6
     public datum_font_spessfont()
     {
-        name = "Spess Font";
+        name = Tt.datum_font_spessfont.Text;
         font_family = Dm.resource("interface/fonts/SpessFont.ttf");
     }
 }
@@ -56850,7 +56851,7 @@ public partial class datum_font_spessfont_size_6pt : datum_font_spessfont
     // tg: interface/fonts/spess_font.dm:13
     public datum_font_spessfont_size_6pt()
     {
-        name = "Spess Font 6pt";
+        name = Tt.datum_font_spessfont_size_6pt.Text;
         height = 8;
         ascent = 6;
         descent = 2;
@@ -56879,7 +56880,7 @@ public partial class datum_font_tiny_unicode : datum_font
     // tg: interface/fonts/tiny_unicode.dm:6
     public datum_font_tiny_unicode()
     {
-        name = "TinyUnicode";
+        name = Tt.datum_font_tiny_unicode.Text;
         font_family = Dm.resource("interface/fonts/TinyUnicode.ttf");
     }
 }
@@ -56891,7 +56892,7 @@ public partial class datum_font_tiny_unicode_size_12pt : datum_font_tiny_unicode
     // tg: interface/fonts/tiny_unicode.dm:13
     public datum_font_tiny_unicode_size_12pt()
     {
-        name = "TinyUnicode 12pt";
+        name = Tt.datum_font_tiny_unicode_size_12pt.Text;
         height = 13;
         ascent = 11;
         descent = 2;
@@ -56920,7 +56921,7 @@ public partial class datum_font_vcr_osd_mono : datum_font
     // tg: interface/fonts/vcr_osd_mono.dm:2
     public datum_font_vcr_osd_mono()
     {
-        name = "VCR OSD Mono";
+        name = Tt.datum_font_vcr_osd_mono.Text;
         font_family = Dm.resource("interface/fonts/VCR_OSD_Mono.ttf");
     }
 }

@@ -1,139 +1,262 @@
 # Translating the game
 
-Anomaly Station is written in English, and every text a player reads can be shown in another language. Russian is the
-first translation. This guide is for people who improve a translation or add a new language. No programming is needed:
-a language is a folder of text files.
+Anomaly Station is written in English and can show its text in other languages. Russian is the first translation.
+This guide is for people who improve a translation or add a language. No programming is needed: a translation is a set
+of text files, and any text editor opens them (save them as UTF-8). The later sections are for developers and for new
+languages.
 
 ## Where a language lives
 
 ```
+locale/
+  en/          the English text of the game
+  ru/          the Russian text, the same folders and file names as en/
+    game/objects/items/tools/engineering/crowbar.ftl    messages
+    types/obj.item.ftl                                  names and descriptions of things
+    misc/names.ftl                                      other names
 godot/assets/locale/
-  templates/        the English texts, generated from the code (never edited by hand)
-    messages.pot      game messages
-    names.pot         names of objects, mobs, areas, actions
-    descriptions.pot  descriptions
-    ui.pot            the interface: menus, settings, HUD, machine windows
-  fonts/            fallback fonts for letters the game's pixel fonts lack
-  ru/               one folder per language, named by its code
-    language.toml     the language's name, plural rule and genders
-    messages.po  descriptions.po  ui.po
-    names.toml        names with their grammatical forms
+  ru/
+    language.toml    the language's own name, genders and keyboard layout
+    ui.po            the interface: menus, settings, HUD, windows
+    extra.po         emote names
+  fonts/             fonts for letters the game's pixel fonts lack
 ```
 
-The game reads these files as they are, also in a built game (`assets/locale` beside the executable). The language
-appears in Settings → Gameplay → Language as soon as its folder has a `language.toml`. A text with no translation is
-shown in English, so a language can be used long before it is complete.
+To translate a message, search `locale/en` for its English words. The translation goes into the file with the same
+path under `locale/ru`, with the same key.
 
-## The files
+English is a language too. The game reads its English text from `locale/en`. To change a sentence, edit it there and
+restart: nothing has to be rebuilt. Restart the game to see edits to a translation, too.
 
-### `language.toml`
+A text with no translation is shown in English, so a language can be used before it is complete.
 
-```toml
-name = "Русский"
-plural = "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
-genders = "male female neuter plural"
+## The message files
+
+The `.ftl` files use [Project Fluent](https://projectfluent.org/fluent/guide/). An entry is `key = text`:
+
+```ftl
+# locale/en/game/objects/items/tools/engineering/crowbar.ftl
+cannot-pry-open = cannot pry open!
+
+# locale/ru/game/objects/items/tools/engineering/crowbar.ftl
+# machine draft
+cannot-pry-open = нельзя вскрыть!
 ```
 
-- `name`: the language's own name, as the Language list shows it.
-- `plural`: gettext's `Plural-Forms` line for the language. The gettext manual lists it for every language; for one
-  with a single form for 1 and another for the rest (German, Spanish) leave the line out.
-- `genders`: the order of the words in a gender choice (see below). The game's own genders are `male`, `female`,
-  `neuter` and `plural`. Leave the line out for a language without grammatical gender.
+A line that starts with `#` is a comment. A long text continues on indented lines.
 
-### The `.po` files
+**Never change a key, and do not invent one.** A key comes from the English file and stays the same even when the
+English text changes. A translation under a key that English does not have is never shown, and `check` reports it.
 
-Standard gettext files: any PO editor opens them (Poedit is free), and so does a text editor. `msgid` is the English
-text and is never changed; `msgstr` is the translation, empty when there is none.
+### Arguments
 
-```po
-#: src/Core/Tg/game/objects/items/tools/crowbar.cs:120
-msgid "You start prying [] with []..."
-msgstr "Вы начинаете вскрывать [1:acc] с помощью [2:gen]..."
+`{ $a1 }`, `{ $a2 }` and so on stand for what the game puts in: a name, a number, another text. The numbers follow the
+order in which the game gives the values, so a translation can put them in any order.
+
+```ftl
+# English
+new-progress-made-for = New progress made for { $a1 }: <B>{ $a2 }!</B>
+# Russian
+new-progress-made-for = Новый прогресс для { CASE($a1, "gen") }: <B>{ $a2 }!</B>
 ```
 
-### `names.toml`
+Keep HTML tags such as `<B>` and `<span class='notice'>`, and keep words like `%NAME%` (`%` on both sides). Translate
+only the text around them.
 
-A language whose nouns change form keeps its names here, one table per English name. The first form is the plain one;
-the form names are the language's own choice and are what templates ask for.
+### Spaces and brackets
 
-```toml
-["crowbar"]
-nominative = "лом"
-genitive = "лома"
-dative = "лому"
-accusative = "лом"
-instrumental = "ломом"
-prepositional = "ломе"
-gender = "male"
+Fluent drops spaces at the start of a text, and at the end. Where one is needed, write it in quotes:
+
+```ftl
+has-called-the-shuttle-at = {" "}вызвал шаттл в { CASE($a1, "pre") }.
 ```
 
-A language whose names do not change form can leave `names.toml` out and translate `names.pot` as `names.po`.
+`{""}` means "nothing". In `\[ghost\]` the square brackets are real text: keep the backslashes.
+
+### Grammatical case
+
+`CASE($a1, "acc")` puts a name in a grammatical case. The forms are `gen`, `dat`, `acc`, `ins` and `pre` (genitive,
+dative, accusative, instrumental, prepositional). A name with no such form is shown in its plain form. A bare
+`{ $a1 }` shows the plain form too.
+
+`CAPITALIZE(...)` gives the first letter a capital, for the start of a sentence.
+
+### Gender
+
+`GENDER($a1)` gives the gender of what `$a1` names. Use it to choose a word ending:
+
+```ftl
+restocked = { CAPITALIZE(CASE($a1, "nom")) } пополнен{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }!
+```
+
+The line marked `*` is used when no other line fits. Every choice needs one.
+
+### Plurals
+
+A number can choose the word form. The words in square brackets are the standard Unicode plural categories of your
+language (such as `one`, `few`, `many`, `other`):
+
+```ftl
+initializations-complete-within-second = Инициализация завершена за { $a1 } { $a1 ->
+        [one] секунду
+       *[few] секунды
+        [many] секунд
+    }!
+```
+
+The choice works only when the game sends a number. If it sends the count as text, the `*` line is used.
+
+### English grammar marks
+
+English texts may contain marks such as `\the`, `\a` or `\s`. They are English grammar. Leave them out of a
+translation and say the same with cases and choices.
+
+## Names and descriptions
+
+Each kind of thing has its own entries in `types/`. The name is one entry, and the description is another with
+`--desc` at the end:
+
+```ftl
+# locale/en/types/obj.item.ftl
+obj-item-crowbar = pocket crowbar
+obj-item-crowbar--desc = A small crowbar. This handy tool is useful for lots of things, such as prying floor tiles or opening unpowered doors.
+
+# locale/ru/types/obj.item.ftl
+obj-item-crowbar = карманный лом
+    .gen = карманного лома
+    .dat = карманному лому
+    .acc = карманный лом
+    .ins = карманным ломом
+    .pre = карманном ломе
+    .gender = male
+```
+
+The text after `=` is the plain form. The indented lines are what `CASE` and `GENDER` in messages read. `.gender` must
+be one of the genders listed in `language.toml`. English names have no forms. If your language does not change nouns,
+leave the forms out.
+
+`misc/names.ftl` holds names that have no type entry yet. It works the same way.
+
+A name the language has no entry for (a player's name, for example) stays as it is in every case. Write sentences so
+that they still read well then.
 
 ## Machine drafts and human text
 
-Much of the Russian text is a machine-made draft. A draft is shown in the game like any other text, but it is marked
-in the files so it can be found and reviewed:
+Much of the Russian text is an unreviewed machine draft. A comment above the entry tells its state:
 
-- in a `.po` file: the flag `#, fuzzy` and the comment `# machine draft` above the entry. PO editors show fuzzy entries
-  as "needs work" and clear the flag when you change the text; in a text editor, delete both lines after fixing the
-  entry.
-- in `names.toml`: the line `machine = "true"` in the entry. Delete it after checking the forms.
-
-Human text taken from BandaStation carries the comment `# BandaStation: <file>`.
-
-`stats` (below) counts human text, machine drafts and untranslated keys per file; `stats --machine` lists the drafts.
-
-## Writing a message
-
-A message is a template. `[]` in the English text stands for something put in when the message is shown: a name, a
-number, another text. In a translation:
-
-| Write | Meaning |
+| Comment | Meaning |
 |---|---|
-| `[]` | the next argument in order, as English does |
-| `[1]`, `[2]` | argument 1, argument 2: use numbers when the order of the words changes |
-| `[1:acc]` | the name in the form `acc`: any form of your `names.toml`, and its first letters are enough (`acc` finds `accusative`) |
-| `[1:Acc]` | the same with a capital first letter, for the start of a sentence |
-| `[1?он\|она\|оно\|они]` | a word chosen by the gender of argument 1, in the order of `genders` |
-| `[1#лист\|листа\|листов]` | a word form chosen by the number in argument 1, by the plural rule |
-| `\[` | a real bracket |
+| `# machine draft` | made by AI, nobody has checked it |
+| `# BandaStation: <file>` | human text taken from the BandaStation project |
+| `# needs review: the English was "..."` | the English changed after this was translated |
 
-Rules that keep a translation working:
+When you have checked a draft, **delete its `# machine draft` line**. The tool counts an entry without that line as
+human text. For `# needs review`, compare the old English in the comment with the current text in `locale/en`, fix the
+translation, then delete the line.
 
-- Use every argument the English text has, and no others.
-- Keep HTML tags (`<b>`, `<br>`, `<span class='notice'>`) as they are; translate only the words between them.
-- English text may hold marks such as `\the`, `\a`, `\He`, `\s`: they are English grammar. Leave them out, and say the
-  same with forms and choices (`\He` after argument 1 becomes `[1?Он|Она|Оно|Они]`).
-- A name that the language has no forms for (a player's name) is shown as it is in every form, so write the sentence
-  so that it still reads well. A verb in the present tense needs no gender.
-- Text that players write (speech, radio, paper) is never translated here.
+## Interface text (`.po` files)
+
+For now the interface is translated in standard gettext files, not in `.ftl`. `msgid` is the English text (do not
+change it) and `msgstr` is the translation. `[]` stands for a value the game puts in:
+
+```po
+# machine draft
+#, fuzzy
+msgid "Ping [] ms | [] FPS"
+msgstr "Пинг [] мс | [] FPS"
+```
+
+After checking a draft, delete both the `# machine draft` and the `#, fuzzy` lines. A PO editor such as Poedit also
+opens these files.
 
 ## The tool
 
-Run from the repository root (`dotnet build tools/Anomaly.Tools.Locale` once, then):
+Run it from the repository folder. You need the .NET 10 SDK.
 
+```sh
+dotnet run --project tools/Anomaly.Tools.Locale -- stats
+dotnet run --project tools/Anomaly.Tools.Locale -- check --lang ru
 ```
-dotnet run --project tools/Anomaly.Tools.Locale -- COMMAND [--lang CODE]
-```
+
+Before a pull request, run `check` and `stats`. `check` must report no problems.
 
 | Command | What it does |
 |---|---|
-| `extract` | writes the English templates from the code |
-| `update` | brings every language's `.po` files up to the templates: new keys added empty, gone keys dropped |
-| `stats` | per file: human text, machine drafts, untranslated |
-| `check` | lists broken translations: an argument the English lacks, HTML tags that differ |
+| `stats` | counts human text, machine drafts and missing text; `--machine` also lists the drafts in `.po` files |
+| `check` | finds broken translations: invalid Fluent, unknown keys or arguments, different HTML tags or `%` words, words that mix alphabets, wrong forms or genders |
+| `update` | brings translations up to date with English (see below) |
+| `extract` | rebuilds the English list of interface strings (`templates/ui.pot`) from the code |
+| `draft-export --file messages` | writes the untranslated entries as numbered lists into `build/locale/drafts` |
+| `draft-apply --file messages` | puts the answered lists back, marked as machine drafts |
+| `assign-keys` | for developers: gives new text in the code a key and writes it into `locale/en` |
+| `import-banda` | does not work at the moment |
 
-Before a pull request with translations, run `check`; it must print `no problems`.
+`--lang CODE` limits `update`, `stats` and `check` to one language. The two draft commands use `ru` without it. They
+also work on a `.po` file: `--file ui.po`.
+
+`check` does not notice an argument you left out, so compare with the English yourself.
+
+`update` does three things:
+
+- adds new interface strings to `ui.po` and drops the ones that are gone;
+- moves translations whose key is gone to `locale/<code>/_obsolete/`;
+- marks `# needs review` where the English differs from the last commit. Use `--since REF` to compare with another
+  commit or branch, for example `update --since main`.
+
+Translations are reviewed like code: open a pull request.
+
+## Editing the English text (developers)
+
+Edit the text in `locale/en`, both for messages and for names and descriptions. Then run `update`, so that the other
+languages are marked for review.
+
+- **Names can affect the game.** The code compares some names, for example a landmark called `start`. Changing such a
+  name changes behaviour, and no build error tells you.
+- Keep the marks `\improper`, `\proper`, `\the`, `\a` and the escaped brackets `\[`.
+- An English entry is plain text with `{ $a1 }` arguments and quoted text such as `{" "}`. Choices and functions are
+  not allowed: such an entry is skipped and reported.
+- Do not add or delete entries under `locale/en/types` by hand. The type generator does that. It keeps your edits to
+  the text of existing entries.
+- A built server has its own copy of `locale/en` beside the program. Edit that one and restart the server.
 
 ## Adding a language
 
-1. Make `godot/assets/locale/<code>/` and write its `language.toml`.
-2. Run `update --lang <code>`: it creates the `.po` files with every key.
-3. Translate. Start with `ui.po` and the names; they are what a player sees first.
-4. If the pixel fonts lack your letters, put a font into `godot/assets/locale/fonts/` named after the face it stands in
-   for (`Grand9K_Pixel.<anything>.ttf`), with its licence in `LICENSE.txt` there. Only fonts whose licence allows
-   redistribution.
-5. Start the game, choose the language in Settings, and look. Running the client with `--locale-misses=FILE` writes
-   every text it showed in English to FILE when it closes.
+1. Make `godot/assets/locale/<code>/language.toml`. The folder name is the language code, such as `de`. The Russian
+   file is:
 
-Translations are reviewed like code: open a pull request.
+   ```toml
+   name = "Русский"
+   genders = "male female neuter plural"
+   layout = "йцукенгшщзхъфывапролджэячсмитьбю"
+   layout_latin = "qwertyuiop[]asdfghjkl;'zxcvbnm,."
+   ```
+
+   - `name`: the language's own name, as the language list shows it.
+   - `genders`: what `.gender` may be. Leave it out if your language has no grammatical gender.
+   - `layout` and `layout_latin`: for a non-Latin keyboard, your letters and the Latin keys in the same places, so
+     that radio channel keys work without switching the layout. The two must be the same length. Otherwise leave
+     both out.
+
+2. Run `update --lang <code>`. It creates `ui.po` with every interface string.
+3. Make the folder `locale/<code>/`. `update` does **not** create message files. Add a file with the same path as in
+   `locale/en` and write only the entries you translate. Do not copy English text into it, or it counts as translated.
+   `stats` shows how much is missing, and `draft-export --file messages --lang <code>` lists it.
+4. Start with the interface and the names: players see them first.
+5. If the pixel fonts lack your letters, add a `.ttf` font to `godot/assets/locale/fonts/`, named after the font it
+   stands in for (for example `Pixellari.<anything>.ttf`). Note its licence in `LICENSE.txt` there; the licence must
+   allow redistribution.
+6. Start the game and choose the language in the settings. The option `--locale-misses=FILE` (with a full path) writes
+   the texts that had no translation to FILE when the game closes.
+
+## Not translated yet
+
+- The interface still uses `.po` files; it will move to `.ftl` later.
+- Most descriptions have no Russian text.
+- Some names and descriptions are set by the game's code, some of them while it runs. These have no type entry.
+- Some text still appears in English, for example the messages shown when you join.
+- What players write (speech, radio, paper) is never translated.

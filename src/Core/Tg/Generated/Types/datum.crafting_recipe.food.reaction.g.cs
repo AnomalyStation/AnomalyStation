@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_crafting_recipe_food_reaction;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,7 +95,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_hotchili : datum_c
     // tg: code/modules/food_and_drinks/recipes/soup_guide.dm:50
     public datum_crafting_recipe_food_reaction_soup_hotchili()
     {
-        name = "Chili Con Carne (Meat Chili)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_hotchili.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_hotchili);
         cuisine_category = "Mexican";
     }
@@ -107,7 +108,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_hotchili_ghost : d
     // tg: code/modules/food_and_drinks/recipes/soup_guide.dm:55
     public datum_crafting_recipe_food_reaction_soup_hotchili_ghost()
     {
-        name = "Ghost Chili Con Carne (Meat Chili)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_hotchili_ghost.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_hotchili_ghost);
     }
 }
@@ -154,8 +155,8 @@ public partial class datum_crafting_recipe_food_reaction_soup_bloodsoup : datum_
     // tg: code/modules/food_and_drinks/recipes/soup_guide.dm:70
     public datum_crafting_recipe_food_reaction_soup_bloodsoup()
     {
-        name = "Blood Soup";
-        desc = "Smells like copper.";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_bloodsoup.Text;
+        desc = Tt.datum_crafting_recipe_food_reaction_soup_bloodsoup__desc.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_bloodsoup);
         result = typeof(datum_reagent_consumable_nutriment_soup_tomato);
         result_amount = 30;
@@ -422,7 +423,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_chili_sin_carne : 
     // tg: code/modules/food_and_drinks/recipes/soup_guide.dm:148
     public datum_crafting_recipe_food_reaction_soup_chili_sin_carne()
     {
-        name = "Chili Sin Carne (Vegetarian Chili)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_chili_sin_carne.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_chili_sin_carne);
         cuisine_category = "Mexican";
     }
@@ -435,7 +436,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_chili_sin_carne_gh
     // tg: code/modules/food_and_drinks/recipes/soup_guide.dm:153
     public datum_crafting_recipe_food_reaction_soup_chili_sin_carne_ghost()
     {
-        name = "Ghost Chili Sin Carne (Vegetarian Chili)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_chili_sin_carne_ghost.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_chili_sin_carne_ghost);
     }
 }
@@ -700,7 +701,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_cottonball : datum
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:400
     public datum_crafting_recipe_food_reaction_soup_cottonball()
     {
-        name = "Flöfrölenmæsch (cottonball soup)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_cottonball.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_cottonball);
         cuisine_category = "Mothic";
     }
@@ -713,7 +714,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_cheese : datum_cra
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:405
     public datum_crafting_recipe_food_reaction_soup_cheese()
     {
-        name = "Ælosterrmæsch (cheese soup)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_cheese.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_cheese);
         cuisine_category = "Mothic";
     }
@@ -726,7 +727,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_seed : datum_craft
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:410
     public datum_crafting_recipe_food_reaction_soup_seed()
     {
-        name = "Misklmæsch (seed soup)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_seed.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_seed);
         cuisine_category = "Mothic";
     }
@@ -739,7 +740,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_beans : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:415
     public datum_crafting_recipe_food_reaction_soup_beans()
     {
-        name = "Prickeldröndolhaskl (spicy bean stew)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_beans.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_beans);
         cuisine_category = "Mothic";
     }
@@ -752,7 +753,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_moth_oats : datum_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:420
     public datum_crafting_recipe_food_reaction_soup_moth_oats()
     {
-        name = "Häfmisklhaskl (oat stew)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_moth_oats.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_moth_oats);
         cuisine_category = "Mothic";
     }
@@ -765,7 +766,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_fire_soup : datum_
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:425
     public datum_crafting_recipe_food_reaction_soup_fire_soup()
     {
-        name = "Tömpröttkrakklmæsch (heartburn soup)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_fire_soup.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_fire_soup);
         cuisine_category = "Mothic";
     }
@@ -803,7 +804,7 @@ public partial class datum_crafting_recipe_food_reaction_soup_red_porridge : dat
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_moth.dm:439
     public datum_crafting_recipe_food_reaction_soup_red_porridge()
     {
-        name = "Eltsløsk ül a priktæolk (red porridge and yoghurt)";
+        name = Tt.datum_crafting_recipe_food_reaction_soup_red_porridge.Text;
         reaction = typeof(datum_chemical_reaction_food_soup_red_porridge);
         cuisine_category = "Mothic";
     }
@@ -904,7 +905,7 @@ public partial class datum_crafting_recipe_food_reaction_chocolatebar : datum_cr
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:188
     public datum_crafting_recipe_food_reaction_chocolatebar()
     {
-        name = "Chocolate bar";
+        name = Tt.datum_crafting_recipe_food_reaction_chocolatebar.Text;
         reaction = typeof(datum_chemical_reaction_food_chocolate_bar3);
         result = typeof(obj_item_food_chocolatebar);
         dish_category = "Candy";
@@ -919,7 +920,7 @@ public partial class datum_crafting_recipe_food_reaction_chocolatebar_chocomilk 
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:195
     public datum_crafting_recipe_food_reaction_chocolatebar_chocomilk()
     {
-        name = "Chocolate bar (choco milk)";
+        name = Tt.datum_crafting_recipe_food_reaction_chocolatebar_chocomilk.Text;
         reaction = typeof(datum_chemical_reaction_food_chocolate_bar2);
     }
 }
@@ -931,7 +932,7 @@ public partial class datum_crafting_recipe_food_reaction_chocolatebar_vegan : da
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:199
     public datum_crafting_recipe_food_reaction_chocolatebar_vegan()
     {
-        name = "Chocolate bar (vegan)";
+        name = Tt.datum_crafting_recipe_food_reaction_chocolatebar_vegan.Text;
         reaction = typeof(datum_chemical_reaction_food_chocolate_bar);
     }
 }
@@ -1031,7 +1032,7 @@ public partial class datum_crafting_recipe_food_reaction_cakebatter : datum_craf
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:235
     public datum_crafting_recipe_food_reaction_cakebatter()
     {
-        name = "Cake batter";
+        name = Tt.datum_crafting_recipe_food_reaction_cakebatter.Text;
         reaction = typeof(datum_chemical_reaction_food_cakebatter);
         result = typeof(obj_item_food_cakebatter);
         dish_category = "Cake";
@@ -1045,7 +1046,7 @@ public partial class datum_crafting_recipe_food_reaction_cakebatter_vegan : datu
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_guide.dm:241
     public datum_crafting_recipe_food_reaction_cakebatter_vegan()
     {
-        name = "Cake batter (vegan)";
+        name = Tt.datum_crafting_recipe_food_reaction_cakebatter_vegan.Text;
         reaction = typeof(datum_chemical_reaction_food_cakebatter_vegan);
         result = typeof(obj_item_food_cakebatter_vegan);
     }

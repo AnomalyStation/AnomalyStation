@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_storage_box;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class obj_item_storage_box
     // tg: code/game/objects/items/storage/boxes/_boxes.dm:3
     public obj_item_storage_box()
     {
-        name = "box";
-        desc = "It's just an ordinary box.";
+        name = Tt.obj_item_storage_box.Text;
+        desc = Tt.obj_item_storage_box__desc.Text;
         icon = Dm.resource("icons/obj/storage/box.dmi");
         icon_state = "box";
         inhand_icon_state = "syringe_kit";
@@ -39,8 +40,8 @@ public partial class obj_item_storage_box_posterbox
     // tg: code/datums/quirks/positive_quirks/poster_boy.dm:17
     public obj_item_storage_box_posterbox()
     {
-        name = "Box of Posters";
-        desc = "You made them yourself!";
+        name = Tt.obj_item_storage_box_posterbox.Text;
+        desc = Tt.obj_item_storage_box_posterbox__desc.Text;
     }
 }
 
@@ -51,8 +52,8 @@ public partial class obj_item_storage_box_music_tapes
     // tg: code/game/objects/items/devices/boombox/music_tapes.dm:77
     public obj_item_storage_box_music_tapes()
     {
-        name = "box of music tapes";
-        desc = "Contains several proprietary, company approved songs for waving above your head on your own jukebox.";
+        name = Tt.obj_item_storage_box_music_tapes.Text;
+        desc = Tt.obj_item_storage_box_music_tapes__desc.Text;
         illustration = "music";
     }
 }
@@ -76,8 +77,8 @@ public partial class obj_item_storage_box_syndicate_contract_kit
     // tg: code/game/objects/items/storage/uplink_kits.dm:903
     public obj_item_storage_box_syndicate_contract_kit()
     {
-        name = "Contract Kit";
-        desc = "Supplied to Syndicate contractors.";
+        name = Tt.obj_item_storage_box_syndicate_contract_kit.Text;
+        desc = Tt.obj_item_storage_box_syndicate_contract_kit__desc.Text;
         icon_state = "syndiebox";
         illustration = "writing_syndie";
     }
@@ -90,8 +91,8 @@ public partial class obj_item_storage_box_syndicate_contractor_loadout
     // tg: code/game/objects/items/storage/uplink_kits.dm:916
     public obj_item_storage_box_syndicate_contractor_loadout()
     {
-        name = "Standard Loadout";
-        desc = "Supplied to Syndicate contractors, providing their specialised space suit and chameleon uniform.";
+        name = Tt.obj_item_storage_box_syndicate_contractor_loadout.Text;
+        desc = Tt.obj_item_storage_box_syndicate_contractor_loadout__desc.Text;
         icon_state = "syndiebox";
         illustration = "writing_syndie";
     }
@@ -104,8 +105,8 @@ public partial class obj_item_storage_box_syndicate_horse_box
     // tg: code/game/objects/items/storage/uplink_kits.dm:935
     public obj_item_storage_box_syndicate_horse_box()
     {
-        name = "A pony box";
-        desc = "This is a set containing a syndicate pony cube and an apple, for the best cowboys in the wild station! Don't make an apple pie!";
+        name = Tt.obj_item_storage_box_syndicate_horse_box.Text;
+        desc = Tt.obj_item_storage_box_syndicate_horse_box__desc.Text;
         icon_state = "syndiebox";
         illustration = "writing_syndie";
     }
@@ -122,8 +123,8 @@ public partial class obj_item_storage_box_syndie_kit : obj_item_storage_box
     // tg: code/game/objects/items/storage/uplink_kits.dm:337
     public obj_item_storage_box_syndie_kit()
     {
-        name = "box";
-        desc = "A sleek, sturdy box.";
+        name = Tt.obj_item_storage_box_syndie_kit.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit__desc.Text;
         icon_state = "syndiebox";
         illustration = "writing_syndie";
     }
@@ -136,8 +137,8 @@ public partial class obj_item_storage_box_syndie_kit_rebarxbowsyndie
     // tg: code/game/objects/items/storage/uplink_kits.dm:343
     public obj_item_storage_box_syndie_kit_rebarxbowsyndie()
     {
-        name = "Boxed Rebar Crossbow";
-        desc = "A scoped weapon with low armor penetration, but devastating against flesh. Features instruction manual for making specialty ammo.";
+        name = Tt.obj_item_storage_box_syndie_kit_rebarxbowsyndie.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_rebarxbowsyndie__desc.Text;
     }
 }
 
@@ -148,7 +149,7 @@ public partial class obj_item_storage_box_syndie_kit_forensics_spoofer
     // tg: code/game/objects/items/storage/uplink_kits.dm:361
     public obj_item_storage_box_syndie_kit_forensics_spoofer()
     {
-        name = "forensics spoofing kit";
+        name = Tt.obj_item_storage_box_syndie_kit_forensics_spoofer.Text;
     }
 }
 
@@ -159,8 +160,8 @@ public partial class obj_item_storage_box_syndie_kit_origami_bundle
     // tg: code/game/objects/items/storage/uplink_kits.dm:368
     public obj_item_storage_box_syndie_kit_origami_bundle()
     {
-        name = "origami kit";
-        desc = "A box full of a number of rather masterfully engineered paper planes and a manual on \"The Art of Origami\".";
+        name = Tt.obj_item_storage_box_syndie_kit_origami_bundle.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_origami_bundle__desc.Text;
     }
 }
 
@@ -171,7 +172,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_freedom
     // tg: code/game/objects/items/storage/uplink_kits.dm:377
     public obj_item_storage_box_syndie_kit_imp_freedom()
     {
-        name = "freedom implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_freedom.Text;
     }
 }
 
@@ -182,7 +183,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_microbomb
     // tg: code/game/objects/items/storage/uplink_kits.dm:383
     public obj_item_storage_box_syndie_kit_imp_microbomb()
     {
-        name = "microbomb implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_microbomb.Text;
     }
 }
 
@@ -193,7 +194,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_macrobomb
     // tg: code/game/objects/items/storage/uplink_kits.dm:389
     public obj_item_storage_box_syndie_kit_imp_macrobomb()
     {
-        name = "macrobomb implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_macrobomb.Text;
     }
 }
 
@@ -204,7 +205,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_macrobomb_fake
     // tg: code/game/objects/items/storage/uplink_kits.dm:395
     public obj_item_storage_box_syndie_kit_imp_macrobomb_fake()
     {
-        name = "fake macrobomb implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_macrobomb_fake.Text;
     }
 }
 
@@ -215,7 +216,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_deniability
     // tg: code/game/objects/items/storage/uplink_kits.dm:401
     public obj_item_storage_box_syndie_kit_imp_deniability()
     {
-        name = "tactical deniability implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_deniability.Text;
     }
 }
 
@@ -226,7 +227,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_uplink
     // tg: code/game/objects/items/storage/uplink_kits.dm:407
     public obj_item_storage_box_syndie_kit_imp_uplink()
     {
-        name = "uplink implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_uplink.Text;
     }
 }
 
@@ -237,7 +238,7 @@ public partial class obj_item_storage_box_syndie_kit_bioterror
     // tg: code/game/objects/items/storage/uplink_kits.dm:413
     public obj_item_storage_box_syndie_kit_bioterror()
     {
-        name = "bioterror syringe box";
+        name = Tt.obj_item_storage_box_syndie_kit_bioterror.Text;
     }
 }
 
@@ -250,7 +251,7 @@ public partial class obj_item_storage_box_syndie_kit_clownpins
     // tg: code/game/objects/items/storage/uplink_kits.dm:420
     public obj_item_storage_box_syndie_kit_clownpins()
     {
-        name = "ultra hilarious firing pin box";
+        name = Tt.obj_item_storage_box_syndie_kit_clownpins.Text;
     }
 }
 
@@ -261,7 +262,7 @@ public partial class obj_item_storage_box_syndie_kit_clownpins_super : obj_item_
     // tg: code/game/objects/items/storage/uplink_kits.dm:428
     public obj_item_storage_box_syndie_kit_clownpins_super()
     {
-        name = "super ultra hilarious firing pin box";
+        name = Tt.obj_item_storage_box_syndie_kit_clownpins_super.Text;
         pin_type = typeof(obj_item_firing_pin_clown_ultra_selfdestruct);
     }
 }
@@ -273,7 +274,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_storage
     // tg: code/game/objects/items/storage/uplink_kits.dm:432
     public obj_item_storage_box_syndie_kit_imp_storage()
     {
-        name = "storage implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_storage.Text;
     }
 }
 
@@ -284,7 +285,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_stealth
     // tg: code/game/objects/items/storage/uplink_kits.dm:438
     public obj_item_storage_box_syndie_kit_imp_stealth()
     {
-        name = "stealth implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_stealth.Text;
     }
 }
 
@@ -295,7 +296,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_radio
     // tg: code/game/objects/items/storage/uplink_kits.dm:444
     public obj_item_storage_box_syndie_kit_imp_radio()
     {
-        name = "syndicate radio implant box";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_radio.Text;
     }
 }
 
@@ -306,7 +307,7 @@ public partial class obj_item_storage_box_syndie_kit_space
     // tg: code/game/objects/items/storage/uplink_kits.dm:450
     public obj_item_storage_box_syndie_kit_space()
     {
-        name = "boxed space suit and helmet";
+        name = Tt.obj_item_storage_box_syndie_kit_space.Text;
         storage_type = typeof(datum_storage_box_syndicate_space);
     }
 }
@@ -318,7 +319,7 @@ public partial class obj_item_storage_box_syndie_kit_emp
     // tg: code/game/objects/items/storage/uplink_kits.dm:460
     public obj_item_storage_box_syndie_kit_emp()
     {
-        name = "EMP kit";
+        name = Tt.obj_item_storage_box_syndie_kit_emp.Text;
     }
 }
 
@@ -329,7 +330,7 @@ public partial class obj_item_storage_box_syndie_kit_smoke
     // tg: code/game/objects/items/storage/uplink_kits.dm:468
     public obj_item_storage_box_syndie_kit_smoke()
     {
-        name = "smoke kit";
+        name = Tt.obj_item_storage_box_syndie_kit_smoke.Text;
     }
 }
 
@@ -340,8 +341,8 @@ public partial class obj_item_storage_box_syndie_kit_mail_counterfeit
     // tg: code/game/objects/items/storage/uplink_kits.dm:477
     public obj_item_storage_box_syndie_kit_mail_counterfeit()
     {
-        name = "mail counterfeit kit";
-        desc = "A GLA Postal Service branded box. It's emblazoned with the motto: *Nothing stops the mail*.";
+        name = Tt.obj_item_storage_box_syndie_kit_mail_counterfeit.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_mail_counterfeit__desc.Text;
     }
 }
 
@@ -352,7 +353,7 @@ public partial class obj_item_storage_box_syndie_kit_chemical
     // tg: code/game/objects/items/storage/uplink_kits.dm:485
     public obj_item_storage_box_syndie_kit_chemical()
     {
-        name = "chemical kit";
+        name = Tt.obj_item_storage_box_syndie_kit_chemical.Text;
         storage_type = typeof(datum_storage_box_syndicate_chemical);
     }
 }
@@ -368,8 +369,8 @@ public partial class obj_item_storage_box_syndie_kit_nuke
     // tg: code/game/objects/items/storage/uplink_kits.dm:512
     public obj_item_storage_box_syndie_kit_nuke()
     {
-        name = "nuke core extraction kit";
-        desc = "A box containing the equipment and instructions for extracting the plutonium cores of most Nanotrasen nuclear explosives.";
+        name = Tt.obj_item_storage_box_syndie_kit_nuke.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_nuke__desc.Text;
     }
 }
 
@@ -380,8 +381,8 @@ public partial class obj_item_storage_box_syndie_kit_supermatter
     // tg: code/game/objects/items/storage/uplink_kits.dm:521
     public obj_item_storage_box_syndie_kit_supermatter()
     {
-        name = "supermatter sliver extraction kit";
-        desc = "A box containing the equipment and instructions for extracting a sliver of supermatter.";
+        name = Tt.obj_item_storage_box_syndie_kit_supermatter.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_supermatter__desc.Text;
     }
 }
 
@@ -392,7 +393,7 @@ public partial class obj_item_storage_box_syndie_kit_tuberculosisgrenade
     // tg: code/game/objects/items/storage/uplink_kits.dm:531
     public obj_item_storage_box_syndie_kit_tuberculosisgrenade()
     {
-        name = "virus grenade kit";
+        name = Tt.obj_item_storage_box_syndie_kit_tuberculosisgrenade.Text;
     }
 }
 
@@ -403,7 +404,7 @@ public partial class obj_item_storage_box_syndie_kit_chameleon
     // tg: code/game/objects/items/storage/uplink_kits.dm:541
     public obj_item_storage_box_syndie_kit_chameleon()
     {
-        name = "chameleon kit";
+        name = Tt.obj_item_storage_box_syndie_kit_chameleon.Text;
     }
 }
 
@@ -461,8 +462,8 @@ public partial class obj_item_storage_box_syndie_kit_bee_grenades
     // tg: code/game/objects/items/storage/uplink_kits.dm:637
     public obj_item_storage_box_syndie_kit_bee_grenades()
     {
-        name = "buzzkill grenade box";
-        desc = "A sleek, sturdy box with a buzzing noise coming from the inside. Uh oh.";
+        name = Tt.obj_item_storage_box_syndie_kit_bee_grenades.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_bee_grenades__desc.Text;
     }
 }
 
@@ -493,8 +494,8 @@ public partial class obj_item_storage_box_syndie_kit_core_gear
     // tg: code/game/objects/items/storage/uplink_kits.dm:669
     public obj_item_storage_box_syndie_kit_core_gear()
     {
-        name = "core equipment box";
-        desc = "Contains all the necessary gear for success for any nuclear operative unsure of what is needed for success in the field. Everything here WILL help you.";
+        name = Tt.obj_item_storage_box_syndie_kit_core_gear.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_core_gear__desc.Text;
     }
 }
 
@@ -505,8 +506,8 @@ public partial class obj_item_storage_box_syndie_kit_sniper_surplus
     // tg: code/game/objects/items/storage/uplink_kits.dm:682
     public obj_item_storage_box_syndie_kit_sniper_surplus()
     {
-        name = "surplus .50 BMG magazine box";
-        desc = "A shoddy box full of surplus .50 BMG magazines. Not as strong, but good enough to keep lead in the air.";
+        name = Tt.obj_item_storage_box_syndie_kit_sniper_surplus.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_sniper_surplus__desc.Text;
     }
 }
 
@@ -517,8 +518,8 @@ public partial class obj_item_storage_box_syndie_kit_shotgun_surplus
     // tg: code/game/objects/items/storage/uplink_kits.dm:690
     public obj_item_storage_box_syndie_kit_shotgun_surplus()
     {
-        name = Dm.text("\\improper Donk Co. 'Donk Spike' flechette 12g Bulldog magazine box");
-        desc = "A shoddy box full of Donk Co. 'Donk Spike' flechette 12g. It is debatable whether or not these are actually better or worse than standard flechette. Donk Co. did genuinely believe in this product being the future of military ammunition production. The only reason it didn't see wider adoption was a lack of faith in the product. Do you believe in Donk? Time to put that to the test.";
+        name = Tt.obj_item_storage_box_syndie_kit_shotgun_surplus.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_shotgun_surplus__desc.Text;
     }
 }
 
@@ -529,8 +530,8 @@ public partial class obj_item_storage_box_syndie_kit_signaler
     // tg: code/game/objects/items/storage/uplink_kits.dm:712
     public obj_item_storage_box_syndie_kit_signaler()
     {
-        name = "signaler box";
-        desc = "Contains everything an agent would need to remotely detonate their bombs.";
+        name = Tt.obj_item_storage_box_syndie_kit_signaler.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_signaler__desc.Text;
     }
 }
 
@@ -541,8 +542,8 @@ public partial class obj_item_storage_box_syndie_kit_imp_deathrattle
     // tg: code/game/objects/items/storage/uplink_kits.dm:720
     public obj_item_storage_box_syndie_kit_imp_deathrattle()
     {
-        name = "deathrattle implant box";
-        desc = "Contains eight linked deathrattle implants.";
+        name = Tt.obj_item_storage_box_syndie_kit_imp_deathrattle.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_imp_deathrattle__desc.Text;
     }
 }
 
@@ -553,8 +554,8 @@ public partial class obj_item_storage_box_syndie_kit_pinata
     // tg: code/game/objects/items/storage/uplink_kits.dm:745
     public obj_item_storage_box_syndie_kit_pinata()
     {
-        name = "weapons grade pinata kit";
-        desc = "Contains a weapons grade pinata and 2 belts for carrying its contents.";
+        name = Tt.obj_item_storage_box_syndie_kit_pinata.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_pinata__desc.Text;
     }
 }
 
@@ -567,8 +568,8 @@ public partial class obj_item_storage_box_syndie_kit_induction_kit
     // tg: code/game/objects/items/storage/uplink_kits.dm:754
     public obj_item_storage_box_syndie_kit_induction_kit()
     {
-        name = "syndicate induction kit";
-        desc = "Contains all you need for introducing your newest comrade to the Syndicate and all its worker's benefits.";
+        name = Tt.obj_item_storage_box_syndie_kit_induction_kit.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_induction_kit__desc.Text;
     }
 }
 
@@ -579,8 +580,8 @@ public partial class obj_item_storage_box_syndie_kit_induction_kit_clown
     // tg: code/game/objects/items/storage/uplink_kits.dm:790
     public obj_item_storage_box_syndie_kit_induction_kit_clown()
     {
-        name = "syndicate circus induction kit";
-        desc = "A special induction kit for joining the syndicate circus.";
+        name = Tt.obj_item_storage_box_syndie_kit_induction_kit_clown.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_induction_kit_clown__desc.Text;
         implant_type = typeof(obj_item_implanter_induction_implant_clown);
     }
 }
@@ -594,8 +595,8 @@ public partial class obj_item_storage_box_syndie_kit_poster_box
     // tg: code/game/objects/items/storage/uplink_kits.dm:877
     public obj_item_storage_box_syndie_kit_poster_box()
     {
-        name = "syndicate poster pack";
-        desc = "Contains a variety of demotivational posters to ensure minimum productivity for the crew of any Nanotrasen station.";
+        name = Tt.obj_item_storage_box_syndie_kit_poster_box.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_poster_box__desc.Text;
     }
 }
 
@@ -606,8 +607,8 @@ public partial class obj_item_storage_box_syndie_kit_cowboy
     // tg: code/game/objects/items/storage/uplink_kits.dm:888
     public obj_item_storage_box_syndie_kit_cowboy()
     {
-        name = "western outlaw pack";
-        desc = "Contains everything you'll need to be the rootin' tootin' cowboy you always wanted. Either play the Lone Ranger or go in with your posse of outlaws.";
+        name = Tt.obj_item_storage_box_syndie_kit_cowboy.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_cowboy__desc.Text;
     }
 }
 
@@ -618,8 +619,8 @@ public partial class obj_item_storage_box_syndie_kit_battle_royale
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:63
     public obj_item_storage_box_syndie_kit_battle_royale()
     {
-        name = "rumble royale broadcast kit";
-        desc = "Contains everything you need to host the galaxy's greatest show; Rumble Royale.";
+        name = Tt.obj_item_storage_box_syndie_kit_battle_royale.Text;
+        desc = Tt.obj_item_storage_box_syndie_kit_battle_royale__desc.Text;
     }
 }
 
@@ -630,7 +631,7 @@ public partial class obj_item_storage_box_syndie_kit_syndicate_teleporter
     // tg: code/game/objects/items/storage/boxes/misc.dm:2
     public obj_item_storage_box_syndie_kit_syndicate_teleporter()
     {
-        name = "syndicate teleporter kit";
+        name = Tt.obj_item_storage_box_syndie_kit_syndicate_teleporter.Text;
     }
 }
 
@@ -641,8 +642,8 @@ public partial class obj_item_storage_box_hug
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:165
     public obj_item_storage_box_hug()
     {
-        name = "box of hugs";
-        desc = "A special box for sensitive people.";
+        name = Tt.obj_item_storage_box_hug.Text;
+        desc = Tt.obj_item_storage_box_hug__desc.Text;
         icon_state = "hugbox";
         illustration = "heart";
         foldable_result = null;
@@ -676,8 +677,8 @@ public partial class obj_item_storage_box_hug_plushes
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:260
     public obj_item_storage_box_hug_plushes()
     {
-        name = "tactical cuddle kit";
-        desc = "A lovely little box filled with soft, cute plushies, perfect for calming down people who have just suffered a traumatic event. Legend has it there's a special part of hell for Medical Officers who just take the box for themselves.";
+        name = Tt.obj_item_storage_box_hug_plushes.Text;
+        desc = Tt.obj_item_storage_box_hug_plushes__desc.Text;
     }
 }
 
@@ -688,8 +689,8 @@ public partial class obj_item_storage_box_stickers
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:204
     public obj_item_storage_box_stickers()
     {
-        name = "sticker pack";
-        desc = "A pack of removable stickers. Removable? What a rip off!<br>On the back, <b>DO NOT GIVE TO THE CLOWN!</b> is printed in large lettering.";
+        name = Tt.obj_item_storage_box_stickers.Text;
+        desc = Tt.obj_item_storage_box_stickers__desc.Text;
         icon = Dm.resource("icons/obj/toys/stickers.dmi");
         icon_state = "stickerpack";
         illustration = null;
@@ -709,8 +710,8 @@ public partial class obj_item_storage_box_stickers_chief_engineer
     // tg: code/game/objects/items/storage/boxes/engineering_boxes.dm:77
     public obj_item_storage_box_stickers_chief_engineer()
     {
-        name = "CE approved sticker pack";
-        desc = "With one of these stickers, inform the crew that the contraption in the corridor is COMPLETELY SAFE!";
+        name = Tt.obj_item_storage_box_stickers_chief_engineer.Text;
+        desc = Tt.obj_item_storage_box_stickers_chief_engineer__desc.Text;
         illustration = "label_ce";
     }
 }
@@ -722,8 +723,8 @@ public partial class obj_item_storage_box_stickers_googly
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:247
     public obj_item_storage_box_stickers_googly()
     {
-        name = "googly eye sticker pack";
-        desc = "Turn anything and everything into something vaguely alive!";
+        name = Tt.obj_item_storage_box_stickers_googly.Text;
+        desc = Tt.obj_item_storage_box_stickers_googly__desc.Text;
         illustration = "googly-alt";
     }
 }
@@ -735,8 +736,8 @@ public partial class obj_item_storage_box_stickers_skub
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:257
     public obj_item_storage_box_stickers_skub()
     {
-        name = "skub fan pack";
-        desc = "A vinyl pouch to store your skub and pro-skub shirt in. A label on the back reads: \"Skubtide, Stationwide\".";
+        name = Tt.obj_item_storage_box_stickers_skub.Text;
+        desc = Tt.obj_item_storage_box_stickers_skub__desc.Text;
         icon_state = "skubpack";
         illustration = "label_skub";
         w_class = 2;
@@ -751,8 +752,8 @@ public partial class obj_item_storage_box_stickers_anti_skub
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:270
     public obj_item_storage_box_stickers_anti_skub()
     {
-        name = "anti-skub stickers pack";
-        desc = "The enemy may have been given a skub and a shirt, but I've got more stickers! Plus the pack can hold my anti-skub shirt.";
+        name = Tt.obj_item_storage_box_stickers_anti_skub.Text;
+        desc = Tt.obj_item_storage_box_stickers_anti_skub__desc.Text;
         icon_state = "skubpack";
         illustration = "label_anti_skub";
         storage_type = typeof(datum_storage_box_anti_skub);
@@ -766,8 +767,8 @@ public partial class obj_item_storage_box_shipping
     // tg: code/game/objects/items/storage/boxes/cargo_boxes.dm:4
     public obj_item_storage_box_shipping()
     {
-        name = "box of shipping supplies";
-        desc = "Contains several scanners and labelers for shipping things. Wrapping Paper not included.";
+        name = Tt.obj_item_storage_box_shipping.Text;
+        desc = Tt.obj_item_storage_box_shipping__desc.Text;
         illustration = "shipping";
     }
 }
@@ -779,8 +780,8 @@ public partial class obj_item_storage_box_shipping_debug
     // tg: code/game/objects/items/storage/boxes/cargo_boxes.dm:18
     public obj_item_storage_box_shipping_debug()
     {
-        name = "box of bigger shipping supplies";
-        desc = "Everything you need to make your own cargo department.";
+        name = Tt.obj_item_storage_box_shipping_debug.Text;
+        desc = Tt.obj_item_storage_box_shipping_debug__desc.Text;
     }
 }
 
@@ -791,8 +792,8 @@ public partial class obj_item_storage_box_gloves
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:4
     public obj_item_storage_box_gloves()
     {
-        name = "box of latex gloves";
-        desc = "Contains sterile latex gloves.";
+        name = Tt.obj_item_storage_box_gloves.Text;
+        desc = Tt.obj_item_storage_box_gloves__desc.Text;
         illustration = "latex";
     }
 }
@@ -804,8 +805,8 @@ public partial class obj_item_storage_box_masks
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:13
     public obj_item_storage_box_masks()
     {
-        name = "box of sterile masks";
-        desc = "This box contains sterile medical masks.";
+        name = Tt.obj_item_storage_box_masks.Text;
+        desc = Tt.obj_item_storage_box_masks__desc.Text;
         illustration = "sterile";
     }
 }
@@ -817,8 +818,8 @@ public partial class obj_item_storage_box_rxglasses
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:22
     public obj_item_storage_box_rxglasses()
     {
-        name = "box of prescription glasses";
-        desc = "This box contains nerd glasses.";
+        name = Tt.obj_item_storage_box_rxglasses.Text;
+        desc = Tt.obj_item_storage_box_rxglasses__desc.Text;
         illustration = "glasses";
     }
 }
@@ -830,8 +831,8 @@ public partial class obj_item_storage_box_rxglasses_spyglasskit
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:32
     public obj_item_storage_box_rxglasses_spyglasskit()
     {
-        name = "spyglass kit";
-        desc = "this box contains <i>cool</i> nerd glasses; with built-in displays to view a linked camera.";
+        name = Tt.obj_item_storage_box_rxglasses_spyglasskit.Text;
+        desc = Tt.obj_item_storage_box_rxglasses_spyglasskit__desc.Text;
     }
 }
 
@@ -842,8 +843,8 @@ public partial class obj_item_storage_box_tape_wizard
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:43
     public obj_item_storage_box_tape_wizard()
     {
-        name = "Tape Wizard - Episode 23";
-        desc = "A box containing the costume used by legendary entertainment icon 'Super Tape Wizard'. It got a little stuck on its way out.";
+        name = Tt.obj_item_storage_box_tape_wizard.Text;
+        desc = Tt.obj_item_storage_box_tape_wizard__desc.Text;
     }
 }
 
@@ -854,8 +855,8 @@ public partial class obj_item_storage_box_fakesyndiesuit
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:53
     public obj_item_storage_box_fakesyndiesuit()
     {
-        name = "boxed replica space suit and helmet";
-        desc = "A sleek, sturdy box used to hold toy spacesuits.";
+        name = Tt.obj_item_storage_box_fakesyndiesuit.Text;
+        desc = Tt.obj_item_storage_box_fakesyndiesuit__desc.Text;
         icon_state = "syndiebox";
         illustration = "syndiesuit";
     }
@@ -868,8 +869,8 @@ public partial class obj_item_storage_box_deputy
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:72
     public obj_item_storage_box_deputy()
     {
-        name = "box of deputy armbands";
-        desc = "To be issued to those authorized to act as deputy of security.";
+        name = Tt.obj_item_storage_box_deputy.Text;
+        desc = Tt.obj_item_storage_box_deputy__desc.Text;
         icon_state = "secbox";
         illustration = "depband";
     }
@@ -882,8 +883,8 @@ public partial class obj_item_storage_box_hero
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:82
     public obj_item_storage_box_hero()
     {
-        name = "Courageous Tomb Raider - 1940's.";
-        desc = "This legendary figure of still dubious historical accuracy is thought to have been a world-famous archeologist who embarked on countless adventures in far away lands, along with his trademark whip and fedora hat.";
+        name = Tt.obj_item_storage_box_hero.Text;
+        desc = Tt.obj_item_storage_box_hero__desc.Text;
     }
 }
 
@@ -894,8 +895,8 @@ public partial class obj_item_storage_box_hero_astronaut
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:93
     public obj_item_storage_box_hero_astronaut()
     {
-        name = "First Man on the Moon - 1960's.";
-        desc = "One small step for a man, one giant leap for mankind. Relive the beginnings of space exploration with this fully functional set of vintage EVA equipment.";
+        name = Tt.obj_item_storage_box_hero_astronaut.Text;
+        desc = Tt.obj_item_storage_box_hero_astronaut__desc.Text;
     }
 }
 
@@ -906,8 +907,8 @@ public partial class obj_item_storage_box_hero_scottish
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:103
     public obj_item_storage_box_hero_scottish()
     {
-        name = "Braveheart, the Scottish rebel - 1300's.";
-        desc = "Seemingly a legendary figure in the battle for Scottish independence, this historical figure is closely associated with blue facepaint, big swords, strange man skirts, and his ever enduring catchphrase: 'FREEDOM!!'";
+        name = Tt.obj_item_storage_box_hero_scottish.Text;
+        desc = Tt.obj_item_storage_box_hero_scottish__desc.Text;
     }
 }
 
@@ -918,8 +919,8 @@ public partial class obj_item_storage_box_hero_carphunter
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:113
     public obj_item_storage_box_hero_carphunter()
     {
-        name = "Carp Hunter, Wildlife Expert - 2506.";
-        desc = "Despite his nickname, this wildlife expert was mainly known as a passionate environmentalist and conservationist, often coming in contact with dangerous wildlife to teach about the beauty of nature.";
+        name = Tt.obj_item_storage_box_hero_carphunter.Text;
+        desc = Tt.obj_item_storage_box_hero_carphunter__desc.Text;
     }
 }
 
@@ -930,8 +931,8 @@ public partial class obj_item_storage_box_hero_mothpioneer
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:123
     public obj_item_storage_box_hero_mothpioneer()
     {
-        name = "Mothic Fleet Pioneer - 2429.";
-        desc = "Some claim that the fleet engineers are directly responsible for most modern advancements in spacefaring designs. Although the exact details of their past contributions are somewhat fuzzy, their ingenuity remains unmatched and unquestioned to this day.";
+        name = Tt.obj_item_storage_box_hero_mothpioneer.Text;
+        desc = Tt.obj_item_storage_box_hero_mothpioneer__desc.Text;
     }
 }
 
@@ -942,8 +943,8 @@ public partial class obj_item_storage_box_hero_etherealwarden
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:137
     public obj_item_storage_box_hero_etherealwarden()
     {
-        name = "Ethereal Trailwarden - 2450's.";
-        desc = "Many fantastical stories are told of valiant trail wardens, even by offworlders who, thanks to their guidance, avoided an untimely demise while traveling the sometimes treacherous roads of Sprout. In truth their job entails far more walking and fixing roads than slaying dragons, but it is no less important and well respected: keeping the roads and trails safe and well maintained is for many settlements a matter of survival.";
+        name = Tt.obj_item_storage_box_hero_etherealwarden.Text;
+        desc = Tt.obj_item_storage_box_hero_etherealwarden__desc.Text;
     }
 }
 
@@ -954,8 +955,8 @@ public partial class obj_item_storage_box_hero_journalist
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:146
     public obj_item_storage_box_hero_journalist()
     {
-        name = "Assassinated by CIA - 1984.";
-        desc = "Many courageous individuals risked their lives to report on events the government sought to keep hidden from the public, ensuring that the truth remained buried and unheard. These garments are replicas of the clothing worn by one such 'journalist,' a silent sentinel in the fight for truth.";
+        name = Tt.obj_item_storage_box_hero_journalist.Text;
+        desc = Tt.obj_item_storage_box_hero_journalist__desc.Text;
     }
 }
 
@@ -968,7 +969,7 @@ public partial class obj_item_storage_box_holy
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:164
     public obj_item_storage_box_holy()
     {
-        name = "Templar Kit";
+        name = Tt.obj_item_storage_box_holy.Text;
     }
 }
 
@@ -979,7 +980,7 @@ public partial class obj_item_storage_box_holy_clock
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:174
     public obj_item_storage_box_holy_clock()
     {
-        name = "Forgotten kit";
+        name = Tt.obj_item_storage_box_holy_clock.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_chaplainsuit_armor_clock);
     }
 }
@@ -991,7 +992,7 @@ public partial class obj_item_storage_box_holy_student
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:182
     public obj_item_storage_box_holy_student()
     {
-        name = "Profane Scholar Kit";
+        name = Tt.obj_item_storage_box_holy_student.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_chaplainsuit_armor_studentuni);
     }
 }
@@ -1003,7 +1004,7 @@ public partial class obj_item_storage_box_holy_sentinel
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:190
     public obj_item_storage_box_holy_sentinel()
     {
-        name = "Stone Sentinel Kit";
+        name = Tt.obj_item_storage_box_holy_sentinel.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_chaplainsuit_armor_ancient);
     }
 }
@@ -1015,7 +1016,7 @@ public partial class obj_item_storage_box_holy_witchhunter
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:198
     public obj_item_storage_box_holy_witchhunter()
     {
-        name = "Witchhunter Kit";
+        name = Tt.obj_item_storage_box_holy_witchhunter.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_chaplainsuit_armor_witchhunter);
     }
 }
@@ -1027,7 +1028,7 @@ public partial class obj_item_storage_box_holy_adept
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:206
     public obj_item_storage_box_holy_adept()
     {
-        name = "Divine Adept Kit";
+        name = Tt.obj_item_storage_box_holy_adept.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_chaplainsuit_armor_adept);
     }
 }
@@ -1039,7 +1040,7 @@ public partial class obj_item_storage_box_holy_follower
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:215
     public obj_item_storage_box_holy_follower()
     {
-        name = "Followers of the Chaplain Kit";
+        name = Tt.obj_item_storage_box_holy_follower.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_hooded_chaplain_hoodie_leader);
     }
 }
@@ -1051,7 +1052,7 @@ public partial class obj_item_storage_box_holy_divine_archer
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:226
     public obj_item_storage_box_holy_divine_archer()
     {
-        name = "Divine Archer Kit";
+        name = Tt.obj_item_storage_box_holy_divine_archer.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_hooded_chaplain_hoodie_divine_archer);
     }
 }
@@ -1063,7 +1064,7 @@ public partial class obj_item_storage_box_holy_heretic
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:236
     public obj_item_storage_box_holy_heretic()
     {
-        name = "Occult Practitioner Kit";
+        name = Tt.obj_item_storage_box_holy_heretic.Text;
         typepath_for_preview = typeof(obj_item_clothing_suit_chaplainsuit_armor_heretic);
     }
 }
@@ -1075,8 +1076,8 @@ public partial class obj_item_storage_box_floor_camo
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:244
     public obj_item_storage_box_floor_camo()
     {
-        name = "floor tile camo box";
-        desc = "Thank you for shopping from Camo-J's, our uniquely designed floor-tile 'NT scum' styled camouflage fatigues is the ultimate espionage uniform used by the very best. Providing the best flexibility, with our latest Camo-tech threads. Perfect for risky-espionage hallway operations. Enjoy our product!";
+        name = Tt.obj_item_storage_box_floor_camo.Text;
+        desc = Tt.obj_item_storage_box_floor_camo__desc.Text;
     }
 }
 
@@ -1087,8 +1088,8 @@ public partial class obj_item_storage_box_collar_bomb
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:259
     public obj_item_storage_box_collar_bomb()
     {
-        name = "collar bomb box";
-        desc = "A small print on the back reads 'For research purposes only. Handle with care. In case of emergency, call the following number:'... the rest is scratched out with a marker...";
+        name = Tt.obj_item_storage_box_collar_bomb.Text;
+        desc = Tt.obj_item_storage_box_collar_bomb__desc.Text;
     }
 }
 
@@ -1115,7 +1116,7 @@ public partial class obj_item_storage_box_wizard_kit
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:279
     public obj_item_storage_box_wizard_kit()
     {
-        name = "Generic Wizard Cosplay Kit";
+        name = Tt.obj_item_storage_box_wizard_kit.Text;
     }
 }
 
@@ -1126,7 +1127,7 @@ public partial class obj_item_storage_box_wizard_kit_red
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:287
     public obj_item_storage_box_wizard_kit_red()
     {
-        name = "Evocation Wizard Cosplay Kit";
+        name = Tt.obj_item_storage_box_wizard_kit_red.Text;
     }
 }
 
@@ -1137,7 +1138,7 @@ public partial class obj_item_storage_box_wizard_kit_yellow
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:295
     public obj_item_storage_box_wizard_kit_yellow()
     {
-        name = "Translocation Wizard Cosplay Kit";
+        name = Tt.obj_item_storage_box_wizard_kit_yellow.Text;
     }
 }
 
@@ -1148,7 +1149,7 @@ public partial class obj_item_storage_box_wizard_kit_magusred : obj_item_storage
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:303
     public obj_item_storage_box_wizard_kit_magusred()
     {
-        name = "Conjuration Wizard Cosplay Kit";
+        name = Tt.obj_item_storage_box_wizard_kit_magusred.Text;
     }
 }
 
@@ -1159,7 +1160,7 @@ public partial class obj_item_storage_box_wizard_kit_magusblue : obj_item_storag
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:311
     public obj_item_storage_box_wizard_kit_magusblue()
     {
-        name = "Transmutation Wizard Cosplay Kit";
+        name = Tt.obj_item_storage_box_wizard_kit_magusblue.Text;
     }
 }
 
@@ -1170,7 +1171,7 @@ public partial class obj_item_storage_box_wizard_kit_black
     // tg: code/game/objects/items/storage/boxes/clothes_boxes.dm:319
     public obj_item_storage_box_wizard_kit_black()
     {
-        name = "Necromancy Wizard Cosplay Kit";
+        name = Tt.obj_item_storage_box_wizard_kit_black.Text;
     }
 }
 
@@ -1181,8 +1182,8 @@ public partial class obj_item_storage_box_metalfoam
     // tg: code/game/objects/items/storage/boxes/engineering_boxes.dm:4
     public obj_item_storage_box_metalfoam()
     {
-        name = "box of metal foam grenades";
-        desc = "To be used to rapidly seal hull breaches.";
+        name = Tt.obj_item_storage_box_metalfoam.Text;
+        desc = Tt.obj_item_storage_box_metalfoam__desc.Text;
         illustration = "grenade";
     }
 }
@@ -1194,8 +1195,8 @@ public partial class obj_item_storage_box_smart_metal_foam
     // tg: code/game/objects/items/storage/boxes/engineering_boxes.dm:13
     public obj_item_storage_box_smart_metal_foam()
     {
-        name = "box of smart metal foam grenades";
-        desc = "Used to rapidly seal hull breaches. This variety conforms to the walls of its area.";
+        name = Tt.obj_item_storage_box_smart_metal_foam.Text;
+        desc = Tt.obj_item_storage_box_smart_metal_foam__desc.Text;
         illustration = "grenade";
     }
 }
@@ -1207,7 +1208,7 @@ public partial class obj_item_storage_box_debugtools
     // tg: code/game/objects/items/storage/boxes/engineering_boxes.dm:22
     public obj_item_storage_box_debugtools()
     {
-        name = "box of debug tools";
+        name = Tt.obj_item_storage_box_debugtools.Text;
         icon_state = "syndiebox";
         storage_type = typeof(datum_storage_box_debug);
     }
@@ -1220,8 +1221,8 @@ public partial class obj_item_storage_box_plastic : obj_item_storage_box
     // tg: code/game/objects/items/storage/boxes/engineering_boxes.dm:49
     public obj_item_storage_box_plastic()
     {
-        name = "plastic box";
-        desc = "It's a solid, plastic shell box.";
+        name = Tt.obj_item_storage_box_plastic.Text;
+        desc = Tt.obj_item_storage_box_plastic__desc.Text;
         icon_state = "plasticbox";
         foldable_result = null;
         illustration = "writing";
@@ -1242,8 +1243,8 @@ public partial class obj_item_storage_box_emergencytank
     // tg: code/game/objects/items/storage/boxes/engineering_boxes.dm:57
     public obj_item_storage_box_emergencytank()
     {
-        name = "emergency oxygen tank box";
-        desc = "A box of emergency oxygen tanks.";
+        name = Tt.obj_item_storage_box_emergencytank.Text;
+        desc = Tt.obj_item_storage_box_emergencytank__desc.Text;
         illustration = "emergencytank";
     }
 }
@@ -1255,8 +1256,8 @@ public partial class obj_item_storage_box_engitank
     // tg: code/game/objects/items/storage/boxes/engineering_boxes.dm:67
     public obj_item_storage_box_engitank()
     {
-        name = "extended-capacity emergency oxygen tank box";
-        desc = "A box of extended-capacity emergency oxygen tanks.";
+        name = Tt.obj_item_storage_box_engitank.Text;
+        desc = Tt.obj_item_storage_box_engitank__desc.Text;
         illustration = "extendedtank";
     }
 }
@@ -1268,7 +1269,7 @@ public partial class obj_item_storage_box_fishing_hooks
     // tg: code/game/objects/items/storage/boxes/fishing_boxes.dm:2
     public obj_item_storage_box_fishing_hooks()
     {
-        name = "fishing hook set";
+        name = Tt.obj_item_storage_box_fishing_hooks.Text;
         illustration = "fish";
         custom_price = 100;
     }
@@ -1285,7 +1286,7 @@ public partial class obj_item_storage_box_fishing_lines
     // tg: code/game/objects/items/storage/boxes/fishing_boxes.dm:17
     public obj_item_storage_box_fishing_lines()
     {
-        name = "fishing line set";
+        name = Tt.obj_item_storage_box_fishing_lines.Text;
         illustration = "fish";
         custom_price = 100;
     }
@@ -1302,8 +1303,8 @@ public partial class obj_item_storage_box_fish_revival_kit
     // tg: code/game/objects/items/storage/boxes/fishing_boxes.dm:32
     public obj_item_storage_box_fish_revival_kit()
     {
-        name = "fish revival kit";
-        desc = "Become a fish doctor today. A label on the side indicates that fish require two to ten reagent units to be splashed onto them for revival, depending on size.";
+        name = Tt.obj_item_storage_box_fish_revival_kit.Text;
+        desc = Tt.obj_item_storage_box_fish_revival_kit__desc.Text;
         illustration = "fish";
     }
 }
@@ -1315,8 +1316,8 @@ public partial class obj_item_storage_box_fishing_lures
     // tg: code/game/objects/items/storage/boxes/fishing_boxes.dm:44
     public obj_item_storage_box_fishing_lures()
     {
-        name = "fishing lures set";
-        desc = "A small tackle box containing all the fishing lures you will ever need to curb randomness.";
+        name = Tt.obj_item_storage_box_fishing_lures.Text;
+        desc = Tt.obj_item_storage_box_fishing_lures__desc.Text;
         icon_state = "plasticbox";
         foldable_result = null;
         illustration = "fish";
@@ -1332,8 +1333,8 @@ public partial class obj_item_storage_box_aquarium_props
     // tg: code/game/objects/items/storage/boxes/fishing_boxes.dm:59
     public obj_item_storage_box_aquarium_props()
     {
-        name = "aquarium props box";
-        desc = "All you need to make your aquarium look good.";
+        name = Tt.obj_item_storage_box_aquarium_props.Text;
+        desc = Tt.obj_item_storage_box_aquarium_props__desc.Text;
         illustration = "fish";
         custom_price = 25;
     }
@@ -1346,8 +1347,8 @@ public partial class obj_item_storage_box_flat
     // tg: code/game/objects/items/storage/boxes/flat_boxes.dm:2
     public obj_item_storage_box_flat()
     {
-        name = "flat box";
-        desc = "A cardboard box folded in a manner that is optimal for concealment, rather than for stowing your belongings.";
+        name = Tt.obj_item_storage_box_flat.Text;
+        desc = Tt.obj_item_storage_box_flat__desc.Text;
         icon_state = "flat";
         illustration = null;
         storage_type = typeof(datum_storage_box_flat);
@@ -1361,8 +1362,8 @@ public partial class obj_item_storage_box_flat_fentanylpatches
     // tg: code/game/objects/items/storage/boxes/flat_boxes.dm:25
     public obj_item_storage_box_flat_fentanylpatches()
     {
-        name = "discrete box";
-        desc = "A small box containing a set of unmarked transdermal patches.";
+        name = Tt.obj_item_storage_box_flat_fentanylpatches.Text;
+        desc = Tt.obj_item_storage_box_flat_fentanylpatches__desc.Text;
         icon_state = "flat";
     }
 }
@@ -1376,8 +1377,8 @@ public partial class obj_item_storage_box_donkpockets
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:4
     public obj_item_storage_box_donkpockets()
     {
-        name = "box of donk-pockets";
-        desc = "Instructions: Heat in microwave. Product will stay perpetually warmed with cutting edge Donk Co. technology.";
+        name = Tt.obj_item_storage_box_donkpockets.Text;
+        desc = Tt.obj_item_storage_box_donkpockets__desc.Text;
         icon_state = "donkpocketbox";
         illustration = null;
         storage_type = typeof(datum_storage_box_donk_pockets);
@@ -1391,7 +1392,7 @@ public partial class obj_item_storage_box_donkpockets_donkpocketspicy : obj_item
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:17
     public obj_item_storage_box_donkpockets_donkpocketspicy()
     {
-        name = "box of spicy-flavoured donk-pockets";
+        name = Tt.obj_item_storage_box_donkpockets_donkpocketspicy.Text;
         icon_state = "donkpocketboxspicy";
         donktype = typeof(obj_item_food_donkpocket_spicy);
     }
@@ -1404,7 +1405,7 @@ public partial class obj_item_storage_box_donkpockets_donkpocketteriyaki : obj_i
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:22
     public obj_item_storage_box_donkpockets_donkpocketteriyaki()
     {
-        name = "box of teriyaki-flavoured donk-pockets";
+        name = Tt.obj_item_storage_box_donkpockets_donkpocketteriyaki.Text;
         icon_state = "donkpocketboxteriyaki";
         donktype = typeof(obj_item_food_donkpocket_teriyaki);
     }
@@ -1417,7 +1418,7 @@ public partial class obj_item_storage_box_donkpockets_donkpocketpizza : obj_item
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:27
     public obj_item_storage_box_donkpockets_donkpocketpizza()
     {
-        name = "box of pizza-flavoured donk-pockets";
+        name = Tt.obj_item_storage_box_donkpockets_donkpocketpizza.Text;
         icon_state = "donkpocketboxpizza";
         donktype = typeof(obj_item_food_donkpocket_pizza);
     }
@@ -1430,7 +1431,7 @@ public partial class obj_item_storage_box_donkpockets_donkpocketgondola : obj_it
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:32
     public obj_item_storage_box_donkpockets_donkpocketgondola()
     {
-        name = "box of gondola-flavoured donk-pockets";
+        name = Tt.obj_item_storage_box_donkpockets_donkpocketgondola.Text;
         icon_state = "donkpocketboxgondola";
         donktype = typeof(obj_item_food_donkpocket_gondola);
     }
@@ -1443,7 +1444,7 @@ public partial class obj_item_storage_box_donkpockets_donkpocketberry : obj_item
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:37
     public obj_item_storage_box_donkpockets_donkpocketberry()
     {
-        name = "box of berry-flavoured donk-pockets";
+        name = Tt.obj_item_storage_box_donkpockets_donkpocketberry.Text;
         icon_state = "donkpocketboxberry";
         donktype = typeof(obj_item_food_donkpocket_berry);
     }
@@ -1456,7 +1457,7 @@ public partial class obj_item_storage_box_donkpockets_donkpockethonk : obj_item_
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:42
     public obj_item_storage_box_donkpockets_donkpockethonk()
     {
-        name = "box of banana-flavoured donk-pockets";
+        name = Tt.obj_item_storage_box_donkpockets_donkpockethonk.Text;
         icon_state = "donkpocketboxbanana";
         donktype = typeof(obj_item_food_donkpocket_honk);
     }
@@ -1469,8 +1470,8 @@ public partial class obj_item_storage_box_donkpockets_donkpocketshell : obj_item
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:47
     public obj_item_storage_box_donkpockets_donkpocketshell()
     {
-        name = "box of Donk Co. 'Donk Spike' flechette shells";
-        desc = "Instructions: DO NOT heat in microwave. Product will remove all hostile threats with cutting edge Donk Co. technology.";
+        name = Tt.obj_item_storage_box_donkpockets_donkpocketshell.Text;
+        desc = Tt.obj_item_storage_box_donkpockets_donkpocketshell__desc.Text;
         icon_state = "donkpocketboxshell";
         donktype = typeof(obj_item_ammo_casing_shotgun_flechette_donk);
         storage_type = typeof(datum_storage_box_donk_bullets);
@@ -1487,8 +1488,8 @@ public partial class obj_item_storage_box_papersack
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:54
     public obj_item_storage_box_papersack()
     {
-        name = "paper sack";
-        desc = "A sack neatly crafted out of paper.";
+        name = Tt.obj_item_storage_box_papersack.Text;
+        desc = Tt.obj_item_storage_box_papersack__desc.Text;
         icon = Dm.resource("icons/obj/storage/paperbag.dmi");
         icon_state = "paperbag_None";
         inhand_icon_state = null;
@@ -1513,7 +1514,7 @@ public partial class obj_item_storage_box_papersack_meat
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:145
     public obj_item_storage_box_papersack_meat()
     {
-        desc = "It's slightly moist and smells like a slaughterhouse.";
+        desc = Tt.obj_item_storage_box_papersack_meat__desc.Text;
     }
 }
 
@@ -1524,7 +1525,7 @@ public partial class obj_item_storage_box_papersack_wheat
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:152
     public obj_item_storage_box_papersack_wheat()
     {
-        desc = "It's a bit dusty, and smells like a barnyard.";
+        desc = Tt.obj_item_storage_box_papersack_wheat__desc.Text;
     }
 }
 
@@ -1537,7 +1538,7 @@ public partial class obj_item_storage_box_ingredients
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:159
     public obj_item_storage_box_ingredients()
     {
-        name = "ingredients box";
+        name = Tt.obj_item_storage_box_ingredients.Text;
         illustration = "fruit";
     }
 }
@@ -1573,8 +1574,8 @@ public partial class obj_item_storage_box_gum
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:205
     public obj_item_storage_box_gum()
     {
-        name = "bubblegum packet";
-        desc = "The packaging is entirely in Japanese, apparently. You can't make out a single word of it.";
+        name = Tt.obj_item_storage_box_gum.Text;
+        desc = Tt.obj_item_storage_box_gum__desc.Text;
         icon = Dm.resource("icons/obj/storage/gum.dmi");
         icon_state = "bubblegum_generic";
         w_class = 1;
@@ -1592,8 +1593,8 @@ public partial class obj_item_storage_box_gum_wake_up
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:223
     public obj_item_storage_box_gum_wake_up()
     {
-        name = Dm.text("\\improper Activin 12 Hour medicated gum packet");
-        desc = "Stay awake during long shifts in the maintenance tunnels with Activin! The approval seal of the Mothic Nomad Fleet is emblazoned on the packaging, alongside a litany of health and safety disclaimers in both Mothic and Galactic Common.";
+        name = Tt.obj_item_storage_box_gum_wake_up.Text;
+        desc = Tt.obj_item_storage_box_gum_wake_up__desc.Text;
         icon_state = "bubblegum_wake_up";
         custom_premium_price = 75;
     }
@@ -1606,8 +1607,8 @@ public partial class obj_item_storage_box_gum_nicotine : obj_item_storage_box_gu
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:303
     public obj_item_storage_box_gum_nicotine()
     {
-        name = "nicotine gum packet";
-        desc = "Designed to help with nicotine addiction and oral fixation all at once without destroying your lungs in the process. Mint flavored!";
+        name = Tt.obj_item_storage_box_gum_nicotine.Text;
+        desc = Tt.obj_item_storage_box_gum_nicotine__desc.Text;
         icon_state = "bubblegum_nicotine";
         custom_premium_price = 75;
         spawning_gum_type = typeof(obj_item_food_bubblegum_nicotine);
@@ -1621,8 +1622,8 @@ public partial class obj_item_storage_box_gum_happiness
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:310
     public obj_item_storage_box_gum_happiness()
     {
-        name = "HP+ gum packet";
-        desc = "A seemingly homemade packaging with an odd smell. It has a weird drawing of a smiling face sticking out its tongue.";
+        name = Tt.obj_item_storage_box_gum_happiness.Text;
+        desc = Tt.obj_item_storage_box_gum_happiness__desc.Text;
         icon_state = "bubblegum_happiness";
         custom_price = 300;
         custom_premium_price = 300;
@@ -1637,8 +1638,8 @@ public partial class obj_item_storage_box_gum_bubblegum : obj_item_storage_box_g
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:323
     public obj_item_storage_box_gum_bubblegum()
     {
-        name = "bubblegum gum packet";
-        desc = "The packaging is entirely in Demonic, apparently. You feel like even opening this would be a sin.";
+        name = Tt.obj_item_storage_box_gum_bubblegum.Text;
+        desc = Tt.obj_item_storage_box_gum_bubblegum__desc.Text;
         icon_state = "bubblegum_bubblegum";
         spawning_gum_type = typeof(obj_item_food_bubblegum_bubblegum);
     }
@@ -1651,8 +1652,8 @@ public partial class obj_item_storage_box_mothic_rations
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:329
     public obj_item_storage_box_mothic_rations()
     {
-        name = "Mothic Rations Pack";
-        desc = "A box containing a few rations and some Activin gum, for keeping a starving moth going.";
+        name = Tt.obj_item_storage_box_mothic_rations.Text;
+        desc = Tt.obj_item_storage_box_mothic_rations__desc.Text;
         icon_state = "moth_package";
         illustration = null;
     }
@@ -1665,8 +1666,8 @@ public partial class obj_item_storage_box_tiziran_goods
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:347
     public obj_item_storage_box_tiziran_goods()
     {
-        name = "Tiziran Farm-Fresh Pack";
-        desc = "A box containing an assortment of fresh Tiziran goods- perfect for making the foods of the Lizard Empire.";
+        name = Tt.obj_item_storage_box_tiziran_goods.Text;
+        desc = Tt.obj_item_storage_box_tiziran_goods__desc.Text;
         icon_state = "lizard_package";
         illustration = null;
     }
@@ -1679,8 +1680,8 @@ public partial class obj_item_storage_box_tiziran_cans
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:369
     public obj_item_storage_box_tiziran_cans()
     {
-        name = "Tiziran Canned Goods Pack";
-        desc = "A box containing an assortment of canned Tiziran goods- to be eaten as is, or used in cooking.";
+        name = Tt.obj_item_storage_box_tiziran_cans.Text;
+        desc = Tt.obj_item_storage_box_tiziran_cans__desc.Text;
         icon_state = "lizard_package";
         illustration = null;
     }
@@ -1693,8 +1694,8 @@ public partial class obj_item_storage_box_tiziran_meats
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:384
     public obj_item_storage_box_tiziran_meats()
     {
-        name = "Tiziran Meatmarket Pack";
-        desc = "A box containing an assortment of fresh-frozen Tiziran meats and fish- the keys to lizard cooking.";
+        name = Tt.obj_item_storage_box_tiziran_meats.Text;
+        desc = Tt.obj_item_storage_box_tiziran_meats__desc.Text;
         icon_state = "lizard_package";
         illustration = null;
     }
@@ -1707,8 +1708,8 @@ public partial class obj_item_storage_box_mothic_goods
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:400
     public obj_item_storage_box_mothic_goods()
     {
-        name = "Mothic Farm-Fresh Pack";
-        desc = "A box containing an assortment of Mothic cooking supplies.";
+        name = Tt.obj_item_storage_box_mothic_goods.Text;
+        desc = Tt.obj_item_storage_box_mothic_goods__desc.Text;
         icon_state = "moth_package";
         illustration = null;
     }
@@ -1721,8 +1722,8 @@ public partial class obj_item_storage_box_mothic_cans_sauces
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:421
     public obj_item_storage_box_mothic_cans_sauces()
     {
-        name = "Mothic Pantry Pack";
-        desc = "A box containing an assortment of Mothic canned goods and premade sauces.";
+        name = Tt.obj_item_storage_box_mothic_cans_sauces.Text;
+        desc = Tt.obj_item_storage_box_mothic_cans_sauces__desc.Text;
         icon_state = "moth_package";
         illustration = null;
     }
@@ -1735,8 +1736,8 @@ public partial class obj_item_storage_box_condimentbottles
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:438
     public obj_item_storage_box_condimentbottles()
     {
-        name = "box of condiment bottles";
-        desc = "It has a large ketchup smear on it.";
+        name = Tt.obj_item_storage_box_condimentbottles.Text;
+        desc = Tt.obj_item_storage_box_condimentbottles__desc.Text;
         illustration = "condiment";
     }
 }
@@ -1751,8 +1752,8 @@ public partial class obj_item_storage_box_coffeepack
     public obj_item_storage_box_coffeepack()
     {
         icon_state = "arabica_beans";
-        name = "arabica beans";
-        desc = "A bag containing fresh, dry coffee arabica beans. Ethically sourced and packaged by Waffle Corp.";
+        name = Tt.obj_item_storage_box_coffeepack.Text;
+        desc = Tt.obj_item_storage_box_coffeepack__desc.Text;
         illustration = null;
         icon = Dm.resource("icons/obj/food/containers.dmi");
         storage_type = typeof(datum_storage_box_coffee);
@@ -1767,8 +1768,8 @@ public partial class obj_item_storage_box_coffeepack_robusta : obj_item_storage_
     public obj_item_storage_box_coffeepack_robusta()
     {
         icon_state = "robusta_beans";
-        name = "robusta beans";
-        desc = "A bag containing fresh, dry coffee robusta beans. Ethically sourced and packaged by Waffle Corp.";
+        name = Tt.obj_item_storage_box_coffeepack_robusta.Text;
+        desc = Tt.obj_item_storage_box_coffeepack_robusta__desc.Text;
         beantype = typeof(obj_item_food_grown_coffee_robusta);
     }
 }
@@ -1780,8 +1781,8 @@ public partial class obj_item_storage_box_ramen_beef
     // tg: code/game/objects/items/storage/boxes/food_boxes.dm:469
     public obj_item_storage_box_ramen_beef()
     {
-        name = "beef space ramen";
-        desc = "A box containing a brick of dehydrated ramen and a beef flavour sachet.";
+        name = Tt.obj_item_storage_box_ramen_beef.Text;
+        desc = Tt.obj_item_storage_box_ramen_beef__desc.Text;
         icon_state = "ramen_box";
         illustration = null;
         storage_type = typeof(datum_storage_box_ramen_beef);
@@ -1796,8 +1797,8 @@ public partial class obj_item_storage_box_trackimp
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:2
     public obj_item_storage_box_trackimp()
     {
-        name = "boxed tracking implant kit";
-        desc = "Box full of scum-bag tracking utensils.";
+        name = Tt.obj_item_storage_box_trackimp.Text;
+        desc = Tt.obj_item_storage_box_trackimp__desc.Text;
         icon_state = "secbox";
         illustration = "implant";
     }
@@ -1810,8 +1811,8 @@ public partial class obj_item_storage_box_minertracker
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:17
     public obj_item_storage_box_minertracker()
     {
-        name = "boxed tracking implant kit";
-        desc = "For finding those who have died on the accursed lavaworld.";
+        name = Tt.obj_item_storage_box_minertracker.Text;
+        desc = Tt.obj_item_storage_box_minertracker__desc.Text;
         illustration = "implant";
     }
 }
@@ -1823,8 +1824,8 @@ public partial class obj_item_storage_box_minerdeathrattle
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:32
     public obj_item_storage_box_minerdeathrattle()
     {
-        name = "boxed expeditionary deathrattle implant kit";
-        desc = "For realizing that your coworkers are dead instead of actively ignoring comms. Requires manual setup. Only works for deaths in raw Lavaland or Icemoon wastelands.";
+        name = Tt.obj_item_storage_box_minerdeathrattle.Text;
+        desc = Tt.obj_item_storage_box_minerdeathrattle__desc.Text;
         illustration = "implant";
     }
 }
@@ -1836,8 +1837,8 @@ public partial class obj_item_storage_box_chemimp
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:46
     public obj_item_storage_box_chemimp()
     {
-        name = "boxed chemical implant kit";
-        desc = "Box of stuff used to implant chemicals.";
+        name = Tt.obj_item_storage_box_chemimp.Text;
+        desc = Tt.obj_item_storage_box_chemimp__desc.Text;
         illustration = "implant";
     }
 }
@@ -1849,8 +1850,8 @@ public partial class obj_item_storage_box_exileimp
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:59
     public obj_item_storage_box_exileimp()
     {
-        name = "boxed exile implant kit";
-        desc = "Box of exile implants. It has a picture of a clown being booted through the Gateway.";
+        name = Tt.obj_item_storage_box_exileimp.Text;
+        desc = Tt.obj_item_storage_box_exileimp__desc.Text;
         illustration = "implant";
     }
 }
@@ -1862,8 +1863,8 @@ public partial class obj_item_storage_box_beaconimp
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:72
     public obj_item_storage_box_beaconimp()
     {
-        name = "boxed beacon implant kit";
-        desc = "Contains a set of beacon implants. There's a warning label on the side warning to always check the safety of your teleport destination, accompanied by a cheery drawing of a security officer saying 'look before you leap!'";
+        name = Tt.obj_item_storage_box_beaconimp.Text;
+        desc = Tt.obj_item_storage_box_beaconimp__desc.Text;
         illustration = "implant";
     }
 }
@@ -1875,8 +1876,8 @@ public partial class obj_item_storage_box_teleport_blocker
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:86
     public obj_item_storage_box_teleport_blocker()
     {
-        name = "boxed bluespace grounding implant kit";
-        desc = "Box of bluespace grounding implants. There's a drawing on the side -- A figure wearing some intimidating robes, frowning and shedding a single tear.";
+        name = Tt.obj_item_storage_box_teleport_blocker.Text;
+        desc = Tt.obj_item_storage_box_teleport_blocker__desc.Text;
         illustration = "implant";
     }
 }
@@ -1888,8 +1889,8 @@ public partial class obj_item_storage_box_cyber_implants
     // tg: code/game/objects/items/storage/boxes/implant_boxes.dm:100
     public obj_item_storage_box_cyber_implants()
     {
-        name = "boxed cybernetic implants";
-        desc = "A sleek, sturdy box.";
+        name = Tt.obj_item_storage_box_cyber_implants.Text;
+        desc = Tt.obj_item_storage_box_cyber_implants__desc.Text;
         icon_state = "cyber_implants";
     }
 }
@@ -1907,8 +1908,8 @@ public partial class obj_item_storage_box_survival
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:5
     public obj_item_storage_box_survival()
     {
-        name = "survival box";
-        desc = "A box with the bare essentials of ensuring the survival of you and others.";
+        name = Tt.obj_item_storage_box_survival.Text;
+        desc = Tt.obj_item_storage_box_survival__desc.Text;
         icon_state = "internals";
         illustration = "emergencytank";
     }
@@ -1960,8 +1961,8 @@ public partial class obj_item_storage_box_survival_engineer : obj_item_storage_b
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:90
     public obj_item_storage_box_survival_engineer()
     {
-        name = "extended-capacity survival box";
-        desc = "A box with the bare essentials of ensuring the survival of you and others. This one is labelled to contain an extended-capacity tank.";
+        name = Tt.obj_item_storage_box_survival_engineer.Text;
+        desc = Tt.obj_item_storage_box_survival_engineer__desc.Text;
         illustration = "extendedtank";
         internal_type = typeof(obj_item_tank_internals_emergency_oxygen_engi);
     }
@@ -1989,8 +1990,8 @@ public partial class obj_item_storage_box_survival_syndie
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:101
     public obj_item_storage_box_survival_syndie()
     {
-        name = "operation-ready survival box";
-        desc = "A box with the essentials of your operation. This one is labelled to contain an extended-capacity tank and a handy guide on survival.";
+        name = Tt.obj_item_storage_box_survival_syndie.Text;
+        desc = Tt.obj_item_storage_box_survival_syndie__desc.Text;
         icon_state = "syndiebox";
         illustration = "extendedtank";
         mask_type = typeof(obj_item_clothing_mask_gas_syndicate);
@@ -2006,8 +2007,8 @@ public partial class obj_item_storage_box_survival_centcom
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:117
     public obj_item_storage_box_survival_centcom()
     {
-        name = "emergency response survival box";
-        desc = "A box with the bare essentials of ensuring the survival of your team. This one is labelled to contain a double tank.";
+        name = Tt.obj_item_storage_box_survival_centcom.Text;
+        desc = Tt.obj_item_storage_box_survival_centcom__desc.Text;
         illustration = "extendedtank";
         internal_type = typeof(obj_item_tank_internals_emergency_oxygen_double);
     }
@@ -2059,8 +2060,8 @@ public partial class obj_item_storage_box_survival_hug
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:224
     public obj_item_storage_box_survival_hug()
     {
-        name = "box of hugs";
-        desc = "A special box for sensitive people.";
+        name = Tt.obj_item_storage_box_survival_hug.Text;
+        desc = Tt.obj_item_storage_box_survival_hug__desc.Text;
         icon_state = "hugbox";
         illustration = "heart";
         foldable_result = null;
@@ -2088,8 +2089,8 @@ public partial class obj_item_storage_box_mime
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:147
     public obj_item_storage_box_mime()
     {
-        name = "invisible box";
-        desc = "Unfortunately not large enough to trap the mime.";
+        name = Tt.obj_item_storage_box_mime.Text;
+        desc = Tt.obj_item_storage_box_mime__desc.Text;
         foldable_result = null;
         icon_state = "box";
         inhand_icon_state = null;
@@ -2104,8 +2105,8 @@ public partial class obj_item_storage_box_clown
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:187
     public obj_item_storage_box_clown()
     {
-        name = "clown box";
-        desc = "A colorful cardboard box for the clown";
+        name = Tt.obj_item_storage_box_clown.Text;
+        desc = Tt.obj_item_storage_box_clown__desc.Text;
         illustration = "clown";
     }
 }
@@ -2117,8 +2118,8 @@ public partial class obj_item_storage_box_miner_modkits
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:279
     public obj_item_storage_box_miner_modkits()
     {
-        name = "miner modkit/trophy box";
-        desc = "Contains every modkit and trophy in the game.";
+        name = Tt.obj_item_storage_box_miner_modkits.Text;
+        desc = Tt.obj_item_storage_box_miner_modkits__desc.Text;
     }
 }
 
@@ -2129,8 +2130,8 @@ public partial class obj_item_storage_box_skillchips
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:298
     public obj_item_storage_box_skillchips()
     {
-        name = "box of skillchips";
-        desc = "Contains one copy of every skillchip";
+        name = Tt.obj_item_storage_box_skillchips.Text;
+        desc = Tt.obj_item_storage_box_skillchips__desc.Text;
     }
 }
 
@@ -2141,8 +2142,8 @@ public partial class obj_item_storage_box_skillchips_science
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:308
     public obj_item_storage_box_skillchips_science()
     {
-        name = "box of science job skillchips";
-        desc = "Contains spares of every science job skillchip.";
+        name = Tt.obj_item_storage_box_skillchips_science.Text;
+        desc = Tt.obj_item_storage_box_skillchips_science__desc.Text;
     }
 }
 
@@ -2153,8 +2154,8 @@ public partial class obj_item_storage_box_skillchips_engineering
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:316
     public obj_item_storage_box_skillchips_engineering()
     {
-        name = "box of engineering job skillchips";
-        desc = "Contains spares of every engineering job skillchip.";
+        name = Tt.obj_item_storage_box_skillchips_engineering.Text;
+        desc = Tt.obj_item_storage_box_skillchips_engineering__desc.Text;
     }
 }
 
@@ -2169,7 +2170,7 @@ public partial class obj_item_storage_box_contractor_fulton_extraction
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:324
     public obj_item_storage_box_contractor_fulton_extraction()
     {
-        name = "Fulton Extraction Kit";
+        name = Tt.obj_item_storage_box_contractor_fulton_extraction.Text;
         icon_state = "syndiebox";
         illustration = "writing_syndie";
     }
@@ -2182,8 +2183,8 @@ public partial class obj_item_storage_box_syringes
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:4
     public obj_item_storage_box_syringes()
     {
-        name = "box of syringes";
-        desc = "A box full of syringes.";
+        name = Tt.obj_item_storage_box_syringes.Text;
+        desc = Tt.obj_item_storage_box_syringes__desc.Text;
         illustration = "syringe";
     }
 }
@@ -2195,7 +2196,7 @@ public partial class obj_item_storage_box_syringes_variety
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:13
     public obj_item_storage_box_syringes_variety()
     {
-        name = "syringe variety box";
+        name = Tt.obj_item_storage_box_syringes_variety.Text;
     }
 }
 
@@ -2206,8 +2207,8 @@ public partial class obj_item_storage_box_medipens
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:22
     public obj_item_storage_box_medipens()
     {
-        name = "box of medipens";
-        desc = "A box full of epinephrine MediPens.";
+        name = Tt.obj_item_storage_box_medipens.Text;
+        desc = Tt.obj_item_storage_box_medipens__desc.Text;
         illustration = "epipen";
     }
 }
@@ -2219,8 +2220,8 @@ public partial class obj_item_storage_box_medipens_utility
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:31
     public obj_item_storage_box_medipens_utility()
     {
-        name = "stimpack value kit";
-        desc = "A box with several stimpack medipens for the economical miner.";
+        name = Tt.obj_item_storage_box_medipens_utility.Text;
+        desc = Tt.obj_item_storage_box_medipens_utility__desc.Text;
         illustration = "epipen";
     }
 }
@@ -2232,7 +2233,7 @@ public partial class obj_item_storage_box_beakers
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:41
     public obj_item_storage_box_beakers()
     {
-        name = "box of beakers";
+        name = Tt.obj_item_storage_box_beakers.Text;
         illustration = "beaker";
     }
 }
@@ -2244,7 +2245,7 @@ public partial class obj_item_storage_box_beakers_big
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:49
     public obj_item_storage_box_beakers_big()
     {
-        name = "box of big beakers";
+        name = Tt.obj_item_storage_box_beakers_big.Text;
         illustration = "beaker";
     }
 }
@@ -2256,7 +2257,7 @@ public partial class obj_item_storage_box_beakers_bluespace
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:57
     public obj_item_storage_box_beakers_bluespace()
     {
-        name = "box of bluespace beakers";
+        name = Tt.obj_item_storage_box_beakers_bluespace.Text;
         illustration = "beaker";
     }
 }
@@ -2268,7 +2269,7 @@ public partial class obj_item_storage_box_beakers_variety
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:65
     public obj_item_storage_box_beakers_variety()
     {
-        name = "beaker variety box";
+        name = Tt.obj_item_storage_box_beakers_variety.Text;
     }
 }
 
@@ -2279,8 +2280,8 @@ public partial class obj_item_storage_box_medigels
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:76
     public obj_item_storage_box_medigels()
     {
-        name = "box of medical gels";
-        desc = "A box full of medical gel applicators, with unscrewable caps and precision spray heads.";
+        name = Tt.obj_item_storage_box_medigels.Text;
+        desc = Tt.obj_item_storage_box_medigels__desc.Text;
         illustration = "medgel";
     }
 }
@@ -2292,8 +2293,8 @@ public partial class obj_item_storage_box_injectors
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:85
     public obj_item_storage_box_injectors()
     {
-        name = "box of DNA injectors";
-        desc = "This box contains injectors, it seems.";
+        name = Tt.obj_item_storage_box_injectors.Text;
+        desc = Tt.obj_item_storage_box_injectors__desc.Text;
         illustration = "dna";
     }
 }
@@ -2305,8 +2306,8 @@ public partial class obj_item_storage_box_bodybags
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:97
     public obj_item_storage_box_bodybags()
     {
-        name = "body bags";
-        desc = "The label indicates that it contains body bags.";
+        name = Tt.obj_item_storage_box_bodybags.Text;
+        desc = Tt.obj_item_storage_box_bodybags__desc.Text;
         illustration = "bodybags";
     }
 }
@@ -2318,8 +2319,8 @@ public partial class obj_item_storage_box_pillbottles
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:107
     public obj_item_storage_box_pillbottles()
     {
-        name = "box of pill bottles";
-        desc = "It has pictures of pill bottles on its front.";
+        name = Tt.obj_item_storage_box_pillbottles.Text;
+        desc = Tt.obj_item_storage_box_pillbottles__desc.Text;
         illustration = "pillbox";
     }
 }
@@ -2331,8 +2332,8 @@ public partial class obj_item_storage_box_plumbing
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:22
     public obj_item_storage_box_plumbing()
     {
-        name = "box of plumbing supplies";
-        desc = "Contains a small supply of pipes, water recyclers, and iron to connect to the rest of the station.";
+        name = Tt.obj_item_storage_box_plumbing.Text;
+        desc = Tt.obj_item_storage_box_plumbing__desc.Text;
     }
 }
 
@@ -2343,8 +2344,8 @@ public partial class obj_item_storage_box_evilmeds
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:124
     public obj_item_storage_box_evilmeds()
     {
-        name = "box of premium medicine";
-        desc = "Contains a large number of beakers filled with premium medical supplies. Straight from Interdyne Pharmaceutics!";
+        name = Tt.obj_item_storage_box_evilmeds.Text;
+        desc = Tt.obj_item_storage_box_evilmeds__desc.Text;
         icon_state = "syndiebox";
         illustration = "beaker";
     }
@@ -2357,8 +2358,8 @@ public partial class obj_item_storage_box_bandages
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:142
     public obj_item_storage_box_bandages()
     {
-        name = "box of bandages";
-        desc = "A box of DeForest brand gel bandages designed to treat blunt-force trauma.";
+        name = Tt.obj_item_storage_box_bandages.Text;
+        desc = Tt.obj_item_storage_box_bandages__desc.Text;
         icon_state = "brutebox";
         base_icon_state = "brutebox";
         inhand_icon_state = "brutebox";
@@ -2380,8 +2381,8 @@ public partial class obj_item_storage_box_triage_cards
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:174
     public obj_item_storage_box_triage_cards()
     {
-        name = "triage card box";
-        desc = "A box containing triage cards, used for quickly assessing the severity of a patient's condition.";
+        name = Tt.obj_item_storage_box_triage_cards.Text;
+        desc = Tt.obj_item_storage_box_triage_cards__desc.Text;
         custom_price = 50;
     }
 }
@@ -2393,8 +2394,8 @@ public partial class obj_item_storage_box_alchemist_basic_chems
     // tg: code/game/objects/items/storage/boxes/misc.dm:9
     public obj_item_storage_box_alchemist_basic_chems()
     {
-        name = "box of alchemical bases";
-        desc = "Contains a set of basic reagents, for all your potion-making needs! If only you labeled them.";
+        name = Tt.obj_item_storage_box_alchemist_basic_chems.Text;
+        desc = Tt.obj_item_storage_box_alchemist_basic_chems__desc.Text;
         illustration = "beaker";
     }
 }
@@ -2406,8 +2407,8 @@ public partial class obj_item_storage_box_alchemist_random_chems
     // tg: code/game/objects/items/storage/boxes/misc.dm:21
     public obj_item_storage_box_alchemist_random_chems()
     {
-        name = "box of potions";
-        desc = "An especially fancy box to keep your finished potions safe.";
+        name = Tt.obj_item_storage_box_alchemist_random_chems.Text;
+        desc = Tt.obj_item_storage_box_alchemist_random_chems__desc.Text;
         icon_state = "syndiebox";
         illustration = "beaker";
     }
@@ -2420,8 +2421,8 @@ public partial class obj_item_storage_box_alchemist_chemistry_kit
     // tg: code/game/objects/items/storage/boxes/misc.dm:34
     public obj_item_storage_box_alchemist_chemistry_kit()
     {
-        name = "box of alchemy tools";
-        desc = "Contains everything needed for the up and coming chemistry student to enact hazardous chemical mishaps in the comfort of their own home.";
+        name = Tt.obj_item_storage_box_alchemist_chemistry_kit.Text;
+        desc = Tt.obj_item_storage_box_alchemist_chemistry_kit__desc.Text;
     }
 }
 
@@ -2432,7 +2433,7 @@ public partial class obj_item_storage_box_mechabeacons
     // tg: code/game/objects/items/storage/boxes/misc.dm:48
     public obj_item_storage_box_mechabeacons()
     {
-        name = "exosuit tracking beacons";
+        name = Tt.obj_item_storage_box_mechabeacons.Text;
     }
 }
 
@@ -2443,8 +2444,8 @@ public partial class obj_item_storage_box_methdealer
     // tg: code/game/objects/items/storage/boxes/misc.dm:61
     public obj_item_storage_box_methdealer()
     {
-        name = "box";
-        desc = "A brown box.";
+        name = Tt.obj_item_storage_box_methdealer.Text;
+        desc = Tt.obj_item_storage_box_methdealer__desc.Text;
         icon_state = "blank_package";
     }
 }
@@ -2456,8 +2457,8 @@ public partial class obj_item_storage_box_opiumdealer
     // tg: code/game/objects/items/storage/boxes/misc.dm:73
     public obj_item_storage_box_opiumdealer()
     {
-        name = "box";
-        desc = "A brown box.";
+        name = Tt.obj_item_storage_box_opiumdealer.Text;
+        desc = Tt.obj_item_storage_box_opiumdealer__desc.Text;
         icon_state = "blank_package";
     }
 }
@@ -2469,8 +2470,8 @@ public partial class obj_item_storage_box_kronkdealer
     // tg: code/game/objects/items/storage/boxes/misc.dm:85
     public obj_item_storage_box_kronkdealer()
     {
-        name = "box";
-        desc = "A brown box.";
+        name = Tt.obj_item_storage_box_kronkdealer.Text;
+        desc = Tt.obj_item_storage_box_kronkdealer__desc.Text;
         icon_state = "blank_package";
     }
 }
@@ -2482,8 +2483,8 @@ public partial class obj_item_storage_box_swab
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:4
     public obj_item_storage_box_swab()
     {
-        name = "box of microbiological swabs";
-        desc = "Contains a number of sterile swabs for collecting microbiological samples.";
+        name = Tt.obj_item_storage_box_swab.Text;
+        desc = Tt.obj_item_storage_box_swab__desc.Text;
         illustration = "swab";
     }
 }
@@ -2495,8 +2496,8 @@ public partial class obj_item_storage_box_petridish
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:13
     public obj_item_storage_box_petridish()
     {
-        name = "box of petri dishes";
-        desc = "This box purports to contain a number of high rim petri dishes.";
+        name = Tt.obj_item_storage_box_petridish.Text;
+        desc = Tt.obj_item_storage_box_petridish__desc.Text;
         illustration = "petridish";
     }
 }
@@ -2508,9 +2509,9 @@ public partial class obj_item_storage_box_disks
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:28
     public obj_item_storage_box_disks()
     {
-        name = "floppy disk box";
+        name = Tt.obj_item_storage_box_disks.Text;
         illustration = "disk_kit";
-        desc = "A set of 8 Nanotrasen-approved floppy disks in individual packaging.";
+        desc = Tt.obj_item_storage_box_disks__desc.Text;
     }
 }
 
@@ -2523,8 +2524,8 @@ public partial class obj_item_storage_box_monkeycubes
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:37
     public obj_item_storage_box_monkeycubes()
     {
-        name = "monkey cube box";
-        desc = "Drymate brand monkey cubes. Just add water!";
+        name = Tt.obj_item_storage_box_monkeycubes.Text;
+        desc = Tt.obj_item_storage_box_monkeycubes__desc.Text;
         icon_state = "monkeycubebox";
         illustration = null;
         custom_price = 100;
@@ -2539,7 +2540,7 @@ public partial class obj_item_storage_box_monkeycubes_syndicate : obj_item_stora
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:51
     public obj_item_storage_box_monkeycubes_syndicate()
     {
-        desc = "Waffle Corp. brand monkey cubes. Just add water and a dash of subterfuge!";
+        desc = Tt.obj_item_storage_box_monkeycubes_syndicate__desc.Text;
         cube_type = typeof(obj_item_food_monkeycube_syndicate);
     }
 }
@@ -2551,8 +2552,8 @@ public partial class obj_item_storage_box_monkeycubes_random : obj_item_storage_
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:55
     public obj_item_storage_box_monkeycubes_random()
     {
-        name = "monster cube box";
-        desc = "A box containing a bunch of random cubes. Add water and see what you get!";
+        name = Tt.obj_item_storage_box_monkeycubes_random.Text;
+        desc = Tt.obj_item_storage_box_monkeycubes_random__desc.Text;
         cube_type = typeof(obj_item_food_monkeycube_random);
     }
 }
@@ -2564,8 +2565,8 @@ public partial class obj_item_storage_box_gorillacubes
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:60
     public obj_item_storage_box_gorillacubes()
     {
-        name = "gorilla cube box";
-        desc = "Waffle Corp. brand gorilla cubes. Do not taunt.";
+        name = Tt.obj_item_storage_box_gorillacubes.Text;
+        desc = Tt.obj_item_storage_box_gorillacubes__desc.Text;
         icon_state = "monkeycubebox";
         illustration = null;
         storage_type = typeof(datum_storage_box_gorilla_cube_box);
@@ -2583,8 +2584,8 @@ public partial class obj_item_storage_box_stockparts_basic
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:71
     public obj_item_storage_box_stockparts_basic()
     {
-        name = "box of stock parts";
-        desc = "Contains a variety of basic stock parts.";
+        name = Tt.obj_item_storage_box_stockparts_basic.Text;
+        desc = Tt.obj_item_storage_box_stockparts_basic__desc.Text;
     }
 }
 
@@ -2595,8 +2596,8 @@ public partial class obj_item_storage_box_stockparts_deluxe
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:85
     public obj_item_storage_box_stockparts_deluxe()
     {
-        name = "box of deluxe stock parts";
-        desc = "Contains a variety of deluxe stock parts.";
+        name = Tt.obj_item_storage_box_stockparts_deluxe.Text;
+        desc = Tt.obj_item_storage_box_stockparts_deluxe__desc.Text;
         icon_state = "syndiebox";
     }
 }
@@ -2608,8 +2609,8 @@ public partial class obj_item_storage_box_rndboards
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:100
     public obj_item_storage_box_rndboards()
     {
-        name = Dm.text("\\proper the liberator's legacy");
-        desc = "A box containing a gift for worthy golems.";
+        name = Tt.obj_item_storage_box_rndboards.Text;
+        desc = Tt.obj_item_storage_box_rndboards__desc.Text;
         illustration = "scicircuit";
     }
 }
@@ -2621,7 +2622,7 @@ public partial class obj_item_storage_box_stabilized
     // tg: code/game/objects/items/storage/boxes/science_boxes.dm:111
     public obj_item_storage_box_stabilized()
     {
-        name = "box of stabilized extracts";
+        name = Tt.obj_item_storage_box_stabilized.Text;
         icon_state = "syndiebox";
         storage_type = typeof(datum_storage_box_stabilized);
     }
@@ -2634,8 +2635,8 @@ public partial class obj_item_storage_box_flashbangs
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:4
     public obj_item_storage_box_flashbangs()
     {
-        name = "box of flashbangs (WARNING)";
-        desc = "<B>WARNING: These devices are extremely dangerous and can cause blindness or deafness in repeated use.</B>";
+        name = Tt.obj_item_storage_box_flashbangs.Text;
+        desc = Tt.obj_item_storage_box_flashbangs__desc.Text;
         icon_state = "secbox";
         illustration = "flashbang";
     }
@@ -2648,8 +2649,8 @@ public partial class obj_item_storage_box_stingbangs
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:14
     public obj_item_storage_box_stingbangs()
     {
-        name = "box of stingbangs (WARNING)";
-        desc = "<B>WARNING: These devices are extremely dangerous and can cause severe injuries or death in repeated use.</B>";
+        name = Tt.obj_item_storage_box_stingbangs.Text;
+        desc = Tt.obj_item_storage_box_stingbangs__desc.Text;
         icon_state = "secbox";
         illustration = "flashbang";
     }
@@ -2662,8 +2663,8 @@ public partial class obj_item_storage_box_flashes
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:24
     public obj_item_storage_box_flashes()
     {
-        name = "box of flashbulbs";
-        desc = "<B>WARNING: Flashes can cause serious eye damage, protective eyewear is required.</B>";
+        name = Tt.obj_item_storage_box_flashes.Text;
+        desc = Tt.obj_item_storage_box_flashes__desc.Text;
         icon_state = "secbox";
         illustration = "flash";
     }
@@ -2676,8 +2677,8 @@ public partial class obj_item_storage_box_wall_flash
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:34
     public obj_item_storage_box_wall_flash()
     {
-        name = "wall-mounted flash kit";
-        desc = "This box contains everything necessary to build a wall-mounted flash. <B>WARNING: Flashes can cause serious eye damage, protective eyewear is required.</B>";
+        name = Tt.obj_item_storage_box_wall_flash.Text;
+        desc = Tt.obj_item_storage_box_wall_flash__desc.Text;
         icon_state = "secbox";
         illustration = "flash";
     }
@@ -2690,8 +2691,8 @@ public partial class obj_item_storage_box_teargas
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:54
     public obj_item_storage_box_teargas()
     {
-        name = "box of tear gas grenades (WARNING)";
-        desc = "<B>WARNING: These devices are extremely dangerous and can cause blindness and skin irritation.</B>";
+        name = Tt.obj_item_storage_box_teargas.Text;
+        desc = Tt.obj_item_storage_box_teargas__desc.Text;
         icon_state = "secbox";
         illustration = "grenade";
     }
@@ -2704,8 +2705,8 @@ public partial class obj_item_storage_box_emps
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:64
     public obj_item_storage_box_emps()
     {
-        name = "box of emp grenades";
-        desc = "A box with 5 emp grenades.";
+        name = Tt.obj_item_storage_box_emps.Text;
+        desc = Tt.obj_item_storage_box_emps__desc.Text;
         illustration = "emp";
     }
 }
@@ -2717,8 +2718,8 @@ public partial class obj_item_storage_box_prisoner
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:73
     public obj_item_storage_box_prisoner()
     {
-        name = "box of prisoner IDs";
-        desc = "Take away their last shred of dignity, their name.";
+        name = Tt.obj_item_storage_box_prisoner.Text;
+        desc = Tt.obj_item_storage_box_prisoner__desc.Text;
         icon_state = "secbox";
         illustration = "id";
     }
@@ -2731,8 +2732,8 @@ public partial class obj_item_storage_box_seccarts
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:89
     public obj_item_storage_box_seccarts()
     {
-        name = "box of PDA security cartridges";
-        desc = "A box full of PDA cartridges used by Security.";
+        name = Tt.obj_item_storage_box_seccarts.Text;
+        desc = Tt.obj_item_storage_box_seccarts__desc.Text;
         icon_state = "secbox";
         illustration = "pda";
     }
@@ -2745,8 +2746,8 @@ public partial class obj_item_storage_box_firingpins
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:99
     public obj_item_storage_box_firingpins()
     {
-        name = "box of standard firing pins";
-        desc = "A box full of standard firing pins, to allow newly-developed firearms to operate.";
+        name = Tt.obj_item_storage_box_firingpins.Text;
+        desc = Tt.obj_item_storage_box_firingpins__desc.Text;
         icon_state = "secbox";
         illustration = "firingpin";
     }
@@ -2759,8 +2760,8 @@ public partial class obj_item_storage_box_firingpins_paywall
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:109
     public obj_item_storage_box_firingpins_paywall()
     {
-        name = "box of paywall firing pins";
-        desc = "A box full of paywall firing pins, to allow newly-developed firearms to operate behind a custom-set paywall.";
+        name = Tt.obj_item_storage_box_firingpins_paywall.Text;
+        desc = Tt.obj_item_storage_box_firingpins_paywall__desc.Text;
     }
 }
 
@@ -2771,8 +2772,8 @@ public partial class obj_item_storage_box_firingpins_syndicate
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:117
     public obj_item_storage_box_firingpins_syndicate()
     {
-        name = "box of syndicate firing pins";
-        desc = "A box full of special syndicate firing pins which allow only syndicate operatives to use weapons with those firing pins.";
+        name = Tt.obj_item_storage_box_firingpins_syndicate.Text;
+        desc = Tt.obj_item_storage_box_firingpins_syndicate__desc.Text;
     }
 }
 
@@ -2783,8 +2784,8 @@ public partial class obj_item_storage_box_lasertagpins
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:125
     public obj_item_storage_box_lasertagpins()
     {
-        name = "box of laser tag firing pins";
-        desc = "A box full of laser tag firing pins, to allow newly-developed firearms to require wearing brightly coloured plastic armor before being able to be used.";
+        name = Tt.obj_item_storage_box_lasertagpins.Text;
+        desc = Tt.obj_item_storage_box_lasertagpins__desc.Text;
         illustration = "firingpin";
     }
 }
@@ -2796,8 +2797,8 @@ public partial class obj_item_storage_box_handcuffs
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:135
     public obj_item_storage_box_handcuffs()
     {
-        name = "box of spare handcuffs";
-        desc = "A box full of handcuffs.";
+        name = Tt.obj_item_storage_box_handcuffs.Text;
+        desc = Tt.obj_item_storage_box_handcuffs__desc.Text;
         icon_state = "secbox";
         illustration = "handcuff";
     }
@@ -2810,8 +2811,8 @@ public partial class obj_item_storage_box_zipties
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:145
     public obj_item_storage_box_zipties()
     {
-        name = "box of spare zipties";
-        desc = "A box full of zipties.";
+        name = Tt.obj_item_storage_box_zipties.Text;
+        desc = Tt.obj_item_storage_box_zipties__desc.Text;
         icon_state = "secbox";
         illustration = "handcuff";
     }
@@ -2824,8 +2825,8 @@ public partial class obj_item_storage_box_alienhandcuffs
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:155
     public obj_item_storage_box_alienhandcuffs()
     {
-        name = "box of spare handcuffs";
-        desc = "A box full of handcuffs.";
+        name = Tt.obj_item_storage_box_alienhandcuffs.Text;
+        desc = Tt.obj_item_storage_box_alienhandcuffs__desc.Text;
         icon_state = "alienbox";
         illustration = "handcuff";
     }
@@ -2838,8 +2839,8 @@ public partial class obj_item_storage_box_rubbershot
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:165
     public obj_item_storage_box_rubbershot()
     {
-        name = "box of shotgun shells (Less Lethal - Rubber Shot)";
-        desc = "A box full of rubber shot shotgun shells, designed for shotguns.";
+        name = Tt.obj_item_storage_box_rubbershot.Text;
+        desc = Tt.obj_item_storage_box_rubbershot__desc.Text;
         icon_state = "rubbershot_box";
         illustration = null;
     }
@@ -2852,8 +2853,8 @@ public partial class obj_item_storage_box_lethalshot
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:175
     public obj_item_storage_box_lethalshot()
     {
-        name = "box of shotgun shells (Lethal)";
-        desc = "A box full of lethal shotgun shells, designed for shotguns.";
+        name = Tt.obj_item_storage_box_lethalshot.Text;
+        desc = Tt.obj_item_storage_box_lethalshot__desc.Text;
         icon_state = "lethalshot_box";
         illustration = null;
     }
@@ -2870,8 +2871,8 @@ public partial class obj_item_storage_box_slugs
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:191
     public obj_item_storage_box_slugs()
     {
-        name = "box of shotgun shells (Lethal - Slugs)";
-        desc = "A box full of lethal shotgun slugs, designed for shotguns.";
+        name = Tt.obj_item_storage_box_slugs.Text;
+        desc = Tt.obj_item_storage_box_slugs__desc.Text;
         icon_state = "breacher_box";
         illustration = null;
     }
@@ -2884,8 +2885,8 @@ public partial class obj_item_storage_box_beanbag
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:201
     public obj_item_storage_box_beanbag()
     {
-        name = "box of shotgun shells (Less Lethal - Beanbag)";
-        desc = "A box full of beanbag shotgun shells, designed for shotguns.";
+        name = Tt.obj_item_storage_box_beanbag.Text;
+        desc = Tt.obj_item_storage_box_beanbag__desc.Text;
         icon_state = "beanbagshot_box";
         illustration = null;
     }
@@ -2898,8 +2899,8 @@ public partial class obj_item_storage_box_breacherslug
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:211
     public obj_item_storage_box_breacherslug()
     {
-        name = "box of breaching shotgun shells";
-        desc = "A box full of breaching slugs, designed for rapid entry, not very effective against anything else.";
+        name = Tt.obj_item_storage_box_breacherslug.Text;
+        desc = Tt.obj_item_storage_box_breacherslug__desc.Text;
         icon_state = "breacher_box";
         illustration = null;
     }
@@ -2912,8 +2913,8 @@ public partial class obj_item_storage_box_large_dart
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:221
     public obj_item_storage_box_large_dart()
     {
-        name = "box of XL shotgun darts";
-        desc = "A box full of shotgun darts with increased chemical storage capacity.";
+        name = Tt.obj_item_storage_box_large_dart.Text;
+        desc = Tt.obj_item_storage_box_large_dart__desc.Text;
         icon_state = "shotdart_box";
         illustration = null;
     }
@@ -2926,7 +2927,7 @@ public partial class obj_item_storage_box_emptysandbags
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:231
     public obj_item_storage_box_emptysandbags()
     {
-        name = "box of empty sandbags";
+        name = Tt.obj_item_storage_box_emptysandbags.Text;
         illustration = "sandbag";
     }
 }
@@ -2938,8 +2939,8 @@ public partial class obj_item_storage_box_holy_grenades
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:239
     public obj_item_storage_box_holy_grenades()
     {
-        name = "box of holy hand grenades";
-        desc = "Contains several grenades used to rapidly purge heresy.";
+        name = Tt.obj_item_storage_box_holy_grenades.Text;
+        desc = Tt.obj_item_storage_box_holy_grenades__desc.Text;
         illustration = "grenade";
     }
 }
@@ -2951,8 +2952,8 @@ public partial class obj_item_storage_box_fireworks
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:248
     public obj_item_storage_box_fireworks()
     {
-        name = "box of fireworks";
-        desc = "Contains an assortment of fireworks.";
+        name = Tt.obj_item_storage_box_fireworks.Text;
+        desc = Tt.obj_item_storage_box_fireworks__desc.Text;
         illustration = "sparkler";
     }
 }
@@ -2964,7 +2965,7 @@ public partial class obj_item_storage_box_fireworks_dangerous
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:259
     public obj_item_storage_box_fireworks_dangerous()
     {
-        desc = "This box has a small label on it stating that it's from the Gorlex Marauders. Contains an assortment of \"fireworks\".";
+        desc = Tt.obj_item_storage_box_fireworks_dangerous__desc.Text;
     }
 }
 
@@ -2975,8 +2976,8 @@ public partial class obj_item_storage_box_firecrackers
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:271
     public obj_item_storage_box_firecrackers()
     {
-        name = "box of firecrackers";
-        desc = "A box filled with illegal firecrackers. You wonder who still makes these.";
+        name = Tt.obj_item_storage_box_firecrackers.Text;
+        desc = Tt.obj_item_storage_box_firecrackers__desc.Text;
         icon_state = "syndiebox";
         illustration = "firecracker";
     }
@@ -2989,8 +2990,8 @@ public partial class obj_item_storage_box_sparklers
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:281
     public obj_item_storage_box_sparklers()
     {
-        name = "box of sparklers";
-        desc = "A box of Nanotrasen brand sparklers, burns hot even in the cold of space-winter.";
+        name = Tt.obj_item_storage_box_sparklers.Text;
+        desc = Tt.obj_item_storage_box_sparklers__desc.Text;
         illustration = "sparkler";
     }
 }
@@ -3002,8 +3003,8 @@ public partial class obj_item_storage_box_evidence
     // tg: code/game/objects/items/storage/boxes/security_boxes.dm:290
     public obj_item_storage_box_evidence()
     {
-        name = "evidence bag box";
-        desc = "A box claiming to contain evidence bags.";
+        name = Tt.obj_item_storage_box_evidence.Text;
+        desc = Tt.obj_item_storage_box_evidence__desc.Text;
     }
 }
 
@@ -3014,8 +3015,8 @@ public partial class obj_item_storage_box_drinkingglasses
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:5
     public obj_item_storage_box_drinkingglasses()
     {
-        name = "box of drinking glasses";
-        desc = "It has a picture of drinking glasses on it.";
+        name = Tt.obj_item_storage_box_drinkingglasses.Text;
+        desc = Tt.obj_item_storage_box_drinkingglasses__desc.Text;
         illustration = "drinkglass";
     }
 }
@@ -3027,8 +3028,8 @@ public partial class obj_item_storage_box_cups
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:13
     public obj_item_storage_box_cups()
     {
-        name = "box of paper cups";
-        desc = "It has pictures of paper cups on the front.";
+        name = Tt.obj_item_storage_box_cups.Text;
+        desc = Tt.obj_item_storage_box_cups__desc.Text;
         illustration = "cup";
     }
 }
@@ -3040,8 +3041,8 @@ public partial class obj_item_storage_box_pdas
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:23
     public obj_item_storage_box_pdas()
     {
-        name = "spare PDAs";
-        desc = "A box of spare PDA microcomputers.";
+        name = Tt.obj_item_storage_box_pdas.Text;
+        desc = Tt.obj_item_storage_box_pdas__desc.Text;
         illustration = "pda";
     }
 }
@@ -3053,8 +3054,8 @@ public partial class obj_item_storage_box_ids
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:32
     public obj_item_storage_box_ids()
     {
-        name = "box of spare IDs";
-        desc = "Has so many empty IDs.";
+        name = Tt.obj_item_storage_box_ids.Text;
+        desc = Tt.obj_item_storage_box_ids__desc.Text;
         illustration = "id";
     }
 }
@@ -3066,8 +3067,8 @@ public partial class obj_item_storage_box_silver_ids
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:40
     public obj_item_storage_box_silver_ids()
     {
-        name = "box of spare silver IDs";
-        desc = "Shiny IDs for important people.";
+        name = Tt.obj_item_storage_box_silver_ids.Text;
+        desc = Tt.obj_item_storage_box_silver_ids__desc.Text;
         illustration = "id";
     }
 }
@@ -3079,8 +3080,8 @@ public partial class obj_item_storage_box_mousetraps
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:49
     public obj_item_storage_box_mousetraps()
     {
-        name = "box of Pest-B-Gon mousetraps";
-        desc = "<span class='alert'>Keep out of reach of children.</span>";
+        name = Tt.obj_item_storage_box_mousetraps.Text;
+        desc = Tt.obj_item_storage_box_mousetraps__desc.Text;
         illustration = "mousetrap";
     }
 }
@@ -3092,8 +3093,8 @@ public partial class obj_item_storage_box_snappops
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:58
     public obj_item_storage_box_snappops()
     {
-        name = "snap pop box";
-        desc = "Eight wrappers of fun! Ages 8 and up. Not suitable for children.";
+        name = Tt.obj_item_storage_box_snappops.Text;
+        desc = Tt.obj_item_storage_box_snappops__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "spbox";
         illustration = "";
@@ -3108,8 +3109,8 @@ public partial class obj_item_storage_box_matches
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:70
     public obj_item_storage_box_matches()
     {
-        name = "matchbox";
-        desc = "A small box of Almost But Not Quite Plasma Premium Matches.";
+        name = Tt.obj_item_storage_box_matches.Text;
+        desc = Tt.obj_item_storage_box_matches__desc.Text;
         icon = Dm.resource("icons/obj/cigarettes.dmi");
         icon_state = "matchbox";
         inhand_icon_state = "zippo";
@@ -3134,8 +3135,8 @@ public partial class obj_item_storage_box_lights : obj_item_storage_box
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:108
     public obj_item_storage_box_lights()
     {
-        name = "box of replacement bulbs";
-        desc = "This box is shaped on the inside so that only light tubes and bulbs fit.";
+        name = Tt.obj_item_storage_box_lights.Text;
+        desc = Tt.obj_item_storage_box_lights__desc.Text;
         inhand_icon_state = "syringe_kit";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/medical_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/equipment/medical_righthand.dmi");
@@ -3156,7 +3157,7 @@ public partial class obj_item_storage_box_lights_tubes
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:122
     public obj_item_storage_box_lights_tubes()
     {
-        name = "box of replacement tubes";
+        name = Tt.obj_item_storage_box_lights_tubes.Text;
         illustration = "lighttube";
     }
 }
@@ -3168,7 +3169,7 @@ public partial class obj_item_storage_box_lights_mixed
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:130
     public obj_item_storage_box_lights_mixed()
     {
-        name = "box of replacement lights";
+        name = Tt.obj_item_storage_box_lights_mixed.Text;
         illustration = "lightmixed";
     }
 }
@@ -3180,7 +3181,7 @@ public partial class obj_item_storage_box_fountainpens
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:140
     public obj_item_storage_box_fountainpens()
     {
-        name = "box of fountain pens";
+        name = Tt.obj_item_storage_box_fountainpens.Text;
         illustration = "fpen";
     }
 }
@@ -3192,8 +3193,8 @@ public partial class obj_item_storage_box_dishdrive
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:148
     public obj_item_storage_box_dishdrive()
     {
-        name = "DIY Dish Drive Kit";
-        desc = "Contains everything you need to build your own Dish Drive!";
+        name = Tt.obj_item_storage_box_dishdrive.Text;
+        desc = Tt.obj_item_storage_box_dishdrive__desc.Text;
         custom_premium_price = 150;
     }
 }
@@ -3205,8 +3206,8 @@ public partial class obj_item_storage_box_actionfigure
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:166
     public obj_item_storage_box_actionfigure()
     {
-        name = "box of action figures";
-        desc = "The latest set of collectable action figures.";
+        name = Tt.obj_item_storage_box_actionfigure.Text;
+        desc = Tt.obj_item_storage_box_actionfigure__desc.Text;
         icon_state = "box";
     }
 }
@@ -3218,8 +3219,8 @@ public partial class obj_item_storage_box_tail_pin
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:176
     public obj_item_storage_box_tail_pin()
     {
-        name = "pin the tail on the corgi supplies";
-        desc = "For ages 10 and up. ...Why is this even on a space station? Aren't you a little old for babby games?";
+        name = Tt.obj_item_storage_box_tail_pin.Text;
+        desc = Tt.obj_item_storage_box_tail_pin__desc.Text;
         custom_price = 125;
     }
 }
@@ -3231,8 +3232,8 @@ public partial class obj_item_storage_box_party_poppers
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:186
     public obj_item_storage_box_party_poppers()
     {
-        name = "box of party poppers";
-        desc = "Turn any event into a celebration and ensure the janitor stays busy.";
+        name = Tt.obj_item_storage_box_party_poppers.Text;
+        desc = Tt.obj_item_storage_box_party_poppers__desc.Text;
     }
 }
 
@@ -3243,8 +3244,8 @@ public partial class obj_item_storage_box_balloons
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:194
     public obj_item_storage_box_balloons()
     {
-        name = "box of long balloons";
-        desc = "A completely randomized and wacky box of long balloons, harvested straight from balloon farms on the clown planet.";
+        name = Tt.obj_item_storage_box_balloons.Text;
+        desc = Tt.obj_item_storage_box_balloons__desc.Text;
         illustration = "balloon";
         storage_type = typeof(datum_storage_box_balloon);
     }
@@ -3257,7 +3258,7 @@ public partial class obj_item_storage_box_pinpointer_pairs
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:281
     public obj_item_storage_box_pinpointer_pairs()
     {
-        name = "pinpointer pair box";
+        name = Tt.obj_item_storage_box_pinpointer_pairs.Text;
     }
 }
 
@@ -3268,8 +3269,8 @@ public partial class obj_item_storage_box_heretic_box
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:291
     public obj_item_storage_box_heretic_box()
     {
-        name = "box of pierced realities";
-        desc = "A box containing toys resembling pierced realities.";
+        name = Tt.obj_item_storage_box_heretic_box.Text;
+        desc = Tt.obj_item_storage_box_heretic_box__desc.Text;
     }
 }
 
@@ -3280,8 +3281,8 @@ public partial class obj_item_storage_box_purity_seal_box
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:300
     public obj_item_storage_box_purity_seal_box()
     {
-        name = "box of purity seals";
-        desc = "A box containing several blessed purity seals.";
+        name = Tt.obj_item_storage_box_purity_seal_box.Text;
+        desc = Tt.obj_item_storage_box_purity_seal_box__desc.Text;
     }
 }
 
@@ -3292,8 +3293,8 @@ public partial class obj_item_storage_box_stamps
     // tg: code/game/objects/items/storage/boxes/service_boxes.dm:309
     public obj_item_storage_box_stamps()
     {
-        name = "box of stamps";
-        desc = "Stamps for all kinds of documents.";
+        name = Tt.obj_item_storage_box_stamps.Text;
+        desc = Tt.obj_item_storage_box_stamps__desc.Text;
         illustration = "stamp";
         custom_price = 50;
     }

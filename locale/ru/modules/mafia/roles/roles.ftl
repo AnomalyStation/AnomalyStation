@@ -1,7 +1,7 @@
 # machine draft
 text = { $a1 }: { $a2 }
 # machine draft
-dead-chat = <b>[ЧАТ МЁРТВЫХ\] { $a1 }</b>: { $a2 }
+dead-chat = <b>[ЧАТ МЁРТВЫХ] { $a1 }</b>: { $a2 }
 # BandaStation: code/modules/mafia/roles/roles.dm
 you-are-the = Вы { $a1 }.
 # BandaStation: code/modules/mafia/roles/roles.dm

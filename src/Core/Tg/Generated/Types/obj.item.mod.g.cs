@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_mod;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,8 +17,8 @@ public partial class obj_item_mod : obj_item
     // tg: code/modules/mod/mod_control.dm:3
     public obj_item_mod()
     {
-        name = "Base MOD";
-        desc = "You should not see this, yell at a coder!";
+        name = Tt.obj_item_mod.Text;
+        desc = Tt.obj_item_mod__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_clothing.dmi");
         worn_icon = Dm.resource("icons/mob/clothing/modsuit/mod_clothing.dmi");
     }
@@ -56,8 +57,8 @@ public partial class obj_item_mod_control
     // tg: code/modules/mod/mod_control.dm:9
     public obj_item_mod_control()
     {
-        name = Dm.text("\\improper MOD control unit");
-        desc = "The control unit of a Modular Outerwear Device, a powered suit that protects against various environments.";
+        name = Tt.obj_item_mod_control.Text;
+        desc = Tt.obj_item_mod_control__desc.Text;
         icon_state = "standard-control";
         inhand_icon_state = "mod_control";
         base_icon_state = "control";
@@ -1092,7 +1093,7 @@ public partial class obj_item_mod_module
     // tg: code/modules/mod/modules/_module.dm:3
     public obj_item_mod_module()
     {
-        name = Dm.text("\\improper MOD module");
+        name = Tt.obj_item_mod_module.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_modules.dmi");
         icon_state = "module";
         abstract_type = typeof(obj_item_mod_module);
@@ -1128,8 +1129,8 @@ public partial class obj_item_mod_module_energy_shield
     // tg: code/modules/mod/modules/modules_antag.dm:5
     public obj_item_mod_module_energy_shield()
     {
-        name = Dm.text("\\improper MOD energy shield module");
-        desc = "A personal, protective forcefield typically seen in military applications. This advanced deflector shield is essentially a scaled down version of those seen on starships, and the power cost can be an easy indicator of this. However, it is capable of blocking nearly any incoming attack, but only once every few seconds; a grim reminder of the users mortality.";
+        name = Tt.obj_item_mod_module_energy_shield.Text;
+        desc = Tt.obj_item_mod_module_energy_shield__desc.Text;
         icon_state = "energy_shield";
         complexity = 3;
         idle_power_cost = 25;
@@ -1152,8 +1153,8 @@ public partial class obj_item_mod_module_energy_shield_prototype : obj_item_mod_
     // tg: code/game/objects/effects/spawners/random/exotic.dm:121
     public obj_item_mod_module_energy_shield_prototype()
     {
-        name = Dm.text("\\improper MOD prototype energy shield");
-        desc = "An early prototype of energy shield adapted for use inside of a MOD, the energy shield before this saw extensive use in now defunct construction, combat, and mining exosuits with exosuits being something between a modsuit and a mech with most still functioning exosuits either being in a museaum or a military parade";
+        name = Tt.obj_item_mod_module_energy_shield_prototype.Text;
+        desc = Tt.obj_item_mod_module_energy_shield_prototype__desc.Text;
         recharge_start_delay = 300;
         max_charges = 2;
         charge_increment_delay = 300;
@@ -1168,8 +1169,8 @@ public partial class obj_item_mod_module_energy_shield_wizard : obj_item_mod_mod
     // tg: code/modules/mod/modules/modules_antag.dm:75
     public obj_item_mod_module_energy_shield_wizard()
     {
-        name = Dm.text("\\improper MOD battlemage shield module");
-        desc = "The caster wielding this spell gains a visible barrier around them, channeling arcane power through specialized runes engraved onto the surface of the suit to generate a wall of force. This shield can perfectly nullify attacks ranging from high-caliber rifles to magic missiles, though can also be drained by more mundane attacks. It will not protect the caster from social ridicule.";
+        name = Tt.obj_item_mod_module_energy_shield_wizard.Text;
+        desc = Tt.obj_item_mod_module_energy_shield_wizard__desc.Text;
         icon_state = "battlemage_shield";
         idle_power_cost = 0;
         use_energy_cost = 0;
@@ -1200,8 +1201,8 @@ public partial class obj_item_mod_module_anomaly_locked
     // tg: code/modules/mod/modules/_module.dm:468
     public obj_item_mod_module_anomaly_locked()
     {
-        name = Dm.text("\\improper MOD anomaly locked module");
-        desc = "A form of a module, locked behind an anomalous core to function.";
+        name = Tt.obj_item_mod_module_anomaly_locked.Text;
+        desc = Tt.obj_item_mod_module_anomaly_locked__desc.Text;
     }
 
     // tg: code/modules/mod/modules/_module.dm:471
@@ -1229,8 +1230,8 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis
     // tg: code/modules/mod/modules/module_kinesis.dm:3
     public obj_item_mod_module_anomaly_locked_kinesis()
     {
-        name = Dm.text("\\improper MOD kinesis module");
-        desc = "A modular plug-in to the forearm, this module was presumed lost for many years, despite the suits it used to be mounted on still seeing some circulation. This piece of technology allows the user to generate precise anti-gravity fields, letting them move objects as small as a titanium rod to as large as industrial machinery. Oddly enough, it doesn't seem to work on living creatures.";
+        name = Tt.obj_item_mod_module_anomaly_locked_kinesis.Text;
+        desc = Tt.obj_item_mod_module_anomaly_locked_kinesis__desc.Text;
         icon_state = "kinesis";
         module_type = 3;
         complexity = 3;
@@ -1280,7 +1281,7 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis_prototype : obj_
     // tg: code/modules/mod/modules/module_kinesis.dm:258
     public obj_item_mod_module_anomaly_locked_kinesis_prototype()
     {
-        name = Dm.text("\\improper MOD prototype kinesis module");
+        name = Tt.obj_item_mod_module_anomaly_locked_kinesis_prototype.Text;
         prebuilt = 1;
         complexity = 0;
         use_energy_cost = 250;
@@ -1296,8 +1297,8 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis_plus : obj_item_
     // tg: code/modules/mod/modules/module_kinesis.dm:266
     public obj_item_mod_module_anomaly_locked_kinesis_plus()
     {
-        name = Dm.text("\\improper MOD kinesis+ module");
-        desc = "A modular plug-in to the forearm, this module was recently redeveloped in secret. The bane of all ne'er-do-wells, the kinesis+ module is a powerful tool that allows the user to manipulate the world around them. Like its older counterpart, it's capable of manipulating structures, machinery, vehicles, and, thanks to the fruitful efforts of its creators - living beings.";
+        name = Tt.obj_item_mod_module_anomaly_locked_kinesis_plus.Text;
+        desc = Tt.obj_item_mod_module_anomaly_locked_kinesis_plus__desc.Text;
         complexity = 0;
         prebuilt = 1;
         stat_required = 0;
@@ -1313,8 +1314,8 @@ public partial class obj_item_mod_module_anomaly_locked_kinesis_admin
     // tg: code/modules/mod/modules/module_kinesis.dm:277
     public obj_item_mod_module_anomaly_locked_kinesis_admin()
     {
-        name = Dm.text("\\improper MOD kinesis++ module");
-        desc = "A modular plug-in to the forearm, this module was recently reredeveloped in super secret. This one can force some of the grasped objects to phase through walls. Oh no.";
+        name = Tt.obj_item_mod_module_anomaly_locked_kinesis_admin.Text;
+        desc = Tt.obj_item_mod_module_anomaly_locked_kinesis_admin__desc.Text;
         complexity = 0;
         grab_range = 1E+31f;
         use_energy_cost = 0;
@@ -1330,8 +1331,8 @@ public partial class obj_item_mod_module_anomaly_locked_antigrav
     // tg: code/modules/mod/modules/modules_science.dm:55
     public obj_item_mod_module_anomaly_locked_antigrav()
     {
-        name = Dm.text("\\improper MOD anti-gravity module");
-        desc = "A module that uses a gravitational core to make the user completely weightless.";
+        name = Tt.obj_item_mod_module_anomaly_locked_antigrav.Text;
+        desc = Tt.obj_item_mod_module_anomaly_locked_antigrav__desc.Text;
         icon_state = "antigrav";
         module_type = 2;
         complexity = 2;
@@ -1381,8 +1382,8 @@ public partial class obj_item_mod_module_anomaly_locked_teleporter
     // tg: code/modules/mod/modules/modules_science.dm:88
     public obj_item_mod_module_anomaly_locked_teleporter()
     {
-        name = Dm.text("\\improper MOD teleporter module");
-        desc = "A module that uses a bluespace core to let the user transport their particles elsewhere.";
+        name = Tt.obj_item_mod_module_anomaly_locked_teleporter.Text;
+        desc = Tt.obj_item_mod_module_anomaly_locked_teleporter__desc.Text;
         icon_state = "teleporter";
         module_type = 3;
         complexity = 3;
@@ -1432,8 +1433,8 @@ public partial class obj_item_mod_module_storage
     // tg: code/modules/mod/modules/modules_general.dm:5
     public obj_item_mod_module_storage()
     {
-        name = Dm.text("\\improper MOD compact storage module");
-        desc = "What amounts to a series of integrated storage compartments and specialized pockets installed across the surface of the suit, useful for storing various bits, and or bobs. This version has been trimmed down to save space.";
+        name = Tt.obj_item_mod_module_storage.Text;
+        desc = Tt.obj_item_mod_module_storage__desc.Text;
         icon_state = "storage";
         complexity = 1;
     }
@@ -1460,8 +1461,8 @@ public partial class obj_item_mod_module_storage_holding
     // tg: code/modules/mod/modules/module_holding.dm:5
     public obj_item_mod_module_storage_holding()
     {
-        name = Dm.text("\\improper MOD storage module of holding");
-        desc = "A prototype storage module utilizing the power of anomalous bluespace phenomena to store copious amounts of matter. Unfortunately, it suffers from the same drawbacks as its standalone counterpart, including <b>tearing catastrophic rifts in reality</b> when nested inside bluespace pockets produced through similar means.";
+        name = Tt.obj_item_mod_module_storage_holding.Text;
+        desc = Tt.obj_item_mod_module_storage_holding__desc.Text;
         icon_state = "storage_holding";
         complexity = 4;
         storage_type = null;
@@ -1505,8 +1506,8 @@ public partial class obj_item_mod_module_storage_large_capacity : obj_item_mod_m
     // tg: code/modules/mod/modules/modules_general.dm:56
     public obj_item_mod_module_storage_large_capacity()
     {
-        name = Dm.text("\\improper MOD storage module");
-        desc = "Reverse engineered by Nakamura Engineering from Donk Company designs, this system of hidden compartments is entirely within the suit, distributing items and weight evenly to ensure a comfortable experience for the user; whether smuggling, or simply hauling.";
+        name = Tt.obj_item_mod_module_storage_large_capacity.Text;
+        desc = Tt.obj_item_mod_module_storage_large_capacity__desc.Text;
         complexity = 3;
         icon_state = "storage_large";
         storage_type = typeof(datum_storage_mod_storage_expanded);
@@ -1527,8 +1528,8 @@ public partial class obj_item_mod_module_storage_syndicate : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_general.dm:66
     public obj_item_mod_module_storage_syndicate()
     {
-        name = Dm.text("\\improper MOD syndicate storage module");
-        desc = "A storage system using nanotechnology developed by Cybersun Industries, these compartments use esoteric technology to compress the physical matter of items put inside of them, essentially shrinking items for much easier and more portable storage.";
+        name = Tt.obj_item_mod_module_storage_syndicate.Text;
+        desc = Tt.obj_item_mod_module_storage_syndicate__desc.Text;
         complexity = 3;
         icon_state = "storage_syndi";
         storage_type = typeof(datum_storage_mod_storage_syndicate);
@@ -1542,8 +1543,8 @@ public partial class obj_item_mod_module_storage_belt : obj_item_mod_module_stor
     // tg: code/modules/mod/modules/modules_general.dm:75
     public obj_item_mod_module_storage_belt()
     {
-        name = Dm.text("\\improper MOD case storage module");
-        desc = "Some concessions had to be made when creating a compressed modular suit core. As a result, Roseus Galactic equipped their suit with a slimline storage case.  If you find this equipped to a standard modular suit, then someone has almost certainly shortchanged you on a proper storage module.";
+        name = Tt.obj_item_mod_module_storage_belt.Text;
+        desc = Tt.obj_item_mod_module_storage_belt__desc.Text;
         icon_state = "storage_case";
         complexity = 0;
         storage_type = typeof(datum_storage_mod_storage_belt);
@@ -1564,8 +1565,8 @@ public partial class obj_item_mod_module_storage_bluespace : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_general.dm:85
     public obj_item_mod_module_storage_bluespace()
     {
-        name = Dm.text("\\improper MOD bluespace storage module");
-        desc = "A storage system developed by Nanotrasen, these compartments employ miniaturized bluespace pockets for the ultimate in storage technology; regardless of the weight of objects put inside.";
+        name = Tt.obj_item_mod_module_storage_bluespace.Text;
+        desc = Tt.obj_item_mod_module_storage_bluespace__desc.Text;
         complexity = 3;
         icon_state = "storage_large";
         storage_type = typeof(datum_storage_mod_storage_bluespace);
@@ -1585,8 +1586,8 @@ public partial class obj_item_mod_module_pathfinder
     // tg: code/modules/mod/modules/module_pathfinder.dm:5
     public obj_item_mod_module_pathfinder()
     {
-        name = Dm.text("\\improper MOD pathfinder module");
-        desc = "This module, brought to you by Nakamura Engineering, has two components. The first component is a series of thrusters and a computerized location subroutine installed into the very control unit of the suit, allowing it flight at highway speeds using the suit's access locks to navigate through the station, and to be able to locate the second part of the system; a pathfinding implant installed into the base of the user's spine, broadcasting their location to the suit and allowing them to recall it to their person at any time. The implant is stored in the module and needs to be injected in a human to function. Nakamura Engineering swears up and down there's airbrakes.";
+        name = Tt.obj_item_mod_module_pathfinder.Text;
+        desc = Tt.obj_item_mod_module_pathfinder__desc.Text;
         icon_state = "pathfinder";
         complexity = 1;
         module_type = 1;
@@ -1611,8 +1612,8 @@ public partial class obj_item_mod_module_anti_magic
     // tg: code/modules/mod/modules/modules_antag.dm:93
     public obj_item_mod_module_anti_magic()
     {
-        name = Dm.text("\\improper MOD magic nullifier module");
-        desc = "A series of obsidian rods installed into critical points around the suit, vibrated at a certain low frequency to enable them to resonate. This creates a low-range, yet strong, magic nullification field around the user, aided by a full replacement of the suit's normal coolant with holy water. Spells will spall right off this field, though it'll do nothing to help others believe you about all this.";
+        name = Tt.obj_item_mod_module_anti_magic.Text;
+        desc = Tt.obj_item_mod_module_anti_magic__desc.Text;
         icon_state = "magic_nullifier";
         removable = 0;
     }
@@ -1633,8 +1634,8 @@ public partial class obj_item_mod_module_anti_magic_wizard
     // tg: code/modules/mod/modules/modules_antag.dm:111
     public obj_item_mod_module_anti_magic_wizard()
     {
-        name = Dm.text("\\improper MOD magic neutralizer module");
-        desc = "The caster wielding this spell gains an invisible barrier around them, channeling arcane power through specialized runes engraved onto the surface of the suit to generate anti-magic field. The field will neutralize all magic that comes into contact with the user. It will not protect the caster from social ridicule.";
+        name = Tt.obj_item_mod_module_anti_magic_wizard.Text;
+        desc = Tt.obj_item_mod_module_anti_magic_wizard__desc.Text;
         icon_state = "magic_neutralizer";
     }
 
@@ -1653,8 +1654,8 @@ public partial class obj_item_mod_module_insignia
     // tg: code/modules/mod/modules/modules_antag.dm:127
     public obj_item_mod_module_insignia()
     {
-        name = Dm.text("\\improper MOD insignia module");
-        desc = "Despite the existence of IFF systems, radio communique, and modern methods of deductive reasoning involving the wearer's own eyes, colorful paint jobs remain a popular way for different factions in the galaxy to display who they are. This system utilizes a series of tiny moving paint sprayers to both apply and remove different color patterns to and from the suit.";
+        name = Tt.obj_item_mod_module_insignia.Text;
+        desc = Tt.obj_item_mod_module_insignia__desc.Text;
         icon_state = "insignia";
         removable = 0;
         overlay_state_inactive = "module_insignia";
@@ -1764,8 +1765,8 @@ public partial class obj_item_mod_module_noslip
     // tg: code/modules/mod/modules/modules_antag.dm:170
     public obj_item_mod_module_noslip()
     {
-        name = Dm.text("\\improper MOD anti slip module");
-        desc = "These are a modified variant of standard magnetic boots, utilizing piezoelectric crystals on the soles. The two plates on the bottom of the boots automatically extend and magnetize as the user steps; a pull that's too weak to offer them the ability to affix to a hull, but just strong enough to protect against the fact that you didn't read the wet floor sign. Honk Co. has come out numerous times in protest of these modules being legal.";
+        name = Tt.obj_item_mod_module_noslip.Text;
+        desc = Tt.obj_item_mod_module_noslip__desc.Text;
         icon_state = "noslip";
         complexity = 1;
         idle_power_cost = 5;
@@ -1790,8 +1791,8 @@ public partial class obj_item_mod_module_springlock
     // tg: code/modules/mod/modules/modules_maint.dm:5
     public obj_item_mod_module_springlock()
     {
-        name = Dm.text("\\improper MOD springlock module");
-        desc = "A module that spans the entire size of the MOD unit, sitting under the outer shell. This mechanical exoskeleton pushes out of the way when the user enters and it helps in booting up, but was taken out of modern suits because of the springlock's tendency to \"snap\" back into place when exposed to humidity. You know what it's like to have an entire exoskeleton enter you?";
+        name = Tt.obj_item_mod_module_springlock.Text;
+        desc = Tt.obj_item_mod_module_springlock__desc.Text;
         icon_state = "springlock";
         complexity = 3;
     }
@@ -1811,8 +1812,8 @@ public partial class obj_item_mod_module_springlock_bite_of_87
     // tg: code/modules/mod/modules/modules_antag.dm:190
     public obj_item_mod_module_springlock_bite_of_87()
     {
-        name = Dm.text("\\improper MOD DNA lock module");
-        desc = "A module which engages with the various locks and seals tied to the suit's systems, enabling it to only be worn by someone corresponding with the user's exact DNA profile; however, this incredibly sensitive module is shorted out by EMPs. Luckily, cloning has been outlawed.";
+        name = Tt.obj_item_mod_module_springlock_bite_of_87.Text;
+        desc = Tt.obj_item_mod_module_springlock_bite_of_87__desc.Text;
         icon_state = "dnalock";
         complexity = 1;
         use_energy_cost = 150;
@@ -1827,8 +1828,8 @@ public partial class obj_item_mod_module_flamethrower
     // tg: code/modules/mod/modules/modules_antag.dm:206
     public obj_item_mod_module_flamethrower()
     {
-        name = Dm.text("\\improper MOD flamethrower module");
-        desc = "A custom-manufactured flamethrower, used to burn through your path. Burn well.";
+        name = Tt.obj_item_mod_module_flamethrower.Text;
+        desc = Tt.obj_item_mod_module_flamethrower__desc.Text;
         icon_state = "flamethrower";
         module_type = 3;
         complexity = 3;
@@ -1858,8 +1859,8 @@ public partial class obj_item_mod_module_power_kick
     // tg: code/modules/mod/modules/modules_antag.dm:231
     public obj_item_mod_module_power_kick()
     {
-        name = Dm.text("\\improper MOD power kick module");
-        desc = "This module uses high-power myomer to generate an incredible amount of energy, transferred into the power of a kick.";
+        name = Tt.obj_item_mod_module_power_kick.Text;
+        desc = Tt.obj_item_mod_module_power_kick__desc.Text;
         icon_state = "power_kick";
         module_type = 3;
         removable = 0;
@@ -1894,8 +1895,8 @@ public partial class obj_item_mod_module_plate_compression
     // tg: code/modules/mod/modules/modules_antag.dm:368
     public obj_item_mod_module_plate_compression()
     {
-        name = Dm.text("\\improper MOD plate compression module");
-        desc = "A module that keeps the suit in a very tightly fit state, lowering the overall size. Due to the pressure on all the parts, typical storage modules do not fit.";
+        name = Tt.obj_item_mod_module_plate_compression.Text;
+        desc = Tt.obj_item_mod_module_plate_compression__desc.Text;
         icon_state = "plate_compression";
         complexity = 2;
     }
@@ -1917,8 +1918,8 @@ public partial class obj_item_mod_module_demoralizer
     // tg: code/modules/mod/modules/modules_antag.dm:396
     public obj_item_mod_module_demoralizer()
     {
-        name = Dm.text("\\improper MOD psi-echo demoralizer module");
-        desc = "One incredibly morbid member of the RND team at Roseus Galactic posed a question to her colleagues. 'I desire the power to scar my enemies mentally as I murder them. Who will stop me implementing this in our next project?' And thus the Psi-Echo Demoralizer Device was reluctantly invented. The future of psychological warfare, today!";
+        name = Tt.obj_item_mod_module_demoralizer.Text;
+        desc = Tt.obj_item_mod_module_demoralizer__desc.Text;
         icon_state = "brain_hurties";
         complexity = 0;
         idle_power_cost = 5;
@@ -1942,8 +1943,8 @@ public partial class obj_item_mod_module_infiltrator
     // tg: code/modules/mod/modules/modules_antag.dm:415
     public obj_item_mod_module_infiltrator()
     {
-        name = Dm.text("\\improper MOD infiltration core programs module");
-        desc = "The primary stealth systems operating within the suit. Utilizing electromagnetic signals, the wearer simply cannot be observed closely, or heard clearly by those around them.It also contains some dampening systems to help protect a user from blows to the head.";
+        name = Tt.obj_item_mod_module_infiltrator.Text;
+        desc = Tt.obj_item_mod_module_infiltrator__desc.Text;
         icon_state = "infiltrator";
         complexity = 0;
         removable = 0;
@@ -1967,8 +1968,8 @@ public partial class obj_item_mod_module_medbeam : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_antag.dm:465
     public obj_item_mod_module_medbeam()
     {
-        name = Dm.text("\\improper MOD medical beamgun module");
-        desc = "A wrist mounted variant of the medbeam gun, allowing the user to heal their allies without the risk of dropping it.";
+        name = Tt.obj_item_mod_module_medbeam.Text;
+        desc = Tt.obj_item_mod_module_medbeam__desc.Text;
         icon_state = "chronogun";
         module_type = 3;
         complexity = 1;
@@ -1997,8 +1998,8 @@ public partial class obj_item_mod_module_stealth
     // tg: code/modules/mod/modules/modules_ninja.dm:5
     public obj_item_mod_module_stealth()
     {
-        name = Dm.text("\\improper MOD prototype cloaking module");
-        desc = "A complete retrofitting of the suit, this is a form of visual concealment tech employing esoteric technology to bend light around the user, as well as mimetic materials to make the surface of the suit match the surroundings based off sensor data. For some reason, this tech is rarely seen.";
+        name = Tt.obj_item_mod_module_stealth.Text;
+        desc = Tt.obj_item_mod_module_stealth__desc.Text;
         icon_state = "cloak";
         module_type = 2;
         complexity = 4;
@@ -2027,8 +2028,8 @@ public partial class obj_item_mod_module_stealth_wraith
     // tg: code/modules/mod/modules/modules_antag.dm:481
     public obj_item_mod_module_stealth_wraith()
     {
-        name = Dm.text("\\improper MOD Wraith Cloaking Module");
-        desc = "A more destructive adaptation of the stealth module. Incompatible with armor modules";
+        name = Tt.obj_item_mod_module_stealth_wraith.Text;
+        desc = Tt.obj_item_mod_module_stealth_wraith__desc.Text;
         icon_state = "cloak_traitor";
         stealth_alpha = 30;
         module_type = 3;
@@ -2050,8 +2051,8 @@ public partial class obj_item_mod_module_stealth_ninja
     // tg: code/modules/mod/modules/modules_ninja.dm:62
     public obj_item_mod_module_stealth_ninja()
     {
-        name = Dm.text("\\improper MOD advanced cloaking module");
-        desc = "The latest in stealth technology, this module is a definite upgrade over previous versions. The field has been tuned to be even more responsive and fast-acting, with enough stability to continue operation of the field even if the user bumps into others. The power draw has been reduced drastically, making this perfect for activities like standing near sentry turrets for extended periods of time.";
+        name = Tt.obj_item_mod_module_stealth_ninja.Text;
+        desc = Tt.obj_item_mod_module_stealth_ninja__desc.Text;
         icon_state = "cloak_ninja";
         bumpoff = 0;
         stealth_alpha = 20;
@@ -2068,8 +2069,8 @@ public partial class obj_item_mod_module_welding
     // tg: code/modules/mod/modules/modules_engineering.dm:5
     public obj_item_mod_module_welding()
     {
-        name = Dm.text("\\improper MOD welding protection module");
-        desc = "A module installed into the visor of the suit, this projects a polarized, holographic overlay in front of the user's eyes. It's rated high enough for immunity against extremities such as spot and arc welding, solar eclipses, and handheld flashlights.";
+        name = Tt.obj_item_mod_module_welding.Text;
+        desc = Tt.obj_item_mod_module_welding__desc.Text;
         icon_state = "welding";
         complexity = 1;
         overlay_state_inactive = "module_welding";
@@ -2092,7 +2093,7 @@ public partial class obj_item_mod_module_welding_syndicate
     // tg: code/modules/mod/modules/modules_engineering.dm:30
     public obj_item_mod_module_welding_syndicate()
     {
-        name = Dm.text("\\improper MODsuit flash-protected optical suite");
+        name = Tt.obj_item_mod_module_welding_syndicate.Text;
         complexity = 0;
         removable = 0;
         overlay_state_inactive = "module_armorbooster_off";
@@ -2115,8 +2116,8 @@ public partial class obj_item_mod_module_welding_camera_vision
     // tg: code/modules/mod/modules/modules_ninja.dm:86
     public obj_item_mod_module_welding_camera_vision()
     {
-        name = Dm.text("\\improper MOD camera vision module");
-        desc = "A module installed into the suit's helmet. This specialized piece of technology is built for subterfuge, replacing the standard visor with a nanotech display; capable of displaying specialized imagery at just the right frequency to jam all known forms of camera tracking and facial recognition, as well as automatically dimming incoming flashes of light to protect the user's eyes. Become the unseen.";
+        name = Tt.obj_item_mod_module_welding_camera_vision.Text;
+        desc = Tt.obj_item_mod_module_welding_camera_vision__desc.Text;
         icon_state = "welding_camera";
         removable = 0;
         complexity = 0;
@@ -2140,8 +2141,8 @@ public partial class obj_item_mod_module_t_ray
     // tg: code/modules/mod/modules/modules_engineering.dm:62
     public obj_item_mod_module_t_ray()
     {
-        name = Dm.text("\\improper MOD t-ray scan module");
-        desc = "A module installed into the visor of the suit, allowing the user to use a pulse of terahertz radiation to essentially echolocate things beneath the floor, mostly cables and pipes. A staple of atmospherics work, and counter-smuggling work.";
+        name = Tt.obj_item_mod_module_t_ray.Text;
+        desc = Tt.obj_item_mod_module_t_ray__desc.Text;
         icon_state = "tray";
         module_type = 2;
         complexity = 1;
@@ -2168,8 +2169,8 @@ public partial class obj_item_mod_module_magboot
     // tg: code/modules/mod/modules/modules_engineering.dm:81
     public obj_item_mod_module_magboot()
     {
-        name = Dm.text("\\improper MOD magnetic stability module");
-        desc = "These are powerful electromagnets fitted into the suit's boots, allowing users both excellent traction no matter the condition indoors, and to essentially hitch a ride on the exterior of a hull. However, these basic models do not feature computerized systems to automatically toggle them on and off, so numerous users report a certain stickiness to their steps.";
+        name = Tt.obj_item_mod_module_magboot.Text;
+        desc = Tt.obj_item_mod_module_magboot__desc.Text;
         icon_state = "magnet";
         module_type = 2;
         complexity = 2;
@@ -2194,7 +2195,7 @@ public partial class obj_item_mod_module_magboot_advanced : obj_item_mod_module_
     // tg: code/modules/mod/modules/modules_engineering.dm:120
     public obj_item_mod_module_magboot_advanced()
     {
-        name = Dm.text("\\improper MOD advanced magnetic stability module");
+        name = Tt.obj_item_mod_module_magboot_advanced.Text;
         removable = 0;
         complexity = 0;
         slowdown_active = 0;
@@ -2208,8 +2209,8 @@ public partial class obj_item_mod_module_tether
     // tg: code/modules/mod/modules/modules_engineering.dm:127
     public obj_item_mod_module_tether()
     {
-        name = Dm.text("\\improper MOD emergency tether module");
-        desc = "A custom-built grappling-hook powered by a winch capable of hauling the user. While some older models of cargo-oriented grapples have capacities of a few tons, these are only capable of working in zero-gravity environments, a blessing to some Engineers.";
+        name = Tt.obj_item_mod_module_tether.Text;
+        desc = Tt.obj_item_mod_module_tether__desc.Text;
         icon_state = "tether";
         module_type = 3;
         complexity = 2;
@@ -2236,8 +2237,8 @@ public partial class obj_item_mod_module_rad_protection
     // tg: code/modules/mod/modules/modules_engineering.dm:373
     public obj_item_mod_module_rad_protection()
     {
-        name = Dm.text("\\improper MOD radiation protection module");
-        desc = "A module utilizing polymers and reflective shielding to protect the user against ionizing radiation; a common danger in space. This comes with software to notify the wearer that they're even in a radioactive area, giving a voice to an otherwise silent killer.";
+        name = Tt.obj_item_mod_module_rad_protection.Text;
+        desc = Tt.obj_item_mod_module_rad_protection__desc.Text;
         icon_state = "radshield";
         complexity = 2;
         idle_power_cost = 15.000001f;
@@ -2261,8 +2262,8 @@ public partial class obj_item_mod_module_constructor
     // tg: code/modules/mod/modules/modules_engineering.dm:416
     public obj_item_mod_module_constructor()
     {
-        name = Dm.text("\\improper MOD constructor module");
-        desc = "This module entirely occupies the wearer's forearm, notably causing conflict with advanced arm servos meant to carry crewmembers. However, it functions as an extremely advanced construction hologram scanner, as well as containing the latest engineering schematics combined with inbuilt memory to help the user build walls.";
+        name = Tt.obj_item_mod_module_constructor.Text;
+        desc = Tt.obj_item_mod_module_constructor__desc.Text;
         icon_state = "constructor";
         module_type = 1;
         complexity = 2;
@@ -2288,8 +2289,8 @@ public partial class obj_item_mod_module_headprotector
     // tg: code/modules/mod/modules/modules_engineering.dm:443
     public obj_item_mod_module_headprotector()
     {
-        name = Dm.text("\\improper MOD safety-first head protection module");
-        desc = "A series of dampening plates are installed along the back and upper areas of the helmet. These plates absorb abrupt kinetic shocks delivered to the skull. The bulk of this module prevents it from being installed in any suit that is capable of combat armor adjustments. However, the rudimentry nature of the module makes it relatively easy to install into most other suits.";
+        name = Tt.obj_item_mod_module_headprotector.Text;
+        desc = Tt.obj_item_mod_module_headprotector__desc.Text;
         icon_state = "welding";
         complexity = 1;
     }
@@ -2313,8 +2314,8 @@ public partial class obj_item_mod_module_mister
     // tg: code/modules/mod/modules/modules_engineering.dm:463
     public obj_item_mod_module_mister()
     {
-        name = Dm.text("\\improper MOD water mister module");
-        desc = "A module containing a mister, able to spray it over areas.";
+        name = Tt.obj_item_mod_module_mister.Text;
+        desc = Tt.obj_item_mod_module_mister__desc.Text;
         icon_state = "mister";
         module_type = 3;
         complexity = 2;
@@ -2339,8 +2340,8 @@ public partial class obj_item_mod_module_mister_atmos
     // tg: code/modules/mod/modules/modules_engineering.dm:482
     public obj_item_mod_module_mister_atmos()
     {
-        name = Dm.text("\\improper MOD resin mister module");
-        desc = "An atmospheric resin mister, able to fix up areas quickly.";
+        name = Tt.obj_item_mod_module_mister_atmos.Text;
+        desc = Tt.obj_item_mod_module_mister_atmos__desc.Text;
         device = typeof(obj_item_extinguisher_mini_nozzle_mod);
         volume = 250;
     }
@@ -2360,8 +2361,8 @@ public partial class obj_item_mod_module_mister_cleaner
     // tg: code/modules/mod/modules/modules_service.dm:96
     public obj_item_mod_module_mister_cleaner()
     {
-        name = Dm.text("\\improper MOD janitorial mister module");
-        desc = "A space cleaner mister, able to clean up messes quickly. Synthesizes its own supply over time (if active).";
+        name = Tt.obj_item_mod_module_mister_cleaner.Text;
+        desc = Tt.obj_item_mod_module_mister_cleaner__desc.Text;
         device = typeof(obj_item_reagent_containers_spray_mister_janitor);
         volume = 100;
         active_power_cost = 50;
@@ -2386,8 +2387,8 @@ public partial class obj_item_mod_module_jetpack
     // tg: code/modules/mod/modules/modules_general.dm:94
     public obj_item_mod_module_jetpack()
     {
-        name = Dm.text("\\improper MOD ion jetpack module");
-        desc = "A series of electric thrusters installed across the suit, this is a module highly anticipated by trainee Engineers. Rather than using gasses for combustion thrust, these jets are capable of accelerating ions using charge from the suit's charge. Some say this isn't Nakamura Engineering's first foray into jet-enabled suits.";
+        name = Tt.obj_item_mod_module_jetpack.Text;
+        desc = Tt.obj_item_mod_module_jetpack__desc.Text;
         icon_state = "jetpack";
         module_type = 2;
         complexity = 3;
@@ -2414,8 +2415,8 @@ public partial class obj_item_mod_module_jetpack_advanced : obj_item_mod_module_
     // tg: code/modules/mod/modules/modules_general.dm:177
     public obj_item_mod_module_jetpack_advanced()
     {
-        name = Dm.text("\\improper MOD advanced ion jetpack module");
-        desc = "An improvement on the previous model of electric thrusters. This one achieves higher precision and spartial stability through mounting of more jets and application of red paint.";
+        name = Tt.obj_item_mod_module_jetpack_advanced.Text;
+        desc = Tt.obj_item_mod_module_jetpack_advanced__desc.Text;
         icon_state = "jetpack_advanced";
         overlay_state_inactive = "module_jetpackadv";
         overlay_state_active = "module_jetpackadv_on";
@@ -2430,8 +2431,8 @@ public partial class obj_item_mod_module_jump_jet
     // tg: code/modules/mod/modules/modules_general.dm:190
     public obj_item_mod_module_jump_jet()
     {
-        name = Dm.text("\\improper MOD ionic jump jet module");
-        desc = "A specialised ionic thruster which provides a short but powerful boost capable of pushing against gravity, after which time it needs to recharge.";
+        name = Tt.obj_item_mod_module_jump_jet.Text;
+        desc = Tt.obj_item_mod_module_jump_jet__desc.Text;
         icon_state = "jump_jet";
         module_type = 1;
         complexity = 3;
@@ -2462,8 +2463,8 @@ public partial class obj_item_mod_module_status_readout
     // tg: code/modules/mod/modules/modules_general.dm:226
     public obj_item_mod_module_status_readout()
     {
-        name = Dm.text("\\improper MOD status readout module");
-        desc = "A once-common module, this technology unfortunately went out of fashion in the safer regions of space; and found new life in the research networks of the Periphery. This particular unit hooks into the suit's spine, capable of capturing and displaying all possible biometric data of the wearer; sleep, nutrition, fitness, fingerprints, and even useful information such as their overall health and wellness. The vitals monitor also comes with a speaker, loud enough to alert anyone nearby that someone has, in fact, died.";
+        name = Tt.obj_item_mod_module_status_readout.Text;
+        desc = Tt.obj_item_mod_module_status_readout__desc.Text;
         icon_state = "status";
         complexity = 1;
         use_energy_cost = 5;
@@ -2487,8 +2488,8 @@ public partial class obj_item_mod_module_status_readout_ninja : obj_item_mod_mod
     // tg: code/modules/mod/modules/modules_ninja.dm:814
     public obj_item_mod_module_status_readout_ninja()
     {
-        name = Dm.text("\\improper MOD Spider Clan status readout module");
-        desc = "A once-common module, this technology unfortunately went out of fashion in the safer regions of space; and, according to the extra markings on this particular unit's casing, right into the arachnid grip of the Spider Clan. Like other similar units, this one hooks into the suit's spine, and is capable of capturing and displaying all possible biometric data of the wearer; sleep, nutrition, fitness, fingerprints, and even useful information such as their overall health and wellness. This one comes with a clock that calibrates to the local system time, and an operational ID number display. The vital monitor's speaker has been removed.";
+        name = Tt.obj_item_mod_module_status_readout_ninja.Text;
+        desc = Tt.obj_item_mod_module_status_readout_ninja__desc.Text;
         display_time = 1;
         sensor_boost = 0;
         death_sound = null;
@@ -2508,8 +2509,8 @@ public partial class obj_item_mod_module_mouthhole
     // tg: code/modules/mod/modules/modules_general.dm:322
     public obj_item_mod_module_mouthhole()
     {
-        name = Dm.text("\\improper MOD eating apparatus module");
-        desc = "A favorite by Miners, this modification to the helmet utilizes a nanotechnology barrier infront of the mouth to allow eating and drinking while retaining protection and atmosphere. However, it won't free you from masks, lets pepper spray pass through and it will do nothing to improve the taste of a goliath steak.";
+        name = Tt.obj_item_mod_module_mouthhole.Text;
+        desc = Tt.obj_item_mod_module_mouthhole__desc.Text;
         icon_state = "apparatus";
         complexity = 1;
     }
@@ -2533,8 +2534,8 @@ public partial class obj_item_mod_module_emp_shield
     // tg: code/modules/mod/modules/modules_general.dm:379
     public obj_item_mod_module_emp_shield()
     {
-        name = Dm.text("\\improper MOD EMP shield module");
-        desc = "A field inhibitor installed into the suit, protecting it against feedback such as electromagnetic pulses that would otherwise damage the electronic systems of the suit or it's modules. However, it will take from the suit's power to do so.";
+        name = Tt.obj_item_mod_module_emp_shield.Text;
+        desc = Tt.obj_item_mod_module_emp_shield__desc.Text;
         icon_state = "empshield";
         complexity = 1;
         idle_power_cost = 15.000001f;
@@ -2557,8 +2558,8 @@ public partial class obj_item_mod_module_emp_shield_advanced
     // tg: code/modules/mod/modules/modules_general.dm:407
     public obj_item_mod_module_emp_shield_advanced()
     {
-        name = Dm.text("\\improper MOD advanced EMP shield module");
-        desc = "An advanced field inhibitor installed into the suit, protecting it against feedback such as electromagnetic pulses that would otherwise damage the electronic systems of the suit or electronic devices on the wearer, including augmentations. However, it will take from the suit's power to do so.";
+        name = Tt.obj_item_mod_module_emp_shield_advanced.Text;
+        desc = Tt.obj_item_mod_module_emp_shield_advanced__desc.Text;
         complexity = 2;
     }
 }
@@ -2570,8 +2571,8 @@ public partial class obj_item_mod_module_emp_shield_pulse
     // tg: code/modules/mod/modules/modules_ninja.dm:798
     public obj_item_mod_module_emp_shield_pulse()
     {
-        name = Dm.text("\\improper MOD EMP pulse module");
-        desc = "This module is normally set to activate on dramatic gestures, inverting and expanding the suit's EMP dampening shield to cause an electromagnetic pulse of its own. While this won't interfere with the wearer, it will piss off everyone around them.";
+        name = Tt.obj_item_mod_module_emp_shield_pulse.Text;
+        desc = Tt.obj_item_mod_module_emp_shield_pulse__desc.Text;
         icon_state = "emp_pulse";
         module_type = 1;
         use_energy_cost = 500;
@@ -2590,8 +2591,8 @@ public partial class obj_item_mod_module_flashlight
     // tg: code/modules/mod/modules/modules_general.dm:421
     public obj_item_mod_module_flashlight()
     {
-        name = Dm.text("\\improper MOD flashlight module");
-        desc = "A simple pair of configurable flashlights installed on the left and right sides of the helmet, useful for providing light in a variety of ranges and colors. Some survivalists prefer the color green for their illumination, for reasons unknown.";
+        name = Tt.obj_item_mod_module_flashlight.Text;
+        desc = Tt.obj_item_mod_module_flashlight__desc.Text;
         icon_state = "flashlight";
         module_type = 2;
         complexity = 1;
@@ -2621,8 +2622,8 @@ public partial class obj_item_mod_module_flashlight_darkness
     // tg: code/modules/mod/modules/modules_general.dm:493
     public obj_item_mod_module_flashlight_darkness()
     {
-        name = Dm.text("\\improper MOD flashdark module");
-        desc = "A quirky pair of configurable flashdarks installed on the sides of the helmet, useful for providing darkness at a configurable range.";
+        name = Tt.obj_item_mod_module_flashlight_darkness.Text;
+        desc = Tt.obj_item_mod_module_flashlight_darkness__desc.Text;
         light_color = "#000000";
         light_system = 2;
         light_range = 2;
@@ -2641,8 +2642,8 @@ public partial class obj_item_mod_module_dispenser
     // tg: code/modules/mod/modules/modules_general.dm:508
     public obj_item_mod_module_dispenser()
     {
-        name = Dm.text("\\improper MOD burger dispenser module");
-        desc = "A rare piece of technology reverse-engineered from a prototype found in a Donk Company vessel. This can draw incredible amounts of power from the suit's charge to create edible organic matter in the palm of the wearer's glove; however, research seemed to have entirely stopped at burgers. Notably, all attempts to get it to dispense Earl Grey tea have failed.";
+        name = Tt.obj_item_mod_module_dispenser.Text;
+        desc = Tt.obj_item_mod_module_dispenser__desc.Text;
         icon_state = "dispenser";
         module_type = 1;
         complexity = 3;
@@ -2666,8 +2667,8 @@ public partial class obj_item_mod_module_dispenser_ninja : obj_item_mod_module_d
     // tg: code/modules/mod/modules/modules_ninja.dm:120
     public obj_item_mod_module_dispenser_ninja()
     {
-        name = Dm.text("\\improper MOD ninja star dispenser module");
-        desc = "This piece of Spider Clan technology can exploit known energy-matter equivalence principles, using the nanites already hosted in the wearer's suit to transmute into monomolecular shuriken. While these lack the intense bleeding edge of conventional throwing stars, they have been set to electrify fleeing targets; and branded with the Spider Clan symbol.";
+        name = Tt.obj_item_mod_module_dispenser_ninja.Text;
+        desc = Tt.obj_item_mod_module_dispenser_ninja__desc.Text;
         dispense_type = typeof(obj_item_throwing_star_stamina_ninja);
         cooldown_time = 5;
     }
@@ -2680,8 +2681,8 @@ public partial class obj_item_mod_module_dispenser_mirage
     // tg: code/modules/mod/modules/modules_security.dm:276
     public obj_item_mod_module_dispenser_mirage()
     {
-        name = Dm.text("\\improper MOD mirage grenade dispenser module");
-        desc = "This module can create mirage grenades at the user's liking. These grenades create holographic copies of the user.";
+        name = Tt.obj_item_mod_module_dispenser_mirage.Text;
+        desc = Tt.obj_item_mod_module_dispenser_mirage__desc.Text;
         icon_state = "mirage_grenade";
         cooldown_time = 200;
         overlay_state_inactive = "module_mirage_grenade";
@@ -2703,8 +2704,8 @@ public partial class obj_item_mod_module_longfall
     // tg: code/modules/mod/modules/modules_general.dm:538
     public obj_item_mod_module_longfall()
     {
-        name = Dm.text("\\improper MOD longfall module");
-        desc = "Useful for protecting both the suit and the wearer, utilizing commonplace systems to convert the possible damage from a fall into kinetic charge, as well as internal gyroscopes to ensure the user's safe falling. Useful for mining, monorail tracks, or even skydiving!";
+        name = Tt.obj_item_mod_module_longfall.Text;
+        desc = Tt.obj_item_mod_module_longfall__desc.Text;
         icon_state = "longfall";
         complexity = 1;
         use_energy_cost = 250;
@@ -2731,8 +2732,8 @@ public partial class obj_item_mod_module_thermal_regulator
     // tg: code/modules/mod/modules/modules_general.dm:577
     public obj_item_mod_module_thermal_regulator()
     {
-        name = Dm.text("\\improper MOD thermal regulator module");
-        desc = "Advanced climate control, using an inner body glove interwoven with thousands of tiny, flexible cooling lines. This circulates coolant at various user-controlled temperatures, ensuring they're comfortable; even if they're some that like it hot.";
+        name = Tt.obj_item_mod_module_thermal_regulator.Text;
+        desc = Tt.obj_item_mod_module_thermal_regulator__desc.Text;
         icon_state = "regulator";
         module_type = 2;
         complexity = 1;
@@ -2758,8 +2759,8 @@ public partial class obj_item_mod_module_dna_lock
     // tg: code/modules/mod/modules/modules_general.dm:609
     public obj_item_mod_module_dna_lock()
     {
-        name = Dm.text("\\improper MOD DNA lock module");
-        desc = "A module which engages with the various locks and seals tied to the suit's systems, enabling it to only be worn by someone corresponding with the user's exact DNA profile; however, this incredibly sensitive module is shorted out by EMPs. Luckily, cloning has been outlawed.";
+        name = Tt.obj_item_mod_module_dna_lock.Text;
+        desc = Tt.obj_item_mod_module_dna_lock__desc.Text;
         icon_state = "dnalock";
         module_type = 1;
         complexity = 1;
@@ -2783,8 +2784,8 @@ public partial class obj_item_mod_module_dna_lock_reinforced
     // tg: code/modules/mod/modules/modules_ninja.dm:773
     public obj_item_mod_module_dna_lock_reinforced()
     {
-        name = Dm.text("\\improper MOD reinforced DNA lock module");
-        desc = "A module which engages with the various locks and seals tied to the suit's systems, enabling it to only be worn by someone corresponding with the user's exact DNA profile. Due to utilizing a skintight dampening shield, this one is entirely sealed against electromagnetic interference; it also dutifully protects the secrets of the Spider Clan from unknowing outsiders.";
+        name = Tt.obj_item_mod_module_dna_lock_reinforced.Text;
+        desc = Tt.obj_item_mod_module_dna_lock_reinforced__desc.Text;
         icon_state = "dnalock_ninja";
         use_energy_cost = 25;
     }
@@ -2797,8 +2798,8 @@ public partial class obj_item_mod_module_plasma_stabilizer
     // tg: code/modules/mod/modules/modules_general.dm:685
     public obj_item_mod_module_plasma_stabilizer()
     {
-        name = Dm.text("\\improper MOD plasma stabilizer module");
-        desc = "This system essentially forms an atmosphere of its own, within the suit, efficiently and quickly preventing oxygen from causing the user's head to burst into flame. This allows plasmamen to safely remove their helmet, allowing for easier equipping of any MODsuit-related equipment, or otherwise. The purple glass of the visor seems to be constructed for nostalgic purposes.";
+        name = Tt.obj_item_mod_module_plasma_stabilizer.Text;
+        desc = Tt.obj_item_mod_module_plasma_stabilizer__desc.Text;
         icon_state = "plasma_stabilizer";
         complexity = 1;
         idle_power_cost = 15.000001f;
@@ -2824,8 +2825,8 @@ public partial class obj_item_mod_module_hat_stabilizer
     // tg: code/modules/mod/modules/modules_general.dm:718
     public obj_item_mod_module_hat_stabilizer()
     {
-        name = Dm.text("\\improper MOD hat stabilizer module");
-        desc = "A simple set of deployable stands, directly atop one's head; these will deploy under a hat to keep it from falling off, allowing them to be worn atop the sealed helmet. You still need to take the hat off your head while the helmet deploys, though. This is a must-have for Nanotrasen Captains, enabling them to show off their authoritative hat even while in their MODsuit.";
+        name = Tt.obj_item_mod_module_hat_stabilizer.Text;
+        desc = Tt.obj_item_mod_module_hat_stabilizer__desc.Text;
         icon_state = "hat_holder";
     }
 
@@ -2845,8 +2846,8 @@ public partial class obj_item_mod_module_hat_stabilizer_syndicate : obj_item_mod
     // tg: code/modules/mod/modules/modules_general.dm:749
     public obj_item_mod_module_hat_stabilizer_syndicate()
     {
-        name = Dm.text("\\improper MOD elite hat stabilizer module");
-        desc = "A simple set of deployable stands, directly atop one's head; these will deploy under a hat to keep it from falling off, allowing them to be worn atop the sealed helmet. You still need to take the hat off your head while the helmet deploys, though. This is a must-have for Syndicate Operatives and Agents alike, enabling them to continue to style on the opposition even while in their MODsuit.";
+        name = Tt.obj_item_mod_module_hat_stabilizer_syndicate.Text;
+        desc = Tt.obj_item_mod_module_hat_stabilizer_syndicate__desc.Text;
         complexity = 0;
         removable = 0;
     }
@@ -2859,8 +2860,8 @@ public partial class obj_item_mod_module_signlang_radio
     // tg: code/modules/mod/modules/modules_general.dm:759
     public obj_item_mod_module_signlang_radio()
     {
-        name = Dm.text("\\improper MOD glove translator module");
-        desc = "A module that adds motion sensors into the suit's gloves, which works in tandem with a short-range subspace transmitter, letting the audibly impaired use sign language over comms.";
+        name = Tt.obj_item_mod_module_signlang_radio.Text;
+        desc = Tt.obj_item_mod_module_signlang_radio__desc.Text;
         icon_state = "signlang_radio";
         complexity = 1;
         idle_power_cost = 15.000001f;
@@ -2885,8 +2886,8 @@ public partial class obj_item_mod_module_joint_torsion
     // tg: code/modules/mod/modules/modules_general.dm:778
     public obj_item_mod_module_joint_torsion()
     {
-        name = Dm.text("\\improper MOD joint torsion ratchet module");
-        desc = "A compact, weak AC generator that charges the suit's internal cell through the power of deambulation. It doesn't work in zero G. More than one can be installed.";
+        name = Tt.obj_item_mod_module_joint_torsion.Text;
+        desc = Tt.obj_item_mod_module_joint_torsion__desc.Text;
         icon_state = "joint_torsion";
         complexity = 1;
     }
@@ -2912,8 +2913,8 @@ public partial class obj_item_mod_module_recycler
     // tg: code/modules/mod/modules/modules_general.dm:815
     public obj_item_mod_module_recycler()
     {
-        name = Dm.text("\\improper MOD recycler module");
-        desc = "An innovative garbage collection module that recycles gathered trash into usable material. Doesn't work on debris and some items. May recycle live ammunition. Activate on a nearby turf or storage to unload stored material.";
+        name = Tt.obj_item_mod_module_recycler.Text;
+        desc = Tt.obj_item_mod_module_recycler__desc.Text;
         icon_state = "recycler";
         module_type = 3;
         active_power_cost = 25;
@@ -2943,8 +2944,8 @@ public partial class obj_item_mod_module_recycler_donk
     // tg: code/modules/mod/modules/modules_general.dm:933
     public obj_item_mod_module_recycler_donk()
     {
-        name = Dm.text("\\improper MOD riot foam dart recycler module");
-        desc = "A mod module collects and repackages fired foam darts (and garbage) into half-sized boxes of riot foam darts. Activate on a nearby turf or storage to unload stored ammo boxes.";
+        name = Tt.obj_item_mod_module_recycler_donk.Text;
+        desc = Tt.obj_item_mod_module_recycler_donk__desc.Text;
         icon_state = "donk_recycler";
         overlay_state_inactive = "module_donk_recycler";
         overlay_state_active = "module_donk_recycler";
@@ -2966,8 +2967,8 @@ public partial class obj_item_mod_module_recycler_donk_safe : obj_item_mod_modul
     // tg: code/modules/mod/modules/modules_maint.dm:426
     public obj_item_mod_module_recycler_donk_safe()
     {
-        name = Dm.text("\\improper MOD foam dart recycler module");
-        desc = "A mod module that collects and repackages fired foam darts into half-sized ammo boxes. Activate on a nearby turf or storage to unload stored ammo boxes.";
+        name = Tt.obj_item_mod_module_recycler_donk_safe.Text;
+        desc = Tt.obj_item_mod_module_recycler_donk_safe__desc.Text;
         icon_state = "donk_safe_recycler";
         overlay_state_inactive = "module_donk_safe_recycler";
         overlay_state_active = "module_donk_safe_recycler";
@@ -2994,8 +2995,8 @@ public partial class obj_item_mod_module_fishing_glove
     // tg: code/modules/mod/modules/modules_general.dm:957
     public obj_item_mod_module_fishing_glove()
     {
-        name = Dm.text("\\improper MOD fishing glove module");
-        desc = "A MOD module that takes in an external fishing rod to enable the user to fish without having to hold one, while also making it slightly easier.";
+        name = Tt.obj_item_mod_module_fishing_glove.Text;
+        desc = Tt.obj_item_mod_module_fishing_glove__desc.Text;
         icon_state = "fishing_glove";
         complexity = 1;
         overlay_state_inactive = "fishing_glove";
@@ -3018,8 +3019,8 @@ public partial class obj_item_mod_module_shock_absorber
     // tg: code/modules/mod/modules/modules_general.dm:1031
     public obj_item_mod_module_shock_absorber()
     {
-        name = Dm.text("\\improper MOD shock absorption module");
-        desc = "A module that makes the user resistant to the knockdown and CNS disruption inflicted by Stun Batons.";
+        name = Tt.obj_item_mod_module_shock_absorber.Text;
+        desc = Tt.obj_item_mod_module_shock_absorber__desc.Text;
         icon_state = "no_baton";
         complexity = 1;
         use_energy_cost = 50;
@@ -3043,8 +3044,8 @@ public partial class obj_item_mod_module_visor
     // tg: code/modules/mod/modules/modules_visor.dm:5
     public obj_item_mod_module_visor()
     {
-        name = Dm.text("\\improper MOD visor module");
-        desc = "A heads-up display installed into the visor of the suit. They say these also let you see behind you.";
+        name = Tt.obj_item_mod_module_visor.Text;
+        desc = Tt.obj_item_mod_module_visor__desc.Text;
         module_type = 2;
         complexity = 1;
         active_power_cost = 15.000001f;
@@ -3071,8 +3072,8 @@ public partial class obj_item_mod_module_visor_rave
     // tg: code/modules/mod/modules/modules_maint.dm:108
     public obj_item_mod_module_visor_rave()
     {
-        name = Dm.text("\\improper MOD rave visor module");
-        desc = "A Super Cool Awesome Visor (SCAV), intended for modular suits.";
+        name = Tt.obj_item_mod_module_visor_rave.Text;
+        desc = Tt.obj_item_mod_module_visor_rave__desc.Text;
         icon_state = "rave_visor";
         complexity = 1;
     }
@@ -3092,8 +3093,8 @@ public partial class obj_item_mod_module_visor_medhud : obj_item_mod_module_viso
     // tg: code/modules/mod/modules/modules_visor.dm:25
     public obj_item_mod_module_visor_medhud()
     {
-        name = Dm.text("\\improper MOD medical visor module");
-        desc = "A heads-up display installed into the visor of the suit. This cross-references suit sensor data with a modern biological scanning suite, allowing the user to visualize the current health of organic lifeforms, as well as access data such as patient files in a convenient readout. They say these also let you see behind you.";
+        name = Tt.obj_item_mod_module_visor_medhud.Text;
+        desc = Tt.obj_item_mod_module_visor_medhud__desc.Text;
         icon_state = "medhud_visor";
     }
 
@@ -3113,8 +3114,8 @@ public partial class obj_item_mod_module_visor_diaghud : obj_item_mod_module_vis
     // tg: code/modules/mod/modules/modules_visor.dm:35
     public obj_item_mod_module_visor_diaghud()
     {
-        name = Dm.text("\\improper MOD diagnostic visor module");
-        desc = "A heads-up display installed into the visor of the suit. This uses a series of advanced sensors to access data from advanced machinery, exosuits, and other devices, allowing the user to visualize current power levels and integrity of such. They say these also let you see behind you.";
+        name = Tt.obj_item_mod_module_visor_diaghud.Text;
+        desc = Tt.obj_item_mod_module_visor_diaghud__desc.Text;
         icon_state = "diaghud_visor";
     }
 
@@ -3134,8 +3135,8 @@ public partial class obj_item_mod_module_visor_sechud : obj_item_mod_module_viso
     // tg: code/modules/mod/modules/modules_visor.dm:45
     public obj_item_mod_module_visor_sechud()
     {
-        name = Dm.text("\\improper MOD security visor module");
-        desc = "A heads-up display installed into the visor of the suit. This module is a heavily-retrofitted targeting system, plugged into various criminal databases to be able to view arrest records, command simple security-oriented robots, and generally know who to shoot. They say these also let you see behind you.";
+        name = Tt.obj_item_mod_module_visor_sechud.Text;
+        desc = Tt.obj_item_mod_module_visor_sechud__desc.Text;
         icon_state = "sechud_visor";
     }
 
@@ -3155,8 +3156,8 @@ public partial class obj_item_mod_module_visor_meson : obj_item_mod_module_visor
     // tg: code/modules/mod/modules/modules_visor.dm:55
     public obj_item_mod_module_visor_meson()
     {
-        name = Dm.text("\\improper MOD meson visor module");
-        desc = "A heads-up display installed into the visor of the suit. This module is based off well-loved meson scanner technology, used by construction workers and miners across the galaxy to see basic structural and terrain layouts through walls, regardless of lighting conditions. They say these also let you see behind you.";
+        name = Tt.obj_item_mod_module_visor_meson.Text;
+        desc = Tt.obj_item_mod_module_visor_meson__desc.Text;
         icon_state = "meson_visor";
     }
 
@@ -3176,8 +3177,8 @@ public partial class obj_item_mod_module_visor_thermal : obj_item_mod_module_vis
     // tg: code/modules/mod/modules/modules_visor.dm:65
     public obj_item_mod_module_visor_thermal()
     {
-        name = Dm.text("\\improper MOD thermal visor module");
-        desc = "A heads-up display installed into the visor of the suit. This uses a small IR scanner to detect and identify the thermal radiation output of objects near the user. While it can detect the heat output of even something as small as a rodent, it still produces irritating red overlay. They say these also let you see behind you.";
+        name = Tt.obj_item_mod_module_visor_thermal.Text;
+        desc = Tt.obj_item_mod_module_visor_thermal__desc.Text;
         icon_state = "thermal_visor";
     }
 
@@ -3196,8 +3197,8 @@ public partial class obj_item_mod_module_visor_night : obj_item_mod_module_visor
     // tg: code/modules/mod/modules/modules_visor.dm:74
     public obj_item_mod_module_visor_night()
     {
-        name = Dm.text("\\improper MOD night visor module");
-        desc = "A heads-up display installed into the visor of the suit. Typical for both civilian and military applications, this allows the user to perceive their surroundings while in complete darkness, enhancing the view by tenfold; yet brightening everything into a spooky green glow. They say these also let you see behind you.";
+        name = Tt.obj_item_mod_module_visor_night.Text;
+        desc = Tt.obj_item_mod_module_visor_night__desc.Text;
         icon_state = "night_visor";
     }
 
@@ -3217,8 +3218,8 @@ public partial class obj_item_mod_module_tanner
     // tg: code/modules/mod/modules/modules_maint.dm:191
     public obj_item_mod_module_tanner()
     {
-        name = Dm.text("\\improper MOD tanning module");
-        desc = "A tanning module for modular suits. Skin cancer functionality has not been ever proven, although who knows with the rumors...";
+        name = Tt.obj_item_mod_module_tanner.Text;
+        desc = Tt.obj_item_mod_module_tanner__desc.Text;
         icon_state = "tanning";
         module_type = 1;
         complexity = 1;
@@ -3246,8 +3247,8 @@ public partial class obj_item_mod_module_balloon
     // tg: code/modules/mod/modules/modules_maint.dm:213
     public obj_item_mod_module_balloon()
     {
-        name = Dm.text("\\improper MOD balloon blower module");
-        desc = "A strange module invented years ago by some ingenious mimes. It blows balloons.";
+        name = Tt.obj_item_mod_module_balloon.Text;
+        desc = Tt.obj_item_mod_module_balloon__desc.Text;
         icon_state = "bloon";
         module_type = 1;
         complexity = 1;
@@ -3271,8 +3272,8 @@ public partial class obj_item_mod_module_balloon_advanced : obj_item_mod_module_
     // tg: code/modules/mod/modules/modules_service.dm:22
     public obj_item_mod_module_balloon_advanced()
     {
-        name = Dm.text("\\improper MOD advanced balloon blower module");
-        desc = "A relatively new piece of technology developed by finest clown engineers to make long balloons and balloon animals at party-appropriate rate.";
+        name = Tt.obj_item_mod_module_balloon_advanced.Text;
+        desc = Tt.obj_item_mod_module_balloon_advanced__desc.Text;
         cooldown_time = 200;
         balloon_path = typeof(obj_item_toy_balloon_long);
         blowing_time = 150;
@@ -3288,8 +3289,8 @@ public partial class obj_item_mod_module_paper_dispenser
     // tg: code/modules/mod/modules/modules_maint.dm:237
     public obj_item_mod_module_paper_dispenser()
     {
-        name = Dm.text("\\improper MOD paper dispenser module");
-        desc = "A simple module designed by the bureaucrats of Torch Bay. It dispenses 'warm, clean, and crisp sheets of paper' onto a nearby table. Usually.";
+        name = Tt.obj_item_mod_module_paper_dispenser.Text;
+        desc = Tt.obj_item_mod_module_paper_dispenser__desc.Text;
         icon_state = "paper_maker";
         module_type = 1;
         complexity = 1;
@@ -3313,8 +3314,8 @@ public partial class obj_item_mod_module_stamp : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_maint.dm:279
     public obj_item_mod_module_stamp()
     {
-        name = Dm.text("\\improper MOD stamper module");
-        desc = "A module installed into the wrist of the suit, this functions as a high-power stamp, able to switch between accept, deny, and void modes.";
+        name = Tt.obj_item_mod_module_stamp.Text;
+        desc = Tt.obj_item_mod_module_stamp__desc.Text;
         icon_state = "stamp";
         module_type = 3;
         complexity = 1;
@@ -3342,8 +3343,8 @@ public partial class obj_item_mod_module_atrocinator
     // tg: code/modules/mod/modules/modules_maint.dm:318
     public obj_item_mod_module_atrocinator()
     {
-        name = Dm.text("\\improper MOD atrocinator module");
-        desc = "A mysterious orb that has mysterious effects when inserted in a MODsuit.";
+        name = Tt.obj_item_mod_module_atrocinator.Text;
+        desc = Tt.obj_item_mod_module_atrocinator__desc.Text;
         icon_state = "atrocinator";
         module_type = 2;
         complexity = 2;
@@ -3369,8 +3370,8 @@ public partial class obj_item_mod_module_health_analyzer
     // tg: code/modules/mod/modules/modules_medical.dm:9
     public obj_item_mod_module_health_analyzer()
     {
-        name = Dm.text("\\improper MOD health analyzer module");
-        desc = "A module installed into the glove of the suit. This is a high-tech biological scanning suite, allowing the user indepth information on the vitals and injuries of others even at a distance, all with the flick of the wrist. Data is displayed in a convenient package, but it's up to you to do something with it.";
+        name = Tt.obj_item_mod_module_health_analyzer.Text;
+        desc = Tt.obj_item_mod_module_health_analyzer__desc.Text;
         icon_state = "health";
         module_type = 3;
         complexity = 1;
@@ -3398,8 +3399,8 @@ public partial class obj_item_mod_module_quick_carry
     // tg: code/modules/mod/modules/modules_medical.dm:69
     public obj_item_mod_module_quick_carry()
     {
-        name = Dm.text("\\improper MOD quick carry module");
-        desc = "A suite of advanced servos, redirecting power from the suit's arms to help carry the wounded; or simply for fun. However, Nanotrasen has locked the module's ability to assist in hand-to-hand combat.";
+        name = Tt.obj_item_mod_module_quick_carry.Text;
+        desc = Tt.obj_item_mod_module_quick_carry__desc.Text;
         icon_state = "carry";
         complexity = 1;
         idle_power_cost = 15.000001f;
@@ -3422,7 +3423,7 @@ public partial class obj_item_mod_module_quick_carry_advanced : obj_item_mod_mod
     // tg: code/modules/mod/modules/modules_medical.dm:91
     public obj_item_mod_module_quick_carry_advanced()
     {
-        name = Dm.text("\\improper MOD advanced quick carry module");
+        name = Tt.obj_item_mod_module_quick_carry_advanced.Text;
         removable = 0;
         complexity = 0;
         quick_carry_trait = "quicker-carry";
@@ -3436,8 +3437,8 @@ public partial class obj_item_mod_module_injector : obj_item_mod_module
     // tg: code/modules/mod/modules/modules_medical.dm:98
     public obj_item_mod_module_injector()
     {
-        name = Dm.text("\\improper MOD injector module");
-        desc = "A module installed into the wrist of the suit, this functions as a high-capacity syringe, with a tip fine enough to locate the emergency injection ports on any suit of armor, penetrating it with ease. Even yours.";
+        name = Tt.obj_item_mod_module_injector.Text;
+        desc = Tt.obj_item_mod_module_injector__desc.Text;
         icon_state = "injector";
         module_type = 3;
         complexity = 1;
@@ -3466,8 +3467,8 @@ public partial class obj_item_mod_module_organizer
     // tg: code/modules/mod/modules/modules_medical.dm:132
     public obj_item_mod_module_organizer()
     {
-        name = Dm.text("\\improper MOD organizer module");
-        desc = "A device recovered from a crashed Interdyne Pharmaceuticals vessel, this module has been unearthed for better or for worse. It's an arm-mounted device utilizing technology similar to modern rapid part exchange devices, capable of instantly replacing up to 5 organs at once in surgery without the need to remove them first, even from range. It's recommended by the DeForest Medical Corporation to not inform patients it has been used.";
+        name = Tt.obj_item_mod_module_organizer.Text;
+        desc = Tt.obj_item_mod_module_organizer__desc.Text;
         icon_state = "organizer";
         module_type = 3;
         complexity = 2;
@@ -3498,8 +3499,8 @@ public partial class obj_item_mod_module_criminalcapture
     // tg: code/modules/mod/modules/modules_security.dm:190
     public obj_item_mod_module_criminalcapture()
     {
-        name = Dm.text("\\improper MOD criminal capture module");
-        desc = "The private security that had orders to take in people dead were quite happy with their space-proofed suit, but for those who wanted to bring back whomever their targets were still breathing needed a way to \"share\" the space-proofing. And thus: criminal capture! Creates a hardlight prisoner transport bag around the apprehended that has breathable atmospheric conditions.";
+        name = Tt.obj_item_mod_module_criminalcapture.Text;
+        desc = Tt.obj_item_mod_module_criminalcapture__desc.Text;
         icon_state = "criminal_capture";
         module_type = 3;
         complexity = 2;
@@ -3524,8 +3525,8 @@ public partial class obj_item_mod_module_criminalcapture_patienttransport : obj_
     // tg: code/modules/mod/modules/modules_medical.dm:222
     public obj_item_mod_module_criminalcapture_patienttransport()
     {
-        name = Dm.text("\\improper MOD patient transport module");
-        desc = "A module built into the forearm of the suit. Countless waves of mostly-lost mining teams being sent to Indecipheries and other hazardous locations have taught the DeForest Medical Company many lessons. Physical bodybags are difficult to store, hard to deploy, and even worse to keep intact in tough scenarios. Enter the hardlight transport bag. Summonable with merely a gesture, weightless, and immunized against any extreme scenario the wearer could think of, this bag is perfectly designed for transport of any body in any environment, any time.";
+        name = Tt.obj_item_mod_module_criminalcapture_patienttransport.Text;
+        desc = Tt.obj_item_mod_module_criminalcapture_patienttransport__desc.Text;
         icon_state = "patient_transport";
         bodybag_type = typeof(obj_structure_closet_body_bag_environmental_hardlight);
         capture_time = 15;
@@ -3549,8 +3550,8 @@ public partial class obj_item_mod_module_defibrillator
     // tg: code/modules/mod/modules/modules_medical.dm:237
     public obj_item_mod_module_defibrillator()
     {
-        name = Dm.text("\\improper MOD defibrillator module");
-        desc = "A module built into the gauntlets of the suit; commonly known as the 'Healing Hands' by medical professionals. The user places their palms above the patient. Onboard computers in the suit calculate the necessary voltage, and a modded targeting computer determines the best position for the user to push. Twenty five pounds of force are applied to the patient's skin. Shocks travel from the suit's gloves and counter-shock the heart, and the wearer returns to Medical a hero. Don't you even think about using it as a weapon; regulations on manufacture and software locks expressly forbid it.";
+        name = Tt.obj_item_mod_module_defibrillator.Text;
+        desc = Tt.obj_item_mod_module_defibrillator__desc.Text;
         icon_state = "defibrillator";
         module_type = 3;
         complexity = 2;
@@ -3578,8 +3579,8 @@ public partial class obj_item_mod_module_defibrillator_combat : obj_item_mod_mod
     // tg: code/modules/mod/modules/modules_medical.dm:274
     public obj_item_mod_module_defibrillator_combat()
     {
-        name = Dm.text("\\improper MOD combat defibrillator module");
-        desc = "A module built into the gauntlets of the suit; commonly known as the 'Healing Hands' by medical professionals. The user places their palms above the patient. Onboard computers in the suit calculate the necessary voltage, and a modded targeting computer determines the best position for the user to push. Twenty five pounds of force are applied to the patient's skin. Shocks travel from the suit's gloves and counter-shock the heart, and the wearer returns to Medical a hero. Interdyne Pharmaceutics marketed the domestic version of the Healing Hands as foolproof and unusable as a weapon. But when it came time to provide their operatives with usable medical equipment, they didn't hesitate to remove those in-built safeties. Operatives in the field can benefit from what they dub as 'Stun Gloves', able to apply shocks straight to a victims heart to disable them, or maybe even outright stop their heart with enough power.";
+        name = Tt.obj_item_mod_module_defibrillator_combat.Text;
+        desc = Tt.obj_item_mod_module_defibrillator_combat__desc.Text;
         complexity = 1;
         module_type = 3;
         overlay_state_inactive = "module_defibrillator_combat";
@@ -3598,8 +3599,8 @@ public partial class obj_item_mod_module_thread_ripper
     // tg: code/modules/mod/modules/modules_medical.dm:300
     public obj_item_mod_module_thread_ripper()
     {
-        name = Dm.text("\\improper MOD thread ripper module");
-        desc = "A custom-built module integrated with the suit's wrist. The thread ripper is built from recent technology dating back to the start of 2562, after an attempt by a well-known Nanotrasen researcher to expand on the rapid-tailoring technology found in Autodrobes. Rather than being capable of creating any fabric pattern under the suns, the thread ripper is capable of rapid disassembly of them. Anything from kevlar-weave, to leather, to durathread can be quickly pulled open to the wearer's specification and sewn back together, a development commonly utilized by Medical workers to obtain easy access for surgery, defibrillation, or injection of chemicals to ease patients into not worrying about their brand-name fashion being marred.";
+        name = Tt.obj_item_mod_module_thread_ripper.Text;
+        desc = Tt.obj_item_mod_module_thread_ripper__desc.Text;
         icon_state = "thread_ripper";
         module_type = 3;
         complexity = 2;
@@ -3626,8 +3627,8 @@ public partial class obj_item_mod_module_surgical_processor : obj_item_mod_modul
     // tg: code/modules/mod/modules/modules_medical.dm:381
     public obj_item_mod_module_surgical_processor()
     {
-        name = Dm.text("\\improper MOD surgical processor module");
-        desc = "A module using an onboard surgical computer which can be connected to other computers to download and perform advanced surgeries on the go.";
+        name = Tt.obj_item_mod_module_surgical_processor.Text;
+        desc = Tt.obj_item_mod_module_surgical_processor__desc.Text;
         icon_state = "surgical_processor";
         module_type = 3;
         complexity = 2;
@@ -3652,7 +3653,7 @@ public partial class obj_item_mod_module_surgical_processor_preloaded : obj_item
     // tg: code/modules/mod/modules/modules_medical.dm:398
     public obj_item_mod_module_surgical_processor_preloaded()
     {
-        desc = "A module using an onboard surgical computer which can be connected to other computers to download and perform advanced surgeries on the go. This one came pre-loaded with some advanced surgeries.";
+        desc = Tt.obj_item_mod_module_surgical_processor_preloaded__desc.Text;
         device = typeof(obj_item_surgical_processor_mod_preloaded);
     }
 }
@@ -3664,7 +3665,7 @@ public partial class obj_item_mod_module_surgical_processor_emergency : obj_item
     // tg: code/modules/mod/modules/modules_medical.dm:428
     public obj_item_mod_module_surgical_processor_emergency()
     {
-        desc = "A module using an onboard surgical computer which can be connected to other computers to download and perform advanced surgeries on the go. This one came pre-loaded with some emergency surgeries.";
+        desc = Tt.obj_item_mod_module_surgical_processor_emergency__desc.Text;
         device = typeof(obj_item_surgical_processor_mod_emergency);
     }
 }
@@ -3679,8 +3680,8 @@ public partial class obj_item_mod_module_hacker
     // tg: code/modules/mod/modules/modules_ninja.dm:179
     public obj_item_mod_module_hacker()
     {
-        name = Dm.text("\\improper MOD hacker module");
-        desc = "Built for one purpose, electronic warfare, this module is built into the hands. Using near-field communication alongside precise electro-stimulation of the wires in machines, this decker's dream is normally used to pass through doors like a phantom. It's also capable of non-precise electro-stimulation of an assassin-saboteur's opponents on disarming attacks.";
+        name = Tt.obj_item_mod_module_hacker.Text;
+        desc = Tt.obj_item_mod_module_hacker__desc.Text;
         icon_state = "hacker";
         removable = 0;
     }
@@ -3704,8 +3705,8 @@ public partial class obj_item_mod_module_weapon_recall
     // tg: code/modules/mod/modules/modules_ninja.dm:682
     public obj_item_mod_module_weapon_recall()
     {
-        name = Dm.text("\\improper MOD weapon recall module");
-        desc = "The cornerstone of a clanmember's life as a blademaster, and a module symbolizing their eternal bond with their weapon. This hooks to the micro bluespace drive inside an energy katana's handle, capable of recalling it to the user's skilled hands wherever they are. However, those that make such a bond with their weapon are cursed to fusing their existence with acts of combat, with a singular purpose; Cutting Down Their Opponent. Their hand a hand that is cutting, their body a body that is cutting, their mind, a mind that is cutting. Ranged weapons are forbidden.";
+        name = Tt.obj_item_mod_module_weapon_recall.Text;
+        desc = Tt.obj_item_mod_module_weapon_recall__desc.Text;
         icon_state = "recall";
         removable = 0;
         module_type = 1;
@@ -3731,8 +3732,8 @@ public partial class obj_item_mod_module_energy_net
     // tg: code/modules/mod/modules/modules_ninja.dm:828
     public obj_item_mod_module_energy_net()
     {
-        name = Dm.text("\\improper MOD energy net module");
-        desc = "A custom-built net-thrower. While conventional implementations of this capturing device utilize monomolecular fibers or cutting razorwire, this uses hardlight technology to deploy a trapping field capable of immobilizing even the strongest opponents.";
+        name = Tt.obj_item_mod_module_energy_net.Text;
+        desc = Tt.obj_item_mod_module_energy_net__desc.Text;
         icon_state = "energy_net";
         removable = 0;
         module_type = 3;
@@ -3760,8 +3761,8 @@ public partial class obj_item_mod_module_adrenaline_boost
     // tg: code/modules/mod/modules/modules_ninja.dm:950
     public obj_item_mod_module_adrenaline_boost()
     {
-        name = Dm.text("\\improper MOD adrenaline boost module");
-        desc = "The secrets of the Spider Clan are many. The exact specifications of their suits, the techniques they use to make every singular cut make their enemies weep with admiration, but one of their greatest mysteries is the chemical compound their assassin-saboteurs use in times of need. It's capable of clearing any fatigue whatsoever from the user, any immobilizing effect, and can even cure total paralysis. All that's known is that the fluid requires radiation to properly 'cook,' so this module demands radium to be refilled with.";
+        name = Tt.obj_item_mod_module_adrenaline_boost.Text;
+        desc = Tt.obj_item_mod_module_adrenaline_boost__desc.Text;
         icon_state = "adrenaline_boost";
         removable = 0;
         module_type = 1;
@@ -3785,8 +3786,8 @@ public partial class obj_item_mod_module_reagent_scanner
     // tg: code/modules/mod/modules/modules_science.dm:5
     public obj_item_mod_module_reagent_scanner()
     {
-        name = Dm.text("\\improper MOD reagent scanner module");
-        desc = "A module based off research-oriented Nanotrasen HUDs, this is capable of scanning the contents of containers and projecting the information in an easy-to-read format on the wearer's display. It cannot detect flavors, so that's up to you.";
+        name = Tt.obj_item_mod_module_reagent_scanner.Text;
+        desc = Tt.obj_item_mod_module_reagent_scanner__desc.Text;
         icon_state = "scanner";
         module_type = 2;
         complexity = 1;
@@ -3812,8 +3813,8 @@ public partial class obj_item_mod_module_reagent_scanner_advanced
     // tg: code/modules/mod/modules/modules_science.dm:24
     public obj_item_mod_module_reagent_scanner_advanced()
     {
-        name = Dm.text("\\improper MOD advanced reagent scanner module");
-        desc = "An advanced module with all the features of research-oriented Nanotrasen HUDs, this is capable of scanning the contents of containers and projecting the information in an easy-to-read format on the wearer's display. It also contains a research scanner and an explosion sensor that gives details on nearby explosions. No improvements have been made to allow it to detect flavors so that's still up to you.";
+        name = Tt.obj_item_mod_module_reagent_scanner_advanced.Text;
+        desc = Tt.obj_item_mod_module_reagent_scanner_advanced__desc.Text;
         complexity = 0;
         removable = 0;
     }
@@ -3829,8 +3830,8 @@ public partial class obj_item_mod_module_magnetic_harness
     // tg: code/modules/mod/modules/modules_security.dm:5
     public obj_item_mod_module_magnetic_harness()
     {
-        name = Dm.text("\\improper MOD magnetic harness module");
-        desc = "Based off old TerraGov harness kits, this magnetic harness automatically attaches dropped guns back to the wearer.";
+        name = Tt.obj_item_mod_module_magnetic_harness.Text;
+        desc = Tt.obj_item_mod_module_magnetic_harness__desc.Text;
         icon_state = "mag_harness";
         complexity = 2;
         use_energy_cost = 50;
@@ -3854,8 +3855,8 @@ public partial class obj_item_mod_module_pepper_shoulders
     // tg: code/modules/mod/modules/modules_security.dm:75
     public obj_item_mod_module_pepper_shoulders()
     {
-        name = Dm.text("\\improper MOD pepper shoulders module");
-        desc = "A module that attaches two pepper sprayers on shoulders of a MODsuit, reacting to touch with a spray around the user.";
+        name = Tt.obj_item_mod_module_pepper_shoulders.Text;
+        desc = Tt.obj_item_mod_module_pepper_shoulders__desc.Text;
         icon_state = "pepper_shoulder";
         module_type = 1;
         complexity = 1;
@@ -3883,8 +3884,8 @@ public partial class obj_item_mod_module_holster
     // tg: code/modules/mod/modules/modules_security.dm:109
     public obj_item_mod_module_holster()
     {
-        name = Dm.text("\\improper MOD holster module");
-        desc = "Based off typical storage compartments, this system allows the suit to holster a standard firearm across its surface and allow for extremely quick retrieval. While some users prefer the chest, others the forearm for quick deployment, some law enforcement prefer the holster to extend from the thigh.";
+        name = Tt.obj_item_mod_module_holster.Text;
+        desc = Tt.obj_item_mod_module_holster__desc.Text;
         icon_state = "holster";
         module_type = 1;
         complexity = 2;
@@ -3910,8 +3911,8 @@ public partial class obj_item_mod_module_megaphone
     // tg: code/modules/mod/modules/modules_security.dm:159
     public obj_item_mod_module_megaphone()
     {
-        name = Dm.text("\\improper MOD megaphone module");
-        desc = "A microchip megaphone linked to a MODsuit, for very important purposes, like: loudness.";
+        name = Tt.obj_item_mod_module_megaphone.Text;
+        desc = Tt.obj_item_mod_module_megaphone__desc.Text;
         icon_state = "megaphone";
         module_type = 2;
         complexity = 1;
@@ -3943,8 +3944,8 @@ public partial class obj_item_mod_module_projectile_dampener
     // tg: code/modules/mod/modules/modules_security.dm:311
     public obj_item_mod_module_projectile_dampener()
     {
-        name = Dm.text("\\improper MOD projectile dampener module");
-        desc = "Using technology from peaceborgs, this module weakens all projectiles in nearby range.";
+        name = Tt.obj_item_mod_module_projectile_dampener.Text;
+        desc = Tt.obj_item_mod_module_projectile_dampener__desc.Text;
         icon_state = "projectile_dampener";
         module_type = 2;
         complexity = 3;
@@ -3977,8 +3978,8 @@ public partial class obj_item_mod_module_active_sonar
     // tg: code/modules/mod/modules/modules_security.dm:350
     public obj_item_mod_module_active_sonar()
     {
-        name = Dm.text("\\improper MOD active sonar");
-        desc = "Ancient tech from the 20th century, this module uses sonic waves to detect living creatures within the user's radius. Its basic function slowly scans around the user for any bio-signatures, however it can be overclocked to scan everywhere at once.Its loud ping is much harder to hide in an indoor station than in the outdoor operations it was designed for.";
+        name = Tt.obj_item_mod_module_active_sonar.Text;
+        desc = Tt.obj_item_mod_module_active_sonar__desc.Text;
         icon_state = "active_sonar";
         module_type = 1;
         idle_power_cost = 25;
@@ -4008,8 +4009,8 @@ public partial class obj_item_mod_module_shooting_assistant
     // tg: code/modules/mod/modules/modules_security.dm:467
     public obj_item_mod_module_shooting_assistant()
     {
-        name = Dm.text("\\improper MOD shooting assistant module");
-        desc = "A botched prototype meant to boost the TGMC crayon eaters' ability with firearms. It has only two modes available in its configurations: 'Quick Fire Stormtrooper' and 'Slow Ricochet Sharpshooter', both incompatible with dual wielding firearms.";
+        name = Tt.obj_item_mod_module_shooting_assistant.Text;
+        desc = Tt.obj_item_mod_module_shooting_assistant__desc.Text;
         icon_state = "shooting_assistant";
         module_type = 0;
         complexity = 3;
@@ -4032,8 +4033,8 @@ public partial class obj_item_mod_module_shove_blocker
     // tg: code/modules/mod/modules/modules_security.dm:572
     public obj_item_mod_module_shove_blocker()
     {
-        name = Dm.text("\\improper MOD bulwark module");
-        desc = "Layers upon layers of shock dampening plates, just to stop you from getting shoved into a wall by an angry mob.";
+        name = Tt.obj_item_mod_module_shove_blocker.Text;
+        desc = Tt.obj_item_mod_module_shove_blocker__desc.Text;
         icon_state = "bulwark";
         complexity = 3;
     }
@@ -4054,8 +4055,8 @@ public partial class obj_item_mod_module_shove_blocker_locked : obj_item_mod_mod
     // tg: code/modules/mod/modules/modules_security.dm:586
     public obj_item_mod_module_shove_blocker_locked()
     {
-        name = "superglued MOD bulwark module";
-        desc = "Layers upon layers of shock dampening plates, just to stop you from getting shoved into a wall by an angry mob. Good luck removing this one.";
+        name = Tt.obj_item_mod_module_shove_blocker_locked.Text;
+        desc = Tt.obj_item_mod_module_shove_blocker_locked__desc.Text;
         removable = 0;
         complexity = 0;
     }
@@ -4068,8 +4069,8 @@ public partial class obj_item_mod_module_quick_cuff
     // tg: code/modules/mod/modules/modules_security.dm:592
     public obj_item_mod_module_quick_cuff()
     {
-        name = Dm.text("\\improper MOD restraint assist module");
-        desc = "Enhanced gauntlet grip pads that help with placing individuals in restraints more quickly. Doesn't look like they'll come off.";
+        name = Tt.obj_item_mod_module_quick_cuff.Text;
+        desc = Tt.obj_item_mod_module_quick_cuff__desc.Text;
         removable = 0;
         complexity = 0;
     }
@@ -4089,8 +4090,8 @@ public partial class obj_item_mod_module_bikehorn
     // tg: code/modules/mod/modules/modules_service.dm:5
     public obj_item_mod_module_bikehorn()
     {
-        name = Dm.text("\\improper MOD bike horn module");
-        desc = "A shoulder-mounted piece of heavy sonic artillery, this module uses the finest femto-manipulator technology to precisely deliver an almost lethal squeeze to... a bike horn, producing a significantly memorable sound.";
+        name = Tt.obj_item_mod_module_bikehorn.Text;
+        desc = Tt.obj_item_mod_module_bikehorn__desc.Text;
         icon_state = "bikehorn";
         module_type = 1;
         complexity = 1;
@@ -4114,8 +4115,8 @@ public partial class obj_item_mod_module_microwave_beam
     // tg: code/modules/mod/modules/modules_service.dm:31
     public obj_item_mod_module_microwave_beam()
     {
-        name = Dm.text("\\improper MOD microwave beam module");
-        desc = "An oddly domestic device, this module is installed into the user's palm, hooking up with culinary scanners located in the helmet to blast food with precise microwave radiation, allowing them to cook food from a distance, with the greatest of ease. Not recommended for use against grapes.";
+        name = Tt.obj_item_mod_module_microwave_beam.Text;
+        desc = Tt.obj_item_mod_module_microwave_beam__desc.Text;
         icon_state = "microwave_beam";
         module_type = 3;
         complexity = 1;
@@ -4140,8 +4141,8 @@ public partial class obj_item_mod_module_waddle
     // tg: code/modules/mod/modules/modules_service.dm:65
     public obj_item_mod_module_waddle()
     {
-        name = Dm.text("\\improper MOD waddle module");
-        desc = "Some of the most primitive technology in use by Honk Co. This module works off an automatic intention system, utilizing its sensitivity to the pilot's often-limited brainwaves to directly read their next step, affecting the boots they're installed in. Employing a twin-linked gravitonic drive to create miniaturized etheric blasts of space-time beneath the user's feet, this enables them to... to waddle around, bouncing to and fro with a pep in their step.";
+        name = Tt.obj_item_mod_module_waddle.Text;
+        desc = Tt.obj_item_mod_module_waddle__desc.Text;
         icon_state = "waddle";
         complexity = 1;
         idle_power_cost = 10;
@@ -4164,8 +4165,8 @@ public partial class obj_item_mod_module_selfcleaner
     // tg: code/modules/mod/modules/modules_service.dm:114
     public obj_item_mod_module_selfcleaner()
     {
-        name = Dm.text("\\improper MOD perfumer module");
-        desc = "A small spray to clean oneself up. Has a pleasant scent.";
+        name = Tt.obj_item_mod_module_selfcleaner.Text;
+        desc = Tt.obj_item_mod_module_selfcleaner__desc.Text;
         icon_state = "cleaner";
         module_type = 1;
         use_energy_cost = 250;
@@ -4188,8 +4189,8 @@ public partial class obj_item_mod_module_gps
     // tg: code/modules/mod/modules/modules_supply.dm:5
     public obj_item_mod_module_gps()
     {
-        name = Dm.text("\\improper MOD internal GPS module");
-        desc = "This module uses common Nanotrasen technology to calculate the user's position anywhere in space, down to the exact coordinates. This information is fed to a central database viewable from the device itself, though using it to help people is up to you.";
+        name = Tt.obj_item_mod_module_gps.Text;
+        desc = Tt.obj_item_mod_module_gps__desc.Text;
         icon_state = "gps";
         module_type = 1;
         complexity = 1;
@@ -4220,8 +4221,8 @@ public partial class obj_item_mod_module_clamp
     // tg: code/modules/mod/modules/modules_supply.dm:27
     public obj_item_mod_module_clamp()
     {
-        name = Dm.text("\\improper MOD hydraulic clamp module");
-        desc = "A series of actuators installed into both arms of the suit, boasting a lifting capacity of almost a ton. However, this design has been locked by Nanotrasen to be primarily utilized for lifting various crates. A lot of people would say that loading cargo is a dull job, but you could not disagree more.";
+        name = Tt.obj_item_mod_module_clamp.Text;
+        desc = Tt.obj_item_mod_module_clamp__desc.Text;
         icon_state = "clamp";
         module_type = 3;
         complexity = 3;
@@ -4249,7 +4250,7 @@ public partial class obj_item_mod_module_clamp_loader : obj_item_mod_module_clam
     // tg: code/modules/mod/modules/modules_supply.dm:120
     public obj_item_mod_module_clamp_loader()
     {
-        name = Dm.text("\\improper MOD loader hydraulic clamp module");
+        name = Tt.obj_item_mod_module_clamp_loader.Text;
         icon_state = "clamp_loader";
         complexity = 0;
         removable = 0;
@@ -4280,8 +4281,8 @@ public partial class obj_item_mod_module_drill
     // tg: code/modules/mod/modules/modules_supply.dm:133
     public obj_item_mod_module_drill()
     {
-        name = Dm.text("\\improper MOD drill module");
-        desc = "An arm-mounted drill, typically extending over the user's hand. While useful for drilling through rock, your drill is surely the one that both pierces and creates the heavens. Integrates with mining MODs' sphere transformation module, changing it from a mere traversal tool to high-powered excavation unit.";
+        name = Tt.obj_item_mod_module_drill.Text;
+        desc = Tt.obj_item_mod_module_drill__desc.Text;
         icon_state = "drill";
         module_type = 3;
         complexity = 1;
@@ -4310,8 +4311,8 @@ public partial class obj_item_mod_module_orebag
     // tg: code/modules/mod/modules/modules_supply.dm:249
     public obj_item_mod_module_orebag()
     {
-        name = Dm.text("\\improper MOD ore bag module");
-        desc = "An integrated ore storage system installed into the suit, this utilizes precise electromagnets and storage compartments to automatically collect and deposit ore. It's recommended by Nakamura Engineering to actually deposit that ore at local refineries.";
+        name = Tt.obj_item_mod_module_orebag.Text;
+        desc = Tt.obj_item_mod_module_orebag__desc.Text;
         icon_state = "ore";
         module_type = 1;
         complexity = 1;
@@ -4340,8 +4341,8 @@ public partial class obj_item_mod_module_hydraulic
     // tg: code/modules/mod/modules/modules_supply.dm:322
     public obj_item_mod_module_hydraulic()
     {
-        name = Dm.text("\\improper MOD loader hydraulic arms module");
-        desc = "A pair of powerful hydraulic arms installed in a MODsuit.";
+        name = Tt.obj_item_mod_module_hydraulic.Text;
+        desc = Tt.obj_item_mod_module_hydraulic__desc.Text;
         icon_state = "launch_loader";
         module_type = 3;
         removable = 0;
@@ -4370,8 +4371,8 @@ public partial class obj_item_mod_module_disposal_connector
     // tg: code/modules/mod/modules/modules_supply.dm:375
     public obj_item_mod_module_disposal_connector()
     {
-        name = Dm.text("\\improper MOD disposal selector module");
-        desc = "A module that connects to the disposal pipeline, causing the user to go into their config selected disposal. Only seems to work when the suit is on.";
+        name = Tt.obj_item_mod_module_disposal_connector.Text;
+        desc = Tt.obj_item_mod_module_disposal_connector__desc.Text;
         icon_state = "disposal";
         complexity = 2;
         idle_power_cost = 15.000001f;
@@ -4393,8 +4394,8 @@ public partial class obj_item_mod_module_magnet
     // tg: code/modules/mod/modules/modules_supply.dm:413
     public obj_item_mod_module_magnet()
     {
-        name = Dm.text("\\improper MOD loader hydraulic magnet module");
-        desc = "A powerful hydraulic electromagnet able to launch crates and lockers towards the user, and keep 'em attached.";
+        name = Tt.obj_item_mod_module_magnet.Text;
+        desc = Tt.obj_item_mod_module_magnet__desc.Text;
         icon_state = "magnet_loader";
         module_type = 3;
         removable = 0;
@@ -4425,8 +4426,8 @@ public partial class obj_item_mod_module_ash_accretion
     // tg: code/modules/mod/modules/modules_supply.dm:467
     public obj_item_mod_module_ash_accretion()
     {
-        name = Dm.text("\\improper MOD ash accretion module");
-        desc = "A module that collects ash from the terrain, covering the suit in a protective layer, this layer is lost when moving across standard terrain.";
+        name = Tt.obj_item_mod_module_ash_accretion.Text;
+        desc = Tt.obj_item_mod_module_ash_accretion__desc.Text;
         icon_state = "ash_accretion";
         removable = 0;
         overlay_state_inactive = "module_ash";
@@ -4455,8 +4456,8 @@ public partial class obj_item_mod_module_sphere_transform
     // tg: code/modules/mod/modules/modules_supply.dm:588
     public obj_item_mod_module_sphere_transform()
     {
-        name = Dm.text("\\improper MOD sphere transform module");
-        desc = "A module able to move the suit's parts around, turning it and the user into a sphere. If the modsuit is insulated with bileworm skin, the user will be protected from lava while active. The sphere can move quickly, even through lava, and launch mining micromissiles to decimate terrain and fauna alike.";
+        name = Tt.obj_item_mod_module_sphere_transform.Text;
+        desc = Tt.obj_item_mod_module_sphere_transform__desc.Text;
         icon_state = "sphere";
         module_type = 3;
         removable = 0;
@@ -4484,8 +4485,8 @@ public partial class obj_item_mod_module_candela_spool
     // tg: code/modules/mod/modules/modules_supply.dm:797
     public obj_item_mod_module_candela_spool()
     {
-        name = Dm.text("\\improper MOD \"Candela\" beacon spool module");
-        desc = "A set of tethers and connectors, capable of automatically deploying \"Candela\" beacons from within a MODsuit.";
+        name = Tt.obj_item_mod_module_candela_spool.Text;
+        desc = Tt.obj_item_mod_module_candela_spool__desc.Text;
         icon_state = "candela_spool";
         module_type = 3;
         use_energy_cost = 50;
@@ -4511,8 +4512,8 @@ public partial class obj_item_mod_module_eradication_lock
     // tg: code/modules/mod/modules/modules_timeline.dm:8
     public obj_item_mod_module_eradication_lock()
     {
-        name = Dm.text("\\improper MOD eradication lock module");
-        desc = "A module which remembers the original owner of the suit, even alternate universe versions. When a non-owner enters, the eradication lock will begin eradicating the suit from the timeline... with the intruder inside. Not the way you want to go, so it turns out to be a good deterrent.";
+        name = Tt.obj_item_mod_module_eradication_lock.Text;
+        desc = Tt.obj_item_mod_module_eradication_lock__desc.Text;
         icon_state = "eradicationlock";
         module_type = 1;
         removable = 0;
@@ -4535,8 +4536,8 @@ public partial class obj_item_mod_module_rewinder
     // tg: code/modules/mod/modules/modules_timeline.dm:60
     public obj_item_mod_module_rewinder()
     {
-        name = Dm.text("\\improper MOD rewinder module");
-        desc = "A module that can pull the user back through time given an anchor point to pull to. Very useful tool to get the job done, but keep in mind the suit locks for safety reasons while preparing a rewind.";
+        name = Tt.obj_item_mod_module_rewinder.Text;
+        desc = Tt.obj_item_mod_module_rewinder__desc.Text;
         icon_state = "rewinder";
         module_type = 1;
         removable = 0;
@@ -4562,8 +4563,8 @@ public partial class obj_item_mod_module_timestopper
     // tg: code/modules/mod/modules/modules_timeline.dm:102
     public obj_item_mod_module_timestopper()
     {
-        name = Dm.text("\\improper MOD timestopper module");
-        desc = "A module that can halt time in a small radius around the user... for as long as they want! Great for monologues or lunch breaks. Keep in mind moving will end the stop, and the module has a hefty cooldown period to avoid reality errors.";
+        name = Tt.obj_item_mod_module_timestopper.Text;
+        desc = Tt.obj_item_mod_module_timestopper__desc.Text;
         icon_state = "timestop";
         module_type = 1;
         removable = 0;
@@ -4589,8 +4590,8 @@ public partial class obj_item_mod_module_timeline_jumper
     // tg: code/modules/mod/modules/modules_timeline.dm:152
     public obj_item_mod_module_timeline_jumper()
     {
-        name = Dm.text("\\improper MOD timeline jumper module");
-        desc = "A module used to traverse timelines, phasing the user in and out of the stream of events.";
+        name = Tt.obj_item_mod_module_timeline_jumper.Text;
+        desc = Tt.obj_item_mod_module_timeline_jumper__desc.Text;
         icon_state = "timeline_jumper";
         module_type = 1;
         removable = 0;
@@ -4618,8 +4619,8 @@ public partial class obj_item_mod_module_tem
     // tg: code/modules/mod/modules/modules_timeline.dm:204
     public obj_item_mod_module_tem()
     {
-        name = Dm.text("\\improper MOD timestream eradication module");
-        desc = "The correction device of a fourth dimensional group outside time itself used to change the destination of a timeline. this device is capable of wiping a being from the timestream. They never are, they never were, they never will be.";
+        name = Tt.obj_item_mod_module_tem.Text;
+        desc = Tt.obj_item_mod_module_tem__desc.Text;
         icon_state = "chronogun";
         module_type = 3;
         removable = 0;
@@ -4643,8 +4644,8 @@ public partial class obj_item_mod_module_night
     // tg: code/modules/mod/modules/modules_visor.dm:83
     public obj_item_mod_module_night()
     {
-        name = Dm.text("\\improper MOD night vision module");
-        desc = "A heads-up display installed into the visor of the suit. Typical for both civilian and military applications, this allows the user to perceive their surroundings while in complete darkness, enhancing the view by tenfold; yet brightening everything into a spooky green glow. They say these also let you see behind you. These ones are a special version which remain compatible with the other visor modules.";
+        name = Tt.obj_item_mod_module_night.Text;
+        desc = Tt.obj_item_mod_module_night__desc.Text;
         icon_state = "night_visor";
         active_power_cost = 5;
         complexity = 0;
@@ -4671,8 +4672,8 @@ public partial class obj_item_mod_module_circuit
     // tg: code/modules/wiremod/shell/module.dm:2
     public obj_item_mod_module_circuit()
     {
-        name = Dm.text("\\improper MOD circuit adapter module");
-        desc = "A module shell that allows a circuit to be inserted into, and interface with, a MODsuit.";
+        name = Tt.obj_item_mod_module_circuit.Text;
+        desc = Tt.obj_item_mod_module_circuit__desc.Text;
         module_type = 1;
         complexity = 1;
         idle_power_cost = 25;
@@ -4698,8 +4699,8 @@ public partial class obj_item_mod_ai_minicard
     // tg: code/modules/mod/mod_ai.dm:169
     public obj_item_mod_ai_minicard()
     {
-        name = "AI mini-card";
-        desc = "A small card designed to eject dead AIs. You could use an intellicard to recover it.";
+        name = Tt.obj_item_mod_ai_minicard.Text;
+        desc = Tt.obj_item_mod_ai_minicard__desc.Text;
         icon = Dm.resource("icons/obj/aicards.dmi");
         icon_state = "minicard";
     }
@@ -4712,7 +4713,7 @@ public partial class obj_item_mod_construction : obj_item_mod
     // tg: code/modules/mod/mod_construction.dm:2
     public obj_item_mod_construction()
     {
-        desc = "A part used in MOD construction.";
+        desc = Tt.obj_item_mod_construction__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_construction.dmi");
         inhand_icon_state = "rack_parts";
     }
@@ -4725,7 +4726,7 @@ public partial class obj_item_mod_construction_helmet
     // tg: code/modules/mod/mod_construction.dm:7
     public obj_item_mod_construction_helmet()
     {
-        name = Dm.text("\\improper MOD helmet");
+        name = Tt.obj_item_mod_construction_helmet.Text;
         icon_state = "helmet";
     }
 
@@ -4744,7 +4745,7 @@ public partial class obj_item_mod_construction_chestplate
     // tg: code/modules/mod/mod_construction.dm:16
     public obj_item_mod_construction_chestplate()
     {
-        name = Dm.text("\\improper MOD chestplate");
+        name = Tt.obj_item_mod_construction_chestplate.Text;
         icon_state = "chestplate";
     }
 
@@ -4763,7 +4764,7 @@ public partial class obj_item_mod_construction_gauntlets
     // tg: code/modules/mod/mod_construction.dm:25
     public obj_item_mod_construction_gauntlets()
     {
-        name = Dm.text("\\improper MOD gauntlets");
+        name = Tt.obj_item_mod_construction_gauntlets.Text;
         icon_state = "gauntlets";
     }
 
@@ -4782,7 +4783,7 @@ public partial class obj_item_mod_construction_boots
     // tg: code/modules/mod/mod_construction.dm:34
     public obj_item_mod_construction_boots()
     {
-        name = Dm.text("\\improper MOD boots");
+        name = Tt.obj_item_mod_construction_boots.Text;
         icon_state = "boots";
     }
 
@@ -4801,9 +4802,9 @@ public partial class obj_item_mod_construction_broken_core
     // tg: code/modules/mod/mod_construction.dm:43
     public obj_item_mod_construction_broken_core()
     {
-        name = "broken MOD core";
+        name = Tt.obj_item_mod_construction_broken_core.Text;
         icon_state = "mod-core";
-        desc = "An internal power source for a Modular Outerwear Device. You don't seem to be able to source any power from this one, though.";
+        desc = Tt.obj_item_mod_construction_broken_core__desc.Text;
     }
 }
 
@@ -4814,9 +4815,9 @@ public partial class obj_item_mod_construction_lavalandcore
     // tg: code/modules/mod/mod_construction.dm:61
     public obj_item_mod_construction_lavalandcore()
     {
-        name = "plasma flower";
+        name = Tt.obj_item_mod_construction_lavalandcore.Text;
         icon_state = "plasma-flower";
-        desc = "A strange flower from the desolate wastes of lavaland. It pulses with a bright purple glow.  Its shape is remarkably similar to that of a MOD core.";
+        desc = Tt.obj_item_mod_construction_lavalandcore__desc.Text;
         light_system = 2;
         light_color = "#cc00cc";
         light_range = 2.5f;
@@ -4833,8 +4834,8 @@ public partial class obj_item_mod_construction_plating
     // tg: code/modules/mod/mod_construction.dm:91
     public obj_item_mod_construction_plating()
     {
-        name = Dm.text("\\improper MOD external plating");
-        desc = "External plating used to finish a MOD control unit.";
+        name = Tt.obj_item_mod_construction_plating.Text;
+        desc = Tt.obj_item_mod_construction_plating__desc.Text;
         icon_state = "standard-plating";
     }
 
@@ -4979,9 +4980,9 @@ public partial class obj_item_mod_construction_shell
     // tg: code/modules/mod/mod_construction.dm:142
     public obj_item_mod_construction_shell()
     {
-        name = Dm.text("\\improper MOD shell");
+        name = Tt.obj_item_mod_construction_shell.Text;
         icon_state = "mod-construction_start";
-        desc = "A MOD shell.";
+        desc = Tt.obj_item_mod_construction_shell__desc.Text;
     }
 
     // tg: code/modules/mod/mod_construction.dm:145
@@ -5001,8 +5002,8 @@ public partial class obj_item_mod_core
     // tg: code/modules/mod/mod_core.dm:2
     public obj_item_mod_core()
     {
-        name = Dm.text("\\improper MOD core");
-        desc = "A non-functional MOD core. Inform the admins if you see this.";
+        name = Tt.obj_item_mod_core.Text;
+        desc = Tt.obj_item_mod_core__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_construction.dmi");
         icon_state = "mod-core";
         inhand_icon_state = "electronic";
@@ -5025,9 +5026,9 @@ public partial class obj_item_mod_core_infinite
     // tg: code/modules/mod/mod_core.dm:69
     public obj_item_mod_core_infinite()
     {
-        name = Dm.text("\\improper MOD infinite core");
+        name = Tt.obj_item_mod_core_infinite.Text;
         icon_state = "mod-core-infinite";
-        desc = "A fusion core using the rare Fixium to sustain enough energy for the lifetime of the MOD's user. This might be because of the slowly killing poison inside, but those are just rumors.";
+        desc = Tt.obj_item_mod_core_infinite__desc.Text;
     }
 }
 
@@ -5040,9 +5041,9 @@ public partial class obj_item_mod_core_standard
     // tg: code/modules/mod/mod_core.dm:102
     public obj_item_mod_core_standard()
     {
-        name = Dm.text("\\improper MOD standard core");
+        name = Tt.obj_item_mod_core_standard.Text;
         icon_state = "mod-core-standard";
-        desc = "Growing in the most lush, fertile areas of the planet Sprout, there is a crystal known as the Heartbloom. These rare, organic piezoelectric crystals are of incredible cultural significance to the artist castes of the Ethereals, owing to their appearance; which is exactly similar to that of an Ethereal's heart.\nWhich one you have in your suit is unclear, but either way, it's been repurposed to be an internal power source for a Modular Outerwear Device.";
+        desc = Tt.obj_item_mod_core_standard__desc.Text;
     }
 }
 
@@ -5055,9 +5056,9 @@ public partial class obj_item_mod_core_ethereal
     // tg: code/modules/mod/mod_core.dm:298
     public obj_item_mod_core_ethereal()
     {
-        name = Dm.text("\\improper MOD ethereal core");
+        name = Tt.obj_item_mod_core_ethereal.Text;
         icon_state = "mod-core-ethereal";
-        desc = "A reverse engineered core of a Modular Outerwear Device. Using natural liquid electricity from Ethereals, preventing the need to use external sources to convert electric charge. As the suits are naturally charged by liquid electricity, this core makes it much more efficient, running all soft, hard, and wetware with several times less energy usage.";
+        desc = Tt.obj_item_mod_core_ethereal__desc.Text;
     }
 
     // tg: code/modules/mod/mod_core.dm:305
@@ -5079,9 +5080,9 @@ public partial class obj_item_mod_core_plasma
     // tg: code/modules/mod/mod_core.dm:363
     public obj_item_mod_core_plasma()
     {
-        name = Dm.text("\\improper MOD plasma core");
+        name = Tt.obj_item_mod_core_plasma.Text;
         icon_state = "mod-core-plasma";
-        desc = "Nanotrasen's attempt at capitalizing on their plasma research. These plasma cores are refueled through plasma fuel, allowing for easy continued use by their mining squads.";
+        desc = Tt.obj_item_mod_core_plasma__desc.Text;
     }
 
     // tg: code/modules/mod/mod_core.dm:372
@@ -5101,9 +5102,9 @@ public partial class obj_item_mod_core_plasma_lavaland
     // tg: code/modules/mod/mod_core.dm:448
     public obj_item_mod_core_plasma_lavaland()
     {
-        name = Dm.text("\\improper MOD plasma flower core");
+        name = Tt.obj_item_mod_core_plasma_lavaland.Text;
         icon_state = "mod-core-plasma-flower";
-        desc = "A strange flower from the desolate wastes of lavaland. It pulses with a strange purple glow.  The wires coming out of it could be hooked into a MODsuit.";
+        desc = Tt.obj_item_mod_core_plasma_lavaland__desc.Text;
         light_system = 2;
         light_color = "#cc00cc";
         light_range = 2.5f;
@@ -5123,8 +5124,8 @@ public partial class obj_item_mod_core_soul
     // tg: code/modules/mod/mod_core.dm:502
     public obj_item_mod_core_soul()
     {
-        name = Dm.text("\\improper MOD soul shard core");
-        desc = "A soul shard haphazardly jammed into a hand-crafted MOD core frame.";
+        name = Tt.obj_item_mod_core_soul.Text;
+        desc = Tt.obj_item_mod_core_soul__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/mod/core/soul";
         post_init_icon_state = "mod-core-soul";
@@ -5157,8 +5158,8 @@ public partial class obj_item_mod_core_candela
     // tg: code/modules/mod/mod_core.dm:659
     public obj_item_mod_core_candela()
     {
-        name = Dm.text("\\improper MOD luminetworked core");
-        desc = "A light, low-capacity networked MOD core capable of recharging from the \"Candela\" navigation network, offering a consistent supply of power for forward-operating miners.";
+        name = Tt.obj_item_mod_core_candela.Text;
+        desc = Tt.obj_item_mod_core_candela__desc.Text;
         icon_state = "mod-core-candela";
     }
 
@@ -5181,8 +5182,8 @@ public partial class obj_item_mod_paint
     // tg: code/modules/mod/mod_paint.dm:9
     public obj_item_mod_paint()
     {
-        name = "MOD paint kit";
-        desc = "This kit will repaint your MODsuit to something unique.";
+        name = Tt.obj_item_mod_paint.Text;
+        desc = Tt.obj_item_mod_paint__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_construction.dmi");
         icon_state = "paintkit";
     }
@@ -5204,8 +5205,8 @@ public partial class obj_item_mod_skin_applier
     // tg: code/modules/mod/mod_paint.dm:143
     public obj_item_mod_skin_applier()
     {
-        name = Dm.text("\\improper MOD skin applier");
-        desc = "This one-use skin applier will add a skin to MODsuits of a specific type. Must be used on an inactive control unit.";
+        name = Tt.obj_item_mod_skin_applier.Text;
+        desc = Tt.obj_item_mod_skin_applier__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_construction.dmi");
         icon_state = "skinapplier";
     }
@@ -5218,7 +5219,7 @@ public partial class obj_item_mod_skin_applier_honkerative
     // tg: code/modules/mod/mod_paint.dm:169
     public obj_item_mod_skin_applier_honkerative()
     {
-        desc = "This one-use skin applier will add a skin to MODsuits of a specific type. Must be used on an inactive control unit. Additionally, this kit attempts to install a waddling module. Honk!";
+        desc = Tt.obj_item_mod_skin_applier_honkerative__desc.Text;
         skin = "honkerative";
     }
 }

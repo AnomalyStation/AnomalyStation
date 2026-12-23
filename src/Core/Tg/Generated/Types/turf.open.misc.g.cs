@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_turf_open_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,8 +17,8 @@ public partial class turf_open_misc
     // tg: code/game/turfs/open/misc.dm:5
     public turf_open_misc()
     {
-        name = "coder/mapper fucked up";
-        desc = "report on GitHub please";
+        name = Tt.turf_open_misc.Text;
+        desc = Tt.turf_open_misc__desc.Text;
         flags_1 = 2052;
         turf_flags = 96;
         footstep = "floor";
@@ -44,11 +45,11 @@ public partial class turf_open_misc_ashplanet
     {
         icon = Dm.resource("icons/turf/mining.dmi");
         gender = "plural";
-        name = "ash";
+        name = Tt.turf_open_misc_ashplanet.Text;
         icon_state = "ash";
         base_icon_state = "ash";
         smoothing_flags = 9;
-        desc = "The ground is covered in volcanic ash.";
+        desc = Tt.turf_open_misc_ashplanet__desc.Text;
         baseturfs = typeof(turf_open_misc_ashplanet_wateryrock);
         initial_gas_mix = "LAVALAND_ATMOS";
         planetary_atmos = 1;
@@ -83,7 +84,7 @@ public partial class turf_open_misc_ashplanet_rocky : turf_open_misc_ashplanet
     public turf_open_misc_ashplanet_rocky()
     {
         gender = "plural";
-        name = "rocky ground";
+        name = Tt.turf_open_misc_ashplanet_rocky.Text;
         icon_state = "rockyash";
         base_icon_state = "rocky_ash";
         smooth_icon = Dm.resource("icons/turf/floors/rocky_ash.dmi");
@@ -105,7 +106,7 @@ public partial class turf_open_misc_ashplanet_wateryrock
     public turf_open_misc_ashplanet_wateryrock()
     {
         gender = "plural";
-        name = "wet rocky ground";
+        name = Tt.turf_open_misc_ashplanet_wateryrock.Text;
         smoothing_flags = 0;
         icon_state = "wateryrock";
         base_icon_state = "wateryrock";
@@ -155,8 +156,8 @@ public partial class turf_open_misc_asteroid
     public turf_open_misc_asteroid()
     {
         gender = "plural";
-        name = "asteroid sand";
-        desc = "It's coarse and rough and gets everywhere.";
+        name = Tt.turf_open_misc_asteroid.Text;
+        desc = Tt.turf_open_misc_asteroid__desc.Text;
         baseturfs = typeof(turf_open_misc_asteroid);
         icon = Dm.resource("icons/turf/floors.dmi");
         damaged_dmi = Dm.resource("icons/turf/floors.dmi");
@@ -205,7 +206,7 @@ public partial class turf_open_misc_asteroid_basalt
     // tg: code/game/turfs/open/asteroid.dm:143
     public turf_open_misc_asteroid_basalt()
     {
-        name = "volcanic floor";
+        name = Tt.turf_open_misc_asteroid_basalt.Text;
         baseturfs = typeof(turf_open_misc_asteroid_basalt);
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "basalt";
@@ -323,7 +324,7 @@ public partial class turf_open_misc_asteroid_basalt_smooth_siderite : turf_open_
     // tg: code/game/turfs/open/asteroid.dm:282
     public turf_open_misc_asteroid_basalt_smooth_siderite()
     {
-        name = "siderite floor";
+        name = Tt.turf_open_misc_asteroid_basalt_smooth_siderite.Text;
         baseturfs = typeof(turf_open_misc_asteroid_basalt_smooth_siderite);
         icon = Dm.resource("icons/turf/floors/siderite.dmi");
         damaged_dmi = Dm.resource("icons/turf/floors/siderite_variants.dmi");
@@ -368,7 +369,7 @@ public partial class turf_open_misc_asteroid_basalt_smooth_shale : turf_open_mis
     // tg: code/game/turfs/open/asteroid.dm:303
     public turf_open_misc_asteroid_basalt_smooth_shale()
     {
-        name = "shale floor";
+        name = Tt.turf_open_misc_asteroid_basalt_smooth_shale.Text;
         baseturfs = typeof(turf_open_misc_asteroid_basalt_smooth_shale);
         icon = Dm.resource("icons/turf/floors/shale.dmi");
         damaged_dmi = Dm.resource("icons/turf/floors/shale_variants.dmi");
@@ -411,7 +412,7 @@ public partial class turf_open_misc_asteroid_basalt_moon_air : turf_open_misc_as
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:14
     public turf_open_misc_asteroid_basalt_moon_air()
     {
-        name = "asteroid impact";
+        name = Tt.turf_open_misc_asteroid_basalt_moon_air.Text;
         initial_gas_mix = "co2=48.7;n2=13.2;o2=32.4;TEMP=251";
     }
 }
@@ -423,7 +424,7 @@ public partial class turf_open_misc_asteroid_basalt_wasteland
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:45
     public turf_open_misc_asteroid_basalt_wasteland()
     {
-        name = "cracked earth";
+        name = Tt.turf_open_misc_asteroid_basalt_wasteland.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "wasteland";
         base_icon_state = "wasteland";
@@ -495,8 +496,8 @@ public partial class turf_open_misc_asteroid_snow
     public turf_open_misc_asteroid_snow()
     {
         gender = "plural";
-        name = "snow";
-        desc = "Looks cold.";
+        name = Tt.turf_open_misc_asteroid_snow.Text;
+        desc = Tt.turf_open_misc_asteroid_snow__desc.Text;
         icon = Dm.resource("icons/turf/snow.dmi");
         damaged_dmi = Dm.resource("icons/turf/snow.dmi");
         baseturfs = typeof(turf_open_misc_asteroid_snow);
@@ -558,8 +559,8 @@ public partial class turf_open_misc_asteroid_snow_ice
     // tg: code/game/turfs/open/asteroid.dm:433
     public turf_open_misc_asteroid_snow_ice()
     {
-        name = "icy snow";
-        desc = "Looks colder.";
+        name = Tt.turf_open_misc_asteroid_snow_ice.Text;
+        desc = Tt.turf_open_misc_asteroid_snow_ice__desc.Text;
         baseturfs = typeof(turf_open_misc_asteroid_snow_ice);
         initial_gas_mix = "n2=82;plasma=24;TEMP=120";
         floor_variance = 0;
@@ -667,7 +668,7 @@ public partial class turf_open_misc_asteroid_moon : turf_open_misc_asteroid
     // tg: code/game/turfs/open/asteroid.dm:486
     public turf_open_misc_asteroid_moon()
     {
-        name = "lunar surface";
+        name = Tt.turf_open_misc_asteroid_moon.Text;
         baseturfs = typeof(turf_open_misc_asteroid_moon);
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "moon";
@@ -700,8 +701,8 @@ public partial class turf_open_misc_asteroid_plasma : turf_open_misc_asteroid
     public turf_open_misc_asteroid_plasma()
     {
         gender = "plural";
-        name = "asteroid gravel";
-        desc = "It's coarse and rough and gets everywhere.";
+        name = Tt.turf_open_misc_asteroid_plasma.Text;
+        desc = Tt.turf_open_misc_asteroid_plasma__desc.Text;
         baseturfs = typeof(turf_open_misc_asteroid);
         icon = Dm.resource("icons/turf/floors.dmi");
         damaged_dmi = Dm.resource("icons/turf/floors.dmi");
@@ -720,8 +721,8 @@ public partial class turf_open_misc_basalt
     public turf_open_misc_basalt()
     {
         gender = "neuter";
-        name = "volcanic floor";
-        desc = "Rough volcanic floor that can be dug up for basalt.";
+        name = Tt.turf_open_misc_basalt.Text;
+        desc = Tt.turf_open_misc_basalt__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "basalt";
         initial_gas_mix = "o2=14;n2=30;TEMP=293.15";
@@ -750,8 +751,8 @@ public partial class turf_open_misc_grass
     // tg: code/game/turfs/open/grass.dm:2
     public turf_open_misc_grass()
     {
-        name = "grass";
-        desc = "A patch of grass.";
+        name = Tt.turf_open_misc_grass.Text;
+        desc = Tt.turf_open_misc_grass__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "grass";
         base_icon_state = "grass";
@@ -790,8 +791,8 @@ public partial class turf_open_misc_grass_jungle : turf_open_misc_grass
     // tg: code/game/turfs/open/planet.dm:69
     public turf_open_misc_grass_jungle()
     {
-        name = "jungle grass";
-        desc = "Greener on the other side.";
+        name = Tt.turf_open_misc_grass_jungle.Text;
+        desc = Tt.turf_open_misc_grass_jungle__desc.Text;
         initial_gas_mix = "o2=22;n2=82;TEMP=293.15";
         planetary_atmos = 1;
         baseturfs = typeof(turf_open_misc_dirt);
@@ -830,8 +831,8 @@ public partial class turf_open_misc_hay : turf_open_misc
     // tg: code/game/turfs/open/hay.dm:2
     public turf_open_misc_hay()
     {
-        name = "hay";
-        desc = "For horses and cows like you.";
+        name = Tt.turf_open_misc_hay.Text;
+        desc = Tt.turf_open_misc_hay__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "hay";
         base_icon_state = "hay";
@@ -883,8 +884,8 @@ public partial class turf_open_misc_ice
     // tg: code/game/turfs/open/ice.dm:2
     public turf_open_misc_ice()
     {
-        name = "ice sheet";
-        desc = "A sheet of solid ice. Looks slippery.";
+        name = Tt.turf_open_misc_ice.Text;
+        desc = Tt.turf_open_misc_ice__desc.Text;
         icon = Dm.resource("icons/turf/floors/ice_turf.dmi");
         icon_state = "ice_turf-0";
         base_icon_state = "ice_turf-0";
@@ -954,7 +955,7 @@ public partial class turf_open_misc_ice_temperate : turf_open_misc_ice
     public turf_open_misc_ice_temperate()
     {
         baseturfs = typeof(turf_open_misc_ice_temperate);
-        desc = "Somehow, it is not melting under these conditions. Must be some very thick ice. Just as slippery too.";
+        desc = Tt.turf_open_misc_ice_temperate__desc.Text;
         initial_gas_mix = "o2=22;n2=82;TEMP=259.15";
     }
 }
@@ -966,7 +967,7 @@ public partial class turf_open_misc_ice_coldroom : turf_open_misc_ice
     // tg: code/game/turfs/open/ice.dm:105
     public turf_open_misc_ice_coldroom()
     {
-        desc = "Somehow, it is not melting under these conditions. Must be some very thick ice. Just as slippery too.";
+        desc = Tt.turf_open_misc_ice_coldroom__desc.Text;
         baseturfs = typeof(turf_open_misc_ice_coldroom);
         initial_gas_mix = "o2=26;n2=97;TEMP=259.15";
         planetary_atmos = 0;
@@ -982,8 +983,8 @@ public partial class turf_open_misc_dirt : turf_open_misc
     public turf_open_misc_dirt()
     {
         gender = "plural";
-        name = "dirt";
-        desc = "Upon closer examination, it's still dirt.";
+        name = Tt.turf_open_misc_dirt.Text;
+        desc = Tt.turf_open_misc_dirt__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "dirt";
         base_icon_state = "dirt";
@@ -1006,8 +1007,8 @@ public partial class turf_open_misc_dirt_station : turf_open_misc_dirt
     // tg: code/game/turfs/open/planet.dm:19
     public turf_open_misc_dirt_station()
     {
-        name = "dirt flooring";
-        desc = "You heard this place was dirty, but this is just absurd.";
+        name = Tt.turf_open_misc_dirt_station.Text;
+        desc = Tt.turf_open_misc_dirt_station__desc.Text;
         baseturfs = typeof(turf_open_floor_plating);
         initial_gas_mix = "o2=22;n2=82;TEMP=293.15";
         planetary_atmos = 0;
@@ -1047,8 +1048,8 @@ public partial class turf_open_misc_dirt_jungle_wasteland
     // tg: code/game/turfs/open/planet.dm:51
     public turf_open_misc_dirt_jungle_wasteland()
     {
-        name = "cracked earth";
-        desc = "Looks a bit dry.";
+        name = Tt.turf_open_misc_dirt_jungle_wasteland.Text;
+        desc = Tt.turf_open_misc_dirt_jungle_wasteland__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "wasteland";
         base_icon_state = "wasteland";
@@ -1112,8 +1113,8 @@ public partial class turf_open_misc_beach
     // tg: code/game/turfs/open/sand.dm:2
     public turf_open_misc_beach()
     {
-        name = "beach";
-        desc = "Sandy.";
+        name = Tt.turf_open_misc_beach.Text;
+        desc = Tt.turf_open_misc_beach__desc.Text;
         icon = Dm.resource("icons/turf/sand.dmi");
         flags_1 = 0;
         bullet_bounce_sound = null;
@@ -1134,8 +1135,8 @@ public partial class turf_open_misc_beach_sand
     public turf_open_misc_beach_sand()
     {
         gender = "plural";
-        name = "sand";
-        desc = "Surf's up.";
+        name = Tt.turf_open_misc_beach_sand.Text;
+        desc = Tt.turf_open_misc_beach_sand__desc.Text;
         icon_state = "sand";
         base_icon_state = "sand";
         baseturfs = typeof(turf_open_misc_beach_sand);
@@ -1149,8 +1150,8 @@ public partial class turf_open_misc_beach_coast
     // tg: code/game/turfs/open/sand.dm:64
     public turf_open_misc_beach_coast()
     {
-        name = "coastline";
-        desc = "Tide's high tonight. Charge your batons.";
+        name = Tt.turf_open_misc_beach_coast.Text;
+        desc = Tt.turf_open_misc_beach_coast__desc.Text;
         icon = Dm.resource("icons/turf/beach.dmi");
         icon_state = "beach";
         base_icon_state = "beach";
@@ -1181,8 +1182,8 @@ public partial class turf_open_misc_sandy_dirt
     public turf_open_misc_sandy_dirt()
     {
         gender = "plural";
-        name = "dirt";
-        desc = "Upon closer examination, it's still dirt.";
+        name = Tt.turf_open_misc_sandy_dirt.Text;
+        desc = Tt.turf_open_misc_sandy_dirt__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         damaged_dmi = Dm.resource("icons/turf/damaged.dmi");
         icon_state = "sand";
@@ -1205,8 +1206,8 @@ public partial class turf_open_misc_ironsand
     public turf_open_misc_ironsand()
     {
         gender = "plural";
-        name = "iron sand";
-        desc = "Like sand, but more <i>iron</i>.";
+        name = Tt.turf_open_misc_ironsand.Text;
+        desc = Tt.turf_open_misc_ironsand__desc.Text;
         icon_state = "ironsand1";
         base_icon_state = "ironsand1";
         footstep = "sand";
@@ -1224,10 +1225,10 @@ public partial class turf_open_misc_snow
     public turf_open_misc_snow()
     {
         gender = "plural";
-        name = "snow";
+        name = Tt.turf_open_misc_snow.Text;
         icon = Dm.resource("icons/turf/snow.dmi");
         damaged_dmi = Dm.resource("icons/turf/snow.dmi");
-        desc = "Looks cold.";
+        desc = Tt.turf_open_misc_snow__desc.Text;
         icon_state = "snow";
         planetary_atmos = 1;
         initial_gas_mix = "o2=22;n2=82;TEMP=180";

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_keybinding;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_keybinding_admin_admin_say : datum_keybinding_admin
     // tg: code/datums/keybinding/admin.dm:10
     public datum_keybinding_admin_admin_say()
     {
-        name = "Admin";
+        name = Tt.datum_keybinding_admin_admin_say.Text;
         full_name = "Admin say";
         description = "Talk with other admins.";
         keybind_signal = "keybinding_admin_asay_down";
@@ -49,7 +50,7 @@ public partial class datum_keybinding_admin_admin_ghost
     // tg: code/datums/keybinding/admin.dm:17
     public datum_keybinding_admin_admin_ghost()
     {
-        name = "admin_ghost";
+        name = Tt.datum_keybinding_admin_admin_ghost.Text;
         full_name = "Aghost";
         description = "Go ghost";
         keybind_signal = "keybinding_admin_aghost_down";
@@ -70,7 +71,7 @@ public partial class datum_keybinding_admin_jump_to_ghost
     // tg: code/datums/keybinding/admin.dm:31
     public datum_keybinding_admin_jump_to_ghost()
     {
-        name = "jump_to_ghost";
+        name = Tt.datum_keybinding_admin_jump_to_ghost.Text;
         full_name = "Jump to Aghost";
         description = "Jump your body to your Aghost";
         keybind_signal = "keybinding_admin_jumptoghost_down";
@@ -91,7 +92,7 @@ public partial class datum_keybinding_admin_player_panel_new
     // tg: code/datums/keybinding/admin.dm:45
     public datum_keybinding_admin_player_panel_new()
     {
-        name = "player_panel_new";
+        name = Tt.datum_keybinding_admin_player_panel_new.Text;
         full_name = "Player Panel New";
         description = "Opens up the new player panel";
         keybind_signal = "keybinding_admin_playerpanelnew_down";
@@ -112,7 +113,7 @@ public partial class datum_keybinding_admin_toggle_buildmode_self
     // tg: code/datums/keybinding/admin.dm:59
     public datum_keybinding_admin_toggle_buildmode_self()
     {
-        name = "toggle_buildmode_self";
+        name = Tt.datum_keybinding_admin_toggle_buildmode_self.Text;
         full_name = "Toggle Buildmode Self";
         description = "Toggles buildmode";
         keybind_signal = "keybinding_admin_togglebuildmode_down";
@@ -133,7 +134,7 @@ public partial class datum_keybinding_admin_stealthmode
     // tg: code/datums/keybinding/admin.dm:73
     public datum_keybinding_admin_stealthmode()
     {
-        name = "stealth_mode";
+        name = Tt.datum_keybinding_admin_stealthmode.Text;
         full_name = "Stealth mode";
         description = "Enters stealth mode";
         keybind_signal = "keybinding_admin_stealthmodetoggle_down";
@@ -154,7 +155,7 @@ public partial class datum_keybinding_admin_invisimin
     // tg: code/datums/keybinding/admin.dm:87
     public datum_keybinding_admin_invisimin()
     {
-        name = "invisimin";
+        name = Tt.datum_keybinding_admin_invisimin.Text;
         full_name = "Admin invisibility";
         description = "Toggles ghost-like invisibility (Don't abuse this)";
         keybind_signal = "keybinding_admin_invisimintoggle_down";
@@ -175,7 +176,7 @@ public partial class datum_keybinding_admin_deadsay
     // tg: code/datums/keybinding/admin.dm:101
     public datum_keybinding_admin_deadsay()
     {
-        name = "dsay";
+        name = Tt.datum_keybinding_admin_deadsay.Text;
         full_name = "deadsay";
         description = "Allows you to send a message to dead chat";
         keybind_signal = "keybinding_admin_dsay_down";
@@ -196,7 +197,7 @@ public partial class datum_keybinding_admin_deadmin
     // tg: code/datums/keybinding/admin.dm:115
     public datum_keybinding_admin_deadmin()
     {
-        name = "deadmin";
+        name = Tt.datum_keybinding_admin_deadmin.Text;
         full_name = "Deadmin";
         description = "Shed your admin powers";
         keybind_signal = "keybinding_admin_deadmin_down";
@@ -217,7 +218,7 @@ public partial class datum_keybinding_admin_readmin
     // tg: code/datums/keybinding/admin.dm:129
     public datum_keybinding_admin_readmin()
     {
-        name = "readmin";
+        name = Tt.datum_keybinding_admin_readmin.Text;
         full_name = "Readmin";
         description = "Regain your admin powers";
         keybind_signal = "keybinding_admin_readmin_down";
@@ -238,7 +239,7 @@ public partial class datum_keybinding_admin_view_tags
     // tg: code/datums/keybinding/admin.dm:143
     public datum_keybinding_admin_view_tags()
     {
-        name = "view_tags";
+        name = Tt.datum_keybinding_admin_view_tags.Text;
         full_name = "View Tags";
         description = "Open the View-Tags menu";
         keybind_signal = "keybinding_admin_viewtags_down";
@@ -259,7 +260,7 @@ public partial class datum_keybinding_admin_admin_verb_panel
     // tg: code/datums/keybinding/admin.dm:157
     public datum_keybinding_admin_admin_verb_panel()
     {
-        name = "admin_verb_panel";
+        name = Tt.datum_keybinding_admin_admin_verb_panel.Text;
         full_name = "Admin Verb Panel";
         description = "Opens the admin verb panel";
         keybind_signal = "keybinding_admin_verbpanel_down";
@@ -292,7 +293,7 @@ public partial class datum_keybinding_artificial_intelligence_reconnect
     // tg: code/datums/keybinding/artificial_intelligence.dm:10
     public datum_keybinding_artificial_intelligence_reconnect()
     {
-        name = "reconnect";
+        name = Tt.datum_keybinding_artificial_intelligence_reconnect.Text;
         full_name = "Reconnect to shell";
         description = "Reconnects you to your most recently used AI shell";
         keybind_signal = "keybinding_silicon_reconnect_down";
@@ -325,7 +326,7 @@ public partial class datum_keybinding_client_admin_help
     // tg: code/datums/keybinding/client.dm:8
     public datum_keybinding_client_admin_help()
     {
-        name = "admin_help";
+        name = Tt.datum_keybinding_client_admin_help.Text;
         full_name = "Admin Help";
         description = "Ask an admin for help.";
         keybind_signal = "keybinding_client_gethelp_down";
@@ -346,7 +347,7 @@ public partial class datum_keybinding_client_screenshot
     // tg: code/datums/keybinding/client.dm:23
     public datum_keybinding_client_screenshot()
     {
-        name = "quick screenshot";
+        name = Tt.datum_keybinding_client_screenshot.Text;
         full_name = "Quick Screenshot";
         description = "Take a screenshot, which will be stored in BYOND's screenshots folder.";
         keybind_signal = "keybinding_client_screenshot_down";
@@ -368,7 +369,7 @@ public partial class datum_keybinding_client_screenshot_loc
     // tg: code/datums/keybinding/client.dm:40
     public datum_keybinding_client_screenshot_loc()
     {
-        name = "screenshot as";
+        name = Tt.datum_keybinding_client_screenshot_loc.Text;
         full_name = "Save Screenshot as";
         description = "Take a screenshot and save it at a specific location.";
         keybind_signal = "keybinding_client_screenshot_as_down";
@@ -390,7 +391,7 @@ public partial class datum_keybinding_client_toggle_fullscreen
     // tg: code/datums/keybinding/client.dm:56
     public datum_keybinding_client_toggle_fullscreen()
     {
-        name = "toggle_fullscreen";
+        name = Tt.datum_keybinding_client_toggle_fullscreen.Text;
         full_name = "Toggle Fullscreen";
         description = "Makes the game window fullscreen.";
         keybind_signal = "keybinding_client_fullscreen_down";
@@ -411,7 +412,7 @@ public partial class datum_keybinding_client_minimal_hud
     // tg: code/datums/keybinding/client.dm:70
     public datum_keybinding_client_minimal_hud()
     {
-        name = "minimal_hud";
+        name = Tt.datum_keybinding_client_minimal_hud.Text;
         full_name = "Minimal HUD";
         description = "Hide most HUD features";
         keybind_signal = "keybinding_client_minimalhud_down";
@@ -432,7 +433,7 @@ public partial class datum_keybinding_client_close_every_ui
     // tg: code/datums/keybinding/client.dm:90
     public datum_keybinding_client_close_every_ui()
     {
-        name = "close_every_ui";
+        name = Tt.datum_keybinding_client_close_every_ui.Text;
         full_name = "Close Open UIs";
         description = "Closes all UI windows you have open.";
         keybind_signal = "keybinding_client_closeui_down";
@@ -464,7 +465,7 @@ public partial class datum_keybinding_client_communication_say
     // tg: code/datums/keybinding/communication.dm:6
     public datum_keybinding_client_communication_say()
     {
-        name = "Say";
+        name = Tt.datum_keybinding_client_communication_say.Text;
         full_name = "IC Say";
         keybind_signal = "keybinding_client_say_down";
     }
@@ -484,7 +485,7 @@ public partial class datum_keybinding_client_communication_radio
     // tg: code/datums/keybinding/communication.dm:23
     public datum_keybinding_client_communication_radio()
     {
-        name = "Radio";
+        name = Tt.datum_keybinding_client_communication_radio.Text;
         full_name = "IC Radio (;)";
         keybind_signal = "keybinding_client_radio_down";
     }
@@ -504,7 +505,7 @@ public partial class datum_keybinding_client_communication_ooc
     // tg: code/datums/keybinding/communication.dm:40
     public datum_keybinding_client_communication_ooc()
     {
-        name = "OOC";
+        name = Tt.datum_keybinding_client_communication_ooc.Text;
         full_name = "Out Of Character Say (OOC)";
         keybind_signal = "keybinding_client_ooc_down";
     }
@@ -524,7 +525,7 @@ public partial class datum_keybinding_client_communication_me
     // tg: code/datums/keybinding/communication.dm:57
     public datum_keybinding_client_communication_me()
     {
-        name = "Me";
+        name = Tt.datum_keybinding_client_communication_me.Text;
         full_name = "Custom Emote (/Me)";
         keybind_signal = "keybinding_client_me_down";
     }
@@ -544,7 +545,7 @@ public partial class datum_keybinding_client_communication_pray
     // tg: code/datums/keybinding/communication.dm:74
     public datum_keybinding_client_communication_pray()
     {
-        name = "Pray";
+        name = Tt.datum_keybinding_client_communication_pray.Text;
         full_name = "Pray";
         description = "Allows you to directly send a message to your deity (Admins) in an IC manner.";
         keybind_signal = "keybinding_client_pray_down";
@@ -592,7 +593,7 @@ public partial class datum_keybinding_human_quick_equip
     // tg: code/datums/keybinding/human.dm:10
     public datum_keybinding_human_quick_equip()
     {
-        name = "quick_equip";
+        name = Tt.datum_keybinding_human_quick_equip.Text;
         full_name = "Quick equip";
         description = "Quickly puts an item in the best slot available";
         keybind_signal = "keybinding_human_quickequip_down";
@@ -616,7 +617,7 @@ public partial class datum_keybinding_human_quick_equip_belt
     // tg: code/datums/keybinding/human.dm:25
     public datum_keybinding_human_quick_equip_belt()
     {
-        name = "quick_equip_belt";
+        name = Tt.datum_keybinding_human_quick_equip_belt.Text;
         full_name = "Quick equip belt";
         description = "Put held thing in belt or take out most recent thing from belt";
         keybind_signal = "keybinding_human_quickequipbelt_down";
@@ -637,7 +638,7 @@ public partial class datum_keybinding_human_quick_equip_belt_quick_equip_bag : d
     // tg: code/datums/keybinding/human.dm:44
     public datum_keybinding_human_quick_equip_belt_quick_equip_bag()
     {
-        name = "quick_equip_bag";
+        name = Tt.datum_keybinding_human_quick_equip_belt_quick_equip_bag.Text;
         full_name = "Quick equip bag";
         description = "Put held thing in backpack or take out most recent thing from backpack";
         slot_type = 1024;
@@ -660,7 +661,7 @@ public partial class datum_keybinding_human_quick_equip_belt_quick_equip_suit_st
     // tg: code/datums/keybinding/human.dm:53
     public datum_keybinding_human_quick_equip_belt_quick_equip_suit_storage()
     {
-        name = "quick_equip_suit_storage";
+        name = Tt.datum_keybinding_human_quick_equip_belt_quick_equip_suit_storage.Text;
         full_name = "Quick equip suit storage slot";
         description = "Put held thing in suit storage slot item or take out most recent thing from suit storage slot item";
         slot_type = 16384;
@@ -683,7 +684,7 @@ public partial class datum_keybinding_human_quick_equip_belt_quick_equip_lpocket
     // tg: code/datums/keybinding/human.dm:62
     public datum_keybinding_human_quick_equip_belt_quick_equip_lpocket()
     {
-        name = "quick_equip_lpocket";
+        name = Tt.datum_keybinding_human_quick_equip_belt_quick_equip_lpocket.Text;
         full_name = "Quick equip left pocket";
         description = "Put in or take out an item in left pocket";
         slot_type = 32768;
@@ -706,7 +707,7 @@ public partial class datum_keybinding_human_quick_equip_belt_quick_equip_rpocket
     // tg: code/datums/keybinding/human.dm:71
     public datum_keybinding_human_quick_equip_belt_quick_equip_rpocket()
     {
-        name = "quick_equip_rpocket";
+        name = Tt.datum_keybinding_human_quick_equip_belt_quick_equip_rpocket.Text;
         full_name = "Quick equip right pocket";
         description = "Put in or take out an item in right pocket";
         slot_type = 65536;
@@ -729,7 +730,7 @@ public partial class datum_keybinding_living_resist
     // tg: code/datums/keybinding/living.dm:10
     public datum_keybinding_living_resist()
     {
-        name = "resist";
+        name = Tt.datum_keybinding_living_resist.Text;
         full_name = "Resist";
         description = "Break free of your current state. Handcuffed? on fire? Resist!";
         keybind_signal = "keybinding_living_resist_down";
@@ -750,7 +751,7 @@ public partial class datum_keybinding_living_look_up
     // tg: code/datums/keybinding/living.dm:35
     public datum_keybinding_living_look_up()
     {
-        name = "look up";
+        name = Tt.datum_keybinding_living_look_up.Text;
         full_name = "Look Up";
         description = "Look up at the next z-level.  Only works if directly below open space.";
         keybind_signal = "keybinding_living_lookup_down";
@@ -771,7 +772,7 @@ public partial class datum_keybinding_living_look_down
     // tg: code/datums/keybinding/living.dm:56
     public datum_keybinding_living_look_down()
     {
-        name = "look down";
+        name = Tt.datum_keybinding_living_look_down.Text;
         full_name = "Look Down";
         description = "Look down at the previous z-level.  Only works if directly above open space.";
         keybind_signal = "keybinding_living_lookdown_down";
@@ -792,7 +793,7 @@ public partial class datum_keybinding_living_enable_combat_mode
     // tg: code/datums/keybinding/living.dm:107
     public datum_keybinding_living_enable_combat_mode()
     {
-        name = "enable_combat_mode";
+        name = Tt.datum_keybinding_living_enable_combat_mode.Text;
         full_name = "Enable Combat Mode";
         description = "Enable combat mode.";
         keybind_signal = "keybinding_living_enable_combat_down";
@@ -813,7 +814,7 @@ public partial class datum_keybinding_living_disable_combat_mode
     // tg: code/datums/keybinding/living.dm:121
     public datum_keybinding_living_disable_combat_mode()
     {
-        name = "disable_combat_mode";
+        name = Tt.datum_keybinding_living_disable_combat_mode.Text;
         full_name = "Disable Combat Mode";
         description = "Disable combat mode.";
         keybind_signal = "keybinding_living_disable_combat_down";
@@ -834,7 +835,7 @@ public partial class datum_keybinding_living_toggle_throw_mode
     // tg: code/datums/keybinding/living.dm:171
     public datum_keybinding_living_toggle_throw_mode()
     {
-        name = "toggle_throw_mode";
+        name = Tt.datum_keybinding_living_toggle_throw_mode.Text;
         full_name = "Toggle throw mode";
         description = "Toggle throwing the current item or not.";
         keybind_signal = "keybinding_living_togglethrowmode_down";
@@ -855,7 +856,7 @@ public partial class datum_keybinding_living_hold_throw_mode
     // tg: code/datums/keybinding/living.dm:186
     public datum_keybinding_living_hold_throw_mode()
     {
-        name = "hold_throw_mode";
+        name = Tt.datum_keybinding_living_hold_throw_mode.Text;
         full_name = "Hold throw mode";
         description = "Hold this to turn on throw mode, and release it to turn off throw mode";
         keybind_signal = "keybinding_living_holdthrowmode_down";
@@ -876,7 +877,7 @@ public partial class datum_keybinding_living_give
     // tg: code/datums/keybinding/living.dm:207
     public datum_keybinding_living_give()
     {
-        name = "Give_Item";
+        name = Tt.datum_keybinding_living_give.Text;
         full_name = "Give item";
         description = "Give the item you're currently holding";
         keybind_signal = "keybinding_living_giveitem_down";
@@ -897,7 +898,7 @@ public partial class datum_keybinding_living_view_pet_data : datum_keybinding_li
     // tg: code/datums/keybinding/living.dm:241
     public datum_keybinding_living_view_pet_data()
     {
-        name = "view_pet_commands";
+        name = Tt.datum_keybinding_living_view_pet_data.Text;
         full_name = "View Pet Commands";
         description = "Hold down to see all the commands you can give your pets!";
         keybind_signal = "keybinding_living_view_pet_commands";
@@ -918,7 +919,7 @@ public partial class datum_keybinding_living_cancel_interactions
     // tg: code/datums/keybinding/living.dm:247
     public datum_keybinding_living_cancel_interactions()
     {
-        name = "stop_interactions";
+        name = Tt.datum_keybinding_living_cancel_interactions.Text;
         full_name = "Cancel Interactions";
         description = "Cancels any ongoing interactions (such as using a tool, performing surgery, or climbing). Note that some interactions cannot be interrupted, and you can't cancel other player's interaction with this hotkey.";
         keybind_signal = "keybinding_living_stop_interactions_down";
@@ -944,7 +945,7 @@ public partial class datum_keybinding_mob_stop_pulling
     // tg: code/datums/keybinding/mob.dm:7
     public datum_keybinding_mob_stop_pulling()
     {
-        name = "stop_pulling";
+        name = Tt.datum_keybinding_mob_stop_pulling.Text;
         full_name = "Stop pulling";
         description = "";
         keybind_signal = "keybinding_mob_stoppulling_down";
@@ -965,7 +966,7 @@ public partial class datum_keybinding_mob_swap_hands
     // tg: code/datums/keybinding/mob.dm:25
     public datum_keybinding_mob_swap_hands()
     {
-        name = "swap_hands";
+        name = Tt.datum_keybinding_mob_swap_hands.Text;
         full_name = "Swap hands";
         description = "";
         keybind_signal = "keybinding_mob_swaphands_down";
@@ -993,7 +994,7 @@ public partial class datum_keybinding_mob_select_hand_right : datum_keybinding_m
     // tg: code/datums/keybinding/mob.dm:43
     public datum_keybinding_mob_select_hand_right()
     {
-        name = "select_right_hand";
+        name = Tt.datum_keybinding_mob_select_hand_right.Text;
         full_name = "Swap to Right Hand";
         keybind_signal = "keybinding_mob_selectrighthand_down";
         hand_index = 2;
@@ -1014,7 +1015,7 @@ public partial class datum_keybinding_mob_select_hand_left : datum_keybinding_mo
     // tg: code/datums/keybinding/mob.dm:50
     public datum_keybinding_mob_select_hand_left()
     {
-        name = "select_left_hand";
+        name = Tt.datum_keybinding_mob_select_hand_left.Text;
         full_name = "Swap to Left Hand";
         keybind_signal = "keybinding_mob_selectlefthand_down";
         hand_index = 1;
@@ -1035,7 +1036,7 @@ public partial class datum_keybinding_mob_activate_inhand
     // tg: code/datums/keybinding/mob.dm:70
     public datum_keybinding_mob_activate_inhand()
     {
-        name = "activate_inhand";
+        name = Tt.datum_keybinding_mob_activate_inhand.Text;
         full_name = "Activate in-hand";
         description = "Uses whatever item you have inhand";
         keybind_signal = "keybinding_mob_activateinhand_down";
@@ -1056,7 +1057,7 @@ public partial class datum_keybinding_mob_drop_item
     // tg: code/datums/keybinding/mob.dm:85
     public datum_keybinding_mob_drop_item()
     {
-        name = "drop_item";
+        name = Tt.datum_keybinding_mob_drop_item.Text;
         full_name = "Drop Item";
         description = "Drops the item in your active hand to the ground.";
         keybind_signal = "keybinding_mob_dropitem_down";
@@ -1077,7 +1078,7 @@ public partial class datum_keybinding_mob_drop_item_specific
     // tg: code/datums/keybinding/mob.dm:106
     public datum_keybinding_mob_drop_item_specific()
     {
-        name = "drop_item_specific";
+        name = Tt.datum_keybinding_mob_drop_item_specific.Text;
         full_name = "Drop Item (Specific)";
         description = "Drops the item in your active where your mouse cursor is, if in range.";
         keybind_signal = "keybinding_mob_dropitem_down";
@@ -1102,7 +1103,7 @@ public partial class datum_keybinding_mob_target_head_cycle : datum_keybinding_m
     // tg: code/datums/keybinding/mob.dm:163
     public datum_keybinding_mob_target_head_cycle()
     {
-        name = "target_head_cycle";
+        name = Tt.datum_keybinding_mob_target_head_cycle.Text;
         full_name = "Target: Cycle head";
         description = "Pressing this key targets the head, and continued presses will cycle to the eyes and mouth. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetcyclehead_down";
@@ -1123,7 +1124,7 @@ public partial class datum_keybinding_mob_target_head : datum_keybinding_mob_tar
     // tg: code/datums/keybinding/mob.dm:170
     public datum_keybinding_mob_target_head()
     {
-        name = "target_head";
+        name = Tt.datum_keybinding_mob_target_head.Text;
         full_name = "Target: Head";
         description = "Pressing this key targets the head. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targethead_down";
@@ -1144,7 +1145,7 @@ public partial class datum_keybinding_mob_target_eyes : datum_keybinding_mob_tar
     // tg: code/datums/keybinding/mob.dm:177
     public datum_keybinding_mob_target_eyes()
     {
-        name = "target_eyes";
+        name = Tt.datum_keybinding_mob_target_eyes.Text;
         full_name = "Target: Eyes";
         description = "Pressing this key targets the eyes. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targeteyes_down";
@@ -1165,7 +1166,7 @@ public partial class datum_keybinding_mob_target_mouth : datum_keybinding_mob_ta
     // tg: code/datums/keybinding/mob.dm:184
     public datum_keybinding_mob_target_mouth()
     {
-        name = "target_mouths";
+        name = Tt.datum_keybinding_mob_target_mouth.Text;
         full_name = "Target: Mouth";
         description = "Pressing this key targets the mouth. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetmouth_down";
@@ -1186,7 +1187,7 @@ public partial class datum_keybinding_mob_target_r_arm : datum_keybinding_mob_ta
     // tg: code/datums/keybinding/mob.dm:191
     public datum_keybinding_mob_target_r_arm()
     {
-        name = "target_r_arm";
+        name = Tt.datum_keybinding_mob_target_r_arm.Text;
         full_name = "Target: Right arm";
         description = "Pressing this key targets the right arm. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetrightarm_down";
@@ -1207,7 +1208,7 @@ public partial class datum_keybinding_mob_target_body_chest : datum_keybinding_m
     // tg: code/datums/keybinding/mob.dm:198
     public datum_keybinding_mob_target_body_chest()
     {
-        name = "target_body_chest";
+        name = Tt.datum_keybinding_mob_target_body_chest.Text;
         full_name = "Target: Body";
         description = "Pressing this key targets the body. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetbodychest_down";
@@ -1228,7 +1229,7 @@ public partial class datum_keybinding_mob_target_left_arm : datum_keybinding_mob
     // tg: code/datums/keybinding/mob.dm:205
     public datum_keybinding_mob_target_left_arm()
     {
-        name = "target_left_arm";
+        name = Tt.datum_keybinding_mob_target_left_arm.Text;
         full_name = "Target: Left arm";
         description = "Pressing this key targets the body. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetleftarm_down";
@@ -1249,7 +1250,7 @@ public partial class datum_keybinding_mob_target_right_leg : datum_keybinding_mo
     // tg: code/datums/keybinding/mob.dm:212
     public datum_keybinding_mob_target_right_leg()
     {
-        name = "target_right_leg";
+        name = Tt.datum_keybinding_mob_target_right_leg.Text;
         full_name = "Target: Right leg";
         description = "Pressing this key targets the right leg. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetrightleg_down";
@@ -1270,7 +1271,7 @@ public partial class datum_keybinding_mob_target_body_groin : datum_keybinding_m
     // tg: code/datums/keybinding/mob.dm:219
     public datum_keybinding_mob_target_body_groin()
     {
-        name = "target_body_groin";
+        name = Tt.datum_keybinding_mob_target_body_groin.Text;
         full_name = "Target: Groin";
         description = "Pressing this key targets the groin. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetbodygroin_down";
@@ -1291,7 +1292,7 @@ public partial class datum_keybinding_mob_target_left_leg : datum_keybinding_mob
     // tg: code/datums/keybinding/mob.dm:226
     public datum_keybinding_mob_target_left_leg()
     {
-        name = "target_left_leg";
+        name = Tt.datum_keybinding_mob_target_left_leg.Text;
         full_name = "Target: Left leg";
         description = "Pressing this key targets the left leg. This will impact where you hit people, and can be used for surgery.";
         keybind_signal = "keybinding_mob_targetleftleg_down";
@@ -1312,7 +1313,7 @@ public partial class datum_keybinding_mob_prevent_movement
     // tg: code/datums/keybinding/mob.dm:233
     public datum_keybinding_mob_prevent_movement()
     {
-        name = "block_movement";
+        name = Tt.datum_keybinding_mob_prevent_movement.Text;
         full_name = "Block movement";
         description = "Prevents you from moving";
         keybind_signal = "keybinding_mob_blockmovement_down";
@@ -1345,7 +1346,7 @@ public partial class datum_keybinding_movement_north : datum_keybinding_movement
     // tg: code/datums/keybinding/movement.dm:7
     public datum_keybinding_movement_north()
     {
-        name = "North";
+        name = Tt.datum_keybinding_movement_north.Text;
         full_name = "Move North";
         description = "Moves your character north";
         keybind_signal = "keybinding_movement_north_down";
@@ -1366,7 +1367,7 @@ public partial class datum_keybinding_movement_south : datum_keybinding_movement
     // tg: code/datums/keybinding/movement.dm:14
     public datum_keybinding_movement_south()
     {
-        name = "South";
+        name = Tt.datum_keybinding_movement_south.Text;
         full_name = "Move South";
         description = "Moves your character south";
         keybind_signal = "keybinding_movement_south_down";
@@ -1387,7 +1388,7 @@ public partial class datum_keybinding_movement_west : datum_keybinding_movement
     // tg: code/datums/keybinding/movement.dm:21
     public datum_keybinding_movement_west()
     {
-        name = "West";
+        name = Tt.datum_keybinding_movement_west.Text;
         full_name = "Move West";
         description = "Moves your character left";
         keybind_signal = "keybinding_movement_west_down";
@@ -1408,7 +1409,7 @@ public partial class datum_keybinding_movement_east : datum_keybinding_movement
     // tg: code/datums/keybinding/movement.dm:28
     public datum_keybinding_movement_east()
     {
-        name = "East";
+        name = Tt.datum_keybinding_movement_east.Text;
         full_name = "Move East";
         description = "Moves your character east";
         keybind_signal = "keybinding_movement_east_down";
@@ -1429,7 +1430,7 @@ public partial class datum_keybinding_movement_zlevel_upwards
     // tg: code/datums/keybinding/movement.dm:35
     public datum_keybinding_movement_zlevel_upwards()
     {
-        name = "Upwards";
+        name = Tt.datum_keybinding_movement_zlevel_upwards.Text;
         full_name = "Move Upwards";
         description = "Moves your character up a z-level if possible";
         keybind_signal = "keybinding_mob_zlevel_moveup_down";
@@ -1450,7 +1451,7 @@ public partial class datum_keybinding_movement_zlevel_downwards
     // tg: code/datums/keybinding/movement.dm:49
     public datum_keybinding_movement_zlevel_downwards()
     {
-        name = "Downwards";
+        name = Tt.datum_keybinding_movement_zlevel_downwards.Text;
         full_name = "Move Downwards";
         description = "Moves your character down a z-level if possible";
         keybind_signal = "keybinding_mob_zlevel_movedown_down";
@@ -1483,7 +1484,7 @@ public partial class datum_keybinding_robot_moduleone
     // tg: code/datums/keybinding/robot.dm:10
     public datum_keybinding_robot_moduleone()
     {
-        name = "module_one";
+        name = Tt.datum_keybinding_robot_moduleone.Text;
         full_name = "Toggle module 1";
         description = "Equips or unequips the first module";
         keybind_signal = "keybinding_silicon_togglemoduleone_down";
@@ -1504,7 +1505,7 @@ public partial class datum_keybinding_robot_moduletwo
     // tg: code/datums/keybinding/robot.dm:25
     public datum_keybinding_robot_moduletwo()
     {
-        name = "module_two";
+        name = Tt.datum_keybinding_robot_moduletwo.Text;
         full_name = "Toggle module 2";
         description = "Equips or unequips the second module";
         keybind_signal = "keybinding_silicon_togglemoduletwo_down";
@@ -1525,7 +1526,7 @@ public partial class datum_keybinding_robot_modulethree
     // tg: code/datums/keybinding/robot.dm:40
     public datum_keybinding_robot_modulethree()
     {
-        name = "module_three";
+        name = Tt.datum_keybinding_robot_modulethree.Text;
         full_name = "Toggle module 3";
         description = "Equips or unequips the third module";
         keybind_signal = "keybinding_silicon_togglemodulethree_down";
@@ -1546,7 +1547,7 @@ public partial class datum_keybinding_robot_unequip_module
     // tg: code/datums/keybinding/robot.dm:55
     public datum_keybinding_robot_unequip_module()
     {
-        name = "unequip_module";
+        name = Tt.datum_keybinding_robot_unequip_module.Text;
         full_name = "Unequip module";
         description = "Unequips the active module";
         keybind_signal = "keybinding_silicon_unequipmodule_down";
@@ -1568,7 +1569,7 @@ public partial class datum_keybinding_robot_undeploy
     public datum_keybinding_robot_undeploy()
     {
         category = "AI";
-        name = "undeploy";
+        name = Tt.datum_keybinding_robot_undeploy.Text;
         full_name = "Disconnect from shell";
         description = "Returns you to your AI core";
         keybind_signal = "keybinding_silicon_undeploy_down";

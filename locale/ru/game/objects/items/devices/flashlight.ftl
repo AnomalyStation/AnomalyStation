@@ -63,7 +63,7 @@ eyes-are-wide-lazy-and-bloodshot = Глаза { CASE($a1, "gen") } широко 
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 and = , и{" "}
 # machine draft
-text = \an { $a1 }
+text = { $a1 }
 # machine draft
 directs-to-mouth = { CAPITALIZE(CASE($a1, "nom")) } направляет { CASE($a2, "acc") } ко рту { CASE($a3, "gen") }.
 # machine draft

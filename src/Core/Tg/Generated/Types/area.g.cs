@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_area;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class area_mine_planetgeneration : area_mine
     // tg: code/datums/mapgen/JungleGenerator.dm:83
     public area_mine_planetgeneration()
     {
-        name = "planet generation area";
+        name = Tt.area_mine_planetgeneration.Text;
         static_lighting = 0;
         base_lighting_alpha = 255;
         map_generator = typeof(datum_map_generator_jungle_generator);
@@ -52,7 +53,7 @@ public partial class area_mine_lobby : area_mine
     // tg: code/game/area/areas/mining.dm:11
     public area_mine_lobby()
     {
-        name = "Mining Station";
+        name = Tt.area_mine_lobby.Text;
         icon_state = "mining_lobby";
     }
 }
@@ -64,7 +65,7 @@ public partial class area_mine_lobby_raptor : area_mine_lobby
     // tg: code/game/area/areas/mining.dm:23
     public area_mine_lobby_raptor()
     {
-        name = "Nanotrasen Raptor Farm";
+        name = Tt.area_mine_lobby_raptor.Text;
         icon_state = "mining_storage";
     }
 }
@@ -76,7 +77,7 @@ public partial class area_mine_storage : area_mine
     // tg: code/game/area/areas/mining.dm:15
     public area_mine_storage()
     {
-        name = "Mining Station Production Storage";
+        name = Tt.area_mine_storage.Text;
         icon_state = "mining_storage";
     }
 }
@@ -88,7 +89,7 @@ public partial class area_mine_storage_public : area_mine_storage
     // tg: code/game/area/areas/mining.dm:19
     public area_mine_storage_public()
     {
-        name = "Mining Station Public Storage";
+        name = Tt.area_mine_storage_public.Text;
         icon_state = "mining_storage";
     }
 }
@@ -100,7 +101,7 @@ public partial class area_mine_production : area_mine
     // tg: code/game/area/areas/mining.dm:27
     public area_mine_production()
     {
-        name = "Mining Station Production Wing";
+        name = Tt.area_mine_production.Text;
         icon_state = "mining_production";
     }
 }
@@ -112,7 +113,7 @@ public partial class area_mine_abandoned : area_mine
     // tg: code/game/area/areas/mining.dm:31
     public area_mine_abandoned()
     {
-        name = "Abandoned Mining Station";
+        name = Tt.area_mine_abandoned.Text;
     }
 }
 
@@ -123,7 +124,7 @@ public partial class area_mine_living_quarters : area_mine
     // tg: code/game/area/areas/mining.dm:34
     public area_mine_living_quarters()
     {
-        name = "Mining Station Living Quarters";
+        name = Tt.area_mine_living_quarters.Text;
         icon_state = "mining_living";
     }
 }
@@ -135,7 +136,7 @@ public partial class area_mine_eva : area_mine
     // tg: code/game/area/areas/mining.dm:38
     public area_mine_eva()
     {
-        name = "Mining Station EVA";
+        name = Tt.area_mine_eva.Text;
         icon_state = "mining_eva";
     }
 }
@@ -147,7 +148,7 @@ public partial class area_mine_eva_lower : area_mine_eva
     // tg: code/game/area/areas/mining.dm:42
     public area_mine_eva_lower()
     {
-        name = "Mining Station Lower EVA";
+        name = Tt.area_mine_eva_lower.Text;
         icon_state = "mining_eva";
     }
 }
@@ -159,7 +160,7 @@ public partial class area_mine_maintenance : area_mine
     // tg: code/game/area/areas/mining.dm:46
     public area_mine_maintenance()
     {
-        name = "Mining Station Maintenance";
+        name = Tt.area_mine_maintenance.Text;
     }
 }
 
@@ -170,7 +171,7 @@ public partial class area_mine_maintenance_production : area_mine_maintenance
     // tg: code/game/area/areas/mining.dm:49
     public area_mine_maintenance_production()
     {
-        name = "Mining Station Production Maintenance";
+        name = Tt.area_mine_maintenance_production.Text;
     }
 }
 
@@ -181,7 +182,7 @@ public partial class area_mine_maintenance_living : area_mine_maintenance
     // tg: code/game/area/areas/mining.dm:52
     public area_mine_maintenance_living()
     {
-        name = "Mining Station Living Quarters Maintenance";
+        name = Tt.area_mine_maintenance_living.Text;
     }
 }
 
@@ -192,7 +193,7 @@ public partial class area_mine_maintenance_living_north : area_mine_maintenance_
     // tg: code/game/area/areas/mining.dm:55
     public area_mine_maintenance_living_north()
     {
-        name = "Mining Station Living Quarters North Maintenance";
+        name = Tt.area_mine_maintenance_living_north.Text;
     }
 }
 
@@ -203,7 +204,7 @@ public partial class area_mine_maintenance_living_south : area_mine_maintenance_
     // tg: code/game/area/areas/mining.dm:58
     public area_mine_maintenance_living_south()
     {
-        name = "Mining Station Living Quarters South Maintenance";
+        name = Tt.area_mine_maintenance_living_south.Text;
     }
 }
 
@@ -214,7 +215,7 @@ public partial class area_mine_maintenance_public : area_mine_maintenance
     // tg: code/game/area/areas/mining.dm:61
     public area_mine_maintenance_public()
     {
-        name = "Mining Station Public Maintenance";
+        name = Tt.area_mine_maintenance_public.Text;
     }
 }
 
@@ -225,7 +226,7 @@ public partial class area_mine_maintenance_public_north : area_mine_maintenance_
     // tg: code/game/area/areas/mining.dm:64
     public area_mine_maintenance_public_north()
     {
-        name = "Mining Station Public North Maintenance";
+        name = Tt.area_mine_maintenance_public_north.Text;
     }
 }
 
@@ -236,7 +237,7 @@ public partial class area_mine_maintenance_public_south : area_mine_maintenance_
     // tg: code/game/area/areas/mining.dm:67
     public area_mine_maintenance_public_south()
     {
-        name = "Mining Station Public South Maintenance";
+        name = Tt.area_mine_maintenance_public_south.Text;
     }
 }
 
@@ -247,7 +248,7 @@ public partial class area_mine_maintenance_service : area_mine_maintenance
     // tg: code/game/area/areas/mining.dm:70
     public area_mine_maintenance_service()
     {
-        name = "Mining Station Service Maintenance";
+        name = Tt.area_mine_maintenance_service.Text;
     }
 }
 
@@ -258,7 +259,7 @@ public partial class area_mine_maintenance_service_disposals : area_mine_mainten
     // tg: code/game/area/areas/mining.dm:73
     public area_mine_maintenance_service_disposals()
     {
-        name = "Mining Station Disposals";
+        name = Tt.area_mine_maintenance_service_disposals.Text;
     }
 }
 
@@ -269,7 +270,7 @@ public partial class area_mine_maintenance_service_comms : area_mine_maintenance
     // tg: code/game/area/areas/mining.dm:76
     public area_mine_maintenance_service_comms()
     {
-        name = "Mining Station Communications";
+        name = Tt.area_mine_maintenance_service_comms.Text;
     }
 }
 
@@ -280,7 +281,7 @@ public partial class area_mine_maintenance_labor : area_mine_maintenance
     // tg: code/game/area/areas/mining.dm:79
     public area_mine_maintenance_labor()
     {
-        name = "Labor Camp Maintenance";
+        name = Tt.area_mine_maintenance_labor.Text;
     }
 }
 
@@ -291,7 +292,7 @@ public partial class area_mine_cafeteria : area_mine
     // tg: code/game/area/areas/mining.dm:82
     public area_mine_cafeteria()
     {
-        name = "Mining Station Cafeteria";
+        name = Tt.area_mine_cafeteria.Text;
         icon_state = "mining_cafe";
     }
 }
@@ -303,7 +304,7 @@ public partial class area_mine_cafeteria_labor : area_mine_cafeteria
     // tg: code/game/area/areas/mining.dm:86
     public area_mine_cafeteria_labor()
     {
-        name = "Labor Camp Cafeteria";
+        name = Tt.area_mine_cafeteria_labor.Text;
         icon_state = "mining_labor_cafe";
     }
 }
@@ -315,7 +316,7 @@ public partial class area_mine_hydroponics : area_mine
     // tg: code/game/area/areas/mining.dm:90
     public area_mine_hydroponics()
     {
-        name = "Mining Station Hydroponics";
+        name = Tt.area_mine_hydroponics.Text;
         icon_state = "mining_hydro";
     }
 }
@@ -327,7 +328,7 @@ public partial class area_mine_medical : area_mine
     // tg: code/game/area/areas/mining.dm:94
     public area_mine_medical()
     {
-        name = "Mining Station Emergency Medbay";
+        name = Tt.area_mine_medical.Text;
     }
 }
 
@@ -338,7 +339,7 @@ public partial class area_mine_mechbay : area_mine
     // tg: code/game/area/areas/mining.dm:97
     public area_mine_mechbay()
     {
-        name = "Mining Station Mech Bay";
+        name = Tt.area_mine_mechbay.Text;
         icon_state = "mechbay";
     }
 }
@@ -350,7 +351,7 @@ public partial class area_mine_lounge : area_mine
     // tg: code/game/area/areas/mining.dm:101
     public area_mine_lounge()
     {
-        name = "Mining Station Public Lounge";
+        name = Tt.area_mine_lounge.Text;
         icon_state = "mining_lounge";
     }
 }
@@ -362,7 +363,7 @@ public partial class area_mine_laborcamp : area_mine
     // tg: code/game/area/areas/mining.dm:105
     public area_mine_laborcamp()
     {
-        name = "Labor Camp";
+        name = Tt.area_mine_laborcamp.Text;
         icon_state = "mining_labor";
     }
 }
@@ -374,7 +375,7 @@ public partial class area_mine_laborcamp_quarters : area_mine_laborcamp
     // tg: code/game/area/areas/mining.dm:109
     public area_mine_laborcamp_quarters()
     {
-        name = "Labor Camp Quarters";
+        name = Tt.area_mine_laborcamp_quarters.Text;
         icon_state = "mining_labor_quarters";
     }
 }
@@ -386,7 +387,7 @@ public partial class area_mine_laborcamp_production : area_mine_laborcamp
     // tg: code/game/area/areas/mining.dm:113
     public area_mine_laborcamp_production()
     {
-        name = "Labor Camp Production";
+        name = Tt.area_mine_laborcamp_production.Text;
         icon_state = "mining_labor_production";
     }
 }
@@ -398,7 +399,7 @@ public partial class area_mine_laborcamp_security : area_mine_laborcamp
     // tg: code/game/area/areas/mining.dm:117
     public area_mine_laborcamp_security()
     {
-        name = "Labor Camp Security";
+        name = Tt.area_mine_laborcamp_security.Text;
         icon_state = "labor_camp_security";
         ambience_index = "danger";
     }
@@ -411,7 +412,7 @@ public partial class area_mine_laborcamp_security_maintenance : area_mine_laborc
     // tg: code/game/area/areas/mining.dm:122
     public area_mine_laborcamp_security_maintenance()
     {
-        name = "Labor Camp Security Maintenance";
+        name = Tt.area_mine_laborcamp_security_maintenance.Text;
         icon_state = "labor_camp_security";
         ambience_index = "danger";
     }
@@ -438,7 +439,7 @@ public partial class area_space_virtual_domain : area_space
     // tg: code/modules/bitrunning/areas.dm:58
     public area_space_virtual_domain()
     {
-        name = "Virtual Domain Space";
+        name = Tt.area_space_virtual_domain.Text;
         icon = Dm.resource("icons/area/areas_station.dmi");
         icon_state = "bit_space";
         area_flags = 41480;
@@ -473,7 +474,7 @@ public partial class area_lavaland_surface : area_lavaland
     // tg: code/game/area/areas/mining.dm:144
     public area_lavaland_surface()
     {
-        name = "Lavaland";
+        name = Tt.area_lavaland_surface.Text;
         icon_state = "explored";
         always_unpowered = 1;
         power_environ = 0;
@@ -492,7 +493,7 @@ public partial class area_lavaland_surface_outdoors : area_lavaland_surface
     // tg: code/game/area/areas/mining.dm:165
     public area_lavaland_surface_outdoors()
     {
-        name = "Lavaland Wastes";
+        name = Tt.area_lavaland_surface_outdoors.Text;
         outdoors = 1;
     }
 }
@@ -542,7 +543,7 @@ public partial class area_lavaland_surface_outdoors_explored : area_lavaland_sur
     // tg: code/game/area/areas/mining.dm:184
     public area_lavaland_surface_outdoors_explored()
     {
-        name = "Lavaland Labor Camp";
+        name = Tt.area_lavaland_surface_outdoors_explored.Text;
         area_flags = 1;
     }
 }
@@ -554,7 +555,7 @@ public partial class area_lavaland_surface_outdoors_virtual_domain : area_lavala
     // tg: code/modules/bitrunning/areas.dm:39
     public area_lavaland_surface_outdoors_virtual_domain()
     {
-        name = "Virtual Domain Lava Ruins";
+        name = Tt.area_lavaland_surface_outdoors_virtual_domain.Text;
         icon_state = "bit_ruin";
         area_flags = 41480;
         area_flags_mapping = 64;
@@ -568,7 +569,7 @@ public partial class area_lavaland_underground : area_lavaland
     // tg: code/game/area/areas/mining.dm:155
     public area_lavaland_underground()
     {
-        name = "Lavaland Caves";
+        name = Tt.area_lavaland_underground.Text;
         icon_state = "unexplored";
         always_unpowered = 1;
         requires_power = 1;
@@ -607,7 +608,7 @@ public partial class area_icemoon_surface : area_icemoon
     // tg: code/game/area/areas/mining.dm:203
     public area_icemoon_surface()
     {
-        name = "Icemoon";
+        name = Tt.area_icemoon_surface.Text;
         icon_state = "explored";
         always_unpowered = 1;
         power_environ = 0;
@@ -624,7 +625,7 @@ public partial class area_icemoon_surface_outdoors
     // tg: code/game/area/areas/mining.dm:212
     public area_icemoon_surface_outdoors()
     {
-        name = "Icemoon Wastes";
+        name = Tt.area_icemoon_surface_outdoors.Text;
         outdoors = 1;
     }
 }
@@ -701,7 +702,7 @@ public partial class area_icemoon_surface_outdoors_labor_camp : area_icemoon_sur
     // tg: code/game/area/areas/mining.dm:254
     public area_icemoon_surface_outdoors_labor_camp()
     {
-        name = "Icemoon Labor Camp";
+        name = Tt.area_icemoon_surface_outdoors_labor_camp.Text;
         area_flags_mapping = 1;
     }
 }
@@ -748,7 +749,7 @@ public partial class area_icemoon_underground : area_icemoon
     // tg: code/game/area/areas/mining.dm:275
     public area_icemoon_underground()
     {
-        name = "Icemoon Caves";
+        name = Tt.area_icemoon_underground.Text;
         outdoors = 1;
         always_unpowered = 1;
         requires_power = 1;
@@ -765,7 +766,7 @@ public partial class area_icemoon_underground_unexplored : area_icemoon_undergro
     // tg: code/game/area/areas/mining.dm:284
     public area_icemoon_underground_unexplored()
     {
-        name = "Icemoon Caves";
+        name = Tt.area_icemoon_underground_unexplored.Text;
         icon_state = "unexplored";
         area_flags_mapping = 30;
     }
@@ -826,7 +827,7 @@ public partial class area_icemoon_underground_explored : area_icemoon_undergroun
     // tg: code/game/area/areas/mining.dm:305
     public area_icemoon_underground_explored()
     {
-        name = "Icemoon Underground";
+        name = Tt.area_icemoon_underground_explored.Text;
         area_flags_mapping = 1;
     }
 }
@@ -838,7 +839,7 @@ public partial class area_icemoon_underground_explored_graveyard : area_icemoon_
     // tg: code/game/area/areas/mining.dm:309
     public area_icemoon_underground_explored_graveyard()
     {
-        name = "Graveyard";
+        name = Tt.area_icemoon_underground_explored_graveyard.Text;
         area_flags_mapping = 1;
         ambience_index = "spooky";
         icon = Dm.resource("icons/area/areas_station.dmi");
@@ -853,7 +854,7 @@ public partial class area_icemoon_underground_explored_graveyard_chapel : area_i
     // tg: code/game/area/areas/mining.dm:316
     public area_icemoon_underground_explored_graveyard_chapel()
     {
-        name = "Chapel Graveyard";
+        name = Tt.area_icemoon_underground_explored_graveyard_chapel.Text;
     }
 }
 
@@ -864,7 +865,7 @@ public partial class area_icemoon_underground_explored_virtual_domain : area_ice
     // tg: code/modules/bitrunning/areas.dm:45
     public area_icemoon_underground_explored_virtual_domain()
     {
-        name = "Virtual Domain Ice Ruins";
+        name = Tt.area_icemoon_underground_explored_virtual_domain.Text;
         icon_state = "bit_ice";
         area_flags = 41480;
         area_flags_mapping = 64;
@@ -878,7 +879,7 @@ public partial class area_misc_start : area_misc
     // tg: code/game/area/areas/misc.dm:29
     public area_misc_start()
     {
-        name = "start area";
+        name = Tt.area_misc_start.Text;
         icon_state = "start";
         requires_power = 0;
         static_lighting = 0;
@@ -895,7 +896,7 @@ public partial class area_misc_testroom_gateway_room : area_misc_testroom
     // tg: code/game/area/areas/misc.dm:47
     public area_misc_testroom_gateway_room()
     {
-        name = "Gateway Room";
+        name = Tt.area_misc_testroom_gateway_room.Text;
         icon = Dm.resource("icons/area/areas_station.dmi");
         icon_state = "gateway";
     }
@@ -908,7 +909,7 @@ public partial class area_misc_cordon
     // tg: code/modules/awaymissions/cordon.dm:57
     public area_misc_cordon()
     {
-        name = "CORDON";
+        name = Tt.area_misc_cordon.Text;
         icon_state = "cordon";
         static_lighting = 0;
         base_lighting_alpha = 255;
@@ -924,7 +925,7 @@ public partial class area_misc_anomaly_research : area_misc
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:74
     public area_misc_anomaly_research()
     {
-        name = "Anomaly Research Facility";
+        name = Tt.area_misc_anomaly_research.Text;
         icon = Dm.resource("icons/area/areas_ruins.dmi");
         icon_state = "anomaly_research";
         requires_power = 0;
@@ -945,7 +946,7 @@ public partial class area_misc_hilbertshotel
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:432
     public area_misc_hilbertshotel()
     {
-        name = "Hilbert's Hotel Room";
+        name = Tt.area_misc_hilbertshotel.Text;
         icon = Dm.resource("icons/area/areas_ruins.dmi");
         icon_state = "hilbertshotel";
         requires_power = 0;
@@ -970,7 +971,7 @@ public partial class area_misc_hilbertshotelstorage : area_misc
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:526
     public area_misc_hilbertshotelstorage()
     {
-        name = "Hilbert's Hotel Storage Room";
+        name = Tt.area_misc_hilbertshotelstorage.Text;
         icon = Dm.resource("icons/area/areas_ruins.dmi");
         icon_state = "hilbertshotel";
         requires_power = 0;
@@ -987,7 +988,7 @@ public partial class area_misc_survivalpod : area_misc
     // tg: code/modules/mining/equipment/survival_pod.dm:3
     public area_misc_survivalpod()
     {
-        name = Dm.text("\\improper Emergency Shelter");
+        name = Tt.area_misc_survivalpod.Text;
         icon_state = "away";
         static_lighting = 1;
         requires_power = 0;
@@ -1004,7 +1005,7 @@ public partial class area_virtual_domain : area
     // tg: code/modules/bitrunning/areas.dm:14
     public area_virtual_domain()
     {
-        name = "Virtual Domain Ruins";
+        name = Tt.area_virtual_domain.Text;
         icon_state = "bit_ruin";
         icon = Dm.resource("icons/area/areas_station.dmi");
         area_flags = 41480;
@@ -1033,7 +1034,7 @@ public partial class area_virtual_domain_safehouse : area_virtual_domain
     // tg: code/modules/bitrunning/areas.dm:29
     public area_virtual_domain_safehouse()
     {
-        name = "Virtual Domain Safehouse";
+        name = Tt.area_virtual_domain_safehouse.Text;
         area_flags = 41472;
         area_flags_mapping = 193;
         icon_state = "bit_safe";
@@ -1049,7 +1050,7 @@ public partial class area_virtual_domain_protected_space : area_virtual_domain
     // tg: code/modules/bitrunning/areas.dm:67
     public area_virtual_domain_protected_space()
     {
-        name = "Virtual Domain Safe Zone";
+        name = Tt.area_virtual_domain_protected_space.Text;
         area_flags = 41472;
         area_flags_mapping = 193;
         icon_state = "bit_safe";
@@ -1075,7 +1076,7 @@ public partial class area_deathmatch : area
     // tg: code/modules/deathmatch/deathmatch_mapping.dm:2
     public area_deathmatch()
     {
-        name = "Deathmatch Arena";
+        name = Tt.area_deathmatch.Text;
         requires_power = 0;
         default_gravity = 1;
         area_flags = 36608;

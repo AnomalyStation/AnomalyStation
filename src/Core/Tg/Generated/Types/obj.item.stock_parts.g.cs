@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_stock_parts;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,8 +21,8 @@ public partial class obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:6
     public obj_item_stock_parts()
     {
-        name = "stock part";
-        desc = "What?";
+        name = Tt.obj_item_stock_parts.Text;
+        desc = Tt.obj_item_stock_parts__desc.Text;
         icon = Dm.resource("icons/obj/devices/stock_parts.dmi");
         abstract_type = typeof(obj_item_stock_parts);
         w_class = 2;
@@ -51,7 +52,7 @@ public partial class obj_item_stock_parts_power_store
     // tg: code/modules/power/power_store.dm:12
     public obj_item_stock_parts_power_store()
     {
-        name = "power store abstract";
+        name = Tt.obj_item_stock_parts_power_store.Text;
     }
 }
 
@@ -62,8 +63,8 @@ public partial class obj_item_stock_parts_power_store_cell
     // tg: code/modules/power/cell.dm:8
     public obj_item_stock_parts_power_store_cell()
     {
-        name = "power cell";
-        desc = "A rechargeable electrochemical power cell.";
+        name = Tt.obj_item_stock_parts_power_store_cell.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell__desc.Text;
         icon = Dm.resource("icons/obj/machines/cell_charger.dmi");
         icon_state = "cell";
         inhand_icon_state = "cell";
@@ -92,8 +93,8 @@ public partial class obj_item_stock_parts_power_store_cell_lead
     // tg: code/game/objects/items/maintenance_loot.dm:35
     public obj_item_stock_parts_power_store_cell_lead()
     {
-        name = "lead-acid battery";
-        desc = "A primitive battery. It is quite large and feels unexpectedly heavy.";
+        name = Tt.obj_item_stock_parts_power_store_cell_lead.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_lead__desc.Text;
         icon = Dm.resource("icons/obj/maintenance_loot.dmi");
         icon_state = "lead_battery";
         force = 10;
@@ -125,8 +126,8 @@ public partial class obj_item_stock_parts_power_store_cell_crap
     // tg: code/modules/power/cell.dm:41
     public obj_item_stock_parts_power_store_cell_crap()
     {
-        name = Dm.text("\\improper Nanotrasen brand rechargeable AA cell");
-        desc = "You can't top the plasma top.";
+        name = Tt.obj_item_stock_parts_power_store_cell_crap.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_crap__desc.Text;
         icon_state = "aa_cell";
         maxcharge = 5000;
     }
@@ -157,8 +158,8 @@ public partial class obj_item_stock_parts_power_store_cell_upgraded
     // tg: code/modules/power/cell.dm:55
     public obj_item_stock_parts_power_store_cell_upgraded()
     {
-        name = "upgraded power cell";
-        desc = "A power cell with a slightly higher capacity than normal!";
+        name = Tt.obj_item_stock_parts_power_store_cell_upgraded.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_upgraded__desc.Text;
         icon_state = "9v_cell";
         maxcharge = 25000;
         chargerate = 5000;
@@ -179,8 +180,8 @@ public partial class obj_item_stock_parts_power_store_cell_upgraded_plus : obj_i
     // tg: code/modules/power/cell.dm:68
     public obj_item_stock_parts_power_store_cell_upgraded_plus()
     {
-        name = "upgraded power cell+";
-        desc = "A power cell with an even higher capacity than the base model!";
+        name = Tt.obj_item_stock_parts_power_store_cell_upgraded_plus.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_upgraded_plus__desc.Text;
         maxcharge = 50000;
     }
 }
@@ -192,7 +193,7 @@ public partial class obj_item_stock_parts_power_store_cell_secborg : obj_item_st
     // tg: code/modules/power/cell.dm:73
     public obj_item_stock_parts_power_store_cell_secborg()
     {
-        name = "security borg rechargeable D cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_secborg.Text;
         maxcharge = 6000;
     }
 
@@ -222,7 +223,7 @@ public partial class obj_item_stock_parts_power_store_cell_mini_egun : obj_item_
     // tg: code/modules/power/cell.dm:81
     public obj_item_stock_parts_power_store_cell_mini_egun()
     {
-        name = "miniature energy gun power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_mini_egun.Text;
         maxcharge = 6000;
     }
 }
@@ -234,7 +235,7 @@ public partial class obj_item_stock_parts_power_store_cell_hos_gun : obj_item_st
     // tg: code/modules/power/cell.dm:85
     public obj_item_stock_parts_power_store_cell_hos_gun()
     {
-        name = "X-01 multiphase energy gun power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_hos_gun.Text;
         maxcharge = 12000;
     }
 }
@@ -246,7 +247,7 @@ public partial class obj_item_stock_parts_power_store_cell_pulse : obj_item_stoc
     // tg: code/modules/power/cell.dm:89
     public obj_item_stock_parts_power_store_cell_pulse()
     {
-        name = "pulse rifle power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_pulse.Text;
         emp_damage_modifier = 0.5f;
         maxcharge = 400000;
         chargerate = 7500;
@@ -260,7 +261,7 @@ public partial class obj_item_stock_parts_power_store_cell_pulse_carbine : obj_i
     // tg: code/modules/power/cell.dm:95
     public obj_item_stock_parts_power_store_cell_pulse_carbine()
     {
-        name = "pulse carbine power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_pulse_carbine.Text;
         maxcharge = 50000;
     }
 }
@@ -272,7 +273,7 @@ public partial class obj_item_stock_parts_power_store_cell_pulse_pistol : obj_it
     // tg: code/modules/power/cell.dm:99
     public obj_item_stock_parts_power_store_cell_pulse_pistol()
     {
-        name = "pulse pistol power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_pulse_pistol.Text;
         maxcharge = 20000;
     }
 }
@@ -284,7 +285,7 @@ public partial class obj_item_stock_parts_power_store_cell_laser_pistol : obj_it
     // tg: code/modules/power/cell.dm:103
     public obj_item_stock_parts_power_store_cell_laser_pistol()
     {
-        name = "laser pistol power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_laser_pistol.Text;
         chargerate = 1500;
     }
 }
@@ -296,7 +297,7 @@ public partial class obj_item_stock_parts_power_store_cell_ninja : obj_item_stoc
     // tg: code/modules/power/cell.dm:107
     public obj_item_stock_parts_power_store_cell_ninja()
     {
-        name = "black power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_ninja.Text;
         icon_state = "bscell";
         emp_damage_modifier = 3;
         maxcharge = 100000;
@@ -318,7 +319,7 @@ public partial class obj_item_stock_parts_power_store_cell_high : obj_item_stock
     // tg: code/modules/power/cell.dm:115
     public obj_item_stock_parts_power_store_cell_high()
     {
-        name = "high-capacity power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_high.Text;
         icon_state = "hcell";
         emp_damage_modifier = 3;
         maxcharge = 100000;
@@ -351,8 +352,8 @@ public partial class obj_item_stock_parts_power_store_cell_high_slime_hypercharg
     // tg: code/modules/research/xenobiology/crossbreeding/_misc.dm:72
     public obj_item_stock_parts_power_store_cell_high_slime_hypercharged()
     {
-        name = "hypercharged slime core";
-        desc = "A charged yellow slime extract, infused with plasma. It almost hurts to touch.";
+        name = Tt.obj_item_stock_parts_power_store_cell_high_slime_hypercharged.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_high_slime_hypercharged__desc.Text;
         icon = Dm.resource("icons/mob/simple/slimes.dmi");
         icon_state = "yellow-core";
         rating = 7;
@@ -377,7 +378,7 @@ public partial class obj_item_stock_parts_power_store_cell_super : obj_item_stoc
     // tg: code/modules/power/cell.dm:127
     public obj_item_stock_parts_power_store_cell_super()
     {
-        name = "super-capacity power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_super.Text;
         icon_state = "scell";
         emp_damage_modifier = 5;
         maxcharge = 200000;
@@ -410,7 +411,7 @@ public partial class obj_item_stock_parts_power_store_cell_hyper : obj_item_stoc
     // tg: code/modules/power/cell.dm:138
     public obj_item_stock_parts_power_store_cell_hyper()
     {
-        name = "hyper-capacity power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_hyper.Text;
         icon_state = "hpcell";
         emp_damage_modifier = 5;
         maxcharge = 300000;
@@ -443,8 +444,8 @@ public partial class obj_item_stock_parts_power_store_cell_bluespace : obj_item_
     // tg: code/modules/power/cell.dm:149
     public obj_item_stock_parts_power_store_cell_bluespace()
     {
-        name = "bluespace power cell";
-        desc = "A rechargeable transdimensional power cell.";
+        name = Tt.obj_item_stock_parts_power_store_cell_bluespace.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_bluespace__desc.Text;
         icon_state = "bscell";
         emp_damage_modifier = 5;
         maxcharge = 400000;
@@ -477,7 +478,7 @@ public partial class obj_item_stock_parts_power_store_cell_infinite
     // tg: code/modules/power/cell.dm:168
     public obj_item_stock_parts_power_store_cell_infinite()
     {
-        name = "infinite-capacity power cell";
+        name = Tt.obj_item_stock_parts_power_store_cell_infinite.Text;
         icon_state = "icell";
         emp_damage_modifier = 0;
         maxcharge = 1E+31f;
@@ -500,8 +501,8 @@ public partial class obj_item_stock_parts_power_store_cell_infinite_abductor
     // tg: code/modules/power/cell.dm:180
     public obj_item_stock_parts_power_store_cell_infinite_abductor()
     {
-        name = "void core";
-        desc = "An alien power cell that produces energy seemingly out of nowhere.";
+        name = Tt.obj_item_stock_parts_power_store_cell_infinite_abductor.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_infinite_abductor__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "cell";
         maxcharge = 500000;
@@ -516,8 +517,8 @@ public partial class obj_item_stock_parts_power_store_cell_potato
     // tg: code/modules/power/cell.dm:192
     public obj_item_stock_parts_power_store_cell_potato()
     {
-        name = "potato battery";
-        desc = "A rechargeable starch based power cell.";
+        name = Tt.obj_item_stock_parts_power_store_cell_potato.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_potato__desc.Text;
         icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         icon_state = "potato";
         maxcharge = 3000;
@@ -543,8 +544,8 @@ public partial class obj_item_stock_parts_power_store_cell_emproof
     // tg: code/modules/power/cell.dm:209
     public obj_item_stock_parts_power_store_cell_emproof()
     {
-        name = Dm.text("\\improper EMP-proof cell");
-        desc = "An EMP-proof cell.";
+        name = Tt.obj_item_stock_parts_power_store_cell_emproof.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_emproof__desc.Text;
         emp_damage_modifier = 0;
         maxcharge = 5000;
     }
@@ -568,8 +569,8 @@ public partial class obj_item_stock_parts_power_store_cell_emproof_slime : obj_i
     // tg: code/modules/power/cell.dm:225
     public obj_item_stock_parts_power_store_cell_emproof_slime()
     {
-        name = "EMP-proof slime core";
-        desc = "A yellow slime core infused with plasma. Its organic nature makes it immune to EMPs.";
+        name = Tt.obj_item_stock_parts_power_store_cell_emproof_slime.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_emproof_slime__desc.Text;
         icon = Dm.resource("icons/mob/simple/slimes.dmi");
         icon_state = "yellow-core";
         maxcharge = 50000;
@@ -603,8 +604,8 @@ public partial class obj_item_stock_parts_power_store_cell_emergency_light
     // tg: code/modules/power/cell.dm:235
     public obj_item_stock_parts_power_store_cell_emergency_light()
     {
-        name = "miniature power cell";
-        desc = "A tiny power cell with a very low power capacity. Used in light fixtures to power them in the event of an outage.";
+        name = Tt.obj_item_stock_parts_power_store_cell_emergency_light.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_emergency_light__desc.Text;
         maxcharge = 1200;
         w_class = 1;
     }
@@ -624,8 +625,8 @@ public partial class obj_item_stock_parts_power_store_cell_crystal_cell
     // tg: code/modules/power/cell.dm:249
     public obj_item_stock_parts_power_store_cell_crystal_cell()
     {
-        name = "crystal power cell";
-        desc = "A high power cell made from crystallized plasma.";
+        name = Tt.obj_item_stock_parts_power_store_cell_crystal_cell.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_crystal_cell__desc.Text;
         icon_state = "crystal_cell";
         maxcharge = 500000;
         chargerate = 0;
@@ -648,8 +649,8 @@ public partial class obj_item_stock_parts_power_store_cell_ethereal
     // tg: code/modules/power/cell.dm:262
     public obj_item_stock_parts_power_store_cell_ethereal()
     {
-        name = "ahelp it";
-        desc = "you sohuldn't see this";
+        name = Tt.obj_item_stock_parts_power_store_cell_ethereal.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_ethereal__desc.Text;
         maxcharge = 30000;
         charge = 20000;
         icon_state = null;
@@ -673,8 +674,8 @@ public partial class obj_item_stock_parts_power_store_cell_minigun : obj_item_st
     // tg: code/modules/projectiles/guns/energy/laser_gatling.dm:148
     public obj_item_stock_parts_power_store_cell_minigun()
     {
-        name = "gatling gun fusion core";
-        desc = "Where did these come from?";
+        name = Tt.obj_item_stock_parts_power_store_cell_minigun.Text;
+        desc = Tt.obj_item_stock_parts_power_store_cell_minigun__desc.Text;
         maxcharge = 5000000;
         chargerate = 50000;
     }
@@ -687,8 +688,8 @@ public partial class obj_item_stock_parts_power_store_battery
     // tg: code/modules/power/battery.dm:2
     public obj_item_stock_parts_power_store_battery()
     {
-        name = "megacell";
-        desc = "A series of rechargeable electrochemical cells wired together to hold significantly more power than a standard power cell.";
+        name = Tt.obj_item_stock_parts_power_store_battery.Text;
+        desc = Tt.obj_item_stock_parts_power_store_battery__desc.Text;
         icon = Dm.resource("icons/obj/machines/cell_charger.dmi");
         icon_state = "cellbig";
         cell_size_prefix = "cellbig";
@@ -731,8 +732,8 @@ public partial class obj_item_stock_parts_power_store_battery_upgraded : obj_ite
     // tg: code/modules/power/battery.dm:27
     public obj_item_stock_parts_power_store_battery_upgraded()
     {
-        name = "upgraded megacell";
-        desc = "A battery with a slightly higher capacity than normal!";
+        name = Tt.obj_item_stock_parts_power_store_battery_upgraded.Text;
+        desc = Tt.obj_item_stock_parts_power_store_battery_upgraded__desc.Text;
         maxcharge = 2500000;
         chargerate = 500000;
     }
@@ -745,7 +746,7 @@ public partial class obj_item_stock_parts_power_store_battery_high : obj_item_st
     // tg: code/modules/power/battery.dm:33
     public obj_item_stock_parts_power_store_battery_high()
     {
-        name = "high-capacity megacell";
+        name = Tt.obj_item_stock_parts_power_store_battery_high.Text;
         icon_state = "hcellbig";
         maxcharge = 10000000;
         chargerate = 750000;
@@ -777,7 +778,7 @@ public partial class obj_item_stock_parts_power_store_battery_super : obj_item_s
     // tg: code/modules/power/battery.dm:43
     public obj_item_stock_parts_power_store_battery_super()
     {
-        name = "super-capacity megacell";
+        name = Tt.obj_item_stock_parts_power_store_battery_super.Text;
         icon_state = "scellbig";
         maxcharge = 20000000;
         chargerate = 1000000;
@@ -809,7 +810,7 @@ public partial class obj_item_stock_parts_power_store_battery_hyper : obj_item_s
     // tg: code/modules/power/battery.dm:53
     public obj_item_stock_parts_power_store_battery_hyper()
     {
-        name = "hyper-capacity megacell";
+        name = Tt.obj_item_stock_parts_power_store_battery_hyper.Text;
         icon_state = "hpcellbig";
         maxcharge = 30000000;
         chargerate = 1500000;
@@ -841,8 +842,8 @@ public partial class obj_item_stock_parts_power_store_battery_bluespace : obj_it
     // tg: code/modules/power/battery.dm:63
     public obj_item_stock_parts_power_store_battery_bluespace()
     {
-        name = "bluespace megacell";
-        desc = "A rechargeable transdimensional megacell.";
+        name = Tt.obj_item_stock_parts_power_store_battery_bluespace.Text;
+        desc = Tt.obj_item_stock_parts_power_store_battery_bluespace__desc.Text;
         icon_state = "bscellbig";
         maxcharge = 40000000;
         chargerate = 2000000;
@@ -874,8 +875,8 @@ public partial class obj_item_stock_parts_power_store_battery_crap : obj_item_st
     // tg: code/modules/power/battery.dm:81
     public obj_item_stock_parts_power_store_battery_crap()
     {
-        name = Dm.text("\\improper Nanotrasen brand rechargeable AA megacell");
-        desc = "You can't top the plasma top.";
+        name = Tt.obj_item_stock_parts_power_store_battery_crap.Text;
+        desc = Tt.obj_item_stock_parts_power_store_battery_crap__desc.Text;
         maxcharge = 500000;
     }
 }
@@ -898,8 +899,8 @@ public partial class obj_item_stock_parts_power_store_battery_infinite
     // tg: code/modules/power/battery.dm:89
     public obj_item_stock_parts_power_store_battery_infinite()
     {
-        name = "infinite-capacity megacell";
-        desc = "A transdimensional megacell with an inexhaustible capacity.";
+        name = Tt.obj_item_stock_parts_power_store_battery_infinite.Text;
+        desc = Tt.obj_item_stock_parts_power_store_battery_infinite__desc.Text;
         icon_state = "icellbig";
         maxcharge = 1E+31f;
         chargerate = 1E+31f;
@@ -925,8 +926,8 @@ public partial class obj_item_stock_parts_capacitor : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:31
     public obj_item_stock_parts_capacitor()
     {
-        name = "capacitor";
-        desc = "A basic capacitor used in the construction of a variety of devices.";
+        name = Tt.obj_item_stock_parts_capacitor.Text;
+        desc = Tt.obj_item_stock_parts_capacitor__desc.Text;
         icon_state = "capacitor";
     }
 
@@ -945,8 +946,8 @@ public partial class obj_item_stock_parts_capacitor_adv : obj_item_stock_parts_c
     // tg: code/modules/research/stock_parts.dm:64
     public obj_item_stock_parts_capacitor_adv()
     {
-        name = "advanced capacitor";
-        desc = "An advanced capacitor used in the construction of a variety of devices.";
+        name = Tt.obj_item_stock_parts_capacitor_adv.Text;
+        desc = Tt.obj_item_stock_parts_capacitor_adv__desc.Text;
         icon_state = "adv_capacitor";
         rating = 2;
         energy_rating = 3;
@@ -967,8 +968,8 @@ public partial class obj_item_stock_parts_capacitor_super : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:106
     public obj_item_stock_parts_capacitor_super()
     {
-        name = "super capacitor";
-        desc = "A super-high capacity capacitor used in the construction of a variety of devices.";
+        name = Tt.obj_item_stock_parts_capacitor_super.Text;
+        desc = Tt.obj_item_stock_parts_capacitor_super__desc.Text;
         icon_state = "super_capacitor";
         rating = 3;
         energy_rating = 5;
@@ -989,8 +990,8 @@ public partial class obj_item_stock_parts_capacitor_quadratic : obj_item_stock_p
     // tg: code/modules/research/stock_parts.dm:148
     public obj_item_stock_parts_capacitor_quadratic()
     {
-        name = "quadratic capacitor";
-        desc = "A capacity capacitor used in the construction of a variety of devices.";
+        name = Tt.obj_item_stock_parts_capacitor_quadratic.Text;
+        desc = Tt.obj_item_stock_parts_capacitor_quadratic__desc.Text;
         icon_state = "quadratic_capacitor";
         rating = 4;
         energy_rating = 10;
@@ -1011,8 +1012,8 @@ public partial class obj_item_stock_parts_scanning_module : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:37
     public obj_item_stock_parts_scanning_module()
     {
-        name = "scanning module";
-        desc = "A compact, high resolution scanning module used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_scanning_module.Text;
+        desc = Tt.obj_item_stock_parts_scanning_module__desc.Text;
         icon_state = "scan_module";
     }
 
@@ -1031,8 +1032,8 @@ public partial class obj_item_stock_parts_scanning_module_adv : obj_item_stock_p
     // tg: code/modules/research/stock_parts.dm:72
     public obj_item_stock_parts_scanning_module_adv()
     {
-        name = "advanced scanning module";
-        desc = "A compact, high resolution scanning module used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_scanning_module_adv.Text;
+        desc = Tt.obj_item_stock_parts_scanning_module_adv__desc.Text;
         icon_state = "adv_scan_module";
         rating = 2;
         energy_rating = 3;
@@ -1053,8 +1054,8 @@ public partial class obj_item_stock_parts_scanning_module_phasic : obj_item_stoc
     // tg: code/modules/research/stock_parts.dm:114
     public obj_item_stock_parts_scanning_module_phasic()
     {
-        name = "phasic scanning module";
-        desc = "A compact, high resolution phasic scanning module used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_scanning_module_phasic.Text;
+        desc = Tt.obj_item_stock_parts_scanning_module_phasic__desc.Text;
         icon_state = "super_scan_module";
         rating = 3;
         energy_rating = 5;
@@ -1075,8 +1076,8 @@ public partial class obj_item_stock_parts_scanning_module_triphasic : obj_item_s
     // tg: code/modules/research/stock_parts.dm:156
     public obj_item_stock_parts_scanning_module_triphasic()
     {
-        name = "triphasic scanning module";
-        desc = "A compact, ultra resolution triphasic scanning module used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_scanning_module_triphasic.Text;
+        desc = Tt.obj_item_stock_parts_scanning_module_triphasic__desc.Text;
         icon_state = "triphasic_scan_module";
         rating = 4;
         energy_rating = 10;
@@ -1097,8 +1098,8 @@ public partial class obj_item_stock_parts_servo : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:43
     public obj_item_stock_parts_servo()
     {
-        name = "micro-servo";
-        desc = "A tiny little servo motor used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_servo.Text;
+        desc = Tt.obj_item_stock_parts_servo__desc.Text;
         icon_state = "micro_servo";
         base_name = "servo";
     }
@@ -1118,8 +1119,8 @@ public partial class obj_item_stock_parts_servo_nano : obj_item_stock_parts_serv
     // tg: code/modules/research/stock_parts.dm:80
     public obj_item_stock_parts_servo_nano()
     {
-        name = "nano-servo";
-        desc = "A tiny little servo motor used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_servo_nano.Text;
+        desc = Tt.obj_item_stock_parts_servo_nano__desc.Text;
         icon_state = "nano_servo";
         rating = 2;
         energy_rating = 3;
@@ -1140,8 +1141,8 @@ public partial class obj_item_stock_parts_servo_pico : obj_item_stock_parts_serv
     // tg: code/modules/research/stock_parts.dm:122
     public obj_item_stock_parts_servo_pico()
     {
-        name = "pico-servo";
-        desc = "A tiny little servo motor used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_servo_pico.Text;
+        desc = Tt.obj_item_stock_parts_servo_pico__desc.Text;
         icon_state = "pico_servo";
         rating = 3;
         energy_rating = 5;
@@ -1162,8 +1163,8 @@ public partial class obj_item_stock_parts_servo_femto : obj_item_stock_parts_ser
     // tg: code/modules/research/stock_parts.dm:164
     public obj_item_stock_parts_servo_femto()
     {
-        name = "femto-servo";
-        desc = "A tiny little servo motor used in the construction of certain devices.";
+        name = Tt.obj_item_stock_parts_servo_femto.Text;
+        desc = Tt.obj_item_stock_parts_servo_femto__desc.Text;
         icon_state = "femto_servo";
         rating = 4;
         energy_rating = 10;
@@ -1184,8 +1185,8 @@ public partial class obj_item_stock_parts_micro_laser : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:50
     public obj_item_stock_parts_micro_laser()
     {
-        name = "micro-laser";
-        desc = "A tiny laser used in certain devices.";
+        name = Tt.obj_item_stock_parts_micro_laser.Text;
+        desc = Tt.obj_item_stock_parts_micro_laser__desc.Text;
         icon_state = "micro_laser";
     }
 
@@ -1204,8 +1205,8 @@ public partial class obj_item_stock_parts_micro_laser_high : obj_item_stock_part
     // tg: code/modules/research/stock_parts.dm:88
     public obj_item_stock_parts_micro_laser_high()
     {
-        name = "high-power micro-laser";
-        desc = "A tiny laser used in certain devices.";
+        name = Tt.obj_item_stock_parts_micro_laser_high.Text;
+        desc = Tt.obj_item_stock_parts_micro_laser_high__desc.Text;
         icon_state = "high_micro_laser";
         rating = 2;
         energy_rating = 3;
@@ -1226,9 +1227,9 @@ public partial class obj_item_stock_parts_micro_laser_ultra : obj_item_stock_par
     // tg: code/modules/research/stock_parts.dm:130
     public obj_item_stock_parts_micro_laser_ultra()
     {
-        name = "ultra-high-power micro-laser";
+        name = Tt.obj_item_stock_parts_micro_laser_ultra.Text;
         icon_state = "ultra_high_micro_laser";
-        desc = "A tiny laser used in certain devices.";
+        desc = Tt.obj_item_stock_parts_micro_laser_ultra__desc.Text;
         rating = 3;
         energy_rating = 5;
     }
@@ -1248,9 +1249,9 @@ public partial class obj_item_stock_parts_micro_laser_quadultra : obj_item_stock
     // tg: code/modules/research/stock_parts.dm:172
     public obj_item_stock_parts_micro_laser_quadultra()
     {
-        name = "quad-ultra micro-laser";
+        name = Tt.obj_item_stock_parts_micro_laser_quadultra.Text;
         icon_state = "quadultra_micro_laser";
-        desc = "A tiny laser used in certain devices.";
+        desc = Tt.obj_item_stock_parts_micro_laser_quadultra__desc.Text;
         rating = 4;
         energy_rating = 10;
     }
@@ -1270,8 +1271,8 @@ public partial class obj_item_stock_parts_matter_bin : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:56
     public obj_item_stock_parts_matter_bin()
     {
-        name = "matter bin";
-        desc = "A container designed to hold compressed matter awaiting reconstruction.";
+        name = Tt.obj_item_stock_parts_matter_bin.Text;
+        desc = Tt.obj_item_stock_parts_matter_bin__desc.Text;
         icon_state = "matter_bin";
     }
 
@@ -1290,8 +1291,8 @@ public partial class obj_item_stock_parts_matter_bin_adv : obj_item_stock_parts_
     // tg: code/modules/research/stock_parts.dm:96
     public obj_item_stock_parts_matter_bin_adv()
     {
-        name = "advanced matter bin";
-        desc = "A container designed to hold compressed matter awaiting reconstruction.";
+        name = Tt.obj_item_stock_parts_matter_bin_adv.Text;
+        desc = Tt.obj_item_stock_parts_matter_bin_adv__desc.Text;
         icon_state = "advanced_matter_bin";
         rating = 2;
         energy_rating = 3;
@@ -1312,8 +1313,8 @@ public partial class obj_item_stock_parts_matter_bin_super : obj_item_stock_part
     // tg: code/modules/research/stock_parts.dm:138
     public obj_item_stock_parts_matter_bin_super()
     {
-        name = "super matter bin";
-        desc = "A container designed to hold compressed matter awaiting reconstruction.";
+        name = Tt.obj_item_stock_parts_matter_bin_super.Text;
+        desc = Tt.obj_item_stock_parts_matter_bin_super__desc.Text;
         icon_state = "super_matter_bin";
         rating = 3;
         energy_rating = 5;
@@ -1334,8 +1335,8 @@ public partial class obj_item_stock_parts_matter_bin_bluespace : obj_item_stock_
     // tg: code/modules/research/stock_parts.dm:180
     public obj_item_stock_parts_matter_bin_bluespace()
     {
-        name = "bluespace matter bin";
-        desc = "A container designed to hold compressed matter awaiting reconstruction.";
+        name = Tt.obj_item_stock_parts_matter_bin_bluespace.Text;
+        desc = Tt.obj_item_stock_parts_matter_bin_bluespace__desc.Text;
         icon_state = "bluespace_matter_bin";
         rating = 4;
         energy_rating = 10;
@@ -1356,8 +1357,8 @@ public partial class obj_item_stock_parts_subspace : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:190
     public obj_item_stock_parts_subspace()
     {
-        name = "subspace stock part";
-        desc = "What?";
+        name = Tt.obj_item_stock_parts_subspace.Text;
+        desc = Tt.obj_item_stock_parts_subspace__desc.Text;
         abstract_type = typeof(obj_item_stock_parts_subspace);
     }
 }
@@ -1369,9 +1370,9 @@ public partial class obj_item_stock_parts_subspace_ansible : obj_item_stock_part
     // tg: code/modules/research/stock_parts.dm:195
     public obj_item_stock_parts_subspace_ansible()
     {
-        name = "subspace ansible";
+        name = Tt.obj_item_stock_parts_subspace_ansible.Text;
         icon_state = "subspace_ansible";
-        desc = "A compact module capable of sensing extradimensional activity.";
+        desc = Tt.obj_item_stock_parts_subspace_ansible__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:198
@@ -1389,9 +1390,9 @@ public partial class obj_item_stock_parts_subspace_filter : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:201
     public obj_item_stock_parts_subspace_filter()
     {
-        name = "hyperwave filter";
+        name = Tt.obj_item_stock_parts_subspace_filter.Text;
         icon_state = "hyperwave_filter";
-        desc = "A tiny device capable of filtering and converting super-intense radio waves.";
+        desc = Tt.obj_item_stock_parts_subspace_filter__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:204
@@ -1409,9 +1410,9 @@ public partial class obj_item_stock_parts_subspace_amplifier : obj_item_stock_pa
     // tg: code/modules/research/stock_parts.dm:207
     public obj_item_stock_parts_subspace_amplifier()
     {
-        name = "subspace amplifier";
+        name = Tt.obj_item_stock_parts_subspace_amplifier.Text;
         icon_state = "subspace_amplifier";
-        desc = "A compact micro-machine capable of amplifying weak subspace transmissions.";
+        desc = Tt.obj_item_stock_parts_subspace_amplifier__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:210
@@ -1429,9 +1430,9 @@ public partial class obj_item_stock_parts_subspace_treatment : obj_item_stock_pa
     // tg: code/modules/research/stock_parts.dm:213
     public obj_item_stock_parts_subspace_treatment()
     {
-        name = "subspace treatment disk";
+        name = Tt.obj_item_stock_parts_subspace_treatment.Text;
         icon_state = "treatment_disk";
-        desc = "A compact micro-machine capable of stretching out hyper-compressed radio waves.";
+        desc = Tt.obj_item_stock_parts_subspace_treatment__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:216
@@ -1449,9 +1450,9 @@ public partial class obj_item_stock_parts_subspace_analyzer : obj_item_stock_par
     // tg: code/modules/research/stock_parts.dm:219
     public obj_item_stock_parts_subspace_analyzer()
     {
-        name = "subspace wavelength analyzer";
+        name = Tt.obj_item_stock_parts_subspace_analyzer.Text;
         icon_state = "wavelength_analyzer";
-        desc = "A sophisticated analyzer capable of analyzing cryptic subspace wavelengths.";
+        desc = Tt.obj_item_stock_parts_subspace_analyzer__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:222
@@ -1469,9 +1470,9 @@ public partial class obj_item_stock_parts_subspace_crystal : obj_item_stock_part
     // tg: code/modules/research/stock_parts.dm:225
     public obj_item_stock_parts_subspace_crystal()
     {
-        name = "ansible crystal";
+        name = Tt.obj_item_stock_parts_subspace_crystal.Text;
         icon_state = "ansible_crystal";
-        desc = "A crystal made from pure glass used to transmit laser databursts to subspace.";
+        desc = Tt.obj_item_stock_parts_subspace_crystal__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:228
@@ -1489,9 +1490,9 @@ public partial class obj_item_stock_parts_subspace_transmitter : obj_item_stock_
     // tg: code/modules/research/stock_parts.dm:231
     public obj_item_stock_parts_subspace_transmitter()
     {
-        name = "subspace transmitter";
+        name = Tt.obj_item_stock_parts_subspace_transmitter.Text;
         icon_state = "subspace_transmitter";
-        desc = "A large piece of equipment used to open a window into the subspace dimension.";
+        desc = Tt.obj_item_stock_parts_subspace_transmitter__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:234
@@ -1509,9 +1510,9 @@ public partial class obj_item_stock_parts_card_reader : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:239
     public obj_item_stock_parts_card_reader()
     {
-        name = "card reader";
+        name = Tt.obj_item_stock_parts_card_reader.Text;
         icon_state = "card_reader";
-        desc = "A small magnetic card reader, used for devices that take and transmit holocredits.";
+        desc = Tt.obj_item_stock_parts_card_reader__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:242
@@ -1529,9 +1530,9 @@ public partial class obj_item_stock_parts_water_recycler : obj_item_stock_parts
     // tg: code/modules/research/stock_parts.dm:245
     public obj_item_stock_parts_water_recycler()
     {
-        name = "water recycler";
+        name = Tt.obj_item_stock_parts_water_recycler.Text;
         icon_state = "water_recycler";
-        desc = "A chemical reclamation component, which serves to re-accumulate and filter water over time.";
+        desc = Tt.obj_item_stock_parts_water_recycler__desc.Text;
     }
 
     // tg: code/modules/research/stock_parts.dm:248

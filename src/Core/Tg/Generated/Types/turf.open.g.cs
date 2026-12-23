@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_turf_open;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,8 +30,8 @@ public partial class turf_open_space_transit
     // tg: code/game/turfs/open/space/transit.dm:2
     public turf_open_space_transit()
     {
-        name = Dm.text("\\proper hyperspace");
-        desc = "What is this, light-speed? We need to go to plaid speed!";
+        name = Tt.turf_open_space_transit.Text;
+        desc = Tt.turf_open_space_transit__desc.Text;
         icon_state = "black";
         dir = 2;
         baseturfs = typeof(turf_open_space_transit);
@@ -103,7 +104,7 @@ public partial class turf_open_space_bluespace
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:285
     public turf_open_space_bluespace()
     {
-        name = Dm.text("\\proper bluespace hyperzone");
+        name = Tt.turf_open_space_bluespace.Text;
         icon_state = "bluespace";
         base_icon_state = "bluespace";
         baseturfs = typeof(turf_open_space_bluespace);
@@ -119,8 +120,8 @@ public partial class turf_open_genturf : turf_open
     // tg: code/datums/mapgen/JungleGenerator.dm:91
     public turf_open_genturf()
     {
-        name = "green ungenerated turf";
-        desc = "If you see this, and you're not a ghost, yell at coders";
+        name = Tt.turf_open_genturf.Text;
+        desc = Tt.turf_open_genturf__desc.Text;
         icon = Dm.resource("icons/turf/debug.dmi");
         icon_state = "genturf_green";
     }
@@ -133,7 +134,7 @@ public partial class turf_open_genturf_blue : turf_open_genturf
     // tg: code/datums/mapgen/JungleGenerator.dm:98
     public turf_open_genturf_blue()
     {
-        name = "blue ungenerated turf";
+        name = Tt.turf_open_genturf_blue.Text;
         icon_state = "genturf_blue";
     }
 }
@@ -145,7 +146,7 @@ public partial class turf_open_genturf_orange : turf_open_genturf
     // tg: code/datums/mapgen/JungleGenerator.dm:102
     public turf_open_genturf_orange()
     {
-        name = "orange ungenerated turf";
+        name = Tt.turf_open_genturf_orange.Text;
         icon_state = "genturf_orange";
     }
 }
@@ -170,7 +171,7 @@ public partial class turf_open_indestructible_rockyground : turf_open_indestruct
     {
         icon_state = "rockyash";
         icon = Dm.resource("icons/turf/mining.dmi");
-        name = "rocky ground";
+        name = Tt.turf_open_indestructible_rockyground.Text;
     }
 }
 
@@ -182,7 +183,7 @@ public partial class turf_open_indestructible_stone : turf_open_indestructible
     public turf_open_indestructible_stone()
     {
         icon_state = "stone_floor";
-        name = "stone brick floor";
+        name = Tt.turf_open_indestructible_stone.Text;
     }
 }
 
@@ -193,8 +194,8 @@ public partial class turf_open_indestructible_bitrunning_transport : turf_open_i
     // tg: code/modules/bitrunning/turfs.dm:2
     public turf_open_indestructible_bitrunning_transport()
     {
-        name = "circuit floor";
-        desc = "Looks complex. You can see the circuits running through the floor.";
+        name = Tt.turf_open_indestructible_bitrunning_transport.Text;
+        desc = Tt.turf_open_indestructible_bitrunning_transport__desc.Text;
         icon_state = "bitrunning";
     }
 }
@@ -206,7 +207,7 @@ public partial class turf_open_indestructible_hotelwood : turf_open_indestructib
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:273
     public turf_open_indestructible_hotelwood()
     {
-        desc = "Stylish dark wood with extra reinforcement. Secured firmly to the floor to prevent tampering.";
+        desc = Tt.turf_open_indestructible_hotelwood__desc.Text;
         icon_state = "wood";
         footstep = "wood";
         tiled_turf = 0;
@@ -220,7 +221,7 @@ public partial class turf_open_indestructible_hoteltile : turf_open_indestructib
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:279
     public turf_open_indestructible_hoteltile()
     {
-        desc = "Smooth tile with extra reinforcement. Secured firmly to the floor to prevent tampering.";
+        desc = Tt.turf_open_indestructible_hoteltile__desc.Text;
         icon_state = "showroomfloor";
         footstep = "floor";
         tiled_turf = 0;
@@ -234,7 +235,7 @@ public partial class turf_open_indestructible_tram
     // tg: code/modules/transport/tram/tram_floors.dm:148
     public turf_open_indestructible_tram()
     {
-        name = "tram guideway";
+        name = Tt.turf_open_indestructible_tram.Text;
         icon = Dm.resource("icons/turf/tram.dmi");
         icon_state = "tram_platform";
         base_icon_state = "tram_platform";
@@ -252,8 +253,8 @@ public partial class turf_open_indestructible_tram_plate : turf_open_indestructi
     // tg: code/modules/transport/tram/tram_floors.dm:167
     public turf_open_indestructible_tram_plate()
     {
-        name = "linear induction plate";
-        desc = "The linear induction plate that powers the tram.";
+        name = Tt.turf_open_indestructible_tram_plate.Text;
+        desc = Tt.turf_open_indestructible_tram_plate__desc.Text;
         icon_state = "tram_plate";
         base_icon_state = "tram_plate";
         flags_1 = 0;
@@ -279,9 +280,9 @@ public partial class turf_open_lava
     // tg: code/game/turfs/open/lava.dm:8
     public turf_open_lava()
     {
-        name = "lava";
+        name = Tt.turf_open_lava.Text;
         icon_state = "lava";
-        desc = "Looks painful to step in. Don't mine down.";
+        desc = Tt.turf_open_lava__desc.Text;
         gender = "plural";
         baseturfs = typeof(turf_open_lava);
         slowdown = 2;
@@ -306,8 +307,8 @@ public partial class turf_open_lava_plasma
     // tg: code/game/turfs/open/lava.dm:449
     public turf_open_lava_plasma()
     {
-        name = "liquid plasma";
-        desc = "A flowing stream of chilled liquid plasma. You probably shouldn't get in.";
+        name = Tt.turf_open_lava_plasma.Text;
+        desc = Tt.turf_open_lava_plasma__desc.Text;
         icon_state = "liquidplasma";
         initial_gas_mix = "n2=82;plasma=24;TEMP=120";
         baseturfs = typeof(turf_open_lava_plasma);
@@ -355,7 +356,7 @@ public partial class turf_open_lava_plasma_station : turf_open_lava_plasma
     // tg: code/game/turfs/open/lava.dm:548
     public turf_open_lava_plasma_station()
     {
-        desc = "A pool of chilled liquid plasma.  Only the most extreme fish live here.";
+        desc = Tt.turf_open_lava_plasma_station__desc.Text;
         initial_gas_mix = "o2=22;n2=82;TEMP=293.15";
         planetary_atmos = 0;
         baseturfs = typeof(turf_open_lava_plasma_station);
@@ -369,7 +370,7 @@ public partial class turf_open_lava_plasma_virtual_domain : turf_open_lava_plasm
     // tg: code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:22
     public turf_open_lava_plasma_virtual_domain()
     {
-        name = "plasma lake";
+        name = Tt.turf_open_lava_plasma_virtual_domain.Text;
         initial_gas_mix = "o2=22;n2=82;TEMP=180";
     }
 }
@@ -396,7 +397,7 @@ public partial class turf_open_lava_smooth
     // tg: code/game/turfs/open/lava.dm:373
     public turf_open_lava_smooth()
     {
-        name = "lava";
+        name = Tt.turf_open_lava_smooth.Text;
         baseturfs = typeof(turf_open_lava_smooth);
         icon = Dm.resource("icons/turf/floors/lava.dmi");
         mask_icon = Dm.resource("icons/turf/floors/lava_mask.dmi");
@@ -467,8 +468,8 @@ public partial class turf_open_chasm
     // tg: code/game/turfs/open/chasm.dm:3
     public turf_open_chasm()
     {
-        name = "chasm";
-        desc = "Watch your step.";
+        name = Tt.turf_open_chasm.Text;
+        desc = Tt.turf_open_chasm__desc.Text;
         baseturfs = typeof(turf_open_chasm);
         icon = Dm.resource("icons/turf/floors/chasms.dmi");
         icon_state = "chasms-255";
@@ -540,7 +541,7 @@ public partial class turf_open_chasm_true
     // tg: code/game/turfs/open/chasm.dm:120
     public turf_open_chasm_true()
     {
-        desc = "There's nothing at the bottom. Absolutely nothing.";
+        desc = Tt.turf_open_chasm_true__desc.Text;
         baseturfs = typeof(turf_open_chasm_true);
     }
 }
@@ -563,8 +564,8 @@ public partial class turf_open_chasm_true_no_smooth_fake_motion_sand : turf_open
     // tg: code/modules/deathmatch/deathmatch_mapping.dm:16
     public turf_open_chasm_true_no_smooth_fake_motion_sand()
     {
-        name = "air";
-        desc = "Don't jump off, unless you want to fall a really long distance.";
+        name = Tt.turf_open_chasm_true_no_smooth_fake_motion_sand.Text;
+        desc = Tt.turf_open_chasm_true_no_smooth_fake_motion_sand__desc.Text;
         icon_state = "sandmoving";
         base_icon_state = "sandmoving";
         icon = Dm.resource("icons/turf/floors.dmi");
@@ -590,7 +591,7 @@ public partial class turf_open_chasm_true_fakeout : turf_open_chasm_true
     // tg: code/modules/deathmatch/deathmatch_mapping.dm:29
     public turf_open_chasm_true_fakeout()
     {
-        name = "floor";
+        name = Tt.turf_open_chasm_true_fakeout.Text;
         icon_state = "wood";
         base_icon_state = "floor";
         icon = Dm.resource("icons/turf/floors.dmi");
@@ -605,7 +606,7 @@ public partial class turf_open_chasm_pride
     // tg: code/game/turfs/open/chasm.dm:146
     public turf_open_chasm_pride()
     {
-        desc = "It's beautiful down there, dotted with pinpricks of light.";
+        desc = Tt.turf_open_chasm_pride__desc.Text;
         baseturfs = typeof(turf_open_chasm_pride);
         light_color = "#8589fa";
         light_range = 1.9f;
@@ -681,7 +682,7 @@ public partial class turf_open_cliff_snowrock_virtual_domain : turf_open_cliff_s
     // tg: code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:18
     public turf_open_cliff_snowrock_virtual_domain()
     {
-        name = "icy cliff";
+        name = Tt.turf_open_cliff_snowrock_virtual_domain.Text;
         initial_gas_mix = "o2=22;n2=82;TEMP=180";
     }
 }
@@ -696,8 +697,8 @@ public partial class turf_open_openspace
     // tg: code/game/turfs/open/openspace.dm:2
     public turf_open_openspace()
     {
-        name = "open space";
-        desc = "Watch your step!";
+        name = Tt.turf_open_openspace.Text;
+        desc = Tt.turf_open_openspace__desc.Text;
         icon_state = "pure_white";
         baseturfs = typeof(turf_open_openspace);
         overfloor_placed = 0;
@@ -744,7 +745,7 @@ public partial class turf_open_openspace_icemoon
     // tg: code/game/turfs/open/openspace.dm:185
     public turf_open_openspace_icemoon()
     {
-        name = "ice chasm";
+        name = Tt.turf_open_openspace_icemoon.Text;
         baseturfs = typeof(turf_open_openspace_icemoon);
         initial_gas_mix = "ICEMOON_ATMOS";
         planetary_atmos = 1;
@@ -781,7 +782,7 @@ public partial class turf_open_openspace_xenobio : turf_open_openspace
     // tg: code/game/turfs/open/openspace.dm:218
     public turf_open_openspace_xenobio()
     {
-        name = "xenobio bz air";
+        name = Tt.turf_open_openspace_xenobio.Text;
         initial_gas_mix = "bz=100;TEMP=293.15";
     }
 }
@@ -825,9 +826,9 @@ public partial class turf_open_water
     // tg: code/game/turfs/open/water.dm:2
     public turf_open_water()
     {
-        name = "water";
+        name = Tt.turf_open_water.Text;
         gender = "plural";
-        desc = "Shallow water.";
+        desc = Tt.turf_open_water__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "riverwater_motion";
         baseturfs = typeof(turf_open_water);
@@ -867,8 +868,8 @@ public partial class turf_open_water_no_planet_atmos_deep : turf_open_water_no_p
     // tg: code/game/turfs/open/water.dm:91
     public turf_open_water_no_planet_atmos_deep()
     {
-        name = "deep water";
-        desc = "Less shallow water.";
+        name = Tt.turf_open_water_no_planet_atmos_deep.Text;
+        desc = Tt.turf_open_water_no_planet_atmos_deep__desc.Text;
         icon_state = "deep_riverwater_motion";
         immerse_overlay = "immerse_deep";
         baseturfs = typeof(turf_open_water_no_planet_atmos_deep);
@@ -883,8 +884,8 @@ public partial class turf_open_water_no_planet_atmos_deep_lethal : turf_open_wat
     // tg: code/game/turfs/open/water.dm:99
     public turf_open_water_no_planet_atmos_deep_lethal()
     {
-        name = "treacherous water";
-        desc = "Less shallow, very dangerous water. You feel like it would be a very bad idea to enter this water.";
+        name = Tt.turf_open_water_no_planet_atmos_deep_lethal.Text;
+        desc = Tt.turf_open_water_no_planet_atmos_deep_lethal__desc.Text;
         stamina_entry_cost = 25;
         ticking_stamina_cost = 15;
         ticking_oxy_damage = 2;
@@ -901,7 +902,7 @@ public partial class turf_open_water_beach
     {
         planetary_atmos = 0;
         gender = "plural";
-        desc = "Come on in, it's great!";
+        desc = Tt.turf_open_water_beach__desc.Text;
         icon = Dm.resource("icons/turf/beach.dmi");
         icon_state = "water";
         base_icon_state = "water";
@@ -918,7 +919,7 @@ public partial class turf_open_water_beach_tizira : turf_open_water_beach
     // tg: code/game/turfs/open/water.dm:203
     public turf_open_water_beach_tizira()
     {
-        desc = "Shallow water. It somehow reminds you of lizardfolk.";
+        desc = Tt.turf_open_water_beach_tizira__desc.Text;
         icon_state = "tizira_water";
         base_icon_state = "tizira_water";
         baseturfs = typeof(turf_open_water_beach_tizira);
@@ -933,8 +934,8 @@ public partial class turf_open_water_deep_beach : turf_open_water
     // tg: code/game/turfs/open/water.dm:123
     public turf_open_water_deep_beach()
     {
-        name = "deep water";
-        desc = "Don't forget your life jacket.";
+        name = Tt.turf_open_water_deep_beach.Text;
+        desc = Tt.turf_open_water_deep_beach__desc.Text;
         immerse_overlay = "immerse_deep";
         icon = Dm.resource("icons/turf/beach.dmi");
         icon_state = "deepwater";
@@ -952,8 +953,8 @@ public partial class turf_open_water_deep_beach_lethal : turf_open_water_deep_be
     // tg: code/game/turfs/open/water.dm:134
     public turf_open_water_deep_beach_lethal()
     {
-        name = "treacherous water";
-        desc = "You think entering this water would probably go extremely badly.";
+        name = Tt.turf_open_water_deep_beach_lethal.Text;
+        desc = Tt.turf_open_water_deep_beach_lethal__desc.Text;
     }
 }
 
@@ -996,9 +997,9 @@ public partial class turf_open_water_hot_spring
     // tg: code/game/turfs/open/water.dm:214
     public turf_open_water_hot_spring()
     {
-        name = "hot spring";
+        name = Tt.turf_open_water_hot_spring.Text;
         icon_state = "pool_1";
-        desc = "Water kept warm through some unknown heat source, possibly a geothermal heat source far underground. Whatever it is, it feels pretty damn nice to swim, and you can even catch a glimpse of the odd fish darting through the water.";
+        desc = Tt.turf_open_water_hot_spring__desc.Text;
         baseturfs = typeof(turf_open_water_hot_spring);
         planetary_atmos = 0;
         immerse_overlay_alpha = 190;
@@ -1058,7 +1059,7 @@ public partial class turf_open_ai_visible
     // tg: code/modules/mob/living/silicon/ai/multicam.dm:87
     public turf_open_ai_visible()
     {
-        name = "";
+        name = Tt.turf_open_ai_visible.Text;
         icon = Dm.resource("icons/hud/pic_in_pic.dmi");
         icon_state = "room_background";
         turf_flags = 1;

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_station_trait;
 
 namespace Anomaly.Core.Tg;
 
@@ -13,7 +14,7 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/station_trait")]
 public partial class datum_station_trait
 {
-    public string name = "unnamed station trait"; // tg: code/datums/station_traits/_station_trait.dm:9
+    public string name = Tt.datum_station_trait.Text; // tg: code/datums/station_traits/_station_trait.dm:9
     public float trait_type = 2; // tg: code/datums/station_traits/_station_trait.dm:11
     public float trait_processes = 0; // tg: code/datums/station_traits/_station_trait.dm:13
     public float weight = 10; // tg: code/datums/station_traits/_station_trait.dm:15
@@ -59,7 +60,7 @@ public partial class datum_station_trait_job_cargorilla
     // tg: code/datums/station_traits/job_traits.dm:62
     public datum_station_trait_job_cargorilla()
     {
-        name = "Cargo Gorilla";
+        name = Tt.datum_station_trait_job_cargorilla.Text;
         button_desc = "Sign up to become the Cargo Gorilla, a peaceful shepherd of boxes.";
         weight = 1;
         show_in_report = 0;
@@ -74,7 +75,7 @@ public partial class datum_station_trait_job_bridge_assistant
     // tg: code/datums/station_traits/job_traits.dm:91
     public datum_station_trait_job_bridge_assistant()
     {
-        name = "Bridge Assistant";
+        name = Tt.datum_station_trait_job_bridge_assistant.Text;
         button_desc = "Sign up to become the Bridge Assistant and watch over the Bridge.";
         weight = 2;
         report_message = "We have installed a Bridge Assistant on your station.";
@@ -90,7 +91,7 @@ public partial class datum_station_trait_job_veteran_advisor
     // tg: code/datums/station_traits/job_traits.dm:143
     public datum_station_trait_job_veteran_advisor()
     {
-        name = "Veteran Advisor";
+        name = Tt.datum_station_trait_job_veteran_advisor.Text;
         button_desc = "Sign up to become a DISABLED but hard boiled Veteran Advisor of Nanotrasen Security Force. Advise HoS and Captain, train Officers, all while fighting your PTSD.";
         weight = 2;
         report_message = "Veteran Security Advisor has been assigned to your station to help with Security matters.";
@@ -106,7 +107,7 @@ public partial class datum_station_trait_job_human_ai
     // tg: code/datums/station_traits/job_traits.dm:154
     public datum_station_trait_job_human_ai()
     {
-        name = "Human AI";
+        name = Tt.datum_station_trait_job_human_ai.Text;
         button_desc = "Sign up to become the \"AI\".";
         weight = 1;
         trait_flags = 7;
@@ -124,7 +125,7 @@ public partial class datum_station_trait_job_pun_pun
     // tg: code/datums/station_traits/job_traits.dm:219
     public datum_station_trait_job_pun_pun()
     {
-        name = "Pun Pun is a Crewmember";
+        name = Tt.datum_station_trait_job_pun_pun.Text;
         button_desc = "Ook ook ah ah, sign up to play as the bartender's monkey.";
         weight = 0;
         report_message = "We've evaluated the bartender's monkey to have the mental capacity of the average crewmember. As such, we made them one.";
@@ -140,7 +141,7 @@ public partial class datum_station_trait_carp_infestation : datum_station_trait
     // tg: code/datums/station_traits/negative_traits.dm:2
     public datum_station_trait_carp_infestation()
     {
-        name = "Carp infestation";
+        name = Tt.datum_station_trait_carp_infestation.Text;
         trait_type = 3;
         weight = 5;
         show_in_report = 1;
@@ -156,7 +157,7 @@ public partial class datum_station_trait_distant_supply_lines
     // tg: code/datums/station_traits/negative_traits.dm:10
     public datum_station_trait_distant_supply_lines()
     {
-        name = "Distant supply lines";
+        name = Tt.datum_station_trait_distant_supply_lines.Text;
         trait_type = 3;
         weight = 3;
         show_in_report = 1;
@@ -178,7 +179,7 @@ public partial class datum_station_trait_mail_blocked
     // tg: code/datums/station_traits/negative_traits.dm:22
     public datum_station_trait_mail_blocked()
     {
-        name = "Postal workers strike";
+        name = Tt.datum_station_trait_mail_blocked.Text;
         trait_type = 3;
         weight = 2;
         show_in_report = 1;
@@ -197,7 +198,7 @@ public partial class datum_station_trait_late_arrivals : datum_station_trait
     // tg: code/datums/station_traits/negative_traits.dm:45
     public datum_station_trait_late_arrivals()
     {
-        name = "Late Arrivals";
+        name = Tt.datum_station_trait_late_arrivals.Text;
         trait_type = 3;
         weight = 2;
         show_in_report = 1;
@@ -220,7 +221,7 @@ public partial class datum_station_trait_random_spawns : datum_station_trait
     // tg: code/datums/station_traits/negative_traits.dm:54
     public datum_station_trait_random_spawns()
     {
-        name = "Drive-by landing";
+        name = Tt.datum_station_trait_random_spawns.Text;
         trait_type = 3;
         weight = 2;
         show_in_report = 1;
@@ -243,7 +244,7 @@ public partial class datum_station_trait_hangover
     // tg: code/datums/station_traits/negative_traits.dm:63
     public datum_station_trait_hangover()
     {
-        name = "Hangover";
+        name = Tt.datum_station_trait_hangover.Text;
         trait_type = 3;
         weight = 2;
         show_in_report = 1;
@@ -266,7 +267,7 @@ public partial class datum_station_trait_blackout
     // tg: code/datums/station_traits/negative_traits.dm:100
     public datum_station_trait_blackout()
     {
-        name = "Blackout";
+        name = Tt.datum_station_trait_blackout.Text;
         trait_type = 3;
         weight = 3;
         show_in_report = 1;
@@ -281,7 +282,7 @@ public partial class datum_station_trait_empty_maint : datum_station_trait
     // tg: code/datums/station_traits/negative_traits.dm:113
     public datum_station_trait_empty_maint()
     {
-        name = "Cleaned out maintenance";
+        name = Tt.datum_station_trait_empty_maint.Text;
         trait_type = 3;
         weight = 5;
         cost = 0.5f;
@@ -308,7 +309,7 @@ public partial class datum_station_trait_overflow_job_bureaucracy
     // tg: code/datums/station_traits/negative_traits.dm:126
     public datum_station_trait_overflow_job_bureaucracy()
     {
-        name = "Overflow bureaucracy mistake";
+        name = Tt.datum_station_trait_overflow_job_bureaucracy.Text;
         trait_type = 3;
         weight = 5;
         show_in_report = 1;
@@ -322,7 +323,7 @@ public partial class datum_station_trait_slow_shuttle : datum_station_trait
     // tg: code/datums/station_traits/negative_traits.dm:147
     public datum_station_trait_slow_shuttle()
     {
-        name = "Slow Shuttle";
+        name = Tt.datum_station_trait_slow_shuttle.Text;
         trait_type = 3;
         weight = 5;
         show_in_report = 1;
@@ -345,7 +346,7 @@ public partial class datum_station_trait_bot_languages
     // tg: code/datums/station_traits/negative_traits.dm:156
     public datum_station_trait_bot_languages()
     {
-        name = "Bot Language Matrix Malfunction";
+        name = Tt.datum_station_trait_bot_languages.Text;
         trait_type = 3;
         weight = 4;
         cost = 0.5f;
@@ -362,7 +363,7 @@ public partial class datum_station_trait_machine_languages
     // tg: code/datums/station_traits/negative_traits.dm:177
     public datum_station_trait_machine_languages()
     {
-        name = "Machine Language Matrix Malfunction";
+        name = Tt.datum_station_trait_machine_languages.Text;
         trait_type = 3;
         weight = 2;
         cost = 1;
@@ -379,7 +380,7 @@ public partial class datum_station_trait_revenge_of_pun_pun
     // tg: code/datums/station_traits/negative_traits.dm:193
     public datum_station_trait_revenge_of_pun_pun()
     {
-        name = "Revenge of Pun Pun";
+        name = Tt.datum_station_trait_revenge_of_pun_pun.Text;
         trait_type = 3;
         weight = 2;
         cost = 0.5f;
@@ -398,7 +399,7 @@ public partial class datum_station_trait_random_event_weight_modifier
     // tg: code/datums/station_traits/negative_traits.dm:288
     public datum_station_trait_random_event_weight_modifier()
     {
-        name = "Random Event Modifier";
+        name = Tt.datum_station_trait_random_event_weight_modifier.Text;
         report_message = "A random event has been modified this shift! Someone forgot to set this!";
         show_in_report = 1;
         abstract_type = typeof(datum_station_trait_random_event_weight_modifier);
@@ -413,7 +414,7 @@ public partial class datum_station_trait_random_event_weight_modifier_ion_storms
     // tg: code/datums/station_traits/negative_traits.dm:311
     public datum_station_trait_random_event_weight_modifier_ion_storms()
     {
-        name = "Ionic Stormfront";
+        name = Tt.datum_station_trait_random_event_weight_modifier_ion_storms.Text;
         report_message = "An ionic stormfront is passing over your station's system. Expect an increased likelihood of ion storms afflicting your station's silicon units.";
         trait_type = 3;
         weight = 3;
@@ -429,7 +430,7 @@ public partial class datum_station_trait_random_event_weight_modifier_rad_storms
     // tg: code/datums/station_traits/negative_traits.dm:324
     public datum_station_trait_random_event_weight_modifier_rad_storms()
     {
-        name = "Radiation Stormfront";
+        name = Tt.datum_station_trait_random_event_weight_modifier_rad_storms.Text;
         report_message = "A radioactive stormfront is passing through your station's system. Expect an increased likelihood of radiation storms passing over your station, as well the potential for multiple radiation storms to occur during your shift.";
         trait_type = 3;
         weight = 2;
@@ -446,7 +447,7 @@ public partial class datum_station_trait_random_event_weight_modifier_dust_storm
     // tg: code/datums/station_traits/negative_traits.dm:333
     public datum_station_trait_random_event_weight_modifier_dust_storms()
     {
-        name = "Dust Stormfront";
+        name = Tt.datum_station_trait_random_event_weight_modifier_dust_storms.Text;
         report_message = "The space around your station is clouded by heavy pockets of space dust. Expect an increased likelihood of space dust storms damaging the station hull.";
         trait_type = 3;
         weight = 2;
@@ -464,7 +465,7 @@ public partial class datum_station_trait_random_event_weight_modifier_shuttle_lo
     // tg: code/datums/station_traits/positive_traits.dm:338
     public datum_station_trait_random_event_weight_modifier_shuttle_loans()
     {
-        name = "Loaner Shuttle";
+        name = Tt.datum_station_trait_random_event_weight_modifier_shuttle_loans.Text;
         report_message = "Due to an uptick in pirate attacks around your sector, there are few supply vessels in nearby space willing to assist with special requests. Expect to receive more shuttle loan opportunities, with slightly higher payouts.";
         trait_type = 1;
         weight = 4;
@@ -482,7 +483,7 @@ public partial class datum_station_trait_random_event_weight_modifier_wise_cows
     // tg: code/datums/station_traits/positive_traits.dm:348
     public datum_station_trait_random_event_weight_modifier_wise_cows()
     {
-        name = "Wise Cow Invasion";
+        name = Tt.datum_station_trait_random_event_weight_modifier_wise_cows.Text;
         report_message = "Bluespace harmonic readings show unusual interpolative signals between your sector and agricultural sector MMF-D-02. Expect an increase in cow encounters. Encownters, if you will.";
         trait_type = 1;
         weight = 1;
@@ -503,7 +504,7 @@ public partial class datum_station_trait_cramped_escape_pods : datum_station_tra
     // tg: code/datums/station_traits/negative_traits.dm:343
     public datum_station_trait_cramped_escape_pods()
     {
-        name = "Cramped Escape Pods";
+        name = Tt.datum_station_trait_cramped_escape_pods.Text;
         trait_type = 3;
         weight = 5;
         show_in_report = 1;
@@ -526,7 +527,7 @@ public partial class datum_station_trait_revolutionary_trashing
     // tg: code/datums/station_traits/negative_traits.dm:352
     public datum_station_trait_revolutionary_trashing()
     {
-        name = "Post-Revolutionary Fervor";
+        name = Tt.datum_station_trait_revolutionary_trashing.Text;
         show_in_report = 1;
         report_message = "Your station was recently reclaimed from a revolutionary commune. We couldn't clean up after them in time.";
         trait_type = 3;
@@ -545,7 +546,7 @@ public partial class datum_station_trait_nebula
     // tg: code/datums/station_traits/negative_traits.dm:463
     public datum_station_trait_nebula()
     {
-        name = "Nebula";
+        name = Tt.datum_station_trait_nebula.Text;
         abstract_type = typeof(datum_station_trait_nebula);
         weight = 0;
         show_in_report = 1;
@@ -588,7 +589,7 @@ public partial class datum_station_trait_nebula_hostile_radiation
     // tg: code/datums/station_traits/negative_traits.dm:551
     public datum_station_trait_nebula_hostile_radiation()
     {
-        name = "Radioactive Nebula";
+        name = Tt.datum_station_trait_nebula_hostile_radiation.Text;
         trait_type = 3;
         trait_flags = 2;
         weight = 1;
@@ -630,7 +631,7 @@ public partial class datum_station_trait_storm_foreverstorm
     // tg: code/datums/station_traits/negative_traits.dm:733
     public datum_station_trait_storm_foreverstorm()
     {
-        name = "Forever Storm";
+        name = Tt.datum_station_trait_storm_foreverstorm.Text;
         trait_type = 3;
         trait_flags = 1;
         weight = 3;
@@ -647,7 +648,7 @@ public partial class datum_station_trait_spiked_drinks : datum_station_trait
     // tg: code/datums/station_traits/negative_traits.dm:747
     public datum_station_trait_spiked_drinks()
     {
-        name = "Spiked Drinks";
+        name = Tt.datum_station_trait_spiked_drinks.Text;
         trait_type = 3;
         weight = 3;
         cost = 0.5f;
@@ -664,7 +665,7 @@ public partial class datum_station_trait_structural_weakness : datum_station_tra
     // tg: code/datums/station_traits/negative_traits.dm:756
     public datum_station_trait_structural_weakness()
     {
-        name = "Structural Weaknesses";
+        name = Tt.datum_station_trait_structural_weakness.Text;
         trait_type = 3;
         weight = 5;
         show_in_report = 1;
@@ -680,7 +681,7 @@ public partial class datum_station_trait_vending_shortage : datum_station_trait
     // tg: code/datums/station_traits/negative_traits.dm:765
     public datum_station_trait_vending_shortage()
     {
-        name = "Vending products shortage";
+        name = Tt.datum_station_trait_vending_shortage.Text;
         trait_type = 3;
         weight = 3;
         show_in_report = 1;
@@ -697,7 +698,7 @@ public partial class datum_station_trait_bananium_shipment
     // tg: code/datums/station_traits/neutral_traits.dm:3
     public datum_station_trait_bananium_shipment()
     {
-        name = "Bananium Shipment";
+        name = Tt.datum_station_trait_bananium_shipment.Text;
         trait_type = 2;
         weight = 5;
         cost = 0.5f;
@@ -713,7 +714,7 @@ public partial class datum_station_trait_unnatural_atmosphere : datum_station_tr
     // tg: code/datums/station_traits/neutral_traits.dm:16
     public datum_station_trait_unnatural_atmosphere()
     {
-        name = "Unnatural atmospherical properties";
+        name = Tt.datum_station_trait_unnatural_atmosphere.Text;
         trait_type = 2;
         weight = 5;
         cost = 0.5f;
@@ -731,7 +732,7 @@ public partial class datum_station_trait_pun_pun_gym_day : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:29
     public datum_station_trait_pun_pun_gym_day()
     {
-        name = "Pun Pun Gym Day";
+        name = Tt.datum_station_trait_pun_pun_gym_day.Text;
         trait_type = 2;
         weight = 1;
         cost = 0.5f;
@@ -755,7 +756,7 @@ public partial class datum_station_trait_spider_infestation : datum_station_trai
     // tg: code/datums/station_traits/neutral_traits.dm:40
     public datum_station_trait_spider_infestation()
     {
-        name = "Spider Infestation";
+        name = Tt.datum_station_trait_spider_infestation.Text;
         trait_type = 2;
         weight = 5;
         report_message = "We have introduced a natural countermeasure to reduce the number of rodents on board your station.";
@@ -770,7 +771,7 @@ public partial class datum_station_trait_unique_ai
     // tg: code/datums/station_traits/neutral_traits.dm:47
     public datum_station_trait_unique_ai()
     {
-        name = "Unique AI";
+        name = Tt.datum_station_trait_unique_ai.Text;
         trait_type = 2;
         trait_flags = 7;
         weight = 5;
@@ -787,7 +788,7 @@ public partial class datum_station_trait_ian_adventure
     // tg: code/datums/station_traits/neutral_traits.dm:62
     public datum_station_trait_ian_adventure()
     {
-        name = "Ian's Adventure";
+        name = Tt.datum_station_trait_ian_adventure.Text;
         trait_type = 2;
         weight = 5;
         show_in_report = 0;
@@ -803,7 +804,7 @@ public partial class datum_station_trait_glitched_pdas : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:122
     public datum_station_trait_glitched_pdas()
     {
-        name = "PDA glitch";
+        name = Tt.datum_station_trait_glitched_pdas.Text;
         trait_type = 2;
         weight = 5;
         show_in_report = 1;
@@ -820,7 +821,7 @@ public partial class datum_station_trait_announcement_intern
     // tg: code/datums/station_traits/neutral_traits.dm:131
     public datum_station_trait_announcement_intern()
     {
-        name = "Announcement Intern";
+        name = Tt.datum_station_trait_announcement_intern.Text;
         trait_type = 2;
         weight = 1;
         show_in_report = 1;
@@ -842,7 +843,7 @@ public partial class datum_station_trait_announcement_medbot
     // tg: code/datums/station_traits/neutral_traits.dm:148
     public datum_station_trait_announcement_medbot()
     {
-        name = "Announcement \"System\"";
+        name = Tt.datum_station_trait_announcement_medbot.Text;
         trait_type = 2;
         weight = 1;
         show_in_report = 1;
@@ -864,7 +865,7 @@ public partial class datum_station_trait_colored_assistants
     // tg: code/datums/station_traits/neutral_traits.dm:160
     public datum_station_trait_colored_assistants()
     {
-        name = "Colored Assistants";
+        name = Tt.datum_station_trait_colored_assistants.Text;
         trait_type = 2;
         weight = 10;
         show_in_report = 1;
@@ -891,7 +892,7 @@ public partial class datum_station_trait_birthday
     // tg: code/datums/station_traits/neutral_traits.dm:175
     public datum_station_trait_birthday()
     {
-        name = "Employee Birthday";
+        name = Tt.datum_station_trait_birthday.Text;
         trait_type = 2;
         weight = 2;
         show_in_report = 1;
@@ -914,7 +915,7 @@ public partial class datum_station_trait_scryers
     // tg: code/datums/station_traits/neutral_traits.dm:307
     public datum_station_trait_scryers()
     {
-        name = "Scryers";
+        name = Tt.datum_station_trait_scryers.Text;
         trait_type = 2;
         weight = 2;
         cost = 0.5f;
@@ -930,7 +931,7 @@ public partial class datum_station_trait_wallets
     // tg: code/datums/station_traits/neutral_traits.dm:338
     public datum_station_trait_wallets()
     {
-        name = "Wallets!";
+        name = Tt.datum_station_trait_wallets.Text;
         trait_type = 2;
         show_in_report = 1;
         weight = 5;
@@ -946,7 +947,7 @@ public partial class datum_station_trait_forested : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:379
     public datum_station_trait_forested()
     {
-        name = "Forested";
+        name = Tt.datum_station_trait_forested.Text;
         trait_type = 2;
         trait_to_give = "station_trait_forested";
         trait_flags = 1;
@@ -963,7 +964,7 @@ public partial class datum_station_trait_linked_closets
     // tg: code/datums/station_traits/neutral_traits.dm:388
     public datum_station_trait_linked_closets()
     {
-        name = "Closet Anomaly";
+        name = Tt.datum_station_trait_linked_closets.Text;
         trait_type = 2;
         show_in_report = 1;
         weight = 1;
@@ -980,7 +981,7 @@ public partial class datum_station_trait_skub
     // tg: code/datums/station_traits/neutral_traits.dm:418
     public datum_station_trait_skub()
     {
-        name = "The Great Skub Contention";
+        name = Tt.datum_station_trait_skub.Text;
         trait_type = 2;
         show_in_report = 0;
         weight = 2;
@@ -1002,7 +1003,7 @@ public partial class datum_station_trait_background_checks
     // tg: code/datums/station_traits/neutral_traits.dm:508
     public datum_station_trait_background_checks()
     {
-        name = "Station-Wide Background Checks";
+        name = Tt.datum_station_trait_background_checks.Text;
         report_message = "We replaced the intern doing your crew's background checks with a trained screener for this shift! That said, our enemies may just find another way to infiltrate the station, so be careful.";
         trait_type = 2;
         weight = 1;
@@ -1019,7 +1020,7 @@ public partial class datum_station_trait_pet_day
     // tg: code/datums/station_traits/neutral_traits.dm:532
     public datum_station_trait_pet_day()
     {
-        name = "Bring Your Pet To Work Day";
+        name = Tt.datum_station_trait_pet_day.Text;
         trait_type = 2;
         show_in_report = 0;
         weight = 2;
@@ -1034,7 +1035,7 @@ public partial class datum_station_trait_gmm_spotlight : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:573
     public datum_station_trait_gmm_spotlight()
     {
-        name = "GMM Economic Spotlight";
+        name = Tt.datum_station_trait_gmm_spotlight.Text;
         report_message = "This shift, the Galactic Mineral Market is doing a showcase on your crew's affulence! Every paycheck, the station newscasters will alert the crew who has the most credits.";
         trait_type = 2;
         trait_to_give = "station_trait_economy_alerts";
@@ -1054,7 +1055,7 @@ public partial class datum_station_trait_lucky_winner
     // tg: code/datums/station_traits/positive_traits.dm:5
     public datum_station_trait_lucky_winner()
     {
-        name = "Lucky winner";
+        name = Tt.datum_station_trait_lucky_winner.Text;
         trait_type = 1;
         weight = 1;
         show_in_report = 1;
@@ -1070,7 +1071,7 @@ public partial class datum_station_trait_galactic_grant
     // tg: code/datums/station_traits/positive_traits.dm:50
     public datum_station_trait_galactic_grant()
     {
-        name = "Galactic grant";
+        name = Tt.datum_station_trait_galactic_grant.Text;
         trait_type = 1;
         weight = 5;
         show_in_report = 1;
@@ -1085,7 +1086,7 @@ public partial class datum_station_trait_premium_internals_box : datum_station_t
     // tg: code/datums/station_traits/positive_traits.dm:61
     public datum_station_trait_premium_internals_box()
     {
-        name = "Premium internals boxes";
+        name = Tt.datum_station_trait_premium_internals_box.Text;
         trait_type = 1;
         weight = 5;
         show_in_report = 1;
@@ -1101,7 +1102,7 @@ public partial class datum_station_trait_bountiful_bounties
     // tg: code/datums/station_traits/positive_traits.dm:69
     public datum_station_trait_bountiful_bounties()
     {
-        name = "Bountiful bounties";
+        name = Tt.datum_station_trait_bountiful_bounties.Text;
         trait_type = 1;
         weight = 5;
         cost = 0.5f;
@@ -1117,7 +1118,7 @@ public partial class datum_station_trait_glowsticks
     // tg: code/datums/station_traits/positive_traits.dm:81
     public datum_station_trait_glowsticks()
     {
-        name = "Glowsticks party";
+        name = Tt.datum_station_trait_glowsticks.Text;
         trait_type = 1;
         weight = 2;
         show_in_report = 1;
@@ -1132,7 +1133,7 @@ public partial class datum_station_trait_strong_supply_lines
     // tg: code/datums/station_traits/positive_traits.dm:128
     public datum_station_trait_strong_supply_lines()
     {
-        name = "Strong supply lines";
+        name = Tt.datum_station_trait_strong_supply_lines.Text;
         trait_type = 1;
         weight = 5;
         show_in_report = 1;
@@ -1154,7 +1155,7 @@ public partial class datum_station_trait_filled_maint : datum_station_trait
     // tg: code/datums/station_traits/positive_traits.dm:139
     public datum_station_trait_filled_maint()
     {
-        name = "Filled up maintenance";
+        name = Tt.datum_station_trait_filled_maint.Text;
         trait_type = 1;
         weight = 5;
         cost = 0.5f;
@@ -1179,7 +1180,7 @@ public partial class datum_station_trait_quick_shuttle : datum_station_trait
     // tg: code/datums/station_traits/positive_traits.dm:152
     public datum_station_trait_quick_shuttle()
     {
-        name = "Quick Shuttle";
+        name = Tt.datum_station_trait_quick_shuttle.Text;
         trait_type = 1;
         weight = 5;
         show_in_report = 1;
@@ -1206,7 +1207,7 @@ public partial class datum_station_trait_deathrattle_department
     // tg: code/datums/station_traits/positive_traits.dm:161
     public datum_station_trait_deathrattle_department()
     {
-        name = "deathrattled department";
+        name = Tt.datum_station_trait_deathrattle_department.Text;
         trait_type = 1;
         show_in_report = 1;
         abstract_type = typeof(datum_station_trait_deathrattle_department);
@@ -1227,7 +1228,7 @@ public partial class datum_station_trait_deathrattle_department_service : datum_
     // tg: code/datums/station_traits/positive_traits.dm:191
     public datum_station_trait_deathrattle_department_service()
     {
-        name = "Deathrattled Service";
+        name = Tt.datum_station_trait_deathrattle_department_service.Text;
         weight = 1;
         department_to_apply_to = 4;
         department_name = "Service";
@@ -1241,7 +1242,7 @@ public partial class datum_station_trait_deathrattle_department_cargo : datum_st
     // tg: code/datums/station_traits/positive_traits.dm:197
     public datum_station_trait_deathrattle_department_cargo()
     {
-        name = "Deathrattled Cargo";
+        name = Tt.datum_station_trait_deathrattle_department_cargo.Text;
         weight = 1;
         department_to_apply_to = 8;
         department_name = "Cargo";
@@ -1255,7 +1256,7 @@ public partial class datum_station_trait_deathrattle_department_engineering : da
     // tg: code/datums/station_traits/positive_traits.dm:203
     public datum_station_trait_deathrattle_department_engineering()
     {
-        name = "Deathrattled Engineering";
+        name = Tt.datum_station_trait_deathrattle_department_engineering.Text;
         weight = 1;
         department_to_apply_to = 16;
         department_name = "Engineering";
@@ -1269,7 +1270,7 @@ public partial class datum_station_trait_deathrattle_department_command : datum_
     // tg: code/datums/station_traits/positive_traits.dm:209
     public datum_station_trait_deathrattle_department_command()
     {
-        name = "Deathrattled Command";
+        name = Tt.datum_station_trait_deathrattle_department_command.Text;
         weight = 1;
         department_to_apply_to = 2;
         department_name = "Command";
@@ -1283,7 +1284,7 @@ public partial class datum_station_trait_deathrattle_department_science : datum_
     // tg: code/datums/station_traits/positive_traits.dm:215
     public datum_station_trait_deathrattle_department_science()
     {
-        name = "Deathrattled Science";
+        name = Tt.datum_station_trait_deathrattle_department_science.Text;
         weight = 1;
         department_to_apply_to = 32;
         department_name = "Science";
@@ -1297,7 +1298,7 @@ public partial class datum_station_trait_deathrattle_department_security : datum
     // tg: code/datums/station_traits/positive_traits.dm:221
     public datum_station_trait_deathrattle_department_security()
     {
-        name = "Deathrattled Security";
+        name = Tt.datum_station_trait_deathrattle_department_security.Text;
         weight = 1;
         department_to_apply_to = 1;
         department_name = "Security";
@@ -1311,7 +1312,7 @@ public partial class datum_station_trait_deathrattle_department_medical : datum_
     // tg: code/datums/station_traits/positive_traits.dm:227
     public datum_station_trait_deathrattle_department_medical()
     {
-        name = "Deathrattled Medical";
+        name = Tt.datum_station_trait_deathrattle_department_medical.Text;
         weight = 1;
         department_to_apply_to = 64;
         department_name = "Medical";
@@ -1327,7 +1328,7 @@ public partial class datum_station_trait_deathrattle_all
     // tg: code/datums/station_traits/positive_traits.dm:233
     public datum_station_trait_deathrattle_all()
     {
-        name = "Deathrattled Station";
+        name = Tt.datum_station_trait_deathrattle_all.Text;
         trait_type = 1;
         show_in_report = 1;
         weight = 1;
@@ -1342,7 +1343,7 @@ public partial class datum_station_trait_cybernetic_revolution
     // tg: code/datums/station_traits/positive_traits.dm:254
     public datum_station_trait_cybernetic_revolution()
     {
-        name = "Cybernetic Revolution";
+        name = Tt.datum_station_trait_cybernetic_revolution.Text;
         trait_type = 1;
         show_in_report = 1;
         weight = 1;
@@ -1358,7 +1359,7 @@ public partial class datum_station_trait_luxury_escape_pods : datum_station_trai
     // tg: code/datums/station_traits/positive_traits.dm:320
     public datum_station_trait_luxury_escape_pods()
     {
-        name = "Luxury Escape Pods";
+        name = Tt.datum_station_trait_luxury_escape_pods.Text;
         trait_type = 1;
         weight = 5;
         show_in_report = 1;
@@ -1381,7 +1382,7 @@ public partial class datum_station_trait_medbot_mania : datum_station_trait
     // tg: code/datums/station_traits/positive_traits.dm:329
     public datum_station_trait_medbot_mania()
     {
-        name = "Advanced Medbots";
+        name = Tt.datum_station_trait_medbot_mania.Text;
         trait_type = 1;
         weight = 5;
         cost = 0.5f;
@@ -1398,7 +1399,7 @@ public partial class datum_station_trait_bright_day : datum_station_trait
     // tg: code/datums/station_traits/positive_traits.dm:362
     public datum_station_trait_bright_day()
     {
-        name = "Bright Day";
+        name = Tt.datum_station_trait_bright_day.Text;
         report_message = "The stars shine bright and the clouds are scarcer than usual. It's a bright day here on the Ice Moon's surface.";
         trait_type = 1;
         weight = 5;
@@ -1415,7 +1416,7 @@ public partial class datum_station_trait_shuttle_sale : datum_station_trait
     // tg: code/datums/station_traits/positive_traits.dm:371
     public datum_station_trait_shuttle_sale()
     {
-        name = "Shuttle Firesale";
+        name = Tt.datum_station_trait_shuttle_sale.Text;
         report_message = "The Nanotrasen Emergency Dispatch team is celebrating a record number of shuttle calls in the recent quarter. Some of your emergency shuttle options have been discounted!";
         trait_type = 1;
         weight = 4;
@@ -1431,7 +1432,7 @@ public partial class datum_station_trait_missing_wallet
     // tg: code/datums/station_traits/positive_traits.dm:379
     public datum_station_trait_missing_wallet()
     {
-        name = "Misplaced Wallet";
+        name = Tt.datum_station_trait_missing_wallet.Text;
         report_message = "A repair technician left their wallet in a locker somewhere. They would greatly appreciate if you could locate and return it to them when the shift has ended.";
         trait_type = 1;
         weight = 5;
@@ -1447,7 +1448,7 @@ public partial class datum_station_trait_assistant_gimmicks : datum_station_trai
     // tg: code/datums/station_traits/positive_traits.dm:420
     public datum_station_trait_assistant_gimmicks()
     {
-        name = "Geared Assistants Pilot";
+        name = Tt.datum_station_trait_assistant_gimmicks.Text;
         report_message = "The Nanotrassen Assistant Affairs division is performing a pilot to see if different assistant equipment helps improve productivity!";
         trait_type = 1;
         weight = 3;

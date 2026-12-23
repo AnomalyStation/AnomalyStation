@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_disk;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,8 +22,8 @@ public partial class obj_item_disk
     // tg: code/game/objects/items/floppy_disk.dm:42
     public obj_item_disk()
     {
-        name = "floppy disk";
-        desc = "A generic floppy disk. No way Nanotrasen still uses those, right?";
+        name = Tt.obj_item_disk.Text;
+        desc = Tt.obj_item_disk__desc.Text;
         icon = Dm.resource("icons/obj/devices/floppy_disks.dmi");
         icon_state = "datadisk3";
         w_class = 1;
@@ -45,8 +46,8 @@ public partial class obj_item_disk_holodisk
     // tg: code/datums/holocall.dm:216
     public obj_item_disk_holodisk()
     {
-        name = "holorecord disk";
-        desc = "Stores recorder holocalls.";
+        name = Tt.obj_item_disk_holodisk.Text;
+        desc = Tt.obj_item_disk_holodisk__desc.Text;
         sticker_icon_state = "o_holo";
         obj_flags = 8;
     }
@@ -82,8 +83,8 @@ public partial class obj_item_disk_holodisk_donutstation_whiteship : obj_item_di
     // tg: code/datums/holocall.dm:388
     public obj_item_disk_holodisk_donutstation_whiteship()
     {
-        name = "Blackbox Print-out #DS024";
-        desc = "A holodisk containing the last viable recording of DS024's blackbox.";
+        name = Tt.obj_item_disk_holodisk_donutstation_whiteship.Text;
+        desc = Tt.obj_item_disk_holodisk_donutstation_whiteship__desc.Text;
         preset_image_type = typeof(datum_preset_holoimage_engineer_ce);
         preset_record_text = "\n\tNAME Geysr Shorthalt\n\tSAY Engine renovations complete and the ships been loaded. We all ready?\n\tDELAY 25\n\tPRESET /datum/preset_holoimage/engineer\n\tNAME Jacob Ullman\n\tSAY Lets blow this popsicle stand of a station.\n\tDELAY 20\n\tPRESET /datum/preset_holoimage/engineer/atmos\n\tNAME Lindsey Cuffler\n\tSAY Uh, sir? Shouldn't we call for a secondary shuttle? The bluespace drive on this thing made an awfully weird noise when we jumped here..\n\tDELAY 30\n\tPRESET /datum/preset_holoimage/engineer/ce\n\tNAME Geysr Shorthalt\n\tSAY Pah! Ship techie at the dock said to give it a good few kicks if it started acting up, let me just..\n\tDELAY 25\n\tSOUND punch\n\tSOUND sparks\n\tDELAY 10\n\tSOUND punch\n\tSOUND sparks\n\tDELAY 10\n\tSOUND punch\n\tSOUND sparks\n\tSOUND warpspeed\n\tDELAY 15\n\tPRESET /datum/preset_holoimage/engineer/atmos\n\tNAME Lindsey Cuffler\n\tSAY Uhh.. is it supposed to be doing that??\n\tDELAY 15\n\tPRESET /datum/preset_holoimage/engineer/ce\n\tNAME Geysr Shorthalt\n\tSAY See? Working as intended. Now, are we all ready?\n\tDELAY 10\n\tPRESET /datum/preset_holoimage/engineer\n\tNAME Jacob Ullman\n\tSAY Is it supposed to be glowing like that?\n\tDELAY 20\n\tSOUND explosion\n\n\t";
     }
@@ -100,8 +101,8 @@ public partial class obj_item_disk_holodisk_ruin_snowengieruin : obj_item_disk_h
     // tg: code/datums/holocall.dm:434
     public obj_item_disk_holodisk_ruin_snowengieruin()
     {
-        name = "Blackbox Print-out #EB412";
-        desc = "A holodisk containing the last moments of EB412. There's a bloody fingerprint on it.";
+        name = Tt.obj_item_disk_holodisk_ruin_snowengieruin.Text;
+        desc = Tt.obj_item_disk_holodisk_ruin_snowengieruin__desc.Text;
         preset_image_type = typeof(datum_preset_holoimage_engineer);
         preset_record_text = "\n\tNAME Dave Tundrale\n\tSAY Maria, how's Build?\n\tDELAY 10\n\tNAME Maria Dell\n\tPRESET /datum/preset_holoimage/engineer/atmos\n\tSAY It's fine, don't worry. I've got Plastic on it. And frankly, i'm kinda busy with, the, uhhm, incinerator.\n\tDELAY 30\n\tNAME Dave Tundrale\n\tPRESET /datum/preset_holoimage/engineer\n\tSAY Aight, wonderful. The science mans been kinda shit though. No RCDs-\n\tDELAY 20\n\tNAME Maria Dell\n\tPRESET /datum/preset_holoimage/engineer/atmos\n\tSAY Enough about your RCDs. They're not even that important, just bui-\n\tDELAY 15\n\tSOUND explosion\n\tDELAY 10\n\tSAY Oh, shit!\n\tDELAY 10\n\tPRESET /datum/preset_holoimage/engineer/atmos/mod\n\tLANGUAGE /datum/language/narsie\n\tNAME Unknown\n\tSAY RISE, MY LORD!!\n\tDELAY 10\n\tLANGUAGE /datum/language/common\n\tNAME Plastic\n\tPRESET /datum/preset_holoimage/engineer/mod\n\tSAY Fuck, fuck, fuck!\n\tDELAY 20\n\tNAME Maria Dell\n\tPRESET /datum/preset_holoimage/engineer/atmos\n\tSAY GEORGE, WAIT-\n\tDELAY 10\n\tPRESET /datum/preset_holoimage/corgi\n\tNAME Blackbox Automated Message\n\tSAY Connection lost. Dumping audio logs to disk.\n\tDELAY 50";
     }
@@ -114,7 +115,7 @@ public partial class obj_item_disk_holodisk_ruin_ghost_restaurant : obj_item_dis
     // tg: code/datums/holocall.dm:477
     public obj_item_disk_holodisk_ruin_ghost_restaurant()
     {
-        name = "Blackbox Print-out #NG234";
+        name = Tt.obj_item_disk_holodisk_ruin_ghost_restaurant.Text;
         preset_image_type = typeof(datum_preset_holoimage_assistant);
         preset_record_text = "\n\tNAME Aron Blue\n\tSAY Message from NTGrub Themed Surprise Deliveries, Trademark.\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Must you always say the full name, dude?\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY Ahem!\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY It says that they loved our new robot themes!\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Oh dang!\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Will we be moved to the main team?\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY Hell yeah we will! High five!\n\tDELAY 20\n\tSOUND punch\n\tNAME Henry Fresh\n\tSAY High five!\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Oh, new order. Its for, hah, *Funny Food*.\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY Easy!\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY I will dress up this robot as a clown.\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Well, if you are that basic, lets make it ask for a Banana Pie.\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY Gateway to Planetside Pagliacci 15 is open.\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY Feels appropriate.\n\tDELAY 15\n\tSOUND clown_step\n\tDELAY 10\n\tSOUND sparks\n\tDELAY 10\n\tNAME Aron Blue\n\tSAY Next order is for a simple farm dish.\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Unlike you, I am creative.\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY I'll dress it up as a scarecrow.\n\tSOUND rustle\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY Let's ask for uuuh, Hot Potato.\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Send it to the new place. Firebase Balthazord.\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Wait.\n\tDELAY 10\n\tNAME Henry Fresh\n\tSAY You know its called Baked Potato, right?\n\tDELAY 10\n\tSOUND sparks\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY Shut up, they'll know what I meant!\n\tDELAY 20\n\tSOUND sparks\n\tDELAY 10\n\tNAME Henry Fresh\n\tSAY Its back.\n\tDELAY 20\n\tNAME Henry Fresh\n\tSAY Haha, it brought a raw potato.\n\tDELAY 20\n\tNAME Aron Blue\n\tSAY HENRY ITS TICK-\n\tDELAY 20\n\tSOUND explosion\n\tDELAY 20\n\tPRESET /datum/preset_holoimage/corgi\n\tNAME Blackbox Automated Message\n\tSAY Connection lost. Dumping audio logs to disk.\n\tDELAY 50\n\t";
     }
@@ -131,8 +132,8 @@ public partial class obj_item_disk_holodisk_ruin_space_travelers_rest : obj_item
     // tg: code/datums/holocall.dm:574
     public obj_item_disk_holodisk_ruin_space_travelers_rest()
     {
-        name = "Owner's memo";
-        desc = "A holodisk containing a small memo from the previous owner, addressed to someone else.";
+        name = Tt.obj_item_disk_holodisk_ruin_space_travelers_rest.Text;
+        desc = Tt.obj_item_disk_holodisk_ruin_space_travelers_rest__desc.Text;
         preset_image_type = typeof(datum_preset_holoimage_engineer_atmos);
         preset_record_text = "\n\t\tNAME Space Adventurer\n\t\tSOUND PING\n\t\tDELAY 20\n\t\tSAY Hey, I left you this message for when you come back.\n\t\tDELAY 50\n\t\tSAY I picked up an emergency signal from a freighter and I'm going there to search for some goodies.\n\t\tDELAY 50\n\t\tSAY You can crash here if you need to, but make sure to check the anchor cables before you leave.\n\t\tDELAY 50\n\t\tSAY If you don't, this thing might drift off into space.\n\t\tDELAY 50\n\t\tSAY Then some weirdo could find it and potentially claim it as their own.\n\t\tDELAY 50\n\t\tSAY Anyway, gotta go, see ya!\n\t\tDELAY 40\n\t\tSOUND sparks\n\t";
     }
@@ -145,8 +146,8 @@ public partial class obj_item_disk_holodisk_ruin_cyborg_mothership : obj_item_di
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:68
     public obj_item_disk_holodisk_ruin_cyborg_mothership()
     {
-        name = "Blackbox Print-out #101011";
-        desc = "A rusty holodisk containing the last moments of #101011.";
+        name = Tt.obj_item_disk_holodisk_ruin_cyborg_mothership.Text;
+        desc = Tt.obj_item_disk_holodisk_ruin_cyborg_mothership__desc.Text;
         preset_image_type = typeof(datum_preset_holoimage_ai);
         preset_record_text = "\n\t\tNAME Mothership\n\t\tSAY Warning - Space vines detected\n\t\tDELAY 30\n\t\tNAME Unit-577\n\t\tPRESET /datum/preset_holoimage/robot\n\t\tSAY Running diagnostics... vine biomass appears to be covering the ship's solar panels.\n\t\tDELAY 50\n\t\tNAME Mothership\n\t\tPRESET /datum/preset_holoimage/ai\n\t\tSAY Unit-577 please commence decontamination coroutines. Power is decreasing exponentially.\n\t\tDELAY 50\n\t\tNAME Unit-577\n\t\tPRESET /datum/preset_holoimage/robot\n\t\tSAY Affirmative. Destination set to solar panels. Plant biomass is set to be termina--\n\t\tDELAY 50\n\t\tNAME Hivebot\n\t\tPRESET /datum/preset_holoimage/hivebot\n\t\tSAY Exterminate, annihilate, DESTROY!\n\t\tDELAY 30\n\t\tNAME Unit-577\n\t\tPRESET /datum/preset_holoimage/robot\n\t\tSAY Unknown robotic lifeform, identify yourself!\n\t\tDELAY 30\n\t\tNAME Hivebot\n\t\tPRESET /datum/preset_holoimage/hivebot\n\t\tSAY EXTERMINATE!\n\t\tDELAY 10\n\t\tSOUND ricochet\n\t\tDELAY 10\n\t\tSOUND \"sparks\"\n\t\tDELAY 20\n\t\tSOUND ricochet\n\t\tDELAY 10\n\t\tSOUND swing_hit\n\t\tDELAY 20\n\t\tNAME Unit-577\n\t\tPRESET /datum/preset_holoimage/robot\n\t\tSAY *static* Modules offline! *static* D@am3E 1s pr3s&nt\n\t\tDELAY 50\n\t\tSOUND explosion_creaking\n\t\tDELAY 20\n\t\tNAME Mothership\n\t\tPRESET /datum/preset_holoimage/ai\n\t\tSAY Hostile robotic lifeforms detected. Station power status is depleted. Powering down...\n\t\tDELAY 50\n\t\tNAME Hivebot\n\t\tPRESET /datum/preset_holoimage/hivebot\n\t\tSAY Seek! Locate! Exterminate!\n\t\tDELAY 30\n\t\tPRESET /datum/preset_holoimage/corgi\n\t\tNAME Blackbox Automated Message\n\t\tSAY Connection lost. Dumping audio logs to disk.\n\t\tDELAY 50\n\t";
     }
@@ -159,7 +160,7 @@ public partial class obj_item_disk_holodisk_ruin_waystation : obj_item_disk_holo
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:20
     public obj_item_disk_holodisk_ruin_waystation()
     {
-        name = "Ops NUCLEUS - Briefing";
+        name = Tt.obj_item_disk_holodisk_ruin_waystation.Text;
         preset_image_type = typeof(datum_preset_holoimage_syndicatebattlecruisercaptain);
         preset_record_text = "\n\tNAME Raymond Johnson\n\tSAY All right boys, The mission is simple.\n\tDELAY 20\n\tSAY You will be breaching an distant waystation on the fringe of Nanotrasen territory.\n\tDELAY 25\n\tSAY Your main objective is to secure highly classified documents about recent Nanotrasen expansion in the Spinward sector.\n\tDELAY 20\n\tSAY The documents are located in the secure storage room.\n\tDELAY 25\n\tSAY As for getting there, you lot will be assault-podded from a smuggling ship.\n\tDELAY 30\n\tSAY Security there is lax, with just a single security officer guarding the entire station.\n\tDELAY 25\n\tSAY Once you've completed your objectives, Radio-in the smugglers for them to pick you up.\n\tDELAY 10\n\tSAY This should be a cakewalk, I have the utmost confidence that you will succeed with your objectives. Good luck.\n\tDELAY 25";
     }
@@ -174,8 +175,8 @@ public partial class obj_item_disk_nuclear
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_authentication_disk.dm:3
     public obj_item_disk_nuclear()
     {
-        name = "nuclear authentication disk";
-        desc = "Better keep this safe.";
+        name = Tt.obj_item_disk_nuclear.Text;
+        desc = Tt.obj_item_disk_nuclear__desc.Text;
         icon_state = "nucleardisk";
         max_integrity = 250;
         sticker_icon_state = null;
@@ -204,8 +205,8 @@ public partial class obj_item_disk_nuclear_fake_obvious : obj_item_disk_nuclear_
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_authentication_disk.dm:119
     public obj_item_disk_nuclear_fake_obvious()
     {
-        name = "cheap plastic imitation of the nuclear authentication disk";
-        desc = "How anyone could mistake this for the real thing is beyond you.";
+        name = Tt.obj_item_disk_nuclear_fake_obvious.Text;
+        desc = Tt.obj_item_disk_nuclear_fake_obvious__desc.Text;
     }
 }
 
@@ -235,8 +236,8 @@ public partial class obj_item_disk_computer_hdd_theft
     // tg: code/game/objects/items/tools/theft_tools.dm:134
     public obj_item_disk_computer_hdd_theft()
     {
-        name = "r&d server hard disk drive";
-        desc = "For some reason, people really seem to want to steal this. The source code on this drive is probably used for something awful!";
+        name = Tt.obj_item_disk_computer_hdd_theft.Text;
+        desc = Tt.obj_item_disk_computer_hdd_theft__desc.Text;
         max_capacity = 512;
         w_class = 3;
         resistance_flags = 99;
@@ -251,8 +252,8 @@ public partial class obj_item_disk_computer_syndie_ai_upgrade
     // tg: code/game/objects/items/devices/aicard_evil.dm:120
     public obj_item_disk_computer_syndie_ai_upgrade()
     {
-        name = "AI interaction range upgrade";
-        desc = "A NT data chip containing information that a syndiCard AI can utilize to improve its wireless interfacing abilities. Simply slap it on top of an intelliCard, MODsuit, or AI core and watch it do its work! It's rumoured that there's something 'pretty awful' in it.";
+        name = Tt.obj_item_disk_computer_syndie_ai_upgrade.Text;
+        desc = Tt.obj_item_disk_computer_syndie_ai_upgrade__desc.Text;
         max_capacity = 1000;
         w_class = 3;
         sticker_icon_state = "o_syndicate";
@@ -266,7 +267,7 @@ public partial class obj_item_disk_computer_advanced : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/computer_disk.dm:50
     public obj_item_disk_computer_advanced()
     {
-        name = "advanced data disk";
+        name = Tt.obj_item_disk_computer_advanced.Text;
         icon_state = "datadisk5";
         max_capacity = 64;
     }
@@ -286,8 +287,8 @@ public partial class obj_item_disk_computer_super : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/computer_disk.dm:56
     public obj_item_disk_computer_super()
     {
-        name = "super data disk";
-        desc = "Removable disk used to store large amounts of data.";
+        name = Tt.obj_item_disk_computer_super.Text;
+        desc = Tt.obj_item_disk_computer_super__desc.Text;
         icon_state = "datadisk3";
         max_capacity = 256;
     }
@@ -307,8 +308,8 @@ public partial class obj_item_disk_computer_maintenance : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/maintenance_disks.dm:2
     public obj_item_disk_computer_maintenance()
     {
-        name = "maintenance data disk";
-        desc = "A data disk forgotten in the depths of maintenance, might have some useful program on it.";
+        name = Tt.obj_item_disk_computer_maintenance.Text;
+        desc = Tt.obj_item_disk_computer_maintenance__desc.Text;
     }
 }
 
@@ -407,8 +408,8 @@ public partial class obj_item_disk_computer_command_captain : obj_item_disk_comp
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:20
     public obj_item_disk_computer_command_captain()
     {
-        name = "captain data disk";
-        desc = "Removable disk used to download essential Captain tablet apps.";
+        name = Tt.obj_item_disk_computer_command_captain.Text;
+        desc = Tt.obj_item_disk_computer_command_captain__desc.Text;
         icon_state = "datadisk10";
     }
 
@@ -427,8 +428,8 @@ public partial class obj_item_disk_computer_command_cmo : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:29
     public obj_item_disk_computer_command_cmo()
     {
-        name = "chief medical officer data disk";
-        desc = "Removable disk used to download essential CMO tablet apps.";
+        name = Tt.obj_item_disk_computer_command_cmo.Text;
+        desc = Tt.obj_item_disk_computer_command_cmo__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:31
@@ -446,8 +447,8 @@ public partial class obj_item_disk_computer_command_rd : obj_item_disk_computer_
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:36
     public obj_item_disk_computer_command_rd()
     {
-        name = "research director data disk";
-        desc = "Removable disk used to download essential RD tablet apps.";
+        name = Tt.obj_item_disk_computer_command_rd.Text;
+        desc = Tt.obj_item_disk_computer_command_rd__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:38
@@ -465,8 +466,8 @@ public partial class obj_item_disk_computer_command_hos : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:43
     public obj_item_disk_computer_command_hos()
     {
-        name = "head of security data disk";
-        desc = "Removable disk used to download essential HoS tablet apps.";
+        name = Tt.obj_item_disk_computer_command_hos.Text;
+        desc = Tt.obj_item_disk_computer_command_hos__desc.Text;
         icon_state = "datadisk9";
     }
 
@@ -485,8 +486,8 @@ public partial class obj_item_disk_computer_command_hop : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:51
     public obj_item_disk_computer_command_hop()
     {
-        name = "head of personnel data disk";
-        desc = "Removable disk used to download essential HoP tablet apps.";
+        name = Tt.obj_item_disk_computer_command_hop.Text;
+        desc = Tt.obj_item_disk_computer_command_hop__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:53
@@ -504,8 +505,8 @@ public partial class obj_item_disk_computer_command_ce : obj_item_disk_computer_
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:59
     public obj_item_disk_computer_command_ce()
     {
-        name = "chief engineer data disk";
-        desc = "Removable disk used to download essential CE tablet apps.";
+        name = Tt.obj_item_disk_computer_command_ce.Text;
+        desc = Tt.obj_item_disk_computer_command_ce__desc.Text;
     }
 
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:61
@@ -523,8 +524,8 @@ public partial class obj_item_disk_computer_security : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:71
     public obj_item_disk_computer_security()
     {
-        name = "security officer data disk";
-        desc = "Removable disk used to download security-related tablet apps.";
+        name = Tt.obj_item_disk_computer_security.Text;
+        desc = Tt.obj_item_disk_computer_security__desc.Text;
         icon_state = "datadisk9";
     }
 
@@ -543,8 +544,8 @@ public partial class obj_item_disk_computer_medical : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:82
     public obj_item_disk_computer_medical()
     {
-        name = "medical doctor data disk";
-        desc = "Removable disk used to download medical-related tablet apps.";
+        name = Tt.obj_item_disk_computer_medical.Text;
+        desc = Tt.obj_item_disk_computer_medical__desc.Text;
         icon_state = "datadisk7";
     }
 
@@ -563,8 +564,8 @@ public partial class obj_item_disk_computer_quartermaster : obj_item_disk_comput
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:93
     public obj_item_disk_computer_quartermaster()
     {
-        name = "cargo data disk";
-        desc = "Removable disk used to download cargo-related tablet apps.";
+        name = Tt.obj_item_disk_computer_quartermaster.Text;
+        desc = Tt.obj_item_disk_computer_quartermaster__desc.Text;
         icon_state = "datadisk12";
     }
 
@@ -583,8 +584,8 @@ public partial class obj_item_disk_computer_ordnance : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:106
     public obj_item_disk_computer_ordnance()
     {
-        name = "ordnance data disk";
-        desc = "Removable disk used to download ordnance-related tablet apps.";
+        name = Tt.obj_item_disk_computer_ordnance.Text;
+        desc = Tt.obj_item_disk_computer_ordnance__desc.Text;
         icon_state = "datadisk5";
     }
 
@@ -603,8 +604,8 @@ public partial class obj_item_disk_computer_engineering : obj_item_disk_computer
     // tg: code/modules/modular_computers/computers/item/disks/role_disks.dm:118
     public obj_item_disk_computer_engineering()
     {
-        name = "engineering data disk";
-        desc = "Removable disk used to download engineering-related tablet apps.";
+        name = Tt.obj_item_disk_computer_engineering.Text;
+        desc = Tt.obj_item_disk_computer_engineering__desc.Text;
         icon_state = "datadisk6";
     }
 
@@ -623,8 +624,8 @@ public partial class obj_item_disk_computer_syndicate
     // tg: code/modules/modular_computers/computers/item/disks/unique_disks.dm:2
     public obj_item_disk_computer_syndicate()
     {
-        name = "syndicate data disk";
-        desc = "A data disk with some high-tech programs. Rumor has it that the disk is made of gold, which probably makes it expensive as hell.";
+        name = Tt.obj_item_disk_computer_syndicate.Text;
+        desc = Tt.obj_item_disk_computer_syndicate__desc.Text;
         icon_state = "datadisk9";
     }
 
@@ -667,7 +668,7 @@ public partial class obj_item_disk_computer_black_market
     // tg: code/modules/modular_computers/computers/item/disks/unique_disks.dm:18
     public obj_item_disk_computer_black_market()
     {
-        desc = "Removable disk used to store data. This one has a smudged piece of paper glued to it, reading \"PC softwarez\".";
+        desc = Tt.obj_item_disk_computer_black_market__desc.Text;
     }
 }
 
@@ -680,7 +681,7 @@ public partial class obj_item_disk_computer_virus
     // tg: code/modules/modular_computers/computers/item/disks/virus_disk.dm:6
     public obj_item_disk_computer_virus()
     {
-        name = Dm.text("\\improper generic virus disk");
+        name = Tt.obj_item_disk_computer_virus.Text;
         icon_state = "virusdisk";
         max_capacity = 0;
     }
@@ -693,7 +694,7 @@ public partial class obj_item_disk_computer_virus_clown
     // tg: code/modules/modular_computers/computers/item/disks/virus_disk.dm:27
     public obj_item_disk_computer_virus_clown()
     {
-        name = Dm.text("\\improper H.O.N.K. disk");
+        name = Tt.obj_item_disk_computer_virus_clown.Text;
     }
 }
 
@@ -704,7 +705,7 @@ public partial class obj_item_disk_computer_virus_mime
     // tg: code/modules/modular_computers/computers/item/disks/virus_disk.dm:44
     public obj_item_disk_computer_virus_mime()
     {
-        name = Dm.text("\\improper sound of silence disk");
+        name = Tt.obj_item_disk_computer_virus_mime.Text;
     }
 }
 
@@ -715,7 +716,7 @@ public partial class obj_item_disk_computer_virus_detomatix
     // tg: code/modules/modular_computers/computers/item/disks/virus_disk.dm:64
     public obj_item_disk_computer_virus_detomatix()
     {
-        name = Dm.text("\\improper D.E.T.O.M.A.T.I.X. disk");
+        name = Tt.obj_item_disk_computer_virus_detomatix.Text;
         charges = 6;
     }
 }
@@ -729,7 +730,7 @@ public partial class obj_item_disk_computer_virus_frame
     // tg: code/modules/modular_computers/computers/item/disks/virus_disk.dm:105
     public obj_item_disk_computer_virus_frame()
     {
-        name = Dm.text("\\improper F.R.A.M.E. disk");
+        name = Tt.obj_item_disk_computer_virus_frame.Text;
     }
 }
 
@@ -744,7 +745,7 @@ public partial class obj_item_disk_data
     // tg: code/game/machinery/dna_scanner.dm:160
     public obj_item_disk_data()
     {
-        name = Dm.text("\\improper DNA data disk");
+        name = Tt.obj_item_disk_data.Text;
         icon_state = "datadisk0";
         read_only = 0;
     }
@@ -766,8 +767,8 @@ public partial class obj_item_disk_data_debug
     // tg: code/game/machinery/dna_scanner.dm:178
     public obj_item_disk_data_debug()
     {
-        name = Dm.text("\\improper CentCom DNA disk");
-        desc = "A debug item for genetics";
+        name = Tt.obj_item_disk_data_debug.Text;
+        desc = Tt.obj_item_disk_data_debug__desc.Text;
     }
 
     // tg: code/game/machinery/dna_scanner.dm:180
@@ -787,8 +788,8 @@ public partial class obj_item_disk_manipulator
     // tg: code/game/objects/items/floppy_disk.dm:363
     public obj_item_disk_manipulator()
     {
-        name = "manipulator task disk";
-        desc = "A floppy disk containing manipulator tasks.";
+        name = Tt.obj_item_disk_manipulator.Text;
+        desc = Tt.obj_item_disk_manipulator__desc.Text;
     }
 
     // tg: code/game/objects/items/floppy_disk.dm:365
@@ -809,8 +810,8 @@ public partial class obj_item_disk_surgery : obj_item_disk
     // tg: code/modules/surgery/surgery_disks.dm:2
     public obj_item_disk_surgery()
     {
-        name = "surgery procedure disk";
-        desc = "A disk that contains advanced surgery procedures, must be loaded into an Operating Console.";
+        name = Tt.obj_item_disk_surgery.Text;
+        desc = Tt.obj_item_disk_surgery__desc.Text;
         icon_state = "datadisk1";
     }
 
@@ -829,8 +830,8 @@ public partial class obj_item_disk_surgery_irs : obj_item_disk_surgery
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:158
     public obj_item_disk_surgery_irs()
     {
-        name = "Advanced Surgery Disk";
-        desc = "A disk that contains advanced surgery procedures, must be loaded into an Operating Console.";
+        name = Tt.obj_item_disk_surgery_irs.Text;
+        desc = Tt.obj_item_disk_surgery_irs__desc.Text;
     }
 
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:160
@@ -848,8 +849,8 @@ public partial class obj_item_disk_surgery_forgottenship : obj_item_disk_surgery
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:79
     public obj_item_disk_surgery_forgottenship()
     {
-        name = "Advanced Surgery Disk";
-        desc = "A disk that contains advanced surgery procedures, must be loaded into an Operating Console.";
+        name = Tt.obj_item_disk_surgery_forgottenship.Text;
+        desc = Tt.obj_item_disk_surgery_forgottenship__desc.Text;
     }
 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:81
@@ -867,8 +868,8 @@ public partial class obj_item_disk_surgery_debug
     // tg: code/modules/surgery/surgery_disks.dm:10
     public obj_item_disk_surgery_debug()
     {
-        name = "debug surgery disk";
-        desc = "A disk that contains all existing surgery procedures.";
+        name = Tt.obj_item_disk_surgery_debug.Text;
+        desc = Tt.obj_item_disk_surgery_debug__desc.Text;
         icon_state = "datadisk1";
     }
 
@@ -887,8 +888,8 @@ public partial class obj_item_disk_surgery_advanced_plastic_surgery
     // tg: code/modules/surgery/surgery_disks.dm:22
     public obj_item_disk_surgery_advanced_plastic_surgery()
     {
-        name = "advanced plastic surgery disk";
-        desc = "Provides instructions on how to perform more intricate plastic surgeries.";
+        name = Tt.obj_item_disk_surgery_advanced_plastic_surgery.Text;
+        desc = Tt.obj_item_disk_surgery_advanced_plastic_surgery__desc.Text;
     }
 
     // tg: code/modules/surgery/surgery_disks.dm:25
@@ -906,8 +907,8 @@ public partial class obj_item_disk_surgery_brainwashing : obj_item_disk_surgery
     // tg: code/modules/surgery/surgery_disks.dm:46
     public obj_item_disk_surgery_brainwashing()
     {
-        name = "brainwashing surgery disk";
-        desc = "Provides instructions on how to impress an order on a brain, making it the primary objective of the patient.";
+        name = Tt.obj_item_disk_surgery_brainwashing.Text;
+        desc = Tt.obj_item_disk_surgery_brainwashing__desc.Text;
     }
 
     // tg: code/modules/surgery/surgery_disks.dm:48
@@ -925,8 +926,8 @@ public partial class obj_item_disk_surgery_sleeper_protocol : obj_item_disk_surg
     // tg: code/modules/surgery/surgery_disks.dm:54
     public obj_item_disk_surgery_sleeper_protocol()
     {
-        name = "suspicious surgery disk";
-        desc = "Provides instructions on how to convert a patient into a sleeper agent for the Syndicate.";
+        name = Tt.obj_item_disk_surgery_sleeper_protocol.Text;
+        desc = Tt.obj_item_disk_surgery_sleeper_protocol__desc.Text;
     }
 
     // tg: code/modules/surgery/surgery_disks.dm:56
@@ -946,8 +947,8 @@ public partial class obj_item_disk_bitrunning
     // tg: code/modules/bitrunning/objects/disks.dm:8
     public obj_item_disk_bitrunning()
     {
-        name = "generic bitrunning program";
-        desc = "A disk containing source code.";
+        name = Tt.obj_item_disk_bitrunning.Text;
+        desc = Tt.obj_item_disk_bitrunning__desc.Text;
         base_icon_state = "datadisk";
         icon_state = "datadisk0";
         sticker_icon_state = "o_code";
@@ -964,7 +965,7 @@ public partial class obj_item_disk_bitrunning_ability
     // tg: code/modules/bitrunning/objects/disks.dm:45
     public obj_item_disk_bitrunning_ability()
     {
-        desc = "A disk containing source code. It can be used to preload abilities into the virtual domain. Duplicate abilities will be ignored.";
+        desc = Tt.obj_item_disk_bitrunning_ability__desc.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:49
@@ -982,7 +983,7 @@ public partial class obj_item_disk_bitrunning_ability_tier1 : obj_item_disk_bitr
     // tg: code/modules/bitrunning/objects/disks.dm:92
     public obj_item_disk_bitrunning_ability_tier1()
     {
-        name = "bitrunning program: basic";
+        name = Tt.obj_item_disk_bitrunning_ability_tier1.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:93
@@ -1000,7 +1001,7 @@ public partial class obj_item_disk_bitrunning_ability_tier2 : obj_item_disk_bitr
     // tg: code/modules/bitrunning/objects/disks.dm:100
     public obj_item_disk_bitrunning_ability_tier2()
     {
-        name = "bitrunning program: complex";
+        name = Tt.obj_item_disk_bitrunning_ability_tier2.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:101
@@ -1018,7 +1019,7 @@ public partial class obj_item_disk_bitrunning_ability_tier3 : obj_item_disk_bitr
     // tg: code/modules/bitrunning/objects/disks.dm:109
     public obj_item_disk_bitrunning_ability_tier3()
     {
-        name = "bitrunning program: elite";
+        name = Tt.obj_item_disk_bitrunning_ability_tier3.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:110
@@ -1044,7 +1045,7 @@ public partial class obj_item_disk_bitrunning_item_tier1 : obj_item_disk_bitrunn
     // tg: code/modules/bitrunning/objects/disks.dm:157
     public obj_item_disk_bitrunning_item_tier1()
     {
-        name = "bitrunning gear: simple";
+        name = Tt.obj_item_disk_bitrunning_item_tier1.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:158
@@ -1062,7 +1063,7 @@ public partial class obj_item_disk_bitrunning_item_tier2 : obj_item_disk_bitrunn
     // tg: code/modules/bitrunning/objects/disks.dm:166
     public obj_item_disk_bitrunning_item_tier2()
     {
-        name = "bitrunning gear: complex";
+        name = Tt.obj_item_disk_bitrunning_item_tier2.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:167
@@ -1080,7 +1081,7 @@ public partial class obj_item_disk_bitrunning_item_tier3 : obj_item_disk_bitrunn
     // tg: code/modules/bitrunning/objects/disks.dm:175
     public obj_item_disk_bitrunning_item_tier3()
     {
-        name = "bitrunning gear: advanced";
+        name = Tt.obj_item_disk_bitrunning_item_tier3.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:176
@@ -1098,7 +1099,7 @@ public partial class obj_item_disk_bitrunning_item_pka_mods : obj_item_disk_bitr
     // tg: code/modules/bitrunning/objects/disks.dm:184
     public obj_item_disk_bitrunning_item_pka_mods()
     {
-        name = "bitrunning gear: proto-kinetic accelerator mods";
+        name = Tt.obj_item_disk_bitrunning_item_pka_mods.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:185
@@ -1116,7 +1117,7 @@ public partial class obj_item_disk_bitrunning_item_pka_mods_premium : obj_item_d
     // tg: code/modules/bitrunning/objects/disks.dm:194
     public obj_item_disk_bitrunning_item_pka_mods_premium()
     {
-        name = "bitrunning gear: premium proto-kinetic accelerator mods";
+        name = Tt.obj_item_disk_bitrunning_item_pka_mods_premium.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:195
@@ -1134,7 +1135,7 @@ public partial class obj_item_disk_bitrunning_item_pkc_mods : obj_item_disk_bitr
     // tg: code/modules/bitrunning/objects/disks.dm:205
     public obj_item_disk_bitrunning_item_pkc_mods()
     {
-        name = "bitrunning gear: proto-kinetic crusher mods";
+        name = Tt.obj_item_disk_bitrunning_item_pkc_mods.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:206
@@ -1152,7 +1153,7 @@ public partial class obj_item_disk_bitrunning_item_pkc_mods_premium : obj_item_d
     // tg: code/modules/bitrunning/objects/disks.dm:214
     public obj_item_disk_bitrunning_item_pkc_mods_premium()
     {
-        name = "bitrunning gear: premium proto-kinetic crusher mods";
+        name = Tt.obj_item_disk_bitrunning_item_pkc_mods_premium.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:215
@@ -1170,7 +1171,7 @@ public partial class obj_item_disk_bitrunning_item_mini_uzi : obj_item_disk_bitr
     // tg: code/modules/bitrunning/objects/disks.dm:226
     public obj_item_disk_bitrunning_item_mini_uzi()
     {
-        name = "bitrunning gear: mini-uzi";
+        name = Tt.obj_item_disk_bitrunning_item_mini_uzi.Text;
     }
 
     // tg: code/modules/bitrunning/objects/disks.dm:227
@@ -1191,7 +1192,7 @@ public partial class obj_item_disk_bitrunning_gimmick
     // tg: code/modules/bitrunning/objects/gimmick_disks/_gimmick_disk.dm:6
     public obj_item_disk_bitrunning_gimmick()
     {
-        desc = "A disk containing source code. It can be used to preload gimmick loadouts into the virtual domain.";
+        desc = Tt.obj_item_disk_bitrunning_gimmick__desc.Text;
     }
 }
 
@@ -1202,7 +1203,7 @@ public partial class obj_item_disk_bitrunning_gimmick_dungeon : obj_item_disk_bi
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:7
     public obj_item_disk_bitrunning_gimmick_dungeon()
     {
-        name = "bitrunning gimmick: dungeon crawling";
+        name = Tt.obj_item_disk_bitrunning_gimmick_dungeon.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:8
@@ -1220,7 +1221,7 @@ public partial class obj_item_disk_bitrunning_gimmick_sports : obj_item_disk_bit
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:7
     public obj_item_disk_bitrunning_gimmick_sports()
     {
-        name = "bitrunning gimmick: sports";
+        name = Tt.obj_item_disk_bitrunning_gimmick_sports.Text;
     }
 
     // tg: code/modules/bitrunning/objects/gimmick_disks/sports_disk.dm:8
@@ -1242,8 +1243,8 @@ public partial class obj_item_disk_cargo_bluespace_pod
     // tg: code/modules/cargo/supplypod.dm:794
     public obj_item_disk_cargo_bluespace_pod()
     {
-        name = "Bluespace Drop Pod Upgrade";
-        desc = "This disk provides a firmware update to the Express Supply Console, granting the use of Nanotrasen's Bluespace Drop Pods to the supply department.";
+        name = Tt.obj_item_disk_cargo_bluespace_pod.Text;
+        desc = Tt.obj_item_disk_cargo_bluespace_pod__desc.Text;
         icon_state = "datadisk12";
         sticker_icon_state = "o_cargopod";
     }
@@ -1265,8 +1266,8 @@ public partial class obj_item_disk_design_disk
     // tg: code/modules/research/designs/_design_disk.dm:2
     public obj_item_disk_design_disk()
     {
-        name = "Component Design Disk";
-        desc = "A disk for storing device design data for construction in lathes.";
+        name = Tt.obj_item_disk_design_disk.Text;
+        desc = Tt.obj_item_disk_design_disk__desc.Text;
         icon_state = "datadisk1";
     }
 
@@ -1286,7 +1287,7 @@ public partial class obj_item_disk_design_disk_knight_gear : obj_item_disk_desig
     // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:5
     public obj_item_disk_design_disk_knight_gear()
     {
-        name = "Magic Disk of Smithing";
+        name = Tt.obj_item_disk_design_disk_knight_gear.Text;
     }
 
     // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:6
@@ -1304,8 +1305,8 @@ public partial class obj_item_disk_design_disk_golem_shell : obj_item_disk_desig
     // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:11
     public obj_item_disk_design_disk_golem_shell()
     {
-        name = "Golem Creation Disk";
-        desc = "A gift from the Liberator.";
+        name = Tt.obj_item_disk_design_disk_golem_shell.Text;
+        desc = Tt.obj_item_disk_design_disk_golem_shell__desc.Text;
         icon_state = "datadisk1";
     }
 
@@ -1324,7 +1325,7 @@ public partial class obj_item_disk_design_disk_cleric_mace : obj_item_disk_desig
     // tg: code/modules/mapfluff/ruins/spaceruin_code/clericsden.dm:5
     public obj_item_disk_design_disk_cleric_mace()
     {
-        name = "Enshrined Disc of Smiting";
+        name = Tt.obj_item_disk_design_disk_cleric_mace.Text;
     }
 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/clericsden.dm:6
@@ -1342,8 +1343,8 @@ public partial class obj_item_disk_design_disk_modkit_disc : obj_item_disk_desig
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:4
     public obj_item_disk_design_disk_modkit_disc()
     {
-        name = "KA Mod Disk";
-        desc = "A design disc containing the design for a unique kinetic accelerator modkit. It's compatible with a research console.";
+        name = Tt.obj_item_disk_design_disk_modkit_disc.Text;
+        desc = Tt.obj_item_disk_design_disk_modkit_disc__desc.Text;
         icon_state = "datadisk1";
     }
 }
@@ -1355,7 +1356,7 @@ public partial class obj_item_disk_design_disk_modkit_disc_mob_and_turf_aoe : ob
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:9
     public obj_item_disk_design_disk_modkit_disc_mob_and_turf_aoe()
     {
-        name = "Offensive Mining Explosion Mod Disk";
+        name = Tt.obj_item_disk_design_disk_modkit_disc_mob_and_turf_aoe.Text;
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:10
@@ -1373,7 +1374,7 @@ public partial class obj_item_disk_design_disk_modkit_disc_rapid_repeater : obj_
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:13
     public obj_item_disk_design_disk_modkit_disc_rapid_repeater()
     {
-        name = "Rapid Repeater Mod Disk";
+        name = Tt.obj_item_disk_design_disk_modkit_disc_rapid_repeater.Text;
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:14
@@ -1391,7 +1392,7 @@ public partial class obj_item_disk_design_disk_modkit_disc_resonator_blast : obj
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:17
     public obj_item_disk_design_disk_modkit_disc_resonator_blast()
     {
-        name = "Resonator Blast Mod Disk";
+        name = Tt.obj_item_disk_design_disk_modkit_disc_resonator_blast.Text;
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:18
@@ -1409,7 +1410,7 @@ public partial class obj_item_disk_design_disk_modkit_disc_bounty : obj_item_dis
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:21
     public obj_item_disk_design_disk_modkit_disc_bounty()
     {
-        name = "Death Syphon Mod Disk";
+        name = Tt.obj_item_disk_design_disk_modkit_disc_bounty.Text;
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:22
@@ -1427,7 +1428,7 @@ public partial class obj_item_disk_design_disk_tear_gas_40mm : obj_item_disk_des
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:82
     public obj_item_disk_design_disk_tear_gas_40mm()
     {
-        name = "40mm riot suppression grenade shells design disk";
+        name = Tt.obj_item_disk_design_disk_tear_gas_40mm.Text;
     }
 
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:83
@@ -1445,7 +1446,7 @@ public partial class obj_item_disk_design_disk_liberator : obj_item_disk_design_
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:392
     public obj_item_disk_design_disk_liberator()
     {
-        name = "illegal 3D printer design disk";
+        name = Tt.obj_item_disk_design_disk_liberator.Text;
     }
 
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:393
@@ -1465,8 +1466,8 @@ public partial class obj_item_disk_design_disk_bepis
     // tg: code/modules/research/designs/_design_disk.dm:29
     public obj_item_disk_design_disk_bepis()
     {
-        name = "Old experimental technology disk";
-        desc = "A disk containing some long-forgotten technology from a past age. You hope it still works after all these years. Upload the disk to an R&D Console to redeem the tech.";
+        name = Tt.obj_item_disk_design_disk_bepis.Text;
+        desc = Tt.obj_item_disk_design_disk_bepis__desc.Text;
         icon_state = "rndmajordisk";
     }
 
@@ -1485,8 +1486,8 @@ public partial class obj_item_disk_design_disk_bepis_remove_tech
     // tg: code/modules/research/designs/_design_disk.dm:54
     public obj_item_disk_design_disk_bepis_remove_tech()
     {
-        name = "Reformatted technology disk";
-        desc = "A disk containing a new, completed tech from the B.E.P.I.S. Upload the disk to an R&D Console to redeem the tech.";
+        name = Tt.obj_item_disk_design_disk_bepis_remove_tech.Text;
+        desc = Tt.obj_item_disk_design_disk_bepis_remove_tech__desc.Text;
     }
 }
 
@@ -1498,8 +1499,8 @@ public partial class obj_item_disk_design_disk_limbs : obj_item_disk_design_disk
     public obj_item_disk_design_disk_limbs()
     {
         abstract_type = typeof(obj_item_disk_design_disk_limbs);
-        name = "Limb Design Disk";
-        desc = "A disk containing limb and organ designs for a limbgrower.";
+        name = Tt.obj_item_disk_design_disk_limbs.Text;
+        desc = Tt.obj_item_disk_design_disk_limbs__desc.Text;
         icon_state = "datadisk1";
     }
 }
@@ -1511,7 +1512,7 @@ public partial class obj_item_disk_design_disk_limbs_felinid : obj_item_disk_des
     // tg: code/modules/research/designs/limbgrower_designs.dm:254
     public obj_item_disk_design_disk_limbs_felinid()
     {
-        name = "Felinid Organ Design Disk";
+        name = Tt.obj_item_disk_design_disk_limbs_felinid.Text;
     }
 
     // tg: code/modules/research/designs/limbgrower_designs.dm:255
@@ -1529,7 +1530,7 @@ public partial class obj_item_disk_design_disk_limbs_lizard : obj_item_disk_desi
     // tg: code/modules/research/designs/limbgrower_designs.dm:263
     public obj_item_disk_design_disk_limbs_lizard()
     {
-        name = "Lizard Organ Design Disk";
+        name = Tt.obj_item_disk_design_disk_limbs_lizard.Text;
     }
 
     // tg: code/modules/research/designs/limbgrower_designs.dm:264
@@ -1547,7 +1548,7 @@ public partial class obj_item_disk_design_disk_limbs_plasmaman : obj_item_disk_d
     // tg: code/modules/research/designs/limbgrower_designs.dm:272
     public obj_item_disk_design_disk_limbs_plasmaman()
     {
-        name = "Plasmaman Organ Design Disk";
+        name = Tt.obj_item_disk_design_disk_limbs_plasmaman.Text;
     }
 
     // tg: code/modules/research/designs/limbgrower_designs.dm:273
@@ -1565,7 +1566,7 @@ public partial class obj_item_disk_design_disk_limbs_ethereal : obj_item_disk_de
     // tg: code/modules/research/designs/limbgrower_designs.dm:281
     public obj_item_disk_design_disk_limbs_ethereal()
     {
-        name = "Ethereal Organ Design Disk";
+        name = Tt.obj_item_disk_design_disk_limbs_ethereal.Text;
     }
 
     // tg: code/modules/research/designs/limbgrower_designs.dm:282
@@ -1583,7 +1584,7 @@ public partial class obj_item_disk_design_disk_limbs_cerulean : obj_item_disk_de
     // tg: code/modules/research/designs/limbgrower_designs.dm:290
     public obj_item_disk_design_disk_limbs_cerulean()
     {
-        name = "Cerulean Organ Design Disk";
+        name = Tt.obj_item_disk_design_disk_limbs_cerulean.Text;
     }
 
     // tg: code/modules/research/designs/limbgrower_designs.dm:291
@@ -1603,8 +1604,8 @@ public partial class obj_item_disk_tech_disk
     // tg: code/modules/research/research_disk.dm:2
     public obj_item_disk_tech_disk()
     {
-        name = "technology disk";
-        desc = "A disk for storing technology data for further research.";
+        name = Tt.obj_item_disk_tech_disk.Text;
+        desc = Tt.obj_item_disk_tech_disk__desc.Text;
         icon_state = "datadisk0";
     }
 
@@ -1623,8 +1624,8 @@ public partial class obj_item_disk_tech_disk_debug
     // tg: code/modules/research/research_disk.dm:19
     public obj_item_disk_tech_disk_debug()
     {
-        name = Dm.text("\\improper CentCom technology disk");
-        desc = "A debug item for research";
+        name = Tt.obj_item_disk_tech_disk_debug.Text;
+        desc = Tt.obj_item_disk_tech_disk_debug__desc.Text;
     }
 
     // tg: code/modules/research/research_disk.dm:21

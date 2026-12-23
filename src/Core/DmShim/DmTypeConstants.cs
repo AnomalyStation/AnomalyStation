@@ -21,6 +21,7 @@ internal sealed class DmTypeConstants
     internal static DmTypeConstants Instance => s_instance.Value;
 
     private readonly ConstantReader _reader;
+    private readonly Func<string, TextKey> _nameKey;
     private readonly ConcurrentDictionary<MethodInfo, string> _varOfLambda = new();
 
     private DmTypeConstants()
@@ -30,8 +31,17 @@ internal sealed class DmTypeConstants
             Type order = assembly.GetCustomAttribute<DmTypeOrderAttribute>()?.TypeOrder;
             MethodInfo method = order?.GetMethod("Constant", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
             if (method != null) _reader = (ConstantReader)Delegate.CreateDelegate(typeof(ConstantReader), method, throwOnBindFailure: false);
+            MethodInfo nameKey = order?.GetMethod("NameKey", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+            if (nameKey != null) _nameKey = (Func<string, TextKey>)Delegate.CreateDelegate(typeof(Func<string, TextKey>), nameKey, throwOnBindFailure: false);
         }
     }
+
+    /// <summary>
+    /// The key of the name that <paramref name="atom"/>'s type gives it, when <paramref name="shown"/> (the atom's name
+    /// without DM's marks) is still that name; null for an atom named otherwise.
+    /// </summary>
+    internal TextKey NameKeyOf(IDmAtom atom, string shown)
+        => _nameKey?.Invoke(DmTypes.PathOf(DmTypes.Registry.DmTypeOf(atom.GetType()))) is { } key && DmTextRender.StripMarkers(key.Text) == shown ? key : null;
 
     /// <summary>
     /// The compile-time value of the var <paramref name="read"/> loads, for <paramref name="type"/>; false when the table

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_orderable_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_orderable_item_milk_eggs_milk : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:5
     public datum_orderable_item_milk_eggs_milk()
     {
-        name = "Milk";
+        name = Tt.datum_orderable_item_milk_eggs_milk.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_milk);
         cost_per_order = 30;
     }
@@ -52,7 +53,7 @@ public partial class datum_orderable_item_milk_eggs_soymilk : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:10
     public datum_orderable_item_milk_eggs_soymilk()
     {
-        name = "Soy Milk";
+        name = Tt.datum_orderable_item_milk_eggs_soymilk.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_soymilk);
         cost_per_order = 30;
     }
@@ -65,7 +66,7 @@ public partial class datum_orderable_item_milk_eggs_cream : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:15
     public datum_orderable_item_milk_eggs_cream()
     {
-        name = "Cream";
+        name = Tt.datum_orderable_item_milk_eggs_cream.Text;
         purchase_path = typeof(obj_item_reagent_containers_cup_glass_bottle_juice_cream);
         cost_per_order = 40;
     }
@@ -78,7 +79,7 @@ public partial class datum_orderable_item_milk_eggs_yoghurt : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:20
     public datum_orderable_item_milk_eggs_yoghurt()
     {
-        name = "Yoghurt";
+        name = Tt.datum_orderable_item_milk_eggs_yoghurt.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_yoghurt);
         cost_per_order = 40;
     }
@@ -91,7 +92,7 @@ public partial class datum_orderable_item_milk_eggs_eggs : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:25
     public datum_orderable_item_milk_eggs_eggs()
     {
-        name = "Egg Carton";
+        name = Tt.datum_orderable_item_milk_eggs_eggs.Text;
         purchase_path = typeof(obj_item_storage_fancy_egg_box);
         cost_per_order = 40;
     }
@@ -104,7 +105,7 @@ public partial class datum_orderable_item_milk_eggs_fillet : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:30
     public datum_orderable_item_milk_eggs_fillet()
     {
-        name = "Fish Fillet";
+        name = Tt.datum_orderable_item_milk_eggs_fillet.Text;
         purchase_path = typeof(obj_item_food_fishmeat);
         cost_per_order = 12;
     }
@@ -117,7 +118,7 @@ public partial class datum_orderable_item_milk_eggs_octopus : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:35
     public datum_orderable_item_milk_eggs_octopus()
     {
-        name = "Octopus Tentacle";
+        name = Tt.datum_orderable_item_milk_eggs_octopus.Text;
         purchase_path = typeof(obj_item_food_fishmeat_octopus);
         cost_per_order = 12;
     }
@@ -130,7 +131,7 @@ public partial class datum_orderable_item_milk_eggs_chicken : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:40
     public datum_orderable_item_milk_eggs_chicken()
     {
-        name = "Chicken Breast";
+        name = Tt.datum_orderable_item_milk_eggs_chicken.Text;
         purchase_path = typeof(obj_item_food_meat_slab_chicken);
         cost_per_order = 15;
     }
@@ -143,7 +144,7 @@ public partial class datum_orderable_item_milk_eggs_spider_eggs : datum_orderabl
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:45
     public datum_orderable_item_milk_eggs_spider_eggs()
     {
-        name = "Spider Eggs";
+        name = Tt.datum_orderable_item_milk_eggs_spider_eggs.Text;
         purchase_path = typeof(obj_item_food_spidereggs);
     }
 }
@@ -155,7 +156,7 @@ public partial class datum_orderable_item_milk_eggs_moonfish_eggs : datum_ordera
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:49
     public datum_orderable_item_milk_eggs_moonfish_eggs()
     {
-        name = "Moonfish Eggs";
+        name = Tt.datum_orderable_item_milk_eggs_moonfish_eggs.Text;
         purchase_path = typeof(obj_item_food_moonfish_eggs);
         cost_per_order = 30;
     }
@@ -168,7 +169,7 @@ public partial class datum_orderable_item_milk_eggs_desert_snails : datum_ordera
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:54
     public datum_orderable_item_milk_eggs_desert_snails()
     {
-        name = "Canned Desert Snails";
+        name = Tt.datum_orderable_item_milk_eggs_desert_snails.Text;
         purchase_path = typeof(obj_item_food_canned_desert_snails);
         cost_per_order = 20;
     }
@@ -181,7 +182,7 @@ public partial class datum_orderable_item_milk_eggs_canned_jellyfish : datum_ord
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:59
     public datum_orderable_item_milk_eggs_canned_jellyfish()
     {
-        name = "Canned Gunner Jellyfish";
+        name = Tt.datum_orderable_item_milk_eggs_canned_jellyfish.Text;
         purchase_path = typeof(obj_item_food_canned_jellyfish);
         cost_per_order = 20;
     }
@@ -194,7 +195,7 @@ public partial class datum_orderable_item_milk_eggs_canned_larvae : datum_ordera
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:64
     public datum_orderable_item_milk_eggs_canned_larvae()
     {
-        name = "Canned Larvae";
+        name = Tt.datum_orderable_item_milk_eggs_canned_larvae.Text;
         purchase_path = typeof(obj_item_food_canned_larvae);
         cost_per_order = 20;
     }
@@ -207,7 +208,7 @@ public partial class datum_orderable_item_milk_eggs_canned_tomatoes : datum_orde
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:69
     public datum_orderable_item_milk_eggs_canned_tomatoes()
     {
-        name = "Canned San Marzano Tomatoes";
+        name = Tt.datum_orderable_item_milk_eggs_canned_tomatoes.Text;
         purchase_path = typeof(obj_item_food_canned_tomatoes);
         cost_per_order = 30;
     }
@@ -220,7 +221,7 @@ public partial class datum_orderable_item_milk_eggs_canned_pine_nuts : datum_ord
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:74
     public datum_orderable_item_milk_eggs_canned_pine_nuts()
     {
-        name = "Canned Pine Nuts";
+        name = Tt.datum_orderable_item_milk_eggs_canned_pine_nuts.Text;
         purchase_path = typeof(obj_item_food_canned_pine_nuts);
         cost_per_order = 20;
     }
@@ -233,7 +234,7 @@ public partial class datum_orderable_item_milk_eggs_canned_squid_ink : datum_ord
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:79
     public datum_orderable_item_milk_eggs_canned_squid_ink()
     {
-        name = "Canned Squid Ink";
+        name = Tt.datum_orderable_item_milk_eggs_canned_squid_ink.Text;
         purchase_path = typeof(obj_item_food_canned_squid_ink);
         cost_per_order = 20;
     }
@@ -246,7 +247,7 @@ public partial class datum_orderable_item_milk_eggs_chap : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:84
     public datum_orderable_item_milk_eggs_chap()
     {
-        name = "Can of CHAP";
+        name = Tt.datum_orderable_item_milk_eggs_chap.Text;
         purchase_path = typeof(obj_item_food_canned_chap);
         cost_per_order = 20;
     }
@@ -259,7 +260,7 @@ public partial class datum_orderable_item_milk_eggs_ready_donk : datum_orderable
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:89
     public datum_orderable_item_milk_eggs_ready_donk()
     {
-        name = "Ready-Donk Meal: Bachelor Chow";
+        name = Tt.datum_orderable_item_milk_eggs_ready_donk.Text;
         purchase_path = typeof(obj_item_food_ready_donk);
         cost_per_order = 40;
         max_per_order = 4;
@@ -273,7 +274,7 @@ public partial class datum_orderable_item_milk_eggs_ready_donk_mac : datum_order
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:95
     public datum_orderable_item_milk_eggs_ready_donk_mac()
     {
-        name = "Ready-Donk Meal: Donk-a-Roni";
+        name = Tt.datum_orderable_item_milk_eggs_ready_donk_mac.Text;
         purchase_path = typeof(obj_item_food_ready_donk_mac_n_cheese);
         cost_per_order = 40;
         max_per_order = 4;
@@ -287,7 +288,7 @@ public partial class datum_orderable_item_milk_eggs_ready_donk_mex : datum_order
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:101
     public datum_orderable_item_milk_eggs_ready_donk_mex()
     {
-        name = "Ready-Donk Meal: Donkhiladas";
+        name = Tt.datum_orderable_item_milk_eggs_ready_donk_mex.Text;
         purchase_path = typeof(obj_item_food_ready_donk_donkhiladas);
         cost_per_order = 40;
         max_per_order = 4;
@@ -301,7 +302,7 @@ public partial class datum_orderable_item_milk_eggs_ready_donk_nachos : datum_or
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:107
     public datum_orderable_item_milk_eggs_ready_donk_nachos()
     {
-        name = "Ready-Donk Meal: Donk Sol Series Boritos Nachos Grandes";
+        name = Tt.datum_orderable_item_milk_eggs_ready_donk_nachos.Text;
         purchase_path = typeof(obj_item_food_ready_donk_nachos_grandes);
         cost_per_order = 40;
         max_per_order = 4;
@@ -315,7 +316,7 @@ public partial class datum_orderable_item_milk_eggs_ready_donk_orange : datum_or
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:113
     public datum_orderable_item_milk_eggs_ready_donk_orange()
     {
-        name = "Ready-Donk Meal: Donk-range Chicken";
+        name = Tt.datum_orderable_item_milk_eggs_ready_donk_orange.Text;
         purchase_path = typeof(obj_item_food_ready_donk_donkrange_chicken);
         cost_per_order = 40;
         max_per_order = 4;
@@ -329,7 +330,7 @@ public partial class datum_orderable_item_milk_eggs_ready_donk_salisbury : datum
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:119
     public datum_orderable_item_milk_eggs_ready_donk_salisbury()
     {
-        name = "Ready-Donk Meal: Donkriginals Salisbury Steak";
+        name = Tt.datum_orderable_item_milk_eggs_ready_donk_salisbury.Text;
         purchase_path = typeof(obj_item_food_ready_donk_salisbury_steak);
         cost_per_order = 40;
         max_per_order = 4;
@@ -343,7 +344,7 @@ public partial class datum_orderable_item_milk_eggs_ready_donk_chicken : datum_o
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:125
     public datum_orderable_item_milk_eggs_ready_donk_chicken()
     {
-        name = "Ready-Donk Meal: Donkriginals Country-Fried Chicken";
+        name = Tt.datum_orderable_item_milk_eggs_ready_donk_chicken.Text;
         purchase_path = typeof(obj_item_food_ready_donk_country_chicken);
         cost_per_order = 40;
         max_per_order = 4;
@@ -357,7 +358,7 @@ public partial class datum_orderable_item_milk_eggs_tiziran_goods : datum_ordera
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:131
     public datum_orderable_item_milk_eggs_tiziran_goods()
     {
-        name = "Tiziran Farm-Fresh Pack";
+        name = Tt.datum_orderable_item_milk_eggs_tiziran_goods.Text;
         purchase_path = typeof(obj_item_storage_box_tiziran_goods);
         cost_per_order = 120;
         max_per_order = 2;
@@ -371,7 +372,7 @@ public partial class datum_orderable_item_milk_eggs_tiziran_cans : datum_orderab
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:137
     public datum_orderable_item_milk_eggs_tiziran_cans()
     {
-        name = "Tiziran Canned Goods Pack";
+        name = Tt.datum_orderable_item_milk_eggs_tiziran_cans.Text;
         purchase_path = typeof(obj_item_storage_box_tiziran_cans);
         cost_per_order = 120;
         max_per_order = 2;
@@ -385,7 +386,7 @@ public partial class datum_orderable_item_milk_eggs_tiziran_meats : datum_ordera
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:143
     public datum_orderable_item_milk_eggs_tiziran_meats()
     {
-        name = "Tiziran Meatmarket Pack";
+        name = Tt.datum_orderable_item_milk_eggs_tiziran_meats.Text;
         purchase_path = typeof(obj_item_storage_box_tiziran_meats);
         cost_per_order = 120;
         max_per_order = 2;
@@ -399,7 +400,7 @@ public partial class datum_orderable_item_milk_eggs_mothic_goods : datum_orderab
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:149
     public datum_orderable_item_milk_eggs_mothic_goods()
     {
-        name = "Mothic Farm-Fresh Pack";
+        name = Tt.datum_orderable_item_milk_eggs_mothic_goods.Text;
         purchase_path = typeof(obj_item_storage_box_mothic_goods);
         cost_per_order = 120;
         max_per_order = 2;
@@ -413,7 +414,7 @@ public partial class datum_orderable_item_milk_eggs_mothic_cans_sauces : datum_o
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:155
     public datum_orderable_item_milk_eggs_mothic_cans_sauces()
     {
-        name = "Mothic Pantry Pack";
+        name = Tt.datum_orderable_item_milk_eggs_mothic_cans_sauces.Text;
         purchase_path = typeof(obj_item_storage_box_mothic_cans_sauces);
         cost_per_order = 120;
         max_per_order = 2;
@@ -427,7 +428,7 @@ public partial class datum_orderable_item_milk_eggs_armorfish : datum_orderable_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:161
     public datum_orderable_item_milk_eggs_armorfish()
     {
-        name = "Cleaned Armorfish";
+        name = Tt.datum_orderable_item_milk_eggs_armorfish.Text;
         purchase_path = typeof(obj_item_food_fishmeat_armorfish);
         cost_per_order = 30;
     }
@@ -440,7 +441,7 @@ public partial class datum_orderable_item_milk_eggs_moonfish : datum_orderable_i
     // tg: code/game/machinery/computer/orders/order_items/cook/order_milk_eggs.dm:166
     public datum_orderable_item_milk_eggs_moonfish()
     {
-        name = "Moonfish";
+        name = Tt.datum_orderable_item_milk_eggs_moonfish.Text;
         purchase_path = typeof(obj_item_food_fishmeat_moonfish);
         cost_per_order = 30;
     }
@@ -464,7 +465,7 @@ public partial class datum_orderable_item_reagents_flour : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:5
     public datum_orderable_item_reagents_flour()
     {
-        name = "Flour Sack";
+        name = Tt.datum_orderable_item_reagents_flour.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_flour);
         cost_per_order = 30;
     }
@@ -477,7 +478,7 @@ public partial class datum_orderable_item_reagents_sugar : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:10
     public datum_orderable_item_reagents_sugar()
     {
-        name = "Sugar Sack";
+        name = Tt.datum_orderable_item_reagents_sugar.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_sugar);
         cost_per_order = 30;
     }
@@ -490,7 +491,7 @@ public partial class datum_orderable_item_reagents_rice : datum_orderable_item_r
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:15
     public datum_orderable_item_reagents_rice()
     {
-        name = "Rice Sack";
+        name = Tt.datum_orderable_item_reagents_rice.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_rice);
         cost_per_order = 30;
     }
@@ -503,7 +504,7 @@ public partial class datum_orderable_item_reagents_cornmeal : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:20
     public datum_orderable_item_reagents_cornmeal()
     {
-        name = "Cornmeal Box";
+        name = Tt.datum_orderable_item_reagents_cornmeal.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_cornmeal);
         cost_per_order = 30;
     }
@@ -516,7 +517,7 @@ public partial class datum_orderable_item_reagents_enzyme : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:25
     public datum_orderable_item_reagents_enzyme()
     {
-        name = "Universal Enzyme";
+        name = Tt.datum_orderable_item_reagents_enzyme.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_enzyme);
         cost_per_order = 40;
     }
@@ -529,7 +530,7 @@ public partial class datum_orderable_item_reagents_salt : datum_orderable_item_r
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:30
     public datum_orderable_item_reagents_salt()
     {
-        name = "Salt Shaker";
+        name = Tt.datum_orderable_item_reagents_salt.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_saltshaker);
         cost_per_order = 15;
     }
@@ -542,7 +543,7 @@ public partial class datum_orderable_item_reagents_pepper : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:35
     public datum_orderable_item_reagents_pepper()
     {
-        name = "Pepper Mill";
+        name = Tt.datum_orderable_item_reagents_pepper.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_peppermill);
         cost_per_order = 15;
     }
@@ -555,7 +556,7 @@ public partial class datum_orderable_item_reagents_soysauce : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:40
     public datum_orderable_item_reagents_soysauce()
     {
-        name = "Soy Sauce";
+        name = Tt.datum_orderable_item_reagents_soysauce.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_soysauce);
         cost_per_order = 15;
     }
@@ -568,7 +569,7 @@ public partial class datum_orderable_item_reagents_bbqsauce : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:45
     public datum_orderable_item_reagents_bbqsauce()
     {
-        name = "BBQ Sauce";
+        name = Tt.datum_orderable_item_reagents_bbqsauce.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_bbqsauce);
         cost_per_order = 60;
     }
@@ -581,7 +582,7 @@ public partial class datum_orderable_item_reagents_vinegar : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:50
     public datum_orderable_item_reagents_vinegar()
     {
-        name = "Vinegar";
+        name = Tt.datum_orderable_item_reagents_vinegar.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_vinegar);
         cost_per_order = 30;
     }
@@ -594,7 +595,7 @@ public partial class datum_orderable_item_reagents_olive_oil : datum_orderable_i
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:55
     public datum_orderable_item_reagents_olive_oil()
     {
-        name = "Olive Oil";
+        name = Tt.datum_orderable_item_reagents_olive_oil.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_olive_oil);
         cost_per_order = 50;
     }
@@ -607,7 +608,7 @@ public partial class datum_orderable_item_reagents_peanut_butter : datum_orderab
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:60
     public datum_orderable_item_reagents_peanut_butter()
     {
-        name = "Peanut Butter";
+        name = Tt.datum_orderable_item_reagents_peanut_butter.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_peanut_butter);
         cost_per_order = 30;
     }
@@ -620,7 +621,7 @@ public partial class datum_orderable_item_reagents_cherryjelly : datum_orderable
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:65
     public datum_orderable_item_reagents_cherryjelly()
     {
-        name = "Cherry Jelly";
+        name = Tt.datum_orderable_item_reagents_cherryjelly.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_cherryjelly);
         cost_per_order = 30;
     }
@@ -633,7 +634,7 @@ public partial class datum_orderable_item_reagents_worcestershire : datum_ordera
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:70
     public datum_orderable_item_reagents_worcestershire()
     {
-        name = "Worcestershire Sauce";
+        name = Tt.datum_orderable_item_reagents_worcestershire.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_worcestershire);
         cost_per_order = 30;
     }
@@ -646,7 +647,7 @@ public partial class datum_orderable_item_reagents_red_bay : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:75
     public datum_orderable_item_reagents_red_bay()
     {
-        name = "Red Bay Seasoning";
+        name = Tt.datum_orderable_item_reagents_red_bay.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_red_bay);
         cost_per_order = 30;
     }
@@ -659,7 +660,7 @@ public partial class datum_orderable_item_reagents_curry_powder : datum_orderabl
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:80
     public datum_orderable_item_reagents_curry_powder()
     {
-        name = "Curry Powder";
+        name = Tt.datum_orderable_item_reagents_curry_powder.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_curry_powder);
         cost_per_order = 30;
     }
@@ -672,7 +673,7 @@ public partial class datum_orderable_item_reagents_dashi_concentrate : datum_ord
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:85
     public datum_orderable_item_reagents_dashi_concentrate()
     {
-        name = "Dashi Concentrate";
+        name = Tt.datum_orderable_item_reagents_dashi_concentrate.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_dashi_concentrate);
         cost_per_order = 30;
     }
@@ -685,7 +686,7 @@ public partial class datum_orderable_item_reagents_coconut_milk : datum_orderabl
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:90
     public datum_orderable_item_reagents_coconut_milk()
     {
-        name = "Coconut Milk";
+        name = Tt.datum_orderable_item_reagents_coconut_milk.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_coconut_milk);
         cost_per_order = 30;
     }
@@ -698,7 +699,7 @@ public partial class datum_orderable_item_reagents_grounding_solution : datum_or
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:95
     public datum_orderable_item_reagents_grounding_solution()
     {
-        name = "Grounding Solution";
+        name = Tt.datum_orderable_item_reagents_grounding_solution.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_grounding_solution);
         cost_per_order = 30;
     }
@@ -711,7 +712,7 @@ public partial class datum_orderable_item_reagents_honey : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:100
     public datum_orderable_item_reagents_honey()
     {
-        name = "Honey";
+        name = Tt.datum_orderable_item_reagents_honey.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_honey);
         cost_per_order = 125;
         max_per_order = 2;
@@ -725,7 +726,7 @@ public partial class datum_orderable_item_reagents_mayonnaise : datum_orderable_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:106
     public datum_orderable_item_reagents_mayonnaise()
     {
-        name = "Mayonnaise";
+        name = Tt.datum_orderable_item_reagents_mayonnaise.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_mayonnaise);
         cost_per_order = 30;
     }
@@ -738,7 +739,7 @@ public partial class datum_orderable_item_reagents_mustard : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:111
     public datum_orderable_item_reagents_mustard()
     {
-        name = "Mustard";
+        name = Tt.datum_orderable_item_reagents_mustard.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_mustard);
         cost_per_order = 30;
     }
@@ -751,7 +752,7 @@ public partial class datum_orderable_item_reagents_ketchup : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_reagents.dm:116
     public datum_orderable_item_reagents_ketchup()
     {
-        name = "Ketchup";
+        name = Tt.datum_orderable_item_reagents_ketchup.Text;
         purchase_path = typeof(obj_item_reagent_containers_condiment_ketchup);
         cost_per_order = 30;
     }
@@ -775,7 +776,7 @@ public partial class datum_orderable_item_veggies_potato : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:5
     public datum_orderable_item_veggies_potato()
     {
-        name = "Potato";
+        name = Tt.datum_orderable_item_veggies_potato.Text;
         purchase_path = typeof(obj_item_food_grown_potato);
     }
 }
@@ -787,7 +788,7 @@ public partial class datum_orderable_item_veggies_tomato : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:9
     public datum_orderable_item_veggies_tomato()
     {
-        name = "Tomato";
+        name = Tt.datum_orderable_item_veggies_tomato.Text;
         purchase_path = typeof(obj_item_food_grown_tomato);
     }
 }
@@ -799,7 +800,7 @@ public partial class datum_orderable_item_veggies_carrot : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:13
     public datum_orderable_item_veggies_carrot()
     {
-        name = "Carrot";
+        name = Tt.datum_orderable_item_veggies_carrot.Text;
         purchase_path = typeof(obj_item_food_grown_carrotlike_carrot);
     }
 }
@@ -811,7 +812,7 @@ public partial class datum_orderable_item_veggies_eggplant : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:17
     public datum_orderable_item_veggies_eggplant()
     {
-        name = "Eggplant";
+        name = Tt.datum_orderable_item_veggies_eggplant.Text;
         purchase_path = typeof(obj_item_food_grown_eggplant);
     }
 }
@@ -823,8 +824,8 @@ public partial class datum_orderable_item_veggies_mushroom : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:21
     public datum_orderable_item_veggies_mushroom()
     {
-        name = "Plump Helmet";
-        desc = "Plumus Hellmus: Plump, soft and s-so inviting~";
+        name = Tt.datum_orderable_item_veggies_mushroom.Text;
+        desc = Tt.datum_orderable_item_veggies_mushroom__desc.Text;
         purchase_path = typeof(obj_item_food_grown_mushroom_plumphelmet);
     }
 }
@@ -836,7 +837,7 @@ public partial class datum_orderable_item_veggies_cabbage : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:26
     public datum_orderable_item_veggies_cabbage()
     {
-        name = "Cabbage";
+        name = Tt.datum_orderable_item_veggies_cabbage.Text;
         purchase_path = typeof(obj_item_food_grown_cabbage);
     }
 }
@@ -848,7 +849,7 @@ public partial class datum_orderable_item_veggies_onion : datum_orderable_item_v
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:30
     public datum_orderable_item_veggies_onion()
     {
-        name = "Onion";
+        name = Tt.datum_orderable_item_veggies_onion.Text;
         purchase_path = typeof(obj_item_food_grown_onion);
     }
 }
@@ -860,7 +861,7 @@ public partial class datum_orderable_item_veggies_apple : datum_orderable_item_v
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:34
     public datum_orderable_item_veggies_apple()
     {
-        name = "Apple";
+        name = Tt.datum_orderable_item_veggies_apple.Text;
         purchase_path = typeof(obj_item_food_grown_apple);
     }
 }
@@ -872,7 +873,7 @@ public partial class datum_orderable_item_veggies_pumpkin : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:38
     public datum_orderable_item_veggies_pumpkin()
     {
-        name = "Pumpkin";
+        name = Tt.datum_orderable_item_veggies_pumpkin.Text;
         purchase_path = typeof(obj_item_food_grown_pumpkin);
     }
 }
@@ -884,7 +885,7 @@ public partial class datum_orderable_item_veggies_watermelon : datum_orderable_i
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:42
     public datum_orderable_item_veggies_watermelon()
     {
-        name = "Watermelon";
+        name = Tt.datum_orderable_item_veggies_watermelon.Text;
         purchase_path = typeof(obj_item_food_grown_melonlike_watermelon);
     }
 }
@@ -896,7 +897,7 @@ public partial class datum_orderable_item_veggies_corn : datum_orderable_item_ve
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:46
     public datum_orderable_item_veggies_corn()
     {
-        name = "Corn";
+        name = Tt.datum_orderable_item_veggies_corn.Text;
         purchase_path = typeof(obj_item_food_grown_corn);
     }
 }
@@ -908,7 +909,7 @@ public partial class datum_orderable_item_veggies_soybean : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:50
     public datum_orderable_item_veggies_soybean()
     {
-        name = "Soybeans";
+        name = Tt.datum_orderable_item_veggies_soybean.Text;
         purchase_path = typeof(obj_item_food_grown_soybeans);
     }
 }
@@ -920,7 +921,7 @@ public partial class datum_orderable_item_veggies_garlic : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:54
     public datum_orderable_item_veggies_garlic()
     {
-        name = "Garlic";
+        name = Tt.datum_orderable_item_veggies_garlic.Text;
         purchase_path = typeof(obj_item_food_grown_garlic);
     }
 }
@@ -932,7 +933,7 @@ public partial class datum_orderable_item_veggies_cherries : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:58
     public datum_orderable_item_veggies_cherries()
     {
-        name = "Cherries";
+        name = Tt.datum_orderable_item_veggies_cherries.Text;
         purchase_path = typeof(obj_item_food_grown_cherries);
     }
 }
@@ -944,7 +945,7 @@ public partial class datum_orderable_item_veggies_chanterelle : datum_orderable_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:62
     public datum_orderable_item_veggies_chanterelle()
     {
-        name = "Chanterelle";
+        name = Tt.datum_orderable_item_veggies_chanterelle.Text;
         purchase_path = typeof(obj_item_food_grown_mushroom_chanterelle);
     }
 }
@@ -956,7 +957,7 @@ public partial class datum_orderable_item_veggies_cocoa : datum_orderable_item_v
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:66
     public datum_orderable_item_veggies_cocoa()
     {
-        name = "Cocoa";
+        name = Tt.datum_orderable_item_veggies_cocoa.Text;
         purchase_path = typeof(obj_item_food_grown_cocoapod);
     }
 }
@@ -968,7 +969,7 @@ public partial class datum_orderable_item_veggies_herbs : datum_orderable_item_v
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:70
     public datum_orderable_item_veggies_herbs()
     {
-        name = "Bundle of Herbs";
+        name = Tt.datum_orderable_item_veggies_herbs.Text;
         purchase_path = typeof(obj_item_food_grown_herbs);
         cost_per_order = 5;
     }
@@ -981,7 +982,7 @@ public partial class datum_orderable_item_veggies_bell_pepper : datum_orderable_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:75
     public datum_orderable_item_veggies_bell_pepper()
     {
-        name = "Bell Pepper";
+        name = Tt.datum_orderable_item_veggies_bell_pepper.Text;
         purchase_path = typeof(obj_item_food_grown_bell_pepper);
     }
 }
@@ -993,7 +994,7 @@ public partial class datum_orderable_item_veggies_cucumbers : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:79
     public datum_orderable_item_veggies_cucumbers()
     {
-        name = "Cucumber";
+        name = Tt.datum_orderable_item_veggies_cucumbers.Text;
         purchase_path = typeof(obj_item_food_grown_cucumber);
         cost_per_order = 10;
     }
@@ -1006,7 +1007,7 @@ public partial class datum_orderable_item_veggies_pickles : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:84
     public datum_orderable_item_veggies_pickles()
     {
-        name = "Jar of pickles";
+        name = Tt.datum_orderable_item_veggies_pickles.Text;
         purchase_path = typeof(obj_item_storage_fancy_pickles_jar);
         cost_per_order = 60;
         max_per_order = 4;
@@ -1020,7 +1021,7 @@ public partial class datum_orderable_item_veggies_pickled_voltvine : datum_order
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:90
     public datum_orderable_item_veggies_pickled_voltvine()
     {
-        name = "Pickled Voltvine";
+        name = Tt.datum_orderable_item_veggies_pickled_voltvine.Text;
         purchase_path = typeof(obj_item_food_pickled_voltvine);
         cost_per_order = 5;
     }
@@ -1033,7 +1034,7 @@ public partial class datum_orderable_item_veggies_chili : datum_orderable_item_v
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:95
     public datum_orderable_item_veggies_chili()
     {
-        name = "Chili";
+        name = Tt.datum_orderable_item_veggies_chili.Text;
         purchase_path = typeof(obj_item_food_grown_chili);
     }
 }
@@ -1045,7 +1046,7 @@ public partial class datum_orderable_item_veggies_berries : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:99
     public datum_orderable_item_veggies_berries()
     {
-        name = "Berries";
+        name = Tt.datum_orderable_item_veggies_berries.Text;
         purchase_path = typeof(obj_item_food_grown_berries);
     }
 }
@@ -1057,7 +1058,7 @@ public partial class datum_orderable_item_veggies_pineapple : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:103
     public datum_orderable_item_veggies_pineapple()
     {
-        name = "Pineapple";
+        name = Tt.datum_orderable_item_veggies_pineapple.Text;
         purchase_path = typeof(obj_item_food_grown_pineapple);
     }
 }
@@ -1069,7 +1070,7 @@ public partial class datum_orderable_item_veggies_peas : datum_orderable_item_ve
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:107
     public datum_orderable_item_veggies_peas()
     {
-        name = "Peas";
+        name = Tt.datum_orderable_item_veggies_peas.Text;
         purchase_path = typeof(obj_item_food_grown_peas);
     }
 }
@@ -1081,7 +1082,7 @@ public partial class datum_orderable_item_veggies_korta_nut : datum_orderable_it
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:111
     public datum_orderable_item_veggies_korta_nut()
     {
-        name = "Korta Nut";
+        name = Tt.datum_orderable_item_veggies_korta_nut.Text;
         purchase_path = typeof(obj_item_food_grown_korta_nut);
         cost_per_order = 15;
     }
@@ -1094,7 +1095,7 @@ public partial class datum_orderable_item_veggies_parsnip : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:116
     public datum_orderable_item_veggies_parsnip()
     {
-        name = "Parsnip";
+        name = Tt.datum_orderable_item_veggies_parsnip.Text;
         purchase_path = typeof(obj_item_food_grown_carrotlike_parsnip);
     }
 }
@@ -1106,7 +1107,7 @@ public partial class datum_orderable_item_veggies_redbeet : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:120
     public datum_orderable_item_veggies_redbeet()
     {
-        name = "Red Beet";
+        name = Tt.datum_orderable_item_veggies_redbeet.Text;
         purchase_path = typeof(obj_item_food_grown_redbeet);
     }
 }
@@ -1118,7 +1119,7 @@ public partial class datum_orderable_item_veggies_orange : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:124
     public datum_orderable_item_veggies_orange()
     {
-        name = "Orange";
+        name = Tt.datum_orderable_item_veggies_orange.Text;
         purchase_path = typeof(obj_item_food_grown_citrus_orange);
     }
 }
@@ -1130,7 +1131,7 @@ public partial class datum_orderable_item_veggies_vanillapod : datum_orderable_i
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:128
     public datum_orderable_item_veggies_vanillapod()
     {
-        name = "Vanilla";
+        name = Tt.datum_orderable_item_veggies_vanillapod.Text;
         purchase_path = typeof(obj_item_food_grown_vanillapod);
         cost_per_order = 25;
     }
@@ -1143,7 +1144,7 @@ public partial class datum_orderable_item_veggies_sweetkorta : datum_orderable_i
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:133
     public datum_orderable_item_veggies_sweetkorta()
     {
-        name = "Sweet Korta Nut";
+        name = Tt.datum_orderable_item_veggies_sweetkorta.Text;
         purchase_path = typeof(obj_item_food_grown_korta_nut_sweet);
         cost_per_order = 30;
     }
@@ -1156,7 +1157,7 @@ public partial class datum_orderable_item_veggies_redonion : datum_orderable_ite
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:138
     public datum_orderable_item_veggies_redonion()
     {
-        name = "Red Onion";
+        name = Tt.datum_orderable_item_veggies_redonion.Text;
         purchase_path = typeof(obj_item_food_grown_onion_red);
         cost_per_order = 25;
     }
@@ -1169,7 +1170,7 @@ public partial class datum_orderable_item_veggies_peanut : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:143
     public datum_orderable_item_veggies_peanut()
     {
-        name = "Peanut";
+        name = Tt.datum_orderable_item_veggies_peanut.Text;
         purchase_path = typeof(obj_item_food_grown_peanut);
     }
 }
@@ -1181,7 +1182,7 @@ public partial class datum_orderable_item_veggies_sweetpotato : datum_orderable_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:147
     public datum_orderable_item_veggies_sweetpotato()
     {
-        name = "Sweet Potato";
+        name = Tt.datum_orderable_item_veggies_sweetpotato.Text;
         purchase_path = typeof(obj_item_food_grown_potato_sweet);
         cost_per_order = 25;
     }
@@ -1194,7 +1195,7 @@ public partial class datum_orderable_item_veggies_oat : datum_orderable_item_veg
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:152
     public datum_orderable_item_veggies_oat()
     {
-        name = "Oat";
+        name = Tt.datum_orderable_item_veggies_oat.Text;
         purchase_path = typeof(obj_item_food_grown_oat);
     }
 }
@@ -1206,7 +1207,7 @@ public partial class datum_orderable_item_veggies_trumpet : datum_orderable_item
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:156
     public datum_orderable_item_veggies_trumpet()
     {
-        name = "Spaceman's Trumpet";
+        name = Tt.datum_orderable_item_veggies_trumpet.Text;
         purchase_path = typeof(obj_item_food_grown_flower_trumpet);
         cost_per_order = 25;
     }
@@ -1219,7 +1220,7 @@ public partial class datum_orderable_item_veggies_banana : datum_orderable_item_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:161
     public datum_orderable_item_veggies_banana()
     {
-        name = "Banana";
+        name = Tt.datum_orderable_item_veggies_banana.Text;
         purchase_path = typeof(obj_item_food_grown_banana);
     }
 }
@@ -1231,7 +1232,7 @@ public partial class datum_orderable_item_veggies_ghostchili : datum_orderable_i
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:165
     public datum_orderable_item_veggies_ghostchili()
     {
-        name = "Ghost Chili";
+        name = Tt.datum_orderable_item_veggies_ghostchili.Text;
         purchase_path = typeof(obj_item_food_grown_ghost_chili);
         cost_per_order = 25;
     }
@@ -1244,7 +1245,7 @@ public partial class datum_orderable_item_veggies_lemon : datum_orderable_item_v
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:170
     public datum_orderable_item_veggies_lemon()
     {
-        name = "Lemon";
+        name = Tt.datum_orderable_item_veggies_lemon.Text;
         purchase_path = typeof(obj_item_food_grown_citrus_lemon);
     }
 }
@@ -1256,7 +1257,7 @@ public partial class datum_orderable_item_veggies_lime : datum_orderable_item_ve
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:174
     public datum_orderable_item_veggies_lime()
     {
-        name = "Lime";
+        name = Tt.datum_orderable_item_veggies_lime.Text;
         purchase_path = typeof(obj_item_food_grown_citrus_lime);
     }
 }
@@ -1268,7 +1269,7 @@ public partial class datum_orderable_item_veggies_toechtauese : datum_orderable_
     // tg: code/game/machinery/computer/orders/order_items/cook/order_veggies.dm:178
     public datum_orderable_item_veggies_toechtauese()
     {
-        name = "Töchtaüse berries";
+        name = Tt.datum_orderable_item_veggies_toechtauese.Text;
         purchase_path = typeof(obj_item_food_grown_toechtauese);
         cost_per_order = 15;
     }
@@ -1329,7 +1330,7 @@ public partial class datum_orderable_item_consumables_medkit_fire : datum_ordera
     public datum_orderable_item_consumables_medkit_fire()
     {
         purchase_path = typeof(obj_item_storage_medkit_fire);
-        desc = "For emergency magmatic burn relief.";
+        desc = Tt.datum_orderable_item_consumables_medkit_fire__desc.Text;
         cost_per_order = 500;
     }
 }
@@ -1414,7 +1415,7 @@ public partial class datum_orderable_item_consumables_space_cash : datum_orderab
     public datum_orderable_item_consumables_space_cash()
     {
         purchase_path = typeof(obj_item_stack_spacecash_c1000);
-        desc = "A stack of space cash worth 1000 credits.";
+        desc = Tt.datum_orderable_item_consumables_space_cash__desc.Text;
         cost_per_order = 2000;
     }
 }
@@ -1426,9 +1427,9 @@ public partial class datum_orderable_item_consumables_rescue_hook : datum_ordera
     // tg: code/game/machinery/computer/orders/order_items/mining/order_consumables.dm:61
     public datum_orderable_item_consumables_rescue_hook()
     {
-        name = "Rescue Fishing Rod";
+        name = Tt.datum_orderable_item_consumables_rescue_hook.Text;
         purchase_path = typeof(obj_item_fishing_rod_rescue);
-        desc = "For when your fellow miner has inevitably fallen into a chasm, and it's up to you to save them.";
+        desc = Tt.datum_orderable_item_consumables_rescue_hook__desc.Text;
         cost_per_order = 600;
     }
 }
@@ -1619,7 +1620,7 @@ public partial class datum_orderable_item_mining_mining_modsuit : datum_orderabl
     public datum_orderable_item_mining_mining_modsuit()
     {
         purchase_path = typeof(obj_item_mod_control_pre_equipped_mining);
-        desc = "A mining-themed MODsuit that works best when in a mining environment.";
+        desc = Tt.datum_orderable_item_mining_mining_modsuit__desc.Text;
         cost_per_order = 2500;
     }
 }
@@ -1776,7 +1777,7 @@ public partial class datum_orderable_item_mining_conscription_kit : datum_ordera
     public datum_orderable_item_mining_conscription_kit()
     {
         purchase_path = typeof(obj_item_storage_backpack_duffelbag_mining_conscript);
-        desc = "A kit containing everything a crewmember needs to support a shaft miner in the field.";
+        desc = Tt.datum_orderable_item_mining_conscription_kit__desc.Text;
         cost_per_order = 1200;
     }
 }
@@ -1909,7 +1910,7 @@ public partial class datum_orderable_item_mining_boulder_processing : datum_orde
     public datum_orderable_item_mining_boulder_processing()
     {
         purchase_path = typeof(obj_item_boulder_beacon);
-        desc = "A Bouldertech brand all-in-one boulder processing beacon. Each use will teleport in a component of a full boulder processing assembly line. Good for when you need to process additional boulders.";
+        desc = Tt.datum_orderable_item_mining_boulder_processing__desc.Text;
         cost_per_order = 875;
     }
 }
@@ -2232,7 +2233,7 @@ public partial class datum_orderable_item_bepis_party_sleeper : datum_orderable_
     {
         purchase_path = typeof(obj_item_circuitboard_machine_sleeper_party);
         cost_per_order = 750;
-        desc = "A decommissioned sleeper circuitboard, repurposed for recreational purposes.";
+        desc = Tt.datum_orderable_item_bepis_party_sleeper__desc.Text;
     }
 }
 
@@ -2315,7 +2316,7 @@ public partial class datum_orderable_item_bitrunning_flair_medkit : datum_ordera
     public datum_orderable_item_bitrunning_flair_medkit()
     {
         purchase_path = typeof(obj_item_storage_medkit_brute);
-        desc = "Don't beat yourself up, it's just a game!";
+        desc = Tt.datum_orderable_item_bitrunning_flair_medkit__desc.Text;
         cost_per_order = 500;
     }
 }
@@ -2328,7 +2329,7 @@ public partial class datum_orderable_item_bitrunning_flair_medkit_fire : datum_o
     public datum_orderable_item_bitrunning_flair_medkit_fire()
     {
         purchase_path = typeof(obj_item_storage_medkit_fire);
-        desc = "Great after heated gaming sessions.";
+        desc = Tt.datum_orderable_item_bitrunning_flair_medkit_fire__desc.Text;
         cost_per_order = 500;
     }
 }
@@ -2389,7 +2390,7 @@ public partial class datum_orderable_item_bitrunning_tech_item_tier1 : datum_ord
     {
         cost_per_order = 750;
         purchase_path = typeof(obj_item_disk_bitrunning_item_tier1);
-        desc = "This disk contains a program that lets you equip a medical beamgun, a C4 explosive, or a box of infinite pizza.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_item_tier1__desc.Text;
     }
 }
 
@@ -2402,7 +2403,7 @@ public partial class datum_orderable_item_bitrunning_tech_item_tier2 : datum_ord
     {
         cost_per_order = 1250;
         purchase_path = typeof(obj_item_disk_bitrunning_item_tier2);
-        desc = "This disk contains a program that lets you equip a luxury medipen, a pistol, or an armour vest.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_item_tier2__desc.Text;
     }
 }
 
@@ -2415,7 +2416,7 @@ public partial class datum_orderable_item_bitrunning_tech_item_tier3 : datum_ord
     {
         cost_per_order = 2000;
         purchase_path = typeof(obj_item_disk_bitrunning_item_tier3);
-        desc = "This disk contains a program that lets you equip an advanced energy gun, a dual bladed energy sword, or a minibomb.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_item_tier3__desc.Text;
     }
 }
 
@@ -2428,7 +2429,7 @@ public partial class datum_orderable_item_bitrunning_tech_ability_tier1 : datum_
     {
         cost_per_order = 750;
         purchase_path = typeof(obj_item_disk_bitrunning_ability_tier1);
-        desc = "This disk contains a program that lets you cast Summon Cheese or Lesser Heal.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_ability_tier1__desc.Text;
     }
 }
 
@@ -2441,7 +2442,7 @@ public partial class datum_orderable_item_bitrunning_tech_ability_tier2 : datum_
     {
         cost_per_order = 1500;
         purchase_path = typeof(obj_item_disk_bitrunning_ability_tier2);
-        desc = "This disk contains a program that lets you cast Fireball, Lightning Bolt, or Forcewall.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_ability_tier2__desc.Text;
     }
 }
 
@@ -2454,7 +2455,7 @@ public partial class datum_orderable_item_bitrunning_tech_ability_tier3 : datum_
     {
         cost_per_order = 2500;
         purchase_path = typeof(obj_item_disk_bitrunning_ability_tier3);
-        desc = "This disk contains a program that lets you shapeshift into a lesser ashdrake, or a polar bear.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_ability_tier3__desc.Text;
     }
 }
 
@@ -2467,7 +2468,7 @@ public partial class datum_orderable_item_bitrunning_tech_gimmick_sports : datum
     {
         cost_per_order = 750;
         purchase_path = typeof(obj_item_disk_bitrunning_gimmick_sports);
-        desc = "This disk contains a program that lets you equip a sports-themed gimmick loadout.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_gimmick_sports__desc.Text;
     }
 }
 
@@ -2480,7 +2481,7 @@ public partial class datum_orderable_item_bitrunning_tech_gimmick_dungeon_crawli
     {
         cost_per_order = 1250;
         purchase_path = typeof(obj_item_disk_bitrunning_gimmick_dungeon);
-        desc = "This disk contains a program that lets you equip a dungeon crawling-themed gimmick loadout.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_gimmick_dungeon_crawling__desc.Text;
     }
 }
 
@@ -2505,7 +2506,7 @@ public partial class datum_orderable_item_bitrunning_tech_pka_mod : datum_ordera
     {
         purchase_path = typeof(obj_item_disk_bitrunning_item_pka_mods);
         cost_per_order = 750;
-        desc = "This disk contains a program that lets you equip modkits for the proto-kinetic accelerator. Proto-kinetic accelerator not included.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_pka_mod__desc.Text;
     }
 }
 
@@ -2518,7 +2519,7 @@ public partial class datum_orderable_item_bitrunning_tech_pka_mod_premium : datu
     {
         purchase_path = typeof(obj_item_disk_bitrunning_item_pka_mods_premium);
         cost_per_order = 1600;
-        desc = "This disk contains a program that lets you equip stronger modkits for the proto-kinetic accelerator. Proto-kinetic accelerator not included.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_pka_mod_premium__desc.Text;
     }
 }
 
@@ -2531,7 +2532,7 @@ public partial class datum_orderable_item_bitrunning_tech_pkc_mod : datum_ordera
     {
         purchase_path = typeof(obj_item_disk_bitrunning_item_pkc_mods);
         cost_per_order = 750;
-        desc = "This disk contains a program that lets you equip trophies for the proto-kinetic crusher. Proto-kinetic crusher no included.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_pkc_mod__desc.Text;
     }
 }
 
@@ -2544,6 +2545,6 @@ public partial class datum_orderable_item_bitrunning_tech_pkc_mod_premium : datu
     {
         purchase_path = typeof(obj_item_disk_bitrunning_item_pkc_mods_premium);
         cost_per_order = 1600;
-        desc = "This disk contains a program that lets you equip stronger trophies for the proto-kinetic crusher. Proto-kinetic crusher not included.";
+        desc = Tt.datum_orderable_item_bitrunning_tech_pkc_mod_premium__desc.Text;
     }
 }

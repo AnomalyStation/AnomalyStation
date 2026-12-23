@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_crafting_recipe;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_crafting_recipe_pipe : datum_crafting_recipe
     // tg: code/datums/components/crafting/atmospheric.dm:2
     public datum_crafting_recipe_pipe()
     {
-        name = "Smart pipe fitting";
+        name = Tt.datum_crafting_recipe_pipe.Text;
         result = typeof(obj_item_pipe_quaternary_pipe_crafted);
         time = 5;
         category = "Atmospherics";
@@ -86,7 +87,7 @@ public partial class datum_crafting_recipe_igniter : datum_crafting_recipe
     // tg: code/datums/components/crafting/atmospheric.dm:10
     public datum_crafting_recipe_igniter()
     {
-        name = "Igniter";
+        name = Tt.datum_crafting_recipe_igniter.Text;
         result = typeof(obj_machinery_igniter);
         crafting_flags = 34;
         time = 20;
@@ -109,7 +110,7 @@ public partial class datum_crafting_recipe_air_sensor : datum_crafting_recipe
     // tg: code/datums/components/crafting/atmospheric.dm:22
     public datum_crafting_recipe_air_sensor()
     {
-        name = "Monitored Air Sensor";
+        name = Tt.datum_crafting_recipe_air_sensor.Text;
         result = typeof(obj_item_air_sensor);
         category = "Atmospherics";
     }
@@ -130,7 +131,7 @@ public partial class datum_crafting_recipe_portable_wind_turbine : datum_craftin
     // tg: code/datums/components/crafting/atmospheric.dm:32
     public datum_crafting_recipe_portable_wind_turbine()
     {
-        name = "Portable Wind Turbine";
+        name = Tt.datum_crafting_recipe_portable_wind_turbine.Text;
         result = typeof(obj_item_portable_wind_turbine);
         category = "Atmospherics";
     }
@@ -164,7 +165,7 @@ public partial class datum_crafting_recipe_spec_pipe_layer_adapter : datum_craft
     // tg: code/datums/components/crafting/atmospheric.dm:56
     public datum_crafting_recipe_spec_pipe_layer_adapter()
     {
-        name = "Layer manifold fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_layer_adapter.Text;
         result = typeof(obj_item_pipe_binary_layer_adapter);
         time = 10;
         category = "Atmospherics";
@@ -187,7 +188,7 @@ public partial class datum_crafting_recipe_spec_pipe_color_adapter : datum_craft
     // tg: code/datums/components/crafting/atmospheric.dm:68
     public datum_crafting_recipe_spec_pipe_color_adapter()
     {
-        name = "Color adapter fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_color_adapter.Text;
         result = typeof(obj_item_pipe_binary_color_adapter);
         time = 10;
         category = "Atmospherics";
@@ -210,7 +211,7 @@ public partial class datum_crafting_recipe_spec_pipe_he_pipe : datum_crafting_re
     // tg: code/datums/components/crafting/atmospheric.dm:80
     public datum_crafting_recipe_spec_pipe_he_pipe()
     {
-        name = "H/E pipe fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_he_pipe.Text;
         result = typeof(obj_item_pipe_quaternary_he_pipe);
         time = 10;
         category = "Atmospherics";
@@ -233,7 +234,7 @@ public partial class datum_crafting_recipe_spec_pipe_he_junction : datum_craftin
     // tg: code/datums/components/crafting/atmospheric.dm:92
     public datum_crafting_recipe_spec_pipe_he_junction()
     {
-        name = "H/E junction fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_he_junction.Text;
         result = typeof(obj_item_pipe_directional_he_junction);
         time = 10;
         category = "Atmospherics";
@@ -256,7 +257,7 @@ public partial class datum_crafting_recipe_spec_pipe_pressure_pump : datum_craft
     // tg: code/datums/components/crafting/atmospheric.dm:104
     public datum_crafting_recipe_spec_pipe_pressure_pump()
     {
-        name = "Pressure pump fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_pressure_pump.Text;
         result = typeof(obj_item_pipe_binary_pressure_pump);
         time = 20;
         category = "Atmospherics";
@@ -279,7 +280,7 @@ public partial class datum_crafting_recipe_spec_pipe_manual_valve : datum_crafti
     // tg: code/datums/components/crafting/atmospheric.dm:117
     public datum_crafting_recipe_spec_pipe_manual_valve()
     {
-        name = "Manual valve fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_manual_valve.Text;
         result = typeof(obj_item_pipe_binary_manual_valve);
         time = 20;
         category = "Atmospherics";
@@ -302,7 +303,7 @@ public partial class datum_crafting_recipe_spec_pipe_vent : datum_crafting_recip
     // tg: code/datums/components/crafting/atmospheric.dm:129
     public datum_crafting_recipe_spec_pipe_vent()
     {
-        name = "Vent pump fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_vent.Text;
         result = typeof(obj_item_pipe_directional_vent);
         time = 20;
         category = "Atmospherics";
@@ -325,7 +326,7 @@ public partial class datum_crafting_recipe_spec_pipe_scrubber : datum_crafting_r
     // tg: code/datums/components/crafting/atmospheric.dm:142
     public datum_crafting_recipe_spec_pipe_scrubber()
     {
-        name = "Scrubber fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_scrubber.Text;
         result = typeof(obj_item_pipe_directional_scrubber);
         time = 20;
         category = "Atmospherics";
@@ -348,7 +349,7 @@ public partial class datum_crafting_recipe_spec_pipe_filter : datum_crafting_rec
     // tg: code/datums/components/crafting/atmospheric.dm:155
     public datum_crafting_recipe_spec_pipe_filter()
     {
-        name = "Filter fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_filter.Text;
         result = typeof(obj_item_pipe_trinary_flippable_filter);
         time = 20;
         category = "Atmospherics";
@@ -371,7 +372,7 @@ public partial class datum_crafting_recipe_spec_pipe_mixer : datum_crafting_reci
     // tg: code/datums/components/crafting/atmospheric.dm:168
     public datum_crafting_recipe_spec_pipe_mixer()
     {
-        name = "Mixer fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_mixer.Text;
         result = typeof(obj_item_pipe_trinary_flippable_mixer);
         time = 20;
         category = "Atmospherics";
@@ -394,7 +395,7 @@ public partial class datum_crafting_recipe_spec_pipe_connector : datum_crafting_
     // tg: code/datums/components/crafting/atmospheric.dm:181
     public datum_crafting_recipe_spec_pipe_connector()
     {
-        name = "Portable connector fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_connector.Text;
         result = typeof(obj_item_pipe_directional_connector);
         time = 20;
         category = "Atmospherics";
@@ -417,7 +418,7 @@ public partial class datum_crafting_recipe_spec_pipe_passive_vent : datum_crafti
     // tg: code/datums/components/crafting/atmospheric.dm:193
     public datum_crafting_recipe_spec_pipe_passive_vent()
     {
-        name = "Passive vent fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_passive_vent.Text;
         result = typeof(obj_item_pipe_directional_passive_vent);
         time = 20;
         category = "Atmospherics";
@@ -440,7 +441,7 @@ public partial class datum_crafting_recipe_spec_pipe_injector : datum_crafting_r
     // tg: code/datums/components/crafting/atmospheric.dm:205
     public datum_crafting_recipe_spec_pipe_injector()
     {
-        name = "Outlet injector fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_injector.Text;
         result = typeof(obj_item_pipe_directional_injector);
         time = 20;
         category = "Atmospherics";
@@ -463,7 +464,7 @@ public partial class datum_crafting_recipe_spec_pipe_he_exchanger : datum_crafti
     // tg: code/datums/components/crafting/atmospheric.dm:218
     public datum_crafting_recipe_spec_pipe_he_exchanger()
     {
-        name = "Heat exchanger fitting";
+        name = Tt.datum_crafting_recipe_spec_pipe_he_exchanger.Text;
         result = typeof(obj_item_pipe_directional_he_exchanger);
         time = 20;
         category = "Atmospherics";
@@ -486,7 +487,7 @@ public partial class datum_crafting_recipe_spec_pipe_airlock_pump : datum_crafti
     // tg: code/datums/components/crafting/atmospheric.dm:241
     public datum_crafting_recipe_spec_pipe_airlock_pump()
     {
-        name = "External Airlock Pump";
+        name = Tt.datum_crafting_recipe_spec_pipe_airlock_pump.Text;
         result = typeof(obj_item_pipe_directional_airlock_pump);
         time = 20;
         category = "Atmospherics";
@@ -509,7 +510,7 @@ public partial class datum_crafting_recipe_steam_vent : datum_crafting_recipe
     // tg: code/datums/components/crafting/atmospheric.dm:230
     public datum_crafting_recipe_steam_vent()
     {
-        name = "Steam Vent";
+        name = Tt.datum_crafting_recipe_steam_vent.Text;
         result = typeof(obj_structure_steam_vent);
         time = 8;
         category = "Atmospherics";
@@ -530,7 +531,7 @@ public partial class datum_crafting_recipe_improv_explosive : datum_crafting_rec
     // tg: code/datums/components/crafting/chemistry.dm:2
     public datum_crafting_recipe_improv_explosive()
     {
-        name = "Improvised Explosive";
+        name = Tt.datum_crafting_recipe_improv_explosive.Text;
         result = typeof(obj_item_grenade_iedcasing_spawned);
         time = 60;
         category = "Chemistry";
@@ -552,7 +553,7 @@ public partial class datum_crafting_recipe_molotov : datum_crafting_recipe
     // tg: code/datums/components/crafting/chemistry.dm:15
     public datum_crafting_recipe_molotov()
     {
-        name = "Molotov";
+        name = Tt.datum_crafting_recipe_molotov.Text;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_molotov);
         time = 40;
         category = "Chemistry";
@@ -573,7 +574,7 @@ public partial class datum_crafting_recipe_chemical_payload : datum_crafting_rec
     // tg: code/datums/components/crafting/chemistry.dm:25
     public datum_crafting_recipe_chemical_payload()
     {
-        name = "Chemical Payload (C4)";
+        name = Tt.datum_crafting_recipe_chemical_payload.Text;
         result = typeof(obj_item_bombcore_chemical);
         time = 30;
         category = "Chemistry";
@@ -594,7 +595,7 @@ public partial class datum_crafting_recipe_chemical_payload2 : datum_crafting_re
     // tg: code/datums/components/crafting/chemistry.dm:36
     public datum_crafting_recipe_chemical_payload2()
     {
-        name = "Chemical Payload (Gibtonite)";
+        name = Tt.datum_crafting_recipe_chemical_payload2.Text;
         result = typeof(obj_item_bombcore_chemical);
         time = 50;
         category = "Chemistry";
@@ -616,7 +617,7 @@ public partial class datum_crafting_recipe_alcohol_burner : datum_crafting_recip
     // tg: code/datums/components/crafting/chemistry.dm:48
     public datum_crafting_recipe_alcohol_burner()
     {
-        name = "Burner (Ethanol)";
+        name = Tt.datum_crafting_recipe_alcohol_burner.Text;
         result = typeof(obj_item_burner);
         time = 50;
         category = "Chemistry";
@@ -637,7 +638,7 @@ public partial class datum_crafting_recipe_oil_burner : datum_crafting_recipe
     // tg: code/datums/components/crafting/chemistry.dm:59
     public datum_crafting_recipe_oil_burner()
     {
-        name = "Burner (Oil)";
+        name = Tt.datum_crafting_recipe_oil_burner.Text;
         result = typeof(obj_item_burner_oil);
         time = 50;
         category = "Chemistry";
@@ -658,7 +659,7 @@ public partial class datum_crafting_recipe_fuel_burner : datum_crafting_recipe
     // tg: code/datums/components/crafting/chemistry.dm:70
     public datum_crafting_recipe_fuel_burner()
     {
-        name = "Burner (Fuel)";
+        name = Tt.datum_crafting_recipe_fuel_burner.Text;
         result = typeof(obj_item_burner_fuel);
         time = 50;
         category = "Chemistry";
@@ -679,7 +680,7 @@ public partial class datum_crafting_recipe_thermometer : datum_crafting_recipe
     // tg: code/datums/components/crafting/chemistry.dm:81
     public datum_crafting_recipe_thermometer()
     {
-        name = "Thermometer";
+        name = Tt.datum_crafting_recipe_thermometer.Text;
         result = typeof(obj_item_thermometer);
         time = 50;
         category = "Chemistry";
@@ -701,7 +702,7 @@ public partial class datum_crafting_recipe_thermometer_alt : datum_crafting_reci
     // tg: code/datums/components/crafting/chemistry.dm:92
     public datum_crafting_recipe_thermometer_alt()
     {
-        name = "Thermometer";
+        name = Tt.datum_crafting_recipe_thermometer_alt.Text;
         result = typeof(obj_item_thermometer_pen);
         time = 50;
         category = "Chemistry";
@@ -722,7 +723,7 @@ public partial class datum_crafting_recipe_ph_booklet : datum_crafting_recipe
     // tg: code/datums/components/crafting/chemistry.dm:102
     public datum_crafting_recipe_ph_booklet()
     {
-        name = "pH booklet";
+        name = Tt.datum_crafting_recipe_ph_booklet.Text;
         result = typeof(obj_item_ph_booklet);
         time = 50;
         category = "Chemistry";
@@ -743,7 +744,7 @@ public partial class datum_crafting_recipe_dropper : datum_crafting_recipe
     // tg: code/datums/components/crafting/chemistry.dm:112
     public datum_crafting_recipe_dropper()
     {
-        name = "Dropper";
+        name = Tt.datum_crafting_recipe_dropper.Text;
         result = typeof(obj_item_reagent_containers_dropper);
         time = 50;
         category = "Chemistry";
@@ -766,7 +767,7 @@ public partial class datum_crafting_recipe_chem_separator : datum_crafting_recip
     // tg: code/datums/components/crafting/chemistry.dm:123
     public datum_crafting_recipe_chem_separator()
     {
-        name = "chemical separator";
+        name = Tt.datum_crafting_recipe_chem_separator.Text;
         result = typeof(obj_structure_chem_separator);
         time = 50;
         category = "Chemistry";
@@ -788,7 +789,7 @@ public partial class datum_crafting_recipe_improvised_chem_heater : datum_crafti
     // tg: code/datums/components/crafting/chemistry.dm:136
     public datum_crafting_recipe_improvised_chem_heater()
     {
-        name = "Improvised chem heater";
+        name = Tt.datum_crafting_recipe_improvised_chem_heater.Text;
         result = typeof(obj_machinery_space_heater_improvised_chem_heater);
         time = 150;
         category = "Chemistry";
@@ -811,7 +812,7 @@ public partial class datum_crafting_recipe_improvised_coolant : datum_crafting_r
     // tg: code/datums/components/crafting/chemistry.dm:151
     public datum_crafting_recipe_improvised_coolant()
     {
-        name = "Improvised cooling spray";
+        name = Tt.datum_crafting_recipe_improvised_coolant.Text;
         result = typeof(obj_item_extinguisher_crafted);
         time = 100;
         category = "Chemistry";
@@ -833,7 +834,7 @@ public partial class datum_crafting_recipe_papersack : datum_crafting_recipe
     // tg: code/datums/components/crafting/containers.dm:2
     public datum_crafting_recipe_papersack()
     {
-        name = "Paper Sack";
+        name = Tt.datum_crafting_recipe_papersack.Text;
         result = typeof(obj_item_storage_box_papersack);
         time = 10;
         category = "Containers";
@@ -854,7 +855,7 @@ public partial class datum_crafting_recipe_sillycup : datum_crafting_recipe
     // tg: code/datums/components/crafting/containers.dm:9
     public datum_crafting_recipe_sillycup()
     {
-        name = "Paper Cup";
+        name = Tt.datum_crafting_recipe_sillycup.Text;
         result = typeof(obj_item_reagent_containers_cup_glass_sillycup);
         time = 10;
         category = "Containers";
@@ -875,7 +876,7 @@ public partial class datum_crafting_recipe_boh : datum_crafting_recipe
     // tg: code/datums/components/crafting/containers.dm:16
     public datum_crafting_recipe_boh()
     {
-        name = "Bag of Holding";
+        name = Tt.datum_crafting_recipe_boh.Text;
         result = typeof(obj_item_storage_backpack_holding);
         category = "Containers";
     }
@@ -895,7 +896,7 @@ public partial class datum_crafting_recipe_underwater_basket
     // tg: code/datums/components/crafting/containers.dm:25
     public datum_crafting_recipe_underwater_basket()
     {
-        name = "Underwater Basket (Bamboo)";
+        name = Tt.datum_crafting_recipe_underwater_basket.Text;
         result = typeof(obj_item_storage_basket);
         category = "Containers";
         crafting_flags = 289;
@@ -917,7 +918,7 @@ public partial class datum_crafting_recipe_underwater_basket_wheat : datum_craft
     // tg: code/datums/components/crafting/containers.dm:48
     public datum_crafting_recipe_underwater_basket_wheat()
     {
-        name = "Underwater Basket (Wheat)";
+        name = Tt.datum_crafting_recipe_underwater_basket_wheat.Text;
     }
 
     // tg: code/datums/components/crafting/containers.dm:49
@@ -935,7 +936,7 @@ public partial class datum_crafting_recipe_shutters : datum_crafting_recipe
     // tg: code/datums/components/crafting/doors.dm:2
     public datum_crafting_recipe_shutters()
     {
-        name = "Shutters";
+        name = Tt.datum_crafting_recipe_shutters.Text;
         result = typeof(obj_machinery_door_poddoor_shutters_preopen);
         time = 100;
         category = "Doors";
@@ -958,7 +959,7 @@ public partial class datum_crafting_recipe_blast_doors : datum_crafting_recipe
     // tg: code/datums/components/crafting/doors.dm:15
     public datum_crafting_recipe_blast_doors()
     {
-        name = "Blast Door";
+        name = Tt.datum_crafting_recipe_blast_doors.Text;
         result = typeof(obj_machinery_door_poddoor_preopen);
         time = 300;
         category = "Doors";
@@ -981,7 +982,7 @@ public partial class datum_crafting_recipe_moffers : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:2
     public datum_crafting_recipe_moffers()
     {
-        name = "Moffers";
+        name = Tt.datum_crafting_recipe_moffers.Text;
         result = typeof(obj_item_clothing_shoes_clown_shoes_moffers);
         time = 60;
         category = "Entertainment";
@@ -1003,7 +1004,7 @@ public partial class datum_crafting_recipe_mothplush : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:20
     public datum_crafting_recipe_mothplush()
     {
-        name = "Moth Plushie";
+        name = Tt.datum_crafting_recipe_mothplush.Text;
         result = typeof(obj_item_toy_plush_moth);
         category = "Entertainment";
     }
@@ -1023,7 +1024,7 @@ public partial class datum_crafting_recipe_sharkplush : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:30
     public datum_crafting_recipe_sharkplush()
     {
-        name = "Shark Plushie";
+        name = Tt.datum_crafting_recipe_sharkplush.Text;
         result = typeof(obj_item_toy_plush_shark);
         category = "Entertainment";
     }
@@ -1043,7 +1044,7 @@ public partial class datum_crafting_recipe_monkeyplush : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:40
     public datum_crafting_recipe_monkeyplush()
     {
-        name = "Monkey Plushie";
+        name = Tt.datum_crafting_recipe_monkeyplush.Text;
         result = typeof(obj_item_toy_plush_monkey);
         category = "Entertainment";
     }
@@ -1063,7 +1064,7 @@ public partial class datum_crafting_recipe_mixedbouquet : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:50
     public datum_crafting_recipe_mixedbouquet()
     {
-        name = "Mixed bouquet";
+        name = Tt.datum_crafting_recipe_mixedbouquet.Text;
         result = typeof(obj_item_bouquet);
         category = "Entertainment";
     }
@@ -1083,7 +1084,7 @@ public partial class datum_crafting_recipe_sunbouquet : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:60
     public datum_crafting_recipe_sunbouquet()
     {
-        name = "Sunflower bouquet";
+        name = Tt.datum_crafting_recipe_sunbouquet.Text;
         result = typeof(obj_item_bouquet_sunflower);
         category = "Entertainment";
     }
@@ -1103,7 +1104,7 @@ public partial class datum_crafting_recipe_poppybouquet : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:66
     public datum_crafting_recipe_poppybouquet()
     {
-        name = "Poppy bouquet";
+        name = Tt.datum_crafting_recipe_poppybouquet.Text;
         result = typeof(obj_item_bouquet_poppy);
         category = "Entertainment";
     }
@@ -1123,7 +1124,7 @@ public partial class datum_crafting_recipe_rosebouquet : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:72
     public datum_crafting_recipe_rosebouquet()
     {
-        name = "Rose bouquet";
+        name = Tt.datum_crafting_recipe_rosebouquet.Text;
         result = typeof(obj_item_bouquet_rose);
         category = "Entertainment";
     }
@@ -1143,7 +1144,7 @@ public partial class datum_crafting_recipe_spooky_camera : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:78
     public datum_crafting_recipe_spooky_camera()
     {
-        name = "Camera Obscura";
+        name = Tt.datum_crafting_recipe_spooky_camera.Text;
         result = typeof(obj_item_camera_spooky);
         time = 15;
         category = "Entertainment";
@@ -1164,7 +1165,7 @@ public partial class datum_crafting_recipe_skateboard : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:89
     public datum_crafting_recipe_skateboard()
     {
-        name = "Skateboard";
+        name = Tt.datum_crafting_recipe_skateboard.Text;
         result = typeof(obj_vehicle_ridden_scooter_skateboard_improvised);
         time = 60;
         category = "Entertainment";
@@ -1185,7 +1186,7 @@ public partial class datum_crafting_recipe_scooter : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:99
     public datum_crafting_recipe_scooter()
     {
-        name = "Scooter";
+        name = Tt.datum_crafting_recipe_scooter.Text;
         result = typeof(obj_vehicle_ridden_scooter);
         time = 65;
         category = "Entertainment";
@@ -1206,7 +1207,7 @@ public partial class datum_crafting_recipe_headpike : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:109
     public datum_crafting_recipe_headpike()
     {
-        name = "Spike Head (Glass Spear)";
+        name = Tt.datum_crafting_recipe_headpike.Text;
         time = 65;
         result = typeof(obj_structure_headpike);
         category = "Entertainment";
@@ -1229,7 +1230,7 @@ public partial class datum_crafting_recipe_headpikebone : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:129
     public datum_crafting_recipe_headpikebone()
     {
-        name = "Spike Head (Bone Spear)";
+        name = Tt.datum_crafting_recipe_headpikebone.Text;
         time = 65;
         result = typeof(obj_structure_headpike_bone);
         category = "Entertainment";
@@ -1251,7 +1252,7 @@ public partial class datum_crafting_recipe_headpikebamboo : datum_crafting_recip
     // tg: code/datums/components/crafting/entertainment.dm:143
     public datum_crafting_recipe_headpikebamboo()
     {
-        name = "Spike Head (Bamboo Spear)";
+        name = Tt.datum_crafting_recipe_headpikebamboo.Text;
         time = 65;
         result = typeof(obj_structure_headpike_bamboo);
         category = "Entertainment";
@@ -1273,7 +1274,7 @@ public partial class datum_crafting_recipe_headpikemilitary : datum_crafting_rec
     // tg: code/datums/components/crafting/entertainment.dm:157
     public datum_crafting_recipe_headpikemilitary()
     {
-        name = "Spike Head (Military)";
+        name = Tt.datum_crafting_recipe_headpikemilitary.Text;
         time = 65;
         result = typeof(obj_structure_headpike_military);
         category = "Entertainment";
@@ -1295,7 +1296,7 @@ public partial class datum_crafting_recipe_guillotine : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:171
     public datum_crafting_recipe_guillotine()
     {
-        name = "Guillotine";
+        name = Tt.datum_crafting_recipe_guillotine.Text;
         result = typeof(obj_structure_guillotine);
         time = 150;
         category = "Entertainment";
@@ -1317,7 +1318,7 @@ public partial class datum_crafting_recipe_toiletbong
     // tg: code/datums/components/crafting/entertainment.dm:183
     public datum_crafting_recipe_toiletbong()
     {
-        name = "Toiletbong";
+        name = Tt.datum_crafting_recipe_toiletbong.Text;
         category = "Entertainment";
         result = typeof(obj_structure_toiletbong);
         time = 50;
@@ -1342,7 +1343,7 @@ public partial class datum_crafting_recipe_punching_bag : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:202
     public datum_crafting_recipe_punching_bag()
     {
-        name = "Punching Bag";
+        name = Tt.datum_crafting_recipe_punching_bag.Text;
         result = typeof(obj_structure_punching_bag);
         category = "Entertainment";
         time = 100;
@@ -1364,7 +1365,7 @@ public partial class datum_crafting_recipe_stacklifter : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:214
     public datum_crafting_recipe_stacklifter()
     {
-        name = "Chest Press";
+        name = Tt.datum_crafting_recipe_stacklifter.Text;
         result = typeof(obj_structure_weightmachine);
         category = "Entertainment";
         time = 100;
@@ -1386,7 +1387,7 @@ public partial class datum_crafting_recipe_weightlifter : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:226
     public datum_crafting_recipe_weightlifter()
     {
-        name = "Bench Press";
+        name = Tt.datum_crafting_recipe_weightlifter.Text;
         result = typeof(obj_structure_weightmachine_weightlifter);
         category = "Entertainment";
         time = 100;
@@ -1408,7 +1409,7 @@ public partial class datum_crafting_recipe_latexballoon : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:238
     public datum_crafting_recipe_latexballoon()
     {
-        name = "Latex Balloon";
+        name = Tt.datum_crafting_recipe_latexballoon.Text;
         result = typeof(obj_item_latexballoon);
         time = 50;
         category = "Entertainment";
@@ -1429,7 +1430,7 @@ public partial class datum_crafting_recipe_violin : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:248
     public datum_crafting_recipe_violin()
     {
-        name = "Violin";
+        name = Tt.datum_crafting_recipe_violin.Text;
         result = typeof(obj_item_instrument_violin);
         time = 300;
         category = "Entertainment";
@@ -1452,7 +1453,7 @@ public partial class datum_crafting_recipe_crackpipe : datum_crafting_recipe
     // tg: code/datums/components/crafting/entertainment.dm:263
     public datum_crafting_recipe_crackpipe()
     {
-        name = "Glass Pipe";
+        name = Tt.datum_crafting_recipe_crackpipe.Text;
         result = typeof(obj_item_cigarette_pipe_crackpipe);
         time = 50;
         category = "Entertainment";
@@ -1474,7 +1475,7 @@ public partial class datum_crafting_recipe_strobeshield
     // tg: code/datums/components/crafting/equipment.dm:2
     public datum_crafting_recipe_strobeshield()
     {
-        name = "Strobe Shield";
+        name = Tt.datum_crafting_recipe_strobeshield.Text;
         result = typeof(obj_item_shield_riot_flash);
         time = 40;
         category = "Equipment";
@@ -1495,7 +1496,7 @@ public partial class datum_crafting_recipe_improvisedshield : datum_crafting_rec
     // tg: code/datums/components/crafting/equipment.dm:17
     public datum_crafting_recipe_improvisedshield()
     {
-        name = "Improvised Shield";
+        name = Tt.datum_crafting_recipe_improvisedshield.Text;
         result = typeof(obj_item_shield_improvised);
         time = 40;
         category = "Equipment";
@@ -1516,7 +1517,7 @@ public partial class datum_crafting_recipe_moonflowershield : datum_crafting_rec
     // tg: code/datums/components/crafting/equipment.dm:27
     public datum_crafting_recipe_moonflowershield()
     {
-        name = "Moonflower Shield";
+        name = Tt.datum_crafting_recipe_moonflowershield.Text;
         result = typeof(obj_item_shield_buckler_moonflower);
         time = 40;
         category = "Equipment";
@@ -1548,7 +1549,7 @@ public partial class datum_crafting_recipe_radio_containing_radiogloves : datum_
     // tg: code/datums/components/crafting/equipment.dm:49
     public datum_crafting_recipe_radio_containing_radiogloves()
     {
-        name = "Radio Gloves";
+        name = Tt.datum_crafting_recipe_radio_containing_radiogloves.Text;
         result = typeof(obj_item_clothing_gloves_radio);
         time = 15;
         category = "Equipment";
@@ -1570,7 +1571,7 @@ public partial class datum_crafting_recipe_radio_containing_blackmarket_uplink :
     // tg: code/modules/cargo/markets/market_uplink.dm:166
     public datum_crafting_recipe_radio_containing_blackmarket_uplink()
     {
-        name = "Black Market Uplink";
+        name = Tt.datum_crafting_recipe_radio_containing_blackmarket_uplink.Text;
         result = typeof(obj_item_market_uplink_blackmarket);
         time = 30;
         category = "Equipment";
@@ -1592,7 +1593,7 @@ public partial class datum_crafting_recipe_wheelchair : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:61
     public datum_crafting_recipe_wheelchair()
     {
-        name = "Wheelchair";
+        name = Tt.datum_crafting_recipe_wheelchair.Text;
         result = typeof(obj_vehicle_ridden_wheelchair);
         time = 100;
         category = "Equipment";
@@ -1614,7 +1615,7 @@ public partial class datum_crafting_recipe_motorized_wheelchair : datum_crafting
     // tg: code/datums/components/crafting/equipment.dm:72
     public datum_crafting_recipe_motorized_wheelchair()
     {
-        name = "Motorized Wheelchair";
+        name = Tt.datum_crafting_recipe_motorized_wheelchair.Text;
         result = typeof(obj_vehicle_ridden_wheelchair_motorized);
         time = 200;
         category = "Equipment";
@@ -1637,7 +1638,7 @@ public partial class datum_crafting_recipe_secured_freezer_cabinet : datum_craft
     // tg: code/datums/components/crafting/equipment.dm:91
     public datum_crafting_recipe_secured_freezer_cabinet()
     {
-        name = "Secure Freezer Cabinet";
+        name = Tt.datum_crafting_recipe_secured_freezer_cabinet.Text;
         result = typeof(obj_structure_closet_secure_closet_freezer_empty);
         time = 50;
         category = "Equipment";
@@ -1658,7 +1659,7 @@ public partial class datum_crafting_recipe_barbeque_grill : datum_crafting_recip
     // tg: code/datums/components/crafting/equipment.dm:102
     public datum_crafting_recipe_barbeque_grill()
     {
-        name = "Barbeque grill";
+        name = Tt.datum_crafting_recipe_barbeque_grill.Text;
         result = typeof(obj_machinery_grill);
         time = 70;
         category = "Equipment";
@@ -1679,7 +1680,7 @@ public partial class datum_crafting_recipe_secure_closet : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:113
     public datum_crafting_recipe_secure_closet()
     {
-        name = "Secure Closet";
+        name = Tt.datum_crafting_recipe_secure_closet.Text;
         result = typeof(obj_structure_closet_secure_closet);
         time = 50;
         category = "Equipment";
@@ -1700,7 +1701,7 @@ public partial class datum_crafting_recipe_trapdoor_kit : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:123
     public datum_crafting_recipe_trapdoor_kit()
     {
-        name = "Trapdoor Construction Kit";
+        name = Tt.datum_crafting_recipe_trapdoor_kit.Text;
         result = typeof(obj_item_trapdoor_kit);
         time = 100;
         category = "Equipment";
@@ -1722,7 +1723,7 @@ public partial class datum_crafting_recipe_trapdoor_remote : datum_crafting_reci
     // tg: code/datums/components/crafting/equipment.dm:137
     public datum_crafting_recipe_trapdoor_remote()
     {
-        name = "Trapdoor Remote";
+        name = Tt.datum_crafting_recipe_trapdoor_remote.Text;
         result = typeof(obj_item_trapdoor_remote_preloaded);
         time = 50;
         category = "Equipment";
@@ -1744,7 +1745,7 @@ public partial class datum_crafting_recipe_mousetrap : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:149
     public datum_crafting_recipe_mousetrap()
     {
-        name = "Mouse Trap";
+        name = Tt.datum_crafting_recipe_mousetrap.Text;
         result = typeof(obj_item_assembly_mousetrap);
         time = 10;
         category = "Equipment";
@@ -1765,7 +1766,7 @@ public partial class datum_crafting_recipe_flashlight_eyes
     // tg: code/datums/components/crafting/equipment.dm:159
     public datum_crafting_recipe_flashlight_eyes()
     {
-        name = "Flashlight Eyes";
+        name = Tt.datum_crafting_recipe_flashlight_eyes.Text;
         result = typeof(obj_item_organ_eyes_robotic_flashlight);
         time = 10;
         category = "Equipment";
@@ -1787,7 +1788,7 @@ public partial class datum_crafting_recipe_extendohand_r : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:176
     public datum_crafting_recipe_extendohand_r()
     {
-        name = "Extendo-Hand (Right Arm)";
+        name = Tt.datum_crafting_recipe_extendohand_r.Text;
         result = typeof(obj_item_extendohand);
         category = "Equipment";
     }
@@ -1807,7 +1808,7 @@ public partial class datum_crafting_recipe_extendohand_l : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:185
     public datum_crafting_recipe_extendohand_l()
     {
-        name = "Extendo-Hand (Left Arm)";
+        name = Tt.datum_crafting_recipe_extendohand_l.Text;
         result = typeof(obj_item_extendohand);
         category = "Equipment";
     }
@@ -1827,7 +1828,7 @@ public partial class datum_crafting_recipe_ore_sensor : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:194
     public datum_crafting_recipe_ore_sensor()
     {
-        name = "Ore Sensor";
+        name = Tt.datum_crafting_recipe_ore_sensor.Text;
         time = 30;
         result = typeof(obj_item_ore_sensor);
         category = "Equipment";
@@ -1848,7 +1849,7 @@ public partial class datum_crafting_recipe_material_sniffer : datum_crafting_rec
     // tg: code/datums/components/crafting/equipment.dm:205
     public datum_crafting_recipe_material_sniffer()
     {
-        name = "Material Sniffer";
+        name = Tt.datum_crafting_recipe_material_sniffer.Text;
         time = 30;
         result = typeof(obj_item_pinpointer_material_sniffer);
         category = "Equipment";
@@ -1870,7 +1871,7 @@ public partial class datum_crafting_recipe_pressureplate : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:216
     public datum_crafting_recipe_pressureplate()
     {
-        name = "Pressure Plate";
+        name = Tt.datum_crafting_recipe_pressureplate.Text;
         result = typeof(obj_item_pressure_plate);
         time = 5;
         category = "Equipment";
@@ -1891,7 +1892,7 @@ public partial class datum_crafting_recipe_rcl : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:228
     public datum_crafting_recipe_rcl()
     {
-        name = "Makeshift Rapid Pipe Cleaner Layer";
+        name = Tt.datum_crafting_recipe_rcl.Text;
         result = typeof(obj_item_rcl_ghetto);
         time = 40;
         category = "Equipment";
@@ -1913,7 +1914,7 @@ public partial class datum_crafting_recipe_ghettojetpack : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:236
     public datum_crafting_recipe_ghettojetpack()
     {
-        name = "Improvised Jetpack";
+        name = Tt.datum_crafting_recipe_ghettojetpack.Text;
         result = typeof(obj_item_tank_jetpack_improvised);
         time = 30;
         category = "Equipment";
@@ -1935,7 +1936,7 @@ public partial class datum_crafting_recipe_gripperoffbrand : datum_crafting_reci
     // tg: code/datums/components/crafting/equipment.dm:249
     public datum_crafting_recipe_gripperoffbrand()
     {
-        name = "Improvised Gripper Gloves";
+        name = Tt.datum_crafting_recipe_gripperoffbrand.Text;
         result = typeof(obj_item_clothing_gloves_tackler_offbrand);
         category = "Equipment";
     }
@@ -1955,7 +1956,7 @@ public partial class datum_crafting_recipe_rebar_quiver : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:258
     public datum_crafting_recipe_rebar_quiver()
     {
-        name = "Rebar Storage Quiver";
+        name = Tt.datum_crafting_recipe_rebar_quiver.Text;
         result = typeof(obj_item_storage_bag_rebar_quiver);
         time = 10;
         category = "Equipment";
@@ -1977,7 +1978,7 @@ public partial class datum_crafting_recipe_arrow_quiver : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:269
     public datum_crafting_recipe_arrow_quiver()
     {
-        name = "Archery Quiver";
+        name = Tt.datum_crafting_recipe_arrow_quiver.Text;
         result = typeof(obj_item_storage_bag_quiver_lesser);
         time = 10;
         category = "Equipment";
@@ -1999,7 +2000,7 @@ public partial class datum_crafting_recipe_tether_anchor : datum_crafting_recipe
     // tg: code/datums/components/crafting/equipment.dm:280
     public datum_crafting_recipe_tether_anchor()
     {
-        name = "Tether Anchor";
+        name = Tt.datum_crafting_recipe_tether_anchor.Text;
         result = typeof(obj_item_tether_anchor);
         time = 50;
         category = "Equipment";
@@ -2021,7 +2022,7 @@ public partial class datum_crafting_recipe_morbid_surgical_toolset
     // tg: code/datums/components/crafting/equipment.dm:292
     public datum_crafting_recipe_morbid_surgical_toolset()
     {
-        name = "Morbid Surgical Toolset Implant";
+        name = Tt.datum_crafting_recipe_morbid_surgical_toolset.Text;
         result = typeof(obj_item_organ_cyberimp_arm_toolkit_surgery_cruel);
         time = 100;
         category = "Equipment";
@@ -2043,7 +2044,7 @@ public partial class datum_crafting_recipe_surgical_toolset : datum_crafting_rec
     // tg: code/datums/components/crafting/equipment.dm:306
     public datum_crafting_recipe_surgical_toolset()
     {
-        name = "Surgical Toolset Implant";
+        name = Tt.datum_crafting_recipe_surgical_toolset.Text;
         result = typeof(obj_item_organ_cyberimp_arm_toolkit_surgery);
         time = 100;
         category = "Equipment";
@@ -2065,7 +2066,7 @@ public partial class datum_crafting_recipe_curtain : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:2
     public datum_crafting_recipe_curtain()
     {
-        name = "Curtains";
+        name = Tt.datum_crafting_recipe_curtain.Text;
         result = typeof(obj_structure_curtain_cloth);
         category = "Furniture";
     }
@@ -2085,7 +2086,7 @@ public partial class datum_crafting_recipe_showercurtain : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:11
     public datum_crafting_recipe_showercurtain()
     {
-        name = "Shower Curtains";
+        name = Tt.datum_crafting_recipe_showercurtain.Text;
         result = typeof(obj_structure_curtain);
         category = "Furniture";
     }
@@ -2105,7 +2106,7 @@ public partial class datum_crafting_recipe_aquarium : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:21
     public datum_crafting_recipe_aquarium()
     {
-        name = "Aquarium";
+        name = Tt.datum_crafting_recipe_aquarium.Text;
         result = typeof(obj_structure_aquarium);
         time = 100;
         category = "Furniture";
@@ -2126,7 +2127,7 @@ public partial class datum_crafting_recipe_fish_tank : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:32
     public datum_crafting_recipe_fish_tank()
     {
-        name = "Portable Fish Tank";
+        name = Tt.datum_crafting_recipe_fish_tank.Text;
         result = typeof(obj_item_fish_tank);
         time = 100;
         category = "Furniture";
@@ -2147,7 +2148,7 @@ public partial class datum_crafting_recipe_mirror : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:42
     public datum_crafting_recipe_mirror()
     {
-        name = "Mirror";
+        name = Tt.datum_crafting_recipe_mirror.Text;
         result = typeof(obj_item_wallframe_mirror);
         category = "Furniture";
     }
@@ -2167,7 +2168,7 @@ public partial class datum_crafting_recipe_surgery_tray : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:51
     public datum_crafting_recipe_surgery_tray()
     {
-        name = "Surgery Tray";
+        name = Tt.datum_crafting_recipe_surgery_tray.Text;
         result = typeof(obj_item_surgery_tray);
         category = "Furniture";
         time = 50;
@@ -2189,7 +2190,7 @@ public partial class datum_crafting_recipe_defib_mobile : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:62
     public datum_crafting_recipe_defib_mobile()
     {
-        name = "Mobile Defibrillator Mount";
+        name = Tt.datum_crafting_recipe_defib_mobile.Text;
         result = typeof(obj_machinery_defibrillator_mount_mobile);
         category = "Furniture";
         time = 70;
@@ -2211,7 +2212,7 @@ public partial class datum_crafting_recipe_flatpack_cart : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:74
     public datum_crafting_recipe_flatpack_cart()
     {
-        name = "Flatpack Cart";
+        name = Tt.datum_crafting_recipe_flatpack_cart.Text;
         result = typeof(obj_structure_flatpack_cart);
         category = "Furniture";
         time = 100;
@@ -2233,7 +2234,7 @@ public partial class datum_crafting_recipe_lamp
     // tg: code/datums/components/crafting/furniture.dm:86
     public datum_crafting_recipe_lamp()
     {
-        name = "Desk Lamp";
+        name = Tt.datum_crafting_recipe_lamp.Text;
         result = typeof(obj_item_flashlight_lamp);
         crafting_flags = 256;
         category = "Furniture";
@@ -2255,7 +2256,7 @@ public partial class datum_crafting_recipe_lamp_green : datum_crafting_recipe_la
     // tg: code/datums/components/crafting/furniture.dm:102
     public datum_crafting_recipe_lamp_green()
     {
-        name = "Green Desk Lamp";
+        name = Tt.datum_crafting_recipe_lamp_green.Text;
         result = typeof(obj_item_flashlight_lamp_green);
     }
 }
@@ -2267,7 +2268,7 @@ public partial class datum_crafting_recipe_banana_lamp : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:106
     public datum_crafting_recipe_banana_lamp()
     {
-        name = "Banana Lamp";
+        name = Tt.datum_crafting_recipe_banana_lamp.Text;
         result = typeof(obj_item_flashlight_lamp_bananalamp);
         category = "Furniture";
     }
@@ -2290,8 +2291,8 @@ public partial class datum_crafting_recipe_signboard : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:121
     public datum_crafting_recipe_signboard()
     {
-        name = "Signboard";
-        desc = "A sign, you can write anything on it!";
+        name = Tt.datum_crafting_recipe_signboard.Text;
+        desc = Tt.datum_crafting_recipe_signboard__desc.Text;
         result = typeof(obj_structure_signboard);
         time = 50;
         category = "Furniture";
@@ -2313,8 +2314,8 @@ public partial class datum_crafting_recipe_holosign : datum_crafting_recipe
     // tg: code/datums/components/crafting/furniture.dm:132
     public datum_crafting_recipe_holosign()
     {
-        name = "Holographic Signboard";
-        desc = "A sign, you can write anything on it! Now available in many colors!";
+        name = Tt.datum_crafting_recipe_holosign.Text;
+        desc = Tt.datum_crafting_recipe_holosign__desc.Text;
         result = typeof(obj_structure_signboard_holosign);
         time = 100;
         category = "Furniture";
@@ -2336,7 +2337,7 @@ public partial class datum_crafting_recipe_stunprod : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:2
     public datum_crafting_recipe_stunprod()
     {
-        name = "Stunprod";
+        name = Tt.datum_crafting_recipe_stunprod.Text;
         result = typeof(obj_item_melee_baton_security_cattleprod);
         time = 40;
         category = "Weapons Melee";
@@ -2357,7 +2358,7 @@ public partial class datum_crafting_recipe_teleprod : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:13
     public datum_crafting_recipe_teleprod()
     {
-        name = "Teleprod";
+        name = Tt.datum_crafting_recipe_teleprod.Text;
         result = typeof(obj_item_melee_baton_security_cattleprod_teleprod);
         time = 40;
         category = "Weapons Melee";
@@ -2378,7 +2379,7 @@ public partial class datum_crafting_recipe_telecrystalprod : datum_crafting_reci
     // tg: code/datums/components/crafting/melee_weapon.dm:25
     public datum_crafting_recipe_telecrystalprod()
     {
-        name = "Snatcherprod";
+        name = Tt.datum_crafting_recipe_telecrystalprod.Text;
         result = typeof(obj_item_melee_baton_security_cattleprod_telecrystalprod);
         time = 40;
         category = "Weapons Melee";
@@ -2399,7 +2400,7 @@ public partial class datum_crafting_recipe_stunsword : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:37
     public datum_crafting_recipe_stunsword()
     {
-        name = Dm.text("\\improper NT-20 'Excalibur' Stunsword");
+        name = Tt.datum_crafting_recipe_stunsword.Text;
         result = typeof(obj_item_melee_baton_security_stunsword);
         time = 100;
         category = "Weapons Melee";
@@ -2422,7 +2423,7 @@ public partial class datum_crafting_recipe_stunswordalt : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:58
     public datum_crafting_recipe_stunswordalt()
     {
-        name = Dm.text("\\improper NT-20 'Excalibur' Stunsword");
+        name = Tt.datum_crafting_recipe_stunswordalt.Text;
         result = typeof(obj_item_melee_baton_security_stunsword);
         crafting_flags = 288;
         time = 100;
@@ -2445,7 +2446,7 @@ public partial class datum_crafting_recipe_stunswordalt2 : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:70
     public datum_crafting_recipe_stunswordalt2()
     {
-        name = Dm.text("\\improper NT-20 'Excalibur' Stunsword");
+        name = Tt.datum_crafting_recipe_stunswordalt2.Text;
         result = typeof(obj_item_melee_baton_security_stunsword);
         crafting_flags = 288;
         time = 100;
@@ -2468,7 +2469,7 @@ public partial class datum_crafting_recipe_tailclub : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:82
     public datum_crafting_recipe_tailclub()
     {
-        name = "Tail Club";
+        name = Tt.datum_crafting_recipe_tailclub.Text;
         result = typeof(obj_item_tailclub);
         time = 40;
         category = "Weapons Melee";
@@ -2490,7 +2491,7 @@ public partial class datum_crafting_recipe_balloon_mallet
     // tg: code/datums/components/crafting/melee_weapon.dm:93
     public datum_crafting_recipe_balloon_mallet()
     {
-        name = "Balloon Mallet";
+        name = Tt.datum_crafting_recipe_balloon_mallet.Text;
         result = typeof(obj_item_balloon_mallet);
         time = 100;
         category = "Weapons Melee";
@@ -2511,7 +2512,7 @@ public partial class datum_crafting_recipe_tailwhip : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:105
     public datum_crafting_recipe_tailwhip()
     {
-        name = "Liz O' Nine Tails";
+        name = Tt.datum_crafting_recipe_tailwhip.Text;
         result = typeof(obj_item_melee_chainofcommand_tailwhip);
         time = 40;
         category = "Weapons Melee";
@@ -2533,7 +2534,7 @@ public partial class datum_crafting_recipe_catwhip : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:116
     public datum_crafting_recipe_catwhip()
     {
-        name = "Cat O' Nine Tails";
+        name = Tt.datum_crafting_recipe_catwhip.Text;
         result = typeof(obj_item_melee_chainofcommand_tailwhip_kitty);
         time = 40;
         category = "Weapons Melee";
@@ -2554,7 +2555,7 @@ public partial class datum_crafting_recipe_chainsaw : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:126
     public datum_crafting_recipe_chainsaw()
     {
-        name = "Chainsaw";
+        name = Tt.datum_crafting_recipe_chainsaw.Text;
         result = typeof(obj_item_chainsaw);
         time = 50;
         category = "Weapons Melee";
@@ -2576,7 +2577,7 @@ public partial class datum_crafting_recipe_chainsaw_dual : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:138
     public datum_crafting_recipe_chainsaw_dual()
     {
-        name = "Double-ended chainsaw spear";
+        name = Tt.datum_crafting_recipe_chainsaw_dual.Text;
         result = typeof(obj_item_chainsaw_dual);
         time = 50;
         category = "Weapons Melee";
@@ -2597,7 +2598,7 @@ public partial class datum_crafting_recipe_spear : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:151
     public datum_crafting_recipe_spear()
     {
-        name = "Spear";
+        name = Tt.datum_crafting_recipe_spear.Text;
         result = typeof(obj_item_spear);
         time = 40;
         category = "Weapons Melee";
@@ -2618,7 +2619,7 @@ public partial class datum_crafting_recipe_wireprod : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:162
     public datum_crafting_recipe_wireprod()
     {
-        name = "Wireprod assembly";
+        name = Tt.datum_crafting_recipe_wireprod.Text;
         result = typeof(obj_item_wireprod);
         time = 20;
         category = "Weapons Melee";
@@ -2639,7 +2640,7 @@ public partial class datum_crafting_recipe_toysword : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:172
     public datum_crafting_recipe_toysword()
     {
-        name = "Toy Sword";
+        name = Tt.datum_crafting_recipe_toysword.Text;
         result = typeof(obj_item_toy_sword);
         category = "Weapons Melee";
     }
@@ -2659,7 +2660,7 @@ public partial class datum_crafting_recipe_bonedagger : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:182
     public datum_crafting_recipe_bonedagger()
     {
-        name = "Bone Dagger";
+        name = Tt.datum_crafting_recipe_bonedagger.Text;
         result = typeof(obj_item_knife_combat_bone);
         time = 20;
         category = "Weapons Melee";
@@ -2680,7 +2681,7 @@ public partial class datum_crafting_recipe_bonespear : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:189
     public datum_crafting_recipe_bonespear()
     {
-        name = "Bone Spear";
+        name = Tt.datum_crafting_recipe_bonespear.Text;
         result = typeof(obj_item_spear_bonespear);
         time = 30;
         category = "Weapons Melee";
@@ -2701,7 +2702,7 @@ public partial class datum_crafting_recipe_boneaxe : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:199
     public datum_crafting_recipe_boneaxe()
     {
-        name = "Bone Axe";
+        name = Tt.datum_crafting_recipe_boneaxe.Text;
         result = typeof(obj_item_fireaxe_boneaxe);
         time = 50;
         category = "Weapons Melee";
@@ -2722,7 +2723,7 @@ public partial class datum_crafting_recipe_house_edge : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:209
     public datum_crafting_recipe_house_edge()
     {
-        name = "House Edge";
+        name = Tt.datum_crafting_recipe_house_edge.Text;
         result = typeof(obj_item_house_edge);
         time = 100;
         category = "Weapons Melee";
@@ -2745,7 +2746,7 @@ public partial class datum_crafting_recipe_giant_wrench : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:226
     public datum_crafting_recipe_giant_wrench()
     {
-        name = "Big Slappy";
+        name = Tt.datum_crafting_recipe_giant_wrench.Text;
         result = typeof(obj_item_shovel_giant_wrench);
         time = 100;
         category = "Weapons Melee";
@@ -2767,7 +2768,7 @@ public partial class datum_crafting_recipe_singulo_hammer : datum_crafting_recip
     // tg: code/datums/components/crafting/melee_weapon.dm:240
     public datum_crafting_recipe_singulo_hammer()
     {
-        name = "Singularity Hammer";
+        name = Tt.datum_crafting_recipe_singulo_hammer.Text;
         result = typeof(obj_item_singularityhammer);
         time = 100;
         category = "Weapons Melee";
@@ -2789,7 +2790,7 @@ public partial class datum_crafting_recipe_bambostaff : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:260
     public datum_crafting_recipe_bambostaff()
     {
-        name = "Bamboo Bo Staff";
+        name = Tt.datum_crafting_recipe_bambostaff.Text;
         result = typeof(obj_item_bambostaff);
         time = 80;
         category = "Weapons Melee";
@@ -2810,7 +2811,7 @@ public partial class datum_crafting_recipe_sm_sword : datum_crafting_recipe
     // tg: code/datums/components/crafting/melee_weapon.dm:270
     public datum_crafting_recipe_sm_sword()
     {
-        name = "Supermatter Sword";
+        name = Tt.datum_crafting_recipe_sm_sword.Text;
         result = typeof(obj_item_melee_supermatter_sword);
         time = 1200;
         category = "Weapons Melee";
@@ -2832,7 +2833,7 @@ public partial class datum_crafting_recipe_dragonator_spear_untreated : datum_cr
     // tg: code/datums/components/crafting/melee_weapon.dm:282
     public datum_crafting_recipe_dragonator_spear_untreated()
     {
-        name = "Untreated Giant-Killer Spear";
+        name = Tt.datum_crafting_recipe_dragonator_spear_untreated.Text;
         result = typeof(obj_item_spear_dragonator_untreated);
         time = 50;
         category = "Weapons Melee";
@@ -2873,7 +2874,7 @@ public partial class datum_crafting_recipe_crusher_trophy_watcher_wing : datum_c
     // tg: code/datums/components/crafting/melee_weapon.dm:300
     public datum_crafting_recipe_crusher_trophy_watcher_wing()
     {
-        name = "Watcher Wing Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_watcher_wing.Text;
         result = typeof(obj_item_crusher_trophy_watcher_wing);
     }
 
@@ -2892,7 +2893,7 @@ public partial class datum_crafting_recipe_crusher_trophy_icewing_watcher_wing :
     // tg: code/datums/components/crafting/melee_weapon.dm:309
     public datum_crafting_recipe_crusher_trophy_icewing_watcher_wing()
     {
-        name = "Icewing Watcher Wing Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_icewing_watcher_wing.Text;
         result = typeof(obj_item_crusher_trophy_ice_wing);
     }
 
@@ -2911,7 +2912,7 @@ public partial class datum_crafting_recipe_crusher_trophy_magmawing_watcher_wing
     // tg: code/datums/components/crafting/melee_weapon.dm:318
     public datum_crafting_recipe_crusher_trophy_magmawing_watcher_wing()
     {
-        name = "Magmawing Watcher Wing Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_magmawing_watcher_wing.Text;
         result = typeof(obj_item_crusher_trophy_magma_wing);
     }
 
@@ -2930,7 +2931,7 @@ public partial class datum_crafting_recipe_crusher_trophy_goliath_tentacle : dat
     // tg: code/datums/components/crafting/melee_weapon.dm:327
     public datum_crafting_recipe_crusher_trophy_goliath_tentacle()
     {
-        name = "Goliath Tentacle Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_goliath_tentacle.Text;
         result = typeof(obj_item_crusher_trophy_goliath_tentacle);
     }
 
@@ -2949,7 +2950,7 @@ public partial class datum_crafting_recipe_crusher_trophy_legion_skull : datum_c
     // tg: code/datums/components/crafting/melee_weapon.dm:335
     public datum_crafting_recipe_crusher_trophy_legion_skull()
     {
-        name = "Legion Skull Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_legion_skull.Text;
         result = typeof(obj_item_crusher_trophy_legion_skull);
     }
 
@@ -2968,7 +2969,7 @@ public partial class datum_crafting_recipe_crusher_trophy_lobster_claw : datum_c
     // tg: code/datums/components/crafting/melee_weapon.dm:343
     public datum_crafting_recipe_crusher_trophy_lobster_claw()
     {
-        name = "Lobster Claw Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_lobster_claw.Text;
         result = typeof(obj_item_crusher_trophy_lobster_claw);
     }
 
@@ -2987,7 +2988,7 @@ public partial class datum_crafting_recipe_crusher_trophy_brimdemon_fang : datum
     // tg: code/datums/components/crafting/melee_weapon.dm:352
     public datum_crafting_recipe_crusher_trophy_brimdemon_fang()
     {
-        name = "Brimdemon Fang Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_brimdemon_fang.Text;
         result = typeof(obj_item_crusher_trophy_brimdemon_fang);
     }
 
@@ -3006,7 +3007,7 @@ public partial class datum_crafting_recipe_crusher_trophy_bileworm_spewlet : dat
     // tg: code/datums/components/crafting/melee_weapon.dm:360
     public datum_crafting_recipe_crusher_trophy_bileworm_spewlet()
     {
-        name = "Bileworm Spewlet Trophy";
+        name = Tt.datum_crafting_recipe_crusher_trophy_bileworm_spewlet.Text;
         result = typeof(obj_item_crusher_trophy_bileworm_spewlet);
     }
 
@@ -3025,7 +3026,7 @@ public partial class datum_crafting_recipe_naturalpaper : datum_crafting_recipe
     // tg: code/datums/components/crafting/misc.dm:2
     public datum_crafting_recipe_naturalpaper()
     {
-        name = "Hand-Pressed Paper";
+        name = Tt.datum_crafting_recipe_naturalpaper.Text;
         time = 30;
         result = typeof(obj_item_paper_bin_bundlenatural);
         category = "Misc";
@@ -3047,7 +3048,7 @@ public partial class datum_crafting_recipe_skeleton_key : datum_crafting_recipe
     // tg: code/datums/components/crafting/misc.dm:10
     public datum_crafting_recipe_skeleton_key()
     {
-        name = "Skeleton Key";
+        name = Tt.datum_crafting_recipe_skeleton_key.Text;
         time = 30;
         result = typeof(obj_item_skeleton_key);
         category = "Misc";
@@ -3069,7 +3070,7 @@ public partial class datum_crafting_recipe_coffee_cartridge : datum_crafting_rec
     // tg: code/datums/components/crafting/misc.dm:18
     public datum_crafting_recipe_coffee_cartridge()
     {
-        name = "Bootleg Coffee Cartridge";
+        name = Tt.datum_crafting_recipe_coffee_cartridge.Text;
         result = typeof(obj_item_coffee_cartridge_bootleg);
         time = 20;
         category = "Misc";
@@ -3090,7 +3091,7 @@ public partial class datum_crafting_recipe_corporate_paper_slip : datum_crafting
     // tg: code/datums/components/crafting/misc.dm:28
     public datum_crafting_recipe_corporate_paper_slip()
     {
-        name = "Corporate Plastic Card";
+        name = Tt.datum_crafting_recipe_corporate_paper_slip.Text;
         result = typeof(obj_item_paper_paperslip_corporate);
         time = 30;
         category = "Misc";
@@ -3112,7 +3113,7 @@ public partial class datum_crafting_recipe_clipboard : datum_crafting_recipe
     // tg: code/datums/components/crafting/misc.dm:39
     public datum_crafting_recipe_clipboard()
     {
-        name = "Clipboard";
+        name = Tt.datum_crafting_recipe_clipboard.Text;
         result = typeof(obj_item_clipboard);
         time = 30;
         category = "Misc";
@@ -3134,7 +3135,7 @@ public partial class datum_crafting_recipe_cardboard_id : datum_crafting_recipe
     // tg: code/datums/components/crafting/misc.dm:50
     public datum_crafting_recipe_cardboard_id()
     {
-        name = "Cardboard ID Card";
+        name = Tt.datum_crafting_recipe_cardboard_id.Text;
         result = typeof(obj_item_card_cardboard);
         time = 40;
         category = "Misc";
@@ -3156,7 +3157,7 @@ public partial class datum_crafting_recipe_battery_match : datum_crafting_recipe
     // tg: code/datums/components/crafting/misc.dm:60
     public datum_crafting_recipe_battery_match()
     {
-        name = "Battery Match";
+        name = Tt.datum_crafting_recipe_battery_match.Text;
         result = typeof(obj_item_match_battery);
         time = 40;
         category = "Misc";
@@ -3177,7 +3178,7 @@ public partial class datum_crafting_recipe_bola : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:2
     public datum_crafting_recipe_bola()
     {
-        name = "Bola";
+        name = Tt.datum_crafting_recipe_bola.Text;
         result = typeof(obj_item_restraints_legcuffs_bola);
         time = 20;
         category = "Weapons Ranged";
@@ -3198,7 +3199,7 @@ public partial class datum_crafting_recipe_gonbola : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:12
     public datum_crafting_recipe_gonbola()
     {
-        name = "Gonbola";
+        name = Tt.datum_crafting_recipe_gonbola.Text;
         result = typeof(obj_item_restraints_legcuffs_bola_gonbola);
         time = 40;
         category = "Weapons Ranged";
@@ -3219,7 +3220,7 @@ public partial class datum_crafting_recipe_receiver : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:23
     public datum_crafting_recipe_receiver()
     {
-        name = "Modular Rifle Receiver";
+        name = Tt.datum_crafting_recipe_receiver.Text;
         result = typeof(obj_item_weaponcrafting_receiver);
         time = 100;
         category = "Weapons Ranged";
@@ -3241,7 +3242,7 @@ public partial class datum_crafting_recipe_riflestock : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:36
     public datum_crafting_recipe_riflestock()
     {
-        name = "Wooden Rifle Stock";
+        name = Tt.datum_crafting_recipe_riflestock.Text;
         result = typeof(obj_item_weaponcrafting_stock);
         time = 50;
         category = "Weapons Ranged";
@@ -3263,7 +3264,7 @@ public partial class datum_crafting_recipe_gun_maint_kit : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:47
     public datum_crafting_recipe_gun_maint_kit()
     {
-        name = "Makeshift Gun Maintenance Kit";
+        name = Tt.datum_crafting_recipe_gun_maint_kit.Text;
         result = typeof(obj_item_gun_maintenance_supplies_makeshift);
         time = 50;
         category = "Weapons Ranged";
@@ -3285,7 +3286,7 @@ public partial class datum_crafting_recipe_advancedegun
     // tg: code/datums/components/crafting/ranged_weapon.dm:60
     public datum_crafting_recipe_advancedegun()
     {
-        name = "Advanced Energy Gun";
+        name = Tt.datum_crafting_recipe_advancedegun.Text;
         result = typeof(obj_item_gun_energy_e_gun_nuclear);
         time = 100;
         category = "Weapons Ranged";
@@ -3306,7 +3307,7 @@ public partial class datum_crafting_recipe_tempgun
     // tg: code/datums/components/crafting/ranged_weapon.dm:74
     public datum_crafting_recipe_tempgun()
     {
-        name = "Temperature Gun";
+        name = Tt.datum_crafting_recipe_tempgun.Text;
         result = typeof(obj_item_gun_energy_temperature);
         time = 100;
         category = "Weapons Ranged";
@@ -3327,7 +3328,7 @@ public partial class datum_crafting_recipe_beam_rifle : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:88
     public datum_crafting_recipe_beam_rifle()
     {
-        name = "Event Horizon Anti-Existential Beam Rifle";
+        name = Tt.datum_crafting_recipe_beam_rifle.Text;
         result = typeof(obj_item_gun_energy_event_horizon);
         time = 300;
         category = "Weapons Ranged";
@@ -3348,7 +3349,7 @@ public partial class datum_crafting_recipe_ebow : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:101
     public datum_crafting_recipe_ebow()
     {
-        name = "Energy Crossbow";
+        name = Tt.datum_crafting_recipe_ebow.Text;
         result = typeof(obj_item_gun_energy_recharge_ebow_large);
         time = 100;
         category = "Weapons Ranged";
@@ -3380,7 +3381,7 @@ public partial class datum_crafting_recipe_laser_xraylaser : datum_crafting_reci
     // tg: code/datums/components/crafting/ranged_weapon.dm:123
     public datum_crafting_recipe_laser_xraylaser()
     {
-        name = "X-ray Laser Gun";
+        name = Tt.datum_crafting_recipe_laser_xraylaser.Text;
         result = typeof(obj_item_gun_energy_laser_xray);
         time = 100;
         category = "Weapons Ranged";
@@ -3401,7 +3402,7 @@ public partial class datum_crafting_recipe_laser_hellgun : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:133
     public datum_crafting_recipe_laser_hellgun()
     {
-        name = "Hellfire Laser Gun";
+        name = Tt.datum_crafting_recipe_laser_hellgun.Text;
         result = typeof(obj_item_gun_energy_laser_hellgun);
         time = 100;
         category = "Weapons Ranged";
@@ -3422,7 +3423,7 @@ public partial class datum_crafting_recipe_laser_ioncarbine : datum_crafting_rec
     // tg: code/datums/components/crafting/ranged_weapon.dm:143
     public datum_crafting_recipe_laser_ioncarbine()
     {
-        name = "Ion Carbine";
+        name = Tt.datum_crafting_recipe_laser_ioncarbine.Text;
         result = typeof(obj_item_gun_energy_ionrifle_carbine);
         time = 100;
         category = "Weapons Ranged";
@@ -3443,7 +3444,7 @@ public partial class datum_crafting_recipe_teslacannon : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:153
     public datum_crafting_recipe_teslacannon()
     {
-        name = "Tesla Cannon";
+        name = Tt.datum_crafting_recipe_teslacannon.Text;
         result = typeof(obj_item_gun_energy_tesla_cannon);
         time = 100;
         category = "Weapons Ranged";
@@ -3464,7 +3465,7 @@ public partial class datum_crafting_recipe_improvised_pneumatic_cannon : datum_c
     // tg: code/datums/components/crafting/ranged_weapon.dm:163
     public datum_crafting_recipe_improvised_pneumatic_cannon()
     {
-        name = "Pneumatic Cannon";
+        name = Tt.datum_crafting_recipe_improvised_pneumatic_cannon.Text;
         result = typeof(obj_item_pneumatic_cannon_ghetto);
         time = 50;
         category = "Weapons Ranged";
@@ -3486,7 +3487,7 @@ public partial class datum_crafting_recipe_flamethrower : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:175
     public datum_crafting_recipe_flamethrower()
     {
-        name = "Flamethrower";
+        name = Tt.datum_crafting_recipe_flamethrower.Text;
         result = typeof(obj_item_flamethrower);
         time = 10;
         category = "Weapons Ranged";
@@ -3509,7 +3510,7 @@ public partial class datum_crafting_recipe_pipegun : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:191
     public datum_crafting_recipe_pipegun()
     {
-        name = "Pipegun";
+        name = Tt.datum_crafting_recipe_pipegun.Text;
         result = typeof(obj_item_gun_ballistic_rifle_boltaction_pipegun_empty);
         time = 50;
         category = "Weapons Ranged";
@@ -3531,7 +3532,7 @@ public partial class datum_crafting_recipe_pipepistol : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:205
     public datum_crafting_recipe_pipepistol()
     {
-        name = "Pipe Pistol";
+        name = Tt.datum_crafting_recipe_pipepistol.Text;
         result = typeof(obj_item_gun_ballistic_rifle_boltaction_pipegun_pistol_empty);
         time = 50;
         category = "Weapons Ranged";
@@ -3554,7 +3555,7 @@ public partial class datum_crafting_recipe_rebarxbow : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:221
     public datum_crafting_recipe_rebarxbow()
     {
-        name = "Heated Rebar Crossbow";
+        name = Tt.datum_crafting_recipe_rebarxbow.Text;
         result = typeof(obj_item_gun_ballistic_rifle_rebarxbow);
         time = 50;
         category = "Weapons Ranged";
@@ -3577,8 +3578,8 @@ public partial class datum_crafting_recipe_rebarxbowforced : datum_crafting_reci
     // tg: code/datums/components/crafting/ranged_weapon.dm:236
     public datum_crafting_recipe_rebarxbowforced()
     {
-        name = "Forced Rebar Crossbow";
-        desc = "A much quicker reload... for a chance of shooting yourself when you fire it.";
+        name = Tt.datum_crafting_recipe_rebarxbowforced.Text;
+        desc = Tt.datum_crafting_recipe_rebarxbowforced__desc.Text;
         result = typeof(obj_item_gun_ballistic_rifle_rebarxbow_forced);
         time = 10;
         category = "Weapons Ranged";
@@ -3601,7 +3602,7 @@ public partial class datum_crafting_recipe_pipegun_prime : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:251
     public datum_crafting_recipe_pipegun_prime()
     {
-        name = "Regal Pipegun";
+        name = Tt.datum_crafting_recipe_pipegun_prime.Text;
         result = typeof(obj_item_gun_ballistic_rifle_boltaction_pipegun_prime_empty);
         time = 150;
         category = "Weapons Ranged";
@@ -3625,7 +3626,7 @@ public partial class datum_crafting_recipe_deagle_prime
     // tg: code/datums/components/crafting/ranged_weapon.dm:268
     public datum_crafting_recipe_deagle_prime()
     {
-        name = "Regal Condor";
+        name = Tt.datum_crafting_recipe_deagle_prime.Text;
         result = typeof(obj_item_gun_ballistic_automatic_pistol_deagle_regal_no_mag);
         time = 250;
         category = "Weapons Ranged";
@@ -3649,7 +3650,7 @@ public partial class datum_crafting_recipe_deagle_prime_mag : datum_crafting_rec
     // tg: code/datums/components/crafting/ranged_weapon.dm:293
     public datum_crafting_recipe_deagle_prime_mag()
     {
-        name = "Regal Condor Magazine (.45 Reaper)";
+        name = Tt.datum_crafting_recipe_deagle_prime_mag.Text;
         result = typeof(obj_item_ammo_box_magazine_r45);
         time = 50;
         category = "Weapons Ranged";
@@ -3673,7 +3674,7 @@ public partial class datum_crafting_recipe_pipe_organ_gun : datum_crafting_recip
     // tg: code/datums/components/crafting/ranged_weapon.dm:314
     public datum_crafting_recipe_pipe_organ_gun()
     {
-        name = "Pipe Organ Gun";
+        name = Tt.datum_crafting_recipe_pipe_organ_gun.Text;
         result = typeof(obj_structure_mounted_gun_organ_gun);
         time = 150;
         category = "Weapons Ranged";
@@ -3696,7 +3697,7 @@ public partial class datum_crafting_recipe_ratvarian_repeater : datum_crafting_r
     // tg: code/datums/components/crafting/ranged_weapon.dm:330
     public datum_crafting_recipe_ratvarian_repeater()
     {
-        name = "Emplaced Ratvarian Repeater";
+        name = Tt.datum_crafting_recipe_ratvarian_repeater.Text;
         result = typeof(obj_structure_mounted_gun_ratvarian_repeater);
         time = 150;
         category = "Weapons Ranged";
@@ -3719,7 +3720,7 @@ public partial class datum_crafting_recipe_detached_ratvarian_repeater : datum_c
     // tg: code/datums/components/crafting/ranged_weapon.dm:346
     public datum_crafting_recipe_detached_ratvarian_repeater()
     {
-        name = "Iconoclast's Repeater";
+        name = Tt.datum_crafting_recipe_detached_ratvarian_repeater.Text;
         result = typeof(obj_item_gun_energy_laser_musket_repeater);
         time = 100;
         category = "Weapons Ranged";
@@ -3742,7 +3743,7 @@ public partial class datum_crafting_recipe_large_ballista : datum_crafting_recip
     // tg: code/datums/components/crafting/ranged_weapon.dm:358
     public datum_crafting_recipe_large_ballista()
     {
-        name = "Improvised Ballista";
+        name = Tt.datum_crafting_recipe_large_ballista.Text;
         result = typeof(obj_structure_mounted_gun_ballista);
         time = 80;
         category = "Weapons Ranged";
@@ -3765,7 +3766,7 @@ public partial class datum_crafting_recipe_trash_cannon : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:371
     public datum_crafting_recipe_trash_cannon()
     {
-        name = "Trash Cannon";
+        name = Tt.datum_crafting_recipe_trash_cannon.Text;
         result = typeof(obj_structure_cannon_trash);
         category = "Weapons Ranged";
         crafting_flags = 33;
@@ -3787,7 +3788,7 @@ public partial class datum_crafting_recipe_laser_musket : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:385
     public datum_crafting_recipe_laser_musket()
     {
-        name = "Laser Musket";
+        name = Tt.datum_crafting_recipe_laser_musket.Text;
         result = typeof(obj_item_gun_energy_laser_musket);
         time = 100;
         category = "Weapons Ranged";
@@ -3809,7 +3810,7 @@ public partial class datum_crafting_recipe_laser_musket_prime : datum_crafting_r
     // tg: code/datums/components/crafting/ranged_weapon.dm:400
     public datum_crafting_recipe_laser_musket_prime()
     {
-        name = "Heroic Laser Musket";
+        name = Tt.datum_crafting_recipe_laser_musket_prime.Text;
         result = typeof(obj_item_gun_energy_laser_musket_prime);
         time = 300;
         category = "Weapons Ranged";
@@ -3833,7 +3834,7 @@ public partial class datum_crafting_recipe_smoothbore_disabler : datum_crafting_
     // tg: code/datums/components/crafting/ranged_weapon.dm:416
     public datum_crafting_recipe_smoothbore_disabler()
     {
-        name = "Smoothbore Disabler";
+        name = Tt.datum_crafting_recipe_smoothbore_disabler.Text;
         result = typeof(obj_item_gun_energy_disabler_smoothbore);
         time = 100;
         category = "Weapons Ranged";
@@ -3855,7 +3856,7 @@ public partial class datum_crafting_recipe_smoothbore_disabler_prime : datum_cra
     // tg: code/datums/components/crafting/ranged_weapon.dm:431
     public datum_crafting_recipe_smoothbore_disabler_prime()
     {
-        name = "Elite Smoothbore Disabler";
+        name = Tt.datum_crafting_recipe_smoothbore_disabler_prime.Text;
         result = typeof(obj_item_gun_energy_disabler_smoothbore_prime);
         time = 200;
         category = "Weapons Ranged";
@@ -3878,7 +3879,7 @@ public partial class datum_crafting_recipe_shortbow : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:445
     public datum_crafting_recipe_shortbow()
     {
-        name = "Shortbow";
+        name = Tt.datum_crafting_recipe_shortbow.Text;
         result = typeof(obj_item_gun_ballistic_bow_shortbow);
         time = 300;
         category = "Weapons Ranged";
@@ -3901,7 +3902,7 @@ public partial class datum_crafting_recipe_ashenbow : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:460
     public datum_crafting_recipe_ashenbow()
     {
-        name = "Ashen Bow";
+        name = Tt.datum_crafting_recipe_ashenbow.Text;
         result = typeof(obj_item_gun_ballistic_bow_ashenbow);
         time = 300;
         category = "Weapons Ranged";
@@ -3922,7 +3923,7 @@ public partial class datum_crafting_recipe_photoncannon : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:471
     public datum_crafting_recipe_photoncannon()
     {
-        name = "Photon Cannon";
+        name = Tt.datum_crafting_recipe_photoncannon.Text;
         result = typeof(obj_item_gun_energy_photon);
         time = 100;
         category = "Weapons Ranged";
@@ -3943,7 +3944,7 @@ public partial class datum_crafting_recipe_sks : datum_crafting_recipe
     // tg: code/datums/components/crafting/ranged_weapon.dm:481
     public datum_crafting_recipe_sks()
     {
-        name = "Sakhno SKS semi-automatic rifle";
+        name = Tt.datum_crafting_recipe_sks.Text;
         result = typeof(obj_item_gun_ballistic_rifle_sks_empty);
         time = 100;
         category = "Weapons Ranged";
@@ -3965,7 +3966,7 @@ public partial class datum_crafting_recipe_dimensional_bombcore : datum_crafting
     // tg: code/datums/components/crafting/ranged_weapon.dm:493
     public datum_crafting_recipe_dimensional_bombcore()
     {
-        name = "Multi-Dimensional Payload";
+        name = Tt.datum_crafting_recipe_dimensional_bombcore.Text;
         result = typeof(obj_item_bombcore_dimensional);
         time = 120;
         category = "Weapons Ranged";
@@ -3988,7 +3989,7 @@ public partial class datum_crafting_recipe_ed209 : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:2
     public datum_crafting_recipe_ed209()
     {
-        name = "ED209";
+        name = Tt.datum_crafting_recipe_ed209.Text;
         result = typeof(mob_living_basic_bot_secbot_ed209);
         time = 60;
         category = "Robotics";
@@ -4010,7 +4011,7 @@ public partial class datum_crafting_recipe_secbot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:20
     public datum_crafting_recipe_secbot()
     {
-        name = "Secbot";
+        name = Tt.datum_crafting_recipe_secbot.Text;
         result = typeof(mob_living_basic_bot_secbot);
         time = 60;
         category = "Robotics";
@@ -4032,7 +4033,7 @@ public partial class datum_crafting_recipe_cleanbot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:34
     public datum_crafting_recipe_cleanbot()
     {
-        name = "Cleanbot";
+        name = Tt.datum_crafting_recipe_cleanbot.Text;
         result = typeof(mob_living_basic_bot_cleanbot);
         time = 40;
         category = "Robotics";
@@ -4054,7 +4055,7 @@ public partial class datum_crafting_recipe_repairbot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:46
     public datum_crafting_recipe_repairbot()
     {
-        name = "Repairbot";
+        name = Tt.datum_crafting_recipe_repairbot.Text;
         result = typeof(mob_living_basic_bot_repairbot);
         time = 40;
         category = "Robotics";
@@ -4075,7 +4076,7 @@ public partial class datum_crafting_recipe_medbot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:58
     public datum_crafting_recipe_medbot()
     {
-        name = "Medbot";
+        name = Tt.datum_crafting_recipe_medbot.Text;
         result = typeof(mob_living_basic_bot_medbot);
         time = 40;
         category = "Robotics";
@@ -4097,7 +4098,7 @@ public partial class datum_crafting_recipe_honkbot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:74
     public datum_crafting_recipe_honkbot()
     {
-        name = "Honkbot";
+        name = Tt.datum_crafting_recipe_honkbot.Text;
         result = typeof(mob_living_basic_bot_secbot_honkbot);
         time = 40;
         category = "Robotics";
@@ -4118,7 +4119,7 @@ public partial class datum_crafting_recipe_firebot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:86
     public datum_crafting_recipe_firebot()
     {
-        name = "Firebot";
+        name = Tt.datum_crafting_recipe_firebot.Text;
         result = typeof(mob_living_basic_bot_firebot);
         time = 40;
         category = "Robotics";
@@ -4139,7 +4140,7 @@ public partial class datum_crafting_recipe_vibebot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:98
     public datum_crafting_recipe_vibebot()
     {
-        name = "Vibebot";
+        name = Tt.datum_crafting_recipe_vibebot.Text;
         result = typeof(mob_living_basic_bot_vibebot);
         time = 40;
         category = "Robotics";
@@ -4160,7 +4161,7 @@ public partial class datum_crafting_recipe_hygienebot : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:110
     public datum_crafting_recipe_hygienebot()
     {
-        name = "Hygienebot";
+        name = Tt.datum_crafting_recipe_hygienebot.Text;
         result = typeof(mob_living_basic_bot_hygienebot);
         time = 40;
         category = "Robotics";
@@ -4182,7 +4183,7 @@ public partial class datum_crafting_recipe_vim : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:122
     public datum_crafting_recipe_vim()
     {
-        name = "Vim";
+        name = Tt.datum_crafting_recipe_vim.Text;
         result = typeof(obj_vehicle_sealed_mecha_vim);
         time = 60;
         category = "Robotics";
@@ -4204,7 +4205,7 @@ public partial class datum_crafting_recipe_aitater : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:136
     public datum_crafting_recipe_aitater()
     {
-        name = "intelliTater";
+        name = Tt.datum_crafting_recipe_aitater.Text;
         result = typeof(obj_item_aicard_aitater);
         time = 30;
         category = "Robotics";
@@ -4226,7 +4227,7 @@ public partial class datum_crafting_recipe_aitater_aispook : datum_crafting_reci
     // tg: code/datums/components/crafting/robot.dm:148
     public datum_crafting_recipe_aitater_aispook()
     {
-        name = "intelliLantern";
+        name = Tt.datum_crafting_recipe_aitater_aispook.Text;
         result = typeof(obj_item_aicard_aispook);
     }
 
@@ -4245,7 +4246,7 @@ public partial class datum_crafting_recipe_mod_core_standard : datum_crafting_re
     // tg: code/datums/components/crafting/robot.dm:157
     public datum_crafting_recipe_mod_core_standard()
     {
-        name = "MOD core (Standard)";
+        name = Tt.datum_crafting_recipe_mod_core_standard.Text;
         result = typeof(obj_item_mod_core_standard);
         time = 100;
         category = "Robotics";
@@ -4267,7 +4268,7 @@ public partial class datum_crafting_recipe_mod_core_ethereal : datum_crafting_re
     // tg: code/datums/components/crafting/robot.dm:170
     public datum_crafting_recipe_mod_core_ethereal()
     {
-        name = "MOD core (Ethereal)";
+        name = Tt.datum_crafting_recipe_mod_core_ethereal.Text;
         result = typeof(obj_item_mod_core_ethereal);
         time = 100;
         category = "Robotics";
@@ -4289,7 +4290,7 @@ public partial class datum_crafting_recipe_mod_core_soul : datum_crafting_recipe
     // tg: code/datums/components/crafting/robot.dm:184
     public datum_crafting_recipe_mod_core_soul()
     {
-        name = "MOD core (Soul)";
+        name = Tt.datum_crafting_recipe_mod_core_soul.Text;
         result = typeof(obj_item_mod_core_soul);
         time = 100;
         category = "Robotics";
@@ -4311,7 +4312,7 @@ public partial class datum_crafting_recipe_mod_core_candela : datum_crafting_rec
     // tg: code/datums/components/crafting/robot.dm:197
     public datum_crafting_recipe_mod_core_candela()
     {
-        name = "MOD core (Candela)";
+        name = Tt.datum_crafting_recipe_mod_core_candela.Text;
         result = typeof(obj_item_mod_core_candela);
         time = 100;
         category = "Robotics";
@@ -4333,7 +4334,7 @@ public partial class datum_crafting_recipe_paperframes : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:2
     public datum_crafting_recipe_paperframes()
     {
-        name = "Paper Frames";
+        name = Tt.datum_crafting_recipe_paperframes.Text;
         time = 10;
         result = typeof(obj_item_stack_sheet_paperframes);
         result_amount = 5;
@@ -4356,7 +4357,7 @@ public partial class datum_crafting_recipe_rib : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:14
     public datum_crafting_recipe_rib()
     {
-        name = "Colossal Rib";
+        name = Tt.datum_crafting_recipe_rib.Text;
         result = typeof(obj_structure_statue_bone_rib);
         category = "Structures";
         crafting_flags = 33;
@@ -4377,7 +4378,7 @@ public partial class datum_crafting_recipe_skull : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:24
     public datum_crafting_recipe_skull()
     {
-        name = "Skull Carving";
+        name = Tt.datum_crafting_recipe_skull.Text;
         result = typeof(obj_structure_statue_bone_skull);
         category = "Structures";
         crafting_flags = 33;
@@ -4398,7 +4399,7 @@ public partial class datum_crafting_recipe_halfskull : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:34
     public datum_crafting_recipe_halfskull()
     {
-        name = "Cracked Skull Carving";
+        name = Tt.datum_crafting_recipe_halfskull.Text;
         result = typeof(obj_structure_statue_bone_skull_half);
         category = "Structures";
         crafting_flags = 33;
@@ -4419,7 +4420,7 @@ public partial class datum_crafting_recipe_firecabinet : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:44
     public datum_crafting_recipe_firecabinet()
     {
-        name = "Fire Axe Cabinet";
+        name = Tt.datum_crafting_recipe_firecabinet.Text;
         result = typeof(obj_item_wallframe_fireaxecabinet);
         time = 80;
         category = "Structures";
@@ -4440,7 +4441,7 @@ public partial class datum_crafting_recipe_mechcabinet : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:55
     public datum_crafting_recipe_mechcabinet()
     {
-        name = "Mech Removal Cabinet";
+        name = Tt.datum_crafting_recipe_mechcabinet.Text;
         result = typeof(obj_item_wallframe_fireaxecabinet_mechremoval);
         time = 80;
         category = "Structures";
@@ -4461,7 +4462,7 @@ public partial class datum_crafting_recipe_manucrate : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:66
     public datum_crafting_recipe_manucrate()
     {
-        name = "Manufacturing Storage Unit";
+        name = Tt.datum_crafting_recipe_manucrate.Text;
         result = typeof(obj_machinery_power_manufacturing_storagebox);
         time = 60;
         category = "Structures";
@@ -4484,7 +4485,7 @@ public partial class datum_crafting_recipe_adam_pedestal : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:77
     public datum_crafting_recipe_adam_pedestal()
     {
-        name = "Adamantine Pedestal";
+        name = Tt.datum_crafting_recipe_adam_pedestal.Text;
         result = typeof(obj_item_adamantine_pedestal);
         time = 1200;
         category = "Structures";
@@ -4505,7 +4506,7 @@ public partial class datum_crafting_recipe_sm_small : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:87
     public datum_crafting_recipe_sm_small()
     {
-        name = "Small Supermatter Crystal";
+        name = Tt.datum_crafting_recipe_sm_small.Text;
         result = typeof(obj_machinery_power_supermatter_crystal_small);
         time = 1200;
         category = "Structures";
@@ -4527,7 +4528,7 @@ public partial class datum_crafting_recipe_elder_atmosian_statue : datum_craftin
     // tg: code/datums/components/crafting/structures.dm:100
     public datum_crafting_recipe_elder_atmosian_statue()
     {
-        name = "Elder Atmosian Statue";
+        name = Tt.datum_crafting_recipe_elder_atmosian_statue.Text;
         result = typeof(obj_structure_statue_elder_atmosian);
         time = 60;
         category = "Structures";
@@ -4548,7 +4549,7 @@ public partial class datum_crafting_recipe_secure_safe : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:111
     public datum_crafting_recipe_secure_safe()
     {
-        name = "Secure safe";
+        name = Tt.datum_crafting_recipe_secure_safe.Text;
         result = typeof(obj_item_wallframe_secure_safe);
         time = 300;
         category = "Structures";
@@ -4571,7 +4572,7 @@ public partial class datum_crafting_recipe_vault : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:131
     public datum_crafting_recipe_vault()
     {
-        name = "Vault";
+        name = Tt.datum_crafting_recipe_vault.Text;
         result = typeof(obj_structure_safe_open);
         time = 900;
         category = "Structures";
@@ -4595,7 +4596,7 @@ public partial class datum_crafting_recipe_vault_floor : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:154
     public datum_crafting_recipe_vault_floor()
     {
-        name = "Floor Vault";
+        name = Tt.datum_crafting_recipe_vault_floor.Text;
         result = typeof(obj_structure_safe_floor_open);
         time = 900;
         category = "Structures";
@@ -4619,7 +4620,7 @@ public partial class datum_crafting_recipe_tripwire_post : datum_crafting_recipe
     // tg: code/datums/components/crafting/structures.dm:174
     public datum_crafting_recipe_tripwire_post()
     {
-        name = "Tripwire Post";
+        name = Tt.datum_crafting_recipe_tripwire_post.Text;
         result = typeof(obj_structure_tripwire_post);
         time = 50;
         category = "Structures";
@@ -4643,7 +4644,7 @@ public partial class datum_crafting_recipe_durathread_vest : datum_crafting_reci
     // tg: code/datums/components/crafting/tailoring.dm:2
     public datum_crafting_recipe_durathread_vest()
     {
-        name = "Durathread Vest";
+        name = Tt.datum_crafting_recipe_durathread_vest.Text;
         result = typeof(obj_item_clothing_suit_armor_vest_durathread);
         time = 50;
         category = "Clothing";
@@ -4664,7 +4665,7 @@ public partial class datum_crafting_recipe_durathread_robe : datum_crafting_reci
     // tg: code/datums/components/crafting/tailoring.dm:10
     public datum_crafting_recipe_durathread_robe()
     {
-        name = "Durathread Robe";
+        name = Tt.datum_crafting_recipe_durathread_robe.Text;
         result = typeof(obj_item_clothing_suit_wizrobe_durathread);
         time = 50;
         category = "Clothing";
@@ -4685,7 +4686,7 @@ public partial class datum_crafting_recipe_durathread_robe_fire : datum_crafting
     // tg: code/datums/components/crafting/tailoring.dm:20
     public datum_crafting_recipe_durathread_robe_fire()
     {
-        name = "Durathread Pyromancer Robe";
+        name = Tt.datum_crafting_recipe_durathread_robe_fire.Text;
         result = typeof(obj_item_clothing_suit_wizrobe_durathread_fire);
         time = 20;
         category = "Clothing";
@@ -4706,7 +4707,7 @@ public partial class datum_crafting_recipe_durathread_robe_ice : datum_crafting_
     // tg: code/datums/components/crafting/tailoring.dm:29
     public datum_crafting_recipe_durathread_robe_ice()
     {
-        name = "Durathread Ice-o-mancer Robe";
+        name = Tt.datum_crafting_recipe_durathread_robe_ice.Text;
         result = typeof(obj_item_clothing_suit_wizrobe_durathread_ice);
         time = 20;
         category = "Clothing";
@@ -4727,7 +4728,7 @@ public partial class datum_crafting_recipe_durathread_robe_electric : datum_craf
     // tg: code/datums/components/crafting/tailoring.dm:38
     public datum_crafting_recipe_durathread_robe_electric()
     {
-        name = "Durathread Electromancer Robe";
+        name = Tt.datum_crafting_recipe_durathread_robe_electric.Text;
         result = typeof(obj_item_clothing_suit_wizrobe_durathread_electric);
         time = 20;
         category = "Clothing";
@@ -4748,7 +4749,7 @@ public partial class datum_crafting_recipe_durathread_robe_earth : datum_craftin
     // tg: code/datums/components/crafting/tailoring.dm:47
     public datum_crafting_recipe_durathread_robe_earth()
     {
-        name = "Durathread Geomancer Robe";
+        name = Tt.datum_crafting_recipe_durathread_robe_earth.Text;
         result = typeof(obj_item_clothing_suit_wizrobe_durathread_earth);
         time = 20;
         category = "Clothing";
@@ -4769,7 +4770,7 @@ public partial class datum_crafting_recipe_durathread_robe_necro : datum_craftin
     // tg: code/datums/components/crafting/tailoring.dm:56
     public datum_crafting_recipe_durathread_robe_necro()
     {
-        name = "Durathread Necromancer Robe";
+        name = Tt.datum_crafting_recipe_durathread_robe_necro.Text;
         result = typeof(obj_item_clothing_suit_wizrobe_durathread_necro);
         time = 20;
         category = "Clothing";
@@ -4790,7 +4791,7 @@ public partial class datum_crafting_recipe_durathread_helmet : datum_crafting_re
     // tg: code/datums/components/crafting/tailoring.dm:65
     public datum_crafting_recipe_durathread_helmet()
     {
-        name = "Durathread Helmet";
+        name = Tt.datum_crafting_recipe_durathread_helmet.Text;
         result = typeof(obj_item_clothing_head_helmet_durathread);
         time = 40;
         category = "Clothing";
@@ -4811,7 +4812,7 @@ public partial class datum_crafting_recipe_watermelon_armour : datum_crafting_re
     // tg: code/datums/components/crafting/tailoring.dm:73
     public datum_crafting_recipe_watermelon_armour()
     {
-        name = "Watermelon Armour";
+        name = Tt.datum_crafting_recipe_watermelon_armour.Text;
         result = typeof(obj_item_clothing_suit_armor_durability_watermelon);
         time = 40;
         category = "Clothing";
@@ -4832,7 +4833,7 @@ public partial class datum_crafting_recipe_watermelon_armour_fr : datum_crafting
     // tg: code/datums/components/crafting/tailoring.dm:81
     public datum_crafting_recipe_watermelon_armour_fr()
     {
-        name = "Watermelon Armour";
+        name = Tt.datum_crafting_recipe_watermelon_armour_fr.Text;
         result = typeof(obj_item_clothing_suit_armor_durability_watermelon_fire_resist);
         time = 40;
         category = "Clothing";
@@ -4853,7 +4854,7 @@ public partial class datum_crafting_recipe_holymelon_armour : datum_crafting_rec
     // tg: code/datums/components/crafting/tailoring.dm:89
     public datum_crafting_recipe_holymelon_armour()
     {
-        name = "Holymelon Armour";
+        name = Tt.datum_crafting_recipe_holymelon_armour.Text;
         result = typeof(obj_item_clothing_suit_armor_durability_holymelon);
         time = 40;
         category = "Clothing";
@@ -4874,7 +4875,7 @@ public partial class datum_crafting_recipe_holymelonmelon_armour_fr : datum_craf
     // tg: code/datums/components/crafting/tailoring.dm:97
     public datum_crafting_recipe_holymelonmelon_armour_fr()
     {
-        name = "Holymelon Armour";
+        name = Tt.datum_crafting_recipe_holymelonmelon_armour_fr.Text;
         result = typeof(obj_item_clothing_suit_armor_durability_holymelon_fire_resist);
         time = 40;
         category = "Clothing";
@@ -4895,7 +4896,7 @@ public partial class datum_crafting_recipe_barrelmelon_armour : datum_crafting_r
     // tg: code/datums/components/crafting/tailoring.dm:105
     public datum_crafting_recipe_barrelmelon_armour()
     {
-        name = "Barrelmelon Armour";
+        name = Tt.datum_crafting_recipe_barrelmelon_armour.Text;
         result = typeof(obj_item_clothing_suit_armor_durability_barrelmelon);
         time = 40;
         category = "Clothing";
@@ -4916,7 +4917,7 @@ public partial class datum_crafting_recipe_barrelmelon_armour_fr : datum_craftin
     // tg: code/datums/components/crafting/tailoring.dm:113
     public datum_crafting_recipe_barrelmelon_armour_fr()
     {
-        name = "Barrelmelon Armour";
+        name = Tt.datum_crafting_recipe_barrelmelon_armour_fr.Text;
         result = typeof(obj_item_clothing_suit_armor_durability_barrelmelon_fire_resist);
         time = 40;
         category = "Clothing";
@@ -4937,7 +4938,7 @@ public partial class datum_crafting_recipe_fannypack : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:121
     public datum_crafting_recipe_fannypack()
     {
-        name = "Fannypack";
+        name = Tt.datum_crafting_recipe_fannypack.Text;
         result = typeof(obj_item_storage_belt_fannypack);
         time = 20;
         category = "Containers";
@@ -4958,7 +4959,7 @@ public partial class datum_crafting_recipe_grass_sheath : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:129
     public datum_crafting_recipe_grass_sheath()
     {
-        name = "Grass Sabre Sheath";
+        name = Tt.datum_crafting_recipe_grass_sheath.Text;
         result = typeof(obj_item_storage_belt_sheath_grass_sabre);
         time = 40;
         category = "Containers";
@@ -4979,7 +4980,7 @@ public partial class datum_crafting_recipe_gunsheath : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:137
     public datum_crafting_recipe_gunsheath()
     {
-        name = "Gun Powered Sabre Sheath";
+        name = Tt.datum_crafting_recipe_gunsheath.Text;
         result = typeof(obj_item_storage_belt_sheath_sabre_gunpowered);
         time = 150;
         category = "Equipment";
@@ -5002,7 +5003,7 @@ public partial class datum_crafting_recipe_grass_gunsheath : datum_crafting_reci
     // tg: code/datums/components/crafting/tailoring.dm:150
     public datum_crafting_recipe_grass_gunsheath()
     {
-        name = "Gun Powered Grass Sabre Sheath";
+        name = Tt.datum_crafting_recipe_grass_gunsheath.Text;
         result = typeof(obj_item_storage_belt_sheath_grass_sabre_gunpowered);
         time = 150;
         category = "Equipment";
@@ -5025,7 +5026,7 @@ public partial class datum_crafting_recipe_hudsunsec : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:163
     public datum_crafting_recipe_hudsunsec()
     {
-        name = "Security HUDsunglasses";
+        name = Tt.datum_crafting_recipe_hudsunsec.Text;
         result = typeof(obj_item_clothing_glasses_hud_security_sunglasses);
         time = 20;
         category = "Equipment";
@@ -5047,7 +5048,7 @@ public partial class datum_crafting_recipe_hudsunsecremoval : datum_crafting_rec
     // tg: code/datums/components/crafting/tailoring.dm:173
     public datum_crafting_recipe_hudsunsecremoval()
     {
-        name = "Security HUD removal";
+        name = Tt.datum_crafting_recipe_hudsunsecremoval.Text;
         result = typeof(obj_item_clothing_glasses_sunglasses);
         time = 20;
         category = "Equipment";
@@ -5070,7 +5071,7 @@ public partial class datum_crafting_recipe_hudsunmed : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:182
     public datum_crafting_recipe_hudsunmed()
     {
-        name = "Medical HUDsunglasses";
+        name = Tt.datum_crafting_recipe_hudsunmed.Text;
         result = typeof(obj_item_clothing_glasses_hud_health_sunglasses);
         time = 20;
         category = "Equipment";
@@ -5092,7 +5093,7 @@ public partial class datum_crafting_recipe_hudsunmedremoval : datum_crafting_rec
     // tg: code/datums/components/crafting/tailoring.dm:192
     public datum_crafting_recipe_hudsunmedremoval()
     {
-        name = "Medical HUD removal";
+        name = Tt.datum_crafting_recipe_hudsunmedremoval.Text;
         result = typeof(obj_item_clothing_glasses_sunglasses);
         time = 20;
         category = "Equipment";
@@ -5115,7 +5116,7 @@ public partial class datum_crafting_recipe_hudsundiag : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:201
     public datum_crafting_recipe_hudsundiag()
     {
-        name = "Diagnostic HUDsunglasses";
+        name = Tt.datum_crafting_recipe_hudsundiag.Text;
         result = typeof(obj_item_clothing_glasses_hud_diagnostic_sunglasses);
         time = 20;
         category = "Equipment";
@@ -5137,7 +5138,7 @@ public partial class datum_crafting_recipe_hudsundiagremoval : datum_crafting_re
     // tg: code/datums/components/crafting/tailoring.dm:211
     public datum_crafting_recipe_hudsundiagremoval()
     {
-        name = "Diagnostic HUD removal";
+        name = Tt.datum_crafting_recipe_hudsundiagremoval.Text;
         result = typeof(obj_item_clothing_glasses_sunglasses);
         time = 20;
         category = "Equipment";
@@ -5160,7 +5161,7 @@ public partial class datum_crafting_recipe_scienceglasses : datum_crafting_recip
     // tg: code/datums/components/crafting/tailoring.dm:220
     public datum_crafting_recipe_scienceglasses()
     {
-        name = "Science Glasses";
+        name = Tt.datum_crafting_recipe_scienceglasses.Text;
         result = typeof(obj_item_clothing_glasses_sunglasses_chemical);
         time = 20;
         category = "Equipment";
@@ -5182,7 +5183,7 @@ public partial class datum_crafting_recipe_scienceglassesremoval : datum_craftin
     // tg: code/datums/components/crafting/tailoring.dm:230
     public datum_crafting_recipe_scienceglassesremoval()
     {
-        name = "Chemical Scanner removal";
+        name = Tt.datum_crafting_recipe_scienceglassesremoval.Text;
         result = typeof(obj_item_clothing_glasses_sunglasses);
         time = 20;
         category = "Equipment";
@@ -5205,7 +5206,7 @@ public partial class datum_crafting_recipe_ghostsheet : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:239
     public datum_crafting_recipe_ghostsheet()
     {
-        name = "Ghost Sheet";
+        name = Tt.datum_crafting_recipe_ghostsheet.Text;
         result = typeof(obj_item_clothing_suit_costume_ghost_sheet);
         time = 5;
         category = "Clothing";
@@ -5227,7 +5228,7 @@ public partial class datum_crafting_recipe_lizardboots : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:247
     public datum_crafting_recipe_lizardboots()
     {
-        name = "Lizard Skin Boots";
+        name = Tt.datum_crafting_recipe_lizardboots.Text;
         result = typeof(obj_item_clothing_shoes_cowboy_lizard);
         time = 60;
         category = "Clothing";
@@ -5248,7 +5249,7 @@ public partial class datum_crafting_recipe_prisonsuit : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:254
     public datum_crafting_recipe_prisonsuit()
     {
-        name = "Prisoner Uniform (Suit)";
+        name = Tt.datum_crafting_recipe_prisonsuit.Text;
         result = typeof(obj_item_clothing_under_rank_prisoner);
         time = 20;
         category = "Clothing";
@@ -5269,7 +5270,7 @@ public partial class datum_crafting_recipe_prisonskirt : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:261
     public datum_crafting_recipe_prisonskirt()
     {
-        name = "Prisoner Uniform (Skirt)";
+        name = Tt.datum_crafting_recipe_prisonskirt.Text;
         result = typeof(obj_item_clothing_under_rank_prisoner_skirt);
         time = 20;
         category = "Clothing";
@@ -5290,7 +5291,7 @@ public partial class datum_crafting_recipe_prisonshoes : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:268
     public datum_crafting_recipe_prisonshoes()
     {
-        name = "Orange Prison Shoes";
+        name = Tt.datum_crafting_recipe_prisonshoes.Text;
         result = typeof(obj_item_clothing_shoes_sneakers_orange);
         time = 10;
         category = "Clothing";
@@ -5311,7 +5312,7 @@ public partial class datum_crafting_recipe_tv_helmet : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:275
     public datum_crafting_recipe_tv_helmet()
     {
-        name = "Television Helmet";
+        name = Tt.datum_crafting_recipe_tv_helmet.Text;
         result = typeof(obj_item_clothing_head_costume_tv_head);
         time = 20;
         category = "Clothing";
@@ -5333,7 +5334,7 @@ public partial class datum_crafting_recipe_lizardhat : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:283
     public datum_crafting_recipe_lizardhat()
     {
-        name = "Lizard Cloche Hat";
+        name = Tt.datum_crafting_recipe_lizardhat.Text;
         result = typeof(obj_item_clothing_head_costume_lizard);
         time = 10;
         category = "Clothing";
@@ -5354,7 +5355,7 @@ public partial class datum_crafting_recipe_lizardhat_alternate : datum_crafting_
     // tg: code/datums/components/crafting/tailoring.dm:290
     public datum_crafting_recipe_lizardhat_alternate()
     {
-        name = "Lizard Cloche Hat";
+        name = Tt.datum_crafting_recipe_lizardhat_alternate.Text;
         result = typeof(obj_item_clothing_head_costume_lizard);
         time = 10;
         category = "Clothing";
@@ -5375,7 +5376,7 @@ public partial class datum_crafting_recipe_kittyears : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:297
     public datum_crafting_recipe_kittyears()
     {
-        name = "Kitty Ears";
+        name = Tt.datum_crafting_recipe_kittyears.Text;
         result = typeof(obj_item_clothing_head_costume_kitty_genuine);
         time = 10;
         category = "Clothing";
@@ -5396,7 +5397,7 @@ public partial class datum_crafting_recipe_bonearmor : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:307
     public datum_crafting_recipe_bonearmor()
     {
-        name = "Bone Armor";
+        name = Tt.datum_crafting_recipe_bonearmor.Text;
         result = typeof(obj_item_clothing_suit_armor_bone);
         time = 30;
         category = "Clothing";
@@ -5417,7 +5418,7 @@ public partial class datum_crafting_recipe_bonetalisman : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:317
     public datum_crafting_recipe_bonetalisman()
     {
-        name = "Bone Talisman";
+        name = Tt.datum_crafting_recipe_bonetalisman.Text;
         result = typeof(obj_item_clothing_accessory_talisman);
         time = 20;
         category = "Clothing";
@@ -5438,7 +5439,7 @@ public partial class datum_crafting_recipe_bonecodpiece : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:327
     public datum_crafting_recipe_bonecodpiece()
     {
-        name = "Skull Codpiece";
+        name = Tt.datum_crafting_recipe_bonecodpiece.Text;
         result = typeof(obj_item_clothing_accessory_skullcodpiece);
         time = 20;
         category = "Clothing";
@@ -5459,7 +5460,7 @@ public partial class datum_crafting_recipe_skilt : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:337
     public datum_crafting_recipe_skilt()
     {
-        name = "Sinew Kilt";
+        name = Tt.datum_crafting_recipe_skilt.Text;
         result = typeof(obj_item_clothing_accessory_skilt);
         time = 20;
         category = "Clothing";
@@ -5480,7 +5481,7 @@ public partial class datum_crafting_recipe_wreath : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:347
     public datum_crafting_recipe_wreath()
     {
-        name = "Watcher Wreath";
+        name = Tt.datum_crafting_recipe_wreath.Text;
         result = typeof(obj_item_clothing_neck_wreath);
         time = 20;
         category = "Clothing";
@@ -5501,7 +5502,7 @@ public partial class datum_crafting_recipe_icewreath : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:358
     public datum_crafting_recipe_icewreath()
     {
-        name = "Icewing Wreath";
+        name = Tt.datum_crafting_recipe_icewreath.Text;
         result = typeof(obj_item_clothing_neck_wreath_icewing);
         time = 20;
         category = "Clothing";
@@ -5522,7 +5523,7 @@ public partial class datum_crafting_recipe_magmawing : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:369
     public datum_crafting_recipe_magmawing()
     {
-        name = "Magmawing Wreath";
+        name = Tt.datum_crafting_recipe_magmawing.Text;
         result = typeof(obj_item_clothing_neck_wreath_magmawing);
         time = 20;
         category = "Clothing";
@@ -5543,7 +5544,7 @@ public partial class datum_crafting_recipe_bracers : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:380
     public datum_crafting_recipe_bracers()
     {
-        name = "Bone Bracers";
+        name = Tt.datum_crafting_recipe_bracers.Text;
         result = typeof(obj_item_clothing_gloves_bracer);
         time = 20;
         category = "Clothing";
@@ -5564,7 +5565,7 @@ public partial class datum_crafting_recipe_skullhelm : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:390
     public datum_crafting_recipe_skullhelm()
     {
-        name = "Skull Helmet";
+        name = Tt.datum_crafting_recipe_skullhelm.Text;
         result = typeof(obj_item_clothing_head_helmet_skull);
         time = 30;
         category = "Clothing";
@@ -5585,7 +5586,7 @@ public partial class datum_crafting_recipe_goliathcloak : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:397
     public datum_crafting_recipe_goliathcloak()
     {
-        name = "Goliath Cloak";
+        name = Tt.datum_crafting_recipe_goliathcloak.Text;
         result = typeof(obj_item_clothing_suit_hooded_cloak_goliath);
         time = 50;
         category = "Clothing";
@@ -5606,7 +5607,7 @@ public partial class datum_crafting_recipe_drakecloak : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:407
     public datum_crafting_recipe_drakecloak()
     {
-        name = "Ash Drake Armour";
+        name = Tt.datum_crafting_recipe_drakecloak.Text;
         result = typeof(obj_item_clothing_suit_hooded_cloak_drake);
         time = 40;
         category = "Clothing";
@@ -5627,7 +5628,7 @@ public partial class datum_crafting_recipe_drakeremains : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:417
     public datum_crafting_recipe_drakeremains()
     {
-        name = "Drake Remains";
+        name = Tt.datum_crafting_recipe_drakeremains.Text;
         result = typeof(obj_item_drake_remains);
         time = 10;
         category = "Clothing";
@@ -5648,7 +5649,7 @@ public partial class datum_crafting_recipe_godslayer : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:427
     public datum_crafting_recipe_godslayer()
     {
-        name = "Godslayer Armour";
+        name = Tt.datum_crafting_recipe_godslayer.Text;
         result = typeof(obj_item_clothing_suit_hooded_cloak_godslayer);
         time = 60;
         category = "Clothing";
@@ -5669,7 +5670,7 @@ public partial class datum_crafting_recipe_mummy : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:438
     public datum_crafting_recipe_mummy()
     {
-        name = "Mummification Bandages (Mask)";
+        name = Tt.datum_crafting_recipe_mummy.Text;
         result = typeof(obj_item_clothing_mask_mummy);
         time = 10;
         category = "Clothing";
@@ -5691,7 +5692,7 @@ public partial class datum_crafting_recipe_mummy_body : datum_crafting_recipe_mu
     // tg: code/datums/components/crafting/tailoring.dm:446
     public datum_crafting_recipe_mummy_body()
     {
-        name = "Mummification Bandages (Body)";
+        name = Tt.datum_crafting_recipe_mummy_body.Text;
         result = typeof(obj_item_clothing_under_costume_mummy);
     }
 
@@ -5710,7 +5711,7 @@ public partial class datum_crafting_recipe_chaplain_hood : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:451
     public datum_crafting_recipe_chaplain_hood()
     {
-        name = "Follower Hoodie";
+        name = Tt.datum_crafting_recipe_chaplain_hood.Text;
         result = typeof(obj_item_clothing_suit_hooded_chaplain_hoodie);
         time = 10;
         category = "Clothing";
@@ -5733,7 +5734,7 @@ public partial class datum_crafting_recipe_flower_garland : datum_crafting_recip
     // tg: code/datums/components/crafting/tailoring.dm:463
     public datum_crafting_recipe_flower_garland()
     {
-        name = "Flower Garland";
+        name = Tt.datum_crafting_recipe_flower_garland.Text;
         result = typeof(obj_item_clothing_head_costume_garland);
         time = 10;
         category = "Clothing";
@@ -5754,7 +5755,7 @@ public partial class datum_crafting_recipe_poppy_crown : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:474
     public datum_crafting_recipe_poppy_crown()
     {
-        name = "Poppy Crown";
+        name = Tt.datum_crafting_recipe_poppy_crown.Text;
         result = typeof(obj_item_clothing_head_costume_garland_poppy);
         time = 10;
         category = "Clothing";
@@ -5775,7 +5776,7 @@ public partial class datum_crafting_recipe_lily_crown : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:484
     public datum_crafting_recipe_lily_crown()
     {
-        name = "Lily Crown";
+        name = Tt.datum_crafting_recipe_lily_crown.Text;
         result = typeof(obj_item_clothing_head_costume_garland_lily);
         time = 10;
         category = "Clothing";
@@ -5796,7 +5797,7 @@ public partial class datum_crafting_recipe_sunflower_crown : datum_crafting_reci
     // tg: code/datums/components/crafting/tailoring.dm:494
     public datum_crafting_recipe_sunflower_crown()
     {
-        name = "Sunflower Crown";
+        name = Tt.datum_crafting_recipe_sunflower_crown.Text;
         result = typeof(obj_item_clothing_head_costume_garland_sunflower);
         time = 10;
         category = "Clothing";
@@ -5817,7 +5818,7 @@ public partial class datum_crafting_recipe_rainbow_bunch_crown : datum_crafting_
     // tg: code/datums/components/crafting/tailoring.dm:504
     public datum_crafting_recipe_rainbow_bunch_crown()
     {
-        name = "Rainbow Flower Crown";
+        name = Tt.datum_crafting_recipe_rainbow_bunch_crown.Text;
         result = typeof(obj_item_clothing_head_costume_garland_rainbowbunch);
         time = 10;
         category = "Clothing";
@@ -5838,7 +5839,7 @@ public partial class datum_crafting_recipe_pillow_suit : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:514
     public datum_crafting_recipe_pillow_suit()
     {
-        name = "pillow suit";
+        name = Tt.datum_crafting_recipe_pillow_suit.Text;
         result = typeof(obj_item_clothing_suit_pillow_suit);
         time = 20;
         category = "Clothing";
@@ -5859,7 +5860,7 @@ public partial class datum_crafting_recipe_pillow_hood : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:524
     public datum_crafting_recipe_pillow_hood()
     {
-        name = "pillow hood";
+        name = Tt.datum_crafting_recipe_pillow_hood.Text;
         result = typeof(obj_item_clothing_head_pillow_hood);
         time = 20;
         category = "Clothing";
@@ -5881,7 +5882,7 @@ public partial class datum_crafting_recipe_shark_costume : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:535
     public datum_crafting_recipe_shark_costume()
     {
-        name = "shark costume";
+        name = Tt.datum_crafting_recipe_shark_costume.Text;
         result = typeof(obj_item_clothing_suit_hooded_shark_costume);
         time = 20;
         category = "Clothing";
@@ -5902,7 +5903,7 @@ public partial class datum_crafting_recipe_shork_costume : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:545
     public datum_crafting_recipe_shork_costume()
     {
-        name = "shork costume";
+        name = Tt.datum_crafting_recipe_shork_costume.Text;
         result = typeof(obj_item_clothing_suit_hooded_shork_costume);
         time = 20;
         category = "Clothing";
@@ -5924,7 +5925,7 @@ public partial class datum_crafting_recipe_sturdy_shako : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:556
     public datum_crafting_recipe_sturdy_shako()
     {
-        name = "Sturdy Shako";
+        name = Tt.datum_crafting_recipe_sturdy_shako.Text;
         result = typeof(obj_item_clothing_head_hats_hos_shako);
         time = 50;
         category = "Clothing";
@@ -5946,7 +5947,7 @@ public partial class datum_crafting_recipe_atmospherics_gas_mask : datum_craftin
     // tg: code/datums/components/crafting/tailoring.dm:569
     public datum_crafting_recipe_atmospherics_gas_mask()
     {
-        name = "atmospherics gas mask";
+        name = Tt.datum_crafting_recipe_atmospherics_gas_mask.Text;
         result = typeof(obj_item_clothing_mask_gas_atmos);
         time = 80;
         crafting_flags = 288;
@@ -5969,7 +5970,7 @@ public partial class datum_crafting_recipe_paper_hat : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:582
     public datum_crafting_recipe_paper_hat()
     {
-        name = "Paper Hat";
+        name = Tt.datum_crafting_recipe_paper_hat.Text;
         result = typeof(obj_item_clothing_head_costume_paper_hat);
         time = 50;
         category = "Clothing";
@@ -5990,7 +5991,7 @@ public partial class datum_crafting_recipe_biohood_sec : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:591
     public datum_crafting_recipe_biohood_sec()
     {
-        name = "security biohood";
+        name = Tt.datum_crafting_recipe_biohood_sec.Text;
         result = typeof(obj_item_clothing_head_bio_hood_security);
         time = 20;
         category = "Clothing";
@@ -6011,7 +6012,7 @@ public partial class datum_crafting_recipe_biosuit_sec : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:601
     public datum_crafting_recipe_biosuit_sec()
     {
-        name = "security biosuit";
+        name = Tt.datum_crafting_recipe_biosuit_sec.Text;
         result = typeof(obj_item_clothing_suit_bio_suit_security);
         time = 20;
         category = "Clothing";
@@ -6092,7 +6093,7 @@ public partial class datum_crafting_recipe_press_armor : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:644
     public datum_crafting_recipe_press_armor()
     {
-        name = "press armor vest";
+        name = Tt.datum_crafting_recipe_press_armor.Text;
         result = typeof(obj_item_clothing_suit_armor_vest_press);
         time = 20;
         category = "Clothing";
@@ -6114,7 +6115,7 @@ public partial class datum_crafting_recipe_press_helmet : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:654
     public datum_crafting_recipe_press_helmet()
     {
-        name = "press helmet vest";
+        name = Tt.datum_crafting_recipe_press_helmet.Text;
         result = typeof(obj_item_clothing_head_helmet_press);
         time = 20;
         category = "Clothing";
@@ -6136,7 +6137,7 @@ public partial class datum_crafting_recipe_press_vest : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:664
     public datum_crafting_recipe_press_vest()
     {
-        name = "press vest";
+        name = Tt.datum_crafting_recipe_press_vest.Text;
         result = typeof(obj_item_clothing_suit_hazardvest_press);
         time = 20;
         category = "Clothing";
@@ -6158,7 +6159,7 @@ public partial class datum_crafting_recipe_press_fedora : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:674
     public datum_crafting_recipe_press_fedora()
     {
-        name = "press fedora";
+        name = Tt.datum_crafting_recipe_press_fedora.Text;
         result = typeof(obj_item_clothing_head_fedora_beige_press);
         time = 20;
         category = "Clothing";
@@ -6180,7 +6181,7 @@ public partial class datum_crafting_recipe_jonkler : datum_crafting_recipe
     // tg: code/datums/components/crafting/tailoring.dm:684
     public datum_crafting_recipe_jonkler()
     {
-        name = "gamer's wig and mask";
+        name = Tt.datum_crafting_recipe_jonkler.Text;
         result = typeof(obj_item_clothing_mask_gas_jonkler);
         time = 100;
         category = "Clothing";
@@ -6202,7 +6203,7 @@ public partial class datum_crafting_recipe_blackcarpet : datum_crafting_recipe
     // tg: code/datums/components/crafting/tiles.dm:2
     public datum_crafting_recipe_blackcarpet()
     {
-        name = "Black Carpet";
+        name = Tt.datum_crafting_recipe_blackcarpet.Text;
         result = typeof(obj_item_stack_tile_carpet_black);
         result_amount = 50;
         category = "Tiles";
@@ -6223,7 +6224,7 @@ public partial class datum_crafting_recipe_wired_glass : datum_crafting_recipe
     // tg: code/datums/components/crafting/tiles.dm:12
     public datum_crafting_recipe_wired_glass()
     {
-        name = "Wired Glass Tile";
+        name = Tt.datum_crafting_recipe_wired_glass.Text;
         result = typeof(obj_item_stack_tile_light);
         category = "Tiles";
     }
@@ -6243,7 +6244,7 @@ public partial class datum_crafting_recipe_circuit : datum_crafting_recipe
     // tg: code/datums/components/crafting/tiles.dm:22
     public datum_crafting_recipe_circuit()
     {
-        name = "Circuit Tile";
+        name = Tt.datum_crafting_recipe_circuit.Text;
         result = typeof(obj_item_stack_tile_circuit);
         category = "Tiles";
     }
@@ -6263,7 +6264,7 @@ public partial class datum_crafting_recipe_goliath : datum_crafting_recipe
     // tg: code/datums/components/crafting/tiles.dm:32
     public datum_crafting_recipe_goliath()
     {
-        name = "Goliath Carpet";
+        name = Tt.datum_crafting_recipe_goliath.Text;
         result = typeof(obj_item_stack_tile_carpet_goliath);
         result_amount = 4;
     }
@@ -6283,7 +6284,7 @@ public partial class datum_crafting_recipe_stained_glass_red : datum_crafting_re
     // tg: code/datums/components/crafting/tiles.dm:41
     public datum_crafting_recipe_stained_glass_red()
     {
-        name = "Red Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_red.Text;
         result = typeof(obj_item_stack_tile_stained_glass_red);
         result_amount = 40;
         category = "Tiles";
@@ -6304,7 +6305,7 @@ public partial class datum_crafting_recipe_stained_glass_orange : datum_crafting
     // tg: code/datums/components/crafting/tiles.dm:52
     public datum_crafting_recipe_stained_glass_orange()
     {
-        name = "Orange Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_orange.Text;
         result = typeof(obj_item_stack_tile_stained_glass_orange);
         result_amount = 40;
         category = "Tiles";
@@ -6325,7 +6326,7 @@ public partial class datum_crafting_recipe_stained_glass_yellow : datum_crafting
     // tg: code/datums/components/crafting/tiles.dm:63
     public datum_crafting_recipe_stained_glass_yellow()
     {
-        name = "Yellow Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_yellow.Text;
         result = typeof(obj_item_stack_tile_stained_glass_yellow);
         result_amount = 40;
         category = "Tiles";
@@ -6346,7 +6347,7 @@ public partial class datum_crafting_recipe_stained_glass_green : datum_crafting_
     // tg: code/datums/components/crafting/tiles.dm:74
     public datum_crafting_recipe_stained_glass_green()
     {
-        name = "Green Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_green.Text;
         result = typeof(obj_item_stack_tile_stained_glass_green);
         result_amount = 40;
         category = "Tiles";
@@ -6367,7 +6368,7 @@ public partial class datum_crafting_recipe_stained_glass_blue : datum_crafting_r
     // tg: code/datums/components/crafting/tiles.dm:85
     public datum_crafting_recipe_stained_glass_blue()
     {
-        name = "Blue Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_blue.Text;
         result = typeof(obj_item_stack_tile_stained_glass_blue);
         result_amount = 40;
         category = "Tiles";
@@ -6388,7 +6389,7 @@ public partial class datum_crafting_recipe_stained_glass_purple : datum_crafting
     // tg: code/datums/components/crafting/tiles.dm:96
     public datum_crafting_recipe_stained_glass_purple()
     {
-        name = "Purple Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_purple.Text;
         result = typeof(obj_item_stack_tile_stained_glass_purple);
         result_amount = 40;
         category = "Tiles";
@@ -6409,7 +6410,7 @@ public partial class datum_crafting_recipe_stained_glass_white : datum_crafting_
     // tg: code/datums/components/crafting/tiles.dm:107
     public datum_crafting_recipe_stained_glass_white()
     {
-        name = "White Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_white.Text;
         result = typeof(obj_item_stack_tile_stained_glass_white);
         result_amount = 40;
         category = "Tiles";
@@ -6430,7 +6431,7 @@ public partial class datum_crafting_recipe_stained_glass_black : datum_crafting_
     // tg: code/datums/components/crafting/tiles.dm:118
     public datum_crafting_recipe_stained_glass_black()
     {
-        name = "Black Stained Glass";
+        name = Tt.datum_crafting_recipe_stained_glass_black.Text;
         result = typeof(obj_item_stack_tile_stained_glass_black);
         result_amount = 40;
         category = "Tiles";
@@ -6451,7 +6452,7 @@ public partial class datum_crafting_recipe_gold_horn : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:2
     public datum_crafting_recipe_gold_horn()
     {
-        name = "Golden Bike Horn";
+        name = Tt.datum_crafting_recipe_gold_horn.Text;
         result = typeof(obj_item_bikehorn_golden);
         time = 20;
         category = "Tools";
@@ -6472,7 +6473,7 @@ public partial class datum_crafting_recipe_bonfire : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:12
     public datum_crafting_recipe_bonfire()
     {
-        name = "Bonfire";
+        name = Tt.datum_crafting_recipe_bonfire.Text;
         time = 60;
         result = typeof(obj_structure_bonfire);
         category = "Tools";
@@ -6496,7 +6497,7 @@ public partial class datum_crafting_recipe_boneshovel : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:22
     public datum_crafting_recipe_boneshovel()
     {
-        name = "Serrated Bone Shovel";
+        name = Tt.datum_crafting_recipe_boneshovel.Text;
         result = typeof(obj_item_shovel_serrated);
         category = "Tools";
         crafting_flags = 33;
@@ -6517,7 +6518,7 @@ public partial class datum_crafting_recipe_lasso : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:33
     public datum_crafting_recipe_lasso()
     {
-        name = "Bone Lasso";
+        name = Tt.datum_crafting_recipe_lasso.Text;
         result = typeof(obj_item_key_lasso);
         category = "Tools";
     }
@@ -6537,7 +6538,7 @@ public partial class datum_crafting_recipe_ipickaxe : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:42
     public datum_crafting_recipe_ipickaxe()
     {
-        name = "Improvised Pickaxe";
+        name = Tt.datum_crafting_recipe_ipickaxe.Text;
         result = typeof(obj_item_pickaxe_improvised);
         category = "Tools";
     }
@@ -6557,7 +6558,7 @@ public partial class datum_crafting_recipe_bandage : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:52
     public datum_crafting_recipe_bandage()
     {
-        name = "Makeshift Bandage";
+        name = Tt.datum_crafting_recipe_bandage.Text;
         result = typeof(obj_item_stack_medical_bandage_makeshift);
         category = "Tools";
     }
@@ -6577,7 +6578,7 @@ public partial class datum_crafting_recipe_bone_rod : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:61
     public datum_crafting_recipe_bone_rod()
     {
-        name = "Bone Fishing Rod";
+        name = Tt.datum_crafting_recipe_bone_rod.Text;
         result = typeof(obj_item_fishing_rod_bone);
         time = 50;
         category = "Tools";
@@ -6598,7 +6599,7 @@ public partial class datum_crafting_recipe_sinew_line : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:70
     public datum_crafting_recipe_sinew_line()
     {
-        name = "Sinew Fishing Line Reel";
+        name = Tt.datum_crafting_recipe_sinew_line.Text;
         result = typeof(obj_item_fishing_line_sinew);
         time = 20;
         category = "Tools";
@@ -6619,7 +6620,7 @@ public partial class datum_crafting_recipe_bone_hook : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:77
     public datum_crafting_recipe_bone_hook()
     {
-        name = "Goliath Bone Hook";
+        name = Tt.datum_crafting_recipe_bone_hook.Text;
         result = typeof(obj_item_fishing_hook_bone);
         time = 20;
         category = "Tools";
@@ -6640,7 +6641,7 @@ public partial class datum_crafting_recipe_shuttle_blueprints
     // tg: code/datums/components/crafting/tools.dm:84
     public datum_crafting_recipe_shuttle_blueprints()
     {
-        name = "Crude Shuttle Blueprints";
+        name = Tt.datum_crafting_recipe_shuttle_blueprints.Text;
         result = typeof(obj_item_shuttle_blueprints_crude);
         time = 100;
         category = "Tools";
@@ -6664,7 +6665,7 @@ public partial class datum_crafting_recipe_makeshift_radio_jammer : datum_crafti
     // tg: code/datums/components/crafting/tools.dm:113
     public datum_crafting_recipe_makeshift_radio_jammer()
     {
-        name = "Makeshift Radio Jammer";
+        name = Tt.datum_crafting_recipe_makeshift_radio_jammer.Text;
         result = typeof(obj_item_jammer_makeshift);
         category = "Tools";
     }
@@ -6684,8 +6685,8 @@ public partial class datum_crafting_recipe_jaws_of_recovery
     // tg: code/datums/components/crafting/tools.dm:123
     public datum_crafting_recipe_jaws_of_recovery()
     {
-        name = "Modified Jaws of Recovery";
-        desc = "This one acts like regular jaws of life, letting you pry any door and doesn't announce doors you're prying open.";
+        name = Tt.datum_crafting_recipe_jaws_of_recovery.Text;
+        desc = Tt.datum_crafting_recipe_jaws_of_recovery__desc.Text;
         time = 100;
         result = typeof(obj_item_crowbar_power_paramedic_silent);
         category = "Tools";
@@ -6707,7 +6708,7 @@ public partial class datum_crafting_recipe_lantern : datum_crafting_recipe
     // tg: code/datums/components/crafting/tools.dm:139
     public datum_crafting_recipe_lantern()
     {
-        name = "Lantern";
+        name = Tt.datum_crafting_recipe_lantern.Text;
         result = typeof(obj_item_flashlight_lantern);
         crafting_flags = 256;
         category = "Tools";
@@ -6729,7 +6730,7 @@ public partial class datum_crafting_recipe_meteorslug : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:2
     public datum_crafting_recipe_meteorslug()
     {
-        name = "Meteorslug Shell";
+        name = Tt.datum_crafting_recipe_meteorslug.Text;
         result = typeof(obj_item_ammo_casing_shotgun_meteorslug);
         time = 5;
         category = "Weapon Ammo";
@@ -6751,7 +6752,7 @@ public partial class datum_crafting_recipe_paperball : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:16
     public datum_crafting_recipe_paperball()
     {
-        name = "Paper Ball";
+        name = Tt.datum_crafting_recipe_paperball.Text;
         result = typeof(obj_item_ammo_casing_rebar_paperball);
         time = 1;
         category = "Weapon Ammo";
@@ -6772,7 +6773,7 @@ public partial class datum_crafting_recipe_rebarsyndie : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:25
     public datum_crafting_recipe_rebarsyndie()
     {
-        name = "jagged iron rod";
+        name = Tt.datum_crafting_recipe_rebarsyndie.Text;
         result = typeof(obj_item_ammo_casing_rebar_syndie);
         result_amount = 2;
         time = 1;
@@ -6796,7 +6797,7 @@ public partial class datum_crafting_recipe_healium_bolt : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:37
     public datum_crafting_recipe_healium_bolt()
     {
-        name = "healium crystal crossbow bolt";
+        name = Tt.datum_crafting_recipe_healium_bolt.Text;
         result = typeof(obj_item_ammo_casing_rebar_healium);
         time = 1;
         category = "Weapon Ammo";
@@ -6818,7 +6819,7 @@ public partial class datum_crafting_recipe_pulseslug : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:47
     public datum_crafting_recipe_pulseslug()
     {
-        name = "Pulse Slug Shell";
+        name = Tt.datum_crafting_recipe_pulseslug.Text;
         result = typeof(obj_item_ammo_casing_shotgun_pulseslug);
         time = 5;
         category = "Weapon Ammo";
@@ -6840,7 +6841,7 @@ public partial class datum_crafting_recipe_dragonsbreath : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:59
     public datum_crafting_recipe_dragonsbreath()
     {
-        name = "Dragonsbreath Shell";
+        name = Tt.datum_crafting_recipe_dragonsbreath.Text;
         result = typeof(obj_item_ammo_casing_shotgun_dragonsbreath);
         time = 5;
         category = "Weapon Ammo";
@@ -6862,7 +6863,7 @@ public partial class datum_crafting_recipe_frag12 : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:70
     public datum_crafting_recipe_frag12()
     {
-        name = "FRAG-12 Slug Shell";
+        name = Tt.datum_crafting_recipe_frag12.Text;
         result = typeof(obj_item_ammo_casing_shotgun_frag12);
         time = 5;
         category = "Weapon Ammo";
@@ -6884,7 +6885,7 @@ public partial class datum_crafting_recipe_ionslug : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:82
     public datum_crafting_recipe_ionslug()
     {
-        name = "Ion Scatter Shell";
+        name = Tt.datum_crafting_recipe_ionslug.Text;
         result = typeof(obj_item_ammo_casing_shotgun_ion);
         time = 5;
         category = "Weapon Ammo";
@@ -6906,7 +6907,7 @@ public partial class datum_crafting_recipe_improvisedslug : datum_crafting_recip
     // tg: code/datums/components/crafting/weapon_ammo.dm:94
     public datum_crafting_recipe_improvisedslug()
     {
-        name = "Junk Shell";
+        name = Tt.datum_crafting_recipe_improvisedslug.Text;
         result = typeof(obj_effect_spawner_random_junk_shell);
         time = 12;
         category = "Weapon Ammo";
@@ -6929,7 +6930,7 @@ public partial class datum_crafting_recipe_trashball : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:108
     public datum_crafting_recipe_trashball()
     {
-        name = "Trashball";
+        name = Tt.datum_crafting_recipe_trashball.Text;
         result = typeof(obj_item_stack_cannonball_trashball);
         category = "Weapon Ammo";
         crafting_flags = 33;
@@ -6951,7 +6952,7 @@ public partial class datum_crafting_recipe_arrow : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:119
     public datum_crafting_recipe_arrow()
     {
-        name = "Arrow";
+        name = Tt.datum_crafting_recipe_arrow.Text;
         result = typeof(obj_item_ammo_casing_arrow);
         time = 50;
         category = "Weapon Ammo";
@@ -6974,7 +6975,7 @@ public partial class datum_crafting_recipe_sticky_arrow : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:134
     public datum_crafting_recipe_sticky_arrow()
     {
-        name = "Sticky arrow";
+        name = Tt.datum_crafting_recipe_sticky_arrow.Text;
         result = typeof(obj_item_ammo_casing_arrow_sticky);
         time = 50;
         category = "Weapon Ammo";
@@ -6996,7 +6997,7 @@ public partial class datum_crafting_recipe_poison_arrow : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:145
     public datum_crafting_recipe_poison_arrow()
     {
-        name = "Poison arrow";
+        name = Tt.datum_crafting_recipe_poison_arrow.Text;
         result = typeof(obj_item_ammo_casing_arrow_poison);
         time = 50;
         category = "Weapon Ammo";
@@ -7018,7 +7019,7 @@ public partial class datum_crafting_recipe_plastic_arrow : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:156
     public datum_crafting_recipe_plastic_arrow()
     {
-        name = "Plastic Arrow";
+        name = Tt.datum_crafting_recipe_plastic_arrow.Text;
         result = typeof(obj_item_ammo_casing_arrow_plastic);
         time = 50;
         category = "Weapon Ammo";
@@ -7041,7 +7042,7 @@ public partial class datum_crafting_recipe_holy_arrow : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:170
     public datum_crafting_recipe_holy_arrow()
     {
-        name = "Holy Arrow";
+        name = Tt.datum_crafting_recipe_holy_arrow.Text;
         result = typeof(obj_item_ammo_casing_arrow_holy);
         time = 50;
         category = "Weapon Ammo";
@@ -7064,7 +7065,7 @@ public partial class datum_crafting_recipe_ashen_arrow : datum_crafting_recipe
     // tg: code/datums/components/crafting/weapon_ammo.dm:184
     public datum_crafting_recipe_ashen_arrow()
     {
-        name = "Ashen Arrow";
+        name = Tt.datum_crafting_recipe_ashen_arrow.Text;
         result = typeof(obj_item_ammo_casing_arrow_ashen);
         time = 50;
         category = "Weapon Ammo";
@@ -7085,7 +7086,7 @@ public partial class datum_crafting_recipe_iv_drip : datum_crafting_recipe
     // tg: code/game/machinery/iv_drip.dm:421
     public datum_crafting_recipe_iv_drip()
     {
-        name = "IV drip";
+        name = Tt.datum_crafting_recipe_iv_drip.Text;
         result = typeof(obj_machinery_iv_drip);
         time = 30;
         category = "Chemistry";
@@ -7107,7 +7108,7 @@ public partial class datum_crafting_recipe_airhorn : datum_crafting_recipe
     // tg: code/game/objects/items/clown_items.dm:244
     public datum_crafting_recipe_airhorn()
     {
-        name = "Air Horn";
+        name = Tt.datum_crafting_recipe_airhorn.Text;
         result = typeof(obj_item_bikehorn_airhorn);
         category = "Entertainment";
     }
@@ -7127,7 +7128,7 @@ public partial class datum_crafting_recipe_security_banner : datum_crafting_reci
     // tg: code/game/objects/items/religion.dm:100
     public datum_crafting_recipe_security_banner()
     {
-        name = "Securistan Banner";
+        name = Tt.datum_crafting_recipe_security_banner.Text;
         result = typeof(obj_item_banner_security_mundane);
         time = 40;
         category = "Misc";
@@ -7148,7 +7149,7 @@ public partial class datum_crafting_recipe_medical_banner : datum_crafting_recip
     // tg: code/game/objects/items/religion.dm:125
     public datum_crafting_recipe_medical_banner()
     {
-        name = "Meditopia Banner";
+        name = Tt.datum_crafting_recipe_medical_banner.Text;
         result = typeof(obj_item_banner_medical_mundane);
         time = 40;
         category = "Misc";
@@ -7169,7 +7170,7 @@ public partial class datum_crafting_recipe_science_banner : datum_crafting_recip
     // tg: code/game/objects/items/religion.dm:158
     public datum_crafting_recipe_science_banner()
     {
-        name = "Sciencia Banner";
+        name = Tt.datum_crafting_recipe_science_banner.Text;
         result = typeof(obj_item_banner_science_mundane);
         time = 40;
         category = "Misc";
@@ -7190,7 +7191,7 @@ public partial class datum_crafting_recipe_cargo_banner : datum_crafting_recipe
     // tg: code/game/objects/items/religion.dm:180
     public datum_crafting_recipe_cargo_banner()
     {
-        name = "Cargonia Banner";
+        name = Tt.datum_crafting_recipe_cargo_banner.Text;
         result = typeof(obj_item_banner_cargo_mundane);
         time = 40;
         category = "Misc";
@@ -7211,7 +7212,7 @@ public partial class datum_crafting_recipe_engineering_banner : datum_crafting_r
     // tg: code/game/objects/items/religion.dm:205
     public datum_crafting_recipe_engineering_banner()
     {
-        name = "Engitopia Banner";
+        name = Tt.datum_crafting_recipe_engineering_banner.Text;
         result = typeof(obj_item_banner_engineering_mundane);
         time = 40;
         category = "Misc";
@@ -7232,7 +7233,7 @@ public partial class datum_crafting_recipe_command_banner : datum_crafting_recip
     // tg: code/game/objects/items/religion.dm:229
     public datum_crafting_recipe_command_banner()
     {
-        name = "Command Banner";
+        name = Tt.datum_crafting_recipe_command_banner.Text;
         result = typeof(obj_item_banner_command_mundane);
         time = 40;
         category = "Misc";
@@ -7253,7 +7254,7 @@ public partial class datum_crafting_recipe_picket_sign : datum_crafting_recipe
     // tg: code/game/objects/items/signs.dm:70
     public datum_crafting_recipe_picket_sign()
     {
-        name = "Picket Sign";
+        name = Tt.datum_crafting_recipe_picket_sign.Text;
         result = typeof(obj_item_picket_sign);
         time = 80;
         category = "Entertainment";
@@ -7274,7 +7275,7 @@ public partial class datum_crafting_recipe_tripwire_cable : datum_crafting_recip
     // tg: code/game/objects/structures/tripwire.dm:339
     public datum_crafting_recipe_tripwire_cable()
     {
-        name = "Tripwire Cable";
+        name = Tt.datum_crafting_recipe_tripwire_cable.Text;
         result = typeof(obj_item_tripwire_cable);
         time = 100;
         category = "Misc";
@@ -7296,7 +7297,7 @@ public partial class datum_crafting_recipe_basketball_hoop : datum_crafting_reci
     // tg: code/modules/basketball/hoop.dm:4
     public datum_crafting_recipe_basketball_hoop()
     {
-        name = "Basketball Hoop";
+        name = Tt.datum_crafting_recipe_basketball_hoop.Text;
         result = typeof(obj_structure_hoop);
         time = 100;
         category = "Structures";
@@ -7317,7 +7318,7 @@ public partial class datum_crafting_recipe_lizardwine : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:6
     public datum_crafting_recipe_lizardwine()
     {
-        name = "Lizard Wine";
+        name = Tt.datum_crafting_recipe_lizardwine.Text;
         time = 40;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_lizardwine);
         category = "Drinks";
@@ -7339,7 +7340,7 @@ public partial class datum_crafting_recipe_moonshinejug : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:17
     public datum_crafting_recipe_moonshinejug()
     {
-        name = "Moonshine Jug";
+        name = Tt.datum_crafting_recipe_moonshinejug.Text;
         time = 30;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_moonshine);
         category = "Drinks";
@@ -7360,7 +7361,7 @@ public partial class datum_crafting_recipe_hoochbottle : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:27
     public datum_crafting_recipe_hoochbottle()
     {
-        name = "Hooch Bottle";
+        name = Tt.datum_crafting_recipe_hoochbottle.Text;
         time = 30;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_hooch);
         category = "Drinks";
@@ -7382,7 +7383,7 @@ public partial class datum_crafting_recipe_blazaambottle : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:39
     public datum_crafting_recipe_blazaambottle()
     {
-        name = "Blazaam Bottle";
+        name = Tt.datum_crafting_recipe_blazaambottle.Text;
         time = 20;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_blazaam);
         category = "Drinks";
@@ -7403,7 +7404,7 @@ public partial class datum_crafting_recipe_champagnebottle : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:49
     public datum_crafting_recipe_champagnebottle()
     {
-        name = "Champagne Bottle";
+        name = Tt.datum_crafting_recipe_champagnebottle.Text;
         time = 30;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_champagne);
         category = "Drinks";
@@ -7424,7 +7425,7 @@ public partial class datum_crafting_recipe_trappistbottle : datum_crafting_recip
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:59
     public datum_crafting_recipe_trappistbottle()
     {
-        name = "Trappist Bottle";
+        name = Tt.datum_crafting_recipe_trappistbottle.Text;
         time = 15;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_trappist);
         category = "Drinks";
@@ -7445,7 +7446,7 @@ public partial class datum_crafting_recipe_goldschlagerbottle : datum_crafting_r
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:69
     public datum_crafting_recipe_goldschlagerbottle()
     {
-        name = "Goldschlager Bottle";
+        name = Tt.datum_crafting_recipe_goldschlagerbottle.Text;
         time = 30;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_goldschlager);
         category = "Drinks";
@@ -7466,7 +7467,7 @@ public partial class datum_crafting_recipe_patronbottle : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:79
     public datum_crafting_recipe_patronbottle()
     {
-        name = "Patron Bottle";
+        name = Tt.datum_crafting_recipe_patronbottle.Text;
         time = 30;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_patron);
         category = "Drinks";
@@ -7487,7 +7488,7 @@ public partial class datum_crafting_recipe_holybottle : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:91
     public datum_crafting_recipe_holybottle()
     {
-        name = "Holy Water Flask";
+        name = Tt.datum_crafting_recipe_holybottle.Text;
         time = 30;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_holywater);
         category = "Drinks";
@@ -7508,7 +7509,7 @@ public partial class datum_crafting_recipe_nothingbottle : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:103
     public datum_crafting_recipe_nothingbottle()
     {
-        name = "Nothing Bottle";
+        name = Tt.datum_crafting_recipe_nothingbottle.Text;
         time = 30;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_bottleofnothing);
         category = "Drinks";
@@ -7529,7 +7530,7 @@ public partial class datum_crafting_recipe_smallcarton : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:113
     public datum_crafting_recipe_smallcarton()
     {
-        name = "Small Carton";
+        name = Tt.datum_crafting_recipe_smallcarton.Text;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_juice_smallcarton);
         time = 10;
         category = "Containers";
@@ -7550,7 +7551,7 @@ public partial class datum_crafting_recipe_candycornliquor : datum_crafting_reci
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:120
     public datum_crafting_recipe_candycornliquor()
     {
-        name = "candy corn liquor";
+        name = Tt.datum_crafting_recipe_candycornliquor.Text;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_candycornliquor);
         time = 30;
         category = "Drinks";
@@ -7571,7 +7572,7 @@ public partial class datum_crafting_recipe_kong : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:129
     public datum_crafting_recipe_kong()
     {
-        name = "Kong";
+        name = Tt.datum_crafting_recipe_kong.Text;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_kong);
         time = 30;
         category = "Drinks";
@@ -7592,7 +7593,7 @@ public partial class datum_crafting_recipe_pruno : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:138
     public datum_crafting_recipe_pruno()
     {
-        name = "pruno mix";
+        name = Tt.datum_crafting_recipe_pruno.Text;
         result = typeof(obj_item_reagent_containers_cup_glass_bottle_pruno);
         time = 30;
         category = "Drinks";
@@ -7614,7 +7615,7 @@ public partial class datum_crafting_recipe_lean : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_drink.dm:152
     public datum_crafting_recipe_lean()
     {
-        name = "lean";
+        name = Tt.datum_crafting_recipe_lean.Text;
         result = typeof(obj_item_reagent_containers_cup_glass_colocup_lean);
         time = 10;
         category = "Drinks";
@@ -7911,7 +7912,7 @@ public partial class datum_crafting_recipe_pickles_jar : datum_crafting_recipe
     // tg: code/modules/food_and_drinks/recipes/tablecraft/recipes_misc.dm:457
     public datum_crafting_recipe_pickles_jar()
     {
-        name = "Jar of pickles";
+        name = Tt.datum_crafting_recipe_pickles_jar.Text;
         result = typeof(obj_item_storage_fancy_pickles_jar);
         category = "Foods";
         delete_contents = 0;
@@ -7932,7 +7933,7 @@ public partial class datum_crafting_recipe_mushroom_bowl : datum_crafting_recipe
     // tg: code/modules/mining/lavaland/ash_flora.dm:723
     public datum_crafting_recipe_mushroom_bowl()
     {
-        name = "Mushroom Bowl";
+        name = Tt.datum_crafting_recipe_mushroom_bowl.Text;
         result = typeof(obj_item_reagent_containers_cup_bowl_mushroom_bowl);
         time = 30;
         category = "Containers";
@@ -7953,7 +7954,7 @@ public partial class datum_crafting_recipe_bilehorn : datum_crafting_recipe
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_instrument.dm:12
     public datum_crafting_recipe_bilehorn()
     {
-        name = "Bilehorn";
+        name = Tt.datum_crafting_recipe_bilehorn.Text;
         result = typeof(obj_item_instrument_bilehorn);
         category = "Entertainment";
     }
@@ -7973,7 +7974,7 @@ public partial class datum_crafting_recipe_charcoal_stylus : datum_crafting_reci
     // tg: code/modules/paperwork/pen.dm:178
     public datum_crafting_recipe_charcoal_stylus()
     {
-        name = "Charcoal Stylus";
+        name = Tt.datum_crafting_recipe_charcoal_stylus.Text;
         result = typeof(obj_item_pen_charcoal);
         time = 30;
         category = "Tools";
@@ -7994,7 +7995,7 @@ public partial class datum_crafting_recipe_microscope : datum_crafting_recipe
     // tg: code/modules/research/xenobiology/vatgrowing/microscope.dm:128
     public datum_crafting_recipe_microscope()
     {
-        name = "Microscope";
+        name = Tt.datum_crafting_recipe_microscope.Text;
         result = typeof(obj_structure_microscope);
         time = 30;
         category = "Chemistry";
@@ -8016,7 +8017,7 @@ public partial class datum_crafting_recipe_oar : datum_crafting_recipe
     // tg: code/modules/vehicles/lavaboat.dm:52
     public datum_crafting_recipe_oar()
     {
-        name = "Goliath Bone Oar";
+        name = Tt.datum_crafting_recipe_oar.Text;
         result = typeof(obj_item_oar);
         time = 15;
         category = "Tools";
@@ -8037,7 +8038,7 @@ public partial class datum_crafting_recipe_boat : datum_crafting_recipe
     // tg: code/modules/vehicles/lavaboat.dm:59
     public datum_crafting_recipe_boat()
     {
-        name = "Goliath Hide Boat";
+        name = Tt.datum_crafting_recipe_boat.Text;
         result = typeof(obj_vehicle_ridden_lavaboat);
         time = 50;
         category = "Tools";
@@ -8058,7 +8059,7 @@ public partial class datum_crafting_recipe_boat_plasma : datum_crafting_recipe_b
     // tg: code/modules/vehicles/lavaboat.dm:74
     public datum_crafting_recipe_boat_plasma()
     {
-        name = "Polar Bear Hide Boat";
+        name = Tt.datum_crafting_recipe_boat_plasma.Text;
         result = typeof(obj_vehicle_ridden_lavaboat_plasma);
     }
 

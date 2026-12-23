@@ -40,10 +40,12 @@ public static class I18n
         /// <summary>The atom's gender (tg's <c>male</c>, <c>female</c>, <c>neuter</c>, <c>plural</c>), for a name.</summary>
         public readonly string Gender;
         public readonly Record Nested;
+        /// <summary>The key of the name, when it is still the one the atom's type gives it; else null.</summary>
+        public readonly TextKey Key;
 
-        public Arg(ArgKind kind, string text, double number = 0, string gender = null, Record nested = null)
+        public Arg(ArgKind kind, string text, double number = 0, string gender = null, Record nested = null, TextKey key = null)
         {
-            Kind = kind; Text = text; Number = number; Gender = gender; Nested = nested;
+            Kind = kind; Text = text; Number = number; Gender = gender; Nested = nested; Key = key;
         }
     }
 
@@ -147,6 +149,7 @@ public static class I18n
             case IDmAtom atom:
             {
                 string name = DmTextRender.StripMarkers(atom.name ?? "");
+                if (DmTypeConstants.Instance.NameKeyOf(atom, name) is { } own) return new Arg(ArgKind.Name, name, gender: atom.gender, key: own);
                 // a name given at run time by a recorded text ("broken airlock") carries that text's record
                 Record made = Find(name);
                 return made != null ? new Arg(ArgKind.Nested, name, gender: atom.gender, nested: made) : new Arg(ArgKind.Name, name, gender: atom.gender);

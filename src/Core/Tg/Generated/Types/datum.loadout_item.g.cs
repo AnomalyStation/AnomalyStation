@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_loadout_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_loadout_item_accessory_maid_apron : datum_loadout_ite
     // tg: code/modules/loadout/categories/accessories.dm:67
     public datum_loadout_item_accessory_maid_apron()
     {
-        name = "Maid Apron";
+        name = Tt.datum_loadout_item_accessory_maid_apron.Text;
         item_path = typeof(obj_item_clothing_accessory_maidapron);
     }
 }
@@ -56,7 +57,7 @@ public partial class datum_loadout_item_accessory_waistcoat : datum_loadout_item
     // tg: code/modules/loadout/categories/accessories.dm:71
     public datum_loadout_item_accessory_waistcoat()
     {
-        name = "Waistcoat";
+        name = Tt.datum_loadout_item_accessory_waistcoat.Text;
         item_path = typeof(obj_item_clothing_accessory_waistcoat);
     }
 }
@@ -68,7 +69,7 @@ public partial class datum_loadout_item_accessory_sweatervest : datum_loadout_it
     // tg: code/modules/loadout/categories/accessories.dm:75
     public datum_loadout_item_accessory_sweatervest()
     {
-        name = "Sweater Vest";
+        name = Tt.datum_loadout_item_accessory_sweatervest.Text;
         item_path = typeof(obj_item_clothing_accessory_sweatervest);
     }
 }
@@ -80,7 +81,7 @@ public partial class datum_loadout_item_accessory_pocket_protector : datum_loado
     // tg: code/modules/loadout/categories/accessories.dm:79
     public datum_loadout_item_accessory_pocket_protector()
     {
-        name = "Pocket Protector";
+        name = Tt.datum_loadout_item_accessory_pocket_protector.Text;
         item_path = typeof(obj_item_clothing_accessory_pocketprotector);
     }
 }
@@ -92,7 +93,7 @@ public partial class datum_loadout_item_accessory_full_pocket_protector : datum_
     // tg: code/modules/loadout/categories/accessories.dm:83
     public datum_loadout_item_accessory_full_pocket_protector()
     {
-        name = "Pocket Protector (Filled)";
+        name = Tt.datum_loadout_item_accessory_full_pocket_protector.Text;
         item_path = typeof(obj_item_clothing_accessory_pocketprotector_full);
     }
 }
@@ -104,7 +105,7 @@ public partial class datum_loadout_item_accessory_pride : datum_loadout_item_acc
     // tg: code/modules/loadout/categories/accessories.dm:87
     public datum_loadout_item_accessory_pride()
     {
-        name = "Pride Pin";
+        name = Tt.datum_loadout_item_accessory_pride.Text;
         item_path = typeof(obj_item_clothing_accessory_pride);
         reskin_datum = typeof(datum_atom_skin_pride_pin);
     }
@@ -128,7 +129,7 @@ public partial class datum_loadout_item_glasses_regular : datum_loadout_item_gla
     // tg: code/modules/loadout/categories/glasses.dm:17
     public datum_loadout_item_glasses_regular()
     {
-        name = "Glasses";
+        name = Tt.datum_loadout_item_glasses_regular.Text;
         item_path = typeof(obj_item_clothing_glasses_regular);
     }
 }
@@ -140,7 +141,7 @@ public partial class datum_loadout_item_glasses_circle_glasses : datum_loadout_i
     // tg: code/modules/loadout/categories/glasses.dm:21
     public datum_loadout_item_glasses_circle_glasses()
     {
-        name = "Circle Glasses";
+        name = Tt.datum_loadout_item_glasses_circle_glasses.Text;
         item_path = typeof(obj_item_clothing_glasses_regular_circle);
     }
 }
@@ -152,7 +153,7 @@ public partial class datum_loadout_item_glasses_hipster_glasses : datum_loadout_
     // tg: code/modules/loadout/categories/glasses.dm:25
     public datum_loadout_item_glasses_hipster_glasses()
     {
-        name = "Hipster Glasses";
+        name = Tt.datum_loadout_item_glasses_hipster_glasses.Text;
         item_path = typeof(obj_item_clothing_glasses_regular_hipster);
     }
 }
@@ -164,7 +165,7 @@ public partial class datum_loadout_item_glasses_jamjar_glasses : datum_loadout_i
     // tg: code/modules/loadout/categories/glasses.dm:29
     public datum_loadout_item_glasses_jamjar_glasses()
     {
-        name = "Jamjar Glasses";
+        name = Tt.datum_loadout_item_glasses_jamjar_glasses.Text;
         item_path = typeof(obj_item_clothing_glasses_regular_jamjar);
     }
 }
@@ -176,7 +177,7 @@ public partial class datum_loadout_item_glasses_black_blindfold : datum_loadout_
     // tg: code/modules/loadout/categories/glasses.dm:33
     public datum_loadout_item_glasses_black_blindfold()
     {
-        name = "Black Blindfold";
+        name = Tt.datum_loadout_item_glasses_black_blindfold.Text;
         item_path = typeof(obj_item_clothing_glasses_blindfold);
     }
 }
@@ -188,7 +189,7 @@ public partial class datum_loadout_item_glasses_cold_glasses : datum_loadout_ite
     // tg: code/modules/loadout/categories/glasses.dm:37
     public datum_loadout_item_glasses_cold_glasses()
     {
-        name = "Cold Glasses";
+        name = Tt.datum_loadout_item_glasses_cold_glasses.Text;
         item_path = typeof(obj_item_clothing_glasses_cold);
     }
 }
@@ -200,7 +201,7 @@ public partial class datum_loadout_item_glasses_heat_glasses : datum_loadout_ite
     // tg: code/modules/loadout/categories/glasses.dm:41
     public datum_loadout_item_glasses_heat_glasses()
     {
-        name = "Heat Glasses";
+        name = Tt.datum_loadout_item_glasses_heat_glasses.Text;
         item_path = typeof(obj_item_clothing_glasses_heat);
     }
 }
@@ -212,7 +213,7 @@ public partial class datum_loadout_item_glasses_orange_glasses : datum_loadout_i
     // tg: code/modules/loadout/categories/glasses.dm:45
     public datum_loadout_item_glasses_orange_glasses()
     {
-        name = "Orange Glasses";
+        name = Tt.datum_loadout_item_glasses_orange_glasses.Text;
         item_path = typeof(obj_item_clothing_glasses_orange);
     }
 }
@@ -224,7 +225,7 @@ public partial class datum_loadout_item_glasses_red_glasses : datum_loadout_item
     // tg: code/modules/loadout/categories/glasses.dm:49
     public datum_loadout_item_glasses_red_glasses()
     {
-        name = "Red Glasses";
+        name = Tt.datum_loadout_item_glasses_red_glasses.Text;
         item_path = typeof(obj_item_clothing_glasses_red);
     }
 }
@@ -236,7 +237,7 @@ public partial class datum_loadout_item_glasses_eyepatch : datum_loadout_item_gl
     // tg: code/modules/loadout/categories/glasses.dm:53
     public datum_loadout_item_glasses_eyepatch()
     {
-        name = "Eyepatch";
+        name = Tt.datum_loadout_item_glasses_eyepatch.Text;
         item_path = typeof(obj_item_clothing_glasses_eyepatch);
     }
 }
@@ -248,7 +249,7 @@ public partial class datum_loadout_item_glasses_eyepatch_medical : datum_loadout
     // tg: code/modules/loadout/categories/glasses.dm:57
     public datum_loadout_item_glasses_eyepatch_medical()
     {
-        name = "Medical Eyepatch";
+        name = Tt.datum_loadout_item_glasses_eyepatch_medical.Text;
         item_path = typeof(obj_item_clothing_glasses_eyepatch_medical);
     }
 }
@@ -260,7 +261,7 @@ public partial class datum_loadout_item_glasses_kim : datum_loadout_item_glasses
     // tg: code/modules/loadout/categories/glasses.dm:61
     public datum_loadout_item_glasses_kim()
     {
-        name = "Thin Glasses";
+        name = Tt.datum_loadout_item_glasses_kim.Text;
         item_path = typeof(obj_item_clothing_glasses_regular_kim);
     }
 }
@@ -272,7 +273,7 @@ public partial class datum_loadout_item_glasses_monocle : datum_loadout_item_gla
     // tg: code/modules/loadout/categories/glasses.dm:65
     public datum_loadout_item_glasses_monocle()
     {
-        name = "Monocle";
+        name = Tt.datum_loadout_item_glasses_monocle.Text;
         item_path = typeof(obj_item_clothing_glasses_monocle);
     }
 }
@@ -295,7 +296,7 @@ public partial class datum_loadout_item_head_beanie : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:20
     public datum_loadout_item_head_beanie()
     {
-        name = "Beanie (Colorable)";
+        name = Tt.datum_loadout_item_head_beanie.Text;
         item_path = typeof(obj_item_clothing_head_beanie);
     }
 }
@@ -307,7 +308,7 @@ public partial class datum_loadout_item_head_fancy_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:24
     public datum_loadout_item_head_fancy_cap()
     {
-        name = "Fancy Hat (Colorable)";
+        name = Tt.datum_loadout_item_head_fancy_cap.Text;
         item_path = typeof(obj_item_clothing_head_costume_fancy);
     }
 }
@@ -319,7 +320,7 @@ public partial class datum_loadout_item_head_red_beret : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:28
     public datum_loadout_item_head_red_beret()
     {
-        name = "Red Beret (Colorable)";
+        name = Tt.datum_loadout_item_head_red_beret.Text;
         item_path = typeof(obj_item_clothing_head_beret);
     }
 }
@@ -331,7 +332,7 @@ public partial class datum_loadout_item_head_black_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:32
     public datum_loadout_item_head_black_cap()
     {
-        name = "Cap (Black)";
+        name = Tt.datum_loadout_item_head_black_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_black);
     }
 }
@@ -343,7 +344,7 @@ public partial class datum_loadout_item_head_blue_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:36
     public datum_loadout_item_head_blue_cap()
     {
-        name = "Cap (Blue)";
+        name = Tt.datum_loadout_item_head_blue_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_blue);
     }
 }
@@ -355,7 +356,7 @@ public partial class datum_loadout_item_head_delinquent_cap : datum_loadout_item
     // tg: code/modules/loadout/categories/heads.dm:40
     public datum_loadout_item_head_delinquent_cap()
     {
-        name = "Cap (Delinquent)";
+        name = Tt.datum_loadout_item_head_delinquent_cap.Text;
         item_path = typeof(obj_item_clothing_head_costume_delinquent);
     }
 }
@@ -367,7 +368,7 @@ public partial class datum_loadout_item_head_green_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:44
     public datum_loadout_item_head_green_cap()
     {
-        name = "Cap (Green)";
+        name = Tt.datum_loadout_item_head_green_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_green);
     }
 }
@@ -379,7 +380,7 @@ public partial class datum_loadout_item_head_grey_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:48
     public datum_loadout_item_head_grey_cap()
     {
-        name = "Cap (Grey)";
+        name = Tt.datum_loadout_item_head_grey_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_grey);
     }
 }
@@ -391,7 +392,7 @@ public partial class datum_loadout_item_head_orange_cap : datum_loadout_item_hea
     // tg: code/modules/loadout/categories/heads.dm:52
     public datum_loadout_item_head_orange_cap()
     {
-        name = "Cap (Orange)";
+        name = Tt.datum_loadout_item_head_orange_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_orange);
     }
 }
@@ -403,7 +404,7 @@ public partial class datum_loadout_item_head_purple_cap : datum_loadout_item_hea
     // tg: code/modules/loadout/categories/heads.dm:56
     public datum_loadout_item_head_purple_cap()
     {
-        name = "Cap (Purple)";
+        name = Tt.datum_loadout_item_head_purple_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_purple);
     }
 }
@@ -415,7 +416,7 @@ public partial class datum_loadout_item_head_rainbow_cap : datum_loadout_item_he
     // tg: code/modules/loadout/categories/heads.dm:60
     public datum_loadout_item_head_rainbow_cap()
     {
-        name = "Cap (Rainbow)";
+        name = Tt.datum_loadout_item_head_rainbow_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_rainbow);
     }
 }
@@ -427,7 +428,7 @@ public partial class datum_loadout_item_head_red_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:64
     public datum_loadout_item_head_red_cap()
     {
-        name = "Cap (Red)";
+        name = Tt.datum_loadout_item_head_red_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_red);
     }
 }
@@ -439,7 +440,7 @@ public partial class datum_loadout_item_head_white_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:68
     public datum_loadout_item_head_white_cap()
     {
-        name = "Cap (White)";
+        name = Tt.datum_loadout_item_head_white_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_mime);
     }
 }
@@ -451,7 +452,7 @@ public partial class datum_loadout_item_head_yellow_cap : datum_loadout_item_hea
     // tg: code/modules/loadout/categories/heads.dm:72
     public datum_loadout_item_head_yellow_cap()
     {
-        name = "Cap (Yellow)";
+        name = Tt.datum_loadout_item_head_yellow_cap.Text;
         item_path = typeof(obj_item_clothing_head_soft_yellow);
     }
 }
@@ -463,7 +464,7 @@ public partial class datum_loadout_item_head_flatcap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:76
     public datum_loadout_item_head_flatcap()
     {
-        name = "Cap (Flat)";
+        name = Tt.datum_loadout_item_head_flatcap.Text;
         item_path = typeof(obj_item_clothing_head_flatcap);
     }
 }
@@ -475,7 +476,7 @@ public partial class datum_loadout_item_head_beige_fedora : datum_loadout_item_h
     // tg: code/modules/loadout/categories/heads.dm:80
     public datum_loadout_item_head_beige_fedora()
     {
-        name = "Fedora (Beige)";
+        name = Tt.datum_loadout_item_head_beige_fedora.Text;
         item_path = typeof(obj_item_clothing_head_fedora_beige);
     }
 }
@@ -487,7 +488,7 @@ public partial class datum_loadout_item_head_black_fedora : datum_loadout_item_h
     // tg: code/modules/loadout/categories/heads.dm:84
     public datum_loadout_item_head_black_fedora()
     {
-        name = "Fedora (Black)";
+        name = Tt.datum_loadout_item_head_black_fedora.Text;
         item_path = typeof(obj_item_clothing_head_fedora);
     }
 }
@@ -499,7 +500,7 @@ public partial class datum_loadout_item_head_white_fedora : datum_loadout_item_h
     // tg: code/modules/loadout/categories/heads.dm:88
     public datum_loadout_item_head_white_fedora()
     {
-        name = "Fedora (White)";
+        name = Tt.datum_loadout_item_head_white_fedora.Text;
         item_path = typeof(obj_item_clothing_head_fedora_white);
     }
 }
@@ -511,7 +512,7 @@ public partial class datum_loadout_item_head_mail_cap : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:92
     public datum_loadout_item_head_mail_cap()
     {
-        name = "Cap (Mail)";
+        name = Tt.datum_loadout_item_head_mail_cap.Text;
         item_path = typeof(obj_item_clothing_head_costume_mailman);
     }
 }
@@ -523,7 +524,7 @@ public partial class datum_loadout_item_head_kitty_ears : datum_loadout_item_hea
     // tg: code/modules/loadout/categories/heads.dm:96
     public datum_loadout_item_head_kitty_ears()
     {
-        name = "Kitty Ears";
+        name = Tt.datum_loadout_item_head_kitty_ears.Text;
         item_path = typeof(obj_item_clothing_head_costume_kitty);
     }
 }
@@ -535,7 +536,7 @@ public partial class datum_loadout_item_head_rabbit_ears : datum_loadout_item_he
     // tg: code/modules/loadout/categories/heads.dm:100
     public datum_loadout_item_head_rabbit_ears()
     {
-        name = "Rabbit Ears";
+        name = Tt.datum_loadout_item_head_rabbit_ears.Text;
         item_path = typeof(obj_item_clothing_head_costume_rabbitears);
     }
 }
@@ -547,7 +548,7 @@ public partial class datum_loadout_item_head_bandana : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:104
     public datum_loadout_item_head_bandana()
     {
-        name = "Bandana Thin";
+        name = Tt.datum_loadout_item_head_bandana.Text;
         item_path = typeof(obj_item_clothing_head_costume_tmc);
     }
 }
@@ -559,7 +560,7 @@ public partial class datum_loadout_item_head_rastafarian : datum_loadout_item_he
     // tg: code/modules/loadout/categories/heads.dm:108
     public datum_loadout_item_head_rastafarian()
     {
-        name = "Cap (Rastafarian)";
+        name = Tt.datum_loadout_item_head_rastafarian.Text;
         item_path = typeof(obj_item_clothing_head_rasta);
     }
 }
@@ -571,7 +572,7 @@ public partial class datum_loadout_item_head_top_hat : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:112
     public datum_loadout_item_head_top_hat()
     {
-        name = "Top Hat";
+        name = Tt.datum_loadout_item_head_top_hat.Text;
         item_path = typeof(obj_item_clothing_head_hats_tophat);
     }
 }
@@ -583,7 +584,7 @@ public partial class datum_loadout_item_head_bowler_hat : datum_loadout_item_hea
     // tg: code/modules/loadout/categories/heads.dm:116
     public datum_loadout_item_head_bowler_hat()
     {
-        name = "Bowler Hat";
+        name = Tt.datum_loadout_item_head_bowler_hat.Text;
         item_path = typeof(obj_item_clothing_head_hats_bowler);
     }
 }
@@ -595,7 +596,7 @@ public partial class datum_loadout_item_head_bear_pelt : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:120
     public datum_loadout_item_head_bear_pelt()
     {
-        name = "Bear Pelt";
+        name = Tt.datum_loadout_item_head_bear_pelt.Text;
         item_path = typeof(obj_item_clothing_head_costume_bearpelt);
     }
 }
@@ -607,7 +608,7 @@ public partial class datum_loadout_item_head_ushanka : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:124
     public datum_loadout_item_head_ushanka()
     {
-        name = "Ushanka";
+        name = Tt.datum_loadout_item_head_ushanka.Text;
         item_path = typeof(obj_item_clothing_head_costume_ushanka);
     }
 }
@@ -619,7 +620,7 @@ public partial class datum_loadout_item_head_plague_doctor : datum_loadout_item_
     // tg: code/modules/loadout/categories/heads.dm:128
     public datum_loadout_item_head_plague_doctor()
     {
-        name = "Cap (Plague Doctor)";
+        name = Tt.datum_loadout_item_head_plague_doctor.Text;
         item_path = typeof(obj_item_clothing_head_bio_hood_plague);
     }
 }
@@ -631,7 +632,7 @@ public partial class datum_loadout_item_head_rose : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:132
     public datum_loadout_item_head_rose()
     {
-        name = "Rose";
+        name = Tt.datum_loadout_item_head_rose.Text;
         item_path = typeof(obj_item_food_grown_flower_rose);
     }
 }
@@ -643,7 +644,7 @@ public partial class datum_loadout_item_head_sunflower : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:136
     public datum_loadout_item_head_sunflower()
     {
-        name = "Sunflower";
+        name = Tt.datum_loadout_item_head_sunflower.Text;
         item_path = typeof(obj_item_food_grown_flower_sunflower);
     }
 }
@@ -655,7 +656,7 @@ public partial class datum_loadout_item_head_poppy : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:140
     public datum_loadout_item_head_poppy()
     {
-        name = "Poppy";
+        name = Tt.datum_loadout_item_head_poppy.Text;
         item_path = typeof(obj_item_food_grown_flower_poppy);
     }
 }
@@ -667,7 +668,7 @@ public partial class datum_loadout_item_head_lily : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:144
     public datum_loadout_item_head_lily()
     {
-        name = "Lily";
+        name = Tt.datum_loadout_item_head_lily.Text;
         item_path = typeof(obj_item_food_grown_flower_poppy_lily);
     }
 }
@@ -679,7 +680,7 @@ public partial class datum_loadout_item_head_geranium : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:148
     public datum_loadout_item_head_geranium()
     {
-        name = "Geranium";
+        name = Tt.datum_loadout_item_head_geranium.Text;
         item_path = typeof(obj_item_food_grown_flower_poppy_geranium);
     }
 }
@@ -691,7 +692,7 @@ public partial class datum_loadout_item_head_harebell : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:152
     public datum_loadout_item_head_harebell()
     {
-        name = "Harebell";
+        name = Tt.datum_loadout_item_head_harebell.Text;
         item_path = typeof(obj_item_food_grown_flower_harebell);
     }
 }
@@ -703,7 +704,7 @@ public partial class datum_loadout_item_head_wig : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:156
     public datum_loadout_item_head_wig()
     {
-        name = "Natural Wig";
+        name = Tt.datum_loadout_item_head_wig.Text;
         item_path = typeof(obj_item_clothing_head_wig_natural);
     }
 }
@@ -715,7 +716,7 @@ public partial class datum_loadout_item_head_santa : datum_loadout_item_head
     // tg: code/modules/loadout/categories/heads.dm:160
     public datum_loadout_item_head_santa()
     {
-        name = "Santa Hat";
+        name = Tt.datum_loadout_item_head_santa.Text;
         item_path = typeof(obj_item_clothing_head_costume_santa_gags);
         required_holiday = "Festive Season";
     }
@@ -739,7 +740,7 @@ public partial class datum_loadout_item_inhand_cane : datum_loadout_item_inhand
     // tg: code/modules/loadout/categories/inhands.dm:20
     public datum_loadout_item_inhand_cane()
     {
-        name = "Cane";
+        name = Tt.datum_loadout_item_inhand_cane.Text;
         item_path = typeof(obj_item_cane);
     }
 }
@@ -751,7 +752,7 @@ public partial class datum_loadout_item_inhand_cane_white : datum_loadout_item_i
     // tg: code/modules/loadout/categories/inhands.dm:24
     public datum_loadout_item_inhand_cane_white()
     {
-        name = "White Cane";
+        name = Tt.datum_loadout_item_inhand_cane_white.Text;
         item_path = typeof(obj_item_cane_white);
     }
 }
@@ -763,7 +764,7 @@ public partial class datum_loadout_item_inhand_briefcase : datum_loadout_item_in
     // tg: code/modules/loadout/categories/inhands.dm:28
     public datum_loadout_item_inhand_briefcase()
     {
-        name = "Briefcase (Leather)";
+        name = Tt.datum_loadout_item_inhand_briefcase.Text;
         item_path = typeof(obj_item_storage_briefcase);
     }
 }
@@ -775,7 +776,7 @@ public partial class datum_loadout_item_inhand_briefcase_secure : datum_loadout_
     // tg: code/modules/loadout/categories/inhands.dm:32
     public datum_loadout_item_inhand_briefcase_secure()
     {
-        name = "Briefcase (Secure)";
+        name = Tt.datum_loadout_item_inhand_briefcase_secure.Text;
         item_path = typeof(obj_item_storage_briefcase_secure);
     }
 }
@@ -798,7 +799,7 @@ public partial class datum_loadout_item_neck_scarf_greyscale : datum_loadout_ite
     // tg: code/modules/loadout/categories/neck.dm:15
     public datum_loadout_item_neck_scarf_greyscale()
     {
-        name = "Scarf (Colorable)";
+        name = Tt.datum_loadout_item_neck_scarf_greyscale.Text;
         item_path = typeof(obj_item_clothing_neck_scarf);
     }
 }
@@ -810,7 +811,7 @@ public partial class datum_loadout_item_neck_greyscale_large : datum_loadout_ite
     // tg: code/modules/loadout/categories/neck.dm:19
     public datum_loadout_item_neck_greyscale_large()
     {
-        name = "Scarf (Large, Colorable)";
+        name = Tt.datum_loadout_item_neck_greyscale_large.Text;
         item_path = typeof(obj_item_clothing_neck_large_scarf);
     }
 }
@@ -822,7 +823,7 @@ public partial class datum_loadout_item_neck_greyscale_larger : datum_loadout_it
     // tg: code/modules/loadout/categories/neck.dm:23
     public datum_loadout_item_neck_greyscale_larger()
     {
-        name = "Scarf (Larger, Colorable)";
+        name = Tt.datum_loadout_item_neck_greyscale_larger.Text;
         item_path = typeof(obj_item_clothing_neck_infinity_scarf);
     }
 }
@@ -834,7 +835,7 @@ public partial class datum_loadout_item_neck_necktie : datum_loadout_item_neck
     // tg: code/modules/loadout/categories/neck.dm:27
     public datum_loadout_item_neck_necktie()
     {
-        name = "Necktie (Colorable)";
+        name = Tt.datum_loadout_item_neck_necktie.Text;
         item_path = typeof(obj_item_clothing_neck_tie);
     }
 }
@@ -846,7 +847,7 @@ public partial class datum_loadout_item_neck_necktie_disco : datum_loadout_item_
     // tg: code/modules/loadout/categories/neck.dm:31
     public datum_loadout_item_neck_necktie_disco()
     {
-        name = "Necktie (Ugly)";
+        name = Tt.datum_loadout_item_neck_necktie_disco.Text;
         item_path = typeof(obj_item_clothing_neck_tie_horrible);
     }
 }
@@ -858,7 +859,7 @@ public partial class datum_loadout_item_neck_necktie_loose : datum_loadout_item_
     // tg: code/modules/loadout/categories/neck.dm:35
     public datum_loadout_item_neck_necktie_loose()
     {
-        name = "Necktie (Loose)";
+        name = Tt.datum_loadout_item_neck_necktie_loose.Text;
         item_path = typeof(obj_item_clothing_neck_tie_detective);
     }
 }
@@ -870,7 +871,7 @@ public partial class datum_loadout_item_neck_bowtie : datum_loadout_item_neck
     // tg: code/modules/loadout/categories/neck.dm:39
     public datum_loadout_item_neck_bowtie()
     {
-        name = "Bowtie";
+        name = Tt.datum_loadout_item_neck_bowtie.Text;
         item_path = typeof(obj_item_clothing_neck_bowtie);
     }
 }
@@ -906,7 +907,7 @@ public partial class datum_loadout_item_pocket_items_plush_bee : datum_loadout_i
     // tg: code/modules/loadout/categories/pocket.dm:47
     public datum_loadout_item_pocket_items_plush_bee()
     {
-        name = "Plush (Bee)";
+        name = Tt.datum_loadout_item_pocket_items_plush_bee.Text;
         item_path = typeof(obj_item_toy_plush_beeplushie);
     }
 }
@@ -918,7 +919,7 @@ public partial class datum_loadout_item_pocket_items_plush_carp : datum_loadout_
     // tg: code/modules/loadout/categories/pocket.dm:51
     public datum_loadout_item_pocket_items_plush_carp()
     {
-        name = "Plush (Carp)";
+        name = Tt.datum_loadout_item_pocket_items_plush_carp.Text;
         item_path = typeof(obj_item_toy_plush_carpplushie);
     }
 }
@@ -930,7 +931,7 @@ public partial class datum_loadout_item_pocket_items_plush_lizard_greyscale : da
     // tg: code/modules/loadout/categories/pocket.dm:55
     public datum_loadout_item_pocket_items_plush_lizard_greyscale()
     {
-        name = "Plush (Lizard, Colorable)";
+        name = Tt.datum_loadout_item_pocket_items_plush_lizard_greyscale.Text;
         item_path = typeof(obj_item_toy_plush_lizard_plushie_greyscale);
     }
 }
@@ -942,7 +943,7 @@ public partial class datum_loadout_item_pocket_items_plush_lizard_random : datum
     // tg: code/modules/loadout/categories/pocket.dm:59
     public datum_loadout_item_pocket_items_plush_lizard_random()
     {
-        name = "Plush (Lizard, Random)";
+        name = Tt.datum_loadout_item_pocket_items_plush_lizard_random.Text;
         loadout_flags = 10;
         ui_icon = Dm.resource("icons/obj/fluff/previews.dmi");
         ui_icon_state = "plushie_lizard_random";
@@ -957,7 +958,7 @@ public partial class datum_loadout_item_pocket_items_plush_moth : datum_loadout_
     // tg: code/modules/loadout/categories/pocket.dm:66
     public datum_loadout_item_pocket_items_plush_moth()
     {
-        name = "Plush (Moth)";
+        name = Tt.datum_loadout_item_pocket_items_plush_moth.Text;
         item_path = typeof(obj_item_toy_plush_moth);
     }
 }
@@ -969,7 +970,7 @@ public partial class datum_loadout_item_pocket_items_plush_nukie : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:70
     public datum_loadout_item_pocket_items_plush_nukie()
     {
-        name = "Plush (Nukie)";
+        name = Tt.datum_loadout_item_pocket_items_plush_nukie.Text;
         item_path = typeof(obj_item_toy_plush_nukeplushie);
     }
 }
@@ -981,7 +982,7 @@ public partial class datum_loadout_item_pocket_items_plush_peacekeeper : datum_l
     // tg: code/modules/loadout/categories/pocket.dm:74
     public datum_loadout_item_pocket_items_plush_peacekeeper()
     {
-        name = "Plush (Peacekeeper)";
+        name = Tt.datum_loadout_item_pocket_items_plush_peacekeeper.Text;
         item_path = typeof(obj_item_toy_plush_pkplush);
     }
 }
@@ -993,7 +994,7 @@ public partial class datum_loadout_item_pocket_items_plush_plasmaman : datum_loa
     // tg: code/modules/loadout/categories/pocket.dm:78
     public datum_loadout_item_pocket_items_plush_plasmaman()
     {
-        name = "Plush (Plasmaman)";
+        name = Tt.datum_loadout_item_pocket_items_plush_plasmaman.Text;
         item_path = typeof(obj_item_toy_plush_plasmamanplushie);
     }
 }
@@ -1005,7 +1006,7 @@ public partial class datum_loadout_item_pocket_items_plush_human : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:82
     public datum_loadout_item_pocket_items_plush_human()
     {
-        name = "Plush (human)";
+        name = Tt.datum_loadout_item_pocket_items_plush_human.Text;
         item_path = typeof(obj_item_toy_plush_human);
     }
 }
@@ -1017,7 +1018,7 @@ public partial class datum_loadout_item_pocket_items_plush_rouny : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:86
     public datum_loadout_item_pocket_items_plush_rouny()
     {
-        name = "Plush (Rouny)";
+        name = Tt.datum_loadout_item_pocket_items_plush_rouny.Text;
         item_path = typeof(obj_item_toy_plush_rouny);
     }
 }
@@ -1029,7 +1030,7 @@ public partial class datum_loadout_item_pocket_items_plush_snake : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:90
     public datum_loadout_item_pocket_items_plush_snake()
     {
-        name = "Plush (Snake)";
+        name = Tt.datum_loadout_item_pocket_items_plush_snake.Text;
         item_path = typeof(obj_item_toy_plush_snakeplushie);
     }
 }
@@ -1041,7 +1042,7 @@ public partial class datum_loadout_item_pocket_items_plush_horse : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:94
     public datum_loadout_item_pocket_items_plush_horse()
     {
-        name = "Plush (Horse)";
+        name = Tt.datum_loadout_item_pocket_items_plush_horse.Text;
         item_path = typeof(obj_item_toy_plush_horse);
     }
 }
@@ -1065,7 +1066,7 @@ public partial class datum_loadout_item_pocket_items_dice_dice_bag : datum_loado
     // tg: code/modules/loadout/categories/pocket.dm:102
     public datum_loadout_item_pocket_items_dice_dice_bag()
     {
-        name = "Dice Bag";
+        name = Tt.datum_loadout_item_pocket_items_dice_dice_bag.Text;
         item_path = typeof(obj_item_storage_dice);
     }
 }
@@ -1077,7 +1078,7 @@ public partial class datum_loadout_item_pocket_items_dice_d1 : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:106
     public datum_loadout_item_pocket_items_dice_d1()
     {
-        name = "D1";
+        name = Tt.datum_loadout_item_pocket_items_dice_d1.Text;
         item_path = typeof(obj_item_dice_d1);
     }
 }
@@ -1089,7 +1090,7 @@ public partial class datum_loadout_item_pocket_items_dice_d2 : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:110
     public datum_loadout_item_pocket_items_dice_d2()
     {
-        name = "D2";
+        name = Tt.datum_loadout_item_pocket_items_dice_d2.Text;
         item_path = typeof(obj_item_dice_d2);
     }
 }
@@ -1101,7 +1102,7 @@ public partial class datum_loadout_item_pocket_items_dice_d4 : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:114
     public datum_loadout_item_pocket_items_dice_d4()
     {
-        name = "D4";
+        name = Tt.datum_loadout_item_pocket_items_dice_d4.Text;
         item_path = typeof(obj_item_dice_d4);
     }
 }
@@ -1113,7 +1114,7 @@ public partial class datum_loadout_item_pocket_items_dice_d6 : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:118
     public datum_loadout_item_pocket_items_dice_d6()
     {
-        name = "D6";
+        name = Tt.datum_loadout_item_pocket_items_dice_d6.Text;
         item_path = typeof(obj_item_dice_d6);
     }
 }
@@ -1125,7 +1126,7 @@ public partial class datum_loadout_item_pocket_items_dice_d6_ebony : datum_loado
     // tg: code/modules/loadout/categories/pocket.dm:122
     public datum_loadout_item_pocket_items_dice_d6_ebony()
     {
-        name = "D6 (Ebony)";
+        name = Tt.datum_loadout_item_pocket_items_dice_d6_ebony.Text;
         item_path = typeof(obj_item_dice_d6_ebony);
     }
 }
@@ -1137,7 +1138,7 @@ public partial class datum_loadout_item_pocket_items_dice_d6_space : datum_loado
     // tg: code/modules/loadout/categories/pocket.dm:126
     public datum_loadout_item_pocket_items_dice_d6_space()
     {
-        name = "D6 (Space)";
+        name = Tt.datum_loadout_item_pocket_items_dice_d6_space.Text;
         item_path = typeof(obj_item_dice_d6_space);
     }
 }
@@ -1149,7 +1150,7 @@ public partial class datum_loadout_item_pocket_items_dice_d8 : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:130
     public datum_loadout_item_pocket_items_dice_d8()
     {
-        name = "D8";
+        name = Tt.datum_loadout_item_pocket_items_dice_d8.Text;
         item_path = typeof(obj_item_dice_d8);
     }
 }
@@ -1161,7 +1162,7 @@ public partial class datum_loadout_item_pocket_items_dice_d10 : datum_loadout_it
     // tg: code/modules/loadout/categories/pocket.dm:134
     public datum_loadout_item_pocket_items_dice_d10()
     {
-        name = "D10";
+        name = Tt.datum_loadout_item_pocket_items_dice_d10.Text;
         item_path = typeof(obj_item_dice_d10);
     }
 }
@@ -1173,7 +1174,7 @@ public partial class datum_loadout_item_pocket_items_dice_d12 : datum_loadout_it
     // tg: code/modules/loadout/categories/pocket.dm:138
     public datum_loadout_item_pocket_items_dice_d12()
     {
-        name = "D12";
+        name = Tt.datum_loadout_item_pocket_items_dice_d12.Text;
         item_path = typeof(obj_item_dice_d12);
     }
 }
@@ -1185,7 +1186,7 @@ public partial class datum_loadout_item_pocket_items_dice_d20 : datum_loadout_it
     // tg: code/modules/loadout/categories/pocket.dm:142
     public datum_loadout_item_pocket_items_dice_d20()
     {
-        name = "D20";
+        name = Tt.datum_loadout_item_pocket_items_dice_d20.Text;
         item_path = typeof(obj_item_dice_d20);
     }
 }
@@ -1197,7 +1198,7 @@ public partial class datum_loadout_item_pocket_items_dice_d100 : datum_loadout_i
     // tg: code/modules/loadout/categories/pocket.dm:146
     public datum_loadout_item_pocket_items_dice_d100()
     {
-        name = "D100";
+        name = Tt.datum_loadout_item_pocket_items_dice_d100.Text;
         item_path = typeof(obj_item_dice_d100);
     }
 }
@@ -1209,7 +1210,7 @@ public partial class datum_loadout_item_pocket_items_dice_d00 : datum_loadout_it
     // tg: code/modules/loadout/categories/pocket.dm:150
     public datum_loadout_item_pocket_items_dice_d00()
     {
-        name = "D00";
+        name = Tt.datum_loadout_item_pocket_items_dice_d00.Text;
         item_path = typeof(obj_item_dice_d00);
     }
 }
@@ -1221,7 +1222,7 @@ public partial class datum_loadout_item_pocket_items_card_binder : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:154
     public datum_loadout_item_pocket_items_card_binder()
     {
-        name = "Card Binder";
+        name = Tt.datum_loadout_item_pocket_items_card_binder.Text;
         item_path = typeof(obj_item_storage_card_binder);
     }
 }
@@ -1233,7 +1234,7 @@ public partial class datum_loadout_item_pocket_items_card_deck : datum_loadout_i
     // tg: code/modules/loadout/categories/pocket.dm:158
     public datum_loadout_item_pocket_items_card_deck()
     {
-        name = "Playing Card Deck";
+        name = Tt.datum_loadout_item_pocket_items_card_deck.Text;
         item_path = typeof(obj_item_toy_cards_deck);
     }
 }
@@ -1245,7 +1246,7 @@ public partial class datum_loadout_item_pocket_items_kotahi_deck : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:162
     public datum_loadout_item_pocket_items_kotahi_deck()
     {
-        name = "Kotahi Deck";
+        name = Tt.datum_loadout_item_pocket_items_kotahi_deck.Text;
         item_path = typeof(obj_item_toy_cards_deck_kotahi);
     }
 }
@@ -1257,7 +1258,7 @@ public partial class datum_loadout_item_pocket_items_wizoff_deck : datum_loadout
     // tg: code/modules/loadout/categories/pocket.dm:166
     public datum_loadout_item_pocket_items_wizoff_deck()
     {
-        name = "Wizoff Deck";
+        name = Tt.datum_loadout_item_pocket_items_wizoff_deck.Text;
         item_path = typeof(obj_item_toy_cards_deck_wizoff);
     }
 }
@@ -1269,7 +1270,7 @@ public partial class datum_loadout_item_pocket_items_lipstick
     // tg: code/modules/loadout/categories/pocket.dm:170
     public datum_loadout_item_pocket_items_lipstick()
     {
-        name = "Lipstick";
+        name = Tt.datum_loadout_item_pocket_items_lipstick.Text;
         item_path = typeof(obj_item_lipstick);
     }
 }
@@ -1281,7 +1282,7 @@ public partial class datum_loadout_item_pocket_items_lighter : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:239
     public datum_loadout_item_pocket_items_lighter()
     {
-        name = "Zippo Lighter";
+        name = Tt.datum_loadout_item_pocket_items_lighter.Text;
         item_path = typeof(obj_item_lighter);
     }
 }
@@ -1293,7 +1294,7 @@ public partial class datum_loadout_item_pocket_items_flask : datum_loadout_item_
     // tg: code/modules/loadout/categories/pocket.dm:243
     public datum_loadout_item_pocket_items_flask()
     {
-        name = "Pocket Flask";
+        name = Tt.datum_loadout_item_pocket_items_flask.Text;
         item_path = typeof(obj_item_reagent_containers_cup_glass_flask);
     }
 }
@@ -1305,7 +1306,7 @@ public partial class datum_loadout_item_pocket_items_clipboard : datum_loadout_i
     // tg: code/modules/loadout/categories/pocket.dm:247
     public datum_loadout_item_pocket_items_clipboard()
     {
-        name = "Clipboard";
+        name = Tt.datum_loadout_item_pocket_items_clipboard.Text;
         item_path = typeof(obj_item_clipboard);
     }
 }
@@ -1317,7 +1318,7 @@ public partial class datum_loadout_item_pocket_items_dye : datum_loadout_item_po
     // tg: code/modules/loadout/categories/pocket.dm:251
     public datum_loadout_item_pocket_items_dye()
     {
-        name = "Hair Dye";
+        name = Tt.datum_loadout_item_pocket_items_dye.Text;
         item_path = typeof(obj_item_dyespray);
     }
 }
@@ -1329,7 +1330,7 @@ public partial class datum_loadout_item_pocket_items_poster : datum_loadout_item
     // tg: code/modules/loadout/categories/pocket.dm:255
     public datum_loadout_item_pocket_items_poster()
     {
-        name = "Poster (Contraband)";
+        name = Tt.datum_loadout_item_pocket_items_poster.Text;
         item_path = typeof(obj_item_poster_random_contraband);
     }
 }
@@ -1341,7 +1342,7 @@ public partial class datum_loadout_item_pocket_items_poster_pinup : datum_loadou
     // tg: code/modules/loadout/categories/pocket.dm:259
     public datum_loadout_item_pocket_items_poster_pinup()
     {
-        name = "Poster (Pinup)";
+        name = Tt.datum_loadout_item_pocket_items_poster_pinup.Text;
         item_path = typeof(obj_item_poster_random_contraband_pinup);
     }
 }
@@ -1353,7 +1354,7 @@ public partial class datum_loadout_item_pocket_items_holodisk : datum_loadout_it
     // tg: code/modules/loadout/categories/pocket.dm:263
     public datum_loadout_item_pocket_items_holodisk()
     {
-        name = "Holodisk";
+        name = Tt.datum_loadout_item_pocket_items_holodisk.Text;
         item_path = typeof(obj_item_disk_holodisk);
     }
 }
@@ -1365,7 +1366,7 @@ public partial class datum_loadout_item_pocket_items_mug_nt : datum_loadout_item
     // tg: code/modules/loadout/categories/pocket.dm:267
     public datum_loadout_item_pocket_items_mug_nt()
     {
-        name = "Nanotrasen Mug";
+        name = Tt.datum_loadout_item_pocket_items_mug_nt.Text;
         item_path = typeof(obj_item_reagent_containers_cup_glass_mug_nanotrasen);
     }
 }
@@ -1377,7 +1378,7 @@ public partial class datum_loadout_item_pocket_items_britcup : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:271
     public datum_loadout_item_pocket_items_britcup()
     {
-        name = "British Flag Cup";
+        name = Tt.datum_loadout_item_pocket_items_britcup.Text;
         item_path = typeof(obj_item_reagent_containers_cup_glass_mug_britcup);
     }
 }
@@ -1389,7 +1390,7 @@ public partial class datum_loadout_item_pocket_items_wallet
     // tg: code/modules/loadout/categories/pocket.dm:276
     public datum_loadout_item_pocket_items_wallet()
     {
-        name = "Wallet";
+        name = Tt.datum_loadout_item_pocket_items_wallet.Text;
         item_path = typeof(obj_item_storage_wallet);
     }
 }
@@ -1412,7 +1413,7 @@ public partial class datum_loadout_item_pocket_items_candles : datum_loadout_ite
     // tg: code/modules/loadout/categories/pocket.dm:335
     public datum_loadout_item_pocket_items_candles()
     {
-        name = "Box of Candles";
+        name = Tt.datum_loadout_item_pocket_items_candles.Text;
         item_path = typeof(obj_item_storage_fancy_candle_box);
     }
 }
@@ -1435,7 +1436,7 @@ public partial class datum_loadout_item_shoes_sneakers : datum_loadout_item_shoe
     // tg: code/modules/loadout/categories/shoes.dm:19
     public datum_loadout_item_shoes_sneakers()
     {
-        name = "Sneakers";
+        name = Tt.datum_loadout_item_shoes_sneakers.Text;
         item_path = typeof(obj_item_clothing_shoes_sneakers);
     }
 }
@@ -1447,7 +1448,7 @@ public partial class datum_loadout_item_shoes_sandals_laced : datum_loadout_item
     // tg: code/modules/loadout/categories/shoes.dm:23
     public datum_loadout_item_shoes_sandals_laced()
     {
-        name = "Sandals (Velcro)";
+        name = Tt.datum_loadout_item_shoes_sandals_laced.Text;
         item_path = typeof(obj_item_clothing_shoes_sandal_velcro);
     }
 }
@@ -1459,7 +1460,7 @@ public partial class datum_loadout_item_shoes_sandals_laced_black : datum_loadou
     // tg: code/modules/loadout/categories/shoes.dm:27
     public datum_loadout_item_shoes_sandals_laced_black()
     {
-        name = "Sandals (Black, Velcro)";
+        name = Tt.datum_loadout_item_shoes_sandals_laced_black.Text;
         item_path = typeof(obj_item_clothing_shoes_sandal_alt_velcro);
     }
 }
@@ -1471,7 +1472,7 @@ public partial class datum_loadout_item_shoes_laceup : datum_loadout_item_shoes
     // tg: code/modules/loadout/categories/shoes.dm:31
     public datum_loadout_item_shoes_laceup()
     {
-        name = "Shoes (Laceup)";
+        name = Tt.datum_loadout_item_shoes_laceup.Text;
         item_path = typeof(obj_item_clothing_shoes_laceup);
     }
 }
@@ -1483,7 +1484,7 @@ public partial class datum_loadout_item_shoes_cowboy_brown : datum_loadout_item_
     // tg: code/modules/loadout/categories/shoes.dm:35
     public datum_loadout_item_shoes_cowboy_brown()
     {
-        name = "Boots (Cowboy, Brown)";
+        name = Tt.datum_loadout_item_shoes_cowboy_brown.Text;
         item_path = typeof(obj_item_clothing_shoes_cowboy_laced);
     }
 }
@@ -1495,7 +1496,7 @@ public partial class datum_loadout_item_shoes_cowboy_white : datum_loadout_item_
     // tg: code/modules/loadout/categories/shoes.dm:39
     public datum_loadout_item_shoes_cowboy_white()
     {
-        name = "Boots (Cowboy, White)";
+        name = Tt.datum_loadout_item_shoes_cowboy_white.Text;
         item_path = typeof(obj_item_clothing_shoes_cowboy_white_laced);
     }
 }
@@ -1507,7 +1508,7 @@ public partial class datum_loadout_item_shoes_cowboy_black : datum_loadout_item_
     // tg: code/modules/loadout/categories/shoes.dm:43
     public datum_loadout_item_shoes_cowboy_black()
     {
-        name = "Boots (Cowboy, Black)";
+        name = Tt.datum_loadout_item_shoes_cowboy_black.Text;
         item_path = typeof(obj_item_clothing_shoes_cowboy_black_laced);
     }
 }
@@ -1519,7 +1520,7 @@ public partial class datum_loadout_item_shoes_glow_shoes : datum_loadout_item_sh
     // tg: code/modules/loadout/categories/shoes.dm:47
     public datum_loadout_item_shoes_glow_shoes()
     {
-        name = "Shoes (Glowing, Colourable)";
+        name = Tt.datum_loadout_item_shoes_glow_shoes.Text;
         item_path = typeof(obj_item_clothing_shoes_glow);
     }
 }
@@ -1531,7 +1532,7 @@ public partial class datum_loadout_item_shoes_jackboots : datum_loadout_item_sho
     // tg: code/modules/loadout/categories/shoes.dm:51
     public datum_loadout_item_shoes_jackboots()
     {
-        name = "Workboots (Black)";
+        name = Tt.datum_loadout_item_shoes_jackboots.Text;
         item_path = typeof(obj_item_clothing_shoes_workboots_black);
     }
 }
@@ -1554,7 +1555,7 @@ public partial class datum_loadout_item_suit_overall : datum_loadout_item_suit
     // tg: code/modules/loadout/categories/suits.dm:31
     public datum_loadout_item_suit_overall()
     {
-        name = "Overall";
+        name = Tt.datum_loadout_item_suit_overall.Text;
         item_path = typeof(obj_item_clothing_suit_apron_overalls);
         loadout_flags = 1;
     }
@@ -1574,7 +1575,7 @@ public partial class datum_loadout_item_suit_hoodie_pullover : datum_loadout_ite
     // tg: code/modules/loadout/categories/suits.dm:45
     public datum_loadout_item_suit_hoodie_pullover()
     {
-        name = "Pullover";
+        name = Tt.datum_loadout_item_suit_hoodie_pullover.Text;
         item_path = typeof(obj_item_clothing_suit_hooded_wintercoat_pullover);
     }
 }
@@ -1586,7 +1587,7 @@ public partial class datum_loadout_item_suit_hoodie_zipup : datum_loadout_item_s
     // tg: code/modules/loadout/categories/suits.dm:49
     public datum_loadout_item_suit_hoodie_zipup()
     {
-        name = "Zipup";
+        name = Tt.datum_loadout_item_suit_hoodie_zipup.Text;
         item_path = typeof(obj_item_clothing_suit_hooded_wintercoat_zipup);
     }
 }
@@ -1598,7 +1599,7 @@ public partial class datum_loadout_item_suit_wintercoat
     // tg: code/modules/loadout/categories/suits.dm:53
     public datum_loadout_item_suit_wintercoat()
     {
-        name = "Winter Coat (Departmental)";
+        name = Tt.datum_loadout_item_suit_wintercoat.Text;
         item_path = typeof(obj_item_clothing_suit_hooded_wintercoat);
     }
 }

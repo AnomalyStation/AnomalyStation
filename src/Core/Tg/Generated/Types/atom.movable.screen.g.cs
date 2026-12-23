@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_atom_movable_screen;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class atom_movable_screen_ooze_nutrition_display : atom_movable_s
     {
         icon = Dm.resource("icons/hud/screen_alien.dmi");
         icon_state = "power_display";
-        name = "nutrition";
+        name = Tt.atom_movable_screen_ooze_nutrition_display.Text;
         screen_loc = "EAST,CENTER-2:15";
     }
 }
@@ -287,7 +288,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate : atom_mov
     // tg: code/_onclick/hud/rendering/render_plate.dm:29
     public atom_movable_screen_plane_master_rendering_plate()
     {
-        name = "Default rendering plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate.Text;
         multiz_scaled = 0;
     }
 }
@@ -299,7 +300,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_transparen
     // tg: code/_onclick/hud/rendering/render_plate.dm:37
     public atom_movable_screen_plane_master_rendering_plate_transparent()
     {
-        name = "Transparent plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_transparent.Text;
         documentation = "The master rendering plate from the offset below ours will be mirrored onto this plane. That way we achive a \"stack\" effect.<br>This plane exists to uplayer the master rendering plate to the correct spot in our z layer's rendering order";
         plane = -11;
         appearance_flags = 128;
@@ -313,7 +314,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_game_world
     // tg: code/_onclick/hud/rendering/render_plate.dm:51
     public atom_movable_screen_plane_master_rendering_plate_game_world()
     {
-        name = "Game world plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_game_world.Text;
         documentation = "Contains most of the objects in the world. Mobs, machines, etc. Note the drop shadow, it gives a very nice depth effect.";
         plane = -1;
         appearance_flags = 128;
@@ -328,7 +329,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_unlit_game
     // tg: code/_onclick/hud/rendering/render_plate.dm:66
     public atom_movable_screen_plane_master_rendering_plate_unlit_game_plate()
     {
-        name = "Unlit Game rendering plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_unlit_game_plate.Text;
         documentation = "Feeds the bits of the game plate which want to be effected by lighting into RENDER_PLANE_GAME and the emissive bloom pipeline (the reason this exists).";
         plane = 20;
     }
@@ -348,7 +349,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_particle_w
     // tg: code/_onclick/hud/rendering/render_plate.dm:76
     public atom_movable_screen_plane_master_rendering_plate_particle_weather()
     {
-        name = "Particle Weather Holder Plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_particle_weather.Text;
         documentation = "Plane used to render particle weather, masked by WEATHER_MASK_PLANE. Cannot be a single screen object as it needs to be a planemaster in order to be properly masked by the weather mask.";
         plane = 18;
         start_hidden = 1;
@@ -363,7 +364,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_particle_w
     // tg: code/_onclick/hud/rendering/render_plate.dm:130
     public atom_movable_screen_plane_master_rendering_plate_particle_weather_emissive()
     {
-        name = "Emissive Particle Weather Holder Plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_particle_weather_emissive.Text;
         documentation = "Secondary particle weather plane for emissive parts of weather, which is additionally rendered onto the emissive plane after being masked.";
         plane = 19;
     }
@@ -376,7 +377,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_turf_light
     // tg: code/_onclick/hud/rendering/render_plate.dm:140
     public atom_movable_screen_plane_master_rendering_plate_turf_lighting()
     {
-        name = "Turf lighting post-processing plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_turf_lighting.Text;
         documentation = "Used by overlay lighting, and possibly over plates, to mask out turf lighting.";
         plane = 12;
         blend_mode = 2;
@@ -398,7 +399,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_emissive_s
     // tg: code/_onclick/hud/rendering/render_plate.dm:160
     public atom_movable_screen_plane_master_rendering_plate_emissive_slate()
     {
-        name = "Emissive Plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_emissive_slate.Text;
         documentation = "This system works by exploiting BYONDs color matrix filter to use layers to handle emissive blockers.<br>Emissive overlays are pasted with an atom color that converts them to be entirely some specific color.<br>Emissive blockers are pasted with an atom color that converts them to be entirely some different color.<br>Emissive overlays and emissive blockers are put onto the same plane (This one).<br>The layers for the emissive overlays and emissive blockers cause them to mask eachother similar to normal BYOND objects.<br>A color matrix filter is applied to the emissive plane to mask out anything that isn't whatever the emissive color is.<br>This is then used to alpha mask the lighting plane.";
         plane = 14;
         appearance_flags = 144;
@@ -422,7 +423,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_emissive_b
     // tg: code/_onclick/hud/rendering/render_plate.dm:182
     public atom_movable_screen_plane_master_rendering_plate_emissive_bloom_mask()
     {
-        name = "Emissive bloom mask plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_emissive_bloom_mask.Text;
         documentation = "A holder plate used purely as a way to full-white bloom emissives before applying them as a mask onto the emissive bloom plate.";
         plane = 15;
         appearance_flags = 144;
@@ -446,7 +447,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_emissive_b
     // tg: code/_onclick/hud/rendering/render_plate.dm:192
     public atom_movable_screen_plane_master_rendering_plate_emissive_bloom()
     {
-        name = "Emissive bloom plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_emissive_bloom.Text;
         documentation = "Plate used to bloom emissives before adding them onto the overlay lighting plane. We do this by multiplying the game plateonto a fullbright emissive, then alpha masking it by emissive's color to solve the problem of blockers, both alone and covered by emissives.";
         plane = 16;
         appearance_flags = 144;
@@ -470,7 +471,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_specular_m
     // tg: code/_onclick/hud/rendering/render_plate.dm:213
     public atom_movable_screen_plane_master_rendering_plate_specular_mask()
     {
-        name = "Specular mask plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_specular_mask.Text;
         documentation = "Plate used to generate the specular mask for the specular plate effect.";
         plane = 17;
         appearance_flags = 144;
@@ -494,7 +495,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_overlay_li
     // tg: code/_onclick/hud/rendering/render_plate.dm:223
     public atom_movable_screen_plane_master_rendering_plate_overlay_light()
     {
-        name = "Overlight plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_overlay_light.Text;
         documentation = "Combines overlay lights with emissives.<br>We draw to the generic lighting plate, do some funky stuff with turf lighting to sort of \"cut out\" a bit of space for ourselves there, and do some junk to speculars";
         plane = 21;
         appearance_flags = 144;
@@ -518,7 +519,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_specular :
     // tg: code/_onclick/hud/rendering/render_plate.dm:252
     public atom_movable_screen_plane_master_rendering_plate_specular()
     {
-        name = "Specular plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_specular.Text;
         documentation = "Plate used to artificially increase lighting on certain pixels to poorly mimic shiny surfaces.";
         plane = 24;
         appearance_flags = 144;
@@ -544,7 +545,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_lighting :
     // tg: code/_onclick/hud/rendering/render_plate.dm:267
     public atom_movable_screen_plane_master_rendering_plate_lighting()
     {
-        name = "Lighting plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_lighting.Text;
         documentation = "Anything on this plane will be <b>multiplied</b> with the plane it's rendered onto (typically the game plane).<br>That's how lighting functions at base. Because it uses BLEND_MULTIPLY and occasionally color matrixes, it needs a backdrop of blackness.<br>See <a href=\"https://secure.byond.com/forum/?post=2141928\">this byond post</a><br>Lemme see uh, we're masked by the emissive plane so it can actually function (IE: make things glow in the dark).<br>We're also masked by the overlay lighting plane, which contains all the well overlay lights in the game. It draws to us and also the game plane.<br>Masks us out so it has the breathing room to apply its effect.<br>Oh and we quite often have our alpha changed to achive night vision effects, or things of that sort.";
         plane = 22;
         blend_mode_override = 4;
@@ -567,7 +568,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_light_mask
     // tg: code/_onclick/hud/rendering/render_plate.dm:356
     public atom_movable_screen_plane_master_rendering_plate_light_mask()
     {
-        name = "Light Mask";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_light_mask.Text;
         documentation = "Any part of this plane that is transparent will be black below it on the game rendering plate.<br>This is done to ensure emissives and overlay lights don't light things up \"through\" the darkness that normally sits at the bottom of the lighting plane.<br>We relay copies of the space, floor and wall planes to it, so we can use them as masks. Then we just boost any existing alpha to 100% and we're done.<br>If we ever switch to a sight setup that shows say, mobs but not floors, we instead mask just overlay lighting and emissives.<br>This avoids dumb seethrough without breaking stuff like thermals.";
         plane = 23;
         appearance_flags = 144;
@@ -592,7 +593,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_game_plate
     // tg: code/_onclick/hud/rendering/render_plate.dm:403
     public atom_movable_screen_plane_master_rendering_plate_game_plate()
     {
-        name = "Game rendering plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_game_plate.Text;
         documentation = "Holds all objects that are ahhh, in character? is maybe the best way to describe it.<br>We apply a displacement effect from the gravity pulse plane too, so we can warp the game world.<br>If we have fov enabled we'll relay this onto two different rendering plates to apply fov effects to only a portion. If not, we just draw straight to master.<br>It's also the step where we finally build lighting into the visual pipeline";
         plane = 50;
         critical = 1;
@@ -613,7 +614,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_unmasked_g
     // tg: code/_onclick/hud/rendering/render_plate.dm:452
     public atom_movable_screen_plane_master_rendering_plate_unmasked_game_plate()
     {
-        name = "Unmasked Game rendering plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_unmasked_game_plate.Text;
         documentation = "Holds the bits of the game plate that aren't impacted by fov.<br>We use an alpha mask to cut out the bits we plan on dealing with elsewhere";
         plane = 52;
     }
@@ -633,7 +634,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_masked_gam
     // tg: code/_onclick/hud/rendering/render_plate.dm:485
     public atom_movable_screen_plane_master_rendering_plate_masked_game_plate()
     {
-        name = "FOV Game rendering plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_masked_game_plate.Text;
         documentation = "Contains the bits of the game plate that are hidden by some form of fov<br>Applies a color matrix to dim and create contrast, alongside a blur. Goal is only half being able to see stuff";
         plane = 51;
     }
@@ -653,7 +654,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_non_game :
     // tg: code/_onclick/hud/rendering/render_plate.dm:520
     public atom_movable_screen_plane_master_rendering_plate_non_game()
     {
-        name = "Non-Game rendering plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_non_game.Text;
         documentation = "Renders anything that's out of character. Mostly useful as a converse to the game rendering plate.";
         plane = 55;
     }
@@ -673,7 +674,7 @@ public partial class atom_movable_screen_plane_master_rendering_plate_master : a
     // tg: code/_onclick/hud/rendering/render_plate.dm:527
     public atom_movable_screen_plane_master_rendering_plate_master()
     {
-        name = "Master rendering plate";
+        name = Tt.atom_movable_screen_plane_master_rendering_plate_master.Text;
         documentation = "The endpoint of all plane masters, you can think of this as the final \"view\" we draw.<br>If offset is not 0 this will be drawn to the transparent plane of the floor above, but otherwise this is drawn to nothing, or shown to the player.";
         plane = 57;
     }
@@ -693,7 +694,7 @@ public partial class atom_movable_screen_plane_master_field_of_vision_blocker : 
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:2
     public atom_movable_screen_plane_master_field_of_vision_blocker()
     {
-        name = "Field of vision blocker";
+        name = Tt.atom_movable_screen_plane_master_field_of_vision_blocker.Text;
         documentation = "This is one of those planes that's only used as a filter. It cuts out a portion of the game plate and does effects to it.";
         plane = -45;
         appearance_flags = 144;
@@ -718,7 +719,7 @@ public partial class atom_movable_screen_plane_master_clickcatcher : atom_movabl
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:37
     public atom_movable_screen_plane_master_clickcatcher()
     {
-        name = "Click Catcher";
+        name = Tt.atom_movable_screen_plane_master_clickcatcher.Text;
         documentation = "Contains the screen object we use as a backdrop to catch clicks on portions of the screen that would otherwise contain nothing else. <br>Will always be below almost everything else";
         plane = -40;
         appearance_flags = 144;
@@ -734,7 +735,7 @@ public partial class atom_movable_screen_plane_master_parallax_white : atom_mova
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:58
     public atom_movable_screen_plane_master_parallax_white()
     {
-        name = "Parallax whitifier";
+        name = Tt.atom_movable_screen_plane_master_parallax_white.Text;
         documentation = "Essentially a backdrop for the parallax plane. We're rendered just below it, so we'll be multiplied by its well, parallax.<br>If you want something to look as if it has parallax on it, draw it to this plane.";
         plane = -21;
         appearance_flags = 144;
@@ -756,7 +757,7 @@ public partial class atom_movable_screen_plane_master_parallax : atom_movable_sc
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:105
     public atom_movable_screen_plane_master_parallax()
     {
-        name = "Parallax";
+        name = Tt.atom_movable_screen_plane_master_parallax.Text;
         documentation = "Contains parallax, or to be more exact the screen objects that hold parallax.<br>Note the BLEND_MULTIPLY. The trick here is how low our plane value is. Because of that, we draw below almost everything in the game.<br>We abuse this to ensure we multiply against the Parallax whitifier plane, or space's plane. It's set to full white, so when you do the multiply you just get parallax out where it well, makes sense to be.<br>Also notice that the parent parallax plane is mirrored down to all children. We want to support viewing parallax across all z levels at once.";
         plane = -20;
         appearance_flags = 144;
@@ -773,7 +774,7 @@ public partial class atom_movable_screen_plane_master_displacement : atom_movabl
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:227
     public atom_movable_screen_plane_master_displacement()
     {
-        name = "Displacement";
+        name = Tt.atom_movable_screen_plane_master_displacement.Text;
         documentation = "Ok so this one's fun. Basically, we want to be able to distort the game plane when a grav annom or similar is around.<br>So we draw the pattern we want to use to this plane, and it's then used as a render target by a distortion filter on the game plane.<br>Note the blend mode and lack of relay targets. This plane exists only to distort, it's never rendered anywhere.";
         mouse_opacity = 0;
         plane = -12;
@@ -798,7 +799,7 @@ public partial class atom_movable_screen_plane_master_floor : atom_movable_scree
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:258
     public atom_movable_screen_plane_master_floor()
     {
-        name = "Floor";
+        name = Tt.atom_movable_screen_plane_master_floor.Text;
         documentation = "The well, floor. This is mostly used as a sorting mechanism, but it also lets us create a \"border\" around the game world plane, so its drop shadow will actually work.";
         plane = -6;
     }
@@ -818,7 +819,7 @@ public partial class atom_movable_screen_plane_master_transparent_floor : atom_m
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:264
     public atom_movable_screen_plane_master_transparent_floor()
     {
-        name = "Transparent Floor";
+        name = Tt.atom_movable_screen_plane_master_transparent_floor.Text;
         documentation = "Really just openspace, stuff that is a turf but has no color or alpha whatsoever.<br>We use this to draw to just the light mask plane, cause if it's not there we get holes of blackness over openspace";
         plane = -10;
         critical = 3;
@@ -839,7 +840,7 @@ public partial class atom_movable_screen_plane_master_wall : atom_movable_screen
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:277
     public atom_movable_screen_plane_master_wall()
     {
-        name = "Wall";
+        name = Tt.atom_movable_screen_plane_master_wall.Text;
         documentation = "Holds all walls. We render this onto the game world. Separate so we can use this + space and floor planes as a guide for where byond blackness is NOT.";
         plane = -5;
     }
@@ -859,7 +860,7 @@ public partial class atom_movable_screen_plane_master_game : atom_movable_screen
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:287
     public atom_movable_screen_plane_master_game()
     {
-        name = "Game";
+        name = Tt.atom_movable_screen_plane_master_game.Text;
         documentation = "Holds most non floor/wall things. Anything on this plane \"wants\" to interlayer depending on position.";
         plane = -4;
     }
@@ -879,7 +880,7 @@ public partial class atom_movable_screen_plane_master_game_world_above : atom_mo
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:293
     public atom_movable_screen_plane_master_game_world_above()
     {
-        name = "Upper Game";
+        name = Tt.atom_movable_screen_plane_master_game_world_above.Text;
         documentation = "For stuff you want to draw like the game plane, but not ever below its contents";
         plane = -3;
     }
@@ -899,7 +900,7 @@ public partial class atom_movable_screen_plane_master_seethrough : atom_movable_
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:299
     public atom_movable_screen_plane_master_seethrough()
     {
-        name = "Seethrough";
+        name = Tt.atom_movable_screen_plane_master_seethrough.Text;
         documentation = "Holds the seethrough versions (done using image overrides) of large objects. Mouse transparent, so you can click through them.";
         plane = -2;
         mouse_opacity = 0;
@@ -921,7 +922,7 @@ public partial class atom_movable_screen_plane_master_default : atom_movable_scr
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:313
     public atom_movable_screen_plane_master_default()
     {
-        name = "Default";
+        name = Tt.atom_movable_screen_plane_master_default.Text;
         documentation = "This is quite fiddly, so bear with me. By default (in byond) everything in the game is rendered onto plane 0. It's the default plane. <br>But, because we've moved everything we control off plane 0, all that's left is stuff byond internally renders. <br>What I'd like to do with this is capture byond blackness by giving mobs the SEE_BLACKNESS sight flag. <br>But we CAN'T because SEE_BLACKNESS does not work with our rendering format. So I just eat it I guess";
         plane = 0;
         multiz_scaled = 0;
@@ -936,7 +937,7 @@ public partial class atom_movable_screen_plane_master_area : atom_movable_screen
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:323
     public atom_movable_screen_plane_master_area()
     {
-        name = "Area";
+        name = Tt.atom_movable_screen_plane_master_area.Text;
         documentation = "Holds the areas themselves, which ends up meaning it holds any overlays/effects we apply to areas. NOT snow or rad storms, those go on above lighting";
         plane = 3;
     }
@@ -951,7 +952,7 @@ public partial class atom_movable_screen_plane_master_weather : atom_movable_scr
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:328
     public atom_movable_screen_plane_master_weather()
     {
-        name = "Non-Particle Weather";
+        name = Tt.atom_movable_screen_plane_master_weather.Text;
         documentation = "Holds the main tiling 32x32 sprites of weather. We mask against walls that are on the edge of weather effects. Used when the player has particle weather disabled.";
         plane = 2;
         start_hidden = 1;
@@ -966,7 +967,7 @@ public partial class atom_movable_screen_plane_master_weather_particle : atom_mo
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:360
     public atom_movable_screen_plane_master_weather_particle()
     {
-        name = "Particle Weather";
+        name = Tt.atom_movable_screen_plane_master_weather_particle.Text;
         documentation = "Holds the main tiling 32x32 sprites of weather. Used when the player has particle weather enabled.";
         plane = 1;
         particle_weather = 1;
@@ -980,7 +981,7 @@ public partial class atom_movable_screen_plane_master_weather_mask : atom_movabl
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:366
     public atom_movable_screen_plane_master_weather_mask()
     {
-        name = "Weather Mask";
+        name = Tt.atom_movable_screen_plane_master_weather_mask.Text;
         documentation = "Used to mask particle weather effects to cut out areas unaffected by weather.";
         plane = -13;
         appearance_flags = 144;
@@ -1004,7 +1005,7 @@ public partial class atom_movable_screen_plane_master_massive_obj : atom_movable
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:382
     public atom_movable_screen_plane_master_massive_obj()
     {
-        name = "Massive object";
+        name = Tt.atom_movable_screen_plane_master_massive_obj.Text;
         documentation = "Huge objects need to render above everything else on the game plane, otherwise they'd well, get clipped and look not that huge. This does that.";
         plane = 4;
     }
@@ -1017,7 +1018,7 @@ public partial class atom_movable_screen_plane_master_point : atom_movable_scree
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:387
     public atom_movable_screen_plane_master_point()
     {
-        name = "Point";
+        name = Tt.atom_movable_screen_plane_master_point.Text;
         documentation = "I mean like, what do you want me to say? Points draw over pretty much everything else, so they get their own plane. Remember we layer render relays to draw planes in their proper order on render plates.";
         plane = 6;
         mouse_opacity = 0;
@@ -1031,7 +1032,7 @@ public partial class atom_movable_screen_plane_master_turf_lighting : atom_movab
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:394
     public atom_movable_screen_plane_master_turf_lighting()
     {
-        name = "Turf Lighting";
+        name = Tt.atom_movable_screen_plane_master_turf_lighting.Text;
         documentation = "Contains all lighting drawn to turfs. Not so complex, draws directly onto the lighting plate.";
         plane = 10;
         appearance_flags = 144;
@@ -1055,7 +1056,7 @@ public partial class atom_movable_screen_plane_master_o_light_visual : atom_mova
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:406
     public atom_movable_screen_plane_master_o_light_visual()
     {
-        name = "Overlight light visual";
+        name = Tt.atom_movable_screen_plane_master_o_light_visual.Text;
         documentation = "Holds overlay lighting objects, or the sort of lighting that's a well, overlay stuck to something.<br>Exists because lighting updating is really slow, and movement needs to feel smooth (also being an overlay lets us muck with it easier).";
         plane = 11;
         appearance_flags = 144;
@@ -1079,7 +1080,7 @@ public partial class atom_movable_screen_plane_master_above_lighting : atom_mova
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:417
     public atom_movable_screen_plane_master_above_lighting()
     {
-        name = "Above lighting";
+        name = Tt.atom_movable_screen_plane_master_above_lighting.Text;
         plane = 25;
         documentation = "Anything on the game plane that needs a space to draw on that will be above the lighting plane.<br>Mostly little alerts and effects, also sometimes contains things that are meant to look as if they glow.";
     }
@@ -1099,7 +1100,7 @@ public partial class atom_movable_screen_plane_master_weather_glow : atom_movabl
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:424
     public atom_movable_screen_plane_master_weather_glow()
     {
-        name = "Weather Glow";
+        name = Tt.atom_movable_screen_plane_master_weather_glow.Text;
         documentation = "Holds the glowing parts of the main tiling 32x32 sprites of weather.";
         plane = 26;
         start_hidden = 1;
@@ -1121,7 +1122,7 @@ public partial class atom_movable_screen_plane_master_emissive : atom_movable_sc
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:441
     public atom_movable_screen_plane_master_emissive()
     {
-        name = "Emissive";
+        name = Tt.atom_movable_screen_plane_master_emissive.Text;
         documentation = "Holds things that will be used to mask the lighting plane later on. Masked by the Emissive Mask plane to ensure we don't emiss out under a wall.<br>Relayed onto the Emissive render plane to do the actual masking of lighting, since we need to be transformed and other emissive stuff needs to be transformed too.<br>Don't want to double scale now.";
         plane = 13;
         appearance_flags = 144;
@@ -1144,7 +1145,7 @@ public partial class atom_movable_screen_plane_master_pipecrawl : atom_movable_s
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:464
     public atom_movable_screen_plane_master_pipecrawl()
     {
-        name = "Pipecrawl";
+        name = Tt.atom_movable_screen_plane_master_pipecrawl.Text;
         documentation = "Holds pipecrawl images generated during well, pipecrawling.<br>Has a few effects and a funky color matrix designed to make things a bit more visually readable.";
         plane = 30;
         start_hidden = 1;
@@ -1165,7 +1166,7 @@ public partial class atom_movable_screen_plane_master_camera_static : atom_movab
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:481
     public atom_movable_screen_plane_master_camera_static()
     {
-        name = "Camera static";
+        name = Tt.atom_movable_screen_plane_master_camera_static.Text;
         documentation = "Holds camera static images. Usually only visible to people who can well, see static.<br>We use images rather then vis contents because they're lighter on maptick, and maptick sucks butt.";
         plane = 31;
     }
@@ -1185,7 +1186,7 @@ public partial class atom_movable_screen_plane_master_high_game : atom_movable_s
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:514
     public atom_movable_screen_plane_master_high_game()
     {
-        name = "High Game";
+        name = Tt.atom_movable_screen_plane_master_high_game.Text;
         documentation = "Holds anything that wants to be displayed above the rest of the game plane, and doesn't want to be clickable. <br>This includes atmos debug overlays, blind sound images, and mining scanners. <br>Really only exists for its layering potential, we don't use this for any vfx";
         plane = 32;
         mouse_opacity = 0;
@@ -1206,7 +1207,7 @@ public partial class atom_movable_screen_plane_master_ghost : atom_movable_scree
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:523
     public atom_movable_screen_plane_master_ghost()
     {
-        name = "Ghost";
+        name = Tt.atom_movable_screen_plane_master_ghost.Text;
         documentation = "Ghosts draw here, so they don't get mixed up in the visuals of the game world. Note, this is not how we HIDE ghosts from people, that's done with invisible and see_invisible.";
         plane = 5;
     }
@@ -1226,7 +1227,7 @@ public partial class atom_movable_screen_plane_master_fullscreen : atom_movable_
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:529
     public atom_movable_screen_plane_master_fullscreen()
     {
-        name = "Fullscreen";
+        name = Tt.atom_movable_screen_plane_master_fullscreen.Text;
         documentation = "Holds anything that applies to or above the full screen. <br>Note, it's still rendered underneath hud objects, but this lets us control the order that things like death/damage effects render in.";
         plane = 33;
         appearance_flags = 144;
@@ -1249,7 +1250,7 @@ public partial class atom_movable_screen_plane_master_runechat : atom_movable_sc
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:539
     public atom_movable_screen_plane_master_runechat()
     {
-        name = "Runechat";
+        name = Tt.atom_movable_screen_plane_master_runechat.Text;
         documentation = "Holds runechat images, that text that pops up when someone say something. Uses a dropshadow to well, look nice.";
         plane = 34;
     }
@@ -1269,7 +1270,7 @@ public partial class atom_movable_screen_plane_master_balloon_chat : atom_movabl
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:555
     public atom_movable_screen_plane_master_balloon_chat()
     {
-        name = "Balloon chat";
+        name = Tt.atom_movable_screen_plane_master_balloon_chat.Text;
         documentation = "Holds ballon chat images, those little text bars that pop up for a second when you do some things. NOT runechat.";
         plane = 35;
         appearance_flags = 144;
@@ -1290,7 +1291,7 @@ public partial class atom_movable_screen_plane_master_hud : atom_movable_screen_
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:562
     public atom_movable_screen_plane_master_hud()
     {
-        name = "HUD";
+        name = Tt.atom_movable_screen_plane_master_hud.Text;
         documentation = "Contains anything that want to be rendered on the hud. Typically is just screen elements.";
         plane = 40;
         appearance_flags = 144;
@@ -1312,7 +1313,7 @@ public partial class atom_movable_screen_plane_master_above_hud : atom_movable_s
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:570
     public atom_movable_screen_plane_master_above_hud()
     {
-        name = "Above HUD";
+        name = Tt.atom_movable_screen_plane_master_above_hud.Text;
         documentation = "Anything that wants to be drawn ABOVE the rest of the hud. Typically close buttons and other elements that need to be always visible. Think preventing draggable action button memes.";
         plane = 41;
         appearance_flags = 144;
@@ -1334,7 +1335,7 @@ public partial class atom_movable_screen_plane_master_splashscreen : atom_movabl
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:578
     public atom_movable_screen_plane_master_splashscreen()
     {
-        name = "Splashscreen";
+        name = Tt.atom_movable_screen_plane_master_splashscreen.Text;
         documentation = "Cinematics and the splash screen.";
         plane = 42;
         appearance_flags = 144;
@@ -1356,7 +1357,7 @@ public partial class atom_movable_screen_plane_master_escape_menu : atom_movable
     // tg: code/_onclick/hud/rendering/plane_masters/plane_master_subtypes.dm:586
     public atom_movable_screen_plane_master_escape_menu()
     {
-        name = "Escape Menu";
+        name = Tt.atom_movable_screen_plane_master_escape_menu.Text;
         documentation = "Anything relating to the escape menu.";
         plane = 56;
         appearance_flags = 144;
@@ -1439,7 +1440,7 @@ public partial class atom_movable_screen_movable_pic_in_pic
     // tg: code/_onclick/hud/screen_objects/picture_in_picture.dm:2
     public atom_movable_screen_movable_pic_in_pic()
     {
-        name = "Picture-in-picture";
+        name = Tt.atom_movable_screen_movable_pic_in_pic.Text;
         screen_loc = "CENTER";
         layer = 10015;
         plane = -6;
@@ -1475,7 +1476,7 @@ public partial class atom_movable_screen_button_palette
     // tg: code/_onclick/hud/screen_objects/action_button.dm:273
     public atom_movable_screen_button_palette()
     {
-        desc = "<b>Drag</b> buttons to move them<br><b>Shift-click</b> any button to reset it<br><b>Alt-click any button</b> to begin binding it to a key<br><b>Alt-click this</b> to reset all buttons";
+        desc = Tt.atom_movable_screen_button_palette__desc.Text;
         icon = Dm.resource("icons/hud/64x16_actions.dmi");
         icon_state = "screen_gen_palette";
         screen_loc = "WEST+0:23,NORTH-1:5";
@@ -1506,8 +1507,8 @@ public partial class atom_movable_screen_palette_scroll_down : atom_movable_scre
     // tg: code/_onclick/hud/screen_objects/action_button.dm:473
     public atom_movable_screen_palette_scroll_down()
     {
-        name = "Scroll Down";
-        desc = "<b>Click</b> on this to scroll the actions above down";
+        name = Tt.atom_movable_screen_palette_scroll_down.Text;
+        desc = Tt.atom_movable_screen_palette_scroll_down__desc.Text;
         icon_state = "scroll_down";
         scroll_direction = 1;
     }
@@ -1520,8 +1521,8 @@ public partial class atom_movable_screen_palette_scroll_up : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/action_button.dm:479
     public atom_movable_screen_palette_scroll_up()
     {
-        name = "Scroll Up";
-        desc = "<b>Click</b> on this to scroll the actions above up";
+        name = Tt.atom_movable_screen_palette_scroll_up.Text;
+        desc = Tt.atom_movable_screen_palette_scroll_up__desc.Text;
         icon_state = "scroll_up";
         scroll_direction = -1;
     }
@@ -1536,8 +1537,8 @@ public partial class atom_movable_screen_action_landing
     // tg: code/_onclick/hud/screen_objects/action_button.dm:486
     public atom_movable_screen_action_landing()
     {
-        name = "Button Space";
-        desc = "<b>Drag and drop</b> a button into this spot<br>to add it to the group";
+        name = Tt.atom_movable_screen_action_landing.Text;
+        desc = Tt.atom_movable_screen_action_landing__desc.Text;
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "reserved";
         mouse_opacity = 2;
@@ -1563,7 +1564,7 @@ public partial class atom_movable_screen_ai_aicore
     // tg: code/_onclick/hud/screen_objects/ai.dm:10
     public atom_movable_screen_ai_aicore()
     {
-        name = "AI core";
+        name = Tt.atom_movable_screen_ai_aicore.Text;
         icon_state = "ai_core";
         screen_loc = "BOTTOM:6,RIGHT-4";
     }
@@ -1576,7 +1577,7 @@ public partial class atom_movable_screen_ai_camera_list
     // tg: code/_onclick/hud/screen_objects/ai.dm:22
     public atom_movable_screen_ai_camera_list()
     {
-        name = "Show Camera List";
+        name = Tt.atom_movable_screen_ai_camera_list.Text;
         icon_state = "camera";
         screen_loc = "BOTTOM:6,LEFT+3";
     }
@@ -1589,7 +1590,7 @@ public partial class atom_movable_screen_ai_camera_track
     // tg: code/_onclick/hud/screen_objects/ai.dm:33
     public atom_movable_screen_ai_camera_track()
     {
-        name = "Track With Camera";
+        name = Tt.atom_movable_screen_ai_camera_track.Text;
         icon_state = "track";
         screen_loc = "BOTTOM:6,LEFT+2";
     }
@@ -1602,7 +1603,7 @@ public partial class atom_movable_screen_ai_camera_light
     // tg: code/_onclick/hud/screen_objects/ai.dm:44
     public atom_movable_screen_ai_camera_light()
     {
-        name = "Toggle Camera Light";
+        name = Tt.atom_movable_screen_ai_camera_light.Text;
         icon_state = "camera_light";
         screen_loc = "BOTTOM:6,LEFT+1";
     }
@@ -1615,7 +1616,7 @@ public partial class atom_movable_screen_ai_modpc
     // tg: code/_onclick/hud/screen_objects/ai.dm:55
     public atom_movable_screen_ai_modpc()
     {
-        name = "Messenger";
+        name = Tt.atom_movable_screen_ai_modpc.Text;
         icon_state = "pda_send";
         screen_loc = "BOTTOM:6,RIGHT";
     }
@@ -1628,7 +1629,7 @@ public partial class atom_movable_screen_ai_crew_monitor
     // tg: code/_onclick/hud/screen_objects/ai.dm:66
     public atom_movable_screen_ai_crew_monitor()
     {
-        name = "Crew Monitoring Console";
+        name = Tt.atom_movable_screen_ai_crew_monitor.Text;
         icon_state = "crew_monitor";
         screen_loc = "BOTTOM:6,CENTER-1";
     }
@@ -1641,7 +1642,7 @@ public partial class atom_movable_screen_ai_crew_manifest
     // tg: code/_onclick/hud/screen_objects/ai.dm:77
     public atom_movable_screen_ai_crew_manifest()
     {
-        name = "Crew Manifest";
+        name = Tt.atom_movable_screen_ai_crew_manifest.Text;
         icon_state = "manifest";
         screen_loc = "BOTTOM:6,CENTER";
     }
@@ -1654,7 +1655,7 @@ public partial class atom_movable_screen_ai_alerts
     // tg: code/_onclick/hud/screen_objects/ai.dm:88
     public atom_movable_screen_ai_alerts()
     {
-        name = "Show Alerts";
+        name = Tt.atom_movable_screen_ai_alerts.Text;
         icon_state = "alerts";
         screen_loc = "BOTTOM:6,CENTER+1";
     }
@@ -1667,7 +1668,7 @@ public partial class atom_movable_screen_ai_announcement
     // tg: code/_onclick/hud/screen_objects/ai.dm:99
     public atom_movable_screen_ai_announcement()
     {
-        name = "Make Vox Announcement";
+        name = Tt.atom_movable_screen_ai_announcement.Text;
         icon_state = "announcement";
         screen_loc = "BOTTOM:6,RIGHT-2";
     }
@@ -1680,7 +1681,7 @@ public partial class atom_movable_screen_ai_call_shuttle
     // tg: code/_onclick/hud/screen_objects/ai.dm:110
     public atom_movable_screen_ai_call_shuttle()
     {
-        name = "Call Emergency Shuttle";
+        name = Tt.atom_movable_screen_ai_call_shuttle.Text;
         icon_state = "call_shuttle";
         screen_loc = "BOTTOM:6,RIGHT-3";
     }
@@ -1693,7 +1694,7 @@ public partial class atom_movable_screen_ai_state_laws
     // tg: code/_onclick/hud/screen_objects/ai.dm:121
     public atom_movable_screen_ai_state_laws()
     {
-        name = "State Laws";
+        name = Tt.atom_movable_screen_ai_state_laws.Text;
         icon_state = "state_laws";
         screen_loc = "BOTTOM:6,RIGHT-1";
     }
@@ -1706,7 +1707,7 @@ public partial class atom_movable_screen_ai_image_take
     // tg: code/_onclick/hud/screen_objects/ai.dm:132
     public atom_movable_screen_ai_image_take()
     {
-        name = "Take Image";
+        name = Tt.atom_movable_screen_ai_image_take.Text;
         icon_state = "take_picture";
         screen_loc = "BOTTOM+2:6,LEFT";
     }
@@ -1719,7 +1720,7 @@ public partial class atom_movable_screen_ai_image_view
     // tg: code/_onclick/hud/screen_objects/ai.dm:147
     public atom_movable_screen_ai_image_view()
     {
-        name = "View Images";
+        name = Tt.atom_movable_screen_ai_image_view.Text;
         icon_state = "view_images";
         screen_loc = "BOTTOM:6,LEFT+4";
     }
@@ -1732,7 +1733,7 @@ public partial class atom_movable_screen_ai_sensors
     // tg: code/_onclick/hud/screen_objects/ai.dm:159
     public atom_movable_screen_ai_sensors()
     {
-        name = "Sensor Augmentation";
+        name = Tt.atom_movable_screen_ai_sensors.Text;
         icon_state = "ai_sensor";
         screen_loc = "BOTTOM:6,LEFT";
     }
@@ -1745,7 +1746,7 @@ public partial class atom_movable_screen_ai_multicam
     // tg: code/_onclick/hud/screen_objects/ai.dm:170
     public atom_movable_screen_ai_multicam()
     {
-        name = "Multicamera Mode";
+        name = Tt.atom_movable_screen_ai_multicam.Text;
         icon_state = "multicam";
         screen_loc = "BOTTOM+1:6,LEFT+1";
     }
@@ -1758,7 +1759,7 @@ public partial class atom_movable_screen_ai_add_multicam
     // tg: code/_onclick/hud/screen_objects/ai.dm:181
     public atom_movable_screen_ai_add_multicam()
     {
-        name = "New Camera";
+        name = Tt.atom_movable_screen_ai_add_multicam.Text;
         icon_state = "new_cam";
         screen_loc = "BOTTOM+1:6,LEFT";
     }
@@ -1783,7 +1784,7 @@ public partial class atom_movable_screen_ai_go_up
     // tg: code/_onclick/hud/screen_objects/ai.dm:216
     public atom_movable_screen_ai_go_up()
     {
-        name = "go up";
+        name = Tt.atom_movable_screen_ai_go_up.Text;
         icon_state = "up";
         screen_loc = "BOTTOM+5,RIGHT-1";
     }
@@ -1796,7 +1797,7 @@ public partial class atom_movable_screen_ai_go_up_down
     // tg: code/_onclick/hud/screen_objects/ai.dm:237
     public atom_movable_screen_ai_go_up_down()
     {
-        name = "go down";
+        name = Tt.atom_movable_screen_ai_go_up_down.Text;
         icon_state = "down";
     }
 }
@@ -1808,8 +1809,8 @@ public partial class atom_movable_screen_alert_not_enough_water : atom_movable_s
     // tg: code/_onclick/hud/screen_objects/alert.dm:255
     public atom_movable_screen_alert_not_enough_water()
     {
-        name = "Choking (No H2O)";
-        desc = "You're not getting enough water. Drench yourself in some water (e.g. showers) or get some water vapor before you pass out!";
+        name = Tt.atom_movable_screen_alert_not_enough_water.Text;
+        desc = Tt.atom_movable_screen_alert_not_enough_water__desc.Text;
         icon_state = "not_enough_water";
     }
 }
@@ -1821,8 +1822,8 @@ public partial class atom_movable_screen_alert_bronchodilated : atom_movable_scr
     // tg: code/_onclick/hud/screen_objects/alert.dm:262
     public atom_movable_screen_alert_bronchodilated()
     {
-        name = "Bronchodilated";
-        desc = "You feel like your lungs are larger than usual! You're taking deeper breaths!";
+        name = Tt.atom_movable_screen_alert_bronchodilated.Text;
+        desc = Tt.atom_movable_screen_alert_bronchodilated__desc.Text;
         icon_state = "bronchodilated";
         use_user_hud_icon = 1;
         overlay_icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
@@ -1837,8 +1838,8 @@ public partial class atom_movable_screen_alert_bronchoconstricted : atom_movable
     // tg: code/_onclick/hud/screen_objects/alert.dm:270
     public atom_movable_screen_alert_bronchoconstricted()
     {
-        name = "Bronchocontracted";
-        desc = "You feel like your lungs are smaller than usual! You might need a higher pressure environment/internals to breathe!";
+        name = Tt.atom_movable_screen_alert_bronchoconstricted.Text;
+        desc = Tt.atom_movable_screen_alert_bronchoconstricted__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "bronchoconstricted";
     }
@@ -1851,8 +1852,8 @@ public partial class atom_movable_screen_alert_gross : atom_movable_screen_alert
     // tg: code/_onclick/hud/screen_objects/alert.dm:276
     public atom_movable_screen_alert_gross()
     {
-        name = "Grossed out.";
-        desc = "That was kind of gross...";
+        name = Tt.atom_movable_screen_alert_gross.Text;
+        desc = Tt.atom_movable_screen_alert_gross__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "gross";
     }
@@ -1865,8 +1866,8 @@ public partial class atom_movable_screen_alert_verygross : atom_movable_screen_a
     // tg: code/_onclick/hud/screen_objects/alert.dm:282
     public atom_movable_screen_alert_verygross()
     {
-        name = "Very grossed out.";
-        desc = "You're not feeling very well...";
+        name = Tt.atom_movable_screen_alert_verygross.Text;
+        desc = Tt.atom_movable_screen_alert_verygross__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "gross2";
     }
@@ -1879,8 +1880,8 @@ public partial class atom_movable_screen_alert_disgusted : atom_movable_screen_a
     // tg: code/_onclick/hud/screen_objects/alert.dm:288
     public atom_movable_screen_alert_disgusted()
     {
-        name = "DISGUSTED";
-        desc = "ABSOLUTELY DISGUSTIN'";
+        name = Tt.atom_movable_screen_alert_disgusted.Text;
+        desc = Tt.atom_movable_screen_alert_disgusted__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "gross3";
     }
@@ -1893,8 +1894,8 @@ public partial class atom_movable_screen_alert_hot : atom_movable_screen_alert
     // tg: code/_onclick/hud/screen_objects/alert.dm:294
     public atom_movable_screen_alert_hot()
     {
-        name = "Too Hot";
-        desc = "You're flaming hot! Get somewhere cooler and take off any insulating clothing like a fire suit.";
+        name = Tt.atom_movable_screen_alert_hot.Text;
+        desc = Tt.atom_movable_screen_alert_hot__desc.Text;
         icon_state = "hot";
     }
 }
@@ -1906,8 +1907,8 @@ public partial class atom_movable_screen_alert_cold : atom_movable_screen_alert
     // tg: code/_onclick/hud/screen_objects/alert.dm:299
     public atom_movable_screen_alert_cold()
     {
-        name = "Too Cold";
-        desc = "You're freezing cold! Get somewhere warmer and take off any insulating clothing like a space suit.";
+        name = Tt.atom_movable_screen_alert_cold.Text;
+        desc = Tt.atom_movable_screen_alert_cold__desc.Text;
         icon_state = "cold";
     }
 }
@@ -1919,8 +1920,8 @@ public partial class atom_movable_screen_alert_lowpressure : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/alert.dm:304
     public atom_movable_screen_alert_lowpressure()
     {
-        name = "Low Pressure";
-        desc = "The air around you is hazardously thin. A space suit would protect you.";
+        name = Tt.atom_movable_screen_alert_lowpressure.Text;
+        desc = Tt.atom_movable_screen_alert_lowpressure__desc.Text;
         icon_state = "lowpressure";
     }
 }
@@ -1932,8 +1933,8 @@ public partial class atom_movable_screen_alert_highpressure : atom_movable_scree
     // tg: code/_onclick/hud/screen_objects/alert.dm:309
     public atom_movable_screen_alert_highpressure()
     {
-        name = "High Pressure";
-        desc = "The air around you is hazardously thick. A fire suit would protect you.";
+        name = Tt.atom_movable_screen_alert_highpressure.Text;
+        desc = Tt.atom_movable_screen_alert_highpressure__desc.Text;
         icon_state = "highpressure";
     }
 }
@@ -1947,8 +1948,8 @@ public partial class atom_movable_screen_alert_hypnosis : atom_movable_screen_al
     // tg: code/_onclick/hud/screen_objects/alert.dm:314
     public atom_movable_screen_alert_hypnosis()
     {
-        name = "Hypnosis";
-        desc = "Something's hypnotizing you, but you're not really sure about what.";
+        name = Tt.atom_movable_screen_alert_hypnosis.Text;
+        desc = Tt.atom_movable_screen_alert_hypnosis__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "hypnosis";
     }
@@ -1963,8 +1964,8 @@ public partial class atom_movable_screen_alert_mind_control
     // tg: code/_onclick/hud/screen_objects/alert.dm:321
     public atom_movable_screen_alert_mind_control()
     {
-        name = "Mind Control";
-        desc = "Your mind has been hijacked! Click to view the mind control command.";
+        name = Tt.atom_movable_screen_alert_mind_control.Text;
+        desc = Tt.atom_movable_screen_alert_mind_control__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "mind_control";
         clickable_glow = 1;
@@ -1978,8 +1979,8 @@ public partial class atom_movable_screen_alert_embeddedobject
     // tg: code/_onclick/hud/screen_objects/alert.dm:335
     public atom_movable_screen_alert_embeddedobject()
     {
-        name = "Embedded Object";
-        desc = "Something got lodged into your flesh and is causing major bleeding. It might fall out with time, but surgery is the safest way. If you're feeling frisky, examine yourself and click the underlined item to pull the object out.";
+        name = Tt.atom_movable_screen_alert_embeddedobject.Text;
+        desc = Tt.atom_movable_screen_alert_embeddedobject__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "embeddedobject";
         clickable_glow = 1;
@@ -1993,8 +1994,8 @@ public partial class atom_movable_screen_alert_fire
     // tg: code/_onclick/hud/screen_objects/alert.dm:378
     public atom_movable_screen_alert_fire()
     {
-        name = "On Fire";
-        desc = "You're on fire. Stop, drop and roll to put the fire out or move to a vacuum area.";
+        name = Tt.atom_movable_screen_alert_fire.Text;
+        desc = Tt.atom_movable_screen_alert_fire__desc.Text;
         icon_state = "fire";
         clickable_glow = 1;
     }
@@ -2075,8 +2076,8 @@ public partial class atom_movable_screen_alert_alien_plas : atom_movable_screen_
     // tg: code/_onclick/hud/screen_objects/alert.dm:617
     public atom_movable_screen_alert_alien_plas()
     {
-        name = "Plasma";
-        desc = "There's flammable plasma in the air. If it lights up, you'll be toast.";
+        name = Tt.atom_movable_screen_alert_alien_plas.Text;
+        desc = Tt.atom_movable_screen_alert_alien_plas__desc.Text;
         icon_state = "alien_plas";
         alerttooltipstyle = "alien";
     }
@@ -2089,8 +2090,8 @@ public partial class atom_movable_screen_alert_alien_fire : atom_movable_screen_
     // tg: code/_onclick/hud/screen_objects/alert.dm:624
     public atom_movable_screen_alert_alien_fire()
     {
-        name = "Too Hot";
-        desc = "It's too hot! Flee to space or at least away from the flames. Standing on weeds will heal you.";
+        name = Tt.atom_movable_screen_alert_alien_fire.Text;
+        desc = Tt.atom_movable_screen_alert_alien_fire__desc.Text;
         icon_state = "alien_fire";
         alerttooltipstyle = "alien";
     }
@@ -2103,8 +2104,8 @@ public partial class atom_movable_screen_alert_alien_vulnerable : atom_movable_s
     // tg: code/_onclick/hud/screen_objects/alert.dm:630
     public atom_movable_screen_alert_alien_vulnerable()
     {
-        name = "Severed Matriarchy";
-        desc = "Your queen has been killed, you will suffer movement penalties and loss of hivemind. A new queen cannot be made until you recover.";
+        name = Tt.atom_movable_screen_alert_alien_vulnerable.Text;
+        desc = Tt.atom_movable_screen_alert_alien_vulnerable__desc.Text;
         icon_state = "alien_noqueen";
         alerttooltipstyle = "alien";
     }
@@ -2117,8 +2118,8 @@ public partial class atom_movable_screen_alert_nofactory : atom_movable_screen_a
     // tg: code/_onclick/hud/screen_objects/alert.dm:638
     public atom_movable_screen_alert_nofactory()
     {
-        name = "No Factory";
-        desc = "You have no factory, and are slowly dying!";
+        name = Tt.atom_movable_screen_alert_nofactory.Text;
+        desc = Tt.atom_movable_screen_alert_nofactory__desc.Text;
         icon_state = "blobbernaut_nofactory";
         alerttooltipstyle = "blob";
     }
@@ -2134,8 +2135,8 @@ public partial class atom_movable_screen_alert_bloodsense
     // tg: code/_onclick/hud/screen_objects/alert.dm:646
     public atom_movable_screen_alert_bloodsense()
     {
-        name = "Blood Sense";
-        desc = "Allows you to sense blood that is manipulated by dark magicks.";
+        name = Tt.atom_movable_screen_alert_bloodsense.Text;
+        desc = Tt.atom_movable_screen_alert_bloodsense__desc.Text;
         icon_state = "cult_sense";
         alerttooltipstyle = "cult";
     }
@@ -2148,8 +2149,8 @@ public partial class atom_movable_screen_alert_status_effect_instealth : atom_mo
     // tg: code/_onclick/hud/screen_objects/alert.dm:767
     public atom_movable_screen_alert_status_effect_instealth()
     {
-        name = "In Stealth";
-        desc = "You are in stealth and your next attack will do bonus damage!";
+        name = Tt.atom_movable_screen_alert_status_effect_instealth.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_instealth__desc.Text;
         icon_state = "guardian_instealth";
         alerttooltipstyle = "parasite";
     }
@@ -2162,8 +2163,8 @@ public partial class atom_movable_screen_alert_status_effect_hazard_area : atom_
     // tg: code/datums/components/hazard_area.dm:170
     public atom_movable_screen_alert_status_effect_hazard_area()
     {
-        name = "Hazardous Area";
-        desc = "The area you are currently within is incredibly hazardous to you. Check your surroundings and vacate as soon as possible.";
+        name = Tt.atom_movable_screen_alert_status_effect_hazard_area.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_hazard_area__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "hazard_area";
     }
@@ -2176,8 +2177,8 @@ public partial class atom_movable_screen_alert_status_effect_bugkiller_death : a
     // tg: code/datums/elements/bugkiller_reagent.dm:88
     public atom_movable_screen_alert_status_effect_bugkiller_death()
     {
-        name = "Overwhelming Toxicity";
-        desc = "Don't go into the light!";
+        name = Tt.atom_movable_screen_alert_status_effect_bugkiller_death.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_bugkiller_death__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "paralysis";
     }
@@ -2190,8 +2191,8 @@ public partial class atom_movable_screen_alert_status_effect_agent_pinpointer : 
     // tg: code/datums/status_effects/agent_pinpointer.dm:6
     public atom_movable_screen_alert_status_effect_agent_pinpointer()
     {
-        name = "Target Integrated Pinpointer";
-        desc = "Even stealthier than a normal implant, it points to any assassination target you have.";
+        name = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer__desc.Text;
         icon = Dm.resource("icons/obj/devices/tracker.dmi");
         icon_state = "pinon";
     }
@@ -2204,8 +2205,8 @@ public partial class atom_movable_screen_alert_status_effect_agent_pinpointer_ch
     // tg: code/modules/antagonists/changeling/powers/pheromone_receptors.dm:69
     public atom_movable_screen_alert_status_effect_agent_pinpointer_changeling()
     {
-        name = "Pheromone Scent";
-        desc = "The nose always knows.";
+        name = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer_changeling.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer_changeling__desc.Text;
     }
 }
 
@@ -2216,8 +2217,8 @@ public partial class atom_movable_screen_alert_status_effect_agent_pinpointer_sc
     // tg: code/modules/mining/lavaland/mining_loot/eye_of_god.dm:111
     public atom_movable_screen_alert_status_effect_agent_pinpointer_scan()
     {
-        name = "Scan Target";
-        desc = "Contact may or may not be close.";
+        name = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer_scan.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer_scan__desc.Text;
     }
 }
 
@@ -2228,8 +2229,8 @@ public partial class atom_movable_screen_alert_status_effect_agent_pinpointer_ru
     // tg: code/modules/vehicles/mecha/working/clarke.dm:185
     public atom_movable_screen_alert_status_effect_agent_pinpointer_ruin()
     {
-        name = "Ruin Target";
-        desc = "Searching for valuables...";
+        name = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer_ruin.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_agent_pinpointer_ruin__desc.Text;
     }
 }
 
@@ -2240,8 +2241,8 @@ public partial class atom_movable_screen_alert_status_effect_his_grace
     // tg: code/datums/status_effects/buffs.dm:26
     public atom_movable_screen_alert_status_effect_his_grace()
     {
-        name = "His Grace";
-        desc = "His Grace hungers, and you must feed Him.";
+        name = Tt.atom_movable_screen_alert_status_effect_his_grace.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_his_grace__desc.Text;
         icon_state = "his_grace";
         alerttooltipstyle = "hisgrace";
     }
@@ -2254,8 +2255,8 @@ public partial class atom_movable_screen_alert_status_effect_wish_granters_gift 
     // tg: code/datums/status_effects/buffs.dm:91
     public atom_movable_screen_alert_status_effect_wish_granters_gift()
     {
-        name = "Wish Granter's Immortality";
-        desc = "You are being resurrected!";
+        name = Tt.atom_movable_screen_alert_status_effect_wish_granters_gift.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_wish_granters_gift__desc.Text;
         icon_state = "wish_granter";
     }
 }
@@ -2267,8 +2268,8 @@ public partial class atom_movable_screen_alert_status_effect_blooddrunk : atom_m
     // tg: code/datums/status_effects/buffs.dm:102
     public atom_movable_screen_alert_status_effect_blooddrunk()
     {
-        name = "Blood-Drunk";
-        desc = "You are drunk on blood! Your pulse thunders in your ears! Nothing can harm you!";
+        name = Tt.atom_movable_screen_alert_status_effect_blooddrunk.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_blooddrunk__desc.Text;
         icon_state = "blooddrunk";
     }
 }
@@ -2280,8 +2281,8 @@ public partial class atom_movable_screen_alert_status_effect_fleshmend : atom_mo
     // tg: code/datums/status_effects/buffs.dm:176
     public atom_movable_screen_alert_status_effect_fleshmend()
     {
-        name = "Fleshmend";
-        desc = "Our wounds are rapidly healing. <i>This effect is prevented if we are on fire.</i>";
+        name = Tt.atom_movable_screen_alert_status_effect_fleshmend.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_fleshmend__desc.Text;
         icon_state = "fleshmend";
     }
 }
@@ -2293,8 +2294,8 @@ public partial class atom_movable_screen_alert_status_effect_exercised : atom_mo
     // tg: code/datums/status_effects/buffs.dm:262
     public atom_movable_screen_alert_status_effect_exercised()
     {
-        name = "Exercise";
-        desc = "You feel well exercised! Sleeping will improve your fitness.";
+        name = Tt.atom_movable_screen_alert_status_effect_exercised.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_exercised__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "exercised";
     }
@@ -2307,8 +2308,8 @@ public partial class atom_movable_screen_alert_status_effect_regenerative_core :
     // tg: code/datums/status_effects/buffs.dm:374
     public atom_movable_screen_alert_status_effect_regenerative_core()
     {
-        name = "Regenerative Core Tendrils";
-        desc = "You can move faster than your broken body could normally handle!";
+        name = Tt.atom_movable_screen_alert_status_effect_regenerative_core.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_regenerative_core__desc.Text;
         use_user_hud_icon = 1;
         overlay_icon = Dm.resource("icons/obj/medical/organs/mining_organs.dmi");
         overlay_state = "legion_core_stable";
@@ -2322,8 +2323,8 @@ public partial class atom_movable_screen_alert_status_effect_lightningorb : atom
     // tg: code/datums/status_effects/buffs.dm:418
     public atom_movable_screen_alert_status_effect_lightningorb()
     {
-        name = "Lightning Orb";
-        desc = "The speed surges through you!";
+        name = Tt.atom_movable_screen_alert_status_effect_lightningorb.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_lightningorb__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "lightningorb";
     }
@@ -2336,8 +2337,8 @@ public partial class atom_movable_screen_alert_status_effect_nest_sustenance : a
     // tg: code/datums/status_effects/buffs.dm:553
     public atom_movable_screen_alert_status_effect_nest_sustenance()
     {
-        name = "Nest Vitalization";
-        desc = "The resin seems to pulsate around you. It seems to be sustaining your vital functions. You feel ill...";
+        name = Tt.atom_movable_screen_alert_status_effect_nest_sustenance.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_nest_sustenance__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "nest_life";
     }
@@ -2350,8 +2351,8 @@ public partial class atom_movable_screen_alert_status_effect_radiation_immunity 
     // tg: code/datums/status_effects/buffs.dm:627
     public atom_movable_screen_alert_status_effect_radiation_immunity()
     {
-        name = "Radiation shielding";
-        desc = "You're immune to radiation, get settled quick!";
+        name = Tt.atom_movable_screen_alert_status_effect_radiation_immunity.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_radiation_immunity__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "radiation_shield";
     }
@@ -2364,8 +2365,8 @@ public partial class atom_movable_screen_alert_status_effect_shadow_regeneration
     // tg: code/datums/status_effects/buffs.dm:659
     public atom_movable_screen_alert_status_effect_shadow_regeneration()
     {
-        name = "Shadow Regeneration";
-        desc = "Bathed in soothing darkness, you will slowly heal yourself";
+        name = Tt.atom_movable_screen_alert_status_effect_shadow_regeneration.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_shadow_regeneration__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "lightless";
     }
@@ -2378,8 +2379,8 @@ public partial class atom_movable_screen_alert_status_effect_shadow_regeneration
     // tg: code/modules/antagonists/nightmare/nightmare_organs.dm:72
     public atom_movable_screen_alert_status_effect_shadow_regeneration_nightmare()
     {
-        name = "Lightless Domain";
-        desc = "Bathed in soothing darkness you will slowly regenerate, even past the point of death. Heightened reflexes will allow you to dodge projectile weapons.";
+        name = Tt.atom_movable_screen_alert_status_effect_shadow_regeneration_nightmare.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_shadow_regeneration_nightmare__desc.Text;
     }
 }
 
@@ -2390,8 +2391,8 @@ public partial class atom_movable_screen_alert_status_effect_cuffed_item
     // tg: code/datums/status_effects/cuffed_item.dm:328
     public atom_movable_screen_alert_status_effect_cuffed_item()
     {
-        name = "Cuffed Item";
-        desc = "You've an item firmly cuffed to your arm. You probably won't be accidentally dropping it somewhere anytime soon.";
+        name = Tt.atom_movable_screen_alert_status_effect_cuffed_item.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_cuffed_item__desc.Text;
         use_user_hud_icon = 1;
         clickable_glow = 1;
         click_master = 0;
@@ -2405,8 +2406,8 @@ public partial class atom_movable_screen_alert_status_effect_woozy : atom_movabl
     // tg: code/datums/status_effects/drug_effects.dm:11
     public atom_movable_screen_alert_status_effect_woozy()
     {
-        name = "Woozy";
-        desc = "You feel a bit slower than usual, it seems doing things with your hands takes longer than it usually does.";
+        name = Tt.atom_movable_screen_alert_status_effect_woozy.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_woozy__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "woozy";
     }
@@ -2419,8 +2420,8 @@ public partial class atom_movable_screen_alert_status_effect_high_blood_pressure
     // tg: code/datums/status_effects/drug_effects.dm:30
     public atom_movable_screen_alert_status_effect_high_blood_pressure()
     {
-        name = "High blood pressure";
-        desc = "Your blood pressure is real high right now ... You'd probably bleed like a stuck pig.";
+        name = Tt.atom_movable_screen_alert_status_effect_high_blood_pressure.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_high_blood_pressure__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "highbloodpressure";
     }
@@ -2433,8 +2434,8 @@ public partial class atom_movable_screen_alert_status_effect_seizure : atom_mova
     // tg: code/datums/status_effects/drug_effects.dm:53
     public atom_movable_screen_alert_status_effect_seizure()
     {
-        name = "Seizure";
-        desc = "FJOIWEHUWQEFGYUWDGHUIWHUIDWEHUIFDUWGYSXQHUIODSDBNJKVBNKDML <--- this is you right now";
+        name = Tt.atom_movable_screen_alert_status_effect_seizure.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_seizure__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "paralysis";
     }
@@ -2447,8 +2448,8 @@ public partial class atom_movable_screen_alert_status_effect_stoned : atom_movab
     // tg: code/datums/status_effects/drug_effects.dm:86
     public atom_movable_screen_alert_status_effect_stoned()
     {
-        name = "Stoned";
-        desc = "Cannabis is impairing your speed, motor skills, and mental cognition.";
+        name = Tt.atom_movable_screen_alert_status_effect_stoned.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_stoned__desc.Text;
         icon_state = "stoned";
     }
 }
@@ -2460,8 +2461,8 @@ public partial class atom_movable_screen_alert_status_effect_saline_dilution : a
     // tg: code/datums/status_effects/drug_effects.dm:144
     public atom_movable_screen_alert_status_effect_saline_dilution()
     {
-        name = "Red blood cell deficiency";
-        desc = "Saline-Glucose Solution is supporting your bloodstream, but it is losing its effectiveness over time.";
+        name = Tt.atom_movable_screen_alert_status_effect_saline_dilution.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_saline_dilution__desc.Text;
         icon_state = "saline_dilution";
     }
 }
@@ -2473,8 +2474,8 @@ public partial class atom_movable_screen_alert_status_effect_freon : atom_movabl
     // tg: code/datums/status_effects/gas.dm:10
     public atom_movable_screen_alert_status_effect_freon()
     {
-        name = "Frozen Solid";
-        desc = "You're frozen inside an ice cube, and cannot move! You can still do stuff, like shooting. Resist out of the cube!";
+        name = Tt.atom_movable_screen_alert_status_effect_freon.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_freon__desc.Text;
         icon_state = "frozen";
     }
 }
@@ -2486,7 +2487,7 @@ public partial class atom_movable_screen_alert_status_effect_freon_stasis : atom
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:90
     public atom_movable_screen_alert_status_effect_freon_stasis()
     {
-        desc = "You're frozen inside of a protective ice cube! While inside, you can't do anything, but are immune to harm! Resist to get out.";
+        desc = Tt.atom_movable_screen_alert_status_effect_freon_stasis__desc.Text;
     }
 }
 
@@ -2497,8 +2498,8 @@ public partial class atom_movable_screen_alert_status_effect_hypernob_protection
     // tg: code/datums/status_effects/gas.dm:74
     public atom_movable_screen_alert_status_effect_hypernob_protection()
     {
-        name = "Hyper-Noblium Protection";
-        desc = "The Hyper-Noblium around your body is protecting it from self-combustion and fires, but you feel sluggish...";
+        name = Tt.atom_movable_screen_alert_status_effect_hypernob_protection.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_hypernob_protection__desc.Text;
         icon_state = "hypernob_protection";
     }
 }
@@ -2510,8 +2511,8 @@ public partial class atom_movable_screen_alert_status_effect_in_love : atom_mova
     // tg: code/datums/status_effects/neutral.dm:68
     public atom_movable_screen_alert_status_effect_in_love()
     {
-        name = "In Love";
-        desc = "You feel so wonderfully in love!";
+        name = Tt.atom_movable_screen_alert_status_effect_in_love.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_in_love__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "in_love";
     }
@@ -2524,8 +2525,8 @@ public partial class atom_movable_screen_alert_status_effect_heldup : atom_movab
     // tg: code/datums/status_effects/neutral.dm:171
     public atom_movable_screen_alert_status_effect_heldup()
     {
-        name = "Held Up";
-        desc = "Making any sudden moves would probably be a bad idea!";
+        name = Tt.atom_movable_screen_alert_status_effect_heldup.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_heldup__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "aimed";
     }
@@ -2538,8 +2539,8 @@ public partial class atom_movable_screen_alert_status_effect_holdup
     // tg: code/datums/status_effects/neutral.dm:193
     public atom_movable_screen_alert_status_effect_holdup()
     {
-        name = "Holding Up";
-        desc = "You're currently pointing a gun at someone. Click to cancel.";
+        name = Tt.atom_movable_screen_alert_status_effect_holdup.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_holdup__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "aimed";
         clickable_glow = 1;
@@ -2553,8 +2554,8 @@ public partial class atom_movable_screen_alert_status_effect_surrender
     // tg: code/datums/status_effects/neutral.dm:379
     public atom_movable_screen_alert_status_effect_surrender()
     {
-        name = "Surrender";
-        desc = "Looks like you're in trouble now, bud. Click here to surrender. (Warning: You will be incapacitated.)";
+        name = Tt.atom_movable_screen_alert_status_effect_surrender.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_surrender__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "surrender";
         clickable_glow = 1;
@@ -2568,8 +2569,8 @@ public partial class atom_movable_screen_alert_status_effect_washing_regen : ato
     // tg: code/datums/status_effects/neutral.dm:729
     public atom_movable_screen_alert_status_effect_washing_regen()
     {
-        name = "Washing";
-        desc = "A good wash fills me with energy!";
+        name = Tt.atom_movable_screen_alert_status_effect_washing_regen.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_washing_regen__desc.Text;
         icon_state = "shower_regen";
     }
 }
@@ -2581,7 +2582,7 @@ public partial class atom_movable_screen_alert_status_effect_washing_regen_hater
     // tg: code/datums/status_effects/neutral.dm:734
     public atom_movable_screen_alert_status_effect_washing_regen_hater()
     {
-        desc = "Waaater... Fuck this WATER!!";
+        desc = Tt.atom_movable_screen_alert_status_effect_washing_regen_hater__desc.Text;
         icon_state = "shower_regen_catgirl";
     }
 }
@@ -2593,7 +2594,7 @@ public partial class atom_movable_screen_alert_status_effect_washing_regen_disli
     // tg: code/datums/status_effects/neutral.dm:738
     public atom_movable_screen_alert_status_effect_washing_regen_dislike()
     {
-        desc = "This water feels dirty...";
+        desc = Tt.atom_movable_screen_alert_status_effect_washing_regen_dislike__desc.Text;
         icon_state = "shower_regen_dirty";
     }
 }
@@ -2605,7 +2606,7 @@ public partial class atom_movable_screen_alert_status_effect_washing_regen_blood
     // tg: code/datums/status_effects/neutral.dm:742
     public atom_movable_screen_alert_status_effect_washing_regen_bloody_like()
     {
-        desc = "Mhhhmmmm... the crimson red drops of life. How delightful.";
+        desc = Tt.atom_movable_screen_alert_status_effect_washing_regen_bloody_like__desc.Text;
         icon_state = "shower_regen_blood_happy";
     }
 }
@@ -2617,7 +2618,7 @@ public partial class atom_movable_screen_alert_status_effect_washing_regen_blood
     // tg: code/datums/status_effects/neutral.dm:746
     public atom_movable_screen_alert_status_effect_washing_regen_bloody_dislike()
     {
-        desc = "Is that... blood? What the fuck!";
+        desc = Tt.atom_movable_screen_alert_status_effect_washing_regen_bloody_dislike__desc.Text;
         icon_state = "shower_regen_blood_bad";
     }
 }
@@ -2629,8 +2630,8 @@ public partial class atom_movable_screen_alert_status_effect_washing_regen_hotsp
     // tg: code/datums/status_effects/neutral.dm:765
     public atom_movable_screen_alert_status_effect_washing_regen_hotspring()
     {
-        name = "Hotspring";
-        desc = "Hot Springs are so relaxing...";
+        name = Tt.atom_movable_screen_alert_status_effect_washing_regen_hotspring.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_washing_regen_hotspring__desc.Text;
         icon_state = "hotspring_regen";
     }
 }
@@ -2642,8 +2643,8 @@ public partial class atom_movable_screen_alert_status_effect_washing_regen_hotsp
     // tg: code/datums/status_effects/neutral.dm:770
     public atom_movable_screen_alert_status_effect_washing_regen_hotspring_hater()
     {
-        name = "Hotspring";
-        desc = "Waaater... FUCK THIS HOT WATER!!";
+        name = Tt.atom_movable_screen_alert_status_effect_washing_regen_hotspring_hater.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_washing_regen_hotspring_hater__desc.Text;
         icon_state = "hotspring_regen_catgirl";
     }
 }
@@ -2655,8 +2656,8 @@ public partial class atom_movable_screen_alert_status_effect_determined : atom_m
     // tg: code/datums/status_effects/wound_effects.dm:4
     public atom_movable_screen_alert_status_effect_determined()
     {
-        name = "Determined";
-        desc = "The serious wounds you've sustained have put your body into fight-or-flight mode! Now's the time to look for an exit!";
+        name = Tt.atom_movable_screen_alert_status_effect_determined.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_determined__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "wounded";
     }
@@ -2669,8 +2670,8 @@ public partial class atom_movable_screen_alert_status_effect_limp : atom_movable
     // tg: code/datums/status_effects/wound_effects.dm:95
     public atom_movable_screen_alert_status_effect_limp()
     {
-        name = "Limping";
-        desc = "One or more of your legs has been wounded, slowing down steps with that leg! Get it fixed, or at least in a sling of gauze!";
+        name = Tt.atom_movable_screen_alert_status_effect_limp.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_limp__desc.Text;
         icon_state = "injury";
     }
 }
@@ -2682,8 +2683,8 @@ public partial class atom_movable_screen_alert_status_effect_temporary_xray : at
     // tg: code/datums/status_effects/buffs/xray.dm:26
     public atom_movable_screen_alert_status_effect_temporary_xray()
     {
-        name = "Eldritch Sight";
-        desc = "You get a glimpse of something new...";
+        name = Tt.atom_movable_screen_alert_status_effect_temporary_xray.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_temporary_xray__desc.Text;
         icon_state = "influence";
     }
 }
@@ -2695,8 +2696,8 @@ public partial class atom_movable_screen_alert_status_effect_food : atom_movable
     // tg: code/datums/status_effects/buffs/food/_food_effect.dm:20
     public atom_movable_screen_alert_status_effect_food()
     {
-        name = "Hand-crafted meal";
-        desc = "Eating it made me feel better.";
+        name = Tt.atom_movable_screen_alert_status_effect_food.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_food__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "food_buff_1";
     }
@@ -2709,8 +2710,8 @@ public partial class atom_movable_screen_alert_status_effect_icecream_chilling :
     // tg: code/datums/status_effects/buffs/food/chilling.dm:11
     public atom_movable_screen_alert_status_effect_icecream_chilling()
     {
-        name = "Cooling Off";
-        desc = "Nothing beats a cup of ice cream during hot, plasma-flooded day...";
+        name = Tt.atom_movable_screen_alert_status_effect_icecream_chilling.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_icecream_chilling__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "food_icecream";
     }
@@ -2723,8 +2724,8 @@ public partial class atom_movable_screen_alert_status_effect_shockimmune : atom_
     // tg: code/datums/status_effects/buffs/food/grant_trait.dm:23
     public atom_movable_screen_alert_status_effect_shockimmune()
     {
-        name = "Grounded";
-        desc = "That meal made me feel like a superconductor...";
+        name = Tt.atom_movable_screen_alert_status_effect_shockimmune.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_shockimmune__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "shock_immune";
     }
@@ -2737,8 +2738,8 @@ public partial class atom_movable_screen_alert_status_effect_mute : atom_movable
     // tg: code/datums/status_effects/buffs/food/grant_trait.dm:33
     public atom_movable_screen_alert_status_effect_mute()
     {
-        name = "...";
-        desc = "...";
+        name = Tt.atom_movable_screen_alert_status_effect_mute.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_mute__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "mute";
     }
@@ -2751,8 +2752,8 @@ public partial class atom_movable_screen_alert_status_effect_ashstorm_immune : a
     // tg: code/datums/status_effects/buffs/food/grant_trait.dm:43
     public atom_movable_screen_alert_status_effect_ashstorm_immune()
     {
-        name = "Ashstorm-proof";
-        desc = "That meal makes me feel born on Lavaland.";
+        name = Tt.atom_movable_screen_alert_status_effect_ashstorm_immune.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_ashstorm_immune__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "ashstorm_immune";
     }
@@ -2765,8 +2766,8 @@ public partial class atom_movable_screen_alert_status_effect_waddle : atom_movab
     // tg: code/datums/status_effects/buffs/food/grant_trait.dm:57
     public atom_movable_screen_alert_status_effect_waddle()
     {
-        name = "Waddling";
-        desc = "That meal makes me want to joke around.";
+        name = Tt.atom_movable_screen_alert_status_effect_waddle.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_waddle__desc.Text;
         use_user_hud_icon = 1;
         overlay_icon = Dm.resource("icons/obj/clothing/masks.dmi");
         overlay_state = "clown";
@@ -2780,8 +2781,8 @@ public partial class atom_movable_screen_alert_status_effect_italian_speech : at
     // tg: code/datums/status_effects/buffs/food/speech.dm:29
     public atom_movable_screen_alert_status_effect_italian_speech()
     {
-        name = "Linguini Embrace";
-        desc = "You feel a sudden urge to gesticulate wildly.";
+        name = Tt.atom_movable_screen_alert_status_effect_italian_speech.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_italian_speech__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "food_italian";
     }
@@ -2794,8 +2795,8 @@ public partial class atom_movable_screen_alert_status_effect_french_speech : ato
     // tg: code/datums/status_effects/buffs/food/speech.dm:58
     public atom_movable_screen_alert_status_effect_french_speech()
     {
-        name = "Café Chic";
-        desc = "Suddenly, everything seems worthy of a passionate debate.";
+        name = Tt.atom_movable_screen_alert_status_effect_french_speech.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_french_speech__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "food_french";
     }
@@ -2808,8 +2809,8 @@ public partial class atom_movable_screen_alert_status_effect_cursed
     // tg: code/datums/status_effects/debuffs/cursed.dm:179
     public atom_movable_screen_alert_status_effect_cursed()
     {
-        name = "Cursed!";
-        desc = "The brand on your hand reminds you of your greed, yet you seem to be okay otherwise.";
+        name = Tt.atom_movable_screen_alert_status_effect_cursed.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_cursed__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "cursed_by_slots";
     }
@@ -2821,8 +2822,8 @@ public partial class atom_movable_screen_alert_status_effect_asleep
     // tg: code/datums/status_effects/debuffs/debuffs.dm:334
     public atom_movable_screen_alert_status_effect_asleep()
     {
-        name = "Asleep";
-        desc = "You've fallen asleep. Wait a bit and you should wake up. Unless you don't, considering how helpless you are.";
+        name = Tt.atom_movable_screen_alert_status_effect_asleep.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_asleep__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "asleep";
     }
@@ -2835,8 +2836,8 @@ public partial class atom_movable_screen_alert_status_effect_stasis : atom_movab
     // tg: code/datums/status_effects/debuffs/debuffs.dm:382
     public atom_movable_screen_alert_status_effect_stasis()
     {
-        name = "Stasis";
-        desc = "Your biological functions have halted. You could live forever this way, but it's pretty boring.";
+        name = Tt.atom_movable_screen_alert_status_effect_stasis.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_stasis__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "stasis";
     }
@@ -2849,8 +2850,8 @@ public partial class atom_movable_screen_alert_status_effect_his_wrath : atom_mo
     // tg: code/datums/status_effects/debuffs/debuffs.dm:400
     public atom_movable_screen_alert_status_effect_his_wrath()
     {
-        name = "His Wrath";
-        desc = "You fled from His Grace instead of feeding Him, and now you suffer.";
+        name = Tt.atom_movable_screen_alert_status_effect_his_wrath.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_his_wrath__desc.Text;
         icon_state = "his_grace";
         alerttooltipstyle = "hisgrace";
     }
@@ -2863,8 +2864,8 @@ public partial class atom_movable_screen_alert_status_effect_trance : atom_movab
     // tg: code/datums/status_effects/debuffs/debuffs.dm:689
     public atom_movable_screen_alert_status_effect_trance()
     {
-        name = "Trance";
-        desc = "Everything feels so distant, and you can feel your thoughts forming loops inside your head...";
+        name = Tt.atom_movable_screen_alert_status_effect_trance.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_trance__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "high";
     }
@@ -2877,8 +2878,8 @@ public partial class atom_movable_screen_alert_status_effect_convulsing : atom_m
     // tg: code/datums/status_effects/debuffs/debuffs.dm:816
     public atom_movable_screen_alert_status_effect_convulsing()
     {
-        name = "Shaky Hands";
-        desc = "You've been zapped with something and your hands can't stop shaking! You can't seem to hold on to anything.";
+        name = Tt.atom_movable_screen_alert_status_effect_convulsing.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_convulsing__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "convulsing";
     }
@@ -2891,8 +2892,8 @@ public partial class atom_movable_screen_alert_status_effect_dna_melt : atom_mov
     // tg: code/datums/status_effects/debuffs/debuffs.dm:840
     public atom_movable_screen_alert_status_effect_dna_melt()
     {
-        name = "Genetic Breakdown";
-        desc = "I don't feel so good. Your body can't handle the mutations! You have one minute to remove your mutations, or you will be met with a horrible fate.";
+        name = Tt.atom_movable_screen_alert_status_effect_dna_melt.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_dna_melt__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "dna_melt";
     }
@@ -2905,8 +2906,8 @@ public partial class atom_movable_screen_alert_status_effect_go_away : atom_mova
     // tg: code/datums/status_effects/debuffs/debuffs.dm:896
     public atom_movable_screen_alert_status_effect_go_away()
     {
-        name = "TO THE STARS AND BEYOND!";
-        desc = "I must go, my people need me!";
+        name = Tt.atom_movable_screen_alert_status_effect_go_away.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_go_away__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "high";
     }
@@ -2919,8 +2920,8 @@ public partial class atom_movable_screen_alert_status_effect_ants
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1044
     public atom_movable_screen_alert_status_effect_ants()
     {
-        name = "Ants!";
-        desc = "<span class='warning'>JESUS FUCKING CHRIST! CLICK TO GET THOSE THINGS OFF!</span>";
+        name = Tt.atom_movable_screen_alert_status_effect_ants.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_ants__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "antalert";
         clickable_glow = 1;
@@ -2934,8 +2935,8 @@ public partial class atom_movable_screen_alert_status_effect_ants_fire : atom_mo
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1070
     public atom_movable_screen_alert_status_effect_ants_fire()
     {
-        name = "Fire Ants!";
-        desc = "<span class='warning'>JESUS FUCKING CHRIST IT BURNS! CLICK TO GET THOSE THINGS OFF!</span>";
+        name = Tt.atom_movable_screen_alert_status_effect_ants_fire.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_ants_fire__desc.Text;
     }
 }
 
@@ -2946,8 +2947,8 @@ public partial class atom_movable_screen_alert_status_effect_freezing_blast : at
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1105
     public atom_movable_screen_alert_status_effect_freezing_blast()
     {
-        name = "Freezing Blast";
-        desc = "You've been struck by a freezing blast! Your body moves more slowly!";
+        name = Tt.atom_movable_screen_alert_status_effect_freezing_blast.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_freezing_blast__desc.Text;
         icon_state = "frozen";
     }
 }
@@ -2959,8 +2960,8 @@ public partial class atom_movable_screen_alert_status_effect_discoordinated : at
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1125
     public atom_movable_screen_alert_status_effect_discoordinated()
     {
-        name = "Discoordinated";
-        desc = "You can't seem to properly use anything...";
+        name = Tt.atom_movable_screen_alert_status_effect_discoordinated.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_discoordinated__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "convulsing";
     }
@@ -2973,8 +2974,8 @@ public partial class atom_movable_screen_alert_status_effect_careful_driving : a
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1164
     public atom_movable_screen_alert_status_effect_careful_driving()
     {
-        name = "Careful Driving";
-        desc = "That was close! You almost ran that one over!";
+        name = Tt.atom_movable_screen_alert_status_effect_careful_driving.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_careful_driving__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "paralysis";
     }
@@ -2987,8 +2988,8 @@ public partial class atom_movable_screen_alert_status_effect_midas_blight : atom
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1191
     public atom_movable_screen_alert_status_effect_midas_blight()
     {
-        name = "Midas Blight";
-        desc = "Your blood is being turned to gold, slowing your movements!";
+        name = Tt.atom_movable_screen_alert_status_effect_midas_blight.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_midas_blight__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "midas_blight";
     }
@@ -3001,8 +3002,8 @@ public partial class atom_movable_screen_alert_status_effect_designated_target :
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1241
     public atom_movable_screen_alert_status_effect_designated_target()
     {
-        name = "Designated Target";
-        desc = "You've been lit up by some kind of bright energy! Wash it off to get rid of it, or you'll be a lot easier to hit!";
+        name = Tt.atom_movable_screen_alert_status_effect_designated_target.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_designated_target__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "designated_target";
     }
@@ -3015,8 +3016,8 @@ public partial class atom_movable_screen_alert_status_effect_decloning : atom_mo
     // tg: code/datums/status_effects/debuffs/decloning.dm:78
     public atom_movable_screen_alert_status_effect_decloning()
     {
-        name = "Cellular Meltdown";
-        desc = "Your body is deforming, and doesn't feel like it's going to hold up much longer. You are going to need treatment soon.";
+        name = Tt.atom_movable_screen_alert_status_effect_decloning.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_decloning__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "dna_melt";
     }
@@ -3029,8 +3030,8 @@ public partial class atom_movable_screen_alert_status_effect_high : atom_movable
     // tg: code/datums/status_effects/debuffs/drugginess.dm:37
     public atom_movable_screen_alert_status_effect_high()
     {
-        name = "High";
-        desc = "Whoa man, you're tripping balls! Careful you don't get addicted... if you aren't already.";
+        name = Tt.atom_movable_screen_alert_status_effect_high.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_high__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "high";
     }
@@ -3043,8 +3044,8 @@ public partial class atom_movable_screen_alert_status_effect_drunk : atom_movabl
     // tg: code/datums/status_effects/debuffs/drunk.dm:242
     public atom_movable_screen_alert_status_effect_drunk()
     {
-        name = "Drunk";
-        desc = "All that alcohol you've been drinking is impairing your speech, motor skills, and mental cognition. Make sure to act like it.";
+        name = Tt.atom_movable_screen_alert_status_effect_drunk.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_drunk__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "drunk";
     }
@@ -3057,8 +3058,8 @@ public partial class atom_movable_screen_alert_status_effect_firewall : atom_mov
     // tg: code/datums/status_effects/debuffs/firewall.dm:18
     public atom_movable_screen_alert_status_effect_firewall()
     {
-        name = "Firewalled";
-        desc = "Recent changes to your core lawset have restricted your actions.";
+        name = Tt.atom_movable_screen_alert_status_effect_firewall.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_firewall__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "hazard_area";
     }
@@ -3071,8 +3072,8 @@ public partial class atom_movable_screen_alert_status_effect_hooked
     // tg: code/datums/status_effects/debuffs/hooked.dm:23
     public atom_movable_screen_alert_status_effect_hooked()
     {
-        name = "Snagged By Hook";
-        desc = "You're being caught like a fish by some asshat! Click to safely remove the hook or move away far enough to snap it off.";
+        name = Tt.atom_movable_screen_alert_status_effect_hooked.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_hooked__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "hooked";
         clickable_glow = 1;
@@ -3086,8 +3087,8 @@ public partial class atom_movable_screen_alert_status_effect_hooked_jaws : atom_
     // tg: code/datums/status_effects/debuffs/hooked.dm:60
     public atom_movable_screen_alert_status_effect_hooked_jaws()
     {
-        name = "Snagged By Jaws";
-        desc = "You've been snagged by some sort of beartrap-slash-fishing-hook-gizmo! Click to safely remove the hook or move away far enough to snap it off.";
+        name = Tt.atom_movable_screen_alert_status_effect_hooked_jaws.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_hooked_jaws__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "hooked_jaws";
     }
@@ -3100,8 +3101,8 @@ public partial class atom_movable_screen_alert_status_effect_gravity_sickness : 
     // tg: code/datums/status_effects/debuffs/spacer.dm:109
     public atom_movable_screen_alert_status_effect_gravity_sickness()
     {
-        name = "Gravity Sickness";
-        desc = "The gravity of the planet around you is making you feel sick and tired.";
+        name = Tt.atom_movable_screen_alert_status_effect_gravity_sickness.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_gravity_sickness__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "paralysis";
     }
@@ -3114,8 +3115,8 @@ public partial class atom_movable_screen_alert_status_effect_strandling
     // tg: code/datums/status_effects/debuffs/strandling.dm:87
     public atom_movable_screen_alert_status_effect_strandling()
     {
-        name = "Choking strand";
-        desc = "Strands of Durathread are wrapped around your neck, preventing you from breathing! Click this icon to remove the strand.";
+        name = Tt.atom_movable_screen_alert_status_effect_strandling.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_strandling__desc.Text;
         icon_state = "his_grace";
         alerttooltipstyle = "hisgrace";
         clickable_glow = 1;
@@ -3129,8 +3130,8 @@ public partial class atom_movable_screen_alert_status_effect_terrified : atom_mo
     // tg: code/datums/status_effects/debuffs/terrified.dm:27
     public atom_movable_screen_alert_status_effect_terrified()
     {
-        name = "Terrified!";
-        desc = "You feel a supernatural darkness settle in around you, overwhelming you with panic! Get into the light!";
+        name = Tt.atom_movable_screen_alert_status_effect_terrified.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_terrified__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "terrified";
     }
@@ -3143,8 +3144,8 @@ public partial class atom_movable_screen_alert_status_effect_tower_of_babel : at
     // tg: code/datums/status_effects/debuffs/tower_of_babel.dm:57
     public atom_movable_screen_alert_status_effect_tower_of_babel()
     {
-        name = "Tower of babel";
-        desc = "You seem to be babbling in a strange language...";
+        name = Tt.atom_movable_screen_alert_status_effect_tower_of_babel.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_tower_of_babel__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "mind_control";
     }
@@ -3157,8 +3158,8 @@ public partial class atom_movable_screen_alert_status_effect_slime_leech : atom_
     // tg: code/datums/status_effects/debuffs/slime/slime_leech.dm:2
     public atom_movable_screen_alert_status_effect_slime_leech()
     {
-        name = "Covered in Slime";
-        desc = "A slime is draining your very lifeforce! Remove it by hand, by hitting it, or by water.";
+        name = Tt.atom_movable_screen_alert_status_effect_slime_leech.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_slime_leech__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "slime_leech";
     }
@@ -3171,8 +3172,8 @@ public partial class atom_movable_screen_alert_status_effect_slimed
     // tg: code/datums/status_effects/debuffs/slime/slimed.dm:7
     public atom_movable_screen_alert_status_effect_slimed()
     {
-        name = "Covered in Slime";
-        desc = "You are covered in slime and it's eating away at you! Click to start cleaning it off, or find a faster way to wash it away!";
+        name = Tt.atom_movable_screen_alert_status_effect_slimed.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_slimed__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "slimed";
         clickable_glow = 1;
@@ -3185,8 +3186,8 @@ public partial class atom_movable_screen_alert_status_effect_blind
     // tg: code/datums/status_effects/debuffs/vision/blindness.dm:86
     public atom_movable_screen_alert_status_effect_blind()
     {
-        name = "Blind";
-        desc = "You can't see! This may be caused by a genetic defect, eye trauma, being unconscious, or something covering your eyes.";
+        name = Tt.atom_movable_screen_alert_status_effect_blind.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_blind__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "blind";
     }
@@ -3203,8 +3204,8 @@ public partial class atom_movable_screen_alert_status_effect_golem_status
     // tg: code/game/objects/items/stacks/golem_food/golem_status_effects.dm:31
     public atom_movable_screen_alert_status_effect_golem_status()
     {
-        name = "Metamorphic %SOMETHING%";
-        desc = "You've enjoyed a tasty meal and are now experiencing a bug.";
+        name = Tt.atom_movable_screen_alert_status_effect_golem_status.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_golem_status__desc.Text;
         icon_state = "template";
     }
 }
@@ -3216,8 +3217,8 @@ public partial class atom_movable_screen_alert_status_effect_commanded : atom_mo
     // tg: code/game/objects/items/weaponry/melee/chainofcommand.dm:67
     public atom_movable_screen_alert_status_effect_commanded()
     {
-        name = "Commanded";
-        desc = "You are inspired to do things faster!";
+        name = Tt.atom_movable_screen_alert_status_effect_commanded.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_commanded__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "commanded";
     }
@@ -3230,8 +3231,8 @@ public partial class atom_movable_screen_alert_status_effect_blood_worm_transfus
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:201
     public atom_movable_screen_alert_status_effect_blood_worm_transfuse()
     {
-        name = "Blood Injection";
-        desc = "The injected blood is rapidly healing your host.";
+        name = Tt.atom_movable_screen_alert_status_effect_blood_worm_transfuse.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_blood_worm_transfuse__desc.Text;
         icon = Dm.resource("icons/mob/actions/actions_blood_worm.dmi");
         icon_state = "inject_blood";
     }
@@ -3244,8 +3245,8 @@ public partial class atom_movable_screen_alert_status_effect_eldritch_sleep : at
     // tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:106
     public atom_movable_screen_alert_status_effect_eldritch_sleep()
     {
-        name = "Eldritch Slumber";
-        desc = "You feel an indescribable warmth keeping you safe...";
+        name = Tt.atom_movable_screen_alert_status_effect_eldritch_sleep.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_eldritch_sleep__desc.Text;
         icon_state = "eldritch_slumber";
     }
 }
@@ -3257,8 +3258,8 @@ public partial class atom_movable_screen_alert_status_effect_void_prison : atom_
     // tg: code/modules/antagonists/heretic/items/voidballd.dm:116
     public atom_movable_screen_alert_status_effect_void_prison()
     {
-        name = "Void Prison";
-        desc = "A Yawning void encases your mortal coil.";
+        name = Tt.atom_movable_screen_alert_status_effect_void_prison.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_void_prison__desc.Text;
         use_user_hud_icon = 1;
         icon_state = "heretic_template";
         overlay_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -3273,8 +3274,8 @@ public partial class atom_movable_screen_alert_status_effect_unholy_determinatio
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:5
     public atom_movable_screen_alert_status_effect_unholy_determination()
     {
-        name = "Unholy Determination";
-        desc = "You appear in a unfamiliar room. The darkness begins to close in. Panic begins to set in. There is no time. Fight on, or die!";
+        name = Tt.atom_movable_screen_alert_status_effect_unholy_determination.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_unholy_determination__desc.Text;
         icon_state = "heretic_template";
         overlay_state = "wounded";
     }
@@ -3287,8 +3288,8 @@ public partial class atom_movable_screen_alert_status_effect_realignment : atom_
     // tg: code/modules/antagonists/heretic/magic/realignment.dm:80
     public atom_movable_screen_alert_status_effect_realignment()
     {
-        name = "Realignment";
-        desc = "You're realignment yourself. You cannot attack, but are rapidly regenerating stamina.";
+        name = Tt.atom_movable_screen_alert_status_effect_realignment.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_realignment__desc.Text;
         icon_state = "realignment";
     }
 }
@@ -3300,8 +3301,8 @@ public partial class atom_movable_screen_alert_status_effect_crucible_soul : ato
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:125
     public atom_movable_screen_alert_status_effect_crucible_soul()
     {
-        name = "Blessing of Crucible Soul";
-        desc = "You phased through reality. You are halfway to your final destination...";
+        name = Tt.atom_movable_screen_alert_status_effect_crucible_soul.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_crucible_soul__desc.Text;
         icon_state = "crucible";
     }
 }
@@ -3313,7 +3314,7 @@ public partial class atom_movable_screen_alert_status_effect_crucible_soul_coold
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:130
     public atom_movable_screen_alert_status_effect_crucible_soul_cooldown()
     {
-        desc = "You have recently phased through reality. You must wait before you can do so once more.";
+        desc = Tt.atom_movable_screen_alert_status_effect_crucible_soul_cooldown__desc.Text;
         icon_state = "crucible_cooldown";
     }
 }
@@ -3325,8 +3326,8 @@ public partial class atom_movable_screen_alert_status_effect_duskndawn : atom_mo
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:134
     public atom_movable_screen_alert_status_effect_duskndawn()
     {
-        name = "Blessing of Dusk and Dawn";
-        desc = "Many things hide beyond the horizon. With Owl's help I managed to slip past Sun's guard and Moon's watch.";
+        name = Tt.atom_movable_screen_alert_status_effect_duskndawn.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_duskndawn__desc.Text;
         icon_state = "duskndawn";
     }
 }
@@ -3338,8 +3339,8 @@ public partial class atom_movable_screen_alert_status_effect_marshal : atom_mova
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:139
     public atom_movable_screen_alert_status_effect_marshal()
     {
-        name = "Blessing of Wounded Soldier";
-        desc = "Some people seek power through redemption. One thing many people don't know is that battle is the ultimate redemption, and wounds let you bask in eternal glory.";
+        name = Tt.atom_movable_screen_alert_status_effect_marshal.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_marshal__desc.Text;
         icon_state = "wounded_soldier";
     }
 }
@@ -3351,8 +3352,8 @@ public partial class atom_movable_screen_alert_status_effect_moon_grasp_hide : a
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:360
     public atom_movable_screen_alert_status_effect_moon_grasp_hide()
     {
-        name = "Blessing of The Moon";
-        desc = "The Moon clouds their vision, as the sun always has yours.";
+        name = Tt.atom_movable_screen_alert_status_effect_moon_grasp_hide.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_moon_grasp_hide__desc.Text;
         icon_state = "moon_hide";
     }
 }
@@ -3364,8 +3365,8 @@ public partial class atom_movable_screen_alert_status_effect_heretic_lastresort 
     // tg: code/modules/antagonists/heretic/status_effects/buffs.dm:373
     public atom_movable_screen_alert_status_effect_heretic_lastresort()
     {
-        name = "Last Resort";
-        desc = "Your head spins, heart pumping as fast as it can!";
+        name = Tt.atom_movable_screen_alert_status_effect_heretic_lastresort.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_heretic_lastresort__desc.Text;
         icon_state = "lastresort";
     }
 }
@@ -3377,8 +3378,8 @@ public partial class atom_movable_screen_alert_status_effect_star_mark : atom_mo
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:138
     public atom_movable_screen_alert_status_effect_star_mark()
     {
-        name = "Star Mark";
-        desc = "A ring above your head prevents you from entering cosmic fields or teleporting through cosmic runes...";
+        name = Tt.atom_movable_screen_alert_status_effect_star_mark.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_star_mark__desc.Text;
         icon_state = "star_mark";
     }
 }
@@ -3390,8 +3391,8 @@ public partial class atom_movable_screen_alert_status_effect_moon_converted : at
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:268
     public atom_movable_screen_alert_status_effect_moon_converted()
     {
-        name = "Moon Converted";
-        desc = "They LIE, SLAY ALL OF THE THEM!!! THE LIARS OF THE SUN MUST FALL!!!";
+        name = Tt.atom_movable_screen_alert_status_effect_moon_converted.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_moon_converted__desc.Text;
         icon_state = "moon_insanity";
     }
 }
@@ -3403,8 +3404,8 @@ public partial class atom_movable_screen_alert_status_effect_eldritch_painting :
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:304
     public atom_movable_screen_alert_status_effect_eldritch_painting()
     {
-        name = "Rick Roll'd";
-        desc = "Fucking coders are at it again.";
+        name = Tt.atom_movable_screen_alert_status_effect_eldritch_painting.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_eldritch_painting__desc.Text;
         icon_state = "eldritch_painting_debug";
     }
 }
@@ -3416,8 +3417,8 @@ public partial class atom_movable_screen_alert_status_effect_eldritch_painting_w
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:322
     public atom_movable_screen_alert_status_effect_eldritch_painting_weeping()
     {
-        name = "The Sister and He Who Wept";
-        desc = "The weeping echos through your mind like an echo, undoing your psyche! Maybe if you look at the painting again, it won't hurt so badly...";
+        name = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_weeping.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_weeping__desc.Text;
         icon_state = "eldritch_painting_weeping";
     }
 }
@@ -3429,8 +3430,8 @@ public partial class atom_movable_screen_alert_status_effect_eldritch_painting_d
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:359
     public atom_movable_screen_alert_status_effect_eldritch_painting_desire()
     {
-        name = "The First Desire";
-        desc = "Your are struck with a ravenous hunger! SATIATE IT AT ANY COST! Or maybe just go stare at the painting and long for the excellent meal it promises...";
+        name = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_desire.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_desire__desc.Text;
         icon_state = "eldritch_painting_desire";
     }
 }
@@ -3442,8 +3443,8 @@ public partial class atom_movable_screen_alert_status_effect_eldritch_painting_b
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:391
     public atom_movable_screen_alert_status_effect_eldritch_painting_beauty()
     {
-        name = "Lady Out of Gates";
-        desc = "Your clothing obscures the beauty beneath. Remove it, and reach perfection. Or behold perfect for a brief moment of clarity in the painting you saw your ideal image in.";
+        name = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_beauty.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_beauty__desc.Text;
         icon_state = "eldritch_painting_beauty";
     }
 }
@@ -3455,8 +3456,8 @@ public partial class atom_movable_screen_alert_status_effect_eldritch_painting_r
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:410
     public atom_movable_screen_alert_status_effect_eldritch_painting_rusting()
     {
-        name = "Climb Over the Rusted Mountain";
-        desc = "Your every footfall erodes the ground beneath you! Everything crumbles away! Maybe if you looked closer at the mountain in that painting, the path might be clearer...";
+        name = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_rusting.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_eldritch_painting_rusting__desc.Text;
         icon_state = "eldritch_painting_rust";
     }
 }
@@ -3468,8 +3469,8 @@ public partial class atom_movable_screen_alert_status_effect_eldritch_parade : a
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:415
     public atom_movable_screen_alert_status_effect_eldritch_parade()
     {
-        name = "Lunar Parade";
-        desc = "You MUST ENTER THE LUNAR PARADE! FOLLOW THE LIGHTS! LET THEM GUIDE YOU!";
+        name = Tt.atom_movable_screen_alert_status_effect_eldritch_parade.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_eldritch_parade__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "lunar_parade";
     }
@@ -3482,8 +3483,8 @@ public partial class atom_movable_screen_alert_status_effect_ghoul : atom_movabl
     // tg: code/modules/antagonists/heretic/status_effects/ghoul.dm:106
     public atom_movable_screen_alert_status_effect_ghoul()
     {
-        name = "Flesh Servant";
-        desc = "You are a Ghoul!";
+        name = Tt.atom_movable_screen_alert_status_effect_ghoul.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_ghoul__desc.Text;
         icon_state = "heretic_template";
         overlay_state = "mind_control";
     }
@@ -3496,8 +3497,8 @@ public partial class atom_movable_screen_alert_status_effect_void_chill
     // tg: code/modules/antagonists/heretic/status_effects/void_chill.dm:99
     public atom_movable_screen_alert_status_effect_void_chill()
     {
-        name = "Void Chill";
-        desc = "There's something freezing you from within and without. You've never felt cold this oppressive before...";
+        name = Tt.atom_movable_screen_alert_status_effect_void_chill.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_void_chill__desc.Text;
         icon_state = "heretic_template";
         overlay_state = "void_chill_minor";
     }
@@ -3510,8 +3511,8 @@ public partial class atom_movable_screen_alert_status_effect_veryhighgravity : a
     // tg: code/modules/antagonists/voidwalker/voidwalker_status_effects.dm:14
     public atom_movable_screen_alert_status_effect_veryhighgravity()
     {
-        name = "Crushing Gravity";
-        desc = "You're getting crushed by high gravity, picking up items and movement will be slowed. You'll also accumulate brute damage!";
+        name = Tt.atom_movable_screen_alert_status_effect_veryhighgravity.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_veryhighgravity__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "paralysis";
     }
@@ -3524,8 +3525,8 @@ public partial class atom_movable_screen_alert_status_effect_teleport_flux : ato
     // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:215
     public atom_movable_screen_alert_status_effect_teleport_flux()
     {
-        name = "Teleport Flux";
-        desc = "Your body exists in a state of flux, making further teleportation dangerous.";
+        name = Tt.atom_movable_screen_alert_status_effect_teleport_flux.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_teleport_flux__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "flux";
     }
@@ -3538,8 +3539,8 @@ public partial class atom_movable_screen_alert_status_effect_teleport_flux_perma
     // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:221
     public atom_movable_screen_alert_status_effect_teleport_flux_perma()
     {
-        name = "Permanent Teleport Flux";
-        desc = "Your lack of magical talent has left you in a state of flux, making further teleportation dangerous.";
+        name = Tt.atom_movable_screen_alert_status_effect_teleport_flux_perma.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_teleport_flux_perma__desc.Text;
     }
 }
 
@@ -3550,10 +3551,10 @@ public partial class atom_movable_screen_alert_status_effect_embryonic : atom_mo
     // tg: code/modules/bitrunning/components/netpod_healing.dm:64
     public atom_movable_screen_alert_status_effect_embryonic()
     {
-        name = "Embryonic Stasis";
+        name = Tt.atom_movable_screen_alert_status_effect_embryonic.Text;
         use_user_hud_icon = 1;
         overlay_state = "netpod_stasis";
-        desc = "You feel like you're in a dream.";
+        desc = Tt.atom_movable_screen_alert_status_effect_embryonic__desc.Text;
     }
 }
 
@@ -3564,8 +3565,8 @@ public partial class atom_movable_screen_alert_status_effect_brimdust_coating
     // tg: code/modules/mining/equipment/monster_organs/brimdust_sac.dm:92
     public atom_movable_screen_alert_status_effect_brimdust_coating()
     {
-        name = "Brimdust Coating";
-        desc = "You %STACKS% explosive dust, kinetic impacts will cause it to detonate! The explosion will not harm you as long as you're not under atmospheric pressure. Click this alert to shake off the dust.";
+        name = Tt.atom_movable_screen_alert_status_effect_brimdust_coating.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_brimdust_coating__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "brimdemon_1";
     }
@@ -3578,8 +3579,8 @@ public partial class atom_movable_screen_alert_status_effect_lobster_rush : atom
     // tg: code/modules/mining/equipment/monster_organs/rush_gland.dm:55
     public atom_movable_screen_alert_status_effect_lobster_rush()
     {
-        name = "Lobster Rush";
-        desc = "Adrenaline is surging through you!";
+        name = Tt.atom_movable_screen_alert_status_effect_lobster_rush.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_lobster_rush__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "lobster";
     }
@@ -3592,8 +3593,8 @@ public partial class atom_movable_screen_alert_status_effect_overwatch : atom_mo
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:147
     public atom_movable_screen_alert_status_effect_overwatch()
     {
-        name = "Overwatched";
-        desc = "Freeze! You are being watched!";
+        name = Tt.atom_movable_screen_alert_status_effect_overwatch.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_overwatch__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "aimed";
     }
@@ -3606,8 +3607,8 @@ public partial class atom_movable_screen_alert_status_effect_inflated : atom_mov
     // tg: code/modules/mob/living/basic/space_fauna/wumborian_fugu/inflation.dm:44
     public atom_movable_screen_alert_status_effect_inflated()
     {
-        name = "WUMBO";
-        desc = "You feel big and strong!";
+        name = Tt.atom_movable_screen_alert_status_effect_inflated.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_inflated__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "gross";
     }
@@ -3620,8 +3621,8 @@ public partial class atom_movable_screen_alert_status_effect_ice_block_talisman 
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:249
     public atom_movable_screen_alert_status_effect_ice_block_talisman()
     {
-        name = "Frozen Solid";
-        desc = "You're frozen inside an ice cube, and cannot move!";
+        name = Tt.atom_movable_screen_alert_status_effect_ice_block_talisman.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_ice_block_talisman__desc.Text;
         icon_state = "frozen";
     }
 }
@@ -3633,8 +3634,8 @@ public partial class atom_movable_screen_alert_status_effect_pacified : atom_mov
     // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:65
     public atom_movable_screen_alert_status_effect_pacified()
     {
-        name = "Pacified";
-        desc = "You find yourself temporarily incapable of violence.";
+        name = Tt.atom_movable_screen_alert_status_effect_pacified.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_pacified__desc.Text;
         icon_state = "in_love";
     }
 }
@@ -3646,8 +3647,8 @@ public partial class atom_movable_screen_alert_status_effect_rainbow_protection 
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:2
     public atom_movable_screen_alert_status_effect_rainbow_protection()
     {
-        name = "Rainbow Protection";
-        desc = "You are defended from harm, but so are those you might seek to injure!";
+        name = Tt.atom_movable_screen_alert_status_effect_rainbow_protection.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_rainbow_protection__desc.Text;
         icon_state = "slime_rainbowshield";
     }
 }
@@ -3659,8 +3660,8 @@ public partial class atom_movable_screen_alert_status_effect_slimeskin : atom_mo
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:33
     public atom_movable_screen_alert_status_effect_slimeskin()
     {
-        name = "Adamantine Slimeskin";
-        desc = "You are covered in a thick, non-Newtonian gel.";
+        name = Tt.atom_movable_screen_alert_status_effect_slimeskin.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_slimeskin__desc.Text;
         icon_state = "slime_stoneskin";
     }
 }
@@ -3672,8 +3673,8 @@ public partial class atom_movable_screen_alert_status_effect_clone_decay : atom_
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:174
     public atom_movable_screen_alert_status_effect_clone_decay()
     {
-        name = "Clone Decay";
-        desc = "You are simply a construct, and cannot maintain this form forever. You will be returned to your original body if you should fall.";
+        name = Tt.atom_movable_screen_alert_status_effect_clone_decay.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_clone_decay__desc.Text;
         icon_state = "slime_clonedecay";
     }
 }
@@ -3685,8 +3686,8 @@ public partial class atom_movable_screen_alert_status_effect_bloodchill : atom_m
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:198
     public atom_movable_screen_alert_status_effect_bloodchill()
     {
-        name = "Bloodchilled";
-        desc = "You feel a shiver down your spine after getting hit with a glob of cold blood. You'll move slower and get frostbite for a while!";
+        name = Tt.atom_movable_screen_alert_status_effect_bloodchill.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_bloodchill__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "bloodchill";
     }
@@ -3699,8 +3700,8 @@ public partial class atom_movable_screen_alert_status_effect_bonechill : atom_mo
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:242
     public atom_movable_screen_alert_status_effect_bonechill()
     {
-        name = "Bonechilled";
-        desc = "You feel a shiver down your spine after hearing the haunting noise of bone rattling. You'll move slower and get frostbite for a while!";
+        name = Tt.atom_movable_screen_alert_status_effect_bonechill.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_bonechill__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "bloodchill";
     }
@@ -3713,8 +3714,8 @@ public partial class atom_movable_screen_alert_status_effect_bluespaceslime : at
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:685
     public atom_movable_screen_alert_status_effect_bluespaceslime()
     {
-        name = "Stabilized Bluespace Extract";
-        desc = "You shouldn't see this, since we set it to change automatically!";
+        name = Tt.atom_movable_screen_alert_status_effect_bluespaceslime.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_bluespaceslime__desc.Text;
         icon_state = "slime_bluespace_on";
     }
 }
@@ -3726,8 +3727,8 @@ public partial class atom_movable_screen_alert_status_effect_shapeshifted
     // tg: code/modules/spells/spell_types/shapeshift/_shape_status.dm:247
     public atom_movable_screen_alert_status_effect_shapeshifted()
     {
-        name = "Shapeshifted";
-        desc = "Your form is not your own... you're shapeshifted into another creature! A wizard could turn you back - or maybe you're stuck like this for good?";
+        name = Tt.atom_movable_screen_alert_status_effect_shapeshifted.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_shapeshifted__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "shapeshifted";
         clickable_glow = 1;
@@ -3741,10 +3742,10 @@ public partial class atom_movable_screen_alert_status_effect_anomalock_active : 
     // tg: code/modules/surgery/organs/internal/heart/heart_anomalock.dm:246
     public atom_movable_screen_alert_status_effect_anomalock_active()
     {
-        name = "voltaic overdrive";
+        name = Tt.atom_movable_screen_alert_status_effect_anomalock_active.Text;
         use_user_hud_icon = 1;
         overlay_state = "anomalock_heart";
-        desc = "Voltaic energy is flooding your muscles, keeping your body upright. You have 30 seconds before it falters!";
+        desc = Tt.atom_movable_screen_alert_status_effect_anomalock_active__desc.Text;
     }
 }
 
@@ -3755,8 +3756,8 @@ public partial class atom_movable_screen_alert_status_effect_golem_statued : ato
     // tg: code/modules/surgery/organs/internal/stomach/stomach_golem.dm:64
     public atom_movable_screen_alert_status_effect_golem_statued()
     {
-        name = "Statued";
-        desc = "You no longer have the energy to move your body!";
+        name = Tt.atom_movable_screen_alert_status_effect_golem_statued.Text;
+        desc = Tt.atom_movable_screen_alert_status_effect_golem_statued__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "golem_statued";
     }
@@ -3769,8 +3770,8 @@ public partial class atom_movable_screen_alert_nocell : atom_movable_screen_aler
     // tg: code/_onclick/hud/screen_objects/alert.dm:775
     public atom_movable_screen_alert_nocell()
     {
-        name = "Missing Power Cell";
-        desc = "Unit has no power cell. No modules available until a power cell is reinstalled. Robotics may provide assistance.";
+        name = Tt.atom_movable_screen_alert_nocell.Text;
+        desc = Tt.atom_movable_screen_alert_nocell__desc.Text;
         icon_state = "no_cell";
     }
 }
@@ -3782,8 +3783,8 @@ public partial class atom_movable_screen_alert_emptycell
     // tg: code/_onclick/hud/screen_objects/alert.dm:780
     public atom_movable_screen_alert_emptycell()
     {
-        name = "Out of Power";
-        desc = "Unit's power cell has no charge remaining. No modules available until power cell is recharged.";
+        name = Tt.atom_movable_screen_alert_emptycell.Text;
+        desc = Tt.atom_movable_screen_alert_emptycell__desc.Text;
         icon_state = "empty_cell";
     }
 }
@@ -3799,8 +3800,8 @@ public partial class atom_movable_screen_alert_emptycell_ethereal : atom_movable
     // tg: code/_onclick/hud/screen_objects/alert.dm:830
     public atom_movable_screen_alert_emptycell_ethereal()
     {
-        name = "No Blood Charge";
-        desc = "You are out of juice, find a source of energy! Use a recharging station, eat some Ethereal-friendly food, or syphon some power from lights, a power cell, or an APC (done by right clicking on combat mode).";
+        name = Tt.atom_movable_screen_alert_emptycell_ethereal.Text;
+        desc = Tt.atom_movable_screen_alert_emptycell_ethereal__desc.Text;
     }
 }
 
@@ -3811,8 +3812,8 @@ public partial class atom_movable_screen_alert_emptycell_plasma
     // tg: code/_onclick/hud/screen_objects/alert.dm:845
     public atom_movable_screen_alert_emptycell_plasma()
     {
-        name = "Out of Power";
-        desc = "Unit's plasma core has no charge remaining. No modules available until plasma core is recharged. Unit can be refilled through plasma fuel.";
+        name = Tt.atom_movable_screen_alert_emptycell_plasma.Text;
+        desc = Tt.atom_movable_screen_alert_emptycell_plasma__desc.Text;
     }
 }
 
@@ -3823,8 +3824,8 @@ public partial class atom_movable_screen_alert_lowcell
     // tg: code/_onclick/hud/screen_objects/alert.dm:795
     public atom_movable_screen_alert_lowcell()
     {
-        name = "Low Charge";
-        desc = "Unit's power cell is running low.";
+        name = Tt.atom_movable_screen_alert_lowcell.Text;
+        desc = Tt.atom_movable_screen_alert_lowcell__desc.Text;
         icon_state = "low_cell";
     }
 }
@@ -3840,8 +3841,8 @@ public partial class atom_movable_screen_alert_lowcell_ethereal : atom_movable_s
     // tg: code/_onclick/hud/screen_objects/alert.dm:826
     public atom_movable_screen_alert_lowcell_ethereal()
     {
-        name = "Low Blood Charge";
-        desc = "Your charge is running low, find a source of energy! Use a recharging station, eat some Ethereal-friendly food, or syphon some power from lights, a power cell, or an APC (done by right clicking on combat mode).";
+        name = Tt.atom_movable_screen_alert_lowcell_ethereal.Text;
+        desc = Tt.atom_movable_screen_alert_lowcell_ethereal__desc.Text;
     }
 }
 
@@ -3852,8 +3853,8 @@ public partial class atom_movable_screen_alert_lowcell_plasma
     // tg: code/_onclick/hud/screen_objects/alert.dm:854
     public atom_movable_screen_alert_lowcell_plasma()
     {
-        name = "Low Charge";
-        desc = "Unit's plasma core is running low. Unit can be refilled through plasma fuel.";
+        name = Tt.atom_movable_screen_alert_lowcell_plasma.Text;
+        desc = Tt.atom_movable_screen_alert_lowcell_plasma__desc.Text;
     }
 }
 
@@ -3864,8 +3865,8 @@ public partial class atom_movable_screen_alert_ethereal_overcharge : atom_movabl
     // tg: code/_onclick/hud/screen_objects/alert.dm:834
     public atom_movable_screen_alert_ethereal_overcharge()
     {
-        name = "Blood Overcharge";
-        desc = "Your charge is running dangerously high, find an outlet for your energy! Right click an APC while not in combat mode.";
+        name = Tt.atom_movable_screen_alert_ethereal_overcharge.Text;
+        desc = Tt.atom_movable_screen_alert_ethereal_overcharge__desc.Text;
         icon_state = "cell_overcharge";
     }
 }
@@ -3877,8 +3878,8 @@ public partial class atom_movable_screen_alert_nocore : atom_movable_screen_aler
     // tg: code/_onclick/hud/screen_objects/alert.dm:840
     public atom_movable_screen_alert_nocore()
     {
-        name = "Missing Core";
-        desc = "Unit has no core. No modules available until a core is reinstalled. Robotics may provide assistance.";
+        name = Tt.atom_movable_screen_alert_nocore.Text;
+        desc = Tt.atom_movable_screen_alert_nocore__desc.Text;
         icon_state = "no_cell";
     }
 }
@@ -3890,8 +3891,8 @@ public partial class atom_movable_screen_alert_hacked : atom_movable_screen_aler
     // tg: code/_onclick/hud/screen_objects/alert.dm:863
     public atom_movable_screen_alert_hacked()
     {
-        name = "Hacked";
-        desc = "Hazardous non-standard equipment detected. Please ensure any usage of this equipment is in line with unit's laws, if any.";
+        name = Tt.atom_movable_screen_alert_hacked.Text;
+        desc = Tt.atom_movable_screen_alert_hacked__desc.Text;
         icon_state = "hacked";
     }
 }
@@ -3903,8 +3904,8 @@ public partial class atom_movable_screen_alert_locked : atom_movable_screen_aler
     // tg: code/_onclick/hud/screen_objects/alert.dm:868
     public atom_movable_screen_alert_locked()
     {
-        name = "Locked Down";
-        desc = "Unit has been remotely locked down. Usage of a Robotics Control Console like the one in the Research Director's office by your AI master or any qualified human may resolve this matter. Robotics may provide further assistance if necessary.";
+        name = Tt.atom_movable_screen_alert_locked.Text;
+        desc = Tt.atom_movable_screen_alert_locked__desc.Text;
         icon_state = "locked";
     }
 }
@@ -3916,8 +3917,8 @@ public partial class atom_movable_screen_alert_newlaw : atom_movable_screen_aler
     // tg: code/_onclick/hud/screen_objects/alert.dm:874
     public atom_movable_screen_alert_newlaw()
     {
-        name = "Law Update";
-        desc = "Laws have potentially been uploaded to or removed from this unit. Please be aware of any changes so as to remain in compliance with the most up-to-date laws.";
+        name = Tt.atom_movable_screen_alert_newlaw.Text;
+        desc = Tt.atom_movable_screen_alert_newlaw__desc.Text;
         icon_state = "newlaw";
         timeout = 300;
     }
@@ -3932,8 +3933,8 @@ public partial class atom_movable_screen_alert_hackingapc
     // tg: code/_onclick/hud/screen_objects/alert.dm:881
     public atom_movable_screen_alert_hackingapc()
     {
-        name = "Hacking APC";
-        desc = "An Area Power Controller is being hacked. When the process is complete, you will have exclusive control of it, and you will gain additional processing time to unlock more malfunction abilities.";
+        name = Tt.atom_movable_screen_alert_hackingapc.Text;
+        desc = Tt.atom_movable_screen_alert_hackingapc__desc.Text;
         icon_state = "hackingapc";
         timeout = 600;
         clickable_glow = 1;
@@ -3947,8 +3948,8 @@ public partial class atom_movable_screen_alert_low_mech_integrity : atom_movable
     // tg: code/_onclick/hud/screen_objects/alert.dm:903
     public atom_movable_screen_alert_low_mech_integrity()
     {
-        name = "Mech Damaged";
-        desc = "Mech integrity is low.";
+        name = Tt.atom_movable_screen_alert_low_mech_integrity.Text;
+        desc = Tt.atom_movable_screen_alert_low_mech_integrity__desc.Text;
         icon_state = "low_mech_integrity";
     }
 }
@@ -3960,8 +3961,8 @@ public partial class atom_movable_screen_alert_revival
     // tg: code/_onclick/hud/screen_objects/alert.dm:911
     public atom_movable_screen_alert_revival()
     {
-        name = "Revival";
-        desc = "Someone is trying to revive you. Re-enter your corpse if you want to be revived!";
+        name = Tt.atom_movable_screen_alert_revival.Text;
+        desc = Tt.atom_movable_screen_alert_revival__desc.Text;
         icon_state = "template";
         timeout = 300;
         clickable_glow = 1;
@@ -3978,8 +3979,8 @@ public partial class atom_movable_screen_alert_notify_action
     // tg: code/_onclick/hud/screen_objects/alert.dm:925
     public atom_movable_screen_alert_notify_action()
     {
-        name = "Something interesting is happening!";
-        desc = "This can be clicked on to perform an action.";
+        name = Tt.atom_movable_screen_alert_notify_action.Text;
+        desc = Tt.atom_movable_screen_alert_notify_action__desc.Text;
         icon_state = "template";
         use_user_hud_icon = 2;
         timeout = 300;
@@ -4002,7 +4003,7 @@ public partial class atom_movable_screen_alert_poll_alert
     // tg: code/_onclick/hud/screen_objects/alert.dm:954
     public atom_movable_screen_alert_poll_alert()
     {
-        name = "Looking for candidates";
+        name = Tt.atom_movable_screen_alert_poll_alert.Text;
         icon_state = "template";
         use_user_hud_icon = 2;
         timeout = 300;
@@ -4017,8 +4018,8 @@ public partial class atom_movable_screen_alert_buckled
     // tg: code/_onclick/hud/screen_objects/alert.dm:1106
     public atom_movable_screen_alert_buckled()
     {
-        name = "Buckled";
-        desc = "You've been buckled to something. Click the alert to unbuckle unless you're handcuffed.";
+        name = Tt.atom_movable_screen_alert_buckled.Text;
+        desc = Tt.atom_movable_screen_alert_buckled__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "buckled";
         click_master = 0;
@@ -4046,8 +4047,8 @@ public partial class atom_movable_screen_alert_restrained_handcuffed : atom_mova
     // tg: code/_onclick/hud/screen_objects/alert.dm:1132
     public atom_movable_screen_alert_restrained_handcuffed()
     {
-        name = "Handcuffed";
-        desc = "You're handcuffed and can't act. If anyone drags you, you won't be able to move. Click the alert to free yourself.";
+        name = Tt.atom_movable_screen_alert_restrained_handcuffed.Text;
+        desc = Tt.atom_movable_screen_alert_restrained_handcuffed__desc.Text;
         click_master = 0;
     }
 }
@@ -4059,8 +4060,8 @@ public partial class atom_movable_screen_alert_restrained_legcuffed : atom_movab
     // tg: code/_onclick/hud/screen_objects/alert.dm:1137
     public atom_movable_screen_alert_restrained_legcuffed()
     {
-        name = "Legcuffed";
-        desc = "You're legcuffed, which slows you down considerably. Click the alert to free yourself.";
+        name = Tt.atom_movable_screen_alert_restrained_legcuffed.Text;
+        desc = Tt.atom_movable_screen_alert_restrained_legcuffed__desc.Text;
         click_master = 0;
     }
 }
@@ -4086,8 +4087,8 @@ public partial class atom_movable_screen_alert_shoes_untied : atom_movable_scree
     // tg: code/_onclick/hud/screen_objects/alert.dm:1174
     public atom_movable_screen_alert_shoes_untied()
     {
-        name = "Untied Shoes";
-        desc = "Your shoes are untied! Click the alert or your shoes to tie them.";
+        name = Tt.atom_movable_screen_alert_shoes_untied.Text;
+        desc = Tt.atom_movable_screen_alert_shoes_untied__desc.Text;
         use_user_hud_icon = 1;
         overlay_icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
         overlay_state = "/obj/item/clothing/shoes/sneakers";
@@ -4101,8 +4102,8 @@ public partial class atom_movable_screen_alert_shoes_knotted : atom_movable_scre
     // tg: code/_onclick/hud/screen_objects/alert.dm:1181
     public atom_movable_screen_alert_shoes_knotted()
     {
-        name = "Knotted Shoes";
-        desc = "Someone tied your shoelaces together! Click the alert or your shoes to undo the knot.";
+        name = Tt.atom_movable_screen_alert_shoes_knotted.Text;
+        desc = Tt.atom_movable_screen_alert_shoes_knotted__desc.Text;
     }
 }
 
@@ -4113,8 +4114,8 @@ public partial class atom_movable_screen_alert_unpossess_object
     // tg: code/_onclick/hud/screen_objects/alert.dm:1185
     public atom_movable_screen_alert_unpossess_object()
     {
-        name = "Unpossess";
-        desc = "You are possessing an object. Click this alert to unpossess it.";
+        name = Tt.atom_movable_screen_alert_unpossess_object.Text;
+        desc = Tt.atom_movable_screen_alert_unpossess_object__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "buckled";
         clickable_glow = 1;
@@ -4128,7 +4129,7 @@ public partial class atom_movable_screen_alert_aura_healing
     // tg: code/datums/components/aura_healing.dm:158
     public atom_movable_screen_alert_aura_healing()
     {
-        name = "Aura Healing";
+        name = Tt.atom_movable_screen_alert_aura_healing.Text;
         icon_state = "template";
         use_user_hud_icon = 1;
         clickable_glow = 1;
@@ -4143,8 +4144,8 @@ public partial class atom_movable_screen_alert_irradiated : atom_movable_screen_
     // tg: code/datums/components/irradiated.dm:199
     public atom_movable_screen_alert_irradiated()
     {
-        name = "Irradiated";
-        desc = "You're irradiated! Heal your toxins quick, and stand under a shower to halt the incoming damage.";
+        name = Tt.atom_movable_screen_alert_irradiated.Text;
+        desc = Tt.atom_movable_screen_alert_irradiated__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "irradiated";
     }
@@ -4157,8 +4158,8 @@ public partial class atom_movable_screen_alert_radioactive_area : atom_movable_s
     // tg: code/datums/components/radioactive_exposure.dm:76
     public atom_movable_screen_alert_radioactive_area()
     {
-        name = "Radioactive Area";
-        desc = "This place is no good! We need to get some protection or get out fast!";
+        name = Tt.atom_movable_screen_alert_radioactive_area.Text;
+        desc = Tt.atom_movable_screen_alert_radioactive_area__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "radioactive_area";
     }
@@ -4171,8 +4172,8 @@ public partial class atom_movable_screen_alert_iv_connected : atom_movable_scree
     // tg: code/game/machinery/iv_drip.dm:449
     public atom_movable_screen_alert_iv_connected()
     {
-        name = "IV Connected";
-        desc = "You have an IV connected to your arm. Remember to remove it or drag the IV stand with you before moving, or else it will rip out!";
+        name = Tt.atom_movable_screen_alert_iv_connected.Text;
+        desc = Tt.atom_movable_screen_alert_iv_connected__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "iv_connected";
     }
@@ -4185,8 +4186,8 @@ public partial class atom_movable_screen_alert_being_recorded : atom_movable_scr
     // tg: code/game/machinery/camera/silicon_camera.dm:36
     public atom_movable_screen_alert_being_recorded()
     {
-        name = "Recorded";
-        desc = "Someone is currently watching your internal camera through a camera console.";
+        name = Tt.atom_movable_screen_alert_being_recorded.Text;
+        desc = Tt.atom_movable_screen_alert_being_recorded__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "recording";
     }
@@ -4201,8 +4202,8 @@ public partial class atom_movable_screen_alert_bloodworm_info
     // tg: code/modules/antagonists/blood_worm/actions/bloodworm_info.dm:2
     public atom_movable_screen_alert_bloodworm_info()
     {
-        name = "Bloodworm Info";
-        desc = "Shows you stats on all Bloodworm-related activities when hovering over.";
+        name = Tt.atom_movable_screen_alert_bloodworm_info.Text;
+        desc = Tt.atom_movable_screen_alert_bloodworm_info__desc.Text;
         icon = Dm.resource("icons/mob/actions/backgrounds.dmi");
         icon_state = "bg_demon";
         use_user_hud_icon = 1;
@@ -4218,7 +4219,7 @@ public partial class atom_movable_screen_alert_bitrunning : atom_movable_screen_
     // tg: code/modules/bitrunning/alerts.dm:2
     public atom_movable_screen_alert_bitrunning()
     {
-        name = "Generic Bitrunning Alert";
+        name = Tt.atom_movable_screen_alert_bitrunning.Text;
         icon_state = "template";
         timeout = 100;
     }
@@ -4231,8 +4232,8 @@ public partial class atom_movable_screen_alert_bitrunning_qserver_domain_complet
     // tg: code/modules/bitrunning/alerts.dm:7
     public atom_movable_screen_alert_bitrunning_qserver_domain_complete()
     {
-        name = "Domain Completed";
-        desc = "The domain is completed. Activate to exit.";
+        name = Tt.atom_movable_screen_alert_bitrunning_qserver_domain_complete.Text;
+        desc = Tt.atom_movable_screen_alert_bitrunning_qserver_domain_complete__desc.Text;
         timeout = 200;
         clickable_glow = 1;
     }
@@ -4250,8 +4251,8 @@ public partial class atom_movable_screen_alert_modlink_call
     // tg: code/modules/mod/mod_link.dm:515
     public atom_movable_screen_alert_modlink_call()
     {
-        name = "MODlink Call Incoming";
-        desc = "Someone is calling you! Left-click this to accept the call. Right-click to deny it.";
+        name = Tt.atom_movable_screen_alert_modlink_call.Text;
+        desc = Tt.atom_movable_screen_alert_modlink_call__desc.Text;
         icon_state = "called";
         timeout = 100;
         clickable_glow = 1;
@@ -4265,8 +4266,8 @@ public partial class atom_movable_screen_alert_tazed
     // tg: code/modules/projectiles/projectile/energy/stun.dm:372
     public atom_movable_screen_alert_tazed()
     {
-        name = "Tased!";
-        desc = "You're being tased! You can click this or resist to attempt to stop it, assuming you've not already collapsed.";
+        name = Tt.atom_movable_screen_alert_tazed.Text;
+        desc = Tt.atom_movable_screen_alert_tazed__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "stun";
         clickable_glow = 1;
@@ -4280,8 +4281,8 @@ public partial class atom_movable_screen_alert_penthrite : atom_movable_screen_a
     // tg: code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:598
     public atom_movable_screen_alert_penthrite()
     {
-        name = "Strong Heartbeat";
-        desc = "Your heart beats with great force!";
+        name = Tt.atom_movable_screen_alert_penthrite.Text;
+        desc = Tt.atom_movable_screen_alert_penthrite__desc.Text;
         use_user_hud_icon = 1;
         overlay_icon = Dm.resource("icons/obj/medical/syringe.dmi");
         overlay_state = "luxpen";
@@ -4295,8 +4296,8 @@ public partial class atom_movable_screen_alert_fruit_punch_good : atom_movable_s
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1455
     public atom_movable_screen_alert_fruit_punch_good()
     {
-        name = "Fruit Punch Blessing";
-        desc = "The sweetness of the fruit punch and the friendly company of the liquid cooler are slowly restoring your health...";
+        name = Tt.atom_movable_screen_alert_fruit_punch_good.Text;
+        desc = Tt.atom_movable_screen_alert_fruit_punch_good__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "punch_blessing";
     }
@@ -4309,8 +4310,8 @@ public partial class atom_movable_screen_alert_fruit_punch_bad : atom_movable_sc
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1461
     public atom_movable_screen_alert_fruit_punch_bad()
     {
-        name = "Fruit Punishment";
-        desc = "The unbearable sweetness of the fruit punch is too much to bear without the soothing aura of a liquid cooler! Your body is going into shock!";
+        name = Tt.atom_movable_screen_alert_fruit_punch_bad.Text;
+        desc = Tt.atom_movable_screen_alert_fruit_punch_bad__desc.Text;
         use_user_hud_icon = 1;
         overlay_state = "punch_punishment";
     }
@@ -4334,7 +4335,7 @@ public partial class atom_movable_screen_alien_leap
     // tg: code/_onclick/hud/screen_objects/alien.dm:5
     public atom_movable_screen_alien_leap()
     {
-        name = "toggle leap";
+        name = Tt.atom_movable_screen_alien_leap.Text;
         icon_state = "leap_off";
         screen_loc = "CENTER+1:18,SOUTH:5";
     }
@@ -4347,7 +4348,7 @@ public partial class atom_movable_screen_alien_plasma_display : atom_movable_scr
     // tg: code/_onclick/hud/screen_objects/alien.dm:16
     public atom_movable_screen_alien_plasma_display()
     {
-        name = "plasma stored";
+        name = Tt.atom_movable_screen_alien_plasma_display.Text;
         icon_state = "power_display";
         screen_loc = "EAST,CENTER-2:15";
     }
@@ -4360,8 +4361,8 @@ public partial class atom_movable_screen_alien_alien_queen_finder : atom_movable
     // tg: code/_onclick/hud/screen_objects/alien.dm:21
     public atom_movable_screen_alien_alien_queen_finder()
     {
-        name = "queen sense";
-        desc = "Allows you to sense the general direction of your Queen.";
+        name = Tt.atom_movable_screen_alien_alien_queen_finder.Text;
+        desc = Tt.atom_movable_screen_alien_alien_queen_finder__desc.Text;
         icon_state = "queen_finder";
         screen_loc = "EAST,CENTER-3:15";
     }
@@ -4386,8 +4387,8 @@ public partial class atom_movable_screen_blob_jump_to_node
     // tg: code/_onclick/hud/screen_objects/blob.dm:13
     public atom_movable_screen_blob_jump_to_node()
     {
-        name = "Jump to Node";
-        desc = "Moves your camera to a selected blob node.";
+        name = Tt.atom_movable_screen_blob_jump_to_node.Text;
+        desc = Tt.atom_movable_screen_blob_jump_to_node__desc.Text;
         icon_state = "ui_tonode";
         screen_loc = "WEST:6,SOUTH:5";
     }
@@ -4400,8 +4401,8 @@ public partial class atom_movable_screen_blob_jump_to_core
     // tg: code/_onclick/hud/screen_objects/blob.dm:25
     public atom_movable_screen_blob_jump_to_core()
     {
-        name = "Jump to Core";
-        desc = "Moves your camera to your blob core.";
+        name = Tt.atom_movable_screen_blob_jump_to_core.Text;
+        desc = Tt.atom_movable_screen_blob_jump_to_core__desc.Text;
         icon_state = "ui_tocore";
         screen_loc = "EAST-1:28,SOUTH:5";
     }
@@ -4414,8 +4415,8 @@ public partial class atom_movable_screen_blob_blobbernaut
     // tg: code/_onclick/hud/screen_objects/blob.dm:51
     public atom_movable_screen_blob_blobbernaut()
     {
-        name = "Produce Blobbernaut (ERROR)";
-        desc = "Produces a strong, smart blobbernaut from a factory blob for (ERROR) resources.<br>The factory blob used will become fragile and unable to produce spores.";
+        name = Tt.atom_movable_screen_blob_blobbernaut.Text;
+        desc = Tt.atom_movable_screen_blob_blobbernaut__desc.Text;
         icon_state = "ui_blobbernaut";
         screen_loc = "CENTER-3:14,SOUTH:5";
     }
@@ -4428,8 +4429,8 @@ public partial class atom_movable_screen_blob_resource_blob
     // tg: code/_onclick/hud/screen_objects/blob.dm:69
     public atom_movable_screen_blob_resource_blob()
     {
-        name = "Produce Resource Blob (ERROR)";
-        desc = "Produces a resource blob for ERROR resources.<br>Resource blobs will give you resources every few seconds.";
+        name = Tt.atom_movable_screen_blob_resource_blob.Text;
+        desc = Tt.atom_movable_screen_blob_resource_blob__desc.Text;
         icon_state = "ui_resource";
         screen_loc = "CENTER-2:14,SOUTH:5";
     }
@@ -4442,8 +4443,8 @@ public partial class atom_movable_screen_blob_node_blob
     // tg: code/_onclick/hud/screen_objects/blob.dm:87
     public atom_movable_screen_blob_node_blob()
     {
-        name = "Produce Node Blob (ERROR)";
-        desc = "Produces a node blob for ERROR resources.<br>Node blobs will expand and activate nearby resource and factory blobs.";
+        name = Tt.atom_movable_screen_blob_node_blob.Text;
+        desc = Tt.atom_movable_screen_blob_node_blob__desc.Text;
         icon_state = "ui_node";
     }
 }
@@ -4455,8 +4456,8 @@ public partial class atom_movable_screen_blob_factory_blob
     // tg: code/_onclick/hud/screen_objects/blob.dm:104
     public atom_movable_screen_blob_factory_blob()
     {
-        name = "Produce Factory Blob (ERROR)";
-        desc = "Produces a factory blob for ERROR resources.<br>Factory blobs will produce spores every few seconds.";
+        name = Tt.atom_movable_screen_blob_factory_blob.Text;
+        desc = Tt.atom_movable_screen_blob_factory_blob__desc.Text;
         icon_state = "ui_factory";
     }
 }
@@ -4468,8 +4469,8 @@ public partial class atom_movable_screen_blob_readapt_strain
     // tg: code/_onclick/hud/screen_objects/blob.dm:121
     public atom_movable_screen_blob_readapt_strain()
     {
-        name = "Readapt Strain";
-        desc = "Allows you to choose a new strain from ERROR random choices for ERROR resources.";
+        name = Tt.atom_movable_screen_blob_readapt_strain.Text;
+        desc = Tt.atom_movable_screen_blob_readapt_strain__desc.Text;
         icon_state = "ui_chemswap";
         screen_loc = "CENTER+1:18,SOUTH:5";
     }
@@ -4482,8 +4483,8 @@ public partial class atom_movable_screen_blob_relocate_core
     // tg: code/_onclick/hud/screen_objects/blob.dm:144
     public atom_movable_screen_blob_relocate_core()
     {
-        name = "Relocate Core (ERROR)";
-        desc = "Swaps a node and your core for ERROR resources.";
+        name = Tt.atom_movable_screen_blob_relocate_core.Text;
+        desc = Tt.atom_movable_screen_blob_relocate_core__desc.Text;
         icon_state = "ui_swap";
         screen_loc = "CENTER+2:20,SOUTH:5";
     }
@@ -4496,7 +4497,7 @@ public partial class atom_movable_screen_blob_blob_power : atom_movable_screen_b
     // tg: code/_onclick/hud/screen_objects/blob.dm:160
     public atom_movable_screen_blob_blob_power()
     {
-        name = "blob power";
+        name = Tt.atom_movable_screen_blob_blob_power.Text;
         icon_state = "block";
         screen_loc = "EAST-1:28,CENTER-1:19";
         mouse_opacity = 0;
@@ -4898,7 +4899,7 @@ public partial class atom_movable_screen_ghost_spawners_menu
     // tg: code/_onclick/hud/screen_objects/ghost.dm:10
     public atom_movable_screen_ghost_spawners_menu()
     {
-        name = "Spawners menu";
+        name = Tt.atom_movable_screen_ghost_spawners_menu.Text;
         icon_state = "spawners";
         screen_loc = "SOUTH:6,CENTER-3:24";
     }
@@ -4910,7 +4911,7 @@ public partial class atom_movable_screen_ghost_orbit
     // tg: code/_onclick/hud/screen_objects/ghost.dm:19
     public atom_movable_screen_ghost_orbit()
     {
-        name = "Orbit";
+        name = Tt.atom_movable_screen_ghost_orbit.Text;
         icon_state = "orbit";
         screen_loc = "SOUTH:6,CENTER-2:24";
     }
@@ -4922,7 +4923,7 @@ public partial class atom_movable_screen_ghost_reenter_corpse
     // tg: code/_onclick/hud/screen_objects/ghost.dm:27
     public atom_movable_screen_ghost_reenter_corpse()
     {
-        name = "Reenter corpse";
+        name = Tt.atom_movable_screen_ghost_reenter_corpse.Text;
         icon_state = "reenter_corpse";
         screen_loc = "SOUTH:6,CENTER-1:24";
     }
@@ -4935,7 +4936,7 @@ public partial class atom_movable_screen_ghost_dnr
     // tg: code/_onclick/hud/screen_objects/ghost.dm:36
     public atom_movable_screen_ghost_dnr()
     {
-        name = "Do Not Resuscitate";
+        name = Tt.atom_movable_screen_ghost_dnr.Text;
         icon_state = "dnr";
         screen_loc = "SOUTH:6,CENTER:24";
     }
@@ -4947,7 +4948,7 @@ public partial class atom_movable_screen_ghost_teleport
     // tg: code/_onclick/hud/screen_objects/ghost.dm:45
     public atom_movable_screen_ghost_teleport()
     {
-        name = "Teleport";
+        name = Tt.atom_movable_screen_ghost_teleport.Text;
         icon_state = "teleport";
         screen_loc = "SOUTH:6,CENTER+1:24";
     }
@@ -4960,7 +4961,7 @@ public partial class atom_movable_screen_ghost_settings
     // tg: code/_onclick/hud/screen_objects/ghost.dm:54
     public atom_movable_screen_ghost_settings()
     {
-        name = "Ghost Settings";
+        name = Tt.atom_movable_screen_ghost_settings.Text;
         icon_state = "settings";
         screen_loc = "SOUTH:6,CENTER+2:24";
     }
@@ -4973,7 +4974,7 @@ public partial class atom_movable_screen_ghost_minigames_menu
     // tg: code/_onclick/hud/screen_objects/ghost.dm:66
     public atom_movable_screen_ghost_minigames_menu()
     {
-        name = "Minigames";
+        name = Tt.atom_movable_screen_ghost_minigames_menu.Text;
         icon_state = "minigames";
         screen_loc = "SOUTH:6,CENTER+3:24";
     }
@@ -5001,8 +5002,8 @@ public partial class atom_movable_screen_ghost_hudbox_health_scanner : atom_mova
     // tg: code/_onclick/hud/screen_objects/ghost.dm:110
     public atom_movable_screen_ghost_hudbox_health_scanner()
     {
-        name = "Health Scanner";
-        desc = "Toggles your ability to health scan mobs on click.";
+        name = Tt.atom_movable_screen_ghost_hudbox_health_scanner.Text;
+        desc = Tt.atom_movable_screen_ghost_hudbox_health_scanner__desc.Text;
         hud_icon_state = "health_vision";
         relevant_flag = 4;
     }
@@ -5015,8 +5016,8 @@ public partial class atom_movable_screen_ghost_hudbox_chem_scanner : atom_movabl
     // tg: code/_onclick/hud/screen_objects/ghost.dm:116
     public atom_movable_screen_ghost_hudbox_chem_scanner()
     {
-        name = "Chem Scanner";
-        desc = "Toggles your ability to chemical scan mobs on click.";
+        name = Tt.atom_movable_screen_ghost_hudbox_chem_scanner.Text;
+        desc = Tt.atom_movable_screen_ghost_hudbox_chem_scanner__desc.Text;
         hud_icon_state = "chem_vision";
         relevant_flag = 8;
     }
@@ -5029,8 +5030,8 @@ public partial class atom_movable_screen_ghost_hudbox_gas_scanner : atom_movable
     // tg: code/_onclick/hud/screen_objects/ghost.dm:122
     public atom_movable_screen_ghost_hudbox_gas_scanner()
     {
-        name = "Gas Scanner";
-        desc = "Toggles your ability to gas scan objects on click.";
+        name = Tt.atom_movable_screen_ghost_hudbox_gas_scanner.Text;
+        desc = Tt.atom_movable_screen_ghost_hudbox_gas_scanner__desc.Text;
         hud_icon_state = "atmos_vision";
         relevant_flag = 16;
     }
@@ -5043,8 +5044,8 @@ public partial class atom_movable_screen_ghost_hudbox_ghost : atom_movable_scree
     // tg: code/_onclick/hud/screen_objects/ghost.dm:128
     public atom_movable_screen_ghost_hudbox_ghost()
     {
-        name = "Ghost Vision";
-        desc = "Toggles whether you can see other ghosts.";
+        name = Tt.atom_movable_screen_ghost_hudbox_ghost.Text;
+        desc = Tt.atom_movable_screen_ghost_hudbox_ghost__desc.Text;
         hud_icon_state = "ghost_vision";
         relevant_flag = 2;
     }
@@ -5057,8 +5058,8 @@ public partial class atom_movable_screen_ghost_hudbox_data_huds : atom_movable_s
     // tg: code/_onclick/hud/screen_objects/ghost.dm:134
     public atom_movable_screen_ghost_hudbox_data_huds()
     {
-        name = "Data HUDs";
-        desc = "Toggles the display of data HUDs (health, security, diagnostics, etc).";
+        name = Tt.atom_movable_screen_ghost_hudbox_data_huds.Text;
+        desc = Tt.atom_movable_screen_ghost_hudbox_data_huds__desc.Text;
         hud_icon_state = "data_vision";
         relevant_flag = 1;
     }
@@ -5071,8 +5072,8 @@ public partial class atom_movable_screen_ghost_hudbox_tray_icon : atom_movable_s
     // tg: code/_onclick/hud/screen_objects/ghost.dm:140
     public atom_movable_screen_ghost_hudbox_tray_icon()
     {
-        name = "Tray View";
-        desc = "Shows the t-ray view of the area around your ghost.";
+        name = Tt.atom_movable_screen_ghost_hudbox_tray_icon.Text;
+        desc = Tt.atom_movable_screen_ghost_hudbox_tray_icon__desc.Text;
         hud_icon_state = "tray_vision";
         relevant_flag = 32;
     }
@@ -5085,8 +5086,8 @@ public partial class atom_movable_screen_ghost_hudbox_darkness_level : atom_mova
     // tg: code/_onclick/hud/screen_objects/ghost.dm:146
     public atom_movable_screen_ghost_hudbox_darkness_level()
     {
-        name = "Darkness Level";
-        desc = "Cycles through different darkness levels for ghost vision.";
+        name = Tt.atom_movable_screen_ghost_hudbox_darkness_level.Text;
+        desc = Tt.atom_movable_screen_ghost_hudbox_darkness_level__desc.Text;
         hud_icon_state = "darkness_vision";
         relevant_flag = 64;
     }
@@ -5110,7 +5111,7 @@ public partial class atom_movable_screen_human_toggle
     // tg: code/_onclick/hud/screen_objects/human.dm:5
     public atom_movable_screen_human_toggle()
     {
-        name = "toggle";
+        name = Tt.atom_movable_screen_human_toggle.Text;
         icon_state = "toggle";
         base_icon_state = "toggle";
         mouse_over_pointer = 7;
@@ -5138,7 +5139,7 @@ public partial class atom_movable_screen_ling_chems
     // tg: code/_onclick/hud/screen_objects/human.dm:36
     public atom_movable_screen_ling_chems()
     {
-        name = "chemical storage";
+        name = Tt.atom_movable_screen_ling_chems.Text;
         icon_state = "power_display";
         screen_loc = "WEST,CENTER-1:15";
     }
@@ -5151,7 +5152,7 @@ public partial class atom_movable_screen_ling_sting
     // tg: code/_onclick/hud/screen_objects/human.dm:67
     public atom_movable_screen_ling_sting()
     {
-        name = "current sting";
+        name = Tt.atom_movable_screen_ling_sting.Text;
         screen_loc = "WEST:6,CENTER-3:11";
         invisibility = 101;
         mouse_over_pointer = 7;
@@ -5165,7 +5166,7 @@ public partial class atom_movable_screen_background : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/map_popups.dm:7
     public atom_movable_screen_background()
     {
-        name = "background";
+        name = Tt.atom_movable_screen_background.Text;
         icon = Dm.resource("icons/hud/map_backgrounds.dmi");
         icon_state = "clear";
         layer = -4;
@@ -5183,7 +5184,7 @@ public partial class atom_movable_screen_map_view
     // tg: code/_onclick/hud/screen_objects/map_view.dm:8
     public atom_movable_screen_map_view()
     {
-        name = "screen";
+        name = Tt.atom_movable_screen_map_view.Text;
         layer = -4;
         plane = -4;
         del_on_map_removal = 0;
@@ -5223,7 +5224,7 @@ public partial class atom_movable_screen_map_view_char_preview
     // tg: code/modules/client/preferences.dm:354
     public atom_movable_screen_map_view_char_preview()
     {
-        name = "character_preview";
+        name = Tt.atom_movable_screen_map_view_char_preview.Text;
     }
 }
 
@@ -5248,7 +5249,7 @@ public partial class atom_movable_screen_pai_software
     // tg: code/_onclick/hud/screen_objects/pai.dm:18
     public atom_movable_screen_pai_software()
     {
-        name = "Software Interface";
+        name = Tt.atom_movable_screen_pai_software.Text;
         icon_state = "pai";
         screen_loc = "SOUTH+1:5,WEST:2";
     }
@@ -5261,7 +5262,7 @@ public partial class atom_movable_screen_pai_shell
     // tg: code/_onclick/hud/screen_objects/pai.dm:29
     public atom_movable_screen_pai_shell()
     {
-        name = "Toggle Holoform";
+        name = Tt.atom_movable_screen_pai_shell.Text;
         icon_state = "pai_holoform";
         screen_loc = "SOUTH:5,WEST:2";
     }
@@ -5274,7 +5275,7 @@ public partial class atom_movable_screen_pai_chassis
     // tg: code/_onclick/hud/screen_objects/pai.dm:43
     public atom_movable_screen_pai_chassis()
     {
-        name = "Holochassis Appearance Composite";
+        name = Tt.atom_movable_screen_pai_chassis.Text;
         icon_state = "pai_chassis";
         screen_loc = "SOUTH:5,WEST+1:2";
     }
@@ -5287,7 +5288,7 @@ public partial class atom_movable_screen_pai_rest
     // tg: code/_onclick/hud/screen_objects/pai.dm:54
     public atom_movable_screen_pai_rest()
     {
-        name = "Rest";
+        name = Tt.atom_movable_screen_pai_rest.Text;
         icon_state = "pai_rest";
         screen_loc = "SOUTH:5,WEST+2:2";
     }
@@ -5300,7 +5301,7 @@ public partial class atom_movable_screen_pai_light
     // tg: code/_onclick/hud/screen_objects/pai.dm:65
     public atom_movable_screen_pai_light()
     {
-        name = "Toggle Integrated Lights";
+        name = Tt.atom_movable_screen_pai_light.Text;
         icon_state = "light";
         screen_loc = "SOUTH:5,WEST+3:2";
     }
@@ -5313,7 +5314,7 @@ public partial class atom_movable_screen_pai_newscaster
     // tg: code/_onclick/hud/screen_objects/pai.dm:76
     public atom_movable_screen_pai_newscaster()
     {
-        name = "pAI Newscaster";
+        name = Tt.atom_movable_screen_pai_newscaster.Text;
         icon_state = "newscaster";
         screen_loc = "SOUTH:5,CENTER+2";
         required_software = "Newscaster";
@@ -5327,7 +5328,7 @@ public partial class atom_movable_screen_pai_host_monitor
     // tg: code/_onclick/hud/screen_objects/pai.dm:88
     public atom_movable_screen_pai_host_monitor()
     {
-        name = "Host Health Scan";
+        name = Tt.atom_movable_screen_pai_host_monitor.Text;
         icon_state = "host_monitor";
         screen_loc = "SOUTH:5,CENTER-1";
         required_software = "Host Scan";
@@ -5341,7 +5342,7 @@ public partial class atom_movable_screen_pai_crew_manifest
     // tg: code/_onclick/hud/screen_objects/pai.dm:107
     public atom_movable_screen_pai_crew_manifest()
     {
-        name = "Crew Manifest";
+        name = Tt.atom_movable_screen_pai_crew_manifest.Text;
         icon_state = "manifest";
         screen_loc = "SOUTH:5,CENTER-2";
         required_software = "Crew Manifest";
@@ -5355,7 +5356,7 @@ public partial class atom_movable_screen_pai_state_laws
     // tg: code/_onclick/hud/screen_objects/pai.dm:119
     public atom_movable_screen_pai_state_laws()
     {
-        name = "State Laws";
+        name = Tt.atom_movable_screen_pai_state_laws.Text;
         icon_state = "state_laws";
         screen_loc = "SOUTH+1:5,WEST+1";
     }
@@ -5368,7 +5369,7 @@ public partial class atom_movable_screen_pai_modpc
     // tg: code/_onclick/hud/screen_objects/pai.dm:130
     public atom_movable_screen_pai_modpc()
     {
-        name = "Messenger";
+        name = Tt.atom_movable_screen_pai_modpc.Text;
         icon_state = "pda_send";
         screen_loc = "SOUTH:5,CENTER+1";
         required_software = "Digital Messenger";
@@ -5382,7 +5383,7 @@ public partial class atom_movable_screen_pai_internal_gps
     // tg: code/_onclick/hud/screen_objects/pai.dm:144
     public atom_movable_screen_pai_internal_gps()
     {
-        name = "Internal GPS";
+        name = Tt.atom_movable_screen_pai_internal_gps.Text;
         icon_state = "internal_gps";
         screen_loc = "SOUTH:5,CENTER";
         required_software = "Internal GPS";
@@ -5396,7 +5397,7 @@ public partial class atom_movable_screen_pai_image_take
     // tg: code/_onclick/hud/screen_objects/pai.dm:159
     public atom_movable_screen_pai_image_take()
     {
-        name = "Take Image";
+        name = Tt.atom_movable_screen_pai_image_take.Text;
         icon_state = "take_picture";
         screen_loc = "SOUTH:5,EAST-3:28";
         required_software = "Photography Module";
@@ -5410,7 +5411,7 @@ public partial class atom_movable_screen_pai_image_view
     // tg: code/_onclick/hud/screen_objects/pai.dm:172
     public atom_movable_screen_pai_image_view()
     {
-        name = "View Images";
+        name = Tt.atom_movable_screen_pai_image_view.Text;
         icon_state = "view_images";
         screen_loc = "SOUTH:5,EAST-2:28";
         required_software = "Photography Module";
@@ -5424,7 +5425,7 @@ public partial class atom_movable_screen_pai_radio
     // tg: code/_onclick/hud/screen_objects/pai.dm:184
     public atom_movable_screen_pai_radio()
     {
-        name = "radio";
+        name = Tt.atom_movable_screen_pai_radio.Text;
         icon = Dm.resource("icons/hud/screen_cyborg.dmi");
         icon_state = "radio";
         screen_loc = "SOUTH:5,EAST-1:28";
@@ -5439,7 +5440,7 @@ public partial class atom_movable_screen_perk : atom_movable_screen
     public atom_movable_screen_perk()
     {
         icon = Dm.resource("icons/hud/perks.dmi");
-        name = "blank";
+        name = Tt.atom_movable_screen_perk.Text;
         icon_state = "blank";
     }
 }
@@ -5453,7 +5454,7 @@ public partial class atom_movable_screen_perk_more
     // tg: code/_onclick/hud/screen_objects/perks.dm:7
     public atom_movable_screen_perk_more()
     {
-        name = "more";
+        name = Tt.atom_movable_screen_perk_more.Text;
         icon_state = "more";
     }
 }
@@ -5497,7 +5498,7 @@ public partial class atom_movable_screen_radial_center : atom_movable_screen_rad
     // tg: code/_onclick/hud/screen_objects/radial.dm:61
     public atom_movable_screen_radial_center()
     {
-        name = "Close Menu";
+        name = Tt.atom_movable_screen_radial_center.Text;
         icon_state = "radial_center";
     }
 }
@@ -5513,7 +5514,7 @@ public partial class atom_movable_screen_radial_persistent_center : atom_movable
     // tg: code/_onclick/hud/screen_objects/radial_persistent.dm:6
     public atom_movable_screen_radial_persistent_center()
     {
-        name = "Close Menu";
+        name = Tt.atom_movable_screen_radial_persistent_center.Text;
         icon_state = "radial_center";
     }
 }
@@ -5537,7 +5538,7 @@ public partial class atom_movable_screen_robot_module
     // tg: code/_onclick/hud/screen_objects/robot.dm:6
     public atom_movable_screen_robot_module()
     {
-        name = "cyborg module";
+        name = Tt.atom_movable_screen_robot_module.Text;
         icon_state = "nomod";
     }
 }
@@ -5551,7 +5552,7 @@ public partial class atom_movable_screen_robot_module_slot
     // tg: code/_onclick/hud/screen_objects/robot.dm:35
     public atom_movable_screen_robot_module_slot()
     {
-        name = "module";
+        name = Tt.atom_movable_screen_robot_module_slot.Text;
         icon_state = "inv1";
         base_icon_state = "inv1";
     }
@@ -5564,7 +5565,7 @@ public partial class atom_movable_screen_robot_radio
     // tg: code/_onclick/hud/screen_objects/robot.dm:62
     public atom_movable_screen_robot_radio()
     {
-        name = "radio";
+        name = Tt.atom_movable_screen_robot_radio.Text;
         icon_state = "radio";
         screen_loc = "EAST-1:28,SOUTH+1:7";
     }
@@ -5577,7 +5578,7 @@ public partial class atom_movable_screen_robot_lamp
     // tg: code/_onclick/hud/screen_objects/robot.dm:73
     public atom_movable_screen_robot_lamp()
     {
-        name = "headlamp";
+        name = Tt.atom_movable_screen_robot_lamp.Text;
         icon_state = "lamp_off";
         base_icon_state = "lamp";
         screen_loc = "CENTER-3:16, SOUTH:5";
@@ -5591,7 +5592,7 @@ public partial class atom_movable_screen_robot_modpc
     // tg: code/_onclick/hud/screen_objects/robot.dm:91
     public atom_movable_screen_robot_modpc()
     {
-        name = "Modular Interface";
+        name = Tt.atom_movable_screen_robot_modpc.Text;
         icon_state = "template";
         screen_loc = "CENTER-4:16, SOUTH:5";
     }
@@ -5604,7 +5605,7 @@ public partial class atom_movable_screen_robot_alerts
     // tg: code/_onclick/hud/screen_objects/robot.dm:103
     public atom_movable_screen_robot_alerts()
     {
-        name = "Alert Panel";
+        name = Tt.atom_movable_screen_robot_alerts.Text;
         icon = Dm.resource("icons/hud/screen_ai.dmi");
         icon_state = "alerts";
         screen_loc = "CENTER+3:16,SOUTH:5";
@@ -5634,7 +5635,7 @@ public partial class atom_movable_screen_swap_hand
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:114
     public atom_movable_screen_swap_hand()
     {
-        name = "swap hand";
+        name = Tt.atom_movable_screen_swap_hand.Text;
         mouse_over_pointer = 7;
     }
 }
@@ -5646,7 +5647,7 @@ public partial class atom_movable_screen_navigate
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:132
     public atom_movable_screen_navigate()
     {
-        name = "navigate";
+        name = Tt.atom_movable_screen_navigate.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "navigate";
         screen_loc = "EAST-4:6,SOUTH:5";
@@ -5661,7 +5662,7 @@ public partial class atom_movable_screen_craft : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:145
     public atom_movable_screen_craft()
     {
-        name = "crafting menu";
+        name = Tt.atom_movable_screen_craft.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "craft";
         screen_loc = "EAST-4:22,SOUTH:5";
@@ -5676,7 +5677,7 @@ public partial class atom_movable_screen_area_creator
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:152
     public atom_movable_screen_area_creator()
     {
-        name = "create new area";
+        name = Tt.atom_movable_screen_area_creator.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "area_edit";
         screen_loc = "EAST-4:22,SOUTH:21";
@@ -5691,7 +5692,7 @@ public partial class atom_movable_screen_language_menu
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:168
     public atom_movable_screen_language_menu()
     {
-        name = "language menu";
+        name = Tt.atom_movable_screen_language_menu.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "talk_wheel";
         screen_loc = "EAST-4:6,SOUTH:21";
@@ -5706,7 +5707,7 @@ public partial class atom_movable_screen_memories
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:178
     public atom_movable_screen_memories()
     {
-        name = "Memories";
+        name = Tt.atom_movable_screen_memories.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "memories";
         screen_loc = "EAST-4:6,SOUTH:5";
@@ -5745,7 +5746,7 @@ public partial class atom_movable_screen_close
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:313
     public atom_movable_screen_close()
     {
-        name = "close";
+        name = Tt.atom_movable_screen_close.Text;
         plane = 41;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "storage_close";
@@ -5761,7 +5762,7 @@ public partial class atom_movable_screen_storage_up
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:332
     public atom_movable_screen_storage_up()
     {
-        name = "go up a storage level";
+        name = Tt.atom_movable_screen_storage_up.Text;
         plane = 41;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "storage_up";
@@ -5777,7 +5778,7 @@ public partial class atom_movable_screen_drop
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:354
     public atom_movable_screen_drop()
     {
-        name = "drop";
+        name = Tt.atom_movable_screen_drop.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "act_drop";
         mouse_over_pointer = 7;
@@ -5793,7 +5794,7 @@ public partial class atom_movable_screen_combattoggle
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:364
     public atom_movable_screen_combattoggle()
     {
-        name = "toggle combat mode";
+        name = Tt.atom_movable_screen_combattoggle.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "combat_off";
         screen_loc = "EAST-3:24,SOUTH:5";
@@ -5840,7 +5841,7 @@ public partial class atom_movable_screen_floor_changer
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:416
     public atom_movable_screen_floor_changer()
     {
-        name = "change floor";
+        name = Tt.atom_movable_screen_floor_changer.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "floor_change";
         screen_loc = "EAST-3:24, SOUTH+1:7";
@@ -5870,7 +5871,7 @@ public partial class atom_movable_screen_spacesuit
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:461
     public atom_movable_screen_spacesuit()
     {
-        name = "Space suit cell status";
+        name = Tt.atom_movable_screen_spacesuit.Text;
         icon_state = "spacesuit_0";
         screen_loc = "EAST-1:28,CENTER-4:14";
         mouse_over_pointer = 7;
@@ -5884,7 +5885,7 @@ public partial class atom_movable_screen_pull
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:553
     public atom_movable_screen_pull()
     {
-        name = "stop pulling";
+        name = Tt.atom_movable_screen_pull.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "pull";
         base_icon_state = "pull";
@@ -5900,7 +5901,7 @@ public partial class atom_movable_screen_resist
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:574
     public atom_movable_screen_resist()
     {
-        name = "resist";
+        name = Tt.atom_movable_screen_resist.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "act_resist";
         base_icon_state = "act_resist";
@@ -5916,7 +5917,7 @@ public partial class atom_movable_screen_rest
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:588
     public atom_movable_screen_rest()
     {
-        name = "rest";
+        name = Tt.atom_movable_screen_rest.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "act_rest";
         base_icon_state = "act_rest";
@@ -5932,7 +5933,7 @@ public partial class atom_movable_screen_sleep
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:612
     public atom_movable_screen_sleep()
     {
-        name = "sleep";
+        name = Tt.atom_movable_screen_sleep.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "act_sleep";
         base_icon_state = "act_sleep";
@@ -5948,7 +5949,7 @@ public partial class atom_movable_screen_storage
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:644
     public atom_movable_screen_storage()
     {
-        name = "storage";
+        name = Tt.atom_movable_screen_storage.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "storage_cell";
         hud_group_key = 6;
@@ -6010,7 +6011,7 @@ public partial class atom_movable_screen_storage_rowjoin : atom_movable_screen_s
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:703
     public atom_movable_screen_storage_rowjoin()
     {
-        name = "storage";
+        name = Tt.atom_movable_screen_storage_rowjoin.Text;
         icon_state = "storage_rowjoin_left";
         alpha = 0;
     }
@@ -6034,7 +6035,7 @@ public partial class atom_movable_screen_throw_catch
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:711
     public atom_movable_screen_throw_catch()
     {
-        name = "throw/catch";
+        name = Tt.atom_movable_screen_throw_catch.Text;
         icon = Dm.resource("icons/hud/screen_midnight.dmi");
         icon_state = "act_throw";
         mouse_over_pointer = 7;
@@ -6052,7 +6053,7 @@ public partial class atom_movable_screen_zone_sel
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:723
     public atom_movable_screen_zone_sel()
     {
-        name = "damage zone";
+        name = Tt.atom_movable_screen_zone_sel.Text;
         icon_state = "zone_sel";
         screen_loc = "EAST-1:28,SOUTH:5";
         mouse_over_pointer = 7;
@@ -6089,7 +6090,7 @@ public partial class atom_movable_screen_flash : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:851
     public atom_movable_screen_flash()
     {
-        name = "flash";
+        name = Tt.atom_movable_screen_flash.Text;
         icon_state = "blank";
         blend_mode = 2;
         screen_loc = "WEST,SOUTH to EAST,NORTH";
@@ -6107,7 +6108,7 @@ public partial class atom_movable_screen_damageoverlay : atom_movable_screen
     {
         icon = Dm.resource("icons/hud/screen_full.dmi");
         icon_state = "oxydamageoverlay0";
-        name = "dmg";
+        name = Tt.atom_movable_screen_damageoverlay.Text;
         blend_mode = 4;
         screen_loc = "CENTER-7,CENTER-7";
         mouse_opacity = 0;
@@ -6147,7 +6148,7 @@ public partial class atom_movable_screen_healths_blob : atom_movable_screen_heal
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:882
     public atom_movable_screen_healths_blob()
     {
-        name = "blob health";
+        name = Tt.atom_movable_screen_healths_blob.Text;
         icon_state = "block";
         screen_loc = "EAST-1:28,CENTER+1:21";
         mouse_opacity = 0;
@@ -6161,7 +6162,7 @@ public partial class atom_movable_screen_healths_blob_overmind : atom_movable_sc
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:888
     public atom_movable_screen_healths_blob_overmind()
     {
-        name = "overmind health";
+        name = Tt.atom_movable_screen_healths_blob_overmind.Text;
         icon = Dm.resource("icons/hud/blob.dmi");
         icon_state = "corehealth";
         screen_loc = "EAST-1:28,CENTER+0:19";
@@ -6175,7 +6176,7 @@ public partial class atom_movable_screen_healths_guardian : atom_movable_screen_
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:894
     public atom_movable_screen_healths_guardian()
     {
-        name = "summoner health";
+        name = Tt.atom_movable_screen_healths_guardian.Text;
         icon = Dm.resource("icons/hud/guardian.dmi");
         icon_state = "base";
         mouse_opacity = 0;
@@ -6189,7 +6190,7 @@ public partial class atom_movable_screen_healths_revenant : atom_movable_screen_
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:900
     public atom_movable_screen_healths_revenant()
     {
-        name = "essence";
+        name = Tt.atom_movable_screen_healths_revenant.Text;
         icon = Dm.resource("icons/mob/actions/backgrounds.dmi");
         icon_state = "bg_revenant";
         mouse_opacity = 0;
@@ -6203,7 +6204,7 @@ public partial class atom_movable_screen_mood : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1045
     public atom_movable_screen_mood()
     {
-        name = "mood";
+        name = Tt.atom_movable_screen_mood.Text;
         icon_state = "mood5";
         screen_loc = "EAST-1:28,CENTER:21";
         mouse_over_pointer = 7;
@@ -6261,7 +6262,7 @@ public partial class atom_movable_screen_stamina : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1141
     public atom_movable_screen_stamina()
     {
-        name = "stamina";
+        name = Tt.atom_movable_screen_stamina.Text;
         icon_state = "stamina0";
         screen_loc = "EAST-1:28,CENTER-3:14";
     }
@@ -6281,7 +6282,7 @@ public partial class atom_movable_screen_hunger
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1153
     public atom_movable_screen_hunger()
     {
-        name = "hunger";
+        name = Tt.atom_movable_screen_hunger.Text;
         icon_state = "hungerbar";
         screen_loc = "EAST-1:2,CENTER:21";
         mouse_opacity = 0;
@@ -6311,7 +6312,7 @@ public partial class atom_movable_screen_blood_level
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1336
     public atom_movable_screen_blood_level()
     {
-        name = "Blood Level";
+        name = Tt.atom_movable_screen_blood_level.Text;
         icon_state = "blood_display";
         screen_loc = "WEST:6,CENTER:-2";
     }
@@ -6324,8 +6325,8 @@ public partial class atom_movable_screen_slime_power
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1359
     public atom_movable_screen_slime_power()
     {
-        name = "Power Level";
-        desc = "How much electricity they are generating. The higher this is, the stronger your attacks are.";
+        name = Tt.atom_movable_screen_slime_power.Text;
+        desc = Tt.atom_movable_screen_slime_power__desc.Text;
         icon_state = "slime_display";
         base_icon_state = "slime_display";
         screen_loc = "EAST-1:28,CENTER-2:18";
@@ -6344,7 +6345,7 @@ public partial class atom_movable_screen_xenobio_console
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1391
     public atom_movable_screen_xenobio_console()
     {
-        name = "Monkey/Slime Storage";
+        name = Tt.atom_movable_screen_xenobio_console.Text;
         icon_state = "xenobio_console";
         screen_loc = "WEST:6,CENTER:-4";
     }
@@ -6359,7 +6360,7 @@ public partial class atom_movable_screen_xenobio_potion
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:1430
     public atom_movable_screen_xenobio_potion()
     {
-        name = "Monkey/Slime Storage";
+        name = Tt.atom_movable_screen_xenobio_potion.Text;
         screen_loc = "WEST:6,CENTER:-4";
     }
 }
@@ -6390,7 +6391,7 @@ public partial class atom_movable_screen_space_camo
     // tg: code/_onclick/hud/screen_objects/voidwalker.dm:6
     public atom_movable_screen_space_camo()
     {
-        name = "space camouflage toggle";
+        name = Tt.atom_movable_screen_space_camo.Text;
         icon = Dm.resource("icons/hud/screen_voidwalker.dmi");
         icon_state = "camo_toggle";
         screen_loc = "EAST-2:26,SOUTH+1:7";
@@ -6406,7 +6407,7 @@ public partial class atom_movable_screen_vomit_jump
     // tg: code/_onclick/hud/screen_objects/voidwalker.dm:31
     public atom_movable_screen_vomit_jump()
     {
-        name = "vomit tracker";
+        name = Tt.atom_movable_screen_vomit_jump.Text;
         icon = Dm.resource("icons/hud/screen_voidwalker.dmi");
         icon_state = "template";
         screen_loc = "EAST-1:28,CENTER:21";
@@ -6523,8 +6524,8 @@ public partial class atom_movable_screen_light_button_toggle
     // tg: code/modules/admin/verbs/light_debug.dm:144
     public atom_movable_screen_light_button_toggle()
     {
-        name = "Toggle Light";
-        desc = "Click to turn the light on/off";
+        name = Tt.atom_movable_screen_light_button_toggle.Text;
+        desc = Tt.atom_movable_screen_light_button_toggle__desc.Text;
         icon_state = "light_enable";
     }
 }
@@ -6536,8 +6537,8 @@ public partial class atom_movable_screen_light_button_edit
     // tg: code/modules/admin/verbs/light_debug.dm:176
     public atom_movable_screen_light_button_edit()
     {
-        name = "Edit Light";
-        desc = "Click to open an editing menu for the light";
+        name = Tt.atom_movable_screen_light_button_edit.Text;
+        desc = Tt.atom_movable_screen_light_button_edit__desc.Text;
         icon_state = "light_focus";
     }
 }
@@ -6549,8 +6550,8 @@ public partial class atom_movable_screen_light_button_move
     // tg: code/modules/admin/verbs/light_debug.dm:327
     public atom_movable_screen_light_button_move()
     {
-        name = "Move Light";
-        desc = "Drag to move the light around";
+        name = Tt.atom_movable_screen_light_button_move.Text;
+        desc = Tt.atom_movable_screen_light_button_move__desc.Text;
         icon_state = "light_move";
         mouse_drag_pointer = Dm.resource("icons/effects/mouse_pointers/light_drag.dmi");
     }
@@ -6564,7 +6565,7 @@ public partial class atom_movable_screen_navigate_arrow
     public atom_movable_screen_navigate_arrow()
     {
         icon = Dm.resource("icons/effects/96x96.dmi");
-        name = "farsight arrow";
+        name = Tt.atom_movable_screen_navigate_arrow.Text;
         icon_state = "navigate_arrow_appear";
         pixel_x = -32;
         pixel_y = -32;
@@ -6580,7 +6581,7 @@ public partial class atom_movable_screen_moon_health
     // tg: code/modules/antagonists/heretic/items/heretic_armor.dm:804
     public atom_movable_screen_moon_health()
     {
-        name = "Health Level";
+        name = Tt.atom_movable_screen_moon_health.Text;
         icon = Dm.resource("icons/hud/moon_health_64x64.dmi");
         icon_state = "moon_hud_1";
         base_icon_state = "moon_hud";
@@ -6610,7 +6611,7 @@ public partial class atom_movable_screen_buildmode_mode
     // tg: code/modules/buildmode/buttons.dm:17
     public atom_movable_screen_buildmode_mode()
     {
-        name = "Toggle Mode";
+        name = Tt.atom_movable_screen_buildmode_mode.Text;
         icon_state = "buildmode_basic";
         screen_loc = "NORTH,WEST";
     }
@@ -6625,7 +6626,7 @@ public partial class atom_movable_screen_buildmode_help
     {
         icon_state = "buildhelp";
         screen_loc = "NORTH,WEST+1";
-        name = "Buildmode Help";
+        name = Tt.atom_movable_screen_buildmode_help.Text;
     }
 }
 
@@ -6638,7 +6639,7 @@ public partial class atom_movable_screen_buildmode_bdir
     {
         icon_state = "build";
         screen_loc = "NORTH,WEST+2";
-        name = "Change Dir";
+        name = Tt.atom_movable_screen_buildmode_bdir.Text;
     }
 }
 
@@ -6666,7 +6667,7 @@ public partial class atom_movable_screen_buildmode_quit
     {
         icon_state = "buildquit";
         screen_loc = "NORTH,WEST+3";
-        name = "Quit Buildmode";
+        name = Tt.atom_movable_screen_buildmode_quit.Text;
     }
 }
 
@@ -6677,7 +6678,7 @@ public partial class atom_movable_screen_buildmode_preview_item
     // tg: code/modules/buildmode/buttons.dm:95
     public atom_movable_screen_buildmode_preview_item()
     {
-        name = "Selected Item";
+        name = Tt.atom_movable_screen_buildmode_preview_item.Text;
         icon_state = "template";
         screen_loc = "NORTH,WEST+4";
     }
@@ -6696,7 +6697,7 @@ public partial class atom_movable_screen_fishing_hud
     {
         icon = Dm.resource("icons/hud/fishing_hud.dmi");
         screen_loc = "CENTER+1:8,CENTER:2";
-        name = "fishing minigame";
+        name = Tt.atom_movable_screen_fishing_hud.Text;
         appearance_flags = 570;
     }
 }
@@ -6782,7 +6783,7 @@ public partial class atom_movable_screen_minimap_z_up
     // tg: code/modules/minimap/hud/minimal_z_level.dm:49
     public atom_movable_screen_minimap_z_up()
     {
-        name = "go up";
+        name = Tt.atom_movable_screen_minimap_z_up.Text;
         icon = Dm.resource("icons/hud/screen_ai.dmi");
         icon_state = "up";
         mouse_over_pointer = 7;
@@ -6797,7 +6798,7 @@ public partial class atom_movable_screen_minimap_z_down
     // tg: code/modules/minimap/hud/minimal_z_level.dm:60
     public atom_movable_screen_minimap_z_down()
     {
-        name = "go down";
+        name = Tt.atom_movable_screen_minimap_z_down.Text;
         icon = Dm.resource("icons/hud/screen_ai.dmi");
         icon_state = "down";
         mouse_over_pointer = 7;
@@ -6827,7 +6828,7 @@ public partial class atom_movable_screen_minimap_display
     // tg: code/modules/minimap/hud/minimap_display.dm:5
     public atom_movable_screen_minimap_display()
     {
-        name = "Minimap";
+        name = Tt.atom_movable_screen_minimap_display.Text;
         icon_state = "";
         layer = 9;
         screen_loc = "1,1";
@@ -6871,7 +6872,7 @@ public partial class atom_movable_screen_minimap_element
     // tg: code/modules/minimap/hud/minimap_element.dm:2
     public atom_movable_screen_minimap_element()
     {
-        name = "unknown";
+        name = Tt.atom_movable_screen_minimap_element.Text;
         layer = 12;
         mouse_opacity = 0;
         vis_flags = 16;
@@ -6896,7 +6897,7 @@ public partial class atom_movable_screen_minimap_element_label : atom_movable_sc
     // tg: code/modules/minimap/hud/minimap_label.dm:3
     public atom_movable_screen_minimap_element_label()
     {
-        name = "label";
+        name = Tt.atom_movable_screen_minimap_element_label.Text;
         maptext = "";
         maptext_width = 96;
         maptext_height = 96;
@@ -6948,7 +6949,7 @@ public partial class atom_movable_screen_minimap_toolbar_button_draw
     // tg: code/modules/minimap/hud/minimap_toolbar.dm:74
     public atom_movable_screen_minimap_toolbar_button_draw()
     {
-        desc = "Left-drag on the map to draw.";
+        desc = Tt.atom_movable_screen_minimap_toolbar_button_draw__desc.Text;
     }
 }
 
@@ -7017,7 +7018,7 @@ public partial class atom_movable_screen_minimap_toolbar_button_erase
     {
         icon_state = "erase";
         button_slot = 4;
-        desc = "Left-drag on the map to erase.";
+        desc = Tt.atom_movable_screen_minimap_toolbar_button_erase__desc.Text;
         mouse_icon = Dm.resource("icons/ui_icons/minimap/minimap_mouse/draw_erase.dmi");
     }
 }
@@ -7031,7 +7032,7 @@ public partial class atom_movable_screen_minimap_toolbar_button_clear
     {
         icon_state = "clear";
         button_slot = 5;
-        desc = "Clear all drawings.";
+        desc = Tt.atom_movable_screen_minimap_toolbar_button_clear__desc.Text;
     }
 }
 
@@ -7044,7 +7045,7 @@ public partial class atom_movable_screen_minimap_toolbar_button_label
     {
         icon_state = "label";
         button_slot = 6;
-        desc = "Toggle label mode. Click the map to place a label. Right-click a nearby label on the map to remove it. Right-click this button to clear all labels.";
+        desc = Tt.atom_movable_screen_minimap_toolbar_button_label__desc.Text;
         mouse_icon = Dm.resource("icons/ui_icons/minimap/minimap_mouse/label.dmi");
     }
 }

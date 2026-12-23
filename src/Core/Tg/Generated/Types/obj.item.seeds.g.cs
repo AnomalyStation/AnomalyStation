@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_seeds;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,8 +68,8 @@ public partial class obj_item_seeds_banana : obj_item_seeds
     // tg: code/modules/hydroponics/grown/banana.dm:3
     public obj_item_seeds_banana()
     {
-        name = "banana seed pack";
-        desc = "They're seeds that grow into banana trees. When grown, keep away from clown.";
+        name = Tt.obj_item_seeds_banana.Text;
+        desc = Tt.obj_item_seeds_banana__desc.Text;
         icon_state = "seed-banana";
         species = "banana";
         plantname = "Banana Tree";
@@ -98,8 +99,8 @@ public partial class obj_item_seeds_banana_bombanana : obj_item_seeds_banana
     // tg: code/modules/antagonists/clown_ops/clown_weapons.dm:154
     public obj_item_seeds_banana_bombanana()
     {
-        name = "bombanana seed pack";
-        desc = "They're seeds that grow into bombanana trees. When grown, give to the clown.";
+        name = Tt.obj_item_seeds_banana_bombanana.Text;
+        desc = Tt.obj_item_seeds_banana_bombanana__desc.Text;
         plantname = "Bombanana Tree";
         product = typeof(obj_item_food_grown_banana_bombanana);
     }
@@ -112,8 +113,8 @@ public partial class obj_item_seeds_banana_mime : obj_item_seeds_banana
     // tg: code/modules/hydroponics/grown/banana.dm:93
     public obj_item_seeds_banana_mime()
     {
-        name = "mimana seed pack";
-        desc = "They're seeds that grow into mimana trees. When grown, keep away from mime.";
+        name = Tt.obj_item_seeds_banana_mime.Text;
+        desc = Tt.obj_item_seeds_banana_mime__desc.Text;
         icon_state = "seed-mimana";
         species = "mimana";
         plantname = "Mimana Tree";
@@ -138,8 +139,8 @@ public partial class obj_item_seeds_banana_bluespace : obj_item_seeds_banana
     // tg: code/modules/hydroponics/grown/banana.dm:121
     public obj_item_seeds_banana_bluespace()
     {
-        name = "bluespace banana seed pack";
-        desc = "They're seeds that grow into bluespace banana trees. When grown, keep away from bluespace clown.";
+        name = Tt.obj_item_seeds_banana_bluespace.Text;
+        desc = Tt.obj_item_seeds_banana_bluespace__desc.Text;
         icon_state = "seed-banana-blue";
         species = "bluespacebanana";
         icon_grow = "banana-grow";
@@ -167,8 +168,8 @@ public partial class obj_item_seeds_aloe : obj_item_seeds
     // tg: code/modules/hydroponics/grown/aloe.dm:4
     public obj_item_seeds_aloe()
     {
-        name = "aloe seed pack";
-        desc = "These seeds grow into aloe.";
+        name = Tt.obj_item_seeds_aloe.Text;
+        desc = Tt.obj_item_seeds_aloe__desc.Text;
         icon_state = "seed-aloe";
         species = "aloe";
         plantname = "Aloe";
@@ -197,8 +198,8 @@ public partial class obj_item_seeds_ambrosia : obj_item_seeds
     // tg: code/modules/hydroponics/grown/ambrosia.dm:14
     public obj_item_seeds_ambrosia()
     {
-        name = "ambrosia vulgaris seed pack";
-        desc = "These seeds grow into common ambrosia, a plant grown by and from medicine.";
+        name = Tt.obj_item_seeds_ambrosia.Text;
+        desc = Tt.obj_item_seeds_ambrosia__desc.Text;
         icon_state = "seed-ambrosiavulgaris";
         plant_icon_offset = 0;
         species = "ambrosiavulgaris";
@@ -229,8 +230,8 @@ public partial class obj_item_seeds_ambrosia_deus : obj_item_seeds_ambrosia
     // tg: code/modules/hydroponics/grown/ambrosia.dm:39
     public obj_item_seeds_ambrosia_deus()
     {
-        name = "ambrosia deus seed pack";
-        desc = "These seeds grow into ambrosia deus. Could it be the food of the gods..?";
+        name = Tt.obj_item_seeds_ambrosia_deus.Text;
+        desc = Tt.obj_item_seeds_ambrosia_deus__desc.Text;
         icon_state = "seed-ambrosiadeus";
         species = "ambrosiadeus";
         plantname = "Ambrosia Deus";
@@ -254,8 +255,8 @@ public partial class obj_item_seeds_ambrosia_gaia : obj_item_seeds_ambrosia
     // tg: code/modules/hydroponics/grown/ambrosia.dm:58
     public obj_item_seeds_ambrosia_gaia()
     {
-        name = "ambrosia gaia seed pack";
-        desc = "These seeds grow into ambrosia gaia, filled with infinite potential.";
+        name = Tt.obj_item_seeds_ambrosia_gaia.Text;
+        desc = Tt.obj_item_seeds_ambrosia_gaia__desc.Text;
         icon_state = "seed-ambrosia_gaia";
         species = "ambrosia_gaia";
         plantname = "Ambrosia Gaia";
@@ -282,8 +283,8 @@ public partial class obj_item_seeds_apple
     // tg: code/modules/hydroponics/grown/apple.dm:3
     public obj_item_seeds_apple()
     {
-        name = "apple seed pack";
-        desc = "These seeds grow into apple trees.";
+        name = Tt.obj_item_seeds_apple.Text;
+        desc = Tt.obj_item_seeds_apple__desc.Text;
         icon_state = "seed-apple";
         species = "apple";
         plantname = "Apple Tree";
@@ -313,8 +314,8 @@ public partial class obj_item_seeds_apple_gold : obj_item_seeds_apple
     // tg: code/modules/hydroponics/grown/apple.dm:113
     public obj_item_seeds_apple_gold()
     {
-        name = "golden apple seed pack";
-        desc = "These seeds grow into golden apple trees. Good thing there are no firebirds in space.";
+        name = Tt.obj_item_seeds_apple_gold.Text;
+        desc = Tt.obj_item_seeds_apple_gold__desc.Text;
         icon_state = "seed-goldapple";
         species = "goldapple";
         plantname = "Golden Apple Tree";
@@ -341,8 +342,8 @@ public partial class obj_item_seeds_soya : obj_item_seeds
     // tg: code/modules/hydroponics/grown/beans.dm:3
     public obj_item_seeds_soya()
     {
-        name = "soybean seed pack";
-        desc = "These seeds grow into soybean plants.";
+        name = Tt.obj_item_seeds_soya.Text;
+        desc = Tt.obj_item_seeds_soya__desc.Text;
         icon_state = "seed-soybean";
         species = "soybean";
         plantname = "Soybean Plants";
@@ -373,8 +374,8 @@ public partial class obj_item_seeds_soya_koi : obj_item_seeds_soya
     // tg: code/modules/hydroponics/grown/beans.dm:35
     public obj_item_seeds_soya_koi()
     {
-        name = "koibean seed pack";
-        desc = "These seeds grow into koibean plants.";
+        name = Tt.obj_item_seeds_soya_koi.Text;
+        desc = Tt.obj_item_seeds_soya_koi__desc.Text;
         icon_state = "seed-koibean";
         species = "koibean";
         plantname = "Koibean Plants";
@@ -399,8 +400,8 @@ public partial class obj_item_seeds_soya_butter : obj_item_seeds_soya
     // tg: code/modules/hydroponics/grown/beans.dm:68
     public obj_item_seeds_soya_butter()
     {
-        name = "butterbean seed pack";
-        desc = "These seeds grow into butterbean plants.";
+        name = Tt.obj_item_seeds_soya_butter.Text;
+        desc = Tt.obj_item_seeds_soya_butter__desc.Text;
         icon_state = "seed-butterbean";
         species = "butterbean";
         plantname = "Butterbean Plants";
@@ -425,8 +426,8 @@ public partial class obj_item_seeds_greenbean : obj_item_seeds
     // tg: code/modules/hydroponics/grown/beans.dm:99
     public obj_item_seeds_greenbean()
     {
-        name = "green bean seed pack";
-        desc = "These seeds grow into green bean plants.";
+        name = Tt.obj_item_seeds_greenbean.Text;
+        desc = Tt.obj_item_seeds_greenbean__desc.Text;
         icon_state = "seed-greenbean";
         species = "greenbean";
         plantname = "Green Bean Plants";
@@ -458,8 +459,8 @@ public partial class obj_item_seeds_greenbean_jump : obj_item_seeds_greenbean
     // tg: code/modules/hydroponics/grown/beans.dm:128
     public obj_item_seeds_greenbean_jump()
     {
-        name = "jumping bean seed pack";
-        desc = "These seeds grow into jumping bean plants.";
+        name = Tt.obj_item_seeds_greenbean_jump.Text;
+        desc = Tt.obj_item_seeds_greenbean_jump__desc.Text;
         icon_state = "seed-jumpingbean";
         species = "jumpingbean";
         plantname = "Jumping Bean Plants";
@@ -490,8 +491,8 @@ public partial class obj_item_seeds_berry : obj_item_seeds
     // tg: code/modules/hydroponics/grown/berries.dm:3
     public obj_item_seeds_berry()
     {
-        name = "berry seed pack";
-        desc = "These seeds grow into berry bushes.";
+        name = Tt.obj_item_seeds_berry.Text;
+        desc = Tt.obj_item_seeds_berry__desc.Text;
         icon_state = "seed-berry";
         species = "berry";
         plantname = "Berry Bush";
@@ -523,8 +524,8 @@ public partial class obj_item_seeds_berry_poison : obj_item_seeds_berry
     // tg: code/modules/hydroponics/grown/berries.dm:36
     public obj_item_seeds_berry_poison()
     {
-        name = "poison-berry seed pack";
-        desc = "These seeds grow into poison-berry bushes.";
+        name = Tt.obj_item_seeds_berry_poison.Text;
+        desc = Tt.obj_item_seeds_berry_poison__desc.Text;
         icon_state = "seed-poisonberry";
         species = "poisonberry";
         plantname = "Poison-Berry Bush";
@@ -548,8 +549,8 @@ public partial class obj_item_seeds_berry_death : obj_item_seeds_berry
     // tg: code/modules/hydroponics/grown/berries.dm:62
     public obj_item_seeds_berry_death()
     {
-        name = "death-berry seed pack";
-        desc = "These seeds grow into death berries.";
+        name = Tt.obj_item_seeds_berry_death.Text;
+        desc = Tt.obj_item_seeds_berry_death__desc.Text;
         icon_state = "seed-deathberry";
         species = "deathberry";
         plantname = "Death Berry Bush";
@@ -577,8 +578,8 @@ public partial class obj_item_seeds_berry_glow : obj_item_seeds_berry
     // tg: code/modules/hydroponics/grown/berries.dm:92
     public obj_item_seeds_berry_glow()
     {
-        name = "glow-berry seed pack";
-        desc = "These seeds grow into glow-berry bushes.";
+        name = Tt.obj_item_seeds_berry_glow.Text;
+        desc = Tt.obj_item_seeds_berry_glow__desc.Text;
         icon_state = "seed-glowberry";
         species = "glowberry";
         plantname = "Glow-Berry Bush";
@@ -606,8 +607,8 @@ public partial class obj_item_seeds_grape : obj_item_seeds
     // tg: code/modules/hydroponics/grown/berries.dm:119
     public obj_item_seeds_grape()
     {
-        name = "grape seed pack";
-        desc = "These seeds grow into grape vines.";
+        name = Tt.obj_item_seeds_grape.Text;
+        desc = Tt.obj_item_seeds_grape__desc.Text;
         icon_state = "seed-grapes";
         species = "grape";
         plantname = "Grape Vine";
@@ -640,8 +641,8 @@ public partial class obj_item_seeds_grape_green : obj_item_seeds_grape
     // tg: code/modules/hydroponics/grown/berries.dm:156
     public obj_item_seeds_grape_green()
     {
-        name = "green grape seed pack";
-        desc = "These seeds grow into green-grape vines.";
+        name = Tt.obj_item_seeds_grape_green.Text;
+        desc = Tt.obj_item_seeds_grape_green__desc.Text;
         icon_state = "seed-greengrapes";
         species = "greengrape";
         plantname = "Green-Grape Vine";
@@ -664,8 +665,8 @@ public partial class obj_item_seeds_toechtauese : obj_item_seeds
     // tg: code/modules/hydroponics/grown/berries.dm:175
     public obj_item_seeds_toechtauese()
     {
-        name = "töchtaüse berry seed pack";
-        desc = "These seeds grow into töchtaüse bushes.";
+        name = Tt.obj_item_seeds_toechtauese.Text;
+        desc = Tt.obj_item_seeds_toechtauese__desc.Text;
         icon_state = "seed-toechtauese";
         species = "toechtauese";
         plantname = "Töchtaüse Bush";
@@ -696,8 +697,8 @@ public partial class obj_item_seeds_lanternfruit : obj_item_seeds
     // tg: code/modules/hydroponics/grown/berries.dm:205
     public obj_item_seeds_lanternfruit()
     {
-        name = "lanternfruit seed pack";
-        desc = "These seeds grow into lanternfruit pods.";
+        name = Tt.obj_item_seeds_lanternfruit.Text;
+        desc = Tt.obj_item_seeds_lanternfruit__desc.Text;
         icon_state = "seed-lanternfruit";
         species = "lanternfruit";
         plantname = "Lanternfruit Pod";
@@ -732,8 +733,8 @@ public partial class obj_item_seeds_cannabis : obj_item_seeds
     // tg: code/modules/hydroponics/grown/cannabis.dm:3
     public obj_item_seeds_cannabis()
     {
-        name = "cannabis seed pack";
-        desc = "Taxable.";
+        name = Tt.obj_item_seeds_cannabis.Text;
+        desc = Tt.obj_item_seeds_cannabis__desc.Text;
         icon_state = "seed-cannabis";
         plant_icon_offset = 6;
         species = "cannabis";
@@ -765,8 +766,8 @@ public partial class obj_item_seeds_cannabis_rainbow : obj_item_seeds_cannabis
     // tg: code/modules/hydroponics/grown/cannabis.dm:29
     public obj_item_seeds_cannabis_rainbow()
     {
-        name = "rainbow weed seed pack";
-        desc = "These seeds grow into rainbow weed. Groovy... and also highly addictive.";
+        name = Tt.obj_item_seeds_cannabis_rainbow.Text;
+        desc = Tt.obj_item_seeds_cannabis_rainbow__desc.Text;
         icon_state = "seed-megacannabis";
         icon_grow = "megacannabis-grow";
         species = "megacannabis";
@@ -791,8 +792,8 @@ public partial class obj_item_seeds_cannabis_death : obj_item_seeds_cannabis
     // tg: code/modules/hydroponics/grown/cannabis.dm:41
     public obj_item_seeds_cannabis_death()
     {
-        name = "deathweed seed pack";
-        desc = "These seeds grow into deathweed. Not groovy.";
+        name = Tt.obj_item_seeds_cannabis_death.Text;
+        desc = Tt.obj_item_seeds_cannabis_death__desc.Text;
         icon_state = "seed-blackcannabis";
         icon_grow = "blackcannabis-grow";
         species = "blackcannabis";
@@ -817,8 +818,8 @@ public partial class obj_item_seeds_cannabis_white : obj_item_seeds_cannabis
     // tg: code/modules/hydroponics/grown/cannabis.dm:53
     public obj_item_seeds_cannabis_white()
     {
-        name = "lifeweed seed pack";
-        desc = "I will give unto him that is munchies of the fountain of the cravings of life, freely.";
+        name = Tt.obj_item_seeds_cannabis_white.Text;
+        desc = Tt.obj_item_seeds_cannabis_white__desc.Text;
         icon_state = "seed-whitecannabis";
         icon_grow = "whitecannabis-grow";
         species = "whitecannabis";
@@ -844,8 +845,8 @@ public partial class obj_item_seeds_cannabis_ultimate : obj_item_seeds_cannabis
     // tg: code/modules/hydroponics/grown/cannabis.dm:67
     public obj_item_seeds_cannabis_ultimate()
     {
-        name = "omega weed seed pack";
-        desc = "These seeds grow into omega weed.";
+        name = Tt.obj_item_seeds_cannabis_ultimate.Text;
+        desc = Tt.obj_item_seeds_cannabis_ultimate__desc.Text;
         icon_state = "seed-ocannabis";
         plant_icon_offset = 0;
         icon_grow = "ocannabis-grow";
@@ -873,8 +874,8 @@ public partial class obj_item_seeds_cannabis_anti
     // tg: code/modules/hydroponics/grown/cannabis.dm:92
     public obj_item_seeds_cannabis_anti()
     {
-        name = "anti weed seed pack";
-        desc = "These seeds grow into anti weed.";
+        name = Tt.obj_item_seeds_cannabis_anti.Text;
+        desc = Tt.obj_item_seeds_cannabis_anti__desc.Text;
         icon_state = "seed-ocannabis";
         plant_icon_offset = 0;
         icon_grow = "ocannabis-grow";
@@ -902,8 +903,8 @@ public partial class obj_item_seeds_wheat : obj_item_seeds
     // tg: code/modules/hydroponics/grown/cereals.dm:3
     public obj_item_seeds_wheat()
     {
-        name = "wheat seed pack";
-        desc = "These may, or may not, grow into wheat.";
+        name = Tt.obj_item_seeds_wheat.Text;
+        desc = Tt.obj_item_seeds_wheat__desc.Text;
         icon_state = "seed-wheat";
         species = "wheat";
         plantname = "Wheat Stalks";
@@ -931,8 +932,8 @@ public partial class obj_item_seeds_wheat_oat : obj_item_seeds_wheat
     // tg: code/modules/hydroponics/grown/cereals.dm:35
     public obj_item_seeds_wheat_oat()
     {
-        name = "oat seed pack";
-        desc = "These may, or may not, grow into oat.";
+        name = Tt.obj_item_seeds_wheat_oat.Text;
+        desc = Tt.obj_item_seeds_wheat_oat__desc.Text;
         icon_state = "seed-oat";
         species = "oat";
         plantname = "Oat Stalks";
@@ -954,8 +955,8 @@ public partial class obj_item_seeds_wheat_rice : obj_item_seeds_wheat
     // tg: code/modules/hydroponics/grown/cereals.dm:59
     public obj_item_seeds_wheat_rice()
     {
-        name = "rice seed pack";
-        desc = "These may, or may not, grow into rice.";
+        name = Tt.obj_item_seeds_wheat_rice.Text;
+        desc = Tt.obj_item_seeds_wheat_rice__desc.Text;
         icon_state = "seed-rice";
         species = "rice";
         plantname = "Rice Stalks";
@@ -980,8 +981,8 @@ public partial class obj_item_seeds_wheat_meat : obj_item_seeds_wheat
     // tg: code/modules/hydroponics/grown/cereals.dm:87
     public obj_item_seeds_wheat_meat()
     {
-        name = "meatwheat seed pack";
-        desc = "If you ever wanted to drive a vegetarian to insanity, here's how.";
+        name = Tt.obj_item_seeds_wheat_meat.Text;
+        desc = Tt.obj_item_seeds_wheat_meat__desc.Text;
         icon_state = "seed-meatwheat";
         species = "meatwheat";
         plantname = "Meatwheat";
@@ -1003,8 +1004,8 @@ public partial class obj_item_seeds_cherry : obj_item_seeds
     // tg: code/modules/hydroponics/grown/cherries.dm:3
     public obj_item_seeds_cherry()
     {
-        name = "cherry pit pack";
-        desc = "Careful not to crack a tooth on one... That'd be the pits.";
+        name = Tt.obj_item_seeds_cherry.Text;
+        desc = Tt.obj_item_seeds_cherry__desc.Text;
         icon_state = "seed-cherry";
         species = "cherry";
         plantname = "Cherry Tree";
@@ -1038,8 +1039,8 @@ public partial class obj_item_seeds_cherry_blue : obj_item_seeds_cherry
     // tg: code/modules/hydroponics/grown/cherries.dm:39
     public obj_item_seeds_cherry_blue()
     {
-        name = "blue cherry pit pack";
-        desc = "The blue kind of cherries.";
+        name = Tt.obj_item_seeds_cherry_blue.Text;
+        desc = Tt.obj_item_seeds_cherry_blue__desc.Text;
         icon_state = "seed-bluecherry";
         species = "bluecherry";
         plantname = "Blue Cherry Tree";
@@ -1063,8 +1064,8 @@ public partial class obj_item_seeds_cherry_bulb : obj_item_seeds_cherry
     // tg: code/modules/hydroponics/grown/cherries.dm:64
     public obj_item_seeds_cherry_bulb()
     {
-        name = "cherry bulb pit pack";
-        desc = "The glowy kind of cherries.";
+        name = Tt.obj_item_seeds_cherry_bulb.Text;
+        desc = Tt.obj_item_seeds_cherry_bulb__desc.Text;
         icon_state = "seed-cherrybulb";
         species = "cherrybulb";
         plantname = "Cherry Bulb Tree";
@@ -1090,8 +1091,8 @@ public partial class obj_item_seeds_cherry_bomb : obj_item_seeds_cherry
     // tg: code/modules/hydroponics/grown/cherries.dm:91
     public obj_item_seeds_cherry_bomb()
     {
-        name = "cherry bomb pit pack";
-        desc = "They give you vibes of dread and frustration.";
+        name = Tt.obj_item_seeds_cherry_bomb.Text;
+        desc = Tt.obj_item_seeds_cherry_bomb__desc.Text;
         icon_state = "seed-cherry_bomb";
         species = "cherry_bomb";
         plantname = "Cherry Bomb Tree";
@@ -1116,8 +1117,8 @@ public partial class obj_item_seeds_chili : obj_item_seeds
     // tg: code/modules/hydroponics/grown/chili.dm:3
     public obj_item_seeds_chili()
     {
-        name = "chili seed pack";
-        desc = "These seeds grow into chili plants. HOT! HOT! HOT!";
+        name = Tt.obj_item_seeds_chili.Text;
+        desc = Tt.obj_item_seeds_chili__desc.Text;
         icon_state = "seed-chili";
         species = "chili";
         plantname = "Chili Plants";
@@ -1150,8 +1151,8 @@ public partial class obj_item_seeds_chili_ice : obj_item_seeds_chili
     // tg: code/modules/hydroponics/grown/chili.dm:33
     public obj_item_seeds_chili_ice()
     {
-        name = "chilly pepper seed pack";
-        desc = "These seeds grow into chilly pepper plants.";
+        name = Tt.obj_item_seeds_chili_ice.Text;
+        desc = Tt.obj_item_seeds_chili_ice__desc.Text;
         icon_state = "seed-icepepper";
         species = "chiliice";
         plantname = "Chilly Pepper Plants";
@@ -1180,8 +1181,8 @@ public partial class obj_item_seeds_chili_ghost : obj_item_seeds_chili
     // tg: code/modules/hydroponics/grown/chili.dm:59
     public obj_item_seeds_chili_ghost()
     {
-        name = "ghost chili seed pack";
-        desc = "These seeds grow into a chili said to be the hottest in the galaxy.";
+        name = Tt.obj_item_seeds_chili_ghost.Text;
+        desc = Tt.obj_item_seeds_chili_ghost__desc.Text;
         icon_state = "seed-chilighost";
         species = "chilighost";
         plantname = "Ghost Chili Plants";
@@ -1211,8 +1212,8 @@ public partial class obj_item_seeds_chili_bell_pepper : obj_item_seeds_chili
     // tg: code/modules/hydroponics/grown/chili.dm:86
     public obj_item_seeds_chili_bell_pepper()
     {
-        name = "bell pepper seed pack";
-        desc = "These seeds grow into bell pepper plants. MILD! MILD! MILD!";
+        name = Tt.obj_item_seeds_chili_bell_pepper.Text;
+        desc = Tt.obj_item_seeds_chili_bell_pepper__desc.Text;
         icon_state = "seed-bell-pepper";
         species = "bellpepper";
         plantname = "Bell Pepper Plants";
@@ -1241,8 +1242,8 @@ public partial class obj_item_seeds_lime : obj_item_seeds
     // tg: code/modules/hydroponics/grown/citrus.dm:12
     public obj_item_seeds_lime()
     {
-        name = "lime seed pack";
-        desc = "These are very sour seeds.";
+        name = Tt.obj_item_seeds_lime.Text;
+        desc = Tt.obj_item_seeds_lime__desc.Text;
         icon_state = "seed-lime";
         species = "lime";
         plantname = "Lime Tree";
@@ -1271,8 +1272,8 @@ public partial class obj_item_seeds_orange : obj_item_seeds
     // tg: code/modules/hydroponics/grown/citrus.dm:38
     public obj_item_seeds_orange()
     {
-        name = "orange seed pack";
-        desc = "Sour seeds.";
+        name = Tt.obj_item_seeds_orange.Text;
+        desc = Tt.obj_item_seeds_orange__desc.Text;
         icon_state = "seed-orange";
         species = "orange";
         plantname = "Orange Tree";
@@ -1303,8 +1304,8 @@ public partial class obj_item_seeds_lemon : obj_item_seeds
     // tg: code/modules/hydroponics/grown/citrus.dm:68
     public obj_item_seeds_lemon()
     {
-        name = "lemon seed pack";
-        desc = "These are sour seeds.";
+        name = Tt.obj_item_seeds_lemon.Text;
+        desc = Tt.obj_item_seeds_lemon__desc.Text;
         icon_state = "seed-lemon";
         species = "lemon";
         plantname = "Lemon Tree";
@@ -1334,8 +1335,8 @@ public partial class obj_item_seeds_firelemon : obj_item_seeds
     // tg: code/modules/hydroponics/grown/citrus.dm:95
     public obj_item_seeds_firelemon()
     {
-        name = "combustible lemon seed pack";
-        desc = "When life gives you lemons, don't make lemonade. Make life take the lemons back! Get mad! I don't want your damn lemons!";
+        name = Tt.obj_item_seeds_firelemon.Text;
+        desc = Tt.obj_item_seeds_firelemon__desc.Text;
         icon_state = "seed-firelemon";
         species = "firelemon";
         plantname = "Combustible Lemon Tree";
@@ -1364,8 +1365,8 @@ public partial class obj_item_seeds_orange_3d : obj_item_seeds
     // tg: code/modules/hydroponics/grown/citrus.dm:121
     public obj_item_seeds_orange_3d()
     {
-        name = "extradimensional orange seed pack";
-        desc = "Polygonal seeds.";
+        name = Tt.obj_item_seeds_orange_3d.Text;
+        desc = Tt.obj_item_seeds_orange_3d__desc.Text;
         icon_state = "seed-orange";
         species = "orange";
         plantname = "Extradimensional Orange Tree";
@@ -1396,8 +1397,8 @@ public partial class obj_item_seeds_cocoapod : obj_item_seeds
     // tg: code/modules/hydroponics/grown/cocoa_vanilla.dm:3
     public obj_item_seeds_cocoapod()
     {
-        name = "cocoa pod seed pack";
-        desc = "These seeds grow into cacao trees. They look fattening.";
+        name = Tt.obj_item_seeds_cocoapod.Text;
+        desc = Tt.obj_item_seeds_cocoapod__desc.Text;
         icon_state = "seed-cocoapod";
         species = "cocoapod";
         plantname = "Cocao Tree";
@@ -1430,8 +1431,8 @@ public partial class obj_item_seeds_cocoapod_vanillapod : obj_item_seeds_cocoapo
     // tg: code/modules/hydroponics/grown/cocoa_vanilla.dm:34
     public obj_item_seeds_cocoapod_vanillapod()
     {
-        name = "vanilla pod seed pack";
-        desc = "These seeds grow into vanilla trees. They look fattening.";
+        name = Tt.obj_item_seeds_cocoapod_vanillapod.Text;
+        desc = Tt.obj_item_seeds_cocoapod_vanillapod__desc.Text;
         icon_state = "seed-vanillapod";
         species = "vanillapod";
         plantname = "Vanilla Tree";
@@ -1455,8 +1456,8 @@ public partial class obj_item_seeds_cocoapod_bungotree : obj_item_seeds_cocoapod
     // tg: code/modules/hydroponics/grown/cocoa_vanilla.dm:55
     public obj_item_seeds_cocoapod_bungotree()
     {
-        name = "bungo tree seed pack";
-        desc = "These seeds grow into bungo trees. They appear to be heavy and almost perfectly spherical.";
+        name = Tt.obj_item_seeds_cocoapod_bungotree.Text;
+        desc = Tt.obj_item_seeds_cocoapod_bungotree__desc.Text;
         icon_state = "seed-bungotree";
         plant_icon_offset = 4;
         species = "bungotree";
@@ -1490,8 +1491,8 @@ public partial class obj_item_seeds_corn : obj_item_seeds
     // tg: code/modules/hydroponics/grown/corn.dm:3
     public obj_item_seeds_corn()
     {
-        name = "corn seed pack";
-        desc = "I don't mean to sound corny...";
+        name = Tt.obj_item_seeds_corn.Text;
+        desc = Tt.obj_item_seeds_corn__desc.Text;
         icon_state = "seed-corn";
         species = "corn";
         plantname = "Corn Stalks";
@@ -1521,8 +1522,8 @@ public partial class obj_item_seeds_corn_snapcorn : obj_item_seeds_corn
     // tg: code/modules/hydroponics/grown/corn.dm:67
     public obj_item_seeds_corn_snapcorn()
     {
-        name = "snapcorn seed pack";
-        desc = "Oh snap!";
+        name = Tt.obj_item_seeds_corn_snapcorn.Text;
+        desc = Tt.obj_item_seeds_corn_snapcorn__desc.Text;
         icon_state = "seed-snapcorn";
         species = "snapcorn";
         plantname = "Snapcorn Stalks";
@@ -1545,8 +1546,8 @@ public partial class obj_item_seeds_corn_pepper : obj_item_seeds_corn
     // tg: code/modules/hydroponics/grown/corn.dm:110
     public obj_item_seeds_corn_pepper()
     {
-        name = "pepper-corn seed pack";
-        desc = "If Peter picked a pack of pepper-corn...";
+        name = Tt.obj_item_seeds_corn_pepper.Text;
+        desc = Tt.obj_item_seeds_corn_pepper__desc.Text;
         icon_state = "seed-peppercorn";
         species = "peppercorn";
         plantname = "Pepper-Corn Stalks";
@@ -1569,8 +1570,8 @@ public partial class obj_item_seeds_cotton : obj_item_seeds
     // tg: code/modules/hydroponics/grown/cotton.dm:2
     public obj_item_seeds_cotton()
     {
-        name = "cotton seed pack";
-        desc = "A pack of seeds that'll grow into a cotton plant.";
+        name = Tt.obj_item_seeds_cotton.Text;
+        desc = Tt.obj_item_seeds_cotton__desc.Text;
         icon_state = "seed-cotton";
         species = "cotton";
         plantname = "Cotton";
@@ -1603,8 +1604,8 @@ public partial class obj_item_seeds_cotton_durathread : obj_item_seeds_cotton
     // tg: code/modules/hydroponics/grown/cotton.dm:48
     public obj_item_seeds_cotton_durathread()
     {
-        name = "durathread seed pack";
-        desc = "A pack of seeds that'll grow into an extremely durable thread that could easily rival plasteel if woven properly.";
+        name = Tt.obj_item_seeds_cotton_durathread.Text;
+        desc = Tt.obj_item_seeds_cotton_durathread__desc.Text;
         icon_state = "seed-durathread";
         species = "durathread";
         plantname = "Durathread";
@@ -1636,8 +1637,8 @@ public partial class obj_item_seeds_cucumber : obj_item_seeds
     // tg: code/modules/hydroponics/grown/cucumber.dm:3
     public obj_item_seeds_cucumber()
     {
-        name = "cucumber seed pack";
-        desc = "These seeds grow into cucumber plants.";
+        name = Tt.obj_item_seeds_cucumber.Text;
+        desc = Tt.obj_item_seeds_cucumber__desc.Text;
         icon_state = "seed-cucumber";
         species = "cucumber";
         plantname = "Cucumber Plant";
@@ -1667,8 +1668,8 @@ public partial class obj_item_seeds_eggplant : obj_item_seeds
     // tg: code/modules/hydroponics/grown/eggplant.dm:3
     public obj_item_seeds_eggplant()
     {
-        name = "eggplant seed pack";
-        desc = "These seeds grow to produce berries that look nothing like eggs.";
+        name = Tt.obj_item_seeds_eggplant.Text;
+        desc = Tt.obj_item_seeds_eggplant__desc.Text;
         icon_state = "seed-eggplant";
         species = "eggplant";
         plantname = "Eggplants";
@@ -1697,8 +1698,8 @@ public partial class obj_item_seeds_eggplant_eggy : obj_item_seeds_eggplant
     // tg: code/modules/hydroponics/grown/eggplant.dm:28
     public obj_item_seeds_eggplant_eggy()
     {
-        name = "egg-plant seed pack";
-        desc = "These seeds grow to produce berries that look a lot like eggs.";
+        name = Tt.obj_item_seeds_eggplant_eggy.Text;
+        desc = Tt.obj_item_seeds_eggplant_eggy__desc.Text;
         icon_state = "seed-eggy";
         species = "eggy";
         plantname = "Egg-Plants";
@@ -1723,8 +1724,8 @@ public partial class obj_item_seeds_poppy : obj_item_seeds
     // tg: code/modules/hydroponics/grown/flowers.dm:12
     public obj_item_seeds_poppy()
     {
-        name = "poppy seed pack";
-        desc = "These seeds grow into poppies.";
+        name = Tt.obj_item_seeds_poppy.Text;
+        desc = Tt.obj_item_seeds_poppy__desc.Text;
         icon_state = "seed-poppy";
         species = "poppy";
         plantname = "Poppy Plants";
@@ -1757,8 +1758,8 @@ public partial class obj_item_seeds_poppy_lily : obj_item_seeds_poppy
     // tg: code/modules/hydroponics/grown/flowers.dm:44
     public obj_item_seeds_poppy_lily()
     {
-        name = "lily seed pack";
-        desc = "These seeds grow into lilies.";
+        name = Tt.obj_item_seeds_poppy_lily.Text;
+        desc = Tt.obj_item_seeds_poppy_lily__desc.Text;
         icon_state = "seed-lily";
         species = "lily";
         plantname = "Lily Plants";
@@ -1785,8 +1786,8 @@ public partial class obj_item_seeds_poppy_lily_trumpet : obj_item_seeds_poppy_li
     // tg: code/modules/hydroponics/grown/flowers.dm:65
     public obj_item_seeds_poppy_lily_trumpet()
     {
-        name = "spaceman's trumpet seed pack";
-        desc = "A plant sculpted by extensive genetic engineering. The spaceman's trumpet is said to bear no resemblance to its wild ancestors. Inside NT AgriSci circles it is better known as NTPW-0372.";
+        name = Tt.obj_item_seeds_poppy_lily_trumpet.Text;
+        desc = Tt.obj_item_seeds_poppy_lily_trumpet__desc.Text;
         icon_state = "seed-trumpet";
         species = "spacemanstrumpet";
         plantname = "Spaceman's Trumpet Plant";
@@ -1824,8 +1825,8 @@ public partial class obj_item_seeds_poppy_geranium : obj_item_seeds_poppy
     // tg: code/modules/hydroponics/grown/flowers.dm:98
     public obj_item_seeds_poppy_geranium()
     {
-        name = "geranium seed pack";
-        desc = "These seeds grow into geranium.";
+        name = Tt.obj_item_seeds_poppy_geranium.Text;
+        desc = Tt.obj_item_seeds_poppy_geranium__desc.Text;
         icon_state = "seed-geranium";
         species = "geranium";
         plantname = "Geranium Plants";
@@ -1852,8 +1853,8 @@ public partial class obj_item_seeds_poppy_geranium_fraxinella : obj_item_seeds_p
     // tg: code/modules/hydroponics/grown/flowers.dm:119
     public obj_item_seeds_poppy_geranium_fraxinella()
     {
-        name = "fraxinella seed pack";
-        desc = "These seeds grow into fraxinella.";
+        name = Tt.obj_item_seeds_poppy_geranium_fraxinella.Text;
+        desc = Tt.obj_item_seeds_poppy_geranium_fraxinella__desc.Text;
         icon_state = "seed-fraxinella";
         species = "fraxinella";
         plantname = "Fraxinella Plants";
@@ -1878,8 +1879,8 @@ public partial class obj_item_seeds_harebell : obj_item_seeds
     // tg: code/modules/hydroponics/grown/flowers.dm:140
     public obj_item_seeds_harebell()
     {
-        name = "harebell seed pack";
-        desc = "These seeds grow into pretty little flowers.";
+        name = Tt.obj_item_seeds_harebell.Text;
+        desc = Tt.obj_item_seeds_harebell__desc.Text;
         icon_state = "seed-harebell";
         plant_icon_offset = 1;
         species = "harebell";
@@ -1913,8 +1914,8 @@ public partial class obj_item_seeds_sunflower : obj_item_seeds
     // tg: code/modules/hydroponics/grown/flowers.dm:172
     public obj_item_seeds_sunflower()
     {
-        name = "sunflower seed pack";
-        desc = "These seeds grow into sunflowers.";
+        name = Tt.obj_item_seeds_sunflower.Text;
+        desc = Tt.obj_item_seeds_sunflower__desc.Text;
         icon_state = "seed-sunflower";
         species = "sunflower";
         plantname = "Sunflowers";
@@ -1946,8 +1947,8 @@ public partial class obj_item_seeds_sunflower_moonflower : obj_item_seeds_sunflo
     // tg: code/modules/hydroponics/grown/flowers.dm:212
     public obj_item_seeds_sunflower_moonflower()
     {
-        name = "moonflower seed pack";
-        desc = "These seeds grow into moonflowers.";
+        name = Tt.obj_item_seeds_sunflower_moonflower.Text;
+        desc = Tt.obj_item_seeds_sunflower_moonflower__desc.Text;
         icon_state = "seed-moonflower";
         lefthand_file = Dm.resource("icons/mob/inhands/items/food_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/food_righthand.dmi");
@@ -1977,8 +1978,8 @@ public partial class obj_item_seeds_sunflower_novaflower : obj_item_seeds_sunflo
     // tg: code/modules/hydroponics/grown/flowers.dm:240
     public obj_item_seeds_sunflower_novaflower()
     {
-        name = "novaflower seed pack";
-        desc = "These seeds grow into novaflowers.";
+        name = Tt.obj_item_seeds_sunflower_novaflower.Text;
+        desc = Tt.obj_item_seeds_sunflower_novaflower__desc.Text;
         icon_state = "seed-novaflower";
         species = "novaflower";
         plantname = "Novaflowers";
@@ -2005,8 +2006,8 @@ public partial class obj_item_seeds_rose : obj_item_seeds
     // tg: code/modules/hydroponics/grown/flowers.dm:278
     public obj_item_seeds_rose()
     {
-        name = "rose seed pack";
-        desc = "These seeds grow into roses.";
+        name = Tt.obj_item_seeds_rose.Text;
+        desc = Tt.obj_item_seeds_rose__desc.Text;
         icon_state = "seed-rose";
         species = "rose";
         plantname = "Rose Bush";
@@ -2038,8 +2039,8 @@ public partial class obj_item_seeds_carbon_rose : obj_item_seeds
     // tg: code/modules/hydroponics/grown/flowers.dm:323
     public obj_item_seeds_carbon_rose()
     {
-        name = "carbon rose seed pack";
-        desc = "These seeds grow into carbon roses.";
+        name = Tt.obj_item_seeds_carbon_rose.Text;
+        desc = Tt.obj_item_seeds_carbon_rose__desc.Text;
         icon_state = "seed-carbonrose";
         species = "carbonrose";
         plantname = "Carbon Rose Flower";
@@ -2072,8 +2073,8 @@ public partial class obj_item_seeds_garlic : obj_item_seeds
     // tg: code/modules/hydroponics/grown/garlic.dm:2
     public obj_item_seeds_garlic()
     {
-        name = "garlic seed pack";
-        desc = "A packet of extremely pungent seeds.";
+        name = Tt.obj_item_seeds_garlic.Text;
+        desc = Tt.obj_item_seeds_garlic__desc.Text;
         icon_state = "seed-garlic";
         species = "garlic";
         plantname = "Garlic Sprouts";
@@ -2099,8 +2100,8 @@ public partial class obj_item_seeds_gatfruit : obj_item_seeds
     // tg: code/modules/hydroponics/grown/gatfruit.dm:4
     public obj_item_seeds_gatfruit()
     {
-        name = "gatfruit seed pack";
-        desc = "These seeds grow into pea-shooting revolvers.";
+        name = Tt.obj_item_seeds_gatfruit.Text;
+        desc = Tt.obj_item_seeds_gatfruit__desc.Text;
         icon_state = "seed-gatfruit";
         species = "gatfruit";
         plantname = "Gatfruit Tree";
@@ -2132,8 +2133,8 @@ public partial class obj_item_seeds_grass : obj_item_seeds
     // tg: code/modules/hydroponics/grown/grass_carpet.dm:3
     public obj_item_seeds_grass()
     {
-        name = "grass seed pack";
-        desc = "These seeds grow into grass. Yummy!";
+        name = Tt.obj_item_seeds_grass.Text;
+        desc = Tt.obj_item_seeds_grass__desc.Text;
         icon_state = "seed-grass";
         species = "grass";
         plantname = "Grass";
@@ -2167,8 +2168,8 @@ public partial class obj_item_seeds_grass_fairy : obj_item_seeds_grass
     // tg: code/modules/hydroponics/grown/grass_carpet.dm:49
     public obj_item_seeds_grass_fairy()
     {
-        name = "fairygrass seed pack";
-        desc = "These seeds grow into a more mystical grass.";
+        name = Tt.obj_item_seeds_grass_fairy.Text;
+        desc = Tt.obj_item_seeds_grass_fairy__desc.Text;
         icon_state = "seed-fairygrass";
         species = "fairygrass";
         plantname = "Fairygrass";
@@ -2195,8 +2196,8 @@ public partial class obj_item_seeds_grass_carpet : obj_item_seeds_grass
     // tg: code/modules/hydroponics/grown/grass_carpet.dm:72
     public obj_item_seeds_grass_carpet()
     {
-        name = "carpet seed pack";
-        desc = "These seeds grow into stylish carpet samples.";
+        name = Tt.obj_item_seeds_grass_carpet.Text;
+        desc = Tt.obj_item_seeds_grass_carpet__desc.Text;
         icon_state = "seed-carpet";
         species = "carpet";
         plantname = "Carpet";
@@ -2219,8 +2220,8 @@ public partial class obj_item_seeds_shrub : obj_item_seeds
     // tg: code/modules/hydroponics/grown/hedges.dm:2
     public obj_item_seeds_shrub()
     {
-        name = "shrub seed pack";
-        desc = "These seeds grow into hedge shrubs.";
+        name = Tt.obj_item_seeds_shrub.Text;
+        desc = Tt.obj_item_seeds_shrub__desc.Text;
         icon_state = "seed-shrub";
         species = "shrub";
         plantname = "Shrubbery";
@@ -2250,8 +2251,8 @@ public partial class obj_item_seeds_organ_tree
     // tg: code/modules/hydroponics/grown/hedges.dm:65
     public obj_item_seeds_organ_tree()
     {
-        name = "organ tree seed pack";
-        desc = "These seeds grow into an organ tree.";
+        name = Tt.obj_item_seeds_organ_tree.Text;
+        desc = Tt.obj_item_seeds_organ_tree__desc.Text;
         icon_state = "seed-organ";
         species = "organ";
         plantname = "Organ Tree";
@@ -2280,8 +2281,8 @@ public partial class obj_item_seeds_herbs : obj_item_seeds
     // tg: code/modules/hydroponics/grown/herbs.dm:3
     public obj_item_seeds_herbs()
     {
-        name = "herb seed pack";
-        desc = "These seeds grow to produce an assortment of herbs and seasonings.";
+        name = Tt.obj_item_seeds_herbs.Text;
+        desc = Tt.obj_item_seeds_herbs__desc.Text;
         icon_state = "seed-herbs";
         species = "herbs";
         plantname = "Herbs";
@@ -2310,8 +2311,8 @@ public partial class obj_item_seeds_korta_nut : obj_item_seeds
     // tg: code/modules/hydroponics/grown/korta_nut.dm:3
     public obj_item_seeds_korta_nut()
     {
-        name = "korta nut seed pack";
-        desc = "These seeds grow into korta nut bushes, native to Tizira.";
+        name = Tt.obj_item_seeds_korta_nut.Text;
+        desc = Tt.obj_item_seeds_korta_nut__desc.Text;
         icon_state = "seed-korta";
         species = "kortanut";
         plantname = "Korta Nut Bush";
@@ -2341,8 +2342,8 @@ public partial class obj_item_seeds_korta_nut_sweet : obj_item_seeds_korta_nut
     // tg: code/modules/hydroponics/grown/korta_nut.dm:36
     public obj_item_seeds_korta_nut_sweet()
     {
-        name = "sweet korta nut seed pack";
-        desc = "These seeds grow into sweet korta nuts, a mutation of the original species that produces a thick syrup that Tizirans use for desserts.";
+        name = Tt.obj_item_seeds_korta_nut_sweet.Text;
+        desc = Tt.obj_item_seeds_korta_nut_sweet__desc.Text;
         icon_state = "seed-sweetkorta";
         species = "kortanut";
         plantname = "Sweet Korta Nut Bush";
@@ -2368,8 +2369,8 @@ public partial class obj_item_seeds_kronkus
     // tg: code/modules/hydroponics/grown/kronkus.dm:2
     public obj_item_seeds_kronkus()
     {
-        name = "kronkus seed pack";
-        desc = "A pack of highly illegal kronkus seeds.\nPossession of these seeds carries the death penalty in 7 sectors.";
+        name = Tt.obj_item_seeds_kronkus.Text;
+        desc = Tt.obj_item_seeds_kronkus__desc.Text;
         icon_state = "seed-kronkus";
         plant_icon_offset = 6;
         species = "kronkus";
@@ -2398,8 +2399,8 @@ public partial class obj_item_seeds_watermelon
     // tg: code/modules/hydroponics/grown/melon.dm:61
     public obj_item_seeds_watermelon()
     {
-        name = "watermelon seed pack";
-        desc = "These seeds grow into watermelon plants.";
+        name = Tt.obj_item_seeds_watermelon.Text;
+        desc = Tt.obj_item_seeds_watermelon__desc.Text;
         icon_state = "seed-watermelon";
         species = "watermelon";
         plantname = "Watermelon Vines";
@@ -2428,8 +2429,8 @@ public partial class obj_item_seeds_watermelon_holy : obj_item_seeds_watermelon
     // tg: code/modules/hydroponics/grown/melon.dm:106
     public obj_item_seeds_watermelon_holy()
     {
-        name = "holymelon seed pack";
-        desc = "These seeds grow into holymelon plants.";
+        name = Tt.obj_item_seeds_watermelon_holy.Text;
+        desc = Tt.obj_item_seeds_watermelon_holy__desc.Text;
         icon_state = "seed-holymelon";
         species = "holymelon";
         plantname = "Holy Melon Vines";
@@ -2455,8 +2456,8 @@ public partial class obj_item_seeds_watermelon_barrel : obj_item_seeds_watermelo
     // tg: code/modules/hydroponics/grown/melon.dm:161
     public obj_item_seeds_watermelon_barrel()
     {
-        name = "barrelmelon seed pack";
-        desc = "These seeds grow into barrelmelon plants.";
+        name = Tt.obj_item_seeds_watermelon_barrel.Text;
+        desc = Tt.obj_item_seeds_watermelon_barrel__desc.Text;
         icon_state = "seed-barrelmelon";
         species = "barrelmelon";
         plantname = "Barrel Melon Vines";
@@ -2482,8 +2483,8 @@ public partial class obj_item_seeds_reishi : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:12
     public obj_item_seeds_reishi()
     {
-        name = "reishi mycelium pack";
-        desc = "This mycelium grows into something medicinal and relaxing.";
+        name = Tt.obj_item_seeds_reishi.Text;
+        desc = Tt.obj_item_seeds_reishi__desc.Text;
         icon_state = "mycelium-reishi";
         species = "reishi";
         plantname = "Reishi";
@@ -2516,8 +2517,8 @@ public partial class obj_item_seeds_amanita : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:39
     public obj_item_seeds_amanita()
     {
-        name = "fly amanita mycelium pack";
-        desc = "This mycelium grows into something horrible.";
+        name = Tt.obj_item_seeds_amanita.Text;
+        desc = Tt.obj_item_seeds_amanita__desc.Text;
         icon_state = "mycelium-amanita";
         species = "amanita";
         plantname = "Fly Amanitas";
@@ -2550,8 +2551,8 @@ public partial class obj_item_seeds_angel : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:66
     public obj_item_seeds_angel()
     {
-        name = "destroying angel mycelium pack";
-        desc = "This mycelium grows into something devastating.";
+        name = Tt.obj_item_seeds_angel.Text;
+        desc = Tt.obj_item_seeds_angel__desc.Text;
         icon_state = "mycelium-angel";
         species = "angel";
         plantname = "Destroying Angels";
@@ -2584,8 +2585,8 @@ public partial class obj_item_seeds_liberty : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:94
     public obj_item_seeds_liberty()
     {
-        name = "liberty-cap mycelium pack";
-        desc = "This mycelium grows into liberty-cap mushrooms.";
+        name = Tt.obj_item_seeds_liberty.Text;
+        desc = Tt.obj_item_seeds_liberty__desc.Text;
         icon_state = "mycelium-liberty";
         species = "liberty";
         plantname = "Liberty-Caps";
@@ -2616,8 +2617,8 @@ public partial class obj_item_seeds_plump : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:120
     public obj_item_seeds_plump()
     {
-        name = "plump-helmet mycelium pack";
-        desc = "This mycelium grows into helmets... maybe.";
+        name = Tt.obj_item_seeds_plump.Text;
+        desc = Tt.obj_item_seeds_plump__desc.Text;
         icon_state = "mycelium-plump";
         species = "plump";
         plantname = "Plump-Helmet Mushrooms";
@@ -2648,8 +2649,8 @@ public partial class obj_item_seeds_plump_walkingmushroom : obj_item_seeds_plump
     // tg: code/modules/hydroponics/grown/mushrooms.dm:146
     public obj_item_seeds_plump_walkingmushroom()
     {
-        name = "walking mushroom mycelium pack";
-        desc = "This mycelium will grow into huge stuff!";
+        name = Tt.obj_item_seeds_plump_walkingmushroom.Text;
+        desc = Tt.obj_item_seeds_plump_walkingmushroom__desc.Text;
         icon_state = "mycelium-walkingmushroom";
         species = "walkingmushroom";
         plantname = "Walking Mushrooms";
@@ -2680,8 +2681,8 @@ public partial class obj_item_seeds_chanter : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:172
     public obj_item_seeds_chanter()
     {
-        name = "chanterelle mycelium pack";
-        desc = "This mycelium grows into chanterelle mushrooms.";
+        name = Tt.obj_item_seeds_chanter.Text;
+        desc = Tt.obj_item_seeds_chanter__desc.Text;
         icon_state = "mycelium-chanter";
         species = "chanter";
         plantname = "Chanterelle Mushrooms";
@@ -2715,8 +2716,8 @@ public partial class obj_item_seeds_chanter_jupitercup : obj_item_seeds_chanter
     // tg: code/modules/hydroponics/grown/mushrooms.dm:216
     public obj_item_seeds_chanter_jupitercup()
     {
-        name = "jupiter cup mycelium pack";
-        desc = "This mycelium grows into jupiter cups. Zeus would be envious at the power at your fingertips.";
+        name = Tt.obj_item_seeds_chanter_jupitercup.Text;
+        desc = Tt.obj_item_seeds_chanter_jupitercup__desc.Text;
         icon_state = "mycelium-jupitercup";
         species = "jupitercup";
         plantname = "Jupiter Cups";
@@ -2747,8 +2748,8 @@ public partial class obj_item_seeds_glowshroom : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:246
     public obj_item_seeds_glowshroom()
     {
-        name = "glowshroom mycelium pack";
-        desc = "This mycelium -glows- into mushrooms!";
+        name = Tt.obj_item_seeds_glowshroom.Text;
+        desc = Tt.obj_item_seeds_glowshroom__desc.Text;
         icon_state = "mycelium-glowshroom";
         species = "glowshroom";
         plantname = "Glowshrooms";
@@ -2783,8 +2784,8 @@ public partial class obj_item_seeds_glowshroom_glowcap : obj_item_seeds_glowshro
     // tg: code/modules/hydroponics/grown/mushrooms.dm:301
     public obj_item_seeds_glowshroom_glowcap()
     {
-        name = "glowcap mycelium pack";
-        desc = "This mycelium -powers- into mushrooms!";
+        name = Tt.obj_item_seeds_glowshroom_glowcap.Text;
+        desc = Tt.obj_item_seeds_glowshroom_glowcap__desc.Text;
         icon_state = "mycelium-glowcap";
         species = "glowcap";
         icon_harvest = "glowcap-harvest";
@@ -2811,8 +2812,8 @@ public partial class obj_item_seeds_glowshroom_shadowshroom : obj_item_seeds_glo
     // tg: code/modules/hydroponics/grown/mushrooms.dm:329
     public obj_item_seeds_glowshroom_shadowshroom()
     {
-        name = "shadowshroom mycelium pack";
-        desc = "This mycelium will grow into something shadowy.";
+        name = Tt.obj_item_seeds_glowshroom_shadowshroom.Text;
+        desc = Tt.obj_item_seeds_glowshroom_shadowshroom__desc.Text;
         icon_state = "mycelium-shadowshroom";
         species = "shadowshroom";
         icon_grow = "shadowshroom-grow";
@@ -2840,8 +2841,8 @@ public partial class obj_item_seeds_odious_puffball : obj_item_seeds
     // tg: code/modules/hydroponics/grown/mushrooms.dm:358
     public obj_item_seeds_odious_puffball()
     {
-        name = "odious pullball spore pack";
-        desc = "These spores reek! Disgusting.";
+        name = Tt.obj_item_seeds_odious_puffball.Text;
+        desc = Tt.obj_item_seeds_odious_puffball__desc.Text;
         icon_state = "seed-odiouspuffball";
         species = "odiouspuffball";
         growing_icon = Dm.resource("icons/obj/service/hydroponics/growing_mushrooms.dmi");
@@ -2875,8 +2876,8 @@ public partial class obj_item_seeds_olive : obj_item_seeds
     // tg: code/modules/hydroponics/grown/olive.dm:3
     public obj_item_seeds_olive()
     {
-        name = "olive seed pack";
-        desc = "These seeds grow into olive trees.";
+        name = Tt.obj_item_seeds_olive.Text;
+        desc = Tt.obj_item_seeds_olive__desc.Text;
         icon_state = "seed-olive";
         species = "olive";
         plantname = "Olive Tree";
@@ -2906,8 +2907,8 @@ public partial class obj_item_seeds_onion : obj_item_seeds
     // tg: code/modules/hydroponics/grown/onion.dm:2
     public obj_item_seeds_onion()
     {
-        name = "onion seed pack";
-        desc = "These seeds grow into onions.";
+        name = Tt.obj_item_seeds_onion.Text;
+        desc = Tt.obj_item_seeds_onion__desc.Text;
         icon_state = "seed-onion";
         species = "onion";
         plantname = "Onion Sprouts";
@@ -2939,8 +2940,8 @@ public partial class obj_item_seeds_onion_red : obj_item_seeds_onion
     // tg: code/modules/hydroponics/grown/onion.dm:33
     public obj_item_seeds_onion_red()
     {
-        name = "red onion seed pack";
-        desc = "For growing exceptionally potent onions.";
+        name = Tt.obj_item_seeds_onion_red.Text;
+        desc = Tt.obj_item_seeds_onion_red__desc.Text;
         icon_state = "seed-onionred";
         species = "onion_red";
         plantname = "Red Onion Sprouts";
@@ -2963,8 +2964,8 @@ public partial class obj_item_seeds_peanut : obj_item_seeds
     // tg: code/modules/hydroponics/grown/peanut.dm:3
     public obj_item_seeds_peanut()
     {
-        name = "peanut seed pack";
-        desc = "These seeds grow into peanut plants.";
+        name = Tt.obj_item_seeds_peanut.Text;
+        desc = Tt.obj_item_seeds_peanut__desc.Text;
         icon_state = "seed-peanut";
         species = "peanut";
         plantname = "Peanut Plant";
@@ -2993,8 +2994,8 @@ public partial class obj_item_seeds_peas : obj_item_seeds
     // tg: code/modules/hydroponics/grown/peas.dm:3
     public obj_item_seeds_peas()
     {
-        name = "pea pod pack";
-        desc = "These seeds grows into vitamin rich peas!";
+        name = Tt.obj_item_seeds_peas.Text;
+        desc = Tt.obj_item_seeds_peas__desc.Text;
         icon_state = "seed-peas";
         species = "peas";
         plantname = "Pea Vines";
@@ -3025,8 +3026,8 @@ public partial class obj_item_seeds_peas_laugh : obj_item_seeds_peas
     // tg: code/modules/hydroponics/grown/peas.dm:32
     public obj_item_seeds_peas_laugh()
     {
-        name = "laughin' pea pack";
-        desc = "These seeds give off a very soft purple glow.. they should grow into Laughin' Peas.";
+        name = Tt.obj_item_seeds_peas_laugh.Text;
+        desc = Tt.obj_item_seeds_peas_laugh__desc.Text;
         icon_state = "seed-laughpeas";
         species = "laughpeas";
         plantname = "Laughin' Peas";
@@ -3059,8 +3060,8 @@ public partial class obj_item_seeds_peas_laugh_peace : obj_item_seeds_peas_laugh
     // tg: code/modules/hydroponics/grown/peas.dm:66
     public obj_item_seeds_peas_laugh_peace()
     {
-        name = "world pea pack";
-        desc = "These rather large seeds give off a soothing blue glow...";
+        name = Tt.obj_item_seeds_peas_laugh_peace.Text;
+        desc = Tt.obj_item_seeds_peas_laugh_peace__desc.Text;
         icon_state = "seed-worldpeas";
         species = "worldpeas";
         plantname = "World Peas";
@@ -3094,8 +3095,8 @@ public partial class obj_item_seeds_pineapple : obj_item_seeds
     // tg: code/modules/hydroponics/grown/pineapple.dm:3
     public obj_item_seeds_pineapple()
     {
-        name = "pineapple seed pack";
-        desc = "Oooooooooooooh!";
+        name = Tt.obj_item_seeds_pineapple.Text;
+        desc = Tt.obj_item_seeds_pineapple__desc.Text;
         icon_state = "seed-pineapple";
         species = "pineapple";
         plantname = "Pineapple Plant";
@@ -3124,8 +3125,8 @@ public partial class obj_item_seeds_plum : obj_item_seeds
     // tg: code/modules/hydroponics/grown/plum.dm:3
     public obj_item_seeds_plum()
     {
-        name = "plum seed pack";
-        desc = "These seeds grow into plum trees.";
+        name = Tt.obj_item_seeds_plum.Text;
+        desc = Tt.obj_item_seeds_plum__desc.Text;
         icon_state = "seed-plum";
         species = "plum";
         plantname = "Plum Tree";
@@ -3155,8 +3156,8 @@ public partial class obj_item_seeds_plum_plumb : obj_item_seeds_plum
     // tg: code/modules/hydroponics/grown/plum.dm:33
     public obj_item_seeds_plum_plumb()
     {
-        name = "plumb seed pack";
-        desc = "These seeds grow into plumb trees.";
+        name = Tt.obj_item_seeds_plum_plumb.Text;
+        desc = Tt.obj_item_seeds_plum_plumb__desc.Text;
         icon_state = "seed-plumb";
         species = "plumb";
         plantname = "Plumb Tree";
@@ -3181,8 +3182,8 @@ public partial class obj_item_seeds_potato : obj_item_seeds
     // tg: code/modules/hydroponics/grown/potato.dm:3
     public obj_item_seeds_potato()
     {
-        name = "potato seed pack";
-        desc = "Boil 'em! Mash 'em! Stick 'em in a stew!";
+        name = Tt.obj_item_seeds_potato.Text;
+        desc = Tt.obj_item_seeds_potato__desc.Text;
         icon_state = "seed-potato";
         species = "potato";
         plantname = "Potato Plants";
@@ -3215,8 +3216,8 @@ public partial class obj_item_seeds_potato_sweet : obj_item_seeds_potato
     // tg: code/modules/hydroponics/grown/potato.dm:55
     public obj_item_seeds_potato_sweet()
     {
-        name = "sweet potato seed pack";
-        desc = "These seeds grow into sweet potato plants.";
+        name = Tt.obj_item_seeds_potato_sweet.Text;
+        desc = Tt.obj_item_seeds_potato_sweet__desc.Text;
         icon_state = "seed-sweetpotato";
         species = "sweetpotato";
         plantname = "Sweet Potato Plants";
@@ -3239,8 +3240,8 @@ public partial class obj_item_seeds_pumpkin : obj_item_seeds
     // tg: code/modules/hydroponics/grown/pumpkin.dm:3
     public obj_item_seeds_pumpkin()
     {
-        name = "pumpkin seed pack";
-        desc = "These seeds grow into pumpkin vines.";
+        name = Tt.obj_item_seeds_pumpkin.Text;
+        desc = Tt.obj_item_seeds_pumpkin__desc.Text;
         icon_state = "seed-pumpkin";
         plant_icon_offset = 4;
         species = "pumpkin";
@@ -3271,8 +3272,8 @@ public partial class obj_item_seeds_pumpkin_blumpkin : obj_item_seeds_pumpkin
     // tg: code/modules/hydroponics/grown/pumpkin.dm:45
     public obj_item_seeds_pumpkin_blumpkin()
     {
-        name = "blumpkin seed pack";
-        desc = "These seeds grow into blumpkin vines.";
+        name = Tt.obj_item_seeds_pumpkin_blumpkin.Text;
+        desc = Tt.obj_item_seeds_pumpkin_blumpkin__desc.Text;
         icon_state = "seed-blumpkin";
         species = "blumpkin";
         plantname = "Blumpkin Vines";
@@ -3296,8 +3297,8 @@ public partial class obj_item_seeds_rainbow_bunch : obj_item_seeds
     // tg: code/modules/hydroponics/grown/rainbow_bunch.dm:2
     public obj_item_seeds_rainbow_bunch()
     {
-        name = "rainbow bunch seed pack";
-        desc = "A pack of seeds that'll grow into a beautiful bush of various colored flowers.";
+        name = Tt.obj_item_seeds_rainbow_bunch.Text;
+        desc = Tt.obj_item_seeds_rainbow_bunch__desc.Text;
         icon_state = "seed-rainbowbunch";
         species = "rainbowbunch";
         plantname = "Rainbow Flowers";
@@ -3331,8 +3332,8 @@ public partial class obj_item_seeds_random
     // tg: code/modules/hydroponics/grown/random.dm:4
     public obj_item_seeds_random()
     {
-        name = "strange seed pack";
-        desc = "Mysterious seeds as strange as their name implies. Spooky.";
+        name = Tt.obj_item_seeds_random.Text;
+        desc = Tt.obj_item_seeds_random__desc.Text;
         icon_state = "seed-x";
         species = "?????";
         plantname = "strange plant";
@@ -3352,8 +3353,8 @@ public partial class obj_item_seeds_cabbage : obj_item_seeds
     // tg: code/modules/hydroponics/grown/replicapod.dm:5
     public obj_item_seeds_cabbage()
     {
-        name = "cabbage seed pack";
-        desc = "These seeds grow into cabbages.";
+        name = Tt.obj_item_seeds_cabbage.Text;
+        desc = Tt.obj_item_seeds_cabbage__desc.Text;
         icon_state = "seed-cabbage";
         species = "cabbage";
         plantname = "Cabbages";
@@ -3402,8 +3403,8 @@ public partial class obj_item_seeds_carrot : obj_item_seeds
     // tg: code/modules/hydroponics/grown/root.dm:36
     public obj_item_seeds_carrot()
     {
-        name = "carrot seed pack";
-        desc = "These seeds grow into carrots.";
+        name = Tt.obj_item_seeds_carrot.Text;
+        desc = Tt.obj_item_seeds_carrot__desc.Text;
         icon_state = "seed-carrot";
         species = "carrot";
         plantname = "Carrots";
@@ -3433,8 +3434,8 @@ public partial class obj_item_seeds_carrot_parsnip : obj_item_seeds_carrot
     // tg: code/modules/hydroponics/grown/root.dm:70
     public obj_item_seeds_carrot_parsnip()
     {
-        name = "parsnip seed pack";
-        desc = "These seeds grow into parsnips.";
+        name = Tt.obj_item_seeds_carrot_parsnip.Text;
+        desc = Tt.obj_item_seeds_carrot_parsnip__desc.Text;
         icon_state = "seed-parsnip";
         species = "parsnip";
         plantname = "Parsnip";
@@ -3458,8 +3459,8 @@ public partial class obj_item_seeds_carrot_cahnroot : obj_item_seeds_carrot
     // tg: code/modules/hydroponics/grown/root.dm:97
     public obj_item_seeds_carrot_cahnroot()
     {
-        name = "cahn'root seed pack";
-        desc = "These seeds grow into cahn'roots.";
+        name = Tt.obj_item_seeds_carrot_cahnroot.Text;
+        desc = Tt.obj_item_seeds_carrot_cahnroot__desc.Text;
         icon_state = "seed-cahn'root";
         species = "cahn'root";
         plantname = "Cahn'root";
@@ -3488,8 +3489,8 @@ public partial class obj_item_seeds_whitebeet : obj_item_seeds
     // tg: code/modules/hydroponics/grown/root.dm:131
     public obj_item_seeds_whitebeet()
     {
-        name = "white-beet seed pack";
-        desc = "These seeds grow into sugary beet producing plants.";
+        name = Tt.obj_item_seeds_whitebeet.Text;
+        desc = Tt.obj_item_seeds_whitebeet__desc.Text;
         icon_state = "seed-whitebeet";
         species = "whitebeet";
         plantname = "White-Beet Plants";
@@ -3519,8 +3520,8 @@ public partial class obj_item_seeds_redbeet : obj_item_seeds
     // tg: code/modules/hydroponics/grown/root.dm:158
     public obj_item_seeds_redbeet()
     {
-        name = "redbeet seed pack";
-        desc = "These seeds grow into red beet producing plants.";
+        name = Tt.obj_item_seeds_redbeet.Text;
+        desc = Tt.obj_item_seeds_redbeet__desc.Text;
         icon_state = "seed-redbeet";
         species = "redbeet";
         plantname = "Red-Beet Plants";
@@ -3551,8 +3552,8 @@ public partial class obj_item_seeds_drake_beet : obj_item_seeds
     // tg: code/modules/hydroponics/grown/root.dm:186
     public obj_item_seeds_drake_beet()
     {
-        name = "drake beet seed pack";
-        desc = "These seeds grow into drake beet producing plants.";
+        name = Tt.obj_item_seeds_drake_beet.Text;
+        desc = Tt.obj_item_seeds_drake_beet__desc.Text;
         icon_state = "seed-drakebeet";
         species = "drakebeet";
         plantname = "Drake-Beet Plants";
@@ -3582,8 +3583,8 @@ public partial class obj_item_seeds_seedling
     // tg: code/modules/hydroponics/grown/seedling.dm:2
     public obj_item_seeds_seedling()
     {
-        name = "seedling seed pack";
-        desc = "These seeds grow into a floral assistant which can help look after other plants!";
+        name = Tt.obj_item_seeds_seedling.Text;
+        desc = Tt.obj_item_seeds_seedling__desc.Text;
         icon_state = "seed-seedling";
         growing_icon = Dm.resource("icons/obj/service/hydroponics/growing_fruits.dmi");
         species = "seedling";
@@ -3619,8 +3620,8 @@ public partial class obj_item_seeds_sugarcane : obj_item_seeds
     // tg: code/modules/hydroponics/grown/sugarcane.dm:4
     public obj_item_seeds_sugarcane()
     {
-        name = "sugarcane seed pack";
-        desc = "These seeds grow into sugarcane.";
+        name = Tt.obj_item_seeds_sugarcane.Text;
+        desc = Tt.obj_item_seeds_sugarcane__desc.Text;
         icon_state = "seed-sugarcane";
         species = "sugarcane";
         plantname = "Sugarcane";
@@ -3650,8 +3651,8 @@ public partial class obj_item_seeds_sugarcane_saltcane : obj_item_seeds_sugarcan
     // tg: code/modules/hydroponics/grown/sugarcane.dm:62
     public obj_item_seeds_sugarcane_saltcane()
     {
-        name = "saltcane seed pack";
-        desc = "These seeds grow into saltcane.";
+        name = Tt.obj_item_seeds_sugarcane_saltcane.Text;
+        desc = Tt.obj_item_seeds_sugarcane_saltcane__desc.Text;
         icon_state = "seed-saltcane";
         species = "saltcane";
         plantname = "Saltcane";
@@ -3675,8 +3676,8 @@ public partial class obj_item_seeds_bamboo : obj_item_seeds
     // tg: code/modules/hydroponics/grown/sugarcane.dm:31
     public obj_item_seeds_bamboo()
     {
-        name = "bamboo seed pack";
-        desc = "A plant known for its flexible and resistant logs.";
+        name = Tt.obj_item_seeds_bamboo.Text;
+        desc = Tt.obj_item_seeds_bamboo__desc.Text;
         icon_state = "seed-bamboo";
         species = "bamboo";
         plantname = "Bamboo";
@@ -3708,8 +3709,8 @@ public partial class obj_item_seeds_tea : obj_item_seeds
     // tg: code/modules/hydroponics/grown/tea_coffee.dm:3
     public obj_item_seeds_tea()
     {
-        name = "tea aspera seed pack";
-        desc = "These seeds grow into tea plants.";
+        name = Tt.obj_item_seeds_tea.Text;
+        desc = Tt.obj_item_seeds_tea__desc.Text;
         icon_state = "seed-teaaspera";
         species = "teaaspera";
         plantname = "Tea Aspera Plant";
@@ -3739,7 +3740,7 @@ public partial class obj_item_seeds_tea_astra : obj_item_seeds_tea
     // tg: code/modules/hydroponics/grown/tea_coffee.dm:32
     public obj_item_seeds_tea_astra()
     {
-        name = "tea astra seed pack";
+        name = Tt.obj_item_seeds_tea_astra.Text;
         icon_state = "seed-teaastra";
         species = "teaastra";
         plantname = "Tea Astra Plant";
@@ -3763,8 +3764,8 @@ public partial class obj_item_seeds_coffee : obj_item_seeds
     // tg: code/modules/hydroponics/grown/tea_coffee.dm:52
     public obj_item_seeds_coffee()
     {
-        name = "coffee arabica seed pack";
-        desc = "These seeds grow into coffee arabica bushes.";
+        name = Tt.obj_item_seeds_coffee.Text;
+        desc = Tt.obj_item_seeds_coffee__desc.Text;
         icon_state = "seed-coffeea";
         species = "coffeea";
         plantname = "Coffee Arabica Bush";
@@ -3796,8 +3797,8 @@ public partial class obj_item_seeds_coffee_robusta : obj_item_seeds_coffee
     // tg: code/modules/hydroponics/grown/tea_coffee.dm:83
     public obj_item_seeds_coffee_robusta()
     {
-        name = "coffee robusta seed pack";
-        desc = "These seeds grow into coffee robusta bushes.";
+        name = Tt.obj_item_seeds_coffee_robusta.Text;
+        desc = Tt.obj_item_seeds_coffee_robusta__desc.Text;
         icon_state = "seed-coffeer";
         species = "coffeer";
         plantname = "Coffee Robusta Bush";
@@ -3821,8 +3822,8 @@ public partial class obj_item_seeds_tobacco : obj_item_seeds
     // tg: code/modules/hydroponics/grown/tobacco.dm:3
     public obj_item_seeds_tobacco()
     {
-        name = "tobacco seed pack";
-        desc = "These seeds grow into tobacco plants.";
+        name = Tt.obj_item_seeds_tobacco.Text;
+        desc = Tt.obj_item_seeds_tobacco__desc.Text;
         icon_state = "seed-tobacco";
         species = "tobacco";
         plantname = "Tobacco Plant";
@@ -3851,8 +3852,8 @@ public partial class obj_item_seeds_tobacco_space : obj_item_seeds_tobacco
     // tg: code/modules/hydroponics/grown/tobacco.dm:27
     public obj_item_seeds_tobacco_space()
     {
-        name = "space tobacco seed pack";
-        desc = "These seeds grow into space tobacco plants.";
+        name = Tt.obj_item_seeds_tobacco_space.Text;
+        desc = Tt.obj_item_seeds_tobacco_space__desc.Text;
         icon_state = "seed-stobacco";
         species = "stobacco";
         plantname = "Space Tobacco Plant";
@@ -3876,8 +3877,8 @@ public partial class obj_item_seeds_tomato : obj_item_seeds
     // tg: code/modules/hydroponics/grown/tomato.dm:3
     public obj_item_seeds_tomato()
     {
-        name = "tomato seed pack";
-        desc = "These seeds grow into tomato plants.";
+        name = Tt.obj_item_seeds_tomato.Text;
+        desc = Tt.obj_item_seeds_tomato__desc.Text;
         icon_state = "seed-tomato";
         species = "tomato";
         plantname = "Tomato Plants";
@@ -3907,8 +3908,8 @@ public partial class obj_item_seeds_tomato_blood : obj_item_seeds_tomato
     // tg: code/modules/hydroponics/grown/tomato.dm:36
     public obj_item_seeds_tomato_blood()
     {
-        name = "blood-tomato seed pack";
-        desc = "These seeds grow into blood-tomato plants.";
+        name = Tt.obj_item_seeds_tomato_blood.Text;
+        desc = Tt.obj_item_seeds_tomato_blood__desc.Text;
         icon_state = "seed-bloodtomato";
         species = "bloodtomato";
         plantname = "Blood-Tomato Plants";
@@ -3932,8 +3933,8 @@ public partial class obj_item_seeds_tomato_blue : obj_item_seeds_tomato
     // tg: code/modules/hydroponics/grown/tomato.dm:61
     public obj_item_seeds_tomato_blue()
     {
-        name = "blue-tomato seed pack";
-        desc = "These seeds grow into blue-tomato plants.";
+        name = Tt.obj_item_seeds_tomato_blue.Text;
+        desc = Tt.obj_item_seeds_tomato_blue__desc.Text;
         icon_state = "seed-bluetomato";
         species = "bluetomato";
         plantname = "Blue-Tomato Plants";
@@ -3961,8 +3962,8 @@ public partial class obj_item_seeds_tomato_blue_bluespace : obj_item_seeds_tomat
     // tg: code/modules/hydroponics/grown/tomato.dm:86
     public obj_item_seeds_tomato_blue_bluespace()
     {
-        name = "bluespace tomato seed pack";
-        desc = "These seeds grow into bluespace tomato plants.";
+        name = Tt.obj_item_seeds_tomato_blue_bluespace.Text;
+        desc = Tt.obj_item_seeds_tomato_blue_bluespace__desc.Text;
         icon_state = "seed-bluespacetomato";
         species = "bluespacetomato";
         plantname = "Bluespace Tomato Plants";
@@ -3989,8 +3990,8 @@ public partial class obj_item_seeds_tomato_killer : obj_item_seeds_tomato
     // tg: code/modules/hydroponics/grown/tomato.dm:110
     public obj_item_seeds_tomato_killer()
     {
-        name = "killer-tomato seed pack";
-        desc = "These seeds grow into killer-tomato plants.";
+        name = Tt.obj_item_seeds_tomato_killer.Text;
+        desc = Tt.obj_item_seeds_tomato_killer__desc.Text;
         icon_state = "seed-killertomato";
         species = "killertomato";
         plantname = "Killer-Tomato Plants";
@@ -4019,8 +4020,8 @@ public partial class obj_item_seeds_tower : obj_item_seeds
     // tg: code/modules/hydroponics/grown/towercap.dm:2
     public obj_item_seeds_tower()
     {
-        name = "tower-cap mycelium pack";
-        desc = "This mycelium grows into tower-cap mushrooms.";
+        name = Tt.obj_item_seeds_tower.Text;
+        desc = Tt.obj_item_seeds_tower__desc.Text;
         icon_state = "mycelium-tower";
         species = "towercap";
         plantname = "Tower Caps";
@@ -4054,8 +4055,8 @@ public partial class obj_item_seeds_tower_steel : obj_item_seeds_tower
     // tg: code/modules/hydroponics/grown/towercap.dm:23
     public obj_item_seeds_tower_steel()
     {
-        name = "steel-cap mycelium pack";
-        desc = "This mycelium grows into steel logs.";
+        name = Tt.obj_item_seeds_tower_steel.Text;
+        desc = Tt.obj_item_seeds_tower_steel__desc.Text;
         icon_state = "mycelium-steelcap";
         species = "steelcap";
         plantname = "Steel Caps";
@@ -4081,8 +4082,8 @@ public partial class obj_item_seeds_kudzu
     // tg: code/modules/hydroponics/grown/weeds/kudzu.dm:4
     public obj_item_seeds_kudzu()
     {
-        name = "kudzu seed pack";
-        desc = "These seeds grow into a weed that grows incredibly fast.";
+        name = Tt.obj_item_seeds_kudzu.Text;
+        desc = Tt.obj_item_seeds_kudzu__desc.Text;
         icon_state = "seed-kudzu";
         plant_icon_offset = 2;
         species = "kudzu";
@@ -4114,8 +4115,8 @@ public partial class obj_item_seeds_nettle : obj_item_seeds
     // tg: code/modules/hydroponics/grown/weeds/nettle.dm:2
     public obj_item_seeds_nettle()
     {
-        name = "nettle seed pack";
-        desc = "These seeds grow into nettles.";
+        name = Tt.obj_item_seeds_nettle.Text;
+        desc = Tt.obj_item_seeds_nettle__desc.Text;
         icon_state = "seed-nettle";
         plant_icon_offset = 0;
         species = "nettle";
@@ -4146,8 +4147,8 @@ public partial class obj_item_seeds_nettle_death : obj_item_seeds_nettle
     // tg: code/modules/hydroponics/grown/weeds/nettle.dm:20
     public obj_item_seeds_nettle_death()
     {
-        name = "death-nettle seed pack";
-        desc = "These seeds grow into death-nettles.";
+        name = Tt.obj_item_seeds_nettle_death.Text;
+        desc = Tt.obj_item_seeds_nettle_death__desc.Text;
         icon_state = "seed-deathnettle";
         species = "deathnettle";
         plantname = "Death Nettles";
@@ -4176,8 +4177,8 @@ public partial class obj_item_seeds_starthistle
     // tg: code/modules/hydroponics/grown/weeds/starthistle.dm:3
     public obj_item_seeds_starthistle()
     {
-        name = "starthistle seed pack";
-        desc = "A robust species of weed that often springs up in-between the cracks of spaceship parking lots.";
+        name = Tt.obj_item_seeds_starthistle.Text;
+        desc = Tt.obj_item_seeds_starthistle__desc.Text;
         icon_state = "seed-starthistle";
         plant_icon_offset = 3;
         species = "starthistle";
@@ -4210,8 +4211,8 @@ public partial class obj_item_seeds_starthistle_corpse_flower : obj_item_seeds_s
     // tg: code/modules/hydroponics/grown/weeds/starthistle.dm:36
     public obj_item_seeds_starthistle_corpse_flower()
     {
-        name = "corpse flower seed pack";
-        desc = "A species of plant that emits a horrible odor. The odor stops being produced in difficult atmospheric conditions.";
+        name = Tt.obj_item_seeds_starthistle_corpse_flower.Text;
+        desc = Tt.obj_item_seeds_starthistle_corpse_flower__desc.Text;
         icon_state = "seed-corpse-flower";
         species = "corpse-flower";
         plantname = "Corpse flower";
@@ -4236,8 +4237,8 @@ public partial class obj_item_seeds_galaxythistle : obj_item_seeds
     // tg: code/modules/hydroponics/grown/weeds/starthistle.dm:49
     public obj_item_seeds_galaxythistle()
     {
-        name = "galaxythistle seed pack";
-        desc = "An impressive species of weed that is thought to have evolved from the simple milk thistle. Contains flavolignans that can help repair a damaged liver.";
+        name = Tt.obj_item_seeds_galaxythistle.Text;
+        desc = Tt.obj_item_seeds_galaxythistle__desc.Text;
         icon_state = "seed-galaxythistle";
         species = "galaxythistle";
         plantname = "Galaxythistle";
@@ -4271,8 +4272,8 @@ public partial class obj_item_seeds_lavaland : obj_item_seeds
     // tg: code/modules/mining/lavaland/ash_flora.dm:505
     public obj_item_seeds_lavaland()
     {
-        name = "lavaland seeds";
-        desc = "You should never see this.";
+        name = Tt.obj_item_seeds_lavaland.Text;
+        desc = Tt.obj_item_seeds_lavaland__desc.Text;
         lifespan = 50;
         endurance = 25;
         maturation = 7;
@@ -4301,8 +4302,8 @@ public partial class obj_item_seeds_lavaland_cactus : obj_item_seeds_lavaland
     // tg: code/modules/mining/lavaland/ash_flora.dm:521
     public obj_item_seeds_lavaland_cactus()
     {
-        name = "fruiting cactus seed pack";
-        desc = "These seeds grow into fruiting cacti.";
+        name = Tt.obj_item_seeds_lavaland_cactus.Text;
+        desc = Tt.obj_item_seeds_lavaland_cactus__desc.Text;
         icon_state = "seed-cactus";
         species = "cactus";
         plantname = "Fruiting Cactus";
@@ -4328,8 +4329,8 @@ public partial class obj_item_seeds_lavaland_polypore : obj_item_seeds_lavaland
     // tg: code/modules/mining/lavaland/ash_flora.dm:563
     public obj_item_seeds_lavaland_polypore()
     {
-        name = "polypore mycelium pack";
-        desc = "This mycelium grows into bracket mushrooms, also known as polypores. Woody and firm, shaft miners often use them for makeshift crafts.";
+        name = Tt.obj_item_seeds_lavaland_polypore.Text;
+        desc = Tt.obj_item_seeds_lavaland_polypore__desc.Text;
         icon_state = "mycelium-polypore";
         species = "polypore";
         plantname = "Polypore Mushrooms";
@@ -4353,8 +4354,8 @@ public partial class obj_item_seeds_lavaland_porcini : obj_item_seeds_lavaland
     // tg: code/modules/mining/lavaland/ash_flora.dm:574
     public obj_item_seeds_lavaland_porcini()
     {
-        name = "porcini mycelium pack";
-        desc = "This mycelium grows into Boletus edulus, also known as porcini. Native to the late Earth, but discovered on Lavaland. Has culinary, medicinal and relaxant effects.";
+        name = Tt.obj_item_seeds_lavaland_porcini.Text;
+        desc = Tt.obj_item_seeds_lavaland_porcini__desc.Text;
         icon_state = "mycelium-porcini";
         species = "porcini";
         plantname = "Porcini Mushrooms";
@@ -4378,8 +4379,8 @@ public partial class obj_item_seeds_lavaland_inocybe : obj_item_seeds_lavaland
     // tg: code/modules/mining/lavaland/ash_flora.dm:585
     public obj_item_seeds_lavaland_inocybe()
     {
-        name = "inocybe mycelium pack";
-        desc = "This mycelium grows into an inocybe mushroom, a species of Lavaland origin with hallucinatory and toxic effects.";
+        name = Tt.obj_item_seeds_lavaland_inocybe.Text;
+        desc = Tt.obj_item_seeds_lavaland_inocybe__desc.Text;
         icon_state = "mycelium-inocybe";
         species = "inocybe";
         plantname = "Inocybe Mushrooms";
@@ -4403,8 +4404,8 @@ public partial class obj_item_seeds_lavaland_ember : obj_item_seeds_lavaland
     // tg: code/modules/mining/lavaland/ash_flora.dm:596
     public obj_item_seeds_lavaland_ember()
     {
-        name = "embershroom mycelium pack";
-        desc = "This mycelium grows into embershrooms, a species of bioluminescent mushrooms native to Lavaland.";
+        name = Tt.obj_item_seeds_lavaland_ember.Text;
+        desc = Tt.obj_item_seeds_lavaland_ember__desc.Text;
         icon_state = "mycelium-ember";
         species = "ember";
         plantname = "Embershroom Mushrooms";
@@ -4428,8 +4429,8 @@ public partial class obj_item_seeds_lavaland_seraka : obj_item_seeds_lavaland
     // tg: code/modules/mining/lavaland/ash_flora.dm:607
     public obj_item_seeds_lavaland_seraka()
     {
-        name = "seraka mycelium pack";
-        desc = "This mycelium grows into seraka mushrooms, a species of savoury mushrooms originally native to Tizira used in food and traditional medicine.";
+        name = Tt.obj_item_seeds_lavaland_seraka.Text;
+        desc = Tt.obj_item_seeds_lavaland_seraka__desc.Text;
         icon_state = "mycelium-seraka";
         species = "seraka";
         plantname = "Seraka Mushrooms";
@@ -4453,8 +4454,8 @@ public partial class obj_item_seeds_lavaland_fireblossom : obj_item_seeds_lavala
     // tg: code/modules/mining/lavaland/ash_flora.dm:618
     public obj_item_seeds_lavaland_fireblossom()
     {
-        name = "fire blossom seed pack";
-        desc = "These seeds grow into fire blossoms.";
+        name = Tt.obj_item_seeds_lavaland_fireblossom.Text;
+        desc = Tt.obj_item_seeds_lavaland_fireblossom__desc.Text;
         plantname = "Fire Blossom";
         icon_state = "seed-fireblossom";
         species = "fireblossom";
@@ -4479,8 +4480,8 @@ public partial class obj_item_seeds_lavaland_glowgrowth : obj_item_seeds_lavalan
     // tg: code/modules/mining/lavaland/ash_flora.dm:630
     public obj_item_seeds_lavaland_glowgrowth()
     {
-        name = "glowgrowth mycelium pack";
-        desc = "This mycelium grows into glowgrowth fungi.";
+        name = Tt.obj_item_seeds_lavaland_glowgrowth.Text;
+        desc = Tt.obj_item_seeds_lavaland_glowgrowth__desc.Text;
         plantname = "Glowgrowth Fungi";
         icon_state = "mycelium-glowgrowth";
         species = "glowgrowth";
@@ -4504,8 +4505,8 @@ public partial class obj_item_seeds_lavaland_fonarstolbe : obj_item_seeds_lavala
     // tg: code/modules/mining/lavaland/ash_flora.dm:643
     public obj_item_seeds_lavaland_fonarstolbe()
     {
-        name = "fonarstolbe seed pack";
-        desc = "These seeds grow into fonarstolbe.";
+        name = Tt.obj_item_seeds_lavaland_fonarstolbe.Text;
+        desc = Tt.obj_item_seeds_lavaland_fonarstolbe__desc.Text;
         icon_state = "seed-fonarstolbe";
         species = "fonarstolbe";
         plantname = "Fonarstolbe";
@@ -4534,8 +4535,8 @@ public partial class obj_item_seeds_lavaland_vahrezjia : obj_item_seeds_lavaland
     // tg: code/modules/mining/lavaland/ash_flora.dm:659
     public obj_item_seeds_lavaland_vahrezjia()
     {
-        name = "vahrezjia seed pack";
-        desc = "These seeds grow into vahrezjia.";
+        name = Tt.obj_item_seeds_lavaland_vahrezjia.Text;
+        desc = Tt.obj_item_seeds_lavaland_vahrezjia__desc.Text;
         icon_state = "seed-vahrezjia";
         species = "vahrezjia";
         plantname = "Vahrezjia";
@@ -4560,8 +4561,8 @@ public partial class obj_item_seeds_lavaland_podsneyzka : obj_item_seeds_lavalan
     // tg: code/modules/mining/lavaland/ash_flora.dm:671
     public obj_item_seeds_lavaland_podsneyzka()
     {
-        name = "podsneyzka seed pack";
-        desc = "These seeds grow into podsneyzkas.";
+        name = Tt.obj_item_seeds_lavaland_podsneyzka.Text;
+        desc = Tt.obj_item_seeds_lavaland_podsneyzka__desc.Text;
         icon_state = "seed-podsneyzka";
         species = "podsneyzka";
         plantname = "Podsneyzka";
@@ -4591,8 +4592,8 @@ public partial class obj_item_seeds_lavaland_inozhakust : obj_item_seeds_lavalan
     // tg: code/modules/mining/lavaland/ash_flora.dm:688
     public obj_item_seeds_lavaland_inozhakust()
     {
-        name = "inozhakust seed pack";
-        desc = "These seeds grow into a inozhakust.";
+        name = Tt.obj_item_seeds_lavaland_inozhakust.Text;
+        desc = Tt.obj_item_seeds_lavaland_inozhakust__desc.Text;
         icon_state = "seed-inozhakust";
         species = "inozhakust";
         plantname = "Inozhakust";
@@ -4621,8 +4622,8 @@ public partial class obj_item_seeds_lavaland_plasma_flower : obj_item_seeds_lava
     // tg: code/modules/mining/lavaland/ash_flora.dm:704
     public obj_item_seeds_lavaland_plasma_flower()
     {
-        name = "plasma flower seed pack";
-        desc = "These seeds grow into plasma flowers.";
+        name = Tt.obj_item_seeds_lavaland_plasma_flower.Text;
+        desc = Tt.obj_item_seeds_lavaland_plasma_flower__desc.Text;
         icon_state = "seed-plasmaflower";
         species = "plasmaflower";
         plantname = "Plasma flower";
@@ -4652,8 +4653,8 @@ public partial class obj_item_seeds_star_cactus : obj_item_seeds
     // tg: code/modules/mining/lavaland/ash_flora.dm:535
     public obj_item_seeds_star_cactus()
     {
-        name = "star cacti seed pack";
-        desc = "These seeds grow into star cacti.";
+        name = Tt.obj_item_seeds_star_cactus.Text;
+        desc = Tt.obj_item_seeds_star_cactus__desc.Text;
         icon_state = "seed-starcactus";
         species = "starcactus";
         plantname = "Star Cactus Cluster";

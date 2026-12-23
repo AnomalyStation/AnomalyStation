@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_paintable_decal;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_paintable_decal_tile_four_corners : datum_paintable_d
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:294
     public datum_paintable_decal_tile_four_corners()
     {
-        name = "4 Corners";
+        name = Tt.datum_paintable_decal_tile_four_corners.Text;
         icon_state = "tile_fourcorners";
         directional = 0;
     }
@@ -42,7 +43,7 @@ public partial class datum_paintable_decal_tile_full : datum_paintable_decal_til
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:299
     public datum_paintable_decal_tile_full()
     {
-        name = "Full Tile";
+        name = Tt.datum_paintable_decal_tile_full.Text;
         icon_state = "tile_full";
         directional = 0;
     }
@@ -55,7 +56,7 @@ public partial class datum_paintable_decal_tile_corner : datum_paintable_decal_t
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:304
     public datum_paintable_decal_tile_corner()
     {
-        name = "Corner";
+        name = Tt.datum_paintable_decal_tile_corner.Text;
         icon_state = "tile_corner";
     }
 }
@@ -67,7 +68,7 @@ public partial class datum_paintable_decal_tile_half : datum_paintable_decal_til
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:308
     public datum_paintable_decal_tile_half()
     {
-        name = "Half";
+        name = Tt.datum_paintable_decal_tile_half.Text;
         icon_state = "tile_half_contrasted";
     }
 }
@@ -79,7 +80,7 @@ public partial class datum_paintable_decal_tile_half_full : datum_paintable_deca
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:312
     public datum_paintable_decal_tile_half_full()
     {
-        name = "Full Half";
+        name = Tt.datum_paintable_decal_tile_half_full.Text;
         icon_state = "tile_half";
     }
 }
@@ -91,7 +92,7 @@ public partial class datum_paintable_decal_tile_opposing_corners : datum_paintab
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:316
     public datum_paintable_decal_tile_opposing_corners()
     {
-        name = "Opposing Corners";
+        name = Tt.datum_paintable_decal_tile_opposing_corners.Text;
         icon_state = "tile_opposing_corners";
     }
 }
@@ -103,7 +104,7 @@ public partial class datum_paintable_decal_tile_anticorner : datum_paintable_dec
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:320
     public datum_paintable_decal_tile_anticorner()
     {
-        name = "3 Corners";
+        name = Tt.datum_paintable_decal_tile_anticorner.Text;
         icon_state = "tile_anticorner_contrasted";
     }
 }
@@ -115,7 +116,7 @@ public partial class datum_paintable_decal_tile_tram : datum_paintable_decal_til
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:324
     public datum_paintable_decal_tile_tram()
     {
-        name = "Tram";
+        name = Tt.datum_paintable_decal_tile_tram.Text;
         icon_state = "tile_tram";
     }
 }
@@ -127,7 +128,7 @@ public partial class datum_paintable_decal_tile_diagonal_centre : datum_paintabl
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:328
     public datum_paintable_decal_tile_diagonal_centre()
     {
-        name = "Diagonal Centre";
+        name = Tt.datum_paintable_decal_tile_diagonal_centre.Text;
         icon_state = "diagonal_centre";
         directional = 0;
     }
@@ -140,7 +141,7 @@ public partial class datum_paintable_decal_tile_diagonal_edge : datum_paintable_
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:333
     public datum_paintable_decal_tile_diagonal_edge()
     {
-        name = "Diagonal Edge";
+        name = Tt.datum_paintable_decal_tile_diagonal_edge.Text;
         icon_state = "diagonal_edge";
         directional = 0;
     }
@@ -157,7 +158,7 @@ public partial class datum_paintable_decal_trimline_filled_box : datum_paintable
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:341
     public datum_paintable_decal_trimline_filled_box()
     {
-        name = "Trimline Filled Box";
+        name = Tt.datum_paintable_decal_trimline_filled_box.Text;
         icon_state = "trimline_box_fill";
         directional = 0;
     }
@@ -170,7 +171,7 @@ public partial class datum_paintable_decal_trimline_filled_corner : datum_painta
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:346
     public datum_paintable_decal_trimline_filled_corner()
     {
-        name = "Trimline Filled Corner";
+        name = Tt.datum_paintable_decal_trimline_filled_corner.Text;
         icon_state = "trimline_corner_fill";
     }
 }
@@ -182,7 +183,7 @@ public partial class datum_paintable_decal_trimline_filled : datum_paintable_dec
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:350
     public datum_paintable_decal_trimline_filled()
     {
-        name = "Trimline Filled";
+        name = Tt.datum_paintable_decal_trimline_filled.Text;
         icon_state = "trimline_fill";
     }
 }
@@ -194,7 +195,7 @@ public partial class datum_paintable_decal_trimline_filled_l : datum_paintable_d
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:354
     public datum_paintable_decal_trimline_filled_l()
     {
-        name = "Trimline Filled L";
+        name = Tt.datum_paintable_decal_trimline_filled_l.Text;
         icon_state = "trimline_fill__8";
     }
 }
@@ -206,7 +207,7 @@ public partial class datum_paintable_decal_trimline_filled_end : datum_paintable
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:358
     public datum_paintable_decal_trimline_filled_end()
     {
-        name = "Trimline Filled End";
+        name = Tt.datum_paintable_decal_trimline_filled_end.Text;
         icon_state = "trimline_end_fill";
     }
 }
@@ -218,7 +219,7 @@ public partial class datum_paintable_decal_trimline_box : datum_paintable_decal_
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:362
     public datum_paintable_decal_trimline_box()
     {
-        name = "Trimline Box";
+        name = Tt.datum_paintable_decal_trimline_box.Text;
         icon_state = "trimline_box";
         directional = 0;
     }
@@ -231,7 +232,7 @@ public partial class datum_paintable_decal_trimline_corner : datum_paintable_dec
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:367
     public datum_paintable_decal_trimline_corner()
     {
-        name = "Trimline Corner";
+        name = Tt.datum_paintable_decal_trimline_corner.Text;
         icon_state = "trimline_corner";
     }
 }
@@ -243,7 +244,7 @@ public partial class datum_paintable_decal_trimline_corner_long : datum_paintabl
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:371
     public datum_paintable_decal_trimline_corner_long()
     {
-        name = "Trimline Corner Long";
+        name = Tt.datum_paintable_decal_trimline_corner_long.Text;
         icon_state = "trimline_corner_long";
     }
 }
@@ -255,7 +256,7 @@ public partial class datum_paintable_decal_trimline_corner_long_alternate : datu
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:375
     public datum_paintable_decal_trimline_corner_long_alternate()
     {
-        name = "Trimline Corner Long Alt";
+        name = Tt.datum_paintable_decal_trimline_corner_long_alternate.Text;
         icon_state = "trimline_corner_long_alt";
     }
 }
@@ -267,7 +268,7 @@ public partial class datum_paintable_decal_trimline_circle : datum_paintable_dec
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:379
     public datum_paintable_decal_trimline_circle()
     {
-        name = "Trimline Circle";
+        name = Tt.datum_paintable_decal_trimline_circle.Text;
         icon_state = "trimline";
     }
 }
@@ -279,7 +280,7 @@ public partial class datum_paintable_decal_trimline_l : datum_paintable_decal_tr
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:383
     public datum_paintable_decal_trimline_l()
     {
-        name = "Trimline L";
+        name = Tt.datum_paintable_decal_trimline_l.Text;
         icon_state = "trimline__8";
     }
 }
@@ -291,7 +292,7 @@ public partial class datum_paintable_decal_trimline_end : datum_paintable_decal_
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:387
     public datum_paintable_decal_trimline_end()
     {
-        name = "Trimline End";
+        name = Tt.datum_paintable_decal_trimline_end.Text;
         icon_state = "trimline_end";
     }
 }
@@ -303,7 +304,7 @@ public partial class datum_paintable_decal_trimline_connector_l : datum_paintabl
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:391
     public datum_paintable_decal_trimline_connector_l()
     {
-        name = "Trimline Connector L";
+        name = Tt.datum_paintable_decal_trimline_connector_l.Text;
         icon_state = "trimline_shrink_cw";
     }
 }
@@ -315,7 +316,7 @@ public partial class datum_paintable_decal_trimline_connector_r : datum_paintabl
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:395
     public datum_paintable_decal_trimline_connector_r()
     {
-        name = "Trimline Connector R";
+        name = Tt.datum_paintable_decal_trimline_connector_r.Text;
         icon_state = "trimline_shrink_ccw";
     }
 }
@@ -327,7 +328,7 @@ public partial class datum_paintable_decal_trimline_arrow_l_filled : datum_paint
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:399
     public datum_paintable_decal_trimline_arrow_l_filled()
     {
-        name = "Trimline Arrow L Filled";
+        name = Tt.datum_paintable_decal_trimline_arrow_l_filled.Text;
         icon_state = "trimline_arrow_cw_fill";
     }
 }
@@ -339,7 +340,7 @@ public partial class datum_paintable_decal_trimline_arrow_r_filled : datum_paint
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:403
     public datum_paintable_decal_trimline_arrow_r_filled()
     {
-        name = "Trimline Arrow R Filled";
+        name = Tt.datum_paintable_decal_trimline_arrow_r_filled.Text;
         icon_state = "trimline_arrow_ccw_fill";
     }
 }
@@ -351,7 +352,7 @@ public partial class datum_paintable_decal_trimline_warn_filled : datum_paintabl
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:407
     public datum_paintable_decal_trimline_warn_filled()
     {
-        name = "Trimline Warn Filled";
+        name = Tt.datum_paintable_decal_trimline_warn_filled.Text;
         icon_state = "trimline_warn_fill";
     }
 }
@@ -363,7 +364,7 @@ public partial class datum_paintable_decal_trimline_warn_filled_l : datum_painta
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:411
     public datum_paintable_decal_trimline_warn_filled_l()
     {
-        name = "Trimline Warn Filled L";
+        name = Tt.datum_paintable_decal_trimline_warn_filled_l.Text;
         icon_state = "trimline_warn_fill__8";
     }
 }
@@ -375,7 +376,7 @@ public partial class datum_paintable_decal_trimline_warn_filled_corner : datum_p
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:415
     public datum_paintable_decal_trimline_warn_filled_corner()
     {
-        name = "Trimline Warn Filled Corner";
+        name = Tt.datum_paintable_decal_trimline_warn_filled_corner.Text;
         icon_state = "trimline_corner_warn_fill";
     }
 }
@@ -387,7 +388,7 @@ public partial class datum_paintable_decal_trimline_warn : datum_paintable_decal
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:419
     public datum_paintable_decal_trimline_warn()
     {
-        name = "Trimline Warn";
+        name = Tt.datum_paintable_decal_trimline_warn.Text;
         icon_state = "trimline_warn";
     }
 }
@@ -399,7 +400,7 @@ public partial class datum_paintable_decal_trimline_warn_l : datum_paintable_dec
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:423
     public datum_paintable_decal_trimline_warn_l()
     {
-        name = "Trimline Warn L";
+        name = Tt.datum_paintable_decal_trimline_warn_l.Text;
         icon_state = "trimline_warn__8";
     }
 }
@@ -411,7 +412,7 @@ public partial class datum_paintable_decal_trimline_arrow_l : datum_paintable_de
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:427
     public datum_paintable_decal_trimline_arrow_l()
     {
-        name = "Trimline Arrow L";
+        name = Tt.datum_paintable_decal_trimline_arrow_l.Text;
         icon_state = "trimline_arrow_cw";
     }
 }
@@ -423,7 +424,7 @@ public partial class datum_paintable_decal_trimline_arrow_r : datum_paintable_de
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:431
     public datum_paintable_decal_trimline_arrow_r()
     {
-        name = "Trimline Arrow R";
+        name = Tt.datum_paintable_decal_trimline_arrow_r.Text;
         icon_state = "trimline_arrow_ccw";
     }
 }
@@ -435,7 +436,7 @@ public partial class datum_paintable_decal_trimline_mid_joiner : datum_paintable
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:435
     public datum_paintable_decal_trimline_mid_joiner()
     {
-        name = "Trimline Mid Joiner";
+        name = Tt.datum_paintable_decal_trimline_mid_joiner.Text;
         icon_state = "trimline_mid";
     }
 }
@@ -447,7 +448,7 @@ public partial class datum_paintable_decal_trimline_mid_joiner_filled : datum_pa
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:439
     public datum_paintable_decal_trimline_mid_joiner_filled()
     {
-        name = "Trimline Mid Joiner Filled";
+        name = Tt.datum_paintable_decal_trimline_mid_joiner_filled.Text;
         icon_state = "trimline_mid_fill";
     }
 }
@@ -459,7 +460,7 @@ public partial class datum_paintable_decal_trimline_tram : datum_paintable_decal
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:443
     public datum_paintable_decal_trimline_tram()
     {
-        name = "Trimline Tram";
+        name = Tt.datum_paintable_decal_trimline_tram.Text;
         icon_state = "trimline_tram";
     }
 }
@@ -475,7 +476,7 @@ public partial class datum_paintable_decal_warning_line : datum_paintable_decal_
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:450
     public datum_paintable_decal_warning_line()
     {
-        name = "Warning Line";
+        name = Tt.datum_paintable_decal_warning_line.Text;
         icon_state = "warningline";
     }
 }
@@ -487,7 +488,7 @@ public partial class datum_paintable_decal_warning_line_corner : datum_paintable
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:454
     public datum_paintable_decal_warning_line_corner()
     {
-        name = "Warning Line Corner";
+        name = Tt.datum_paintable_decal_warning_line_corner.Text;
         icon_state = "warninglinecorner";
     }
 }
@@ -499,7 +500,7 @@ public partial class datum_paintable_decal_warning_caution : datum_paintable_dec
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:458
     public datum_paintable_decal_warning_caution()
     {
-        name = "Caution Label";
+        name = Tt.datum_paintable_decal_warning_caution.Text;
         icon_state = "caution";
     }
 }
@@ -511,7 +512,7 @@ public partial class datum_paintable_decal_warning_arrows : datum_paintable_deca
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:462
     public datum_paintable_decal_warning_arrows()
     {
-        name = "Directional Arrows";
+        name = Tt.datum_paintable_decal_warning_arrows.Text;
         icon_state = "arrows";
     }
 }
@@ -523,7 +524,7 @@ public partial class datum_paintable_decal_warning_stand_clear : datum_paintable
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:466
     public datum_paintable_decal_warning_stand_clear()
     {
-        name = "Stand Clear Label";
+        name = Tt.datum_paintable_decal_warning_stand_clear.Text;
         icon_state = "stand_clear";
     }
 }
@@ -535,7 +536,7 @@ public partial class datum_paintable_decal_warning_bot : datum_paintable_decal_w
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:470
     public datum_paintable_decal_warning_bot()
     {
-        name = "Bot";
+        name = Tt.datum_paintable_decal_warning_bot.Text;
         icon_state = "bot";
         directional = 0;
     }
@@ -548,7 +549,7 @@ public partial class datum_paintable_decal_warning_loading : datum_paintable_dec
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:475
     public datum_paintable_decal_warning_loading()
     {
-        name = "Loading Zone";
+        name = Tt.datum_paintable_decal_warning_loading.Text;
         icon_state = "loadingarea";
     }
 }
@@ -560,7 +561,7 @@ public partial class datum_paintable_decal_warning_box : datum_paintable_decal_w
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:479
     public datum_paintable_decal_warning_box()
     {
-        name = "Box";
+        name = Tt.datum_paintable_decal_warning_box.Text;
         icon_state = "box";
         directional = 0;
     }
@@ -573,7 +574,7 @@ public partial class datum_paintable_decal_warning_box_corners : datum_paintable
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:484
     public datum_paintable_decal_warning_box_corners()
     {
-        name = "Box Corner";
+        name = Tt.datum_paintable_decal_warning_box_corners.Text;
         icon_state = "box_corners";
     }
 }
@@ -585,7 +586,7 @@ public partial class datum_paintable_decal_warning_delivery : datum_paintable_de
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:488
     public datum_paintable_decal_warning_delivery()
     {
-        name = "Delivery Marker";
+        name = Tt.datum_paintable_decal_warning_delivery.Text;
         icon_state = "delivery";
         directional = 0;
     }
@@ -598,7 +599,7 @@ public partial class datum_paintable_decal_warning_warn_full : datum_paintable_d
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:493
     public datum_paintable_decal_warning_warn_full()
     {
-        name = "Warning Box";
+        name = Tt.datum_paintable_decal_warning_warn_full.Text;
         icon_state = "warn_full";
         directional = 0;
     }
@@ -615,7 +616,7 @@ public partial class datum_paintable_decal_colored_siding_line : datum_paintable
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:501
     public datum_paintable_decal_colored_siding_line()
     {
-        name = "Siding";
+        name = Tt.datum_paintable_decal_colored_siding_line.Text;
         icon_state = "siding_plain";
     }
 }
@@ -627,7 +628,7 @@ public partial class datum_paintable_decal_colored_siding_line_corner : datum_pa
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:505
     public datum_paintable_decal_colored_siding_line_corner()
     {
-        name = "Siding Corner";
+        name = Tt.datum_paintable_decal_colored_siding_line_corner.Text;
         icon_state = "siding_plain_corner";
     }
 }
@@ -639,7 +640,7 @@ public partial class datum_paintable_decal_colored_siding_line_end : datum_paint
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:509
     public datum_paintable_decal_colored_siding_line_end()
     {
-        name = "Siding End";
+        name = Tt.datum_paintable_decal_colored_siding_line_end.Text;
         icon_state = "siding_plain_end";
     }
 }
@@ -651,7 +652,7 @@ public partial class datum_paintable_decal_colored_siding_line_inner_corner : da
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:513
     public datum_paintable_decal_colored_siding_line_inner_corner()
     {
-        name = "Siding Inner Corner";
+        name = Tt.datum_paintable_decal_colored_siding_line_inner_corner.Text;
         icon_state = "siding_plain_corner_inner";
     }
 }
@@ -671,7 +672,7 @@ public partial class datum_paintable_decal_siding_wood_line : datum_paintable_de
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:522
     public datum_paintable_decal_siding_wood_line()
     {
-        name = "Wood Siding";
+        name = Tt.datum_paintable_decal_siding_wood_line.Text;
         icon_state = "siding_wood";
     }
 }
@@ -683,7 +684,7 @@ public partial class datum_paintable_decal_siding_wood_line_corner : datum_paint
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:526
     public datum_paintable_decal_siding_wood_line_corner()
     {
-        name = "Wood Siding Corner";
+        name = Tt.datum_paintable_decal_siding_wood_line_corner.Text;
         icon_state = "siding_wood_corner";
     }
 }
@@ -695,7 +696,7 @@ public partial class datum_paintable_decal_siding_wood_line_end : datum_paintabl
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:530
     public datum_paintable_decal_siding_wood_line_end()
     {
-        name = "Wood Siding End";
+        name = Tt.datum_paintable_decal_siding_wood_line_end.Text;
         icon_state = "siding_wood_end";
     }
 }
@@ -707,7 +708,7 @@ public partial class datum_paintable_decal_siding_wood_line_inner_corner : datum
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:534
     public datum_paintable_decal_siding_wood_line_inner_corner()
     {
-        name = "Wood Siding Inner Corner";
+        name = Tt.datum_paintable_decal_siding_wood_line_inner_corner.Text;
         icon_state = "siding_wood__8";
     }
 }
@@ -727,7 +728,7 @@ public partial class datum_paintable_decal_plating_thinplating_line : datum_pain
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:541
     public datum_paintable_decal_plating_thinplating_line()
     {
-        name = "Thin Plating Siding";
+        name = Tt.datum_paintable_decal_plating_thinplating_line.Text;
         icon_state = "siding_thinplating";
     }
 }
@@ -739,7 +740,7 @@ public partial class datum_paintable_decal_plating_thinplating_line_corner : dat
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:545
     public datum_paintable_decal_plating_thinplating_line_corner()
     {
-        name = "Thin Plating Siding Corner";
+        name = Tt.datum_paintable_decal_plating_thinplating_line_corner.Text;
         icon_state = "siding_thinplating_corner";
     }
 }
@@ -751,7 +752,7 @@ public partial class datum_paintable_decal_plating_thinplating_line_end : datum_
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:549
     public datum_paintable_decal_plating_thinplating_line_end()
     {
-        name = "Thin Plating Siding End";
+        name = Tt.datum_paintable_decal_plating_thinplating_line_end.Text;
         icon_state = "siding_thinplating_end";
     }
 }
@@ -763,7 +764,7 @@ public partial class datum_paintable_decal_plating_thinplating_line_inner_corner
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:553
     public datum_paintable_decal_plating_thinplating_line_inner_corner()
     {
-        name = "Thin Plating Siding Inner Corner";
+        name = Tt.datum_paintable_decal_plating_thinplating_line_inner_corner.Text;
         icon_state = "siding_thinplating__8";
     }
 }
@@ -779,7 +780,7 @@ public partial class datum_paintable_decal_plating_thinplatingalt_line : datum_p
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:560
     public datum_paintable_decal_plating_thinplatingalt_line()
     {
-        name = "Thin Plating Alt Siding";
+        name = Tt.datum_paintable_decal_plating_thinplatingalt_line.Text;
         icon_state = "siding_thinplating_new";
     }
 }
@@ -791,7 +792,7 @@ public partial class datum_paintable_decal_plating_thinplatingalt_line_corner : 
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:564
     public datum_paintable_decal_plating_thinplatingalt_line_corner()
     {
-        name = "Thin Plating Alt Siding Corner";
+        name = Tt.datum_paintable_decal_plating_thinplatingalt_line_corner.Text;
         icon_state = "siding_thinplating_new_corner";
     }
 }
@@ -803,7 +804,7 @@ public partial class datum_paintable_decal_plating_thinplatingalt_line_end : dat
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:568
     public datum_paintable_decal_plating_thinplatingalt_line_end()
     {
-        name = "Thin Plating Alt Siding End";
+        name = Tt.datum_paintable_decal_plating_thinplatingalt_line_end.Text;
         icon_state = "siding_thinplating_new_end";
     }
 }
@@ -815,7 +816,7 @@ public partial class datum_paintable_decal_plating_thinplatingalt_line_inner_cor
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:572
     public datum_paintable_decal_plating_thinplatingalt_line_inner_corner()
     {
-        name = "Thin Plating Alt Siding Inner Corner";
+        name = Tt.datum_paintable_decal_plating_thinplatingalt_line_inner_corner.Text;
         icon_state = "siding_thinplating_new__8";
     }
 }
@@ -831,7 +832,7 @@ public partial class datum_paintable_decal_plating_wideplating_line : datum_pain
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:579
     public datum_paintable_decal_plating_wideplating_line()
     {
-        name = "Wide Plating Siding";
+        name = Tt.datum_paintable_decal_plating_wideplating_line.Text;
         icon_state = "siding_wideplating";
     }
 }
@@ -843,7 +844,7 @@ public partial class datum_paintable_decal_plating_wideplating_line_corner : dat
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:583
     public datum_paintable_decal_plating_wideplating_line_corner()
     {
-        name = "Wide Plating Siding Corner";
+        name = Tt.datum_paintable_decal_plating_wideplating_line_corner.Text;
         icon_state = "siding_wideplating_corner";
     }
 }
@@ -855,7 +856,7 @@ public partial class datum_paintable_decal_plating_wideplating_line_end : datum_
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:587
     public datum_paintable_decal_plating_wideplating_line_end()
     {
-        name = "Wide Plating Siding End";
+        name = Tt.datum_paintable_decal_plating_wideplating_line_end.Text;
         icon_state = "siding_wideplating_end";
     }
 }
@@ -867,7 +868,7 @@ public partial class datum_paintable_decal_plating_wideplating_line_inner_corner
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:591
     public datum_paintable_decal_plating_wideplating_line_inner_corner()
     {
-        name = "Wide Plating Siding Inner Corner";
+        name = Tt.datum_paintable_decal_plating_wideplating_line_inner_corner.Text;
         icon_state = "siding_wideplating__8";
     }
 }
@@ -883,7 +884,7 @@ public partial class datum_paintable_decal_plating_wideplatingalt_line : datum_p
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:598
     public datum_paintable_decal_plating_wideplatingalt_line()
     {
-        name = "Wide Plating Alt Siding";
+        name = Tt.datum_paintable_decal_plating_wideplatingalt_line.Text;
         icon_state = "siding_wideplating_new";
     }
 }
@@ -895,7 +896,7 @@ public partial class datum_paintable_decal_plating_wideplatingalt_line_corner : 
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:602
     public datum_paintable_decal_plating_wideplatingalt_line_corner()
     {
-        name = "Wide Plating Alt Siding Corner";
+        name = Tt.datum_paintable_decal_plating_wideplatingalt_line_corner.Text;
         icon_state = "siding_wideplating_new_corner";
     }
 }
@@ -907,7 +908,7 @@ public partial class datum_paintable_decal_plating_wideplatingalt_line_end : dat
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:606
     public datum_paintable_decal_plating_wideplatingalt_line_end()
     {
-        name = "Wide Plating Alt Siding End";
+        name = Tt.datum_paintable_decal_plating_wideplatingalt_line_end.Text;
         icon_state = "siding_wideplating_new_end";
     }
 }
@@ -919,7 +920,7 @@ public partial class datum_paintable_decal_plating_wideplatingalt_line_inner_cor
     // tg: code/game/objects/items/tools/engineering/painter/paintable_decals.dm:610
     public datum_paintable_decal_plating_wideplatingalt_line_inner_corner()
     {
-        name = "Wide Plating Alt Siding Inner Corner";
+        name = Tt.datum_paintable_decal_plating_wideplatingalt_line_inner_corner.Text;
         icon_state = "siding_wideplating_new__8";
     }
 }

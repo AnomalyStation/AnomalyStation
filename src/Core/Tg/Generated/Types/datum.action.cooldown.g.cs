@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_action_cooldown;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,10 +49,10 @@ public partial class datum_action_cooldown_mob_cooldown : datum_action_cooldown
     // tg: code/datums/actions/mobs/mobcooldown.dm:2
     public datum_action_cooldown_mob_cooldown()
     {
-        name = "Standard Mob Cooldown Ability";
+        name = Tt.datum_action_cooldown_mob_cooldown.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Click this ability to attack.";
+        desc = Tt.datum_action_cooldown_mob_cooldown__desc.Text;
         check_flags = 24;
         cooldown_time = 50;
         text_cooldown = 1;
@@ -67,8 +68,8 @@ public partial class datum_action_cooldown_mob_cooldown_assume_form
     // tg: code/datums/actions/mobs/assume_form.dm:4
     public datum_action_cooldown_mob_cooldown_assume_form()
     {
-        name = "Assume Form";
-        desc = "Choose something that you wish to blend into the environment as. Click on yourself to reset your appearance.";
+        name = Tt.datum_action_cooldown_mob_cooldown_assume_form.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_assume_form__desc.Text;
         button_icon_state = "sniper_zoom";
         background_icon_state = "bg_alien";
         overlay_icon_state = "bg_alien_border";
@@ -89,10 +90,10 @@ public partial class datum_action_cooldown_mob_cooldown_blood_warp
     // tg: code/datums/actions/mobs/blood_warp.dm:2
     public datum_action_cooldown_mob_cooldown_blood_warp()
     {
-        name = "Blood Warp";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_warp.Text;
         button_icon = Dm.resource("icons/effects/blood.dmi");
         button_icon_state = "floor1";
-        desc = "Allows you to teleport to blood at a clicked position.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_warp__desc.Text;
         cooldown_time = 0;
     }
 }
@@ -113,10 +114,10 @@ public partial class datum_action_cooldown_mob_cooldown_charge
     // tg: code/datums/actions/mobs/charge.dm:2
     public datum_action_cooldown_mob_cooldown_charge()
     {
-        name = "Charge";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Allows you to charge at a chosen position.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_charge__desc.Text;
         cooldown_time = 15;
     }
 
@@ -140,7 +141,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_basic_charge
     // tg: code/datums/actions/mobs/charge.dm:184
     public datum_action_cooldown_mob_cooldown_charge_basic_charge()
     {
-        name = "Basic Charge";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_basic_charge.Text;
         cooldown_time = 60;
         charge_delay = 15;
         charge_distance = 4;
@@ -174,7 +175,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_basic_charge_guar
     // tg: code/modules/mob/living/basic/guardian/guardian_types/charger.dm:22
     public datum_action_cooldown_mob_cooldown_charge_basic_charge_guardian()
     {
-        name = "Charge!";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_basic_charge_guardian.Text;
         cooldown_time = 40;
         melee_cooldown_time = 0;
         button_icon = Dm.resource("icons/effects/effects.dmi");
@@ -198,7 +199,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_basic_charge_lobs
     // tg: code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:118
     public datum_action_cooldown_mob_cooldown_charge_basic_charge_lobster()
     {
-        name = "Lobster Rush";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_basic_charge_lobster.Text;
         charge_distance = 8;
         knockdown_duration = 25;
     }
@@ -211,7 +212,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_basic_charge_lobs
     // tg: code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:254
     public datum_action_cooldown_mob_cooldown_charge_basic_charge_lobster_shrimp()
     {
-        name = "Shrimp Rush";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_basic_charge_lobster_shrimp.Text;
         charge_distance = 4;
         knockdown_duration = 18;
         charge_delay = 2;
@@ -226,8 +227,8 @@ public partial class datum_action_cooldown_mob_cooldown_charge_triple_charge
     // tg: code/datums/actions/mobs/charge.dm:250
     public datum_action_cooldown_mob_cooldown_charge_triple_charge()
     {
-        name = "Triple Charge";
-        desc = "Allows you to charge three times at a chosen position.";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_triple_charge.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_charge_triple_charge__desc.Text;
         charge_delay = 6;
     }
 }
@@ -243,10 +244,10 @@ public partial class datum_action_cooldown_mob_cooldown_charge_hallucination_cha
     // tg: code/datums/actions/mobs/charge.dm:259
     public datum_action_cooldown_mob_cooldown_charge_hallucination_charge()
     {
-        name = "Hallucination Charge";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_hallucination_charge.Text;
         button_icon = Dm.resource("icons/effects/bubblegum.dmi");
         button_icon_state = "smack ya one";
-        desc = "Allows you to create hallucinations that charge around your target.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_charge_hallucination_charge__desc.Text;
         cooldown_time = 20;
         charge_delay = 6;
     }
@@ -259,10 +260,10 @@ public partial class datum_action_cooldown_mob_cooldown_charge_hallucination_cha
     // tg: code/datums/actions/mobs/charge.dm:318
     public datum_action_cooldown_mob_cooldown_charge_hallucination_charge_hallucination_surround()
     {
-        name = "Surround Target";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_hallucination_charge_hallucination_surround.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "expand";
-        desc = "Allows you to create hallucinations that charge around your target.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_charge_hallucination_charge_hallucination_surround__desc.Text;
         charge_delay = 6;
         charge_past = 2;
     }
@@ -275,8 +276,8 @@ public partial class datum_action_cooldown_mob_cooldown_charge_rust
     // tg: code/modules/antagonists/heretic/magic/rust_charge.dm:3
     public datum_action_cooldown_mob_cooldown_charge_rust()
     {
-        name = "Rust Charge";
-        desc = "A charge that must be started on a rusted tile and will destroy any rusted objects you come into contact with, will deal high damage to others and rust around you during the charge.";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_rust.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_charge_rust__desc.Text;
         charge_distance = 10;
         charge_damage = 25;
         cooldown_time = 450;
@@ -291,7 +292,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_sunwalker
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:91
     public datum_action_cooldown_mob_cooldown_charge_sunwalker()
     {
-        name = "Stellar Charge";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_sunwalker.Text;
         background_icon_state = "bg_star";
         charge_past = 1;
         charge_damage = 30;
@@ -309,7 +310,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_voidwalker
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:113
     public datum_action_cooldown_mob_cooldown_charge_voidwalker()
     {
-        name = "Cosmic Dash";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_voidwalker.Text;
         background_icon_state = "bg_void";
         button_icon = Dm.resource("icons/mob/actions/actions_voidwalker.dmi");
         button_icon_state = "dash";
@@ -341,10 +342,10 @@ public partial class datum_action_cooldown_mob_cooldown_charge_apc
     // tg: code/datums/actions/mobs/charge_apc.dm:5
     public datum_action_cooldown_mob_cooldown_charge_apc()
     {
-        name = "Charge APCs";
+        name = Tt.datum_action_cooldown_mob_cooldown_charge_apc.Text;
         button_icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
         button_icon_state = "apc0";
-        desc = "Give off charge to an APC.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_charge_apc__desc.Text;
         cooldown_time = 50;
     }
 }
@@ -358,10 +359,10 @@ public partial class datum_action_cooldown_mob_cooldown_chase_target
     // tg: code/datums/actions/mobs/chase_target.dm:2
     public datum_action_cooldown_mob_cooldown_chase_target()
     {
-        name = "Chase Target";
+        name = Tt.datum_action_cooldown_mob_cooldown_chase_target.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Gain a burst of speed to chase down a target.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_chase_target__desc.Text;
         cooldown_time = 60;
     }
 }
@@ -373,10 +374,10 @@ public partial class datum_action_cooldown_mob_cooldown_create_legion_skull
     // tg: code/datums/actions/mobs/create_legion_skull.dm:2
     public datum_action_cooldown_mob_cooldown_create_legion_skull()
     {
-        name = "Create Legion Skull";
+        name = Tt.datum_action_cooldown_mob_cooldown_create_legion_skull.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "legion_head";
-        desc = "Create a legion skull to chase down a targeted enemy";
+        desc = Tt.datum_action_cooldown_mob_cooldown_create_legion_skull__desc.Text;
         cooldown_time = 20;
     }
 }
@@ -391,10 +392,10 @@ public partial class datum_action_cooldown_mob_cooldown_create_legion_turrets
     // tg: code/datums/actions/mobs/create_legion_turrets.dm:2
     public datum_action_cooldown_mob_cooldown_create_legion_turrets()
     {
-        name = "Create Sentinels";
+        name = Tt.datum_action_cooldown_mob_cooldown_create_legion_turrets.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "legion_turret";
-        desc = "Create legion sentinels that fire at any enemies.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_create_legion_turrets__desc.Text;
         cooldown_time = 20;
     }
 }
@@ -408,10 +409,10 @@ public partial class datum_action_cooldown_mob_cooldown_dash
     // tg: code/datums/actions/mobs/dash.dm:2
     public datum_action_cooldown_mob_cooldown_dash()
     {
-        name = "Dash";
+        name = Tt.datum_action_cooldown_mob_cooldown_dash.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Allows you to dash towards a position.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_dash__desc.Text;
         cooldown_time = 15;
     }
 }
@@ -426,10 +427,10 @@ public partial class datum_action_cooldown_mob_cooldown_defensive_mode
     // tg: code/datums/actions/mobs/defensive_mode.dm:3
     public datum_action_cooldown_mob_cooldown_defensive_mode()
     {
-        name = "Change Mode";
+        name = Tt.datum_action_cooldown_mob_cooldown_defensive_mode.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "defensive_mode";
-        desc = "Activates a defensive mode to reduce damage but will make you slower.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_defensive_mode__desc.Text;
         cooldown_time = 50;
         click_to_activate = 0;
     }
@@ -450,10 +451,10 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath
     // tg: code/datums/actions/mobs/fire_breath.dm:2
     public datum_action_cooldown_mob_cooldown_fire_breath()
     {
-        name = "Fire Breath";
+        name = Tt.datum_action_cooldown_mob_cooldown_fire_breath.Text;
         button_icon = Dm.resource("icons/effects/magic.dmi");
         button_icon_state = "fireball";
-        desc = "Breathe a line of flames towards the target.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_fire_breath__desc.Text;
         cooldown_time = 30;
     }
 }
@@ -467,8 +468,8 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_cone
     // tg: code/datums/actions/mobs/fire_breath.dm:84
     public datum_action_cooldown_mob_cooldown_fire_breath_cone()
     {
-        name = "Fire Cone";
-        desc = "Breathe several lines of fire directed at a target.";
+        name = Tt.datum_action_cooldown_mob_cooldown_fire_breath_cone.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_fire_breath_cone__desc.Text;
     }
 
     // tg: code/datums/actions/mobs/fire_breath.dm:87
@@ -490,10 +491,10 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_mass_fire
     // tg: code/datums/actions/mobs/fire_breath.dm:96
     public datum_action_cooldown_mob_cooldown_fire_breath_mass_fire()
     {
-        name = "Mass Fire";
+        name = Tt.datum_action_cooldown_mob_cooldown_fire_breath_mass_fire.Text;
         button_icon = Dm.resource("icons/effects/fire.dmi");
         button_icon_state = "light";
-        desc = "Breathe flames in all directions.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_fire_breath_mass_fire__desc.Text;
         cooldown_time = 105;
         click_to_activate = 0;
     }
@@ -511,8 +512,8 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_ice
     // tg: code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp_abilities.dm:3
     public datum_action_cooldown_mob_cooldown_fire_breath_ice()
     {
-        name = "Ice Breath";
-        desc = "Fire a cold line of fire towards the enemy!";
+        name = Tt.datum_action_cooldown_mob_cooldown_fire_breath_ice.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_fire_breath_ice__desc.Text;
         button_icon = Dm.resource("icons/effects/magic.dmi");
         button_icon_state = "fireball";
         cooldown_time = 60;
@@ -530,8 +531,8 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption
     // tg: code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp_abilities.dm:50
     public datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption()
     {
-        name = "Ice Eruption";
-        desc = "Unleash cold fire in all directions";
+        name = Tt.datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption__desc.Text;
         button_icon = Dm.resource("icons/effects/fire.dmi");
         button_icon_state = "light";
         cooldown_time = 60;
@@ -550,7 +551,7 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption
     // tg: code/modules/mob/living/basic/icemoon/ice_whelp/ice_whelp_abilities.dm:81
     public datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption_fire()
     {
-        name = "Eruption";
+        name = Tt.datum_action_cooldown_mob_cooldown_fire_breath_ice_eruption_fire.Text;
         fire_temperature = 500;
     }
 }
@@ -562,7 +563,7 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath_carp
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_breath.dm:3
     public datum_action_cooldown_mob_cooldown_fire_breath_carp()
     {
-        desc = "A Space Dragon's burning breath not only chars its foes, but invigorates Space Carp as well.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_fire_breath_carp__desc.Text;
         fire_damage = 30;
         mech_damage = 50;
         fire_range = 20;
@@ -583,10 +584,10 @@ public partial class datum_action_cooldown_mob_cooldown_ground_slam
     // tg: code/datums/actions/mobs/ground_slam.dm:2
     public datum_action_cooldown_mob_cooldown_ground_slam()
     {
-        name = "Ground Slam";
+        name = Tt.datum_action_cooldown_mob_cooldown_ground_slam.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Slams the ground sending out a shockwave around you.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_ground_slam__desc.Text;
         cooldown_time = 100;
     }
 }
@@ -601,10 +602,10 @@ public partial class datum_action_cooldown_mob_cooldown_lava_swoop
     // tg: code/datums/actions/mobs/lava_swoop.dm:5
     public datum_action_cooldown_mob_cooldown_lava_swoop()
     {
-        name = "Lava Swoop";
+        name = Tt.datum_action_cooldown_mob_cooldown_lava_swoop.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "lavastaff_warn";
-        desc = "Allows you to chase a target while raining lava down.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_lava_swoop__desc.Text;
         cooldown_time = 40;
     }
 }
@@ -616,10 +617,10 @@ public partial class datum_action_cooldown_mob_cooldown_meteors
     // tg: code/datums/actions/mobs/meteors.dm:2
     public datum_action_cooldown_mob_cooldown_meteors()
     {
-        name = "Meteors";
+        name = Tt.datum_action_cooldown_mob_cooldown_meteors.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Allows you to rain meteors down around yourself.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_meteors__desc.Text;
         cooldown_time = 30;
     }
 }
@@ -639,10 +640,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack
     // tg: code/datums/actions/mobs/projectileattack.dm:2
     public datum_action_cooldown_mob_cooldown_projectile_attack()
     {
-        name = "Projectile Attack";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Fires a set of projectiles at a selected target.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack__desc.Text;
         cooldown_time = 15;
     }
 }
@@ -657,10 +658,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     // tg: code/datums/actions/mobs/projectileattack.dm:66
     public datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire()
     {
-        name = "Rapid Fire";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/energy.dmi");
         button_icon_state = "kineticgun";
-        desc = "Fires projectiles repeatedly at a given target.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire__desc.Text;
         cooldown_time = 15;
         projectile_type = typeof(obj_projectile_colossus_snowball);
         default_projectile_spread = 45;
@@ -691,10 +692,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     // tg: code/datums/actions/mobs/projectileattack.dm:88
     public datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_shrapnel()
     {
-        name = "Shrapnel Fire";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_shrapnel.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Fires projectiles that will split into shrapnel after a period of time.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_shrapnel__desc.Text;
         cooldown_time = 60;
         projectile_type = typeof(obj_projectile_colossus_frost_orb);
         has_homing = 1;
@@ -718,7 +719,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     // tg: code/datums/actions/mobs/projectileattack.dm:118
     public datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_shrapnel_strong()
     {
-        name = "Strong Shrapnel Fire";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_shrapnel_strong.Text;
         shot_count = 16;
         shot_delay = 5;
     }
@@ -731,7 +732,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     // tg: code/modules/bitrunning/antagonists/netguardian.dm:84
     public datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_netguardian()
     {
-        name = "2E Rocket Launcher";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_netguardian.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/ammo.dmi");
         button_icon_state = "rocketbundle";
         cooldown_time = 300;
@@ -752,8 +753,8 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     // tg: code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_actions.dm:44
     public datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_kinetic_accelerator()
     {
-        name = "Fire Kinetic Accelerator";
-        desc = "Fires a kinetic accelerator projectile at the target.";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_kinetic_accelerator.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_kinetic_accelerator__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/energy.dmi");
         button_icon_state = "kineticgun";
         cooldown_time = 15;
@@ -788,10 +789,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:224
     public datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_seedling()
     {
-        name = "Solar Energy";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_seedling.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         button_icon_state = "seedling";
-        desc = "Fire small beams of solar energy.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_seedling__desc.Text;
         cooldown_time = 100;
         projectile_type = typeof(obj_projectile_seedling);
         default_projectile_spread = 10;
@@ -810,10 +811,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_spiral
     // tg: code/datums/actions/mobs/projectileattack.dm:123
     public datum_action_cooldown_mob_cooldown_projectile_attack_spiral_shots()
     {
-        name = "Spiral Shots";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_spiral_shots.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Fires projectiles in a spiral pattern.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_spiral_shots__desc.Text;
         cooldown_time = 30;
         projectile_type = typeof(obj_projectile_colossus);
         projectile_sound = Dm.resource("sound/effects/magic/clockwork/invoke_general.ogg");
@@ -851,10 +852,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_random
     // tg: code/datums/actions/mobs/projectileattack.dm:183
     public datum_action_cooldown_mob_cooldown_projectile_attack_random_aoe()
     {
-        name = "All Directions";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_random_aoe.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "at_shield2";
-        desc = "Fires projectiles in all directions.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_random_aoe__desc.Text;
         cooldown_time = 30;
         projectile_type = typeof(obj_projectile_colossus);
         projectile_sound = Dm.resource("sound/effects/magic/clockwork/invoke_general.ogg");
@@ -881,10 +882,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_shotgu
     // tg: code/datums/actions/mobs/projectileattack.dm:205
     public datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast()
     {
-        name = "Shotgun Fire";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         button_icon_state = "shotgun";
-        desc = "Fires projectiles in a shotgun pattern.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast__desc.Text;
         cooldown_time = 20;
         projectile_type = typeof(obj_projectile_colossus);
         projectile_sound = Dm.resource("sound/effects/magic/clockwork/invoke_general.ogg");
@@ -938,8 +939,8 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_shotgu
     // tg: code/datums/actions/mobs/projectileattack.dm:238
     public datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast_pattern()
     {
-        name = "Alternating Shotgun Fire";
-        desc = "Fires projectiles in an alternating shotgun pattern.";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast_pattern.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast_pattern__desc.Text;
         projectile_type = typeof(obj_projectile_colossus_ice_blast);
         projectile_sound = null;
     }
@@ -959,7 +960,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_shotgu
     // tg: code/datums/actions/mobs/projectileattack.dm:253
     public datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast_pattern_circular()
     {
-        name = "Circular Shotgun Fire";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_shotgun_blast_pattern_circular.Text;
     }
 
     // tg: code/datums/actions/mobs/projectileattack.dm:254
@@ -991,10 +992,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_dir_sh
     // tg: code/datums/actions/mobs/projectileattack.dm:260
     public datum_action_cooldown_mob_cooldown_projectile_attack_dir_shots()
     {
-        name = "Directional Shots";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_dir_shots.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         button_icon_state = "pistol";
-        desc = "Fires projectiles in specific directions.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_dir_shots__desc.Text;
         cooldown_time = 40;
         projectile_type = typeof(obj_projectile_colossus);
         projectile_sound = Dm.resource("sound/effects/magic/clockwork/invoke_general.ogg");
@@ -1008,8 +1009,8 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_dir_sh
     // tg: code/datums/actions/mobs/projectileattack.dm:285
     public datum_action_cooldown_mob_cooldown_projectile_attack_dir_shots_alternating()
     {
-        name = "Alternating Shots";
-        desc = "Fires projectiles in alternating directions.";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_dir_shots_alternating.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_dir_shots_alternating__desc.Text;
     }
 }
 
@@ -1046,10 +1047,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_kineti
     // tg: code/datums/actions/mobs/projectileattack.dm:305
     public datum_action_cooldown_mob_cooldown_projectile_attack_kinetic_accelerator()
     {
-        name = "Fire Kinetic Accelerator";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_kinetic_accelerator.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/energy.dmi");
         button_icon_state = "kineticgun";
-        desc = "Fires a kinetic accelerator projectile at the target.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_kinetic_accelerator__desc.Text;
         cooldown_time = 15;
         projectile_type = typeof(obj_projectile_kinetic_miner);
         projectile_sound = Dm.resource("sound/items/weapons/kinetic_accel.ogg");
@@ -1063,8 +1064,8 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_coloss
     // tg: code/datums/actions/mobs/projectileattack.dm:321
     public datum_action_cooldown_mob_cooldown_projectile_attack_colossus_final()
     {
-        name = "Titan's Finale";
-        desc = "A single-use ability that shoots a large amount of projectiles around you.";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_colossus_final.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_colossus_final__desc.Text;
         cooldown_time = 25;
         projectile_type = typeof(obj_projectile_colossus);
     }
@@ -1079,10 +1080,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_altern
     // tg: code/datums/actions/mobs/projectileattack.dm:367
     public datum_action_cooldown_mob_cooldown_projectile_attack_alternating_circle()
     {
-        name = "Alternating Shots";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_alternating_circle.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Fires projectiles around you in an alternating fashion.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_alternating_circle__desc.Text;
         cooldown_time = 100;
         projectile_type = typeof(obj_projectile_colossus_wendigo_shockwave);
         can_move = 0;
@@ -1096,10 +1097,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_wave
     // tg: code/datums/actions/mobs/projectileattack.dm:392
     public datum_action_cooldown_mob_cooldown_projectile_attack_wave()
     {
-        name = "Wave Shots";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_wave.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Fires projectiles around you in a circular wave.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_wave__desc.Text;
         cooldown_time = 100;
         projectile_type = typeof(obj_projectile_colossus_wendigo_shockwave_wave);
         can_move = 0;
@@ -1117,10 +1118,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_vine_t
     // tg: code/modules/mob/living/basic/jungle/venus_human_trap.dm:211
     public datum_action_cooldown_mob_cooldown_projectile_attack_vine_tangle()
     {
-        name = "Tangle";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_vine_tangle.Text;
         button_icon = Dm.resource("icons/mob/spacevines.dmi");
         button_icon_state = "Light1";
-        desc = "Grabs a target with a sticky vine, allowing you to pull it alongside you.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_vine_tangle__desc.Text;
         cooldown_time = 80;
     }
 
@@ -1139,10 +1140,10 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_leaper
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:3
     public datum_action_cooldown_mob_cooldown_projectile_attack_leaper_bubble()
     {
-        name = "Fire Leaper Bubble";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_leaper_bubble.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         button_icon_state = "leaper";
-        desc = "Fires a poisonous leaper bubble towards the victim!";
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_leaper_bubble__desc.Text;
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
         cooldown_time = 70;
@@ -1159,8 +1160,8 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_tendri
     // tg: code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:3
     public datum_action_cooldown_mob_cooldown_projectile_attack_tendril_lash()
     {
-        name = "Tentacle Lash";
-        desc = "Lash out with your tentacles in 8 directions, reeling in whatever you hit and unleashing a deadly followup attack afterwards.";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_tendril_lash.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_tendril_lash__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "goliath_tentacle_wiggle";
         background_icon_state = "bg_demon";
@@ -1180,8 +1181,8 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_tendri
     // tg: code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:386
     public datum_action_cooldown_mob_cooldown_projectile_attack_tendril_melee()
     {
-        name = "Tentacle Stab";
-        desc = "Stab nearby hostiles with long tentacles.";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_tendril_melee.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_tendril_melee__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "goliath_tentacle_wiggle";
         background_icon_state = "bg_demon";
@@ -1201,8 +1202,8 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_magica
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:7
     public datum_action_cooldown_mob_cooldown_projectile_attack_magicarp_bolt()
     {
-        name = "Magicarp Blast";
-        desc = "Unleash a bolt of magical force at a target you click on.";
+        name = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_magicarp_bolt.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_projectile_attack_magicarp_bolt__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         button_icon_state = "arcane_barrage";
         cooldown_time = 50;
@@ -1236,8 +1237,8 @@ public partial class datum_action_cooldown_mob_cooldown_sneak
     // tg: code/datums/actions/mobs/sneak.dm:2
     public datum_action_cooldown_mob_cooldown_sneak()
     {
-        name = "Sneak";
-        desc = "Blend into the environment.";
+        name = Tt.datum_action_cooldown_mob_cooldown_sneak.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_sneak__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "sniper_zoom";
         background_icon_state = "bg_alien";
@@ -1255,8 +1256,8 @@ public partial class datum_action_cooldown_mob_cooldown_sneak_spider : datum_act
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web_sneak.dm:2
     public datum_action_cooldown_mob_cooldown_sneak_spider()
     {
-        name = "Ambush Spider Sneak";
-        desc = "Blend into the webs to stalk your prey.";
+        name = Tt.datum_action_cooldown_mob_cooldown_sneak_spider.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_sneak_spider__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "web_sneak";
         background_icon_state = "bg_alien";
@@ -1271,8 +1272,8 @@ public partial class datum_action_cooldown_mob_cooldown_sneak_alien : datum_acti
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:346
     public datum_action_cooldown_mob_cooldown_sneak_alien()
     {
-        name = "Alien Sentinel Sneak";
-        desc = "Blend into the shadows to stalk your prey.";
+        name = Tt.datum_action_cooldown_mob_cooldown_sneak_alien.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_sneak_alien__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_xeno.dmi");
         button_icon_state = "alien_sneak";
         background_icon_state = "bg_alien";
@@ -1290,10 +1291,10 @@ public partial class datum_action_cooldown_mob_cooldown_teleport
     // tg: code/datums/actions/mobs/teleport.dm:2
     public datum_action_cooldown_mob_cooldown_teleport()
     {
-        name = "Teleport";
+        name = Tt.datum_action_cooldown_mob_cooldown_teleport.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Allows you to teleport a certain distance away from a position in a random direction.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_teleport__desc.Text;
         cooldown_time = 100;
     }
 }
@@ -1305,10 +1306,10 @@ public partial class datum_action_cooldown_mob_cooldown_dash_attack : datum_acti
     // tg: code/datums/actions/mobs/sequences/dash_attack.dm:2
     public datum_action_cooldown_mob_cooldown_dash_attack()
     {
-        name = "Dashing And Attacking";
+        name = Tt.datum_action_cooldown_mob_cooldown_dash_attack.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Allows you to dash and fire at a target simultaneously.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_dash_attack__desc.Text;
         cooldown_time = 30;
         shared_cooldown = 2;
     }
@@ -1340,10 +1341,10 @@ public partial class datum_action_cooldown_mob_cooldown_direct_and_aoe : datum_a
     // tg: code/datums/actions/mobs/sequences/projectile.dm:2
     public datum_action_cooldown_mob_cooldown_direct_and_aoe()
     {
-        name = "Direct And AoE Firing";
+        name = Tt.datum_action_cooldown_mob_cooldown_direct_and_aoe.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "sniper_zoom";
-        desc = "Allows you to shoot directly at a target while also firing around you.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_direct_and_aoe__desc.Text;
         cooldown_time = 120;
     }
 
@@ -1401,8 +1402,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchl
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:231
     public datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling()
     {
-        name = "Mature";
-        desc = "Enter incubation in a cocoon, emerging as a juvenile blood worm.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_cocoon_hatchling__desc.Text;
         button_icon_state = "mature_hatchling";
         cocoon_type = typeof(obj_structure_blood_worm_cocoon_hatchling);
         new_worm_type = typeof(mob_living_basic_blood_worm_juvenile);
@@ -1428,8 +1429,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juveni
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:267
     public datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile()
     {
-        name = "Mature";
-        desc = "Enter incubation in a cocoon, emerging as an adult blood worm.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_cocoon_juvenile__desc.Text;
         button_icon_state = "mature_juvenile";
         cocoon_type = typeof(obj_structure_blood_worm_cocoon_juvenile);
         new_worm_type = typeof(mob_living_basic_blood_worm_adult);
@@ -1458,8 +1459,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult
     // tg: code/modules/antagonists/blood_worm/actions/cocoon.dm:303
     public datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult()
     {
-        name = "Reproduce";
-        desc = "Enter incubation in a cocoon, creating 4 new hatchlings including yourself.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_cocoon_adult__desc.Text;
         button_icon_state = "reproduce";
         cocoon_type = typeof(obj_structure_blood_worm_cocoon_adult);
         new_worm_type = typeof(mob_living_basic_blood_worm_hatchling);
@@ -1478,8 +1479,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject
     // tg: code/modules/antagonists/blood_worm/actions/inject_blood.dm:4
     public datum_action_cooldown_mob_cooldown_blood_worm_inject()
     {
-        name = "Inject Blood";
-        desc = "Inject your blood into the damaged tissues of your host, healing them in exchange for your own health.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_inject.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_inject__desc.Text;
         button_icon_state = "inject_blood";
         cooldown_time = 300;
         shared_cooldown = 0;
@@ -1534,8 +1535,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_invade
     // tg: code/modules/antagonists/blood_worm/actions/invade_corpse.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_invade()
     {
-        name = "Invade Corpse";
-        desc = "Invade a humanoid corpse, taking it as your host.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_invade.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_invade__desc.Text;
         button_icon_state = "invade_corpse";
         cooldown_time = 0;
         shared_cooldown = 0;
@@ -1550,8 +1551,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_eject
     // tg: code/modules/antagonists/blood_worm/actions/leave_host.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_eject()
     {
-        name = "Leave Host";
-        desc = "Leave your host, taking their blood with you.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_eject.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_eject__desc.Text;
         button_icon_state = "leave_host";
         cooldown_time = 0;
         shared_cooldown = 0;
@@ -1571,8 +1572,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech
     // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_leech()
     {
-        name = "Leech Blood";
-        desc = "Aggressively grab a target with your teeth and leech off of their blood. Also works on reagent containers like blood packs. Leeching will be canceled if you do any other actions.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_leech.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_leech__desc.Text;
         button_icon_state = "leech_blood";
         cooldown_time = 50;
         shared_cooldown = 0;
@@ -1624,8 +1625,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_revive
     // tg: code/modules/antagonists/blood_worm/actions/revive_host.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_revive()
     {
-        name = "Revive Host";
-        desc = "Restart the blood circulation of your host, bringing them back to life.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_revive.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_revive__desc.Text;
         button_icon_state = "revive_host";
         cooldown_time = 300;
         shared_cooldown = 0;
@@ -1647,8 +1648,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:2
     public datum_action_cooldown_mob_cooldown_blood_worm_spit()
     {
-        name = "Spit Blood";
-        desc = "Spit corrosive blood at your target in exchange for your own health. Right-click to melt restraints while in a host.";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_worm_spit.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_spit__desc.Text;
         button_icon_state = "spit_blood";
         cooldown_time = 0;
         shared_cooldown = 0;
@@ -1675,7 +1676,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_spit_adult : 
     // tg: code/modules/antagonists/blood_worm/actions/spit_blood.dm:269
     public datum_action_cooldown_mob_cooldown_blood_worm_spit_adult()
     {
-        desc = "Spit corrosive blood at your target in exchange for your own health. Right-click to melt restraints while in a host, or fire a burst while out of a host.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_worm_spit_adult__desc.Text;
         health_cost = 6.5f;
         projectile_type = typeof(obj_projectile_blood_worm_spit_adult);
         burst_projectile_type = typeof(obj_projectile_blood_worm_spit_adult_burst);
@@ -1691,8 +1692,8 @@ public partial class datum_action_cooldown_mob_cooldown_replace_star_gazer
     // tg: code/modules/antagonists/heretic/knowledge/cosmic_lore.dm:310
     public datum_action_cooldown_mob_cooldown_replace_star_gazer()
     {
-        name = "Reset Star Gazer Consciousness";
-        desc = "Replaces the mind of your summon with that of a different ghost.";
+        name = Tt.datum_action_cooldown_mob_cooldown_replace_star_gazer.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_replace_star_gazer__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/mob.dmi");
         button_icon_state = "ghost";
         background_icon_state = "bg_heretic";
@@ -1714,10 +1715,10 @@ public partial class datum_action_cooldown_mob_cooldown_transform_weapon
     // tg: code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_actions.dm:21
     public datum_action_cooldown_mob_cooldown_transform_weapon()
     {
-        name = "Transform Weapon";
+        name = Tt.datum_action_cooldown_mob_cooldown_transform_weapon.Text;
         button_icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         button_icon_state = "cleaving_saw";
-        desc = "Transform weapon into a different state.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_transform_weapon__desc.Text;
         cooldown_time = 50;
         shared_cooldown = 2;
     }
@@ -1750,8 +1751,8 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_decimate
     // tg: code/modules/mob/living/basic/boss/thing/thing_abilities.dm:15
     public datum_action_cooldown_mob_cooldown_the_thing_decimate()
     {
-        name = "Decimate";
-        desc = "Create spikes in a radius.";
+        name = Tt.datum_action_cooldown_mob_cooldown_the_thing_decimate.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_the_thing_decimate__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/stabby.dmi");
         button_icon_state = "huntingknife";
         click_to_activate = 0;
@@ -1766,8 +1767,8 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_big_tendrils
     // tg: code/modules/mob/living/basic/boss/thing/thing_abilities.dm:75
     public datum_action_cooldown_mob_cooldown_the_thing_big_tendrils()
     {
-        name = "Square Tendrils";
-        desc = "Create spikes in a square around the target.";
+        name = Tt.datum_action_cooldown_mob_cooldown_the_thing_big_tendrils.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_the_thing_big_tendrils__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/stabby.dmi");
         button_icon_state = "huntingknife";
         cooldown_time = 50;
@@ -1788,8 +1789,8 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_shriek
     // tg: code/modules/mob/living/basic/boss/thing/thing_abilities.dm:108
     public datum_action_cooldown_mob_cooldown_the_thing_shriek()
     {
-        name = "Shriek";
-        desc = "Confuse in a radius.";
+        name = Tt.datum_action_cooldown_mob_cooldown_the_thing_shriek.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_the_thing_shriek__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/stabby.dmi");
         button_icon_state = "huntingknife";
         click_to_activate = 0;
@@ -1814,8 +1815,8 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_cardinal_tendr
     // tg: code/modules/mob/living/basic/boss/thing/thing_abilities.dm:144
     public datum_action_cooldown_mob_cooldown_the_thing_cardinal_tendrils()
     {
-        name = "Cardinal Tendrils";
-        desc = "Create tendrils in all cardinal directions.";
+        name = Tt.datum_action_cooldown_mob_cooldown_the_thing_cardinal_tendrils.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_the_thing_cardinal_tendrils__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/stabby.dmi");
         button_icon_state = "huntingknife";
         cooldown_time = 100;
@@ -1837,8 +1838,8 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_acid_spit
     // tg: code/modules/mob/living/basic/boss/thing/thing_abilities.dm:185
     public datum_action_cooldown_mob_cooldown_the_thing_acid_spit()
     {
-        name = "Acid Shower";
-        desc = "Spit patches of acid in a radius around you.";
+        name = Tt.datum_action_cooldown_mob_cooldown_the_thing_acid_spit.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_the_thing_acid_spit__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/stabby.dmi");
         button_icon_state = "huntingknife";
         cooldown_time = 100;
@@ -1864,8 +1865,8 @@ public partial class datum_action_cooldown_mob_cooldown_exenterate
     // tg: code/modules/mob/living/basic/bots/dedbot.dm:67
     public datum_action_cooldown_mob_cooldown_exenterate()
     {
-        name = "Exenterate";
-        desc = "Disembowel every living thing in range with your blades.";
+        name = Tt.datum_action_cooldown_mob_cooldown_exenterate.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_exenterate__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/stabby.dmi");
         button_icon_state = "huntingknife";
         click_to_activate = 0;
@@ -1905,8 +1906,8 @@ public partial class datum_action_cooldown_mob_cooldown_bot_foam
     // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot_abilities.dm:21
     public datum_action_cooldown_mob_cooldown_bot_foam()
     {
-        name = "Foam";
-        desc = "Spread foam all around you!";
+        name = Tt.datum_action_cooldown_mob_cooldown_bot_foam.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_bot_foam__desc.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "mfoam";
         cooldown_time = 200;
@@ -1923,8 +1924,8 @@ public partial class datum_action_cooldown_mob_cooldown_bot_honk
     // tg: code/modules/mob/living/basic/bots/honkbots/honkbot_abilities.dm:2
     public datum_action_cooldown_mob_cooldown_bot_honk()
     {
-        name = "Honk";
-        desc = "Spread cheer and joy all around!";
+        name = Tt.datum_action_cooldown_mob_cooldown_bot_honk.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_bot_honk__desc.Text;
         button_icon = Dm.resource("icons/obj/art/horn.dmi");
         button_icon_state = "bike_horn";
         cooldown_time = 50;
@@ -1939,8 +1940,8 @@ public partial class datum_action_cooldown_mob_cooldown_bot_build_girder
     // tg: code/modules/mob/living/basic/bots/repairbot/repairbot_abilities.dm:4
     public datum_action_cooldown_mob_cooldown_bot_build_girder()
     {
-        name = "Build Girder";
-        desc = "Use iron rods to build a girder!";
+        name = Tt.datum_action_cooldown_mob_cooldown_bot_build_girder.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_bot_build_girder__desc.Text;
         button_icon = Dm.resource("icons/obj/structures.dmi");
         button_icon_state = "girder";
         cooldown_time = 50;
@@ -1955,8 +1956,8 @@ public partial class datum_action_cooldown_mob_cooldown_bot_sword
     // tg: code/modules/mob/living/basic/bots/secbot/secbot_abilities.dm:2
     public datum_action_cooldown_mob_cooldown_bot_sword()
     {
-        name = "Energy Sword";
-        desc = "Turn your sword off/on!";
+        name = Tt.datum_action_cooldown_mob_cooldown_bot_sword.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_bot_sword__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/transforming_energy.dmi");
         button_icon_state = "e_sword_on";
         cooldown_time = 0;
@@ -1973,8 +1974,8 @@ public partial class datum_action_cooldown_mob_cooldown_bot_vibe
     // tg: code/modules/mob/living/basic/bots/vibebot/vibebot_abilities.dm:8
     public datum_action_cooldown_mob_cooldown_bot_vibe()
     {
-        name = "Vibe";
-        desc = "Use on yourself to remove color!";
+        name = Tt.datum_action_cooldown_mob_cooldown_bot_vibe.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_bot_vibe__desc.Text;
         click_to_activate = 1;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "funk";
@@ -1991,8 +1992,8 @@ public partial class datum_action_cooldown_mob_cooldown_ed209_charge
     // tg: code/modules/mob/living/basic/bots/ed209/ed209_ability.dm:2
     public datum_action_cooldown_mob_cooldown_ed209_charge()
     {
-        name = "Bot Tackle";
-        desc = "Not even God's mightiest Quarterback can withstand this.";
+        name = Tt.datum_action_cooldown_mob_cooldown_ed209_charge.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_ed209_charge__desc.Text;
         cooldown_time = 100;
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
@@ -2009,7 +2010,7 @@ public partial class datum_action_cooldown_mob_cooldown_goose_vomit
     // tg: code/modules/mob/living/basic/farm_animals/goose/goose_vomit.dm:3
     public datum_action_cooldown_mob_cooldown_goose_vomit()
     {
-        name = "Vomit";
+        name = Tt.datum_action_cooldown_mob_cooldown_goose_vomit.Text;
         check_flags = 24;
         button_icon_state = "vomit";
         button_icon = Dm.resource("icons/mob/simple/animal.dmi");
@@ -2028,8 +2029,8 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_comms
     // tg: code/modules/mob/living/basic/guardian/guardian_verbs.dm:71
     public datum_action_cooldown_mob_cooldown_guardian_comms()
     {
-        name = "Guardian Communication";
-        desc = "Communicate telepathically with your guardian.";
+        name = Tt.datum_action_cooldown_mob_cooldown_guardian_comms.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_guardian_comms__desc.Text;
         button_icon = Dm.resource("icons/hud/guardian.dmi");
         button_icon_state = "communicate";
         background_icon = Dm.resource("icons/hud/guardian.dmi");
@@ -2049,8 +2050,8 @@ public partial class datum_action_cooldown_mob_cooldown_recall_guardian
     // tg: code/modules/mob/living/basic/guardian/guardian_verbs.dm:108
     public datum_action_cooldown_mob_cooldown_recall_guardian()
     {
-        name = "Recall Guardian";
-        desc = "Forcibly recall your guardian.";
+        name = Tt.datum_action_cooldown_mob_cooldown_recall_guardian.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_recall_guardian__desc.Text;
         button_icon = Dm.resource("icons/hud/guardian.dmi");
         button_icon_state = "recall";
         background_icon = Dm.resource("icons/hud/guardian.dmi");
@@ -2070,8 +2071,8 @@ public partial class datum_action_cooldown_mob_cooldown_replace_guardian
     // tg: code/modules/mob/living/basic/guardian/guardian_verbs.dm:130
     public datum_action_cooldown_mob_cooldown_replace_guardian()
     {
-        name = "Reset Guardian Consciousness";
-        desc = "Replaces the mind of your guardian with that of a different ghost.";
+        name = Tt.datum_action_cooldown_mob_cooldown_replace_guardian.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_replace_guardian__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/mob.dmi");
         button_icon_state = "ghost";
         background_icon = Dm.resource("icons/hud/guardian.dmi");
@@ -2093,8 +2094,8 @@ public partial class datum_action_cooldown_mob_cooldown_explosive_booby_trap
     // tg: code/modules/mob/living/basic/guardian/guardian_types/explosive.dm:33
     public datum_action_cooldown_mob_cooldown_explosive_booby_trap()
     {
-        name = "Explosive Trap";
-        desc = "Convert an inanimate object into a deadly and mostly undetectable explosive, triggered on touch.";
+        name = Tt.datum_action_cooldown_mob_cooldown_explosive_booby_trap.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_explosive_booby_trap__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "smoke";
         cooldown_time = 200;
@@ -2114,8 +2115,8 @@ public partial class datum_action_cooldown_mob_cooldown_expel_gas
     // tg: code/modules/mob/living/basic/guardian/guardian_types/gaseous.dm:74
     public datum_action_cooldown_mob_cooldown_expel_gas()
     {
-        name = "Release Gas";
-        desc = "Start or stop expelling a selected gas into the environment.";
+        name = Tt.datum_action_cooldown_mob_cooldown_expel_gas.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_expel_gas__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "smoke";
         cooldown_time = 0;
@@ -2130,8 +2131,8 @@ public partial class datum_action_cooldown_mob_cooldown_protector_shield
     // tg: code/modules/mob/living/basic/guardian/guardian_types/protector.dm:43
     public datum_action_cooldown_mob_cooldown_protector_shield()
     {
-        name = "Protection Mode";
-        desc = "Enter a defensive stance which slows you down and reduces your damage, but makes you almost invincible.";
+        name = Tt.datum_action_cooldown_mob_cooldown_protector_shield.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_protector_shield__desc.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "shield-old";
         background_icon = Dm.resource("icons/hud/guardian.dmi");
@@ -2152,8 +2153,8 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_alarm_snare
     // tg: code/modules/mob/living/basic/guardian/guardian_types/ranged.dm:121
     public datum_action_cooldown_mob_cooldown_guardian_alarm_snare()
     {
-        name = "Surveillance Snare";
-        desc = "Place an invisible snare which will alert you when it is crossed.";
+        name = Tt.datum_action_cooldown_mob_cooldown_guardian_alarm_snare.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_guardian_alarm_snare__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
         button_icon_state = "eye";
         background_icon = Dm.resource("icons/hud/guardian.dmi");
@@ -2182,8 +2183,8 @@ public partial class datum_action_cooldown_mob_cooldown_guardian_bluespace_beaco
     // tg: code/modules/mob/living/basic/guardian/guardian_types/support.dm:55
     public datum_action_cooldown_mob_cooldown_guardian_bluespace_beacon()
     {
-        name = "Place Bluespace Beacon";
-        desc = "Mark the ground under your feet as a teleportation point. Alt-click things to teleport them to your beacon.";
+        name = Tt.datum_action_cooldown_mob_cooldown_guardian_bluespace_beacon.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_guardian_bluespace_beacon__desc.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "the_freezer";
         background_icon = Dm.resource("icons/hud/guardian.dmi");
@@ -2204,8 +2205,8 @@ public partial class datum_action_cooldown_mob_cooldown_ice_demon_teleport
     // tg: code/modules/mob/living/basic/icemoon/ice_demon/ice_demon_abilities.dm:11
     public datum_action_cooldown_mob_cooldown_ice_demon_teleport()
     {
-        name = "Bluespace Teleport";
-        desc = "Teleport towards a destination target!";
+        name = Tt.datum_action_cooldown_mob_cooldown_ice_demon_teleport.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_ice_demon_teleport__desc.Text;
         button_icon = Dm.resource("icons/obj/ore.dmi");
         button_icon_state = "bluespace_crystal";
         cooldown_time = 30;
@@ -2222,8 +2223,8 @@ public partial class datum_action_cooldown_mob_cooldown_slippery_ice_floors
     // tg: code/modules/mob/living/basic/icemoon/ice_demon/ice_demon_abilities.dm:33
     public datum_action_cooldown_mob_cooldown_slippery_ice_floors()
     {
-        name = "Iced Floors";
-        desc = "Summon slippery ice floors all around!";
+        name = Tt.datum_action_cooldown_mob_cooldown_slippery_ice_floors.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_slippery_ice_floors__desc.Text;
         button_icon = Dm.resource("icons/effects/freeze.dmi");
         button_icon_state = "ice_cube";
         cooldown_time = 20;
@@ -2241,12 +2242,12 @@ public partial class datum_action_cooldown_mob_cooldown_blood_rain
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:112
     public datum_action_cooldown_mob_cooldown_blood_rain()
     {
-        name = "Blood Rain";
+        name = Tt.datum_action_cooldown_mob_cooldown_blood_rain.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "blood_effect_falling";
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
-        desc = "Rain down poisonous droplets of blood!";
+        desc = Tt.datum_action_cooldown_mob_cooldown_blood_rain__desc.Text;
         cooldown_time = 100;
         click_to_activate = 0;
         shared_cooldown = 0;
@@ -2260,8 +2261,8 @@ public partial class datum_action_cooldown_mob_cooldown_belly_flop
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:192
     public datum_action_cooldown_mob_cooldown_belly_flop()
     {
-        name = "Belly Flop";
-        desc = "Belly flop your enemy!";
+        name = Tt.datum_action_cooldown_mob_cooldown_belly_flop.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_belly_flop__desc.Text;
         cooldown_time = 140;
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
@@ -2276,10 +2277,10 @@ public partial class datum_action_cooldown_mob_cooldown_secrete_acid
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:41
     public datum_action_cooldown_mob_cooldown_secrete_acid()
     {
-        name = "Secrete Acid";
+        name = Tt.datum_action_cooldown_mob_cooldown_secrete_acid.Text;
         button_icon = Dm.resource("icons/effects/acid.dmi");
         button_icon_state = "default";
-        desc = "Secrete a slippery acid!";
+        desc = Tt.datum_action_cooldown_mob_cooldown_secrete_acid__desc.Text;
         cooldown_time = 150;
         click_to_activate = 0;
     }
@@ -2295,10 +2296,10 @@ public partial class datum_action_cooldown_mob_cooldown_solarbeam
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:276
     public datum_action_cooldown_mob_cooldown_solarbeam()
     {
-        name = "Solar Beam";
+        name = Tt.datum_action_cooldown_mob_cooldown_solarbeam.Text;
         button_icon = Dm.resource("icons/effects/beam.dmi");
         button_icon_state = "solar_beam";
-        desc = "Concentrate the power of the sun onto your target!";
+        desc = Tt.datum_action_cooldown_mob_cooldown_solarbeam__desc.Text;
         cooldown_time = 300;
         shared_cooldown = 0;
     }
@@ -2315,8 +2316,8 @@ public partial class datum_action_cooldown_mob_cooldown_resurface
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:2
     public datum_action_cooldown_mob_cooldown_resurface()
     {
-        name = "Resurface";
-        desc = "Burrow underground, and then move to a new location near your target. Must spew bile to refresh.";
+        name = Tt.datum_action_cooldown_mob_cooldown_resurface.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_resurface__desc.Text;
         shared_cooldown = 3;
     }
 }
@@ -2333,8 +2334,8 @@ public partial class datum_action_cooldown_mob_cooldown_bileworm_spew
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:102
     public datum_action_cooldown_mob_cooldown_bileworm_spew()
     {
-        name = "Spew Bile";
-        desc = "Spew a barrage of bile globs.";
+        name = Tt.datum_action_cooldown_mob_cooldown_bileworm_spew.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_bileworm_spew__desc.Text;
         shared_cooldown = 3;
         cooldown_time = 30;
     }
@@ -2347,8 +2348,8 @@ public partial class datum_action_cooldown_mob_cooldown_bileworm_spew_corrupt : 
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_vileworm.dm:14
     public datum_action_cooldown_mob_cooldown_bileworm_spew_corrupt()
     {
-        name = "Spew Corrupted Bile";
-        desc = "Spew a barrage of corrupted bile globs.";
+        name = Tt.datum_action_cooldown_mob_cooldown_bileworm_spew_corrupt.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_bileworm_spew_corrupt__desc.Text;
         cooldown_time = 25;
         acid_type = typeof(obj_effect_bileworm_acid_corrupt);
         additional_shots = 6;
@@ -2363,8 +2364,8 @@ public partial class datum_action_cooldown_mob_cooldown_devour
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:266
     public datum_action_cooldown_mob_cooldown_devour()
     {
-        name = "Devour";
-        desc = "Burrow underground, and then move to your target to consume them. Short cooldown, but your target must be unconscious.";
+        name = Tt.datum_action_cooldown_mob_cooldown_devour.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_devour__desc.Text;
         shared_cooldown = 2;
     }
 }
@@ -2382,8 +2383,8 @@ public partial class datum_action_cooldown_mob_cooldown_brimbeam
     // tg: code/modules/mob/living/basic/lavaland/brimdemon/brimbeam.dm:3
     public datum_action_cooldown_mob_cooldown_brimbeam()
     {
-        name = "Brimstone Blast";
-        desc = "Unleash a barrage of infernal energies in the targeted direction.";
+        name = Tt.datum_action_cooldown_mob_cooldown_brimbeam.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_brimbeam__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "brimdemon_firing";
         background_icon_state = "bg_demon";
@@ -2408,8 +2409,8 @@ public partial class datum_action_cooldown_mob_cooldown_spit_ore
     // tg: code/modules/mob/living/basic/lavaland/goldgrub/goldgrub_abilities.dm:2
     public datum_action_cooldown_mob_cooldown_spit_ore()
     {
-        name = "Spit Ore";
-        desc = "Vomit out all of your consumed ores.";
+        name = Tt.datum_action_cooldown_mob_cooldown_spit_ore.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_spit_ore__desc.Text;
         click_to_activate = 0;
         cooldown_time = 50;
     }
@@ -2422,8 +2423,8 @@ public partial class datum_action_cooldown_mob_cooldown_burrow
     // tg: code/modules/mob/living/basic/lavaland/goldgrub/goldgrub_abilities.dm:26
     public datum_action_cooldown_mob_cooldown_burrow()
     {
-        name = "Burrow";
-        desc = "Burrow under soft ground, evading predators and increasing your speed.";
+        name = Tt.datum_action_cooldown_mob_cooldown_burrow.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_burrow__desc.Text;
         cooldown_time = 70;
         click_to_activate = 0;
     }
@@ -2438,8 +2439,8 @@ public partial class datum_action_cooldown_mob_cooldown_goliath_tentacles
     // tg: code/modules/mob/living/basic/lavaland/goliath/goliath_actions.dm:3
     public datum_action_cooldown_mob_cooldown_goliath_tentacles()
     {
-        name = "Unleash Tentacles";
-        desc = "Unleash burrowed tentacles at a targeted location, grappling targets after a delay.";
+        name = Tt.datum_action_cooldown_mob_cooldown_goliath_tentacles.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_goliath_tentacles__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "goliath_tentacle_wiggle";
         background_icon_state = "bg_demon";
@@ -2458,8 +2459,8 @@ public partial class datum_action_cooldown_mob_cooldown_tentacle_burst
     // tg: code/modules/mob/living/basic/lavaland/goliath/goliath_actions.dm:38
     public datum_action_cooldown_mob_cooldown_tentacle_burst()
     {
-        name = "Tentacle Burst";
-        desc = "Unleash burrowed tentacles in an area around you, grappling targets after a delay.";
+        name = Tt.datum_action_cooldown_mob_cooldown_tentacle_burst.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_tentacle_burst__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "goliath_tentacle_wiggle";
         background_icon_state = "bg_demon";
@@ -2478,8 +2479,8 @@ public partial class datum_action_cooldown_mob_cooldown_tentacle_grasp
     // tg: code/modules/mob/living/basic/lavaland/goliath/goliath_actions.dm:61
     public datum_action_cooldown_mob_cooldown_tentacle_grasp()
     {
-        name = "Tentacle Grasp";
-        desc = "Unleash burrowed tentacles in a line towards a targeted location, grappling targets after a delay.";
+        name = Tt.datum_action_cooldown_mob_cooldown_tentacle_grasp.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_tentacle_grasp__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "goliath_tentacle_wiggle";
         background_icon_state = "bg_demon";
@@ -2504,8 +2505,8 @@ public partial class datum_action_cooldown_mob_cooldown_hivelord_spawn
     // tg: code/modules/mob/living/basic/lavaland/hivelord/spawn_hivelord_brood.dm:3
     public datum_action_cooldown_mob_cooldown_hivelord_spawn()
     {
-        name = "Spawn Brood";
-        desc = "Release an attack form to an adjacent square to attack your target or anyone nearby.";
+        name = Tt.datum_action_cooldown_mob_cooldown_hivelord_spawn.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_hivelord_spawn__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "hivelord_brood";
         background_icon_state = "bg_demon";
@@ -2528,8 +2529,8 @@ public partial class datum_action_cooldown_mob_cooldown_skull_launcher
     // tg: code/modules/mob/living/basic/lavaland/legion/spawn_legions.dm:3
     public datum_action_cooldown_mob_cooldown_skull_launcher()
     {
-        name = "Launch Legion";
-        desc = "Propel a living piece of your body to a distant location.";
+        name = Tt.datum_action_cooldown_mob_cooldown_skull_launcher.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_skull_launcher__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "legion_head";
         background_icon_state = "bg_demon";
@@ -2559,8 +2560,8 @@ public partial class datum_action_cooldown_mob_cooldown_mook_ability_mook_leap
     // tg: code/modules/mob/living/basic/lavaland/mook/mook_abilities.dm:28
     public datum_action_cooldown_mob_cooldown_mook_ability_mook_leap()
     {
-        name = "Mook leap";
-        desc = "Leap towards the enemy!";
+        name = Tt.datum_action_cooldown_mob_cooldown_mook_ability_mook_leap.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_mook_ability_mook_leap__desc.Text;
         cooldown_time = 70;
         shared_cooldown = 0;
     }
@@ -2573,8 +2574,8 @@ public partial class datum_action_cooldown_mob_cooldown_mook_ability_mook_jump
     // tg: code/modules/mob/living/basic/lavaland/mook/mook_abilities.dm:94
     public datum_action_cooldown_mob_cooldown_mook_ability_mook_jump()
     {
-        name = "Mook Jump";
-        desc = "Soar high in the air!";
+        name = Tt.datum_action_cooldown_mob_cooldown_mook_ability_mook_jump.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_mook_ability_mook_jump__desc.Text;
         cooldown_time = 140;
         shared_cooldown = 0;
         click_to_activate = 0;
@@ -2591,8 +2592,8 @@ public partial class datum_action_cooldown_mob_cooldown_tendril_chaser
     // tg: code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:158
     public datum_action_cooldown_mob_cooldown_tendril_chaser()
     {
-        name = "Impaling Spikes";
-        desc = "Send a spiked subterranean tendril chasing after your target.";
+        name = Tt.datum_action_cooldown_mob_cooldown_tendril_chaser.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_tendril_chaser__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "spikes_stabbing";
         background_icon_state = "bg_demon";
@@ -2613,8 +2614,8 @@ public partial class datum_action_cooldown_mob_cooldown_tendril_cross_spikes
     // tg: code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:313
     public datum_action_cooldown_mob_cooldown_tendril_cross_spikes()
     {
-        name = "Cross Spikes";
-        desc = "Create a wave of spikes around yourself, impaling anyone caught in it.";
+        name = Tt.datum_action_cooldown_mob_cooldown_tendril_cross_spikes.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_tendril_cross_spikes__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "spike";
         background_icon_state = "bg_demon";
@@ -2642,8 +2643,8 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_gaze
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_gaze.dm:5
     public datum_action_cooldown_mob_cooldown_watcher_gaze()
     {
-        name = "Disorienting Gaze";
-        desc = "After a delay, flash everyone looking at you.";
+        name = Tt.datum_action_cooldown_mob_cooldown_watcher_gaze.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_watcher_gaze__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "gaze";
         background_icon_state = "bg_demon";
@@ -2668,8 +2669,8 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_gaze_fire
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_gaze.dm:203
     public datum_action_cooldown_mob_cooldown_watcher_gaze_fire()
     {
-        name = "Searing Glare";
-        desc = "After a delay, burn and stun everyone looking at you.";
+        name = Tt.datum_action_cooldown_mob_cooldown_watcher_gaze_fire.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_watcher_gaze_fire__desc.Text;
     }
 }
 
@@ -2682,8 +2683,8 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_gaze_ice
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_gaze.dm:215
     public datum_action_cooldown_mob_cooldown_watcher_gaze_ice()
     {
-        name = "Cold Stare";
-        desc = "After a delay, freeze and repulse everyone looking at you.";
+        name = Tt.datum_action_cooldown_mob_cooldown_watcher_gaze_ice.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_watcher_gaze_ice__desc.Text;
     }
 }
 
@@ -2699,8 +2700,8 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_overwatch
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:6
     public datum_action_cooldown_mob_cooldown_watcher_overwatch()
     {
-        name = "Overwatch";
-        desc = "Keep a close eye on the target's actions, automatically firing upon them if they act.";
+        name = Tt.datum_action_cooldown_mob_cooldown_watcher_overwatch.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_watcher_overwatch__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
         button_icon_state = "eye";
         background_icon_state = "bg_demon";
@@ -2732,7 +2733,7 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_light :
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:9
     public datum_action_cooldown_mob_cooldown_minedrone_toggle_light()
     {
-        name = "Toggle Light";
+        name = Tt.datum_action_cooldown_mob_cooldown_minedrone_toggle_light.Text;
         button_icon_state = "mech_lights_off";
     }
 }
@@ -2744,7 +2745,7 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_dump_ore
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:17
     public datum_action_cooldown_mob_cooldown_minedrone_dump_ore()
     {
-        name = "Dump Ore";
+        name = Tt.datum_action_cooldown_mob_cooldown_minedrone_dump_ore.Text;
         button_icon_state = "mech_eject";
     }
 }
@@ -2756,7 +2757,7 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_v
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:33
     public datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_vision()
     {
-        name = "Toggle Meson Vision";
+        name = Tt.datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_vision.Text;
         button_icon_state = "meson";
     }
 }
@@ -2770,12 +2771,12 @@ public partial class datum_action_cooldown_mob_cooldown_missile_launcher
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:59
     public datum_action_cooldown_mob_cooldown_missile_launcher()
     {
-        name = "Launch Missile";
+        name = Tt.datum_action_cooldown_mob_cooldown_missile_launcher.Text;
         button_icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         button_icon_state = "84mm-heap";
         background_icon_state = "bg_default";
         overlay_icon_state = "bg_default_border";
-        desc = "Launch a missile towards the target!";
+        desc = Tt.datum_action_cooldown_mob_cooldown_missile_launcher__desc.Text;
         cooldown_time = 100;
         shared_cooldown = 0;
     }
@@ -2788,8 +2789,8 @@ public partial class datum_action_cooldown_mob_cooldown_drop_landmine
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:100
     public datum_action_cooldown_mob_cooldown_drop_landmine()
     {
-        name = "Landmine";
-        desc = "Drop a landmine!";
+        name = Tt.datum_action_cooldown_mob_cooldown_drop_landmine.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_drop_landmine__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/grenade.dmi");
         button_icon_state = "landmine";
         background_icon_state = "bg_default";
@@ -2807,7 +2808,7 @@ public partial class datum_action_cooldown_mob_cooldown_lights
     // tg: code/modules/mob/living/basic/pets/orbie/orbie_abilities.dm:2
     public datum_action_cooldown_mob_cooldown_lights()
     {
-        name = "Toggle Lights";
+        name = Tt.datum_action_cooldown_mob_cooldown_lights.Text;
         button_icon = Dm.resource("icons/mob/simple/pets.dmi");
         button_icon_state = "orbie_light_action";
         background_icon_state = "bg_default";
@@ -2825,7 +2826,7 @@ public partial class datum_action_cooldown_mob_cooldown_capture_photo
     // tg: code/modules/mob/living/basic/pets/orbie/orbie_abilities.dm:15
     public datum_action_cooldown_mob_cooldown_capture_photo()
     {
-        name = "Camera";
+        name = Tt.datum_action_cooldown_mob_cooldown_capture_photo.Text;
         button_icon = Dm.resource("icons/mob/simple/pets.dmi");
         button_icon_state = "orbie_light_action";
         background_icon_state = "bg_default";
@@ -2841,8 +2842,8 @@ public partial class datum_action_cooldown_mob_cooldown_shell_retreat
     // tg: code/modules/mob/living/basic/snails/snail_ability.dm:2
     public datum_action_cooldown_mob_cooldown_shell_retreat()
     {
-        name = "Shell Retreat";
-        desc = "Retreat to your shell!";
+        name = Tt.datum_action_cooldown_mob_cooldown_shell_retreat.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_shell_retreat__desc.Text;
         cooldown_time = 50;
         click_to_activate = 0;
         button_icon = Dm.resource("icons/mob/simple/pets.dmi");
@@ -2859,10 +2860,10 @@ public partial class datum_action_cooldown_mob_cooldown_lesser_carp_rift
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:41
     public datum_action_cooldown_mob_cooldown_lesser_carp_rift()
     {
-        name = "Lesser Carp Rift";
+        name = Tt.datum_action_cooldown_mob_cooldown_lesser_carp_rift.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "rift";
-        desc = "Open a rift through the carp stream, allowing passage to somewhere close by.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_lesser_carp_rift__desc.Text;
         cooldown_time = 150;
         melee_cooldown_time = 0;
     }
@@ -2877,8 +2878,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:3
     public datum_action_cooldown_mob_cooldown_lay_web()
     {
-        name = "Spin Web";
-        desc = "Spin a web to slow down potential prey.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_web.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "spider_web";
         background_icon_state = "bg_alien";
@@ -2908,7 +2909,7 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_genetic
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:76
     public datum_action_cooldown_mob_cooldown_lay_web_genetic()
     {
-        desc = "Spin a web. Only you will be able to traverse your web easily.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web_genetic__desc.Text;
         cooldown_time = 40;
     }
 }
@@ -2920,7 +2921,7 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_sealer
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:84
     public datum_action_cooldown_mob_cooldown_lay_web_sealer()
     {
-        desc = "Spin a web to slow down potential prey. Webs can be stacked to make solid structures.";
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web_sealer__desc.Text;
     }
 }
 
@@ -2931,8 +2932,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_solid_web
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:97
     public datum_action_cooldown_mob_cooldown_lay_web_solid_web()
     {
-        name = "Spin Solid Web";
-        desc = "Spin a web to obstruct potential prey.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_web_solid_web.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web_solid_web__desc.Text;
         button_icon_state = "spider_wall";
         cooldown_time = 0;
         webbing_time = 50;
@@ -2946,8 +2947,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_web_passage
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:110
     public datum_action_cooldown_mob_cooldown_lay_web_web_passage()
     {
-        name = "Spin Web Passage";
-        desc = "Spin a web passage to hide the nest from prey view.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_web_web_passage.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web_web_passage__desc.Text;
         button_icon_state = "spider_roof";
         cooldown_time = 0;
         webbing_time = 40;
@@ -2961,8 +2962,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_sticky_web
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:123
     public datum_action_cooldown_mob_cooldown_lay_web_sticky_web()
     {
-        name = "Spin Sticky Web";
-        desc = "Spin a sticky web to trap intruders.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_web_sticky_web.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web_sticky_web__desc.Text;
         button_icon_state = "spider_ropes";
         cooldown_time = 200;
         webbing_time = 30;
@@ -2976,8 +2977,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_web_spikes
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:136
     public datum_action_cooldown_mob_cooldown_lay_web_web_spikes()
     {
-        name = "Spin Web Spikes";
-        desc = "Extrude silk spikes to dissuade invaders.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_web_web_spikes.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web_web_spikes__desc.Text;
         button_icon_state = "spider_spikes";
         cooldown_time = 400;
         webbing_time = 30;
@@ -2991,8 +2992,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_web_reflector
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177
     public datum_action_cooldown_mob_cooldown_lay_web_web_reflector()
     {
-        name = "Spin reflective silk screen";
-        desc = "Spin a web to reflect missiles from the nest.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_web_web_reflector.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_web_web_reflector__desc.Text;
         button_icon_state = "spider_mirror";
         cooldown_time = 300;
         webbing_time = 40;
@@ -3008,8 +3009,8 @@ public partial class datum_action_cooldown_mob_cooldown_chasing_spikes
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:3
     public datum_action_cooldown_mob_cooldown_chasing_spikes()
     {
-        name = "impaling tendril";
-        desc = "Send a spiked subterranean tendril chasing after your target.";
+        name = Tt.datum_action_cooldown_mob_cooldown_chasing_spikes.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_chasing_spikes__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         button_icon_state = "spike";
         cooldown_time = 100;
@@ -3029,8 +3030,8 @@ public partial class datum_action_cooldown_mob_cooldown_spine_traps
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:3
     public datum_action_cooldown_mob_cooldown_spine_traps()
     {
-        name = "thrusting spines";
-        desc = "Mark several nearby areas with thrusting spines, which will spring up when disturbed.";
+        name = Tt.datum_action_cooldown_mob_cooldown_spine_traps.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_spine_traps__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         button_icon_state = "spikes_stabbing";
         cooldown_time = 150;
@@ -3050,8 +3051,8 @@ public partial class datum_action_cooldown_mob_cooldown_domain
     // tg: code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:6
     public datum_action_cooldown_mob_cooldown_domain()
     {
-        name = "Rat King's Domain";
-        desc = "While enabled, continuously corrupt the surrounding area to be more suitable for your rat army.";
+        name = Tt.datum_action_cooldown_mob_cooldown_domain.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_domain__desc.Text;
         check_flags = 24;
         click_to_activate = 0;
         cooldown_time = 10;
@@ -3072,8 +3073,8 @@ public partial class datum_action_cooldown_mob_cooldown_riot
     // tg: code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:96
     public datum_action_cooldown_mob_cooldown_riot()
     {
-        name = "Raise Army";
-        desc = "Raise an army out of the hordes of mice and pests crawling around the maintenance shafts.";
+        name = Tt.datum_action_cooldown_mob_cooldown_riot.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_riot__desc.Text;
         check_flags = 24;
         click_to_activate = 0;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
@@ -3101,8 +3102,8 @@ public partial class datum_action_cooldown_mob_cooldown_wing_buffet
     // tg: code/modules/mob/living/basic/space_fauna/space_dragon/dragon_gust.dm:6
     public datum_action_cooldown_mob_cooldown_wing_buffet()
     {
-        name = "Wing Buffet";
-        desc = "Rise into the air and release a powerful gust from your wings, blowing attackers away. Becomes more tiring if used in quick succession.";
+        name = Tt.datum_action_cooldown_mob_cooldown_wing_buffet.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_wing_buffet__desc.Text;
         button_icon = Dm.resource("icons/effects/magic.dmi");
         button_icon_state = "tornado";
         cooldown_time = 10;
@@ -3121,8 +3122,8 @@ public partial class datum_action_cooldown_mob_cooldown_set_spider_directive
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:6
     public datum_action_cooldown_mob_cooldown_set_spider_directive()
     {
-        name = "Set Directive";
-        desc = "Set a directive for your future children to follow.";
+        name = Tt.datum_action_cooldown_mob_cooldown_set_spider_directive.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_set_spider_directive__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "directive";
         background_icon_state = "bg_alien";
@@ -3142,8 +3143,8 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:34
     public datum_action_cooldown_mob_cooldown_command_spiders()
     {
-        name = "Command";
-        desc = "Send a command to all living spiders.";
+        name = Tt.datum_action_cooldown_mob_cooldown_command_spiders.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_command_spiders__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "command";
         background_icon_state = "bg_alien";
@@ -3163,8 +3164,8 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_communic
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:80
     public datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders()
     {
-        name = "Communication";
-        desc = "Send a report to all living spiders.";
+        name = Tt.datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_command_spiders_communication_spiders__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "message";
     }
@@ -3177,8 +3178,8 @@ public partial class datum_action_cooldown_mob_cooldown_command_spiders_warning_
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/hivemind.dm:92
     public datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders()
     {
-        name = "Warning";
-        desc = "Send a warning to all living spiders.";
+        name = Tt.datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_command_spiders_warning_spiders__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "warning";
     }
@@ -3194,8 +3195,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:2
     public datum_action_cooldown_mob_cooldown_lay_eggs()
     {
-        name = "Lay Eggs";
-        desc = "Lay a cluster of eggs, which will soon grow into a normal spider.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_eggs.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_eggs__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "lay_eggs";
         background_icon_state = "bg_alien";
@@ -3214,8 +3215,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs_abnormal : datu
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:64
     public datum_action_cooldown_mob_cooldown_lay_eggs_abnormal()
     {
-        name = "Lay Abnormal Eggs";
-        desc = "Lay a cluster of eggs, which will soon grow into a uncommon spider.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_eggs_abnormal.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_eggs_abnormal__desc.Text;
         button_icon_state = "lay_abnormal_eggs";
         cooldown_time = 1800;
         egg_type = typeof(obj_effect_mob_spawn_ghost_role_spider_abnormal);
@@ -3231,8 +3232,8 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:71
     public datum_action_cooldown_mob_cooldown_lay_eggs_enriched()
     {
-        name = "Lay Enriched Eggs";
-        desc = "Lay a cluster of eggs, which will soon grow into a rare spider.  Requires you drain a human per cluster of these eggs.";
+        name = Tt.datum_action_cooldown_mob_cooldown_lay_eggs_enriched.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_lay_eggs_enriched__desc.Text;
         button_icon_state = "lay_enriched_eggs";
         cooldown_time = 600;
         egg_type = typeof(obj_effect_mob_spawn_ghost_role_spider_enriched);
@@ -3246,8 +3247,8 @@ public partial class datum_action_cooldown_mob_cooldown_web_effigy
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:150
     public datum_action_cooldown_mob_cooldown_web_effigy()
     {
-        name = "Web Effigy";
-        desc = "Shed durable webbing in the shape of your body. It is intimidating and can obstruct attackers. It will decay after some time.";
+        name = Tt.datum_action_cooldown_mob_cooldown_web_effigy.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_web_effigy__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "shed_web_carcass";
         background_icon_state = "bg_alien";
@@ -3268,8 +3269,8 @@ public partial class datum_action_cooldown_mob_cooldown_wrap
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:2
     public datum_action_cooldown_mob_cooldown_wrap()
     {
-        name = "Wrap";
-        desc = "Wrap something or someone in a cocoon. If it's a human or similar species, you'll also consume them. Consuming a wrapped victim can empower your egg-laying abilities. Activate this ability and then click on an adjacent target to begin wrapping them.";
+        name = Tt.datum_action_cooldown_mob_cooldown_wrap.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_wrap__desc.Text;
         background_icon_state = "bg_alien";
         overlay_icon_state = "bg_alien_border";
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
@@ -3293,8 +3294,8 @@ public partial class datum_action_cooldown_mob_cooldown_turtle_tree
     // tg: code/modules/mob/living/basic/turtle/turtle_ability.dm:5
     public datum_action_cooldown_mob_cooldown_turtle_tree()
     {
-        name = "Tree Ability";
-        desc = "Invoke your tree's special ability.";
+        name = Tt.datum_action_cooldown_mob_cooldown_turtle_tree.Text;
+        desc = Tt.datum_action_cooldown_mob_cooldown_turtle_tree__desc.Text;
         cooldown_time = 1200;
         click_to_activate = 0;
         button_icon = Dm.resource("icons/mob/simple/pets.dmi");
@@ -3364,8 +3365,8 @@ public partial class datum_action_cooldown_spell
     // tg: code/modules/spells/spell.dm:44
     public datum_action_cooldown_spell()
     {
-        name = "Spell";
-        desc = "A wizard spell.";
+        name = Tt.datum_action_cooldown_spell.Text;
+        desc = Tt.datum_action_cooldown_spell__desc.Text;
         background_icon_state = "bg_spell";
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "spell_default";
@@ -3409,8 +3410,8 @@ public partial class datum_action_cooldown_spell_conjure_foam_wall
     // tg: code/datums/actions/mobs/conjure_foamwall.dm:2
     public datum_action_cooldown_spell_conjure_foam_wall()
     {
-        name = "Foam wall";
-        desc = "Create a wall of foam.";
+        name = Tt.datum_action_cooldown_spell_conjure_foam_wall.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_foam_wall__desc.Text;
         button_icon = Dm.resource("icons/effects/effects.dmi");
         button_icon_state = "metalfoam";
         cooldown_time = 1200;
@@ -3438,8 +3439,8 @@ public partial class datum_action_cooldown_spell_conjure_cosmic_expansion
     // tg: code/modules/antagonists/heretic/magic/cosmic_expansion.dm:2
     public datum_action_cooldown_spell_conjure_cosmic_expansion()
     {
-        name = "Cosmic Expansion";
-        desc = "This spell generates a 5x5 domain of cosmic fields. Creatures up to 7 tiles away will also receive a star mark.";
+        name = Tt.datum_action_cooldown_spell_conjure_cosmic_expansion.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_cosmic_expansion__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -3477,8 +3478,8 @@ public partial class datum_action_cooldown_spell_conjure_limit_summons_create_af
     // tg: code/modules/mob/living/basic/icemoon/ice_demon/ice_demon_abilities.dm:83
     public datum_action_cooldown_spell_conjure_limit_summons_create_afterimages()
     {
-        name = "Create After Images";
-        desc = "Creates two illusionary doubles to increase your firepower, but which share some of your life force.";
+        name = Tt.datum_action_cooldown_spell_conjure_limit_summons_create_afterimages.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_limit_summons_create_afterimages__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/icemoon/icemoon_monsters.dmi");
         button_icon_state = "ice_demon";
         spell_requirements = 0;
@@ -3503,7 +3504,7 @@ public partial class datum_action_cooldown_spell_conjure_limit_summons_create_su
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:235
     public datum_action_cooldown_spell_conjure_limit_summons_create_suicide_toads()
     {
-        name = "Summon Suicide Toads";
+        name = Tt.datum_action_cooldown_spell_conjure_limit_summons_create_suicide_toads.Text;
         button_icon = Dm.resource("icons/mob/simple/animal.dmi");
         button_icon_state = "frog_trash";
         background_icon_state = "bg_revenant";
@@ -3530,7 +3531,7 @@ public partial class datum_action_cooldown_spell_conjure_revive_rune : datum_act
     // tg: code/modules/mob/living/basic/pets/pet_cult/pet_cult_abilities.dm:2
     public datum_action_cooldown_spell_conjure_revive_rune()
     {
-        name = "Create Revival Rune";
+        name = Tt.datum_action_cooldown_spell_conjure_revive_rune.Text;
         button_icon = Dm.resource("icons/obj/antags/cult/rune.dmi");
         button_icon_state = "1";
         background_icon_state = "bg_cult";
@@ -3560,7 +3561,7 @@ public partial class datum_action_cooldown_spell_conjure_wizard_summon_minions
     // tg: code/modules/mob/living/basic/space_fauna/paper_wizard/paper_abilities.dm:2
     public datum_action_cooldown_spell_conjure_wizard_summon_minions()
     {
-        name = "Summon Minions";
+        name = Tt.datum_action_cooldown_spell_conjure_wizard_summon_minions.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "art_summon";
         invocation = "Rise, my creations! Jump off your pages and into this realm!";
@@ -3586,8 +3587,8 @@ public partial class datum_action_cooldown_spell_conjure_bee : datum_action_cool
     // tg: code/modules/spells/spell_types/conjure/bees.dm:2
     public datum_action_cooldown_spell_conjure_bee()
     {
-        name = "Lesser Summon Bees";
-        desc = "This spell magically kicks a transdimensional beehive, instantly summoning a swarm of bees to your location. These bees are NOT friendly to anyone.";
+        name = Tt.datum_action_cooldown_spell_conjure_bee.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_bee__desc.Text;
         button_icon_state = "bee";
         sound = Dm.resource("sound/mobs/humanoids/moth/scream_moth.ogg");
         school = "conjuration";
@@ -3614,8 +3615,8 @@ public partial class datum_action_cooldown_spell_conjure_carp : datum_action_coo
     // tg: code/modules/spells/spell_types/conjure/carp.dm:2
     public datum_action_cooldown_spell_conjure_carp()
     {
-        name = "Summon Carp";
-        desc = "This spell conjures a simple carp.";
+        name = Tt.datum_action_cooldown_spell_conjure_carp.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_carp__desc.Text;
         sound = Dm.resource("sound/effects/magic/summon_karp.ogg");
         school = "conjuration";
         cooldown_time = 1200;
@@ -3639,8 +3640,8 @@ public partial class datum_action_cooldown_spell_conjure_cheese
     // tg: code/modules/spells/spell_types/conjure/cheese.dm:2
     public datum_action_cooldown_spell_conjure_cheese()
     {
-        name = "Summon Cheese";
-        desc = "This spell conjures a bunch of cheese wheels. What the hell?";
+        name = Tt.datum_action_cooldown_spell_conjure_cheese.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_cheese__desc.Text;
         sound = Dm.resource("sound/effects/magic/summonitems_generic.ogg");
         button_icon_state = "cheese";
         school = "conjuration";
@@ -3668,8 +3669,8 @@ public partial class datum_action_cooldown_spell_conjure_construct : datum_actio
     // tg: code/modules/spells/spell_types/conjure/constructs.dm:2
     public datum_action_cooldown_spell_conjure_construct()
     {
-        name = "Summon Construct Shell";
-        desc = "This spell conjures a construct which may be controlled by Shades.";
+        name = Tt.datum_action_cooldown_spell_conjure_construct.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_construct__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
         button_icon_state = "artificer";
         sound = Dm.resource("sound/effects/magic/summonitems_generic.ogg");
@@ -3695,7 +3696,7 @@ public partial class datum_action_cooldown_spell_conjure_construct_lesser : datu
     // tg: code/modules/spells/spell_types/conjure/constructs.dm:18
     public datum_action_cooldown_spell_conjure_construct_lesser()
     {
-        name = "Create Construct Shell";
+        name = Tt.datum_action_cooldown_spell_conjure_construct_lesser.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         cooldown_time = 1800;
@@ -3709,8 +3710,8 @@ public partial class datum_action_cooldown_spell_conjure_creature : datum_action
     // tg: code/modules/spells/spell_types/conjure/creatures.dm:2
     public datum_action_cooldown_spell_conjure_creature()
     {
-        name = "Summon Creature Swarm";
-        desc = "This spell tears the fabric of reality, allowing horrific daemons to spill forth.";
+        name = Tt.datum_action_cooldown_spell_conjure_creature.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_creature__desc.Text;
         sound = Dm.resource("sound/effects/magic/summonitems_generic.ogg");
         school = "conjuration";
         cooldown_time = 1200;
@@ -3736,8 +3737,8 @@ public partial class datum_action_cooldown_spell_conjure_cult_floor : datum_acti
     // tg: code/modules/spells/spell_types/conjure/cult_turfs.dm:2
     public datum_action_cooldown_spell_conjure_cult_floor()
     {
-        name = "Summon Cult Floor";
-        desc = "This spell constructs a cult floor.";
+        name = Tt.datum_action_cooldown_spell_conjure_cult_floor.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_cult_floor__desc.Text;
         background_icon_state = "bg_cult";
         overlay_icon_state = "bg_cult_border";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -3764,8 +3765,8 @@ public partial class datum_action_cooldown_spell_conjure_cult_wall : datum_actio
     // tg: code/modules/spells/spell_types/conjure/cult_turfs.dm:19
     public datum_action_cooldown_spell_conjure_cult_wall()
     {
-        name = "Summon Cult Wall";
-        desc = "This spell constructs a cult wall.";
+        name = Tt.datum_action_cooldown_spell_conjure_cult_wall.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_cult_wall__desc.Text;
         background_icon_state = "bg_cult";
         overlay_icon_state = "bg_cult_border";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -3792,8 +3793,8 @@ public partial class datum_action_cooldown_spell_conjure_summon_ed_swarm
     // tg: code/modules/spells/spell_types/conjure/ed_swarm.dm:3
     public datum_action_cooldown_spell_conjure_summon_ed_swarm()
     {
-        name = "Dispense Wizard Justice";
-        desc = "This spell dispenses wizard justice.";
+        name = Tt.datum_action_cooldown_spell_conjure_summon_ed_swarm.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_summon_ed_swarm__desc.Text;
         summon_radius = 3;
         summon_amount = 10;
     }
@@ -3813,8 +3814,8 @@ public partial class datum_action_cooldown_spell_conjure_invisible_chair
     // tg: code/modules/spells/spell_types/conjure/invisible_chair.dm:2
     public datum_action_cooldown_spell_conjure_invisible_chair()
     {
-        name = "Invisible Chair";
-        desc = "The mime's performance transmutates a chair into physical reality.";
+        name = Tt.datum_action_cooldown_spell_conjure_invisible_chair.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_invisible_chair__desc.Text;
         background_icon_state = "bg_mime";
         overlay_icon_state = "bg_mime_border";
         button_icon = Dm.resource("icons/mob/actions/actions_mime.dmi");
@@ -3848,8 +3849,8 @@ public partial class datum_action_cooldown_spell_conjure_invisible_wall : datum_
     // tg: code/modules/spells/spell_types/conjure/invisible_wall.dm:2
     public datum_action_cooldown_spell_conjure_invisible_wall()
     {
-        name = "Invisible Wall";
-        desc = "The mime's performance transmutates a wall into physical reality.";
+        name = Tt.datum_action_cooldown_spell_conjure_invisible_wall.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_invisible_wall__desc.Text;
         background_icon_state = "bg_mime";
         overlay_icon_state = "bg_mime_border";
         button_icon = Dm.resource("icons/mob/actions/actions_mime.dmi");
@@ -3883,8 +3884,8 @@ public partial class datum_action_cooldown_spell_conjure_link_worlds : datum_act
     // tg: code/modules/spells/spell_types/conjure/link_worlds.dm:2
     public datum_action_cooldown_spell_conjure_link_worlds()
     {
-        name = "Link Worlds";
-        desc = "A whole new dimension for you to play with! They won't be happy about it, though.";
+        name = Tt.datum_action_cooldown_spell_conjure_link_worlds.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_link_worlds__desc.Text;
         sound = Dm.resource("sound/items/weapons/marauder.ogg");
         button_icon = Dm.resource("icons/mob/simple/lavaland/nest.dmi");
         button_icon_state = "nether";
@@ -3912,8 +3913,8 @@ public partial class datum_action_cooldown_spell_conjure_presents : datum_action
     // tg: code/modules/spells/spell_types/conjure/presents.dm:2
     public datum_action_cooldown_spell_conjure_presents()
     {
-        name = "Conjure Presents!";
-        desc = "This spell lets you reach into S-space and retrieve presents! Yay!";
+        name = Tt.datum_action_cooldown_spell_conjure_presents.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_presents__desc.Text;
         school = "conjuration";
         cooldown_time = 600;
         cooldown_reduction_per_rank = 137.5f;
@@ -3940,8 +3941,8 @@ public partial class datum_action_cooldown_spell_conjure_simian
     // tg: code/modules/spells/spell_types/conjure/simian.dm:2
     public datum_action_cooldown_spell_conjure_simian()
     {
-        name = "Summon Simians";
-        desc = "This spell reaches deep into the elemental plane of bananas (the monkey one, not the clown one), and summons monkeys and gorillas that will promptly flip out and attack everything in sight. Fun! Their lesser, easily manipulable minds will be convinced you are one of their allies, but only for a minute. Unless you also are a monkey.";
+        name = Tt.datum_action_cooldown_spell_conjure_simian.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_simian__desc.Text;
         button_icon_state = "simian";
         sound = Dm.resource("sound/music/antag/monkey.ogg");
         school = "conjuration";
@@ -3968,8 +3969,8 @@ public partial class datum_action_cooldown_spell_conjure_soulstone : datum_actio
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:2
     public datum_action_cooldown_spell_conjure_soulstone()
     {
-        name = "Summon Soulstone";
-        desc = "This spell reaches into Nar'Sie's realm, summoning one of the legendary fragments across time and space.";
+        name = Tt.datum_action_cooldown_spell_conjure_soulstone.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_soulstone__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -3996,7 +3997,7 @@ public partial class datum_action_cooldown_spell_conjure_soulstone_cult : datum_
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:19
     public datum_action_cooldown_spell_conjure_soulstone_cult()
     {
-        name = "Create Nar'sian Soulstone";
+        name = Tt.datum_action_cooldown_spell_conjure_soulstone_cult.Text;
         cooldown_time = 3600;
     }
 }
@@ -4008,7 +4009,7 @@ public partial class datum_action_cooldown_spell_conjure_soulstone_noncult : dat
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:23
     public datum_action_cooldown_spell_conjure_soulstone_noncult()
     {
-        name = "Create Soulstone";
+        name = Tt.datum_action_cooldown_spell_conjure_soulstone_noncult.Text;
     }
 
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:24
@@ -4026,7 +4027,7 @@ public partial class datum_action_cooldown_spell_conjure_soulstone_purified : da
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:27
     public datum_action_cooldown_spell_conjure_soulstone_purified()
     {
-        name = "Create Purified Soulstone";
+        name = Tt.datum_action_cooldown_spell_conjure_soulstone_purified.Text;
     }
 
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:28
@@ -4044,7 +4045,7 @@ public partial class datum_action_cooldown_spell_conjure_soulstone_mystic : datu
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:31
     public datum_action_cooldown_spell_conjure_soulstone_mystic()
     {
-        name = "Create Mystic Soulstone";
+        name = Tt.datum_action_cooldown_spell_conjure_soulstone_mystic.Text;
     }
 
     // tg: code/modules/spells/spell_types/conjure/soulstone.dm:32
@@ -4064,8 +4065,8 @@ public partial class datum_action_cooldown_spell_conjure_the_traps
     // tg: code/modules/spells/spell_types/conjure/the_traps.dm:2
     public datum_action_cooldown_spell_conjure_the_traps()
     {
-        name = "The Traps!";
-        desc = "Summon a number of traps around you. They will damage and enrage any enemies that step on them.";
+        name = Tt.datum_action_cooldown_spell_conjure_the_traps.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_the_traps__desc.Text;
         button_icon_state = "the_traps";
         cooldown_time = 250;
         cooldown_reduction_per_rank = 50;
@@ -4108,8 +4109,8 @@ public partial class datum_action_cooldown_spell_pointed_mindread
     // tg: code/datums/mutations/antenna.dm:52
     public datum_action_cooldown_spell_pointed_mindread()
     {
-        name = "Mindread";
-        desc = "Read the target's mind.";
+        name = Tt.datum_action_cooldown_spell_pointed_mindread.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_mindread__desc.Text;
         button_icon_state = "mindread";
         school = "psychic";
         cooldown_time = 50;
@@ -4136,8 +4137,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_cryo : datum
     // tg: code/datums/mutations/cold.dm:35
     public datum_action_cooldown_spell_pointed_projectile_cryo()
     {
-        name = "Cryobeam";
-        desc = "This power fires a frozen bolt at a target.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_cryo.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_cryo__desc.Text;
         button_icon_state = "icebeam";
         base_icon_state = "icebeam";
         active_overlay_icon_state = "bg_spell_border_active_blue";
@@ -4158,8 +4159,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_pyro : datum
     // tg: code/datums/mutations/hot.dm:37
     public datum_action_cooldown_spell_pointed_projectile_pyro()
     {
-        name = "Pyrobeam";
-        desc = "This power fires a heated bolt at a target.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_pyro.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_pyro__desc.Text;
         button_icon_state = "firebeam";
         base_icon_state = "firebeam";
         active_overlay_icon_state = "bg_spell_border_active_blue";
@@ -4183,8 +4184,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_furious_stee
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:2
     public datum_action_cooldown_spell_pointed_projectile_furious_steel()
     {
-        name = "Furious Steel";
-        desc = "Summon three silver blades which orbit you. While orbiting you, these blades will protect you from attacks, but will be consumed on use. Additionally, you can click to fire the blades at a target, dealing damage and causing bleeding.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_furious_steel.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_furious_steel__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4210,7 +4211,7 @@ public partial class datum_action_cooldown_spell_pointed_projectile_furious_stee
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:144
     public datum_action_cooldown_spell_pointed_projectile_furious_steel_solo()
     {
-        name = "Lesser Furious Steel";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_furious_steel_solo.Text;
         cooldown_time = 200;
         projectile_amount = 1;
         active_msg = "You summon forth a blade of furious silver.";
@@ -4225,8 +4226,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_furious_stee
     // tg: code/modules/antagonists/heretic/magic/furious_steel.dm:151
     public datum_action_cooldown_spell_pointed_projectile_furious_steel_haunted()
     {
-        name = "Cursed Steel";
-        desc = "Summon two cursed blades which orbit you. While orbiting you, these blades will protect you from attacks, but will be consumed on use. Additionally, you can click to fire the blades at a target, dealing damage and causing bleeding.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_furious_steel_haunted.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_furious_steel_haunted__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_cult_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4251,8 +4252,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_moon_parade 
     // tg: code/modules/antagonists/heretic/magic/moon_parade.dm:2
     public datum_action_cooldown_spell_pointed_projectile_moon_parade()
     {
-        name = "Lunar parade";
-        desc = "This unleashes the parade, making everyone in its way join it and suffer hallucinations.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_moon_parade.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_moon_parade__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4282,8 +4283,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_star_blast
     // tg: code/modules/antagonists/heretic/magic/star_blast.dm:2
     public datum_action_cooldown_spell_pointed_projectile_star_blast()
     {
-        name = "Star Blast";
-        desc = "This spell fires an unstoppable disk with cosmic energies at a target, spreading the star mark. When recasted, you will be teleported to the disk, and cosmic fields will generate from the disk and from the caster, pulling nearby heathens into it.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_star_blast.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_star_blast__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4308,8 +4309,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_flesh_restra
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:3
     public datum_action_cooldown_spell_pointed_projectile_flesh_restraints()
     {
-        name = "fleshy restraints";
-        desc = "Launch at your prey to immobilize them.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_flesh_restraints.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_flesh_restraints__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/restraints.dmi");
         button_icon_state = "flesh_snare";
         cooldown_time = 60;
@@ -4330,8 +4331,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_cybersun_bar
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:184
     public datum_action_cooldown_spell_pointed_projectile_cybersun_barrage()
     {
-        name = "plasma beam barrage";
-        desc = "Charges up a cluster of lasers, then sends it towards a foe after a short delay.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_cybersun_barrage.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_cybersun_barrage__desc.Text;
         button_icon = Dm.resource("icons/obj/weapons/transforming_energy.dmi");
         button_icon_state = "e_sword_on_red";
         cooldown_time = 55;
@@ -4351,8 +4352,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_fireball
     // tg: code/modules/spells/spell_types/pointed/fireball.dm:2
     public datum_action_cooldown_spell_pointed_projectile_fireball()
     {
-        name = "Fireball";
-        desc = "This spell fires an explosive fireball at a target.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_fireball.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_fireball__desc.Text;
         button_icon_state = "fireball0";
         sound = Dm.resource("sound/effects/magic/fireball.ogg");
         school = "evocation";
@@ -4375,7 +4376,7 @@ public partial class datum_action_cooldown_spell_pointed_projectile_fireball_les
     // tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard_spells.dm:5
     public datum_action_cooldown_spell_pointed_projectile_fireball_lesser()
     {
-        name = "Lesser Fireball";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_fireball_lesser.Text;
         projectile_type = typeof(obj_projectile_magic_fireball_lesser);
         cooldown_time = 100;
     }
@@ -4388,8 +4389,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_finger_guns
     // tg: code/modules/spells/spell_types/pointed/finger_guns.dm:2
     public datum_action_cooldown_spell_pointed_projectile_finger_guns()
     {
-        name = "Finger Guns";
-        desc = "Shoot up to three mimed bullets from your fingers that damage and mute their targets. Can't be used if you have something in your hands.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_finger_guns.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_finger_guns__desc.Text;
         background_icon_state = "bg_mime";
         overlay_icon_state = "bg_mime_border";
         button_icon = Dm.resource("icons/mob/actions/actions_mime.dmi");
@@ -4423,8 +4424,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_lightningbol
     // tg: code/modules/spells/spell_types/pointed/lightning_bolt.dm:2
     public datum_action_cooldown_spell_pointed_projectile_lightningbolt()
     {
-        name = "Lightning Bolt";
-        desc = "Fire a lightning bolt at your foes! It will jump between targets, but can't knock them down.";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_lightningbolt.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_lightningbolt__desc.Text;
         button_icon_state = "lightning";
         active_overlay_icon_state = "bg_spell_border_active_yellow";
         sound = Dm.resource("sound/effects/magic/lightningbolt.ogg");
@@ -4454,8 +4455,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile_spell_cards
     // tg: code/modules/spells/spell_types/pointed/spell_cards.dm:3
     public datum_action_cooldown_spell_pointed_projectile_spell_cards()
     {
-        name = "Spell Cards";
-        desc = "Blazing hot rapid-fire homing cards. Send your foes to the shadow realm with their mystical power!";
+        name = Tt.datum_action_cooldown_spell_pointed_projectile_spell_cards.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_projectile_spell_cards__desc.Text;
         button_icon_state = "spellcard";
         click_cd_override = 1;
         school = "evocation";
@@ -4481,8 +4482,8 @@ public partial class datum_action_cooldown_spell_pointed_sword_fling
     // tg: code/modules/antagonists/cult/sword_fling.dm:3
     public datum_action_cooldown_spell_pointed_sword_fling()
     {
-        name = "Sword Fling";
-        desc = "Try to fling yourself around.";
+        name = Tt.datum_action_cooldown_spell_pointed_sword_fling.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_sword_fling__desc.Text;
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/cult_target.dmi");
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_cult_border";
@@ -4506,8 +4507,8 @@ public partial class datum_action_cooldown_spell_pointed_apetra_vulnera
     // tg: code/modules/antagonists/heretic/magic/apetravulnera.dm:2
     public datum_action_cooldown_spell_pointed_apetra_vulnera()
     {
-        name = "Apetra Vulnera";
-        desc = "Causes severe bleeding on every limb of a target which has more than 15 brute damage. Wounds a random limb if no limb is sufficiently damaged.";
+        name = Tt.datum_action_cooldown_spell_pointed_apetra_vulnera.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_apetra_vulnera__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4530,8 +4531,8 @@ public partial class datum_action_cooldown_spell_pointed_ash_beams
     // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:104
     public datum_action_cooldown_spell_pointed_ash_beams()
     {
-        name = "Nightwatcher's Rite";
-        desc = "A powerful spell that releases five streams of eldritch fire towards the target.";
+        name = Tt.datum_action_cooldown_spell_pointed_ash_beams.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_ash_beams__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4555,8 +4556,8 @@ public partial class datum_action_cooldown_spell_pointed_cleave
     // tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:2
     public datum_action_cooldown_spell_pointed_cleave()
     {
-        name = "Cleave";
-        desc = "Causes severe bleeding on a target and several targets around them.";
+        name = Tt.datum_action_cooldown_spell_pointed_cleave.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_cleave__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4578,7 +4579,7 @@ public partial class datum_action_cooldown_spell_pointed_cleave_long : datum_act
     // tg: code/modules/antagonists/heretic/magic/blood_cleave.dm:57
     public datum_action_cooldown_spell_pointed_cleave_long()
     {
-        name = "Lesser Cleave";
+        name = Tt.datum_action_cooldown_spell_pointed_cleave_long.Text;
         cooldown_time = 600;
         wound_type = typeof(datum_wound_slash_flesh_severe);
     }
@@ -4591,8 +4592,8 @@ public partial class datum_action_cooldown_spell_pointed_blood_siphon
     // tg: code/modules/antagonists/heretic/magic/blood_siphon.dm:2
     public datum_action_cooldown_spell_pointed_blood_siphon()
     {
-        name = "Blood Siphon";
-        desc = "A targeted spell that heals your wounds while damaging the enemy. It has a chance to transfer wounds between you and your enemy.";
+        name = Tt.datum_action_cooldown_spell_pointed_blood_siphon.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_blood_siphon__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4614,8 +4615,8 @@ public partial class datum_action_cooldown_spell_pointed_burglar_finesse
     // tg: code/modules/antagonists/heretic/magic/burglar_finesse.dm:2
     public datum_action_cooldown_spell_pointed_burglar_finesse()
     {
-        name = "Burglar's Finesse";
-        desc = "Steal a random item from the victim's backpack.";
+        name = Tt.datum_action_cooldown_spell_pointed_burglar_finesse.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_burglar_finesse__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4639,8 +4640,8 @@ public partial class datum_action_cooldown_spell_pointed_blind
     // tg: code/modules/spells/spell_types/pointed/blind.dm:2
     public datum_action_cooldown_spell_pointed_blind()
     {
-        name = "Blind";
-        desc = "This spell temporarily blinds a single target.";
+        name = Tt.datum_action_cooldown_spell_pointed_blind.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_blind__desc.Text;
         button_icon_state = "blind";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/blind_target.dmi");
         sound = Dm.resource("sound/effects/magic/blind.ogg");
@@ -4661,7 +4662,7 @@ public partial class datum_action_cooldown_spell_pointed_blind_eldritch : datum_
     // tg: code/modules/antagonists/heretic/magic/eldritch_blind.dm:3
     public datum_action_cooldown_spell_pointed_blind_eldritch()
     {
-        name = "Eldritch Blind";
+        name = Tt.datum_action_cooldown_spell_pointed_blind_eldritch.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         school = "forbidden";
@@ -4680,8 +4681,8 @@ public partial class datum_action_cooldown_spell_pointed_manse_link
     // tg: code/modules/antagonists/heretic/magic/manse_link.dm:2
     public datum_action_cooldown_spell_pointed_manse_link()
     {
-        name = "Manse Link";
-        desc = "This spell allows you to pierce through reality and connect minds to one another via your Mansus Link. All minds connected to your Mansus Link will be able to communicate discreetly across great distances.";
+        name = Tt.datum_action_cooldown_spell_pointed_manse_link.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_manse_link__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4704,8 +4705,8 @@ public partial class datum_action_cooldown_spell_pointed_mind_gate
     // tg: code/modules/antagonists/heretic/magic/mind_gate.dm:2
     public datum_action_cooldown_spell_pointed_mind_gate()
     {
-        name = "Mind Gate";
-        desc = "Deals you 20 brain damage and the target suffers a hallucination, is left confused for 10 seconds, and suffers oxygen loss and brain damage. It also blinds, mutes and deafens your target, if their sanity is low enough, they will be knocked down as well.";
+        name = Tt.datum_action_cooldown_spell_pointed_mind_gate.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_mind_gate__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4731,8 +4732,8 @@ public partial class datum_action_cooldown_spell_pointed_rust_construction
     // tg: code/modules/antagonists/heretic/magic/rust_construction.dm:2
     public datum_action_cooldown_spell_pointed_rust_construction()
     {
-        name = "Rust Formation";
-        desc = "Transforms a rusted floor into a full wall of rust. Creating a wall underneath a mob will harm it.";
+        name = Tt.datum_action_cooldown_spell_pointed_rust_construction.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_rust_construction__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon_state = "shield";
@@ -4759,8 +4760,8 @@ public partial class datum_action_cooldown_spell_pointed_void_phase
     // tg: code/modules/antagonists/heretic/magic/void_phase.dm:2
     public datum_action_cooldown_spell_pointed_void_phase()
     {
-        name = "Void Phase";
-        desc = "Lets you blink to your pointed destination, causes 3x3 aoe damage bubble around your pointed destination and your current location. It has a minimum range of 3 tiles and a maximum range of 9 tiles.";
+        name = Tt.datum_action_cooldown_spell_pointed_void_phase.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_void_phase__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -4787,8 +4788,8 @@ public partial class datum_action_cooldown_spell_pointed_unsettle
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:3
     public datum_action_cooldown_spell_pointed_unsettle()
     {
-        name = "Unsettle";
-        desc = "Stare directly into someone who doesn't see you. Remain in their view for a bit to stun them for 2 seconds and announce your presence to them. ";
+        name = Tt.datum_action_cooldown_spell_pointed_unsettle.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_unsettle__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_voidwalker.dmi");
         button_icon_state = "unsettle";
         background_icon_state = "bg_void";
@@ -4811,8 +4812,8 @@ public partial class datum_action_cooldown_spell_pointed_untie_shoes
     // tg: code/modules/spells/spell_types/pointed/tie_shoes.dm:3
     public datum_action_cooldown_spell_pointed_untie_shoes()
     {
-        name = "Untie Shoes";
-        desc = "This unassuming spell unties and then knots the target's shoes.";
+        name = Tt.datum_action_cooldown_spell_pointed_untie_shoes.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_untie_shoes__desc.Text;
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/lace.dmi");
         button_icon_state = "lace";
         school = "conjuration";
@@ -4835,7 +4836,7 @@ public partial class datum_action_cooldown_spell_pointed_untie_shoes_digital : d
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:167
     public datum_action_cooldown_spell_pointed_untie_shoes_digital()
     {
-        name = "Untie Digi-Shoes";
+        name = Tt.datum_action_cooldown_spell_pointed_untie_shoes_digital.Text;
         spell_requirements = 1;
     }
 }
@@ -4851,8 +4852,8 @@ public partial class datum_action_cooldown_spell_pointed_percept_hallucination
     // tg: code/modules/clothing/head/perceptomatrix.dm:152
     public datum_action_cooldown_spell_pointed_percept_hallucination()
     {
-        name = "Hallucinate";
-        desc = "Redirect perceptual energies towards a target, staggering them.";
+        name = Tt.datum_action_cooldown_spell_pointed_percept_hallucination.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_percept_hallucination__desc.Text;
         button_icon_state = "blind";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/blind_target.dmi");
         sound = Dm.resource("sound/items/weapons/emitter2.ogg");
@@ -4872,8 +4873,8 @@ public partial class datum_action_cooldown_spell_pointed_scan
     // tg: code/modules/mining/lavaland/mining_loot/eye_of_god.dm:43
     public datum_action_cooldown_spell_pointed_scan()
     {
-        name = "Scan";
-        desc = "Scan an enemy, to get their location and rebuke them, increasing their time between attacks.";
+        name = Tt.datum_action_cooldown_spell_pointed_scan.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_scan__desc.Text;
         background_icon_state = "bg_clock";
         overlay_icon_state = "bg_clock_border";
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
@@ -4895,8 +4896,8 @@ public partial class datum_action_cooldown_spell_pointed_lightning_strike
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:123
     public datum_action_cooldown_spell_pointed_lightning_strike()
     {
-        name = "lightning strike";
-        desc = "Electrocutes a target with a big lightning bolt. Has a small delay.";
+        name = Tt.datum_action_cooldown_spell_pointed_lightning_strike.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_lightning_strike__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "lightning";
         cooldown_time = 40;
@@ -4917,8 +4918,8 @@ public partial class datum_action_cooldown_spell_pointed_death_glare
     // tg: code/modules/mob/living/basic/space_fauna/eyeball/eyeball_ability.dm:2
     public datum_action_cooldown_spell_pointed_death_glare()
     {
-        name = "death glare";
-        desc = "give a death stare to the victim";
+        name = Tt.datum_action_cooldown_spell_pointed_death_glare.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_death_glare__desc.Text;
         spell_requirements = 0;
         cooldown_time = 100;
     }
@@ -4934,7 +4935,7 @@ public partial class datum_action_cooldown_spell_pointed_wizard_mimic
     // tg: code/modules/mob/living/basic/space_fauna/paper_wizard/paper_abilities.dm:42
     public datum_action_cooldown_spell_pointed_wizard_mimic()
     {
-        name = "Craft Mimicry";
+        name = Tt.datum_action_cooldown_spell_pointed_wizard_mimic.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
         button_icon_state = "mimic_summon";
         invocation = "My craft defines me, you could even say it IS me!";
@@ -4960,8 +4961,8 @@ public partial class datum_action_cooldown_spell_pointed_psychic_projection
     // tg: code/modules/religion/burdened/psyker.dm:248
     public datum_action_cooldown_spell_pointed_psychic_projection()
     {
-        name = "Psychic Projection";
-        desc = "Project your psyche into a target to warp their view and instill absolute terror. This will cause them to fire any held gun rapidly.";
+        name = Tt.datum_action_cooldown_spell_pointed_psychic_projection.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_psychic_projection__desc.Text;
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/cult_target.dmi");
         button_icon_state = "blind";
         school = "psychic";
@@ -4986,8 +4987,8 @@ public partial class datum_action_cooldown_spell_pointed_declare_evil
     // tg: code/modules/religion/honorbound/honorbound_trauma.dm:223
     public datum_action_cooldown_spell_pointed_declare_evil()
     {
-        name = "Declare Evil";
-        desc = "If someone is so obviously an evil of this world then you can spend a huge amount of favor to declare them guilty.";
+        name = Tt.datum_action_cooldown_spell_pointed_declare_evil.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_declare_evil__desc.Text;
         button_icon_state = "declaration";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/honorbound.dmi");
         school = "holy";
@@ -5010,8 +5011,8 @@ public partial class datum_action_cooldown_spell_pointed_abyssal_gaze
     // tg: code/modules/spells/spell_types/pointed/abyssal_gaze.dm:3
     public datum_action_cooldown_spell_pointed_abyssal_gaze()
     {
-        name = "Abyssal Gaze";
-        desc = "This spell instills a deep terror in your target, temporarily chilling and blinding it.";
+        name = Tt.datum_action_cooldown_spell_pointed_abyssal_gaze.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_abyssal_gaze__desc.Text;
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/cult_target.dmi");
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
@@ -5034,8 +5035,8 @@ public partial class datum_action_cooldown_spell_pointed_barnyardcurse
     // tg: code/modules/spells/spell_types/pointed/barnyard.dm:2
     public datum_action_cooldown_spell_pointed_barnyardcurse()
     {
-        name = "Curse of the Barnyard";
-        desc = "This spell dooms an unlucky soul to possess the speech and facial attributes of a barnyard animal.";
+        name = Tt.datum_action_cooldown_spell_pointed_barnyardcurse.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_barnyardcurse__desc.Text;
         button_icon_state = "barn";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/barn_target.dmi");
         school = "transmutation";
@@ -5056,8 +5057,8 @@ public partial class datum_action_cooldown_spell_pointed_dominate
     // tg: code/modules/spells/spell_types/pointed/dominate.dm:2
     public datum_action_cooldown_spell_pointed_dominate()
     {
-        name = "Dominate";
-        desc = "This spell dominates the mind of a lesser creature to the will of Nar'Sie, allying it only to her direct followers.";
+        name = Tt.datum_action_cooldown_spell_pointed_dominate.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_dominate__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -5085,8 +5086,8 @@ public partial class datum_action_cooldown_spell_pointed_mind_transfer
     // tg: code/modules/spells/spell_types/pointed/mind_transfer.dm:2
     public datum_action_cooldown_spell_pointed_mind_transfer()
     {
-        name = "Mind Swap";
-        desc = "This spell allows the user to switch bodies with a target next to him.";
+        name = Tt.datum_action_cooldown_spell_pointed_mind_transfer.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_mind_transfer__desc.Text;
         button_icon_state = "mindswap";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/mindswap_target.dmi");
         school = "transmutation";
@@ -5112,8 +5113,8 @@ public partial class datum_action_cooldown_spell_pointed_swap
     // tg: code/modules/spells/spell_types/pointed/swap.dm:2
     public datum_action_cooldown_spell_pointed_swap()
     {
-        name = "Swap";
-        desc = "This spell allows you to swap locations with any living being. RMB: Mark a secondary swap target. This secondary swap target will be discarded once you swap, or else you can click yourself with the RMB to discard your secondary target.";
+        name = Tt.datum_action_cooldown_spell_pointed_swap.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_swap__desc.Text;
         button_icon_state = "swap";
         ranged_mousepointer = Dm.resource("icons/effects/mouse_pointers/swap_target.dmi");
         active_overlay_icon_state = "bg_spell_border_active_blue";
@@ -5137,8 +5138,8 @@ public partial class datum_action_cooldown_spell_pointed_terrorize
     // tg: code/modules/spells/spell_types/pointed/terrorize.dm:2
     public datum_action_cooldown_spell_pointed_terrorize()
     {
-        name = "Terrorize";
-        desc = "Project yourself into a victim's mind, inflicting them with terror buildup. Prey will become increasingly terrified. Swatting terrified prey with an open hand will scare and disorient them.";
+        name = Tt.datum_action_cooldown_spell_pointed_terrorize.Text;
+        desc = Tt.datum_action_cooldown_spell_pointed_terrorize__desc.Text;
         button_icon_state = "terrify";
         background_icon_state = "bg_alien";
         overlay_icon_state = "bg_alien_border";
@@ -5158,8 +5159,8 @@ public partial class datum_action_cooldown_spell_self_amputation
     // tg: code/datums/mutations/autotomy.dm:13
     public datum_action_cooldown_spell_self_amputation()
     {
-        name = "Drop a limb";
-        desc = "Concentrate to make a random limb pop right off your body.";
+        name = Tt.datum_action_cooldown_spell_self_amputation.Text;
+        desc = Tt.datum_action_cooldown_spell_self_amputation__desc.Text;
         button_icon_state = "autotomy";
         cooldown_time = 100;
         spell_requirements = 0;
@@ -5191,8 +5192,8 @@ public partial class datum_action_cooldown_spell_conjure_item_snow : datum_actio
     // tg: code/datums/mutations/cold.dm:12
     public datum_action_cooldown_spell_conjure_item_snow()
     {
-        name = "Create Snow";
-        desc = "Concentrates cryokinetic forces to create snow, useful for snow-like construction.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_snow.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_snow__desc.Text;
         button_icon_state = "snow";
         cooldown_time = 50;
         spell_requirements = 0;
@@ -5209,8 +5210,8 @@ public partial class datum_action_cooldown_spell_conjure_item_ash : datum_action
     // tg: code/datums/mutations/hot.dm:13
     public datum_action_cooldown_spell_conjure_item_ash()
     {
-        name = "Create Ash";
-        desc = "Concentrates pyrokinetic forces to create ash, useful for basically nothing.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_ash.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_ash__desc.Text;
         button_icon_state = "ash";
         cooldown_time = 50;
         spell_requirements = 0;
@@ -5230,8 +5231,8 @@ public partial class datum_action_cooldown_spell_conjure_item_clown_pockets
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:3
     public datum_action_cooldown_spell_conjure_item_clown_pockets()
     {
-        name = "Acquire Clowning Implement";
-        desc = "Pull an item out of your mysteriously expansive pants.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_clown_pockets.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_clown_pockets__desc.Text;
         button_icon = Dm.resource("icons/obj/clothing/masks.dmi");
         button_icon_state = "clown";
         school = "conjuration";
@@ -5250,7 +5251,7 @@ public partial class datum_action_cooldown_spell_conjure_item_clown_pockets_ench
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:84
     public datum_action_cooldown_spell_conjure_item_clown_pockets_enchantment()
     {
-        name = "Enchanted Clown Pockets";
+        name = Tt.datum_action_cooldown_spell_conjure_item_clown_pockets_enchantment.Text;
         cooldown_time = 600;
     }
 }
@@ -5279,8 +5280,8 @@ public partial class datum_action_cooldown_spell_conjure_item_infinite_guns_gun 
     // tg: code/modules/spells/spell_types/conjure_item/infinite_guns.dm:26
     public datum_action_cooldown_spell_conjure_item_infinite_guns_gun()
     {
-        name = "Lesser Summon Guns";
-        desc = "Why reload when you have infinite guns? Summons an unending stream of bolt action rifles that deal little damage, but will knock targets down. Requires both hands free to use. Learning this spell makes you unable to learn Arcane Barrage.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_infinite_guns_gun.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_infinite_guns_gun__desc.Text;
         button_icon_state = "bolt_action";
         item_type = typeof(obj_item_gun_ballistic_rifle_enchanted);
     }
@@ -5293,8 +5294,8 @@ public partial class datum_action_cooldown_spell_conjure_item_infinite_guns_arca
     // tg: code/modules/spells/spell_types/conjure_item/infinite_guns.dm:36
     public datum_action_cooldown_spell_conjure_item_infinite_guns_arcane_barrage()
     {
-        name = "Arcane Barrage";
-        desc = "Fire a torrent of arcane energy at your foes with this (powerful) spell. Deals much more damage than Lesser Summon Guns, but won't knock targets down. Requires both hands free to use. Learning this spell makes you unable to learn Lesser Summon Gun.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_infinite_guns_arcane_barrage.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_infinite_guns_arcane_barrage__desc.Text;
         button_icon_state = "arcane_barrage";
         item_type = typeof(obj_item_gun_magic_wand_arcane_barrage);
     }
@@ -5309,8 +5310,8 @@ public partial class datum_action_cooldown_spell_conjure_item_invisible_box
     // tg: code/modules/spells/spell_types/conjure_item/invisible_box.dm:4
     public datum_action_cooldown_spell_conjure_item_invisible_box()
     {
-        name = "Invisible Box";
-        desc = "The mime's performance transmutates a box into physical reality.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_invisible_box.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_invisible_box__desc.Text;
         background_icon_state = "bg_mime";
         overlay_icon_state = "bg_mime_border";
         button_icon = Dm.resource("icons/mob/actions/actions_mime.dmi");
@@ -5337,8 +5338,8 @@ public partial class datum_action_cooldown_spell_conjure_item_spellpacket
     // tg: code/modules/spells/spell_types/conjure_item/lighting_packet.dm:3
     public datum_action_cooldown_spell_conjure_item_spellpacket()
     {
-        name = "Thrown Lightning";
-        desc = "Forged from eldrich energies, a packet of pure power, known as a spell packet will appear in your hand, that - when thrown - will stun the target.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_spellpacket.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_spellpacket__desc.Text;
         button_icon_state = "thrownlightning";
         cooldown_time = 10;
         spell_max_level = 1;
@@ -5354,8 +5355,8 @@ public partial class datum_action_cooldown_spell_conjure_item_snowball : datum_a
     // tg: code/modules/spells/spell_types/conjure_item/snowball.dm:2
     public datum_action_cooldown_spell_conjure_item_snowball()
     {
-        name = "Snowball";
-        desc = "Concentrates cryokinetic forces to create snowballs, useful for throwing at people.";
+        name = Tt.datum_action_cooldown_spell_conjure_item_snowball.Text;
+        desc = Tt.datum_action_cooldown_spell_conjure_item_snowball__desc.Text;
         button_icon = Dm.resource("icons/obj/toys/toy.dmi");
         button_icon_state = "snowball";
         spell_requirements = 0;
@@ -5376,8 +5377,8 @@ public partial class datum_action_cooldown_spell_farsight
     // tg: code/datums/mutations/farsight.dm:19
     public datum_action_cooldown_spell_farsight()
     {
-        name = "Farsight";
-        desc = "You can see further than normal.";
+        name = Tt.datum_action_cooldown_spell_farsight.Text;
+        desc = Tt.datum_action_cooldown_spell_farsight__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
         button_icon_state = "eye";
         school = "transmutation";
@@ -5412,8 +5413,8 @@ public partial class datum_action_cooldown_spell_cone_staggered_fire_breath
     // tg: code/datums/mutations/fire_breath.dm:29
     public datum_action_cooldown_spell_cone_staggered_fire_breath()
     {
-        name = "Fire Breath";
-        desc = "You breathe a cone of fire directly in front of you.";
+        name = Tt.datum_action_cooldown_spell_cone_staggered_fire_breath.Text;
+        desc = Tt.datum_action_cooldown_spell_cone_staggered_fire_breath__desc.Text;
         button_icon_state = "fireball0";
         sound = Dm.resource("sound/effects/magic/demon_dies.ogg");
         school = "evocation";
@@ -5433,8 +5434,8 @@ public partial class datum_action_cooldown_spell_cone_staggered_entropic_plume
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:3
     public datum_action_cooldown_spell_cone_staggered_entropic_plume()
     {
-        name = "Entropic Plume";
-        desc = "Spews forth a disorienting plume that causes enemies to strike each other, briefly blinds them (increasing with range) and poisons them (decreasing with range). Also spreads rust in the path of the plume.";
+        name = Tt.datum_action_cooldown_spell_cone_staggered_entropic_plume.Text;
+        desc = Tt.datum_action_cooldown_spell_cone_staggered_entropic_plume__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5465,8 +5466,8 @@ public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold
     // tg: code/modules/spells/spell_types/cone/cone_of_cold.dm:2
     public datum_action_cooldown_spell_cone_staggered_cone_of_cold()
     {
-        name = "Cone of Cold";
-        desc = "Shoots out a freezing cone in front of you.";
+        name = Tt.datum_action_cooldown_spell_cone_staggered_cone_of_cold.Text;
+        desc = Tt.datum_action_cooldown_spell_cone_staggered_cone_of_cold__desc.Text;
         school = "evocation";
         cooldown_time = 300;
         cooldown_reduction_per_rank = 40;
@@ -5485,8 +5486,8 @@ public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold_voi
     // tg: code/modules/antagonists/heretic/magic/void_cold_cone.dm:2
     public datum_action_cooldown_spell_cone_staggered_cone_of_cold_void()
     {
-        name = "Void Blast";
-        desc = "Fires a cone of chilling void in front of you, freezing everything in its path. Enemies in the cone of the blast will be damaged slightly, slowed, and chilled overtime. Additionally, objects hit will be frozen and can shatter, and ground hit will be iced over and slippery - though they may thaw shortly if used in room temperature.";
+        name = Tt.datum_action_cooldown_spell_cone_staggered_cone_of_cold_void.Text;
+        desc = Tt.datum_action_cooldown_spell_cone_staggered_cone_of_cold_void__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon_state = "icebeam";
@@ -5515,8 +5516,8 @@ public partial class datum_action_cooldown_spell_olfaction
     // tg: code/datums/mutations/olfaction.dm:21
     public datum_action_cooldown_spell_olfaction()
     {
-        name = "Remember the Scent";
-        desc = "Get a scent off of the item you're currently holding to track it. With an empty hand, you'll track the scent you've remembered.";
+        name = Tt.datum_action_cooldown_spell_olfaction.Text;
+        desc = Tt.datum_action_cooldown_spell_olfaction__desc.Text;
         button_icon_state = "nose";
         cooldown_time = 100;
         spell_requirements = 0;
@@ -5533,8 +5534,8 @@ public partial class datum_action_cooldown_spell_thermal_vision
     // tg: code/datums/mutations/sight.dm:71
     public datum_action_cooldown_spell_thermal_vision()
     {
-        name = "Activate Thermal Vision";
-        desc = "You can see thermal signatures, at the cost of your eyesight.";
+        name = Tt.datum_action_cooldown_spell_thermal_vision.Text;
+        desc = Tt.datum_action_cooldown_spell_thermal_vision__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_changeling.dmi");
         button_icon_state = "augmented_eyesight";
         cooldown_time = 600;
@@ -5551,8 +5552,8 @@ public partial class datum_action_cooldown_spell_tongue_spike
     // tg: code/datums/mutations/tongue_spike.dm:13
     public datum_action_cooldown_spell_tongue_spike()
     {
-        name = "Launch spike";
-        desc = "Shoot your tongue out in the direction you're facing, embedding it and dealing damage until they remove it.";
+        name = Tt.datum_action_cooldown_spell_tongue_spike.Text;
+        desc = Tt.datum_action_cooldown_spell_tongue_spike__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_genetic.dmi");
         button_icon_state = "spike";
         cooldown_time = 10;
@@ -5567,8 +5568,8 @@ public partial class datum_action_cooldown_spell_tongue_spike_chem : datum_actio
     // tg: code/datums/mutations/tongue_spike.dm:102
     public datum_action_cooldown_spell_tongue_spike_chem()
     {
-        name = "Launch chem spike";
-        desc = "Shoot your tongue out in the direction you're facing, embedding it for a very small amount of damage. While the other person has the spike embedded, you can transfer your chemicals to them.";
+        name = Tt.datum_action_cooldown_spell_tongue_spike_chem.Text;
+        desc = Tt.datum_action_cooldown_spell_tongue_spike_chem__desc.Text;
         button_icon_state = "spikechem";
         spike_path = typeof(obj_item_hardened_spike_chem);
     }
@@ -5603,8 +5604,8 @@ public partial class datum_action_cooldown_spell_touch_shock
     // tg: code/datums/mutations/touch.dm:28
     public datum_action_cooldown_spell_touch_shock()
     {
-        name = "Shock Touch";
-        desc = "Channel electricity to your hand to shock people with. Mostly harmless! Mostly... ";
+        name = Tt.datum_action_cooldown_spell_touch_shock.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_shock__desc.Text;
         button_icon_state = "zap";
         sound = Dm.resource("sound/items/weapons/zapbang.ogg");
         cooldown_time = 70;
@@ -5630,8 +5631,8 @@ public partial class datum_action_cooldown_spell_touch_lay_on_hands
     // tg: code/datums/mutations/touch.dm:112
     public datum_action_cooldown_spell_touch_lay_on_hands()
     {
-        name = "Mending Touch";
-        desc = "You can now lay your hands on other people to transfer a small amount of their physical injuries to yourself. For some reason, this power does not play nicely with the undead, or people with strange ideas about morality.";
+        name = Tt.datum_action_cooldown_spell_touch_lay_on_hands.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_lay_on_hands__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_genetic.dmi");
         button_icon_state = "mending_touch";
         sound = Dm.resource("sound/effects/magic/staff_healing.ogg");
@@ -5659,8 +5660,8 @@ public partial class datum_action_cooldown_spell_touch_flesh_surgery
     // tg: code/modules/antagonists/heretic/magic/flesh_surgery.dm:2
     public datum_action_cooldown_spell_touch_flesh_surgery()
     {
-        name = "Knit Flesh";
-        desc = "A touch spell that allows you to either harvest or restore flesh of target. Left-clicking will extract the organs of a victim without needing to complete surgery or disembowel. You can also pick up a loose organ and insert it into your vitcim. Right-clicking, if done on summons or minions, will restore health. Can also be used to heal damaged organs.";
+        name = Tt.datum_action_cooldown_spell_touch_flesh_surgery.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_flesh_surgery__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5683,8 +5684,8 @@ public partial class datum_action_cooldown_spell_touch_mad_touch
     // tg: code/modules/antagonists/heretic/magic/madness_touch.dm:3
     public datum_action_cooldown_spell_touch_mad_touch()
     {
-        name = "Touch of Madness";
-        desc = "A touch spell that drains your enemy's sanity and knocks them down.";
+        name = Tt.datum_action_cooldown_spell_touch_mad_touch.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_mad_touch__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5704,8 +5705,8 @@ public partial class datum_action_cooldown_spell_touch_mansus_grasp
     // tg: code/modules/antagonists/heretic/magic/mansus_grasp.dm:2
     public datum_action_cooldown_spell_touch_mansus_grasp()
     {
-        name = "Mansus Grasp";
-        desc = "A touch spell that lets you channel the power of the Old Gods through your grip.";
+        name = Tt.datum_action_cooldown_spell_touch_mansus_grasp.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_mansus_grasp__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5730,8 +5731,8 @@ public partial class datum_action_cooldown_spell_touch_star_touch
     // tg: code/modules/antagonists/heretic/magic/star_touch.dm:2
     public datum_action_cooldown_spell_touch_star_touch()
     {
-        name = "Star Touch";
-        desc = "Can be used to apply a star mark to a target. If your victim is already star marked, tethers you to your target with a cosmic ray. If the tether remains unbroken for 8 seconds, they will be put to sleep and teleported to you. Star Touch can also remove Cosmic Runes, or teleport you to your Star Gazer when used in hand.";
+        name = Tt.datum_action_cooldown_spell_touch_star_touch.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_star_touch__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5754,8 +5755,8 @@ public partial class datum_action_cooldown_spell_touch_duffelbag
     // tg: code/modules/spells/spell_types/touch/duffelbag_curse.dm:3
     public datum_action_cooldown_spell_touch_duffelbag()
     {
-        name = "Bestow Cursed Duffel Bag";
-        desc = "A spell that summons a duffel bag demon on the target, slowing them down and slowly eating them.";
+        name = Tt.datum_action_cooldown_spell_touch_duffelbag.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_duffelbag__desc.Text;
         button_icon_state = "duffelbag_curse";
         sound = Dm.resource("sound/effects/magic/mm_hit.ogg");
         school = "conjuration";
@@ -5774,8 +5775,8 @@ public partial class datum_action_cooldown_spell_touch_flesh_to_stone
     // tg: code/modules/spells/spell_types/touch/flesh_to_stone.dm:2
     public datum_action_cooldown_spell_touch_flesh_to_stone()
     {
-        name = "Flesh to Stone";
-        desc = "This spell charges your hand with the power to turn victims into inert statues for a long period of time.";
+        name = Tt.datum_action_cooldown_spell_touch_flesh_to_stone.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_flesh_to_stone__desc.Text;
         button_icon_state = "statue";
         sound = Dm.resource("sound/effects/magic/fleshtostone.ogg");
         school = "transmutation";
@@ -5793,8 +5794,8 @@ public partial class datum_action_cooldown_spell_touch_scream_for_me
     // tg: code/modules/spells/spell_types/touch/scream_for_me.dm:3
     public datum_action_cooldown_spell_touch_scream_for_me()
     {
-        name = "Scream For Me";
-        desc = "This wicked spell inflicts many severe wounds on your target, causing them to likely bleed to death unless they receive immediate medical attention.";
+        name = Tt.datum_action_cooldown_spell_touch_scream_for_me.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_scream_for_me__desc.Text;
         button_icon_state = "scream_for_me";
         sound = null;
         school = "sanguine";
@@ -5813,8 +5814,8 @@ public partial class datum_action_cooldown_spell_touch_smite
     // tg: code/modules/spells/spell_types/touch/smite.dm:2
     public datum_action_cooldown_spell_touch_smite()
     {
-        name = "Smite";
-        desc = "This spell charges your hand with an unholy energy that can be used to cause a touched victim to violently explode.";
+        name = Tt.datum_action_cooldown_spell_touch_smite.Text;
+        desc = Tt.datum_action_cooldown_spell_touch_smite__desc.Text;
         button_icon_state = "gib";
         sound = Dm.resource("sound/effects/magic/disintegrate.ogg");
         school = "evocation";
@@ -5833,8 +5834,8 @@ public partial class datum_action_cooldown_spell_void
     // tg: code/datums/mutations/void_magnet.dm:22
     public datum_action_cooldown_spell_void()
     {
-        name = "Invoke Void";
-        desc = "Pulls you into a pocket of the void temporarily, making you invincible.";
+        name = Tt.datum_action_cooldown_spell_void.Text;
+        desc = Tt.datum_action_cooldown_spell_void__desc.Text;
         button_icon_state = "void_magnet";
         school = "evocation";
         cooldown_time = 600;
@@ -5854,8 +5855,8 @@ public partial class datum_action_cooldown_spell_void_cursed
     // tg: code/datums/mutations/void_magnet.dm:43
     public datum_action_cooldown_spell_void_cursed()
     {
-        name = "Convoke Void";
-        desc = "A rare genome that attracts odd forces not usually observed. May sometimes pull you in randomly.";
+        name = Tt.datum_action_cooldown_spell_void_cursed.Text;
+        desc = Tt.datum_action_cooldown_spell_void_cursed__desc.Text;
     }
 }
 
@@ -5875,8 +5876,8 @@ public partial class datum_action_cooldown_spell_aoe_rust_conversion
     // tg: code/modules/antagonists/heretic/magic/aggressive_spread.dm:2
     public datum_action_cooldown_spell_aoe_rust_conversion()
     {
-        name = "Aggressive Spread";
-        desc = "Spreads rust onto nearby surfaces.";
+        name = Tt.datum_action_cooldown_spell_aoe_rust_conversion.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_rust_conversion__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5898,7 +5899,7 @@ public partial class datum_action_cooldown_spell_aoe_rust_conversion_construct :
     // tg: code/modules/antagonists/heretic/magic/aggressive_spread.dm:62
     public datum_action_cooldown_spell_aoe_rust_conversion_construct()
     {
-        name = "Construct Spread";
+        name = Tt.datum_action_cooldown_spell_aoe_rust_conversion_construct.Text;
         cooldown_time = 150;
     }
 }
@@ -5912,8 +5913,8 @@ public partial class datum_action_cooldown_spell_aoe_moon_ringleader
     // tg: code/modules/antagonists/heretic/magic/moon_ringleader.dm:2
     public datum_action_cooldown_spell_aoe_moon_ringleader()
     {
-        name = "Ringleaders Rise";
-        desc = "Big AoE spell that summons copies of you. If any copies are attacked, they cause brain damage, sanity damage, and will briefly stun everyone nearby.";
+        name = Tt.datum_action_cooldown_spell_aoe_moon_ringleader.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_moon_ringleader__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5938,8 +5939,8 @@ public partial class datum_action_cooldown_spell_aoe_fiery_rebirth
     // tg: code/modules/antagonists/heretic/magic/nightwatcher_rebirth.dm:2
     public datum_action_cooldown_spell_aoe_fiery_rebirth()
     {
-        name = "Nightwatcher's Rebirth";
-        desc = "A spell that extinguishes you and drains nearby heathens engulfed in flames of their life force, healing you for each victim drained. Those in critical condition will have the last of their vitality drained, killing them.";
+        name = Tt.datum_action_cooldown_spell_aoe_fiery_rebirth.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_fiery_rebirth__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5960,8 +5961,8 @@ public partial class datum_action_cooldown_spell_aoe_void_pull
     // tg: code/modules/antagonists/heretic/magic/void_pull.dm:2
     public datum_action_cooldown_spell_aoe_void_pull()
     {
-        name = "Void Pull";
-        desc = "Calls the void, damaging, knocking down, pulling people closer, and stunning people nearby.";
+        name = Tt.datum_action_cooldown_spell_aoe_void_pull.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_void_pull__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -5983,8 +5984,8 @@ public partial class datum_action_cooldown_spell_aoe_wave_of_desperation
     // tg: code/modules/antagonists/heretic/magic/wave_of_desperation.dm:2
     public datum_action_cooldown_spell_aoe_wave_of_desperation()
     {
-        name = "Wave Of Desperation";
-        desc = "Removes your restraints, repels and knocks down adjacent people, and applies certain effects of the Mansus Grasp upon everything nearby. Cannot be cast unless you are restrained. (Can be casted without a focus)";
+        name = Tt.datum_action_cooldown_spell_aoe_wave_of_desperation.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_wave_of_desperation__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -6029,8 +6030,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_overload
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:91
     public datum_action_cooldown_spell_aoe_revenant_overload()
     {
-        name = "Overload Lights";
-        desc = "Directs a large amount of essence into nearby electrical lights, causing lights to shock those nearby.";
+        name = Tt.datum_action_cooldown_spell_aoe_revenant_overload.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_revenant_overload__desc.Text;
         button_icon_state = "overload_lights";
         cooldown_time = 200;
         aoe_radius = 5;
@@ -6047,8 +6048,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_defile
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:130
     public datum_action_cooldown_spell_aoe_revenant_defile()
     {
-        name = "Defile";
-        desc = "Twists and corrupts the nearby area as well as dispelling holy auras on floors.";
+        name = Tt.datum_action_cooldown_spell_aoe_revenant_defile.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_revenant_defile__desc.Text;
         button_icon_state = "defile";
         cooldown_time = 150;
         aoe_radius = 4;
@@ -6066,8 +6067,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_malfunction
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:300
     public datum_action_cooldown_spell_aoe_revenant_malfunction()
     {
-        name = "Malfunction";
-        desc = "Corrupts and damages nearby machines and mechanical objects.";
+        name = Tt.datum_action_cooldown_spell_aoe_revenant_malfunction.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_revenant_malfunction__desc.Text;
         button_icon_state = "malfunction";
         cooldown_time = 200;
         aoe_radius = 4;
@@ -6083,8 +6084,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_blight
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:349
     public datum_action_cooldown_spell_aoe_revenant_blight()
     {
-        name = "Blight";
-        desc = "Causes nearby living things to waste away.";
+        name = Tt.datum_action_cooldown_spell_aoe_revenant_blight.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_revenant_blight__desc.Text;
         button_icon_state = "blight";
         cooldown_time = 200;
         aoe_radius = 3;
@@ -6100,8 +6101,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_haunt_object
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:398
     public datum_action_cooldown_spell_aoe_revenant_haunt_object()
     {
-        name = "Haunt Object";
-        desc = "Empower nearby objects to you with ghostly energy, causing them to attack nearby mortals. Items closer to you are more likely to be haunted.";
+        name = Tt.datum_action_cooldown_spell_aoe_revenant_haunt_object.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_revenant_haunt_object__desc.Text;
         button_icon_state = "r_haunt";
         max_targets = 7;
         aoe_radius = 5;
@@ -6119,8 +6120,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_vortex
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:449
     public datum_action_cooldown_spell_aoe_revenant_vortex()
     {
-        name = "Vortex";
-        desc = "Causes nearby objects to dump their contents and get sucked towards your location.";
+        name = Tt.datum_action_cooldown_spell_aoe_revenant_vortex.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_revenant_vortex__desc.Text;
         button_icon_state = "r_vortex";
         cooldown_time = 150;
         aoe_radius = 1;
@@ -6138,8 +6139,8 @@ public partial class datum_action_cooldown_spell_aoe_revenant_vortex_scatter
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:477
     public datum_action_cooldown_spell_aoe_revenant_vortex_scatter()
     {
-        name = "Scatter";
-        desc = "Causes nearby objects to dump their contents and get thrown away from your location.";
+        name = Tt.datum_action_cooldown_spell_aoe_revenant_vortex_scatter.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_revenant_vortex_scatter__desc.Text;
         button_icon_state = "r_scatter";
         cooldown_time = 250;
         unlock_amount = 60;
@@ -6156,8 +6157,8 @@ public partial class datum_action_cooldown_spell_aoe_flicker_lights
     // tg: code/modules/mob/living/basic/space_fauna/statue/statue.dm:86
     public datum_action_cooldown_spell_aoe_flicker_lights()
     {
-        name = "Flicker Lights";
-        desc = "You will trigger a large amount of lights around you to flicker.";
+        name = Tt.datum_action_cooldown_spell_aoe_flicker_lights.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_flicker_lights__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_AI.dmi");
         button_icon_state = "blackout";
         cooldown_time = 300;
@@ -6173,8 +6174,8 @@ public partial class datum_action_cooldown_spell_aoe_blindness
     // tg: code/modules/mob/living/basic/space_fauna/statue/statue.dm:109
     public datum_action_cooldown_spell_aoe_blindness()
     {
-        name = "Blindness";
-        desc = "Your prey will be momentarily blind for you to advance on them.";
+        name = Tt.datum_action_cooldown_spell_aoe_blindness.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_blindness__desc.Text;
         button_icon_state = "blind";
         cooldown_time = 600;
         spell_requirements = 0;
@@ -6189,8 +6190,8 @@ public partial class datum_action_cooldown_spell_aoe_area_conversion
     // tg: code/modules/spells/spell_types/aoe_spell/area_conversion.dm:2
     public datum_action_cooldown_spell_aoe_area_conversion()
     {
-        name = "Area Conversion";
-        desc = "This spell instantly converts a small area around you.";
+        name = Tt.datum_action_cooldown_spell_aoe_area_conversion.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_area_conversion__desc.Text;
         background_icon_state = "bg_cult";
         overlay_icon_state = "bg_cult_border";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -6210,8 +6211,8 @@ public partial class datum_action_cooldown_spell_aoe_knock
     // tg: code/modules/spells/spell_types/aoe_spell/knock.dm:2
     public datum_action_cooldown_spell_aoe_knock()
     {
-        name = "Knock";
-        desc = "This spell opens nearby doors and closets.";
+        name = Tt.datum_action_cooldown_spell_aoe_knock.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_knock__desc.Text;
         button_icon_state = "knock";
         sound = Dm.resource("sound/effects/magic/knock.ogg");
         school = "transmutation";
@@ -6233,8 +6234,8 @@ public partial class datum_action_cooldown_spell_aoe_magic_missile
     // tg: code/modules/spells/spell_types/aoe_spell/magic_missile.dm:2
     public datum_action_cooldown_spell_aoe_magic_missile()
     {
-        name = "Magic Missile";
-        desc = "This spell fires several, slow moving, magic projectiles at nearby targets.";
+        name = Tt.datum_action_cooldown_spell_aoe_magic_missile.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_magic_missile__desc.Text;
         button_icon_state = "magicm";
         sound = Dm.resource("sound/effects/magic/magic_missile.ogg");
         school = "evocation";
@@ -6253,8 +6254,8 @@ public partial class datum_action_cooldown_spell_aoe_magic_missile_lesser : datu
     // tg: code/modules/spells/spell_types/aoe_spell/magic_missile.dm:39
     public datum_action_cooldown_spell_aoe_magic_missile_lesser()
     {
-        name = "Lesser Magic Missile";
-        desc = "This spell fires several, slow moving, magic projectiles at nearby targets.";
+        name = Tt.datum_action_cooldown_spell_aoe_magic_missile_lesser.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_magic_missile_lesser__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         cooldown_time = 400;
@@ -6282,8 +6283,8 @@ public partial class datum_action_cooldown_spell_aoe_repulse_wizard : datum_acti
     // tg: code/modules/spells/spell_types/aoe_spell/repulse.dm:73
     public datum_action_cooldown_spell_aoe_repulse_wizard()
     {
-        name = "Repulse";
-        desc = "This spell throws everything around the user away.";
+        name = Tt.datum_action_cooldown_spell_aoe_repulse_wizard.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_repulse_wizard__desc.Text;
         button_icon_state = "repulse";
         sound = Dm.resource("sound/effects/magic/repulse.ogg");
         school = "evocation";
@@ -6302,8 +6303,8 @@ public partial class datum_action_cooldown_spell_aoe_repulse_xeno
     // tg: code/modules/spells/spell_types/aoe_spell/repulse.dm:87
     public datum_action_cooldown_spell_aoe_repulse_xeno()
     {
-        name = "Tail Sweep";
-        desc = "Throw back attackers with a sweep of your tail.";
+        name = Tt.datum_action_cooldown_spell_aoe_repulse_xeno.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_repulse_xeno__desc.Text;
         background_icon_state = "bg_alien";
         overlay_icon_state = "bg_alien_border";
         button_icon = Dm.resource("icons/mob/actions/actions_xeno.dmi");
@@ -6328,8 +6329,8 @@ public partial class datum_action_cooldown_spell_aoe_sacred_flame
     // tg: code/modules/spells/spell_types/aoe_spell/sacred_flame.dm:2
     public datum_action_cooldown_spell_aoe_sacred_flame()
     {
-        name = "Sacred Flame";
-        desc = "Makes everyone around you more flammable, and lights yourself on fire.";
+        name = Tt.datum_action_cooldown_spell_aoe_sacred_flame.Text;
+        desc = Tt.datum_action_cooldown_spell_aoe_sacred_flame__desc.Text;
         button_icon_state = "sacredflame";
         sound = Dm.resource("sound/effects/magic/fireball.ogg");
         school = "evocation";
@@ -6361,8 +6362,8 @@ public partial class datum_action_cooldown_spell_shapeshift_eldritch : datum_act
     // tg: code/modules/antagonists/heretic/magic/eldritch_shapeshift.dm:3
     public datum_action_cooldown_spell_shapeshift_eldritch()
     {
-        name = "Shapechange";
-        desc = "A spell that allows you to take on the form of another creature, gaining their abilities. After making your choice, you will be unable to change to another.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_eldritch.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_eldritch__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         school = "forbidden";
@@ -6386,8 +6387,8 @@ public partial class datum_action_cooldown_spell_shapeshift_eldritch_ascension
     // tg: code/modules/antagonists/heretic/magic/ascended_shapeshift.dm:3
     public datum_action_cooldown_spell_shapeshift_eldritch_ascension()
     {
-        name = "Ascended Shapechange";
-        desc = "A spell that allows you to take on the form of another eldritch creature, gaining their abilities. You can change your choice at any time, and if your form dies, you dont die.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_eldritch_ascension.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_eldritch_ascension__desc.Text;
         cooldown_time = 200;
         convert_damage = 0;
         die_with_shapeshifted_form = 0;
@@ -6413,8 +6414,8 @@ public partial class datum_action_cooldown_spell_shapeshift_shed_human_form
     // tg: code/modules/antagonists/heretic/magic/flesh_ascension.dm:2
     public datum_action_cooldown_spell_shapeshift_shed_human_form()
     {
-        name = "Shed form";
-        desc = "Shed your fragile form, become one with the arms, become one with the emperor. Causes heavy amounts of brain damage and sanity loss to nearby mortals.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_shed_human_form.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_shed_human_form__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -6443,7 +6444,7 @@ public partial class datum_action_cooldown_spell_shapeshift_polymorph_belt
     // tg: code/modules/clothing/belts/polymorph_belt.dm:112
     public datum_action_cooldown_spell_shapeshift_polymorph_belt()
     {
-        name = "Invert Polymorphic Field";
+        name = Tt.datum_action_cooldown_spell_shapeshift_polymorph_belt.Text;
         cooldown_time = 300;
         school = "unset";
         invocation_type = "none";
@@ -6469,8 +6470,8 @@ public partial class datum_action_cooldown_spell_shapeshift_slime_form
     // tg: code/modules/research/xenobiology/crossbreeding/_mobs.dm:9
     public datum_action_cooldown_spell_shapeshift_slime_form()
     {
-        name = "Slime Transformation";
-        desc = "Transform from a human to a slime, or back again!";
+        name = Tt.datum_action_cooldown_spell_shapeshift_slime_form.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_slime_form__desc.Text;
         button_icon_state = "transformslime";
         cooldown_time = 0;
         invocation_type = "none";
@@ -6493,8 +6494,8 @@ public partial class datum_action_cooldown_spell_shapeshift_dragon : datum_actio
     // tg: code/modules/spells/spell_types/shapeshift/dragon.dm:3
     public datum_action_cooldown_spell_shapeshift_dragon()
     {
-        name = "Dragon Form";
-        desc = "Take on the shape a lesser ash drake.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_dragon.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_dragon__desc.Text;
         invocation = "<span class='danger'><b>%CASTER</b> lets out a mighty roar!</span>";
         invocation_self_message = "<span class='danger'>You let out a mighty roar!</span>";
         invocation_type = "emote";
@@ -6516,8 +6517,8 @@ public partial class datum_action_cooldown_spell_shapeshift_gorilla : datum_acti
     // tg: code/modules/spells/spell_types/shapeshift/gorilla.dm:3
     public datum_action_cooldown_spell_shapeshift_gorilla()
     {
-        name = "Gorilla Form";
-        desc = "Take on the shape of a powerful gorilla.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_gorilla.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_gorilla__desc.Text;
         button_icon_state = "return_to_monkey";
         invocation = "B'NA NAH-SLEMA!";
         invocation_type = "shout";
@@ -6539,8 +6540,8 @@ public partial class datum_action_cooldown_spell_shapeshift_polar_bear : datum_a
     // tg: code/modules/spells/spell_types/shapeshift/polar_bear.dm:2
     public datum_action_cooldown_spell_shapeshift_polar_bear()
     {
-        name = "Polar Bear Form";
-        desc = "Take on the shape of a polar bear.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_polar_bear.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_polar_bear__desc.Text;
         invocation = "<span class='danger'><b>%CASTER</b> lets out a mighty roar!</span>";
         invocation_self_message = "<span class='danger'>You let out a mighty roar!</span>";
         invocation_type = "emote";
@@ -6562,8 +6563,8 @@ public partial class datum_action_cooldown_spell_shapeshift_wizard : datum_actio
     // tg: code/modules/spells/spell_types/shapeshift/shapechange.dm:2
     public datum_action_cooldown_spell_shapeshift_wizard()
     {
-        name = "Wild Shapeshift";
-        desc = "Take on the shape of another for a time to use their natural abilities. Once you've made your choice, it cannot be changed.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_wizard.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_wizard__desc.Text;
         cooldown_time = 200;
         cooldown_reduction_per_rank = 80;
         spell_max_level = 3;
@@ -6587,8 +6588,8 @@ public partial class datum_action_cooldown_spell_shapeshift_wolf : datum_action_
     // tg: code/modules/spells/spell_types/shapeshift/wolf.dm:2
     public datum_action_cooldown_spell_shapeshift_wolf()
     {
-        name = "Wolf Form";
-        desc = "Take on the shape a wolf.";
+        name = Tt.datum_action_cooldown_spell_shapeshift_wolf.Text;
+        desc = Tt.datum_action_cooldown_spell_shapeshift_wolf__desc.Text;
         invocation = "<span class='danger'><b>%CASTER</b> lets out a mighty growl!</span>";
         invocation_self_message = "<span class='danger'>You let out a mighty growl!</span>";
         invocation_type = "emote";
@@ -6613,8 +6614,8 @@ public partial class datum_action_cooldown_spell_fire_sworn
     // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:3
     public datum_action_cooldown_spell_fire_sworn()
     {
-        name = "Oath of Flame";
-        desc = "For a minute, you will passively create a ring of fire around you.";
+        name = Tt.datum_action_cooldown_spell_fire_sworn.Text;
+        desc = Tt.datum_action_cooldown_spell_fire_sworn__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -6636,8 +6637,8 @@ public partial class datum_action_cooldown_spell_fire_cascade
     // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:64
     public datum_action_cooldown_spell_fire_cascade()
     {
-        name = "Lesser Fire Cascade";
-        desc = "Heats the air around you.";
+        name = Tt.datum_action_cooldown_spell_fire_cascade.Text;
+        desc = Tt.datum_action_cooldown_spell_fire_cascade__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -6658,7 +6659,7 @@ public partial class datum_action_cooldown_spell_fire_cascade_big : datum_action
     // tg: code/modules/antagonists/heretic/magic/ash_ascension.dm:99
     public datum_action_cooldown_spell_fire_cascade_big()
     {
-        name = "Greater Fire Cascade";
+        name = Tt.datum_action_cooldown_spell_fire_cascade_big.Text;
         flame_radius = 6;
     }
 }
@@ -6691,8 +6692,8 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:2
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt()
     {
-        name = "Ethereal Jaunt";
-        desc = "This spell turns your form ethereal, temporarily making you invisible and able to pass through walls.";
+        name = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt__desc.Text;
         button_icon_state = "jaunt";
         sound = Dm.resource("sound/effects/magic/ethereal_enter.ogg");
         cooldown_time = 300;
@@ -6708,8 +6709,8 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash
     // tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:2
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash()
     {
-        name = "Ashen Passage";
-        desc = "A short range spell that allows you to pass unimpeded through walls, removing restraints if empowered.";
+        name = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -6736,8 +6737,8 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long :
     // tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:28
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long()
     {
-        name = "Ashen Walk";
-        desc = "A long range spell that allows you pass unimpeded through multiple walls.";
+        name = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_ash_long__desc.Text;
         jaunt_duration = 50;
     }
 }
@@ -6749,8 +6750,8 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift : da
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:173
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift()
     {
-        name = "Phase Shift";
-        desc = "This spell allows you to pass through walls.";
+        name = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -6772,7 +6773,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_ange
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:194
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_angelic()
     {
-        name = "Purified Phase Shift";
+        name = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_angelic.Text;
         jaunt_in_type = typeof(obj_effect_temp_visual_dir_setting_wraith_angelic);
         jaunt_out_type = typeof(obj_effect_temp_visual_dir_setting_wraith_out_angelic);
     }
@@ -6785,7 +6786,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_myst
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:199
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_mystic()
     {
-        name = "Mystic Phase Shift";
+        name = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_mystic.Text;
         jaunt_in_type = typeof(obj_effect_temp_visual_dir_setting_wraith_mystic);
         jaunt_out_type = typeof(obj_effect_temp_visual_dir_setting_wraith_out_mystic);
     }
@@ -6798,7 +6799,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_gole
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:204
     public datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_golem()
     {
-        name = "Runic Phase Shift";
+        name = Tt.datum_action_cooldown_spell_jaunt_ethereal_jaunt_shift_golem.Text;
         cooldown_time = 800;
         jaunt_type = typeof(obj_effect_dummy_phased_mob_spell_jaunt_red);
         jaunt_in_type = typeof(obj_effect_temp_visual_dir_setting_cult_phase);
@@ -6816,8 +6817,8 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk
     // tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:2
     public datum_action_cooldown_spell_jaunt_mirror_walk()
     {
-        name = "Mirror Walk";
-        desc = "Allows you to traverse invisibly and freely across the station within the realm of the mirror. You can only enter and exit the realm of mirrors when nearby reflective surfaces and items, such as windows, mirrors, and reflective walls or equipment. You will slowly heal damage while in this form.";
+        name = Tt.datum_action_cooldown_spell_jaunt_mirror_walk.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_mirror_walk__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
@@ -6835,8 +6836,8 @@ public partial class datum_action_cooldown_spell_jaunt_space_crawl
     // tg: code/modules/antagonists/heretic/magic/space_crawl.dm:9
     public datum_action_cooldown_spell_jaunt_space_crawl()
     {
-        name = "Space Phase";
-        desc = "Allows you to phase in and out of existence while in space or a low-pressure, outdoor area.";
+        name = Tt.datum_action_cooldown_spell_jaunt_space_crawl.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_space_crawl__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -6857,8 +6858,8 @@ public partial class datum_action_cooldown_spell_jaunt_creature_teleport
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/creature.dm:71
     public datum_action_cooldown_spell_jaunt_creature_teleport()
     {
-        name = "Uncanny Movement";
-        desc = "Enter or leave an alternate plane where you can travel through walls. You can only enter or emerge if unobserved.";
+        name = Tt.datum_action_cooldown_spell_jaunt_creature_teleport.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_creature_teleport__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "blink";
         background_icon_state = "bg_default";
@@ -6879,8 +6880,8 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl
     // tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:7
     public datum_action_cooldown_spell_jaunt_bloodcrawl()
     {
-        name = "Blood Crawl";
-        desc = "Allows you to phase in and out of existence via pools of blood.";
+        name = Tt.datum_action_cooldown_spell_jaunt_bloodcrawl.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_bloodcrawl__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
@@ -6901,8 +6902,8 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
     // tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:162
     public datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demon()
     {
-        name = "Voracious Blood Crawl";
-        desc = "Allows you to phase in and out of existence via pools of blood. If you are dragging someone in critical or dead, they will be consumed by you, fully healing you.";
+        name = Tt.datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demon.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demon__desc.Text;
     }
 }
 
@@ -6915,8 +6916,8 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
     // tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:290
     public datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demon_funny()
     {
-        name = "Friendly Blood Crawl";
-        desc = "Allows you to phase in and out of existence via pools of blood. If you are dragging someone in critical or dead - I mean, sleeping, when entering a blood pool, they will be invited to a party and fully heal you!";
+        name = Tt.datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demon_funny.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demon_funny__desc.Text;
         consume_sound = Dm.resource("sound/misc/scary_horn.ogg");
     }
 
@@ -6937,8 +6938,8 @@ public partial class datum_action_cooldown_spell_jaunt_shadow_walk
     // tg: code/modules/spells/spell_types/jaunt/shadow_walk.dm:2
     public datum_action_cooldown_spell_jaunt_shadow_walk()
     {
-        name = "Shadow Walk";
-        desc = "Grants unlimited movement in darkness.";
+        name = Tt.datum_action_cooldown_spell_jaunt_shadow_walk.Text;
+        desc = Tt.datum_action_cooldown_spell_jaunt_shadow_walk__desc.Text;
         background_icon_state = "bg_alien";
         overlay_icon_state = "bg_alien_border";
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
@@ -6955,8 +6956,8 @@ public partial class datum_action_cooldown_spell_caretaker
     // tg: code/modules/antagonists/heretic/magic/caretaker.dm:2
     public datum_action_cooldown_spell_caretaker()
     {
-        name = "Caretaker’s Last Refuge";
-        desc = "Shifts you into the Caretaker's Refuge, rendering you translucent and intangible. While in the Refuge your movement is unrestricted, but you cannot use your hands or cast any spells. You cannot enter the Refuge while near other sentient beings, and you can be removed from it upon contact with antimagical artifacts.";
+        name = Tt.datum_action_cooldown_spell_caretaker.Text;
+        desc = Tt.datum_action_cooldown_spell_caretaker__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -6980,8 +6981,8 @@ public partial class datum_action_cooldown_spell_cosmic_rune
     // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:2
     public datum_action_cooldown_spell_cosmic_rune()
     {
-        name = "Cosmic Rune";
-        desc = "Creates a cosmic rune at your position, only two can exist at a time. Invoking one rune transports you to the other. Anyone with a star mark gets transported along with you.";
+        name = Tt.datum_action_cooldown_spell_cosmic_rune.Text;
+        desc = Tt.datum_action_cooldown_spell_cosmic_rune__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -7005,8 +7006,8 @@ public partial class datum_action_cooldown_spell_emp
     // tg: code/modules/spells/spell_types/self/disable_tech.dm:2
     public datum_action_cooldown_spell_emp()
     {
-        name = "Emplosion";
-        desc = "This spell causes an EMP in an area.";
+        name = Tt.datum_action_cooldown_spell_emp.Text;
+        desc = Tt.datum_action_cooldown_spell_emp__desc.Text;
         button_icon_state = "emp";
         sound = Dm.resource("sound/items/weapons/zapbang.ogg");
         school = "evocation";
@@ -7020,8 +7021,8 @@ public partial class datum_action_cooldown_spell_emp_eldritch : datum_action_coo
     // tg: code/modules/antagonists/heretic/magic/eldritch_emplosion.dm:3
     public datum_action_cooldown_spell_emp_eldritch()
     {
-        name = "Energetic Pulse";
-        desc = "A spell that causes a large EMP around you, disabling electronics.";
+        name = Tt.datum_action_cooldown_spell_emp_eldritch.Text;
+        desc = Tt.datum_action_cooldown_spell_emp_eldritch__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         school = "forbidden";
@@ -7041,8 +7042,8 @@ public partial class datum_action_cooldown_spell_emp_disable_tech : datum_action
     // tg: code/modules/spells/spell_types/self/disable_tech.dm:19
     public datum_action_cooldown_spell_emp_disable_tech()
     {
-        name = "Disable Tech";
-        desc = "This spell disables all weapons, cameras and most other technology in range.";
+        name = Tt.datum_action_cooldown_spell_emp_disable_tech.Text;
+        desc = Tt.datum_action_cooldown_spell_emp_disable_tech__desc.Text;
         sound = Dm.resource("sound/effects/magic/disable_tech.ogg");
         cooldown_time = 400;
         cooldown_reduction_per_rank = 50;
@@ -7072,8 +7073,8 @@ public partial class datum_action_cooldown_spell_list_target_telepathy
     // tg: code/modules/spells/spell_types/list_target/telepathy.dm:3
     public datum_action_cooldown_spell_list_target_telepathy()
     {
-        name = "Telepathy";
-        desc = "Telepathically transmits a message to the target.";
+        name = Tt.datum_action_cooldown_spell_list_target_telepathy.Text;
+        desc = Tt.datum_action_cooldown_spell_list_target_telepathy__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_revenant.dmi");
         button_icon_state = "r_transmit";
         spell_requirements = 16;
@@ -7089,7 +7090,7 @@ public partial class datum_action_cooldown_spell_list_target_telepathy_eldritch 
     // tg: code/modules/antagonists/heretic/magic/eldritch_telepathy.dm:3
     public datum_action_cooldown_spell_list_target_telepathy_eldritch()
     {
-        name = "Eldritch Telepathy";
+        name = Tt.datum_action_cooldown_spell_list_target_telepathy_eldritch.Text;
         school = "forbidden";
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
@@ -7105,7 +7106,7 @@ public partial class datum_action_cooldown_spell_list_target_telepathy_voidwalke
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:80
     public datum_action_cooldown_spell_list_target_telepathy_voidwalker()
     {
-        name = "Cosmic Transmit";
+        name = Tt.datum_action_cooldown_spell_list_target_telepathy_voidwalker.Text;
         background_icon_state = "bg_void";
         button_icon = Dm.resource("icons/mob/actions/actions_voidwalker.dmi");
         button_icon_state = "telepathy";
@@ -7120,7 +7121,7 @@ public partial class datum_action_cooldown_spell_list_target_telepathy_voidwalke
     // tg: code/modules/antagonists/voidwalker/voidwalker_abilities.dm:87
     public datum_action_cooldown_spell_list_target_telepathy_voidwalker_sunwalker()
     {
-        name = "Stellar Transmit";
+        name = Tt.datum_action_cooldown_spell_list_target_telepathy_voidwalker_sunwalker.Text;
         background_icon_state = "bg_star";
     }
 }
@@ -7132,7 +7133,7 @@ public partial class datum_action_cooldown_spell_list_target_telepathy_revenant
     // tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:6
     public datum_action_cooldown_spell_list_target_telepathy_revenant()
     {
-        name = "Revenant Transmit";
+        name = Tt.datum_action_cooldown_spell_list_target_telepathy_revenant.Text;
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
         telepathy_span = "revennotice";
@@ -7181,8 +7182,8 @@ public partial class datum_action_cooldown_spell_charged_beam_fire_blast
     // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:2
     public datum_action_cooldown_spell_charged_beam_fire_blast()
     {
-        name = "Volcano Blast";
-        desc = "Charge up a blast of fire that chains between nearby targets, setting them ablaze. Targets already on fire will take priority. If the target fails to catch ablaze, or extinguishes themselves before it bounces, the chain will stop.";
+        name = Tt.datum_action_cooldown_spell_charged_beam_fire_blast.Text;
+        desc = Tt.datum_action_cooldown_spell_charged_beam_fire_blast__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -7209,8 +7210,8 @@ public partial class datum_action_cooldown_spell_charged_beam_tesla
     // tg: code/modules/spells/spell_types/charged/tesla_blast.dm:2
     public datum_action_cooldown_spell_charged_beam_tesla()
     {
-        name = "Tesla Blast";
-        desc = "Charge up a tesla arc and release it at random nearby targets! You can move freely while it charges. The arc jumps between targets and can knock them down.";
+        name = Tt.datum_action_cooldown_spell_charged_beam_tesla.Text;
+        desc = Tt.datum_action_cooldown_spell_charged_beam_tesla__desc.Text;
         button_icon_state = "lightning";
         sound = Dm.resource("sound/effects/magic/lightningbolt.ogg");
         cooldown_time = 300;
@@ -7237,8 +7238,8 @@ public partial class datum_action_cooldown_spell_charged_psychic_booster
     // tg: code/modules/religion/burdened/psyker.dm:330
     public datum_action_cooldown_spell_charged_psychic_booster()
     {
-        name = "Psychic Booster";
-        desc = "Charge up your mind to shoot firearms faster and home in on your targets. Think smarter, not harder.";
+        name = Tt.datum_action_cooldown_spell_charged_psychic_booster.Text;
+        desc = Tt.datum_action_cooldown_spell_charged_psychic_booster__desc.Text;
         button_icon_state = "projectile";
         sound = Dm.resource("sound/items/weapons/gun/shotgun/rack.ogg");
         school = "psychic";
@@ -7261,8 +7262,8 @@ public partial class datum_action_cooldown_spell_realignment
     // tg: code/modules/antagonists/heretic/magic/realignment.dm:3
     public datum_action_cooldown_spell_realignment()
     {
-        name = "Realignment";
-        desc = "Realign yourself, rapidly regenerating stamina and reducing any stuns or knockdowns. You cannot attack while realigning. Can be casted multiple times in short succession, but each cast lengthens the cooldown.";
+        name = Tt.datum_action_cooldown_spell_realignment.Text;
+        desc = Tt.datum_action_cooldown_spell_realignment__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/hud/implants.dmi");
@@ -7292,8 +7293,8 @@ public partial class datum_action_cooldown_spell_basic_projectile_rust_wave : da
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:72
     public datum_action_cooldown_spell_basic_projectile_rust_wave()
     {
-        name = "Patron's Reach";
-        desc = "Channels energy into your hands to release a wave of rust.";
+        name = Tt.datum_action_cooldown_spell_basic_projectile_rust_wave.Text;
+        desc = Tt.datum_action_cooldown_spell_basic_projectile_rust_wave__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -7314,7 +7315,7 @@ public partial class datum_action_cooldown_spell_basic_projectile_rust_wave_shor
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:118
     public datum_action_cooldown_spell_basic_projectile_rust_wave_short()
     {
-        name = "Lesser Patron's Reach";
+        name = Tt.datum_action_cooldown_spell_basic_projectile_rust_wave_short.Text;
         projectile_type = typeof(obj_projectile_magic_aoe_rust_wave_short);
     }
 }
@@ -7326,8 +7327,8 @@ public partial class datum_action_cooldown_spell_basic_projectile_juggernaut
     // tg: code/modules/spells/spell_types/projectile/juggernaut.dm:2
     public datum_action_cooldown_spell_basic_projectile_juggernaut()
     {
-        name = "Gauntlet Echo";
-        desc = "Channels energy into your gauntlet - firing its essence forward in a slow moving, yet devastating, attack.";
+        name = Tt.datum_action_cooldown_spell_basic_projectile_juggernaut.Text;
+        desc = Tt.datum_action_cooldown_spell_basic_projectile_juggernaut__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
         button_icon_state = "cultfist";
         background_icon_state = "bg_demon";
@@ -7350,8 +7351,8 @@ public partial class datum_action_cooldown_spell_shadow_cloak
     // tg: code/modules/antagonists/heretic/magic/shadow_cloak.dm:2
     public datum_action_cooldown_spell_shadow_cloak()
     {
-        name = "Cloak of Shadow";
-        desc = "Completely conceals your identity, but does not make you invisible.  Can be activated early to disable it. While cloaked, you move faster, but undergo actions much slower. Taking damage while cloaked may cause it to lift suddenly, causing negative effects. ";
+        name = Tt.datum_action_cooldown_spell_shadow_cloak.Text;
+        desc = Tt.datum_action_cooldown_spell_shadow_cloak__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_minor_antag.dmi");
@@ -7379,8 +7380,8 @@ public partial class datum_action_cooldown_spell_wolves_among_sheep
     // tg: code/modules/antagonists/heretic/magic/wolves_among_sheep.dm:7
     public datum_action_cooldown_spell_wolves_among_sheep()
     {
-        name = "Wolves among Sheep";
-        desc = "Alters the fabric of reality, conjuring a magical arena unpassable to outsiders, all participants are trapped and immune to any form of crowd control or enviromental hazards; trapped participants are granted a Blade and are unable to leave or jaunt until they score a critical hit.";
+        name = Tt.datum_action_cooldown_spell_wolves_among_sheep.Text;
+        desc = Tt.datum_action_cooldown_spell_wolves_among_sheep__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = null;
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -7408,8 +7409,8 @@ public partial class datum_action_cooldown_spell_chuuni_invocations
     // tg: code/modules/antagonists/wizard/equipment/chuunibyou_spell.dm:2
     public datum_action_cooldown_spell_chuuni_invocations()
     {
-        name = "Chuuni Invocations";
-        desc = "Makes all your spells shout invocations, and the invocations become... stupid. You heal slightly after casting a spell.";
+        name = Tt.datum_action_cooldown_spell_chuuni_invocations.Text;
+        desc = Tt.datum_action_cooldown_spell_chuuni_invocations__desc.Text;
         button_icon_state = "chuuni";
         school = "forbidden";
         cooldown_time = 10;
@@ -7428,8 +7429,8 @@ public partial class datum_action_cooldown_spell_smoke : datum_action_cooldown_s
     // tg: code/modules/spells/spell_types/self/smoke.dm:3
     public datum_action_cooldown_spell_smoke()
     {
-        name = "Smoke";
-        desc = "This spell spawns a cloud of smoke at your location. People within will begin to choke and drop their items.";
+        name = Tt.datum_action_cooldown_spell_smoke.Text;
+        desc = Tt.datum_action_cooldown_spell_smoke__desc.Text;
         button_icon_state = "smoke";
         school = "conjuration";
         cooldown_time = 120;
@@ -7448,8 +7449,8 @@ public partial class datum_action_cooldown_spell_smoke_digital : datum_action_co
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:171
     public datum_action_cooldown_spell_smoke_digital()
     {
-        name = "Digi-Smoke";
-        desc = "This spell spawns a small cloud of smoke at your location.";
+        name = Tt.datum_action_cooldown_spell_smoke_digital.Text;
+        desc = Tt.datum_action_cooldown_spell_smoke_digital__desc.Text;
         school = "conjuration";
         cooldown_time = 360;
         spell_requirements = 1;
@@ -7465,8 +7466,8 @@ public partial class datum_action_cooldown_spell_smoke_lesser : datum_action_coo
     // tg: code/modules/spells/spell_types/self/smoke.dm:20
     public datum_action_cooldown_spell_smoke_lesser()
     {
-        name = "Holy Smoke";
-        desc = "This spell spawns a small cloud of smoke at your location.";
+        name = Tt.datum_action_cooldown_spell_smoke_lesser.Text;
+        desc = Tt.datum_action_cooldown_spell_smoke_lesser__desc.Text;
         school = "holy";
         cooldown_time = 360;
         smoke_type = typeof(datum_effect_system_fluid_spread_smoke);
@@ -7481,8 +7482,8 @@ public partial class datum_action_cooldown_spell_smoke_disable : datum_action_co
     // tg: code/modules/spells/spell_types/self/smoke.dm:31
     public datum_action_cooldown_spell_smoke_disable()
     {
-        name = "Paralysing Smoke";
-        desc = "This spell spawns a cloud of paralysing smoke.";
+        name = Tt.datum_action_cooldown_spell_smoke_disable.Text;
+        desc = Tt.datum_action_cooldown_spell_smoke_disable__desc.Text;
         background_icon_state = "bg_cult";
         overlay_icon_state = "bg_cult_border";
         cooldown_time = 200;
@@ -7508,8 +7509,8 @@ public partial class datum_action_cooldown_spell_stargazer_laser
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:162
     public datum_action_cooldown_spell_stargazer_laser()
     {
-        name = "Star Gaze";
-        desc = "Generates a massive death beam that eradicates everything in it's path. Has it's own gravitational pull, sucking in new victims.";
+        name = Tt.datum_action_cooldown_spell_stargazer_laser.Text;
+        desc = Tt.datum_action_cooldown_spell_stargazer_laser__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -7554,8 +7555,8 @@ public partial class datum_action_cooldown_spell_teleport_radius_turf_blink : da
     // tg: code/modules/spells/spell_types/teleport/blink.dm:2
     public datum_action_cooldown_spell_teleport_radius_turf_blink()
     {
-        name = "Blink";
-        desc = "This spell randomly teleports you a short distance.";
+        name = Tt.datum_action_cooldown_spell_teleport_radius_turf_blink.Text;
+        desc = Tt.datum_action_cooldown_spell_teleport_radius_turf_blink__desc.Text;
         button_icon_state = "blink";
         sound = Dm.resource("sound/effects/magic/blink.ogg");
         school = "translocation";
@@ -7577,7 +7578,7 @@ public partial class datum_action_cooldown_spell_teleport_radius_turf_blink_less
     // tg: code/modules/mob/living/basic/ruin_defender/wizard/wizard_spells.dm:15
     public datum_action_cooldown_spell_teleport_radius_turf_blink_lesser()
     {
-        name = "Lesser Blink";
+        name = Tt.datum_action_cooldown_spell_teleport_radius_turf_blink_lesser.Text;
         outer_tele_radius = 3;
         spell_requirements = 16;
     }
@@ -7590,8 +7591,8 @@ public partial class datum_action_cooldown_spell_teleport_radius_turf_blink_slow
     // tg: code/modules/spells/spell_types/teleport/blink.dm:22
     public datum_action_cooldown_spell_teleport_radius_turf_blink_slow()
     {
-        name = "Minor Blink";
-        desc = "This spell randomly teleports you a short distance, you're still practising doing it quickly.";
+        name = Tt.datum_action_cooldown_spell_teleport_radius_turf_blink_slow.Text;
+        desc = Tt.datum_action_cooldown_spell_teleport_radius_turf_blink_slow__desc.Text;
         cooldown_time = 80;
     }
 }
@@ -7619,8 +7620,8 @@ public partial class datum_action_cooldown_spell_teleport_area_teleport_wizard :
     // tg: code/modules/spells/spell_types/teleport/teleport.dm:3
     public datum_action_cooldown_spell_teleport_area_teleport_wizard()
     {
-        name = "Teleport";
-        desc = "This spell teleports you to an area of your selection.";
+        name = Tt.datum_action_cooldown_spell_teleport_area_teleport_wizard.Text;
+        desc = Tt.datum_action_cooldown_spell_teleport_area_teleport_wizard__desc.Text;
         button_icon_state = "teleport";
         sound = Dm.resource("sound/effects/magic/teleport_diss.ogg");
         school = "translocation";
@@ -7642,7 +7643,7 @@ public partial class datum_action_cooldown_spell_teleport_area_teleport_wizard_s
     // tg: code/modules/spells/spell_types/teleport/teleport.dm:23
     public datum_action_cooldown_spell_teleport_area_teleport_wizard_santa()
     {
-        name = "Santa Teleport";
+        name = Tt.datum_action_cooldown_spell_teleport_area_teleport_wizard_santa.Text;
         invocation = "HO HO HO!";
         spell_requirements = 0;
         antimagic_flags = 0;
@@ -7657,7 +7658,7 @@ public partial class datum_action_cooldown_spell_teleport_area_teleport_wizard_s
     // tg: code/modules/spells/spell_types/teleport/teleport.dm:33
     public datum_action_cooldown_spell_teleport_area_teleport_wizard_scroll()
     {
-        name = "Teleport (scroll)";
+        name = Tt.datum_action_cooldown_spell_teleport_area_teleport_wizard_scroll.Text;
         cooldown_time = 0;
         invocation = null;
         invocation_type = "none";
@@ -7675,8 +7676,8 @@ public partial class datum_action_cooldown_spell_forcewall
     // tg: code/modules/spells/spell_types/self/forcewall.dm:2
     public datum_action_cooldown_spell_forcewall()
     {
-        name = "Forcewall";
-        desc = "Create a magical barrier that only you can pass through.";
+        name = Tt.datum_action_cooldown_spell_forcewall.Text;
+        desc = Tt.datum_action_cooldown_spell_forcewall__desc.Text;
         button_icon_state = "shield";
         sound = Dm.resource("sound/effects/magic/forcewall.ogg");
         school = "transmutation";
@@ -7695,8 +7696,8 @@ public partial class datum_action_cooldown_spell_forcewall_psychic_wall
     // tg: code/modules/religion/burdened/psyker.dm:390
     public datum_action_cooldown_spell_forcewall_psychic_wall()
     {
-        name = "Psychic Wall";
-        desc = "Form a psychic wall, able to deflect projectiles and prevent things from going through.";
+        name = Tt.datum_action_cooldown_spell_forcewall_psychic_wall.Text;
+        desc = Tt.datum_action_cooldown_spell_forcewall_psychic_wall__desc.Text;
         school = "psychic";
         cooldown_time = 300;
         cooldown_reduction_per_rank = 0;
@@ -7715,8 +7716,8 @@ public partial class datum_action_cooldown_spell_forcewall_cult : datum_action_c
     // tg: code/modules/spells/spell_types/self/forcewall.dm:32
     public datum_action_cooldown_spell_forcewall_cult()
     {
-        name = "Shield";
-        desc = "This spell creates a temporary forcefield to shield yourself and allies from incoming fire.";
+        name = Tt.datum_action_cooldown_spell_forcewall_cult.Text;
+        desc = Tt.datum_action_cooldown_spell_forcewall_cult__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -7734,8 +7735,8 @@ public partial class datum_action_cooldown_spell_forcewall_mime : datum_action_c
     // tg: code/modules/spells/spell_types/self/forcewall.dm:46
     public datum_action_cooldown_spell_forcewall_mime()
     {
-        name = "Invisible Blockade";
-        desc = "Form an invisible three tile wide blockade.";
+        name = Tt.datum_action_cooldown_spell_forcewall_mime.Text;
+        desc = Tt.datum_action_cooldown_spell_forcewall_mime__desc.Text;
         background_icon_state = "bg_mime";
         overlay_icon_state = "bg_mime_border";
         button_icon = Dm.resource("icons/mob/actions/actions_mime.dmi");
@@ -7765,8 +7766,8 @@ public partial class datum_action_cooldown_spell_basic_heal
     // tg: code/modules/spells/spell_types/self/basic_heal.dm:3
     public datum_action_cooldown_spell_basic_heal()
     {
-        name = "Lesser Heal";
-        desc = "Heals a small amount of brute and burn damage to the caster.";
+        name = Tt.datum_action_cooldown_spell_basic_heal.Text;
+        desc = Tt.datum_action_cooldown_spell_basic_heal__desc.Text;
         sound = Dm.resource("sound/effects/magic/staff_healing.ogg");
         school = "restoration";
         cooldown_time = 100;
@@ -7784,8 +7785,8 @@ public partial class datum_action_cooldown_spell_charge
     // tg: code/modules/spells/spell_types/self/charge.dm:2
     public datum_action_cooldown_spell_charge()
     {
-        name = "Charge";
-        desc = "This spell can be used to recharge a variety of things in your hands, from magical artifacts to electrical components. A creative wizard can even use it to grant magical power to a fellow magic user.";
+        name = Tt.datum_action_cooldown_spell_charge.Text;
+        desc = Tt.datum_action_cooldown_spell_charge__desc.Text;
         button_icon_state = "charge";
         sound = Dm.resource("sound/effects/magic/charge.ogg");
         school = "transmutation";
@@ -7804,8 +7805,8 @@ public partial class datum_action_cooldown_spell_ghostliness
     // tg: code/modules/spells/spell_types/self/ghostliness.dm:2
     public datum_action_cooldown_spell_ghostliness()
     {
-        name = "Forsake Body";
-        desc = "A spell that severs your soul from your body, loosely binding it to the material plane.";
+        name = Tt.datum_action_cooldown_spell_ghostliness.Text;
+        desc = Tt.datum_action_cooldown_spell_ghostliness__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/mob.dmi");
         button_icon_state = "ghost";
         school = "necromancy";
@@ -7824,8 +7825,8 @@ public partial class datum_action_cooldown_spell_lichdom
     // tg: code/modules/spells/spell_types/self/lichdom.dm:2
     public datum_action_cooldown_spell_lichdom()
     {
-        name = "Bind Soul";
-        desc = "A spell that binds your soul to an item in your hands. Binding your soul to an item will turn you into an immortal Lich. So long as the item remains intact, you will revive from death, no matter the circumstances.";
+        name = Tt.datum_action_cooldown_spell_lichdom.Text;
+        desc = Tt.datum_action_cooldown_spell_lichdom__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_spells.dmi");
         button_icon_state = "skeleton";
         school = "necromancy";
@@ -7844,8 +7845,8 @@ public partial class datum_action_cooldown_spell_vow_of_silence
     // tg: code/modules/spells/spell_types/self/mime_vow.dm:2
     public datum_action_cooldown_spell_vow_of_silence()
     {
-        name = "Break Vow";
-        desc = "Break your vow of silence. Permanently.";
+        name = Tt.datum_action_cooldown_spell_vow_of_silence.Text;
+        desc = Tt.datum_action_cooldown_spell_vow_of_silence__desc.Text;
         background_icon_state = "bg_mime";
         overlay_icon_state = "bg_mime_border";
         button_icon = Dm.resource("icons/mob/actions/actions_mime.dmi");
@@ -7886,8 +7887,8 @@ public partial class datum_action_cooldown_spell_apply_mutations_mutate
     // tg: code/modules/spells/spell_types/self/mutate.dm:40
     public datum_action_cooldown_spell_apply_mutations_mutate()
     {
-        name = "Mutate";
-        desc = "This spell causes you to turn into a gigantic hulk and gain laser vision for a short while. Unlike the lesser nonmagical version, it works on non-humans and mantains hand dexterity as well!";
+        name = Tt.datum_action_cooldown_spell_apply_mutations_mutate.Text;
+        desc = Tt.datum_action_cooldown_spell_apply_mutations_mutate__desc.Text;
         cooldown_time = 400;
         cooldown_reduction_per_rank = 50;
         spell_max_level = 3;
@@ -7916,8 +7917,8 @@ public partial class datum_action_cooldown_spell_rod_form
     // tg: code/modules/spells/spell_types/self/rod_form.dm:5
     public datum_action_cooldown_spell_rod_form()
     {
-        name = "Rod Form";
-        desc = "Take on the form of an immovable rod, destroying all in your path. Purchasing this spell multiple times will also increase the rod's damage and travel range.";
+        name = Tt.datum_action_cooldown_spell_rod_form.Text;
+        desc = Tt.datum_action_cooldown_spell_rod_form__desc.Text;
         button_icon_state = "immrod";
         school = "transmutation";
         cooldown_time = 250;
@@ -7937,8 +7938,8 @@ public partial class datum_action_cooldown_spell_sanguine_strike
     // tg: code/modules/spells/spell_types/self/sanguine_strike.dm:8
     public datum_action_cooldown_spell_sanguine_strike()
     {
-        name = "Sanguine Strike";
-        desc = "Enchants your next weapon strike to deal more damage, heal you for damage dealt, and refill blood.";
+        name = Tt.datum_action_cooldown_spell_sanguine_strike.Text;
+        desc = Tt.datum_action_cooldown_spell_sanguine_strike__desc.Text;
         button_icon_state = "charge";
         sound = Dm.resource("sound/effects/magic/charge.ogg");
         school = "sanguine";
@@ -7959,8 +7960,8 @@ public partial class datum_action_cooldown_spell_tap
     // tg: code/modules/spells/spell_types/self/soultap.dm:11
     public datum_action_cooldown_spell_tap()
     {
-        name = "Soul Tap";
-        desc = "Fuel your spells using your own soul!";
+        name = Tt.datum_action_cooldown_spell_tap.Text;
+        desc = Tt.datum_action_cooldown_spell_tap__desc.Text;
         button_icon_state = "soultap";
         school = "necromancy";
         cooldown_time = 10;
@@ -7982,8 +7983,8 @@ public partial class datum_action_cooldown_spell_spacetime_dist
     // tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:3
     public datum_action_cooldown_spell_spacetime_dist()
     {
-        name = "Spacetime Distortion";
-        desc = "Entangle the strings of space-time in an area around you, randomizing the layout and making proper movement impossible. The strings vibrate...";
+        name = Tt.datum_action_cooldown_spell_spacetime_dist.Text;
+        desc = Tt.datum_action_cooldown_spell_spacetime_dist__desc.Text;
         sound = Dm.resource("sound/effects/magic.ogg");
         button_icon_state = "spacetime";
         school = "evocation";
@@ -8000,8 +8001,8 @@ public partial class datum_action_cooldown_spell_splattercasting
     // tg: code/modules/spells/spell_types/self/splattercasting_spell.dm:2
     public datum_action_cooldown_spell_splattercasting()
     {
-        name = "Marrabbio's Splattercasting";
-        desc = "A spell invented by a banished wizard, who obsessed over aligning the primal essences of life and magic into one. Dramatically lowers the cooldown on all spells, but each one will cost blood, as well as it naturally draining from you. You can replenish it from your victims.";
+        name = Tt.datum_action_cooldown_spell_splattercasting.Text;
+        desc = Tt.datum_action_cooldown_spell_splattercasting__desc.Text;
         button_icon_state = "splattercasting";
         school = "sanguine";
         cooldown_time = 10;
@@ -8025,8 +8026,8 @@ public partial class datum_action_cooldown_spell_timestop
     // tg: code/modules/spells/spell_types/self/stop_time.dm:2
     public datum_action_cooldown_spell_timestop()
     {
-        name = "Stop Time";
-        desc = "This spell stops time for everyone except for you, allowing you to move freely while your enemies and even projectiles are frozen.";
+        name = Tt.datum_action_cooldown_spell_timestop.Text;
+        desc = Tt.datum_action_cooldown_spell_timestop__desc.Text;
         button_icon_state = "time";
         school = "forbidden";
         cooldown_time = 500;
@@ -8045,8 +8046,8 @@ public partial class datum_action_cooldown_spell_summonitem
     // tg: code/modules/spells/spell_types/self/summonitem.dm:2
     public datum_action_cooldown_spell_summonitem()
     {
-        name = "Instant Summons";
-        desc = "This spell can be used to recall a previously marked item to your hand from anywhere in the universe.";
+        name = Tt.datum_action_cooldown_spell_summonitem.Text;
+        desc = Tt.datum_action_cooldown_spell_summonitem__desc.Text;
         button_icon_state = "summons";
         school = "transmutation";
         cooldown_time = 100;
@@ -8064,8 +8065,8 @@ public partial class datum_action_cooldown_spell_summonitem_abductor
     // tg: code/modules/spells/spell_types/self/summonitem.dm:180
     public datum_action_cooldown_spell_summonitem_abductor()
     {
-        name = "Baton Recall";
-        desc = "Activating this will trigger your baton's emergency translocation protocol, recalling it to your hand. Takes a long time for the translocation crystals to reset after use.";
+        name = Tt.datum_action_cooldown_spell_summonitem_abductor.Text;
+        desc = Tt.datum_action_cooldown_spell_summonitem_abductor__desc.Text;
         sound = Dm.resource("sound/effects/phasein.ogg");
         school = "unset";
         cooldown_time = 2100;
@@ -8087,8 +8088,8 @@ public partial class datum_action_cooldown_spell_voice_of_god
     // tg: code/modules/spells/spell_types/self/voice_of_god.dm:2
     public datum_action_cooldown_spell_voice_of_god()
     {
-        name = "Voice of God";
-        desc = "Speak with an incredibly compelling voice, forcing listeners to obey your commands.";
+        name = Tt.datum_action_cooldown_spell_voice_of_god.Text;
+        desc = Tt.datum_action_cooldown_spell_voice_of_god__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         button_icon_state = "voice_of_god";
         sound = Dm.resource("sound/effects/magic/clockwork/invoke_general.ogg");
@@ -8114,8 +8115,8 @@ public partial class datum_action_cooldown_spell_voice_of_god_clown : datum_acti
     // tg: code/modules/spells/spell_types/self/voice_of_god.dm:45
     public datum_action_cooldown_spell_voice_of_god_clown()
     {
-        name = "Voice of Clown";
-        desc = "Speak with an incredibly funny voice, startling people into obeying you for a brief moment.";
+        name = Tt.datum_action_cooldown_spell_voice_of_god_clown.Text;
+        desc = Tt.datum_action_cooldown_spell_voice_of_god_clown__desc.Text;
         sound = Dm.resource("sound/misc/scary_horn.ogg");
         cooldown_mod = 0.5f;
         power_mod = 0.1f;
@@ -8141,8 +8142,8 @@ public partial class datum_action_cooldown_spell_summon_mob
     // tg: code/modules/spells/spell_types/summon/servant.dm:3
     public datum_action_cooldown_spell_summon_mob()
     {
-        name = "Summon Servant";
-        desc = "This spell can be used to call your servant, whenever you need it.";
+        name = Tt.datum_action_cooldown_spell_summon_mob.Text;
+        desc = Tt.datum_action_cooldown_spell_summon_mob__desc.Text;
         button_icon_state = "summons";
         school = "conjuration";
         cooldown_time = 100;
@@ -8162,7 +8163,7 @@ public partial class datum_action_cooldown_spell_summon_mob_dice : datum_action_
     // tg: code/modules/spells/spell_types/summon/servant.dm:95
     public datum_action_cooldown_spell_summon_mob_dice()
     {
-        name = "Summon Dice Servant";
+        name = Tt.datum_action_cooldown_spell_summon_mob_dice.Text;
         sound = Dm.resource("sound/machines/microwave/microwave-end.ogg");
         servant_title = "Dice Servant";
     }
@@ -8186,8 +8187,8 @@ public partial class datum_action_cooldown_guardian_check_type
     // tg: code/datums/actions/mobs/guardians.dm:11
     public datum_action_cooldown_guardian_check_type()
     {
-        name = "Check Type";
-        desc = "A reminder on what your abilities are.";
+        name = Tt.datum_action_cooldown_guardian_check_type.Text;
+        desc = Tt.datum_action_cooldown_guardian_check_type__desc.Text;
         button_icon_state = "round_end";
         default_button_position = "first";
     }
@@ -8200,8 +8201,8 @@ public partial class datum_action_cooldown_guardian_communicate
     // tg: code/datums/actions/mobs/guardians.dm:22
     public datum_action_cooldown_guardian_communicate()
     {
-        name = "Communicate";
-        desc = "Communicate telepathically with your user.";
+        name = Tt.datum_action_cooldown_guardian_communicate.Text;
+        desc = Tt.datum_action_cooldown_guardian_communicate__desc.Text;
         button_icon_state = "communicate";
         default_button_position = "CENTER-2:16,SOUTH+0:5";
     }
@@ -8214,8 +8215,8 @@ public partial class datum_action_cooldown_guardian_manifest
     // tg: code/datums/actions/mobs/guardians.dm:31
     public datum_action_cooldown_guardian_manifest()
     {
-        name = "Manifest";
-        desc = "Spring forth into battle!";
+        name = Tt.datum_action_cooldown_guardian_manifest.Text;
+        desc = Tt.datum_action_cooldown_guardian_manifest__desc.Text;
         button_icon_state = "manifest";
         default_button_position = "CENTER-1:16,SOUTH+0:5";
     }
@@ -8228,8 +8229,8 @@ public partial class datum_action_cooldown_guardian_recall
     // tg: code/datums/actions/mobs/guardians.dm:40
     public datum_action_cooldown_guardian_recall()
     {
-        name = "Recall";
-        desc = "Return to your user.";
+        name = Tt.datum_action_cooldown_guardian_recall.Text;
+        desc = Tt.datum_action_cooldown_guardian_recall__desc.Text;
         button_icon_state = "recall";
         default_button_position = "CENTER+0:16,SOUTH+0:5";
     }
@@ -8242,8 +8243,8 @@ public partial class datum_action_cooldown_guardian_toggle_light
     // tg: code/datums/actions/mobs/guardians.dm:49
     public datum_action_cooldown_guardian_toggle_light()
     {
-        name = "Toggle Light";
-        desc = "Glow like star dust.";
+        name = Tt.datum_action_cooldown_guardian_toggle_light.Text;
+        desc = Tt.datum_action_cooldown_guardian_toggle_light__desc.Text;
         button_icon_state = "light";
     }
 }
@@ -8255,8 +8256,8 @@ public partial class datum_action_cooldown_guardian_toggle_mode
     // tg: code/datums/actions/mobs/guardians.dm:57
     public datum_action_cooldown_guardian_toggle_mode()
     {
-        name = "Toggle Mode";
-        desc = "Switch between ability modes.";
+        name = Tt.datum_action_cooldown_guardian_toggle_mode.Text;
+        desc = Tt.datum_action_cooldown_guardian_toggle_mode__desc.Text;
         button_icon_state = "toggle";
         default_button_position = "CENTER+1:16,SOUTH+0:5";
     }
@@ -8269,8 +8270,8 @@ public partial class datum_action_cooldown_guardian_toggle_mode_assassin
     // tg: code/datums/actions/mobs/guardians.dm:66
     public datum_action_cooldown_guardian_toggle_mode_assassin()
     {
-        name = "Toggle Stealth";
-        desc = "Enter or exit stealth.";
+        name = Tt.datum_action_cooldown_guardian_toggle_mode_assassin.Text;
+        desc = Tt.datum_action_cooldown_guardian_toggle_mode_assassin__desc.Text;
         button_icon_state = "stealth";
         transparent_when_unavailable = 1;
     }
@@ -8283,8 +8284,8 @@ public partial class datum_action_cooldown_guardian_toggle_mode_gases : datum_ac
     // tg: code/datums/actions/mobs/guardians.dm:75
     public datum_action_cooldown_guardian_toggle_mode_gases()
     {
-        name = "Toggle Gas";
-        desc = "Switch between possible gases.";
+        name = Tt.datum_action_cooldown_guardian_toggle_mode_gases.Text;
+        desc = Tt.datum_action_cooldown_guardian_toggle_mode_gases__desc.Text;
         button_icon_state = "gases";
     }
 }
@@ -8298,8 +8299,8 @@ public partial class datum_action_cooldown_open_mob_commands
     // tg: code/datums/actions/mobs/open_mob_commands.dm:2
     public datum_action_cooldown_open_mob_commands()
     {
-        name = "Command Star Gazer";
-        desc = "Open the command menu for your star gazer.";
+        name = Tt.datum_action_cooldown_open_mob_commands.Text;
+        desc = Tt.datum_action_cooldown_open_mob_commands__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -8315,7 +8316,7 @@ public partial class datum_action_cooldown_manual_heart
     // tg: code/datums/components/manual_heart.dm:165
     public datum_action_cooldown_manual_heart()
     {
-        name = "Pump your blood";
+        name = Tt.datum_action_cooldown_manual_heart.Text;
         cooldown_time = 20;
         check_flags = 0;
         button_icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
@@ -8330,8 +8331,8 @@ public partial class datum_action_cooldown_worm_contract
     // tg: code/datums/components/mob_chain.dm:209
     public datum_action_cooldown_worm_contract()
     {
-        name = "Force Contract";
-        desc = "Forces your body to contract onto a single tile.";
+        name = Tt.datum_action_cooldown_worm_contract.Text;
+        desc = Tt.datum_action_cooldown_worm_contract__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -8348,8 +8349,8 @@ public partial class datum_action_cooldown_toggle_seethrough : datum_action_cool
     // tg: code/datums/components/seethrough_mob.dm:129
     public datum_action_cooldown_toggle_seethrough()
     {
-        name = "Toggle Seethrough";
-        desc = "Allows you to see behind your massive body and click through it.";
+        name = Tt.datum_action_cooldown_toggle_seethrough.Text;
+        desc = Tt.datum_action_cooldown_toggle_seethrough__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_xeno.dmi");
         button_icon_state = "alien_sneak";
         background_icon_state = "bg_alien";
@@ -8369,8 +8370,8 @@ public partial class datum_action_cooldown_adrenaline
     // tg: code/datums/mutations/active.dm:23
     public datum_action_cooldown_adrenaline()
     {
-        name = "Adrenaline!";
-        desc = "Energize yourself, pushing your body to its limits!";
+        name = Tt.datum_action_cooldown_adrenaline.Text;
+        desc = Tt.datum_action_cooldown_adrenaline__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_genetic.dmi");
         button_icon_state = "adrenaline";
         cooldown_time = 1200;
@@ -8385,8 +8386,8 @@ public partial class datum_action_cooldown_ink_spit
     // tg: code/game/machinery/dna_infuser/infuser_actions.dm:3
     public datum_action_cooldown_ink_spit()
     {
-        name = "Spit Ink";
-        desc = "Spits ink at someone, blinding them temporarily.";
+        name = Tt.datum_action_cooldown_ink_spit.Text;
+        desc = Tt.datum_action_cooldown_ink_spit__desc.Text;
         button_icon = Dm.resource("icons/hud/radial_fishing.dmi");
         button_icon_state = "oil";
         base_background_icon_state = "bg_default";
@@ -8408,8 +8409,8 @@ public partial class datum_action_cooldown_hivehead_spawn_minions
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:670
     public datum_action_cooldown_hivehead_spawn_minions()
     {
-        name = "Release Bees";
-        desc = "Release a group of bees to attack all other lifeforms.";
+        name = Tt.datum_action_cooldown_hivehead_spawn_minions.Text;
+        desc = Tt.datum_action_cooldown_hivehead_spawn_minions__desc.Text;
         background_icon_state = "bg_demon";
         overlay_icon_state = "bg_demon_border";
         button_icon = Dm.resource("icons/mob/simple/bees.dmi");
@@ -8425,8 +8426,8 @@ public partial class datum_action_cooldown_hivehead_spawn_minions_legion
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:720
     public datum_action_cooldown_hivehead_spawn_minions_legion()
     {
-        name = "Release Legion";
-        desc = "Release a group of legion to attack all other lifeforms.";
+        name = Tt.datum_action_cooldown_hivehead_spawn_minions_legion.Text;
+        desc = Tt.datum_action_cooldown_hivehead_spawn_minions_legion__desc.Text;
         button_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         button_icon_state = "legion_head";
         cooldown_time = 150;
@@ -8447,8 +8448,8 @@ public partial class datum_action_cooldown_track_target
     // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:69
     public datum_action_cooldown_track_target()
     {
-        name = "Living Heartbeat";
-        desc = "LMB: Chose one of your sacrifice targets to track. RMB: Repeats last target you chose to track.";
+        name = Tt.datum_action_cooldown_track_target.Text;
+        desc = Tt.datum_action_cooldown_track_target__desc.Text;
         check_flags = 8;
         background_icon_state = "bg_heretic";
         button_icon = Dm.resource("icons/obj/antags/eldritch.dmi");
@@ -8464,8 +8465,8 @@ public partial class datum_action_cooldown_lunatic_track
     // tg: code/modules/antagonists/heretic/magic/lunatic_track.dm:2
     public datum_action_cooldown_lunatic_track()
     {
-        name = "Moonlight Echo";
-        desc = "Track your ringleader.";
+        name = Tt.datum_action_cooldown_lunatic_track.Text;
+        desc = Tt.datum_action_cooldown_lunatic_track__desc.Text;
         check_flags = 8;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
@@ -8490,8 +8491,8 @@ public partial class datum_action_cooldown_grand_ritual
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:24
     public datum_action_cooldown_grand_ritual()
     {
-        name = "Grand Ritual";
-        desc = "Provides direction to a nexus of power, then draws a rune in that location for completing the Grand Ritual. The ritual process will take longer each time it is completed.";
+        name = Tt.datum_action_cooldown_grand_ritual.Text;
+        desc = Tt.datum_action_cooldown_grand_ritual__desc.Text;
         check_flags = 25;
         background_icon_state = "bg_spell";
         button_icon = Dm.resource("icons/mob/actions/actions_cult.dmi");
@@ -8507,8 +8508,8 @@ public partial class datum_action_cooldown_fishing_tip
     // tg: code/modules/library/skill_learning/generic_skillchips/misc.dm:146
     public datum_action_cooldown_fishing_tip()
     {
-        name = "Dispense Fishing Tip";
-        desc = "Recall a pearl of wisdom about fishing.";
+        name = Tt.datum_action_cooldown_fishing_tip.Text;
+        desc = Tt.datum_action_cooldown_fishing_tip__desc.Text;
         button_icon = Dm.resource("icons/hud/radial_fishing.dmi");
         button_icon_state = "river";
         background_icon_state = "bg_default";
@@ -8537,8 +8538,8 @@ public partial class datum_action_cooldown_monster_core_action_exhale_brimdust :
     // tg: code/modules/mining/equipment/monster_organs/brimdust_sac.dm:252
     public datum_action_cooldown_monster_core_action_exhale_brimdust()
     {
-        name = "Exhale Brimdust";
-        desc = "Cough out a choking cloud of explosive brimdust to coat those nearby.";
+        name = Tt.datum_action_cooldown_monster_core_action_exhale_brimdust.Text;
+        desc = Tt.datum_action_cooldown_monster_core_action_exhale_brimdust__desc.Text;
         button_icon_state = "brim_sac_stable";
         cooldown_time = 900;
     }
@@ -8551,8 +8552,8 @@ public partial class datum_action_cooldown_monster_core_action_regenerative_core
     // tg: code/modules/mining/equipment/monster_organs/regenerative_core.dm:59
     public datum_action_cooldown_monster_core_action_regenerative_core()
     {
-        name = "Regenerate";
-        desc = "Fully regenerate your body, consuming your regenerative core in the process. This process will trigger automatically if you are badly wounded.";
+        name = Tt.datum_action_cooldown_monster_core_action_regenerative_core.Text;
+        desc = Tt.datum_action_cooldown_monster_core_action_regenerative_core__desc.Text;
         button_icon_state = "legion_core_stable";
     }
 }
@@ -8564,8 +8565,8 @@ public partial class datum_action_cooldown_monster_core_action_adrenal_boost : d
     // tg: code/modules/mining/equipment/monster_organs/rush_gland.dm:117
     public datum_action_cooldown_monster_core_action_adrenal_boost()
     {
-        name = "Adrenal Boost";
-        desc = "Pump your rush gland to give yourself a boost of speed. Impacts with objects can be dangerous under atmospheric pressure.";
+        name = Tt.datum_action_cooldown_monster_core_action_adrenal_boost.Text;
+        desc = Tt.datum_action_cooldown_monster_core_action_adrenal_boost__desc.Text;
         button_icon_state = "lobster_gland_stable";
         cooldown_time = 1800;
     }
@@ -8578,8 +8579,8 @@ public partial class datum_action_cooldown_dagger_swing
     // tg: code/modules/mining/lavaland/cain_and_abel/dagger_abilities.dm:2
     public datum_action_cooldown_dagger_swing()
     {
-        name = "Dagger swing";
-        desc = "Swing your daggers around.";
+        name = Tt.datum_action_cooldown_dagger_swing.Text;
+        desc = Tt.datum_action_cooldown_dagger_swing__desc.Text;
         button_icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         button_icon_state = "cain_and_abel";
         background_icon_state = "bg_default";
@@ -8596,8 +8597,8 @@ public partial class datum_action_cooldown_regurgitate
     // tg: code/modules/mob/living/basic/clown/clown.dm:493
     public datum_action_cooldown_regurgitate()
     {
-        name = "Regurgitate";
-        desc = "Regurgitates a single item from the depths of your pouch.";
+        name = Tt.datum_action_cooldown_regurgitate.Text;
+        desc = Tt.datum_action_cooldown_regurgitate__desc.Text;
         background_icon_state = "bg_changeling";
         overlay_icon_state = "bg_changeling_border";
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
@@ -8617,8 +8618,8 @@ public partial class datum_action_cooldown_rustle
     // tg: code/modules/mob/living/basic/clown/clown.dm:585
     public datum_action_cooldown_rustle()
     {
-        name = "Rustle";
-        desc = "Shake loose a few banana peels.";
+        name = Tt.datum_action_cooldown_rustle.Text;
+        desc = Tt.datum_action_cooldown_rustle__desc.Text;
         cooldown_time = 80;
         button_icon_state = "rustle";
         button_icon = Dm.resource("icons/mob/actions/actions_clown.dmi");
@@ -8636,8 +8637,8 @@ public partial class datum_action_cooldown_exquisite_bunch
     // tg: code/modules/mob/living/basic/clown/clown.dm:616
     public datum_action_cooldown_exquisite_bunch()
     {
-        name = "Exquisite Bunch";
-        desc = "Pluck your finest bunch of bananas from your head. This bunch is especially nutrious to monkeykind. A gentle tap will trigger an explosive ripening process.";
+        name = Tt.datum_action_cooldown_exquisite_bunch.Text;
+        desc = Tt.datum_action_cooldown_exquisite_bunch__desc.Text;
         button_icon = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         cooldown_time = 600;
         button_icon_state = "banana_bunch";
@@ -8653,8 +8654,8 @@ public partial class datum_action_cooldown_tentacle_slap
     // tg: code/modules/mob/living/basic/cytology/vatbeast.dm:77
     public datum_action_cooldown_tentacle_slap()
     {
-        name = "Tentacle slap";
-        desc = "Slap a creature with your tentacles.";
+        name = Tt.datum_action_cooldown_tentacle_slap.Text;
+        desc = Tt.datum_action_cooldown_tentacle_slap__desc.Text;
         background_icon_state = "bg_revenant";
         overlay_icon_state = "bg_revenant_border";
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
@@ -8673,8 +8674,8 @@ public partial class datum_action_cooldown_recall_stargazer
     // tg: code/modules/mob/living/basic/heretic/star_gazer.dm:143
     public datum_action_cooldown_recall_stargazer()
     {
-        name = "Seek master";
-        desc = "Teleports you to your master";
+        name = Tt.datum_action_cooldown_recall_stargazer.Text;
+        desc = Tt.datum_action_cooldown_recall_stargazer__desc.Text;
         background_icon_state = "bg_heretic";
         overlay_icon_state = "bg_heretic_border";
         button_icon = Dm.resource("icons/mob/actions/actions_ecult.dmi");
@@ -8691,8 +8692,8 @@ public partial class datum_action_cooldown_fugu_expand
     // tg: code/modules/mob/living/basic/space_fauna/wumborian_fugu/inflation.dm:7
     public datum_action_cooldown_fugu_expand()
     {
-        name = "Inflate";
-        desc = "Temporarily increases your size, making you significantly more dangerous and durable!";
+        name = Tt.datum_action_cooldown_fugu_expand.Text;
+        desc = Tt.datum_action_cooldown_fugu_expand__desc.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_animal.dmi");
         button_icon_state = "expand";
         background_icon_state = "bg_fugu";
@@ -8710,7 +8711,7 @@ public partial class datum_action_cooldown_alien
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:10
     public datum_action_cooldown_alien()
     {
-        name = "Alien Power";
+        name = Tt.datum_action_cooldown_alien.Text;
         background_icon_state = "bg_alien";
         overlay_icon_state = "bg_alien_border";
         button_icon = Dm.resource("icons/mob/actions/actions_xeno.dmi");
@@ -8733,8 +8734,8 @@ public partial class datum_action_cooldown_alien_make_structure_plant_weeds
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:106
     public datum_action_cooldown_alien_make_structure_plant_weeds()
     {
-        name = "Plant Weeds";
-        desc = "Plants some alien weeds.";
+        name = Tt.datum_action_cooldown_alien_make_structure_plant_weeds.Text;
+        desc = Tt.datum_action_cooldown_alien_make_structure_plant_weeds__desc.Text;
         button_icon_state = "alien_plant";
         plasma_cost = 50;
         made_structure_type = typeof(obj_structure_alien_weeds_node);
@@ -8748,8 +8749,8 @@ public partial class datum_action_cooldown_alien_make_structure_resin
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:307
     public datum_action_cooldown_alien_make_structure_resin()
     {
-        name = "Secrete Resin";
-        desc = "Secrete tough malleable resin.";
+        name = Tt.datum_action_cooldown_alien_make_structure_resin.Text;
+        desc = Tt.datum_action_cooldown_alien_make_structure_resin__desc.Text;
         button_icon_state = "alien_resin";
         plasma_cost = 55;
     }
@@ -8762,8 +8763,8 @@ public partial class datum_action_cooldown_alien_make_structure_lay_egg
     // tg: code/modules/mob/living/carbon/alien/adult/queen.dm:96
     public datum_action_cooldown_alien_make_structure_lay_egg()
     {
-        name = "Lay Egg";
-        desc = "Lay an egg to produce huggers to impregnate prey with.";
+        name = Tt.datum_action_cooldown_alien_make_structure_lay_egg.Text;
+        desc = Tt.datum_action_cooldown_alien_make_structure_lay_egg__desc.Text;
         button_icon_state = "alien_egg";
         plasma_cost = 75;
         made_structure_type = typeof(obj_structure_alien_egg);
@@ -8777,8 +8778,8 @@ public partial class datum_action_cooldown_alien_whisper
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:117
     public datum_action_cooldown_alien_whisper()
     {
-        name = "Whisper";
-        desc = "Whisper to someone.";
+        name = Tt.datum_action_cooldown_alien_whisper.Text;
+        desc = Tt.datum_action_cooldown_alien_whisper__desc.Text;
         button_icon_state = "alien_whisper";
         plasma_cost = 10;
     }
@@ -8791,8 +8792,8 @@ public partial class datum_action_cooldown_alien_transfer
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:155
     public datum_action_cooldown_alien_transfer()
     {
-        name = "Transfer Plasma";
-        desc = "Transfer Plasma to another alien.";
+        name = Tt.datum_action_cooldown_alien_transfer.Text;
+        desc = Tt.datum_action_cooldown_alien_transfer__desc.Text;
         plasma_cost = 0;
         button_icon_state = "alien_transfer";
     }
@@ -8820,8 +8821,8 @@ public partial class datum_action_cooldown_alien_acid_corrosion
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:196
     public datum_action_cooldown_alien_acid_corrosion()
     {
-        name = "Corrosive Acid";
-        desc = "Drench an object in acid, destroying it over time.";
+        name = Tt.datum_action_cooldown_alien_acid_corrosion.Text;
+        desc = Tt.datum_action_cooldown_alien_acid_corrosion__desc.Text;
         button_icon_state = "alien_acid";
         plasma_cost = 200;
     }
@@ -8834,8 +8835,8 @@ public partial class datum_action_cooldown_alien_acid_neurotoxin
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:245
     public datum_action_cooldown_alien_acid_neurotoxin()
     {
-        name = "Spit Neurotoxin";
-        desc = "Spits neurotoxin at someone, dealing large amounts of stamina damage.";
+        name = Tt.datum_action_cooldown_alien_acid_neurotoxin.Text;
+        desc = Tt.datum_action_cooldown_alien_acid_neurotoxin__desc.Text;
         button_icon_state = "alien_neurotoxin_0";
         plasma_cost = 50;
     }
@@ -8852,8 +8853,8 @@ public partial class datum_action_cooldown_alien_regurgitate
     // tg: code/modules/mob/living/carbon/alien/adult/alien_powers.dm:355
     public datum_action_cooldown_alien_regurgitate()
     {
-        name = "Regurgitate";
-        desc = "Empties the contents of your stomach.";
+        name = Tt.datum_action_cooldown_alien_regurgitate.Text;
+        desc = Tt.datum_action_cooldown_alien_regurgitate__desc.Text;
         button_icon_state = "alien_barf";
     }
 }
@@ -8867,8 +8868,8 @@ public partial class datum_action_cooldown_alien_promote
     // tg: code/modules/mob/living/carbon/alien/adult/queen.dm:108
     public datum_action_cooldown_alien_promote()
     {
-        name = "Create Royal Parasite";
-        desc = "Produce a royal parasite to grant one of your children the honor of being your Praetorian.";
+        name = Tt.datum_action_cooldown_alien_promote.Text;
+        desc = Tt.datum_action_cooldown_alien_promote__desc.Text;
         button_icon_state = "alien_queen_promote";
     }
 }
@@ -8880,8 +8881,8 @@ public partial class datum_action_cooldown_alien_evolve_to_praetorian
     // tg: code/modules/mob/living/carbon/alien/adult/caste/drone.dm:27
     public datum_action_cooldown_alien_evolve_to_praetorian()
     {
-        name = "Evolve to Praetorian";
-        desc = "Praetorian";
+        name = Tt.datum_action_cooldown_alien_evolve_to_praetorian.Text;
+        desc = Tt.datum_action_cooldown_alien_evolve_to_praetorian__desc.Text;
         button_icon_state = "alien_evolve_drone";
         plasma_cost = 500;
     }
@@ -8894,8 +8895,8 @@ public partial class datum_action_cooldown_alien_evolve_to_queen
     // tg: code/modules/mob/living/carbon/alien/adult/caste/praetorian.dm:37
     public datum_action_cooldown_alien_evolve_to_queen()
     {
-        name = "Evolve";
-        desc = "Produce an internal egg sac capable of spawning children. Only one queen can exist at a time.";
+        name = Tt.datum_action_cooldown_alien_evolve_to_queen.Text;
+        desc = Tt.datum_action_cooldown_alien_evolve_to_queen__desc.Text;
         button_icon_state = "alien_evolve_praetorian";
         plasma_cost = 500;
     }
@@ -8910,8 +8911,8 @@ public partial class datum_action_cooldown_alien_hide
     // tg: code/modules/mob/living/carbon/alien/larva/powers.dm:2
     public datum_action_cooldown_alien_hide()
     {
-        name = "Hide";
-        desc = "Allows you to hide beneath tables and certain objects.";
+        name = Tt.datum_action_cooldown_alien_hide.Text;
+        desc = Tt.datum_action_cooldown_alien_hide__desc.Text;
         button_icon_state = "alien_hide";
         plasma_cost = 0;
     }
@@ -8924,8 +8925,8 @@ public partial class datum_action_cooldown_alien_larva_evolve
     // tg: code/modules/mob/living/carbon/alien/larva/powers.dm:29
     public datum_action_cooldown_alien_larva_evolve()
     {
-        name = "Evolve";
-        desc = "Evolve into a higher alien caste.";
+        name = Tt.datum_action_cooldown_alien_larva_evolve.Text;
+        desc = Tt.datum_action_cooldown_alien_larva_evolve__desc.Text;
         button_icon_state = "alien_evolve_larva";
         transparent_when_unavailable = 0;
         plasma_cost = 0;
@@ -8939,7 +8940,7 @@ public partial class datum_action_cooldown_borg_meson
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:421
     public datum_action_cooldown_borg_meson()
     {
-        name = "Toggle Meson Vision";
+        name = Tt.datum_action_cooldown_borg_meson.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_mecha.dmi");
         button_icon_state = "meson";
     }
@@ -8952,7 +8953,7 @@ public partial class datum_action_cooldown_borg_thermal
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1020
     public datum_action_cooldown_borg_thermal()
     {
-        name = "Toggle Thermal Night Vision";
+        name = Tt.datum_action_cooldown_borg_thermal.Text;
         button_icon = Dm.resource("icons/mob/actions/actions_mecha.dmi");
         button_icon_state = "thermal";
     }
@@ -8969,8 +8970,8 @@ public partial class datum_action_cooldown_bot_announcement
     // tg: code/modules/mob/living/simple_animal/bot/bot_announcement.dm:3
     public datum_action_cooldown_bot_announcement()
     {
-        name = "Make automated announcement";
-        desc = "Play a prerecorded message for the benefit of those around you.";
+        name = Tt.datum_action_cooldown_bot_announcement.Text;
+        desc = Tt.datum_action_cooldown_bot_announcement__desc.Text;
         background_icon_state = "bg_tech_blue";
         overlay_icon_state = "bg_tech_blue_border";
         button_icon = Dm.resource("icons/obj/machines/wallmounts.dmi");
@@ -9005,7 +9006,7 @@ public partial class datum_action_cooldown_bot_announcement_shortcut
     // tg: code/modules/mob/living/simple_animal/bot/bot_announcement.dm:173
     public datum_action_cooldown_bot_announcement_shortcut()
     {
-        desc = "Play a prerecorded message for the benefit of those around you.";
+        desc = Tt.datum_action_cooldown_bot_announcement_shortcut__desc.Text;
         shared_cooldown = 8;
         background_icon_state = "bg_tech_blue";
         overlay_icon_state = "bg_tech_blue_border";
@@ -9024,8 +9025,8 @@ public partial class datum_action_cooldown_metabolicboost
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:144
     public datum_action_cooldown_metabolicboost()
     {
-        name = "Metabolic boost";
-        desc = "Gain a temporary speed boost. Costs 10 nutrition and slowly raises your temperature";
+        name = Tt.datum_action_cooldown_metabolicboost.Text;
+        desc = Tt.datum_action_cooldown_metabolicboost__desc.Text;
         background_icon_state = "bg_hive";
         overlay_icon_state = "bg_hive_border";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -9042,8 +9043,8 @@ public partial class datum_action_cooldown_globules
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:324
     public datum_action_cooldown_globules()
     {
-        name = "Fire Mending globule";
-        desc = "Fires a mending globule at someone, healing a specific limb of theirs. Costs 5 nutrition.";
+        name = Tt.datum_action_cooldown_globules.Text;
+        desc = Tt.datum_action_cooldown_globules__desc.Text;
         background_icon_state = "bg_hive";
         overlay_icon_state = "bg_hive_border";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -9061,8 +9062,8 @@ public partial class datum_action_cooldown_gel_cocoon
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:423
     public datum_action_cooldown_gel_cocoon()
     {
-        name = "Gel Cocoon";
-        desc = "Puts a mob inside of a cocoon, allowing it to slowly heal. Costs 30 nutrition.";
+        name = Tt.datum_action_cooldown_gel_cocoon.Text;
+        desc = Tt.datum_action_cooldown_gel_cocoon__desc.Text;
         background_icon_state = "bg_hive";
         overlay_icon_state = "bg_hive_border";
         button_icon = Dm.resource("icons/mob/actions/actions_slime.dmi");
@@ -9083,8 +9084,8 @@ public partial class datum_action_cooldown_internal_smelting
     // tg: code/modules/surgery/organs/internal/appendix/appendix_golem.dm:39
     public datum_action_cooldown_internal_smelting()
     {
-        name = "Internal Forge";
-        desc = "While stood in lava you can use your internal forge to smelt ores into processed bars.";
+        name = Tt.datum_action_cooldown_internal_smelting.Text;
+        desc = Tt.datum_action_cooldown_internal_smelting__desc.Text;
         button_icon = Dm.resource("icons/obj/stack_objects.dmi");
         button_icon_state = "sheet-adamantine_2";
         check_flags = 29;
@@ -9098,8 +9099,8 @@ public partial class datum_action_cooldown_golem_ore_sight
     // tg: code/modules/surgery/organs/internal/eyes/eyes_species.dm:42
     public datum_action_cooldown_golem_ore_sight()
     {
-        name = "Ore Resonance";
-        desc = "Causes nearby ores to vibrate, revealing their location.";
+        name = Tt.datum_action_cooldown_golem_ore_sight.Text;
+        desc = Tt.datum_action_cooldown_golem_ore_sight__desc.Text;
         button_icon = Dm.resource("icons/obj/devices/scanner.dmi");
         button_icon_state = "manual_mining";
         check_flags = 8;
@@ -9116,8 +9117,8 @@ public partial class datum_action_cooldown_turn_to_statue
     // tg: code/modules/surgery/organs/internal/tongue/_tongue.dm:230
     public datum_action_cooldown_turn_to_statue()
     {
-        name = "Become Statue";
-        desc = "Become an elegant silver statue. Its durability and yours are directly tied together, so make sure you're careful.";
+        name = Tt.datum_action_cooldown_turn_to_statue.Text;
+        desc = Tt.datum_action_cooldown_turn_to_statue__desc.Text;
         button_icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
         button_icon_state = "silvertongue";
         cooldown_time = 100;

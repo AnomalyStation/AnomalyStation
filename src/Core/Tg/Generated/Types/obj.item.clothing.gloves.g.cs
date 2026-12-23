@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_clothing_gloves;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_clothing_gloves
     // tg: code/modules/clothing/gloves/_gloves.dm:2
     public obj_item_clothing_gloves()
     {
-        name = "gloves";
+        name = Tt.obj_item_clothing_gloves.Text;
         gender = "plural";
         w_class = 2;
         icon = Dm.resource("icons/obj/clothing/gloves.dmi");
@@ -75,8 +76,8 @@ public partial class obj_item_clothing_gloves_kaza_ruk_sec
     // tg: code/datums/martial/kaza_ruk.dm:304
     public obj_item_clothing_gloves_kaza_ruk_sec()
     {
-        name = "kaza ruk gloves";
-        desc = "These gloves seem to guide you through a non-lizardperson friendly variant of the Tiziran martial art, Kaza Ruk. You're not entirely sure how they do that. Probably nanites.";
+        name = Tt.obj_item_clothing_gloves_kaza_ruk_sec.Text;
+        desc = Tt.obj_item_clothing_gloves_kaza_ruk_sec__desc.Text;
         icon_state = "fightgloves";
         greyscale_colors = "#c41e0d";
         cold_protection = 1536;
@@ -94,8 +95,8 @@ public partial class obj_item_clothing_gloves_kaza_ruk_combatglovesplus : obj_it
     // tg: code/datums/martial/kaza_ruk.dm:319
     public obj_item_clothing_gloves_kaza_ruk_combatglovesplus()
     {
-        name = "combat gloves plus";
-        desc = "These tactical gloves are fireproof and electrically insulated. These gloves seem to guide you through a non-lizardperson friendly variant of the Tiziran martial art, Kaza Ruk.";
+        name = Tt.obj_item_clothing_gloves_kaza_ruk_combatglovesplus.Text;
+        desc = Tt.obj_item_clothing_gloves_kaza_ruk_combatglovesplus__desc.Text;
         icon_state = "black";
         greyscale_colors = "#2f2e31";
         siemens_coefficient = 0;
@@ -116,8 +117,8 @@ public partial class obj_item_clothing_gloves_the_sleeping_carp
     // tg: code/datums/martial/sleeping_carp.dm:476
     public obj_item_clothing_gloves_the_sleeping_carp()
     {
-        name = "carp gloves";
-        desc = "These gloves are capable of making people use The Sleeping Carp.";
+        name = Tt.obj_item_clothing_gloves_the_sleeping_carp.Text;
+        desc = Tt.obj_item_clothing_gloves_the_sleeping_carp__desc.Text;
         icon_state = "black";
         greyscale_colors = "#000000";
         cold_protection = 1536;
@@ -148,8 +149,8 @@ public partial class obj_item_clothing_gloves_color_yellow
     // tg: code/modules/clothing/gloves/insulated.dm:7
     public obj_item_clothing_gloves_color_yellow()
     {
-        desc = "These gloves provide protection against electric shock.";
-        name = "insulated gloves";
+        desc = Tt.obj_item_clothing_gloves_color_yellow__desc.Text;
+        name = Tt.obj_item_clothing_gloves_color_yellow.Text;
         icon_state = "yellow";
         inhand_icon_state = "ygloves";
         siemens_coefficient = 0;
@@ -169,8 +170,8 @@ public partial class obj_item_clothing_gloves_color_yellow_heavy : obj_item_clot
     // tg: code/modules/clothing/gloves/insulated.dm:38
     public obj_item_clothing_gloves_color_yellow_heavy()
     {
-        name = "ceramic-lined insulated gloves";
-        desc = "A cheaper make of the standard insulated gloves, using internal ceramic lining to make up for the sub-par rubber material. The extra weight makes them more bulky to use.";
+        name = Tt.obj_item_clothing_gloves_color_yellow_heavy.Text;
+        desc = Tt.obj_item_clothing_gloves_color_yellow_heavy__desc.Text;
         slowdown = 1;
         w_class = 3;
     }
@@ -185,8 +186,8 @@ public partial class obj_item_clothing_gloves_color_yellow_sprayon
     // tg: code/modules/clothing/gloves/insulated.dm:65
     public obj_item_clothing_gloves_color_yellow_sprayon()
     {
-        desc = "How're you gonna get 'em off, nerd?";
-        name = "spray-on insulated gloves";
+        desc = Tt.obj_item_clothing_gloves_color_yellow_sprayon__desc.Text;
+        name = Tt.obj_item_clothing_gloves_color_yellow_sprayon.Text;
         icon_state = "sprayon";
         inhand_icon_state = null;
         item_flags = 524320;
@@ -209,8 +210,8 @@ public partial class obj_item_clothing_gloves_color_black
     // tg: code/modules/clothing/gloves/color.dm:2
     public obj_item_clothing_gloves_color_black()
     {
-        desc = "These gloves are fire-resistant.";
-        name = "black gloves";
+        desc = Tt.obj_item_clothing_gloves_color_black__desc.Text;
+        name = Tt.obj_item_clothing_gloves_color_black.Text;
         icon_state = "black";
         greyscale_colors = "#2f2e31";
         cold_protection = 1536;
@@ -229,8 +230,8 @@ public partial class obj_item_clothing_gloves_color_black_security : obj_item_cl
     // tg: code/modules/clothing/gloves/color.dm:23
     public obj_item_clothing_gloves_color_black_security()
     {
-        name = "security gloves";
-        desc = "These security gloves come with microchips that help the user quickly restrain suspects.";
+        name = Tt.obj_item_clothing_gloves_color_black_security.Text;
+        desc = Tt.obj_item_clothing_gloves_color_black_security__desc.Text;
         icon_state = "sec";
     }
 
@@ -260,8 +261,8 @@ public partial class obj_item_clothing_gloves_color_orange : obj_item_clothing_g
     // tg: code/modules/clothing/gloves/color.dm:55
     public obj_item_clothing_gloves_color_orange()
     {
-        name = "orange gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_orange.Text;
+        desc = Tt.obj_item_clothing_gloves_color_orange__desc.Text;
         icon_state = "orange";
         greyscale_colors = "#FF9300";
     }
@@ -274,8 +275,8 @@ public partial class obj_item_clothing_gloves_color_red : obj_item_clothing_glov
     // tg: code/modules/clothing/gloves/color.dm:61
     public obj_item_clothing_gloves_color_red()
     {
-        name = "red gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_red.Text;
+        desc = Tt.obj_item_clothing_gloves_color_red__desc.Text;
         icon_state = "red";
         greyscale_colors = "#DA0000";
     }
@@ -288,8 +289,8 @@ public partial class obj_item_clothing_gloves_color_red_insulated : obj_item_clo
     // tg: code/modules/clothing/gloves/color.dm:67
     public obj_item_clothing_gloves_color_red_insulated()
     {
-        name = "insulated gloves";
-        desc = "These gloves provide protection against electric shock.";
+        name = Tt.obj_item_clothing_gloves_color_red_insulated.Text;
+        desc = Tt.obj_item_clothing_gloves_color_red_insulated__desc.Text;
         siemens_coefficient = 0;
         armor_type = typeof(datum_armor_red_insulated);
         resistance_flags = 0;
@@ -303,8 +304,8 @@ public partial class obj_item_clothing_gloves_color_rainbow : obj_item_clothing_
     // tg: code/modules/clothing/gloves/color.dm:77
     public obj_item_clothing_gloves_color_rainbow()
     {
-        name = "rainbow gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_rainbow.Text;
+        desc = Tt.obj_item_clothing_gloves_color_rainbow__desc.Text;
         icon_state = "rainbow";
         inhand_icon_state = "rainbow_gloves";
         greyscale_colors = null;
@@ -318,8 +319,8 @@ public partial class obj_item_clothing_gloves_color_blue : obj_item_clothing_glo
     // tg: code/modules/clothing/gloves/color.dm:84
     public obj_item_clothing_gloves_color_blue()
     {
-        name = "blue gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_blue.Text;
+        desc = Tt.obj_item_clothing_gloves_color_blue__desc.Text;
         icon_state = "blue";
         greyscale_colors = "#00B7EF";
     }
@@ -332,8 +333,8 @@ public partial class obj_item_clothing_gloves_color_purple : obj_item_clothing_g
     // tg: code/modules/clothing/gloves/color.dm:90
     public obj_item_clothing_gloves_color_purple()
     {
-        name = "purple gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_purple.Text;
+        desc = Tt.obj_item_clothing_gloves_color_purple__desc.Text;
         icon_state = "purple";
         greyscale_colors = "#cc33ff";
     }
@@ -346,8 +347,8 @@ public partial class obj_item_clothing_gloves_color_green : obj_item_clothing_gl
     // tg: code/modules/clothing/gloves/color.dm:96
     public obj_item_clothing_gloves_color_green()
     {
-        name = "green gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_green.Text;
+        desc = Tt.obj_item_clothing_gloves_color_green__desc.Text;
         icon_state = "green";
         greyscale_colors = "#A8E61D";
     }
@@ -360,8 +361,8 @@ public partial class obj_item_clothing_gloves_color_grey : obj_item_clothing_glo
     // tg: code/modules/clothing/gloves/color.dm:102
     public obj_item_clothing_gloves_color_grey()
     {
-        name = "grey gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_grey.Text;
+        desc = Tt.obj_item_clothing_gloves_color_grey__desc.Text;
         icon_state = "gray";
         greyscale_colors = "#999999";
     }
@@ -374,8 +375,8 @@ public partial class obj_item_clothing_gloves_color_grey_protects_cold : obj_ite
     // tg: code/modules/clothing/gloves/color.dm:109
     public obj_item_clothing_gloves_color_grey_protects_cold()
     {
-        name = Dm.text("\\proper Endotherm gloves");
-        desc = "A pair of thick grey gloves, lined to protect the wearer from freezing cold.";
+        name = Tt.obj_item_clothing_gloves_color_grey_protects_cold.Text;
+        desc = Tt.obj_item_clothing_gloves_color_grey_protects_cold__desc.Text;
         w_class = 3;
         cold_protection = 1536;
         min_cold_protection_temperature = 2;
@@ -391,8 +392,8 @@ public partial class obj_item_clothing_gloves_color_light_brown : obj_item_cloth
     // tg: code/modules/clothing/gloves/color.dm:118
     public obj_item_clothing_gloves_color_light_brown()
     {
-        name = "light brown gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_light_brown.Text;
+        desc = Tt.obj_item_clothing_gloves_color_light_brown__desc.Text;
         icon_state = "lightbrown";
         greyscale_colors = "#c09f72";
     }
@@ -405,8 +406,8 @@ public partial class obj_item_clothing_gloves_color_brown : obj_item_clothing_gl
     // tg: code/modules/clothing/gloves/color.dm:124
     public obj_item_clothing_gloves_color_brown()
     {
-        name = "brown gloves";
-        desc = "A pair of gloves, they don't look special in any way.";
+        name = Tt.obj_item_clothing_gloves_color_brown.Text;
+        desc = Tt.obj_item_clothing_gloves_color_brown__desc.Text;
         icon_state = "brown";
         greyscale_colors = "#83613d";
     }
@@ -419,8 +420,8 @@ public partial class obj_item_clothing_gloves_color_white : obj_item_clothing_gl
     // tg: code/modules/clothing/gloves/color.dm:130
     public obj_item_clothing_gloves_color_white()
     {
-        name = "white gloves";
-        desc = "These look pretty fancy.";
+        name = Tt.obj_item_clothing_gloves_color_white.Text;
+        desc = Tt.obj_item_clothing_gloves_color_white__desc.Text;
         icon_state = "white";
         greyscale_colors = "#FFFFFF";
         custom_price = 50;
@@ -434,8 +435,8 @@ public partial class obj_item_clothing_gloves_color_fyellow
     // tg: code/modules/clothing/gloves/insulated.dm:98
     public obj_item_clothing_gloves_color_fyellow()
     {
-        desc = "These gloves are cheap knockoffs of the coveted ones - no way this can end badly.";
-        name = "budget insulated gloves";
+        desc = Tt.obj_item_clothing_gloves_color_fyellow__desc.Text;
+        name = Tt.obj_item_clothing_gloves_color_fyellow.Text;
         icon_state = "yellow";
         inhand_icon_state = "ygloves";
         greyscale_colors = null;
@@ -453,8 +454,8 @@ public partial class obj_item_clothing_gloves_color_fyellow_old
     // tg: code/modules/clothing/gloves/insulated.dm:123
     public obj_item_clothing_gloves_color_fyellow_old()
     {
-        desc = "Old and worn out insulated gloves, hopefully they still work.";
-        name = "worn out insulated gloves";
+        desc = Tt.obj_item_clothing_gloves_color_fyellow_old__desc.Text;
+        name = Tt.obj_item_clothing_gloves_color_fyellow_old.Text;
     }
 }
 
@@ -465,8 +466,8 @@ public partial class obj_item_clothing_gloves_color_plasmaman : obj_item_clothin
     // tg: code/modules/clothing/gloves/plasmaman.dm:2
     public obj_item_clothing_gloves_color_plasmaman()
     {
-        desc = "Covers up those scandalous boney hands.";
-        name = "plasma envirogloves";
+        desc = Tt.obj_item_clothing_gloves_color_plasmaman__desc.Text;
+        name = Tt.obj_item_clothing_gloves_color_plasmaman.Text;
         icon_state = "plasmaman";
         greyscale_colors = "#913b00";
         cold_protection = 1536;
@@ -486,7 +487,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_black : obj_item_c
     // tg: code/modules/clothing/gloves/plasmaman.dm:20
     public obj_item_clothing_gloves_color_plasmaman_black()
     {
-        name = "black envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_black.Text;
         icon_state = "blackplasma";
         greyscale_colors = "#2f2e31";
     }
@@ -499,8 +500,8 @@ public partial class obj_item_clothing_gloves_color_plasmaman_plasmanitrile : ob
     // tg: code/modules/clothing/gloves/plasmaman.dm:25
     public obj_item_clothing_gloves_color_plasmaman_plasmanitrile()
     {
-        name = "nitrile envirogloves";
-        desc = "Pricy nitrile gloves made for plasmamen.";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_plasmanitrile.Text;
+        desc = Tt.obj_item_clothing_gloves_color_plasmaman_plasmanitrile__desc.Text;
         icon_state = "nitrile";
         greyscale_colors = "#913b00";
     }
@@ -520,7 +521,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_white : obj_item_c
     // tg: code/modules/clothing/gloves/plasmaman.dm:32
     public obj_item_clothing_gloves_color_plasmaman_white()
     {
-        name = "white envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_white.Text;
         icon_state = "whiteplasma";
         greyscale_colors = "#ffffff";
     }
@@ -533,7 +534,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_robot : obj_item_c
     // tg: code/modules/clothing/gloves/plasmaman.dm:37
     public obj_item_clothing_gloves_color_plasmaman_robot()
     {
-        name = "roboticist envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_robot.Text;
         icon_state = "robotplasma";
         greyscale_colors = "#932500";
     }
@@ -546,7 +547,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_janny : obj_item_c
     // tg: code/modules/clothing/gloves/plasmaman.dm:42
     public obj_item_clothing_gloves_color_plasmaman_janny()
     {
-        name = "janitor envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_janny.Text;
         icon_state = "jannyplasma";
         greyscale_colors = "#883391";
     }
@@ -559,7 +560,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_cargo : obj_item_c
     // tg: code/modules/clothing/gloves/plasmaman.dm:47
     public obj_item_clothing_gloves_color_plasmaman_cargo()
     {
-        name = "cargo envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_cargo.Text;
         icon_state = "cargoplasma";
         greyscale_colors = "#bb9042";
     }
@@ -572,7 +573,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_engineer : obj_ite
     // tg: code/modules/clothing/gloves/plasmaman.dm:52
     public obj_item_clothing_gloves_color_plasmaman_engineer()
     {
-        name = "engineering envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_engineer.Text;
         icon_state = "engieplasma";
         greyscale_colors = "#d75600";
         siemens_coefficient = 0;
@@ -586,7 +587,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_atmos : obj_item_c
     // tg: code/modules/clothing/gloves/plasmaman.dm:58
     public obj_item_clothing_gloves_color_plasmaman_atmos()
     {
-        name = "atmos envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_atmos.Text;
         icon_state = "atmosplasma";
         greyscale_colors = "#00a5ff";
     }
@@ -599,7 +600,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_explorer : obj_ite
     // tg: code/modules/clothing/gloves/plasmaman.dm:63
     public obj_item_clothing_gloves_color_plasmaman_explorer()
     {
-        name = "explorer envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_explorer.Text;
         icon_state = "explorerplasma";
         greyscale_colors = "#47453d";
     }
@@ -612,8 +613,8 @@ public partial class obj_item_clothing_gloves_color_plasmaman_botanic_leather : 
     // tg: code/modules/clothing/gloves/plasmaman.dm:68
     public obj_item_clothing_gloves_color_plasmaman_botanic_leather()
     {
-        name = "botany envirogloves";
-        desc = "These leather gloves protect your boney hands against thorns, barbs, prickles, spikes and other harmful objects of floral origin.";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_botanic_leather.Text;
+        desc = Tt.obj_item_clothing_gloves_color_plasmaman_botanic_leather__desc.Text;
         icon_state = "botanyplasma";
         greyscale_colors = "#3164ff";
     }
@@ -633,7 +634,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_prototype : obj_it
     // tg: code/modules/clothing/gloves/plasmaman.dm:75
     public obj_item_clothing_gloves_color_plasmaman_prototype()
     {
-        name = "prototype envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_prototype.Text;
         icon_state = "protoplasma";
         greyscale_colors = "#911801";
     }
@@ -646,7 +647,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_clown
     // tg: code/modules/clothing/gloves/plasmaman.dm:80
     public obj_item_clothing_gloves_color_plasmaman_clown()
     {
-        name = "clown envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_clown.Text;
         icon_state = "clownplasma";
         greyscale_colors = "#ff0000";
     }
@@ -659,8 +660,8 @@ public partial class obj_item_clothing_gloves_color_plasmaman_head_of_personnel 
     // tg: code/modules/clothing/gloves/plasmaman.dm:89
     public obj_item_clothing_gloves_color_plasmaman_head_of_personnel()
     {
-        name = "head of personnel's envirogloves";
-        desc = "Covers up those scandalous, bony hands. Appears to be an attempt at making a replica of the captain's gloves.";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_head_of_personnel.Text;
+        desc = Tt.obj_item_clothing_gloves_color_plasmaman_head_of_personnel__desc.Text;
         icon_state = "hopplasma";
         inhand_icon_state = null;
         greyscale_colors = null;
@@ -674,7 +675,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_chief_engineer : o
     // tg: code/modules/clothing/gloves/plasmaman.dm:96
     public obj_item_clothing_gloves_color_plasmaman_chief_engineer()
     {
-        name = "chief engineer's envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_chief_engineer.Text;
         icon_state = "ceplasma";
         greyscale_colors = "#45ff00";
         siemens_coefficient = 0;
@@ -688,7 +689,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_research_director 
     // tg: code/modules/clothing/gloves/plasmaman.dm:102
     public obj_item_clothing_gloves_color_plasmaman_research_director()
     {
-        name = "research director's envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_research_director.Text;
         icon_state = "rdplasma";
         greyscale_colors = "#64008a";
     }
@@ -701,7 +702,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_centcom_commander 
     // tg: code/modules/clothing/gloves/plasmaman.dm:107
     public obj_item_clothing_gloves_color_plasmaman_centcom_commander()
     {
-        name = "CentCom commander envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_centcom_commander.Text;
         icon_state = "commanderplasma";
         greyscale_colors = "#009100";
     }
@@ -714,7 +715,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_centcom_official :
     // tg: code/modules/clothing/gloves/plasmaman.dm:112
     public obj_item_clothing_gloves_color_plasmaman_centcom_official()
     {
-        name = "CentCom official envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_centcom_official.Text;
         icon_state = "officialplasma";
         greyscale_colors = "#10af77";
     }
@@ -727,7 +728,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_centcom_intern : o
     // tg: code/modules/clothing/gloves/plasmaman.dm:117
     public obj_item_clothing_gloves_color_plasmaman_centcom_intern()
     {
-        name = "CentCom intern envirogloves";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_centcom_intern.Text;
         icon_state = "internplasma";
         greyscale_colors = "#00974b";
     }
@@ -740,8 +741,8 @@ public partial class obj_item_clothing_gloves_color_plasmaman_radio : obj_item_c
     // tg: code/modules/clothing/gloves/plasmaman.dm:122
     public obj_item_clothing_gloves_color_plasmaman_radio()
     {
-        name = "translation envirogloves";
-        desc = "Allows the less vocally-capable plasmamen to use sign language over comms.";
+        name = Tt.obj_item_clothing_gloves_color_plasmaman_radio.Text;
+        desc = Tt.obj_item_clothing_gloves_color_plasmaman_radio__desc.Text;
         icon_state = "radio_gplasma";
         inhand_icon_state = null;
         greyscale_colors = null;
@@ -763,9 +764,9 @@ public partial class obj_item_clothing_gloves_plate : obj_item_clothing_gloves
     // tg: code/game/objects/items/religion.dm:370
     public obj_item_clothing_gloves_plate()
     {
-        name = "plate gauntlets";
+        name = Tt.obj_item_clothing_gloves_plate.Text;
         icon_state = "crusader";
-        desc = "They're like gloves, but made of metal.";
+        desc = Tt.obj_item_clothing_gloves_plate__desc.Text;
         siemens_coefficient = 0;
         cold_protection = 1536;
         min_cold_protection_temperature = 2;
@@ -803,7 +804,7 @@ public partial class obj_item_clothing_gloves_changeling
     // tg: code/modules/antagonists/changeling/powers/transform.dm:93
     public obj_item_clothing_gloves_changeling()
     {
-        name = "flesh";
+        name = Tt.obj_item_clothing_gloves_changeling.Text;
         spawn_blacklisted = 1;
         item_flags = 524320;
     }
@@ -816,8 +817,8 @@ public partial class obj_item_clothing_gloves_chameleon : obj_item_clothing_glov
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:113
     public obj_item_clothing_gloves_chameleon()
     {
-        name = "insulated gloves";
-        desc = "These gloves provide protection against electric shock.";
+        name = Tt.obj_item_clothing_gloves_chameleon.Text;
+        desc = Tt.obj_item_clothing_gloves_chameleon__desc.Text;
         icon_state = "yellow";
         inhand_icon_state = "ygloves";
         greyscale_colors = null;
@@ -848,8 +849,8 @@ public partial class obj_item_clothing_gloves_bracer
     // tg: code/modules/clothing/gloves/bone.dm:2
     public obj_item_clothing_gloves_bracer()
     {
-        name = "bone bracers";
-        desc = "For when you're expecting to get slapped on the wrist. Offers modest protection to your arms.";
+        name = Tt.obj_item_clothing_gloves_bracer.Text;
+        desc = Tt.obj_item_clothing_gloves_bracer__desc.Text;
         icon_state = "bracers";
         inhand_icon_state = null;
         strip_delay = 40;
@@ -877,8 +878,8 @@ public partial class obj_item_clothing_gloves_botanic_leather
     // tg: code/modules/clothing/gloves/botany.dm:2
     public obj_item_clothing_gloves_botanic_leather()
     {
-        name = "botanist's leather gloves";
-        desc = "These leather gloves protect against thorns, barbs, prickles, spikes and other harmful objects of floral origin.  They're also quite warm.";
+        name = Tt.obj_item_clothing_gloves_botanic_leather.Text;
+        desc = Tt.obj_item_clothing_gloves_botanic_leather__desc.Text;
         icon_state = "leather";
         inhand_icon_state = null;
         greyscale_colors = null;
@@ -908,8 +909,8 @@ public partial class obj_item_clothing_gloves_boxing
     // tg: code/modules/clothing/gloves/boxing.dm:2
     public obj_item_clothing_gloves_boxing()
     {
-        name = "boxing gloves";
-        desc = "Because you really needed another excuse to punch your crewmates.";
+        name = Tt.obj_item_clothing_gloves_boxing.Text;
+        desc = Tt.obj_item_clothing_gloves_boxing__desc.Text;
         icon_state = "boxing";
         greyscale_colors = "#f32110";
         equip_delay_other = 60;
@@ -932,8 +933,8 @@ public partial class obj_item_clothing_gloves_boxing_evil : obj_item_clothing_gl
     // tg: code/modules/clothing/gloves/boxing.dm:39
     public obj_item_clothing_gloves_boxing_evil()
     {
-        name = "evil boxing gloves";
-        desc = "These strange gloves radiate an unusually evil aura.";
+        name = Tt.obj_item_clothing_gloves_boxing_evil.Text;
+        desc = Tt.obj_item_clothing_gloves_boxing_evil__desc.Text;
         greyscale_colors = "#21211f";
         style_to_give = typeof(datum_martial_art_boxing_evil);
         extrapower = 1;
@@ -983,8 +984,8 @@ public partial class obj_item_clothing_gloves_boxing_golden
     // tg: code/modules/clothing/gloves/boxing.dm:58
     public obj_item_clothing_gloves_boxing_golden()
     {
-        name = "golden gloves";
-        desc = "The reigning champ of the station!";
+        name = Tt.obj_item_clothing_gloves_boxing_golden.Text;
+        desc = Tt.obj_item_clothing_gloves_boxing_golden__desc.Text;
         icon_state = "boxinggold";
         material_flags = 9;
         equip_delay_other = 120;
@@ -1007,8 +1008,8 @@ public partial class obj_item_clothing_gloves_fingerless
     // tg: code/modules/clothing/gloves/color.dm:32
     public obj_item_clothing_gloves_fingerless()
     {
-        name = "fingerless gloves";
-        desc = "Plain black gloves without fingertips for the hard-working.";
+        name = Tt.obj_item_clothing_gloves_fingerless.Text;
+        desc = Tt.obj_item_clothing_gloves_fingerless__desc.Text;
         icon_state = "fingerless";
         greyscale_colors = "#2f2e31";
         strip_delay = 40;
@@ -1034,8 +1035,8 @@ public partial class obj_item_clothing_gloves_fingerless_punch_mitts
     // tg: code/modules/clothing/gloves/punch_mitts.dm:2
     public obj_item_clothing_gloves_fingerless_punch_mitts()
     {
-        name = "punching mitts";
-        desc = "Fingerless gloves with nasty spikes attached. Allows the wearer to utilize the ill-reputed fighting technique known as Hunter Boxing. The style allows the user to rapidly punch wildlife into smithereens. Great workout. Extremely ill-advised for ensuring your own personal survival.";
+        name = Tt.obj_item_clothing_gloves_fingerless_punch_mitts.Text;
+        desc = Tt.obj_item_clothing_gloves_fingerless_punch_mitts__desc.Text;
         icon_state = "punch_mitts";
         body_parts_covered = 1920;
         resistance_flags = 3;
@@ -1050,8 +1051,8 @@ public partial class obj_item_clothing_gloves_combat : obj_item_clothing_gloves
     // tg: code/modules/clothing/gloves/combat.dm:2
     public obj_item_clothing_gloves_combat()
     {
-        name = "combat gloves";
-        desc = "These tactical gloves are fireproof and electrically insulated.";
+        name = Tt.obj_item_clothing_gloves_combat.Text;
+        desc = Tt.obj_item_clothing_gloves_combat__desc.Text;
         icon_state = "black";
         greyscale_colors = "#2f2e31";
         siemens_coefficient = 0;
@@ -1079,8 +1080,8 @@ public partial class obj_item_clothing_gloves_combat_wizard
     // tg: code/modules/clothing/gloves/combat.dm:22
     public obj_item_clothing_gloves_combat_wizard()
     {
-        name = "enchanted gloves";
-        desc = "These gloves have been enchanted with a spell that makes them electrically insulated and fireproof.";
+        name = Tt.obj_item_clothing_gloves_combat_wizard.Text;
+        desc = Tt.obj_item_clothing_gloves_combat_wizard__desc.Text;
         icon_state = "wizard";
         greyscale_colors = null;
         inhand_icon_state = null;
@@ -1094,8 +1095,8 @@ public partial class obj_item_clothing_gloves_combat_floortile
     // tg: code/modules/clothing/gloves/combat.dm:33
     public obj_item_clothing_gloves_combat_floortile()
     {
-        name = "floortile camouflage gloves";
-        desc = "Is it just me or is there a pair of gloves on the floor?";
+        name = Tt.obj_item_clothing_gloves_combat_floortile.Text;
+        desc = Tt.obj_item_clothing_gloves_combat_floortile__desc.Text;
         icon_state = "ftc_gloves";
         inhand_icon_state = "greyscale_gloves";
     }
@@ -1108,8 +1109,8 @@ public partial class obj_item_clothing_gloves_kim : obj_item_clothing_gloves
     // tg: code/modules/clothing/gloves/costume.dm:2
     public obj_item_clothing_gloves_kim()
     {
-        name = "aerostatic gloves";
-        desc = "Breathable red gloves for expert handling of a pen and notebook.";
+        name = Tt.obj_item_clothing_gloves_kim.Text;
+        desc = Tt.obj_item_clothing_gloves_kim__desc.Text;
         icon_state = "aerostatic_gloves";
         greyscale_colors = "#a63814";
     }
@@ -1122,8 +1123,8 @@ public partial class obj_item_clothing_gloves_cut
     // tg: code/modules/clothing/gloves/insulated.dm:131
     public obj_item_clothing_gloves_cut()
     {
-        desc = "These gloves would protect the wearer from electric shock... if the fingers were covered.";
-        name = "fingerless insulated gloves";
+        desc = Tt.obj_item_clothing_gloves_cut__desc.Text;
+        name = Tt.obj_item_clothing_gloves_cut.Text;
         icon_state = "yellowcut";
         inhand_icon_state = "ygloves";
         greyscale_colors = null;
@@ -1144,7 +1145,7 @@ public partial class obj_item_clothing_gloves_cut_heirloom : obj_item_clothing_g
     // tg: code/modules/clothing/gloves/insulated.dm:143
     public obj_item_clothing_gloves_cut_heirloom()
     {
-        desc = "The old gloves your great grandfather stole from Engineering, many moons ago. They've seen some tough times recently.";
+        desc = Tt.obj_item_clothing_gloves_cut_heirloom__desc.Text;
     }
 }
 
@@ -1155,8 +1156,8 @@ public partial class obj_item_clothing_gloves_chief_engineer
     // tg: code/modules/clothing/gloves/insulated.dm:146
     public obj_item_clothing_gloves_chief_engineer()
     {
-        desc = "These gloves provide excellent heat and electric insulation.";
-        name = "advanced insulated gloves";
+        desc = Tt.obj_item_clothing_gloves_chief_engineer__desc.Text;
+        name = Tt.obj_item_clothing_gloves_chief_engineer.Text;
         icon_state = "ce_insuls";
         inhand_icon_state = null;
         greyscale_colors = null;
@@ -1178,8 +1179,8 @@ public partial class obj_item_clothing_gloves_cargo_gauntlet
     // tg: code/modules/clothing/gloves/special.dm:3
     public obj_item_clothing_gloves_cargo_gauntlet()
     {
-        name = Dm.text("\\improper H.A.U.L. gauntlets");
-        desc = "These clunky gauntlets allow you to drag things with more confidence on them not getting nabbed from you.";
+        name = Tt.obj_item_clothing_gloves_cargo_gauntlet.Text;
+        desc = Tt.obj_item_clothing_gloves_cargo_gauntlet__desc.Text;
         icon_state = "haul_gauntlet";
         greyscale_colors = "#2f2e31";
         equip_delay_self = 30;
@@ -1202,8 +1203,8 @@ public partial class obj_item_clothing_gloves_rapid
     // tg: code/modules/clothing/gloves/special.dm:54
     public obj_item_clothing_gloves_rapid()
     {
-        name = "Gloves of the North Star";
-        desc = "Just looking at these fills you with an urge to beat the shit out of people.";
+        name = Tt.obj_item_clothing_gloves_rapid.Text;
+        desc = Tt.obj_item_clothing_gloves_rapid__desc.Text;
         icon_state = "rapid";
         inhand_icon_state = null;
     }
@@ -1223,8 +1224,8 @@ public partial class obj_item_clothing_gloves_radio : obj_item_clothing_gloves
     // tg: code/modules/clothing/gloves/special.dm:66
     public obj_item_clothing_gloves_radio()
     {
-        name = "translation gloves";
-        desc = "A pair of electronic gloves which connect to nearby radios wirelessly. Allows for sign language users to 'speak' over comms.";
+        name = Tt.obj_item_clothing_gloves_radio.Text;
+        desc = Tt.obj_item_clothing_gloves_radio__desc.Text;
         icon_state = "radio_g";
         inhand_icon_state = null;
     }
@@ -1245,8 +1246,8 @@ public partial class obj_item_clothing_gloves_race
     // tg: code/modules/clothing/gloves/special.dm:74
     public obj_item_clothing_gloves_race()
     {
-        name = "race gloves";
-        desc = "Extremely finely made gloves meant for use by sportsmen in speed-shooting competitions.";
+        name = Tt.obj_item_clothing_gloves_race.Text;
+        desc = Tt.obj_item_clothing_gloves_race__desc.Text;
         icon_state = "black";
         greyscale_colors = "#2f2e31";
     }
@@ -1266,8 +1267,8 @@ public partial class obj_item_clothing_gloves_captain
     // tg: code/modules/clothing/gloves/special.dm:85
     public obj_item_clothing_gloves_captain()
     {
-        desc = "Regal blue gloves, with a nice gold trim, a diamond anti-shock coating, and an integrated thermal barrier. Swanky.";
-        name = "captain's gloves";
+        desc = Tt.obj_item_clothing_gloves_captain__desc.Text;
+        name = Tt.obj_item_clothing_gloves_captain.Text;
         icon_state = "captain";
         inhand_icon_state = null;
         greyscale_colors = null;
@@ -1296,8 +1297,8 @@ public partial class obj_item_clothing_gloves_latex : obj_item_clothing_gloves
     // tg: code/modules/clothing/gloves/special.dm:110
     public obj_item_clothing_gloves_latex()
     {
-        name = "latex gloves";
-        desc = "Cheap sterile gloves made from latex. Provides quicker carrying from a good grip.";
+        name = Tt.obj_item_clothing_gloves_latex.Text;
+        desc = Tt.obj_item_clothing_gloves_latex__desc.Text;
         icon_state = "latex";
         inhand_icon_state = "latex_gloves";
         greyscale_colors = null;
@@ -1322,8 +1323,8 @@ public partial class obj_item_clothing_gloves_latex_nitrile
     // tg: code/modules/clothing/gloves/special.dm:125
     public obj_item_clothing_gloves_latex_nitrile()
     {
-        name = "nitrile gloves";
-        desc = "Pricy sterile gloves that are thicker than latex. Excellent grip ensures very fast carrying of patients along with the faster use time of various chemical related items.";
+        name = Tt.obj_item_clothing_gloves_latex_nitrile.Text;
+        desc = Tt.obj_item_clothing_gloves_latex_nitrile__desc.Text;
         icon_state = "nitrile";
         inhand_icon_state = "greyscale_gloves";
         greyscale_colors = "#99eeff";
@@ -1344,8 +1345,8 @@ public partial class obj_item_clothing_gloves_latex_coroner
     // tg: code/modules/clothing/gloves/special.dm:137
     public obj_item_clothing_gloves_latex_coroner()
     {
-        name = "coroner's gloves";
-        desc = "Black gloves made from latex with a superhydrophobic coating. Useful for picking bodies up instead of dragging blood behind.";
+        name = Tt.obj_item_clothing_gloves_latex_coroner.Text;
+        desc = Tt.obj_item_clothing_gloves_latex_coroner__desc.Text;
         icon_state = "latex_black";
         inhand_icon_state = "greyscale_gloves";
         greyscale_colors = "#15191a";
@@ -1366,8 +1367,8 @@ public partial class obj_item_clothing_gloves_tinkerer : obj_item_clothing_glove
     // tg: code/modules/clothing/gloves/special.dm:148
     public obj_item_clothing_gloves_tinkerer()
     {
-        name = "tinker's gloves";
-        desc = "Overdesigned engineering gloves that have automated construction subroutines dialed in, allowing for faster construction while worn.";
+        name = Tt.obj_item_clothing_gloves_tinkerer.Text;
+        desc = Tt.obj_item_clothing_gloves_tinkerer__desc.Text;
         inhand_icon_state = "greyscale_gloves";
         icon_state = "clockwork_gauntlets";
         greyscale_colors = "#996e23";
@@ -1392,8 +1393,8 @@ public partial class obj_item_clothing_gloves_atmos
     // tg: code/modules/clothing/gloves/special.dm:163
     public obj_item_clothing_gloves_atmos()
     {
-        name = "atmospheric extrication gloves";
-        desc = "Heavy duty gloves for firefighters. These are thick, non-flammable and let you carry people faster.";
+        name = Tt.obj_item_clothing_gloves_atmos.Text;
+        desc = Tt.obj_item_clothing_gloves_atmos__desc.Text;
         icon_state = "atmos";
         cold_protection = 1536;
         min_cold_protection_temperature = 2;
@@ -1421,8 +1422,8 @@ public partial class obj_item_clothing_gloves_fishing
     // tg: code/modules/clothing/gloves/special.dm:181
     public obj_item_clothing_gloves_fishing()
     {
-        name = "athletic fishing gloves";
-        desc = "A pair of gloves to fish without a fishing rod but your raw <b>athletics</b> strength. It doubles as a good workout device. <i><b>WARNING</b>: May cause injuries when catching bigger fish.</i>";
+        name = Tt.obj_item_clothing_gloves_fishing.Text;
+        desc = Tt.obj_item_clothing_gloves_fishing__desc.Text;
         icon_state = "fishing_gloves";
     }
 
@@ -1450,8 +1451,8 @@ public partial class obj_item_clothing_gloves_tackler
     // tg: code/modules/clothing/gloves/tacklers.dm:2
     public obj_item_clothing_gloves_tackler()
     {
-        name = "enhanced retrieval gloves";
-        desc = "Special gloves that manipulate the blood vessels in the wearer's hands, granting them the ability to launch headfirst into walls and tackle fleeing criminals in a single bound.";
+        name = Tt.obj_item_clothing_gloves_tackler.Text;
+        desc = Tt.obj_item_clothing_gloves_tackler__desc.Text;
         icon_state = "tackle";
         inhand_icon_state = null;
         cold_protection = 1536;
@@ -1476,8 +1477,8 @@ public partial class obj_item_clothing_gloves_tackler_dolphin : obj_item_clothin
     // tg: code/modules/clothing/gloves/tacklers.dm:54
     public obj_item_clothing_gloves_tackler_dolphin()
     {
-        name = "dolphin gloves";
-        desc = "Sleek, aerodynamic gripper gloves that are less effective at actually performing takedowns, but more effective at letting the user sail through the hallways and cause accidents.";
+        name = Tt.obj_item_clothing_gloves_tackler_dolphin.Text;
+        desc = Tt.obj_item_clothing_gloves_tackler_dolphin__desc.Text;
         icon_state = "tackledolphin";
         inhand_icon_state = null;
         tackle_stam_cost = 15;
@@ -1504,8 +1505,8 @@ public partial class obj_item_clothing_gloves_tackler_combat : obj_item_clothing
     // tg: code/modules/clothing/gloves/tacklers.dm:69
     public obj_item_clothing_gloves_tackler_combat()
     {
-        name = "gorilla gloves";
-        desc = "Premium quality combative gloves, heavily reinforced to give the user an edge in close combat tackles, though they are more taxing to use than normal gripper gloves. Fireproof to boot!";
+        name = Tt.obj_item_clothing_gloves_tackler_combat.Text;
+        desc = Tt.obj_item_clothing_gloves_tackler_combat__desc.Text;
         icon_state = "gorilla";
         inhand_icon_state = null;
         tackle_stam_cost = 30;
@@ -1527,8 +1528,8 @@ public partial class obj_item_clothing_gloves_tackler_combat_insulated : obj_ite
     // tg: code/modules/clothing/gloves/tacklers.dm:86
     public obj_item_clothing_gloves_tackler_combat_insulated()
     {
-        name = "guerrilla gloves";
-        desc = "Superior quality combative gloves, good for performing tackle takedowns as well as absorbing electrical shocks.";
+        name = Tt.obj_item_clothing_gloves_tackler_combat_insulated.Text;
+        desc = Tt.obj_item_clothing_gloves_tackler_combat_insulated__desc.Text;
         icon_state = "guerrilla";
         siemens_coefficient = 0;
         armor_type = typeof(datum_armor_combat_insulated);
@@ -1542,8 +1543,8 @@ public partial class obj_item_clothing_gloves_tackler_rocket : obj_item_clothing
     // tg: code/modules/clothing/gloves/tacklers.dm:96
     public obj_item_clothing_gloves_tackler_rocket()
     {
-        name = "rocket gloves";
-        desc = "The ultimate in high risk, high reward, perfect for when you need to stop a criminal from fifty feet away or die trying. Banned in most Spinward gridiron football and rugby leagues.";
+        name = Tt.obj_item_clothing_gloves_tackler_rocket.Text;
+        desc = Tt.obj_item_clothing_gloves_tackler_rocket__desc.Text;
         icon_state = "tacklerocket";
         inhand_icon_state = null;
         tackle_stam_cost = 50;
@@ -1569,8 +1570,8 @@ public partial class obj_item_clothing_gloves_tackler_offbrand : obj_item_clothi
     // tg: code/modules/clothing/gloves/tacklers.dm:110
     public obj_item_clothing_gloves_tackler_offbrand()
     {
-        name = "improvised gripper gloves";
-        desc = "Ratty looking fingerless gloves wrapped with sticky tape. Beware anyone wearing these, for they clearly have no shame and nothing to lose.";
+        name = Tt.obj_item_clothing_gloves_tackler_offbrand.Text;
+        desc = Tt.obj_item_clothing_gloves_tackler_offbrand__desc.Text;
         icon_state = "fingerless";
         inhand_icon_state = null;
         tackle_stam_cost = 30;
@@ -1596,8 +1597,8 @@ public partial class obj_item_clothing_gloves_tackler_football : obj_item_clothi
     // tg: code/modules/clothing/gloves/tacklers.dm:123
     public obj_item_clothing_gloves_tackler_football()
     {
-        name = "football gloves";
-        desc = "Gloves for football players! Teaches them how to tackle like a pro.";
+        name = Tt.obj_item_clothing_gloves_tackler_football.Text;
+        desc = Tt.obj_item_clothing_gloves_tackler_football__desc.Text;
         icon_state = "tackle_gloves";
         inhand_icon_state = null;
         fishing_modifier = -4;
@@ -1611,8 +1612,8 @@ public partial class obj_item_clothing_gloves_divine_archer : obj_item_clothing_
     // tg: code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:46
     public obj_item_clothing_gloves_divine_archer()
     {
-        name = "divine archer bracers";
-        desc = "Bracers, a wise choice for archers who do not want their outfit to get in the way of drawing and firing their weapon.";
+        name = Tt.obj_item_clothing_gloves_divine_archer.Text;
+        desc = Tt.obj_item_clothing_gloves_divine_archer__desc.Text;
         icon_state = "archerbracers";
         inhand_icon_state = "archerbracers";
         body_parts_covered = 1920;
@@ -1630,8 +1631,8 @@ public partial class obj_item_clothing_gloves_butchering
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/wrath.dm:2
     public obj_item_clothing_gloves_butchering()
     {
-        name = "butchering gloves";
-        desc = "These gloves allow the user to rip apart bodies with precision and ease.";
+        name = Tt.obj_item_clothing_gloves_butchering.Text;
+        desc = Tt.obj_item_clothing_gloves_butchering__desc.Text;
         icon_state = "black";
         greyscale_colors = "#2f2e31";
         cold_protection = 1536;
@@ -1648,8 +1649,8 @@ public partial class obj_item_clothing_gloves_gauntlets
     // tg: code/modules/mining/lavaland/mining_loot/clothing.dm:95
     public obj_item_clothing_gloves_gauntlets()
     {
-        name = "concussive gauntlets";
-        desc = "Pickaxes... for your hands!";
+        name = Tt.obj_item_clothing_gloves_gauntlets.Text;
+        desc = Tt.obj_item_clothing_gloves_gauntlets__desc.Text;
         icon_state = "concussive_gauntlets";
         inhand_icon_state = null;
         toolspeed = 0.1f;
@@ -1672,8 +1673,8 @@ public partial class obj_item_clothing_gloves_mod
     // tg: code/modules/mod/mod_clothes.dm:104
     public obj_item_clothing_gloves_mod()
     {
-        name = Dm.text("\\improper MOD gauntlets");
-        desc = "A pair of gauntlets for a MODsuit.";
+        name = Tt.obj_item_clothing_gloves_mod.Text;
+        desc = Tt.obj_item_clothing_gloves_mod__desc.Text;
         icon = Dm.resource("icons/obj/clothing/modsuit/mod_clothing.dmi");
         icon_state = "standard-gauntlets";
         base_icon_state = "gauntlets";

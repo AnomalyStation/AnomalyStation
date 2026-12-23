@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_outfit;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class datum_outfit_syndicate_monkey : datum_outfit
     // tg: code/modules/antagonists/_common/antag_spawner.dm:452
     public datum_outfit_syndicate_monkey()
     {
-        name = "Syndicate Monkey Agent Kit";
+        name = Tt.datum_outfit_syndicate_monkey.Text;
         head = typeof(obj_item_clothing_head_fedora);
         mask = typeof(obj_item_cigarette_syndicate);
         uniform = typeof(obj_item_clothing_under_syndicate);
@@ -35,7 +36,7 @@ public partial class datum_outfit_abductor
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:2
     public datum_outfit_abductor()
     {
-        name = "Abductor Basic";
+        name = Tt.datum_outfit_abductor.Text;
         uniform = typeof(obj_item_clothing_under_abductor);
         shoes = typeof(obj_item_clothing_shoes_combat);
         back = typeof(obj_item_storage_backpack);
@@ -50,7 +51,7 @@ public partial class datum_outfit_abductor_agent : datum_outfit_abductor
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:42
     public datum_outfit_abductor_agent()
     {
-        name = "Abductor Agent";
+        name = Tt.datum_outfit_abductor_agent.Text;
         head = typeof(obj_item_clothing_head_helmet_abductor);
         suit = typeof(obj_item_clothing_suit_armor_abductor_vest);
         suit_store = typeof(obj_item_melee_baton_abductor);
@@ -72,7 +73,7 @@ public partial class datum_outfit_abductor_agent_cardboard : datum_outfit_abduct
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:54
     public datum_outfit_abductor_agent_cardboard()
     {
-        name = "Abductor Agent";
+        name = Tt.datum_outfit_abductor_agent_cardboard.Text;
         head = typeof(obj_item_clothing_head_helmet_abductor);
         suit = typeof(obj_item_clothing_suit_armor_abductor_vest);
         l_hand = typeof(obj_item_melee_baton_abductor);
@@ -87,7 +88,7 @@ public partial class datum_outfit_abductor_scientist
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:61
     public datum_outfit_abductor_scientist()
     {
-        name = "Abductor Scientist";
+        name = Tt.datum_outfit_abductor_scientist.Text;
     }
 
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:63
@@ -105,7 +106,7 @@ public partial class datum_outfit_abductor_scientist_onemanteam : datum_outfit_a
     // tg: code/modules/antagonists/abductor/equipment/abduction_outfits.dm:74
     public datum_outfit_abductor_scientist_onemanteam()
     {
-        name = "Abductor Scientist (w/ agent gear)";
+        name = Tt.datum_outfit_abductor_scientist_onemanteam.Text;
         head = typeof(obj_item_clothing_head_helmet_abductor);
         suit = typeof(obj_item_clothing_suit_armor_abductor_vest);
         suit_store = typeof(obj_item_melee_baton_abductor);
@@ -127,7 +128,7 @@ public partial class datum_outfit_changeling : datum_outfit
     // tg: code/modules/antagonists/changeling/changeling.dm:1062
     public datum_outfit_changeling()
     {
-        name = "Changeling";
+        name = Tt.datum_outfit_changeling.Text;
         head = typeof(obj_item_clothing_head_helmet_changeling);
         suit = typeof(obj_item_clothing_suit_armor_changeling);
         l_hand = typeof(obj_item_melee_arm_blade);
@@ -141,7 +142,7 @@ public partial class datum_outfit_changeling_space : datum_outfit
     // tg: code/modules/antagonists/changeling/changeling.dm:1069
     public datum_outfit_changeling_space()
     {
-        name = "Changeling (Space)";
+        name = Tt.datum_outfit_changeling_space.Text;
         l_hand = typeof(obj_item_melee_arm_blade);
     }
 }
@@ -153,7 +154,7 @@ public partial class datum_outfit_clown_operative : datum_outfit
     // tg: code/modules/antagonists/clown_ops/clownop.dm:75
     public datum_outfit_clown_operative()
     {
-        name = "Clown Operative (Preview only)";
+        name = Tt.datum_outfit_clown_operative.Text;
         back = typeof(obj_item_mod_control_pre_equipped_empty_syndicate_honkerative);
         uniform = typeof(obj_item_clothing_under_syndicate);
     }
@@ -166,7 +167,7 @@ public partial class datum_outfit_clown_operative_elite : datum_outfit
     // tg: code/modules/antagonists/clown_ops/clownop.dm:81
     public datum_outfit_clown_operative_elite()
     {
-        name = "Clown Operative (Elite, Preview only)";
+        name = Tt.datum_outfit_clown_operative_elite.Text;
         back = typeof(obj_item_mod_control_pre_equipped_empty_syndicate_honkerative);
         uniform = typeof(obj_item_clothing_under_syndicate);
     }
@@ -183,7 +184,7 @@ public partial class datum_outfit_syndicate
     // tg: code/modules/antagonists/nukeop/outfits.dm:2
     public datum_outfit_syndicate()
     {
-        name = "Syndicate Operative - Basic";
+        name = Tt.datum_outfit_syndicate.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         shoes = typeof(obj_item_clothing_shoes_combat);
         gloves = typeof(obj_item_clothing_gloves_combat);
@@ -213,7 +214,7 @@ public partial class datum_outfit_syndicate_clownop
     // tg: code/modules/antagonists/clown_ops/outfits.dm:2
     public datum_outfit_syndicate_clownop()
     {
-        name = "Clown Operative - Basic";
+        name = Tt.datum_outfit_syndicate_clownop.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         shoes = typeof(obj_item_clothing_shoes_clown_shoes_combat);
         mask = typeof(obj_item_clothing_mask_gas_clown_hat_clownops);
@@ -245,7 +246,7 @@ public partial class datum_outfit_syndicate_clownop_no_crystals : datum_outfit_s
     // tg: code/modules/antagonists/clown_ops/outfits.dm:39
     public datum_outfit_syndicate_clownop_no_crystals()
     {
-        name = "Clown Operative - Reinforcement";
+        name = Tt.datum_outfit_syndicate_clownop_no_crystals.Text;
         tc = 0;
     }
 }
@@ -257,7 +258,7 @@ public partial class datum_outfit_syndicate_clownop_leader : datum_outfit_syndic
     // tg: code/modules/antagonists/clown_ops/outfits.dm:43
     public datum_outfit_syndicate_clownop_leader()
     {
-        name = "Clown Operative Leader - Basic";
+        name = Tt.datum_outfit_syndicate_clownop_leader.Text;
         command_radio = 1;
         id_trim = typeof(datum_id_trim_chameleon_operative_clown_leader);
     }
@@ -277,7 +278,7 @@ public partial class datum_outfit_syndicate_plasmaman : datum_outfit_syndicate
     // tg: code/modules/antagonists/nukeop/outfits.dm:31
     public datum_outfit_syndicate_plasmaman()
     {
-        name = "Syndicate Operative - Basic (Plasmaman)";
+        name = Tt.datum_outfit_syndicate_plasmaman.Text;
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_syndie);
         uniform = typeof(obj_item_clothing_under_plasmaman_syndicate);
         r_hand = typeof(obj_item_tank_internals_plasmaman_belt_full);
@@ -292,7 +293,7 @@ public partial class datum_outfit_syndicate_leader : datum_outfit_syndicate
     // tg: code/modules/antagonists/nukeop/outfits.dm:38
     public datum_outfit_syndicate_leader()
     {
-        name = "Syndicate Leader - Basic";
+        name = Tt.datum_outfit_syndicate_leader.Text;
         command_radio = 1;
         id_trim = typeof(datum_id_trim_chameleon_operative_nuke_leader);
     }
@@ -312,7 +313,7 @@ public partial class datum_outfit_syndicate_leader_plasmaman : datum_outfit_synd
     // tg: code/modules/antagonists/nukeop/outfits.dm:50
     public datum_outfit_syndicate_leader_plasmaman()
     {
-        name = "Syndicate Leader - Basic (Plasmaman)";
+        name = Tt.datum_outfit_syndicate_leader_plasmaman.Text;
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_syndie);
         uniform = typeof(obj_item_clothing_under_plasmaman_syndicate);
         r_hand = typeof(obj_item_tank_internals_plasmaman_belt_full);
@@ -327,7 +328,7 @@ public partial class datum_outfit_syndicate_full : datum_outfit_syndicate
     // tg: code/modules/antagonists/nukeop/outfits.dm:80
     public datum_outfit_syndicate_full()
     {
-        name = "Syndicate Operative - Full Kit";
+        name = Tt.datum_outfit_syndicate_full.Text;
         glasses = typeof(obj_item_clothing_glasses_night);
         mask = typeof(obj_item_clothing_mask_gas_syndicate);
         back = typeof(obj_item_mod_control_pre_equipped_nuclear);
@@ -352,7 +353,7 @@ public partial class datum_outfit_syndicate_full_loneop : datum_outfit_syndicate
     // tg: code/modules/antagonists/nukeop/outfits.dm:96
     public datum_outfit_syndicate_full_loneop()
     {
-        name = "Syndicate Operative - Full Kit (Loneop)";
+        name = Tt.datum_outfit_syndicate_full_loneop.Text;
         uplink_type = typeof(obj_item_uplink_loneop);
     }
 
@@ -371,7 +372,7 @@ public partial class datum_outfit_syndicate_full_plasmaman
     // tg: code/modules/antagonists/nukeop/outfits.dm:105
     public datum_outfit_syndicate_full_plasmaman()
     {
-        name = "Syndicate Operative - Full Kit (Plasmaman)";
+        name = Tt.datum_outfit_syndicate_full_plasmaman.Text;
         back = typeof(obj_item_mod_control_pre_equipped_nuclear_plasmaman);
         uniform = typeof(obj_item_clothing_under_plasmaman_syndicate);
         r_pocket = typeof(obj_item_tank_internals_plasmaman_belt_full);
@@ -387,7 +388,7 @@ public partial class datum_outfit_syndicate_full_plasmaman_loneop : datum_outfit
     // tg: code/modules/antagonists/nukeop/outfits.dm:117
     public datum_outfit_syndicate_full_plasmaman_loneop()
     {
-        name = "Syndicate Operative - Full Kit (Loneop Plasmaman)";
+        name = Tt.datum_outfit_syndicate_full_plasmaman_loneop.Text;
         uplink_type = typeof(obj_item_uplink_loneop);
     }
 }
@@ -401,7 +402,7 @@ public partial class datum_outfit_syndicate_reinforcement
     // tg: code/modules/antagonists/nukeop/outfits.dm:121
     public datum_outfit_syndicate_reinforcement()
     {
-        name = "Syndicate Operative - Reinforcement";
+        name = Tt.datum_outfit_syndicate_reinforcement.Text;
         tc = 0;
     }
 
@@ -420,7 +421,7 @@ public partial class datum_outfit_syndicate_reinforcement_plasmaman : datum_outf
     // tg: code/modules/antagonists/nukeop/outfits.dm:137
     public datum_outfit_syndicate_reinforcement_plasmaman()
     {
-        name = "Syndicate Operative - Reinforcement (Plasmaman)";
+        name = Tt.datum_outfit_syndicate_reinforcement_plasmaman.Text;
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_syndie);
         uniform = typeof(obj_item_clothing_under_plasmaman_syndicate);
         r_hand = typeof(obj_item_tank_internals_plasmaman_belt_full);
@@ -436,7 +437,7 @@ public partial class datum_outfit_syndicate_reinforcement_gorlex : datum_outfit_
     // tg: code/modules/antagonists/nukeop/outfits.dm:154
     public datum_outfit_syndicate_reinforcement_gorlex()
     {
-        name = "Syndicate Operative - Gorlex Reinforcement";
+        name = Tt.datum_outfit_syndicate_reinforcement_gorlex.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_alt);
         head = typeof(obj_item_clothing_head_helmet_swat);
         neck = typeof(obj_item_clothing_neck_large_scarf_syndie);
@@ -452,7 +453,7 @@ public partial class datum_outfit_syndicate_reinforcement_cybersun : datum_outfi
     // tg: code/modules/antagonists/nukeop/outfits.dm:162
     public datum_outfit_syndicate_reinforcement_cybersun()
     {
-        name = "Syndicate Operative - Cybersun Reinforcement";
+        name = Tt.datum_outfit_syndicate_reinforcement_cybersun.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_cybersun);
         gloves = typeof(obj_item_clothing_gloves_combat);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -468,7 +469,7 @@ public partial class datum_outfit_syndicate_reinforcement_donk : datum_outfit_sy
     // tg: code/modules/antagonists/nukeop/outfits.dm:170
     public datum_outfit_syndicate_reinforcement_donk()
     {
-        name = "Syndicate Operative - Donk Reinforcement";
+        name = Tt.datum_outfit_syndicate_reinforcement_donk.Text;
         suit = typeof(obj_item_clothing_suit_hazardvest);
         head = typeof(obj_item_clothing_head_utility_hardhat_orange);
         shoes = typeof(obj_item_clothing_shoes_workboots);
@@ -484,7 +485,7 @@ public partial class datum_outfit_syndicate_reinforcement_waffle : datum_outfit_
     // tg: code/modules/antagonists/nukeop/outfits.dm:178
     public datum_outfit_syndicate_reinforcement_waffle()
     {
-        name = "Syndicate Operative - Waffle Reinforcement";
+        name = Tt.datum_outfit_syndicate_reinforcement_waffle.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_camo);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         head = typeof(obj_item_clothing_head_helmet_blueshirt);
@@ -500,7 +501,7 @@ public partial class datum_outfit_syndicate_reinforcement_interdyne : datum_outf
     // tg: code/modules/antagonists/nukeop/outfits.dm:186
     public datum_outfit_syndicate_reinforcement_interdyne()
     {
-        name = "Syndicate Operative - Interdyne Reinforcement";
+        name = Tt.datum_outfit_syndicate_reinforcement_interdyne.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_scrubs);
         suit = typeof(obj_item_clothing_suit_toggle_labcoat_interdyne);
         head = typeof(obj_item_clothing_head_beret_medical);
@@ -519,7 +520,7 @@ public partial class datum_outfit_syndicate_reinforcement_mi13 : datum_outfit_sy
     // tg: code/modules/antagonists/nukeop/outfits.dm:197
     public datum_outfit_syndicate_reinforcement_mi13()
     {
-        name = "Syndicate Operative - MI13 Reinforcement";
+        name = Tt.datum_outfit_syndicate_reinforcement_mi13.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_sniper);
         shoes = typeof(obj_item_clothing_shoes_laceup);
         glasses = typeof(obj_item_clothing_glasses_sunglasses_big);
@@ -534,7 +535,7 @@ public partial class datum_outfit_syndicate_support : datum_outfit_syndicate
     // tg: code/modules/antagonists/nukeop/outfits.dm:223
     public datum_outfit_syndicate_support()
     {
-        name = "Nuclear Operative Overwatch Agent";
+        name = Tt.datum_outfit_syndicate_support.Text;
         back = typeof(obj_item_storage_backpack_satchel);
         uniform = typeof(obj_item_clothing_under_syndicate_tacticool);
         glasses = typeof(obj_item_clothing_glasses_overwatch);
@@ -560,7 +561,7 @@ public partial class datum_outfit_syndicate_support_plasmaman : datum_outfit_syn
     // tg: code/modules/antagonists/nukeop/outfits.dm:145
     public datum_outfit_syndicate_support_plasmaman()
     {
-        name = "Nuclear Operative Overwatch Agent (Plasmaman)";
+        name = Tt.datum_outfit_syndicate_support_plasmaman.Text;
         back = typeof(obj_item_storage_backpack_satchel);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_syndie);
         uniform = typeof(obj_item_clothing_under_plasmaman_syndicate);
@@ -577,7 +578,7 @@ public partial class datum_outfit_cultist
     // tg: code/modules/antagonists/cult/cult_other.dm:2
     public datum_outfit_cultist()
     {
-        name = "Cultist (Preview only)";
+        name = Tt.datum_outfit_cultist.Text;
         uniform = typeof(obj_item_clothing_under_color_black);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes_alt);
         head = typeof(obj_item_clothing_head_hooded_cult_hoodie_alt);
@@ -593,7 +594,7 @@ public partial class datum_outfit_prisoner
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:2
     public datum_outfit_prisoner()
     {
-        name = "Prison Escapee";
+        name = Tt.datum_outfit_prisoner.Text;
         uniform = typeof(obj_item_clothing_under_rank_prisoner);
         shoes = typeof(obj_item_clothing_shoes_sneakers_orange);
         r_pocket = typeof(obj_item_knife_shiv);
@@ -607,7 +608,7 @@ public partial class datum_outfit_yalp_cultist : datum_outfit
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:17
     public datum_outfit_yalp_cultist()
     {
-        name = "Cultist of Yalp Elor";
+        name = Tt.datum_outfit_yalp_cultist.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_chaplain);
         suit = typeof(obj_item_clothing_suit_chaplainsuit_holidaypriest);
         gloves = typeof(obj_item_clothing_gloves_color_red);
@@ -623,7 +624,7 @@ public partial class datum_outfit_waldo
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:25
     public datum_outfit_waldo()
     {
-        name = "Waldo";
+        name = Tt.datum_outfit_waldo.Text;
         uniform = typeof(obj_item_clothing_under_pants_jeans);
         suit = typeof(obj_item_clothing_suit_costume_striped_sweater);
         head = typeof(obj_item_clothing_head_waldo);
@@ -640,7 +641,7 @@ public partial class datum_outfit_synthetic
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:61
     public datum_outfit_synthetic()
     {
-        name = "Factory Error Synth";
+        name = Tt.datum_outfit_synthetic.Text;
         uniform = typeof(obj_item_clothing_under_color_white);
         ears = typeof(obj_item_radio_headset);
     }
@@ -653,7 +654,7 @@ public partial class datum_outfit_invisible_man
     // tg: code/modules/antagonists/fugitive/fugitive_outfits.dm:72
     public datum_outfit_invisible_man()
     {
-        name = "Invisible Man";
+        name = Tt.datum_outfit_invisible_man.Text;
         uniform = typeof(obj_item_clothing_under_suit_black_really);
         back = typeof(obj_item_storage_backpack_satchel_leather);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -677,7 +678,7 @@ public partial class datum_outfit_spacepol
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:2
     public datum_outfit_spacepol()
     {
-        name = "Spacepol Officer";
+        name = Tt.datum_outfit_spacepol.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_officer_spacepol);
         suit = typeof(obj_item_clothing_suit_armor_vest_blueshirt);
         belt = typeof(obj_item_gun_ballistic_automatic_pistol_m1911);
@@ -701,7 +702,7 @@ public partial class datum_outfit_russian_hunter
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:35
     public datum_outfit_russian_hunter()
     {
-        name = "Russian Hunter";
+        name = Tt.datum_outfit_russian_hunter.Text;
         uniform = typeof(obj_item_clothing_under_costume_soviet);
         suit = typeof(obj_item_clothing_suit_armor_bulletproof);
         suit_store = typeof(obj_item_gun_ballistic_rifle_boltaction);
@@ -724,7 +725,7 @@ public partial class datum_outfit_russian_hunter_leader
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:92
     public datum_outfit_russian_hunter_leader()
     {
-        name = "Russian Hunter Leader";
+        name = Tt.datum_outfit_russian_hunter_leader.Text;
         head = typeof(obj_item_clothing_head_costume_ushanka);
         shoes = typeof(obj_item_clothing_shoes_combat);
     }
@@ -737,7 +738,7 @@ public partial class datum_outfit_bountyarmor
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:100
     public datum_outfit_bountyarmor()
     {
-        name = "Bounty Hunter - Armored";
+        name = Tt.datum_outfit_bountyarmor.Text;
         uniform = typeof(obj_item_clothing_under_rank_prisoner);
         back = typeof(obj_item_storage_backpack);
         head = typeof(obj_item_clothing_head_cowboy_bounty);
@@ -780,7 +781,7 @@ public partial class datum_outfit_bountyhook
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:130
     public datum_outfit_bountyhook()
     {
-        name = "Bounty Hunter - Hook";
+        name = Tt.datum_outfit_bountyhook.Text;
         uniform = typeof(obj_item_clothing_under_rank_prisoner);
         back = typeof(obj_item_storage_backpack);
         head = typeof(obj_item_clothing_head_costume_scarecrow_hat);
@@ -819,7 +820,7 @@ public partial class datum_outfit_bountysynth : datum_outfit
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:155
     public datum_outfit_bountysynth()
     {
-        name = "Bounty Hunter - Synth";
+        name = Tt.datum_outfit_bountysynth.Text;
         uniform = typeof(obj_item_clothing_under_rank_prisoner);
         back = typeof(obj_item_storage_backpack);
         suit = typeof(obj_item_clothing_suit_armor_riot);
@@ -857,7 +858,7 @@ public partial class datum_outfit_psyker
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:192
     public datum_outfit_psyker()
     {
-        name = "Psyker-Shikari Hunter";
+        name = Tt.datum_outfit_psyker.Text;
         head = null;
         glasses = null;
         ears = typeof(obj_item_radio_headset_psyker);
@@ -879,7 +880,7 @@ public partial class datum_outfit_psyker_captain : datum_outfit_psyker
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:184
     public datum_outfit_psyker_captain()
     {
-        name = "Psyker-Shikari Leader";
+        name = Tt.datum_outfit_psyker_captain.Text;
         glasses = typeof(obj_item_clothing_glasses_red);
         id_trim = typeof(datum_id_trim_bounty_hunter_psykers_captain);
         suit = typeof(obj_item_clothing_suit_armor_reactive_psykerboost);
@@ -894,7 +895,7 @@ public partial class datum_outfit_psyker_seer
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:217
     public datum_outfit_psyker_seer()
     {
-        name = "Psyker-Shikari Seer";
+        name = Tt.datum_outfit_psyker_seer.Text;
         glasses = typeof(obj_item_clothing_glasses_thermal_monocle);
         ears = typeof(obj_item_radio_headset_psyker_seer);
         uniform = typeof(obj_item_clothing_under_pants_jeans);
@@ -915,7 +916,7 @@ public partial class datum_outfit_mi13_hunter
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:239
     public datum_outfit_mi13_hunter()
     {
-        name = Dm.text("\\improper MI13 Fugitive Retrieval Agent");
+        name = Tt.datum_outfit_mi13_hunter.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_sniper);
         back = typeof(obj_item_storage_backpack_satchel_leather);
         ears = typeof(obj_item_radio_headset_syndicate);
@@ -944,7 +945,7 @@ public partial class datum_outfit_mi13_hunter_chef : datum_outfit_mi13_hunter
     // tg: code/modules/antagonists/fugitive/hunters/hunter_outfits.dm:283
     public datum_outfit_mi13_hunter_chef()
     {
-        name = Dm.text("\\improper MI13 Fugitive Retrieval Agent - Chef Disguise");
+        name = Tt.datum_outfit_mi13_hunter_chef.Text;
         head = typeof(obj_item_clothing_head_utility_chefhat);
         suit = typeof(obj_item_clothing_suit_apron_chef);
         mask = typeof(obj_item_clothing_mask_fakemoustache);
@@ -958,7 +959,7 @@ public partial class datum_outfit_heretic : datum_outfit
     // tg: code/modules/antagonists/heretic/heretic_antag.dm:1176
     public datum_outfit_heretic()
     {
-        name = "Heretic (Preview only)";
+        name = Tt.datum_outfit_heretic.Text;
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_rust);
         head = typeof(obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust);
         r_hand = typeof(obj_item_melee_touch_attack_mansus_fist);
@@ -972,7 +973,7 @@ public partial class datum_outfit_nightmare
     // tg: code/modules/antagonists/nightmare/nightmare.dm:30
     public datum_outfit_nightmare()
     {
-        name = "Nightmare (Preview only)";
+        name = Tt.datum_outfit_nightmare.Text;
     }
 }
 
@@ -983,7 +984,7 @@ public partial class datum_outfit_nuclear_operative : datum_outfit
     // tg: code/modules/antagonists/nukeop/outfits.dm:204
     public datum_outfit_nuclear_operative()
     {
-        name = "Nuclear Operative (Preview only)";
+        name = Tt.datum_outfit_nuclear_operative.Text;
         back = typeof(obj_item_mod_control_pre_equipped_empty_syndicate);
         uniform = typeof(obj_item_clothing_under_syndicate);
     }
@@ -996,7 +997,7 @@ public partial class datum_outfit_nuclear_operative_elite
     // tg: code/modules/antagonists/nukeop/outfits.dm:210
     public datum_outfit_nuclear_operative_elite()
     {
-        name = "Nuclear Operative (Elite, Preview only)";
+        name = Tt.datum_outfit_nuclear_operative_elite.Text;
         back = typeof(obj_item_mod_control_pre_equipped_empty_elite);
         uniform = typeof(obj_item_clothing_under_syndicate);
         l_hand = typeof(obj_item_modular_computer_pda_nukeops);
@@ -1011,7 +1012,7 @@ public partial class datum_outfit_obsessed
     // tg: code/modules/antagonists/obsessed/obsessed.dm:81
     public datum_outfit_obsessed()
     {
-        name = "Obsessed (Preview only)";
+        name = Tt.datum_outfit_obsessed.Text;
         uniform = typeof(obj_item_clothing_under_misc_overalls);
         gloves = typeof(obj_item_clothing_gloves_latex);
         mask = typeof(obj_item_clothing_mask_surgical);
@@ -1028,7 +1029,7 @@ public partial class datum_outfit_paradox_clone : datum_outfit
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:75
     public datum_outfit_paradox_clone()
     {
-        name = "Paradox Clone (Preview only)";
+        name = Tt.datum_outfit_paradox_clone.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_janitor);
         gloves = typeof(obj_item_clothing_gloves_color_black);
         head = typeof(obj_item_clothing_head_soft_purple);
@@ -1042,7 +1043,7 @@ public partial class datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:2
     public datum_outfit_pirate()
     {
-        name = "Space Pirate";
+        name = Tt.datum_outfit_pirate.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_pirate);
         uniform = typeof(obj_item_clothing_under_costume_pirate);
@@ -1061,7 +1062,7 @@ public partial class datum_outfit_pirate_captain : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:33
     public datum_outfit_pirate_captain()
     {
-        name = "Space Pirate Captain";
+        name = Tt.datum_outfit_pirate_captain.Text;
         id_trim = typeof(datum_id_trim_pirate_captain);
         head = typeof(obj_item_clothing_head_costume_pirate_armored);
     }
@@ -1074,7 +1075,7 @@ public partial class datum_outfit_pirate_captain_skeleton : datum_outfit_pirate_
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:39
     public datum_outfit_pirate_captain_skeleton()
     {
-        name = "Space Pirate Captain (Skeleton)";
+        name = Tt.datum_outfit_pirate_captain_skeleton.Text;
         belt = typeof(obj_item_gun_magic_midas_hand);
         l_pocket = typeof(obj_item_coin_gold_doubloon);
     }
@@ -1087,7 +1088,7 @@ public partial class datum_outfit_pirate_space : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:45
     public datum_outfit_pirate_space()
     {
-        name = "Space Pirate (EVA)";
+        name = Tt.datum_outfit_pirate_space.Text;
         suit = typeof(obj_item_clothing_suit_space_pirate);
         suit_store = typeof(obj_item_tank_internals_oxygen);
         head = typeof(obj_item_clothing_head_helmet_space_pirate_bandana);
@@ -1102,7 +1103,7 @@ public partial class datum_outfit_pirate_space_captain : datum_outfit_pirate_spa
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:53
     public datum_outfit_pirate_space_captain()
     {
-        name = "Space Pirate Captain (EVA)";
+        name = Tt.datum_outfit_pirate_space_captain.Text;
         head = typeof(obj_item_clothing_head_helmet_space_pirate);
         id_trim = typeof(datum_id_trim_pirate_captain);
     }
@@ -1115,7 +1116,7 @@ public partial class datum_outfit_pirate_space_captain_cardboard : datum_outfit_
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:60
     public datum_outfit_pirate_space_captain_cardboard()
     {
-        name = "Space Pirate Captain (EVA)";
+        name = Tt.datum_outfit_pirate_space_captain_cardboard.Text;
         l_hand = typeof(obj_item_fake_e_cutlass);
     }
 }
@@ -1127,7 +1128,7 @@ public partial class datum_outfit_pirate_silverscale : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:74
     public datum_outfit_pirate_silverscale()
     {
-        name = "Silver Scale Member";
+        name = Tt.datum_outfit_pirate_silverscale.Text;
         id = typeof(obj_item_card_id_advanced_silver);
         id_trim = typeof(datum_id_trim_pirate_silverscale);
         uniform = typeof(obj_item_clothing_under_syndicate_sniper);
@@ -1154,7 +1155,7 @@ public partial class datum_outfit_pirate_silverscale_captain : datum_outfit_pira
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:88
     public datum_outfit_pirate_silverscale_captain()
     {
-        name = "Silver Scale Captain";
+        name = Tt.datum_outfit_pirate_silverscale_captain.Text;
         id_trim = typeof(datum_id_trim_pirate_captain_silverscale);
         head = typeof(obj_item_clothing_head_costume_crown);
         mask = typeof(obj_item_cigarette_cigar_havana);
@@ -1169,7 +1170,7 @@ public partial class datum_outfit_pirate_interdyne : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:96
     public datum_outfit_pirate_interdyne()
     {
-        name = "Ex-Interdyne Pharmacist";
+        name = Tt.datum_outfit_pirate_interdyne.Text;
         id = typeof(obj_item_card_id_advanced_black);
         id_trim = typeof(datum_id_trim_syndicom_Interdyne_pharmacist);
         uniform = typeof(obj_item_clothing_under_rank_medical_scrubs_coroner);
@@ -1190,7 +1191,7 @@ public partial class datum_outfit_pirate_interdyne_captain : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:110
     public datum_outfit_pirate_interdyne_captain()
     {
-        name = "Ex-Interdyne Senior Resident";
+        name = Tt.datum_outfit_pirate_interdyne_captain.Text;
         id_trim = typeof(datum_id_trim_syndicom_Interdyne_pharmacist_director);
     }
 }
@@ -1202,7 +1203,7 @@ public partial class datum_outfit_pirate_grey : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:115
     public datum_outfit_pirate_grey()
     {
-        name = "The Grey Tide";
+        name = Tt.datum_outfit_pirate_grey.Text;
         id = typeof(obj_item_card_id_advanced_chameleon);
         uniform = typeof(obj_item_clothing_under_color_grey_ancient);
         suit = null;
@@ -1223,7 +1224,7 @@ public partial class datum_outfit_pirate_irs : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:129
     public datum_outfit_pirate_irs()
     {
-        name = "IRS Agent Outfit";
+        name = Tt.datum_outfit_pirate_irs.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_syndicom_irs);
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks);
@@ -1244,7 +1245,7 @@ public partial class datum_outfit_pirate_irs_auditor : datum_outfit_pirate_irs
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:142
     public datum_outfit_pirate_irs_auditor()
     {
-        name = "IRS Head Auditor";
+        name = Tt.datum_outfit_pirate_irs_auditor.Text;
         id_trim = typeof(datum_id_trim_syndicom_irs_auditor);
         uniform = typeof(obj_item_clothing_under_suit_charcoal);
         neck = typeof(obj_item_clothing_neck_tie_red_tied);
@@ -1262,7 +1263,7 @@ public partial class datum_outfit_pirate_lustrous : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:152
     public datum_outfit_pirate_lustrous()
     {
-        name = "Lustrous Scintillant";
+        name = Tt.datum_outfit_pirate_lustrous.Text;
         id = typeof(obj_item_card_id_advanced_black);
         uniform = typeof(obj_item_clothing_under_ethereal_tunic);
         suit = typeof(obj_item_clothing_suit_hooded_ethereal_raincoat);
@@ -1280,7 +1281,7 @@ public partial class datum_outfit_pirate_lustrous_captain : datum_outfit_pirate_
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:163
     public datum_outfit_pirate_lustrous_captain()
     {
-        name = "Lustrous Radiant";
+        name = Tt.datum_outfit_pirate_lustrous_captain.Text;
         glasses = null;
         suit = typeof(obj_item_clothing_suit_jacket_oversized);
         head = typeof(obj_item_clothing_head_costume_crown);
@@ -1295,7 +1296,7 @@ public partial class datum_outfit_pirate_medieval : datum_outfit_pirate
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:172
     public datum_outfit_pirate_medieval()
     {
-        name = "Medieval Warmonger";
+        name = Tt.datum_outfit_pirate_medieval.Text;
         id = null;
         glasses = null;
         uniform = typeof(obj_item_clothing_under_costume_gamberson_military);
@@ -1318,7 +1319,7 @@ public partial class datum_outfit_pirate_medieval_warlord : datum_outfit_pirate_
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:188
     public datum_outfit_pirate_medieval_warlord()
     {
-        name = "Medieval Warlord";
+        name = Tt.datum_outfit_pirate_medieval_warlord.Text;
         neck = typeof(obj_item_bedsheet_pirate);
         suit = typeof(obj_item_clothing_suit_armor_riot_knight_warlord);
         suit_store = null;
@@ -1347,7 +1348,7 @@ public partial class datum_outfit_pirate_siren
     // tg: code/modules/antagonists/pirate/pirate_outfits.dm:206
     public datum_outfit_pirate_siren()
     {
-        name = "Siren Shimai";
+        name = Tt.datum_outfit_pirate_siren.Text;
         uniform = typeof(obj_item_clothing_under_color_jumpskirt_random);
         head = null;
         neck = typeof(obj_item_clothing_neck_necklace_pearl_abyss);
@@ -1375,7 +1376,7 @@ public partial class datum_outfit_revolutionary : datum_outfit
     // tg: code/modules/antagonists/revolution/revolution.dm:592
     public datum_outfit_revolutionary()
     {
-        name = "Revolutionary (Preview only)";
+        name = Tt.datum_outfit_revolutionary.Text;
         uniform = typeof(obj_item_clothing_under_costume_soviet);
         head = typeof(obj_item_clothing_head_costume_ushanka);
         gloves = typeof(obj_item_clothing_gloves_color_black);
@@ -1391,7 +1392,7 @@ public partial class datum_outfit_ninja
     // tg: code/modules/antagonists/space_ninja/outfit.dm:2
     public datum_outfit_ninja()
     {
-        name = "Space Ninja";
+        name = Tt.datum_outfit_ninja.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_ninja);
         glasses = typeof(obj_item_clothing_glasses_night);
         mask = typeof(obj_item_clothing_mask_gas_ninja);
@@ -1419,7 +1420,7 @@ public partial class datum_outfit_ninja_plasmaman : datum_outfit_ninja
     // tg: code/modules/antagonists/space_ninja/outfit.dm:38
     public datum_outfit_ninja_plasmaman()
     {
-        name = "Space Ninja (Plasmaman)";
+        name = Tt.datum_outfit_ninja_plasmaman.Text;
         mask = typeof(obj_item_clothing_mask_gas_ninja_plasmaman);
         r_pocket = typeof(obj_item_tank_internals_plasmaman_belt_full);
     }
@@ -1432,7 +1433,7 @@ public partial class datum_outfit_ninja_preview : datum_outfit
     // tg: code/modules/antagonists/space_ninja/outfit.dm:31
     public datum_outfit_ninja_preview()
     {
-        name = "Space Ninja (Preview only)";
+        name = Tt.datum_outfit_ninja_preview.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_ninja);
         back = typeof(obj_item_mod_control_pre_equipped_empty_ninja);
         suit_store = typeof(obj_item_storage_belt_sheath_ninja);
@@ -1446,7 +1447,7 @@ public partial class datum_outfit_spy : datum_outfit
     // tg: code/modules/antagonists/spy/spy.dm:205
     public datum_outfit_spy()
     {
-        name = "Spy (Preview only)";
+        name = Tt.datum_outfit_spy.Text;
         uniform = typeof(obj_item_clothing_under_suit_black);
         gloves = typeof(obj_item_clothing_gloves_color_black);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
@@ -1464,7 +1465,7 @@ public partial class datum_outfit_traitor
     // tg: code/modules/antagonists/traitor/datum_traitor.dm:322
     public datum_outfit_traitor()
     {
-        name = "Traitor (Preview only)";
+        name = Tt.datum_outfit_traitor.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         suit = typeof(obj_item_clothing_suit_hooded_ablative);
         head = typeof(obj_item_clothing_head_hooded_ablative);
@@ -1483,7 +1484,7 @@ public partial class datum_outfit_contractor_partner
     // tg: code/modules/antagonists/traitor/contractor/contract_teammate.dm:21
     public datum_outfit_contractor_partner()
     {
-        name = "Contractor Support Unit";
+        name = Tt.datum_outfit_contractor_partner.Text;
         uniform = typeof(obj_item_clothing_under_chameleon);
         suit = typeof(obj_item_clothing_suit_chameleon);
         back = typeof(obj_item_storage_backpack);
@@ -1511,7 +1512,7 @@ public partial class datum_outfit_roman
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:300
     public datum_outfit_roman()
     {
-        name = "Roman";
+        name = Tt.datum_outfit_roman.Text;
         head = typeof(obj_item_clothing_head_helmet_roman);
         uniform = typeof(obj_item_clothing_under_costume_roman);
         shoes = typeof(obj_item_clothing_shoes_roman);
@@ -1528,7 +1529,7 @@ public partial class datum_outfit_job_wizard_captain : datum_outfit_job
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/captaincy.dm:98
     public datum_outfit_job_wizard_captain()
     {
-        name = "Captain (Wizard Transformation)";
+        name = Tt.datum_outfit_job_wizard_captain.Text;
         jobtype = typeof(datum_job_captain);
         id = typeof(obj_item_card_id_advanced_gold);
         id_trim = typeof(datum_id_trim_job_captain);
@@ -1557,7 +1558,7 @@ public partial class datum_outfit_job_bitrunner : datum_outfit_job
     // tg: code/modules/bitrunning/job.dm:35
     public datum_outfit_job_bitrunner()
     {
-        name = "Bitrunner";
+        name = Tt.datum_outfit_job_bitrunner.Text;
         jobtype = typeof(datum_job_bitrunner);
         id_trim = typeof(datum_id_trim_job_bitrunner);
         uniform = typeof(obj_item_clothing_under_rank_cargo_bitrunner);
@@ -1573,7 +1574,7 @@ public partial class datum_outfit_job_virtual_domain_iceclimber : datum_outfit_j
     // tg: code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:26
     public datum_outfit_job_virtual_domain_iceclimber()
     {
-        name = "Ice Climber";
+        name = Tt.datum_outfit_job_virtual_domain_iceclimber.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         backpack = typeof(obj_item_storage_backpack_duffelbag);
         shoes = typeof(obj_item_clothing_shoes_winterboots);
@@ -1587,7 +1588,7 @@ public partial class datum_outfit_job_atmos : datum_outfit_job
     // tg: code/modules/jobs/job_types/atmospheric_technician.dm:42
     public datum_outfit_job_atmos()
     {
-        name = "Atmospheric Technician";
+        name = Tt.datum_outfit_job_atmos.Text;
         jobtype = typeof(datum_job_atmospheric_technician);
         id_trim = typeof(datum_id_trim_job_atmospheric_technician);
         uniform = typeof(obj_item_clothing_under_rank_engineering_atmospheric_technician);
@@ -1613,7 +1614,7 @@ public partial class datum_outfit_job_atmos_mod : datum_outfit_job_atmos
     // tg: code/modules/jobs/job_types/atmospheric_technician.dm:64
     public datum_outfit_job_atmos_mod()
     {
-        name = "Atmospheric Technician (MODsuit)";
+        name = Tt.datum_outfit_job_atmos_mod.Text;
         suit = null;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_atmospheric);
@@ -1629,7 +1630,7 @@ public partial class datum_outfit_job_bartender
     // tg: code/modules/jobs/job_types/bartender.dm:50
     public datum_outfit_job_bartender()
     {
-        name = "Bartender";
+        name = Tt.datum_outfit_job_bartender.Text;
         jobtype = typeof(datum_job_bartender);
         id_trim = typeof(datum_id_trim_job_bartender);
         neck = typeof(obj_item_clothing_neck_bowtie);
@@ -1657,7 +1658,7 @@ public partial class datum_outfit_job_botanist : datum_outfit_job
     // tg: code/modules/jobs/job_types/botanist.dm:43
     public datum_outfit_job_botanist()
     {
-        name = "Botanist";
+        name = Tt.datum_outfit_job_botanist.Text;
         jobtype = typeof(datum_job_botanist);
         id_trim = typeof(datum_id_trim_job_botanist);
         uniform = typeof(obj_item_clothing_under_rank_civilian_hydroponics);
@@ -1683,7 +1684,7 @@ public partial class datum_outfit_job_captain
     // tg: code/modules/jobs/job_types/captain.dm:63
     public datum_outfit_job_captain()
     {
-        name = "Captain";
+        name = Tt.datum_outfit_job_captain.Text;
         jobtype = typeof(datum_job_captain);
         id = typeof(obj_item_card_id_advanced_gold);
         id_trim = typeof(datum_id_trim_job_captain);
@@ -1721,7 +1722,7 @@ public partial class datum_outfit_job_captain_mod : datum_outfit_job_captain
     // tg: code/modules/jobs/job_types/captain.dm:125
     public datum_outfit_job_captain_mod()
     {
-        name = "Captain (MODsuit)";
+        name = Tt.datum_outfit_job_captain_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_magnate);
         suit = null;
@@ -1738,7 +1739,7 @@ public partial class datum_outfit_job_cargo_tech : datum_outfit_job
     // tg: code/modules/jobs/job_types/cargo_technician.dm:40
     public datum_outfit_job_cargo_tech()
     {
-        name = "Cargo Technician";
+        name = Tt.datum_outfit_job_cargo_tech.Text;
         jobtype = typeof(datum_job_cargo_technician);
         id_trim = typeof(datum_id_trim_job_cargo_technician);
         uniform = typeof(obj_item_clothing_under_rank_cargo_tech);
@@ -1764,7 +1765,7 @@ public partial class datum_outfit_job_cargo_tech_mod : datum_outfit_job_cargo_te
     // tg: code/modules/jobs/job_types/cargo_technician.dm:56
     public datum_outfit_job_cargo_tech_mod()
     {
-        name = "Cargo Technician (MODsuit)";
+        name = Tt.datum_outfit_job_cargo_tech_mod.Text;
         back = typeof(obj_item_mod_control_pre_equipped_loader);
         suit = null;
     }
@@ -1777,7 +1778,7 @@ public partial class datum_outfit_job_chemist : datum_outfit_job
     // tg: code/modules/jobs/job_types/chemist.dm:42
     public datum_outfit_job_chemist()
     {
-        name = "Chemist";
+        name = Tt.datum_outfit_job_chemist.Text;
         jobtype = typeof(datum_job_chemist);
         id_trim = typeof(datum_id_trim_job_chemist);
         uniform = typeof(obj_item_clothing_under_rank_medical_chemist);
@@ -1805,7 +1806,7 @@ public partial class datum_outfit_job_ce : datum_outfit_job
     // tg: code/modules/jobs/job_types/chief_engineer.dm:63
     public datum_outfit_job_ce()
     {
-        name = "Chief Engineer";
+        name = Tt.datum_outfit_job_ce.Text;
         jobtype = typeof(datum_job_chief_engineer);
         id = typeof(obj_item_card_id_advanced_silver);
         id_trim = typeof(datum_id_trim_job_chief_engineer);
@@ -1842,7 +1843,7 @@ public partial class datum_outfit_job_ce_mod : datum_outfit_job_ce
     // tg: code/modules/jobs/job_types/chief_engineer.dm:93
     public datum_outfit_job_ce_mod()
     {
-        name = "Chief Engineer (MODsuit)";
+        name = Tt.datum_outfit_job_ce_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_advanced);
         glasses = typeof(obj_item_clothing_glasses_meson_engine);
@@ -1861,7 +1862,7 @@ public partial class datum_outfit_job_cmo : datum_outfit_job
     // tg: code/modules/jobs/job_types/chief_medical_officer.dm:57
     public datum_outfit_job_cmo()
     {
-        name = "Chief Medical Officer";
+        name = Tt.datum_outfit_job_cmo.Text;
         jobtype = typeof(datum_job_chief_medical_officer);
         id = typeof(obj_item_card_id_advanced_silver);
         id_trim = typeof(datum_id_trim_job_chief_medical_officer);
@@ -1899,7 +1900,7 @@ public partial class datum_outfit_job_cmo_mod : datum_outfit_job_cmo
     // tg: code/modules/jobs/job_types/chief_medical_officer.dm:90
     public datum_outfit_job_cmo_mod()
     {
-        name = "Chief Medical Officer (MODsuit)";
+        name = Tt.datum_outfit_job_cmo_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_rescue);
         suit = null;
@@ -1918,7 +1919,7 @@ public partial class datum_outfit_job_clown
     // tg: code/modules/jobs/job_types/clown.dm:51
     public datum_outfit_job_clown()
     {
-        name = "Clown";
+        name = Tt.datum_outfit_job_clown.Text;
         jobtype = typeof(datum_job_clown);
         id = typeof(obj_item_card_id_advanced_rainbow);
         id_trim = typeof(datum_id_trim_job_clown);
@@ -1953,7 +1954,7 @@ public partial class datum_outfit_job_clown_mod : datum_outfit_job_clown
     // tg: code/modules/jobs/job_types/clown.dm:81
     public datum_outfit_job_clown_mod()
     {
-        name = "Clown (MODsuit)";
+        name = Tt.datum_outfit_job_clown_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_cosmohonk);
         internals_slot = 16384;
@@ -1967,7 +1968,7 @@ public partial class datum_outfit_job_cook
     // tg: code/modules/jobs/job_types/cook.dm:68
     public datum_outfit_job_cook()
     {
-        name = "Cook";
+        name = Tt.datum_outfit_job_cook.Text;
         jobtype = typeof(datum_job_cook);
         id_trim = typeof(datum_id_trim_job_cook_chef);
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks_service);
@@ -1995,7 +1996,7 @@ public partial class datum_outfit_job_coroner : datum_outfit_job
     // tg: code/modules/jobs/job_types/coroner.dm:49
     public datum_outfit_job_coroner()
     {
-        name = "Coroner";
+        name = Tt.datum_outfit_job_coroner.Text;
         jobtype = typeof(datum_job_coroner);
         id_trim = typeof(datum_id_trim_job_coroner);
         box = typeof(obj_item_storage_box_survival_medical);
@@ -2032,7 +2033,7 @@ public partial class datum_outfit_job_curator
     // tg: code/modules/jobs/job_types/curator.dm:40
     public datum_outfit_job_curator()
     {
-        name = "Curator";
+        name = Tt.datum_outfit_job_curator.Text;
         jobtype = typeof(datum_job_curator);
         id_trim = typeof(datum_id_trim_job_curator);
         uniform = typeof(obj_item_clothing_under_rank_civilian_curator);
@@ -2060,7 +2061,7 @@ public partial class datum_outfit_job_detective
     // tg: code/modules/jobs/job_types/detective.dm:50
     public datum_outfit_job_detective()
     {
-        name = "Detective";
+        name = Tt.datum_outfit_job_detective.Text;
         jobtype = typeof(datum_job_detective);
         id = typeof(obj_item_card_id_advanced_plainclothes);
         id_trim = typeof(datum_id_trim_job_detective);
@@ -2096,7 +2097,7 @@ public partial class datum_outfit_job_geneticist : datum_outfit_job
     // tg: code/modules/jobs/job_types/geneticist.dm:36
     public datum_outfit_job_geneticist()
     {
-        name = "Geneticist";
+        name = Tt.datum_outfit_job_geneticist.Text;
         jobtype = typeof(datum_job_geneticist);
         id_trim = typeof(datum_id_trim_job_geneticist);
         uniform = typeof(obj_item_clothing_under_rank_rnd_geneticist);
@@ -2121,7 +2122,7 @@ public partial class datum_outfit_job_hop
     // tg: code/modules/jobs/job_types/head_of_personnel.dm:94
     public datum_outfit_job_hop()
     {
-        name = "Head of Personnel";
+        name = Tt.datum_outfit_job_hop.Text;
         jobtype = typeof(datum_job_head_of_personnel);
         id = typeof(obj_item_card_id_advanced_platinum);
         id_trim = typeof(datum_id_trim_job_head_of_personnel);
@@ -2150,7 +2151,7 @@ public partial class datum_outfit_job_hos : datum_outfit_job
     // tg: code/modules/jobs/job_types/head_of_security.dm:56
     public datum_outfit_job_hos()
     {
-        name = "Head of Security";
+        name = Tt.datum_outfit_job_hos.Text;
         jobtype = typeof(datum_job_head_of_security);
         id = typeof(obj_item_card_id_advanced_silver);
         id_trim = typeof(datum_id_trim_job_head_of_security);
@@ -2190,7 +2191,7 @@ public partial class datum_outfit_job_hos_mod : datum_outfit_job_hos
     // tg: code/modules/jobs/job_types/head_of_security.dm:92
     public datum_outfit_job_hos_mod()
     {
-        name = "Head of Security (MODsuit)";
+        name = Tt.datum_outfit_job_hos_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_safeguard);
         suit = null;
@@ -2207,7 +2208,7 @@ public partial class datum_outfit_job_janitor
     // tg: code/modules/jobs/job_types/janitor.dm:36
     public datum_outfit_job_janitor()
     {
-        name = "Janitor";
+        name = Tt.datum_outfit_job_janitor.Text;
         jobtype = typeof(datum_job_janitor);
         id_trim = typeof(datum_id_trim_job_janitor);
         uniform = typeof(obj_item_clothing_under_rank_civilian_janitor);
@@ -2232,7 +2233,7 @@ public partial class datum_outfit_job_lawyer
     // tg: code/modules/jobs/job_types/lawyer.dm:33
     public datum_outfit_job_lawyer()
     {
-        name = "Lawyer";
+        name = Tt.datum_outfit_job_lawyer.Text;
         jobtype = typeof(datum_job_lawyer);
         id_trim = typeof(datum_id_trim_job_lawyer);
         uniform = typeof(obj_item_clothing_under_rank_civilian_lawyer_bluesuit);
@@ -2255,7 +2256,7 @@ public partial class datum_outfit_job_doctor : datum_outfit_job
     // tg: code/modules/jobs/job_types/medical_doctor.dm:44
     public datum_outfit_job_doctor()
     {
-        name = "Medical Doctor";
+        name = Tt.datum_outfit_job_doctor.Text;
         jobtype = typeof(datum_job_doctor);
         id_trim = typeof(datum_id_trim_job_medical_doctor);
         uniform = typeof(obj_item_clothing_under_rank_medical_doctor);
@@ -2289,7 +2290,7 @@ public partial class datum_outfit_job_doctor_mod : datum_outfit_job_doctor
     // tg: code/modules/jobs/job_types/paramedic.dm:75
     public datum_outfit_job_doctor_mod()
     {
-        name = "Paramedic (MODsuit)";
+        name = Tt.datum_outfit_job_doctor_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_medical);
         suit = null;
@@ -2308,7 +2309,7 @@ public partial class datum_outfit_job_mime
     // tg: code/modules/jobs/job_types/mime.dm:45
     public datum_outfit_job_mime()
     {
-        name = "Mime";
+        name = Tt.datum_outfit_job_mime.Text;
         jobtype = typeof(datum_job_mime);
         id_trim = typeof(datum_id_trim_job_mime);
         uniform = typeof(obj_item_clothing_under_rank_civilian_mime);
@@ -2340,7 +2341,7 @@ public partial class datum_outfit_job_paramedic : datum_outfit_job
     // tg: code/modules/jobs/job_types/paramedic.dm:44
     public datum_outfit_job_paramedic()
     {
-        name = "Paramedic";
+        name = Tt.datum_outfit_job_paramedic.Text;
         jobtype = typeof(datum_job_paramedic);
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_job_paramedic);
@@ -2379,7 +2380,7 @@ public partial class datum_outfit_job_prisoner
     // tg: code/modules/jobs/job_types/prisoner.dm:53
     public datum_outfit_job_prisoner()
     {
-        name = "Prisoner";
+        name = Tt.datum_outfit_job_prisoner.Text;
         jobtype = typeof(datum_job_prisoner);
         id = typeof(obj_item_card_id_advanced_prisoner);
         id_trim = typeof(datum_id_trim_job_prisoner);
@@ -2399,7 +2400,7 @@ public partial class datum_outfit_job_psychologist : datum_outfit_job
     // tg: code/modules/jobs/job_types/psychologist.dm:38
     public datum_outfit_job_psychologist()
     {
-        name = "Psychologist";
+        name = Tt.datum_outfit_job_psychologist.Text;
         jobtype = typeof(datum_job_psychologist);
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_job_psychologist);
@@ -2432,7 +2433,7 @@ public partial class datum_outfit_job_quartermaster : datum_outfit_job
     // tg: code/modules/jobs/job_types/quartermaster.dm:42
     public datum_outfit_job_quartermaster()
     {
-        name = "Quartermaster";
+        name = Tt.datum_outfit_job_quartermaster.Text;
         jobtype = typeof(datum_job_quartermaster);
         id_trim = typeof(datum_id_trim_job_quartermaster);
         id = typeof(obj_item_card_id_advanced_silver);
@@ -2462,7 +2463,7 @@ public partial class datum_outfit_job_rd : datum_outfit_job
     // tg: code/modules/jobs/job_types/research_director.dm:57
     public datum_outfit_job_rd()
     {
-        name = "Research Director";
+        name = Tt.datum_outfit_job_rd.Text;
         jobtype = typeof(datum_job_research_director);
         id = typeof(obj_item_card_id_advanced_silver);
         id_trim = typeof(datum_id_trim_job_research_director);
@@ -2499,7 +2500,7 @@ public partial class datum_outfit_job_rd_mod : datum_outfit_job_rd
     // tg: code/modules/jobs/job_types/research_director.dm:86
     public datum_outfit_job_rd_mod()
     {
-        name = "Research Director (MODsuit)";
+        name = Tt.datum_outfit_job_rd_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_research);
         suit = null;
@@ -2516,7 +2517,7 @@ public partial class datum_outfit_job_roboticist : datum_outfit_job
     // tg: code/modules/jobs/job_types/roboticist.dm:43
     public datum_outfit_job_roboticist()
     {
-        name = "Roboticist";
+        name = Tt.datum_outfit_job_roboticist.Text;
         jobtype = typeof(datum_job_roboticist);
         id_trim = typeof(datum_id_trim_job_roboticist);
         uniform = typeof(obj_item_clothing_under_rank_rnd_roboticist);
@@ -2546,7 +2547,7 @@ public partial class datum_outfit_job_roboticist_mod : datum_outfit_job_robotici
     // tg: code/modules/jobs/job_types/roboticist.dm:63
     public datum_outfit_job_roboticist_mod()
     {
-        name = "Roboticist (MODsuit)";
+        name = Tt.datum_outfit_job_roboticist_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_standard);
         suit = null;
@@ -2562,7 +2563,7 @@ public partial class datum_outfit_job_scientist
     // tg: code/modules/jobs/job_types/scientist.dm:41
     public datum_outfit_job_scientist()
     {
-        name = "Scientist";
+        name = Tt.datum_outfit_job_scientist.Text;
         jobtype = typeof(datum_job_scientist);
         id_trim = typeof(datum_id_trim_job_scientist);
         uniform = typeof(obj_item_clothing_under_rank_rnd_scientist);
@@ -2585,7 +2586,7 @@ public partial class datum_outfit_job_scientist_consistent
     // tg: code/modules/jobs/job_types/scientist.dm:72
     public datum_outfit_job_scientist_consistent()
     {
-        name = "Scientist - Consistent";
+        name = Tt.datum_outfit_job_scientist_consistent.Text;
     }
 }
 
@@ -2596,7 +2597,7 @@ public partial class datum_outfit_job_security : datum_outfit_job
     // tg: code/modules/jobs/job_types/security_officer.dm:223
     public datum_outfit_job_security()
     {
-        name = "Security Officer";
+        name = Tt.datum_outfit_job_security.Text;
         jobtype = typeof(datum_job_security_officer);
         id_trim = typeof(datum_id_trim_job_security_officer);
         uniform = typeof(obj_item_clothing_under_rank_security_officer);
@@ -2634,7 +2635,7 @@ public partial class datum_outfit_job_security_mod : datum_outfit_job_security
     // tg: code/modules/jobs/job_types/security_officer.dm:258
     public datum_outfit_job_security_mod()
     {
-        name = "Security Officer (MODsuit)";
+        name = Tt.datum_outfit_job_security_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_security);
         suit = null;
@@ -2651,7 +2652,7 @@ public partial class datum_outfit_job_miner : datum_outfit_job
     // tg: code/modules/jobs/job_types/shaft_miner.dm:33
     public datum_outfit_job_miner()
     {
-        name = "Shaft Miner";
+        name = Tt.datum_outfit_job_miner.Text;
         jobtype = typeof(datum_job_shaft_miner);
         id_trim = typeof(datum_id_trim_job_shaft_miner);
         uniform = typeof(obj_item_clothing_under_rank_cargo_miner_lavaland);
@@ -2686,7 +2687,7 @@ public partial class datum_outfit_job_miner_equipped : datum_outfit_job_miner
     // tg: code/modules/jobs/job_types/shaft_miner.dm:64
     public datum_outfit_job_miner_equipped()
     {
-        name = "Shaft Miner (Equipment)";
+        name = Tt.datum_outfit_job_miner_equipped.Text;
         suit = typeof(obj_item_clothing_suit_hooded_explorer);
         suit_store = typeof(obj_item_tank_internals_oxygen);
         glasses = typeof(obj_item_clothing_glasses_meson);
@@ -2709,7 +2710,7 @@ public partial class datum_outfit_job_miner_equipped_mod : datum_outfit_job_mine
     // tg: code/modules/jobs/job_types/shaft_miner.dm:81
     public datum_outfit_job_miner_equipped_mod()
     {
-        name = "Shaft Miner (Equipment + MODsuit)";
+        name = Tt.datum_outfit_job_miner_equipped_mod.Text;
         back = typeof(obj_item_mod_control_pre_equipped_mining);
         suit = null;
         mask = typeof(obj_item_clothing_mask_gas_explorer);
@@ -2723,7 +2724,7 @@ public partial class datum_outfit_job_miner_equipped_combat
     // tg: code/modules/jobs/job_types/shaft_miner.dm:87
     public datum_outfit_job_miner_equipped_combat()
     {
-        name = "Shaft Miner (Combat-Ready)";
+        name = Tt.datum_outfit_job_miner_equipped_combat.Text;
         glasses = typeof(obj_item_clothing_glasses_hud_health_night_meson);
         gloves = typeof(obj_item_clothing_gloves_bracer);
         accessory = typeof(obj_item_clothing_accessory_talisman);
@@ -2749,7 +2750,7 @@ public partial class datum_outfit_job_engineer : datum_outfit_job
     // tg: code/modules/jobs/job_types/station_engineer.dm:51
     public datum_outfit_job_engineer()
     {
-        name = "Station Engineer";
+        name = Tt.datum_outfit_job_engineer.Text;
         jobtype = typeof(datum_job_station_engineer);
         id_trim = typeof(datum_id_trim_job_station_engineer);
         uniform = typeof(obj_item_clothing_under_rank_engineering_engineer);
@@ -2784,7 +2785,7 @@ public partial class datum_outfit_job_engineer_gloved : datum_outfit_job_enginee
     // tg: code/modules/jobs/job_types/station_engineer.dm:79
     public datum_outfit_job_engineer_gloved()
     {
-        name = "Station Engineer (Gloves)";
+        name = Tt.datum_outfit_job_engineer_gloved.Text;
         gloves = typeof(obj_item_clothing_gloves_color_yellow);
     }
 }
@@ -2796,7 +2797,7 @@ public partial class datum_outfit_job_engineer_mod : datum_outfit_job_engineer
     // tg: code/modules/jobs/job_types/station_engineer.dm:84
     public datum_outfit_job_engineer_mod()
     {
-        name = "Station Engineer (MODsuit)";
+        name = Tt.datum_outfit_job_engineer_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_engineering);
         head = null;
@@ -2812,7 +2813,7 @@ public partial class datum_outfit_job_warden : datum_outfit_job
     // tg: code/modules/jobs/job_types/warden.dm:54
     public datum_outfit_job_warden()
     {
-        name = "Warden";
+        name = Tt.datum_outfit_job_warden.Text;
         jobtype = typeof(datum_job_warden);
         id_trim = typeof(datum_id_trim_job_warden);
         uniform = typeof(obj_item_clothing_under_rank_security_warden);
@@ -2851,7 +2852,7 @@ public partial class datum_outfit_job_assistant_gimmick
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:5
     public datum_outfit_job_assistant_gimmick()
     {
-        name = "Gimmick Assistant";
+        name = Tt.datum_outfit_job_assistant_gimmick.Text;
     }
 }
 
@@ -2862,7 +2863,7 @@ public partial class datum_outfit_job_assistant_gimmick_bee : datum_outfit_job_a
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:14
     public datum_outfit_job_assistant_gimmick_bee()
     {
-        name = "Gimmick Assistant - Bee";
+        name = Tt.datum_outfit_job_assistant_gimmick_bee.Text;
         suit = typeof(obj_item_clothing_suit_hooded_bee_costume);
         uniform = typeof(obj_item_clothing_under_color_yellow);
         l_pocket = typeof(obj_item_coupon_bee);
@@ -2877,7 +2878,7 @@ public partial class datum_outfit_job_assistant_gimmick_chicken : datum_outfit_j
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:29
     public datum_outfit_job_assistant_gimmick_chicken()
     {
-        name = "Gimmick Assistant - Chicken";
+        name = Tt.datum_outfit_job_assistant_gimmick_chicken.Text;
         suit = typeof(obj_item_clothing_suit_costume_chickensuit);
         head = typeof(obj_item_clothing_head_costume_chicken);
         l_hand = typeof(obj_item_storage_fancy_egg_box_fertile);
@@ -2892,7 +2893,7 @@ public partial class datum_outfit_job_assistant_gimmick_cyborg
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:38
     public datum_outfit_job_assistant_gimmick_cyborg()
     {
-        name = "Gimmick Assistant - Cardborg";
+        name = Tt.datum_outfit_job_assistant_gimmick_cyborg.Text;
         suit = typeof(obj_item_clothing_suit_costume_cardborg);
         head = typeof(obj_item_clothing_head_costume_cardborg);
         r_hand = typeof(obj_item_weldingtool_largetank);
@@ -2909,7 +2910,7 @@ public partial class datum_outfit_job_assistant_gimmick_skater : datum_outfit_jo
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:56
     public datum_outfit_job_assistant_gimmick_skater()
     {
-        name = "Gimmick Assistant - Skater";
+        name = Tt.datum_outfit_job_assistant_gimmick_skater.Text;
         head = typeof(obj_item_clothing_head_helmet_taghelm_red);
         suit = typeof(obj_item_clothing_suit_redtag);
         l_hand = typeof(obj_item_melee_skateboard);
@@ -2925,7 +2926,7 @@ public partial class datum_outfit_job_assistant_gimmick_rollerskater : datum_out
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:67
     public datum_outfit_job_assistant_gimmick_rollerskater()
     {
-        name = "Gimmick Assistant - Rollerskater";
+        name = Tt.datum_outfit_job_assistant_gimmick_rollerskater.Text;
         head = typeof(obj_item_clothing_head_helmet_taghelm_blue);
         suit = typeof(obj_item_clothing_suit_bluetag);
         shoes = typeof(obj_item_clothing_shoes_wheelys_rollerskates);
@@ -2941,7 +2942,7 @@ public partial class datum_outfit_job_assistant_gimmick_fisher : datum_outfit_jo
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:78
     public datum_outfit_job_assistant_gimmick_fisher()
     {
-        name = "Gimmick Assistant - Fisher";
+        name = Tt.datum_outfit_job_assistant_gimmick_fisher.Text;
         suit = typeof(obj_item_clothing_suit_jacket_puffer_vest);
         uniform = typeof(obj_item_clothing_under_color_blue);
         r_hand = typeof(obj_item_storage_toolbox_fishing);
@@ -2956,7 +2957,7 @@ public partial class datum_outfit_job_assistant_gimmick_patient : datum_outfit_j
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:87
     public datum_outfit_job_assistant_gimmick_patient()
     {
-        name = "Gimmick Assistant - Patient";
+        name = Tt.datum_outfit_job_assistant_gimmick_patient.Text;
         suit = typeof(obj_item_clothing_suit_apron_surgical);
         l_pocket = typeof(obj_item_storage_pill_bottle_multiver);
         r_pocket = typeof(obj_item_storage_pill_bottle_mutadone);
@@ -2972,7 +2973,7 @@ public partial class datum_outfit_job_assistant_gimmick_mopper
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:98
     public datum_outfit_job_assistant_gimmick_mopper()
     {
-        name = "Gimmick Assistant - Mopper";
+        name = Tt.datum_outfit_job_assistant_gimmick_mopper.Text;
         suit = typeof(obj_item_clothing_suit_caution);
         uniform = typeof(obj_item_clothing_under_color_lightpurple);
         l_hand = typeof(obj_item_mop);
@@ -2987,7 +2988,7 @@ public partial class datum_outfit_job_assistant_gimmick_broomer : datum_outfit_j
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:117
     public datum_outfit_job_assistant_gimmick_broomer()
     {
-        name = "Gimmick Assistant - Broomer";
+        name = Tt.datum_outfit_job_assistant_gimmick_broomer.Text;
         suit = typeof(obj_item_clothing_suit_caution);
         uniform = typeof(obj_item_clothing_under_color_lightpurple);
         l_hand = typeof(obj_item_pushbroom);
@@ -3003,7 +3004,7 @@ public partial class datum_outfit_job_assistant_gimmick_hall_monitor : datum_out
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:127
     public datum_outfit_job_assistant_gimmick_hall_monitor()
     {
-        name = "Gimmick Assistant - Hall Monitor";
+        name = Tt.datum_outfit_job_assistant_gimmick_hall_monitor.Text;
         head = typeof(obj_item_clothing_head_collectable_police);
         mask = typeof(obj_item_clothing_mask_whistle);
         uniform = typeof(obj_item_clothing_under_color_red);
@@ -3019,7 +3020,7 @@ public partial class datum_outfit_job_assistant_gimmick_monkey : datum_outfit_jo
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:137
     public datum_outfit_job_assistant_gimmick_monkey()
     {
-        name = "Gimmick Assistant - Monkey";
+        name = Tt.datum_outfit_job_assistant_gimmick_monkey.Text;
         suit = typeof(obj_item_clothing_suit_costume_monkeysuit);
         mask = typeof(obj_item_clothing_mask_gas_monkeymask);
         l_pocket = typeof(obj_item_food_monkeycube);
@@ -3035,7 +3036,7 @@ public partial class datum_outfit_job_assistant_gimmick_flesh : datum_outfit_job
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:146
     public datum_outfit_job_assistant_gimmick_flesh()
     {
-        name = "Gimmick Assistant - Fleshy";
+        name = Tt.datum_outfit_job_assistant_gimmick_flesh.Text;
         suit = typeof(obj_item_clothing_suit_hooded_bloated_human);
         r_hand = typeof(obj_item_toy_foamblade);
         outfit_weight = 1;
@@ -3049,7 +3050,7 @@ public partial class datum_outfit_job_assistant_gimmick_lightbringer : datum_out
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:153
     public datum_outfit_job_assistant_gimmick_lightbringer()
     {
-        name = "Gimmick Assistant - Lightbringer";
+        name = Tt.datum_outfit_job_assistant_gimmick_lightbringer.Text;
         uniform = typeof(obj_item_clothing_under_color_yellow);
         head = typeof(obj_item_clothing_head_costume_cueball);
         gloves = typeof(obj_item_clothing_gloves_color_black);
@@ -3066,7 +3067,7 @@ public partial class datum_outfit_job_assistant_gimmick_handyman : datum_outfit_
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:164
     public datum_outfit_job_assistant_gimmick_handyman()
     {
-        name = "Gimmick Assistant - Handyman";
+        name = Tt.datum_outfit_job_assistant_gimmick_handyman.Text;
         suit = typeof(obj_item_clothing_suit_hazardvest);
         belt = typeof(obj_item_storage_belt_utility_full);
         head = typeof(obj_item_clothing_head_utility_hardhat);
@@ -3084,7 +3085,7 @@ public partial class datum_outfit_job_assistant_gimmick_magician : datum_outfit_
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:176
     public datum_outfit_job_assistant_gimmick_magician()
     {
-        name = "Gimmick Assistant - Magician";
+        name = Tt.datum_outfit_job_assistant_gimmick_magician.Text;
         head = typeof(obj_item_clothing_head_hats_tophat);
         uniform = typeof(obj_item_clothing_under_color_lightpurple);
         l_hand = typeof(obj_item_gun_magic_wand_nothing);
@@ -3099,7 +3100,7 @@ public partial class datum_outfit_job_assistant_gimmick_firefighter : datum_outf
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:186
     public datum_outfit_job_assistant_gimmick_firefighter()
     {
-        name = "Gimmick Assistant - Firefighter";
+        name = Tt.datum_outfit_job_assistant_gimmick_firefighter.Text;
         head = typeof(obj_item_clothing_head_utility_hardhat_red);
         suit = typeof(obj_item_clothing_suit_hazardvest);
         uniform = typeof(obj_item_clothing_under_color_red);
@@ -3116,7 +3117,7 @@ public partial class datum_outfit_job_assistant_gimmick_gardener : datum_outfit_
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:198
     public datum_outfit_job_assistant_gimmick_gardener()
     {
-        name = "Gimmick Assistant - Gardener";
+        name = Tt.datum_outfit_job_assistant_gimmick_gardener.Text;
         uniform = typeof(obj_item_clothing_under_color_green);
         l_pocket = typeof(obj_item_knife_plastic);
         l_hand = typeof(obj_item_kirbyplants_random);
@@ -3138,7 +3139,7 @@ public partial class datum_outfit_job_assistant_gimmick_artist : datum_outfit_jo
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:208
     public datum_outfit_job_assistant_gimmick_artist()
     {
-        name = "Gimmick Assistant - Artist";
+        name = Tt.datum_outfit_job_assistant_gimmick_artist.Text;
         uniform = typeof(obj_item_clothing_under_color_rainbow);
         outfit_weight = 3;
     }
@@ -3158,7 +3159,7 @@ public partial class datum_outfit_job_assistant_gimmick_bear : datum_outfit_job_
     // tg: code/modules/jobs/job_types/assistant/gimmick_assistants.dm:216
     public datum_outfit_job_assistant_gimmick_bear()
     {
-        name = "Gimmick Assistant - Bear";
+        name = Tt.datum_outfit_job_assistant_gimmick_bear.Text;
         head = typeof(obj_item_clothing_head_costume_bearpelt);
         suit = typeof(obj_item_clothing_suit_costume_bear_suit);
         shoes = typeof(obj_item_clothing_shoes_sneakers_black);
@@ -3174,7 +3175,7 @@ public partial class datum_outfit_job_assistant_breath_mask : datum_outfit_job_a
     // tg: code/modules/shuttle/shuttle_events/humans.dm:34
     public datum_outfit_job_assistant_breath_mask()
     {
-        name = "Assistant - Breathmask";
+        name = Tt.datum_outfit_job_assistant_breath_mask.Text;
         mask = typeof(obj_item_clothing_mask_breath);
         l_pocket = typeof(obj_item_tank_internals_emergency_oxygen);
         internals_slot = 32768;
@@ -3188,7 +3189,7 @@ public partial class datum_outfit_job_assistant_hitchhiker : datum_outfit_job_as
     // tg: code/modules/shuttle/shuttle_events/humans.dm:79
     public datum_outfit_job_assistant_hitchhiker()
     {
-        name = "Assistant - Hitchhiker";
+        name = Tt.datum_outfit_job_assistant_hitchhiker.Text;
         mask = typeof(obj_item_clothing_mask_breath);
         suit = typeof(obj_item_clothing_suit_space_eva);
         head = typeof(obj_item_clothing_head_helmet_space_eva);
@@ -3205,7 +3206,7 @@ public partial class datum_outfit_job_chaplain : datum_outfit_job
     // tg: code/modules/jobs/job_types/chaplain/chaplain.dm:118
     public datum_outfit_job_chaplain()
     {
-        name = "Chaplain";
+        name = Tt.datum_outfit_job_chaplain.Text;
         jobtype = typeof(datum_job_chaplain);
         id_trim = typeof(datum_id_trim_job_chaplain);
         uniform = typeof(obj_item_clothing_under_rank_civilian_chaplain);
@@ -3232,7 +3233,7 @@ public partial class datum_outfit_job_bridge_assistant : datum_outfit_job
     // tg: code/modules/jobs/job_types/station_trait/bridge_assistant.dm:65
     public datum_outfit_job_bridge_assistant()
     {
-        name = "Bridge Assistant";
+        name = Tt.datum_outfit_job_bridge_assistant.Text;
         jobtype = typeof(datum_job_bridge_assistant);
         id_trim = typeof(datum_id_trim_job_bridge_assistant);
         uniform = typeof(obj_item_clothing_under_trek_command_next);
@@ -3263,7 +3264,7 @@ public partial class datum_outfit_job_human_ai
     // tg: code/modules/jobs/job_types/station_trait/human_ai.dm:92
     public datum_outfit_job_human_ai()
     {
-        name = "Human AI";
+        name = Tt.datum_outfit_job_human_ai.Text;
         jobtype = typeof(datum_job_human_ai);
         id = typeof(obj_item_card_id_advanced_robotic);
         id_trim = typeof(datum_id_trim_job_human_ai);
@@ -3291,7 +3292,7 @@ public partial class datum_outfit_job_pun_pun : datum_outfit_job
     // tg: code/modules/jobs/job_types/station_trait/pun_pun.dm:43
     public datum_outfit_job_pun_pun()
     {
-        name = "Pun Pun";
+        name = Tt.datum_outfit_job_pun_pun.Text;
         jobtype = typeof(datum_job_pun_pun);
         id_trim = typeof(datum_id_trim_job_pun_pun);
         belt = typeof(obj_item_modular_computer_pda_pun_pun);
@@ -3314,7 +3315,7 @@ public partial class datum_outfit_job_veteran_advisor : datum_outfit_job
     // tg: code/modules/jobs/job_types/station_trait/veteran_advisor.dm:62
     public datum_outfit_job_veteran_advisor()
     {
-        name = "Veteran Security Advisor";
+        name = Tt.datum_outfit_job_veteran_advisor.Text;
         jobtype = typeof(datum_job_veteran_advisor);
         id_trim = typeof(datum_id_trim_job_veteran_advisor);
         uniform = typeof(obj_item_clothing_under_rank_security_officer_formal);
@@ -3347,7 +3348,7 @@ public partial class datum_outfit_academy_knight : datum_outfit
     // tg: code/modules/awaymissions/mission_code/academy/academy_items_and_mobs.dm:83
     public datum_outfit_academy_knight()
     {
-        name = "Knight";
+        name = Tt.datum_outfit_academy_knight.Text;
         uniform = typeof(obj_item_clothing_under_costume_gamberson_military);
         mask = typeof(obj_item_clothing_mask_bandana);
         ears = typeof(obj_item_radio_headset);
@@ -3367,7 +3368,7 @@ public partial class datum_outfit_mr_corporate : datum_outfit
     // tg: code/modules/awaymissions/mission_code/academy/academy_trader.dm:18
     public datum_outfit_mr_corporate()
     {
-        name = "Centcom official";
+        name = Tt.datum_outfit_mr_corporate.Text;
         uniform = typeof(obj_item_clothing_under_rank_centcom_commander);
         mask = typeof(obj_item_clothing_mask_gas_atmos_centcom);
         ears = typeof(obj_item_radio_headset_headset_cent_alt_leader);
@@ -3389,7 +3390,7 @@ public partial class datum_outfit_basketball
     // tg: code/modules/basketball/basketball_teams.dm:3
     public datum_outfit_basketball()
     {
-        name = "Basketball Team Uniform";
+        name = Tt.datum_outfit_basketball.Text;
         uniform = typeof(obj_item_clothing_under_color_black);
         shoes = typeof(obj_item_clothing_shoes_sneakers_white);
         id = typeof(obj_item_card_id_away);
@@ -3410,7 +3411,7 @@ public partial class datum_outfit_basketball_referee : datum_outfit_basketball
     // tg: code/modules/basketball/basketball_teams.dm:55
     public datum_outfit_basketball_referee()
     {
-        name = "Basketball Referee";
+        name = Tt.datum_outfit_basketball_referee.Text;
         uniform = typeof(obj_item_clothing_under_costume_referee);
         shoes = typeof(obj_item_clothing_shoes_laceup);
         mask = typeof(obj_item_clothing_mask_whistle_minigame);
@@ -3427,7 +3428,7 @@ public partial class datum_outfit_basketball_nanotrasen : datum_outfit_basketbal
     // tg: code/modules/basketball/basketball_teams.dm:64
     public datum_outfit_basketball_nanotrasen()
     {
-        name = "Basketball NT Team";
+        name = Tt.datum_outfit_basketball_nanotrasen.Text;
         undershirt = typeof(datum_sprite_accessory_clothing_undershirt_bluejersey);
         uniform = typeof(obj_item_clothing_under_shorts_blue);
         suit = typeof(obj_item_clothing_suit_jacket_letterman_nanotrasen);
@@ -3442,7 +3443,7 @@ public partial class datum_outfit_basketball_greytide_worldwide : datum_outfit_b
     // tg: code/modules/basketball/basketball_teams.dm:71
     public datum_outfit_basketball_greytide_worldwide()
     {
-        name = "Basketball Greytide Worldwide";
+        name = Tt.datum_outfit_basketball_greytide_worldwide.Text;
         uniform = typeof(obj_item_clothing_under_color_grey_ancient);
         shoes = typeof(obj_item_clothing_shoes_sneakers_brown);
         mask = typeof(obj_item_clothing_mask_gas_prop);
@@ -3459,7 +3460,7 @@ public partial class datum_outfit_basketball_space_surfers : datum_outfit_basket
     // tg: code/modules/basketball/basketball_teams.dm:88
     public datum_outfit_basketball_space_surfers()
     {
-        name = "Basketball Space Surfers";
+        name = Tt.datum_outfit_basketball_space_surfers.Text;
         shoes = typeof(obj_item_clothing_shoes_magboots_basketball);
         suit = typeof(obj_item_clothing_suit_space_basketball);
         head = typeof(obj_item_clothing_head_helmet_space);
@@ -3475,7 +3476,7 @@ public partial class datum_outfit_basketball_lusty_xenomorphs
     // tg: code/modules/basketball/basketball_teams.dm:96
     public datum_outfit_basketball_lusty_xenomorphs()
     {
-        name = "Basketball Lusty Xenomorphs";
+        name = Tt.datum_outfit_basketball_lusty_xenomorphs.Text;
         suit = typeof(obj_item_clothing_suit_costume_xenos);
         head = typeof(obj_item_clothing_head_costume_xenos);
         mask = typeof(obj_item_clothing_mask_chameleon);
@@ -3489,7 +3490,7 @@ public partial class datum_outfit_basketball_ass_blast_usa : datum_outfit_basket
     // tg: code/modules/basketball/basketball_teams.dm:111
     public datum_outfit_basketball_ass_blast_usa()
     {
-        name = "Basketball Ass Blast USA";
+        name = Tt.datum_outfit_basketball_ass_blast_usa.Text;
         uniform = typeof(obj_item_clothing_under_misc_patriotsuit);
         shoes = typeof(obj_item_clothing_shoes_sneakers_red);
         neck = typeof(obj_item_bedsheet_patriot);
@@ -3503,7 +3504,7 @@ public partial class datum_outfit_basketball_soviet_bears : datum_outfit_basketb
     // tg: code/modules/basketball/basketball_teams.dm:117
     public datum_outfit_basketball_soviet_bears()
     {
-        name = "Basketball Soviet Bears";
+        name = Tt.datum_outfit_basketball_soviet_bears.Text;
         uniform = typeof(obj_item_clothing_under_costume_soviet);
         shoes = typeof(obj_item_clothing_shoes_winterboots);
         head = typeof(obj_item_clothing_head_costume_ushanka);
@@ -3518,7 +3519,7 @@ public partial class datum_outfit_basketball_ash_gladiators : datum_outfit_baske
     // tg: code/modules/basketball/basketball_teams.dm:124
     public datum_outfit_basketball_ash_gladiators()
     {
-        name = "Basketball Ash Gladiators";
+        name = Tt.datum_outfit_basketball_ash_gladiators.Text;
         head = typeof(obj_item_clothing_head_helmet_gladiator);
         uniform = typeof(obj_item_clothing_under_costume_gladiator_ash_walker);
         back = typeof(obj_item_spear);
@@ -3533,7 +3534,7 @@ public partial class datum_outfit_basketball_beach_bums : datum_outfit_basketbal
     // tg: code/modules/basketball/basketball_teams.dm:131
     public datum_outfit_basketball_beach_bums()
     {
-        name = "Basketball Beach Bums";
+        name = Tt.datum_outfit_basketball_beach_bums.Text;
         undershirt = typeof(datum_sprite_accessory_clothing_undershirt_nude);
         underwear = typeof(datum_sprite_accessory_clothing_underwear_nude);
         socks = typeof(datum_sprite_accessory_clothing_socks_nude);
@@ -3550,7 +3551,7 @@ public partial class datum_outfit_echolocator
     // tg: code/modules/bitrunning/outfits.dm:4
     public datum_outfit_echolocator()
     {
-        name = "Bitrunning Echolocator";
+        name = Tt.datum_outfit_echolocator.Text;
         glasses = typeof(obj_item_clothing_glasses_blindfold);
         ears = typeof(obj_item_radio_headset_psyker);
         uniform = typeof(obj_item_clothing_under_abductor);
@@ -3568,7 +3569,7 @@ public partial class datum_outfit_bitductor : datum_outfit
     // tg: code/modules/bitrunning/outfits.dm:20
     public datum_outfit_bitductor()
     {
-        name = "Bitrunning Abductor";
+        name = Tt.datum_outfit_bitductor.Text;
         uniform = typeof(obj_item_clothing_under_abductor);
         gloves = typeof(obj_item_clothing_gloves_fingerless);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
@@ -3585,7 +3586,7 @@ public partial class datum_outfit_beachbum_combat
     // tg: code/modules/bitrunning/outfits.dm:27
     public datum_outfit_beachbum_combat()
     {
-        name = "Beachbum: Island Combat";
+        name = Tt.datum_outfit_beachbum_combat.Text;
         id = typeof(obj_item_card_id_advanced);
         l_pocket = null;
         r_pocket = null;
@@ -3609,7 +3610,7 @@ public partial class datum_outfit_virtual_pirate : datum_outfit
     // tg: code/modules/bitrunning/spawners.dm:70
     public datum_outfit_virtual_pirate()
     {
-        name = "Virtual Pirate";
+        name = Tt.datum_outfit_virtual_pirate.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_pirate);
         uniform = typeof(obj_item_clothing_under_costume_pirate);
@@ -3627,7 +3628,7 @@ public partial class datum_outfit_virtual_syndicate
     // tg: code/modules/bitrunning/spawners.dm:95
     public datum_outfit_virtual_syndicate()
     {
-        name = "Virtual Syndie";
+        name = Tt.datum_outfit_virtual_syndicate.Text;
         id = typeof(obj_item_card_id_advanced_chameleon);
         id_trim = typeof(datum_id_trim_chameleon_operative);
         uniform = typeof(obj_item_clothing_under_syndicate);
@@ -3651,7 +3652,7 @@ public partial class datum_outfit_cyber_police
     // tg: code/modules/bitrunning/antagonists/cyber_police.dm:18
     public datum_outfit_cyber_police()
     {
-        name = "Cyber Police";
+        name = Tt.datum_outfit_cyber_police.Text;
         glasses = typeof(obj_item_clothing_glasses_sunglasses);
         gloves = typeof(obj_item_clothing_gloves_color_black);
         id = typeof(obj_item_card_id_advanced);
@@ -3668,7 +3669,7 @@ public partial class datum_outfit_cyber_police_tactical
     // tg: code/modules/bitrunning/antagonists/cyber_tac.dm:17
     public datum_outfit_cyber_police_tactical()
     {
-        name = "Cyber Tac";
+        name = Tt.datum_outfit_cyber_police_tactical.Text;
         back = typeof(obj_item_mod_control_pre_equipped_glitch);
         l_hand = typeof(obj_item_gun_ballistic_automatic_m90);
     }
@@ -3688,7 +3689,7 @@ public partial class datum_outfit_virtual_domain_heretic
     // tg: code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:63
     public datum_outfit_virtual_domain_heretic()
     {
-        name = "Virtual Domain Heretic";
+        name = Tt.datum_outfit_virtual_domain_heretic.Text;
         uniform = typeof(obj_item_clothing_under_color_black);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
         neck = typeof(obj_item_clothing_neck_heretic_focus);
@@ -3703,7 +3704,7 @@ public partial class datum_outfit_factory : datum_outfit
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:53
     public datum_outfit_factory()
     {
-        name = "Factory Worker";
+        name = Tt.datum_outfit_factory.Text;
         id_trim = typeof(datum_id_trim_factory);
         id = typeof(obj_item_card_id_advanced);
         uniform = typeof(obj_item_clothing_under_rank_cargo_tech);
@@ -3723,7 +3724,7 @@ public partial class datum_outfit_factory_guard : datum_outfit_factory
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:66
     public datum_outfit_factory_guard()
     {
-        name = "Factory Guard";
+        name = Tt.datum_outfit_factory_guard.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_officer_grey);
         suit = typeof(obj_item_clothing_suit_armor_vest_alt);
         belt = typeof(obj_item_radio);
@@ -3742,7 +3743,7 @@ public partial class datum_outfit_factory_qm : datum_outfit_factory
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:78
     public datum_outfit_factory_qm()
     {
-        name = "Factory Quartermaster";
+        name = Tt.datum_outfit_factory_qm.Text;
         id_trim = typeof(datum_id_trim_factory_qm);
         id = typeof(obj_item_card_id_advanced_silver);
         uniform = typeof(obj_item_clothing_under_rank_cargo_qm);
@@ -3770,7 +3771,7 @@ public partial class datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:4
     public datum_outfit_ctf()
     {
-        name = "CTF Rifleman (Solo)";
+        name = Tt.datum_outfit_ctf.Text;
         ears = typeof(obj_item_radio_headset);
         uniform = typeof(obj_item_clothing_under_syndicate);
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf);
@@ -3798,7 +3799,7 @@ public partial class datum_outfit_ctf_instagib : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:62
     public datum_outfit_ctf_instagib()
     {
-        name = "CTF Instagib (Solo)";
+        name = Tt.datum_outfit_ctf_instagib.Text;
         l_hand = typeof(obj_item_gun_energy_laser_instakill_ctf);
         shoes = typeof(obj_item_clothing_shoes_jackboots_fast);
         icon_state = "ctf_instakill";
@@ -3813,7 +3814,7 @@ public partial class datum_outfit_ctf_assault : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:69
     public datum_outfit_ctf_assault()
     {
-        name = "CTF Assaulter (Solo)";
+        name = Tt.datum_outfit_ctf_assault.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_light);
         l_hand = typeof(obj_item_gun_ballistic_shotgun_ctf);
         gloves = typeof(obj_item_clothing_gloves_tackler_rocket);
@@ -3832,7 +3833,7 @@ public partial class datum_outfit_ctf_assault_red : datum_outfit_ctf_assault
     // tg: code/modules/capture_the_flag/ctf_classes.dm:106
     public datum_outfit_ctf_assault_red()
     {
-        name = "CTF Assaulter (Red)";
+        name = Tt.datum_outfit_ctf_assault_red.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_light_red);
         l_hand = typeof(obj_item_gun_ballistic_shotgun_ctf_red);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_shotgun_red);
@@ -3849,7 +3850,7 @@ public partial class datum_outfit_ctf_assault_blue : datum_outfit_ctf_assault
     // tg: code/modules/capture_the_flag/ctf_classes.dm:141
     public datum_outfit_ctf_assault_blue()
     {
-        name = "CTF Assaulter (Blue)";
+        name = Tt.datum_outfit_ctf_assault_blue.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_light_blue);
         l_hand = typeof(obj_item_gun_ballistic_shotgun_ctf_blue);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_shotgun_blue);
@@ -3866,7 +3867,7 @@ public partial class datum_outfit_ctf_assault_green : datum_outfit_ctf_assault
     // tg: code/modules/capture_the_flag/ctf_classes.dm:176
     public datum_outfit_ctf_assault_green()
     {
-        name = "CTF Assaulter (Green)";
+        name = Tt.datum_outfit_ctf_assault_green.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_light_green);
         l_hand = typeof(obj_item_gun_ballistic_shotgun_ctf_green);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_shotgun_green);
@@ -3883,7 +3884,7 @@ public partial class datum_outfit_ctf_assault_yellow : datum_outfit_ctf_assault
     // tg: code/modules/capture_the_flag/ctf_classes.dm:211
     public datum_outfit_ctf_assault_yellow()
     {
-        name = "CTF Assaulter (Yellow)";
+        name = Tt.datum_outfit_ctf_assault_yellow.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_light_yellow);
         l_hand = typeof(obj_item_gun_ballistic_shotgun_ctf_yellow);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_shotgun_yellow);
@@ -3900,7 +3901,7 @@ public partial class datum_outfit_ctf_marksman : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:80
     public datum_outfit_ctf_marksman()
     {
-        name = "CTF Marksman (Solo)";
+        name = Tt.datum_outfit_ctf_marksman.Text;
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_marksman);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_marksman);
         r_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_marksman);
@@ -3917,7 +3918,7 @@ public partial class datum_outfit_ctf_marksman_red : datum_outfit_ctf_marksman
     // tg: code/modules/capture_the_flag/ctf_classes.dm:115
     public datum_outfit_ctf_marksman_red()
     {
-        name = "CTF Marksman (Red)";
+        name = Tt.datum_outfit_ctf_marksman_red.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_red);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_marksman_red);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_marksman_red);
@@ -3934,7 +3935,7 @@ public partial class datum_outfit_ctf_marksman_blue : datum_outfit_ctf_marksman
     // tg: code/modules/capture_the_flag/ctf_classes.dm:150
     public datum_outfit_ctf_marksman_blue()
     {
-        name = "CTF Marksman (Blue)";
+        name = Tt.datum_outfit_ctf_marksman_blue.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_blue);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_marksman_blue);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_marksman_blue);
@@ -3951,7 +3952,7 @@ public partial class datum_outfit_ctf_marksman_green : datum_outfit_ctf_marksman
     // tg: code/modules/capture_the_flag/ctf_classes.dm:185
     public datum_outfit_ctf_marksman_green()
     {
-        name = "CTF Marksman (Green)";
+        name = Tt.datum_outfit_ctf_marksman_green.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_green);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_marksman_green);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_marksman_green);
@@ -3968,7 +3969,7 @@ public partial class datum_outfit_ctf_marksman_yellow : datum_outfit_ctf_marksma
     // tg: code/modules/capture_the_flag/ctf_classes.dm:220
     public datum_outfit_ctf_marksman_yellow()
     {
-        name = "CTF Marksman (Yellow)";
+        name = Tt.datum_outfit_ctf_marksman_yellow.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_yellow);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_marksman_yellow);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_marksman_yellow);
@@ -3985,7 +3986,7 @@ public partial class datum_outfit_ctf_red : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:91
     public datum_outfit_ctf_red()
     {
-        name = "CTF Rifleman (Red)";
+        name = Tt.datum_outfit_ctf_red.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_red);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_red);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_rifle_red);
@@ -4002,7 +4003,7 @@ public partial class datum_outfit_ctf_red_instagib : datum_outfit_ctf_red
     // tg: code/modules/capture_the_flag/ctf_classes.dm:100
     public datum_outfit_ctf_red_instagib()
     {
-        name = "CTF Instagib (Red)";
+        name = Tt.datum_outfit_ctf_red_instagib.Text;
         l_hand = typeof(obj_item_gun_energy_laser_instakill_ctf_red);
         shoes = typeof(obj_item_clothing_shoes_jackboots_fast);
         team_radio_freq = 1215;
@@ -4016,7 +4017,7 @@ public partial class datum_outfit_ctf_blue : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:126
     public datum_outfit_ctf_blue()
     {
-        name = "CTF Rifleman (Blue)";
+        name = Tt.datum_outfit_ctf_blue.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_blue);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_blue);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_rifle_blue);
@@ -4033,7 +4034,7 @@ public partial class datum_outfit_ctf_blue_instagib : datum_outfit_ctf_blue
     // tg: code/modules/capture_the_flag/ctf_classes.dm:135
     public datum_outfit_ctf_blue_instagib()
     {
-        name = "CTF Instagib (Blue)";
+        name = Tt.datum_outfit_ctf_blue_instagib.Text;
         l_hand = typeof(obj_item_gun_energy_laser_instakill_ctf_blue);
         shoes = typeof(obj_item_clothing_shoes_jackboots_fast);
         team_radio_freq = 1217;
@@ -4047,7 +4048,7 @@ public partial class datum_outfit_ctf_green : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:161
     public datum_outfit_ctf_green()
     {
-        name = "CTF Rifleman (Green)";
+        name = Tt.datum_outfit_ctf_green.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_green);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_green);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_rifle_green);
@@ -4064,7 +4065,7 @@ public partial class datum_outfit_ctf_green_instagib : datum_outfit_ctf_green
     // tg: code/modules/capture_the_flag/ctf_classes.dm:170
     public datum_outfit_ctf_green_instagib()
     {
-        name = "CTF Instagib (Green)";
+        name = Tt.datum_outfit_ctf_green_instagib.Text;
         l_hand = typeof(obj_item_gun_energy_laser_instakill_ctf_green);
         shoes = typeof(obj_item_clothing_shoes_jackboots_fast);
         team_radio_freq = 1219;
@@ -4078,7 +4079,7 @@ public partial class datum_outfit_ctf_yellow : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/ctf_classes.dm:196
     public datum_outfit_ctf_yellow()
     {
-        name = "CTF Rifleman (Yellow)";
+        name = Tt.datum_outfit_ctf_yellow.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest_ctf_yellow);
         l_hand = typeof(obj_item_gun_ballistic_automatic_laser_ctf_yellow);
         l_pocket = typeof(obj_item_ammo_box_magazine_recharge_ctf_rifle_yellow);
@@ -4095,7 +4096,7 @@ public partial class datum_outfit_ctf_yellow_instagib : datum_outfit_ctf_yellow
     // tg: code/modules/capture_the_flag/ctf_classes.dm:205
     public datum_outfit_ctf_yellow_instagib()
     {
-        name = "CTF Instagib (Yellow)";
+        name = Tt.datum_outfit_ctf_yellow_instagib.Text;
         l_hand = typeof(obj_item_gun_energy_laser_instakill_ctf_yellow);
         shoes = typeof(obj_item_clothing_shoes_jackboots_fast);
         team_radio_freq = 1221;
@@ -4109,7 +4110,7 @@ public partial class datum_outfit_ctf_medisim : datum_outfit_ctf
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:2
     public datum_outfit_ctf_medisim()
     {
-        name = "Redfield Castle Knight";
+        name = Tt.datum_outfit_ctf_medisim.Text;
         icon_state = "medisim_knight";
         uniform = typeof(obj_item_clothing_under_color_red);
         shoes = typeof(obj_item_clothing_shoes_plate_red);
@@ -4142,7 +4143,7 @@ public partial class datum_outfit_ctf_medisim_archer : datum_outfit_ctf_medisim
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:26
     public datum_outfit_ctf_medisim_archer()
     {
-        name = "Redfield Castle Archer";
+        name = Tt.datum_outfit_ctf_medisim_archer.Text;
         icon_state = "medisim_archer";
         belt = typeof(obj_item_storage_bag_quiver_full);
         suit = typeof(obj_item_clothing_suit_armor_vest_cuirass);
@@ -4158,7 +4159,7 @@ public partial class datum_outfit_ctf_medisim_archer_blue : datum_outfit_ctf_med
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:45
     public datum_outfit_ctf_medisim_archer_blue()
     {
-        name = "Bluesworth Hold Archer";
+        name = Tt.datum_outfit_ctf_medisim_archer_blue.Text;
         uniform = typeof(obj_item_clothing_under_color_blue);
         shoes = typeof(obj_item_clothing_shoes_plate_blue);
         gloves = typeof(obj_item_clothing_gloves_plate_blue);
@@ -4173,7 +4174,7 @@ public partial class datum_outfit_ctf_medisim_blue : datum_outfit_ctf_medisim
     // tg: code/modules/capture_the_flag/medieval_sim/medisim_classes.dm:36
     public datum_outfit_ctf_medisim_blue()
     {
-        name = "Bluesworth Hold Knight";
+        name = Tt.datum_outfit_ctf_medisim_blue.Text;
         uniform = typeof(obj_item_clothing_under_color_blue);
         shoes = typeof(obj_item_clothing_shoes_plate_blue);
         suit = typeof(obj_item_clothing_suit_armor_riot_knight_blue);
@@ -4189,7 +4190,7 @@ public partial class datum_outfit_centcom
     // tg: code/modules/clothing/outfits/ert.dm:2
     public datum_outfit_centcom()
     {
-        name = "CentCom Base";
+        name = Tt.datum_outfit_centcom.Text;
     }
 }
 
@@ -4202,7 +4203,7 @@ public partial class datum_outfit_centcom_ert
     // tg: code/modules/clothing/outfits/ert.dm:11
     public datum_outfit_centcom_ert()
     {
-        name = "ERT Common";
+        name = Tt.datum_outfit_centcom_ert.Text;
         uniform = typeof(obj_item_clothing_under_rank_centcom_officer);
         ears = typeof(obj_item_radio_headset_headset_cent_alt);
         gloves = typeof(obj_item_clothing_gloves_combat);
@@ -4218,7 +4219,7 @@ public partial class datum_outfit_centcom_ert_commander : datum_outfit_centcom_e
     // tg: code/modules/clothing/outfits/ert.dm:39
     public datum_outfit_centcom_ert_commander()
     {
-        name = "ERT Commander";
+        name = Tt.datum_outfit_centcom_ert_commander.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_commander);
         back = typeof(obj_item_mod_control_pre_equipped_responsory_commander);
         l_hand = typeof(obj_item_gun_energy_e_gun);
@@ -4245,7 +4246,7 @@ public partial class datum_outfit_centcom_ert_commander_alert : datum_outfit_cen
     // tg: code/modules/clothing/outfits/ert.dm:55
     public datum_outfit_centcom_ert_commander_alert()
     {
-        name = "ERT Commander - High Alert";
+        name = Tt.datum_outfit_centcom_ert_commander_alert.Text;
         l_hand = typeof(obj_item_gun_energy_disabler_smg);
         glasses = typeof(obj_item_clothing_glasses_thermal_eyepatch);
         l_pocket = typeof(obj_item_melee_energy_sword_saber);
@@ -4267,7 +4268,7 @@ public partial class datum_outfit_centcom_ert_commander_inquisitor : datum_outfi
     // tg: code/modules/clothing/outfits/ert.dm:188
     public datum_outfit_centcom_ert_commander_inquisitor()
     {
-        name = "Inquisition Commander";
+        name = Tt.datum_outfit_centcom_ert_commander_inquisitor.Text;
         back = typeof(obj_item_mod_control_pre_equipped_responsory_inquisitory_commander);
         r_hand = typeof(obj_item_nullrod_claymore_talking_chainsword);
     }
@@ -4287,7 +4288,7 @@ public partial class datum_outfit_centcom_ert_commander_party : datum_outfit_cen
     // tg: code/modules/clothing/outfits/ert.dm:415
     public datum_outfit_centcom_ert_commander_party()
     {
-        name = "ERP Coordinator";
+        name = Tt.datum_outfit_centcom_ert_commander_party.Text;
         uniform = typeof(obj_item_clothing_under_misc_coordinator);
         suit = typeof(obj_item_clothing_suit_coordinator);
         suit_store = null;
@@ -4313,7 +4314,7 @@ public partial class datum_outfit_centcom_ert_security : datum_outfit_centcom_er
     // tg: code/modules/clothing/outfits/ert.dm:67
     public datum_outfit_centcom_ert_security()
     {
-        name = "ERT Security";
+        name = Tt.datum_outfit_centcom_ert_security.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_security);
         back = typeof(obj_item_mod_control_pre_equipped_responsory_security);
         l_hand = typeof(obj_item_gun_energy_e_gun_stun);
@@ -4339,7 +4340,7 @@ public partial class datum_outfit_centcom_ert_security_alert : datum_outfit_cent
     // tg: code/modules/clothing/outfits/ert.dm:83
     public datum_outfit_centcom_ert_security_alert()
     {
-        name = "ERT Security - High Alert";
+        name = Tt.datum_outfit_centcom_ert_security_alert.Text;
         l_hand = typeof(obj_item_gun_energy_pulse_carbine_loyalpin);
     }
 
@@ -4358,7 +4359,7 @@ public partial class datum_outfit_centcom_ert_security_inquisitor : datum_outfit
     // tg: code/modules/clothing/outfits/ert.dm:195
     public datum_outfit_centcom_ert_security_inquisitor()
     {
-        name = "Inquisition Security";
+        name = Tt.datum_outfit_centcom_ert_security_inquisitor.Text;
         back = typeof(obj_item_mod_control_pre_equipped_responsory_inquisitory_security);
     }
 
@@ -4377,7 +4378,7 @@ public partial class datum_outfit_centcom_ert_security_party : datum_outfit_cent
     // tg: code/modules/clothing/outfits/ert.dm:367
     public datum_outfit_centcom_ert_security_party()
     {
-        name = "ERP Bouncer";
+        name = Tt.datum_outfit_centcom_ert_security_party.Text;
         uniform = typeof(obj_item_clothing_under_misc_bouncer);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         suit_store = null;
@@ -4402,7 +4403,7 @@ public partial class datum_outfit_centcom_ert_medic : datum_outfit_centcom_ert
     // tg: code/modules/clothing/outfits/ert.dm:92
     public datum_outfit_centcom_ert_medic()
     {
-        name = "ERT Medic";
+        name = Tt.datum_outfit_centcom_ert_medic.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_medical);
         back = typeof(obj_item_mod_control_pre_equipped_responsory_medic);
         box = typeof(obj_item_storage_box_survival_centcom);
@@ -4430,7 +4431,7 @@ public partial class datum_outfit_centcom_ert_medic_alert : datum_outfit_centcom
     // tg: code/modules/clothing/outfits/ert.dm:113
     public datum_outfit_centcom_ert_medic_alert()
     {
-        name = "ERT Medic - High Alert";
+        name = Tt.datum_outfit_centcom_ert_medic_alert.Text;
         mask = typeof(obj_item_clothing_mask_gas_sechailer_swat);
     }
 
@@ -4449,7 +4450,7 @@ public partial class datum_outfit_centcom_ert_medic_inquisitor : datum_outfit_ce
     // tg: code/modules/clothing/outfits/ert.dm:205
     public datum_outfit_centcom_ert_medic_inquisitor()
     {
-        name = "Inquisition Medic";
+        name = Tt.datum_outfit_centcom_ert_medic_inquisitor.Text;
         back = typeof(obj_item_mod_control_pre_equipped_responsory_inquisitory_medic);
     }
 
@@ -4468,7 +4469,7 @@ public partial class datum_outfit_centcom_ert_engineer : datum_outfit_centcom_er
     // tg: code/modules/clothing/outfits/ert.dm:125
     public datum_outfit_centcom_ert_engineer()
     {
-        name = "ERT Engineer";
+        name = Tt.datum_outfit_centcom_ert_engineer.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_engineer);
         back = typeof(obj_item_mod_control_pre_equipped_responsory_engineer);
         l_hand = typeof(obj_item_gun_energy_e_gun);
@@ -4495,7 +4496,7 @@ public partial class datum_outfit_centcom_ert_engineer_alert : datum_outfit_cent
     // tg: code/modules/clothing/outfits/ert.dm:145
     public datum_outfit_centcom_ert_engineer_alert()
     {
-        name = "ERT Engineer - High Alert";
+        name = Tt.datum_outfit_centcom_ert_engineer_alert.Text;
     }
 
     // tg: code/modules/clothing/outfits/ert.dm:147
@@ -4513,7 +4514,7 @@ public partial class datum_outfit_centcom_ert_engineer_party : datum_outfit_cent
     // tg: code/modules/clothing/outfits/ert.dm:382
     public datum_outfit_centcom_ert_engineer_party()
     {
-        name = "ERP Constructor";
+        name = Tt.datum_outfit_centcom_ert_engineer_party.Text;
         uniform = typeof(obj_item_clothing_under_rank_engineering_engineer_hazard);
         suit = typeof(obj_item_clothing_suit_hazardvest);
         suit_store = null;
@@ -4538,7 +4539,7 @@ public partial class datum_outfit_centcom_ert_chaplain : datum_outfit_centcom_er
     // tg: code/modules/clothing/outfits/ert.dm:216
     public datum_outfit_centcom_ert_chaplain()
     {
-        name = "ERT Chaplain";
+        name = Tt.datum_outfit_centcom_ert_chaplain.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_chaplain);
         back = typeof(obj_item_mod_control_pre_equipped_responsory_chaplain);
         l_hand = typeof(obj_item_gun_energy_e_gun);
@@ -4563,7 +4564,7 @@ public partial class datum_outfit_centcom_ert_chaplain_inquisitor : datum_outfit
     // tg: code/modules/clothing/outfits/ert.dm:230
     public datum_outfit_centcom_ert_chaplain_inquisitor()
     {
-        name = "Inquisition Chaplain";
+        name = Tt.datum_outfit_centcom_ert_chaplain_inquisitor.Text;
         back = typeof(obj_item_mod_control_pre_equipped_responsory_inquisitory_chaplain);
         belt = typeof(obj_item_storage_belt_soulstone_full_chappy);
     }
@@ -4583,7 +4584,7 @@ public partial class datum_outfit_centcom_ert_janitor : datum_outfit_centcom_ert
     // tg: code/modules/clothing/outfits/ert.dm:240
     public datum_outfit_centcom_ert_janitor()
     {
-        name = "ERT Janitor";
+        name = Tt.datum_outfit_centcom_ert_janitor.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_janitor);
         back = typeof(obj_item_mod_control_pre_equipped_responsory_janitor);
         box = typeof(obj_item_storage_box_survival_centcom);
@@ -4610,7 +4611,7 @@ public partial class datum_outfit_centcom_ert_janitor_heavy : datum_outfit_centc
     // tg: code/modules/clothing/outfits/ert.dm:260
     public datum_outfit_centcom_ert_janitor_heavy()
     {
-        name = "ERT Janitor - Heavy Duty";
+        name = Tt.datum_outfit_centcom_ert_janitor_heavy.Text;
         ears = typeof(obj_item_radio_headset_headset_cent_alt_leader);
         r_hand = typeof(obj_item_reagent_containers_spray_chemsprayer_janitor);
     }
@@ -4630,7 +4631,7 @@ public partial class datum_outfit_centcom_ert_janitor_party : datum_outfit_centc
     // tg: code/modules/clothing/outfits/ert.dm:348
     public datum_outfit_centcom_ert_janitor_party()
     {
-        name = "ERP Cleaning Service";
+        name = Tt.datum_outfit_centcom_ert_janitor_party.Text;
         uniform = typeof(obj_item_clothing_under_misc_overalls);
         suit = typeof(obj_item_clothing_suit_apron);
         suit_store = null;
@@ -4658,7 +4659,7 @@ public partial class datum_outfit_centcom_ert_clown
     // tg: code/modules/clothing/outfits/ert.dm:271
     public datum_outfit_centcom_ert_clown()
     {
-        name = "ERT Clown";
+        name = Tt.datum_outfit_centcom_ert_clown.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_clown);
         back = typeof(obj_item_mod_control_pre_equipped_responsory_clown);
         box = typeof(obj_item_storage_box_survival_centcom);
@@ -4686,7 +4687,7 @@ public partial class datum_outfit_centcom_ert_clown_party : datum_outfit_centcom
     // tg: code/modules/clothing/outfits/ert.dm:401
     public datum_outfit_centcom_ert_clown_party()
     {
-        name = "ERP Comedian";
+        name = Tt.datum_outfit_centcom_ert_clown_party.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_clown);
         suit = typeof(obj_item_clothing_suit_chameleon);
         suit_store = null;
@@ -4710,7 +4711,7 @@ public partial class datum_outfit_centcom_ert_marine : datum_outfit_centcom_ert
     // tg: code/modules/clothing/outfits/ert.dm:492
     public datum_outfit_centcom_ert_marine()
     {
-        name = "Marine Commander";
+        name = Tt.datum_outfit_centcom_ert_marine.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_commander);
         suit = typeof(obj_item_clothing_suit_armor_vest_marine);
         suit_store = typeof(obj_item_gun_ballistic_automatic_wt550);
@@ -4734,7 +4735,7 @@ public partial class datum_outfit_centcom_ert_marine_security : datum_outfit_cen
     // tg: code/modules/clothing/outfits/ert.dm:509
     public datum_outfit_centcom_ert_marine_security()
     {
-        name = "Marine Heavy";
+        name = Tt.datum_outfit_centcom_ert_marine_security.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_security);
         suit = typeof(obj_item_clothing_suit_armor_vest_marine_security);
         ears = typeof(obj_item_radio_headset_headset_cent_alt);
@@ -4751,7 +4752,7 @@ public partial class datum_outfit_centcom_ert_marine_medic : datum_outfit_centco
     // tg: code/modules/clothing/outfits/ert.dm:519
     public datum_outfit_centcom_ert_marine_medic()
     {
-        name = "Marine Medic";
+        name = Tt.datum_outfit_centcom_ert_marine_medic.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_medical);
         suit = typeof(obj_item_clothing_suit_armor_vest_marine_medic);
         suit_store = typeof(obj_item_storage_belt_holster_detective_full_ert);
@@ -4780,7 +4781,7 @@ public partial class datum_outfit_centcom_ert_marine_engineer : datum_outfit_cen
     // tg: code/modules/clothing/outfits/ert.dm:540
     public datum_outfit_centcom_ert_marine_engineer()
     {
-        name = "Marine Engineer";
+        name = Tt.datum_outfit_centcom_ert_marine_engineer.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_engineer);
         suit = typeof(obj_item_clothing_suit_armor_vest_marine_engineer);
         suit_store = typeof(obj_item_gun_ballistic_shotgun_lethal);
@@ -4808,7 +4809,7 @@ public partial class datum_outfit_centcom_ert_medical_commander : datum_outfit_c
     // tg: code/modules/clothing/outfits/ert.dm:587
     public datum_outfit_centcom_ert_medical_commander()
     {
-        name = "Chief EMT";
+        name = Tt.datum_outfit_centcom_ert_medical_commander.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_medical);
         uniform = typeof(obj_item_clothing_under_rank_medical_chief_medical_officer);
         l_pocket = typeof(obj_item_healthanalyzer_advanced);
@@ -4840,7 +4841,7 @@ public partial class datum_outfit_centcom_ert_medical_technician : datum_outfit_
     // tg: code/modules/clothing/outfits/ert.dm:612
     public datum_outfit_centcom_ert_medical_technician()
     {
-        name = "EMT Paramedic";
+        name = Tt.datum_outfit_centcom_ert_medical_technician.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_medical);
         uniform = typeof(obj_item_clothing_under_rank_medical_scrubs_blue);
         l_pocket = typeof(obj_item_healthanalyzer);
@@ -4871,7 +4872,7 @@ public partial class datum_outfit_centcom_centcom_official
     // tg: code/modules/clothing/outfits/ert.dm:155
     public datum_outfit_centcom_centcom_official()
     {
-        name = "CentCom Official";
+        name = Tt.datum_outfit_centcom_centcom_official.Text;
         id = typeof(obj_item_card_id_advanced_centcom);
         id_trim = typeof(datum_id_trim_centcom_official);
         uniform = typeof(obj_item_clothing_under_rank_centcom_official);
@@ -4902,7 +4903,7 @@ public partial class datum_outfit_centcom_centcom_intern
     // tg: code/modules/clothing/outfits/ert.dm:297
     public datum_outfit_centcom_centcom_intern()
     {
-        name = "CentCom Intern";
+        name = Tt.datum_outfit_centcom_centcom_intern.Text;
         id = typeof(obj_item_card_id_advanced_centcom);
         id_trim = typeof(datum_id_trim_centcom_intern);
         uniform = typeof(obj_item_clothing_under_rank_centcom_intern);
@@ -4926,7 +4927,7 @@ public partial class datum_outfit_centcom_centcom_intern_unarmed : datum_outfit_
     // tg: code/modules/clothing/outfits/ert.dm:324
     public datum_outfit_centcom_centcom_intern_unarmed()
     {
-        name = "CentCom Intern (Unarmed)";
+        name = Tt.datum_outfit_centcom_centcom_intern_unarmed.Text;
         belt = null;
         l_pocket = null;
         r_pocket = null;
@@ -4941,7 +4942,7 @@ public partial class datum_outfit_centcom_centcom_intern_leader : datum_outfit_c
     // tg: code/modules/clothing/outfits/ert.dm:332
     public datum_outfit_centcom_centcom_intern_leader()
     {
-        name = "CentCom Head Intern";
+        name = Tt.datum_outfit_centcom_centcom_intern_leader.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest);
         suit_store = typeof(obj_item_gun_ballistic_rifle_boltaction);
         belt = typeof(obj_item_melee_baton_security_loaded);
@@ -4957,7 +4958,7 @@ public partial class datum_outfit_centcom_centcom_intern_leader_unarmed : datum_
     // tg: code/modules/clothing/outfits/ert.dm:341
     public datum_outfit_centcom_centcom_intern_leader_unarmed()
     {
-        name = "CentCom Head Intern (Unarmed)";
+        name = Tt.datum_outfit_centcom_centcom_intern_leader_unarmed.Text;
         suit_store = null;
         l_pocket = null;
         r_pocket = null;
@@ -4971,7 +4972,7 @@ public partial class datum_outfit_centcom_death_commando
     // tg: code/modules/clothing/outfits/ert.dm:431
     public datum_outfit_centcom_death_commando()
     {
-        name = "Death Commando";
+        name = Tt.datum_outfit_centcom_death_commando.Text;
         id = typeof(obj_item_card_id_advanced_black_deathsquad);
         id_trim = typeof(datum_id_trim_centcom_deathsquad);
         uniform = typeof(obj_item_clothing_under_rank_centcom_commander);
@@ -5003,7 +5004,7 @@ public partial class datum_outfit_centcom_death_commando_officer
     // tg: code/modules/clothing/outfits/ert.dm:475
     public datum_outfit_centcom_death_commando_officer()
     {
-        name = "Death Commando Officer";
+        name = Tt.datum_outfit_centcom_death_commando_officer.Text;
         back = typeof(obj_item_mod_control_pre_equipped_apocryphal_officer);
         ears = typeof(obj_item_radio_headset_headset_cent_alt_leader);
     }
@@ -5016,7 +5017,7 @@ public partial class datum_outfit_centcom_militia : datum_outfit_centcom
     // tg: code/modules/clothing/outfits/ert.dm:556
     public datum_outfit_centcom_militia()
     {
-        name = "Militia Man";
+        name = Tt.datum_outfit_centcom_militia.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_militia);
         belt = typeof(obj_item_storage_belt_holster_energy_smoothbore);
         suit = typeof(obj_item_clothing_suit_armor_militia);
@@ -5047,7 +5048,7 @@ public partial class datum_outfit_centcom_militia_general : datum_outfit_centcom
     // tg: code/modules/clothing/outfits/ert.dm:578
     public datum_outfit_centcom_militia_general()
     {
-        name = "Militia General";
+        name = Tt.datum_outfit_centcom_militia_general.Text;
         id = typeof(obj_item_card_id_advanced_centcom_ert_militia_general);
         belt = typeof(obj_item_gun_energy_disabler_smoothbore_prime);
         head = typeof(obj_item_clothing_head_beret_militia);
@@ -5063,7 +5064,7 @@ public partial class datum_outfit_centcom_spec_ops
     // tg: code/modules/clothing/outfits/standard.dm:2
     public datum_outfit_centcom_spec_ops()
     {
-        name = "Special Ops Officer";
+        name = Tt.datum_outfit_centcom_spec_ops.Text;
         id = typeof(obj_item_card_id_advanced_centcom);
         id_trim = typeof(datum_id_trim_centcom_specops_officer);
         uniform = typeof(obj_item_clothing_under_rank_centcom_commander);
@@ -5087,7 +5088,7 @@ public partial class datum_outfit_centcom_commander
     // tg: code/modules/clothing/outfits/standard.dm:236
     public datum_outfit_centcom_commander()
     {
-        name = "CentCom Commander";
+        name = Tt.datum_outfit_centcom_commander.Text;
         id = typeof(obj_item_card_id_advanced_centcom);
         id_trim = typeof(datum_id_trim_centcom_commander);
         uniform = typeof(obj_item_clothing_under_rank_centcom_commander);
@@ -5112,7 +5113,7 @@ public partial class datum_outfit_centcom_commander_mod : datum_outfit_centcom_c
     // tg: code/modules/clothing/outfits/standard.dm:264
     public datum_outfit_centcom_commander_mod()
     {
-        name = "CentCom Commander (MODsuit)";
+        name = Tt.datum_outfit_centcom_commander_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         suit = null;
         head = null;
@@ -5129,7 +5130,7 @@ public partial class datum_outfit_centcom_soviet
     // tg: code/modules/clothing/outfits/standard.dm:351
     public datum_outfit_centcom_soviet()
     {
-        name = "Soviet Admiral";
+        name = Tt.datum_outfit_centcom_soviet.Text;
         id = typeof(obj_item_card_id_advanced_centcom);
         id_trim = typeof(datum_id_trim_centcom_admiral);
         uniform = typeof(obj_item_clothing_under_costume_soviet);
@@ -5151,7 +5152,7 @@ public partial class datum_outfit_santa
     // tg: code/modules/clothing/outfits/event.dm:2
     public datum_outfit_santa()
     {
-        name = "Santa Claus";
+        name = Tt.datum_outfit_santa.Text;
         uniform = typeof(obj_item_clothing_under_color_red);
         suit = typeof(obj_item_clothing_suit_space_santa);
         back = typeof(obj_item_storage_backpack_santabag);
@@ -5177,7 +5178,7 @@ public partial class datum_outfit_plasmaman : datum_outfit
     // tg: code/modules/clothing/outfits/plasmaman.dm:2
     public datum_outfit_plasmaman()
     {
-        name = "Assistant Plasmaman";
+        name = Tt.datum_outfit_plasmaman.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman);
@@ -5193,7 +5194,7 @@ public partial class datum_outfit_plasmaman_security : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:11
     public datum_outfit_plasmaman_security()
     {
-        name = "Security Plasmaman";
+        name = Tt.datum_outfit_plasmaman_security.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_security);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_security);
@@ -5208,7 +5209,7 @@ public partial class datum_outfit_plasmaman_detective : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:19
     public datum_outfit_plasmaman_detective()
     {
-        name = "Detective Plasmaman";
+        name = Tt.datum_outfit_plasmaman_detective.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_security_detective);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_security_detective);
@@ -5222,7 +5223,7 @@ public partial class datum_outfit_plasmaman_warden : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:26
     public datum_outfit_plasmaman_warden()
     {
-        name = "Warden Plasmaman";
+        name = Tt.datum_outfit_plasmaman_warden.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_security_warden);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_security_warden);
@@ -5237,7 +5238,7 @@ public partial class datum_outfit_plasmaman_prisoner : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:34
     public datum_outfit_plasmaman_prisoner()
     {
-        name = "Prisoner Plasmaman";
+        name = Tt.datum_outfit_plasmaman_prisoner.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_prisoner);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_prisoner);
@@ -5251,7 +5252,7 @@ public partial class datum_outfit_plasmaman_medical : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:41
     public datum_outfit_plasmaman_medical()
     {
-        name = "Medical Plasmaman";
+        name = Tt.datum_outfit_plasmaman_medical.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_medical);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_medical);
@@ -5265,7 +5266,7 @@ public partial class datum_outfit_plasmaman_coroner : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:48
     public datum_outfit_plasmaman_coroner()
     {
-        name = "Coroner Plasmaman";
+        name = Tt.datum_outfit_plasmaman_coroner.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_coroner);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_coroner);
@@ -5279,7 +5280,7 @@ public partial class datum_outfit_plasmaman_paramedic : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:55
     public datum_outfit_plasmaman_paramedic()
     {
-        name = "Paramedic Plasmaman";
+        name = Tt.datum_outfit_plasmaman_paramedic.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_paramedic);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_plasmanitrile);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_paramedic);
@@ -5293,7 +5294,7 @@ public partial class datum_outfit_plasmaman_viro : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:62
     public datum_outfit_plasmaman_viro()
     {
-        name = "Virology Plasmaman";
+        name = Tt.datum_outfit_plasmaman_viro.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_viro);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_viro);
@@ -5307,7 +5308,7 @@ public partial class datum_outfit_plasmaman_chemist : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:69
     public datum_outfit_plasmaman_chemist()
     {
-        name = "Chemist Plasmaman";
+        name = Tt.datum_outfit_plasmaman_chemist.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_chemist);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_chemist);
@@ -5321,7 +5322,7 @@ public partial class datum_outfit_plasmaman_science : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:76
     public datum_outfit_plasmaman_science()
     {
-        name = "Science Plasmaman";
+        name = Tt.datum_outfit_plasmaman_science.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_science);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_science);
@@ -5335,7 +5336,7 @@ public partial class datum_outfit_plasmaman_robotics : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:83
     public datum_outfit_plasmaman_robotics()
     {
-        name = "Robotics Plasmaman";
+        name = Tt.datum_outfit_plasmaman_robotics.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_robotics);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_robot);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_robotics);
@@ -5349,7 +5350,7 @@ public partial class datum_outfit_plasmaman_genetics : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:90
     public datum_outfit_plasmaman_genetics()
     {
-        name = "Genetics Plasmaman";
+        name = Tt.datum_outfit_plasmaman_genetics.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_genetics);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_genetics);
@@ -5363,7 +5364,7 @@ public partial class datum_outfit_plasmaman_engineering : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:97
     public datum_outfit_plasmaman_engineering()
     {
-        name = "Engineering Plasmaman";
+        name = Tt.datum_outfit_plasmaman_engineering.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_engineering);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_engineer);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_engineering);
@@ -5377,7 +5378,7 @@ public partial class datum_outfit_plasmaman_atmospherics : datum_outfit_plasmama
     // tg: code/modules/clothing/outfits/plasmaman.dm:104
     public datum_outfit_plasmaman_atmospherics()
     {
-        name = "Atmospherics Plasmaman";
+        name = Tt.datum_outfit_plasmaman_atmospherics.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_atmospherics);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_atmos);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_atmospherics);
@@ -5391,7 +5392,7 @@ public partial class datum_outfit_plasmaman_cargo : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:111
     public datum_outfit_plasmaman_cargo()
     {
-        name = "Cargo Plasmaman";
+        name = Tt.datum_outfit_plasmaman_cargo.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_cargo);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_cargo);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_cargo);
@@ -5405,7 +5406,7 @@ public partial class datum_outfit_plasmaman_mining : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:118
     public datum_outfit_plasmaman_mining()
     {
-        name = "Mining Plasmaman";
+        name = Tt.datum_outfit_plasmaman_mining.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_mining);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_explorer);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_mining);
@@ -5420,7 +5421,7 @@ public partial class datum_outfit_plasmaman_chaplain : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:126
     public datum_outfit_plasmaman_chaplain()
     {
-        name = "Chaplain Plasmaman";
+        name = Tt.datum_outfit_plasmaman_chaplain.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_chaplain);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_chaplain);
@@ -5434,7 +5435,7 @@ public partial class datum_outfit_plasmaman_bar : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:133
     public datum_outfit_plasmaman_bar()
     {
-        name = "Bartender Plasmaman";
+        name = Tt.datum_outfit_plasmaman_bar.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_enviroslacks);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_white);
@@ -5448,7 +5449,7 @@ public partial class datum_outfit_plasmaman_chef : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:140
     public datum_outfit_plasmaman_chef()
     {
-        name = "Chef Plasmaman";
+        name = Tt.datum_outfit_plasmaman_chef.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_chef);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_white);
@@ -5462,7 +5463,7 @@ public partial class datum_outfit_plasmaman_curator : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:147
     public datum_outfit_plasmaman_curator()
     {
-        name = "Curator Plasmaman";
+        name = Tt.datum_outfit_plasmaman_curator.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_curator);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_prototype);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_curator);
@@ -5476,7 +5477,7 @@ public partial class datum_outfit_plasmaman_botany : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:154
     public datum_outfit_plasmaman_botany()
     {
-        name = "Botany Plasmaman";
+        name = Tt.datum_outfit_plasmaman_botany.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_botany);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_botanic_leather);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_botany);
@@ -5490,7 +5491,7 @@ public partial class datum_outfit_plasmaman_janitor : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:161
     public datum_outfit_plasmaman_janitor()
     {
-        name = "Janitor Plasmaman";
+        name = Tt.datum_outfit_plasmaman_janitor.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_janitor);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_janny);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_janitor);
@@ -5504,7 +5505,7 @@ public partial class datum_outfit_plasmaman_psychologist : datum_outfit_plasmama
     // tg: code/modules/clothing/outfits/plasmaman.dm:168
     public datum_outfit_plasmaman_psychologist()
     {
-        name = "Psychologist Plasmaman";
+        name = Tt.datum_outfit_plasmaman_psychologist.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_enviroslacks);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_medical);
@@ -5518,7 +5519,7 @@ public partial class datum_outfit_plasmaman_mime : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:175
     public datum_outfit_plasmaman_mime()
     {
-        name = "Mime Plasmaman";
+        name = Tt.datum_outfit_plasmaman_mime.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_mime);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_mime);
@@ -5533,7 +5534,7 @@ public partial class datum_outfit_plasmaman_clown : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:183
     public datum_outfit_plasmaman_clown()
     {
-        name = "Clown Plasmaman";
+        name = Tt.datum_outfit_plasmaman_clown.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_clown);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_clown);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_clown);
@@ -5548,7 +5549,7 @@ public partial class datum_outfit_plasmaman_captain : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:191
     public datum_outfit_plasmaman_captain()
     {
-        name = "Captain Plasmaman";
+        name = Tt.datum_outfit_plasmaman_captain.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_captain);
         gloves = typeof(obj_item_clothing_gloves_captain);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_captain);
@@ -5562,7 +5563,7 @@ public partial class datum_outfit_plasmaman_head_of_personnel : datum_outfit_pla
     // tg: code/modules/clothing/outfits/plasmaman.dm:198
     public datum_outfit_plasmaman_head_of_personnel()
     {
-        name = "Head of Personnel Plasmaman";
+        name = Tt.datum_outfit_plasmaman_head_of_personnel.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_head_of_personnel);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_head_of_personnel);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_head_of_personnel);
@@ -5576,7 +5577,7 @@ public partial class datum_outfit_plasmaman_head_of_security : datum_outfit_plas
     // tg: code/modules/clothing/outfits/plasmaman.dm:205
     public datum_outfit_plasmaman_head_of_security()
     {
-        name = "Head of Security Plasmaman";
+        name = Tt.datum_outfit_plasmaman_head_of_security.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_security_head_of_security);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_security_head_of_security);
@@ -5591,7 +5592,7 @@ public partial class datum_outfit_plasmaman_chief_engineer : datum_outfit_plasma
     // tg: code/modules/clothing/outfits/plasmaman.dm:213
     public datum_outfit_plasmaman_chief_engineer()
     {
-        name = "Chief Engineer Plasmaman";
+        name = Tt.datum_outfit_plasmaman_chief_engineer.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_chief_engineer);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_chief_engineer);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_chief_engineer);
@@ -5605,7 +5606,7 @@ public partial class datum_outfit_plasmaman_chief_medical_officer : datum_outfit
     // tg: code/modules/clothing/outfits/plasmaman.dm:220
     public datum_outfit_plasmaman_chief_medical_officer()
     {
-        name = "Chief Medical Officer Plasmaman";
+        name = Tt.datum_outfit_plasmaman_chief_medical_officer.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_chief_medical_officer);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_chief_medical_officer);
@@ -5619,7 +5620,7 @@ public partial class datum_outfit_plasmaman_research_director : datum_outfit_pla
     // tg: code/modules/clothing/outfits/plasmaman.dm:227
     public datum_outfit_plasmaman_research_director()
     {
-        name = "Research Director Plasmaman";
+        name = Tt.datum_outfit_plasmaman_research_director.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_research_director);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_research_director);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_research_director);
@@ -5633,7 +5634,7 @@ public partial class datum_outfit_plasmaman_centcom_commander : datum_outfit_pla
     // tg: code/modules/clothing/outfits/plasmaman.dm:234
     public datum_outfit_plasmaman_centcom_commander()
     {
-        name = "CentCom Command Plasmaman";
+        name = Tt.datum_outfit_plasmaman_centcom_commander.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_centcom_commander);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_centcom_commander);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_centcom_commander);
@@ -5648,7 +5649,7 @@ public partial class datum_outfit_plasmaman_centcom_official : datum_outfit_plas
     // tg: code/modules/clothing/outfits/plasmaman.dm:242
     public datum_outfit_plasmaman_centcom_official()
     {
-        name = "CentCom Official Plasmaman";
+        name = Tt.datum_outfit_plasmaman_centcom_official.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_centcom_official);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_centcom_official);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_centcom_official);
@@ -5662,7 +5663,7 @@ public partial class datum_outfit_plasmaman_centcom_intern : datum_outfit_plasma
     // tg: code/modules/clothing/outfits/plasmaman.dm:249
     public datum_outfit_plasmaman_centcom_intern()
     {
-        name = "CentCom Intern Plasmaman";
+        name = Tt.datum_outfit_plasmaman_centcom_intern.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_centcom_intern);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_centcom_intern);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_centcom_intern);
@@ -5676,7 +5677,7 @@ public partial class datum_outfit_plasmaman_party_janitor : datum_outfit_plasmam
     // tg: code/modules/clothing/outfits/plasmaman.dm:256
     public datum_outfit_plasmaman_party_janitor()
     {
-        name = "ERP Cleaning Plasmaman";
+        name = Tt.datum_outfit_plasmaman_party_janitor.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_janitor);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_janny);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_janitor);
@@ -5690,7 +5691,7 @@ public partial class datum_outfit_plasmaman_party_bouncer : datum_outfit_plasmam
     // tg: code/modules/clothing/outfits/plasmaman.dm:263
     public datum_outfit_plasmaman_party_bouncer()
     {
-        name = "ERP Bouncer Plasmaman";
+        name = Tt.datum_outfit_plasmaman_party_bouncer.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_enviroslacks);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_white);
@@ -5704,7 +5705,7 @@ public partial class datum_outfit_plasmaman_party_constructor : datum_outfit_pla
     // tg: code/modules/clothing/outfits/plasmaman.dm:270
     public datum_outfit_plasmaman_party_constructor()
     {
-        name = "ERP Constructor Plasmaman";
+        name = Tt.datum_outfit_plasmaman_party_constructor.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_engineering);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_engineer);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_engineering);
@@ -5719,7 +5720,7 @@ public partial class datum_outfit_plasmaman_party_comedian : datum_outfit_plasma
     // tg: code/modules/clothing/outfits/plasmaman.dm:278
     public datum_outfit_plasmaman_party_comedian()
     {
-        name = "ERP Comedian Plasmaman";
+        name = Tt.datum_outfit_plasmaman_party_comedian.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_clown);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_clown);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_clown);
@@ -5734,7 +5735,7 @@ public partial class datum_outfit_plasmaman_bitrunner : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:286
     public datum_outfit_plasmaman_bitrunner()
     {
-        name = "Bitrunner Plasmaman";
+        name = Tt.datum_outfit_plasmaman_bitrunner.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_bitrunner);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_bitrunner);
@@ -5748,7 +5749,7 @@ public partial class datum_outfit_plasmaman_bridge_assistant : datum_outfit_plas
     // tg: code/modules/clothing/outfits/plasmaman.dm:293
     public datum_outfit_plasmaman_bridge_assistant()
     {
-        name = "Bridge Assistant Plasmaman";
+        name = Tt.datum_outfit_plasmaman_bridge_assistant.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman);
@@ -5762,7 +5763,7 @@ public partial class datum_outfit_plasmaman_human_ai : datum_outfit_plasmaman
     // tg: code/modules/clothing/outfits/plasmaman.dm:300
     public datum_outfit_plasmaman_human_ai()
     {
-        name = "Human AI Plasmaman";
+        name = Tt.datum_outfit_plasmaman_human_ai.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_black);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman);
@@ -5776,7 +5777,7 @@ public partial class datum_outfit_plasmaman_medical_commander : datum_outfit_pla
     // tg: code/modules/clothing/outfits/plasmaman.dm:307
     public datum_outfit_plasmaman_medical_commander()
     {
-        name = "Chief EMT Plasmaman";
+        name = Tt.datum_outfit_plasmaman_medical_commander.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_chief_medical_officer);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_chief_medical_officer);
@@ -5790,7 +5791,7 @@ public partial class datum_outfit_plasmaman_medical_technician : datum_outfit_pl
     // tg: code/modules/clothing/outfits/plasmaman.dm:313
     public datum_outfit_plasmaman_medical_technician()
     {
-        name = "EMT Paramedic Plasmaman";
+        name = Tt.datum_outfit_plasmaman_medical_technician.Text;
         uniform = typeof(obj_item_clothing_under_plasmaman_medical);
         gloves = typeof(obj_item_clothing_gloves_color_plasmaman_white);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_medical);
@@ -5804,7 +5805,7 @@ public partial class datum_outfit_space : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:33
     public datum_outfit_space()
     {
-        name = "Standard Space Gear";
+        name = Tt.datum_outfit_space.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         shoes = typeof(obj_item_clothing_shoes_sneakers_black);
         suit = typeof(obj_item_clothing_suit_space);
@@ -5821,7 +5822,7 @@ public partial class datum_outfit_tournament : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:43
     public datum_outfit_tournament()
     {
-        name = "tournament standard red";
+        name = Tt.datum_outfit_tournament.Text;
         uniform = typeof(obj_item_clothing_under_color_red);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         head = typeof(obj_item_clothing_head_helmet_thunderdome);
@@ -5839,7 +5840,7 @@ public partial class datum_outfit_tournament_green : datum_outfit_tournament
     // tg: code/modules/clothing/outfits/standard.dm:54
     public datum_outfit_tournament_green()
     {
-        name = "tournament standard green";
+        name = Tt.datum_outfit_tournament_green.Text;
         uniform = typeof(obj_item_clothing_under_color_green);
     }
 }
@@ -5851,7 +5852,7 @@ public partial class datum_outfit_tournament_gangster : datum_outfit_tournament
     // tg: code/modules/clothing/outfits/standard.dm:59
     public datum_outfit_tournament_gangster()
     {
-        name = "tournament gangster";
+        name = Tt.datum_outfit_tournament_gangster.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_detective);
         suit = typeof(obj_item_clothing_suit_toggle_jacket_det_trench);
         glasses = typeof(obj_item_clothing_glasses_thermal_monocle);
@@ -5868,7 +5869,7 @@ public partial class datum_outfit_tournament_janitor
     // tg: code/modules/clothing/outfits/standard.dm:70
     public datum_outfit_tournament_janitor()
     {
-        name = "tournament janitor";
+        name = Tt.datum_outfit_tournament_janitor.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_janitor);
         suit = null;
         back = typeof(obj_item_storage_backpack);
@@ -5894,7 +5895,7 @@ public partial class datum_outfit_laser_tag : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:92
     public datum_outfit_laser_tag()
     {
-        name = "Laser Tag Red";
+        name = Tt.datum_outfit_laser_tag.Text;
         uniform = typeof(obj_item_clothing_under_color_red);
         suit = typeof(obj_item_clothing_suit_redtag);
         suit_store = typeof(obj_item_gun_energy_laser_redtag);
@@ -5914,7 +5915,7 @@ public partial class datum_outfit_laser_tag_blue : datum_outfit_laser_tag
     // tg: code/modules/clothing/outfits/standard.dm:138
     public datum_outfit_laser_tag_blue()
     {
-        name = "Laser Tag Blue";
+        name = Tt.datum_outfit_laser_tag_blue.Text;
         uniform = typeof(obj_item_clothing_under_color_blue);
         suit = typeof(obj_item_clothing_suit_bluetag);
         suit_store = typeof(obj_item_gun_energy_laser_bluetag);
@@ -5931,7 +5932,7 @@ public partial class datum_outfit_traitor_cutout : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:105
     public datum_outfit_traitor_cutout()
     {
-        name = "Traitor Cutout";
+        name = Tt.datum_outfit_traitor_cutout.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         gloves = typeof(obj_item_clothing_gloves_chief_engineer);
@@ -5950,7 +5951,7 @@ public partial class datum_outfit_heretic_hallucination : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:117
     public datum_outfit_heretic_hallucination()
     {
-        name = "Heretic Hallucination";
+        name = Tt.datum_outfit_heretic_hallucination.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_rust);
         neck = typeof(obj_item_clothing_neck_heretic_focus);
@@ -5967,7 +5968,7 @@ public partial class datum_outfit_rev_cutout : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:127
     public datum_outfit_rev_cutout()
     {
-        name = "Revolutionary Cutout";
+        name = Tt.datum_outfit_rev_cutout.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         back = typeof(obj_item_storage_backpack);
         gloves = typeof(obj_item_clothing_gloves_color_yellow);
@@ -5985,7 +5986,7 @@ public partial class datum_outfit_tunnel_clown
     // tg: code/modules/clothing/outfits/standard.dm:148
     public datum_outfit_tunnel_clown()
     {
-        name = "Tunnel Clown";
+        name = Tt.datum_outfit_tunnel_clown.Text;
         id = typeof(obj_item_card_id_advanced_gold);
         id_trim = typeof(datum_id_trim_tunnel_clown);
         uniform = typeof(obj_item_clothing_under_rank_civilian_clown);
@@ -6008,7 +6009,7 @@ public partial class datum_outfit_psycho
     // tg: code/modules/clothing/outfits/standard.dm:173
     public datum_outfit_psycho()
     {
-        name = "Masked Killer";
+        name = Tt.datum_outfit_psycho.Text;
         uniform = typeof(obj_item_clothing_under_misc_overalls);
         suit = typeof(obj_item_clothing_suit_apron);
         shoes = typeof(obj_item_clothing_shoes_sneakers_white);
@@ -6030,7 +6031,7 @@ public partial class datum_outfit_assassin
     // tg: code/modules/clothing/outfits/standard.dm:195
     public datum_outfit_assassin()
     {
-        name = "Assassin";
+        name = Tt.datum_outfit_assassin.Text;
         id = typeof(obj_item_card_id_advanced_chameleon_elite_black);
         id_trim = typeof(datum_id_trim_reaper_assassin);
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks_service);
@@ -6052,7 +6053,7 @@ public partial class datum_outfit_ghost_cultist : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:274
     public datum_outfit_ghost_cultist()
     {
-        name = "Cultist Ghost";
+        name = Tt.datum_outfit_ghost_cultist.Text;
         uniform = typeof(obj_item_clothing_under_color_black_ghost);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes_alt_ghost);
         shoes = typeof(obj_item_clothing_shoes_cult_alt_ghost);
@@ -6067,7 +6068,7 @@ public partial class datum_outfit_cult_cutout : datum_outfit
     // tg: code/modules/clothing/outfits/standard.dm:282
     public datum_outfit_cult_cutout()
     {
-        name = "Cultist Cutout";
+        name = Tt.datum_outfit_cult_cutout.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_chaplain);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes_hardened);
         shoes = typeof(obj_item_clothing_shoes_cult_alt);
@@ -6082,7 +6083,7 @@ public partial class datum_outfit_wizard
     // tg: code/modules/clothing/outfits/standard.dm:291
     public datum_outfit_wizard()
     {
-        name = "Blue Wizard";
+        name = Tt.datum_outfit_wizard.Text;
         uniform = typeof(obj_item_clothing_under_color_lightpurple);
         suit = typeof(obj_item_clothing_suit_wizrobe);
         back = typeof(obj_item_storage_backpack);
@@ -6109,7 +6110,7 @@ public partial class datum_outfit_wizard_bookless
     // tg: code/modules/clothing/outfits/standard.dm:315
     public datum_outfit_wizard_bookless()
     {
-        name = "Wizard - Bookless";
+        name = Tt.datum_outfit_wizard_bookless.Text;
     }
 
     // tg: code/modules/clothing/outfits/standard.dm:316
@@ -6127,7 +6128,7 @@ public partial class datum_outfit_wizard_apprentice : datum_outfit_wizard
     // tg: code/modules/clothing/outfits/standard.dm:322
     public datum_outfit_wizard_apprentice()
     {
-        name = "Wizard Apprentice";
+        name = Tt.datum_outfit_wizard_apprentice.Text;
         r_pocket = typeof(obj_item_teleportation_scroll_apprentice);
         r_hand = null;
         l_hand = null;
@@ -6148,7 +6149,7 @@ public partial class datum_outfit_wizard_red : datum_outfit_wizard
     // tg: code/modules/clothing/outfits/standard.dm:330
     public datum_outfit_wizard_red()
     {
-        name = "Red Wizard";
+        name = Tt.datum_outfit_wizard_red.Text;
         suit = typeof(obj_item_clothing_suit_wizrobe_red);
         head = typeof(obj_item_clothing_head_wizard_red);
     }
@@ -6161,7 +6162,7 @@ public partial class datum_outfit_wizard_weeb : datum_outfit_wizard
     // tg: code/modules/clothing/outfits/standard.dm:336
     public datum_outfit_wizard_weeb()
     {
-        name = "Marisa Wizard";
+        name = Tt.datum_outfit_wizard_weeb.Text;
         suit = typeof(obj_item_clothing_suit_wizrobe_marisa);
         head = typeof(obj_item_clothing_head_wizard_marisa);
         shoes = typeof(obj_item_clothing_shoes_sneakers_marisa);
@@ -6175,7 +6176,7 @@ public partial class datum_outfit_wizard_academy : datum_outfit_wizard
     // tg: code/modules/clothing/outfits/standard.dm:343
     public datum_outfit_wizard_academy()
     {
-        name = "Academy Wizard";
+        name = Tt.datum_outfit_wizard_academy.Text;
         r_pocket = null;
         r_hand = null;
         suit = typeof(obj_item_clothing_suit_wizrobe_red);
@@ -6197,7 +6198,7 @@ public partial class datum_outfit_mobster
     // tg: code/modules/clothing/outfits/standard.dm:377
     public datum_outfit_mobster()
     {
-        name = "Mobster";
+        name = Tt.datum_outfit_mobster.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_mobster);
         uniform = typeof(obj_item_clothing_under_suit_black_really);
@@ -6218,7 +6219,7 @@ public partial class datum_outfit_chrono_agent
     // tg: code/modules/clothing/outfits/standard.dm:400
     public datum_outfit_chrono_agent()
     {
-        name = "Timeline Eradication Agent";
+        name = Tt.datum_outfit_chrono_agent.Text;
         uniform = typeof(obj_item_clothing_under_color_white);
         suit_store = typeof(obj_item_tank_internals_oxygen);
         mask = typeof(obj_item_clothing_mask_breath);
@@ -6233,7 +6234,7 @@ public partial class datum_outfit_debug
     // tg: code/modules/clothing/outfits/standard.dm:416
     public datum_outfit_debug()
     {
-        name = "Debug outfit";
+        name = Tt.datum_outfit_debug.Text;
         id = typeof(obj_item_card_id_advanced_debug);
         uniform = typeof(obj_item_clothing_under_misc_patriotsuit);
         suit_store = typeof(obj_item_tank_internals_oxygen);
@@ -6263,7 +6264,7 @@ public partial class datum_outfit_admin
     // tg: code/modules/clothing/outfits/standard.dm:447
     public datum_outfit_admin()
     {
-        name = "Admin outfit";
+        name = Tt.datum_outfit_admin.Text;
         id = typeof(obj_item_card_id_advanced_debug);
         uniform = typeof(obj_item_clothing_under_misc_patriotsuit);
         suit_store = typeof(obj_item_tank_internals_oxygen);
@@ -6293,7 +6294,7 @@ public partial class datum_outfit_vr
     // tg: code/modules/clothing/outfits/vr.dm:2
     public datum_outfit_vr()
     {
-        name = "Basic VR";
+        name = Tt.datum_outfit_vr.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_vr);
         uniform = typeof(obj_item_clothing_under_color_random);
@@ -6309,7 +6310,7 @@ public partial class datum_outfit_vr_syndicate
     // tg: code/modules/clothing/outfits/vr.dm:14
     public datum_outfit_vr_syndicate()
     {
-        name = "Syndicate VR Operative - Basic";
+        name = Tt.datum_outfit_vr_syndicate.Text;
         id = typeof(obj_item_card_id_advanced_chameleon_black);
         id_trim = typeof(datum_id_trim_vr_operative);
         uniform = typeof(obj_item_clothing_under_syndicate);
@@ -6334,7 +6335,7 @@ public partial class datum_outfit_varedit
     // tg: code/modules/clothing/outfits/vv_outfit.dm:4
     public datum_outfit_varedit()
     {
-        name = "Var Edited Outfit";
+        name = Tt.datum_outfit_varedit.Text;
     }
 }
 
@@ -6343,7 +6344,7 @@ public partial class datum_outfit_varedit
 public partial class datum_outfit_deathmatch_loadout : datum_outfit
 {
     public string display_name = ""; // tg: code/modules/deathmatch/deathmatch_loadouts.dm:5
-    public string desc = ":KILL:"; // tg: code/modules/deathmatch/deathmatch_loadouts.dm:7
+    public string desc = Tt.datum_outfit_deathmatch_loadout__desc.Text; // tg: code/modules/deathmatch/deathmatch_loadouts.dm:7
     public Type species_override; // tg: code/modules/deathmatch/deathmatch_loadouts.dm:9
     public DmList spells_to_add; // tg: code/modules/deathmatch/deathmatch_loadouts.dm:11
     public DmList mutations_to_add; // tg: code/modules/deathmatch/deathmatch_loadouts.dm:13
@@ -6351,7 +6352,7 @@ public partial class datum_outfit_deathmatch_loadout : datum_outfit
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:2
     public datum_outfit_deathmatch_loadout()
     {
-        name = "";
+        name = Tt.datum_outfit_deathmatch_loadout.Text;
         shoes = typeof(obj_item_clothing_shoes_sneakers_black);
     }
 
@@ -6371,9 +6372,9 @@ public partial class datum_outfit_deathmatch_loadout_naked : datum_outfit_deathm
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:35
     public datum_outfit_deathmatch_loadout_naked()
     {
-        name = "Deathmatch: Naked";
+        name = Tt.datum_outfit_deathmatch_loadout_naked.Text;
         display_name = "Unarmed, Butt-naked";
-        desc = "Naked man craves for bloodshed.";
+        desc = Tt.datum_outfit_deathmatch_loadout_naked__desc.Text;
         shoes = null;
     }
 }
@@ -6385,9 +6386,9 @@ public partial class datum_outfit_deathmatch_loadout_assistant : datum_outfit_de
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:41
     public datum_outfit_deathmatch_loadout_assistant()
     {
-        name = "Deathmatch: Assistant loadout";
+        name = Tt.datum_outfit_deathmatch_loadout_assistant.Text;
         display_name = "Assistant";
-        desc = "A simple assistant loadout: greyshirt and a toolbox";
+        desc = Tt.datum_outfit_deathmatch_loadout_assistant__desc.Text;
         l_hand = typeof(obj_item_storage_toolbox_mechanical);
         uniform = typeof(obj_item_clothing_under_color_grey);
         back = typeof(obj_item_storage_backpack);
@@ -6403,9 +6404,9 @@ public partial class datum_outfit_deathmatch_loadout_assistant_weaponless : datu
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:52
     public datum_outfit_deathmatch_loadout_assistant_weaponless()
     {
-        name = "Deathmatch: Assistant loadout (Weaponless)";
+        name = Tt.datum_outfit_deathmatch_loadout_assistant_weaponless.Text;
         display_name = "Assistant (Unarmed)";
-        desc = "What is an assistant without a toolbox? Nothing!";
+        desc = Tt.datum_outfit_deathmatch_loadout_assistant_weaponless__desc.Text;
         l_hand = null;
     }
 }
@@ -6417,9 +6418,9 @@ public partial class datum_outfit_deathmatch_loadout_assistant_instagib : datum_
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:110
     public datum_outfit_deathmatch_loadout_assistant_instagib()
     {
-        name = "DM: Instagib";
+        name = Tt.datum_outfit_deathmatch_loadout_assistant_instagib.Text;
         display_name = "Instagib";
-        desc = "Assistant with an instakill rifle.";
+        desc = Tt.datum_outfit_deathmatch_loadout_assistant_instagib__desc.Text;
         l_hand = typeof(obj_item_gun_energy_laser_instakill);
     }
 }
@@ -6431,9 +6432,9 @@ public partial class datum_outfit_deathmatch_loadout_operative : datum_outfit_de
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:58
     public datum_outfit_deathmatch_loadout_operative()
     {
-        name = "Deathmatch: Operative";
+        name = Tt.datum_outfit_deathmatch_loadout_operative.Text;
         display_name = "Operative";
-        desc = "A syndicate operative.";
+        desc = Tt.datum_outfit_deathmatch_loadout_operative__desc.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         shoes = typeof(obj_item_clothing_shoes_combat);
         gloves = typeof(obj_item_clothing_gloves_combat);
@@ -6449,9 +6450,9 @@ public partial class datum_outfit_deathmatch_loadout_operative_ranged : datum_ou
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:69
     public datum_outfit_deathmatch_loadout_operative_ranged()
     {
-        name = "Deathmatch: Ranged Operative";
+        name = Tt.datum_outfit_deathmatch_loadout_operative_ranged.Text;
         display_name = "Ranged Operative";
-        desc = "A syndicate operative with a gun and a knife.";
+        desc = Tt.datum_outfit_deathmatch_loadout_operative_ranged__desc.Text;
         l_hand = typeof(obj_item_gun_ballistic_automatic_pistol);
         l_pocket = typeof(obj_item_knife_combat);
     }
@@ -6471,9 +6472,9 @@ public partial class datum_outfit_deathmatch_loadout_operative_melee : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:78
     public datum_outfit_deathmatch_loadout_operative_melee()
     {
-        name = "Deathmatch: Melee Operative";
+        name = Tt.datum_outfit_deathmatch_loadout_operative_melee.Text;
         display_name = "Melee Operative";
-        desc = "A syndicate operative with multiple knives.";
+        desc = Tt.datum_outfit_deathmatch_loadout_operative_melee__desc.Text;
         gloves = typeof(obj_item_clothing_gloves_tackler_combat_insulated);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         head = typeof(obj_item_clothing_head_helmet);
@@ -6496,9 +6497,9 @@ public partial class datum_outfit_deathmatch_loadout_operative_sniper : datum_ou
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:117
     public datum_outfit_deathmatch_loadout_operative_sniper()
     {
-        name = "Deathmatch: Sniper";
+        name = Tt.datum_outfit_deathmatch_loadout_operative_sniper.Text;
         display_name = "Sniper";
-        desc = "You know what do you need to do";
+        desc = Tt.datum_outfit_deathmatch_loadout_operative_sniper__desc.Text;
         glasses = typeof(obj_item_clothing_glasses_thermal);
         uniform = typeof(obj_item_clothing_under_syndicate_sniper);
         gloves = typeof(obj_item_clothing_gloves_tackler_combat_insulated);
@@ -6521,9 +6522,9 @@ public partial class datum_outfit_deathmatch_loadout_securing_sec : datum_outfit
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:90
     public datum_outfit_deathmatch_loadout_securing_sec()
     {
-        name = "Deathmatch: Security Officer";
+        name = Tt.datum_outfit_deathmatch_loadout_securing_sec.Text;
         display_name = "Security Officer";
-        desc = "A security officer.";
+        desc = Tt.datum_outfit_deathmatch_loadout_securing_sec__desc.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_officer);
         suit = typeof(obj_item_clothing_suit_armor_vest_alt_sec);
         suit_store = typeof(obj_item_gun_energy_disabler);
@@ -6554,9 +6555,9 @@ public partial class datum_outfit_deathmatch_loadout_chef : datum_outfit_deathma
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:130
     public datum_outfit_deathmatch_loadout_chef()
     {
-        name = "Deathmatch: Chef";
+        name = Tt.datum_outfit_deathmatch_loadout_chef.Text;
         display_name = "Chef";
-        desc = "He love pizza.";
+        desc = Tt.datum_outfit_deathmatch_loadout_chef__desc.Text;
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks_service);
         suit = typeof(obj_item_clothing_suit_toggle_chef);
         head = typeof(obj_item_clothing_head_utility_chefhat);
@@ -6580,9 +6581,9 @@ public partial class datum_outfit_deathmatch_loadout_chef_upgraded : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:735
     public datum_outfit_deathmatch_loadout_chef_upgraded()
     {
-        name = "Deathmatch: Master Chef";
+        name = Tt.datum_outfit_deathmatch_loadout_chef_upgraded.Text;
         display_name = "Master Chef";
-        desc = "Let him cook.";
+        desc = Tt.datum_outfit_deathmatch_loadout_chef_upgraded__desc.Text;
         belt = typeof(obj_item_gun_magic_hook);
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks_service);
         suit = typeof(obj_item_clothing_suit_toggle_chef);
@@ -6608,9 +6609,9 @@ public partial class datum_outfit_deathmatch_loadout_samurai : datum_outfit_deat
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:144
     public datum_outfit_deathmatch_loadout_samurai()
     {
-        name = "Deathmatch: Samurai";
+        name = Tt.datum_outfit_deathmatch_loadout_samurai.Text;
         display_name = "Samurai";
-        desc = "Bare-footed man craves to bloodshed.";
+        desc = Tt.datum_outfit_deathmatch_loadout_samurai__desc.Text;
         l_hand = typeof(obj_item_katana);
         uniform = typeof(obj_item_clothing_under_costume_gi);
     }
@@ -6623,9 +6624,9 @@ public partial class datum_outfit_deathmatch_loadout_battler : datum_outfit_deat
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:153
     public datum_outfit_deathmatch_loadout_battler()
     {
-        name = "Deathmatch: Battler Base";
+        name = Tt.datum_outfit_deathmatch_loadout_battler.Text;
         display_name = "Battler";
-        desc = "What is a battler without weapons?";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler__desc.Text;
         shoes = typeof(obj_item_clothing_shoes_combat);
         uniform = typeof(obj_item_clothing_under_syndicate);
         gloves = typeof(obj_item_clothing_gloves_combat);
@@ -6641,9 +6642,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_soldier : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:164
     public datum_outfit_deathmatch_loadout_battler_soldier()
     {
-        name = "Deathmatch: Soldier";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_soldier.Text;
         display_name = "Soldier";
-        desc = "Ready for combat.";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_soldier__desc.Text;
         l_hand = typeof(obj_item_gun_ballistic_rifle_boltaction);
         l_pocket = typeof(obj_item_knife_combat);
         uniform = typeof(obj_item_clothing_under_syndicate_rus_army);
@@ -6667,9 +6668,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_druid : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:181
     public datum_outfit_deathmatch_loadout_battler_druid()
     {
-        name = "Deathmatch: Druid";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_druid.Text;
         display_name = "Druid";
-        desc = "How can plants help you?";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_druid__desc.Text;
         species_override = typeof(datum_species_pod);
         l_hand = typeof(obj_item_gun_ballistic_bow);
         r_hand = typeof(obj_item_ammo_casing_arrow);
@@ -6700,9 +6701,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_northstar : datum_o
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:210
     public datum_outfit_deathmatch_loadout_battler_northstar()
     {
-        name = "Deathmatch: North Star";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_northstar.Text;
         display_name = "North Star";
-        desc = "flip flip flip";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_northstar__desc.Text;
         uniform = typeof(obj_item_clothing_under_suit_carpskin);
         head = typeof(obj_item_clothing_head_fedora_carpskin);
         gloves = typeof(obj_item_clothing_gloves_rapid);
@@ -6723,9 +6724,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_janitor : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:223
     public datum_outfit_deathmatch_loadout_battler_janitor()
     {
-        name = "Deathmatch: Janitor";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_janitor.Text;
         display_name = "Janitor";
-        desc = "Regular work";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_janitor__desc.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_janitor);
         suit = typeof(obj_item_clothing_suit_caution);
         head = typeof(obj_item_reagent_containers_cup_bucket);
@@ -6749,9 +6750,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_surgeon : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:240
     public datum_outfit_deathmatch_loadout_battler_surgeon()
     {
-        name = "Deathmatch: Surgeon";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_surgeon.Text;
         display_name = "Surgeon";
-        desc = "Treatment has come";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_surgeon__desc.Text;
         uniform = typeof(obj_item_clothing_under_rank_medical_scrubs_blue);
         suit = typeof(obj_item_clothing_suit_apron_surgical);
         head = typeof(obj_item_clothing_head_utility_surgerycap);
@@ -6777,9 +6778,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_raider : datum_outf
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:258
     public datum_outfit_deathmatch_loadout_battler_raider()
     {
-        name = "Deathmatch: Raider";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_raider.Text;
         display_name = "Raider";
-        desc = "Not from Shadow Legends";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_raider__desc.Text;
         l_hand = typeof(obj_item_nullrod_claymore_chainsaw_sword);
         r_pocket = typeof(obj_item_switchblade);
         uniform = typeof(obj_item_clothing_under_costume_jabroni);
@@ -6796,9 +6797,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_clown : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:270
     public datum_outfit_deathmatch_loadout_battler_clown()
     {
-        name = "DM: Clown";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_clown.Text;
         display_name = "Clown (Man Of Honk)";
-        desc = "Who called this honking clown";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_clown__desc.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_clown);
         belt = typeof(obj_item_modular_computer_pda_crew_clown);
         shoes = typeof(obj_item_clothing_shoes_clown_shoes);
@@ -6826,9 +6827,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_clown_upgraded : da
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:681
     public datum_outfit_deathmatch_loadout_battler_clown_upgraded()
     {
-        name = "Deathmatch: Clown (Syndicate Gear)";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_clown_upgraded.Text;
         display_name = "Clown Commando";
-        desc = "They were bound to show up sooner or later.";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_clown_upgraded__desc.Text;
         shoes = typeof(obj_item_clothing_shoes_clown_shoes_combat);
         r_hand = typeof(obj_item_pneumatic_cannon_pie_selfcharge);
         l_hand = typeof(obj_item_bikehorn_golden);
@@ -6850,9 +6851,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_tgcoder : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:294
     public datum_outfit_deathmatch_loadout_battler_tgcoder()
     {
-        name = "Deathmatch: Coder";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_tgcoder.Text;
         display_name = "Coder";
-        desc = "What";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_tgcoder__desc.Text;
         l_hand = typeof(obj_item_toy_katana);
         uniform = typeof(obj_item_clothing_under_costume_seifuku);
         suit = typeof(obj_item_clothing_suit_costume_joker);
@@ -6875,9 +6876,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_enginer : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:308
     public datum_outfit_deathmatch_loadout_battler_enginer()
     {
-        name = "Deathmatch: Engineer";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_enginer.Text;
         display_name = "Engineer";
-        desc = "Meet the engineer";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_enginer__desc.Text;
         l_hand = typeof(obj_item_storage_toolbox_emergency_turret);
         uniform = typeof(obj_item_clothing_under_rank_engineering_engineer);
         shoes = typeof(obj_item_clothing_shoes_magboots);
@@ -6894,9 +6895,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_scientist : datum_o
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:320
     public datum_outfit_deathmatch_loadout_battler_scientist()
     {
-        name = "Deathmatch: Scientist";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_scientist.Text;
         display_name = "Scientist";
-        desc = "What a nerd";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_scientist__desc.Text;
         uniform = typeof(obj_item_clothing_under_rank_rnd_scientist);
         suit = typeof(obj_item_clothing_suit_armor_reactive_stealth);
         mask = typeof(obj_item_clothing_mask_gas);
@@ -6920,9 +6921,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_bloodminer : datum_
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:347
     public datum_outfit_deathmatch_loadout_battler_bloodminer()
     {
-        name = "Deathmatch: Blood Miner";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_bloodminer.Text;
         display_name = "Blood Miner";
-        desc = "Rip and tear!!!";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_bloodminer__desc.Text;
         l_hand = typeof(obj_item_melee_cleaving_saw);
         r_hand = typeof(obj_item_gun_energy_recharge_kinetic_accelerator);
         uniform = typeof(obj_item_clothing_under_rank_cargo_miner_lavaland);
@@ -6946,9 +6947,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_ripper : datum_outf
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:362
     public datum_outfit_deathmatch_loadout_battler_ripper()
     {
-        name = "Deathmatch: Ripper";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_ripper.Text;
         display_name = "Ripper";
-        desc = "Die die die!!!";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_ripper__desc.Text;
         l_hand = typeof(obj_item_gun_ballistic_shotgun_hook);
         r_hand = typeof(obj_item_gun_ballistic_shotgun_hook);
         uniform = typeof(obj_item_clothing_under_costume_skeleton);
@@ -6967,9 +6968,9 @@ public partial class datum_outfit_deathmatch_loadout_battler_cowboy : datum_outf
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:376
     public datum_outfit_deathmatch_loadout_battler_cowboy()
     {
-        name = "Deathmatch: Cowboy";
+        name = Tt.datum_outfit_deathmatch_loadout_battler_cowboy.Text;
         display_name = "Cowboy";
-        desc = "Yeehaw partner";
+        desc = Tt.datum_outfit_deathmatch_loadout_battler_cowboy__desc.Text;
         r_hand = typeof(obj_item_cigarette_cigar);
         l_hand = typeof(obj_item_melee_curator_whip);
         l_pocket = typeof(obj_item_lighter);
@@ -6988,9 +6989,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard : datum_outfit_death
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:392
     public datum_outfit_deathmatch_loadout_wizard()
     {
-        name = "Deathmatch: Wizard";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard.Text;
         display_name = "Wizard";
-        desc = "It's wizard time, motherfucker! FIREBALL!!";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard__desc.Text;
         l_hand = typeof(obj_item_staff);
         uniform = typeof(obj_item_clothing_under_color_lightpurple);
         suit = typeof(obj_item_clothing_suit_wizrobe);
@@ -7013,9 +7014,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_pyro : datum_outfit_
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:408
     public datum_outfit_deathmatch_loadout_wizard_pyro()
     {
-        name = "Deathmatch: Pyromancer";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_pyro.Text;
         display_name = "Pyromancer";
-        desc = "Burninating the station-side! Burninating all the wizards!";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_pyro__desc.Text;
         suit = typeof(obj_item_clothing_suit_wizrobe_red);
         head = typeof(obj_item_clothing_head_wizard_red);
         mask = typeof(obj_item_cigarette);
@@ -7036,9 +7037,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_electro : datum_outf
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:421
     public datum_outfit_deathmatch_loadout_wizard_electro()
     {
-        name = "Deathmatch: Electromancer";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_electro.Text;
         display_name = "Electromancer";
-        desc = "Batons are so last century.";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_electro__desc.Text;
         suit = typeof(obj_item_clothing_suit_wizrobe_magusred);
         head = typeof(obj_item_clothing_head_wizard_magus);
     }
@@ -7058,9 +7059,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_necromancer : datum_
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:433
     public datum_outfit_deathmatch_loadout_wizard_necromancer()
     {
-        name = "Deathmatch: Necromancer";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_necromancer.Text;
         display_name = "Necromancer";
-        desc = "I've got a BONE to pick- Yeah, sorry.";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_necromancer__desc.Text;
         species_override = typeof(datum_species_skeleton);
         suit = typeof(obj_item_clothing_suit_wizrobe_black);
         head = typeof(obj_item_clothing_head_wizard_black);
@@ -7081,9 +7082,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_larp : datum_outfit_
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:446
     public datum_outfit_deathmatch_loadout_wizard_larp()
     {
-        name = "Deathmatch: LARPer";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_larp.Text;
         display_name = "LARPer";
-        desc = "Lightning bolt! Lightning bolt! Lightning bolt!";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_larp__desc.Text;
         l_hand = typeof(obj_item_staff_stick);
         suit = typeof(obj_item_clothing_suit_wizrobe_fake);
         head = typeof(obj_item_clothing_head_wizard_fake);
@@ -7105,9 +7106,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_chuuni : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:460
     public datum_outfit_deathmatch_loadout_wizard_chuuni()
     {
-        name = "Deathmatch: Chuuni";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_chuuni.Text;
         display_name = "Chuunibyou";
-        desc = "Darkness blacker than black and darker than dark, I beseech thee...";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_chuuni__desc.Text;
         l_hand = typeof(obj_item_staff_broom);
         suit = typeof(obj_item_clothing_suit_wizrobe_marisa);
         head = typeof(obj_item_clothing_head_wizard_marisa);
@@ -7129,9 +7130,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_battle : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:474
     public datum_outfit_deathmatch_loadout_wizard_battle()
     {
-        name = "Deathmatch: Battlemage";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_battle.Text;
         display_name = "Battlemage";
-        desc = "Have you heard of the High Elves?";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_battle__desc.Text;
         l_hand = typeof(obj_item_mjollnir);
         suit = typeof(obj_item_clothing_suit_wizrobe_magusblue);
         head = typeof(obj_item_clothing_head_wizard_magus);
@@ -7152,9 +7153,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_apprentice : datum_o
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:486
     public datum_outfit_deathmatch_loadout_wizard_apprentice()
     {
-        name = "Deathmatch: Apprentice";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_apprentice.Text;
         display_name = "Apprentice";
-        desc = "You feel severely under-leveled for this encounter...";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_apprentice__desc.Text;
         l_hand = null;
     }
 
@@ -7173,9 +7174,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_gunmancer : datum_ou
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:496
     public datum_outfit_deathmatch_loadout_wizard_gunmancer()
     {
-        name = "Deathmatch: Gunmancer";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_gunmancer.Text;
         display_name = "Gunmancer";
-        desc = "Magic is lame.";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_gunmancer__desc.Text;
         l_hand = typeof(obj_item_gun_ballistic_automatic_pistol_m1911);
         suit = typeof(obj_item_clothing_suit_wizrobe_tape);
         head = typeof(obj_item_clothing_head_wizard_tape);
@@ -7197,9 +7198,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_chaos : datum_outfit
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:510
     public datum_outfit_deathmatch_loadout_wizard_chaos()
     {
-        name = "Deathmatch: Chaos";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_chaos.Text;
         display_name = "Chaosmancer";
-        desc = "Hardcore Random Body ONLY!";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_chaos__desc.Text;
         l_hand = typeof(obj_item_gun_magic_staff_chaos);
         uniform = typeof(obj_item_clothing_under_color_rainbow);
         suit = typeof(obj_item_clothing_suit_costume_hawaiian);
@@ -7222,9 +7223,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_clown : datum_outfit
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:525
     public datum_outfit_deathmatch_loadout_wizard_clown()
     {
-        name = "Deathmatch: Clown";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_clown.Text;
         display_name = "Funnymancer";
-        desc = "Honk NATH!";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_clown__desc.Text;
         l_hand = typeof(obj_item_gun_magic_staff_honk);
         uniform = typeof(obj_item_clothing_under_rank_civilian_clown);
         suit = typeof(obj_item_clothing_suit_chaplainsuit_clownpriest);
@@ -7249,9 +7250,9 @@ public partial class datum_outfit_deathmatch_loadout_wizard_monkey : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:539
     public datum_outfit_deathmatch_loadout_wizard_monkey()
     {
-        name = "Deathmatch: Monkey";
+        name = Tt.datum_outfit_deathmatch_loadout_wizard_monkey.Text;
         display_name = "Monkeymancer";
-        desc = "Ook eek aaa ooo eee!";
+        desc = Tt.datum_outfit_deathmatch_loadout_wizard_monkey__desc.Text;
         species_override = typeof(datum_species_monkey);
         l_hand = typeof(obj_item_food_grown_banana);
         uniform = null;
@@ -7275,9 +7276,9 @@ public partial class datum_outfit_deathmatch_loadout_head_of_security : datum_ou
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:554
     public datum_outfit_deathmatch_loadout_head_of_security()
     {
-        name = "Deathmatch: Head of Security";
+        name = Tt.datum_outfit_deathmatch_loadout_head_of_security.Text;
         display_name = "Head of Security";
-        desc = "Finally, nobody to stop the power from going to your head.";
+        desc = Tt.datum_outfit_deathmatch_loadout_head_of_security__desc.Text;
         head = typeof(obj_item_clothing_head_hats_hos_beret);
         ears = typeof(obj_item_radio_headset_heads_hos_alt);
         uniform = typeof(obj_item_clothing_under_rank_security_head_of_security_alt);
@@ -7302,9 +7303,9 @@ public partial class datum_outfit_deathmatch_loadout_captain : datum_outfit_deat
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:574
     public datum_outfit_deathmatch_loadout_captain()
     {
-        name = "Deathmatch: Captain";
+        name = Tt.datum_outfit_deathmatch_loadout_captain.Text;
         display_name = "Captain";
-        desc = "Draw your sword and show the syndicate scum no quarter.";
+        desc = Tt.datum_outfit_deathmatch_loadout_captain__desc.Text;
         head = typeof(obj_item_clothing_head_hats_caphat_parade);
         ears = typeof(obj_item_radio_headset_heads_captain_alt);
         uniform = typeof(obj_item_clothing_under_rank_captain);
@@ -7328,9 +7329,9 @@ public partial class datum_outfit_deathmatch_loadout_traitor : datum_outfit_deat
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:593
     public datum_outfit_deathmatch_loadout_traitor()
     {
-        name = "Deathmatch: Traitor";
+        name = Tt.datum_outfit_deathmatch_loadout_traitor.Text;
         display_name = "Traitor";
-        desc = "The classic; energy sword & energy bow, donning a reflector trenchcoat (stolen).";
+        desc = Tt.datum_outfit_deathmatch_loadout_traitor__desc.Text;
         head = typeof(obj_item_clothing_head_chameleon);
         uniform = typeof(obj_item_clothing_under_chameleon);
         mask = typeof(obj_item_clothing_mask_chameleon);
@@ -7353,9 +7354,9 @@ public partial class datum_outfit_deathmatch_loadout_nukie : datum_outfit_deathm
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:611
     public datum_outfit_deathmatch_loadout_nukie()
     {
-        name = "Deathmatch: Nuclear Operative";
+        name = Tt.datum_outfit_deathmatch_loadout_nukie.Text;
         display_name = "Nuclear Operative";
-        desc = "Gear afforded to Lone Operatives. Your mission is simple.";
+        desc = Tt.datum_outfit_deathmatch_loadout_nukie__desc.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_tacticool);
         back = typeof(obj_item_mod_control_pre_equipped_nuclear);
         r_hand = typeof(obj_item_gun_ballistic_shotgun_bulldog_unrestricted);
@@ -7380,9 +7381,9 @@ public partial class datum_outfit_deathmatch_loadout_pete : datum_outfit_deathma
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:631
     public datum_outfit_deathmatch_loadout_pete()
     {
-        name = "Deathmatch: Cuban Pete";
+        name = Tt.datum_outfit_deathmatch_loadout_pete.Text;
         display_name = "Disciple of Pete";
-        desc = "You took a lesson from Cuban Pete.";
+        desc = Tt.datum_outfit_deathmatch_loadout_pete__desc.Text;
         back = typeof(obj_item_storage_backpack_santabag);
         head = typeof(obj_item_clothing_head_collectable_petehat);
         uniform = typeof(obj_item_clothing_under_pants_camo);
@@ -7411,9 +7412,9 @@ public partial class datum_outfit_deathmatch_loadout_tider : datum_outfit_deathm
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:651
     public datum_outfit_deathmatch_loadout_tider()
     {
-        name = "Deathmatch: Tider";
+        name = Tt.datum_outfit_deathmatch_loadout_tider.Text;
         display_name = "Tider";
-        desc = "A very high power level Assistant.";
+        desc = Tt.datum_outfit_deathmatch_loadout_tider__desc.Text;
         back = typeof(obj_item_melee_baton_security_cattleprod);
         r_hand = typeof(obj_item_fireaxe);
         uniform = typeof(obj_item_clothing_under_color_grey_ancient);
@@ -7433,9 +7434,9 @@ public partial class datum_outfit_deathmatch_loadout_abductor : datum_outfit_dea
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:666
     public datum_outfit_deathmatch_loadout_abductor()
     {
-        name = "Deathmatch: Abductor";
+        name = Tt.datum_outfit_deathmatch_loadout_abductor.Text;
         display_name = "Abductor";
-        desc = "We come in peace.";
+        desc = Tt.datum_outfit_deathmatch_loadout_abductor__desc.Text;
         species_override = typeof(datum_species_abductor);
         uniform = typeof(obj_item_clothing_under_abductor);
         head = typeof(obj_item_clothing_head_helmet_abductor);
@@ -7455,9 +7456,9 @@ public partial class datum_outfit_deathmatch_loadout_mime : datum_outfit_deathma
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:701
     public datum_outfit_deathmatch_loadout_mime()
     {
-        name = "Deathmatch: Mime";
+        name = Tt.datum_outfit_deathmatch_loadout_mime.Text;
         display_name = "Mime";
-        desc = "...";
+        desc = Tt.datum_outfit_deathmatch_loadout_mime__desc.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_mime);
         belt = typeof(obj_item_food_baguette_combat);
         head = typeof(obj_item_clothing_head_beret_frenchberet);
@@ -7487,9 +7488,9 @@ public partial class datum_outfit_deathmatch_loadout_humanity : datum_outfit_dea
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:757
     public datum_outfit_deathmatch_loadout_humanity()
     {
-        name = "Deathmatch: Human Species";
+        name = Tt.datum_outfit_deathmatch_loadout_humanity.Text;
         display_name = "Humanity";
-        desc = "The most ambitious and successful species. Or just the most rapacious, depending on who you ask.";
+        desc = Tt.datum_outfit_deathmatch_loadout_humanity__desc.Text;
         species_override = typeof(datum_species_human);
         head = typeof(obj_item_clothing_head_soft_black);
         glasses = typeof(obj_item_clothing_glasses_sunglasses);
@@ -7513,9 +7514,9 @@ public partial class datum_outfit_deathmatch_loadout_lizardkind : datum_outfit_d
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:779
     public datum_outfit_deathmatch_loadout_lizardkind()
     {
-        name = "Deathmatch: Lizard Species";
+        name = Tt.datum_outfit_deathmatch_loadout_lizardkind.Text;
         display_name = "Lizardfolk";
-        desc = "They may be heavily discriminated against, they may be most often seen doing menial activities, but at least they, uh, uhh...";
+        desc = Tt.datum_outfit_deathmatch_loadout_lizardkind__desc.Text;
         species_override = typeof(datum_species_lizard);
         head = typeof(obj_item_clothing_head_soft_purple);
         id_trim = typeof(datum_id_trim_job_janitor);
@@ -7543,9 +7544,9 @@ public partial class datum_outfit_deathmatch_loadout_mothman : datum_outfit_deat
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:803
     public datum_outfit_deathmatch_loadout_mothman()
     {
-        name = "Deathmatch: Moth Species";
+        name = Tt.datum_outfit_deathmatch_loadout_mothman.Text;
         display_name = "Mothmen";
-        desc = "An innocent and fluffy visage hides the combat ability of a particularly hairy kitten.";
+        desc = Tt.datum_outfit_deathmatch_loadout_mothman__desc.Text;
         species_override = typeof(datum_species_moth);
         head = typeof(obj_item_clothing_head_utility_head_mirror);
         glasses = typeof(obj_item_clothing_glasses_hud_health);
@@ -7575,9 +7576,9 @@ public partial class datum_outfit_deathmatch_loadout_ethereal : datum_outfit_dea
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:830
     public datum_outfit_deathmatch_loadout_ethereal()
     {
-        name = "Deathmatch: Ethereal Species";
+        name = Tt.datum_outfit_deathmatch_loadout_ethereal.Text;
         display_name = "Etherealkind";
-        desc = "Prepare to be SHOCKED as you are reminded of this species's existence.";
+        desc = Tt.datum_outfit_deathmatch_loadout_ethereal__desc.Text;
         species_override = typeof(datum_species_ethereal);
         head = typeof(obj_item_clothing_head_soft_black);
         id_trim = typeof(datum_id_trim_job_roboticist);
@@ -7607,9 +7608,9 @@ public partial class datum_outfit_deathmatch_loadout_plasmamen : datum_outfit_de
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:854
     public datum_outfit_deathmatch_loadout_plasmamen()
     {
-        name = "Deathmatch: Plasmaman Species";
+        name = Tt.datum_outfit_deathmatch_loadout_plasmamen.Text;
         display_name = "Plasmamen";
-        desc = "Burn baby burn!";
+        desc = Tt.datum_outfit_deathmatch_loadout_plasmamen__desc.Text;
         species_override = typeof(datum_species_plasmaman);
         head = typeof(obj_item_clothing_head_helmet_space_plasmaman_atmospherics);
         suit = typeof(obj_item_clothing_suit_hazardvest);
@@ -7640,9 +7641,9 @@ public partial class datum_outfit_deathmatch_loadout_felinid : datum_outfit_deat
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:885
     public datum_outfit_deathmatch_loadout_felinid()
     {
-        name = "Deathmatch: Felinid Species";
+        name = Tt.datum_outfit_deathmatch_loadout_felinid.Text;
         display_name = "Felinids";
-        desc = "Strictly inferior to humans in every way.";
+        desc = Tt.datum_outfit_deathmatch_loadout_felinid__desc.Text;
         species_override = typeof(datum_species_human_felinid);
         head = typeof(obj_item_clothing_head_soft_rainbow);
         glasses = null;
@@ -7664,9 +7665,9 @@ public partial class datum_outfit_deathmatch_loadout_lattice_battles : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:905
     public datum_outfit_deathmatch_loadout_lattice_battles()
     {
-        name = "Deathmatch: Lattice loadout";
+        name = Tt.datum_outfit_deathmatch_loadout_lattice_battles.Text;
         display_name = "Lattice Battler";
-        desc = "Snip the catwalks under everyone else and win! You're pacifist, so no punching.";
+        desc = Tt.datum_outfit_deathmatch_loadout_lattice_battles__desc.Text;
         uniform = typeof(obj_item_clothing_under_pants_jeans);
         suit = typeof(obj_item_clothing_suit_costume_wellworn_shirt_graphic);
         r_pocket = typeof(obj_item_stack_rods_twentyfive);
@@ -7686,9 +7687,9 @@ public partial class datum_outfit_deathmatch_loadout_cultish_invoker : datum_out
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:932
     public datum_outfit_deathmatch_loadout_cultish_invoker()
     {
-        name = "Deathmatch: Cultist Invoker";
+        name = Tt.datum_outfit_deathmatch_loadout_cultish_invoker.Text;
         display_name = "Cultist Invoker";
-        desc = "Prove Nar'sie's superiority with your well-balanced set of equipment.";
+        desc = Tt.datum_outfit_deathmatch_loadout_cultish_invoker__desc.Text;
         head = typeof(obj_item_clothing_head_hooded_cult_hoodie_cult_shield);
         glasses = typeof(obj_item_clothing_glasses_hud_health_night_cultblind);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes_cult_shield);
@@ -7719,9 +7720,9 @@ public partial class datum_outfit_deathmatch_loadout_cultish_artificer : datum_o
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:960
     public datum_outfit_deathmatch_loadout_cultish_artificer()
     {
-        name = "Deathmatch: Cultist Artificer";
+        name = Tt.datum_outfit_deathmatch_loadout_cultish_artificer.Text;
         display_name = "Cultist Artificer";
-        desc = "Prove Nar'sie's superiority with your well-balanced blood magicks.";
+        desc = Tt.datum_outfit_deathmatch_loadout_cultish_artificer__desc.Text;
         head = typeof(obj_item_clothing_head_hooded_cult_hoodie);
         neck = typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes);
@@ -7760,9 +7761,9 @@ public partial class datum_outfit_deathmatch_loadout_heresy_warrior : datum_outf
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1015
     public datum_outfit_deathmatch_loadout_heresy_warrior()
     {
-        name = "Deathmatch: Heretic Warrior";
+        name = Tt.datum_outfit_deathmatch_loadout_heresy_warrior.Text;
         display_name = "Heretic Warrior";
-        desc = "Prove the furious strength of the Mansus!";
+        desc = Tt.datum_outfit_deathmatch_loadout_heresy_warrior__desc.Text;
         head = typeof(obj_item_clothing_head_hooded_cult_hoodie_eldritch_blade);
         neck = typeof(obj_item_clothing_neck_heretic_focus);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_blade);
@@ -7795,9 +7796,9 @@ public partial class datum_outfit_deathmatch_loadout_heresy_scribe : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1059
     public datum_outfit_deathmatch_loadout_heresy_scribe()
     {
-        name = "Deathmatch: Heretic Scribe";
+        name = Tt.datum_outfit_deathmatch_loadout_heresy_scribe.Text;
         display_name = "Heretic Scribe";
-        desc = "Reveal the forgotten knowledge of the Mansus.";
+        desc = Tt.datum_outfit_deathmatch_loadout_heresy_scribe__desc.Text;
         head = typeof(obj_item_clothing_head_helmet_chaplain_witchunter_hat);
         mask = typeof(obj_item_clothing_mask_madness_mask);
         neck = typeof(obj_item_clothing_neck_eldritch_amulet);
@@ -7830,9 +7831,9 @@ public partial class datum_outfit_deathmatch_loadout_holy_crusader : datum_outfi
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1100
     public datum_outfit_deathmatch_loadout_holy_crusader()
     {
-        name = "Deathmatch: Holy Crusader";
+        name = Tt.datum_outfit_deathmatch_loadout_holy_crusader.Text;
         display_name = "Holy Crusader";
-        desc = "Smite the heathens!!";
+        desc = Tt.datum_outfit_deathmatch_loadout_holy_crusader__desc.Text;
         head = typeof(obj_item_clothing_head_helmet_chaplain);
         neck = typeof(obj_item_camera_spooky);
         suit = typeof(obj_item_clothing_suit_chaplainsuit_armor_templar);
@@ -7864,9 +7865,9 @@ public partial class datum_outfit_deathmatch_loadout_clock_cult : datum_outfit_d
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1131
     public datum_outfit_deathmatch_loadout_clock_cult()
     {
-        name = "Deathmatch: Clock Cultist";
+        name = Tt.datum_outfit_deathmatch_loadout_clock_cult.Text;
         display_name = "Rat'var Apostate";
-        desc = "You're in a fight between the servants of gods, and yours is dead. Good luck?";
+        desc = Tt.datum_outfit_deathmatch_loadout_clock_cult__desc.Text;
         head = typeof(obj_item_clothing_head_costume_bronze);
         suit = typeof(obj_item_clothing_suit_costume_bronze);
         suit_store = typeof(obj_item_toy_clockwork_watch);
@@ -7887,9 +7888,9 @@ public partial class datum_outfit_deathmatch_loadout_syndicate_spaceman : datum_
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1149
     public datum_outfit_deathmatch_loadout_syndicate_spaceman()
     {
-        name = "DM: Syndicate Spaceman";
+        name = Tt.datum_outfit_deathmatch_loadout_syndicate_spaceman.Text;
         display_name = "Syndicate Spaceman";
-        desc = "A syndicate operative suited up for some space reconnaissance.";
+        desc = Tt.datum_outfit_deathmatch_loadout_syndicate_spaceman__desc.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         belt = typeof(obj_item_storage_belt_holster);
         r_pocket = typeof(obj_item_tank_internals_emergency_oxygen_double);
@@ -7909,9 +7910,9 @@ public partial class datum_outfit_deathmatch_loadout_cargo_spaceman : datum_outf
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1185
     public datum_outfit_deathmatch_loadout_cargo_spaceman()
     {
-        name = "DM: Spaceman";
+        name = Tt.datum_outfit_deathmatch_loadout_cargo_spaceman.Text;
         display_name = "Spaceman";
-        desc = "A spaceman from spacestation 13 equipped for space.";
+        desc = Tt.datum_outfit_deathmatch_loadout_cargo_spaceman__desc.Text;
         uniform = typeof(obj_item_clothing_under_rank_cargo_tech);
         belt = typeof(obj_item_storage_belt_utility_full);
         suit = typeof(obj_item_clothing_suit_space);
@@ -7933,9 +7934,9 @@ public partial class datum_outfit_deathmatch_loadout_spacetider : datum_outfit_d
     // tg: code/modules/deathmatch/deathmatch_loadouts.dm:1217
     public datum_outfit_deathmatch_loadout_spacetider()
     {
-        name = "DM: Assistant (Spaceworthy)";
+        name = Tt.datum_outfit_deathmatch_loadout_spacetider.Text;
         display_name = "Assistant (Spaceworthy)";
-        desc = "A spacetiding assistant.";
+        desc = Tt.datum_outfit_deathmatch_loadout_spacetider__desc.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         mask = typeof(obj_item_clothing_mask_breath);
         belt = typeof(obj_item_gun_energy_disabler_smoothbore);
@@ -7959,7 +7960,7 @@ public partial class datum_outfit_yourmother
     // tg: code/modules/hallucination/mother.dm:65
     public datum_outfit_yourmother()
     {
-        name = "Your Mother";
+        name = Tt.datum_outfit_yourmother.Text;
         uniform = typeof(obj_item_clothing_under_color_jumpskirt_red);
         neck = typeof(obj_item_clothing_neck_beads);
         shoes = typeof(obj_item_clothing_shoes_sandal);
@@ -7973,7 +7974,7 @@ public partial class datum_outfit_mafia : datum_outfit
     // tg: code/modules/mafia/outfits.dm:5
     public datum_outfit_mafia()
     {
-        name = "Mafia Default Outfit";
+        name = Tt.datum_outfit_mafia.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         shoes = typeof(obj_item_clothing_shoes_sneakers_black);
     }
@@ -7986,7 +7987,7 @@ public partial class datum_outfit_mafia_abductee : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:12
     public datum_outfit_mafia_abductee()
     {
-        name = "Mafia Abductee";
+        name = Tt.datum_outfit_mafia_abductee.Text;
         uniform = typeof(obj_item_clothing_under_abductor);
         shoes = typeof(obj_item_clothing_shoes_combat);
     }
@@ -7999,7 +8000,7 @@ public partial class datum_outfit_mafia_syndie : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:17
     public datum_outfit_mafia_syndie()
     {
-        name = "Mafia Syndicate";
+        name = Tt.datum_outfit_mafia_syndie.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         shoes = typeof(obj_item_clothing_shoes_combat);
         gloves = typeof(obj_item_clothing_gloves_color_black);
@@ -8013,7 +8014,7 @@ public partial class datum_outfit_mafia_lavaland : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:23
     public datum_outfit_mafia_lavaland()
     {
-        name = "Mafia Wastelander";
+        name = Tt.datum_outfit_mafia_lavaland.Text;
         mask = typeof(obj_item_clothing_mask_breath);
         shoes = typeof(obj_item_clothing_shoes_sneakers_black);
         suit = typeof(obj_item_clothing_suit_hooded_cloak_goliath);
@@ -8028,7 +8029,7 @@ public partial class datum_outfit_mafia_ninja : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:30
     public datum_outfit_mafia_ninja()
     {
-        name = "Mafia Ninja";
+        name = Tt.datum_outfit_mafia_ninja.Text;
         glasses = typeof(obj_item_clothing_glasses_sunglasses);
         suit = typeof(obj_item_clothing_suit_costume_wellworn_shirt_graphic_ian);
         uniform = typeof(obj_item_clothing_under_pants_jeans);
@@ -8043,7 +8044,7 @@ public partial class datum_outfit_mafia_snowy : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:37
     public datum_outfit_mafia_snowy()
     {
-        name = "Mafia Outwear";
+        name = Tt.datum_outfit_mafia_snowy.Text;
         gloves = typeof(obj_item_clothing_gloves_color_black);
         suit = typeof(obj_item_clothing_suit_hooded_wintercoat);
         shoes = typeof(obj_item_clothing_shoes_winterboots);
@@ -8058,7 +8059,7 @@ public partial class datum_outfit_mafia_gothic : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:44
     public datum_outfit_mafia_gothic()
     {
-        name = "Mafia Castlegoer";
+        name = Tt.datum_outfit_mafia_gothic.Text;
         glasses = typeof(obj_item_clothing_glasses_monocle);
         gloves = typeof(obj_item_clothing_gloves_color_white);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -8074,7 +8075,7 @@ public partial class datum_outfit_mafia_assistant : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:54
     public datum_outfit_mafia_assistant()
     {
-        name = "Mafia Assistant";
+        name = Tt.datum_outfit_mafia_assistant.Text;
         uniform = typeof(obj_item_clothing_under_color_rainbow);
     }
 }
@@ -8086,7 +8087,7 @@ public partial class datum_outfit_mafia_detective : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:59
     public datum_outfit_mafia_detective()
     {
-        name = "Mafia Detective";
+        name = Tt.datum_outfit_mafia_detective.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_detective);
         neck = typeof(obj_item_clothing_neck_tie_detective);
         shoes = typeof(obj_item_clothing_shoes_sneakers_brown);
@@ -8104,7 +8105,7 @@ public partial class datum_outfit_mafia_psychologist : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:70
     public datum_outfit_mafia_psychologist()
     {
-        name = "Mafia Psychologist";
+        name = Tt.datum_outfit_mafia_psychologist.Text;
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks_service);
         neck = typeof(obj_item_clothing_neck_tie_black_tied);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -8118,7 +8119,7 @@ public partial class datum_outfit_mafia_chaplain : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:77
     public datum_outfit_mafia_chaplain()
     {
-        name = "Mafia Chaplain";
+        name = Tt.datum_outfit_mafia_chaplain.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_chaplain);
         shoes = typeof(obj_item_clothing_shoes_sneakers_black);
     }
@@ -8131,7 +8132,7 @@ public partial class datum_outfit_mafia_md : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:83
     public datum_outfit_mafia_md()
     {
-        name = "Mafia Medical Doctor";
+        name = Tt.datum_outfit_mafia_md.Text;
         uniform = typeof(obj_item_clothing_under_rank_medical_scrubs_blue);
         shoes = typeof(obj_item_clothing_shoes_sneakers_white);
         suit = typeof(obj_item_clothing_suit_toggle_labcoat);
@@ -8145,7 +8146,7 @@ public partial class datum_outfit_mafia_security : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:90
     public datum_outfit_mafia_security()
     {
-        name = "Mafia Security Officer";
+        name = Tt.datum_outfit_mafia_security.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_officer);
         gloves = typeof(obj_item_clothing_gloves_color_black_security);
         head = typeof(obj_item_clothing_head_helmet_sec);
@@ -8161,7 +8162,7 @@ public partial class datum_outfit_mafia_lawyer : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:99
     public datum_outfit_mafia_lawyer()
     {
-        name = "Mafia Lawyer";
+        name = Tt.datum_outfit_mafia_lawyer.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_lawyer_bluesuit);
         suit = typeof(obj_item_clothing_suit_toggle_lawyer);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -8175,7 +8176,7 @@ public partial class datum_outfit_mafia_coroner : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:106
     public datum_outfit_mafia_coroner()
     {
-        name = "Mafia Coroner";
+        name = Tt.datum_outfit_mafia_coroner.Text;
         gloves = typeof(obj_item_clothing_gloves_latex_coroner);
         head = typeof(obj_item_clothing_head_utility_surgerycap_black);
         uniform = typeof(obj_item_clothing_under_rank_medical_scrubs_coroner);
@@ -8190,7 +8191,7 @@ public partial class datum_outfit_mafia_hop : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:114
     public datum_outfit_mafia_hop()
     {
-        name = "Mafia Head of Personnel";
+        name = Tt.datum_outfit_mafia_hop.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_head_of_personnel);
         suit = typeof(obj_item_clothing_suit_armor_vest_alt);
         shoes = typeof(obj_item_clothing_shoes_sneakers_brown);
@@ -8206,7 +8207,7 @@ public partial class datum_outfit_mafia_hos : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:123
     public datum_outfit_mafia_hos()
     {
-        name = "Mafia Head of Security";
+        name = Tt.datum_outfit_mafia_hos.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_head_of_security);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
         suit = typeof(obj_item_clothing_suit_armor_hos_trenchcoat);
@@ -8223,7 +8224,7 @@ public partial class datum_outfit_mafia_warden : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:133
     public datum_outfit_mafia_warden()
     {
-        name = "Mafia Warden";
+        name = Tt.datum_outfit_mafia_warden.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_warden);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
         suit = typeof(obj_item_clothing_suit_armor_vest_warden_alt);
@@ -8240,7 +8241,7 @@ public partial class datum_outfit_mafia_changeling : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:145
     public datum_outfit_mafia_changeling()
     {
-        name = "Mafia Changeling";
+        name = Tt.datum_outfit_mafia_changeling.Text;
         head = typeof(obj_item_clothing_head_helmet_changeling);
         suit = typeof(obj_item_clothing_suit_armor_changeling);
     }
@@ -8253,7 +8254,7 @@ public partial class datum_outfit_mafia_fugitive : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:153
     public datum_outfit_mafia_fugitive()
     {
-        name = "Mafia Fugitive";
+        name = Tt.datum_outfit_mafia_fugitive.Text;
         uniform = typeof(obj_item_clothing_under_rank_prisoner);
         shoes = typeof(obj_item_clothing_shoes_sneakers_orange);
     }
@@ -8266,7 +8267,7 @@ public partial class datum_outfit_mafia_obsessed
     // tg: code/modules/mafia/outfits.dm:159
     public datum_outfit_mafia_obsessed()
     {
-        name = "Mafia Obsessed";
+        name = Tt.datum_outfit_mafia_obsessed.Text;
         uniform = typeof(obj_item_clothing_under_misc_overalls);
         shoes = typeof(obj_item_clothing_shoes_sneakers_white);
         gloves = typeof(obj_item_clothing_gloves_latex);
@@ -8282,7 +8283,7 @@ public partial class datum_outfit_mafia_clown : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:172
     public datum_outfit_mafia_clown()
     {
-        name = "Mafia Clown";
+        name = Tt.datum_outfit_mafia_clown.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_clown);
         shoes = typeof(obj_item_clothing_shoes_clown_shoes);
         mask = typeof(obj_item_clothing_mask_gas_clown_hat);
@@ -8296,7 +8297,7 @@ public partial class datum_outfit_mafia_traitor : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:179
     public datum_outfit_mafia_traitor()
     {
-        name = "Mafia Traitor";
+        name = Tt.datum_outfit_mafia_traitor.Text;
         mask = typeof(obj_item_clothing_mask_gas_syndicate);
         uniform = typeof(obj_item_clothing_under_syndicate_tacticool);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
@@ -8310,7 +8311,7 @@ public partial class datum_outfit_mafia_nightmare : datum_outfit_mafia
     // tg: code/modules/mafia/outfits.dm:186
     public datum_outfit_mafia_nightmare()
     {
-        name = "Mafia Nightmare";
+        name = Tt.datum_outfit_mafia_nightmare.Text;
         uniform = null;
         shoes = null;
     }
@@ -8323,7 +8324,7 @@ public partial class datum_outfit_skeleton_cultist : datum_outfit
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/lavaland_incursion.dm:9
     public datum_outfit_skeleton_cultist()
     {
-        name = "Skeleton Cultist";
+        name = Tt.datum_outfit_skeleton_cultist.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_chaplain);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes);
         shoes = typeof(obj_item_clothing_shoes_cult);
@@ -8337,7 +8338,7 @@ public partial class datum_outfit_minesite : datum_outfit
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:2
     public datum_outfit_minesite()
     {
-        name = "Mining Site Worker";
+        name = Tt.datum_outfit_minesite.Text;
         uniform = typeof(obj_item_clothing_under_rank_cargo_miner);
         suit = typeof(obj_item_clothing_suit_hooded_wintercoat);
         back = typeof(obj_item_storage_backpack_duffelbag);
@@ -8354,7 +8355,7 @@ public partial class datum_outfit_minesite_overseer : datum_outfit_minesite
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:12
     public datum_outfit_minesite_overseer()
     {
-        name = "Mining Site Overseer";
+        name = Tt.datum_outfit_minesite_overseer.Text;
         uniform = typeof(obj_item_clothing_under_rank_cargo_qm);
         suit = typeof(obj_item_clothing_suit_hooded_wintercoat);
         back = typeof(obj_item_storage_backpack_duffelbag);
@@ -8374,7 +8375,7 @@ public partial class datum_outfit_roroco : datum_outfit
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:62
     public datum_outfit_roroco()
     {
-        name = "RoroCo Glove Packer";
+        name = Tt.datum_outfit_roroco.Text;
         gloves = typeof(obj_item_clothing_gloves_cargo_gauntlet);
         shoes = typeof(obj_item_clothing_shoes_workboots);
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks_roroco);
@@ -8389,7 +8390,7 @@ public partial class datum_outfit_roroco_processing : datum_outfit_roroco
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:69
     public datum_outfit_roroco_processing()
     {
-        name = "Roroco Fabric Technician";
+        name = Tt.datum_outfit_roroco_processing.Text;
         glasses = typeof(obj_item_clothing_glasses_science);
         gloves = typeof(obj_item_clothing_gloves_latex_nitrile);
         suit = typeof(obj_item_clothing_suit_toggle_labcoat_roroco);
@@ -8404,7 +8405,7 @@ public partial class datum_outfit_museum_chef : datum_outfit
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:154
     public datum_outfit_museum_chef()
     {
-        name = "Dead Museum Cafeteria Chef";
+        name = Tt.datum_outfit_museum_chef.Text;
         uniform = typeof(obj_item_clothing_under_color_green);
         suit = typeof(obj_item_clothing_suit_toggle_chef);
         head = typeof(obj_item_clothing_head_utility_chefhat);
@@ -8420,7 +8421,7 @@ public partial class datum_outfit_survey_laborer : datum_outfit
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:32
     public datum_outfit_survey_laborer()
     {
-        name = "Crashed Survey Ship Laborer";
+        name = Tt.datum_outfit_survey_laborer.Text;
         uniform = typeof(obj_item_clothing_under_misc_overalls);
         shoes = typeof(obj_item_clothing_shoes_workboots);
         gloves = typeof(obj_item_clothing_gloves_color_fyellow);
@@ -8439,7 +8440,7 @@ public partial class datum_outfit_doctorhilbert
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:636
     public datum_outfit_doctorhilbert()
     {
-        name = "Doctor Hilbert";
+        name = Tt.datum_outfit_doctorhilbert.Text;
         id = typeof(obj_item_card_id_advanced_silver);
         uniform = typeof(obj_item_clothing_under_rank_rnd_research_director_doctor_hilbert);
         shoes = typeof(obj_item_clothing_shoes_sneakers_brown);
@@ -8456,7 +8457,7 @@ public partial class datum_outfit_waystation : datum_outfit
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:43
     public datum_outfit_waystation()
     {
-        name = "improper Waystation Outfit";
+        name = Tt.datum_outfit_waystation.Text;
     }
 }
 
@@ -8467,7 +8468,7 @@ public partial class datum_outfit_waystation_cargohauler : datum_outfit_waystati
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:46
     public datum_outfit_waystation_cargohauler()
     {
-        name = "Waystation Cargo Hauler";
+        name = Tt.datum_outfit_waystation_cargohauler.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_away_waystation_cargo_technician);
         uniform = typeof(obj_item_clothing_under_rank_cargo_tech);
@@ -8484,7 +8485,7 @@ public partial class datum_outfit_waystation_qm : datum_outfit_waystation
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:55
     public datum_outfit_waystation_qm()
     {
-        name = "Waystation Quartermaster";
+        name = Tt.datum_outfit_waystation_qm.Text;
         id = typeof(obj_item_card_id_advanced_silver);
         id_trim = typeof(datum_id_trim_away_waystation_quartermaster);
         uniform = typeof(obj_item_clothing_under_rank_cargo_qm);
@@ -8502,7 +8503,7 @@ public partial class datum_outfit_waystation_nanotrasenofficer : datum_outfit_wa
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:65
     public datum_outfit_waystation_nanotrasenofficer()
     {
-        name = "Waystation Security Officer";
+        name = Tt.datum_outfit_waystation_nanotrasenofficer.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_away_waystation_security);
         uniform = typeof(obj_item_clothing_under_rank_security_officer);
@@ -8523,7 +8524,7 @@ public partial class datum_outfit_revolution : datum_outfit
     // tg: code/modules/mob/living/basic/revolutionary.dm:119
     public datum_outfit_revolution()
     {
-        name = "Revolution";
+        name = Tt.datum_outfit_revolution.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         head = typeof(obj_item_clothing_head_costume_ushanka);
         mask = typeof(obj_item_clothing_mask_gas);
@@ -8539,7 +8540,7 @@ public partial class datum_outfit_settler : datum_outfit
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:82
     public datum_outfit_settler()
     {
-        name = "Settler";
+        name = Tt.datum_outfit_settler.Text;
         suit = typeof(obj_item_clothing_suit_hooded_wintercoat);
         shoes = typeof(obj_item_clothing_shoes_winterboots);
     }
@@ -8552,7 +8553,7 @@ public partial class datum_outfit_templar : datum_outfit
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:110
     public datum_outfit_templar()
     {
-        name = "Templar";
+        name = Tt.datum_outfit_templar.Text;
         head = typeof(obj_item_clothing_head_helmet_chaplain);
         suit = typeof(obj_item_clothing_suit_chaplainsuit_armor_templar);
         r_hand = typeof(obj_item_claymore_weak);
@@ -8566,7 +8567,7 @@ public partial class datum_outfit_plasma_miner : datum_outfit
     // tg: code/modules/mob/living/basic/ruin_defender/skeleton.dm:158
     public datum_outfit_plasma_miner()
     {
-        name = "Plasma Miner";
+        name = Tt.datum_outfit_plasma_miner.Text;
         uniform = typeof(obj_item_clothing_under_rank_cargo_miner_lavaland);
         suit = typeof(obj_item_clothing_suit_hooded_explorer);
         mask = typeof(obj_item_clothing_mask_gas_explorer);
@@ -8580,7 +8581,7 @@ public partial class datum_outfit_corpse_doctor : datum_outfit
     // tg: code/modules/mob/living/basic/ruin_defender/zombie.dm:58
     public datum_outfit_corpse_doctor()
     {
-        name = "Corpse Doctor";
+        name = Tt.datum_outfit_corpse_doctor.Text;
         suit = typeof(obj_item_clothing_suit_toggle_labcoat);
         uniform = typeof(obj_item_clothing_under_rank_medical_doctor);
         shoes = typeof(obj_item_clothing_shoes_sneakers_white);
@@ -8595,7 +8596,7 @@ public partial class datum_outfit_corpse_assistant : datum_outfit
     // tg: code/modules/mob/living/basic/ruin_defender/zombie.dm:65
     public datum_outfit_corpse_assistant()
     {
-        name = "Corpse Assistant";
+        name = Tt.datum_outfit_corpse_assistant.Text;
         mask = typeof(obj_item_clothing_mask_gas);
         uniform = typeof(obj_item_clothing_under_color_grey);
         shoes = typeof(obj_item_clothing_shoes_sneakers_black);
@@ -8610,7 +8611,7 @@ public partial class datum_outfit_mrbonescorpse : datum_outfit
     // tg: code/modules/mob/living/basic/trader/trader_items.dm:35
     public datum_outfit_mrbonescorpse()
     {
-        name = "Mr Bones' Corpse";
+        name = Tt.datum_outfit_mrbonescorpse.Text;
         head = typeof(obj_item_clothing_head_hats_tophat);
     }
 }
@@ -8622,7 +8623,7 @@ public partial class datum_outfit_dragoon_gear : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:21
     public datum_outfit_dragoon_gear()
     {
-        name = "Dragoon";
+        name = Tt.datum_outfit_dragoon_gear.Text;
         suit = typeof(obj_item_clothing_suit_armor_dragoon);
         head = typeof(obj_item_clothing_head_helmet_dragoon);
         suit_store = typeof(obj_item_spear_skybulge);
@@ -8636,7 +8637,7 @@ public partial class datum_outfit_consumed_miner
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:162
     public datum_outfit_consumed_miner()
     {
-        name = "Legion-Consumed Miner";
+        name = Tt.datum_outfit_consumed_miner.Text;
         gloves = typeof(obj_item_clothing_gloves_color_black);
         mask = typeof(obj_item_clothing_mask_gas_explorer);
         shoes = typeof(obj_item_clothing_shoes_workboots_mining);
@@ -8650,7 +8651,7 @@ public partial class datum_outfit_consumed_ashwalker
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:219
     public datum_outfit_consumed_ashwalker()
     {
-        name = "Legion-Consumed Ashwalker";
+        name = Tt.datum_outfit_consumed_ashwalker.Text;
         uniform = typeof(obj_item_clothing_under_costume_gladiator_ash_walker);
     }
 }
@@ -8664,7 +8665,7 @@ public partial class datum_outfit_consumed_clown
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:243
     public datum_outfit_consumed_clown()
     {
-        name = "Legion-Consumed Clown";
+        name = Tt.datum_outfit_consumed_clown.Text;
         id_trim = typeof(datum_id_trim_job_clown);
         uniform = typeof(obj_item_clothing_under_rank_civilian_clown);
         back = typeof(obj_item_storage_backpack_clown);
@@ -8692,7 +8693,7 @@ public partial class datum_outfit_consumed_golem
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:291
     public datum_outfit_consumed_golem()
     {
-        name = "Legion-Consumed Golem";
+        name = Tt.datum_outfit_consumed_golem.Text;
     }
 }
 
@@ -8703,7 +8704,7 @@ public partial class datum_outfit_consumed_ice_settler
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:316
     public datum_outfit_consumed_ice_settler()
     {
-        name = "Legion-Consumed Settler";
+        name = Tt.datum_outfit_consumed_ice_settler.Text;
         uniform = typeof(obj_item_clothing_under_costume_traditional);
         suit = typeof(obj_item_clothing_suit_hooded_wintercoat);
         shoes = typeof(obj_item_clothing_shoes_winterboots);
@@ -8718,7 +8719,7 @@ public partial class datum_outfit_consumed_dame
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:347
     public datum_outfit_consumed_dame()
     {
-        name = "Legion-Consumed Dame";
+        name = Tt.datum_outfit_consumed_dame.Text;
         uniform = typeof(obj_item_clothing_under_costume_maid);
         suit = typeof(obj_item_clothing_suit_armor_riot_knight);
         gloves = typeof(obj_item_clothing_gloves_color_white);
@@ -8736,7 +8737,7 @@ public partial class datum_outfit_consumed_shadowperson : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:368
     public datum_outfit_consumed_shadowperson()
     {
-        name = "Legion-Consumed Shadowperson";
+        name = Tt.datum_outfit_consumed_shadowperson.Text;
         uniform = typeof(obj_item_clothing_under_color_black);
         suit = typeof(obj_item_clothing_suit_toggle_labcoat);
         back = typeof(obj_item_tank_internals_oxygen);
@@ -8755,7 +8756,7 @@ public partial class datum_outfit_consumed_cultist : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:380
     public datum_outfit_consumed_cultist()
     {
-        name = "Legion-Consumed Cultist";
+        name = Tt.datum_outfit_consumed_cultist.Text;
         uniform = typeof(obj_item_clothing_under_costume_roman);
         suit = typeof(obj_item_clothing_suit_hooded_cultrobes);
         suit_store = typeof(obj_item_tome);
@@ -8778,7 +8779,7 @@ public partial class datum_outfit_consumed_heremoth
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:393
     public datum_outfit_consumed_heremoth()
     {
-        name = "Legion-Consumed Tribal Mothman";
+        name = Tt.datum_outfit_consumed_heremoth.Text;
         uniform = typeof(obj_item_clothing_under_costume_loincloth);
         suit = typeof(obj_item_clothing_suit_chaplainsuit_armor_heretic);
         head = typeof(obj_item_clothing_head_helmet_chaplain_heretic);
@@ -8792,7 +8793,7 @@ public partial class datum_outfit_syndicatesoldiercorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:11
     public datum_outfit_syndicatesoldiercorpse()
     {
-        name = "Syndicate Operative Corpse";
+        name = Tt.datum_outfit_syndicatesoldiercorpse.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         shoes = typeof(obj_item_clothing_shoes_combat);
@@ -8813,7 +8814,7 @@ public partial class datum_outfit_syndicatecommandocorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:30
     public datum_outfit_syndicatecommandocorpse()
     {
-        name = "Syndicate Commando Corpse";
+        name = Tt.datum_outfit_syndicatecommandocorpse.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         shoes = typeof(obj_item_clothing_shoes_combat);
         gloves = typeof(obj_item_clothing_gloves_tackler_combat_insulated);
@@ -8833,7 +8834,7 @@ public partial class datum_outfit_syndicatecommandocorpse_lessenedgear : datum_o
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:45
     public datum_outfit_syndicatecommandocorpse_lessenedgear()
     {
-        name = "Syndicate Commando Corpse (Less Antag Gear)";
+        name = Tt.datum_outfit_syndicatecommandocorpse_lessenedgear.Text;
         gloves = typeof(obj_item_clothing_gloves_tackler);
         back = null;
         id = null;
@@ -8848,7 +8849,7 @@ public partial class datum_outfit_syndicatecommandocorpse_soft_suit : datum_outf
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:55
     public datum_outfit_syndicatecommandocorpse_soft_suit()
     {
-        name = "Syndicate Commando Corpse (Softsuit)";
+        name = Tt.datum_outfit_syndicatecommandocorpse_soft_suit.Text;
         suit = typeof(obj_item_clothing_suit_space_syndicate_black);
         head = typeof(obj_item_clothing_head_helmet_space_syndicate_black);
         gloves = typeof(obj_item_clothing_gloves_color_black);
@@ -8865,7 +8866,7 @@ public partial class datum_outfit_syndicatestormtroopercorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:70
     public datum_outfit_syndicatestormtroopercorpse()
     {
-        name = "Syndicate Stormtrooper Corpse";
+        name = Tt.datum_outfit_syndicatestormtroopercorpse.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         shoes = typeof(obj_item_clothing_shoes_combat);
         gloves = typeof(obj_item_clothing_gloves_tackler_combat);
@@ -8884,7 +8885,7 @@ public partial class datum_outfit_syndicatepilotcorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:87
     public datum_outfit_syndicatepilotcorpse()
     {
-        name = "Syndicate Pilot Corpse";
+        name = Tt.datum_outfit_syndicatepilotcorpse.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         suit = typeof(obj_item_clothing_suit_armor_vest_alt);
         shoes = typeof(obj_item_clothing_shoes_combat);
@@ -8907,7 +8908,7 @@ public partial class datum_outfit_syndicatepilotcorpse_lessenedgear : datum_outf
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:105
     public datum_outfit_syndicatepilotcorpse_lessenedgear()
     {
-        name = "Syndicate Pilot Corpse (Less Antag Gear)";
+        name = Tt.datum_outfit_syndicatepilotcorpse_lessenedgear.Text;
         gloves = typeof(obj_item_clothing_gloves_color_black);
         id = typeof(obj_item_card_id_advanced_black);
         id_trim = typeof(datum_id_trim_syndicom);
@@ -8921,7 +8922,7 @@ public partial class datum_outfit_tigercultcorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:115
     public datum_outfit_tigercultcorpse()
     {
-        name = "Tiger Cooperative Corpse";
+        name = Tt.datum_outfit_tigercultcorpse.Text;
         uniform = typeof(obj_item_clothing_under_rank_civilian_chaplain);
         suit = typeof(obj_item_clothing_suit_hooded_chaplain_hoodie);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -8938,7 +8939,7 @@ public partial class datum_outfit_piratecorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:131
     public datum_outfit_piratecorpse()
     {
-        name = "Pirate Corpse";
+        name = Tt.datum_outfit_piratecorpse.Text;
         uniform = typeof(obj_item_clothing_under_costume_pirate);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
     }
@@ -8951,7 +8952,7 @@ public partial class datum_outfit_piratecorpse_melee : datum_outfit_piratecorpse
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:140
     public datum_outfit_piratecorpse_melee()
     {
-        name = "Pirate Swashbuckler Corpse";
+        name = Tt.datum_outfit_piratecorpse_melee.Text;
         glasses = typeof(obj_item_clothing_glasses_eyepatch);
         head = typeof(obj_item_clothing_head_costume_pirate_bandana_armored);
     }
@@ -8964,7 +8965,7 @@ public partial class datum_outfit_piratecorpse_melee_space : datum_outfit_pirate
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:149
     public datum_outfit_piratecorpse_melee_space()
     {
-        name = "Pirate Swashbuckler Corpse - Space";
+        name = Tt.datum_outfit_piratecorpse_melee_space.Text;
         suit = typeof(obj_item_clothing_suit_space_pirate);
         head = typeof(obj_item_clothing_head_helmet_space_pirate_bandana);
         back = typeof(obj_item_tank_jetpack_carbondioxide);
@@ -8978,7 +8979,7 @@ public partial class datum_outfit_piratecorpse_ranged : datum_outfit_piratecorps
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:159
     public datum_outfit_piratecorpse_ranged()
     {
-        name = "Pirate Gunner Corpse";
+        name = Tt.datum_outfit_piratecorpse_ranged.Text;
         glasses = typeof(obj_item_clothing_glasses_eyepatch);
         suit = typeof(obj_item_clothing_suit_costume_pirate_armored);
         head = typeof(obj_item_clothing_head_costume_pirate_armored);
@@ -8992,7 +8993,7 @@ public partial class datum_outfit_piratecorpse_ranged_space : datum_outfit_pirat
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:169
     public datum_outfit_piratecorpse_ranged_space()
     {
-        name = "Pirate Gunner Corpse - Space";
+        name = Tt.datum_outfit_piratecorpse_ranged_space.Text;
         suit = typeof(obj_item_clothing_suit_space_pirate);
         head = typeof(obj_item_clothing_head_helmet_space_pirate);
         back = typeof(obj_item_tank_jetpack_carbondioxide);
@@ -9019,7 +9020,7 @@ public partial class datum_outfit_russiancorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:191
     public datum_outfit_russiancorpse()
     {
-        name = "Russian Corpse";
+        name = Tt.datum_outfit_russiancorpse.Text;
         uniform = typeof(obj_item_clothing_under_costume_soviet);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
         head = typeof(obj_item_clothing_head_costume_bearpelt);
@@ -9035,7 +9036,7 @@ public partial class datum_outfit_russiancorpse_ranged : datum_outfit_russiancor
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:204
     public datum_outfit_russiancorpse_ranged()
     {
-        name = "Ranged Russian Corpse";
+        name = Tt.datum_outfit_russiancorpse_ranged.Text;
         head = typeof(obj_item_clothing_head_costume_ushanka);
     }
 }
@@ -9047,7 +9048,7 @@ public partial class datum_outfit_russiancorpse_ranged_trooper : datum_outfit_ru
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:212
     public datum_outfit_russiancorpse_ranged_trooper()
     {
-        name = "Ranged Russian Trooper Corpse";
+        name = Tt.datum_outfit_russiancorpse_ranged_trooper.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_camo);
         suit = typeof(obj_item_clothing_suit_armor_bulletproof);
         shoes = typeof(obj_item_clothing_shoes_combat);
@@ -9065,7 +9066,7 @@ public partial class datum_outfit_russiancorpse_officer : datum_outfit_russianco
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:227
     public datum_outfit_russiancorpse_officer()
     {
-        name = "Russian Officer Corpse";
+        name = Tt.datum_outfit_russiancorpse_officer.Text;
         uniform = typeof(obj_item_clothing_under_costume_russian_officer);
         suit = typeof(obj_item_clothing_suit_jacket_officer_tan);
         shoes = typeof(obj_item_clothing_shoes_combat);
@@ -9081,7 +9082,7 @@ public partial class datum_outfit_wizardcorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:259
     public datum_outfit_wizardcorpse()
     {
-        name = "Space Wizard Corpse";
+        name = Tt.datum_outfit_wizardcorpse.Text;
         uniform = typeof(obj_item_clothing_under_color_lightpurple);
         suit = typeof(obj_item_clothing_suit_wizrobe);
         shoes = typeof(obj_item_clothing_shoes_sandal_magic);
@@ -9168,7 +9169,7 @@ public partial class datum_outfit_paper_wizard : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:298
     public datum_outfit_paper_wizard()
     {
-        name = "Paper Wizard";
+        name = Tt.datum_outfit_paper_wizard.Text;
         uniform = typeof(obj_item_clothing_under_color_white);
         suit = typeof(obj_item_clothing_suit_wizrobe_paper);
         shoes = typeof(obj_item_clothing_shoes_sandal_magic);
@@ -9183,7 +9184,7 @@ public partial class datum_outfit_nanotrasensoldiercorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:311
     public datum_outfit_nanotrasensoldiercorpse()
     {
-        name = Dm.text("\\improper NT Private Security Officer Corpse");
+        name = Tt.datum_outfit_nanotrasensoldiercorpse.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_officer);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         shoes = typeof(obj_item_clothing_shoes_combat);
@@ -9204,7 +9205,7 @@ public partial class datum_outfit_nanotrasenassaultsoldiercorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:330
     public datum_outfit_nanotrasenassaultsoldiercorpse()
     {
-        name = Dm.text("\\improper NT Assault Officer Corpse");
+        name = Tt.datum_outfit_nanotrasenassaultsoldiercorpse.Text;
         uniform = typeof(obj_item_clothing_under_syndicate);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         shoes = typeof(obj_item_clothing_shoes_combat);
@@ -9225,7 +9226,7 @@ public partial class datum_outfit_nanotrasenelitesoldiercorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:349
     public datum_outfit_nanotrasenelitesoldiercorpse()
     {
-        name = Dm.text("\\improper NT Elite Assault Officer Corpse");
+        name = Tt.datum_outfit_nanotrasenelitesoldiercorpse.Text;
         uniform = typeof(obj_item_clothing_under_rank_centcom_military);
         shoes = typeof(obj_item_clothing_shoes_combat);
         gloves = typeof(obj_item_clothing_gloves_combat);
@@ -9243,7 +9244,7 @@ public partial class datum_outfit_cat_butcher : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:366
     public datum_outfit_cat_butcher()
     {
-        name = "Cat Butcher Uniform";
+        name = Tt.datum_outfit_cat_butcher.Text;
         uniform = typeof(obj_item_clothing_under_rank_medical_scrubs_green);
         suit = typeof(obj_item_clothing_suit_apron_surgical);
         shoes = typeof(obj_item_clothing_shoes_sneakers_white);
@@ -9263,7 +9264,7 @@ public partial class datum_outfit_bee_terrorist : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:382
     public datum_outfit_bee_terrorist()
     {
-        name = "BLF Operative";
+        name = Tt.datum_outfit_bee_terrorist.Text;
         uniform = typeof(obj_item_clothing_under_color_yellow);
         suit = typeof(obj_item_clothing_suit_hooded_bee_costume);
         shoes = typeof(obj_item_clothing_shoes_sneakers_yellow);
@@ -9283,7 +9284,7 @@ public partial class datum_outfit_prey_pod_victim : datum_outfit
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:406
     public datum_outfit_prey_pod_victim()
     {
-        name = "Prey Pod Victim";
+        name = Tt.datum_outfit_prey_pod_victim.Text;
         uniform = typeof(obj_item_clothing_under_rank_rnd_roboticist);
     }
 }
@@ -9295,7 +9296,7 @@ public partial class datum_outfit_nanotrasenbridgeofficer : datum_outfit
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:9
     public datum_outfit_nanotrasenbridgeofficer()
     {
-        name = "Bridge Officer";
+        name = Tt.datum_outfit_nanotrasenbridgeofficer.Text;
         ears = typeof(obj_item_radio_headset_heads_hop);
         uniform = typeof(obj_item_clothing_under_rank_centcom_officer);
         suit = typeof(obj_item_clothing_suit_armor_bulletproof);
@@ -9313,7 +9314,7 @@ public partial class datum_outfit_nanotrasencommander : datum_outfit
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:23
     public datum_outfit_nanotrasencommander()
     {
-        name = Dm.text("\\improper Nanotrasen Private Security Commander");
+        name = Tt.datum_outfit_nanotrasencommander.Text;
         uniform = typeof(obj_item_clothing_under_rank_centcom_commander);
         suit = typeof(obj_item_clothing_suit_armor_bulletproof);
         ears = typeof(obj_item_radio_headset_heads_captain);
@@ -9335,7 +9336,7 @@ public partial class datum_outfit_nanotrasensoldier : datum_outfit
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:41
     public datum_outfit_nanotrasensoldier()
     {
-        name = "NT Private Security Officer";
+        name = Tt.datum_outfit_nanotrasensoldier.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_officer);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         shoes = typeof(obj_item_clothing_shoes_combat);
@@ -9355,7 +9356,7 @@ public partial class datum_outfit_abductorcorpse : datum_outfit
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:46
     public datum_outfit_abductorcorpse()
     {
-        name = "Abductor Corpse";
+        name = Tt.datum_outfit_abductorcorpse.Text;
         uniform = typeof(obj_item_clothing_under_color_grey);
         shoes = typeof(obj_item_clothing_shoes_combat);
     }
@@ -9368,7 +9369,7 @@ public partial class datum_outfit_hermit : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:51
     public datum_outfit_hermit()
     {
-        name = "Lavaland Hermit";
+        name = Tt.datum_outfit_hermit.Text;
         uniform = typeof(obj_item_clothing_under_color_grey_ancient);
         back = typeof(obj_item_storage_backpack);
         mask = typeof(obj_item_clothing_mask_breath);
@@ -9385,7 +9386,7 @@ public partial class datum_outfit_beachbum
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:98
     public datum_outfit_beachbum()
     {
-        name = "Beach Bum";
+        name = Tt.datum_outfit_beachbum.Text;
         id = typeof(obj_item_card_id_advanced);
         uniform = typeof(obj_item_clothing_under_pants_jeans);
         glasses = typeof(obj_item_clothing_glasses_sunglasses);
@@ -9401,7 +9402,7 @@ public partial class datum_outfit_beachbum_lifeguard : datum_outfit_beachbum
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:112
     public datum_outfit_beachbum_lifeguard()
     {
-        name = "Beach Lifeguard";
+        name = Tt.datum_outfit_beachbum_lifeguard.Text;
         id_trim = typeof(datum_id_trim_lifeguard);
         uniform = typeof(obj_item_clothing_under_shorts_red);
     }
@@ -9414,7 +9415,7 @@ public partial class datum_outfit_spacebartender
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:128
     public datum_outfit_spacebartender()
     {
-        name = "Space Bartender";
+        name = Tt.datum_outfit_spacebartender.Text;
         id = typeof(obj_item_card_id_advanced);
         id_trim = typeof(datum_id_trim_space_bartender);
         neck = typeof(obj_item_clothing_neck_bowtie);
@@ -9433,7 +9434,7 @@ public partial class datum_outfit_ashwalker : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:271
     public datum_outfit_ashwalker()
     {
-        name = "Ash Walker";
+        name = Tt.datum_outfit_ashwalker.Text;
         head = typeof(obj_item_clothing_head_helmet_gladiator);
         uniform = typeof(obj_item_clothing_under_costume_gladiator_ash_walker);
     }
@@ -9446,7 +9447,7 @@ public partial class datum_outfit_ashwalker_spear : datum_outfit_ashwalker
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:276
     public datum_outfit_ashwalker_spear()
     {
-        name = "Ash Walker - Spear";
+        name = Tt.datum_outfit_ashwalker_spear.Text;
         back = typeof(obj_item_spear_bonespear);
     }
 }
@@ -9458,7 +9459,7 @@ public partial class datum_outfit_lavaland_syndicate
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:307
     public datum_outfit_lavaland_syndicate()
     {
-        name = "Lavaland Syndicate Agent";
+        name = Tt.datum_outfit_lavaland_syndicate.Text;
         id = typeof(obj_item_card_id_advanced_chameleon);
         id_trim = typeof(datum_id_trim_chameleon_operative);
         uniform = typeof(obj_item_clothing_under_syndicate);
@@ -9488,7 +9489,7 @@ public partial class datum_outfit_lavaland_syndicate_comms : datum_outfit_lavala
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:327
     public datum_outfit_lavaland_syndicate_comms()
     {
-        name = "Lavaland Syndicate Comms Agent";
+        name = Tt.datum_outfit_lavaland_syndicate_comms.Text;
         suit = typeof(obj_item_clothing_suit_armor_vest);
         mask = typeof(obj_item_clothing_mask_chameleon_gps);
         r_hand = typeof(obj_item_melee_energy_sword_saber);
@@ -9504,7 +9505,7 @@ public partial class datum_outfit_lavaland_syndicate_comms_icemoon : datum_outfi
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:335
     public datum_outfit_lavaland_syndicate_comms_icemoon()
     {
-        name = "Icemoon Syndicate Comms Agent";
+        name = Tt.datum_outfit_lavaland_syndicate_comms_icemoon.Text;
         mask = typeof(obj_item_clothing_mask_chameleon);
         shoes = typeof(obj_item_clothing_shoes_winterboots_ice_boots_eva);
     }
@@ -9517,7 +9518,7 @@ public partial class datum_outfit_oldsec : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:43
     public datum_outfit_oldsec()
     {
-        name = "Ancient Security";
+        name = Tt.datum_outfit_oldsec.Text;
         id = typeof(obj_item_card_id_away_old_sec);
         uniform = typeof(obj_item_clothing_under_rank_security_officer);
         shoes = typeof(obj_item_clothing_shoes_jackboots);
@@ -9533,7 +9534,7 @@ public partial class datum_outfit_oldeng : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:57
     public datum_outfit_oldeng()
     {
-        name = "Ancient Engineer";
+        name = Tt.datum_outfit_oldeng.Text;
         id = typeof(obj_item_card_id_away_old_eng);
         uniform = typeof(obj_item_clothing_under_rank_engineering_engineer);
         gloves = typeof(obj_item_clothing_gloves_color_fyellow_old);
@@ -9549,7 +9550,7 @@ public partial class datum_outfit_oldeng_mod : datum_outfit_oldeng
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:65
     public datum_outfit_oldeng_mod()
     {
-        name = "Ancient Engineer (MODsuit)";
+        name = Tt.datum_outfit_oldeng_mod.Text;
         suit_store = typeof(obj_item_tank_internals_oxygen);
         back = typeof(obj_item_mod_control_pre_equipped_prototype);
         mask = typeof(obj_item_clothing_mask_breath);
@@ -9564,7 +9565,7 @@ public partial class datum_outfit_oldsci : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:78
     public datum_outfit_oldsci()
     {
-        name = "Ancient Scientist";
+        name = Tt.datum_outfit_oldsci.Text;
         id = typeof(obj_item_card_id_away_old_sci);
         uniform = typeof(obj_item_clothing_under_rank_rnd_scientist);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -9579,7 +9580,7 @@ public partial class datum_outfit_syndicate_empty
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:102
     public datum_outfit_syndicate_empty()
     {
-        name = "Syndicate Operative Empty";
+        name = Tt.datum_outfit_syndicate_empty.Text;
         id = typeof(obj_item_card_id_advanced_chameleon);
         id_trim = typeof(datum_id_trim_chameleon_operative);
         uniform = typeof(obj_item_clothing_under_syndicate);
@@ -9604,7 +9605,7 @@ public partial class datum_outfit_syndicate_empty_battlecruiser : datum_outfit_s
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:131
     public datum_outfit_syndicate_empty_battlecruiser()
     {
-        name = "Syndicate Battlecruiser Ship Operative";
+        name = Tt.datum_outfit_syndicate_empty_battlecruiser.Text;
         belt = typeof(obj_item_storage_belt_military_assault);
         l_pocket = typeof(obj_item_gun_ballistic_automatic_pistol_clandestine);
         r_pocket = typeof(obj_item_knife_combat_survival);
@@ -9619,7 +9620,7 @@ public partial class datum_outfit_syndicate_empty_battlecruiser_assault : datum_
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:148
     public datum_outfit_syndicate_empty_battlecruiser_assault()
     {
-        name = "Syndicate Battlecruiser Assault Operative";
+        name = Tt.datum_outfit_syndicate_empty_battlecruiser_assault.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_combat);
         suit = typeof(obj_item_clothing_suit_armor_vest);
         suit_store = typeof(obj_item_gun_ballistic_automatic_pistol_clandestine);
@@ -9645,7 +9646,7 @@ public partial class datum_outfit_syndicate_empty_battlecruiser_assault_captain 
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:172
     public datum_outfit_syndicate_empty_battlecruiser_assault_captain()
     {
-        name = "Syndicate Battlecruiser Captain";
+        name = Tt.datum_outfit_syndicate_empty_battlecruiser_assault_captain.Text;
         id = typeof(obj_item_card_id_advanced_black_syndicate_command_captain_id);
         id_trim = typeof(datum_id_trim_battlecruiser_captain);
         suit = typeof(obj_item_clothing_suit_armor_vest_capcarapace_syndicate);
@@ -9667,7 +9668,7 @@ public partial class datum_outfit_actor : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:201
     public datum_outfit_actor()
     {
-        name = "Actor";
+        name = Tt.datum_outfit_actor.Text;
         id = typeof(obj_item_card_id_away_filmstudio);
         id_trim = typeof(datum_id_trim_away_actor);
         ears = typeof(obj_item_radio_headset);
@@ -9686,7 +9687,7 @@ public partial class datum_outfit_actor_director : datum_outfit_actor
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:226
     public datum_outfit_actor_director()
     {
-        name = "Director";
+        name = Tt.datum_outfit_actor_director.Text;
         id_trim = typeof(datum_id_trim_away_director);
         uniform = typeof(obj_item_clothing_under_suit_red);
         head = typeof(obj_item_clothing_head_beret_frenchberet);
@@ -9700,7 +9701,7 @@ public partial class datum_outfit_lavalandprisoner : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:33
     public datum_outfit_lavalandprisoner()
     {
-        name = "Lavaland Prisoner";
+        name = Tt.datum_outfit_lavalandprisoner.Text;
         uniform = typeof(obj_item_clothing_under_rank_prisoner);
         mask = typeof(obj_item_clothing_mask_breath);
         shoes = typeof(obj_item_clothing_shoes_sneakers_orange);
@@ -9715,7 +9716,7 @@ public partial class datum_outfit_hotelstaff : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:57
     public datum_outfit_hotelstaff()
     {
-        name = "Hotel Staff";
+        name = Tt.datum_outfit_hotelstaff.Text;
         uniform = typeof(obj_item_clothing_under_misc_assistantformal);
         back = typeof(obj_item_storage_backpack);
         shoes = typeof(obj_item_clothing_shoes_laceup);
@@ -9737,7 +9738,7 @@ public partial class datum_outfit_hotelstaff_security : datum_outfit_hotelstaff
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:78
     public datum_outfit_hotelstaff_security()
     {
-        name = "Hotel Security";
+        name = Tt.datum_outfit_hotelstaff_security.Text;
         uniform = typeof(obj_item_clothing_under_rank_security_officer_blueshirt);
         suit = typeof(obj_item_clothing_suit_armor_vest_blueshirt);
         back = typeof(obj_item_storage_backpack_security);
@@ -9754,7 +9755,7 @@ public partial class datum_outfit_cryobartender : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:135
     public datum_outfit_cryobartender()
     {
-        name = "Cryogenic Bartender";
+        name = Tt.datum_outfit_cryobartender.Text;
         neck = typeof(obj_item_clothing_neck_bowtie);
         uniform = typeof(obj_item_clothing_under_costume_buttondown_slacks_service);
         suit = typeof(obj_item_clothing_suit_armor_vest);
@@ -9771,7 +9772,7 @@ public partial class datum_outfit_snowsyndie : datum_outfit
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:257
     public datum_outfit_snowsyndie()
     {
-        name = "Syndicate Snow Operative";
+        name = Tt.datum_outfit_snowsyndie.Text;
         id = typeof(obj_item_card_id_advanced_chameleon);
         id_trim = typeof(datum_id_trim_chameleon_operative);
         uniform = typeof(obj_item_clothing_under_syndicate_coldres);
@@ -9795,7 +9796,7 @@ public partial class datum_outfit_syndicatespace
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:305
     public datum_outfit_syndicatespace()
     {
-        name = "Syndicate Ship Base";
+        name = Tt.datum_outfit_syndicatespace.Text;
         id = typeof(obj_item_card_id_advanced_black_syndicate_command_crew_id);
         uniform = typeof(obj_item_clothing_under_syndicate_combat);
         back = typeof(obj_item_storage_backpack);
@@ -9820,7 +9821,7 @@ public partial class datum_outfit_syndicatespace_syndicrew : datum_outfit_syndic
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:320
     public datum_outfit_syndicatespace_syndicrew()
     {
-        name = "Syndicate Ship Crew Member";
+        name = Tt.datum_outfit_syndicatespace_syndicrew.Text;
         glasses = typeof(obj_item_clothing_glasses_night);
         mask = typeof(obj_item_clothing_mask_gas_syndicate);
         l_pocket = typeof(obj_item_gun_ballistic_automatic_pistol);
@@ -9835,7 +9836,7 @@ public partial class datum_outfit_syndicatespace_syndicaptain : datum_outfit_syn
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:327
     public datum_outfit_syndicatespace_syndicaptain()
     {
-        name = "Syndicate Ship Captain";
+        name = Tt.datum_outfit_syndicatespace_syndicaptain.Text;
         id = typeof(obj_item_card_id_advanced_black_syndicate_command_captain_id);
         uniform = typeof(obj_item_clothing_under_syndicate_combat);
         suit = typeof(obj_item_clothing_suit_armor_vest_capcarapace_syndicate);
@@ -9859,7 +9860,7 @@ public partial class datum_outfit_shuttle_nukie : datum_outfit
     // tg: code/modules/shuttle/shuttle_events/humans.dm:104
     public datum_outfit_shuttle_nukie()
     {
-        name = "Shuttle Nuclear Operative";
+        name = Tt.datum_outfit_shuttle_nukie.Text;
         uniform = typeof(obj_item_clothing_under_syndicate_tacticool);
         back = typeof(obj_item_mod_control_pre_equipped_nuclear);
         r_hand = typeof(obj_item_gun_ballistic_shotgun_bulldog_unrestricted);
@@ -9886,7 +9887,7 @@ public partial class datum_outfit_butler : datum_outfit
     // tg: code/modules/spells/spell_types/summon/servant.dm:100
     public datum_outfit_butler()
     {
-        name = "Butler";
+        name = Tt.datum_outfit_butler.Text;
         uniform = typeof(obj_item_clothing_under_suit_black_really);
         neck = typeof(obj_item_clothing_neck_tie_red_tied);
         shoes = typeof(obj_item_clothing_shoes_laceup);

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_greyscale_config;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_greyscale_config_modular_mod_parts_cerulean : datum_g
     // tg: code/datums/greyscale/config_types/cerulean_worn_config.dm:6
     public datum_greyscale_config_modular_mod_parts_cerulean()
     {
-        name = "Cerulean Tail Modsuit Parts (Worn)";
+        name = Tt.datum_greyscale_config_modular_mod_parts_cerulean.Text;
         icon_file = Dm.resource("icons/mob/human/species/misc/cerulean_modsuit_gen.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/cerulean_mod.json");
     }
@@ -47,7 +48,7 @@ public partial class datum_greyscale_config_modular_mod_parts_cerulean_basic : d
     // tg: code/datums/greyscale/config_types/cerulean_worn_config.dm:16
     public datum_greyscale_config_modular_mod_parts_cerulean_basic()
     {
-        name = "Cerulean Tail Modsuit Parts (Basic)(Worn)";
+        name = Tt.datum_greyscale_config_modular_mod_parts_cerulean_basic.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/cerulean_mod_basic.json");
     }
 }
@@ -59,7 +60,7 @@ public partial class datum_greyscale_config_suit_worn_cerulean : datum_greyscale
     // tg: code/datums/greyscale/config_types/cerulean_worn_config.dm:23
     public datum_greyscale_config_suit_worn_cerulean()
     {
-        name = "Cerulean Tail Suits (Worn)";
+        name = Tt.datum_greyscale_config_suit_worn_cerulean.Text;
         icon_file = Dm.resource("icons/mob/human/species/misc/cerulean_suit.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/cerulean_suit.json");
     }
@@ -72,7 +73,7 @@ public partial class datum_greyscale_config_shimmer : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/material_effects.dm:2
     public datum_greyscale_config_shimmer()
     {
-        name = "Shimmer Effect";
+        name = Tt.datum_greyscale_config_shimmer.Text;
         icon_file = Dm.resource("icons/effects/shimmer.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/material_effects/shimmer.json");
     }
@@ -85,7 +86,7 @@ public partial class datum_greyscale_config_mutant_organ : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/mutant_organ_config.dm:2
     public datum_greyscale_config_mutant_organ()
     {
-        name = "Mutant Organ";
+        name = Tt.datum_greyscale_config_mutant_organ.Text;
         icon_file = Dm.resource("icons/obj/medical/organs/infuser_organs.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/mutant_organs.json");
     }
@@ -98,7 +99,7 @@ public partial class datum_greyscale_config_fish_tail : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/mutant_organ_config.dm:7
     public datum_greyscale_config_fish_tail()
     {
-        name = "Fish Tail";
+        name = Tt.datum_greyscale_config_fish_tail.Text;
         icon_file = Dm.resource("icons/obj/medical/organs/infuser_organs.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/fish_tail.json");
     }
@@ -111,7 +112,7 @@ public partial class datum_greyscale_config_sombrero : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:6
     public datum_greyscale_config_sombrero()
     {
-        name = "Sombrero";
+        name = Tt.datum_greyscale_config_sombrero.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/sombrero.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero.json");
     }
@@ -124,7 +125,7 @@ public partial class datum_greyscale_config_sombrero_worn : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:11
     public datum_greyscale_config_sombrero_worn()
     {
-        name = "Sombrero (Worn)";
+        name = Tt.datum_greyscale_config_sombrero_worn.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero_worn.json");
     }
 }
@@ -136,7 +137,7 @@ public partial class datum_greyscale_config_sombrero_lefthand : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:15
     public datum_greyscale_config_sombrero_lefthand()
     {
-        name = "Sombrero (Held, Left)";
+        name = Tt.datum_greyscale_config_sombrero_lefthand.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero_lefthand.json");
     }
 }
@@ -148,7 +149,7 @@ public partial class datum_greyscale_config_sombrero_righthand : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:19
     public datum_greyscale_config_sombrero_righthand()
     {
-        name = "Sombrero (Held, Right)";
+        name = Tt.datum_greyscale_config_sombrero_righthand.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero_righthand.json");
     }
 }
@@ -160,7 +161,7 @@ public partial class datum_greyscale_config_sombrero_base : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:23
     public datum_greyscale_config_sombrero_base()
     {
-        name = "Base Sombrero Style";
+        name = Tt.datum_greyscale_config_sombrero_base.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero_base.json");
     }
 }
@@ -172,7 +173,7 @@ public partial class datum_greyscale_config_sombrero_base_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:27
     public datum_greyscale_config_sombrero_base_worn()
     {
-        name = "Base Worn Sombrero Style";
+        name = Tt.datum_greyscale_config_sombrero_base_worn.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero_base_worn.json");
     }
 }
@@ -184,7 +185,7 @@ public partial class datum_greyscale_config_sombrero_base_lefthand : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:31
     public datum_greyscale_config_sombrero_base_lefthand()
     {
-        name = "Base Sombrero Style (Held, Left)";
+        name = Tt.datum_greyscale_config_sombrero_base_lefthand.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero_base_lefthand.json");
     }
 }
@@ -196,7 +197,7 @@ public partial class datum_greyscale_config_sombrero_base_righthand : datum_grey
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:35
     public datum_greyscale_config_sombrero_base_righthand()
     {
-        name = "Held Sombrero Style (Held, Right)";
+        name = Tt.datum_greyscale_config_sombrero_base_righthand.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/sombrero_base_righthand.json");
     }
 }
@@ -208,7 +209,7 @@ public partial class datum_greyscale_config_beret : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:39
     public datum_greyscale_config_beret()
     {
-        name = "Beret";
+        name = Tt.datum_greyscale_config_beret.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/beret.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/beret.json");
     }
@@ -221,7 +222,7 @@ public partial class datum_greyscale_config_beret_worn : datum_greyscale_config_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:44
     public datum_greyscale_config_beret_worn()
     {
-        name = "Beret (Worn)";
+        name = Tt.datum_greyscale_config_beret_worn.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/beret_worn.json");
     }
 }
@@ -233,7 +234,7 @@ public partial class datum_greyscale_config_beret_badge : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:48
     public datum_greyscale_config_beret_badge()
     {
-        name = "Badged Beret";
+        name = Tt.datum_greyscale_config_beret_badge.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/beret.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/beret_badge.json");
     }
@@ -246,7 +247,7 @@ public partial class datum_greyscale_config_beret_badge_worn : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:53
     public datum_greyscale_config_beret_badge_worn()
     {
-        name = "Badged Beret (Worn)";
+        name = Tt.datum_greyscale_config_beret_badge_worn.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/beret_badge_worn.json");
     }
 }
@@ -258,7 +259,7 @@ public partial class datum_greyscale_config_beanie : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:57
     public datum_greyscale_config_beanie()
     {
-        name = "Beanie";
+        name = Tt.datum_greyscale_config_beanie.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/beanie.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/beanie.json");
     }
@@ -271,7 +272,7 @@ public partial class datum_greyscale_config_beanie_worn : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:62
     public datum_greyscale_config_beanie_worn()
     {
-        name = "Beanie (Worn)";
+        name = Tt.datum_greyscale_config_beanie_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/beanie.dmi");
     }
 }
@@ -283,7 +284,7 @@ public partial class datum_greyscale_config_festive_hat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:66
     public datum_greyscale_config_festive_hat()
     {
-        name = "Festive Hat";
+        name = Tt.datum_greyscale_config_festive_hat.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/festive_hat.json");
     }
@@ -296,7 +297,7 @@ public partial class datum_greyscale_config_festive_hat_worn : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:71
     public datum_greyscale_config_festive_hat_worn()
     {
-        name = "Festive Hat (Worn)";
+        name = Tt.datum_greyscale_config_festive_hat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -308,7 +309,7 @@ public partial class datum_greyscale_config_party_hat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:75
     public datum_greyscale_config_party_hat()
     {
-        name = "Party Hat";
+        name = Tt.datum_greyscale_config_party_hat.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/party_hat.json");
     }
@@ -321,7 +322,7 @@ public partial class datum_greyscale_config_party_hat_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:80
     public datum_greyscale_config_party_hat_worn()
     {
-        name = "Party Hat (Worn)";
+        name = Tt.datum_greyscale_config_party_hat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -333,7 +334,7 @@ public partial class datum_greyscale_config_santa_hat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:84
     public datum_greyscale_config_santa_hat()
     {
-        name = "Santa Hat";
+        name = Tt.datum_greyscale_config_santa_hat.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/santa_hat.json");
     }
@@ -346,7 +347,7 @@ public partial class datum_greyscale_config_santa_hat_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:89
     public datum_greyscale_config_santa_hat_worn()
     {
-        name = "Santa Hat (Worn)";
+        name = Tt.datum_greyscale_config_santa_hat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -358,7 +359,7 @@ public partial class datum_greyscale_config_ushanka : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:93
     public datum_greyscale_config_ushanka()
     {
-        name = "Ushanka";
+        name = Tt.datum_greyscale_config_ushanka.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/ushanka.json");
     }
@@ -371,7 +372,7 @@ public partial class datum_greyscale_config_ushanka_worn : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:98
     public datum_greyscale_config_ushanka_worn()
     {
-        name = "Ushanka (Worn)";
+        name = Tt.datum_greyscale_config_ushanka_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -383,7 +384,7 @@ public partial class datum_greyscale_config_bandana : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:106
     public datum_greyscale_config_bandana()
     {
-        name = "Bandana";
+        name = Tt.datum_greyscale_config_bandana.Text;
         icon_file = Dm.resource("icons/obj/clothing/masks.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandana.json");
     }
@@ -396,7 +397,7 @@ public partial class datum_greyscale_config_bandana_worn : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:111
     public datum_greyscale_config_bandana_worn()
     {
-        name = "Bandana (Worn)";
+        name = Tt.datum_greyscale_config_bandana_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/mask.dmi");
     }
 }
@@ -408,7 +409,7 @@ public partial class datum_greyscale_config_bandana_inhands_left : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:115
     public datum_greyscale_config_bandana_inhands_left()
     {
-        name = "Bandana (Held, Left)";
+        name = Tt.datum_greyscale_config_bandana_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandana_inhands.json");
     }
@@ -421,7 +422,7 @@ public partial class datum_greyscale_config_bandana_inhands_right : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:120
     public datum_greyscale_config_bandana_inhands_right()
     {
-        name = "Bandana (Held, Right)";
+        name = Tt.datum_greyscale_config_bandana_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandana_inhands.json");
     }
@@ -434,7 +435,7 @@ public partial class datum_greyscale_config_bandana_striped : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:125
     public datum_greyscale_config_bandana_striped()
     {
-        name = "Striped Bandana";
+        name = Tt.datum_greyscale_config_bandana_striped.Text;
         icon_file = Dm.resource("icons/obj/clothing/masks.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandstriped.json");
     }
@@ -447,7 +448,7 @@ public partial class datum_greyscale_config_bandana_striped_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:130
     public datum_greyscale_config_bandana_striped_worn()
     {
-        name = "Striped Bandana (Worn)";
+        name = Tt.datum_greyscale_config_bandana_striped_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/mask.dmi");
     }
 }
@@ -459,7 +460,7 @@ public partial class datum_greyscale_config_bandana_striped_inhands_left : datum
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:134
     public datum_greyscale_config_bandana_striped_inhands_left()
     {
-        name = "Striped Bandana (Held, Left)";
+        name = Tt.datum_greyscale_config_bandana_striped_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandanastriped_inhands.json");
     }
@@ -472,7 +473,7 @@ public partial class datum_greyscale_config_bandana_striped_inhands_right : datu
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:139
     public datum_greyscale_config_bandana_striped_inhands_right()
     {
-        name = "Striped Bandana (Held, Right)";
+        name = Tt.datum_greyscale_config_bandana_striped_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandanastriped_inhands.json");
     }
@@ -485,7 +486,7 @@ public partial class datum_greyscale_config_bandana_skull : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:144
     public datum_greyscale_config_bandana_skull()
     {
-        name = "Skull Bandana";
+        name = Tt.datum_greyscale_config_bandana_skull.Text;
         icon_file = Dm.resource("icons/obj/clothing/masks.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandskull.json");
     }
@@ -498,7 +499,7 @@ public partial class datum_greyscale_config_bandana_skull_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:149
     public datum_greyscale_config_bandana_skull_worn()
     {
-        name = "Skull Bandana (Worn)";
+        name = Tt.datum_greyscale_config_bandana_skull_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/mask.dmi");
     }
 }
@@ -510,7 +511,7 @@ public partial class datum_greyscale_config_bandana_skull_inhands_left : datum_g
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:153
     public datum_greyscale_config_bandana_skull_inhands_left()
     {
-        name = "Skull Bandana (Held, Left)";
+        name = Tt.datum_greyscale_config_bandana_skull_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandanaskull_inhands.json");
     }
@@ -523,7 +524,7 @@ public partial class datum_greyscale_config_bandana_skull_inhands_right : datum_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:158
     public datum_greyscale_config_bandana_skull_inhands_right()
     {
-        name = "Skull Bandana (Held, Right)";
+        name = Tt.datum_greyscale_config_bandana_skull_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bandanaskull_inhands.json");
     }
@@ -536,7 +537,7 @@ public partial class datum_greyscale_config_facescarf : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:163
     public datum_greyscale_config_facescarf()
     {
-        name = "Facescarf";
+        name = Tt.datum_greyscale_config_facescarf.Text;
         icon_file = Dm.resource("icons/obj/clothing/masks.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/facescarf.json");
     }
@@ -549,7 +550,7 @@ public partial class datum_greyscale_config_facescarf_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:168
     public datum_greyscale_config_facescarf_worn()
     {
-        name = "Facescarf (Worn)";
+        name = Tt.datum_greyscale_config_facescarf_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/mask.dmi");
     }
 }
@@ -561,7 +562,7 @@ public partial class datum_greyscale_config_facescarf_inhands_left : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:172
     public datum_greyscale_config_facescarf_inhands_left()
     {
-        name = "Facescarf (Held, Left)";
+        name = Tt.datum_greyscale_config_facescarf_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/facescarf_inhands.json");
     }
@@ -574,7 +575,7 @@ public partial class datum_greyscale_config_facescarf_inhands_right : datum_grey
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:177
     public datum_greyscale_config_facescarf_inhands_right()
     {
-        name = "Facescarf (Held, Right)";
+        name = Tt.datum_greyscale_config_facescarf_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/masks_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/facescarf_inhands.json");
     }
@@ -587,7 +588,7 @@ public partial class datum_greyscale_config_kitsune : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:182
     public datum_greyscale_config_kitsune()
     {
-        name = "Kitsune mask";
+        name = Tt.datum_greyscale_config_kitsune.Text;
         icon_file = Dm.resource("icons/obj/clothing/masks.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/kitsune.json");
     }
@@ -600,7 +601,7 @@ public partial class datum_greyscale_config_kitsune_worn : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:187
     public datum_greyscale_config_kitsune_worn()
     {
-        name = "Kitsune mask (Worn)";
+        name = Tt.datum_greyscale_config_kitsune_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/mask.dmi");
     }
 }
@@ -612,7 +613,7 @@ public partial class datum_greyscale_config_rebellion_mask : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:191
     public datum_greyscale_config_rebellion_mask()
     {
-        name = "Rebellion mask";
+        name = Tt.datum_greyscale_config_rebellion_mask.Text;
         icon_file = Dm.resource("icons/obj/clothing/masks.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/rebellion_mask.json");
     }
@@ -625,7 +626,7 @@ public partial class datum_greyscale_config_rebellion_mask_worn : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:196
     public datum_greyscale_config_rebellion_mask_worn()
     {
-        name = "Rebellion mask (Worn)";
+        name = Tt.datum_greyscale_config_rebellion_mask_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/mask.dmi");
     }
 }
@@ -637,7 +638,7 @@ public partial class datum_greyscale_config_ties : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:204
     public datum_greyscale_config_ties()
     {
-        name = "Ties";
+        name = Tt.datum_greyscale_config_ties.Text;
         icon_file = Dm.resource("icons/obj/clothing/neck.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/ties.json");
     }
@@ -650,7 +651,7 @@ public partial class datum_greyscale_config_ties_worn : datum_greyscale_config_t
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:209
     public datum_greyscale_config_ties_worn()
     {
-        name = "Ties (Worn)";
+        name = Tt.datum_greyscale_config_ties_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/neck.dmi");
     }
 }
@@ -662,7 +663,7 @@ public partial class datum_greyscale_config_scarf : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:213
     public datum_greyscale_config_scarf()
     {
-        name = "Scarf";
+        name = Tt.datum_greyscale_config_scarf.Text;
         icon_file = Dm.resource("icons/obj/clothing/neck.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/scarf.json");
     }
@@ -675,7 +676,7 @@ public partial class datum_greyscale_config_scarf_worn : datum_greyscale_config_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:218
     public datum_greyscale_config_scarf_worn()
     {
-        name = "Scarf (Worn)";
+        name = Tt.datum_greyscale_config_scarf_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/neck.dmi");
     }
 }
@@ -687,7 +688,7 @@ public partial class datum_greyscale_config_infinity_scarf : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:222
     public datum_greyscale_config_infinity_scarf()
     {
-        name = "Infinity Scarf";
+        name = Tt.datum_greyscale_config_infinity_scarf.Text;
         icon_file = Dm.resource("icons/obj/clothing/neck.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/infinity_scarf.json");
     }
@@ -700,7 +701,7 @@ public partial class datum_greyscale_config_infinity_scarf_worn : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:227
     public datum_greyscale_config_infinity_scarf_worn()
     {
-        name = "Infinity Scarf (Worn)";
+        name = Tt.datum_greyscale_config_infinity_scarf_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/neck.dmi");
     }
 }
@@ -712,7 +713,7 @@ public partial class datum_greyscale_config_robe_cape : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:231
     public datum_greyscale_config_robe_cape()
     {
-        name = "Robe Cape";
+        name = Tt.datum_greyscale_config_robe_cape.Text;
         icon_file = Dm.resource("icons/obj/clothing/neck.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/robe_cape.json");
     }
@@ -725,7 +726,7 @@ public partial class datum_greyscale_config_robe_cape_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:236
     public datum_greyscale_config_robe_cape_worn()
     {
-        name = "Robe Cape";
+        name = Tt.datum_greyscale_config_robe_cape_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/neck.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/robe_cape_worn.json");
     }
@@ -738,7 +739,7 @@ public partial class datum_greyscale_config_gloves_inhand_left : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:244
     public datum_greyscale_config_gloves_inhand_left()
     {
-        name = "Gloves (Held, Left)";
+        name = Tt.datum_greyscale_config_gloves_inhand_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/gloves_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/gloves_inhand.json");
     }
@@ -751,7 +752,7 @@ public partial class datum_greyscale_config_gloves_inhand_right : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:249
     public datum_greyscale_config_gloves_inhand_right()
     {
-        name = "Gloves (Held, Right)";
+        name = Tt.datum_greyscale_config_gloves_inhand_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/gloves_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/gloves_inhand.json");
     }
@@ -764,7 +765,7 @@ public partial class datum_greyscale_config_jumpsuit_prison : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:278
     public datum_greyscale_config_jumpsuit_prison()
     {
-        name = "Prison Jumpsuit";
+        name = Tt.datum_greyscale_config_jumpsuit_prison.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/color.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jumpsuit_prison.json");
     }
@@ -777,7 +778,7 @@ public partial class datum_greyscale_config_jumpsuit_prison_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:283
     public datum_greyscale_config_jumpsuit_prison_worn()
     {
-        name = "Prison Jumpsuit (Worn)";
+        name = Tt.datum_greyscale_config_jumpsuit_prison_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/color.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jumpsuit_prison_worn.json");
     }
@@ -790,7 +791,7 @@ public partial class datum_greyscale_config_jumpsuit_prison_inhand_left : datum_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:288
     public datum_greyscale_config_jumpsuit_prison_inhand_left()
     {
-        name = "Prison Jumpsuit (Held, Left)";
+        name = Tt.datum_greyscale_config_jumpsuit_prison_inhand_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/suits_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jumpsuit_prison_inhand.json");
     }
@@ -803,7 +804,7 @@ public partial class datum_greyscale_config_jumpsuit_prison_inhand_right : datum
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:293
     public datum_greyscale_config_jumpsuit_prison_inhand_right()
     {
-        name = "Prison Jumpsuit (Held, Right)";
+        name = Tt.datum_greyscale_config_jumpsuit_prison_inhand_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/suits_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jumpsuit_prison_inhand.json");
     }
@@ -816,7 +817,7 @@ public partial class datum_greyscale_config_eth_tunic : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:298
     public datum_greyscale_config_eth_tunic()
     {
-        name = "Ethereal Tunic";
+        name = Tt.datum_greyscale_config_eth_tunic.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/ethereal.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/eth_tunic.json");
     }
@@ -829,7 +830,7 @@ public partial class datum_greyscale_config_eth_tunic_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:303
     public datum_greyscale_config_eth_tunic_worn()
     {
-        name = "Ethereal Tunic (Worn)";
+        name = Tt.datum_greyscale_config_eth_tunic_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/ethereal.dmi");
     }
 }
@@ -841,7 +842,7 @@ public partial class datum_greyscale_config_trek : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:307
     public datum_greyscale_config_trek()
     {
-        name = "Trek Uniform";
+        name = Tt.datum_greyscale_config_trek.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/trek.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/trek.json");
     }
@@ -854,7 +855,7 @@ public partial class datum_greyscale_config_trek_worn : datum_greyscale_config_t
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:313
     public datum_greyscale_config_trek_worn()
     {
-        name = "Trek Uniform (Worn)";
+        name = Tt.datum_greyscale_config_trek_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/trek.dmi");
     }
 }
@@ -866,7 +867,7 @@ public partial class datum_greyscale_config_plaidskirt : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:318
     public datum_greyscale_config_plaidskirt()
     {
-        name = "Plaid Skirt";
+        name = Tt.datum_greyscale_config_plaidskirt.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/plaidskirt.json");
     }
@@ -879,7 +880,7 @@ public partial class datum_greyscale_config_plaidskirt_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:323
     public datum_greyscale_config_plaidskirt_worn()
     {
-        name = "Plaid Skirt (Worn)";
+        name = Tt.datum_greyscale_config_plaidskirt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/plaidskirt_worn.json");
     }
@@ -892,7 +893,7 @@ public partial class datum_greyscale_config_turtleskirt : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:328
     public datum_greyscale_config_turtleskirt()
     {
-        name = "Skirtleneck";
+        name = Tt.datum_greyscale_config_turtleskirt.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/turtleskirt.json");
     }
@@ -905,7 +906,7 @@ public partial class datum_greyscale_config_turtleskirt_worn : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:333
     public datum_greyscale_config_turtleskirt_worn()
     {
-        name = "Skirtleneck (Worn)";
+        name = Tt.datum_greyscale_config_turtleskirt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
     }
 }
@@ -917,7 +918,7 @@ public partial class datum_greyscale_config_tango : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:337
     public datum_greyscale_config_tango()
     {
-        name = "Tango Dress";
+        name = Tt.datum_greyscale_config_tango.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/tango.json");
     }
@@ -930,7 +931,7 @@ public partial class datum_greyscale_config_tango_worn : datum_greyscale_config_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:342
     public datum_greyscale_config_tango_worn()
     {
-        name = "Tango Dress (Worn)";
+        name = Tt.datum_greyscale_config_tango_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
     }
 }
@@ -942,7 +943,7 @@ public partial class datum_greyscale_config_sundress : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:346
     public datum_greyscale_config_sundress()
     {
-        name = "Sundress";
+        name = Tt.datum_greyscale_config_sundress.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sundress.json");
     }
@@ -955,7 +956,7 @@ public partial class datum_greyscale_config_sundress_worn : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:351
     public datum_greyscale_config_sundress_worn()
     {
-        name = "Sundress (Worn)";
+        name = Tt.datum_greyscale_config_sundress_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
     }
 }
@@ -967,7 +968,7 @@ public partial class datum_greyscale_config_striped_dress : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:355
     public datum_greyscale_config_striped_dress()
     {
-        name = "Striped dress";
+        name = Tt.datum_greyscale_config_striped_dress.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/striped_dress.json");
     }
@@ -980,7 +981,7 @@ public partial class datum_greyscale_config_striped_dress_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:360
     public datum_greyscale_config_striped_dress_worn()
     {
-        name = "Striped dress (Worn)";
+        name = Tt.datum_greyscale_config_striped_dress_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
     }
 }
@@ -992,7 +993,7 @@ public partial class datum_greyscale_config_evening_dress : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:364
     public datum_greyscale_config_evening_dress()
     {
-        name = "Evening gown";
+        name = Tt.datum_greyscale_config_evening_dress.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/eveningdress.json");
     }
@@ -1005,7 +1006,7 @@ public partial class datum_greyscale_config_evening_dress_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:369
     public datum_greyscale_config_evening_dress_worn()
     {
-        name = "Evening gown (Worn)";
+        name = Tt.datum_greyscale_config_evening_dress_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
     }
 }
@@ -1017,7 +1018,7 @@ public partial class datum_greyscale_config_cardiganskirt : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:373
     public datum_greyscale_config_cardiganskirt()
     {
-        name = "Cardigan Skirt";
+        name = Tt.datum_greyscale_config_cardiganskirt.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/cardiganskirt.json");
     }
@@ -1030,7 +1031,7 @@ public partial class datum_greyscale_config_cardiganskirt_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:378
     public datum_greyscale_config_cardiganskirt_worn()
     {
-        name = "Cardigan Skirt(Worn)";
+        name = Tt.datum_greyscale_config_cardiganskirt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
     }
 }
@@ -1042,7 +1043,7 @@ public partial class datum_greyscale_config_sailor_dress : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:382
     public datum_greyscale_config_sailor_dress()
     {
-        name = "Sailor Dress";
+        name = Tt.datum_greyscale_config_sailor_dress.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/dress.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sailor_dress.json");
     }
@@ -1055,7 +1056,7 @@ public partial class datum_greyscale_config_sailor_dress_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:387
     public datum_greyscale_config_sailor_dress_worn()
     {
-        name = "Sailor Dress(Worn)";
+        name = Tt.datum_greyscale_config_sailor_dress_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/dress.dmi");
     }
 }
@@ -1067,7 +1068,7 @@ public partial class datum_greyscale_config_seifuku : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:391
     public datum_greyscale_config_seifuku()
     {
-        name = "Seifuku";
+        name = Tt.datum_greyscale_config_seifuku.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/seifuku.json");
     }
@@ -1080,7 +1081,7 @@ public partial class datum_greyscale_config_seifuku_worn : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:396
     public datum_greyscale_config_seifuku_worn()
     {
-        name = "Seifuku (Worn)";
+        name = Tt.datum_greyscale_config_seifuku_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/seifuku_worn.json");
     }
@@ -1093,7 +1094,7 @@ public partial class datum_greyscale_config_seifuku_inhands_left : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:401
     public datum_greyscale_config_seifuku_inhands_left()
     {
-        name = "Seifuku Inhands Left";
+        name = Tt.datum_greyscale_config_seifuku_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/suits_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/seifuku_inhands.json");
     }
@@ -1106,7 +1107,7 @@ public partial class datum_greyscale_config_seifuku_inhands_right : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:406
     public datum_greyscale_config_seifuku_inhands_right()
     {
-        name = "Seifuku Inhands Right";
+        name = Tt.datum_greyscale_config_seifuku_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/suits_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/seifuku_inhands.json");
     }
@@ -1119,7 +1120,7 @@ public partial class datum_greyscale_config_slacks : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:412
     public datum_greyscale_config_slacks()
     {
-        name = "Slacks";
+        name = Tt.datum_greyscale_config_slacks.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/slacks.json");
     }
@@ -1132,7 +1133,7 @@ public partial class datum_greyscale_config_slacks_worn : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:417
     public datum_greyscale_config_slacks_worn()
     {
-        name = "Slacks (Worn)";
+        name = Tt.datum_greyscale_config_slacks_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/slacks_worn.json");
     }
@@ -1145,7 +1146,7 @@ public partial class datum_greyscale_config_shorts : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:422
     public datum_greyscale_config_shorts()
     {
-        name = "Shorts";
+        name = Tt.datum_greyscale_config_shorts.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/shorts.json");
     }
@@ -1158,7 +1159,7 @@ public partial class datum_greyscale_config_shorts_worn : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:427
     public datum_greyscale_config_shorts_worn()
     {
-        name = "Shorts (Worn)";
+        name = Tt.datum_greyscale_config_shorts_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
     }
 }
@@ -1170,7 +1171,7 @@ public partial class datum_greyscale_config_jeans : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:431
     public datum_greyscale_config_jeans()
     {
-        name = "Jeans";
+        name = Tt.datum_greyscale_config_jeans.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jeans.json");
     }
@@ -1183,7 +1184,7 @@ public partial class datum_greyscale_config_jeans_worn : datum_greyscale_config_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:436
     public datum_greyscale_config_jeans_worn()
     {
-        name = "Jeans (Worn)";
+        name = Tt.datum_greyscale_config_jeans_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jeans_worn.json");
     }
@@ -1196,7 +1197,7 @@ public partial class datum_greyscale_config_jeanshorts : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:441
     public datum_greyscale_config_jeanshorts()
     {
-        name = "Jean Shorts";
+        name = Tt.datum_greyscale_config_jeanshorts.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jeanshorts.json");
     }
@@ -1209,7 +1210,7 @@ public partial class datum_greyscale_config_jeanshorts_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:446
     public datum_greyscale_config_jeanshorts_worn()
     {
-        name = "Jean Shorts (Worn)";
+        name = Tt.datum_greyscale_config_jeanshorts_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
     }
 }
@@ -1221,7 +1222,7 @@ public partial class datum_greyscale_config_buttondown_slacks : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:450
     public datum_greyscale_config_buttondown_slacks()
     {
-        name = "Buttondown with Slacks";
+        name = Tt.datum_greyscale_config_buttondown_slacks.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/buttondown_slacks.json");
     }
@@ -1234,7 +1235,7 @@ public partial class datum_greyscale_config_buttondown_slacks_worn : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:455
     public datum_greyscale_config_buttondown_slacks_worn()
     {
-        name = "Buttondown with Slacks (Worn)";
+        name = Tt.datum_greyscale_config_buttondown_slacks_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/buttondown_slacks_worn.json");
     }
@@ -1247,7 +1248,7 @@ public partial class datum_greyscale_config_buttondown_shorts : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:460
     public datum_greyscale_config_buttondown_shorts()
     {
-        name = "Buttondown with Shorts";
+        name = Tt.datum_greyscale_config_buttondown_shorts.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/buttondown_shorts.json");
     }
@@ -1260,7 +1261,7 @@ public partial class datum_greyscale_config_buttondown_shorts_worn : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:465
     public datum_greyscale_config_buttondown_shorts_worn()
     {
-        name = "Buttondown with Shorts (Worn)";
+        name = Tt.datum_greyscale_config_buttondown_shorts_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/buttondown_shorts_worn.json");
     }
@@ -1273,7 +1274,7 @@ public partial class datum_greyscale_config_buttondown_skirt : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:470
     public datum_greyscale_config_buttondown_skirt()
     {
-        name = "Buttondown with Skirt";
+        name = Tt.datum_greyscale_config_buttondown_skirt.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/buttondown_skirt.json");
     }
@@ -1286,7 +1287,7 @@ public partial class datum_greyscale_config_buttondown_skirt_worn : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:475
     public datum_greyscale_config_buttondown_skirt_worn()
     {
-        name = "Buttondown with Skirt (Worn)";
+        name = Tt.datum_greyscale_config_buttondown_skirt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/shorts_pants_shirts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/buttondown_skirt_worn.json");
     }
@@ -1299,7 +1300,7 @@ public partial class datum_greyscale_config_labcoat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:484
     public datum_greyscale_config_labcoat()
     {
-        name = "Labcoat";
+        name = Tt.datum_greyscale_config_labcoat.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/labcoat.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/labcoat.json");
     }
@@ -1312,7 +1313,7 @@ public partial class datum_greyscale_config_labcoat_worn : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:489
     public datum_greyscale_config_labcoat_worn()
     {
-        name = "Labcoat (Worn)";
+        name = Tt.datum_greyscale_config_labcoat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/labcoat.dmi");
     }
 }
@@ -1324,7 +1325,7 @@ public partial class datum_greyscale_config_ctf_standard : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:497
     public datum_greyscale_config_ctf_standard()
     {
-        name = "CTF Standard Vest";
+        name = Tt.datum_greyscale_config_ctf_standard.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/ctf.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/ctf_standard.json");
     }
@@ -1337,7 +1338,7 @@ public partial class datum_greyscale_config_ctf_standard_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:502
     public datum_greyscale_config_ctf_standard_worn()
     {
-        name = "Worn CTF Standard Vest (Worn)";
+        name = Tt.datum_greyscale_config_ctf_standard_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/ctf.dmi");
     }
 }
@@ -1349,7 +1350,7 @@ public partial class datum_greyscale_config_ctf_light : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:506
     public datum_greyscale_config_ctf_light()
     {
-        name = "CTF Light Vest";
+        name = Tt.datum_greyscale_config_ctf_light.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/ctf.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/ctf_light.json");
     }
@@ -1362,7 +1363,7 @@ public partial class datum_greyscale_config_ctf_light_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:511
     public datum_greyscale_config_ctf_light_worn()
     {
-        name = "CTF Light Vest (Worn)";
+        name = Tt.datum_greyscale_config_ctf_light_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/ctf.dmi");
     }
 }
@@ -1374,7 +1375,7 @@ public partial class datum_greyscale_config_mothcoat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:515
     public datum_greyscale_config_mothcoat()
     {
-        name = "Moth Coat";
+        name = Tt.datum_greyscale_config_mothcoat.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/moth.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/moth_coat.json");
     }
@@ -1387,7 +1388,7 @@ public partial class datum_greyscale_config_mothcoat_worn : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:520
     public datum_greyscale_config_mothcoat_worn()
     {
-        name = "Moth Coat (Worn)";
+        name = Tt.datum_greyscale_config_mothcoat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/moth.dmi");
     }
 }
@@ -1399,7 +1400,7 @@ public partial class datum_greyscale_config_mothcoat_winter : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:524
     public datum_greyscale_config_mothcoat_winter()
     {
-        name = "Moth Winter Coat";
+        name = Tt.datum_greyscale_config_mothcoat_winter.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/moth.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/moth_coat_winter.json");
     }
@@ -1412,7 +1413,7 @@ public partial class datum_greyscale_config_mothcoat_winter_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:529
     public datum_greyscale_config_mothcoat_winter_worn()
     {
-        name = "Moth Winter Coat (Worn)";
+        name = Tt.datum_greyscale_config_mothcoat_winter_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/moth.dmi");
     }
 }
@@ -1424,7 +1425,7 @@ public partial class datum_greyscale_config_eth_raincoat : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:533
     public datum_greyscale_config_eth_raincoat()
     {
-        name = "Ethereal Raincoat";
+        name = Tt.datum_greyscale_config_eth_raincoat.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/ethereal.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/eth_raincoat.json");
     }
@@ -1437,7 +1438,7 @@ public partial class datum_greyscale_config_eth_raincoat_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:538
     public datum_greyscale_config_eth_raincoat_worn()
     {
-        name = "Ethereal Raincoat (Worn)";
+        name = Tt.datum_greyscale_config_eth_raincoat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/ethereal.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/eth_raincoat_worn.json");
     }
@@ -1450,7 +1451,7 @@ public partial class datum_greyscale_config_sweater : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:543
     public datum_greyscale_config_sweater()
     {
-        name = "Sweater";
+        name = Tt.datum_greyscale_config_sweater.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/jacket.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sweater.json");
     }
@@ -1463,7 +1464,7 @@ public partial class datum_greyscale_config_sweater_worn : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:548
     public datum_greyscale_config_sweater_worn()
     {
-        name = "Sweater (Worn)";
+        name = Tt.datum_greyscale_config_sweater_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/jacket.dmi");
     }
 }
@@ -1475,7 +1476,7 @@ public partial class datum_greyscale_config_blazer : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:552
     public datum_greyscale_config_blazer()
     {
-        name = "Blazer";
+        name = Tt.datum_greyscale_config_blazer.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/jacket.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/blazer.json");
     }
@@ -1488,7 +1489,7 @@ public partial class datum_greyscale_config_blazer_worn : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:557
     public datum_greyscale_config_blazer_worn()
     {
-        name = "Blazer (Worn)";
+        name = Tt.datum_greyscale_config_blazer_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/jacket.dmi");
     }
 }
@@ -1500,7 +1501,7 @@ public partial class datum_greyscale_config_trenchcoat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:561
     public datum_greyscale_config_trenchcoat()
     {
-        name = "Trenchcoat";
+        name = Tt.datum_greyscale_config_trenchcoat.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/jacket.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/trenchcoat.json");
     }
@@ -1513,7 +1514,7 @@ public partial class datum_greyscale_config_trenchcoat_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:566
     public datum_greyscale_config_trenchcoat_worn()
     {
-        name = "Trenchcoat (Worn)";
+        name = Tt.datum_greyscale_config_trenchcoat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/jacket.dmi");
     }
 }
@@ -1525,7 +1526,7 @@ public partial class datum_greyscale_config_jacket_oversized : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:570
     public datum_greyscale_config_jacket_oversized()
     {
-        name = "Oversized Jacket";
+        name = Tt.datum_greyscale_config_jacket_oversized.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/jacket.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jacket_oversized.json");
     }
@@ -1538,7 +1539,7 @@ public partial class datum_greyscale_config_jacket_oversized_worn : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:575
     public datum_greyscale_config_jacket_oversized_worn()
     {
-        name = "Oversized Jacket (Worn)";
+        name = Tt.datum_greyscale_config_jacket_oversized_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/jacket.dmi");
     }
 }
@@ -1550,7 +1551,7 @@ public partial class datum_greyscale_config_jacket_lawyer : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:579
     public datum_greyscale_config_jacket_lawyer()
     {
-        name = "Formal Suit Jacket";
+        name = Tt.datum_greyscale_config_jacket_lawyer.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/jacket.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jacket_lawyer.json");
     }
@@ -1563,7 +1564,7 @@ public partial class datum_greyscale_config_jacket_lawyer_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:584
     public datum_greyscale_config_jacket_lawyer_worn()
     {
-        name = "Formal Suit Jacket (Worn)";
+        name = Tt.datum_greyscale_config_jacket_lawyer_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/jacket.dmi");
     }
 }
@@ -1575,7 +1576,7 @@ public partial class datum_greyscale_config_overalls : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:588
     public datum_greyscale_config_overalls()
     {
-        name = "Overalls";
+        name = Tt.datum_greyscale_config_overalls.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/utility.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/overalls.json");
     }
@@ -1588,7 +1589,7 @@ public partial class datum_greyscale_config_overalls_worn : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:593
     public datum_greyscale_config_overalls_worn()
     {
-        name = "Overalls (Worn)";
+        name = Tt.datum_greyscale_config_overalls_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/utility.dmi");
     }
 }
@@ -1600,7 +1601,7 @@ public partial class datum_greyscale_config_sneakers : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:601
     public datum_greyscale_config_sneakers()
     {
-        name = "Sneakers";
+        name = Tt.datum_greyscale_config_sneakers.Text;
         icon_file = Dm.resource("icons/obj/clothing/shoes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers.json");
     }
@@ -1613,7 +1614,7 @@ public partial class datum_greyscale_config_sneakers_worn : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:606
     public datum_greyscale_config_sneakers_worn()
     {
-        name = "Sneakers (Worn)";
+        name = Tt.datum_greyscale_config_sneakers_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/feet.dmi");
     }
 }
@@ -1625,7 +1626,7 @@ public partial class datum_greyscale_config_sneakers_inhand_left : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:610
     public datum_greyscale_config_sneakers_inhand_left()
     {
-        name = "Sneakers (Held, Left)";
+        name = Tt.datum_greyscale_config_sneakers_inhand_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/shoes_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers_inhand.json");
     }
@@ -1638,7 +1639,7 @@ public partial class datum_greyscale_config_sneakers_inhand_right : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:615
     public datum_greyscale_config_sneakers_inhand_right()
     {
-        name = "Sneakers (Held, Right)";
+        name = Tt.datum_greyscale_config_sneakers_inhand_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/shoes_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers_inhand.json");
     }
@@ -1651,7 +1652,7 @@ public partial class datum_greyscale_config_sneakers_orange : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:620
     public datum_greyscale_config_sneakers_orange()
     {
-        name = "Orange Sneakers";
+        name = Tt.datum_greyscale_config_sneakers_orange.Text;
         icon_file = Dm.resource("icons/obj/clothing/shoes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers_orange.json");
     }
@@ -1664,7 +1665,7 @@ public partial class datum_greyscale_config_sneakers_orange_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:625
     public datum_greyscale_config_sneakers_orange_worn()
     {
-        name = "Orange Sneakers (Worn)";
+        name = Tt.datum_greyscale_config_sneakers_orange_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/feet.dmi");
     }
 }
@@ -1676,7 +1677,7 @@ public partial class datum_greyscale_config_sneakers_orange_inhand_left : datum_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:629
     public datum_greyscale_config_sneakers_orange_inhand_left()
     {
-        name = "Orange Sneakers (Held, Left)";
+        name = Tt.datum_greyscale_config_sneakers_orange_inhand_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/shoes_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers_orange_inhand.json");
     }
@@ -1689,7 +1690,7 @@ public partial class datum_greyscale_config_sneakers_orange_inhand_right : datum
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:634
     public datum_greyscale_config_sneakers_orange_inhand_right()
     {
-        name = "Orange Sneakers (Held, Right)";
+        name = Tt.datum_greyscale_config_sneakers_orange_inhand_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/shoes_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers_orange_inhand.json");
     }
@@ -1702,7 +1703,7 @@ public partial class datum_greyscale_config_sneakers_wheelys : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:639
     public datum_greyscale_config_sneakers_wheelys()
     {
-        name = "Wheeled Sneakers";
+        name = Tt.datum_greyscale_config_sneakers_wheelys.Text;
         icon_file = Dm.resource("icons/obj/clothing/shoes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers_wheelys.json");
     }
@@ -1715,7 +1716,7 @@ public partial class datum_greyscale_config_sneakers_marisa : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:644
     public datum_greyscale_config_sneakers_marisa()
     {
-        name = "Marisa Sneakers";
+        name = Tt.datum_greyscale_config_sneakers_marisa.Text;
         icon_file = Dm.resource("icons/obj/clothing/shoes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sneakers_marisa.json");
     }
@@ -1728,7 +1729,7 @@ public partial class datum_greyscale_config_sneakers_marisa_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:649
     public datum_greyscale_config_sneakers_marisa_worn()
     {
-        name = "Worn Marisa Sneakers (Worn)";
+        name = Tt.datum_greyscale_config_sneakers_marisa_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/feet.dmi");
     }
 }
@@ -1740,7 +1741,7 @@ public partial class datum_greyscale_config_glow_shoes : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:653
     public datum_greyscale_config_glow_shoes()
     {
-        name = "Glow Shoes";
+        name = Tt.datum_greyscale_config_glow_shoes.Text;
         icon_file = Dm.resource("icons/obj/clothing/shoes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/glow_shoes.json");
     }
@@ -1753,7 +1754,7 @@ public partial class datum_greyscale_config_glow_shoes_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:658
     public datum_greyscale_config_glow_shoes_worn()
     {
-        name = "Glow Shoes (Worn)";
+        name = Tt.datum_greyscale_config_glow_shoes_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/feet.dmi");
     }
 }
@@ -1765,7 +1766,7 @@ public partial class datum_greyscale_config_lizard_shoes : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:662
     public datum_greyscale_config_lizard_shoes()
     {
-        name = "Lizardskin Boots";
+        name = Tt.datum_greyscale_config_lizard_shoes.Text;
         icon_file = Dm.resource("icons/obj/clothing/shoes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/lizard_shoes.json");
     }
@@ -1778,7 +1779,7 @@ public partial class datum_greyscale_config_lizard_shoes_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:667
     public datum_greyscale_config_lizard_shoes_worn()
     {
-        name = "Lizardskin Boots (Worn)";
+        name = Tt.datum_greyscale_config_lizard_shoes_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/feet.dmi");
     }
 }
@@ -1790,7 +1791,7 @@ public partial class datum_greyscale_config_suspenders : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:675
     public datum_greyscale_config_suspenders()
     {
-        name = "Suspenders";
+        name = Tt.datum_greyscale_config_suspenders.Text;
         icon_file = Dm.resource("icons/obj/clothing/belts.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/suspenders.json");
     }
@@ -1803,7 +1804,7 @@ public partial class datum_greyscale_config_suspenders_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:680
     public datum_greyscale_config_suspenders_worn()
     {
-        name = "Suspenders (Worn)";
+        name = Tt.datum_greyscale_config_suspenders_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/utility.dmi");
     }
 }
@@ -1815,7 +1816,7 @@ public partial class datum_greyscale_config_waistcoat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:684
     public datum_greyscale_config_waistcoat()
     {
-        name = "Waistcoat";
+        name = Tt.datum_greyscale_config_waistcoat.Text;
         icon_file = Dm.resource("icons/obj/clothing/accessories.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/waistcoat.json");
     }
@@ -1828,7 +1829,7 @@ public partial class datum_greyscale_config_waistcoat_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:689
     public datum_greyscale_config_waistcoat_worn()
     {
-        name = "Waistcoat (Worn)";
+        name = Tt.datum_greyscale_config_waistcoat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/accessories.dmi");
     }
 }
@@ -1840,7 +1841,7 @@ public partial class datum_greyscale_config_sweatervest : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:693
     public datum_greyscale_config_sweatervest()
     {
-        name = "Sweater Vest";
+        name = Tt.datum_greyscale_config_sweatervest.Text;
         icon_file = Dm.resource("icons/obj/clothing/accessories.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/sweatervest.json");
     }
@@ -1853,7 +1854,7 @@ public partial class datum_greyscale_config_sweatervest_worn : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:698
     public datum_greyscale_config_sweatervest_worn()
     {
-        name = "Sweater Vest (Worn)";
+        name = Tt.datum_greyscale_config_sweatervest_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/accessories.dmi");
     }
 }
@@ -1865,7 +1866,7 @@ public partial class datum_greyscale_config_digitigrade : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:704
     public datum_greyscale_config_digitigrade()
     {
-        name = "Digitigrade Clothes";
+        name = Tt.datum_greyscale_config_digitigrade.Text;
         icon_file = Dm.resource("icons/mob/clothing/digi_template_equipment.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/digitigrade.json");
     }
@@ -1878,7 +1879,7 @@ public partial class datum_greyscale_config_digitigrade_underwear : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:709
     public datum_greyscale_config_digitigrade_underwear()
     {
-        name = "Digitigrade Underwear";
+        name = Tt.datum_greyscale_config_digitigrade_underwear.Text;
         icon_file = Dm.resource("icons/mob/clothing/digi_template_underwear.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/digitigrade_underwear.json");
     }
@@ -1891,7 +1892,7 @@ public partial class datum_greyscale_config_winter_coats : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:719
     public datum_greyscale_config_winter_coats()
     {
-        name = "Winter Coat";
+        name = Tt.datum_greyscale_config_winter_coats.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/wintercoat.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wintercoats.json");
     }
@@ -1904,7 +1905,7 @@ public partial class datum_greyscale_config_winter_coats_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:724
     public datum_greyscale_config_winter_coats_worn()
     {
-        name = "Winter Coat (Worn)";
+        name = Tt.datum_greyscale_config_winter_coats_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/wintercoat.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wintercoats_worn.json");
     }
@@ -1917,7 +1918,7 @@ public partial class datum_greyscale_config_winter_hoods : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:729
     public datum_greyscale_config_winter_hoods()
     {
-        name = "Winter Coat Hood";
+        name = Tt.datum_greyscale_config_winter_hoods.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/winterhood.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wintercoats_hood.json");
     }
@@ -1930,7 +1931,7 @@ public partial class datum_greyscale_config_winter_hoods_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:734
     public datum_greyscale_config_winter_hoods_worn()
     {
-        name = "Winter Coat Hood (Worn)";
+        name = Tt.datum_greyscale_config_winter_hoods_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/winterhood.dmi");
     }
 }
@@ -1942,7 +1943,7 @@ public partial class datum_greyscale_config_heck_suit : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:738
     public datum_greyscale_config_heck_suit()
     {
-        name = "H.E.C.K. Suit";
+        name = Tt.datum_greyscale_config_heck_suit.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/armor.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/heck_suit.json");
     }
@@ -1955,7 +1956,7 @@ public partial class datum_greyscale_config_heck_suit_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:743
     public datum_greyscale_config_heck_suit_worn()
     {
-        name = "H.E.C.K. Suit (Worn)";
+        name = Tt.datum_greyscale_config_heck_suit_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/armor.dmi");
     }
 }
@@ -1967,7 +1968,7 @@ public partial class datum_greyscale_config_heck_helmet : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:747
     public datum_greyscale_config_heck_helmet()
     {
-        name = "H.E.C.K. Helmet";
+        name = Tt.datum_greyscale_config_heck_helmet.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/helmet.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/heck_helmet.json");
     }
@@ -1980,7 +1981,7 @@ public partial class datum_greyscale_config_heck_helmet_worn : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:752
     public datum_greyscale_config_heck_helmet_worn()
     {
-        name = "H.E.C.K. Helmet (Worn)";
+        name = Tt.datum_greyscale_config_heck_helmet_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/helmet.dmi");
     }
 }
@@ -1992,7 +1993,7 @@ public partial class datum_greyscale_config_hoodie_pullover : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:756
     public datum_greyscale_config_hoodie_pullover()
     {
-        name = "Pullover Hoodie";
+        name = Tt.datum_greyscale_config_hoodie_pullover.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/wintercoat.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pullover.json");
     }
@@ -2005,7 +2006,7 @@ public partial class datum_greyscale_config_hoodie_pullover_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:761
     public datum_greyscale_config_hoodie_pullover_worn()
     {
-        name = "Pullover Hoodie (Worn)";
+        name = Tt.datum_greyscale_config_hoodie_pullover_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/wintercoat.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pullover_worn.json");
     }
@@ -2018,7 +2019,7 @@ public partial class datum_greyscale_config_hoodie_pullover_hood : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:766
     public datum_greyscale_config_hoodie_pullover_hood()
     {
-        name = "Pullover Hood";
+        name = Tt.datum_greyscale_config_hoodie_pullover_hood.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/winterhood.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pullover_hood.json");
     }
@@ -2031,7 +2032,7 @@ public partial class datum_greyscale_config_hoodie_pullover_hood_worn : datum_gr
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:771
     public datum_greyscale_config_hoodie_pullover_hood_worn()
     {
-        name = "Pullover Hood (Worn)";
+        name = Tt.datum_greyscale_config_hoodie_pullover_hood_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/winterhood.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pullover_hood_worn.json");
     }
@@ -2044,7 +2045,7 @@ public partial class datum_greyscale_config_hoodie_zipup : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:776
     public datum_greyscale_config_hoodie_zipup()
     {
-        name = "Zipup Hoodie";
+        name = Tt.datum_greyscale_config_hoodie_zipup.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/wintercoat.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/zipup.json");
     }
@@ -2057,7 +2058,7 @@ public partial class datum_greyscale_config_hoodie_zipup_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:781
     public datum_greyscale_config_hoodie_zipup_worn()
     {
-        name = "Zipup Hoodie (Worn)";
+        name = Tt.datum_greyscale_config_hoodie_zipup_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/wintercoat.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/zipup_worn.json");
     }
@@ -2070,7 +2071,7 @@ public partial class datum_greyscale_config_hoodie_zipup_hood : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:786
     public datum_greyscale_config_hoodie_zipup_hood()
     {
-        name = "Zipup Hood";
+        name = Tt.datum_greyscale_config_hoodie_zipup_hood.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/winterhood.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/zipup_hood.json");
     }
@@ -2083,7 +2084,7 @@ public partial class datum_greyscale_config_hoodie_zipup_hood_worn : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:791
     public datum_greyscale_config_hoodie_zipup_hood_worn()
     {
-        name = "Zipup Hood (Worn)";
+        name = Tt.datum_greyscale_config_hoodie_zipup_hood_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/winterhood.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/zipup_hood_worn.json");
     }
@@ -2096,7 +2097,7 @@ public partial class datum_greyscale_config_football_helmet : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:801
     public datum_greyscale_config_football_helmet()
     {
-        name = "Football Helmet";
+        name = Tt.datum_greyscale_config_football_helmet.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/football_helmet.json");
     }
@@ -2109,7 +2110,7 @@ public partial class datum_greyscale_config_football_helmet_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:806
     public datum_greyscale_config_football_helmet_worn()
     {
-        name = "Football Helmet (Worn)";
+        name = Tt.datum_greyscale_config_football_helmet_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -2121,7 +2122,7 @@ public partial class datum_greyscale_config_football_suit : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:810
     public datum_greyscale_config_football_suit()
     {
-        name = "Football Suit";
+        name = Tt.datum_greyscale_config_football_suit.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/football_suit.json");
     }
@@ -2134,7 +2135,7 @@ public partial class datum_greyscale_config_football_suit_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:815
     public datum_greyscale_config_football_suit_worn()
     {
-        name = "Football Suit (Worn)";
+        name = Tt.datum_greyscale_config_football_suit_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/costume.dmi");
     }
 }
@@ -2146,7 +2147,7 @@ public partial class datum_greyscale_config_football_armor : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:819
     public datum_greyscale_config_football_armor()
     {
-        name = "Football Armor";
+        name = Tt.datum_greyscale_config_football_armor.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/football_armor.json");
     }
@@ -2159,7 +2160,7 @@ public partial class datum_greyscale_config_football_armor_worn : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:824
     public datum_greyscale_config_football_armor_worn()
     {
-        name = "Football Armor (Worn)";
+        name = Tt.datum_greyscale_config_football_armor_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/costume.dmi");
     }
 }
@@ -2171,7 +2172,7 @@ public partial class datum_greyscale_config_fancy_hat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:828
     public datum_greyscale_config_fancy_hat()
     {
-        name = "Fancy Hat";
+        name = Tt.datum_greyscale_config_fancy_hat.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/fancy_hat.json");
     }
@@ -2184,7 +2185,7 @@ public partial class datum_greyscale_config_fancy_hat_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:833
     public datum_greyscale_config_fancy_hat_worn()
     {
-        name = "Fancy Hat (Worn)";
+        name = Tt.datum_greyscale_config_fancy_hat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -2196,7 +2197,7 @@ public partial class datum_greyscale_config_fancy_coat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:837
     public datum_greyscale_config_fancy_coat()
     {
-        name = "Fancy Coat";
+        name = Tt.datum_greyscale_config_fancy_coat.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/jacket.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/fancy_coat.json");
     }
@@ -2209,7 +2210,7 @@ public partial class datum_greyscale_config_fancy_coat_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:842
     public datum_greyscale_config_fancy_coat_worn()
     {
-        name = "Fancy Coat (Worn)";
+        name = Tt.datum_greyscale_config_fancy_coat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/jacket.dmi");
     }
 }
@@ -2221,7 +2222,7 @@ public partial class datum_greyscale_config_hawaiian_shirt : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:846
     public datum_greyscale_config_hawaiian_shirt()
     {
-        name = "Hawaiian Overshirt";
+        name = Tt.datum_greyscale_config_hawaiian_shirt.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/hawaiian_shirt.json");
     }
@@ -2234,7 +2235,7 @@ public partial class datum_greyscale_config_hawaiian_shirt_worn : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:851
     public datum_greyscale_config_hawaiian_shirt_worn()
     {
-        name = "Hawaiian Overshirt (Worn)";
+        name = Tt.datum_greyscale_config_hawaiian_shirt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/costume.dmi");
     }
 }
@@ -2246,7 +2247,7 @@ public partial class datum_greyscale_config_witch_hat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:855
     public datum_greyscale_config_witch_hat()
     {
-        name = "Witch Hat";
+        name = Tt.datum_greyscale_config_witch_hat.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/wizard.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/witch_hat.json");
     }
@@ -2259,7 +2260,7 @@ public partial class datum_greyscale_config_witch_hat_worn : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:860
     public datum_greyscale_config_witch_hat_worn()
     {
-        name = "Witch Hat (Worn)";
+        name = Tt.datum_greyscale_config_witch_hat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/wizard.dmi");
     }
 }
@@ -2271,7 +2272,7 @@ public partial class datum_greyscale_config_wellworn_shirt : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:864
     public datum_greyscale_config_wellworn_shirt()
     {
-        name = "Well-Worn Shirt";
+        name = Tt.datum_greyscale_config_wellworn_shirt.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wellworn_shirt.json");
     }
@@ -2284,7 +2285,7 @@ public partial class datum_greyscale_config_wellworn_shirt_worn : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:869
     public datum_greyscale_config_wellworn_shirt_worn()
     {
-        name = "Well-Worn Shirt (Worn)";
+        name = Tt.datum_greyscale_config_wellworn_shirt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/costume.dmi");
     }
 }
@@ -2296,7 +2297,7 @@ public partial class datum_greyscale_config_wellworn_shirt_worn_wornout : datum_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:894
     public datum_greyscale_config_wellworn_shirt_worn_wornout()
     {
-        name = "Worn-Out Shirt (Worn)";
+        name = Tt.datum_greyscale_config_wellworn_shirt_worn_wornout.Text;
     }
 }
 
@@ -2307,7 +2308,7 @@ public partial class datum_greyscale_config_wellworn_shirt_worn_messy : datum_gr
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:909
     public datum_greyscale_config_wellworn_shirt_worn_messy()
     {
-        name = "Messy Worn Shirt (Worn)";
+        name = Tt.datum_greyscale_config_wellworn_shirt_worn_messy.Text;
     }
 }
 
@@ -2318,7 +2319,7 @@ public partial class datum_greyscale_config_wellworn_shirt_wornout : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:891
     public datum_greyscale_config_wellworn_shirt_wornout()
     {
-        name = "Worn-Out Shirt";
+        name = Tt.datum_greyscale_config_wellworn_shirt_wornout.Text;
     }
 }
 
@@ -2329,7 +2330,7 @@ public partial class datum_greyscale_config_wellworn_shirt_messy : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:906
     public datum_greyscale_config_wellworn_shirt_messy()
     {
-        name = "Messy Worn Shirt";
+        name = Tt.datum_greyscale_config_wellworn_shirt_messy.Text;
     }
 }
 
@@ -2340,7 +2341,7 @@ public partial class datum_greyscale_config_wellworn_shirt_skub : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:873
     public datum_greyscale_config_wellworn_shirt_skub()
     {
-        name = "Well-Worn Shirt (Skub)";
+        name = Tt.datum_greyscale_config_wellworn_shirt_skub.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wellworn_shirt_skub.json");
     }
@@ -2353,7 +2354,7 @@ public partial class datum_greyscale_config_wellworn_shirt_skub_worn : datum_gre
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:878
     public datum_greyscale_config_wellworn_shirt_skub_worn()
     {
-        name = "Well-Worn Shirt (Skub)(Worn)";
+        name = Tt.datum_greyscale_config_wellworn_shirt_skub_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/costume.dmi");
     }
 }
@@ -2365,7 +2366,7 @@ public partial class datum_greyscale_config_wellworn_shirt_graphic : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:882
     public datum_greyscale_config_wellworn_shirt_graphic()
     {
-        name = "Well-Worn Shirt (Graphic)";
+        name = Tt.datum_greyscale_config_wellworn_shirt_graphic.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wellworn_shirt_graphic.json");
     }
@@ -2378,7 +2379,7 @@ public partial class datum_greyscale_config_wellworn_shirt_graphic_worn : datum_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:887
     public datum_greyscale_config_wellworn_shirt_graphic_worn()
     {
-        name = "Well-Worn Shirt (Graphic)(Worn)";
+        name = Tt.datum_greyscale_config_wellworn_shirt_graphic_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/costume.dmi");
     }
 }
@@ -2390,7 +2391,7 @@ public partial class datum_greyscale_config_wornout_shirt_graphic : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:897
     public datum_greyscale_config_wornout_shirt_graphic()
     {
-        name = "Worn-Out Shirt (Graphic)";
+        name = Tt.datum_greyscale_config_wornout_shirt_graphic.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wornout_shirt_graphic.json");
     }
@@ -2403,7 +2404,7 @@ public partial class datum_greyscale_config_wornout_shirt_graphic_worn : datum_g
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:902
     public datum_greyscale_config_wornout_shirt_graphic_worn()
     {
-        name = "Worn-Out Shirt (Graphic)(Worn)";
+        name = Tt.datum_greyscale_config_wornout_shirt_graphic_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/costume.dmi");
     }
 }
@@ -2415,7 +2416,7 @@ public partial class datum_greyscale_config_messyworn_shirt_graphic : datum_grey
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:912
     public datum_greyscale_config_messyworn_shirt_graphic()
     {
-        name = "Messy Shirt (Graphic)";
+        name = Tt.datum_greyscale_config_messyworn_shirt_graphic.Text;
         icon_file = Dm.resource("icons/obj/clothing/suits/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/messyworn_shirt_graphic.json");
     }
@@ -2428,7 +2429,7 @@ public partial class datum_greyscale_config_messyworn_shirt_graphic_worn : datum
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:917
     public datum_greyscale_config_messyworn_shirt_graphic_worn()
     {
-        name = "Messy Shirt (Graphic (Worn)";
+        name = Tt.datum_greyscale_config_messyworn_shirt_graphic_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/suits/costume.dmi");
     }
 }
@@ -2440,7 +2441,7 @@ public partial class datum_greyscale_config_gi : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:921
     public datum_greyscale_config_gi()
     {
-        name = "Gi";
+        name = Tt.datum_greyscale_config_gi.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/gi.json");
     }
@@ -2453,7 +2454,7 @@ public partial class datum_greyscale_config_gi_worn : datum_greyscale_config_gi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:926
     public datum_greyscale_config_gi_worn()
     {
-        name = "Gi (Worn)";
+        name = Tt.datum_greyscale_config_gi_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/costume.dmi");
     }
 }
@@ -2465,7 +2466,7 @@ public partial class datum_greyscale_config_jester_hat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:930
     public datum_greyscale_config_jester_hat()
     {
-        name = "Jester Hat";
+        name = Tt.datum_greyscale_config_jester_hat.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jester_hat.json");
     }
@@ -2478,7 +2479,7 @@ public partial class datum_greyscale_config_jester_hat_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:935
     public datum_greyscale_config_jester_hat_worn()
     {
-        name = "Jester Hat (Worn)";
+        name = Tt.datum_greyscale_config_jester_hat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -2490,7 +2491,7 @@ public partial class datum_greyscale_config_jester_suit : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:939
     public datum_greyscale_config_jester_suit()
     {
-        name = "Jester Suit";
+        name = Tt.datum_greyscale_config_jester_suit.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/civilian.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jester_suit.json");
     }
@@ -2503,7 +2504,7 @@ public partial class datum_greyscale_config_jester_suit_worn : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:944
     public datum_greyscale_config_jester_suit_worn()
     {
-        name = "Jester Suit (Worn)";
+        name = Tt.datum_greyscale_config_jester_suit_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/civilian.dmi");
     }
 }
@@ -2515,7 +2516,7 @@ public partial class datum_greyscale_config_jester_shoes : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:948
     public datum_greyscale_config_jester_shoes()
     {
-        name = "Jester Shoes";
+        name = Tt.datum_greyscale_config_jester_shoes.Text;
         icon_file = Dm.resource("icons/obj/clothing/shoes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jester_shoes.json");
     }
@@ -2528,7 +2529,7 @@ public partial class datum_greyscale_config_jester_shoes_worn : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:953
     public datum_greyscale_config_jester_shoes_worn()
     {
-        name = "Jester Shoes (Worn)";
+        name = Tt.datum_greyscale_config_jester_shoes_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/feet.dmi");
     }
 }
@@ -2540,7 +2541,7 @@ public partial class datum_greyscale_config_jester_hat_alt : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:957
     public datum_greyscale_config_jester_hat_alt()
     {
-        name = "Jester Hat (Alt)";
+        name = Tt.datum_greyscale_config_jester_hat_alt.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jester_hat_alt.json");
     }
@@ -2553,7 +2554,7 @@ public partial class datum_greyscale_config_jester_hat_alt_worn : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:962
     public datum_greyscale_config_jester_hat_alt_worn()
     {
-        name = "Jester Hat (Alt, Worn)";
+        name = Tt.datum_greyscale_config_jester_hat_alt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -2565,7 +2566,7 @@ public partial class datum_greyscale_config_jester_suit_alt : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:966
     public datum_greyscale_config_jester_suit_alt()
     {
-        name = "Jester Suit (Alt)";
+        name = Tt.datum_greyscale_config_jester_suit_alt.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/civilian.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/jester_suit_alt.json");
     }
@@ -2578,7 +2579,7 @@ public partial class datum_greyscale_config_jester_suit_alt_worn : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:971
     public datum_greyscale_config_jester_suit_alt_worn()
     {
-        name = "Jester Suit (Alt, Worn)";
+        name = Tt.datum_greyscale_config_jester_suit_alt_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/civilian.dmi");
     }
 }
@@ -2590,7 +2591,7 @@ public partial class datum_greyscale_config_lizard_hat : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:975
     public datum_greyscale_config_lizard_hat()
     {
-        name = "Lizardskin Cloche Hat";
+        name = Tt.datum_greyscale_config_lizard_hat.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/lizard_hat.json");
     }
@@ -2603,7 +2604,7 @@ public partial class datum_greyscale_config_lizard_hat_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:980
     public datum_greyscale_config_lizard_hat_worn()
     {
-        name = "Lizardskin Cloche Hat (Worn)";
+        name = Tt.datum_greyscale_config_lizard_hat_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -2615,7 +2616,7 @@ public partial class datum_greyscale_config_fedora : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:984
     public datum_greyscale_config_fedora()
     {
-        name = "Fedora";
+        name = Tt.datum_greyscale_config_fedora.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/hats.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/fedora.json");
     }
@@ -2628,7 +2629,7 @@ public partial class datum_greyscale_config_fedora_worn : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:989
     public datum_greyscale_config_fedora_worn()
     {
-        name = "Fedora (Worn)";
+        name = Tt.datum_greyscale_config_fedora_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/hats.dmi");
     }
 }
@@ -2640,7 +2641,7 @@ public partial class datum_greyscale_config_maid : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:993
     public datum_greyscale_config_maid()
     {
-        name = "Maid Uniform";
+        name = Tt.datum_greyscale_config_maid.Text;
         icon_file = Dm.resource("icons/obj/clothing/under/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/maid.json");
     }
@@ -2653,7 +2654,7 @@ public partial class datum_greyscale_config_maid_worn : datum_greyscale_config_m
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:998
     public datum_greyscale_config_maid_worn()
     {
-        name = "Maid Uniform(Worn)";
+        name = Tt.datum_greyscale_config_maid_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/under/costume.dmi");
     }
 }
@@ -2665,7 +2666,7 @@ public partial class datum_greyscale_config_maid_inhands_left : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:1002
     public datum_greyscale_config_maid_inhands_left()
     {
-        name = "Maid Uniform Inhands Left";
+        name = Tt.datum_greyscale_config_maid_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/suits_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/maid.json");
     }
@@ -2678,7 +2679,7 @@ public partial class datum_greyscale_config_maid_inhands_right : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:1007
     public datum_greyscale_config_maid_inhands_right()
     {
-        name = "Maid Uniform Inhands Right";
+        name = Tt.datum_greyscale_config_maid_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/suits_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/maid.json");
     }
@@ -2691,7 +2692,7 @@ public partial class datum_greyscale_config_maid_headband : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:1012
     public datum_greyscale_config_maid_headband()
     {
-        name = "Maid Headband";
+        name = Tt.datum_greyscale_config_maid_headband.Text;
         icon_file = Dm.resource("icons/obj/clothing/head/costume.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/maid.json");
     }
@@ -2704,7 +2705,7 @@ public partial class datum_greyscale_config_maid_headband_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:1017
     public datum_greyscale_config_maid_headband_worn()
     {
-        name = "Maid Headband(Worn)";
+        name = Tt.datum_greyscale_config_maid_headband_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/costume.dmi");
     }
 }
@@ -2716,7 +2717,7 @@ public partial class datum_greyscale_config_maid_headband_inhands_left : datum_g
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:1021
     public datum_greyscale_config_maid_headband_inhands_left()
     {
-        name = "Maid Headband Inhands Left";
+        name = Tt.datum_greyscale_config_maid_headband_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/hats_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/maid.json");
     }
@@ -2729,7 +2730,7 @@ public partial class datum_greyscale_config_maid_headband_inhands_right : datum_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_clothes.dm:1026
     public datum_greyscale_config_maid_headband_inhands_right()
     {
-        name = "Maid Headband Inhands Right";
+        name = Tt.datum_greyscale_config_maid_headband_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/clothing/hats_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/maid.json");
     }
@@ -2742,7 +2743,7 @@ public partial class datum_greyscale_config_heretic_rune : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_effects.dm:2
     public datum_greyscale_config_heretic_rune()
     {
-        name = "Transmutation Rune";
+        name = Tt.datum_greyscale_config_heretic_rune.Text;
         icon_file = Dm.resource("icons/effects/96x96.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/heretic_rune.json");
     }
@@ -2755,7 +2756,7 @@ public partial class datum_greyscale_config_manipulator_arm : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_effects.dm:7
     public datum_greyscale_config_manipulator_arm()
     {
-        name = "Manipulator Arm";
+        name = Tt.datum_greyscale_config_manipulator_arm.Text;
         icon_file = Dm.resource("icons/obj/machines/big_manipulator_parts/big_manipulator_hand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/manipulator_hand.json");
     }
@@ -2768,7 +2769,7 @@ public partial class datum_greyscale_config_wirecutters : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:6
     public datum_greyscale_config_wirecutters()
     {
-        name = "Wirecutters";
+        name = Tt.datum_greyscale_config_wirecutters.Text;
         icon_file = Dm.resource("icons/obj/tools.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wirecutters.json");
     }
@@ -2781,7 +2782,7 @@ public partial class datum_greyscale_config_wirecutters_belt_overlay : datum_gre
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:11
     public datum_greyscale_config_wirecutters_belt_overlay()
     {
-        name = "Belt Worn Icon";
+        name = Tt.datum_greyscale_config_wirecutters_belt_overlay.Text;
         icon_file = Dm.resource("icons/obj/clothing/belt_overlays.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wirecutters.json");
     }
@@ -2794,7 +2795,7 @@ public partial class datum_greyscale_config_wirecutter_inhand_left : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:16
     public datum_greyscale_config_wirecutter_inhand_left()
     {
-        name = "Held Wirecutter, Left";
+        name = Tt.datum_greyscale_config_wirecutter_inhand_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/equipment/tools_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wirecutter_worn.json");
     }
@@ -2807,7 +2808,7 @@ public partial class datum_greyscale_config_wirecutter_inhand_right : datum_grey
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:21
     public datum_greyscale_config_wirecutter_inhand_right()
     {
-        name = "Held Wirecutter, Right";
+        name = Tt.datum_greyscale_config_wirecutter_inhand_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/equipment/tools_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wirecutter_worn.json");
     }
@@ -2820,7 +2821,7 @@ public partial class datum_greyscale_config_screwdriver : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:26
     public datum_greyscale_config_screwdriver()
     {
-        name = "Screwdriver";
+        name = Tt.datum_greyscale_config_screwdriver.Text;
         icon_file = Dm.resource("icons/obj/tools.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/screwdriver.json");
     }
@@ -2833,7 +2834,7 @@ public partial class datum_greyscale_config_screwdriver_inhand_left : datum_grey
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:31
     public datum_greyscale_config_screwdriver_inhand_left()
     {
-        name = "Held Screwdriver, Left";
+        name = Tt.datum_greyscale_config_screwdriver_inhand_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/equipment/tools_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/screwdriver_worn.json");
     }
@@ -2846,7 +2847,7 @@ public partial class datum_greyscale_config_screwdriver_inhand_right : datum_gre
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:36
     public datum_greyscale_config_screwdriver_inhand_right()
     {
-        name = "Held Screwdriver, Right";
+        name = Tt.datum_greyscale_config_screwdriver_inhand_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/equipment/tools_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/screwdriver_worn.json");
     }
@@ -2859,7 +2860,7 @@ public partial class datum_greyscale_config_screwdriver_belt : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:41
     public datum_greyscale_config_screwdriver_belt()
     {
-        name = "Belt Worn Screwdriver";
+        name = Tt.datum_greyscale_config_screwdriver_belt.Text;
         icon_file = Dm.resource("icons/obj/clothing/belt_overlays.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/screwdriver_worn.json");
     }
@@ -2872,7 +2873,7 @@ public partial class datum_greyscale_config_fish_analyzer_inhand_left : datum_gr
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:46
     public datum_greyscale_config_fish_analyzer_inhand_left()
     {
-        name = "Held Fish Analyzer, Left";
+        name = Tt.datum_greyscale_config_fish_analyzer_inhand_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/items_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/fish_analyzer_worn.json");
     }
@@ -2885,7 +2886,7 @@ public partial class datum_greyscale_config_fish_analyzer_inhand_right : datum_g
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:51
     public datum_greyscale_config_fish_analyzer_inhand_right()
     {
-        name = "Held Fish Analyzer, Right";
+        name = Tt.datum_greyscale_config_fish_analyzer_inhand_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/items_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/fish_analyzer_worn.json");
     }
@@ -2898,7 +2899,7 @@ public partial class datum_greyscale_config_fish_analyzer_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:56
     public datum_greyscale_config_fish_analyzer_worn()
     {
-        name = "Worn Fish Analyzer";
+        name = Tt.datum_greyscale_config_fish_analyzer_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/belt.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/fish_analyzer_worn.json");
     }
@@ -2911,7 +2912,7 @@ public partial class datum_greyscale_config_cleric_mace : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:65
     public datum_greyscale_config_cleric_mace()
     {
-        name = "Base Cleric Mace";
+        name = Tt.datum_greyscale_config_cleric_mace.Text;
         icon_file = Dm.resource("icons/obj/weapons/cleric_mace.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace.json");
     }
@@ -2924,7 +2925,7 @@ public partial class datum_greyscale_config_cleric_mace_gold : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:85
     public datum_greyscale_config_cleric_mace_gold()
     {
-        name = "Gold Cleric Mace";
+        name = Tt.datum_greyscale_config_cleric_mace_gold.Text;
         material_skin = typeof(datum_material_gold);
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace_gold.json");
     }
@@ -2937,7 +2938,7 @@ public partial class datum_greyscale_config_cleric_mace_lefthand : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:70
     public datum_greyscale_config_cleric_mace_lefthand()
     {
-        name = "Base Held Cleric Mace, Left";
+        name = Tt.datum_greyscale_config_cleric_mace_lefthand.Text;
         icon_file = Dm.resource("icons/obj/weapons/cleric_mace.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace_lefthand.json");
     }
@@ -2950,7 +2951,7 @@ public partial class datum_greyscale_config_cleric_mace_lefthand_gold : datum_gr
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:90
     public datum_greyscale_config_cleric_mace_lefthand_gold()
     {
-        name = "Gold Held Cleric Mace, Left";
+        name = Tt.datum_greyscale_config_cleric_mace_lefthand_gold.Text;
         material_skin = typeof(datum_material_gold);
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace_lefthand_gold.json");
     }
@@ -2963,7 +2964,7 @@ public partial class datum_greyscale_config_cleric_mace_righthand : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:75
     public datum_greyscale_config_cleric_mace_righthand()
     {
-        name = "Base Held Cleric Mace, Right";
+        name = Tt.datum_greyscale_config_cleric_mace_righthand.Text;
         icon_file = Dm.resource("icons/obj/weapons/cleric_mace.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace_righthand.json");
     }
@@ -2976,7 +2977,7 @@ public partial class datum_greyscale_config_cleric_mace_righthand_gold : datum_g
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:95
     public datum_greyscale_config_cleric_mace_righthand_gold()
     {
-        name = "Gold Held Cleric Mace, Right";
+        name = Tt.datum_greyscale_config_cleric_mace_righthand_gold.Text;
         material_skin = typeof(datum_material_gold);
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace_righthand_gold.json");
     }
@@ -2989,7 +2990,7 @@ public partial class datum_greyscale_config_cleric_mace_worn : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:80
     public datum_greyscale_config_cleric_mace_worn()
     {
-        name = "Base Worn Cleric Mace";
+        name = Tt.datum_greyscale_config_cleric_mace_worn.Text;
         icon_file = Dm.resource("icons/obj/weapons/cleric_mace.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace_worn.json");
     }
@@ -3002,7 +3003,7 @@ public partial class datum_greyscale_config_cleric_mace_worn_gold : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:100
     public datum_greyscale_config_cleric_mace_worn_gold()
     {
-        name = "Gold Worn Cleric Mace";
+        name = Tt.datum_greyscale_config_cleric_mace_worn_gold.Text;
         icon_file = Dm.resource("icons/obj/weapons/cleric_mace.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/cleric_mace_worn_gold.json");
     }
@@ -3015,7 +3016,7 @@ public partial class datum_greyscale_config_ceremonial_blade : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:105
     public datum_greyscale_config_ceremonial_blade()
     {
-        name = "Base Ceremonial Blade";
+        name = Tt.datum_greyscale_config_ceremonial_blade.Text;
         icon_file = Dm.resource("icons/obj/weapons/ritual_weapon.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/ceremonial_blade.json");
     }
@@ -3028,7 +3029,7 @@ public partial class datum_greyscale_config_ceremonial_blade_lefthand : datum_gr
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:110
     public datum_greyscale_config_ceremonial_blade_lefthand()
     {
-        name = "Base Held Ceremonial Blade, Left";
+        name = Tt.datum_greyscale_config_ceremonial_blade_lefthand.Text;
         icon_file = Dm.resource("icons/obj/weapons/ritual_weapon.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/ceremonial_blade_lefthand.json");
     }
@@ -3041,7 +3042,7 @@ public partial class datum_greyscale_config_ceremonial_blade_righthand : datum_g
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:115
     public datum_greyscale_config_ceremonial_blade_righthand()
     {
-        name = "Base Held Ceremonial Blade, Right";
+        name = Tt.datum_greyscale_config_ceremonial_blade_righthand.Text;
         icon_file = Dm.resource("icons/obj/weapons/ritual_weapon.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/items/ceremonial_blade_righthand.json");
     }
@@ -3054,7 +3055,7 @@ public partial class datum_greyscale_config_tablet : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:124
     public datum_greyscale_config_tablet()
     {
-        name = "PDA";
+        name = Tt.datum_greyscale_config_tablet.Text;
         icon_file = Dm.resource("icons/obj/devices/modular_pda.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda.json");
     }
@@ -3067,7 +3068,7 @@ public partial class datum_greyscale_config_tablet_chaplain : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:129
     public datum_greyscale_config_tablet_chaplain()
     {
-        name = "Chaplain PDA";
+        name = Tt.datum_greyscale_config_tablet_chaplain.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_chaplain.json");
     }
 }
@@ -3079,7 +3080,7 @@ public partial class datum_greyscale_config_tablet_captain : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:133
     public datum_greyscale_config_tablet_captain()
     {
-        name = "Captain PDA";
+        name = Tt.datum_greyscale_config_tablet_captain.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_captain.json");
     }
 }
@@ -3091,7 +3092,7 @@ public partial class datum_greyscale_config_tablet_clown : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:137
     public datum_greyscale_config_tablet_clown()
     {
-        name = "Clown PDA";
+        name = Tt.datum_greyscale_config_tablet_clown.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_clown.json");
     }
 }
@@ -3103,7 +3104,7 @@ public partial class datum_greyscale_config_tablet_head : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:141
     public datum_greyscale_config_tablet_head()
     {
-        name = "Head PDA";
+        name = Tt.datum_greyscale_config_tablet_head.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_head.json");
     }
 }
@@ -3115,7 +3116,7 @@ public partial class datum_greyscale_config_tablet_mime : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:145
     public datum_greyscale_config_tablet_mime()
     {
-        name = "Mime PDA";
+        name = Tt.datum_greyscale_config_tablet_mime.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_mime.json");
     }
 }
@@ -3127,7 +3128,7 @@ public partial class datum_greyscale_config_tablet_stripe_double : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:149
     public datum_greyscale_config_tablet_stripe_double()
     {
-        name = "Double Stripe PDA";
+        name = Tt.datum_greyscale_config_tablet_stripe_double.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_stripe_double.json");
     }
 }
@@ -3139,7 +3140,7 @@ public partial class datum_greyscale_config_tablet_stripe_split : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:153
     public datum_greyscale_config_tablet_stripe_split()
     {
-        name = "Split Stripe PDA";
+        name = Tt.datum_greyscale_config_tablet_stripe_split.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_stripe_split.json");
     }
 }
@@ -3151,7 +3152,7 @@ public partial class datum_greyscale_config_tablet_stripe_thick : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:157
     public datum_greyscale_config_tablet_stripe_thick()
     {
-        name = "Thick Stripe PDA";
+        name = Tt.datum_greyscale_config_tablet_stripe_thick.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_stripe_thick.json");
     }
 }
@@ -3163,7 +3164,7 @@ public partial class datum_greyscale_config_tablet_stripe_thick_head : datum_gre
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:161
     public datum_greyscale_config_tablet_stripe_thick_head()
     {
-        name = "Head Thick Stripe PDA";
+        name = Tt.datum_greyscale_config_tablet_stripe_thick_head.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/pda_stripe_thick_head.json");
     }
 }
@@ -3175,7 +3176,7 @@ public partial class datum_greyscale_config_encryptionkey_basic : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:169
     public datum_greyscale_config_encryptionkey_basic()
     {
-        name = "Basic Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_basic.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_basic.json");
     }
@@ -3188,7 +3189,7 @@ public partial class datum_greyscale_config_encryptionkey_cube : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:174
     public datum_greyscale_config_encryptionkey_cube()
     {
-        name = "Block Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_cube.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_cube.json");
     }
@@ -3201,7 +3202,7 @@ public partial class datum_greyscale_config_encryptionkey_research : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:179
     public datum_greyscale_config_encryptionkey_research()
     {
-        name = "Research Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_research.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_research.json");
     }
@@ -3214,7 +3215,7 @@ public partial class datum_greyscale_config_encryptionkey_syndicate : datum_grey
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:184
     public datum_greyscale_config_encryptionkey_syndicate()
     {
-        name = "Syndicate Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_syndicate.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_syndicate.json");
     }
@@ -3227,7 +3228,7 @@ public partial class datum_greyscale_config_encryptionkey_medical : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:189
     public datum_greyscale_config_encryptionkey_medical()
     {
-        name = "Medical Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_medical.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_medical.json");
     }
@@ -3240,7 +3241,7 @@ public partial class datum_greyscale_config_encryptionkey_service : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:194
     public datum_greyscale_config_encryptionkey_service()
     {
-        name = "Service Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_service.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_service.json");
     }
@@ -3253,7 +3254,7 @@ public partial class datum_greyscale_config_encryptionkey_engineering : datum_gr
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:199
     public datum_greyscale_config_encryptionkey_engineering()
     {
-        name = "Engineering Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_engineering.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_engineering.json");
     }
@@ -3266,7 +3267,7 @@ public partial class datum_greyscale_config_encryptionkey_centcom : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:204
     public datum_greyscale_config_encryptionkey_centcom()
     {
-        name = "Centcom Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_centcom.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_centcom.json");
     }
@@ -3279,7 +3280,7 @@ public partial class datum_greyscale_config_encryptionkey_cargo : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:209
     public datum_greyscale_config_encryptionkey_cargo()
     {
-        name = "Cargo Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_cargo.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_cargo.json");
     }
@@ -3292,7 +3293,7 @@ public partial class datum_greyscale_config_encryptionkey_security : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:214
     public datum_greyscale_config_encryptionkey_security()
     {
-        name = "Security Encryptionkey";
+        name = Tt.datum_greyscale_config_encryptionkey_security.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/encryptionkey_security.json");
     }
@@ -3305,7 +3306,7 @@ public partial class datum_greyscale_config_quantum_keycard : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:219
     public datum_greyscale_config_quantum_keycard()
     {
-        name = "Quantum Keycard";
+        name = Tt.datum_greyscale_config_quantum_keycard.Text;
         icon_file = Dm.resource("icons/obj/devices/tool.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/quantum_keycard.json");
     }
@@ -3318,7 +3319,7 @@ public partial class datum_greyscale_config_plush_carp : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:228
     public datum_greyscale_config_plush_carp()
     {
-        name = "Plushie Carp";
+        name = Tt.datum_greyscale_config_plush_carp.Text;
         icon_file = Dm.resource("icons/obj/toys/plushes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/plushie_carp.json");
     }
@@ -3331,7 +3332,7 @@ public partial class datum_greyscale_config_pet_carrier : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:233
     public datum_greyscale_config_pet_carrier()
     {
-        name = "Pet Carrier";
+        name = Tt.datum_greyscale_config_pet_carrier.Text;
         icon_file = Dm.resource("icons/obj/pet_carrier.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pet_carrier.json");
     }
@@ -3344,7 +3345,7 @@ public partial class datum_greyscale_config_pet_carrier_inhands_left : datum_gre
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:238
     public datum_greyscale_config_pet_carrier_inhands_left()
     {
-        name = "Pet Carrier Left";
+        name = Tt.datum_greyscale_config_pet_carrier_inhands_left.Text;
         icon_file = Dm.resource("icons/mob/inhands/items_lefthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pet_carrier_inhands.json");
     }
@@ -3357,7 +3358,7 @@ public partial class datum_greyscale_config_pet_carrier_inhands_right : datum_gr
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:243
     public datum_greyscale_config_pet_carrier_inhands_right()
     {
-        name = "Pet Carrier Right";
+        name = Tt.datum_greyscale_config_pet_carrier_inhands_right.Text;
         icon_file = Dm.resource("icons/mob/inhands/items_righthand.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pet_carrier_inhands.json");
     }
@@ -3370,7 +3371,7 @@ public partial class datum_greyscale_config_plush_lizard : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:248
     public datum_greyscale_config_plush_lizard()
     {
-        name = "Plushie Lizard";
+        name = Tt.datum_greyscale_config_plush_lizard.Text;
         icon_file = Dm.resource("icons/obj/toys/plushes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/plushie_lizard.json");
     }
@@ -3383,7 +3384,7 @@ public partial class datum_greyscale_config_plush_slime : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:253
     public datum_greyscale_config_plush_slime()
     {
-        name = "Plushie Slime";
+        name = Tt.datum_greyscale_config_plush_slime.Text;
         icon_file = Dm.resource("icons/obj/toys/plushes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/plushie_slime.json");
     }
@@ -3396,7 +3397,7 @@ public partial class datum_greyscale_config_plush_snake : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:258
     public datum_greyscale_config_plush_snake()
     {
-        name = "Plushie Snake";
+        name = Tt.datum_greyscale_config_plush_snake.Text;
         icon_file = Dm.resource("icons/obj/toys/plushes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/plushie_snake.json");
     }
@@ -3409,7 +3410,7 @@ public partial class datum_greyscale_config_plush_spacelizard : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:263
     public datum_greyscale_config_plush_spacelizard()
     {
-        name = "Plushie Space Lizard";
+        name = Tt.datum_greyscale_config_plush_spacelizard.Text;
         icon_file = Dm.resource("icons/obj/toys/plushes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/plushie_spacelizard.json");
     }
@@ -3422,7 +3423,7 @@ public partial class datum_greyscale_config_vape : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:272
     public datum_greyscale_config_vape()
     {
-        name = "Vape";
+        name = Tt.datum_greyscale_config_vape.Text;
         icon_file = Dm.resource("icons/obj/cigarettes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/vape.json");
     }
@@ -3435,7 +3436,7 @@ public partial class datum_greyscale_config_vape_worn : datum_greyscale_config_v
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:277
     public datum_greyscale_config_vape_worn()
     {
-        name = "Vape (Worn)";
+        name = Tt.datum_greyscale_config_vape_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/mask.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/vape_worn.json");
     }
@@ -3448,7 +3449,7 @@ public partial class datum_greyscale_config_vape_open_low : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:282
     public datum_greyscale_config_vape_open_low()
     {
-        name = "Open Vape Low";
+        name = Tt.datum_greyscale_config_vape_open_low.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/vapeopen_low.json");
     }
 }
@@ -3460,7 +3461,7 @@ public partial class datum_greyscale_config_vape_open_med : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:286
     public datum_greyscale_config_vape_open_med()
     {
-        name = "Open Vape Medium";
+        name = Tt.datum_greyscale_config_vape_open_med.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/vapeopen_med.json");
     }
 }
@@ -3472,7 +3473,7 @@ public partial class datum_greyscale_config_vape_open_high : datum_greyscale_con
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:290
     public datum_greyscale_config_vape_open_high()
     {
-        name = "Open Vape High";
+        name = Tt.datum_greyscale_config_vape_open_high.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/vapeopen_high.json");
     }
 }
@@ -3484,7 +3485,7 @@ public partial class datum_greyscale_config_tape : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:298
     public datum_greyscale_config_tape()
     {
-        name = "Tape";
+        name = Tt.datum_greyscale_config_tape.Text;
         icon_file = Dm.resource("icons/obj/tapes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/tape.json");
     }
@@ -3497,7 +3498,7 @@ public partial class datum_greyscale_config_tape_spikes : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:303
     public datum_greyscale_config_tape_spikes()
     {
-        name = "Spiked Tape";
+        name = Tt.datum_greyscale_config_tape_spikes.Text;
         icon_file = Dm.resource("icons/obj/tapes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/tape_spikes.json");
     }
@@ -3510,7 +3511,7 @@ public partial class datum_greyscale_config_tape_piece : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:308
     public datum_greyscale_config_tape_piece()
     {
-        name = "Tape Piece";
+        name = Tt.datum_greyscale_config_tape_piece.Text;
         icon_file = Dm.resource("icons/obj/tapes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/tape_piece.json");
     }
@@ -3523,7 +3524,7 @@ public partial class datum_greyscale_config_tape_piece_spikes : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:313
     public datum_greyscale_config_tape_piece_spikes()
     {
-        name = "Spiked Tape Piece";
+        name = Tt.datum_greyscale_config_tape_piece_spikes.Text;
         icon_file = Dm.resource("icons/obj/tapes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/tape_piece_spikes.json");
     }
@@ -3536,7 +3537,7 @@ public partial class datum_greyscale_config_tape_piece_worn : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:318
     public datum_greyscale_config_tape_piece_worn()
     {
-        name = "Tape Piece (Worn)";
+        name = Tt.datum_greyscale_config_tape_piece_worn.Text;
         icon_file = Dm.resource("icons/obj/tapes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/tape_piece_worn.json");
     }
@@ -3549,7 +3550,7 @@ public partial class datum_greyscale_config_tape_piece_worn_spikes : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:323
     public datum_greyscale_config_tape_piece_worn_spikes()
     {
-        name = "Spiked Tape Piece (Worn)";
+        name = Tt.datum_greyscale_config_tape_piece_worn_spikes.Text;
         icon_file = Dm.resource("icons/obj/tapes.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/tape_piece_spikes_worn.json");
     }
@@ -3562,7 +3563,7 @@ public partial class datum_greyscale_config_circuit : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:332
     public datum_greyscale_config_circuit()
     {
-        name = "Circuit Board";
+        name = Tt.datum_greyscale_config_circuit.Text;
         icon_file = Dm.resource("icons/obj/devices/circuitry_n_data.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/circuit.json");
     }
@@ -3575,7 +3576,7 @@ public partial class datum_greyscale_config_janicart_upgrade : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:337
     public datum_greyscale_config_janicart_upgrade()
     {
-        name = "Janicart Upgrade";
+        name = Tt.datum_greyscale_config_janicart_upgrade.Text;
         icon_file = Dm.resource("icons/obj/service/janicart_upgrade.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/janicart_upgrade.json");
     }
@@ -3599,7 +3600,7 @@ public partial class datum_greyscale_config_flower_simple : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:345
     public datum_greyscale_config_flower_simple()
     {
-        name = "Flower";
+        name = Tt.datum_greyscale_config_flower_simple.Text;
         icon_file = Dm.resource("icons/obj/service/hydroponics/harvest.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/simple_flower.json");
     }
@@ -3612,7 +3613,7 @@ public partial class datum_greyscale_config_flower_simple_worn : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:350
     public datum_greyscale_config_flower_simple_worn()
     {
-        name = "Flower (Worn)";
+        name = Tt.datum_greyscale_config_flower_simple_worn.Text;
         icon_file = Dm.resource("icons/mob/clothing/head/hydroponics.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/simple_flower_worn.json");
     }
@@ -3625,7 +3626,7 @@ public partial class datum_greyscale_config_piggy_bank : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:355
     public datum_greyscale_config_piggy_bank()
     {
-        name = "Piggy Bank";
+        name = Tt.datum_greyscale_config_piggy_bank.Text;
         icon_file = Dm.resource("icons/obj/fluff/general.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/piggy_bank.json");
     }
@@ -3638,7 +3639,7 @@ public partial class datum_greyscale_config_mod_core_soul : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_items.dm:360
     public datum_greyscale_config_mod_core_soul()
     {
-        name = "MOD Soul Core";
+        name = Tt.datum_greyscale_config_mod_core_soul.Text;
         icon_file = Dm.resource("icons/obj/clothing/modsuit/mod_construction.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/mod_core_soul.json");
     }
@@ -3651,7 +3652,7 @@ public partial class datum_greyscale_config_carp : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:6
     public datum_greyscale_config_carp()
     {
-        name = "Space Carp";
+        name = Tt.datum_greyscale_config_carp.Text;
         icon_file = Dm.resource("icons/mob/simple/carp.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/carp.json");
     }
@@ -3664,7 +3665,7 @@ public partial class datum_greyscale_config_carp_disk_mouth : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:26
     public datum_greyscale_config_carp_disk_mouth()
     {
-        name = "Space Carp, Disk in Mouth";
+        name = Tt.datum_greyscale_config_carp_disk_mouth.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/carp_disk_mouth.json");
     }
 }
@@ -3676,7 +3677,7 @@ public partial class datum_greyscale_config_carp_friend : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:11
     public datum_greyscale_config_carp_friend()
     {
-        name = "Friend Carp";
+        name = Tt.datum_greyscale_config_carp_friend.Text;
         icon_file = Dm.resource("icons/mob/simple/carp.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/carp_friend.json");
     }
@@ -3689,7 +3690,7 @@ public partial class datum_greyscale_config_carp_magic : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:16
     public datum_greyscale_config_carp_magic()
     {
-        name = "Magicarp";
+        name = Tt.datum_greyscale_config_carp_magic.Text;
         icon_file = Dm.resource("icons/mob/simple/carp.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/carp_magic.json");
     }
@@ -3702,7 +3703,7 @@ public partial class datum_greyscale_config_carp_mega : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:21
     public datum_greyscale_config_carp_mega()
     {
-        name = "Megacarp";
+        name = Tt.datum_greyscale_config_carp_mega.Text;
         icon_file = Dm.resource("icons/mob/simple/broadMobs.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/carp_mega.json");
     }
@@ -3715,7 +3716,7 @@ public partial class datum_greyscale_config_garden_gnome : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:34
     public datum_greyscale_config_garden_gnome()
     {
-        name = "Garden Gnome";
+        name = Tt.datum_greyscale_config_garden_gnome.Text;
         icon_file = Dm.resource("icons/mob/simple/garden_gnome.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/garden_gnome.json");
     }
@@ -3728,7 +3729,7 @@ public partial class datum_greyscale_config_pony : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:39
     public datum_greyscale_config_pony()
     {
-        name = "Pony";
+        name = Tt.datum_greyscale_config_pony.Text;
         icon_file = Dm.resource("icons/mob/simple/animal.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/pony.json");
     }
@@ -3741,7 +3742,7 @@ public partial class datum_greyscale_config_gutlunch : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_mobs.dm:44
     public datum_greyscale_config_gutlunch()
     {
-        name = "Gutlunch";
+        name = Tt.datum_greyscale_config_gutlunch.Text;
         icon_file = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/gutlunch.json");
     }
@@ -3754,7 +3755,7 @@ public partial class datum_greyscale_config_material_airlock : datum_greyscale_c
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:2
     public datum_greyscale_config_material_airlock()
     {
-        name = "Material Airlock";
+        name = Tt.datum_greyscale_config_material_airlock.Text;
         icon_file = Dm.resource("icons/obj/doors/airlocks/material/material.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/material_airlock.json");
     }
@@ -3767,7 +3768,7 @@ public partial class datum_greyscale_config_big_manipulator : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:7
     public datum_greyscale_config_big_manipulator()
     {
-        name = "Big Manipulator";
+        name = Tt.datum_greyscale_config_big_manipulator.Text;
         icon_file = Dm.resource("icons/obj/machines/big_manipulator_parts/big_manipulator_core.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/big_manipulator.json");
     }
@@ -3780,7 +3781,7 @@ public partial class datum_greyscale_config_bench_solo : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:16
     public datum_greyscale_config_bench_solo()
     {
-        name = "Bench Solo";
+        name = Tt.datum_greyscale_config_bench_solo.Text;
         icon_file = Dm.resource("icons/obj/chairs_wide.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bench_solo.json");
     }
@@ -3793,7 +3794,7 @@ public partial class datum_greyscale_config_bench_middle : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:21
     public datum_greyscale_config_bench_middle()
     {
-        name = "Bench Middle";
+        name = Tt.datum_greyscale_config_bench_middle.Text;
         icon_file = Dm.resource("icons/obj/chairs_wide.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bench_middle.json");
     }
@@ -3806,7 +3807,7 @@ public partial class datum_greyscale_config_bench_left : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:26
     public datum_greyscale_config_bench_left()
     {
-        name = "Bench Left";
+        name = Tt.datum_greyscale_config_bench_left.Text;
         icon_file = Dm.resource("icons/obj/chairs_wide.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bench_left.json");
     }
@@ -3819,7 +3820,7 @@ public partial class datum_greyscale_config_bench_right : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:31
     public datum_greyscale_config_bench_right()
     {
-        name = "Bench Right";
+        name = Tt.datum_greyscale_config_bench_right.Text;
         icon_file = Dm.resource("icons/obj/chairs_wide.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bench_right.json");
     }
@@ -3832,7 +3833,7 @@ public partial class datum_greyscale_config_bench_corner : datum_greyscale_confi
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:36
     public datum_greyscale_config_bench_corner()
     {
-        name = "Bench Corner";
+        name = Tt.datum_greyscale_config_bench_corner.Text;
         icon_file = Dm.resource("icons/obj/chairs_wide.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/bench_corner.json");
     }
@@ -3845,7 +3846,7 @@ public partial class datum_greyscale_config_giftdeliverybox : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:46
     public datum_greyscale_config_giftdeliverybox()
     {
-        name = "Gift Box";
+        name = Tt.datum_greyscale_config_giftdeliverybox.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverybox.json");
     }
@@ -3858,7 +3859,7 @@ public partial class datum_greyscale_config_giftdeliverycloset : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:51
     public datum_greyscale_config_giftdeliverycloset()
     {
-        name = "Gift Closet";
+        name = Tt.datum_greyscale_config_giftdeliverycloset.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverycloset.json");
     }
@@ -3871,7 +3872,7 @@ public partial class datum_greyscale_config_giftdeliverycrate : datum_greyscale_
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:56
     public datum_greyscale_config_giftdeliverycrate()
     {
-        name = "Gift Crate";
+        name = Tt.datum_greyscale_config_giftdeliverycrate.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverycrate.json");
     }
@@ -3884,7 +3885,7 @@ public partial class datum_greyscale_config_giftdeliverypackage5 : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:61
     public datum_greyscale_config_giftdeliverypackage5()
     {
-        name = "Gift Package 5 (Biggest)";
+        name = Tt.datum_greyscale_config_giftdeliverypackage5.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverypackage5.json");
     }
@@ -3897,7 +3898,7 @@ public partial class datum_greyscale_config_giftdeliverypackage4 : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:66
     public datum_greyscale_config_giftdeliverypackage4()
     {
-        name = "Gift Package 4";
+        name = Tt.datum_greyscale_config_giftdeliverypackage4.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverypackage4.json");
     }
@@ -3910,7 +3911,7 @@ public partial class datum_greyscale_config_giftdeliverypackage3 : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:71
     public datum_greyscale_config_giftdeliverypackage3()
     {
-        name = "Gift Package 3";
+        name = Tt.datum_greyscale_config_giftdeliverypackage3.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverypackage3.json");
     }
@@ -3923,7 +3924,7 @@ public partial class datum_greyscale_config_giftdeliverypackage2 : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:76
     public datum_greyscale_config_giftdeliverypackage2()
     {
-        name = "Gift Package 2";
+        name = Tt.datum_greyscale_config_giftdeliverypackage2.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverypackage2.json");
     }
@@ -3936,7 +3937,7 @@ public partial class datum_greyscale_config_giftdeliverypackage1 : datum_greysca
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:81
     public datum_greyscale_config_giftdeliverypackage1()
     {
-        name = "Gift Package 1 (Smallest)";
+        name = Tt.datum_greyscale_config_giftdeliverypackage1.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliverypackage1.json");
     }
@@ -3949,7 +3950,7 @@ public partial class datum_greyscale_config_giftdeliveryfloppy : datum_greyscale
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:86
     public datum_greyscale_config_giftdeliveryfloppy()
     {
-        name = "Gift Floppy Disk Package";
+        name = Tt.datum_greyscale_config_giftdeliveryfloppy.Text;
         icon_file = Dm.resource("icons/obj/storage/wrapping.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/giftdeliveryfloppy.json");
     }
@@ -3962,7 +3963,7 @@ public partial class datum_greyscale_config_wrap_paper : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:91
     public datum_greyscale_config_wrap_paper()
     {
-        name = "Wrapping Paper";
+        name = Tt.datum_greyscale_config_wrap_paper.Text;
         icon_file = Dm.resource("icons/obj/stack_objects.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/wrap_paper.json");
     }
@@ -3975,7 +3976,7 @@ public partial class datum_greyscale_config_canister : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:101
     public datum_greyscale_config_canister()
     {
-        name = "Default Canister";
+        name = Tt.datum_greyscale_config_canister.Text;
         icon_file = Dm.resource("icons/obj/pipes_n_cables/canisters.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/canister_default.json");
     }
@@ -3988,7 +3989,7 @@ public partial class datum_greyscale_config_canister_base : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:106
     public datum_greyscale_config_canister_base()
     {
-        name = "Base Canister Style";
+        name = Tt.datum_greyscale_config_canister_base.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/canister_base.json");
     }
 }
@@ -4000,7 +4001,7 @@ public partial class datum_greyscale_config_canister_post_effects : datum_greysc
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:110
     public datum_greyscale_config_canister_post_effects()
     {
-        name = "Canister Post-Effects";
+        name = Tt.datum_greyscale_config_canister_post_effects.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/canister_post_effects.json");
     }
 }
@@ -4012,7 +4013,7 @@ public partial class datum_greyscale_config_canister_stripe : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:114
     public datum_greyscale_config_canister_stripe()
     {
-        name = "Single Striped Canister";
+        name = Tt.datum_greyscale_config_canister_stripe.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/canister_stripe.json");
     }
 }
@@ -4024,7 +4025,7 @@ public partial class datum_greyscale_config_canister_double_stripe : datum_greys
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:118
     public datum_greyscale_config_canister_double_stripe()
     {
-        name = "Double Striped Canister";
+        name = Tt.datum_greyscale_config_canister_double_stripe.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/canister_double_stripe.json");
     }
 }
@@ -4036,7 +4037,7 @@ public partial class datum_greyscale_config_canister_hazard : datum_greyscale_co
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:122
     public datum_greyscale_config_canister_hazard()
     {
-        name = "Hazard Striped Canister";
+        name = Tt.datum_greyscale_config_canister_hazard.Text;
         json_config = Dm.resource("code/datums/greyscale/json_configs/canister_hazard.json");
     }
 }
@@ -4048,7 +4049,7 @@ public partial class datum_greyscale_config_stationary_canister : datum_greyscal
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:126
     public datum_greyscale_config_stationary_canister()
     {
-        name = "Stationary Canister";
+        name = Tt.datum_greyscale_config_stationary_canister.Text;
         icon_file = Dm.resource("icons/obj/pipes_n_cables/stationary_canisters.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/smooth_canister_stationary.json");
     }
@@ -4061,7 +4062,7 @@ public partial class datum_greyscale_config_stationary_canister_overlays : datum
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:131
     public datum_greyscale_config_stationary_canister_overlays()
     {
-        name = "Stationary Canister";
+        name = Tt.datum_greyscale_config_stationary_canister_overlays.Text;
         icon_file = Dm.resource("icons/obj/pipes_n_cables/stationary_canisters_misc.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/smooth_canister_stationary_overlays.json");
     }
@@ -4074,7 +4075,7 @@ public partial class datum_greyscale_config_meter : datum_greyscale_config
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:137
     public datum_greyscale_config_meter()
     {
-        name = "Meter";
+        name = Tt.datum_greyscale_config_meter.Text;
         icon_file = Dm.resource("icons/obj/pipes_n_cables/meter.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/meter.json");
     }
@@ -4087,7 +4088,7 @@ public partial class datum_greyscale_config_thermomachine : datum_greyscale_conf
     // tg: code/datums/greyscale/config_types/greyscale_configs/greyscale_objects.dm:142
     public datum_greyscale_config_thermomachine()
     {
-        name = "Thermomachine";
+        name = Tt.datum_greyscale_config_thermomachine.Text;
         icon_file = Dm.resource("icons/obj/machines/atmospherics/thermomachine.dmi");
         json_config = Dm.resource("code/datums/greyscale/json_configs/thermomachine.json");
     }

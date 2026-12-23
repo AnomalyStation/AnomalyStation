@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_flora;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,8 +39,8 @@ public partial class obj_structure_flora
     // tg: code/game/objects/structures/flora.dm:2
     public obj_structure_flora()
     {
-        name = "flora";
-        desc = "Some sort of plant.";
+        name = Tt.obj_structure_flora.Text;
+        desc = Tt.obj_structure_flora__desc.Text;
         resistance_flags = 4;
         max_integrity = 100;
         anchored = 1;
@@ -54,8 +55,8 @@ public partial class obj_structure_flora_tree
     // tg: code/game/objects/structures/flora.dm:297
     public obj_structure_flora_tree()
     {
-        name = "tree";
-        desc = "A large tree.";
+        name = Tt.obj_structure_flora_tree.Text;
+        desc = Tt.obj_structure_flora_tree__desc.Text;
         density = 1;
         max_integrity = 150;
         pixel_x = -16;
@@ -81,8 +82,8 @@ public partial class obj_structure_flora_tree_stump
     // tg: code/game/objects/structures/flora.dm:341
     public obj_structure_flora_tree_stump()
     {
-        name = "stump";
-        desc = "This represents our promise to the crew, and the station itself, to cut down as many trees as possible.";
+        name = Tt.obj_structure_flora_tree_stump.Text;
+        desc = Tt.obj_structure_flora_tree_stump__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/pinetrees.dmi");
         icon_state = "tree_stump";
         density = 0;
@@ -98,7 +99,7 @@ public partial class obj_structure_flora_tree_dead : obj_structure_flora_tree
     public obj_structure_flora_tree_dead()
     {
         icon = Dm.resource("icons/obj/fluff/flora/deadtrees.dmi");
-        desc = "A dead tree. How it died, you know not.";
+        desc = Tt.obj_structure_flora_tree_dead__desc.Text;
         icon_state = "tree_1";
         harvest_amount_low = 2;
         harvest_amount_high = 6;
@@ -172,7 +173,7 @@ public partial class obj_structure_flora_tree_jungle
     // tg: code/game/objects/structures/flora.dm:389
     public obj_structure_flora_tree_jungle()
     {
-        desc = "It's seriously hampering your view of the jungle.";
+        desc = Tt.obj_structure_flora_tree_jungle__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/jungletrees.dmi");
         icon_state = "tree1";
         pixel_x = -48;
@@ -319,8 +320,8 @@ public partial class obj_structure_flora_tree_pine
     // tg: code/game/objects/structures/flora.dm:452
     public obj_structure_flora_tree_pine()
     {
-        name = "pine tree";
-        desc = "A coniferous pine tree.";
+        name = Tt.obj_structure_flora_tree_pine.Text;
+        desc = Tt.obj_structure_flora_tree_pine__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/pinetrees.dmi");
         icon_state = "pine_1";
     }
@@ -359,8 +360,8 @@ public partial class obj_structure_flora_tree_pine_xmas : obj_structure_flora_tr
     // tg: code/game/objects/structures/flora.dm:472
     public obj_structure_flora_tree_pine_xmas()
     {
-        name = Dm.text("\\improper Christmas tree");
-        desc = "A wondrous decorated Christmas tree.";
+        name = Tt.obj_structure_flora_tree_pine_xmas.Text;
+        desc = Tt.obj_structure_flora_tree_pine_xmas__desc.Text;
         icon_state = "pine_c";
     }
 }
@@ -373,7 +374,7 @@ public partial class obj_structure_flora_tree_pine_xmas_presentless : obj_struct
     public obj_structure_flora_tree_pine_xmas_presentless()
     {
         icon_state = "pinepresents";
-        desc = "A wondrous decorated Christmas tree. It has presents, though none of them seem to have your name on them.";
+        desc = Tt.obj_structure_flora_tree_pine_xmas_presentless__desc.Text;
     }
 }
 
@@ -388,7 +389,7 @@ public partial class obj_structure_flora_tree_pine_xmas_presents
     public obj_structure_flora_tree_pine_xmas_presents()
     {
         icon_state = "pinepresents";
-        desc = "A wondrous decorated Christmas tree. It has presents!";
+        desc = Tt.obj_structure_flora_tree_pine_xmas_presents__desc.Text;
         resistance_flags = 115;
     }
 }
@@ -400,7 +401,7 @@ public partial class obj_structure_flora_tree_pine_xmas_presents_unlimited : obj
     // tg: code/game/objects/structures/flora.dm:512
     public obj_structure_flora_tree_pine_xmas_presents_unlimited()
     {
-        desc = "A wonderous decorated Christmas tree. It has a seemly endless supply of presents!";
+        desc = Tt.obj_structure_flora_tree_pine_xmas_presents_unlimited__desc.Text;
         unlimited = 1;
     }
 }
@@ -412,8 +413,8 @@ public partial class obj_structure_flora_tree_palm : obj_structure_flora_tree
     // tg: code/game/objects/structures/flora.dm:538
     public obj_structure_flora_tree_palm()
     {
-        name = "palm tree";
-        desc = "A tree straight from the tropics.";
+        name = Tt.obj_structure_flora_tree_palm.Text;
+        desc = Tt.obj_structure_flora_tree_palm__desc.Text;
         icon = Dm.resource("icons/obj/fluff/beach2.dmi");
         icon_state = "palm1";
         pixel_x = 0;
@@ -443,7 +444,7 @@ public partial class obj_structure_flora_coconuts : obj_structure_flora
     public obj_structure_flora_coconuts()
     {
         gender = "plural";
-        name = "coconuts";
+        name = Tt.obj_structure_flora_coconuts.Text;
         icon = Dm.resource("icons/obj/fluff/beach.dmi");
         icon_state = "coconuts";
     }
@@ -456,8 +457,8 @@ public partial class obj_structure_flora_grass
     // tg: code/game/objects/structures/flora.dm:558
     public obj_structure_flora_grass()
     {
-        name = "grass";
-        desc = "A patch of overgrown grass.";
+        name = Tt.obj_structure_flora_grass.Text;
+        desc = Tt.obj_structure_flora_grass__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/snowflora.dmi");
         gender = "plural";
         harvest_with_hands = 1;
@@ -589,8 +590,8 @@ public partial class obj_structure_flora_grass_jungle : obj_structure_flora_gras
     // tg: code/game/objects/structures/flora.dm:617
     public obj_structure_flora_grass_jungle()
     {
-        name = "jungle grass";
-        desc = "Thick alien flora.";
+        name = Tt.obj_structure_flora_grass_jungle.Text;
+        desc = Tt.obj_structure_flora_grass_jungle__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/jungleflora.dmi");
         icon_state = "grassa1";
     }
@@ -714,8 +715,8 @@ public partial class obj_structure_flora_bush : obj_structure_flora
     // tg: code/game/objects/structures/flora.dm:664
     public obj_structure_flora_bush()
     {
-        name = "bush";
-        desc = "Some type of shrubbery. Known for causing considerable economic stress on designers.";
+        name = Tt.obj_structure_flora_bush.Text;
+        desc = Tt.obj_structure_flora_bush__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/ausflora.dmi");
         icon_state = "firstbush_1";
         flora_flags = 1;
@@ -1462,7 +1463,7 @@ public partial class obj_structure_flora_bush_jungle : obj_structure_flora_bush
     // tg: code/game/objects/structures/flora.dm:937
     public obj_structure_flora_bush_jungle()
     {
-        desc = "A wild plant that is found in jungles.";
+        desc = Tt.obj_structure_flora_bush_jungle__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/jungleflora.dmi");
         icon_state = "busha1";
         flora_flags = 1;
@@ -1622,8 +1623,8 @@ public partial class obj_structure_flora_lunar_plant
     // tg: code/game/objects/structures/flora.dm:1001
     public obj_structure_flora_lunar_plant()
     {
-        name = "lunar plant";
-        desc = "This seemingly dead plant is actually quite alive, hibernating until sensing living things.";
+        name = Tt.obj_structure_flora_lunar_plant.Text;
+        desc = Tt.obj_structure_flora_lunar_plant__desc.Text;
         icon_state = "lunar_plant";
         icon = Dm.resource("icons/obj/fluff/flora/xenoflora.dmi");
         density = 0;
@@ -1672,9 +1673,9 @@ public partial class obj_structure_flora_rock
     // tg: code/game/objects/structures/flora.dm:1028
     public obj_structure_flora_rock()
     {
-        name = "large rock";
+        name = Tt.obj_structure_flora_rock.Text;
         icon_state = "basalt1";
-        desc = "A volcanic rock. Pioneers used to ride these babies for miles.";
+        desc = Tt.obj_structure_flora_rock__desc.Text;
         icon = Dm.resource("icons/obj/fluff/flora/rocks.dmi");
         density = 1;
         resistance_flags = 2;
@@ -1732,8 +1733,8 @@ public partial class obj_structure_flora_rock_pile : obj_structure_flora_rock
     // tg: code/game/objects/structures/flora.dm:1060
     public obj_structure_flora_rock_pile()
     {
-        name = "rock pile";
-        desc = "A pile of rocks.";
+        name = Tt.obj_structure_flora_rock_pile.Text;
+        desc = Tt.obj_structure_flora_rock_pile__desc.Text;
         icon_state = "lavarocks1";
         harvest_amount_low = 5;
         harvest_amount_high = 10;
@@ -1909,7 +1910,7 @@ public partial class obj_structure_flora_rock_pile_jungle_large : obj_structure_
     // tg: code/game/objects/structures/flora.dm:1174
     public obj_structure_flora_rock_pile_jungle_large()
     {
-        name = "pile of large rocks";
+        name = Tt.obj_structure_flora_rock_pile_jungle_large.Text;
         icon_state = "rocks1";
         icon = Dm.resource("icons/obj/fluff/flora/largejungleflora.dmi");
         pixel_x = -16;
@@ -1952,7 +1953,7 @@ public partial class obj_structure_flora_rock_pile_icy : obj_structure_flora_roc
     // tg: code/game/objects/structures/flora.dm:1211
     public obj_structure_flora_rock_pile_icy()
     {
-        name = "icy rocks";
+        name = Tt.obj_structure_flora_rock_pile_icy.Text;
         icon_state = "lavarocks1";
         color = "#cce9eb";
     }
@@ -1991,8 +1992,8 @@ public partial class obj_structure_flora_rock_siderite_growth
     // tg: code/game/objects/structures/flora.dm:1111
     public obj_structure_flora_rock_siderite_growth()
     {
-        name = "siderite growth";
-        desc = "A natural stalagmite formed of siderite, with thin pointy strands of dirty metal sticking out of the top.";
+        name = Tt.obj_structure_flora_rock_siderite_growth.Text;
+        desc = Tt.obj_structure_flora_rock_siderite_growth__desc.Text;
         icon_state = "siderite_growth1";
         base_icon_state = "siderite_growth";
         icon = Dm.resource("icons/obj/mining_zones/terrain.dmi");
@@ -2007,8 +2008,8 @@ public partial class obj_structure_flora_rock_volcano
     // tg: code/game/objects/structures/flora.dm:1128
     public obj_structure_flora_rock_volcano()
     {
-        name = "volcanic pore";
-        desc = "A miniature volcano-like rock formed of the lava slowly pouring from it.";
+        name = Tt.obj_structure_flora_rock_volcano.Text;
+        desc = Tt.obj_structure_flora_rock_volcano__desc.Text;
         icon_state = "volcano_1";
         base_icon_state = "volcano";
         harvest_message_med = "You finish mining the pore buildup.";
@@ -2025,7 +2026,7 @@ public partial class obj_structure_flora_rock_icy : obj_structure_flora_rock
     // tg: code/game/objects/structures/flora.dm:1195
     public obj_structure_flora_rock_icy()
     {
-        name = "icy rock";
+        name = Tt.obj_structure_flora_rock_icy.Text;
         icon_state = "basalt1";
         color = "#cce9eb";
     }
@@ -2066,8 +2067,8 @@ public partial class obj_structure_flora_ash
     // tg: code/modules/mining/lavaland/ash_flora.dm:5
     public obj_structure_flora_ash()
     {
-        name = "large mushrooms";
-        desc = "A number of large mushrooms, covered in a faint layer of ash and what can only be spores.";
+        name = Tt.obj_structure_flora_ash.Text;
+        desc = Tt.obj_structure_flora_ash__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/ash_flora.dmi");
         icon_state = "l_mushroom1";
         base_icon_state = "l_mushroom";
@@ -2104,8 +2105,8 @@ public partial class obj_structure_flora_ash_leaf_shroom
     // tg: code/modules/mining/lavaland/ash_flora.dm:46
     public obj_structure_flora_ash_leaf_shroom()
     {
-        name = "leafy mushrooms";
-        desc = "A number of mushrooms, each of which surrounds a greenish sporangium with a number of leaf-like structures.";
+        name = Tt.obj_structure_flora_ash_leaf_shroom.Text;
+        desc = Tt.obj_structure_flora_ash_leaf_shroom__desc.Text;
         icon_state = "s_mushroom1";
         base_icon_state = "s_mushroom";
         harvested_name = "leafless mushrooms";
@@ -2127,8 +2128,8 @@ public partial class obj_structure_flora_ash_cap_shroom
     // tg: code/modules/mining/lavaland/ash_flora.dm:64
     public obj_structure_flora_ash_cap_shroom()
     {
-        name = "tall mushrooms";
-        desc = "Several mushrooms, the larger of which have a ring of conks at the midpoint of their stems.";
+        name = Tt.obj_structure_flora_ash_cap_shroom.Text;
+        desc = Tt.obj_structure_flora_ash_cap_shroom__desc.Text;
         icon_state = "r_mushroom1";
         base_icon_state = "r_mushroom";
         harvested_name = "small mushrooms";
@@ -2150,8 +2151,8 @@ public partial class obj_structure_flora_ash_stem_shroom
     // tg: code/modules/mining/lavaland/ash_flora.dm:82
     public obj_structure_flora_ash_stem_shroom()
     {
-        name = "numerous mushrooms";
-        desc = "A large number of mushrooms, some of which have long, fleshy stems. They're radiating light!";
+        name = Tt.obj_structure_flora_ash_stem_shroom.Text;
+        desc = Tt.obj_structure_flora_ash_stem_shroom__desc.Text;
         icon_state = "t_mushroom1";
         base_icon_state = "t_mushroom";
         light_range = 1.5f;
@@ -2175,8 +2176,8 @@ public partial class obj_structure_flora_ash_cacti
     // tg: code/modules/mining/lavaland/ash_flora.dm:102
     public obj_structure_flora_ash_cacti()
     {
-        name = "fruiting cacti";
-        desc = "Several prickly cacti, brimming with ripe fruit and covered in a thin layer of ash.";
+        name = Tt.obj_structure_flora_ash_cacti.Text;
+        desc = Tt.obj_structure_flora_ash_cacti__desc.Text;
         icon_state = "cactus1";
         base_icon_state = "cactus";
         harvested_name = "cacti";
@@ -2199,8 +2200,8 @@ public partial class obj_structure_flora_ash_seraka
     // tg: code/modules/mining/lavaland/ash_flora.dm:125
     public obj_structure_flora_ash_seraka()
     {
-        name = "seraka mushrooms";
-        desc = "A small cluster of seraka mushrooms. These must have come with the ashlizards.";
+        name = Tt.obj_structure_flora_ash_seraka.Text;
+        desc = Tt.obj_structure_flora_ash_seraka__desc.Text;
         icon_state = "seraka_mushroom1";
         base_icon_state = "seraka_mushroom";
         harvested_name = "harvested seraka mushrooms";
@@ -2224,8 +2225,8 @@ public partial class obj_structure_flora_ash_fireblossom
     // tg: code/modules/mining/lavaland/ash_flora.dm:145
     public obj_structure_flora_ash_fireblossom()
     {
-        name = "fire blossom";
-        desc = "An odd flower that grows commonly near bodies of lava.";
+        name = Tt.obj_structure_flora_ash_fireblossom.Text;
+        desc = Tt.obj_structure_flora_ash_fireblossom__desc.Text;
         icon_state = "fireblossom1";
         base_icon_state = "fireblossom";
         light_range = 2.1f;
@@ -2250,8 +2251,8 @@ public partial class obj_structure_flora_ash_glowgrowth
     // tg: code/modules/mining/lavaland/ash_flora.dm:178
     public obj_structure_flora_ash_glowgrowth()
     {
-        name = "glowgrowth colony";
-        desc = "A colony of bioluminescent fungi growing on a hot air vent, feeding off mineral particulate blowing through it.";
+        name = Tt.obj_structure_flora_ash_glowgrowth.Text;
+        desc = Tt.obj_structure_flora_ash_glowgrowth__desc.Text;
         icon_state = "glowgrowth1";
         base_icon_state = "glowgrowth";
         density = 1;
@@ -2278,8 +2279,8 @@ public partial class obj_structure_flora_ash_chilly
     // tg: code/modules/mining/lavaland/ash_flora.dm:223
     public obj_structure_flora_ash_chilly()
     {
-        name = "springy grassy fruit";
-        desc = "A number of bright, springy blue fruiting plants. They seem to be unconcerned with the hardy, cold environment.";
+        name = Tt.obj_structure_flora_ash_chilly.Text;
+        desc = Tt.obj_structure_flora_ash_chilly__desc.Text;
         icon_state = "chilly_pepper1";
         base_icon_state = "chilly_pepper";
         harvested_name = "springy grass";
@@ -2302,8 +2303,8 @@ public partial class obj_structure_flora_ash_fonarstolbe
     // tg: code/modules/mining/lavaland/ash_flora.dm:242
     public obj_structure_flora_ash_fonarstolbe()
     {
-        name = "fonarstolbe fruit";
-        desc = "A chemotrophic, insignificantly bioluminescent plant dubbed fonarstolbe by spinward scientists. They can survive for weeks in environments and presures lethal to most other plants, as long as they are well rooted..";
+        name = Tt.obj_structure_flora_ash_fonarstolbe.Text;
+        desc = Tt.obj_structure_flora_ash_fonarstolbe__desc.Text;
         icon_state = "lamppostfruit1";
         base_icon_state = "lamppostfruit";
         light_range = 1.5f;
@@ -2326,8 +2327,8 @@ public partial class obj_structure_flora_ash_vahrezjia
     // tg: code/modules/mining/lavaland/ash_flora.dm:261
     public obj_structure_flora_ash_vahrezjia()
     {
-        name = "vahrezjia flowers";
-        desc = "Bright blue stalks emerging from purple flowery pods. Apparently they can drive animals aggresive. They definetly sped up huskies and bears shipped in here by Spinward colonizers going feral. Quite unlikely they were the direct reason, though.";
+        name = Tt.obj_structure_flora_ash_vahrezjia.Text;
+        desc = Tt.obj_structure_flora_ash_vahrezjia__desc.Text;
         icon_state = "flowerpod1";
         base_icon_state = "flowerpod";
         harvested_name = "vahrezjia pods";
@@ -2348,8 +2349,8 @@ public partial class obj_structure_flora_ash_podsneyzka
     // tg: code/modules/mining/lavaland/ash_flora.dm:278
     public obj_structure_flora_ash_podsneyzka()
     {
-        name = "podsneyzka flower";
-        desc = "A bunch of flowering podsneyzkas. These flowers are known to taste quite like meat, and have quite similiar chemical composition to it. Better not to think about it, perhaps.";
+        name = Tt.obj_structure_flora_ash_podsneyzka.Text;
+        desc = Tt.obj_structure_flora_ash_podsneyzka__desc.Text;
         icon_state = "flower1";
         base_icon_state = "flower";
         harvested_name = "podsneyzka stems";
@@ -2370,8 +2371,8 @@ public partial class obj_structure_flora_ash_inozhakust
     // tg: code/modules/mining/lavaland/ash_flora.dm:295
     public obj_structure_flora_ash_inozhakust()
     {
-        name = "inozhakust";
-        desc = "A plant looking like roots growing into the sky, covered in mushy, wet, oily vines. They squelch and break apart when touched. You'll have to gather them as a paste.";
+        name = Tt.obj_structure_flora_ash_inozhakust.Text;
+        desc = Tt.obj_structure_flora_ash_inozhakust__desc.Text;
         icon_state = "shrub1";
         base_icon_state = "shrub";
         harvested_name = "inozhakust";
@@ -2392,8 +2393,8 @@ public partial class obj_structure_flora_ash_plasma_flower
     // tg: code/modules/mining/lavaland/ash_flora.dm:312
     public obj_structure_flora_ash_plasma_flower()
     {
-        name = "plasma flower";
-        desc = "A bunch of vines surrounding a clustered bunch of plasma flowers. Researches still are trying to wrap their heads around these ones.";
+        name = Tt.obj_structure_flora_ash_plasma_flower.Text;
+        desc = Tt.obj_structure_flora_ash_plasma_flower__desc.Text;
         icon_state = "plasma_flower1";
         base_icon_state = "plasma_flower";
         light_range = 2.1f;
@@ -2418,8 +2419,8 @@ public partial class obj_structure_flora_ash_drake_beet
     // tg: code/modules/mining/lavaland/ash_flora.dm:345
     public obj_structure_flora_ash_drake_beet()
     {
-        name = "drake beet";
-        desc = "An mutated beet. It seems to have adapted to local ecosystems by vaguely mimicking the appearance of a drake. Unsure how that helps, but its probably still tasty.";
+        name = Tt.obj_structure_flora_ash_drake_beet.Text;
+        desc = Tt.obj_structure_flora_ash_drake_beet__desc.Text;
         icon_state = "drakebeet1";
         base_icon_state = "drakebeet";
         harvested_name = "young drake beet";

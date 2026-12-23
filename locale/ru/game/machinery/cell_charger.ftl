@@ -1,7 +1,7 @@
 # machine draft
 theres-in-the-charger = В зарядном устройстве { $a1 }.
 # machine draft
-text = \a { $a1 }
+text = { $a1 }
 # machine draft
 no-cell = нет батареи
 # machine draft

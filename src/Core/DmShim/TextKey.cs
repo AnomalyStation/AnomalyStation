@@ -65,16 +65,24 @@ public sealed class TextKey
         return DmTextRender.Template(Template, args);
     }
 
+    /// <summary>The English text of a key that takes no arguments, rendered once (a type's name or description).</summary>
+    public string Text => Render([]);
+
     /// <summary>
-    /// Every key of the generated classes in <paramref name="assembly"/>, by <see cref="Hash"/>: what a client needs
-    /// to find the text a server named. Reads every group's file, so a caller keeps the result.
+    /// The English text as a player sees it, without the marks of <c>\improper</c> and <c>\proper</c>; null for a text
+    /// that takes arguments.
     /// </summary>
-    public static Dictionary<ulong, TextKey> All(Assembly assembly)
+    public string Shown => Template.Replace("\\[", "").Contains('[') ? null : DmTextRender.StripMarkers(Text);
+
+    /// <summary>
+    /// Every key of the given generated classes (<c>TextKeyClasses.All</c> lists an assembly's), by <see cref="Hash"/>:
+    /// what a client needs to find the text a server named. Reads every group's file, so a caller keeps the result.
+    /// </summary>
+    public static Dictionary<ulong, TextKey> All(IEnumerable<Type> groups)
     {
         var all = new Dictionary<ulong, TextKey>();
-        foreach (Type type in assembly.GetTypes())
+        foreach (Type type in groups)
         {
-            if (!type.IsAbstract || !type.IsSealed || type.Namespace == null || !type.Namespace.EndsWith(".Texts", StringComparison.Ordinal)) continue;
             foreach (FieldInfo field in type.GetFields(BindingFlags.Public | BindingFlags.Static))
                 if (field.FieldType == typeof(TextKey) && field.GetValue(null) is TextKey key) all[key.Hash] = key;
         }
@@ -152,7 +160,7 @@ public sealed class TextGroup
     {
         var texts = new Dictionary<string, (string, int[])>(StringComparer.Ordinal);
         Resource resource = LinguiniParser.FromFragment(ftl).Parse();
-        foreach (var error in resource.Errors) problems?.Add(error.ToString());
+        foreach (var error in resource.Errors) problems?.Add($"line {error.Row}: {error.Message}");
         var sb = new StringBuilder();
         var order = new List<int>();
         foreach (IEntry entry in resource.Entries)

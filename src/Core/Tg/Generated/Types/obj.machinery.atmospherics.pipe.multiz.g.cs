@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_atmospherics_pipe_multiz;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,8 +20,8 @@ public partial class obj_machinery_atmospherics_pipe_multiz
     // tg: code/modules/atmospherics/machinery/pipes/multiz.dm:3
     public obj_machinery_atmospherics_pipe_multiz()
     {
-        name = "multi deck pipe adapter";
-        desc = "An adapter which allows pipes to connect to other pipenets on different decks.";
+        name = Tt.obj_machinery_atmospherics_pipe_multiz.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_multiz__desc.Text;
         icon_state = "adapter-3";
         icon = Dm.resource("icons/obj/pipes_n_cables/multiz.dmi");
         dir = 2;
@@ -1353,7 +1354,7 @@ public partial class obj_machinery_atmospherics_pipe_multiz_scrubbers : obj_mach
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_multiz_scrubbers.Text;
     }
 }
 
@@ -1485,7 +1486,7 @@ public partial class obj_machinery_atmospherics_pipe_multiz_supply : obj_machine
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_multiz_supply.Text;
     }
 }
 

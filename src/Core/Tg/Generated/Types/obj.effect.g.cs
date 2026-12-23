@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_effect_overlay
     // tg: code/game/objects/effects/overlays.dm:2
     public obj_effect_overlay()
     {
-        name = "overlay";
+        name = Tt.obj_effect_overlay.Text;
     }
 }
 
@@ -57,7 +58,7 @@ public partial class obj_effect_overlay_camera_static : obj_effect_overlay
     // tg: code/controllers/subsystem/cameras.dm:324
     public obj_effect_overlay_camera_static()
     {
-        name = "static";
+        name = Tt.obj_effect_overlay_camera_static.Text;
         icon = null;
         icon_state = null;
         anchored = 1;
@@ -112,7 +113,7 @@ public partial class obj_effect_overlay_vis_hitsplat
     // tg: code/datums/components/hitsplat.dm:104
     public obj_effect_overlay_vis_hitsplat()
     {
-        name = "hitsplat";
+        name = Tt.obj_effect_overlay_vis_hitsplat.Text;
         icon = Dm.resource("icons/effects/hitsplats.dmi");
         icon_state = "hitsplat_default";
         base_icon_state = "hitsplat";
@@ -208,7 +209,7 @@ public partial class obj_effect_overlay_holoray
     // tg: code/game/machinery/hologram.dm:957
     public obj_effect_overlay_holoray()
     {
-        name = "holoray";
+        name = Tt.obj_effect_overlay_holoray.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "holoray";
         layer = 5;
@@ -249,7 +250,7 @@ public partial class obj_effect_overlay_beam : obj_effect_overlay
     // tg: code/game/objects/effects/overlays.dm:11
     public obj_effect_overlay_beam()
     {
-        name = "beam";
+        name = Tt.obj_effect_overlay_beam.Text;
         icon = Dm.resource("icons/effects/beam.dmi");
         icon_state = "b_beam";
     }
@@ -263,7 +264,7 @@ public partial class obj_effect_overlay_sparkles : obj_effect_overlay
     public obj_effect_overlay_sparkles()
     {
         gender = "plural";
-        name = "sparkles";
+        name = Tt.obj_effect_overlay_sparkles.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shieldsparkles";
         anchored = 1;
@@ -277,8 +278,8 @@ public partial class obj_effect_overlay_thermite : obj_effect_overlay
     // tg: code/game/objects/effects/overlays.dm:28
     public obj_effect_overlay_thermite()
     {
-        name = "thermite";
-        desc = "Looks hot.";
+        name = Tt.obj_effect_overlay_thermite.Text;
+        desc = Tt.obj_effect_overlay_thermite__desc.Text;
         icon = Dm.resource("icons/effects/fire.dmi");
         icon_state = "medium";
         anchored = 1;
@@ -295,7 +296,7 @@ public partial class obj_effect_overlay_atmos_excited : obj_effect_overlay
     // tg: code/game/objects/effects/overlays.dm:47
     public obj_effect_overlay_atmos_excited()
     {
-        name = "excited group";
+        name = Tt.obj_effect_overlay_atmos_excited.Text;
         icon = null;
         icon_state = null;
         anchored = 1;
@@ -413,7 +414,7 @@ public partial class obj_effect_overlay_vis_effect_snail
     // tg: code/modules/hydroponics/snail_overlay.dm:5
     public obj_effect_overlay_vis_effect_snail()
     {
-        name = "snail";
+        name = Tt.obj_effect_overlay_vis_effect_snail.Text;
         vis_flags = 16;
         icon = Dm.resource("icons/obj/service/hydroponics/equipment.dmi");
         icon_state = "snail_hydrotray";
@@ -427,7 +428,7 @@ public partial class obj_effect_overlay_blood_wisp : obj_effect_overlay
     // tg: code/modules/mining/lavaland/cain_and_abel/dagger_effects.dm:21
     public obj_effect_overlay_blood_wisp()
     {
-        name = "Blood Wisp";
+        name = Tt.obj_effect_overlay_blood_wisp.Text;
         mouse_opacity = 0;
         anchored = 1;
         vis_flags = 16;
@@ -478,7 +479,7 @@ public partial class obj_effect_overlay_ai_detect_hud : obj_effect_overlay
     // tg: code/modules/mob/living/silicon/ai/freelook/eye.dm:227
     public obj_effect_overlay_ai_detect_hud()
     {
-        name = "";
+        name = Tt.obj_effect_overlay_ai_detect_hud.Text;
         mouse_opacity = 0;
         icon = Dm.resource("icons/effects/alphacolors.dmi");
         icon_state = "";
@@ -535,7 +536,7 @@ public partial class obj_effect_statclick
     // tg: code/controllers/admin.dm:3
     public obj_effect_statclick()
     {
-        name = "Initializing...";
+        name = Tt.obj_effect_statclick.Text;
         blocks_emissive = 2;
     }
 }
@@ -576,7 +577,7 @@ public partial class obj_effect_statclick_sdql2_vv_all
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1228
     public obj_effect_statclick_sdql2_vv_all()
     {
-        name = "VIEW VARIABLES";
+        name = Tt.obj_effect_statclick_sdql2_vv_all.Text;
     }
 }
 
@@ -611,7 +612,7 @@ public partial class obj_effect_ebeam_reacting_fire
     // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:186
     public obj_effect_ebeam_reacting_fire()
     {
-        name = "fire beam";
+        name = Tt.obj_effect_ebeam_reacting_fire.Text;
     }
 }
 
@@ -622,7 +623,7 @@ public partial class obj_effect_ebeam_reacting_infrared : obj_effect_ebeam_react
     // tg: code/modules/assembly/infrared.dm:298
     public obj_effect_ebeam_reacting_infrared()
     {
-        name = "infrared beam";
+        name = Tt.obj_effect_ebeam_reacting_infrared.Text;
         alpha = 175;
     }
 }
@@ -634,7 +635,7 @@ public partial class obj_effect_ebeam_reacting_electrodes : obj_effect_ebeam_rea
     // tg: code/modules/projectiles/projectile/energy/stun.dm:390
     public obj_effect_ebeam_reacting_electrodes()
     {
-        name = "electrodes";
+        name = Tt.obj_effect_ebeam_reacting_electrodes.Text;
         light_system = 2;
         light_on = 1;
         light_color = "#FFFF00";
@@ -661,9 +662,9 @@ public partial class obj_effect_ebeam_plasma_fist : obj_effect_ebeam
     // tg: code/datums/martial/plasma_fist.dm:200
     public obj_effect_ebeam_plasma_fist()
     {
-        name = "plasma";
+        name = Tt.obj_effect_ebeam_plasma_fist.Text;
         mouse_opacity = 1;
-        desc = "Flowing energy.";
+        desc = Tt.obj_effect_ebeam_plasma_fist__desc.Text;
     }
 }
 
@@ -678,7 +679,7 @@ public partial class obj_effect_ebeam_blood : obj_effect_ebeam
     // tg: code/modules/antagonists/cult/cult_items.dm:1084
     public obj_effect_ebeam_blood()
     {
-        name = "blood beam";
+        name = Tt.obj_effect_ebeam_blood.Text;
     }
 }
 
@@ -689,7 +690,7 @@ public partial class obj_effect_ebeam_cosmic : obj_effect_ebeam
     // tg: code/modules/antagonists/heretic/magic/star_touch.dm:134
     public obj_effect_ebeam_cosmic()
     {
-        name = "cosmic beam";
+        name = Tt.obj_effect_ebeam_cosmic.Text;
     }
 }
 
@@ -700,7 +701,7 @@ public partial class obj_effect_ebeam_chain : obj_effect_ebeam
     // tg: code/modules/mob/living/basic/guardian/guardian_types/lightning.dm:93
     public obj_effect_ebeam_chain()
     {
-        name = "lightning chain";
+        name = Tt.obj_effect_ebeam_chain.Text;
         layer = 3.8f;
     }
 }
@@ -727,9 +728,9 @@ public partial class obj_effect_ebeam_vine
     // tg: code/modules/mob/living/basic/jungle/venus_human_trap.dm:97
     public obj_effect_ebeam_vine()
     {
-        name = "thick vine";
+        name = Tt.obj_effect_ebeam_vine.Text;
         mouse_opacity = 1;
-        desc = "A thick vine, painful to the touch.";
+        desc = Tt.obj_effect_ebeam_vine__desc.Text;
     }
 }
 
@@ -740,7 +741,7 @@ public partial class obj_effect_ebeam_goliath : obj_effect_ebeam
     // tg: code/modules/mob/living/basic/lavaland/goliath/tentacle.dm:240
     public obj_effect_ebeam_goliath()
     {
-        name = "goliath tentacle";
+        name = Tt.obj_effect_ebeam_goliath.Text;
         mouse_opacity = 1;
     }
 }
@@ -752,7 +753,7 @@ public partial class obj_effect_ebeam_medical : obj_effect_ebeam
     // tg: code/modules/projectiles/guns/special/medbeam.dm:133
     public obj_effect_ebeam_medical()
     {
-        name = "medical beam";
+        name = Tt.obj_effect_ebeam_medical.Text;
     }
 }
 
@@ -763,7 +764,7 @@ public partial class obj_effect_ebeam_electrodes_nozap : obj_effect_ebeam
     // tg: code/modules/projectiles/projectile/energy/stun.dm:386
     public obj_effect_ebeam_electrodes_nozap()
     {
-        name = "electrodes";
+        name = Tt.obj_effect_ebeam_electrodes_nozap.Text;
         alpha = 192;
     }
 }
@@ -775,7 +776,7 @@ public partial class obj_effect_ebeam_curse_arm : obj_effect_ebeam
     // tg: code/modules/projectiles/projectile/special/curse.dm:2
     public obj_effect_ebeam_curse_arm()
     {
-        name = "curse arm";
+        name = Tt.obj_effect_ebeam_curse_arm.Text;
     }
 }
 
@@ -809,8 +810,8 @@ public partial class obj_effect_client_image_holder_stalker_phantom : obj_effect
     // tg: code/datums/brain_damage/magic.dm:138
     public obj_effect_client_image_holder_stalker_phantom()
     {
-        name = "???";
-        desc = "It's coming closer...";
+        name = Tt.obj_effect_client_image_holder_stalker_phantom.Text;
+        desc = Tt.obj_effect_client_image_holder_stalker_phantom__desc.Text;
         image_icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         image_state = "curseblob";
     }
@@ -837,8 +838,8 @@ public partial class obj_effect_client_image_holder_bluespace_stream
     // tg: code/datums/brain_damage/special.dm:102
     public obj_effect_client_image_holder_bluespace_stream()
     {
-        name = "bluespace stream";
-        desc = "You see a hidden pathway through bluespace...";
+        name = Tt.obj_effect_client_image_holder_bluespace_stream.Text;
+        desc = Tt.obj_effect_client_image_holder_bluespace_stream__desc.Text;
         image_icon = Dm.resource("icons/effects/effects.dmi");
         image_state = "bluestream";
         image_layer = 4.1f;
@@ -852,8 +853,8 @@ public partial class obj_effect_client_image_holder_securitron
     // tg: code/datums/brain_damage/special.dm:418
     public obj_effect_client_image_holder_securitron()
     {
-        name = "Securitron";
-        desc = "The LAW is coming.";
+        name = Tt.obj_effect_client_image_holder_securitron.Text;
+        desc = Tt.obj_effect_client_image_holder_securitron__desc.Text;
         image_icon = Dm.resource("icons/mob/silicon/aibots.dmi");
         image_state = "secbot-c";
     }
@@ -866,7 +867,7 @@ public partial class obj_effect_client_image_holder_supplypod_selector : obj_eff
     // tg: code/modules/cargo/centcom_podlauncher.dm:866
     public obj_effect_client_image_holder_supplypod_selector()
     {
-        name = "Supply Selector (Only you can see this)";
+        name = Tt.obj_effect_client_image_holder_supplypod_selector.Text;
         image_icon = Dm.resource("icons/obj/supplypods_32x32.dmi");
         image_state = "selector";
         image_layer = 5;
@@ -883,7 +884,7 @@ public partial class obj_effect_client_image_holder_dropoff_location : obj_effec
     // tg: code/modules/cargo/centcom_podlauncher.dm:875
     public obj_effect_client_image_holder_dropoff_location()
     {
-        name = "Dropoff Location (Only you can see this)";
+        name = Tt.obj_effect_client_image_holder_dropoff_location.Text;
         image_icon = Dm.resource("icons/obj/supplypods_32x32.dmi");
         image_state = "dropoff_indicator";
         image_layer = 5;
@@ -929,7 +930,7 @@ public partial class obj_effect_client_image_holder_hallucination_bubblegum : ob
     // tg: code/modules/hallucination/bubblegum_attack.dm:99
     public obj_effect_client_image_holder_hallucination_bubblegum()
     {
-        name = "Bubblegum";
+        name = Tt.obj_effect_client_image_holder_hallucination_bubblegum.Text;
         image_icon = Dm.resource("icons/mob/simple/lavaland/96x96megafauna.dmi");
         image_state = "bubblegum";
         image_pixel_x = -32;
@@ -955,7 +956,7 @@ public partial class obj_effect_client_image_holder_hallucination_danger_lava
     // tg: code/modules/hallucination/hazard.dm:60
     public obj_effect_client_image_holder_hallucination_danger_lava()
     {
-        name = "lava";
+        name = Tt.obj_effect_client_image_holder_hallucination_danger_lava.Text;
         image_icon = Dm.resource("icons/turf/floors/lava.dmi");
     }
 }
@@ -967,7 +968,7 @@ public partial class obj_effect_client_image_holder_hallucination_danger_chasm
     // tg: code/modules/hallucination/hazard.dm:73
     public obj_effect_client_image_holder_hallucination_danger_chasm()
     {
-        name = "chasm";
+        name = Tt.obj_effect_client_image_holder_hallucination_danger_chasm.Text;
         image_icon = Dm.resource("icons/turf/floors/chasms.dmi");
     }
 }
@@ -979,7 +980,7 @@ public partial class obj_effect_client_image_holder_hallucination_danger_anomaly
     // tg: code/modules/hallucination/hazard.dm:89
     public obj_effect_client_image_holder_hallucination_danger_anomaly()
     {
-        name = "flux wave anomaly";
+        name = Tt.obj_effect_client_image_holder_hallucination_danger_anomaly.Text;
         image_icon = Dm.resource("icons/effects/anomalies.dmi");
         image_state = "flux";
         image_layer = 3.01f;
@@ -995,8 +996,8 @@ public partial class obj_effect_client_image_holder_hallucination_your_mother
     {
         gender = "female";
         image_icon = Dm.resource("icons/mob/simple/simple_human.dmi");
-        name = "Your mother";
-        desc = "She is not happy.";
+        name = Tt.obj_effect_client_image_holder_hallucination_your_mother.Text;
+        desc = Tt.obj_effect_client_image_holder_hallucination_your_mother__desc.Text;
         image_state = "";
     }
 }
@@ -1046,8 +1047,8 @@ public partial class obj_effect_abstract_sync_holder
     // tg: code/game/objects/items/devices/desynchronizer.dm:76
     public obj_effect_abstract_sync_holder()
     {
-        name = "desyncronized pocket";
-        desc = "A pocket in spacetime, keeping the user a fraction of a second in the future.";
+        name = Tt.obj_effect_abstract_sync_holder.Text;
+        desc = Tt.obj_effect_abstract_sync_holder__desc.Text;
         icon = null;
         icon_state = null;
         alpha = 0;
@@ -1065,8 +1066,8 @@ public partial class obj_effect_abstract_sync_holder_veil : obj_effect_abstract_
     // tg: code/datums/brain_damage/special.dm:362
     public obj_effect_abstract_sync_holder_veil()
     {
-        name = "non-existence";
-        desc = "Existence is just a state of mind.";
+        name = Tt.obj_effect_abstract_sync_holder_veil.Text;
+        desc = Tt.obj_effect_abstract_sync_holder_veil__desc.Text;
     }
 }
 
@@ -1077,8 +1078,8 @@ public partial class obj_effect_abstract_chasm_storage
     // tg: code/datums/components/chasm.dm:264
     public obj_effect_abstract_chasm_storage()
     {
-        name = "chasm depths";
-        desc = "The bottom of a hole. You shouldn't be able to interact with this.";
+        name = Tt.obj_effect_abstract_chasm_storage.Text;
+        desc = Tt.obj_effect_abstract_chasm_storage__desc.Text;
         anchored = 1;
         mouse_opacity = 0;
     }
@@ -1128,7 +1129,7 @@ public partial class obj_effect_abstract_crusher_mark : obj_effect_abstract
     // tg: code/datums/status_effects/debuffs/debuffs.dm:514
     public obj_effect_abstract_crusher_mark()
     {
-        name = "Crusher mark underlay";
+        name = Tt.obj_effect_abstract_crusher_mark.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shield";
         appearance_flags = 835;
@@ -1213,7 +1214,7 @@ public partial class obj_effect_abstract_info : obj_effect_abstract
     // tg: code/game/objects/effects/info.dm:3
     public obj_effect_abstract_info()
     {
-        name = "info";
+        name = Tt.obj_effect_abstract_info.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "info";
     }
@@ -1226,7 +1227,7 @@ public partial class obj_effect_abstract_marker
     // tg: code/game/objects/effects/misc.dm:77
     public obj_effect_abstract_marker()
     {
-        name = "marker";
+        name = Tt.obj_effect_abstract_marker.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         anchored = 1;
         icon_state = "wave3";
@@ -1242,7 +1243,7 @@ public partial class obj_effect_abstract_marker_at : obj_effect_abstract_marker
     // tg: code/game/objects/effects/misc.dm:93
     public obj_effect_abstract_marker_at()
     {
-        name = "active turf marker";
+        name = Tt.obj_effect_abstract_marker_at.Text;
     }
 }
 
@@ -1253,7 +1254,7 @@ public partial class obj_effect_abstract_marker_intercom : obj_effect_abstract_m
     // tg: code/game/objects/effects/misc.dm:96
     public obj_effect_abstract_marker_intercom()
     {
-        name = "intercom range marker";
+        name = Tt.obj_effect_abstract_marker_intercom.Text;
         color = "#FFFF00";
     }
 }
@@ -1267,7 +1268,7 @@ public partial class obj_effect_abstract_marker_powernet : obj_effect_abstract_m
     // tg: code/game/objects/effects/misc.dm:100
     public obj_effect_abstract_marker_powernet()
     {
-        name = "powernet run marker";
+        name = Tt.obj_effect_abstract_marker_powernet.Text;
     }
 }
 
@@ -1292,8 +1293,8 @@ public partial class obj_effect_abstract_particle_holder
     // tg: code/game/objects/effects/particle_holder.dm:4
     public obj_effect_abstract_particle_holder()
     {
-        name = "particle holder";
-        desc = "How are you reading this? Please make a bug report :)";
+        name = Tt.obj_effect_abstract_particle_holder.Text;
+        desc = Tt.obj_effect_abstract_particle_holder__desc.Text;
         appearance_flags = 867;
         vis_flags = 16;
         layer = 4.7f;
@@ -1311,8 +1312,8 @@ public partial class obj_effect_abstract_shared_particle_holder
     // tg: code/game/objects/effects/shared_particle_holder.dm:8
     public obj_effect_abstract_shared_particle_holder()
     {
-        name = "shared particle holder";
-        desc = "How are you reading this? Please make a bug report :)";
+        name = Tt.obj_effect_abstract_shared_particle_holder.Text;
+        desc = Tt.obj_effect_abstract_shared_particle_holder__desc.Text;
         appearance_flags = 867;
         vis_flags = 16;
         layer = 4.7f;
@@ -1359,8 +1360,8 @@ public partial class obj_effect_abstract_mystery_box_item
     // tg: code/game/objects/structures/mystery_box.dm:307
     public obj_effect_abstract_mystery_box_item()
     {
-        name = "???";
-        desc = "Who knows what it'll be??";
+        name = Tt.obj_effect_abstract_mystery_box_item.Text;
+        desc = Tt.obj_effect_abstract_mystery_box_item__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "revolver";
         pixel_z = -4;
@@ -1454,8 +1455,8 @@ public partial class obj_effect_abstract_surveillance_snare
     // tg: code/modules/mob/living/basic/guardian/guardian_types/ranged.dm:166
     public obj_effect_abstract_surveillance_snare()
     {
-        name = "surveillance snare";
-        desc = "This thing is invisible, how are you examining it?";
+        name = Tt.obj_effect_abstract_surveillance_snare.Text;
+        desc = Tt.obj_effect_abstract_surveillance_snare__desc.Text;
         invisibility = 101;
     }
 }
@@ -1552,8 +1553,8 @@ public partial class obj_effect_abstract_ripple
     // tg: code/modules/shuttle/misc/ripple.dm:2
     public obj_effect_abstract_ripple()
     {
-        name = "hyperspace ripple";
-        desc = "Something is coming through hyperspace, you can see the visual disturbances. It's probably best not to be on top of these when whatever is tunneling comes through.";
+        name = Tt.obj_effect_abstract_ripple.Text;
+        desc = Tt.obj_effect_abstract_ripple__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "medi_holo";
         anchored = 1;
@@ -1571,7 +1572,7 @@ public partial class obj_effect_abstract_eyelid_effect
     // tg: code/modules/surgery/organs/internal/eyes/_eyes.dm:569
     public obj_effect_abstract_eyelid_effect()
     {
-        name = "eyelid";
+        name = Tt.obj_effect_abstract_eyelid_effect.Text;
         icon = Dm.resource("icons/mob/human/human_eyes.dmi");
         layer = -21;
         vis_flags = 52;
@@ -1590,8 +1591,8 @@ public partial class obj_effect_abstract_elevator_music_zone
     // tg: code/modules/transport/elevator/elev_music_zone.dm:4
     public obj_effect_abstract_elevator_music_zone()
     {
-        name = "elevator music speaker";
-        desc = "You can't see this because it's mounted on the roof of the elevator.";
+        name = Tt.obj_effect_abstract_elevator_music_zone.Text;
+        desc = Tt.obj_effect_abstract_elevator_music_zone__desc.Text;
         anchored = 1;
         invisibility = 100;
         icon = Dm.resource("icons/obj/art/musician.dmi");
@@ -1635,7 +1636,7 @@ public partial class obj_effect_dummy_phased_mob
     // tg: code/game/objects/effects/phased_mob.dm:2
     public obj_effect_dummy_phased_mob()
     {
-        name = "ethereal form";
+        name = Tt.obj_effect_dummy_phased_mob.Text;
         anchored = 1;
         flags_1 = 128;
         resistance_flags = 307;
@@ -1687,7 +1688,7 @@ public partial class obj_effect_dummy_phased_mob_mirror_walk
     // tg: code/modules/antagonists/heretic/magic/mirror_walk.dm:159
     public obj_effect_dummy_phased_mob_mirror_walk()
     {
-        name = "reflection";
+        name = Tt.obj_effect_dummy_phased_mob_mirror_walk.Text;
     }
 }
 
@@ -1738,7 +1739,7 @@ public partial class obj_effect_dummy_phased_mob_chrono : obj_effect_dummy_phase
     // tg: code/modules/mod/modules/modules_timeline.dm:199
     public obj_effect_dummy_phased_mob_chrono()
     {
-        name = "reality static";
+        name = Tt.obj_effect_dummy_phased_mob_chrono.Text;
         verb_say = "echoes";
     }
 }
@@ -1766,7 +1767,7 @@ public partial class obj_effect_dummy_phased_mob_shadow
     // tg: code/modules/spells/spell_types/jaunt/shadow_walk.dm:55
     public obj_effect_dummy_phased_mob_shadow()
     {
-        name = "shadows";
+        name = Tt.obj_effect_dummy_phased_mob_shadow.Text;
         phased_mob_icon_state = "purple_laser";
     }
 }
@@ -1778,8 +1779,8 @@ public partial class obj_effect_dummy_lighting_obj
     // tg: code/game/objects/effects/lighting.dm:8
     public obj_effect_dummy_lighting_obj()
     {
-        name = "lighting";
-        desc = "Tell a coder if you're seeing this.";
+        name = Tt.obj_effect_dummy_lighting_obj.Text;
+        desc = Tt.obj_effect_dummy_lighting_obj__desc.Text;
         icon_state = "nothing";
         light_system = 2;
         light_range = 1.4f;
@@ -1796,7 +1797,7 @@ public partial class obj_effect_dummy_lighting_obj_moblight
     // tg: code/game/objects/effects/lighting.dm:29
     public obj_effect_dummy_lighting_obj_moblight()
     {
-        name = "mob lighting";
+        name = Tt.obj_effect_dummy_lighting_obj_moblight.Text;
     }
 }
 
@@ -1807,7 +1808,7 @@ public partial class obj_effect_dummy_lighting_obj_moblight_fire : obj_effect_du
     // tg: code/game/objects/effects/lighting.dm:37
     public obj_effect_dummy_lighting_obj_moblight_fire()
     {
-        name = "mob fire lighting";
+        name = Tt.obj_effect_dummy_lighting_obj_moblight_fire.Text;
         light_color = "#FAA019";
         light_range = 3;
         light_power = 2;
@@ -1821,7 +1822,7 @@ public partial class obj_effect_dummy_lighting_obj_moblight_species : obj_effect
     // tg: code/game/objects/effects/lighting.dm:43
     public obj_effect_dummy_lighting_obj_moblight_species()
     {
-        name = "species lighting";
+        name = Tt.obj_effect_dummy_lighting_obj_moblight_species.Text;
     }
 }
 
@@ -1835,8 +1836,8 @@ public partial class obj_effect_dummy_chameleon
     // tg: code/game/objects/items/devices/chameleonproj.dm:120
     public obj_effect_dummy_chameleon()
     {
-        name = "";
-        desc = "";
+        name = Tt.obj_effect_dummy_chameleon.Text;
+        desc = Tt.obj_effect_dummy_chameleon__desc.Text;
         density = 0;
     }
 }
@@ -1881,8 +1882,8 @@ public partial class obj_effect_timestop
     public obj_effect_timestop()
     {
         anchored = 1;
-        name = "chronofield";
-        desc = "ZA WARUDO";
+        name = Tt.obj_effect_timestop.Text;
+        desc = Tt.obj_effect_timestop__desc.Text;
         icon = Dm.resource("icons/effects/160x160.dmi");
         icon_state = "time";
         layer = 5;
@@ -1932,8 +1933,8 @@ public partial class obj_effect_forcefield
     // tg: code/game/objects/effects/forcefields.dm:2
     public obj_effect_forcefield()
     {
-        name = "FORCEWALL";
-        desc = "A space wizard's magic wall.";
+        name = Tt.obj_effect_forcefield.Text;
+        desc = Tt.obj_effect_forcefield__desc.Text;
         icon_state = "m_shield";
         anchored = 1;
         opacity = 0;
@@ -1951,7 +1952,7 @@ public partial class obj_effect_forcefield_arena_shuttle
     // tg: code/game/area/areas/shuttles.dm:272
     public obj_effect_forcefield_arena_shuttle()
     {
-        name = "portal";
+        name = Tt.obj_effect_forcefield_arena_shuttle.Text;
         initial_duration = 0;
     }
 
@@ -1972,7 +1973,7 @@ public partial class obj_effect_forcefield_arena_shuttle_entrance
     // tg: code/game/area/areas/shuttles.dm:309
     public obj_effect_forcefield_arena_shuttle_entrance()
     {
-        name = "portal";
+        name = Tt.obj_effect_forcefield_arena_shuttle_entrance.Text;
         initial_duration = 0;
     }
 
@@ -1999,8 +2000,8 @@ public partial class obj_effect_forcefield_wizard_heretic
     // tg: code/modules/antagonists/heretic/items/labyrinth_handbook.dm:2
     public obj_effect_forcefield_wizard_heretic()
     {
-        name = "labyrinth pages";
-        desc = "A field of papers flying in the air, repulsing heathens with impossible force.";
+        name = Tt.obj_effect_forcefield_wizard_heretic.Text;
+        desc = Tt.obj_effect_forcefield_wizard_heretic__desc.Text;
         icon_state = "lintel";
         initial_duration = 150;
     }
@@ -2013,8 +2014,8 @@ public partial class obj_effect_forcefield_cult : obj_effect_forcefield
     // tg: code/game/objects/effects/forcefields.dm:45
     public obj_effect_forcefield_cult()
     {
-        name = "glowing wall";
-        desc = "An unholy shield that blocks all attacks.";
+        name = Tt.obj_effect_forcefield_cult.Text;
+        desc = Tt.obj_effect_forcefield_cult__desc.Text;
         icon = Dm.resource("icons/effects/cult.dmi");
         icon_state = "cultshield";
         can_atmos_pass = 0;
@@ -2041,8 +2042,8 @@ public partial class obj_effect_forcefield_mime
     public obj_effect_forcefield_mime()
     {
         icon_state = "nothing";
-        name = "invisible wall";
-        desc = "You have a bad feeling about this.";
+        name = Tt.obj_effect_forcefield_mime.Text;
+        desc = Tt.obj_effect_forcefield_mime__desc.Text;
         alpha = 0;
     }
 }
@@ -2054,8 +2055,8 @@ public partial class obj_effect_forcefield_mime_advanced : obj_effect_forcefield
     // tg: code/game/objects/effects/forcefields.dm:84
     public obj_effect_forcefield_mime_advanced()
     {
-        name = "invisible blockade";
-        desc = "You're gonna be here awhile.";
+        name = Tt.obj_effect_forcefield_mime_advanced.Text;
+        desc = Tt.obj_effect_forcefield_mime_advanced__desc.Text;
         initial_duration = 600;
     }
 }
@@ -2067,8 +2068,8 @@ public partial class obj_effect_forcefield_psychic : obj_effect_forcefield
     // tg: code/game/objects/effects/forcefields.dm:90
     public obj_effect_forcefield_psychic()
     {
-        name = "psychic forcefield";
-        desc = "A wall of psychic energy powerful enough stop the motion of objects. Projectiles ricochet.";
+        name = Tt.obj_effect_forcefield_psychic.Text;
+        desc = Tt.obj_effect_forcefield_psychic__desc.Text;
         icon_state = "psychic";
         can_atmos_pass = 1;
         flags_ricochet = 3;
@@ -2087,8 +2088,8 @@ public partial class obj_effect_forcefield_cosmic_field
     // tg: code/game/objects/effects/forcefields.dm:102
     public obj_effect_forcefield_cosmic_field()
     {
-        name = "Cosmic Field";
-        desc = "A field that cannot be passed by people marked with a cosmic star.";
+        name = Tt.obj_effect_forcefield_cosmic_field.Text;
+        desc = Tt.obj_effect_forcefield_cosmic_field__desc.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "cosmic_carpet";
         mouse_opacity = 0;
@@ -2151,8 +2152,8 @@ public partial class obj_effect_forcefield_slimewall : obj_effect_forcefield
     // tg: code/modules/research/xenobiology/crossbreeding/_misc.dm:111
     public obj_effect_forcefield_slimewall()
     {
-        name = "solidified gel";
-        desc = "A mass of solidified slime gel - completely impenetrable, but it's melting away!";
+        name = Tt.obj_effect_forcefield_slimewall.Text;
+        desc = Tt.obj_effect_forcefield_slimewall__desc.Text;
         icon = Dm.resource("icons/obj/science/slimecrossing.dmi");
         icon_state = "slimebarrier_thick";
         can_atmos_pass = 0;
@@ -2168,8 +2169,8 @@ public partial class obj_effect_forcefield_slimewall_rainbow : obj_effect_forcef
     // tg: code/modules/research/xenobiology/crossbreeding/_misc.dm:121
     public obj_effect_forcefield_slimewall_rainbow()
     {
-        name = "rainbow barrier";
-        desc = "Despite others' urgings, you probably shouldn't taste this.";
+        name = Tt.obj_effect_forcefield_slimewall_rainbow.Text;
+        desc = Tt.obj_effect_forcefield_slimewall_rainbow__desc.Text;
         icon_state = "rainbowbarrier";
     }
 }
@@ -2183,7 +2184,7 @@ public partial class obj_effect_atmos_shield
     // tg: code/game/machinery/atmos_field_gen.dm:268
     public obj_effect_atmos_shield()
     {
-        name = "";
+        name = Tt.obj_effect_atmos_shield.Text;
         icon = Dm.resource("icons/obj/smooth_structures/atmosshield.dmi");
         icon_state = "atmosshield-0";
         base_icon_state = "atmosshield";
@@ -2214,8 +2215,8 @@ public partial class obj_effect_big_manipulator_arm
     // tg: code/game/machinery/big_manipulator/manipulator_arm.dm:3
     public obj_effect_big_manipulator_arm()
     {
-        name = "mechanical claw";
-        desc = "Takes and drops objects.";
+        name = Tt.obj_effect_big_manipulator_arm.Text;
+        desc = Tt.obj_effect_big_manipulator_arm__desc.Text;
         icon = Dm.resource("icons/obj/machines/big_manipulator_parts/big_manipulator_hand.dmi");
         icon_state = "hand";
         layer = 2.95f;
@@ -2241,8 +2242,8 @@ public partial class obj_effect_bump_teleporter_filtering
     // tg: code/game/objects/effects/bump_teleporter.dm:64
     public obj_effect_bump_teleporter_filtering()
     {
-        name = "bump teleporter (do_teleport)";
-        desc = "Use me for when you want to avoid moving mobs with certain traits, like NO_TELEPORT.";
+        name = Tt.obj_effect_bump_teleporter_filtering.Text;
+        desc = Tt.obj_effect_bump_teleporter_filtering__desc.Text;
         icon_state = "x4";
     }
 }
@@ -2259,8 +2260,8 @@ public partial class obj_effect_countdown
     // tg: code/game/objects/effects/countdown.dm:2
     public obj_effect_countdown()
     {
-        name = "countdown";
-        desc = "We're leaving together\nBut still it's farewell\nAnd maybe we'll come back\nTo Earth, who can tell?";
+        name = Tt.obj_effect_countdown.Text;
+        desc = Tt.obj_effect_countdown__desc.Text;
         invisibility = 60;
         anchored = 1;
         plane = 5;
@@ -2275,7 +2276,7 @@ public partial class obj_effect_countdown_syndicatebomb
     // tg: code/game/objects/effects/countdown.dm:83
     public obj_effect_countdown_syndicatebomb()
     {
-        name = "syndicate bomb countdown";
+        name = Tt.obj_effect_countdown_syndicatebomb.Text;
     }
 }
 
@@ -2286,7 +2287,7 @@ public partial class obj_effect_countdown_nuclearbomb
     // tg: code/game/objects/effects/countdown.dm:93
     public obj_effect_countdown_nuclearbomb()
     {
-        name = "nuclear bomb countdown";
+        name = Tt.obj_effect_countdown_nuclearbomb.Text;
         color = "#81FF14";
     }
 }
@@ -2298,7 +2299,7 @@ public partial class obj_effect_countdown_supermatter
     // tg: code/game/objects/effects/countdown.dm:104
     public obj_effect_countdown_supermatter()
     {
-        name = "supermatter damage";
+        name = Tt.obj_effect_countdown_supermatter.Text;
         color = "#00ff80";
         pixel_y = 8;
     }
@@ -2311,7 +2312,7 @@ public partial class obj_effect_countdown_transformer
     // tg: code/game/objects/effects/countdown.dm:120
     public obj_effect_countdown_transformer()
     {
-        name = "transformer countdown";
+        name = Tt.obj_effect_countdown_transformer.Text;
         color = "#4C5866";
     }
 }
@@ -2323,7 +2324,7 @@ public partial class obj_effect_countdown_doomsday
     // tg: code/game/objects/effects/countdown.dm:132
     public obj_effect_countdown_doomsday()
     {
-        name = "doomsday countdown";
+        name = Tt.obj_effect_countdown_doomsday.Text;
     }
 }
 
@@ -2334,7 +2335,7 @@ public partial class obj_effect_countdown_anomaly
     // tg: code/game/objects/effects/countdown.dm:142
     public obj_effect_countdown_anomaly()
     {
-        name = "anomaly countdown";
+        name = Tt.obj_effect_countdown_anomaly.Text;
     }
 }
 
@@ -2345,7 +2346,7 @@ public partial class obj_effect_countdown_hourglass
     // tg: code/game/objects/effects/countdown.dm:155
     public obj_effect_countdown_hourglass()
     {
-        name = "hourglass countdown";
+        name = Tt.obj_effect_countdown_hourglass.Text;
     }
 }
 
@@ -2356,7 +2357,7 @@ public partial class obj_effect_countdown_flower_bud
     // tg: code/game/objects/effects/countdown.dm:166
     public obj_effect_countdown_flower_bud()
     {
-        name = "flower bud countdown";
+        name = Tt.obj_effect_countdown_flower_bud.Text;
     }
 }
 
@@ -2372,8 +2373,8 @@ public partial class obj_effect_mine
     // tg: code/game/objects/effects/mines.dm:2
     public obj_effect_mine()
     {
-        name = "dummy mine";
-        desc = "Better stay away from that thing.";
+        name = Tt.obj_effect_mine.Text;
+        desc = Tt.obj_effect_mine__desc.Text;
         density = 0;
         anchored = 1;
         icon = Dm.resource("icons/obj/weapons/grenade.dmi");
@@ -2395,7 +2396,7 @@ public partial class obj_effect_mine_explosive
     // tg: code/game/objects/effects/mines.dm:148
     public obj_effect_mine_explosive()
     {
-        name = "explosive mine";
+        name = Tt.obj_effect_mine_explosive.Text;
     }
 }
 
@@ -2406,7 +2407,7 @@ public partial class obj_effect_mine_explosive_light : obj_effect_mine_explosive
     // tg: code/game/objects/effects/mines.dm:164
     public obj_effect_mine_explosive_light()
     {
-        name = "low-yield explosive mine";
+        name = Tt.obj_effect_mine_explosive_light.Text;
         range_heavy = 0;
         range_light = 3;
         range_flash = 2;
@@ -2420,7 +2421,7 @@ public partial class obj_effect_mine_explosive_flame : obj_effect_mine_explosive
     // tg: code/game/objects/effects/mines.dm:170
     public obj_effect_mine_explosive_flame()
     {
-        name = "incendiary explosive mine";
+        name = Tt.obj_effect_mine_explosive_flame.Text;
         range_heavy = 0;
         range_light = 1;
         range_flame = 3;
@@ -2434,7 +2435,7 @@ public partial class obj_effect_mine_explosive_flash : obj_effect_mine_explosive
     // tg: code/game/objects/effects/mines.dm:176
     public obj_effect_mine_explosive_flash()
     {
-        name = "blinding explosive mine";
+        name = Tt.obj_effect_mine_explosive_flash.Text;
         range_heavy = 0;
         range_light = 1;
         range_flash = 6;
@@ -2450,7 +2451,7 @@ public partial class obj_effect_mine_stun
     // tg: code/game/objects/effects/mines.dm:182
     public obj_effect_mine_stun()
     {
-        name = "stun mine";
+        name = Tt.obj_effect_mine_stun.Text;
     }
 }
 
@@ -2461,7 +2462,7 @@ public partial class obj_effect_mine_kickmine
     // tg: code/game/objects/effects/mines.dm:190
     public obj_effect_mine_kickmine()
     {
-        name = "kick mine";
+        name = Tt.obj_effect_mine_kickmine.Text;
     }
 }
 
@@ -2475,7 +2476,7 @@ public partial class obj_effect_mine_gas
     // tg: code/game/objects/effects/mines.dm:198
     public obj_effect_mine_gas()
     {
-        name = "oxygen mine";
+        name = Tt.obj_effect_mine_gas.Text;
     }
 }
 
@@ -2486,7 +2487,7 @@ public partial class obj_effect_mine_gas_plasma : obj_effect_mine_gas
     // tg: code/game/objects/effects/mines.dm:206
     public obj_effect_mine_gas_plasma()
     {
-        name = "plasma mine";
+        name = Tt.obj_effect_mine_gas_plasma.Text;
         gas_type = "plasma";
     }
 }
@@ -2498,7 +2499,7 @@ public partial class obj_effect_mine_gas_n2o : obj_effect_mine_gas
     // tg: code/game/objects/effects/mines.dm:210
     public obj_effect_mine_gas_n2o()
     {
-        name = Dm.text("\\improper N2O mine");
+        name = Tt.obj_effect_mine_gas_n2o.Text;
         gas_type = "n2o";
     }
 }
@@ -2510,7 +2511,7 @@ public partial class obj_effect_mine_gas_water_vapor : obj_effect_mine_gas
     // tg: code/game/objects/effects/mines.dm:214
     public obj_effect_mine_gas_water_vapor()
     {
-        name = "chilled vapor mine";
+        name = Tt.obj_effect_mine_gas_water_vapor.Text;
         gas_amount = 500;
         gas_type = "water_vapor";
     }
@@ -2525,7 +2526,7 @@ public partial class obj_effect_mine_sound
     // tg: code/game/objects/effects/mines.dm:219
     public obj_effect_mine_sound()
     {
-        name = "honkblaster 1000";
+        name = Tt.obj_effect_mine_sound.Text;
     }
 }
 
@@ -2536,7 +2537,7 @@ public partial class obj_effect_mine_sound_bwoink : obj_effect_mine_sound
     // tg: code/game/objects/effects/mines.dm:226
     public obj_effect_mine_sound_bwoink()
     {
-        name = "bwoink mine";
+        name = Tt.obj_effect_mine_sound_bwoink.Text;
         sound = Dm.resource("sound/effects/adminhelp.ogg");
     }
 }
@@ -2552,7 +2553,7 @@ public partial class obj_effect_mine_shrapnel
     // tg: code/game/objects/effects/mines.dm:231
     public obj_effect_mine_shrapnel()
     {
-        name = "shrapnel mine";
+        name = Tt.obj_effect_mine_shrapnel.Text;
     }
 }
 
@@ -2563,7 +2564,7 @@ public partial class obj_effect_mine_shrapnel_sting : obj_effect_mine_shrapnel
     // tg: code/game/objects/effects/mines.dm:247
     public obj_effect_mine_shrapnel_sting()
     {
-        name = "stinger mine";
+        name = Tt.obj_effect_mine_shrapnel_sting.Text;
         shrapnel_type = typeof(obj_projectile_bullet_pellet_stingball);
     }
 }
@@ -2575,8 +2576,8 @@ public partial class obj_effect_mine_shrapnel_capspawn
     // tg: code/game/objects/effects/mines.dm:251
     public obj_effect_mine_shrapnel_capspawn()
     {
-        name = Dm.text("\\improper AP mine");
-        desc = "A defensive landmine filled with 'AP shrapnel', good for defending cramped spaces without breaching hulls. The AP stands for 'Asset Protection', though it's still plenty nasty against any fool who sets it off.";
+        name = Tt.obj_effect_mine_shrapnel_capspawn.Text;
+        desc = Tt.obj_effect_mine_shrapnel_capspawn__desc.Text;
         shrapnel_type = typeof(obj_projectile_bullet_pellet_capmine);
         shrapnel_magnitude = 4;
         shred_triggerer = 1;
@@ -2597,7 +2598,7 @@ public partial class obj_effect_mine_minebot
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:169
     public obj_effect_mine_minebot()
     {
-        name = "Landmine";
+        name = Tt.obj_effect_mine_minebot.Text;
     }
 
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:171
@@ -2674,8 +2675,8 @@ public partial class obj_effect_spresent : obj_effect
     // tg: code/game/objects/effects/misc.dm:3
     public obj_effect_spresent()
     {
-        name = "strange present";
-        desc = "It's a ... present?";
+        name = Tt.obj_effect_spresent.Text;
+        desc = Tt.obj_effect_spresent__desc.Text;
         icon = Dm.resource("icons/obj/storage/wrapping.dmi");
         icon_state = "strangepresent";
         density = 1;
@@ -2692,7 +2693,7 @@ public partial class obj_effect_beam : obj_effect
     // tg: code/game/objects/effects/misc.dm:11
     public obj_effect_beam()
     {
-        name = "beam";
+        name = Tt.obj_effect_beam.Text;
         pass_flags = 1;
     }
 }
@@ -2704,7 +2705,7 @@ public partial class obj_effect_list_container : obj_effect
     // tg: code/game/objects/effects/misc.dm:59
     public obj_effect_list_container()
     {
-        name = "list container";
+        name = Tt.obj_effect_list_container.Text;
     }
 }
 
@@ -2718,7 +2719,7 @@ public partial class obj_effect_list_container_mobl : obj_effect_list_container
     // tg: code/game/objects/effects/misc.dm:62
     public obj_effect_list_container_mobl()
     {
-        name = "mobl";
+        name = Tt.obj_effect_list_container_mobl.Text;
     }
 
     // tg: code/game/objects/effects/misc.dm:65
@@ -2789,8 +2790,8 @@ public partial class obj_effect_portal
     // tg: code/game/objects/effects/portals.dm:16
     public obj_effect_portal()
     {
-        name = "portal";
-        desc = "Looks unstable. Best to test it with the clown.";
+        name = Tt.obj_effect_portal.Text;
+        desc = Tt.obj_effect_portal__desc.Text;
         icon = Dm.resource("icons/obj/anomaly.dmi");
         icon_state = "portal";
         anchored = 1;
@@ -2811,7 +2812,7 @@ public partial class obj_effect_portal_anom : obj_effect_portal
     // tg: code/game/objects/effects/portals.dm:52
     public obj_effect_portal_anom()
     {
-        name = "wormhole";
+        name = Tt.obj_effect_portal_anom.Text;
         icon = Dm.resource("icons/obj/anomaly.dmi");
         icon_state = "anom";
         layer = 5.1f;
@@ -2832,8 +2833,8 @@ public partial class obj_effect_portal_permanent
     // tg: code/game/objects/effects/portals.dm:186
     public obj_effect_portal_permanent()
     {
-        name = "permanent portal";
-        desc = "An unwavering portal that will never fade.";
+        name = Tt.obj_effect_portal_permanent.Text;
+        desc = Tt.obj_effect_portal_permanent__desc.Text;
         hardlinked = 0;
         force_teleport = 1;
     }
@@ -2846,8 +2847,8 @@ public partial class obj_effect_portal_permanent_one_way
     // tg: code/game/objects/effects/portals.dm:206
     public obj_effect_portal_permanent_one_way()
     {
-        name = "one-way portal";
-        desc = "You get the feeling that this might not be the safest thing you've ever done.";
+        name = Tt.obj_effect_portal_permanent_one_way.Text;
+        desc = Tt.obj_effect_portal_permanent_one_way__desc.Text;
     }
 }
 
@@ -2858,8 +2859,8 @@ public partial class obj_effect_portal_permanent_one_way_one_use
     // tg: code/game/objects/effects/portals.dm:222
     public obj_effect_portal_permanent_one_way_one_use()
     {
-        name = "one-use portal";
-        desc = "This is probably the worst decision you'll ever make in your life.";
+        name = Tt.obj_effect_portal_permanent_one_way_one_use.Text;
+        desc = Tt.obj_effect_portal_permanent_one_way_one_use__desc.Text;
     }
 }
 
@@ -2870,8 +2871,8 @@ public partial class obj_effect_portal_wormhole
     // tg: code/modules/events/wormholes.dm:52
     public obj_effect_portal_wormhole()
     {
-        name = "wormhole";
-        desc = "It looks highly unstable; It could close at any moment.";
+        name = Tt.obj_effect_portal_wormhole.Text;
+        desc = Tt.obj_effect_portal_wormhole__desc.Text;
         icon = Dm.resource("icons/obj/anomaly.dmi");
         icon_state = "anom";
         mech_sized = 1;
@@ -2887,10 +2888,10 @@ public partial class obj_effect_portal_jaunt_tunnel
     // tg: code/modules/mining/equipment/wormhole_jaunter.dm:109
     public obj_effect_portal_jaunt_tunnel()
     {
-        name = "jaunt tunnel";
+        name = Tt.obj_effect_portal_jaunt_tunnel.Text;
         icon = Dm.resource("icons/effects/anomalies.dmi");
         icon_state = "vortex";
-        desc = "A stable hole in the universe made by a wormhole jaunter. Turbulent doesn't even begin to describe how rough passage through one of these is, but at least it will always get you somewhere near a beacon.";
+        desc = Tt.obj_effect_portal_jaunt_tunnel__desc.Text;
         mech_sized = 1;
         innate_accuracy_penalty = 6;
         light_on = 0;
@@ -2911,7 +2912,7 @@ public partial class obj_effect_powerup
     // tg: code/game/objects/effects/powerup.dm:2
     public obj_effect_powerup()
     {
-        name = "power-up";
+        name = Tt.obj_effect_powerup.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         density = 0;
         anchored = 1;
@@ -2930,8 +2931,8 @@ public partial class obj_effect_powerup_health
     // tg: code/game/objects/effects/powerup.dm:56
     public obj_effect_powerup_health()
     {
-        name = "health pickup";
-        desc = "Blessing from the havens.";
+        name = Tt.obj_effect_powerup_health.Text;
+        desc = Tt.obj_effect_powerup_health__desc.Text;
         icon = Dm.resource("icons/obj/storage/backpack.dmi");
         icon_state = "backpack-medical";
         respawn_time = 300;
@@ -2947,8 +2948,8 @@ public partial class obj_effect_powerup_health_full : obj_effect_powerup_health
     // tg: code/game/objects/effects/powerup.dm:80
     public obj_effect_powerup_health_full()
     {
-        name = "mega health pickup";
-        desc = "Now this is what I'm talking about.";
+        name = Tt.obj_effect_powerup_health_full.Text;
+        desc = Tt.obj_effect_powerup_health_full__desc.Text;
         icon_state = "duffel-medical";
         full_heal = 1;
     }
@@ -2961,8 +2962,8 @@ public partial class obj_effect_powerup_ammo
     // tg: code/game/objects/effects/powerup.dm:86
     public obj_effect_powerup_ammo()
     {
-        name = "ammo pickup";
-        desc = "You like revenge, right? Everybody likes revenge! Well, let's go get some!";
+        name = Tt.obj_effect_powerup_ammo.Text;
+        desc = Tt.obj_effect_powerup_ammo__desc.Text;
         icon = Dm.resource("icons/obj/storage/toolbox.dmi");
         icon_state = "ammobox";
         respawn_time = 300;
@@ -2992,8 +2993,8 @@ public partial class obj_effect_powerup_speed
     // tg: code/game/objects/effects/powerup.dm:110
     public obj_effect_powerup_speed()
     {
-        name = "Lightning Orb";
-        desc = "You feel faster just looking at it.";
+        name = Tt.obj_effect_powerup_speed.Text;
+        desc = Tt.obj_effect_powerup_speed__desc.Text;
         icon_state = "speed";
         pickup_sound = Dm.resource("sound/effects/magic/lightningshock.ogg");
     }
@@ -3006,8 +3007,8 @@ public partial class obj_effect_powerup_mayhem
     // tg: code/game/objects/effects/powerup.dm:122
     public obj_effect_powerup_mayhem()
     {
-        name = "Orb of Mayhem";
-        desc = "You feel angry just looking at it.";
+        name = Tt.obj_effect_powerup_mayhem.Text;
+        desc = Tt.obj_effect_powerup_mayhem__desc.Text;
         icon_state = "impact_laser";
     }
 }
@@ -3021,7 +3022,7 @@ public partial class obj_effect_shield
     // tg: code/game/objects/effects/shield.dm:2
     public obj_effect_shield()
     {
-        name = "shield";
+        name = Tt.obj_effect_shield.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "wave2";
         layer = 2.08f;
@@ -3143,7 +3144,7 @@ public partial class obj_effect_step_trigger_sound_effect_lavaland_cult_altar : 
     public obj_effect_step_trigger_sound_effect_lavaland_cult_altar()
     {
         happens_once = 1;
-        name = "a grave mistake";
+        name = Tt.obj_effect_step_trigger_sound_effect_lavaland_cult_altar.Text;
         sound = Dm.resource("sound/effects/hallucinations/i_see_you1.ogg");
         triggerer_only = 1;
     }
@@ -3179,8 +3180,8 @@ public partial class obj_effect_anomaly
     // tg: code/game/objects/effects/anomalies/_anomalies.dm:3
     public obj_effect_anomaly()
     {
-        name = "anomaly";
-        desc = "A mysterious anomaly, seen commonly only in the region of space that the station orbits...";
+        name = Tt.obj_effect_anomaly.Text;
+        desc = Tt.obj_effect_anomaly__desc.Text;
         icon = Dm.resource("icons/effects/anomalies.dmi");
         icon_state = "vortex";
         density = 0;
@@ -3201,7 +3202,7 @@ public partial class obj_effect_anomaly_bioscrambler
     // tg: code/game/objects/effects/anomalies/anomalies_bioscrambler.dm:3
     public obj_effect_anomaly_bioscrambler()
     {
-        name = "bioscrambler anomaly";
+        name = Tt.obj_effect_anomaly_bioscrambler.Text;
         icon_state = "bioscrambler";
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_bioscrambler);
         pass_flags = 1447;
@@ -3224,7 +3225,7 @@ public partial class obj_effect_anomaly_bluespace
     // tg: code/game/objects/effects/anomalies/anomalies_bluespace.dm:3
     public obj_effect_anomaly_bluespace()
     {
-        name = "bluespace anomaly";
+        name = Tt.obj_effect_anomaly_bluespace.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "bluespace";
         density = 1;
@@ -3276,8 +3277,8 @@ public partial class obj_effect_anomaly_ectoplasm
     // tg: code/game/objects/effects/anomalies/anomalies_ectoplasm.dm:2
     public obj_effect_anomaly_ectoplasm()
     {
-        name = "ectoplasm anomaly";
-        desc = "It looks like the souls of the damned are trying to break into the realm of the living again. How upsetting.";
+        name = Tt.obj_effect_anomaly_ectoplasm.Text;
+        desc = Tt.obj_effect_anomaly_ectoplasm__desc.Text;
         icon_state = "ectoplasm";
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_ectoplasm);
         lifespan = 1220;
@@ -3296,7 +3297,7 @@ public partial class obj_effect_anomaly_flux
     // tg: code/game/objects/effects/anomalies/anomalies_flux.dm:2
     public obj_effect_anomaly_flux()
     {
-        name = "flux wave anomaly";
+        name = Tt.obj_effect_anomaly_flux.Text;
         icon_state = "flux";
         density = 1;
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_flux);
@@ -3341,7 +3342,7 @@ public partial class obj_effect_anomaly_grav
     // tg: code/game/objects/effects/anomalies/anomalies_gravity.dm:3
     public obj_effect_anomaly_grav()
     {
-        name = "gravitational anomaly";
+        name = Tt.obj_effect_anomaly_grav.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shield2";
         density = 0;
@@ -3380,7 +3381,7 @@ public partial class obj_effect_anomaly_hallucination
     // tg: code/game/objects/effects/anomalies/anomalies_hallucination.dm:3
     public obj_effect_anomaly_hallucination()
     {
-        name = "hallucination anomaly";
+        name = Tt.obj_effect_anomaly_hallucination.Text;
         icon_state = "hallucination";
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_hallucination);
     }
@@ -3423,7 +3424,7 @@ public partial class obj_effect_anomaly_pyro
     // tg: code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:3
     public obj_effect_anomaly_pyro()
     {
-        name = "pyroclastic anomaly";
+        name = Tt.obj_effect_anomaly_pyro.Text;
         icon_state = "pyroclastic";
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_pyro);
     }
@@ -3450,9 +3451,9 @@ public partial class obj_effect_anomaly_bhole
     // tg: code/game/objects/effects/anomalies/anomalies_vortex.dm:3
     public obj_effect_anomaly_bhole()
     {
-        name = "vortex anomaly";
+        name = Tt.obj_effect_anomaly_bhole.Text;
         icon_state = "vortex";
-        desc = "That's a nice station you have there. It'd be a shame if something happened to it.";
+        desc = Tt.obj_effect_anomaly_bhole__desc.Text;
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_vortex);
     }
 }
@@ -3468,7 +3469,7 @@ public partial class obj_effect_anomaly_weather
     // tg: code/game/objects/effects/anomalies/anomalies_weather.dm:2
     public obj_effect_anomaly_weather()
     {
-        name = "weather anomaly";
+        name = Tt.obj_effect_anomaly_weather.Text;
         anomaly_core = typeof(obj_item_assembly_signaler_anomaly_weather);
         lifespan = 3000;
     }
@@ -3481,7 +3482,7 @@ public partial class obj_effect_anomaly_weather_thundering : obj_effect_anomaly_
     // tg: code/game/objects/effects/anomalies/anomalies_weather.dm:94
     public obj_effect_anomaly_weather_thundering()
     {
-        name = "thundering weather anomaly";
+        name = Tt.obj_effect_anomaly_weather_thundering.Text;
         thunder_chance = 0.001f;
         weather_type = typeof(datum_weather_particle_rain_storm);
     }
@@ -3500,8 +3501,8 @@ public partial class obj_effect_weakpoint
     // tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:10
     public obj_effect_weakpoint()
     {
-        name = "weakpoint crack";
-        desc = "A suspicious crack runs along the ground.";
+        name = Tt.obj_effect_weakpoint.Text;
+        desc = Tt.obj_effect_weakpoint__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "weakpoint";
         base_icon_state = "weakpoint";
@@ -3518,8 +3519,8 @@ public partial class obj_effect_weakpoint_big : obj_effect_weakpoint
     // tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:195
     public obj_effect_weakpoint_big()
     {
-        name = "dangerous weakpoint";
-        desc = "A suspicious crack runs along the ground. This one makes you feel particuarly uneasy.";
+        name = Tt.obj_effect_weakpoint_big.Text;
+        desc = Tt.obj_effect_weakpoint_big__desc.Text;
         icon_state = "weakpoint";
         crack_length = 15;
         crack_split_count = 6;
@@ -3534,7 +3535,7 @@ public partial class obj_effect_particle_effect
     // tg: code/game/objects/effects/effect_system/effect_system.dm:12
     public obj_effect_particle_effect()
     {
-        name = "particle effect";
+        name = Tt.obj_effect_particle_effect.Text;
         mouse_opacity = 0;
         pass_flags = 5;
         anchored = 1;
@@ -3548,7 +3549,7 @@ public partial class obj_effect_particle_effect_expl_particles
     // tg: code/game/objects/effects/effect_system/effects_explosion.dm:2
     public obj_effect_particle_effect_expl_particles()
     {
-        name = "fire";
+        name = Tt.obj_effect_particle_effect_expl_particles.Text;
         icon_state = "explosion_particle";
         opacity = 1;
         anchored = 1;
@@ -3562,7 +3563,7 @@ public partial class obj_effect_particle_effect_sparks_quantum : obj_effect_part
     // tg: code/game/objects/effects/effect_system/effects_sparks.dm:81
     public obj_effect_particle_effect_sparks_quantum()
     {
-        name = "quantum sparks";
+        name = Tt.obj_effect_particle_effect_sparks_quantum.Text;
         icon_state = "quantum_sparks";
     }
 }
@@ -3574,7 +3575,7 @@ public partial class obj_effect_particle_effect_sparks_electricity : obj_effect_
     // tg: code/game/objects/effects/effect_system/effects_sparks.dm:146
     public obj_effect_particle_effect_sparks_electricity()
     {
-        name = "lightning";
+        name = Tt.obj_effect_particle_effect_sparks_electricity.Text;
         icon_state = "electricity";
         animated = 0;
     }
@@ -3587,7 +3588,7 @@ public partial class obj_effect_particle_effect_ion_trails : obj_effect_particle
     // tg: code/game/objects/effects/effect_system/effects_trail.dm:90
     public obj_effect_particle_effect_ion_trails()
     {
-        name = "ion trails";
+        name = Tt.obj_effect_particle_effect_ion_trails.Text;
         icon_state = "ion_trails";
         anchored = 1;
     }
@@ -3611,7 +3612,7 @@ public partial class obj_effect_particle_effect_smoke_trail : obj_effect_particl
     // tg: code/game/objects/effects/effect_system/effects_trail.dm:112
     public obj_effect_particle_effect_smoke_trail()
     {
-        name = "smoke trails";
+        name = Tt.obj_effect_particle_effect_smoke_trail.Text;
         icon_state = "smoke_trail";
         anchored = 1;
     }
@@ -3625,7 +3626,7 @@ public partial class obj_effect_particle_effect_water
     // tg: code/game/objects/effects/effect_system/effects_water.dm:4
     public obj_effect_particle_effect_water()
     {
-        name = "water";
+        name = Tt.obj_effect_particle_effect_water.Text;
         icon_state = "extinguish";
         pass_flags = 2445;
         mouse_opacity = 0;
@@ -3638,7 +3639,7 @@ public partial class obj_effect_particle_effect_water_extinguisher_stomach_acid
     // tg: code/game/objects/effects/effect_system/effects_water.dm:62
     public obj_effect_particle_effect_water_extinguisher_stomach_acid()
     {
-        name = "acid";
+        name = Tt.obj_effect_particle_effect_water_extinguisher_stomach_acid.Text;
         icon_state = "xenobarf";
     }
 }
@@ -3649,7 +3650,7 @@ public partial class obj_effect_particle_effect_steam
     // tg: code/game/objects/effects/effect_system/effects_water.dm:82
     public obj_effect_particle_effect_steam()
     {
-        name = "steam";
+        name = Tt.obj_effect_particle_effect_steam.Text;
         icon_state = "extinguish";
         density = 0;
     }
@@ -3666,7 +3667,7 @@ public partial class obj_effect_particle_effect_fluid
     // tg: code/game/objects/effects/effect_system/fluid_spread/_fluid_spread.dm:84
     public obj_effect_particle_effect_fluid()
     {
-        name = "fluid";
+        name = Tt.obj_effect_particle_effect_fluid.Text;
     }
 }
 
@@ -3683,7 +3684,7 @@ public partial class obj_effect_particle_effect_fluid_foam
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:14
     public obj_effect_particle_effect_fluid_foam()
     {
-        name = "foam";
+        name = Tt.obj_effect_particle_effect_fluid_foam.Text;
         icon_state = "foam";
         opacity = 0;
         anchored = 1;
@@ -3725,7 +3726,7 @@ public partial class obj_effect_particle_effect_fluid_foam_firefighting
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:274
     public obj_effect_particle_effect_fluid_foam_firefighting()
     {
-        name = "firefighting foam";
+        name = Tt.obj_effect_particle_effect_fluid_foam_firefighting.Text;
         lifetime = 20;
         result_type = typeof(obj_effect_decal_cleanable_plasma);
         allow_duplicate_results = 0;
@@ -3740,7 +3741,7 @@ public partial class obj_effect_particle_effect_fluid_foam_metal : obj_effect_pa
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:328
     public obj_effect_particle_effect_fluid_foam_metal()
     {
-        name = "aluminium foam";
+        name = Tt.obj_effect_particle_effect_fluid_foam_metal.Text;
         result_type = typeof(obj_structure_foamedmetal);
         icon_state = "mfoam";
         slippery_foam = 0;
@@ -3754,7 +3755,7 @@ public partial class obj_effect_particle_effect_fluid_foam_metal_iron : obj_effe
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:386
     public obj_effect_particle_effect_fluid_foam_metal_iron()
     {
-        name = "iron foam";
+        name = Tt.obj_effect_particle_effect_fluid_foam_metal_iron.Text;
         result_type = typeof(obj_structure_foamedmetal_iron);
     }
 }
@@ -3766,7 +3767,7 @@ public partial class obj_effect_particle_effect_fluid_foam_metal_smart
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:400
     public obj_effect_particle_effect_fluid_foam_metal_smart()
     {
-        name = "smart foam";
+        name = Tt.obj_effect_particle_effect_fluid_foam_metal_smart.Text;
     }
 }
 
@@ -3777,7 +3778,7 @@ public partial class obj_effect_particle_effect_fluid_foam_metal_resin : obj_eff
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:422
     public obj_effect_particle_effect_fluid_foam_metal_resin()
     {
-        name = "resin foam";
+        name = Tt.obj_effect_particle_effect_fluid_foam_metal_resin.Text;
         result_type = typeof(obj_structure_foamedmetal_resin);
     }
 }
@@ -3793,7 +3794,7 @@ public partial class obj_effect_particle_effect_fluid_foam_dirty : obj_effect_pa
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:492
     public obj_effect_particle_effect_fluid_foam_dirty()
     {
-        name = "dirty foam";
+        name = Tt.obj_effect_particle_effect_fluid_foam_dirty.Text;
         allow_duplicate_results = 0;
         result_type = typeof(obj_effect_decal_cleanable_dirt);
     }
@@ -3808,7 +3809,7 @@ public partial class obj_effect_particle_effect_fluid_smoke
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_smoke.dm:5
     public obj_effect_particle_effect_fluid_smoke()
     {
-        name = "smoke";
+        name = Tt.obj_effect_particle_effect_fluid_smoke.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "smoke";
         pixel_x = -32;
@@ -3863,7 +3864,7 @@ public partial class obj_effect_particle_effect_fluid_smoke_bad_green : obj_effe
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_smoke.dm:236
     public obj_effect_particle_effect_fluid_smoke_bad_green()
     {
-        name = "green smoke";
+        name = Tt.obj_effect_particle_effect_fluid_smoke_bad_green.Text;
         color = "#00FF00";
         opacity = 0;
     }
@@ -3876,7 +3877,7 @@ public partial class obj_effect_particle_effect_fluid_smoke_bad_black : obj_effe
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_smoke.dm:246
     public obj_effect_particle_effect_fluid_smoke_bad_black()
     {
-        name = "black smoke";
+        name = Tt.obj_effect_particle_effect_fluid_smoke_bad_black.Text;
         color = "#383838";
         opacity = 0;
     }
@@ -3901,7 +3902,7 @@ public partial class obj_effect_particle_effect_fluid_smoke_freezing : obj_effec
     // tg: code/game/objects/effects/effect_system/fluid_spread/effects_smoke.dm:260
     public obj_effect_particle_effect_fluid_smoke_freezing()
     {
-        name = "nanofrost smoke";
+        name = Tt.obj_effect_particle_effect_fluid_smoke_freezing.Text;
         color = "#B2FFFF";
         opacity = 0;
     }
@@ -3977,7 +3978,7 @@ public partial class obj_effect_explosion
     // tg: code/game/objects/effects/effect_system/effects_explosion.dm:30
     public obj_effect_explosion()
     {
-        name = "fire";
+        name = Tt.obj_effect_explosion.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "explosion";
         opacity = 1;
@@ -4182,10 +4183,10 @@ public partial class obj_effect_dumpeet_fall : obj_effect
     // tg: code/game/objects/items/crab17.dm:274
     public obj_effect_dumpeet_fall()
     {
-        name = "";
+        name = Tt.obj_effect_dumpeet_fall.Text;
         icon = Dm.resource("icons/obj/machines/money_machine_64.dmi");
         pixel_z = 300;
-        desc = "Get out of the way!";
+        desc = Tt.obj_effect_dumpeet_fall__desc.Text;
         layer = 5;
         plane = -3;
         icon_state = "missile_blur";
@@ -4202,8 +4203,8 @@ public partial class obj_effect_dumpeet_target
     // tg: code/game/objects/items/crab17.dm:284
     public obj_effect_dumpeet_target()
     {
-        name = "Landing Zone Indicator";
-        desc = "A holographic projection designating the landing zone of something. It's probably best to stand back.";
+        name = Tt.obj_effect_dumpeet_target.Text;
+        desc = Tt.obj_effect_dumpeet_target__desc.Text;
         icon = Dm.resource("icons/mob/telegraphing/telegraph_holographic.dmi");
         icon_state = "target_circle";
         layer = 2.75f;
@@ -4254,7 +4255,7 @@ public partial class obj_effect_rcd_hologram
     // tg: code/game/objects/items/rcd/RCD.dm:57
     public obj_effect_rcd_hologram()
     {
-        name = "hologram";
+        name = Tt.obj_effect_rcd_hologram.Text;
         mouse_opacity = 0;
     }
 }
@@ -4266,8 +4267,8 @@ public partial class obj_effect_resin_container
     // tg: code/game/objects/items/tanks/watertank.dm:350
     public obj_effect_resin_container()
     {
-        name = "resin container";
-        desc = "A compacted ball of expansive resin, used to repair the atmosphere in a room, or seal off breaches.";
+        name = Tt.obj_effect_resin_container.Text;
+        desc = Tt.obj_effect_resin_container__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "frozen_smoke_capsule";
         mouse_opacity = 0;
@@ -4297,7 +4298,7 @@ public partial class obj_effect_trading_card_panel
     // tg: code/game/objects/items/tcg/tcg_machines.dm:397
     public obj_effect_trading_card_panel()
     {
-        name = "mana panel";
+        name = Tt.obj_effect_trading_card_panel.Text;
         icon = Dm.resource("icons/obj/toys/tcgmisc_large.dmi");
         icon_state = "display_panel";
         pixel_x = -10;
@@ -4312,7 +4313,7 @@ public partial class obj_effect_trading_card_panel_health : obj_effect_trading_c
     // tg: code/game/objects/items/tcg/tcg_machines.dm:455
     public obj_effect_trading_card_panel_health()
     {
-        name = "life shard panel";
+        name = Tt.obj_effect_trading_card_panel_health.Text;
         pixel_x = 9;
         gems = 20;
         gem_slots = 20;
@@ -4333,7 +4334,7 @@ public partial class obj_effect_mist : obj_effect
     // tg: code/game/objects/structures/shower.dm:414
     public obj_effect_mist()
     {
-        name = "mist";
+        name = Tt.obj_effect_mist.Text;
         icon = Dm.resource("icons/obj/watercloset.dmi");
         icon_state = "mist";
         layer = 5;
@@ -4365,8 +4366,8 @@ public partial class obj_effect_collapsing_demonic_portal
     // tg: code/game/objects/structures/icemoon/cave_entrance.dm:115
     public obj_effect_collapsing_demonic_portal()
     {
-        name = "collapsing demonic portal";
-        desc = "It's slowly fading!";
+        name = Tt.obj_effect_collapsing_demonic_portal.Text;
+        desc = Tt.obj_effect_collapsing_demonic_portal__desc.Text;
         layer = 2.8f;
         icon = Dm.resource("icons/mob/simple/lavaland/nest.dmi");
         icon_state = "nether";
@@ -4385,8 +4386,8 @@ public partial class obj_effect_fun_balloon
     // tg: code/modules/admin/fun_balloon.dm:2
     public obj_effect_fun_balloon()
     {
-        name = "fun balloon";
-        desc = "This is going to be a laugh riot.";
+        name = Tt.obj_effect_fun_balloon.Text;
+        desc = Tt.obj_effect_fun_balloon__desc.Text;
         icon = Dm.resource("icons/obj/toys/balloons.dmi");
         icon_state = "syndballoon";
         anchored = 1;
@@ -4405,8 +4406,8 @@ public partial class obj_effect_fun_balloon_sentience
     // tg: code/modules/admin/fun_balloon.dm:37
     public obj_effect_fun_balloon_sentience()
     {
-        name = "sentience fun balloon";
-        desc = "When this pops, things are gonna get more aware around here.";
+        name = Tt.obj_effect_fun_balloon_sentience.Text;
+        desc = Tt.obj_effect_fun_balloon_sentience__desc.Text;
     }
 }
 
@@ -4419,7 +4420,7 @@ public partial class obj_effect_fun_balloon_sentience_emergency_shuttle
     // tg: code/modules/admin/fun_balloon.dm:123
     public obj_effect_fun_balloon_sentience_emergency_shuttle()
     {
-        name = "shuttle sentience fun balloon";
+        name = Tt.obj_effect_fun_balloon_sentience_emergency_shuttle.Text;
     }
 }
 
@@ -4432,8 +4433,8 @@ public partial class obj_effect_fun_balloon_scatter
     // tg: code/modules/admin/fun_balloon.dm:133
     public obj_effect_fun_balloon_scatter()
     {
-        name = "scatter fun balloon";
-        desc = "When this pops, you're not going to be around here anymore.";
+        name = Tt.obj_effect_fun_balloon_scatter.Text;
+        desc = Tt.obj_effect_fun_balloon_scatter__desc.Text;
     }
 }
 
@@ -4447,8 +4448,8 @@ public partial class obj_effect_station_crash
     // tg: code/modules/admin/fun_balloon.dm:147
     public obj_effect_station_crash()
     {
-        name = "station crash";
-        desc = "With no survivors!";
+        name = Tt.obj_effect_station_crash.Text;
+        desc = Tt.obj_effect_station_crash__desc.Text;
         icon = Dm.resource("icons/obj/toys/balloons.dmi");
         icon_state = "syndballoon";
         anchored = 1;
@@ -4462,8 +4463,8 @@ public partial class obj_effect_station_crash_devastating : obj_effect_station_c
     // tg: code/modules/admin/fun_balloon.dm:170
     public obj_effect_station_crash_devastating()
     {
-        name = "devastating station crash";
-        desc = "Absolute Destruction. Will crash the shuttle far into the station.";
+        name = Tt.obj_effect_station_crash_devastating.Text;
+        desc = Tt.obj_effect_station_crash_devastating__desc.Text;
         min_crash_strength = 15;
         max_crash_strength = 25;
     }
@@ -4482,8 +4483,8 @@ public partial class obj_effect_sound_emitter
     // tg: code/modules/admin/sound_emitter.dm:10
     public obj_effect_sound_emitter()
     {
-        name = "sound emitter";
-        desc = "Emits sounds, presumably.";
+        name = Tt.obj_effect_sound_emitter.Text;
+        desc = Tt.obj_effect_sound_emitter__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shield2";
         invisibility = 60;
@@ -4501,8 +4502,8 @@ public partial class obj_effect_gateway
     // tg: code/modules/antagonists/cult/cult_structures.dm:212
     public obj_effect_gateway()
     {
-        name = "gateway";
-        desc = "You're pretty sure that abyss is staring back.";
+        name = Tt.obj_effect_gateway.Text;
+        desc = Tt.obj_effect_gateway__desc.Text;
         icon = Dm.resource("icons/obj/antags/cult/structures.dmi");
         icon_state = "hole";
         density = 1;
@@ -4554,8 +4555,8 @@ public partial class obj_effect_rune
     // tg: code/modules/antagonists/cult/runes.dm:31
     public obj_effect_rune()
     {
-        name = "rune";
-        desc = "An odd collection of symbols drawn in what seems to be blood.";
+        name = Tt.obj_effect_rune.Text;
+        desc = Tt.obj_effect_rune__desc.Text;
         anchored = 1;
         icon = Dm.resource("icons/obj/antags/cult/rune.dmi");
         icon_state = "1";
@@ -4798,7 +4799,7 @@ public partial class obj_effect_cosmic_diamond : obj_effect
     // tg: code/modules/antagonists/heretic/cosmic_effect.dm:2
     public obj_effect_cosmic_diamond()
     {
-        name = "Cosmic Diamond";
+        name = Tt.obj_effect_cosmic_diamond.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "cosmic_diamond";
         anchored = 1;
@@ -4812,7 +4813,7 @@ public partial class obj_effect_visible_heretic_influence
     // tg: code/modules/antagonists/heretic/influences.dm:77
     public obj_effect_visible_heretic_influence()
     {
-        name = "pierced reality";
+        name = Tt.obj_effect_visible_heretic_influence.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "pierced_illusion";
         anchored = 1;
@@ -4833,7 +4834,7 @@ public partial class obj_effect_heretic_influence
     // tg: code/modules/antagonists/heretic/influences.dm:163
     public obj_effect_heretic_influence()
     {
-        name = "reality smash";
+        name = Tt.obj_effect_heretic_influence.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         anchored = 1;
         interaction_flags_atom = 384;
@@ -4851,7 +4852,7 @@ public partial class obj_effect_floating_blade
     // tg: code/modules/antagonists/heretic/knife_effect.dm:3
     public obj_effect_floating_blade()
     {
-        name = "knife";
+        name = Tt.obj_effect_floating_blade.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "dio_knife";
         layer = 3.75f;
@@ -4895,8 +4896,8 @@ public partial class obj_effect_heretic_rune
     // tg: code/modules/antagonists/heretic/transmutation_rune.dm:3
     public obj_effect_heretic_rune()
     {
-        name = "transmutation rune";
-        desc = "A flowing circle of shapes and runes is etched into the floor, filled with a thick black tar-like fluid. This one looks pretty small.";
+        name = Tt.obj_effect_heretic_rune.Text;
+        desc = Tt.obj_effect_heretic_rune__desc.Text;
         icon = Dm.resource("icons/obj/antags/cult/rune.dmi");
         icon_state = "main1";
         anchored = 1;
@@ -4941,8 +4942,8 @@ public partial class obj_effect_cosmic_rune
     // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:54
     public obj_effect_cosmic_rune()
     {
-        name = "cosmic rune";
-        desc = "A strange rune, that can instantly transport people to another location.";
+        name = Tt.obj_effect_cosmic_rune.Text;
+        desc = Tt.obj_effect_cosmic_rune__desc.Text;
         anchored = 1;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "cosmic_rune";
@@ -4959,7 +4960,7 @@ public partial class obj_effect_bluespace_stream : obj_effect
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:83
     public obj_effect_bluespace_stream()
     {
-        name = "bluespace stream";
+        name = Tt.obj_effect_bluespace_stream.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "bluestream";
     }
@@ -4985,7 +4986,7 @@ public partial class obj_effect_scan_effect_cone : obj_effect_scan_effect
     // tg: code/modules/antagonists/spy/spy_uplink.dm:210
     public obj_effect_scan_effect_cone()
     {
-        name = "holoray";
+        name = Tt.obj_effect_scan_effect_cone.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "scan_beam";
         color = "#3ba0ff";
@@ -5006,7 +5007,7 @@ public partial class obj_effect_wisp_mobile
     // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:28
     public obj_effect_wisp_mobile()
     {
-        name = "wisp";
+        name = Tt.obj_effect_wisp_mobile.Text;
         icon = Dm.resource("icons/obj/weapons/voidwalker_items.dmi");
         icon_state = "wisp";
         light_system = 2;
@@ -5031,7 +5032,7 @@ public partial class obj_effect_wisp_food : obj_effect
     // tg: code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:118
     public obj_effect_wisp_food()
     {
-        name = "wisp";
+        name = Tt.obj_effect_wisp_food.Text;
         icon = Dm.resource("icons/obj/weapons/voidwalker_items.dmi");
         icon_state = "wisp";
         color = "#FFFF00";
@@ -5054,8 +5055,8 @@ public partial class obj_effect_rend
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:38
     public obj_effect_rend()
     {
-        name = "tear in the fabric of reality";
-        desc = "You should run now.";
+        name = Tt.obj_effect_rend.Text;
+        desc = Tt.obj_effect_rend__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "rift";
         density = 1;
@@ -5072,7 +5073,7 @@ public partial class obj_effect_wizard_magnetism
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:161
     public obj_effect_wizard_magnetism()
     {
-        name = "magnetic anomaly";
+        name = Tt.obj_effect_wizard_magnetism.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shield2";
     }
@@ -5094,8 +5095,8 @@ public partial class obj_effect_grand_rune
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:14
     public obj_effect_grand_rune()
     {
-        name = "grand rune";
-        desc = "A flowing circle of shapes and runes is etched into the floor, the lines twist and move before your eyes.";
+        name = Tt.obj_effect_grand_rune.Text;
+        desc = Tt.obj_effect_grand_rune__desc.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "wizard_rune";
         pixel_x = -33;
@@ -5132,8 +5133,8 @@ public partial class obj_effect_grand_rune_finale_cheesy
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:378
     public obj_effect_grand_rune_finale_cheesy()
     {
-        name = "especially grand rune";
-        desc = "A ritual circle of maddening shapes and outlines, its mere presence an insult to reason.";
+        name = Tt.obj_effect_grand_rune_finale_cheesy.Text;
+        desc = Tt.obj_effect_grand_rune_finale_cheesy__desc.Text;
         icon_state = "wizard_rune_cheese";
         remains_typepath = typeof(obj_effect_decal_cleanable_grand_remains_cheese);
     }
@@ -5156,8 +5157,8 @@ public partial class obj_effect_spectre_of_resurrection
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:136
     public obj_effect_spectre_of_resurrection()
     {
-        name = "spectre";
-        desc = "A frightening apparition, slowly growing more solid.";
+        name = Tt.obj_effect_spectre_of_resurrection.Text;
+        desc = Tt.obj_effect_spectre_of_resurrection__desc.Text;
         icon_state = "blank_white";
         anchored = 1;
         layer = 4;
@@ -5213,8 +5214,8 @@ public partial class obj_effect_oneway
     // tg: code/modules/awaymissions/away_props.dm:2
     public obj_effect_oneway()
     {
-        name = "one way effect";
-        desc = "Only lets things in from its dir.";
+        name = Tt.obj_effect_oneway.Text;
+        desc = Tt.obj_effect_oneway__desc.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "field_dir";
         invisibility = 100;
@@ -5231,8 +5232,8 @@ public partial class obj_effect_wind
     // tg: code/modules/awaymissions/away_props.dm:15
     public obj_effect_wind()
     {
-        name = "wind effect";
-        desc = "Creates pressure effect in its direction. Use sparingly.";
+        name = Tt.obj_effect_wind.Text;
+        desc = Tt.obj_effect_wind__desc.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "field_dir";
         invisibility = 100;
@@ -5249,8 +5250,8 @@ public partial class obj_effect_path_blocker
     // tg: code/modules/awaymissions/away_props.dm:33
     public obj_effect_path_blocker()
     {
-        name = "magic barrier";
-        desc = "You shall not pass.";
+        name = Tt.obj_effect_path_blocker.Text;
+        desc = Tt.obj_effect_path_blocker__desc.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "blocker";
         anchored = 1;
@@ -5273,8 +5274,8 @@ public partial class obj_effect_playeronly_barrier
     // tg: code/modules/awaymissions/away_props.dm:127
     public obj_effect_playeronly_barrier()
     {
-        name = "player-only barrier";
-        desc = "You shall pass.";
+        name = Tt.obj_effect_playeronly_barrier.Text;
+        desc = Tt.obj_effect_playeronly_barrier__desc.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "blocker";
         anchored = 1;
@@ -5289,8 +5290,8 @@ public partial class obj_effect_invisible_wall
     // tg: code/modules/awaymissions/away_props.dm:142
     public obj_effect_invisible_wall()
     {
-        name = "invisible wall";
-        desc = "You shall not pass";
+        name = Tt.obj_effect_invisible_wall.Text;
+        desc = Tt.obj_effect_invisible_wall__desc.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "blocker";
         color = "#33CCFF";
@@ -5324,8 +5325,8 @@ public partial class obj_effect_murderdome_dead_barricade
     // tg: code/modules/awaymissions/mission_code/murderdome.dm:31
     public obj_effect_murderdome_dead_barricade()
     {
-        name = "dead barrier";
-        desc = "It provided cover in fire fights. And now it's gone.";
+        name = Tt.obj_effect_murderdome_dead_barricade.Text;
+        desc = Tt.obj_effect_murderdome_dead_barricade__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "barrier0";
         alpha = 100;
@@ -5342,7 +5343,7 @@ public partial class obj_effect_baseturf_helper
     // tg: code/modules/mapping/mapping_helpers.dm:6
     public obj_effect_baseturf_helper()
     {
-        name = "baseturf editor";
+        name = Tt.obj_effect_baseturf_helper.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "";
         plane = 6;
@@ -5356,7 +5357,7 @@ public partial class obj_effect_baseturf_helper_virtual_domain : obj_effect_base
     // tg: code/modules/bitrunning/turfs.dm:12
     public obj_effect_baseturf_helper_virtual_domain()
     {
-        name = "virtual domain baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_virtual_domain.Text;
         baseturf = typeof(turf_open_indestructible_binary);
     }
 }
@@ -5368,7 +5369,7 @@ public partial class obj_effect_baseturf_helper_space : obj_effect_baseturf_help
     // tg: code/modules/mapping/mapping_helpers.dm:49
     public obj_effect_baseturf_helper_space()
     {
-        name = "space baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_space.Text;
         baseturf = typeof(turf_open_space);
     }
 }
@@ -5380,7 +5381,7 @@ public partial class obj_effect_baseturf_helper_asteroid : obj_effect_baseturf_h
     // tg: code/modules/mapping/mapping_helpers.dm:53
     public obj_effect_baseturf_helper_asteroid()
     {
-        name = "asteroid baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_asteroid.Text;
         baseturf = typeof(turf_open_misc_asteroid);
     }
 }
@@ -5392,7 +5393,7 @@ public partial class obj_effect_baseturf_helper_asteroid_airless : obj_effect_ba
     // tg: code/modules/mapping/mapping_helpers.dm:57
     public obj_effect_baseturf_helper_asteroid_airless()
     {
-        name = "asteroid airless baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_asteroid_airless.Text;
         baseturf = typeof(turf_open_misc_asteroid_airless);
     }
 }
@@ -5404,7 +5405,7 @@ public partial class obj_effect_baseturf_helper_asteroid_basalt : obj_effect_bas
     // tg: code/modules/mapping/mapping_helpers.dm:61
     public obj_effect_baseturf_helper_asteroid_basalt()
     {
-        name = "asteroid basalt baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_asteroid_basalt.Text;
         baseturf = typeof(turf_open_misc_asteroid_basalt);
     }
 }
@@ -5416,7 +5417,7 @@ public partial class obj_effect_baseturf_helper_asteroid_snow : obj_effect_baset
     // tg: code/modules/mapping/mapping_helpers.dm:65
     public obj_effect_baseturf_helper_asteroid_snow()
     {
-        name = "asteroid snow baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_asteroid_snow.Text;
         baseturf = typeof(turf_open_misc_asteroid_snow);
     }
 }
@@ -5428,7 +5429,7 @@ public partial class obj_effect_baseturf_helper_asteroid_moon : obj_effect_baset
     // tg: code/modules/mapping/mapping_helpers.dm:69
     public obj_effect_baseturf_helper_asteroid_moon()
     {
-        name = "lunar sand baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_asteroid_moon.Text;
         baseturf = typeof(turf_open_misc_asteroid_moon);
     }
 }
@@ -5444,7 +5445,7 @@ public partial class obj_effect_baseturf_helper_beach_sand : obj_effect_baseturf
     // tg: code/modules/mapping/mapping_helpers.dm:73
     public obj_effect_baseturf_helper_beach_sand()
     {
-        name = "beach sand baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_beach_sand.Text;
         baseturf = typeof(turf_open_misc_beach_sand);
     }
 }
@@ -5456,7 +5457,7 @@ public partial class obj_effect_baseturf_helper_beach_water : obj_effect_basetur
     // tg: code/modules/mapping/mapping_helpers.dm:77
     public obj_effect_baseturf_helper_beach_water()
     {
-        name = "water baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_beach_water.Text;
         baseturf = typeof(turf_open_water_beach);
     }
 }
@@ -5468,7 +5469,7 @@ public partial class obj_effect_baseturf_helper_lava : obj_effect_baseturf_helpe
     // tg: code/modules/mapping/mapping_helpers.dm:81
     public obj_effect_baseturf_helper_lava()
     {
-        name = "lava baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_lava.Text;
         baseturf = typeof(turf_open_lava_smooth);
     }
 }
@@ -5484,7 +5485,7 @@ public partial class obj_effect_baseturf_helper_lava_land_surface : obj_effect_b
     // tg: code/modules/mapping/mapping_helpers.dm:85
     public obj_effect_baseturf_helper_lava_land_surface()
     {
-        name = "lavaland baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_lava_land_surface.Text;
         baseturf = typeof(turf_open_lava_smooth_lava_land_surface);
     }
 }
@@ -5496,7 +5497,7 @@ public partial class obj_effect_baseturf_helper_reinforced_plating
     // tg: code/modules/mapping/mapping_helpers.dm:89
     public obj_effect_baseturf_helper_reinforced_plating()
     {
-        name = "reinforced plating baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_reinforced_plating.Text;
         baseturf = typeof(turf_open_floor_plating_reinforced);
     }
 
@@ -5515,7 +5516,7 @@ public partial class obj_effect_baseturf_helper_reinforced_plating_ceiling
     // tg: code/modules/mapping/mapping_helpers.dm:100
     public obj_effect_baseturf_helper_reinforced_plating_ceiling()
     {
-        name = "reinforced ceiling plating baseturf editor";
+        name = Tt.obj_effect_baseturf_helper_reinforced_plating_ceiling.Text;
     }
 }
 
@@ -5543,10 +5544,10 @@ public partial class obj_effect_ctf_flag_reset
     // tg: code/modules/capture_the_flag/ctf_game.dm:331
     public obj_effect_ctf_flag_reset()
     {
-        name = "banner landmark";
+        name = Tt.obj_effect_ctf_flag_reset.Text;
         icon = Dm.resource("icons/obj/banner.dmi");
         icon_state = "banner";
-        desc = "This is where a CTF flag will respawn.";
+        desc = Tt.obj_effect_ctf_flag_reset__desc.Text;
         layer = 2.95f;
     }
 }
@@ -5561,8 +5562,8 @@ public partial class obj_effect_ctf_dead_barricade
     // tg: code/modules/capture_the_flag/ctf_game.dm:447
     public obj_effect_ctf_dead_barricade()
     {
-        name = "dead barrier";
-        desc = "It provided cover in fire fights. And now it's gone.";
+        name = Tt.obj_effect_ctf_dead_barricade.Text;
+        desc = Tt.obj_effect_ctf_dead_barricade__desc.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "barrier0";
     }
@@ -5575,10 +5576,10 @@ public partial class obj_effect_supplypod_smoke
     // tg: code/modules/cargo/supplypod.dm:600
     public obj_effect_supplypod_smoke()
     {
-        name = "";
+        name = Tt.obj_effect_supplypod_smoke.Text;
         icon = Dm.resource("icons/obj/supplypods_32x32.dmi");
         icon_state = "smoke";
-        desc = "";
+        desc = Tt.obj_effect_supplypod_smoke__desc.Text;
         layer = 2.75f;
         mouse_opacity = 0;
         alpha = 0;
@@ -5592,10 +5593,10 @@ public partial class obj_effect_engineglow
     // tg: code/modules/cargo/supplypod.dm:609
     public obj_effect_engineglow()
     {
-        name = "";
+        name = Tt.obj_effect_engineglow.Text;
         icon = Dm.resource("icons/obj/supplypods.dmi");
         icon_state = "pod_glow_green";
-        desc = "";
+        desc = Tt.obj_effect_engineglow__desc.Text;
         layer = 5.05f;
         plane = -3;
         mouse_opacity = 0;
@@ -5613,8 +5614,8 @@ public partial class obj_effect_supplypod_rubble
     // tg: code/modules/cargo/supplypod.dm:627
     public obj_effect_supplypod_rubble()
     {
-        name = "debris";
-        desc = "A small crater of rubble. Closer inspection reveals the debris to be made primarily of space-grade metal fragments. You're pretty sure that this will disperse before too long.";
+        name = Tt.obj_effect_supplypod_rubble.Text;
+        desc = Tt.obj_effect_supplypod_rubble__desc.Text;
         icon = Dm.resource("icons/obj/supplypods.dmi");
         layer = 2.75f;
         icon_state = "rubble_bg";
@@ -5630,8 +5631,8 @@ public partial class obj_effect_pod_landingzone_effect
     // tg: code/modules/cargo/supplypod.dm:662
     public obj_effect_pod_landingzone_effect()
     {
-        name = "";
-        desc = "";
+        name = Tt.obj_effect_pod_landingzone_effect.Text;
+        desc = Tt.obj_effect_pod_landingzone_effect__desc.Text;
         icon = Dm.resource("icons/obj/supplypods_32x32.dmi");
         icon_state = "LZ_Slider";
         layer = 2.75f;
@@ -5649,8 +5650,8 @@ public partial class obj_effect_pod_landingzone
     // tg: code/modules/cargo/supplypod.dm:681
     public obj_effect_pod_landingzone()
     {
-        name = "Landing Zone Indicator";
-        desc = "A holographic projection designating the landing zone of something. It's probably best to stand back.";
+        name = Tt.obj_effect_pod_landingzone.Text;
+        desc = Tt.obj_effect_pod_landingzone__desc.Text;
         icon = Dm.resource("icons/obj/supplypods_32x32.dmi");
         icon_state = "LZ";
         layer = 2.75f;
@@ -5684,8 +5685,8 @@ public partial class obj_effect_immovablerod
     // tg: code/modules/events/immovable_rod/immovable_rod.dm:3
     public obj_effect_immovablerod()
     {
-        name = "immovable rod";
-        desc = "What the fuck is that?";
+        name = Tt.obj_effect_immovablerod.Text;
+        desc = Tt.obj_effect_immovablerod__desc.Text;
         icon = Dm.resource("icons/obj/anomaly.dmi");
         icon_state = "immrod";
         throwforce = 100;
@@ -5727,7 +5728,7 @@ public partial class obj_effect_fishing_float
     // tg: code/modules/fishing/fishing_minigame.dm:887
     public obj_effect_fishing_float()
     {
-        name = "float";
+        name = Tt.obj_effect_fishing_float.Text;
         icon = Dm.resource("icons/obj/fishing.dmi");
         icon_state = "float";
         mouse_opacity = 0;
@@ -5741,8 +5742,8 @@ public partial class obj_effect_food_cart_stand : obj_effect
     // tg: code/modules/food_and_drinks/machinery/food_cart.dm:135
     public obj_effect_food_cart_stand()
     {
-        name = "food cart tent";
-        desc = "Something to battle the sun, for there are no breaks for the burger flippers.";
+        name = Tt.obj_effect_food_cart_stand.Text;
+        desc = Tt.obj_effect_food_cart_stand__desc.Text;
         icon = Dm.resource("icons/obj/fluff/3x3.dmi");
         icon_state = "stand";
         layer = 4.1f;
@@ -5883,7 +5884,7 @@ public partial class obj_effect_sliding_puzzle
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/puzzle.dm:2
     public obj_effect_sliding_puzzle()
     {
-        name = "Sliding puzzle generator";
+        name = Tt.obj_effect_sliding_puzzle.Text;
         icon = Dm.resource("icons/obj/toys/balloons.dmi");
         icon_state = "syndballoon";
         invisibility = 101;
@@ -5936,7 +5937,7 @@ public partial class obj_effect_watcher_orbiter
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:142
     public obj_effect_watcher_orbiter()
     {
-        name = "watcher hatchling";
+        name = Tt.obj_effect_watcher_orbiter.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "watcher_baby";
         layer = 4.3f;
@@ -5963,7 +5964,7 @@ public partial class obj_effect_light_emitter
     // tg: code/modules/mining/mine_items.dm:5
     public obj_effect_light_emitter()
     {
-        name = "light emitter";
+        name = Tt.obj_effect_light_emitter.Text;
         icon_state = "lighting_marker";
         anchored = 1;
         invisibility = 101;
@@ -6028,8 +6029,8 @@ public partial class obj_effect_collapse
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/ash_walker_den.dm:132
     public obj_effect_collapse()
     {
-        name = "collapsing necropolis tendril";
-        desc = "Get your loot and get clear!";
+        name = Tt.obj_effect_collapse.Text;
+        desc = Tt.obj_effect_collapse__desc.Text;
         layer = 2.8f;
         icon = Dm.resource("icons/mob/simple/lavaland/nest.dmi");
         icon_state = "tendril";
@@ -6056,8 +6057,8 @@ public partial class obj_effect_replica_spawner
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:10
     public obj_effect_replica_spawner()
     {
-        name = "replica creator";
-        desc = "This creates a fluff object that looks exactly like the input, but like obviously a replica. Do not for the love of god use with stuff that has Initialize side effects.";
+        name = Tt.obj_effect_replica_spawner.Text;
+        desc = Tt.obj_effect_replica_spawner__desc.Text;
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "x2";
         invisibility = 101;
@@ -6074,8 +6075,8 @@ public partial class obj_effect_smooths_with_walls : obj_effect
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:117
     public obj_effect_smooths_with_walls()
     {
-        name = "effect that smooths with walls";
-        desc = "to supplement /turf/open/mirage.";
+        name = Tt.obj_effect_smooths_with_walls.Text;
+        desc = Tt.obj_effect_smooths_with_walls__desc.Text;
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "x2";
         invisibility = 101;
@@ -6093,8 +6094,8 @@ public partial class obj_effect_gluttony
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/sin_ruins.dm:4
     public obj_effect_gluttony()
     {
-        name = "gluttony's wall";
-        desc = "Only those who truly indulge may pass.";
+        name = Tt.obj_effect_gluttony.Text;
+        desc = Tt.obj_effect_gluttony__desc.Text;
         anchored = 1;
         density = 1;
         icon_state = "blob";
@@ -6126,8 +6127,8 @@ public partial class obj_effect_overloader_trap
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:222
     public obj_effect_overloader_trap()
     {
-        name = "overloader trap";
-        desc = "A trap that overloads machines to electrify people who walk nearby.";
+        name = Tt.obj_effect_overloader_trap.Text;
+        desc = Tt.obj_effect_overloader_trap__desc.Text;
         alpha = 70;
         max_integrity = 50;
         mouse_opacity = 0;
@@ -6165,8 +6166,8 @@ public partial class obj_effect_mapping_error : obj_effect
     // tg: code/modules/mapping/mapping_helpers.dm:112
     public obj_effect_mapping_error()
     {
-        name = "I AM ERROR";
-        desc = "IF YOU SEE ME, YELL AT A MAPPER!!!";
+        name = Tt.obj_effect_mapping_error.Text;
+        desc = Tt.obj_effect_mapping_error__desc.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "mapping_error";
     }
@@ -6191,8 +6192,8 @@ public partial class obj_effect_meteor
     // tg: code/modules/meteors/meteor_types.dm:4
     public obj_effect_meteor()
     {
-        name = Dm.text("\\proper the concept of meteor");
-        desc = "You should probably run instead of gawking at this.";
+        name = Tt.obj_effect_meteor.Text;
+        desc = Tt.obj_effect_meteor__desc.Text;
         icon = Dm.resource("icons/obj/meteor.dmi");
         icon_state = "small";
         density = 1;
@@ -6217,9 +6218,9 @@ public partial class obj_effect_meteor_meaty
     // tg: code/modules/meteors/meteor_types.dm:395
     public obj_effect_meteor_meaty()
     {
-        name = "meaty ore";
+        name = Tt.obj_effect_meteor_meaty.Text;
         icon_state = "meateor";
-        desc = "Just... don't think too hard about where this thing came from.";
+        desc = Tt.obj_effect_meteor_meaty__desc.Text;
         hits = 2;
         heavy = 1;
         meteorsound = Dm.resource("sound/effects/blob/blobattack.ogg");
@@ -6244,8 +6245,8 @@ public partial class obj_effect_meteor_meaty_changeling
     // tg: code/modules/meteors/meteor_changeling.dm:3
     public obj_effect_meteor_meaty_changeling()
     {
-        name = "unsettlingly meaty meteor";
-        desc = "A tightly packed knit of flesh and skin, pulsating with life.";
+        name = Tt.obj_effect_meteor_meaty_changeling.Text;
+        desc = Tt.obj_effect_meteor_meaty_changeling__desc.Text;
         icon_state = "changeling";
         heavy = 0;
         hits = 1;
@@ -6286,9 +6287,9 @@ public partial class obj_effect_meteor_dark_matteor
     // tg: code/modules/meteors/meteor_dark_matteor.dm:3
     public obj_effect_meteor_dark_matteor()
     {
-        name = "dark matt-eor";
+        name = Tt.obj_effect_meteor_dark_matteor.Text;
         icon_state = "dark_matter";
-        desc = "The most widely accepted theory is that dark matter is made up of weakly interacting massive particles (WIMPs). But seeing this malevolent force of imminent death careening towards you, gotta admit, it doesn't look so WIMPy anymore...";
+        desc = Tt.obj_effect_meteor_dark_matteor__desc.Text;
         hits = 15;
         hitpwr = 3;
         heavy = 1;
@@ -6313,7 +6314,7 @@ public partial class obj_effect_meteor_sand
     // tg: code/modules/meteors/meteor_types.dm:193
     public obj_effect_meteor_sand()
     {
-        name = "space sand";
+        name = Tt.obj_effect_meteor_sand.Text;
         icon_state = "dust";
         hits = 2;
         hitpwr = 1;
@@ -6329,7 +6330,7 @@ public partial class obj_effect_meteor_dust : obj_effect_meteor
     // tg: code/modules/meteors/meteor_types.dm:220
     public obj_effect_meteor_dust()
     {
-        name = "space dust";
+        name = Tt.obj_effect_meteor_dust.Text;
         icon_state = "dust";
         pass_flags = 5;
         hits = 1;
@@ -6353,7 +6354,7 @@ public partial class obj_effect_meteor_medium
     // tg: code/modules/meteors/meteor_types.dm:231
     public obj_effect_meteor_medium()
     {
-        name = "meteor";
+        name = Tt.obj_effect_meteor_medium.Text;
         dropamt = 3;
         threat = 5;
     }
@@ -6366,7 +6367,7 @@ public partial class obj_effect_meteor_big
     // tg: code/modules/meteors/meteor_types.dm:241
     public obj_effect_meteor_big()
     {
-        name = "big meteor";
+        name = Tt.obj_effect_meteor_big.Text;
         icon_state = "large";
         hits = 6;
         heavy = 1;
@@ -6382,8 +6383,8 @@ public partial class obj_effect_meteor_flaming
     // tg: code/modules/meteors/meteor_types.dm:254
     public obj_effect_meteor_flaming()
     {
-        name = "flaming meteor";
-        desc = "A veritable shooting star, both beautiful and frightening. You should probably keep your distance from this.";
+        name = Tt.obj_effect_meteor_flaming.Text;
+        desc = Tt.obj_effect_meteor_flaming__desc.Text;
         icon_state = "flaming";
         hits = 5;
         heavy = 1;
@@ -6407,8 +6408,8 @@ public partial class obj_effect_meteor_irradiated
     // tg: code/modules/meteors/meteor_types.dm:270
     public obj_effect_meteor_irradiated()
     {
-        name = "glowing meteor";
-        desc = "An irradiated chunk of space rock. You could probably stop and appreciate its incandescent green glow, if it weren't moving so fast.";
+        name = Tt.obj_effect_meteor_irradiated.Text;
+        desc = Tt.obj_effect_meteor_irradiated__desc.Text;
         icon_state = "glowing";
         heavy = 1;
         hits = 9;
@@ -6433,8 +6434,8 @@ public partial class obj_effect_meteor_cluster
     // tg: code/modules/meteors/meteor_types.dm:288
     public obj_effect_meteor_cluster()
     {
-        name = "cluster meteor";
-        desc = "A cluster of densely packed rocks, with a volatile core. You should probably get out of the way.";
+        name = Tt.obj_effect_meteor_cluster.Text;
+        desc = Tt.obj_effect_meteor_cluster__desc.Text;
         icon_state = "sharp";
         hits = 9;
         heavy = 1;
@@ -6451,8 +6452,8 @@ public partial class obj_effect_meteor_cluster_fragment : obj_effect_meteor
     // tg: code/modules/meteors/meteor_types.dm:313
     public obj_effect_meteor_cluster_fragment()
     {
-        name = "cluster meteor fragment";
-        desc = "A fast-moving fragment of exploded cluster-rock.";
+        name = Tt.obj_effect_meteor_cluster_fragment.Text;
+        desc = Tt.obj_effect_meteor_cluster_fragment__desc.Text;
         icon_state = "dust";
     }
 }
@@ -6464,9 +6465,9 @@ public partial class obj_effect_meteor_carp
     // tg: code/modules/meteors/meteor_types.dm:319
     public obj_effect_meteor_carp()
     {
-        name = "frozen carp";
+        name = Tt.obj_effect_meteor_carp.Text;
         icon_state = "carp";
-        desc = "Am I glad he's frozen in there, and that we're out here.";
+        desc = Tt.obj_effect_meteor_carp__desc.Text;
         hits = 4;
         meteorsound = Dm.resource("sound/mobs/humanoids/ethereal/ethereal_revive_fail.ogg");
         dropamt = 1;
@@ -6489,8 +6490,8 @@ public partial class obj_effect_meteor_bluespace
     // tg: code/modules/meteors/meteor_types.dm:336
     public obj_effect_meteor_bluespace()
     {
-        name = "bluespace meteor";
-        desc = "A large geode containing bluespace dust at its core, hurtling through space. That's the stuff the crew are here to research. How convenient for them.";
+        name = Tt.obj_effect_meteor_bluespace.Text;
+        desc = Tt.obj_effect_meteor_bluespace__desc.Text;
         icon_state = "bluespace";
         dropamt = 3;
         hits = 12;
@@ -6513,8 +6514,8 @@ public partial class obj_effect_meteor_banana
     // tg: code/modules/meteors/meteor_types.dm:351
     public obj_effect_meteor_banana()
     {
-        name = "bananium meteor";
-        desc = "Maybe it's a chunk blasted off of the legendary Clown Planet... How annoying.";
+        name = Tt.obj_effect_meteor_banana.Text;
+        desc = Tt.obj_effect_meteor_banana__desc.Text;
         icon_state = "bananium";
         dropamt = 4;
         hits = 175;
@@ -6539,8 +6540,8 @@ public partial class obj_effect_meteor_emp
     // tg: code/modules/meteors/meteor_types.dm:376
     public obj_effect_meteor_emp()
     {
-        name = "electromagnetically charged meteor";
-        desc = "It radiates with captive energy, ready to be let loose upon the world.";
+        name = Tt.obj_effect_meteor_emp.Text;
+        desc = Tt.obj_effect_meteor_emp__desc.Text;
         icon_state = "bluespace";
         hits = 6;
         threat = 10;
@@ -6555,9 +6556,9 @@ public partial class obj_effect_meteor_tunguska
     // tg: code/modules/meteors/meteor_types.dm:438
     public obj_effect_meteor_tunguska()
     {
-        name = "tunguska meteor";
+        name = Tt.obj_effect_meteor_tunguska.Text;
         icon_state = "flaming";
-        desc = "Your life briefly passes before your eyes the moment you lay them on this monstrosity.";
+        desc = Tt.obj_effect_meteor_tunguska__desc.Text;
         hits = 30;
         hitpwr = 3;
         heavy = 1;
@@ -6581,8 +6582,8 @@ public partial class obj_effect_meteor_pumpkin
     // tg: code/modules/meteors/meteor_types.dm:464
     public obj_effect_meteor_pumpkin()
     {
-        name = "PUMPKING";
-        desc = "THE PUMPKING'S COMING!";
+        name = Tt.obj_effect_meteor_pumpkin.Text;
+        desc = Tt.obj_effect_meteor_pumpkin__desc.Text;
         icon = Dm.resource("icons/obj/meteor.dmi");
         icon_state = "spooky";
         hits = 10;
@@ -6608,8 +6609,8 @@ public partial class obj_effect_extraction_holder
     // tg: code/modules/mining/fulton.dm:358
     public obj_effect_extraction_holder()
     {
-        name = "extraction holder";
-        desc = "you shouldn't see this";
+        name = Tt.obj_effect_extraction_holder.Text;
+        desc = Tt.obj_effect_extraction_holder__desc.Text;
     }
 }
 
@@ -6620,8 +6621,8 @@ public partial class obj_effect_wisp
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:71
     public obj_effect_wisp()
     {
-        name = "friendly wisp";
-        desc = "Happy to light your way.";
+        name = Tt.obj_effect_wisp.Text;
+        desc = Tt.obj_effect_wisp__desc.Text;
         icon = Dm.resource("icons/obj/lighting.dmi");
         icon_state = "orb";
         light_system = 2;
@@ -6656,8 +6657,8 @@ public partial class obj_effect_immortality_talisman
     // tg: code/modules/mining/lavaland/mining_loot/equipment.dm:168
     public obj_effect_immortality_talisman()
     {
-        name = "hole in reality";
-        desc = "It's shaped an awful lot like a person.";
+        name = Tt.obj_effect_immortality_talisman.Text;
+        desc = Tt.obj_effect_immortality_talisman__desc.Text;
         icon_state = "blank";
         icon = Dm.resource("icons/effects/effects.dmi");
     }
@@ -6683,7 +6684,7 @@ public partial class obj_effect_thing_acid
     // tg: code/modules/mob/living/basic/boss/thing/thing_objects.dm:110
     public obj_effect_thing_acid()
     {
-        name = "stomach acid";
+        name = Tt.obj_effect_thing_acid.Text;
         icon = Dm.resource("icons/effects/acid.dmi");
         icon_state = "default";
         layer = 3.7f;
@@ -6701,7 +6702,7 @@ public partial class obj_effect_slippery_acid
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:67
     public obj_effect_slippery_acid()
     {
-        name = "slippery acid";
+        name = Tt.obj_effect_slippery_acid.Text;
         icon = Dm.resource("icons/effects/acid.dmi");
         icon_state = "default";
         layer = 3.7f;
@@ -6722,7 +6723,7 @@ public partial class obj_effect_bileworm_acid
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:153
     public obj_effect_bileworm_acid()
     {
-        name = "acidic bile";
+        name = Tt.obj_effect_bileworm_acid.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "bile_glob";
         layer = 4.7f;
@@ -6765,7 +6766,7 @@ public partial class obj_effect_brimbeam
     // tg: code/modules/mob/living/basic/lavaland/brimdemon/brimbeam.dm:128
     public obj_effect_brimbeam()
     {
-        name = "brimbeam";
+        name = Tt.obj_effect_brimbeam.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "brimbeam_mid";
         layer = 4.1f;
@@ -6791,7 +6792,7 @@ public partial class obj_effect_goliath_tentacle
     // tg: code/modules/mob/living/basic/lavaland/goliath/tentacle.dm:3
     public obj_effect_goliath_tentacle()
     {
-        name = "goliath tentacle";
+        name = Tt.obj_effect_goliath_tentacle.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "goliath_tentacle_spawn";
         layer = 3.7f;
@@ -6835,8 +6836,8 @@ public partial class obj_effect_hierophant
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:760
     public obj_effect_hierophant()
     {
-        name = "hierophant beacon";
-        desc = "A strange beacon, allowing mass teleportation for those able to use it.";
+        name = Tt.obj_effect_hierophant.Text;
+        desc = Tt.obj_effect_hierophant__desc.Text;
         icon = Dm.resource("icons/obj/mining_zones/artefacts.dmi");
         icon_state = "hierophant_tele_off";
         light_range = 2;
@@ -6855,7 +6856,7 @@ public partial class obj_effect_wizard_tentacle
     // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:45
     public obj_effect_wizard_tentacle()
     {
-        name = "tentacle";
+        name = Tt.obj_effect_wizard_tentacle.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "goliath_tentacle_wiggle";
         layer = 3.7f;
@@ -6883,8 +6884,8 @@ public partial class obj_effect_nettingportal
     // tg: code/modules/projectiles/projectile/energy/net_snare.dm:34
     public obj_effect_nettingportal()
     {
-        name = "DRAGnet teleportation field";
-        desc = "A field of bluespace energy, locking on to teleport a target.";
+        name = Tt.obj_effect_nettingportal.Text;
+        desc = Tt.obj_effect_nettingportal__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "dragnetfield";
         light_range = 3;
@@ -6899,8 +6900,8 @@ public partial class obj_effect_cross_action
     // tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:92
     public obj_effect_cross_action()
     {
-        name = "cross me";
-        desc = "for crossing";
+        name = Tt.obj_effect_cross_action.Text;
+        desc = Tt.obj_effect_cross_action__desc.Text;
         anchored = 1;
     }
 }
@@ -6917,8 +6918,8 @@ public partial class obj_effect_cross_action_spacetime_dist
     // tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:97
     public obj_effect_cross_action_spacetime_dist()
     {
-        name = "spacetime distortion";
-        desc = "A distortion in spacetime. You can hear faint music...";
+        name = Tt.obj_effect_cross_action_spacetime_dist.Text;
+        desc = Tt.obj_effect_cross_action_spacetime_dist__desc.Text;
         icon_state = "";
     }
 }
@@ -6932,8 +6933,8 @@ public partial class obj_effect_skyfall_landingzone
     // tg: code/modules/vehicles/mecha/combat/savannah_ivanov.dm:372
     public obj_effect_skyfall_landingzone()
     {
-        name = "Landing Zone Indicator";
-        desc = "A holographic projection designating the landing zone of something. It's probably best to stand back.";
+        name = Tt.obj_effect_skyfall_landingzone.Text;
+        desc = Tt.obj_effect_skyfall_landingzone__desc.Text;
         icon = Dm.resource("icons/mob/telegraphing/telegraph_96x96.dmi");
         icon_state = "target_largebox";
         layer = 3.7f;

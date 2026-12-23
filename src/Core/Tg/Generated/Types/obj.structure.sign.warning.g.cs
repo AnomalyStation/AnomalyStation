@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_structure_sign_warning;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,9 +17,9 @@ public partial class obj_structure_sign_warning : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_warning.dm:7
     public obj_structure_sign_warning()
     {
-        name = Dm.text("\\improper WARNING sign");
+        name = Tt.obj_structure_sign_warning.Text;
         sign_change_name = "Warning";
-        desc = "A warning sign.";
+        desc = Tt.obj_structure_sign_warning__desc.Text;
         icon_state = "securearea";
         is_editable = 1;
     }
@@ -142,9 +143,9 @@ public partial class obj_structure_sign_warning_secure_area : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_warning.dm:17
     public obj_structure_sign_warning_secure_area()
     {
-        name = Dm.text("\\improper SECURE AREA sign");
+        name = Tt.obj_structure_sign_warning_secure_area.Text;
         sign_change_name = "Warning - Secure Area";
-        desc = "A warning sign which reads 'SECURE AREA'.";
+        desc = Tt.obj_structure_sign_warning_secure_area__desc.Text;
     }
 }
 
@@ -266,9 +267,9 @@ public partial class obj_structure_sign_warning_docking : obj_structure_sign_war
     // tg: code/game/objects/structures/signs/signs_warning.dm:25
     public obj_structure_sign_warning_docking()
     {
-        name = Dm.text("\\improper KEEP CLEAR: DOCKING AREA sign");
+        name = Tt.obj_structure_sign_warning_docking.Text;
         sign_change_name = "Warning - Docking Area";
-        desc = "A warning sign which reads 'KEEP CLEAR OF DOCKING AREA'.";
+        desc = Tt.obj_structure_sign_warning_docking__desc.Text;
     }
 }
 
@@ -338,9 +339,9 @@ public partial class obj_structure_sign_warning_biohazard : obj_structure_sign_w
     // tg: code/game/objects/structures/signs/signs_warning.dm:32
     public obj_structure_sign_warning_biohazard()
     {
-        name = Dm.text("\\improper BIOHAZARD sign");
+        name = Tt.obj_structure_sign_warning_biohazard.Text;
         sign_change_name = "Warning - Biohazard";
-        desc = "A warning sign which reads 'BIOHAZARD'.";
+        desc = Tt.obj_structure_sign_warning_biohazard__desc.Text;
         icon_state = "bio";
     }
 }
@@ -411,9 +412,9 @@ public partial class obj_structure_sign_warning_electric_shock : obj_structure_s
     // tg: code/game/objects/structures/signs/signs_warning.dm:40
     public obj_structure_sign_warning_electric_shock()
     {
-        name = Dm.text("\\improper HIGH VOLTAGE sign");
+        name = Tt.obj_structure_sign_warning_electric_shock.Text;
         sign_change_name = "Warning - High Voltage";
-        desc = "A warning sign which reads 'HIGH VOLTAGE'.";
+        desc = Tt.obj_structure_sign_warning_electric_shock__desc.Text;
         icon_state = "shock";
     }
 }
@@ -484,9 +485,9 @@ public partial class obj_structure_sign_warning_vacuum : obj_structure_sign_warn
     // tg: code/game/objects/structures/signs/signs_warning.dm:48
     public obj_structure_sign_warning_vacuum()
     {
-        name = Dm.text("\\improper HARD VACUUM AHEAD sign");
+        name = Tt.obj_structure_sign_warning_vacuum.Text;
         sign_change_name = "Warning - Hard Vacuum";
-        desc = "A warning sign which reads 'HARD VACUUM AHEAD'.";
+        desc = Tt.obj_structure_sign_warning_vacuum__desc.Text;
         icon_state = "space";
     }
 }
@@ -557,9 +558,9 @@ public partial class obj_structure_sign_warning_vacuum_external : obj_structure_
     // tg: code/game/objects/structures/signs/signs_warning.dm:56
     public obj_structure_sign_warning_vacuum_external()
     {
-        name = Dm.text("\\improper EXTERNAL AIRLOCK sign");
+        name = Tt.obj_structure_sign_warning_vacuum_external.Text;
         sign_change_name = "Warning - External Airlock";
-        desc = "A warning sign which reads 'EXTERNAL AIRLOCK'.";
+        desc = Tt.obj_structure_sign_warning_vacuum_external__desc.Text;
         layer = 4;
     }
 }
@@ -630,9 +631,9 @@ public partial class obj_structure_sign_warning_deathsposal : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_warning.dm:64
     public obj_structure_sign_warning_deathsposal()
     {
-        name = Dm.text("\\improper DISPOSAL: LEADS TO SPACE sign");
+        name = Tt.obj_structure_sign_warning_deathsposal.Text;
         sign_change_name = "Warning - Disposals: Leads to Space";
-        desc = "A warning sign which reads 'DISPOSAL: LEADS TO SPACE'.";
+        desc = Tt.obj_structure_sign_warning_deathsposal__desc.Text;
         icon_state = "deathsposal";
     }
 }
@@ -703,9 +704,9 @@ public partial class obj_structure_sign_warning_bodysposal : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_warning.dm:72
     public obj_structure_sign_warning_bodysposal()
     {
-        name = Dm.text("\\improper DISPOSAL: LEADS TO MORGUE sign");
+        name = Tt.obj_structure_sign_warning_bodysposal.Text;
         sign_change_name = "Warning - Disposals: Leads to Morgue";
-        desc = "A warning sign which reads 'DISPOSAL: LEADS TO MORGUE'.";
+        desc = Tt.obj_structure_sign_warning_bodysposal__desc.Text;
         icon_state = "bodysposal";
     }
 }
@@ -776,9 +777,9 @@ public partial class obj_structure_sign_warning_fire : obj_structure_sign_warnin
     // tg: code/game/objects/structures/signs/signs_warning.dm:80
     public obj_structure_sign_warning_fire()
     {
-        name = Dm.text("\\improper DANGER: FIRE sign");
+        name = Tt.obj_structure_sign_warning_fire.Text;
         sign_change_name = "Warning - Fire Hazard";
-        desc = "A warning sign which reads 'DANGER: FIRE'.";
+        desc = Tt.obj_structure_sign_warning_fire__desc.Text;
         icon_state = "fire";
         resistance_flags = 2;
     }
@@ -850,9 +851,9 @@ public partial class obj_structure_sign_warning_no_smoking : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_warning.dm:89
     public obj_structure_sign_warning_no_smoking()
     {
-        name = Dm.text("\\improper NO SMOKING sign");
+        name = Tt.obj_structure_sign_warning_no_smoking.Text;
         sign_change_name = "Warning - No Smoking";
-        desc = "A warning sign which reads 'NO SMOKING'.";
+        desc = Tt.obj_structure_sign_warning_no_smoking__desc.Text;
         icon_state = "nosmoking2";
         resistance_flags = 4;
     }
@@ -924,9 +925,9 @@ public partial class obj_structure_sign_warning_no_smoking_circle : obj_structur
     // tg: code/game/objects/structures/signs/signs_warning.dm:98
     public obj_structure_sign_warning_no_smoking_circle()
     {
-        name = Dm.text("\\improper NO SMOKING sign");
+        name = Tt.obj_structure_sign_warning_no_smoking_circle.Text;
         sign_change_name = "Warning - No Smoking Alt";
-        desc = "A warning sign which reads 'NO SMOKING'.";
+        desc = Tt.obj_structure_sign_warning_no_smoking_circle__desc.Text;
         icon_state = "nosmoking";
     }
 }
@@ -1001,9 +1002,9 @@ public partial class obj_structure_sign_warning_yes_smoking_circle : obj_structu
     // tg: code/game/objects/structures/signs/signs_warning.dm:106
     public obj_structure_sign_warning_yes_smoking_circle()
     {
-        name = Dm.text("\\improper YES SMOKING sign");
+        name = Tt.obj_structure_sign_warning_yes_smoking_circle.Text;
         sign_change_name = "Warning - Yes Smoking";
-        desc = "A warning sign which reads 'YES SMOKING'.";
+        desc = Tt.obj_structure_sign_warning_yes_smoking_circle__desc.Text;
         icon_state = "yessmoking";
     }
 }
@@ -1074,9 +1075,9 @@ public partial class obj_structure_sign_warning_radiation : obj_structure_sign_w
     // tg: code/game/objects/structures/signs/signs_warning.dm:114
     public obj_structure_sign_warning_radiation()
     {
-        name = Dm.text("\\improper HAZARDOUS RADIATION sign");
+        name = Tt.obj_structure_sign_warning_radiation.Text;
         sign_change_name = "Warning - Radiation";
-        desc = "A warning sign alerting the user of potential radiation hazards.";
+        desc = Tt.obj_structure_sign_warning_radiation__desc.Text;
         icon_state = "radiation";
     }
 }
@@ -1147,9 +1148,9 @@ public partial class obj_structure_sign_warning_radiation_rad_area : obj_structu
     // tg: code/game/objects/structures/signs/signs_warning.dm:122
     public obj_structure_sign_warning_radiation_rad_area()
     {
-        name = Dm.text("\\improper RADIOACTIVE AREA sign");
+        name = Tt.obj_structure_sign_warning_radiation_rad_area.Text;
         sign_change_name = "Warning - Radioactive Area";
-        desc = "A warning sign which reads 'RADIOACTIVE AREA'.";
+        desc = Tt.obj_structure_sign_warning_radiation_rad_area__desc.Text;
     }
 }
 
@@ -1219,9 +1220,9 @@ public partial class obj_structure_sign_warning_xeno_mining : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_warning.dm:129
     public obj_structure_sign_warning_xeno_mining()
     {
-        name = Dm.text("\\improper DANGEROUS ALIEN LIFE sign");
+        name = Tt.obj_structure_sign_warning_xeno_mining.Text;
         sign_change_name = "Warning - Xenos";
-        desc = "A sign that warns would-be travellers of hostile alien life in the vicinity.";
+        desc = Tt.obj_structure_sign_warning_xeno_mining__desc.Text;
         icon = Dm.resource("icons/obj/signs.dmi");
         icon_state = "xeno_warning";
     }
@@ -1293,9 +1294,9 @@ public partial class obj_structure_sign_warning_engine_safety : obj_structure_si
     // tg: code/game/objects/structures/signs/signs_warning.dm:138
     public obj_structure_sign_warning_engine_safety()
     {
-        name = Dm.text("\\improper ENGINEERING SAFETY sign");
+        name = Tt.obj_structure_sign_warning_engine_safety.Text;
         sign_change_name = "Warning - Engineering Safety Protocols";
-        desc = "A sign detailing the various safety protocols when working on-site to ensure a safe shift.";
+        desc = Tt.obj_structure_sign_warning_engine_safety__desc.Text;
         icon_state = "safety";
     }
 }
@@ -1366,9 +1367,9 @@ public partial class obj_structure_sign_warning_explosives : obj_structure_sign_
     // tg: code/game/objects/structures/signs/signs_warning.dm:146
     public obj_structure_sign_warning_explosives()
     {
-        name = Dm.text("\\improper HIGH EXPLOSIVES sign");
+        name = Tt.obj_structure_sign_warning_explosives.Text;
         sign_change_name = "Warning - Explosives";
-        desc = "A warning sign which reads 'HIGH EXPLOSIVES'.";
+        desc = Tt.obj_structure_sign_warning_explosives__desc.Text;
         icon_state = "explosives";
     }
 }
@@ -1439,9 +1440,9 @@ public partial class obj_structure_sign_warning_explosives_alt : obj_structure_s
     // tg: code/game/objects/structures/signs/signs_warning.dm:154
     public obj_structure_sign_warning_explosives_alt()
     {
-        name = Dm.text("\\improper HIGH EXPLOSIVES sign");
+        name = Tt.obj_structure_sign_warning_explosives_alt.Text;
         sign_change_name = "Warning - Explosives Alt";
-        desc = "A warning sign which reads 'HIGH EXPLOSIVES'.";
+        desc = Tt.obj_structure_sign_warning_explosives_alt__desc.Text;
         icon_state = "explosives2";
     }
 }
@@ -1512,9 +1513,9 @@ public partial class obj_structure_sign_warning_test_chamber : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_warning.dm:162
     public obj_structure_sign_warning_test_chamber()
     {
-        name = Dm.text("\\improper TESTING AREA sign");
+        name = Tt.obj_structure_sign_warning_test_chamber.Text;
         sign_change_name = "Warning - Testing Area";
-        desc = "A sign that warns of high-power testing equipment in the area.";
+        desc = Tt.obj_structure_sign_warning_test_chamber__desc.Text;
         icon_state = "testchamber";
     }
 }
@@ -1585,9 +1586,9 @@ public partial class obj_structure_sign_warning_firing_range : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_warning.dm:170
     public obj_structure_sign_warning_firing_range()
     {
-        name = Dm.text("\\improper FIRING RANGE sign");
+        name = Tt.obj_structure_sign_warning_firing_range.Text;
         sign_change_name = "Warning - Firing Range";
-        desc = "A sign reminding you to remain behind the firing line, and to wear ear protection.";
+        desc = Tt.obj_structure_sign_warning_firing_range__desc.Text;
         icon_state = "firingrange";
     }
 }
@@ -1658,9 +1659,9 @@ public partial class obj_structure_sign_warning_cold_temp : obj_structure_sign_w
     // tg: code/game/objects/structures/signs/signs_warning.dm:178
     public obj_structure_sign_warning_cold_temp()
     {
-        name = Dm.text("\\improper FREEZING AIR sign");
+        name = Tt.obj_structure_sign_warning_cold_temp.Text;
         sign_change_name = "Warning - Temp: Cold";
-        desc = "A sign that warns of extremely cold air in the vicinity.";
+        desc = Tt.obj_structure_sign_warning_cold_temp__desc.Text;
         icon_state = "cold";
     }
 }
@@ -1731,9 +1732,9 @@ public partial class obj_structure_sign_warning_hot_temp : obj_structure_sign_wa
     // tg: code/game/objects/structures/signs/signs_warning.dm:186
     public obj_structure_sign_warning_hot_temp()
     {
-        name = Dm.text("\\improper SUPERHEATED AIR sign");
+        name = Tt.obj_structure_sign_warning_hot_temp.Text;
         sign_change_name = "Warning - Temp: Hot";
-        desc = "A sign that warns of extremely hot air in the vicinity.";
+        desc = Tt.obj_structure_sign_warning_hot_temp__desc.Text;
         icon_state = "heat";
     }
 }
@@ -1804,9 +1805,9 @@ public partial class obj_structure_sign_warning_gas_mask : obj_structure_sign_wa
     // tg: code/game/objects/structures/signs/signs_warning.dm:194
     public obj_structure_sign_warning_gas_mask()
     {
-        name = Dm.text("\\improper CONTAMINATED AIR sign");
+        name = Tt.obj_structure_sign_warning_gas_mask.Text;
         sign_change_name = "Warning - Contaminated Air";
-        desc = "A sign that warns of dangerous particulates or gasses in the air, instructing you to wear internals.";
+        desc = Tt.obj_structure_sign_warning_gas_mask__desc.Text;
         icon_state = "gasmask";
     }
 }
@@ -1877,9 +1878,9 @@ public partial class obj_structure_sign_warning_chem_diamond : obj_structure_sig
     // tg: code/game/objects/structures/signs/signs_warning.dm:202
     public obj_structure_sign_warning_chem_diamond()
     {
-        name = Dm.text("\\improper REACTIVE CHEMICALS sign");
+        name = Tt.obj_structure_sign_warning_chem_diamond.Text;
         sign_change_name = "Warning - Hazardous Chemicals sign";
-        desc = "A sign that warns of potentially reactive chemicals nearby, be they explosive, flammable, or acidic.";
+        desc = Tt.obj_structure_sign_warning_chem_diamond__desc.Text;
         icon_state = "chemdiamond";
     }
 }
@@ -1950,9 +1951,9 @@ public partial class obj_structure_sign_warning_doors : obj_structure_sign_warni
     // tg: code/game/objects/structures/signs/signs_warning.dm:210
     public obj_structure_sign_warning_doors()
     {
-        name = Dm.text("\\improper BLAST DOORS sign");
+        name = Tt.obj_structure_sign_warning_doors.Text;
         sign_change_name = "Warning - Blast Doors";
-        desc = "A sign that shows there are doors here. There are doors everywhere!";
+        desc = Tt.obj_structure_sign_warning_doors__desc.Text;
         icon_state = "doors";
     }
 }
@@ -2023,9 +2024,9 @@ public partial class obj_structure_sign_warning_pods : obj_structure_sign_warnin
     // tg: code/game/objects/structures/signs/signs_warning.dm:220
     public obj_structure_sign_warning_pods()
     {
-        name = Dm.text("\\improper ESCAPE PODS sign");
+        name = Tt.obj_structure_sign_warning_pods.Text;
         sign_change_name = "Location - Escape Pods";
-        desc = "A warning sign which reads 'ESCAPE PODS'.";
+        desc = Tt.obj_structure_sign_warning_pods__desc.Text;
         icon_state = "pods";
     }
 }
@@ -2096,9 +2097,9 @@ public partial class obj_structure_sign_warning_rad_shelter : obj_structure_sign
     // tg: code/game/objects/structures/signs/signs_warning.dm:228
     public obj_structure_sign_warning_rad_shelter()
     {
-        name = Dm.text("\\improper RADSTORM SHELTER sign");
+        name = Tt.obj_structure_sign_warning_rad_shelter.Text;
         sign_change_name = "Location - Radstorm Shelter";
-        desc = "A warning sign which reads 'RADSTORM SHELTER'.";
+        desc = Tt.obj_structure_sign_warning_rad_shelter__desc.Text;
         icon_state = "radshelter";
     }
 }

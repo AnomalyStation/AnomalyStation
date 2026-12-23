@@ -1,12 +1,12 @@
 using System.IO;
+using System.Text;
 
 namespace Anomaly.Core.Locale;
 
 /// <summary>
-/// One language's translation, loaded from its folder (docs/ai/specs/localization.md 4.2). The English text is the
-/// key everywhere, and a missing translation is a null answer, which callers show as English. A language is only
-/// data: <c>language.toml</c> (its name, plural rule and genders), any number of <c>.po</c> files and
-/// <c>names.toml</c>. Adding a language is adding a folder.
+/// What a language is and its translation of the interface, loaded from its folder: <c>language.toml</c> (its name,
+/// genders and keyboard layout) and any number of <c>.po</c> files. There the English text is the key, and a missing
+/// translation is a null answer, which callers show as English. The game's own texts are <see cref="FluentMessages"/>.
 /// </summary>
 public sealed class LocaleData
 {
@@ -14,14 +14,11 @@ public sealed class LocaleData
     public string Code = "";
     /// <summary>The language's own name, as the language list shows it (<c>Русский</c>).</summary>
     public string Name = "";
-    public PluralRule Plural = new(PluralRule.OneOther);
-    /// <summary>The language's genders in the order a template's gender choice lists its words.</summary>
+    /// <summary>The language's genders: what the <c>.gender</c> of a name may be.</summary>
     public string[] Genders = Array.Empty<string>();
 
     readonly Dictionary<string, string> _text = new(StringComparer.Ordinal);
     readonly Dictionary<(string Context, string Id), string> _withContext = new();
-    Dictionary<string, NameForms> _names = new(StringComparer.Ordinal);
-    Dictionary<string, NameForms> _namesLower;
 
     /// <summary>Every translated text without a context, as (English, translation).</summary>
     public IEnumerable<KeyValuePair<string, string>> Texts => _text;
@@ -38,8 +35,8 @@ public sealed class LocaleData
         return at >= 0 && at < _layoutLatin.Length ? _layoutLatin[at] : letter;
     }
 
-    /// <summary>How many translated texts and names the language holds.</summary>
-    public int Count => _text.Count + _withContext.Count + _names.Count;
+    /// <summary>How many translated texts the <c>.po</c> files hold.</summary>
+    public int Count => _text.Count + _withContext.Count;
 
     /// <summary>The languages under <paramref name="root"/>: each folder that has a <c>language.toml</c>, as (code, own name).</summary>
     public static List<(string Code, string Name)> List(string root)
@@ -58,7 +55,7 @@ public sealed class LocaleData
         return list;
     }
 
-    /// <summary>Loads the language in <paramref name="folder"/>: its <c>language.toml</c>, every <c>.po</c> file and <c>names.toml</c>.</summary>
+    /// <summary>Loads the language in <paramref name="folder"/>: its <c>language.toml</c> and every <c>.po</c> file.</summary>
     public static LocaleData Load(string folder)
     {
         var data = new LocaleData { Code = Path.GetFileName(folder.TrimEnd('/', '\\')) };
@@ -67,19 +64,16 @@ public sealed class LocaleData
         string[] files = Directory.GetFiles(folder, "*.po");
         Array.Sort(files, StringComparer.Ordinal);
         foreach (string po in files) data.Add(PoFile.Load(po));
-        string names = Path.Combine(folder, "names.toml");
-        if (File.Exists(names)) data.AddNames(NamesFile.Load(names));
         return data;
     }
 
-    /// <summary>Reads <c>language.toml</c>: <c>name</c>, <c>plural</c> (gettext's Plural-Forms) and <c>genders</c> (words separated by spaces).</summary>
+    /// <summary>Reads <c>language.toml</c>: <c>name</c>, <c>genders</c> (words separated by spaces), <c>layout</c> and <c>layout_latin</c>.</summary>
     public void ReadLanguage(string toml)
     {
-        foreach (var (_, key, value) in NamesFile.TomlLines(toml))
+        foreach (var (_, key, value) in TomlLines(toml))
             switch (key)
             {
                 case "name": Name = value; break;
-                case "plural": Plural = new PluralRule(value); break;
                 case "genders": Genders = value.Split(' ', StringSplitOptions.RemoveEmptyEntries); break;
                 case "layout": _layout = value; break;
                 case "layout_latin": _layoutLatin = value; break;
@@ -101,47 +95,64 @@ public sealed class LocaleData
 
     public void Add(string english, string translated) => _text[english] = translated;
 
-    public void AddNames(Dictionary<string, NameForms> names)
-    {
-        if (_names.Count == 0) _names = names;
-        else foreach (var pair in names) _names.TryAdd(pair.Key, pair.Value);
-        _namesLower = null;
-    }
-
     /// <summary>
     /// The translation of <paramref name="english"/>, or null when there is none. A text that starts with a capital
-    /// and has no entry of its own uses the entry of the same text without it, capitalized: tg capitalizes names
-    /// and sentence starts in code.
+    /// and has no entry of its own uses the entry of the same text without it, capitalized.
     /// </summary>
     public string Text(string english, string context = null)
     {
         if (string.IsNullOrEmpty(english)) return null;
         if (context != null && _withContext.TryGetValue((context, english), out string found)) return found;
         if (_text.TryGetValue(english, out found)) return found;
-        NameForms name = NameExact(english);
-        if (name != null) return name.Plain;
         if (!char.IsUpper(english[0])) return null;
         string lower = char.ToLowerInvariant(english[0]) + english.Substring(1);
-        if (_text.TryGetValue(lower, out found)) return Capitalize(found);
-        name = NameExact(lower);
-        return name != null ? Capitalize(name.Plain) : null;
+        return _text.TryGetValue(lower, out found) ? Capitalize(found) : null;
     }
 
-    NameForms NameExact(string english) => _names.TryGetValue(english, out NameForms forms) && forms.Plain != null ? forms : null;
-
-    /// <summary>The forms of the name <paramref name="english"/>, found exactly or ignoring case; null when the language has none.</summary>
-    public NameForms NameOf(string english)
+    /// <summary>
+    /// The lines of a simple TOML text (table headers and string values) as (table, key, value): a table header gives
+    /// a line with a null key, and a key before any header has a null table.
+    /// </summary>
+    public static IEnumerable<(string Table, string Key, string Value)> TomlLines(string text)
     {
-        if (string.IsNullOrEmpty(english)) return null;
-        NameForms forms = NameExact(english);
-        if (forms != null) return forms;
-        if (_namesLower == null)
+        string table = null;
+        foreach (string raw in text.Split('\n'))
         {
-            var lower = new Dictionary<string, NameForms>(StringComparer.Ordinal);
-            foreach (var pair in _names) if (pair.Value.Plain != null) lower.TryAdd(pair.Key.ToLowerInvariant(), pair.Value);
-            _namesLower = lower;
+            string line = raw.Trim();
+            if (line.Length == 0 || line[0] == '#') continue;
+            if (line[0] == '[')
+            {
+                int close = line.LastIndexOf(']');
+                if (close < 0) continue;
+                table = Unquote(line.Substring(1, close - 1).Trim());
+                yield return (table, null, null);
+                continue;
+            }
+            int eq = line.IndexOf('=');
+            if (eq <= 0) continue;
+            yield return (table, Unquote(line.Substring(0, eq).Trim()), Unquote(line.Substring(eq + 1).Trim()));
         }
-        return _namesLower.TryGetValue(english.ToLowerInvariant(), out forms) ? forms : null;
+    }
+
+    static string Unquote(string s)
+    {
+        if (s.Length >= 2 && s[0] == '\'' && s[^1] == '\'') return s.Substring(1, s.Length - 2);
+        if (s.Length < 2 || s[0] != '"') return s;
+        var sb = new StringBuilder(s.Length);
+        for (int i = 1; i < s.Length; i++)
+        {
+            char c = s[i];
+            if (c == '"') break;
+            if (c != '\\' || i + 1 >= s.Length) { sb.Append(c); continue; }
+            c = s[++i];
+            if (c == 'u' && i + 4 < s.Length && int.TryParse(s.AsSpan(i + 1, 4), System.Globalization.NumberStyles.HexNumber, null, out int code))
+            {
+                sb.Append((char)code);
+                i += 4;
+            }
+            else sb.Append(c switch { 'n' => '\n', 't' => '\t', 'r' => '\r', _ => c });
+        }
+        return sb.ToString();
     }
 
     public static string Capitalize(string s) =>

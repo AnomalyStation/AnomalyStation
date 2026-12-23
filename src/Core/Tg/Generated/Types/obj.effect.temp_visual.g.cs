@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_temp_visual;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,8 +34,8 @@ public partial class obj_effect_temp_visual_dragon_swoop : obj_effect_temp_visua
     // tg: code/datums/actions/mobs/lava_swoop.dm:192
     public obj_effect_temp_visual_dragon_swoop()
     {
-        name = "certain death";
-        desc = "Don't just stand there, move!";
+        name = Tt.obj_effect_temp_visual_dragon_swoop.Text;
+        desc = Tt.obj_effect_temp_visual_dragon_swoop__desc.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "landing";
         layer = 3.7f;
@@ -228,7 +229,7 @@ public partial class obj_effect_temp_visual_point
     // tg: code/modules/point/point.dm:73
     public obj_effect_temp_visual_point()
     {
-        name = "pointer";
+        name = Tt.obj_effect_temp_visual_point.Text;
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "arrow";
         plane = 6;
@@ -243,7 +244,7 @@ public partial class obj_effect_temp_visual_point_callout
     // tg: code/datums/components/callouts.dm:133
     public obj_effect_temp_visual_point_callout()
     {
-        name = "callout";
+        name = Tt.obj_effect_temp_visual_point_callout.Text;
         icon = Dm.resource("icons/effects/callouts.dmi");
         icon_state = "point";
         duration = 50;
@@ -285,8 +286,8 @@ public partial class obj_effect_temp_visual_plasma_soul
     // tg: code/datums/martial/plasma_fist.dm:179
     public obj_effect_temp_visual_plasma_soul()
     {
-        name = "plasma energy";
-        desc = "Leftover energy brought out from The Plasma Fist.";
+        name = Tt.obj_effect_temp_visual_plasma_soul.Text;
+        desc = Tt.obj_effect_temp_visual_plasma_soul__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "plasmasoul";
         duration = 30;
@@ -569,7 +570,7 @@ public partial class obj_effect_temp_visual_cult_sparks : obj_effect_temp_visual
     public obj_effect_temp_visual_cult_sparks()
     {
         randomdir = 1;
-        name = "blood sparks";
+        name = Tt.obj_effect_temp_visual_cult_sparks.Text;
         icon_state = "bloodsparkles";
     }
 }
@@ -581,7 +582,7 @@ public partial class obj_effect_temp_visual_cult_blood : obj_effect_temp_visual_
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:13
     public obj_effect_temp_visual_cult_blood()
     {
-        name = "blood jaunt";
+        name = Tt.obj_effect_temp_visual_cult_blood.Text;
         duration = 12;
         icon_state = "bloodin";
     }
@@ -605,7 +606,7 @@ public partial class obj_effect_temp_visual_cult_sac : obj_effect_temp_visual_cu
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:31
     public obj_effect_temp_visual_cult_sac()
     {
-        name = "maw of Nar'Sie";
+        name = Tt.obj_effect_temp_visual_cult_sac.Text;
         icon_state = "sacconsume";
     }
 }
@@ -617,7 +618,7 @@ public partial class obj_effect_temp_visual_cult_door : obj_effect_temp_visual_c
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:35
     public obj_effect_temp_visual_cult_door()
     {
-        name = "unholy glow";
+        name = Tt.obj_effect_temp_visual_cult_door.Text;
         icon_state = "doorglow";
         layer = 3.11f;
         plane = -4;
@@ -642,7 +643,7 @@ public partial class obj_effect_temp_visual_cult_turf : obj_effect_temp_visual_c
     // tg: code/game/objects/effects/temporary_visuals/cult.dm:44
     public obj_effect_temp_visual_cult_turf()
     {
-        name = "unholy glow";
+        name = Tt.obj_effect_temp_visual_cult_turf.Text;
         icon_state = "wallglow";
         layer = 2.08f;
         plane = -4;
@@ -959,7 +960,7 @@ public partial class obj_effect_temp_visual_dir_setting_cult_phase : obj_effect_
     public obj_effect_temp_visual_dir_setting_cult_phase()
     {
         icon = Dm.resource("icons/effects/cult.dmi");
-        name = "phase glow";
+        name = Tt.obj_effect_temp_visual_dir_setting_cult_phase.Text;
         duration = 7;
         icon_state = "cultin";
     }
@@ -1001,7 +1002,7 @@ public partial class obj_effect_temp_visual_dir_setting_speedbike_trail : obj_ef
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:53
     public obj_effect_temp_visual_dir_setting_speedbike_trail()
     {
-        name = "speedbike trails";
+        name = Tt.obj_effect_temp_visual_dir_setting_speedbike_trail.Text;
         icon_state = "ion_fade";
         layer = 3.7f;
         plane = -4;
@@ -1068,7 +1069,7 @@ public partial class obj_effect_temp_visual_dir_setting_ninja : obj_effect_temp_
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:100
     public obj_effect_temp_visual_dir_setting_ninja()
     {
-        name = "ninja shadow";
+        name = Tt.obj_effect_temp_visual_dir_setting_ninja.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "uncloak";
         duration = 9;
@@ -1104,7 +1105,7 @@ public partial class obj_effect_temp_visual_dir_setting_ninja_phase : obj_effect
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:112
     public obj_effect_temp_visual_dir_setting_ninja_phase()
     {
-        name = "ninja energy";
+        name = Tt.obj_effect_temp_visual_dir_setting_ninja_phase.Text;
         icon_state = "phasein";
     }
 }
@@ -1127,7 +1128,7 @@ public partial class obj_effect_temp_visual_dir_setting_wraith : obj_effect_temp
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:119
     public obj_effect_temp_visual_dir_setting_wraith()
     {
-        name = "shadow";
+        name = Tt.obj_effect_temp_visual_dir_setting_wraith.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/cult.dmi");
         icon_state = "phase_shift2_cult";
         duration = 6;
@@ -1273,7 +1274,7 @@ public partial class obj_effect_temp_visual_dir_setting_ash_shift : obj_effect_t
     // tg: code/modules/antagonists/heretic/magic/ash_jaunt.dm:33
     public obj_effect_temp_visual_dir_setting_ash_shift()
     {
-        name = "ash_shift";
+        name = Tt.obj_effect_temp_visual_dir_setting_ash_shift.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "ash_shift2";
         duration = 13;
@@ -1343,8 +1344,8 @@ public partial class obj_effect_temp_visual_effect_trail
     // tg: code/game/objects/effects/temporary_visuals/effect_trail.dm:3
     public obj_effect_temp_visual_effect_trail()
     {
-        name = "effect trail";
-        desc = "An invisible effect, how did you examine this?";
+        name = Tt.obj_effect_temp_visual_effect_trail.Text;
+        desc = Tt.obj_effect_temp_visual_effect_trail__desc.Text;
         icon = Dm.resource("icons/mob/eyemob.dmi");
         icon_state = "marker";
         duration = 150;
@@ -1361,7 +1362,7 @@ public partial class obj_effect_temp_visual_effect_trail_burrowed_tentacle
     // tg: code/modules/mob/living/basic/lavaland/goliath/goliath_actions.dm:81
     public obj_effect_temp_visual_effect_trail_burrowed_tentacle()
     {
-        name = "burrowed_tentacle";
+        name = Tt.obj_effect_temp_visual_effect_trail_burrowed_tentacle.Text;
         duration = 20;
         move_speed = 2;
         homing = 0;
@@ -1403,7 +1404,7 @@ public partial class obj_effect_temp_visual_effect_trail_spike_chaser : obj_effe
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:32
     public obj_effect_temp_visual_effect_trail_spike_chaser()
     {
-        name = "spike chaser";
+        name = Tt.obj_effect_temp_visual_effect_trail_spike_chaser.Text;
         spawned_effect = typeof(obj_effect_temp_visual_emerging_ground_spike);
     }
 }
@@ -1415,8 +1416,8 @@ public partial class obj_effect_temp_visual_bsa_splash
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:174
     public obj_effect_temp_visual_bsa_splash()
     {
-        name = Dm.text("\\improper Bluespace energy wave");
-        desc = "A massive, rippling wave of bluepace energy, all rapidly exhausting itself the moment it leaves the concentrated beam of light.";
+        name = Tt.obj_effect_temp_visual_bsa_splash.Text;
+        desc = Tt.obj_effect_temp_visual_bsa_splash__desc.Text;
         icon = Dm.resource("icons/effects/beam_splash.dmi");
         icon_state = "beam_splash_e";
         layer = 4.7f;
@@ -1433,8 +1434,8 @@ public partial class obj_effect_temp_visual_bsa_impact : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:192
     public obj_effect_temp_visual_bsa_impact()
     {
-        name = Dm.text("\\improper Bluespace Artillery detonation");
-        desc = "Tearing into conventional space once more, the immense energy of the beam is delivered directly into the target and its surroundings.";
+        name = Tt.obj_effect_temp_visual_bsa_impact.Text;
+        desc = Tt.obj_effect_temp_visual_bsa_impact__desc.Text;
         icon = Dm.resource("icons/effects/96x160.dmi");
         icon_state = "bsa_impact_ex";
         layer = 4.7f;
@@ -1452,7 +1453,7 @@ public partial class obj_effect_temp_visual_wizard : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:203
     public obj_effect_temp_visual_wizard()
     {
-        name = "water";
+        name = Tt.obj_effect_temp_visual_wizard.Text;
         icon = Dm.resource("icons/mob/simple/mob.dmi");
         icon_state = "reappear";
         duration = 5;
@@ -1549,7 +1550,7 @@ public partial class obj_effect_temp_visual_decoy
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:236
     public obj_effect_temp_visual_decoy()
     {
-        desc = "It's a decoy!";
+        desc = Tt.obj_effect_temp_visual_decoy__desc.Text;
         duration = 15;
     }
 }
@@ -1648,7 +1649,7 @@ public partial class obj_effect_temp_visual_revenant : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:282
     public obj_effect_temp_visual_revenant()
     {
-        name = "spooky lights";
+        name = Tt.obj_effect_temp_visual_revenant.Text;
         icon_state = "purplesparkles";
     }
 }
@@ -1660,7 +1661,7 @@ public partial class obj_effect_temp_visual_revenant_cracks : obj_effect_temp_vi
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:286
     public obj_effect_temp_visual_revenant_cracks()
     {
-        name = "glowing cracks";
+        name = Tt.obj_effect_temp_visual_revenant_cracks.Text;
         icon_state = "purplecrack";
         duration = 6;
     }
@@ -1673,7 +1674,7 @@ public partial class obj_effect_temp_visual_gravpush : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:291
     public obj_effect_temp_visual_gravpush()
     {
-        name = "gravity wave";
+        name = Tt.obj_effect_temp_visual_gravpush.Text;
         icon_state = "shieldsparkles";
         duration = 5;
     }
@@ -1686,7 +1687,7 @@ public partial class obj_effect_temp_visual_telekinesis : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:296
     public obj_effect_temp_visual_telekinesis()
     {
-        name = "telekinetic force";
+        name = Tt.obj_effect_temp_visual_telekinesis.Text;
         icon_state = "empdisable";
         duration = 5;
     }
@@ -1699,7 +1700,7 @@ public partial class obj_effect_temp_visual_emp : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:301
     public obj_effect_temp_visual_emp()
     {
-        name = "emp sparks";
+        name = Tt.obj_effect_temp_visual_emp.Text;
         icon_state = "empdisable";
     }
 }
@@ -1711,7 +1712,7 @@ public partial class obj_effect_temp_visual_emp_pulse : obj_effect_temp_visual_e
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:305
     public obj_effect_temp_visual_emp_pulse()
     {
-        name = "emp pulse";
+        name = Tt.obj_effect_temp_visual_emp_pulse.Text;
         icon_state = "emppulse";
         duration = 8;
         randomdir = 0;
@@ -1725,7 +1726,7 @@ public partial class obj_effect_temp_visual_bluespace_fissure
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:311
     public obj_effect_temp_visual_bluespace_fissure()
     {
-        name = "bluespace fissure";
+        name = Tt.obj_effect_temp_visual_bluespace_fissure.Text;
         icon_state = "bluestream_fade";
         duration = 9;
     }
@@ -1774,7 +1775,7 @@ public partial class obj_effect_temp_visual_heal
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:336
     public obj_effect_temp_visual_heal()
     {
-        name = "healing glow";
+        name = Tt.obj_effect_temp_visual_heal.Text;
         icon_state = "heal";
         duration = 15;
     }
@@ -1787,7 +1788,7 @@ public partial class obj_effect_temp_visual_kinetic_blast : obj_effect_temp_visu
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:348
     public obj_effect_temp_visual_kinetic_blast()
     {
-        name = "kinetic explosion";
+        name = Tt.obj_effect_temp_visual_kinetic_blast.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "kinetic_blast";
         layer = 4.7f;
@@ -1803,7 +1804,7 @@ public partial class obj_effect_temp_visual_explosion : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:356
     public obj_effect_temp_visual_explosion()
     {
-        name = "explosion";
+        name = Tt.obj_effect_temp_visual_explosion.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "explosion";
         pixel_x = -32;
@@ -1831,7 +1832,7 @@ public partial class obj_effect_temp_visual_blob : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:368
     public obj_effect_temp_visual_blob()
     {
-        name = "blob";
+        name = Tt.obj_effect_temp_visual_blob.Text;
         icon_state = "blob_attack";
         alpha = 140;
         randomdir = 0;
@@ -1846,7 +1847,7 @@ public partial class obj_effect_temp_visual_desynchronizer : obj_effect_temp_vis
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:375
     public obj_effect_temp_visual_desynchronizer()
     {
-        name = "desynchronizer field";
+        name = Tt.obj_effect_temp_visual_desynchronizer.Text;
         icon_state = "chronofield";
         duration = 3;
     }
@@ -2014,7 +2015,7 @@ public partial class obj_effect_temp_visual_heart
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:433
     public obj_effect_temp_visual_heart()
     {
-        name = "heart";
+        name = Tt.obj_effect_temp_visual_heart.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "heart";
         duration = 25;
@@ -2028,7 +2029,7 @@ public partial class obj_effect_temp_visual_annoyed
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:445
     public obj_effect_temp_visual_annoyed()
     {
-        name = "annoyed";
+        name = Tt.obj_effect_temp_visual_annoyed.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "annoyed";
         duration = 25;
@@ -2044,7 +2045,7 @@ public partial class obj_effect_temp_visual_bleed
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:457
     public obj_effect_temp_visual_bleed()
     {
-        name = "bleed";
+        name = Tt.obj_effect_temp_visual_bleed.Text;
         icon = Dm.resource("icons/effects/bleed.dmi");
         icon_state = "bleed0";
         duration = 10;
@@ -2165,7 +2166,7 @@ public partial class obj_effect_temp_visual_block
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:692
     public obj_effect_temp_visual_block()
     {
-        name = "blocking glow";
+        name = Tt.obj_effect_temp_visual_block.Text;
         icon_state = "block";
         duration = 6.7f;
     }
@@ -2178,7 +2179,7 @@ public partial class obj_effect_temp_visual_crit
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:704
     public obj_effect_temp_visual_crit()
     {
-        name = "critical hit";
+        name = Tt.obj_effect_temp_visual_crit.Text;
         icon_state = "crit";
         duration = 15;
     }
@@ -2191,7 +2192,7 @@ public partial class obj_effect_temp_visual_jet_plume : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:713
     public obj_effect_temp_visual_jet_plume()
     {
-        name = "jet plume";
+        name = Tt.obj_effect_temp_visual_jet_plume.Text;
         icon_state = "jet_plume";
         layer = 3.7f;
         plane = -4;
@@ -2206,7 +2207,7 @@ public partial class obj_effect_temp_visual_despawn_effect
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:721
     public obj_effect_temp_visual_despawn_effect()
     {
-        name = "withering spawn";
+        name = Tt.obj_effect_temp_visual_despawn_effect.Text;
         duration = 10;
     }
 }
@@ -2218,7 +2219,7 @@ public partial class obj_effect_temp_visual_mech_sparks
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:748
     public obj_effect_temp_visual_mech_sparks()
     {
-        name = "mech sparks";
+        name = Tt.obj_effect_temp_visual_mech_sparks.Text;
         icon_state = "mech_sparks";
         duration = 4;
     }
@@ -2231,7 +2232,7 @@ public partial class obj_effect_temp_visual_mech_attack_aoe_charge : obj_effect_
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:758
     public obj_effect_temp_visual_mech_attack_aoe_charge()
     {
-        name = "mech attack aoe charge";
+        name = Tt.obj_effect_temp_visual_mech_attack_aoe_charge.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "mech_attack_aoe_charge";
         duration = 5;
@@ -2247,7 +2248,7 @@ public partial class obj_effect_temp_visual_mech_attack_aoe_attack : obj_effect_
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:766
     public obj_effect_temp_visual_mech_attack_aoe_attack()
     {
-        name = "mech attack aoe attack";
+        name = Tt.obj_effect_temp_visual_mech_attack_aoe_attack.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "mech_attack_aoe_attack";
         duration = 5;
@@ -2263,7 +2264,7 @@ public partial class obj_effect_temp_visual_spotlight : obj_effect_temp_visual
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:774
     public obj_effect_temp_visual_spotlight()
     {
-        name = "Spotlight";
+        name = Tt.obj_effect_temp_visual_spotlight.Text;
         icon = Dm.resource("icons/effects/light_overlays/light_64.dmi");
         icon_state = "spotlight";
         duration = 3000;
@@ -2280,7 +2281,7 @@ public partial class obj_effect_temp_visual_focus_ring
     public obj_effect_temp_visual_focus_ring()
     {
         randomdir = 0;
-        name = "ring";
+        name = Tt.obj_effect_temp_visual_focus_ring.Text;
         icon_state = "focus_ring";
         layer = 3.7f;
         duration = 25;
@@ -2323,7 +2324,7 @@ public partial class obj_effect_temp_visual_teleport_abductor
     // tg: code/modules/antagonists/abductor/machinery/pad.dm:54
     public obj_effect_temp_visual_teleport_abductor()
     {
-        name = "Huh";
+        name = Tt.obj_effect_temp_visual_teleport_abductor.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "teleport";
         duration = 80;
@@ -2348,8 +2349,8 @@ public partial class obj_effect_temp_visual_medical_holosign
     // tg: code/game/objects/items/devices/flashlight.dm:379
     public obj_effect_temp_visual_medical_holosign()
     {
-        name = "medical holosign";
-        desc = "A small holographic glow that indicates a medic is coming to treat a patient.";
+        name = Tt.obj_effect_temp_visual_medical_holosign.Text;
+        desc = Tt.obj_effect_temp_visual_medical_holosign__desc.Text;
         icon_state = "medi_holo";
         duration = 30;
     }
@@ -2362,7 +2363,7 @@ public partial class obj_effect_temp_visual_blue_firefly
     // tg: code/game/objects/items/devices/lightreplacer.dm:370
     public obj_effect_temp_visual_blue_firefly()
     {
-        name = "bluespace firefly";
+        name = Tt.obj_effect_temp_visual_blue_firefly.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "bluespace_firefly";
         light_power = 1;
@@ -2405,8 +2406,8 @@ public partial class obj_effect_temp_visual_dust_cloud : obj_effect_temp_visual
     // tg: code/game/objects/structures/lavaland/vent_mining/vent_misc.dm:17
     public obj_effect_temp_visual_dust_cloud()
     {
-        name = "dust";
-        desc = "We're all like... dust... in the wind.";
+        name = Tt.obj_effect_temp_visual_dust_cloud.Text;
+        desc = Tt.obj_effect_temp_visual_dust_cloud__desc.Text;
         icon_state = "light_dust_cloud";
         layer = 4.1f;
         plane = -4;
@@ -2425,7 +2426,7 @@ public partial class obj_effect_temp_visual_teleport_golem : obj_effect_temp_vis
     // tg: code/modules/antagonists/abductor/machinery/pad.dm:64
     public obj_effect_temp_visual_teleport_golem()
     {
-        name = "bluespace silhouette";
+        name = Tt.obj_effect_temp_visual_teleport_golem.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "teleport";
         duration = 60;
@@ -2485,7 +2486,7 @@ public partial class obj_effect_temp_visual_cosmic_cloud : obj_effect_temp_visua
     // tg: code/modules/antagonists/heretic/cosmic_effect.dm:8
     public obj_effect_temp_visual_cosmic_cloud()
     {
-        name = "Cosmic Cloud";
+        name = Tt.obj_effect_temp_visual_cosmic_cloud.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "cosmic_cloud";
         anchored = 1;
@@ -2500,7 +2501,7 @@ public partial class obj_effect_temp_visual_cosmic_explosion : obj_effect_temp_v
     // tg: code/modules/antagonists/heretic/cosmic_effect.dm:15
     public obj_effect_temp_visual_cosmic_explosion()
     {
-        name = "Cosmic Explosion";
+        name = Tt.obj_effect_temp_visual_cosmic_explosion.Text;
         icon = Dm.resource("icons/effects/64x64.dmi");
         icon_state = "cosmic_explosion";
         anchored = 1;
@@ -2517,7 +2518,7 @@ public partial class obj_effect_temp_visual_space_explosion : obj_effect_temp_vi
     // tg: code/modules/antagonists/heretic/cosmic_effect.dm:24
     public obj_effect_temp_visual_space_explosion()
     {
-        name = "Space Explosion";
+        name = Tt.obj_effect_temp_visual_space_explosion.Text;
         icon = Dm.resource("icons/effects/64x64.dmi");
         icon_state = "space_explosion";
         anchored = 1;
@@ -2534,7 +2535,7 @@ public partial class obj_effect_temp_visual_cosmic_domain : obj_effect_temp_visu
     // tg: code/modules/antagonists/heretic/cosmic_effect.dm:33
     public obj_effect_temp_visual_cosmic_domain()
     {
-        name = "Cosmic Domain";
+        name = Tt.obj_effect_temp_visual_cosmic_domain.Text;
         icon = Dm.resource("icons/effects/160x160.dmi");
         icon_state = "cosmic_domain";
         anchored = 1;
@@ -2551,7 +2552,7 @@ public partial class obj_effect_temp_visual_cosmic_gem
     // tg: code/modules/antagonists/heretic/cosmic_effect.dm:42
     public obj_effect_temp_visual_cosmic_gem()
     {
-        name = "cosmic gem";
+        name = Tt.obj_effect_temp_visual_cosmic_gem.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "cosmic_gem";
         duration = 12;
@@ -2638,7 +2639,7 @@ public partial class obj_effect_temp_visual_cosmic_rune_fade
     // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:168
     public obj_effect_temp_visual_cosmic_rune_fade()
     {
-        name = "cosmic rune";
+        name = Tt.obj_effect_temp_visual_cosmic_rune_fade.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "cosmic_rune_fade";
         plane = -6;
@@ -2655,7 +2656,7 @@ public partial class obj_effect_temp_visual_rune_light
     // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:183
     public obj_effect_temp_visual_rune_light()
     {
-        name = "cosmic rune";
+        name = Tt.obj_effect_temp_visual_rune_light.Text;
         icon = Dm.resource("icons/obj/service/hand_of_god_structures.dmi");
         icon_state = "cosmic_rune_light";
         plane = -6;
@@ -2672,7 +2673,7 @@ public partial class obj_effect_temp_visual_fire_blast_bonus : obj_effect_temp_v
     // tg: code/modules/antagonists/heretic/magic/fire_blast.dm:203
     public obj_effect_temp_visual_fire_blast_bonus()
     {
-        name = "fire blast";
+        name = Tt.obj_effect_temp_visual_fire_blast_bonus.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "explosion";
         duration = 10;
@@ -2763,7 +2764,7 @@ public partial class obj_effect_temp_visual_destabilising_tear
     // tg: code/modules/antagonists/heretic/structures/lock_final.dm:99
     public obj_effect_temp_visual_destabilising_tear()
     {
-        name = "destabilised tear";
+        name = Tt.obj_effect_temp_visual_destabilising_tear.Text;
         icon = Dm.resource("icons/obj/anomaly.dmi");
         icon_state = "bhole3";
         color = "#53277E";
@@ -2797,8 +2798,8 @@ public partial class obj_effect_temp_visual_teleporting_tornado
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:342
     public obj_effect_temp_visual_teleporting_tornado()
     {
-        name = "tornado";
-        desc = "This thing sucks!";
+        name = Tt.obj_effect_temp_visual_teleporting_tornado.Text;
+        desc = Tt.obj_effect_temp_visual_teleporting_tornado__desc.Text;
         icon = Dm.resource("icons/effects/magic.dmi");
         icon_state = "tornado";
         layer = 5;
@@ -2918,7 +2919,7 @@ public partial class obj_effect_temp_visual_immortality_blast
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:244
     public obj_effect_temp_visual_immortality_blast()
     {
-        name = "immortal wave";
+        name = Tt.obj_effect_temp_visual_immortality_blast.Text;
         duration = 25;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "boh_tear";
@@ -2935,7 +2936,7 @@ public partial class obj_effect_temp_visual_immortality_pulse
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:261
     public obj_effect_temp_visual_immortality_pulse()
     {
-        name = "immortal pulse";
+        name = Tt.obj_effect_temp_visual_immortality_pulse.Text;
         duration = 10;
         icon = Dm.resource("icons/effects/anomalies.dmi");
         icon_state = "dimensional_overlay";
@@ -3019,8 +3020,8 @@ public partial class obj_effect_temp_visual_resonance
     // tg: code/modules/mining/equipment/resonator.dm:59
     public obj_effect_temp_visual_resonance()
     {
-        name = "resonance field";
-        desc = "A resonating field that significantly damages anything inside of it when the field eventually ruptures. More damaging in low pressure environments.";
+        name = Tt.obj_effect_temp_visual_resonance.Text;
+        desc = Tt.obj_effect_temp_visual_resonance__desc.Text;
         icon_state = "shield1";
         layer = 4.7f;
         plane = -3;
@@ -3179,8 +3180,8 @@ public partial class obj_effect_temp_visual_incoming_thing_acid
     {
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "toxin";
-        name = "acid";
-        desc = "Get out of the way!";
+        name = Tt.obj_effect_temp_visual_incoming_thing_acid.Text;
+        desc = Tt.obj_effect_temp_visual_incoming_thing_acid__desc.Text;
         layer = 5;
         plane = -3;
         randomdir = 0;
@@ -3198,7 +3199,7 @@ public partial class obj_effect_temp_visual_slippery_ice
     // tg: code/modules/mob/living/basic/icemoon/ice_demon/ice_demon_abilities.dm:62
     public obj_effect_temp_visual_slippery_ice()
     {
-        name = "slippery acid";
+        name = Tt.obj_effect_temp_visual_slippery_ice.Text;
         icon = Dm.resource("icons/turf/floors/ice_turf.dmi");
         icon_state = "ice_turf-6";
         layer = 3.7f;
@@ -3216,7 +3217,7 @@ public partial class obj_effect_temp_visual_leaper_projectile_impact
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:40
     public obj_effect_temp_visual_leaper_projectile_impact()
     {
-        name = "leaper bubble";
+        name = Tt.obj_effect_temp_visual_leaper_projectile_impact.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "leaper_bubble_pop";
         layer = 4.7f;
@@ -3231,7 +3232,7 @@ public partial class obj_effect_temp_visual_blood_drop_rising
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:156
     public obj_effect_temp_visual_blood_drop_rising()
     {
-        name = "leaper bubble";
+        name = Tt.obj_effect_temp_visual_blood_drop_rising.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "leaper";
         layer = 4.7f;
@@ -3246,7 +3247,7 @@ public partial class obj_effect_temp_visual_blood_drop_falling
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:167
     public obj_effect_temp_visual_blood_drop_falling()
     {
-        name = "leaper bubble";
+        name = Tt.obj_effect_temp_visual_blood_drop_falling.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "blood_effect_falling";
         layer = 4.7f;
@@ -3262,7 +3263,7 @@ public partial class obj_effect_temp_visual_shadow_telegraph : obj_effect_temp_v
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:184
     public obj_effect_temp_visual_shadow_telegraph()
     {
-        name = "shadow";
+        name = Tt.obj_effect_temp_visual_shadow_telegraph.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "shadow_telegraph";
         duration = 15;
@@ -3276,8 +3277,8 @@ public partial class obj_effect_temp_visual_leaper_crush : obj_effect_temp_visua
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:224
     public obj_effect_temp_visual_leaper_crush()
     {
-        name = "grim tidings";
-        desc = "Incoming leaper!";
+        name = Tt.obj_effect_temp_visual_leaper_crush.Text;
+        desc = Tt.obj_effect_temp_visual_leaper_crush__desc.Text;
         icon = Dm.resource("icons/effects/96x96.dmi");
         icon_state = "lily_pad";
         layer = 3.7f;
@@ -3297,7 +3298,7 @@ public partial class obj_effect_temp_visual_solarbeam_killsat : obj_effect_temp_
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:25
     public obj_effect_temp_visual_solarbeam_killsat()
     {
-        name = "beam of solar energy";
+        name = Tt.obj_effect_temp_visual_solarbeam_killsat.Text;
         icon_state = "solar_beam";
         icon = Dm.resource("icons/effects/beam.dmi");
         plane = 10;
@@ -3315,7 +3316,7 @@ public partial class obj_effect_temp_visual_brim_burst
     // tg: code/modules/mob/living/basic/lavaland/brimdemon/brimdemon.dm:69
     public obj_effect_temp_visual_brim_burst()
     {
-        name = "bursting brimdemon";
+        name = Tt.obj_effect_temp_visual_brim_burst.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "brimdemon_dead";
         duration = 19;
@@ -3329,7 +3330,7 @@ public partial class obj_effect_temp_visual_hivebrood_spawn
     // tg: code/modules/mob/living/basic/lavaland/hivelord/spawn_hivelord_brood.dm:91
     public obj_effect_temp_visual_hivebrood_spawn()
     {
-        name = "brood spawn";
+        name = Tt.obj_effect_temp_visual_hivebrood_spawn.Text;
         duration = 3;
         alpha = 0;
     }
@@ -3342,7 +3343,7 @@ public partial class obj_effect_temp_visual_legion_skull_depart
     // tg: code/modules/mob/living/basic/lavaland/legion/spawn_legions.dm:77
     public obj_effect_temp_visual_legion_skull_depart()
     {
-        name = "legion brood launch";
+        name = Tt.obj_effect_temp_visual_legion_skull_depart.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "legion_head";
         duration = 2.5f;
@@ -3356,7 +3357,7 @@ public partial class obj_effect_temp_visual_legion_skull_land
     // tg: code/modules/mob/living/basic/lavaland/legion/spawn_legions.dm:90
     public obj_effect_temp_visual_legion_skull_land()
     {
-        name = "legion brood land";
+        name = Tt.obj_effect_temp_visual_legion_skull_land.Text;
         duration = 5;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "legion_head";
@@ -3372,7 +3373,7 @@ public partial class obj_effect_temp_visual_legion_brood_indicator
     // tg: code/modules/mob/living/basic/lavaland/legion/spawn_legions.dm:107
     public obj_effect_temp_visual_legion_brood_indicator()
     {
-        name = "legion brood land";
+        name = Tt.obj_effect_temp_visual_legion_brood_indicator.Text;
         duration = 7.5f;
         layer = 3.7f;
         plane = -4;
@@ -3388,8 +3389,8 @@ public partial class obj_effect_temp_visual_mook_dust : obj_effect_temp_visual
     // tg: code/modules/mob/living/basic/lavaland/mook/mook_abilities.dm:134
     public obj_effect_temp_visual_mook_dust()
     {
-        name = "dust";
-        desc = "It's just a dust cloud!";
+        name = Tt.obj_effect_temp_visual_mook_dust.Text;
+        desc = Tt.obj_effect_temp_visual_mook_dust__desc.Text;
         icon = Dm.resource("icons/mob/simple/jungle/mook.dmi");
         icon_state = "mook_leap_cloud";
         layer = 3.7f;
@@ -3432,8 +3433,8 @@ public partial class obj_effect_temp_visual_emerging_ground_spike
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:37
     public obj_effect_temp_visual_emerging_ground_spike()
     {
-        name = "bone spike";
-        desc = "A sharp spur of bone erupting from the ground!";
+        name = Tt.obj_effect_temp_visual_emerging_ground_spike.Text;
+        desc = Tt.obj_effect_temp_visual_emerging_ground_spike__desc.Text;
         icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         icon_state = "spike";
         duration = 10;
@@ -3502,7 +3503,7 @@ public partial class obj_effect_temp_visual_rising_rocket
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:131
     public obj_effect_temp_visual_rising_rocket()
     {
-        name = "Missile";
+        name = Tt.obj_effect_temp_visual_rising_rocket.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "84mm-heap";
         layer = 4.7f;
@@ -3520,7 +3521,7 @@ public partial class obj_effect_temp_visual_falling_rocket
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:143
     public obj_effect_temp_visual_falling_rocket()
     {
-        name = "Missile";
+        name = Tt.obj_effect_temp_visual_falling_rocket.Text;
         icon = Dm.resource("icons/obj/weapons/guns/projectiles.dmi");
         icon_state = "84mm-heap";
         layer = 4.7f;
@@ -3536,7 +3537,7 @@ public partial class obj_effect_temp_visual_minebot_target : obj_effect_temp_vis
     // tg: code/modules/mob/living/basic/minebots/minebot_remote_control.dm:66
     public obj_effect_temp_visual_minebot_target()
     {
-        name = "Rocket Target";
+        name = Tt.obj_effect_temp_visual_minebot_target.Text;
         icon = Dm.resource("icons/mob/actions/actions_items.dmi");
         icon_state = "sniper_zoom";
         layer = 3.7f;
@@ -3569,8 +3570,8 @@ public partial class obj_effect_temp_visual_lightning_strike
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:143
     public obj_effect_temp_visual_lightning_strike()
     {
-        name = "lightning strike";
-        desc = "A lightning bolt is about to hit this location. There's a handy hologram to warn people so they don't stand here.";
+        name = Tt.obj_effect_temp_visual_lightning_strike.Text;
+        desc = Tt.obj_effect_temp_visual_lightning_strike__desc.Text;
         icon = Dm.resource("icons/mob/telegraphing/telegraph_holographic.dmi");
         icon_state = "target_circle";
         duration = 10;
@@ -3591,8 +3592,8 @@ public partial class obj_effect_temp_visual_lightning_strike_zap
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173
     public obj_effect_temp_visual_lightning_strike_zap()
     {
-        name = "lightning bolt";
-        desc = "Lightning bolt! Lightning bolt! Lightning bolt! Lightning bolt! Lightning bolt! Lightning bolt! Lightning bolt! Lightning bolt!";
+        name = Tt.obj_effect_temp_visual_lightning_strike_zap.Text;
+        desc = Tt.obj_effect_temp_visual_lightning_strike_zap__desc.Text;
         icon = Dm.resource("icons/effects/32x96.dmi");
         icon_state = "thunderbolt";
         duration = 4;
@@ -3608,7 +3609,7 @@ public partial class obj_effect_temp_visual_lesser_carp_rift
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:91
     public obj_effect_temp_visual_lesser_carp_rift()
     {
-        name = "lesser carp rift";
+        name = Tt.obj_effect_temp_visual_lesser_carp_rift.Text;
         icon_state = "rift";
         duration = 50;
     }
@@ -3640,7 +3641,7 @@ public partial class obj_effect_temp_visual_lesser_carp_rift_dissipating
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:153
     public obj_effect_temp_visual_lesser_carp_rift_dissipating()
     {
-        name = "lesser carp rift";
+        name = Tt.obj_effect_temp_visual_lesser_carp_rift_dissipating.Text;
         icon_state = "rift";
         duration = 10;
     }
@@ -3655,10 +3656,10 @@ public partial class obj_effect_temp_visual_meteor_heart_death
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:90
     public obj_effect_temp_visual_meteor_heart_death()
     {
-        name = "meteor heart";
+        name = Tt.obj_effect_temp_visual_meteor_heart_death.Text;
         icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         icon_state = "heart_dying";
-        desc = "You've killed this innocent asteroid, I hope you feel happy.";
+        desc = Tt.obj_effect_temp_visual_meteor_heart_death__desc.Text;
         duration = 30;
     }
 }
@@ -3676,7 +3677,7 @@ public partial class obj_effect_temp_visual_thrusting_spines
     {
         icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         icon_state = "spikes_idle";
-        desc = "Sharp spines lying in wait in the ground, you probably don't want to walk on those.";
+        desc = Tt.obj_effect_temp_visual_thrusting_spines__desc.Text;
         duration = 100;
     }
 }
@@ -3688,8 +3689,8 @@ public partial class obj_effect_temp_visual_paper_scatter : obj_effect_temp_visu
     // tg: code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:105
     public obj_effect_temp_visual_paper_scatter()
     {
-        name = "scattering paper";
-        desc = "Pieces of paper scattering to the wind.";
+        name = Tt.obj_effect_temp_visual_paper_scatter.Text;
+        desc = Tt.obj_effect_temp_visual_paper_scatter__desc.Text;
         layer = 2.08f;
         plane = -4;
         icon = Dm.resource("icons/effects/effects.dmi");
@@ -3707,8 +3708,8 @@ public partial class obj_effect_temp_visual_paperwiz_dying
     // tg: code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:116
     public obj_effect_temp_visual_paperwiz_dying()
     {
-        name = "craft portal";
-        desc = "A wormhole sucking the wizard into the void. Neat.";
+        name = Tt.obj_effect_temp_visual_paperwiz_dying.Text;
+        desc = Tt.obj_effect_temp_visual_paperwiz_dying__desc.Text;
         layer = 2.08f;
         plane = -4;
         icon = Dm.resource("icons/effects/effects.dmi");
@@ -3810,8 +3811,8 @@ public partial class obj_effect_temp_visual_at_shield
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/colossus.dm:164
     public obj_effect_temp_visual_at_shield()
     {
-        name = "anti-toolbox field";
-        desc = "A shimmering forcefield protecting the colossus.";
+        name = Tt.obj_effect_temp_visual_at_shield.Text;
+        desc = Tt.obj_effect_temp_visual_at_shield__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "at_shield2";
         layer = 5;
@@ -3848,8 +3849,8 @@ public partial class obj_effect_temp_visual_drakewall : obj_effect_temp_visual
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/drake.dm:269
     public obj_effect_temp_visual_drakewall()
     {
-        desc = "An ash drakes true flame.";
-        name = "Fire Barrier";
+        desc = Tt.obj_effect_temp_visual_drakewall__desc.Text;
+        name = Tt.obj_effect_temp_visual_drakewall.Text;
         icon = Dm.resource("icons/effects/fire.dmi");
         icon_state = "light";
         anchored = 1;
@@ -3885,8 +3886,8 @@ public partial class obj_effect_temp_visual_fireball
     {
         icon = Dm.resource("icons/effects/magic.dmi");
         icon_state = "fireball";
-        name = "fireball";
-        desc = "Get out of the way!";
+        name = Tt.obj_effect_temp_visual_fireball.Text;
+        desc = Tt.obj_effect_temp_visual_fireball__desc.Text;
         layer = 5;
         plane = -3;
         randomdir = 0;
@@ -3920,7 +3921,7 @@ public partial class obj_effect_temp_visual_hierophant
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:523
     public obj_effect_temp_visual_hierophant()
     {
-        name = "vortex energy";
+        name = Tt.obj_effect_temp_visual_hierophant.Text;
         layer = 3.7f;
         plane = -4;
     }
@@ -3947,7 +3948,7 @@ public partial class obj_effect_temp_visual_hierophant_wall
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:546
     public obj_effect_temp_visual_hierophant_wall()
     {
-        name = "vortex wall";
+        name = Tt.obj_effect_temp_visual_hierophant_wall.Text;
         icon = Dm.resource("icons/turf/walls/hierophant_wall_temp.dmi");
         icon_state = "hierophant_wall_temp-0";
         base_icon_state = "hierophant_wall_temp";
@@ -4053,10 +4054,10 @@ public partial class obj_effect_temp_visual_hierophant_blast : obj_effect_temp_v
     public obj_effect_temp_visual_hierophant_blast()
     {
         icon_state = "hierophant_blast";
-        name = "vortex blast";
+        name = Tt.obj_effect_temp_visual_hierophant_blast.Text;
         light_range = 2;
         light_power = 2;
-        desc = "Get out of the way!";
+        desc = Tt.obj_effect_temp_visual_hierophant_blast__desc.Text;
         duration = 9;
     }
 }
@@ -4099,10 +4100,10 @@ public partial class obj_effect_temp_visual_hierophant_blast_visual
     public obj_effect_temp_visual_hierophant_blast_visual()
     {
         icon_state = "hierophant_blast";
-        name = "vortex blast";
+        name = Tt.obj_effect_temp_visual_hierophant_blast_visual.Text;
         light_range = 2;
         light_power = 2;
-        desc = "Get out of the way!";
+        desc = Tt.obj_effect_temp_visual_hierophant_blast_visual__desc.Text;
         duration = 9;
     }
 }
@@ -4117,7 +4118,7 @@ public partial class obj_effect_temp_visual_elite_tumor_wall
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/elite.dm:403
     public obj_effect_temp_visual_elite_tumor_wall()
     {
-        name = "magic wall";
+        name = Tt.obj_effect_temp_visual_elite_tumor_wall.Text;
         icon = Dm.resource("icons/turf/walls/hierophant_wall_temp.dmi");
         icon_state = "hierophant_wall_temp-0";
         base_icon_state = "hierophant_wall_temp";
@@ -4140,8 +4141,8 @@ public partial class obj_effect_temp_visual_security_holosign
     // tg: code/modules/paperwork/pen.dm:602
     public obj_effect_temp_visual_security_holosign()
     {
-        name = "security holosign";
-        desc = "A small holographic glow that indicates you're under arrest.";
+        name = Tt.obj_effect_temp_visual_security_holosign.Text;
+        desc = Tt.obj_effect_temp_visual_security_holosign__desc.Text;
         icon_state = "sec_holo";
         duration = 60;
     }
@@ -4154,8 +4155,8 @@ public partial class obj_effect_temp_visual_smartgun_target
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:84
     public obj_effect_temp_visual_smartgun_target()
     {
-        name = "smartgun target reticle";
-        desc = "A holographic crosshair that probably means you should start running.";
+        name = Tt.obj_effect_temp_visual_smartgun_target.Text;
+        desc = Tt.obj_effect_temp_visual_smartgun_target__desc.Text;
         icon_state = "launchpad_pull";
         duration = 2.5f;
     }

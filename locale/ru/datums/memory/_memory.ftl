@@ -59,4 +59,4 @@ the-unfamiliar-person = неизвестная персона
 # machine draft
 text = { $a1 }
 # machine draft
-text-2 = \a { $a1 }
+text-2 = { $a1 }

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_emote;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,7 +16,7 @@ public partial class datum_emote
 {
     public string key = ""; // tg: code/datums/emotes.dm:15
     public string key_third_person = ""; // tg: code/datums/emotes.dm:17
-    public string name = ""; // tg: code/datums/emotes.dm:19
+    public string name = Tt.datum_emote.Text; // tg: code/datums/emotes.dm:19
     public string message = ""; // tg: code/datums/emotes.dm:21
     public string message_mime = ""; // tg: code/datums/emotes.dm:23
     public string message_alien = ""; // tg: code/datums/emotes.dm:25
@@ -441,7 +442,7 @@ public partial class datum_emote_living_flap_aflap : datum_emote_living_flap
     {
         key = "aflap";
         key_third_person = "aflaps";
-        name = "flap (Angry)";
+        name = Tt.datum_emote_living_flap_aflap.Text;
         message = "flaps their wings ANGRILY!";
         can_use_flags = 16;
         wing_time = 10;
@@ -508,7 +509,7 @@ public partial class datum_emote_living_gasp_shock : datum_emote_living_gasp
     {
         key = "gaspshock";
         key_third_person = "gaspsshock";
-        name = "gasp (Shock)";
+        name = Tt.datum_emote_living_gasp_shock.Text;
         message = "gasps in shock!";
         message_mime = "gasps in silent shock!";
         emote_type = 3;
@@ -1029,7 +1030,7 @@ public partial class datum_emote_living_twitch_s
     public datum_emote_living_twitch_s()
     {
         key = "twitch_s";
-        name = "twitch (Slight)";
+        name = Tt.datum_emote_living_twitch_s.Text;
         message = "twitches.";
     }
 }
@@ -1071,7 +1072,7 @@ public partial class datum_emote_living_wsmile : datum_emote_living
     {
         key = "wsmile";
         key_third_person = "wsmiles";
-        name = "smile (Weak)";
+        name = Tt.datum_emote_living_wsmile.Text;
         message = "smiles weakly.";
     }
 }
@@ -2142,7 +2143,7 @@ public partial class datum_emote_living_carbon_human_blink_r
     public datum_emote_living_carbon_human_blink_r()
     {
         key = "blink_r";
-        name = "blink (Rapid)";
+        name = Tt.datum_emote_living_carbon_human_blink_r.Text;
         message = "blinks rapidly.";
     }
 }

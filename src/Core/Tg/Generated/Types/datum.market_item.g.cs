@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_market_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,8 +33,8 @@ public partial class datum_market_item_clothing_ninja_mask : datum_market_item_c
     // tg: code/modules/cargo/markets/market_items/clothing.dm:6
     public datum_market_item_clothing_ninja_mask()
     {
-        name = "Space Ninja Mask";
-        desc = "Apart from being acid, lava, fireproof and being hard to take off someone it does nothing special on its own.";
+        name = Tt.datum_market_item_clothing_ninja_mask.Text;
+        desc = Tt.datum_market_item_clothing_ninja_mask__desc.Text;
         item = typeof(obj_item_clothing_mask_gas_ninja);
         price_min = 200;
         price_max = 500;
@@ -49,8 +50,8 @@ public partial class datum_market_item_clothing_durathread_vest : datum_market_i
     // tg: code/modules/cargo/markets/market_items/clothing.dm:16
     public datum_market_item_clothing_durathread_vest()
     {
-        name = "Durathread Vest";
-        desc = "Don't let them tell you this stuff is \"Like asbestos\" or \"Pulled from the market for safety concerns\". It could be the difference between a robusting and a retaliation.";
+        name = Tt.datum_market_item_clothing_durathread_vest.Text;
+        desc = Tt.datum_market_item_clothing_durathread_vest__desc.Text;
         item = typeof(obj_item_clothing_suit_armor_vest_durathread);
         price_min = 200;
         price_max = 400;
@@ -66,8 +67,8 @@ public partial class datum_market_item_clothing_durathread_helmet : datum_market
     // tg: code/modules/cargo/markets/market_items/clothing.dm:26
     public datum_market_item_clothing_durathread_helmet()
     {
-        name = "Durathread Helmet";
-        desc = "Customers ask why it's called a helmet when it's just made from armoured fabric and I always say the same thing: No refunds.";
+        name = Tt.datum_market_item_clothing_durathread_helmet.Text;
+        desc = Tt.datum_market_item_clothing_durathread_helmet__desc.Text;
         item = typeof(obj_item_clothing_head_helmet_durathread);
         price_min = 100;
         price_max = 200;
@@ -83,8 +84,8 @@ public partial class datum_market_item_clothing_full_spacesuit_set
     // tg: code/modules/cargo/markets/market_items/clothing.dm:46
     public datum_market_item_clothing_full_spacesuit_set()
     {
-        name = Dm.text("\\improper Nanotrasen Branded Spacesuit Box");
-        desc = "A few boxes of \"Old Style\" space suits fell off the back of a space truck.";
+        name = Tt.datum_market_item_clothing_full_spacesuit_set.Text;
+        desc = Tt.datum_market_item_clothing_full_spacesuit_set__desc.Text;
         item = typeof(obj_item_storage_box);
         price_min = 375;
         price_max = 800;
@@ -100,8 +101,8 @@ public partial class datum_market_item_clothing_chameleon_hat : datum_market_ite
     // tg: code/modules/cargo/markets/market_items/clothing.dm:64
     public datum_market_item_clothing_chameleon_hat()
     {
-        name = "Chameleon Hat";
-        desc = "Pick any hat you want with this Handy device. Not Quality Tested.";
+        name = Tt.datum_market_item_clothing_chameleon_hat.Text;
+        desc = Tt.datum_market_item_clothing_chameleon_hat__desc.Text;
         item = typeof(obj_item_clothing_head_chameleon_broken);
         price_min = 100;
         price_max = 200;
@@ -117,8 +118,8 @@ public partial class datum_market_item_clothing_rocket_boots : datum_market_item
     // tg: code/modules/cargo/markets/market_items/clothing.dm:74
     public datum_market_item_clothing_rocket_boots()
     {
-        name = "Rocket Boots";
-        desc = "We found a pair of jump boots and overclocked the hell out of them. No liability for grievous harm to or with a body.";
+        name = Tt.datum_market_item_clothing_rocket_boots.Text;
+        desc = Tt.datum_market_item_clothing_rocket_boots__desc.Text;
         item = typeof(obj_item_clothing_shoes_bhop_rocket);
         price_min = 1000;
         price_max = 2000;
@@ -134,8 +135,8 @@ public partial class datum_market_item_clothing_anti_sec_pin : datum_market_item
     // tg: code/modules/cargo/markets/market_items/clothing.dm:84
     public datum_market_item_clothing_anti_sec_pin()
     {
-        name = "Subversive Pin";
-        desc = "Exclusive and fashionable red pin from a limited run, proclaiming your allegiance to enemies of the Nanotrasen corporation. Contains an RFID chip which interferes with common scanning equipment, to ensure that they know you are serious. Share them with your friends!";
+        name = Tt.datum_market_item_clothing_anti_sec_pin.Text;
+        desc = Tt.datum_market_item_clothing_anti_sec_pin__desc.Text;
         item = typeof(obj_item_clothing_accessory_anti_sec_pin);
         price_min = 100;
         price_max = 300;
@@ -151,8 +152,8 @@ public partial class datum_market_item_clothing_floortileset : datum_market_item
     // tg: code/modules/cargo/markets/market_items/clothing.dm:95
     public datum_market_item_clothing_floortileset()
     {
-        name = "Floor-tile Camouflage Uniform";
-        desc = "Hey there, looking to surprise somebody? Spy? Steal? Then you're lucky, meet our newest floor-tile 'NT SCUM' styled camouflage fatigues. This is the ultimate espionage uniform used by the very best. Providing the best flexibility, with our latest Camo-tech threads. Perfect for risky espionage hallway operations. Enjoy our product!";
+        name = Tt.datum_market_item_clothing_floortileset.Text;
+        desc = Tt.datum_market_item_clothing_floortileset__desc.Text;
         item = typeof(obj_item_storage_box_floor_camo);
         price_min = 100;
         price_max = 200;
@@ -168,8 +169,8 @@ public partial class datum_market_item_clothing_collar_bomb : datum_market_item_
     // tg: code/modules/cargo/markets/market_items/clothing.dm:108
     public datum_market_item_clothing_collar_bomb()
     {
-        name = "Collar Bomb Kit";
-        desc = "An unpatented and questionably ethical kit consisting of a low-yield explosive collar and a remote to trigger it.";
+        name = Tt.datum_market_item_clothing_collar_bomb.Text;
+        desc = Tt.datum_market_item_clothing_collar_bomb__desc.Text;
         item = typeof(obj_item_storage_box_collar_bomb);
         price_min = 700;
         price_max = 900;
@@ -185,8 +186,8 @@ public partial class datum_market_item_clothing_totally_normal_pet_collar : datu
     // tg: code/modules/cargo/markets/market_items/clothing.dm:117
     public datum_market_item_clothing_totally_normal_pet_collar()
     {
-        name = "Strange Pet Collar";
-        desc = "We found these in the back of a militarized shuttle destined for New Osaka. Who the hell transports pet collars in an armored vessel? Whatever, if Cybersun Industries didn't want you to have them, that must mean they're REAL special! Which is why we're charging you extra for them.";
+        name = Tt.datum_market_item_clothing_totally_normal_pet_collar.Text;
+        desc = Tt.datum_market_item_clothing_totally_normal_pet_collar__desc.Text;
         item = typeof(obj_item_clothing_neck_petcollar_wearable_cyber);
         price_min = 1000;
         price_max = 2000;
@@ -214,8 +215,8 @@ public partial class datum_market_item_tool_medsechud : datum_market_item_tool
     // tg: code/modules/cargo/markets/market_items/clothing.dm:36
     public datum_market_item_tool_medsechud()
     {
-        name = "MedSec HUD";
-        desc = "A mostly defunct combination of security and health scanner HUDs. They don't produce these around anymore.";
+        name = Tt.datum_market_item_tool_medsechud.Text;
+        desc = Tt.datum_market_item_tool_medsechud__desc.Text;
         item = typeof(obj_item_clothing_glasses_hud_medsechud);
         price_min = 400;
         price_max = 700;
@@ -231,8 +232,8 @@ public partial class datum_market_item_tool_blackmarket_telepad : datum_market_i
     // tg: code/modules/cargo/markets/market_items/tools.dm:6
     public datum_market_item_tool_blackmarket_telepad()
     {
-        name = "Black Market LTSRBT";
-        desc = "Need a faster and better way of transporting your illegal goods from and to the station? Fear not, the Long-To-Short-Range-Bluespace-Transceiver is here to help. Contains a LTSRBT circuit. Bluespace crystals and ansible not included.";
+        name = Tt.datum_market_item_tool_blackmarket_telepad.Text;
+        desc = Tt.datum_market_item_tool_blackmarket_telepad__desc.Text;
         item = typeof(obj_item_circuitboard_machine_ltsrbt);
         stock_min = 2;
         stock_max = 4;
@@ -249,8 +250,8 @@ public partial class datum_market_item_tool_caravan_wrench : datum_market_item_t
     // tg: code/modules/cargo/markets/market_items/tools.dm:18
     public datum_market_item_tool_caravan_wrench()
     {
-        name = "Experimental Wrench";
-        desc = "The extra fast and handy wrench you always wanted!";
+        name = Tt.datum_market_item_tool_caravan_wrench.Text;
+        desc = Tt.datum_market_item_tool_caravan_wrench__desc.Text;
         item = typeof(obj_item_wrench_caravan);
         stock = 1;
         price_min = 400;
@@ -266,8 +267,8 @@ public partial class datum_market_item_tool_caravan_wirecutters : datum_market_i
     // tg: code/modules/cargo/markets/market_items/tools.dm:28
     public datum_market_item_tool_caravan_wirecutters()
     {
-        name = "Experimental Wirecutters";
-        desc = "The extra fast and handy wirecutters you always wanted!";
+        name = Tt.datum_market_item_tool_caravan_wirecutters.Text;
+        desc = Tt.datum_market_item_tool_caravan_wirecutters__desc.Text;
         item = typeof(obj_item_wirecutters_caravan);
         stock = 1;
         price_min = 400;
@@ -283,8 +284,8 @@ public partial class datum_market_item_tool_caravan_screwdriver : datum_market_i
     // tg: code/modules/cargo/markets/market_items/tools.dm:38
     public datum_market_item_tool_caravan_screwdriver()
     {
-        name = "Experimental Screwdriver";
-        desc = "The extra fast and handy screwdriver you always wanted!";
+        name = Tt.datum_market_item_tool_caravan_screwdriver.Text;
+        desc = Tt.datum_market_item_tool_caravan_screwdriver__desc.Text;
         item = typeof(obj_item_screwdriver_caravan);
         stock = 1;
         price_min = 400;
@@ -300,8 +301,8 @@ public partial class datum_market_item_tool_caravan_crowbar : datum_market_item_
     // tg: code/modules/cargo/markets/market_items/tools.dm:48
     public datum_market_item_tool_caravan_crowbar()
     {
-        name = "Experimental Crowbar";
-        desc = "The extra fast and handy crowbar you always wanted!";
+        name = Tt.datum_market_item_tool_caravan_crowbar.Text;
+        desc = Tt.datum_market_item_tool_caravan_crowbar__desc.Text;
         item = typeof(obj_item_crowbar_red_caravan);
         stock = 1;
         price_min = 400;
@@ -317,8 +318,8 @@ public partial class datum_market_item_tool_binoculars : datum_market_item_tool
     // tg: code/modules/cargo/markets/market_items/tools.dm:58
     public datum_market_item_tool_binoculars()
     {
-        name = "Binoculars";
-        desc = "Increase your sight by 150% with this handy Tool!";
+        name = Tt.datum_market_item_tool_binoculars.Text;
+        desc = Tt.datum_market_item_tool_binoculars__desc.Text;
         item = typeof(obj_item_binoculars);
         stock = 1;
         price_min = 350;
@@ -334,8 +335,8 @@ public partial class datum_market_item_tool_riot_shield : datum_market_item_tool
     // tg: code/modules/cargo/markets/market_items/tools.dm:68
     public datum_market_item_tool_riot_shield()
     {
-        name = "Riot Shield";
-        desc = "Protect yourself from an unexpected Riot at your local Police department!";
+        name = Tt.datum_market_item_tool_riot_shield.Text;
+        desc = Tt.datum_market_item_tool_riot_shield__desc.Text;
         item = typeof(obj_item_shield_riot);
         price_min = 450;
         price_max = 650;
@@ -351,8 +352,8 @@ public partial class datum_market_item_tool_thermite_bottle : datum_market_item_
     // tg: code/modules/cargo/markets/market_items/tools.dm:78
     public datum_market_item_tool_thermite_bottle()
     {
-        name = "Thermite Bottle";
-        desc = "50u of Thermite to assist in creating a quick access point or get away!";
+        name = Tt.datum_market_item_tool_thermite_bottle.Text;
+        desc = Tt.datum_market_item_tool_thermite_bottle__desc.Text;
         item = typeof(obj_item_reagent_containers_cup_bottle_thermite);
         price_min = 150;
         price_max = 200;
@@ -368,8 +369,8 @@ public partial class datum_market_item_tool_program_disk : datum_market_item_too
     // tg: code/modules/cargo/markets/market_items/tools.dm:88
     public datum_market_item_tool_program_disk()
     {
-        name = "Bootleg Data Disk";
-        desc = "A data disk containing EXCLUSIVE and LIMITED modular programs. Legally, we're not allowed to tell you how we acquired them.";
+        name = Tt.datum_market_item_tool_program_disk.Text;
+        desc = Tt.datum_market_item_tool_program_disk__desc.Text;
         item = typeof(obj_item_disk_computer_black_market);
         price_min = 150;
         price_max = 400;
@@ -397,8 +398,8 @@ public partial class datum_market_item_consumable_clown_tears : datum_market_ite
     // tg: code/modules/cargo/markets/market_items/consumables.dm:6
     public datum_market_item_consumable_clown_tears()
     {
-        name = "Bottle of Clown's Tears";
-        desc = "Guaranteed fresh from Weepy Boggins Tragic Kitchen";
+        name = Tt.datum_market_item_consumable_clown_tears.Text;
+        desc = Tt.datum_market_item_consumable_clown_tears__desc.Text;
         item = typeof(obj_item_reagent_containers_cup_bottle_clownstears);
         stock = 1;
         price_min = 520;
@@ -414,8 +415,8 @@ public partial class datum_market_item_consumable_donk_pocket_box
     // tg: code/modules/cargo/markets/market_items/consumables.dm:16
     public datum_market_item_consumable_donk_pocket_box()
     {
-        name = "Box of Donk Pockets";
-        desc = "A well packaged box containing the favourite snack of every spacefarer.";
+        name = Tt.datum_market_item_consumable_donk_pocket_box.Text;
+        desc = Tt.datum_market_item_consumable_donk_pocket_box__desc.Text;
         item = typeof(obj_item_storage_box_donkpockets);
         stock_min = 2;
         stock_max = 5;
@@ -432,8 +433,8 @@ public partial class datum_market_item_consumable_suspicious_pills
     // tg: code/modules/cargo/markets/market_items/consumables.dm:37
     public datum_market_item_consumable_suspicious_pills()
     {
-        name = "Bottle of Suspicious Pills";
-        desc = "A random cocktail of luxury drugs that are sure to put a smile on your face!";
+        name = Tt.datum_market_item_consumable_suspicious_pills.Text;
+        desc = Tt.datum_market_item_consumable_suspicious_pills__desc.Text;
         item = typeof(obj_item_storage_pill_bottle);
         stock_min = 2;
         stock_max = 3;
@@ -450,8 +451,8 @@ public partial class datum_market_item_consumable_floor_pill : datum_market_item
     // tg: code/modules/cargo/markets/market_items/consumables.dm:58
     public datum_market_item_consumable_floor_pill()
     {
-        name = "Strange Pill";
-        desc = "The Russian Roulette of the Maintenance Tunnels.";
+        name = Tt.datum_market_item_consumable_floor_pill.Text;
+        desc = Tt.datum_market_item_consumable_floor_pill__desc.Text;
         item = typeof(obj_item_reagent_containers_applicator_pill_maintenance);
         stock_min = 5;
         stock_max = 35;
@@ -468,8 +469,8 @@ public partial class datum_market_item_consumable_pumpup : datum_market_item_con
     // tg: code/modules/cargo/markets/market_items/consumables.dm:69
     public datum_market_item_consumable_pumpup()
     {
-        name = "Maintenance Pump-Up";
-        desc = "Resist any Baton stun with this handy device!";
+        name = Tt.datum_market_item_consumable_pumpup.Text;
+        desc = Tt.datum_market_item_consumable_pumpup__desc.Text;
         item = typeof(obj_item_reagent_containers_hypospray_medipen_pumpup);
         stock_max = 3;
         price_min = 50;
@@ -485,8 +486,8 @@ public partial class datum_market_item_consumable_methshipment : datum_market_it
     // tg: code/modules/cargo/markets/market_items/consumables.dm:79
     public datum_market_item_consumable_methshipment()
     {
-        name = "Wholesale Methaphemtamine Shipment";
-        desc = "Dealer quantity! Don't get high on your own supply. Or do. You already bought it.";
+        name = Tt.datum_market_item_consumable_methshipment.Text;
+        desc = Tt.datum_market_item_consumable_methshipment__desc.Text;
         item = typeof(obj_item_storage_box_methdealer);
         stock_min = 1;
         stock_max = 3;
@@ -503,8 +504,8 @@ public partial class datum_market_item_consumable_opiumshipment : datum_market_i
     // tg: code/modules/cargo/markets/market_items/consumables.dm:90
     public datum_market_item_consumable_opiumshipment()
     {
-        name = "Wholesale Opium Shipment";
-        desc = "Are your coworkers stressed? We've got vice in bulk.";
+        name = Tt.datum_market_item_consumable_opiumshipment.Text;
+        desc = Tt.datum_market_item_consumable_opiumshipment__desc.Text;
         item = typeof(obj_item_storage_box_opiumdealer);
         stock_min = 1;
         stock_max = 3;
@@ -521,8 +522,8 @@ public partial class datum_market_item_consumable_kronkshipment : datum_market_i
     // tg: code/modules/cargo/markets/market_items/consumables.dm:101
     public datum_market_item_consumable_kronkshipment()
     {
-        name = "Wholesale Kronkaine Shipment";
-        desc = "Warning! Security might actually care about this one!";
+        name = Tt.datum_market_item_consumable_kronkshipment.Text;
+        desc = Tt.datum_market_item_consumable_kronkshipment__desc.Text;
         item = typeof(obj_item_storage_box_kronkdealer);
         stock_min = 1;
         stock_max = 3;
@@ -539,8 +540,8 @@ public partial class datum_market_item_consumable_methaphetamine : datum_market_
     // tg: code/modules/cargo/markets/market_items/consumables.dm:112
     public datum_market_item_consumable_methaphetamine()
     {
-        name = "Crystal Meth";
-        desc = "A big rock, for when you just need a hit.";
+        name = Tt.datum_market_item_consumable_methaphetamine.Text;
+        desc = Tt.datum_market_item_consumable_methaphetamine__desc.Text;
         item = typeof(obj_item_food_drug_meth_crystal);
         stock_min = 1;
         stock_max = 5;
@@ -557,8 +558,8 @@ public partial class datum_market_item_consumable_heroin : datum_market_item_con
     // tg: code/modules/cargo/markets/market_items/consumables.dm:123
     public datum_market_item_consumable_heroin()
     {
-        name = "Heroin";
-        desc = "Chase the dragon.";
+        name = Tt.datum_market_item_consumable_heroin.Text;
+        desc = Tt.datum_market_item_consumable_heroin__desc.Text;
         item = typeof(obj_item_food_drug_opium);
         stock_min = 1;
         stock_max = 5;
@@ -575,8 +576,8 @@ public partial class datum_market_item_consumable_kronkaine : datum_market_item_
     // tg: code/modules/cargo/markets/market_items/consumables.dm:134
     public datum_market_item_consumable_kronkaine()
     {
-        name = "Kronkaine";
-        desc = "An 8⁸ ball, this is hardly ever on the market!";
+        name = Tt.datum_market_item_consumable_kronkaine.Text;
+        desc = Tt.datum_market_item_consumable_kronkaine__desc.Text;
         item = typeof(obj_item_food_drug_moon_rock);
         stock_min = 1;
         stock_max = 2;
@@ -646,8 +647,8 @@ public partial class datum_market_item_misc_clear_pda : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:6
     public datum_market_item_misc_clear_pda()
     {
-        name = "Clear PDA";
-        desc = "Show off your style with this limited edition clear PDA!.";
+        name = Tt.datum_market_item_misc_clear_pda.Text;
+        desc = Tt.datum_market_item_misc_clear_pda__desc.Text;
         item = typeof(obj_item_modular_computer_pda_clear);
         price_min = 250;
         price_max = 600;
@@ -663,8 +664,8 @@ public partial class datum_market_item_misc_jade_lantern : datum_market_item_mis
     // tg: code/modules/cargo/markets/market_items/misc.dm:16
     public datum_market_item_misc_jade_lantern()
     {
-        name = "Jade Lantern";
-        desc = "Found in a box labeled 'Danger: Radioactive'. Probably safe.";
+        name = Tt.datum_market_item_misc_jade_lantern.Text;
+        desc = Tt.datum_market_item_misc_jade_lantern__desc.Text;
         item = typeof(obj_item_flashlight_lantern_jade);
         price_min = 150;
         price_max = 500;
@@ -680,8 +681,8 @@ public partial class datum_market_item_misc_cap_gun : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:26
     public datum_market_item_misc_cap_gun()
     {
-        name = "Cap Gun";
-        desc = "Prank your friends with this harmless gun! Harmlessness guaranteed.";
+        name = Tt.datum_market_item_misc_cap_gun.Text;
+        desc = Tt.datum_market_item_misc_cap_gun__desc.Text;
         item = typeof(obj_item_toy_gun);
         price_min = 50;
         price_max = 200;
@@ -697,8 +698,8 @@ public partial class datum_market_item_misc_shoulder_holster : datum_market_item
     // tg: code/modules/cargo/markets/market_items/misc.dm:36
     public datum_market_item_misc_shoulder_holster()
     {
-        name = "Shoulder holster";
-        desc = "Yeehaw, hardboiled friends! This holster is the first step in your dream of becoming a detective and being allowed to shoot real guns!";
+        name = Tt.datum_market_item_misc_shoulder_holster.Text;
+        desc = Tt.datum_market_item_misc_shoulder_holster__desc.Text;
         item = typeof(obj_item_storage_belt_holster);
         price_min = 400;
         price_max = 800;
@@ -714,8 +715,8 @@ public partial class datum_market_item_misc_donk_recycler : datum_market_item_mi
     // tg: code/modules/cargo/markets/market_items/misc.dm:46
     public datum_market_item_misc_donk_recycler()
     {
-        name = "MOD Riot Foam Dart Recycler Module";
-        desc = "If you love toy guns, hate cleaning and got a MODsuit, this module is a must-have.";
+        name = Tt.datum_market_item_misc_donk_recycler.Text;
+        desc = Tt.datum_market_item_misc_donk_recycler__desc.Text;
         item = typeof(obj_item_mod_module_recycler_donk);
         price_min = 400;
         price_max = 900;
@@ -731,8 +732,8 @@ public partial class datum_market_item_misc_atrocinator : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:55
     public datum_market_item_misc_atrocinator()
     {
-        name = "MOD Anti-Gravity Module";
-        desc = "We found this module in a maintenance tunnel, behind several warning cones and hazard signs, unlabeled. It's probably safe.";
+        name = Tt.datum_market_item_misc_atrocinator.Text;
+        desc = Tt.datum_market_item_misc_atrocinator__desc.Text;
         item = typeof(obj_item_mod_module_atrocinator);
         price_min = 800;
         price_max = 1400;
@@ -748,8 +749,8 @@ public partial class datum_market_item_misc_tanner : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:64
     public datum_market_item_misc_tanner()
     {
-        name = "MOD Tanning Module";
-        desc = "Ever wanted to be at the beach AND at work? Now you can with this snazzy tanning module!";
+        name = Tt.datum_market_item_misc_tanner.Text;
+        desc = Tt.datum_market_item_misc_tanner__desc.Text;
         item = typeof(obj_item_mod_module_tanner);
         price_min = 400;
         price_max = 600;
@@ -765,8 +766,8 @@ public partial class datum_market_item_misc_hat_stabilizer : datum_market_item_m
     // tg: code/modules/cargo/markets/market_items/misc.dm:73
     public datum_market_item_misc_hat_stabilizer()
     {
-        name = "MOD Hat Stabilizer Module";
-        desc = "Don't sacrifice style for substance with this module! Hats not included.";
+        name = Tt.datum_market_item_misc_hat_stabilizer.Text;
+        desc = Tt.datum_market_item_misc_hat_stabilizer__desc.Text;
         item = typeof(obj_item_mod_module_hat_stabilizer);
         price_min = 400;
         price_max = 600;
@@ -782,8 +783,8 @@ public partial class datum_market_item_misc_shove_blocker : datum_market_item_mi
     // tg: code/modules/cargo/markets/market_items/misc.dm:82
     public datum_market_item_misc_shove_blocker()
     {
-        name = "MOD Bulwark Module";
-        desc = "You have no idea how much effort it took us to extract this module from that damn safeguard MODsuit last shift.";
+        name = Tt.datum_market_item_misc_shove_blocker.Text;
+        desc = Tt.datum_market_item_misc_shove_blocker__desc.Text;
         item = typeof(obj_item_mod_module_shove_blocker);
         price_min = 800;
         price_max = 1150;
@@ -799,8 +800,8 @@ public partial class datum_market_item_misc_holywater
     // tg: code/modules/cargo/markets/market_items/misc.dm:91
     public datum_market_item_misc_holywater()
     {
-        name = "Flask of holy water";
-        desc = "Father Lootius' own brand of ready-made holy water.";
+        name = Tt.datum_market_item_misc_holywater.Text;
+        desc = Tt.datum_market_item_misc_holywater__desc.Text;
         item = typeof(obj_item_reagent_containers_cup_glass_bottle_holywater);
         price_min = 400;
         price_max = 600;
@@ -816,8 +817,8 @@ public partial class datum_market_item_misc_strange_seed : datum_market_item_mis
     // tg: code/modules/cargo/markets/market_items/misc.dm:108
     public datum_market_item_misc_strange_seed()
     {
-        name = "Strange Seeds";
-        desc = "An Exotic Variety of seed that can contain anything from glow to acid.";
+        name = Tt.datum_market_item_misc_strange_seed.Text;
+        desc = Tt.datum_market_item_misc_strange_seed__desc.Text;
         item = typeof(obj_item_seeds_random);
         price_min = 320;
         price_max = 360;
@@ -834,8 +835,8 @@ public partial class datum_market_item_misc_smugglers_satchel : datum_market_ite
     // tg: code/modules/cargo/markets/market_items/misc.dm:119
     public datum_market_item_misc_smugglers_satchel()
     {
-        name = "Smuggler's Satchel";
-        desc = "This easily hidden satchel can become a versatile tool to anybody with the desire to keep certain items out of sight and out of mind. Its contents cannot be detected by contraband scanners.";
+        name = Tt.datum_market_item_misc_smugglers_satchel.Text;
+        desc = Tt.datum_market_item_misc_smugglers_satchel__desc.Text;
         item = typeof(obj_item_storage_backpack_satchel_flat_empty);
         price_min = 750;
         price_max = 1000;
@@ -851,8 +852,8 @@ public partial class datum_market_item_misc_roulette : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:129
     public datum_market_item_misc_roulette()
     {
-        name = "Roulette Beacon";
-        desc = "Start your own underground casino, wherever you go. One use only. No refunds.";
+        name = Tt.datum_market_item_misc_roulette.Text;
+        desc = Tt.datum_market_item_misc_roulette__desc.Text;
         item = typeof(obj_item_roulette_wheel_beacon);
         price_min = 200;
         price_max = 500;
@@ -868,8 +869,8 @@ public partial class datum_market_item_misc_jawed_hook : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:138
     public datum_market_item_misc_jawed_hook()
     {
-        name = "Jawed Fishing Hook";
-        desc = "The thing ya use if y'are strugglin' with fishes. Just remember to whoop yer rod before it's too late, 'cause this thing's gonna hurt them like an Arkansas toothpick.";
+        name = Tt.datum_market_item_misc_jawed_hook.Text;
+        desc = Tt.datum_market_item_misc_jawed_hook__desc.Text;
         item = typeof(obj_item_fishing_hook_jaws);
         price_min = 150;
         price_max = 400;
@@ -885,8 +886,8 @@ public partial class datum_market_item_misc_v8_engine : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:147
     public datum_market_item_misc_v8_engine()
     {
-        name = "Genuine V8 Engine (Perserved)";
-        desc = "Hey greasemonkeys, you ready to start those engines? Want to start racing through the halls and making some tighter turns on the interstellar beltway? Then you need this classic engine.";
+        name = Tt.datum_market_item_misc_v8_engine.Text;
+        desc = Tt.datum_market_item_misc_v8_engine__desc.Text;
         item = typeof(obj_item_v8_engine);
         price_min = 800;
         price_max = 1200;
@@ -902,8 +903,8 @@ public partial class datum_market_item_misc_fishing_capsule : datum_market_item_
     // tg: code/modules/cargo/markets/market_items/misc.dm:156
     public datum_market_item_misc_fishing_capsule()
     {
-        name = "Fishing Spot Capsule";
-        desc = "A repurposed mining capsule connected to a selection of exclusive fishing spots. Approved by the Intergalactic IUU Fishing Association.";
+        name = Tt.datum_market_item_misc_fishing_capsule.Text;
+        desc = Tt.datum_market_item_misc_fishing_capsule__desc.Text;
         price_min = 225;
         price_max = 425;
         item = typeof(obj_item_survivalcapsule_fishing);
@@ -920,8 +921,8 @@ public partial class datum_market_item_misc_fish : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:167
     public datum_market_item_misc_fish()
     {
-        name = "Fish";
-        desc = "Fish! Fresh fish! Fish you can cut, grind and even keep in aquarium if you want to! Get some before the next fight at my village breaks out!";
+        name = Tt.datum_market_item_misc_fish.Text;
+        desc = Tt.datum_market_item_misc_fish__desc.Text;
         price_min = 25;
         price_max = 60.000004f;
         item = typeof(obj_item_storage_fish_case_blackmarket);
@@ -938,8 +939,8 @@ public partial class datum_market_item_misc_girlypop
     // tg: code/modules/cargo/markets/market_items/misc.dm:177
     public datum_market_item_misc_girlypop()
     {
-        name = "Girlypop Posters";
-        desc = "A collection of cute and adorable posters. Girl power!";
+        name = Tt.datum_market_item_misc_girlypop.Text;
+        desc = Tt.datum_market_item_misc_girlypop__desc.Text;
         price_min = 100;
         price_max = 250;
         item = typeof(obj_item_poster_contraband_heart);
@@ -956,8 +957,8 @@ public partial class datum_market_item_misc_self_surgery_skillchip
     // tg: code/modules/cargo/markets/market_items/misc.dm:208
     public datum_market_item_misc_self_surgery_skillchip()
     {
-        name = "4U70-P3R4710N skillchip";
-        desc = "Man, the insurance companies HATE this one. Damn fat-cats can't stand the idea of people treating their own illnesses - they'd rather you go to THEIR doctors, who THEY convinced to charge EXTORTIONARY prices the average Joe can't afford, all so you gotta sign on to THEIR packages. Most people end up paying for NOTHING for YEARS just so that they have a CHANCE at being able to afford treatment when they actually NEED it. \n\n Uh, what was I talking about again... Oh, yeah. This here skillchip'll let you put yourself under the knife. A must-have for the person who can't rely on anyone else.";
+        name = Tt.datum_market_item_misc_self_surgery_skillchip.Text;
+        desc = Tt.datum_market_item_misc_self_surgery_skillchip__desc.Text;
         item = typeof(obj_item_skillchip_self_surgery);
         price_min = 1000;
         price_max = 2000;
@@ -973,8 +974,8 @@ public partial class datum_market_item_misc_tricktrickcigarettes : datum_market_
     // tg: code/modules/cargo/markets/market_items/misc.dm:226
     public datum_market_item_misc_tricktrickcigarettes()
     {
-        name = "Trick Trick Cigarettes";
-        desc = "Cigarettes filled with flash powder. Makes for a fun prank!";
+        name = Tt.datum_market_item_misc_tricktrickcigarettes.Text;
+        desc = Tt.datum_market_item_misc_tricktrickcigarettes__desc.Text;
         item = typeof(obj_item_storage_fancy_cigarettes_flash_powder);
         price_min = 50;
         price_max = 150;
@@ -990,8 +991,8 @@ public partial class datum_market_item_misc_nutrient_pump : datum_market_item_mi
     // tg: code/modules/cargo/markets/market_items/misc.dm:235
     public datum_market_item_misc_nutrient_pump()
     {
-        name = "Nutriment Pump Implant Plus Plus Plus";
-        desc = "We turned this thing up as far as it'll go, and then some. Guaranteed to keep you well fed at all times.";
+        name = Tt.datum_market_item_misc_nutrient_pump.Text;
+        desc = Tt.datum_market_item_misc_nutrient_pump__desc.Text;
         price_min = 400;
         price_max = 600;
         item = typeof(obj_item_organ_cyberimp_chest_nutriment_black_market);
@@ -1007,8 +1008,8 @@ public partial class datum_market_item_misc_hexacrete : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:244
     public datum_market_item_misc_hexacrete()
     {
-        name = "Jerrycan of Hexacrete";
-        desc = "Need to make a blacksite in a jiffy? Skip the fuss with this 200u jerrycan of hexacrete!";
+        name = Tt.datum_market_item_misc_hexacrete.Text;
+        desc = Tt.datum_market_item_misc_hexacrete__desc.Text;
         item = typeof(obj_item_reagent_containers_cup_jerrycan_hexacrete);
         price_min = 600;
         price_max = 1000;
@@ -1025,8 +1026,8 @@ public partial class datum_market_item_misc_jazz_tape : datum_market_item_misc
     // tg: code/modules/cargo/markets/market_items/misc.dm:255
     public datum_market_item_misc_jazz_tape()
     {
-        name = "Boombox tape (Jazz)";
-        desc = "Due to the interstellar regulations on freeform jazz, it's hard to find any of the good stuff these days.This, my friend, is real jazz, performed by the infamous 'Franky Boomer'. Boombox not included.";
+        name = Tt.datum_market_item_misc_jazz_tape.Text;
+        desc = Tt.datum_market_item_misc_jazz_tape__desc.Text;
         item = typeof(obj_item_music_tape_jazz);
         price_min = 100;
         price_max = 500;
@@ -1069,8 +1070,8 @@ public partial class datum_market_item_weapon_bear_trap : datum_market_item_weap
     // tg: code/modules/cargo/markets/market_items/weapons.dm:6
     public datum_market_item_weapon_bear_trap()
     {
-        name = "Bear Trap";
-        desc = "Get the janitor back at his own game with this affordable prank kit.";
+        name = Tt.datum_market_item_weapon_bear_trap.Text;
+        desc = Tt.datum_market_item_weapon_bear_trap__desc.Text;
         item = typeof(obj_item_restraints_legcuffs_beartrap);
         price_min = 300;
         price_max = 550;
@@ -1086,8 +1087,8 @@ public partial class datum_market_item_weapon_shotgun_dart : datum_market_item_w
     // tg: code/modules/cargo/markets/market_items/weapons.dm:16
     public datum_market_item_weapon_shotgun_dart()
     {
-        name = "Box of XL Shotgun Darts";
-        desc = "These handy darts can be filled up with any chemical and be shot with a shotgun! Prank your friends by shooting them with laughter! Not recommended for commercial use.";
+        name = Tt.datum_market_item_weapon_shotgun_dart.Text;
+        desc = Tt.datum_market_item_weapon_shotgun_dart__desc.Text;
         item = typeof(obj_item_storage_box_large_dart);
         price_min = 275;
         price_max = 575;
@@ -1103,8 +1104,8 @@ public partial class datum_market_item_weapon_buckshot : datum_market_item_weapo
     // tg: code/modules/cargo/markets/market_items/weapons.dm:28
     public datum_market_item_weapon_buckshot()
     {
-        name = "Box of Buckshot Shells";
-        desc = "It wasn't easy since buckshot is so heavily taxed nowadays, but we managed to find a large cache of it... somewhere. A word of caution, the stuff may be a tad old.";
+        name = Tt.datum_market_item_weapon_buckshot.Text;
+        desc = Tt.datum_market_item_weapon_buckshot__desc.Text;
         stock_max = 7;
         availability_prob = 35;
         item = typeof(obj_effect_spawner_random_armory_buckshot_sketchy);
@@ -1120,8 +1121,8 @@ public partial class datum_market_item_weapon_strilka : datum_market_item_weapon
     // tg: code/modules/cargo/markets/market_items/weapons.dm:38
     public datum_market_item_weapon_strilka()
     {
-        name = "Ammobox of .310 Strilka";
-        desc = "Listen, .310 Strilka isn't exactly rare, but if you want it to come through any source that isn't the Third Soviet diehards, then you get what you get. Some of this is the good stuff. Some of it is surplus. We make no promises, okay?";
+        name = Tt.datum_market_item_weapon_strilka.Text;
+        desc = Tt.datum_market_item_weapon_strilka__desc.Text;
         stock_max = 7;
         availability_prob = 35;
         item = typeof(obj_effect_spawner_random_armory_strilka);
@@ -1137,8 +1138,8 @@ public partial class datum_market_item_weapon_sks_kit : datum_market_item_weapon
     // tg: code/modules/cargo/markets/market_items/weapons.dm:49
     public datum_market_item_weapon_sks_kit()
     {
-        name = "Sakhno SKS semi-automatic rifle";
-        desc = "That's right baby, it's a SKS parts kit! Okay, not one of those ancient originals, but it may as well be ancient at this point. Just slap it together in some corner in maint and you've got yourself a fully constructed SKS! It doesn't even jam! Why the fuck did they make those Third Soviet soldiers use the Sakhno M2442 Army anyway? This thing is the shit! That means good. BUY IT.";
+        name = Tt.datum_market_item_weapon_sks_kit.Text;
+        desc = Tt.datum_market_item_weapon_sks_kit__desc.Text;
         item = typeof(obj_item_weaponcrafting_gunkit_sks);
         price_min = 200;
         price_max = 600;
@@ -1154,8 +1155,8 @@ public partial class datum_market_item_weapon_bone_spear : datum_market_item_wea
     // tg: code/modules/cargo/markets/market_items/weapons.dm:61
     public datum_market_item_weapon_bone_spear()
     {
-        name = "Bone Spear";
-        desc = "Authentic tribal spear, made from real bones! A steal at any price, especially if you're a caveman.";
+        name = Tt.datum_market_item_weapon_bone_spear.Text;
+        desc = Tt.datum_market_item_weapon_bone_spear__desc.Text;
         item = typeof(obj_item_spear_bonespear);
         price_min = 200;
         price_max = 300;
@@ -1171,8 +1172,8 @@ public partial class datum_market_item_weapon_chainsaw : datum_market_item_weapo
     // tg: code/modules/cargo/markets/market_items/weapons.dm:71
     public datum_market_item_weapon_chainsaw()
     {
-        name = "Chainsaw";
-        desc = "A lumberjack's best friend, perfect for cutting trees or limbs efficiently.";
+        name = Tt.datum_market_item_weapon_chainsaw.Text;
+        desc = Tt.datum_market_item_weapon_chainsaw__desc.Text;
         item = typeof(obj_item_chainsaw);
         price_min = 350;
         price_max = 600;
@@ -1188,8 +1189,8 @@ public partial class datum_market_item_weapon_switchblade : datum_market_item_we
     // tg: code/modules/cargo/markets/market_items/weapons.dm:81
     public datum_market_item_weapon_switchblade()
     {
-        name = "Switchblade";
-        desc = "Tunnel Snakes rule!";
+        name = Tt.datum_market_item_weapon_switchblade.Text;
+        desc = Tt.datum_market_item_weapon_switchblade__desc.Text;
         item = typeof(obj_item_switchblade);
         price_min = 250;
         price_max = 350;
@@ -1205,8 +1206,8 @@ public partial class datum_market_item_weapon_carpenter_hammer : datum_market_it
     // tg: code/modules/cargo/markets/market_items/weapons.dm:91
     public datum_market_item_weapon_carpenter_hammer()
     {
-        name = "Carpenter hammer";
-        desc = "When you really want to look like a psycho...";
+        name = Tt.datum_market_item_weapon_carpenter_hammer.Text;
+        desc = Tt.datum_market_item_weapon_carpenter_hammer__desc.Text;
         item = typeof(obj_item_carpenter_hammer);
         price_min = 200;
         price_max = 250;
@@ -1222,8 +1223,8 @@ public partial class datum_market_item_weapon_emp_grenade : datum_market_item_we
     // tg: code/modules/cargo/markets/market_items/weapons.dm:101
     public datum_market_item_weapon_emp_grenade()
     {
-        name = "EMP Grenade";
-        desc = "Use this grenade for SHOCKING results!";
+        name = Tt.datum_market_item_weapon_emp_grenade.Text;
+        desc = Tt.datum_market_item_weapon_emp_grenade__desc.Text;
         item = typeof(obj_item_grenade_empgrenade);
         price_min = 100;
         price_max = 400;
@@ -1239,8 +1240,8 @@ public partial class datum_market_item_weapon_fisher : datum_market_item_weapon
     // tg: code/modules/cargo/markets/market_items/weapons.dm:111
     public datum_market_item_weapon_fisher()
     {
-        name = "SC/FISHER Saboteur Handgun";
-        desc = "A self-recharging, compact pistol that disrupts lights, cameras, APCs, turrets and more, if only temporarily. Also usable in melee.";
+        name = Tt.datum_market_item_weapon_fisher.Text;
+        desc = Tt.datum_market_item_weapon_fisher__desc.Text;
         item = typeof(obj_item_gun_energy_recharge_fisher);
         price_min = 400;
         price_max = 800;
@@ -1256,8 +1257,8 @@ public partial class datum_market_item_weapon_dimensional_bomb : datum_market_it
     // tg: code/modules/cargo/markets/market_items/weapons.dm:121
     public datum_market_item_weapon_dimensional_bomb()
     {
-        name = "Multi-Dimensional Bomb Core";
-        desc = "A special bomb core, one of a kind, for all your 'terraforming gone wrong' purposes.";
+        name = Tt.datum_market_item_weapon_dimensional_bomb.Text;
+        desc = Tt.datum_market_item_weapon_dimensional_bomb__desc.Text;
         item = typeof(obj_item_bombcore_dimensional);
         price_min = 8000;
         price_max = 10000;
@@ -1273,8 +1274,8 @@ public partial class datum_market_item_weapon_giant_wrench_parts : datum_market_
     // tg: code/modules/cargo/markets/market_items/weapons.dm:130
     public datum_market_item_weapon_giant_wrench_parts()
     {
-        name = "Big Slappy parts";
-        desc = "Cheap illegal Big Slappy parts. The fastest and statistically most dangerous wrench.";
+        name = Tt.datum_market_item_weapon_giant_wrench_parts.Text;
+        desc = Tt.datum_market_item_weapon_giant_wrench_parts__desc.Text;
         item = typeof(obj_item_weaponcrafting_giant_wrench);
         price_min = 400;
         price_max = 1000;
@@ -1290,8 +1291,8 @@ public partial class datum_market_item_weapon_liberator : datum_market_item_weap
     // tg: code/modules/cargo/markets/market_items/weapons.dm:139
     public datum_market_item_weapon_liberator()
     {
-        name = "illegal 3D printer designs";
-        desc = "Designs for a dirt cheap 3D printable gun, well known for exploding in unfortunate assistants' hands.";
+        name = Tt.datum_market_item_weapon_liberator.Text;
+        desc = Tt.datum_market_item_weapon_liberator__desc.Text;
         item = typeof(obj_item_disk_design_disk_liberator);
         price_min = 400;
         price_max = 1000;
@@ -1307,8 +1308,8 @@ public partial class datum_market_item_weapon_surplus_esword : datum_market_item
     // tg: code/modules/cargo/markets/market_items/weapons.dm:148
     public datum_market_item_weapon_surplus_esword()
     {
-        name = "Pattern I 'Iaito' Energy Sword";
-        desc = "A mass-produced energy sword. It is functionally worse than a milspec energy sword commonly found amongst paramilitary organizations. But hey, better than nothing. Does have some power supply problems, but nothing that a bit of percussive maintenance can't fix.";
+        name = Tt.datum_market_item_weapon_surplus_esword.Text;
+        desc = Tt.datum_market_item_weapon_surplus_esword__desc.Text;
         item = typeof(obj_item_melee_energy_sword_surplus);
         price_min = 400;
         price_max = 1000;
@@ -1324,8 +1325,8 @@ public partial class datum_market_item_weapon_earthcracker : datum_market_item_w
     // tg: code/modules/cargo/markets/market_items/weapons.dm:158
     public datum_market_item_weapon_earthcracker()
     {
-        name = "E-1 Earthcracker";
-        desc = "Surplus mining equipment from one of the many, nameless asteroid mining companies bought out by Nanotrasen in this sector.While they were decent enough at mining asteroids, these things really shine at leaving large cracks on station-class hulls when deployed these days.";
+        name = Tt.datum_market_item_weapon_earthcracker.Text;
+        desc = Tt.datum_market_item_weapon_earthcracker__desc.Text;
         item = typeof(obj_item_earthcracker_small);
         price_min = 200;
         price_max = 600;

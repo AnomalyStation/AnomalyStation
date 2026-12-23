@@ -1,0 +1,10 @@
+obj-machinery-atmospherics-pipe-color_adapter = color adapter
+obj-machinery-atmospherics-pipe-color_adapter--desc = A one meter section of regular pipe used to connect different colored pipes.
+obj-machinery-atmospherics-pipe-heat_exchanging-junction = junction
+obj-machinery-atmospherics-pipe-heat_exchanging-junction--desc = A one meter junction that connects regular and heat-exchanging pipe.
+obj-machinery-atmospherics-pipe-heat_exchanging-manifold = pipe manifold
+obj-machinery-atmospherics-pipe-heat_exchanging-manifold--desc = A manifold composed of regular pipes.
+obj-machinery-atmospherics-pipe-heat_exchanging-manifold4w = 4-way pipe manifold
+obj-machinery-atmospherics-pipe-heat_exchanging-manifold4w--desc = A manifold composed of heat-exchanging pipes.
+obj-machinery-atmospherics-pipe-heat_exchanging-simple = pipe
+obj-machinery-atmospherics-pipe-heat_exchanging-simple--desc = A one meter section of heat-exchanging pipe.

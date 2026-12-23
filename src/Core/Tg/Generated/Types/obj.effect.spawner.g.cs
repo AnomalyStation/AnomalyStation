@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_spawner;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_effect_spawner
     // tg: code/game/objects/effects/misc.dm:22
     public obj_effect_spawner()
     {
-        name = "object spawner";
+        name = Tt.obj_effect_spawner.Text;
     }
 }
 
@@ -53,7 +54,7 @@ public partial class obj_effect_spawner_newbomb
     // tg: code/game/objects/effects/spawners/bombspawner.dm:6
     public obj_effect_spawner_newbomb()
     {
-        name = "bomb";
+        name = Tt.obj_effect_spawner_newbomb.Text;
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "x";
     }
@@ -88,7 +89,7 @@ public partial class obj_effect_spawner_costume
     // tg: code/game/objects/effects/spawners/costume.dm:2
     public obj_effect_spawner_costume()
     {
-        name = "costume spawner";
+        name = Tt.obj_effect_spawner_costume.Text;
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "x2";
         color = "#00FF00";
@@ -102,7 +103,7 @@ public partial class obj_effect_spawner_costume_chicken : obj_effect_spawner_cos
     // tg: code/game/objects/effects/spawners/costume.dm:16
     public obj_effect_spawner_costume_chicken()
     {
-        name = "chicken costume spawner";
+        name = Tt.obj_effect_spawner_costume_chicken.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:17
@@ -120,7 +121,7 @@ public partial class obj_effect_spawner_costume_gladiator : obj_effect_spawner_c
     // tg: code/game/objects/effects/spawners/costume.dm:24
     public obj_effect_spawner_costume_gladiator()
     {
-        name = "gladiator costume spawner";
+        name = Tt.obj_effect_spawner_costume_gladiator.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:25
@@ -138,7 +139,7 @@ public partial class obj_effect_spawner_costume_madscientist : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/costume.dm:31
     public obj_effect_spawner_costume_madscientist()
     {
-        name = "mad scientist costume spawner";
+        name = Tt.obj_effect_spawner_costume_madscientist.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:32
@@ -156,7 +157,7 @@ public partial class obj_effect_spawner_costume_elpresidente : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/costume.dm:39
     public obj_effect_spawner_costume_elpresidente()
     {
-        name = "el presidente costume spawner";
+        name = Tt.obj_effect_spawner_costume_elpresidente.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:40
@@ -174,7 +175,7 @@ public partial class obj_effect_spawner_costume_nyangirl : obj_effect_spawner_co
     // tg: code/game/objects/effects/spawners/costume.dm:48
     public obj_effect_spawner_costume_nyangirl()
     {
-        name = "nyangirl costume spawner";
+        name = Tt.obj_effect_spawner_costume_nyangirl.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:49
@@ -192,7 +193,7 @@ public partial class obj_effect_spawner_costume_maid : obj_effect_spawner_costum
     // tg: code/game/objects/effects/spawners/costume.dm:56
     public obj_effect_spawner_costume_maid()
     {
-        name = "maid costume spawner";
+        name = Tt.obj_effect_spawner_costume_maid.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:57
@@ -210,7 +211,7 @@ public partial class obj_effect_spawner_costume_butler : obj_effect_spawner_cost
     // tg: code/game/objects/effects/spawners/costume.dm:65
     public obj_effect_spawner_costume_butler()
     {
-        name = "butler costume spawner";
+        name = Tt.obj_effect_spawner_costume_butler.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:66
@@ -228,7 +229,7 @@ public partial class obj_effect_spawner_costume_referee : obj_effect_spawner_cos
     // tg: code/game/objects/effects/spawners/costume.dm:74
     public obj_effect_spawner_costume_referee()
     {
-        name = "referee costume spawner";
+        name = Tt.obj_effect_spawner_costume_referee.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:75
@@ -246,7 +247,7 @@ public partial class obj_effect_spawner_costume_highlander : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/costume.dm:84
     public obj_effect_spawner_costume_highlander()
     {
-        name = "highlander costume spawner";
+        name = Tt.obj_effect_spawner_costume_highlander.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:85
@@ -264,7 +265,7 @@ public partial class obj_effect_spawner_costume_prig : obj_effect_spawner_costum
     // tg: code/game/objects/effects/spawners/costume.dm:91
     public obj_effect_spawner_costume_prig()
     {
-        name = "prig costume spawner";
+        name = Tt.obj_effect_spawner_costume_prig.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:92
@@ -282,7 +283,7 @@ public partial class obj_effect_spawner_costume_plaguedoctor : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/costume.dm:103
     public obj_effect_spawner_costume_plaguedoctor()
     {
-        name = "plague doctor costume spawner";
+        name = Tt.obj_effect_spawner_costume_plaguedoctor.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:104
@@ -300,7 +301,7 @@ public partial class obj_effect_spawner_costume_nightowl : obj_effect_spawner_co
     // tg: code/game/objects/effects/spawners/costume.dm:111
     public obj_effect_spawner_costume_nightowl()
     {
-        name = "night owl costume spawner";
+        name = Tt.obj_effect_spawner_costume_nightowl.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:112
@@ -318,7 +319,7 @@ public partial class obj_effect_spawner_costume_griffin : obj_effect_spawner_cos
     // tg: code/game/objects/effects/spawners/costume.dm:119
     public obj_effect_spawner_costume_griffin()
     {
-        name = "griffin costume spawner";
+        name = Tt.obj_effect_spawner_costume_griffin.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:120
@@ -336,7 +337,7 @@ public partial class obj_effect_spawner_costume_waiter : obj_effect_spawner_cost
     // tg: code/game/objects/effects/spawners/costume.dm:128
     public obj_effect_spawner_costume_waiter()
     {
-        name = "waiter costume spawner";
+        name = Tt.obj_effect_spawner_costume_waiter.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:129
@@ -354,7 +355,7 @@ public partial class obj_effect_spawner_costume_pirate : obj_effect_spawner_cost
     // tg: code/game/objects/effects/spawners/costume.dm:136
     public obj_effect_spawner_costume_pirate()
     {
-        name = "pirate costume spawner";
+        name = Tt.obj_effect_spawner_costume_pirate.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:137
@@ -372,7 +373,7 @@ public partial class obj_effect_spawner_costume_commie : obj_effect_spawner_cost
     // tg: code/game/objects/effects/spawners/costume.dm:145
     public obj_effect_spawner_costume_commie()
     {
-        name = "commie costume spawner";
+        name = Tt.obj_effect_spawner_costume_commie.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:146
@@ -390,7 +391,7 @@ public partial class obj_effect_spawner_costume_imperium_monk : obj_effect_spawn
     // tg: code/game/objects/effects/spawners/costume.dm:152
     public obj_effect_spawner_costume_imperium_monk()
     {
-        name = "imperium monk costume spawner";
+        name = Tt.obj_effect_spawner_costume_imperium_monk.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:153
@@ -408,7 +409,7 @@ public partial class obj_effect_spawner_costume_holiday_priest : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/costume.dm:159
     public obj_effect_spawner_costume_holiday_priest()
     {
-        name = "holiday priest costume spawner";
+        name = Tt.obj_effect_spawner_costume_holiday_priest.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:160
@@ -426,7 +427,7 @@ public partial class obj_effect_spawner_costume_marisawizard : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/costume.dm:163
     public obj_effect_spawner_costume_marisawizard()
     {
-        name = "marisa wizard costume spawner";
+        name = Tt.obj_effect_spawner_costume_marisawizard.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:164
@@ -444,7 +445,7 @@ public partial class obj_effect_spawner_costume_tape_wizard : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/costume.dm:171
     public obj_effect_spawner_costume_tape_wizard()
     {
-        name = "tape wizard costume spawner";
+        name = Tt.obj_effect_spawner_costume_tape_wizard.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:172
@@ -462,7 +463,7 @@ public partial class obj_effect_spawner_costume_cutewitch : obj_effect_spawner_c
     // tg: code/game/objects/effects/spawners/costume.dm:179
     public obj_effect_spawner_costume_cutewitch()
     {
-        name = "cute witch costume spawner";
+        name = Tt.obj_effect_spawner_costume_cutewitch.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:180
@@ -480,7 +481,7 @@ public partial class obj_effect_spawner_costume_wizard : obj_effect_spawner_cost
     // tg: code/game/objects/effects/spawners/costume.dm:187
     public obj_effect_spawner_costume_wizard()
     {
-        name = "wizard costume spawner";
+        name = Tt.obj_effect_spawner_costume_wizard.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:188
@@ -498,7 +499,7 @@ public partial class obj_effect_spawner_costume_sexyclown : obj_effect_spawner_c
     // tg: code/game/objects/effects/spawners/costume.dm:196
     public obj_effect_spawner_costume_sexyclown()
     {
-        name = "sexy clown costume spawner";
+        name = Tt.obj_effect_spawner_costume_sexyclown.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:197
@@ -516,7 +517,7 @@ public partial class obj_effect_spawner_costume_sexymime : obj_effect_spawner_co
     // tg: code/game/objects/effects/spawners/costume.dm:203
     public obj_effect_spawner_costume_sexymime()
     {
-        name = "sexy mime costume spawner";
+        name = Tt.obj_effect_spawner_costume_sexymime.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:204
@@ -534,7 +535,7 @@ public partial class obj_effect_spawner_costume_mafia : obj_effect_spawner_costu
     // tg: code/game/objects/effects/spawners/costume.dm:210
     public obj_effect_spawner_costume_mafia()
     {
-        name = "black mafia outfit spawner";
+        name = Tt.obj_effect_spawner_costume_mafia.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:211
@@ -552,7 +553,7 @@ public partial class obj_effect_spawner_costume_mafia_white : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/costume.dm:218
     public obj_effect_spawner_costume_mafia_white()
     {
-        name = "white mafia outfit spawner";
+        name = Tt.obj_effect_spawner_costume_mafia_white.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:219
@@ -570,7 +571,7 @@ public partial class obj_effect_spawner_costume_mafia_checkered : obj_effect_spa
     // tg: code/game/objects/effects/spawners/costume.dm:226
     public obj_effect_spawner_costume_mafia_checkered()
     {
-        name = "checkered mafia outfit spawner";
+        name = Tt.obj_effect_spawner_costume_mafia_checkered.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:227
@@ -588,7 +589,7 @@ public partial class obj_effect_spawner_costume_mafia_beige : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/costume.dm:234
     public obj_effect_spawner_costume_mafia_beige()
     {
-        name = "beige mafia outfit spawner";
+        name = Tt.obj_effect_spawner_costume_mafia_beige.Text;
     }
 
     // tg: code/game/objects/effects/spawners/costume.dm:235
@@ -610,8 +611,8 @@ public partial class obj_effect_spawner_holiday
     public obj_effect_spawner_holiday()
     {
         icon = Dm.resource("icons/effects/random_spawners.dmi");
-        name = "holiday spawner";
-        desc = "a spawner effect that only spawns stuff if a holiday is being celebrated.";
+        name = Tt.obj_effect_spawner_holiday.Text;
+        desc = Tt.obj_effect_spawner_holiday__desc.Text;
     }
 }
 
@@ -622,8 +623,8 @@ public partial class obj_effect_spawner_holiday_powdered_ingredient : obj_effect
     // tg: code/game/objects/effects/spawners/holiday.dm:24
     public obj_effect_spawner_holiday_powdered_ingredient()
     {
-        name = "holiday powdered ingredient";
-        desc = "A little extra for the kitchen during specific holidays like moth and tiziran festivities.";
+        name = Tt.obj_effect_spawner_holiday_powdered_ingredient.Text;
+        desc = Tt.obj_effect_spawner_holiday_powdered_ingredient__desc.Text;
         icon_state = "chips";
     }
 
@@ -642,8 +643,8 @@ public partial class obj_effect_spawner_holiday_liquid_ingredient : obj_effect_s
     // tg: code/game/objects/effects/spawners/holiday.dm:39
     public obj_effect_spawner_holiday_liquid_ingredient()
     {
-        name = "holiday liquid ingredient";
-        desc = "A little extra for the kitchen during specific holidays like moth and tiziran festivities.";
+        name = Tt.obj_effect_spawner_holiday_liquid_ingredient.Text;
+        desc = Tt.obj_effect_spawner_holiday_liquid_ingredient__desc.Text;
         icon_state = "condiment";
     }
 
@@ -662,8 +663,8 @@ public partial class obj_effect_spawner_holiday_meat_ingredient : obj_effect_spa
     // tg: code/game/objects/effects/spawners/holiday.dm:60
     public obj_effect_spawner_holiday_meat_ingredient()
     {
-        name = "holiday meat ingredient";
-        desc = "A little extra for the kitchen during specific holidays like moth and tiziran festivities.";
+        name = Tt.obj_effect_spawner_holiday_meat_ingredient.Text;
+        desc = Tt.obj_effect_spawner_holiday_meat_ingredient__desc.Text;
         icon_state = "condiment";
     }
 
@@ -682,8 +683,8 @@ public partial class obj_effect_spawner_holiday_bar_keg : obj_effect_spawner_hol
     // tg: code/game/objects/effects/spawners/holiday.dm:87
     public obj_effect_spawner_holiday_bar_keg()
     {
-        name = "bar keg spawner";
-        desc = "The spawner of the keg on the station. Special stuff on Beer Day and St. Patrick's Day.";
+        name = Tt.obj_effect_spawner_holiday_bar_keg.Text;
+        desc = Tt.obj_effect_spawner_holiday_bar_keg__desc.Text;
         icon_state = "keg";
         non_holiday_spawn = typeof(obj_effect_spawner_random_food_or_drink_keg);
     }
@@ -705,8 +706,8 @@ public partial class obj_effect_spawner_message_in_a_bottle
     // tg: code/game/objects/effects/spawners/message_in_a_bottle.dm:2
     public obj_effect_spawner_message_in_a_bottle()
     {
-        name = "message in a bottle";
-        desc = "Sending out an SOS";
+        name = Tt.obj_effect_spawner_message_in_a_bottle.Text;
+        desc = Tt.obj_effect_spawner_message_in_a_bottle__desc.Text;
         icon = Dm.resource("icons/effects/random_spawners.dmi");
         icon_state = "message_bottle";
     }
@@ -732,7 +733,7 @@ public partial class obj_effect_spawner_structure
     // tg: code/game/objects/effects/spawners/structure.dm:8
     public obj_effect_spawner_structure()
     {
-        name = "map structure spawner";
+        name = Tt.obj_effect_spawner_structure.Text;
     }
 }
 
@@ -745,7 +746,7 @@ public partial class obj_effect_spawner_structure_window
     {
         icon = Dm.resource("icons/obj/structures_spawners.dmi");
         icon_state = "window_spawner";
-        name = "window spawner";
+        name = Tt.obj_effect_spawner_structure_window.Text;
         dir = 2;
         density = 1;
     }
@@ -765,7 +766,7 @@ public partial class obj_effect_spawner_structure_window_hollow : obj_effect_spa
     // tg: code/game/objects/effects/spawners/structure.dm:33
     public obj_effect_spawner_structure_window_hollow()
     {
-        name = "hollow window spawner";
+        name = Tt.obj_effect_spawner_structure_window_hollow.Text;
         icon_state = "hwindow_spawner_full";
     }
 
@@ -817,7 +818,7 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced : obj
     // tg: code/game/objects/effects/spawners/structure.dm:94
     public obj_effect_spawner_structure_window_hollow_reinforced()
     {
-        name = "hollow reinforced window spawner";
+        name = Tt.obj_effect_spawner_structure_window_hollow_reinforced.Text;
         icon_state = "hrwindow_spawner_full";
     }
 
@@ -869,7 +870,7 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasm
     // tg: code/game/objects/effects/spawners/structure.dm:381
     public obj_effect_spawner_structure_window_hollow_reinforced_plasma()
     {
-        name = "hollow reinforced plasma window spawner";
+        name = Tt.obj_effect_spawner_structure_window_hollow_reinforced_plasma.Text;
         icon_state = "phrwindow_spawner_full";
     }
 
@@ -921,7 +922,7 @@ public partial class obj_effect_spawner_structure_window_hollow_titanium : obj_e
     // tg: code/game/objects/effects/spawners/structure.dm:181
     public obj_effect_spawner_structure_window_hollow_titanium()
     {
-        name = "hollow titanium window spawner";
+        name = Tt.obj_effect_spawner_structure_window_hollow_titanium.Text;
         icon_state = "titaniumwindow_spawner_full";
     }
 
@@ -973,7 +974,7 @@ public partial class obj_effect_spawner_structure_window_hollow_survival_pod : o
     // tg: code/game/objects/effects/spawners/structure.dm:258
     public obj_effect_spawner_structure_window_hollow_survival_pod()
     {
-        name = "hollow pod window spawner";
+        name = Tt.obj_effect_spawner_structure_window_hollow_survival_pod.Text;
         icon_state = "podwindow_spawner_full";
     }
 
@@ -1025,7 +1026,7 @@ public partial class obj_effect_spawner_structure_window_hollow_plasma : obj_eff
     // tg: code/game/objects/effects/spawners/structure.dm:320
     public obj_effect_spawner_structure_window_hollow_plasma()
     {
-        name = "hollow plasma window spawner";
+        name = Tt.obj_effect_spawner_structure_window_hollow_plasma.Text;
         icon_state = "phwindow_spawner_full";
     }
 
@@ -1077,7 +1078,7 @@ public partial class obj_effect_spawner_structure_window_reinforced : obj_effect
     // tg: code/game/objects/effects/spawners/structure.dm:89
     public obj_effect_spawner_structure_window_reinforced()
     {
-        name = "reinforced window spawner";
+        name = Tt.obj_effect_spawner_structure_window_reinforced.Text;
         icon_state = "rwindow_spawner";
     }
 
@@ -1096,7 +1097,7 @@ public partial class obj_effect_spawner_structure_window_reinforced_tinted : obj
     // tg: code/game/objects/effects/spawners/structure.dm:150
     public obj_effect_spawner_structure_window_reinforced_tinted()
     {
-        name = "tinted reinforced window spawner";
+        name = Tt.obj_effect_spawner_structure_window_reinforced_tinted.Text;
         icon_state = "twindow_spawner";
     }
 
@@ -1115,7 +1116,7 @@ public partial class obj_effect_spawner_structure_window_reinforced_shuttle : ob
     // tg: code/game/objects/effects/spawners/structure.dm:171
     public obj_effect_spawner_structure_window_reinforced_shuttle()
     {
-        name = "shuttle window spawner";
+        name = Tt.obj_effect_spawner_structure_window_reinforced_shuttle.Text;
         icon_state = "swindow_spawner";
     }
 
@@ -1134,7 +1135,7 @@ public partial class obj_effect_spawner_structure_window_reinforced_shuttle_inde
     // tg: code/game/objects/effects/spawners/structure.dm:176
     public obj_effect_spawner_structure_window_reinforced_shuttle_indestructible()
     {
-        name = "indestructible shuttle window spawner";
+        name = Tt.obj_effect_spawner_structure_window_reinforced_shuttle_indestructible.Text;
         icon_state = "swindow_spawner";
     }
 
@@ -1153,7 +1154,7 @@ public partial class obj_effect_spawner_structure_window_reinforced_plasma : obj
     // tg: code/game/objects/effects/spawners/structure.dm:376
     public obj_effect_spawner_structure_window_reinforced_plasma()
     {
-        name = "reinforced plasma window spawner";
+        name = Tt.obj_effect_spawner_structure_window_reinforced_plasma.Text;
         icon_state = "prwindow_spawner";
     }
 
@@ -1172,7 +1173,7 @@ public partial class obj_effect_spawner_structure_window_reinforced_plasma_plast
     // tg: code/game/objects/effects/spawners/structure.dm:237
     public obj_effect_spawner_structure_window_reinforced_plasma_plastitanium()
     {
-        name = "plastitanium window spawner";
+        name = Tt.obj_effect_spawner_structure_window_reinforced_plasma_plastitanium.Text;
         icon_state = "plastitaniumwindow_spawner";
     }
 
@@ -1203,7 +1204,7 @@ public partial class obj_effect_spawner_structure_window_bronze : obj_effect_spa
     // tg: code/game/objects/effects/spawners/structure.dm:157
     public obj_effect_spawner_structure_window_bronze()
     {
-        name = "bronze window spawner";
+        name = Tt.obj_effect_spawner_structure_window_bronze.Text;
         icon_state = "bronzewindow_spawner";
     }
 
@@ -1222,7 +1223,7 @@ public partial class obj_effect_spawner_structure_window_cult : obj_effect_spawn
     // tg: code/game/objects/effects/spawners/structure.dm:164
     public obj_effect_spawner_structure_window_cult()
     {
-        name = "cult window spawner";
+        name = Tt.obj_effect_spawner_structure_window_cult.Text;
         icon_state = "cultwindow_spawner";
     }
 
@@ -1241,7 +1242,7 @@ public partial class obj_effect_spawner_structure_window_ice : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/structure.dm:245
     public obj_effect_spawner_structure_window_ice()
     {
-        name = "ice window spawner";
+        name = Tt.obj_effect_spawner_structure_window_ice.Text;
         icon_state = "icewindow_spawner";
     }
 
@@ -1260,7 +1261,7 @@ public partial class obj_effect_spawner_structure_window_survival_pod : obj_effe
     // tg: code/game/objects/effects/spawners/structure.dm:253
     public obj_effect_spawner_structure_window_survival_pod()
     {
-        name = "pod window spawner";
+        name = Tt.obj_effect_spawner_structure_window_survival_pod.Text;
         icon_state = "podwindow_spawner";
     }
 
@@ -1279,7 +1280,7 @@ public partial class obj_effect_spawner_structure_window_plasma : obj_effect_spa
     // tg: code/game/objects/effects/spawners/structure.dm:315
     public obj_effect_spawner_structure_window_plasma()
     {
-        name = "plasma window spawner";
+        name = Tt.obj_effect_spawner_structure_window_plasma.Text;
         icon_state = "pwindow_spawner";
     }
 
@@ -1298,7 +1299,7 @@ public partial class obj_effect_spawner_structure_electrified_grille : obj_effec
     // tg: code/game/objects/effects/spawners/structure.dm:435
     public obj_effect_spawner_structure_electrified_grille()
     {
-        name = "electrified grille spawner";
+        name = Tt.obj_effect_spawner_structure_electrified_grille.Text;
         icon = Dm.resource("icons/obj/structures_spawners.dmi");
         icon_state = "electrified_grille";
     }
@@ -1318,7 +1319,7 @@ public partial class obj_effect_spawner_structure_electrified_grille_layer1 : ob
     // tg: code/game/objects/effects/spawners/structure.dm:441
     public obj_effect_spawner_structure_electrified_grille_layer1()
     {
-        name = "layer 1 electrified grille spawner";
+        name = Tt.obj_effect_spawner_structure_electrified_grille_layer1.Text;
         icon_state = "red_electrified_grille";
     }
 
@@ -1339,7 +1340,7 @@ public partial class obj_effect_spawner_structure_flipped_table
     // tg: code/game/objects/effects/spawners/structure.dm:447
     public obj_effect_spawner_structure_flipped_table()
     {
-        name = "flipped table spawner";
+        name = Tt.obj_effect_spawner_structure_flipped_table.Text;
         icon = Dm.resource("icons/obj/flipped_tables.dmi");
         icon_state = "table";
     }
@@ -1352,7 +1353,7 @@ public partial class obj_effect_spawner_xeno_egg_delivery
     // tg: code/game/objects/effects/spawners/xeno_egg_delivery.dm:2
     public obj_effect_spawner_xeno_egg_delivery()
     {
-        name = "xeno egg delivery";
+        name = Tt.obj_effect_spawner_xeno_egg_delivery.Text;
         icon = Dm.resource("icons/mob/nonhuman-player/alien.dmi");
         icon_state = "egg_growing";
     }
@@ -1392,8 +1393,8 @@ public partial class obj_effect_spawner_random_aimodule : obj_effect_spawner_ran
     // tg: code/game/objects/effects/spawners/random/ai_module.dm:2
     public obj_effect_spawner_random_aimodule()
     {
-        name = "AI module spawner";
-        desc = "State laws human.";
+        name = Tt.obj_effect_spawner_random_aimodule.Text;
+        desc = Tt.obj_effect_spawner_random_aimodule__desc.Text;
         icon_state = "circuit";
         spawn_loot_double = 0;
         spawn_loot_count = 3;
@@ -1408,7 +1409,7 @@ public partial class obj_effect_spawner_random_aimodule_harmless : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/ai_module.dm:11
     public obj_effect_spawner_random_aimodule_harmless()
     {
-        name = "harmless AI module spawner";
+        name = Tt.obj_effect_spawner_random_aimodule_harmless.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/ai_module.dm:12
@@ -1426,7 +1427,7 @@ public partial class obj_effect_spawner_random_aimodule_neutral : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/ai_module.dm:29
     public obj_effect_spawner_random_aimodule_neutral()
     {
-        name = "neutral AI module spawner";
+        name = Tt.obj_effect_spawner_random_aimodule_neutral.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/ai_module.dm:30
@@ -1444,7 +1445,7 @@ public partial class obj_effect_spawner_random_aimodule_harmful : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/ai_module.dm:45
     public obj_effect_spawner_random_aimodule_harmful()
     {
-        name = "harmful AI module spawner";
+        name = Tt.obj_effect_spawner_random_aimodule_harmful.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/ai_module.dm:46
@@ -1462,8 +1463,8 @@ public partial class obj_effect_spawner_random_animalhide : obj_effect_spawner_r
     // tg: code/game/objects/effects/spawners/random/animalhide.dm:2
     public obj_effect_spawner_random_animalhide()
     {
-        name = "animal hide spawner";
-        desc = "Fresh animal hide!";
+        name = Tt.obj_effect_spawner_random_animalhide.Text;
+        desc = Tt.obj_effect_spawner_random_animalhide__desc.Text;
         icon_state = "animalhide";
     }
 
@@ -1482,7 +1483,7 @@ public partial class obj_effect_spawner_random_armory : obj_effect_spawner_rando
     // tg: code/game/objects/effects/spawners/random/armory.dm:2
     public obj_effect_spawner_random_armory()
     {
-        name = "generic armory spawner";
+        name = Tt.obj_effect_spawner_random_armory.Text;
         spawn_loot_split = 1;
         spawn_loot_count = 3;
         spawn_loot_split_pixel_offsets = 4;
@@ -1496,7 +1497,7 @@ public partial class obj_effect_spawner_random_armory_barrier_grenades : obj_eff
     // tg: code/game/objects/effects/spawners/random/armory.dm:9
     public obj_effect_spawner_random_armory_barrier_grenades()
     {
-        name = "barrier grenade spawner";
+        name = Tt.obj_effect_spawner_random_armory_barrier_grenades.Text;
         icon_state = "barrier_grenade";
     }
 
@@ -1515,7 +1516,7 @@ public partial class obj_effect_spawner_random_armory_barrier_grenades_six : obj
     // tg: code/game/objects/effects/spawners/random/armory.dm:14
     public obj_effect_spawner_random_armory_barrier_grenades_six()
     {
-        name = "six barrier grenade spawner";
+        name = Tt.obj_effect_spawner_random_armory_barrier_grenades_six.Text;
         spawn_loot_count = 6;
     }
 }
@@ -1527,7 +1528,7 @@ public partial class obj_effect_spawner_random_armory_riot_shield : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/armory.dm:18
     public obj_effect_spawner_random_armory_riot_shield()
     {
-        name = "riot shield spawner";
+        name = Tt.obj_effect_spawner_random_armory_riot_shield.Text;
         icon_state = "riot_shield";
     }
 
@@ -1546,7 +1547,7 @@ public partial class obj_effect_spawner_random_armory_rubbershot : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/armory.dm:23
     public obj_effect_spawner_random_armory_rubbershot()
     {
-        name = "rubbershot spawner";
+        name = Tt.obj_effect_spawner_random_armory_rubbershot.Text;
         icon_state = "rubbershot";
     }
 
@@ -1565,7 +1566,7 @@ public partial class obj_effect_spawner_random_armory_buckshot : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/armory.dm:28
     public obj_effect_spawner_random_armory_buckshot()
     {
-        name = "buckshot spawner";
+        name = Tt.obj_effect_spawner_random_armory_buckshot.Text;
         icon_state = "buckshot";
     }
 
@@ -1584,7 +1585,7 @@ public partial class obj_effect_spawner_random_armory_buckshot_sketchy : obj_eff
     // tg: code/game/objects/effects/spawners/random/armory.dm:33
     public obj_effect_spawner_random_armory_buckshot_sketchy()
     {
-        name = "sketchy buckshot spawner";
+        name = Tt.obj_effect_spawner_random_armory_buckshot_sketchy.Text;
         icon_state = "buckshot";
     }
 
@@ -1603,7 +1604,7 @@ public partial class obj_effect_spawner_random_armory_slug : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/random/armory.dm:41
     public obj_effect_spawner_random_armory_slug()
     {
-        name = "slug shell spawner";
+        name = Tt.obj_effect_spawner_random_armory_slug.Text;
         icon_state = "buckshot";
     }
 
@@ -1622,7 +1623,7 @@ public partial class obj_effect_spawner_random_armory_strilka : obj_effect_spawn
     // tg: code/game/objects/effects/spawners/random/armory.dm:46
     public obj_effect_spawner_random_armory_strilka()
     {
-        name = ".310 Strilka ammo box spawner";
+        name = Tt.obj_effect_spawner_random_armory_strilka.Text;
         icon_state = "buckshot";
         spawn_loot_count = 1;
     }
@@ -1642,7 +1643,7 @@ public partial class obj_effect_spawner_random_armory_disablers : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/armory.dm:56
     public obj_effect_spawner_random_armory_disablers()
     {
-        name = "disabler spawner";
+        name = Tt.obj_effect_spawner_random_armory_disablers.Text;
         icon_state = "disabler";
     }
 
@@ -1661,7 +1662,7 @@ public partial class obj_effect_spawner_random_armory_laser_gun : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/armory.dm:61
     public obj_effect_spawner_random_armory_laser_gun()
     {
-        name = "laser gun spawner";
+        name = Tt.obj_effect_spawner_random_armory_laser_gun.Text;
         icon_state = "laser_gun";
     }
 
@@ -1680,7 +1681,7 @@ public partial class obj_effect_spawner_random_armory_laser_pistol : obj_effect_
     // tg: code/game/objects/effects/spawners/random/armory.dm:66
     public obj_effect_spawner_random_armory_laser_pistol()
     {
-        name = "laser pistol spawner";
+        name = Tt.obj_effect_spawner_random_armory_laser_pistol.Text;
         icon_state = "laser_gun";
         spawn_loot_count = 6;
     }
@@ -1700,7 +1701,7 @@ public partial class obj_effect_spawner_random_armory_laser_carbine : obj_effect
     // tg: code/game/objects/effects/spawners/random/armory.dm:72
     public obj_effect_spawner_random_armory_laser_carbine()
     {
-        name = "laser_carbine spawner";
+        name = Tt.obj_effect_spawner_random_armory_laser_carbine.Text;
         icon_state = "laser_gun";
     }
 
@@ -1719,7 +1720,7 @@ public partial class obj_effect_spawner_random_armory_assault_laser : obj_effect
     // tg: code/game/objects/effects/spawners/random/armory.dm:77
     public obj_effect_spawner_random_armory_assault_laser()
     {
-        name = "assault laser gun spawner";
+        name = Tt.obj_effect_spawner_random_armory_assault_laser.Text;
         icon_state = "laser_gun";
         spawn_loot_count = 1;
     }
@@ -1739,7 +1740,7 @@ public partial class obj_effect_spawner_random_armory_pick_laser_loadout : obj_e
     // tg: code/game/objects/effects/spawners/random/armory.dm:83
     public obj_effect_spawner_random_armory_pick_laser_loadout()
     {
-        name = "laser gun type randomizer";
+        name = Tt.obj_effect_spawner_random_armory_pick_laser_loadout.Text;
         icon_state = "laser_gun";
         spawn_loot_count = 1;
     }
@@ -1759,7 +1760,7 @@ public partial class obj_effect_spawner_random_armory_e_gun : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/random/armory.dm:93
     public obj_effect_spawner_random_armory_e_gun()
     {
-        name = "energy gun spawner";
+        name = Tt.obj_effect_spawner_random_armory_e_gun.Text;
         icon_state = "e_gun";
     }
 
@@ -1778,7 +1779,7 @@ public partial class obj_effect_spawner_random_armory_shotgun : obj_effect_spawn
     // tg: code/game/objects/effects/spawners/random/armory.dm:98
     public obj_effect_spawner_random_armory_shotgun()
     {
-        name = "shotgun spawner";
+        name = Tt.obj_effect_spawner_random_armory_shotgun.Text;
         icon_state = "shotgun";
     }
 
@@ -1797,7 +1798,7 @@ public partial class obj_effect_spawner_random_armory_dragnet
     // tg: code/game/objects/effects/spawners/random/armory.dm:103
     public obj_effect_spawner_random_armory_dragnet()
     {
-        name = "DRAGnet spawner";
+        name = Tt.obj_effect_spawner_random_armory_dragnet.Text;
         icon_state = "dragnet";
         spawn_loot_count = 2;
     }
@@ -1817,7 +1818,7 @@ public partial class obj_effect_spawner_random_armory_bulletproof_helmet : obj_e
     // tg: code/game/objects/effects/spawners/random/armory.dm:114
     public obj_effect_spawner_random_armory_bulletproof_helmet()
     {
-        name = "bulletproof helmet spawner";
+        name = Tt.obj_effect_spawner_random_armory_bulletproof_helmet.Text;
         icon_state = "armor_helmet";
     }
 
@@ -1836,7 +1837,7 @@ public partial class obj_effect_spawner_random_armory_riot_helmet : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/armory.dm:119
     public obj_effect_spawner_random_armory_riot_helmet()
     {
-        name = "riot helmet spawner";
+        name = Tt.obj_effect_spawner_random_armory_riot_helmet.Text;
         icon_state = "riot_helmet";
     }
 
@@ -1855,7 +1856,7 @@ public partial class obj_effect_spawner_random_armory_bulletproof_armor : obj_ef
     // tg: code/game/objects/effects/spawners/random/armory.dm:124
     public obj_effect_spawner_random_armory_bulletproof_armor()
     {
-        name = "bulletproof armor spawner";
+        name = Tt.obj_effect_spawner_random_armory_bulletproof_armor.Text;
         icon_state = "bulletproof_armor";
     }
 
@@ -1874,7 +1875,7 @@ public partial class obj_effect_spawner_random_armory_riot_armor : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/armory.dm:129
     public obj_effect_spawner_random_armory_riot_armor()
     {
-        name = "riot armor spawner";
+        name = Tt.obj_effect_spawner_random_armory_riot_armor.Text;
         icon_state = "riot_armor";
     }
 
@@ -1893,7 +1894,7 @@ public partial class obj_effect_spawner_random_bedsheet : obj_effect_spawner_ran
     // tg: code/game/objects/effects/spawners/random/bedsheet.dm:2
     public obj_effect_spawner_random_bedsheet()
     {
-        name = "random dorm bedsheet";
+        name = Tt.obj_effect_spawner_random_bedsheet.Text;
         icon_state = "random_bedsheet";
     }
 
@@ -1912,7 +1913,7 @@ public partial class obj_effect_spawner_random_bedsheet_double : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/bedsheet.dm:25
     public obj_effect_spawner_random_bedsheet_double()
     {
-        name = "random dorm double bedsheet";
+        name = Tt.obj_effect_spawner_random_bedsheet_double.Text;
         icon_state = "random_doublesheet";
     }
 
@@ -1933,7 +1934,7 @@ public partial class obj_effect_spawner_random_bedsheet_any
     // tg: code/game/objects/effects/spawners/random/bedsheet.dm:47
     public obj_effect_spawner_random_bedsheet_any()
     {
-        name = "random single bedsheet";
+        name = Tt.obj_effect_spawner_random_bedsheet_any.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/bedsheet.dm:48
@@ -1963,8 +1964,8 @@ public partial class obj_effect_spawner_random_biome_mob
     // tg: code/game/objects/effects/spawners/random/biome_mobs.dm:2
     public obj_effect_spawner_random_biome_mob()
     {
-        name = "random biome mob";
-        desc = "Spawns a random mob from a biome";
+        name = Tt.obj_effect_spawner_random_biome_mob.Text;
+        desc = Tt.obj_effect_spawner_random_biome_mob__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "large_egg";
         spawn_scatter_radius = 1;
@@ -2132,8 +2133,8 @@ public partial class obj_effect_spawner_random_bureaucracy : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:2
     public obj_effect_spawner_random_bureaucracy()
     {
-        name = "bureaucracy loot spawner";
-        desc = "For the exotic art of paper shuffling.";
+        name = Tt.obj_effect_spawner_random_bureaucracy.Text;
+        desc = Tt.obj_effect_spawner_random_bureaucracy__desc.Text;
     }
 }
 
@@ -2144,7 +2145,7 @@ public partial class obj_effect_spawner_random_bureaucracy_pen : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:6
     public obj_effect_spawner_random_bureaucracy_pen()
     {
-        name = "pen spawner";
+        name = Tt.obj_effect_spawner_random_bureaucracy_pen.Text;
         icon_state = "pen";
     }
 
@@ -2163,7 +2164,7 @@ public partial class obj_effect_spawner_random_bureaucracy_stamp : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:19
     public obj_effect_spawner_random_bureaucracy_stamp()
     {
-        name = "stamp spawner";
+        name = Tt.obj_effect_spawner_random_bureaucracy_stamp.Text;
         icon_state = "stamp";
     }
 
@@ -2182,7 +2183,7 @@ public partial class obj_effect_spawner_random_bureaucracy_crayon : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:28
     public obj_effect_spawner_random_bureaucracy_crayon()
     {
-        name = "crayon spawner";
+        name = Tt.obj_effect_spawner_random_bureaucracy_crayon.Text;
         icon_state = "crayon";
     }
 
@@ -2201,7 +2202,7 @@ public partial class obj_effect_spawner_random_bureaucracy_paper : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:42
     public obj_effect_spawner_random_bureaucracy_paper()
     {
-        name = "paper spawner";
+        name = Tt.obj_effect_spawner_random_bureaucracy_paper.Text;
         icon_state = "paper";
     }
 
@@ -2220,7 +2221,7 @@ public partial class obj_effect_spawner_random_bureaucracy_briefcase : obj_effec
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:55
     public obj_effect_spawner_random_bureaucracy_briefcase()
     {
-        name = "briefcase spawner";
+        name = Tt.obj_effect_spawner_random_bureaucracy_briefcase.Text;
         icon_state = "briefcase";
     }
 
@@ -2239,7 +2240,7 @@ public partial class obj_effect_spawner_random_bureaucracy_folder : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:63
     public obj_effect_spawner_random_bureaucracy_folder()
     {
-        name = "folder spawner";
+        name = Tt.obj_effect_spawner_random_bureaucracy_folder.Text;
         icon_state = "folder";
     }
 
@@ -2258,7 +2259,7 @@ public partial class obj_effect_spawner_random_bureaucracy_birthday_wrap
     // tg: code/game/objects/effects/spawners/random/bureaucracy.dm:74
     public obj_effect_spawner_random_bureaucracy_birthday_wrap()
     {
-        name = "additional wrapping paper spawner";
+        name = Tt.obj_effect_spawner_random_bureaucracy_birthday_wrap.Text;
         icon_state = "wrapping_paper";
         spawn_all_loot = 1;
     }
@@ -2278,8 +2279,8 @@ public partial class obj_effect_spawner_random_clothing : obj_effect_spawner_ran
     // tg: code/game/objects/effects/spawners/random/clothing.dm:2
     public obj_effect_spawner_random_clothing()
     {
-        name = "clothing loot spawner";
-        desc = "Time to look pretty.";
+        name = Tt.obj_effect_spawner_random_clothing.Text;
+        desc = Tt.obj_effect_spawner_random_clothing__desc.Text;
         icon_state = "hat";
     }
 }
@@ -2291,7 +2292,7 @@ public partial class obj_effect_spawner_random_clothing_costume : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/clothing.dm:7
     public obj_effect_spawner_random_clothing_costume()
     {
-        name = "random costume spawner";
+        name = Tt.obj_effect_spawner_random_clothing_costume.Text;
         icon_state = "costume";
         loot_subtype_path = typeof(obj_effect_spawner_costume);
     }
@@ -2311,7 +2312,7 @@ public partial class obj_effect_spawner_random_clothing_beret_or_rabbitears : ob
     // tg: code/game/objects/effects/spawners/random/clothing.dm:13
     public obj_effect_spawner_random_clothing_beret_or_rabbitears()
     {
-        name = "beret or rabbit ears spawner";
+        name = Tt.obj_effect_spawner_random_clothing_beret_or_rabbitears.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/clothing.dm:14
@@ -2329,7 +2330,7 @@ public partial class obj_effect_spawner_random_clothing_bowler_or_that : obj_eff
     // tg: code/game/objects/effects/spawners/random/clothing.dm:20
     public obj_effect_spawner_random_clothing_bowler_or_that()
     {
-        name = "bowler or top hat spawner";
+        name = Tt.obj_effect_spawner_random_clothing_bowler_or_that.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/clothing.dm:21
@@ -2347,7 +2348,7 @@ public partial class obj_effect_spawner_random_clothing_kittyears_or_rabbitears 
     // tg: code/game/objects/effects/spawners/random/clothing.dm:27
     public obj_effect_spawner_random_clothing_kittyears_or_rabbitears()
     {
-        name = "kitty ears or rabbit ears spawner";
+        name = Tt.obj_effect_spawner_random_clothing_kittyears_or_rabbitears.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/clothing.dm:28
@@ -2365,7 +2366,7 @@ public partial class obj_effect_spawner_random_clothing_pirate_or_bandana : obj_
     // tg: code/game/objects/effects/spawners/random/clothing.dm:34
     public obj_effect_spawner_random_clothing_pirate_or_bandana()
     {
-        name = "pirate hat or bandana spawner";
+        name = Tt.obj_effect_spawner_random_clothing_pirate_or_bandana.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/clothing.dm:35
@@ -2383,7 +2384,7 @@ public partial class obj_effect_spawner_random_clothing_twentyfive_percent_cybor
     // tg: code/game/objects/effects/spawners/random/clothing.dm:41
     public obj_effect_spawner_random_clothing_twentyfive_percent_cyborg_mask()
     {
-        name = "25% cyborg mask spawner";
+        name = Tt.obj_effect_spawner_random_clothing_twentyfive_percent_cyborg_mask.Text;
         spawn_loot_chance = 25;
     }
 
@@ -2402,7 +2403,7 @@ public partial class obj_effect_spawner_random_clothing_mafia_outfit : obj_effec
     // tg: code/game/objects/effects/spawners/random/clothing.dm:46
     public obj_effect_spawner_random_clothing_mafia_outfit()
     {
-        name = "mafia outfit spawner";
+        name = Tt.obj_effect_spawner_random_clothing_mafia_outfit.Text;
         icon_state = "costume";
     }
 
@@ -2421,7 +2422,7 @@ public partial class obj_effect_spawner_random_clothing_syndie : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/clothing.dm:56
     public obj_effect_spawner_random_clothing_syndie()
     {
-        name = "syndie outfit spawner";
+        name = Tt.obj_effect_spawner_random_clothing_syndie.Text;
         icon_state = "syndicate";
     }
 
@@ -2440,8 +2441,8 @@ public partial class obj_effect_spawner_random_clothing_gloves : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/clothing.dm:73
     public obj_effect_spawner_random_clothing_gloves()
     {
-        name = "random gloves";
-        desc = "These gloves are supposed to be a random color...";
+        name = Tt.obj_effect_spawner_random_clothing_gloves.Text;
+        desc = Tt.obj_effect_spawner_random_clothing_gloves__desc.Text;
         icon_state = "gloves";
     }
 
@@ -2460,8 +2461,8 @@ public partial class obj_effect_spawner_random_clothing_lizardboots : obj_effect
     // tg: code/game/objects/effects/spawners/random/clothing.dm:90
     public obj_effect_spawner_random_clothing_lizardboots()
     {
-        name = "random lizard boot quality";
-        desc = "Which ever gets picked, the lizard race loses";
+        name = Tt.obj_effect_spawner_random_clothing_lizardboots.Text;
+        desc = Tt.obj_effect_spawner_random_clothing_lizardboots__desc.Text;
         icon_state = "lizard_boots";
     }
 
@@ -2480,7 +2481,7 @@ public partial class obj_effect_spawner_random_clothing_wardrobe_closet : obj_ef
     // tg: code/game/objects/effects/spawners/random/clothing.dm:99
     public obj_effect_spawner_random_clothing_wardrobe_closet()
     {
-        name = "wardrobe closet spawner";
+        name = Tt.obj_effect_spawner_random_clothing_wardrobe_closet.Text;
         icon_state = "locker_clothing";
     }
 
@@ -2499,7 +2500,7 @@ public partial class obj_effect_spawner_random_clothing_wardrobe_closet_colored 
     // tg: code/game/objects/effects/spawners/random/clothing.dm:123
     public obj_effect_spawner_random_clothing_wardrobe_closet_colored()
     {
-        name = "colored uniform closet spawner";
+        name = Tt.obj_effect_spawner_random_clothing_wardrobe_closet_colored.Text;
         icon_state = "locker_clothing";
     }
 
@@ -2518,7 +2519,7 @@ public partial class obj_effect_spawner_random_clothing_backpack : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/clothing.dm:138
     public obj_effect_spawner_random_clothing_backpack()
     {
-        name = "backpack spawner";
+        name = Tt.obj_effect_spawner_random_clothing_backpack.Text;
         icon_state = "backpack";
     }
 
@@ -2537,9 +2538,9 @@ public partial class obj_effect_spawner_random_clothing_funny_hats : obj_effect_
     // tg: code/game/objects/effects/spawners/random/clothing.dm:188
     public obj_effect_spawner_random_clothing_funny_hats()
     {
-        name = "random hat spawner";
+        name = Tt.obj_effect_spawner_random_clothing_funny_hats.Text;
         icon_state = "hat";
-        desc = "This is the update that ruined Spacestation 13 forever. I can't believe what the TG Coders have done. They've added fucking HATS! HATS!!! In MY competitive-roleplay-action-click-shooter-stabber-against-two-sides-to-detonate-the-payload game? This isn't what I signed up for and why I supported this game! My game is chugging with every update to this stupid project and I can't fucking stand it anymore. And instead of fixing the bugs or getting rid of the exploits, they just keep adding more fucking hats so that the dumbasses that keep feeding into the coders bullshit will eat it up and ignore the glaring problems with it. They've stopped caring. We've not had a REAL update in almost 5 years of development! Just removals! It's been all downhill since cloning and stuns were removed. And frankly, I don't know what to do. There isn't any other competitive-roleplay-action-click-shooter-stabber-against-two-sides-to-detonate-the-payload game out there that isn't trying to get my donator money just so I can have a single sprite added to the game and autoequipped to my character. Next thing you know, the coders are going to have us PAY for these goddamn pixels on our character! Imagine having to pay for extra pixels! I'm fucking DONE WITH THIS GAME! I'M THROUGH WITH THIS SHIT! FUCK THE CODERS! I JUST WANT TO PLAY MY COMPETITIVE-ROLEPLAY-ACTION-CLICK-SHOOTER-STABBER-AGAINST-TWO-SIDES-TO-DETONATE-THE-PAYLOAD GAME THAT ISN'T DRAGGED DOWN BY HORRIBLE ADMINS THAT BAN ME WHEN I SAY CERTAIN WORDS THAT I AM ENTITLED TO SAY ON THE INTERNET! I'M THROUGH WITH THIS! I'M GOING TO GO PLAY A PURE, GENUINE GAME. WITH NO FUCKING HATS!";
+        desc = Tt.obj_effect_spawner_random_clothing_funny_hats__desc.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/clothing.dm:202
@@ -2557,8 +2558,8 @@ public partial class obj_effect_spawner_random_contraband
     // tg: code/game/objects/effects/spawners/random/contraband.dm:2
     public obj_effect_spawner_random_contraband()
     {
-        name = "contraband loot spawner";
-        desc = "Pstttthhh! Pass it under the table.";
+        name = Tt.obj_effect_spawner_random_contraband.Text;
+        desc = Tt.obj_effect_spawner_random_contraband__desc.Text;
         icon_state = "prisoner";
     }
 
@@ -2577,8 +2578,8 @@ public partial class obj_effect_spawner_random_contraband_plus : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/contraband.dm:41
     public obj_effect_spawner_random_contraband_plus()
     {
-        name = "contraband loot spawner plus";
-        desc = "Where'd ya find this?";
+        name = Tt.obj_effect_spawner_random_contraband_plus.Text;
+        desc = Tt.obj_effect_spawner_random_contraband_plus__desc.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/contraband.dm:43
@@ -2596,7 +2597,7 @@ public partial class obj_effect_spawner_random_contraband_armory : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/contraband.dm:58
     public obj_effect_spawner_random_contraband_armory()
     {
-        name = "armory loot spawner";
+        name = Tt.obj_effect_spawner_random_contraband_armory.Text;
         icon_state = "pistol";
     }
 
@@ -2615,7 +2616,7 @@ public partial class obj_effect_spawner_random_contraband_narcotics : obj_effect
     // tg: code/game/objects/effects/spawners/random/contraband.dm:72
     public obj_effect_spawner_random_contraband_narcotics()
     {
-        name = "narcotics loot spawner";
+        name = Tt.obj_effect_spawner_random_contraband_narcotics.Text;
         icon_state = "pill";
     }
 
@@ -2634,7 +2635,7 @@ public partial class obj_effect_spawner_random_contraband_permabrig_weapon : obj
     // tg: code/game/objects/effects/spawners/random/contraband.dm:92
     public obj_effect_spawner_random_contraband_permabrig_weapon()
     {
-        name = "permabrig weapon spawner";
+        name = Tt.obj_effect_spawner_random_contraband_permabrig_weapon.Text;
         icon_state = "shiv";
     }
 
@@ -2653,7 +2654,7 @@ public partial class obj_effect_spawner_random_contraband_permabrig_gear : obj_e
     // tg: code/game/objects/effects/spawners/random/contraband.dm:104
     public obj_effect_spawner_random_contraband_permabrig_gear()
     {
-        name = "permabrig gear spawner";
+        name = Tt.obj_effect_spawner_random_contraband_permabrig_gear.Text;
         icon_state = "handcuffs";
     }
 
@@ -2672,7 +2673,7 @@ public partial class obj_effect_spawner_random_contraband_prison : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/contraband.dm:119
     public obj_effect_spawner_random_contraband_prison()
     {
-        name = "prison loot spawner";
+        name = Tt.obj_effect_spawner_random_contraband_prison.Text;
         icon_state = "prisoner_shoes";
     }
 
@@ -2691,7 +2692,7 @@ public partial class obj_effect_spawner_random_contraband_cannabis : obj_effect_
     // tg: code/game/objects/effects/spawners/random/contraband.dm:132
     public obj_effect_spawner_random_contraband_cannabis()
     {
-        name = "Random Cannabis Spawner";
+        name = Tt.obj_effect_spawner_random_contraband_cannabis.Text;
         icon_state = "cannabis";
     }
 
@@ -2722,7 +2723,7 @@ public partial class obj_effect_spawner_random_contraband_landmine : obj_effect_
     // tg: code/game/objects/effects/spawners/random/contraband.dm:152
     public obj_effect_spawner_random_contraband_landmine()
     {
-        name = "landmine spawner";
+        name = Tt.obj_effect_spawner_random_contraband_landmine.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/contraband.dm:153
@@ -2740,7 +2741,7 @@ public partial class obj_effect_spawner_random_contraband_qm_rocket : obj_effect
     // tg: code/game/objects/effects/spawners/random/contraband.dm:163
     public obj_effect_spawner_random_contraband_qm_rocket()
     {
-        name = "QMs dud rocket spawner";
+        name = Tt.obj_effect_spawner_random_contraband_qm_rocket.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/contraband.dm:164
@@ -2758,7 +2759,7 @@ public partial class obj_effect_spawner_random_contraband_grenades : obj_effect_
     // tg: code/game/objects/effects/spawners/random/contraband.dm:170
     public obj_effect_spawner_random_contraband_grenades()
     {
-        name = "grenades spawner";
+        name = Tt.obj_effect_spawner_random_contraband_grenades.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/contraband.dm:171
@@ -2776,7 +2777,7 @@ public partial class obj_effect_spawner_random_contraband_grenades_dangerous : o
     // tg: code/game/objects/effects/spawners/random/contraband.dm:182
     public obj_effect_spawner_random_contraband_grenades_dangerous()
     {
-        name = "dangerous grenades spawner";
+        name = Tt.obj_effect_spawner_random_contraband_grenades_dangerous.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/contraband.dm:183
@@ -2794,7 +2795,7 @@ public partial class obj_effect_spawner_random_contraband_grenades_cluster : obj
     // tg: code/game/objects/effects/spawners/random/contraband.dm:194
     public obj_effect_spawner_random_contraband_grenades_cluster()
     {
-        name = "clusterbusters spawner";
+        name = Tt.obj_effect_spawner_random_contraband_grenades_cluster.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/contraband.dm:195
@@ -2812,7 +2813,7 @@ public partial class obj_effect_spawner_random_contraband_grenades_lethal : obj_
     // tg: code/game/objects/effects/spawners/random/contraband.dm:211
     public obj_effect_spawner_random_contraband_grenades_lethal()
     {
-        name = "lethal grenades spawner";
+        name = Tt.obj_effect_spawner_random_contraband_grenades_lethal.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/contraband.dm:212
@@ -2830,7 +2831,7 @@ public partial class obj_effect_spawner_random_peel_or_nana : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/random/death_drops.dm:2
     public obj_effect_spawner_random_peel_or_nana()
     {
-        name = "peel or banana spawner";
+        name = Tt.obj_effect_spawner_random_peel_or_nana.Text;
         icon_state = "peel";
         spawn_random_offset = 1;
     }
@@ -2850,7 +2851,7 @@ public partial class obj_effect_spawner_random_bananas_or_nothing : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/death_drops.dm:11
     public obj_effect_spawner_random_bananas_or_nothing()
     {
-        name = "bananas or nothing spawner";
+        name = Tt.obj_effect_spawner_random_bananas_or_nothing.Text;
         icon_state = "bunch";
         spawn_random_offset = 1;
         spawn_loot_chance = 66;
@@ -2871,7 +2872,7 @@ public partial class obj_effect_spawner_random_chance_for_freedom : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/death_drops.dm:21
     public obj_effect_spawner_random_chance_for_freedom()
     {
-        name = "freedom heart or nothing spawner";
+        name = Tt.obj_effect_spawner_random_chance_for_freedom.Text;
         icon_state = "cap";
         spawn_loot_chance = 40;
     }
@@ -2891,8 +2892,8 @@ public partial class obj_effect_spawner_random_decoration : obj_effect_spawner_r
     // tg: code/game/objects/effects/spawners/random/decoration.dm:2
     public obj_effect_spawner_random_decoration()
     {
-        name = "decoration loot spawner";
-        desc = "Time for some bling bling.";
+        name = Tt.obj_effect_spawner_random_decoration.Text;
+        desc = Tt.obj_effect_spawner_random_decoration__desc.Text;
         icon_state = "lamp";
     }
 }
@@ -2904,7 +2905,7 @@ public partial class obj_effect_spawner_random_decoration_material : obj_effect_
     // tg: code/game/objects/effects/spawners/random/decoration.dm:7
     public obj_effect_spawner_random_decoration_material()
     {
-        name = "decoration material spawner";
+        name = Tt.obj_effect_spawner_random_decoration_material.Text;
         icon_state = "tile";
     }
 
@@ -2923,7 +2924,7 @@ public partial class obj_effect_spawner_random_decoration_carpet : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/decoration.dm:21
     public obj_effect_spawner_random_decoration_carpet()
     {
-        name = "carpet spawner";
+        name = Tt.obj_effect_spawner_random_decoration_carpet.Text;
         icon_state = "carpet";
     }
 
@@ -2942,7 +2943,7 @@ public partial class obj_effect_spawner_random_decoration_ornament : obj_effect_
     // tg: code/game/objects/effects/spawners/random/decoration.dm:32
     public obj_effect_spawner_random_decoration_ornament()
     {
-        name = "ornament spawner";
+        name = Tt.obj_effect_spawner_random_decoration_ornament.Text;
         icon_state = "lamp";
     }
 
@@ -2961,7 +2962,7 @@ public partial class obj_effect_spawner_random_decoration_generic : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/decoration.dm:44
     public obj_effect_spawner_random_decoration_generic()
     {
-        name = "generic decoration spawner";
+        name = Tt.obj_effect_spawner_random_decoration_generic.Text;
         icon_state = "sandstone";
     }
 
@@ -2980,7 +2981,7 @@ public partial class obj_effect_spawner_random_decoration_statue
     // tg: code/game/objects/effects/spawners/random/decoration.dm:53
     public obj_effect_spawner_random_decoration_statue()
     {
-        name = "statue spawner";
+        name = Tt.obj_effect_spawner_random_decoration_statue.Text;
         icon_state = "statue";
     }
 
@@ -2999,7 +3000,7 @@ public partial class obj_effect_spawner_random_decoration_showcase : obj_effect_
     // tg: code/game/objects/effects/spawners/random/decoration.dm:91
     public obj_effect_spawner_random_decoration_showcase()
     {
-        name = "showcase spawner";
+        name = Tt.obj_effect_spawner_random_decoration_showcase.Text;
         icon_state = "showcase";
         loot_type_path = typeof(obj_structure_showcase);
     }
@@ -3019,7 +3020,7 @@ public partial class obj_effect_spawner_random_decoration_microwave : obj_effect
     // tg: code/game/objects/effects/spawners/random/decoration.dm:97
     public obj_effect_spawner_random_decoration_microwave()
     {
-        name = "microwave showcase spawner";
+        name = Tt.obj_effect_spawner_random_decoration_microwave.Text;
         icon_state = "showcase";
     }
 
@@ -3038,7 +3039,7 @@ public partial class obj_effect_spawner_random_decoration_glowstick : obj_effect
     // tg: code/game/objects/effects/spawners/random/decoration.dm:105
     public obj_effect_spawner_random_decoration_glowstick()
     {
-        name = "random colored glowstick";
+        name = Tt.obj_effect_spawner_random_decoration_glowstick.Text;
         icon_state = "glowstick";
     }
 
@@ -3057,7 +3058,7 @@ public partial class obj_effect_spawner_random_decoration_glowstick_on
     // tg: code/game/objects/effects/spawners/random/decoration.dm:118
     public obj_effect_spawner_random_decoration_glowstick_on()
     {
-        name = "random colored glowstick (on)";
+        name = Tt.obj_effect_spawner_random_decoration_glowstick_on.Text;
         icon_state = "glowstick";
     }
 
@@ -3076,7 +3077,7 @@ public partial class obj_effect_spawner_random_decoration_paint : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/decoration.dm:138
     public obj_effect_spawner_random_decoration_paint()
     {
-        name = "paint spawner";
+        name = Tt.obj_effect_spawner_random_decoration_paint.Text;
         icon_state = "paint";
         loot_subtype_path = typeof(obj_item_paint);
     }
@@ -3096,7 +3097,7 @@ public partial class obj_effect_spawner_random_decoration_flower : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/decoration.dm:144
     public obj_effect_spawner_random_decoration_flower()
     {
-        name = "random flower spawner";
+        name = Tt.obj_effect_spawner_random_decoration_flower.Text;
         icon_state = "flower";
     }
 
@@ -3115,8 +3116,8 @@ public partial class obj_effect_spawner_random_engineering : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/random/engineering.dm:2
     public obj_effect_spawner_random_engineering()
     {
-        name = "engineering loot spawner";
-        desc = "All engineering related spawners go here";
+        name = Tt.obj_effect_spawner_random_engineering.Text;
+        desc = Tt.obj_effect_spawner_random_engineering__desc.Text;
         icon_state = "toolbox";
     }
 }
@@ -3128,7 +3129,7 @@ public partial class obj_effect_spawner_random_engineering_tool : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/engineering.dm:7
     public obj_effect_spawner_random_engineering_tool()
     {
-        name = "Tool spawner";
+        name = Tt.obj_effect_spawner_random_engineering_tool.Text;
         icon_state = "wrench";
     }
 
@@ -3147,7 +3148,7 @@ public partial class obj_effect_spawner_random_engineering_tool_advanced : obj_e
     // tg: code/game/objects/effects/spawners/random/engineering.dm:25
     public obj_effect_spawner_random_engineering_tool_advanced()
     {
-        name = "Advanced tool spawner";
+        name = Tt.obj_effect_spawner_random_engineering_tool_advanced.Text;
         icon_state = "wrench";
     }
 
@@ -3166,7 +3167,7 @@ public partial class obj_effect_spawner_random_engineering_tool_alien : obj_effe
     // tg: code/game/objects/effects/spawners/random/engineering.dm:36
     public obj_effect_spawner_random_engineering_tool_alien()
     {
-        name = "Rare tool spawner";
+        name = Tt.obj_effect_spawner_random_engineering_tool_alien.Text;
         icon_state = "wrench";
     }
 
@@ -3185,7 +3186,7 @@ public partial class obj_effect_spawner_random_engineering_material_cheap : obj_
     // tg: code/game/objects/effects/spawners/random/engineering.dm:48
     public obj_effect_spawner_random_engineering_material_cheap()
     {
-        name = "Cheap material spawner";
+        name = Tt.obj_effect_spawner_random_engineering_material_cheap.Text;
         icon_state = "cardboard";
     }
 
@@ -3204,7 +3205,7 @@ public partial class obj_effect_spawner_random_engineering_material : obj_effect
     // tg: code/game/objects/effects/spawners/random/engineering.dm:57
     public obj_effect_spawner_random_engineering_material()
     {
-        name = "Material spawner";
+        name = Tt.obj_effect_spawner_random_engineering_material.Text;
         icon_state = "metal";
     }
 
@@ -3223,7 +3224,7 @@ public partial class obj_effect_spawner_random_engineering_material_rare : obj_e
     // tg: code/game/objects/effects/spawners/random/engineering.dm:67
     public obj_effect_spawner_random_engineering_material_rare()
     {
-        name = "Rare material spawner";
+        name = Tt.obj_effect_spawner_random_engineering_material_rare.Text;
         icon_state = "diamond";
         spawn_loot_count = 3;
     }
@@ -3243,7 +3244,7 @@ public partial class obj_effect_spawner_random_engineering_toolbox : obj_effect_
     // tg: code/game/objects/effects/spawners/random/engineering.dm:81
     public obj_effect_spawner_random_engineering_toolbox()
     {
-        name = "toolbox spawner";
+        name = Tt.obj_effect_spawner_random_engineering_toolbox.Text;
         icon_state = "toolbox";
     }
 
@@ -3262,7 +3263,7 @@ public partial class obj_effect_spawner_random_engineering_flashlight : obj_effe
     // tg: code/game/objects/effects/spawners/random/engineering.dm:90
     public obj_effect_spawner_random_engineering_flashlight()
     {
-        name = "flashlight spawner";
+        name = Tt.obj_effect_spawner_random_engineering_flashlight.Text;
         icon_state = "flashlight";
     }
 
@@ -3281,7 +3282,7 @@ public partial class obj_effect_spawner_random_engineering_canister : obj_effect
     // tg: code/game/objects/effects/spawners/random/engineering.dm:102
     public obj_effect_spawner_random_engineering_canister()
     {
-        name = "air canister spawner";
+        name = Tt.obj_effect_spawner_random_engineering_canister.Text;
         icon_state = "canister";
     }
 
@@ -3300,7 +3301,7 @@ public partial class obj_effect_spawner_random_engineering_tank : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/engineering.dm:110
     public obj_effect_spawner_random_engineering_tank()
     {
-        name = "tank spawner";
+        name = Tt.obj_effect_spawner_random_engineering_tank.Text;
         icon_state = "tank";
     }
 
@@ -3319,7 +3320,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock : obj
     // tg: code/game/objects/effects/spawners/random/engineering.dm:119
     public obj_effect_spawner_random_engineering_vending_restock()
     {
-        name = "vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock.Text;
         icon_state = "vending_restock";
     }
 
@@ -3338,7 +3339,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock_wardr
     // tg: code/game/objects/effects/spawners/random/engineering.dm:128
     public obj_effect_spawner_random_engineering_vending_restock_wardrobe()
     {
-        name = "wardrobe vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock_wardrobe.Text;
         icon_state = "vending_restock";
     }
 
@@ -3357,7 +3358,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock_food_
     // tg: code/game/objects/effects/spawners/random/engineering.dm:154
     public obj_effect_spawner_random_engineering_vending_restock_food_and_drink()
     {
-        name = "food & drink vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock_food_and_drink.Text;
         icon_state = "vending_restock";
     }
 
@@ -3376,7 +3377,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock_medic
     // tg: code/game/objects/effects/spawners/random/engineering.dm:168
     public obj_effect_spawner_random_engineering_vending_restock_medical()
     {
-        name = "medical vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock_medical.Text;
         icon_state = "vending_restock";
     }
 
@@ -3395,7 +3396,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock_engin
     // tg: code/game/objects/effects/spawners/random/engineering.dm:177
     public obj_effect_spawner_random_engineering_vending_restock_engineering()
     {
-        name = "engineering vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock_engineering.Text;
         icon_state = "vending_restock";
     }
 
@@ -3414,7 +3415,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock_commo
     // tg: code/game/objects/effects/spawners/random/engineering.dm:190
     public obj_effect_spawner_random_engineering_vending_restock_common()
     {
-        name = "common vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock_common.Text;
         icon_state = "vending_restock";
     }
 
@@ -3433,7 +3434,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock_rare 
     // tg: code/game/objects/effects/spawners/random/engineering.dm:211
     public obj_effect_spawner_random_engineering_vending_restock_rare()
     {
-        name = "rare vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock_rare.Text;
         icon_state = "vending_restock";
     }
 
@@ -3452,7 +3453,7 @@ public partial class obj_effect_spawner_random_engineering_vending_restock_oddit
     // tg: code/game/objects/effects/spawners/random/engineering.dm:224
     public obj_effect_spawner_random_engineering_vending_restock_oddity()
     {
-        name = "oddity vending restock spawner";
+        name = Tt.obj_effect_spawner_random_engineering_vending_restock_oddity.Text;
         icon_state = "vending_restock";
     }
 
@@ -3471,7 +3472,7 @@ public partial class obj_effect_spawner_random_engineering_atmospherics_portable
     // tg: code/game/objects/effects/spawners/random/engineering.dm:235
     public obj_effect_spawner_random_engineering_atmospherics_portable()
     {
-        name = "portable atmospherics machine spawner";
+        name = Tt.obj_effect_spawner_random_engineering_atmospherics_portable.Text;
         icon_state = "heater";
     }
 
@@ -3490,7 +3491,7 @@ public partial class obj_effect_spawner_random_engineering_tracking_beacon : obj
     // tg: code/game/objects/effects/spawners/random/engineering.dm:245
     public obj_effect_spawner_random_engineering_tracking_beacon()
     {
-        name = "tracking beacon spawner";
+        name = Tt.obj_effect_spawner_random_engineering_tracking_beacon.Text;
         icon_state = "beacon";
         spawn_loot_chance = 35;
     }
@@ -3510,8 +3511,8 @@ public partial class obj_effect_spawner_random_entertainment : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:2
     public obj_effect_spawner_random_entertainment()
     {
-        name = "entertainment loot spawner";
-        desc = "It's time to paaaaaarty!";
+        name = Tt.obj_effect_spawner_random_entertainment.Text;
+        desc = Tt.obj_effect_spawner_random_entertainment__desc.Text;
     }
 }
 
@@ -3522,8 +3523,8 @@ public partial class obj_effect_spawner_random_entertainment_arcade : obj_effect
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:6
     public obj_effect_spawner_random_entertainment_arcade()
     {
-        name = "spawn random arcade machine";
-        desc = "Automagically transforms into a random arcade machine. If you see this while in a shift, please create a bug report.";
+        name = Tt.obj_effect_spawner_random_entertainment_arcade.Text;
+        desc = Tt.obj_effect_spawner_random_entertainment_arcade__desc.Text;
         icon_state = "arcade";
     }
 
@@ -3542,8 +3543,8 @@ public partial class obj_effect_spawner_random_entertainment_slot_machine : obj_
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:16
     public obj_effect_spawner_random_entertainment_slot_machine()
     {
-        name = "spawn random slot machine";
-        desc = "Automagically transforms into a random slot machine. If you see this while in a shift, please create a bug report.";
+        name = Tt.obj_effect_spawner_random_entertainment_slot_machine.Text;
+        desc = Tt.obj_effect_spawner_random_entertainment_slot_machine__desc.Text;
         icon_state = "arcade";
     }
 
@@ -3562,7 +3563,7 @@ public partial class obj_effect_spawner_random_entertainment_musical_instrument 
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:33
     public obj_effect_spawner_random_entertainment_musical_instrument()
     {
-        name = "musical instrument spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_musical_instrument.Text;
         icon_state = "eguitar";
     }
 
@@ -3581,7 +3582,7 @@ public partial class obj_effect_spawner_random_entertainment_gambling : obj_effe
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:53
     public obj_effect_spawner_random_entertainment_gambling()
     {
-        name = "gambling valuables spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_gambling.Text;
         icon_state = "dice";
     }
 
@@ -3600,7 +3601,7 @@ public partial class obj_effect_spawner_random_entertainment_coin : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:66
     public obj_effect_spawner_random_entertainment_coin()
     {
-        name = "coin spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_coin.Text;
         icon_state = "coin";
     }
 
@@ -3619,7 +3620,7 @@ public partial class obj_effect_spawner_random_entertainment_money_small : obj_e
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:85
     public obj_effect_spawner_random_entertainment_money_small()
     {
-        name = "small money spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_money_small.Text;
         icon_state = "cash";
         spawn_loot_count = 3;
         spawn_loot_split = 1;
@@ -3640,7 +3641,7 @@ public partial class obj_effect_spawner_random_entertainment_money : obj_effect_
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:96
     public obj_effect_spawner_random_entertainment_money()
     {
-        name = "money spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_money.Text;
         icon_state = "cash";
         spawn_loot_count = 3;
         spawn_loot_split = 1;
@@ -3661,7 +3662,7 @@ public partial class obj_effect_spawner_random_entertainment_money_medium : obj_
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:109
     public obj_effect_spawner_random_entertainment_money_medium()
     {
-        name = "money spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_money_medium.Text;
         icon_state = "cash";
     }
 
@@ -3680,7 +3681,7 @@ public partial class obj_effect_spawner_random_entertainment_money_large : obj_e
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:120
     public obj_effect_spawner_random_entertainment_money_large()
     {
-        name = "large money spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_money_large.Text;
         icon_state = "cash";
         spawn_loot_count = 5;
         spawn_loot_split = 1;
@@ -3701,7 +3702,7 @@ public partial class obj_effect_spawner_random_entertainment_drugs : obj_effect_
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:137
     public obj_effect_spawner_random_entertainment_drugs()
     {
-        name = "recreational drugs spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_drugs.Text;
         icon_state = "pill";
     }
 
@@ -3720,7 +3721,7 @@ public partial class obj_effect_spawner_random_entertainment_dice : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:148
     public obj_effect_spawner_random_entertainment_dice()
     {
-        name = "dice spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_dice.Text;
         icon_state = "dice_bag";
     }
 
@@ -3739,7 +3740,7 @@ public partial class obj_effect_spawner_random_entertainment_cigarette_pack : ob
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:160
     public obj_effect_spawner_random_entertainment_cigarette_pack()
     {
-        name = "cigarette pack spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_cigarette_pack.Text;
         icon_state = "cigarettes";
     }
 
@@ -3758,7 +3759,7 @@ public partial class obj_effect_spawner_random_entertainment_cigarette : obj_eff
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:175
     public obj_effect_spawner_random_entertainment_cigarette()
     {
-        name = "cigarette spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_cigarette.Text;
         icon_state = "cigarettes";
     }
 
@@ -3777,7 +3778,7 @@ public partial class obj_effect_spawner_random_entertainment_cigar : obj_effect_
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:190
     public obj_effect_spawner_random_entertainment_cigar()
     {
-        name = "cigar spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_cigar.Text;
         icon_state = "cigarettes";
     }
 
@@ -3796,7 +3797,7 @@ public partial class obj_effect_spawner_random_entertainment_wallet_lighter : ob
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:199
     public obj_effect_spawner_random_entertainment_wallet_lighter()
     {
-        name = "lighter wallet spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_wallet_lighter.Text;
         icon_state = "lighter";
     }
 
@@ -3815,7 +3816,7 @@ public partial class obj_effect_spawner_random_entertainment_lighter : obj_effec
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:208
     public obj_effect_spawner_random_entertainment_lighter()
     {
-        name = "lighter spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_lighter.Text;
         icon_state = "lighter";
     }
 
@@ -3834,7 +3835,7 @@ public partial class obj_effect_spawner_random_entertainment_wallet_storage : ob
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:217
     public obj_effect_spawner_random_entertainment_wallet_storage()
     {
-        name = "wallet contents spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_wallet_storage.Text;
         icon_state = "wallet";
         spawn_loot_count = 1;
     }
@@ -3854,7 +3855,7 @@ public partial class obj_effect_spawner_random_entertainment_deck : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:238
     public obj_effect_spawner_random_entertainment_deck()
     {
-        name = "deck spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_deck.Text;
         icon_state = "deck";
     }
 
@@ -3873,7 +3874,7 @@ public partial class obj_effect_spawner_random_entertainment_toy_figure : obj_ef
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:248
     public obj_effect_spawner_random_entertainment_toy_figure()
     {
-        name = "toy figure spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_toy_figure.Text;
         icon_state = "toy";
         loot_subtype_path = typeof(obj_item_toy_figure);
     }
@@ -3893,7 +3894,7 @@ public partial class obj_effect_spawner_random_entertainment_toy
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:254
     public obj_effect_spawner_random_entertainment_toy()
     {
-        name = "toy spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_toy.Text;
         icon_state = "toy";
     }
 
@@ -3912,7 +3913,7 @@ public partial class obj_effect_spawner_random_entertainment_plushie : obj_effec
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:263
     public obj_effect_spawner_random_entertainment_plushie()
     {
-        name = "plushie spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_plushie.Text;
         icon_state = "plushie";
     }
 
@@ -3931,7 +3932,7 @@ public partial class obj_effect_spawner_random_entertainment_plushie_delux : obj
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:280
     public obj_effect_spawner_random_entertainment_plushie_delux()
     {
-        name = "plushie delux spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_plushie_delux.Text;
         icon_state = "plushie";
     }
 
@@ -3950,7 +3951,7 @@ public partial class obj_effect_spawner_random_entertainment_colorful_grenades :
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:313
     public obj_effect_spawner_random_entertainment_colorful_grenades()
     {
-        name = "colorful/glitter grenades spawner";
+        name = Tt.obj_effect_spawner_random_entertainment_colorful_grenades.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/entertainment.dm:314
@@ -3968,8 +3969,8 @@ public partial class obj_effect_spawner_random_exotic : obj_effect_spawner_rando
     // tg: code/game/objects/effects/spawners/random/exotic.dm:2
     public obj_effect_spawner_random_exotic()
     {
-        name = "exotic spawner";
-        desc = "Super duper rare stuff.";
+        name = Tt.obj_effect_spawner_random_exotic.Text;
+        desc = Tt.obj_effect_spawner_random_exotic__desc.Text;
     }
 }
 
@@ -3980,7 +3981,7 @@ public partial class obj_effect_spawner_random_exotic_technology : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/exotic.dm:6
     public obj_effect_spawner_random_exotic_technology()
     {
-        name = "technology spawner";
+        name = Tt.obj_effect_spawner_random_exotic_technology.Text;
         icon_state = "disk";
         spawn_loot_count = 2;
     }
@@ -4000,7 +4001,7 @@ public partial class obj_effect_spawner_random_exotic_languagebook : obj_effect_
     // tg: code/game/objects/effects/spawners/random/exotic.dm:16
     public obj_effect_spawner_random_exotic_languagebook()
     {
-        name = "language book spawner";
+        name = Tt.obj_effect_spawner_random_exotic_languagebook.Text;
         icon_state = "book";
     }
 
@@ -4019,7 +4020,7 @@ public partial class obj_effect_spawner_random_exotic_tool : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/random/exotic.dm:27
     public obj_effect_spawner_random_exotic_tool()
     {
-        name = "exotic tool spawner";
+        name = Tt.obj_effect_spawner_random_exotic_tool.Text;
         icon_state = "wrench";
     }
 
@@ -4038,7 +4039,7 @@ public partial class obj_effect_spawner_random_exotic_syndie : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/random/exotic.dm:36
     public obj_effect_spawner_random_exotic_syndie()
     {
-        name = "syndie cosmetic spawner";
+        name = Tt.obj_effect_spawner_random_exotic_syndie.Text;
         icon_state = "syndicate";
         spawn_loot_count = 2;
     }
@@ -4058,7 +4059,7 @@ public partial class obj_effect_spawner_random_exotic_antag_gear_weak : obj_effe
     // tg: code/game/objects/effects/spawners/random/exotic.dm:46
     public obj_effect_spawner_random_exotic_antag_gear_weak()
     {
-        name = "loot weak";
+        name = Tt.obj_effect_spawner_random_exotic_antag_gear_weak.Text;
         icon_state = "syndi_toolbox";
     }
 
@@ -4077,7 +4078,7 @@ public partial class obj_effect_spawner_random_exotic_antag_gear : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/exotic.dm:64
     public obj_effect_spawner_random_exotic_antag_gear()
     {
-        name = "antag gear";
+        name = Tt.obj_effect_spawner_random_exotic_antag_gear.Text;
         icon_state = "esword";
     }
 
@@ -4096,7 +4097,7 @@ public partial class obj_effect_spawner_random_exotic_antag_sub_spawner : obj_ef
     // tg: code/game/objects/effects/spawners/random/exotic.dm:96
     public obj_effect_spawner_random_exotic_antag_sub_spawner()
     {
-        name = "antag gear sub spawner";
+        name = Tt.obj_effect_spawner_random_exotic_antag_sub_spawner.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/exotic.dm:97
@@ -4114,7 +4115,7 @@ public partial class obj_effect_spawner_random_exotic_snow_gear : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/exotic.dm:104
     public obj_effect_spawner_random_exotic_snow_gear()
     {
-        name = "snow gear";
+        name = Tt.obj_effect_spawner_random_exotic_snow_gear.Text;
         icon_state = "snowman";
     }
 
@@ -4133,7 +4134,7 @@ public partial class obj_effect_spawner_random_exotic_ripley : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/random/exotic.dm:113
     public obj_effect_spawner_random_exotic_ripley()
     {
-        name = "ripley spawner";
+        name = Tt.obj_effect_spawner_random_exotic_ripley.Text;
         icon_state = "ripley";
     }
 
@@ -4152,7 +4153,7 @@ public partial class obj_effect_spawner_random_exotic_grave : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/random/exotic.dm:143
     public obj_effect_spawner_random_exotic_grave()
     {
-        name = "grave spawner";
+        name = Tt.obj_effect_spawner_random_exotic_grave.Text;
         icon_state = "loot";
         spawn_loot_chance = 50;
     }
@@ -4172,8 +4173,8 @@ public partial class obj_effect_spawner_random_food_or_drink : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:2
     public obj_effect_spawner_random_food_or_drink()
     {
-        name = "food or drink loot spawner";
-        desc = "Nom nom nom";
+        name = Tt.obj_effect_spawner_random_food_or_drink.Text;
+        desc = Tt.obj_effect_spawner_random_food_or_drink__desc.Text;
     }
 }
 
@@ -4184,7 +4185,7 @@ public partial class obj_effect_spawner_random_food_or_drink_donkpockets : obj_e
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:6
     public obj_effect_spawner_random_food_or_drink_donkpockets()
     {
-        name = "donk pocket box spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_donkpockets.Text;
         icon_state = "donkpocket";
     }
 
@@ -4203,7 +4204,7 @@ public partial class obj_effect_spawner_random_food_or_drink_donkpockets_single 
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:18
     public obj_effect_spawner_random_food_or_drink_donkpockets_single()
     {
-        name = "single donk pocket spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_donkpockets_single.Text;
         icon_state = "donkpocket_single";
     }
 
@@ -4222,7 +4223,7 @@ public partial class obj_effect_spawner_random_food_or_drink_seed : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:30
     public obj_effect_spawner_random_food_or_drink_seed()
     {
-        name = "seed spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_seed.Text;
         icon_state = "seed";
     }
 
@@ -4241,7 +4242,7 @@ public partial class obj_effect_spawner_random_food_or_drink_seed_flowers : obj_
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:52
     public obj_effect_spawner_random_food_or_drink_seed_flowers()
     {
-        name = "flower seed spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_seed_flowers.Text;
         icon_state = "seed";
         spawn_all_loot = 1;
     }
@@ -4280,7 +4281,7 @@ public partial class obj_effect_spawner_random_food_or_drink_plant_produce : obj
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:86
     public obj_effect_spawner_random_food_or_drink_plant_produce()
     {
-        name = "plant produce spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_plant_produce.Text;
         icon_state = "seed";
         spawn_loot_count = 8;
     }
@@ -4300,7 +4301,7 @@ public partial class obj_effect_spawner_random_food_or_drink_soup : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:126
     public obj_effect_spawner_random_food_or_drink_soup()
     {
-        name = "soup spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_soup.Text;
         icon_state = "soup";
     }
 
@@ -4319,7 +4320,7 @@ public partial class obj_effect_spawner_random_food_or_drink_salad : obj_effect_
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:138
     public obj_effect_spawner_random_food_or_drink_salad()
     {
-        name = "salad spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_salad.Text;
         icon_state = "soup";
     }
 
@@ -4338,7 +4339,7 @@ public partial class obj_effect_spawner_random_food_or_drink_dinner : obj_effect
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:149
     public obj_effect_spawner_random_food_or_drink_dinner()
     {
-        name = "dinner spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_dinner.Text;
         icon_state = "soup";
     }
 
@@ -4357,7 +4358,7 @@ public partial class obj_effect_spawner_random_food_or_drink_three_course_meal :
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:161
     public obj_effect_spawner_random_food_or_drink_three_course_meal()
     {
-        name = "three course meal spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_three_course_meal.Text;
         icon_state = "soup";
         spawn_all_loot = 1;
     }
@@ -4377,7 +4378,7 @@ public partial class obj_effect_spawner_random_food_or_drink_refreshing_beverage
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:171
     public obj_effect_spawner_random_food_or_drink_refreshing_beverage()
     {
-        name = "good soda spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_refreshing_beverage.Text;
         icon_state = "can";
     }
 
@@ -4396,7 +4397,7 @@ public partial class obj_effect_spawner_random_food_or_drink_booze : obj_effect_
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:190
     public obj_effect_spawner_random_food_or_drink_booze()
     {
-        name = "booze spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_booze.Text;
         icon_state = "beer";
     }
 
@@ -4415,7 +4416,7 @@ public partial class obj_effect_spawner_random_food_or_drink_pizzaparty : obj_ef
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:227
     public obj_effect_spawner_random_food_or_drink_pizzaparty()
     {
-        name = "pizza bomb spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_pizzaparty.Text;
         icon_state = "pizzabox";
     }
 
@@ -4434,7 +4435,7 @@ public partial class obj_effect_spawner_random_food_or_drink_seed_vault : obj_ef
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:240
     public obj_effect_spawner_random_food_or_drink_seed_vault()
     {
-        name = "seed vault seeds";
+        name = Tt.obj_effect_spawner_random_food_or_drink_seed_vault.Text;
         icon_state = "seed";
     }
 
@@ -4453,7 +4454,7 @@ public partial class obj_effect_spawner_random_food_or_drink_snack : obj_effect_
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:250
     public obj_effect_spawner_random_food_or_drink_snack()
     {
-        name = "snack spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_snack.Text;
         icon_state = "chips";
     }
 
@@ -4472,7 +4473,7 @@ public partial class obj_effect_spawner_random_food_or_drink_snack_lizard : obj_
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:275
     public obj_effect_spawner_random_food_or_drink_snack_lizard()
     {
-        name = "lizard snack spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_snack_lizard.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:276
@@ -4490,7 +4491,7 @@ public partial class obj_effect_spawner_random_food_or_drink_condiment : obj_eff
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:288
     public obj_effect_spawner_random_food_or_drink_condiment()
     {
-        name = "condiment spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_condiment.Text;
         icon_state = "condiment";
     }
 
@@ -4509,7 +4510,7 @@ public partial class obj_effect_spawner_random_food_or_drink_cups : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:306
     public obj_effect_spawner_random_food_or_drink_cups()
     {
-        name = "cup spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_cups.Text;
         icon_state = "box_small";
     }
 
@@ -4528,7 +4529,7 @@ public partial class obj_effect_spawner_random_food_or_drink_cake_ingredients
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:316
     public obj_effect_spawner_random_food_or_drink_cake_ingredients()
     {
-        name = "cake ingredients spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_cake_ingredients.Text;
         icon_state = "cake";
         spawn_all_loot = 1;
     }
@@ -4548,7 +4549,7 @@ public partial class obj_effect_spawner_random_food_or_drink_donuts : obj_effect
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:332
     public obj_effect_spawner_random_food_or_drink_donuts()
     {
-        name = "donut spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_donuts.Text;
         icon_state = "donut";
     }
 
@@ -4567,7 +4568,7 @@ public partial class obj_effect_spawner_random_food_or_drink_jelly_donuts : obj_
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:350
     public obj_effect_spawner_random_food_or_drink_jelly_donuts()
     {
-        name = "jelly donut spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_jelly_donuts.Text;
         icon_state = "jelly_donut";
     }
 
@@ -4586,7 +4587,7 @@ public partial class obj_effect_spawner_random_food_or_drink_slime_jelly_donuts 
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:366
     public obj_effect_spawner_random_food_or_drink_slime_jelly_donuts()
     {
-        name = "slime jelly donut spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_slime_jelly_donuts.Text;
         icon_state = "slime_jelly_donut";
     }
 
@@ -4605,7 +4606,7 @@ public partial class obj_effect_spawner_random_food_or_drink_any_snack_or_bevera
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:382
     public obj_effect_spawner_random_food_or_drink_any_snack_or_beverage()
     {
-        name = "any snack or beverage spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_any_snack_or_beverage.Text;
         icon_state = "slime_jelly_donut";
     }
 
@@ -4624,7 +4625,7 @@ public partial class obj_effect_spawner_random_food_or_drink_keg : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/food_or_drink.dm:396
     public obj_effect_spawner_random_food_or_drink_keg()
     {
-        name = "alcohol keg spawner";
+        name = Tt.obj_effect_spawner_random_food_or_drink_keg.Text;
         icon_state = "keg";
     }
 
@@ -4643,8 +4644,8 @@ public partial class obj_effect_spawner_random_lavaland_mob : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/random/lavaland_mobs.dm:4
     public obj_effect_spawner_random_lavaland_mob()
     {
-        name = "random lavaland mob";
-        desc = "Spawns a random lavaland mob.";
+        name = Tt.obj_effect_spawner_random_lavaland_mob.Text;
+        desc = Tt.obj_effect_spawner_random_lavaland_mob__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi");
         icon_state = "large_egg";
     }
@@ -4664,8 +4665,8 @@ public partial class obj_effect_spawner_random_lavaland_mob_watcher : obj_effect
     // tg: code/game/objects/effects/spawners/random/lavaland_mobs.dm:20
     public obj_effect_spawner_random_lavaland_mob_watcher()
     {
-        name = "random watcher";
-        desc = "Chance to spawn a rare shiny version.";
+        name = Tt.obj_effect_spawner_random_lavaland_mob_watcher.Text;
+        desc = Tt.obj_effect_spawner_random_lavaland_mob_watcher__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters_wide.dmi");
         icon_state = "watcher";
         pixel_x = -12;
@@ -4686,8 +4687,8 @@ public partial class obj_effect_spawner_random_lavaland_mob_goliath : obj_effect
     // tg: code/game/objects/effects/spawners/random/lavaland_mobs.dm:33
     public obj_effect_spawner_random_lavaland_mob_goliath()
     {
-        name = "random goliath";
-        desc = "Chance to spawn a rare shiny version.";
+        name = Tt.obj_effect_spawner_random_lavaland_mob_goliath.Text;
+        desc = Tt.obj_effect_spawner_random_lavaland_mob_goliath__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/lavaland_monsters_wide.dmi");
         icon_state = "goliath";
         pixel_x = -12;
@@ -4708,8 +4709,8 @@ public partial class obj_effect_spawner_random_lavaland_mob_legion : obj_effect_
     // tg: code/game/objects/effects/spawners/random/lavaland_mobs.dm:45
     public obj_effect_spawner_random_lavaland_mob_legion()
     {
-        name = "random legion";
-        desc = "Chance to spawn a rare shiny version.";
+        name = Tt.obj_effect_spawner_random_lavaland_mob_legion.Text;
+        desc = Tt.obj_effect_spawner_random_lavaland_mob_legion__desc.Text;
         icon_state = "legion";
     }
 
@@ -4728,8 +4729,8 @@ public partial class obj_effect_spawner_random_lavaland_mob_raptor : obj_effect_
     // tg: code/game/objects/effects/spawners/random/lavaland_mobs.dm:54
     public obj_effect_spawner_random_lavaland_mob_raptor()
     {
-        name = "random raptor";
-        desc = "Chance to spawn a rare shiny version.";
+        name = Tt.obj_effect_spawner_random_lavaland_mob_raptor.Text;
+        desc = Tt.obj_effect_spawner_random_lavaland_mob_raptor__desc.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/raptor_big.dmi");
         icon_state = "raptor_red";
         pixel_x = -12;
@@ -4750,7 +4751,7 @@ public partial class obj_effect_spawner_random_lavaland_mob_raptor_young : obj_e
     // tg: code/game/objects/effects/spawners/random/lavaland_mobs.dm:70
     public obj_effect_spawner_random_lavaland_mob_raptor_young()
     {
-        name = "random raptor youngling";
+        name = Tt.obj_effect_spawner_random_lavaland_mob_raptor_young.Text;
         icon_state = "young_red";
     }
 
@@ -4769,7 +4770,7 @@ public partial class obj_effect_spawner_random_lavaland_mob_raptor_baby : obj_ef
     // tg: code/game/objects/effects/spawners/random/lavaland_mobs.dm:83
     public obj_effect_spawner_random_lavaland_mob_raptor_baby()
     {
-        name = "random raptor chick";
+        name = Tt.obj_effect_spawner_random_lavaland_mob_raptor_baby.Text;
         icon = Dm.resource("icons/mob/simple/lavaland/raptor_baby.dmi");
         icon_state = "baby_red";
         pixel_x = 0;
@@ -4792,8 +4793,8 @@ public partial class obj_effect_spawner_random_maintenance
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:5
     public obj_effect_spawner_random_maintenance()
     {
-        name = "maintenance loot spawner";
-        desc = "Come on Lady Luck, spawn me a pair of sunglasses.";
+        name = Tt.obj_effect_spawner_random_maintenance.Text;
+        desc = Tt.obj_effect_spawner_random_maintenance__desc.Text;
         icon_state = "loot";
         remove_if_cant_spawn = 0;
     }
@@ -4810,7 +4811,7 @@ public partial class obj_effect_spawner_random_maintenance_no_decals_two : obj_e
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:103
     public obj_effect_spawner_random_maintenance_no_decals_two()
     {
-        name = "2 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_no_decals_two.Text;
         spawn_loot_count = 2;
     }
 }
@@ -4822,7 +4823,7 @@ public partial class obj_effect_spawner_random_maintenance_no_decals_three : obj
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:107
     public obj_effect_spawner_random_maintenance_no_decals_three()
     {
-        name = "3 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_no_decals_three.Text;
         spawn_loot_count = 3;
     }
 }
@@ -4834,7 +4835,7 @@ public partial class obj_effect_spawner_random_maintenance_no_decals_four : obj_
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:111
     public obj_effect_spawner_random_maintenance_no_decals_four()
     {
-        name = "4 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_no_decals_four.Text;
         spawn_loot_count = 4;
     }
 }
@@ -4846,7 +4847,7 @@ public partial class obj_effect_spawner_random_maintenance_no_decals_five : obj_
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:115
     public obj_effect_spawner_random_maintenance_no_decals_five()
     {
-        name = "5 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_no_decals_five.Text;
         spawn_loot_count = 5;
     }
 }
@@ -4858,7 +4859,7 @@ public partial class obj_effect_spawner_random_maintenance_no_decals_six : obj_e
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:119
     public obj_effect_spawner_random_maintenance_no_decals_six()
     {
-        name = "6 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_no_decals_six.Text;
         spawn_loot_count = 6;
     }
 }
@@ -4870,7 +4871,7 @@ public partial class obj_effect_spawner_random_maintenance_no_decals_seven : obj
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:123
     public obj_effect_spawner_random_maintenance_no_decals_seven()
     {
-        name = "7 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_no_decals_seven.Text;
         spawn_loot_count = 7;
     }
 }
@@ -4882,7 +4883,7 @@ public partial class obj_effect_spawner_random_maintenance_no_decals_eight : obj
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:127
     public obj_effect_spawner_random_maintenance_no_decals_eight()
     {
-        name = "8 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_no_decals_eight.Text;
         spawn_loot_count = 8;
     }
 }
@@ -4894,7 +4895,7 @@ public partial class obj_effect_spawner_random_maintenance_two : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:75
     public obj_effect_spawner_random_maintenance_two()
     {
-        name = "2 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_two.Text;
         spawn_loot_count = 2;
     }
 }
@@ -4906,7 +4907,7 @@ public partial class obj_effect_spawner_random_maintenance_three : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:79
     public obj_effect_spawner_random_maintenance_three()
     {
-        name = "3 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_three.Text;
         spawn_loot_count = 3;
     }
 }
@@ -4918,7 +4919,7 @@ public partial class obj_effect_spawner_random_maintenance_four : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:83
     public obj_effect_spawner_random_maintenance_four()
     {
-        name = "4 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_four.Text;
         spawn_loot_count = 4;
     }
 }
@@ -4930,7 +4931,7 @@ public partial class obj_effect_spawner_random_maintenance_five : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:87
     public obj_effect_spawner_random_maintenance_five()
     {
-        name = "5 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_five.Text;
         spawn_loot_count = 5;
     }
 }
@@ -4942,7 +4943,7 @@ public partial class obj_effect_spawner_random_maintenance_six : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:91
     public obj_effect_spawner_random_maintenance_six()
     {
-        name = "6 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_six.Text;
         spawn_loot_count = 6;
     }
 }
@@ -4954,7 +4955,7 @@ public partial class obj_effect_spawner_random_maintenance_seven : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:95
     public obj_effect_spawner_random_maintenance_seven()
     {
-        name = "7 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_seven.Text;
         spawn_loot_count = 7;
     }
 }
@@ -4966,7 +4967,7 @@ public partial class obj_effect_spawner_random_maintenance_eight : obj_effect_sp
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:99
     public obj_effect_spawner_random_maintenance_eight()
     {
-        name = "8 x maintenance loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_eight.Text;
         spawn_loot_count = 8;
     }
 }
@@ -4978,7 +4979,7 @@ public partial class obj_effect_spawner_random_maintenance_dumpster : obj_effect
     // tg: code/game/objects/effects/spawners/random/maintenance.dm:131
     public obj_effect_spawner_random_maintenance_dumpster()
     {
-        name = "dumpster loot spawner";
+        name = Tt.obj_effect_spawner_random_maintenance_dumpster.Text;
         spawn_loot_count = 3;
         loot_table = "dumpster_loot";
     }
@@ -4991,8 +4992,8 @@ public partial class obj_effect_spawner_random_medical : obj_effect_spawner_rand
     // tg: code/game/objects/effects/spawners/random/medical.dm:2
     public obj_effect_spawner_random_medical()
     {
-        name = "medical loot spawner";
-        desc = "Doc, gimmie something good.";
+        name = Tt.obj_effect_spawner_random_medical.Text;
+        desc = Tt.obj_effect_spawner_random_medical__desc.Text;
     }
 }
 
@@ -5003,7 +5004,7 @@ public partial class obj_effect_spawner_random_medical_minor_healing : obj_effec
     // tg: code/game/objects/effects/spawners/random/medical.dm:6
     public obj_effect_spawner_random_medical_minor_healing()
     {
-        name = "minor healing spawner";
+        name = Tt.obj_effect_spawner_random_medical_minor_healing.Text;
         icon_state = "gauze";
     }
 
@@ -5022,7 +5023,7 @@ public partial class obj_effect_spawner_random_medical_injector : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/medical.dm:15
     public obj_effect_spawner_random_medical_injector()
     {
-        name = "injector spawner";
+        name = Tt.obj_effect_spawner_random_medical_injector.Text;
         icon_state = "syringe";
     }
 
@@ -5041,7 +5042,7 @@ public partial class obj_effect_spawner_random_medical_organs : obj_effect_spawn
     // tg: code/game/objects/effects/spawners/random/medical.dm:24
     public obj_effect_spawner_random_medical_organs()
     {
-        name = "ayylien organ spawner";
+        name = Tt.obj_effect_spawner_random_medical_organs.Text;
         icon_state = "eyes";
         spawn_loot_count = 3;
     }
@@ -5061,7 +5062,7 @@ public partial class obj_effect_spawner_random_medical_memeorgans : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/medical.dm:45
     public obj_effect_spawner_random_medical_memeorgans()
     {
-        name = "meme organ spawner";
+        name = Tt.obj_effect_spawner_random_medical_memeorgans.Text;
         icon_state = "eyes";
         spawn_loot_count = 5;
     }
@@ -5081,7 +5082,7 @@ public partial class obj_effect_spawner_random_medical_two_percent_xeno_egg_spaw
     // tg: code/game/objects/effects/spawners/random/medical.dm:70
     public obj_effect_spawner_random_medical_two_percent_xeno_egg_spawner()
     {
-        name = "2% chance xeno egg spawner";
+        name = Tt.obj_effect_spawner_random_medical_two_percent_xeno_egg_spawner.Text;
         icon_state = "xeno_egg";
     }
 
@@ -5100,7 +5101,7 @@ public partial class obj_effect_spawner_random_medical_surgery_tool : obj_effect
     // tg: code/game/objects/effects/spawners/random/medical.dm:78
     public obj_effect_spawner_random_medical_surgery_tool()
     {
-        name = "Surgery tool spawner";
+        name = Tt.obj_effect_spawner_random_medical_surgery_tool.Text;
         icon_state = "scalpel";
     }
 
@@ -5119,7 +5120,7 @@ public partial class obj_effect_spawner_random_medical_surgery_tool_advanced : o
     // tg: code/game/objects/effects/spawners/random/medical.dm:91
     public obj_effect_spawner_random_medical_surgery_tool_advanced()
     {
-        name = "Advanced surgery tool spawner";
+        name = Tt.obj_effect_spawner_random_medical_surgery_tool_advanced.Text;
         icon_state = "scalpel";
     }
 
@@ -5138,7 +5139,7 @@ public partial class obj_effect_spawner_random_medical_surgery_tool_alien : obj_
     // tg: code/game/objects/effects/spawners/random/medical.dm:100
     public obj_effect_spawner_random_medical_surgery_tool_alien()
     {
-        name = "Rare surgery tool spawner";
+        name = Tt.obj_effect_spawner_random_medical_surgery_tool_alien.Text;
         icon_state = "scalpel";
     }
 
@@ -5157,7 +5158,7 @@ public partial class obj_effect_spawner_random_medical_medkit_rare : obj_effect_
     // tg: code/game/objects/effects/spawners/random/medical.dm:112
     public obj_effect_spawner_random_medical_medkit_rare()
     {
-        name = "rare medkit spawner";
+        name = Tt.obj_effect_spawner_random_medical_medkit_rare.Text;
         icon_state = "medkit";
     }
 
@@ -5176,7 +5177,7 @@ public partial class obj_effect_spawner_random_medical_medkit : obj_effect_spawn
     // tg: code/game/objects/effects/spawners/random/medical.dm:121
     public obj_effect_spawner_random_medical_medkit()
     {
-        name = "medkit spawner";
+        name = Tt.obj_effect_spawner_random_medical_medkit.Text;
         icon_state = "medkit";
     }
 
@@ -5195,7 +5196,7 @@ public partial class obj_effect_spawner_random_medical_patient_stretcher : obj_e
     // tg: code/game/objects/effects/spawners/random/medical.dm:133
     public obj_effect_spawner_random_medical_patient_stretcher()
     {
-        name = "patient stretcher spawner";
+        name = Tt.obj_effect_spawner_random_medical_patient_stretcher.Text;
         icon_state = "rollerbed";
     }
 
@@ -5214,7 +5215,7 @@ public partial class obj_effect_spawner_random_medical_supplies : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/medical.dm:141
     public obj_effect_spawner_random_medical_supplies()
     {
-        name = "medical supplies spawner";
+        name = Tt.obj_effect_spawner_random_medical_supplies.Text;
         icon_state = "box_small";
     }
 
@@ -5233,8 +5234,8 @@ public partial class obj_effect_spawner_random_mining_loot : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/random/mining_loot.dm:4
     public obj_effect_spawner_random_mining_loot()
     {
-        name = "random mining loot";
-        desc = "Spawns one random mining loot.";
+        name = Tt.obj_effect_spawner_random_mining_loot.Text;
+        desc = Tt.obj_effect_spawner_random_mining_loot__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "necrocrate";
     }
@@ -5254,8 +5255,8 @@ public partial class obj_effect_spawner_random_mining_loot_demonic : obj_effect_
     // tg: code/game/objects/effects/spawners/random/mining_loot.dm:30
     public obj_effect_spawner_random_mining_loot_demonic()
     {
-        name = "random demonic mining loot";
-        desc = "Spawns one random mining loot from the demonic list.";
+        name = Tt.obj_effect_spawner_random_mining_loot_demonic.Text;
+        desc = Tt.obj_effect_spawner_random_mining_loot_demonic__desc.Text;
         icon = Dm.resource("icons/obj/storage/crates.dmi");
         icon_state = "necrocrate";
     }
@@ -5275,8 +5276,8 @@ public partial class obj_effect_spawner_random_mining_loot_pka_mod : obj_effect_
     // tg: code/game/objects/effects/spawners/random/mining_loot.dm:56
     public obj_effect_spawner_random_mining_loot_pka_mod()
     {
-        name = "random rare PKA modkits";
-        desc = "Spawns one random rare PKA modkits.";
+        name = Tt.obj_effect_spawner_random_mining_loot_pka_mod.Text;
+        desc = Tt.obj_effect_spawner_random_mining_loot_pka_mod__desc.Text;
         icon = Dm.resource("icons/obj/mining.dmi");
         icon_state = "modkit";
     }
@@ -5296,8 +5297,8 @@ public partial class obj_effect_spawner_random_mining_loot_shoe_factory
     // tg: code/modules/mapfluff/ruins/shoe_factory.dm:5
     public obj_effect_spawner_random_mining_loot_shoe_factory()
     {
-        name = "random shoe factory loot";
-        desc = "Spawns shoes from the loot list. Shoes have a randomized slowdown modifier.";
+        name = Tt.obj_effect_spawner_random_mining_loot_shoe_factory.Text;
+        desc = Tt.obj_effect_spawner_random_mining_loot_shoe_factory__desc.Text;
         icon = Dm.resource("icons/obj/clothing/shoes.dmi");
         icon_state = "sneakers";
         loot_subtype_path = typeof(obj_item_clothing_shoes);
@@ -5321,8 +5322,8 @@ public partial class obj_effect_spawner_random_mod : obj_effect_spawner_random
     // tg: code/game/objects/effects/spawners/random/mod.dm:2
     public obj_effect_spawner_random_mod()
     {
-        name = "MOD module spawner";
-        desc = "Modularize this, please.";
+        name = Tt.obj_effect_spawner_random_mod.Text;
+        desc = Tt.obj_effect_spawner_random_mod__desc.Text;
         icon_state = "circuit";
     }
 }
@@ -5334,7 +5335,7 @@ public partial class obj_effect_spawner_random_mod_maint
     // tg: code/game/objects/effects/spawners/random/mod.dm:7
     public obj_effect_spawner_random_mod_maint()
     {
-        name = "maint MOD module spawner";
+        name = Tt.obj_effect_spawner_random_mod_maint.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/mod.dm:8
@@ -5352,8 +5353,8 @@ public partial class obj_effect_spawner_random_sakhno : obj_effect_spawner_rando
     // tg: code/game/objects/effects/spawners/random/russian_rifle_spawner.dm:2
     public obj_effect_spawner_random_sakhno()
     {
-        name = "sakhno rifle spawner";
-        desc = "Mosin? Never heard of her!";
+        name = Tt.obj_effect_spawner_random_sakhno.Text;
+        desc = Tt.obj_effect_spawner_random_sakhno__desc.Text;
         icon_state = "pistol";
     }
 
@@ -5372,7 +5373,7 @@ public partial class obj_effect_spawner_random_sakhno_ammo : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/random/russian_rifle_spawner.dm:11
     public obj_effect_spawner_random_sakhno_ammo()
     {
-        name = ".310 Strilka stripper clip spawner";
+        name = Tt.obj_effect_spawner_random_sakhno_ammo.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/russian_rifle_spawner.dm:12
@@ -5390,8 +5391,8 @@ public partial class obj_effect_spawner_random_structure : obj_effect_spawner_ra
     // tg: code/game/objects/effects/spawners/random/structure.dm:2
     public obj_effect_spawner_random_structure()
     {
-        name = "structure spawner";
-        desc = "Now you see me, now you don't...";
+        name = Tt.obj_effect_spawner_random_structure.Text;
+        desc = Tt.obj_effect_spawner_random_structure__desc.Text;
     }
 }
 
@@ -5402,7 +5403,7 @@ public partial class obj_effect_spawner_random_structure_twelve_percent_spirit_b
     // tg: code/game/objects/effects/spawners/random/structure.dm:7
     public obj_effect_spawner_random_structure_twelve_percent_spirit_board()
     {
-        name = "12% spirit board";
+        name = Tt.obj_effect_spawner_random_structure_twelve_percent_spirit_board.Text;
         icon_state = "spirit_board";
     }
 
@@ -5421,7 +5422,7 @@ public partial class obj_effect_spawner_random_structure_crate : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/structure.dm:15
     public obj_effect_spawner_random_structure_crate()
     {
-        name = "crate spawner";
+        name = Tt.obj_effect_spawner_random_structure_crate.Text;
         icon_state = "crate_secure";
     }
 
@@ -5440,7 +5441,7 @@ public partial class obj_effect_spawner_random_structure_crate_abandoned : obj_e
     // tg: code/game/objects/effects/spawners/random/structure.dm:32
     public obj_effect_spawner_random_structure_crate_abandoned()
     {
-        name = "locked crate spawner";
+        name = Tt.obj_effect_spawner_random_structure_crate_abandoned.Text;
         icon_state = "crate_secure";
         spawn_loot_chance = 20;
     }
@@ -5460,7 +5461,7 @@ public partial class obj_effect_spawner_random_structure_girder : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/structure.dm:38
     public obj_effect_spawner_random_structure_girder()
     {
-        name = "girder spawner";
+        name = Tt.obj_effect_spawner_random_structure_girder.Text;
         icon_state = "girder";
         spawn_loot_chance = 90;
     }
@@ -5480,7 +5481,7 @@ public partial class obj_effect_spawner_random_structure_grille : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/structure.dm:47
     public obj_effect_spawner_random_structure_grille()
     {
-        name = "grille spawner";
+        name = Tt.obj_effect_spawner_random_structure_grille.Text;
         icon_state = "grille";
         spawn_loot_chance = 90;
     }
@@ -5500,7 +5501,7 @@ public partial class obj_effect_spawner_random_structure_furniture_parts : obj_e
     // tg: code/game/objects/effects/spawners/random/structure.dm:56
     public obj_effect_spawner_random_structure_furniture_parts()
     {
-        name = "furniture parts spawner";
+        name = Tt.obj_effect_spawner_random_structure_furniture_parts.Text;
         icon_state = "table_parts";
     }
 
@@ -5519,7 +5520,7 @@ public partial class obj_effect_spawner_random_structure_table_or_rack : obj_eff
     // tg: code/game/objects/effects/spawners/random/structure.dm:65
     public obj_effect_spawner_random_structure_table_or_rack()
     {
-        name = "table or rack spawner";
+        name = Tt.obj_effect_spawner_random_structure_table_or_rack.Text;
         icon_state = "rack_parts";
     }
 
@@ -5538,7 +5539,7 @@ public partial class obj_effect_spawner_random_structure_table : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/structure.dm:73
     public obj_effect_spawner_random_structure_table()
     {
-        name = "table spawner";
+        name = Tt.obj_effect_spawner_random_structure_table.Text;
         icon_state = "table";
     }
 
@@ -5557,7 +5558,7 @@ public partial class obj_effect_spawner_random_structure_table_fancy : obj_effec
     // tg: code/game/objects/effects/spawners/random/structure.dm:84
     public obj_effect_spawner_random_structure_table_fancy()
     {
-        name = "table spawner";
+        name = Tt.obj_effect_spawner_random_structure_table_fancy.Text;
         icon_state = "table_fancy";
         loot_type_path = typeof(obj_structure_table_wood_fancy);
     }
@@ -5577,7 +5578,7 @@ public partial class obj_effect_spawner_random_structure_tank_holder : obj_effec
     // tg: code/game/objects/effects/spawners/random/structure.dm:90
     public obj_effect_spawner_random_structure_tank_holder()
     {
-        name = "tank holder spawner";
+        name = Tt.obj_effect_spawner_random_structure_tank_holder.Text;
         icon_state = "tank_holder";
     }
 
@@ -5596,7 +5597,7 @@ public partial class obj_effect_spawner_random_structure_closet_empty
     // tg: code/game/objects/effects/spawners/random/structure.dm:100
     public obj_effect_spawner_random_structure_closet_empty()
     {
-        name = "empty closet spawner";
+        name = Tt.obj_effect_spawner_random_structure_closet_empty.Text;
         icon_state = "locker";
     }
 
@@ -5615,7 +5616,7 @@ public partial class obj_effect_spawner_random_structure_closet_empty_crate : ob
     // tg: code/game/objects/effects/spawners/random/structure.dm:116
     public obj_effect_spawner_random_structure_closet_empty_crate()
     {
-        name = "empty crate spawner";
+        name = Tt.obj_effect_spawner_random_structure_closet_empty_crate.Text;
         icon_state = "crate";
     }
 
@@ -5634,7 +5635,7 @@ public partial class obj_effect_spawner_random_structure_closet_empty_crate_with
     // tg: code/game/objects/effects/spawners/random/structure.dm:133
     public obj_effect_spawner_random_structure_closet_empty_crate_with_loot()
     {
-        name = "crate spawner with maintenance loot";
+        name = Tt.obj_effect_spawner_random_structure_closet_empty_crate_with_loot.Text;
         icon_state = "crate";
     }
 }
@@ -5646,7 +5647,7 @@ public partial class obj_effect_spawner_random_structure_crate_loot : obj_effect
     // tg: code/game/objects/effects/spawners/random/structure.dm:143
     public obj_effect_spawner_random_structure_crate_loot()
     {
-        name = "lootcrate spawner";
+        name = Tt.obj_effect_spawner_random_structure_crate_loot.Text;
         icon_state = "crate";
     }
 
@@ -5665,7 +5666,7 @@ public partial class obj_effect_spawner_random_structure_closet_private : obj_ef
     // tg: code/game/objects/effects/spawners/random/structure.dm:152
     public obj_effect_spawner_random_structure_closet_private()
     {
-        name = "private closet spawner";
+        name = Tt.obj_effect_spawner_random_structure_closet_private.Text;
         icon_state = "cabinet";
     }
 
@@ -5684,7 +5685,7 @@ public partial class obj_effect_spawner_random_structure_closet_maintenance : ob
     // tg: code/game/objects/effects/spawners/random/structure.dm:160
     public obj_effect_spawner_random_structure_closet_maintenance()
     {
-        name = "maintenance closet spawner";
+        name = Tt.obj_effect_spawner_random_structure_closet_maintenance.Text;
         icon_state = "locker";
     }
 
@@ -5703,7 +5704,7 @@ public partial class obj_effect_spawner_random_structure_chair_flipped : obj_eff
     // tg: code/game/objects/effects/spawners/random/structure.dm:174
     public obj_effect_spawner_random_structure_chair_flipped()
     {
-        name = "flipped chair spawner";
+        name = Tt.obj_effect_spawner_random_structure_chair_flipped.Text;
         icon_state = "chair";
     }
 
@@ -5722,7 +5723,7 @@ public partial class obj_effect_spawner_random_structure_chair_comfy : obj_effec
     // tg: code/game/objects/effects/spawners/random/structure.dm:184
     public obj_effect_spawner_random_structure_chair_comfy()
     {
-        name = "comfy chair spawner";
+        name = Tt.obj_effect_spawner_random_structure_chair_comfy.Text;
         icon_state = "chair";
         loot_type_path = typeof(obj_structure_chair_comfy);
     }
@@ -5742,7 +5743,7 @@ public partial class obj_effect_spawner_random_structure_chair_maintenance : obj
     // tg: code/game/objects/effects/spawners/random/structure.dm:190
     public obj_effect_spawner_random_structure_chair_maintenance()
     {
-        name = "maintenance chair spawner";
+        name = Tt.obj_effect_spawner_random_structure_chair_maintenance.Text;
         icon_state = "chair";
     }
 
@@ -5761,7 +5762,7 @@ public partial class obj_effect_spawner_random_structure_barricade : obj_effect_
     // tg: code/game/objects/effects/spawners/random/structure.dm:206
     public obj_effect_spawner_random_structure_barricade()
     {
-        name = "barricade spawner";
+        name = Tt.obj_effect_spawner_random_structure_barricade.Text;
         icon_state = "barricade";
         spawn_loot_chance = 80;
     }
@@ -5781,7 +5782,7 @@ public partial class obj_effect_spawner_random_structure_barricade_crude : obj_e
     // tg: code/game/objects/effects/spawners/random/structure.dm:215
     public obj_effect_spawner_random_structure_barricade_crude()
     {
-        name = "crude barricade spawner";
+        name = Tt.obj_effect_spawner_random_structure_barricade_crude.Text;
         icon_state = "barricade_crude";
     }
 
@@ -5800,7 +5801,7 @@ public partial class obj_effect_spawner_random_structure_billboard : obj_effect_
     // tg: code/game/objects/effects/spawners/random/structure.dm:220
     public obj_effect_spawner_random_structure_billboard()
     {
-        name = "billboard spawner";
+        name = Tt.obj_effect_spawner_random_structure_billboard.Text;
         icon = Dm.resource("icons/obj/fluff/billboard.dmi");
         icon_state = "billboard_random";
     }
@@ -5820,7 +5821,7 @@ public partial class obj_effect_spawner_random_structure_billboard_nanotrasen : 
     // tg: code/game/objects/effects/spawners/random/structure.dm:232
     public obj_effect_spawner_random_structure_billboard_nanotrasen()
     {
-        name = Dm.text("\\improper Nanotrasen billboard spawner");
+        name = Tt.obj_effect_spawner_random_structure_billboard_nanotrasen.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:233
@@ -5838,7 +5839,7 @@ public partial class obj_effect_spawner_random_structure_billboard_lizardsgas : 
     // tg: code/game/objects/effects/spawners/random/structure.dm:239
     public obj_effect_spawner_random_structure_billboard_lizardsgas()
     {
-        name = Dm.text("\\improper The Lizards Gas billboard spawner");
+        name = Tt.obj_effect_spawner_random_structure_billboard_lizardsgas.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:240
@@ -5856,7 +5857,7 @@ public partial class obj_effect_spawner_random_structure_billboard_roadsigns : o
     // tg: code/game/objects/effects/spawners/random/structure.dm:246
     public obj_effect_spawner_random_structure_billboard_roadsigns()
     {
-        name = Dm.text("\\improper Gas Station billboard spawner");
+        name = Tt.obj_effect_spawner_random_structure_billboard_roadsigns.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:247
@@ -5874,7 +5875,7 @@ public partial class obj_effect_spawner_random_structure_steam_vent : obj_effect
     // tg: code/game/objects/effects/spawners/random/structure.dm:255
     public obj_effect_spawner_random_structure_steam_vent()
     {
-        name = "steam vent spawner";
+        name = Tt.obj_effect_spawner_random_structure_steam_vent.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:256
@@ -5900,7 +5901,7 @@ public partial class obj_effect_spawner_random_structure_musician_piano_random_p
     // tg: code/game/objects/effects/spawners/random/structure.dm:262
     public obj_effect_spawner_random_structure_musician_piano_random_piano()
     {
-        name = "random piano spawner";
+        name = Tt.obj_effect_spawner_random_structure_musician_piano_random_piano.Text;
         icon_state = "piano";
     }
 
@@ -5919,7 +5920,7 @@ public partial class obj_effect_spawner_random_structure_shipping_container : ob
     // tg: code/game/objects/effects/spawners/random/structure.dm:270
     public obj_effect_spawner_random_structure_shipping_container()
     {
-        name = "random shipping container spawner";
+        name = Tt.obj_effect_spawner_random_structure_shipping_container.Text;
         icon = Dm.resource("icons/obj/fluff/containers.dmi");
         icon_state = "random_container";
     }
@@ -5939,7 +5940,7 @@ public partial class obj_effect_spawner_random_structure_shipping_container_blan
     // tg: code/game/objects/effects/spawners/random/structure.dm:316
     public obj_effect_spawner_random_structure_shipping_container_blank()
     {
-        name = "random blank shipping container spawner";
+        name = Tt.obj_effect_spawner_random_structure_shipping_container_blank.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:317
@@ -5957,7 +5958,7 @@ public partial class obj_effect_spawner_random_structure_shipping_container_stat
     // tg: code/game/objects/effects/spawners/random/structure.dm:347
     public obj_effect_spawner_random_structure_shipping_container_station_appropriate()
     {
-        name = "station-appropriate shipping container spawner";
+        name = Tt.obj_effect_spawner_random_structure_shipping_container_station_appropriate.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:348
@@ -5975,7 +5976,7 @@ public partial class obj_effect_spawner_random_structure_shipping_container_reef
     // tg: code/game/objects/effects/spawners/random/structure.dm:367
     public obj_effect_spawner_random_structure_shipping_container_reefer()
     {
-        name = "random reefer container spawner";
+        name = Tt.obj_effect_spawner_random_structure_shipping_container_reefer.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:368
@@ -5993,7 +5994,7 @@ public partial class obj_effect_spawner_random_structure_shipping_container_gas 
     // tg: code/game/objects/effects/spawners/random/structure.dm:376
     public obj_effect_spawner_random_structure_shipping_container_gas()
     {
-        name = "random gas cistern spawner";
+        name = Tt.obj_effect_spawner_random_structure_shipping_container_gas.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:377
@@ -6011,7 +6012,7 @@ public partial class obj_effect_spawner_random_structure_syndicate : obj_effect_
     // tg: code/game/objects/effects/spawners/random/structure.dm:329
     public obj_effect_spawner_random_structure_syndicate()
     {
-        name = "random syndicate shipping container spawner";
+        name = Tt.obj_effect_spawner_random_structure_syndicate.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/structure.dm:330
@@ -6029,7 +6030,7 @@ public partial class obj_effect_spawner_random_techstorage : obj_effect_spawner_
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:3
     public obj_effect_spawner_random_techstorage()
     {
-        name = "generic circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage.Text;
         icon_state = "circuit";
         spawn_loot_split = 1;
         spawn_all_loot = 1;
@@ -6043,7 +6044,7 @@ public partial class obj_effect_spawner_random_techstorage_data_disk : obj_effec
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:9
     public obj_effect_spawner_random_techstorage_data_disk()
     {
-        name = "data disk spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_data_disk.Text;
         icon_state = "disk";
         spawn_all_loot = 0;
     }
@@ -6063,7 +6064,7 @@ public partial class obj_effect_spawner_random_techstorage_arcade_boards : obj_e
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:18
     public obj_effect_spawner_random_techstorage_arcade_boards()
     {
-        name = "arcade board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_arcade_boards.Text;
         spawn_all_loot = 0;
         spawn_loot_count = 1;
     }
@@ -6083,7 +6084,7 @@ public partial class obj_effect_spawner_random_techstorage_custom_shuttle : obj_
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:28
     public obj_effect_spawner_random_techstorage_custom_shuttle()
     {
-        name = "custom shuttle circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_custom_shuttle.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:29
@@ -6101,7 +6102,7 @@ public partial class obj_effect_spawner_random_techstorage_service_all : obj_eff
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:41
     public obj_effect_spawner_random_techstorage_service_all()
     {
-        name = "service circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_service_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:42
@@ -6119,7 +6120,7 @@ public partial class obj_effect_spawner_random_techstorage_rnd_all : obj_effect_
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:64
     public obj_effect_spawner_random_techstorage_rnd_all()
     {
-        name = "RnD circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_rnd_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:65
@@ -6137,7 +6138,7 @@ public partial class obj_effect_spawner_random_techstorage_security_all : obj_ef
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:79
     public obj_effect_spawner_random_techstorage_security_all()
     {
-        name = "security circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_security_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:80
@@ -6155,7 +6156,7 @@ public partial class obj_effect_spawner_random_techstorage_engineering_all : obj
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:87
     public obj_effect_spawner_random_techstorage_engineering_all()
     {
-        name = "engineering circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_engineering_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:88
@@ -6173,7 +6174,7 @@ public partial class obj_effect_spawner_random_techstorage_tcomms_all : obj_effe
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:95
     public obj_effect_spawner_random_techstorage_tcomms_all()
     {
-        name = "tcomms circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_tcomms_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:96
@@ -6191,7 +6192,7 @@ public partial class obj_effect_spawner_random_techstorage_medical_all : obj_eff
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:109
     public obj_effect_spawner_random_techstorage_medical_all()
     {
-        name = "medical circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_medical_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:110
@@ -6209,7 +6210,7 @@ public partial class obj_effect_spawner_random_techstorage_ai_all : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:119
     public obj_effect_spawner_random_techstorage_ai_all()
     {
-        name = "secure AI circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_ai_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:120
@@ -6227,7 +6228,7 @@ public partial class obj_effect_spawner_random_techstorage_command_all : obj_eff
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:128
     public obj_effect_spawner_random_techstorage_command_all()
     {
-        name = "secure command circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_command_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:129
@@ -6245,7 +6246,7 @@ public partial class obj_effect_spawner_random_techstorage_rnd_secure_all : obj_
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:137
     public obj_effect_spawner_random_techstorage_rnd_secure_all()
     {
-        name = "secure RnD circuit board spawner";
+        name = Tt.obj_effect_spawner_random_techstorage_rnd_secure_all.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/techstorage.dm:138
@@ -6263,8 +6264,8 @@ public partial class obj_effect_spawner_random_trash : obj_effect_spawner_random
     // tg: code/game/objects/effects/spawners/random/trash.dm:2
     public obj_effect_spawner_random_trash()
     {
-        name = "trash spawner";
-        desc = "Ewwwwwww gross.";
+        name = Tt.obj_effect_spawner_random_trash.Text;
+        desc = Tt.obj_effect_spawner_random_trash__desc.Text;
         icon_state = "trash";
     }
 }
@@ -6276,7 +6277,7 @@ public partial class obj_effect_spawner_random_trash_garbage : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/random/trash.dm:7
     public obj_effect_spawner_random_trash_garbage()
     {
-        name = "garbage spawner";
+        name = Tt.obj_effect_spawner_random_trash_garbage.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/trash.dm:8
@@ -6294,7 +6295,7 @@ public partial class obj_effect_spawner_random_trash_deluxe_garbage
     // tg: code/game/objects/effects/spawners/random/trash.dm:38
     public obj_effect_spawner_random_trash_deluxe_garbage()
     {
-        name = "fancy deluxe garbage spawner";
+        name = Tt.obj_effect_spawner_random_trash_deluxe_garbage.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/trash.dm:39
@@ -6312,7 +6313,7 @@ public partial class obj_effect_spawner_random_trash_cigpack : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/random/trash.dm:72
     public obj_effect_spawner_random_trash_cigpack()
     {
-        name = "empty cigarette pack spawner";
+        name = Tt.obj_effect_spawner_random_trash_cigpack.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/trash.dm:73
@@ -6330,7 +6331,7 @@ public partial class obj_effect_spawner_random_trash_cigbutt : obj_effect_spawne
     // tg: code/game/objects/effects/spawners/random/trash.dm:95
     public obj_effect_spawner_random_trash_cigbutt()
     {
-        name = "cigarette butt spawner";
+        name = Tt.obj_effect_spawner_random_trash_cigbutt.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/trash.dm:96
@@ -6348,7 +6349,7 @@ public partial class obj_effect_spawner_random_trash_food_packaging : obj_effect
     // tg: code/game/objects/effects/spawners/random/trash.dm:106
     public obj_effect_spawner_random_trash_food_packaging()
     {
-        name = "empty food packaging spawner";
+        name = Tt.obj_effect_spawner_random_trash_food_packaging.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/trash.dm:107
@@ -6366,7 +6367,7 @@ public partial class obj_effect_spawner_random_trash_botanical_waste : obj_effec
     // tg: code/game/objects/effects/spawners/random/trash.dm:158
     public obj_effect_spawner_random_trash_botanical_waste()
     {
-        name = "botanical waste spawner";
+        name = Tt.obj_effect_spawner_random_trash_botanical_waste.Text;
         icon_state = "peel";
     }
 
@@ -6385,7 +6386,7 @@ public partial class obj_effect_spawner_random_trash_grille_or_waste : obj_effec
     // tg: code/game/objects/effects/spawners/random/trash.dm:167
     public obj_effect_spawner_random_trash_grille_or_waste()
     {
-        name = "grille or waste spawner";
+        name = Tt.obj_effect_spawner_random_trash_grille_or_waste.Text;
         icon_state = "grille";
     }
 
@@ -6404,7 +6405,7 @@ public partial class obj_effect_spawner_random_trash_hobo_squat : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/trash.dm:178
     public obj_effect_spawner_random_trash_hobo_squat()
     {
-        name = "hobo squat spawner";
+        name = Tt.obj_effect_spawner_random_trash_hobo_squat.Text;
         icon_state = "dirty_mattress";
         spawn_all_loot = 1;
     }
@@ -6424,7 +6425,7 @@ public partial class obj_effect_spawner_random_trash_moisture_trap : obj_effect_
     // tg: code/game/objects/effects/spawners/random/trash.dm:188
     public obj_effect_spawner_random_trash_moisture_trap()
     {
-        name = "moisture trap spawner";
+        name = Tt.obj_effect_spawner_random_trash_moisture_trap.Text;
         icon_state = "moisture_trap";
         spawn_all_loot = 1;
     }
@@ -6444,7 +6445,7 @@ public partial class obj_effect_spawner_random_trash_mess : obj_effect_spawner_r
     // tg: code/game/objects/effects/spawners/random/trash.dm:197
     public obj_effect_spawner_random_trash_mess()
     {
-        name = "gross decal spawner";
+        name = Tt.obj_effect_spawner_random_trash_mess.Text;
         icon_state = "vomit";
     }
 
@@ -6463,7 +6464,7 @@ public partial class obj_effect_spawner_random_trash_grime
     // tg: code/game/objects/effects/spawners/random/trash.dm:213
     public obj_effect_spawner_random_trash_grime()
     {
-        name = "trash and grime spawner";
+        name = Tt.obj_effect_spawner_random_trash_grime.Text;
         spawn_loot_count = 5;
         spawn_scatter_radius = 2;
     }
@@ -6483,7 +6484,7 @@ public partial class obj_effect_spawner_random_trash_moisture
     // tg: code/game/objects/effects/spawners/random/trash.dm:233
     public obj_effect_spawner_random_trash_moisture()
     {
-        name = "water hazard spawner";
+        name = Tt.obj_effect_spawner_random_trash_moisture.Text;
         icon_state = "caution";
         spawn_loot_count = 2;
         spawn_scatter_radius = 1;
@@ -6508,7 +6509,7 @@ public partial class obj_effect_spawner_random_trash_graffiti
     // tg: code/game/objects/effects/spawners/random/trash.dm:266
     public obj_effect_spawner_random_trash_graffiti()
     {
-        name = "random graffiti spawner";
+        name = Tt.obj_effect_spawner_random_trash_graffiti.Text;
         icon_state = "rune";
         color = "#FFFFFF";
     }
@@ -6529,7 +6530,7 @@ public partial class obj_effect_spawner_random_trash_mopbucket : obj_effect_spaw
     // tg: code/game/objects/effects/spawners/random/trash.dm:301
     public obj_effect_spawner_random_trash_mopbucket()
     {
-        name = "mop bucket spawner";
+        name = Tt.obj_effect_spawner_random_trash_mopbucket.Text;
         icon_state = "mopbucket";
         spawn_loot_count = 2;
         spawn_loot_double = 0;
@@ -6550,7 +6551,7 @@ public partial class obj_effect_spawner_random_trash_caution_sign : obj_effect_s
     // tg: code/game/objects/effects/spawners/random/trash.dm:314
     public obj_effect_spawner_random_trash_caution_sign()
     {
-        name = "caution sign spawner";
+        name = Tt.obj_effect_spawner_random_trash_caution_sign.Text;
         icon_state = "caution";
     }
 
@@ -6569,7 +6570,7 @@ public partial class obj_effect_spawner_random_trash_bucket : obj_effect_spawner
     // tg: code/game/objects/effects/spawners/random/trash.dm:325
     public obj_effect_spawner_random_trash_bucket()
     {
-        name = "bucket spawner";
+        name = Tt.obj_effect_spawner_random_trash_bucket.Text;
         icon_state = "caution";
     }
 
@@ -6588,7 +6589,7 @@ public partial class obj_effect_spawner_random_trash_soap : obj_effect_spawner_r
     // tg: code/game/objects/effects/spawners/random/trash.dm:333
     public obj_effect_spawner_random_trash_soap()
     {
-        name = "soap spawner";
+        name = Tt.obj_effect_spawner_random_trash_soap.Text;
         icon_state = "soap";
     }
 
@@ -6607,7 +6608,7 @@ public partial class obj_effect_spawner_random_trash_box : obj_effect_spawner_ra
     // tg: code/game/objects/effects/spawners/random/trash.dm:346
     public obj_effect_spawner_random_trash_box()
     {
-        name = "box spawner";
+        name = Tt.obj_effect_spawner_random_trash_box.Text;
         icon_state = "box";
     }
 
@@ -6626,7 +6627,7 @@ public partial class obj_effect_spawner_random_trash_bin : obj_effect_spawner_ra
     // tg: code/game/objects/effects/spawners/random/trash.dm:355
     public obj_effect_spawner_random_trash_bin()
     {
-        name = "trashbin spawner";
+        name = Tt.obj_effect_spawner_random_trash_bin.Text;
         icon_state = "trash_bin";
     }
 
@@ -6645,7 +6646,7 @@ public partial class obj_effect_spawner_random_trash_janitor_supplies : obj_effe
     // tg: code/game/objects/effects/spawners/random/trash.dm:367
     public obj_effect_spawner_random_trash_janitor_supplies()
     {
-        name = "janitor supplies spawner";
+        name = Tt.obj_effect_spawner_random_trash_janitor_supplies.Text;
         icon_state = "box_small";
     }
 
@@ -6664,7 +6665,7 @@ public partial class obj_effect_spawner_random_trash_bacteria : obj_effect_spawn
     // tg: code/game/objects/effects/spawners/random/trash.dm:377
     public obj_effect_spawner_random_trash_bacteria()
     {
-        name = "moldy food spawner";
+        name = Tt.obj_effect_spawner_random_trash_bacteria.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/trash.dm:378
@@ -6684,7 +6685,7 @@ public partial class obj_effect_spawner_random_trash_crushed_can
     // tg: code/game/objects/effects/spawners/random/trash.dm:384
     public obj_effect_spawner_random_trash_crushed_can()
     {
-        name = "crushed can spawner";
+        name = Tt.obj_effect_spawner_random_trash_crushed_can.Text;
         icon_state = "crushed_can";
     }
 
@@ -6704,7 +6705,7 @@ public partial class obj_effect_spawner_random_trash_ghetto_containers : obj_eff
     // tg: code/game/objects/effects/spawners/random/trash.dm:403
     public obj_effect_spawner_random_trash_ghetto_containers()
     {
-        name = "ghetto container spawner";
+        name = Tt.obj_effect_spawner_random_trash_ghetto_containers.Text;
     }
 
     // tg: code/game/objects/effects/spawners/random/trash.dm:404
@@ -6722,8 +6723,8 @@ public partial class obj_effect_spawner_random_frog : obj_effect_spawner_random
     // tg: code/game/objects/effects/spawners/random/trash.dm:256
     public obj_effect_spawner_random_frog()
     {
-        name = "random frog";
-        desc = "Spawns a frog, or sometimes a RARE frog.";
+        name = Tt.obj_effect_spawner_random_frog.Text;
+        desc = Tt.obj_effect_spawner_random_frog__desc.Text;
         icon = Dm.resource("icons/mob/simple/animal.dmi");
         icon_state = "frog";
     }
@@ -6745,8 +6746,8 @@ public partial class obj_effect_spawner_random_vending
     // tg: code/game/objects/effects/spawners/random/vending.dm:2
     public obj_effect_spawner_random_vending()
     {
-        name = "machinery spawner";
-        desc = "Randomized electronics for extra fun.";
+        name = Tt.obj_effect_spawner_random_vending.Text;
+        desc = Tt.obj_effect_spawner_random_vending__desc.Text;
     }
 }
 
@@ -6757,8 +6758,8 @@ public partial class obj_effect_spawner_random_vending_snackvend
     // tg: code/game/objects/effects/spawners/random/vending.dm:15
     public obj_effect_spawner_random_vending_snackvend()
     {
-        name = "spawn random snack vending machine";
-        desc = "Automagically transforms into a random snack vendor. If you see this while in a shift, please create a bug report.";
+        name = Tt.obj_effect_spawner_random_vending_snackvend.Text;
+        desc = Tt.obj_effect_spawner_random_vending_snackvend__desc.Text;
         icon_state = "snack";
         loot_type_path = typeof(obj_machinery_vending_snack);
     }
@@ -6778,8 +6779,8 @@ public partial class obj_effect_spawner_random_vending_colavend : obj_effect_spa
     // tg: code/game/objects/effects/spawners/random/vending.dm:27
     public obj_effect_spawner_random_vending_colavend()
     {
-        name = "spawn random cola vending machine";
-        desc = "Automagically transforms into a random cola vendor. If you see this while in a shift, please create a bug report.";
+        name = Tt.obj_effect_spawner_random_vending_colavend.Text;
+        desc = Tt.obj_effect_spawner_random_vending_colavend__desc.Text;
         icon_state = "cola";
         loot_type_path = typeof(obj_machinery_vending_cola);
     }
@@ -6821,7 +6822,7 @@ public partial class obj_effect_spawner_random_special_lighter : obj_effect_spaw
     // tg: code/game/objects/items/lighter.dm:392
     public obj_effect_spawner_random_special_lighter()
     {
-        name = "special lighter spawner";
+        name = Tt.obj_effect_spawner_random_special_lighter.Text;
         icon_state = "lighter";
     }
 
@@ -6885,8 +6886,8 @@ public partial class obj_effect_spawner_random_heretic_gateway : obj_effect_spaw
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:2
     public obj_effect_spawner_random_heretic_gateway()
     {
-        name = "random heretic keycard spawn";
-        desc = "Spawns a random keycard, but probably trash.";
+        name = Tt.obj_effect_spawner_random_heretic_gateway.Text;
+        desc = Tt.obj_effect_spawner_random_heretic_gateway__desc.Text;
     }
 
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:4
@@ -6904,8 +6905,8 @@ public partial class obj_effect_spawner_random_heretic_gateway_low : obj_effect_
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:13
     public obj_effect_spawner_random_heretic_gateway_low()
     {
-        name = "random heretic keycard spawn";
-        desc = "Spawns a random keycard, but definitely just trash.";
+        name = Tt.obj_effect_spawner_random_heretic_gateway_low.Text;
+        desc = Tt.obj_effect_spawner_random_heretic_gateway_low__desc.Text;
     }
 
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:15
@@ -6923,7 +6924,7 @@ public partial class obj_effect_spawner_random_big_anomaly : obj_effect_spawner_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:3
     public obj_effect_spawner_random_big_anomaly()
     {
-        name = "big anomaly spawner";
+        name = Tt.obj_effect_spawner_random_big_anomaly.Text;
         icon_state = "big_anomaly";
     }
 
@@ -6944,7 +6945,7 @@ public partial class obj_effect_spawner_random_environmentally_safe_anomaly
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:14
     public obj_effect_spawner_random_environmentally_safe_anomaly()
     {
-        name = "safe anomaly spawner";
+        name = Tt.obj_effect_spawner_random_environmentally_safe_anomaly.Text;
         icon_state = "anomaly";
     }
 
@@ -6963,7 +6964,7 @@ public partial class obj_effect_spawner_random_environmentally_safe_anomaly_bios
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:33
     public obj_effect_spawner_random_environmentally_safe_anomaly_bioscramblerless()
     {
-        name = "safe anomaly spawner without bioscramblers";
+        name = Tt.obj_effect_spawner_random_environmentally_safe_anomaly_bioscramblerless.Text;
     }
 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:34
@@ -6981,7 +6982,7 @@ public partial class obj_effect_spawner_random_environmentally_safe_anomaly_immo
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:41
     public obj_effect_spawner_random_environmentally_safe_anomaly_immobile()
     {
-        name = "stationary safe anomaly spawner";
+        name = Tt.obj_effect_spawner_random_environmentally_safe_anomaly_immobile.Text;
         icon_state = "anomaly_stationary";
         anchor_anomaly = 1;
     }
@@ -6994,8 +6995,8 @@ public partial class obj_effect_spawner_random_junk_shell : obj_effect_spawner_r
     // tg: code/modules/projectiles/ammunition/ballistic/junk.dm:14
     public obj_effect_spawner_random_junk_shell()
     {
-        name = "junk shell spawner";
-        desc = "Bullet. Bullet Bullet.";
+        name = Tt.obj_effect_spawner_random_junk_shell.Text;
+        desc = Tt.obj_effect_spawner_random_junk_shell__desc.Text;
         icon_state = "junkround";
     }
 
@@ -7014,7 +7015,7 @@ public partial class obj_effect_spawner_random_gizmo : obj_effect_spawner_random
     // tg: code/modules/research/gizmo/gizmo_spawner.dm:2
     public obj_effect_spawner_random_gizmo()
     {
-        name = "gizmo spawner";
+        name = Tt.obj_effect_spawner_random_gizmo.Text;
         icon_state = "gizmo";
     }
 
@@ -7033,7 +7034,7 @@ public partial class obj_effect_spawner_round_default_module
     // tg: code/game/objects/items/AI_modules/_AI_modules.dm:240
     public obj_effect_spawner_round_default_module()
     {
-        name = "ai default lawset spawner";
+        name = Tt.obj_effect_spawner_round_default_module.Text;
         icon = Dm.resource("icons/hud/screen_gen.dmi");
         icon_state = "x2";
         color = "#00FF00";
@@ -7049,8 +7050,8 @@ public partial class obj_effect_spawner_abandoned_crate
     // tg: code/game/objects/structures/crates_lockers/crates/abandoned_crates/abandoned_crates_loot.dm:7
     public obj_effect_spawner_abandoned_crate()
     {
-        name = "abandoned crate loot spawner";
-        desc = "i feel lucky";
+        name = Tt.obj_effect_spawner_abandoned_crate.Text;
+        desc = Tt.obj_effect_spawner_abandoned_crate__desc.Text;
     }
 }
 
@@ -7280,7 +7281,7 @@ public partial class obj_effect_spawner_xmastree
     // tg: code/modules/events/holiday/xmas.dm:47
     public obj_effect_spawner_xmastree()
     {
-        name = "christmas tree spawner";
+        name = Tt.obj_effect_spawner_xmastree.Text;
         icon = Dm.resource("icons/effects/landmarks_static.dmi");
         icon_state = "x2";
         layer = 5;
@@ -7295,7 +7296,7 @@ public partial class obj_effect_spawner_xmastree_rdrod : obj_effect_spawner_xmas
     // tg: code/modules/events/holiday/xmas.dm:66
     public obj_effect_spawner_xmastree_rdrod()
     {
-        name = "festivus pole spawner";
+        name = Tt.obj_effect_spawner_xmastree_rdrod.Text;
         festive_tree = typeof(obj_structure_festivus);
         christmas_tree = null;
     }
@@ -7312,7 +7313,7 @@ public partial class obj_effect_spawner_surgery_tray
     // tg: code/modules/surgery/surgery_tray.dm:229
     public obj_effect_spawner_surgery_tray()
     {
-        name = "surgery tray spawner";
+        name = Tt.obj_effect_spawner_surgery_tray.Text;
         icon = Dm.resource("icons/obj/medical/medicart.dmi");
         icon_state = "tray";
     }
@@ -7325,7 +7326,7 @@ public partial class obj_effect_spawner_surgery_tray_full : obj_effect_spawner_s
     // tg: code/modules/surgery/surgery_tray.dm:247
     public obj_effect_spawner_surgery_tray_full()
     {
-        name = "full surgery tray spawner";
+        name = Tt.obj_effect_spawner_surgery_tray_full.Text;
         icon_state = "tray";
         tray_to_spawn = typeof(obj_item_surgery_tray_full);
         rare_toolbox_replacement = typeof(obj_item_storage_toolbox_medical_full);
@@ -7339,7 +7340,7 @@ public partial class obj_effect_spawner_surgery_tray_full_deployed : obj_effect_
     // tg: code/modules/surgery/surgery_tray.dm:253
     public obj_effect_spawner_surgery_tray_full_deployed()
     {
-        name = "full deployed tray spawner";
+        name = Tt.obj_effect_spawner_surgery_tray_full_deployed.Text;
         icon_state = "medicart";
         tray_to_spawn = typeof(obj_item_surgery_tray_full);
     }
@@ -7352,7 +7353,7 @@ public partial class obj_effect_spawner_surgery_tray_full_morgue : obj_effect_sp
     // tg: code/modules/surgery/surgery_tray.dm:258
     public obj_effect_spawner_surgery_tray_full_morgue()
     {
-        name = "full autopsy tray spawner";
+        name = Tt.obj_effect_spawner_surgery_tray_full_morgue.Text;
         icon_state = "tray";
         tray_to_spawn = typeof(obj_item_surgery_tray_full_morgue);
         rare_toolbox_replacement = typeof(obj_item_storage_toolbox_medical_coroner);
@@ -7367,7 +7368,7 @@ public partial class obj_effect_spawner_surgery_tray_full_morgue_deployed : obj_
     // tg: code/modules/surgery/surgery_tray.dm:265
     public obj_effect_spawner_surgery_tray_full_morgue_deployed()
     {
-        name = "full deployed autopsy tray spawner";
+        name = Tt.obj_effect_spawner_surgery_tray_full_morgue_deployed.Text;
         icon_state = "medicart";
         tray_to_spawn = typeof(obj_item_surgery_tray_full_morgue_deployed);
     }

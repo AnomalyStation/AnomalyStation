@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_turf_closed;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,8 +30,8 @@ public partial class turf_closed_wall
     // tg: code/game/turfs/closed/walls.dm:2
     public turf_closed_wall()
     {
-        name = "wall";
-        desc = "A huge chunk of iron used to separate rooms.";
+        name = Tt.turf_closed_wall.Text;
+        desc = Tt.turf_closed_wall__desc.Text;
         icon = Dm.resource("icons/turf/walls/wall.dmi");
         icon_state = "wall-0";
         base_icon_state = "wall";
@@ -54,7 +55,7 @@ public partial class turf_closed_wall_smooth : turf_closed_wall
     // tg: code/__HELPERS/icon_smoothing.dm:474
     public turf_closed_wall_smooth()
     {
-        name = "smooth wall";
+        name = Tt.turf_closed_wall_smooth.Text;
         icon = Dm.resource("icons/turf/smooth_wall.dmi");
         icon_state = "smooth_wall-0";
         base_icon_state = "smooth_wall";
@@ -71,7 +72,7 @@ public partial class turf_closed_wall_bathhouse : turf_closed_wall
     // tg: code/game/area/areas/ruins/icemoon.dm:15
     public turf_closed_wall_bathhouse()
     {
-        desc = "It's cool to the touch, pleasantly so.";
+        desc = Tt.turf_closed_wall_bathhouse__desc.Text;
         icon = Dm.resource("icons/turf/shuttleold.dmi");
         icon_state = "block";
         base_icon_state = "block";
@@ -102,8 +103,8 @@ public partial class turf_closed_wall_concrete
     // tg: code/game/turfs/closed/wall/concrete_walls.dm:2
     public turf_closed_wall_concrete()
     {
-        name = "concrete wall";
-        desc = "A thick wall made of concrete, poured around steel supports.";
+        name = Tt.turf_closed_wall_concrete.Text;
+        desc = Tt.turf_closed_wall_concrete__desc.Text;
         icon = Dm.resource("icons/turf/walls/concrete.dmi");
         icon_state = "concrete-0";
         base_icon_state = "concrete";
@@ -128,8 +129,8 @@ public partial class turf_closed_wall_concrete_reinforced
     // tg: code/game/turfs/closed/wall/concrete_walls.dm:98
     public turf_closed_wall_concrete_reinforced()
     {
-        name = "hexacrete wall";
-        desc = "A thick wall made of steel-reinforced hexacrete. Sturdier than a normal concrete wall.";
+        name = Tt.turf_closed_wall_concrete_reinforced.Text;
+        desc = Tt.turf_closed_wall_concrete_reinforced__desc.Text;
         icon = Dm.resource("icons/turf/walls/hexacrete.dmi");
         icon_state = "hexacrete-0";
         base_icon_state = "hexacrete";
@@ -149,8 +150,8 @@ public partial class turf_closed_wall_material
     // tg: code/game/turfs/closed/wall/material_walls.dm:2
     public turf_closed_wall_material()
     {
-        name = "wall";
-        desc = "A huge chunk of material used to separate rooms.";
+        name = Tt.turf_closed_wall_material.Text;
+        desc = Tt.turf_closed_wall_material__desc.Text;
         icon = Dm.resource("icons/turf/walls/material_wall.dmi");
         icon_state = "material_wall-0";
         base_icon_state = "material_wall";
@@ -170,7 +171,7 @@ public partial class turf_closed_wall_material_meat
     // tg: code/game/turfs/closed/wall/misc_walls.dm:116
     public turf_closed_wall_material_meat()
     {
-        name = "living wall";
+        name = Tt.turf_closed_wall_material_meat.Text;
         baseturfs = typeof(turf_open_floor_material_meat);
         girder_type = null;
         material_flags = 11;
@@ -195,8 +196,8 @@ public partial class turf_closed_wall_mineral
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:2
     public turf_closed_wall_mineral()
     {
-        name = "mineral wall";
-        desc = "This shouldn't exist";
+        name = Tt.turf_closed_wall_mineral.Text;
+        desc = Tt.turf_closed_wall_mineral__desc.Text;
         icon_state = "";
         abstract_type = typeof(turf_closed_wall_mineral);
         smoothing_flags = 1;
@@ -214,8 +215,8 @@ public partial class turf_closed_wall_mineral_gold : turf_closed_wall_mineral
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:13
     public turf_closed_wall_mineral_gold()
     {
-        name = "gold wall";
-        desc = "A wall with gold plating. Swag!";
+        name = Tt.turf_closed_wall_mineral_gold.Text;
+        desc = Tt.turf_closed_wall_mineral_gold__desc.Text;
         icon = Dm.resource("icons/turf/walls/gold_wall.dmi");
         icon_state = "gold_wall-0";
         base_icon_state = "gold_wall";
@@ -242,8 +243,8 @@ public partial class turf_closed_wall_mineral_silver : turf_closed_wall_mineral
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:27
     public turf_closed_wall_mineral_silver()
     {
-        name = "silver wall";
-        desc = "A wall with silver plating. Shiny!";
+        name = Tt.turf_closed_wall_mineral_silver.Text;
+        desc = Tt.turf_closed_wall_mineral_silver__desc.Text;
         icon = Dm.resource("icons/turf/walls/silver_wall.dmi");
         icon_state = "silver_wall-0";
         base_icon_state = "silver_wall";
@@ -269,8 +270,8 @@ public partial class turf_closed_wall_mineral_diamond
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:40
     public turf_closed_wall_mineral_diamond()
     {
-        name = "diamond wall";
-        desc = "A wall with diamond plating. You monster.";
+        name = Tt.turf_closed_wall_mineral_diamond.Text;
+        desc = Tt.turf_closed_wall_mineral_diamond__desc.Text;
         icon = Dm.resource("icons/turf/walls/diamond_wall.dmi");
         icon_state = "diamond_wall-0";
         base_icon_state = "diamond_wall";
@@ -299,8 +300,8 @@ public partial class turf_closed_wall_mineral_bananium : turf_closed_wall_minera
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:59
     public turf_closed_wall_mineral_bananium()
     {
-        name = "bananium wall";
-        desc = "A wall with bananium plating. Honk!";
+        name = Tt.turf_closed_wall_mineral_bananium.Text;
+        desc = Tt.turf_closed_wall_mineral_bananium__desc.Text;
         icon = Dm.resource("icons/turf/walls/bananium_wall.dmi");
         icon_state = "bananium_wall-0";
         base_icon_state = "bananium_wall";
@@ -327,8 +328,8 @@ public partial class turf_closed_wall_mineral_sandstone : turf_closed_wall_miner
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:73
     public turf_closed_wall_mineral_sandstone()
     {
-        name = "sandstone wall";
-        desc = "A wall with sandstone plating. Rough.";
+        name = Tt.turf_closed_wall_mineral_sandstone.Text;
+        desc = Tt.turf_closed_wall_mineral_sandstone__desc.Text;
         icon = Dm.resource("icons/turf/walls/sandstone_wall.dmi");
         icon_state = "sandstone_wall-0";
         base_icon_state = "sandstone_wall";
@@ -360,8 +361,8 @@ public partial class turf_closed_wall_mineral_uranium
     public turf_closed_wall_mineral_uranium()
     {
         article = "a";
-        name = "uranium wall";
-        desc = "A wall with uranium plating. This is probably a bad idea.";
+        name = Tt.turf_closed_wall_mineral_uranium.Text;
+        desc = Tt.turf_closed_wall_mineral_uranium__desc.Text;
         icon = Dm.resource("icons/turf/walls/uranium_wall.dmi");
         icon_state = "uranium_wall-0";
         base_icon_state = "uranium_wall";
@@ -388,8 +389,8 @@ public partial class turf_closed_wall_mineral_plasma : turf_closed_wall_mineral
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:146
     public turf_closed_wall_mineral_plasma()
     {
-        name = "plasma wall";
-        desc = "A wall with plasma plating. This is definitely a bad idea.";
+        name = Tt.turf_closed_wall_mineral_plasma.Text;
+        desc = Tt.turf_closed_wall_mineral_plasma__desc.Text;
         icon = Dm.resource("icons/turf/walls/plasma_wall.dmi");
         icon_state = "plasma_wall-0";
         base_icon_state = "plasma_wall";
@@ -417,8 +418,8 @@ public partial class turf_closed_wall_mineral_wood
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:161
     public turf_closed_wall_mineral_wood()
     {
-        name = "wooden wall";
-        desc = "A wall with wooden plating. Stiff.";
+        name = Tt.turf_closed_wall_mineral_wood.Text;
+        desc = Tt.turf_closed_wall_mineral_wood__desc.Text;
         icon = Dm.resource("icons/turf/walls/wood_wall.dmi");
         icon_state = "wood_wall-0";
         base_icon_state = "wood_wall";
@@ -447,7 +448,7 @@ public partial class turf_closed_wall_mineral_wood_nonmetal : turf_closed_wall_m
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:193
     public turf_closed_wall_mineral_wood_nonmetal()
     {
-        desc = "A solidly wooden wall. It's a bit weaker than a wall made with metal.";
+        desc = Tt.turf_closed_wall_mineral_wood_nonmetal__desc.Text;
         girder_type = typeof(obj_structure_barricade_wooden);
         hardness = 67;
         sheet_amount = 5;
@@ -462,8 +463,8 @@ public partial class turf_closed_wall_mineral_bamboo : turf_closed_wall_mineral
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:200
     public turf_closed_wall_mineral_bamboo()
     {
-        name = "bamboo wall";
-        desc = "A wall with a bamboo finish.";
+        name = Tt.turf_closed_wall_mineral_bamboo.Text;
+        desc = Tt.turf_closed_wall_mineral_bamboo__desc.Text;
         icon = Dm.resource("icons/turf/walls/bamboo_wall.dmi");
         icon_state = "bamboo_wall-0";
         base_icon_state = "bamboo_wall";
@@ -483,8 +484,8 @@ public partial class turf_closed_wall_mineral_iron : turf_closed_wall_mineral
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:213
     public turf_closed_wall_mineral_iron()
     {
-        name = "rough iron wall";
-        desc = "A wall with rough iron plating.";
+        name = Tt.turf_closed_wall_mineral_iron.Text;
+        desc = Tt.turf_closed_wall_mineral_iron__desc.Text;
         icon = Dm.resource("icons/turf/walls/iron_wall.dmi");
         icon_state = "iron_wall-0";
         base_icon_state = "iron_wall";
@@ -512,8 +513,8 @@ public partial class turf_closed_wall_mineral_snow
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:228
     public turf_closed_wall_mineral_snow()
     {
-        name = "packed snow wall";
-        desc = "A wall made of densely packed snow blocks.";
+        name = Tt.turf_closed_wall_mineral_snow.Text;
+        desc = Tt.turf_closed_wall_mineral_snow__desc.Text;
         icon = Dm.resource("icons/turf/walls/snow_wall.dmi");
         icon_state = "snow_wall-0";
         base_icon_state = "snow_wall";
@@ -544,8 +545,8 @@ public partial class turf_closed_wall_mineral_abductor : turf_closed_wall_minera
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:249
     public turf_closed_wall_mineral_abductor()
     {
-        name = "alien wall";
-        desc = "A wall with alien alloy plating.";
+        name = Tt.turf_closed_wall_mineral_abductor.Text;
+        desc = Tt.turf_closed_wall_mineral_abductor__desc.Text;
         icon = Dm.resource("icons/turf/walls/abductor_wall.dmi");
         icon_state = "abductor_wall-0";
         base_icon_state = "abductor_wall";
@@ -574,8 +575,8 @@ public partial class turf_closed_wall_mineral_titanium
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:267
     public turf_closed_wall_mineral_titanium()
     {
-        name = "wall";
-        desc = "A light-weight titanium wall used in shuttles.";
+        name = Tt.turf_closed_wall_mineral_titanium.Text;
+        desc = Tt.turf_closed_wall_mineral_titanium__desc.Text;
         icon = Dm.resource("icons/turf/walls/shuttle_wall.dmi");
         icon_state = "shuttle_wall-0";
         base_icon_state = "shuttle_wall";
@@ -641,8 +642,8 @@ public partial class turf_closed_wall_mineral_plastitanium
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:316
     public turf_closed_wall_mineral_plastitanium()
     {
-        name = "wall";
-        desc = "A durable wall made of an alloy of plasma and titanium.";
+        name = Tt.turf_closed_wall_mineral_plastitanium.Text;
+        desc = Tt.turf_closed_wall_mineral_plastitanium__desc.Text;
         icon = Dm.resource("icons/turf/walls/plastitanium_wall.dmi");
         icon_state = "plastitanium_wall-0";
         base_icon_state = "plastitanium_wall";
@@ -682,8 +683,8 @@ public partial class turf_closed_wall_mineral_plastitanium_darkpod : turf_closed
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:335
     public turf_closed_wall_mineral_plastitanium_darkpod()
     {
-        name = "dark pod wall";
-        desc = "An easily-compressible wall used for temporary shelter.";
+        name = Tt.turf_closed_wall_mineral_plastitanium_darkpod.Text;
+        desc = Tt.turf_closed_wall_mineral_plastitanium_darkpod__desc.Text;
         sheet_type = typeof(obj_item_stack_wall_filling_plastitanium_pod);
         sheet_amount = 1;
         icon = Dm.resource("icons/turf/walls/dark_pod.dmi");
@@ -702,8 +703,8 @@ public partial class turf_closed_wall_mineral_plastitanium_redpod : turf_closed_
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:347
     public turf_closed_wall_mineral_plastitanium_redpod()
     {
-        name = "red pod wall";
-        desc = "An easily-compressible wall used for temporary shelter.";
+        name = Tt.turf_closed_wall_mineral_plastitanium_redpod.Text;
+        desc = Tt.turf_closed_wall_mineral_plastitanium_redpod__desc.Text;
         sheet_type = typeof(obj_item_stack_wall_filling_plastitanium_redpod);
         sheet_amount = 1;
         icon = Dm.resource("icons/turf/walls/red_pod.dmi");
@@ -722,8 +723,8 @@ public partial class turf_closed_wall_mineral_plastitanium_survival : turf_close
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:359
     public turf_closed_wall_mineral_plastitanium_survival()
     {
-        name = "pod wall";
-        desc = "An easily-compressible wall used for temporary shelter.";
+        name = Tt.turf_closed_wall_mineral_plastitanium_survival.Text;
+        desc = Tt.turf_closed_wall_mineral_plastitanium_survival__desc.Text;
         icon = Dm.resource("icons/turf/walls/survival_pod_walls.dmi");
         icon_state = "survival_pod_walls-0";
         base_icon_state = "survival_pod_walls";
@@ -807,8 +808,8 @@ public partial class turf_closed_wall_mineral_cult
     // tg: code/game/turfs/closed/wall/misc_walls.dm:2
     public turf_closed_wall_mineral_cult()
     {
-        name = "runed metal wall";
-        desc = "A cold metal wall engraved with indecipherable symbols. Studying them causes your head to pound.";
+        name = Tt.turf_closed_wall_mineral_cult.Text;
+        desc = Tt.turf_closed_wall_mineral_cult__desc.Text;
         icon = Dm.resource("icons/turf/walls/cult_wall.dmi");
         icon_state = "cult_wall-0";
         base_icon_state = "cult_wall";
@@ -828,8 +829,8 @@ public partial class turf_closed_wall_mineral_cult_artificer
     // tg: code/game/turfs/closed/wall/misc_walls.dm:22
     public turf_closed_wall_mineral_cult_artificer()
     {
-        name = "runed stone wall";
-        desc = "A cold stone wall engraved with indecipherable symbols. Studying them causes your head to pound.";
+        name = Tt.turf_closed_wall_mineral_cult_artificer.Text;
+        desc = Tt.turf_closed_wall_mineral_cult_artificer__desc.Text;
     }
 }
 
@@ -840,8 +841,8 @@ public partial class turf_closed_wall_mineral_bronze : turf_closed_wall_mineral
     // tg: code/game/turfs/closed/wall/misc_walls.dm:77
     public turf_closed_wall_mineral_bronze()
     {
-        name = "clockwork wall";
-        desc = "A huge chunk of bronze, decorated like gears and cogs.";
+        name = Tt.turf_closed_wall_mineral_bronze.Text;
+        desc = Tt.turf_closed_wall_mineral_bronze__desc.Text;
         icon = Dm.resource("icons/turf/walls/clockwork_wall.dmi");
         icon_state = "clockwork_wall-0";
         base_icon_state = "clockwork_wall";
@@ -863,7 +864,7 @@ public partial class turf_closed_wall_ice : turf_closed_wall
         icon = Dm.resource("icons/turf/walls/icedmetal_wall.dmi");
         icon_state = "icedmetal_wall-0";
         base_icon_state = "icedmetal_wall";
-        desc = "A wall covered in a thick sheet of ice.";
+        desc = Tt.turf_closed_wall_ice__desc.Text;
         turf_flags = 64;
         smoothing_flags = 1;
         canSmoothWith = null;
@@ -892,8 +893,8 @@ public partial class turf_closed_wall_r_wall
     // tg: code/game/turfs/closed/wall/reinf_walls.dm:2
     public turf_closed_wall_r_wall()
     {
-        name = "reinforced wall";
-        desc = "A huge chunk of reinforced metal used to separate rooms.";
+        name = Tt.turf_closed_wall_r_wall.Text;
+        desc = Tt.turf_closed_wall_r_wall__desc.Text;
         icon = Dm.resource("icons/turf/walls/reinforced_wall.dmi");
         icon_state = "reinforced_wall-0";
         base_icon_state = "reinforced_wall";
@@ -936,8 +937,8 @@ public partial class turf_closed_wall_r_wall_plastitanium : turf_closed_wall_r_w
     // tg: code/game/turfs/closed/wall/reinf_walls.dm:239
     public turf_closed_wall_r_wall_plastitanium()
     {
-        name = "wall";
-        desc = "An extra durable wall made of an alloy of plasma and titanium, reinforced with plasteel rods.";
+        name = Tt.turf_closed_wall_r_wall_plastitanium.Text;
+        desc = Tt.turf_closed_wall_r_wall_plastitanium__desc.Text;
         icon = Dm.resource("icons/turf/walls/plastitanium_wall.dmi");
         icon_state = "plastitanium_wall-0";
         base_icon_state = "plastitanium_wall";
@@ -990,8 +991,8 @@ public partial class turf_closed_wall_r_wall_plastitanium_syndicate
     // tg: code/game/turfs/closed/wall/reinf_walls.dm:263
     public turf_closed_wall_r_wall_plastitanium_syndicate()
     {
-        name = "hull";
-        desc = "The armored hull of an ominous looking ship.";
+        name = Tt.turf_closed_wall_r_wall_plastitanium_syndicate.Text;
+        desc = Tt.turf_closed_wall_r_wall_plastitanium_syndicate__desc.Text;
         explosive_resistance = 20;
     }
 }
@@ -1035,8 +1036,8 @@ public partial class turf_closed_wall_rock : turf_closed_wall
     // tg: code/game/turfs/closed/wall/misc_walls.dm:89
     public turf_closed_wall_rock()
     {
-        name = "reinforced rock";
-        desc = "It has metal struts that need to be welded away before it can be mined.";
+        name = Tt.turf_closed_wall_rock.Text;
+        desc = Tt.turf_closed_wall_rock__desc.Text;
         icon = Dm.resource("icons/turf/walls/reinforced_rock.dmi");
         icon_state = "porous_rock-0";
         base_icon_state = "porous_rock";
@@ -1055,8 +1056,8 @@ public partial class turf_closed_wall_rock_porous : turf_closed_wall_rock
     // tg: code/game/turfs/closed/wall/misc_walls.dm:101
     public turf_closed_wall_rock_porous()
     {
-        name = "reinforced porous rock";
-        desc = "This rock is filled with pockets of breathable air. It has metal struts to protect it from mining.";
+        name = Tt.turf_closed_wall_rock_porous.Text;
+        desc = Tt.turf_closed_wall_rock_porous__desc.Text;
         decon_type = typeof(turf_closed_mineral_asteroid_porous);
     }
 }
@@ -1068,7 +1069,7 @@ public partial class turf_closed_wall_space : turf_closed_wall
     // tg: code/game/turfs/closed/wall/misc_walls.dm:106
     public turf_closed_wall_space()
     {
-        name = "illusionist wall";
+        name = Tt.turf_closed_wall_space.Text;
         icon = Dm.resource("icons/turf/space.dmi");
         icon_state = "space";
         plane = -21;
@@ -1086,8 +1087,8 @@ public partial class turf_closed_wall_tomb : turf_closed_wall
     // tg: code/game/turfs/closed/wall/misc_walls.dm:129
     public turf_closed_wall_tomb()
     {
-        name = "tomb wall";
-        desc = "The carved surface of a dusty tomb. It's not clear who built this.";
+        name = Tt.turf_closed_wall_tomb.Text;
+        desc = Tt.turf_closed_wall_tomb__desc.Text;
         icon = Dm.resource("icons/turf/walls/boss_wall.dmi");
         icon_state = "boss_wall-0";
         base_icon_state = "boss_wall";
@@ -1107,8 +1108,8 @@ public partial class turf_closed_indestructible_heretic_wall
     // tg: code/datums/proximity_monitor/fields/heretic_arena.dm:130
     public turf_closed_indestructible_heretic_wall()
     {
-        name = "eldritch wall";
-        desc = "A wall penning in the sheep amongst the wolves. It glows with malevolent energy - prodding it is likely unwise.";
+        name = Tt.turf_closed_indestructible_heretic_wall.Text;
+        desc = Tt.turf_closed_indestructible_heretic_wall__desc.Text;
         icon = Dm.resource("icons/turf/walls.dmi");
         icon_state = "eldritch_forcewall";
         opacity = 0;
@@ -1123,7 +1124,7 @@ public partial class turf_closed_indestructible_oldshuttle : turf_closed_indestr
     // tg: code/game/turfs/closed/indestructible.dm:25
     public turf_closed_indestructible_oldshuttle()
     {
-        name = "strange shuttle wall";
+        name = Tt.turf_closed_indestructible_oldshuttle.Text;
         icon = Dm.resource("icons/turf/shuttleold.dmi");
         icon_state = "block";
     }
@@ -1147,8 +1148,8 @@ public partial class turf_closed_indestructible_weeb
     // tg: code/game/turfs/closed/indestructible.dm:30
     public turf_closed_indestructible_weeb()
     {
-        name = "paper wall";
-        desc = "Reinforced paper walling. Someone really doesn't want you to leave.";
+        name = Tt.turf_closed_indestructible_weeb.Text;
+        desc = Tt.turf_closed_indestructible_weeb__desc.Text;
         icon = Dm.resource("icons/obj/smooth_structures/paperframes.dmi");
         icon_state = "paperframes-0";
         base_icon_state = "paperframes";
@@ -1165,8 +1166,8 @@ public partial class turf_closed_indestructible_sandstone : turf_closed_indestru
     // tg: code/game/turfs/closed/indestructible.dm:49
     public turf_closed_indestructible_sandstone()
     {
-        name = "sandstone wall";
-        desc = "A wall with sandstone plating. Rough.";
+        name = Tt.turf_closed_indestructible_sandstone.Text;
+        desc = Tt.turf_closed_indestructible_sandstone__desc.Text;
         icon = Dm.resource("icons/turf/walls/sandstone_wall.dmi");
         icon_state = "sandstone_wall-0";
         base_icon_state = "sandstone_wall";
@@ -1182,7 +1183,7 @@ public partial class turf_closed_indestructible_splashscreen
     // tg: code/game/turfs/closed/indestructible.dm:61
     public turf_closed_indestructible_splashscreen()
     {
-        name = "Space Station 13";
+        name = Tt.turf_closed_indestructible_splashscreen.Text;
         desc = null;
         baseturfs = typeof(turf_cordon);
         icon = Dm.resource("icons/blanks/blank_title.png");
@@ -1200,8 +1201,8 @@ public partial class turf_closed_indestructible_reinforced : turf_closed_indestr
     // tg: code/game/turfs/closed/indestructible.dm:101
     public turf_closed_indestructible_reinforced()
     {
-        name = "reinforced wall";
-        desc = "A huge chunk of reinforced metal used to separate rooms. Effectively impervious to conventional methods of destruction.";
+        name = Tt.turf_closed_indestructible_reinforced.Text;
+        desc = Tt.turf_closed_indestructible_reinforced__desc.Text;
         icon = Dm.resource("icons/turf/walls/reinforced_wall.dmi");
         icon_state = "reinforced_wall-0";
         base_icon_state = "reinforced_wall";
@@ -1218,8 +1219,8 @@ public partial class turf_closed_indestructible_reinforced_titanium : turf_close
     // tg: code/game/turfs/closed/indestructible.dm:111
     public turf_closed_indestructible_reinforced_titanium()
     {
-        name = "reinforced titanium imitation wall";
-        desc = "A huge chunk of reinforced metal used to separate rooms. Naturally, to cut down on costs, this is just a really good paint job to resemble titanium. Effectively impervious to conventional methods of destruction.";
+        name = Tt.turf_closed_indestructible_reinforced_titanium.Text;
+        desc = Tt.turf_closed_indestructible_reinforced_titanium__desc.Text;
         icon = Dm.resource("icons/turf/walls/shuttle_wall.dmi");
         icon_state = "shuttle_wall-0";
         base_icon_state = "shuttle_wall";
@@ -1275,8 +1276,8 @@ public partial class turf_closed_indestructible_riveted_plastinum : turf_closed_
     // tg: code/game/turfs/closed/indestructible.dm:144
     public turf_closed_indestructible_riveted_plastinum()
     {
-        name = "plastinum wall";
-        desc = "A luxurious wall made out of a plasma-platinum alloy. Effectively impervious to conventional methods of destruction.";
+        name = Tt.turf_closed_indestructible_riveted_plastinum.Text;
+        desc = Tt.turf_closed_indestructible_riveted_plastinum__desc.Text;
         icon = Dm.resource("icons/turf/walls/plastinum_wall.dmi");
         icon_state = "plastinum_wall-0";
         base_icon_state = "plastinum_wall";
@@ -1306,8 +1307,8 @@ public partial class turf_closed_indestructible_riveted_boss
     // tg: code/game/turfs/closed/indestructible.dm:329
     public turf_closed_indestructible_riveted_boss()
     {
-        name = "necropolis wall";
-        desc = "A thick, seemingly indestructible stone wall.";
+        name = Tt.turf_closed_indestructible_riveted_boss.Text;
+        desc = Tt.turf_closed_indestructible_riveted_boss__desc.Text;
         icon = Dm.resource("icons/turf/walls/boss_wall.dmi");
         icon_state = "boss_wall-0";
         base_icon_state = "boss_wall";
@@ -1348,8 +1349,8 @@ public partial class turf_closed_indestructible_riveted_hierophant
     // tg: code/game/turfs/closed/indestructible.dm:352
     public turf_closed_indestructible_riveted_hierophant()
     {
-        name = "runic wall";
-        desc = "A wall made out of strange stone, runes on its sides pulsating in a rythmic pattern.";
+        name = Tt.turf_closed_indestructible_riveted_hierophant.Text;
+        desc = Tt.turf_closed_indestructible_riveted_hierophant__desc.Text;
         icon = Dm.resource("icons/turf/walls/hierophant_wall.dmi");
         icon_state = "hierophant_wall-0";
         base_icon_state = "hierophant_wall";
@@ -1398,8 +1399,8 @@ public partial class turf_closed_indestructible_alien : turf_closed_indestructib
     // tg: code/game/turfs/closed/indestructible.dm:168
     public turf_closed_indestructible_alien()
     {
-        name = "alien wall";
-        desc = "A wall with alien alloy plating.";
+        name = Tt.turf_closed_indestructible_alien.Text;
+        desc = Tt.turf_closed_indestructible_alien__desc.Text;
         icon = Dm.resource("icons/turf/walls/abductor_wall.dmi");
         icon_state = "abductor_wall-0";
         base_icon_state = "abductor_wall";
@@ -1428,8 +1429,8 @@ public partial class turf_closed_indestructible_cult : turf_closed_indestructibl
     // tg: code/game/turfs/closed/indestructible.dm:182
     public turf_closed_indestructible_cult()
     {
-        name = "runed metal wall";
-        desc = "A cold metal wall engraved with indecipherable symbols. Studying them causes your head to pound. Effectively impervious to conventional methods of destruction.";
+        name = Tt.turf_closed_indestructible_cult.Text;
+        desc = Tt.turf_closed_indestructible_cult__desc.Text;
         icon = Dm.resource("icons/turf/walls/cult_wall.dmi");
         icon_state = "cult_wall-0";
         base_icon_state = "cult_wall";
@@ -1468,7 +1469,7 @@ public partial class turf_closed_indestructible_fakeglass
     // tg: code/game/turfs/closed/indestructible.dm:200
     public turf_closed_indestructible_fakeglass()
     {
-        name = "window";
+        name = Tt.turf_closed_indestructible_fakeglass.Text;
         icon = Dm.resource("icons/obj/smooth_structures/reinforced_window.dmi");
         icon_state = "reinforced_window-0";
         base_icon_state = "reinforced_window";
@@ -1486,7 +1487,7 @@ public partial class turf_closed_indestructible_opsglass
     // tg: code/game/turfs/closed/indestructible.dm:215
     public turf_closed_indestructible_opsglass()
     {
-        name = "window";
+        name = Tt.turf_closed_indestructible_opsglass.Text;
         icon = Dm.resource("icons/obj/smooth_structures/plastitanium_window.dmi");
         icon_state = "plastitanium_window-0";
         base_icon_state = "plastitanium_window";
@@ -1504,7 +1505,7 @@ public partial class turf_closed_indestructible_fakedoor : turf_closed_indestruc
     // tg: code/game/turfs/closed/indestructible.dm:230
     public turf_closed_indestructible_fakedoor()
     {
-        name = "airlock";
+        name = Tt.turf_closed_indestructible_fakedoor.Text;
         icon = Dm.resource("icons/obj/doors/airlocks/centcom/centcom.dmi");
         icon_state = "fake_door";
     }
@@ -1553,8 +1554,8 @@ public partial class turf_closed_indestructible_rock
     // tg: code/game/turfs/closed/indestructible.dm:246
     public turf_closed_indestructible_rock()
     {
-        name = "dense rock";
-        desc = "An extremely densely-packed rock, most mining tools or explosives would never get through this.";
+        name = Tt.turf_closed_indestructible_rock.Text;
+        desc = Tt.turf_closed_indestructible_rock__desc.Text;
         icon = Dm.resource("icons/turf/smoothrocks.dmi");
         icon_state = "rock_indestructible";
         base_icon_state = "smoothrocks";
@@ -1580,7 +1581,7 @@ public partial class turf_closed_indestructible_rock_snow : turf_closed_indestru
     // tg: code/game/turfs/closed/indestructible.dm:273
     public turf_closed_indestructible_rock_snow()
     {
-        name = "mountain bedrock";
+        name = Tt.turf_closed_indestructible_rock_snow.Text;
         icon = Dm.resource("icons/turf/walls/mountain_wall.dmi");
         icon_state = "mountainrock_indestructible";
         base_icon_state = "mountain_wall";
@@ -1598,8 +1599,8 @@ public partial class turf_closed_indestructible_rock_snow_ore : turf_closed_inde
     // tg: code/game/turfs/closed/indestructible.dm:283
     public turf_closed_indestructible_rock_snow_ore()
     {
-        name = "iced_rock";
-        desc = "Extremely densely-packed sheets of ice and rock, forged over the years of the harsh cold.";
+        name = Tt.turf_closed_indestructible_rock_snow_ore.Text;
+        desc = Tt.turf_closed_indestructible_rock_snow_ore__desc.Text;
         icon = Dm.resource("icons/turf/walls/icerock_wall.dmi");
         icon_state = "icerock_indestructible";
         base_icon_state = "icerock_wall";
@@ -1616,8 +1617,8 @@ public partial class turf_closed_indestructible_ice : turf_closed_indestructible
     // tg: code/game/turfs/closed/indestructible.dm:293
     public turf_closed_indestructible_ice()
     {
-        name = "permafrost";
-        desc = "Extremely densely-packed, never-melting sheets of ice, somehow impervious to most mining tools.";
+        name = Tt.turf_closed_indestructible_ice.Text;
+        desc = Tt.turf_closed_indestructible_ice__desc.Text;
         icon = Dm.resource("icons/turf/mining.dmi");
         icon_state = "permafrost";
     }
@@ -1630,8 +1631,8 @@ public partial class turf_closed_indestructible_paper : turf_closed_indestructib
     // tg: code/game/turfs/closed/indestructible.dm:299
     public turf_closed_indestructible_paper()
     {
-        name = "thick paper wall";
-        desc = "A wall layered with impenetrable sheets of paper.";
+        name = Tt.turf_closed_indestructible_paper.Text;
+        desc = Tt.turf_closed_indestructible_paper__desc.Text;
         icon = Dm.resource("icons/turf/walls.dmi");
         icon_state = "paperwall";
     }
@@ -1644,8 +1645,8 @@ public partial class turf_closed_indestructible_necropolis
     // tg: code/game/turfs/closed/indestructible.dm:305
     public turf_closed_indestructible_necropolis()
     {
-        name = "necropolis wall";
-        desc = "A seemingly impenetrable wall.";
+        name = Tt.turf_closed_indestructible_necropolis.Text;
+        desc = Tt.turf_closed_indestructible_necropolis__desc.Text;
         icon = Dm.resource("icons/turf/walls.dmi");
         icon_state = "necro";
         explosive_resistance = 50;
@@ -1660,8 +1661,8 @@ public partial class turf_closed_indestructible_iron : turf_closed_indestructibl
     // tg: code/game/turfs/closed/indestructible.dm:318
     public turf_closed_indestructible_iron()
     {
-        name = "impervious iron wall";
-        desc = "A wall with tough iron plating.";
+        name = Tt.turf_closed_indestructible_iron.Text;
+        desc = Tt.turf_closed_indestructible_iron__desc.Text;
         icon = Dm.resource("icons/turf/walls/iron_wall.dmi");
         icon_state = "iron_wall-0";
         base_icon_state = "iron_wall";
@@ -1679,7 +1680,7 @@ public partial class turf_closed_indestructible_resin : turf_closed_indestructib
     // tg: code/game/turfs/closed/indestructible.dm:370
     public turf_closed_indestructible_resin()
     {
-        name = "resin wall";
+        name = Tt.turf_closed_indestructible_resin.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien/resin_wall.dmi");
         icon_state = "resin_wall-0";
         base_icon_state = "resin_wall";
@@ -1696,7 +1697,7 @@ public partial class turf_closed_indestructible_resin_membrane
     // tg: code/game/turfs/closed/indestructible.dm:379
     public turf_closed_indestructible_resin_membrane()
     {
-        name = "resin membrane";
+        name = Tt.turf_closed_indestructible_resin_membrane.Text;
         icon = Dm.resource("icons/obj/smooth_structures/alien/resin_membrane.dmi");
         icon_state = "resin_membrane-0";
         base_icon_state = "resin_membrane";
@@ -1713,7 +1714,7 @@ public partial class turf_closed_indestructible_grille
     // tg: code/game/turfs/closed/indestructible.dm:392
     public turf_closed_indestructible_grille()
     {
-        name = "grille";
+        name = Tt.turf_closed_indestructible_grille.Text;
         icon = Dm.resource("icons/obj/structures.dmi");
         icon_state = "grille";
         base_icon_state = "grille";
@@ -1727,8 +1728,8 @@ public partial class turf_closed_indestructible_meat : turf_closed_indestructibl
     // tg: code/game/turfs/closed/indestructible.dm:402
     public turf_closed_indestructible_meat()
     {
-        name = "dense meat wall";
-        desc = "A huge chunk of dense, packed meat. Effectively impervious to conventional methods of destruction.";
+        name = Tt.turf_closed_indestructible_meat.Text;
+        desc = Tt.turf_closed_indestructible_meat__desc.Text;
         icon = Dm.resource("icons/turf/walls/meat_wall.dmi");
         icon_state = "meat_wall-0";
         base_icon_state = "meat_wall";
@@ -1745,7 +1746,7 @@ public partial class turf_closed_indestructible_binary : turf_closed_indestructi
     // tg: code/modules/bitrunning/turfs.dm:7
     public turf_closed_indestructible_binary()
     {
-        name = "tear in the fabric of reality";
+        name = Tt.turf_closed_indestructible_binary.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "binary";
     }
@@ -1758,8 +1759,8 @@ public partial class turf_closed_indestructible_hotelwall : turf_closed_indestru
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:265
     public turf_closed_indestructible_hotelwall()
     {
-        name = "hotel wall";
-        desc = "A wall designed to protect the security of the hotel's guests.";
+        name = Tt.turf_closed_indestructible_hotelwall.Text;
+        desc = Tt.turf_closed_indestructible_hotelwall__desc.Text;
         icon_state = "hotelwall";
         smoothing_groups = "58,61,";
         canSmoothWith = "61,";
@@ -1777,7 +1778,7 @@ public partial class turf_closed_indestructible_hoteldoor
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:307
     public turf_closed_indestructible_hoteldoor()
     {
-        name = "Hotel Door";
+        name = Tt.turf_closed_indestructible_hoteldoor.Text;
         icon_state = "hoteldoor";
         explosive_resistance = 1E+31f;
     }
@@ -1803,7 +1804,7 @@ public partial class turf_closed_mineral
     // tg: code/game/turfs/closed/minerals.dm:7
     public turf_closed_mineral()
     {
-        name = "rock";
+        name = Tt.turf_closed_mineral.Text;
         icon = Dm.resource("icons/turf/smoothrocks.dmi");
         icon_state = "rock";
         smoothing_groups = "58,62,";
@@ -1855,7 +1856,7 @@ public partial class turf_closed_mineral_random_high_chance_volcanic
     // tg: code/game/turfs/closed/minerals.dm:539
     public turf_closed_mineral_random_high_chance_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_random_high_chance_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -1895,7 +1896,7 @@ public partial class turf_closed_mineral_random_stationside_asteroid : turf_clos
     // tg: code/game/turfs/closed/minerals.dm:1050
     public turf_closed_mineral_random_stationside_asteroid()
     {
-        name = "iron rock";
+        name = Tt.turf_closed_mineral_random_stationside_asteroid.Text;
         icon = Dm.resource("icons/turf/walls/red_rock.dmi");
         icon_state = "red_rock";
         base_icon_state = "red_rock";
@@ -1919,8 +1920,8 @@ public partial class turf_closed_mineral_random_stationside_asteroid_porus : tur
     // tg: code/game/turfs/closed/minerals.dm:1060
     public turf_closed_mineral_random_stationside_asteroid_porus()
     {
-        name = "porous iron rock";
-        desc = "This rock is filled with pockets of breathable air.";
+        name = Tt.turf_closed_mineral_random_stationside_asteroid_porus.Text;
+        desc = Tt.turf_closed_mineral_random_stationside_asteroid_porus__desc.Text;
         baseturfs = typeof(turf_open_misc_asteroid);
     }
 }
@@ -1932,7 +1933,7 @@ public partial class turf_closed_mineral_random_volcanic
     // tg: code/game/turfs/closed/minerals.dm:591
     public turf_closed_mineral_random_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_random_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -1949,7 +1950,7 @@ public partial class turf_closed_mineral_random_volcanic_red_rock
     // tg: code/game/turfs/closed/minerals.dm:613
     public turf_closed_mineral_random_volcanic_red_rock()
     {
-        name = "siderite";
+        name = Tt.turf_closed_mineral_random_volcanic_red_rock.Text;
         icon = Dm.resource("icons/turf/walls/red_rock.dmi");
         icon_state = "red_rock";
         base_icon_state = "red_rock";
@@ -1978,7 +1979,7 @@ public partial class turf_closed_mineral_random_volcanic_shale
     // tg: code/game/turfs/closed/minerals.dm:642
     public turf_closed_mineral_random_volcanic_shale()
     {
-        name = "shale";
+        name = Tt.turf_closed_mineral_random_volcanic_shale.Text;
         icon = Dm.resource("icons/turf/walls/shale.dmi");
         icon_state = "shale";
         base_icon_state = "shale";
@@ -2007,7 +2008,7 @@ public partial class turf_closed_mineral_random_snow
     // tg: code/game/turfs/closed/minerals.dm:670
     public turf_closed_mineral_random_snow()
     {
-        name = "snowy mountainside";
+        name = Tt.turf_closed_mineral_random_snow.Text;
         icon = Dm.resource("icons/turf/walls/mountain_wall.dmi");
         icon_state = "mountainrock";
         base_icon_state = "mountain_wall";
@@ -2063,7 +2064,7 @@ public partial class turf_closed_mineral_random_labormineral_volcanic : turf_clo
     // tg: code/game/turfs/closed/minerals.dm:756
     public turf_closed_mineral_random_labormineral_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_random_labormineral_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2078,7 +2079,7 @@ public partial class turf_closed_mineral_random_labormineral_ice
     // tg: code/game/turfs/closed/minerals.dm:764
     public turf_closed_mineral_random_labormineral_ice()
     {
-        name = "snowy mountainside";
+        name = Tt.turf_closed_mineral_random_labormineral_ice.Text;
         icon = Dm.resource("icons/turf/walls/mountain_wall.dmi");
         icon_state = "mountainrock";
         base_icon_state = "mountain_wall";
@@ -2120,7 +2121,7 @@ public partial class turf_closed_mineral_snowmountain : turf_closed_mineral
     // tg: code/game/turfs/closed/minerals.dm:994
     public turf_closed_mineral_snowmountain()
     {
-        name = "snowy mountainside";
+        name = Tt.turf_closed_mineral_snowmountain.Text;
         icon = Dm.resource("icons/turf/walls/mountain_wall.dmi");
         icon_state = "mountainrock";
         base_icon_state = "mountain_wall";
@@ -2179,7 +2180,7 @@ public partial class turf_closed_mineral_snowmountain_cavern : turf_closed_miner
     // tg: code/game/turfs/closed/minerals.dm:1017
     public turf_closed_mineral_snowmountain_cavern()
     {
-        name = "ice cavern rock";
+        name = Tt.turf_closed_mineral_snowmountain_cavern.Text;
         icon = Dm.resource("icons/turf/walls/icerock_wall.dmi");
         icon_state = "icerock";
         base_icon_state = "icerock_wall";
@@ -2234,7 +2235,7 @@ public partial class turf_closed_mineral_iron_volcanic : turf_closed_mineral_iro
     // tg: code/game/turfs/closed/minerals.dm:799
     public turf_closed_mineral_iron_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_iron_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2279,7 +2280,7 @@ public partial class turf_closed_mineral_uranium_volcanic : turf_closed_mineral_
     // tg: code/game/turfs/closed/minerals.dm:820
     public turf_closed_mineral_uranium_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_uranium_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2306,7 +2307,7 @@ public partial class turf_closed_mineral_diamond_volcanic : turf_closed_mineral_
     // tg: code/game/turfs/closed/minerals.dm:831
     public turf_closed_mineral_diamond_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_diamond_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2351,7 +2352,7 @@ public partial class turf_closed_mineral_gold_volcanic : turf_closed_mineral_gol
     // tg: code/game/turfs/closed/minerals.dm:852
     public turf_closed_mineral_gold_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_gold_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2378,7 +2379,7 @@ public partial class turf_closed_mineral_silver_volcanic : turf_closed_mineral_s
     // tg: code/game/turfs/closed/minerals.dm:863
     public turf_closed_mineral_silver_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_silver_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2422,7 +2423,7 @@ public partial class turf_closed_mineral_titanium_volcanic : turf_closed_mineral
     // tg: code/game/turfs/closed/minerals.dm:879
     public turf_closed_mineral_titanium_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_titanium_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2449,7 +2450,7 @@ public partial class turf_closed_mineral_plasma_volcanic : turf_closed_mineral_p
     // tg: code/game/turfs/closed/minerals.dm:890
     public turf_closed_mineral_plasma_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_plasma_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2495,7 +2496,7 @@ public partial class turf_closed_mineral_bananium_volcanic : turf_closed_mineral
     // tg: code/game/turfs/closed/minerals.dm:912
     public turf_closed_mineral_bananium_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_bananium_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2523,7 +2524,7 @@ public partial class turf_closed_mineral_bscrystal_volcanic : turf_closed_minera
     // tg: code/game/turfs/closed/minerals.dm:924
     public turf_closed_mineral_bscrystal_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_bscrystal_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2564,7 +2565,7 @@ public partial class turf_closed_mineral_volcanic_lava_land_surface : turf_close
     // tg: code/game/turfs/closed/minerals.dm:941
     public turf_closed_mineral_volcanic_lava_land_surface()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_volcanic_lava_land_surface.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         defer_change = 1;
@@ -2604,7 +2605,7 @@ public partial class turf_closed_mineral_ash_rock : turf_closed_mineral
     // tg: code/game/turfs/closed/minerals.dm:981
     public turf_closed_mineral_ash_rock()
     {
-        name = "rock";
+        name = Tt.turf_closed_mineral_ash_rock.Text;
         icon = Dm.resource("icons/turf/walls/rock_wall.dmi");
         icon_state = "rock2";
         base_icon_state = "rock_wall";
@@ -2625,7 +2626,7 @@ public partial class turf_closed_mineral_asteroid : turf_closed_mineral
     // tg: code/game/turfs/closed/minerals.dm:1039
     public turf_closed_mineral_asteroid()
     {
-        name = "iron rock";
+        name = Tt.turf_closed_mineral_asteroid.Text;
         icon = Dm.resource("icons/turf/walls/red_rock.dmi");
         icon_state = "red_rock";
         base_icon_state = "red_rock";
@@ -2650,8 +2651,8 @@ public partial class turf_closed_mineral_asteroid_porous : turf_closed_mineral_a
     // tg: code/game/turfs/closed/minerals.dm:1065
     public turf_closed_mineral_asteroid_porous()
     {
-        name = "porous rock";
-        desc = "This rock is filled with pockets of breathable air.";
+        name = Tt.turf_closed_mineral_asteroid_porous.Text;
+        desc = Tt.turf_closed_mineral_asteroid_porous__desc.Text;
         baseturfs = typeof(turf_open_misc_asteroid);
     }
 }
@@ -2681,7 +2682,7 @@ public partial class turf_closed_mineral_gibtonite_volcanic : turf_closed_minera
     // tg: code/game/turfs/closed/minerals.dm:1182
     public turf_closed_mineral_gibtonite_volcanic()
     {
-        name = "basalt";
+        name = Tt.turf_closed_mineral_gibtonite_volcanic.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2696,7 +2697,7 @@ public partial class turf_closed_mineral_gibtonite_volcanic_red_rock : turf_clos
     // tg: code/game/turfs/closed/minerals.dm:1189
     public turf_closed_mineral_gibtonite_volcanic_red_rock()
     {
-        name = "siderite";
+        name = Tt.turf_closed_mineral_gibtonite_volcanic_red_rock.Text;
         icon = Dm.resource("icons/turf/walls/red_rock.dmi");
         icon_state = "red_rock";
         base_icon_state = "red_rock";
@@ -2722,7 +2723,7 @@ public partial class turf_closed_mineral_gibtonite_volcanic_shale : turf_closed_
     // tg: code/game/turfs/closed/minerals.dm:1201
     public turf_closed_mineral_gibtonite_volcanic_shale()
     {
-        name = "shale";
+        name = Tt.turf_closed_mineral_gibtonite_volcanic_shale.Text;
         icon = Dm.resource("icons/turf/walls/shale.dmi");
         icon_state = "shale";
         base_icon_state = "shale";
@@ -2791,8 +2792,8 @@ public partial class turf_closed_mineral_strong
     // tg: code/game/turfs/closed/minerals.dm:1233
     public turf_closed_mineral_strong()
     {
-        name = "very strong rock";
-        desc = "Seems to be stronger than the other rocks in the area. Only a master of mining techniques could destroy this.";
+        name = Tt.turf_closed_mineral_strong.Text;
+        desc = Tt.turf_closed_mineral_strong__desc.Text;
         turf_type = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_lava_land_surface);
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -2810,7 +2811,7 @@ public partial class turf_closed_mineral_strong_wasteland
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:70
     public turf_closed_mineral_strong_wasteland()
     {
-        name = "ancient dry rock";
+        name = Tt.turf_closed_mineral_strong_wasteland.Text;
         color = "#B5651D";
         turf_type = typeof(turf_open_misc_asteroid_basalt_wasteland);
         baseturfs = typeof(turf_open_misc_asteroid_basalt_wasteland);

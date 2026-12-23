@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_bedsheet;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,8 +23,8 @@ public partial class obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:8
     public obj_item_bedsheet()
     {
-        name = "bedsheet";
-        desc = "A surprisingly soft linen bedsheet.";
+        name = Tt.obj_item_bedsheet.Text;
+        desc = Tt.obj_item_bedsheet__desc.Text;
         icon = Dm.resource("icons/obj/bedsheets.dmi");
         lefthand_file = Dm.resource("icons/mob/inhands/items/bedsheet_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/bedsheet_righthand.dmi");
@@ -221,8 +222,8 @@ public partial class obj_item_bedsheet_patriot : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:179
     public obj_item_bedsheet_patriot()
     {
-        name = "patriotic bedsheet";
-        desc = "You've never felt more free than when sleeping on this.";
+        name = Tt.obj_item_bedsheet_patriot.Text;
+        desc = Tt.obj_item_bedsheet_patriot__desc.Text;
         icon_state = "sheetUSA";
         inhand_icon_state = "sheetUSA";
     }
@@ -255,8 +256,8 @@ public partial class obj_item_bedsheet_rainbow : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:186
     public obj_item_bedsheet_rainbow()
     {
-        name = "rainbow bedsheet";
-        desc = "A multicolored blanket. It's actually several different sheets cut up and sewn together.";
+        name = Tt.obj_item_bedsheet_rainbow.Text;
+        desc = Tt.obj_item_bedsheet_rainbow__desc.Text;
         icon_state = "sheetrainbow";
         inhand_icon_state = "sheetrainbow";
     }
@@ -354,8 +355,8 @@ public partial class obj_item_bedsheet_mime : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:203
     public obj_item_bedsheet_mime()
     {
-        name = "mime's blanket";
-        desc = "A very soothing striped blanket.  All the noise just seems to fade out when you're under the covers in this.";
+        name = Tt.obj_item_bedsheet_mime.Text;
+        desc = Tt.obj_item_bedsheet_mime__desc.Text;
         icon_state = "sheetmime";
         inhand_icon_state = "sheetmime";
     }
@@ -388,8 +389,8 @@ public partial class obj_item_bedsheet_clown : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:210
     public obj_item_bedsheet_clown()
     {
-        name = "clown's blanket";
-        desc = "A rainbow blanket with a clown mask woven in. It smells faintly of bananas.";
+        name = Tt.obj_item_bedsheet_clown.Text;
+        desc = Tt.obj_item_bedsheet_clown__desc.Text;
         icon_state = "sheetclown";
         inhand_icon_state = "sheetrainbow";
     }
@@ -422,8 +423,8 @@ public partial class obj_item_bedsheet_captain : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:217
     public obj_item_bedsheet_captain()
     {
-        name = "captain's bedsheet";
-        desc = "It has a Nanotrasen symbol on it, and was woven with a revolutionary new kind of thread guaranteed to have 0.01% permeability for most non-chemical substances, popular among most modern captains.";
+        name = Tt.obj_item_bedsheet_captain.Text;
+        desc = Tt.obj_item_bedsheet_captain__desc.Text;
         icon_state = "sheetcaptain";
         inhand_icon_state = "sheetcaptain";
     }
@@ -456,8 +457,8 @@ public partial class obj_item_bedsheet_rd : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:224
     public obj_item_bedsheet_rd()
     {
-        name = "research director's bedsheet";
-        desc = "It appears to have a beaker emblem, and is made out of fire-resistant material, although it probably won't protect you in the event of fires you're familiar with every day.";
+        name = Tt.obj_item_bedsheet_rd.Text;
+        desc = Tt.obj_item_bedsheet_rd__desc.Text;
         icon_state = "sheetrd";
         inhand_icon_state = "sheetrd";
     }
@@ -477,8 +478,8 @@ public partial class obj_item_bedsheet_rd_royal_cape : obj_item_bedsheet_rd
     // tg: code/game/objects/structures/bedsheet_bin.dm:232
     public obj_item_bedsheet_rd_royal_cape()
     {
-        name = "Royal Cape of the Liberator";
-        desc = "Majestic.";
+        name = Tt.obj_item_bedsheet_rd_royal_cape.Text;
+        desc = Tt.obj_item_bedsheet_rd_royal_cape__desc.Text;
     }
 
     // tg: code/game/objects/structures/bedsheet_bin.dm:234
@@ -509,8 +510,8 @@ public partial class obj_item_bedsheet_medical : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:237
     public obj_item_bedsheet_medical()
     {
-        name = "medical blanket";
-        desc = "It's a 'sterilized' blanket commonly used in the Medbay.";
+        name = Tt.obj_item_bedsheet_medical.Text;
+        desc = Tt.obj_item_bedsheet_medical__desc.Text;
         icon_state = "sheetmedical";
         inhand_icon_state = "sheetmedical";
     }
@@ -543,8 +544,8 @@ public partial class obj_item_bedsheet_cmo : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:244
     public obj_item_bedsheet_cmo()
     {
-        name = "chief medical officer's bedsheet";
-        desc = "It's a sterilized blanket that has a cross emblem. There's some cat fur on it, likely from Runtime.";
+        name = Tt.obj_item_bedsheet_cmo.Text;
+        desc = Tt.obj_item_bedsheet_cmo__desc.Text;
         icon_state = "sheetcmo";
         inhand_icon_state = "sheetcmo";
     }
@@ -577,8 +578,8 @@ public partial class obj_item_bedsheet_hos : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:251
     public obj_item_bedsheet_hos()
     {
-        name = "head of security's bedsheet";
-        desc = "It is decorated with a shield emblem. While crime doesn't sleep, you do, but you are still THE LAW!";
+        name = Tt.obj_item_bedsheet_hos.Text;
+        desc = Tt.obj_item_bedsheet_hos__desc.Text;
         icon_state = "sheethos";
         inhand_icon_state = "sheethos";
     }
@@ -611,8 +612,8 @@ public partial class obj_item_bedsheet_hop : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:258
     public obj_item_bedsheet_hop()
     {
-        name = "head of personnel's bedsheet";
-        desc = "It is decorated with a key emblem. For those rare moments when you can rest and cuddle with Ian without someone screaming for you over the radio.";
+        name = Tt.obj_item_bedsheet_hop.Text;
+        desc = Tt.obj_item_bedsheet_hop__desc.Text;
         icon_state = "sheethop";
         inhand_icon_state = "sheethop";
     }
@@ -645,8 +646,8 @@ public partial class obj_item_bedsheet_ce : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:265
     public obj_item_bedsheet_ce()
     {
-        name = "chief engineer's bedsheet";
-        desc = "It is decorated with a wrench emblem. It's highly reflective and stain resistant, so you don't need to worry about ruining it with oil.";
+        name = Tt.obj_item_bedsheet_ce.Text;
+        desc = Tt.obj_item_bedsheet_ce__desc.Text;
         icon_state = "sheetce";
         inhand_icon_state = "sheetce";
     }
@@ -679,8 +680,8 @@ public partial class obj_item_bedsheet_qm : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:272
     public obj_item_bedsheet_qm()
     {
-        name = "quartermaster's bedsheet";
-        desc = "It is decorated with a crate emblem in silver lining.  It's rather tough, and just the thing to lie on after a hard day of pushing paper.";
+        name = Tt.obj_item_bedsheet_qm.Text;
+        desc = Tt.obj_item_bedsheet_qm__desc.Text;
         icon_state = "sheetqm";
         inhand_icon_state = "sheetqm";
     }
@@ -713,8 +714,8 @@ public partial class obj_item_bedsheet_chaplain : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:279
     public obj_item_bedsheet_chaplain()
     {
-        name = "chaplain's blanket";
-        desc = "A blanket woven with the hearts of gods themselves... Wait, that's just linen.";
+        name = Tt.obj_item_bedsheet_chaplain.Text;
+        desc = Tt.obj_item_bedsheet_chaplain__desc.Text;
         icon_state = "sheetchap";
         inhand_icon_state = "sheetchap";
     }
@@ -811,7 +812,7 @@ public partial class obj_item_bedsheet_black_rogue_cape : obj_item_bedsheet_blac
     // tg: code/modules/bitrunning/objects/gimmick_disks/dungeon_disk.dm:132
     public obj_item_bedsheet_black_rogue_cape()
     {
-        name = "cape of DARKNESS";
+        name = Tt.obj_item_bedsheet_black_rogue_cape.Text;
     }
 }
 
@@ -822,8 +823,8 @@ public partial class obj_item_bedsheet_centcom : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:296
     public obj_item_bedsheet_centcom()
     {
-        name = Dm.text("\\improper CentCom bedsheet");
-        desc = "Woven with advanced nanothread for warmth as well as being very decorated, essential for all officials.";
+        name = Tt.obj_item_bedsheet_centcom.Text;
+        desc = Tt.obj_item_bedsheet_centcom__desc.Text;
         icon_state = "sheetcentcom";
         inhand_icon_state = "sheetcentcom";
     }
@@ -856,8 +857,8 @@ public partial class obj_item_bedsheet_syndie : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:303
     public obj_item_bedsheet_syndie()
     {
-        name = "syndicate bedsheet";
-        desc = "It has a syndicate emblem and it has an aura of evil.";
+        name = Tt.obj_item_bedsheet_syndie.Text;
+        desc = Tt.obj_item_bedsheet_syndie__desc.Text;
         icon_state = "sheetsyndie";
         inhand_icon_state = "sheetsyndie";
     }
@@ -890,8 +891,8 @@ public partial class obj_item_bedsheet_cult : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:310
     public obj_item_bedsheet_cult()
     {
-        name = "cultist's bedsheet";
-        desc = "You might dream of Nar'Sie if you sleep with this. It seems rather tattered and glows of an eldritch presence.";
+        name = Tt.obj_item_bedsheet_cult.Text;
+        desc = Tt.obj_item_bedsheet_cult__desc.Text;
         icon_state = "sheetcult";
         inhand_icon_state = "sheetcult";
     }
@@ -924,8 +925,8 @@ public partial class obj_item_bedsheet_wiz : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:317
     public obj_item_bedsheet_wiz()
     {
-        name = "wizard's bedsheet";
-        desc = "A special fabric enchanted with magic so you can have an enchanted night. It even glows!";
+        name = Tt.obj_item_bedsheet_wiz.Text;
+        desc = Tt.obj_item_bedsheet_wiz__desc.Text;
         icon_state = "sheetwiz";
         inhand_icon_state = "sheetwiz";
     }
@@ -958,8 +959,8 @@ public partial class obj_item_bedsheet_rev : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:324
     public obj_item_bedsheet_rev()
     {
-        name = "revolutionary's bedsheet";
-        desc = "A bedsheet stolen from a Central Command official's bedroom, used a symbol of triumph against Nanotrasen's tyranny. The golden emblem on the front has been scribbled out.";
+        name = Tt.obj_item_bedsheet_rev.Text;
+        desc = Tt.obj_item_bedsheet_rev__desc.Text;
         icon_state = "sheetrev";
         inhand_icon_state = "sheetrev";
     }
@@ -992,8 +993,8 @@ public partial class obj_item_bedsheet_nanotrasen : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:339
     public obj_item_bedsheet_nanotrasen()
     {
-        name = Dm.text("\\improper Nanotrasen bedsheet");
-        desc = "It has the Nanotrasen logo on it and has an aura of duty.";
+        name = Tt.obj_item_bedsheet_nanotrasen.Text;
+        desc = Tt.obj_item_bedsheet_nanotrasen__desc.Text;
         icon_state = "sheetNT";
         inhand_icon_state = "sheetNT";
     }
@@ -1090,8 +1091,8 @@ public partial class obj_item_bedsheet_pirate : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:356
     public obj_item_bedsheet_pirate()
     {
-        name = "pirate's bedsheet";
-        desc = "It has a Jolly Roger emblem on it and has a faint scent of grog.";
+        name = Tt.obj_item_bedsheet_pirate.Text;
+        desc = Tt.obj_item_bedsheet_pirate__desc.Text;
         icon_state = "sheetpirate";
         inhand_icon_state = "sheetpirate";
     }
@@ -1114,8 +1115,8 @@ public partial class obj_item_bedsheet_gondola
     // tg: code/game/objects/structures/bedsheet_bin.dm:379
     public obj_item_bedsheet_gondola()
     {
-        name = "gondola bedsheet";
-        desc = "A precious bedsheet made from the hide of a endangered and peculiar critter.";
+        name = Tt.obj_item_bedsheet_gondola.Text;
+        desc = Tt.obj_item_bedsheet_gondola__desc.Text;
         icon_state = "sheetgondola";
         inhand_icon_state = "sheetgondola";
         stack_type = typeof(obj_item_stack_sheet_animalhide_gondola);
@@ -1137,8 +1138,8 @@ public partial class obj_item_bedsheet_cosmos : obj_item_bedsheet
     // tg: code/game/objects/structures/bedsheet_bin.dm:405
     public obj_item_bedsheet_cosmos()
     {
-        name = "cosmic space bedsheet";
-        desc = "Made from the dreams of those who wonder at the stars.";
+        name = Tt.obj_item_bedsheet_cosmos.Text;
+        desc = Tt.obj_item_bedsheet_cosmos__desc.Text;
         icon_state = "sheetcosmos";
         inhand_icon_state = "sheetcosmos";
         light_power = 2;

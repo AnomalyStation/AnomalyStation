@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_reagent;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class datum_reagent_blob_blazing_oil
     // tg: code/modules/antagonists/blob/blobstrains/blazing_oil.dm:30
     public datum_reagent_blob_blazing_oil()
     {
-        name = "Blazing Oil";
+        name = Tt.datum_reagent_blob_blazing_oil.Text;
         taste_description = "burning oil";
         color = "#B68D00";
     }
@@ -85,7 +86,7 @@ public partial class datum_reagent_blob_cryogenic_poison
     // tg: code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:14
     public datum_reagent_blob_cryogenic_poison()
     {
-        name = "Cryogenic Poison";
+        name = Tt.datum_reagent_blob_cryogenic_poison.Text;
         description = "A freezing poison that does high damage over time. Cryogenic poison blobs inject this into their victims.";
         color = "#8BA6E9";
         taste_description = "brain freeze";
@@ -99,7 +100,7 @@ public partial class datum_reagent_blob_distributed_neurons
     // tg: code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:21
     public datum_reagent_blob_distributed_neurons()
     {
-        name = "Distributed Neurons";
+        name = Tt.datum_reagent_blob_distributed_neurons.Text;
         color = "#E88D5D";
         taste_description = "fizzing";
     }
@@ -112,7 +113,7 @@ public partial class datum_reagent_blob_electromagnetic_web
     // tg: code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:22
     public datum_reagent_blob_electromagnetic_web()
     {
-        name = "Electromagnetic Web";
+        name = Tt.datum_reagent_blob_electromagnetic_web.Text;
         taste_description = "pop rocks";
         color = "#83ECEC";
     }
@@ -125,7 +126,7 @@ public partial class datum_reagent_blob_energized_jelly
     // tg: code/modules/antagonists/blob/blobstrains/energized_jelly.dm:25
     public datum_reagent_blob_energized_jelly()
     {
-        name = "Energized Blob Jelly";
+        name = Tt.datum_reagent_blob_energized_jelly.Text;
         taste_description = "gelatin";
         color = "#EFD65A";
     }
@@ -138,7 +139,7 @@ public partial class datum_reagent_blob_explosive_lattice
     // tg: code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:34
     public datum_reagent_blob_explosive_lattice()
     {
-        name = "Explosive Lattice";
+        name = Tt.datum_reagent_blob_explosive_lattice.Text;
         taste_description = "the bomb";
         color = "#8B2500";
     }
@@ -151,7 +152,7 @@ public partial class datum_reagent_blob_networked_fibers
     // tg: code/modules/antagonists/blob/blobstrains/networked_fibers.dm:32
     public datum_reagent_blob_networked_fibers()
     {
-        name = "Networked Fibers";
+        name = Tt.datum_reagent_blob_networked_fibers.Text;
         taste_description = "efficiency";
         color = "#4F4441";
     }
@@ -164,7 +165,7 @@ public partial class datum_reagent_blob_pressurized_slime
     // tg: code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:38
     public datum_reagent_blob_pressurized_slime()
     {
-        name = "Pressurized Slime";
+        name = Tt.datum_reagent_blob_pressurized_slime.Text;
         taste_description = "a sponge";
         color = "#AAAABB";
     }
@@ -177,7 +178,7 @@ public partial class datum_reagent_blob_reactive_spines
     // tg: code/modules/antagonists/blob/blobstrains/reactive_spines.dm:33
     public datum_reagent_blob_reactive_spines()
     {
-        name = "Reactive Spines";
+        name = Tt.datum_reagent_blob_reactive_spines.Text;
         taste_description = "rock";
         color = "#9ACD32";
     }
@@ -190,7 +191,7 @@ public partial class datum_reagent_blob_regenerative_materia
     // tg: code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:14
     public datum_reagent_blob_regenerative_materia()
     {
-        name = "Regenerative Materia";
+        name = Tt.datum_reagent_blob_regenerative_materia.Text;
         description = "Chemical that inflicts toxin damage and makes the target believe they are fully healed. Regenerative materia blobs inject this into their victims.";
         taste_description = "heaven";
         color = "#A88FB7";
@@ -204,7 +205,7 @@ public partial class datum_reagent_blob_replicating_foam
     // tg: code/modules/antagonists/blob/blobstrains/replicating_foam.dm:29
     public datum_reagent_blob_replicating_foam()
     {
-        name = "Replicating Foam";
+        name = Tt.datum_reagent_blob_replicating_foam.Text;
         taste_description = "duplication";
         color = "#7B5A57";
     }
@@ -217,7 +218,7 @@ public partial class datum_reagent_blob_shifting_fragments
     // tg: code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:31
     public datum_reagent_blob_shifting_fragments()
     {
-        name = "Shifting Fragments";
+        name = Tt.datum_reagent_blob_shifting_fragments.Text;
         color = "#C8963C";
         taste_description = "egg yolk";
     }
@@ -230,7 +231,7 @@ public partial class datum_reagent_blob_synchronous_mesh
     // tg: code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:29
     public datum_reagent_blob_synchronous_mesh()
     {
-        name = "Synchronous Mesh";
+        name = Tt.datum_reagent_blob_synchronous_mesh.Text;
         taste_description = "toxic mold";
         color = "#65ADA2";
     }
@@ -243,7 +244,7 @@ public partial class datum_reagent_heretic_rust
     // tg: code/modules/antagonists/heretic/items/heretic_grenade.dm:51
     public datum_reagent_heretic_rust()
     {
-        name = "Eldritch Rust";
+        name = Tt.datum_reagent_heretic_rust.Text;
         description = "A slurry of viscous, chunky brown liquid.";
         color = "#B18644";
         taste_description = "rotten copper";
@@ -262,7 +263,7 @@ public partial class datum_reagent_gondola_mutation_toxin
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2924
     public datum_reagent_gondola_mutation_toxin()
     {
-        name = "Tranquility";
+        name = Tt.datum_reagent_gondola_mutation_toxin.Text;
         description = "A highly mutative liquid of unknown origin.";
         color = "#9A6750";
         taste_description = "inner peace";
@@ -277,7 +278,7 @@ public partial class datum_reagent_gondola_mutation_toxin_virtual_domain : datum
     // tg: code/modules/bitrunning/virtual_domain/domains/gondola_asteroid.dm:33
     public datum_reagent_gondola_mutation_toxin_virtual_domain()
     {
-        name = "Advanced Tranquility";
+        name = Tt.datum_reagent_gondola_mutation_toxin_virtual_domain.Text;
         gondola_disease = typeof(datum_disease_transformation_gondola_virtual_domain);
     }
 }
@@ -289,7 +290,7 @@ public partial class datum_reagent_flightpotion
     // tg: code/modules/mining/lavaland/mining_loot/consumables.dm:178
     public datum_reagent_flightpotion()
     {
-        name = "Flight Potion";
+        name = Tt.datum_reagent_flightpotion.Text;
         description = "Strange mutagenic compound of unknown origins.";
         color = "#976230";
     }
@@ -302,7 +303,7 @@ public partial class datum_reagent_rat_spit
     // tg: code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:160
     public datum_reagent_rat_spit()
     {
-        name = "Rat Spit";
+        name = Tt.datum_reagent_rat_spit.Text;
         description = "Something coming from a rat. Dear god! Who knows where it's been!";
         color = "#C8C8C8";
         metabolization_rate = 0.006f;
@@ -318,7 +319,7 @@ public partial class datum_reagent_freon
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:2
     public datum_reagent_freon()
     {
-        name = "Freon";
+        name = Tt.datum_reagent_freon.Text;
         description = "A powerful heat absorbent.";
         metabolization_rate = 0.1f;
         color = "90560B";
@@ -335,7 +336,7 @@ public partial class datum_reagent_halon
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:19
     public datum_reagent_halon()
     {
-        name = "Halon";
+        name = Tt.datum_reagent_halon.Text;
         description = "A fire suppression gas that removes oxygen and cools down the area";
         metabolization_rate = 0.1f;
         color = "90560B";
@@ -359,7 +360,7 @@ public partial class datum_reagent_healium
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:37
     public datum_reagent_healium()
     {
-        name = "Healium";
+        name = Tt.datum_reagent_healium.Text;
         description = "A powerful sleeping agent with healing properties";
         metabolization_rate = 0.1f;
         color = "90560B";
@@ -376,7 +377,7 @@ public partial class datum_reagent_hypernoblium
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:60
     public datum_reagent_hypernoblium()
     {
-        name = "Hyper-Noblium";
+        name = Tt.datum_reagent_hypernoblium.Text;
         description = "A suppressive gas that stops gas reactions on those who inhale it.";
         metabolization_rate = 0.1f;
         color = "90560B";
@@ -393,7 +394,7 @@ public partial class datum_reagent_nitrium_high_metabolization
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:74
     public datum_reagent_nitrium_high_metabolization()
     {
-        name = "Nitrosyl plasmide";
+        name = Tt.datum_reagent_nitrium_high_metabolization.Text;
         description = "A highly reactive byproduct that stops you from sleeping, while dealing increasing toxin damage over time.";
         metabolization_rate = 0.1f;
         color = "E1A116";
@@ -419,7 +420,7 @@ public partial class datum_reagent_nitrium_low_metabolization
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:94
     public datum_reagent_nitrium_low_metabolization()
     {
-        name = "Nitrium";
+        name = Tt.datum_reagent_nitrium_low_metabolization.Text;
         description = "A highly reactive gas that makes you feel faster.";
         metabolization_rate = 0.1f;
         color = "90560B";
@@ -437,7 +438,7 @@ public partial class datum_reagent_pluoxium
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:112
     public datum_reagent_pluoxium()
     {
-        name = "Pluoxium";
+        name = Tt.datum_reagent_pluoxium.Text;
         description = "A gas that is eight times more efficient than O2 at lung diffusion with organ healing properties on sleeping patients.";
         metabolization_rate = 0.1f;
         color = "#808080";
@@ -454,7 +455,7 @@ public partial class datum_reagent_zauker
     // tg: code/modules/reagents/chemistry/reagents/atmos_gas_reagents.dm:133
     public datum_reagent_zauker()
     {
-        name = "Zauker";
+        name = Tt.datum_reagent_zauker.Text;
         description = "An unstable gas that is toxic to all living beings.";
         metabolization_rate = 0.1f;
         color = "90560B";
@@ -475,7 +476,7 @@ public partial class datum_reagent_catalyst_agent
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:3
     public datum_reagent_catalyst_agent()
     {
-        name = "Catalyst agent";
+        name = Tt.datum_reagent_catalyst_agent.Text;
     }
 }
 
@@ -486,7 +487,7 @@ public partial class datum_reagent_catalyst_agent_speed
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:18
     public datum_reagent_catalyst_agent_speed()
     {
-        name = "Speed Catalyst Agent";
+        name = Tt.datum_reagent_catalyst_agent_speed.Text;
     }
 }
 
@@ -497,7 +498,7 @@ public partial class datum_reagent_catalyst_agent_speed_medicine : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:80
     public datum_reagent_catalyst_agent_speed_medicine()
     {
-        name = "Palladium Synthate Catalyst";
+        name = Tt.datum_reagent_catalyst_agent_speed_medicine.Text;
         description = "This catalyst reagent will speed up all medicine reactions that it shares a beaker with by a dramatic amount.";
         target_reagent_type = typeof(datum_reagent_medicine);
         modifier = 2;
@@ -513,7 +514,7 @@ public partial class datum_reagent_catalyst_agent_ph
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:27
     public datum_reagent_catalyst_agent_ph()
     {
-        name = "pH Catalyst Agent";
+        name = Tt.datum_reagent_catalyst_agent_ph.Text;
     }
 }
 
@@ -524,7 +525,7 @@ public partial class datum_reagent_catalyst_agent_ph_generic : datum_reagent_cat
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:60
     public datum_reagent_catalyst_agent_ph_generic()
     {
-        name = "Ionic Modulator";
+        name = Tt.datum_reagent_catalyst_agent_ph_generic.Text;
         target_reagent_type = typeof(datum_reagent);
         modifier = 0.5f;
         description = "This catalyst reagent will stabilize reactions in its beaker, reducing the changes in pH caused by reacting chemicals.";
@@ -540,7 +541,7 @@ public partial class datum_reagent_catalyst_agent_temperature
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:35
     public datum_reagent_catalyst_agent_temperature()
     {
-        name = "Temperature Catalyst Agent";
+        name = Tt.datum_reagent_catalyst_agent_temperature.Text;
     }
 }
 
@@ -551,7 +552,7 @@ public partial class datum_reagent_catalyst_agent_temperature_generic : datum_re
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:68
     public datum_reagent_catalyst_agent_temperature_generic()
     {
-        name = "Thermic Modulator";
+        name = Tt.datum_reagent_catalyst_agent_temperature_generic.Text;
         target_reagent_type = typeof(datum_reagent);
         modifier = 0.5f;
         description = "This catalyst reagent will stabilize reactions in its beaker, reducing their endo/exo-thermicity.";
@@ -567,7 +568,7 @@ public partial class datum_reagent_catalyst_precursor_ph : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:45
     public datum_reagent_catalyst_precursor_ph()
     {
-        name = "Catalysium P";
+        name = Tt.datum_reagent_catalyst_precursor_ph.Text;
         description = "A close chemical relative of the prefactors, this reagent is a precursor to Ionic Modulator, and will react with stable plasma to create it.";
         color = "#bafa69";
         ph = 7;
@@ -581,7 +582,7 @@ public partial class datum_reagent_catalyst_precursor_temp : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/catalyst_reagents.dm:51
     public datum_reagent_catalyst_precursor_temp()
     {
-        name = "Catalysium T";
+        name = Tt.datum_reagent_catalyst_precursor_temp.Text;
         description = "A close chemical relative of the prefactors, this reagent is a precursor to Thermic Modulator, and will react with stable plasma to create it.";
         color = "#c91a1a";
         ph = 7;
@@ -597,7 +598,7 @@ public partial class datum_reagent_drug
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:2
     public datum_reagent_drug()
     {
-        name = "Drug";
+        name = Tt.datum_reagent_drug.Text;
         metabolization_rate = 0.1f;
         taste_description = "bitterness";
     }
@@ -610,7 +611,7 @@ public partial class datum_reagent_drug_space_drugs
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:13
     public datum_reagent_drug_space_drugs()
     {
-        name = "Space Drugs";
+        name = Tt.datum_reagent_drug_space_drugs.Text;
         description = "An illegal chemical compound used as drug.";
         color = "#60A584";
         overdose_threshold = 30;
@@ -636,7 +637,7 @@ public partial class datum_reagent_drug_cannabis
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:42
     public datum_reagent_drug_cannabis()
     {
-        name = "Cannabis";
+        name = Tt.datum_reagent_drug_cannabis.Text;
         description = "A psychoactive drug from the Cannabis plant used for recreational purposes.";
         color = "#059033";
         overdose_threshold = 1E+31f;
@@ -654,7 +655,7 @@ public partial class datum_reagent_drug_nicotine
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:82
     public datum_reagent_drug_nicotine()
     {
-        name = "Nicotine";
+        name = Tt.datum_reagent_drug_nicotine.Text;
         description = "Slightly reduces stun times. If overdosed it will deal toxin and oxygen damage.";
         color = "#60A584";
         taste_description = "smoke";
@@ -681,7 +682,7 @@ public partial class datum_reagent_drug_krokodil
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:122
     public datum_reagent_drug_krokodil()
     {
-        name = "Krokodil";
+        name = Tt.datum_reagent_drug_krokodil.Text;
         description = "Cools and calms you down. If overdosed it will deal significant Brain and Toxin damage.";
         color = "#0064B4";
         overdose_threshold = 20;
@@ -707,7 +708,7 @@ public partial class datum_reagent_drug_methamphetamine
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:163
     public datum_reagent_drug_methamphetamine()
     {
-        name = "Methamphetamine";
+        name = Tt.datum_reagent_drug_methamphetamine.Text;
         description = "Reduces stun times by about 300%, speeds the user up, and allows the user to quickly recover stamina while dealing a small amount of Brain damage. If overdosed the subject will move randomly, laugh randomly, drop items and suffer from Toxin and Brain damage. If addicted the subject will constantly jitter and drool, before becoming dizzy and losing motor control and eventually suffer heavy toxin damage.";
         color = "#78C8FA";
         taste_description = "harsh, burning chemicals";
@@ -736,7 +737,7 @@ public partial class datum_reagent_drug_bath_salts
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:231
     public datum_reagent_drug_bath_salts()
     {
-        name = "Bath Salts";
+        name = Tt.datum_reagent_drug_bath_salts.Text;
         description = "Makes you impervious to stuns and grants a stamina regeneration buff, but you will be a nearly uncontrollable tramp-bearded raving lunatic.";
         color = "#FAFAFA";
         overdose_threshold = 20;
@@ -764,7 +765,7 @@ public partial class datum_reagent_drug_aranesp
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:285
     public datum_reagent_drug_aranesp()
     {
-        name = "Aranesp";
+        name = Tt.datum_reagent_drug_aranesp.Text;
         description = "Amps you up, gets you going, and rapidly restores stamina damage. Side effects include breathlessness and toxicity.";
         color = "#78FFF0";
         chemical_flags = 16;
@@ -789,7 +790,7 @@ public partial class datum_reagent_drug_happiness
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:310
     public datum_reagent_drug_happiness()
     {
-        name = "Happiness";
+        name = Tt.datum_reagent_drug_happiness.Text;
         description = "Fills you with ecstatic numbness and causes minor brain damage. Highly addictive. If overdosed causes sudden mood swings.";
         color = "#EE35FF";
         overdose_threshold = 20;
@@ -816,7 +817,7 @@ public partial class datum_reagent_drug_pumpup
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:356
     public datum_reagent_drug_pumpup()
     {
-        name = "Pump-Up";
+        name = Tt.datum_reagent_drug_pumpup.Text;
         description = "Take on the world! A fast acting, hard hitting drug that pushes the limit on what you can handle.";
         color = "#e38e44";
         metabolization_rate = 0.4f;
@@ -841,7 +842,7 @@ public partial class datum_reagent_drug_maint
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:406
     public datum_reagent_drug_maint()
     {
-        name = "Maintenance Drugs";
+        name = Tt.datum_reagent_drug_maint.Text;
         chemical_flags = 0;
     }
 }
@@ -853,7 +854,7 @@ public partial class datum_reagent_drug_maint_powder
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:421
     public datum_reagent_drug_maint_powder()
     {
-        name = "Maintenance Powder";
+        name = Tt.datum_reagent_drug_maint_powder.Text;
         description = "An unknown powder that you most likely gotten from an assistant, a bored chemist... or cooked yourself. It is a refined form of tar that enhances your mental ability, making you learn stuff a lot faster.";
         color = "#ffffff";
         metabolization_rate = 0.1f;
@@ -877,7 +878,7 @@ public partial class datum_reagent_drug_maint_sludge
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:449
     public datum_reagent_drug_maint_sludge()
     {
-        name = "Maintenance Sludge";
+        name = Tt.datum_reagent_drug_maint_sludge.Text;
         description = "An unknown sludge that you most likely gotten from an assistant, a bored chemist... or cooked yourself. Half refined, it fills your body with itself, making it more resistant to wounds, but causes toxins to accumulate.";
         color = "#203d2c";
         metabolization_rate = 0.4f;
@@ -902,7 +903,7 @@ public partial class datum_reagent_drug_maint_tar
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:479
     public datum_reagent_drug_maint_tar()
     {
-        name = "Maintenance Tar";
+        name = Tt.datum_reagent_drug_maint_tar.Text;
         description = "An unknown tar that you most likely gotten from an assistant, a bored chemist... or cooked yourself. Raw tar, straight from the floor. It can help you with escaping bad situations at the cost of liver damage.";
         color = "#000000";
         overdose_threshold = 30;
@@ -925,7 +926,7 @@ public partial class datum_reagent_drug_mushroomhallucinogen
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:502
     public datum_reagent_drug_mushroomhallucinogen()
     {
-        name = "Mushroom Hallucinogen";
+        name = Tt.datum_reagent_drug_mushroomhallucinogen.Text;
         description = "A strong hallucinogenic drug derived from certain species of mushroom.";
         color = "#E700E7";
         metabolization_rate = 0.040000003f;
@@ -955,7 +956,7 @@ public partial class datum_reagent_drug_blastoff
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:599
     public datum_reagent_drug_blastoff()
     {
-        name = "bLaSToFF";
+        name = Tt.datum_reagent_drug_blastoff.Text;
         description = "A drug for the hardcore party crowd said to enhance one's abilities on the dance floor.\nMost old heads refuse to touch this stuff, perhaps because memories of the luna discotheque incident are seared into their brains.";
         color = "#9015a9";
         taste_description = "holodisk cleaner";
@@ -981,7 +982,7 @@ public partial class datum_reagent_drug_saturnx
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:725
     public datum_reagent_drug_saturnx()
     {
-        name = "Saturn-X";
+        name = Tt.datum_reagent_drug_saturnx.Text;
         description = "This compound was first discovered during the infancy of cloaking technology and at the time thought to be a promising candidate agent. It was withdrawn for consideration after the researchers discovered a slew of associated safety issues including thought disorders and hepatoxicity.";
         taste_description = "metallic bitterness";
         color = "#638b9b";
@@ -1006,7 +1007,7 @@ public partial class datum_reagent_drug_saturnx_stable : datum_reagent_drug_satu
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:815
     public datum_reagent_drug_saturnx_stable()
     {
-        name = "Stabilized Saturn-X";
+        name = Tt.datum_reagent_drug_saturnx_stable.Text;
         description = "A chemical extract originating from the Saturn-X compound, stabilized and safer for tactical use. After the recipe was discovered, it was planned to be put into mass production, but the program fell apart after its lead disappeared and was never seen again.";
         metabolization_rate = 0.030000001f;
         overdose_threshold = 50;
@@ -1027,7 +1028,7 @@ public partial class datum_reagent_drug_kronkaine
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:831
     public datum_reagent_drug_kronkaine()
     {
-        name = "Kronkaine";
+        name = Tt.datum_reagent_drug_kronkaine.Text;
         description = "A highly illegal stimulant from the edge of the galaxy.\nIt is said the average kronkaine addict causes as much criminal damage as five stick up men, two rascals and one proferssional cambringo hustler combined.";
         color = "#FAFAFA";
         taste_description = "numbing bitterness";
@@ -1054,7 +1055,7 @@ public partial class datum_reagent_drug_kronkaine_gore
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:929
     public datum_reagent_drug_kronkaine_gore()
     {
-        name = "Gore";
+        name = Tt.datum_reagent_drug_kronkaine_gore.Text;
         description = "Dirty Kronkaine. You have to be pretty dumb to take this. Don't. Overdose.";
         color = "#ffbebe";
         ph = 4;
@@ -1071,7 +1072,7 @@ public partial class datum_reagent_drug_syndol
     // tg: code/modules/reagents/chemistry/reagents/drug_reagents.dm:956
     public datum_reagent_drug_syndol()
     {
-        name = "Syndol";
+        name = Tt.datum_reagent_drug_syndol.Text;
         description = "A potent and addictive hallucinogen used by syndicate agents to disorient certain targets. It is said that the hallucinations it causes are tailored to the user's fears, but tests have been inconclusive, with subjects in security and assistants reporting wildly different experiences.";
         color = "#c90000";
         taste_description = "metallic";
@@ -1098,7 +1099,7 @@ public partial class datum_reagent_impurity
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents.dm:7
     public datum_reagent_impurity()
     {
-        name = "Chemical Isomers";
+        name = Tt.datum_reagent_impurity.Text;
         description = "Impure chemical isomers made from suboptimal reactions. Causes mild liver damage";
         chemical_flags = 20;
         ph = 3;
@@ -1115,7 +1116,7 @@ public partial class datum_reagent_impurity_healing : datum_reagent_impurity
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:10
     public datum_reagent_impurity_healing()
     {
-        name = "Healing Impure Reagent";
+        name = Tt.datum_reagent_impurity_healing.Text;
         description = "Not all impure reagents are bad! Sometimes you might want to specifically make these!";
         chemical_flags = 0;
         liver_damage = 0;
@@ -1136,7 +1137,7 @@ public partial class datum_reagent_impurity_healing_medicine_failure
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:29
     public datum_reagent_impurity_healing_medicine_failure()
     {
-        name = "Insolvent Medicinal Precipitate";
+        name = Tt.datum_reagent_impurity_healing_medicine_failure.Text;
         description = "A viscous mess of various medicines. Will heal a damage type at random";
         metabolization_rate = 0.5f;
         ph = 11;
@@ -1158,7 +1159,7 @@ public partial class datum_reagent_impurity_probital_failed
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:173
     public datum_reagent_impurity_probital_failed()
     {
-        name = "Metabolic Inhibition Factor";
+        name = Tt.datum_reagent_impurity_probital_failed.Text;
         description = "This enzyme catalyzes crashes the conversion of nutritious food into healing peptides.";
         metabolization_rate = 0.0125f;
         color = "#b3ff00";
@@ -1184,7 +1185,7 @@ public partial class datum_reagent_impurity_mannitol
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:566
     public datum_reagent_impurity_mannitol()
     {
-        name = "Mannitoil";
+        name = Tt.datum_reagent_impurity_mannitol.Text;
         description = "Gives the patient a temporary speech impediment.";
         color = "#CDCDFF";
         ph = 12.4f;
@@ -1208,7 +1209,7 @@ public partial class datum_reagent_impurity_inacusiate
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:748
     public datum_reagent_impurity_inacusiate()
     {
-        name = "Tinacusiate";
+        name = Tt.datum_reagent_impurity_inacusiate.Text;
         description = "Makes the patient's hearing temporarily funky.";
         color = "#DDDDFF";
         taste_description = "the heat evaporating from your mouth.";
@@ -1232,7 +1233,7 @@ public partial class datum_reagent_impurity_ipecacide
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_toxin_reagents.dm:10
     public datum_reagent_impurity_ipecacide()
     {
-        name = "Ipecacide";
+        name = Tt.datum_reagent_impurity_ipecacide.Text;
         description = "An extremely gross substance that induces vomiting. It is produced when Lipolicide reactions are impure.";
         ph = 7;
         liver_damage = 0;
@@ -1246,7 +1247,7 @@ public partial class datum_reagent_impurity_methanol
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_toxin_reagents.dm:23
     public datum_reagent_impurity_methanol()
     {
-        name = "Methanol";
+        name = Tt.datum_reagent_impurity_methanol.Text;
         description = "A light, colourless liquid with a distinct smell. Ingestion can lead to blindness. It is a byproduct of organisms processing impure Formaldehyde.";
         color = "#aae7e4";
         ph = 7;
@@ -1261,7 +1262,7 @@ public partial class datum_reagent_impurity_chloralax
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_toxin_reagents.dm:37
     public datum_reagent_impurity_chloralax()
     {
-        name = "Chloralax";
+        name = Tt.datum_reagent_impurity_chloralax.Text;
         description = "An oily, colorless and slightly toxic liquid. It is produced when impure choral hydrate is broken down inside an organism.";
         color = "#387774";
         ph = 7;
@@ -1276,7 +1277,7 @@ public partial class datum_reagent_impurity_rosenol
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_toxin_reagents.dm:50
     public datum_reagent_impurity_rosenol()
     {
-        name = "Rosenol";
+        name = Tt.datum_reagent_impurity_rosenol.Text;
         description = "A strange, blue liquid that is produced during impure mindbreaker toxin reactions. Historically it has been abused to write poetry.";
         color = "#0963ad";
         ph = 7;
@@ -1294,7 +1295,7 @@ public partial class datum_reagent_inverse
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents.dm:32
     public datum_reagent_inverse()
     {
-        name = "Toxic Monomers";
+        name = Tt.datum_reagent_inverse.Text;
         description = "Inverse reagents are created when a reagent's purity is below it's inverse threshold. The are created either during ingestion - which will then replace their associated reagent, or some can be created during the reaction process.";
         ph = 2;
         chemical_flags = 4;
@@ -1309,7 +1310,7 @@ public partial class datum_reagent_inverse_eigenswap
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents.dm:64
     public datum_reagent_inverse_eigenswap()
     {
-        name = "Eigenswap";
+        name = Tt.datum_reagent_inverse_eigenswap.Text;
         description = "This reagent is known to swap the handedness of a patient.";
         ph = 3.3f;
         chemical_flags = 0;
@@ -1324,7 +1325,7 @@ public partial class datum_reagent_inverse_cryostylane
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents.dm:92
     public datum_reagent_inverse_cryostylane()
     {
-        name = "Cryogelidia";
+        name = Tt.datum_reagent_inverse_cryostylane.Text;
         description = "Freezes the live or dead patient in a cryostasis ice block. Won't work if you drink it.";
         color = "#03dbfc";
         taste_description = "your tongue freezing, shortly followed by your thoughts. Brr!";
@@ -1341,7 +1342,7 @@ public partial class datum_reagent_inverse_healing : datum_reagent_inverse
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:17
     public datum_reagent_inverse_healing()
     {
-        name = "Healing Inverse Reagent";
+        name = Tt.datum_reagent_inverse_healing.Text;
         description = "Not all impure reagents are bad! Sometimes you might want to specifically make these!";
         chemical_flags = 0;
         tox_damage = 0;
@@ -1364,7 +1365,7 @@ public partial class datum_reagent_inverse_healing_tirimol
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:276
     public datum_reagent_inverse_healing_tirimol()
     {
-        name = "Super Melatonin";
+        name = Tt.datum_reagent_inverse_healing_tirimol.Text;
         description = "This will send the patient to sleep, adding a bonus to the efficacy of all reagents administered.";
         ph = 12.5f;
         self_consuming = 1;
@@ -1394,7 +1395,7 @@ public partial class datum_reagent_inverse_healing_convermol
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:323
     public datum_reagent_inverse_healing_convermol()
     {
-        name = "Coveroli";
+        name = Tt.datum_reagent_inverse_healing_convermol.Text;
         description = "This reagent is known to coat the inside of a patient's lungs, providing greater protection against hot or cold air.";
         ph = 3.82f;
         tox_damage = 0;
@@ -1417,7 +1418,7 @@ public partial class datum_reagent_inverse_healing_syriniver
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:415
     public datum_reagent_inverse_healing_syriniver()
     {
-        name = "Syrinifergus";
+        name = Tt.datum_reagent_inverse_healing_syriniver.Text;
         description = "This reagent reduces the impurity of all non medicines within the patient, reducing their negative effects.";
         self_consuming = 1;
         chemical_flags = 1;
@@ -1439,7 +1440,7 @@ public partial class datum_reagent_inverse_healing_monover
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:452
     public datum_reagent_inverse_healing_monover()
     {
-        name = "Monover";
+        name = Tt.datum_reagent_inverse_healing_monover.Text;
         description = "A toxin treating reagent, that only is effective if it's the only reagent present in the patient.";
         ph = 0.5f;
     }
@@ -1462,7 +1463,7 @@ public partial class datum_reagent_inverse_helgrasp
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:57
     public datum_reagent_inverse_helgrasp()
     {
-        name = "Helgrasp";
+        name = Tt.datum_reagent_inverse_helgrasp.Text;
         description = "This rare and forbidden concoction is thought to bring you closer to the grasp of the Norse goddess Hel.";
         metabolization_rate = 0.5f;
         tox_damage = 0.25f;
@@ -1477,7 +1478,7 @@ public partial class datum_reagent_inverse_helgrasp_heretic : datum_reagent_inve
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:116
     public datum_reagent_inverse_helgrasp_heretic()
     {
-        name = "Grasp of the Mansus";
+        name = Tt.datum_reagent_inverse_helgrasp_heretic.Text;
         description = "The Hand of the Mansus is at your neck.";
         metabolization_rate = 0.5f;
         tox_damage = 0;
@@ -1491,7 +1492,7 @@ public partial class datum_reagent_inverse_libitoil
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:125
     public datum_reagent_inverse_libitoil()
     {
-        name = "Libitoil";
+        name = Tt.datum_reagent_inverse_libitoil.Text;
         description = "Temporarily interferes with a patient's ability to process alcohol.";
         chemical_flags = 0;
         ph = 13.5f;
@@ -1513,7 +1514,7 @@ public partial class datum_reagent_inverse_lentslurri
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:202
     public datum_reagent_inverse_lentslurri()
     {
-        name = "Lentslurri";
+        name = Tt.datum_reagent_inverse_lentslurri.Text;
         description = "A highly addictive muscle relaxant that is made when Lenturi reactions go wrong, this will cause the patient to move slowly.";
         tox_damage = 0;
     }
@@ -1535,7 +1536,7 @@ public partial class datum_reagent_inverse_aiuri
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:218
     public datum_reagent_inverse_aiuri()
     {
-        name = "Aivime";
+        name = Tt.datum_reagent_inverse_aiuri.Text;
         description = "This reagent is known to interfere with the eyesight of a patient.";
         ph = 3.1f;
         tox_damage = 0;
@@ -1556,7 +1557,7 @@ public partial class datum_reagent_inverse_hercuri
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:235
     public datum_reagent_inverse_hercuri()
     {
-        name = "Herignis";
+        name = Tt.datum_reagent_inverse_hercuri.Text;
         description = "This reagent causes a dramatic raise in the patient's body temperature. Overdosing makes the effect even stronger and causes severe liver damage.";
         ph = 0.8f;
         tox_damage = 0;
@@ -1584,7 +1585,7 @@ public partial class datum_reagent_inverse_technetium
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:397
     public datum_reagent_inverse_technetium()
     {
-        name = "Technetium 99";
+        name = Tt.datum_reagent_inverse_technetium.Text;
         description = "A radioactive tracer agent that can improve a scanner's ability to detect internal organ damage. Will poison the patient when present very slowly, purging or using a low dose is recommended after use.";
         metabolization_rate = 0.15f;
         chemical_flags = 0;
@@ -1601,7 +1602,7 @@ public partial class datum_reagent_inverse_penthrite
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:474
     public datum_reagent_inverse_penthrite()
     {
-        name = "Nooartrium";
+        name = Tt.datum_reagent_inverse_penthrite.Text;
         description = "A reagent that is known to stimulate the heart in a dead patient, temporarily bringing back recently dead patients at great cost to their heart.";
         ph = 14;
         metabolization_rate = 0.025f;
@@ -1628,7 +1629,7 @@ public partial class datum_reagent_inverse_neurine
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:608
     public datum_reagent_inverse_neurine()
     {
-        name = "Neruwhine";
+        name = Tt.datum_reagent_inverse_neurine.Text;
         description = "Induces a temporary brain trauma in the patient by redirecting neuron activity.";
         color = "#DCDCAA";
         ph = 13.4f;
@@ -1651,7 +1652,7 @@ public partial class datum_reagent_inverse_corazargh
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:678
     public datum_reagent_inverse_corazargh()
     {
-        name = "Corazargh";
+        name = Tt.datum_reagent_inverse_corazargh.Text;
         description = "Interferes with the body's natural pacemaker, forcing the patient to manually beat their heart.";
         color = "#5F5F5F";
         self_consuming = 1;
@@ -1676,7 +1677,7 @@ public partial class datum_reagent_inverse_antihol
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:706
     public datum_reagent_inverse_antihol()
     {
-        name = "Prohol";
+        name = Tt.datum_reagent_inverse_antihol.Text;
         description = "Promotes alcoholic substances within the patients body, making their effects more potent.";
         taste_description = "alcohol";
         chemical_flags = 2;
@@ -1702,7 +1703,7 @@ public partial class datum_reagent_inverse_oculine
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:721
     public datum_reagent_inverse_oculine()
     {
-        name = "Oculater";
+        name = Tt.datum_reagent_inverse_oculine.Text;
         description = "Temporarily blinds the patient.";
         color = "#DDDDDD";
         taste_description = "funky toxin";
@@ -1726,7 +1727,7 @@ public partial class datum_reagent_inverse_sal_acid
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:787
     public datum_reagent_inverse_sal_acid()
     {
-        name = "Benzoic Acid";
+        name = Tt.datum_reagent_inverse_sal_acid.Text;
         description = "Robust fertilizer that provides a decent range of benefits for plant life.";
         taste_description = "flowers";
         color = "#e6c843";
@@ -1742,7 +1743,7 @@ public partial class datum_reagent_inverse_oxandrolone
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:801
     public datum_reagent_inverse_oxandrolone()
     {
-        name = "Oxymetholone";
+        name = Tt.datum_reagent_inverse_oxandrolone.Text;
         description = "Anabolic steroid that promotes the growth of muscle during and after exercise.";
         color = "#520c23";
         taste_description = "sweat";
@@ -1759,7 +1760,7 @@ public partial class datum_reagent_inverse_salbutamol : datum_reagent_inverse
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:826
     public datum_reagent_inverse_salbutamol()
     {
-        name = "Bamethan";
+        name = Tt.datum_reagent_inverse_salbutamol.Text;
         description = "Blood thinner that drastically increases the chance of receiving bleeding wounds.";
         color = "#ecd4d6";
         taste_description = "paint thinner";
@@ -1783,7 +1784,7 @@ public partial class datum_reagent_inverse_pen_acid
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:836
     public datum_reagent_inverse_pen_acid()
     {
-        name = "Pendetide";
+        name = Tt.datum_reagent_inverse_pen_acid.Text;
         description = "Purges basic toxin healing medications and increases the severity of radiation poisoning.";
         color = "#09ff00";
         ph = 3.7f;
@@ -1800,7 +1801,7 @@ public partial class datum_reagent_inverse_atropine
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:858
     public datum_reagent_inverse_atropine()
     {
-        name = "Hyoscyamine";
+        name = Tt.datum_reagent_inverse_atropine.Text;
         description = "Slowly regenerates all damaged organs, but cannot restore non-functional organs.";
         color = "#273333";
         ph = 13.6f;
@@ -1817,7 +1818,7 @@ public partial class datum_reagent_inverse_ammoniated_mercury
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:893
     public datum_reagent_inverse_ammoniated_mercury()
     {
-        name = "Ammoniated Sludge";
+        name = Tt.datum_reagent_inverse_ammoniated_mercury.Text;
         description = "A ghastly looking mess of mercury by-product. Causes bursts of manic hysteria.";
         color = "#353535";
         ph = 10.2f;
@@ -1832,7 +1833,7 @@ public partial class datum_reagent_inverse_rezadone
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:906
     public datum_reagent_inverse_rezadone()
     {
-        name = "Inreziniver";
+        name = Tt.datum_reagent_inverse_rezadone.Text;
         description = "Makes the user horribly afraid of all things related to fish.";
         color = "#c92eb4";
         ph = 13.9f;
@@ -1848,7 +1849,7 @@ public partial class datum_reagent_inverse_spaceacillin : datum_reagent_inverse
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:922
     public datum_reagent_inverse_spaceacillin()
     {
-        name = "Sepsisillin";
+        name = Tt.datum_reagent_inverse_spaceacillin.Text;
         description = "Weakens the immune system, acclerating the effects of bacteria, viruses, and parasites while negating the effects of immunity boosters.";
         color = "#002f06";
         ph = 8.1f;
@@ -1872,7 +1873,7 @@ public partial class datum_reagent_inverse_krokodil
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:932
     public datum_reagent_inverse_krokodil()
     {
-        name = "Permonid";
+        name = Tt.datum_reagent_inverse_krokodil.Text;
         description = "Highly potent sedative that provides the best benefits for pain management and surgery. Extremely addictive.";
         color = "#15b5dd55";
         metabolization_rate = 0.05f;
@@ -1899,7 +1900,7 @@ public partial class datum_reagent_inverse_bath_salts
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:967
     public datum_reagent_inverse_bath_salts()
     {
-        name = "Monkey Dust";
+        name = Tt.datum_reagent_inverse_bath_salts.Text;
         description = "Oop aak chee aak eek chee. Eek aak oop chee oop aak aak!!";
         color = "#7e3900";
         ph = 14;
@@ -1915,7 +1916,7 @@ public partial class datum_reagent_inverse_aranesp
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1020
     public datum_reagent_inverse_aranesp()
     {
-        name = "Epoetin Alfa";
+        name = Tt.datum_reagent_inverse_aranesp.Text;
         description = "Synthetic medication that induces blood regeneration and wound clotting in patients. Causes adverse side effects, including arterial damage and migraines when excessively used over time.";
         color = "#dee4ff";
         metabolization_rate = 0.125f;
@@ -1932,7 +1933,7 @@ public partial class datum_reagent_inverse_happiness
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1102
     public datum_reagent_inverse_happiness()
     {
-        name = "Sadness";
+        name = Tt.datum_reagent_inverse_happiness.Text;
         description = "Causes severe depressive behavior in users, and actively purges other antidepressants.";
         color = "#0004ff";
         ph = 12;
@@ -1951,7 +1952,7 @@ public partial class datum_reagent_inverse_baldium
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1145
     public datum_reagent_inverse_baldium()
     {
-        name = "Maldium";
+        name = Tt.datum_reagent_inverse_baldium.Text;
         description = "Potent psychotropic that causes intense anger within users.";
         color = "#ff0000";
         ph = 1;
@@ -1972,7 +1973,7 @@ public partial class datum_reagent_inverse_colorful_reagent
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1195
     public datum_reagent_inverse_colorful_reagent()
     {
-        name = "Dulling Reagent";
+        name = Tt.datum_reagent_inverse_colorful_reagent.Text;
         description = "Extremely drab coloring pigment that is favored by corporations who wish to maximize suffering.";
         color = "#808080";
         ph = 10;
@@ -1995,7 +1996,7 @@ public partial class datum_reagent_inverse_gravitum
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:1294
     public datum_reagent_inverse_gravitum()
     {
-        name = "Newtonium";
+        name = Tt.datum_reagent_inverse_gravitum.Text;
         description = "Experimental reagent that induces heavy gravokinetic effects on users.";
         color = "#4b0082";
         ph = 2.3f;
@@ -2011,7 +2012,7 @@ public partial class datum_reagent_blood
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2
     public datum_reagent_blood()
     {
-        name = "Blood";
+        name = Tt.datum_reagent_blood.Text;
         description = "Blood cells suspended in plasma, the most abundant of which being the hemoglobin-containing red blood cells.";
         color = "#C80000";
         metabolization_rate = 2.5f;
@@ -2030,7 +2031,7 @@ public partial class datum_reagent_bone_dust : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:73
     public datum_reagent_bone_dust()
     {
-        name = "Bone Dust";
+        name = Tt.datum_reagent_bone_dust.Text;
         color = "#dbcdcb";
         description = "Ground up bones, gross!";
         taste_description = "the most disgusting grain in existence";
@@ -2044,7 +2045,7 @@ public partial class datum_reagent_vaccine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:80
     public datum_reagent_vaccine()
     {
-        name = "Vaccine";
+        name = Tt.datum_reagent_vaccine.Text;
         color = "#C81040";
         taste_description = "slime";
         penetrates_skin = 0;
@@ -2058,7 +2059,7 @@ public partial class datum_reagent_vaccine_fungal_tb
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:102
     public datum_reagent_vaccine_fungal_tb()
     {
-        name = "Vaccine (Fungal Tuberculosis)";
+        name = Tt.datum_reagent_vaccine_fungal_tb.Text;
     }
 }
 
@@ -2070,7 +2071,7 @@ public partial class datum_reagent_water
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:115
     public datum_reagent_water()
     {
-        name = "Water";
+        name = Tt.datum_reagent_water.Text;
         description = "An ubiquitous chemical substance that is composed of hydrogen and oxygen.";
         color = "#AAAAAA77";
         taste_description = "water";
@@ -2087,7 +2088,7 @@ public partial class datum_reagent_water_mineral
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:256
     public datum_reagent_water_mineral()
     {
-        name = "Mineral Water";
+        name = Tt.datum_reagent_water_mineral.Text;
         chemical_flags = 208;
         randomized_spawns = 16777215;
     }
@@ -2100,7 +2101,7 @@ public partial class datum_reagent_water_salt
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:266
     public datum_reagent_water_salt()
     {
-        name = "Saltwater";
+        name = Tt.datum_reagent_water_salt.Text;
         description = "Water, but salty. Smells like... the station infirmary?";
         color = "#aaaaaa9d";
         taste_description = "the sea";
@@ -2120,7 +2121,7 @@ public partial class datum_reagent_water_holywater
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:316
     public datum_reagent_water_holywater()
     {
-        name = "Holy Water";
+        name = Tt.datum_reagent_water_holywater.Text;
         description = "Water blessed by some deity.";
         color = "#E0E8EF";
         self_consuming = 1;
@@ -2145,7 +2146,7 @@ public partial class datum_reagent_water_hollowwater : datum_reagent_water
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:422
     public datum_reagent_water_hollowwater()
     {
-        name = "Hollow Water";
+        name = Tt.datum_reagent_water_hollowwater.Text;
         description = "An ubiquitous chemical substance that is composed of hydrogen and oxygen, but it looks kinda hollow.";
         color = "#88878777";
         taste_description = "emptyiness";
@@ -2161,7 +2162,7 @@ public partial class datum_reagent_hydrogen_peroxide
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:430
     public datum_reagent_hydrogen_peroxide()
     {
-        name = "Hydrogen Peroxide";
+        name = Tt.datum_reagent_hydrogen_peroxide.Text;
         description = "An ubiquitous chemical substance that is composed of hydrogen and oxygen and oxygen.";
         color = "#AAAAAA77";
         taste_description = "burning water";
@@ -2177,7 +2178,7 @@ public partial class datum_reagent_fuel
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1380
     public datum_reagent_fuel()
     {
-        name = "Welding Fuel";
+        name = Tt.datum_reagent_fuel.Text;
         description = "Required for welders. Flammable.";
         color = "#660000";
         taste_description = "gross metal";
@@ -2204,7 +2205,7 @@ public partial class datum_reagent_fuel_unholywater
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:475
     public datum_reagent_fuel_unholywater()
     {
-        name = "Unholy Water";
+        name = Tt.datum_reagent_fuel_unholywater.Text;
         description = "Something that shouldn't exist on this plane of existence.";
         taste_description = "suffering";
         self_consuming = 1;
@@ -2223,7 +2224,7 @@ public partial class datum_reagent_fuel_oil : datum_reagent_fuel
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1979
     public datum_reagent_fuel_oil()
     {
-        name = "Oil";
+        name = Tt.datum_reagent_fuel_oil.Text;
         description = "Burns in a small smoky fire, can be used to get Ash.";
         color = "#2D2D2D";
         taste_description = "oil";
@@ -2249,7 +2250,7 @@ public partial class datum_reagent_hellwater
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:519
     public datum_reagent_hellwater()
     {
-        name = "Hell Water";
+        name = Tt.datum_reagent_hellwater.Text;
         description = "YOUR FLESH! IT BURNS!";
         taste_description = "burning";
         ph = 0.1f;
@@ -2267,7 +2268,7 @@ public partial class datum_reagent_lube
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:548
     public datum_reagent_lube()
     {
-        name = "Space Lube";
+        name = Tt.datum_reagent_lube.Text;
         description = "Lubricant is a substance introduced between two moving surfaces to reduce the friction and wear between them. giggity.";
         color = "#009CA8";
         taste_description = "cherry";
@@ -2283,7 +2284,7 @@ public partial class datum_reagent_lube_superlube : datum_reagent_lube
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:580
     public datum_reagent_lube_superlube()
     {
-        name = "Super Duper Lube";
+        name = Tt.datum_reagent_lube_superlube.Text;
         description = "This [REDACTED] has been outlawed after the incident on [DATA EXPUNGED].";
         lube_kind = 16;
         chemical_flags = 80;
@@ -2298,7 +2299,7 @@ public partial class datum_reagent_spraytan
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:587
     public datum_reagent_spraytan()
     {
-        name = "Spray Tan";
+        name = Tt.datum_reagent_spraytan.Text;
         description = "A substance applied to the skin to darken the skin.";
         color = "#FFC080";
         metabolization_rate = 2;
@@ -2323,7 +2324,7 @@ public partial class datum_reagent_mutationtoxin
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:695
     public datum_reagent_mutationtoxin()
     {
-        name = "Stable Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin.Text;
         description = "A humanizing toxin.";
         color = "#5EFF3B";
         metabolization_rate = 0.1f;
@@ -2346,7 +2347,7 @@ public partial class datum_reagent_mutationtoxin_classic : datum_reagent_mutatio
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:739
     public datum_reagent_mutationtoxin_classic()
     {
-        name = "Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_classic.Text;
         description = "A corruptive toxin.";
         color = "#13BC5E";
         race = typeof(datum_species_jelly_slime);
@@ -2362,7 +2363,7 @@ public partial class datum_reagent_mutationtoxin_felinid : datum_reagent_mutatio
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:747
     public datum_reagent_mutationtoxin_felinid()
     {
-        name = "Felinid Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_felinid.Text;
         color = "#5EFF3B";
         race = typeof(datum_species_human_felinid);
         taste_description = "something nyat good";
@@ -2378,7 +2379,7 @@ public partial class datum_reagent_mutationtoxin_lizard : datum_reagent_mutation
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:755
     public datum_reagent_mutationtoxin_lizard()
     {
-        name = "Lizard Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_lizard.Text;
         description = "A lizarding toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_lizard);
@@ -2395,7 +2396,7 @@ public partial class datum_reagent_mutationtoxin_fly : datum_reagent_mutationtox
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:764
     public datum_reagent_mutationtoxin_fly()
     {
-        name = "Fly Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_fly.Text;
         description = "An insectifying toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_fly);
@@ -2412,7 +2413,7 @@ public partial class datum_reagent_mutationtoxin_moth : datum_reagent_mutationto
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:773
     public datum_reagent_mutationtoxin_moth()
     {
-        name = "Moth Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_moth.Text;
         description = "A glowing toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_moth);
@@ -2429,7 +2430,7 @@ public partial class datum_reagent_mutationtoxin_ethereal : datum_reagent_mutati
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:782
     public datum_reagent_mutationtoxin_ethereal()
     {
-        name = "Ethereal Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_ethereal.Text;
         description = "An electrifying toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_ethereal);
@@ -2446,7 +2447,7 @@ public partial class datum_reagent_mutationtoxin_pod : datum_reagent_mutationtox
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:791
     public datum_reagent_mutationtoxin_pod()
     {
-        name = "Podperson Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_pod.Text;
         description = "A vegetalizing toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_pod);
@@ -2463,7 +2464,7 @@ public partial class datum_reagent_mutationtoxin_cerulean : datum_reagent_mutati
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:800
     public datum_reagent_mutationtoxin_cerulean()
     {
-        name = "Cerulean Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_cerulean.Text;
         description = "A fishy toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_human_cerulean);
@@ -2480,7 +2481,7 @@ public partial class datum_reagent_mutationtoxin_jelly
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:809
     public datum_reagent_mutationtoxin_jelly()
     {
-        name = "Imperfect Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_jelly.Text;
         description = "A jellyfying toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_jelly);
@@ -2497,7 +2498,7 @@ public partial class datum_reagent_mutationtoxin_golem : datum_reagent_mutationt
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:837
     public datum_reagent_mutationtoxin_golem()
     {
-        name = "Golem Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_golem.Text;
         description = "A crystal toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_golem);
@@ -2514,7 +2515,7 @@ public partial class datum_reagent_mutationtoxin_abductor : datum_reagent_mutati
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:846
     public datum_reagent_mutationtoxin_abductor()
     {
-        name = "Abductor Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_abductor.Text;
         description = "An alien toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_abductor);
@@ -2531,7 +2532,7 @@ public partial class datum_reagent_mutationtoxin_android : datum_reagent_mutatio
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:855
     public datum_reagent_mutationtoxin_android()
     {
-        name = "Android Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_android.Text;
         description = "A robotic toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_android);
@@ -2548,7 +2549,7 @@ public partial class datum_reagent_mutationtoxin_skeleton : datum_reagent_mutati
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:865
     public datum_reagent_mutationtoxin_skeleton()
     {
-        name = "Skeleton Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_skeleton.Text;
         description = "A scary toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_skeleton);
@@ -2565,7 +2566,7 @@ public partial class datum_reagent_mutationtoxin_zombie : datum_reagent_mutation
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:874
     public datum_reagent_mutationtoxin_zombie()
     {
-        name = "Zombie Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_zombie.Text;
         description = "An undead toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_zombie);
@@ -2582,7 +2583,7 @@ public partial class datum_reagent_mutationtoxin_ash : datum_reagent_mutationtox
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:883
     public datum_reagent_mutationtoxin_ash()
     {
-        name = "Ash Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_ash.Text;
         description = "An ashen toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_lizard_ashwalker);
@@ -2599,7 +2600,7 @@ public partial class datum_reagent_mutationtoxin_ghost : datum_reagent_mutationt
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:892
     public datum_reagent_mutationtoxin_ghost()
     {
-        name = "Spirit Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_ghost.Text;
         description = "A spiritual toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_spirit);
@@ -2616,7 +2617,7 @@ public partial class datum_reagent_mutationtoxin_shadow : datum_reagent_mutation
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:902
     public datum_reagent_mutationtoxin_shadow()
     {
-        name = "Shadow Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_shadow.Text;
         description = "A dark toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_shadow);
@@ -2633,7 +2634,7 @@ public partial class datum_reagent_mutationtoxin_plasma : datum_reagent_mutation
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:911
     public datum_reagent_mutationtoxin_plasma()
     {
-        name = "Plasma Mutation Toxin";
+        name = Tt.datum_reagent_mutationtoxin_plasma.Text;
         description = "A plasma-based toxin.";
         color = "#5EFF3B";
         race = typeof(datum_species_plasmaman);
@@ -2650,7 +2651,7 @@ public partial class datum_reagent_mulligan
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:928
     public datum_reagent_mulligan()
     {
-        name = "Mulligan Toxin";
+        name = Tt.datum_reagent_mulligan.Text;
         description = "This toxin will rapidly change the DNA of humanoid beings. Commonly used by Syndicate spies and assassins in need of an emergency ID change.";
         color = "#5EFF3B";
         metabolization_rate = 1E+31f;
@@ -2667,7 +2668,7 @@ public partial class datum_reagent_aslimetoxin
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:946
     public datum_reagent_aslimetoxin()
     {
-        name = "Advanced Mutation Toxin";
+        name = Tt.datum_reagent_aslimetoxin.Text;
         description = "An advanced corruptive toxin produced by slimes.";
         color = "#13BC5E";
         taste_description = "slime";
@@ -2684,7 +2685,7 @@ public partial class datum_reagent_gluttonytoxin
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:960
     public datum_reagent_gluttonytoxin()
     {
-        name = "Gluttony's Blessing";
+        name = Tt.datum_reagent_gluttonytoxin.Text;
         description = "An advanced corruptive toxin produced by something terrible.";
         color = "#5EFF3B";
         taste_description = "decay";
@@ -2699,7 +2700,7 @@ public partial class datum_reagent_serotrotium
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:975
     public datum_reagent_serotrotium()
     {
-        name = "Serotrotium";
+        name = Tt.datum_reagent_serotrotium.Text;
         description = "A chemical compound that promotes concentrated production of the serotonin neurotransmitter in humans.";
         color = "#202040";
         metabolization_rate = 0.05f;
@@ -2717,7 +2718,7 @@ public partial class datum_reagent_oxygen
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:990
     public datum_reagent_oxygen()
     {
-        name = "Oxygen";
+        name = Tt.datum_reagent_oxygen.Text;
         description = "A colorless, odorless gas. Grows on trees but is still pretty valuable.";
         color = "#808080";
         taste_mult = 0;
@@ -2734,7 +2735,7 @@ public partial class datum_reagent_copper
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1006
     public datum_reagent_copper()
     {
-        name = "Copper";
+        name = Tt.datum_reagent_copper.Text;
         description = "A highly ductile metal. Things made out of copper aren't very durable, but it makes a decent material for electrical wiring.";
         color = "#6E3B08";
         taste_description = "metal";
@@ -2751,7 +2752,7 @@ public partial class datum_reagent_nitrogen
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1025
     public datum_reagent_nitrogen()
     {
-        name = "Nitrogen";
+        name = Tt.datum_reagent_nitrogen.Text;
         description = "A colorless, odorless, tasteless gas. A simple asphyxiant that can silently displace vital oxygen.";
         color = "#808080";
         taste_mult = 0;
@@ -2767,7 +2768,7 @@ public partial class datum_reagent_hydrogen : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1038
     public datum_reagent_hydrogen()
     {
-        name = "Hydrogen";
+        name = Tt.datum_reagent_hydrogen.Text;
         description = "A colorless, odorless, nonmetallic, tasteless, highly combustible diatomic gas.";
         color = "#808080";
         taste_mult = 0;
@@ -2784,7 +2785,7 @@ public partial class datum_reagent_potassium : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1047
     public datum_reagent_potassium()
     {
-        name = "Potassium";
+        name = Tt.datum_reagent_potassium.Text;
         description = "A soft, low-melting solid that can easily be cut with a knife. Reacts violently with water.";
         color = "#A0A0A0";
         taste_description = "sweetness";
@@ -2800,7 +2801,7 @@ public partial class datum_reagent_mercury
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1055
     public datum_reagent_mercury()
     {
-        name = "Mercury";
+        name = Tt.datum_reagent_mercury.Text;
         description = "A curious metal that's a liquid at room temperature. Neurodegenerative and very bad for the mind.";
         color = "#484848";
         taste_mult = 0;
@@ -2816,7 +2817,7 @@ public partial class datum_reagent_sulfur : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1072
     public datum_reagent_sulfur()
     {
-        name = "Sulfur";
+        name = Tt.datum_reagent_sulfur.Text;
         description = "A sickly yellow solid mostly known for its nasty smell. It's actually much more helpful than it looks in biochemistry.";
         color = "#BF8C00";
         taste_description = "rotten eggs";
@@ -2833,7 +2834,7 @@ public partial class datum_reagent_carbon
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1081
     public datum_reagent_carbon()
     {
-        name = "Carbon";
+        name = Tt.datum_reagent_carbon.Text;
         description = "A crumbly black solid that, while unexciting on a physical level, forms the base of all known life. Kind of a big deal.";
         color = "#1C1300";
         taste_description = "sour chalk";
@@ -2850,7 +2851,7 @@ public partial class datum_reagent_chlorine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1097
     public datum_reagent_chlorine()
     {
-        name = "Chlorine";
+        name = Tt.datum_reagent_chlorine.Text;
         description = "A pale yellow gas that's well known as an oxidizer. While it forms many harmless molecules in its elemental form it is far from harmless.";
         color = "#FFFB89";
         taste_description = "chlorine";
@@ -2867,7 +2868,7 @@ public partial class datum_reagent_fluorine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1121
     public datum_reagent_fluorine()
     {
-        name = "Fluorine";
+        name = Tt.datum_reagent_fluorine.Text;
         description = "A comically-reactive chemical element. The universe does not want this stuff to exist in this form in the slightest.";
         color = "#808080";
         taste_description = "acid";
@@ -2884,7 +2885,7 @@ public partial class datum_reagent_sodium : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1142
     public datum_reagent_sodium()
     {
-        name = "Sodium";
+        name = Tt.datum_reagent_sodium.Text;
         description = "A soft silver metal that can easily be cut with a knife. It's not salt just yet, so refrain from putting it on your chips.";
         color = "#808080";
         taste_description = "salty metal";
@@ -2901,7 +2902,7 @@ public partial class datum_reagent_phosphorus
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1151
     public datum_reagent_phosphorus()
     {
-        name = "Phosphorus";
+        name = Tt.datum_reagent_phosphorus.Text;
         description = "A ruddy red powder that burns readily. Though it comes in many colors, the general theme is always the same.";
         color = "#832828";
         taste_description = "vinegar";
@@ -2918,7 +2919,7 @@ public partial class datum_reagent_lithium
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1166
     public datum_reagent_lithium()
     {
-        name = "Lithium";
+        name = Tt.datum_reagent_lithium.Text;
         description = "A silver metal, its claim to fame is its remarkably low density. Using it is a bit too effective in calming oneself down.";
         color = "#808080";
         taste_description = "metal";
@@ -2935,7 +2936,7 @@ public partial class datum_reagent_glycerol : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1182
     public datum_reagent_glycerol()
     {
-        name = "Glycerol";
+        name = Tt.datum_reagent_glycerol.Text;
         description = "A simple polyol compound. Sweet-tasting and of low toxicity.";
         color = "#D3B913";
         taste_description = "sweetness";
@@ -2954,7 +2955,7 @@ public partial class datum_reagent_space_cleaner
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1440
     public datum_reagent_space_cleaner()
     {
-        name = "Space Cleaner";
+        name = Tt.datum_reagent_space_cleaner.Text;
         description = "A compound used to clean things. Now with 50% more sodium hypochlorite! Can be used to clean wounds, but it's not really meant for that.";
         color = "#A5F0EE";
         taste_description = "sourness";
@@ -2973,7 +2974,7 @@ public partial class datum_reagent_space_cleaner_sterilizine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1191
     public datum_reagent_space_cleaner_sterilizine()
     {
-        name = "Sterilizine";
+        name = Tt.datum_reagent_space_cleaner_sterilizine.Text;
         description = "Sterilizes wounds in preparation for surgery.";
         color = "#D0EFEE";
         taste_description = "bitterness";
@@ -2990,7 +2991,7 @@ public partial class datum_reagent_space_cleaner_ez_clean
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1480
     public datum_reagent_space_cleaner_ez_clean()
     {
-        name = "EZ Clean";
+        name = Tt.datum_reagent_space_cleaner_ez_clean.Text;
         description = "A powerful, acidic cleaner sold by Waffle Corp. Affects organic matter while leaving other objects unaffected.";
         metabolization_rate = 0.3f;
         taste_description = "acid";
@@ -3007,7 +3008,7 @@ public partial class datum_reagent_iron
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1210
     public datum_reagent_iron()
     {
-        name = "Iron";
+        name = Tt.datum_reagent_iron.Text;
         description = "Pure iron is a metal.";
         taste_description = "iron";
         material = typeof(datum_material_iron);
@@ -3025,7 +3026,7 @@ public partial class datum_reagent_gold : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1220
     public datum_reagent_gold()
     {
-        name = "Gold";
+        name = Tt.datum_reagent_gold.Text;
         description = "Gold is a dense, soft, shiny metal and the most malleable and ductile metal known.";
         color = "#F7C430";
         taste_description = "expensive metal";
@@ -3042,7 +3043,7 @@ public partial class datum_reagent_gold_cursed : datum_reagent_gold
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3473
     public datum_reagent_gold_cursed()
     {
-        name = "Cursed Gold";
+        name = Tt.datum_reagent_gold_cursed.Text;
         metabolization_rate = 0.040000003f;
     }
 }
@@ -3054,7 +3055,7 @@ public partial class datum_reagent_silver : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1229
     public datum_reagent_silver()
     {
-        name = "Silver";
+        name = Tt.datum_reagent_silver.Text;
         description = "A soft, white, lustrous transition metal, it has the highest electrical conductivity of any element and the highest thermal conductivity of any metal.";
         color = "#D0D0D0";
         taste_description = "expensive yet reasonable metal";
@@ -3074,7 +3075,7 @@ public partial class datum_reagent_uranium
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1238
     public datum_reagent_uranium()
     {
-        name = "Uranium";
+        name = Tt.datum_reagent_uranium.Text;
         description = "A jade-green metallic chemical element in the actinide series, weakly radioactive.";
         color = "#5E9964";
         taste_description = "the inside of a reactor";
@@ -3093,7 +3094,7 @@ public partial class datum_reagent_uranium_radium : datum_reagent_uranium
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1322
     public datum_reagent_uranium_radium()
     {
-        name = "Radium";
+        name = Tt.datum_reagent_uranium_radium.Text;
         description = "Radium is an alkaline earth metal. It is extremely radioactive.";
         color = "#00CC00";
         taste_description = "the colour blue and regret";
@@ -3113,7 +3114,7 @@ public partial class datum_reagent_uranium_uraniumvirusfood : datum_reagent_uran
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2634
     public datum_reagent_uranium_uraniumvirusfood()
     {
-        name = "Decaying Uranium Gel";
+        name = Tt.datum_reagent_uranium_uraniumvirusfood.Text;
         color = "#67ADBA";
         taste_description = "the inside of a reactor";
         chemical_flags = 16;
@@ -3128,7 +3129,7 @@ public partial class datum_reagent_uranium_uraniumvirusfood_unstable : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2641
     public datum_reagent_uranium_uraniumvirusfood_unstable()
     {
-        name = "Unstable Uranium Gel";
+        name = Tt.datum_reagent_uranium_uraniumvirusfood_unstable.Text;
         color = "#2FF2CB";
         taste_description = "the inside of a reactor";
         chemical_flags = 16;
@@ -3143,7 +3144,7 @@ public partial class datum_reagent_uranium_uraniumvirusfood_stable : datum_reage
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2648
     public datum_reagent_uranium_uraniumvirusfood_stable()
     {
-        name = "Stable Uranium Gel";
+        name = Tt.datum_reagent_uranium_uraniumvirusfood_stable.Text;
         color = "#04506C";
         taste_description = "the inside of a reactor";
         chemical_flags = 16;
@@ -3158,7 +3159,7 @@ public partial class datum_reagent_bluespace
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1334
     public datum_reagent_bluespace()
     {
-        name = "Bluespace Dust";
+        name = Tt.datum_reagent_bluespace.Text;
         description = "A dust composed of microscopic bluespace crystals, with minor space-warping properties.";
         color = "#0000CC";
         taste_description = "fizzling blue";
@@ -3176,7 +3177,7 @@ public partial class datum_reagent_aluminium : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1362
     public datum_reagent_aluminium()
     {
-        name = "Aluminium";
+        name = Tt.datum_reagent_aluminium.Text;
         description = "A silvery white and ductile member of the boron group of chemical elements.";
         color = "#A8A8A8";
         taste_description = "metal";
@@ -3192,7 +3193,7 @@ public partial class datum_reagent_silicon : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1370
     public datum_reagent_silicon()
     {
-        name = "Silicon";
+        name = Tt.datum_reagent_silicon.Text;
         description = "A tetravalent metalloid, silicon is less reactive than its chemical analog carbon.";
         color = "#A8A8A8";
         taste_mult = 0;
@@ -3210,7 +3211,7 @@ public partial class datum_reagent_cryptobiolin
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1511
     public datum_reagent_cryptobiolin()
     {
-        name = "Cryptobiolin";
+        name = Tt.datum_reagent_cryptobiolin.Text;
         description = "Cryptobiolin causes confusion and dizziness.";
         color = "#ADB5DB";
         metabolization_rate = 0.3f;
@@ -3228,7 +3229,7 @@ public partial class datum_reagent_impedrezene
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1534
     public datum_reagent_impedrezene()
     {
-        name = "Impedrezene";
+        name = Tt.datum_reagent_impedrezene.Text;
         description = "A narcotic that impedes one's ability by slowing down the higher brain cell functions.";
         color = "#E07DDD";
         taste_description = "numbness";
@@ -3252,7 +3253,7 @@ public partial class datum_reagent_cyborg_mutation_nanomachines
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1555
     public datum_reagent_cyborg_mutation_nanomachines()
     {
-        name = "Nanomachines";
+        name = Tt.datum_reagent_cyborg_mutation_nanomachines.Text;
         description = "Microscopic construction robots. Nanomachines son!";
         color = "#535E66";
         taste_description = "sludge";
@@ -3268,7 +3269,7 @@ public partial class datum_reagent_xenomicrobes
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1571
     public datum_reagent_xenomicrobes()
     {
-        name = "Xenomicrobes";
+        name = Tt.datum_reagent_xenomicrobes.Text;
         description = "Microbes with an entirely alien cellular structure.";
         color = "#535E66";
         taste_description = "sludge";
@@ -3284,7 +3285,7 @@ public partial class datum_reagent_fungalspores
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1584
     public datum_reagent_fungalspores()
     {
-        name = "Tubercle Bacillus Cosmosis Microbes";
+        name = Tt.datum_reagent_fungalspores.Text;
         description = "Active fungal spores.";
         color = "#92D17D";
         taste_description = "slime";
@@ -3300,7 +3301,7 @@ public partial class datum_reagent_snail
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1597
     public datum_reagent_snail()
     {
-        name = "Agent-S";
+        name = Tt.datum_reagent_snail.Text;
         description = "Virological agent that infects the subject with Gastrolosis.";
         color = "#003300";
         taste_description = "goo";
@@ -3316,7 +3317,7 @@ public partial class datum_reagent_fluorosurfactant : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1610
     public datum_reagent_fluorosurfactant()
     {
-        name = "Fluorosurfactant";
+        name = Tt.datum_reagent_fluorosurfactant.Text;
         description = "A perfluoronated sulfonic acid that forms a foam when mixed with water.";
         color = "#9E6B38";
         taste_description = "metal";
@@ -3333,7 +3334,7 @@ public partial class datum_reagent_foaming_agent : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1619
     public datum_reagent_foaming_agent()
     {
-        name = "Foaming Agent";
+        name = Tt.datum_reagent_foaming_agent.Text;
         description = "An agent that yields metallic foam when mixed with light metal and a strong acid.";
         color = "#664B63";
         taste_description = "metal";
@@ -3350,7 +3351,7 @@ public partial class datum_reagent_smart_foaming_agent : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1628
     public datum_reagent_smart_foaming_agent()
     {
-        name = "Smart Foaming Agent";
+        name = Tt.datum_reagent_smart_foaming_agent.Text;
         description = "An agent that yields metallic foam which conforms to area boundaries when mixed with light metal and a strong acid.";
         color = "#664B63";
         taste_description = "metal";
@@ -3367,7 +3368,7 @@ public partial class datum_reagent_ammonia
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1637
     public datum_reagent_ammonia()
     {
-        name = "Ammonia";
+        name = Tt.datum_reagent_ammonia.Text;
         description = "A caustic substance commonly used in fertilizer or household cleaners.";
         color = "#404030";
         taste_description = "mordant";
@@ -3384,7 +3385,7 @@ public partial class datum_reagent_diethylamine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1655
     public datum_reagent_diethylamine()
     {
-        name = "Diethylamine";
+        name = Tt.datum_reagent_diethylamine.Text;
         description = "A secondary amine, mildly corrosive.";
         color = "#604030";
         taste_description = "iron";
@@ -3401,7 +3402,7 @@ public partial class datum_reagent_carbondioxide
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1673
     public datum_reagent_carbondioxide()
     {
-        name = "Carbon Dioxide";
+        name = Tt.datum_reagent_carbondioxide.Text;
         description = "A gas commonly produced by burning carbon fuels. You're constantly producing this in your lungs.";
         color = "#B0B0B0";
         taste_description = "something unknowable";
@@ -3417,7 +3418,7 @@ public partial class datum_reagent_nitrous_oxide
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1687
     public datum_reagent_nitrous_oxide()
     {
-        name = "Nitrous Oxide";
+        name = Tt.datum_reagent_nitrous_oxide.Text;
         description = "A potent oxidizer used as fuel in rockets and as an anaesthetic during surgery. As it is an anticoagulant, nitrous oxide is best used alongside sanguirite to allow blood clotting to continue.";
         metabolization_rate = 0.3f;
         color = "#808080";
@@ -3441,7 +3442,7 @@ public partial class datum_reagent_colorful_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2333
     public datum_reagent_colorful_reagent()
     {
-        name = "Colorful Reagent";
+        name = Tt.datum_reagent_colorful_reagent.Text;
         description = "Thoroughly sample the rainbow.";
         color = "#808080";
         taste_description = "rainbows";
@@ -3468,7 +3469,7 @@ public partial class datum_reagent_colorful_reagent_powder
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1739
     public datum_reagent_colorful_reagent_powder()
     {
-        name = "Mundane Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder.Text;
         description = "A powder that is used for coloring things.";
         color = "#FFFFFF";
         taste_description = "the back of class";
@@ -3483,7 +3484,7 @@ public partial class datum_reagent_colorful_reagent_powder_red : datum_reagent_c
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1756
     public datum_reagent_colorful_reagent_powder_red()
     {
-        name = "Red Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_red.Text;
         colorname = "red";
         color = "#DA0000";
         ph = 0.5f;
@@ -3506,7 +3507,7 @@ public partial class datum_reagent_colorful_reagent_powder_red_crayon : datum_re
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1833
     public datum_reagent_colorful_reagent_powder_red_crayon()
     {
-        name = "Red Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_red_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3520,7 +3521,7 @@ public partial class datum_reagent_colorful_reagent_powder_orange : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1765
     public datum_reagent_colorful_reagent_powder_orange()
     {
-        name = "Orange Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_orange.Text;
         colorname = "orange";
         color = "#FF9300";
         ph = 2;
@@ -3541,7 +3542,7 @@ public partial class datum_reagent_colorful_reagent_powder_orange_crayon : datum
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1839
     public datum_reagent_colorful_reagent_powder_orange_crayon()
     {
-        name = "Orange Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_orange_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3555,7 +3556,7 @@ public partial class datum_reagent_colorful_reagent_powder_yellow : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1772
     public datum_reagent_colorful_reagent_powder_yellow()
     {
-        name = "Yellow Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_yellow.Text;
         colorname = "yellow";
         color = "#FFF200";
         ph = 5;
@@ -3578,7 +3579,7 @@ public partial class datum_reagent_colorful_reagent_powder_yellow_crayon : datum
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1845
     public datum_reagent_colorful_reagent_powder_yellow_crayon()
     {
-        name = "Yellow Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_yellow_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3592,7 +3593,7 @@ public partial class datum_reagent_colorful_reagent_powder_green : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1781
     public datum_reagent_colorful_reagent_powder_green()
     {
-        name = "Green Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_green.Text;
         colorname = "green";
         color = "#A8E61D";
         chemical_flags = 16;
@@ -3614,7 +3615,7 @@ public partial class datum_reagent_colorful_reagent_powder_green_crayon : datum_
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1851
     public datum_reagent_colorful_reagent_powder_green_crayon()
     {
-        name = "Green Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_green_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3628,7 +3629,7 @@ public partial class datum_reagent_colorful_reagent_powder_blue : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1789
     public datum_reagent_colorful_reagent_powder_blue()
     {
-        name = "Blue Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_blue.Text;
         colorname = "blue";
         color = "#00B7EF";
         ph = 10;
@@ -3651,7 +3652,7 @@ public partial class datum_reagent_colorful_reagent_powder_blue_crayon : datum_r
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1857
     public datum_reagent_colorful_reagent_powder_blue_crayon()
     {
-        name = "Blue Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_blue_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3665,7 +3666,7 @@ public partial class datum_reagent_colorful_reagent_powder_purple : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1798
     public datum_reagent_colorful_reagent_powder_purple()
     {
-        name = "Purple Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_purple.Text;
         colorname = "purple";
         color = "#DA00FF";
         ph = 13;
@@ -3688,7 +3689,7 @@ public partial class datum_reagent_colorful_reagent_powder_purple_crayon : datum
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1863
     public datum_reagent_colorful_reagent_powder_purple_crayon()
     {
-        name = "Purple Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_purple_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3702,7 +3703,7 @@ public partial class datum_reagent_colorful_reagent_powder_invisible : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1807
     public datum_reagent_colorful_reagent_powder_invisible()
     {
-        name = "Invisible Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_invisible.Text;
         colorname = "invisible";
         color = "#FFFFFF00";
         chemical_flags = 16;
@@ -3724,7 +3725,7 @@ public partial class datum_reagent_colorful_reagent_powder_black : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1815
     public datum_reagent_colorful_reagent_powder_black()
     {
-        name = "Black Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_black.Text;
         colorname = "black";
         color = "#1C1C1C";
         chemical_flags = 16;
@@ -3746,7 +3747,7 @@ public partial class datum_reagent_colorful_reagent_powder_black_crayon : datum_
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1871
     public datum_reagent_colorful_reagent_powder_black_crayon()
     {
-        name = "Black Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_black_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3760,7 +3761,7 @@ public partial class datum_reagent_colorful_reagent_powder_white : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1823
     public datum_reagent_colorful_reagent_powder_white()
     {
-        name = "White Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_white.Text;
         colorname = "white";
         color = "#FFFFFF";
         chemical_flags = 16;
@@ -3782,7 +3783,7 @@ public partial class datum_reagent_colorful_reagent_powder_white_crayon : datum_
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1877
     public datum_reagent_colorful_reagent_powder_white_crayon()
     {
-        name = "White Crayon Powder";
+        name = Tt.datum_reagent_colorful_reagent_powder_white_crayon.Text;
         can_color_mobs = 0;
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -3798,7 +3799,7 @@ public partial class datum_reagent_plantnutriment
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1885
     public datum_reagent_plantnutriment()
     {
-        name = "Generic Nutriment";
+        name = Tt.datum_reagent_plantnutriment.Text;
         description = "Some kind of nutriment. You can't really tell what it is. You should probably report it, along with how you obtained it.";
         color = "#000000";
         taste_description = "plant food";
@@ -3813,7 +3814,7 @@ public partial class datum_reagent_plantnutriment_eznutriment
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1902
     public datum_reagent_plantnutriment_eznutriment()
     {
-        name = "E-Z Nutrient";
+        name = Tt.datum_reagent_plantnutriment_eznutriment.Text;
         description = "Contains electrolytes. It's what plants crave.";
         color = "#376400";
         tox_prob = 5;
@@ -3829,7 +3830,7 @@ public partial class datum_reagent_plantnutriment_left4zednutriment
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1917
     public datum_reagent_plantnutriment_left4zednutriment()
     {
-        name = "Left 4 Zed";
+        name = Tt.datum_reagent_plantnutriment_left4zednutriment.Text;
         description = "Unstable nutriment that makes plants mutate more often than usual.";
         color = "#1A1E4D";
         tox_prob = 13;
@@ -3845,7 +3846,7 @@ public partial class datum_reagent_plantnutriment_robustharvestnutriment
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1929
     public datum_reagent_plantnutriment_robustharvestnutriment()
     {
-        name = "Robust Harvest";
+        name = Tt.datum_reagent_plantnutriment_robustharvestnutriment.Text;
         description = "Very potent nutriment that slows plants from mutating.";
         color = "#9D9D00";
         tox_prob = 8;
@@ -3861,7 +3862,7 @@ public partial class datum_reagent_plantnutriment_endurogrow
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1944
     public datum_reagent_plantnutriment_endurogrow()
     {
-        name = "Enduro Grow";
+        name = Tt.datum_reagent_plantnutriment_endurogrow.Text;
         description = "A specialized nutriment, which decreases product quantity and potency, but strengthens the plants endurance.";
         color = "#a06fa7";
         tox_prob = 8;
@@ -3877,7 +3878,7 @@ public partial class datum_reagent_plantnutriment_liquidearthquake
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1959
     public datum_reagent_plantnutriment_liquidearthquake()
     {
-        name = "Liquid Earthquake";
+        name = Tt.datum_reagent_plantnutriment_liquidearthquake.Text;
         description = "A specialized nutriment, which increases the plant's production speed, as well as it's susceptibility to weeds.";
         color = "#912e00";
         tox_prob = 13;
@@ -3893,7 +3894,7 @@ public partial class datum_reagent_stable_plasma
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:1991
     public datum_reagent_stable_plasma()
     {
-        name = "Stable Plasma";
+        name = Tt.datum_reagent_stable_plasma.Text;
         description = "Non-flammable plasma locked into a liquid form that cannot ignite or become gaseous/solid.";
         color = "#2D2D2D";
         taste_description = "bitterness";
@@ -3911,7 +3912,7 @@ public partial class datum_reagent_iodine : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2005
     public datum_reagent_iodine()
     {
-        name = "Iodine";
+        name = Tt.datum_reagent_iodine.Text;
         description = "Commonly added to table salt as a nutrient. On its own it tastes far less pleasing.";
         color = "#BC8A00";
         taste_description = "metal";
@@ -3930,7 +3931,7 @@ public partial class datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2014
     public datum_reagent_carpet()
     {
-        name = "Carpet";
+        name = Tt.datum_reagent_carpet.Text;
         description = "For those that need a more creative way to roll out a red carpet.";
         color = "#771100";
         taste_description = "carpet";
@@ -3946,7 +3947,7 @@ public partial class datum_reagent_carpet_black : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2028
     public datum_reagent_carpet_black()
     {
-        name = "Black Carpet";
+        name = Tt.datum_reagent_carpet_black.Text;
         description = "The carpet also comes in... BLAPCK";
         color = "#1E1E1E";
         taste_description = "licorice";
@@ -3963,7 +3964,7 @@ public partial class datum_reagent_carpet_blue : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2037
     public datum_reagent_carpet_blue()
     {
-        name = "Blue Carpet";
+        name = Tt.datum_reagent_carpet_blue.Text;
         description = "For those that really need to chill out for a while.";
         color = "#0000DC";
         taste_description = "frozen carpet";
@@ -3980,7 +3981,7 @@ public partial class datum_reagent_carpet_cyan : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2046
     public datum_reagent_carpet_cyan()
     {
-        name = "Cyan Carpet";
+        name = Tt.datum_reagent_carpet_cyan.Text;
         description = "For those that need a throwback to the years of using poison as a construction material. Smells like asbestos.";
         color = "#00B4FF";
         taste_description = "asbestos";
@@ -3997,7 +3998,7 @@ public partial class datum_reagent_carpet_green : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2055
     public datum_reagent_carpet_green()
     {
-        name = "Green Carpet";
+        name = Tt.datum_reagent_carpet_green.Text;
         description = "For those that need the perfect flourish for green eggs and ham.";
         color = "#A8E61D";
         taste_description = "Green";
@@ -4014,7 +4015,7 @@ public partial class datum_reagent_carpet_orange : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2064
     public datum_reagent_carpet_orange()
     {
-        name = "Orange Carpet";
+        name = Tt.datum_reagent_carpet_orange.Text;
         description = "For those that prefer a healthy carpet to go along with their healthy diet.";
         color = "#E78108";
         taste_description = "orange juice";
@@ -4031,7 +4032,7 @@ public partial class datum_reagent_carpet_purple : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2073
     public datum_reagent_carpet_purple()
     {
-        name = "Purple Carpet";
+        name = Tt.datum_reagent_carpet_purple.Text;
         description = "For those that need to waste copious amounts of healing jelly in order to look fancy.";
         color = "#91D865";
         taste_description = "jelly";
@@ -4048,7 +4049,7 @@ public partial class datum_reagent_carpet_red : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2082
     public datum_reagent_carpet_red()
     {
-        name = "Red Carpet";
+        name = Tt.datum_reagent_carpet_red.Text;
         description = "For those that need an even redder carpet.";
         color = "#731008";
         taste_description = "blood and gibs";
@@ -4065,7 +4066,7 @@ public partial class datum_reagent_carpet_royal
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2091
     public datum_reagent_carpet_royal()
     {
-        name = "Royal Carpet?";
+        name = Tt.datum_reagent_carpet_royal.Text;
         description = "For those that break the game and need to make an issue report.";
     }
 }
@@ -4077,7 +4078,7 @@ public partial class datum_reagent_carpet_royal_black : datum_reagent_carpet_roy
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2111
     public datum_reagent_carpet_royal_black()
     {
-        name = "Royal Black Carpet";
+        name = Tt.datum_reagent_carpet_royal_black.Text;
         description = "For those that feel the need to show off their time-wasting skills.";
         color = "#000000";
         taste_description = "royalty";
@@ -4094,7 +4095,7 @@ public partial class datum_reagent_carpet_royal_blue : datum_reagent_carpet_roya
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2120
     public datum_reagent_carpet_royal_blue()
     {
-        name = "Royal Blue Carpet";
+        name = Tt.datum_reagent_carpet_royal_blue.Text;
         description = "For those that feel the need to show off their time-wasting skills... in BLUE.";
         color = "#5A64C8";
         taste_description = "blueyalty";
@@ -4111,7 +4112,7 @@ public partial class datum_reagent_carpet_neon : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2129
     public datum_reagent_carpet_neon()
     {
-        name = "Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon.Text;
         description = "For those who like the 1980s, Vegas, and debugging.";
         color = "#333333";
         taste_description = "neon";
@@ -4129,7 +4130,7 @@ public partial class datum_reagent_carpet_neon_simple_white : datum_reagent_carp
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2139
     public datum_reagent_carpet_neon_simple_white()
     {
-        name = "Simple White Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_white.Text;
         description = "For those who like fluorescent lighting.";
         color = "#F0FAFA";
         taste_description = "sodium vapor";
@@ -4146,7 +4147,7 @@ public partial class datum_reagent_carpet_neon_simple_red : datum_reagent_carpet
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2148
     public datum_reagent_carpet_neon_simple_red()
     {
-        name = "Simple Red Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_red.Text;
         description = "For those who like a bit of uncertainty.";
         color = "#FF0000";
         taste_description = "neon hallucinations";
@@ -4163,7 +4164,7 @@ public partial class datum_reagent_carpet_neon_simple_orange : datum_reagent_car
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2157
     public datum_reagent_carpet_neon_simple_orange()
     {
-        name = "Simple Orange Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_orange.Text;
         description = "For those who like some sharp edges.";
         color = "#FF9900";
         taste_description = "neon spines";
@@ -4180,7 +4181,7 @@ public partial class datum_reagent_carpet_neon_simple_yellow : datum_reagent_car
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2166
     public datum_reagent_carpet_neon_simple_yellow()
     {
-        name = "Simple Yellow Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_yellow.Text;
         description = "For those who need a little stability in their lives.";
         color = "#FFFF00";
         taste_description = "stabilized neon";
@@ -4197,7 +4198,7 @@ public partial class datum_reagent_carpet_neon_simple_lime : datum_reagent_carpe
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2175
     public datum_reagent_carpet_neon_simple_lime()
     {
-        name = "Simple Lime Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_lime.Text;
         description = "For those who need a little bitterness.";
         color = "#32CD32";
         taste_description = "neon citrus";
@@ -4214,7 +4215,7 @@ public partial class datum_reagent_carpet_neon_simple_green : datum_reagent_carp
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2184
     public datum_reagent_carpet_neon_simple_green()
     {
-        name = "Simple Green Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_green.Text;
         description = "For those who need a little bit of change in their lives.";
         color = "#008000";
         taste_description = "radium";
@@ -4231,7 +4232,7 @@ public partial class datum_reagent_carpet_neon_simple_teal : datum_reagent_carpe
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2193
     public datum_reagent_carpet_neon_simple_teal()
     {
-        name = "Simple Teal Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_teal.Text;
         description = "For those who need a smoke.";
         color = "#008080";
         taste_description = "neon tobacco";
@@ -4248,7 +4249,7 @@ public partial class datum_reagent_carpet_neon_simple_cyan : datum_reagent_carpe
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2202
     public datum_reagent_carpet_neon_simple_cyan()
     {
-        name = "Simple Cyan Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_cyan.Text;
         description = "For those who need to take a breath.";
         color = "#00A2FF";
         taste_description = "neon air";
@@ -4265,7 +4266,7 @@ public partial class datum_reagent_carpet_neon_simple_blue : datum_reagent_carpe
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2211
     public datum_reagent_carpet_neon_simple_blue()
     {
-        name = "Simple Blue Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_blue.Text;
         description = "For those who need to feel joy again.";
         color = "#000080";
         taste_description = "neon blue";
@@ -4282,7 +4283,7 @@ public partial class datum_reagent_carpet_neon_simple_purple : datum_reagent_car
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2220
     public datum_reagent_carpet_neon_simple_purple()
     {
-        name = "Simple Purple Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_purple.Text;
         description = "For those that need a little bit of exploration.";
         color = "#800080";
         taste_description = "neon hell";
@@ -4299,7 +4300,7 @@ public partial class datum_reagent_carpet_neon_simple_violet : datum_reagent_car
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2229
     public datum_reagent_carpet_neon_simple_violet()
     {
-        name = "Simple Violet Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_violet.Text;
         description = "For those who want to temp fate.";
         color = "#B900F7";
         taste_description = "neon hell";
@@ -4316,7 +4317,7 @@ public partial class datum_reagent_carpet_neon_simple_pink : datum_reagent_carpe
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2238
     public datum_reagent_carpet_neon_simple_pink()
     {
-        name = "Simple Pink Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_pink.Text;
         description = "For those just want to stop thinking so much.";
         color = "#FFC0CB";
         taste_description = "neon pink";
@@ -4333,7 +4334,7 @@ public partial class datum_reagent_carpet_neon_simple_black : datum_reagent_carp
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2247
     public datum_reagent_carpet_neon_simple_black()
     {
-        name = "Simple Black Neon Carpet";
+        name = Tt.datum_reagent_carpet_neon_simple_black.Text;
         description = "For those who need to catch their breath.";
         color = "#000000";
         taste_description = "neon ash";
@@ -4350,7 +4351,7 @@ public partial class datum_reagent_bromine : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2256
     public datum_reagent_bromine()
     {
-        name = "Bromine";
+        name = Tt.datum_reagent_bromine.Text;
         description = "A brownish liquid that's highly reactive. Useful for stopping free radicals, but not intended for human consumption.";
         color = "#D35415";
         taste_description = "chemicals";
@@ -4367,7 +4368,7 @@ public partial class datum_reagent_pentaerythritol : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2265
     public datum_reagent_pentaerythritol()
     {
-        name = "Pentaerythritol";
+        name = Tt.datum_reagent_pentaerythritol.Text;
         description = "A crystalline compound used in the synthesis of explosives and other chemicals.";
         color = "#EEEEEF";
         taste_description = "acid";
@@ -4383,7 +4384,7 @@ public partial class datum_reagent_acetaldehyde : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2273
     public datum_reagent_acetaldehyde()
     {
-        name = "Acetaldehyde";
+        name = Tt.datum_reagent_acetaldehyde.Text;
         description = "A colorless liquid with a strong smell. Used in the synthesis of other chemicals.";
         color = "#EEEEEF";
         taste_description = "dead people";
@@ -4399,7 +4400,7 @@ public partial class datum_reagent_acetone_oxide
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2281
     public datum_reagent_acetone_oxide()
     {
-        name = "Acetone Oxide";
+        name = Tt.datum_reagent_acetone_oxide.Text;
         description = "A highly reactive compoud derived from acetone. Known to cause burns on contact. Used in the synthesis of various explosives.";
         color = "#966199cb";
         taste_description = "acid";
@@ -4415,7 +4416,7 @@ public partial class datum_reagent_phenol : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2301
     public datum_reagent_phenol()
     {
-        name = "Phenol";
+        name = Tt.datum_reagent_phenol.Text;
         description = "An aromatic ring of carbon with a hydroxyl group. A useful precursor to some medicines, but has no healing properties on its own.";
         color = "#E7EA91";
         taste_description = "acid";
@@ -4432,7 +4433,7 @@ public partial class datum_reagent_ash
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2310
     public datum_reagent_ash()
     {
-        name = "Ash";
+        name = Tt.datum_reagent_ash.Text;
         description = "A fine ash. Supposedly phoenixes rise from these, but you've never seen it.";
         color = "#515151";
         taste_description = "ash";
@@ -4450,7 +4451,7 @@ public partial class datum_reagent_acetone : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2325
     public datum_reagent_acetone()
     {
-        name = "Acetone";
+        name = Tt.datum_reagent_acetone.Text;
         description = "A slick, slightly carcinogenic liquid. Has a multitude of mundane uses in everyday life.";
         color = "#AF14B7";
         taste_description = "acid";
@@ -4468,7 +4469,7 @@ public partial class datum_reagent_hair_dye
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2422
     public datum_reagent_hair_dye()
     {
-        name = "Quantum Hair Dye";
+        name = Tt.datum_reagent_hair_dye.Text;
         description = "Has a high chance of making you look like a mad scientist.";
         color = "#808080";
         taste_description = "sourness";
@@ -4492,7 +4493,7 @@ public partial class datum_reagent_barbers_aid
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2452
     public datum_reagent_barbers_aid()
     {
-        name = "Barber's Aid";
+        name = Tt.datum_reagent_barbers_aid.Text;
         description = "A solution to hair loss across the world.";
         color = "#A86B45";
         taste_description = "sourness";
@@ -4509,7 +4510,7 @@ public partial class datum_reagent_concentrated_barbers_aid
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2479
     public datum_reagent_concentrated_barbers_aid()
     {
-        name = "Concentrated Barber's Aid";
+        name = Tt.datum_reagent_concentrated_barbers_aid.Text;
         description = "A concentrated solution to hair loss across the world.";
         color = "#7A4E33";
         taste_description = "sourness";
@@ -4526,7 +4527,7 @@ public partial class datum_reagent_baldium
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2522
     public datum_reagent_baldium()
     {
-        name = "Baldium";
+        name = Tt.datum_reagent_baldium.Text;
         description = "A major cause of hair loss across the world.";
         color = "#ecb2cf";
         taste_description = "bitterness";
@@ -4545,7 +4546,7 @@ public partial class datum_reagent_saltpetre
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2547
     public datum_reagent_saltpetre()
     {
-        name = "Saltpetre";
+        name = Tt.datum_reagent_saltpetre.Text;
         description = "Volatile. Controversial. Third Thing.";
         color = "#60A584";
         taste_description = "cool salt";
@@ -4562,7 +4563,7 @@ public partial class datum_reagent_lye : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2562
     public datum_reagent_lye()
     {
-        name = "Lye";
+        name = Tt.datum_reagent_lye.Text;
         description = "Also known as sodium hydroxide. As a profession making this is somewhat underwhelming.";
         color = "#FFFFD6";
         taste_description = "acid";
@@ -4579,7 +4580,7 @@ public partial class datum_reagent_drying_agent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2571
     public datum_reagent_drying_agent()
     {
-        name = "Drying Agent";
+        name = Tt.datum_reagent_drying_agent.Text;
         description = "A desiccant. Can be used to dry things.";
         color = "#A70FFF";
         taste_description = "dryness";
@@ -4596,7 +4597,7 @@ public partial class datum_reagent_wittelvirusfood : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2655
     public datum_reagent_wittelvirusfood()
     {
-        name = "Exotic Agar";
+        name = Tt.datum_reagent_wittelvirusfood.Text;
         color = "#C3CF7C";
         taste_description = "sourness";
         chemical_flags = 16;
@@ -4611,7 +4612,7 @@ public partial class datum_reagent_royal_bee_jelly
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2664
     public datum_reagent_royal_bee_jelly()
     {
-        name = "Royal Bee Jelly";
+        name = Tt.datum_reagent_royal_bee_jelly.Text;
         description = "Royal Bee Jelly, if injected into a Queen Space Bee said bee will split into two bees.";
         color = "#00ff80";
         taste_description = "strange honey";
@@ -4628,7 +4629,7 @@ public partial class datum_reagent_romerol
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2680
     public datum_reagent_romerol()
     {
-        name = "Romerol";
+        name = Tt.datum_reagent_romerol.Text;
         description = "Romerol is a highly experimental bioterror agent which causes dormant nodules to be etched into the grey matter of the subject. These nodules only become active upon death of the host, upon which, the secondary structures activate and take control of the host body.";
         color = "#123524";
         metabolization_rate = 1E+31f;
@@ -4644,7 +4645,7 @@ public partial class datum_reagent_magillitis
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2709
     public datum_reagent_magillitis()
     {
-        name = "Magillitis";
+        name = Tt.datum_reagent_magillitis.Text;
         description = "An experimental serum which causes rapid muscular growth in Hominidae. Side effects may include hypertrichosis, violent outbursts, and an unending affinity for bananas.";
         color = "#00f041";
         chemical_flags = 80;
@@ -4661,7 +4662,7 @@ public partial class datum_reagent_growthserum
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2722
     public datum_reagent_growthserum()
     {
-        name = "Growth Serum";
+        name = Tt.datum_reagent_growthserum.Text;
         description = "A commercial chemical designed to help older men in the bedroom.";
         color = "#ff0000";
         taste_description = "bitterness";
@@ -4677,7 +4678,7 @@ public partial class datum_reagent_plastic_polymers : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2759
     public datum_reagent_plastic_polymers()
     {
-        name = "Plastic Polymers";
+        name = Tt.datum_reagent_plastic_polymers.Text;
         description = "Petroleum based components of plastic.";
         color = "#f7eded";
         taste_description = "plastic";
@@ -4694,7 +4695,7 @@ public partial class datum_reagent_glitter
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2768
     public datum_reagent_glitter()
     {
-        name = "Glitter";
+        name = Tt.datum_reagent_glitter.Text;
         description = "The herpes of arts and crafts.";
         color = "#FFFFFF";
         taste_description = "plastic";
@@ -4717,7 +4718,7 @@ public partial class datum_reagent_glitter_random
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2811
     public datum_reagent_glitter_random()
     {
-        name = "Glitter (Random)";
+        name = Tt.datum_reagent_glitter_random.Text;
     }
 }
 
@@ -4728,7 +4729,7 @@ public partial class datum_reagent_confetti
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2827
     public datum_reagent_confetti()
     {
-        name = "Confetti";
+        name = Tt.datum_reagent_confetti.Text;
         description = "Tiny plastic flakes that are impossible to sweep up.";
         color = "#7dd87b";
         chemical_flags = 16;
@@ -4743,7 +4744,7 @@ public partial class datum_reagent_pax : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2840
     public datum_reagent_pax()
     {
-        name = "Pax";
+        name = Tt.datum_reagent_pax.Text;
         description = "A colorless liquid that suppresses violence in its subjects.";
         color = "#AAAAAA55";
         taste_description = "water";
@@ -4768,7 +4769,7 @@ public partial class datum_reagent_pax_peaceborg
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2866
     public datum_reagent_pax_peaceborg()
     {
-        name = "Synthpax";
+        name = Tt.datum_reagent_pax_peaceborg.Text;
         description = "A colorless liquid that suppresses violence in its subjects. Cheaper to synthesize than normal Pax, but wears off faster and cannot overpower any retaliatory responses triggered by physical trauma.";
         metabolization_rate = 0.3f;
         chemical_flags = 80;
@@ -4790,7 +4791,7 @@ public partial class datum_reagent_bz_metabolites
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2851
     public datum_reagent_bz_metabolites()
     {
-        name = "BZ Metabolites";
+        name = Tt.datum_reagent_bz_metabolites.Text;
         description = "A harmless metabolite of BZ gas.";
         color = "#FAFF00";
         taste_description = "acrid cinnamon";
@@ -4811,7 +4812,7 @@ public partial class datum_reagent_peaceborg_confuse
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2890
     public datum_reagent_peaceborg_confuse()
     {
-        name = "Dizzying Solution";
+        name = Tt.datum_reagent_peaceborg_confuse.Text;
         description = "Makes the target off balance and dizzy";
         metabolization_rate = 0.3f;
         taste_description = "dizziness";
@@ -4827,7 +4828,7 @@ public partial class datum_reagent_peaceborg_tire
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2906
     public datum_reagent_peaceborg_tire()
     {
-        name = "Tiring Solution";
+        name = Tt.datum_reagent_peaceborg_tire.Text;
         description = "An extremely weak stamina-toxin that tires out the target. Completely harmless.";
         metabolization_rate = 0.3f;
         taste_description = "tiredness";
@@ -4843,7 +4844,7 @@ public partial class datum_reagent_spider_extract : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2937
     public datum_reagent_spider_extract()
     {
-        name = "Spider Extract";
+        name = Tt.datum_reagent_spider_extract.Text;
         description = "A highly specialized extract coming from the Australicus sector, used to create broodmother spiders.";
         color = "#ED2939";
         taste_description = "upside down";
@@ -4859,7 +4860,7 @@ public partial class datum_reagent_yuck
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2944
     public datum_reagent_yuck()
     {
-        name = "Organic Slurry";
+        name = Tt.datum_reagent_yuck.Text;
         description = "A mixture of various colors of fluid. Induces vomiting.";
         color = "#545000";
         taste_description = "insides";
@@ -4877,7 +4878,7 @@ public partial class datum_reagent_monkey_powder : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3005
     public datum_reagent_monkey_powder()
     {
-        name = "Monkey Powder";
+        name = Tt.datum_reagent_monkey_powder.Text;
         description = "Just add water!";
         color = "#9C5A19";
         taste_description = "bananas";
@@ -4893,7 +4894,7 @@ public partial class datum_reagent_plasma_oxide : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3013
     public datum_reagent_plasma_oxide()
     {
-        name = "Hyper-Plasmium Oxide";
+        name = Tt.datum_reagent_plasma_oxide.Text;
         description = "Compound created deep in the cores of demon-class planets. Commonly found through deep geysers.";
         color = "#470750";
         taste_description = "hell";
@@ -4909,7 +4910,7 @@ public partial class datum_reagent_exotic_stabilizer : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3021
     public datum_reagent_exotic_stabilizer()
     {
-        name = "Exotic Stabilizer";
+        name = Tt.datum_reagent_exotic_stabilizer.Text;
         description = "Advanced compound created by mixing stabilizing agent and hyper-plasmium oxide.";
         color = "#180000";
         taste_description = "blood";
@@ -4925,7 +4926,7 @@ public partial class datum_reagent_wittel : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3029
     public datum_reagent_wittel()
     {
-        name = "Wittel";
+        name = Tt.datum_reagent_wittel.Text;
         description = "An extremely rare metallic-white substance only found on demon-class planets.";
         color = "#FFFFFF";
         taste_mult = 0;
@@ -4941,7 +4942,7 @@ public partial class datum_reagent_metalgen
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3037
     public datum_reagent_metalgen()
     {
-        name = "Metalgen";
+        name = Tt.datum_reagent_metalgen.Text;
         description = "A purple, metallic liquid, said to impose its metallic properties on whatever it touches.";
         color = "#b000aa";
         taste_mult = 0;
@@ -4966,7 +4967,7 @@ public partial class datum_reagent_metalgen_gorgium
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3615
     public datum_reagent_metalgen_gorgium()
     {
-        name = "Gorgium";
+        name = Tt.datum_reagent_metalgen_gorgium.Text;
         description = "Turns the affected... into STONE!!!";
         color = "#929292";
         metabolization_rate = 2;
@@ -4992,7 +4993,7 @@ public partial class datum_reagent_gravitum
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3091
     public datum_reagent_gravitum()
     {
-        name = "Gravitum";
+        name = Tt.datum_reagent_gravitum.Text;
         description = "A rare kind of null fluid, capable of temporarily removing all weight of whatever it touches.";
         color = "#050096";
         taste_mult = 0;
@@ -5012,7 +5013,7 @@ public partial class datum_reagent_cellulose : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3117
     public datum_reagent_cellulose()
     {
-        name = "Cellulose Fibers";
+        name = Tt.datum_reagent_cellulose.Text;
         description = "A crystalline polydextrose polymer, plants swear by this stuff.";
         color = "#E6E6DA";
         taste_mult = 0;
@@ -5030,7 +5031,7 @@ public partial class datum_reagent_determination
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3126
     public datum_reagent_determination()
     {
-        name = "Determination";
+        name = Tt.datum_reagent_determination.Text;
         description = "For when you need to push on a little more. Do NOT allow near plants.";
         color = "#D2FFFA";
         metabolization_rate = 0.15f;
@@ -5054,7 +5055,7 @@ public partial class datum_reagent_eldritch
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3168
     public datum_reagent_eldritch()
     {
-        name = "Eldritch Essence";
+        name = Tt.datum_reagent_eldritch.Text;
         description = "A strange liquid that defies the laws of physics. It re-energizes and heals those who can see beyond this fragile reality, but is incredibly harmful to the closed-minded. It metabolizes very quickly.";
         taste_description = "Ag'hsj'saje'sh";
         self_consuming = 1;
@@ -5072,7 +5073,7 @@ public partial class datum_reagent_universal_indicator
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3212
     public datum_reagent_universal_indicator()
     {
-        name = "Universal Indicator";
+        name = Tt.datum_reagent_universal_indicator.Text;
         description = "A solution that can be used to create pH paper booklets, or sprayed on things to colour them by their pH.";
         taste_description = "a strong chemical taste";
         color = "#1f8016";
@@ -5094,7 +5095,7 @@ public partial class datum_reagent_ants
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3229
     public datum_reagent_ants()
     {
-        name = "Ants";
+        name = Tt.datum_reagent_ants.Text;
         description = "A genetic crossbreed between ants and termites, their bites land at a 3 on the Schmidt Pain Scale.";
         color = "#993333";
         taste_mult = 1.3f;
@@ -5111,7 +5112,7 @@ public partial class datum_reagent_ants_fire : datum_reagent_ants
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3324
     public datum_reagent_ants_fire()
     {
-        name = "Fire ants";
+        name = Tt.datum_reagent_ants_fire.Text;
         description = "A rare mutation of space ants, born from the heat of a plasma fire. Their bites land a 3.7 on the Schmidt Pain Scale.";
         color = "#b51f1f";
         taste_description = "tiny flaming legs scuttling down the back of your throat";
@@ -5128,7 +5129,7 @@ public partial class datum_reagent_lead
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3339
     public datum_reagent_lead()
     {
-        name = "Lead";
+        name = Tt.datum_reagent_lead.Text;
         description = "A dull metallic element with a low melting point.";
         taste_description = "metal";
         color = "#80919d";
@@ -5143,7 +5144,7 @@ public partial class datum_reagent_kronkus_extract
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3352
     public datum_reagent_kronkus_extract()
     {
-        name = "Kronkus Extract";
+        name = Tt.datum_reagent_kronkus_extract.Text;
         description = "A frothy extract made from fermented kronkus vine pulp.\nHighly bitter due to the presence of a variety of kronkamines.";
         taste_description = "bitterness";
         color = "#228f63";
@@ -5167,7 +5168,7 @@ public partial class datum_reagent_brimdust
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3370
     public datum_reagent_brimdust()
     {
-        name = "Brimdust";
+        name = Tt.datum_reagent_brimdust.Text;
         description = "A brimdemon's dust. Consumption is not recommended, although plants like it.";
         color = "#522546";
         taste_description = "burning";
@@ -5182,7 +5183,7 @@ public partial class datum_reagent_love
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3391
     public datum_reagent_love()
     {
-        name = "Love";
+        name = Tt.datum_reagent_love.Text;
         description = "This food's been made... with love.";
         color = "#ff7edd";
         taste_description = "love";
@@ -5198,7 +5199,7 @@ public partial class datum_reagent_hauntium
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3426
     public datum_reagent_hauntium()
     {
-        name = "Hauntium";
+        name = Tt.datum_reagent_hauntium.Text;
         color = "#3B3B3BA3";
         description = "An eerie liquid created by purifying the presence of ghosts. If it happens to get in your body, it starts hurting your soul.";
         taste_description = "evil spirits";
@@ -5221,7 +5222,7 @@ public partial class datum_reagent_luminescent_fluid
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3477
     public datum_reagent_luminescent_fluid()
     {
-        name = "Green Luminiscent Fluid";
+        name = Tt.datum_reagent_luminescent_fluid.Text;
         description = "A colored fluid that produces light as a result of a chemical reaction with oxygen.";
         taste_description = "buttery acid";
         color = "#64C864";
@@ -5248,7 +5249,7 @@ public partial class datum_reagent_luminescent_fluid_red
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3563
     public datum_reagent_luminescent_fluid_red()
     {
-        name = "Red Luminiscent Fluid";
+        name = Tt.datum_reagent_luminescent_fluid_red.Text;
         color = "#FA8282";
     }
 
@@ -5267,7 +5268,7 @@ public partial class datum_reagent_luminescent_fluid_blue : datum_reagent_lumine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3575
     public datum_reagent_luminescent_fluid_blue()
     {
-        name = "Blue Luminiscent Fluid";
+        name = Tt.datum_reagent_luminescent_fluid_blue.Text;
         color = "#6496FA";
     }
 }
@@ -5279,7 +5280,7 @@ public partial class datum_reagent_luminescent_fluid_cyan : datum_reagent_lumine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3579
     public datum_reagent_luminescent_fluid_cyan()
     {
-        name = "Cyan Luminiscent Fluid";
+        name = Tt.datum_reagent_luminescent_fluid_cyan.Text;
         color = "#7DE1E1";
     }
 }
@@ -5291,7 +5292,7 @@ public partial class datum_reagent_luminescent_fluid_yellow : datum_reagent_lumi
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3583
     public datum_reagent_luminescent_fluid_yellow()
     {
-        name = "Yellow Luminiscent Fluid";
+        name = Tt.datum_reagent_luminescent_fluid_yellow.Text;
         color = "#E1E17D";
     }
 }
@@ -5303,7 +5304,7 @@ public partial class datum_reagent_luminescent_fluid_orange : datum_reagent_lumi
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3587
     public datum_reagent_luminescent_fluid_orange()
     {
-        name = "Orange Luminiscent Fluid";
+        name = Tt.datum_reagent_luminescent_fluid_orange.Text;
         color = "#FA9632";
     }
 }
@@ -5315,7 +5316,7 @@ public partial class datum_reagent_luminescent_fluid_pink : datum_reagent_lumine
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3591
     public datum_reagent_luminescent_fluid_pink()
     {
-        name = "Pink Luminiscent Fluid";
+        name = Tt.datum_reagent_luminescent_fluid_pink.Text;
         color = "#E17DE1";
     }
 }
@@ -5329,7 +5330,7 @@ public partial class datum_reagent_polyjuice
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3596
     public datum_reagent_polyjuice()
     {
-        name = "Polyjuice";
+        name = Tt.datum_reagent_polyjuice.Text;
         description = "A vibrant liquid which causes sudden and irreversible changes in the body plan of living creatures.";
         color = "#ff00ea";
         metabolization_rate = 0.2f;
@@ -5350,7 +5351,7 @@ public partial class datum_reagent_cement
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3640
     public datum_reagent_cement()
     {
-        name = "Cement";
+        name = Tt.datum_reagent_cement.Text;
         description = "A sophisticated binding agent used to produce concrete.";
         color = "#c4c0bc";
         taste_description = "cement";
@@ -5366,7 +5367,7 @@ public partial class datum_reagent_cement_hexement : datum_reagent_cement
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3671
     public datum_reagent_cement_hexement()
     {
-        name = "Hexement";
+        name = Tt.datum_reagent_cement_hexement.Text;
         description = "An advanced, space-age binding agent used to produce reinforced concrete.";
         color = "#969390";
         potency = 4;
@@ -5382,7 +5383,7 @@ public partial class datum_reagent_cement_pavement : datum_reagent_cement
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3679
     public datum_reagent_cement_pavement()
     {
-        name = "Pavement Cement";
+        name = Tt.datum_reagent_cement_pavement.Text;
         description = "A mix of cement and asphalt. Looks less tasty than normal cement.";
         color = "#5c6361";
         potency = 3;
@@ -5402,7 +5403,7 @@ public partial class datum_reagent_concrete
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3686
     public datum_reagent_concrete()
     {
-        name = "Concrete";
+        name = Tt.datum_reagent_concrete.Text;
         description = "A mix of cement and aggregate, commonly used as a bulk building material.";
         color = "#a8988a";
         taste_description = "rocks";
@@ -5418,7 +5419,7 @@ public partial class datum_reagent_concrete_hexacrete : datum_reagent_concrete
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3739
     public datum_reagent_concrete_hexacrete()
     {
-        name = "Hexacrete";
+        name = Tt.datum_reagent_concrete_hexacrete.Text;
         description = "Made with fortified cement, this mix of binder and aggregate is a useful, sturdy building material.";
         color = "#7b6e60";
         wall_type = typeof(turf_closed_wall_concrete_reinforced);
@@ -5433,7 +5434,7 @@ public partial class datum_reagent_concrete_pavement : datum_reagent_concrete
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3746
     public datum_reagent_concrete_pavement()
     {
-        name = "Pavement Concrete";
+        name = Tt.datum_reagent_concrete_pavement.Text;
         description = "Road surface, blacktop, asphalt concrete - whatever you call it, it's the most common material used in constructing runways for ships and roadways for vehicles.";
         color = "#3f4543";
         floor_type = typeof(turf_open_floor_concrete_pavement);
@@ -5447,7 +5448,7 @@ public partial class datum_reagent_concrete_mix : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3752
     public datum_reagent_concrete_mix()
     {
-        name = "Concrete Mix";
+        name = Tt.datum_reagent_concrete_mix.Text;
         description = "Pre-made concrete mix. Ideal for lazy engineers.";
         color = "#c4c0bc";
         taste_description = "chalky concrete";
@@ -5461,7 +5462,7 @@ public partial class datum_reagent_thermite
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:3
     public datum_reagent_thermite()
     {
-        name = "Thermite";
+        name = Tt.datum_reagent_thermite.Text;
         description = "Thermite produces an aluminothermic reaction known as a thermite reaction. Can be used to melt walls.";
         chemical_flags = 16;
         randomized_spawns = 16777215;
@@ -5477,7 +5478,7 @@ public partial class datum_reagent_nitroglycerin
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:21
     public datum_reagent_nitroglycerin()
     {
-        name = "Nitroglycerin";
+        name = Tt.datum_reagent_nitroglycerin.Text;
         description = "Nitroglycerin is a heavy, colorless, oily liquid obtained by nitrating glycerol. It is commonly used to treat heart conditions, but also in the creation of explosives.";
         color = "#808080";
         taste_description = "oil";
@@ -5493,7 +5494,7 @@ public partial class datum_reagent_stabilizing_agent
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:39
     public datum_reagent_stabilizing_agent()
     {
-        name = "Stabilizing Agent";
+        name = Tt.datum_reagent_stabilizing_agent.Text;
         description = "Keeps unstable chemicals stable. This does not work on everything.";
         color = "#FFFF00";
         taste_description = "metal";
@@ -5509,7 +5510,7 @@ public partial class datum_reagent_clf3
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:51
     public datum_reagent_clf3()
     {
-        name = "Chlorine Trifluoride";
+        name = Tt.datum_reagent_clf3.Text;
         description = "A very flammable liquid capable of burning even through the hull of the station. Bursts into a fireball upon creation.";
         color = "#FFC8C8";
         metabolization_rate = 2;
@@ -5527,7 +5528,7 @@ public partial class datum_reagent_sorium
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:90
     public datum_reagent_sorium()
     {
-        name = "Sorium";
+        name = Tt.datum_reagent_sorium.Text;
         description = "Sends everything flying from the detonation point.";
         color = "#5A64C8";
         taste_description = "air and bitterness";
@@ -5543,7 +5544,7 @@ public partial class datum_reagent_liquid_dark_matter
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:103
     public datum_reagent_liquid_dark_matter()
     {
-        name = "Liquid Dark Matter";
+        name = Tt.datum_reagent_liquid_dark_matter.Text;
         description = "Sucks everything into the detonation point.";
         color = "#210021";
         taste_description = "compressed bitterness";
@@ -5559,7 +5560,7 @@ public partial class datum_reagent_gunpowder
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:116
     public datum_reagent_gunpowder()
     {
-        name = "Gunpowder";
+        name = Tt.datum_reagent_gunpowder.Text;
         description = "Explodes. Violently.";
         color = "#000000";
         metabolization_rate = 0.025f;
@@ -5576,7 +5577,7 @@ public partial class datum_reagent_rdx
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:163
     public datum_reagent_rdx()
     {
-        name = "RDX";
+        name = Tt.datum_reagent_rdx.Text;
         description = "Military grade explosive";
         color = "#FFFFFF";
         taste_description = "salt";
@@ -5592,7 +5593,7 @@ public partial class datum_reagent_tatp
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:182
     public datum_reagent_tatp()
     {
-        name = "TaTP";
+        name = Tt.datum_reagent_tatp.Text;
         description = "Suicide grade explosive";
         color = "#FFFFFF";
         taste_description = "death";
@@ -5608,7 +5609,7 @@ public partial class datum_reagent_flash_powder
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:194
     public datum_reagent_flash_powder()
     {
-        name = "Flash Powder";
+        name = Tt.datum_reagent_flash_powder.Text;
         description = "Makes a very bright flash.";
         color = "#C8C8C8";
         taste_description = "salt";
@@ -5624,7 +5625,7 @@ public partial class datum_reagent_smoke_powder
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:225
     public datum_reagent_smoke_powder()
     {
-        name = "Smoke Powder";
+        name = Tt.datum_reagent_smoke_powder.Text;
         description = "Makes a large cloud of smoke that can carry reagents.";
         color = "#C8C8C8";
         taste_description = "smoke";
@@ -5640,7 +5641,7 @@ public partial class datum_reagent_sonic_powder
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:248
     public datum_reagent_sonic_powder()
     {
-        name = "Sonic Powder";
+        name = Tt.datum_reagent_sonic_powder.Text;
         description = "Makes a deafening noise.";
         color = "#C8C8C8";
         taste_description = "loud noises";
@@ -5655,7 +5656,7 @@ public partial class datum_reagent_phlogiston
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:264
     public datum_reagent_phlogiston()
     {
-        name = "Phlogiston";
+        name = Tt.datum_reagent_phlogiston.Text;
         description = "Catches you on fire and makes you ignite.";
         color = "#FA00AF";
         taste_description = "burning";
@@ -5672,7 +5673,7 @@ public partial class datum_reagent_napalm
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:299
     public datum_reagent_napalm()
     {
-        name = "Napalm";
+        name = Tt.datum_reagent_napalm.Text;
         description = "Very flammable.";
         color = "#FA00AF";
         taste_description = "burning";
@@ -5689,7 +5690,7 @@ public partial class datum_reagent_cryostylane
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:341
     public datum_reagent_cryostylane()
     {
-        name = "Cryostylane";
+        name = Tt.datum_reagent_cryostylane.Text;
         description = "Induces a cryostasis like state in a patient's organs, preventing them from decaying while dead. Slows down surgery while in a patient however. When reacted with oxygen, it will slowly consume it and reduce a container's temperature to 0K. Also damages slime simplemobs when 5u is sprayed.";
         color = "#0000DC";
         ph = 8.6f;
@@ -5712,7 +5713,7 @@ public partial class datum_reagent_pyrosium
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:398
     public datum_reagent_pyrosium()
     {
-        name = "Pyrosium";
+        name = Tt.datum_reagent_pyrosium.Text;
         description = "Comes into existence at 20K. As long as there is sufficient oxygen for it to react with, Pyrosium slowly heats all other reagents in the container.";
         color = "#64FAC8";
         metabolization_rate = 0.1f;
@@ -5734,7 +5735,7 @@ public partial class datum_reagent_teslium
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:425
     public datum_reagent_teslium()
     {
-        name = "Teslium";
+        name = Tt.datum_reagent_teslium.Text;
         description = "An unstable, electrically-charged metallic slurry. Periodically electrocutes its victim, and makes electrocutions against them more deadly. Excessively heating teslium results in dangerous destabilization. Do not allow it to come into contact with water.";
         color = "#20324D";
         metabolization_rate = 0.1f;
@@ -5752,7 +5753,7 @@ public partial class datum_reagent_teslium_energized_jelly
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:465
     public datum_reagent_teslium_energized_jelly()
     {
-        name = "Energized Jelly";
+        name = Tt.datum_reagent_teslium_energized_jelly.Text;
         description = "Electrically-charged jelly. Boosts jellypeople's nervous system, but only shocks other lifeforms.";
         color = "#CAFF43";
         taste_description = "jelly";
@@ -5767,7 +5768,7 @@ public partial class datum_reagent_firefighting_foam
     // tg: code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm:484
     public datum_reagent_firefighting_foam()
     {
-        name = "Firefighting Foam";
+        name = Tt.datum_reagent_firefighting_foam.Text;
         description = "A historical fire suppressant. Originally believed to simply displace oxygen to starve fires, it actually interferes with the combustion reaction itself. Vastly superior to the cheap water-based extinguishers found on NT vessels.";
         color = "#A6FAFF55";
         taste_description = "the inside of a fire extinguisher";
@@ -5784,7 +5785,7 @@ public partial class datum_reagent_reaction_agent
     public datum_reagent_reaction_agent()
     {
         abstract_type = typeof(datum_reagent_reaction_agent);
-        name = "Reaction Agent";
+        name = Tt.datum_reagent_reaction_agent.Text;
         description = "Hello! I am a bugged reagent. Please report me for my crimes. Thank you!!";
     }
 }
@@ -5796,7 +5797,7 @@ public partial class datum_reagent_reaction_agent_acidic_buffer
     // tg: code/modules/reagents/chemistry/reagents/reaction_agents_reagents.dm:21
     public datum_reagent_reaction_agent_acidic_buffer()
     {
-        name = "Strong Acidic Buffer";
+        name = Tt.datum_reagent_reaction_agent_acidic_buffer.Text;
         description = "This reagent will consume itself and move the pH of a beaker towards acidity when added to another.";
         color = "#fbc314";
         ph = 0;
@@ -5814,7 +5815,7 @@ public partial class datum_reagent_reaction_agent_basic_buffer
     // tg: code/modules/reagents/chemistry/reagents/reaction_agents_reagents.dm:53
     public datum_reagent_reaction_agent_basic_buffer()
     {
-        name = "Strong Basic Buffer";
+        name = Tt.datum_reagent_reaction_agent_basic_buffer.Text;
         description = "This reagent will consume itself and move the pH of a beaker towards alkalinity when added to another.";
         color = "#3853a4";
         ph = 14;
@@ -5832,7 +5833,7 @@ public partial class datum_reagent_reaction_agent_purity_tester
     // tg: code/modules/reagents/chemistry/reagents/reaction_agents_reagents.dm:96
     public datum_reagent_reaction_agent_purity_tester()
     {
-        name = "Purity Tester";
+        name = Tt.datum_reagent_reaction_agent_purity_tester.Text;
         description = "This reagent will consume itself and violently react if there is a highly impure reagent in the beaker.";
         ph = 3;
         color = "#ffffff";
@@ -5846,7 +5847,7 @@ public partial class datum_reagent_reaction_agent_speed_agent
     // tg: code/modules/reagents/chemistry/reagents/reaction_agents_reagents.dm:123
     public datum_reagent_reaction_agent_speed_agent()
     {
-        name = "Tempomyocin";
+        name = Tt.datum_reagent_reaction_agent_speed_agent.Text;
         description = "This reagent will consume itself and speed up an ongoing reaction, modifying the current reaction's purity by its own.";
         ph = 10;
         color = "#e61f82";
@@ -5860,7 +5861,7 @@ public partial class datum_reagent_reaction_agent_inversing_buffer
     // tg: code/modules/reagents/chemistry/reagents/reaction_agents_reagents.dm:150
     public datum_reagent_reaction_agent_inversing_buffer()
     {
-        name = "Chiral Inversing Buffer";
+        name = Tt.datum_reagent_reaction_agent_inversing_buffer.Text;
         description = "This reagent will consume itself and convert impure reagents into their inversed counterparts. Amount varies based on volume of added buffer.";
         ph = 7;
         color = "#b60046";
@@ -5874,7 +5875,7 @@ public partial class datum_reagent_prefactor_a : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/reaction_agents_reagents.dm:86
     public datum_reagent_prefactor_a()
     {
-        name = "Interim Product Alpha";
+        name = Tt.datum_reagent_prefactor_a.Text;
         description = "This reagent is a prefactor to the purity tester reagent, and will react with stable plasma to create it";
         color = "#bafa69";
     }
@@ -5887,7 +5888,7 @@ public partial class datum_reagent_prefactor_b : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/reaction_agents_reagents.dm:91
     public datum_reagent_prefactor_b()
     {
-        name = "Interim Product Beta";
+        name = Tt.datum_reagent_prefactor_b.Text;
         description = "This reagent is a prefactor to the reaction speed agent reagent, and will react with stable plasma to create it";
         color = "#8a3aa9";
     }
@@ -5900,7 +5901,7 @@ public partial class datum_reagent_peptides_failed
     // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:188
     public datum_reagent_peptides_failed()
     {
-        name = "Prion Peptides";
+        name = Tt.datum_reagent_peptides_failed.Text;
         taste_description = "spearmint frosting";
         description = "These inhibitory peptides drains nutrition and causes brain damage in the patient!";
         ph = 2.1f;
@@ -5918,7 +5919,7 @@ public partial class datum_reagent_eigenstate
     // tg: code/modules/reagents/chemistry/reagents/unique/eigenstasium.dm:13
     public datum_reagent_eigenstate()
     {
-        name = "Eigenstasium";
+        name = Tt.datum_reagent_eigenstate.Text;
         description = "A strange mixture formed from a controlled reaction of bluespace with plasma, that causes localised eigenstate fluctuations within the patient";
         taste_description = "wiggly cosmic dust.";
         color = "#5020F4";

@@ -1,0 +1,10 @@
+turf-baseturf_bottom = Z-level baseturf placeholder
+turf-baseturf_bottom--desc = Marker for z-level baseturf, usually resolves to space.
+turf-baseturf_skipover = Baseturf skipover placeholder
+turf-baseturf_skipover--desc = This shouldn't exist
+turf-baseturf_skipover-shuttle = Shuttle baseturf skipover
+turf-baseturf_skipover-shuttle--desc = Acts as the bottom of the shuttle, if this isn't here the shuttle floor is broken through.
+turf-baseturf_skipover-trapdoor = Trapdoor baseturf skipover
+turf-baseturf_skipover-trapdoor--desc = Acts as the bottom of a stack of baseturfs affected by a trapdoor.
+turf-cordon = cordon
+turf-cordon-secret = secret cordon (ghost blocking)

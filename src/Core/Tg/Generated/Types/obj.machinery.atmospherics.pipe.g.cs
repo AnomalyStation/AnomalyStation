@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_atmospherics_pipe;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,8 +42,8 @@ public partial class obj_machinery_atmospherics_pipe_color_adapter
     {
         icon = Dm.resource("icons/obj/pipes_n_cables/color_adapter.dmi");
         icon_state = "adapter_map-3";
-        name = "color adapter";
-        desc = "A one meter section of regular pipe used to connect different colored pipes.";
+        name = Tt.obj_machinery_atmospherics_pipe_color_adapter.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_color_adapter__desc.Text;
         dir = 2;
         initialize_directions = 3;
         pipe_flags = 184;
@@ -131,8 +132,8 @@ public partial class obj_machinery_atmospherics_pipe_heat_exchanging_junction
     {
         icon = Dm.resource("icons/obj/pipes_n_cables/he-junction.dmi");
         icon_state = "pipe11-3";
-        name = "junction";
-        desc = "A one meter junction that connects regular and heat-exchanging pipe.";
+        name = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_junction.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_junction__desc.Text;
         minimum_temperature_difference = 300;
         thermal_conductivity = 0;
         dir = 2;
@@ -177,8 +178,8 @@ public partial class obj_machinery_atmospherics_pipe_heat_exchanging_manifold
         icon = Dm.resource("icons/obj/pipes_n_cables/he-manifold.dmi");
         icon_state = "manifold-3";
         base_icon_state = "manifold";
-        name = "pipe manifold";
-        desc = "A manifold composed of regular pipes.";
+        name = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_manifold.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_manifold__desc.Text;
         dir = 2;
         initialize_directions = 13;
         device_type = 3;
@@ -222,8 +223,8 @@ public partial class obj_machinery_atmospherics_pipe_heat_exchanging_manifold4w
         icon = Dm.resource("icons/obj/pipes_n_cables/he-manifold.dmi");
         icon_state = "manifold4w-3";
         base_icon_state = "manifold4w";
-        name = "4-way pipe manifold";
-        desc = "A manifold composed of heat-exchanging pipes.";
+        name = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_manifold4w.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_manifold4w__desc.Text;
         initialize_directions = 15;
         device_type = 4;
         construction_type = typeof(obj_item_pipe_quaternary);
@@ -265,8 +266,8 @@ public partial class obj_machinery_atmospherics_pipe_heat_exchanging_simple
     {
         icon = Dm.resource("icons/obj/pipes_n_cables/he-simple.dmi");
         icon_state = "pipe11-3";
-        name = "pipe";
-        desc = "A one meter section of heat-exchanging pipe.";
+        name = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_simple.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_heat_exchanging_simple__desc.Text;
         dir = 2;
         initialize_directions = 3;
         pipe_flags = 8;

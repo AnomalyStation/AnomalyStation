@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_bounty;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_bounty_item_assistant_strange_object : datum_bounty_i
     // tg: code/modules/cargo/bounties/assistant.dm:2
     public datum_bounty_item_assistant_strange_object()
     {
-        name = "Strange Object";
+        name = Tt.datum_bounty_item_assistant_strange_object.Text;
         description = "Nanotrasen has taken an interest in strange objects. Find one in maintenance, and ship it off to CentCom right away.";
         reward = 480.00003f;
     }
@@ -72,7 +73,7 @@ public partial class datum_bounty_item_assistant_scooter : datum_bounty_item_ass
     // tg: code/modules/cargo/bounties/assistant.dm:8
     public datum_bounty_item_assistant_scooter()
     {
-        name = "Scooter";
+        name = Tt.datum_bounty_item_assistant_scooter.Text;
         description = "Nanotrasen has determined walking to be wasteful. Ship a scooter to CentCom to speed operations up.";
         reward = 432.00003f;
         include_subtypes = 0;
@@ -93,7 +94,7 @@ public partial class datum_bounty_item_assistant_skateboard : datum_bounty_item_
     // tg: code/modules/cargo/bounties/assistant.dm:15
     public datum_bounty_item_assistant_skateboard()
     {
-        name = "Skateboard";
+        name = Tt.datum_bounty_item_assistant_skateboard.Text;
         description = "Nanotrasen has determined walking to be wasteful. Ship a skateboard to CentCom to speed operations up.";
         reward = 360;
     }
@@ -113,7 +114,7 @@ public partial class datum_bounty_item_assistant_stunprod : datum_bounty_item_as
     // tg: code/modules/cargo/bounties/assistant.dm:24
     public datum_bounty_item_assistant_stunprod()
     {
-        name = "Stunprod";
+        name = Tt.datum_bounty_item_assistant_stunprod.Text;
         description = "CentCom demands a stunprod to use against dissidents. Craft one, then ship it.";
         reward = 520;
     }
@@ -133,7 +134,7 @@ public partial class datum_bounty_item_assistant_soap : datum_bounty_item_assist
     // tg: code/modules/cargo/bounties/assistant.dm:30
     public datum_bounty_item_assistant_soap()
     {
-        name = "Soap";
+        name = Tt.datum_bounty_item_assistant_soap.Text;
         description = "Soap has gone missing from CentCom's bathrooms and nobody knows who took it. Replace it and be the hero CentCom needs.";
         reward = 800;
         required_count = 3;
@@ -154,7 +155,7 @@ public partial class datum_bounty_item_assistant_spear : datum_bounty_item_assis
     // tg: code/modules/cargo/bounties/assistant.dm:37
     public datum_bounty_item_assistant_spear()
     {
-        name = "Spears";
+        name = Tt.datum_bounty_item_assistant_spear.Text;
         description = "CentCom's security forces are going through budget cuts. You will be paid if you ship a set of spears.";
         reward = 800;
         required_count = 5;
@@ -175,7 +176,7 @@ public partial class datum_bounty_item_assistant_toolbox
     // tg: code/modules/cargo/bounties/assistant.dm:44
     public datum_bounty_item_assistant_toolbox()
     {
-        name = "Stocked Toolbox";
+        name = Tt.datum_bounty_item_assistant_toolbox.Text;
         description = "There's an absence of robustness at Central Command. Ship them a fully packed toolbox as a solution, containing a screwdriver, wrench, welding tool, crowbar, analyzer, and wirecutters.";
         reward = 800;
     }
@@ -195,7 +196,7 @@ public partial class datum_bounty_item_assistant_statue : datum_bounty_item_assi
     // tg: code/modules/cargo/bounties/assistant.dm:76
     public datum_bounty_item_assistant_statue()
     {
-        name = "Statue";
+        name = Tt.datum_bounty_item_assistant_statue.Text;
         description = "Central Command would like to commission an artsy statue for the lobby. Ship one out, when possible.";
         reward = 800;
     }
@@ -215,7 +216,7 @@ public partial class datum_bounty_item_assistant_clown_box : datum_bounty_item_a
     // tg: code/modules/cargo/bounties/assistant.dm:82
     public datum_bounty_item_assistant_clown_box()
     {
-        name = "Clown Box";
+        name = Tt.datum_bounty_item_assistant_clown_box.Text;
         description = "The universe needs laughter. Stamp cardboard with a clown stamp and ship it out.";
         reward = 600;
     }
@@ -235,7 +236,7 @@ public partial class datum_bounty_item_assistant_cheesiehonkers : datum_bounty_i
     // tg: code/modules/cargo/bounties/assistant.dm:88
     public datum_bounty_item_assistant_cheesiehonkers()
     {
-        name = "Cheesie Honkers";
+        name = Tt.datum_bounty_item_assistant_cheesiehonkers.Text;
         description = "Apparently the company that makes Cheesie Honkers is going out of business soon. CentCom wants to stock up before it happens!";
         reward = 480.00003f;
         required_count = 3;
@@ -256,7 +257,7 @@ public partial class datum_bounty_item_assistant_baseball_bat : datum_bounty_ite
     // tg: code/modules/cargo/bounties/assistant.dm:95
     public datum_bounty_item_assistant_baseball_bat()
     {
-        name = "Baseball Bat";
+        name = Tt.datum_bounty_item_assistant_baseball_bat.Text;
         description = "Baseball fever is going on at CentCom! Be a dear and ship them some baseball bats, so that management can live out their childhood dream.";
         reward = 800;
         required_count = 5;
@@ -277,7 +278,7 @@ public partial class datum_bounty_item_assistant_extendohand : datum_bounty_item
     // tg: code/modules/cargo/bounties/assistant.dm:102
     public datum_bounty_item_assistant_extendohand()
     {
-        name = "Extendo-Hand";
+        name = Tt.datum_bounty_item_assistant_extendohand.Text;
         description = "Commander Betsy is getting old, and can't bend over to get the telescreen remote anymore. Management has requested an extendo-hand to help her out.";
         reward = 1000;
     }
@@ -297,7 +298,7 @@ public partial class datum_bounty_item_assistant_donut : datum_bounty_item_assis
     // tg: code/modules/cargo/bounties/assistant.dm:108
     public datum_bounty_item_assistant_donut()
     {
-        name = "Donuts";
+        name = Tt.datum_bounty_item_assistant_donut.Text;
         description = "CentCom's security forces are facing heavy losses against the Syndicate. Ship donuts to raise morale.";
         reward = 1200;
         required_count = 6;
@@ -318,7 +319,7 @@ public partial class datum_bounty_item_assistant_donkpocket : datum_bounty_item_
     // tg: code/modules/cargo/bounties/assistant.dm:115
     public datum_bounty_item_assistant_donkpocket()
     {
-        name = "Donk-Pockets";
+        name = Tt.datum_bounty_item_assistant_donkpocket.Text;
         description = "Consumer safety recall: Warning. Donk-Pockets manufactured in the past year contain hazardous lizard biomatter. Return units to CentCom immediately.";
         reward = 1200;
         required_count = 10;
@@ -339,7 +340,7 @@ public partial class datum_bounty_item_assistant_monkey_hide : datum_bounty_item
     // tg: code/modules/cargo/bounties/assistant.dm:122
     public datum_bounty_item_assistant_monkey_hide()
     {
-        name = "Monkey Hide";
+        name = Tt.datum_bounty_item_assistant_monkey_hide.Text;
         description = "One of the scientists at CentCom is interested in testing products on monkey skin. Your mission is to acquire monkey's hide and ship it.";
         reward = 600;
     }
@@ -359,7 +360,7 @@ public partial class datum_bounty_item_assistant_dead_mice : datum_bounty_item_a
     // tg: code/modules/cargo/bounties/assistant.dm:128
     public datum_bounty_item_assistant_dead_mice()
     {
-        name = "Dead Mice";
+        name = Tt.datum_bounty_item_assistant_dead_mice.Text;
         description = "Station 14 ran out of freeze-dried mice. Ship some fresh ones so their janitor doesn't go on strike.";
         reward = 2000;
         required_count = 5;
@@ -380,7 +381,7 @@ public partial class datum_bounty_item_assistant_comfy_chair : datum_bounty_item
     // tg: code/modules/cargo/bounties/assistant.dm:135
     public datum_bounty_item_assistant_comfy_chair()
     {
-        name = "Comfy Chairs";
+        name = Tt.datum_bounty_item_assistant_comfy_chair.Text;
         description = "Commander Pat is unhappy with his chair. He claims it hurts his back. Ship some alternatives out to humor him.";
         reward = 600;
         required_count = 5;
@@ -401,7 +402,7 @@ public partial class datum_bounty_item_assistant_geranium : datum_bounty_item_as
     // tg: code/modules/cargo/bounties/assistant.dm:142
     public datum_bounty_item_assistant_geranium()
     {
-        name = "Geraniums";
+        name = Tt.datum_bounty_item_assistant_geranium.Text;
         description = "Commander Zot has the hots for Commander Zena. Send a shipment of geraniums - her favorite flower - and he'll happily reward you.";
         reward = 1600;
         required_count = 3;
@@ -423,7 +424,7 @@ public partial class datum_bounty_item_assistant_poppy : datum_bounty_item_assis
     // tg: code/modules/cargo/bounties/assistant.dm:150
     public datum_bounty_item_assistant_poppy()
     {
-        name = "Poppies";
+        name = Tt.datum_bounty_item_assistant_poppy.Text;
         description = "Commander Zot really wants to sweep Security Officer Olivia off her feet. Send a shipment of Poppies - her favorite flower - and he'll happily reward you.";
         reward = 400;
         required_count = 3;
@@ -445,7 +446,7 @@ public partial class datum_bounty_item_assistant_potted_plants : datum_bounty_it
     // tg: code/modules/cargo/bounties/assistant.dm:158
     public datum_bounty_item_assistant_potted_plants()
     {
-        name = "Potted Plants";
+        name = Tt.datum_bounty_item_assistant_potted_plants.Text;
         description = "Central Command is looking to commission a new BirdBoat-class station. You've been ordered to supply the potted plants.";
         reward = 800;
         required_count = 3;
@@ -466,7 +467,7 @@ public partial class datum_bounty_item_assistant_monkey_cubes : datum_bounty_ite
     // tg: code/modules/cargo/bounties/assistant.dm:168
     public datum_bounty_item_assistant_monkey_cubes()
     {
-        name = "Monkey Cubes";
+        name = Tt.datum_bounty_item_assistant_monkey_cubes.Text;
         description = "Due to a recent genetics accident, Central Command is in serious need of monkeys. Your mission is to ship monkey cubes.";
         reward = 800;
         required_count = 3;
@@ -487,7 +488,7 @@ public partial class datum_bounty_item_assistant_ied : datum_bounty_item_assista
     // tg: code/modules/cargo/bounties/assistant.dm:175
     public datum_bounty_item_assistant_ied()
     {
-        name = "IED";
+        name = Tt.datum_bounty_item_assistant_ied.Text;
         description = "Nanotrasen's maximum security prison at CentCom is undergoing personnel training. Ship a handful of IEDs to serve as a training tools.";
         reward = 800;
         required_count = 3;
@@ -508,7 +509,7 @@ public partial class datum_bounty_item_assistant_corgimeat : datum_bounty_item_a
     // tg: code/modules/cargo/bounties/assistant.dm:182
     public datum_bounty_item_assistant_corgimeat()
     {
-        name = "Raw Corgi Meat";
+        name = Tt.datum_bounty_item_assistant_corgimeat.Text;
         description = "The Syndicate recently stole all of CentCom's corgi meat. Ship out a replacement immediately.";
         reward = 1200;
     }
@@ -528,7 +529,7 @@ public partial class datum_bounty_item_assistant_toys : datum_bounty_item_assist
     // tg: code/modules/cargo/bounties/assistant.dm:188
     public datum_bounty_item_assistant_toys()
     {
-        name = "Arcade Toys";
+        name = Tt.datum_bounty_item_assistant_toys.Text;
         description = "The vice president's son saw an ad for new toys on the telescreen and now he won't shut up about them. Ship some arcade toys over to ease his complaints.";
         reward = 1600;
         required_count = 5;
@@ -549,7 +550,7 @@ public partial class datum_bounty_item_assistant_paper_bin : datum_bounty_item_a
     // tg: code/modules/cargo/bounties/assistant.dm:195
     public datum_bounty_item_assistant_paper_bin()
     {
-        name = "Paper Bins";
+        name = Tt.datum_bounty_item_assistant_paper_bin.Text;
         description = "Our accounting division is all out of paper. We need a new shipment immediately.";
         reward = 1000;
         required_count = 5;
@@ -570,7 +571,7 @@ public partial class datum_bounty_item_assistant_crayons : datum_bounty_item_ass
     // tg: code/modules/cargo/bounties/assistant.dm:202
     public datum_bounty_item_assistant_crayons()
     {
-        name = "Crayons";
+        name = Tt.datum_bounty_item_assistant_crayons.Text;
         description = "Dr. Jones's kid ate all of our crayons again. Please send us yours.";
         reward = 800;
         required_count = 8;
@@ -591,7 +592,7 @@ public partial class datum_bounty_item_assistant_water_tank : datum_bounty_item_
     // tg: code/modules/cargo/bounties/assistant.dm:209
     public datum_bounty_item_assistant_water_tank()
     {
-        name = "Water Tank";
+        name = Tt.datum_bounty_item_assistant_water_tank.Text;
         description = "We need more water for our hydroponics bay. Find a water tank and ship it out to us.";
         reward = 1000;
     }
@@ -611,7 +612,7 @@ public partial class datum_bounty_item_assistant_pneumatic_cannon : datum_bounty
     // tg: code/modules/cargo/bounties/assistant.dm:215
     public datum_bounty_item_assistant_pneumatic_cannon()
     {
-        name = "Pneumatic Cannon";
+        name = Tt.datum_bounty_item_assistant_pneumatic_cannon.Text;
         description = "We're figuring out how hard we can launch supermatter shards out of a pneumatic cannon. Send us one as soon as possible.";
         reward = 800;
     }
@@ -631,7 +632,7 @@ public partial class datum_bounty_item_assistant_improvised_shells : datum_bount
     // tg: code/modules/cargo/bounties/assistant.dm:221
     public datum_bounty_item_assistant_improvised_shells()
     {
-        name = "Junk Shells";
+        name = Tt.datum_bounty_item_assistant_improvised_shells.Text;
         description = "Our assistant militia has chewed through all our iron supplies. To stop them making bullets out of station property, we need junk shells, pronto.";
         reward = 800;
         required_count = 5;
@@ -652,7 +653,7 @@ public partial class datum_bounty_item_assistant_flamethrower : datum_bounty_ite
     // tg: code/modules/cargo/bounties/assistant.dm:228
     public datum_bounty_item_assistant_flamethrower()
     {
-        name = "Flamethrower";
+        name = Tt.datum_bounty_item_assistant_flamethrower.Text;
         description = "We have a moth infestation, send a flamethrower to help deal with the situation.";
         reward = 800;
     }
@@ -674,7 +675,7 @@ public partial class datum_bounty_item_assistant_fish
     // tg: code/modules/cargo/bounties/assistant.dm:234
     public datum_bounty_item_assistant_fish()
     {
-        name = "Fish";
+        name = Tt.datum_bounty_item_assistant_fish.Text;
         description = "We need fish to populate our aquariums with. Fishes that are dead or bought from cargo will only be paid half as much.";
         reward = 1900;
         required_count = 4;
@@ -711,7 +712,7 @@ public partial class datum_bounty_item_atmospherics
     // tg: code/modules/cargo/bounties/atmos.dm:2
     public datum_bounty_item_atmospherics()
     {
-        name = "Gas Parent";
+        name = Tt.datum_bounty_item_atmospherics.Text;
         description = "Shit's broken if you see this.";
         reward = 3000;
     }
@@ -731,7 +732,7 @@ public partial class datum_bounty_item_atmospherics_pluox_tank : datum_bounty_it
     // tg: code/modules/cargo/bounties/atmos.dm:26
     public datum_bounty_item_atmospherics_pluox_tank()
     {
-        name = "Full Tank of Pluoxium";
+        name = Tt.datum_bounty_item_atmospherics_pluox_tank.Text;
         description = "CentCom RnD is researching extra compact internals. Ship us a tank full of Pluoxium and you'll be compensated. (20 Moles)";
         gas_type = typeof(datum_gas_pluoxium);
     }
@@ -744,7 +745,7 @@ public partial class datum_bounty_item_atmospherics_nitrium_tank : datum_bounty_
     // tg: code/modules/cargo/bounties/atmos.dm:31
     public datum_bounty_item_atmospherics_nitrium_tank()
     {
-        name = "Full Tank of Nitrium";
+        name = Tt.datum_bounty_item_atmospherics_nitrium_tank.Text;
         description = "The prisoners of MegaStation 62 have been volunteered to test performance enhancing drugs. Ship them a tank full of Nitrium so they can get started. (20 Moles)";
         gas_type = typeof(datum_gas_nitrium);
     }
@@ -757,7 +758,7 @@ public partial class datum_bounty_item_atmospherics_freon_tank : datum_bounty_it
     // tg: code/modules/cargo/bounties/atmos.dm:36
     public datum_bounty_item_atmospherics_freon_tank()
     {
-        name = "Full Tank of Freon";
+        name = Tt.datum_bounty_item_atmospherics_freon_tank.Text;
         description = "The Supermatter of station 33 has started the delamination process. Deliver a tank of Freon gas to help them stop it! (20 Moles)";
         gas_type = typeof(datum_gas_freon);
     }
@@ -770,7 +771,7 @@ public partial class datum_bounty_item_atmospherics_tritium_tank : datum_bounty_
     // tg: code/modules/cargo/bounties/atmos.dm:41
     public datum_bounty_item_atmospherics_tritium_tank()
     {
-        name = "Full Tank of Tritium";
+        name = Tt.datum_bounty_item_atmospherics_tritium_tank.Text;
         description = "Station 49 is looking to kickstart their research program. Ship them a tank full of Tritium. (20 Moles)";
         gas_type = typeof(datum_gas_tritium);
     }
@@ -783,7 +784,7 @@ public partial class datum_bounty_item_atmospherics_hydrogen_tank : datum_bounty
     // tg: code/modules/cargo/bounties/atmos.dm:46
     public datum_bounty_item_atmospherics_hydrogen_tank()
     {
-        name = "Full Tank of Hydrogen";
+        name = Tt.datum_bounty_item_atmospherics_hydrogen_tank.Text;
         description = "Our R&D department is working on the development of more efficient electrical batteries using hydrogen as a catalyst. Ship us a tank full of it. (20 Moles)";
         gas_type = typeof(datum_gas_hydrogen);
     }
@@ -796,7 +797,7 @@ public partial class datum_bounty_item_atmospherics_zauker_tank : datum_bounty_i
     // tg: code/modules/cargo/bounties/atmos.dm:51
     public datum_bounty_item_atmospherics_zauker_tank()
     {
-        name = "Full Tank of Zauker";
+        name = Tt.datum_bounty_item_atmospherics_zauker_tank.Text;
         description = "The main planet of [REDACTED] has been chosen as testing grounds for the new weapon that uses Zauker gas. Ship us a tank full of it. (20 Moles)";
         reward = 4000;
         gas_type = typeof(datum_gas_zauker);
@@ -814,7 +815,7 @@ public partial class datum_bounty_item_bitrunning_abductor_plush : datum_bounty_
     // tg: code/modules/cargo/bounties/bitrunning.dm:2
     public datum_bounty_item_bitrunning_abductor_plush()
     {
-        name = "Abductor Plush";
+        name = Tt.datum_bounty_item_bitrunning_abductor_plush.Text;
         description = "Rear Admiral Raynes' child won't stop bothering him for one of those little plush aliens. You can get one from the Abductor Ship domain.";
         reward = 1200;
         required_count = 1;
@@ -835,7 +836,7 @@ public partial class datum_bounty_item_bitrunning_bubblegum : datum_bounty_item_
     // tg: code/modules/cargo/bounties/bitrunning.dm:9
     public datum_bounty_item_bitrunning_bubblegum()
     {
-        name = "Bubblegum Plush";
+        name = Tt.datum_bounty_item_bitrunning_bubblegum.Text;
         description = "Some of the miners have been talking about the breakroom being too sterile. We need something cute to spruce the place up a bit.";
         reward = 2000;
         required_count = 1;
@@ -856,7 +857,7 @@ public partial class datum_bounty_item_bitrunning_honk : datum_bounty_item_bitru
     // tg: code/modules/cargo/bounties/bitrunning.dm:16
     public datum_bounty_item_bitrunning_honk()
     {
-        name = "Bike Horn";
+        name = Tt.datum_bounty_item_bitrunning_honk.Text;
         description = "Bonbon the Clown lost his bike horn when Rear Admiral Raynes hurled him out an airlock for slipping him. Can you get us a replacement?";
         reward = 800;
         required_count = 1;
@@ -877,7 +878,7 @@ public partial class datum_bounty_item_bitrunning_pizzeria : datum_bounty_item_b
     // tg: code/modules/cargo/bounties/bitrunning.dm:23
     public datum_bounty_item_bitrunning_pizzeria()
     {
-        name = "Slice of Pizzeria Pizza";
+        name = Tt.datum_bounty_item_bitrunning_pizzeria.Text;
         description = "Admiral Chivara keeps talking about wanting a slice of pizza from that old pizza joint that closed down. Y'know, the one with the robots.";
         reward = 1600;
         required_count = 1;
@@ -898,7 +899,7 @@ public partial class datum_bounty_item_bitrunning_psyker : datum_bounty_item_bit
     // tg: code/modules/cargo/bounties/bitrunning.dm:30
     public datum_bounty_item_bitrunning_psyker()
     {
-        name = "Psyker Headset";
+        name = Tt.datum_bounty_item_bitrunning_psyker.Text;
         description = "We're doing some research on psykers and could use some of their equipment. Can you send us one of their headsets if you find it?";
         reward = 1600;
         required_count = 1;
@@ -919,7 +920,7 @@ public partial class datum_bounty_item_bitrunning_polar : datum_bounty_item_bitr
     // tg: code/modules/cargo/bounties/bitrunning.dm:37
     public datum_bounty_item_bitrunning_polar()
     {
-        name = "Polar Ushanka";
+        name = Tt.datum_bounty_item_bitrunning_polar.Text;
         description = "A bunch of Russians raided one of our outposts and won't leave. They keep swearing at us and demanding we give them vodka and ushankas. Can you send us one?";
         reward = 600;
         required_count = 1;
@@ -940,7 +941,7 @@ public partial class datum_bounty_item_bitrunning_syndicate : datum_bounty_item_
     // tg: code/modules/cargo/bounties/bitrunning.dm:44
     public datum_bounty_item_bitrunning_syndicate()
     {
-        name = "Syndicate Plush";
+        name = Tt.datum_bounty_item_bitrunning_syndicate.Text;
         description = "We're aware of some contraband that's made it aboard some of our stations that depict Syndicate agents as cute, marketable plushies. Please send us one so we can further investigate.";
         reward = 1600;
         required_count = 1;
@@ -976,7 +977,7 @@ public partial class datum_bounty_item_botany_ambrosia_vulgaris : datum_bounty_i
     // tg: code/modules/cargo/bounties/botany.dm:14
     public datum_bounty_item_botany_ambrosia_vulgaris()
     {
-        name = "Ambrosia Vulgaris Leaves";
+        name = Tt.datum_bounty_item_botany_ambrosia_vulgaris.Text;
         foodtype = "stew";
     }
 
@@ -995,7 +996,7 @@ public partial class datum_bounty_item_botany_ambrosia_gaia : datum_bounty_item_
     // tg: code/modules/cargo/bounties/botany.dm:19
     public datum_bounty_item_botany_ambrosia_gaia()
     {
-        name = "Ambrosia Gaia Leaves";
+        name = Tt.datum_bounty_item_botany_ambrosia_gaia.Text;
         multiplier = 4;
         foodtype = "stew";
     }
@@ -1015,7 +1016,7 @@ public partial class datum_bounty_item_botany_apple_golden : datum_bounty_item_b
     // tg: code/modules/cargo/bounties/botany.dm:25
     public datum_bounty_item_botany_apple_golden()
     {
-        name = "Golden Apples";
+        name = Tt.datum_bounty_item_botany_apple_golden.Text;
         multiplier = 4;
         foodtype = "dessert";
     }
@@ -1035,7 +1036,7 @@ public partial class datum_bounty_item_botany_banana : datum_bounty_item_botany
     // tg: code/modules/cargo/bounties/botany.dm:31
     public datum_bounty_item_botany_banana()
     {
-        name = "Bananas";
+        name = Tt.datum_bounty_item_botany_banana.Text;
         foodtype = "banana split";
     }
 
@@ -1054,7 +1055,7 @@ public partial class datum_bounty_item_botany_banana_bluespace : datum_bounty_it
     // tg: code/modules/cargo/bounties/botany.dm:39
     public datum_bounty_item_botany_banana_bluespace()
     {
-        name = "Bluespace Bananas";
+        name = Tt.datum_bounty_item_botany_banana_bluespace.Text;
         multiplier = 2;
         foodtype = "banana split";
     }
@@ -1074,7 +1075,7 @@ public partial class datum_bounty_item_botany_beans_koi : datum_bounty_item_bota
     // tg: code/modules/cargo/bounties/botany.dm:45
     public datum_bounty_item_botany_beans_koi()
     {
-        name = "Koi Beans";
+        name = Tt.datum_bounty_item_botany_beans_koi.Text;
         multiplier = 2;
     }
 
@@ -1093,7 +1094,7 @@ public partial class datum_bounty_item_botany_berries_death : datum_bounty_item_
     // tg: code/modules/cargo/bounties/botany.dm:50
     public datum_bounty_item_botany_berries_death()
     {
-        name = "Death Berries";
+        name = Tt.datum_bounty_item_botany_berries_death.Text;
         multiplier = 2;
         bonus_desc = "He insists that \"he knows what he's doing\".";
         foodtype = "sorbet";
@@ -1114,7 +1115,7 @@ public partial class datum_bounty_item_botany_berries_glow : datum_bounty_item_b
     // tg: code/modules/cargo/bounties/botany.dm:57
     public datum_bounty_item_botany_berries_glow()
     {
-        name = "Glow-Berries";
+        name = Tt.datum_bounty_item_botany_berries_glow.Text;
         multiplier = 2;
         foodtype = "sorbet";
     }
@@ -1134,7 +1135,7 @@ public partial class datum_bounty_item_botany_cannabis : datum_bounty_item_botan
     // tg: code/modules/cargo/bounties/botany.dm:63
     public datum_bounty_item_botany_cannabis()
     {
-        name = "Cannabis Leaves";
+        name = Tt.datum_bounty_item_botany_cannabis.Text;
         multiplier = 4;
         bonus_desc = "Do not mention this shipment to security.";
         foodtype = "batch of \"muffins\"";
@@ -1155,7 +1156,7 @@ public partial class datum_bounty_item_botany_cannabis_white : datum_bounty_item
     // tg: code/modules/cargo/bounties/botany.dm:75
     public datum_bounty_item_botany_cannabis_white()
     {
-        name = "Lifeweed Leaves";
+        name = Tt.datum_bounty_item_botany_cannabis_white.Text;
         multiplier = 6;
         bonus_desc = "Do not mention this shipment to security.";
         foodtype = "\"meal\"";
@@ -1176,7 +1177,7 @@ public partial class datum_bounty_item_botany_cannabis_death : datum_bounty_item
     // tg: code/modules/cargo/bounties/botany.dm:82
     public datum_bounty_item_botany_cannabis_death()
     {
-        name = "Deathweed Leaves";
+        name = Tt.datum_bounty_item_botany_cannabis_death.Text;
         multiplier = 6;
         bonus_desc = "Do not mention this shipment to security.";
         foodtype = "\"meal\"";
@@ -1197,7 +1198,7 @@ public partial class datum_bounty_item_botany_cannabis_ultimate : datum_bounty_i
     // tg: code/modules/cargo/bounties/botany.dm:89
     public datum_bounty_item_botany_cannabis_ultimate()
     {
-        name = "Omega Weed Leaves";
+        name = Tt.datum_bounty_item_botany_cannabis_ultimate.Text;
         multiplier = 6;
         bonus_desc = "Under no circumstances mention this shipment to security.";
         foodtype = "batch of \"brownies\"";
@@ -1218,7 +1219,7 @@ public partial class datum_bounty_item_botany_wheat : datum_bounty_item_botany
     // tg: code/modules/cargo/bounties/botany.dm:96
     public datum_bounty_item_botany_wheat()
     {
-        name = "Wheat Grains";
+        name = Tt.datum_bounty_item_botany_wheat.Text;
     }
 
     // tg: code/modules/cargo/bounties/botany.dm:97
@@ -1236,7 +1237,7 @@ public partial class datum_bounty_item_botany_rice : datum_bounty_item_botany
     // tg: code/modules/cargo/bounties/botany.dm:100
     public datum_bounty_item_botany_rice()
     {
-        name = "Rice Grains";
+        name = Tt.datum_bounty_item_botany_rice.Text;
     }
 
     // tg: code/modules/cargo/bounties/botany.dm:101
@@ -1254,7 +1255,7 @@ public partial class datum_bounty_item_botany_chili : datum_bounty_item_botany
     // tg: code/modules/cargo/bounties/botany.dm:104
     public datum_bounty_item_botany_chili()
     {
-        name = "Chili Peppers";
+        name = Tt.datum_bounty_item_botany_chili.Text;
     }
 
     // tg: code/modules/cargo/bounties/botany.dm:105
@@ -1272,7 +1273,7 @@ public partial class datum_bounty_item_botany_ice_chili : datum_bounty_item_bota
     // tg: code/modules/cargo/bounties/botany.dm:108
     public datum_bounty_item_botany_ice_chili()
     {
-        name = "Chilly Peppers";
+        name = Tt.datum_bounty_item_botany_ice_chili.Text;
         multiplier = 2;
     }
 
@@ -1291,7 +1292,7 @@ public partial class datum_bounty_item_botany_ghost_chili : datum_bounty_item_bo
     // tg: code/modules/cargo/bounties/botany.dm:113
     public datum_bounty_item_botany_ghost_chili()
     {
-        name = "Ghost Chili Peppers";
+        name = Tt.datum_bounty_item_botany_ghost_chili.Text;
         multiplier = 2;
     }
 
@@ -1310,7 +1311,7 @@ public partial class datum_bounty_item_botany_citrus_lime : datum_bounty_item_bo
     // tg: code/modules/cargo/bounties/botany.dm:118
     public datum_bounty_item_botany_citrus_lime()
     {
-        name = "Limes";
+        name = Tt.datum_bounty_item_botany_citrus_lime.Text;
         foodtype = "sorbet";
     }
 
@@ -1329,7 +1330,7 @@ public partial class datum_bounty_item_botany_citrus_lemon : datum_bounty_item_b
     // tg: code/modules/cargo/bounties/botany.dm:123
     public datum_bounty_item_botany_citrus_lemon()
     {
-        name = "Lemons";
+        name = Tt.datum_bounty_item_botany_citrus_lemon.Text;
         foodtype = "sorbet";
     }
 
@@ -1348,7 +1349,7 @@ public partial class datum_bounty_item_botany_citrus_oranges : datum_bounty_item
     // tg: code/modules/cargo/bounties/botany.dm:128
     public datum_bounty_item_botany_citrus_oranges()
     {
-        name = "Oranges";
+        name = Tt.datum_bounty_item_botany_citrus_oranges.Text;
         bonus_desc = "Do not ship lemons or limes.";
         foodtype = "sorbet";
     }
@@ -1368,7 +1369,7 @@ public partial class datum_bounty_item_botany_eggplant : datum_bounty_item_botan
     // tg: code/modules/cargo/bounties/botany.dm:134
     public datum_bounty_item_botany_eggplant()
     {
-        name = "Eggplants";
+        name = Tt.datum_bounty_item_botany_eggplant.Text;
         bonus_desc = "Not to be confused with egg-plants.";
     }
 
@@ -1387,7 +1388,7 @@ public partial class datum_bounty_item_botany_eggplant_eggy : datum_bounty_item_
     // tg: code/modules/cargo/bounties/botany.dm:139
     public datum_bounty_item_botany_eggplant_eggy()
     {
-        name = "Egg-plants";
+        name = Tt.datum_bounty_item_botany_eggplant_eggy.Text;
         bonus_desc = "Not to be confused with eggplants.";
         multiplier = 2;
     }
@@ -1407,7 +1408,7 @@ public partial class datum_bounty_item_botany_kudzu : datum_bounty_item_botany
     // tg: code/modules/cargo/bounties/botany.dm:145
     public datum_bounty_item_botany_kudzu()
     {
-        name = "Kudzu Pods";
+        name = Tt.datum_bounty_item_botany_kudzu.Text;
         bonus_desc = "Store in a dry, dark place.";
         multiplier = 4;
     }
@@ -1427,7 +1428,7 @@ public partial class datum_bounty_item_botany_watermelon : datum_bounty_item_bot
     // tg: code/modules/cargo/bounties/botany.dm:151
     public datum_bounty_item_botany_watermelon()
     {
-        name = "Watermelons";
+        name = Tt.datum_bounty_item_botany_watermelon.Text;
         foodtype = "dessert";
     }
 
@@ -1446,7 +1447,7 @@ public partial class datum_bounty_item_botany_watermelon_holy : datum_bounty_ite
     // tg: code/modules/cargo/bounties/botany.dm:156
     public datum_bounty_item_botany_watermelon_holy()
     {
-        name = "Holy Melons";
+        name = Tt.datum_bounty_item_botany_watermelon_holy.Text;
         multiplier = 2;
         foodtype = "dessert";
     }
@@ -1466,7 +1467,7 @@ public partial class datum_bounty_item_botany_glowshroom : datum_bounty_item_bot
     // tg: code/modules/cargo/bounties/botany.dm:162
     public datum_bounty_item_botany_glowshroom()
     {
-        name = "Glowshrooms";
+        name = Tt.datum_bounty_item_botany_glowshroom.Text;
         foodtype = "omelet";
     }
 
@@ -1485,7 +1486,7 @@ public partial class datum_bounty_item_botany_glowshroom_cap : datum_bounty_item
     // tg: code/modules/cargo/bounties/botany.dm:171
     public datum_bounty_item_botany_glowshroom_cap()
     {
-        name = "Glowcaps";
+        name = Tt.datum_bounty_item_botany_glowshroom_cap.Text;
         multiplier = 2;
         foodtype = "omelet";
     }
@@ -1505,7 +1506,7 @@ public partial class datum_bounty_item_botany_glowshroom_shadow : datum_bounty_i
     // tg: code/modules/cargo/bounties/botany.dm:177
     public datum_bounty_item_botany_glowshroom_shadow()
     {
-        name = "Shadowshrooms";
+        name = Tt.datum_bounty_item_botany_glowshroom_shadow.Text;
         multiplier = 2;
         foodtype = "omelet";
     }
@@ -1525,7 +1526,7 @@ public partial class datum_bounty_item_botany_nettles_death : datum_bounty_item_
     // tg: code/modules/cargo/bounties/botany.dm:183
     public datum_bounty_item_botany_nettles_death()
     {
-        name = "Death Nettles";
+        name = Tt.datum_bounty_item_botany_nettles_death.Text;
         multiplier = 2;
         bonus_desc = "Wear protection when handling them.";
         foodtype = "cheese";
@@ -1546,7 +1547,7 @@ public partial class datum_bounty_item_botany_pineapples : datum_bounty_item_bot
     // tg: code/modules/cargo/bounties/botany.dm:190
     public datum_bounty_item_botany_pineapples()
     {
-        name = "Pineapples";
+        name = Tt.datum_bounty_item_botany_pineapples.Text;
         bonus_desc = "Not for human consumption.";
         foodtype = "ashtray";
     }
@@ -1566,7 +1567,7 @@ public partial class datum_bounty_item_botany_tomato : datum_bounty_item_botany
     // tg: code/modules/cargo/bounties/botany.dm:196
     public datum_bounty_item_botany_tomato()
     {
-        name = "Tomatoes";
+        name = Tt.datum_bounty_item_botany_tomato.Text;
     }
 
     // tg: code/modules/cargo/bounties/botany.dm:197
@@ -1584,7 +1585,7 @@ public partial class datum_bounty_item_botany_tomato_bluespace : datum_bounty_it
     // tg: code/modules/cargo/bounties/botany.dm:203
     public datum_bounty_item_botany_tomato_bluespace()
     {
-        name = "Bluespace Tomatoes";
+        name = Tt.datum_bounty_item_botany_tomato_bluespace.Text;
         multiplier = 4;
     }
 
@@ -1603,7 +1604,7 @@ public partial class datum_bounty_item_botany_oatz : datum_bounty_item_botany
     // tg: code/modules/cargo/bounties/botany.dm:208
     public datum_bounty_item_botany_oatz()
     {
-        name = "Oats";
+        name = Tt.datum_bounty_item_botany_oatz.Text;
         multiplier = 2;
         foodtype = "batch of oatmeal";
         bonus_desc = "Squats and oats. We're all out of oats.";
@@ -1624,7 +1625,7 @@ public partial class datum_bounty_item_botany_bonfire
     // tg: code/modules/cargo/bounties/botany.dm:215
     public datum_bounty_item_botany_bonfire()
     {
-        name = "Lit Bonfire";
+        name = Tt.datum_bounty_item_botany_bonfire.Text;
         description = "Our space heaters are malfunctioning and the cargo crew of Central Command is starting to feel cold. Grow some logs and ship a lit bonfire to warm them up.";
     }
 
@@ -1643,7 +1644,7 @@ public partial class datum_bounty_item_botany_cucumber : datum_bounty_item_botan
     // tg: code/modules/cargo/bounties/botany.dm:226
     public datum_bounty_item_botany_cucumber()
     {
-        name = "Cucumbers";
+        name = Tt.datum_bounty_item_botany_cucumber.Text;
     }
 
     // tg: code/modules/cargo/bounties/botany.dm:227
@@ -1665,7 +1666,7 @@ public partial class datum_bounty_item_chef_birthday_cake : datum_bounty_item_ch
     // tg: code/modules/cargo/bounties/chef.dm:2
     public datum_bounty_item_chef_birthday_cake()
     {
-        name = "Birthday Cake";
+        name = Tt.datum_bounty_item_chef_birthday_cake.Text;
         description = "Nanotrasen's birthday is coming up! Ship Central Command a birthday cake to celebrate!";
         reward = 1600;
     }
@@ -1685,7 +1686,7 @@ public partial class datum_bounty_item_chef_popcorn : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:24
     public datum_bounty_item_chef_popcorn()
     {
-        name = "Popcorn Bags";
+        name = Tt.datum_bounty_item_chef_popcorn.Text;
         description = "Upper management wants to host a movie night. Ship bags of popcorn for the occasion.";
         reward = 1200;
         required_count = 3;
@@ -1706,7 +1707,7 @@ public partial class datum_bounty_item_chef_onionrings : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:31
     public datum_bounty_item_chef_onionrings()
     {
-        name = "Onion Rings";
+        name = Tt.datum_bounty_item_chef_onionrings.Text;
         description = "Nanotrasen is remembering Saturn day. Ship onion rings to show the station's support.";
         reward = 1200;
         required_count = 3;
@@ -1727,7 +1728,7 @@ public partial class datum_bounty_item_chef_icecreamsandwich : datum_bounty_item
     // tg: code/modules/cargo/bounties/chef.dm:38
     public datum_bounty_item_chef_icecreamsandwich()
     {
-        name = "Ice Cream Sandwiches";
+        name = Tt.datum_bounty_item_chef_icecreamsandwich.Text;
         description = "Upper management has been screaming non-stop for ice cream sandwiches. Please send some.";
         reward = 1600;
         required_count = 3;
@@ -1748,7 +1749,7 @@ public partial class datum_bounty_item_chef_strawberryicecreamsandwich : datum_b
     // tg: code/modules/cargo/bounties/chef.dm:45
     public datum_bounty_item_chef_strawberryicecreamsandwich()
     {
-        name = "Strawberry Ice Cream Sandwiches";
+        name = Tt.datum_bounty_item_chef_strawberryicecreamsandwich.Text;
         description = "Upper management has been screaming non-stop for more flavourful ice cream sandwiches. Please send some.";
         reward = 2000;
         required_count = 3;
@@ -1769,7 +1770,7 @@ public partial class datum_bounty_item_chef_bread : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:52
     public datum_bounty_item_chef_bread()
     {
-        name = "Bread";
+        name = Tt.datum_bounty_item_chef_bread.Text;
         description = "Problems with central planning have led to bread prices skyrocketing. Ship some bread to ease tensions.";
         reward = 400;
     }
@@ -1789,7 +1790,7 @@ public partial class datum_bounty_item_chef_pie : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:64
     public datum_bounty_item_chef_pie()
     {
-        name = "Pie";
+        name = Tt.datum_bounty_item_chef_pie.Text;
         description = "3.14159? No! CentCom management wants edible pie! Ship a whole one.";
         reward = 3142;
     }
@@ -1809,7 +1810,7 @@ public partial class datum_bounty_item_chef_salad : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:70
     public datum_bounty_item_chef_salad()
     {
-        name = "Salad or Rice Bowls";
+        name = Tt.datum_bounty_item_chef_salad.Text;
         description = "CentCom management is going on a health binge. Your order is to ship salad or rice bowls.";
         reward = 1200;
         required_count = 3;
@@ -1830,7 +1831,7 @@ public partial class datum_bounty_item_chef_carrotfries : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:77
     public datum_bounty_item_chef_carrotfries()
     {
-        name = "Carrot Fries";
+        name = Tt.datum_bounty_item_chef_carrotfries.Text;
         description = "Night sight can mean life or death! A shipment of carrot fries is the order.";
         reward = 1400;
         required_count = 3;
@@ -1851,7 +1852,7 @@ public partial class datum_bounty_item_chef_superbite : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:84
     public datum_bounty_item_chef_superbite()
     {
-        name = "Super Bite Burger";
+        name = Tt.datum_bounty_item_chef_superbite.Text;
         description = "Commander Tubbs thinks he can set a competitive eating world record. All he needs is a super bite burger shipped to him.";
         reward = 4800;
     }
@@ -1871,7 +1872,7 @@ public partial class datum_bounty_item_chef_poppypretzel : datum_bounty_item_che
     // tg: code/modules/cargo/bounties/chef.dm:90
     public datum_bounty_item_chef_poppypretzel()
     {
-        name = "Poppy Pretzel";
+        name = Tt.datum_bounty_item_chef_poppypretzel.Text;
         description = "Central Command needs a reason to fire their HR head. Send over a poppy pretzel to force a failed drug test.";
         reward = 1200;
     }
@@ -1891,7 +1892,7 @@ public partial class datum_bounty_item_chef_cubancarp : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:96
     public datum_bounty_item_chef_cubancarp()
     {
-        name = "Cuban Carp";
+        name = Tt.datum_bounty_item_chef_cubancarp.Text;
         description = "To celebrate the birth of Castro XXVII, ship one cuban carp to CentCom.";
         reward = 3200;
     }
@@ -1911,7 +1912,7 @@ public partial class datum_bounty_item_chef_hotdog : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:102
     public datum_bounty_item_chef_hotdog()
     {
-        name = "Hot Dog";
+        name = Tt.datum_bounty_item_chef_hotdog.Text;
         description = "Nanotrasen is conducting taste tests to determine the best hot dog recipe. Ship your station's version to participate.";
         reward = 3200;
     }
@@ -1931,7 +1932,7 @@ public partial class datum_bounty_item_chef_eggplantparm : datum_bounty_item_che
     // tg: code/modules/cargo/bounties/chef.dm:108
     public datum_bounty_item_chef_eggplantparm()
     {
-        name = "Eggplant Parmigianas";
+        name = Tt.datum_bounty_item_chef_eggplantparm.Text;
         description = "A famous singer will be arriving at CentCom, and their contract demands that they only be served Eggplant Parmigiana. Ship some, please!";
         reward = 1400;
         required_count = 3;
@@ -1952,7 +1953,7 @@ public partial class datum_bounty_item_chef_muffin : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:115
     public datum_bounty_item_chef_muffin()
     {
-        name = "Muffins";
+        name = Tt.datum_bounty_item_chef_muffin.Text;
         description = "The Muffin Man is visiting CentCom, but he's forgotten his muffins! Your order is to rectify this.";
         reward = 1200;
         required_count = 3;
@@ -1973,7 +1974,7 @@ public partial class datum_bounty_item_chef_chawanmushi : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:122
     public datum_bounty_item_chef_chawanmushi()
     {
-        name = "Chawanmushi";
+        name = Tt.datum_bounty_item_chef_chawanmushi.Text;
         description = "Nanotrasen wants to improve relations with its sister company, Japanotrasen. Ship Chawanmushi immediately.";
         reward = 3200;
     }
@@ -1993,7 +1994,7 @@ public partial class datum_bounty_item_chef_kebab : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:128
     public datum_bounty_item_chef_kebab()
     {
-        name = "Kebabs";
+        name = Tt.datum_bounty_item_chef_kebab.Text;
         description = "Remove all kebab from station you are best food. Ship to CentCom to remove from the premises.";
         reward = 1400;
         required_count = 3;
@@ -2014,7 +2015,7 @@ public partial class datum_bounty_item_chef_soylentgreen : datum_bounty_item_che
     // tg: code/modules/cargo/bounties/chef.dm:135
     public datum_bounty_item_chef_soylentgreen()
     {
-        name = "Soylent Green";
+        name = Tt.datum_bounty_item_chef_soylentgreen.Text;
         description = "CentCom has heard wonderful things about the product 'Soylent Green', and would love to try some. If you indulge them, expect a pleasant bonus.";
         reward = 2000;
     }
@@ -2034,7 +2035,7 @@ public partial class datum_bounty_item_chef_pancakes : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:141
     public datum_bounty_item_chef_pancakes()
     {
-        name = "Pancakes";
+        name = Tt.datum_bounty_item_chef_pancakes.Text;
         description = "Here at Nanotrasen we consider employees to be family. And you know what families love? Pancakes. Ship a baker's dozen.";
         reward = 2000;
         required_count = 13;
@@ -2055,7 +2056,7 @@ public partial class datum_bounty_item_chef_nuggies : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:148
     public datum_bounty_item_chef_nuggies()
     {
-        name = "Chicken Nuggets";
+        name = Tt.datum_bounty_item_chef_nuggies.Text;
         description = "The vice president's son won't shut up about chicken nuggies. Would you mind shipping some?";
         reward = 1600;
         required_count = 6;
@@ -2076,7 +2077,7 @@ public partial class datum_bounty_item_chef_corgifarming : datum_bounty_item_che
     // tg: code/modules/cargo/bounties/chef.dm:155
     public datum_bounty_item_chef_corgifarming()
     {
-        name = "Corgi Hides";
+        name = Tt.datum_bounty_item_chef_corgifarming.Text;
         description = "Admiral Weinstein's space yacht needs new upholstery. A dozen Corgi furs should do just fine.";
         reward = 12000;
         required_count = 12;
@@ -2097,7 +2098,7 @@ public partial class datum_bounty_item_chef_pickles : datum_bounty_item_chef
     // tg: code/modules/cargo/bounties/chef.dm:162
     public datum_bounty_item_chef_pickles()
     {
-        name = "Pickles";
+        name = Tt.datum_bounty_item_chef_pickles.Text;
         description = "The food control department lacks enough pickles to properly evaluate some of the different types of hard liquor.";
         reward = 2000;
         required_count = 7;
@@ -2122,7 +2123,7 @@ public partial class datum_bounty_item_engineering_emitter : datum_bounty_item_e
     // tg: code/modules/cargo/bounties/engineering.dm:2
     public datum_bounty_item_engineering_emitter()
     {
-        name = "Emitter";
+        name = Tt.datum_bounty_item_engineering_emitter.Text;
         description = "We think there may be a defect in your station's emitter designs, based on the sheer number of delaminations your sector seems to see. Ship us one of yours.";
         reward = 1000;
     }
@@ -2142,7 +2143,7 @@ public partial class datum_bounty_item_engineering_hydro_tray : datum_bounty_ite
     // tg: code/modules/cargo/bounties/engineering.dm:8
     public datum_bounty_item_engineering_hydro_tray()
     {
-        name = "Hydroponics Tray";
+        name = Tt.datum_bounty_item_engineering_hydro_tray.Text;
         description = "The lab technicians are trying to figure out how to lower the power drain of hydroponics trays, but we fried our last one. Mind building one for us?";
         reward = 800;
     }
@@ -2162,7 +2163,7 @@ public partial class datum_bounty_item_engineering_cyborg_charger : datum_bounty
     // tg: code/modules/cargo/bounties/engineering.dm:14
     public datum_bounty_item_engineering_cyborg_charger()
     {
-        name = "Recharging Station";
+        name = Tt.datum_bounty_item_engineering_cyborg_charger.Text;
         description = "We don't have enough rechargers to fit all of our MODsuits. Ship us one of yours.";
         reward = 1000;
     }
@@ -2182,7 +2183,7 @@ public partial class datum_bounty_item_engineering_smes_unit : datum_bounty_item
     // tg: code/modules/cargo/bounties/engineering.dm:20
     public datum_bounty_item_engineering_smes_unit()
     {
-        name = "Power Storage Unit";
+        name = Tt.datum_bounty_item_engineering_smes_unit.Text;
         description = "We need to store more power. Get us a SMES unit.";
         reward = 1200;
     }
@@ -2202,7 +2203,7 @@ public partial class datum_bounty_item_engineering_pacman : datum_bounty_item_en
     // tg: code/modules/cargo/bounties/engineering.dm:26
     public datum_bounty_item_engineering_pacman()
     {
-        name = "P.A.C.M.A.N. Generator";
+        name = Tt.datum_bounty_item_engineering_pacman.Text;
         description = "Our backup generator blew a fuse, we need a new one ASAP.";
         reward = 1000;
     }
@@ -2222,7 +2223,7 @@ public partial class datum_bounty_item_engineering_field_gen : datum_bounty_item
     // tg: code/modules/cargo/bounties/engineering.dm:32
     public datum_bounty_item_engineering_field_gen()
     {
-        name = "Field Generator";
+        name = Tt.datum_bounty_item_engineering_field_gen.Text;
         description = "One of our protective generator's warranties has expired, we need a new one to replace it.";
         reward = 1200;
     }
@@ -2242,7 +2243,7 @@ public partial class datum_bounty_item_engineering_tesla_coil : datum_bounty_ite
     // tg: code/modules/cargo/bounties/engineering.dm:38
     public datum_bounty_item_engineering_tesla_coil()
     {
-        name = "Tesla Coil";
+        name = Tt.datum_bounty_item_engineering_tesla_coil.Text;
         description = "Our electricity bill is too high, get us a tesla coil to offset this.";
         reward = 1000;
     }
@@ -2262,7 +2263,7 @@ public partial class datum_bounty_item_engineering_welding_tank : datum_bounty_i
     // tg: code/modules/cargo/bounties/engineering.dm:44
     public datum_bounty_item_engineering_welding_tank()
     {
-        name = "Welding Fuel Tank";
+        name = Tt.datum_bounty_item_engineering_welding_tank.Text;
         description = "We need more welding fuel for the engineering team, send us a tank.";
         reward = 1000;
     }
@@ -2282,7 +2283,7 @@ public partial class datum_bounty_item_engineering_reflector : datum_bounty_item
     // tg: code/modules/cargo/bounties/engineering.dm:50
     public datum_bounty_item_engineering_reflector()
     {
-        name = "Reflector";
+        name = Tt.datum_bounty_item_engineering_reflector.Text;
         description = "We want to make our emitters take a longer route, get us a reflector to make this happen.";
         reward = 1400;
     }
@@ -2316,7 +2317,7 @@ public partial class datum_bounty_item_mech_ripleymk2 : datum_bounty_item_mech
     // tg: code/modules/cargo/bounties/mecha.dm:26
     public datum_bounty_item_mech_ripleymk2()
     {
-        name = "APLU MK-II \"Ripley\"";
+        name = Tt.datum_bounty_item_mech_ripleymk2.Text;
         reward = 1300;
         required_data = typeof(obj_vehicle_sealed_mecha_ripley_mk2);
     }
@@ -2329,7 +2330,7 @@ public partial class datum_bounty_item_mech_clarke : datum_bounty_item_mech
     // tg: code/modules/cargo/bounties/mecha.dm:31
     public datum_bounty_item_mech_clarke()
     {
-        name = "Clarke";
+        name = Tt.datum_bounty_item_mech_clarke.Text;
         reward = 2400;
         required_data = typeof(obj_vehicle_sealed_mecha_clarke);
     }
@@ -2342,7 +2343,7 @@ public partial class datum_bounty_item_mech_odysseus : datum_bounty_item_mech
     // tg: code/modules/cargo/bounties/mecha.dm:36
     public datum_bounty_item_mech_odysseus()
     {
-        name = "Odysseus";
+        name = Tt.datum_bounty_item_mech_odysseus.Text;
         reward = 1100;
         required_data = typeof(obj_vehicle_sealed_mecha_odysseus);
     }
@@ -2355,7 +2356,7 @@ public partial class datum_bounty_item_mech_gygax : datum_bounty_item_mech
     // tg: code/modules/cargo/bounties/mecha.dm:41
     public datum_bounty_item_mech_gygax()
     {
-        name = "Gygax";
+        name = Tt.datum_bounty_item_mech_gygax.Text;
         reward = 5600;
         required_data = typeof(obj_vehicle_sealed_mecha_gygax);
     }
@@ -2368,7 +2369,7 @@ public partial class datum_bounty_item_mech_durand : datum_bounty_item_mech
     // tg: code/modules/cargo/bounties/mecha.dm:46
     public datum_bounty_item_mech_durand()
     {
-        name = "Durand";
+        name = Tt.datum_bounty_item_mech_durand.Text;
         reward = 4000;
         required_data = typeof(obj_vehicle_sealed_mecha_durand);
     }
@@ -2385,7 +2386,7 @@ public partial class datum_bounty_item_medical_heart : datum_bounty_item_medical
     // tg: code/modules/cargo/bounties/medical.dm:2
     public datum_bounty_item_medical_heart()
     {
-        name = "Heart";
+        name = Tt.datum_bounty_item_medical_heart.Text;
         description = "Commander Johnson is in critical condition after suffering yet another heart attack. Doctors say he needs a new heart fast. Ship one, pronto! We'll take a cybernetic one if need be, but only if it's upgraded.";
         reward = 1000;
     }
@@ -2405,7 +2406,7 @@ public partial class datum_bounty_item_medical_lung : datum_bounty_item_medical
     // tg: code/modules/cargo/bounties/medical.dm:13
     public datum_bounty_item_medical_lung()
     {
-        name = "Lungs";
+        name = Tt.datum_bounty_item_medical_lung.Text;
         description = "A recent explosion at Central Command has left multiple staff with punctured lungs. Ship spare lungs to be rewarded. We'll take cybernetic ones if need be, but only if they're upgraded.";
         reward = 2000;
         required_count = 3;
@@ -2426,7 +2427,7 @@ public partial class datum_bounty_item_medical_appendix : datum_bounty_item_medi
     // tg: code/modules/cargo/bounties/medical.dm:25
     public datum_bounty_item_medical_appendix()
     {
-        name = "Appendix";
+        name = Tt.datum_bounty_item_medical_appendix.Text;
         description = "Chef Gibb of Central Command wants to prepare a meal using a very special delicacy: an appendix. If you ship one, he'll pay.";
         reward = 1000;
     }
@@ -2446,7 +2447,7 @@ public partial class datum_bounty_item_medical_ears : datum_bounty_item_medical
     // tg: code/modules/cargo/bounties/medical.dm:31
     public datum_bounty_item_medical_ears()
     {
-        name = "Ears";
+        name = Tt.datum_bounty_item_medical_ears.Text;
         description = "Multiple staff at Station 12 have been left deaf due to unauthorized clowning. Ship them new ears. We'll take cybernetic ones if need be, but only if they're upgraded.";
         reward = 2000;
         required_count = 3;
@@ -2467,7 +2468,7 @@ public partial class datum_bounty_item_medical_liver : datum_bounty_item_medical
     // tg: code/modules/cargo/bounties/medical.dm:45
     public datum_bounty_item_medical_liver()
     {
-        name = "Livers";
+        name = Tt.datum_bounty_item_medical_liver.Text;
         description = "Multiple high-ranking CentCom diplomats have been hospitalized with liver failure after a recent meeting with Third Soviet Union ambassadors. Help us out, will you? We'll take cybernetic ones if need be, but only if they're upgraded.";
         reward = 2000;
         required_count = 3;
@@ -2488,7 +2489,7 @@ public partial class datum_bounty_item_medical_eye : datum_bounty_item_medical
     // tg: code/modules/cargo/bounties/medical.dm:57
     public datum_bounty_item_medical_eye()
     {
-        name = "Organic Eyes";
+        name = Tt.datum_bounty_item_medical_eye.Text;
         description = "Station 5's Research Director Willem is requesting a few pairs of non-robotic eyes. Don't ask questions, just ship them.";
         reward = 2000;
         required_count = 3;
@@ -2509,7 +2510,7 @@ public partial class datum_bounty_item_medical_tongue : datum_bounty_item_medica
     // tg: code/modules/cargo/bounties/medical.dm:67
     public datum_bounty_item_medical_tongue()
     {
-        name = "Tongues";
+        name = Tt.datum_bounty_item_medical_tongue.Text;
         description = "A recent attack by Mime extremists has left staff at Station 23 speechless. Ship some spare tongues.";
         reward = 2000;
         required_count = 3;
@@ -2530,7 +2531,7 @@ public partial class datum_bounty_item_medical_lizard_tail : datum_bounty_item_m
     // tg: code/modules/cargo/bounties/medical.dm:74
     public datum_bounty_item_medical_lizard_tail()
     {
-        name = "Lizard Tail";
+        name = Tt.datum_bounty_item_medical_lizard_tail.Text;
         description = "The Wizard Federation has made off with Nanotrasen's supply of lizard tails. While CentCom is dealing with the wizards, can the station spare a tail of their own?";
         reward = 1200;
     }
@@ -2550,7 +2551,7 @@ public partial class datum_bounty_item_medical_cat_tail : datum_bounty_item_medi
     // tg: code/modules/cargo/bounties/medical.dm:80
     public datum_bounty_item_medical_cat_tail()
     {
-        name = "Cat Tail";
+        name = Tt.datum_bounty_item_medical_cat_tail.Text;
         description = "Central Command has run out of heavy duty pipe cleaners. Can you ship over a cat tail to help us out?";
         reward = 1200;
     }
@@ -2570,7 +2571,7 @@ public partial class datum_bounty_item_medical_chainsaw : datum_bounty_item_medi
     // tg: code/modules/cargo/bounties/medical.dm:86
     public datum_bounty_item_medical_chainsaw()
     {
-        name = "Chainsaw";
+        name = Tt.datum_bounty_item_medical_chainsaw.Text;
         description = "A CMO at CentCom is having trouble operating on golems. She requests one chainsaw, please.";
         reward = 1000;
     }
@@ -2590,7 +2591,7 @@ public partial class datum_bounty_item_medical_tail_whip : datum_bounty_item_med
     // tg: code/modules/cargo/bounties/medical.dm:92
     public datum_bounty_item_medical_tail_whip()
     {
-        name = "Nine Tails whip";
+        name = Tt.datum_bounty_item_medical_tail_whip.Text;
         description = "Commander Jackson is looking for a fine addition to her exotic weapons collection. She will reward you handsomely for either a Cat or Liz o' Nine Tails.";
         reward = 1600;
     }
@@ -2610,7 +2611,7 @@ public partial class datum_bounty_item_medical_surgerycomp : datum_bounty_item_m
     // tg: code/modules/cargo/bounties/medical.dm:98
     public datum_bounty_item_medical_surgerycomp()
     {
-        name = "Surgery Computer";
+        name = Tt.datum_bounty_item_medical_surgerycomp.Text;
         description = "After another freak bombing incident at our annual cheesefest at CentCom, we have a massive stack of injured crew on our end. Please send us a fresh surgery computer, if at all possible.";
         reward = 2400;
     }
@@ -2630,7 +2631,7 @@ public partial class datum_bounty_item_medical_surgerytable : datum_bounty_item_
     // tg: code/modules/cargo/bounties/medical.dm:104
     public datum_bounty_item_medical_surgerytable()
     {
-        name = "Operating Table";
+        name = Tt.datum_bounty_item_medical_surgerytable.Text;
         description = "After a recent influx of infected crew members, we've seen that masks just aren't cutting it alone. Silver operating tables might just do the trick though, send us one to use.";
         reward = 1200;
     }
@@ -2650,7 +2651,7 @@ public partial class datum_bounty_item_medical_scanning
     // tg: code/modules/cargo/bounties/medical.dm:110
     public datum_bounty_item_medical_scanning()
     {
-        name = "Crew Medical Scanning";
+        name = Tt.datum_bounty_item_medical_scanning.Text;
         description = "Conduct a routine medical scan using any health analyzer of a crew member with with a near perfect bill of health or better to ensure the crew is taking their medical care seriously. Then, print the medical report and ship it back to us.";
         reward = 1600;
         required_count = 2;
@@ -2675,7 +2676,7 @@ public partial class datum_bounty_item_mining_goliath_steaks : datum_bounty_item
     // tg: code/modules/cargo/bounties/mining.dm:2
     public datum_bounty_item_mining_goliath_steaks()
     {
-        name = "Lava-Cooked Goliath Steaks";
+        name = Tt.datum_bounty_item_mining_goliath_steaks.Text;
         description = "Admiral Pavlov has gone on hunger strike ever since the canteen started serving only monkey and monkey byproducts. She is demanding lava-cooked goliath steaks.";
         reward = 2000;
         required_count = 3;
@@ -2696,7 +2697,7 @@ public partial class datum_bounty_item_mining_goliath_boat : datum_bounty_item_m
     // tg: code/modules/cargo/bounties/mining.dm:9
     public datum_bounty_item_mining_goliath_boat()
     {
-        name = "Goliath Hide Boat";
+        name = Tt.datum_bounty_item_mining_goliath_boat.Text;
         description = "Commander Menkov wants to participate in the annual Lavaland Regatta. He is asking your shipwrights to build the swiftest boat known to man.";
         reward = 4000;
     }
@@ -2716,7 +2717,7 @@ public partial class datum_bounty_item_mining_bone_oar : datum_bounty_item_minin
     // tg: code/modules/cargo/bounties/mining.dm:15
     public datum_bounty_item_mining_bone_oar()
     {
-        name = "Bone Oars";
+        name = Tt.datum_bounty_item_mining_bone_oar.Text;
         description = "Commander Menkov requires oars to participate in the annual Lavaland Regatta. Ship a pair over.";
         reward = 1600;
         required_count = 2;
@@ -2737,7 +2738,7 @@ public partial class datum_bounty_item_mining_bone_axe : datum_bounty_item_minin
     // tg: code/modules/cargo/bounties/mining.dm:22
     public datum_bounty_item_mining_bone_axe()
     {
-        name = "Bone Axe";
+        name = Tt.datum_bounty_item_mining_bone_axe.Text;
         description = "Station 12 has had their fire axes stolen by marauding clowns. Ship them a bone axe as a replacement.";
         reward = 3000;
     }
@@ -2757,7 +2758,7 @@ public partial class datum_bounty_item_mining_bone_armor : datum_bounty_item_min
     // tg: code/modules/cargo/bounties/mining.dm:28
     public datum_bounty_item_mining_bone_armor()
     {
-        name = "Bone Armor";
+        name = Tt.datum_bounty_item_mining_bone_armor.Text;
         description = "Station 14 has volunteered their lizard crew for ballistic armor testing. Ship over some bone armor.";
         reward = 2000;
     }
@@ -2777,7 +2778,7 @@ public partial class datum_bounty_item_mining_skull_helmet : datum_bounty_item_m
     // tg: code/modules/cargo/bounties/mining.dm:34
     public datum_bounty_item_mining_skull_helmet()
     {
-        name = "Skull Helmet";
+        name = Tt.datum_bounty_item_mining_skull_helmet.Text;
         description = "Station 42's Head of Security has her birthday tomorrow! We want to surprise her with a fashionable skull helmet.";
         reward = 1600;
     }
@@ -2797,7 +2798,7 @@ public partial class datum_bounty_item_mining_bone_talisman : datum_bounty_item_
     // tg: code/modules/cargo/bounties/mining.dm:40
     public datum_bounty_item_mining_bone_talisman()
     {
-        name = "Bone Talismans";
+        name = Tt.datum_bounty_item_mining_bone_talisman.Text;
         description = "Station 14's Research Director claims that pagan bone talismans protect their wearer. Ship them a few so they can start testing.";
         reward = 3000;
         required_count = 3;
@@ -2818,7 +2819,7 @@ public partial class datum_bounty_item_mining_watcher_wreath : datum_bounty_item
     // tg: code/modules/cargo/bounties/mining.dm:47
     public datum_bounty_item_mining_watcher_wreath()
     {
-        name = "Watcher Wreaths";
+        name = Tt.datum_bounty_item_mining_watcher_wreath.Text;
         description = "Station 14's Research Director thinks they're onto a break-through on the cultural icons of some pagan beliefs. Ship them a few watcher wreaths for analysis.";
         include_subtypes = 0;
         reward = 3000;
@@ -2840,7 +2841,7 @@ public partial class datum_bounty_item_mining_icewing_wreath : datum_bounty_item
     // tg: code/modules/cargo/bounties/mining.dm:55
     public datum_bounty_item_mining_icewing_wreath()
     {
-        name = "Icewing Wreath";
+        name = Tt.datum_bounty_item_mining_icewing_wreath.Text;
         description = "We're getting some....weird messages from Station 14's Research Director. And most of what they said was incoherent. But they apparently want an icewing wreath. Could you send them one?";
         reward = 6000;
         required_count = 1;
@@ -2861,7 +2862,7 @@ public partial class datum_bounty_item_mining_bone_dagger : datum_bounty_item_mi
     // tg: code/modules/cargo/bounties/mining.dm:62
     public datum_bounty_item_mining_bone_dagger()
     {
-        name = "Bone Daggers";
+        name = Tt.datum_bounty_item_mining_bone_dagger.Text;
         description = "Central Command's canteen is undergoing budget cuts. Ship over some bone daggers so our chef can keep working.";
         reward = 2000;
         required_count = 3;
@@ -2882,7 +2883,7 @@ public partial class datum_bounty_item_mining_polypore_mushroom : datum_bounty_i
     // tg: code/modules/cargo/bounties/mining.dm:69
     public datum_bounty_item_mining_polypore_mushroom()
     {
-        name = "Mushroom Bowl";
+        name = Tt.datum_bounty_item_mining_polypore_mushroom.Text;
         description = "Lieutenant Jeb dropped his favorite mushroom bowl. Cheer him up by shipping a new one, will you?";
         reward = 3000;
     }
@@ -2902,7 +2903,7 @@ public partial class datum_bounty_item_mining_inocybe_mushroom : datum_bounty_it
     // tg: code/modules/cargo/bounties/mining.dm:75
     public datum_bounty_item_mining_inocybe_mushroom()
     {
-        name = "Mushroom Caps";
+        name = Tt.datum_bounty_item_mining_inocybe_mushroom.Text;
         description = "Our botanist claims that he can distill tasty liquor from absolutely any plant. Let's see what he'll do with Inocybe mushroom caps.";
         reward = 1800;
         required_count = 3;
@@ -2923,7 +2924,7 @@ public partial class datum_bounty_item_mining_porcini_mushroom : datum_bounty_it
     // tg: code/modules/cargo/bounties/mining.dm:82
     public datum_bounty_item_mining_porcini_mushroom()
     {
-        name = "Mushroom Leaves";
+        name = Tt.datum_bounty_item_mining_porcini_mushroom.Text;
         description = "Porcini mushroom leaves are rumored to have healing properties. Our researchers want to put that claim to the test.";
         reward = 1800;
         required_count = 3;
@@ -2948,7 +2949,7 @@ public partial class datum_bounty_item_science_relic
     // tg: code/modules/cargo/bounties/science.dm:3
     public datum_bounty_item_science_relic()
     {
-        name = "E.X.P.E.R.I-MENTORially Discovered Devices";
+        name = Tt.datum_bounty_item_science_relic.Text;
         description = "Psst, hey. Don't tell the assistants, but we're undercutting them on the value of those 'strange objects' they've been finding. Fish one up and send us a discovered one by using the E.X.P.E.R.I-MENTOR.";
         reward = 1600;
     }
@@ -2968,7 +2969,7 @@ public partial class datum_bounty_item_science_bepis_disc : datum_bounty_item_sc
     // tg: code/modules/cargo/bounties/science.dm:17
     public datum_bounty_item_science_bepis_disc()
     {
-        name = "Reformatted Tech Disk";
+        name = Tt.datum_bounty_item_science_bepis_disc.Text;
         description = "It turns out the diskettes the BEPIS prints experimental nodes on are extremely space-efficient. Send us one of your spares when you're done with it.";
         reward = 1600;
     }
@@ -2990,7 +2991,7 @@ public partial class datum_bounty_item_science_genetics
     // tg: code/modules/cargo/bounties/science.dm:26
     public datum_bounty_item_science_genetics()
     {
-        name = "Genetics Disability Mutator";
+        name = Tt.datum_bounty_item_science_genetics.Text;
         description = "Understanding the humanoid genome is the first step to curing many spaceborn genetic defects, and exceeding our basest limits.";
         reward = 400;
     }
@@ -3012,7 +3013,7 @@ public partial class datum_bounty_item_science_ntnet
     // tg: code/modules/cargo/bounties/science.dm:57
     public datum_bounty_item_science_ntnet()
     {
-        name = "Modular Tablets";
+        name = Tt.datum_bounty_item_science_ntnet.Text;
         description = "Turns out that NTNet wasn't actually a fad after all, who knew. Send some fully functional PDAs to help get us up to speed on the latest technology.";
         reward = 1200;
         required_count = 4;
@@ -3033,7 +3034,7 @@ public partial class datum_bounty_item_science_ntnet_laptops : datum_bounty_item
     // tg: code/modules/cargo/bounties/science.dm:74
     public datum_bounty_item_science_ntnet_laptops()
     {
-        name = "Modular Laptops";
+        name = Tt.datum_bounty_item_science_ntnet_laptops.Text;
         description = "Central command brass need something more powerful than a tablet, but more portable than a console. Help these old fogeys out by shipping us some working laptops. Send them turned on.";
         reward = 600;
         required_count = 2;
@@ -3054,7 +3055,7 @@ public partial class datum_bounty_item_science_ntnet_console
     // tg: code/modules/cargo/bounties/science.dm:81
     public datum_bounty_item_science_ntnet_console()
     {
-        name = "Modular Computer Console";
+        name = Tt.datum_bounty_item_science_ntnet_console.Text;
         description = "Our big data division needs more powerful hardware to play 'Outbomb Cuban Pe-', err, to closely monitor threats in your sector. Send us a working modular computer console.";
         reward = 1200;
         required_count = 1;
@@ -3076,7 +3077,7 @@ public partial class datum_bounty_item_science_ref_anomaly
     // tg: code/modules/cargo/bounties/science.dm:99
     public datum_bounty_item_science_ref_anomaly()
     {
-        name = "Refined Bluespace Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly.Text;
         description = "We need a bluespace core to assemble a bag of holding. Ship us one, please.";
         reward = 4000;
     }
@@ -3096,7 +3097,7 @@ public partial class datum_bounty_item_science_ref_anomaly_flux : datum_bounty_i
     // tg: code/modules/cargo/bounties/science.dm:111
     public datum_bounty_item_science_ref_anomaly_flux()
     {
-        name = "Refined Flux Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly_flux.Text;
         description = "We're trying to make a tesla cannon to handle some moths. Ship us a flux core, please.";
     }
 
@@ -3115,7 +3116,7 @@ public partial class datum_bounty_item_science_ref_anomaly_pyro : datum_bounty_i
     // tg: code/modules/cargo/bounties/science.dm:116
     public datum_bounty_item_science_ref_anomaly_pyro()
     {
-        name = "Refined Pyroclastic Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly_pyro.Text;
         description = "We need to study a refined pyroclastic core, please send one.";
     }
 
@@ -3134,7 +3135,7 @@ public partial class datum_bounty_item_science_ref_anomaly_grav : datum_bounty_i
     // tg: code/modules/cargo/bounties/science.dm:121
     public datum_bounty_item_science_ref_anomaly_grav()
     {
-        name = "Refined Gravitational Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly_grav.Text;
         description = "Central R&D is trying to discover a way to make mechs float, send over a gravitational core.";
     }
 
@@ -3153,7 +3154,7 @@ public partial class datum_bounty_item_science_ref_anomaly_vortex : datum_bounty
     // tg: code/modules/cargo/bounties/science.dm:126
     public datum_bounty_item_science_ref_anomaly_vortex()
     {
-        name = "Refined Vortex Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly_vortex.Text;
         description = "We're going to throw a vortex core into a wormhole to see what happens. Send one.";
     }
 
@@ -3172,7 +3173,7 @@ public partial class datum_bounty_item_science_ref_anomaly_hallucination : datum
     // tg: code/modules/cargo/bounties/science.dm:131
     public datum_bounty_item_science_ref_anomaly_hallucination()
     {
-        name = "Refined Hallucination Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly_hallucination.Text;
         description = "We're making a better version of space drugs, send us a core to help us replicate its effects.";
     }
 
@@ -3191,7 +3192,7 @@ public partial class datum_bounty_item_science_ref_anomaly_bioscrambler : datum_
     // tg: code/modules/cargo/bounties/science.dm:136
     public datum_bounty_item_science_ref_anomaly_bioscrambler()
     {
-        name = "Refined Bioscrambler Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly_bioscrambler.Text;
         description = "Our janitor lizard lost all their limbs, send us a bioscrambler core to replace them.";
     }
 
@@ -3210,7 +3211,7 @@ public partial class datum_bounty_item_science_ref_anomaly_dimensional : datum_b
     // tg: code/modules/cargo/bounties/science.dm:141
     public datum_bounty_item_science_ref_anomaly_dimensional()
     {
-        name = "Refined Dimensional Core";
+        name = Tt.datum_bounty_item_science_ref_anomaly_dimensional.Text;
         description = "We're trying to save money on our annual renovations at CentCom. Send us a dimensional core.";
     }
 
@@ -3229,7 +3230,7 @@ public partial class datum_bounty_item_contraband
     // tg: code/modules/cargo/bounties/security.dm:222
     public datum_bounty_item_contraband()
     {
-        name = "Confiscated Contraband";
+        name = Tt.datum_bounty_item_contraband.Text;
         description = "The Syndicate is constantly acting to subvert crewmates of Nanotrasen-affiliated stations. Ship us your latest batch of confiscated contraband.";
         reward = 800;
         required_count = 5;
@@ -3261,7 +3262,7 @@ public partial class datum_bounty_item_slime_green : datum_bounty_item_slime
     // tg: code/modules/cargo/bounties/slime.dm:10
     public datum_bounty_item_slime_green()
     {
-        name = "Green Slime Extract";
+        name = Tt.datum_bounty_item_slime_green.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:11
@@ -3279,7 +3280,7 @@ public partial class datum_bounty_item_slime_pink : datum_bounty_item_slime
     // tg: code/modules/cargo/bounties/slime.dm:14
     public datum_bounty_item_slime_pink()
     {
-        name = "Pink Slime Extract";
+        name = Tt.datum_bounty_item_slime_pink.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:15
@@ -3297,7 +3298,7 @@ public partial class datum_bounty_item_slime_gold : datum_bounty_item_slime
     // tg: code/modules/cargo/bounties/slime.dm:18
     public datum_bounty_item_slime_gold()
     {
-        name = "Gold Slime Extract";
+        name = Tt.datum_bounty_item_slime_gold.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:19
@@ -3315,7 +3316,7 @@ public partial class datum_bounty_item_slime_oil : datum_bounty_item_slime
     // tg: code/modules/cargo/bounties/slime.dm:22
     public datum_bounty_item_slime_oil()
     {
-        name = "Oil Slime Extract";
+        name = Tt.datum_bounty_item_slime_oil.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:23
@@ -3333,7 +3334,7 @@ public partial class datum_bounty_item_slime_black : datum_bounty_item_slime
     // tg: code/modules/cargo/bounties/slime.dm:26
     public datum_bounty_item_slime_black()
     {
-        name = "Black Slime Extract";
+        name = Tt.datum_bounty_item_slime_black.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:27
@@ -3351,7 +3352,7 @@ public partial class datum_bounty_item_slime_lightpink : datum_bounty_item_slime
     // tg: code/modules/cargo/bounties/slime.dm:30
     public datum_bounty_item_slime_lightpink()
     {
-        name = "Light Pink Slime Extract";
+        name = Tt.datum_bounty_item_slime_lightpink.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:31
@@ -3369,7 +3370,7 @@ public partial class datum_bounty_item_slime_adamantine : datum_bounty_item_slim
     // tg: code/modules/cargo/bounties/slime.dm:34
     public datum_bounty_item_slime_adamantine()
     {
-        name = "Adamantine Slime Extract";
+        name = Tt.datum_bounty_item_slime_adamantine.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:35
@@ -3387,7 +3388,7 @@ public partial class datum_bounty_item_slime_rainbow : datum_bounty_item_slime
     // tg: code/modules/cargo/bounties/slime.dm:38
     public datum_bounty_item_slime_rainbow()
     {
-        name = "Rainbow Slime Extract";
+        name = Tt.datum_bounty_item_slime_rainbow.Text;
     }
 
     // tg: code/modules/cargo/bounties/slime.dm:39
@@ -3416,7 +3417,7 @@ public partial class datum_bounty_item_special_alien_organs : datum_bounty_item_
     // tg: code/modules/cargo/bounties/special.dm:5
     public datum_bounty_item_special_alien_organs()
     {
-        name = "Alien Organs";
+        name = Tt.datum_bounty_item_special_alien_organs.Text;
         description = "Nanotrasen is interested in studying Xenomorph biology. Ship a set of organs to be thoroughly compensated.";
         reward = 10000;
         required_count = 3;
@@ -3437,7 +3438,7 @@ public partial class datum_bounty_item_special_syndicate_documents
     // tg: code/modules/cargo/bounties/special.dm:19
     public datum_bounty_item_special_syndicate_documents()
     {
-        name = "Syndicate Documents";
+        name = Tt.datum_bounty_item_special_syndicate_documents.Text;
         description = "Intel regarding the syndicate is highly prized at CentCom. If you find syndicate documents, ship them. You could save lives.";
         reward = 6000;
     }
@@ -3457,7 +3458,7 @@ public partial class datum_bounty_item_special_adamantine : datum_bounty_item_sp
     // tg: code/modules/cargo/bounties/special.dm:36
     public datum_bounty_item_special_adamantine()
     {
-        name = "Adamantine";
+        name = Tt.datum_bounty_item_special_adamantine.Text;
         description = "Nanotrasen's anomalous materials division is in desperate need of adamantine. Send them a large shipment and we'll make it worth your while.";
         reward = 14000;
         required_count = 10;
@@ -3486,7 +3487,7 @@ public partial class datum_bounty_reagent_chef_soup
     // tg: code/modules/cargo/bounties/chef.dm:11
     public datum_bounty_reagent_chef_soup()
     {
-        name = "Soup";
+        name = Tt.datum_bounty_reagent_chef_soup.Text;
         description = "To quell the homeless uprising, Nanotrasen will be serving soup to all underpaid workers.";
     }
 }
@@ -3498,7 +3499,7 @@ public partial class datum_bounty_reagent_simple_drink
     // tg: code/modules/cargo/bounties/reagent.dm:40
     public datum_bounty_reagent_simple_drink()
     {
-        name = "Simple Drink";
+        name = Tt.datum_bounty_reagent_simple_drink.Text;
         reward = 600;
     }
 }
@@ -3510,7 +3511,7 @@ public partial class datum_bounty_reagent_complex_drink
     // tg: code/modules/cargo/bounties/reagent.dm:109
     public datum_bounty_reagent_complex_drink()
     {
-        name = "Complex Drink";
+        name = Tt.datum_bounty_reagent_complex_drink.Text;
         reward = 1600;
     }
 }
@@ -3522,7 +3523,7 @@ public partial class datum_bounty_reagent_chemical_simple
     // tg: code/modules/cargo/bounties/reagent.dm:150
     public datum_bounty_reagent_chemical_simple()
     {
-        name = "Simple Chemical";
+        name = Tt.datum_bounty_reagent_chemical_simple.Text;
         reward = 1600;
         required_volume = 30;
     }
@@ -3535,7 +3536,7 @@ public partial class datum_bounty_reagent_chemical_complex
     // tg: code/modules/cargo/bounties/reagent.dm:188
     public datum_bounty_reagent_chemical_complex()
     {
-        name = "Rare Chemical";
+        name = Tt.datum_bounty_reagent_chemical_complex.Text;
         reward = 2400;
         required_volume = 20;
     }
@@ -3558,7 +3559,7 @@ public partial class datum_bounty_pill_simple_pill
     // tg: code/modules/cargo/bounties/reagent.dm:248
     public datum_bounty_pill_simple_pill()
     {
-        name = "Simple Pill";
+        name = Tt.datum_bounty_pill_simple_pill.Text;
         reward = 4000;
     }
 }
@@ -3574,7 +3575,7 @@ public partial class datum_bounty_patrol_supply
     // tg: code/modules/cargo/bounties/security.dm:140
     public datum_bounty_patrol_supply()
     {
-        name = "Patrol Cargo";
+        name = Tt.datum_bounty_patrol_supply.Text;
         allow_duplicate = 0;
     }
 }
@@ -3586,7 +3587,7 @@ public partial class datum_bounty_patrol_medical
     // tg: code/modules/cargo/bounties/security.dm:163
     public datum_bounty_patrol_medical()
     {
-        name = "Patrol Medical";
+        name = Tt.datum_bounty_patrol_medical.Text;
         allow_duplicate = 0;
     }
 }
@@ -3598,7 +3599,7 @@ public partial class datum_bounty_patrol_science
     // tg: code/modules/cargo/bounties/security.dm:185
     public datum_bounty_patrol_science()
     {
-        name = "Patrol Science";
+        name = Tt.datum_bounty_patrol_science.Text;
         allow_duplicate = 0;
     }
 }
@@ -3610,7 +3611,7 @@ public partial class datum_bounty_patrol_engineering
     // tg: code/modules/cargo/bounties/security.dm:204
     public datum_bounty_patrol_engineering()
     {
-        name = "Patrol Engineering";
+        name = Tt.datum_bounty_patrol_engineering.Text;
         allow_duplicate = 0;
     }
 }

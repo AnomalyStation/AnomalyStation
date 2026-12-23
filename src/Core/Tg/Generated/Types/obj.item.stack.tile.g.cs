@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_stack_tile;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,9 +22,9 @@ public partial class obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:7
     public obj_item_stack_tile()
     {
-        name = "broken tile";
+        name = Tt.obj_item_stack_tile.Text;
         singular_name = "broken tile";
-        desc = "A broken tile. This should not exist.";
+        desc = Tt.obj_item_stack_tile__desc.Text;
         lefthand_file = Dm.resource("icons/mob/inhands/items/tiles_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/tiles_righthand.dmi");
         icon = Dm.resource("icons/obj/tiles.dmi");
@@ -48,9 +49,9 @@ public partial class obj_item_stack_tile_light
     // tg: code/game/objects/items/stacks/tiles/light.dm:2
     public obj_item_stack_tile_light()
     {
-        name = "light tile";
+        name = Tt.obj_item_stack_tile_light.Text;
         singular_name = "light floor tile";
-        desc = "A floor tile, made out of glass. It produces light.";
+        desc = Tt.obj_item_stack_tile_light__desc.Text;
         icon_state = "tile_e";
         obj_flags = 4096;
         turf_type = typeof(turf_open_floor_light);
@@ -73,9 +74,9 @@ public partial class obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:2
     public obj_item_stack_tile_iron()
     {
-        name = "floor tile";
+        name = Tt.obj_item_stack_tile_iron.Text;
         singular_name = "floor tile";
-        desc = "The ground you walk on.";
+        desc = Tt.obj_item_stack_tile_iron__desc.Text;
         icon_state = "tile";
         inhand_icon_state = "tile";
         force = 6;
@@ -151,7 +152,7 @@ public partial class obj_item_stack_tile_iron_edge : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:152
     public obj_item_stack_tile_iron_edge()
     {
-        name = "edge tile";
+        name = Tt.obj_item_stack_tile_iron_edge.Text;
         singular_name = "edge floor tile";
         icon_state = "tile_edge";
         turf_type = typeof(turf_open_floor_iron_edge);
@@ -173,7 +174,7 @@ public partial class obj_item_stack_tile_iron_half : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:160
     public obj_item_stack_tile_iron_half()
     {
-        name = "half tile";
+        name = Tt.obj_item_stack_tile_iron_half.Text;
         singular_name = "half floor tile";
         icon_state = "tile_half";
         turf_type = typeof(turf_open_floor_iron_half);
@@ -195,7 +196,7 @@ public partial class obj_item_stack_tile_iron_corner : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:168
     public obj_item_stack_tile_iron_corner()
     {
-        name = "corner tile";
+        name = Tt.obj_item_stack_tile_iron_corner.Text;
         singular_name = "corner floor tile";
         icon_state = "tile_corner";
         turf_type = typeof(turf_open_floor_iron_corner);
@@ -217,7 +218,7 @@ public partial class obj_item_stack_tile_iron_large : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:176
     public obj_item_stack_tile_iron_large()
     {
-        name = "large tile";
+        name = Tt.obj_item_stack_tile_iron_large.Text;
         singular_name = "large floor tile";
         icon_state = "tile_large";
         turf_type = typeof(turf_open_floor_iron_large);
@@ -232,7 +233,7 @@ public partial class obj_item_stack_tile_iron_textured : obj_item_stack_tile_iro
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:183
     public obj_item_stack_tile_iron_textured()
     {
-        name = "textured tile";
+        name = Tt.obj_item_stack_tile_iron_textured.Text;
         singular_name = "textured floor tile";
         icon_state = "tile_textured";
         turf_type = typeof(turf_open_floor_iron_textured);
@@ -247,7 +248,7 @@ public partial class obj_item_stack_tile_iron_textured_edge : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:190
     public obj_item_stack_tile_iron_textured_edge()
     {
-        name = "textured edge tile";
+        name = Tt.obj_item_stack_tile_iron_textured_edge.Text;
         singular_name = "edged textured floor tile";
         icon_state = "tile_textured_edge";
         turf_type = typeof(turf_open_floor_iron_textured_edge);
@@ -269,7 +270,7 @@ public partial class obj_item_stack_tile_iron_textured_half : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:198
     public obj_item_stack_tile_iron_textured_half()
     {
-        name = "textured half tile";
+        name = Tt.obj_item_stack_tile_iron_textured_half.Text;
         singular_name = "halved textured floor tile";
         icon_state = "tile_textured_half";
         turf_type = typeof(turf_open_floor_iron_textured_half);
@@ -291,7 +292,7 @@ public partial class obj_item_stack_tile_iron_textured_corner : obj_item_stack_t
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:206
     public obj_item_stack_tile_iron_textured_corner()
     {
-        name = "textured corner tile";
+        name = Tt.obj_item_stack_tile_iron_textured_corner.Text;
         singular_name = "cornered textured floor tile";
         icon_state = "tile_textured_corner";
         turf_type = typeof(turf_open_floor_iron_textured_corner);
@@ -313,7 +314,7 @@ public partial class obj_item_stack_tile_iron_textured_large : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:214
     public obj_item_stack_tile_iron_textured_large()
     {
-        name = "textured large tile";
+        name = Tt.obj_item_stack_tile_iron_textured_large.Text;
         singular_name = "large textured floor tile";
         icon_state = "tile_textured_large";
         turf_type = typeof(turf_open_floor_iron_textured_large);
@@ -328,7 +329,7 @@ public partial class obj_item_stack_tile_iron_small : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:221
     public obj_item_stack_tile_iron_small()
     {
-        name = "small tile";
+        name = Tt.obj_item_stack_tile_iron_small.Text;
         singular_name = "small floor tile";
         icon_state = "tile_small";
         turf_type = typeof(turf_open_floor_iron_small);
@@ -343,7 +344,7 @@ public partial class obj_item_stack_tile_iron_diagonal : obj_item_stack_tile_iro
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:228
     public obj_item_stack_tile_iron_diagonal()
     {
-        name = "diagonal tile";
+        name = Tt.obj_item_stack_tile_iron_diagonal.Text;
         singular_name = "diagonal floor tile";
         icon_state = "tile_diagonal";
         turf_type = typeof(turf_open_floor_iron_diagonal);
@@ -358,7 +359,7 @@ public partial class obj_item_stack_tile_iron_herringbone : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:235
     public obj_item_stack_tile_iron_herringbone()
     {
-        name = "herringbone tile";
+        name = Tt.obj_item_stack_tile_iron_herringbone.Text;
         singular_name = "herringbone floor tile";
         icon_state = "tile_herringbone";
         turf_type = typeof(turf_open_floor_iron_herringbone);
@@ -373,7 +374,7 @@ public partial class obj_item_stack_tile_iron_dark : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:242
     public obj_item_stack_tile_iron_dark()
     {
-        name = "dark tile";
+        name = Tt.obj_item_stack_tile_iron_dark.Text;
         singular_name = "dark floor tile";
         icon_state = "tile_dark";
         turf_type = typeof(turf_open_floor_iron_dark);
@@ -388,7 +389,7 @@ public partial class obj_item_stack_tile_iron_dark_smooth_edge : obj_item_stack_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:249
     public obj_item_stack_tile_iron_dark_smooth_edge()
     {
-        name = "dark edge tile";
+        name = Tt.obj_item_stack_tile_iron_dark_smooth_edge.Text;
         singular_name = "edged dark floor tile";
         icon_state = "tile_dark_edge";
         turf_type = typeof(turf_open_floor_iron_dark_smooth_edge);
@@ -410,7 +411,7 @@ public partial class obj_item_stack_tile_iron_dark_smooth_half : obj_item_stack_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:257
     public obj_item_stack_tile_iron_dark_smooth_half()
     {
-        name = "dark half tile";
+        name = Tt.obj_item_stack_tile_iron_dark_smooth_half.Text;
         singular_name = "halved dark floor tile";
         icon_state = "tile_dark_half";
         turf_type = typeof(turf_open_floor_iron_dark_smooth_half);
@@ -432,7 +433,7 @@ public partial class obj_item_stack_tile_iron_dark_smooth_corner : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:265
     public obj_item_stack_tile_iron_dark_smooth_corner()
     {
-        name = "dark corner tile";
+        name = Tt.obj_item_stack_tile_iron_dark_smooth_corner.Text;
         singular_name = "cornered dark floor tile";
         icon_state = "tile_dark_corner";
         turf_type = typeof(turf_open_floor_iron_dark_smooth_corner);
@@ -454,7 +455,7 @@ public partial class obj_item_stack_tile_iron_dark_smooth_large : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:273
     public obj_item_stack_tile_iron_dark_smooth_large()
     {
-        name = "dark large tile";
+        name = Tt.obj_item_stack_tile_iron_dark_smooth_large.Text;
         singular_name = "large dark floor tile";
         icon_state = "tile_dark_large";
         turf_type = typeof(turf_open_floor_iron_dark_smooth_large);
@@ -469,7 +470,7 @@ public partial class obj_item_stack_tile_iron_dark_textured : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:304
     public obj_item_stack_tile_iron_dark_textured()
     {
-        name = "dark textured tile";
+        name = Tt.obj_item_stack_tile_iron_dark_textured.Text;
         singular_name = "dark textured floor tile";
         icon_state = "tile_textured_dark";
         turf_type = typeof(turf_open_floor_iron_dark_textured);
@@ -484,7 +485,7 @@ public partial class obj_item_stack_tile_iron_dark_textured_edge : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:311
     public obj_item_stack_tile_iron_dark_textured_edge()
     {
-        name = "dark textured edge tile";
+        name = Tt.obj_item_stack_tile_iron_dark_textured_edge.Text;
         singular_name = "edged dark textured floor tile";
         icon_state = "tile_textured_dark_edge";
         turf_type = typeof(turf_open_floor_iron_dark_textured_edge);
@@ -506,7 +507,7 @@ public partial class obj_item_stack_tile_iron_dark_textured_half : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:319
     public obj_item_stack_tile_iron_dark_textured_half()
     {
-        name = "dark textured half tile";
+        name = Tt.obj_item_stack_tile_iron_dark_textured_half.Text;
         singular_name = "halved dark textured floor tile";
         icon_state = "tile_textured_dark_half";
         turf_type = typeof(turf_open_floor_iron_dark_textured_half);
@@ -528,7 +529,7 @@ public partial class obj_item_stack_tile_iron_dark_textured_corner : obj_item_st
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:327
     public obj_item_stack_tile_iron_dark_textured_corner()
     {
-        name = "dark textured corner tile";
+        name = Tt.obj_item_stack_tile_iron_dark_textured_corner.Text;
         singular_name = "cornered dark textured floor tile";
         icon_state = "tile_textured_dark_corner";
         turf_type = typeof(turf_open_floor_iron_dark_textured_corner);
@@ -550,7 +551,7 @@ public partial class obj_item_stack_tile_iron_dark_textured_large : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:335
     public obj_item_stack_tile_iron_dark_textured_large()
     {
-        name = "dark textured large tile";
+        name = Tt.obj_item_stack_tile_iron_dark_textured_large.Text;
         singular_name = "large dark textured floor tile";
         icon_state = "tile_textured_dark_large";
         turf_type = typeof(turf_open_floor_iron_dark_textured_large);
@@ -565,7 +566,7 @@ public partial class obj_item_stack_tile_iron_dark_small : obj_item_stack_tile_i
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:342
     public obj_item_stack_tile_iron_dark_small()
     {
-        name = "dark small tile";
+        name = Tt.obj_item_stack_tile_iron_dark_small.Text;
         singular_name = "dark small floor tile";
         icon_state = "tile_dark_small";
         turf_type = typeof(turf_open_floor_iron_dark_small);
@@ -580,7 +581,7 @@ public partial class obj_item_stack_tile_iron_dark_diagonal : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:349
     public obj_item_stack_tile_iron_dark_diagonal()
     {
-        name = "dark diagonal tile";
+        name = Tt.obj_item_stack_tile_iron_dark_diagonal.Text;
         singular_name = "dark diagonal floor tile";
         icon_state = "tile_dark_diagonal";
         turf_type = typeof(turf_open_floor_iron_dark_diagonal);
@@ -595,7 +596,7 @@ public partial class obj_item_stack_tile_iron_dark_herringbone : obj_item_stack_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:356
     public obj_item_stack_tile_iron_dark_herringbone()
     {
-        name = "dark herringbone tile";
+        name = Tt.obj_item_stack_tile_iron_dark_herringbone.Text;
         singular_name = "dark herringbone floor tile";
         icon_state = "tile_dark_herringbone";
         turf_type = typeof(turf_open_floor_iron_dark_herringbone);
@@ -610,7 +611,7 @@ public partial class obj_item_stack_tile_iron_dark_side : obj_item_stack_tile_ir
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:280
     public obj_item_stack_tile_iron_dark_side()
     {
-        name = "half dark tile";
+        name = Tt.obj_item_stack_tile_iron_dark_side.Text;
         singular_name = "half dark floor tile";
         icon_state = "tile_darkside";
         turf_type = typeof(turf_open_floor_iron_dark_side);
@@ -632,7 +633,7 @@ public partial class obj_item_stack_tile_iron_dark_corner : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:288
     public obj_item_stack_tile_iron_dark_corner()
     {
-        name = "quarter dark tile";
+        name = Tt.obj_item_stack_tile_iron_dark_corner.Text;
         singular_name = "quarter dark floor tile";
         icon_state = "tile_darkcorner";
         turf_type = typeof(turf_open_floor_iron_dark_corner);
@@ -654,7 +655,7 @@ public partial class obj_item_stack_tile_iron_checker : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:296
     public obj_item_stack_tile_iron_checker()
     {
-        name = "checker tile";
+        name = Tt.obj_item_stack_tile_iron_checker.Text;
         singular_name = "checker floor tile";
         icon_state = "tile_checker";
         turf_type = typeof(turf_open_floor_iron_checker);
@@ -676,7 +677,7 @@ public partial class obj_item_stack_tile_iron_white : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:363
     public obj_item_stack_tile_iron_white()
     {
-        name = "white tile";
+        name = Tt.obj_item_stack_tile_iron_white.Text;
         singular_name = "white floor tile";
         icon_state = "tile_white";
         turf_type = typeof(turf_open_floor_iron_white);
@@ -691,7 +692,7 @@ public partial class obj_item_stack_tile_iron_white_smooth_edge : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:370
     public obj_item_stack_tile_iron_white_smooth_edge()
     {
-        name = "white edge tile";
+        name = Tt.obj_item_stack_tile_iron_white_smooth_edge.Text;
         singular_name = "edged white floor tile";
         icon_state = "tile_white_edge";
         turf_type = typeof(turf_open_floor_iron_white_smooth_edge);
@@ -713,7 +714,7 @@ public partial class obj_item_stack_tile_iron_white_smooth_half : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:378
     public obj_item_stack_tile_iron_white_smooth_half()
     {
-        name = "white half tile";
+        name = Tt.obj_item_stack_tile_iron_white_smooth_half.Text;
         singular_name = "halved white floor tile";
         icon_state = "tile_white_half";
         turf_type = typeof(turf_open_floor_iron_white_smooth_half);
@@ -735,7 +736,7 @@ public partial class obj_item_stack_tile_iron_white_smooth_corner : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:386
     public obj_item_stack_tile_iron_white_smooth_corner()
     {
-        name = "white corner tile";
+        name = Tt.obj_item_stack_tile_iron_white_smooth_corner.Text;
         singular_name = "cornered white floor tile";
         icon_state = "tile_white_corner";
         turf_type = typeof(turf_open_floor_iron_white_smooth_corner);
@@ -757,7 +758,7 @@ public partial class obj_item_stack_tile_iron_white_smooth_large : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:394
     public obj_item_stack_tile_iron_white_smooth_large()
     {
-        name = "white large tile";
+        name = Tt.obj_item_stack_tile_iron_white_smooth_large.Text;
         singular_name = "large white floor tile";
         icon_state = "tile_white_large";
         turf_type = typeof(turf_open_floor_iron_white_smooth_large);
@@ -772,7 +773,7 @@ public partial class obj_item_stack_tile_iron_white_textured : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:425
     public obj_item_stack_tile_iron_white_textured()
     {
-        name = "white textured tile";
+        name = Tt.obj_item_stack_tile_iron_white_textured.Text;
         singular_name = "white textured floor tile";
         icon_state = "tile_textured_white";
         turf_type = typeof(turf_open_floor_iron_white_textured);
@@ -787,7 +788,7 @@ public partial class obj_item_stack_tile_iron_white_textured_edge : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:432
     public obj_item_stack_tile_iron_white_textured_edge()
     {
-        name = "white textured edge tile";
+        name = Tt.obj_item_stack_tile_iron_white_textured_edge.Text;
         singular_name = "edged white textured floor tile";
         icon_state = "tile_textured_white_edge";
         turf_type = typeof(turf_open_floor_iron_white_textured_edge);
@@ -809,7 +810,7 @@ public partial class obj_item_stack_tile_iron_white_textured_half : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:440
     public obj_item_stack_tile_iron_white_textured_half()
     {
-        name = "white textured half tile";
+        name = Tt.obj_item_stack_tile_iron_white_textured_half.Text;
         singular_name = "halved white textured floor tile";
         icon_state = "tile_textured_white_half";
         turf_type = typeof(turf_open_floor_iron_white_textured_half);
@@ -831,7 +832,7 @@ public partial class obj_item_stack_tile_iron_white_textured_corner : obj_item_s
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:448
     public obj_item_stack_tile_iron_white_textured_corner()
     {
-        name = "white textured corner tile";
+        name = Tt.obj_item_stack_tile_iron_white_textured_corner.Text;
         singular_name = "cornered white textured floor tile";
         icon_state = "tile_textured_white_corner";
         turf_type = typeof(turf_open_floor_iron_white_textured_corner);
@@ -853,7 +854,7 @@ public partial class obj_item_stack_tile_iron_white_textured_large : obj_item_st
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:456
     public obj_item_stack_tile_iron_white_textured_large()
     {
-        name = "white textured large tile";
+        name = Tt.obj_item_stack_tile_iron_white_textured_large.Text;
         singular_name = "large white textured floor tile";
         icon_state = "tile_textured_white_large";
         turf_type = typeof(turf_open_floor_iron_white_textured_large);
@@ -868,7 +869,7 @@ public partial class obj_item_stack_tile_iron_white_small : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:463
     public obj_item_stack_tile_iron_white_small()
     {
-        name = "white small tile";
+        name = Tt.obj_item_stack_tile_iron_white_small.Text;
         singular_name = "white small floor tile";
         icon_state = "tile_white_small";
         turf_type = typeof(turf_open_floor_iron_white_small);
@@ -883,7 +884,7 @@ public partial class obj_item_stack_tile_iron_white_diagonal : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:470
     public obj_item_stack_tile_iron_white_diagonal()
     {
-        name = "white diagonal tile";
+        name = Tt.obj_item_stack_tile_iron_white_diagonal.Text;
         singular_name = "white diagonal floor tile";
         icon_state = "tile_white_diagonal";
         turf_type = typeof(turf_open_floor_iron_white_diagonal);
@@ -898,7 +899,7 @@ public partial class obj_item_stack_tile_iron_white_herringbone : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:477
     public obj_item_stack_tile_iron_white_herringbone()
     {
-        name = "white herringbone tile";
+        name = Tt.obj_item_stack_tile_iron_white_herringbone.Text;
         singular_name = "white herringbone floor tile";
         icon_state = "tile_white_herringbone";
         turf_type = typeof(turf_open_floor_iron_white_herringbone);
@@ -913,7 +914,7 @@ public partial class obj_item_stack_tile_iron_white_side : obj_item_stack_tile_i
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:401
     public obj_item_stack_tile_iron_white_side()
     {
-        name = "half white tile";
+        name = Tt.obj_item_stack_tile_iron_white_side.Text;
         singular_name = "half white floor tile";
         icon_state = "tile_whiteside";
         turf_type = typeof(turf_open_floor_iron_white_side);
@@ -935,7 +936,7 @@ public partial class obj_item_stack_tile_iron_white_corner : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:409
     public obj_item_stack_tile_iron_white_corner()
     {
-        name = "quarter white tile";
+        name = Tt.obj_item_stack_tile_iron_white_corner.Text;
         singular_name = "quarter white floor tile";
         icon_state = "tile_whitecorner";
         turf_type = typeof(turf_open_floor_iron_white_corner);
@@ -957,7 +958,7 @@ public partial class obj_item_stack_tile_iron_cafeteria : obj_item_stack_tile_ir
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:417
     public obj_item_stack_tile_iron_cafeteria()
     {
-        name = "cafeteria tile";
+        name = Tt.obj_item_stack_tile_iron_cafeteria.Text;
         singular_name = "cafeteria floor tile";
         icon_state = "tile_cafeteria";
         turf_type = typeof(turf_open_floor_iron_cafeteria);
@@ -979,7 +980,7 @@ public partial class obj_item_stack_tile_iron_recharge_floor : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:484
     public obj_item_stack_tile_iron_recharge_floor()
     {
-        name = "recharge floor tile";
+        name = Tt.obj_item_stack_tile_iron_recharge_floor.Text;
         singular_name = "recharge floor tile";
         icon_state = "tile_recharge";
         turf_type = typeof(turf_open_floor_iron_recharge_floor);
@@ -994,7 +995,7 @@ public partial class obj_item_stack_tile_iron_recharge_floor_dark : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:491
     public obj_item_stack_tile_iron_recharge_floor_dark()
     {
-        name = "dark recharge floor tile";
+        name = Tt.obj_item_stack_tile_iron_recharge_floor_dark.Text;
         singular_name = "dark recharge floor tile";
         icon_state = "tile_dark_recharge";
         turf_type = typeof(turf_open_floor_iron_recharge_floor_dark);
@@ -1009,7 +1010,7 @@ public partial class obj_item_stack_tile_iron_recharge_floor_white : obj_item_st
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:498
     public obj_item_stack_tile_iron_recharge_floor_white()
     {
-        name = "white recharge floor tile";
+        name = Tt.obj_item_stack_tile_iron_recharge_floor_white.Text;
         singular_name = "white recharge floor tile";
         icon_state = "tile_white_recharge";
         turf_type = typeof(turf_open_floor_iron_recharge_floor_white);
@@ -1024,7 +1025,7 @@ public partial class obj_item_stack_tile_iron_recharge_floor_smooth : obj_item_s
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:505
     public obj_item_stack_tile_iron_recharge_floor_smooth()
     {
-        name = "smooth recharge floor tile";
+        name = Tt.obj_item_stack_tile_iron_recharge_floor_smooth.Text;
         singular_name = "smooth recharge floor tile";
         icon_state = "tile_smooth_recharge";
         turf_type = typeof(turf_open_floor_iron_recharge_floor_smooth);
@@ -1039,7 +1040,7 @@ public partial class obj_item_stack_tile_iron_smooth : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:512
     public obj_item_stack_tile_iron_smooth()
     {
-        name = "smooth tile";
+        name = Tt.obj_item_stack_tile_iron_smooth.Text;
         singular_name = "smooth floor tile";
         icon_state = "tile_smooth";
         turf_type = typeof(turf_open_floor_iron_smooth);
@@ -1054,7 +1055,7 @@ public partial class obj_item_stack_tile_iron_smooth_edge : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:519
     public obj_item_stack_tile_iron_smooth_edge()
     {
-        name = "smooth edge tile";
+        name = Tt.obj_item_stack_tile_iron_smooth_edge.Text;
         singular_name = "edged smooth floor tile";
         icon_state = "tile_smooth_edge";
         turf_type = typeof(turf_open_floor_iron_smooth_edge);
@@ -1076,7 +1077,7 @@ public partial class obj_item_stack_tile_iron_smooth_half : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:527
     public obj_item_stack_tile_iron_smooth_half()
     {
-        name = "smooth half tile";
+        name = Tt.obj_item_stack_tile_iron_smooth_half.Text;
         singular_name = "halved smooth floor tile";
         icon_state = "tile_smooth_half";
         turf_type = typeof(turf_open_floor_iron_smooth_half);
@@ -1098,7 +1099,7 @@ public partial class obj_item_stack_tile_iron_smooth_corner : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:535
     public obj_item_stack_tile_iron_smooth_corner()
     {
-        name = "smooth corner tile";
+        name = Tt.obj_item_stack_tile_iron_smooth_corner.Text;
         singular_name = "cornered smooth floor tile";
         icon_state = "tile_smooth_corner";
         turf_type = typeof(turf_open_floor_iron_smooth_corner);
@@ -1120,7 +1121,7 @@ public partial class obj_item_stack_tile_iron_smooth_large : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:543
     public obj_item_stack_tile_iron_smooth_large()
     {
-        name = "smooth large tile";
+        name = Tt.obj_item_stack_tile_iron_smooth_large.Text;
         singular_name = "large smooth floor tile";
         icon_state = "tile_smooth_large";
         turf_type = typeof(turf_open_floor_iron_smooth_large);
@@ -1135,7 +1136,7 @@ public partial class obj_item_stack_tile_iron_terracotta : obj_item_stack_tile_i
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:550
     public obj_item_stack_tile_iron_terracotta()
     {
-        name = "terracotta floor tile";
+        name = Tt.obj_item_stack_tile_iron_terracotta.Text;
         singular_name = "terracotta floor tile";
         icon_state = "tile_terracotta";
         turf_type = typeof(turf_open_floor_iron_terracotta);
@@ -1150,7 +1151,7 @@ public partial class obj_item_stack_tile_iron_terracotta_small : obj_item_stack_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:557
     public obj_item_stack_tile_iron_terracotta_small()
     {
-        name = "terracotta small tile";
+        name = Tt.obj_item_stack_tile_iron_terracotta_small.Text;
         singular_name = "terracotta small floor tile";
         icon_state = "tile_terracotta_small";
         turf_type = typeof(turf_open_floor_iron_terracotta_small);
@@ -1165,7 +1166,7 @@ public partial class obj_item_stack_tile_iron_terracotta_diagonal : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:564
     public obj_item_stack_tile_iron_terracotta_diagonal()
     {
-        name = "terracotta diagonal tile";
+        name = Tt.obj_item_stack_tile_iron_terracotta_diagonal.Text;
         singular_name = "terracotta diagonal floor tile";
         icon_state = "tile_terracotta_diagonal";
         turf_type = typeof(turf_open_floor_iron_terracotta_diagonal);
@@ -1180,7 +1181,7 @@ public partial class obj_item_stack_tile_iron_terracotta_herringbone : obj_item_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:571
     public obj_item_stack_tile_iron_terracotta_herringbone()
     {
-        name = "terracotta herringbone tile";
+        name = Tt.obj_item_stack_tile_iron_terracotta_herringbone.Text;
         singular_name = "terracotta herringbone floor tile";
         icon_state = "tile_terracotta_herringbone";
         turf_type = typeof(turf_open_floor_iron_terracotta_herringbone);
@@ -1195,7 +1196,7 @@ public partial class obj_item_stack_tile_iron_kitchen : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:578
     public obj_item_stack_tile_iron_kitchen()
     {
-        name = "kitchen tile";
+        name = Tt.obj_item_stack_tile_iron_kitchen.Text;
         singular_name = "kitchen tile";
         icon_state = "tile_kitchen";
         turf_type = typeof(turf_open_floor_iron_kitchen);
@@ -1210,7 +1211,7 @@ public partial class obj_item_stack_tile_iron_kitchen_small : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:585
     public obj_item_stack_tile_iron_kitchen_small()
     {
-        name = "small kitchen tile";
+        name = Tt.obj_item_stack_tile_iron_kitchen_small.Text;
         singular_name = "small kitchen floor tile";
         icon_state = "tile_kitchen_small";
         turf_type = typeof(turf_open_floor_iron_kitchen_small);
@@ -1225,7 +1226,7 @@ public partial class obj_item_stack_tile_iron_kitchen_diagonal : obj_item_stack_
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:592
     public obj_item_stack_tile_iron_kitchen_diagonal()
     {
-        name = "diagonal kitchen tile";
+        name = Tt.obj_item_stack_tile_iron_kitchen_diagonal.Text;
         singular_name = "diagonal kitchen floor tile";
         icon_state = "tile_kitchen_diagonal";
         turf_type = typeof(turf_open_floor_iron_kitchen_diagonal);
@@ -1240,7 +1241,7 @@ public partial class obj_item_stack_tile_iron_kitchen_herringbone : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:599
     public obj_item_stack_tile_iron_kitchen_herringbone()
     {
-        name = "herringbone kitchen tile";
+        name = Tt.obj_item_stack_tile_iron_kitchen_herringbone.Text;
         singular_name = "herringbone kitchen floor tile";
         icon_state = "tile_kitchen_herringbone";
         turf_type = typeof(turf_open_floor_iron_kitchen_herringbone);
@@ -1255,7 +1256,7 @@ public partial class obj_item_stack_tile_iron_chapel : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:606
     public obj_item_stack_tile_iron_chapel()
     {
-        name = "chapel floor tile";
+        name = Tt.obj_item_stack_tile_iron_chapel.Text;
         singular_name = "chapel floor tile";
         icon_state = "tile_chapel";
         turf_type = typeof(turf_open_floor_iron_chapel);
@@ -1277,7 +1278,7 @@ public partial class obj_item_stack_tile_iron_showroomfloor : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:614
     public obj_item_stack_tile_iron_showroomfloor()
     {
-        name = "showroom floor tile";
+        name = Tt.obj_item_stack_tile_iron_showroomfloor.Text;
         singular_name = "showroom floor tile";
         icon_state = "tile_showroom";
         turf_type = typeof(turf_open_floor_iron_showroomfloor);
@@ -1292,7 +1293,7 @@ public partial class obj_item_stack_tile_iron_solarpanel : obj_item_stack_tile_i
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:621
     public obj_item_stack_tile_iron_solarpanel()
     {
-        name = "solar panel tile";
+        name = Tt.obj_item_stack_tile_iron_solarpanel.Text;
         singular_name = "solar panel floor tile";
         icon_state = "tile_solarpanel";
         turf_type = typeof(turf_open_floor_iron_solarpanel);
@@ -1307,7 +1308,7 @@ public partial class obj_item_stack_tile_iron_freezer : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:628
     public obj_item_stack_tile_iron_freezer()
     {
-        name = "freezer floor tile";
+        name = Tt.obj_item_stack_tile_iron_freezer.Text;
         singular_name = "freezer floor tile";
         icon_state = "tile_freezer";
         turf_type = typeof(turf_open_floor_iron_freezer);
@@ -1322,7 +1323,7 @@ public partial class obj_item_stack_tile_iron_freezer_edge : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:635
     public obj_item_stack_tile_iron_freezer_edge()
     {
-        name = "freezer edge floor tile";
+        name = Tt.obj_item_stack_tile_iron_freezer_edge.Text;
         singular_name = "edged freezer floor tile";
         icon_state = "tile_freezer_edge";
         turf_type = typeof(turf_open_floor_iron_freezer_edge);
@@ -1344,7 +1345,7 @@ public partial class obj_item_stack_tile_iron_freezer_half : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:643
     public obj_item_stack_tile_iron_freezer_half()
     {
-        name = "freezer half floor tile";
+        name = Tt.obj_item_stack_tile_iron_freezer_half.Text;
         singular_name = "halved freezer floor tile";
         icon_state = "tile_freezer_half";
         turf_type = typeof(turf_open_floor_iron_freezer_half);
@@ -1366,7 +1367,7 @@ public partial class obj_item_stack_tile_iron_freezer_corner : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:651
     public obj_item_stack_tile_iron_freezer_corner()
     {
-        name = "freezer corner floor tile";
+        name = Tt.obj_item_stack_tile_iron_freezer_corner.Text;
         singular_name = "cornered freezer floor tile";
         icon_state = "tile_freezer_corner";
         turf_type = typeof(turf_open_floor_iron_freezer_corner);
@@ -1388,7 +1389,7 @@ public partial class obj_item_stack_tile_iron_freezer_large : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:659
     public obj_item_stack_tile_iron_freezer_large()
     {
-        name = "freezer large floor tile";
+        name = Tt.obj_item_stack_tile_iron_freezer_large.Text;
         singular_name = "large freezer floor tile";
         icon_state = "tile_freezer_large";
         turf_type = typeof(turf_open_floor_iron_freezer_large);
@@ -1403,7 +1404,7 @@ public partial class obj_item_stack_tile_iron_grimy : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:666
     public obj_item_stack_tile_iron_grimy()
     {
-        name = "grimy floor tile";
+        name = Tt.obj_item_stack_tile_iron_grimy.Text;
         singular_name = "grimy floor tile";
         icon_state = "tile_grimy";
         turf_type = typeof(turf_open_floor_iron_grimy);
@@ -1418,9 +1419,9 @@ public partial class obj_item_stack_tile_iron_sepia : obj_item_stack_tile_iron
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:673
     public obj_item_stack_tile_iron_sepia()
     {
-        name = "sepia floor tile";
+        name = Tt.obj_item_stack_tile_iron_sepia.Text;
         singular_name = "sepia floor tile";
-        desc = "Well, the flow of time is normal on these tiles, weird.";
+        desc = Tt.obj_item_stack_tile_iron_sepia__desc.Text;
         icon_state = "tile_sepia";
         turf_type = typeof(turf_open_floor_iron_sepia);
         merge_type = typeof(obj_item_stack_tile_iron_sepia);
@@ -1434,9 +1435,9 @@ public partial class obj_item_stack_tile_iron_bluespace : obj_item_stack_tile_ir
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:683
     public obj_item_stack_tile_iron_bluespace()
     {
-        name = "bluespace floor tile";
+        name = Tt.obj_item_stack_tile_iron_bluespace.Text;
         singular_name = "bluespace floor tile";
-        desc = "Sadly, these don't seem to make you faster...";
+        desc = Tt.obj_item_stack_tile_iron_bluespace__desc.Text;
         icon_state = "tile_bluespace";
         turf_type = typeof(turf_open_floor_iron_bluespace);
         merge_type = typeof(obj_item_stack_tile_iron_bluespace);
@@ -1457,9 +1458,9 @@ public partial class obj_item_stack_tile_iron_goonplaque : obj_item_stack_tile_i
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:692
     public obj_item_stack_tile_iron_goonplaque()
     {
-        name = "plaqued floor tile";
+        name = Tt.obj_item_stack_tile_iron_goonplaque.Text;
         singular_name = "plaqued floor tile";
-        desc = "\"This is a plaque in honour of our comrades on the G4407 Stations. Hopefully TG4407 model can live up to your fame and fortune.\" Scratched in beneath that is a crude image of a meteor and a spaceman. The spaceman is laughing. The meteor is exploding.";
+        desc = Tt.obj_item_stack_tile_iron_goonplaque__desc.Text;
         icon_state = "tile_plaque";
         turf_type = typeof(turf_open_floor_iron_goonplaque);
         merge_type = typeof(obj_item_stack_tile_iron_goonplaque);
@@ -1480,7 +1481,7 @@ public partial class obj_item_stack_tile_iron_vaporwave : obj_item_stack_tile_ir
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:701
     public obj_item_stack_tile_iron_vaporwave()
     {
-        name = "vaporwave floor tile";
+        name = Tt.obj_item_stack_tile_iron_vaporwave.Text;
         singular_name = "vaporwave floor tile";
         icon_state = "tile_vaporwave";
         turf_type = typeof(turf_open_floor_iron_vaporwave);
@@ -1520,9 +1521,9 @@ public partial class obj_item_stack_tile_mineral_plasma : obj_item_stack_tile_mi
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:27
     public obj_item_stack_tile_mineral_plasma()
     {
-        name = "plasma tile";
+        name = Tt.obj_item_stack_tile_mineral_plasma.Text;
         singular_name = "plasma floor tile";
-        desc = "A tile made out of highly flammable plasma. This can only end well.";
+        desc = Tt.obj_item_stack_tile_mineral_plasma__desc.Text;
         icon_state = "tile_plasma";
         inhand_icon_state = "tile-plasma";
         turf_type = typeof(turf_open_floor_mineral_plasma);
@@ -1559,9 +1560,9 @@ public partial class obj_item_stack_tile_mineral_uranium : obj_item_stack_tile_m
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:47
     public obj_item_stack_tile_mineral_uranium()
     {
-        name = "uranium tile";
+        name = Tt.obj_item_stack_tile_mineral_uranium.Text;
         singular_name = "uranium floor tile";
-        desc = "A tile made out of uranium. You feel a bit woozy.";
+        desc = Tt.obj_item_stack_tile_mineral_uranium__desc.Text;
         icon_state = "tile_uranium";
         inhand_icon_state = "tile-uranium";
         turf_type = typeof(turf_open_floor_mineral_uranium);
@@ -1598,9 +1599,9 @@ public partial class obj_item_stack_tile_mineral_gold : obj_item_stack_tile_mine
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:67
     public obj_item_stack_tile_mineral_gold()
     {
-        name = "gold tile";
+        name = Tt.obj_item_stack_tile_mineral_gold.Text;
         singular_name = "gold floor tile";
-        desc = "A tile made out of gold, the swag seems strong here.";
+        desc = Tt.obj_item_stack_tile_mineral_gold__desc.Text;
         icon_state = "tile_gold";
         inhand_icon_state = "tile-gold";
         turf_type = typeof(turf_open_floor_mineral_gold);
@@ -1638,7 +1639,7 @@ public partial class obj_item_stack_tile_mineral_gold_sun : obj_item_stack_tile_
     public obj_item_stack_tile_mineral_gold_sun()
     {
         icon_state = "tile_gold_sun";
-        desc = "A tile made out of gold, portraying the sun.";
+        desc = Tt.obj_item_stack_tile_mineral_gold_sun__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_gold_sun);
         merge_type = typeof(obj_item_stack_tile_mineral_gold_sun);
     }
@@ -1651,9 +1652,9 @@ public partial class obj_item_stack_tile_mineral_silver : obj_item_stack_tile_mi
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:94
     public obj_item_stack_tile_mineral_silver()
     {
-        name = "silver tile";
+        name = Tt.obj_item_stack_tile_mineral_silver.Text;
         singular_name = "silver floor tile";
-        desc = "A tile made out of silver, the light shining from it is blinding.";
+        desc = Tt.obj_item_stack_tile_mineral_silver__desc.Text;
         icon_state = "tile_silver";
         inhand_icon_state = "tile-silver";
         turf_type = typeof(turf_open_floor_mineral_silver);
@@ -1691,7 +1692,7 @@ public partial class obj_item_stack_tile_mineral_silver_moon : obj_item_stack_ti
     public obj_item_stack_tile_mineral_silver_moon()
     {
         icon_state = "tile_silver_moon";
-        desc = "A tile made out of silver, portraying the moon.";
+        desc = Tt.obj_item_stack_tile_mineral_silver_moon__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_silver_moon);
         merge_type = typeof(obj_item_stack_tile_mineral_silver_moon);
     }
@@ -1711,9 +1712,9 @@ public partial class obj_item_stack_tile_mineral_diamond : obj_item_stack_tile_m
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:122
     public obj_item_stack_tile_mineral_diamond()
     {
-        name = "diamond tile";
+        name = Tt.obj_item_stack_tile_mineral_diamond.Text;
         singular_name = "diamond floor tile";
-        desc = "A tile made out of diamond. Wow, just, wow.";
+        desc = Tt.obj_item_stack_tile_mineral_diamond__desc.Text;
         icon_state = "tile_diamond";
         inhand_icon_state = "tile-diamond";
         turf_type = typeof(turf_open_floor_mineral_diamond);
@@ -1750,9 +1751,9 @@ public partial class obj_item_stack_tile_mineral_bananium : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:142
     public obj_item_stack_tile_mineral_bananium()
     {
-        name = "bananium tile";
+        name = Tt.obj_item_stack_tile_mineral_bananium.Text;
         singular_name = "bananium floor tile";
-        desc = "A non-slippery tile made out of bananium, HOOOOOOOOONK!";
+        desc = Tt.obj_item_stack_tile_mineral_bananium__desc.Text;
         icon_state = "tile_bananium";
         inhand_icon_state = "tile-bananium";
         turf_type = typeof(turf_open_floor_mineral_bananium);
@@ -1790,9 +1791,9 @@ public partial class obj_item_stack_tile_mineral_bluespace : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:163
     public obj_item_stack_tile_mineral_bluespace()
     {
-        name = "bluespace tile";
+        name = Tt.obj_item_stack_tile_mineral_bluespace.Text;
         singular_name = "bluespace floor tile";
-        desc = "A tile made out of bluespace crystals. Latest innovation in random teleportation.";
+        desc = Tt.obj_item_stack_tile_mineral_bluespace__desc.Text;
         icon_state = "tile_bluespacecrystal";
         inhand_icon_state = "tile-bluespacecrystal";
         turf_type = typeof(turf_open_floor_mineral_bluespace);
@@ -1829,9 +1830,9 @@ public partial class obj_item_stack_tile_mineral_telecrystal : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:183
     public obj_item_stack_tile_mineral_telecrystal()
     {
-        name = "telecrystal tile";
+        name = Tt.obj_item_stack_tile_mineral_telecrystal.Text;
         singular_name = "telecrystal floor tile";
-        desc = "A tile made out of telecrystals. Pretty sure its illegal.";
+        desc = Tt.obj_item_stack_tile_mineral_telecrystal__desc.Text;
         icon_state = "tile_telecrystal";
         inhand_icon_state = "tile-telecrystal";
         turf_type = typeof(turf_open_floor_mineral_telecrystal);
@@ -1868,9 +1869,9 @@ public partial class obj_item_stack_tile_mineral_adamantine : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:203
     public obj_item_stack_tile_mineral_adamantine()
     {
-        name = "adamantine tile";
+        name = Tt.obj_item_stack_tile_mineral_adamantine.Text;
         singular_name = "adamantine floor tile";
-        desc = "A tile made out of adamantine. Industrial style, favourite of golems.";
+        desc = Tt.obj_item_stack_tile_mineral_adamantine__desc.Text;
         icon_state = "tile_adamantine";
         inhand_icon_state = "tile-adamantine";
         turf_type = typeof(turf_open_floor_mineral_adamantine);
@@ -1907,9 +1908,9 @@ public partial class obj_item_stack_tile_mineral_metal_hydrogen : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:223
     public obj_item_stack_tile_mineral_metal_hydrogen()
     {
-        name = "metal hydrogen tile";
+        name = Tt.obj_item_stack_tile_mineral_metal_hydrogen.Text;
         singular_name = "metal hydrogen floor tile";
-        desc = "A tile made out of metal hydrogen. Like walking on a cloud!";
+        desc = Tt.obj_item_stack_tile_mineral_metal_hydrogen__desc.Text;
         icon_state = "tile_metal_hydrogen";
         inhand_icon_state = "tile-metalhydrogen";
         turf_type = typeof(turf_open_floor_mineral_metal_hydrogen);
@@ -1946,9 +1947,9 @@ public partial class obj_item_stack_tile_mineral_runite : obj_item_stack_tile_mi
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:243
     public obj_item_stack_tile_mineral_runite()
     {
-        name = "runite tile";
+        name = Tt.obj_item_stack_tile_mineral_runite.Text;
         singular_name = "runite floor tile";
-        desc = "A quite magical tile made from runite. You feel its polarity is determined by the direction of the winds of magic.";
+        desc = Tt.obj_item_stack_tile_mineral_runite__desc.Text;
         icon_state = "tile_runite";
         inhand_icon_state = "tile-runite";
         turf_type = typeof(turf_open_floor_mineral_runite);
@@ -1985,9 +1986,9 @@ public partial class obj_item_stack_tile_mineral_mythril : obj_item_stack_tile_m
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:260
     public obj_item_stack_tile_mineral_mythril()
     {
-        name = "mythril tile";
+        name = Tt.obj_item_stack_tile_mineral_mythril.Text;
         singular_name = "mythril floor tile";
-        desc = "Definetly the best use of such an legendary, unfathomable material.";
+        desc = Tt.obj_item_stack_tile_mineral_mythril__desc.Text;
         icon_state = "tile_mythril";
         inhand_icon_state = "tile-mythril";
         turf_type = typeof(turf_open_floor_mineral_mythril);
@@ -2023,8 +2024,8 @@ public partial class obj_item_stack_tile_mineral_sandstone : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:276
     public obj_item_stack_tile_mineral_sandstone()
     {
-        name = "sandstone brick tile";
-        desc = "A tile made out of sandstone.";
+        name = Tt.obj_item_stack_tile_mineral_sandstone.Text;
+        desc = Tt.obj_item_stack_tile_mineral_sandstone__desc.Text;
         icon_state = "sandstone_floor";
         inhand_icon_state = "tile-sandstone";
         mineralType = "sandstone";
@@ -2047,8 +2048,8 @@ public partial class obj_item_stack_tile_mineral_stone : obj_item_stack_tile_min
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:286
     public obj_item_stack_tile_mineral_stone()
     {
-        name = "stone brick tile";
-        desc = "A tile made out of stone.";
+        name = Tt.obj_item_stack_tile_mineral_stone.Text;
+        desc = Tt.obj_item_stack_tile_mineral_stone__desc.Text;
         icon_state = "stone_floor";
         inhand_icon_state = "tile-stone";
         mineralType = "stone";
@@ -2071,9 +2072,9 @@ public partial class obj_item_stack_tile_mineral_abductor : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:296
     public obj_item_stack_tile_mineral_abductor()
     {
-        name = "alien floor tile";
+        name = Tt.obj_item_stack_tile_mineral_abductor.Text;
         singular_name = "alien floor tile";
-        desc = "A tile made out of alien alloy.";
+        desc = Tt.obj_item_stack_tile_mineral_abductor__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "tile_abductor";
         inhand_icon_state = "tile-abductor";
@@ -2097,9 +2098,9 @@ public partial class obj_item_stack_tile_mineral_titanium : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:308
     public obj_item_stack_tile_mineral_titanium()
     {
-        name = "titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium.Text;
         singular_name = "titanium floor tile";
-        desc = "Sleek titanium tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium__desc.Text;
         icon_state = "tile_titanium";
         inhand_icon_state = "tile-shuttle";
         turf_type = typeof(turf_open_floor_mineral_titanium);
@@ -2123,9 +2124,9 @@ public partial class obj_item_stack_tile_mineral_titanium_yellow : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:331
     public obj_item_stack_tile_mineral_titanium_yellow()
     {
-        name = "yellow titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_yellow.Text;
         singular_name = "yellow titanium floor tile";
-        desc = "Sleek yellow titanium tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_yellow__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_yellow);
         icon_state = "tile_titanium_yellow";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_yellow);
@@ -2139,9 +2140,9 @@ public partial class obj_item_stack_tile_mineral_titanium_blue : obj_item_stack_
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:339
     public obj_item_stack_tile_mineral_titanium_blue()
     {
-        name = "blue titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_blue.Text;
         singular_name = "blue titanium floor tile";
-        desc = "Sleek blue titanium tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_blue__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_blue);
         icon_state = "tile_titanium_blue";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_blue);
@@ -2155,9 +2156,9 @@ public partial class obj_item_stack_tile_mineral_titanium_white : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:347
     public obj_item_stack_tile_mineral_titanium_white()
     {
-        name = "white titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_white.Text;
         singular_name = "white titanium floor tile";
-        desc = "Sleek white titanium tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_white__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_white);
         icon_state = "tile_titanium_white";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_white);
@@ -2171,9 +2172,9 @@ public partial class obj_item_stack_tile_mineral_titanium_purple : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:355
     public obj_item_stack_tile_mineral_titanium_purple()
     {
-        name = "purple titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_purple.Text;
         singular_name = "purple titanium floor tile";
-        desc = "Sleek purple titanium tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_purple__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_purple);
         icon_state = "tile_titanium_purple";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_purple);
@@ -2187,9 +2188,9 @@ public partial class obj_item_stack_tile_mineral_titanium_tiled : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:363
     public obj_item_stack_tile_mineral_titanium_tiled()
     {
-        name = "tiled titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_tiled.Text;
         singular_name = "tiled titanium floor tile";
-        desc = "Titanium floor tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_tiled__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_tiled);
         icon_state = "tile_titanium_tiled";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_tiled);
@@ -2203,9 +2204,9 @@ public partial class obj_item_stack_tile_mineral_titanium_tiled_yellow : obj_ite
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:371
     public obj_item_stack_tile_mineral_titanium_tiled_yellow()
     {
-        name = "yellow titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_tiled_yellow.Text;
         singular_name = "yellow titanium floor tile";
-        desc = "Yellow titanium floor tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_tiled_yellow__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_tiled_yellow);
         icon_state = "tile_titanium_tiled_yellow";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_tiled_yellow);
@@ -2219,9 +2220,9 @@ public partial class obj_item_stack_tile_mineral_titanium_tiled_blue : obj_item_
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:379
     public obj_item_stack_tile_mineral_titanium_tiled_blue()
     {
-        name = "blue titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_tiled_blue.Text;
         singular_name = "blue titanium floor tile";
-        desc = "Blue titanium floor tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_tiled_blue__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_tiled_blue);
         icon_state = "tile_titanium_tiled_blue";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_tiled_blue);
@@ -2235,9 +2236,9 @@ public partial class obj_item_stack_tile_mineral_titanium_tiled_white : obj_item
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:387
     public obj_item_stack_tile_mineral_titanium_tiled_white()
     {
-        name = "white titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_tiled_white.Text;
         singular_name = "white titanium floor tile";
-        desc = "White titanium floor tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_tiled_white__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_tiled_white);
         icon_state = "tile_titanium_tiled_white";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_tiled_white);
@@ -2251,9 +2252,9 @@ public partial class obj_item_stack_tile_mineral_titanium_tiled_purple : obj_ite
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:395
     public obj_item_stack_tile_mineral_titanium_tiled_purple()
     {
-        name = "purple titanium tile";
+        name = Tt.obj_item_stack_tile_mineral_titanium_tiled_purple.Text;
         singular_name = "purple titanium floor tile";
-        desc = "Purple titanium floor tiles, used for shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_titanium_tiled_purple__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_titanium_tiled_purple);
         icon_state = "tile_titanium_tiled_purple";
         merge_type = typeof(obj_item_stack_tile_mineral_titanium_tiled_purple);
@@ -2267,9 +2268,9 @@ public partial class obj_item_stack_tile_mineral_plastitanium : obj_item_stack_t
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:403
     public obj_item_stack_tile_mineral_plastitanium()
     {
-        name = "plastitanium tile";
+        name = Tt.obj_item_stack_tile_mineral_plastitanium.Text;
         singular_name = "plastitanium floor tile";
-        desc = "A tile made of plastitanium, used for very evil shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_plastitanium__desc.Text;
         icon_state = "tile_plastitanium";
         inhand_icon_state = "tile-darkshuttle";
         turf_type = typeof(turf_open_floor_mineral_plastitanium);
@@ -2293,9 +2294,9 @@ public partial class obj_item_stack_tile_mineral_plastitanium_red : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:423
     public obj_item_stack_tile_mineral_plastitanium_red()
     {
-        name = "red plastitanium tile";
+        name = Tt.obj_item_stack_tile_mineral_plastitanium_red.Text;
         singular_name = "red plastitanium floor tile";
-        desc = "A tile made of plastitanium, used for very red shuttles.";
+        desc = Tt.obj_item_stack_tile_mineral_plastitanium_red__desc.Text;
         turf_type = typeof(turf_open_floor_mineral_plastitanium_red);
         icon_state = "tile_plastitanium_red";
         merge_type = typeof(obj_item_stack_tile_mineral_plastitanium_red);
@@ -2309,9 +2310,9 @@ public partial class obj_item_stack_tile_mineral_plastitanium_pod : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:431
     public obj_item_stack_tile_mineral_plastitanium_pod()
     {
-        name = "pod floor tile";
+        name = Tt.obj_item_stack_tile_mineral_plastitanium_pod.Text;
         singular_name = "pod floor tile";
-        desc = "A grooved floor tile.";
+        desc = Tt.obj_item_stack_tile_mineral_plastitanium_pod__desc.Text;
         icon_state = "tile_pod";
         inhand_icon_state = "tile-pod";
         turf_type = typeof(turf_open_floor_mineral_plastitanium_pod);
@@ -2326,9 +2327,9 @@ public partial class obj_item_stack_tile_mineral_plastitanium_pod_light : obj_it
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:440
     public obj_item_stack_tile_mineral_plastitanium_pod_light()
     {
-        name = "light pod floor tile";
+        name = Tt.obj_item_stack_tile_mineral_plastitanium_pod_light.Text;
         singular_name = "light pod floor tile";
-        desc = "A lightly colored grooved floor tile.";
+        desc = Tt.obj_item_stack_tile_mineral_plastitanium_pod_light__desc.Text;
         icon_state = "tile_podlight";
         turf_type = typeof(turf_open_floor_mineral_plastitanium_pod_light);
         merge_type = typeof(obj_item_stack_tile_mineral_plastitanium_pod_light);
@@ -2342,9 +2343,9 @@ public partial class obj_item_stack_tile_mineral_plastitanium_pod_dark : obj_ite
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:448
     public obj_item_stack_tile_mineral_plastitanium_pod_dark()
     {
-        name = "dark pod floor tile";
+        name = Tt.obj_item_stack_tile_mineral_plastitanium_pod_dark.Text;
         singular_name = "dark pod floor tile";
-        desc = "A darkly colored grooved floor tile.";
+        desc = Tt.obj_item_stack_tile_mineral_plastitanium_pod_dark__desc.Text;
         icon_state = "tile_poddark";
         turf_type = typeof(turf_open_floor_mineral_plastitanium_pod_dark);
         merge_type = typeof(obj_item_stack_tile_mineral_plastitanium_pod_dark);
@@ -2358,9 +2359,9 @@ public partial class obj_item_stack_tile_mineral_plastitanium_pod_red : obj_item
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:456
     public obj_item_stack_tile_mineral_plastitanium_pod_red()
     {
-        name = "red pod floor tile";
+        name = Tt.obj_item_stack_tile_mineral_plastitanium_pod_red.Text;
         singular_name = "dark pod floor tile";
-        desc = "A red colored grooved floor tile.";
+        desc = Tt.obj_item_stack_tile_mineral_plastitanium_pod_red__desc.Text;
         icon_state = "tile_pod_red";
         turf_type = typeof(turf_open_floor_mineral_plastitanium_pod_red);
         merge_type = typeof(obj_item_stack_tile_mineral_plastitanium_pod_red);
@@ -2374,9 +2375,9 @@ public partial class obj_item_stack_tile_mineral_plastitanium_pod_redlight : obj
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:464
     public obj_item_stack_tile_mineral_plastitanium_pod_redlight()
     {
-        name = "light red pod floor tile";
+        name = Tt.obj_item_stack_tile_mineral_plastitanium_pod_redlight.Text;
         singular_name = "light red pod floor tile";
-        desc = "A light red colored grooved floor tile.";
+        desc = Tt.obj_item_stack_tile_mineral_plastitanium_pod_redlight__desc.Text;
         icon_state = "tile_podlight_red";
         turf_type = typeof(turf_open_floor_mineral_plastitanium_pod_redlight);
         merge_type = typeof(obj_item_stack_tile_mineral_plastitanium_pod_redlight);
@@ -2390,9 +2391,9 @@ public partial class obj_item_stack_tile_mineral_snow : obj_item_stack_tile_mine
     // tg: code/game/objects/items/stacks/tiles/tile_mineral.dm:472
     public obj_item_stack_tile_mineral_snow()
     {
-        name = "snow tile";
+        name = Tt.obj_item_stack_tile_mineral_snow.Text;
         singular_name = "snow tile";
-        desc = "A layer of snow.";
+        desc = Tt.obj_item_stack_tile_mineral_snow__desc.Text;
         icon_state = "tile_snow";
         inhand_icon_state = "tile-silver";
         turf_type = typeof(turf_open_floor_fake_snow);
@@ -2415,9 +2416,9 @@ public partial class obj_item_stack_tile_grass : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:95
     public obj_item_stack_tile_grass()
     {
-        name = "grass tile";
+        name = Tt.obj_item_stack_tile_grass.Text;
         singular_name = "grass floor tile";
-        desc = "A patch of grass like they use on space golf courses.";
+        desc = Tt.obj_item_stack_tile_grass__desc.Text;
         icon_state = "tile_grass";
         inhand_icon_state = "tile-grass";
         turf_type = typeof(turf_open_floor_grass);
@@ -2433,9 +2434,9 @@ public partial class obj_item_stack_tile_hay : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:106
     public obj_item_stack_tile_hay()
     {
-        name = "hay tile";
+        name = Tt.obj_item_stack_tile_hay.Text;
         singular_name = "hay floor tile";
-        desc = "Man, I'm so hungry I could eat a-";
+        desc = Tt.obj_item_stack_tile_hay__desc.Text;
         icon_state = "tile_hay";
         inhand_icon_state = "tile-hay";
         turf_type = typeof(turf_open_floor_hay);
@@ -2451,9 +2452,9 @@ public partial class obj_item_stack_tile_fairygrass : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:117
     public obj_item_stack_tile_fairygrass()
     {
-        name = "fairygrass tile";
+        name = Tt.obj_item_stack_tile_fairygrass.Text;
         singular_name = "fairygrass floor tile";
-        desc = "A patch of odd, glowing blue grass.";
+        desc = Tt.obj_item_stack_tile_fairygrass__desc.Text;
         icon_state = "tile_fairygrass";
         inhand_icon_state = "tile_fairygrass";
         turf_type = typeof(turf_open_floor_grass_fairy);
@@ -2469,9 +2470,9 @@ public partial class obj_item_stack_tile_wood : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:128
     public obj_item_stack_tile_wood()
     {
-        name = "wood floor tile";
+        name = Tt.obj_item_stack_tile_wood.Text;
         singular_name = "wood floor tile";
-        desc = "An easy to fit wood floor tile. Use while in your hand to change what pattern you want.";
+        desc = Tt.obj_item_stack_tile_wood__desc.Text;
         icon_state = "tile-wood";
         inhand_icon_state = "tile-wood";
         turf_type = typeof(turf_open_floor_wood);
@@ -2495,7 +2496,7 @@ public partial class obj_item_stack_tile_wood_parquet : obj_item_stack_tile_wood
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:145
     public obj_item_stack_tile_wood_parquet()
     {
-        name = "parquet wood floor tile";
+        name = Tt.obj_item_stack_tile_wood_parquet.Text;
         singular_name = "parquet wood floor tile";
         icon_state = "tile-wood_parquet";
         turf_type = typeof(turf_open_floor_wood_parquet);
@@ -2510,7 +2511,7 @@ public partial class obj_item_stack_tile_wood_large : obj_item_stack_tile_wood
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:152
     public obj_item_stack_tile_wood_large()
     {
-        name = "large wood floor tile";
+        name = Tt.obj_item_stack_tile_wood_large.Text;
         singular_name = "large wood floor tile";
         icon_state = "tile-wood_large";
         turf_type = typeof(turf_open_floor_wood_large);
@@ -2525,7 +2526,7 @@ public partial class obj_item_stack_tile_wood_tile : obj_item_stack_tile_wood
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:159
     public obj_item_stack_tile_wood_tile()
     {
-        name = "tiled wood floor tile";
+        name = Tt.obj_item_stack_tile_wood_tile.Text;
         singular_name = "tiled wood floor tile";
         icon_state = "tile-wood_tile";
         turf_type = typeof(turf_open_floor_wood_tile);
@@ -2540,9 +2541,9 @@ public partial class obj_item_stack_tile_bamboo : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:167
     public obj_item_stack_tile_bamboo()
     {
-        name = "bamboo mat pieces";
+        name = Tt.obj_item_stack_tile_bamboo.Text;
         singular_name = "bamboo mat piece";
-        desc = "A piece of a bamboo mat with a decorative trim.";
+        desc = Tt.obj_item_stack_tile_bamboo__desc.Text;
         icon_state = "tile_bamboo";
         inhand_icon_state = "tile-bamboo";
         turf_type = typeof(turf_open_floor_bamboo);
@@ -2566,11 +2567,11 @@ public partial class obj_item_stack_tile_bamboo_planks : obj_item_stack_tile_bam
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:185
     public obj_item_stack_tile_bamboo_planks()
     {
-        name = "bamboo planks tile";
+        name = Tt.obj_item_stack_tile_bamboo_planks.Text;
         singular_name = "planks planks floor tile";
         icon_state = "tile_bamboo_planks";
         inhand_icon_state = "tile-grass";
-        desc = "Layer after layer of cut bamboo placed like planks.";
+        desc = Tt.obj_item_stack_tile_bamboo_planks__desc.Text;
         turf_type = typeof(turf_open_floor_bamboo_planks);
         merge_type = typeof(obj_item_stack_tile_bamboo_planks);
     }
@@ -2583,7 +2584,7 @@ public partial class obj_item_stack_tile_bamboo_tatami : obj_item_stack_tile_bam
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:194
     public obj_item_stack_tile_bamboo_tatami()
     {
-        name = "Tatami with green rim";
+        name = Tt.obj_item_stack_tile_bamboo_tatami.Text;
         singular_name = "green tatami floor tile";
         icon_state = "tile_tatami_green";
         turf_type = typeof(turf_open_floor_bamboo_tatami);
@@ -2605,7 +2606,7 @@ public partial class obj_item_stack_tile_bamboo_tatami_purple : obj_item_stack_t
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:202
     public obj_item_stack_tile_bamboo_tatami_purple()
     {
-        name = "Tatami with purple rim";
+        name = Tt.obj_item_stack_tile_bamboo_tatami_purple.Text;
         singular_name = "purple tatami floor tile";
         icon_state = "tile_tatami_purple";
         turf_type = typeof(turf_open_floor_bamboo_tatami_purple);
@@ -2620,7 +2621,7 @@ public partial class obj_item_stack_tile_bamboo_tatami_black : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:209
     public obj_item_stack_tile_bamboo_tatami_black()
     {
-        name = "Tatami with black rim";
+        name = Tt.obj_item_stack_tile_bamboo_tatami_black.Text;
         singular_name = "black tatami floor tile";
         icon_state = "tile_tatami_black";
         turf_type = typeof(turf_open_floor_bamboo_tatami_black);
@@ -2635,9 +2636,9 @@ public partial class obj_item_stack_tile_basalt : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:217
     public obj_item_stack_tile_basalt()
     {
-        name = "basalt tile";
+        name = Tt.obj_item_stack_tile_basalt.Text;
         singular_name = "basalt floor tile";
-        desc = "Artificially made ashy soil themed on a hostile environment.";
+        desc = Tt.obj_item_stack_tile_basalt__desc.Text;
         icon_state = "tile_basalt";
         inhand_icon_state = "tile-basalt";
         turf_type = typeof(turf_open_floor_fakebasalt);
@@ -2659,9 +2660,9 @@ public partial class obj_item_stack_tile_carpet : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:228
     public obj_item_stack_tile_carpet()
     {
-        name = "carpet";
+        name = Tt.obj_item_stack_tile_carpet.Text;
         singular_name = "carpet tile";
-        desc = "A piece of carpet. It is the same size as a floor tile.";
+        desc = Tt.obj_item_stack_tile_carpet__desc.Text;
         icon_state = "tile-carpet";
         inhand_icon_state = "tile-carpet";
         turf_type = typeof(turf_open_floor_carpet);
@@ -2685,10 +2686,10 @@ public partial class obj_item_stack_tile_carpet_symbol : obj_item_stack_tile_car
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:244
     public obj_item_stack_tile_carpet_symbol()
     {
-        name = "symbol carpet";
+        name = Tt.obj_item_stack_tile_carpet_symbol.Text;
         singular_name = "symbol carpet tile";
         icon_state = "tile-carpet-symbol";
-        desc = "A piece of carpet. This one has a symbol on it.";
+        desc = Tt.obj_item_stack_tile_carpet_symbol__desc.Text;
         turf_type = typeof(turf_open_floor_carpet_lone);
         merge_type = typeof(obj_item_stack_tile_carpet_symbol);
     }
@@ -2708,10 +2709,10 @@ public partial class obj_item_stack_tile_carpet_star : obj_item_stack_tile_carpe
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:253
     public obj_item_stack_tile_carpet_star()
     {
-        name = "star carpet";
+        name = Tt.obj_item_stack_tile_carpet_star.Text;
         singular_name = "star carpet tile";
         icon_state = "tile-carpet-star";
-        desc = "A piece of carpet. This one has a star on it.";
+        desc = Tt.obj_item_stack_tile_carpet_star__desc.Text;
         turf_type = typeof(turf_open_floor_carpet_lone_star);
         merge_type = typeof(obj_item_stack_tile_carpet_star);
     }
@@ -2724,7 +2725,7 @@ public partial class obj_item_stack_tile_carpet_black : obj_item_stack_tile_carp
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:261
     public obj_item_stack_tile_carpet_black()
     {
-        name = "black carpet";
+        name = Tt.obj_item_stack_tile_carpet_black.Text;
         icon_state = "tile-carpet-black";
         inhand_icon_state = "tile-carpet-black";
         turf_type = typeof(turf_open_floor_carpet_black);
@@ -2758,7 +2759,7 @@ public partial class obj_item_stack_tile_carpet_blue : obj_item_stack_tile_carpe
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:270
     public obj_item_stack_tile_carpet_blue()
     {
-        name = "blue carpet";
+        name = Tt.obj_item_stack_tile_carpet_blue.Text;
         icon_state = "tile-carpet-blue";
         inhand_icon_state = "tile-carpet-blue";
         turf_type = typeof(turf_open_floor_carpet_blue);
@@ -2792,7 +2793,7 @@ public partial class obj_item_stack_tile_carpet_cyan : obj_item_stack_tile_carpe
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:279
     public obj_item_stack_tile_carpet_cyan()
     {
-        name = "cyan carpet";
+        name = Tt.obj_item_stack_tile_carpet_cyan.Text;
         icon_state = "tile-carpet-cyan";
         inhand_icon_state = "tile-carpet-cyan";
         turf_type = typeof(turf_open_floor_carpet_cyan);
@@ -2826,7 +2827,7 @@ public partial class obj_item_stack_tile_carpet_green : obj_item_stack_tile_carp
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:288
     public obj_item_stack_tile_carpet_green()
     {
-        name = "green carpet";
+        name = Tt.obj_item_stack_tile_carpet_green.Text;
         icon_state = "tile-carpet-green";
         inhand_icon_state = "tile-carpet-green";
         turf_type = typeof(turf_open_floor_carpet_green);
@@ -2860,7 +2861,7 @@ public partial class obj_item_stack_tile_carpet_orange : obj_item_stack_tile_car
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:297
     public obj_item_stack_tile_carpet_orange()
     {
-        name = "orange carpet";
+        name = Tt.obj_item_stack_tile_carpet_orange.Text;
         icon_state = "tile-carpet-orange";
         inhand_icon_state = "tile-carpet-orange";
         turf_type = typeof(turf_open_floor_carpet_orange);
@@ -2894,7 +2895,7 @@ public partial class obj_item_stack_tile_carpet_purple : obj_item_stack_tile_car
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:306
     public obj_item_stack_tile_carpet_purple()
     {
-        name = "purple carpet";
+        name = Tt.obj_item_stack_tile_carpet_purple.Text;
         icon_state = "tile-carpet-purple";
         inhand_icon_state = "tile-carpet-purple";
         turf_type = typeof(turf_open_floor_carpet_purple);
@@ -2928,7 +2929,7 @@ public partial class obj_item_stack_tile_carpet_red : obj_item_stack_tile_carpet
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:315
     public obj_item_stack_tile_carpet_red()
     {
-        name = "red carpet";
+        name = Tt.obj_item_stack_tile_carpet_red.Text;
         icon_state = "tile-carpet-red";
         inhand_icon_state = "tile-carpet-red";
         turf_type = typeof(turf_open_floor_carpet_red);
@@ -2962,7 +2963,7 @@ public partial class obj_item_stack_tile_carpet_royalblack : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:324
     public obj_item_stack_tile_carpet_royalblack()
     {
-        name = "royal black carpet";
+        name = Tt.obj_item_stack_tile_carpet_royalblack.Text;
         icon_state = "tile-carpet-royalblack";
         inhand_icon_state = "tile-carpet-royalblack";
         turf_type = typeof(turf_open_floor_carpet_royalblack);
@@ -2996,7 +2997,7 @@ public partial class obj_item_stack_tile_carpet_royalblue : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:333
     public obj_item_stack_tile_carpet_royalblue()
     {
-        name = "royal blue carpet";
+        name = Tt.obj_item_stack_tile_carpet_royalblue.Text;
         icon_state = "tile-carpet-royalblue";
         inhand_icon_state = "tile-carpet-royalblue";
         turf_type = typeof(turf_open_floor_carpet_royalblue);
@@ -3030,7 +3031,7 @@ public partial class obj_item_stack_tile_carpet_executive : obj_item_stack_tile_
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:342
     public obj_item_stack_tile_carpet_executive()
     {
-        name = "executive carpet";
+        name = Tt.obj_item_stack_tile_carpet_executive.Text;
         icon_state = "tile_carpet_executive";
         inhand_icon_state = "tile-carpet-royalblue";
         turf_type = typeof(turf_open_floor_carpet_executive);
@@ -3063,7 +3064,7 @@ public partial class obj_item_stack_tile_carpet_stellar : obj_item_stack_tile_ca
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:350
     public obj_item_stack_tile_carpet_stellar()
     {
-        name = "stellar carpet";
+        name = Tt.obj_item_stack_tile_carpet_stellar.Text;
         icon_state = "tile_carpet_stellar";
         inhand_icon_state = "tile-carpet-royalblue";
         turf_type = typeof(turf_open_floor_carpet_stellar);
@@ -3096,7 +3097,7 @@ public partial class obj_item_stack_tile_carpet_donk : obj_item_stack_tile_carpe
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:358
     public obj_item_stack_tile_carpet_donk()
     {
-        name = Dm.text("\\improper Donk Co. promotional carpet");
+        name = Tt.obj_item_stack_tile_carpet_donk.Text;
         icon_state = "tile_carpet_donk";
         inhand_icon_state = "tile-carpet-orange";
         turf_type = typeof(turf_open_floor_carpet_donk);
@@ -3129,8 +3130,8 @@ public partial class obj_item_stack_tile_carpet_bear : obj_item_stack_tile_carpe
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:366
     public obj_item_stack_tile_carpet_bear()
     {
-        name = "bear fur carpet";
-        desc = "Bear fur stretched out into a carpet for you to walk on.";
+        name = Tt.obj_item_stack_tile_carpet_bear.Text;
+        desc = Tt.obj_item_stack_tile_carpet_bear__desc.Text;
         icon_state = "tile_carpet_bear";
         inhand_icon_state = "tile-carpet-bear";
         turf_type = typeof(turf_open_floor_carpet_bear);
@@ -3152,8 +3153,8 @@ public partial class obj_item_stack_tile_carpet_polar_bear : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:375
     public obj_item_stack_tile_carpet_polar_bear()
     {
-        name = "polar fur carpet";
-        desc = "Polar bear fur stretched out into a carpet for you to walk on.";
+        name = Tt.obj_item_stack_tile_carpet_polar_bear.Text;
+        desc = Tt.obj_item_stack_tile_carpet_polar_bear__desc.Text;
         icon_state = "tile_carpet_bear_polar";
         inhand_icon_state = "tile-carpet-bear-polar";
         turf_type = typeof(turf_open_floor_carpet_polar_bear);
@@ -3175,8 +3176,8 @@ public partial class obj_item_stack_tile_carpet_moth : obj_item_stack_tile_carpe
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:384
     public obj_item_stack_tile_carpet_moth()
     {
-        name = "moth fur carpet";
-        desc = "Moth fur stretched out into a carpet for you to walk on.";
+        name = Tt.obj_item_stack_tile_carpet_moth.Text;
+        desc = Tt.obj_item_stack_tile_carpet_moth__desc.Text;
         icon_state = "tile_carpet_moth";
         inhand_icon_state = "tile-carpet-moth";
         turf_type = typeof(turf_open_floor_carpet_moth);
@@ -3198,8 +3199,8 @@ public partial class obj_item_stack_tile_carpet_goliath : obj_item_stack_tile_ca
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:393
     public obj_item_stack_tile_carpet_goliath()
     {
-        name = "goliath hide carpet";
-        desc = "Goliath hide plates woven together with watcher sinew to make something aproximating a carpet.";
+        name = Tt.obj_item_stack_tile_carpet_goliath.Text;
+        desc = Tt.obj_item_stack_tile_carpet_goliath__desc.Text;
         icon_state = "tile_carpet_goliath";
         inhand_icon_state = "tile-carpet-goliath";
         turf_type = typeof(turf_open_floor_carpet_goliath);
@@ -3221,8 +3222,8 @@ public partial class obj_item_stack_tile_carpet_carp : obj_item_stack_tile_carpe
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:402
     public obj_item_stack_tile_carpet_carp()
     {
-        name = "carp scales carpet";
-        desc = "Carpet made with carp scales. A carp carpet. Carp carp carp.";
+        name = Tt.obj_item_stack_tile_carpet_carp.Text;
+        desc = Tt.obj_item_stack_tile_carpet_carp__desc.Text;
         icon_state = "tile_carpet_carp";
         inhand_icon_state = "tile-carpet-carp";
         turf_type = typeof(turf_open_floor_carpet_carp);
@@ -3244,8 +3245,8 @@ public partial class obj_item_stack_tile_carpet_lizard : obj_item_stack_tile_car
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:411
     public obj_item_stack_tile_carpet_lizard()
     {
-        name = "lizard scales carpet";
-        desc = "Carpet made with lizard scales. Lizards were most likely harmed making this.";
+        name = Tt.obj_item_stack_tile_carpet_lizard.Text;
+        desc = Tt.obj_item_stack_tile_carpet_lizard__desc.Text;
         icon_state = "tile_carpet_lizard";
         inhand_icon_state = "tile-carpet-lizard";
         turf_type = typeof(turf_open_floor_carpet_lizard);
@@ -3267,8 +3268,8 @@ public partial class obj_item_stack_tile_carpet_human : obj_item_stack_tile_carp
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:420
     public obj_item_stack_tile_carpet_human()
     {
-        name = "human skin carpet";
-        desc = "Carpet made from flayed human skin. Fresh and moist.";
+        name = Tt.obj_item_stack_tile_carpet_human.Text;
+        desc = Tt.obj_item_stack_tile_carpet_human__desc.Text;
         icon_state = "tile_carpet_skin";
         inhand_icon_state = "tile-carpet-skin";
         turf_type = typeof(turf_open_floor_carpet_human);
@@ -3307,9 +3308,9 @@ public partial class obj_item_stack_tile_carpet_neon
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:471
     public obj_item_stack_tile_carpet_neon()
     {
-        name = "neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon.Text;
         singular_name = "neon carpet tile";
-        desc = "A piece of rubbery mat inset with a phosphorescent pattern.";
+        desc = Tt.obj_item_stack_tile_carpet_neon__desc.Text;
         inhand_icon_state = "tile-neon";
         turf_type = typeof(turf_open_floor_carpet_neon);
         merge_type = typeof(obj_item_stack_tile_carpet_neon);
@@ -3330,7 +3331,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:510
     public obj_item_stack_tile_carpet_neon_simple()
     {
-        name = "simple neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple.Text;
         singular_name = "simple neon carpet tile";
         icon_state = "tile_carpet_neon_simple";
         neon_icon_state = "tile_carpet_neon_simple_light";
@@ -3408,7 +3409,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_white : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:533
     public obj_item_stack_tile_carpet_neon_simple_white()
     {
-        name = "simple white neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_white.Text;
         singular_name = "simple white neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_white);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_white);
@@ -3517,7 +3518,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_black : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:554
     public obj_item_stack_tile_carpet_neon_simple_black()
     {
-        name = "simple black neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_black.Text;
         singular_name = "simple black neon carpet tile";
         neon_icon_state = "tile_carpet_neon_simple_glow";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_black);
@@ -3627,7 +3628,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_red : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:576
     public obj_item_stack_tile_carpet_neon_simple_red()
     {
-        name = "simple red neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_red.Text;
         singular_name = "simple red neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_red);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_red);
@@ -3736,7 +3737,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_orange : obj_item_st
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:597
     public obj_item_stack_tile_carpet_neon_simple_orange()
     {
-        name = "simple orange neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_orange.Text;
         singular_name = "simple orange neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_orange);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_orange);
@@ -3845,7 +3846,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_yellow : obj_item_st
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:618
     public obj_item_stack_tile_carpet_neon_simple_yellow()
     {
-        name = "simple yellow neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_yellow.Text;
         singular_name = "simple yellow neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_yellow);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_yellow);
@@ -3954,7 +3955,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_lime : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:639
     public obj_item_stack_tile_carpet_neon_simple_lime()
     {
-        name = "simple lime neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_lime.Text;
         singular_name = "simple lime neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_lime);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_lime);
@@ -4063,7 +4064,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_green : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:660
     public obj_item_stack_tile_carpet_neon_simple_green()
     {
-        name = "simple green neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_green.Text;
         singular_name = "simple green neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_green);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_green);
@@ -4172,7 +4173,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_teal : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:681
     public obj_item_stack_tile_carpet_neon_simple_teal()
     {
-        name = "simple teal neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_teal.Text;
         singular_name = "simple teal neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_teal);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_teal);
@@ -4281,7 +4282,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_cyan : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:702
     public obj_item_stack_tile_carpet_neon_simple_cyan()
     {
-        name = "simple cyan neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_cyan.Text;
         singular_name = "simple cyan neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_cyan);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_cyan);
@@ -4390,7 +4391,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_blue : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:723
     public obj_item_stack_tile_carpet_neon_simple_blue()
     {
-        name = "simple blue neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_blue.Text;
         singular_name = "simple blue neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_blue);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_blue);
@@ -4499,7 +4500,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_purple : obj_item_st
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:744
     public obj_item_stack_tile_carpet_neon_simple_purple()
     {
-        name = "simple purple neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_purple.Text;
         singular_name = "simple purple neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_purple);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_purple);
@@ -4608,7 +4609,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_violet : obj_item_st
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:765
     public obj_item_stack_tile_carpet_neon_simple_violet()
     {
-        name = "simple violet neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_violet.Text;
         singular_name = "simple violet neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_violet);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_violet);
@@ -4717,7 +4718,7 @@ public partial class obj_item_stack_tile_carpet_neon_simple_pink : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:786
     public obj_item_stack_tile_carpet_neon_simple_pink()
     {
-        name = "simple pink neon carpet";
+        name = Tt.obj_item_stack_tile_carpet_neon_simple_pink.Text;
         singular_name = "simple pink neon carpet tile";
         turf_type = typeof(turf_open_floor_carpet_neon_simple_pink);
         merge_type = typeof(obj_item_stack_tile_carpet_neon_simple_pink);
@@ -4892,9 +4893,9 @@ public partial class obj_item_stack_tile_fakespace : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1068
     public obj_item_stack_tile_fakespace()
     {
-        name = "astral carpet";
+        name = Tt.obj_item_stack_tile_fakespace.Text;
         singular_name = "astral carpet tile";
-        desc = "A piece of carpet with a convincing star pattern.";
+        desc = Tt.obj_item_stack_tile_fakespace__desc.Text;
         icon_state = "tile_space";
         inhand_icon_state = "tile-space";
         turf_type = typeof(turf_open_floor_fakespace);
@@ -4921,9 +4922,9 @@ public partial class obj_item_stack_tile_fakepit : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1081
     public obj_item_stack_tile_fakepit()
     {
-        name = "fake pits";
+        name = Tt.obj_item_stack_tile_fakepit.Text;
         singular_name = "fake pit";
-        desc = "A piece of carpet with a forced perspective illusion of a pit. No way this could fool anyone!";
+        desc = Tt.obj_item_stack_tile_fakepit__desc.Text;
         icon_state = "tile_pit";
         inhand_icon_state = "tile-basalt";
         turf_type = typeof(turf_open_floor_fakepit);
@@ -4950,9 +4951,9 @@ public partial class obj_item_stack_tile_fakeice : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1094
     public obj_item_stack_tile_fakeice()
     {
-        name = "fake ice";
+        name = Tt.obj_item_stack_tile_fakeice.Text;
         singular_name = "fake ice tile";
-        desc = "A piece of tile with a convincing ice pattern.";
+        desc = Tt.obj_item_stack_tile_fakeice__desc.Text;
         icon_state = "tile_ice";
         inhand_icon_state = "tile-diamond";
         turf_type = typeof(turf_open_floor_fakeice);
@@ -4979,9 +4980,9 @@ public partial class obj_item_stack_tile_noslip : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1108
     public obj_item_stack_tile_noslip()
     {
-        name = "high-traction floor tile";
+        name = Tt.obj_item_stack_tile_noslip.Text;
         singular_name = "high-traction floor tile";
-        desc = "A high-traction floor tile. It feels rubbery in your hand.";
+        desc = Tt.obj_item_stack_tile_noslip__desc.Text;
         icon_state = "tile_noslip";
         inhand_icon_state = "tile-noslip";
         turf_type = typeof(turf_open_floor_noslip);
@@ -5007,9 +5008,9 @@ public partial class obj_item_stack_tile_noslip_tram : obj_item_stack_tile_nosli
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1120
     public obj_item_stack_tile_noslip_tram()
     {
-        name = "high-traction platform tile";
+        name = Tt.obj_item_stack_tile_noslip_tram.Text;
         singular_name = "high-traction platform tile";
-        desc = "A titanium-aluminium induction plate that powers the tram.";
+        desc = Tt.obj_item_stack_tile_noslip_tram__desc.Text;
         icon_state = "tile_noslip";
         inhand_icon_state = "tile-noslip";
         turf_type = typeof(turf_open_floor_noslip_tram);
@@ -5024,9 +5025,9 @@ public partial class obj_item_stack_tile_tram : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1129
     public obj_item_stack_tile_tram()
     {
-        name = "tram platform tiles";
+        name = Tt.obj_item_stack_tile_tram.Text;
         singular_name = "tram platform";
-        desc = "A tile used for tram platforms.";
+        desc = Tt.obj_item_stack_tile_tram__desc.Text;
         icon_state = "darkiron_catwalk";
         inhand_icon_state = "tile-neon";
         turf_type = typeof(turf_open_floor_tram);
@@ -5041,9 +5042,9 @@ public partial class obj_item_stack_tile_tram_plate : obj_item_stack_tile_tram
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1138
     public obj_item_stack_tile_tram_plate()
     {
-        name = "linear induction tram tiles";
+        name = Tt.obj_item_stack_tile_tram_plate.Text;
         singular_name = "linear induction tram tile";
-        desc = "A tile with an aluminium plate for tram propulsion.";
+        desc = Tt.obj_item_stack_tile_tram_plate__desc.Text;
         icon_state = "darkiron_plate";
         inhand_icon_state = "tile-neon";
         turf_type = typeof(turf_open_floor_tram_plate);
@@ -5058,9 +5059,9 @@ public partial class obj_item_stack_tile_circuit : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1148
     public obj_item_stack_tile_circuit()
     {
-        name = "blue circuit tile";
+        name = Tt.obj_item_stack_tile_circuit.Text;
         singular_name = "blue circuit tile";
-        desc = "A blue circuit tile.";
+        desc = Tt.obj_item_stack_tile_circuit__desc.Text;
         icon_state = "tile_bcircuit";
         inhand_icon_state = "tile-bcircuit";
         turf_type = typeof(turf_open_floor_circuit);
@@ -5083,9 +5084,9 @@ public partial class obj_item_stack_tile_circuit_green : obj_item_stack_tile_cir
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1163
     public obj_item_stack_tile_circuit_green()
     {
-        name = "green circuit tile";
+        name = Tt.obj_item_stack_tile_circuit_green.Text;
         singular_name = "green circuit tile";
-        desc = "A green circuit tile.";
+        desc = Tt.obj_item_stack_tile_circuit_green__desc.Text;
         icon_state = "tile_gcircuit";
         inhand_icon_state = "tile-gcircuit";
         turf_type = typeof(turf_open_floor_circuit_green);
@@ -5112,9 +5113,9 @@ public partial class obj_item_stack_tile_circuit_red : obj_item_stack_tile_circu
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1176
     public obj_item_stack_tile_circuit_red()
     {
-        name = "red circuit tile";
+        name = Tt.obj_item_stack_tile_circuit_red.Text;
         singular_name = "red circuit tile";
-        desc = "A red circuit tile.";
+        desc = Tt.obj_item_stack_tile_circuit_red__desc.Text;
         icon_state = "tile_rcircuit";
         inhand_icon_state = "tile-rcircuit";
         turf_type = typeof(turf_open_floor_circuit_red);
@@ -5141,9 +5142,9 @@ public partial class obj_item_stack_tile_plastic : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1189
     public obj_item_stack_tile_plastic()
     {
-        name = "plastic tile";
+        name = Tt.obj_item_stack_tile_plastic.Text;
         singular_name = "plastic floor tile";
-        desc = "A tile of cheap, flimsy plastic flooring.";
+        desc = Tt.obj_item_stack_tile_plastic__desc.Text;
         icon_state = "tile_plastic";
         inhand_icon_state = "tile-bluespace";
         turf_type = typeof(turf_open_floor_plastic);
@@ -5180,9 +5181,9 @@ public partial class obj_item_stack_tile_hauntium : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1209
     public obj_item_stack_tile_hauntium()
     {
-        name = "hauntium tile";
+        name = Tt.obj_item_stack_tile_hauntium.Text;
         singular_name = "hauntium floor tile";
-        desc = "Dead men walking? More like walking over dead men.";
+        desc = Tt.obj_item_stack_tile_hauntium__desc.Text;
         icon_state = "tile_hauntium";
         inhand_icon_state = "tile-hauntium";
         turf_type = typeof(turf_open_floor_hauntium);
@@ -5218,9 +5219,9 @@ public partial class obj_item_stack_tile_material
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1228
     public obj_item_stack_tile_material()
     {
-        name = "floor tile";
+        name = Tt.obj_item_stack_tile_material.Text;
         singular_name = "floor tile";
-        desc = "The ground you walk on.";
+        desc = Tt.obj_item_stack_tile_material__desc.Text;
         throwforce = 10;
         icon_state = "material_tile";
         inhand_icon_state = "tile";
@@ -5237,9 +5238,9 @@ public partial class obj_item_stack_tile_eighties : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1246
     public obj_item_stack_tile_eighties()
     {
-        name = "retro tile";
+        name = Tt.obj_item_stack_tile_eighties.Text;
         singular_name = "retro floor tile";
-        desc = "A stack of floor tiles that remind you of an age of funk. Use in your hand to pick between a black or red pattern.";
+        desc = Tt.obj_item_stack_tile_eighties__desc.Text;
         icon_state = "tile_eighties";
         turf_type = typeof(turf_open_floor_eighties);
         merge_type = typeof(obj_item_stack_tile_eighties);
@@ -5271,9 +5272,9 @@ public partial class obj_item_stack_tile_eighties_red : obj_item_stack_tile_eigh
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1261
     public obj_item_stack_tile_eighties_red()
     {
-        name = "red retro tile";
+        name = Tt.obj_item_stack_tile_eighties_red.Text;
         singular_name = "red retro floor tile";
-        desc = "A stack of REDICAL floor tiles! Use in your hand to pick between a black or red pattern!";
+        desc = Tt.obj_item_stack_tile_eighties_red__desc.Text;
         icon_state = "tile_eightiesred";
         turf_type = typeof(turf_open_floor_eighties_red);
         merge_type = typeof(obj_item_stack_tile_eighties_red);
@@ -5287,9 +5288,9 @@ public partial class obj_item_stack_tile_bronze : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1269
     public obj_item_stack_tile_bronze()
     {
-        name = "bronze tile";
+        name = Tt.obj_item_stack_tile_bronze.Text;
         singular_name = "bronze floor tile";
-        desc = "A clangy tile made of high-quality bronze. Clockwork construction techniques allow the clanging to be minimized.";
+        desc = Tt.obj_item_stack_tile_bronze__desc.Text;
         icon_state = "tile_brass";
         turf_type = typeof(turf_open_floor_bronze);
         merge_type = typeof(obj_item_stack_tile_bronze);
@@ -5311,7 +5312,7 @@ public partial class obj_item_stack_tile_bronze_flat : obj_item_stack_tile_bronz
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1283
     public obj_item_stack_tile_bronze_flat()
     {
-        name = "flat bronze tile";
+        name = Tt.obj_item_stack_tile_bronze_flat.Text;
         singular_name = "flat bronze floor tile";
         icon_state = "tile_reebe";
         turf_type = typeof(turf_open_floor_bronze_flat);
@@ -5326,7 +5327,7 @@ public partial class obj_item_stack_tile_bronze_filled : obj_item_stack_tile_bro
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1290
     public obj_item_stack_tile_bronze_filled()
     {
-        name = "filled bronze tile";
+        name = Tt.obj_item_stack_tile_bronze_filled.Text;
         singular_name = "filled bronze floor tile";
         icon_state = "tile_brass_filled";
         turf_type = typeof(turf_open_floor_bronze_filled);
@@ -5341,7 +5342,7 @@ public partial class obj_item_stack_tile_bronze_window : obj_item_stack_tile_bro
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1297
     public obj_item_stack_tile_bronze_window()
     {
-        name = "bronze window tile";
+        name = Tt.obj_item_stack_tile_bronze_window.Text;
         singular_name = "bronze window floor tile";
         icon_state = "tile_glass_bronze";
         turf_type = typeof(turf_open_floor_glass_bronze);
@@ -5356,9 +5357,9 @@ public partial class obj_item_stack_tile_cult : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1304
     public obj_item_stack_tile_cult()
     {
-        name = "engraved tile";
+        name = Tt.obj_item_stack_tile_cult.Text;
         singular_name = "engraved floor tile";
-        desc = "A strange tile made from runed metal. Doesn't seem to actually have any paranormal powers.";
+        desc = Tt.obj_item_stack_tile_cult__desc.Text;
         icon_state = "tile_cult";
         turf_type = typeof(turf_open_floor_cult);
         merge_type = typeof(obj_item_stack_tile_cult);
@@ -5380,9 +5381,9 @@ public partial class obj_item_stack_tile_cult_window : obj_item_stack_tile_cult
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1317
     public obj_item_stack_tile_cult_window()
     {
-        name = "engraved window tile";
+        name = Tt.obj_item_stack_tile_cult_window.Text;
         singular_name = "engraved window tile";
-        desc = "A strange window tile made from runed metal. Doesn't seem to actually have any paranormal powers.";
+        desc = Tt.obj_item_stack_tile_cult_window__desc.Text;
         icon_state = "tile_glass_runic";
         turf_type = typeof(turf_open_floor_glass_cult);
         merge_type = typeof(obj_item_stack_tile_cult_window);
@@ -5403,9 +5404,9 @@ public partial class obj_item_stack_tile_emissive_test
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1327
     public obj_item_stack_tile_emissive_test()
     {
-        name = "emissive test tile";
+        name = Tt.obj_item_stack_tile_emissive_test.Text;
         singular_name = "emissive test floor tile";
-        desc = "A glow-in-the-dark floor tile used to test emissive turfs.";
+        desc = Tt.obj_item_stack_tile_emissive_test__desc.Text;
         turf_type = typeof(turf_open_floor_emissive_test);
         merge_type = typeof(obj_item_stack_tile_emissive_test);
     }
@@ -5429,7 +5430,7 @@ public partial class obj_item_stack_tile_emissive_test_white : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1345
     public obj_item_stack_tile_emissive_test_white()
     {
-        name = "white emissive test tile";
+        name = Tt.obj_item_stack_tile_emissive_test_white.Text;
         singular_name = "white emissive test floor tile";
         turf_type = typeof(turf_open_floor_emissive_test_white);
         merge_type = typeof(obj_item_stack_tile_emissive_test_white);
@@ -5454,9 +5455,9 @@ public partial class obj_item_stack_tile_catwalk_tile : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1355
     public obj_item_stack_tile_catwalk_tile()
     {
-        name = "catwalk plating";
+        name = Tt.obj_item_stack_tile_catwalk_tile.Text;
         singular_name = "catwalk plating tile";
-        desc = "Flooring that shows its contents underneath. Engineers love it!";
+        desc = Tt.obj_item_stack_tile_catwalk_tile__desc.Text;
         icon_state = "maint_catwalk";
         inhand_icon_state = "tile-catwalk";
         turf_type = typeof(turf_open_floor_catwalk_floor);
@@ -5490,7 +5491,7 @@ public partial class obj_item_stack_tile_catwalk_tile_iron : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1376
     public obj_item_stack_tile_catwalk_tile_iron()
     {
-        name = "iron catwalk floor";
+        name = Tt.obj_item_stack_tile_catwalk_tile_iron.Text;
         singular_name = "iron catwalk floor tile";
         icon_state = "iron_catwalk";
         turf_type = typeof(turf_open_floor_catwalk_floor_iron);
@@ -5504,7 +5505,7 @@ public partial class obj_item_stack_tile_catwalk_tile_iron_white : obj_item_stac
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1382
     public obj_item_stack_tile_catwalk_tile_iron_white()
     {
-        name = "white catwalk floor";
+        name = Tt.obj_item_stack_tile_catwalk_tile_iron_white.Text;
         singular_name = "white catwalk floor tile";
         icon_state = "whiteiron_catwalk";
         turf_type = typeof(turf_open_floor_catwalk_floor_iron_white);
@@ -5518,7 +5519,7 @@ public partial class obj_item_stack_tile_catwalk_tile_iron_dark : obj_item_stack
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1388
     public obj_item_stack_tile_catwalk_tile_iron_dark()
     {
-        name = "dark catwalk floor";
+        name = Tt.obj_item_stack_tile_catwalk_tile_iron_dark.Text;
         singular_name = "dark catwalk floor tile";
         icon_state = "darkiron_catwalk";
         turf_type = typeof(turf_open_floor_catwalk_floor_iron_dark);
@@ -5532,7 +5533,7 @@ public partial class obj_item_stack_tile_catwalk_tile_titanium : obj_item_stack_
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1394
     public obj_item_stack_tile_catwalk_tile_titanium()
     {
-        name = "titanium catwalk floor";
+        name = Tt.obj_item_stack_tile_catwalk_tile_titanium.Text;
         singular_name = "titanium catwalk floor tile";
         icon_state = "titanium_catwalk";
         turf_type = typeof(turf_open_floor_catwalk_floor_titanium);
@@ -5546,7 +5547,7 @@ public partial class obj_item_stack_tile_catwalk_tile_iron_smooth : obj_item_sta
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1400
     public obj_item_stack_tile_catwalk_tile_iron_smooth()
     {
-        name = "smooth iron catwalk floor";
+        name = Tt.obj_item_stack_tile_catwalk_tile_iron_smooth.Text;
         singular_name = "smooth iron catwalk floor tile";
         icon_state = "smoothiron_catwalk";
         turf_type = typeof(turf_open_floor_catwalk_floor_iron_smooth);
@@ -5560,9 +5561,9 @@ public partial class obj_item_stack_tile_glass : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1407
     public obj_item_stack_tile_glass()
     {
-        name = "glass floor";
+        name = Tt.obj_item_stack_tile_glass.Text;
         singular_name = "glass floor tile";
-        desc = "Glass window floors, to let you see... Whatever that is down there.";
+        desc = Tt.obj_item_stack_tile_glass__desc.Text;
         icon_state = "tile_glass";
         turf_type = typeof(turf_open_floor_glass);
         inhand_icon_state = "tile-glass";
@@ -5595,9 +5596,9 @@ public partial class obj_item_stack_tile_glass_plasma : obj_item_stack_tile_glas
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1433
     public obj_item_stack_tile_glass_plasma()
     {
-        name = "plasma glass floor";
+        name = Tt.obj_item_stack_tile_glass_plasma.Text;
         singular_name = "plasma glass floor tile";
-        desc = "Plasma glass window floors, for when... Whatever is down there is too scary for normal glass.";
+        desc = Tt.obj_item_stack_tile_glass_plasma__desc.Text;
         icon_state = "tile_pglass";
         turf_type = typeof(turf_open_floor_glass_plasma);
         merge_type = typeof(obj_item_stack_tile_glass_plasma);
@@ -5618,9 +5619,9 @@ public partial class obj_item_stack_tile_glass_titanium : obj_item_stack_tile_gl
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1451
     public obj_item_stack_tile_glass_titanium()
     {
-        name = "titanium glass floor";
+        name = Tt.obj_item_stack_tile_glass_titanium.Text;
         singular_name = "titanium glass floor tile";
-        desc = "Titanium glass window floors, for when you need something to separate you from the vast void of space.";
+        desc = Tt.obj_item_stack_tile_glass_titanium__desc.Text;
         icon_state = "tile_glass_titanium";
         turf_type = typeof(turf_open_floor_glass_titatanium);
         merge_type = typeof(obj_item_stack_tile_glass_titanium);
@@ -5641,9 +5642,9 @@ public partial class obj_item_stack_tile_glass_plastitanium : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1460
     public obj_item_stack_tile_glass_plastitanium()
     {
-        name = "plastitanium glass floor";
+        name = Tt.obj_item_stack_tile_glass_plastitanium.Text;
         singular_name = "plasma glass floor tile";
-        desc = "Plastitatanium glass window floors, for when you don't want lava to burn your feet, but still like to see it.";
+        desc = Tt.obj_item_stack_tile_glass_plastitanium__desc.Text;
         icon_state = "tile_glass_plastitanium";
         turf_type = typeof(turf_open_floor_glass_plastitatanium);
         merge_type = typeof(obj_item_stack_tile_glass_plastitanium);
@@ -5664,9 +5665,9 @@ public partial class obj_item_stack_tile_rglass : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1420
     public obj_item_stack_tile_rglass()
     {
-        name = "reinforced glass floor";
+        name = Tt.obj_item_stack_tile_rglass.Text;
         singular_name = "reinforced glass floor tile";
-        desc = "Reinforced glass window floors. These bad boys are 50% stronger than their predecessors!";
+        desc = Tt.obj_item_stack_tile_rglass__desc.Text;
         icon_state = "tile_rglass";
         inhand_icon_state = "tile-rglass";
         turf_type = typeof(turf_open_floor_glass_reinforced);
@@ -5699,9 +5700,9 @@ public partial class obj_item_stack_tile_rglass_plasma : obj_item_stack_tile_rgl
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1442
     public obj_item_stack_tile_rglass_plasma()
     {
-        name = "reinforced plasma glass floor";
+        name = Tt.obj_item_stack_tile_rglass_plasma.Text;
         singular_name = "reinforced plasma glass floor tile";
-        desc = "Reinforced plasma glass window floors, because whatever's downstairs should really stay down there.";
+        desc = Tt.obj_item_stack_tile_rglass_plasma__desc.Text;
         icon_state = "tile_rpglass";
         turf_type = typeof(turf_open_floor_glass_reinforced_plasma);
         merge_type = typeof(obj_item_stack_tile_rglass_plasma);
@@ -5722,9 +5723,9 @@ public partial class obj_item_stack_tile_stained_glass : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1469
     public obj_item_stack_tile_stained_glass()
     {
-        name = "stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass.Text;
         singular_name = "stained glass floor tile";
-        desc = "This shouldn't exist.";
+        desc = Tt.obj_item_stack_tile_stained_glass__desc.Text;
         icon_state = null;
         turf_type = typeof(turf_open_floor_glass);
         inhand_icon_state = "tile-glass";
@@ -5746,9 +5747,9 @@ public partial class obj_item_stack_tile_stained_glass_red : obj_item_stack_tile
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1479
     public obj_item_stack_tile_stained_glass_red()
     {
-        name = "red stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_red.Text;
         singular_name = "red stained glass floor tile";
-        desc = "Glass floor, stained red. Not with blood, hopefuly.";
+        desc = Tt.obj_item_stack_tile_stained_glass_red__desc.Text;
         icon_state = "tile_sglass_red";
         turf_type = typeof(turf_open_floor_glass_stained_red);
         merge_type = typeof(obj_item_stack_tile_stained_glass_red);
@@ -5762,9 +5763,9 @@ public partial class obj_item_stack_tile_stained_glass_orange : obj_item_stack_t
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1487
     public obj_item_stack_tile_stained_glass_orange()
     {
-        name = "orange stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_orange.Text;
         singular_name = "orange stained glass floor tile";
-        desc = "Glass floor, stained orange. Somebody spilled their orange juice?";
+        desc = Tt.obj_item_stack_tile_stained_glass_orange__desc.Text;
         icon_state = "tile_sglass_orange";
         turf_type = typeof(turf_open_floor_glass_stained_orange);
         merge_type = typeof(obj_item_stack_tile_stained_glass_orange);
@@ -5778,9 +5779,9 @@ public partial class obj_item_stack_tile_stained_glass_yellow : obj_item_stack_t
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1495
     public obj_item_stack_tile_stained_glass_yellow()
     {
-        name = "yellow stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_yellow.Text;
         singular_name = "yellow stained glass floor tile";
-        desc = "Glass floor, stained yellow. Probably by some mellow fellow.";
+        desc = Tt.obj_item_stack_tile_stained_glass_yellow__desc.Text;
         icon_state = "tile_sglass_yellow";
         turf_type = typeof(turf_open_floor_glass_stained_yellow);
         merge_type = typeof(obj_item_stack_tile_stained_glass_yellow);
@@ -5794,9 +5795,9 @@ public partial class obj_item_stack_tile_stained_glass_green : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1503
     public obj_item_stack_tile_stained_glass_green()
     {
-        name = "green stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_green.Text;
         singular_name = "green stained glass floor tile";
-        desc = "Glass floor, stained green. That's what you get when putting liquid uranium at the edge of your table.";
+        desc = Tt.obj_item_stack_tile_stained_glass_green__desc.Text;
         icon_state = "tile_sglass_green";
         turf_type = typeof(turf_open_floor_glass_stained_green);
         merge_type = typeof(obj_item_stack_tile_stained_glass_green);
@@ -5810,9 +5811,9 @@ public partial class obj_item_stack_tile_stained_glass_blue : obj_item_stack_til
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1511
     public obj_item_stack_tile_stained_glass_blue()
     {
-        name = "blue stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_blue.Text;
         singular_name = "blue stained glass floor tile";
-        desc = "Glass floor, stained blue. With tears of someone feeling blue, obviously.";
+        desc = Tt.obj_item_stack_tile_stained_glass_blue__desc.Text;
         icon_state = "tile_sglass_blue";
         turf_type = typeof(turf_open_floor_glass_stained_blue);
         merge_type = typeof(obj_item_stack_tile_stained_glass_blue);
@@ -5826,9 +5827,9 @@ public partial class obj_item_stack_tile_stained_glass_purple : obj_item_stack_t
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1519
     public obj_item_stack_tile_stained_glass_purple()
     {
-        name = "purple stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_purple.Text;
         singular_name = "purple stained glass floor tile";
-        desc = "Glass floor, stained purple. It tastes purple, too.";
+        desc = Tt.obj_item_stack_tile_stained_glass_purple__desc.Text;
         icon_state = "tile_sglass_purple";
         turf_type = typeof(turf_open_floor_glass_stained_purple);
         merge_type = typeof(obj_item_stack_tile_stained_glass_purple);
@@ -5842,9 +5843,9 @@ public partial class obj_item_stack_tile_stained_glass_white : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1527
     public obj_item_stack_tile_stained_glass_white()
     {
-        name = "white stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_white.Text;
         singular_name = "white stained glass floor tile";
-        desc = "Glass floor, stained white. Or perhaps it was bleached?";
+        desc = Tt.obj_item_stack_tile_stained_glass_white__desc.Text;
         icon_state = "tile_sglass_white";
         turf_type = typeof(turf_open_floor_glass_stained_white);
         merge_type = typeof(obj_item_stack_tile_stained_glass_white);
@@ -5858,9 +5859,9 @@ public partial class obj_item_stack_tile_stained_glass_black : obj_item_stack_ti
     // tg: code/game/objects/items/stacks/tiles/tile_types.dm:1535
     public obj_item_stack_tile_stained_glass_black()
     {
-        name = "black stained glass floor";
+        name = Tt.obj_item_stack_tile_stained_glass_black.Text;
         singular_name = "black stained glass floor tile";
-        desc = "Glass floor, stained black. A space squid inked it.";
+        desc = Tt.obj_item_stack_tile_stained_glass_black__desc.Text;
         icon_state = "tile_sglass_black";
         turf_type = typeof(turf_open_floor_glass_stained_black);
         merge_type = typeof(obj_item_stack_tile_stained_glass_black);
@@ -5874,9 +5875,9 @@ public partial class obj_item_stack_tile_bluespace : obj_item_stack_tile
     // tg: code/modules/research/xenobiology/xenobiology.dm:1132
     public obj_item_stack_tile_bluespace()
     {
-        name = "stabilized bluespace floor tile";
+        name = Tt.obj_item_stack_tile_bluespace.Text;
         singular_name = "floor tile";
-        desc = "Through a series of micro-teleports these tiles let people move at incredible speeds.";
+        desc = Tt.obj_item_stack_tile_bluespace__desc.Text;
         icon_state = "tile_bluespace";
         inhand_icon_state = "tile-bluespace";
         w_class = 3;
@@ -5905,9 +5906,9 @@ public partial class obj_item_stack_tile_sepia : obj_item_stack_tile
     // tg: code/modules/research/xenobiology/xenobiology.dm:1149
     public obj_item_stack_tile_sepia()
     {
-        name = "sepia floor tile";
+        name = Tt.obj_item_stack_tile_sepia.Text;
         singular_name = "floor tile";
-        desc = "Time seems to flow very slowly around these tiles.";
+        desc = Tt.obj_item_stack_tile_sepia__desc.Text;
         icon_state = "tile_sepia";
         inhand_icon_state = "tile-sepia";
         w_class = 3;

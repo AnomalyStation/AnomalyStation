@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_status_effect;
 
 namespace Anomaly.Core.Tg;
 
@@ -4390,7 +4391,7 @@ public partial class datum_status_effect_heretic_passive
 {
     public datum_antagonist_heretic heretic_datum; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:12
     public float passive_level = 1; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:14
-    public string name = "Heretic Passive"; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:16
+    public string name = Tt.datum_status_effect_heretic_passive.Text; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:16
     public string recharge_description = "Recharge spells by doing things."; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:18
     public DmList passive_descriptions; // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:20
 
@@ -4421,7 +4422,7 @@ public partial class datum_status_effect_heretic_passive_ash
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:87
     public datum_status_effect_heretic_passive_ash()
     {
-        name = "Vow of Destruction";
+        name = Tt.datum_status_effect_heretic_passive_ash.Text;
         recharge_description = "Recharge spells by standing near living, burning foes.";
     }
 
@@ -4446,7 +4447,7 @@ public partial class datum_status_effect_heretic_passive_blade
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:140
     public datum_status_effect_heretic_passive_blade()
     {
-        name = "Dance of the Brand";
+        name = Tt.datum_status_effect_heretic_passive_blade.Text;
         id = "blade_passive";
         recharge_description = "Recharge spells by knocking brave foes into critical condition. (Brave foes are anyone who struck you first.)";
     }
@@ -4466,7 +4467,7 @@ public partial class datum_status_effect_heretic_passive_cosmic
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:292
     public datum_status_effect_heretic_passive_cosmic()
     {
-        name = "Chosen of the Stars";
+        name = Tt.datum_status_effect_heretic_passive_cosmic.Text;
         id = "cosmic_passive";
         recharge_description = "Recharge spells by knocking foes standing in cosmic fields into critical condition.";
     }
@@ -4486,7 +4487,7 @@ public partial class datum_status_effect_heretic_passive_flesh
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:360
     public datum_status_effect_heretic_passive_flesh()
     {
-        name = "Ravenous Hunger";
+        name = Tt.datum_status_effect_heretic_passive_flesh.Text;
         id = "flesh_passive";
         recharge_description = "Recharge spells by summoning monsters into reality.";
     }
@@ -4508,7 +4509,7 @@ public partial class datum_status_effect_heretic_passive_lock
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:448
     public datum_status_effect_heretic_passive_lock()
     {
-        name = "Open Invitation";
+        name = Tt.datum_status_effect_heretic_passive_lock.Text;
         id = "lock_passive";
         recharge_description = "Recharge spells by researching knowledge.";
     }
@@ -4533,7 +4534,7 @@ public partial class datum_status_effect_heretic_passive_moon
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:501
     public datum_status_effect_heretic_passive_moon()
     {
-        name = "Do You Hear The Voices Too?";
+        name = Tt.datum_status_effect_heretic_passive_moon.Text;
         id = "moon_passive";
         recharge_description = "Recharge spells by applying Moonlight Amulets to heathens.";
     }
@@ -4556,7 +4557,7 @@ public partial class datum_status_effect_heretic_passive_rust
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:578
     public datum_status_effect_heretic_passive_rust()
     {
-        name = "Leeching Walk";
+        name = Tt.datum_status_effect_heretic_passive_rust.Text;
         id = "rust_passive";
         recharge_description = "Recharge spells by a rusting a large number of tiles. (Rusting from items and summons are not counted.)";
     }
@@ -4578,7 +4579,7 @@ public partial class datum_status_effect_heretic_passive_void
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:690
     public datum_status_effect_heretic_passive_void()
     {
-        name = "Aristocrat's Way";
+        name = Tt.datum_status_effect_heretic_passive_void.Text;
         id = "void_passive";
         recharge_description = "Recharge spells by freezing nearby foes.";
     }

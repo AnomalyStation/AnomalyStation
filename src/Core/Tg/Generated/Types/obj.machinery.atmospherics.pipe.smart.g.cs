@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_atmospherics_pipe_smart;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,8 +21,8 @@ public partial class obj_machinery_atmospherics_pipe_smart
     {
         icon = Dm.resource("icons/obj/pipes_n_cables/simple.dmi");
         icon_state = "pipe11-3";
-        name = "pipe";
-        desc = "A one meter section of regular pipe.";
+        name = Tt.obj_machinery_atmospherics_pipe_smart.Text;
+        desc = Tt.obj_machinery_atmospherics_pipe_smart__desc.Text;
         device_type = 4;
         construction_type = typeof(obj_item_pipe_quaternary);
         pipe_state = "manifold4w";
@@ -1360,7 +1361,7 @@ public partial class obj_machinery_atmospherics_pipe_smart_simple_scrubbers : ob
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_smart_simple_scrubbers.Text;
     }
 }
 
@@ -1492,7 +1493,7 @@ public partial class obj_machinery_atmospherics_pipe_smart_simple_supply : obj_m
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_smart_simple_supply.Text;
     }
 }
 
@@ -2946,7 +2947,7 @@ public partial class obj_machinery_atmospherics_pipe_smart_manifold_scrubbers : 
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_smart_manifold_scrubbers.Text;
     }
 }
 
@@ -3078,7 +3079,7 @@ public partial class obj_machinery_atmospherics_pipe_smart_manifold_supply : obj
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_smart_manifold_supply.Text;
     }
 }
 
@@ -4532,7 +4533,7 @@ public partial class obj_machinery_atmospherics_pipe_smart_manifold4w_scrubbers 
     {
         pipe_color = "#FF0000";
         color = "#FF0000";
-        name = "scrubbers pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_smart_manifold4w_scrubbers.Text;
     }
 }
 
@@ -4664,7 +4665,7 @@ public partial class obj_machinery_atmospherics_pipe_smart_manifold4w_supply : o
     {
         pipe_color = "#0000FF";
         color = "#0000FF";
-        name = "air supply pipe";
+        name = Tt.obj_machinery_atmospherics_pipe_smart_manifold4w_supply.Text;
     }
 }
 

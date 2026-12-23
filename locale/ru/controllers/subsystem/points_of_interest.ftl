@@ -1,4 +1,4 @@
 # machine draft
-ghost = {" "}[призрак\]
+ghost = {" "}[призрак]
 # machine draft
-dead = {" "}[мёртв\]
+dead = {" "}[мёртв]

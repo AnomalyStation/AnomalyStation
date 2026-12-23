@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_atom_movable;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class atom_movable_plane_master_controller_game : atom_movable_pl
     // tg: code/_onclick/hud/rendering/plane_master_controller.dm:88
     public atom_movable_plane_master_controller_game()
     {
-        name = "plane_masters_game";
+        name = Tt.atom_movable_plane_master_controller_game.Text;
     }
 
     // tg: code/_onclick/hud/rendering/plane_master_controller.dm:89
@@ -53,7 +54,7 @@ public partial class atom_movable_plane_master_controller_non_master : atom_mova
     // tg: code/_onclick/hud/rendering/plane_master_controller.dm:96
     public atom_movable_plane_master_controller_non_master()
     {
-        name = "plane_masters_non_master";
+        name = Tt.atom_movable_plane_master_controller_non_master.Text;
     }
 
     // tg: code/_onclick/hud/rendering/plane_master_controller.dm:97
@@ -71,7 +72,7 @@ public partial class atom_movable_plane_master_controller_colorblind : atom_mova
     // tg: code/_onclick/hud/rendering/plane_master_controller.dm:104
     public atom_movable_plane_master_controller_colorblind()
     {
-        name = "plane_masters_colorblind";
+        name = Tt.atom_movable_plane_master_controller_colorblind.Text;
     }
 
     // tg: code/_onclick/hud/rendering/plane_master_controller.dm:105
@@ -116,7 +117,7 @@ public partial class atom_movable_mirage_holder
     // tg: code/datums/elements/mirage_border.dm:41
     public atom_movable_mirage_holder()
     {
-        name = "Mirage holder";
+        name = Tt.atom_movable_mirage_holder.Text;
         mouse_opacity = 0;
     }
 }
@@ -170,7 +171,7 @@ public partial class atom_movable_lighting_object
     // tg: code/modules/lighting/lighting_object.dm:2
     public atom_movable_lighting_object()
     {
-        name = "";
+        name = Tt.atom_movable_lighting_object.Text;
         anchored = 1;
         plane = 10;
         icon = Dm.resource("icons/effects/lighting_object.dmi");
@@ -230,7 +231,7 @@ public partial class atom_movable_render_step
     // tg: code/modules/visuals/render_steps.dm:6
     public atom_movable_render_step()
     {
-        name = "render step";
+        name = Tt.atom_movable_render_step.Text;
         plane = 0;
         layer = -1;
         mouse_opacity = 0;
@@ -245,7 +246,7 @@ public partial class atom_movable_render_step_color : atom_movable_render_step
     // tg: code/modules/visuals/render_steps.dm:55
     public atom_movable_render_step_color()
     {
-        name = "color step";
+        name = Tt.atom_movable_render_step_color.Text;
         appearance_flags = 106;
     }
 }
@@ -256,7 +257,7 @@ public partial class atom_movable_render_step_emissive_blocker
     // tg: code/modules/visuals/render_steps.dm:72
     public atom_movable_render_step_emissive_blocker()
     {
-        name = "emissive blocker";
+        name = Tt.atom_movable_render_step_emissive_blocker.Text;
         plane = 13;
         appearance_flags = 106;
     }
@@ -269,7 +270,7 @@ public partial class atom_movable_render_step_emissive : atom_movable_render_ste
     // tg: code/modules/visuals/render_steps.dm:86
     public atom_movable_render_step_emissive()
     {
-        name = "emissive";
+        name = Tt.atom_movable_render_step_emissive.Text;
         plane = 13;
         appearance_flags = 106;
     }

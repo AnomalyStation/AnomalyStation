@@ -1,0 +1,16 @@
+obj-effect-turf_decal-tile = tile decal
+obj-effect-turf_decal-tile-bar = bar tile decal
+obj-effect-turf_decal-tile-blue = blue tile decal
+obj-effect-turf_decal-tile-brown = brown tile decal
+obj-effect-turf_decal-tile-dark = dark tile decal
+obj-effect-turf_decal-tile-dark_blue = dark blue tile decal
+obj-effect-turf_decal-tile-dark_green = dark green tile decal
+obj-effect-turf_decal-tile-dark_red = dark red tile decal
+obj-effect-turf_decal-tile-green = green tile decal
+obj-effect-turf_decal-tile-holiday = ERROR tile decal
+obj-effect-turf_decal-tile-holiday-rainbow = rainbow tile decal
+obj-effect-turf_decal-tile-holiday-random = colorful tile decal
+obj-effect-turf_decal-tile-neutral = neutral tile decal
+obj-effect-turf_decal-tile-purple = purple tile decal
+obj-effect-turf_decal-tile-red = red tile decal
+obj-effect-turf_decal-tile-yellow = yellow tile decal

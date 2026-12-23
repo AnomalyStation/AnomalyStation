@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_component;
 
 namespace Anomaly.Core.Tg;
 
@@ -4520,7 +4521,7 @@ public partial class datum_component_unusual_effect
 [DmPath("/datum/component/uplink")]
 public partial class datum_component_uplink
 {
-    public string name = "syndicate uplink"; // tg: code/datums/components/uplink.dm:13
+    public string name = Tt.datum_component_uplink.Text; // tg: code/datums/components/uplink.dm:13
     public float? active = 0; // tg: code/datums/components/uplink.dm:15
     public float lockable = 1; // tg: code/datums/components/uplink.dm:17
     public float locked = 1; // tg: code/datums/components/uplink.dm:19

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj;
 
 namespace Anomaly.Core.Tg;
 
@@ -154,7 +155,7 @@ public partial class obj_docking_port_mobile
     // tg: code/modules/shuttle/mobile_port/mobile_port.dm:2
     public obj_docking_port_mobile()
     {
-        name = "shuttle";
+        name = Tt.obj_docking_port_mobile.Text;
         icon_state = "mobile";
         area_type = typeof(area_shuttle);
     }
@@ -182,7 +183,7 @@ public partial class obj_docking_port_mobile_emergency
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:2
     public obj_docking_port_mobile_emergency()
     {
-        name = "emergency shuttle";
+        name = Tt.obj_docking_port_mobile_emergency.Text;
         shuttle_id = "emergency";
         dir = 4;
         port_direction = 8;
@@ -195,7 +196,7 @@ public partial class obj_docking_port_mobile_emergency_backup
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency_types.dm:3
     public obj_docking_port_mobile_emergency_backup()
     {
-        name = "backup shuttle";
+        name = Tt.obj_docking_port_mobile_emergency_backup.Text;
         shuttle_id = "backup";
         dir = 4;
     }
@@ -220,7 +221,7 @@ public partial class obj_docking_port_mobile_arrivals
     // tg: code/modules/shuttle/mobile_port/variants/arrivals.dm:2
     public obj_docking_port_mobile_arrivals()
     {
-        name = "arrivals shuttle";
+        name = Tt.obj_docking_port_mobile_arrivals.Text;
         shuttle_id = "arrival";
         dir = 8;
         port_direction = 2;
@@ -243,7 +244,7 @@ public partial class obj_docking_port_mobile_pirate : obj_docking_port_mobile
     // tg: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:113
     public obj_docking_port_mobile_pirate()
     {
-        name = "pirate shuttle";
+        name = Tt.obj_docking_port_mobile_pirate.Text;
         shuttle_id = "pirate";
         rechargeTime = 1800;
     }
@@ -256,7 +257,7 @@ public partial class obj_docking_port_mobile_cyborg_mothership : obj_docking_por
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:11
     public obj_docking_port_mobile_cyborg_mothership()
     {
-        name = "Cyborg Mothership";
+        name = Tt.obj_docking_port_mobile_cyborg_mothership.Text;
         shuttle_id = "cyborg_mothership";
         dir = 2;
         dwidth = 11;
@@ -280,7 +281,7 @@ public partial class obj_docking_port_mobile_auxiliary_base
     // tg: code/modules/mining/aux_base.dm:313
     public obj_docking_port_mobile_auxiliary_base()
     {
-        name = "auxiliary base";
+        name = Tt.obj_docking_port_mobile_auxiliary_base.Text;
         shuttle_id = "colony_drop";
     }
 }
@@ -291,7 +292,7 @@ public partial class obj_docking_port_mobile_pod
     // tg: code/modules/shuttle/mobile_port/variants/emergency/pods.dm:4
     public obj_docking_port_mobile_pod()
     {
-        name = "escape pod";
+        name = Tt.obj_docking_port_mobile_pod.Text;
         shuttle_id = "pod";
         launch_status = 0;
     }
@@ -304,7 +305,7 @@ public partial class obj_docking_port_mobile_assault_pod
     // tg: code/modules/shuttle/mobile_port/variants/assault_pod.dm:2
     public obj_docking_port_mobile_assault_pod()
     {
-        name = "assault pod";
+        name = Tt.obj_docking_port_mobile_assault_pod.Text;
         shuttle_id = "steel_rain";
     }
 }
@@ -316,7 +317,7 @@ public partial class obj_docking_port_mobile_syndicate_fighter : obj_docking_por
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:44
     public obj_docking_port_mobile_syndicate_fighter()
     {
-        name = "syndicate fighter";
+        name = Tt.obj_docking_port_mobile_syndicate_fighter.Text;
         shuttle_id = "syndicate_fighter";
         hidden = 1;
         dir = 1;
@@ -338,7 +339,7 @@ public partial class obj_docking_port_mobile_syndicate_fighter_fighter_one : obj
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:52
     public obj_docking_port_mobile_syndicate_fighter_fighter_one()
     {
-        name = "syndicate fighter one";
+        name = Tt.obj_docking_port_mobile_syndicate_fighter_fighter_one.Text;
         shuttle_id = "SBC_fighter1";
     }
 }
@@ -350,7 +351,7 @@ public partial class obj_docking_port_mobile_syndicate_fighter_fighter_two : obj
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:56
     public obj_docking_port_mobile_syndicate_fighter_fighter_two()
     {
-        name = "syndicate fighter two";
+        name = Tt.obj_docking_port_mobile_syndicate_fighter_fighter_two.Text;
         shuttle_id = "SBC_fighter2";
     }
 }
@@ -362,7 +363,7 @@ public partial class obj_docking_port_mobile_syndicate_fighter_fighter_three : o
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:60
     public obj_docking_port_mobile_syndicate_fighter_fighter_three()
     {
-        name = "syndicate fighter three";
+        name = Tt.obj_docking_port_mobile_syndicate_fighter_fighter_three.Text;
         shuttle_id = "SBC_fighter3";
     }
 }
@@ -374,7 +375,7 @@ public partial class obj_docking_port_mobile_syndicate_corvette : obj_docking_po
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:64
     public obj_docking_port_mobile_syndicate_corvette()
     {
-        name = "syndicate corvette";
+        name = Tt.obj_docking_port_mobile_syndicate_corvette.Text;
         shuttle_id = "SBC_corvette";
         hidden = 1;
         dir = 1;
@@ -397,7 +398,7 @@ public partial class obj_docking_port_mobile_elevator
     // tg: code/modules/shuttle/mobile_port/variants/elevator.dm:2
     public obj_docking_port_mobile_elevator()
     {
-        name = "elevator";
+        name = Tt.obj_docking_port_mobile_elevator.Text;
         shuttle_id = "elevator";
     }
 
@@ -416,7 +417,7 @@ public partial class obj_docking_port_mobile_infiltrator
     // tg: code/modules/shuttle/mobile_port/variants/infiltrator.dm:3
     public obj_docking_port_mobile_infiltrator()
     {
-        name = "syndicate infiltrator";
+        name = Tt.obj_docking_port_mobile_infiltrator.Text;
         shuttle_id = "syndicate";
         hidden = 1;
         dir = 8;
@@ -437,7 +438,7 @@ public partial class obj_docking_port_mobile_supply
     // tg: code/modules/shuttle/mobile_port/variants/supply.dm:46
     public obj_docking_port_mobile_supply()
     {
-        name = "supply shuttle";
+        name = Tt.obj_docking_port_mobile_supply.Text;
         shuttle_id = "cargo";
         callTime = 600;
         dir = 8;
@@ -464,7 +465,7 @@ public partial class obj_docking_port_mobile_custom
     // tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:2
     public obj_docking_port_mobile_custom()
     {
-        name = "custom shuttle";
+        name = Tt.obj_docking_port_mobile_custom.Text;
         shuttle_id = "custom";
         launch_status = 0;
     }
@@ -477,7 +478,7 @@ public partial class obj_docking_port_mobile_monastery
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency_types.dm:24
     public obj_docking_port_mobile_monastery()
     {
-        name = "monastery pod";
+        name = Tt.obj_docking_port_mobile_monastery.Text;
         shuttle_id = "mining_common";
         launch_status = 0;
     }
@@ -498,7 +499,7 @@ public partial class obj_docking_port_stationary
     // tg: code/modules/shuttle/stationary_port/stationary_port.dm:3
     public obj_docking_port_stationary()
     {
-        name = "dock";
+        name = Tt.obj_docking_port_stationary.Text;
     }
 }
 
@@ -509,7 +510,7 @@ public partial class obj_docking_port_stationary_cyborg_mothership : obj_docking
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:2
     public obj_docking_port_stationary_cyborg_mothership()
     {
-        name = "Cyborg Mothership";
+        name = Tt.obj_docking_port_stationary_cyborg_mothership.Text;
         shuttle_id = "cyborg_mothership";
         roundstart_template = typeof(datum_map_template_shuttle_ruin_cyborg_mothership);
         dir = 2;
@@ -526,7 +527,7 @@ public partial class obj_docking_port_stationary_public_mining_dock
     // tg: code/modules/mining/aux_base.dm:324
     public obj_docking_port_stationary_public_mining_dock()
     {
-        name = "public mining base dock";
+        name = Tt.obj_docking_port_stationary_public_mining_dock.Text;
         shuttle_id = "disabled";
         dwidth = 3;
         width = 7;
@@ -542,7 +543,7 @@ public partial class obj_docking_port_stationary_mining_home : obj_docking_port_
     // tg: code/modules/mining/mine_items.dm:127
     public obj_docking_port_stationary_mining_home()
     {
-        name = "SS13: Mining Dock";
+        name = Tt.obj_docking_port_stationary_mining_home.Text;
         shuttle_id = "mining_home";
         roundstart_template = typeof(datum_map_template_shuttle_mining_delta);
         width = 7;
@@ -594,7 +595,7 @@ public partial class obj_docking_port_stationary_mining_home_common : obj_dockin
     // tg: code/modules/mining/mine_items.dm:147
     public obj_docking_port_stationary_mining_home_common()
     {
-        name = "SS13: Common Mining Dock";
+        name = Tt.obj_docking_port_stationary_mining_home_common.Text;
         shuttle_id = "commonmining_home";
         roundstart_template = typeof(datum_map_template_shuttle_mining_common_meta);
     }
@@ -629,7 +630,7 @@ public partial class obj_docking_port_stationary_laborcamp_home : obj_docking_po
     // tg: code/modules/mining/laborcamp/laborshuttle.dm:31
     public obj_docking_port_stationary_laborcamp_home()
     {
-        name = "SS13: Labor Shuttle Dock";
+        name = Tt.obj_docking_port_stationary_laborcamp_home.Text;
         shuttle_id = "laborcamp_home";
         roundstart_template = typeof(datum_map_template_shuttle_labour_delta);
         width = 9;
@@ -671,7 +672,7 @@ public partial class obj_docking_port_stationary_starfury_corvette : obj_docking
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:9
     public obj_docking_port_stationary_starfury_corvette()
     {
-        name = "SBC Starfury Corvette Bay";
+        name = Tt.obj_docking_port_stationary_starfury_corvette.Text;
         shuttle_id = "SBC_corvette_bay";
         roundstart_template = typeof(datum_map_template_shuttle_starfury_corvette);
         hidden = 1;
@@ -689,7 +690,7 @@ public partial class obj_docking_port_stationary_starfury_fighter : obj_docking_
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:19
     public obj_docking_port_stationary_starfury_fighter()
     {
-        name = "SBC Starfury Fighter Bay";
+        name = Tt.obj_docking_port_stationary_starfury_fighter.Text;
         shuttle_id = "SBC_fighter_bay";
         hidden = 1;
         width = 5;
@@ -706,7 +707,7 @@ public partial class obj_docking_port_stationary_starfury_fighter_fighter_one : 
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:28
     public obj_docking_port_stationary_starfury_fighter_fighter_one()
     {
-        name = "SBC Starfury Port Fighter Bay";
+        name = Tt.obj_docking_port_stationary_starfury_fighter_fighter_one.Text;
         shuttle_id = "SBC_fighter1_bay";
         roundstart_template = typeof(datum_map_template_shuttle_starfury_fighter_one);
     }
@@ -719,7 +720,7 @@ public partial class obj_docking_port_stationary_starfury_fighter_fighter_two : 
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:33
     public obj_docking_port_stationary_starfury_fighter_fighter_two()
     {
-        name = "SBC Starfury Center Fighter Bay";
+        name = Tt.obj_docking_port_stationary_starfury_fighter_fighter_two.Text;
         shuttle_id = "SBC_fighter2_bay";
         roundstart_template = typeof(datum_map_template_shuttle_starfury_fighter_two);
     }
@@ -732,7 +733,7 @@ public partial class obj_docking_port_stationary_starfury_fighter_fighter_three 
     // tg: code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:38
     public obj_docking_port_stationary_starfury_fighter_fighter_three()
     {
-        name = "SBC Starfury Starboard Fighter Bay";
+        name = Tt.obj_docking_port_stationary_starfury_fighter_fighter_three.Text;
         shuttle_id = "SBC_fighter3_bay";
         roundstart_template = typeof(datum_map_template_shuttle_starfury_fighter_three);
     }
@@ -747,7 +748,7 @@ public partial class obj_docking_port_stationary_random
     // tg: code/modules/shuttle/mobile_port/variants/emergency/pods.dm:81
     public obj_docking_port_stationary_random()
     {
-        name = "escape pod";
+        name = Tt.obj_docking_port_stationary_random.Text;
         shuttle_id = "pod";
         hidden = 1;
         override_can_dock_checks = 1;
@@ -774,7 +775,7 @@ public partial class obj_docking_port_stationary_escape_pod
     // tg: code/modules/shuttle/stationary_port/port_types.dm:3
     public obj_docking_port_stationary_escape_pod()
     {
-        name = "escape pod loader";
+        name = Tt.obj_docking_port_stationary_escape_pod.Text;
         height = 5;
         width = 3;
         dwidth = 1;
@@ -789,7 +790,7 @@ public partial class obj_docking_port_stationary_syndicate : obj_docking_port_st
     // tg: code/modules/shuttle/stationary_port/port_types.dm:24
     public obj_docking_port_stationary_syndicate()
     {
-        name = "near the station";
+        name = Tt.obj_docking_port_stationary_syndicate.Text;
         dheight = 1;
         dwidth = 12;
         height = 17;
@@ -805,7 +806,7 @@ public partial class obj_docking_port_stationary_syndicate_northwest : obj_docki
     // tg: code/modules/shuttle/stationary_port/port_types.dm:32
     public obj_docking_port_stationary_syndicate_northwest()
     {
-        name = "northwest of station";
+        name = Tt.obj_docking_port_stationary_syndicate_northwest.Text;
         shuttle_id = "syndicate_nw";
     }
 }
@@ -817,7 +818,7 @@ public partial class obj_docking_port_stationary_syndicate_northeast : obj_docki
     // tg: code/modules/shuttle/stationary_port/port_types.dm:36
     public obj_docking_port_stationary_syndicate_northeast()
     {
-        name = "northeast of station";
+        name = Tt.obj_docking_port_stationary_syndicate_northeast.Text;
         shuttle_id = "syndicate_ne";
     }
 }
@@ -833,7 +834,7 @@ public partial class obj_docking_port_stationary_transit
     // tg: code/modules/shuttle/stationary_port/port_types.dm:40
     public obj_docking_port_stationary_transit()
     {
-        name = "In Transit";
+        name = Tt.obj_docking_port_stationary_transit.Text;
         override_can_dock_checks = 1;
     }
 }
@@ -852,7 +853,7 @@ public partial class obj_docking_port_stationary_picked_whiteship : obj_docking_
     // tg: code/modules/shuttle/stationary_port/port_types.dm:80
     public obj_docking_port_stationary_picked_whiteship()
     {
-        name = "Deep Space";
+        name = Tt.obj_docking_port_stationary_picked_whiteship.Text;
         shuttle_id = "whiteship_away";
         height = 45;
         width = 45;
@@ -880,8 +881,8 @@ public partial class obj_tear_in_reality
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:112
     public obj_tear_in_reality()
     {
-        name = "tear in the fabric of reality";
-        desc = "This isn't right.";
+        name = Tt.obj_tear_in_reality.Text;
+        desc = Tt.obj_tear_in_reality__desc.Text;
         icon = Dm.resource("icons/effects/224x224.dmi");
         icon_state = "reality";
         pixel_x = -96;
@@ -921,7 +922,7 @@ public partial class obj_mafia_game_board
     // tg: code/modules/mafia/map_pieces.dm:12
     public obj_mafia_game_board()
     {
-        name = "Mafia Game Board";
+        name = Tt.obj_mafia_game_board.Text;
         icon = Dm.resource("icons/obj/mafia.dmi");
         icon_state = "board";
         anchored = 1;
@@ -938,7 +939,7 @@ public partial class obj_loop_spawner
     // tg: code/modules/manufactorio/machines/debug.dm:2
     public obj_loop_spawner()
     {
-        name = "testing loop spawner";
+        name = Tt.obj_loop_spawner.Text;
         icon = Dm.resource("icons/obj/machines/mining_machines.dmi");
         icon_state = "unloader";
         anchored = 1;
@@ -959,8 +960,8 @@ public partial class obj_lightning_thrower
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:105
     public obj_lightning_thrower()
     {
-        name = "overcharged SMES";
-        desc = "An overclocked SMES, bursting with power.";
+        name = Tt.obj_lightning_thrower.Text;
+        desc = Tt.obj_lightning_thrower__desc.Text;
         anchored = 1;
         density = 1;
         icon = Dm.resource("icons/obj/machines/engine/other.dmi");
@@ -982,10 +983,10 @@ public partial class obj_merge_conflict_marker : obj
     // tg: code/modules/mapping/merge_conflicts.dm:6
     public obj_merge_conflict_marker()
     {
-        name = "Merge Conflict Marker - DO NOT USE";
+        name = Tt.obj_merge_conflict_marker.Text;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
         icon_state = "merge_conflict_marker";
-        desc = "If you are seeing this in-game: someone REALLY, REALLY, REALLY fucked up. They physically mapped in a fucking Merge Conflict Marker. What the shit.";
+        desc = Tt.obj_merge_conflict_marker__desc.Text;
         plane = 6;
     }
 }
@@ -1029,8 +1030,8 @@ public partial class obj_singularity
     // tg: code/modules/power/singularity/singularity.dm:3
     public obj_singularity()
     {
-        name = "gravitational singularity";
-        desc = "A gravitational singularity.";
+        name = Tt.obj_singularity.Text;
+        desc = Tt.obj_singularity__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
         icon_state = "singularity_s1";
         anchored = 1;
@@ -1055,8 +1056,8 @@ public partial class obj_singularity_dark_matter
     // tg: code/modules/power/singularity/dark_matter_singularity.dm:6
     public obj_singularity_dark_matter()
     {
-        name = "dark matter singularity";
-        desc = "<i>\"It is both beautiful and horrifying, a cosmic paradox that defies all logic. I can't take my eyes off it, even though I know it could devour us all in an instant.\"</i><br>- Chief Engineer Tenshin Nakamura";
+        name = Tt.obj_singularity_dark_matter.Text;
+        desc = Tt.obj_singularity_dark_matter__desc.Text;
         ghost_notification_message = "IT'S HERE";
         icon_state = "dark_matter_s1";
         singularity_icon_variant = "dark_matter";
@@ -1117,8 +1118,8 @@ public partial class obj_narsie
     // tg: code/modules/power/singularity/narsie.dm:12
     public obj_narsie()
     {
-        name = "Nar'Sie";
-        desc = "Your mind begins to bubble and ooze as it tries to comprehend what it sees.";
+        name = Tt.obj_narsie.Text;
+        desc = Tt.obj_narsie__desc.Text;
         icon = Dm.resource("icons/obj/antags/cult/narsie.dmi");
         icon_state = "narsie";
         anchored = 1;
@@ -1156,8 +1157,8 @@ public partial class obj_reality_tear
     // tg: code/modules/power/singularity/reality_tear.dm:5
     public obj_reality_tear()
     {
-        name = "tear in the fabric of reality";
-        desc = "As you gaze into the abyss, the only thing you can think is... \"Should I really be this close to it?\"";
+        name = Tt.obj_reality_tear.Text;
+        desc = Tt.obj_reality_tear__desc.Text;
         anchored = 1;
         appearance_flags = 1;
         density = 1;
@@ -1181,8 +1182,8 @@ public partial class obj_reality_tear_temporary
     // tg: code/modules/power/singularity/reality_tear.dm:61
     public obj_reality_tear_temporary()
     {
-        name = "puncture in the fabric of reality";
-        desc = "Count your lucky stars that this wasn't anywhere near you.";
+        name = Tt.obj_reality_tear_temporary.Text;
+        desc = Tt.obj_reality_tear_temporary__desc.Text;
         singularity_consume_range = 2;
         singularity_grav_pull = 3;
         collapse_spawn_time = 20;
@@ -1200,8 +1201,8 @@ public partial class obj_crystal_mass
     // tg: code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:2
     public obj_crystal_mass()
     {
-        name = "crystal mass";
-        desc = "You see this massive crystal mass looming towards you, cracking and screeching at every seemingly random movement.";
+        name = Tt.obj_crystal_mass.Text;
+        desc = Tt.obj_crystal_mass__desc.Text;
         icon = Dm.resource("icons/turf/walls.dmi");
         icon_state = "crystal_cascade_1";
         layer = 1;
@@ -1231,8 +1232,8 @@ public partial class obj_cascade_portal
     // tg: code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:110
     public obj_cascade_portal()
     {
-        name = "Bluespace Rift";
-        desc = "Your mind begins to spin as it tries to comprehend what it sees.";
+        name = Tt.obj_cascade_portal.Text;
+        desc = Tt.obj_cascade_portal__desc.Text;
         icon = Dm.resource("icons/effects/224x224.dmi");
         icon_state = "reality";
         anchored = 1;
@@ -1265,8 +1266,8 @@ public partial class obj_energy_ball
     // tg: code/modules/power/tesla/energy_ball.dm:15
     public obj_energy_ball()
     {
-        name = "energy ball";
-        desc = "An energy ball.";
+        name = Tt.obj_energy_ball.Text;
+        desc = Tt.obj_energy_ball__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/energy_ball.dmi");
         icon_state = "energy_ball";
         anchored = 1;
@@ -1302,7 +1303,7 @@ public partial class obj_golfcart_rear
     // tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:8
     public obj_golfcart_rear()
     {
-        name = "golf cart bed";
+        name = Tt.obj_golfcart_rear.Text;
         icon = Dm.resource("icons/obj/toys/golfcart_split.dmi");
         icon_state = "rear_hitbox";
         density = 1;
@@ -1323,7 +1324,7 @@ public partial class obj_durand_shield
     // tg: code/modules/vehicles/mecha/combat/durand.dm:177
     public obj_durand_shield()
     {
-        name = "defense grid";
+        name = Tt.obj_durand_shield.Text;
         icon = Dm.resource("icons/mob/effects/durand_shield.dmi");
         icon_state = "shield_null";
         pixel_z = 4;

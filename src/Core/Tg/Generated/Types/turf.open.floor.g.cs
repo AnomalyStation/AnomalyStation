@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_turf_open_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class turf_open_floor
     // tg: code/game/turfs/open/floor.dm:3
     public turf_open_floor()
     {
-        name = "floor";
+        name = Tt.turf_open_floor.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         base_icon_state = "floor";
         baseturfs = typeof(turf_open_floor_plating);
@@ -49,7 +50,7 @@ public partial class turf_open_floor_plating
     // tg: code/game/turfs/open/floor/plating.dm:7
     public turf_open_floor_plating()
     {
-        name = "plating";
+        name = Tt.turf_open_floor_plating.Text;
         icon_state = "plating";
         base_icon_state = "plating";
         overfloor_placed = 0;
@@ -129,8 +130,8 @@ public partial class turf_open_floor_plating_foam
     // tg: code/game/turfs/open/floor/plating.dm:159
     public turf_open_floor_plating_foam()
     {
-        name = "metal foam plating";
-        desc = "Thin, fragile flooring created with metal foam. Designed to be easily replacable by tiling when applied to in a combat stance.";
+        name = Tt.turf_open_floor_plating_foam.Text;
+        desc = Tt.turf_open_floor_plating_foam__desc.Text;
         icon_state = "foam_plating";
         upgradable = 0;
         attachment_holes = 0;
@@ -146,8 +147,8 @@ public partial class turf_open_floor_plating_reinforced
     // tg: code/game/turfs/open/floor/plating.dm:222
     public turf_open_floor_plating_reinforced()
     {
-        name = "reinforced plating";
-        desc = "Thick, tough flooring created with multiple layers of metal.";
+        name = Tt.turf_open_floor_plating_reinforced.Text;
+        desc = Tt.turf_open_floor_plating_reinforced__desc.Text;
         icon_state = "r_plate-0";
         thermal_conductivity = 0.025f;
         heat_capacity = 1E+31f;
@@ -176,7 +177,7 @@ public partial class turf_open_floor_plating_rcd : turf_open_floor_plating
     // tg: code/game/turfs/open/floor/plating.dm:349
     public turf_open_floor_plating_rcd()
     {
-        name = "Floor/Wall";
+        name = Tt.turf_open_floor_plating_rcd.Text;
         icon = Dm.resource("icons/hud/radial.dmi");
         icon_state = "wallfloor";
     }
@@ -236,7 +237,7 @@ public partial class turf_open_floor_plating_abductor
     // tg: code/game/turfs/open/floor/plating/misc_plating.dm:18
     public turf_open_floor_plating_abductor()
     {
-        name = "alien floor";
+        name = Tt.turf_open_floor_plating_abductor.Text;
         icon_state = "alienpod1";
         base_icon_state = "alienpod1";
         tiled_turf = 0;
@@ -251,7 +252,7 @@ public partial class turf_open_floor_plating_abductor2
     // tg: code/game/turfs/open/floor/plating/misc_plating.dm:32
     public turf_open_floor_plating_abductor2()
     {
-        name = "alien plating";
+        name = Tt.turf_open_floor_plating_abductor2.Text;
         icon_state = "alienplating";
         base_icon_state = "alienplating";
         tiled_turf = 0;
@@ -267,8 +268,8 @@ public partial class turf_open_floor_plating_snowed : turf_open_floor_plating
     // tg: code/game/turfs/open/floor/plating/misc_plating.dm:49
     public turf_open_floor_plating_snowed()
     {
-        name = "snowed-over plating";
-        desc = "A section of heated plating, helps keep the snow from stacking up too high.";
+        name = Tt.turf_open_floor_plating_snowed.Text;
+        desc = Tt.turf_open_floor_plating_snowed__desc.Text;
         icon = Dm.resource("icons/turf/snow.dmi");
         icon_state = "snowplating";
         base_icon_state = "snowplating";
@@ -401,7 +402,7 @@ public partial class turf_open_floor_plating_elevatorshaft : turf_open_floor_pla
     // tg: code/game/turfs/open/floor/plating/misc_plating.dm:105
     public turf_open_floor_plating_elevatorshaft()
     {
-        name = "elevator shaft";
+        name = Tt.turf_open_floor_plating_elevatorshaft.Text;
         icon_state = "elevatorshaft";
         base_icon_state = "elevatorshaft";
     }
@@ -436,7 +437,7 @@ public partial class turf_open_floor_material
     // tg: code/game/turfs/open/floor.dm:374
     public turf_open_floor_material()
     {
-        name = "floor";
+        name = Tt.turf_open_floor_material.Text;
         icon_state = "materialfloor";
         material_flags = 15;
         floor_tile = typeof(obj_item_stack_tile_material);
@@ -450,7 +451,7 @@ public partial class turf_open_floor_material_meat
     // tg: code/game/turfs/open/floor/misc_floor.dm:351
     public turf_open_floor_material_meat()
     {
-        name = "living floor";
+        name = Tt.turf_open_floor_material_meat.Text;
         icon_state = "grey";
         baseturfs = typeof(turf_open_misc_asteroid);
         material_flags = 11;
@@ -481,8 +482,8 @@ public partial class turf_open_floor_catwalk_floor
     {
         icon = Dm.resource("icons/turf/floors/catwalk_plating.dmi");
         icon_state = "maint_above";
-        name = "catwalk floor";
-        desc = "Flooring that shows its contents underneath. Engineers love it!";
+        name = Tt.turf_open_floor_catwalk_floor.Text;
+        desc = Tt.turf_open_floor_catwalk_floor__desc.Text;
         baseturfs = typeof(turf_open_floor_plating);
         floor_tile = typeof(obj_item_stack_tile_catwalk_tile);
         layer = 10013;
@@ -500,7 +501,7 @@ public partial class turf_open_floor_catwalk_floor_iron : turf_open_floor_catwal
     // tg: code/game/turfs/open/floor/catwalk_plating.dm:69
     public turf_open_floor_catwalk_floor_iron()
     {
-        name = "iron plated catwalk floor";
+        name = Tt.turf_open_floor_catwalk_floor_iron.Text;
         icon_state = "iron_above";
         floor_tile = typeof(obj_item_stack_tile_catwalk_tile_iron);
         catwalk_type = "iron";
@@ -525,7 +526,7 @@ public partial class turf_open_floor_catwalk_floor_iron_white : turf_open_floor_
     // tg: code/game/turfs/open/floor/catwalk_plating.dm:75
     public turf_open_floor_catwalk_floor_iron_white()
     {
-        name = "white plated catwalk floor";
+        name = Tt.turf_open_floor_catwalk_floor_iron_white.Text;
         icon_state = "whiteiron_above";
         floor_tile = typeof(obj_item_stack_tile_catwalk_tile_iron_white);
         catwalk_type = "whiteiron";
@@ -550,7 +551,7 @@ public partial class turf_open_floor_catwalk_floor_iron_dark : turf_open_floor_c
     // tg: code/game/turfs/open/floor/catwalk_plating.dm:81
     public turf_open_floor_catwalk_floor_iron_dark()
     {
-        name = "dark plated catwalk floor";
+        name = Tt.turf_open_floor_catwalk_floor_iron_dark.Text;
         icon_state = "darkiron_above";
         floor_tile = typeof(obj_item_stack_tile_catwalk_tile_iron_dark);
         catwalk_type = "darkiron";
@@ -586,7 +587,7 @@ public partial class turf_open_floor_catwalk_floor_titanium : turf_open_floor_ca
     // tg: code/game/turfs/open/floor/catwalk_plating.dm:87
     public turf_open_floor_catwalk_floor_titanium()
     {
-        name = "titanium plated catwalk floor";
+        name = Tt.turf_open_floor_catwalk_floor_titanium.Text;
         icon_state = "titanium_above";
         floor_tile = typeof(obj_item_stack_tile_catwalk_tile_titanium);
         catwalk_type = "titanium";
@@ -612,7 +613,7 @@ public partial class turf_open_floor_catwalk_floor_iron_smooth : turf_open_floor
     // tg: code/game/turfs/open/floor/catwalk_plating.dm:94
     public turf_open_floor_catwalk_floor_iron_smooth()
     {
-        name = "smooth plated catwalk floor";
+        name = Tt.turf_open_floor_catwalk_floor_iron_smooth.Text;
         icon_state = "smoothiron_above";
         floor_tile = typeof(obj_item_stack_tile_catwalk_tile_iron_smooth);
         catwalk_type = "smoothiron";
@@ -654,8 +655,8 @@ public partial class turf_open_floor_concrete
     // tg: code/game/turfs/open/floor/concrete_floor.dm:2
     public turf_open_floor_concrete()
     {
-        name = "concrete floor";
-        desc = "Cold, bare concrete flooring.";
+        name = Tt.turf_open_floor_concrete.Text;
+        desc = Tt.turf_open_floor_concrete__desc.Text;
         icon = Dm.resource("icons/turf/floors/concrete.dmi");
         damaged_dmi = Dm.resource("icons/turf/floors/concrete.dmi");
         icon_state = "conc_smooth_1";
@@ -744,8 +745,8 @@ public partial class turf_open_floor_concrete_reinforced : turf_open_floor_concr
     // tg: code/game/turfs/open/floor/concrete_floor.dm:168
     public turf_open_floor_concrete_reinforced()
     {
-        name = "hexacrete floor";
-        desc = "Reinforced hexacrete tiling.";
+        name = Tt.turf_open_floor_concrete_reinforced.Text;
+        desc = Tt.turf_open_floor_concrete_reinforced__desc.Text;
         icon = Dm.resource("icons/turf/floors/hexacrete.dmi");
         icon_state = "hexacrete-0";
         base_icon_state = "hexacrete";
@@ -773,8 +774,8 @@ public partial class turf_open_floor_concrete_pavement : turf_open_floor_concret
     // tg: code/game/turfs/open/floor/concrete_floor.dm:184
     public turf_open_floor_concrete_pavement()
     {
-        name = "strip of pavement";
-        desc = "Hot, coarse pavement. Preferred for roadways, as vehicles are generally quieter driven on this than on traditional concrete.";
+        name = Tt.turf_open_floor_concrete_pavement.Text;
+        desc = Tt.turf_open_floor_concrete_pavement__desc.Text;
         icon_state = "pavement_1";
         base_icon_state = "pavement";
         slowdown = -0.2f;
@@ -795,7 +796,7 @@ public partial class turf_open_floor_wood
     // tg: code/game/turfs/open/floor/fancy_floor.dm:12
     public turf_open_floor_wood()
     {
-        desc = "Stylish wood.";
+        desc = Tt.turf_open_floor_wood__desc.Text;
         icon_state = "wood";
         floor_tile = typeof(obj_item_stack_tile_wood);
         footstep = "wood";
@@ -905,7 +906,7 @@ public partial class turf_open_floor_bamboo
     // tg: code/game/turfs/open/floor/fancy_floor.dm:102
     public turf_open_floor_bamboo()
     {
-        desc = "A bamboo mat with a decorative trim.";
+        desc = Tt.turf_open_floor_bamboo__desc.Text;
         icon = Dm.resource("icons/turf/floors/bamboo_mat.dmi");
         icon_state = "mat-0";
         base_icon_state = "mat";
@@ -928,7 +929,7 @@ public partial class turf_open_floor_bamboo_planks : turf_open_floor_bamboo
     // tg: code/game/turfs/open/floor/fancy_floor.dm:120
     public turf_open_floor_bamboo_planks()
     {
-        desc = "A floor tile made from cut bamboo pieces.";
+        desc = Tt.turf_open_floor_bamboo_planks__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "bamboo";
         floor_tile = typeof(obj_item_stack_tile_bamboo_planks);
@@ -943,7 +944,7 @@ public partial class turf_open_floor_bamboo_tatami
     // tg: code/game/turfs/open/floor/fancy_floor.dm:127
     public turf_open_floor_bamboo_tatami()
     {
-        desc = "A traditional Japanese floor mat.";
+        desc = Tt.turf_open_floor_bamboo_tatami__desc.Text;
         icon = Dm.resource("icons/turf/floors/floor_variations.dmi");
         icon_state = "bamboo-green";
         floor_tile = typeof(obj_item_stack_tile_bamboo_tatami);
@@ -984,8 +985,8 @@ public partial class turf_open_floor_grass
     // tg: code/game/turfs/open/floor/fancy_floor.dm:148
     public turf_open_floor_grass()
     {
-        name = "grass patch";
-        desc = "You can't tell if this is real grass or just cheap plastic imitation.";
+        name = Tt.turf_open_floor_grass.Text;
+        desc = Tt.turf_open_floor_grass__desc.Text;
         icon_state = "grass";
         floor_tile = typeof(obj_item_stack_tile_grass);
         flags_1 = 0;
@@ -1021,8 +1022,8 @@ public partial class turf_open_floor_grass_lavaland
     // tg: code/game/turfs/open/floor/fancy_floor.dm:182
     public turf_open_floor_grass_lavaland()
     {
-        name = "dead grass patch";
-        desc = "It turns out grass doesn't grow very well in hell.";
+        name = Tt.turf_open_floor_grass_lavaland.Text;
+        desc = Tt.turf_open_floor_grass_lavaland__desc.Text;
         icon_state = "sand";
         broken = 1;
         initial_gas_mix = "LAVALAND_ATMOS";
@@ -1037,8 +1038,8 @@ public partial class turf_open_floor_grass_fairy
     // tg: code/game/turfs/open/floor/fancy_floor.dm:193
     public turf_open_floor_grass_fairy()
     {
-        name = "fairygrass patch";
-        desc = "Something about this grass makes you want to frolic. Or get high.";
+        name = Tt.turf_open_floor_grass_fairy.Text;
+        desc = Tt.turf_open_floor_grass_fairy__desc.Text;
         icon_state = "fairygrass";
         floor_tile = typeof(obj_item_stack_tile_fairygrass);
         light_range = 2;
@@ -1054,8 +1055,8 @@ public partial class turf_open_floor_hay : turf_open_floor
     // tg: code/game/turfs/open/floor/fancy_floor.dm:205
     public turf_open_floor_hay()
     {
-        name = "hay";
-        desc = "HOW hungry?";
+        name = Tt.turf_open_floor_hay.Text;
+        desc = Tt.turf_open_floor_hay__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "hay";
         base_icon_state = "hay";
@@ -1079,10 +1080,10 @@ public partial class turf_open_floor_fake_snow
     public turf_open_floor_fake_snow()
     {
         gender = "plural";
-        name = "snow";
+        name = Tt.turf_open_floor_fake_snow.Text;
         icon = Dm.resource("icons/turf/snow.dmi");
         damaged_dmi = Dm.resource("icons/turf/snow.dmi");
-        desc = "Looks cold.";
+        desc = Tt.turf_open_floor_fake_snow__desc.Text;
         icon_state = "snow";
         flags_1 = 0;
         floor_tile = null;
@@ -1106,8 +1107,8 @@ public partial class turf_open_floor_fakebasalt
     // tg: code/game/turfs/open/floor/fancy_floor.dm:255
     public turf_open_floor_fakebasalt()
     {
-        name = "aesthetic volcanic flooring";
-        desc = "Safely recreated turf for your hellplanet-scaping.";
+        name = Tt.turf_open_floor_fakebasalt.Text;
+        desc = Tt.turf_open_floor_fakebasalt__desc.Text;
         icon = Dm.resource("icons/turf/floors.dmi");
         icon_state = "basalt";
         floor_tile = typeof(obj_item_stack_tile_basalt);
@@ -1128,8 +1129,8 @@ public partial class turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:280
     public turf_open_floor_carpet()
     {
-        name = "carpet";
-        desc = "Soft velvet carpeting. Feels good between your toes.";
+        name = Tt.turf_open_floor_carpet.Text;
+        desc = Tt.turf_open_floor_carpet__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet.dmi");
         icon_state = "carpet-255";
         base_icon_state = "carpet";
@@ -1447,7 +1448,7 @@ public partial class turf_open_floor_carpet_executive : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:405
     public turf_open_floor_carpet_executive()
     {
-        name = "executive carpet";
+        name = Tt.turf_open_floor_carpet_executive.Text;
         icon = Dm.resource("icons/turf/floors/carpet_executive.dmi");
         icon_state = "executive_carpet-255";
         base_icon_state = "executive_carpet";
@@ -1464,7 +1465,7 @@ public partial class turf_open_floor_carpet_stellar : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:414
     public turf_open_floor_carpet_stellar()
     {
-        name = "stellar carpet";
+        name = Tt.turf_open_floor_carpet_stellar.Text;
         icon = Dm.resource("icons/turf/floors/carpet_stellar.dmi");
         icon_state = "stellar_carpet-255";
         base_icon_state = "stellar_carpet";
@@ -1481,7 +1482,7 @@ public partial class turf_open_floor_carpet_donk : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:423
     public turf_open_floor_carpet_donk()
     {
-        name = "Donk Co. carpet";
+        name = Tt.turf_open_floor_carpet_donk.Text;
         icon = Dm.resource("icons/turf/floors/carpet_donk.dmi");
         icon_state = "donk_carpet-255";
         base_icon_state = "donk_carpet";
@@ -1498,8 +1499,8 @@ public partial class turf_open_floor_carpet_bear : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:432
     public turf_open_floor_carpet_bear()
     {
-        name = "bear fur carpet";
-        desc = "Bear fur stretched out into a carpet for you to walk on.";
+        name = Tt.turf_open_floor_carpet_bear.Text;
+        desc = Tt.turf_open_floor_carpet_bear__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_bear.dmi");
         icon_state = "carpet_bear-255";
         base_icon_state = "carpet_bear";
@@ -1514,8 +1515,8 @@ public partial class turf_open_floor_carpet_polar_bear : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:440
     public turf_open_floor_carpet_polar_bear()
     {
-        name = "polar bear fur carpet";
-        desc = "Polar bear fur stretched out into a carpet for you to walk on.";
+        name = Tt.turf_open_floor_carpet_polar_bear.Text;
+        desc = Tt.turf_open_floor_carpet_polar_bear__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_bearpolar.dmi");
         icon_state = "carpet_bearpolar-255";
         base_icon_state = "carpet_bearpolar";
@@ -1530,8 +1531,8 @@ public partial class turf_open_floor_carpet_moth : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:448
     public turf_open_floor_carpet_moth()
     {
-        name = "moth carpet";
-        desc = "Moth fur stretched out into a carpet for you to walk on.";
+        name = Tt.turf_open_floor_carpet_moth.Text;
+        desc = Tt.turf_open_floor_carpet_moth__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_moth.dmi");
         icon_state = "carpet_moth-255";
         base_icon_state = "carpet_moth";
@@ -1546,8 +1547,8 @@ public partial class turf_open_floor_carpet_goliath : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:456
     public turf_open_floor_carpet_goliath()
     {
-        name = "goliath hide carpet";
-        desc = "Goliath hide plates woven together with watcher sinew to make something aproximating a carpet.";
+        name = Tt.turf_open_floor_carpet_goliath.Text;
+        desc = Tt.turf_open_floor_carpet_goliath__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_goliath.dmi");
         icon_state = "carpet_goliath-255";
         base_icon_state = "carpet_goliath";
@@ -1562,8 +1563,8 @@ public partial class turf_open_floor_carpet_carp : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:464
     public turf_open_floor_carpet_carp()
     {
-        name = "carp scales carpet";
-        desc = "Carpet made with carp scales. A carp carpet. Carp carp carp.";
+        name = Tt.turf_open_floor_carpet_carp.Text;
+        desc = Tt.turf_open_floor_carpet_carp__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_carp.dmi");
         icon_state = "carpet_carp-255";
         base_icon_state = "carpet_carp";
@@ -1578,8 +1579,8 @@ public partial class turf_open_floor_carpet_lizard : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:472
     public turf_open_floor_carpet_lizard()
     {
-        name = "lizard scales";
-        desc = "Carpet made with lizard scales. Lizards were most likely harmed making this.";
+        name = Tt.turf_open_floor_carpet_lizard.Text;
+        desc = Tt.turf_open_floor_carpet_lizard__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_lizard.dmi");
         icon_state = "carpet_lizard-255";
         base_icon_state = "carpet_lizard";
@@ -1594,8 +1595,8 @@ public partial class turf_open_floor_carpet_human : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:480
     public turf_open_floor_carpet_human()
     {
-        name = "human flesh carpet";
-        desc = "Carpet made from flayed human skin. Fresh and moist.";
+        name = Tt.turf_open_floor_carpet_human.Text;
+        desc = Tt.turf_open_floor_carpet_human__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_skin.dmi");
         icon_state = "carpet_skin-255";
         base_icon_state = "carpet_skin";
@@ -1626,8 +1627,8 @@ public partial class turf_open_floor_carpet_neon
     // tg: code/game/turfs/open/floor/fancy_floor.dm:558
     public turf_open_floor_carpet_neon()
     {
-        name = "neon carpet";
-        desc = "A rubbery pad inset with a phosphorescent pattern.";
+        name = Tt.turf_open_floor_carpet_neon.Text;
+        desc = Tt.turf_open_floor_carpet_neon__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet_black.dmi");
         icon_state = "carpet_black-255";
         base_icon_state = "carpet_black";
@@ -1644,7 +1645,7 @@ public partial class turf_open_floor_carpet_neon_simple : turf_open_floor_carpet
     // tg: code/game/turfs/open/floor/fancy_floor.dm:582
     public turf_open_floor_carpet_neon_simple()
     {
-        name = "simple neon carpet";
+        name = Tt.turf_open_floor_carpet_neon_simple.Text;
         icon = Dm.resource("icons/turf/floors/carpet_neon_base.dmi");
         icon_state = "base-255";
         base_icon_state = "base";
@@ -1692,8 +1693,8 @@ public partial class turf_open_floor_carpet_neon_simple_white : turf_open_floor_
     // tg: code/game/turfs/open/floor/fancy_floor.dm:603
     public turf_open_floor_carpet_neon_simple_white()
     {
-        name = "simple white neon carpet";
-        desc = "A rubbery mat with a inset pattern of white phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_white.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_white__desc.Text;
         neon_color = "#FFFFFF";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_white);
         smoothing_groups = "0,25,";
@@ -1748,8 +1749,8 @@ public partial class turf_open_floor_carpet_neon_simple_black : turf_open_floor_
     // tg: code/game/turfs/open/floor/fancy_floor.dm:621
     public turf_open_floor_carpet_neon_simple_black()
     {
-        name = "simple black neon carpet";
-        desc = "A rubbery mat with a inset pattern of black phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_black.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_black__desc.Text;
         neon_icon = Dm.resource("icons/turf/floors/carpet_neon_glow.dmi");
         neon_icon_state = "glow";
         neon_color = "#000000";
@@ -1807,8 +1808,8 @@ public partial class turf_open_floor_carpet_neon_simple_red : turf_open_floor_ca
     // tg: code/game/turfs/open/floor/fancy_floor.dm:642
     public turf_open_floor_carpet_neon_simple_red()
     {
-        name = "simple red neon carpet";
-        desc = "A rubbery mat with a inset pattern of red phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_red.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_red__desc.Text;
         neon_color = "#FF0000";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_red);
         smoothing_groups = "0,27,";
@@ -1863,8 +1864,8 @@ public partial class turf_open_floor_carpet_neon_simple_orange : turf_open_floor
     // tg: code/game/turfs/open/floor/fancy_floor.dm:660
     public turf_open_floor_carpet_neon_simple_orange()
     {
-        name = "simple orange neon carpet";
-        desc = "A rubbery mat with a inset pattern of orange phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_orange.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_orange__desc.Text;
         neon_color = "#FF9900";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_orange);
         smoothing_groups = "0,28,";
@@ -1919,8 +1920,8 @@ public partial class turf_open_floor_carpet_neon_simple_yellow : turf_open_floor
     // tg: code/game/turfs/open/floor/fancy_floor.dm:678
     public turf_open_floor_carpet_neon_simple_yellow()
     {
-        name = "simple yellow neon carpet";
-        desc = "A rubbery mat with a inset pattern of yellow phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_yellow.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_yellow__desc.Text;
         neon_color = "#FFFF00";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_yellow);
         smoothing_groups = "0,29,";
@@ -1975,8 +1976,8 @@ public partial class turf_open_floor_carpet_neon_simple_lime : turf_open_floor_c
     // tg: code/game/turfs/open/floor/fancy_floor.dm:696
     public turf_open_floor_carpet_neon_simple_lime()
     {
-        name = "simple lime neon carpet";
-        desc = "A rubbery mat with a inset pattern of lime phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_lime.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_lime__desc.Text;
         neon_color = "#32CD32";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_lime);
         smoothing_groups = "0,30,";
@@ -2031,8 +2032,8 @@ public partial class turf_open_floor_carpet_neon_simple_green : turf_open_floor_
     // tg: code/game/turfs/open/floor/fancy_floor.dm:714
     public turf_open_floor_carpet_neon_simple_green()
     {
-        name = "simple green neon carpet";
-        desc = "A rubbery mat with a inset pattern of green phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_green.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_green__desc.Text;
         neon_color = "#008000";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_green);
         smoothing_groups = "0,31,";
@@ -2087,8 +2088,8 @@ public partial class turf_open_floor_carpet_neon_simple_teal : turf_open_floor_c
     // tg: code/game/turfs/open/floor/fancy_floor.dm:732
     public turf_open_floor_carpet_neon_simple_teal()
     {
-        name = "simple teal neon carpet";
-        desc = "A rubbery mat with a inset pattern of teal phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_teal.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_teal__desc.Text;
         neon_color = "#008080";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_teal);
         smoothing_groups = "0,32,";
@@ -2143,8 +2144,8 @@ public partial class turf_open_floor_carpet_neon_simple_cyan : turf_open_floor_c
     // tg: code/game/turfs/open/floor/fancy_floor.dm:750
     public turf_open_floor_carpet_neon_simple_cyan()
     {
-        name = "simple cyan neon carpet";
-        desc = "A rubbery mat with a inset pattern of cyan phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_cyan.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_cyan__desc.Text;
         neon_color = "#00FFFF";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_cyan);
         smoothing_groups = "0,33,";
@@ -2199,8 +2200,8 @@ public partial class turf_open_floor_carpet_neon_simple_blue : turf_open_floor_c
     // tg: code/game/turfs/open/floor/fancy_floor.dm:768
     public turf_open_floor_carpet_neon_simple_blue()
     {
-        name = "simple blue neon carpet";
-        desc = "A rubbery mat with a inset pattern of blue phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_blue.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_blue__desc.Text;
         neon_color = "#0000FF";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_blue);
         smoothing_groups = "0,34,";
@@ -2255,8 +2256,8 @@ public partial class turf_open_floor_carpet_neon_simple_purple : turf_open_floor
     // tg: code/game/turfs/open/floor/fancy_floor.dm:786
     public turf_open_floor_carpet_neon_simple_purple()
     {
-        name = "simple purple neon carpet";
-        desc = "A rubbery mat with a inset pattern of purple phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_purple.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_purple__desc.Text;
         neon_color = "#800080";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_purple);
         smoothing_groups = "0,35,";
@@ -2311,8 +2312,8 @@ public partial class turf_open_floor_carpet_neon_simple_violet : turf_open_floor
     // tg: code/game/turfs/open/floor/fancy_floor.dm:804
     public turf_open_floor_carpet_neon_simple_violet()
     {
-        name = "simple violet neon carpet";
-        desc = "A rubbery mat with a inset pattern of violet phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_violet.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_violet__desc.Text;
         neon_color = "#B900F7";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_violet);
         smoothing_groups = "0,36,";
@@ -2367,8 +2368,8 @@ public partial class turf_open_floor_carpet_neon_simple_pink : turf_open_floor_c
     // tg: code/game/turfs/open/floor/fancy_floor.dm:822
     public turf_open_floor_carpet_neon_simple_pink()
     {
-        name = "simple pink neon carpet";
-        desc = "A rubbery mat with a inset pattern of pink phosphorescent dye.";
+        name = Tt.turf_open_floor_carpet_neon_simple_pink.Text;
+        desc = Tt.turf_open_floor_carpet_neon_simple_pink__desc.Text;
         neon_color = "#FF3CC8";
         floor_tile = typeof(obj_item_stack_tile_carpet_neon_simple_pink);
         smoothing_groups = "0,37,";
@@ -2445,8 +2446,8 @@ public partial class turf_open_floor_emissive_test
     // tg: code/game/turfs/open/floor/fancy_floor.dm:540
     public turf_open_floor_emissive_test()
     {
-        name = "emissive test floor";
-        desc = "A glow-in-the-dark floor used to test emissive turfs.";
+        name = Tt.turf_open_floor_emissive_test.Text;
+        desc = Tt.turf_open_floor_emissive_test__desc.Text;
         floor_tile = typeof(obj_item_stack_tile_emissive_test);
     }
 }
@@ -2471,7 +2472,7 @@ public partial class turf_open_floor_fakepit
     // tg: code/game/turfs/open/floor/fancy_floor.dm:930
     public turf_open_floor_fakepit()
     {
-        desc = "A clever illusion designed to look like a bottomless pit.";
+        desc = Tt.turf_open_floor_fakepit__desc.Text;
         icon = Dm.resource("icons/turf/floors/chasms.dmi");
         icon_state = "chasms-0";
         floor_tile = typeof(obj_item_stack_tile_fakepit);
@@ -2490,7 +2491,7 @@ public partial class turf_open_floor_fakeice : turf_open_floor
     // tg: code/game/turfs/open/floor/fancy_floor.dm:946
     public turf_open_floor_fakeice()
     {
-        desc = "Is it marble, polished to a mirror finish? Or just really, really grippy ice?";
+        desc = Tt.turf_open_floor_fakeice__desc.Text;
         icon = Dm.resource("icons/turf/floors/ice_turf.dmi");
         icon_state = "ice_turf-0";
         base_icon_state = "ice_turf-0";
@@ -2504,7 +2505,7 @@ public partial class turf_open_floor_fakeice_slippery
     // tg: code/game/turfs/open/floor/fancy_floor.dm:952
     public turf_open_floor_fakeice_slippery()
     {
-        desc = "Somehow, it is not melting under these conditions. Must be some very thick ice. Just as slippery too.";
+        desc = Tt.turf_open_floor_fakeice_slippery__desc.Text;
     }
 }
 
@@ -2536,8 +2537,8 @@ public partial class turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:2
     public turf_open_floor_glass()
     {
-        name = "glass floor";
-        desc = "Don't jump on it, or do, I'm not your mom.";
+        name = Tt.turf_open_floor_glass.Text;
+        desc = Tt.turf_open_floor_glass__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass.dmi");
         icon_state = "glass-0";
         base_icon_state = "glass";
@@ -2583,8 +2584,8 @@ public partial class turf_open_floor_glass_reinforced : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:69
     public turf_open_floor_glass_reinforced()
     {
-        name = "reinforced glass floor";
-        desc = "Do jump on it, it can take it.";
+        name = Tt.turf_open_floor_glass_reinforced.Text;
+        desc = Tt.turf_open_floor_glass_reinforced__desc.Text;
         icon = Dm.resource("icons/turf/floors/reinf_glass.dmi");
         icon_state = "reinf_glass-0";
         base_icon_state = "reinf_glass";
@@ -2633,8 +2634,8 @@ public partial class turf_open_floor_glass_reinforced_plasma : turf_open_floor_g
     // tg: code/game/turfs/open/floor/glass.dm:103
     public turf_open_floor_glass_reinforced_plasma()
     {
-        name = "reinforced plasma glass floor";
-        desc = "Do jump on it, jump on it while in a mecha, it can take it.";
+        name = Tt.turf_open_floor_glass_reinforced_plasma.Text;
+        desc = Tt.turf_open_floor_glass_reinforced_plasma__desc.Text;
         icon = Dm.resource("icons/turf/floors/reinf_plasma_glass.dmi");
         icon_state = "reinf_plasma_glass-0";
         base_icon_state = "reinf_plasma_glass";
@@ -2673,8 +2674,8 @@ public partial class turf_open_floor_glass_reinforced_tram
     // tg: code/modules/transport/tram/tram_floors.dm:178
     public turf_open_floor_glass_reinforced_tram()
     {
-        name = "tram bridge";
-        desc = "It shakes a bit when you step, but lets you cross between sides quickly!";
+        name = Tt.turf_open_floor_glass_reinforced_tram.Text;
+        desc = Tt.turf_open_floor_glass_reinforced_tram__desc.Text;
     }
 }
 
@@ -2685,8 +2686,8 @@ public partial class turf_open_floor_glass_plasma : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:87
     public turf_open_floor_glass_plasma()
     {
-        name = "plasma glass floor";
-        desc = "Studies by the Nanotrasen Materials Safety Division have not yet determined if this is safe to jump on, do so at your own risk.";
+        name = Tt.turf_open_floor_glass_plasma.Text;
+        desc = Tt.turf_open_floor_glass_plasma__desc.Text;
         icon = Dm.resource("icons/turf/floors/plasma_glass.dmi");
         icon_state = "plasma_glass-0";
         base_icon_state = "plasma_glass";
@@ -2725,8 +2726,8 @@ public partial class turf_open_floor_glass_bronze : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:119
     public turf_open_floor_glass_bronze()
     {
-        name = "bronze glass floor";
-        desc = "Do jump on it, there's no rat'var cultists around to give you smack for it.";
+        name = Tt.turf_open_floor_glass_bronze.Text;
+        desc = Tt.turf_open_floor_glass_bronze__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_bronze.dmi");
         icon_state = "glass_bronze-0";
         base_icon_state = "glass_bronze";
@@ -2743,8 +2744,8 @@ public partial class turf_open_floor_glass_cult : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:129
     public turf_open_floor_glass_cult()
     {
-        name = "cult glass floor";
-        desc = "If you jump on it, there's no guarantee you won't fall into some kinf of nightmare dimension.";
+        name = Tt.turf_open_floor_glass_cult.Text;
+        desc = Tt.turf_open_floor_glass_cult__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_runic.dmi");
         icon_state = "glass_runic-0";
         base_icon_state = "glass_runic";
@@ -2761,8 +2762,8 @@ public partial class turf_open_floor_glass_titatanium : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:139
     public turf_open_floor_glass_titatanium()
     {
-        name = "titatanium glass floor";
-        desc = "Do jump on it, it can take it.";
+        name = Tt.turf_open_floor_glass_titatanium.Text;
+        desc = Tt.turf_open_floor_glass_titatanium__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_titanium.dmi");
         icon_state = "glass_titanium-0";
         base_icon_state = "glass_titanium";
@@ -2779,8 +2780,8 @@ public partial class turf_open_floor_glass_plastitatanium : turf_open_floor_glas
     // tg: code/game/turfs/open/floor/glass.dm:149
     public turf_open_floor_glass_plastitatanium()
     {
-        name = "plastitatanium glass floor";
-        desc = "Do jump on it, it can take it.";
+        name = Tt.turf_open_floor_glass_plastitatanium.Text;
+        desc = Tt.turf_open_floor_glass_plastitatanium__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_plastitanium.dmi");
         icon_state = "glass_plastitanium-0";
         base_icon_state = "glass_plastitanium";
@@ -2797,8 +2798,8 @@ public partial class turf_open_floor_glass_stained_red : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:159
     public turf_open_floor_glass_stained_red()
     {
-        name = "red stained glass floor";
-        desc = "Glass floor, stained red. Not with blood, hopefuly.";
+        name = Tt.turf_open_floor_glass_stained_red.Text;
+        desc = Tt.turf_open_floor_glass_stained_red__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_red.dmi");
         icon_state = "glass_stained_red-0";
         base_icon_state = "glass_stained_red";
@@ -2814,8 +2815,8 @@ public partial class turf_open_floor_glass_stained_orange : turf_open_floor_glas
     // tg: code/game/turfs/open/floor/glass.dm:168
     public turf_open_floor_glass_stained_orange()
     {
-        name = "orange stained glass floor";
-        desc = "Glass floor, stained orange. Somebody spilled their orange juice?";
+        name = Tt.turf_open_floor_glass_stained_orange.Text;
+        desc = Tt.turf_open_floor_glass_stained_orange__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_orange.dmi");
         icon_state = "glass_stained_orange-0";
         base_icon_state = "glass_stained_orange";
@@ -2831,8 +2832,8 @@ public partial class turf_open_floor_glass_stained_yellow : turf_open_floor_glas
     // tg: code/game/turfs/open/floor/glass.dm:177
     public turf_open_floor_glass_stained_yellow()
     {
-        name = "yellow stained glass floor";
-        desc = "Glass floor, stained yellow. Probably by some mellow fellow.";
+        name = Tt.turf_open_floor_glass_stained_yellow.Text;
+        desc = Tt.turf_open_floor_glass_stained_yellow__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_yellow.dmi");
         icon_state = "glass_stained_yellow-0";
         base_icon_state = "glass_stained_yellow";
@@ -2848,8 +2849,8 @@ public partial class turf_open_floor_glass_stained_green : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:186
     public turf_open_floor_glass_stained_green()
     {
-        name = "green stained glass floor";
-        desc = "Glass floor, stained green. That's what you get when putting liquid uranium at the edge of your table.";
+        name = Tt.turf_open_floor_glass_stained_green.Text;
+        desc = Tt.turf_open_floor_glass_stained_green__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_green.dmi");
         icon_state = "glass_stained_green-0";
         base_icon_state = "glass_stained_green";
@@ -2865,8 +2866,8 @@ public partial class turf_open_floor_glass_stained_blue : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:195
     public turf_open_floor_glass_stained_blue()
     {
-        name = "blue stained glass floor";
-        desc = "Glass floor, stained blue. With tears of someone feeling blue, obviously.";
+        name = Tt.turf_open_floor_glass_stained_blue.Text;
+        desc = Tt.turf_open_floor_glass_stained_blue__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_blue.dmi");
         icon_state = "glass_stained_blue-0";
         base_icon_state = "glass_stained_blue";
@@ -2882,8 +2883,8 @@ public partial class turf_open_floor_glass_stained_purple : turf_open_floor_glas
     // tg: code/game/turfs/open/floor/glass.dm:204
     public turf_open_floor_glass_stained_purple()
     {
-        name = "purple stained glass floor";
-        desc = "Glass floor, stained purple. It tastes purple, too.";
+        name = Tt.turf_open_floor_glass_stained_purple.Text;
+        desc = Tt.turf_open_floor_glass_stained_purple__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_purple.dmi");
         icon_state = "glass_stained_purple-0";
         base_icon_state = "glass_stained_purple";
@@ -2899,8 +2900,8 @@ public partial class turf_open_floor_glass_stained_white : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:213
     public turf_open_floor_glass_stained_white()
     {
-        name = "white stained glass floor";
-        desc = "Glass floor, stained white. Or perhaps it was bleached?";
+        name = Tt.turf_open_floor_glass_stained_white.Text;
+        desc = Tt.turf_open_floor_glass_stained_white__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_white.dmi");
         icon_state = "glass_stained_white-0";
         base_icon_state = "glass_stained_white";
@@ -2916,8 +2917,8 @@ public partial class turf_open_floor_glass_stained_black : turf_open_floor_glass
     // tg: code/game/turfs/open/floor/glass.dm:222
     public turf_open_floor_glass_stained_black()
     {
-        name = "black stained glass floor";
-        desc = "Glass floor, stained black. A space squid inked it.";
+        name = Tt.turf_open_floor_glass_stained_black.Text;
+        desc = Tt.turf_open_floor_glass_stained_black__desc.Text;
         icon = Dm.resource("icons/turf/floors/glass_stained_black.dmi");
         icon_state = "glass_stained_black-0";
         base_icon_state = "glass_stained_black";
@@ -2935,8 +2936,8 @@ public partial class turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:3
     public turf_open_floor_engine()
     {
-        name = "reinforced floor";
-        desc = "Extremely sturdy.";
+        name = Tt.turf_open_floor_engine.Text;
+        desc = Tt.turf_open_floor_engine__desc.Text;
         icon_state = "engine";
         holodeck_compatible = 1;
         thermal_conductivity = 0.01f;
@@ -2959,8 +2960,8 @@ public partial class turf_open_floor_engine_hull : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/hull.dm:3
     public turf_open_floor_engine_hull()
     {
-        name = "exterior hull plating";
-        desc = "Sturdy exterior hull plating that separates you from the uncaring vacuum of space.";
+        name = Tt.turf_open_floor_engine_hull.Text;
+        desc = Tt.turf_open_floor_engine_hull__desc.Text;
         icon_state = "regular_hull";
         initial_gas_mix = "TEMP=2.7";
         temperature = 2.7f;
@@ -2974,8 +2975,8 @@ public partial class turf_open_floor_engine_hull_air : turf_open_floor_engine_hu
     // tg: code/game/turfs/open/floor/hull.dm:10
     public turf_open_floor_engine_hull_air()
     {
-        name = "interior hull plating";
-        desc = "Sturdy interior hull plating that separates you from the floor below.";
+        name = Tt.turf_open_floor_engine_hull_air.Text;
+        desc = Tt.turf_open_floor_engine_hull_air__desc.Text;
         initial_gas_mix = "o2=22;n2=82;TEMP=293.15";
         temperature = 293.15f;
     }
@@ -2988,7 +2989,7 @@ public partial class turf_open_floor_engine_hull_ceiling : turf_open_floor_engin
     // tg: code/game/turfs/open/floor/hull.dm:16
     public turf_open_floor_engine_hull_ceiling()
     {
-        name = "shuttle ceiling plating";
+        name = Tt.turf_open_floor_engine_hull_ceiling.Text;
     }
 }
 
@@ -2999,8 +3000,8 @@ public partial class turf_open_floor_engine_hull_reinforced : turf_open_floor_en
     // tg: code/game/turfs/open/floor/hull.dm:19
     public turf_open_floor_engine_hull_reinforced()
     {
-        name = "exterior reinforced hull plating";
-        desc = "Extremely sturdy exterior hull plating that separates you from the uncaring vacuum of space.";
+        name = Tt.turf_open_floor_engine_hull_reinforced.Text;
+        desc = Tt.turf_open_floor_engine_hull_reinforced__desc.Text;
         icon_state = "reinforced_hull";
         heat_capacity = 1E+31f;
     }
@@ -3013,8 +3014,8 @@ public partial class turf_open_floor_engine_hull_reinforced_air : turf_open_floo
     // tg: code/game/turfs/open/floor/hull.dm:25
     public turf_open_floor_engine_hull_reinforced_air()
     {
-        name = "interior reinforced hull plating";
-        desc = "Extremely sturdy interior hull plating that separates you from the floor below.";
+        name = Tt.turf_open_floor_engine_hull_reinforced_air.Text;
+        desc = Tt.turf_open_floor_engine_hull_reinforced_air__desc.Text;
         initial_gas_mix = "o2=22;n2=82;TEMP=293.15";
         temperature = 293.15f;
     }
@@ -3039,7 +3040,7 @@ public partial class turf_open_floor_engine_n2o : turf_open_floor_engine
     public turf_open_floor_engine_n2o()
     {
         article = "an";
-        name = Dm.text("\\improper N2O floor");
+        name = Tt.turf_open_floor_engine_n2o.Text;
         initial_gas_mix = "n2o=6000;TEMP=293.15";
     }
 }
@@ -3051,7 +3052,7 @@ public partial class turf_open_floor_engine_co2 : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:104
     public turf_open_floor_engine_co2()
     {
-        name = Dm.text("\\improper CO2 floor");
+        name = Tt.turf_open_floor_engine_co2.Text;
         initial_gas_mix = "co2=50000;TEMP=293.15";
     }
 }
@@ -3074,7 +3075,7 @@ public partial class turf_open_floor_engine_plasma : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:108
     public turf_open_floor_engine_plasma()
     {
-        name = Dm.text("\\improper Plasma floor");
+        name = Tt.turf_open_floor_engine_plasma.Text;
         initial_gas_mix = "plasma=70000;TEMP=293.15";
     }
 }
@@ -3086,7 +3087,7 @@ public partial class turf_open_floor_engine_o2 : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:112
     public turf_open_floor_engine_o2()
     {
-        name = Dm.text("\\improper O2 floor");
+        name = Tt.turf_open_floor_engine_o2.Text;
         initial_gas_mix = "o2=100000;TEMP=293.15";
     }
 }
@@ -3099,7 +3100,7 @@ public partial class turf_open_floor_engine_n2 : turf_open_floor_engine
     public turf_open_floor_engine_n2()
     {
         article = "an";
-        name = Dm.text("\\improper N2 floor");
+        name = Tt.turf_open_floor_engine_n2.Text;
         initial_gas_mix = "n2=100000;TEMP=293.15";
     }
 }
@@ -3111,7 +3112,7 @@ public partial class turf_open_floor_engine_bz : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:121
     public turf_open_floor_engine_bz()
     {
-        name = Dm.text("\\improper BZ floor");
+        name = Tt.turf_open_floor_engine_bz.Text;
         initial_gas_mix = "bz=100000;TEMP=293.15";
     }
 }
@@ -3123,7 +3124,7 @@ public partial class turf_open_floor_engine_freon : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:125
     public turf_open_floor_engine_freon()
     {
-        name = Dm.text("\\improper Freon floor");
+        name = Tt.turf_open_floor_engine_freon.Text;
         initial_gas_mix = "freon=100000;TEMP=293.15";
     }
 }
@@ -3135,7 +3136,7 @@ public partial class turf_open_floor_engine_halon : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:129
     public turf_open_floor_engine_halon()
     {
-        name = Dm.text("\\improper Halon floor");
+        name = Tt.turf_open_floor_engine_halon.Text;
         initial_gas_mix = "halon=100000;TEMP=293.15";
     }
 }
@@ -3147,7 +3148,7 @@ public partial class turf_open_floor_engine_healium : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:133
     public turf_open_floor_engine_healium()
     {
-        name = Dm.text("\\improper Healium floor");
+        name = Tt.turf_open_floor_engine_healium.Text;
         initial_gas_mix = "healium=100000;TEMP=293.15";
     }
 }
@@ -3160,7 +3161,7 @@ public partial class turf_open_floor_engine_h2 : turf_open_floor_engine
     public turf_open_floor_engine_h2()
     {
         article = "an";
-        name = Dm.text("\\improper H2 floor");
+        name = Tt.turf_open_floor_engine_h2.Text;
         initial_gas_mix = "hydrogen=100000;TEMP=293.15";
     }
 }
@@ -3172,7 +3173,7 @@ public partial class turf_open_floor_engine_hypernoblium : turf_open_floor_engin
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:142
     public turf_open_floor_engine_hypernoblium()
     {
-        name = Dm.text("\\improper Hyper-Noblium floor");
+        name = Tt.turf_open_floor_engine_hypernoblium.Text;
         initial_gas_mix = "hypernoblium=100000;TEMP=293.15";
     }
 }
@@ -3184,7 +3185,7 @@ public partial class turf_open_floor_engine_miasma : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:146
     public turf_open_floor_engine_miasma()
     {
-        name = Dm.text("\\improper Miasma floor");
+        name = Tt.turf_open_floor_engine_miasma.Text;
         initial_gas_mix = "miasma=100000;TEMP=293.15";
     }
 }
@@ -3196,7 +3197,7 @@ public partial class turf_open_floor_engine_nitrium : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:150
     public turf_open_floor_engine_nitrium()
     {
-        name = Dm.text("\\improper Nitrium floor");
+        name = Tt.turf_open_floor_engine_nitrium.Text;
         initial_gas_mix = "nitrium=100000;TEMP=293.15";
     }
 }
@@ -3208,7 +3209,7 @@ public partial class turf_open_floor_engine_pluoxium : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:154
     public turf_open_floor_engine_pluoxium()
     {
-        name = Dm.text("\\improper Pluoxium floor");
+        name = Tt.turf_open_floor_engine_pluoxium.Text;
         initial_gas_mix = "pluoxium=100000;TEMP=293.15";
     }
 }
@@ -3220,7 +3221,7 @@ public partial class turf_open_floor_engine_proto_nitrate : turf_open_floor_engi
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:158
     public turf_open_floor_engine_proto_nitrate()
     {
-        name = Dm.text("\\improper Proto-Nitrate floor");
+        name = Tt.turf_open_floor_engine_proto_nitrate.Text;
         initial_gas_mix = "proto_nitrate=100000;TEMP=293.15";
     }
 }
@@ -3232,7 +3233,7 @@ public partial class turf_open_floor_engine_tritium : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:162
     public turf_open_floor_engine_tritium()
     {
-        name = Dm.text("\\improper Tritium floor");
+        name = Tt.turf_open_floor_engine_tritium.Text;
         initial_gas_mix = "tritium=100000;TEMP=293.15";
     }
 }
@@ -3245,7 +3246,7 @@ public partial class turf_open_floor_engine_h2o : turf_open_floor_engine
     public turf_open_floor_engine_h2o()
     {
         article = "an";
-        name = Dm.text("\\improper H2O floor");
+        name = Tt.turf_open_floor_engine_h2o.Text;
         initial_gas_mix = "water_vapor=100000;TEMP=293.15";
     }
 }
@@ -3257,7 +3258,7 @@ public partial class turf_open_floor_engine_zauker : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:171
     public turf_open_floor_engine_zauker()
     {
-        name = Dm.text("\\improper Zauker floor");
+        name = Tt.turf_open_floor_engine_zauker.Text;
         initial_gas_mix = "zauker=100000;TEMP=293.15";
     }
 }
@@ -3269,7 +3270,7 @@ public partial class turf_open_floor_engine_helium : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:175
     public turf_open_floor_engine_helium()
     {
-        name = Dm.text("\\improper Helium floor");
+        name = Tt.turf_open_floor_engine_helium.Text;
         initial_gas_mix = "helium=100000;TEMP=293.15";
     }
 }
@@ -3281,7 +3282,7 @@ public partial class turf_open_floor_engine_antinoblium : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:179
     public turf_open_floor_engine_antinoblium()
     {
-        name = Dm.text("\\improper Anti-Noblium floor");
+        name = Tt.turf_open_floor_engine_antinoblium.Text;
         initial_gas_mix = "antinoblium=100000;TEMP=293.15";
     }
 }
@@ -3293,7 +3294,7 @@ public partial class turf_open_floor_engine_air : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:183
     public turf_open_floor_engine_air()
     {
-        name = "air floor";
+        name = Tt.turf_open_floor_engine_air.Text;
         initial_gas_mix = "o2=2644;n2=10580;TEMP=293.15";
     }
 }
@@ -3305,7 +3306,7 @@ public partial class turf_open_floor_engine_xenobio : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:187
     public turf_open_floor_engine_xenobio()
     {
-        name = "xenobio bz floor";
+        name = Tt.turf_open_floor_engine_xenobio.Text;
         initial_gas_mix = "bz=100;TEMP=293.15";
     }
 }
@@ -3319,8 +3320,8 @@ public partial class turf_open_floor_engine_cult
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:191
     public turf_open_floor_engine_cult()
     {
-        name = "engraved floor";
-        desc = "The air smells strange over this sinister flooring.";
+        name = Tt.turf_open_floor_engine_cult.Text;
+        desc = Tt.turf_open_floor_engine_cult__desc.Text;
         icon_state = "cult";
         floor_tile = null;
     }
@@ -3344,7 +3345,7 @@ public partial class turf_open_floor_engine_vacuum : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:224
     public turf_open_floor_engine_vacuum()
     {
-        name = "vacuum floor";
+        name = Tt.turf_open_floor_engine_vacuum.Text;
         initial_gas_mix = "TEMP=2.7";
     }
 }
@@ -3367,8 +3368,8 @@ public partial class turf_open_floor_engine_insulation : turf_open_floor_engine
     // tg: code/game/turfs/open/floor/reinforced_floor.dm:231
     public turf_open_floor_engine_insulation()
     {
-        name = "hyper-insulated floor";
-        desc = "Sturdy and completely heat-proof.";
+        name = Tt.turf_open_floor_engine_insulation.Text;
+        desc = Tt.turf_open_floor_engine_insulation__desc.Text;
         icon_state = "insulation";
         thermal_conductivity = 0;
         floor_tile = typeof(obj_item_stack_sheet_mineral_plastitanium);
@@ -4704,7 +4705,7 @@ public partial class turf_open_floor_iron_kitchen_coldroom : turf_open_floor_iro
     // tg: code/game/turfs/open/floor/iron_floor.dm:470
     public turf_open_floor_iron_kitchen_coldroom()
     {
-        name = "cold room floor";
+        name = Tt.turf_open_floor_iron_kitchen_coldroom.Text;
         initial_gas_mix = "o2=26;n2=97;TEMP=259.15";
     }
 }
@@ -4782,8 +4783,8 @@ public partial class turf_open_floor_iron_goonplaque : turf_open_floor_iron
     // tg: code/game/turfs/open/floor/iron_floor.dm:500
     public turf_open_floor_iron_goonplaque()
     {
-        name = "commemorative plaque";
-        desc = "\"This is a plaque in honour of our comrades on the G4407 Stations. Hopefully TG4407 model can live up to your fame and fortune.\" Scratched in beneath that is a crude image of a meteor and a spaceman. The spaceman is laughing. The meteor is exploding.";
+        name = Tt.turf_open_floor_iron_goonplaque.Text;
+        desc = Tt.turf_open_floor_iron_goonplaque__desc.Text;
         icon_state = "plaque";
         base_icon_state = "plaque";
         tiled_turf = 0;
@@ -4916,7 +4917,7 @@ public partial class turf_open_floor_iron_bluespace : turf_open_floor_iron
     {
         icon_state = "bluespace";
         base_icon_state = "bluespace";
-        desc = "Sadly, these don't seem to make you faster...";
+        desc = Tt.turf_open_floor_iron_bluespace__desc.Text;
         floor_tile = typeof(obj_item_stack_tile_iron_bluespace);
     }
 }
@@ -4930,7 +4931,7 @@ public partial class turf_open_floor_iron_sepia : turf_open_floor_iron
     {
         icon_state = "sepia";
         base_icon_state = "sepia";
-        desc = "Well, the flow of time is normal on these tiles, weird.";
+        desc = Tt.turf_open_floor_iron_sepia__desc.Text;
         floor_tile = typeof(obj_item_stack_tile_iron_sepia);
     }
 }
@@ -4942,8 +4943,8 @@ public partial class turf_open_floor_iron_tgmcemblem : turf_open_floor_iron
     // tg: code/game/turfs/open/floor/misc_floor.dm:365
     public turf_open_floor_iron_tgmcemblem()
     {
-        name = "TGMC Emblem";
-        desc = "The symbol of the Terran Government.";
+        name = Tt.turf_open_floor_iron_tgmcemblem.Text;
+        desc = Tt.turf_open_floor_iron_tgmcemblem__desc.Text;
         icon_state = "tgmc_emblem";
     }
 }
@@ -4994,8 +4995,8 @@ public partial class turf_open_floor_light
     // tg: code/game/turfs/open/floor/light_floor.dm:7
     public turf_open_floor_light()
     {
-        name = "light floor";
-        desc = "A wired glass tile embedded into the floor. Modify the color with a Multitool.";
+        name = Tt.turf_open_floor_light.Text;
+        desc = Tt.turf_open_floor_light__desc.Text;
         light_range = 5;
         icon_state = "light_on-1";
         floor_tile = typeof(obj_item_stack_tile_light);
@@ -5010,8 +5011,8 @@ public partial class turf_open_floor_light_colour_cycle : turf_open_floor_light
     // tg: code/game/turfs/open/floor/light_floor.dm:172
     public turf_open_floor_light_colour_cycle()
     {
-        name = "dancefloor";
-        desc = "Funky floor.";
+        name = Tt.turf_open_floor_light_colour_cycle.Text;
+        desc = Tt.turf_open_floor_light_colour_cycle__desc.Text;
         icon_state = "light_on-cycle_all";
         light_color = "#AFC84B";
         can_modify_colour = 0;
@@ -5050,7 +5051,7 @@ public partial class turf_open_floor_mineral
     // tg: code/game/turfs/open/floor/mineral_floor.dm:13
     public turf_open_floor_mineral()
     {
-        name = "mineral floor";
+        name = Tt.turf_open_floor_mineral.Text;
         icon_state = null;
         material_flags = 1;
         rust_resistance = 1;
@@ -5065,7 +5066,7 @@ public partial class turf_open_floor_mineral_plasma : turf_open_floor_mineral
     // tg: code/game/turfs/open/floor/mineral_floor.dm:37
     public turf_open_floor_mineral_plasma()
     {
-        name = "plasma floor";
+        name = Tt.turf_open_floor_mineral_plasma.Text;
         icon_state = "plasma";
         floor_tile = typeof(obj_item_stack_tile_mineral_plasma);
         rust_resistance = 1;
@@ -5091,7 +5092,7 @@ public partial class turf_open_floor_mineral_plasma_tiled
     // tg: code/game/turfs/open/floor/mineral_floor.dm:50
     public turf_open_floor_mineral_plasma_tiled()
     {
-        name = "tiled plasma floor";
+        name = Tt.turf_open_floor_mineral_plasma_tiled.Text;
         icon_state = "plasma_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_plasma_tiled);
     }
@@ -5104,7 +5105,7 @@ public partial class turf_open_floor_mineral_gold : turf_open_floor_mineral
     // tg: code/game/turfs/open/floor/mineral_floor.dm:60
     public turf_open_floor_mineral_gold()
     {
-        name = "gold floor";
+        name = Tt.turf_open_floor_mineral_gold.Text;
         icon_state = "gold";
         floor_tile = typeof(obj_item_stack_tile_mineral_gold);
         rust_resistance = 1;
@@ -5126,7 +5127,7 @@ public partial class turf_open_floor_mineral_gold_tiled
     // tg: code/game/turfs/open/floor/mineral_floor.dm:68
     public turf_open_floor_mineral_gold_tiled()
     {
-        name = "tiled gold floor";
+        name = Tt.turf_open_floor_mineral_gold_tiled.Text;
         icon_state = "gold_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_gold_tiled);
     }
@@ -5139,7 +5140,7 @@ public partial class turf_open_floor_mineral_gold_sun
     // tg: code/game/turfs/open/floor/mineral_floor.dm:76
     public turf_open_floor_mineral_gold_sun()
     {
-        name = "gold sun floor";
+        name = Tt.turf_open_floor_mineral_gold_sun.Text;
         icon_state = "gold_sun";
         floor_tile = typeof(obj_item_stack_tile_mineral_gold_sun);
     }
@@ -5152,7 +5153,7 @@ public partial class turf_open_floor_mineral_silver : turf_open_floor_mineral
     // tg: code/game/turfs/open/floor/mineral_floor.dm:86
     public turf_open_floor_mineral_silver()
     {
-        name = "silver floor";
+        name = Tt.turf_open_floor_mineral_silver.Text;
         icon_state = "silver";
         floor_tile = typeof(obj_item_stack_tile_mineral_silver);
     }
@@ -5173,7 +5174,7 @@ public partial class turf_open_floor_mineral_silver_tiled
     // tg: code/game/turfs/open/floor/mineral_floor.dm:93
     public turf_open_floor_mineral_silver_tiled()
     {
-        name = "tiled silver floor";
+        name = Tt.turf_open_floor_mineral_silver_tiled.Text;
         icon_state = "silver_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_silver_tiled);
     }
@@ -5186,7 +5187,7 @@ public partial class turf_open_floor_mineral_silver_moon
     // tg: code/game/turfs/open/floor/mineral_floor.dm:101
     public turf_open_floor_mineral_silver_moon()
     {
-        name = "silver moon floor";
+        name = Tt.turf_open_floor_mineral_silver_moon.Text;
         icon_state = "silver_moon";
         floor_tile = typeof(obj_item_stack_tile_mineral_silver_moon);
     }
@@ -5199,7 +5200,7 @@ public partial class turf_open_floor_mineral_titanium
     // tg: code/game/turfs/open/floor/mineral_floor.dm:111
     public turf_open_floor_mineral_titanium()
     {
-        name = "shuttle floor";
+        name = Tt.turf_open_floor_mineral_titanium.Text;
         icon_state = "titanium";
         floor_tile = typeof(obj_item_stack_tile_mineral_titanium);
         rust_resistance = 3;
@@ -5335,7 +5336,7 @@ public partial class turf_open_floor_mineral_titanium_tiled
     // tg: code/game/turfs/open/floor/mineral_floor.dm:157
     public turf_open_floor_mineral_titanium_tiled()
     {
-        name = "titanium tile";
+        name = Tt.turf_open_floor_mineral_titanium_tiled.Text;
         icon_state = "titanium_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_titanium_tiled);
     }
@@ -5451,7 +5452,7 @@ public partial class turf_open_floor_mineral_plastitanium
     // tg: code/game/turfs/open/floor/mineral_floor.dm:199
     public turf_open_floor_mineral_plastitanium()
     {
-        name = "shuttle floor";
+        name = Tt.turf_open_floor_mineral_plastitanium.Text;
         icon_state = "plastitanium";
         floor_tile = typeof(obj_item_stack_tile_mineral_plastitanium);
         rust_resistance = 3;
@@ -5517,7 +5518,7 @@ public partial class turf_open_floor_mineral_plastitanium_pod : turf_open_floor_
     // tg: code/game/turfs/open/floor/mineral_floor.dm:219
     public turf_open_floor_mineral_plastitanium_pod()
     {
-        name = "pod floor";
+        name = Tt.turf_open_floor_mineral_plastitanium_pod.Text;
         icon_state = "podfloor";
         floor_tile = typeof(obj_item_stack_tile_mineral_plastitanium_pod);
     }
@@ -5580,7 +5581,7 @@ public partial class turf_open_floor_mineral_bananium
     // tg: code/game/turfs/open/floor/mineral_floor.dm:246
     public turf_open_floor_mineral_bananium()
     {
-        name = "bananium floor";
+        name = Tt.turf_open_floor_mineral_bananium.Text;
         icon_state = "bananium";
         floor_tile = typeof(obj_item_stack_tile_mineral_bananium);
         rust_resistance = 1;
@@ -5603,7 +5604,7 @@ public partial class turf_open_floor_mineral_bananium_tiled
     // tg: code/game/turfs/open/floor/mineral_floor.dm:256
     public turf_open_floor_mineral_bananium_tiled()
     {
-        name = "tiled bananium floor";
+        name = Tt.turf_open_floor_mineral_bananium_tiled.Text;
         icon_state = "bananium_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_bananium_tiled);
     }
@@ -5627,7 +5628,7 @@ public partial class turf_open_floor_mineral_diamond : turf_open_floor_mineral
     // tg: code/game/turfs/open/floor/mineral_floor.dm:308
     public turf_open_floor_mineral_diamond()
     {
-        name = "diamond floor";
+        name = Tt.turf_open_floor_mineral_diamond.Text;
         icon_state = "diamond";
         floor_tile = typeof(obj_item_stack_tile_mineral_diamond);
         rust_resistance = 2;
@@ -5649,7 +5650,7 @@ public partial class turf_open_floor_mineral_diamond_tiled
     // tg: code/game/turfs/open/floor/mineral_floor.dm:316
     public turf_open_floor_mineral_diamond_tiled()
     {
-        name = "tiled diamond floor";
+        name = Tt.turf_open_floor_mineral_diamond_tiled.Text;
         icon_state = "diamond_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_diamond_tiled);
     }
@@ -5666,7 +5667,7 @@ public partial class turf_open_floor_mineral_uranium
     public turf_open_floor_mineral_uranium()
     {
         article = "a";
-        name = "uranium floor";
+        name = Tt.turf_open_floor_mineral_uranium.Text;
         icon_state = "uranium";
         floor_tile = typeof(obj_item_stack_tile_mineral_uranium);
         rust_resistance = 2;
@@ -5688,7 +5689,7 @@ public partial class turf_open_floor_mineral_uranium_tiled
     // tg: code/game/turfs/open/floor/mineral_floor.dm:337
     public turf_open_floor_mineral_uranium_tiled()
     {
-        name = "tiled uranium floor";
+        name = Tt.turf_open_floor_mineral_uranium_tiled.Text;
         icon_state = "uranium_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_uranium_tiled);
     }
@@ -5701,7 +5702,7 @@ public partial class turf_open_floor_mineral_bluespace
     // tg: code/game/turfs/open/floor/mineral_floor.dm:392
     public turf_open_floor_mineral_bluespace()
     {
-        name = "bluespace floor";
+        name = Tt.turf_open_floor_mineral_bluespace.Text;
         icon_state = "bluespacecrystal";
         floor_tile = typeof(obj_item_stack_tile_mineral_bluespace);
         rust_resistance = 2;
@@ -5722,7 +5723,7 @@ public partial class turf_open_floor_mineral_bluespace_tiled : turf_open_floor_m
     // tg: code/game/turfs/open/floor/mineral_floor.dm:402
     public turf_open_floor_mineral_bluespace_tiled()
     {
-        name = "tiled bluespace floor";
+        name = Tt.turf_open_floor_mineral_bluespace_tiled.Text;
         icon_state = "bluespacecrystal_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_bluespace_tiled);
     }
@@ -5735,7 +5736,7 @@ public partial class turf_open_floor_mineral_telecrystal
     // tg: code/game/turfs/open/floor/mineral_floor.dm:408
     public turf_open_floor_mineral_telecrystal()
     {
-        name = "telecrystal floor";
+        name = Tt.turf_open_floor_mineral_telecrystal.Text;
         icon_state = "telecrystal";
         floor_tile = typeof(obj_item_stack_tile_mineral_telecrystal);
         rust_resistance = 2;
@@ -5756,7 +5757,7 @@ public partial class turf_open_floor_mineral_telecrystal_tiled : turf_open_floor
     // tg: code/game/turfs/open/floor/mineral_floor.dm:418
     public turf_open_floor_mineral_telecrystal_tiled()
     {
-        name = "tiled telecrystal floor";
+        name = Tt.turf_open_floor_mineral_telecrystal_tiled.Text;
         icon_state = "telecrystal_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_telecrystal_tiled);
     }
@@ -5769,7 +5770,7 @@ public partial class turf_open_floor_mineral_adamantine
     // tg: code/game/turfs/open/floor/mineral_floor.dm:424
     public turf_open_floor_mineral_adamantine()
     {
-        name = "adamantine floor";
+        name = Tt.turf_open_floor_mineral_adamantine.Text;
         icon_state = "adamantine";
         floor_tile = typeof(obj_item_stack_tile_mineral_adamantine);
         rust_resistance = 3;
@@ -5790,7 +5791,7 @@ public partial class turf_open_floor_mineral_adamantine_tiled : turf_open_floor_
     // tg: code/game/turfs/open/floor/mineral_floor.dm:434
     public turf_open_floor_mineral_adamantine_tiled()
     {
-        name = "tiled adamantine floor";
+        name = Tt.turf_open_floor_mineral_adamantine_tiled.Text;
         icon_state = "adamantine_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_adamantine_tiled);
     }
@@ -5803,7 +5804,7 @@ public partial class turf_open_floor_mineral_metal_hydrogen
     // tg: code/game/turfs/open/floor/mineral_floor.dm:440
     public turf_open_floor_mineral_metal_hydrogen()
     {
-        name = "metal hydrogen floor";
+        name = Tt.turf_open_floor_mineral_metal_hydrogen.Text;
         icon_state = "metalhydrogen";
         floor_tile = typeof(obj_item_stack_tile_mineral_metal_hydrogen);
         rust_resistance = 3;
@@ -5824,7 +5825,7 @@ public partial class turf_open_floor_mineral_metal_hydrogen_tiled : turf_open_fl
     // tg: code/game/turfs/open/floor/mineral_floor.dm:450
     public turf_open_floor_mineral_metal_hydrogen_tiled()
     {
-        name = "tiled metalhydrogen floor";
+        name = Tt.turf_open_floor_mineral_metal_hydrogen_tiled.Text;
         icon_state = "metalhydrogen_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_metal_hydrogen_tiled);
     }
@@ -5837,7 +5838,7 @@ public partial class turf_open_floor_mineral_runite
     // tg: code/game/turfs/open/floor/mineral_floor.dm:456
     public turf_open_floor_mineral_runite()
     {
-        name = "runite floor";
+        name = Tt.turf_open_floor_mineral_runite.Text;
         icon_state = "runite";
         floor_tile = typeof(obj_item_stack_tile_mineral_runite);
         rust_resistance = 2;
@@ -5858,7 +5859,7 @@ public partial class turf_open_floor_mineral_runite_tiled : turf_open_floor_mine
     // tg: code/game/turfs/open/floor/mineral_floor.dm:466
     public turf_open_floor_mineral_runite_tiled()
     {
-        name = "tiled runite floor";
+        name = Tt.turf_open_floor_mineral_runite_tiled.Text;
         icon_state = "runite_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_runite_tiled);
     }
@@ -5871,7 +5872,7 @@ public partial class turf_open_floor_mineral_mythril
     // tg: code/game/turfs/open/floor/mineral_floor.dm:472
     public turf_open_floor_mineral_mythril()
     {
-        name = "mythril floor";
+        name = Tt.turf_open_floor_mineral_mythril.Text;
         icon_state = "mythril";
         floor_tile = typeof(obj_item_stack_tile_mineral_mythril);
         rust_resistance = 2;
@@ -5892,7 +5893,7 @@ public partial class turf_open_floor_mineral_mythril_tiled : turf_open_floor_min
     // tg: code/game/turfs/open/floor/mineral_floor.dm:482
     public turf_open_floor_mineral_mythril_tiled()
     {
-        name = "tiled mythril floor";
+        name = Tt.turf_open_floor_mineral_mythril_tiled.Text;
         icon_state = "mythril_tiled";
         floor_tile = typeof(obj_item_stack_tile_mineral_mythril_tiled);
     }
@@ -5905,7 +5906,7 @@ public partial class turf_open_floor_mineral_abductor
     // tg: code/game/turfs/open/floor/mineral_floor.dm:488
     public turf_open_floor_mineral_abductor()
     {
-        name = "alien floor";
+        name = Tt.turf_open_floor_mineral_abductor.Text;
         icon_state = "alienpod1";
         floor_tile = typeof(obj_item_stack_tile_mineral_abductor);
         baseturfs = typeof(turf_open_floor_plating_abductor2);
@@ -5993,7 +5994,7 @@ public partial class turf_open_floor_circuit_telecomms_mainframe : turf_open_flo
     // tg: code/game/turfs/open/floor/misc_floor.dm:88
     public turf_open_floor_circuit_telecomms_mainframe()
     {
-        name = "mainframe base";
+        name = Tt.turf_open_floor_circuit_telecomms_mainframe.Text;
     }
 }
 
@@ -6004,7 +6005,7 @@ public partial class turf_open_floor_circuit_telecomms_server : turf_open_floor_
     // tg: code/game/turfs/open/floor/misc_floor.dm:91
     public turf_open_floor_circuit_telecomms_server()
     {
-        name = "server base";
+        name = Tt.turf_open_floor_circuit_telecomms_server.Text;
     }
 }
 
@@ -6075,7 +6076,7 @@ public partial class turf_open_floor_circuit_green_telecomms_mainframe : turf_op
     // tg: code/game/turfs/open/floor/misc_floor.dm:114
     public turf_open_floor_circuit_green_telecomms_mainframe()
     {
-        name = "mainframe base";
+        name = Tt.turf_open_floor_circuit_green_telecomms_mainframe.Text;
     }
 }
 
@@ -6157,7 +6158,7 @@ public partial class turf_open_floor_noslip
     // tg: code/game/turfs/open/floor/misc_floor.dm:140
     public turf_open_floor_noslip()
     {
-        name = "high-traction floor";
+        name = Tt.turf_open_floor_noslip.Text;
         icon_state = "noslip";
         floor_tile = typeof(obj_item_stack_tile_noslip);
         slowdown = -0.3f;
@@ -6171,7 +6172,7 @@ public partial class turf_open_floor_noslip_tram
     // tg: code/modules/transport/tram/tram_floors.dm:2
     public turf_open_floor_noslip_tram()
     {
-        name = "high-traction tram platform";
+        name = Tt.turf_open_floor_noslip_tram.Text;
         icon = Dm.resource("icons/turf/tram.dmi");
         icon_state = "noslip_tram";
         base_icon_state = "noslip_tram";
@@ -6201,7 +6202,7 @@ public partial class turf_open_floor_bluespace : turf_open_floor
     {
         slowdown = -1;
         icon_state = "bluespace";
-        desc = "Through a series of micro-teleports these tiles let people move at incredible speeds.";
+        desc = Tt.turf_open_floor_bluespace__desc.Text;
         floor_tile = typeof(obj_item_stack_tile_bluespace);
     }
 }
@@ -6215,7 +6216,7 @@ public partial class turf_open_floor_sepia : turf_open_floor
     {
         slowdown = 2;
         icon_state = "sepia";
-        desc = "Time seems to flow very slowly around these tiles.";
+        desc = Tt.turf_open_floor_sepia__desc.Text;
         floor_tile = typeof(obj_item_stack_tile_sepia);
     }
 }
@@ -6227,8 +6228,8 @@ public partial class turf_open_floor_bronze : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:182
     public turf_open_floor_bronze()
     {
-        name = "bronze floor";
-        desc = "Some heavy bronze tiles.";
+        name = Tt.turf_open_floor_bronze.Text;
+        desc = Tt.turf_open_floor_bronze__desc.Text;
         icon_state = "clockwork_floor";
         floor_tile = typeof(obj_item_stack_tile_bronze);
     }
@@ -6289,8 +6290,8 @@ public partial class turf_open_floor_white : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:204
     public turf_open_floor_white()
     {
-        name = "white floor";
-        desc = "A tile in a pure white color.";
+        name = Tt.turf_open_floor_white.Text;
+        desc = Tt.turf_open_floor_white__desc.Text;
         icon_state = "pure_white";
     }
 }
@@ -6302,7 +6303,7 @@ public partial class turf_open_floor_black : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:209
     public turf_open_floor_black()
     {
-        name = "black floor";
+        name = Tt.turf_open_floor_black.Text;
         icon_state = "black";
     }
 }
@@ -6314,7 +6315,7 @@ public partial class turf_open_floor_greenscreen : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:213
     public turf_open_floor_greenscreen()
     {
-        name = "greenscreen";
+        name = Tt.turf_open_floor_greenscreen.Text;
         icon_state = "green";
     }
 }
@@ -6326,8 +6327,8 @@ public partial class turf_open_floor_plastic
     // tg: code/game/turfs/open/floor/misc_floor.dm:217
     public turf_open_floor_plastic()
     {
-        name = "plastic floor";
-        desc = "Cheap, lightweight flooring. Melts easily.";
+        name = Tt.turf_open_floor_plastic.Text;
+        desc = Tt.turf_open_floor_plastic__desc.Text;
         icon_state = "plastic";
         thermal_conductivity = 0.1f;
         heat_capacity = 900;
@@ -6349,7 +6350,7 @@ public partial class turf_open_floor_plastic_puzzle : turf_open_floor_plastic
     // tg: code/game/turfs/open/floor/misc_floor.dm:229
     public turf_open_floor_plastic_puzzle()
     {
-        name = "plastic puzzle floor";
+        name = Tt.turf_open_floor_plastic_puzzle.Text;
         icon_state = "plastic_puzzle";
         floor_tile = typeof(obj_item_stack_tile_plastic_puzzle);
     }
@@ -6362,9 +6363,9 @@ public partial class turf_open_floor_hauntium : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:234
     public turf_open_floor_hauntium()
     {
-        name = "hauntium floor";
+        name = Tt.turf_open_floor_hauntium.Text;
         icon_state = "hauntium";
-        desc = "Now this is one spooky tile.";
+        desc = Tt.turf_open_floor_hauntium__desc.Text;
         floor_tile = typeof(obj_item_stack_tile_hauntium);
     }
 
@@ -6383,7 +6384,7 @@ public partial class turf_open_floor_hauntium_tiled : turf_open_floor_hauntium
     // tg: code/game/turfs/open/floor/misc_floor.dm:241
     public turf_open_floor_hauntium_tiled()
     {
-        name = "tiled hauntium floor";
+        name = Tt.turf_open_floor_hauntium_tiled.Text;
         icon_state = "hauntium_tiled";
         floor_tile = typeof(obj_item_stack_tile_hauntium_tiled);
     }
@@ -6396,8 +6397,8 @@ public partial class turf_open_floor_sandstone : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:246
     public turf_open_floor_sandstone()
     {
-        name = "sandstone brick floor";
-        desc = "Sandstone tile. Makes you feel quite like a pharoah.";
+        name = Tt.turf_open_floor_sandstone.Text;
+        desc = Tt.turf_open_floor_sandstone__desc.Text;
         icon_state = "sandstone_floor";
         floor_tile = typeof(obj_item_stack_tile_mineral_sandstone);
     }
@@ -6417,8 +6418,8 @@ public partial class turf_open_floor_eighties
     // tg: code/game/turfs/open/floor/misc_floor.dm:253
     public turf_open_floor_eighties()
     {
-        name = "retro floor";
-        desc = "This one takes you back.";
+        name = Tt.turf_open_floor_eighties.Text;
+        desc = Tt.turf_open_floor_eighties__desc.Text;
         icon_state = "eighties";
         floor_tile = typeof(obj_item_stack_tile_eighties);
         rust_resistance = 1;
@@ -6432,8 +6433,8 @@ public partial class turf_open_floor_eighties_red
     // tg: code/game/turfs/open/floor/misc_floor.dm:263
     public turf_open_floor_eighties_red()
     {
-        name = "red retro floor";
-        desc = "Totally RED-ICAL!";
+        name = Tt.turf_open_floor_eighties_red.Text;
+        desc = Tt.turf_open_floor_eighties_red__desc.Text;
         icon_state = "eightiesred";
         floor_tile = typeof(obj_item_stack_tile_eighties_red);
     }
@@ -6446,8 +6447,8 @@ public partial class turf_open_floor_stone : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:302
     public turf_open_floor_stone()
     {
-        name = "stone brick floor";
-        desc = "Odd, really, how it looks exactly like the iron walls yet is stone instead of iron. Now, if that's really more of a complaint aboutthe ironness of walls or the stoneness of the floors, that's really up to you. But have you really ever seen iron that dull? I mean, itmakes sense for the station to have dull metal walls but we're talking how a rudimentary iron wall would be. Medieval ages didn't evenuse iron walls, iron walls are actually not even something that exists because iron is an expensive and not-so-great thing to build wallsout of. It only makes sense in the context of space because you're trying to keep a freezing vacuum out. Is anyone following me on this? The idea of a \"rudimentary\" iron wall makes no sense at all! Is anything i'm even saying here true? Someone's gotta fact check this!";
+        name = Tt.turf_open_floor_stone.Text;
+        desc = Tt.turf_open_floor_stone__desc.Text;
         icon_state = "stone_floor";
         floor_tile = typeof(obj_item_stack_tile_mineral_stone);
     }
@@ -6478,8 +6479,8 @@ public partial class turf_open_floor_vault : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:317
     public turf_open_floor_vault()
     {
-        name = "strange floor";
-        desc = "You feel a strange nostalgia from looking at this...";
+        name = Tt.turf_open_floor_vault.Text;
+        desc = Tt.turf_open_floor_vault__desc.Text;
         icon_state = "rockvault";
         base_icon_state = "rockvault";
     }
@@ -6492,7 +6493,7 @@ public partial class turf_open_floor_vault_rock : turf_open_floor_vault
     // tg: code/game/turfs/open/floor/misc_floor.dm:323
     public turf_open_floor_vault_rock()
     {
-        name = "rocky floor";
+        name = Tt.turf_open_floor_vault_rock.Text;
     }
 }
 
@@ -6503,7 +6504,7 @@ public partial class turf_open_floor_vault_alien : turf_open_floor_vault
     // tg: code/game/turfs/open/floor/misc_floor.dm:326
     public turf_open_floor_vault_alien()
     {
-        name = "alien floor";
+        name = Tt.turf_open_floor_vault_alien.Text;
         icon_state = "alienvault";
         base_icon_state = "alienvault";
     }
@@ -6516,7 +6517,7 @@ public partial class turf_open_floor_vault_sandstone : turf_open_floor_vault
     // tg: code/game/turfs/open/floor/misc_floor.dm:331
     public turf_open_floor_vault_sandstone()
     {
-        name = "sandstone floor";
+        name = Tt.turf_open_floor_vault_sandstone.Text;
         icon_state = "sandstonevault";
         base_icon_state = "sandstonevault";
     }
@@ -6529,7 +6530,7 @@ public partial class turf_open_floor_cult
     // tg: code/game/turfs/open/floor/misc_floor.dm:336
     public turf_open_floor_cult()
     {
-        name = "engraved floor";
+        name = Tt.turf_open_floor_cult.Text;
         icon_state = "cult";
         base_icon_state = "cult";
         floor_tile = typeof(obj_item_stack_tile_cult);
@@ -6554,8 +6555,8 @@ public partial class turf_open_floor_asphalt : turf_open_floor
     // tg: code/game/turfs/open/floor/misc_floor.dm:373
     public turf_open_floor_asphalt()
     {
-        name = "asphalt";
-        desc = "Melted down oil can, in some cases, be used to pave road surfaces.";
+        name = Tt.turf_open_floor_asphalt.Text;
+        desc = Tt.turf_open_floor_asphalt__desc.Text;
         icon_state = "asphalt";
     }
 }
@@ -6617,7 +6618,7 @@ public partial class turf_open_floor_holofloor_plating : turf_open_floor_holoflo
     // tg: code/modules/holodeck/turfs.dm:25
     public turf_open_floor_holofloor_plating()
     {
-        name = "holodeck projector floor";
+        name = Tt.turf_open_floor_holofloor_plating.Text;
         icon_state = "engine";
     }
 }
@@ -6629,7 +6630,7 @@ public partial class turf_open_floor_holofloor_plating_burnmix : turf_open_floor
     // tg: code/modules/holodeck/turfs.dm:58
     public turf_open_floor_holofloor_plating_burnmix()
     {
-        name = "burn-mix floor";
+        name = Tt.turf_open_floor_holofloor_plating_burnmix.Text;
         initial_gas_mix = "o2=2500;plasma=5000;TEMP=370";
     }
 }
@@ -6641,7 +6642,7 @@ public partial class turf_open_floor_holofloor_chapel
     // tg: code/modules/holodeck/turfs.dm:29
     public turf_open_floor_holofloor_chapel()
     {
-        name = "chapel floor";
+        name = Tt.turf_open_floor_holofloor_chapel.Text;
         icon_state = "chapel";
     }
 }
@@ -6690,7 +6691,7 @@ public partial class turf_open_floor_holofloor_white : turf_open_floor_holofloor
     // tg: code/modules/holodeck/turfs.dm:49
     public turf_open_floor_holofloor_white()
     {
-        name = "white floor";
+        name = Tt.turf_open_floor_holofloor_white.Text;
         icon_state = "white";
     }
 }
@@ -6702,8 +6703,8 @@ public partial class turf_open_floor_holofloor_pure_white : turf_open_floor_holo
     // tg: code/modules/holodeck/turfs.dm:53
     public turf_open_floor_holofloor_pure_white()
     {
-        name = "white floor";
-        desc = "Hey look, it's the inside of a greytiders mind!";
+        name = Tt.turf_open_floor_holofloor_pure_white.Text;
+        desc = Tt.turf_open_floor_holofloor_pure_white__desc.Text;
         icon_state = "pure_white";
     }
 }
@@ -6716,8 +6717,8 @@ public partial class turf_open_floor_holofloor_grass
     public turf_open_floor_holofloor_grass()
     {
         gender = "plural";
-        name = "lush grass";
-        desc = "Looking at the luscious field, you suddenly feel homesick.";
+        name = Tt.turf_open_floor_holofloor_grass.Text;
+        desc = Tt.turf_open_floor_holofloor_grass__desc.Text;
         icon_state = "grass0";
         bullet_bounce_sound = null;
         tiled_turf = 0;
@@ -6732,8 +6733,8 @@ public partial class turf_open_floor_holofloor_beach : turf_open_floor_holofloor
     public turf_open_floor_holofloor_beach()
     {
         gender = "plural";
-        name = "sand";
-        desc = "This is better than a vacation, since you're still getting paid.";
+        name = Tt.turf_open_floor_holofloor_beach.Text;
+        desc = Tt.turf_open_floor_holofloor_beach__desc.Text;
         icon = Dm.resource("icons/turf/sand.dmi");
         icon_state = "sand";
         bullet_bounce_sound = null;
@@ -6749,7 +6750,7 @@ public partial class turf_open_floor_holofloor_beach_coast : turf_open_floor_hol
     public turf_open_floor_holofloor_beach_coast()
     {
         gender = "neuter";
-        name = "coastline";
+        name = Tt.turf_open_floor_holofloor_beach_coast.Text;
         icon = Dm.resource("icons/turf/beach.dmi");
         icon_state = "beach";
     }
@@ -6773,8 +6774,8 @@ public partial class turf_open_floor_holofloor_beach_water
     // tg: code/modules/holodeck/turfs.dm:92
     public turf_open_floor_holofloor_beach_water()
     {
-        name = "water";
-        desc = "Gives the impression you can walk on water. Chaplains love it.";
+        name = Tt.turf_open_floor_holofloor_beach_water.Text;
+        desc = Tt.turf_open_floor_holofloor_beach_water__desc.Text;
         icon = Dm.resource("icons/turf/beach.dmi");
         icon_state = "water";
         bullet_sizzle = 1;
@@ -6789,8 +6790,8 @@ public partial class turf_open_floor_holofloor_asteroid
     public turf_open_floor_holofloor_asteroid()
     {
         gender = "plural";
-        name = "asteroid sand";
-        desc = "The sand crunches beneath your feet, though it feels soft to the touch.";
+        name = Tt.turf_open_floor_holofloor_asteroid.Text;
+        desc = Tt.turf_open_floor_holofloor_asteroid__desc.Text;
         icon_state = "asteroid";
         tiled_turf = 0;
     }
@@ -6804,8 +6805,8 @@ public partial class turf_open_floor_holofloor_basalt
     public turf_open_floor_holofloor_basalt()
     {
         gender = "plural";
-        name = "basalt";
-        desc = "You still feel hot, despite the cool walls of the holodeck.";
+        name = Tt.turf_open_floor_holofloor_basalt.Text;
+        desc = Tt.turf_open_floor_holofloor_basalt__desc.Text;
         icon_state = "basalt0";
         tiled_turf = 0;
     }
@@ -6818,8 +6819,8 @@ public partial class turf_open_floor_holofloor_space : turf_open_floor_holofloor
     // tg: code/modules/holodeck/turfs.dm:131
     public turf_open_floor_holofloor_space()
     {
-        name = Dm.text("\\proper space");
-        desc = "Space-looking floor. Thankfully, the deadly aspects of space are not emulated here.";
+        name = Tt.turf_open_floor_holofloor_space.Text;
+        desc = Tt.turf_open_floor_holofloor_space__desc.Text;
         icon = Dm.resource("icons/turf/space.dmi");
         icon_state = "space";
         layer = 1.8f;
@@ -6834,8 +6835,8 @@ public partial class turf_open_floor_holofloor_hyperspace
     // tg: code/modules/holodeck/turfs.dm:139
     public turf_open_floor_holofloor_hyperspace()
     {
-        name = Dm.text("\\proper hyperspace");
-        desc = "Gives the impression of moving at hyper-speed, without moving. May induce motion sickness.";
+        name = Tt.turf_open_floor_holofloor_hyperspace.Text;
+        desc = Tt.turf_open_floor_holofloor_hyperspace__desc.Text;
         icon = Dm.resource("icons/turf/space.dmi");
         icon_state = "speedspace_ns_1";
         bullet_bounce_sound = null;
@@ -6854,8 +6855,8 @@ public partial class turf_open_floor_holofloor_carpet
     // tg: code/modules/holodeck/turfs.dm:155
     public turf_open_floor_holofloor_carpet()
     {
-        name = "carpet";
-        desc = "Electrically inviting.";
+        name = Tt.turf_open_floor_holofloor_carpet.Text;
+        desc = Tt.turf_open_floor_holofloor_carpet__desc.Text;
         icon = Dm.resource("icons/turf/floors/carpet.dmi");
         icon_state = "carpet-255";
         base_icon_state = "carpet";
@@ -6876,7 +6877,7 @@ public partial class turf_open_floor_holofloor_wood : turf_open_floor_holofloor
     public turf_open_floor_holofloor_wood()
     {
         icon_state = "wood";
-        desc = "Makes you feel at home.";
+        desc = Tt.turf_open_floor_holofloor_wood__desc.Text;
         tiled_turf = 0;
     }
 }
@@ -6889,8 +6890,8 @@ public partial class turf_open_floor_holofloor_snow : turf_open_floor_holofloor
     public turf_open_floor_holofloor_snow()
     {
         gender = "plural";
-        name = "snow";
-        desc = "The puffy snow clumps together to make a solid-looking floor, though it sinks beneath your feet.";
+        name = Tt.turf_open_floor_holofloor_snow.Text;
+        desc = Tt.turf_open_floor_holofloor_snow__desc.Text;
         icon = Dm.resource("icons/turf/snow.dmi");
         icon_state = "snow";
         slowdown = 2;
@@ -6908,7 +6909,7 @@ public partial class turf_open_floor_holofloor_dark : turf_open_floor_holofloor
     public turf_open_floor_holofloor_dark()
     {
         icon_state = "darkfull";
-        desc = "The surrounding enviroment is so dark you can hardly see yourself.";
+        desc = Tt.turf_open_floor_holofloor_dark__desc.Text;
     }
 }
 
@@ -6919,7 +6920,7 @@ public partial class turf_open_floor_holofloor_stairs : turf_open_floor_holofloo
     // tg: code/modules/holodeck/turfs.dm:197
     public turf_open_floor_holofloor_stairs()
     {
-        name = "stairs";
+        name = Tt.turf_open_floor_holofloor_stairs.Text;
         icon_state = "stairs";
         tiled_turf = 0;
     }
@@ -6989,7 +6990,7 @@ public partial class turf_open_floor_tram
     // tg: code/modules/transport/tram/tram_floors.dm:9
     public turf_open_floor_tram()
     {
-        name = "tram guideway";
+        name = Tt.turf_open_floor_tram.Text;
         icon = Dm.resource("icons/turf/tram.dmi");
         icon_state = "tram_platform";
         base_icon_state = "tram_platform";
@@ -7014,8 +7015,8 @@ public partial class turf_open_floor_tram_plate
     // tg: code/modules/transport/tram/tram_floors.dm:93
     public turf_open_floor_tram_plate()
     {
-        name = "linear induction plate";
-        desc = "The linear induction plate that powers the tram.";
+        name = Tt.turf_open_floor_tram_plate.Text;
+        desc = Tt.turf_open_floor_tram_plate__desc.Text;
         icon = Dm.resource("icons/turf/tram.dmi");
         icon_state = "tram_plate";
         base_icon_state = "tram_plate";
@@ -7034,7 +7035,7 @@ public partial class turf_open_floor_tram_plate_energized
     // tg: code/modules/transport/tram/tram_floors.dm:107
     public turf_open_floor_tram_plate_energized()
     {
-        desc = "The linear induction plate that powers the tram. It is currently energized.";
+        desc = Tt.turf_open_floor_tram_plate_energized__desc.Text;
     }
 }
 

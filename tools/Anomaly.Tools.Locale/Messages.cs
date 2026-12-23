@@ -9,90 +9,6 @@ using Anomaly.Core.Locale;
 namespace Anomaly.Tools.Locale;
 
 /// <summary>
-/// A Fluent file as blocks of lines: an entry with the comment lines right above it, or other text (blank lines,
-/// lone comments) with no name. Lines keep their line ends, so an untouched file is written back byte for byte.
-/// </summary>
-public sealed class FtlFile
-{
-    public sealed class Block
-    {
-        public string Name;                        // null: not an entry
-        public readonly List<string> Lines = new();
-        public int Body;                           // the index of the "name =" line; the comments are above it
-
-        public IEnumerable<string> Comments => Lines.Take(Body).Select(l => l.TrimEnd());
-        /// <summary>The Fluent pattern as the file has it.</summary>
-        public string Value
-        {
-            get { string body = string.Concat(Lines.Skip(Body)); return body.Substring(body.IndexOf('=') + 1).Trim(); }
-        }
-        public string Text => string.Concat(Lines);
-    }
-
-    public readonly List<Block> Blocks = new();
-    public IEnumerable<Block> Entries => Blocks.Where(b => b.Name != null);
-
-    static readonly Regex Start = new(@"^(-?[A-Za-z][A-Za-z0-9_-]*)[ \t]*=", RegexOptions.Compiled);
-    static readonly UTF8Encoding Utf8 = new(false);
-
-    static bool IsComment(string line) => line.StartsWith('#') && !line.StartsWith("##");
-
-    public static FtlFile Parse(string text)
-    {
-        var file = new FtlFile();
-        var lines = Regex.Split(text, "(?<=\n)").Where(l => l.Length > 0).ToList();
-        Block loose = new();                        // comments waiting to see whether an entry follows them
-        void Flush() { if (loose.Lines.Count > 0) { file.Blocks.Add(loose); loose = new Block(); } }
-        for (int i = 0; i < lines.Count; i++)
-        {
-            Match start = Start.Match(lines[i]);
-            if (!start.Success)
-            {
-                if (!IsComment(lines[i])) Flush();
-                loose.Lines.Add(lines[i]);
-                if (!IsComment(lines[i])) Flush();
-                continue;
-            }
-            Block entry = loose;
-            loose = new Block();
-            entry.Name = start.Groups[1].Value;
-            entry.Body = entry.Lines.Count;
-            entry.Lines.Add(lines[i]);
-            // continuation: indented lines (and a select's closing brace), with the blank lines between them
-            while (i + 1 < lines.Count)
-            {
-                int next = i + 1;
-                while (next < lines.Count && lines[next].Trim().Length == 0) next++;
-                if (next == lines.Count || lines[next].StartsWith('#') || Start.IsMatch(lines[next])) break;
-                while (i < next) entry.Lines.Add(lines[++i]);
-            }
-            file.Blocks.Add(entry);
-        }
-        Flush();
-        return file;
-    }
-
-    // no BOM handling by the reader: what the file starts with is what is written back
-    public static string ReadText(string path) => Utf8.GetString(File.ReadAllBytes(path));
-    public static FtlFile Load(string path) => Parse(ReadText(path));
-    public override string ToString() => string.Concat(Blocks.Select(b => b.Text));
-
-    public static void Write(string path, string text)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(path));
-        File.WriteAllBytes(path, Utf8.GetBytes(text));
-    }
-
-    /// <summary>Adds <paramref name="more"/> at the end of the file, on a line of its own.</summary>
-    public static void Append(string path, string more)
-    {
-        string text = File.Exists(path) ? ReadText(path) : "";
-        if (text.Length > 0 && !text.EndsWith('\n')) text += "\n";
-        Write(path, text + more);
-    }
-}
-
-/// <summary>
 /// The tool's commands for the messages named by keys: the English in <c>locale/en/&lt;group&gt;.ftl</c>, each
 /// translation in <c>locale/&lt;code&gt;/&lt;group&gt;.ftl</c> (docs/ai/specs/localization.md).
 /// </summary>
@@ -114,6 +30,8 @@ public static class Messages
 
     static string FileOf(string repo, string code, string group) => Path.Combine(repo, "locale", code, group + ".ftl");
 
+    static bool IsTypes(string group) => group.StartsWith("types/", StringComparison.Ordinal);
+
     static Dictionary<string, FtlFile.Block> Entries(string path)
     {
         var entries = new Dictionary<string, FtlFile.Block>(StringComparer.Ordinal);
@@ -126,6 +44,8 @@ public static class Messages
         var english = Groups(Path.Combine(repo, "locale", "en"))
             .ToDictionary(g => g, g => TextGroup.Parse(File.ReadAllText(FileOf(repo, "en", g)), null).Keys.ToList());
         int total = english.Values.Sum(k => k.Count);
+        var types = english.Where(g => IsTypes(g.Key)).SelectMany(g => g.Value).ToList();
+        int descriptions = types.Count(k => k.EndsWith("--desc", StringComparison.Ordinal));
         foreach (string code in Languages(repo, only))
         {
             int human = 0, machine = 0, review = 0;
@@ -141,6 +61,7 @@ public static class Messages
             }
             Console.WriteLine($"{code} messages: {total} keys: {human} human, {machine} machine drafts, {total - human - machine} missing; {review} need review");
         }
+        Console.WriteLine($"of the keys {types.Count - descriptions} are names of types and {descriptions} are their descriptions");
         return 0;
     }
 
@@ -159,6 +80,31 @@ public static class Messages
         if (Catalogs.Tags(english.Template) != Catalogs.Tags(pattern)) yield return "HTML tags differ from the English text";
         if (Catalogs.Tokens(english.Template) != Catalogs.Tokens(pattern)) yield return "%TOKENS differ from the English text";
         if (Catalogs.MixedScript(pattern) is { } word) yield return "the word '" + word + "' mixes Latin letters with another script";
+    }
+
+    static readonly string[] Forms = { "gen", "dat", "acc", "ins", "pre" };
+
+    // the genders a name may have in a language
+    static string[] Genders(string repo, string code)
+    {
+        string file = Path.Combine(repo, "godot", "assets", "locale", code, "language.toml");
+        var language = new LocaleData();
+        if (File.Exists(file)) language.ReadLanguage(File.ReadAllText(file));
+        return language.Genders;
+    }
+
+    /// <summary>
+    /// The problems of a translated entry against its English text. Only a name has attributes: its forms, each
+    /// checked as the text is, and its gender.
+    /// </summary>
+    static IEnumerable<string> Problems((string Template, int[] Order) english, string group, FtlFile.Block entry, string[] genders)
+    {
+        foreach (string problem in Problems(english, entry.Value)) yield return problem;
+        foreach (var (name, value) in entry.Attributes)
+            if (!IsTypes(group) && group != "misc/names") yield return "." + name + ": only the names of types and misc/names have attributes";
+            else if (name == "gender") { if (!genders.Contains(value)) yield return $"the gender {value} is not one of the language's: {string.Join(" ", genders)}"; }
+            else if (!Forms.Contains(name)) yield return "." + name + " is no form of a name: ." + string.Join(" .", Forms) + " .gender";
+            else foreach (string problem in Problems(english, value)) yield return "." + name + ": " + problem;
     }
 
     public static int Check(string repo, string only)
@@ -180,6 +126,7 @@ public static class Messages
         foreach (string code in Languages(repo, only))
         {
             var fluent = new FluentMessages(Path.Combine(repo, "locale", code), code, null);
+            string[] genders = Genders(repo, code);
             foreach (string group in Groups(Path.Combine(repo, "locale", code)))
             {
                 string text = FtlFile.ReadText(FileOf(repo, code, group));
@@ -190,7 +137,7 @@ public static class Messages
                 foreach (FtlFile.Block entry in file.Entries)
                 {
                     if (keys == null || !keys.TryGetValue(entry.Name, out var source)) { Bad($"{code}/{group}/{entry.Name}: obsolete: run update"); continue; }
-                    foreach (string problem in Problems(source, entry.Value))
+                    foreach (string problem in Problems(source, group, entry, genders))
                         Bad($"{code}/{group}/{entry.Name}: {problem}\n  en: {source.Template}\n  {code}: {entry.Value}");
                 }
             }
@@ -215,7 +162,8 @@ public static class Messages
 
     /// <summary>
     /// Brings every language up to the English files: a translation of a key that is gone moves to
-    /// <c>_obsolete</c>, one whose English changed since <paramref name="since"/> is marked for review.
+    /// <c>_obsolete</c>, one whose English changed since <paramref name="since"/> is marked for review. A type's
+    /// translation follows its English to another file of <c>types/</c>.
     /// </summary>
     public static int Update(string repo, string only, string since)
     {
@@ -236,9 +184,21 @@ public static class Messages
             }
             return texts;
         }
+        // where the entry of a type is now: the type tool moves it when the type's generated code changes file
+        var typeEntries = new Lazy<Dictionary<string, (string Group, string Value)>>(() =>
+            Groups(Path.Combine(repo, "locale", "en")).Where(IsTypes)
+                .SelectMany(g => Entries(FileOf(repo, "en", g)).Values.Select(e => (Group: g, Entry: e)))
+                .GroupBy(e => e.Entry.Name).ToDictionary(e => e.Key, e => (e.First().Group, e.First().Entry.Value), StringComparer.Ordinal));
+        // true when the English of the entry changed and the entry had no mark yet: the oldest text is kept
+        static bool Mark(FtlFile.Block entry, string before, string now)
+        {
+            if (before == null || before == now || entry.Comments.Any(c => c.StartsWith(Review, StringComparison.Ordinal))) return false;
+            entry.Lines.Insert(entry.Body++, $"{Review}: the English was \"{Regex.Replace(before, @"\s*\n\s*", " ")}\"\n");
+            return true;
+        }
         foreach (string code in Languages(repo, only))
         {
-            int moved = 0, marked = 0, deleted = 0;
+            int moved = 0, marked = 0, deleted = 0, followed = 0;
             foreach (string group in Groups(Path.Combine(repo, "locale", code)))
             {
                 string path = FileOf(repo, code, group);
@@ -248,33 +208,44 @@ public static class Messages
                 bool changed = gone.Count > 0;
                 foreach (FtlFile.Block entry in file.Entries.Except(gone))
                 {
-                    if (!Old(group).TryGetValue(entry.Name, out string before) || before == english[entry.Name].Value) continue;
-                    if (entry.Comments.Any(c => c.StartsWith(Review, StringComparison.Ordinal))) continue;    // the oldest text is kept
-                    entry.Lines.Insert(entry.Body++, $"{Review}: the English was \"{Regex.Replace(before, @"\s*\n\s*", " ")}\"\n");
+                    if (!Mark(entry, Old(group).GetValueOrDefault(entry.Name), english[entry.Name].Value)) continue;
                     marked++;
                     changed = true;
                 }
                 if (!changed) continue;
                 if (gone.Count > 0)
                 {
-                    // written before it is taken out of its file, so a failure between the two loses nothing
-                    FtlFile.Append(FileOf(repo, code, "_obsolete/" + group), string.Concat(gone.Select(e => e.Text.TrimEnd() + "\n")));
+                    foreach (FtlFile.Block entry in gone)
+                    {
+                        string target = "_obsolete/" + group;
+                        if (IsTypes(group) && typeEntries.Value.TryGetValue(entry.Name, out var now) && !Entries(FileOf(repo, code, now.Group)).ContainsKey(entry.Name))
+                        {
+                            target = now.Group;
+                            if (Mark(entry, Old(group).GetValueOrDefault(entry.Name), now.Value)) marked++;
+                            followed++;
+                        }
+                        else moved++;
+                        // written before it is taken out of its file, so a failure between the two loses nothing
+                        FtlFile.Append(FileOf(repo, code, target), entry.Text.TrimEnd() + "\n");
+                    }
                     file.Blocks.RemoveAll(gone.Contains);
-                    moved += gone.Count;
                 }
                 if (file.Entries.Any()) FtlFile.Write(path, file.ToString());
                 else { File.Delete(path); deleted++; }
             }
-            Console.WriteLine($"{code} messages: {moved} moved to _obsolete, {marked} marked for review, {deleted} empty files deleted (English compared with {since})");
+            Console.WriteLine($"{code} messages: {moved} moved to _obsolete, {followed} moved to the new file of their type, {marked} marked for review, {deleted} empty files deleted (English compared with {since})");
         }
         return 0;
     }
 
+    // {0}: the language; {1}: its genders
     const string ListHelp =
         "# Messages to translate. An item: a number, a tab, the message's key, a tab, its English Fluent text.\n" +
         "# Answer in the file of the same name with .{0}.tsv in place of .en.tsv: a number, a tab, your Fluent pattern.\n" +
         "# A pattern of several lines (a selector) continues on indented lines, as in a .ftl file.\n" +
-        "# Keep the arguments {{ $a1 }}, HTML tags and %TOKENS. CASE($a1, \"acc\"), GENDER($a1), CAPITALIZE(...) may be used.\n";
+        "# Keep the arguments {{ $a1 }}, HTML tags and %TOKENS. CASE($a1, \"acc\"), GENDER($a1), CAPITALIZE(...) may be used.\n" +
+        "# A name (types/... without --desc, misc/names/...) gives its other forms under its text, each on an indented line:\n" +
+        "# .gen = ..., .dat, .acc, .ins, .pre, and .gender (one of: {1}). The marks \\improper and \\proper are left out.\n";
 
     public static int DraftExport(string repo, string code, string outFolder, int size)
     {
@@ -296,7 +267,7 @@ public static class Messages
         int files = 0;
         for (int at = 0; at < todo.Count; at += size, files++)
             FtlFile.Write(Path.Combine(outFolder, $"messages.{files + 1:000}.en.tsv"),
-                string.Format(ListHelp, code) + string.Concat(todo.Skip(at).Take(size).Select((t, i) => (at + i + 1) + "\t" + t + "\n")));
+                string.Format(ListHelp, code, string.Join(" ", Genders(repo, code))) + string.Concat(todo.Skip(at).Take(size).Select((t, i) => (at + i + 1) + "\t" + t + "\n")));
         Console.WriteLine($"messages: {todo.Count} keys without a {code} translation in {files} files under {outFolder}");
         return 0;
     }
@@ -325,6 +296,7 @@ public static class Messages
     public static int DraftApply(string repo, string code, string folder)
     {
         var fluent = new FluentMessages(Path.Combine(repo, "locale", code), code, null);
+        string[] genders = Genders(repo, code);
         var english = new Dictionary<string, Dictionary<string, (string Template, int[] Order)>>(StringComparer.Ordinal);
         var have = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         var add = new SortedDictionary<string, StringBuilder>(StringComparer.Ordinal);
@@ -353,9 +325,10 @@ public static class Messages
                 var bundle = fluent.Bundle(entry, id);
                 var problems = fluent.Problems.ToList();
                 if (pattern.Length == 0 || !bundle.HasMessage(name)) problems.Add("no text");
-                if (FtlFile.Parse(entry).Blocks.Count != 1) problems.Add("a line that is not indented");
-                if (pattern == source.Template) problems.Add("the same as the English");
-                problems.AddRange(Problems(source, pattern));
+                FtlFile parsed = FtlFile.Parse(entry);
+                if (parsed.Blocks.Count != 1) problems.Add("a line that is not indented");
+                problems.AddRange(Problems(source, group, parsed.Blocks[0], genders));
+                if (parsed.Blocks[0].Value == source.Template) problems.Add("the same as the English");
                 if (problems.Count > 0) { Reject(id + ": " + string.Join("; ", problems)); continue; }
                 if (!add.TryGetValue(group, out StringBuilder lines)) add[group] = lines = new StringBuilder();
                 lines.Append(Machine).Append('\n').Append(entry);

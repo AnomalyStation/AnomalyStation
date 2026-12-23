@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_ammo_casing;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/_ammunition.dm:2
     public obj_item_ammo_casing()
     {
-        name = "bullet casing";
-        desc = "A bullet casing.";
+        name = Tt.obj_item_ammo_casing.Text;
+        desc = Tt.obj_item_ammo_casing__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ammo.dmi");
         icon_state = "s-casing";
         worn_icon_state = "bullet";
@@ -61,8 +62,8 @@ public partial class obj_item_ammo_casing_gumball
     // tg: code/game/objects/items/robot/items/food.dm:185
     public obj_item_ammo_casing_gumball()
     {
-        name = "Gumball";
-        desc = "Why are you seeing this?!";
+        name = Tt.obj_item_ammo_casing_gumball.Text;
+        desc = Tt.obj_item_ammo_casing_gumball__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_gumball);
         click_cooldown_override = 2;
     }
@@ -86,8 +87,8 @@ public partial class obj_item_ammo_casing_lollipop
     // tg: code/game/objects/items/robot/items/food.dm:218
     public obj_item_ammo_casing_lollipop()
     {
-        name = "Lollipop";
-        desc = "Why are you seeing this?!";
+        name = Tt.obj_item_ammo_casing_lollipop.Text;
+        desc = Tt.obj_item_ammo_casing_lollipop__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_lollipop);
         click_cooldown_override = 2;
     }
@@ -111,8 +112,8 @@ public partial class obj_item_ammo_casing_canister_shot : obj_item_ammo_casing
     // tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:258
     public obj_item_ammo_casing_canister_shot()
     {
-        name = "Canister Shot";
-        desc = "A gigantic... well, canister of canister shot. Used for reloading the Canister Gatling Gun.";
+        name = Tt.obj_item_ammo_casing_canister_shot.Text;
+        desc = Tt.obj_item_ammo_casing_canister_shot__desc.Text;
         icon_state = "canister_shot";
         obj_flags = 4096;
         throwforce = 0;
@@ -128,8 +129,8 @@ public partial class obj_item_ammo_casing_magic : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/special/magic.dm:2
     public obj_item_ammo_casing_magic()
     {
-        name = "magic casing";
-        desc = "I didn't even know magic needed ammo...";
+        name = Tt.obj_item_ammo_casing_magic.Text;
+        desc = Tt.obj_item_ammo_casing_magic__desc.Text;
         slot_flags = null;
         projectile_type = typeof(obj_projectile_magic);
         firing_effect_type = typeof(obj_effect_temp_visual_dir_setting_firing_effect_magic);
@@ -146,8 +147,8 @@ public partial class obj_item_ammo_casing_magic_tentacle
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:335
     public obj_item_ammo_casing_magic_tentacle()
     {
-        name = "tentacle";
-        desc = "A tentacle.";
+        name = Tt.obj_item_ammo_casing_magic_tentacle.Text;
+        desc = Tt.obj_item_ammo_casing_magic_tentacle__desc.Text;
         projectile_type = typeof(obj_projectile_tentacle);
         caliber = "tentacle";
         firing_effect_type = null;
@@ -592,8 +593,8 @@ public partial class obj_item_ammo_casing_magic_hook : obj_item_ammo_casing_magi
     // tg: code/modules/projectiles/guns/special/meat_hook.dm:49
     public obj_item_ammo_casing_magic_hook()
     {
-        name = "hook";
-        desc = "A hook.";
+        name = Tt.obj_item_ammo_casing_magic_hook.Text;
+        desc = Tt.obj_item_ammo_casing_magic_hook__desc.Text;
         projectile_type = typeof(obj_projectile_hook);
         caliber = "hook";
         firing_effect_type = typeof(obj_effect_temp_visual_dir_setting_firing_effect);
@@ -629,8 +630,8 @@ public partial class obj_item_ammo_casing_strilka310
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:4
     public obj_item_ammo_casing_strilka310()
     {
-        name = ".310 Strilka bullet casing";
-        desc = "A .310 Strilka bullet casing. Casing is a bit of a fib; there is no case, it's just a block of red powder.";
+        name = Tt.obj_item_ammo_casing_strilka310.Text;
+        desc = Tt.obj_item_ammo_casing_strilka310__desc.Text;
         icon_state = "310-casing";
         caliber = ".310 strilka";
         projectile_type = typeof(obj_projectile_bullet_strilka310);
@@ -666,8 +667,8 @@ public partial class obj_item_ammo_casing_strilka310_surplus : obj_item_ammo_cas
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:17
     public obj_item_ammo_casing_strilka310_surplus()
     {
-        name = ".310 Strilka surplus bullet casing";
-        desc = "A .310 Strilka bullet casing. Casing is a bit of a fib; there is no case, it's just a block of red powder. Damp red powder at that.";
+        name = Tt.obj_item_ammo_casing_strilka310_surplus.Text;
+        desc = Tt.obj_item_ammo_casing_strilka310_surplus__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_strilka310_surplus);
     }
 }
@@ -690,8 +691,8 @@ public partial class obj_item_ammo_casing_strilka310_phasic : obj_item_ammo_casi
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:25
     public obj_item_ammo_casing_strilka310_phasic()
     {
-        name = ".310 Strilka phasic bullet casing";
-        desc = "A phasic .310 Strilka bullet casing.";
+        name = Tt.obj_item_ammo_casing_strilka310_phasic.Text;
+        desc = Tt.obj_item_ammo_casing_strilka310_phasic__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_strilka310_phasic);
     }
 }
@@ -706,8 +707,8 @@ public partial class obj_item_ammo_casing_energy : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/energy/_energy.dm:2
     public obj_item_ammo_casing_energy()
     {
-        name = "energy weapon lens";
-        desc = "The part of the gun that makes the laser go pew.";
+        name = Tt.obj_item_ammo_casing_energy.Text;
+        desc = Tt.obj_item_ammo_casing_energy__desc.Text;
         caliber = "energy";
         projectile_type = typeof(obj_projectile_energy);
         slot_flags = null;
@@ -1821,8 +1822,8 @@ public partial class obj_item_ammo_casing_mm40 : obj_item_ammo_casing
     // tg: code/modules/awaymissions/mission_code/heretic/naval_cannon.dm:16
     public obj_item_ammo_casing_mm40()
     {
-        name = "40mm shell";
-        desc = "A 40mm shell.";
+        name = Tt.obj_item_ammo_casing_mm40.Text;
+        desc = Tt.obj_item_ammo_casing_mm40__desc.Text;
         caliber = "40MM_shell";
         projectile_type = typeof(obj_projectile_bullet_mm40);
         icon_state = "40mm-shell";
@@ -1838,8 +1839,8 @@ public partial class obj_item_ammo_casing_laser
     // tg: code/modules/projectiles/ammunition/energy/laser.dm:184
     public obj_item_ammo_casing_laser()
     {
-        name = "laser casing";
-        desc = "You shouldn't be seeing this.";
+        name = Tt.obj_item_ammo_casing_laser.Text;
+        desc = Tt.obj_item_ammo_casing_laser__desc.Text;
         caliber = "laser";
         icon_state = "s-casing-live";
         base_icon_state = "s-casing-live";
@@ -2046,7 +2047,7 @@ public partial class obj_item_ammo_casing_hivebot : obj_item_ammo_casing
     // tg: code/modules/mob/living/basic/space_fauna/hivebot/_hivebot.dm:138
     public obj_item_ammo_casing_hivebot()
     {
-        name = "hivebot bullet casing";
+        name = Tt.obj_item_ammo_casing_hivebot.Text;
         projectile_type = typeof(obj_projectile_hivebotbullet);
     }
 }
@@ -2058,8 +2059,8 @@ public partial class obj_item_ammo_casing_glockroach : obj_item_ammo_casing
     // tg: code/modules/mob/living/basic/vermin/cockroach/cockroach.dm:224
     public obj_item_ammo_casing_glockroach()
     {
-        name = "0.9mm bullet casing";
-        desc = "A... 0.9mm bullet casing? What?";
+        name = Tt.obj_item_ammo_casing_glockroach.Text;
+        desc = Tt.obj_item_ammo_casing_glockroach__desc.Text;
         projectile_type = typeof(obj_projectile_glockroachbullet);
     }
 }
@@ -2071,7 +2072,7 @@ public partial class obj_item_ammo_casing_spent : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/_ammunition.dm:51
     public obj_item_ammo_casing_spent()
     {
-        name = "spent bullet casing";
+        name = Tt.obj_item_ammo_casing_spent.Text;
         loaded_projectile = null;
     }
 }
@@ -2086,8 +2087,8 @@ public partial class obj_item_ammo_casing_foam_dart
     // tg: code/modules/projectiles/ammunition/ballistic/foam.dm:2
     public obj_item_ammo_casing_foam_dart()
     {
-        name = "foam dart";
-        desc = "It's Donk or Don't! Ages 8 and up.";
+        name = Tt.obj_item_ammo_casing_foam_dart.Text;
+        desc = Tt.obj_item_ammo_casing_foam_dart__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_foam_dart);
         caliber = "foam force";
         icon = Dm.resource("icons/obj/weapons/guns/toy.dmi");
@@ -2113,8 +2114,8 @@ public partial class obj_item_ammo_casing_foam_dart_riot : obj_item_ammo_casing_
     // tg: code/modules/projectiles/ammunition/ballistic/foam.dm:58
     public obj_item_ammo_casing_foam_dart_riot()
     {
-        name = "riot foam dart";
-        desc = "Whose smart idea was it to use toys as crowd control? Ages 18 and up.";
+        name = Tt.obj_item_ammo_casing_foam_dart_riot.Text;
+        desc = Tt.obj_item_ammo_casing_foam_dart_riot__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_foam_dart_riot);
         icon_state = "foamdart_riot";
         base_icon_state = "foamdart_riot";
@@ -2137,7 +2138,7 @@ public partial class obj_item_ammo_casing_harpoon
     // tg: code/modules/projectiles/ammunition/ballistic/harpoon.dm:2
     public obj_item_ammo_casing_harpoon()
     {
-        name = "harpoon";
+        name = Tt.obj_item_ammo_casing_harpoon.Text;
         caliber = "harpoon";
         icon_state = "magspear";
         base_icon_state = "magspear";
@@ -2153,8 +2154,8 @@ public partial class obj_item_ammo_casing_junk : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/junk.dm:4
     public obj_item_ammo_casing_junk()
     {
-        name = "improvised junk round";
-        desc = "What is in the shell? Shoot it to find out.";
+        name = Tt.obj_item_ammo_casing_junk.Text;
+        desc = Tt.obj_item_ammo_casing_junk__desc.Text;
         icon_state = "improvshell";
         caliber = "junk";
         projectile_type = typeof(obj_projectile_bullet_junk);
@@ -2252,8 +2253,8 @@ public partial class obj_item_ammo_casing_m7mm : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/lmg.dm:4
     public obj_item_ammo_casing_m7mm()
     {
-        name = "7mm bullet casing";
-        desc = "A 7mm bullet casing.";
+        name = Tt.obj_item_ammo_casing_m7mm.Text;
+        desc = Tt.obj_item_ammo_casing_m7mm__desc.Text;
         icon_state = "762-casing";
         caliber = "a7mm";
         projectile_type = typeof(obj_projectile_bullet_a7mm);
@@ -2267,8 +2268,8 @@ public partial class obj_item_ammo_casing_m7mm_ap : obj_item_ammo_casing_m7mm
     // tg: code/modules/projectiles/ammunition/ballistic/lmg.dm:11
     public obj_item_ammo_casing_m7mm_ap()
     {
-        name = "7mm armor-piercing bullet casing";
-        desc = "A 7mm bullet casing designed with a hardened-tipped core to help penetrate armored targets.";
+        name = Tt.obj_item_ammo_casing_m7mm_ap.Text;
+        desc = Tt.obj_item_ammo_casing_m7mm_ap__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_a7mm_ap);
     }
 }
@@ -2280,8 +2281,8 @@ public partial class obj_item_ammo_casing_m7mm_hollow : obj_item_ammo_casing_m7m
     // tg: code/modules/projectiles/ammunition/ballistic/lmg.dm:16
     public obj_item_ammo_casing_m7mm_hollow()
     {
-        name = "7mm hollow-point bullet casing";
-        desc = "A 7mm bullet casing designed to cause more damage to unarmored targets.";
+        name = Tt.obj_item_ammo_casing_m7mm_hollow.Text;
+        desc = Tt.obj_item_ammo_casing_m7mm_hollow__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_a7mm_hp);
     }
 }
@@ -2293,8 +2294,8 @@ public partial class obj_item_ammo_casing_m7mm_incen : obj_item_ammo_casing_m7mm
     // tg: code/modules/projectiles/ammunition/ballistic/lmg.dm:21
     public obj_item_ammo_casing_m7mm_incen()
     {
-        name = "7mm incendiary bullet casing";
-        desc = "A 7mm bullet casing designed with a chemical-filled capsule on the tip that when burst, reacts with the atmosphere to produce a fireball, engulfing the target in flames.";
+        name = Tt.obj_item_ammo_casing_m7mm_incen.Text;
+        desc = Tt.obj_item_ammo_casing_m7mm_incen__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_incendiary_a7mm);
     }
 }
@@ -2306,8 +2307,8 @@ public partial class obj_item_ammo_casing_m7mm_match : obj_item_ammo_casing_m7mm
     // tg: code/modules/projectiles/ammunition/ballistic/lmg.dm:26
     public obj_item_ammo_casing_m7mm_match()
     {
-        name = "7mm match bullet casing";
-        desc = "A 7mm bullet casing manufactured to unfailingly high standards, you could pull off some cool trickshots with this.";
+        name = Tt.obj_item_ammo_casing_m7mm_match.Text;
+        desc = Tt.obj_item_ammo_casing_m7mm_match__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_a7mm_match);
     }
 }
@@ -2319,8 +2320,8 @@ public partial class obj_item_ammo_casing_m7mm_bouncy : obj_item_ammo_casing_m7m
     // tg: code/modules/projectiles/ammunition/ballistic/lmg.dm:31
     public obj_item_ammo_casing_m7mm_bouncy()
     {
-        name = "7mm rubber bullet casing";
-        desc = "A 7mm rubber bullet casing manufactured to unfailingly disastrous standards, you could piss off a lot of people spraying this down a hallway.";
+        name = Tt.obj_item_ammo_casing_m7mm_bouncy.Text;
+        desc = Tt.obj_item_ammo_casing_m7mm_bouncy__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_a7mm_bouncy);
     }
 }
@@ -2332,8 +2333,8 @@ public partial class obj_item_ammo_casing_c10mm : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:4
     public obj_item_ammo_casing_c10mm()
     {
-        name = "10mm bullet casing";
-        desc = "A 10mm bullet casing.";
+        name = Tt.obj_item_ammo_casing_c10mm.Text;
+        desc = Tt.obj_item_ammo_casing_c10mm__desc.Text;
         caliber = "10mm";
         projectile_type = typeof(obj_projectile_bullet_c10mm);
         newtonian_force = 0.75f;
@@ -2347,8 +2348,8 @@ public partial class obj_item_ammo_casing_c10mm_ap : obj_item_ammo_casing_c10mm
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:11
     public obj_item_ammo_casing_c10mm_ap()
     {
-        name = "10mm armor-piercing bullet casing";
-        desc = "A 10mm armor-piercing bullet casing.";
+        name = Tt.obj_item_ammo_casing_c10mm_ap.Text;
+        desc = Tt.obj_item_ammo_casing_c10mm_ap__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c10mm_ap);
     }
 }
@@ -2360,8 +2361,8 @@ public partial class obj_item_ammo_casing_c10mm_hp : obj_item_ammo_casing_c10mm
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:16
     public obj_item_ammo_casing_c10mm_hp()
     {
-        name = "10mm hollow-point bullet casing";
-        desc = "A 10mm hollow-point bullet casing.";
+        name = Tt.obj_item_ammo_casing_c10mm_hp.Text;
+        desc = Tt.obj_item_ammo_casing_c10mm_hp__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c10mm_hp);
     }
 }
@@ -2373,8 +2374,8 @@ public partial class obj_item_ammo_casing_c10mm_fire : obj_item_ammo_casing_c10m
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:21
     public obj_item_ammo_casing_c10mm_fire()
     {
-        name = "10mm incendiary bullet casing";
-        desc = "A 10mm incendiary bullet casing.";
+        name = Tt.obj_item_ammo_casing_c10mm_fire.Text;
+        desc = Tt.obj_item_ammo_casing_c10mm_fire__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_incendiary_c10mm);
     }
 }
@@ -2386,8 +2387,8 @@ public partial class obj_item_ammo_casing_c9mm : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:28
     public obj_item_ammo_casing_c9mm()
     {
-        name = "9mm bullet casing";
-        desc = "A 9mm bullet casing.";
+        name = Tt.obj_item_ammo_casing_c9mm.Text;
+        desc = Tt.obj_item_ammo_casing_c9mm__desc.Text;
         caliber = "9mm";
         projectile_type = typeof(obj_projectile_bullet_c9mm);
         newtonian_force = 0.75f;
@@ -2401,8 +2402,8 @@ public partial class obj_item_ammo_casing_c9mm_ap : obj_item_ammo_casing_c9mm
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:35
     public obj_item_ammo_casing_c9mm_ap()
     {
-        name = "9mm armor-piercing bullet casing";
-        desc = "A 9mm armor-piercing bullet casing.";
+        name = Tt.obj_item_ammo_casing_c9mm_ap.Text;
+        desc = Tt.obj_item_ammo_casing_c9mm_ap__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c9mm_ap);
     }
 }
@@ -2414,8 +2415,8 @@ public partial class obj_item_ammo_casing_c9mm_hp : obj_item_ammo_casing_c9mm
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:40
     public obj_item_ammo_casing_c9mm_hp()
     {
-        name = "9mm hollow-point bullet casing";
-        desc = "A 9mm hollow-point bullet casing.";
+        name = Tt.obj_item_ammo_casing_c9mm_hp.Text;
+        desc = Tt.obj_item_ammo_casing_c9mm_hp__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c9mm_hp);
     }
 }
@@ -2427,8 +2428,8 @@ public partial class obj_item_ammo_casing_c9mm_fire : obj_item_ammo_casing_c9mm
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:45
     public obj_item_ammo_casing_c9mm_fire()
     {
-        name = "9mm incendiary bullet casing";
-        desc = "A 9mm incendiary bullet casing.";
+        name = Tt.obj_item_ammo_casing_c9mm_fire.Text;
+        desc = Tt.obj_item_ammo_casing_c9mm_fire__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_incendiary_c9mm);
     }
 }
@@ -2440,8 +2441,8 @@ public partial class obj_item_ammo_casing_a50ae : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:52
     public obj_item_ammo_casing_a50ae()
     {
-        name = ".50AE bullet casing";
-        desc = "A .50AE bullet casing.";
+        name = Tt.obj_item_ammo_casing_a50ae.Text;
+        desc = Tt.obj_item_ammo_casing_a50ae__desc.Text;
         caliber = ".50AE";
         projectile_type = typeof(obj_projectile_bullet_a50ae);
     }
@@ -2456,8 +2457,8 @@ public partial class obj_item_ammo_casing_c160smart
     // tg: code/modules/projectiles/ammunition/ballistic/pistol.dm:60
     public obj_item_ammo_casing_c160smart()
     {
-        name = ".160 smart bullet casing";
-        desc = "A .160 smart bullet with a small charge of booster propellant at the bottom.";
+        name = Tt.obj_item_ammo_casing_c160smart.Text;
+        desc = Tt.obj_item_ammo_casing_c160smart__desc.Text;
         icon_state = "smartgun_casing";
         caliber = ".160 Smart";
         projectile_type = typeof(obj_projectile_bullet_c160smart);
@@ -2471,8 +2472,8 @@ public partial class obj_item_ammo_casing_c357 : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:4
     public obj_item_ammo_casing_c357()
     {
-        name = ".357 bullet casing";
-        desc = "A .357 bullet casing.";
+        name = Tt.obj_item_ammo_casing_c357.Text;
+        desc = Tt.obj_item_ammo_casing_c357__desc.Text;
         caliber = ".357";
         projectile_type = typeof(obj_projectile_bullet_c357);
     }
@@ -2503,8 +2504,8 @@ public partial class obj_item_ammo_casing_c357_match : obj_item_ammo_casing_c357
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:14
     public obj_item_ammo_casing_c357_match()
     {
-        name = ".357 match bullet casing";
-        desc = "A .357 bullet casing, manufactured to exceedingly high standards.";
+        name = Tt.obj_item_ammo_casing_c357_match.Text;
+        desc = Tt.obj_item_ammo_casing_c357_match__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c357_match);
     }
 }
@@ -2516,7 +2517,7 @@ public partial class obj_item_ammo_casing_c357_phasic : obj_item_ammo_casing_c35
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:19
     public obj_item_ammo_casing_c357_phasic()
     {
-        name = ".357 phasic bullet casing";
+        name = Tt.obj_item_ammo_casing_c357_phasic.Text;
         projectile_type = typeof(obj_projectile_bullet_c357_phasic);
     }
 }
@@ -2528,7 +2529,7 @@ public partial class obj_item_ammo_casing_c357_heartseeker
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:23
     public obj_item_ammo_casing_c357_heartseeker()
     {
-        name = ".357 heartseeker bullet casing";
+        name = Tt.obj_item_ammo_casing_c357_heartseeker.Text;
         projectile_type = typeof(obj_projectile_bullet_c357_heartseeker);
     }
 }
@@ -2540,8 +2541,8 @@ public partial class obj_item_ammo_casing_n762 : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:34
     public obj_item_ammo_casing_n762()
     {
-        name = "7.62x38mmR bullet casing";
-        desc = "A 7.62x38mmR bullet casing.";
+        name = Tt.obj_item_ammo_casing_n762.Text;
+        desc = Tt.obj_item_ammo_casing_n762__desc.Text;
         caliber = "n762";
         projectile_type = typeof(obj_projectile_bullet_n762);
     }
@@ -2556,8 +2557,8 @@ public partial class obj_item_ammo_casing_c38 : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:42
     public obj_item_ammo_casing_c38()
     {
-        name = ".38 bullet casing";
-        desc = "A .38 bullet casing.";
+        name = Tt.obj_item_ammo_casing_c38.Text;
+        desc = Tt.obj_item_ammo_casing_c38__desc.Text;
         caliber = ".38";
         projectile_type = typeof(obj_projectile_bullet_c38);
     }
@@ -2570,8 +2571,8 @@ public partial class obj_item_ammo_casing_c38_trac : obj_item_ammo_casing_c38
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:50
     public obj_item_ammo_casing_c38_trac()
     {
-        name = ".38 TRAC bullet casing";
-        desc = "A .38 \"TRAC\" bullet casing.";
+        name = Tt.obj_item_ammo_casing_c38_trac.Text;
+        desc = Tt.obj_item_ammo_casing_c38_trac__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c38_trac);
     }
 }
@@ -2583,8 +2584,8 @@ public partial class obj_item_ammo_casing_c38_match : obj_item_ammo_casing_c38
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:55
     public obj_item_ammo_casing_c38_match()
     {
-        name = ".38 Match bullet casing";
-        desc = "A .38 bullet casing, manufactured to exceedingly high standards.";
+        name = Tt.obj_item_ammo_casing_c38_match.Text;
+        desc = Tt.obj_item_ammo_casing_c38_match__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c38_match);
     }
 }
@@ -2596,8 +2597,8 @@ public partial class obj_item_ammo_casing_c38_match_bouncy : obj_item_ammo_casin
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:60
     public obj_item_ammo_casing_c38_match_bouncy()
     {
-        name = ".38 Rubber bullet casing";
-        desc = "A .38 rubber bullet casing, manufactured to exceedingly bouncy standards.";
+        name = Tt.obj_item_ammo_casing_c38_match_bouncy.Text;
+        desc = Tt.obj_item_ammo_casing_c38_match_bouncy__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c38_match_bouncy);
     }
 }
@@ -2609,8 +2610,8 @@ public partial class obj_item_ammo_casing_c38_match_true : obj_item_ammo_casing_
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:65
     public obj_item_ammo_casing_c38_match_true()
     {
-        name = ".38 True Strike bullet casing";
-        desc = "A .38 True Strike bullet casing.";
+        name = Tt.obj_item_ammo_casing_c38_match_true.Text;
+        desc = Tt.obj_item_ammo_casing_c38_match_true__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c38_match_true);
     }
 }
@@ -2622,8 +2623,8 @@ public partial class obj_item_ammo_casing_c38_dumdum : obj_item_ammo_casing_c38
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:70
     public obj_item_ammo_casing_c38_dumdum()
     {
-        name = ".38 DumDum bullet casing";
-        desc = "A .38 DumDum bullet casing.";
+        name = Tt.obj_item_ammo_casing_c38_dumdum.Text;
+        desc = Tt.obj_item_ammo_casing_c38_dumdum__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c38_dumdum);
     }
 }
@@ -2635,8 +2636,8 @@ public partial class obj_item_ammo_casing_c38_hotshot : obj_item_ammo_casing_c38
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:75
     public obj_item_ammo_casing_c38_hotshot()
     {
-        name = ".38 Hot Shot bullet casing";
-        desc = "A .38 Hot Shot bullet casing.";
+        name = Tt.obj_item_ammo_casing_c38_hotshot.Text;
+        desc = Tt.obj_item_ammo_casing_c38_hotshot__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c38_hotshot);
     }
 }
@@ -2648,8 +2649,8 @@ public partial class obj_item_ammo_casing_c38_iceblox : obj_item_ammo_casing_c38
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:80
     public obj_item_ammo_casing_c38_iceblox()
     {
-        name = ".38 Iceblox bullet casing";
-        desc = "A .38 Iceblox bullet casing.";
+        name = Tt.obj_item_ammo_casing_c38_iceblox.Text;
+        desc = Tt.obj_item_ammo_casing_c38_iceblox__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c38_iceblox);
     }
 }
@@ -2661,8 +2662,8 @@ public partial class obj_item_ammo_casing_c38_flare : obj_item_ammo_casing_c38
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:85
     public obj_item_ammo_casing_c38_flare()
     {
-        name = ".38 flare casing";
-        desc = "A .38 flare casing.";
+        name = Tt.obj_item_ammo_casing_c38_flare.Text;
+        desc = Tt.obj_item_ammo_casing_c38_flare__desc.Text;
         icon_state = "sL-casing";
         projectile_type = typeof(obj_projectile_beam_laser_flare);
         lead_or_laser = "laser";
@@ -2676,8 +2677,8 @@ public partial class obj_item_ammo_casing_c38_holy : obj_item_ammo_casing_c38
     // tg: code/modules/religion/burdened/psyker.dm:224
     public obj_item_ammo_casing_c38_holy()
     {
-        name = "lucky .38 bullet casing";
-        desc = "A lucky .38 bullet casing. You feel lucky just holding it.";
+        name = Tt.obj_item_ammo_casing_c38_holy.Text;
+        desc = Tt.obj_item_ammo_casing_c38_holy__desc.Text;
         caliber = ".38";
         projectile_type = typeof(obj_projectile_bullet_c38_holy);
     }
@@ -2700,8 +2701,8 @@ public partial class obj_item_ammo_casing_pea
     // tg: code/modules/projectiles/ammunition/ballistic/revolver.dm:93
     public obj_item_ammo_casing_pea()
     {
-        name = "pea bullet casing";
-        desc = "A bizarre pea bullet.";
+        name = Tt.obj_item_ammo_casing_pea.Text;
+        desc = Tt.obj_item_ammo_casing_pea__desc.Text;
         caliber = "pea";
         icon_state = "pea";
         projectile_type = typeof(obj_projectile_bullet_pea);
@@ -2715,8 +2716,8 @@ public partial class obj_item_ammo_casing_a223 : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:32
     public obj_item_ammo_casing_a223()
     {
-        name = ".223 bullet casing";
-        desc = "A .223 bullet casing.";
+        name = Tt.obj_item_ammo_casing_a223.Text;
+        desc = Tt.obj_item_ammo_casing_a223__desc.Text;
         icon_state = "223-casing";
         caliber = "a223";
         projectile_type = typeof(obj_projectile_bullet_a223);
@@ -2730,8 +2731,8 @@ public partial class obj_item_ammo_casing_a223_phasic : obj_item_ammo_casing_a22
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:39
     public obj_item_ammo_casing_a223_phasic()
     {
-        name = ".223 phasic bullet casing";
-        desc = "A .223 phasic bullet casing.";
+        name = Tt.obj_item_ammo_casing_a223_phasic.Text;
+        desc = Tt.obj_item_ammo_casing_a223_phasic__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_a223_phasic);
     }
 }
@@ -2754,8 +2755,8 @@ public partial class obj_item_ammo_casing_a40mm : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:49
     public obj_item_ammo_casing_a40mm()
     {
-        name = "40mm HE shell";
-        desc = "A cased high explosive grenade that can only be activated once fired out of a ballistic grenade launcher.";
+        name = Tt.obj_item_ammo_casing_a40mm.Text;
+        desc = Tt.obj_item_ammo_casing_a40mm__desc.Text;
         caliber = "40mm";
         icon_state = "40mmHE";
         projectile_type = typeof(obj_projectile_bullet_a40mm);
@@ -2770,8 +2771,8 @@ public partial class obj_item_ammo_casing_a40mm_rubber : obj_item_ammo_casing_a4
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:57
     public obj_item_ammo_casing_a40mm_rubber()
     {
-        name = "40mm rubber shell";
-        desc = "A cased rubber puck. The big brother of the beanbag slug. Made for stopping someone dead in their tracks.";
+        name = Tt.obj_item_ammo_casing_a40mm_rubber.Text;
+        desc = Tt.obj_item_ammo_casing_a40mm_rubber__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_shotgun_beanbag_a40mm);
     }
 
@@ -2790,8 +2791,8 @@ public partial class obj_item_ammo_casing_a40mm_flak : obj_item_ammo_casing_a40m
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:63
     public obj_item_ammo_casing_a40mm_flak()
     {
-        name = "40mm titanium flak shell";
-        desc = "An oversized shotgun case. The big brother of buckshot, this shell launches dense titanium shells for immense damage to armor and flesh alike.";
+        name = Tt.obj_item_ammo_casing_a40mm_flak.Text;
+        desc = Tt.obj_item_ammo_casing_a40mm_flak__desc.Text;
         pellets = 8;
         variance = 10;
         projectile_type = typeof(obj_projectile_bullet_pellet_shotgun_buckshot_milspec_flak);
@@ -2805,8 +2806,8 @@ public partial class obj_item_ammo_casing_a40mm_incendiary : obj_item_ammo_casin
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:70
     public obj_item_ammo_casing_a40mm_incendiary()
     {
-        name = "40mm incendiary shell";
-        desc = "A cased incendiary explosive grenade that can only be activated once fired out of a ballistic grenade launcher. Creates a mighty conflagration. A favourite of inquisitors.";
+        name = Tt.obj_item_ammo_casing_a40mm_incendiary.Text;
+        desc = Tt.obj_item_ammo_casing_a40mm_incendiary__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_a40mm_incendiary);
     }
 }
@@ -2818,8 +2819,8 @@ public partial class obj_item_ammo_casing_a40mm_tear_gas : obj_item_ammo_casing_
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:75
     public obj_item_ammo_casing_a40mm_tear_gas()
     {
-        name = "40mm tear gas shell";
-        desc = "A cased tear gas grenade that can only be activated once fired out of a ballistic grenade launcher. Spreads a large amount of tear gas into the air upon impact. Great for suppressing riots, protests and birthday parties!";
+        name = Tt.obj_item_ammo_casing_a40mm_tear_gas.Text;
+        desc = Tt.obj_item_ammo_casing_a40mm_tear_gas__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_a40mm_tear_gas);
     }
 
@@ -2838,8 +2839,8 @@ public partial class obj_item_ammo_casing_rebar
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:88
     public obj_item_ammo_casing_rebar()
     {
-        name = "Sharpened Iron Rod";
-        desc = "A Sharpened Iron rod. It's Pointy!";
+        name = Tt.obj_item_ammo_casing_rebar.Text;
+        desc = Tt.obj_item_ammo_casing_rebar__desc.Text;
         caliber = "sharpened rod";
         icon_state = "rod_sharp";
         base_icon_state = "rod_sharp";
@@ -2862,8 +2863,8 @@ public partial class obj_item_ammo_casing_rebar_syndie : obj_item_ammo_casing_re
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:106
     public obj_item_ammo_casing_rebar_syndie()
     {
-        name = "Jagged Iron Rod";
-        desc = "An Iron rod, with notches cut into it. You really don't want this stuck in you.";
+        name = Tt.obj_item_ammo_casing_rebar_syndie.Text;
+        desc = Tt.obj_item_ammo_casing_rebar_syndie__desc.Text;
         caliber = "sharpened rod";
         icon_state = "rod_jagged";
         base_icon_state = "rod_jagged";
@@ -2885,8 +2886,8 @@ public partial class obj_item_ammo_casing_rebar_zaukerite : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:116
     public obj_item_ammo_casing_rebar_zaukerite()
     {
-        name = "zaukerite sliver";
-        desc = "A sliver of a zaukerite crystal. Due to its irregular, jagged edges, removal of an embedded zaukerite sliver should only be done by trained surgeons.";
+        name = Tt.obj_item_ammo_casing_rebar_zaukerite.Text;
+        desc = Tt.obj_item_ammo_casing_rebar_zaukerite__desc.Text;
         caliber = "sharpened rod";
         icon_state = "rod_zaukerite";
         base_icon_state = "rod_zaukerite";
@@ -2901,8 +2902,8 @@ public partial class obj_item_ammo_casing_rebar_hydrogen : obj_item_ammo_casing_
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:124
     public obj_item_ammo_casing_rebar_hydrogen()
     {
-        name = "metallic hydrogen bolt";
-        desc = "An ultra-sharp rod made from pure metallic hydrogen. Armor may as well not exist.";
+        name = Tt.obj_item_ammo_casing_rebar_hydrogen.Text;
+        desc = Tt.obj_item_ammo_casing_rebar_hydrogen__desc.Text;
         caliber = "sharpened rod";
         icon_state = "rod_hydrogen";
         base_icon_state = "rod_hydrogen";
@@ -2919,8 +2920,8 @@ public partial class obj_item_ammo_casing_rebar_healium
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:132
     public obj_item_ammo_casing_rebar_healium()
     {
-        name = "healium crystal bolt";
-        desc = "Who needs a syringe gun, anyway?";
+        name = Tt.obj_item_ammo_casing_rebar_healium.Text;
+        desc = Tt.obj_item_ammo_casing_rebar_healium__desc.Text;
         caliber = "sharpened rod";
         icon_state = "rod_healium";
         base_icon_state = "rod_healium";
@@ -2942,8 +2943,8 @@ public partial class obj_item_ammo_casing_rebar_supermatter : obj_item_ammo_casi
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:201
     public obj_item_ammo_casing_rebar_supermatter()
     {
-        name = "supermatter bolt";
-        desc = "Wait, how is the bow capable of firing this without dusting?";
+        name = Tt.obj_item_ammo_casing_rebar_supermatter.Text;
+        desc = Tt.obj_item_ammo_casing_rebar_supermatter__desc.Text;
         caliber = "sharpened rod";
         icon_state = "rod_supermatter";
         base_icon_state = "rod_supermatter";
@@ -2958,8 +2959,8 @@ public partial class obj_item_ammo_casing_rebar_paperball : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/rifle.dm:209
     public obj_item_ammo_casing_rebar_paperball()
     {
-        name = "paper ball";
-        desc = "Doink!";
+        name = Tt.obj_item_ammo_casing_rebar_paperball.Text;
+        desc = Tt.obj_item_ammo_casing_rebar_paperball__desc.Text;
         caliber = "sharpened rod";
         icon_state = "paperball";
         base_icon_state = "paperball";
@@ -2982,8 +2983,8 @@ public partial class obj_item_ammo_casing_rocket
     // tg: code/modules/projectiles/ammunition/ballistic/rocket.dm:2
     public obj_item_ammo_casing_rocket()
     {
-        name = Dm.text("\\improper Dardo HE rocket");
-        desc = "An 84mm High Explosive rocket. Fire at people and pray.";
+        name = Tt.obj_item_ammo_casing_rocket.Text;
+        desc = Tt.obj_item_ammo_casing_rocket__desc.Text;
         caliber = "84mm";
         icon_state = "srm-8";
         base_icon_state = "srm-8";
@@ -2999,8 +3000,8 @@ public partial class obj_item_ammo_casing_rocket_heap : obj_item_ammo_casing_roc
     // tg: code/modules/projectiles/ammunition/ballistic/rocket.dm:19
     public obj_item_ammo_casing_rocket_heap()
     {
-        name = Dm.text("\\improper Dardo HE-AP rocket");
-        desc = "An 84mm High Explosive All Purpose rocket. For when you just need something to not exist anymore.";
+        name = Tt.obj_item_ammo_casing_rocket_heap.Text;
+        desc = Tt.obj_item_ammo_casing_rocket_heap__desc.Text;
         icon_state = "84mm-heap";
         base_icon_state = "84mm-heap";
         projectile_type = typeof(obj_projectile_bullet_rocket_heap);
@@ -3014,8 +3015,8 @@ public partial class obj_item_ammo_casing_rocket_weak : obj_item_ammo_casing_roc
     // tg: code/modules/projectiles/ammunition/ballistic/rocket.dm:26
     public obj_item_ammo_casing_rocket_weak()
     {
-        name = Dm.text("\\improper Dardo HE Low-Yield rocket");
-        desc = "An 84mm High Explosive rocket. This one isn't quite as devastating.";
+        name = Tt.obj_item_ammo_casing_rocket_weak.Text;
+        desc = Tt.obj_item_ammo_casing_rocket_weak__desc.Text;
         icon_state = "low_yield_rocket";
         base_icon_state = "low_yield_rocket";
         projectile_type = typeof(obj_projectile_bullet_rocket_weak);
@@ -3040,7 +3041,7 @@ public partial class obj_item_ammo_casing_a75
     // tg: code/modules/projectiles/ammunition/ballistic/rocket.dm:36
     public obj_item_ammo_casing_a75()
     {
-        desc = "A .75 bullet casing.";
+        desc = Tt.obj_item_ammo_casing_a75__desc.Text;
         caliber = ".75";
         icon_state = "s-casing-live";
         base_icon_state = "s-casing-live";
@@ -3055,8 +3056,8 @@ public partial class obj_item_ammo_casing_shotgun : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:4
     public obj_item_ammo_casing_shotgun()
     {
-        name = "shotgun slug";
-        desc = "A 12 gauge lead slug.";
+        name = Tt.obj_item_ammo_casing_shotgun.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun__desc.Text;
         icon_state = "blshell";
         worn_icon_state = "shell";
         caliber = "shotgun";
@@ -3079,8 +3080,8 @@ public partial class obj_item_ammo_casing_shotgun_milspec : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:14
     public obj_item_ammo_casing_shotgun_milspec()
     {
-        name = "shotgun milspec slug";
-        desc = "A 12 gauge milspec lead slug.";
+        name = Tt.obj_item_ammo_casing_shotgun_milspec.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_milspec__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_shotgun_slug_milspec);
     }
 }
@@ -3092,8 +3093,8 @@ public partial class obj_item_ammo_casing_shotgun_executioner : obj_item_ammo_ca
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:19
     public obj_item_ammo_casing_shotgun_executioner()
     {
-        name = "executioner slug";
-        desc = "A 12 gauge lead slug purpose built to annihilate flesh on impact.";
+        name = Tt.obj_item_ammo_casing_shotgun_executioner.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_executioner__desc.Text;
         icon_state = "stunshell";
         projectile_type = typeof(obj_projectile_bullet_shotgun_slug_executioner);
     }
@@ -3106,8 +3107,8 @@ public partial class obj_item_ammo_casing_shotgun_pulverizer : obj_item_ammo_cas
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:25
     public obj_item_ammo_casing_shotgun_pulverizer()
     {
-        name = "pulverizer slug";
-        desc = "A 12 gauge lead slug purpose built to annihilate bones on impact.";
+        name = Tt.obj_item_ammo_casing_shotgun_pulverizer.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_pulverizer__desc.Text;
         icon_state = "stunshell";
         projectile_type = typeof(obj_projectile_bullet_shotgun_slug_pulverizer);
     }
@@ -3120,8 +3121,8 @@ public partial class obj_item_ammo_casing_shotgun_beanbag : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:31
     public obj_item_ammo_casing_shotgun_beanbag()
     {
-        name = "beanbag slug";
-        desc = "A weak beanbag slug for riot control.";
+        name = Tt.obj_item_ammo_casing_shotgun_beanbag.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_beanbag__desc.Text;
         icon_state = "bshell";
         projectile_type = typeof(obj_projectile_bullet_shotgun_beanbag);
     }
@@ -3141,8 +3142,8 @@ public partial class obj_item_ammo_casing_shotgun_incendiary : obj_item_ammo_cas
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:38
     public obj_item_ammo_casing_shotgun_incendiary()
     {
-        name = "incendiary slug";
-        desc = "An incendiary-coated shotgun slug.";
+        name = Tt.obj_item_ammo_casing_shotgun_incendiary.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_incendiary__desc.Text;
         icon_state = "ishell";
         projectile_type = typeof(obj_projectile_bullet_incendiary_shotgun);
     }
@@ -3162,8 +3163,8 @@ public partial class obj_item_ammo_casing_shotgun_incendiary_no_trail : obj_item
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:45
     public obj_item_ammo_casing_shotgun_incendiary_no_trail()
     {
-        name = "precision incendiary slug";
-        desc = "An incendiary-coated shotgun slug, specially treated to only ignite on impact.";
+        name = Tt.obj_item_ammo_casing_shotgun_incendiary_no_trail.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_incendiary_no_trail__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_incendiary_shotgun_no_trail);
     }
 }
@@ -3175,8 +3176,8 @@ public partial class obj_item_ammo_casing_shotgun_dragonsbreath : obj_item_ammo_
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:50
     public obj_item_ammo_casing_shotgun_dragonsbreath()
     {
-        name = "dragonsbreath shell";
-        desc = "A shotgun shell which fires a spread of incendiary pellets.";
+        name = Tt.obj_item_ammo_casing_shotgun_dragonsbreath.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_dragonsbreath__desc.Text;
         icon_state = "ishell2";
         projectile_type = typeof(obj_projectile_bullet_incendiary_shotgun_dragonsbreath);
         pellets = 6;
@@ -3199,8 +3200,8 @@ public partial class obj_item_ammo_casing_shotgun_stunslug : obj_item_ammo_casin
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:60
     public obj_item_ammo_casing_shotgun_stunslug()
     {
-        name = "taser slug";
-        desc = "A stunning taser slug.";
+        name = Tt.obj_item_ammo_casing_shotgun_stunslug.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_stunslug__desc.Text;
         icon_state = "stunshell";
         projectile_type = typeof(obj_projectile_bullet_shotgun_stunslug);
     }
@@ -3220,8 +3221,8 @@ public partial class obj_item_ammo_casing_shotgun_meteorslug : obj_item_ammo_cas
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:67
     public obj_item_ammo_casing_shotgun_meteorslug()
     {
-        name = "meteorslug shell";
-        desc = "A shotgun shell rigged with CMC technology, which launches a massive slug when fired.";
+        name = Tt.obj_item_ammo_casing_shotgun_meteorslug.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_meteorslug__desc.Text;
         icon_state = "mshell";
         projectile_type = typeof(obj_projectile_bullet_cannonball_meteorslug);
     }
@@ -3241,8 +3242,8 @@ public partial class obj_item_ammo_casing_shotgun_pulseslug : obj_item_ammo_casi
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:74
     public obj_item_ammo_casing_shotgun_pulseslug()
     {
-        name = "pulse slug";
-        desc = "A delicate device which can be loaded into a shotgun. The primer acts as a button which triggers the gain medium and fires a powerful energy blast. While the heat and power drain limit it to one use, it can still allow an operator to engage targets that ballistic ammunition would have difficulty with.";
+        name = Tt.obj_item_ammo_casing_shotgun_pulseslug.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_pulseslug__desc.Text;
         icon_state = "pshell";
         projectile_type = typeof(obj_projectile_beam_pulse_shotgun);
     }
@@ -3262,8 +3263,8 @@ public partial class obj_item_ammo_casing_shotgun_frag12 : obj_item_ammo_casing_
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:83
     public obj_item_ammo_casing_shotgun_frag12()
     {
-        name = "FRAG-12 slug";
-        desc = "A high explosive breaching round for a 12 gauge shotgun.";
+        name = Tt.obj_item_ammo_casing_shotgun_frag12.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_frag12__desc.Text;
         icon_state = "heshell";
         projectile_type = typeof(obj_projectile_bullet_shotgun_frag12);
     }
@@ -3283,8 +3284,8 @@ public partial class obj_item_ammo_casing_shotgun_buckshot : obj_item_ammo_casin
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:90
     public obj_item_ammo_casing_shotgun_buckshot()
     {
-        name = "buckshot shell";
-        desc = "A 12 gauge buckshot shell.";
+        name = Tt.obj_item_ammo_casing_shotgun_buckshot.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_buckshot__desc.Text;
         icon_state = "gshell";
         projectile_type = typeof(obj_projectile_bullet_pellet_shotgun_buckshot);
         pellets = 6;
@@ -3314,8 +3315,8 @@ public partial class obj_item_ammo_casing_shotgun_buckshot_milspec : obj_item_am
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:110
     public obj_item_ammo_casing_shotgun_buckshot_milspec()
     {
-        name = "milspec buckshot shell";
-        desc = "A 12 gauge buckshot shell, used by various paramilitaries and mercernary forces.";
+        name = Tt.obj_item_ammo_casing_shotgun_buckshot_milspec.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_buckshot_milspec__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_pellet_shotgun_buckshot_milspec);
     }
 }
@@ -3338,8 +3339,8 @@ public partial class obj_item_ammo_casing_shotgun_rubbershot : obj_item_ammo_cas
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:118
     public obj_item_ammo_casing_shotgun_rubbershot()
     {
-        name = "rubber shot";
-        desc = "A shotgun casing filled with densely-packed rubber balls, used to incapacitate crowds from a distance.";
+        name = Tt.obj_item_ammo_casing_shotgun_rubbershot.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_rubbershot__desc.Text;
         icon_state = "rshell";
         projectile_type = typeof(obj_projectile_bullet_pellet_shotgun_rubbershot);
         pellets = 6;
@@ -3362,8 +3363,8 @@ public partial class obj_item_ammo_casing_shotgun_incapacitate : obj_item_ammo_c
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:128
     public obj_item_ammo_casing_shotgun_incapacitate()
     {
-        name = "custom incapacitating shot";
-        desc = "A shotgun casing filled with... something. used to incapacitate targets.";
+        name = Tt.obj_item_ammo_casing_shotgun_incapacitate.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_incapacitate__desc.Text;
         icon_state = "bountyshell";
         projectile_type = typeof(obj_projectile_bullet_pellet_shotgun_incapacitate);
         pellets = 12;
@@ -3385,8 +3386,8 @@ public partial class obj_item_ammo_casing_shotgun_flechette : obj_item_ammo_casi
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:137
     public obj_item_ammo_casing_shotgun_flechette()
     {
-        name = "flechette shell";
-        desc = "A shotgun casing filled with small metal darts. Pokes many tiny holes into meat and kevlar alike. Useful for turning someones insides into outsides.";
+        name = Tt.obj_item_ammo_casing_shotgun_flechette.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_flechette__desc.Text;
         icon_state = "flechette";
         projectile_type = typeof(obj_projectile_bullet_pellet_flechette);
         pellets = 8;
@@ -3408,8 +3409,8 @@ public partial class obj_item_ammo_casing_shotgun_flechette_donk : obj_item_ammo
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:147
     public obj_item_ammo_casing_shotgun_flechette_donk()
     {
-        name = Dm.text("\\improper Donk Co. 'Donk Spike' Shell");
-        desc = "Donk Co., looking to create a new and exciting shell to move onto the open market, invented what they call the 'Donk Spike'. A flechette not made from standard ferrous metals. But...plastic. It was a financial failure due to a complete lack of confidence in the product. Now there are millions of these things in landfills across the sector. This is one such example. Looks like a donk-pocket! Tastes like death!";
+        name = Tt.obj_item_ammo_casing_shotgun_flechette_donk.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_flechette_donk__desc.Text;
         icon_state = "flechette_donk";
         projectile_type = typeof(obj_projectile_bullet_pellet_flechette_donk);
         pellets = 5;
@@ -3430,8 +3431,8 @@ public partial class obj_item_ammo_casing_shotgun_ion : obj_item_ammo_casing_sho
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:158
     public obj_item_ammo_casing_shotgun_ion()
     {
-        name = "ion shell";
-        desc = "An advanced shotgun shell which uses a subspace ansible crystal to produce an effect similar to a standard ion rifle. The unique properties of the crystal split the pulse into a spread of individually weaker bolts.";
+        name = Tt.obj_item_ammo_casing_shotgun_ion.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_ion__desc.Text;
         icon_state = "ionshell";
         projectile_type = typeof(obj_projectile_ion_weak);
         pellets = 4;
@@ -3454,8 +3455,8 @@ public partial class obj_item_ammo_casing_shotgun_scatterlaser
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:169
     public obj_item_ammo_casing_shotgun_scatterlaser()
     {
-        name = "scatter laser shell";
-        desc = "An advanced shotgun shell that uses a micro laser to replicate the effects of a scatter laser weapon in a ballistic package.";
+        name = Tt.obj_item_ammo_casing_shotgun_scatterlaser.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_scatterlaser__desc.Text;
         icon_state = "lshell";
         projectile_type = typeof(obj_projectile_beam_scatter);
         pellets = 6;
@@ -3478,8 +3479,8 @@ public partial class obj_item_ammo_casing_shotgun_techshell
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:188
     public obj_item_ammo_casing_shotgun_techshell()
     {
-        name = "unloaded technological shell";
-        desc = "A high-tech shotgun shell which can be loaded with materials to produce unique effects.";
+        name = Tt.obj_item_ammo_casing_shotgun_techshell.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_techshell__desc.Text;
         icon_state = "cshell";
         projectile_type = null;
     }
@@ -3501,8 +3502,8 @@ public partial class obj_item_ammo_casing_shotgun_dart
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:205
     public obj_item_ammo_casing_shotgun_dart()
     {
-        name = "shotgun dart";
-        desc = "A dart for use in shotguns. Can be injected with up to 15 units of any chemical.";
+        name = Tt.obj_item_ammo_casing_shotgun_dart.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_dart__desc.Text;
         icon_state = "cshell";
         projectile_type = typeof(obj_projectile_bullet_dart);
     }
@@ -3522,8 +3523,8 @@ public partial class obj_item_ammo_casing_shotgun_dart_large : obj_item_ammo_cas
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:221
     public obj_item_ammo_casing_shotgun_dart_large()
     {
-        name = "XL shotgun dart";
-        desc = "A dart for use in shotguns. Can be injected with up to 25 units of any chemical.";
+        name = Tt.obj_item_ammo_casing_shotgun_dart_large.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_dart_large__desc.Text;
         reagent_amount = 25;
     }
 
@@ -3542,8 +3543,8 @@ public partial class obj_item_ammo_casing_shotgun_dart_bioterror
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:227
     public obj_item_ammo_casing_shotgun_dart_bioterror()
     {
-        name = "bioterror dart";
-        desc = "An improved shotgun dart filled with deadly toxins. Can be injected with up to 30 units of any chemical.";
+        name = Tt.obj_item_ammo_casing_shotgun_dart_bioterror.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_dart_bioterror__desc.Text;
         reagent_amount = 30;
     }
 
@@ -3562,8 +3563,8 @@ public partial class obj_item_ammo_casing_shotgun_breacher : obj_item_ammo_casin
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:241
     public obj_item_ammo_casing_shotgun_breacher()
     {
-        name = "breaching slug";
-        desc = "A 12 gauge anti-material slug. Great for breaching airlocks and windows, quickly and efficiently.";
+        name = Tt.obj_item_ammo_casing_shotgun_breacher.Text;
+        desc = Tt.obj_item_ammo_casing_shotgun_breacher__desc.Text;
         icon_state = "breacher";
         projectile_type = typeof(obj_projectile_bullet_shotgun_breaching);
     }
@@ -3583,8 +3584,8 @@ public partial class obj_item_ammo_casing_c46x30mm : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:4
     public obj_item_ammo_casing_c46x30mm()
     {
-        name = "4.6x30mm bullet casing";
-        desc = "A 4.6x30mm bullet casing.";
+        name = Tt.obj_item_ammo_casing_c46x30mm.Text;
+        desc = Tt.obj_item_ammo_casing_c46x30mm__desc.Text;
         caliber = "4.6x30mm";
         projectile_type = typeof(obj_projectile_bullet_c46x30mm);
     }
@@ -3597,8 +3598,8 @@ public partial class obj_item_ammo_casing_c46x30mm_ap : obj_item_ammo_casing_c46
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:10
     public obj_item_ammo_casing_c46x30mm_ap()
     {
-        name = "4.6x30mm armor-piercing bullet casing";
-        desc = "A 4.6x30mm armor-piercing bullet casing.";
+        name = Tt.obj_item_ammo_casing_c46x30mm_ap.Text;
+        desc = Tt.obj_item_ammo_casing_c46x30mm_ap__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c46x30mm_ap);
     }
 }
@@ -3610,8 +3611,8 @@ public partial class obj_item_ammo_casing_c46x30mm_inc : obj_item_ammo_casing_c4
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:15
     public obj_item_ammo_casing_c46x30mm_inc()
     {
-        name = "4.6x30mm incendiary bullet casing";
-        desc = "A 4.6x30mm incendiary bullet casing.";
+        name = Tt.obj_item_ammo_casing_c46x30mm_inc.Text;
+        desc = Tt.obj_item_ammo_casing_c46x30mm_inc__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_incendiary_c46x30mm);
     }
 }
@@ -3623,8 +3624,8 @@ public partial class obj_item_ammo_casing_c45 : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:22
     public obj_item_ammo_casing_c45()
     {
-        name = ".45 bullet casing";
-        desc = "A .45 bullet casing.";
+        name = Tt.obj_item_ammo_casing_c45.Text;
+        desc = Tt.obj_item_ammo_casing_c45__desc.Text;
         caliber = ".45";
         projectile_type = typeof(obj_projectile_bullet_c45);
     }
@@ -3648,8 +3649,8 @@ public partial class obj_item_ammo_casing_c45_ap : obj_item_ammo_casing_c45
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:31
     public obj_item_ammo_casing_c45_ap()
     {
-        name = ".45 armor-piercing bullet casing";
-        desc = "A .45 bullet casing.";
+        name = Tt.obj_item_ammo_casing_c45_ap.Text;
+        desc = Tt.obj_item_ammo_casing_c45_ap__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c45_ap);
     }
 }
@@ -3661,8 +3662,8 @@ public partial class obj_item_ammo_casing_c45_hp : obj_item_ammo_casing_c45
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:36
     public obj_item_ammo_casing_c45_hp()
     {
-        name = ".45 hollow point bullet casing";
-        desc = "A .45 bullet casing.";
+        name = Tt.obj_item_ammo_casing_c45_hp.Text;
+        desc = Tt.obj_item_ammo_casing_c45_hp__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c45_hp);
     }
 }
@@ -3674,8 +3675,8 @@ public partial class obj_item_ammo_casing_c45_inc : obj_item_ammo_casing_c45
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:41
     public obj_item_ammo_casing_c45_inc()
     {
-        name = ".45 incendiary bullet casing";
-        desc = "A .45 bullet casing.";
+        name = Tt.obj_item_ammo_casing_c45_inc.Text;
+        desc = Tt.obj_item_ammo_casing_c45_inc__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_incendiary_c45);
     }
 }
@@ -3687,8 +3688,8 @@ public partial class obj_item_ammo_casing_c45_reaper : obj_item_ammo_casing_c45
     // tg: code/modules/projectiles/ammunition/ballistic/smg.dm:46
     public obj_item_ammo_casing_c45_reaper()
     {
-        name = ".45 reaper bullet casing";
-        desc = "A .45 reaper bullet casing.";
+        name = Tt.obj_item_ammo_casing_c45_reaper.Text;
+        desc = Tt.obj_item_ammo_casing_c45_reaper__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_c45_reaper);
     }
 }
@@ -3700,8 +3701,8 @@ public partial class obj_item_ammo_casing_p50 : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/sniper.dm:4
     public obj_item_ammo_casing_p50()
     {
-        name = ".50 BMG bullet casing";
-        desc = "A .50 BMG bullet casing.";
+        name = Tt.obj_item_ammo_casing_p50.Text;
+        desc = Tt.obj_item_ammo_casing_p50__desc.Text;
         caliber = ".50BMG";
         projectile_type = typeof(obj_projectile_bullet_p50);
         icon_state = ".50";
@@ -3716,8 +3717,8 @@ public partial class obj_item_ammo_casing_p50_surplus : obj_item_ammo_casing_p50
     // tg: code/modules/projectiles/ammunition/ballistic/sniper.dm:12
     public obj_item_ammo_casing_p50_surplus()
     {
-        name = ".50 BMG surplus bullet casing";
-        desc = "A .50 BMG surplus bullet casing.";
+        name = Tt.obj_item_ammo_casing_p50_surplus.Text;
+        desc = Tt.obj_item_ammo_casing_p50_surplus__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_p50_surplus);
     }
 }
@@ -3729,8 +3730,8 @@ public partial class obj_item_ammo_casing_p50_disruptor : obj_item_ammo_casing_p
     // tg: code/modules/projectiles/ammunition/ballistic/sniper.dm:17
     public obj_item_ammo_casing_p50_disruptor()
     {
-        name = ".50 BMG disruptor bullet casing";
-        desc = "A .50 BMG disruptor bullet casing.";
+        name = Tt.obj_item_ammo_casing_p50_disruptor.Text;
+        desc = Tt.obj_item_ammo_casing_p50_disruptor__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_p50_disruptor);
         icon_state = ".50disruptor";
     }
@@ -3743,8 +3744,8 @@ public partial class obj_item_ammo_casing_p50_incendiary : obj_item_ammo_casing_
     // tg: code/modules/projectiles/ammunition/ballistic/sniper.dm:23
     public obj_item_ammo_casing_p50_incendiary()
     {
-        name = ".50 BMG incendiary bullet casing";
-        desc = "A .50 BMG incendiary bullet casing.";
+        name = Tt.obj_item_ammo_casing_p50_incendiary.Text;
+        desc = Tt.obj_item_ammo_casing_p50_incendiary__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_p50_incendiary);
     }
 }
@@ -3756,8 +3757,8 @@ public partial class obj_item_ammo_casing_p50_penetrator : obj_item_ammo_casing_
     // tg: code/modules/projectiles/ammunition/ballistic/sniper.dm:28
     public obj_item_ammo_casing_p50_penetrator()
     {
-        name = ".50 BMG penetrator round bullet casing";
-        desc = "A .50 BMG penetrator round casing.";
+        name = Tt.obj_item_ammo_casing_p50_penetrator.Text;
+        desc = Tt.obj_item_ammo_casing_p50_penetrator__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_p50_penetrator);
     }
 }
@@ -3769,8 +3770,8 @@ public partial class obj_item_ammo_casing_p50_marksman : obj_item_ammo_casing_p5
     // tg: code/modules/projectiles/ammunition/ballistic/sniper.dm:33
     public obj_item_ammo_casing_p50_marksman()
     {
-        name = ".50 BMG marksman round bullet casing";
-        desc = "A .50 caliber marksman round casing.";
+        name = Tt.obj_item_ammo_casing_p50_marksman.Text;
+        desc = Tt.obj_item_ammo_casing_p50_marksman__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_p50_marksman);
     }
 }
@@ -3782,8 +3783,8 @@ public partial class obj_item_ammo_casing_mm20x138 : obj_item_ammo_casing
     // tg: code/modules/projectiles/ammunition/ballistic/sniper.dm:40
     public obj_item_ammo_casing_mm20x138()
     {
-        name = "20x138mm bullet casing";
-        desc = "A 20x138mm bullet casing.";
+        name = Tt.obj_item_ammo_casing_mm20x138.Text;
+        desc = Tt.obj_item_ammo_casing_mm20x138__desc.Text;
         caliber = ".50BMG";
         projectile_type = typeof(obj_projectile_bullet_mm20x138);
         icon_state = ".50";
@@ -3798,8 +3799,8 @@ public partial class obj_item_ammo_casing_syringegun
     // tg: code/modules/projectiles/ammunition/special/syringe.dm:2
     public obj_item_ammo_casing_syringegun()
     {
-        name = "syringe gun spring";
-        desc = "A high-power spring that throws syringes.";
+        name = Tt.obj_item_ammo_casing_syringegun.Text;
+        desc = Tt.obj_item_ammo_casing_syringegun__desc.Text;
         slot_flags = null;
         projectile_type = typeof(obj_projectile_bullet_dart_syringe);
         firing_effect_type = null;
@@ -3820,8 +3821,8 @@ public partial class obj_item_ammo_casing_chemgun
     // tg: code/modules/projectiles/ammunition/special/syringe.dm:53
     public obj_item_ammo_casing_chemgun()
     {
-        name = "dart synthesiser";
-        desc = "A high-power spring, linked to an energy-based piercing dart synthesiser.";
+        name = Tt.obj_item_ammo_casing_chemgun.Text;
+        desc = Tt.obj_item_ammo_casing_chemgun__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_dart_piercing);
         firing_effect_type = null;
     }
@@ -3834,8 +3835,8 @@ public partial class obj_item_ammo_casing_dnainjector
     // tg: code/modules/projectiles/ammunition/special/syringe.dm:71
     public obj_item_ammo_casing_dnainjector()
     {
-        name = "rigged syringe gun spring";
-        desc = "A high-power spring that throws DNA injectors.";
+        name = Tt.obj_item_ammo_casing_dnainjector.Text;
+        desc = Tt.obj_item_ammo_casing_dnainjector__desc.Text;
         projectile_type = typeof(obj_projectile_bullet_dnainjector);
         firing_effect_type = null;
     }
@@ -3850,8 +3851,8 @@ public partial class obj_item_ammo_casing_arrow
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:3
     public obj_item_ammo_casing_arrow()
     {
-        name = "arrow";
-        desc = "Stabby Stabman!";
+        name = Tt.obj_item_ammo_casing_arrow.Text;
+        desc = Tt.obj_item_ammo_casing_arrow__desc.Text;
         icon = Dm.resource("icons/obj/weapons/bows/arrows.dmi");
         icon_state = "arrow";
         base_icon_state = "arrow";
@@ -3878,8 +3879,8 @@ public partial class obj_item_ammo_casing_arrow_sticky : obj_item_ammo_casing_ar
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:51
     public obj_item_ammo_casing_arrow_sticky()
     {
-        name = "sticky arrow";
-        desc = "A sticky arrow. Not sharp-ended, but ripping it off yourself once hit would be rather difficult and painful.";
+        name = Tt.obj_item_ammo_casing_arrow_sticky.Text;
+        desc = Tt.obj_item_ammo_casing_arrow_sticky__desc.Text;
         icon_state = "sticky_arrow";
         inhand_icon_state = "sticky_arrow";
         base_icon_state = "sticky_arrow";
@@ -3894,8 +3895,8 @@ public partial class obj_item_ammo_casing_arrow_poison : obj_item_ammo_casing_ar
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:80
     public obj_item_ammo_casing_arrow_poison()
     {
-        name = "poisonous arrow";
-        desc = "A poisonous arrow.";
+        name = Tt.obj_item_ammo_casing_arrow_poison.Text;
+        desc = Tt.obj_item_ammo_casing_arrow_poison__desc.Text;
         icon_state = "poison_arrow";
         inhand_icon_state = "poison_arrow";
         base_icon_state = "poison_arrow";
@@ -3910,8 +3911,8 @@ public partial class obj_item_ammo_casing_arrow_holy : obj_item_ammo_casing_arro
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:105
     public obj_item_ammo_casing_arrow_holy()
     {
-        name = "holy arrow";
-        desc = "A holy diver seeking its target.";
+        name = Tt.obj_item_ammo_casing_arrow_holy.Text;
+        desc = Tt.obj_item_ammo_casing_arrow_holy__desc.Text;
         icon_state = "holy_arrow";
         inhand_icon_state = "holy_arrow";
         base_icon_state = "holy_arrow";
@@ -3926,8 +3927,8 @@ public partial class obj_item_ammo_casing_arrow_holy_blazing : obj_item_ammo_cas
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:148
     public obj_item_ammo_casing_arrow_holy_blazing()
     {
-        name = "blazing star arrow";
-        desc = "A holy diver seeking its target, blessed with fire. Will ignite on hit, destroying the arrow. But if you hit an already ignited target...?";
+        name = Tt.obj_item_ammo_casing_arrow_holy_blazing.Text;
+        desc = Tt.obj_item_ammo_casing_arrow_holy_blazing__desc.Text;
         icon_state = "flaming_arrow";
         inhand_icon_state = "flaming_arrow";
         base_icon_state = "flaming_arrow";
@@ -3943,8 +3944,8 @@ public partial class obj_item_ammo_casing_arrow_plastic : obj_item_ammo_casing_a
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:126
     public obj_item_ammo_casing_arrow_plastic()
     {
-        name = "plastic arrow";
-        desc = "The earliest mining teams within the Spinward Sector were the somewhat stout ancestors of the modern settlers. These teams found themselves often unable to access the quality materials they were digging up for equipment maintenance, all being sent off-site. Left with few options, and in need of a way to protect themselves in the hostile work environments of the Spinward, they turned to the one material they had in abundance.";
+        name = Tt.obj_item_ammo_casing_arrow_plastic.Text;
+        desc = Tt.obj_item_ammo_casing_arrow_plastic__desc.Text;
         icon_state = "plastic_arrow";
         base_icon_state = "plastic_arrow";
         projectile_type = typeof(obj_projectile_bullet_arrow_plastic);
@@ -3966,8 +3967,8 @@ public partial class obj_item_ammo_casing_arrow_ashen : obj_item_ammo_casing_arr
     // tg: code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:178
     public obj_item_ammo_casing_arrow_ashen()
     {
-        name = "ashen arrow";
-        desc = "An arrow made from watcher sinew and bone. Seems unusually lethal against the creatures it is made from.";
+        name = Tt.obj_item_ammo_casing_arrow_ashen.Text;
+        desc = Tt.obj_item_ammo_casing_arrow_ashen__desc.Text;
         icon_state = "ashen_arrow";
         inhand_icon_state = "ashen_arrow";
         base_icon_state = "ashen_arrow";

@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_turf_decal_tile;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_effect_turf_decal_tile : obj_effect_turf_decal
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:2
     public obj_effect_turf_decal_tile()
     {
-        name = "tile decal";
+        name = Tt.obj_effect_turf_decal_tile.Text;
         icon_state = "tile_corner";
         layer = 10003;
         alpha = 110;
@@ -31,7 +32,7 @@ public partial class obj_effect_turf_decal_tile_neutral : obj_effect_turf_decal_
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:126
     public obj_effect_turf_decal_tile_neutral()
     {
-        name = "neutral tile decal";
+        name = Tt.obj_effect_turf_decal_tile_neutral.Text;
         color = "#D4D4D4";
         alpha = 50;
     }
@@ -155,7 +156,7 @@ public partial class obj_effect_turf_decal_tile_blue : obj_effect_turf_decal_til
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:46
     public obj_effect_turf_decal_tile_blue()
     {
-        name = "blue tile decal";
+        name = Tt.obj_effect_turf_decal_tile_blue.Text;
         color = "#52B4E9";
     }
 }
@@ -277,7 +278,7 @@ public partial class obj_effect_turf_decal_tile_dark_blue : obj_effect_turf_deca
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:53
     public obj_effect_turf_decal_tile_dark_blue()
     {
-        name = "dark blue tile decal";
+        name = Tt.obj_effect_turf_decal_tile_dark_blue.Text;
         color = "#486091";
     }
 }
@@ -399,7 +400,7 @@ public partial class obj_effect_turf_decal_tile_green : obj_effect_turf_decal_ti
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:61
     public obj_effect_turf_decal_tile_green()
     {
-        name = "green tile decal";
+        name = Tt.obj_effect_turf_decal_tile_green.Text;
         color = "#9FED58";
     }
 }
@@ -521,7 +522,7 @@ public partial class obj_effect_turf_decal_tile_dark_green : obj_effect_turf_dec
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:69
     public obj_effect_turf_decal_tile_dark_green()
     {
-        name = "dark green tile decal";
+        name = Tt.obj_effect_turf_decal_tile_dark_green.Text;
         color = "#439C1E";
     }
 }
@@ -643,7 +644,7 @@ public partial class obj_effect_turf_decal_tile_yellow : obj_effect_turf_decal_t
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:77
     public obj_effect_turf_decal_tile_yellow()
     {
-        name = "yellow tile decal";
+        name = Tt.obj_effect_turf_decal_tile_yellow.Text;
         color = "#EFB341";
     }
 }
@@ -765,7 +766,7 @@ public partial class obj_effect_turf_decal_tile_red : obj_effect_turf_decal_tile
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:85
     public obj_effect_turf_decal_tile_red()
     {
-        name = "red tile decal";
+        name = Tt.obj_effect_turf_decal_tile_red.Text;
         color = "#DE3A3A";
     }
 }
@@ -887,7 +888,7 @@ public partial class obj_effect_turf_decal_tile_dark_red : obj_effect_turf_decal
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:93
     public obj_effect_turf_decal_tile_dark_red()
     {
-        name = "dark red tile decal";
+        name = Tt.obj_effect_turf_decal_tile_dark_red.Text;
         color = "#B11111";
     }
 }
@@ -1009,7 +1010,7 @@ public partial class obj_effect_turf_decal_tile_bar : obj_effect_turf_decal_tile
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:101
     public obj_effect_turf_decal_tile_bar()
     {
-        name = "bar tile decal";
+        name = Tt.obj_effect_turf_decal_tile_bar.Text;
         color = "#791500";
         alpha = 130;
     }
@@ -1132,7 +1133,7 @@ public partial class obj_effect_turf_decal_tile_purple : obj_effect_turf_decal_t
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:110
     public obj_effect_turf_decal_tile_purple()
     {
-        name = "purple tile decal";
+        name = Tt.obj_effect_turf_decal_tile_purple.Text;
         color = "#D381C9";
     }
 }
@@ -1254,7 +1255,7 @@ public partial class obj_effect_turf_decal_tile_brown : obj_effect_turf_decal_ti
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:118
     public obj_effect_turf_decal_tile_brown()
     {
-        name = "brown tile decal";
+        name = Tt.obj_effect_turf_decal_tile_brown.Text;
         color = "#A46106";
     }
 }
@@ -1376,7 +1377,7 @@ public partial class obj_effect_turf_decal_tile_dark : obj_effect_turf_decal_til
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:135
     public obj_effect_turf_decal_tile_dark()
     {
-        name = "dark tile decal";
+        name = Tt.obj_effect_turf_decal_tile_dark.Text;
         color = "#0e0f0f";
     }
 }
@@ -1498,7 +1499,7 @@ public partial class obj_effect_turf_decal_tile_holiday
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:142
     public obj_effect_turf_decal_tile_holiday()
     {
-        name = "ERROR tile decal";
+        name = Tt.obj_effect_turf_decal_tile_holiday.Text;
         color = "#FF0000";
     }
 }
@@ -1510,7 +1511,7 @@ public partial class obj_effect_turf_decal_tile_holiday_rainbow : obj_effect_tur
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:152
     public obj_effect_turf_decal_tile_holiday_rainbow()
     {
-        name = "rainbow tile decal";
+        name = Tt.obj_effect_turf_decal_tile_holiday_rainbow.Text;
         color = "#75C9EB";
         pattern = "rainbow";
     }
@@ -1633,7 +1634,7 @@ public partial class obj_effect_turf_decal_tile_holiday_random : obj_effect_turf
     // tg: code/game/objects/effects/decals/turfdecal/tilecoloring.dm:159
     public obj_effect_turf_decal_tile_holiday_random()
     {
-        name = "colorful tile decal";
+        name = Tt.obj_effect_turf_decal_tile_holiday_random.Text;
         color = "#E300FF";
         pattern = "random";
     }

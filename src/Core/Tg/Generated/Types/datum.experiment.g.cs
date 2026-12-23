@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_experiment;
 
 namespace Anomaly.Core.Tg;
 
@@ -13,7 +14,7 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/experiment")]
 public partial class datum_experiment
 {
-    public string name = "Experiment"; // tg: code/modules/experisci/experiment/types/experiment.dm:11
+    public string name = Tt.datum_experiment.Text; // tg: code/modules/experisci/experiment/types/experiment.dm:11
     public string description = "Base experiment"; // tg: code/modules/experisci/experiment/types/experiment.dm:13
     public string exp_tag = "Base"; // tg: code/modules/experisci/experiment/types/experiment.dm:15
     public DmList allowed_experimentors; // tg: code/modules/experisci/experiment/types/experiment.dm:17
@@ -34,7 +35,7 @@ public partial class datum_experiment_scanning
     // tg: code/modules/experisci/experiment/types/scanning.dm:10
     public datum_experiment_scanning()
     {
-        name = "Scanning Experiment";
+        name = Tt.datum_experiment_scanning.Text;
         description = "Base experiment for scanning atoms";
         exp_tag = "Scan";
         performance_hint = "Perform scanning experiments using a handheld experi-scanner, or the stationary experimental destructive scanner. Destructive scans can only be performed with the experimental destructive scanner.";
@@ -60,7 +61,7 @@ public partial class datum_experiment_scanning_points
     // tg: code/modules/experisci/experiment/types/scanning_points.dm:2
     public datum_experiment_scanning_points()
     {
-        name = "Point Scanning Experiment";
+        name = Tt.datum_experiment_scanning_points.Text;
         description = "Base experiment for scanning experiments tracked by points";
     }
 }
@@ -72,7 +73,7 @@ public partial class datum_experiment_scanning_points_slime : datum_experiment_s
     // tg: code/modules/experisci/experiment/experiments.dm:2
     public datum_experiment_scanning_points_slime()
     {
-        name = "Base Slime Experiment";
+        name = Tt.datum_experiment_scanning_points_slime.Text;
         required_points = 1;
     }
 }
@@ -84,7 +85,7 @@ public partial class datum_experiment_scanning_points_slime_hard : datum_experim
     // tg: code/modules/experisci/experiment/experiments.dm:6
     public datum_experiment_scanning_points_slime_hard()
     {
-        name = "Challenging Slime Survey";
+        name = Tt.datum_experiment_scanning_points_slime_hard.Text;
         description = "Another station has challenged your research team to collect several challenging slime cores, are you up to the task?";
         required_points = 10;
     }
@@ -104,7 +105,7 @@ public partial class datum_experiment_scanning_points_slime_expert : datum_exper
     // tg: code/modules/experisci/experiment/experiments.dm:20
     public datum_experiment_scanning_points_slime_expert()
     {
-        name = "Expert Slime Survey";
+        name = Tt.datum_experiment_scanning_points_slime_expert.Text;
         description = "The intergalactic society of xenobiologists are currently looking for samples of the most complex slime cores, we are tasking your station with providing them with everything they need.";
         required_points = 10;
     }
@@ -126,7 +127,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan
     // tg: code/modules/experisci/experiment/types/scanning_machinery.dm:5
     public datum_experiment_scanning_points_machinery_tiered_scan()
     {
-        name = "Upgraded Machinery Scanning Experiment";
+        name = Tt.datum_experiment_scanning_points_machinery_tiered_scan.Text;
         description = "Base experiment for scanning machinery with upgraded parts";
         exp_tag = "Scan";
     }
@@ -139,7 +140,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan_tier
     // tg: code/modules/experisci/experiment/experiments.dm:199
     public datum_experiment_scanning_points_machinery_tiered_scan_tier2_lathes()
     {
-        name = "Advanced Stock Parts Benchmark";
+        name = Tt.datum_experiment_scanning_points_machinery_tiered_scan_tier2_lathes.Text;
         description = "Our newly-designed advanced machinery components require practical application tests for hints at possible further advancements, as well as a general confirmation that we didn't actually design worse parts somehow.";
         required_points = 6;
         required_tier = 2;
@@ -160,7 +161,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan_tier
     // tg: code/modules/experisci/experiment/experiments.dm:213
     public datum_experiment_scanning_points_machinery_tiered_scan_tier3_bluespacemachines()
     {
-        name = "Bluespace Machinery Attunement";
+        name = Tt.datum_experiment_scanning_points_machinery_tiered_scan_tier3_bluespacemachines.Text;
         description = "Teleportation technology using bluespace capabilities is a high selling point for our company, but the threat of a critical malfunction in calibration procedures wasn't something we predicted to emerge. Since our RnD department has started a flyperson race riot, maybe your advancements in stock parts could help mitigate the buzzing problem.";
         required_points = 4;
         required_tier = 3;
@@ -181,7 +182,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan_tier
     // tg: code/modules/experisci/experiment/experiments.dm:223
     public datum_experiment_scanning_points_machinery_tiered_scan_tier3_variety()
     {
-        name = "High Efficiency Parts Applications Test";
+        name = Tt.datum_experiment_scanning_points_machinery_tiered_scan_tier3_variety.Text;
         description = "We require further testing of the stock part designs to push their efficiency and market price even further.";
         required_points = 15;
         required_tier = 3;
@@ -202,7 +203,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan_tier
     // tg: code/modules/experisci/experiment/experiments.dm:244
     public datum_experiment_scanning_points_machinery_tiered_scan_tier3_mechbay()
     {
-        name = "Military-grade Mech Bay Setup";
+        name = Tt.datum_experiment_scanning_points_machinery_tiered_scan_tier3_mechbay.Text;
         description = "Constructing combat-oriented exosuits is a pricy endeavour. Make sure you have an efficient setup for production, and we'll send over some of our design documents.";
         required_points = 6;
         required_tier = 3;
@@ -223,7 +224,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan_tier
     // tg: code/modules/experisci/experiment/experiments.dm:516
     public datum_experiment_scanning_points_machinery_tiered_scan_tier2_any()
     {
-        name = "Upgraded Stock Parts Benchmark";
+        name = Tt.datum_experiment_scanning_points_machinery_tiered_scan_tier2_any.Text;
         description = "Our newly-designed machinery components require practical application tests for hints at possible further advancements, as well as a general confirmation that we didn't actually design worse parts somehow. Scan any machinery with Upgraded Parts and report the results.";
         required_points = 6;
         required_tier = 2;
@@ -244,7 +245,7 @@ public partial class datum_experiment_scanning_points_machinery_tiered_scan_tier
     // tg: code/modules/experisci/experiment/experiments.dm:525
     public datum_experiment_scanning_points_machinery_tiered_scan_tier3_any()
     {
-        name = "Advanced Stock Parts Benchmark";
+        name = Tt.datum_experiment_scanning_points_machinery_tiered_scan_tier3_any.Text;
         description = "Our newly-designed machinery components require practical application tests for hints at possible further advancements, as well as a general confirmation that we didn't actually design worse parts somehow. Scan any machinery with Advanced Parts and report the results.";
         required_points = 6;
         required_tier = 3;
@@ -267,7 +268,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan
     // tg: code/modules/experisci/experiment/types/scanning_machinery.dm:34
     public datum_experiment_scanning_points_machinery_pinpoint_scan()
     {
-        name = "Machinery Pinpoint Stock Parts Scanning Experiment";
+        name = Tt.datum_experiment_scanning_points_machinery_pinpoint_scan.Text;
         description = "Base experiment for scanning machinery with specific parts";
         exp_tag = "Scan";
     }
@@ -280,7 +281,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan_ti
     // tg: code/modules/experisci/experiment/experiments.dm:255
     public datum_experiment_scanning_points_machinery_pinpoint_scan_tier2_microlaser()
     {
-        name = "High-power Micro-lasers Calibration";
+        name = Tt.datum_experiment_scanning_points_machinery_pinpoint_scan_tier2_microlaser.Text;
         description = "Our Nanotrasen High-Power Office-Ready Laser Pointer ™ isn't powerful enough to strike airborne Syndidrones out of the sky yet. Find us some diode applications for hints on how to improve them!";
         required_points = 10;
         required_stock_part = typeof(obj_item_stock_parts_micro_laser_high);
@@ -301,7 +302,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan_ti
     // tg: code/modules/experisci/experiment/experiments.dm:270
     public datum_experiment_scanning_points_machinery_pinpoint_scan_tier2_capacitors()
     {
-        name = "Advanced Capacitors Benchmark";
+        name = Tt.datum_experiment_scanning_points_machinery_pinpoint_scan_tier2_capacitors.Text;
         description = "Further improving the power capacity of devices station-wide is the next step towards the important project marked as CRITICAL: motorised wheelchairs that run on bluespace-contained nuclear power.";
         required_points = 12;
         required_stock_part = typeof(obj_item_stock_parts_capacitor_adv);
@@ -322,7 +323,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan_ti
     // tg: code/modules/experisci/experiment/experiments.dm:286
     public datum_experiment_scanning_points_machinery_pinpoint_scan_tier2_scanmodules()
     {
-        name = "Advanced Scanning Modules Calibration";
+        name = Tt.datum_experiment_scanning_points_machinery_pinpoint_scan_tier2_scanmodules.Text;
         description = "Despite the apparent lack of use of the scanning modules on our stations, we still expect you to run performance tests on them, just in case we come up with a ground-breaking way to fit 6 scanning modules in an exosuit.";
         required_points = 6;
         required_stock_part = typeof(obj_item_stock_parts_scanning_module_adv);
@@ -343,7 +344,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan_ti
     // tg: code/modules/experisci/experiment/experiments.dm:298
     public datum_experiment_scanning_points_machinery_pinpoint_scan_tier3_cells()
     {
-        name = "Power Cells Capacity Test";
+        name = Tt.datum_experiment_scanning_points_machinery_pinpoint_scan_tier3_cells.Text;
         description = "Nanotrasen has two major problems with their new Hamster-powered Generator Array: excess of power produced and violent protests of Animal Rights Consortium activists over genetically modifying hamsters with the Hulk gene. We place dibs on dealing with the latter!";
         required_points = 8;
         required_stock_part = typeof(obj_item_stock_parts_power_store_cell_hyper);
@@ -364,7 +365,7 @@ public partial class datum_experiment_scanning_points_machinery_pinpoint_scan_ti
     // tg: code/modules/experisci/experiment/experiments.dm:311
     public datum_experiment_scanning_points_machinery_pinpoint_scan_tier3_microlaser()
     {
-        name = "Ultra-high-power Micro-lasers Calibration";
+        name = Tt.datum_experiment_scanning_points_machinery_pinpoint_scan_tier3_microlaser.Text;
         description = "We're very close to outperforming the surgeons of the past by inventing laser tools precise enough to perform surgeries on grapes. Help us fine-tune the diodes to perfection!";
         required_points = 10;
         required_stock_part = typeof(obj_item_stock_parts_micro_laser_ultra);
@@ -385,7 +386,7 @@ public partial class datum_experiment_scanning_points_bluespace_crystal : datum_
     // tg: code/modules/experisci/experiment/experiments.dm:501
     public datum_experiment_scanning_points_bluespace_crystal()
     {
-        name = "Bluespace Crystal Sampling";
+        name = Tt.datum_experiment_scanning_points_bluespace_crystal.Text;
         description = "Investigate the properties of bluespace crystals by scanning either an artificial or naturally occurring variant. This will help us deepen our understanding of bluespace phenomena.";
         required_points = 1;
     }
@@ -405,7 +406,7 @@ public partial class datum_experiment_scanning_points_anomalies : datum_experime
     // tg: code/modules/experisci/experiment/experiments.dm:510
     public datum_experiment_scanning_points_anomalies()
     {
-        name = "Neutralized Anomaly Analysis";
+        name = Tt.datum_experiment_scanning_points_anomalies.Text;
         description = "We have the power to deal with the anomalies now. Neutralize them with an anomaly neutralizer or refine the raw cores in the refinery and scan the results.";
         required_points = 4;
     }
@@ -429,7 +430,7 @@ public partial class datum_experiment_scanning_random
     // tg: code/modules/experisci/experiment/types/random_scanning.dm:2
     public datum_experiment_scanning_random()
     {
-        name = "Base random scanning experiment";
+        name = Tt.datum_experiment_scanning_random.Text;
         description = "This experiment's contents will be randomized. Good luck!";
     }
 
@@ -452,7 +453,7 @@ public partial class datum_experiment_scanning_random_cytology_easy : datum_expe
     // tg: code/modules/experisci/experiment/experiments.dm:31
     public datum_experiment_scanning_random_cytology_easy()
     {
-        name = "Basic Cytology Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_cytology_easy.Text;
         description = "A scientist needs vermin to test on, use the cytology equipment to grow some of these simple critters!";
         total_requirement = 3;
         max_requirement_per_type = 2;
@@ -473,7 +474,7 @@ public partial class datum_experiment_scanning_random_cytology_medium : datum_ex
     // tg: code/modules/experisci/experiment/experiments.dm:38
     public datum_experiment_scanning_random_cytology_medium()
     {
-        name = "Advanced Cytology Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_cytology_medium.Text;
         description = "We need to see how the body functions from the earliest moments. Some cytology experiments will help us gain this understanding.";
         total_requirement = 3;
         max_requirement_per_type = 2;
@@ -494,7 +495,7 @@ public partial class datum_experiment_scanning_random_cytology_medium_one : datu
     // tg: code/modules/experisci/experiment/experiments.dm:52
     public datum_experiment_scanning_random_cytology_medium_one()
     {
-        name = "Advanced Cytology Scanning Experiment One";
+        name = Tt.datum_experiment_scanning_random_cytology_medium_one.Text;
     }
 }
 
@@ -505,7 +506,7 @@ public partial class datum_experiment_scanning_random_cytology_medium_two : datu
     // tg: code/modules/experisci/experiment/experiments.dm:55
     public datum_experiment_scanning_random_cytology_medium_two()
     {
-        name = "Advanced Cytology Scanning Experiment Two";
+        name = Tt.datum_experiment_scanning_random_cytology_medium_two.Text;
     }
 }
 
@@ -516,7 +517,7 @@ public partial class datum_experiment_scanning_random_janitor_trash : datum_expe
     // tg: code/modules/experisci/experiment/experiments.dm:58
     public datum_experiment_scanning_random_janitor_trash()
     {
-        name = "Station Hygiene Inspection";
+        name = Tt.datum_experiment_scanning_random_janitor_trash.Text;
         description = "To learn how to clean, we must first learn what it is to have filth. We need you to scan some filth around the station.";
         total_requirement = 3;
     }
@@ -539,7 +540,7 @@ public partial class datum_experiment_scanning_random_material
     // tg: code/modules/experisci/experiment/types/scanning_material.dm:2
     public datum_experiment_scanning_random_material()
     {
-        name = "Material Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_material.Text;
         description = "Base experiment for scanning atoms with materials";
         exp_tag = "Material Scan";
         total_requirement = 8;
@@ -562,7 +563,7 @@ public partial class datum_experiment_scanning_random_material_meat : datum_expe
     // tg: code/modules/experisci/experiment/experiments.dm:146
     public datum_experiment_scanning_random_material_meat()
     {
-        name = "Biological Material Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_material_meat.Text;
         description = "They told us we couldn't make chairs out of every material in the world. You're here to prove those naysayers wrong.";
     }
 
@@ -581,7 +582,7 @@ public partial class datum_experiment_scanning_random_material_easy : datum_expe
     // tg: code/modules/experisci/experiment/experiments.dm:151
     public datum_experiment_scanning_random_material_easy()
     {
-        name = "Low Grade Material Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_material_easy.Text;
         description = "Material science is all about a basic understanding of the universe, and how it's built. To explain this, build something basic and we'll show you how to break it.";
         total_requirement = 6;
     }
@@ -602,7 +603,7 @@ public partial class datum_experiment_scanning_random_material_medium : datum_ex
     // tg: code/modules/experisci/experiment/experiments.dm:158
     public datum_experiment_scanning_random_material_medium()
     {
-        name = "Medium Grade Material Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_material_medium.Text;
         description = "Not all materials are strong enough to hold together a space station. Look at these materials for example, and see what makes them useful for our electronics and equipment.";
     }
 
@@ -621,7 +622,7 @@ public partial class datum_experiment_scanning_random_material_medium_one : datu
     // tg: code/modules/experisci/experiment/experiments.dm:163
     public datum_experiment_scanning_random_material_medium_one()
     {
-        name = "Medium Grade Material Scanning Experiment One";
+        name = Tt.datum_experiment_scanning_random_material_medium_one.Text;
     }
 }
 
@@ -632,7 +633,7 @@ public partial class datum_experiment_scanning_random_material_medium_two : datu
     // tg: code/modules/experisci/experiment/experiments.dm:166
     public datum_experiment_scanning_random_material_medium_two()
     {
-        name = "Medium Grade Material Scanning Experiment Two";
+        name = Tt.datum_experiment_scanning_random_material_medium_two.Text;
     }
 }
 
@@ -643,7 +644,7 @@ public partial class datum_experiment_scanning_random_material_medium_three : da
     // tg: code/modules/experisci/experiment/experiments.dm:169
     public datum_experiment_scanning_random_material_medium_three()
     {
-        name = "Medium Grade Material Scanning Experiment Three";
+        name = Tt.datum_experiment_scanning_random_material_medium_three.Text;
     }
 }
 
@@ -654,7 +655,7 @@ public partial class datum_experiment_scanning_random_material_hard : datum_expe
     // tg: code/modules/experisci/experiment/experiments.dm:172
     public datum_experiment_scanning_random_material_hard()
     {
-        name = "High Grade Material Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_material_hard.Text;
         description = "NT spares no expense to test even the most valuable of materials for their qualities as construction materials. Go build us some of these exotic creations and collect the data.";
     }
 
@@ -673,7 +674,7 @@ public partial class datum_experiment_scanning_random_material_hard_one : datum_
     // tg: code/modules/experisci/experiment/experiments.dm:177
     public datum_experiment_scanning_random_material_hard_one()
     {
-        name = "High Grade Material Scanning Experiment One";
+        name = Tt.datum_experiment_scanning_random_material_hard_one.Text;
     }
 }
 
@@ -684,7 +685,7 @@ public partial class datum_experiment_scanning_random_material_hard_two : datum_
     // tg: code/modules/experisci/experiment/experiments.dm:180
     public datum_experiment_scanning_random_material_hard_two()
     {
-        name = "High Grade Material Scanning Experiment Two";
+        name = Tt.datum_experiment_scanning_random_material_hard_two.Text;
     }
 }
 
@@ -695,7 +696,7 @@ public partial class datum_experiment_scanning_random_material_hard_three : datu
     // tg: code/modules/experisci/experiment/experiments.dm:183
     public datum_experiment_scanning_random_material_hard_three()
     {
-        name = "High Grade Material Scanning Experiment Three";
+        name = Tt.datum_experiment_scanning_random_material_hard_three.Text;
     }
 }
 
@@ -709,7 +710,7 @@ public partial class datum_experiment_scanning_random_plants
     // tg: code/modules/experisci/experiment/types/scanning_plants.dm:2
     public datum_experiment_scanning_random_plants()
     {
-        name = "Botanical Scanning Experiment";
+        name = Tt.datum_experiment_scanning_random_plants.Text;
         description = "Base experiment for scanning edible plant biomass.";
         exp_tag = "Plant Biomatter Scan";
         total_requirement = 1;
@@ -733,7 +734,7 @@ public partial class datum_experiment_scanning_random_plants_wild
     // tg: code/modules/experisci/experiment/experiments.dm:186
     public datum_experiment_scanning_random_plants_wild()
     {
-        name = "Wild Biomatter Mutation Sample";
+        name = Tt.datum_experiment_scanning_random_plants_wild.Text;
         description = "Due to a number of reasons, (Solar Rays, a diet consisting only of unstable mutagen, entropy) plants with lower levels of instability may occasionally mutate upon harvest. Scan one of these samples for us.";
         performance_hint = "\"Wild\" mutations have been recorded to occur above 30 points of instability, while species mutations occur above 60 points of instability.";
         total_requirement = 1;
@@ -747,7 +748,7 @@ public partial class datum_experiment_scanning_random_plants_traits
     // tg: code/modules/experisci/experiment/experiments.dm:192
     public datum_experiment_scanning_random_plants_traits()
     {
-        name = "Unique Biomatter Mutation Sample";
+        name = Tt.datum_experiment_scanning_random_plants_traits.Text;
         description = "We here at CentCom are on the look out for rare and exotic plants with unique properties to brag about to our shareholders. We're looking for a sample with a very specific genes currently.";
         performance_hint = "The wide varities of plants on station each carry various traits, some unique to them. Look for plants that may mutate into what we're looking for.";
         total_requirement = 3;
@@ -770,7 +771,7 @@ public partial class datum_experiment_scanning_random_mecha_damage_scan
     // tg: code/modules/experisci/experiment/experiments.dm:326
     public datum_experiment_scanning_random_mecha_damage_scan()
     {
-        name = "Exosuit Materials: Stress Failure Test";
+        name = Tt.datum_experiment_scanning_random_mecha_damage_scan.Text;
         description = "Your exosuit fabricators allow for rapid production on a small scale, but the structural integrity of created parts is inferior to more traditional means.";
         exp_tag = "Scan";
         total_requirement = 2;
@@ -791,7 +792,7 @@ public partial class datum_experiment_scanning_random_mecha_equipped_scan
     // tg: code/modules/experisci/experiment/experiments.dm:335
     public datum_experiment_scanning_random_mecha_equipped_scan()
     {
-        name = "Exosuit Materials: Load Strain Test";
+        name = Tt.datum_experiment_scanning_random_mecha_equipped_scan.Text;
         description = "Exosuit equipment places unique strain upon the structure of the vehicle. Scan exosuits you have assembled from your exosuit fabricator and fully equipped to accelerate our structural stress simulations.";
         total_requirement = 1;
     }
@@ -827,7 +828,7 @@ public partial class datum_experiment_scanning_people_mutant
     // tg: code/modules/experisci/experiment/experiments.dm:342
     public datum_experiment_scanning_people_mutant()
     {
-        name = "Human Field Research: Genetic Mutations";
+        name = Tt.datum_experiment_scanning_people_mutant.Text;
         description = "Our new research assistants have been drinking random chemicals for science, when one of them mastered telekinesis and another started shooting lasers from the eyes. This could be useful for our studies. Repeat the experiment by making assistants drink unstable mutagen, scan them and report the results.";
         performance_hint = "Scan a person with a random mutation.";
         required_traits_desc = "random mutation";
@@ -843,7 +844,7 @@ public partial class datum_experiment_scanning_people_novel_organs
     // tg: code/modules/experisci/experiment/experiments.dm:357
     public datum_experiment_scanning_people_novel_organs()
     {
-        name = "Human Field Research: Divergent Biology";
+        name = Tt.datum_experiment_scanning_people_novel_organs.Text;
         description = "We need data on organic compatibility between species. Scan some samples of humanoid organisms with organs they don't usually have. Data on mechanical organs isn't of any use to us.";
         performance_hint = "Unusual organs can be introduced manually by transplant, genetic infusion, or very rapidly via a Bioscrambler anomaly effect.";
         required_traits_desc = "non-synthetic organs not typical for their species";
@@ -857,7 +858,7 @@ public partial class datum_experiment_scanning_people_augmented_organs
     // tg: code/modules/experisci/experiment/experiments.dm:397
     public datum_experiment_scanning_people_augmented_organs()
     {
-        name = "Human Field Research: Augmented Organs";
+        name = Tt.datum_experiment_scanning_people_augmented_organs.Text;
         description = "We need to gather data on how cybernetic vital organs integrate with human biology. Conduct a scan on a human with these implants to help us understand their compatibility.";
         performance_hint = "Perform an organ manipulation surgery to replace one of the vital organs with a cybernetic variant.";
         required_traits_desc = "augmented vital organs";
@@ -872,7 +873,7 @@ public partial class datum_experiment_scanning_people_skillchip
     // tg: code/modules/experisci/experiment/experiments.dm:423
     public datum_experiment_scanning_people_skillchip()
     {
-        name = "Human Field Research: Skill Chip Implants";
+        name = Tt.datum_experiment_scanning_people_skillchip.Text;
         description = "Before sticking programmed circuits into human brain, we need to know how it handles simple ones. Scan a live person with a skill chip implant in their brain.";
         performance_hint = "Perform a skill chip implantation with a skill station.";
         required_traits_desc = "skill chip implant";
@@ -886,7 +887,7 @@ public partial class datum_experiment_scanning_people_android
     // tg: code/modules/experisci/experiment/experiments.dm:443
     public datum_experiment_scanning_people_android()
     {
-        name = "Human Field Research: Full Augmentation";
+        name = Tt.datum_experiment_scanning_people_android.Text;
         description = "Perform a full cybernetic augmentation on a crewmate then scan them to test their newfound capabilities and new sensory and cognitive functions.";
         performance_hint = "Achieve full augmentation by performing a set of surgery operations.";
         required_traits_desc = "fully augmented android";
@@ -923,7 +924,7 @@ public partial class datum_experiment_scanning_reagent_cryostylane : datum_exper
     // tg: code/modules/experisci/experiment/experiments.dm:487
     public datum_experiment_scanning_reagent_cryostylane()
     {
-        name = "Pure Cryostylane Scan";
+        name = Tt.datum_experiment_scanning_reagent_cryostylane.Text;
         description = "It appears that the Cryostylane reagent can potentially halt all physiological processes in the human body. Produce Cryostylane with at least 99% purity and scan the beaker.";
         performance_hint = "Keep the temperature as high as possible during the reaction.";
         required_reagent = typeof(datum_reagent_cryostylane);
@@ -938,7 +939,7 @@ public partial class datum_experiment_scanning_reagent_haloperidol : datum_exper
     // tg: code/modules/experisci/experiment/experiments.dm:494
     public datum_experiment_scanning_reagent_haloperidol()
     {
-        name = "Pure Haloperidol Scan";
+        name = Tt.datum_experiment_scanning_reagent_haloperidol.Text;
         description = "We require testing related to the long-term treatment of chronic psychiatric disorders. Produce Haloperidol with at least 98% purity and scan the beaker.";
         performance_hint = "Exothermic and consumes hydrogen during reaction.";
         required_reagent = typeof(datum_reagent_medicine_haloperidol);
@@ -956,7 +957,7 @@ public partial class datum_experiment_scanning_fish
     // tg: code/modules/experisci/experiment/types/scanning_fish.dm:10
     public datum_experiment_scanning_fish()
     {
-        name = "Fish Scanning Experiment 1";
+        name = Tt.datum_experiment_scanning_fish.Text;
         description = "An experiment requiring different fish species to be scanned to unlock the 'Beach' setting for the fishing portal generator.";
         performance_hint = "Scan fish. Examine scanner to review progress. Unlock new fishing portals.";
         traits = 2;
@@ -981,7 +982,7 @@ public partial class datum_experiment_scanning_fish_second : datum_experiment_sc
     // tg: code/modules/experisci/experiment/types/scanning_fish.dm:81
     public datum_experiment_scanning_fish_second()
     {
-        name = "Fish Scanning Experiment 2";
+        name = Tt.datum_experiment_scanning_fish_second.Text;
         description = "An experiment requiring more fish species to be scanned to unlock the 'Ocean' setting for the fishing portal.";
         fish_source_reward = typeof(datum_fish_source_portal_ocean);
     }
@@ -1003,7 +1004,7 @@ public partial class datum_experiment_scanning_fish_third : datum_experiment_sca
     // tg: code/modules/experisci/experiment/types/scanning_fish.dm:89
     public datum_experiment_scanning_fish_third()
     {
-        name = "Fish Scanning Experiment 3";
+        name = Tt.datum_experiment_scanning_fish_third.Text;
         description = "An experiment requiring even more fish species to be scanned to unlock the 'Chasm' setting for the fishing portal.";
         fish_source_reward = typeof(datum_fish_source_portal_chasm);
     }
@@ -1025,7 +1026,7 @@ public partial class datum_experiment_scanning_fish_holographic
     // tg: code/modules/experisci/experiment/types/scanning_fish.dm:97
     public datum_experiment_scanning_fish_holographic()
     {
-        name = "Holographic Fish Scanning Experiment";
+        name = Tt.datum_experiment_scanning_fish_holographic.Text;
         description = "This one actually requires holographic fish to unlock the 'Randomizer' setting for the fishing portal.";
         performance_hint = "Load in the 'Beach' template at the Holodeck to fish some holo-fish.";
         scan_message = "Scan different species of holographic fish";
@@ -1049,7 +1050,7 @@ public partial class datum_experiment_scanning_fish_fourth : datum_experiment_sc
     // tg: code/modules/experisci/experiment/types/scanning_fish.dm:111
     public datum_experiment_scanning_fish_fourth()
     {
-        name = "Fish Scanning Experiment 4";
+        name = Tt.datum_experiment_scanning_fish_fourth.Text;
         description = "An experiment requiring lotsa fish species to unlock the 'Hyperspace' setting for the fishing portal.";
         fish_source_reward = typeof(datum_fish_source_portal_hyperspace);
     }
@@ -1071,7 +1072,7 @@ public partial class datum_experiment_scanning_cytology
     // tg: code/modules/experisci/experiment/types/scanning_vatgrown.dm:2
     public datum_experiment_scanning_cytology()
     {
-        name = "Cytology Scanning Experiment";
+        name = Tt.datum_experiment_scanning_cytology.Text;
         exp_tag = "Cytology Scan";
     }
 }
@@ -1083,7 +1084,7 @@ public partial class datum_experiment_scanning_cytology_slime : datum_experiment
     // tg: code/modules/experisci/experiment/types/scanning_vatgrown.dm:12
     public datum_experiment_scanning_cytology_slime()
     {
-        name = "Vat-Grown Slime Scan";
+        name = Tt.datum_experiment_scanning_cytology_slime.Text;
         description = "Seen the slimes in the xenobiology pens? They spawned when our researchers donked a moldy bread slice into the vat. Cultivate another one and report the results.";
         performance_hint = "Swab the slime cell lines from a moldy bread or take a biopsy sample of existing slime. And grow it in the vat.";
     }
@@ -1107,7 +1108,7 @@ public partial class datum_experiment_ordnance
     // tg: code/modules/experisci/experiment/types/ordnance.dm:7
     public datum_experiment_ordnance()
     {
-        name = "Toxin Research";
+        name = Tt.datum_experiment_ordnance.Text;
         description = "An experiment conducted in the ordnance subdepartment.";
         exp_tag = "ordnance";
         performance_hint = "Perform research experiments in the ordnance lab using the specified equipment, print them unto a data disk, and publish them with the NT Frontier app.";
@@ -1132,7 +1133,7 @@ public partial class datum_experiment_ordnance_explosive_lowyieldbomb : datum_ex
     // tg: code/modules/experisci/experiment/experiments.dm:65
     public datum_experiment_ordnance_explosive_lowyieldbomb()
     {
-        name = "Low-Yield Explosives";
+        name = Tt.datum_experiment_ordnance_explosive_lowyieldbomb.Text;
         description = "Low-yield explosives may prove useful for our asset protection teams. Capture a small explosion with a Doppler Array and publish the data in a paper.";
         experiment_proper = 1;
         sanitized_misc = 0;
@@ -1156,7 +1157,7 @@ public partial class datum_experiment_ordnance_explosive_highyieldbomb : datum_e
     // tg: code/modules/experisci/experiment/experiments.dm:75
     public datum_experiment_ordnance_explosive_highyieldbomb()
     {
-        name = "High-Yield Explosives";
+        name = Tt.datum_experiment_ordnance_explosive_highyieldbomb.Text;
         description = "Several reactions react very energetically and can be utilized for bigger explosives. Capture any tank explosion with a Doppler Array and publish the data in a paper. Any gas reaction is allowed.";
         experiment_proper = 1;
         sanitized_misc = 0;
@@ -1179,7 +1180,7 @@ public partial class datum_experiment_ordnance_explosive_hydrogenbomb : datum_ex
     // tg: code/modules/experisci/experiment/experiments.dm:84
     public datum_experiment_ordnance_explosive_hydrogenbomb()
     {
-        name = "Hydrogen Explosives";
+        name = Tt.datum_experiment_ordnance_explosive_hydrogenbomb.Text;
         description = "Combustion of Hydrogen and its derivatives can be very powerful. Capture any tank explosion with a Doppler Array and publish the data in a paper. Only Hydrogen or Tritium Fires are allowed.";
         experiment_proper = 1;
         sanitized_misc = 1;
@@ -1204,7 +1205,7 @@ public partial class datum_experiment_ordnance_explosive_nobliumbomb : datum_exp
     // tg: code/modules/experisci/experiment/experiments.dm:95
     public datum_experiment_ordnance_explosive_nobliumbomb()
     {
-        name = "Noblium Explosives";
+        name = Tt.datum_experiment_ordnance_explosive_nobliumbomb.Text;
         description = "The formation of Hyper-Noblium is very energetic and can be harnessed for explosives. Capture any tank explosion with a Doppler Array and publish the data in a paper. Only Hyper-Noblium Condensation is allowed.";
         experiment_proper = 1;
         sanitized_misc = 1;
@@ -1228,7 +1229,7 @@ public partial class datum_experiment_ordnance_explosive_pressurebomb : datum_ex
     // tg: code/modules/experisci/experiment/experiments.dm:105
     public datum_experiment_ordnance_explosive_pressurebomb()
     {
-        name = "Reactionless Explosives";
+        name = Tt.datum_experiment_ordnance_explosive_pressurebomb.Text;
         description = "Gases with high specific heat can heat up those with a low one and produce a lot of pressure.Capture any tank explosion with a Doppler Array and publish the data in a paper. No gas reactions are allowed.";
         experiment_proper = 1;
         sanitized_misc = 0;
@@ -1258,7 +1259,7 @@ public partial class datum_experiment_ordnance_gaseous_nitrous_oxide : datum_exp
     // tg: code/modules/experisci/experiment/experiments.dm:114
     public datum_experiment_ordnance_gaseous_nitrous_oxide()
     {
-        name = "Nitrous Oxide Gas Shells";
+        name = Tt.datum_experiment_ordnance_gaseous_nitrous_oxide.Text;
         description = "The delivery of N2O into an area of operation might prove useful. Pack the specified gas into a tank and burst it using a Tank Compressor. Publish the data in a paper.";
         experiment_proper = 1;
         required_gas = typeof(datum_gas_nitrous_oxide);
@@ -1280,7 +1281,7 @@ public partial class datum_experiment_ordnance_gaseous_plasma : datum_experiment
     // tg: code/modules/experisci/experiment/experiments.dm:122
     public datum_experiment_ordnance_gaseous_plasma()
     {
-        name = "Plasma Gas Shells";
+        name = Tt.datum_experiment_ordnance_gaseous_plasma.Text;
         description = "The delivery of Plasma gas into an area of operation might prove useful. Pack the specified gas into a tank and burst it using a Tank Compressor. Publish the data in a paper.";
         experiment_proper = 1;
         required_gas = typeof(datum_gas_plasma);
@@ -1302,7 +1303,7 @@ public partial class datum_experiment_ordnance_gaseous_bz : datum_experiment_ord
     // tg: code/modules/experisci/experiment/experiments.dm:130
     public datum_experiment_ordnance_gaseous_bz()
     {
-        name = "BZ Gas Shells";
+        name = Tt.datum_experiment_ordnance_gaseous_bz.Text;
         description = "The delivery of BZ gas into an area of operation might prove useful. Pack the specified gas into a tank and burst it using a Tank Compressor. Publish the data in a paper.";
         experiment_proper = 1;
         required_gas = typeof(datum_gas_bz);
@@ -1324,7 +1325,7 @@ public partial class datum_experiment_ordnance_gaseous_noblium : datum_experimen
     // tg: code/modules/experisci/experiment/experiments.dm:138
     public datum_experiment_ordnance_gaseous_noblium()
     {
-        name = "Hypernoblium Gas Shells";
+        name = Tt.datum_experiment_ordnance_gaseous_noblium.Text;
         description = "The delivery of Hypernoblium gas into an area of operation might prove useful. Pack the specified gas into a tank and burst it using a Tank Compressor. Publish the data in a paper.";
         experiment_proper = 1;
         required_gas = typeof(datum_gas_hypernoblium);
@@ -1349,7 +1350,7 @@ public partial class datum_experiment_physical
     // tg: code/modules/experisci/experiment/types/physical_experiment.dm:2
     public datum_experiment_physical()
     {
-        name = "Physical Experiment";
+        name = Tt.datum_experiment_physical.Text;
         description = "An experiment requiring a physical reaction to continue";
         exp_tag = "Physical Experiment";
         performance_hint = "To perform physical experiments you must use a hand-held scanner unit to track objects in our world relevant to your experiment. Activate the experiment on your scanner, scan the object to track, and then complete the objective.";
@@ -1363,7 +1364,7 @@ public partial class datum_experiment_physical_meat_wall_explosion
     // tg: code/modules/experisci/experiment/physical_experiments.dm:2
     public datum_experiment_physical_meat_wall_explosion()
     {
-        name = "Extreme Cooking Experiment";
+        name = Tt.datum_experiment_physical_meat_wall_explosion.Text;
         description = "There has been interest in using our engineering equipment to see what kind of new cooking appliances we can create";
     }
 }
@@ -1375,7 +1376,7 @@ public partial class datum_experiment_physical_arcade_winner
     // tg: code/modules/experisci/experiment/physical_experiments.dm:39
     public datum_experiment_physical_arcade_winner()
     {
-        name = "Playtesting Experiences";
+        name = Tt.datum_experiment_physical_arcade_winner.Text;
         description = "How do they make these arcade games so fun? Let's play one and win it to find out.";
     }
 }
@@ -1387,7 +1388,7 @@ public partial class datum_experiment_autopsy
     // tg: code/modules/experisci/experiment/types/autopsy_experiment.dm:2
     public datum_experiment_autopsy()
     {
-        name = "Autopsy Experiment";
+        name = Tt.datum_experiment_autopsy.Text;
         description = "An experiment requiring a autopsy surgery to progress";
         exp_tag = "Autopsy";
         performance_hint = "Perform a autopsy surgery while connected to an operating computer.";
@@ -1401,7 +1402,7 @@ public partial class datum_experiment_autopsy_human
     // tg: code/modules/experisci/experiment/types/autopsy_experiment.dm:21
     public datum_experiment_autopsy_human()
     {
-        name = "Human Autopsy Experiment";
+        name = Tt.datum_experiment_autopsy_human.Text;
         description = "We don't want to invest in a station that doesn't know their coccyx from their cochlea. Send us back data dissecting a human to receive more funding.";
     }
 }
@@ -1413,7 +1414,7 @@ public partial class datum_experiment_autopsy_nonhuman
     // tg: code/modules/experisci/experiment/types/autopsy_experiment.dm:28
     public datum_experiment_autopsy_nonhuman()
     {
-        name = "Non-human Autopsy Experiment";
+        name = Tt.datum_experiment_autopsy_nonhuman.Text;
         description = "When we asked for a tail bone, we didn't mean...look, just send us back data from something OTHER than a human. It could be a monkey for all we care, just send us research.";
     }
 }
@@ -1425,7 +1426,7 @@ public partial class datum_experiment_autopsy_xenomorph
     // tg: code/modules/experisci/experiment/types/autopsy_experiment.dm:35
     public datum_experiment_autopsy_xenomorph()
     {
-        name = "Xenomorph Autopsy Experiment";
+        name = Tt.datum_experiment_autopsy_xenomorph.Text;
         description = "Our understanding of the xenomorph only scratches the surface. Send us research from dissecting a xenomorph.";
     }
 }
@@ -1441,7 +1442,7 @@ public partial class datum_experiment_exploration_scan
     // tg: code/modules/experisci/experiment/types/exploration.dm:2
     public datum_experiment_exploration_scan()
     {
-        name = "Exploration Experiment";
+        name = Tt.datum_experiment_exploration_scan.Text;
         description = "An experiment requiring drone exploration to progress";
         exp_tag = "Exploration";
         performance_hint = "Find a site with specific characteristics and perform the scan.";
@@ -1455,7 +1456,7 @@ public partial class datum_experiment_exploration_scan_asteroid_belt : datum_exp
     // tg: code/modules/experisci/experiment/types/exploration.dm:36
     public datum_experiment_exploration_scan_asteroid_belt()
     {
-        name = "Scan Asteroid Belt";
+        name = Tt.datum_experiment_exploration_scan_asteroid_belt.Text;
         description = "We're looking for a site to test our asteroid blasting caps. Perform point scan of one.";
         required_site_type = typeof(datum_exploration_site_asteroid_belt);
         required_scan_type = "point";
@@ -1469,7 +1470,7 @@ public partial class datum_experiment_exploration_scan_black_hole : datum_experi
     // tg: code/modules/experisci/experiment/types/exploration.dm:42
     public datum_experiment_exploration_scan_black_hole()
     {
-        name = "Deep scan a black hole";
+        name = Tt.datum_experiment_exploration_scan_black_hole.Text;
         description = "We require more research data on black holes, perform deep scan of a system affected by one.";
         required_condition = typeof(datum_scan_condition_black_hole);
         required_scan_type = "deep";
@@ -1486,7 +1487,7 @@ public partial class datum_experiment_exploration_scan_random
     // tg: code/modules/experisci/experiment/types/exploration.dm:48
     public datum_experiment_exploration_scan_random()
     {
-        name = "Random Exoscan Experiment";
+        name = Tt.datum_experiment_exploration_scan_random.Text;
         description = "We need scan data of specific site type";
     }
 }

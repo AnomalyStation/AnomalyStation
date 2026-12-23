@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_reagent_toxin;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:5
     public datum_reagent_toxin()
     {
-        name = "Toxin";
+        name = Tt.datum_reagent_toxin.Text;
         description = "A toxic chemical.";
         color = "#CF3600";
         taste_description = "bitterness";
@@ -40,7 +41,7 @@ public partial class datum_reagent_toxin_acid
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1269
     public datum_reagent_toxin_acid()
     {
-        name = "Sulfuric Acid";
+        name = Tt.datum_reagent_toxin_acid.Text;
         description = "A strong mineral acid with the molecular formula H2SO4.";
         color = "#00FF32";
         toxpwr = 1;
@@ -59,7 +60,7 @@ public partial class datum_reagent_toxin_acid_bio_acid
     // tg: code/modules/antagonists/changeling/powers/_biodegrade_bioacid.dm:2
     public datum_reagent_toxin_acid_bio_acid()
     {
-        name = "adaptive bio-acid";
+        name = Tt.datum_reagent_toxin_acid_bio_acid.Text;
         description = "An immensely strong, acidic substance of seemingly biological origin. It is teeming with microscopicorganisms that seem to alter its composition to most adaptively dissolve whatever it comes into contact with.";
         color = "#9455ff";
         creation_purity = 100;
@@ -77,7 +78,7 @@ public partial class datum_reagent_toxin_acid_fluacid
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1318
     public datum_reagent_toxin_acid_fluacid()
     {
-        name = "Fluorosulfuric Acid";
+        name = Tt.datum_reagent_toxin_acid_fluacid.Text;
         description = "An extremely corrosive chemical substance.";
         color = "#5050FF";
         creation_purity = 0.75f;
@@ -97,7 +98,7 @@ public partial class datum_reagent_toxin_acid_nitracid
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1341
     public datum_reagent_toxin_acid_nitracid()
     {
-        name = "Nitric Acid";
+        name = Tt.datum_reagent_toxin_acid_nitracid.Text;
         description = "An extremely corrosive chemical substance that violently reacts with living organic tissue.";
         color = "#5050FF";
         creation_purity = 0.75f;
@@ -117,7 +118,7 @@ public partial class datum_reagent_toxin_acid_industrial_waste
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1653
     public datum_reagent_toxin_acid_industrial_waste()
     {
-        name = "Industrial Waste";
+        name = Tt.datum_reagent_toxin_acid_industrial_waste.Text;
         description = "Industrial Waste produced as a side effect of efficient boulder refining. Highly toxic, corrosive, and hard to get rid of.";
         color = "#1eff00";
         penetrates_skin = 5;
@@ -136,7 +137,7 @@ public partial class datum_reagent_toxin_leaper_venom
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:58
     public datum_reagent_toxin_leaper_venom()
     {
-        name = "Leaper venom";
+        name = Tt.datum_reagent_toxin_leaper_venom.Text;
         description = "A toxin spat out by leapers that, while harmless in small doses, quickly creates a toxic reaction if too much is in the body.";
         color = "#801E28";
         toxpwr = 0;
@@ -152,7 +153,7 @@ public partial class datum_reagent_toxin_mutagen
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:44
     public datum_reagent_toxin_mutagen()
     {
-        name = "Unstable Mutagen";
+        name = Tt.datum_reagent_toxin_mutagen.Text;
         description = "Might cause unpredictable mutations. Keep away from children.";
         color = "#00FF00";
         creation_purity = 0.75f;
@@ -173,7 +174,7 @@ public partial class datum_reagent_toxin_mutagen_mutagenvirusfood : datum_reagen
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2597
     public datum_reagent_toxin_mutagen_mutagenvirusfood()
     {
-        name = "Mutagenic Agar";
+        name = Tt.datum_reagent_toxin_mutagen_mutagenvirusfood.Text;
         color = "#A3C00F";
         taste_description = "sourness";
         chemical_flags = 16;
@@ -188,7 +189,7 @@ public partial class datum_reagent_toxin_mutagen_mutagenvirusfood_sugar : datum_
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2604
     public datum_reagent_toxin_mutagen_mutagenvirusfood_sugar()
     {
-        name = "Sucrose Agar";
+        name = Tt.datum_reagent_toxin_mutagen_mutagenvirusfood_sugar.Text;
         color = "#41B0C0";
         taste_description = "sweetness";
         chemical_flags = 16;
@@ -203,7 +204,7 @@ public partial class datum_reagent_toxin_plasma
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:91
     public datum_reagent_toxin_plasma()
     {
-        name = "Plasma";
+        name = Tt.datum_reagent_toxin_plasma.Text;
         description = "Plasma in its liquid form.";
         taste_description = "bitterness";
         specific_heat = 500;
@@ -227,7 +228,7 @@ public partial class datum_reagent_toxin_plasma_plasmavirusfood : datum_reagent_
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2618
     public datum_reagent_toxin_plasma_plasmavirusfood()
     {
-        name = "Virus Plasma";
+        name = Tt.datum_reagent_toxin_plasma_plasmavirusfood.Text;
         color = "#A270A8";
         taste_description = "bitterness";
         taste_mult = 1.5f;
@@ -243,7 +244,7 @@ public partial class datum_reagent_toxin_plasma_plasmavirusfood_weak : datum_rea
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2626
     public datum_reagent_toxin_plasma_plasmavirusfood_weak()
     {
-        name = "Weakened Virus Plasma";
+        name = Tt.datum_reagent_toxin_plasma_plasmavirusfood_weak.Text;
         color = "#A28CA5";
         taste_description = "bitterness";
         taste_mult = 1.5f;
@@ -259,7 +260,7 @@ public partial class datum_reagent_toxin_amatoxin : datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:34
     public datum_reagent_toxin_amatoxin()
     {
-        name = "Amatoxin";
+        name = Tt.datum_reagent_toxin_amatoxin.Text;
         description = "A powerful poison derived from certain species of mushroom.";
         color = "#792300";
         toxpwr = 2.5f;
@@ -277,7 +278,7 @@ public partial class datum_reagent_toxin_hot_ice
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:192
     public datum_reagent_toxin_hot_ice()
     {
-        name = "Hot Ice Slush";
+        name = Tt.datum_reagent_toxin_hot_ice.Text;
         description = "Frozen plasma, worth its weight in gold, to the right people.";
         color = "#724cb8";
         taste_description = "thick and smokey";
@@ -296,7 +297,7 @@ public partial class datum_reagent_toxin_lexorin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:222
     public datum_reagent_toxin_lexorin()
     {
-        name = "Lexorin";
+        name = Tt.datum_reagent_toxin_lexorin.Text;
         description = "A powerful poison used to stop respiration.";
         color = "#7DC3A0";
         creation_purity = 0.75f;
@@ -316,7 +317,7 @@ public partial class datum_reagent_toxin_carnivorousblood
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:255
     public datum_reagent_toxin_carnivorousblood()
     {
-        name = "Carnivorous Blood";
+        name = Tt.datum_reagent_toxin_carnivorousblood.Text;
         description = "An Interdyne-developed biological agent that consumes any blood similar to the blood it was trained on.";
         color = "#C80000";
         toxpwr = 0;
@@ -342,7 +343,7 @@ public partial class datum_reagent_toxin_slimejelly
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:319
     public datum_reagent_toxin_slimejelly()
     {
-        name = "Slime Jelly";
+        name = Tt.datum_reagent_toxin_slimejelly.Text;
         description = "A gooey semi-liquid produced from one of the deadliest lifeforms in existence. SO REAL.";
         color = "#a6959d";
         toxpwr = 0;
@@ -361,7 +362,7 @@ public partial class datum_reagent_toxin_carpotoxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:340
     public datum_reagent_toxin_carpotoxin()
     {
-        name = "Carpotoxin";
+        name = Tt.datum_reagent_toxin_carpotoxin.Text;
         description = "A deadly neurotoxin produced by the dreaded spess carp.";
         silent_toxin = 1;
         color = "#003333";
@@ -380,7 +381,7 @@ public partial class datum_reagent_toxin_zombiepowder
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:356
     public datum_reagent_toxin_zombiepowder()
     {
-        name = "Zombie Powder";
+        name = Tt.datum_reagent_toxin_zombiepowder.Text;
         description = "A strong neurotoxin that puts the patient into a death-like state.";
         silent_toxin = 1;
         creation_purity = 0.75f;
@@ -402,7 +403,7 @@ public partial class datum_reagent_toxin_ghoulpowder
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:421
     public datum_reagent_toxin_ghoulpowder()
     {
-        name = "Ghoul Powder";
+        name = Tt.datum_reagent_toxin_ghoulpowder.Text;
         description = "A strong neurotoxin that slows metabolism to a death-like state, while keeping the patient fully active. Causes toxin buildup if used too long.";
         color = "#664700";
         creation_purity = 0.75f;
@@ -429,7 +430,7 @@ public partial class datum_reagent_toxin_mindbreaker
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:439
     public datum_reagent_toxin_mindbreaker()
     {
-        name = "Mindbreaker Toxin";
+        name = Tt.datum_reagent_toxin_mindbreaker.Text;
         description = "A powerful hallucinogen, not to be messed with. However, for some mental patients it instead counteracts their symptoms and anchors them to reality.";
         color = "#B31008";
         toxpwr = 0;
@@ -458,7 +459,7 @@ public partial class datum_reagent_toxin_mindbreaker_fish
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:464
     public datum_reagent_toxin_mindbreaker_fish()
     {
-        name = "Jellyfish Hallucinogen";
+        name = Tt.datum_reagent_toxin_mindbreaker_fish.Text;
         description = "A hallucinogen structurally similar to the mindbreaker toxin, but with weaker molecular bonds, making it easily degradeable by heat.";
     }
 }
@@ -473,7 +474,7 @@ public partial class datum_reagent_toxin_plantbgone
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:477
     public datum_reagent_toxin_plantbgone()
     {
-        name = "Plant-B-Gone";
+        name = Tt.datum_reagent_toxin_plantbgone.Text;
         description = "A harmful toxic mixture to kill plantlife. Do not ingest!";
         color = "#49002E";
         toxpwr = 1;
@@ -492,7 +493,7 @@ public partial class datum_reagent_toxin_plantbgone_weedkiller
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:534
     public datum_reagent_toxin_plantbgone_weedkiller()
     {
-        name = "Weed Killer";
+        name = Tt.datum_reagent_toxin_plantbgone_weedkiller.Text;
         description = "A harmful toxic mixture to kill weeds. Do not ingest!";
         color = "#4B004B";
         ph = 3;
@@ -510,7 +511,7 @@ public partial class datum_reagent_toxin_pestkiller
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:549
     public datum_reagent_toxin_pestkiller()
     {
-        name = "Pest Killer";
+        name = Tt.datum_reagent_toxin_pestkiller.Text;
         description = "A harmful toxic mixture to kill pests. Do not ingest!";
         color = "#4B004B";
         toxpwr = 1;
@@ -527,7 +528,7 @@ public partial class datum_reagent_toxin_pestkiller_organic
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:572
     public datum_reagent_toxin_pestkiller_organic()
     {
-        name = "Natural Pest Killer";
+        name = Tt.datum_reagent_toxin_pestkiller_organic.Text;
         description = "An organic mixture used to kill pests, with less of the side effects. Do not ingest!";
         color = "#4b2400";
         toxpwr = 1;
@@ -543,7 +544,7 @@ public partial class datum_reagent_toxin_spore
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:585
     public datum_reagent_toxin_spore()
     {
-        name = "Spore Toxin";
+        name = Tt.datum_reagent_toxin_spore.Text;
         description = "A natural toxin produced by blob spores that inhibits vision when ingested.";
         color = "#9ACD32";
         toxpwr = 1;
@@ -562,7 +563,7 @@ public partial class datum_reagent_toxin_spore_burning
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:615
     public datum_reagent_toxin_spore_burning()
     {
-        name = "Burning Spore Toxin";
+        name = Tt.datum_reagent_toxin_spore_burning.Text;
         description = "A natural toxin produced by blob spores that induces combustion in its victim.";
         color = "#9ACD32";
         toxpwr = 0.5f;
@@ -580,7 +581,7 @@ public partial class datum_reagent_toxin_chloralhydrate
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:630
     public datum_reagent_toxin_chloralhydrate()
     {
-        name = "Chloral Hydrate";
+        name = Tt.datum_reagent_toxin_chloralhydrate.Text;
         description = "A powerful sedative that induces confusion and drowsiness before putting its target to sleep.";
         silent_toxin = 1;
         creation_purity = 0.75f;
@@ -602,7 +603,7 @@ public partial class datum_reagent_toxin_fakebeer
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:657
     public datum_reagent_toxin_fakebeer()
     {
-        name = "B33r";
+        name = Tt.datum_reagent_toxin_fakebeer.Text;
         description = "A specially-engineered sedative disguised as beer. It induces instant sleep in its target.";
         color = "#664300";
         metabolization_rate = 0.3f;
@@ -620,7 +621,7 @@ public partial class datum_reagent_toxin_coffeepowder : datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:689
     public datum_reagent_toxin_coffeepowder()
     {
-        name = "Coffee Grounds";
+        name = Tt.datum_reagent_toxin_coffeepowder.Text;
         description = "Finely ground coffee beans, used to make coffee.";
         color = "#5B2E0D";
         toxpwr = 0.5f;
@@ -644,7 +645,7 @@ public partial class datum_reagent_toxin_teapowder : datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:699
     public datum_reagent_toxin_teapowder()
     {
-        name = "Ground Tea Leaves";
+        name = Tt.datum_reagent_toxin_teapowder.Text;
         description = "Finely shredded tea leaves, used for making tea.";
         color = "#7F8400";
         toxpwr = 0.1f;
@@ -669,7 +670,7 @@ public partial class datum_reagent_toxin_mushroom_powder : datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:710
     public datum_reagent_toxin_mushroom_powder()
     {
-        name = "Mushroom Powder";
+        name = Tt.datum_reagent_toxin_mushroom_powder.Text;
         description = "Finely ground polypore mushrooms, ready to be steeped in water to make mushroom tea.";
         color = "#67423A";
         toxpwr = 0.1f;
@@ -687,7 +688,7 @@ public partial class datum_reagent_toxin_mutetoxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:720
     public datum_reagent_toxin_mutetoxin()
     {
-        name = "Mute Toxin";
+        name = Tt.datum_reagent_toxin_mutetoxin.Text;
         description = "A nonlethal poison that inhibits speech in its victim.";
         silent_toxin = 1;
         creation_purity = 0.75f;
@@ -708,7 +709,7 @@ public partial class datum_reagent_toxin_staminatoxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:738
     public datum_reagent_toxin_staminatoxin()
     {
-        name = "Tirizene";
+        name = Tt.datum_reagent_toxin_staminatoxin.Text;
         description = "A nonlethal poison that causes extreme fatigue and weakness in its victim.";
         silent_toxin = 1;
         color = "#6E2828";
@@ -728,7 +729,7 @@ public partial class datum_reagent_toxin_polonium
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:754
     public datum_reagent_toxin_polonium()
     {
-        name = "Polonium";
+        name = Tt.datum_reagent_toxin_polonium.Text;
         description = "An extremely radioactive material in liquid form. Ingestion results in fatal irradiation.";
         color = "#787878";
         metabolization_rate = 0.025f;
@@ -745,7 +746,7 @@ public partial class datum_reagent_toxin_histamine
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:807
     public datum_reagent_toxin_histamine()
     {
-        name = "Histamine";
+        name = Tt.datum_reagent_toxin_histamine.Text;
         description = "Histamine's effects become more dangerous depending on the dosage amount. They range from mildly annoying to incredibly lethal.";
         silent_toxin = 1;
         color = "#FA6464";
@@ -763,7 +764,7 @@ public partial class datum_reagent_toxin_formaldehyde
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:845
     public datum_reagent_toxin_formaldehyde()
     {
-        name = "Formaldehyde";
+        name = Tt.datum_reagent_toxin_formaldehyde.Text;
         description = "A fairly weak toxin that helps prevent organ decay in dead bodies. It will slowly decay into Histamine over time.";
         silent_toxin = 1;
         color = "#B4004B";
@@ -787,7 +788,7 @@ public partial class datum_reagent_toxin_venom
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:871
     public datum_reagent_toxin_venom()
     {
-        name = "Venom";
+        name = Tt.datum_reagent_toxin_venom.Text;
         description = "An exotic poison extracted from highly toxic fauna. Causes scaling amounts of toxin damage and bruising depending and dosage. Often decays into Histamine.";
         color = "#F0FFF0";
         metabolization_rate = 0.05f;
@@ -804,7 +805,7 @@ public partial class datum_reagent_toxin_fentanyl
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:903
     public datum_reagent_toxin_fentanyl()
     {
-        name = "Fentanyl";
+        name = Tt.datum_reagent_toxin_fentanyl.Text;
         description = "Inhibits brain function and causes toxin damage before eventually knocking out the patient.";
         color = "#64916E";
         metabolization_rate = 0.1f;
@@ -831,7 +832,7 @@ public partial class datum_reagent_toxin_cyanide
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:929
     public datum_reagent_toxin_cyanide()
     {
-        name = "Cyanide";
+        name = Tt.datum_reagent_toxin_cyanide.Text;
         description = "An infamous poison known for its use in assassination. Causes small amounts of toxin damage with a small chance of oxygen damage or a stun.";
         color = "#00B4FF";
         creation_purity = 0.75f;
@@ -850,7 +851,7 @@ public partial class datum_reagent_toxin_bad_food
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:954
     public datum_reagent_toxin_bad_food()
     {
-        name = "Bad Food";
+        name = Tt.datum_reagent_toxin_bad_food.Text;
         description = "The result of some abomination of cookery, food so bad it's toxic.";
         color = "#d6d6d8";
         metabolization_rate = 0.05f;
@@ -868,7 +869,7 @@ public partial class datum_reagent_toxin_itching_powder
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:964
     public datum_reagent_toxin_itching_powder()
     {
-        name = "Itching Powder";
+        name = Tt.datum_reagent_toxin_itching_powder.Text;
         description = "A powder that induces itching upon contact with the skin. Causes the victim to scratch at their itches and has a very low chance to decay into Histamine.";
         silent_toxin = 1;
         creation_purity = 0.75f;
@@ -890,7 +891,7 @@ public partial class datum_reagent_toxin_initropidril
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1000
     public datum_reagent_toxin_initropidril()
     {
-        name = "Initropidril";
+        name = Tt.datum_reagent_toxin_initropidril.Text;
         description = "A powerful poison with insidious effects. It can cause stuns, lethal breathing failure, and cardiac arrest.";
         silent_toxin = 1;
         color = "#7F10C0";
@@ -908,7 +909,7 @@ public partial class datum_reagent_toxin_pancuronium
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1034
     public datum_reagent_toxin_pancuronium()
     {
-        name = "Pancuronium";
+        name = Tt.datum_reagent_toxin_pancuronium.Text;
         description = "An undetectable toxin that swiftly incapacitates its victim. May also cause breathing failure.";
         silent_toxin = 1;
         color = "#195096";
@@ -927,7 +928,7 @@ public partial class datum_reagent_toxin_sodium_thiopental
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1053
     public datum_reagent_toxin_sodium_thiopental()
     {
-        name = "Sodium Thiopental";
+        name = Tt.datum_reagent_toxin_sodium_thiopental.Text;
         description = "Sodium Thiopental induces heavy weakness in its target as well as unconsciousness.";
         silent_toxin = 1;
         color = "#6496FA";
@@ -952,7 +953,7 @@ public partial class datum_reagent_toxin_sulfonal
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1071
     public datum_reagent_toxin_sulfonal()
     {
-        name = "Sulfonal";
+        name = Tt.datum_reagent_toxin_sulfonal.Text;
         description = "A stealthy poison that deals minor toxin damage and eventually puts the target to sleep.";
         silent_toxin = 1;
         creation_purity = 0.75f;
@@ -975,7 +976,7 @@ public partial class datum_reagent_toxin_amanitin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1089
     public datum_reagent_toxin_amanitin()
     {
-        name = "Amanitin";
+        name = Tt.datum_reagent_toxin_amanitin.Text;
         description = "A very powerful delayed toxin. Upon full metabolization, a massive amount of toxin damage will be dealt depending on how long it has been in the victim's bloodstream.";
         silent_toxin = 1;
         color = "#FFFFFF";
@@ -993,7 +994,7 @@ public partial class datum_reagent_toxin_lipolicide
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1109
     public datum_reagent_toxin_lipolicide()
     {
-        name = "Lipolicide";
+        name = Tt.datum_reagent_toxin_lipolicide.Text;
         description = "A powerful toxin that will destroy fat cells, massively reducing body weight in a short time. Deadly to those without nutriment in their body.";
         silent_toxin = 1;
         taste_description = "mothballs";
@@ -1016,7 +1017,7 @@ public partial class datum_reagent_toxin_coniine
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1132
     public datum_reagent_toxin_coniine()
     {
-        name = "Coniine";
+        name = Tt.datum_reagent_toxin_coniine.Text;
         description = "Coniine metabolizes extremely slowly, but deals high amounts of toxin damage and stops breathing.";
         color = "#7DC3A0";
         metabolization_rate = 0.012f;
@@ -1033,7 +1034,7 @@ public partial class datum_reagent_toxin_spewium
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1147
     public datum_reagent_toxin_spewium()
     {
-        name = "Spewium";
+        name = Tt.datum_reagent_toxin_spewium.Text;
         description = "A powerful emetic, causes uncontrollable vomiting.  May result in vomiting organs at high doses.";
         color = "#2f6617";
         overdose_threshold = 29;
@@ -1051,7 +1052,7 @@ public partial class datum_reagent_toxin_curare
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1178
     public datum_reagent_toxin_curare()
     {
-        name = "Curare";
+        name = Tt.datum_reagent_toxin_curare.Text;
         description = "Causes slight toxin damage followed by chain-stunning and oxygen damage.";
         color = "#191919";
         metabolization_rate = 0.025f;
@@ -1068,7 +1069,7 @@ public partial class datum_reagent_toxin_heparin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1194
     public datum_reagent_toxin_heparin()
     {
-        name = "Heparin";
+        name = Tt.datum_reagent_toxin_heparin.Text;
         description = "A powerful anticoagulant. All open cut wounds on the patient will open up and bleed much faster. Counters coagulants like Sanguirite, purging them.";
         silent_toxin = 1;
         creation_purity = 0.75f;
@@ -1096,7 +1097,7 @@ public partial class datum_reagent_toxin_rotatium
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1214
     public datum_reagent_toxin_rotatium()
     {
-        name = "Rotatium";
+        name = Tt.datum_reagent_toxin_rotatium.Text;
         description = "A constantly swirling, oddly colourful fluid. Causes the patient's sense of direction and hand-eye coordination to become wild.";
         silent_toxin = 1;
         creation_purity = 0.75f;
@@ -1118,7 +1119,7 @@ public partial class datum_reagent_toxin_anacea
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1246
     public datum_reagent_toxin_anacea()
     {
-        name = "Anacea";
+        name = Tt.datum_reagent_toxin_anacea.Text;
         description = "A toxin that quickly purges medicines and metabolizes very slowly.";
         color = "#3C5133";
         metabolization_rate = 0.016f;
@@ -1138,7 +1139,7 @@ public partial class datum_reagent_toxin_delayed
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1358
     public datum_reagent_toxin_delayed()
     {
-        name = "Toxin Microcapsules";
+        name = Tt.datum_reagent_toxin_delayed.Text;
         description = "Causes heavy toxin damage after a brief time of inactivity.";
         metabolization_rate = 0;
         toxpwr = 0;
@@ -1154,7 +1155,7 @@ public partial class datum_reagent_toxin_mimesbane : datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1377
     public datum_reagent_toxin_mimesbane()
     {
-        name = "Mime's Bane";
+        name = Tt.datum_reagent_toxin_mimesbane.Text;
         description = "A nonlethal neurotoxin that interferes with the victim's ability to gesture.";
         silent_toxin = 1;
         color = "#F0F8FF";
@@ -1182,7 +1183,7 @@ public partial class datum_reagent_toxin_bonehurtingjuice
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1391
     public datum_reagent_toxin_bonehurtingjuice()
     {
-        name = "Bone Hurting Juice";
+        name = Tt.datum_reagent_toxin_bonehurtingjuice.Text;
         description = "A strange substance that looks a lot like water. Drinking it is oddly tempting. Oof ouch.";
         silent_toxin = 1;
         color = "#AAAAAA77";
@@ -1204,7 +1205,7 @@ public partial class datum_reagent_toxin_bungotoxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1443
     public datum_reagent_toxin_bungotoxin()
     {
-        name = "Bungotoxin";
+        name = Tt.datum_reagent_toxin_bungotoxin.Text;
         description = "A horrible cardiotoxin that protects the humble bungo pit.";
         silent_toxin = 1;
         color = "#EBFF8E";
@@ -1223,7 +1224,7 @@ public partial class datum_reagent_toxin_leadacetate
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1469
     public datum_reagent_toxin_leadacetate()
     {
-        name = "Lead Acetate";
+        name = Tt.datum_reagent_toxin_leadacetate.Text;
         description = "Used hundreds of years ago as a sweetener, before it was realized that it's incredibly poisonous.";
         color = "#2b2b2b";
         toxpwr = 0.5f;
@@ -1241,7 +1242,7 @@ public partial class datum_reagent_toxin_hunterspider : datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1490
     public datum_reagent_toxin_hunterspider()
     {
-        name = "Spider Toxin";
+        name = Tt.datum_reagent_toxin_hunterspider.Text;
         description = "A toxic chemical produced by spiders to weaken prey.";
         health_required = 40;
         liver_damage_multiplier = 0;
@@ -1255,7 +1256,7 @@ public partial class datum_reagent_toxin_viperspider
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1496
     public datum_reagent_toxin_viperspider()
     {
-        name = "Viper Spider Toxin";
+        name = Tt.datum_reagent_toxin_viperspider.Text;
         toxpwr = 5;
         description = "An extremely toxic chemical produced by the rare viper spider. Brings their prey to the brink of death and causes hallucinations.";
         health_required = 10;
@@ -1272,7 +1273,7 @@ public partial class datum_reagent_toxin_tetrodotoxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1507
     public datum_reagent_toxin_tetrodotoxin()
     {
-        name = "Tetrodotoxin";
+        name = Tt.datum_reagent_toxin_tetrodotoxin.Text;
         description = "A colorless, odorless, tasteless neurotoxin usually carried by livers of animals of the Tetraodontiformes order.";
         silent_toxin = 1;
         color = "#EEEEEE";
@@ -1301,7 +1302,7 @@ public partial class datum_reagent_toxin_gatfruit : datum_reagent_toxin
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1645
     public datum_reagent_toxin_gatfruit()
     {
-        name = "Phytotoxin";
+        name = Tt.datum_reagent_toxin_gatfruit.Text;
         description = "A poison produced by the rare and elusive gatfruit plant.";
         liver_damage_multiplier = 0;
         toxpwr = 1;
@@ -1317,7 +1318,7 @@ public partial class datum_reagent_toxin_gibbium
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1754
     public datum_reagent_toxin_gibbium()
     {
-        name = "Gibbium";
+        name = Tt.datum_reagent_toxin_gibbium.Text;
         description = "Guess what this does.";
         silent_toxin = 1;
         color = "#ff0000";
@@ -1338,7 +1339,7 @@ public partial class datum_reagent_toxin_spider_serum
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1773
     public datum_reagent_toxin_spider_serum()
     {
-        name = "Spider Serum";
+        name = Tt.datum_reagent_toxin_spider_serum.Text;
         description = "A horrible mutagen that transmutes flesh into spiders.";
         color = "#000000";
         taste_description = "unending nightmares";
@@ -1355,7 +1356,7 @@ public partial class datum_reagent_toxin_berserker
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1796
     public datum_reagent_toxin_berserker()
     {
-        name = "Berserker Toxin";
+        name = Tt.datum_reagent_toxin_berserker.Text;
         description = "A psychoactive substance irritating the neural sectors responsible for fight or flight response, damaging them in the process.";
         silent_toxin = 1;
         color = "#ad378d";

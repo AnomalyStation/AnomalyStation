@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_effect_mob_spawn;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_effect_mob_spawn
     // tg: code/modules/mob_spawn/mob_spawn.dm:2
     public obj_effect_mob_spawn()
     {
-        name = "Mob Spawner";
+        name = Tt.obj_effect_mob_spawn.Text;
         density = 1;
         anchored = 1;
         icon = Dm.resource("icons/effects/mapping_helpers.dmi");
@@ -82,8 +83,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:5
     public obj_effect_mob_spawn_ghost_role_human_pirate()
     {
-        name = "space pirate sleeper";
-        desc = "A cryo sleeper smelling faintly of rum.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a space pirate";
@@ -129,8 +130,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_skeleton : obj
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:55
     public obj_effect_mob_spawn_ghost_role_human_pirate_skeleton()
     {
-        name = "pirate remains";
-        desc = "Some inanimate bones. They feel like they could spring to life at any moment!";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_skeleton.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_skeleton__desc.Text;
         density = 0;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "remains";
@@ -174,8 +175,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_silverscale
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:76
     public obj_effect_mob_spawn_ghost_role_human_pirate_silverscale()
     {
-        name = "elegant sleeper";
-        desc = "Cozy. You get the feeling you aren't supposed to be here, though...";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_silverscale.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_silverscale__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a silverscale";
@@ -217,8 +218,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_interdyne
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:107
     public obj_effect_mob_spawn_ghost_role_human_pirate_interdyne()
     {
-        name = Dm.text("\\improper Interdyne sleeper");
-        desc = "A surprisingly clean cryogenic sleeper. You can see your reflection on the sides!";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_interdyne.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_interdyne__desc.Text;
         density = 0;
         you_are_text = "You are an Ex-Interdyne pharmacyst now turned space pirate.";
         flavour_text = "The station has refused to fund your research, so you will 'convince' them to donate to your charitable cause.";
@@ -261,8 +262,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_grey : obj_eff
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:139
     public obj_effect_mob_spawn_ghost_role_human_pirate_grey()
     {
-        name = Dm.text("\\improper Assistant sleeper");
-        desc = "A very dirty cryogenic sleeper. You're not sure if it even works.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_grey.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_grey__desc.Text;
         density = 0;
         you_are_text = "You used to be a Nanotrasen assistant, until a riot gone awry. Now you wander space, ransacking any ships you come across!";
         flavour_text = "There's nothing a toolbox can't whack in the head enough times to spill blood, or in this case money. Loot everything!";
@@ -292,8 +293,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_irs
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:154
     public obj_effect_mob_spawn_ghost_role_human_pirate_irs()
     {
-        name = Dm.text("\\improper Space IRS sleeper");
-        desc = "A surprisingly clean cryogenic sleeper. You can see your reflection on the sides!";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_irs.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_irs__desc.Text;
         density = 0;
         you_are_text = "You are an agent working for the space IRS";
         flavour_text = "Not even in the expanse of the expanding universe can someone evade the tax man! Whether you are just a well disciplined and professional pirate gang or an actual agent from a local polity. You will squeeze the station dry of its income regardless! Through peaceful means or otherwise...";
@@ -326,8 +327,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_lustrous : obj
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:185
     public obj_effect_mob_spawn_ghost_role_human_pirate_lustrous()
     {
-        name = "lustrous crystal";
-        desc = "A crystal housing a mutated Ethereal, it emanates a foreboding glow.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_lustrous.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_lustrous__desc.Text;
         density = 0;
         you_are_text = "Once you were a proud Ethereal, now all that remains is your hunger for the precious bluespace crystal.";
         flavour_text = "The station has denied you your bluespace crystals, the sweet ambrosia of the fifth-dimension. Strike the earth!";
@@ -373,8 +374,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_medieval
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:208
     public obj_effect_mob_spawn_ghost_role_human_pirate_medieval()
     {
-        name = Dm.text("\\improper Improvised sleeper");
-        desc = "A body bag poked with holes, currently being used as a sleeping bag. Someone seems to be sleeping inside of it.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_medieval.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_medieval__desc.Text;
         density = 0;
         you_are_text = "You were a nobody before, until you were given a sword and the opportunity to rise up in ranks. If you put some effort, you can make it big!";
         flavour_text = "Raiding some cretins while engaging in bloodsport and violence? what a deal. Stay together and pillage everything!";
@@ -407,8 +408,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_pirate_siren
     // tg: code/modules/antagonists/pirate/pirate_roles.dm:239
     public obj_effect_mob_spawn_ghost_role_human_pirate_siren()
     {
-        name = "experimental cloning pod";
-        desc = "An early prototype of the currently-outlawed cloning pods used by Nanotrasen executives. I wonder if it still works?";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_siren.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_pirate_siren__desc.Text;
         deletes_on_zero_uses_left = 0;
         mob_species = typeof(datum_species_human_cerulean);
         allow_custom_character = 0;
@@ -460,7 +461,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach 
     public obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach()
     {
         prompt_name = "a virtual beach bum";
-        name = "virtual beach bum sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach.Text;
         you_are_text = "You're, like, totally a virtual simulation of a dudebro, bruh.";
         flavour_text = "Ch'yea. You came here, like, on spring break, hopin' to pick up some bangin' hot e-chicks, y'knaw?";
         important_text = "You have no qualms with Bitrunning: in fact, you aren't even aware you're in a simulation.";
@@ -478,7 +479,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach_
     // tg: code/modules/bitrunning/spawners.dm:40
     public obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach_lifeguard()
     {
-        name = "virtual lifeguard sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach_lifeguard.Text;
         you_are_text = "You are a spunky virtual lifeguard!";
         flavour_text = "It's up to you to make sure nobody lags or gets eaten by malware and stuff.";
         outfit = typeof(datum_outfit_beachbum_lifeguard);
@@ -493,7 +494,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach_
     // tg: code/modules/bitrunning/spawners.dm:52
     public obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach_bartender()
     {
-        name = "virtual bartender sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_virtual_domain_beach_bartender.Text;
         you_are_text = "You are a virtual beach bartender!";
         flavour_text = "Your job is to keep the virtually rendered drinks coming, and help the dudebros engage drunkness simulations.";
         outfit = typeof(datum_outfit_spacebartender);
@@ -508,8 +509,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_pirate
     // tg: code/modules/bitrunning/spawners.dm:60
     public obj_effect_mob_spawn_ghost_role_human_virtual_domain_pirate()
     {
-        name = "Virtual Pirate Remains";
-        desc = "Some inanimate bones. They feel like they could spring to life at any moment!";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_virtual_domain_pirate.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_virtual_domain_pirate__desc.Text;
         density = 0;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "remains";
@@ -526,7 +527,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_syndie
     // tg: code/modules/bitrunning/spawners.dm:85
     public obj_effect_mob_spawn_ghost_role_human_virtual_domain_syndie()
     {
-        name = "Virtual Syndicate Sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_virtual_domain_syndie.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper_s";
         prompt_name = "a virtual syndicate operative";
@@ -544,7 +545,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_virtual_domain_island
     // tg: code/modules/bitrunning/virtual_domain/domains/island_brawl.dm:50
     public obj_effect_mob_spawn_ghost_role_human_virtual_domain_islander()
     {
-        name = "Islander";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_virtual_domain_islander.Text;
         outfit = typeof(datum_outfit_beachbum_combat);
         prompt_name = "a combat beach bum";
         you_are_text = "You are a virtual islander.";
@@ -559,7 +560,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_skeleton
     // tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:7
     public obj_effect_mob_spawn_ghost_role_human_skeleton()
     {
-        name = "skeletal remains";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_skeleton.Text;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "remains";
         mob_name = "skeleton";
@@ -578,7 +579,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_zombie
     // tg: code/modules/mob_spawn/ghost_roles/away_roles.dm:23
     public obj_effect_mob_spawn_ghost_role_human_zombie()
     {
-        name = "rotting corpse";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_zombie.Text;
         icon = Dm.resource("icons/effects/blood.dmi");
         icon_state = "remains";
         mob_name = "zombie";
@@ -615,8 +616,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol : o
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:21
     public obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol()
     {
-        name = "police pod";
-        desc = "A small sleeper typically used to put people to sleep for briefing on the mission.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_spacepol__desc.Text;
         prompt_name = "a spacepol officer";
         you_are_text = "I am a member of the Spacepol!";
         flavour_text = "Justice has arrived. We must capture those fugitives lurking on that station!";
@@ -634,8 +635,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian : ob
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:32
     public obj_effect_mob_spawn_ghost_role_human_fugitive_russian()
     {
-        name = "russian pod";
-        desc = "A small sleeper typically used to make long distance travel a bit more bearable.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_russian.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_russian__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a russian";
@@ -660,7 +661,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_russian_lead
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:45
     public obj_effect_mob_spawn_ghost_role_human_fugitive_russian_leader()
     {
-        name = "russian commandant pod";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_russian_leader.Text;
         you_are_text = "Ay blyat. I am the commandant of a Space-Russian smuggler ring!";
         outfit = typeof(datum_outfit_russian_hunter_leader);
     }
@@ -673,12 +674,12 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_bounty
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:50
     public obj_effect_mob_spawn_ghost_role_human_fugitive_bounty()
     {
-        name = "bounty hunter pod";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_bounty.Text;
         prompt_name = "a bounty hunter";
         you_are_text = "I'm a bounty hunter.";
         flavour_text = "We got a new bounty on some fugitives, dead or alive.";
         back_story = "Bounty Fugitive Hunters";
-        desc = "A small sleeper typically used to make long distance travel a bit more bearable.";
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_bounty__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
     }
@@ -724,8 +725,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker : obj
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:74
     public obj_effect_mob_spawn_ghost_role_human_fugitive_psyker()
     {
-        name = "mental energizer";
-        desc = "A cryo sleeper modified to keep the occupant mentally sharp. However that works...";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_psyker.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_psyker__desc.Text;
         icon_state = "psykerpod";
         prompt_name = "a psyker";
         you_are_text = "Ahahaha! I am a Psyker Shikari!";
@@ -755,8 +756,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer 
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90
     public obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer()
     {
-        name = "cryosleep pod";
-        desc = "A dingy, poorly maintained, but still run-of-the-mill cryo sleeper.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a psyker seer";
@@ -774,8 +775,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13 : obj_e
     // tg: code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102
     public obj_effect_mob_spawn_ghost_role_human_fugitive_mi13()
     {
-        name = "top-secret pod";
-        desc = "You don't have the classification to know what this pod contains or what its purpose is.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_mi13.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_fugitive_mi13__desc.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper_s";
         prompt_name = "a MI13 agent";
@@ -808,8 +809,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem
     // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:6
     public obj_effect_mob_spawn_ghost_role_human_golem()
     {
-        name = "inert free golem shell";
-        desc = "A humanoid shape, empty, lifeless, and full of potential.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_golem.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_golem__desc.Text;
         icon = Dm.resource("icons/mob/shells.dmi");
         icon_state = "shell_complete";
         mob_species = typeof(datum_species_golem);
@@ -830,8 +831,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem_adamantine
     // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:71
     public obj_effect_mob_spawn_ghost_role_human_golem_adamantine()
     {
-        name = "dust-caked free golem shell";
-        desc = "A humanoid shape, empty, lifeless, and full of potential.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_golem_adamantine.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_golem_adamantine__desc.Text;
         prompt_name = "a free golem";
     }
 }
@@ -845,7 +846,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem_servant
     // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:85
     public obj_effect_mob_spawn_ghost_role_human_golem_servant()
     {
-        name = "inert servant golem shell";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_golem_servant.Text;
         prompt_name = "a servant golem";
         you_are_text = "You are a golem.";
         flavour_text = "You are highly resistant to heat and cold as well as blunt trauma. You must consume minerals to maintain motion. You are unable to wear clothes, but can still use most tools.";
@@ -860,8 +861,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hermit
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:6
     public obj_effect_mob_spawn_ghost_role_human_hermit()
     {
-        name = "malfunctioning cryostasis sleeper";
-        desc = "A humming sleeper with a silhouetted occupant inside. Its stasis function is broken and it's likely being used as a bed.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_hermit.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_hermit__desc.Text;
         prompt_name = "a stranded hermit";
         icon = Dm.resource("icons/obj/mining_zones/spawners.dmi");
         icon_state = "cryostasis_sleeper";
@@ -880,8 +881,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hermit_icemoon : obj_
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:61
     public obj_effect_mob_spawn_ghost_role_human_hermit_icemoon()
     {
-        name = "cryostasis bed";
-        desc = "A humming sleeper with a silhouetted occupant inside. Its stasis function is broken and it's likely being used as a bed.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_hermit_icemoon.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_hermit_icemoon__desc.Text;
         prompt_name = "a grumpy old man";
         icon = Dm.resource("icons/obj/mining_zones/spawners.dmi");
         icon_state = "cryostasis_sleeper";
@@ -900,7 +901,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_beach : obj_effect_mo
     public obj_effect_mob_spawn_ghost_role_human_beach()
     {
         prompt_name = "a beach bum";
-        name = "beach bum sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_beach.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         you_are_text = "You're, like, totally a dudebro, bruh.";
@@ -920,7 +921,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_beach_lifeguard
     {
         you_are_text = "You're a spunky lifeguard!";
         flavour_text = "It's up to you to make sure nobody drowns or gets eaten by sharks and stuff.";
-        name = "lifeguard sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_beach_lifeguard.Text;
         outfit = typeof(datum_outfit_beachbum_lifeguard);
         allow_custom_character = 0;
     }
@@ -933,7 +934,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_bartender : obj_effec
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:117
     public obj_effect_mob_spawn_ghost_role_human_bartender()
     {
-        name = "bartender sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_bartender.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a space bartender";
@@ -952,8 +953,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_seed_vault
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:147
     public obj_effect_mob_spawn_ghost_role_human_seed_vault()
     {
-        name = "preserved terrarium";
-        desc = "An ancient machine that seems to be used for storing plant matter. The glass is obstructed by a mat of vines.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_seed_vault.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_seed_vault__desc.Text;
         prompt_name = "lifebringer";
         icon = Dm.resource("icons/obj/mining_zones/spawners.dmi");
         icon_state = "terrarium";
@@ -976,7 +977,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:282
     public obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate()
     {
-        name = "Syndicate Bioweapon Scientist";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper_s";
         prompt_name = "a syndicate science technician";
@@ -997,7 +998,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_co
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:299
     public obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms()
     {
-        name = "Syndicate Comms Agent";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms.Text;
         prompt_name = "a syndicate comms agent";
         you_are_text = "You are a syndicate comms agent, employed in a top secret research facility developing biological weapons.";
         flavour_text = "Unfortunately, your hated enemy, Nanotrasen, has begun mining in this sector. Monitor enemy activity as best you can, and try to keep a low profile. Use the communication equipment to provide support to any field agents, and sow disinformation to throw Nanotrasen off your trail. Do not let the base fall into enemy hands!";
@@ -1013,7 +1014,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_co
     // tg: code/modules/mob_spawn/ghost_roles/mining_roles.dm:346
     public obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_icemoon()
     {
-        name = "Icemoon Comms Agent";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_icemoon.Text;
         prompt_name = "a syndicate comms agent";
         you_are_text = "You are a syndicate comms agent, assigned in an underground secret listening post close to your enemy's facility.";
         flavour_text = "Unfortunately, your hated enemy, Nanotrasen, has begun mining in this sector. Monitor enemy activity as best you can, and try to keep a low profile. Use the communication equipment to provide support to any field agents, and sow disinformation to throw Nanotrasen off your trail. Do not let the outpost fall into enemy hands!";
@@ -1042,8 +1043,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:4
     public obj_effect_mob_spawn_ghost_role_human_oldstation()
     {
-        name = "old cryogenics pod";
-        desc = "A humming cryo pod. You can barely recognise a uniform underneath the built up ice. The machine is attempting to wake up its occupant.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_oldstation.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_oldstation__desc.Text;
         prompt_name = "an ancient crewman";
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
@@ -1064,7 +1065,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_sec : obj_
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:37
     public obj_effect_mob_spawn_ghost_role_human_oldstation_sec()
     {
-        desc = "A humming cryo pod. You can barely recognise a security uniform underneath the built up ice. The machine is attempting to wake up its occupant.";
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_oldstation_sec__desc.Text;
         prompt_name = "a security officer";
         you_are_text = "You are a security officer working for Nanotrasen, stationed onboard a state of the art research station.";
         outfit = typeof(datum_outfit_oldsec);
@@ -1078,7 +1079,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_eng : obj_
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:51
     public obj_effect_mob_spawn_ghost_role_human_oldstation_eng()
     {
-        desc = "A humming cryo pod. You can barely recognise an engineering uniform underneath the built up ice. The machine is attempting to wake up its occupant.";
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_oldstation_eng__desc.Text;
         prompt_name = "an engineer";
         you_are_text = "You are an engineer working for Nanotrasen, stationed onboard a state of the art research station.";
         outfit = typeof(datum_outfit_oldeng);
@@ -1092,7 +1093,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_sci : obj_
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:72
     public obj_effect_mob_spawn_ghost_role_human_oldstation_sci()
     {
-        desc = "A humming cryo pod. You can barely recognise a science uniform underneath the built up ice. The machine is attempting to wake up its occupant.";
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_oldstation_sci__desc.Text;
         prompt_name = "a scientist";
         you_are_text = "You are a scientist working for Nanotrasen, stationed onboard a state of the art research station.";
         outfit = typeof(datum_outfit_oldsci);
@@ -1106,7 +1107,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate : obj_effec
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:91
     public obj_effect_mob_spawn_ghost_role_human_syndicate()
     {
-        name = "Syndicate Operative";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_syndicate.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper_s";
         prompt_name = "a syndicate operative";
@@ -1128,7 +1129,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruis
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:100
     public obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser()
     {
-        name = "Syndicate Battlecruiser Ship Operative";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser.Text;
         you_are_text = "You are a crewmember aboard the syndicate flagship: the SBC Starfury.";
         flavour_text = "Your job is to follow your captain's orders, maintain the ship, and keep the power flowing.";
         important_text = "The armory is not a candy store, and your role is not to assault the station directly, leave that work to the assault operatives.";
@@ -1147,7 +1148,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruis
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:139
     public obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_assault()
     {
-        name = "Syndicate Battlecruiser Assault Operative";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_assault.Text;
         you_are_text = "You are an assault operative aboard the syndicate flagship: the SBC Starfury.";
         flavour_text = "Your job is to follow your captain's orders, keep intruders out of the ship, and assault Space Station 13. There is an armory, multiple assault ships, and beam cannons to attack the station with.";
         important_text = "Work as a team with your fellow operatives and work out a plan of attack. If you are overwhelmed, escape back to your ship!";
@@ -1164,7 +1165,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruis
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:161
     public obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_captain()
     {
-        name = "Syndicate Battlecruiser Captain";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser_captain.Text;
         you_are_text = "You are the captain aboard the syndicate flagship: the SBC Starfury.";
         flavour_text = "Your job is to oversee your crew, defend the ship, and destroy Space Station 13. The ship has an armory, multiple ships, beam cannons, and multiple crewmembers to accomplish this goal.";
         important_text = "As the captain, this whole operation falls on your shoulders. Help your assault operatives detonate a nuke on the station.";
@@ -1183,8 +1184,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_actor : obj_effect_mo
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:187
     public obj_effect_mob_spawn_ghost_role_human_actor()
     {
-        name = "cryogenics pod";
-        desc = "A humming cryo pod. You recognize the person inside as a local celebrity of sort.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_actor.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_actor__desc.Text;
         prompt_name = "a actor";
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
@@ -1205,8 +1206,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_director : obj_effect
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:212
     public obj_effect_mob_spawn_ghost_role_human_director()
     {
-        name = "cryogenics pod";
-        desc = "A humming cryo pod. You recognize the person inside as a local celebrity of sort.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_director.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_director__desc.Text;
         prompt_name = "a director";
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
@@ -1227,8 +1228,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_prisoner_transport
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:5
     public obj_effect_mob_spawn_ghost_role_human_prisoner_transport()
     {
-        name = "prisoner containment sleeper";
-        desc = "A sleeper designed to put its occupant into a deep coma, unbreakable until the sleeper turns off. This one's glass is cracked and you can see a pale, sleeping face staring out.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_prisoner_transport.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_prisoner_transport__desc.Text;
         prompt_name = "an escaped prisoner";
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper_s";
@@ -1247,8 +1248,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:44
     public obj_effect_mob_spawn_ghost_role_human_hotel_staff()
     {
-        name = "staff sleeper";
-        desc = "A sleeper designed for long-term stasis between guest visits.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_hotel_staff.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_hotel_staff__desc.Text;
         prompt_name = "a hotel staff member";
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper_s";
@@ -1268,7 +1269,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_hotel_staff_security 
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:69
     public obj_effect_mob_spawn_ghost_role_human_hotel_staff_security()
     {
-        name = "hotel security sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_hotel_staff_security.Text;
         prompt_name = "a hotel security member";
         outfit = typeof(datum_outfit_hotelstaff_security);
         you_are_text = "You are a peacekeeper.";
@@ -1284,7 +1285,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_space_bar_patron
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:118
     public obj_effect_mob_spawn_ghost_role_human_space_bar_patron()
     {
-        name = "bar cryogenics";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_space_bar_patron.Text;
         uses = 1E+31f;
         prompt_name = "a space bar patron";
         you_are_text = "You're a patron!";
@@ -1302,8 +1303,8 @@ public partial class obj_effect_mob_spawn_ghost_role_human_exile
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:145
     public obj_effect_mob_spawn_ghost_role_human_exile()
     {
-        name = "timeless prison";
-        desc = "Although this stasis pod looks medicinal, it seems as though it's meant to preserve something for a very long time.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_exile.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_human_exile__desc.Text;
         prompt_name = "a penitent exile";
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
@@ -1321,7 +1322,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_nanotrasensoldier : o
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:177
     public obj_effect_mob_spawn_ghost_role_human_nanotrasensoldier()
     {
-        name = "sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_nanotrasensoldier.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a private security officer";
@@ -1346,7 +1347,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_commander : obj_effec
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:188
     public obj_effect_mob_spawn_ghost_role_human_commander()
     {
-        name = "sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_commander.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a nanotrasen commander";
@@ -1364,7 +1365,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_doctor : obj_effect_m
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:200
     public obj_effect_mob_spawn_ghost_role_human_doctor()
     {
-        name = "sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_doctor.Text;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
         prompt_name = "a space doctor";
@@ -1387,7 +1388,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_snow_operative : obj_
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:244
     public obj_effect_mob_spawn_ghost_role_human_snow_operative()
     {
-        name = "sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_snow_operative.Text;
         prompt_name = "a snow operative";
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper";
@@ -1412,7 +1413,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicatespace
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:270
     public obj_effect_mob_spawn_ghost_role_human_syndicatespace()
     {
-        name = "Syndicate Ship Crew Member";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_syndicatespace.Text;
         show_flavor = 0;
         icon = Dm.resource("icons/obj/machines/sleeper.dmi");
         icon_state = "sleeper_s";
@@ -1433,7 +1434,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicatespace_captai
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:291
     public obj_effect_mob_spawn_ghost_role_human_syndicatespace_captain()
     {
-        name = "Syndicate Ship Captain";
+        name = Tt.obj_effect_mob_spawn_ghost_role_human_syndicatespace_captain.Text;
         prompt_name = "a cybersun captain";
         you_are_text = "You are the captain of an old ship, stuck in hostile space.";
         flavour_text = "Your ship docks after a long time somewhere in hostile space, reporting a malfunction. You are stuck here, with Nanotrasen station nearby. Command your crew and turn your ship into the most protected fortress.";
@@ -1451,8 +1452,8 @@ public partial class obj_effect_mob_spawn_ghost_role_drone
     // tg: code/modules/mob/living/basic/drone/drones_as_items.dm:8
     public obj_effect_mob_spawn_ghost_role_drone()
     {
-        name = "drone shell";
-        desc = "A shell of a maintenance drone, an expendable robot built to perform station repairs.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_drone.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_drone__desc.Text;
         icon = Dm.resource("icons/mob/silicon/drone.dmi");
         icon_state = "drone_maint_hat";
         layer = 3.7f;
@@ -1476,8 +1477,8 @@ public partial class obj_effect_mob_spawn_ghost_role_drone_syndrone : obj_effect
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:39
     public obj_effect_mob_spawn_ghost_role_drone_syndrone()
     {
-        name = "syndrone shell";
-        desc = "A shell of a syndrone, a modified maintenance drone designed to infiltrate and annihilate.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_drone_syndrone.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_drone_syndrone__desc.Text;
         icon_state = "syndrone_item";
         mob_name = "syndrone";
         mob_type = typeof(mob_living_basic_drone_syndrone);
@@ -1496,7 +1497,7 @@ public partial class obj_effect_mob_spawn_ghost_role_drone_syndrone_badass : obj
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:66
     public obj_effect_mob_spawn_ghost_role_drone_syndrone_badass()
     {
-        name = "badass syndrone shell";
+        name = Tt.obj_effect_mob_spawn_ghost_role_drone_syndrone_badass.Text;
         mob_name = "badass syndrone";
         mob_type = typeof(mob_living_basic_drone_syndrone_badass);
         prompt_name = "a badass syndrone";
@@ -1511,8 +1512,8 @@ public partial class obj_effect_mob_spawn_ghost_role_drone_snowflake : obj_effec
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:78
     public obj_effect_mob_spawn_ghost_role_drone_snowflake()
     {
-        name = "snowflake drone shell";
-        desc = "A shell of a snowflake drone, a maintenance drone with a built in holographic projector to display hats and masks.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_drone_snowflake.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_drone_snowflake__desc.Text;
         mob_name = "snowflake drone";
         prompt_name = "a drone with a holohat projector";
         mob_type = typeof(mob_living_basic_drone_snowflake);
@@ -1537,8 +1538,8 @@ public partial class obj_effect_mob_spawn_ghost_role_drone_derelict : obj_effect
     // tg: code/modules/mob/living/basic/drone/extra_drone_types.dm:137
     public obj_effect_mob_spawn_ghost_role_drone_derelict()
     {
-        name = "derelict drone shell";
-        desc = "A long-forgotten drone shell. It seems kind of... Space Russian.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_drone_derelict.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_drone_derelict__desc.Text;
         icon = Dm.resource("icons/mob/silicon/drone.dmi");
         icon_state = "drone_maint_hat";
         mob_name = "derelict drone";
@@ -1568,8 +1569,8 @@ public partial class obj_effect_mob_spawn_ghost_role_spider
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:57
     public obj_effect_mob_spawn_ghost_role_spider()
     {
-        name = "egg cluster";
-        desc = "They seem to pulse slightly with an inner life.";
+        name = Tt.obj_effect_mob_spawn_ghost_role_spider.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_spider__desc.Text;
         icon = Dm.resource("icons/effects/effects.dmi");
         icon_state = "eggs";
         move_resist = 1000;
@@ -1599,7 +1600,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_abnormal : obj_effec
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:154
     public obj_effect_mob_spawn_ghost_role_spider_abnormal()
     {
-        name = "abnormal egg cluster";
+        name = Tt.obj_effect_mob_spawn_ghost_role_spider_abnormal.Text;
         color = "#0094d3";
         cluster_type = typeof(obj_structure_spider_eggcluster_abnormal);
         flash_window = 1;
@@ -1620,7 +1621,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_enriched : obj_effec
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:164
     public obj_effect_mob_spawn_ghost_role_spider_enriched()
     {
-        name = "enriched egg cluster";
+        name = Tt.obj_effect_mob_spawn_ghost_role_spider_enriched.Text;
         color = "#9400d3";
         you_are_text = "You are an enriched spider.";
         cluster_type = typeof(obj_structure_spider_eggcluster_enriched);
@@ -1642,7 +1643,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_bloody : obj_effect_
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:176
     public obj_effect_mob_spawn_ghost_role_spider_bloody()
     {
-        name = "bloody egg cluster";
+        name = Tt.obj_effect_mob_spawn_ghost_role_spider_bloody.Text;
         icon = Dm.resource("icons/mob/simple/meteor_heart.dmi");
         icon_state = "eggs";
         you_are_text = "You are a flesh spider.";
@@ -1669,7 +1670,7 @@ public partial class obj_effect_mob_spawn_ghost_role_spider_midwife : obj_effect
     // tg: code/modules/mob_spawn/ghost_roles/spider_roles.dm:191
     public obj_effect_mob_spawn_ghost_role_spider_midwife()
     {
-        name = "midwife egg cluster";
+        name = Tt.obj_effect_mob_spawn_ghost_role_spider_midwife.Text;
         you_are_text = "You are a midwife spider.";
         flavour_text = "The crux of the spider horde. You have the ability to reproduce and create more spiders, and turn victims into special spider eggs.";
         directive = "Ensure the survival of the spider species and overtake whatever structure you find yourself in.";
@@ -1692,7 +1693,7 @@ public partial class obj_effect_mob_spawn_ghost_role_mouse : obj_effect_mob_spaw
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:219
     public obj_effect_mob_spawn_ghost_role_mouse()
     {
-        name = "sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_mouse.Text;
         mob_type = typeof(mob_living_basic_mouse);
         prompt_name = "a mouse";
         you_are_text = "You're a mouse!";
@@ -1709,7 +1710,7 @@ public partial class obj_effect_mob_spawn_ghost_role_cow : obj_effect_mob_spawn_
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:228
     public obj_effect_mob_spawn_ghost_role_cow()
     {
-        name = "sleeper";
+        name = Tt.obj_effect_mob_spawn_ghost_role_cow.Text;
         mob_name = "Bessie";
         mob_type = typeof(mob_living_basic_cow);
         prompt_name = "a cow";
@@ -1730,8 +1731,8 @@ public partial class obj_effect_mob_spawn_ghost_role_venus_human_trap
     // tg: code/modules/mob_spawn/ghost_roles/venus_human_trap.dm:3
     public obj_effect_mob_spawn_ghost_role_venus_human_trap()
     {
-        name = "flower bud";
-        desc = "A large pulsating plant...";
+        name = Tt.obj_effect_mob_spawn_ghost_role_venus_human_trap.Text;
+        desc = Tt.obj_effect_mob_spawn_ghost_role_venus_human_trap__desc.Text;
         icon = Dm.resource("icons/mob/spacevines.dmi");
         icon_state = "bud0";
         mob_type = typeof(mob_living_basic_venus_human_trap);
@@ -1791,7 +1792,7 @@ public partial class obj_effect_mob_spawn_corpse_human_skeleton : obj_effect_mob
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:6
     public obj_effect_mob_spawn_corpse_human_skeleton()
     {
-        name = "skeleton";
+        name = Tt.obj_effect_mob_spawn_corpse_human_skeleton.Text;
         mob_species = typeof(datum_species_skeleton);
     }
 }
@@ -1815,7 +1816,7 @@ public partial class obj_effect_mob_spawn_corpse_human_skeleton_cultist : obj_ef
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/lavaland_incursion.dm:5
     public obj_effect_mob_spawn_corpse_human_skeleton_cultist()
     {
-        name = "skeleton cultist";
+        name = Tt.obj_effect_mob_spawn_corpse_human_skeleton_cultist.Text;
         outfit = typeof(datum_outfit_skeleton_cultist);
     }
 }
@@ -1827,7 +1828,7 @@ public partial class obj_effect_mob_spawn_corpse_human_skeleton_museum_chef : ob
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:149
     public obj_effect_mob_spawn_corpse_human_skeleton_museum_chef()
     {
-        name = "Dead Museum Cafeteria Chef";
+        name = Tt.obj_effect_mob_spawn_corpse_human_skeleton_museum_chef.Text;
         mob_name = "Nameless Chef";
         outfit = typeof(datum_outfit_museum_chef);
     }
@@ -1852,7 +1853,7 @@ public partial class obj_effect_mob_spawn_corpse_human_skeleton_cerulean
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:10
     public obj_effect_mob_spawn_corpse_human_skeleton_cerulean()
     {
-        name = "cerulean skeleton";
+        name = Tt.obj_effect_mob_spawn_corpse_human_skeleton_cerulean.Text;
     }
 }
 
@@ -1863,7 +1864,7 @@ public partial class obj_effect_mob_spawn_corpse_human_factory : obj_effect_mob_
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:92
     public obj_effect_mob_spawn_corpse_human_factory()
     {
-        name = "Factory Worker";
+        name = Tt.obj_effect_mob_spawn_corpse_human_factory.Text;
         outfit = typeof(datum_outfit_factory);
         icon_state = "corpsecargotech";
     }
@@ -1876,7 +1877,7 @@ public partial class obj_effect_mob_spawn_corpse_human_factory_guard : obj_effec
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:97
     public obj_effect_mob_spawn_corpse_human_factory_guard()
     {
-        name = "Factory Guard";
+        name = Tt.obj_effect_mob_spawn_corpse_human_factory_guard.Text;
         outfit = typeof(datum_outfit_factory_guard);
         icon_state = "corpsecargotech";
     }
@@ -1889,7 +1890,7 @@ public partial class obj_effect_mob_spawn_corpse_human_factory_qm : obj_effect_m
     // tg: code/modules/bitrunning/virtual_domain/domains/pipedream.dm:102
     public obj_effect_mob_spawn_corpse_human_factory_qm()
     {
-        name = "Factory Quartermaster";
+        name = Tt.obj_effect_mob_spawn_corpse_human_factory_qm.Text;
         outfit = typeof(datum_outfit_factory_qm);
         icon_state = "corpsecargotech";
     }
@@ -1902,7 +1903,7 @@ public partial class obj_effect_mob_spawn_corpse_human_bitrunner
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:88
     public obj_effect_mob_spawn_corpse_human_bitrunner()
     {
-        name = "Bitrunner";
+        name = Tt.obj_effect_mob_spawn_corpse_human_bitrunner.Text;
         outfit = typeof(datum_outfit_job_bitrunner);
         icon_state = "corpsecargotech";
     }
@@ -1915,7 +1916,7 @@ public partial class obj_effect_mob_spawn_corpse_human_cyber_police
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:410
     public obj_effect_mob_spawn_corpse_human_cyber_police()
     {
-        name = "Dead Cyber Police";
+        name = Tt.obj_effect_mob_spawn_corpse_human_cyber_police.Text;
         outfit = typeof(datum_outfit_cyber_police);
     }
 }
@@ -1927,7 +1928,7 @@ public partial class obj_effect_mob_spawn_corpse_human_minesite
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:25
     public obj_effect_mob_spawn_corpse_human_minesite()
     {
-        name = "Mining Site Worker";
+        name = Tt.obj_effect_mob_spawn_corpse_human_minesite.Text;
         outfit = typeof(datum_outfit_minesite);
         icon_state = "corpseminer";
     }
@@ -1940,7 +1941,7 @@ public partial class obj_effect_mob_spawn_corpse_human_minesite_overseer : obj_e
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:35
     public obj_effect_mob_spawn_corpse_human_minesite_overseer()
     {
-        name = "Mining Site Overseer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_minesite_overseer.Text;
         outfit = typeof(datum_outfit_minesite_overseer);
         icon_state = "corpsecargotech";
     }
@@ -1953,7 +1954,7 @@ public partial class obj_effect_mob_spawn_corpse_human_roroco_packing : obj_effe
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:76
     public obj_effect_mob_spawn_corpse_human_roroco_packing()
     {
-        name = "Dead RoroCo Glove Packer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_roroco_packing.Text;
         mob_name = "Nameless Glove Packer";
         outfit = typeof(datum_outfit_roroco);
     }
@@ -1966,7 +1967,7 @@ public partial class obj_effect_mob_spawn_corpse_human_roroco_processing : obj_e
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:81
     public obj_effect_mob_spawn_corpse_human_roroco_processing()
     {
-        name = "Dead Roroco Fabric Technician";
+        name = Tt.obj_effect_mob_spawn_corpse_human_roroco_processing.Text;
         mob_name = "Nameless Fabric Technician";
         outfit = typeof(datum_outfit_roroco_processing);
     }
@@ -1979,7 +1980,7 @@ public partial class obj_effect_mob_spawn_corpse_human_laborer : obj_effect_mob_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:28
     public obj_effect_mob_spawn_corpse_human_laborer()
     {
-        name = "Crashed Survey Ship Laborer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_laborer.Text;
         outfit = typeof(datum_outfit_survey_laborer);
     }
 }
@@ -1991,7 +1992,7 @@ public partial class obj_effect_mob_spawn_corpse_human_tigercultist : obj_effect
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:111
     public obj_effect_mob_spawn_corpse_human_tigercultist()
     {
-        name = "Tiger Cooperative Cultist";
+        name = Tt.obj_effect_mob_spawn_corpse_human_tigercultist.Text;
         outfit = typeof(datum_outfit_tigercultcorpse);
     }
 }
@@ -2011,7 +2012,7 @@ public partial class obj_effect_mob_spawn_corpse_human_waystation_cargo_technici
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:78
     public obj_effect_mob_spawn_corpse_human_waystation_cargo_technician()
     {
-        name = "Waystation Cargo Hauler";
+        name = Tt.obj_effect_mob_spawn_corpse_human_waystation_cargo_technician.Text;
         outfit = typeof(datum_outfit_waystation_cargohauler);
     }
 }
@@ -2023,7 +2024,7 @@ public partial class obj_effect_mob_spawn_corpse_human_waystation_quartermaster 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:82
     public obj_effect_mob_spawn_corpse_human_waystation_quartermaster()
     {
-        name = "Waystation Quartermaster";
+        name = Tt.obj_effect_mob_spawn_corpse_human_waystation_quartermaster.Text;
         outfit = typeof(datum_outfit_waystation_qm);
     }
 }
@@ -2035,7 +2036,7 @@ public partial class obj_effect_mob_spawn_corpse_human_waystation_nanotrasenoffi
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:86
     public obj_effect_mob_spawn_corpse_human_waystation_nanotrasenofficer()
     {
-        name = "Waystation Security Officer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_waystation_nanotrasenofficer.Text;
         outfit = typeof(datum_outfit_waystation_nanotrasenofficer);
     }
 }
@@ -2047,7 +2048,7 @@ public partial class obj_effect_mob_spawn_corpse_human_revolutionary : obj_effec
     // tg: code/modules/mob/living/basic/revolutionary.dm:114
     public obj_effect_mob_spawn_corpse_human_revolutionary()
     {
-        name = "Revolutionary";
+        name = Tt.obj_effect_mob_spawn_corpse_human_revolutionary.Text;
         outfit = typeof(datum_outfit_revolution);
     }
 }
@@ -2070,7 +2071,7 @@ public partial class obj_effect_mob_spawn_corpse_human_cargo_tech : obj_effect_m
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:5
     public obj_effect_mob_spawn_corpse_human_cargo_tech()
     {
-        name = "Cargo Technician";
+        name = Tt.obj_effect_mob_spawn_corpse_human_cargo_tech.Text;
         outfit = typeof(datum_outfit_job_cargo_tech);
         icon_state = "corpsecargotech";
     }
@@ -2083,7 +2084,7 @@ public partial class obj_effect_mob_spawn_corpse_human_cook : obj_effect_mob_spa
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:10
     public obj_effect_mob_spawn_corpse_human_cook()
     {
-        name = "Cook";
+        name = Tt.obj_effect_mob_spawn_corpse_human_cook.Text;
         outfit = typeof(datum_outfit_job_cook);
         icon_state = "corpsecook";
     }
@@ -2096,7 +2097,7 @@ public partial class obj_effect_mob_spawn_corpse_human_doctor : obj_effect_mob_s
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:15
     public obj_effect_mob_spawn_corpse_human_doctor()
     {
-        name = "Medical Doctor";
+        name = Tt.obj_effect_mob_spawn_corpse_human_doctor.Text;
         outfit = typeof(datum_outfit_job_doctor);
         icon_state = "corpsedoctor";
     }
@@ -2109,7 +2110,7 @@ public partial class obj_effect_mob_spawn_corpse_human_geneticist : obj_effect_m
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:20
     public obj_effect_mob_spawn_corpse_human_geneticist()
     {
-        name = "Geneticist";
+        name = Tt.obj_effect_mob_spawn_corpse_human_geneticist.Text;
         outfit = typeof(datum_outfit_job_geneticist);
         icon_state = "corpsescientist";
     }
@@ -2122,7 +2123,7 @@ public partial class obj_effect_mob_spawn_corpse_human_engineer : obj_effect_mob
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:25
     public obj_effect_mob_spawn_corpse_human_engineer()
     {
-        name = "Station Engineer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_engineer.Text;
         outfit = typeof(datum_outfit_job_engineer_gloved);
         icon_state = "corpseengineer";
     }
@@ -2146,7 +2147,7 @@ public partial class obj_effect_mob_spawn_corpse_human_clown : obj_effect_mob_sp
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:33
     public obj_effect_mob_spawn_corpse_human_clown()
     {
-        name = "Clown";
+        name = Tt.obj_effect_mob_spawn_corpse_human_clown.Text;
         outfit = typeof(datum_outfit_job_clown);
         icon_state = "corpseclown";
     }
@@ -2159,7 +2160,7 @@ public partial class obj_effect_mob_spawn_corpse_human_scientist : obj_effect_mo
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:38
     public obj_effect_mob_spawn_corpse_human_scientist()
     {
-        name = "Scientist";
+        name = Tt.obj_effect_mob_spawn_corpse_human_scientist.Text;
         outfit = typeof(datum_outfit_job_scientist);
         icon_state = "corpsescientist";
     }
@@ -2172,7 +2173,7 @@ public partial class obj_effect_mob_spawn_corpse_human_miner : obj_effect_mob_sp
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:43
     public obj_effect_mob_spawn_corpse_human_miner()
     {
-        name = "Shaft Miner";
+        name = Tt.obj_effect_mob_spawn_corpse_human_miner.Text;
         outfit = typeof(datum_outfit_job_miner);
         icon_state = "corpseminer";
     }
@@ -2219,7 +2220,7 @@ public partial class obj_effect_mob_spawn_corpse_human_assistant : obj_effect_mo
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:58
     public obj_effect_mob_spawn_corpse_human_assistant()
     {
-        name = "Assistant";
+        name = Tt.obj_effect_mob_spawn_corpse_human_assistant.Text;
         outfit = typeof(datum_outfit_job_assistant);
         icon_state = "corpsegreytider";
     }
@@ -2244,7 +2245,7 @@ public partial class obj_effect_mob_spawn_corpse_human_bartender : obj_effect_mo
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:75
     public obj_effect_mob_spawn_corpse_human_bartender()
     {
-        name = "Bartender";
+        name = Tt.obj_effect_mob_spawn_corpse_human_bartender.Text;
         outfit = typeof(datum_outfit_spacebartender);
     }
 }
@@ -2256,7 +2257,7 @@ public partial class obj_effect_mob_spawn_corpse_human_prisoner : obj_effect_mob
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:79
     public obj_effect_mob_spawn_corpse_human_prisoner()
     {
-        name = "Prisoner";
+        name = Tt.obj_effect_mob_spawn_corpse_human_prisoner.Text;
         outfit = typeof(datum_outfit_job_prisoner);
     }
 }
@@ -2268,7 +2269,7 @@ public partial class obj_effect_mob_spawn_corpse_human_roboticist : obj_effect_m
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:83
     public obj_effect_mob_spawn_corpse_human_roboticist()
     {
-        name = "Roboticist";
+        name = Tt.obj_effect_mob_spawn_corpse_human_roboticist.Text;
         outfit = typeof(datum_outfit_job_roboticist);
         icon_state = "corpseroboticist";
     }
@@ -2281,7 +2282,7 @@ public partial class obj_effect_mob_spawn_corpse_human_cmo : obj_effect_mob_spaw
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:93
     public obj_effect_mob_spawn_corpse_human_cmo()
     {
-        name = "Chief Medical Officer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_cmo.Text;
         outfit = typeof(datum_outfit_job_cmo);
         icon_state = "corpsedoctor";
     }
@@ -2294,7 +2295,7 @@ public partial class obj_effect_mob_spawn_corpse_human_ce : obj_effect_mob_spawn
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:98
     public obj_effect_mob_spawn_corpse_human_ce()
     {
-        name = "Chief Engineer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_ce.Text;
         outfit = typeof(datum_outfit_job_ce);
         icon_state = "corpseengineer";
     }
@@ -2307,7 +2308,7 @@ public partial class obj_effect_mob_spawn_corpse_human_secoff : obj_effect_mob_s
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:103
     public obj_effect_mob_spawn_corpse_human_secoff()
     {
-        name = "Security Officer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_secoff.Text;
         outfit = typeof(datum_outfit_job_security);
     }
 }
@@ -2319,7 +2320,7 @@ public partial class obj_effect_mob_spawn_corpse_human_hos : obj_effect_mob_spaw
     // tg: code/modules/mob_spawn/corpses/job_corpses.dm:107
     public obj_effect_mob_spawn_corpse_human_hos()
     {
-        name = "Head of Security";
+        name = Tt.obj_effect_mob_spawn_corpse_human_hos.Text;
         outfit = typeof(datum_outfit_job_hos);
     }
 }
@@ -2331,7 +2332,7 @@ public partial class obj_effect_mob_spawn_corpse_human_charredskeleton
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:6
     public obj_effect_mob_spawn_corpse_human_charredskeleton()
     {
-        name = "charred skeletal remains";
+        name = Tt.obj_effect_mob_spawn_corpse_human_charredskeleton.Text;
         mob_name = "ashen skeleton";
         burn_damage = 1000;
         mob_species = typeof(datum_species_skeleton);
@@ -2375,7 +2376,7 @@ public partial class obj_effect_mob_spawn_corpse_human_legioninfested_skeleton
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:137
     public obj_effect_mob_spawn_corpse_human_legioninfested_skeleton()
     {
-        name = "legion-infested skeleton";
+        name = Tt.obj_effect_mob_spawn_corpse_human_legioninfested_skeleton.Text;
         mob_name = "skeleton";
         mob_species = typeof(datum_species_skeleton);
     }
@@ -2388,7 +2389,7 @@ public partial class obj_effect_mob_spawn_corpse_human_legioninfested_skeleton_c
     // tg: code/modules/mob_spawn/corpses/mining_corpses.dm:150
     public obj_effect_mob_spawn_corpse_human_legioninfested_skeleton_charred()
     {
-        name = "charred legion-infested skeleton";
+        name = Tt.obj_effect_mob_spawn_corpse_human_legioninfested_skeleton_charred.Text;
         mob_name = "charred skeleton";
         brute_damage = 0;
         burn_damage = 1000;
@@ -2402,7 +2403,7 @@ public partial class obj_effect_mob_spawn_corpse_human_syndicatesoldier : obj_ef
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:5
     public obj_effect_mob_spawn_corpse_human_syndicatesoldier()
     {
-        name = "Syndicate Operative";
+        name = Tt.obj_effect_mob_spawn_corpse_human_syndicatesoldier.Text;
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
         outfit = typeof(datum_outfit_syndicatesoldiercorpse);
@@ -2416,7 +2417,7 @@ public partial class obj_effect_mob_spawn_corpse_human_syndicatecommando : obj_e
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:24
     public obj_effect_mob_spawn_corpse_human_syndicatecommando()
     {
-        name = "Syndicate Commando";
+        name = Tt.obj_effect_mob_spawn_corpse_human_syndicatecommando.Text;
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
         outfit = typeof(datum_outfit_syndicatecommandocorpse);
@@ -2452,7 +2453,7 @@ public partial class obj_effect_mob_spawn_corpse_human_syndicatestormtrooper : o
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:64
     public obj_effect_mob_spawn_corpse_human_syndicatestormtrooper()
     {
-        name = "Syndicate Stormtrooper";
+        name = Tt.obj_effect_mob_spawn_corpse_human_syndicatestormtrooper.Text;
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
         outfit = typeof(datum_outfit_syndicatestormtroopercorpse);
@@ -2466,7 +2467,7 @@ public partial class obj_effect_mob_spawn_corpse_human_syndicatepilot : obj_effe
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:81
     public obj_effect_mob_spawn_corpse_human_syndicatepilot()
     {
-        name = "Syndicate Pilot";
+        name = Tt.obj_effect_mob_spawn_corpse_human_syndicatepilot.Text;
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
         outfit = typeof(datum_outfit_syndicatepilotcorpse);
@@ -2491,7 +2492,7 @@ public partial class obj_effect_mob_spawn_corpse_human_pirate : obj_effect_mob_s
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:124
     public obj_effect_mob_spawn_corpse_human_pirate()
     {
-        name = "Pirate";
+        name = Tt.obj_effect_mob_spawn_corpse_human_pirate.Text;
         skin_tone = "caucasian1";
         outfit = typeof(datum_outfit_piratecorpse);
         hairstyle = "Bald";
@@ -2506,7 +2507,7 @@ public partial class obj_effect_mob_spawn_corpse_human_pirate_melee : obj_effect
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:136
     public obj_effect_mob_spawn_corpse_human_pirate_melee()
     {
-        name = "Pirate Swashbuckler";
+        name = Tt.obj_effect_mob_spawn_corpse_human_pirate_melee.Text;
         outfit = typeof(datum_outfit_piratecorpse_melee);
     }
 }
@@ -2518,7 +2519,7 @@ public partial class obj_effect_mob_spawn_corpse_human_pirate_melee_space : obj_
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:145
     public obj_effect_mob_spawn_corpse_human_pirate_melee_space()
     {
-        name = "Pirate Swashbuckler - Space";
+        name = Tt.obj_effect_mob_spawn_corpse_human_pirate_melee_space.Text;
         outfit = typeof(datum_outfit_piratecorpse_melee_space);
     }
 }
@@ -2530,7 +2531,7 @@ public partial class obj_effect_mob_spawn_corpse_human_pirate_ranged : obj_effec
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:155
     public obj_effect_mob_spawn_corpse_human_pirate_ranged()
     {
-        name = "Pirate Gunner";
+        name = Tt.obj_effect_mob_spawn_corpse_human_pirate_ranged.Text;
         outfit = typeof(datum_outfit_piratecorpse_ranged);
     }
 }
@@ -2542,7 +2543,7 @@ public partial class obj_effect_mob_spawn_corpse_human_pirate_ranged_space : obj
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:165
     public obj_effect_mob_spawn_corpse_human_pirate_ranged_space()
     {
-        name = "Pirate Gunner - Space";
+        name = Tt.obj_effect_mob_spawn_corpse_human_pirate_ranged_space.Text;
         outfit = typeof(datum_outfit_piratecorpse_ranged_space);
     }
 }
@@ -2554,7 +2555,7 @@ public partial class obj_effect_mob_spawn_corpse_human_old_pirate_captain : obj_
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:175
     public obj_effect_mob_spawn_corpse_human_old_pirate_captain()
     {
-        name = "Pirate Captain Skeleton";
+        name = Tt.obj_effect_mob_spawn_corpse_human_old_pirate_captain.Text;
         outfit = typeof(datum_outfit_piratecorpse_captain);
         mob_species = typeof(datum_species_skeleton);
     }
@@ -2567,7 +2568,7 @@ public partial class obj_effect_mob_spawn_corpse_human_russian : obj_effect_mob_
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:185
     public obj_effect_mob_spawn_corpse_human_russian()
     {
-        name = "Russian";
+        name = Tt.obj_effect_mob_spawn_corpse_human_russian.Text;
         outfit = typeof(datum_outfit_russiancorpse);
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
@@ -2603,7 +2604,7 @@ public partial class obj_effect_mob_spawn_corpse_human_russian_ranged_officer : 
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:223
     public obj_effect_mob_spawn_corpse_human_russian_ranged_officer()
     {
-        name = "Russian Officer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_russian_ranged_officer.Text;
         outfit = typeof(datum_outfit_russiancorpse_officer);
     }
 }
@@ -2615,7 +2616,7 @@ public partial class obj_effect_mob_spawn_corpse_human_wizard : obj_effect_mob_s
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:236
     public obj_effect_mob_spawn_corpse_human_wizard()
     {
-        name = "Space Wizard Corpse";
+        name = Tt.obj_effect_mob_spawn_corpse_human_wizard.Text;
         outfit = typeof(datum_outfit_wizardcorpse);
         hairstyle = "Bald";
         facial_hairstyle = "Beard (Very Long)";
@@ -2686,7 +2687,7 @@ public partial class obj_effect_mob_spawn_corpse_human_wizard_dark : obj_effect_
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:287
     public obj_effect_mob_spawn_corpse_human_wizard_dark()
     {
-        name = "Dark Wizard Corpse";
+        name = Tt.obj_effect_mob_spawn_corpse_human_wizard_dark.Text;
         outfit = typeof(datum_outfit_wizardcorpse_dark);
     }
 }
@@ -2698,7 +2699,7 @@ public partial class obj_effect_mob_spawn_corpse_human_wizard_paper : obj_effect
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:294
     public obj_effect_mob_spawn_corpse_human_wizard_paper()
     {
-        name = "Paper Wizard Corpse";
+        name = Tt.obj_effect_mob_spawn_corpse_human_wizard_paper.Text;
         outfit = typeof(datum_outfit_paper_wizard);
     }
 }
@@ -2712,7 +2713,7 @@ public partial class obj_effect_mob_spawn_corpse_human_nanotrasensoldier : obj_e
     {
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
-        name = Dm.text("\\improper Nanotrasen Private Security Officer");
+        name = Tt.obj_effect_mob_spawn_corpse_human_nanotrasensoldier.Text;
         outfit = typeof(datum_outfit_nanotrasensoldier);
     }
 }
@@ -2724,7 +2725,7 @@ public partial class obj_effect_mob_spawn_corpse_human_nanotrasenassaultsoldier 
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:324
     public obj_effect_mob_spawn_corpse_human_nanotrasenassaultsoldier()
     {
-        name = Dm.text("\\improper Nanotrasen Assault Officer Corpse");
+        name = Tt.obj_effect_mob_spawn_corpse_human_nanotrasenassaultsoldier.Text;
         outfit = typeof(datum_outfit_nanotrasenassaultsoldiercorpse);
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
@@ -2738,7 +2739,7 @@ public partial class obj_effect_mob_spawn_corpse_human_nanotrasenelitesoldier : 
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:343
     public obj_effect_mob_spawn_corpse_human_nanotrasenelitesoldier()
     {
-        name = Dm.text("\\improper Nanotrasen Elite Assault Officer Corpse");
+        name = Tt.obj_effect_mob_spawn_corpse_human_nanotrasenelitesoldier.Text;
         outfit = typeof(datum_outfit_nanotrasenelitesoldiercorpse);
         hairstyle = "Bald";
         facial_hairstyle = "Shaved";
@@ -2752,7 +2753,7 @@ public partial class obj_effect_mob_spawn_corpse_human_cat_butcher : obj_effect_
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:359
     public obj_effect_mob_spawn_corpse_human_cat_butcher()
     {
-        name = "The Cat Surgeon";
+        name = Tt.obj_effect_mob_spawn_corpse_human_cat_butcher.Text;
         hairstyle = "Cut Hair";
         facial_hairstyle = "Watson Mustache";
         skin_tone = "caucasian1";
@@ -2767,7 +2768,7 @@ public partial class obj_effect_mob_spawn_corpse_human_bee_terrorist : obj_effec
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:378
     public obj_effect_mob_spawn_corpse_human_bee_terrorist()
     {
-        name = "BLF Operative";
+        name = Tt.obj_effect_mob_spawn_corpse_human_bee_terrorist.Text;
         outfit = typeof(datum_outfit_bee_terrorist);
     }
 }
@@ -2779,7 +2780,7 @@ public partial class obj_effect_mob_spawn_corpse_human_generic_assistant : obj_e
     // tg: code/modules/mob_spawn/corpses/mob_corpses.dm:394
     public obj_effect_mob_spawn_corpse_human_generic_assistant()
     {
-        name = "Generic Assistant";
+        name = Tt.obj_effect_mob_spawn_corpse_human_generic_assistant.Text;
         hairstyle = "Short Hair";
         haircolor = "#000000";
         facial_hairstyle = "Shaved";
@@ -2807,7 +2808,7 @@ public partial class obj_effect_mob_spawn_corpse_human_bridgeofficer : obj_effec
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:5
     public obj_effect_mob_spawn_corpse_human_bridgeofficer()
     {
-        name = "Bridge Officer";
+        name = Tt.obj_effect_mob_spawn_corpse_human_bridgeofficer.Text;
         outfit = typeof(datum_outfit_nanotrasenbridgeofficer);
     }
 }
@@ -2819,7 +2820,7 @@ public partial class obj_effect_mob_spawn_corpse_human_commander : obj_effect_mo
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:19
     public obj_effect_mob_spawn_corpse_human_commander()
     {
-        name = "Commander";
+        name = Tt.obj_effect_mob_spawn_corpse_human_commander.Text;
         outfit = typeof(datum_outfit_nanotrasencommander);
     }
 }
@@ -2831,7 +2832,7 @@ public partial class obj_effect_mob_spawn_corpse_human_intern
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53
     public obj_effect_mob_spawn_corpse_human_intern()
     {
-        name = "CentCom Intern";
+        name = Tt.obj_effect_mob_spawn_corpse_human_intern.Text;
         outfit = typeof(datum_outfit_centcom_centcom_intern_unarmed);
         mob_name = "Nameless Intern";
     }
@@ -2877,7 +2878,7 @@ public partial class obj_effect_mob_spawn_corpse_human_abductor : obj_effect_mob
     // tg: code/modules/mob_spawn/corpses/species_corpses.dm:40
     public obj_effect_mob_spawn_corpse_human_abductor()
     {
-        name = "abductor";
+        name = Tt.obj_effect_mob_spawn_corpse_human_abductor.Text;
         mob_name = "alien";
         mob_species = typeof(datum_species_abductor);
         outfit = typeof(datum_outfit_abductorcorpse);
@@ -2998,8 +2999,8 @@ public partial class obj_effect_mob_spawn_cockroach
     // tg: code/modules/mob_spawn/mob_spawn.dm:410
     public obj_effect_mob_spawn_cockroach()
     {
-        name = "Cockroach Spawner";
-        desc = "A spawner for cockroaches, the most common vermin in the station. Small chance to spawn a bloodroach.";
+        name = Tt.obj_effect_mob_spawn_cockroach.Text;
+        desc = Tt.obj_effect_mob_spawn_cockroach__desc.Text;
         mob_type = typeof(mob_living_basic_cockroach);
     }
 }

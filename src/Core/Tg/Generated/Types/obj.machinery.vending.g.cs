@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_machinery_vending;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,8 +63,8 @@ public partial class obj_machinery_vending
     // tg: code/modules/vending/vendor/_vending.dm:37
     public obj_machinery_vending()
     {
-        name = Dm.text("\\improper Vendomat");
-        desc = "A generic vending machine.";
+        name = Tt.obj_machinery_vending.Text;
+        desc = Tt.obj_machinery_vending__desc.Text;
         icon = Dm.resource("icons/obj/machines/vending.dmi");
         icon_state = "generic";
         abstract_type = typeof(obj_machinery_vending);
@@ -105,8 +106,8 @@ public partial class obj_machinery_vending_hotdog
     // tg: code/modules/vending/hotdog.dm:3
     public obj_machinery_vending_hotdog()
     {
-        name = Dm.text("\\improper Hotdoggo-Vend");
-        desc = "An outdated hotdog vending machine, its prices stuck to those of 20 or so years ago.";
+        name = Tt.obj_machinery_vending_hotdog.Text;
+        desc = Tt.obj_machinery_vending_hotdog__desc.Text;
         icon_state = "hotdog-vendor";
         icon_deny = "hotdog-vendor-deny";
         panel_type = "panel17";
@@ -144,8 +145,8 @@ public partial class obj_machinery_vending_medical : obj_machinery_vending
     // tg: code/modules/vending/medical.dm:2
     public obj_machinery_vending_medical()
     {
-        name = Dm.text("\\improper NanoMed Plus");
-        desc = "Medical drug dispenser.";
+        name = Tt.obj_machinery_vending_medical.Text;
+        desc = Tt.obj_machinery_vending_medical__desc.Text;
         icon_state = "med";
         icon_deny = "med-deny";
         panel_type = "panel11";
@@ -174,7 +175,7 @@ public partial class obj_machinery_vending_medical_syndicate : obj_machinery_ven
     // tg: code/modules/vending/medical.dm:50
     public obj_machinery_vending_medical_syndicate()
     {
-        name = Dm.text("\\improper SyndiMed Plus");
+        name = Tt.obj_machinery_vending_medical_syndicate.Text;
         initial_language_holder = typeof(datum_language_holder_syndicate);
         allow_custom = 0;
     }
@@ -187,8 +188,8 @@ public partial class obj_machinery_vending_medical_syndicate_cybersun : obj_mach
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:17
     public obj_machinery_vending_medical_syndicate_cybersun()
     {
-        name = Dm.text("\\improper CyberMed ++");
-        desc = "An advanced vendor that dispenses medical drugs, both recreational and medicinal.";
+        name = Tt.obj_machinery_vending_medical_syndicate_cybersun.Text;
+        desc = Tt.obj_machinery_vending_medical_syndicate_cybersun__desc.Text;
     }
 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:19
@@ -226,8 +227,8 @@ public partial class obj_machinery_vending_assist : obj_machinery_vending
     // tg: code/modules/vending/assist.dm:2
     public obj_machinery_vending_assist()
     {
-        name = Dm.text("\\improper Part-Mart");
-        desc = "All the finest of miscellaneous electronics one could ever need! Not responsible for any injuries caused by reckless misuse of parts.";
+        name = Tt.obj_machinery_vending_assist.Text;
+        desc = Tt.obj_machinery_vending_assist__desc.Text;
         icon_state = "parts";
         icon_deny = "parts-deny";
         panel_type = "panel10";
@@ -256,8 +257,8 @@ public partial class obj_machinery_vending_autodrobe
     // tg: code/modules/vending/autodrobe.dm:225
     public obj_machinery_vending_autodrobe()
     {
-        name = Dm.text("\\improper AutoDrobe");
-        desc = "A vending machine for costumes.";
+        name = Tt.obj_machinery_vending_autodrobe.Text;
+        desc = Tt.obj_machinery_vending_autodrobe__desc.Text;
         icon_state = "theater";
         icon_deny = "theater-deny";
         panel_type = "panel16";
@@ -278,8 +279,8 @@ public partial class obj_machinery_vending_boozeomat : obj_machinery_vending
     // tg: code/modules/vending/boozeomat.dm:2
     public obj_machinery_vending_boozeomat()
     {
-        name = Dm.text("\\improper Booze-O-Mat");
-        desc = "A technological marvel, supposedly able to mix just the mixture you'd like to drink the moment you ask for one.";
+        name = Tt.obj_machinery_vending_boozeomat.Text;
+        desc = Tt.obj_machinery_vending_boozeomat__desc.Text;
         icon_state = "boozeomat";
         icon_deny = "boozeomat-deny";
         panel_type = "panel22";
@@ -322,8 +323,8 @@ public partial class obj_machinery_vending_cart : obj_machinery_vending
     // tg: code/modules/vending/cartridge.dm:3
     public obj_machinery_vending_cart()
     {
-        name = Dm.text("\\improper PTech");
-        desc = "Cartridges for PDAs.";
+        name = Tt.obj_machinery_vending_cart.Text;
+        desc = Tt.obj_machinery_vending_cart__desc.Text;
         product_slogans = "Carts to go!";
         icon_state = "cart";
         icon_deny = "cart-deny";
@@ -350,8 +351,8 @@ public partial class obj_machinery_vending_cigarette
     // tg: code/modules/vending/cigarette.dm:2
     public obj_machinery_vending_cigarette()
     {
-        name = Dm.text("\\improper ShadyCigs Deluxe");
-        desc = "If you want to get cancer, might as well do it in style.";
+        name = Tt.obj_machinery_vending_cigarette.Text;
+        desc = Tt.obj_machinery_vending_cigarette__desc.Text;
         product_slogans = "Space cigs taste good like a cigarette should.;I'd rather toolbox than switch.;Smoke!;Don't believe the reports - smoke today!";
         product_ads = "Probably not bad for you!;Don't believe the scientists!;It's good for you!;Don't quit, buy more!;Smoke!;Nicotine heaven.;Best cigarettes since 2150.;Award-winning cigs.";
         icon_state = "cigs";
@@ -380,7 +381,7 @@ public partial class obj_machinery_vending_cigarette_syndicate : obj_machinery_v
     // tg: code/modules/vending/cigarette.dm:40
     public obj_machinery_vending_cigarette_syndicate()
     {
-        name = Dm.text("\\improper Waffle Co Breakfast Cigarettes");
+        name = Tt.obj_machinery_vending_cigarette_syndicate.Text;
         product_slogans = "Start your day the right way!;Breakfast of champions!;Smokes that mean business!;Omnizine, your uplink to smooth taste!";
         product_ads = "Waffle Co's science advisory: omnizine may prevent most forms of smoking-related illness!*;New study: Rival corporations more trusting of men who smoke!;A Waffle Co cigarette makes yellow star feel like black orbit!";
         initial_language_holder = typeof(datum_language_holder_syndicate);
@@ -402,8 +403,8 @@ public partial class obj_machinery_vending_cigarette_beach : obj_machinery_vendi
     // tg: code/modules/vending/cigarette.dm:64
     public obj_machinery_vending_cigarette_beach()
     {
-        name = Dm.text("\\improper ShadyCigs Ultra");
-        desc = "Now with extra premium products!";
+        name = Tt.obj_machinery_vending_cigarette_beach.Text;
+        desc = Tt.obj_machinery_vending_cigarette_beach__desc.Text;
         product_ads = "Probably not bad for you!;Dope will get you through times of no money better than money will get you through times of no dope!;It's good for you!";
         product_slogans = "Turn on, tune in, drop out!;Better living through chemistry!;Toke!;Don't forget to keep a smile on your lips and a song in your heart!";
         initial_language_holder = typeof(datum_language_holder_beachbum);
@@ -426,8 +427,8 @@ public partial class obj_machinery_vending_clothing : obj_machinery_vending
     // tg: code/modules/vending/clothesmate.dm:2
     public obj_machinery_vending_clothing()
     {
-        name = "ClothesMate";
-        desc = "A vending machine for clothing.";
+        name = Tt.obj_machinery_vending_clothing.Text;
+        desc = Tt.obj_machinery_vending_clothing__desc.Text;
         icon_state = "clothes";
         icon_deny = "clothes-deny";
         panel_type = "panel15";
@@ -458,8 +459,8 @@ public partial class obj_machinery_vending_coffee
     // tg: code/modules/vending/coffee.dm:2
     public obj_machinery_vending_coffee()
     {
-        name = Dm.text("\\improper Solar's Best Hot Drinks");
-        desc = "A vending machine which dispenses hot drinks.";
+        name = Tt.obj_machinery_vending_coffee.Text;
+        desc = Tt.obj_machinery_vending_coffee__desc.Text;
         product_ads = "Have a drink!;Drink up!;It's good for you!;Would you like a hot joe?;I'd kill for some coffee!;The best beans in the galaxy.;Only the finest brew for you.;Mmmm. Nothing like a coffee.;I like coffee, don't you?;Coffee helps you work!;Try some tea.;We hope you like the best!;Try our new chocolate!;Admin conspiracies";
         icon_state = "coffee";
         icon_vend = "coffee-vend";
@@ -488,8 +489,8 @@ public partial class obj_machinery_vending_cola
     // tg: code/modules/vending/cola.dm:3
     public obj_machinery_vending_cola()
     {
-        name = Dm.text("\\improper Robust Softdrinks");
-        desc = "A soft drinks vendor provided by Robust Industries, LLC.";
+        name = Tt.obj_machinery_vending_cola.Text;
+        desc = Tt.obj_machinery_vending_cola__desc.Text;
         icon_state = "Cola_Machine";
         panel_type = "panel2";
         product_slogans = "Robust Softdrinks: More robust than a toolbox to the head!";
@@ -545,8 +546,8 @@ public partial class obj_machinery_vending_cola_red : obj_machinery_vending_cola
     public obj_machinery_vending_cola_red()
     {
         icon_state = "red_cola";
-        name = Dm.text("\\improper Space Cola Vendor");
-        desc = "It vends cola, in space.";
+        name = Tt.obj_machinery_vending_cola_red.Text;
+        desc = Tt.obj_machinery_vending_cola_red__desc.Text;
         product_slogans = "Cola in space!";
         light_mask = "red_cola-light-mask";
         light_color = "#A50824";
@@ -562,8 +563,8 @@ public partial class obj_machinery_vending_cola_space_up : obj_machinery_vending
     public obj_machinery_vending_cola_space_up()
     {
         icon_state = "space_up";
-        name = Dm.text("\\improper Space-up! Vendor");
-        desc = "Indulge in an explosion of flavor.";
+        name = Tt.obj_machinery_vending_cola_space_up.Text;
+        desc = Tt.obj_machinery_vending_cola_space_up__desc.Text;
         product_slogans = "Space-up! Like a hull breach in your mouth.";
         light_mask = "space_up-light-mask";
         light_color = "#44964A";
@@ -579,8 +580,8 @@ public partial class obj_machinery_vending_cola_starkist : obj_machinery_vending
     public obj_machinery_vending_cola_starkist()
     {
         icon_state = "starkist";
-        name = Dm.text("\\improper Star-kist Vendor");
-        desc = "The taste of a star in liquid form.";
+        name = Tt.obj_machinery_vending_cola_starkist.Text;
+        desc = Tt.obj_machinery_vending_cola_starkist__desc.Text;
         product_slogans = "Drink the stars! Star-kist!";
         panel_type = "panel7";
         light_mask = "starkist-light-mask";
@@ -612,8 +613,8 @@ public partial class obj_machinery_vending_cola_pwr_game : obj_machinery_vending
     public obj_machinery_vending_cola_pwr_game()
     {
         icon_state = "pwr_game";
-        name = Dm.text("\\improper Pwr Game Vendor");
-        desc = "You want it, we got it. Brought to you in partnership with Vlad's Salads.";
+        name = Tt.obj_machinery_vending_cola_pwr_game.Text;
+        desc = Tt.obj_machinery_vending_cola_pwr_game__desc.Text;
         product_slogans = "The POWER that gamers crave! PWR GAME!";
         light_mask = "pwr_game-light-mask";
         light_color = "#6927C5";
@@ -628,8 +629,8 @@ public partial class obj_machinery_vending_cola_shamblers
     // tg: code/modules/vending/cola.dm:145
     public obj_machinery_vending_cola_shamblers()
     {
-        name = Dm.text("\\improper Shambler's Vendor");
-        desc = "~Shake me up some of that Shambler's Juice!~";
+        name = Tt.obj_machinery_vending_cola_shamblers.Text;
+        desc = Tt.obj_machinery_vending_cola_shamblers__desc.Text;
         icon_state = "shamblers_juice";
         product_slogans = "~Shake me up some of that Shambler's Juice!~";
         product_ads = "Refreshing!;Thirsty for DNA? Satiate your craving!;Over 1 trillion souls drank!;Made with real DNA!;The hivemind demands your thirst!;Drink up!;Absorb your thirst.";
@@ -656,7 +657,7 @@ public partial class obj_machinery_vending_custom
     // tg: code/modules/vending/custom.dm:5
     public obj_machinery_vending_custom()
     {
-        name = "Custom Vendor";
+        name = Tt.obj_machinery_vending_custom.Text;
         icon_state = "custom";
         icon_deny = "custom-deny";
         max_integrity = 400;
@@ -676,7 +677,7 @@ public partial class obj_machinery_vending_custom_unbreakable : obj_machinery_ve
     // tg: code/modules/vending/custom.dm:327
     public obj_machinery_vending_custom_unbreakable()
     {
-        name = "Indestructible Vendor";
+        name = Tt.obj_machinery_vending_custom_unbreakable.Text;
         resistance_flags = 64;
         allow_custom = 0;
     }
@@ -713,8 +714,8 @@ public partial class obj_machinery_vending_cytopro : obj_machinery_vending
     // tg: code/modules/vending/cytopro.dm:2
     public obj_machinery_vending_cytopro()
     {
-        name = Dm.text("\\improper CytoPro");
-        desc = "For all your cytology needs!";
+        name = Tt.obj_machinery_vending_cytopro.Text;
+        desc = Tt.obj_machinery_vending_cytopro__desc.Text;
         product_slogans = "Cloning? Don't be ridiculous.;Don't be uncultured, get some cells growing!;Who needs farms when we got vats?";
         product_ads = "Grow your own little creatures!;Biology, at your fingertips!";
         icon_state = "cytopro";
@@ -743,8 +744,8 @@ public partial class obj_machinery_vending_donksnack : obj_machinery_vending
     // tg: code/modules/vending/donk.dm:2
     public obj_machinery_vending_donksnack()
     {
-        name = Dm.text("\\improper Donk Co Vendor");
-        desc = "A snack machine courtesy of Donk Co.";
+        name = Tt.obj_machinery_vending_donksnack.Text;
+        desc = Tt.obj_machinery_vending_donksnack__desc.Text;
         product_slogans = "Just microwave and eat!;The original home of the Donk Pocket!";
         product_ads = "The original!;You wanna put a bangin' Donk on it!;The best!;The seasoned traitor's food of choice!;Now with 12% more omnizine!;Eat DONK or DIE!;The galaxy's most popular microwavable snack food!*;Try our NEW Ready-Donk Meals!";
         icon_state = "snackdonk";
@@ -774,8 +775,8 @@ public partial class obj_machinery_vending_dinnerware : obj_machinery_vending
     // tg: code/modules/vending/drinnerware.dm:2
     public obj_machinery_vending_dinnerware()
     {
-        name = Dm.text("\\improper Plasteel Chef's Dinnerware Vendor");
-        desc = "A kitchen and restaurant equipment vendor.";
+        name = Tt.obj_machinery_vending_dinnerware.Text;
+        desc = Tt.obj_machinery_vending_dinnerware__desc.Text;
         product_ads = "Mm, food stuffs!;Food and food accessories.;Get your plates!;You like forks?;I like forks.;Woo, utensils.;You don't really need these...";
         icon_state = "dinnerware";
         panel_type = "panel4";
@@ -803,8 +804,8 @@ public partial class obj_machinery_vending_engineering : obj_machinery_vending
     // tg: code/modules/vending/engineering.dm:3
     public obj_machinery_vending_engineering()
     {
-        name = Dm.text("\\improper Robco Tool Maker");
-        desc = "Everything you need for do-it-yourself station repair.";
+        name = Tt.obj_machinery_vending_engineering.Text;
+        desc = Tt.obj_machinery_vending_engineering__desc.Text;
         icon_state = "engi";
         icon_deny = "engi-deny";
         panel_type = "panel10";
@@ -830,8 +831,8 @@ public partial class obj_machinery_vending_engivend : obj_machinery_vending
     // tg: code/modules/vending/engivend.dm:2
     public obj_machinery_vending_engivend()
     {
-        name = Dm.text("\\improper Engi-Vend");
-        desc = "Spare tool vending. What? Did you expect some witty description?";
+        name = Tt.obj_machinery_vending_engivend.Text;
+        desc = Tt.obj_machinery_vending_engivend__desc.Text;
         icon_state = "engivend";
         icon_deny = "engivend-deny";
         panel_type = "panel10";
@@ -859,8 +860,8 @@ public partial class obj_machinery_vending_games : obj_machinery_vending
     // tg: code/modules/vending/games.dm:2
     public obj_machinery_vending_games()
     {
-        name = Dm.text("\\improper Good Clean Fun");
-        desc = "Vends things that the Captain and Head of Personnel are probably not going to appreciate you fiddling with instead of your job...";
+        name = Tt.obj_machinery_vending_games.Text;
+        desc = Tt.obj_machinery_vending_games__desc.Text;
         product_ads = "Escape to a fantasy world!;Fuel your gambling addiction!;Ruin your friendships!;Roll for initiative!;Elves and dwarves!;Paranoid computers!;Totally not satanic!;Fun times forever!";
         icon_state = "games";
         panel_type = "panel4";
@@ -888,8 +889,8 @@ public partial class obj_machinery_vending_liberationstation : obj_machinery_ven
     // tg: code/modules/vending/liberation.dm:2
     public obj_machinery_vending_liberationstation()
     {
-        name = Dm.text("\\improper Liberation Station");
-        desc = "An overwhelming amount of <b>ancient patriotism</b> washes over you just by looking at the machine.";
+        name = Tt.obj_machinery_vending_liberationstation.Text;
+        desc = Tt.obj_machinery_vending_liberationstation__desc.Text;
         icon_state = "liberationstation";
         product_slogans = "Liberation Station: Your one-stop shop for all things second amendment!;Be a patriot today, pick up a gun!;Quality weapons for cheap prices!;Better dead than red!";
         product_ads = "Float like an astronaut, sting like a bullet!;Express your second amendment today!;Guns don't kill people, but you can!;Who needs responsibilities when you have guns?";
@@ -921,8 +922,8 @@ public partial class obj_machinery_vending_toyliberationstation : obj_machinery_
     // tg: code/modules/vending/liberation_toy.dm:2
     public obj_machinery_vending_toyliberationstation()
     {
-        name = Dm.text("\\improper Syndicate Donksoft Toy Vendor");
-        desc = "An ages 8 and up approved vendor that dispenses toys. If you were to find the right wires, you can unlock the adult mode setting!";
+        name = Tt.obj_machinery_vending_toyliberationstation.Text;
+        desc = Tt.obj_machinery_vending_toyliberationstation__desc.Text;
         icon_state = "syndi";
         panel_type = "panel18";
         product_slogans = "Get your cool toys today!;Trigger a valid hunter today!;Quality toy weapons for cheap prices!;Give them to HoPs for all access!;Give them to HoS to get permabrigged!";
@@ -955,8 +956,8 @@ public partial class obj_machinery_vending_magivend : obj_machinery_vending
     // tg: code/modules/vending/magivend.dm:2
     public obj_machinery_vending_magivend()
     {
-        name = Dm.text("\\improper MagiVend");
-        desc = "A magic vending machine.";
+        name = Tt.obj_machinery_vending_magivend.Text;
+        desc = Tt.obj_machinery_vending_magivend__desc.Text;
         icon_state = "MagiVend";
         panel_type = "panel10";
         product_slogans = "Sling spells the proper way with MagiVend!;Be your own Houdini! Use MagiVend!";
@@ -987,8 +988,8 @@ public partial class obj_machinery_vending_drugs : obj_machinery_vending
     // tg: code/modules/vending/medical.dm:74
     public obj_machinery_vending_drugs()
     {
-        name = Dm.text("\\improper NanoDrug Plus");
-        desc = "Medical drugs dispenser.";
+        name = Tt.obj_machinery_vending_drugs.Text;
+        desc = Tt.obj_machinery_vending_drugs__desc.Text;
         icon_state = "drug";
         icon_deny = "drug-deny";
         panel_type = "panel11";
@@ -1017,8 +1018,8 @@ public partial class obj_machinery_vending_wallmed : obj_machinery_vending
     // tg: code/modules/vending/medical_wall.dm:2
     public obj_machinery_vending_wallmed()
     {
-        name = Dm.text("\\improper Emergency NanoMed");
-        desc = "Wall-mounted Medical Equipment dispenser, Meant to be used in medical emergencies.";
+        name = Tt.obj_machinery_vending_wallmed.Text;
+        desc = Tt.obj_machinery_vending_wallmed__desc.Text;
         icon_state = "wallmed";
         icon_deny = "wallmed-deny";
         panel_type = "wallmed-panel";
@@ -1108,8 +1109,8 @@ public partial class obj_machinery_vending_hydroseeds : obj_machinery_vending
     // tg: code/modules/vending/megaseed.dm:2
     public obj_machinery_vending_hydroseeds()
     {
-        name = Dm.text("\\improper MegaSeed Servitor");
-        desc = "When you need seeds fast!";
+        name = Tt.obj_machinery_vending_hydroseeds.Text;
+        desc = Tt.obj_machinery_vending_hydroseeds__desc.Text;
         product_slogans = "THIS'S WHERE TH' SEEDS LIVE! GIT YOU SOME!;Hands down the best seed selection on the station!;Also certain mushroom varieties available, more for experts! Get certified today!";
         product_ads = "We like plants!;Grow some crops!;Grow, baby, growww!;Aw h'yeah son!";
         icon_state = "seeds";
@@ -1139,8 +1140,8 @@ public partial class obj_machinery_vending_modularpc : obj_machinery_vending
     // tg: code/modules/vending/modularpc.dm:2
     public obj_machinery_vending_modularpc()
     {
-        name = Dm.text("\\improper Deluxe Silicate Selections");
-        desc = "All the parts you need to build your own custom pc.";
+        name = Tt.obj_machinery_vending_modularpc.Text;
+        desc = Tt.obj_machinery_vending_modularpc__desc.Text;
         icon_state = "modularpc";
         icon_deny = "modularpc-deny";
         panel_type = "panel21";
@@ -1169,8 +1170,8 @@ public partial class obj_machinery_vending_hydronutrients : obj_machinery_vendin
     // tg: code/modules/vending/nutrimax.dm:2
     public obj_machinery_vending_hydronutrients()
     {
-        name = Dm.text("\\improper NutriMax");
-        desc = "A plant nutrients vendor.";
+        name = Tt.obj_machinery_vending_hydronutrients.Text;
+        desc = Tt.obj_machinery_vending_hydronutrients__desc.Text;
         product_slogans = "Aren't you glad you don't have to fertilize the natural way?;Now with 50% less stink!;Plants are people too!";
         product_ads = "We like plants!;Don't you want some?;The greenest thumbs ever.;We like big plants.;Soft soil...";
         icon_state = "nutri";
@@ -1200,8 +1201,8 @@ public partial class obj_machinery_vending_plasmaresearch : obj_machinery_vendin
     // tg: code/modules/vending/plasmaresearch.dm:3
     public obj_machinery_vending_plasmaresearch()
     {
-        name = Dm.text("\\improper Bombuddy 3000");
-        desc = "All the fine parts you need in one vending machine!";
+        name = Tt.obj_machinery_vending_plasmaresearch.Text;
+        desc = Tt.obj_machinery_vending_plasmaresearch__desc.Text;
         refill_canister = typeof(obj_item_vending_refill_plasmaresearch);
         default_price = 50;
         extra_price = 50;
@@ -1224,8 +1225,8 @@ public partial class obj_machinery_vending_robotics : obj_machinery_vending
     // tg: code/modules/vending/robotics.dm:3
     public obj_machinery_vending_robotics()
     {
-        name = Dm.text("\\improper Robotech Deluxe");
-        desc = "All the tools you need to create your own robot army.";
+        name = Tt.obj_machinery_vending_robotics.Text;
+        desc = Tt.obj_machinery_vending_robotics__desc.Text;
         icon_state = "robotics";
         icon_deny = "robotics-deny";
         panel_type = "panel14";
@@ -1253,8 +1254,8 @@ public partial class obj_machinery_vending_runic_vendor
     // tg: code/modules/vending/runic_vendor.dm:4
     public obj_machinery_vending_runic_vendor()
     {
-        name = Dm.text("\\improper Runic Vending Machine");
-        desc = "This vending machine was designed for warfare! A perfect bait for Nanotrasen's crew thirst for consumerism.";
+        name = Tt.obj_machinery_vending_runic_vendor.Text;
+        desc = Tt.obj_machinery_vending_runic_vendor__desc.Text;
         icon_state = "RunicVendor";
         panel_type = "panel10";
         product_slogans = "Come get free magic!;50% off on Mjollnirs today!; Buy a warp whistle and get another one free!";
@@ -1273,8 +1274,8 @@ public partial class obj_machinery_vending_security
     // tg: code/modules/vending/security.dm:2
     public obj_machinery_vending_security()
     {
-        name = Dm.text("\\improper SecTech");
-        desc = "A security equipment vendor.";
+        name = Tt.obj_machinery_vending_security.Text;
+        desc = Tt.obj_machinery_vending_security__desc.Text;
         product_ads = "Crack communist skulls!;Beat some heads in!;Don't forget - harm is good!;Your weapons are right here.;Handcuffs!;Freeze, scumbag!;Don't tase me bro!;Tase them, bro.;Why not have a donut?";
         icon_state = "sec";
         icon_deny = "sec-deny";
@@ -1303,8 +1304,8 @@ public partial class obj_machinery_vending_snack
     // tg: code/modules/vending/snack.dm:2
     public obj_machinery_vending_snack()
     {
-        name = Dm.text("\\improper Getmore Chocolate Corp");
-        desc = "A snack machine courtesy of the Getmore Chocolate Corporation, based out of Mars.";
+        name = Tt.obj_machinery_vending_snack.Text;
+        desc = Tt.obj_machinery_vending_snack__desc.Text;
         product_slogans = "Try our new nougat bar!;Twice the calories for half the price!";
         product_ads = "The healthiest!;Award-winning chocolate bars!;Mmm! So good!;Oh my god it's so juicy!;Have a snack.;Snacks are good for you!;Have some more Getmore!;Best quality snacks straight from mars.;We love chocolate!;Try our new jerky!";
         icon_state = "snack";
@@ -1382,8 +1383,8 @@ public partial class obj_machinery_vending_sovietsoda : obj_machinery_vending
     // tg: code/modules/vending/sovietsoda.dm:2
     public obj_machinery_vending_sovietsoda()
     {
-        name = Dm.text("\\improper BODA");
-        desc = "Old sweet water vending machine.";
+        name = Tt.obj_machinery_vending_sovietsoda.Text;
+        desc = Tt.obj_machinery_vending_sovietsoda__desc.Text;
         icon_state = "sovietsoda";
         panel_type = "panel8";
         light_mask = "soviet-light-mask";
@@ -1415,8 +1416,8 @@ public partial class obj_machinery_vending_subtype_vendor
     // tg: code/modules/vending/subtype.dm:3
     public obj_machinery_vending_subtype_vendor()
     {
-        name = Dm.text("\\improper subtype vendor");
-        desc = "A vending machine that vends all subtypes of a specific type.";
+        name = Tt.obj_machinery_vending_subtype_vendor.Text;
+        desc = Tt.obj_machinery_vending_subtype_vendor__desc.Text;
         color = "#D100D1";
         verb_say = "codes";
         verb_ask = "queries";
@@ -1437,8 +1438,8 @@ public partial class obj_machinery_vending_sustenance
     // tg: code/modules/vending/sustenance.dm:2
     public obj_machinery_vending_sustenance()
     {
-        name = Dm.text("\\improper Sustenance Vendor");
-        desc = "A vending machine which vends food, as required by section 47-C of the NT's Prisoner Ethical Treatment Agreement.";
+        name = Tt.obj_machinery_vending_sustenance.Text;
+        desc = Tt.obj_machinery_vending_sustenance__desc.Text;
         product_slogans = "Enjoy your meal.;Enough calories to support strenuous labor.";
         product_ads = "Sufficiently healthy.;Efficiently produced tofu!;Mmm! So good!;Have a meal.;You need food to live!;Even prisoners deserve their daily bread!;Have some more candy corn!;Try our new ice cups!";
         light_mask = "snack-light-mask";
@@ -1466,8 +1467,8 @@ public partial class obj_machinery_vending_sustenance_labor_camp
     // tg: code/modules/vending/sustenance.dm:47
     public obj_machinery_vending_sustenance_labor_camp()
     {
-        name = Dm.text("\\improper Labor Camp Sustenance Vendor");
-        desc = "A vending machine which vends food, as required by section 47-C of the NT's Prisoner Ethical Treatment Agreement. This one, however, processes labor points for its products if the user is incarcerated.";
+        name = Tt.obj_machinery_vending_sustenance_labor_camp.Text;
+        desc = Tt.obj_machinery_vending_sustenance_labor_camp__desc.Text;
         icon_state = "sustenance_labor";
         all_products_free = 0;
         displayed_currency_icon = "digging";
@@ -1483,8 +1484,8 @@ public partial class obj_machinery_vending_syndichem : obj_machinery_vending
     // tg: code/modules/vending/syndichem.dm:2
     public obj_machinery_vending_syndichem()
     {
-        name = Dm.text("\\improper SyndiChem");
-        desc = "A vending machine full of grenades and grenade accessories. Sponsored by Donk Co.";
+        name = Tt.obj_machinery_vending_syndichem.Text;
+        desc = Tt.obj_machinery_vending_syndichem__desc.Text;
         product_slogans = "It's not pyromania if you're getting paid!;You smell that? Plasma, son. Nothing else in the world smells like that.;I love the smell of Plasma in the morning.";
         resistance_flags = 2;
         refill_canister = typeof(obj_item_vending_refill_syndichem);
@@ -1505,8 +1506,8 @@ public partial class obj_machinery_vending_donksofttoyvendor : obj_machinery_ven
     // tg: code/modules/vending/toys.dm:2
     public obj_machinery_vending_donksofttoyvendor()
     {
-        name = Dm.text("\\improper Donksoft Toy Vendor");
-        desc = "Ages 8 and up approved vendor that dispenses toys.";
+        name = Tt.obj_machinery_vending_donksofttoyvendor.Text;
+        desc = Tt.obj_machinery_vending_donksofttoyvendor__desc.Text;
         icon_state = "nt-donk";
         panel_type = "panel18";
         product_slogans = "Get your cool toys today!;Trigger a valid hunter today!;Quality toy weapons for cheap prices!;Give them to HoPs for all access!;Give them to HoS to get permabrigged!";
@@ -1551,8 +1552,8 @@ public partial class obj_machinery_vending_wardrobe_sec_wardrobe : obj_machinery
     // tg: code/modules/vending/wardrobes.dm:41
     public obj_machinery_vending_wardrobe_sec_wardrobe()
     {
-        name = Dm.text("\\improper SecDrobe");
-        desc = "A vending machine for security and security-related clothing!";
+        name = Tt.obj_machinery_vending_wardrobe_sec_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_sec_wardrobe__desc.Text;
         icon_state = "secdrobe";
         product_ads = "Beat perps in style!;It's red so you can't see the blood!;You have the right to be fashionable!;Now you can be the fashion police you always wanted to be!";
         vend_reply = "Thank you for using the SecDrobe!";
@@ -1577,8 +1578,8 @@ public partial class obj_machinery_vending_wardrobe_medi_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:80
     public obj_machinery_vending_wardrobe_medi_wardrobe()
     {
-        name = Dm.text("\\improper MediDrobe");
-        desc = "A vending machine rumoured to be capable of dispensing clothing for medical personnel.";
+        name = Tt.obj_machinery_vending_wardrobe_medi_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_medi_wardrobe__desc.Text;
         icon_state = "medidrobe";
         product_ads = "Make those blood stains look fashionable!!";
         vend_reply = "Thank you for using the MediDrobe!";
@@ -1601,8 +1602,8 @@ public partial class obj_machinery_vending_wardrobe_engi_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:126
     public obj_machinery_vending_wardrobe_engi_wardrobe()
     {
-        name = "EngiDrobe";
-        desc = "A vending machine renowned for vending industrial grade clothing.";
+        name = Tt.obj_machinery_vending_wardrobe_engi_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_engi_wardrobe__desc.Text;
         icon_state = "engidrobe";
         product_ads = "Guaranteed to protect your feet from industrial accidents!;Afraid of radiation? Then wear yellow!";
         vend_reply = "Thank you for using the EngiDrobe!";
@@ -1626,8 +1627,8 @@ public partial class obj_machinery_vending_wardrobe_atmos_wardrobe : obj_machine
     // tg: code/modules/vending/wardrobes.dm:156
     public obj_machinery_vending_wardrobe_atmos_wardrobe()
     {
-        name = "AtmosDrobe";
-        desc = "This relatively unknown vending machine delivers clothing for Atmospherics Technicians, an equally unknown job.";
+        name = Tt.obj_machinery_vending_wardrobe_atmos_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_atmos_wardrobe__desc.Text;
         icon_state = "atmosdrobe";
         product_slogans = "Get your inflammable clothing right here!!!";
         vend_reply = "Thank you for using the AtmosDrobe!";
@@ -1651,8 +1652,8 @@ public partial class obj_machinery_vending_wardrobe_cargo_wardrobe : obj_machine
     // tg: code/modules/vending/wardrobes.dm:181
     public obj_machinery_vending_wardrobe_cargo_wardrobe()
     {
-        name = "CargoDrobe";
-        desc = "A highly advanced vending machine for buying cargo related clothing for free.";
+        name = Tt.obj_machinery_vending_wardrobe_cargo_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_cargo_wardrobe__desc.Text;
         icon_state = "cargodrobe";
         product_ads = "Upgraded Assistant Style! Pick yours today!;These shorts are comfy and easy to wear, get yours now!";
         vend_reply = "Thank you for using the CargoDrobe!";
@@ -1676,8 +1677,8 @@ public partial class obj_machinery_vending_wardrobe_robo_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:224
     public obj_machinery_vending_wardrobe_robo_wardrobe()
     {
-        name = "RoboDrobe";
-        desc = "A vending machine designed to dispense clothing known only to roboticists.";
+        name = Tt.obj_machinery_vending_wardrobe_robo_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_robo_wardrobe__desc.Text;
         icon_state = "robodrobe";
         product_ads = "You turn me TRUE, use defines!;0110001101101100011011110111010001101000011001010111001101101000011001010111001001100101";
         vend_reply = "Thank you for using the RoboDrobe!";
@@ -1702,8 +1703,8 @@ public partial class obj_machinery_vending_wardrobe_science_wardrobe : obj_machi
     // tg: code/modules/vending/wardrobes.dm:258
     public obj_machinery_vending_wardrobe_science_wardrobe()
     {
-        name = "SciDrobe";
-        desc = "A simple vending machine suitable to dispense well tailored science clothing. Endorsed by Space Cubans.";
+        name = Tt.obj_machinery_vending_wardrobe_science_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_science_wardrobe__desc.Text;
         icon_state = "scidrobe";
         product_ads = "Longing for the smell of plasma burnt flesh? Buy your science clothing now!;Made with 10% Auxetics, so you don't have to worry about losing your arm!";
         vend_reply = "Thank you for using the SciDrobe!";
@@ -1726,8 +1727,8 @@ public partial class obj_machinery_vending_wardrobe_hydro_wardrobe : obj_machine
     // tg: code/modules/vending/wardrobes.dm:287
     public obj_machinery_vending_wardrobe_hydro_wardrobe()
     {
-        name = "Hydrobe";
-        desc = "A machine with a catchy name. It dispenses botany related clothing and gear.";
+        name = Tt.obj_machinery_vending_wardrobe_hydro_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_hydro_wardrobe__desc.Text;
         icon_state = "hydrobe";
         product_ads = "Do you love soil? Then buy our clothes!;Get outfits to match your green thumb here!";
         vend_reply = "Thank you for using the Hydrobe!";
@@ -1751,8 +1752,8 @@ public partial class obj_machinery_vending_wardrobe_curator_wardrobe : obj_machi
     // tg: code/modules/vending/wardrobes.dm:315
     public obj_machinery_vending_wardrobe_curator_wardrobe()
     {
-        name = "CuraDrobe";
-        desc = "A low-stock vendor only capable of vending clothing for curators and librarians.";
+        name = Tt.obj_machinery_vending_wardrobe_curator_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_curator_wardrobe__desc.Text;
         icon_state = "curadrobe";
         product_slogans = "Glasses for your eyes and literature for your soul, Curadrobe has it all!; Impress & enthrall your library guests with Curadrobe's extended line of pens!";
         vend_reply = "Thank you for using the CuraDrobe!";
@@ -1775,8 +1776,8 @@ public partial class obj_machinery_vending_wardrobe_coroner_wardrobe : obj_machi
     // tg: code/modules/vending/wardrobes.dm:348
     public obj_machinery_vending_wardrobe_coroner_wardrobe()
     {
-        name = "MortiDrobe";
-        desc = "A favorite among nihilists.";
+        name = Tt.obj_machinery_vending_wardrobe_coroner_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_coroner_wardrobe__desc.Text;
         icon_state = "coroner_drobe";
         product_ads = "Any day above ground is a good one!;My day starts when yours ends!;And they call this a dying business!;See you when you're dead!";
         vend_reply = "Don't forget your \"Buy one get one free\" burial deal!";
@@ -1801,8 +1802,8 @@ public partial class obj_machinery_vending_wardrobe_bar_wardrobe : obj_machinery
     // tg: code/modules/vending/wardrobes.dm:397
     public obj_machinery_vending_wardrobe_bar_wardrobe()
     {
-        name = "BarDrobe";
-        desc = "A stylish vendor to dispense the most stylish bar clothing!";
+        name = Tt.obj_machinery_vending_wardrobe_bar_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_bar_wardrobe__desc.Text;
         icon_state = "bardrobe";
         product_ads = "Guaranteed to prevent stains from spilled drinks!";
         vend_reply = "Thank you for using the BarDrobe!";
@@ -1827,8 +1828,8 @@ public partial class obj_machinery_vending_wardrobe_chef_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:435
     public obj_machinery_vending_wardrobe_chef_wardrobe()
     {
-        name = "ChefDrobe";
-        desc = "This vending machine might not dispense meat, but it certainly dispenses chef related clothing.";
+        name = Tt.obj_machinery_vending_wardrobe_chef_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_chef_wardrobe__desc.Text;
         icon_state = "chefdrobe";
         product_ads = "Our clothes are guaranteed to protect you from food splatters!";
         vend_reply = "Thank you for using the ChefDrobe!";
@@ -1851,8 +1852,8 @@ public partial class obj_machinery_vending_wardrobe_jani_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:465
     public obj_machinery_vending_wardrobe_jani_wardrobe()
     {
-        name = "JaniDrobe";
-        desc = "A self cleaning vending machine capable of dispensing clothing for janitors.";
+        name = Tt.obj_machinery_vending_wardrobe_jani_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_jani_wardrobe__desc.Text;
         icon_state = "janidrobe";
         product_ads = "Come and get your janitorial clothing, now endorsed by lizard janitors everywhere!";
         vend_reply = "Thank you for using the JaniDrobe!";
@@ -1878,8 +1879,8 @@ public partial class obj_machinery_vending_wardrobe_law_wardrobe : obj_machinery
     // tg: code/modules/vending/wardrobes.dm:504
     public obj_machinery_vending_wardrobe_law_wardrobe()
     {
-        name = "LawDrobe";
-        desc = "Objection! This wardrobe dispenses the rule of law... and lawyer clothing.";
+        name = Tt.obj_machinery_vending_wardrobe_law_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_law_wardrobe__desc.Text;
         icon_state = "lawdrobe";
         product_ads = "OBJECTION! Get the rule of law for yourself!";
         vend_reply = "Thank you for using the LawDrobe!";
@@ -1904,8 +1905,8 @@ public partial class obj_machinery_vending_wardrobe_chap_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:551
     public obj_machinery_vending_wardrobe_chap_wardrobe()
     {
-        name = "DeusVend";
-        desc = "God wills your purchase.";
+        name = Tt.obj_machinery_vending_wardrobe_chap_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_chap_wardrobe__desc.Text;
         icon_state = "chapdrobe";
         product_ads = "Are you being bothered by cultists or pesky revenants? Then come and dress like the holy man!;Clothes for men of the cloth!";
         vend_reply = "Thank you for using the DeusVend!";
@@ -1930,8 +1931,8 @@ public partial class obj_machinery_vending_wardrobe_chem_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:601
     public obj_machinery_vending_wardrobe_chem_wardrobe()
     {
-        name = "ChemDrobe";
-        desc = "A vending machine for dispensing chemistry related clothing.";
+        name = Tt.obj_machinery_vending_wardrobe_chem_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_chem_wardrobe__desc.Text;
         icon_state = "chemdrobe";
         product_ads = "Our clothes are 0.5% more resistant to acid spills! Get yours now!";
         vend_reply = "Thank you for using the ChemDrobe!";
@@ -1955,8 +1956,8 @@ public partial class obj_machinery_vending_wardrobe_gene_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:632
     public obj_machinery_vending_wardrobe_gene_wardrobe()
     {
-        name = "GeneDrobe";
-        desc = "A machine for dispensing clothing related to genetics.";
+        name = Tt.obj_machinery_vending_wardrobe_gene_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_gene_wardrobe__desc.Text;
         icon_state = "genedrobe";
         product_ads = "Perfect for the mad scientist in you!";
         vend_reply = "Thank you for using the GeneDrobe!";
@@ -1979,8 +1980,8 @@ public partial class obj_machinery_vending_wardrobe_viro_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:657
     public obj_machinery_vending_wardrobe_viro_wardrobe()
     {
-        name = "ViroDrobe";
-        desc = "An unsterilized machine for dispensing virology related clothing.";
+        name = Tt.obj_machinery_vending_wardrobe_viro_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_viro_wardrobe__desc.Text;
         icon_state = "virodrobe";
         product_slogans = " Viruses getting you down? Then upgrade to sterilized clothing today!";
         vend_reply = "Thank you for using the ViroDrobe";
@@ -2003,8 +2004,8 @@ public partial class obj_machinery_vending_wardrobe_det_wardrobe : obj_machinery
     // tg: code/modules/vending/wardrobes.dm:684
     public obj_machinery_vending_wardrobe_det_wardrobe()
     {
-        name = Dm.text("\\improper DetDrobe");
-        desc = "A machine for all your detective needs, as long as you need clothes.";
+        name = Tt.obj_machinery_vending_wardrobe_det_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_det_wardrobe__desc.Text;
         icon_state = "detdrobe";
         product_ads = "Apply your brilliant deductive methods in style!";
         vend_reply = "Thank you for using the DetDrobe!";
@@ -2029,8 +2030,8 @@ public partial class obj_machinery_vending_wardrobe_cent_wardrobe : obj_machiner
     // tg: code/modules/vending/wardrobes.dm:730
     public obj_machinery_vending_wardrobe_cent_wardrobe()
     {
-        name = Dm.text("\\improper CentDrobe");
-        desc = "A one-of-a-kind vending machine for all your centcom aesthetic needs!";
+        name = Tt.obj_machinery_vending_wardrobe_cent_wardrobe.Text;
+        desc = Tt.obj_machinery_vending_wardrobe_cent_wardrobe__desc.Text;
         icon_state = "centdrobe";
         product_ads = "Show those ERTs who's the most stylish in the briefing room!";
         vend_reply = "Thank you for using the CentDrobe!";
@@ -2052,8 +2053,8 @@ public partial class obj_machinery_vending_tool : obj_machinery_vending
     // tg: code/modules/vending/youtool.dm:2
     public obj_machinery_vending_tool()
     {
-        name = Dm.text("\\improper YouTool");
-        desc = "Tools for tools.";
+        name = Tt.obj_machinery_vending_tool.Text;
+        desc = Tt.obj_machinery_vending_tool__desc.Text;
         icon_state = "tool";
         icon_deny = "tool-deny";
         panel_type = "panel11";

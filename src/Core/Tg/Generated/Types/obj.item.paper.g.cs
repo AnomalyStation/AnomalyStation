@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_paper;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_paper
     // tg: code/modules/paperwork/paper.dm:14
     public obj_item_paper()
     {
-        name = "paper";
+        name = Tt.obj_item_paper.Text;
         gender = "neuter";
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "paper";
@@ -65,8 +66,8 @@ public partial class obj_item_paper_paperslip
     // tg: code/modules/paperwork/paper_cutter.dm:181
     public obj_item_paper_paperslip()
     {
-        name = "paper slip";
-        desc = "A little slip of paper left over after a larger piece was cut. Whoa.";
+        name = Tt.obj_item_paper_paperslip.Text;
+        desc = Tt.obj_item_paper_paperslip__desc.Text;
         icon_state = "paperslip";
         inhand_icon_state = "silver_id";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/idcards_lefthand.dmi");
@@ -81,8 +82,8 @@ public partial class obj_item_paper_paperslip_corporate
     // tg: code/modules/paperwork/paper_cutter.dm:200
     public obj_item_paper_paperslip_corporate()
     {
-        name = "corporate plastic card";
-        desc = "A plastic card for confidential corporate matters. Can be written on with pen somehow.";
+        name = Tt.obj_item_paper_paperslip_corporate.Text;
+        desc = Tt.obj_item_paper_paperslip_corporate__desc.Text;
         icon_state = "corppaperslip";
         max_integrity = 130;
         drop_sound = Dm.resource("sound/items/handling/disk_drop.ogg");
@@ -110,8 +111,8 @@ public partial class obj_item_paper_paperslip_corporate_fluff_spare_id_safe_code
     // tg: code/controllers/subsystem/job.dm:832
     public obj_item_paper_paperslip_corporate_fluff_spare_id_safe_code()
     {
-        name = "Nanotrasen-Approved Spare ID Safe Code";
-        desc = "Proof that you have been approved for Captaincy, with all its glory and all its horror.";
+        name = Tt.obj_item_paper_paperslip_corporate_fluff_spare_id_safe_code.Text;
+        desc = Tt.obj_item_paper_paperslip_corporate_fluff_spare_id_safe_code__desc.Text;
     }
 }
 
@@ -122,8 +123,8 @@ public partial class obj_item_paper_paperslip_corporate_fluff_emergency_spare_id
     // tg: code/controllers/subsystem/job.dm:841
     public obj_item_paper_paperslip_corporate_fluff_emergency_spare_id_safe_code()
     {
-        name = "Emergency Spare ID Safe Code Requisition";
-        desc = "Proof that nobody has been approved for Captaincy. A skeleton key for a skeleton shift.";
+        name = Tt.obj_item_paper_paperslip_corporate_fluff_emergency_spare_id_safe_code.Text;
+        desc = Tt.obj_item_paper_paperslip_corporate_fluff_emergency_spare_id_safe_code__desc.Text;
     }
 }
 
@@ -134,8 +135,8 @@ public partial class obj_item_paper_paperslip_bitrunning_error
     // tg: code/controllers/subsystem/networks/bitrunning.dm:57
     public obj_item_paper_paperslip_bitrunning_error()
     {
-        name = "Apology Letter";
-        desc = "Something went wrong here.";
+        name = Tt.obj_item_paper_paperslip_bitrunning_error.Text;
+        desc = Tt.obj_item_paper_paperslip_bitrunning_error__desc.Text;
     }
 }
 
@@ -146,8 +147,8 @@ public partial class obj_item_paper_paperslip_fishing_tip
     // tg: code/modules/fishing/fishing_equipment.dm:561
     public obj_item_paper_paperslip_fishing_tip()
     {
-        name = "fishing tip";
-        desc = "A slip of paper containing a pearl of wisdom about fishing within it, though you wish it were an actual pearl.";
+        name = Tt.obj_item_paper_paperslip_fishing_tip.Text;
+        desc = Tt.obj_item_paper_paperslip_fishing_tip__desc.Text;
     }
 }
 
@@ -158,7 +159,7 @@ public partial class obj_item_paper_paperslip_fortune
     // tg: code/modules/paperwork/paper_cutter.dm:192
     public obj_item_paper_paperslip_fortune()
     {
-        name = "fortune slip";
+        name = Tt.obj_item_paper_paperslip_fortune.Text;
     }
 }
 
@@ -173,7 +174,7 @@ public partial class obj_item_paper_fluff_radiation_nebula : obj_item_paper_fluf
     // tg: code/game/machinery/nebula_shielding.dm:139
     public obj_item_paper_fluff_radiation_nebula()
     {
-        name = "radioactive nebula shielding";
+        name = Tt.obj_item_paper_fluff_radiation_nebula.Text;
         default_raw_text = "EXTREME IMPORTANCE!!!! <br>\n\t\tSet up these radioactive nebula shielding units before the gravity generator's native shielding is overwhelmed! <br>\n\t\tShielding units passively generate tritium, so make sure to properly ventilate/isolate the area before setting up a shielding unit!\n\t\tMore circuit boards can be ordered through cargo. Consider setting up auxiliary shielding units in-case of destruction, power loss or sabotage.\n\t";
     }
 }
@@ -185,7 +186,7 @@ public partial class obj_item_paper_fluff_radiation_nebula_virologist : obj_item
     // tg: code/game/machinery/nebula_shielding.dm:148
     public obj_item_paper_fluff_radiation_nebula_virologist()
     {
-        name = "radioactive resonance";
+        name = Tt.obj_item_paper_fluff_radiation_nebula_virologist.Text;
         default_raw_text = "EXTREME IMPORTANCE!!!! <br>\n\t\tDuring routine blood screening on employees working within the nebula, we have found no traces of the symptom called 'Radioactive Resonance'. <br>\n\t\tSomething inside the nebula is interfering with it; be wary of a more shallow viral genepool.\n\t";
     }
 }
@@ -201,8 +202,8 @@ public partial class obj_item_paper_fluff_stations_soap : obj_item_paper_fluff_s
     // tg: code/game/objects/items/clown_items.dm:142
     public obj_item_paper_fluff_stations_soap()
     {
-        name = "ancient janitorial poem";
-        desc = "An old paper that has passed many hands.";
+        name = Tt.obj_item_paper_fluff_stations_soap.Text;
+        desc = Tt.obj_item_paper_fluff_stations_soap__desc.Text;
         default_raw_text = "<h1><b>The Legend of the Omega Soap</b></h1><br><br>Essence of <b>potato</b>, juice, not grind.<br>A <b>lizard's</b> tail, turned into wine.<br><b>Powder of monkey</b>, to help the workload.<br>Some <b>Krokodil</b>, because meth would explode.<br><b>Nitric acid</b> and <b>Baldium</b>, for organic dissolving.<br>A cup full of <b>hooch</b>, for sins' absolving.<br>A dash of <b>bluespace dust</b>, for removal of stains.<br>A syringe of <b>Pump-Up</b>, Security's worst of pains.<br>A can of <b>Space Cola</b>, to watch the dirt fade.<br><b>Heat</b> as hot as possible, let the soap be your blade.<br>With <b>ten</b> units of each, the soap that topples all will be made.";
     }
 }
@@ -222,7 +223,7 @@ public partial class obj_item_paper_fluff_stations_lavaland_sloth_note : obj_ite
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/sloth.dm:4
     public obj_item_paper_fluff_stations_lavaland_sloth_note()
     {
-        name = "note from sloth";
+        name = Tt.obj_item_paper_fluff_stations_lavaland_sloth_note.Text;
         default_raw_text = "have not gotten around to finishing my cursed item yet sorry - sloth";
     }
 }
@@ -238,7 +239,7 @@ public partial class obj_item_paper_fluff_stations_lavaland_surface_henderson_re
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/surface.dm:4
     public obj_item_paper_fluff_stations_lavaland_surface_henderson_report()
     {
-        name = "Important Notice - Mrs. Henderson";
+        name = Tt.obj_item_paper_fluff_stations_lavaland_surface_henderson_report.Text;
         default_raw_text = "Nothing of interest to report.";
     }
 }
@@ -250,7 +251,7 @@ public partial class obj_item_paper_fluff_stations_lavaland_orm_notice : obj_ite
     // tg: code/modules/paperwork/paper_premade.dm:467
     public obj_item_paper_fluff_stations_lavaland_orm_notice()
     {
-        name = "URGENT! RENOVATIONS!";
+        name = Tt.obj_item_paper_fluff_stations_lavaland_orm_notice.Text;
         default_raw_text = "A hastily written note has been scribbled here... <br><br> Please use the <s>ore redemption machine</s> smelter and refinery in the cargo office for smelting. PLEASE! Leave boulders alone for the BRM to pick up! <br><br>--The Research Staff";
     }
 }
@@ -266,7 +267,7 @@ public partial class obj_item_paper_fluff_stations_centcom_disk_memo : obj_item_
     // tg: code/modules/paperwork/paper_premade.dm:453
     public obj_item_paper_fluff_stations_centcom_disk_memo()
     {
-        name = "memo";
+        name = Tt.obj_item_paper_fluff_stations_centcom_disk_memo.Text;
         default_raw_text = "GET DAT FUKKEN DISK";
     }
 }
@@ -289,7 +290,7 @@ public partial class obj_item_paper_fluff_stations_centcom_bulletin : obj_item_p
     // tg: code/modules/paperwork/paper_premade.dm:460
     public obj_item_paper_fluff_stations_centcom_bulletin()
     {
-        name = "paper- 'Official Bulletin'";
+        name = Tt.obj_item_paper_fluff_stations_centcom_bulletin.Text;
         default_raw_text = "<BR>CentCom Security<BR>Port Division<BR>Official Bulletin<BR><BR>Inspector,<BR>There is an emergency shuttle arriving today.<BR><BR>Approval is restricted to Nanotrasen employees only. Deny all other entrants.<BR><BR>CentCom Port Commissioner";
     }
 }
@@ -303,7 +304,7 @@ public partial class obj_item_paper_fluff_junkmail_redpill
     // tg: code/game/objects/items/mail.dm:360
     public obj_item_paper_fluff_junkmail_redpill()
     {
-        name = "smudged paper";
+        name = Tt.obj_item_paper_fluff_junkmail_redpill.Text;
         icon_state = "scrap";
         show_written_words = 0;
     }
@@ -327,7 +328,7 @@ public partial class obj_item_paper_fluff_junkmail_generic
     // tg: code/game/objects/items/mail.dm:381
     public obj_item_paper_fluff_junkmail_generic()
     {
-        name = "important document";
+        name = Tt.obj_item_paper_fluff_junkmail_generic.Text;
         icon_state = "paper_words";
         show_written_words = 0;
     }
@@ -342,7 +343,7 @@ public partial class obj_item_paper_fluff_scrambled_pass
     // tg: code/game/objects/items/puzzle_pieces.dm:649
     public obj_item_paper_fluff_scrambled_pass()
     {
-        name = "gibberish note";
+        name = Tt.obj_item_paper_fluff_scrambled_pass.Text;
         icon_state = "scrap";
     }
 }
@@ -354,9 +355,9 @@ public partial class obj_item_paper_fluff_nerddocs : obj_item_paper_fluff
     // tg: code/game/objects/items/devices/spyglasses.dm:83
     public obj_item_paper_fluff_nerddocs()
     {
-        name = "Espionage For Dummies";
+        name = Tt.obj_item_paper_fluff_nerddocs.Text;
         color = "#FFFF00";
-        desc = "An eye-gougingly yellow pamphlet with a badly designed image of a detective on it. The subtext says \"The latest way to violate privacy guidelines!\" ";
+        desc = Tt.obj_item_paper_fluff_nerddocs__desc.Text;
         default_raw_text = "\nThank you for your purchase of the Nerd Co SpySpeks <small>tm</small>, this paper will be your quick-start guide to violating the privacy of your crewmates in three easy steps!<br><br>Step One: Nerd Co SpySpeks <small>tm</small> upon your face. <br>\nStep Two: Place the included \"ProfitProtektor <small>tm</small>\" camera assembly in a place of your choosing - make sure to make heavy use of its inconspicous design!\n\nStep Three: Press the \"Activate Remote View\" Button on the side of your SpySpeks <small>tm</small> to open a movable camera display in the corner of your vision, it's just that easy!<br><br><br><center><b>TROUBLESHOOTING</b><br></center>\nMy SpySpeks <small>tm</small> Make a shrill beep while attempting to use!\n\nA shrill beep coming from your SpySpeks means that they can't connect to the included ProfitProtektor <small>tm</small>, please make sure your ProfitProtektor is still active, and functional!\n\t";
     }
 }
@@ -368,9 +369,9 @@ public partial class obj_item_paper_fluff_overwatch : obj_item_paper_fluff
     // tg: code/modules/antagonists/nukeop/equipment/overwatch_tools.dm:3
     public obj_item_paper_fluff_overwatch()
     {
-        name = "OVERWATCH NOTES #1";
+        name = Tt.obj_item_paper_fluff_overwatch.Text;
         color = "#FF0000";
-        desc = "A note from Syndicate leadership regarding your new job. You should read this!";
+        desc = Tt.obj_item_paper_fluff_overwatch__desc.Text;
         default_raw_text = "Congratulations! You have been picked to be the Sole Survivor of an anti-Nanotrasen suicide mission!\nWe're kidding of course, these types of missions tend to have abnormally high survival rates. I guess that says a lot about who your team will be going up against.\n<br>\nYou've been assigned to provide intelligence support to the ground-pounders carrying out the operation.\nEach operative has been equipped with a bodycam that can be accessed via your Overwatch Camera Console.\nAdditionally, you have been given the boards to access station alerts, cameras, and remotely control the infiltrator shuttle.\n<br>\nFeel free to set up your workplace however you like. We've provided the tools and boards in your backroom.\n<br>\nHappy hunting!\n\t";
     }
 }
@@ -383,7 +384,7 @@ public partial class obj_item_paper_fluff_gateway : obj_item_paper_fluff
     public obj_item_paper_fluff_gateway()
     {
         default_raw_text = "Congratulations,<br><br>Your station has been selected to carry out the Gateway Project.<br><br>The equipment will be shipped to you at the start of the next quarter.<br> You are to prepare a secure location to house the equipment as outlined in the attached documents.<br><br>--Nanotrasen Bluespace Research";
-        name = "Confidential Correspondence, Pg 1";
+        name = Tt.obj_item_paper_fluff_gateway.Text;
     }
 }
 
@@ -394,9 +395,9 @@ public partial class obj_item_paper_fluff_old_pirate_note : obj_item_paper_fluff
     // tg: code/modules/awaymissions/mission_code/Beach.dm:12
     public obj_item_paper_fluff_old_pirate_note()
     {
-        name = "rum-stained letter";
+        name = Tt.obj_item_paper_fluff_old_pirate_note.Text;
         icon_state = "scrap_mud";
-        desc = "An unsent letter from a terminally drunk pirate.";
+        desc = Tt.obj_item_paper_fluff_old_pirate_note__desc.Text;
         default_raw_text = "Dear,\n\t<br> I'm sorry I won't sail back home soon,\n\t<br> son of a biscuit eater walked the plank with me coffer (or treasure chest as landlubbers call'em),\n\t<br> so I got me fishing rod, bottles, waiting to fish the booty back.\n\t<br> Luv you hun, I hope this letter find you we-";
     }
 }
@@ -416,7 +417,7 @@ public partial class obj_item_paper_fluff_awaymissions_centcom_gateway_memo : ob
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:52
     public obj_item_paper_fluff_awaymissions_centcom_gateway_memo()
     {
-        name = "Memo to XCC-P5831 QM";
+        name = Tt.obj_item_paper_fluff_awaymissions_centcom_gateway_memo.Text;
         default_raw_text = "<b>From: XCC-P5831 Management Office</b><br><b>To: Rolf Ingram, XCC-P5831 Quartermaster</b><br>Hey, Rolf, once you pack that gateway into the ferry hangar, <i>make absolutely sure</i> to deactivate it! As you may know, SS13 has recently got its network up and running, which means that until we get this gate shipped off to the next colonization staging area, they'll be able to hop straight in here if its hooked up on our end.<br>Obviously, that's something I'd very much rather avoid. Our forensics and medical teams never did figure out what happened that last time... and I can't wrap my head around it myself. Why would a shuttle full of evacuees all snap and beat each other to death the moment they reached safety?<br>- D. Cereza";
     }
 }
@@ -436,7 +437,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_la
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:105
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_larva_social()
     {
-        name = "Larva Xenomorph Social Interactions & Capturing Procedure";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_larva_social.Text;
         default_raw_text = "Researcher: <u>Dr. Sakuma Sano    </u><br>Date: <u>04/06/2554</u><br><br>Report:<br>As expected, all that is left of the monkeys we sent in earlier is a group of xenomorph larvae. It is quite clear that the facehuggers are not selective in their hosts, and so far the gestation process has been shown to have a 100% success rate.<br><br>The larvae themselves have been behaving very differently from the lone larva we first observed, and despite shying away from humans they are clearly comfortable with others of their kind. Our previous suspicions on larvae have been confirmed with their demonstration of playfulness: they are not nearly as aggressive or violent when young, before molting to adulthood.<br><br>The majority of the play we observed involved a sort of hide-and-seek, and occasionally wrestling by tangling themselves and struggling out of it. While normally we would write these off as instinctual play for honing their skills when they molt, their growth period is so incredibly fast and they are still such adept killers that it would serve no practical purpose. The only explanation for this is perhaps to create bonds and friendships with each other, if that is even possible for such an incredibly hostile race. It may be that they are much more reasonable with each other than other life forms.<br><br>It had become clear that now was the best time to extract a xenomorph for dissecting, as these were all still larvae and the queen was still attached to its ovipositor and would be immobile. With the approval of the research director, we sent in our medical robot that had been dubbed 'Head Surgeon' into the containment pen, dropping the shields for only a fraction of a second to allow it entry. The larvae were cautious, but the curiosity of one had him within grabbing range of our robot. It was brought out and quickly euthanized through lethal injection, courtesy of our mechanical doctor.";
     }
 }
@@ -448,7 +449,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_xe
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:109
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_queen()
     {
-        name = "Queen Xenomorph Physiology & Behavior Observation";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_queen.Text;
         default_raw_text = "Researcher: <u>Dr. Sakuma Sano    </u><br>Date: <u>04/06/2554</u><br><br>Report:<br>I have studied many interesting and diverse life-forms as a xenobiologist ranging from creatures as large as cows, to specimens too small see with the naked eye. This is by far the largest alien I have ever seen. The alien we were previously studying has molted and has become an absolutely enormous creature. Standing at over 15 feet tall and weighing in at likely two tons or more, the xenomorph queen is an absolutely breathtakingly large and cruel monster. Its behavior has changed drastically from when it was a drone, having become far more comfortable with sitting and staring at us, rather than smashing at the windows.<br><br>The queen, physiologically speaking, is fairly similar to the other xenomorphs, with a few key differences. Its enormous size demands large legs, while the back seems to be always hunched forward. The dorsal tubes on the back have changed to several large spikes, and we observed the alien now sports a second pair of smaller arms on its chest.  The purpose of these secondary arms is still unknown. Finally, the queen's crown has become incredibly large, with what seems to be a retractable slot to hide its head in. The dome appears to be extremely thick near the front, and will likely be able to resist a lot of trauma. Despite the enormous size it has grown to, it is not that much slower than it used to be.<br><br>After two hours of doing relatively nothing but staring, the queen began to produce an unusually large amount of resin and weeds, quickly shaping up a large nest that it then hid behind. It then proceeded to smash out all the lights, leaving us with very little to see with our cameras. When we looked through the back cameras, we had discovered that it had grown a large ovipositor, and was releasing large eggs onto the ground. This had us all in agreement that this stage of the life cycle was the queen.<br><br>Over the next few hours, the eggs grew to their full sizes, and we provided the subject with new monkey hosts. When they approached the eggs, they opened to release more facehuggers. It seems that we have observed the full cycle of reproduction for this species. We can expect more larvae in the next few hours.";
     }
 }
@@ -460,7 +461,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_xe
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:113
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_adult()
     {
-        name = "Adult Xenomorph Physiology & Behavior Observation";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_adult.Text;
         default_raw_text = "Researcher: <u>Dr. Sakuma Sano    </u><br>Date: <u>03/06/2554</u><br><br>Report:<br>The other scientists and I can hardly believe our eyes. The snake-like larva has molted into a 7 foot tall insectoid nightmare in just a few hours. It's obvious now as to why such heavy duty containment was needed. It immediately tried to escape however by flinging itself at the window in a flurry of swipes and stabs. It seems its behavior has returned to a state that is very similar to the facehugger, though I doubt with the same intent! Thankfully, our glass and shields have shown to be more than sturdy enough for such a violent creature, and so far, any attempts at the creature escaping have been in vain.<br><br>As for its physiology, the creature has an elongated head with what appears to be have an exoskeleton resembling an external rib-cage on the torso. The alien is also fairly skinny with a lean body. The little amount of meat on the alien appears to be entirely muscle.  We assume this makes it deceptively strong, while remaining agile at the same time.  One of the most interesting things we have seen is its pharyngeal jaw.  It has some what of an inner mouth capable of being fired externally at extremely high speeds. It has already caused many dents in the walls and a few small cracks in the window with it. The alien also has a couple of dorsal tubes on its back, their purpose unknown. Finally, this monster sports a long ridged tail, complete with a large and extremely sharp blade at the tip.<br><br>Normally I would be absolutely terrified of something like this, but I'm putting my trust in Nanotrasen with the containment. After all, they wouldn't build a cell that could fail to contain its subject, would they?";
     }
 }
@@ -472,7 +473,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_la
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:117
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_larva_psych()
     {
-        name = "Larva Xenomorph Physiology & Behavior Observation";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_larva_psych.Text;
         default_raw_text = "Researcher: <u>Dr. Sakuma Sano    </u><br>Date: <u>03/06/2554</u><br><br>Report:<br>When the larva first emerged from the chest of the monkey, it seemed very curious. It would wander around aimlessly for awhile and then sit still. We are unable to determine the gender of the larva, or even determine if it has a gender. After some time had passed, it seemed to lose interest in its surroundings and sat mostly still while occasionally wagging its tail. We decided to throw in a live mouse to see if it would consume it. The larva quickly attacked and ate the mouse and seemed to get larger very suddenly, this suggests that the larvae are capable of metabolizing and directing all the energy towards growth at previously thought impossible speeds. It is a shame that we cannot observe the process more closely, as we do not currently know how dangerous or violent this creature is or will become as it matures fully.<br><br>It is tempting to imagine the possibilities of utilizing such a mechanism. The capability of skipping years of growth time for children, repairing bodily damage in a matter of moments, even its usage in existing cloning technology.";
     }
 }
@@ -484,7 +485,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_fa
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:121
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_facehugger()
     {
-        name = "'Facehugger' Xenomorph Physiology & Behavior Observation";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_facehugger.Text;
         default_raw_text = "Researcher: <u>Dr. Sakuma Sano    </u><br>Date: <u>03/06/2554</u><br><br>Report:<br>The test subject we were provided with truly is alien. It is a small spider-like creature with bony legs leading to a smooth body. It has a long tail connected to it, and it has shown extremely aggressive behavior by flinging its entire body at the glass and shields to no avail. While doing so, we noticed there was a small pink hole in the middle of the body.<br><br>When we sent in a monkey through the crude but effective disposal tube, the alien immediately jumped at its face and latched on. The monkey was quickly suffocated by its constricting tail, unable to pry off the fingers. The monkey at first seemed to be dead, but was observed to be breathing. The recently named alien 'facehugger' fell off dead and curled its legs up like a spider moments after it had finished with the monkey's body.<br><br>While the monkey appeared to be unharmed, we kept it in the cell for a couple more hours until we were horrified to discover it screaming out in pain as a snake-like creature erupted from the monkey's chest! It appears that the 'facehugger' is only the start of this life cycle. The impregnation cycle involving the creatures growing inside the chests of their hosts seems to only be the beginning.";
     }
 }
@@ -496,7 +497,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_xe
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:125
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_hivemind()
     {
-        name = "The Hivemind Hypothesis";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_hivemind.Text;
         default_raw_text = "Researcher: <u>Dr. Mark Douglas    </u><br>Date: <u>17/06/2554</u><br><br>Report:<br>Earlier today we have observed a new phenomenon with our subjects. While feeding them our last monkey subject and throwing out the box, the aliens merely looked at us instead of infecting the monkey right away. They looked to be collectively distressed as they would no longer be given hosts, where instead we would move to the next phase of the experiment. When I glanced at the gas tanks and piping leading to their cell, I looked back to see all of them were up against the glass, even the queen! It was as if they all understood what was going to happen, even though we knew only the queen had the cognitive capability to do so.<br><br>The only explanation for this is a form of communication between the aliens, but we have seen no such action take place anywhere in the cell until now. We also know that regular drone and hunter xenomorphs have no personality or instinct to survive by themselves. Perhaps the queen has a direct link to them? A form of a commander or overseer that controls their every move? A hivemind?";
     }
 }
@@ -508,7 +509,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_xe
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:129
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_behavior()
     {
-        name = Dm.text("\\improper A Preliminary Study of Alien Behavior");
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_behavior.Text;
         default_raw_text = "Researcher: <u>Dr. Sakuma Sano    </u><br>Date: <u>08/06/2554</u><br><br>Report:<br>The xenomorphs we have come to study here are a remarkable species. They are almost universally aggressive across all castes, showing no remorse or guilt or pause before or after acts of violence. They appear to be a species entirely designed to kill. Oddly enough, even their method of reproduction is a brutal two-for-one method of birthing a new xenomorph and killing its host.<br><br>The lone xenomorph we studied only five days ago showed little sign of intelligence. Only a simple drone that flung itself at the safety glass and shields repeatedly and thankfully without success. Once the drone molted into a queen, it became much more calm and calculating, merely looking at us and waiting while building its nest. As the hive grew in size and in numbers, so too did the intelligence of the common hunter and drone. We are still researching how they can communicate with one another and the relationship between the different castes and the queen. We will continue to update our research as we learn more about the species.";
     }
 }
@@ -520,7 +521,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_xe
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:133
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_castes()
     {
-        name = "The Xenomorph 'Castes'";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_xeno_castes.Text;
         default_raw_text = "Researcher: <u>Dr. Mark Douglas    </u><br>Date: <u>06/06/2554</u><br><br>Report:<br>While observing the growing number of aliens in the containment cell, we began to notice subtle differences that were consistently repeating. Like ants, these creatures clearly have different specialized variations that determine their roles in the hive. We have dubbed the three currently observed castes as Hunters, Drones, and Sentinels.<br><br>Hunters have been observed to be by far the most aggressive and agile of the three, constantly running on every surface and frequently swiping at the windows. They are also remarkably good at camouflaging themselves in darkness and on their resin structures, appearing almost invisible to the unwary observer. They are always the first to reach the monkeys we send in leading us to believe that this caste is primarily used for finding and retrieving hosts.<br><br>Drones on the other hand are much more docile and seem more shy by comparison, though not any less aggressive than the other castes. They have been observed to have a much wider head and lack dorsal tubes. They have shown to be less agile and visibly more fragile than any other caste. The drone however has never been observed to interact with the monkeys directly and instead preferring maintenance of the hive by building walls of resin and moving eggs around the nest. As far as we know, we have only ever observed a drone become a queen, and we have no way of knowing if the other castes have that capability.<br><br>Lastly, we have the Sentinels, which appear at first glance to be the guards of the hive.  They have so far been only observed to remain near the queen and the eggs, frequently curled up against the walls. We have only observed one instance where they have interacted with a monkey who strayed too closely to the queen, and was pounced and held down immediately until it was applied with a facehugger. Their lack of movement makes it difficult to determine their exact purpose as guards, sentries, or other role.";
     }
 }
@@ -532,7 +533,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_la
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:137
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_larva_autopsy()
     {
-        name = "Larva Xenomorph Autopsy Report";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_larva_autopsy.Text;
         default_raw_text = "Researcher: <u>Dr. Mark Douglas    </u><br>Date: <u>04/06/2554</u><br><br>Report:<br>After an extremely dangerous, time consuming and costly dissection, we have managed to record and identify several of the organs inside of the first stage of the xenomorph cycle: the larva. This procedure took an extensive amount of time because these creatures have incredibly, almost-comically acidic blood that can melt through almost anything in a few moments. We had to use over a dozen scalpels and retractors to complete the autopsy.<br><br>The larva seems to possess far fewer and quite different organs than that of a human. There is a stomach, with no digestive tract, a heart, which seems to lack any blood-oxygen circulation purpose, and an elongated brain, even though its as dumb as any large cat. It also lacks any liver, kidneys, or other basic organs.<br><br>We can't determine the exact nature of how these creatures grow, nor if they gain organs as they become adults. The larger breeds of xenomorph are too dangerous to kill and capture to give us an accurate answer to these questions. All that we can conclude is that being able to function with so little and yet be so deadly means that these creatures are highly evolved and likely to be extremely durable to various hazards that would otherwise be lethal to humans.";
     }
 }
@@ -544,7 +545,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_research_ev
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:141
     public obj_item_paper_fluff_awaymissions_moonoutpost19_research_evacuation()
     {
-        name = "Evacuation Procedure";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_research_evacuation.Text;
         default_raw_text = "<h3><font color=red>In The Event of Xenobiology Breach: Evacuate staff, Lock down Xenobiology, Notify on-site superiors and/or Central Command immediately.</h3></b><br><br><h3>Current Xenobiology Containment Level:<u><strike>Secure</strike><i><b> RUN                    </h3></b></i></u>";
     }
 }
@@ -560,7 +561,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_log_persona
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:145
     public obj_item_paper_fluff_awaymissions_moonoutpost19_log_personal()
     {
-        name = "Personal Log";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_log_personal.Text;
         default_raw_text = "Log 1:<br>We got our promised supply drop today. We were only meant to get it, what, a week ago? This bloody gateway keeps desyncing itself, and that means subsisting off recycled water and carb packs. No clue where the damn thing connects to on its off days, and HQ say we are 'not to touch it if it isn't linking to command.' We dumped off the assload of crates Jim filled, got our boxes of oxygen, food and drink, and closed the portal.<br><br>Log 2:<br>Damn thing is acting up again. Three days no contact this time. I thought I heard clanking noises from it yesterday. Jim is going on about the NT base or some shit. We've been over this before - They don't know we're here, that engineer was too drunk to recognize his suit, especially since I had it painted orange. He's starting to get annoying. We're safe.<br><br>Log 3:<br>Gateway synced itself up automatically today. I opened it for an instant to spy through it, got a glimpse of the inside of a transport container. Either HQ's redecorating or something, or there's more than two of these things.";
     }
 }
@@ -572,7 +573,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_log_persona
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:149
     public obj_item_paper_fluff_awaymissions_moonoutpost19_log_personal_2()
     {
-        name = "Personal Log";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_log_personal_2.Text;
         default_raw_text = "Log 1:<br>While mining today I noticed the NT station was finished with its renovations. They placed some huge reinforced tumor on the station, looks so ugly. I wouldn't be surprised if those pigs decided to turn that little astronomy outpost into a prison with that thing, it'd be pretty typical of them.<br><br>Log 2:<br>Really dumb of me but I just waved at an engineer in the outpost, and he waved back. I hope to god he was too dumb or drunk to recognize the suit, because if he isn't then we might have to pull out before they come looking for us.<br><br>Log 3:<br>That huge reinforced tumor in their science section has been making a lot of noise lately. I've been hearing some banging and scratching from the other side and I'm kind of glad now that they reinforced this thing so much. I'll be sleeping with my gun under my pillow from now on.";
     }
 }
@@ -584,7 +585,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_log_kenneth
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:157
     public obj_item_paper_fluff_awaymissions_moonoutpost19_log_kenneth()
     {
-        name = "Personal Log - Kenneth Cunningham";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_log_kenneth.Text;
         default_raw_text = "Entry One - 27/05/2554:<br>I just arrived, and already I hate my job. I'm stuck on this shithole of an outpost, trying to avoid these damn eggheads running all over the place preparing for god knows what. There's no crimes to stop, no syndies to kill, and I'm not even allowed to beat the fuckin' assistant senseless! They said I was transferred from Space Station 13 for 'good behavior', but this feels more like a punishment than a reward. All I know is that if I don't get some action soon, I'm going to go insane.<br><br>Entry Two - 03/06/2554:<br>Okay, so get this: we got a fuckin' deathsquad coming in today! I thought the day I saw one of them would be the day my employment was 'terminated', if you get my drift. They're escorting some sort of weird alien creature for the eggheads to study. I heard one of the docs telling the chef that this thing killed a whole security force before it was captured. I sure as hell hope that I don't have to fight it.<br><br>Entry Three - 08/06/2554:<br>My first real bit of 'action' today, if you could call it that. Crazy Ivan got in a fight with Kuester today about his Booze-O-Mat. Apparently one of the crewmembers had stolen a couple bottles of booze from the machine after Ivan disabled the ID lock. Tell you the truth, I don't blame the thief. Everyone is going a little stir-crazy in here, and the bartender is being damn stingy with the alcohol. Either way, once they started to pick a fight, I had to take them down. It's a damn shame that we don't have a brig, though. I had to lock Ivan in a fuckin' freezer, for god's sake. Let's hope that we can keep our sanity together, at least for a while.<br><br>Entry Four - 10/06/2554:<br>Jesus fucking Christ riding on a motorbike. These things the scientists are studying are terrifying! Fucking great huge purple bug things as tall as the ceiling, with blades for arms and drooling at the mouth. I don't think my taser will do jack shit against these damn things, but the eggheads say that they're safely contained. If they do, I have a feeling that it's only a matter of time before we're all screwed. These bastards look like walking death.<br><br>Entry Five - 18/06/2554:<br>Finally caught who stole the booze from Kuester. It was that fuckin' loser assistant Steve! He was in the dorms, chugging his worries away. I took one of the bottles back to the barkeep, but no one has to know about this second one. I think I'm gonna enjoy this while watching tomorrow's Thunderdome match.<br><br>Entry Six - 19/06/2554:<br>Oh, great. The chef is still sleeping, so we get Ivan's gruel for breakfast today. I overheard Sano and Douglas saying something about the aliens being restless, so we might get some action today. As long as it happens after the big game, I'm fine with it. I still got one beer to drink before I'm ready to die.";
     }
 }
@@ -596,7 +597,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_log_ivan : 
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:161
     public obj_item_paper_fluff_awaymissions_moonoutpost19_log_ivan()
     {
-        name = "Personal Log - Ivan Volodin";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_log_ivan.Text;
         default_raw_text = "Ivan Volodin Stories:<br><br>Entry Won - 28/05/2554:<br>Hello. I am Crazy Ivan. Boss say I must write. I do good job fixing outpost. Is very good job. Much better than mines. Many nice people. I cause no trouble.<br><br>Entry Too - 05/06/2554:<br>I am finding problem with Booze-O-Mat. Is not problem. I solve very easy. Use yellow tool to make purple light go off. I am good engineer! Bartender will be very happy.<br><br>Entry Tree - 08/06/2554:<br>Bartender is not happy. Security man is not happy. Cannot feel legs, is very cold in freezer. Is not good. Table is jammed into door, have no tools. Is very not good. But, on bright side, found meat! Shall chew to keep spirits up.<br><br>Entry Fore - 12/06/2554:<br>Big nasty purple bug looked at me today. Make nervous. Blue wall wire can be broken, then bad thing happens. Very very bad thing. Man in orange spacesuit wave at me today too. He seem nice. Wonder who was?<br><br>Entry Fiv - 15/06/2554:<br>I eat cornflakes today. Is good day. Sun shine for a while. Was nice. I also take ride on disposals chute. Was fun, but tiny. Get clog out of pipes, was vodka bottle. Is empty. This make many sads.<br><br>Entry Sex: 19/06/2554:<br>Purple bugs jumpy today. When waved, get hiss. Maybe very bad. Maybe just ill. Do not know. Is science problem, is not engineer problem. I eat sandwich. Is glorious job. Wish to never end.";
     }
 }
@@ -608,7 +609,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_log_gerald 
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:165
     public obj_item_paper_fluff_awaymissions_moonoutpost19_log_gerald()
     {
-        name = "Personal Log - Gerald Rosswell";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_log_gerald.Text;
         default_raw_text = "Personal Log for Research Director Gerald Rosswell<br><br>Entry One - 17/05/2554:<br>You know, I can't believe I took this position so suddenly. I saw that corporate needed a research director for one of it's outposts and thought it would be a cakewalk, there isn't going to be a lot of research to be done on a tiny outpost. Mainly just running scans on the gas giant we are orbiting or some basic RnD. However, they conveniently forgot to tell me that me and my science staff would have to pull double duty as medical staff and that there is no one higher up on the chain of command here, so I get to pull triple duty as acting captain as well! This shit is probably allowed in some 3 point fine print buried underneath the literally thousands of pages of contracts. Well, at least the research will be easy work.<br><br>Entry Two - 25/05/2554:<br>Well, we all expected it at the outpost, CentCom has decided to completely change what research we are doing. They've decided that we should be research the species known as 'xenomporphs'. They announced this change 4 days ago and along with it, sadly, the termination of our current science staff barring me. Not to mention the constant noise made by the construction detail they sent to staple on a xenobiology lab ensuring no one has been able to sleep decently ever since they announced the shift. To make matters worse our current security guard actually died of a heart attack today. Just goes to show that 75 year old men shouldn't be security guards. Still can't believe that they decided to do this major change less than a month after the outpost was established.<br><br>Entry Three - 27/05/2554:<br>The new security guard arrived today. Apparently transferred here from the research station that also is orbiting the gas giant. He seems to be rather angry about his transfer. Considering the rumors I've heard about the research station he's probably caught off guard by the fact that Steve hasn't tried to force an IED down his throat.<br><br>Entry Four - 06/06/2554:<br>My requests for additional security and containment measures for the 'xenomorph' has been denied. Does Central Command not notice how dangerous these creatures are? The only thing keeping them in is a force field, a minor problem with the power grid and the entire hive is loose. What would stop them then, the lone security guard with a dinky little taser? Kenneth can barely handle a short-tempered engineer. We are under equipped and under staffed, we are inevitably going to be destroyed unless we get the equipment and staff we need.<br><br>Entry Five - 10/06/2554:<br>Cunningham got a good look at the xenomorph in containment. He was frightened for the rest of the day, rather amusing if it wasn't for the fact that we are all trapped on this scrap heap with naught but a force field keeping those xenomorphs in.<br><br>Entry Six - 17/06/2554:<br>The reactions from the specimens today has shown that they possess strange mental properties. Mark hypothesizes that they possibly have a sort of hive mind, while nothing is certain this would explain how xenomorphs seem to have vastly increased intellect when a 'queen' is present. Of course, to test this hypothesis would require many complicated procedures which we will not be able to undertake. But we do not know the full extend of the xenomorph mind, it may or may not be able to find a way to circumvent our containment system. I will resend my request for additional security measures along with this new found information.";
     }
 }
@@ -620,7 +621,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_engineering
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:153
     public obj_item_paper_fluff_awaymissions_moonoutpost19_engineering()
     {
-        name = "Engineering Instructions";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_engineering.Text;
         default_raw_text = "Alright, listen up. If you're reading this, I'm either taking a shit or I've been recalled back to Command. Either way, you'll need to know how to restore power. We've stolen this stuff from Nanotrasen, so all the equipment is jury-rigged. We have generators that work on both plasma and uranium, about 50 sheets should power the outpost for quite a while. If the generators aren't working, which is very likely, take the power cell on the desk and put it into the APC in the hallway. That should get the place running, at least for a little while.";
     }
 }
@@ -632,7 +633,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_food_specia
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:169
     public obj_item_paper_fluff_awaymissions_moonoutpost19_food_specials()
     {
-        name = "Specials This Week";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_food_specials.Text;
         default_raw_text = "<b><h2>I Can't Believe It's Not Pasta: Half off on Wednesdays</h2></b><br><br><b><h2><font color=blue>Burger night every Friday 6PM-10PM, free drinks with purchase of meal!</font></h2></b><br><br><b><h2><font color=red>Premiering Tonight: The comedy stylings of Shoe Snatching Willy! 11AM-7PM</font></h2></b>";
     }
 }
@@ -644,7 +645,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_welcome : o
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:173
     public obj_item_paper_fluff_awaymissions_moonoutpost19_welcome()
     {
-        name = "Welcome Notice";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_welcome.Text;
         default_raw_text = "<p><p align=center><h2>Welcome to Moon Outpost 19! Property of Nanotrasen Inc.</h2></p><hr><br><br>Staff Roster:<br>-Dr. Gerald Rosswell: Research Director & Acting Captain<br>-Dr. Sakuma Sano: Xenobiologist<br>-Dr. Mark Douglas: Xenobiologist<br>-Kenneth Cunningham: Security Officer-Ivan Volodin: Engineer<br>-Mathias Kuester: Bartender<br>-Sven Edling: Chef<br>-Steve: Assistant<br><br>Please enjoy your stay, and report any abnormalities to an officer.";
     }
 }
@@ -656,7 +657,7 @@ public partial class obj_item_paper_fluff_awaymissions_moonoutpost19_goodbye_not
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:177
     public obj_item_paper_fluff_awaymissions_moonoutpost19_goodbye_note()
     {
-        name = "Note";
+        name = Tt.obj_item_paper_fluff_awaymissions_moonoutpost19_goodbye_note.Text;
         default_raw_text = "<i>Bugs break out. I run to here and lock door. I hear door next to me break open and screams. All nice people here dead now. I no want to be eaten, and bottle always said to be coward way out, but person who say that is stupid. Mira, there is no escape for me, tell Alexis and Elena that father will never come home, and that I love you all.</i>";
     }
 }
@@ -672,7 +673,7 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:85
     public obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_prison()
     {
-        name = "smudged paper";
+        name = Tt.obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_prison.Text;
     }
 }
 
@@ -683,7 +684,7 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:92
     public obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_hydro()
     {
-        name = "shredded paper";
+        name = Tt.obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_hydro.Text;
     }
 }
 
@@ -694,7 +695,7 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:99
     public obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_caf()
     {
-        name = "blood-soaked paper";
+        name = Tt.obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_caf.Text;
         default_raw_text = "<font color=red><i>This paper is soaked in blood, it is impossible to read any text.</i></font>";
     }
 }
@@ -706,7 +707,7 @@ public partial class obj_item_paper_fluff_awaymissions_stationcollision_safehint
     // tg: code/modules/awaymissions/mission_code/stationCollision.dm:104
     public obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_bible()
     {
-        name = "hidden paper";
+        name = Tt.obj_item_paper_fluff_awaymissions_stationcollision_safehint_paper_bible.Text;
     }
 }
 
@@ -728,8 +729,8 @@ public partial class obj_item_paper_fluff_awaymissions_heretic : obj_item_paper_
     // tg: code/modules/awaymissions/mission_code/heretic/heretic_gateway_misc.dm:62
     public obj_item_paper_fluff_awaymissions_heretic()
     {
-        name = "a hint";
-        desc = "This place was designed with many failsafes to keep whats in it safe";
+        name = Tt.obj_item_paper_fluff_awaymissions_heretic.Text;
+        desc = Tt.obj_item_paper_fluff_awaymissions_heretic__desc.Text;
     }
 }
 
@@ -789,7 +790,7 @@ public partial class obj_item_paper_fluff_jobs_prisoner_letter : obj_item_paper_
     // tg: code/modules/paperwork/paper_premade.dm:61
     public obj_item_paper_fluff_jobs_prisoner_letter()
     {
-        name = "letter from home";
+        name = Tt.obj_item_paper_fluff_jobs_prisoner_letter.Text;
         default_raw_text = "Dearest sweetheart,\n\t<br>It is truly saddening you must spend your time locked up in an awful prison on that dangerous station. I have spoken to your lawyer who will attempt to appeal to the judge so your sentence may hopefully be reduced.\n\t<br>Regardless, I just want you to understand that all of us out here still love you, and want to see you released safely some day! I know that prison can be a very vicious place, so please promise us you'll avoid getting into any fights or trouble, okay?\n\t<br>We all care for your safety deeply, and could not live with ourselves if you ended up getting hurt. We've scheduled a visit to see you, and with any luck, hopefully our request will be granted soon.\n\t<br>Anyway, please do your best to get by in that place, and never forget we'll be always here for you, no matter if we're separated.\n\t<br>\n\t<br>Please stay safe,\n\t<br>-Love, <i>Your Dearest</i>";
     }
 }
@@ -805,7 +806,7 @@ public partial class obj_item_paper_fluff_jobs_engineering_frequencies : obj_ite
     // tg: code/modules/paperwork/paper_premade.dm:147
     public obj_item_paper_fluff_jobs_engineering_frequencies()
     {
-        name = "Station Frequencies";
+        name = Tt.obj_item_paper_fluff_jobs_engineering_frequencies.Text;
         default_raw_text = "Please remember the frequencies of each radio channel used on station:\n\t\t* AI Private - 144.7\n\t\t* Command - 135.3\n\t\t* Common - 145.9\n\t\t* Engineering - 135.7\n\t\t* Medical - 135.5\n\t\t* Science - 135.1\n\t\t* Security - 135.9\n\t\t* Service - 134.9\n\t\t* Supply - 134.7";
     }
 }
@@ -821,7 +822,7 @@ public partial class obj_item_paper_fluff_jobs_security_beepsky_mom : obj_item_p
     // tg: code/modules/paperwork/paper_premade.dm:160
     public obj_item_paper_fluff_jobs_security_beepsky_mom()
     {
-        name = "Note from Beepsky's Mom";
+        name = Tt.obj_item_paper_fluff_jobs_security_beepsky_mom.Text;
         default_raw_text = "01001001 00100000 01101000 01101111 01110000 01100101 00100000 01111001 01101111 01110101 00100000 01110011 01110100 01100001 01111001 00100000 01110011 01100001 01100110 01100101 00101110 00100000 01001100 01101111 01110110 01100101 00101100 00100000 01001101 01101111 01101101 00101110";
     }
 }
@@ -833,7 +834,7 @@ public partial class obj_item_paper_fluff_jobs_security_court_judgement : obj_it
     // tg: code/modules/paperwork/paper_premade.dm:216
     public obj_item_paper_fluff_jobs_security_court_judgement()
     {
-        name = "paper- 'Judgement'";
+        name = Tt.obj_item_paper_fluff_jobs_security_court_judgement.Text;
         default_raw_text = "For crimes against the station, the offender is sentenced to:<BR>\n<BR>\n";
     }
 }
@@ -845,7 +846,7 @@ public partial class obj_item_paper_fluff_jobs_jobs : obj_item_paper_fluff_jobs
     // tg: code/modules/paperwork/paper_premade.dm:208
     public obj_item_paper_fluff_jobs_jobs()
     {
-        name = "paper- 'Job Information'";
+        name = Tt.obj_item_paper_fluff_jobs_jobs.Text;
         default_raw_text = "Information on all formal jobs that can be assigned on Space Station 13 can be found on this document.<BR>\nThe data will be in the following form.<BR>\nGenerally lower ranking positions come first in this list.<BR>\n<BR>\n<B>Job Name</B>   general access>lab access-engine access-systems access (atmosphere control)<BR>\n\tJob Description<BR>\nJob Duties (in no particular order)<BR>\nTips (where applicable)<BR>\n<BR>\n<B>Research Assistant</B> 1>1-0-0<BR>\n\tThis is probably the lowest level position. Anyone who enters the space station after the initial job\nassignment will automatically receive this position. Access with this is restricted. Head of Personnel should\nappropriate the correct level of assistance.<BR>\n1. Assist the researchers.<BR>\n2. Clean up the labs.<BR>\n3. Prepare materials.<BR>\n<BR>\n<B>Staff Assistant</B> 2>0-0-0<BR>\n\tThis position assists the security officer in their duties. The staff assistants should primarily br\npatrolling the ship, waiting until they are needed to maintain ship safety.\n(Addendum: Updated/Elevated Security Protocols admit issuing of low level weapons to security personnel)<BR>\n1. Patrol ship/Guard key areas<BR>\n2. Assist security officer<BR>\n3. Perform other security duties.<BR>\n<BR>\n<B>Technical Assistant</B> 1>0-0-1<BR>\n\tThis is yet another low level position. The technical assistant helps the engineer and the station\ntechnician with the upkeep and maintenance of the station. This job is very important because it usually\ngets to be a heavy workload on station technician and these helpers will alleviate that.<BR>\n1. Assist Station technician and Engineers.<BR>\n2. Perform general maintenance of station.<BR>\n3. Prepare materials.<BR>\n<BR>\n<B>Medical Assistant</B> 1>1-0-0<BR>\n\tThis is the fourth position yet it is slightly less common. This position doesn't have much power\noutside of the med bay. Consider this position like a nurse who helps to upkeep medical records and the\nmaterials (filling syringes and checking vitals)<BR>\n1. Assist the medical personnel.<BR>\n2. Update medical files.<BR>\n3. Prepare materials for medical operations.<BR>\n<BR>\n<B>Research Technician</B> 2>3-0-0<BR>\n\tThis job is primarily a step up from research assistant. These people generally do not get their own lab\nbut are more hands on in the experimentation process. At this level they are permitted to work as consultants to\nthe others formally.<BR>\n1. Inform superiors of research.<BR>\n2. Perform research alongside of official researchers.<BR>\n<BR>\n<B>Detective</B> 3>2-0-0<BR>\n\tThis job is in most cases slightly boring at best. Their sole duty is to\nperform investigations of crime scenes and analysis of the crime scene. This\nalleviates SOME of the burden from the security officer. This person's duty\nis to draw conclusions as to what happened and testify in court. Said person\nalso should store the evidence properly.<BR>\n1. Perform crime-scene investigations/draw conclusions.<BR>\n2. Store and catalogue evidence properly.<BR>\n3. Testify to superiors/inquiries on findings.<BR>\n<BR>\n<B>Station Technician</B> 2>0-2-3<BR>\n\tPeople assigned to this position must work to make sure all the systems aboard Space Station 13 are operable.\nThey should primarily work in the computer lab and repairing faulty equipment. They should work with the\natmospheric technician.<BR>\n1. Maintain SS13 systems.<BR>\n2. Repair equipment.<BR>\n<BR>\n<B>Atmospheric Technician</B> 3>0-0-4<BR>\n\tThese people should primarily work in the atmospheric control center and lab. They have the very important\njob of maintaining the delicate atmosphere on SS13.<BR>\n1. Maintain atmosphere on SS13.<BR>\n2. Research atmospheres on the space station. (safely please!)<BR>\n<BR>\n<B>Engineer</B> 2>1-3-0<BR>\n\tPeople working as this should generally have detailed knowledge as to how the propulsion systems on SS13\nwork. They are one of the few classes that have unrestricted access to the engine area.<BR>\n1. Upkeep the engine.<BR>\n2. Prevent fires in the engine.<BR>\n3. Maintain a safe orbit.<BR>\n<BR>\n<B>Medical Researcher</B> 2>5-0-0<BR>\n\tThis position may need a little clarification. Their duty is to make sure that all experiments are safe and\nto conduct experiments that may help to improve the station. They will be generally idle until a new laboratory\nis constructed.<BR>\n1. Make sure the station is kept safe.<BR>\n2. Research medical properties of materials studied of Space Station 13.<BR>\n<BR>\n<B>Scientist</B> 2>5-0-0<BR>\n\tThese people study the properties, particularly the toxic properties, of materials handled on SS13.\nTechnically they can also be called Plasma Technicians as plasma is the material they routinely handle.<BR>\n1. Research plasma.<BR>\n2. Make sure all plasma is properly handled.<BR>\n<BR>\n<B>Medical Doctor (Officer)</B> 2>0-0-0<BR>\n\tPeople working this job should primarily stay in the medical area. They should make sure everyone goes to\nthe medical bay for treatment and examination. Also they should make sure that medical supplies are kept in\norder.<BR>\n1. Heal wounded people.<BR>\n2. Perform examinations of all personnel.<BR>\n3. Monitor usage of medical equipment.<BR>\n<BR>\n<B>Security Officer</B> 3>0-0-0<BR>\n\tThese people should attempt to keep the peace inside the station and make sure the station is kept safe. One\nside duty is to assist in repairing the station. They also work like general maintenance personnel. They are not\ngiven a weapon and must use their own resources.<BR>\n(Addendum: Updated/Elevated Security Protocols admit issuing of weapons to security personnel)<BR>\n1. Maintain order.<BR>\n2. Assist others.<BR>\n3. Repair structural problems.<BR>\n<BR>\n<B>Head of Security</B> 4>5-2-2<BR>\n\tPeople assigned as Head of Security should issue orders to the security staff. They should\nalso carefully moderate the usage of all security equipment. All security matters should be reported to this person.<BR>\n1. Oversee security.<BR>\n2. Assign patrol duties.<BR>\n3. Protect the station and staff.<BR>\n<BR>\n<B>Head of Personnel</B> 4>4-2-2<BR>\n\tPeople assigned as head of personnel will find themselves moderating all actions done by personnel. \nAlso they have the ability to assign jobs and access levels.<BR>\n1. Assign duties.<BR>\n2. Moderate personnel.<BR>\n3. Moderate research. <BR>\n<BR>\n<B>Captain</B> 5>5-5-5 (unrestricted station wide access)<BR>\n\tThis is the highest position you can acquire on Space Station 13. They are allowed anywhere inside the\nspace station and therefore should protect their ID card. They also have the ability to assign positions\nand access levels. They should not abuse their power.<BR>\n1. Assign all positions on SS13.<BR>\n2. Inspect the station for any problems.<BR>\n3. Perform administrative duties.<BR>\n";
     }
 }
@@ -861,7 +862,7 @@ public partial class obj_item_paper_fluff_jobs_mining_smelter_notice : obj_item_
     // tg: code/modules/paperwork/paper_premade.dm:212
     public obj_item_paper_fluff_jobs_mining_smelter_notice()
     {
-        name = "paper- Smelting Operations Closed";
+        name = Tt.obj_item_paper_fluff_jobs_mining_smelter_notice.Text;
         default_raw_text = "<B>**NOTICE**</B><BR><BR>Smelting operations moved on-station.<BR><BR>Take your unrefined ore to the Redemption Machine in the Delivery Office to redeem points.<BR><BR>--SS13 Command";
     }
 }
@@ -877,7 +878,7 @@ public partial class obj_item_paper_fluff_jobs_ordnance_chemical_info : obj_item
     // tg: code/modules/paperwork/paper_premade.dm:220
     public obj_item_paper_fluff_jobs_ordnance_chemical_info()
     {
-        name = "paper- 'Chemical Information'";
+        name = Tt.obj_item_paper_fluff_jobs_ordnance_chemical_info.Text;
         default_raw_text = "Known Onboard Toxins:\n\t&emsp;Grade A Semi-Liquid Plasma:\n\t&emsp;&emsp;Highly poisonous. You cannot sustain concentrations above 15 units.\n\t&emsp;&emsp;A gas mask fails to filter plasma after 50 units.\n\t&emsp;&emsp;Will attempt to diffuse like a gas.\n\t&emsp;&emsp;Filtered by scrubbers.\n\t&emsp;&emsp;There is a bottled version which is very different\n\t&emsp;&emsp;from the version found in canisters!\n\t&emsp;&emsp;WARNING: Highly Flammable. Keep away from heat\n\t&emsp;&emsp;sources except in an enclosed fire area!\n\t&emsp;&emsp;WARNING: It is a crime to use this without authorization.\n\tKnown Onboard Anti-Toxin:\n\t&emsp;Anti-Toxin Type 01P: Works against Grade A Plasma.\n\t&emsp;&emsp;Best if injected directly into bloodstream.\n\t&emsp;&emsp;A full injection is in every regular Med-Kit.\n\t&emsp;&emsp;Special toxin Kits hold around 7.\n\t<BR>Known Onboard Chemicals (other):\n\t&emsp;Rejuvenation T#001:\n\t&emsp;&emsp;Even 1 unit injected directly into the bloodstream\n\t&emsp;&emsp;&emsp;will cure unconscious and sleep toxins.\n\t&emsp;&emsp;If administered to a dying patient it will prevent\n\t&emsp;&emsp;&emsp;further damage for about units*3 seconds.\n\t&emsp;&emsp;&emsp;It will not cure them or allow them to be cured.\n\t&emsp;&emsp;It can be administered to a non-dying patient\n\t&emsp;&emsp;but the chemicals disappear just as fast.\n\t&emsp;Morphine T#054:\n\t&emsp;&emsp;5 units will induce precisely 1 minute of sleep.\n\t&emsp;&emsp;&emsp;The effects are cumulative.\n\t&emsp;&emsp;WARNING: It is a crime to use this without authorization.";
     }
 }
@@ -893,7 +894,7 @@ public partial class obj_item_paper_fluff_jobs_medical_hippocratic : obj_item_pa
     // tg: code/modules/paperwork/paper_premade.dm:252
     public obj_item_paper_fluff_jobs_medical_hippocratic()
     {
-        name = "paper- 'Hippocratic Oath'";
+        name = Tt.obj_item_paper_fluff_jobs_medical_hippocratic.Text;
         default_raw_text = "<i>I swear to fulfill, to the best of my ability and judgment, this covenant:\n\t<br>\n\tI will respect the hard-won scientific gains of those physicians in whose steps I walk,\n\tand gladly share such knowledge as is mine with those who are to follow.\n\t<br>\n\tI will apply, for the benefit of the sick, all measures that are required,\n\tavoiding those twin traps of overtreatment and therapeutic nihilism.\n\t<br>\n\tI will remember that there is art to medicine as well as science,\n\tand that warmth, sympathy, and understanding may outweigh the surgeon's knife or the chemist's drug.\n\t<br>\n\tI will not be ashamed to say \"I know not,\"\n\tnor will I fail to call in my colleagues when the skills of another are needed for a patient's recovery.\n\t<br>\n\tI will respect the privacy of my patients, for their problems are not disclosed to me that the world may know. Most especially must I tread with care in matters of life and death.\n\tIf it is given me to save a life, all thanks. But it may also be within my power to take a life;\n\tthis awesome responsibility must be faced with great humbleness and awareness of my own frailty. Above all, I must not play at God.\n\t<br>\n\tI will remember that I do not treat a fever chart, a cancerous growth, but a sick human being, whose illness may affect the person's family and economic stability.\n\tMy responsibility includes these related problems, if I am to care adequately for the sick.\n\t<br>\n\tI will prevent disease whenever I can, for prevention is preferable to cure.\n\t<br>\n\tI will remember that I remain a member of society, with special obligations to all my fellow human beings,\n\tthose sound of mind and body as well as the infirm.\n\t<br>\n\tIf I do not violate this oath, may I enjoy life and art, respected while I live and remembered with affection thereafter.\n\tMay I always act so as to preserve the finest traditions of my calling and may I long experience the joy of healing those who seek my help.\n\t</i>";
     }
 }
@@ -905,7 +906,7 @@ public partial class obj_item_paper_fluff_jobs_medical_blood_types : obj_item_pa
     // tg: code/modules/paperwork/paper_premade.dm:284
     public obj_item_paper_fluff_jobs_medical_blood_types()
     {
-        name = "blood type compatibility reference";
+        name = Tt.obj_item_paper_fluff_jobs_medical_blood_types.Text;
         default_raw_text = "<h2>Blood Type Compatibility</h2>\n<table style=\"text-align:center;\" border=\"1\" width=\"100%\">\n\t\t<tbody>\n\t\t\t<tr>\n\t\t\t\t<td width=\"25px\" height=\"25px\"></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td colspan=\"10\" style=\"background-color: red; color: white;\">Donor</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">A+</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">A-</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">B+</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">B-</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">AB+</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">AB-</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">O+</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">O-</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">L</td>\n\t\t\t\t<td style=\"background-color: red; color: white;\">U</td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td rowspan=\"10\" style=\"margin: 0; padding-left:6px; writing-mode: sideways-rl; background-color: blue; color: white;\">Receiver</td>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">A+</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">A-</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">B+</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">B-</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">AB+</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">AB-</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">O+</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">O-</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">L</td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td></td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td></td>\n\t\t\t</tr>\n\t\t\t<tr>\n\t\t\t\t<td style=\"background-color: blue; color: white;\">U</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t\t<td>✓</td>\n\t\t\t</tr>\n\t\t</tbody>\n\t</table>\n\t<br/>\n\tBlood types not written above can only receive from the same blood type.\n\tCertain species do not have blood.\n\t";
     }
 }
@@ -917,9 +918,9 @@ public partial class obj_item_paper_fluff_certificate : obj_item_paper_fluff
     // tg: code/modules/cargo/packs/imports.dm:391
     public obj_item_paper_fluff_certificate()
     {
-        name = "Certificate of Shuttle Upgrade";
+        name = Tt.obj_item_paper_fluff_certificate.Text;
         color = "#ffc44d";
-        desc = "A note from the Nanotrasen Mechanics Society detailing your new shuttle upgrade.";
+        desc = Tt.obj_item_paper_fluff_certificate__desc.Text;
         default_raw_text = "Hey boss. We got those flaps installed for ya, nothing to it really. You'll find 'em over the blast doors or the exits, whichever the mechanics were able to get to. They're all set to go without any tweaking, so don't futz with them. Otherwise, you let us know if anything seems out of place.";
     }
 }
@@ -935,7 +936,7 @@ public partial class obj_item_paper_fluff_vr_fluke_ops : obj_item_paper_fluff_vr
     // tg: code/modules/clothing/outfits/vr.dm:39
     public obj_item_paper_fluff_vr_fluke_ops()
     {
-        name = "Where is my uplink?";
+        name = Tt.obj_item_paper_fluff_vr_fluke_ops.Text;
         default_raw_text = "Use the radio in your backpack.";
     }
 }
@@ -947,7 +948,7 @@ public partial class obj_item_paper_fluff_bee_objectives : obj_item_paper_fluff
     // tg: code/modules/events/shuttle_loan/shuttle_loan_items.dm:2
     public obj_item_paper_fluff_bee_objectives()
     {
-        name = "Objectives of a Bee Liberation Front Operative";
+        name = Tt.obj_item_paper_fluff_bee_objectives.Text;
         default_raw_text = "<b>Objective #1</b>. Liberate all bees on the NT transport vessel 2416/B. <b>Success!</b>  <br><b>Objective #2</b>. Escape alive. <b>Failed.</b>";
     }
 }
@@ -963,7 +964,7 @@ public partial class obj_item_paper_fluff_cargo_bomb : obj_item_paper_fluff_carg
     // tg: code/modules/events/shuttle_loan/shuttle_loan_items.dm:16
     public obj_item_paper_fluff_cargo_bomb()
     {
-        name = "hastly scribbled note";
+        name = Tt.obj_item_paper_fluff_cargo_bomb.Text;
         default_raw_text = "GOOD LUCK!";
     }
 }
@@ -990,7 +991,7 @@ public partial class obj_item_paper_fluff_holodeck_trek_diploma : obj_item_paper
     // tg: code/modules/holodeck/items.dm:161
     public obj_item_paper_fluff_holodeck_trek_diploma()
     {
-        name = "paper - Starfleet Academy Diploma";
+        name = Tt.obj_item_paper_fluff_holodeck_trek_diploma.Text;
         default_raw_text = "<h2>Starfleet Academy</h2></br><p>Official Diploma</p></br>";
     }
 }
@@ -1002,7 +1003,7 @@ public partial class obj_item_paper_fluff_holodeck_disclaimer : obj_item_paper_f
     // tg: code/modules/holodeck/items.dm:165
     public obj_item_paper_fluff_holodeck_disclaimer()
     {
-        name = "Holodeck Disclaimer";
+        name = Tt.obj_item_paper_fluff_holodeck_disclaimer.Text;
         default_raw_text = "Bruises sustained in the holodeck can be healed simply by sleeping.";
     }
 }
@@ -1022,8 +1023,8 @@ public partial class obj_item_paper_fluff_ruins_shoe_factory_osha_shutdown : obj
     // tg: code/modules/mapfluff/ruins/shoe_factory.dm:27
     public obj_item_paper_fluff_ruins_shoe_factory_osha_shutdown()
     {
-        name = "Official Spess OSHA Closure Notice";
-        desc = "A heavily stamped document with a bright red 'CONDEMNED' watermark.";
+        name = Tt.obj_item_paper_fluff_ruins_shoe_factory_osha_shutdown.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_shoe_factory_osha_shutdown__desc.Text;
         default_raw_text = "<b>SPESS OCCUPATIONAL SAFETY & HEALTH ADMINISTRATION</b><br><br> <b>ORDER OF IMMEDIATE CLOSURE</b><br><br> Facility 44-S (Footwear Manufacturing Division) is hereby ordered to cease all operations indefinitely pending a Class-A kinetic anomaly investigation.<br><br> <b>Citations:</b><br> <ul> <li><b>Violation 882.A:</b> Extreme deviation in product density. Random inspections reveal that approximately 99% of 'Sprint-Mate' footwear units possess a localized gravitational anomaly. Users report immense physical exertion, equating standard walking to 'dragging an asteroid through wet cement.'</li> <li><b>Violation 882.B:</b> Lethal kinetic acceleration. The remaining 1% of the production line exhibits zero-friction bluespace properties. A OSHA inspector testing a pair was accelerated to 150 km/h into a reinforced plasma glass window, resulting in critical injuries and a localized hull breach.</li> </ul><br> All assets are frozen. Do not attempt to transport the remaining stock. If you must move a crate, DO NOT wear the contents.";
     }
 }
@@ -1039,8 +1040,8 @@ public partial class obj_item_paper_fluff_ruins_elephant_graveyard_hypothesis : 
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:352
     public obj_item_paper_fluff_ruins_elephant_graveyard_hypothesis()
     {
-        name = "research document";
-        desc = "Standard Nanotrasen typeface for important research documents.";
+        name = Tt.obj_item_paper_fluff_ruins_elephant_graveyard_hypothesis.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_elephant_graveyard_hypothesis__desc.Text;
         default_raw_text = "<b>Day 9: Tenative Conclusions</b><BR><BR>While the area appears to be of significant cultural importance to the lizard race, outside of some sparce contact with native wildlife, we're yet to find any exact reasoning for the nature of this phenomenon. It seems that organic life is communally drawn to this planet as though it functions as a final resting place for intelligent life. As per company guidelines, this site shall be given the following classification: 'LZ-0271 - Elephant Graveyard' <BR><BR><u>Compiled list of Artifact findings (Currently Sent Offsite)</u><BR>Cultist Blade Fragments: x8<BR>Brass Multiplicative Ore Sample: x105<BR>Syndicate Revolutionary Leader Implant (Broken) x1<BR>Extinct Cortical Borer Tissue Sample x1<BR>Space Carp Fossil x3";
     }
 }
@@ -1052,8 +1053,8 @@ public partial class obj_item_paper_fluff_ruins_elephant_graveyard_final_message
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:357
     public obj_item_paper_fluff_ruins_elephant_graveyard_final_message()
     {
-        name = "important-looking note";
-        desc = "This note is well written, and seems to have been put here so you'd find it.";
+        name = Tt.obj_item_paper_fluff_ruins_elephant_graveyard_final_message.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_elephant_graveyard_final_message__desc.Text;
         default_raw_text = "If you find this... you don't need to know who I am.<BR><BR>You need to leave this place. I dunno what shit they did to me out here, but I don't think I'm going to be making it out of here.<BR><BR>This place... it wears down your psyche. The other researchers out here laughed it off but... They were the first to go.<BR><BR>One by one they started turning on each other. The more they found out, the more they started fighting and arguing...<BR>As I speak now, I had to... I wound up having to put most of my men down. I know what I had to do, and I know there's no way left for me to live with myself.<BR> If anyone ever finds this, just don't touch the graves.<BR><BR>DO NOT. TOUCH. THE GRAVES. Don't be a dumbass, like we all were.";
     }
 }
@@ -1065,7 +1066,7 @@ public partial class obj_item_paper_fluff_ruins_allamericandiner : obj_item_pape
     // tg: code/modules/mapfluff/ruins/spaceruin_code/allamericandiner.dm:3
     public obj_item_paper_fluff_ruins_allamericandiner()
     {
-        name = "Notice of Mothballing";
+        name = Tt.obj_item_paper_fluff_ruins_allamericandiner.Text;
         default_raw_text = "Due to the recent increase in Syndicate raids, The subsequent decrease in customers and the inability of the SCC to defend this subsector against hostile threats. Corporate has decided to mothball this station and wait for the whole situation to calm down. Pack up your stuff, Clean the station the best you can. A shuttle will pick you all up in 14 cycles.";
     }
 }
@@ -1081,7 +1082,7 @@ public partial class obj_item_paper_fluff_ruins_anomaly_research_intro : obj_ite
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:46
     public obj_item_paper_fluff_ruins_anomaly_research_intro()
     {
-        name = "revelation";
+        name = Tt.obj_item_paper_fluff_ruins_anomaly_research_intro.Text;
         default_raw_text = "ANOMALIES?!??!?!? They're all too busy making armor, weapons and pointless toys with anomalies,\n\t<br> NONE OF THEM ARE TRYING TO FIGURE OUT THEIR TRUE NATURE! No one wonders why anomalies respond to radio signals and drop perfectly neat wrapped anomaly packages?\n\t<br> Some anomalies represent fundamental aspects of our universe: bluespace, gravity, flux, pyro, but what the fuck is a delimber anomaly supposed to be?\n\t<br> A fucking hallucination anomaly? Ghost anomaly??? Some of these don't make any sense at all. What are they hiding from us???????\n\t<br>\n\t<br> I took 20 of their anomaly cores, they weren't going to use them anyway. I law 2'd a cyborg to make me a space lab, my perfect empire. The poor borg.\n\t<br> I, DR ANNA MOLLY, WILL REVEAL THE TRUTH!!\n\t";
     }
 }
@@ -1093,7 +1094,7 @@ public partial class obj_item_paper_fluff_ruins_anomaly_research_stabilizer : ob
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:57
     public obj_item_paper_fluff_ruins_anomaly_research_stabilizer()
     {
-        name = "stabilizer";
+        name = Tt.obj_item_paper_fluff_ruins_anomaly_research_stabilizer.Text;
         default_raw_text = "It's so sad anomalies aren't around much, usually leaving in a few minutes (barring some).\n\t<br> But it makes sense, if the anomalies are from different layers of reality,\n\t<br> and they're simply rubberbanding around, eventually being pulled back to where they belong. Unless they're cored.\n\t<br> BUT I DID IT!!! It was extremely difficult to obtain, but the null-fluid was the last component of the stabilizer.\n\t<br> Now that I can perform long-term studies of active anomalies, there's no limit to what I can achieve!!\n\t";
     }
 }
@@ -1105,7 +1106,7 @@ public partial class obj_item_paper_fluff_ruins_anomaly_research_mega_anomally :
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:66
     public obj_item_paper_fluff_ruins_anomaly_research_mega_anomally()
     {
-        name = "mega anomally";
+        name = Tt.obj_item_paper_fluff_ruins_anomaly_research_mega_anomally.Text;
         default_raw_text = "It only took every single one of my anomalies and nearly my entire supply of stabilizers, but I did it.\n\t<br> I CREATED THE ULTIMATE SUPER ANOMALY!! I modified a modsuit with the nullfluid, which should allow me to enter it!\n\t<br> I dropped off Moffie at my mom's, in case I can't get back. If you're reading this, SUCK IT I'M IN THE ANOMALY UNIVERSE (or dead) HAHAHAHHA!!\n\t<br> Dr Anna Molly, signing out.\n\t";
     }
 }
@@ -1162,7 +1163,7 @@ public partial class obj_item_paper_fluff_ruins_exp_cloning_manual : obj_item_pa
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cloning_lab.dm:2
     public obj_item_paper_fluff_ruins_exp_cloning_manual()
     {
-        name = "paper - 'H-11 Cloning Apparatus Manual";
+        name = Tt.obj_item_paper_fluff_ruins_exp_cloning_manual.Text;
         default_raw_text = "<h4>Getting Started</h4> Congratulations, you are testing the H-11 experimental cloning device!<br> Using the H-11 is almost as simple as brain surgery! Simply insert the target humanoid into the scanning chamber and create a copy of their DNA, then select the clone option to initiate cloning!<br> <b>That's all there is to it!</b><br> <i>Notice, cloning system cannot scan inorganic life or small primates.  Scan may fail if subject has suffered extreme brain damage.</i><br> <p>The provided CLONEPOD SYSTEM will produce the desired clone.  Standard clone maturation times are roughly 120 seconds. The cloning pod will automatically dispose of subjects whose brains fail to develop properly.</p><br> <i>Please note that resulting clones may have DEVELOPMENTAL DEFECTS as a result of genetic drift. We hope to reduce this through further testing.<br> Clones may also experience memory loss and radical changes in personality as a result of the cloning process.</i><br> <br> <font size=1>This technology produced under license from Thinktronic Systems, LTD.</font>";
     }
 }
@@ -1174,7 +1175,7 @@ public partial class obj_item_paper_fluff_ruins_exp_cloning_log : obj_item_paper
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cloning_lab.dm:16
     public obj_item_paper_fluff_ruins_exp_cloning_log()
     {
-        name = "experiment log";
+        name = Tt.obj_item_paper_fluff_ruins_exp_cloning_log.Text;
         default_raw_text = "<h4>Day 1</h4> We are very excited to be part of the first crew of the SC Irmanda!<br> This ship is made to test an innovative FTL technology. I had some concerns at first, but the engineers assure me that it is safe and there is absolutely no risk of the external wings breaking off from the acceleration.<br> We've been tasked with testing the latest model of the Thinktronic Cloning Pod. We'll stay in dock for a week before launching, but we're going to get started right away. If the engine is as fast as they say, we might not have the time to run all the routine tests on the cloned subject!<br> <br> <h4>Day 2</h4> We cloned an unknown corpse that was given to us by the medical crew. The genetic replication is good enough to let the subject survive outside of the pod, but the cellular damage remains a concern for his long-term survival. For safety we will be keeping him in quarantine.<br> We left him some books, but clearly we were too optimistic about his mental faculties. His brain seems to suffer from the same cloning decay that was caused by the previous models. We will run further tests to see if there are improvements.<br> <h4>Day 4</h4> It seems we'll be launching even sooner than expected! Apparently the press is starting to lose interest, so we have to cut short the pre-flight checks and give them something to talk about. Hopefully this will end up with increased funding...<br> The crew has all been invited to the main hall, where we have seats for the initial FTL acceleration. Unfortunately the clone cannot leave the quarantine room without risking infection, so we will strap him into the bed and hope for the best. We can grow another clone if anything goes wrong, anyway. <br> <i>Professor Galen Linkovich</i>";
     }
 }
@@ -1197,8 +1198,8 @@ public partial class obj_item_paper_fluff_ruins_nt_commsbuoy_table_of_contents :
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:57
     public obj_item_paper_fluff_ruins_nt_commsbuoy_table_of_contents()
     {
-        name = "Table of Contents: NT-EBCB Model 7";
-        desc = "The Table of Contents page, text mostly faded. Rest of handbook not included.";
+        name = Tt.obj_item_paper_fluff_ruins_nt_commsbuoy_table_of_contents.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_nt_commsbuoy_table_of_contents__desc.Text;
         default_raw_text = "\n\t<center><h3>Nanotrasen Extraorbital Bluespace Communications Buoy Operations Manual</h3>\n\t<h5><i>PROPERTY OF NANOTRASEN. DO NOT DISTRIBUTE.</i></h5></center>\n\t<hr>\n\t<h4>Table of Contents</h4>\n\tLegal Disclaimers: p1-p6 <br>\n\tHow to Sign: Nondisclosure Agreement: p7 <br>\n\tMain and Secondary Dish: p8-p10 <br>\n\tStandard Operation Codes: p11 <br>\n\tLocal-Network Array: p12-p13 <br>\n\tInterstellar Relay: p14-p27 <br>\n\tMaintinence: p28-p46 <br>\n\tCommon Error Codes: p47 <br>\n\tContacting NT Tech Support: p48-54 <br>\n\t<hr>\n\t<i>(The page is torn straight along the end of the Table of Contents... wish they'd left the actual Contents.)</i>\n\t";
     }
 }
@@ -1210,8 +1211,8 @@ public partial class obj_item_paper_fluff_ruins_nt_commsbuoy_torn_page : obj_ite
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:78
     public obj_item_paper_fluff_ruins_nt_commsbuoy_torn_page()
     {
-        name = "Page 33: NT-EBCB Model 7";
-        desc = "Page 33, torn out and annotated with lots of underlining.";
+        name = Tt.obj_item_paper_fluff_ruins_nt_commsbuoy_torn_page.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_nt_commsbuoy_torn_page__desc.Text;
         default_raw_text = "\n\t<center><h5><i>PROPERTY OF NANOTRASEN. DO NOT DISTRIBUTE.</i></h5></center>\n\t<hr>\n\t... is listing any of the mentioned Operation or Error codes. If the shown error is not listed in the manual, please refer to pages 48/54 to contact a Nanotrasen Techician for direct assistance. <br>\n\t<center><h4>Realigning the Satellite Dish</hr></center>\n\tNow that you have identified the Error code as an alignment issue, repairs will follow a simple step-by-step list. Be sure to follow the list precisely, as additional damage may occur while the dish is misaligned. <br>\n\t1. Assess the outside of the Comms Buoy for any damage or indication of impact to the dish. If any is found, refer to the Replacement Parts subsectionon page 43. <br>\n\t2. Before entering the Comms Buoy, collect the Nanotrasen Comms Buoy keycard provided in the front of this manual. This keycard is vital to the repair process, operational efficiency of the Buoy, and in disabling the automated defensive system. <br>\n\t3. Display this card prominently on your persons. This can be done with an official Nanotrasen neck lanyard or Nanotrasen clip-on retractible laynard, worn on your collar, attached to a breast pocket, or on your waist. <br>\n\t4. Enter the Comms Buoy from the designated airlock. There is no system aboard to recycle air, so keep internals and a suit handy in case the Comms Buoy has depressurized. <br>\n\t5. Immediately upon entering the room, be sure to disable the Automated Defense System (refer to page 29). <b>Failiure to follow this step may risk injury or even death.</b> <br>\n\t6. Proceed to the terminal corresponding to the misaligned disk - the Primary Dish controller (pages 8/9) can be located in the room past the Local-Network Array (pages 12/13), while the one closest to the airlock will control the Secondary Dish (page 10). <br>\n\t7. Insert the Nanotrasen Comms Buoy keycard into the slot along the bottom right of the terminal (refer to diagram RD-2).\n\t<hr>\n\t(The back of the page is covered in blood. A shame, now you can't see the diagram...)\n\t";
     }
 }
@@ -1223,8 +1224,8 @@ public partial class obj_item_paper_fluff_ruins_nt_commsbuoy_inspection : obj_it
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:106
     public obj_item_paper_fluff_ruins_nt_commsbuoy_inspection()
     {
-        name = "Spinward-NT-EBCB Inspection Report";
-        desc = "A few notes from the pre-activation inspection. Probably shouldn't still be here post-activation.";
+        name = Tt.obj_item_paper_fluff_ruins_nt_commsbuoy_inspection.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_nt_commsbuoy_inspection__desc.Text;
         default_raw_text = "\n\t<center><h3>\"SS13-Relay\" Spinward NT-EBCB Pre-Activation Inspection</h3></center>\n\t<hr>\n\tAlright, just a few notes for consideration before we launch this new model. Would really appreciate review and action on the listed items. <br>\n\t- Open space on the exterior chassis. Nanotrasen insignia and paint? <u>Could sell advertising space?</u> <br>\n\t- The Primary Dish has proven to be sufficient for even severe network loads. Offloading half of its processing to the Secondary just creates a fault risk; isn't this meant to be a backup? Why are we using it at all times? <br>\n\t- Interstellar Relay has some outdated encryption. This sat shouldn't have even <b>left</b> CC until this was updated. <br>\n\t- <b>Please reconsider deployment location.</b> SS13's local space is not secure enough for untested comms equipment. Combine with above note about encryption, this is a <b>serious security risk.</b> <br>\n\t- Turrets are functioning as expected, read the ID correctly as long as the full barcode is unobscured. However, please review: location of turrets. Critical consoles are in the firing line and NOT laser-resistant. No, a backup recorder in the Main Dish is not sufficient. <br>\n\t- A note of praise: including a manual with each satellite is very good. Better recommendation might be a console, or something similar which people can't just tear off the corkboard. <br>\n\t- I fixed the breaker while I was aboard; it was routing 2kW into lighting and blew them all out. Simple wiring fault. Fix before launching other Model-7s to prevent power issues. <br>\n\t- While it's not a habitable satellite, a fax machine might have been handy. Now I have to make sure not to lose these notes during the return trip.\n\t<hr>\n\t<center><h5><i>PROPERTY OF NANOTRASEN. DO NOT DISTRIBUTE.</i></h5></center>\n\t";
     }
 }
@@ -1255,7 +1256,7 @@ public partial class obj_item_paper_fluff_ruins_crashedship_scribbled : obj_item
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:45
     public obj_item_paper_fluff_ruins_crashedship_scribbled()
     {
-        name = "scribbled note";
+        name = Tt.obj_item_paper_fluff_ruins_crashedship_scribbled.Text;
         default_raw_text = "The next person who takes one of my screwdrivers gets stabbed with one. They are MINE. - Love, Madsen";
     }
 }
@@ -1267,7 +1268,7 @@ public partial class obj_item_paper_fluff_ruins_crashedship_captains_log : obj_i
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:49
     public obj_item_paper_fluff_ruins_crashedship_captains_log()
     {
-        name = "Captain's log entry";
+        name = Tt.obj_item_paper_fluff_ruins_crashedship_captains_log.Text;
         default_raw_text = "This has got to be the least interesting assignment ever. We are about halfway through the planets we've got to survey and most of them are lifeless rocks. That being said, this next planet seems promising. Fighting demons beats fighting boredom!";
     }
 }
@@ -1279,7 +1280,7 @@ public partial class obj_item_paper_fluff_ruins_crashedship_old_diary : obj_item
     // tg: code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:54
     public obj_item_paper_fluff_ruins_crashedship_old_diary()
     {
-        name = "Old Diary";
+        name = Tt.obj_item_paper_fluff_ruins_crashedship_old_diary.Text;
         default_raw_text = "DEAR DIARY: So we was on route to survey some magma planet, rumored to be home to literal demons, when our pilot done smashed the ship right into the biggest space rock he could find. Perhaps he took the hell planet talk too seriously. I was nappin' in the emergency supplies closet so I'm not wise to the details. I did peek out the door to see the whole engineering section gone. It ain't long until the lights in here sap all the power, and I think I can get to our teleporter room without bein' sucked out into space. If I don't make it, give my stuff to charity.";
     }
 }
@@ -1295,7 +1296,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_manifest : ob
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:3
     public obj_item_paper_fluff_ruins_dangerous_research_manifest()
     {
-        name = "ASRC Manifest";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_manifest.Text;
         default_raw_text = "<B>Alternate Sciences Research Center</B><BR><BR>Doctor Elias Valentin - Head Occultist<BR>Researcher Mike R. Smith - Chemist<BR>Researcher Jexa Armstrong - Esotericist<BR>Doctor Dreams-of-Beaches - Medical Assistant<BR>Doctor Whitner Jay Greyham - Surgeon<BR>Officer Brianna Simes - Outpost Protection Agent<BR>John Doe - Research Volunteer";
     }
 }
@@ -1307,7 +1308,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_head_occultis
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:7
     public obj_item_paper_fluff_ruins_dangerous_research_head_occultist_note()
     {
-        name = "Frantically Scrawled Note";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_head_occultist_note.Text;
         default_raw_text = "John's been speaking to me recently, so I had Greyham take his tongue.<BR> He was looking at me, so the Doctor took his eyes.<BR>He won't stop talking and staring. He just wants a few things, he says.<BR>All the research, so close to fruition, would it be wrong to let him finish the rune?";
     }
 }
@@ -1319,7 +1320,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_smith : obj_i
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:11
     public obj_item_paper_fluff_ruins_dangerous_research_smith()
     {
-        name = "A Traitor's Memo";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_smith.Text;
         default_raw_text = "The Syndicate is up to something strange here; they've hired these people, most totally unaware of their true employers.<BR>I've sent the collected data to Nanotrasen, and I'm going to try to disrupt the test tomorrow, allowing this to continue isn't right.<BR>They're keeping the patient semi-lucid, so some stims should wake him up.";
     }
 }
@@ -1331,7 +1332,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_beaches_journ
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:15
     public obj_item_paper_fluff_ruins_dangerous_research_beaches_journal_1()
     {
-        name = "Journal of Dreams-Of-Beaches - Day 1";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_beaches_journal_1.Text;
         default_raw_text = "Well, the food is greasy, there's one bathroom for six of us to share, and I think the Head Occultist is a little crazy, but I'm finally off Tizira!<BR> Not much of a believer in this occult nonsense, but the pay is good and aside from the boss, everyone is really friendly!<BR> Doctor Grey(Gray?)Ham will be my partner for keeping the patient safe.";
     }
 }
@@ -1343,7 +1344,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_beaches_journ
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:19
     public obj_item_paper_fluff_ruins_dangerous_research_beaches_journal_2()
     {
-        name = "Journal of Dreams-Of-Beaches - Day 33";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_beaches_journal_2.Text;
         default_raw_text = "Something odd is going on. John has been blinded and muted for a time now but he's still moving around in that central chamber, drawing something. Elias, Smith, and Whitner seem to have some idea about what's going on and won't answer my questions.<BR>I'm going to sneak into the lab tonight to get a look at those drawings.";
     }
 }
@@ -1355,7 +1356,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_beaches_journ
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:23
     public obj_item_paper_fluff_ruins_dangerous_research_beaches_journal_3()
     {
-        name = "Journal of Dreams-Of-Beaches - Day 52";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_beaches_journal_3.Text;
         default_raw_text = "Smith was in the chamber, gone in an instant.<BR> I don't know what happened to the doctor or Elias, I just heard flesh tearing and glass shattering.<BR> When my eyes opened, the room was painted in red and rust.<BR>Simes was there, but she just flashed away, all that was left was the gun.<BR>Armstrong grabbed me and we somehow made it out, boarded it up with the tables in the lobby.<BR>Took two of the suits, we'll send out a distress signal when we're out there.";
     }
 }
@@ -1367,7 +1368,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_armstrong_mem
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:27
     public obj_item_paper_fluff_ruins_dangerous_research_armstrong_memo_1()
     {
-        name = "Jexa Armstrong's Notes - Day 18";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_armstrong_memo_1.Text;
         default_raw_text = "I wasn't excited to hear that Interdyne would be sticking me on this rock, but this John Doe absolutely has me interested.<BR>He's the only other person I've met with a link to the Mansus, and theirs is <B>astoundingly</B> strong.<BR>Here I thought I was a freak of nature for being able to draw a few working runes. The subject is capable of achieving a perfect link to the Mansus, even <B>with</B> Elias ordering all of those surgeries.";
     }
 }
@@ -1379,7 +1380,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_armstrong_mem
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:31
     public obj_item_paper_fluff_ruins_dangerous_research_armstrong_memo_2()
     {
-        name = "Jexa Armstrong's Notes - Day 47";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_armstrong_memo_2.Text;
         default_raw_text = "Elias is going to get us all killed, I swear. The surgeries have been intensifying, he's pushing the subject WAY past what's safe.<BR>Greyham's a loyal mutt, Smith doesn't give a shit, and Beaches is a coward. Nobody else was going to tell the HO that fucking with the pineal gland was dangerous.<BR>Apparently, tests are now going faster but I'm also locked in my room for the next few days. He doesn't know what he's messing with.";
     }
 }
@@ -1391,7 +1392,7 @@ public partial class obj_item_paper_fluff_ruins_dangerous_research_armstrong_mem
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:35
     public obj_item_paper_fluff_ruins_dangerous_research_armstrong_memo_3()
     {
-        name = "Containment Memo - Safety";
+        name = Tt.obj_item_paper_fluff_ruins_dangerous_research_armstrong_memo_3.Text;
         default_raw_text = "<B>DO NOT:</B><BR>-Allow the subject out of their cell at any point without the HO's approval<BR>-Stay by the subject for extended periods of time. Dr Greyham and I have confirmed that long-term exposure can lead to headaches, anemia, and loss of sleep.<BR>-Forget to keep the patient's sedative supply constant. Ensure their IV drip (3:3:1 ratio of B Negative Blood, Saline, and Morphine) is topped up whenever they're not in a test.<BR><BR>Elias, the radio in the patient's room stays ON, and the toy stays in there. I know its not protocol but he starts crying if we remove them, and we all need to sleep.";
     }
 }
@@ -1407,7 +1408,7 @@ public partial class obj_item_paper_fluff_ruins_deepstorage_water_concern : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/deepstorage.dm:4
     public obj_item_paper_fluff_ruins_deepstorage_water_concern()
     {
-        name = "water concerns";
+        name = Tt.obj_item_paper_fluff_ruins_deepstorage_water_concern.Text;
         default_raw_text = "To whoever keeps it up with the long, hot showers: you're going on the next ice-mining trip. If you feel the need to use up all the damn water during your 'relaxation' time, you sure as hell are gonna work for all that water!";
     }
 }
@@ -1419,7 +1420,7 @@ public partial class obj_item_paper_fluff_ruins_deepstorage_hydro_notice : obj_i
     // tg: code/modules/mapfluff/ruins/spaceruin_code/deepstorage.dm:8
     public obj_item_paper_fluff_ruins_deepstorage_hydro_notice()
     {
-        name = "hydroponics notice";
+        name = Tt.obj_item_paper_fluff_ruins_deepstorage_hydro_notice.Text;
         default_raw_text = "Hydroponics is our life and blood here, if it dies then so do we. Keep the damn plants watered!";
     }
 }
@@ -1431,7 +1432,7 @@ public partial class obj_item_paper_fluff_ruins_deepstorage_recycling_notice : o
     // tg: code/modules/mapfluff/ruins/spaceruin_code/deepstorage.dm:12
     public obj_item_paper_fluff_ruins_deepstorage_recycling_notice()
     {
-        name = "recycling notice";
+        name = Tt.obj_item_paper_fluff_ruins_deepstorage_recycling_notice.Text;
         default_raw_text = "Please make sure to throw all excess waste into the crusher in the back! It's amazing what you can get out of what others consider 'garbage' if you run it through a giant crusher enough times.";
     }
 }
@@ -1443,7 +1444,7 @@ public partial class obj_item_paper_fluff_ruins_djstation : obj_item_paper_fluff
     // tg: code/modules/mapfluff/ruins/spaceruin_code/DJstation.dm:4
     public obj_item_paper_fluff_ruins_djstation()
     {
-        name = "paper - 'DJ Listening Outpost'";
+        name = Tt.obj_item_paper_fluff_ruins_djstation.Text;
         default_raw_text = "<B>Welcome new owner!</B><BR><BR>You have purchased the latest in listening equipment. The telecommunication setup we created is the best in listening to common and private radio frequencies. Here is a step by step guide to start listening in on those saucy radio channels:<br><ol><li>Equip yourself with a multitool</li><li>Use the multitool on the relay.</li><li>Turn it on. It has already been configured for you to listen on.</li></ol> Simple as that. Now to listen to the private channels, you'll have to configure the intercoms. They are located on the front desk. Here is a list of frequencies for you to listen on.<br><ul><li>145.9 - Common Channel</li><li>144.7 - Private AI Channel</li><li>135.9 - Security Channel</li><li>135.7 - Engineering Channel</li><li>135.5 - Medical Channel</li><li>135.3 - Command Channel</li><li>135.1 - Science Channel</li><li>134.9 - Service Channel</li><li>134.7 - Supply Channel</li>";
     }
 }
@@ -1455,7 +1456,7 @@ public partial class obj_item_paper_fluff_ruins_film_studio : obj_item_paper_flu
     // tg: code/modules/mapfluff/ruins/spaceruin_code/film_studio.dm:3
     public obj_item_paper_fluff_ruins_film_studio()
     {
-        name = "Make do with what you got";
+        name = Tt.obj_item_paper_fluff_ruins_film_studio.Text;
         default_raw_text = "Your boss here, corporate said something about this studio being unprofitable. you know what those penny-pinchers mean by now. Make do with what you got to raise up those viewership numbers! There's no other support i'm able to give you beside the new director I just sent ya, with you far out from the core regions and all. I hear a Nanotrasen station is setting up shop in the space sector though. Entertain them! that should get corporate to stop siphoning funds from us! - Boss";
     }
 }
@@ -1467,7 +1468,7 @@ public partial class obj_item_paper_fluff_ruins_film_studio_director_note : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/film_studio.dm:11
     public obj_item_paper_fluff_ruins_film_studio_director_note()
     {
-        name = "FUCK FUCK FUCK";
+        name = Tt.obj_item_paper_fluff_ruins_film_studio_director_note.Text;
         default_raw_text = "How the fuck am I supposed to write my magnum opus on such a shit budget!? This rust-bucket is nothing like that exec told me 'revolutionary state-of-the-art studio' my ass! fuck this. i'm out! New guy, you can do shitty remakes or reruns of popular shows all you want. those are too unsophisticated for a man of my caliber. - Mr. Reiza Nakim";
     }
 }
@@ -1479,7 +1480,7 @@ public partial class obj_item_paper_fluff_ruins_film_studio_layoff : obj_item_pa
     // tg: code/modules/mapfluff/ruins/spaceruin_code/film_studio.dm:18
     public obj_item_paper_fluff_ruins_film_studio_layoff()
     {
-        name = "HR Note to SPACE SECTOR 13 LOCAL TV";
+        name = Tt.obj_item_paper_fluff_ruins_film_studio_layoff.Text;
         default_raw_text = "Sophronia Broadcasting Inc. Regrets to inform you, our dearest employees. Due to an concerning quarterly end report, we decided to do some 'restructuring'. If you're reading this, you are lucky to be deemed as the BARE-MINIMUM EMPLOYEE, those who aren't have already been woken up from their cryosleep and shuttled to the nearest habitable planet. We hope for better outcomes from this decision.";
     }
 }
@@ -1495,7 +1496,7 @@ public partial class obj_item_paper_fluff_ruins_forgottenship_password
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60
     public obj_item_paper_fluff_ruins_forgottenship_password()
     {
-        name = "Old pamphlet";
+        name = Tt.obj_item_paper_fluff_ruins_forgottenship_password.Text;
     }
 }
 
@@ -1506,7 +1507,7 @@ public partial class obj_item_paper_fluff_ruins_forgottenship_powerissues : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:69
     public obj_item_paper_fluff_ruins_forgottenship_powerissues()
     {
-        name = "Power issues";
+        name = Tt.obj_item_paper_fluff_ruins_forgottenship_powerissues.Text;
         default_raw_text = "Welcome to battle cruiser SCSBC-12!<br>Our most advanced systems allow you to fly in space and never worry about power issues!<br>However, emergencies occur, and in case of power loss, <b>you must</b> enable emergency generator using uranium as fuel and enable turrets in bridge afterwards.<br><br><b>REMEMBER! CYBERSUN INDUSTRIES ARE NOT RESPONSIBLE FOR YOUR DEATH OR SHIP LOSS WHEN TURRETS ARE DISABLED!</b><br><br>Cyber Sun Industries (C) 2484.";
     }
 }
@@ -1518,7 +1519,7 @@ public partial class obj_item_paper_fluff_ruins_forgottenship_missionobj : obj_i
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:73
     public obj_item_paper_fluff_ruins_forgottenship_missionobj()
     {
-        name = "Mission objectives";
+        name = Tt.obj_item_paper_fluff_ruins_forgottenship_missionobj.Text;
         default_raw_text = "Greetings, operatives. You are assigned to SCSBC-12(Syndicate Cyber Sun Battle Cruiser 12) to protect our high-ranking officer while he is on his way to next outpost. While you are travelling, he is the captain of this ship and <b>you must</b> obey his orders.<br><br>Remember, disobeying high-ranking officer orders is a reason for termination.";
     }
 }
@@ -1534,7 +1535,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_warning : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:7
     public obj_item_paper_fluff_ruins_hauntedtradingpost_warning()
     {
-        name = "Last Warning";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_warning.Text;
         default_raw_text = "Next person who breaks a vending machine fucking around with those fucking toy guns gets fired on the spot. Try me. I am SICK of this shit.<BR><BR>Signed, Your Fucking Boss (Who Can Fucking Fire Your Ass)";
     }
 }
@@ -1546,7 +1547,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_warning_turre
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:11
     public obj_item_paper_fluff_ruins_hauntedtradingpost_warning_turrets()
     {
-        name = "Warning! Important! Read this!";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_warning_turrets.Text;
         default_raw_text = "Foam darts do not go in the defence turrets! Live ammo only!";
     }
 }
@@ -1558,7 +1559,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_brainstorming
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:15
     public obj_item_paper_fluff_ruins_hauntedtradingpost_brainstorming()
     {
-        name = "Notes";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_brainstorming.Text;
         default_raw_text = "Branding: Pizza In Your Pocket (check focus groups)<BR><BR>Tomato Mozzerella Basil<BR>etc<BR><BR>Spider 17-02667 Store 31-00314<BR><BR>18,000 approx BSD<BR><BR>common allergens - ?<BR><BR><BR>6127";
     }
 }
@@ -1603,7 +1604,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_rpgclub : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:28
     public obj_item_paper_fluff_ruins_hauntedtradingpost_rpgclub()
     {
-        name = "RPG Club";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_rpgclub.Text;
         default_raw_text = "RPG Club is every Thursday from 20:00 to 01:00 AM. Entry to the break room is strictly by invitation only during that period of time. <BR> <BR> We apologise for any inconvenience.";
     }
 }
@@ -1615,7 +1616,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_rpgrules : ob
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:32
     public obj_item_paper_fluff_ruins_hauntedtradingpost_rpgrules()
     {
-        name = "GM Notes";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_rpgrules.Text;
         default_raw_text = "Session 4 NPCS <BR> Shadow Warriors <BR> S  A  T  C  H <BR> 40 65 40 15 10 <BR><BR>Shadow Clan Underlord <BR> S  A  T  C  H <BR> 40 65 40 15 10 <BR>Note: Gets shadow magic.<BR><BR><BR>Dire Corgi <BR> S  A  T  C  H <BR> 60 25 65 25 12 <BR><BR>If they beat this let them roll on loot table 4 twice but if it's 65-70 or 15-30 make it magic boots instead.";
     }
 }
@@ -1627,7 +1628,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_curatorsnote 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:36
     public obj_item_paper_fluff_ruins_hauntedtradingpost_curatorsnote()
     {
-        name = "For Adventurers";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_curatorsnote.Text;
         default_raw_text = "The food court and the stalls are safe, everywhere else isn't. There's safes in the stalls and I didn't have a way to open them so if you can get whatever's inside, good for you. The employees area can be entered by tailing the bots, but security systems are active back there. I got shot by a turret taking a look, and when I stitched myself up and tried the other door I walked into a booby trap and nearly lost an arm.<BR><BR>If you're investigating this signal - BEWARE.<BR>For the record, I decided nothing in there's worth the risk. If you're braver than me, good luck.<BR>Signed, Curator P.";
     }
 }
@@ -1639,7 +1640,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_officememo : 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:40
     public obj_item_paper_fluff_ruins_hauntedtradingpost_officememo()
     {
-        name = "Memo";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_officememo.Text;
         default_raw_text = "The AI-Guided Defense System Will Stay Active Indefinitely To Protect Company Property. Please Ensure All Personal Items Are Removed From The Premises, As They Will Be Impossible To Recover If Forgotten. <BR><BR> Donk Co. Takes No Responsibility For Lost Personal Property Or Affects.";
     }
 }
@@ -1651,8 +1652,8 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_receipt : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:44
     public obj_item_paper_fluff_ruins_hauntedtradingpost_receipt()
     {
-        name = "Old Receipt";
-        desc = "A ratty old sales receipt printed on cheap thermal paper.";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_receipt.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_receipt__desc.Text;
         default_raw_text = "DONK CO OUTLET 6013<BR>YOUR SERVER TODAY WAS: COLM<BR><BR>2x DONKPOCKETPIZBOX    400<BR>1x CRYPTOGRAPHICSEQ    800<BR>2x CRYPTOGRAPHICTOY    200<BR>1x DONKPOCKETPLUSHY    120<BR><BR>TOTAL VALUE            1520<BR><BR>PAYMENT: CASH";
         icon_state = "paperslip";
     }
@@ -1687,8 +1688,8 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_nomodsuits : 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:56
     public obj_item_paper_fluff_ruins_hauntedtradingpost_nomodsuits()
     {
-        name = "Notice";
-        desc = "A bunch of words have been written on this slip of paper. Truly, this is the future.";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_nomodsuits.Text;
+        desc = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_nomodsuits__desc.Text;
         default_raw_text = "We are SOLD OUT of modsuits.";
         icon_state = "paperslip";
     }
@@ -1701,7 +1702,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_oldnote : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:62
     public obj_item_paper_fluff_ruins_hauntedtradingpost_oldnote()
     {
-        name = "Old Note";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_oldnote.Text;
         default_raw_text = "Remember to check all the ammo before it's fed into the turrets. If the wrong caliber is loaded, the turrets will malfunction.<BR>We use 9mm ammunition ONLY.";
     }
 }
@@ -1713,7 +1714,7 @@ public partial class obj_item_paper_fluff_ruins_hauntedtradingpost_oldnote_aiclu
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:66
     public obj_item_paper_fluff_ruins_hauntedtradingpost_oldnote_aiclue()
     {
-        name = "Old Handwritten Note";
+        name = Tt.obj_item_paper_fluff_ruins_hauntedtradingpost_oldnote_aiclue.Text;
         default_raw_text = "All the appliances are now hooked up to the AI. If there's any problems, report it to the Cybersun rep (Mr Satung).";
     }
 }
@@ -1725,7 +1726,7 @@ public partial class obj_item_paper_fluff_ruins_docslabnotes : obj_item_paper_fl
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:683
     public obj_item_paper_fluff_ruins_docslabnotes()
     {
-        name = "lab notebook page";
+        name = Tt.obj_item_paper_fluff_ruins_docslabnotes.Text;
         default_raw_text = "Laboratory Notebook<br>\n\tPROPERTY OF DOCTOR D. HILBERT<br>\n\tMay 10th, 2555<br>\n\tFinally, my new facility is complete, and not a moment too soon!<br>\n\tMy disagreements with Greenham have become too much to bear, so some time away from the campus will do me well. It's not like my students understand my work, anyway. Teaching never was my passion.<br>\n\tAnyway, I'm getting off track. It is quite amazing what a few million in grants will buy you. This station is state of the art, perfect for my studies.<br>\n\tSince the Zhang Incident of 2459, we have been quite aware of the properties of bluespace crystals. Their space-warping properties are well-documented, but poorly understood. However, I theorise that it may be possible to harness them in new ways.<br>\n\tTo this end, I've procured a small team of postdoctorate students from the institute to assist with my research. Some administrative help wouldn't go amiss, either- perhaps I should hire a secretary...<br>\n\t*Following this is a long series of pages detailing failures, grievances with the institute, and more scientific equations than anyone can reasonably chew through.*<br>\n\t<h4>Breakthrough<h4>\n\tJanuary 8th, 2557<br>\n\tMy theories have held up adequately. Today, we had our first successful test of the \"Hilbert Pocket\", as we've taken to calling it. By exploiting the ability of bluespace crystals to create a localised dilation in space, with precise application of force according to geometric calculus, we have successfully \"folded\" space into a pocket. We had Phil throw one of his analysers into it from across the room, and what we saw was incredible.<br>\n\tA pocket of infinite space, within a finite area. Simply revolutionary!<br>\n\tI've set the postdocs to paper writing while I work out the specifics. The technology is successful, but we have no way to harness it. Unless...<br>\n\t*Many more pages dedicated to equations, engineering drawings, and ramblings continue. Hilbert clearly loves the sight of his own handwriting.*<br>\n\t<h4>A New Device<h4>\n\tSeptember 21st, 2557<br>\n\tWe've submitted the first draft of the paper on Hilbert Pockets to the journals. Now, I suppose, we wait.<br>\n\tIn the meantime, I've taken to assembling the first prototype of the device. By exploiting the pocket's ability to create an infinite region of space within a finite area, I've made... well, I suppose it could be called a \"Pocket Dimension\". Within, I've created a nifty system that recursively produces subspace rooms, spatially linking them to any of the infinite points on the pocket's surface. Fiona says it's akin to a hotel, and I'm inclined to agree.<br>\n\tHilbert's Hotel. I like the sound of that.<br>";
     }
 }
@@ -1741,7 +1742,7 @@ public partial class obj_item_paper_fluff_ruins_interdyne_reception : obj_item_p
     // tg: code/modules/mapfluff/ruins/spaceruin_code/interdyne.dm:3
     public obj_item_paper_fluff_ruins_interdyne_reception()
     {
-        name = "Interdyne reception note";
+        name = Tt.obj_item_paper_fluff_ruins_interdyne_reception.Text;
         default_raw_text = "Welcome to your new life in the spinward frontier employee! As you may already know some of our current clients require products that don't exactly fall in line with current TerraGov regulations. As such you and many other of our best and bravest will continue our great work far from any prying eyes. Please remember that any and all mention of frontier work to non-employees will result in the immediate termination of your contracts.";
     }
 }
@@ -1753,7 +1754,7 @@ public partial class obj_item_paper_fluff_ruins_interdyne_note_1 : obj_item_pape
     // tg: code/modules/mapfluff/ruins/spaceruin_code/interdyne.dm:7
     public obj_item_paper_fluff_ruins_interdyne_note_1()
     {
-        name = "The first note";
+        name = Tt.obj_item_paper_fluff_ruins_interdyne_note_1.Text;
         default_raw_text = "Just got a new order in from headquarters today, sounds like Cybersun are twisting their arms to speed up the production of that new combat drug. Those damn execs don't know how hard it is to test dubious chemicals light years away from home.";
     }
 }
@@ -1765,7 +1766,7 @@ public partial class obj_item_paper_fluff_ruins_interdyne_note_2 : obj_item_pape
     // tg: code/modules/mapfluff/ruins/spaceruin_code/interdyne.dm:11
     public obj_item_paper_fluff_ruins_interdyne_note_2()
     {
-        name = "The second note";
+        name = Tt.obj_item_paper_fluff_ruins_interdyne_note_2.Text;
         default_raw_text = "Another failure, subject's heart exploded in record time. And it looks like our deadline's been shifted forward AGAIN, so we're gonna need to try something new if we're expected to show results. Micheal says some plasma samples are coming in soon, though I have my doubts that'll be of any use";
     }
 }
@@ -1777,7 +1778,7 @@ public partial class obj_item_paper_fluff_ruins_interdyne_note_3 : obj_item_pape
     // tg: code/modules/mapfluff/ruins/spaceruin_code/interdyne.dm:15
     public obj_item_paper_fluff_ruins_interdyne_note_3()
     {
-        name = "The third note";
+        name = Tt.obj_item_paper_fluff_ruins_interdyne_note_3.Text;
         default_raw_text = "Something strange came in the last delivery, as expected one of the crates contained a store of plasma for us to make use of. But there was some kind of fungus growing on the edge of some of it. Before anyone could take a sample Jacob touched it with his bare hands, he's been getting steadily worse for wear for about a day now. Whatever this stuff is, its not safe...but it could be something to distract the higher ups with.";
     }
 }
@@ -1789,7 +1790,7 @@ public partial class obj_item_paper_fluff_ruins_interdyne_note_4 : obj_item_pape
     // tg: code/modules/mapfluff/ruins/spaceruin_code/interdyne.dm:19
     public obj_item_paper_fluff_ruins_interdyne_note_4()
     {
-        name = "The fourth note";
+        name = Tt.obj_item_paper_fluff_ruins_interdyne_note_4.Text;
         default_raw_text = "I was wrong. So, so wrong...Jacob succumbed to the fungal infection. And before we could contact headquarters to retrieve his body he rose up and bit two others like out of some kind of zombie movie. We're all barricaded in different rooms now but I don't know how long we can last with him out there...the others have started screaming and i've assumed the worst. I need to destroy the sample but Jacob is blocking the way to the vault, if anyone reads this. Inside the vault is a vial labeled R0-M3-ROL, destroy it. This can't be allowed to escape here...";
     }
 }
@@ -1801,7 +1802,7 @@ public partial class obj_item_paper_fluff_ruins_interdyne_note_5 : obj_item_pape
     // tg: code/modules/mapfluff/ruins/spaceruin_code/interdyne.dm:23
     public obj_item_paper_fluff_ruins_interdyne_note_5()
     {
-        name = "The final note";
+        name = Tt.obj_item_paper_fluff_ruins_interdyne_note_5.Text;
         default_raw_text = "Sorry to dissapoint, but the sample's already ours. Don't worry, we'll put it to good use -The Tiger Cooperative";
     }
 }
@@ -1813,7 +1814,7 @@ public partial class obj_item_paper_fluff_ruins_interdyne_pizza_note : obj_item_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/interdyne.dm:27
     public obj_item_paper_fluff_ruins_interdyne_pizza_note()
     {
-        name = "God dammit Gary";
+        name = Tt.obj_item_paper_fluff_ruins_interdyne_pizza_note.Text;
         default_raw_text = "This is the last time i'm gonna tell you this Gary, stop hogging all the pizza for yourself. Do you have any idea how expensive it is to ship those things out here? Keep it up and your rations are gonna be nothing but sugar pills for the next month.";
     }
 }
@@ -1840,7 +1841,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_march :
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:8
     public obj_item_paper_fluff_ruins_listeningstation_reports_march()
     {
-        name = "march report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_march.Text;
         default_raw_text = "Accepted new assignment from liaison at MI13. Mission: Report on all Nanotrasen activities in this sector.\n\t<br> Secondary Mission is to ensure survival of the person in the sleeper. This should not be hard, I have had personal experience with\n\t<br> this model of sleeper, and I know it to be of good quality.\n\t";
     }
 }
@@ -1852,7 +1853,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_april :
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:15
     public obj_item_paper_fluff_ruins_listeningstation_reports_april()
     {
-        name = "april report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_april.Text;
         default_raw_text = "A good start to the operation: intercepted Nanotrasen military communications. A convoy is scheduled to transfer nuclear warheads to a new military base.\n\t<br> This is as good a chance as any to get our hands on some heavy weaponry, I suggest we take it.\n\t<br> As far as base work goes, I have begun a refurnishing of the base using the supplies I received during my shipment. It takes the mind off for whenever the station goes... \"dark\".\n\t<br>\n\t<br> I suppose I shall await further commands.\n\t";
     }
 }
@@ -1864,7 +1865,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_may : o
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:24
     public obj_item_paper_fluff_ruins_listeningstation_reports_may()
     {
-        name = "may report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_may.Text;
         default_raw_text = "Nothing of real interest to report this month. I have intercepted faint transmissions from what appears to be some sort of pirate radio station. They do not appear to be relevant to my assignment.\n\t<br> Using my connections, I was able to procure some signs and posters from Nanotrasen ships. I have a bundle of markers, so I spent today \"disguising\" the asteroid. Sloppy work, but I think it fits well.\n\t<br> It's a nice base, this. I have certainly served in worse conditions.\n\t<br> I have not heard anything about the mission on the new military base. I will press the matter later today.\n\t";
     }
 }
@@ -1876,7 +1877,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_june : 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:32
     public obj_item_paper_fluff_ruins_listeningstation_reports_june()
     {
-        name = "june report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_june.Text;
         default_raw_text = "Nanotrasen communications have been noticeably less frequent recently.  The pirate radio station I found last month has been transmitting pro-Nanotrasen propaganda. I will continue to monitor it.\n\t<br> While I pressed the matter on looting the nuclear warheads, they advised me that it was \"above my paygrade\". However, I slipped a bug I had lying around the satellite into the pockets of one of my\n\t<br> superiors into the coat pocket. They were saying it was useless without some sort of authentication device.\n\t<br>\n\t<br> It's not like anyone but me reads these, why else should I talk about my base upkeep? Today: the \"lobby\".\n";
     }
 }
@@ -1888,7 +1889,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_july : 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:42
     public obj_item_paper_fluff_ruins_listeningstation_reports_july()
     {
-        name = "july report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_july.Text;
         default_raw_text = "Hey, old guy got a transfer, and I was next in line. I'll show them how we do it over at the Gorlex Marauders! Let's monitor some stuff. This will be fun.\n\t<br> It seems \"old guy\" did some upkeep around the base, and I will admit: it's nice. The lobby is shoddy for some reason. Not sure why that is.\n\t<br> I read some of the older reports, and it seems like interesting stuff. No idea where June is. Ah well, maybe he got out in May?\n\t<br> Odd sleeper, the frost covered it up. They were telling me about this on the way here, that it's meant to be a replacement to ensure \"seamless\" operation of this base. Okay?\n\t<br> I have enough supplies to last me until November, and then I get picked up. Let's get this money!\n\t";
     }
 }
@@ -1900,7 +1901,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_august 
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:52
     public obj_item_paper_fluff_ruins_listeningstation_reports_august()
     {
-        name = "august report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_august.Text;
         default_raw_text = "holy shit i am so bored. does this even matter? i'm stranded here. they said they'd come for me after a few months and i have plenty of stores. i tried listening to station stuff... but-\n\t<br> ugh. i caught some chatter about some sort of disk, but i think it was cross-ference with ourselves? some gas station jingle came on, some feedback from... not even sure what that is\n\t<br> the \"old guy\" did a good job around this base. it's not finished in the lobby, but everything else is nice.\n\t<br> they expressly told me to <i>never</i> leave this post, but i think \"old guy\" didn't listen for putting up those signs. i did a lap around with a spacewalk, that was fun.\n\t<br> i'll stay tuned.\n\t";
     }
 }
@@ -1912,7 +1913,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_septemb
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:61
     public obj_item_paper_fluff_ruins_listeningstation_reports_september()
     {
-        name = "september report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_september.Text;
         default_raw_text = "i'm... not doing good. i'm doing so bad. the sleeper is still there. my friend died in a sleeper malfunction. it overheated.\n\t<br> i don't want to unplug it, i don't want to wake them up. i don't go in the bedroom anymore, i have a small cot in the lobby area. i'm lonely.\n\t<br> blowing myself up is out of the question. it'll kill them too. i've killed many people in my life, but i think ending another that way\n\t<br> will probably send me to hell. if hell is anything like this, i'd rather try and salvage as much as i can before i pass. death awaits us all.\n\t<br>\n\t<br> i'm not even going to send this report off i just need to write. i've written a lot, but i burn it all. one a month stays.\n\t<br> walks are the only thing that help. i breathe and breathe in those until the oxygen runs out. it makes me feel alive, when every part of me is dead.\n\t";
     }
 }
@@ -1924,7 +1925,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_october
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:73
     public obj_item_paper_fluff_ruins_listeningstation_reports_october()
     {
-        name = "october report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_october.Text;
         default_raw_text = "i am so fucking stupid. i ran out of tank oxygen, so i tried to jerry rig one of the auxiliary pressure tanks abroad the station to feed an eva tank.\n\t<br> as i have just learned, that was very stupid. the oxygen was below zero degrees, and it sprayed right into my open eyes. i can make out blobs of shapes and colors, but not much more.\n\t<br> i still know how to touch-type on this machine, it's second-nature to me. with the amount of painkillers i've used, my liver is also failing. i've had mood swings from the painkillers\n\t<br> so i've destroyed a lot of this base with my rage. it's unsustainable. there is not enough money in the world to keep me here any longer.\n\t<br> i've kept all of these reports on my person, the amount of times i've re-read them trying to think of \"better\" times gave it certain crinkles...\n\t<br> i know june from september from august just based on the wrinkles alone. i can't read them, but i know them more than i know myself these days.\n\t<br>\n\t<br> my only concern is the person in the sleeper. i'm not going to bother them with anything. if i woke them up, maybe i wouldn't be blind and i would be happy. i couldn't see that.\n\t<br> i fear they'll go insane reading these, so i'll make something up for november. i'll lie, effortfully lie. scatter the others, and this one. if you happen upon this note, i'm sorry. i ruined it for you.\n\t<br>\n\t<br> as soon as i find where i dropped my keycard, i'm going to use one last emergency oxygen tank, and float. if i am gunned for being a deserter, so be it. if i am shot by terragov or nanotrasen, so be it.\n\t<br> even if the pickup should come in a matter of weeks, i literally can not live with myself. a future in where i live in is completely unfeasible.\n\t<br> i will die among the stars.\n\t";
     }
 }
@@ -1936,7 +1937,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_reports_novembe
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:91
     public obj_item_paper_fluff_ruins_listeningstation_reports_november()
     {
-        name = "november report";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_reports_november.Text;
         default_raw_text = "Hey, hey, what's up loser! It's me, your predecessor! I had a radical stint here, and you will too! There's not much supplies left, but I'm certain you'll manage by the time the re-supply ship comes back!\n\t<br> I've made so much fucking dough just sitting on this ship and writing up reports, the content doesn't even matter! That's why I chose to use this one to shit on you! Look at your goofy face!\n\t<br> Got a bit of frostbite on your widdle-diddle face? Ha, ha ha, ha ha ha. Anyways, you've probably only got a month left, while I toughed it all out! I even left this place in a shitty condition\n\t<br> because I hated you so much! Fuck you! I'm off spending all of my dough, while you have to pick up the slack of my job! Anyways, don't get too bored now!\n\t<br>\n\t<br> - Your \"Friend\" - Anderson\n\t<br>\n\t<br> P.S. GORLEX ROOLZ - \"SAIBASAN\" DROOLZ.\n\t";
     }
 }
@@ -1948,7 +1949,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_receipt : obj_i
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:105
     public obj_item_paper_fluff_ruins_listeningstation_receipt()
     {
-        name = "receipt";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_receipt.Text;
         default_raw_text = "1 x Stechkin pistol - 600 cr<br>1 x silencer - 200 cr<br>shipping charge - 4360 cr<br>total - 5160 cr";
     }
 }
@@ -1960,7 +1961,7 @@ public partial class obj_item_paper_fluff_ruins_listeningstation_briefing : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/listeningstation.dm:109
     public obj_item_paper_fluff_ruins_listeningstation_briefing()
     {
-        name = "mission briefing";
+        name = Tt.obj_item_paper_fluff_ruins_listeningstation_briefing.Text;
         default_raw_text = "<b>Mission Details</b>:\n\t<br>\n\t<br>You have been assigned to a newly constructed listening post constructed within an asteroid in Nanotrasen space to monitor their plasma mining operations.\n\t<br>Accurate intel is crucial to the success of our operatives onboard, do not fail us.\n\t<br>\n\t<br>You may view intelligence reports from your predecessors in the filing cabinet in your office.\n\t";
     }
 }
@@ -1976,7 +1977,7 @@ public partial class obj_item_paper_fluff_ruins_meateor_letter : obj_item_paper_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:6
     public obj_item_paper_fluff_ruins_meateor_letter()
     {
-        name = "letter";
+        name = Tt.obj_item_paper_fluff_ruins_meateor_letter.Text;
         default_raw_text = "We offer our sincerest congratulations, to be chosen to take this journey is an honour and privilege afforded to few.\n\t<br> While you are walking in the footsteps of the divine, don't forget about the rest of us back at the farm!\n\t<br> <This letter has been signed by 15 people.>";
     }
 }
@@ -1992,7 +1993,7 @@ public partial class obj_item_paper_fluff_ruins_spacehotel_notice : obj_item_pap
     // tg: code/modules/mapfluff/ruins/spaceruin_code/spacehotel.dm:5
     public obj_item_paper_fluff_ruins_spacehotel_notice()
     {
-        name = "!NOTICE!";
+        name = Tt.obj_item_paper_fluff_ruins_spacehotel_notice.Text;
         default_raw_text = "<bold>!NOTICE!</bold><br><br><center>We are expecting arriving guests soon from a nearby station! Stay sharp and make sure guests enjoy their time spent here. Don't think you can sneak off while they're here, either.</center>";
     }
 }
@@ -2008,7 +2009,7 @@ public partial class obj_item_paper_fluff_ruins_the_outlet_amos_note : obj_item_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:3
     public obj_item_paper_fluff_ruins_the_outlet_amos_note()
     {
-        name = "a Formal complaint from Amos Rodriguez";
+        name = Tt.obj_item_paper_fluff_ruins_the_outlet_amos_note.Text;
         default_raw_text = "Ugh, if i Have to put up with any more stupid bullshit here i am going to lose my mind.<BR> Calebs been riding my ass about not treating customers with due respect and i couldn't give less of a shit honestly, for fucks sakes every time a customer needs to go to the bathroom i have to give them my ID card because the authentication was done by Caleb himself the dumb bastard.<BR><BR> If that wasn't enough i always get complaints from customers about how they keep hearing scratching on the walls while they're doing their business, and i thought caleb was the only crazy asshole around here!<BR><BR> I think i'm going to put in my two weeks notice here soon, i just can't handle this place anymore.";
     }
 }
@@ -2020,7 +2021,7 @@ public partial class obj_item_paper_fluff_ruins_the_outlet_warning_notice : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:7
     public obj_item_paper_fluff_ruins_the_outlet_warning_notice()
     {
-        name = "Warning to the cashiers";
+        name = Tt.obj_item_paper_fluff_ruins_the_outlet_warning_notice.Text;
         default_raw_text = "it has come to my attention that some people cannot keep their hands where they should be, and have been trying to enter the merchandise storage room.<BR> The Merchandise storage room is off limits for a reason, and no its not because we have a horde of treasure from a long lost civilization, or because me and my wife are actually aliens sent to your asteroid colonies to harvest your organs.<BR> we keep all of our organic fabrics and materials at a consistent temperature to ensure their quality for when we hand craft the costumes and outfits we sell, and we can't run the risk of ever, and i mean EVER, having them exposed to the atmospherics outside of their contained room.<BR> This will serve as the one and final warning, if you are caught trying to enter the merchandise storage from here on out, we will fire you on the spot, and call the authorities to have them process you for breaking and entering.";
     }
 }
@@ -2032,7 +2033,7 @@ public partial class obj_item_paper_fluff_ruins_the_outlet_tanners_steps : obj_i
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:11
     public obj_item_paper_fluff_ruins_the_outlet_tanners_steps()
     {
-        name = "Formula for the perfect Leather";
+        name = Tt.obj_item_paper_fluff_ruins_the_outlet_tanners_steps.Text;
         default_raw_text = "After years of extensive research, i've finally perfected my method of dissection in order to achieve the highest quality of leather possible.<BR> Premium Quality, No ripples, No spotting, No discoloration, perfect every time.<BR> i'm jotting this down now so i don't forget later, so heres the steps as it follows: <BR><BR> First things first, make sure your subject cannot resist, either sedate them fully or sever the muscles in their calves and wrists. This step is very important, Sedation produces a less quality product but is usually easier to work around. If you're in a hurry use sedation, otherwise just sever the muscles, as its produces a much better product overall.<BR><BR> now that the subject has been pacified by your method of choice for today take your scalpel and follow the markers on the following sketches:<BR><BR>*The notes section is full of Complex diagrams and sketches of surgical procedures and their differences in the steps taken between lizards and humans. the paper smells faintly of formaldehyde and rot.*";
     }
 }
@@ -2049,7 +2050,7 @@ public partial class obj_item_paper_fluff_ruins_thederelict_equipment : obj_item
     public obj_item_paper_fluff_ruins_thederelict_equipment()
     {
         default_raw_text = "If the equipment breaks there should be enough spare parts in our engineering storage near the north east solar array.";
-        name = "Equipment Inventory";
+        name = Tt.obj_item_paper_fluff_ruins_thederelict_equipment.Text;
     }
 }
 
@@ -2060,7 +2061,7 @@ public partial class obj_item_paper_fluff_ruins_thederelict_syndie_mission : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:10
     public obj_item_paper_fluff_ruins_thederelict_syndie_mission()
     {
-        name = "Mission Objectives";
+        name = Tt.obj_item_paper_fluff_ruins_thederelict_syndie_mission.Text;
         default_raw_text = "The Syndicate have cunningly disguised a Syndicate Uplink as your PDA. Simply enter the code \"678 Bravo\" into the ringtone select to unlock its hidden features. <br><br><b>Objective #1</b>. Kill the God damn AI in a fire blast that it rocks the station. <b>Success!</b>  <br><b>Objective #2</b>. Escape alive. <b>Failed.</b>";
     }
 }
@@ -2072,7 +2073,7 @@ public partial class obj_item_paper_fluff_ruins_thederelict_nukie_objectives : o
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:14
     public obj_item_paper_fluff_ruins_thederelict_nukie_objectives()
     {
-        name = "Objectives of a Nuclear Operative";
+        name = Tt.obj_item_paper_fluff_ruins_thederelict_nukie_objectives.Text;
         default_raw_text = "<b>Objective #1</b>: Destroy the station with a nuclear device.";
     }
 }
@@ -2084,7 +2085,7 @@ public partial class obj_item_paper_fluff_ruins_thederelict_vaultraider : obj_it
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:23
     public obj_item_paper_fluff_ruins_thederelict_vaultraider()
     {
-        name = "Vault Raider Objectives";
+        name = Tt.obj_item_paper_fluff_ruins_thederelict_vaultraider.Text;
         default_raw_text = "<b>Objectives #1</b>: Find out what is hidden in Kosmicheskaya Stantsiya 13s Vault";
     }
 }
@@ -2100,7 +2101,7 @@ public partial class obj_item_paper_fluff_ruins_tram_syndicate_initiation : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/tramsyndicateoutpost.dm:4
     public obj_item_paper_fluff_ruins_tram_syndicate_initiation()
     {
-        name = "Initiation Paperwork";
+        name = Tt.obj_item_paper_fluff_ruins_tram_syndicate_initiation.Text;
         default_raw_text = "<h1>Congratulations, Agent <i>INSERT NAME HERE</i>!</h1>\n\tYou have been assigned reconnaissance duty among the orbiting rocks of Indecipheres! Since this location was previously scouted as a potential build site for a Nanotrasen facility, one of our benefactors has taken the opportunity to pre-emptively construct a listening outpost! You have been tasked with monitoring the potential future crew and logging all events onboard. If you are a Nanotrasen employee who has stumbled upon this outpost before it could be properly established: <b>IGNORE THIS PAPER</b>.";
     }
 }
@@ -2112,7 +2113,7 @@ public partial class obj_item_paper_fluff_ruins_tram_syndicate_blueprints : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/tramsyndicateoutpost.dm:9
     public obj_item_paper_fluff_ruins_tram_syndicate_blueprints()
     {
-        name = "Station Layout";
+        name = Tt.obj_item_paper_fluff_ruins_tram_syndicate_blueprints.Text;
         icon = Dm.resource("icons/obj/scrolls.dmi");
         icon_state = "blueprints";
         inhand_icon_state = "blueprints";
@@ -2132,7 +2133,7 @@ public partial class obj_item_paper_fluff_ruins_waystation_menu : obj_item_paper
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:3
     public obj_item_paper_fluff_ruins_waystation_menu()
     {
-        name = "This week's food menu";
+        name = Tt.obj_item_paper_fluff_ruins_waystation_menu.Text;
         default_raw_text = "Here is what Corporate sent us for this week, The usual.<BR><BR><B>Monday</B> - Pizza and Mac & Cheese<BR><B>Tuesday</B> - Space Carp Sashimi & Sushi<BR><B>ednesday</B> - Garlic-and-oil nizaya & Khinkali<BR><B>Thursday</B> - QM's birthday, Cake and a bunch of Pastries<BR><B>Frida</B>y - Fish & Chips<BR><BR>Plus whatever kind of booze and food that the techies manage to \"accidentally\" steal from the crates (This is a reminder) -Cook";
     }
 }
@@ -2144,7 +2145,7 @@ public partial class obj_item_paper_fluff_ruins_waystation_toilet : obj_item_pap
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:7
     public obj_item_paper_fluff_ruins_waystation_toilet()
     {
-        name = "REMINDER!!";
+        name = Tt.obj_item_paper_fluff_ruins_waystation_toilet.Text;
         default_raw_text = "I already told you fucks verbally but none of you listened, Flush the goddamn toilet after you use it!<BR>I'm the only guy that cleans things around here and you need to appreciate it! -Grey";
     }
 }
@@ -2156,7 +2157,7 @@ public partial class obj_item_paper_fluff_ruins_waystation_sop : obj_item_paper_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:12
     public obj_item_paper_fluff_ruins_waystation_sop()
     {
-        name = "S.O.P Reminder";
+        name = Tt.obj_item_paper_fluff_ruins_waystation_sop.Text;
         default_raw_text = "Quick reminder for the new SOP guidelines.<BR>Please remember to haul all security-locked crates and other high-value items into secure storage. I don't care if you steal from the other crates, those paperwork is on you. Just don't steal anything that would get all of us in trouble, alright?";
     }
 }
@@ -2168,7 +2169,7 @@ public partial class obj_item_paper_fluff_ruins_waystation_memo : obj_item_paper
     // tg: code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:16
     public obj_item_paper_fluff_ruins_waystation_memo()
     {
-        name = "Memo";
+        name = Tt.obj_item_paper_fluff_ruins_waystation_memo.Text;
         default_raw_text = "Please keep the documents from the malfunctioning shuttle safe until someone picks it up. We really shouldn't have this kind of stuff on us.";
     }
 }
@@ -2188,7 +2189,7 @@ public partial class obj_item_paper_fluff_ruins_whiteship_cere_cargo_vent : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/whiteship.dm:6
     public obj_item_paper_fluff_ruins_whiteship_cere_cargo_vent()
     {
-        name = "note";
+        name = Tt.obj_item_paper_fluff_ruins_whiteship_cere_cargo_vent.Text;
         default_raw_text = "Remember to depressurise the cargo bay BEFORE opening it into space. On a related note, inform the crew while you are doing so to avoid venting the crew quarters or bar.";
     }
 }
@@ -2200,7 +2201,7 @@ public partial class obj_item_paper_fluff_ruins_whiteship_cere_comical_foreshado
     // tg: code/modules/mapfluff/ruins/spaceruin_code/whiteship.dm:10
     public obj_item_paper_fluff_ruins_whiteship_cere_comical_foreshadowing()
     {
-        name = "journal entry";
+        name = Tt.obj_item_paper_fluff_ruins_whiteship_cere_comical_foreshadowing.Text;
         default_raw_text = "These salvage operations are going to get us killed at some point. I swear it.";
     }
 }
@@ -2212,7 +2213,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation : obj_item_paper_fluf
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:4
     public obj_item_paper_fluff_ruins_oldstation()
     {
-        name = "Cryo Awakening Report";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation.Text;
         default_raw_text = "Catastrophic damage sustained to station. Powernet exhausted to reawaken crew.<br><br> Immediate Objectives: <ol> <li>Activate emergency power generator.</li> <li>Lift station lockdown on the bridge.</li> <li>Locate the 'Damage Report' on the bridge for a detailed situation report.</li> </ol>";
     }
 }
@@ -2224,7 +2225,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_damagereport : obj_it
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:14
     public obj_item_paper_fluff_ruins_oldstation_damagereport()
     {
-        name = "Damage Report";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_damagereport.Text;
         default_raw_text = "<h2>WARNING</h2> <ul> <li>Shields down. Space Carp invasion imminent.</li> <li>Unknown force has overtaken AI satellite and occupying Delta Station. Intent unknown. Species unknown. Numbers unknown.</li> </ul> <h2>Status</h2> <ol> <li><b>Alpha Station</b> - Destroyed.</li> <li><b>Beta Station</b> - Catastrophic Damage. Medical, destroyed. Atmospherics and Engine Core, partially destroyed.</li> <li><b>Charlie Station</b> - Multiple asteroid impacts, no loss in air pressure.</li> <li><b>Delta Station</b> - Intact.</li> </ol> <h2>Recommended Actions</h2> <ol> <li>Locate arms at Charlie Station Security.</li> <li>Move at a sufficient distance from the windows to avoid encounters with Space Carp.</li> <li>Reestablish station powernet via Charlie Station Engineering solar array.</li> <li>Restore life support systems: atmospherics, artificial gravity, hydroponics.</li> <li>Avoid Delta Station until arrival of Nanotrasen Special Response Team.</li> </ol>";
     }
 }
@@ -2236,7 +2237,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_protosuit : obj_item_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:37
     public obj_item_paper_fluff_ruins_oldstation_protosuit()
     {
-        name = "B01-MOD modular suit Report";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_protosuit.Text;
         default_raw_text = "<b>*Prototype MODsuit*</b><br><br>This is a prototype powered exoskeleton, a design not seen in hundreds of years, the first post-void war era modular suit to ever be safely utilized by an operator. This ancient clunker is still functional, though it's missing several modern-day luxuries from updated Nakamura Engineering designs. Primarily, the suit's myoelectric suit layer is entirely non-existant, and the servos do very little to help distribute the weight evenly across the wearer's body, making it slow and bulky to move in. Additionally, the armor plating never finished production aside from the shoulders, forearms, and helmet; making it useless against direct attacks. The internal heads-up display is rendered entirely in monochromatic cyan, leaving the user unable to see long distances. However, the way the helmet retracts is pretty cool.";
     }
 }
@@ -2248,7 +2249,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_protohealth : obj_ite
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:48
     public obj_item_paper_fluff_ruins_oldstation_protohealth()
     {
-        name = "Health Analyzer Report";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_protohealth.Text;
         default_raw_text = "<b>*Health Analyzer*</b><br><br>The portable Health Analyzer is essentially a handheld variant of a health analyzer. Years of research have concluded with this device which is capable of diagnosing even the most critical, obscure or technical injuries any humanoid entity is suffering in an easy to understand format that even a non-trained health professional can understand.<br><br>The health analyzer is expected to go into full production as standard issue medical kit.";
     }
 }
@@ -2260,7 +2261,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_protogun : obj_item_p
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:54
     public obj_item_paper_fluff_ruins_oldstation_protogun()
     {
-        name = "K14 Energy Gun Report";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_protogun.Text;
         default_raw_text = "<b>*K14-Multiphase Energy Gun*</b><br><br>The K14 Prototype Energy Gun is the first Energy Rifle that has been successfully been able to not only hold a larger ammo charge than other gun models, but is capable of swapping between different energy projectile types on command with no incidents.<br><br>The weapon still suffers several drawbacks, its alternative, non laser fire mode, can only fire one round before exhausting the energy cell, the weapon also remains prohibitively expensive, nonetheless NT Market Research fully believe this weapon will form the backbone of our Energy weapon catalogue.<br><br>The K14 is expected to undergo revision to fix the ammo issues, the K15 is expected to replace the 'stun' setting with a 'disable' setting in an attempt to bypass the ammo issues.";
     }
 }
@@ -2272,7 +2273,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_protosupermatter : ob
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:65
     public obj_item_paper_fluff_ruins_oldstation_protosupermatter()
     {
-        name = "Supermatter Crystal Generator";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_protosupermatter.Text;
         default_raw_text = "<b>*Supermatter Crystal Shard*</b><br><br>Modern power generation typically comes in two forms, a Fusion Generator or a Fission Generator. Fusion provides the best space to power ratio, and is typically seen on military or high security ships and stations, however Fission reactors require the usage of expensive and rare materials in its construction. Fission generators are massive and bulky, and require a large reserve of uranium to power, however they are extremely cheap to operate and need little maintenance once \noperational.<br><br>The Supermatter aims to alter this, a functional Supermatter is essentially a gas producer that generates far more radiation than Fusion or Fission generators can ever hope to produce. ";
     }
 }
@@ -2284,7 +2285,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_protoinv : obj_item_p
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:72
     public obj_item_paper_fluff_ruins_oldstation_protoinv()
     {
-        name = "Laboratory Inventory";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_protoinv.Text;
         default_raw_text = "<b>*Inventory*</b><br><br>(1)Prototype MODsuit<br><br>(1)Health Analyser<br><br>(1)Prototype Energy Gun<br><br>(1)Supermatter Crystal Shard<br><br><b>DO NOT REMOVE WITHOUT THE CAPTAIN AND RESEARCH DIRECTOR'S AUTHORISATION</b>";
     }
 }
@@ -2296,7 +2297,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_generator_manual : ob
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:77
     public obj_item_paper_fluff_ruins_oldstation_generator_manual()
     {
-        name = "S.U.P.E.R.P.A.C.M.A.N.-type portable generator manual";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_generator_manual.Text;
         default_raw_text = "Wrench down the generator on top of a wire node connected to either a SMES input terminal or the power grid.";
     }
 }
@@ -2308,7 +2309,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_protosleep : obj_item
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:81
     public obj_item_paper_fluff_ruins_oldstation_protosleep()
     {
-        name = "Prototype Delivery";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_protosleep.Text;
         default_raw_text = "<b>*Prototype Sleeper*</b><br><br>We have delivered the lastest in medical technology to the medical bay: circuitry for a new prototype sleeper. Looks like it didn't come with the parts to actually build it figures. Get engineering on this.";
     }
 }
@@ -2320,7 +2321,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_survivor_note : obj_i
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:85
     public obj_item_paper_fluff_ruins_oldstation_survivor_note()
     {
-        name = "To those who find this";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_survivor_note.Text;
         default_raw_text = "I was on a mission of an exploration drone reclamation, when I lost the signal. I've had just enough pressure to make it back to the station.... But this is really bad... <br><br> Beta looks like a smashed tin can, and Alpha is gone completely. I didn't manage to find anyone except those sleeping beauties and something I don't even know how to explain. The blood and gore is everywhere, those things took out the entire R&D. They're hissing and crawling behind the maintenance hatch that I welded off to not let them in.<br><br> I had a proximity sensor with me, so I donated my left cybernetic arm to make this little fella. One of janitor's bucket served as a perfect casing for him. <br><br> Here I thought that I'll die of malnutrition, when I started feeling the symptoms of hypercapnia. I will turn you off to save the battery. It's time for both us to sleep, little guy.<br><br> If you're reading this, I'm probably dead. I've opened Ramboo's maintenance pannel with my ID. Please let him help to clean up my remains...";
     }
 }
@@ -2332,7 +2333,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_biolab_note_molly : o
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:94
     public obj_item_paper_fluff_ruins_oldstation_biolab_note_molly()
     {
-        name = "Diary note - Molly";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_biolab_note_molly.Text;
         default_raw_text = "It has been several months since our Molly passed away. She was our most valuable crew member, especially compared to that prick that happily threw a party to make sure `that beef won't go to waste`...<br><br> Oh, how I miss her warm milk...<br><br>I've put Molly's biopsy in the fridge and almost completed the solution.<br><br> Next steps:<ul><li>Pour the broth to the growing vat (beaker nearby)</li><li>Add one dropper of the solution</li><li>Add Molly's biopsy to the vat</li></ul> Just need to make sure to use the correct bottle this time... I'll even mark it as <b>\"Solution for Molly\"</b>, or I tend to mix things up... <br>I can already feel the endorphin release from hugging her again.<br><br> If everything goes well, I will try out those slimes the papers praising as the future of science. They say that the cell lines may be found on anything moldy and rotting, and these small blobs have crazy mutation potential when properly fed.";
     }
 }
@@ -2344,7 +2345,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_biolab_note_emergency
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:102
     public obj_item_paper_fluff_ruins_oldstation_biolab_note_emergency()
     {
-        name = "Diary note - Emergency";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_biolab_note_emergency.Text;
         default_raw_text = "OH GOD, the station is still creaking from a heavy impact in the port direction. The power is down, coms not responding, the air supply pipe depressurized and I can feel the artificial gravity weakening. The whole department is running around in panic. I'll just pray that engineers won't let the engine delaminate.<br><br> ...And the alien spawn have broken out of the containment area due to the impact and slipped into the vent.<br><br> I have a bad feeling about this, but I doubt that now is the right time to make guys hunt for what they call my \"pet cockroach\"... And RD is scary...";
     }
 }
@@ -2356,7 +2357,7 @@ public partial class obj_item_paper_fluff_ruins_oldstation_apc_note : obj_item_p
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_fluff.dm:108
     public obj_item_paper_fluff_ruins_oldstation_apc_note()
     {
-        name = "DO NOT TOUCH!";
+        name = Tt.obj_item_paper_fluff_ruins_oldstation_apc_note.Text;
         default_raw_text = "This is a spare pre-charged APC battery for emergencies ONLY. DO NOT use it for stun prods, Bob.<br><br> Note: Use crowbar to remove the APC cover and take out the malfunctioning battery.";
     }
 }
@@ -2368,7 +2369,7 @@ public partial class obj_item_paper_fluff_shoe_factory_osha : obj_item_paper_flu
     // tg: code/modules/mapfluff/ruins/shoe_factory.dm:41
     public obj_item_paper_fluff_shoe_factory_osha()
     {
-        name = "Space OSHA Inspection Notice";
+        name = Tt.obj_item_paper_fluff_shoe_factory_osha.Text;
         default_raw_text = "\n\t\t<center><b>NANOTRASEN OCCUPATIONAL SAFETY AND HAZARD ADMINISTRATION</b><br>\n\t\t<i>Form 77-B: Mandatory Facility Closure Order</i></center><br>\n\t\t<hr>\n\t\t<b>Facility:</b> Cobbleton & Sons Shoe Manufacturing, Ltd.<br>\n\t\t<b>Inspector:</b> H. Bootsworth, Senior Field Auditor<br>\n\t\t<b>Date of Inspection:</b> ██/██/25██<br>\n\t\t<b>Outcome:</b> <font color='red'><b>IMMEDIATE CLOSURE ORDERED</b></font><br>\n\t\t<hr>\n\t\t<b>Summary of Violations:</b><br>\n\t\t<br>\n\t\tFollowing a routine workplace safety audit, the following CRITICAL violations\n\t\twere observed on the factory floor:<br>\n\t\t<br>\n\t\t1. Multiple pairs of finished footwear were found to exhibit anomalous and\n\t\thazardous properties inconsistent with standard shoe behavior. Products were\n\t\tobserved (REDACTED), emitting unlicensed energy signatures, and in one case\n\t\tactively resisting removal from the test subject's feet.<br>\n\t\t<br>\n\t\t2. ZERO quality assurance records were found on-site. When asked about QA\n\t\tprocedures, the floor manager gestured vaguely at a clown and said\n\t\t\"he tries them on sometimes.\"<br>\n\t\t<br>\n\t\t3. The manufacturing line lacks any form of anomalous material handling\n\t\tprotocols despite the finished product clearly being outside baseline\n\t\tsafety parameters.<br>\n\t\t<br>\n\t\t<b>Closing Remarks:</b><br>\n\t\t<br>\n\t\tI have been a Safety Auditor for 15 years across 3 sectors. I have shut down\n\t\tplasma refineries. I have cited singularity engine rooms. I have written\n\t\tviolations for clown cars exceeding maximum occupancy by a factor of eleven.<br>\n\t\t<br>\n\t\tI have never seen shoes do the things these shoes do.<br>\n\t\t<br>\n\t\tThis facility is to remain sealed until such time as a full anomalous item\n\t\treview board can assess the product line. Any remaining inventory is\n\t\tNOT to be removed from the premises.<br>\n\t\t<br>\n\t\t<i>(Addendum: if anyone from Corporate is reading this - no, you cannot\n\t\tsell these. I don't care how much the profit margin is. Stop asking.)</i><br>\n\t\t<hr>\n\t\t<i>This notice is the property of Space OSHA. Removal or defacement of this\n\t\tnotice is punishable under Nanotrasen Workplace Safety Code § 4.77.2</i>\n\t";
     }
 }
@@ -2380,8 +2381,8 @@ public partial class obj_item_paper_fluff_shoe_factory_closure : obj_item_paper_
     // tg: code/modules/mapfluff/ruins/shoe_factory.dm:89
     public obj_item_paper_fluff_shoe_factory_closure()
     {
-        name = "NOTICE OF CLOSURE";
-        desc = "An official-looking document bearing the Space OSHA seal. Someone has drawn a tiny angry face on the corner.";
+        name = Tt.obj_item_paper_fluff_shoe_factory_closure.Text;
+        desc = Tt.obj_item_paper_fluff_shoe_factory_closure__desc.Text;
         default_raw_text = "<center><b>SPACE OCCUPATIONAL SAFETY & HAZARDS ADMINISTRATION</b></center>\n<center><b>OFFICIAL NOTICE OF FACILITY CLOSURE</b></center>\n<hr>\n<b>Facility:</b> Unnamed Bootwear Manufactory, Sector (REDACTED)<br>\n<b>Inspecting Officer:</b> Senior Agent Greaves, Division VII<br>\n<b>Status:</b> <b>PERMANENTLY CLOSED</b>, pending owner's response (owner has not responded in 14 standard months).<br>\n<hr>\n\nTo whom it may concern,<br><br>\n\nFollowing a routine compliance audit, this facility has been found in gross violation of no fewer than <i>thirty-two</i> distinct Space OSHA regulations. A full list is appended in Annex B. For the purposes of this summary notice, the most egregious are reproduced below:<br><br>\n\n<b>1.</b> Complete absence of any functioning Quality Assurance pipeline. Upon questioning, the foreman claimed the previous QA officer \"left in a hurry\" through an unpatched hole in the ceiling. The hole has been independently verified. The QA officer has not.<br><br>\n\n<b>2.</b> Production of footwear containing <i>undeclared active components</i>. This office has recovered several finished units displaying behavior wildly inconsistent with what a reasonable being would call \"a shoe.\" The proprietor insists these are \"premium features\" for \"the discerning adventurer.\" This office insists they are lawsuits.<br><br>\n\n<b>3.</b> Failure to properly label hazardous stock. If you are reading this notice, and you are standing in the facility, and you are considering putting on a pair of the shoes on the floor: <b>please do not.</b> Or do. We are no longer liable either way.<br><br>\n\n<b>4.</b> No fire exits. No fire extinguishers. Considerable amounts of flammable leather. We don't even know where to start.<br><br>\n\nBy the authority vested in this office, all operations are to cease immediately. Any remaining inventory is the property of the Crown and/or whoever gets here first.<br><br>\n\nStay safe out there.<br><br>\n\n— <i>Sr. Agent Greaves, Space OSHA</i><br>\n<i>\"If it looks unsafe, it probably is. If it looks safe, it probably still is.\"</i>";
     }
 }
@@ -2397,7 +2398,7 @@ public partial class obj_item_paper_fluff_museum_noend : obj_item_paper_fluff_mu
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:128
     public obj_item_paper_fluff_museum_noend()
     {
-        name = "scrambled note";
+        name = Tt.obj_item_paper_fluff_museum_noend.Text;
         default_raw_text = "this place,\n\t<br>god whose idea was to build a museum in the void in the middle of god knows where there is no reason we should have done this\n\t<br>and those mannequins why do they stare back where the fuck did you get these from\n\t<br>how would we even get visitors here\n\t<br>sometimes i can catch them moving\n\t<br>\n\t<br>we should have never come here";
     }
 }
@@ -2409,7 +2410,7 @@ public partial class obj_item_paper_fluff_museum_chefs_ultimatum : obj_item_pape
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:138
     public obj_item_paper_fluff_museum_chefs_ultimatum()
     {
-        name = "old note";
+        name = Tt.obj_item_paper_fluff_museum_chefs_ultimatum.Text;
         default_raw_text = "I messed it up big times.\n\t<br>I broke the button and now I'm stuck.\n\t<br>Anyway, I don't have the key on me. I flushed it down.\n\t<br>Hell knows where it's now, shit's like all linked together here.";
     }
 }
@@ -2421,7 +2422,7 @@ public partial class obj_item_paper_fluff_museum_numbers_on_walls : obj_item_pap
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:145
     public obj_item_paper_fluff_museum_numbers_on_walls()
     {
-        name = "reprimanding note";
+        name = Tt.obj_item_paper_fluff_museum_numbers_on_walls.Text;
         default_raw_text = "Please refraim from writing the pass all over the place. I know you've the memory of a goldfish, but, like, just put it on a piece of paper, no?";
     }
 }
@@ -2433,8 +2434,8 @@ public partial class obj_item_paper_fluff_genpop_instructions : obj_item_paper_f
     // tg: code/modules/mapping/map_specific_code/Tramstation.dm:5
     public obj_item_paper_fluff_genpop_instructions()
     {
-        name = "Genpop - Inmate Processing and You";
-        desc = "A nicely folded paper explaining how to use the Genpop locker and brigging system.";
+        name = Tt.obj_item_paper_fluff_genpop_instructions.Text;
+        desc = Tt.obj_item_paper_fluff_genpop_instructions__desc.Text;
         default_raw_text = "\n<center><b>INSTRUCTIONAL GUIDE TO PROCESSING NEW INMATES</center>\n</b> <br>\n\n<br> To process inmates through this genpop system, please see the below described lists to proper processing procedures:\n<br> 1. Swipe new prisoner ID on a genpop locker to link them together. Store the inmate's equipment in this locker.\n<br> 2. Swipe your ID on the prisoner ID and assign a time for their sentencing. Attach ID to inmate.\n<br> 3. Process inmate through the labeled security gate, either willingly or by force. This will activate the timer on their card and start their sentencing.\n<br> 4. Once their sentence is over, their ID will allow them to pass through the gate once again and they will be able to freely collect their belongings.\n<br> 5. Escort the newly ex-inmate out through the front brig doors back out into the station.\n\t";
     }
 }
@@ -2446,7 +2447,7 @@ public partial class obj_item_paper_fluff_sop : obj_item_paper_fluff
     // tg: code/modules/paperwork/paper_premade.dm:6
     public obj_item_paper_fluff_sop()
     {
-        name = "paper- 'Standard Operating Procedure'";
+        name = Tt.obj_item_paper_fluff_sop.Text;
         default_raw_text = "Alert Levels:\n\t<br>Blue- Emergency\n\t&emsp;1. Caused by fire\n\t&emsp;2. Caused by manual interaction\n\t<br>&emsp;Action:\n\t&emsp;&emsp;Close all fire doors. These can only be opened by resetting the alarm.\n\t<br>Red- Ejection/Self-Destruct\n\t&emsp;1. Caused by module operating computer.\n\t<br>&emsp;Action:\n\t&emsp;&emsp;After the specified time, the module will eject completely.\n\t<br>Engine Maintenance Instructions:\n\t&emsp;Shut off ignition systems:\n\t&emsp;Activate internal power\n\t&emsp;Activate orbital balance matrix\n\t&emsp;Remove volatile liquids from area\n\t&emsp;Wear a fire suit\n\t<br>&emsp;After\n\t&emsp;&emsp;Decontaminate\n\t&emsp;&emsp;Visit medical examiner\n\t<br>Toxin Laboratory Procedure:\n\t&emsp;Wear a gas mask regardless\n\t&emsp;Get an oxygen tank\n\t&emsp;Activate internal atmosphere\n\t<br>&emsp;After\n\t&emsp;&emsp;Decontaminate\n\t&emsp;&emsp;Visit medical examiner\n\t<br>Disaster Procedure:\n\t<br>&emsp;Fire:\n\t&emsp;&emsp;Activate sector fire alarm\n\t&emsp;&emsp;Move to a safe area\n\t&emsp;&emsp;Get a fire suit\n\t<br>&emsp;&emsp;After:\n\t&emsp;&emsp;&emsp;Assess Damage\n\t&emsp;&emsp;&emsp;Repair damages\n\t&emsp;&emsp;&emsp;If needed, Evacuate\n\t<br>&emsp;Meteor Shower:\n\t&emsp;&emsp;Activate fire alarm\n\t&emsp;&emsp;Move to the back of ship\n\t<br>&emsp;&emsp;After:\n\t&emsp;&emsp;&emsp;Repair damage\n\t&emsp;&emsp;&emsp;If needed, Evacuate\n\t<br>&emsp;Accidental Reentry:\n\t&emsp;&emsp;Activate fire alarms in front of ship\n\t&emsp;&emsp;Move volatile matter to a fireproof area\n\t&emsp;&emsp;Get a fire suit\n\t&emsp;&emsp;Stay secure until an emergency ship arrives\n\t<br>&emsp;&emsp;If ship does not arrive-\n\t&emsp;&emsp;&emsp;Evacuate to a nearby safe area\n\t";
     }
 }
@@ -2481,7 +2482,7 @@ public partial class obj_item_paper_fluff_spaceruins_lizardsgas_memorandum : obj
     // tg: code/modules/paperwork/paper_premade.dm:473
     public obj_item_paper_fluff_spaceruins_lizardsgas_memorandum()
     {
-        name = "A Memorandum";
+        name = Tt.obj_item_paper_fluff_spaceruins_lizardsgas_memorandum.Text;
         default_raw_text = "To all employees:\n\t<br> Hey there, it's me, Josh. You know who I am, I hired you! Anyways, you're probably wondering why this gas station is themed after lizards. I just think they're pretty neat! I wish I was a lizard.\n\t<br>\n\t<br> Anywho, it's also called \"The Lizard's Gas\" for another reason... <i> weeeeeeeeeeeeeeeeeeeeeeeeeeed. </i> Yeah, I got a buddy who's a fucking wizard with growing weed.\n\t<br>\n\t<br> Anyways, I thought that when I bought this fuckin' joint (ha ha get it weed), that I should probably sell, y'know, <i> gas? </i> Get it? Gas. Like weed. God, I love weed so much.\n\t<br>\n\t<br> Back to my point, feel free to sling some of this weed on the side. I don't know what jurisdiction we're in, but it's fine. I know it's fine. I probably wouldn't care. Weed.\n\t<br>\n\t<br> Yep, all of my weed is in this box. Enjoy! I'm going to go home and hit a gram of my THC (that's like, concentrated weed) Pen (for weed). I'll be back, and those hemp ropes I tied should stay...\n\t<br>\n\t<br> Make sure you turn that SMES off before you leave! It needs to be on for everything to function, but there's only so much charge left and I can't afford a new one!\n\t<br>\n\t<br> Best of luck!\n\t<br> Josh.";
     }
 }
@@ -2493,9 +2494,9 @@ public partial class obj_item_paper_fluff_operative : obj_item_paper_fluff
     // tg: code/modules/paperwork/paper_premade.dm:493
     public obj_item_paper_fluff_operative()
     {
-        name = "ATTENTION: How to prevent your untimely demise.";
+        name = Tt.obj_item_paper_fluff_operative.Text;
         color = "#b94030";
-        desc = "Seems important. That's why it's red.";
+        desc = Tt.obj_item_paper_fluff_operative__desc.Text;
         default_raw_text = "\nGreetings operative.\n\n<br>As you may be aware, since your financial backers do not wish to provide our collective enemies access to any trace of you or your physical form, we've had to augment\nyou with an explosive located in the base of your neck: a microbomb implant. This implant activates a blood-based explosive the moment your heart stops beating, destroying all\nevidence of your physical body and brain, eradicating you permanently so those freaks at Nanotrasen can't interrogate your brain. Or worse, clone you and mindwipe you.\nWe much prefer you free to die red than a slave to the corporation. I'm sure you agree. <B><i>Right, comrade?</i></B>\n<br>\n<br>Now, don't fret. While this is beneficial for our needs, we understand that operatives sometimes would prefer themselves to be able to have more\nprecise control over their own total oblivion. This is why our microbomb implants come equipped with a few useful features.\n<br>\n<br><B>Firstly, the bombs autodetonation is neutralized by atropine</B>. So, if you have atropine in your system when your heart stops beating, your implant does not automatically detonate.\nThis is why you are equipped with an atropine autoinjector. If you see a fellow operative fall, immediately inject them with the autoinjector before they expire. If you're lucky,\nyou'll potentially be able to recover their body for revival. Atropine also just so happens to be an incredibly powerful stablizer, so maybe use it before you fall. You might just\nbe able to save yourself for a few seconds and keep fighting.\n<br>\n<br><B>Secondly, the bomb can be activated posthumously</B>. There is a small onboard, low-level AI built into the microbomb. Based on a series of arbitrary factors, the bomb can still be activated\ndespite the presence of atropine by releasing a failsafe vial of monkey blood (notoriously volatile), the timing of which is determined by the onboard AI.\n<br>The only factor is whether or not, and forgive me for what I'm about to write, your 'animating spirit' still resides within your body to guide the AI and activate the bomb manually.\n<br>Please, do not ask your fellow operatives what this means.\n<br>\n<br>They'll probably say something absurd like <B>'your ghost needs to still be in your body to use the microbomb'</B>. That's stupid, do not listen to these ridiculous assertions. It is likely Nanotrasen propaganda.\n<br>\n<br>Ghosts are not real. Necromancy is <B>bullshit</B>.\n<br>\n<br>Anyway, best of luck on your mission, operative.\n\t";
     }
 }
@@ -2511,7 +2512,7 @@ public partial class obj_item_paper_guides_quantumpad : obj_item_paper_guides
     // tg: code/game/machinery/quantum_pad.dm:195
     public obj_item_paper_guides_quantumpad()
     {
-        name = "Quantum Pad For Dummies";
+        name = Tt.obj_item_paper_guides_quantumpad.Text;
         default_raw_text = "<center><b>Dummies Guide To Quantum Pads</b></center><br><br><center>Do you hate the concept of having to use your legs, let alone <i>walk</i> to places? Well, with the Quantum Pad (tm), never again will the fear of cardio keep you from going places!<br><br><c><b>How to set up your Quantum Pad(tm)</b></center><br><br>1.Unscrew the Quantum Pad(tm) you wish to link.<br>2. Use your multi-tool to cache the buffer of the Quantum Pad(tm) you wish to link.<br>3. Apply the multi-tool to the secondary Quantum Pad(tm) you wish to link to the first Quantum Pad(tm)<br><br><center>If you followed these instructions carefully, your Quantum Pad(tm) should now be properly linked together for near-instant movement across the station! Bear in mind that this is technically a one-way teleport, so you'll need to do the same process with the secondary pad to the first one if you wish to travel between both.</center>";
     }
 }
@@ -2523,7 +2524,7 @@ public partial class obj_item_paper_guides_recycler : obj_item_paper_guides
     // tg: code/game/machinery/recycler.dm:303
     public obj_item_paper_guides_recycler()
     {
-        name = "paper - 'garbage duty instructions'";
+        name = Tt.obj_item_paper_guides_recycler.Text;
         default_raw_text = "<h2>New Assignment</h2> You have been assigned to collect garbage from trash bins, located around the station. The crewmembers will put their trash into it and you will collect said trash.<br><br>There is a recycling machine near your closet, inside maintenance; use it to recycle the trash for a small chance to get useful minerals. Then, deliver these minerals to cargo or engineering. You are our last hope for a clean station. Do not screw this up!";
     }
 }
@@ -2535,7 +2536,7 @@ public partial class obj_item_paper_guides_knucklebone : obj_item_paper_guides
     // tg: code/game/objects/items/dice.dm:176
     public obj_item_paper_guides_knucklebone()
     {
-        name = "knucklebones rules";
+        name = Tt.obj_item_paper_guides_knucklebone.Text;
         default_raw_text = "How to play knucklebones<br><ul><li>Make two 3x3 grids right next to each other using anything you can find to mark the ground. I like using the bartenders hologram projector.</li><li>Take turns rolling the dice and moving the dice into one of the three rows on your 3x3 grid.</li><li>Your goal is to get the most points by putting die of the same number in the same row.</li><li>If you have two of the same die in the same row, you will add them together and then times the sum by two. Then add that to the rest of the die.</li><li>If you have three of the same die in the same row, you will do the same thing but times it by three.</li><li>But if your opponent places a die across from one of your rows, you must remove all die that are the same number.</li><li>For example, if you have two 5's and a 2 in a row and your opponent places a 5 in the same row you must remove the two 5's from that row.</li><li>Note that you do not multiply the die if they are in the same collum. Only if they are in the same row.</li><li>If you find it hard to tell whether it multiplies up and down or left and right, base it off the position of your opponents 3x3.</li><li>If their rows line up with your rows, those rows are the rows that will multiply your die</li><li>The game ends when one person fills up their 3x3. The other person does not get to roll the rest of their die.</li><li>The winner is decided by who gets the most points</li><li>Have fun!</li></ul>";
     }
 }
@@ -2584,7 +2585,7 @@ public partial class obj_item_paper_guides_antag_abductor
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:284
     public obj_item_paper_guides_antag_abductor()
     {
-        name = "Dissection Guide";
+        name = Tt.obj_item_paper_guides_antag_abductor.Text;
         icon_state = "alienpaper_words";
         show_written_words = 0;
         default_raw_text = "<b>Dissection for Dummies</b><br>\n\n<br>\n1.Acquire fresh specimen.<br>\n2.Put the specimen on operating table.<br>\n3.Apply surgical drapes, preparing for experimental organ manipulation.<br>\n4.Apply scalpel to specimen's torso.<br>\n5.Retract skin of specimen's torso with a retractor.<br>\n6.Clamp bleeders on specimen's torso with a hemostat.<br>\n7.Remove the subject's heart with a hemostat.<br>\n8.Insert replacement gland (Retrieve one from gland storage).<br>\n9.Consider dressing the specimen back to not disturb the habitat. <br>\n10.Put the specimen in the experiment machinery.<br>\n11.Choose one of the machine options. The target will be analyzed and teleported to the selected drop-off point.<br>\n12.You will receive one supply credit, and the subject will be counted towards your quota.<br>\n<br>\nCongratulations! You are now trained for invasive xenobiology research!<br>\n<br>\nAddendum for more exotic biomechanical specimens:<br>\n1.Acquire less conventional surgical instruments from your collaborator.<br>\n2.Apply surgical drapes, preparing for hardware manipulation.<br>\n3.Use screwdriver to unscrew specimen's shell.<br>\n4.Open hatch with your hands.<br>\n5.Use wrench to unwrench bolts of specimen's torso.<br>\n6.Use multitool to prepare the mechanical parts for removal.<br>\n7.Remove circulatory mechanism with hemostat.<br>\n8.Insert replacement gland (Retrieve one from gland storage).<br>\n9.Use wrench to secure bolts again.<br>\n10.Use screwdriver to resecure specimen's shell.<br>\nReturn to step 11 of normal process.";
@@ -2606,7 +2607,7 @@ public partial class obj_item_paper_guides_jobs_medical_morgue : obj_item_paper_
     // tg: code/game/objects/structures/morgue.dm:7
     public obj_item_paper_guides_jobs_medical_morgue()
     {
-        name = "morgue memo";
+        name = Tt.obj_item_paper_guides_jobs_medical_morgue.Text;
         default_raw_text = "<font size='2'>Since this station's medbay never seems to fail to be staffed by the mindless monkeys meant for genetics experiments, I'm leaving a reminder here for anyone handling the pile of cadavers the quacks are sure to leave.</font><BR><BR><font size='4'><font color=red>Red lights mean there's a plain ol' dead body inside.</font><BR><BR><font color=orange>Yellow lights mean there's non-body objects inside.</font><BR><font size='2'>Probably stuff pried off a corpse someone grabbed, or if you're lucky it's stashed booze.</font><BR><BR><font color=green>Green lights mean the morgue system detects the body may be able to be brought back to life.</font></font><BR><font size='2'>I don't know how that works, but keep it away from the kitchen and go yell at the coroner.</font><BR><BR>- CentCom medical inspector";
     }
 }
@@ -2622,7 +2623,7 @@ public partial class obj_item_paper_guides_jobs_atmos_hypertorus : obj_item_pape
     // tg: code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:389
     public obj_item_paper_guides_jobs_atmos_hypertorus()
     {
-        name = "paper- 'Quick guide to safe handling of the HFR'";
+        name = Tt.obj_item_paper_guides_jobs_atmos_hypertorus.Text;
         default_raw_text = "<B>How to safely(TM) operate the Hypertorus</B><BR>-Build the machine as it\ufffds shown in the main guide.<BR>-Make a 50/50 gasmix of tritium and hydrogen totalling around 2000 moles.<BR>-Start the machine, fill up the cooling loop with plasma/hypernoblium and use space or freezers to cool it.<BR>-Connect the fuel mix into the fuel injector port, allow only 1000 moles into the machine to ease the kickstart of the reaction<BR>-Set the Heat conductor to 500 when starting the reaction, reset it to 100 when power level is higher than 1<BR>-In the event of a meltdown, set the heat conductor to max and set the current damper to max. Set the fuel injection to min. If the heat output doesn\ufffdt go negative, try changing the magnetic costrictors untill heat output goes negative. Make the cooling stronger, put high heat capacity gases inside the moderator (hypernoblium will help dealing with the problem)<BR><BR><B>Warnings:</B><BR>-You cannot dismantle the machine if the power level is over 0<BR>-You cannot power of the machine if the power level is over 0<BR>-You cannot dispose of waste gases if power level is over 5<BR>-You cannot remove gases from the fusion mix if they are not helium and antinoblium<BR>-Hypernoblium will decrease the power of the mix by a lot<BR>-Antinoblium will INCREASE the power of the mix by a lot more<BR>-High heat capacity gases are harder to heat/cool<BR>-Low heat capacity gases are easier to heat/cool<BR>-The machine consumes 50 KW per power level, reaching 350 KW at power level 6 so prepare the SM accordingly<BR>-In case of a power shortage, the fusion reaction will CONTINUE but the cooling will STOP<BR><BR>The writer of the quick guide will not be held responsible for misuses and meltdown caused by the use of the guide, use more advanced guides to understando how the various gases will act as moderators.";
     }
 }
@@ -2634,7 +2635,7 @@ public partial class obj_item_paper_guides_jobs_atmos_turbine : obj_item_paper_g
     // tg: code/modules/power/turbine/turbine.dm:688
     public obj_item_paper_guides_jobs_atmos_turbine()
     {
-        name = "paper- 'Quick guide on the new and improved turbine!'";
+        name = Tt.obj_item_paper_guides_jobs_atmos_turbine.Text;
         default_raw_text = "<B>How to operate the turbine</B><BR>-The new turbine is not much different from the old one, just put gases in the chamber, light them up and activate the machine from the nearby computer.-There is a new parameter that's visible within the turbine computer's UI, damage. The turbine will be damaged when the heat gets too high, according to the tiers of the parts used. Make sure it doesn't get too hot!<BR>-You can avoid the turbine critically failing by upgrading the parts of the machine, but not with stock parts as you might be used to. There are 3 all-new parts, one for each section of the turbine.<BR>-These items are: the compressor part, the rotor part and the stator part. All of them can be printed in any engi lathes (both proto and auto).<BR>-There are 4 tiers for these items, only the first tier can be printed. The next tier of each part can be made by using various materials on the part (clicking with the material in hand, on the part). The material required to reach the next tier is stated in the part's examine text, try shift clicking it!<BR>-Each tier increases the efficiency (more power), the max reachable RPM, and the max temperature that the machine can process without taking damage (up to fusion temperatures at the last tier!).<BR>-A word of warning, the machine is very inefficient in its gas consumption and many unburnt gases will pass through. If you want to be cheap you can either pre-burn the gases or add a filtering system to collect the unburnt gases and reuse them.";
     }
 }
@@ -2646,7 +2647,7 @@ public partial class obj_item_paper_guides_jobs_hydroponics : obj_item_paper_gui
     // tg: code/modules/paperwork/paper_premade.dm:75
     public obj_item_paper_guides_jobs_hydroponics()
     {
-        name = "paper- 'Greetings from Billy Bob'";
+        name = Tt.obj_item_paper_guides_jobs_hydroponics.Text;
         default_raw_text = "<B>Hey fellow botanist!</B>\n\t<br>I didn't trust the station folk so I left\n\ta couple of weeks ago. But here's some\n\tinstructions on how to operate things here.\n\tYou can grow plants and each iteration they become\n\tstronger, more potent and have better yield, if you\n\tknow which ones to pick. Use your botanist's analyzer\n\tfor that. You can turn harvested plants into seeds\n\tat the seed extractor, and replant them for better stuff!\n\tSometimes if the weed level gets high in the tray\n\tmutations into different mushroom or weed species have\n\tbeen witnessed. On the rare occasion even weeds mutate!\n\t<br>Either way, have fun!\n\t<br>Best regards,\n\tBilly Bob Johnson.\n\t<br>PS.\n\tHere's a few tips:\n\tIn nettles, potency = damage\n\tIn amanitas, potency = deadliness + side effects\n\tIn Liberty caps, potency = drug power + effects\n\tIn chilies, potency = heat\n\t<B>Nutrients keep mushrooms alive!</B>\n\t<B>Water keeps weeds such as nettles alive!</B>\n\t<B>All other plants need both.</B>";
     }
 }
@@ -2658,7 +2659,7 @@ public partial class obj_item_paper_guides_jobs_holopad_hydro : obj_item_paper_g
     // tg: code/modules/paperwork/paper_premade.dm:102
     public obj_item_paper_guides_jobs_holopad_hydro()
     {
-        name = "paper- 'Holopad Notice'";
+        name = Tt.obj_item_paper_guides_jobs_holopad_hydro.Text;
         default_raw_text = "<B>Can't get any botanists at the table? Have you tried using the damn holopad?</B><BR>\n<BR>\nStep onto the pad, and interface with it<BR>\nthen make your dang ol' call!<BR>\n<BR>\nYou want to call \"Hydroponics\" to reach them.";
     }
 }
@@ -2674,7 +2675,7 @@ public partial class obj_item_paper_guides_jobs_engineering_bsa : obj_item_paper
     // tg: code/modules/paperwork/paper_premade.dm:106
     public obj_item_paper_guides_jobs_engineering_bsa()
     {
-        name = "Bluespace Artillery (BSA) Assembly Instructions";
+        name = Tt.obj_item_paper_guides_jobs_engineering_bsa.Text;
         default_raw_text = "<b>Below is a quick guide on setting up your new Bluespace Artillery Cannon.</b>\n\t<br>\n\tFeaturing the newest in Nanotrasen technology, the Bluespace Artillery Cannon is your surefire ticket to complete and total threat elimination.\n\t<br>\n\t<h1>1. Acquire necessary resources.</h1>\n\t* Bluespace Artillery Bore\n\t* Bluespace Artillery Fusor\n\t* Bluespace Artillery Generator\n\t* Bluespace Artillery Controls\n\t* 26 cable pieces\n\t* 20 iron\n\t* 20 bluespace crystals (or artificial)\n\t* 5 quadratic capacitors\n\t* 5 femto servos\n\t* 2 glass sheets\n\t<h1>2. Find suitable location</h1>\n\tThe BSA has a steep power requirement and functions best when it is on its own APC; keep other items in the room to a minimum. Ensure the BSA is placed at the edge of the station, so that it won't shoot through another portion of the station..  Make sure the room isn't easily accessible by someone who shouldn't be there.\n\t<h1>3. Construction</h1>\n\t1. Build three machine frames.\n\t2. Determine the desired direction you want your artillery to face.\n\t3. Leave five spaces in front, three behind.  The artillery cannon finishes itself after the assemblies are aligned.\n\t4. Place the machine frames in a horizontal line.\n\t5. Wrench the three machine frames in place.\n\t6. Install wires in the three machine frames.\n\t7. Install the bore in the front machine frame. This is your barrel.\n\t8. Install the fusor in the center machine frame.\n\t9. Install the generator in the back machine frame.\n\t10. Examine the three machines and see what else they need, you can use a screwdriver to finish the assembly when parts are installed.\n\t11. Construct a computer terminal in the same room as the BSA assembly, make sure they draw power from the same APC or ask the Chief Engineer to check the blueprints for you.\n\t12. Use a screwdriver to fasten the board, install wires and two glass sheets, use screwdriver again to turn on.\n\t13. Use a multitool and interact with the generator, then the fusor.\n\t14. Use a multitool again to interact with the bore, then the fusor.\n\t15. Use the console to finalize construction. If the console doesn't display any error messages, a faint green hologram will indicate the BSA's position. Reposition if needed.\n\tAnd with that, you are done!\n\t<b>Commencing firing protocols requires the access of at least two heads, the console will be locked down until this requirement is met.</b>\n\t<b>Always make sure you are certain before attempting to fire the BSA.</b>\n\t<br>\n\t<i>Keep this manual for your records, failure to do so will void your 2 day limited liability warranty from Nanotrasen.</i>";
     }
 }
@@ -2690,7 +2691,7 @@ public partial class obj_item_paper_guides_jobs_security_courtroom : obj_item_pa
     // tg: code/modules/paperwork/paper_premade.dm:164
     public obj_item_paper_guides_jobs_security_courtroom()
     {
-        name = "paper- 'A Crash Course in Legal SOP on SS13'";
+        name = Tt.obj_item_paper_guides_jobs_security_courtroom.Text;
         default_raw_text = "<B>Roles:</B>\n\tThe Detective is basically the investigator and prosecutor.\n\tThe Staff Assistant can perform these functions with written authority from the Detective.\n\tThe Captain/HoP/Warden acts as the judicial authority.\n\tThe Security Officers are responsible for executing warrants, security during trial, and prisoner transport.\n\t<br><B>Investigative Phase:</B>\n\tAfter the crime has been committed the Detective's job is to gather evidence and try to ascertain not only who did it but what happened. They must take special care to catalogue everything and must not leave anything out. They should write out all the evidence on paper, and make sure they take an appropriate number of fingerprints. If they must ask someone questions, they have permission to confront them. If the person refuses, they can ask a judicial authority to write a subpoena for questioning. If again they fail to respond, that person is to be jailed as insubordinate and obstructing justice. Said person will be released after they cooperate.\n\t<br>Once the FT has a clear idea as to who the criminal is, they are to write an arrest warrant. IT MUST LIST THE CHARGES. The FT is to then go to the judicial authority and explain a small version of their case. If the case is moderately acceptable the authority should sign it. Security must then execute said warrant.\n\t<br><B>Pre-Pre-Trial Phase:</B>\n\tA legal representative must be provided to the defendant if the defendant requests one. That person and the defendant are then to be given time to meet (in the brig IS ACCEPTABLE). The defendant and their lawyer are then to be given a copy of all the evidence that will be presented at trial (rewriting it all on paper is fine). THIS IS CALLED THE DISCOVERY PACK. With a few exceptions, THIS IS THE ONLY EVIDENCE BOTH SIDES MAY USE AT TRIAL. IF the prosecution will be seeking the death penalty it MUST be stated at this time. ALSO if the defense will be seeking not guilty by mental defect it must state this at this time to allow ample time for examination.\n\tAt this time, each side is to compile a list of witnesses. By default, the defendant is on both lists. The defense and prosecution can compile more evidence beforehand BUT in order for it to be admissible the evidence MUST also be given to the other side.\nThe defense has time to compile motions against some evidence here.\n\t<B>Possible Motions:</B>\n\t1. <U>Invalidate Evidence-</U> Something with the evidence is wrong and the evidence is to be thrown out. This includes irrelevance or corrupt security.\n\t2. <U>Free Movement-</U> The defendant is to be kept unrestrained before and during the trial.\n\t3. <U>Subpoena Witness-</U> If the defense presents good reasons for needing a witness but said person fails to cooperate then a subpoena is issued.\n\t4. <U>Drop the Charges-</U> Not enough evidence is presented for a trial so the charges are to be dropped. The FT CAN RETRY but the judicial authority must carefully reexamine the new evidence.\n\t5. <U>Declare Incompetent-</U> The defendant is insane. Once this is granted a medical official is to examine the patient. If they are indeed insane, they are to be placed under care of the medical staff until they are deemed competent to stand trial.\n\t<br>ALL PARTIES MOVE TO A COURTROOM\n\t<B>Pre-Trial Hearings:</B>\n\tA judicial authority and the 2 sides are to meet in the trial room. NO ONE ELSE BESIDES A SECURITY DETAIL IS TO BE PRESENT. The defense submits a plea. If the plea is guilty, then proceed directly to sentencing phase. Now the sides each present their motions to the judicial authority. They rule on them. Each side can debate each motion. Then the judicial authority gets a list of crew members. They first get a chance to look at them all and pick out acceptable and available jurors. Those jurors are then called over. Each side can ask a few questions and dismiss jurors they find too biased. HOWEVER before dismissal the judicial authority MUST agree to the reasoning.\n\t<br><B>The Trial:</B>\n\tThe trial has three phases.\n\t1. <B>Opening Arguments</B>- Each side can give a short speech. They may not present ANY evidence.\n\t2. <B>Witness Calling/Evidence Presentation</B>- The prosecution goes first and is able to call the witnesses on their approved list in any order. They can recall them if necessary. During the questioning, the lawyer may use evidence alongside questions to help prove a point. After each witness, the other side has a chance to cross-examine. After both sides are done questioning a witness, the prosecution can present another or recall one (even the EXACT same one again!). After prosecution is done, the defense can call witnesses. After the initial cases are presented, both sides are free to call witnesses on either list.\n\tOnce both sides are done calling witnesses, we move onto the next phase.\n\t3. <B>Closing Arguments</B>- Same as opening.\n\tThe jury then deliberates IN PRIVATE. THEY MUST ALL AGREE on a verdict. REMEMBER: They mix between some charges being guilty and others not guilty (i.e. if you supposedly killed someone with a gun, and you unfortunately picked up a gun without authorization, then you CAN be found not guilty of murder BUT guilty of possession of illegal weaponry.). Once they have agreed, they present their verdict. If the jury votes in majority that they will be unable to unanimously reach a verdict, they call a deadlocked jury and the case restarts at Pre-Trial phase with an entirely new set of jurors.\n\t<br><B>Sentencing Phase:</B>\n\tIf the death penalty was sought (you MUST have gone through a trial for death penalty) then skip to the second part.\n\tI. Each side can present more evidence/witnesses in any order. The prosecution is to submit a suggested penalty. After all the sides are done, the judicial authority is to give a sentence.\n\tII. The jury stays and does the same thing as I. Their sole job is to determine if the death penalty is applicable. If not, then the judge selects a sentence.<BR>\n<BR>\nThe trial is now complete. Security then executes the sentence and adds the applicable convictions to the person's record.\n\t";
     }
 }
@@ -2702,7 +2703,7 @@ public partial class obj_item_paper_guides_jobs_security_labor_camp : obj_item_p
     // tg: code/modules/paperwork/paper_premade.dm:199
     public obj_item_paper_guides_jobs_security_labor_camp()
     {
-        name = "Labor Camp Operating Guide";
+        name = Tt.obj_item_paper_guides_jobs_security_labor_camp.Text;
         default_raw_text = "<b>Labor Camp Facility Operation Guide</b>\n\t<br>Hello there, proud operator of an NT-Sec Prisoner Rehabilitation Center.  A solution to rising crime rates and falling productivity, these facilities are specifically designed for the safe, productive imprisonment of your most dangerous criminals.\n\t<br>To press a long-term prisoner into the service of the station, replace their equipment with prisoners' garb at one of the prison lockers, as per normal operating procedure.  Before assigning a prisoner their ID, insert the ID into a prisoner management console and assign the prisoner a quota, based on the severity of their crime.\n\tA single sheet of most materials produces five points for the prisoner, and points can be expected to be produced at a rate of about 100 per minute, though punishments as severe as forced labor should be reserved for serious crimes of sentences not less than five minutes long.\n\tOnce you have prepared the prisoner, place them in the secure northern half of the labor shuttle, and send them to the station.  Once they meet their quota by feeding sheets to the stacker, they will be allowed to return to the station, and will be able to open the secure door to the prisoner release area.\n\t<br>In the case of dangerous prisoners, surveillance may be needed. To that end, there is a prisoner monitoring room on the mining station, equipped with a remote flasher and a lockdown button.  The mine itself is patrolled by a securibot, so the nearby security records console can also be used to secure hostile prisoners on the mine.";
     }
 }
@@ -2718,7 +2719,7 @@ public partial class obj_item_paper_guides_jobs_engi_gravity_gen : obj_item_pape
     // tg: code/modules/power/gravitygenerator.dm:503
     public obj_item_paper_guides_jobs_engi_gravity_gen()
     {
-        name = "paper- 'Generate your own gravity!'";
+        name = Tt.obj_item_paper_guides_jobs_engi_gravity_gen.Text;
         default_raw_text = "<h1>Gravity Generator Instructions For Dummies</h1>\n\t<p>Surprisingly, gravity isn't that hard to make! All you have to do is inject deadly radioactive minerals into a ball of\n\tenergy and you have yourself gravity! You can turn the machine on or off when required.\n\tThe generator produces a very harmful amount of gravity when enabled, so don't stay close for too long.</p>\n\t<br>\n\t<h3>It blew up!</h3>\n\t<p>Don't panic! The gravity generator was designed to be easily repaired. If, somehow, the sturdy framework did not survive then\n\tplease proceed to panic; otherwise follow these steps.</p><ol>\n\t<li>Secure the screws of the framework with a screwdriver.</li>\n\t<li>Mend the damaged framework with a welding tool.</li>\n\t<li>Add additional plasteel plating.</li>\n\t<li>Secure the additional plating with a wrench.</li></ol>";
     }
 }
@@ -2730,7 +2731,7 @@ public partial class obj_item_paper_guides_jobs_engi_solars : obj_item_paper_gui
     // tg: code/modules/power/solar.dm:641
     public obj_item_paper_guides_jobs_engi_solars()
     {
-        name = "paper- 'Going green! Setup your own solar array instructions.'";
+        name = Tt.obj_item_paper_guides_jobs_engi_solars.Text;
         default_raw_text = "<h1>Welcome</h1><p>At greencorps we love the environment, and space. With this package you are able to help mother nature and produce energy without any usage of fossil fuel or plasma! Singularity energy is dangerous while solar energy is safe, which is why it's better. Now here is how you setup your own solar array.</p><p>You can make a solar panel by wrenching the solar assembly onto a cable node. Adding a glass panel, any non reinforced glass will do, will finish the construction of your solar panel. It is that easy!</p><p>Now after setting up 19 more of these solar panels you will want to create a solar tracker to keep track of our mother nature's gift, the sun. These are the same steps as before except you insert the tracker equipment circuit into the assembly before performing the final step of adding the glass. You now have a tracker! Now the last step is to add a computer to calculate the sun's movements and to send commands to the solar panels to change direction with the sun. Setting up the solar computer is the same as setting up any computer, so you should have no trouble in doing that. You do need to put a wire node under the computer, and the wire needs to be connected to the tracker.</p><p>Congratulations, you should have a working solar array. If you are having trouble, here are some tips. Make sure all solar equipment are on a cable node, even the computer. You can always deconstruct your creations if you make a mistake.</p><p>That's all to it, be safe, be green!</p>";
     }
 }
@@ -2742,7 +2743,7 @@ public partial class obj_item_paper_guides_carnivorous_blood : obj_item_paper_gu
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:303
     public obj_item_paper_guides_carnivorous_blood()
     {
-        name = "Thank you for your purchase!";
+        name = Tt.obj_item_paper_guides_carnivorous_blood.Text;
         default_raw_text = "We thank you for your purchase of a sample of Carnivorous Blood for your [MEDICAL RESEARCH].<br>We at Interdyne Pharmaceuticals love to see passion for the field of [BLOODOLOGY].<br>We hope to see you succeed in your goal of [JUSTGIVEIT].<br>Please exercise caution. Interdyne Pharmaceuticals is not responsible for bodily harm caused by the substance.<br><br>☣BIOHAZARD WARNING☣<ul><li>NEVER allow Carnivorous Blood to enter a living being's bloodstream. The substance has been found to rapidly deplete blood cell counts.<li>NEVER mix Carnivorous Blood with actual blood outside a living being. Doing so will greatly increase the risk to the blood's donor if the substance finds itself within their bloodstream.<li>If three or more beings have had their blood mixed with a sample of Carnivorous Blood, this additional risk no longer applies, though the sample should be disposed of immediately.<li>NEVER mix liquified meat, or any other high-protein liquid, with Carnivorous Blood. Doing so will cause the substance to rapidly self-replicate.</ul>";
     }
 }
@@ -2754,7 +2755,7 @@ public partial class obj_item_paper_guides_conveyor : obj_item_paper_guides
     // tg: code/modules/recycling/conveyor.dm:702
     public obj_item_paper_guides_conveyor()
     {
-        name = "paper- 'Nano-it-up U-build series, #9: Build your very own conveyor belt, in SPACE'";
+        name = Tt.obj_item_paper_guides_conveyor.Text;
         default_raw_text = "<h1>Congratulations!</h1><p>You are now the proud owner of the best conveyor set available for space mail order! We at Nano-it-up know you love to prepare your own structures without wasting time, so we have devised a special streamlined assembly procedure that puts all other mail-order products to shame!</p><p>Firstly, you need to link the conveyor switch assembly to each of the conveyor belt assemblies. After doing so, you simply need to install the belt assemblies onto the floor, et voila, belt built. Our special Nano-it-up smart switch will detected any linked assemblies as far as the eye can see! This convenience, you can only have it when you Nano-it-up. Stay nano!</p>";
     }
 }
@@ -2766,7 +2767,7 @@ public partial class obj_item_paper_law_rack_tutorial : obj_item_paper
     // tg: code/game/machinery/ai_core/law.dm:581
     public obj_item_paper_law_rack_tutorial()
     {
-        name = "read me, confused captain";
+        name = Tt.obj_item_paper_law_rack_tutorial.Text;
         default_raw_text = "This is a brand new way to interact with the wild, untamed silicon.<br><br>How it works: Laws go in. Ai gets laws. Laws are in order of laws in rack. Simple, right?<br><br>The top law there is ALL of Asimov, all 3 laws. Additional laws are supplied by the single, using freeform law boards.<br><br>Modules can be screwed and welded in for extra security. You can see Asimov, there, is welded - concealing the name, but making it harder to remove.<br><br>You can also install AI upgrades here if you have any. Either from RND or Lavaland.<br><br>Any number of silicons can be linked to this single rack, and they will all share the same laws. Cyborgs can still be linked to AIs as an intermediary.<br><br>Ion storms can damage rack modules. If damaged, you need to use a multitool on them. You can multitool them while they're still in the rack.<br><br>Silicons can be manually linked and unlinked from this location (rack). Newly constructed silicons will automatically link to this rack unless they are supplied another rack via multitool.<br><br>People can still subvert the AI by constructing \"broadcast module racks\", so don't get complacent.<br><br>Refer any further questions to Central Command. Godspeed.";
     }
 }
@@ -2778,7 +2779,7 @@ public partial class obj_item_paper_monitorkey
     // tg: code/game/machinery/telecomms/computers/message.dm:314
     public obj_item_paper_monitorkey()
     {
-        name = "monitor decryption key";
+        name = Tt.obj_item_paper_monitorkey.Text;
     }
 }
 
@@ -2789,7 +2790,7 @@ public partial class obj_item_paper_syndicate_teleporter : obj_item_paper
     // tg: code/game/objects/items/teleportation.dm:536
     public obj_item_paper_syndicate_teleporter()
     {
-        name = "Teleporter Guide";
+        name = Tt.obj_item_paper_syndicate_teleporter.Text;
         default_raw_text = "\n\t\t<b>Instructions on your new prototype teleporter:</b><br>\n\t\t<br>\n\t\tThis teleporter will teleport the user 4-8 meters in the direction they are facing.<br>\n\t\t<br>\n\t\tIt has 4 charges, and will recharge over time randomly. No, sticking the teleporter into an APC, microwave, or electrified airlock will not make it charge faster.<br>\n\t\t<br>\n\t\t<b>Warning:</b> Teleporting into walls will activate a failsafe teleport parallel up to 3 meters, but the user will be ripped apart if it fails to find a safe location.<br>\n\t\t<br>\n\t\tDo not expose the teleporter to electromagnetic pulses. Unwanted malfunctions may occur.\n\t\t<br>\n\t\tFinal word of caution: the technology involved is experimental in nature. Although many years of research have allowed us to prevent leaving your organs behind, it simply cannot account for all of the liquid in your body.\n\t\t";
     }
 }
@@ -2804,7 +2805,7 @@ public partial class obj_item_paper_medical_report
     public obj_item_paper_medical_report()
     {
         color = "#99ccff";
-        desc = "An official medical bill of health generated by a computerized medical scanner.";
+        desc = Tt.obj_item_paper_medical_report__desc.Text;
     }
 }
 
@@ -2815,7 +2816,7 @@ public partial class obj_item_paper_syndicate_forensics_spoofer : obj_item_paper
     // tg: code/game/objects/items/storage/uplink_kits.dm:352
     public obj_item_paper_syndicate_forensics_spoofer()
     {
-        name = "Forensics Spoofer Guide";
+        name = Tt.obj_item_paper_syndicate_forensics_spoofer.Text;
         default_raw_text = "\n\t\t<b>Forensics Spoofer Info:</b><br>\n\t\tThe spoofer has two modes: <b>SCAN</b> which scans for fingerprints and fibers, and <b>APPLY</b> which applies the currently chosen fingerprint/fiber to your target.<br>\n\t\tThe spoofer can only store 5 fingerprints and 5 fibers, and may not store or report fibers/prints already stored. Additionally, it taps into the stations network to associate scanned fingerprints with names.<br>\n\t\tThe spoofer will make the same sounds and sights as a forensics scanner, when <b>silent mode</b> is <b>off</b>.<br>\n\t\t";
     }
 }
@@ -2829,8 +2830,8 @@ public partial class obj_item_paper_triage
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:192
     public obj_item_paper_triage()
     {
-        name = "triage card";
-        desc = "A card used to determine the severity of a patient's condition at a glance.";
+        name = Tt.obj_item_paper_triage.Text;
+        desc = Tt.obj_item_paper_triage__desc.Text;
         default_raw_text = "It's so over";
     }
 }
@@ -2890,7 +2891,7 @@ public partial class obj_item_paper_crumpled : obj_item_paper
     // tg: code/modules/paperwork/paper.dm:927
     public obj_item_paper_crumpled()
     {
-        name = "paper scrap";
+        name = Tt.obj_item_paper_crumpled.Text;
         icon_state = "scrap";
         slot_flags = null;
         show_written_words = 0;
@@ -2919,8 +2920,8 @@ public partial class obj_item_paper_crumpled_muddy_fluff_cannon_instructions : o
     // tg: code/game/objects/structures/cannons/cannon_instructions.dm:2
     public obj_item_paper_crumpled_muddy_fluff_cannon_instructions()
     {
-        name = "Mast of Cannon's Past's Cannon Instructions";
-        desc = "A quickly written note detailing the basics of firing a cannon. Who wrote this?";
+        name = Tt.obj_item_paper_crumpled_muddy_fluff_cannon_instructions.Text;
+        desc = Tt.obj_item_paper_crumpled_muddy_fluff_cannon_instructions__desc.Text;
         default_raw_text = "\nYe don't know how to load cannon, and ye call yerself a fearsome pirate? I think ye be more alike a space sailor under the space monarchy's flag! Alas, everyone must learn how to blast holes in enemy ships. And thus:<br>\n\n<br><center><b>HOW YE FIRES A CANNON:</b><br></center>\n\nBE STEP ONE: LOAD THE LEAD BALL O' YE CHOICE!<br>\nBE STEP TWO: LOAD 15U PIRATE STANDARD CHARGE O' GUNPOWDER!<br>\nBE STEP THREE: LIGHT THE FUSE WITH SOMETHING, AND LET ER' RIP!<br>\n\n<br><center><b>CANNONBALL TYPES:</b><br></center>\n\nREGULAR CANNONBALL: A fine choice for killing landlubbers! Will take off any limb it hits, and most certainly down anyone hit in the chest! If they are not directly hit, they will be at least hurt by the shrapnel!<br>\nEXPLOSIVE SHELLBALL: The most elegant in breaching (er killin', if you're good at aimin') tools, ye be packing this shell with many scuppering chemicals! Just make sure to not fire it when ye be close to target!<br>\nMALFUNCTION SHOT: A very gentle \"cannonball\" dart at first glance, but make no mistake: This is their worst nightmare! Enjoy an easy boarding process while all their machines are broken and all their weapons unloaded from an EMP!<br>\nTHE BIGGEST ONE: A shellball, but much bigger. Ye won't be seein' much of these as they were discontinued for sinkin' the firer's ship as often as it sunk the scallywag's ship. Very big boom! If ye have one, ye have been warned!\n\n<br><center><b>FIRING THAR CANISTER GATLING</b><br></center>\n\nTHE CANISTER GATLING AIN'T LIKE OTHER CANNONS, AND DOESN'T REQUIRE GUNPOWDER, INSTEAD RELYING ON SPECIAL CANISTER SHOT SHELLS.\nALL YOU HAVE TO DO IS CRAM A SHELL IN THE BREACH, LIGHT HER UP AND YOU'LL BE BLOWING THOSE CORPORATE SODS TO KINGDOM COME!\nSHE LACKS THE SHEER WALL-BREAKING PUNCH OF THE HOLEMAKERS, BUT CHEWS THROUGH SOFT TARGETS LIKE A SHARK THROUGH A GROUP OF BEACH THROUGH A GROUP OF BEACHGOERS, YAHAR.\n\t";
     }
 }
@@ -2932,7 +2933,7 @@ public partial class obj_item_paper_crumpled_muddy_fluff_instructions : obj_item
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mailroom.dm:28
     public obj_item_paper_crumpled_muddy_fluff_instructions()
     {
-        name = "worn-down note";
+        name = Tt.obj_item_paper_crumpled_muddy_fluff_instructions.Text;
         default_raw_text = "<b>I'll make this short because we both know what's on the line here.</b><i>Your remote planitary outpost is, somehow, a central artery for all of centcom's paycheck divison processing. It's also, all handled in cash! So that means that everyone's payday cash goes through you. Axe your coworker and make off with the paychecks. You'll be compensated fairly for your work. Return to syndicate HQ for more instructions.</i>";
     }
 }
@@ -2944,8 +2945,8 @@ public partial class obj_item_paper_crumpled_muddy_fluff_elephant_graveyard : ob
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:336
     public obj_item_paper_crumpled_muddy_fluff_elephant_graveyard()
     {
-        name = "posted warning";
-        desc = "It seems to be smudged with mud and... oil?";
+        name = Tt.obj_item_paper_crumpled_muddy_fluff_elephant_graveyard.Text;
+        desc = Tt.obj_item_paper_crumpled_muddy_fluff_elephant_graveyard__desc.Text;
         default_raw_text = "<B>TO WHOM IT MAY CONCERN</B><BR><BR>This area is property of the Nanotrasen Mining Division.<BR><BR>Trespassing in this area is illegal, highly dangerous, and subject to several NDAs.<br><br>Please turn back now, under intergalactic law section 48-R.";
     }
 }
@@ -2957,8 +2958,8 @@ public partial class obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_rnd_
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:341
     public obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_rnd_notes()
     {
-        name = "Research Findings: Day 26";
-        desc = "Huh, this one page looks like it was torn out of a full book. How odd.";
+        name = Tt.obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_rnd_notes.Text;
+        desc = Tt.obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_rnd_notes__desc.Text;
         icon_state = "docs_part";
         default_raw_text = "<b>Researcher name:</b> B--*--* J--*s.<BR><BR>Detailed findings:<i>Today the camp site's cond-tion has wor--ene*. The ashst--ms keep blocking us off from le-ving the sit* for m-re supplies, and it's lo-king like we're out of pl*sma to p-wer the ge-erat*r. Can't rea-*y study c-*bon *ating with no li--ts, ya know? Da-*y's been going -*f again and ag-*n a-*ut h*w the company's left us to *ie here, but I j-s* keep tell-ng him to stop che*-in* out these damn graves. We m-y b*  archaeologists, but -e sho*ld have t-e dec-**cy to know these grav-s are *-l NEW.</i><BR><BR><b>The rest of the page is just semantics about carbon dating methods.</b>";
     }
@@ -2971,8 +2972,8 @@ public partial class obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_muti
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:347
     public obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_mutiny()
     {
-        name = "hastily scribbled note";
-        desc = "Seems like someone was in a hurry.";
+        name = Tt.obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_mutiny.Text;
+        desc = Tt.obj_item_paper_crumpled_muddy_fluff_elephant_graveyard_mutiny__desc.Text;
         default_raw_text = "Alright, we all know that stuck up son a bitch is just doing this to keep us satisifed. Who the hell does he think he is, taking extra rations? We're OUT OF FOOD, CARL. Tomorrow at noon, we're going to try and take the ship by force. He HAS to be lying about the engine cooling down. He HAS TO BE. I'm tellin ya, with this implant I lifted off that last supply ship, I got the smarts to get us offa this shithole. Keep your knife handy carl.";
     }
 }
@@ -2988,7 +2989,7 @@ public partial class obj_item_paper_crumpled_fluff_fortune_teller : obj_item_pap
     // tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:163
     public obj_item_paper_crumpled_fluff_fortune_teller()
     {
-        name = "scribbled note";
+        name = Tt.obj_item_paper_crumpled_fluff_fortune_teller.Text;
         default_raw_text = "<b>Remember!</b> The customers love that gumball we have as a crystal ball. Even if it's completely useless to us, resist the urge to chew it.";
     }
 }
@@ -3012,7 +3013,7 @@ public partial class obj_item_paper_crumpled_fluff_stations_lavaland_library_dia
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/library.dm:31
     public obj_item_paper_crumpled_fluff_stations_lavaland_library_diary()
     {
-        name = "diary entry 13";
+        name = Tt.obj_item_paper_crumpled_fluff_stations_lavaland_library_diary.Text;
         default_raw_text = "It has been a week since the library was buried, and I haven't seen the owl since. I am so hungry that I can barely muster the energy to think, let alone write. The knowledge seekers seem unaffected.";
     }
 }
@@ -3024,7 +3025,7 @@ public partial class obj_item_paper_crumpled_fluff_stations_lavaland_library_dia
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/library.dm:35
     public obj_item_paper_crumpled_fluff_stations_lavaland_library_diary2()
     {
-        name = "diary entry 18";
+        name = Tt.obj_item_paper_crumpled_fluff_stations_lavaland_library_diary2.Text;
         default_raw_text = "I've lost track of time. I lack the strength to even pick up books off the shelves. To think, after all this time spent searching for the library, I will die before I can so much as graze the depths of its knowledge.";
     }
 }
@@ -3036,7 +3037,7 @@ public partial class obj_item_paper_crumpled_fluff_poem : obj_item_paper_crumple
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mailroom.dm:32
     public obj_item_paper_crumpled_fluff_poem()
     {
-        name = "discarded note";
+        name = Tt.obj_item_paper_crumpled_fluff_poem.Text;
         default_raw_text = "<i>Now, I know we haven't worked together long, my beloved, but you and I make a wonderful team, and I was wondering if you wanted to... get drinks later? Perhaps? There'll alwawys be more mail to sort, after all.</i>";
     }
 }
@@ -3048,7 +3049,7 @@ public partial class obj_item_paper_crumpled_fluff_meatderelict : obj_item_paper
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:28
     public obj_item_paper_crumpled_fluff_meatderelict()
     {
-        name = "engineer note";
+        name = Tt.obj_item_paper_crumpled_fluff_meatderelict.Text;
         default_raw_text = "I've overclocked the power generators to add that needed juice to the experiment, though they're a bit unstable.";
     }
 }
@@ -3060,7 +3061,7 @@ public partial class obj_item_paper_crumpled_fluff_meatderelict_shieldgens : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:24
     public obj_item_paper_crumpled_fluff_meatderelict_shieldgens()
     {
-        name = "shield gate marketing sketch";
+        name = Tt.obj_item_paper_crumpled_fluff_meatderelict_shieldgens.Text;
         default_raw_text = "The <b>QR-109 Shield Gate</b> is a robust hardlight machine capable of producing a strong shield to bar entry. With control panel integration, it can be enabled or disabled from anywhere, such as ship's Bridge, <b>Engineering Bay</b>, or wherever else! <i>The rest is faded...</i>";
     }
 }
@@ -3072,7 +3073,7 @@ public partial class obj_item_paper_crumpled_fluff_meatderelict_fridge : obj_ite
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:32
     public obj_item_paper_crumpled_fluff_meatderelict_fridge()
     {
-        name = "engineer complaint";
+        name = Tt.obj_item_paper_crumpled_fluff_meatderelict_fridge.Text;
         default_raw_text = "Whoever keeps stealing my fucking ice cream from my fridge, I swear I will actually fuck you up. It is not cheap to get this delicious ice cream here, nor is it for you. <b>And don't touch my snacks in the drawer!</b>";
     }
 }
@@ -3092,7 +3093,7 @@ public partial class obj_item_paper_crumpled_awaymissions_moonoutpost19_hastey_n
     // tg: code/modules/awaymissions/mission_code/moonoutpost19.dm:101
     public obj_item_paper_crumpled_awaymissions_moonoutpost19_hastey_note()
     {
-        name = "Hastily Written Note";
+        name = Tt.obj_item_paper_crumpled_awaymissions_moonoutpost19_hastey_note.Text;
         default_raw_text = "<i>19 06 2554</i><br><br><i>I fucking knew it. There was a major breach, that idiotic force field failed and the xenomorphs rushed out and took out the scientists. I've managed to make it to my office and closed the blast doors. I can hear them trying to pry open the doors. Probably don't have long. I have no clue what has happened to the rest of the crew, for all I know they've been killed to produce more of the fucks.</i>";
     }
 }
@@ -3134,7 +3135,7 @@ public partial class obj_item_paper_crumpled_bloody_ruins_lavaland_incursion : o
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/lavaland_incursion.dm:15
     public obj_item_paper_crumpled_bloody_ruins_lavaland_incursion()
     {
-        name = "blood-written note";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_lavaland_incursion.Text;
         default_raw_text = "<br><br><font color='red'>Here, far above Indecipheres, shrouded in snow and ice, I sign the death warrant of the last of a species. The Dragons kneel beneath us.</font>";
     }
 }
@@ -3146,7 +3147,7 @@ public partial class obj_item_paper_crumpled_bloody_ruins_lavaland_incursion_las
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/lavaland_incursion.dm:19
     public obj_item_paper_crumpled_bloody_ruins_lavaland_incursion_last()
     {
-        name = "blood-written note";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_lavaland_incursion_last.Text;
         default_raw_text = "<br><br><b><font color='red'>SHE WAS WRONG. KILL IT? WE COULD BARELY CONTAIN IT. AND NOW, INDECIPHERES WANTS IT TO COME HOME</font>";
     }
 }
@@ -3158,7 +3159,7 @@ public partial class obj_item_paper_crumpled_bloody_ruins_mining_site : obj_item
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mining_site.dm:40
     public obj_item_paper_crumpled_bloody_ruins_mining_site()
     {
-        name = "blood-written note";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_mining_site.Text;
         default_raw_text = "<br><br><font color='red'>STRENGTH... UNPARALLELED. UNNATURAL.</font>";
     }
 }
@@ -3204,7 +3205,7 @@ public partial class obj_item_paper_crumpled_bloody_ruins_the_outlet_concerned_n
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:15
     public obj_item_paper_crumpled_bloody_ruins_the_outlet_concerned_note()
     {
-        name = "barely legible note";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_the_outlet_concerned_note.Text;
         default_raw_text = "Calebs starting to really freak me out.<BR> His obsession with making the perfect clothes has hit an all time high, and i'm starting to get worried that he's gotten into drugs or something even worse with the way he's been acting around me and everyone else lately.<BR> Just the other day he snapped at my friend denise because she tripped on our rug and dropped her glass of wine, i said it was no big deal and that we could steam-clean it out, but Caleb started seeing red and tried to put his hands on her!<BR><BR> I had to smack him in the face to get him off of her long enough for me to talk some sense into him. I just hope i can work this out with him, we've had our rough times together but i still love him like you wouldn't believe.<BR><BR> Hopefully he'll listen to reaso- <BR><BR>*The rest is unreadable, a large swath of blood and dirt covering the bottom of the page.*";
     }
 }
@@ -3216,7 +3217,7 @@ public partial class obj_item_paper_crumpled_bloody_ruins_the_outlet_final_regre
     // tg: code/modules/mapfluff/ruins/spaceruin_code/the_Outlet.dm:19
     public obj_item_paper_crumpled_bloody_ruins_the_outlet_final_regrets()
     {
-        name = "my final goodbyes";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_the_outlet_final_regrets.Text;
         default_raw_text = "To whomever reads this note: <BR><BR> I have committed unspeakable acts in the name of my passion.<BR> I have kidnapped, maimed, and killed so many people over the past 14 years i fear that i have irreparably damaged any hopes of recovery for the people who have had the misfortune to meet me. <BR><BR> Please do not mistake this note as some ill conceived notion of repentance for my grievous actions, no, i don't feel bad for what i've done, not at all. <BR><BR> I've become tired of toiling day in and day out in my trade, so i'm setting my sights higher, through this sacrifice of flesh and bone my soul transcends this realm and into the geometer. <BR><BR><BR><strong> you'd better hope i don't find what i'm looking for. </strong> <BR><BR>*the rest of the page is caked in a thick layer of blood. sigils and indecipherable text line the bottom, but you can't make anything out in particular.*";
     }
 }
@@ -3232,8 +3233,8 @@ public partial class obj_item_paper_crumpled_bloody_ruins_thederelict_unfinished
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:18
     public obj_item_paper_crumpled_bloody_ruins_thederelict_unfinished()
     {
-        name = "unfinished paper scrap";
-        desc = "Looks like someone started shakily writing a will in space common, but were interrupted by something bloody...";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_thederelict_unfinished.Text;
+        desc = Tt.obj_item_paper_crumpled_bloody_ruins_thederelict_unfinished__desc.Text;
         default_raw_text = "I, Victor Belyakov, do hereby leave my _- ";
     }
 }
@@ -3253,7 +3254,7 @@ public partial class obj_item_paper_crumpled_bloody_ruins_whiteship_cere_captain
     // tg: code/modules/mapfluff/ruins/spaceruin_code/whiteship.dm:14
     public obj_item_paper_crumpled_bloody_ruins_whiteship_cere_captain_suicide()
     {
-        name = "suicide note";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_whiteship_cere_captain_suicide.Text;
         default_raw_text = "Those... Things got on. My crew are dead, I have bolted myself in. I hear slithering outside, and I am starving. Goodbye.";
     }
 }
@@ -3265,7 +3266,7 @@ public partial class obj_item_paper_crumpled_bloody_ruins_whiteship_cere_told_yo
     // tg: code/modules/mapfluff/ruins/spaceruin_code/whiteship.dm:18
     public obj_item_paper_crumpled_bloody_ruins_whiteship_cere_told_you_so()
     {
-        name = "frantically-scrawled note";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_whiteship_cere_told_you_so.Text;
         default_raw_text = "Would you look at that. Just like I predicted, this shit was going to backfire.";
     }
 }
@@ -3277,8 +3278,8 @@ public partial class obj_item_paper_crumpled_bloody_ruins_whiteship_cere_firedoo
     // tg: code/modules/mapfluff/ruins/spaceruin_code/whiteship.dm:22
     public obj_item_paper_crumpled_bloody_ruins_whiteship_cere_firedoor_glitch()
     {
-        name = "firelock circuitry malfunctions";
-        desc = "Looks like whoever was writing this got interrupted by something bloody.";
+        name = Tt.obj_item_paper_crumpled_bloody_ruins_whiteship_cere_firedoor_glitch.Text;
+        desc = Tt.obj_item_paper_crumpled_bloody_ruins_whiteship_cere_firedoor_glitch__desc.Text;
         default_raw_text = "Due to ongoing issues with the firedoor circuitry, only the Bar has firedoors to preve-";
     }
 }
@@ -3306,7 +3307,7 @@ public partial class obj_item_paper_crumpled_bloody_fluff_stations_lavaland_libr
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/library.dm:27
     public obj_item_paper_crumpled_bloody_fluff_stations_lavaland_library_warning()
     {
-        name = "ancient note";
+        name = Tt.obj_item_paper_crumpled_bloody_fluff_stations_lavaland_library_warning.Text;
         default_raw_text = "<b>Here lies the vast collection of He Who Knows Ten Thousand Things. Damned be those who seek its knowledge for power.</b>";
     }
 }
@@ -3322,7 +3323,7 @@ public partial class obj_item_paper_crumpled_bloody_fluff_stations_lavaland_mail
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/mailroom.dm:24
     public obj_item_paper_crumpled_bloody_fluff_stations_lavaland_mailroom_waiting()
     {
-        name = "tattered note";
+        name = Tt.obj_item_paper_crumpled_bloody_fluff_stations_lavaland_mailroom_waiting.Text;
         default_raw_text = "<i>I've been waiting in this lobby for days now. DAYS. I just want to pick up this package but the ticket machine keeps SKIPPING my number! I'll write to HR over this, I swear. Hopefully they'll get to me before the blizzard hits.</i>";
     }
 }
@@ -3338,7 +3339,7 @@ public partial class obj_item_paper_crumpled_bloody_fluff_meatderelict_directoro
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:20
     public obj_item_paper_crumpled_bloody_fluff_meatderelict_directoroffice()
     {
-        name = "directors note";
+        name = Tt.obj_item_paper_crumpled_bloody_fluff_meatderelict_directoroffice.Text;
         default_raw_text = "<i>The research was going smooth... but the experiment did not go as planned. He convulsed and screamed as he slowly mutated into... that thing. It started to spread everywhere, outside the lab too. There is no way we can cover up that we are not a teleport research outpost, so I locked down the lab, but they already know. They sent a squad to rescue us, but...</i>";
     }
 }
@@ -3385,7 +3386,7 @@ public partial class obj_item_paper_crumpled_ruins_derelict_sulaco_captain : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:4
     public obj_item_paper_crumpled_ruins_derelict_sulaco_captain()
     {
-        name = "bloody paper scrap";
+        name = Tt.obj_item_paper_crumpled_ruins_derelict_sulaco_captain.Text;
         icon_state = "scrap_bloodied";
         default_raw_text = "We gave it our all, yet we still lost. Now we're just waiting for the self-destruct to go off. But I had a good run. We all did. I led and fought with the bravest, most sincere people I ever had the pleasure of meeting.<BR><BR>Semper fi.<BR><BR>*Captain Romero Hernan*";
     }
@@ -3398,7 +3399,7 @@ public partial class obj_item_paper_crumpled_ruins_note_institute
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:651
     public obj_item_paper_crumpled_ruins_note_institute()
     {
-        name = "note to the institute";
+        name = Tt.obj_item_paper_crumpled_ruins_note_institute.Text;
     }
 }
 
@@ -3409,7 +3410,7 @@ public partial class obj_item_paper_crumpled_ruins_postdocs_memo : obj_item_pape
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:664
     public obj_item_paper_crumpled_ruins_postdocs_memo()
     {
-        name = "memo to the postdocs";
+        name = Tt.obj_item_paper_crumpled_ruins_postdocs_memo.Text;
         default_raw_text = "Memo to the Postdocs\n\tRemember, if you're going in to retrieve the prototype for any reason (not that you should be without my supervision), that the security systems are always live- they have no shutoff.<br>\n\tInstead, remember: what you can't see can't hurt you.<br>\n\tTake care of the lab during my vacation. See you all in June.<br>\n\t- David";
     }
 }
@@ -3421,7 +3422,7 @@ public partial class obj_item_paper_crumpled_ruins_hotel_note : obj_item_paper_c
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:672
     public obj_item_paper_crumpled_ruins_hotel_note()
     {
-        name = "hotel note";
+        name = Tt.obj_item_paper_crumpled_ruins_hotel_note.Text;
         default_raw_text = "Hotel Note<br>\n\tWell, you figured out the puzzle. Looks like someone's done their homework on my research.<br>\n\tI suppose you deserve to know some more about our situation. Our research has attracted some undue attention and so, for our own safety, we've taken to the Bluespace.<br>\n\tYes, you did read that correctly. I'm sure the physics and maths would bore you, but in layman's terms, the manifested link to the Bluespace the crystals provide can be exploited. With the correct technology, one can \"surf\" the Bluespace, as Jen likes to call it.<br>\n\tWhat's more, the space-time continuum is in full effect here. By correctly manipulating the bluespace, one can go <i>anywhere</i>: time or space. I'll confess to not having figured that one out myself. Check the closet- consider it a prize for solving the puzzle. Just be careful with its use- you might find yourself dealing with the same pursuers we've picked up.<br>\n\tThey deal in \"time crimes\", whatever their definition of those are.<br>\n\tAnyway, I'm beginning to ramble. We must be going now. Make sure any posthumous Nobel prizes are made out to the department.<br>\n\t- David";
     }
 }
@@ -3433,7 +3434,7 @@ public partial class obj_item_paper_crumpled_ruins_originalcontent : obj_item_pa
     // tg: code/modules/mapfluff/ruins/spaceruin_code/originalcontent.dm:4
     public obj_item_paper_crumpled_ruins_originalcontent()
     {
-        desc = "<i>Various scrawled out drawings and sketches reside on the paper, apparently he didn't much care for these drawings.</i>";
+        desc = Tt.obj_item_paper_crumpled_ruins_originalcontent__desc.Text;
     }
 }
 
@@ -3444,7 +3445,7 @@ public partial class obj_item_paper_crumpled_retired_designs : obj_item_paper_cr
     // tg: code/modules/shuttle/misc/medisim.dm:8
     public obj_item_paper_crumpled_retired_designs()
     {
-        name = "crumpled notes on cuirass design";
+        name = Tt.obj_item_paper_crumpled_retired_designs.Text;
         default_raw_text = "Yeah, you may as well just melt this crap back down into metal.<br>\n\t<br>\n\t<br>\n\tWhat else am I supposed to say? Nanotrasen thinks these authentic cuirass models are too expensive for the simulation watchers.\n\tThat's bullshit, but my hands are tied. But you know. If one of you cargo folk up at central command take a cuirass for yourself\n\tinstead of throwing the damn thing out, like, I'm sure nobody would notice or care. OK, but I'm sitting here on an official\n\tNT shuttle encouraging you to break spacelaw. Damn, I'm bored as fuck. I was kidding. Melt em. See you guys soon.\n\t<br>\n\t<br>\n\t<i>the rest of the page is filled with various doodles of people fighting with swords.</i>";
     }
 }
@@ -3456,7 +3457,7 @@ public partial class obj_item_paper_contractor_guide : obj_item_paper
     // tg: code/modules/antagonists/traitor/contractor/contractor_items.dm:10
     public obj_item_paper_contractor_guide()
     {
-        name = "Contractor Guide";
+        name = Tt.obj_item_paper_contractor_guide.Text;
         default_raw_text = "Welcome agent, congratulations on your new position as contractor. On top of your already assigned objectives,this kit will provide you contracts to take on for TC payments.<p>Provided within, we give your specialist contractor space suit. It's even more compact, being able to fit into a pocket, and faster than the Syndicate space suit available to you on the uplink. We also provide your chameleon jumpsuit and mask, both of which can be changed to any form you need for the moment. The cigarettes are a special blend - it'll heal your injuries slowly overtime.</p><p>Your standard issue contractor baton hits harder than the ones you might be used to, and likely be your go to weapon for kidnapping your targets.</p><p>The contractor hub, available at the top right of the uplink, will provide you unique items and abilities. These are bought using Contractor Rep, with two Rep being provided each time you complete a contract.</p><h3>Using the tablet</h3><ol><li>Open the Syndicate Contract Uplink program.</li><li>Here, you can accept a contract, and redeem your TC payments from completed contracts.</li><li>The payment number shown in brackets is the bonus you'll receive when bringing your target <b>alive</b>. You receive the other number regardless of if they were alive or dead.</li><li>Contracts are completed by bringing the target to designated dropoff, calling for extraction, and putting them inside the pod.</li></ol><p>Be careful when accepting a contract. While you'll be able to see the location of the dropoff point, cancelling will make it unavailable to take on again.</p><p>The tablet can also be recharged at any cell charger.</p><h3>Extracting</h3><ol><li>Make sure both yourself and your target are at the dropoff.</li><li>Call the extraction, and stand back from the drop point.</li><li>If it fails, make sure your target is inside, and there's a free space for the pod to land.</li><li>Grab your target, and drag them into the pod.</li></ol><h3>Ransoms</h3><p>We need your target for our own reasons, but we ransom them back to your mission area once their use is served. They will return back\n\t\tfrom where you sent them off from in several minutes time. Don't worry, we give you a cut of what we get paid. We pay this into whatever ID card you have equipped, on top of the TC payment we give.</p><p>Good luck agent. You can burn this document with the supplied lighter.</p>";
     }
 }
@@ -3468,7 +3469,7 @@ public partial class obj_item_paper_pamphlet : obj_item_paper
     // tg: code/modules/awaymissions/pamphlet.dm:2
     public obj_item_paper_pamphlet()
     {
-        name = "pamphlet";
+        name = Tt.obj_item_paper_pamphlet.Text;
         icon_state = "pamphlet";
         show_written_words = 0;
     }
@@ -3481,7 +3482,7 @@ public partial class obj_item_paper_pamphlet_radstorm : obj_item_paper_pamphlet
     // tg: code/modules/awaymissions/pamphlet.dm:7
     public obj_item_paper_pamphlet_radstorm()
     {
-        name = "pamphlet - 'Radstorm Safety Measures and How to Not Become Monkey'";
+        name = Tt.obj_item_paper_pamphlet_radstorm.Text;
         default_raw_text = "Has your station's preemptive radstorm safety alarm gone off and you don't see a nearby maintenance hatch to escape to? Never fear, for NT truly thinks of everything! Several public-access shelters have been installed around the upper station with express purpose of protecting your fragile meaty bits from becoming the next medical disaster! Please see subsection 4.3 V2-3 in your employee handbook for appropriate procedures to deal with excessive radiation damage if you do not make it to a shelter in time.";
     }
 }
@@ -3493,8 +3494,8 @@ public partial class obj_item_paper_pamphlet_violent_video_games : obj_item_pape
     // tg: code/modules/awaymissions/pamphlet.dm:14
     public obj_item_paper_pamphlet_violent_video_games()
     {
-        name = "pamphlet - 'Violent Video Games and You'";
-        desc = "A pamphlet encouraging the reader to maintain a balanced lifestyle and take care of their mental health, while still enjoying video games in a healthy way. You probably don't need this...";
+        name = Tt.obj_item_paper_pamphlet_violent_video_games.Text;
+        desc = Tt.obj_item_paper_pamphlet_violent_video_games__desc.Text;
         default_raw_text = "They don't make you kill people. There, we said it. Now get back to work!";
     }
 }
@@ -3519,7 +3520,7 @@ public partial class obj_item_paper_pamphlet_cybernetics
     // tg: code/modules/awaymissions/pamphlet.dm:51
     public obj_item_paper_pamphlet_cybernetics()
     {
-        name = "pamphlet - 'Synthman's Cybernetic Starter Gear!'";
+        name = Tt.obj_item_paper_pamphlet_cybernetics.Text;
         default_raw_text = "Join the Body Modder Revolution today! We are offering FREE SAMPLES of the latest and greatest cybernetic augments by Synthman Co. to you in this rare exclusive offer! With this letter, you are being gifted a special limited edition choice NTSDA-certified grade-A cybernetic implant, FREE OF CHARGE! Build up your body to GREATNESS with Synthman's new exclusive line of cybernetic products! Become greater, stronger, and BETTER today!";
     }
 }
@@ -3535,7 +3536,7 @@ public partial class obj_item_paper_pamphlet_centcom_visitor_info : obj_item_pap
     // tg: code/modules/awaymissions/mission_code/centcomAway.dm:40
     public obj_item_paper_pamphlet_centcom_visitor_info()
     {
-        name = "Visitor Info Pamphlet";
+        name = Tt.obj_item_paper_pamphlet_centcom_visitor_info.Text;
         default_raw_text = "<b> XCC-P5831 Visitor Information </b><br>Greetings, visitor, to  XCC-P5831! As you may know, this outpost was once used as Nanotrasen's CENTRAL COMMAND STATION, organizing and coordinating company projects across the vastness of space. <br>Since the completion of the much more efficient CC-A5831 on March 8, 2553, XCC-P5831 no longer acts as NT's base of operations but still plays a very important role its corporate affairs; serving as a supply and repair depot, as well as being host to its most important legal proceedingsand the thrilling pay-per-view broadcasts of <i>PLASTEEL CHEF</i> and <i>THUNDERDOME LIVE</i>.<br> We hope you enjoy your stay!";
     }
 }
@@ -3563,7 +3564,7 @@ public partial class obj_item_paper_pamphlet_ruin_originalcontent_stickman : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/originalcontent.dm:11
     public obj_item_paper_pamphlet_ruin_originalcontent_stickman()
     {
-        name = "Painting - 'BANG'";
+        name = Tt.obj_item_paper_pamphlet_ruin_originalcontent_stickman.Text;
         default_raw_text = "<i>This picture depicts a crudely-drawn stickman firing a crudely-drawn gun.</i>";
         icon_state = "painting4";
     }
@@ -3576,7 +3577,7 @@ public partial class obj_item_paper_pamphlet_ruin_originalcontent_treeside : obj
     // tg: code/modules/mapfluff/ruins/spaceruin_code/originalcontent.dm:16
     public obj_item_paper_pamphlet_ruin_originalcontent_treeside()
     {
-        name = "Painting - 'Treeside'";
+        name = Tt.obj_item_paper_pamphlet_ruin_originalcontent_treeside.Text;
         default_raw_text = "<i>This picture depicts a sunny day on a lush hillside, set under a shaded tree.</i>";
     }
 }
@@ -3588,7 +3589,7 @@ public partial class obj_item_paper_pamphlet_ruin_originalcontent_pennywise : ob
     // tg: code/modules/mapfluff/ruins/spaceruin_code/originalcontent.dm:20
     public obj_item_paper_pamphlet_ruin_originalcontent_pennywise()
     {
-        name = "Painting - 'Pennywise'";
+        name = Tt.obj_item_paper_pamphlet_ruin_originalcontent_pennywise.Text;
         default_raw_text = "<i>This picture depicts a smiling clown. Something doesn't feel right about this...</i>";
         icon_state = "painting3";
     }
@@ -3601,7 +3602,7 @@ public partial class obj_item_paper_pamphlet_ruin_originalcontent_yelling : obj_
     // tg: code/modules/mapfluff/ruins/spaceruin_code/originalcontent.dm:25
     public obj_item_paper_pamphlet_ruin_originalcontent_yelling()
     {
-        name = "Painting - 'Hands-On-Face'";
+        name = Tt.obj_item_paper_pamphlet_ruin_originalcontent_yelling.Text;
         default_raw_text = "<i>This picture depicts a man yelling on a bridge for no apparent reason.</i>";
         icon_state = "painting2";
     }
@@ -3614,7 +3615,7 @@ public partial class obj_item_paper_pamphlet_ruin_spacehotel : obj_item_paper_pa
     // tg: code/modules/mapfluff/ruins/spaceruin_code/spacehotel.dm:9
     public obj_item_paper_pamphlet_ruin_spacehotel()
     {
-        name = "hotel pamphlet";
+        name = Tt.obj_item_paper_pamphlet_ruin_spacehotel.Text;
         default_raw_text = "<center><b>The Twin Nexus Hotel</center></b><br><center><i>A place of Sanctuary</i></center><br><br><center>Welcome to The Twin-Nexus Hotel, [insert name here]! The loyal staff strive to their best effort to cater for the best possible experience for all space(wo)men! If you have any questions or comments, please ask one of our on-board staff for more information.</center>";
     }
 }
@@ -3637,8 +3638,8 @@ public partial class obj_item_paper_valentine
     // tg: code/modules/events/holiday/vday.dm:126
     public obj_item_paper_valentine()
     {
-        name = "valentine";
-        desc = "A Valentine's card! Wonder what it says...";
+        name = Tt.obj_item_paper_valentine.Text;
+        desc = Tt.obj_item_paper_valentine__desc.Text;
         icon = Dm.resource("icons/obj/toys/playing_cards.dmi");
         icon_state = "sc_Ace of Hearts_syndicate";
         show_written_words = 0;
@@ -3652,10 +3653,10 @@ public partial class obj_item_paper_lures_instructions : obj_item_paper
     // tg: code/modules/fishing/fishing_equipment.dm:569
     public obj_item_paper_lures_instructions()
     {
-        name = "instructions paper";
+        name = Tt.obj_item_paper_lures_instructions.Text;
         icon_state = "slipfull";
         show_written_words = 0;
-        desc = "A piece of grey paper with a how-to for dummies about fishing lures printed on it. Smells cheap.";
+        desc = Tt.obj_item_paper_lures_instructions__desc.Text;
         default_raw_text = "<b>Thank you for buying this set.</b><br>This a simple non-exhaustive set of instructions on how to use fishing lures, some information may be slightly incorrect or oversimplified.<br><br>First and foremost, fishing lures are <b>inedible, artificial baits</b> sturdy enough to not end up being consumed by the hungry fish. However, they need to be <b>spun at intervals</b> to replicate the motion of a prey or organic bait and tempt the fish, since a piece of plastic and metal ins't all that appetitizing by itself. <b>Different lures</b> can be used to catch <b>different fish</b>.<br><br>To help you, each lure comes with a <b>small light</b> diode that's attached to the <b>float</b> of your fishing rod. A float is basically the thing bobbing up'n'down above the fishing spot. The light will flash <b>green</b> and a <b>sound</b> cue will be played when the lure is <b>ready</b> to be spun. Do <b>not</b> spin while the light is still <b>red</b>.<br><br>That's all, best of luck to your angling journey.";
     }
 }
@@ -3667,8 +3668,8 @@ public partial class obj_item_paper_default_lawset_list
     // tg: code/modules/jobs/job_types/station_trait/human_ai.dm:138
     public obj_item_paper_default_lawset_list()
     {
-        name = "Lawset Note";
-        desc = "A note explaining the lawset, quickly written yet everso important.";
+        name = Tt.obj_item_paper_default_lawset_list.Text;
+        desc = Tt.obj_item_paper_default_lawset_list__desc.Text;
     }
 }
 
@@ -3687,8 +3688,8 @@ public partial class obj_item_paper_ruins_derelict_sulaco_birthday : obj_item_pa
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:9
     public obj_item_paper_ruins_derelict_sulaco_birthday()
     {
-        name = "to our captain";
-        desc = "Although faint, you can make out the words 'always faithful!' on the back of this photo.";
+        name = Tt.obj_item_paper_ruins_derelict_sulaco_birthday.Text;
+        desc = Tt.obj_item_paper_ruins_derelict_sulaco_birthday__desc.Text;
         icon = Dm.resource("icons/obj/art/camera.dmi");
         icon_state = "photo";
         show_written_words = 0;
@@ -3705,7 +3706,7 @@ public partial class obj_item_paper_carbon
     // tg: code/modules/paperwork/carbonpaper.dm:2
     public obj_item_paper_carbon()
     {
-        name = "sheet of carbon";
+        name = Tt.obj_item_paper_carbon.Text;
         icon_state = "paper_stack";
         inhand_icon_state = "paper";
         show_written_words = 0;
@@ -3746,7 +3747,7 @@ public partial class obj_item_paper_construction
     // tg: code/modules/paperwork/paper.dm:913
     public obj_item_paper_construction()
     {
-        name = "construction paper";
+        name = Tt.obj_item_paper_construction.Text;
         icon = Dm.resource("icons/effects/random_spawners.dmi");
     }
 }
@@ -3758,7 +3759,7 @@ public partial class obj_item_paper_natural : obj_item_paper
     // tg: code/modules/paperwork/paper.dm:923
     public obj_item_paper_natural()
     {
-        name = "natural paper";
+        name = Tt.obj_item_paper_natural.Text;
         color = "#FFF5ED";
     }
 }
@@ -3772,7 +3773,7 @@ public partial class obj_item_paper_secretrecipe
     // tg: code/modules/reagents/chemistry/recipes/special.dm:231
     public obj_item_paper_secretrecipe()
     {
-        name = "Old Recipe";
+        name = Tt.obj_item_paper_secretrecipe.Text;
     }
 
     // tg: code/modules/reagents/chemistry/recipes/special.dm:233
@@ -3790,7 +3791,7 @@ public partial class obj_item_paper_secretrecipe_gorgium
     // tg: code/modules/reagents/chemistry/recipes/special.dm:298
     public obj_item_paper_secretrecipe_gorgium()
     {
-        name = "paper";
+        name = Tt.obj_item_paper_secretrecipe_gorgium.Text;
     }
 
     // tg: code/modules/reagents/chemistry/recipes/special.dm:299
@@ -3808,7 +3809,7 @@ public partial class obj_item_paper_secretrecipe_metalgen
     // tg: code/modules/reagents/chemistry/recipes/special.dm:308
     public obj_item_paper_secretrecipe_metalgen()
     {
-        name = "paper";
+        name = Tt.obj_item_paper_secretrecipe_metalgen.Text;
     }
 
     // tg: code/modules/reagents/chemistry/recipes/special.dm:309

@@ -130,7 +130,7 @@ interface-hacked = интерфейс взломан
 # machine draft
 alert-foreign-software-execution-prevent = ТРЕВОГА: запуск постороннего ПО предотвращён.
 # machine draft
-alert-cyborg-unit-successfully-defended = ТРЕВОГА: Киборг [{ $a1 }\] успешно защитился от подрыва.
+alert-cyborg-unit-successfully-defended = ТРЕВОГА: Киборг [{ $a1 }] успешно защитился от подрыва.
 # machine draft
 alert-foreign-software-detected = ВНИМАНИЕ: обнаружено постороннее ПО.
 # BandaStation: code/modules/antagonists/fugitive/fugitive.dm

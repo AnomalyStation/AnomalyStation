@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_toy;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,8 +58,8 @@ public partial class obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:2
     public obj_item_toy_plush()
     {
-        name = "plush";
-        desc = "This is the special coder plush, do not steal.";
+        name = Tt.obj_item_toy_plush.Text;
+        desc = Tt.obj_item_toy_plush__desc.Text;
         icon = Dm.resource("icons/obj/toys/plushes.dmi");
         icon_state = "debug";
         worn_icon_state = "plushie";
@@ -88,8 +89,8 @@ public partial class obj_item_toy_plush_moth
     // tg: code/game/objects/items/plushes.dm:688
     public obj_item_toy_plush_moth()
     {
-        name = "moth plushie";
-        desc = "A plushie depicting an adorable mothperson. It's a huggable bug!";
+        name = Tt.obj_item_toy_plush_moth.Text;
+        desc = Tt.obj_item_toy_plush_moth__desc.Text;
         icon_state = "moffplush";
         inhand_icon_state = null;
     }
@@ -111,8 +112,8 @@ public partial class obj_item_toy_plush_lizard_plushie
     // tg: code/game/objects/items/plushes.dm:520
     public obj_item_toy_plush_lizard_plushie()
     {
-        name = "lizard plushie";
-        desc = "An adorable stuffed toy that resembles a lizardperson.";
+        name = Tt.obj_item_toy_plush_lizard_plushie.Text;
+        desc = Tt.obj_item_toy_plush_lizard_plushie__desc.Text;
         icon_state = "map_plushie_lizard";
         greyscale_config = typeof(datum_greyscale_config_plush_lizard);
     }
@@ -134,7 +135,7 @@ public partial class obj_item_toy_plush_lizard_plushie_green : obj_item_toy_plus
     // tg: code/game/objects/items/plushes.dm:544
     public obj_item_toy_plush_lizard_plushie_green()
     {
-        desc = "An adorable stuffed toy that resembles a green lizardperson. This one fills you with nostalgia and soul.";
+        desc = Tt.obj_item_toy_plush_lizard_plushie_green__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/toy/plush/lizard_plushie/green";
         post_init_icon_state = "map_plushie_lizard";
@@ -149,7 +150,7 @@ public partial class obj_item_toy_plush_lizard_plushie_greyscale : obj_item_toy_
     // tg: code/game/objects/items/plushes.dm:551
     public obj_item_toy_plush_lizard_plushie_greyscale()
     {
-        desc = "An adorable stuffed toy that resembles a lizardperson. This one has been custom made.";
+        desc = Tt.obj_item_toy_plush_lizard_plushie_greyscale__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/toy/plush/lizard_plushie/greyscale";
         post_init_icon_state = "map_plushie_lizard";
@@ -165,8 +166,8 @@ public partial class obj_item_toy_plush_lizard_plushie_space : obj_item_toy_plus
     // tg: code/game/objects/items/plushes.dm:559
     public obj_item_toy_plush_lizard_plushie_space()
     {
-        name = "space lizard plushie";
-        desc = "An adorable stuffed toy that resembles a very determined spacefaring lizardperson. To infinity and beyond, little guy.";
+        name = Tt.obj_item_toy_plush_lizard_plushie_space.Text;
+        desc = Tt.obj_item_toy_plush_lizard_plushie_space__desc.Text;
         icon_state = "map_plushie_spacelizard";
         greyscale_config = typeof(datum_greyscale_config_plush_spacelizard);
     }
@@ -187,7 +188,7 @@ public partial class obj_item_toy_plush_lizard_plushie_space_green : obj_item_to
     // tg: code/game/objects/items/plushes.dm:568
     public obj_item_toy_plush_lizard_plushie_space_green()
     {
-        desc = "An adorable stuffed toy that resembles a very determined spacefaring green lizardperson. To infinity and beyond, little guy. This one fills you with nostalgia and soul.";
+        desc = Tt.obj_item_toy_plush_lizard_plushie_space_green__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/toy/plush/lizard_plushie/space/green";
         post_init_icon_state = "map_plushie_spacelizard";
@@ -202,8 +203,8 @@ public partial class obj_item_toy_plush_carpplushie : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:395
     public obj_item_toy_plush_carpplushie()
     {
-        name = "space carp plushie";
-        desc = "An adorable stuffed toy that resembles a space carp.";
+        name = Tt.obj_item_toy_plush_carpplushie.Text;
+        desc = Tt.obj_item_toy_plush_carpplushie__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/toy/plush/carpplushie";
         worn_icon = "carp";
@@ -258,8 +259,8 @@ public partial class obj_item_toy_plush_carpplushie_nullrod
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:595
     public obj_item_toy_plush_carpplushie_nullrod()
     {
-        name = "carp-sie plushie";
-        desc = "An adorable stuffed toy that resembles the god of all carp. The teeth look pretty sharp. Activate it to receive the blessing of Carp-Sie.";
+        name = Tt.obj_item_toy_plush_carpplushie_nullrod.Text;
+        desc = Tt.obj_item_toy_plush_carpplushie_nullrod__desc.Text;
         worn_icon_state = "nullrod";
         lefthand_file = Dm.resource("icons/mob/inhands/items_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items_righthand.dmi");
@@ -277,8 +278,8 @@ public partial class obj_item_toy_plush_bubbleplush : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:409
     public obj_item_toy_plush_bubbleplush()
     {
-        name = Dm.text("\\improper Bubblegum plushie");
-        desc = "The friendly red demon that gives good miners gifts.";
+        name = Tt.obj_item_toy_plush_bubbleplush.Text;
+        desc = Tt.obj_item_toy_plush_bubbleplush__desc.Text;
         icon_state = "bubbleplush";
     }
 
@@ -301,8 +302,8 @@ public partial class obj_item_toy_plush_ratplush
     // tg: code/game/objects/items/plushes.dm:417
     public obj_item_toy_plush_ratplush()
     {
-        name = Dm.text("\\improper Ratvar plushie");
-        desc = "An adorable plushie of the clockwork justiciar himself with new and improved spring arm action.";
+        name = Tt.obj_item_toy_plush_ratplush.Text;
+        desc = Tt.obj_item_toy_plush_ratplush__desc.Text;
         icon_state = "plushvar";
         worn_icon = "ratvar";
         divine = 1;
@@ -319,8 +320,8 @@ public partial class obj_item_toy_plush_narplush
     // tg: code/game/objects/items/plushes.dm:505
     public obj_item_toy_plush_narplush()
     {
-        name = Dm.text("\\improper Nar'Sie plushie");
-        desc = "A small stuffed doll of the elder goddess Nar'Sie. Who thought this was a good children's toy?";
+        name = Tt.obj_item_toy_plush_narplush.Text;
+        desc = Tt.obj_item_toy_plush_narplush__desc.Text;
         icon_state = "narplush";
         worn_icon = "narsie";
         divine = 1;
@@ -335,8 +336,8 @@ public partial class obj_item_toy_plush_snakeplushie : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:575
     public obj_item_toy_plush_snakeplushie()
     {
-        name = "snake plushie";
-        desc = "An adorable stuffed toy that resembles a snake. Not to be mistaken for the real thing.";
+        name = Tt.obj_item_toy_plush_snakeplushie.Text;
+        desc = Tt.obj_item_toy_plush_snakeplushie__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/toy/plush/snakeplushie";
         post_init_icon_state = "map_plushie_snake";
@@ -362,8 +363,8 @@ public partial class obj_item_toy_plush_nukeplushie : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:588
     public obj_item_toy_plush_nukeplushie()
     {
-        name = "operative plushie";
-        desc = "A stuffed toy that resembles a syndicate nuclear operative. The tag claims operatives to be purely fictitious.";
+        name = Tt.obj_item_toy_plush_nukeplushie.Text;
+        desc = Tt.obj_item_toy_plush_nukeplushie__desc.Text;
         icon_state = "plushie_nuke";
         inhand_icon_state = null;
     }
@@ -385,8 +386,8 @@ public partial class obj_item_toy_plush_plasmamanplushie : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:597
     public obj_item_toy_plush_plasmamanplushie()
     {
-        name = "plasmaman plushie";
-        desc = "A stuffed toy that resembles your purple coworkers. Mmm, yeah, in true plasmaman fashion, it's not cute at all despite the designer's best efforts.";
+        name = Tt.obj_item_toy_plush_plasmamanplushie.Text;
+        desc = Tt.obj_item_toy_plush_plasmamanplushie__desc.Text;
         icon_state = "plushie_pman";
         inhand_icon_state = null;
     }
@@ -408,8 +409,8 @@ public partial class obj_item_toy_plush_slimeplushie : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:606
     public obj_item_toy_plush_slimeplushie()
     {
-        name = "slime plushie";
-        desc = "An adorable stuffed toy that resembles a slime. It is practically just a hacky sack.";
+        name = Tt.obj_item_toy_plush_slimeplushie.Text;
+        desc = Tt.obj_item_toy_plush_slimeplushie__desc.Text;
         icon = Dm.resource("icons/map_icons/items/_item.dmi");
         icon_state = "/obj/item/toy/plush/slimeplushie";
         post_init_icon_state = "map_plushie_slime";
@@ -436,8 +437,8 @@ public partial class obj_item_toy_plush_awakenedplushie
     // tg: code/game/objects/items/plushes.dm:621
     public obj_item_toy_plush_awakenedplushie()
     {
-        name = "awakened plushie";
-        desc = "An ancient plushie that has grown enlightened to the true nature of reality.";
+        name = Tt.obj_item_toy_plush_awakenedplushie.Text;
+        desc = Tt.obj_item_toy_plush_awakenedplushie__desc.Text;
         icon_state = "plushie_awake";
         inhand_icon_state = null;
     }
@@ -452,8 +453,8 @@ public partial class obj_item_toy_plush_whiny_plushie
     // tg: code/game/objects/items/plushes.dm:631
     public obj_item_toy_plush_whiny_plushie()
     {
-        name = "whiny plushie";
-        desc = "An ancient plushie that demands constant companionship, after being forgotten for too long.";
+        name = Tt.obj_item_toy_plush_whiny_plushie.Text;
+        desc = Tt.obj_item_toy_plush_whiny_plushie__desc.Text;
         icon_state = "plushie_whiny";
         inhand_icon_state = null;
     }
@@ -466,8 +467,8 @@ public partial class obj_item_toy_plush_beeplushie : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:678
     public obj_item_toy_plush_beeplushie()
     {
-        name = "bee plushie";
-        desc = "A cute toy that resembles an even cuter bee.";
+        name = Tt.obj_item_toy_plush_beeplushie.Text;
+        desc = Tt.obj_item_toy_plush_beeplushie__desc.Text;
         icon_state = "plushie_h";
         inhand_icon_state = null;
         gender = "female";
@@ -490,8 +491,8 @@ public partial class obj_item_toy_plush_pkplush : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:716
     public obj_item_toy_plush_pkplush()
     {
-        name = "peacekeeper plushie";
-        desc = "A plushie depicting a peacekeeper cyborg. Only you can prevent human harm!";
+        name = Tt.obj_item_toy_plush_pkplush.Text;
+        desc = Tt.obj_item_toy_plush_pkplush__desc.Text;
         icon_state = "pkplush";
     }
 
@@ -512,8 +513,8 @@ public partial class obj_item_toy_plush_rouny : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:724
     public obj_item_toy_plush_rouny()
     {
-        name = "runner plushie";
-        desc = "A plushie depicting a xenomorph runner, made to commemorate the centenary of the Battle of LV-426. Much cuddlier than the real thing.";
+        name = Tt.obj_item_toy_plush_rouny.Text;
+        desc = Tt.obj_item_toy_plush_rouny__desc.Text;
         icon_state = "rouny";
         inhand_icon_state = null;
     }
@@ -535,8 +536,8 @@ public partial class obj_item_toy_plush_abductor : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:733
     public obj_item_toy_plush_abductor()
     {
-        name = "abductor plushie";
-        desc = "A plushie depicting an alien abductor. The tag on it is in an indecipherable language.";
+        name = Tt.obj_item_toy_plush_abductor.Text;
+        desc = Tt.obj_item_toy_plush_abductor__desc.Text;
         icon_state = "abductor";
         inhand_icon_state = null;
     }
@@ -557,8 +558,8 @@ public partial class obj_item_toy_plush_abductor_agent : obj_item_toy_plush_abdu
     // tg: code/game/objects/items/plushes.dm:742
     public obj_item_toy_plush_abductor_agent()
     {
-        name = "abductor agent plushie";
-        desc = "A plushie depicting an alien abductor agent. The stun baton is attached to the hand of the plushie, and appears to be inert. I wouldn't stay alone with it.";
+        name = Tt.obj_item_toy_plush_abductor_agent.Text;
+        desc = Tt.obj_item_toy_plush_abductor_agent__desc.Text;
         icon_state = "abductor_agent";
         inhand_icon_state = null;
     }
@@ -579,8 +580,8 @@ public partial class obj_item_toy_plush_shark : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:754
     public obj_item_toy_plush_shark()
     {
-        name = "shark plushie";
-        desc = "A plushie depicting a somewhat cartoonish shark. The tag calls it a 'hákarl', noting that it was made by an obscure furniture manufacturer in old Scandinavia.";
+        name = Tt.obj_item_toy_plush_shark.Text;
+        desc = Tt.obj_item_toy_plush_shark__desc.Text;
         lefthand_file = Dm.resource("icons/mob/inhands/items/plushes_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/items/plushes_righthand.dmi");
         icon_state = "blahaj";
@@ -603,8 +604,8 @@ public partial class obj_item_toy_plush_donkpocket : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:764
     public obj_item_toy_plush_donkpocket()
     {
-        name = "donk pocket plushie";
-        desc = "The stuffed companion of choice for the seasoned traitor.";
+        name = Tt.obj_item_toy_plush_donkpocket.Text;
+        desc = Tt.obj_item_toy_plush_donkpocket__desc.Text;
         icon_state = "donkpocket";
     }
 
@@ -624,8 +625,8 @@ public partial class obj_item_toy_plush_human : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:771
     public obj_item_toy_plush_human()
     {
-        name = "human plushie";
-        desc = "This is a felt plush of a human. All craftsmanship is of the lowest quality. The human is crying. The human is screaming.";
+        name = Tt.obj_item_toy_plush_human.Text;
+        desc = Tt.obj_item_toy_plush_human__desc.Text;
         icon_state = "plushie_human";
         inhand_icon_state = null;
     }
@@ -647,8 +648,8 @@ public partial class obj_item_toy_plush_horse : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:783
     public obj_item_toy_plush_horse()
     {
-        name = "horse plushie";
-        desc = "A squishy soft horse plushie. This one is bay with white socks.";
+        name = Tt.obj_item_toy_plush_horse.Text;
+        desc = Tt.obj_item_toy_plush_horse__desc.Text;
         icon_state = "horse";
     }
 
@@ -668,8 +669,8 @@ public partial class obj_item_toy_plush_unicorn : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:790
     public obj_item_toy_plush_unicorn()
     {
-        name = "unicorn plushie";
-        desc = "A squishy soft unicorn plushie. It has a magical aura.";
+        name = Tt.obj_item_toy_plush_unicorn.Text;
+        desc = Tt.obj_item_toy_plush_unicorn__desc.Text;
         icon_state = "unicorn";
     }
 
@@ -691,8 +692,8 @@ public partial class obj_item_toy_plush_monkey
     // tg: code/game/objects/items/plushes.dm:797
     public obj_item_toy_plush_monkey()
     {
-        name = "monkey plushie";
-        desc = "The tag reads: 'Oop eek! I'm a chimpanzee!', with 'Now in JUMBO SIZE!' on the flipside.";
+        name = Tt.obj_item_toy_plush_monkey.Text;
+        desc = Tt.obj_item_toy_plush_monkey__desc.Text;
         w_class = 4;
         throw_range = 2;
         throw_speed = 1;
@@ -741,8 +742,8 @@ public partial class obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:25
     public obj_item_toy_crayon()
     {
-        name = "crayon";
-        desc = "A colourful crayon. Looks tasty. Mmmm...";
+        name = Tt.obj_item_toy_crayon.Text;
+        desc = Tt.obj_item_toy_crayon__desc.Text;
         icon = Dm.resource("icons/obj/art/crayons.dmi");
         icon_state = "crayonred";
         worn_icon_state = "crayon";
@@ -767,7 +768,7 @@ public partial class obj_item_toy_crayon_red : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:637
     public obj_item_toy_crayon_red()
     {
-        name = "red crayon";
+        name = Tt.obj_item_toy_crayon_red.Text;
         icon_state = "crayonred";
         paint_color = "#DA0000";
         crayon_color = "red";
@@ -789,7 +790,7 @@ public partial class obj_item_toy_crayon_orange : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:645
     public obj_item_toy_crayon_orange()
     {
-        name = "orange crayon";
+        name = Tt.obj_item_toy_crayon_orange.Text;
         icon_state = "crayonorange";
         paint_color = "#FF9300";
         crayon_color = "orange";
@@ -811,7 +812,7 @@ public partial class obj_item_toy_crayon_yellow : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:653
     public obj_item_toy_crayon_yellow()
     {
-        name = "yellow crayon";
+        name = Tt.obj_item_toy_crayon_yellow.Text;
         icon_state = "crayonyellow";
         paint_color = "#FFF200";
         crayon_color = "yellow";
@@ -833,7 +834,7 @@ public partial class obj_item_toy_crayon_green : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:661
     public obj_item_toy_crayon_green()
     {
-        name = "green crayon";
+        name = Tt.obj_item_toy_crayon_green.Text;
         icon_state = "crayongreen";
         paint_color = "#A8E61D";
         crayon_color = "green";
@@ -855,7 +856,7 @@ public partial class obj_item_toy_crayon_blue : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:669
     public obj_item_toy_crayon_blue()
     {
-        name = "blue crayon";
+        name = Tt.obj_item_toy_crayon_blue.Text;
         icon_state = "crayonblue";
         paint_color = "#00B7EF";
         crayon_color = "blue";
@@ -877,7 +878,7 @@ public partial class obj_item_toy_crayon_purple : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:677
     public obj_item_toy_crayon_purple()
     {
-        name = "purple crayon";
+        name = Tt.obj_item_toy_crayon_purple.Text;
         icon_state = "crayonpurple";
         paint_color = "#DA00FF";
         crayon_color = "purple";
@@ -899,7 +900,7 @@ public partial class obj_item_toy_crayon_black : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:685
     public obj_item_toy_crayon_black()
     {
-        name = "black crayon";
+        name = Tt.obj_item_toy_crayon_black.Text;
         icon_state = "crayonblack";
         paint_color = "#1C1C1C";
         crayon_color = "black";
@@ -921,8 +922,8 @@ public partial class obj_item_toy_crayon_white : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:693
     public obj_item_toy_crayon_white()
     {
-        name = "stick of chalk";
-        desc = "A stark-white stick of chalk.";
+        name = Tt.obj_item_toy_crayon_white.Text;
+        desc = Tt.obj_item_toy_crayon_white__desc.Text;
         icon_state = "crayonwhite";
         paint_color = "#FFFFFF";
         crayon_color = "white";
@@ -945,9 +946,9 @@ public partial class obj_item_toy_crayon_mime : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:703
     public obj_item_toy_crayon_mime()
     {
-        name = "mime crayon";
+        name = Tt.obj_item_toy_crayon_mime.Text;
         icon_state = "crayonmime";
-        desc = "A very sad-looking crayon.";
+        desc = Tt.obj_item_toy_crayon_mime__desc.Text;
         paint_color = "#FFFFFF";
         crayon_color = "mime";
         charges = -1;
@@ -969,7 +970,7 @@ public partial class obj_item_toy_crayon_rainbow
     // tg: code/game/objects/items/crayons.dm:713
     public obj_item_toy_crayon_rainbow()
     {
-        name = "rainbow crayon";
+        name = Tt.obj_item_toy_crayon_rainbow.Text;
         icon_state = "crayonrainbow";
         paint_color = "#FFF000";
         crayon_color = "rainbow";
@@ -993,7 +994,7 @@ public partial class obj_item_toy_crayon_spraycan
     // tg: code/game/objects/items/crayons.dm:770
     public obj_item_toy_crayon_spraycan()
     {
-        name = "spray can";
+        name = Tt.obj_item_toy_crayon_spraycan.Text;
         icon_state = "spraycan";
         worn_icon_state = "spraycan";
         icon_capped = "spraycan_cap";
@@ -1003,7 +1004,7 @@ public partial class obj_item_toy_crayon_spraycan
         inhand_icon_state = "spraycan";
         lefthand_file = Dm.resource("icons/mob/inhands/equipment/hydroponics_lefthand.dmi");
         righthand_file = Dm.resource("icons/mob/inhands/equipment/hydroponics_righthand.dmi");
-        desc = "A metallic container containing tasty paint.";
+        desc = Tt.obj_item_toy_crayon_spraycan__desc.Text;
         w_class = 2;
         custom_price = 125;
         instant = 1;
@@ -1033,8 +1034,8 @@ public partial class obj_item_toy_crayon_spraycan_borg
     // tg: code/game/objects/items/crayons.dm:1048
     public obj_item_toy_crayon_spraycan_borg()
     {
-        name = "cyborg spraycan";
-        desc = "A metallic container containing shiny synthesised paint.";
+        name = Tt.obj_item_toy_crayon_spraycan_borg.Text;
+        desc = Tt.obj_item_toy_crayon_spraycan_borg__desc.Text;
         charges = -1;
     }
 }
@@ -1046,8 +1047,8 @@ public partial class obj_item_toy_crayon_spraycan_hellcan
     // tg: code/game/objects/items/crayons.dm:1067
     public obj_item_toy_crayon_spraycan_hellcan()
     {
-        name = "hellcan";
-        desc = "This spraycan doesn't seem to be filled with paint...";
+        name = Tt.obj_item_toy_crayon_spraycan_hellcan.Text;
+        desc = Tt.obj_item_toy_crayon_spraycan_hellcan__desc.Text;
         icon_state = "deathcan2_cap";
         icon_capped = "deathcan2_cap";
         icon_uncapped = "deathcan2";
@@ -1074,8 +1075,8 @@ public partial class obj_item_toy_crayon_spraycan_lubecan
     // tg: code/game/objects/items/crayons.dm:1085
     public obj_item_toy_crayon_spraycan_lubecan()
     {
-        name = "slippery spraycan";
-        desc = "You can barely keep hold of this thing.";
+        name = Tt.obj_item_toy_crayon_spraycan_lubecan.Text;
+        desc = Tt.obj_item_toy_crayon_spraycan_lubecan__desc.Text;
         icon_state = "clowncan2_cap";
         icon_capped = "clowncan2_cap";
         icon_uncapped = "clowncan2";
@@ -1099,8 +1100,8 @@ public partial class obj_item_toy_crayon_spraycan_mimecan : obj_item_toy_crayon_
     // tg: code/game/objects/items/crayons.dm:1100
     public obj_item_toy_crayon_spraycan_mimecan()
     {
-        name = "silent spraycan";
-        desc = "Art is best seen, not heard.";
+        name = Tt.obj_item_toy_crayon_spraycan_mimecan.Text;
+        desc = Tt.obj_item_toy_crayon_spraycan_mimecan__desc.Text;
         icon_state = "mimecan_cap";
         icon_capped = "mimecan_cap";
         icon_uncapped = "mimecan";
@@ -1126,9 +1127,9 @@ public partial class obj_item_toy_crayon_spraycan_infinite : obj_item_toy_crayon
     // tg: code/game/objects/items/crayons.dm:1115
     public obj_item_toy_crayon_spraycan_infinite()
     {
-        name = "infinite spraycan";
+        name = Tt.obj_item_toy_crayon_spraycan_infinite.Text;
         charges = -1;
-        desc = "Now with 30% more bluespace technology.";
+        desc = Tt.obj_item_toy_crayon_spraycan_infinite__desc.Text;
     }
 }
 
@@ -1139,8 +1140,8 @@ public partial class obj_item_toy_crayon_spraycan_roboticist : obj_item_toy_cray
     // tg: code/game/objects/items/crayons.dm:1120
     public obj_item_toy_crayon_spraycan_roboticist()
     {
-        name = "roboticist spraycan";
-        desc = "Paint for restyling unattached robotic limbs. Sadly doesn't shine like chrome.";
+        name = Tt.obj_item_toy_crayon_spraycan_roboticist.Text;
+        desc = Tt.obj_item_toy_crayon_spraycan_roboticist__desc.Text;
         icon_state = "robocan";
         icon_capped = "robocan_cap";
         icon_uncapped = "robocan";
@@ -1159,8 +1160,8 @@ public partial class obj_item_toy_eightball
     // tg: code/game/objects/items/eightball.dm:2
     public obj_item_toy_eightball()
     {
-        name = "magic eightball";
-        desc = "A black ball with a stenciled number eight in white on the side. It seems full of dark liquid.\nThe instructions state that you should ask your question aloud, and then shake.";
+        name = Tt.obj_item_toy_eightball.Text;
+        desc = Tt.obj_item_toy_eightball__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "eightball";
         w_class = 1;
@@ -1177,8 +1178,8 @@ public partial class obj_item_toy_eightball_broken
     // tg: code/game/objects/items/eightball.dm:99
     public obj_item_toy_eightball_broken()
     {
-        name = "broken magic eightball";
-        desc = "A black ball with a stenciled number eight in white on the side. It is cracked and seems empty.";
+        name = Tt.obj_item_toy_eightball_broken.Text;
+        desc = Tt.obj_item_toy_eightball_broken__desc.Text;
     }
 }
 
@@ -1247,7 +1248,7 @@ public partial class obj_item_toy_mecha_ripley : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:504
     public obj_item_toy_mecha_ripley()
     {
-        name = "toy Ripley MK-I";
+        name = Tt.obj_item_toy_mecha_ripley.Text;
         icon_state = "ripleytoy";
         max_combat_health = 4;
         special_attack_type = 2;
@@ -1262,7 +1263,7 @@ public partial class obj_item_toy_mecha_ripleymkii : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:511
     public obj_item_toy_mecha_ripleymkii()
     {
-        name = "toy Ripley MK-II";
+        name = Tt.obj_item_toy_mecha_ripleymkii.Text;
         icon_state = "ripleymkiitoy";
         max_combat_health = 5;
         special_attack_type = 2;
@@ -1277,7 +1278,7 @@ public partial class obj_item_toy_mecha_hauler : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:518
     public obj_item_toy_mecha_hauler()
     {
-        name = "toy Hauler";
+        name = Tt.obj_item_toy_mecha_hauler.Text;
         icon_state = "haulertoy";
         max_combat_health = 3;
         special_attack_type = 3;
@@ -1292,7 +1293,7 @@ public partial class obj_item_toy_mecha_clarke : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:525
     public obj_item_toy_mecha_clarke()
     {
-        name = "toy Clarke";
+        name = Tt.obj_item_toy_mecha_clarke.Text;
         icon_state = "clarketoy";
         max_combat_health = 4;
         special_attack_type = 3;
@@ -1307,7 +1308,7 @@ public partial class obj_item_toy_mecha_odysseus : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:532
     public obj_item_toy_mecha_odysseus()
     {
-        name = "toy Odysseus";
+        name = Tt.obj_item_toy_mecha_odysseus.Text;
         icon_state = "odysseustoy";
         max_combat_health = 4;
         special_attack_type = 1;
@@ -1322,7 +1323,7 @@ public partial class obj_item_toy_mecha_gygax : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:539
     public obj_item_toy_mecha_gygax()
     {
-        name = "toy Gygax";
+        name = Tt.obj_item_toy_mecha_gygax.Text;
         icon_state = "gygaxtoy";
         max_combat_health = 5;
         special_attack_type = 3;
@@ -1337,7 +1338,7 @@ public partial class obj_item_toy_mecha_durand : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:546
     public obj_item_toy_mecha_durand()
     {
-        name = "toy Durand";
+        name = Tt.obj_item_toy_mecha_durand.Text;
         icon_state = "durandtoy";
         max_combat_health = 6;
         special_attack_type = 1;
@@ -1352,7 +1353,7 @@ public partial class obj_item_toy_mecha_savannahivanov : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:553
     public obj_item_toy_mecha_savannahivanov()
     {
-        name = "toy Savannah-Ivanov";
+        name = Tt.obj_item_toy_mecha_savannahivanov.Text;
         icon_state = "savannahivanovtoy";
         max_combat_health = 7;
         special_attack_type = 3;
@@ -1367,7 +1368,7 @@ public partial class obj_item_toy_mecha_phazon : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:560
     public obj_item_toy_mecha_phazon()
     {
-        name = "toy Phazon";
+        name = Tt.obj_item_toy_mecha_phazon.Text;
         icon_state = "phazontoy";
         max_combat_health = 6;
         special_attack_type = 3;
@@ -1382,7 +1383,7 @@ public partial class obj_item_toy_mecha_honk
     // tg: code/game/objects/items/toy_mechs.dm:567
     public obj_item_toy_mecha_honk()
     {
-        name = "toy H.O.N.K.";
+        name = Tt.obj_item_toy_mecha_honk.Text;
         icon_state = "honktoy";
         max_combat_health = 4;
         special_attack_type = 4;
@@ -1398,7 +1399,7 @@ public partial class obj_item_toy_mecha_darkgygax : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:580
     public obj_item_toy_mecha_darkgygax()
     {
-        name = "toy Dark Gygax";
+        name = Tt.obj_item_toy_mecha_darkgygax.Text;
         icon_state = "darkgygaxtoy";
         max_combat_health = 6;
         special_attack_type = 3;
@@ -1413,7 +1414,7 @@ public partial class obj_item_toy_mecha_mauler : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:587
     public obj_item_toy_mecha_mauler()
     {
-        name = "toy Mauler";
+        name = Tt.obj_item_toy_mecha_mauler.Text;
         icon_state = "maulertoy";
         max_combat_health = 7;
         special_attack_type = 2;
@@ -1428,7 +1429,7 @@ public partial class obj_item_toy_mecha_darkhonk : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:594
     public obj_item_toy_mecha_darkhonk()
     {
-        name = "toy Dark H.O.N.K.";
+        name = Tt.obj_item_toy_mecha_darkhonk.Text;
         icon_state = "darkhonktoy";
         max_combat_health = 5;
         special_attack_type = 2;
@@ -1443,7 +1444,7 @@ public partial class obj_item_toy_mecha_deathripley
     // tg: code/game/objects/items/toy_mechs.dm:601
     public obj_item_toy_mecha_deathripley()
     {
-        name = "toy Death-Ripley";
+        name = Tt.obj_item_toy_mecha_deathripley.Text;
         icon_state = "deathripleytoy";
         max_combat_health = 5;
         special_attack_type = 4;
@@ -1459,7 +1460,7 @@ public partial class obj_item_toy_mecha_reticence
     // tg: code/game/objects/items/toy_mechs.dm:617
     public obj_item_toy_mecha_reticence()
     {
-        name = "toy Reticence";
+        name = Tt.obj_item_toy_mecha_reticence.Text;
         icon_state = "reticencetoy";
         quiet = 1;
         max_combat_health = 4;
@@ -1476,7 +1477,7 @@ public partial class obj_item_toy_mecha_marauder : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:631
     public obj_item_toy_mecha_marauder()
     {
-        name = "toy Marauder";
+        name = Tt.obj_item_toy_mecha_marauder.Text;
         icon_state = "maraudertoy";
         max_combat_health = 7;
         special_attack_type = 2;
@@ -1491,7 +1492,7 @@ public partial class obj_item_toy_mecha_seraph : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:638
     public obj_item_toy_mecha_seraph()
     {
-        name = "toy Seraph";
+        name = Tt.obj_item_toy_mecha_seraph.Text;
         icon_state = "seraphtoy";
         max_combat_health = 8;
         special_attack_type = 2;
@@ -1506,7 +1507,7 @@ public partial class obj_item_toy_mecha_firefighter : obj_item_toy_mecha
     // tg: code/game/objects/items/toy_mechs.dm:645
     public obj_item_toy_mecha_firefighter()
     {
-        name = "toy Firefighter";
+        name = Tt.obj_item_toy_mecha_firefighter.Text;
         icon_state = "firefightertoy";
         max_combat_health = 5;
         special_attack_type = 1;
@@ -1521,8 +1522,8 @@ public partial class obj_item_toy_waterballoon
     // tg: code/game/objects/items/toys.dm:51
     public obj_item_toy_waterballoon()
     {
-        name = "water balloon";
-        desc = "A translucent balloon. There's nothing in it.";
+        name = Tt.obj_item_toy_waterballoon.Text;
+        desc = Tt.obj_item_toy_waterballoon__desc.Text;
         icon = Dm.resource("icons/obj/toys/balloons.dmi");
         icon_state = "balloon_red-e";
         inhand_icon_state = "balloon-empty";
@@ -1546,8 +1547,8 @@ public partial class obj_item_toy_balloon
     // tg: code/game/objects/items/toys.dm:134
     public obj_item_toy_balloon()
     {
-        name = "balloon";
-        desc = "No birthday is complete without it. Sealed with a mechanical bluespace wrap so it remains floating no matter what.";
+        name = Tt.obj_item_toy_balloon.Text;
+        desc = Tt.obj_item_toy_balloon__desc.Text;
         icon = Dm.resource("icons/obj/toys/balloons.dmi");
         icon_state = "balloon";
         inhand_icon_state = "balloon";
@@ -1577,8 +1578,8 @@ public partial class obj_item_toy_balloon_long
     // tg: code/game/objects/items/toys.dm:152
     public obj_item_toy_balloon_long()
     {
-        name = "long balloon";
-        desc = "A perfect balloon to contort into goofy forms. Sealed with a mechanical bluespace wrap so it remains floating no matter what.";
+        name = Tt.obj_item_toy_balloon_long.Text;
+        desc = Tt.obj_item_toy_balloon_long__desc.Text;
         icon_state = "balloon_long";
         inhand_icon_state = "balloon";
         w_class = 3;
@@ -1599,8 +1600,8 @@ public partial class obj_item_toy_balloon_corgi : obj_item_toy_balloon
     // tg: code/game/objects/items/toys.dm:254
     public obj_item_toy_balloon_corgi()
     {
-        name = "corgi balloon";
-        desc = "A balloon in the shape of a corgi's head. For the all year good boys.";
+        name = Tt.obj_item_toy_balloon_corgi.Text;
+        desc = Tt.obj_item_toy_balloon_corgi__desc.Text;
         icon_state = "corgi";
         inhand_icon_state = "corgi";
         random_color = 0;
@@ -1614,8 +1615,8 @@ public partial class obj_item_toy_balloon_heart : obj_item_toy_balloon
     // tg: code/game/objects/items/toys.dm:261
     public obj_item_toy_balloon_heart()
     {
-        name = "heart balloon";
-        desc = "A balloon in the shape of a heart. How lovely";
+        name = Tt.obj_item_toy_balloon_heart.Text;
+        desc = Tt.obj_item_toy_balloon_heart__desc.Text;
         icon_state = "heart";
         inhand_icon_state = "heart";
         random_color = 0;
@@ -1629,8 +1630,8 @@ public partial class obj_item_toy_balloon_syndicate
     // tg: code/game/objects/items/toys.dm:268
     public obj_item_toy_balloon_syndicate()
     {
-        name = "syndicate balloon";
-        desc = "There is a tag on the back that reads \"FUK NT!11!\".";
+        name = Tt.obj_item_toy_balloon_syndicate.Text;
+        desc = Tt.obj_item_toy_balloon_syndicate__desc.Text;
         icon_state = "syndballoon";
         inhand_icon_state = "syndballoon";
         random_color = 0;
@@ -1644,8 +1645,8 @@ public partial class obj_item_toy_balloon_arrest : obj_item_toy_balloon
     // tg: code/game/objects/items/toys.dm:291
     public obj_item_toy_balloon_arrest()
     {
-        name = "arreyst balloon";
-        desc = "A half inflated balloon about a boyband named Arreyst that was popular about ten years ago, famous for making fun of red jumpsuits as unfashionable.";
+        name = Tt.obj_item_toy_balloon_arrest.Text;
+        desc = Tt.obj_item_toy_balloon_arrest__desc.Text;
         icon_state = "arrestballoon";
         inhand_icon_state = "arrestballoon";
         random_color = 0;
@@ -1659,8 +1660,8 @@ public partial class obj_item_toy_balloon_animal : obj_item_toy
     // tg: code/game/objects/items/toys.dm:304
     public obj_item_toy_balloon_animal()
     {
-        name = "balloon animal";
-        desc = "You shouldn't have this.";
+        name = Tt.obj_item_toy_balloon_animal.Text;
+        desc = Tt.obj_item_toy_balloon_animal__desc.Text;
         icon = Dm.resource("icons/obj/toys/balloons.dmi");
         inhand_icon_state = "balloon";
         lefthand_file = Dm.resource("icons/mob/inhands/items/balloons_lefthand.dmi");
@@ -1681,8 +1682,8 @@ public partial class obj_item_toy_balloon_animal_guy : obj_item_toy_balloon_anim
     // tg: code/game/objects/items/toys.dm:318
     public obj_item_toy_balloon_animal_guy()
     {
-        name = "balloon guy";
-        desc = "A balloon effigy of the everyday standard issue human guy. Wonder if he pays balloon taxes. He probably evades them.";
+        name = Tt.obj_item_toy_balloon_animal_guy.Text;
+        desc = Tt.obj_item_toy_balloon_animal_guy__desc.Text;
         icon_state = "balloon_guy";
     }
 }
@@ -1694,8 +1695,8 @@ public partial class obj_item_toy_balloon_animal_nukie : obj_item_toy_balloon_an
     // tg: code/game/objects/items/toys.dm:323
     public obj_item_toy_balloon_animal_nukie()
     {
-        name = "balloon nukie";
-        desc = "A balloon effigy of syndicate's nuclear operative. Either made to appease them and pray for survival, or to poke fun at them.";
+        name = Tt.obj_item_toy_balloon_animal_nukie.Text;
+        desc = Tt.obj_item_toy_balloon_animal_nukie__desc.Text;
         icon_state = "balloon_nukie";
     }
 }
@@ -1707,8 +1708,8 @@ public partial class obj_item_toy_balloon_animal_clown : obj_item_toy_balloon_an
     // tg: code/game/objects/items/toys.dm:328
     public obj_item_toy_balloon_animal_clown()
     {
-        name = "balloon clown";
-        desc = "A balloon clown, smiling from ear to ear and beyond!";
+        name = Tt.obj_item_toy_balloon_animal_clown.Text;
+        desc = Tt.obj_item_toy_balloon_animal_clown__desc.Text;
         icon_state = "balloon_clown";
     }
 }
@@ -1720,8 +1721,8 @@ public partial class obj_item_toy_balloon_animal_cat : obj_item_toy_balloon_anim
     // tg: code/game/objects/items/toys.dm:333
     public obj_item_toy_balloon_animal_cat()
     {
-        name = "balloon cat";
-        desc = "Without the sharp claws, balloon cats are possibly cuter than their live counterparts, though not as relatable, warm and fuzzy.";
+        name = Tt.obj_item_toy_balloon_animal_cat.Text;
+        desc = Tt.obj_item_toy_balloon_animal_cat__desc.Text;
         icon_state = "balloon_cat";
     }
 }
@@ -1733,8 +1734,8 @@ public partial class obj_item_toy_balloon_animal_fly : obj_item_toy_balloon_anim
     // tg: code/game/objects/items/toys.dm:338
     public obj_item_toy_balloon_animal_fly()
     {
-        name = "balloon fly";
-        desc = "A balloon effigy of a flyperson. Thankfully, it doesn't come with balloon vomit.";
+        name = Tt.obj_item_toy_balloon_animal_fly.Text;
+        desc = Tt.obj_item_toy_balloon_animal_fly__desc.Text;
         icon_state = "balloon_fly";
     }
 }
@@ -1746,8 +1747,8 @@ public partial class obj_item_toy_balloon_animal_podguy : obj_item_toy_balloon_a
     // tg: code/game/objects/items/toys.dm:343
     public obj_item_toy_balloon_animal_podguy()
     {
-        name = "balloon podguy";
-        desc = "A balloon effigy of a podperson. Though, actual podpeople have heads and not stalks and leaves.";
+        name = Tt.obj_item_toy_balloon_animal_podguy.Text;
+        desc = Tt.obj_item_toy_balloon_animal_podguy__desc.Text;
         icon_state = "balloon_podguy";
     }
 }
@@ -1759,8 +1760,8 @@ public partial class obj_item_toy_balloon_animal_ai : obj_item_toy_balloon_anima
     // tg: code/game/objects/items/toys.dm:348
     public obj_item_toy_balloon_animal_ai()
     {
-        name = "balloon ai core";
-        desc = "A somewhat unrealistic balloon effigy of the station's AI core. Actual AI probably wouldn't smile like this.";
+        name = Tt.obj_item_toy_balloon_animal_ai.Text;
+        desc = Tt.obj_item_toy_balloon_animal_ai__desc.Text;
         icon_state = "balloon_ai";
     }
 }
@@ -1772,8 +1773,8 @@ public partial class obj_item_toy_balloon_animal_dog : obj_item_toy_balloon_anim
     // tg: code/game/objects/items/toys.dm:353
     public obj_item_toy_balloon_animal_dog()
     {
-        name = "balloon dog";
-        desc = "A balloon effigy of the best boy. It cannot truly compare, but it makes an effort.";
+        name = Tt.obj_item_toy_balloon_animal_dog.Text;
+        desc = Tt.obj_item_toy_balloon_animal_dog__desc.Text;
         icon_state = "balloon_dog";
     }
 }
@@ -1785,8 +1786,8 @@ public partial class obj_item_toy_balloon_animal_xeno : obj_item_toy_balloon_ani
     // tg: code/game/objects/items/toys.dm:358
     public obj_item_toy_balloon_animal_xeno()
     {
-        name = "balloon xeno";
-        desc = "A balloon effigy of a spooky xeno! Too squishy to scare anyone itself, though.";
+        name = Tt.obj_item_toy_balloon_animal_xeno.Text;
+        desc = Tt.obj_item_toy_balloon_animal_xeno__desc.Text;
         icon_state = "balloon_xeno";
     }
 }
@@ -1798,8 +1799,8 @@ public partial class obj_item_toy_balloon_animal_banana : obj_item_toy_balloon_a
     // tg: code/game/objects/items/toys.dm:363
     public obj_item_toy_balloon_animal_banana()
     {
-        name = "balloon banana";
-        desc = "A balloon banana. This one can't be slipped on. Good for psychological warfare, though.";
+        name = Tt.obj_item_toy_balloon_animal_banana.Text;
+        desc = Tt.obj_item_toy_balloon_animal_banana__desc.Text;
         icon_state = "balloon_banana";
     }
 }
@@ -1811,8 +1812,8 @@ public partial class obj_item_toy_balloon_animal_lizard : obj_item_toy_balloon_a
     // tg: code/game/objects/items/toys.dm:368
     public obj_item_toy_balloon_animal_lizard()
     {
-        name = "balloon lizard";
-        desc = "A balloon effigy of a lizard. One of the first species to adapt to clown planet's culture. Perhaps because they are naturally laughable?";
+        name = Tt.obj_item_toy_balloon_animal_lizard.Text;
+        desc = Tt.obj_item_toy_balloon_animal_lizard__desc.Text;
         icon_state = "balloon_lizard";
     }
 }
@@ -1824,8 +1825,8 @@ public partial class obj_item_toy_balloon_animal_slime : obj_item_toy_balloon_an
     // tg: code/game/objects/items/toys.dm:373
     public obj_item_toy_balloon_animal_slime()
     {
-        name = "balloon slime";
-        desc = "A balloon effigy of single specimen of the galaxy-wide slime scourge, of purple variety. Slimes tried to invade clown planet once. They got quickly washed out by water-spitting flowers, though.";
+        name = Tt.obj_item_toy_balloon_animal_slime.Text;
+        desc = Tt.obj_item_toy_balloon_animal_slime__desc.Text;
         icon_state = "balloon_slime";
     }
 }
@@ -1837,8 +1838,8 @@ public partial class obj_item_toy_balloon_animal_moth : obj_item_toy_balloon_ani
     // tg: code/game/objects/items/toys.dm:378
     public obj_item_toy_balloon_animal_moth()
     {
-        name = "balloon moth";
-        desc = "A balloon effigy of a common member of moth flotillas. Very few of them ever decide to settle on the clown planet, but those who do have the best 'piece-of-cloth-disappearing' acts.";
+        name = Tt.obj_item_toy_balloon_animal_moth.Text;
+        desc = Tt.obj_item_toy_balloon_animal_moth__desc.Text;
         icon_state = "balloon_moth";
     }
 }
@@ -1850,8 +1851,8 @@ public partial class obj_item_toy_balloon_animal_ethereal : obj_item_toy_balloon
     // tg: code/game/objects/items/toys.dm:383
     public obj_item_toy_balloon_animal_ethereal()
     {
-        name = "balloon ethereal";
-        desc = "A balloon effigy of an ethereal artisan. Clownery is one form of art, and as such, ethereals were both drawn to and readily accepted at clown planet. Don't mind the lighbulb head, it's art too.";
+        name = Tt.obj_item_toy_balloon_animal_ethereal.Text;
+        desc = Tt.obj_item_toy_balloon_animal_ethereal__desc.Text;
         icon_state = "balloon_ethereal";
     }
 }
@@ -1863,8 +1864,8 @@ public partial class obj_item_toy_balloon_animal_plasmaman : obj_item_toy_balloo
     // tg: code/game/objects/items/toys.dm:388
     public obj_item_toy_balloon_animal_plasmaman()
     {
-        name = "balloon plasmaman";
-        desc = "A balloon effigy of a plasmaman. Among the rarest on the clown planet, only having appeared recently thanks to ready trade between clown planet and NT.";
+        name = Tt.obj_item_toy_balloon_animal_plasmaman.Text;
+        desc = Tt.obj_item_toy_balloon_animal_plasmaman__desc.Text;
         icon_state = "balloon_plasmaman";
     }
 }
@@ -1879,8 +1880,8 @@ public partial class obj_item_toy_captainsaid
     // tg: code/game/objects/items/toys.dm:399
     public obj_item_toy_captainsaid()
     {
-        name = Dm.text("\\improper Captain's Aid");
-        desc = "Every captain's greatest ally when exploring the vast emptiness of space, now with a color display!";
+        name = Tt.obj_item_toy_captainsaid.Text;
+        desc = Tt.obj_item_toy_captainsaid__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "captainsaid_off";
         custom_price = 125;
@@ -1901,8 +1902,8 @@ public partial class obj_item_toy_captainsaid_collector : obj_item_toy_captainsa
     // tg: code/game/objects/items/toys.dm:434
     public obj_item_toy_captainsaid_collector()
     {
-        name = Dm.text("\\improper Collector's Edition Captain's Aid");
-        desc = "A copy of the first run of Captain's Aid ever released. Functionally the same as the later batches, just more expensive. For the truly aristocratic.";
+        name = Tt.obj_item_toy_captainsaid_collector.Text;
+        desc = Tt.obj_item_toy_captainsaid_collector__desc.Text;
     }
 }
 
@@ -1913,8 +1914,8 @@ public partial class obj_item_toy_spinningtoy
     // tg: code/game/objects/items/toys.dm:441
     public obj_item_toy_spinningtoy()
     {
-        name = "gravitational singularity";
-        desc = "\"Singulo\" brand spinning toy.";
+        name = Tt.obj_item_toy_spinningtoy.Text;
+        desc = Tt.obj_item_toy_spinningtoy__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
         icon_state = "singularity_s1";
         item_flags = 8192;
@@ -1928,8 +1929,8 @@ public partial class obj_item_toy_spinningtoy_dark_matter : obj_item_toy_spinnin
     // tg: code/game/objects/items/toys.dm:498
     public obj_item_toy_spinningtoy_dark_matter()
     {
-        name = "dark matter singularity";
-        desc = "<i>\"Surviving the encounter with the horrible thing, I realized immediately what I had to do: sell marketable toys of it. \"</i><br>- Chief Engineer Tenshin Nakamura";
+        name = Tt.obj_item_toy_spinningtoy_dark_matter.Text;
+        desc = Tt.obj_item_toy_spinningtoy_dark_matter__desc.Text;
         icon = Dm.resource("icons/obj/machines/engine/singularity.dmi");
         icon_state = "dark_matter_s1";
     }
@@ -1944,8 +1945,8 @@ public partial class obj_item_toy_gun
     // tg: code/game/objects/items/toys.dm:510
     public obj_item_toy_gun()
     {
-        name = "cap gun";
-        desc = "Looks almost like the real thing! Ages 8 and up. Please recycle in an autolathe when you're out of caps.";
+        name = Tt.obj_item_toy_gun.Text;
+        desc = Tt.obj_item_toy_gun__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "revolver";
         inhand_icon_state = "gun";
@@ -1987,8 +1988,8 @@ public partial class obj_item_toy_ammo_gun
     // tg: code/game/objects/items/toys.dm:572
     public obj_item_toy_ammo_gun()
     {
-        name = "capgun ammo";
-        desc = "Make sure to recycle the box in an autolathe when it gets empty.";
+        name = Tt.obj_item_toy_ammo_gun.Text;
+        desc = Tt.obj_item_toy_ammo_gun__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ammo.dmi");
         icon_state = "357OLD-7";
         w_class = 1;
@@ -2012,8 +2013,8 @@ public partial class obj_item_toy_sword
     // tg: code/game/objects/items/toys.dm:592
     public obj_item_toy_sword()
     {
-        name = "toy sword";
-        desc = "A cheap, plastic replica of an energy sword. Realistic sounds! Ages 8 and up.";
+        name = Tt.obj_item_toy_sword.Text;
+        desc = Tt.obj_item_toy_sword__desc.Text;
         icon_state = "e_sword";
         inhand_icon_state = "e_sword";
         icon_angle = -45;
@@ -2040,8 +2041,8 @@ public partial class obj_item_toy_foamblade : obj_item_toy
     // tg: code/game/objects/items/toys.dm:708
     public obj_item_toy_foamblade()
     {
-        name = "foam armblade";
-        desc = "It says \"Sternside Changs #1 fan\" on it.";
+        name = Tt.obj_item_toy_foamblade.Text;
+        desc = Tt.obj_item_toy_foamblade__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "foamblade";
         inhand_icon_state = "arm_blade";
@@ -2071,8 +2072,8 @@ public partial class obj_item_toy_windup_toolbox
     // tg: code/game/objects/items/toys.dm:723
     public obj_item_toy_windup_toolbox()
     {
-        name = "windup toolbox";
-        desc = "A replica toolbox that rumbles when you turn the key.";
+        name = Tt.obj_item_toy_windup_toolbox.Text;
+        desc = Tt.obj_item_toy_windup_toolbox__desc.Text;
         icon = Dm.resource("icons/obj/storage/toolbox.dmi");
         icon_state = "green";
         inhand_icon_state = "toolbox_green";
@@ -2102,8 +2103,8 @@ public partial class obj_item_toy_katana
     // tg: code/game/objects/items/toys.dm:808
     public obj_item_toy_katana()
     {
-        name = "replica katana";
-        desc = "Woefully underpowered in D20.";
+        name = Tt.obj_item_toy_katana.Text;
+        desc = Tt.obj_item_toy_katana__desc.Text;
         icon = Dm.resource("icons/obj/weapons/sword.dmi");
         icon_state = "katana";
         inhand_icon_state = "katana";
@@ -2138,8 +2139,8 @@ public partial class obj_item_toy_snappop
     // tg: code/game/objects/items/toys.dm:837
     public obj_item_toy_snappop()
     {
-        name = "snap pop";
-        desc = "Wow!";
+        name = Tt.obj_item_toy_snappop.Text;
+        desc = Tt.obj_item_toy_snappop__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "snappop";
         w_class = 1;
@@ -2153,8 +2154,8 @@ public partial class obj_item_toy_snappop_phoenix : obj_item_toy_snappop
     // tg: code/game/objects/items/toys.dm:875
     public obj_item_toy_snappop_phoenix()
     {
-        name = "phoenix snap pop";
-        desc = "Wow! And wow! And wow!";
+        name = Tt.obj_item_toy_snappop_phoenix.Text;
+        desc = Tt.obj_item_toy_snappop_phoenix__desc.Text;
         ash_type = typeof(obj_effect_decal_cleanable_ash_snappop_phoenix);
     }
 }
@@ -2173,8 +2174,8 @@ public partial class obj_item_toy_talking
     // tg: code/game/objects/items/toys.dm:891
     public obj_item_toy_talking()
     {
-        name = "talking action figure";
-        desc = "A generic action figure modeled after nothing in particular.";
+        name = Tt.obj_item_toy_talking.Text;
+        desc = Tt.obj_item_toy_talking__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "owlprize";
         w_class = 2;
@@ -2196,8 +2197,8 @@ public partial class obj_item_toy_talking_ai
     // tg: code/game/objects/items/toys.dm:944
     public obj_item_toy_talking_ai()
     {
-        name = "toy AI";
-        desc = "A little toy model AI core with real law announcing action!";
+        name = Tt.obj_item_toy_talking_ai.Text;
+        desc = Tt.obj_item_toy_talking_ai__desc.Text;
         icon_state = "AI";
         w_class = 2;
     }
@@ -2210,8 +2211,8 @@ public partial class obj_item_toy_talking_codex_gigas
     // tg: code/game/objects/items/toys.dm:953
     public obj_item_toy_talking_codex_gigas()
     {
-        name = "Toy Codex Gigas";
-        desc = "A tool to help you write fictional devils!";
+        name = Tt.obj_item_toy_talking_codex_gigas.Text;
+        desc = Tt.obj_item_toy_talking_codex_gigas__desc.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "demonomicon";
         inhand_icon_state = "demonomicon";
@@ -2236,8 +2237,8 @@ public partial class obj_item_toy_talking_owl : obj_item_toy_talking
     // tg: code/game/objects/items/toys.dm:971
     public obj_item_toy_talking_owl()
     {
-        name = "owl action figure";
-        desc = "An action figure modeled after 'The Owl', defender of justice.";
+        name = Tt.obj_item_toy_talking_owl.Text;
+        desc = Tt.obj_item_toy_talking_owl__desc.Text;
         icon_state = "owlprize";
         chattering = 1;
         phomeme = "owl";
@@ -2259,8 +2260,8 @@ public partial class obj_item_toy_talking_griffin : obj_item_toy_talking
     // tg: code/game/objects/items/toys.dm:980
     public obj_item_toy_talking_griffin()
     {
-        name = "griffin action figure";
-        desc = "An action figure modeled after 'The Griffin', criminal mastermind.";
+        name = Tt.obj_item_toy_talking_griffin.Text;
+        desc = Tt.obj_item_toy_talking_griffin__desc.Text;
         icon_state = "griffinprize";
         chattering = 1;
         phomeme = "griffin";
@@ -2284,8 +2285,8 @@ public partial class obj_item_toy_nuke
     // tg: code/game/objects/items/toys.dm:992
     public obj_item_toy_nuke()
     {
-        name = Dm.text("\\improper Nuclear Fission Explosive toy");
-        desc = "A plastic model of a Nuclear Fission Explosive.";
+        name = Tt.obj_item_toy_nuke.Text;
+        desc = Tt.obj_item_toy_nuke__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "nuketoyidle";
         w_class = 2;
@@ -2300,8 +2301,8 @@ public partial class obj_item_toy_minimeteor
     // tg: code/game/objects/items/toys.dm:1036
     public obj_item_toy_minimeteor()
     {
-        name = Dm.text("\\improper Mini-Meteor");
-        desc = "Relive the excitement of a meteor shower! SweetMeat-eor Co. is not responsible for any injuries, headaches or hearing loss caused by Mini-Meteor.";
+        name = Tt.obj_item_toy_minimeteor.Text;
+        desc = Tt.obj_item_toy_minimeteor__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "minimeteor";
         inhand_icon_state = "minimeteor";
@@ -2319,8 +2320,8 @@ public partial class obj_item_toy_redbutton
     // tg: code/game/objects/items/toys.dm:1064
     public obj_item_toy_redbutton()
     {
-        name = "big red button";
-        desc = "A big, plastic red button. Reads 'From HonkCo Pranks!' on the back.";
+        name = Tt.obj_item_toy_redbutton.Text;
+        desc = Tt.obj_item_toy_redbutton__desc.Text;
         icon = Dm.resource("icons/obj/devices/assemblies.dmi");
         icon_state = "bigred";
         w_class = 2;
@@ -2335,8 +2336,8 @@ public partial class obj_item_toy_snowball
     // tg: code/game/objects/items/toys.dm:1090
     public obj_item_toy_snowball()
     {
-        name = "snowball";
-        desc = "A compact ball of snow. Good for throwing at people.";
+        name = Tt.obj_item_toy_snowball.Text;
+        desc = Tt.obj_item_toy_snowball__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "snowball";
         throwforce = 20;
@@ -2358,7 +2359,7 @@ public partial class obj_item_toy_beach_ball : obj_item_toy
     // tg: code/game/objects/items/toys.dm:1111
     public obj_item_toy_beach_ball()
     {
-        name = "beach ball";
+        name = Tt.obj_item_toy_beach_ball.Text;
         icon = Dm.resource("icons/obj/fluff/beach.dmi");
         icon_state = "ball";
         inhand_icon_state = "beachball";
@@ -2374,8 +2375,8 @@ public partial class obj_item_toy_beach_ball_branded : obj_item_toy_beach_ball
     // tg: code/game/objects/items/toys.dm:1119
     public obj_item_toy_beach_ball_branded()
     {
-        name = Dm.text("\\improper Nanotrasen-brand beach ball");
-        desc = "The simple beach ball is one of Nanotrasen's most popular products. 'Why do we make beach balls? Because we can! (TM)' - Nanotrasen";
+        name = Tt.obj_item_toy_beach_ball_branded.Text;
+        desc = Tt.obj_item_toy_beach_ball_branded__desc.Text;
     }
 }
 
@@ -2386,8 +2387,8 @@ public partial class obj_item_toy_beach_ball_baseball : obj_item_toy_beach_ball
     // tg: code/game/objects/items/toys.dm:1123
     public obj_item_toy_beach_ball_baseball()
     {
-        name = "baseball";
-        desc = "Enter the world of concussions and become who you were destined to be.";
+        name = Tt.obj_item_toy_beach_ball_baseball.Text;
+        desc = Tt.obj_item_toy_beach_ball_baseball__desc.Text;
         icon = Dm.resource("icons/obj/toys/balls.dmi");
         icon_state = "baseball";
         inhand_icon_state = "baseball";
@@ -2406,8 +2407,8 @@ public partial class obj_item_toy_clockwork_watch
     // tg: code/game/objects/items/toys.dm:1136
     public obj_item_toy_clockwork_watch()
     {
-        name = "steampunk watch";
-        desc = "A stylish steampunk watch made out of thousands of tiny cogwheels.";
+        name = Tt.obj_item_toy_clockwork_watch.Text;
+        desc = Tt.obj_item_toy_clockwork_watch__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "dread_ipad";
         worn_icon_state = "dread_ipad";
@@ -2423,8 +2424,8 @@ public partial class obj_item_toy_toy_dagger : obj_item_toy
     // tg: code/game/objects/items/toys.dm:1163
     public obj_item_toy_toy_dagger()
     {
-        name = "toy dagger";
-        desc = "A cheap plastic replica of a dagger. Produced by THE ARM Toys, Inc.";
+        name = Tt.obj_item_toy_toy_dagger.Text;
+        desc = Tt.obj_item_toy_toy_dagger__desc.Text;
         icon = Dm.resource("icons/obj/weapons/khopesh.dmi");
         icon_state = "render";
         inhand_icon_state = "cultdagger";
@@ -2446,8 +2447,8 @@ public partial class obj_item_toy_toy_xeno
     {
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "toy_xeno";
-        name = "xenomorph action figure";
-        desc = "MEGA presents the new Xenos Isolated action figure! Comes complete with realistic sounds! Pull back string to use.";
+        name = Tt.obj_item_toy_toy_xeno.Text;
+        desc = Tt.obj_item_toy_toy_xeno__desc.Text;
         w_class = 2;
         floor_placeable = 1;
     }
@@ -2460,8 +2461,8 @@ public partial class obj_item_toy_cattoy : obj_item_toy
     // tg: code/game/objects/items/toys.dm:1202
     public obj_item_toy_cattoy()
     {
-        name = "toy mouse";
-        desc = "A colorful toy mouse!";
+        name = Tt.obj_item_toy_cattoy.Text;
+        desc = Tt.obj_item_toy_cattoy__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "toy_mouse";
         w_class = 2;
@@ -2481,7 +2482,7 @@ public partial class obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1215
     public obj_item_toy_figure()
     {
-        name = Dm.text("\\improper Non-Specific Action Figure action figure");
+        name = Tt.obj_item_toy_figure.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "nuketoy";
         w_class = 2;
@@ -2496,7 +2497,7 @@ public partial class obj_item_toy_figure_cmo : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1236
     public obj_item_toy_figure_cmo()
     {
-        name = Dm.text("\\improper Chief Medical Officer action figure");
+        name = Tt.obj_item_toy_figure_cmo.Text;
         icon_state = "cmo";
         toysay = "Suit sensors!";
     }
@@ -2509,7 +2510,7 @@ public partial class obj_item_toy_figure_assistant : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1241
     public obj_item_toy_figure_assistant()
     {
-        name = Dm.text("\\improper Assistant action figure");
+        name = Tt.obj_item_toy_figure_assistant.Text;
         icon_state = "assistant";
         inhand_icon_state = "assistant";
         toysay = "Greytide world wide!";
@@ -2523,7 +2524,7 @@ public partial class obj_item_toy_figure_atmos : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1247
     public obj_item_toy_figure_atmos()
     {
-        name = Dm.text("\\improper Atmospheric Technician action figure");
+        name = Tt.obj_item_toy_figure_atmos.Text;
         icon_state = "atmos";
         toysay = "Glory to Atmosia!";
     }
@@ -2536,7 +2537,7 @@ public partial class obj_item_toy_figure_bartender : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1252
     public obj_item_toy_figure_bartender()
     {
-        name = Dm.text("\\improper Bartender action figure");
+        name = Tt.obj_item_toy_figure_bartender.Text;
         icon_state = "bartender";
         toysay = "Where is Pun Pun?";
     }
@@ -2549,7 +2550,7 @@ public partial class obj_item_toy_figure_bitrunner : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1257
     public obj_item_toy_figure_bitrunner()
     {
-        name = Dm.text("\\improper Bitrunner action figure");
+        name = Tt.obj_item_toy_figure_bitrunner.Text;
         icon_state = "bitrunner";
         toysay = "I'm in...";
     }
@@ -2562,7 +2563,7 @@ public partial class obj_item_toy_figure_borg : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1262
     public obj_item_toy_figure_borg()
     {
-        name = Dm.text("\\improper Cyborg action figure");
+        name = Tt.obj_item_toy_figure_borg.Text;
         icon_state = "borg";
         toysay = "I. LIVE. AGAIN.";
         toysound = Dm.resource("sound/mobs/non-humanoids/cyborg/liveagain.ogg");
@@ -2576,7 +2577,7 @@ public partial class obj_item_toy_figure_botanist : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1268
     public obj_item_toy_figure_botanist()
     {
-        name = Dm.text("\\improper Botanist action figure");
+        name = Tt.obj_item_toy_figure_botanist.Text;
         icon_state = "botanist";
         toysay = "Blaze it!";
     }
@@ -2589,7 +2590,7 @@ public partial class obj_item_toy_figure_captain : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1273
     public obj_item_toy_figure_captain()
     {
-        name = Dm.text("\\improper Captain action figure");
+        name = Tt.obj_item_toy_figure_captain.Text;
         icon_state = "captain";
         toysay = "Any heads of staff?";
     }
@@ -2602,7 +2603,7 @@ public partial class obj_item_toy_figure_cargotech : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1278
     public obj_item_toy_figure_cargotech()
     {
-        name = Dm.text("\\improper Cargo Technician action figure");
+        name = Tt.obj_item_toy_figure_cargotech.Text;
         icon_state = "cargotech";
         toysay = "For Cargonia!";
     }
@@ -2615,7 +2616,7 @@ public partial class obj_item_toy_figure_ce : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1283
     public obj_item_toy_figure_ce()
     {
-        name = Dm.text("\\improper Chief Engineer action figure");
+        name = Tt.obj_item_toy_figure_ce.Text;
         icon_state = "ce";
         toysay = "Wire the solars!";
     }
@@ -2628,7 +2629,7 @@ public partial class obj_item_toy_figure_chaplain : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1288
     public obj_item_toy_figure_chaplain()
     {
-        name = Dm.text("\\improper Chaplain action figure");
+        name = Tt.obj_item_toy_figure_chaplain.Text;
         icon_state = "chaplain";
         toysay = "Praise Space Jesus!";
     }
@@ -2641,7 +2642,7 @@ public partial class obj_item_toy_figure_chef : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1293
     public obj_item_toy_figure_chef()
     {
-        name = Dm.text("\\improper Cook action figure");
+        name = Tt.obj_item_toy_figure_chef.Text;
         icon_state = "chef";
         toysay = "I'll make you into a burger!";
     }
@@ -2654,7 +2655,7 @@ public partial class obj_item_toy_figure_chemist : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1298
     public obj_item_toy_figure_chemist()
     {
-        name = Dm.text("\\improper Chemist action figure");
+        name = Tt.obj_item_toy_figure_chemist.Text;
         icon_state = "chemist";
         toysay = "Get your pills!";
     }
@@ -2667,7 +2668,7 @@ public partial class obj_item_toy_figure_clown : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1303
     public obj_item_toy_figure_clown()
     {
-        name = Dm.text("\\improper Clown action figure");
+        name = Tt.obj_item_toy_figure_clown.Text;
         icon_state = "clown";
         toysay = "Honk!";
         toysound = Dm.resource("sound/items/bikehorn.ogg");
@@ -2681,7 +2682,7 @@ public partial class obj_item_toy_figure_ian : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1309
     public obj_item_toy_figure_ian()
     {
-        name = Dm.text("\\improper Ian action figure");
+        name = Tt.obj_item_toy_figure_ian.Text;
         icon_state = "ian";
         toysay = "Arf!";
     }
@@ -2694,7 +2695,7 @@ public partial class obj_item_toy_figure_detective : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1314
     public obj_item_toy_figure_detective()
     {
-        name = Dm.text("\\improper Detective action figure");
+        name = Tt.obj_item_toy_figure_detective.Text;
         icon_state = "detective";
         toysay = "This airlock has grey jumpsuit and insulated glove fibers on it.";
     }
@@ -2707,7 +2708,7 @@ public partial class obj_item_toy_figure_dsquad : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1319
     public obj_item_toy_figure_dsquad()
     {
-        name = Dm.text("\\improper Deathsquad Officer action figure");
+        name = Tt.obj_item_toy_figure_dsquad.Text;
         icon_state = "dsquad";
         toysay = "Kill 'em all!";
     }
@@ -2720,7 +2721,7 @@ public partial class obj_item_toy_figure_engineer : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1324
     public obj_item_toy_figure_engineer()
     {
-        name = Dm.text("\\improper Station Engineer action figure");
+        name = Tt.obj_item_toy_figure_engineer.Text;
         icon_state = "engineer";
         toysay = "Oh god, the singularity is loose!";
     }
@@ -2733,7 +2734,7 @@ public partial class obj_item_toy_figure_geneticist : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1329
     public obj_item_toy_figure_geneticist()
     {
-        name = Dm.text("\\improper Geneticist action figure");
+        name = Tt.obj_item_toy_figure_geneticist.Text;
         icon_state = "geneticist";
         toysay = "Smash!";
     }
@@ -2746,7 +2747,7 @@ public partial class obj_item_toy_figure_hop : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1334
     public obj_item_toy_figure_hop()
     {
-        name = Dm.text("\\improper Head of Personnel action figure");
+        name = Tt.obj_item_toy_figure_hop.Text;
         icon_state = "hop";
         toysay = "Giving out all access!";
     }
@@ -2759,7 +2760,7 @@ public partial class obj_item_toy_figure_hos : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1339
     public obj_item_toy_figure_hos()
     {
-        name = Dm.text("\\improper Head of Security action figure");
+        name = Tt.obj_item_toy_figure_hos.Text;
         icon_state = "hos";
         toysay = "Go ahead, make my day.";
     }
@@ -2772,7 +2773,7 @@ public partial class obj_item_toy_figure_qm : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1344
     public obj_item_toy_figure_qm()
     {
-        name = Dm.text("\\improper Quartermaster action figure");
+        name = Tt.obj_item_toy_figure_qm.Text;
         icon_state = "qm";
         toysay = "Please sign this form in triplicate and we will see about geting you a welding mask within 3 business days.";
     }
@@ -2785,7 +2786,7 @@ public partial class obj_item_toy_figure_janitor : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1349
     public obj_item_toy_figure_janitor()
     {
-        name = Dm.text("\\improper Janitor action figure");
+        name = Tt.obj_item_toy_figure_janitor.Text;
         icon_state = "janitor";
         toysay = "Look at the signs, you idiot.";
     }
@@ -2798,7 +2799,7 @@ public partial class obj_item_toy_figure_lawyer : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1354
     public obj_item_toy_figure_lawyer()
     {
-        name = Dm.text("\\improper Lawyer action figure");
+        name = Tt.obj_item_toy_figure_lawyer.Text;
         icon_state = "lawyer";
         toysay = "My client is a dirty traitor!";
     }
@@ -2811,7 +2812,7 @@ public partial class obj_item_toy_figure_curator : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1359
     public obj_item_toy_figure_curator()
     {
-        name = Dm.text("\\improper Curator action figure");
+        name = Tt.obj_item_toy_figure_curator.Text;
         icon_state = "curator";
         toysay = "One day while...";
     }
@@ -2824,7 +2825,7 @@ public partial class obj_item_toy_figure_md : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1364
     public obj_item_toy_figure_md()
     {
-        name = Dm.text("\\improper Medical Doctor action figure");
+        name = Tt.obj_item_toy_figure_md.Text;
         icon_state = "md";
         toysay = "The patient is already dead!";
     }
@@ -2837,7 +2838,7 @@ public partial class obj_item_toy_figure_coroner : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1369
     public obj_item_toy_figure_coroner()
     {
-        name = Dm.text("\\improper Coroner action figure");
+        name = Tt.obj_item_toy_figure_coroner.Text;
         icon_state = "coroner";
         toysay = "Get the damn Revenant outta here!";
     }
@@ -2850,7 +2851,7 @@ public partial class obj_item_toy_figure_paramedic : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1374
     public obj_item_toy_figure_paramedic()
     {
-        name = Dm.text("\\improper Paramedic action figure");
+        name = Tt.obj_item_toy_figure_paramedic.Text;
         icon_state = "paramedic";
         toysay = "And the best part? I'm not even a real doctor!";
     }
@@ -2863,7 +2864,7 @@ public partial class obj_item_toy_figure_psychologist : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1379
     public obj_item_toy_figure_psychologist()
     {
-        name = Dm.text("\\improper Psychologist action figure");
+        name = Tt.obj_item_toy_figure_psychologist.Text;
         icon_state = "psychologist";
         toysay = "Alright, just take these happy pills!";
     }
@@ -2876,7 +2877,7 @@ public partial class obj_item_toy_figure_prisoner : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1384
     public obj_item_toy_figure_prisoner()
     {
-        name = Dm.text("\\improper Prisoner action figure");
+        name = Tt.obj_item_toy_figure_prisoner.Text;
         icon_state = "prisoner";
         toysay = "I did not hit her! I did not!";
     }
@@ -2889,7 +2890,7 @@ public partial class obj_item_toy_figure_mime : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1389
     public obj_item_toy_figure_mime()
     {
-        name = Dm.text("\\improper Mime action figure");
+        name = Tt.obj_item_toy_figure_mime.Text;
         icon_state = "mime";
         toysay = "...";
         toysound = null;
@@ -2903,7 +2904,7 @@ public partial class obj_item_toy_figure_miner : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1395
     public obj_item_toy_figure_miner()
     {
-        name = Dm.text("\\improper Shaft Miner action figure");
+        name = Tt.obj_item_toy_figure_miner.Text;
         icon_state = "miner";
         toysay = "COLOSSUS RIGHT OUTSIDE THE BASE!";
     }
@@ -2916,7 +2917,7 @@ public partial class obj_item_toy_figure_ninja : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1400
     public obj_item_toy_figure_ninja()
     {
-        name = Dm.text("\\improper Space Ninja action figure");
+        name = Tt.obj_item_toy_figure_ninja.Text;
         icon_state = "ninja";
         toysay = "I am the shadow warrior!";
     }
@@ -2929,7 +2930,7 @@ public partial class obj_item_toy_figure_wizard : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1405
     public obj_item_toy_figure_wizard()
     {
-        name = Dm.text("\\improper Wizard action figure");
+        name = Tt.obj_item_toy_figure_wizard.Text;
         icon_state = "wizard";
         toysay = "EI NATH!";
         toysound = Dm.resource("sound/effects/magic/disintegrate.ogg");
@@ -2943,7 +2944,7 @@ public partial class obj_item_toy_figure_wizard_special : obj_item_toy_figure_wi
     // tg: code/game/objects/items/toys.dm:1411
     public obj_item_toy_figure_wizard_special()
     {
-        name = Dm.text("\\improper Wizard action figure special edition");
+        name = Tt.obj_item_toy_figure_wizard_special.Text;
         toysay = "CLANG!";
         toysound = Dm.resource("sound/effects/clang.ogg");
     }
@@ -2956,7 +2957,7 @@ public partial class obj_item_toy_figure_rd : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1416
     public obj_item_toy_figure_rd()
     {
-        name = Dm.text("\\improper Research Director action figure");
+        name = Tt.obj_item_toy_figure_rd.Text;
         icon_state = "rd";
         toysay = "Blowing all of the borgs!";
     }
@@ -2969,7 +2970,7 @@ public partial class obj_item_toy_figure_roboticist : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1421
     public obj_item_toy_figure_roboticist()
     {
-        name = Dm.text("\\improper Roboticist action figure");
+        name = Tt.obj_item_toy_figure_roboticist.Text;
         icon_state = "roboticist";
         toysay = "Big stompy mechs!";
         toysound = Dm.resource("sound/vehicles/mecha/mechstep.ogg");
@@ -2983,7 +2984,7 @@ public partial class obj_item_toy_figure_scientist : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1427
     public obj_item_toy_figure_scientist()
     {
-        name = Dm.text("\\improper Scientist action figure");
+        name = Tt.obj_item_toy_figure_scientist.Text;
         icon_state = "scientist";
         toysay = "I call ordnance.";
         toysound = Dm.resource("sound/effects/explosion/explosionfar.ogg");
@@ -2997,7 +2998,7 @@ public partial class obj_item_toy_figure_syndie : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1433
     public obj_item_toy_figure_syndie()
     {
-        name = Dm.text("\\improper Nuclear Operative action figure");
+        name = Tt.obj_item_toy_figure_syndie.Text;
         icon_state = "syndie";
         toysay = "Get that fucking disk!";
     }
@@ -3010,7 +3011,7 @@ public partial class obj_item_toy_figure_secofficer : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1438
     public obj_item_toy_figure_secofficer()
     {
-        name = Dm.text("\\improper Security Officer action figure");
+        name = Tt.obj_item_toy_figure_secofficer.Text;
         icon_state = "secofficer";
         toysay = "I am the law!";
         toysound = Dm.resource("sound/runtime/complionator/dredd.ogg");
@@ -3024,7 +3025,7 @@ public partial class obj_item_toy_figure_warden : obj_item_toy_figure
     // tg: code/game/objects/items/toys.dm:1445
     public obj_item_toy_figure_warden()
     {
-        name = Dm.text("\\improper Warden action figure");
+        name = Tt.obj_item_toy_figure_warden.Text;
         icon_state = "warden";
         toysay = "Seventeen minutes for coughing at an officer!";
     }
@@ -3039,8 +3040,8 @@ public partial class obj_item_toy_dummy
     // tg: code/game/objects/items/toys.dm:1450
     public obj_item_toy_dummy()
     {
-        name = "ventriloquist dummy";
-        desc = "It's a dummy, dummy.";
+        name = Tt.obj_item_toy_dummy.Text;
+        desc = Tt.obj_item_toy_dummy__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "puppet";
         inhand_icon_state = "puppet";
@@ -3055,8 +3056,8 @@ public partial class obj_item_toy_seashell
     // tg: code/game/objects/items/toys.dm:1475
     public obj_item_toy_seashell()
     {
-        name = "seashell";
-        desc = "May you always have a shell in your pocket and sand in your shoes. Whatever that's supposed to mean.";
+        name = Tt.obj_item_toy_seashell.Text;
+        desc = Tt.obj_item_toy_seashell__desc.Text;
         icon = Dm.resource("icons/obj/fluff/beach.dmi");
         icon_state = "shell1";
         floor_placeable = 1;
@@ -3072,8 +3073,8 @@ public partial class obj_item_toy_brokenradio
     // tg: code/game/objects/items/toys.dm:1491
     public obj_item_toy_brokenradio()
     {
-        name = "broken radio";
-        desc = "An old radio that produces nothing but static when turned on.";
+        name = Tt.obj_item_toy_brokenradio.Text;
+        desc = Tt.obj_item_toy_brokenradio__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "broken_radio";
         w_class = 2;
@@ -3089,8 +3090,8 @@ public partial class obj_item_toy_braintoy
     // tg: code/game/objects/items/toys.dm:1508
     public obj_item_toy_braintoy()
     {
-        name = "squeaky brain";
-        desc = "A Mr. Monstrous brand toy made to imitate a human brain in smell and texture.";
+        name = Tt.obj_item_toy_braintoy.Text;
+        desc = Tt.obj_item_toy_braintoy__desc.Text;
         icon = Dm.resource("icons/obj/medical/organs/organs.dmi");
         icon_state = "brain-old";
     }
@@ -3106,8 +3107,8 @@ public partial class obj_item_toy_eldritch_book
     // tg: code/game/objects/items/toys.dm:1523
     public obj_item_toy_eldritch_book()
     {
-        name = "Codex Cicatrix";
-        desc = "A toy book that closely resembles the Codex Cicatrix. Covered in fake polyester human flesh and has a huge googly eye attached to the cover. The runes are gibberish and cannot be used to summon demons... Hopefully?";
+        name = Tt.obj_item_toy_eldritch_book.Text;
+        desc = Tt.obj_item_toy_eldritch_book__desc.Text;
         icon = Dm.resource("icons/obj/antags/eldritch.dmi");
         base_icon_state = "book";
         icon_state = "book";
@@ -3131,8 +3132,8 @@ public partial class obj_item_toy_reality_pierce : obj_item_toy
     // tg: code/game/objects/items/toys.dm:1567
     public obj_item_toy_reality_pierce()
     {
-        name = "Pierced reality";
-        desc = "Hah. You thought it was the real deal!";
+        name = Tt.obj_item_toy_reality_pierce.Text;
+        desc = Tt.obj_item_toy_reality_pierce__desc.Text;
         icon = Dm.resource("icons/effects/eldritch.dmi");
         icon_state = "pierced_illusion";
         item_flags = 8192;
@@ -3148,8 +3149,8 @@ public partial class obj_item_toy_foamfinger
     // tg: code/game/objects/items/toys.dm:1574
     public obj_item_toy_foamfinger()
     {
-        name = "foam finger";
-        desc = "root for the home team! wait, does this station even have a sports team?";
+        name = Tt.obj_item_toy_foamfinger.Text;
+        desc = Tt.obj_item_toy_foamfinger__desc.Text;
         icon = Dm.resource("icons/obj/weapons/guns/ballistic.dmi");
         icon_state = "foamfinger";
         inhand_icon_state = "foamfinger_inhand";
@@ -3174,8 +3175,8 @@ public partial class obj_item_toy_intento
     // tg: code/game/objects/items/toys.dm:1629
     public obj_item_toy_intento()
     {
-        name = Dm.text("\\improper Intento");
-        desc = "Fundamentally useless for all intents and purposes.";
+        name = Tt.obj_item_toy_intento.Text;
+        desc = Tt.obj_item_toy_intento__desc.Text;
         icon = Dm.resource("icons/obj/toys/intents.dmi");
         icon_state = "blank";
         custom_price = 125;
@@ -3197,8 +3198,8 @@ public partial class obj_item_toy_foam_runic_scepter : obj_item_toy
     // tg: code/game/objects/items/toys.dm:1849
     public obj_item_toy_foam_runic_scepter()
     {
-        name = "foam scepter";
-        desc = "A foam replica of the scepters Wizards use on Vendormancy Soccer.";
+        name = Tt.obj_item_toy_foam_runic_scepter.Text;
+        desc = Tt.obj_item_toy_foam_runic_scepter__desc.Text;
         icon_state = "vendor_staff";
         worn_icon_state = "vendor_staff";
         inhand_icon_state = "vendor_staff";
@@ -3234,11 +3235,11 @@ public partial class obj_item_toy_basketball
     // tg: code/modules/basketball/basketball.dm:5
     public obj_item_toy_basketball()
     {
-        name = "basketball";
+        name = Tt.obj_item_toy_basketball.Text;
         icon = Dm.resource("icons/obj/toys/balls.dmi");
         icon_state = "basketball";
         inhand_icon_state = "basketball";
-        desc = "Here's your chance, do your dance at the Space Jam.";
+        desc = Tt.obj_item_toy_basketball__desc.Text;
         w_class = 4;
     }
 
@@ -3281,8 +3282,8 @@ public partial class obj_item_toy_cards_cardhand
     // tg: code/modules/cards/cardhand.dm:2
     public obj_item_toy_cards_cardhand()
     {
-        name = "hand of cards";
-        desc = "A number of cards not in a deck, customarily held in ones hand.";
+        name = Tt.obj_item_toy_cards_cardhand.Text;
+        desc = Tt.obj_item_toy_cards_cardhand__desc.Text;
         icon = Dm.resource("icons/obj/toys/playing_cards.dmi");
         icon_state = "nothing";
         w_class = 1;
@@ -3306,8 +3307,8 @@ public partial class obj_item_toy_cards_deck
     // tg: code/modules/cards/deck/deck.dm:5
     public obj_item_toy_cards_deck()
     {
-        name = "deck of cards";
-        desc = "A deck of space-grade playing cards.";
+        name = Tt.obj_item_toy_cards_deck.Text;
+        desc = Tt.obj_item_toy_cards_deck__desc.Text;
         icon = Dm.resource("icons/obj/toys/playing_cards.dmi");
         icon_state = "deck_nanotrasen_full";
         w_class = 2;
@@ -3332,8 +3333,8 @@ public partial class obj_item_toy_cards_deck_blank
     // tg: code/modules/cards/deck/blank.dm:2
     public obj_item_toy_cards_deck_blank()
     {
-        name = "custom deck of cards";
-        desc = "A deck of playing cards that can be customized with writing.";
+        name = Tt.obj_item_toy_cards_deck_blank.Text;
+        desc = Tt.obj_item_toy_cards_deck_blank__desc.Text;
         cardgame_desc = "custom card game";
         icon_state = "deck_white_full";
         deckstyle = "white";
@@ -3362,8 +3363,8 @@ public partial class obj_item_toy_cards_deck_cas : obj_item_toy_cards_deck
     // tg: code/modules/cards/deck/cas.dm:7
     public obj_item_toy_cards_deck_cas()
     {
-        name = Dm.text("\\improper CAS deck (white)");
-        desc = "A deck for the game Cards Against Spess, still popular after all these centuries. Warning: may include traces of broken fourth wall. This is the white deck.";
+        name = Tt.obj_item_toy_cards_deck_cas.Text;
+        desc = Tt.obj_item_toy_cards_deck_cas__desc.Text;
         cardgame_desc = "Cards Against Spess game";
         icon_state = "deck_white_full";
         deckstyle = "white";
@@ -3380,8 +3381,8 @@ public partial class obj_item_toy_cards_deck_cas_black : obj_item_toy_cards_deck
     // tg: code/modules/cards/deck/cas.dm:17
     public obj_item_toy_cards_deck_cas_black()
     {
-        name = Dm.text("\\improper CAS deck (black)");
-        desc = "A deck for the game Cards Against Spess, still popular after all these centuries. Warning: may include traces of broken fourth wall. This is the black deck.";
+        name = Tt.obj_item_toy_cards_deck_cas_black.Text;
+        desc = Tt.obj_item_toy_cards_deck_cas_black__desc.Text;
         icon_state = "deck_black_full";
         deckstyle = "black";
         decksize = 50;
@@ -3395,8 +3396,8 @@ public partial class obj_item_toy_cards_deck_syndicate : obj_item_toy_cards_deck
     // tg: code/modules/cards/deck/deck.dm:223
     public obj_item_toy_cards_deck_syndicate()
     {
-        name = "suspicious looking deck of cards";
-        desc = "A deck of space-grade playing cards. They seem unusually rigid.";
+        name = Tt.obj_item_toy_cards_deck_syndicate.Text;
+        desc = Tt.obj_item_toy_cards_deck_syndicate__desc.Text;
         cardgame_desc = "suspicious card game";
         icon_state = "deck_syndicate_full";
         deckstyle = "syndicate";
@@ -3423,7 +3424,7 @@ public partial class obj_item_toy_cards_deck_syndicate_holographic
     // tg: code/modules/holodeck/items.dm:36
     public obj_item_toy_cards_deck_syndicate_holographic()
     {
-        desc = "A deck of holographic playing cards.";
+        desc = Tt.obj_item_toy_cards_deck_syndicate_holographic__desc.Text;
     }
 }
 
@@ -3434,8 +3435,8 @@ public partial class obj_item_toy_cards_deck_cardshoe
     // tg: code/modules/cards/deck/deck.dm:238
     public obj_item_toy_cards_deck_cardshoe()
     {
-        name = "card shoe";
-        desc = "A clear plastic card dispenser for holding a large amount of cards. For better or for worse, the dispenser is designed to prevent a haphazard scattering of cards if thrown.";
+        name = Tt.obj_item_toy_cards_deck_cardshoe.Text;
+        desc = Tt.obj_item_toy_cards_deck_cardshoe__desc.Text;
         icon_state = "deckshoe_empty";
         card_limit = 432;
         can_play_52_card_pickup = 0;
@@ -3451,8 +3452,8 @@ public partial class obj_item_toy_cards_deck_kotahi
     // tg: code/modules/cards/deck/kotahi.dm:2
     public obj_item_toy_cards_deck_kotahi()
     {
-        name = Dm.text("\\improper KOTAHI deck");
-        desc = "A deck of kotahi cards. House rules to argue over not included.";
+        name = Tt.obj_item_toy_cards_deck_kotahi.Text;
+        desc = Tt.obj_item_toy_cards_deck_kotahi__desc.Text;
         cardgame_desc = "KOTAHI game";
         icon_state = "deck_kotahi_full";
         deckstyle = "kotahi";
@@ -3466,8 +3467,8 @@ public partial class obj_item_toy_cards_deck_tarot
     // tg: code/modules/cards/deck/tarot.dm:5
     public obj_item_toy_cards_deck_tarot()
     {
-        name = "tarot game deck";
-        desc = "A full 78 card game deck of tarot cards. Complete with 4 suites of 14 cards, and a full suite of trump cards.";
+        name = Tt.obj_item_toy_cards_deck_tarot.Text;
+        desc = Tt.obj_item_toy_cards_deck_tarot__desc.Text;
         cardgame_desc = "tarot card reading";
         icon_state = "deck_tarot_full";
         deckstyle = "tarot";
@@ -3483,8 +3484,8 @@ public partial class obj_item_toy_cards_deck_tarot_haunted
     // tg: code/modules/cards/deck/tarot.dm:49
     public obj_item_toy_cards_deck_tarot_haunted()
     {
-        name = "haunted tarot game deck";
-        desc = "A spooky looking tarot deck. You can sense a supernatural presence linked to the cards...";
+        name = Tt.obj_item_toy_cards_deck_tarot_haunted.Text;
+        desc = Tt.obj_item_toy_cards_deck_tarot_haunted__desc.Text;
     }
 }
 
@@ -3495,8 +3496,8 @@ public partial class obj_item_toy_cards_deck_wizoff
     // tg: code/modules/cards/deck/wizoff.dm:3
     public obj_item_toy_cards_deck_wizoff()
     {
-        name = Dm.text("\\improper Wiz-Off deck");
-        desc = "A Wiz-Off deck. Fight an arcane battle for the fate of the universe: Draw 5! Play 5! Best of 5! A rules card is attached.";
+        name = Tt.obj_item_toy_cards_deck_wizoff.Text;
+        desc = Tt.obj_item_toy_cards_deck_wizoff__desc.Text;
         cardgame_desc = "Wiz-Off game";
         icon_state = "deck_wizoff_full";
         deckstyle = "wizoff";
@@ -3517,8 +3518,8 @@ public partial class obj_item_toy_singlecard
     // tg: code/modules/cards/singlecard.dm:2
     public obj_item_toy_singlecard()
     {
-        name = "card";
-        desc = "A playing card used to play card games like poker.";
+        name = Tt.obj_item_toy_singlecard.Text;
+        desc = Tt.obj_item_toy_singlecard__desc.Text;
         icon = Dm.resource("icons/obj/toys/playing_cards.dmi");
         icon_state = "sc_Ace of Spades_nanotrasen";
         w_class = 1;
@@ -3549,7 +3550,7 @@ public partial class obj_item_toy_singlecard_wizoff_ruleset
     // tg: code/modules/cards/deck/wizoff.dm:16
     public obj_item_toy_singlecard_wizoff_ruleset()
     {
-        desc = "A ruleset for the playing card game Wiz-Off.";
+        desc = Tt.obj_item_toy_singlecard_wizoff_ruleset__desc.Text;
         cardname = "Wizoff Ruleset";
         deckstyle = "black";
         has_unique_card_icons = 0;
@@ -3564,8 +3565,8 @@ public partial class obj_item_toy_sprayoncan
     // tg: code/modules/clothing/gloves/insulated.dm:44
     public obj_item_toy_sprayoncan()
     {
-        name = "spray-on insulation applicator";
-        desc = "What is the number one problem facing our station today?";
+        name = Tt.obj_item_toy_sprayoncan.Text;
+        desc = Tt.obj_item_toy_sprayoncan__desc.Text;
         icon = Dm.resource("icons/obj/clothing/gloves.dmi");
         icon_state = "sprayoncan";
     }
@@ -3580,10 +3581,10 @@ public partial class obj_item_toy_xmas_cracker
     // tg: code/modules/events/holiday/xmas.dm:2
     public obj_item_toy_xmas_cracker()
     {
-        name = "xmas cracker";
+        name = Tt.obj_item_toy_xmas_cracker.Text;
         icon = Dm.resource("icons/obj/holiday/christmas.dmi");
         icon_state = "cracker";
-        desc = "Directions for use: Requires two people, one to pull each end.";
+        desc = Tt.obj_item_toy_xmas_cracker__desc.Text;
         w_class = 1;
     }
 }
@@ -3595,8 +3596,8 @@ public partial class obj_item_toy_hazard_warning : obj_item_toy
     // tg: code/modules/fishing/fishing_equipment.dm:898
     public obj_item_toy_hazard_warning()
     {
-        name = "lava hazard";
-        desc = "Watch for lava.";
+        name = Tt.obj_item_toy_hazard_warning.Text;
+        desc = Tt.obj_item_toy_hazard_warning__desc.Text;
         icon = Dm.resource("icons/obj/toys/toy.dmi");
         icon_state = "hazard_warning_lava";
         inhand_icon_state = "hazard_warning_lava";
@@ -3619,8 +3620,8 @@ public partial class obj_item_toy_hazard_warning_plasma : obj_item_toy_hazard_wa
     // tg: code/modules/fishing/fishing_equipment.dm:908
     public obj_item_toy_hazard_warning_plasma()
     {
-        name = "plasma hazard";
-        desc = "Watch for plasma.";
+        name = Tt.obj_item_toy_hazard_warning_plasma.Text;
+        desc = Tt.obj_item_toy_hazard_warning_plasma__desc.Text;
         icon_state = "hazard_warning_plasma";
         inhand_icon_state = "hazard_warning_plasma";
     }
@@ -3633,11 +3634,11 @@ public partial class obj_item_toy_dodgeball
     // tg: code/modules/holodeck/items.dm:54
     public obj_item_toy_dodgeball()
     {
-        name = "dodgeball";
+        name = Tt.obj_item_toy_dodgeball.Text;
         icon = Dm.resource("icons/obj/toys/balls.dmi");
         icon_state = "dodgeball";
         inhand_icon_state = "dodgeball";
-        desc = "Used for playing the most violent and degrading of childhood games.";
+        desc = Tt.obj_item_toy_dodgeball__desc.Text;
         w_class = 4;
     }
 }

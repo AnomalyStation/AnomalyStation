@@ -201,8 +201,11 @@ internal sealed class CSharpValues
 
     /// <summary>A text value: a C# string literal, or <c>Dm.text("\\improper ...")</c> when it holds text macros.</summary>
     public static string Text(string s)
+        => HasMacro(s) ? "Dm.text(" + Literal(Template(s)) + ")" : Literal(s);
+
+    /// <summary>A text value as a <c>Dm.text</c> template: macros in DM spelling, a literal <c>\</c>, <c>[</c> or <c>]</c> escaped.</summary>
+    public static string Template(string s)
     {
-        if (!HasMacro(s)) return Literal(s);
         var t = new StringBuilder();
         foreach (char c in s)
         {
@@ -216,7 +219,7 @@ internal sealed class CSharpValues
             if (c is '\\' or '[' or ']') t.Append('\\');
             t.Append(c);
         }
-        return "Dm.text(" + Literal(t.ToString()) + ")";
+        return t.ToString();
     }
 
     public static string Literal(string s)

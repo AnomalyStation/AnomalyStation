@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_book;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,8 +27,8 @@ public partial class obj_item_book
     // tg: code/modules/library/book.dm:2
     public obj_item_book()
     {
-        name = "book";
-        desc = "Crack it open, inhale the musk of its pages, and learn something new.";
+        name = Tt.obj_item_book.Text;
+        desc = Tt.obj_item_book__desc.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "book";
         worn_icon_state = "book";
@@ -82,8 +83,8 @@ public partial class obj_item_book_manual_wiki_security_space_law
     // tg: code/game/objects/items/wiki_manuals.dm:84
     public obj_item_book_manual_wiki_security_space_law()
     {
-        name = "Space Law";
-        desc = "A set of Nanotrasen guidelines for keeping law and order on their space stations.";
+        name = Tt.obj_item_book_manual_wiki_security_space_law.Text;
+        desc = Tt.obj_item_book_manual_wiki_security_space_law__desc.Text;
         icon_state = "bookSpaceLaw";
         starting_author = "Nanotrasen";
         starting_title = "Space Law";
@@ -98,7 +99,7 @@ public partial class obj_item_book_manual_wiki_chemistry : obj_item_book_manual_
     // tg: code/game/objects/items/wiki_manuals.dm:63
     public obj_item_book_manual_wiki_chemistry()
     {
-        name = "Chemistry Textbook";
+        name = Tt.obj_item_book_manual_wiki_chemistry.Text;
         icon_state = "chemistrybook";
         starting_author = "Nanotrasen";
         starting_title = "Chemistry Textbook";
@@ -113,7 +114,7 @@ public partial class obj_item_book_manual_wiki_engineering_construction : obj_it
     // tg: code/game/objects/items/wiki_manuals.dm:70
     public obj_item_book_manual_wiki_engineering_construction()
     {
-        name = "Station Repairs and Construction";
+        name = Tt.obj_item_book_manual_wiki_engineering_construction.Text;
         icon_state = "bookEngineering";
         starting_author = "Engineering Encyclopedia";
         starting_title = "Station Repairs and Construction";
@@ -128,7 +129,7 @@ public partial class obj_item_book_manual_wiki_engineering_guide : obj_item_book
     // tg: code/game/objects/items/wiki_manuals.dm:77
     public obj_item_book_manual_wiki_engineering_guide()
     {
-        name = "Engineering Textbook";
+        name = Tt.obj_item_book_manual_wiki_engineering_guide.Text;
         icon_state = "bookEngineering2";
         starting_author = "Engineering Encyclopedia";
         starting_title = "Engineering Textbook";
@@ -143,7 +144,7 @@ public partial class obj_item_book_manual_wiki_infections : obj_item_book_manual
     // tg: code/game/objects/items/wiki_manuals.dm:96
     public obj_item_book_manual_wiki_infections()
     {
-        name = "Infections - Making your own pandemic!";
+        name = Tt.obj_item_book_manual_wiki_infections.Text;
         icon_state = "bookInfections";
         starting_author = "Infections Encyclopedia";
         starting_title = "Infections - Making your own pandemic!";
@@ -158,7 +159,7 @@ public partial class obj_item_book_manual_wiki_telescience : obj_item_book_manua
     // tg: code/game/objects/items/wiki_manuals.dm:103
     public obj_item_book_manual_wiki_telescience()
     {
-        name = "Teleportation Science - Bluespace for dummies!";
+        name = Tt.obj_item_book_manual_wiki_telescience.Text;
         icon_state = "book7";
         starting_author = "University of Bluespace";
         starting_title = "Teleportation Science - Bluespace for dummies!";
@@ -173,7 +174,7 @@ public partial class obj_item_book_manual_wiki_engineering_hacking : obj_item_bo
     // tg: code/game/objects/items/wiki_manuals.dm:110
     public obj_item_book_manual_wiki_engineering_hacking()
     {
-        name = "Hacking";
+        name = Tt.obj_item_book_manual_wiki_engineering_hacking.Text;
         icon_state = "bookHacking";
         starting_author = "Engineering Encyclopedia";
         starting_title = "Hacking";
@@ -188,7 +189,7 @@ public partial class obj_item_book_manual_wiki_detective : obj_item_book_manual_
     // tg: code/game/objects/items/wiki_manuals.dm:117
     public obj_item_book_manual_wiki_detective()
     {
-        name = "The Film Noir: Proper Procedures for Investigations";
+        name = Tt.obj_item_book_manual_wiki_detective.Text;
         icon_state = "bookDetective";
         starting_author = "Nanotrasen";
         starting_title = "The Film Noir: Proper Procedures for Investigations";
@@ -203,7 +204,7 @@ public partial class obj_item_book_manual_wiki_barman_recipes : obj_item_book_ma
     // tg: code/game/objects/items/wiki_manuals.dm:124
     public obj_item_book_manual_wiki_barman_recipes()
     {
-        name = "Barman Recipes: Mixing Drinks and Changing Lives";
+        name = Tt.obj_item_book_manual_wiki_barman_recipes.Text;
         icon_state = "barbook";
         starting_author = "Sir John Rose";
         starting_title = "Barman Recipes: Mixing Drinks and Changing Lives";
@@ -218,7 +219,7 @@ public partial class obj_item_book_manual_wiki_robotics_cyborgs : obj_item_book_
     // tg: code/game/objects/items/wiki_manuals.dm:131
     public obj_item_book_manual_wiki_robotics_cyborgs()
     {
-        name = "Robotics for Dummies";
+        name = Tt.obj_item_book_manual_wiki_robotics_cyborgs.Text;
         icon_state = "borgbook";
         starting_author = "XISC";
         starting_title = "Robotics for Dummies";
@@ -233,7 +234,7 @@ public partial class obj_item_book_manual_wiki_research_and_development : obj_it
     // tg: code/game/objects/items/wiki_manuals.dm:138
     public obj_item_book_manual_wiki_research_and_development()
     {
-        name = "Research and Development 101";
+        name = Tt.obj_item_book_manual_wiki_research_and_development.Text;
         icon_state = "rdbook";
         starting_author = "Dr. L. Ight";
         starting_title = "Research and Development 101";
@@ -248,7 +249,7 @@ public partial class obj_item_book_manual_wiki_experimentor : obj_item_book_manu
     // tg: code/game/objects/items/wiki_manuals.dm:145
     public obj_item_book_manual_wiki_experimentor()
     {
-        name = "Mentoring your Experiments";
+        name = Tt.obj_item_book_manual_wiki_experimentor.Text;
         icon_state = "rdbook";
         starting_author = "Dr. H.P. Kritz";
         starting_title = "Mentoring your Experiments";
@@ -263,8 +264,8 @@ public partial class obj_item_book_manual_wiki_cooking_to_serve_man : obj_item_b
     // tg: code/game/objects/items/wiki_manuals.dm:152
     public obj_item_book_manual_wiki_cooking_to_serve_man()
     {
-        name = "To Serve Man";
-        desc = "It's a cookbook!";
+        name = Tt.obj_item_book_manual_wiki_cooking_to_serve_man.Text;
+        desc = Tt.obj_item_book_manual_wiki_cooking_to_serve_man__desc.Text;
         icon_state = "cooked_book";
         starting_author = "the Kanamitan Empire";
         starting_title = "To Serve Man";
@@ -279,7 +280,7 @@ public partial class obj_item_book_manual_wiki_tcomms : obj_item_book_manual_wik
     // tg: code/game/objects/items/wiki_manuals.dm:160
     public obj_item_book_manual_wiki_tcomms()
     {
-        name = "Subspace Telecommunications And You";
+        name = Tt.obj_item_book_manual_wiki_tcomms.Text;
         icon_state = "book3";
         starting_author = "Engineering Encyclopedia";
         starting_title = "Subspace Telecommunications And You";
@@ -294,7 +295,7 @@ public partial class obj_item_book_manual_wiki_atmospherics : obj_item_book_manu
     // tg: code/game/objects/items/wiki_manuals.dm:167
     public obj_item_book_manual_wiki_atmospherics()
     {
-        name = "Lexica Atmosia";
+        name = Tt.obj_item_book_manual_wiki_atmospherics.Text;
         icon_state = "book5";
         starting_author = "the City-state of Atmosia";
         starting_title = "Lexica Atmosia";
@@ -309,7 +310,7 @@ public partial class obj_item_book_manual_wiki_medicine : obj_item_book_manual_w
     // tg: code/game/objects/items/wiki_manuals.dm:174
     public obj_item_book_manual_wiki_medicine()
     {
-        name = "Medical Space Compendium, Volume 638";
+        name = Tt.obj_item_book_manual_wiki_medicine.Text;
         icon_state = "book8";
         starting_author = "Medical Journal";
         starting_title = "Medical Space Compendium, Volume 638";
@@ -324,7 +325,7 @@ public partial class obj_item_book_manual_wiki_surgery : obj_item_book_manual_wi
     // tg: code/game/objects/items/wiki_manuals.dm:181
     public obj_item_book_manual_wiki_surgery()
     {
-        name = "Brain Surgery for Dummies";
+        name = Tt.obj_item_book_manual_wiki_surgery.Text;
         icon_state = "book4";
         starting_author = "Dr. F. Fran";
         starting_title = "Brain Surgery for Dummies";
@@ -339,7 +340,7 @@ public partial class obj_item_book_manual_wiki_grenades : obj_item_book_manual_w
     // tg: code/game/objects/items/wiki_manuals.dm:188
     public obj_item_book_manual_wiki_grenades()
     {
-        name = "DIY Chemical Grenades";
+        name = Tt.obj_item_book_manual_wiki_grenades.Text;
         icon_state = "book2";
         starting_author = "W. Powell";
         starting_title = "DIY Chemical Grenades";
@@ -354,7 +355,7 @@ public partial class obj_item_book_manual_wiki_ordnance
     // tg: code/game/objects/items/wiki_manuals.dm:195
     public obj_item_book_manual_wiki_ordnance()
     {
-        name = "Ordnance for Dummies or: How I Learned to Stop Worrying and Love the Maxcap";
+        name = Tt.obj_item_book_manual_wiki_ordnance.Text;
         icon_state = "book6";
         starting_author = "Cuban Pete";
         starting_title = "Ordnance for Dummies or: How I Learned to Stop Worrying and Love the Maxcap";
@@ -369,7 +370,7 @@ public partial class obj_item_book_manual_wiki_plumbing : obj_item_book_manual_w
     // tg: code/game/objects/items/wiki_manuals.dm:228
     public obj_item_book_manual_wiki_plumbing()
     {
-        name = "Chemical Factories Without Narcotics";
+        name = Tt.obj_item_book_manual_wiki_plumbing.Text;
         icon_state = "plumbingbook";
         starting_author = "Nanotrasen";
         starting_title = "Chemical Factories Without Narcotics";
@@ -384,7 +385,7 @@ public partial class obj_item_book_manual_wiki_cytology : obj_item_book_manual_w
     // tg: code/game/objects/items/wiki_manuals.dm:235
     public obj_item_book_manual_wiki_cytology()
     {
-        name = "Unethically Grown Organics";
+        name = Tt.obj_item_book_manual_wiki_cytology.Text;
         icon_state = "cytologybook";
         starting_author = "Kryson";
         starting_title = "Unethically Grown Organics";
@@ -399,7 +400,7 @@ public partial class obj_item_book_manual_wiki_tgc : obj_item_book_manual_wiki
     // tg: code/game/objects/items/wiki_manuals.dm:242
     public obj_item_book_manual_wiki_tgc()
     {
-        name = "Tactical Game Cards - Player's Handbook";
+        name = Tt.obj_item_book_manual_wiki_tgc.Text;
         icon_state = "tgcbook";
         starting_author = "Nanotrasen Edu-tainment Division";
         starting_title = "Tactical Game Cards - Player's Handbook";
@@ -414,7 +415,7 @@ public partial class obj_item_book_manual_hydroponics_pod_people : obj_item_book
     // tg: code/game/objects/items/manuals.dm:10
     public obj_item_book_manual_hydroponics_pod_people()
     {
-        name = "The Human Harvest: From Seed to Market";
+        name = Tt.obj_item_book_manual_hydroponics_pod_people.Text;
         icon_state = "bookHydroponicsPodPeople";
         starting_author = "Farmer John";
         starting_title = "The Human Harvest: From Seed to Market";
@@ -429,7 +430,7 @@ public partial class obj_item_book_manual_ripley_build_and_repair : obj_item_boo
     // tg: code/game/objects/items/manuals.dm:35
     public obj_item_book_manual_ripley_build_and_repair()
     {
-        name = "APLU \"Ripley\" Construction and Operation Manual";
+        name = Tt.obj_item_book_manual_ripley_build_and_repair.Text;
         icon_state = "book";
         starting_author = "Weyland-Yutani Corp";
         starting_title = "APLU \"Ripley\" Construction and Operation Manual";
@@ -444,7 +445,7 @@ public partial class obj_item_book_manual_chef_recipes : obj_item_book_manual
     // tg: code/game/objects/items/manuals.dm:87
     public obj_item_book_manual_chef_recipes()
     {
-        name = "Chef Recipes";
+        name = Tt.obj_item_book_manual_chef_recipes.Text;
         icon_state = "cooked_book";
         starting_author = "Lord Frenrir Cageth";
         starting_title = "Chef Recipes";
@@ -459,7 +460,7 @@ public partial class obj_item_book_manual_nuclear : obj_item_book_manual
     // tg: code/game/objects/items/manuals.dm:158
     public obj_item_book_manual_nuclear()
     {
-        name = "Fission Mailed: Nuclear Sabotage 101";
+        name = Tt.obj_item_book_manual_nuclear.Text;
         icon_state = "bookNuclear";
         starting_author = "Syndicate";
         starting_title = "Fission Mailed: Nuclear Sabotage 101";
@@ -474,7 +475,7 @@ public partial class obj_item_book_manual_ancient_parchment : obj_item_book_manu
     // tg: code/modules/antagonists/wizard/grand_ritual/fluff.dm:5
     public obj_item_book_manual_ancient_parchment()
     {
-        name = "ancient parchment";
+        name = Tt.obj_item_book_manual_ancient_parchment.Text;
         icon = Dm.resource("icons/obj/scrolls.dmi");
         icon_state = "scroll-ancient";
         unique = 1;
@@ -492,8 +493,8 @@ public partial class obj_item_book_manual_fish_catalog
     // tg: code/modules/fishing/fish_catalog.dm:3
     public obj_item_book_manual_fish_catalog()
     {
-        name = "Fish Encyclopedia";
-        desc = "Indexes all fish known to mankind (and related species).";
+        name = Tt.obj_item_book_manual_fish_catalog.Text;
+        desc = Tt.obj_item_book_manual_fish_catalog__desc.Text;
         icon_state = "fishbook";
         custom_price = 100;
         starting_content = "Lot of fish stuff";
@@ -554,8 +555,8 @@ public partial class obj_item_book_granter_action_origami : obj_item_book_grante
     public obj_item_book_granter_action_origami()
     {
         granted_action = typeof(datum_action_innate_origami);
-        name = "The Art of Origami";
-        desc = "A meticulously in-depth manual explaining the art of paper folding.";
+        name = Tt.obj_item_book_granter_action_origami.Text;
+        desc = Tt.obj_item_book_granter_action_origami__desc.Text;
         icon_state = "origamibook";
         action_name = "origami";
     }
@@ -591,7 +592,7 @@ public partial class obj_item_book_granter_action_spell_true_random
     public obj_item_book_granter_action_spell_true_random()
     {
         icon_state = "random_book";
-        desc = "You feel as if anything could be gained from this book.";
+        desc = Tt.obj_item_book_granter_action_spell_true_random__desc.Text;
     }
 }
 
@@ -605,7 +606,7 @@ public partial class obj_item_book_granter_action_spell_barnyard
         granted_action = typeof(datum_action_cooldown_spell_pointed_barnyardcurse);
         action_name = "barnyard";
         icon_state = "bookhorses";
-        desc = "This book is more horse than your mind has room for.";
+        desc = Tt.obj_item_book_granter_action_spell_barnyard__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/barnyard.dm:6
@@ -626,7 +627,7 @@ public partial class obj_item_book_granter_action_spell_blind
         granted_action = typeof(datum_action_cooldown_spell_pointed_blind);
         action_name = "blind";
         icon_state = "bookblind";
-        desc = "This book looks blurry, no matter how you look at it.";
+        desc = Tt.obj_item_book_granter_action_spell_blind__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/blind.dm:6
@@ -644,10 +645,10 @@ public partial class obj_item_book_granter_action_spell_blind_wgw : obj_item_boo
     // tg: code/game/objects/items/granters/magic/blind.dm:22
     public obj_item_book_granter_action_spell_blind_wgw()
     {
-        name = "Woody's Got Wood";
+        name = Tt.obj_item_book_granter_action_spell_blind_wgw.Text;
         pages_to_mastery = 69;
         uses = 0;
-        desc = "This book looks dangerous. Only suffering awaits those who read.";
+        desc = Tt.obj_item_book_granter_action_spell_blind_wgw__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/blind.dm:26
@@ -668,7 +669,7 @@ public partial class obj_item_book_granter_action_spell_charge
         granted_action = typeof(datum_action_cooldown_spell_charge);
         action_name = "charge";
         icon_state = "bookcharge";
-        desc = "This book is made of 100% postconsumer wizard.";
+        desc = Tt.obj_item_book_granter_action_spell_charge__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/charge.dm:6
@@ -689,7 +690,7 @@ public partial class obj_item_book_granter_action_spell_fireball
         granted_action = typeof(datum_action_cooldown_spell_pointed_projectile_fireball);
         action_name = "fireball";
         icon_state = "bookfireball";
-        desc = "This book feels warm to the touch.";
+        desc = Tt.obj_item_book_granter_action_spell_fireball__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/fireball.dm:6
@@ -710,7 +711,7 @@ public partial class obj_item_book_granter_action_spell_forcewall
         granted_action = typeof(datum_action_cooldown_spell_forcewall);
         action_name = "forcewall";
         icon_state = "bookforcewall";
-        desc = "This book has a dedication to mimes everywhere inside the front cover.";
+        desc = Tt.obj_item_book_granter_action_spell_forcewall__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/forcewall.dm:6
@@ -731,7 +732,7 @@ public partial class obj_item_book_granter_action_spell_knock
         granted_action = typeof(datum_action_cooldown_spell_aoe_knock);
         action_name = "knock";
         icon_state = "bookknock";
-        desc = "This book is hard to hold closed properly.";
+        desc = Tt.obj_item_book_granter_action_spell_knock__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/knock.dm:6
@@ -752,7 +753,7 @@ public partial class obj_item_book_granter_action_spell_lightningbolt : obj_item
         granted_action = typeof(datum_action_cooldown_spell_pointed_projectile_lightningbolt);
         action_name = "lightning bolt";
         icon_state = "booklightning";
-        desc = "Become like lightning, the rain transformed.";
+        desc = Tt.obj_item_book_granter_action_spell_lightningbolt__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/lightning_bolt.dm:6
@@ -770,8 +771,8 @@ public partial class obj_item_book_granter_action_spell_mime
     // tg: code/game/objects/items/granters/magic/mime.dm:2
     public obj_item_book_granter_action_spell_mime()
     {
-        name = "Guide to Mimery Vol 0";
-        desc = "The missing entry into the legendary saga. Unfortunately it doesn't teach you anything.";
+        name = Tt.obj_item_book_granter_action_spell_mime.Text;
+        desc = Tt.obj_item_book_granter_action_spell_mime__desc.Text;
         icon_state = "bookmime";
     }
 
@@ -793,8 +794,8 @@ public partial class obj_item_book_granter_action_spell_mime_mimery_blockade : o
     {
         granted_action = typeof(datum_action_cooldown_spell_forcewall_mime);
         action_name = "Invisible Blockade";
-        name = "Guide to Advanced Mimery Vol 1";
-        desc = "The pages don't make any sound when turned.";
+        name = Tt.obj_item_book_granter_action_spell_mime_mimery_blockade.Text;
+        desc = Tt.obj_item_book_granter_action_spell_mime_mimery_blockade__desc.Text;
     }
 }
 
@@ -807,8 +808,8 @@ public partial class obj_item_book_granter_action_spell_mime_mimery_guns : obj_i
     {
         granted_action = typeof(datum_action_cooldown_spell_pointed_projectile_finger_guns);
         action_name = "Finger Guns";
-        name = "Guide to Advanced Mimery Vol 2";
-        desc = "There aren't any words written...";
+        name = Tt.obj_item_book_granter_action_spell_mime_mimery_guns.Text;
+        desc = Tt.obj_item_book_granter_action_spell_mime_mimery_guns__desc.Text;
     }
 }
 
@@ -819,8 +820,8 @@ public partial class obj_item_book_granter_action_spell_mime_mimery
     // tg: code/modules/jobs/job_types/mime.dm:83
     public obj_item_book_granter_action_spell_mime_mimery()
     {
-        name = "Guide to Dank Mimery";
-        desc = "Teaches one of three classic pantomime routines, allowing a practiced mime to conjure invisible objects into corporeal existence. One use only.";
+        name = Tt.obj_item_book_granter_action_spell_mime_mimery.Text;
+        desc = Tt.obj_item_book_granter_action_spell_mime_mimery__desc.Text;
         pages_to_mastery = 0;
         reading_time = 0;
     }
@@ -838,7 +839,7 @@ public partial class obj_item_book_granter_action_spell_mindswap
         granted_action = typeof(datum_action_cooldown_spell_pointed_mind_transfer);
         action_name = "mindswap";
         icon_state = "bookmindswap";
-        desc = "This book's cover is pristine, though its pages look ragged and torn.";
+        desc = Tt.obj_item_book_granter_action_spell_mindswap__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/mindswap.dm:6
@@ -859,7 +860,7 @@ public partial class obj_item_book_granter_action_spell_sacredflame : obj_item_b
         granted_action = typeof(datum_action_cooldown_spell_aoe_sacred_flame);
         action_name = "sacred flame";
         icon_state = "booksacredflame";
-        desc = "Become one with the flames that burn within... and invite others to do so as well.";
+        desc = Tt.obj_item_book_granter_action_spell_sacredflame__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/sacred_flame.dm:6
@@ -880,7 +881,7 @@ public partial class obj_item_book_granter_action_spell_smoke
         granted_action = typeof(datum_action_cooldown_spell_smoke);
         action_name = "smoke";
         icon_state = "booksmoke";
-        desc = "This book is overflowing with the dank arts.";
+        desc = Tt.obj_item_book_granter_action_spell_smoke__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/smoke.dm:6
@@ -909,8 +910,8 @@ public partial class obj_item_book_granter_action_spell_summon_cheese
     // tg: code/game/objects/items/granters/magic/summon_cheese.dm:2
     public obj_item_book_granter_action_spell_summon_cheese()
     {
-        name = "Lusty Xenomorph Maid vol. III - Cheese Bakery";
-        desc = "Wonderful! Time for a celebration... Cheese for everyone!";
+        name = Tt.obj_item_book_granter_action_spell_summon_cheese.Text;
+        desc = Tt.obj_item_book_granter_action_spell_summon_cheese__desc.Text;
         icon_state = "bookcheese";
         action_name = "summon cheese";
         granted_action = typeof(datum_action_cooldown_spell_conjure_cheese);
@@ -934,7 +935,7 @@ public partial class obj_item_book_granter_action_spell_summonitem
         granted_action = typeof(datum_action_cooldown_spell_summonitem);
         action_name = "instant summons";
         icon_state = "booksummons";
-        desc = "This book is bright and garish, very hard to miss.";
+        desc = Tt.obj_item_book_granter_action_spell_summonitem__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/magic/summon_item.dm:6
@@ -954,8 +955,8 @@ public partial class obj_item_book_granter_chuunibyou
     {
         starting_title = "I Found a Mysterious Book in the Library That Teaches Me How to Become a Chuunibyou, But It Turns Out It's Actually a Grimoire That Unlocks My Hidden Powers!";
         starting_author = "Anonymous";
-        name = "I Found a Mysterious Book in the Library That Teaches Me How to Become a Chuunibyou, But It Turns Out It's Actually a Grimoire That Unlocks My Hidden Powers!";
-        desc = "I'd rather get caught holding a syndicate revolver, honestly.";
+        name = Tt.obj_item_book_granter_chuunibyou.Text;
+        desc = Tt.obj_item_book_granter_chuunibyou__desc.Text;
         icon_state = "chuuni_manga";
     }
 
@@ -974,8 +975,8 @@ public partial class obj_item_book_granter_sign_language
     // tg: code/game/objects/items/granters/sign_language.dm:4
     public obj_item_book_granter_sign_language()
     {
-        name = "Galactic Standard Sign Language";
-        desc = "A comprehensive guide to learning sign language and finger-spelling.";
+        name = Tt.obj_item_book_granter_sign_language.Text;
+        desc = Tt.obj_item_book_granter_sign_language__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/sign_language.dm:6
@@ -1018,8 +1019,8 @@ public partial class obj_item_book_granter_crafting_recipe_dusting_pipegun_prime
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:2
     public obj_item_book_granter_crafting_recipe_dusting_pipegun_prime()
     {
-        name = "diary of a dead assistant";
-        desc = "A battered journal. Looks like he had a pretty rough life.";
+        name = Tt.obj_item_book_granter_crafting_recipe_dusting_pipegun_prime.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_dusting_pipegun_prime__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:4
@@ -1038,8 +1039,8 @@ public partial class obj_item_book_granter_crafting_recipe_dusting_laser_musket_
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:18
     public obj_item_book_granter_crafting_recipe_dusting_laser_musket_prime()
     {
-        name = "journal of a space ranger";
-        desc = "A singed and weathered book, how did this get onto the station?";
+        name = Tt.obj_item_book_granter_crafting_recipe_dusting_laser_musket_prime.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_dusting_laser_musket_prime__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:20
@@ -1058,8 +1059,8 @@ public partial class obj_item_book_granter_crafting_recipe_dusting_smoothbore_di
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:34
     public obj_item_book_granter_crafting_recipe_dusting_smoothbore_disabler_prime()
     {
-        name = "tome of a space pirate";
-        desc = "A beaten-up tome. Where was this plundered from?";
+        name = Tt.obj_item_book_granter_crafting_recipe_dusting_smoothbore_disabler_prime.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_dusting_smoothbore_disabler_prime__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:36
@@ -1078,8 +1079,8 @@ public partial class obj_item_book_granter_crafting_recipe_dusting_detached_ratv
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:48
     public obj_item_book_granter_crafting_recipe_dusting_detached_ratvarian_repeater()
     {
-        name = "memoirs of a former cultist";
-        desc = "A strange-looking book. The cover is warm to the touch.";
+        name = Tt.obj_item_book_granter_crafting_recipe_dusting_detached_ratvarian_repeater.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_dusting_detached_ratvarian_repeater__desc.Text;
     }
 
     // tg: code/game/objects/items/granters/crafting/pipegun.dm:50
@@ -1098,8 +1099,8 @@ public partial class obj_item_book_granter_crafting_recipe_dusting_rebarxbowsynd
     // tg: code/game/objects/items/granters/crafting/rebarxbowsyndie.dm:2
     public obj_item_book_granter_crafting_recipe_dusting_rebarxbowsyndie_ammo()
     {
-        name = "SYNDICATE REBAR CROSSBOW AMMO CRAFTING MANUAL";
-        desc = "This book will self destruct upon being read a second time.";
+        name = Tt.obj_item_book_granter_crafting_recipe_dusting_rebarxbowsyndie_ammo.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_dusting_rebarxbowsyndie_ammo__desc.Text;
         uses = 1;
     }
 
@@ -1119,8 +1120,8 @@ public partial class obj_item_book_granter_crafting_recipe_donk_secret_recipe : 
     // tg: code/game/objects/items/granters/crafting/advanced_donk_recipes.dm:3
     public obj_item_book_granter_crafting_recipe_donk_secret_recipe()
     {
-        name = "Donk Co. Secret Recipe";
-        desc = "Documents detailing how to make several Donk Co. branded prototypes.";
+        name = Tt.obj_item_book_granter_crafting_recipe_donk_secret_recipe.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_donk_secret_recipe__desc.Text;
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
         icon_state = "docs_part";
         uses = 1E+31f;
@@ -1142,8 +1143,8 @@ public partial class obj_item_book_granter_crafting_recipe_boneyard_notes : obj_
     // tg: code/game/objects/items/granters/crafting/bone_notes.dm:2
     public obj_item_book_granter_crafting_recipe_boneyard_notes()
     {
-        name = "The Complete Works of Lavaland Bone Architecture";
-        desc = "Pried from the lead Archaeologist's cold, dead hands, this seems to explain how ancient bone architecture was erected long ago.";
+        name = Tt.obj_item_book_granter_crafting_recipe_boneyard_notes.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_boneyard_notes__desc.Text;
         icon = Dm.resource("icons/obj/service/library.dmi");
         icon_state = "boneworking_learing";
         uses = 1E+31f;
@@ -1165,8 +1166,8 @@ public partial class obj_item_book_granter_crafting_recipe_trash_cannon
     // tg: code/game/objects/items/granters/crafting/cannon.dm:2
     public obj_item_book_granter_crafting_recipe_trash_cannon()
     {
-        name = "diary of a demoted engineer";
-        desc = "A lost journal. The engineer seems very deranged about their demotion.";
+        name = Tt.obj_item_book_granter_crafting_recipe_trash_cannon.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_trash_cannon__desc.Text;
         icon_state = "book1";
     }
 
@@ -1186,8 +1187,8 @@ public partial class obj_item_book_granter_crafting_recipe_combat_baking
     // tg: code/game/objects/items/granters/crafting/combat_baking.dm:2
     public obj_item_book_granter_crafting_recipe_combat_baking()
     {
-        name = "the anarchist's cookbook";
-        desc = "A widely illegal recipe book, which will teach you how to bake croissants to die for.";
+        name = Tt.obj_item_book_granter_crafting_recipe_combat_baking.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_combat_baking__desc.Text;
         icon_state = "cooking_learing_illegal";
     }
 
@@ -1207,8 +1208,8 @@ public partial class obj_item_book_granter_crafting_recipe_death_sandwich
     // tg: code/game/objects/items/granters/crafting/death_sandwich.dm:2
     public obj_item_book_granter_crafting_recipe_death_sandwich()
     {
-        name = Dm.text("\\improper SANDWICH OF DEATH SECRET RECIPE");
-        desc = "An ancient composition notebook with the instructions for an ancient and ultimate sandwich scrawled upon its loose-leaf pages. The title has been scrawled onto it with permanent marker.";
+        name = Tt.obj_item_book_granter_crafting_recipe_death_sandwich.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_death_sandwich__desc.Text;
         icon_state = "cooking_learning_sandwich";
     }
 
@@ -1228,8 +1229,8 @@ public partial class obj_item_book_granter_crafting_recipe_cooking_sweets_101 : 
     // tg: code/game/objects/items/granters/crafting/desserts.dm:3
     public obj_item_book_granter_crafting_recipe_cooking_sweets_101()
     {
-        name = "Cooking Desserts 101";
-        desc = "A cook book that teaches you some more of the newest desserts. AI approved, and a bestseller on Honkplanet.";
+        name = Tt.obj_item_book_granter_crafting_recipe_cooking_sweets_101.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_cooking_sweets_101__desc.Text;
         icon_state = "cooking_learing_sweets";
         uses = 1E+31f;
     }
@@ -1250,8 +1251,8 @@ public partial class obj_item_book_granter_crafting_recipe_fletching : obj_item_
     // tg: code/game/objects/items/granters/crafting/fletching.dm:3
     public obj_item_book_granter_crafting_recipe_fletching()
     {
-        name = "Whittle Me This: Fletching for the Modern Spacer";
-        desc = "A how-to guide to crafting and maintaining wooden bows, fletching arrows, and... making violins?";
+        name = Tt.obj_item_book_granter_crafting_recipe_fletching.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_fletching__desc.Text;
         icon_state = "book4";
         uses = 1E+31f;
     }
@@ -1272,8 +1273,8 @@ public partial class obj_item_book_granter_crafting_recipe_regal_condor
     // tg: code/game/objects/items/granters/crafting/regal_condor.dm:2
     public obj_item_book_granter_crafting_recipe_regal_condor()
     {
-        name = "memoirs of a fallen agent";
-        desc = "A battered journal. It seems like it is covered in donkpocket crumbs.";
+        name = Tt.obj_item_book_granter_crafting_recipe_regal_condor.Text;
+        desc = Tt.obj_item_book_granter_crafting_recipe_regal_condor__desc.Text;
         icon_state = "book1";
     }
 
@@ -1303,9 +1304,9 @@ public partial class obj_item_book_granter_martial_cqc
     public obj_item_book_granter_martial_cqc()
     {
         martial = typeof(datum_martial_art_cqc);
-        name = "old manual";
+        name = Tt.obj_item_book_granter_martial_cqc.Text;
         martial_name = "close quarters combat";
-        desc = "A small, black manual. There are drawn instructions of tactical hand-to-hand combat.";
+        desc = Tt.obj_item_book_granter_martial_cqc__desc.Text;
         greet = "<span class='bolddanger'>You've mastered the basics of CQC.</span>";
         icon_state = "cqcmanual";
     }
@@ -1326,9 +1327,9 @@ public partial class obj_item_book_granter_martial_plasma_fist
     public obj_item_book_granter_martial_plasma_fist()
     {
         martial = typeof(datum_martial_art_plasma_fist);
-        name = "frayed scroll";
+        name = Tt.obj_item_book_granter_martial_plasma_fist.Text;
         martial_name = "plasma fist";
-        desc = "An aged and frayed scrap of paper written in shifting runes. There are hand-drawn illustrations of pugilism.";
+        desc = Tt.obj_item_book_granter_martial_plasma_fist__desc.Text;
         greet = "<span class='bolddanger'>You have learned the ancient martial art of Plasma Fist. Your combos are extremely hard to pull off, but include some of the most deadly moves ever seen including the plasma fist, which when pulled off will make someone violently explode.</span>";
         icon = Dm.resource("icons/obj/scrolls.dmi");
         icon_state = "plasmafist";
@@ -1361,9 +1362,9 @@ public partial class obj_item_book_granter_martial_carp
     public obj_item_book_granter_martial_carp()
     {
         martial = typeof(datum_martial_art_the_sleeping_carp);
-        name = "mysterious scroll";
+        name = Tt.obj_item_book_granter_martial_carp.Text;
         martial_name = "sleeping carp";
-        desc = "A scroll filled with strange markings. It seems to be drawings of some sort of martial art.";
+        desc = Tt.obj_item_book_granter_martial_carp__desc.Text;
         greet = "<span class='sciradio'>You have learned the ancient martial art of the Sleeping Carp! Your hand-to-hand combat has become much more effective, and you are now able to deflect any projectiles directed toward you while in Combat Mode. You are also able to sometimes dodge melee and unarmed attacks against you, but only as long as you dress in appropriate martial arts clothing. Or carp-themed clothing. Your body has also hardened itself, granting extra protection against lasting wounds that would otherwise mount during extended combat. However, you are also unable to use any ranged weaponry. You can learn more about your newfound art by using the Recall Teachings verb in the Sleeping Carp tab.</span>";
         icon = Dm.resource("icons/obj/scrolls.dmi");
         icon_state = "sleepingcarp";
@@ -1386,9 +1387,9 @@ public partial class obj_item_book_granter_martial_spider_bite
     public obj_item_book_granter_martial_spider_bite()
     {
         martial = typeof(datum_martial_art_spiders_bite);
-        name = "mysterious scroll";
+        name = Tt.obj_item_book_granter_martial_spider_bite.Text;
         martial_name = "spider's bite";
-        desc = "A scroll filled with strange markings. It seems to be drawings of some sort of martial art.";
+        desc = Tt.obj_item_book_granter_martial_spider_bite__desc.Text;
         greet = "<span class='sciradio'>You have learned the Spider Clan's historic technique, The Spider's Bite. You are now able to kick standing targets who are staggered, potentially disarming them of their weapons. You can also tackle targets with great effectiveness, and have more solid grabs.</span>";
         icon = Dm.resource("icons/obj/scrolls.dmi");
         icon_state = "sleepingcarp";
@@ -1412,8 +1413,8 @@ public partial class obj_item_book_bible
     // tg: code/modules/library/bibles.dm:68
     public obj_item_book_bible()
     {
-        name = "bible";
-        desc = "Apply to head repeatedly.";
+        name = Tt.obj_item_book_bible.Text;
+        desc = Tt.obj_item_book_bible__desc.Text;
         icon = Dm.resource("icons/obj/storage/book.dmi");
         icon_state = "bible";
         worn_icon_state = "bible";
@@ -1433,7 +1434,7 @@ public partial class obj_item_book_bible_booze
     // tg: code/modules/library/bibles.dm:341
     public obj_item_book_bible_booze()
     {
-        desc = "To be applied to the head repeatedly.";
+        desc = Tt.obj_item_book_bible_booze__desc.Text;
     }
 }
 
@@ -1447,8 +1448,8 @@ public partial class obj_item_book_bible_syndicate
     // tg: code/modules/library/bibles.dm:349
     public obj_item_book_bible_syndicate()
     {
-        name = "syndicate tome";
-        desc = "A very ominous tome resembling a bible.";
+        name = Tt.obj_item_book_bible_syndicate.Text;
+        desc = Tt.obj_item_book_bible_syndicate__desc.Text;
         icon_state = "ebook";
         item_flags = 65536;
         throw_speed = 2;
@@ -1476,8 +1477,8 @@ public partial class obj_item_book_codex_gigas : obj_item_book
     // tg: code/modules/library/lib_codex_gigas.dm:2
     public obj_item_book_codex_gigas()
     {
-        name = Dm.text("\\improper Codex Gigas");
-        desc = "A book documenting the nature of devils.";
+        name = Tt.obj_item_book_codex_gigas.Text;
+        desc = Tt.obj_item_book_codex_gigas__desc.Text;
         icon_state = "demonomicon";
         inhand_icon_state = "demonomicon";
         lefthand_file = Dm.resource("icons/mob/inhands/items/books_lefthand.dmi");

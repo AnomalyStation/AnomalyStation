@@ -1,5 +1,9 @@
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
+using Anomaly.Analyzers;
+using Anomaly.Core.DmShim;
+using Anomaly.Tools.Locale;
 
 namespace Anomaly.Tools.Types;
 
@@ -50,8 +54,11 @@ internal sealed partial class Generator
     {
         var files = new Dictionary<string, List<Node>>(StringComparer.Ordinal);
         foreach (Node root in _preorder.Where(n => n.Parent == null)) Assign(root, FileOf(root), files);
+        Dictionary<string, FtlFile.Block> existing = TypeTexts.Load(Path.Combine(_repo, TypeTexts.Dir));
+        int entries = 0, added = 0;
         foreach (var (file, nodes) in files.OrderBy(f => f.Key, StringComparer.Ordinal))
         {
+            _texts = new(StringComparer.Ordinal);
             var sb = new StringBuilder();
             int classes = 0;
             foreach (Node n in nodes)
@@ -64,9 +71,64 @@ internal sealed partial class Generator
             if (classes == 0) continue;
             var head = new StringBuilder();
             head.Append(Header("the var blocks of the DM types in this file (D111)"));
-            head.Append("using Anomaly.Core.DmShim;\nusing Anomaly.Core.Kernel;\n\nnamespace Anomaly.Core.Tg;\n");
-            outputs.Files[file] = head.Append(sb).ToString();
+            head.Append("using Anomaly.Core.DmShim;\nusing Anomaly.Core.Kernel;\n");
+            if (_texts.Count > 0)
+            {
+                string group = "types/" + Path.GetFileName(file)[..^".g.cs".Length];
+                string rel = "locale/en/" + group + ".ftl";
+                head.Append("using Tt = Anomaly.Core.Tg.Texts.").Append(TextKeysGenerator.ClassName(group)).Append(";\n");
+                outputs.Files[rel] = TextsFile(rel, existing);
+                entries += _texts.Count;
+                added += _texts.Keys.Count(e => !existing.ContainsKey(e));
+            }
+            head.Append("\nnamespace Anomaly.Core.Tg;\n");
+            outputs.Files[file] = head.Append(WithFields(sb.ToString())).ToString();
         }
+        _log.WriteLine($"names and descriptions: {entries} entries, {added} new");
+    }
+
+    // The names and descriptions of the generated file being written: entry name -> tg's value (OpenDream's text).
+    private Dictionary<string, string> _texts;
+
+    /// <summary>A var whose text the language files hold (types-converter.md 3.6), not the generated code.</summary>
+    private static bool HasEntry(string var, DmVal value) => var is "name" or "desc" && value?.K == "str";
+
+    /// <summary>The value of a declaration or an override: a name's or a description's text as its entry, else <see cref="CSharpValues.Emit"/>.</summary>
+    private string EmitVar(Node n, string var, DmVal value, CsType type, out string why)
+    {
+        string e = _values.Emit(value, type, out why);
+        if (e == null || !HasEntry(var, value)) return e;
+        string entry = TypeTexts.EntryName(n.Path, var);
+        _texts.Add(entry, value.S);
+        return "Tt." + entry + ".Text"; // WithFields gives the field, once the file's entries are all known
+    }
+
+    private static readonly Regex TextRef = new(@"\bTt\.([\w-]+)\.Text\b", RegexOptions.Compiled);
+
+    private string WithFields(string code)
+    {
+        Dictionary<string, string> fields = TextKeysGenerator.FieldNames(_texts.Keys);
+        return TextRef.Replace(code, m => "Tt." + fields[m.Groups[1].Value] + ".Text");
+    }
+
+    /// <summary>
+    /// The language file of <see cref="_texts"/>. Every new entry must read back, through the game's own reader and
+    /// <c>Dm.text</c>, as the text the generated code would hold.
+    /// </summary>
+    private string TextsFile(string rel, Dictionary<string, FtlFile.Block> existing)
+    {
+        string text = TypeTexts.Merge(_texts.ToDictionary(t => t.Key, t => CSharpValues.Template(t.Value), StringComparer.Ordinal), existing);
+        var problems = new List<string>();
+        var read = TextGroup.Parse(text, problems);
+        if (problems.Count > 0) throw new ToolException($"{rel}: {string.Join("; ", problems)}");
+        foreach (var (entry, value) in _texts)
+        {
+            if (existing.ContainsKey(entry)) continue;
+            string expected = CSharpValues.HasMacro(value) ? Dm.text(CSharpValues.Template(value)) : value;
+            if (!read.TryGetValue(entry, out var back) || Dm.text(back.Template) != expected)
+                throw new ToolException($"{rel}: {entry} does not read back as {CSharpValues.Literal(expected)}");
+        }
+        return text;
     }
 
     private static string Loc(string file, int line) => file == null ? "(implied by a subtype's path)" : file + ":" + line;
@@ -87,7 +149,7 @@ internal sealed partial class Generator
             string initializer = "";
             if (!runtime && v.Value != null && v.Value.K != "null")
             {
-                string e = _values.Emit(v.Value, t, out string why);
+                string e = EmitVar(n, v.Name, v.Value, t, out string why);
                 if (e != null) initializer = " = " + e;
                 else Gap("declaration", $"{n.Path}.{v.Name} = {v.Value} ({v.File}:{v.Line}): {why}");
             }
@@ -114,7 +176,7 @@ internal sealed partial class Generator
                     Gap("override without member", $"{n.Path}.{o.Name}");
                     continue;
                 }
-                string e = _values.Emit(o.Value ?? DmVal.Null(), t, out string why);
+                string e = EmitVar(n, o.Name, o.Value ?? DmVal.Null(), t, out string why);
                 if (e == null && o.Value?.K == "num" && o.Value.N == 0 && owner.IsHandWritten
                     && t.Kind is CsType.K.Type or CsType.K.Class or CsType.K.List or CsType.K.String)
                 {

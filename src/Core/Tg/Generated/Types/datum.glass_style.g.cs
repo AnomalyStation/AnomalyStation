@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_datum_glass_style;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,8 +49,8 @@ public partial class datum_glass_style_has_foodtype_soup_watery_soup
     public datum_glass_style_has_foodtype_soup_watery_soup()
     {
         required_drink_type = typeof(datum_reagent_water);
-        name = "Bowl of water";
-        desc = "A very wet bowl.";
+        name = Tt.datum_glass_style_has_foodtype_soup_watery_soup.Text;
+        desc = Tt.datum_glass_style_has_foodtype_soup_watery_soup__desc.Text;
         icon_state = "wishsoup";
     }
 }
@@ -188,7 +189,7 @@ public partial class datum_glass_style_has_foodtype_soup_tomato : datum_glass_st
     public datum_glass_style_has_foodtype_soup_tomato()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_tomato);
-        name = "Tomato Soup";
+        name = Tt.datum_glass_style_has_foodtype_soup_tomato.Text;
         icon_state = "tomatosoup";
         drink_type = 34;
     }
@@ -202,8 +203,8 @@ public partial class datum_glass_style_has_foodtype_soup_tomato_blood : datum_gl
     public datum_glass_style_has_foodtype_soup_tomato_blood()
     {
         required_drink_type = typeof(datum_reagent_blood);
-        name = "Tomato Soup";
-        desc = "Smells like copper.";
+        name = Tt.datum_glass_style_has_foodtype_soup_tomato_blood.Text;
+        desc = Tt.datum_glass_style_has_foodtype_soup_tomato_blood__desc.Text;
         drink_type = 1024;
     }
 }
@@ -255,8 +256,8 @@ public partial class datum_glass_style_has_foodtype_soup_clown_tears : datum_gla
     public datum_glass_style_has_foodtype_soup_clown_tears()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_clown_tears);
-        name = "clown's tears";
-        desc = "Not very funny.";
+        name = Tt.datum_glass_style_has_foodtype_soup_clown_tears.Text;
+        desc = Tt.datum_glass_style_has_foodtype_soup_clown_tears__desc.Text;
         icon_state = "clownstears";
         drink_type = 544;
     }
@@ -612,7 +613,7 @@ public partial class datum_glass_style_has_foodtype_soup_cottonball : datum_glas
     public datum_glass_style_has_foodtype_soup_cottonball()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_cottonball);
-        name = "flöfrölenmæsch";
+        name = Tt.datum_glass_style_has_foodtype_soup_cottonball.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_cotton_soup";
         drink_type = 16386;
@@ -627,7 +628,7 @@ public partial class datum_glass_style_has_foodtype_soup_cheese : datum_glass_st
     public datum_glass_style_has_foodtype_soup_cheese()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_cheese);
-        name = "ælosterrmæsch";
+        name = Tt.datum_glass_style_has_foodtype_soup_cheese.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_cheese_soup";
         drink_type = 80;
@@ -642,7 +643,7 @@ public partial class datum_glass_style_has_foodtype_soup_seed : datum_glass_styl
     public datum_glass_style_has_foodtype_soup_seed()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_seed);
-        name = "misklmæsch";
+        name = Tt.datum_glass_style_has_foodtype_soup_seed.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_seed_soup";
         drink_type = 2;
@@ -657,7 +658,7 @@ public partial class datum_glass_style_has_foodtype_soup_beans : datum_glass_sty
     public datum_glass_style_has_foodtype_soup_beans()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_beans);
-        name = "prickeldröndolhaskl";
+        name = Tt.datum_glass_style_has_foodtype_soup_beans.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_bean_stew";
         drink_type = 2;
@@ -672,7 +673,7 @@ public partial class datum_glass_style_has_foodtype_soup_moth_oats : datum_glass
     public datum_glass_style_has_foodtype_soup_moth_oats()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_moth_oats);
-        name = "häfmisklhaskl";
+        name = Tt.datum_glass_style_has_foodtype_soup_moth_oats.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_oat_stew";
         drink_type = 18;
@@ -687,7 +688,7 @@ public partial class datum_glass_style_has_foodtype_soup_fire_soup : datum_glass
     public datum_glass_style_has_foodtype_soup_fire_soup()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_fire_soup);
-        name = "tömpröttkrakklmæsch";
+        name = Tt.datum_glass_style_has_foodtype_soup_fire_soup.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "moth_fire_soup";
         drink_type = 66;
@@ -702,7 +703,7 @@ public partial class datum_glass_style_has_foodtype_soup_rice_porridge : datum_g
     public datum_glass_style_has_foodtype_soup_rice_porridge()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_rice_porridge);
-        name = "rice porridge";
+        name = Tt.datum_glass_style_has_foodtype_soup_rice_porridge.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "rice_porridge";
         drink_type = 16;
@@ -717,7 +718,7 @@ public partial class datum_glass_style_has_foodtype_soup_cornmeal_porridge : dat
     public datum_glass_style_has_foodtype_soup_cornmeal_porridge()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_cornmeal_porridge);
-        name = "cornmeal porridge";
+        name = Tt.datum_glass_style_has_foodtype_soup_cornmeal_porridge.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "cornmeal_porridge";
         drink_type = 16;
@@ -732,7 +733,7 @@ public partial class datum_glass_style_has_foodtype_soup_cheese_porridge : datum
     public datum_glass_style_has_foodtype_soup_cheese_porridge()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_cheese_porridge);
-        name = "cheesy porridge";
+        name = Tt.datum_glass_style_has_foodtype_soup_cheese_porridge.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "cheesy_porridge";
         drink_type = 80;
@@ -747,7 +748,7 @@ public partial class datum_glass_style_has_foodtype_soup_toechtauese_rice_porrid
     public datum_glass_style_has_foodtype_soup_toechtauese_rice_porridge()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_toechtauese_rice_porridge);
-        name = "töchtaüse rice porridge";
+        name = Tt.datum_glass_style_has_foodtype_soup_toechtauese_rice_porridge.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "toechtauese_rice_porridge";
         drink_type = 18;
@@ -762,7 +763,7 @@ public partial class datum_glass_style_has_foodtype_soup_red_porridge : datum_gl
     public datum_glass_style_has_foodtype_soup_red_porridge()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_red_porridge);
-        name = "eltsløsk ül a priktæolk";
+        name = Tt.datum_glass_style_has_foodtype_soup_red_porridge.Text;
         icon = Dm.resource("icons/obj/food/moth.dmi");
         icon_state = "red_porridge";
         drink_type = 578;
@@ -777,7 +778,7 @@ public partial class datum_glass_style_has_foodtype_soup_dashi : datum_glass_sty
     public datum_glass_style_has_foodtype_soup_dashi()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_dashi);
-        name = "dashi";
+        name = Tt.datum_glass_style_has_foodtype_soup_dashi.Text;
         drink_type = 65536;
     }
 }
@@ -790,7 +791,7 @@ public partial class datum_glass_style_has_foodtype_soup_teriyaki : datum_glass_
     public datum_glass_style_has_foodtype_soup_teriyaki()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_teriyaki);
-        name = "teriyaki sauce";
+        name = Tt.datum_glass_style_has_foodtype_soup_teriyaki.Text;
         drink_type = 2;
     }
 }
@@ -803,7 +804,7 @@ public partial class datum_glass_style_has_foodtype_soup_curry_sauce : datum_gla
     public datum_glass_style_has_foodtype_soup_curry_sauce()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_curry_sauce);
-        name = "curry sauce";
+        name = Tt.datum_glass_style_has_foodtype_soup_curry_sauce.Text;
         drink_type = 2;
     }
 }
@@ -816,7 +817,7 @@ public partial class datum_glass_style_has_foodtype_soup_shoyu_ramen : datum_gla
     public datum_glass_style_has_foodtype_soup_shoyu_ramen()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_shoyu_ramen);
-        name = "shōyu ramen";
+        name = Tt.datum_glass_style_has_foodtype_soup_shoyu_ramen.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "shoyu_ramen";
         drink_type = 65555;
@@ -831,7 +832,7 @@ public partial class datum_glass_style_has_foodtype_soup_gyuramen : datum_glass_
     public datum_glass_style_has_foodtype_soup_gyuramen()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_gyuramen);
-        name = "gyuramen miy käzu";
+        name = Tt.datum_glass_style_has_foodtype_soup_gyuramen.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "gyuramen";
         drink_type = 83;
@@ -846,7 +847,7 @@ public partial class datum_glass_style_has_foodtype_soup_new_osaka_sunrise : dat
     public datum_glass_style_has_foodtype_soup_new_osaka_sunrise()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_new_osaka_sunrise);
-        name = Dm.text("\\improper New Osaka Sunrise soup");
+        name = Tt.datum_glass_style_has_foodtype_soup_new_osaka_sunrise.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "new_osaka_sunrise";
         drink_type = 8194;
@@ -861,7 +862,7 @@ public partial class datum_glass_style_has_foodtype_soup_satsuma_black : datum_g
     public datum_glass_style_has_foodtype_soup_satsuma_black()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_satsuma_black);
-        name = Dm.text("\\improper Satsuma Black soup");
+        name = Tt.datum_glass_style_has_foodtype_soup_satsuma_black.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "satsuma_black";
         drink_type = 65554;
@@ -876,7 +877,7 @@ public partial class datum_glass_style_has_foodtype_soup_dragon_ramen : datum_gl
     public datum_glass_style_has_foodtype_soup_dragon_ramen()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_dragon_ramen);
-        name = Dm.text("\\improper Dragon Style ramen");
+        name = Tt.datum_glass_style_has_foodtype_soup_dragon_ramen.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "dragon_ramen";
         drink_type = 65554;
@@ -891,7 +892,7 @@ public partial class datum_glass_style_has_foodtype_soup_hong_kong_borscht : dat
     public datum_glass_style_has_foodtype_soup_hong_kong_borscht()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_hong_kong_borscht);
-        name = Dm.text("\\improper Hong Kong borscht");
+        name = Tt.datum_glass_style_has_foodtype_soup_hong_kong_borscht.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "hong_kong_borscht";
         drink_type = 3;
@@ -906,7 +907,7 @@ public partial class datum_glass_style_has_foodtype_soup_hong_kong_macaroni : da
     public datum_glass_style_has_foodtype_soup_hong_kong_macaroni()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_hong_kong_macaroni);
-        name = Dm.text("\\improper Hong Kong macaroni soup");
+        name = Tt.datum_glass_style_has_foodtype_soup_hong_kong_macaroni.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "hong_kong_macaroni";
         drink_type = 19;
@@ -921,7 +922,7 @@ public partial class datum_glass_style_has_foodtype_soup_foxs_prize_soup : datum
     public datum_glass_style_has_foodtype_soup_foxs_prize_soup()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_foxs_prize_soup);
-        name = "fox's prize soup";
+        name = Tt.datum_glass_style_has_foodtype_soup_foxs_prize_soup.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "foxs_prize_soup";
         drink_type = 3;
@@ -936,7 +937,7 @@ public partial class datum_glass_style_has_foodtype_soup_secret_noodle_soup : da
     public datum_glass_style_has_foodtype_soup_secret_noodle_soup()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_secret_noodle_soup);
-        name = "secret noodle soup";
+        name = Tt.datum_glass_style_has_foodtype_soup_secret_noodle_soup.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "secret_noodle_soup";
         drink_type = 19;
@@ -951,7 +952,7 @@ public partial class datum_glass_style_has_foodtype_soup_budae_jjigae : datum_gl
     public datum_glass_style_has_foodtype_soup_budae_jjigae()
     {
         required_drink_type = typeof(datum_reagent_consumable_nutriment_soup_budae_jjigae);
-        name = "budae-jjigae";
+        name = Tt.datum_glass_style_has_foodtype_soup_budae_jjigae.Text;
         icon = Dm.resource("icons/obj/food/martian.dmi");
         icon_state = "budae_jjigae";
         drink_type = 19;
@@ -978,8 +979,8 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_hot_coco : da
     public datum_glass_style_has_foodtype_drinking_glass_hot_coco()
     {
         required_drink_type = typeof(datum_reagent_consumable_hot_coco);
-        name = "glass of hot coco";
-        desc = "A favorite winter drink to warm you up.";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_hot_coco.Text;
+        desc = Tt.datum_glass_style_has_foodtype_drinking_glass_hot_coco__desc.Text;
         drink_type = 576;
     }
 }
@@ -992,8 +993,8 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_milk : datum_
     public datum_glass_style_has_foodtype_drinking_glass_milk()
     {
         required_drink_type = typeof(datum_reagent_consumable_milk);
-        name = "glass of milk";
-        desc = "White and nutritious goodness!";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_milk.Text;
+        desc = Tt.datum_glass_style_has_foodtype_drinking_glass_milk__desc.Text;
         drink_type = 8256;
     }
 }
@@ -1006,8 +1007,8 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_orangejuice :
     public datum_glass_style_has_foodtype_drinking_glass_orangejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_orangejuice);
-        name = "glass of orange juice";
-        desc = "Vitamins! Yay!";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_orangejuice.Text;
+        desc = Tt.datum_glass_style_has_foodtype_drinking_glass_orangejuice__desc.Text;
         drink_type = 8224;
     }
 }
@@ -1020,8 +1021,8 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_plumjuice : d
     public datum_glass_style_has_foodtype_drinking_glass_plumjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_plumjuice);
-        name = "glass of plum juice";
-        desc = "Noice.";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_plumjuice.Text;
+        desc = Tt.datum_glass_style_has_foodtype_drinking_glass_plumjuice__desc.Text;
         icon_state = "plumjuiceglass";
         drink_type = 32;
     }
@@ -1035,7 +1036,7 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_parsnipjuice 
     public datum_glass_style_has_foodtype_drinking_glass_parsnipjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_parsnipjuice);
-        name = "glass of parsnip juice";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_parsnipjuice.Text;
         drink_type = 32;
     }
 }
@@ -1048,8 +1049,8 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_pineapplejuic
     public datum_glass_style_has_foodtype_drinking_glass_pineapplejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_pineapplejuice);
-        name = "glass of pineapple juice";
-        desc = "Tart, tropical, and hotly debated.";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_pineapplejuice.Text;
+        desc = Tt.datum_glass_style_has_foodtype_drinking_glass_pineapplejuice__desc.Text;
         drink_type = 4128;
     }
 }
@@ -1062,7 +1063,7 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_peachjuice : 
     public datum_glass_style_has_foodtype_drinking_glass_peachjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_peachjuice);
-        name = "glass of peach juice";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_peachjuice.Text;
         drink_type = 32;
     }
 }
@@ -1075,8 +1076,8 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_eggnog : datu
     public datum_glass_style_has_foodtype_drinking_glass_eggnog()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_eggnog);
-        name = "eggnog";
-        desc = "For enjoying the most wonderful time of the year.";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_eggnog.Text;
+        desc = Tt.datum_glass_style_has_foodtype_drinking_glass_eggnog__desc.Text;
         drink_type = 32;
     }
 }
@@ -1089,8 +1090,8 @@ public partial class datum_glass_style_has_foodtype_drinking_glass_dreadnog : da
     public datum_glass_style_has_foodtype_drinking_glass_dreadnog()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_dreadnog);
-        name = "eggnog";
-        desc = "For suffering during the best time of the year.";
+        name = Tt.datum_glass_style_has_foodtype_drinking_glass_dreadnog.Text;
+        desc = Tt.datum_glass_style_has_foodtype_drinking_glass_dreadnog__desc.Text;
         drink_type = 1056;
     }
 }
@@ -1115,8 +1116,8 @@ public partial class datum_glass_style_has_foodtype_juicebox_milk : datum_glass_
     public datum_glass_style_has_foodtype_juicebox_milk()
     {
         required_drink_type = typeof(datum_reagent_consumable_milk);
-        name = "carton of milk";
-        desc = "An excellent source of calcium for growing space explorers.";
+        name = Tt.datum_glass_style_has_foodtype_juicebox_milk.Text;
+        desc = Tt.datum_glass_style_has_foodtype_juicebox_milk__desc.Text;
         icon_state = "milkbox";
         drink_type = 8256;
     }
@@ -1130,8 +1131,8 @@ public partial class datum_glass_style_has_foodtype_juicebox_chocolate_milk : da
     public datum_glass_style_has_foodtype_juicebox_chocolate_milk()
     {
         required_drink_type = typeof(datum_reagent_consumable_milk_chocolate_milk);
-        name = "carton of chocolate milk";
-        desc = "Milk for cool kids!";
+        name = Tt.datum_glass_style_has_foodtype_juicebox_chocolate_milk.Text;
+        desc = Tt.datum_glass_style_has_foodtype_juicebox_chocolate_milk__desc.Text;
         icon_state = "chocolatebox";
         drink_type = 576;
     }
@@ -1145,8 +1146,8 @@ public partial class datum_glass_style_has_foodtype_juicebox_orangejuice : datum
     public datum_glass_style_has_foodtype_juicebox_orangejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_orangejuice);
-        name = "orange juice box";
-        desc = "A great source of vitamins. Stay healthy!";
+        name = Tt.datum_glass_style_has_foodtype_juicebox_orangejuice.Text;
+        desc = Tt.datum_glass_style_has_foodtype_juicebox_orangejuice__desc.Text;
         icon_state = "orangebox";
         drink_type = 8224;
     }
@@ -1160,8 +1161,8 @@ public partial class datum_glass_style_has_foodtype_juicebox_applejuice : datum_
     public datum_glass_style_has_foodtype_juicebox_applejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_applejuice);
-        name = "apple juice box";
-        desc = "Sweet apple juice. Don't be late for school!";
+        name = Tt.datum_glass_style_has_foodtype_juicebox_applejuice.Text;
+        desc = Tt.datum_glass_style_has_foodtype_juicebox_applejuice__desc.Text;
         icon_state = "juicebox";
         drink_type = 32;
     }
@@ -1175,8 +1176,8 @@ public partial class datum_glass_style_has_foodtype_juicebox_grapejuice : datum_
     public datum_glass_style_has_foodtype_juicebox_grapejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_grapejuice);
-        name = "grape juice box";
-        desc = "Tasty grape juice in a fun little container. Non-alcoholic!";
+        name = Tt.datum_glass_style_has_foodtype_juicebox_grapejuice.Text;
+        desc = Tt.datum_glass_style_has_foodtype_juicebox_grapejuice__desc.Text;
         icon_state = "grapebox";
         drink_type = 32;
     }
@@ -1190,8 +1191,8 @@ public partial class datum_glass_style_has_foodtype_juicebox_pineapplejuice : da
     public datum_glass_style_has_foodtype_juicebox_pineapplejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_pineapplejuice);
-        name = "pineapple juice box";
-        desc = "Why would you even want this?";
+        name = Tt.datum_glass_style_has_foodtype_juicebox_pineapplejuice.Text;
+        desc = Tt.datum_glass_style_has_foodtype_juicebox_pineapplejuice__desc.Text;
         icon_state = "pineapplebox";
         drink_type = 4128;
     }
@@ -1205,8 +1206,8 @@ public partial class datum_glass_style_has_foodtype_juicebox_eggnog : datum_glas
     public datum_glass_style_has_foodtype_juicebox_eggnog()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_eggnog);
-        name = "carton of eggnog";
-        desc = "A big juicebox for adults.";
+        name = Tt.datum_glass_style_has_foodtype_juicebox_eggnog.Text;
+        desc = Tt.datum_glass_style_has_foodtype_juicebox_eggnog__desc.Text;
         icon_state = "nog2";
         drink_type = 32;
     }
@@ -1232,8 +1233,8 @@ public partial class datum_glass_style_drinking_glass_chocolatepudding : datum_g
     public datum_glass_style_drinking_glass_chocolatepudding()
     {
         required_drink_type = typeof(datum_reagent_consumable_chocolatepudding);
-        name = "chocolate pudding";
-        desc = "Tasty.";
+        name = Tt.datum_glass_style_drinking_glass_chocolatepudding.Text;
+        desc = Tt.datum_glass_style_drinking_glass_chocolatepudding__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "chocolatepudding";
     }
@@ -1247,8 +1248,8 @@ public partial class datum_glass_style_drinking_glass_vanillapudding : datum_gla
     public datum_glass_style_drinking_glass_vanillapudding()
     {
         required_drink_type = typeof(datum_reagent_consumable_vanillapudding);
-        name = "vanilla pudding";
-        desc = "Tasty.";
+        name = Tt.datum_glass_style_drinking_glass_vanillapudding.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vanillapudding__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "vanillapudding";
     }
@@ -1262,8 +1263,8 @@ public partial class datum_glass_style_drinking_glass_banana_peel : datum_glass_
     public datum_glass_style_drinking_glass_banana_peel()
     {
         required_drink_type = typeof(datum_reagent_medicine_coagulant_banana_peel);
-        name = "glass of banana peel pulp";
-        desc = "Ancient Clown Lore says that pulped banana peels are good for your blood, but are you really going to take medical advice from a clown about bananas?";
+        name = Tt.datum_glass_style_drinking_glass_banana_peel.Text;
+        desc = Tt.datum_glass_style_drinking_glass_banana_peel__desc.Text;
     }
 }
 
@@ -1275,8 +1276,8 @@ public partial class datum_glass_style_drinking_glass_seraka_extract : datum_gla
     public datum_glass_style_drinking_glass_seraka_extract()
     {
         required_drink_type = typeof(datum_reagent_medicine_coagulant_seraka_extract);
-        name = "glass of seraka extract";
-        desc = "Deeply savoury, bitter, and makes your blood clot up in your veins. A great drink, all things considered.";
+        name = Tt.datum_glass_style_drinking_glass_seraka_extract.Text;
+        desc = Tt.datum_glass_style_drinking_glass_seraka_extract__desc.Text;
     }
 }
 
@@ -1288,8 +1289,8 @@ public partial class datum_glass_style_drinking_glass_blood : datum_glass_style_
     public datum_glass_style_drinking_glass_blood()
     {
         required_drink_type = typeof(datum_reagent_blood);
-        name = "glass of tomato juice";
-        desc = "Are you sure this is tomato juice?";
+        name = Tt.datum_glass_style_drinking_glass_blood.Text;
+        desc = Tt.datum_glass_style_drinking_glass_blood__desc.Text;
     }
 }
 
@@ -1301,8 +1302,8 @@ public partial class datum_glass_style_drinking_glass_water : datum_glass_style_
     public datum_glass_style_drinking_glass_water()
     {
         required_drink_type = typeof(datum_reagent_water);
-        name = "glass of water";
-        desc = "The father of all refreshments.";
+        name = Tt.datum_glass_style_drinking_glass_water.Text;
+        desc = Tt.datum_glass_style_drinking_glass_water__desc.Text;
         icon_state = "glass_clear";
     }
 }
@@ -1315,8 +1316,8 @@ public partial class datum_glass_style_drinking_glass_water_salt : datum_glass_s
     public datum_glass_style_drinking_glass_water_salt()
     {
         required_drink_type = typeof(datum_reagent_water_salt);
-        name = "glass of saltwater";
-        desc = "If you have a sore throat, gargle some saltwater and watch the pain go away. Can be used as a very improvised topical medicine against wounds.";
+        name = Tt.datum_glass_style_drinking_glass_water_salt.Text;
+        desc = Tt.datum_glass_style_drinking_glass_water_salt__desc.Text;
         icon_state = "glass_clear";
     }
 }
@@ -1329,8 +1330,8 @@ public partial class datum_glass_style_drinking_glass_holywater : datum_glass_st
     public datum_glass_style_drinking_glass_holywater()
     {
         required_drink_type = typeof(datum_reagent_water_holywater);
-        name = "glass of holy water";
-        desc = "A glass of holy water.";
+        name = Tt.datum_glass_style_drinking_glass_holywater.Text;
+        desc = Tt.datum_glass_style_drinking_glass_holywater__desc.Text;
         icon_state = "glass_clear";
     }
 }
@@ -1343,8 +1344,8 @@ public partial class datum_glass_style_drinking_glass_hydrogen_peroxide : datum_
     public datum_glass_style_drinking_glass_hydrogen_peroxide()
     {
         required_drink_type = typeof(datum_reagent_hydrogen_peroxide);
-        name = "glass of oxygenated water";
-        desc = "The father of all refreshments. Surely it tastes great, right?";
+        name = Tt.datum_glass_style_drinking_glass_hydrogen_peroxide.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hydrogen_peroxide__desc.Text;
         icon_state = "glass_clear";
     }
 }
@@ -1357,8 +1358,8 @@ public partial class datum_glass_style_drinking_glass_fuel : datum_glass_style_d
     public datum_glass_style_drinking_glass_fuel()
     {
         required_drink_type = typeof(datum_reagent_fuel);
-        name = "glass of welder fuel";
-        desc = "Unless you're an industrial tool, this is probably not safe for consumption.";
+        name = Tt.datum_glass_style_drinking_glass_fuel.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fuel__desc.Text;
         icon_state = "dr_gibb_glass";
     }
 }
@@ -1371,8 +1372,8 @@ public partial class datum_glass_style_drinking_glass_yuck : datum_glass_style_d
     public datum_glass_style_drinking_glass_yuck()
     {
         required_drink_type = typeof(datum_reagent_yuck);
-        name = "glass of ...yuck!";
-        desc = "It smells like a carcass, and doesn't look much better.";
+        name = Tt.datum_glass_style_drinking_glass_yuck.Text;
+        desc = Tt.datum_glass_style_drinking_glass_yuck__desc.Text;
     }
 }
 
@@ -1384,8 +1385,8 @@ public partial class datum_glass_style_drinking_glass_ants : datum_glass_style_d
     public datum_glass_style_drinking_glass_ants()
     {
         required_drink_type = typeof(datum_reagent_ants);
-        name = "glass of ants";
-        desc = "Bottoms up...?";
+        name = Tt.datum_glass_style_drinking_glass_ants.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ants__desc.Text;
     }
 }
 
@@ -1397,8 +1398,8 @@ public partial class datum_glass_style_drinking_glass_fire_ants : datum_glass_st
     public datum_glass_style_drinking_glass_fire_ants()
     {
         required_drink_type = typeof(datum_reagent_ants_fire);
-        name = "glass of fire ants";
-        desc = "This is a terrible idea.";
+        name = Tt.datum_glass_style_drinking_glass_fire_ants.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fire_ants__desc.Text;
     }
 }
 
@@ -1421,8 +1422,8 @@ public partial class datum_glass_style_drinking_glass_beer : datum_glass_style_d
     public datum_glass_style_drinking_glass_beer()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_beer);
-        name = "glass of beer";
-        desc = "A freezing pint of beer.";
+        name = Tt.datum_glass_style_drinking_glass_beer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_beer__desc.Text;
         icon_state = "beerglass";
     }
 }
@@ -1435,8 +1436,8 @@ public partial class datum_glass_style_drinking_glass_beer_light : datum_glass_s
     public datum_glass_style_drinking_glass_beer_light()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_beer_maltliquor);
-        name = "glass of malt liquor";
-        desc = "A freezing pint of malt liquor.";
+        name = Tt.datum_glass_style_drinking_glass_beer_light.Text;
+        desc = Tt.datum_glass_style_drinking_glass_beer_light__desc.Text;
     }
 }
 
@@ -1448,8 +1449,8 @@ public partial class datum_glass_style_drinking_glass_beer_green : datum_glass_s
     public datum_glass_style_drinking_glass_beer_green()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_beer_green);
-        name = "glass of green beer";
-        desc = "A freezing pint of green beer. Festive.";
+        name = Tt.datum_glass_style_drinking_glass_beer_green.Text;
+        desc = Tt.datum_glass_style_drinking_glass_beer_green__desc.Text;
         icon_state = "greenbeerglass";
     }
 }
@@ -1462,8 +1463,8 @@ public partial class datum_glass_style_drinking_glass_kahlua : datum_glass_style
     public datum_glass_style_drinking_glass_kahlua()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_kahlua);
-        name = "glass of RR coffee liquor";
-        desc = "DAMN, THIS THING LOOKS ROBUST!";
+        name = Tt.datum_glass_style_drinking_glass_kahlua.Text;
+        desc = Tt.datum_glass_style_drinking_glass_kahlua__desc.Text;
         icon_state = "kahluaglass";
     }
 }
@@ -1476,8 +1477,8 @@ public partial class datum_glass_style_drinking_glass_whiskey : datum_glass_styl
     public datum_glass_style_drinking_glass_whiskey()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_whiskey);
-        name = "glass of whiskey";
-        desc = "The silky, smokey whiskey goodness inside the glass makes the drink look very classy.";
+        name = Tt.datum_glass_style_drinking_glass_whiskey.Text;
+        desc = Tt.datum_glass_style_drinking_glass_whiskey__desc.Text;
         icon_state = "whiskeyglass";
     }
 }
@@ -1490,8 +1491,8 @@ public partial class datum_glass_style_drinking_glass_whiskey_kong : datum_glass
     public datum_glass_style_drinking_glass_whiskey_kong()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_whiskey_kong);
-        name = "glass of Kong";
-        desc = "Makes You Go Ape!&#174;";
+        name = Tt.datum_glass_style_drinking_glass_whiskey_kong.Text;
+        desc = Tt.datum_glass_style_drinking_glass_whiskey_kong__desc.Text;
     }
 }
 
@@ -1503,8 +1504,8 @@ public partial class datum_glass_style_drinking_glass_whiskey_candycorn : datum_
     public datum_glass_style_drinking_glass_whiskey_candycorn()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_whiskey_candycorn);
-        name = "glass of candy corn liquor";
-        desc = "Good for your Imagination.";
+        name = Tt.datum_glass_style_drinking_glass_whiskey_candycorn.Text;
+        desc = Tt.datum_glass_style_drinking_glass_whiskey_candycorn__desc.Text;
     }
 }
 
@@ -1516,8 +1517,8 @@ public partial class datum_glass_style_drinking_glass_thirteenloko : datum_glass
     public datum_glass_style_drinking_glass_thirteenloko()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_thirteenloko);
-        name = "glass of Thirteen Loko";
-        desc = "This is a glass of Thirteen Loko, it appears to be of the highest quality. The drink, not the glass.";
+        name = Tt.datum_glass_style_drinking_glass_thirteenloko.Text;
+        desc = Tt.datum_glass_style_drinking_glass_thirteenloko__desc.Text;
         icon_state = "thirteen_loko_glass";
     }
 }
@@ -1530,8 +1531,8 @@ public partial class datum_glass_style_drinking_glass_vodka : datum_glass_style_
     public datum_glass_style_drinking_glass_vodka()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_vodka);
-        name = "glass of vodka";
-        desc = "The glass contain wodka. Xynta.";
+        name = Tt.datum_glass_style_drinking_glass_vodka.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vodka__desc.Text;
         icon_state = "ginvodkaglass";
     }
 }
@@ -1544,8 +1545,8 @@ public partial class datum_glass_style_drinking_glass_gin : datum_glass_style_dr
     public datum_glass_style_drinking_glass_gin()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_gin);
-        name = "glass of gin";
-        desc = "A crystal clear glass of Griffeater gin.";
+        name = Tt.datum_glass_style_drinking_glass_gin.Text;
+        desc = Tt.datum_glass_style_drinking_glass_gin__desc.Text;
         icon_state = "ginvodkaglass";
     }
 }
@@ -1558,8 +1559,8 @@ public partial class datum_glass_style_drinking_glass_rum : datum_glass_style_dr
     public datum_glass_style_drinking_glass_rum()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_rum);
-        name = "glass of rum";
-        desc = "Now you want to pray for a pirate suit, don't you?";
+        name = Tt.datum_glass_style_drinking_glass_rum.Text;
+        desc = Tt.datum_glass_style_drinking_glass_rum__desc.Text;
         icon_state = "rumglass";
     }
 }
@@ -1572,8 +1573,8 @@ public partial class datum_glass_style_drinking_glass_tequila : datum_glass_styl
     public datum_glass_style_drinking_glass_tequila()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_tequila);
-        name = "glass of tequila";
-        desc = "Now all that's missing is the weird colored shades!";
+        name = Tt.datum_glass_style_drinking_glass_tequila.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tequila__desc.Text;
         icon_state = "tequilaglass";
     }
 }
@@ -1586,8 +1587,8 @@ public partial class datum_glass_style_drinking_glass_vermouth : datum_glass_sty
     public datum_glass_style_drinking_glass_vermouth()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_vermouth);
-        name = "glass of vermouth";
-        desc = "You wonder why you're even drinking this straight.";
+        name = Tt.datum_glass_style_drinking_glass_vermouth.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vermouth__desc.Text;
         icon_state = "vermouthglass";
     }
 }
@@ -1600,8 +1601,8 @@ public partial class datum_glass_style_drinking_glass_wine : datum_glass_style_d
     public datum_glass_style_drinking_glass_wine()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_wine);
-        name = "glass of wine";
-        desc = "A very classy looking drink.";
+        name = Tt.datum_glass_style_drinking_glass_wine.Text;
+        desc = Tt.datum_glass_style_drinking_glass_wine__desc.Text;
         icon_state = "wineglass";
     }
 }
@@ -1614,8 +1615,8 @@ public partial class datum_glass_style_drinking_glass_grappa : datum_glass_style
     public datum_glass_style_drinking_glass_grappa()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_grappa);
-        name = "glass of grappa";
-        desc = "A fine drink originally made to prevent waste by using the leftovers from winemaking.";
+        name = Tt.datum_glass_style_drinking_glass_grappa.Text;
+        desc = Tt.datum_glass_style_drinking_glass_grappa__desc.Text;
         icon_state = "grappa";
     }
 }
@@ -1628,8 +1629,8 @@ public partial class datum_glass_style_drinking_glass_amaretto : datum_glass_sty
     public datum_glass_style_drinking_glass_amaretto()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_amaretto);
-        name = "glass of amaretto";
-        desc = "A sweet and syrupy looking drink.";
+        name = Tt.datum_glass_style_drinking_glass_amaretto.Text;
+        desc = Tt.datum_glass_style_drinking_glass_amaretto__desc.Text;
         icon_state = "amarettoglass";
     }
 }
@@ -1642,8 +1643,8 @@ public partial class datum_glass_style_drinking_glass_cognac : datum_glass_style
     public datum_glass_style_drinking_glass_cognac()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_cognac);
-        name = "glass of cognac";
-        desc = "Damn, you feel like some kind of French aristocrat just by holding this.";
+        name = Tt.datum_glass_style_drinking_glass_cognac.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cognac__desc.Text;
         icon_state = "cognacglass";
     }
 }
@@ -1656,8 +1657,8 @@ public partial class datum_glass_style_drinking_glass_absinthe : datum_glass_sty
     public datum_glass_style_drinking_glass_absinthe()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_absinthe);
-        name = "glass of absinthe";
-        desc = "It's as strong as it smells.";
+        name = Tt.datum_glass_style_drinking_glass_absinthe.Text;
+        desc = Tt.datum_glass_style_drinking_glass_absinthe__desc.Text;
         icon_state = "absinthe";
     }
 }
@@ -1670,8 +1671,8 @@ public partial class datum_glass_style_drinking_glass_ale : datum_glass_style_dr
     public datum_glass_style_drinking_glass_ale()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_ale);
-        name = "glass of ale";
-        desc = "A freezing pint of delicious Ale.";
+        name = Tt.datum_glass_style_drinking_glass_ale.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ale__desc.Text;
         icon_state = "aleglass";
     }
 }
@@ -1684,8 +1685,8 @@ public partial class datum_glass_style_drinking_glass_goldschlager : datum_glass
     public datum_glass_style_drinking_glass_goldschlager()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_goldschlager);
-        name = "glass of goldschlager";
-        desc = "100% proof that teen girls will drink anything with gold in it.";
+        name = Tt.datum_glass_style_drinking_glass_goldschlager.Text;
+        desc = Tt.datum_glass_style_drinking_glass_goldschlager__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "goldschlagerglass";
     }
@@ -1699,8 +1700,8 @@ public partial class datum_glass_style_drinking_glass_patron : datum_glass_style
     public datum_glass_style_drinking_glass_patron()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_patron);
-        name = "glass of patron";
-        desc = "Drinking patron in the bar, with all the subpar ladies.";
+        name = Tt.datum_glass_style_drinking_glass_patron.Text;
+        desc = Tt.datum_glass_style_drinking_glass_patron__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "patronglass";
     }
@@ -1714,8 +1715,8 @@ public partial class datum_glass_style_drinking_glass_sake : datum_glass_style_d
     public datum_glass_style_drinking_glass_sake()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sake);
-        name = "cup of sake";
-        desc = "A traditional cup of sake.";
+        name = Tt.datum_glass_style_drinking_glass_sake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sake__desc.Text;
         icon_state = "sakecup";
     }
 }
@@ -1728,8 +1729,8 @@ public partial class datum_glass_style_drinking_glass_fernet : datum_glass_style
     public datum_glass_style_drinking_glass_fernet()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_fernet);
-        name = "glass of fernet";
-        desc = "A glass of pure Fernet. Only an absolute madman would drink this alone.";
+        name = Tt.datum_glass_style_drinking_glass_fernet.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fernet__desc.Text;
     }
 }
 
@@ -1741,8 +1742,8 @@ public partial class datum_glass_style_drinking_glass_fruit_wine : datum_glass_s
     public datum_glass_style_drinking_glass_fruit_wine()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_fruit_wine);
-        name = "glass of fruit wine";
-        desc = "A wine made from grown plants.";
+        name = Tt.datum_glass_style_drinking_glass_fruit_wine.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fruit_wine__desc.Text;
     }
 }
 
@@ -1754,8 +1755,8 @@ public partial class datum_glass_style_drinking_glass_champagne : datum_glass_st
     public datum_glass_style_drinking_glass_champagne()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_champagne);
-        name = "Champagne";
-        desc = "The flute clearly displays the slowly rising bubbles.";
+        name = Tt.datum_glass_style_drinking_glass_champagne.Text;
+        desc = Tt.datum_glass_style_drinking_glass_champagne__desc.Text;
         icon_state = "champagne_glass";
     }
 }
@@ -1768,8 +1769,8 @@ public partial class datum_glass_style_drinking_glass_pruno : datum_glass_style_
     public datum_glass_style_drinking_glass_pruno()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_pruno);
-        name = "glass of pruno";
-        desc = "Fermented prison wine made from fruit, sugar, and despair. Security loves to confiscate this, which is the only kind thing Security has ever done.";
+        name = Tt.datum_glass_style_drinking_glass_pruno.Text;
+        desc = Tt.datum_glass_style_drinking_glass_pruno__desc.Text;
     }
 }
 
@@ -1781,8 +1782,8 @@ public partial class datum_glass_style_drinking_glass_navy_rum : datum_glass_sty
     public datum_glass_style_drinking_glass_navy_rum()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_navy_rum);
-        name = "glass of navy rum";
-        desc = "Splice the mainbrace, and God save the King.";
+        name = Tt.datum_glass_style_drinking_glass_navy_rum.Text;
+        desc = Tt.datum_glass_style_drinking_glass_navy_rum__desc.Text;
         icon_state = "ginvodkaglass";
     }
 }
@@ -1795,8 +1796,8 @@ public partial class datum_glass_style_drinking_glass_curacao : datum_glass_styl
     public datum_glass_style_drinking_glass_curacao()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_curacao);
-        name = "glass of curaçao";
-        desc = "It's blue, da ba dee.";
+        name = Tt.datum_glass_style_drinking_glass_curacao.Text;
+        desc = Tt.datum_glass_style_drinking_glass_curacao__desc.Text;
         icon_state = "curacao";
     }
 }
@@ -1809,8 +1810,8 @@ public partial class datum_glass_style_drinking_glass_bitters : datum_glass_styl
     public datum_glass_style_drinking_glass_bitters()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bitters);
-        name = "glass of bitters";
-        desc = "Typically you'd want to mix this with something- but you do you.";
+        name = Tt.datum_glass_style_drinking_glass_bitters.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bitters__desc.Text;
         icon_state = "bitters";
     }
 }
@@ -1823,8 +1824,8 @@ public partial class datum_glass_style_drinking_glass_coconut_rum : datum_glass_
     public datum_glass_style_drinking_glass_coconut_rum()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_coconut_rum);
-        name = "glass of coconut rum";
-        desc = "Breathe in and relax, you're on vacation until this glass is empty.";
+        name = Tt.datum_glass_style_drinking_glass_coconut_rum.Text;
+        desc = Tt.datum_glass_style_drinking_glass_coconut_rum__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "ginvodkaglass";
     }
@@ -1838,8 +1839,8 @@ public partial class datum_glass_style_drinking_glass_yuyake : datum_glass_style
     public datum_glass_style_drinking_glass_yuyake()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_yuyake);
-        name = "glass of yūyake";
-        desc = "It's the saccharine essence of the 70s in a glass... the 1970s, that is!";
+        name = Tt.datum_glass_style_drinking_glass_yuyake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_yuyake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
     }
 }
@@ -1852,8 +1853,8 @@ public partial class datum_glass_style_drinking_glass_shochu : datum_glass_style
     public datum_glass_style_drinking_glass_shochu()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_shochu);
-        name = "glass of shochu";
-        desc = "A glass of strong rice wine.";
+        name = Tt.datum_glass_style_drinking_glass_shochu.Text;
+        desc = Tt.datum_glass_style_drinking_glass_shochu__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "ginvodkaglass";
     }
@@ -1867,8 +1868,8 @@ public partial class datum_glass_style_drinking_glass_rice_beer : datum_glass_st
     public datum_glass_style_drinking_glass_rice_beer()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_rice_beer);
-        name = "glass of rice beer";
-        desc = "A glass of fine, light rice beer. Best enjoyed cold.";
+        name = Tt.datum_glass_style_drinking_glass_rice_beer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_rice_beer__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "rice_beer";
     }
@@ -1882,8 +1883,8 @@ public partial class datum_glass_style_drinking_glass_aperitivo : datum_glass_st
     public datum_glass_style_drinking_glass_aperitivo()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_aperitivo);
-        name = "a glass of aperitivo liqueur";
-        desc = "The bright red coloring is stimulating your appetite, but you probably should mix this with something first.";
+        name = Tt.datum_glass_style_drinking_glass_aperitivo.Text;
+        desc = Tt.datum_glass_style_drinking_glass_aperitivo__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "aperitivo";
     }
@@ -1897,8 +1898,8 @@ public partial class datum_glass_style_drinking_glass_herbal_liqueur : datum_gla
     public datum_glass_style_drinking_glass_herbal_liqueur()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_herbal_liqueur);
-        name = "glass of herbal liqueur";
-        desc = "You wonder just how many herbs were needed to make this glass.";
+        name = Tt.datum_glass_style_drinking_glass_herbal_liqueur.Text;
+        desc = Tt.datum_glass_style_drinking_glass_herbal_liqueur__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "herbal_liqueur";
     }
@@ -1912,8 +1913,8 @@ public partial class datum_glass_style_drinking_glass_maraschino : datum_glass_s
     public datum_glass_style_drinking_glass_maraschino()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_maraschino);
-        name = "a glass of maraschino liqueur";
-        desc = "If mixing sugar and alcohol really does contribute to hangovers, drinking this straight is certainly one way to find out.";
+        name = Tt.datum_glass_style_drinking_glass_maraschino.Text;
+        desc = Tt.datum_glass_style_drinking_glass_maraschino__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "maraschino";
     }
@@ -1927,8 +1928,8 @@ public partial class datum_glass_style_drinking_glass_mouthwash : datum_glass_st
     public datum_glass_style_drinking_glass_mouthwash()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_mouthwash);
-        name = "Mouthwash";
-        desc = "A bottle of mouthwash. The label proudly proclaims 'Kills 99.9% of all germs'. It seems to be more sugar than alcohol in content, though. Smells kind of like ice drake's breath.";
+        name = Tt.datum_glass_style_drinking_glass_mouthwash.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mouthwash__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "mouthwash";
     }
@@ -1942,8 +1943,8 @@ public partial class datum_glass_style_drinking_glass_hooch : datum_glass_style_
     public datum_glass_style_drinking_glass_hooch()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_hooch);
-        name = "Hooch";
-        desc = "You've really hit rock bottom now... your liver packed its bags and left last night.";
+        name = Tt.datum_glass_style_drinking_glass_hooch.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hooch__desc.Text;
     }
 }
 
@@ -1955,8 +1956,8 @@ public partial class datum_glass_style_drinking_glass_coffee : datum_glass_style
     public datum_glass_style_drinking_glass_coffee()
     {
         required_drink_type = typeof(datum_reagent_consumable_coffee);
-        name = "glass of coffee";
-        desc = "Don't drop it, or you'll send scalding liquid and glass shards everywhere.";
+        name = Tt.datum_glass_style_drinking_glass_coffee.Text;
+        desc = Tt.datum_glass_style_drinking_glass_coffee__desc.Text;
     }
 }
 
@@ -1968,8 +1969,8 @@ public partial class datum_glass_style_drinking_glass_tea : datum_glass_style_dr
     public datum_glass_style_drinking_glass_tea()
     {
         required_drink_type = typeof(datum_reagent_consumable_tea);
-        name = "glass of tea";
-        desc = "Drinking it from here would not seem right.";
+        name = Tt.datum_glass_style_drinking_glass_tea.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tea__desc.Text;
         icon_state = "teaglass";
     }
 }
@@ -1982,8 +1983,8 @@ public partial class datum_glass_style_drinking_glass_icecoffee : datum_glass_st
     public datum_glass_style_drinking_glass_icecoffee()
     {
         required_drink_type = typeof(datum_reagent_consumable_icecoffee);
-        name = "iced coffee";
-        desc = "A drink to perk you up and refresh you!";
+        name = Tt.datum_glass_style_drinking_glass_icecoffee.Text;
+        desc = Tt.datum_glass_style_drinking_glass_icecoffee__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "icedcoffeeglass";
     }
@@ -1997,8 +1998,8 @@ public partial class datum_glass_style_drinking_glass_hot_ice_coffee : datum_gla
     public datum_glass_style_drinking_glass_hot_ice_coffee()
     {
         required_drink_type = typeof(datum_reagent_consumable_hot_ice_coffee);
-        name = "hot ice coffee";
-        desc = "A sharp drink - This can't have come cheap.";
+        name = Tt.datum_glass_style_drinking_glass_hot_ice_coffee.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hot_ice_coffee__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "hoticecoffee";
     }
@@ -2012,8 +2013,8 @@ public partial class datum_glass_style_drinking_glass_icetea : datum_glass_style
     public datum_glass_style_drinking_glass_icetea()
     {
         required_drink_type = typeof(datum_reagent_consumable_icetea);
-        name = "iced tea";
-        desc = "All natural, antioxidant-rich flavour sensation.";
+        name = Tt.datum_glass_style_drinking_glass_icetea.Text;
+        desc = Tt.datum_glass_style_drinking_glass_icetea__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "icedteaglass";
     }
@@ -2027,8 +2028,8 @@ public partial class datum_glass_style_drinking_glass_soy_latte : datum_glass_st
     public datum_glass_style_drinking_glass_soy_latte()
     {
         required_drink_type = typeof(datum_reagent_consumable_soy_latte);
-        name = "soy latte";
-        desc = "A nice and refreshing beverage while you're reading.";
+        name = Tt.datum_glass_style_drinking_glass_soy_latte.Text;
+        desc = Tt.datum_glass_style_drinking_glass_soy_latte__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "soy_latte";
     }
@@ -2042,8 +2043,8 @@ public partial class datum_glass_style_drinking_glass_cafe_latte : datum_glass_s
     public datum_glass_style_drinking_glass_cafe_latte()
     {
         required_drink_type = typeof(datum_reagent_consumable_cafe_latte);
-        name = "cafe latte";
-        desc = "A nice, strong and refreshing beverage while you're reading.";
+        name = Tt.datum_glass_style_drinking_glass_cafe_latte.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cafe_latte__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "cafe_latte";
     }
@@ -2057,8 +2058,8 @@ public partial class datum_glass_style_drinking_glass_pumpkin_latte : datum_glas
     public datum_glass_style_drinking_glass_pumpkin_latte()
     {
         required_drink_type = typeof(datum_reagent_consumable_pumpkin_latte);
-        name = "pumpkin latte";
-        desc = "A mix of coffee and pumpkin juice.";
+        name = Tt.datum_glass_style_drinking_glass_pumpkin_latte.Text;
+        desc = Tt.datum_glass_style_drinking_glass_pumpkin_latte__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "pumpkin_latte";
     }
@@ -2072,8 +2073,8 @@ public partial class datum_glass_style_drinking_glass_italian_coco : datum_glass
     public datum_glass_style_drinking_glass_italian_coco()
     {
         required_drink_type = typeof(datum_reagent_consumable_italian_coco);
-        name = "glass of italian coco";
-        desc = "A spin on a winter favourite, made to please.";
+        name = Tt.datum_glass_style_drinking_glass_italian_coco.Text;
+        desc = Tt.datum_glass_style_drinking_glass_italian_coco__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "italiancoco";
     }
@@ -2087,8 +2088,8 @@ public partial class datum_glass_style_drinking_glass_mushroom_tea : datum_glass
     public datum_glass_style_drinking_glass_mushroom_tea()
     {
         required_drink_type = typeof(datum_reagent_consumable_mushroom_tea);
-        name = "glass of mushroom tea";
-        desc = "Oddly savoury for a drink.";
+        name = Tt.datum_glass_style_drinking_glass_mushroom_tea.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mushroom_tea__desc.Text;
         icon_state = "mushroom_tea_glass";
     }
 }
@@ -2101,8 +2102,8 @@ public partial class datum_glass_style_drinking_glass_t_letter : datum_glass_sty
     public datum_glass_style_drinking_glass_t_letter()
     {
         required_drink_type = typeof(datum_reagent_consumable_t_letter);
-        name = "glass of T";
-        desc = "The 20th.";
+        name = Tt.datum_glass_style_drinking_glass_t_letter.Text;
+        desc = Tt.datum_glass_style_drinking_glass_t_letter__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "tletter";
     }
@@ -2116,8 +2117,8 @@ public partial class datum_glass_style_drinking_glass_soymilk : datum_glass_styl
     public datum_glass_style_drinking_glass_soymilk()
     {
         required_drink_type = typeof(datum_reagent_consumable_soymilk);
-        name = "glass of soy milk";
-        desc = "White and nutritious soy goodness!";
+        name = Tt.datum_glass_style_drinking_glass_soymilk.Text;
+        desc = Tt.datum_glass_style_drinking_glass_soymilk__desc.Text;
     }
 }
 
@@ -2129,8 +2130,8 @@ public partial class datum_glass_style_drinking_glass_cream : datum_glass_style_
     public datum_glass_style_drinking_glass_cream()
     {
         required_drink_type = typeof(datum_reagent_consumable_cream);
-        name = "glass of cream";
-        desc = "Ewwww...";
+        name = Tt.datum_glass_style_drinking_glass_cream.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cream__desc.Text;
     }
 }
 
@@ -2142,8 +2143,8 @@ public partial class datum_glass_style_drinking_glass_coconut_milk : datum_glass
     public datum_glass_style_drinking_glass_coconut_milk()
     {
         required_drink_type = typeof(datum_reagent_consumable_coconut_milk);
-        name = "glass of coconut milk";
-        desc = "The essence of the tropics, contained safely within a glass.";
+        name = Tt.datum_glass_style_drinking_glass_coconut_milk.Text;
+        desc = Tt.datum_glass_style_drinking_glass_coconut_milk__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
     }
 }
@@ -2156,8 +2157,8 @@ public partial class datum_glass_style_drinking_glass_tomatojuice : datum_glass_
     public datum_glass_style_drinking_glass_tomatojuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_tomatojuice);
-        name = "glass of tomato juice";
-        desc = "Are you sure this is tomato juice?";
+        name = Tt.datum_glass_style_drinking_glass_tomatojuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tomatojuice__desc.Text;
     }
 }
 
@@ -2169,8 +2170,8 @@ public partial class datum_glass_style_drinking_glass_limejuice : datum_glass_st
     public datum_glass_style_drinking_glass_limejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_limejuice);
-        name = "glass of lime juice";
-        desc = "A glass of sweet-sour lime juice.";
+        name = Tt.datum_glass_style_drinking_glass_limejuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_limejuice__desc.Text;
     }
 }
 
@@ -2182,8 +2183,8 @@ public partial class datum_glass_style_drinking_glass_carrotjuice : datum_glass_
     public datum_glass_style_drinking_glass_carrotjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_carrotjuice);
-        name = "glass of  carrot juice";
-        desc = "It's just like a carrot but without crunching.";
+        name = Tt.datum_glass_style_drinking_glass_carrotjuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_carrotjuice__desc.Text;
         icon_state = "carrotjuice";
     }
 }
@@ -2196,8 +2197,8 @@ public partial class datum_glass_style_drinking_glass_berryjuice : datum_glass_s
     public datum_glass_style_drinking_glass_berryjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_berryjuice);
-        name = "glass of berry juice";
-        desc = "Berry juice. Or maybe it's jam. Who cares?";
+        name = Tt.datum_glass_style_drinking_glass_berryjuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_berryjuice__desc.Text;
     }
 }
 
@@ -2209,8 +2210,8 @@ public partial class datum_glass_style_drinking_glass_poisonberryjuice : datum_g
     public datum_glass_style_drinking_glass_poisonberryjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_poisonberryjuice);
-        name = "glass of berry juice";
-        desc = "Berry juice. Or maybe it's poison. Who cares?";
+        name = Tt.datum_glass_style_drinking_glass_poisonberryjuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_poisonberryjuice__desc.Text;
     }
 }
 
@@ -2222,8 +2223,8 @@ public partial class datum_glass_style_drinking_glass_watermelonjuice : datum_gl
     public datum_glass_style_drinking_glass_watermelonjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_watermelonjuice);
-        name = "glass of watermelon juice";
-        desc = "A glass of watermelon juice.";
+        name = Tt.datum_glass_style_drinking_glass_watermelonjuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_watermelonjuice__desc.Text;
     }
 }
 
@@ -2235,8 +2236,8 @@ public partial class datum_glass_style_drinking_glass_lemonjuice : datum_glass_s
     public datum_glass_style_drinking_glass_lemonjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_lemonjuice);
-        name = "glass of lemon juice";
-        desc = "Sour...";
+        name = Tt.datum_glass_style_drinking_glass_lemonjuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_lemonjuice__desc.Text;
         icon_state = "lemonglass";
     }
 }
@@ -2249,8 +2250,8 @@ public partial class datum_glass_style_drinking_glass_banana : datum_glass_style
     public datum_glass_style_drinking_glass_banana()
     {
         required_drink_type = typeof(datum_reagent_consumable_banana);
-        name = "glass of banana juice";
-        desc = "The raw essence of a banana. HONK.";
+        name = Tt.datum_glass_style_drinking_glass_banana.Text;
+        desc = Tt.datum_glass_style_drinking_glass_banana__desc.Text;
         icon_state = "banana";
     }
 }
@@ -2263,8 +2264,8 @@ public partial class datum_glass_style_drinking_glass_nothing : datum_glass_styl
     public datum_glass_style_drinking_glass_nothing()
     {
         required_drink_type = typeof(datum_reagent_consumable_nothing);
-        name = "nothing";
-        desc = "Absolutely nothing.";
+        name = Tt.datum_glass_style_drinking_glass_nothing.Text;
+        desc = Tt.datum_glass_style_drinking_glass_nothing__desc.Text;
         icon_state = "nothing";
     }
 }
@@ -2277,8 +2278,8 @@ public partial class datum_glass_style_drinking_glass_potato_juice : datum_glass
     public datum_glass_style_drinking_glass_potato_juice()
     {
         required_drink_type = typeof(datum_reagent_consumable_potato_juice);
-        name = "glass of potato juice";
-        desc = "Bleh...";
+        name = Tt.datum_glass_style_drinking_glass_potato_juice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_potato_juice__desc.Text;
     }
 }
 
@@ -2290,8 +2291,8 @@ public partial class datum_glass_style_drinking_glass_bungojuice : datum_glass_s
     public datum_glass_style_drinking_glass_bungojuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_bungojuice);
-        name = "glass of bungo juice";
-        desc = "Exotic! You feel like you are on vacation already.";
+        name = Tt.datum_glass_style_drinking_glass_bungojuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bungojuice__desc.Text;
     }
 }
 
@@ -2303,8 +2304,8 @@ public partial class datum_glass_style_drinking_glass_prunomix : datum_glass_sty
     public datum_glass_style_drinking_glass_prunomix()
     {
         required_drink_type = typeof(datum_reagent_consumable_prunomix);
-        name = "glass of pruno mixture";
-        desc = "Fruit, sugar, yeast, and water pulped together into a pungent slurry.";
+        name = Tt.datum_glass_style_drinking_glass_prunomix.Text;
+        desc = Tt.datum_glass_style_drinking_glass_prunomix__desc.Text;
     }
 }
 
@@ -2316,8 +2317,8 @@ public partial class datum_glass_style_drinking_glass_aloejuice : datum_glass_st
     public datum_glass_style_drinking_glass_aloejuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_aloejuice);
-        name = "glass of aloe juice";
-        desc = "A healthy and refreshing juice.";
+        name = Tt.datum_glass_style_drinking_glass_aloejuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_aloejuice__desc.Text;
     }
 }
 
@@ -2329,8 +2330,8 @@ public partial class datum_glass_style_drinking_glass_toechtauese_juice : datum_
     public datum_glass_style_drinking_glass_toechtauese_juice()
     {
         required_drink_type = typeof(datum_reagent_consumable_toechtauese_juice);
-        name = "glass of töchtaüse juice";
-        desc = "Raw, unadulterated töchtaüse juice. One swig will fill you with regrets.";
+        name = Tt.datum_glass_style_drinking_glass_toechtauese_juice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_toechtauese_juice__desc.Text;
     }
 }
 
@@ -2342,8 +2343,8 @@ public partial class datum_glass_style_drinking_glass_toechtauese_syrup : datum_
     public datum_glass_style_drinking_glass_toechtauese_syrup()
     {
         required_drink_type = typeof(datum_reagent_consumable_toechtauese_syrup);
-        name = "glass of töchtaüse syrup";
-        desc = "Not for drinking on its own.";
+        name = Tt.datum_glass_style_drinking_glass_toechtauese_syrup.Text;
+        desc = Tt.datum_glass_style_drinking_glass_toechtauese_syrup__desc.Text;
     }
 }
 
@@ -2355,8 +2356,8 @@ public partial class datum_glass_style_drinking_glass_cucumberjuice : datum_glas
     public datum_glass_style_drinking_glass_cucumberjuice()
     {
         required_drink_type = typeof(datum_reagent_consumable_cucumberjuice);
-        name = "glass of cucumber juice";
-        desc = "A glass of cucumber juice.";
+        name = Tt.datum_glass_style_drinking_glass_cucumberjuice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cucumberjuice__desc.Text;
     }
 }
 
@@ -2368,8 +2369,8 @@ public partial class datum_glass_style_drinking_glass_menthol : datum_glass_styl
     public datum_glass_style_drinking_glass_menthol()
     {
         required_drink_type = typeof(datum_reagent_consumable_menthol);
-        name = "glass of menthol";
-        desc = "Tastes naturally minty, and imparts a very mild numbing sensation.";
+        name = Tt.datum_glass_style_drinking_glass_menthol.Text;
+        desc = Tt.datum_glass_style_drinking_glass_menthol__desc.Text;
     }
 }
 
@@ -2381,8 +2382,8 @@ public partial class datum_glass_style_drinking_glass_grenadine : datum_glass_st
     public datum_glass_style_drinking_glass_grenadine()
     {
         required_drink_type = typeof(datum_reagent_consumable_grenadine);
-        name = "glass of grenadine";
-        desc = "Delicious flavored syrup.";
+        name = Tt.datum_glass_style_drinking_glass_grenadine.Text;
+        desc = Tt.datum_glass_style_drinking_glass_grenadine__desc.Text;
     }
 }
 
@@ -2394,8 +2395,8 @@ public partial class datum_glass_style_drinking_glass_ice : datum_glass_style_dr
     public datum_glass_style_drinking_glass_ice()
     {
         required_drink_type = typeof(datum_reagent_consumable_ice);
-        name = "glass of ice";
-        desc = "Generally, you're supposed to put something else in there too...";
+        name = Tt.datum_glass_style_drinking_glass_ice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ice__desc.Text;
         icon_state = "iceglass";
     }
 }
@@ -2408,8 +2409,8 @@ public partial class datum_glass_style_drinking_glass_bilk : datum_glass_style_d
     public datum_glass_style_drinking_glass_bilk()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bilk);
-        name = "glass of bilk";
-        desc = "A brew of milk and beer. For those alcoholics who fear osteoporosis.";
+        name = Tt.datum_glass_style_drinking_glass_bilk.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bilk__desc.Text;
     }
 }
 
@@ -2421,8 +2422,8 @@ public partial class datum_glass_style_drinking_glass_threemileisland : datum_gl
     public datum_glass_style_drinking_glass_threemileisland()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_threemileisland);
-        name = "Three Mile Island Ice Tea";
-        desc = "A glass of this is sure to prevent a meltdown.";
+        name = Tt.datum_glass_style_drinking_glass_threemileisland.Text;
+        desc = Tt.datum_glass_style_drinking_glass_threemileisland__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "threemileislandglass";
     }
@@ -2436,8 +2437,8 @@ public partial class datum_glass_style_drinking_glass_gintonic : datum_glass_sty
     public datum_glass_style_drinking_glass_gintonic()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_gintonic);
-        name = "Gin and Tonic";
-        desc = "A mild but still great cocktail. Drink up, like a true Englishman.";
+        name = Tt.datum_glass_style_drinking_glass_gintonic.Text;
+        desc = Tt.datum_glass_style_drinking_glass_gintonic__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "gintonicglass";
     }
@@ -2451,8 +2452,8 @@ public partial class datum_glass_style_drinking_glass_rum_coke : datum_glass_sty
     public datum_glass_style_drinking_glass_rum_coke()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_rum_coke);
-        name = "Rum and Coke";
-        desc = "The classic go-to of space-fratboys.";
+        name = Tt.datum_glass_style_drinking_glass_rum_coke.Text;
+        desc = Tt.datum_glass_style_drinking_glass_rum_coke__desc.Text;
         icon_state = "whiskeycolaglass";
     }
 }
@@ -2465,8 +2466,8 @@ public partial class datum_glass_style_drinking_glass_cuba_libre : datum_glass_s
     public datum_glass_style_drinking_glass_cuba_libre()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_cuba_libre);
-        name = "Cuba Libre";
-        desc = "A classic mix of rum, cola, and lime. A favorite of revolutionaries everywhere!";
+        name = Tt.datum_glass_style_drinking_glass_cuba_libre.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cuba_libre__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "cubalibreglass";
     }
@@ -2480,8 +2481,8 @@ public partial class datum_glass_style_drinking_glass_whiskey_cola : datum_glass
     public datum_glass_style_drinking_glass_whiskey_cola()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_whiskey_cola);
-        name = "whiskey cola";
-        desc = "An innocent-looking mixture of cola and whiskey. Delicious.";
+        name = Tt.datum_glass_style_drinking_glass_whiskey_cola.Text;
+        desc = Tt.datum_glass_style_drinking_glass_whiskey_cola__desc.Text;
         icon_state = "whiskeycolaglass";
     }
 }
@@ -2494,8 +2495,8 @@ public partial class datum_glass_style_drinking_glass_martini : datum_glass_styl
     public datum_glass_style_drinking_glass_martini()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_martini);
-        name = "Classic Martini";
-        desc = "Damn, the bartender even stirred it, not shook it.";
+        name = Tt.datum_glass_style_drinking_glass_martini.Text;
+        desc = Tt.datum_glass_style_drinking_glass_martini__desc.Text;
         icon_state = "martiniglass";
     }
 }
@@ -2508,8 +2509,8 @@ public partial class datum_glass_style_drinking_glass_vodkamartini : datum_glass
     public datum_glass_style_drinking_glass_vodkamartini()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_vodkamartini);
-        name = "Vodka martini";
-        desc = "A bastardisation of the classic martini. Still great.";
+        name = Tt.datum_glass_style_drinking_glass_vodkamartini.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vodkamartini__desc.Text;
         icon_state = "martiniglass";
     }
 }
@@ -2522,8 +2523,8 @@ public partial class datum_glass_style_drinking_glass_white_russian : datum_glas
     public datum_glass_style_drinking_glass_white_russian()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_white_russian);
-        name = "White Russian";
-        desc = "A very nice looking drink. But that's just, like, your opinion, man.";
+        name = Tt.datum_glass_style_drinking_glass_white_russian.Text;
+        desc = Tt.datum_glass_style_drinking_glass_white_russian__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "whiterussianglass";
     }
@@ -2537,8 +2538,8 @@ public partial class datum_glass_style_drinking_glass_screwdrivercocktail : datu
     public datum_glass_style_drinking_glass_screwdrivercocktail()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_screwdrivercocktail);
-        name = "Screwdriver";
-        desc = "A simple, yet superb mixture of Vodka and orange juice. Just the thing for the tired engineer.";
+        name = Tt.datum_glass_style_drinking_glass_screwdrivercocktail.Text;
+        desc = Tt.datum_glass_style_drinking_glass_screwdrivercocktail__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "screwdriverglass";
     }
@@ -2552,8 +2553,8 @@ public partial class datum_glass_style_drinking_glass_booger : datum_glass_style
     public datum_glass_style_drinking_glass_booger()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_booger);
-        name = "Booger";
-        desc = "Ewww...";
+        name = Tt.datum_glass_style_drinking_glass_booger.Text;
+        desc = Tt.datum_glass_style_drinking_glass_booger__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "booger";
     }
@@ -2567,8 +2568,8 @@ public partial class datum_glass_style_drinking_glass_bloody_mary : datum_glass_
     public datum_glass_style_drinking_glass_bloody_mary()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bloody_mary);
-        name = "Bloody Mary";
-        desc = "Tomato juice, mixed with Vodka and a li'l bit of lime. Tastes like liquid murder.";
+        name = Tt.datum_glass_style_drinking_glass_bloody_mary.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bloody_mary__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bloodymaryglass";
     }
@@ -2582,8 +2583,8 @@ public partial class datum_glass_style_drinking_glass_brave_bull : datum_glass_s
     public datum_glass_style_drinking_glass_brave_bull()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_brave_bull);
-        name = "Brave Bull";
-        desc = "Tequila and Coffee liqueur, brought together in a mouthwatering mixture. Drink up.";
+        name = Tt.datum_glass_style_drinking_glass_brave_bull.Text;
+        desc = Tt.datum_glass_style_drinking_glass_brave_bull__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bravebullglass";
     }
@@ -2597,8 +2598,8 @@ public partial class datum_glass_style_drinking_glass_tequila_sunrise : datum_gl
     public datum_glass_style_drinking_glass_tequila_sunrise()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_tequila_sunrise);
-        name = "tequila Sunrise";
-        desc = "Oh great, now you feel nostalgic about sunrises back on Terra...";
+        name = Tt.datum_glass_style_drinking_glass_tequila_sunrise.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tequila_sunrise__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "tequilasunriseglass";
     }
@@ -2612,8 +2613,8 @@ public partial class datum_glass_style_drinking_glass_toxins_special : datum_gla
     public datum_glass_style_drinking_glass_toxins_special()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_toxins_special);
-        name = "Toxins Special";
-        desc = "Whoah, this thing is on FIRE!";
+        name = Tt.datum_glass_style_drinking_glass_toxins_special.Text;
+        desc = Tt.datum_glass_style_drinking_glass_toxins_special__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "toxinsspecialglass";
     }
@@ -2627,8 +2628,8 @@ public partial class datum_glass_style_drinking_glass_beepsky_smash : datum_glas
     public datum_glass_style_drinking_glass_beepsky_smash()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_beepsky_smash);
-        name = "Beepsky Smash";
-        desc = "Heavy, hot and strong. Just like the Iron fist of the LAW.";
+        name = Tt.datum_glass_style_drinking_glass_beepsky_smash.Text;
+        desc = Tt.datum_glass_style_drinking_glass_beepsky_smash__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "beepskysmashglass";
     }
@@ -2642,8 +2643,8 @@ public partial class datum_glass_style_drinking_glass_irish_cream : datum_glass_
     public datum_glass_style_drinking_glass_irish_cream()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_irish_cream);
-        name = "Irish Cream";
-        desc = "It's cream, mixed with whiskey. What else would you expect from the Irish?";
+        name = Tt.datum_glass_style_drinking_glass_irish_cream.Text;
+        desc = Tt.datum_glass_style_drinking_glass_irish_cream__desc.Text;
         icon_state = "irishcreamglass";
     }
 }
@@ -2656,8 +2657,8 @@ public partial class datum_glass_style_drinking_glass_manly_dorf : datum_glass_s
     public datum_glass_style_drinking_glass_manly_dorf()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_manly_dorf);
-        name = "The Manly Dorf";
-        desc = "A manly concoction made from Ale and Beer. Intended for true men only.";
+        name = Tt.datum_glass_style_drinking_glass_manly_dorf.Text;
+        desc = Tt.datum_glass_style_drinking_glass_manly_dorf__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "manlydorfglass";
     }
@@ -2671,8 +2672,8 @@ public partial class datum_glass_style_drinking_glass_frosty_dorf : datum_glass_
     public datum_glass_style_drinking_glass_frosty_dorf()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_frosty_dorf);
-        name = "The Frosty Dorf";
-        desc = "A herbal variant of the dwarven classic. Makes you feel like digging a mountain keep.";
+        name = Tt.datum_glass_style_drinking_glass_frosty_dorf.Text;
+        desc = Tt.datum_glass_style_drinking_glass_frosty_dorf__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "frosty_dorf";
     }
@@ -2686,8 +2687,8 @@ public partial class datum_glass_style_drinking_glass_stone_cold_stout : datum_g
     public datum_glass_style_drinking_glass_stone_cold_stout()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_stone_cold_stout);
-        name = "Stone Cold Stout";
-        desc = "Stone-cold drink, challenging even for seasoned drinkers. If you can survive it, you can take on anything.";
+        name = Tt.datum_glass_style_drinking_glass_stone_cold_stout.Text;
+        desc = Tt.datum_glass_style_drinking_glass_stone_cold_stout__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "stone_cold_stout";
     }
@@ -2701,8 +2702,8 @@ public partial class datum_glass_style_drinking_glass_ramp_rager : datum_glass_s
     public datum_glass_style_drinking_glass_ramp_rager()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_ramp_rager);
-        name = "Ramp Rager";
-        desc = "Furiously bubbling drink, capable of making people go berserk. An invitation for a bar fight.";
+        name = Tt.datum_glass_style_drinking_glass_ramp_rager.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ramp_rager__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "ramprager";
     }
@@ -2716,8 +2717,8 @@ public partial class datum_glass_style_drinking_glass_longislandicedtea : datum_
     public datum_glass_style_drinking_glass_longislandicedtea()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_longislandicedtea);
-        name = "Long Island Iced Tea";
-        desc = "The liquor cabinet, brought together in a delicious mix. Intended for middle-aged alcoholic women only.";
+        name = Tt.datum_glass_style_drinking_glass_longislandicedtea.Text;
+        desc = Tt.datum_glass_style_drinking_glass_longislandicedtea__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "longislandicedteaglass";
     }
@@ -2731,8 +2732,8 @@ public partial class datum_glass_style_drinking_glass_moonshine : datum_glass_st
     public datum_glass_style_drinking_glass_moonshine()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_moonshine);
-        name = "Moonshine";
-        desc = "You've really hit rock bottom now... your liver packed its bags and left last night.";
+        name = Tt.datum_glass_style_drinking_glass_moonshine.Text;
+        desc = Tt.datum_glass_style_drinking_glass_moonshine__desc.Text;
         icon_state = "glass_clear";
     }
 }
@@ -2745,8 +2746,8 @@ public partial class datum_glass_style_drinking_glass_b52 : datum_glass_style_dr
     public datum_glass_style_drinking_glass_b52()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_b52);
-        name = "B-52";
-        desc = "Kahlua, Irish Cream, and cognac. You will get bombed.";
+        name = Tt.datum_glass_style_drinking_glass_b52.Text;
+        desc = Tt.datum_glass_style_drinking_glass_b52__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "b52glass";
     }
@@ -2760,8 +2761,8 @@ public partial class datum_glass_style_drinking_glass_irishcoffee : datum_glass_
     public datum_glass_style_drinking_glass_irishcoffee()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_irishcoffee);
-        name = "Irish Coffee";
-        desc = "Coffee and alcohol. More fun than a Mimosa to drink in the morning.";
+        name = Tt.datum_glass_style_drinking_glass_irishcoffee.Text;
+        desc = Tt.datum_glass_style_drinking_glass_irishcoffee__desc.Text;
         icon = Dm.resource("icons/obj/drinks/coffee.dmi");
         icon_state = "irishcoffeeglass";
     }
@@ -2775,8 +2776,8 @@ public partial class datum_glass_style_drinking_glass_margarita : datum_glass_st
     public datum_glass_style_drinking_glass_margarita()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_margarita);
-        name = "Margarita";
-        desc = "On the rocks with salt on the rim. Arriba~!";
+        name = Tt.datum_glass_style_drinking_glass_margarita.Text;
+        desc = Tt.datum_glass_style_drinking_glass_margarita__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "margaritaglass";
     }
@@ -2790,8 +2791,8 @@ public partial class datum_glass_style_drinking_glass_black_russian : datum_glas
     public datum_glass_style_drinking_glass_black_russian()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_black_russian);
-        name = "Black Russian";
-        desc = "For the lactose-intolerant. Still as classy as a White Russian.";
+        name = Tt.datum_glass_style_drinking_glass_black_russian.Text;
+        desc = Tt.datum_glass_style_drinking_glass_black_russian__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "blackrussianglass";
     }
@@ -2805,8 +2806,8 @@ public partial class datum_glass_style_drinking_glass_manhattan : datum_glass_st
     public datum_glass_style_drinking_glass_manhattan()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_manhattan);
-        name = "Manhattan";
-        desc = "The Detective's undercover drink of choice. He never could stomach gin...";
+        name = Tt.datum_glass_style_drinking_glass_manhattan.Text;
+        desc = Tt.datum_glass_style_drinking_glass_manhattan__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "manhattanglass";
     }
@@ -2820,8 +2821,8 @@ public partial class datum_glass_style_drinking_glass_manhattan_proj : datum_gla
     public datum_glass_style_drinking_glass_manhattan_proj()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_manhattan_proj);
-        name = "Manhattan Project";
-        desc = "A scientist's drink of choice, for thinking how to blow up the station.";
+        name = Tt.datum_glass_style_drinking_glass_manhattan_proj.Text;
+        desc = Tt.datum_glass_style_drinking_glass_manhattan_proj__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "proj_manhattanglass";
     }
@@ -2835,8 +2836,8 @@ public partial class datum_glass_style_drinking_glass_whiskeysoda : datum_glass_
     public datum_glass_style_drinking_glass_whiskeysoda()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_whiskeysoda);
-        name = "whiskey soda";
-        desc = "Ultimate refreshment.";
+        name = Tt.datum_glass_style_drinking_glass_whiskeysoda.Text;
+        desc = Tt.datum_glass_style_drinking_glass_whiskeysoda__desc.Text;
         icon_state = "whiskeysodaglass2";
     }
 }
@@ -2849,8 +2850,8 @@ public partial class datum_glass_style_drinking_glass_antifreeze : datum_glass_s
     public datum_glass_style_drinking_glass_antifreeze()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_antifreeze);
-        name = "Anti-freeze";
-        desc = "The ultimate refreshment.";
+        name = Tt.datum_glass_style_drinking_glass_antifreeze.Text;
+        desc = Tt.datum_glass_style_drinking_glass_antifreeze__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "antifreeze";
     }
@@ -2864,8 +2865,8 @@ public partial class datum_glass_style_drinking_glass_barefoot : datum_glass_sty
     public datum_glass_style_drinking_glass_barefoot()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_barefoot);
-        name = "Barefoot";
-        desc = "Barefoot and pregnant.";
+        name = Tt.datum_glass_style_drinking_glass_barefoot.Text;
+        desc = Tt.datum_glass_style_drinking_glass_barefoot__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "b&p";
     }
@@ -2879,8 +2880,8 @@ public partial class datum_glass_style_drinking_glass_snowwhite : datum_glass_st
     public datum_glass_style_drinking_glass_snowwhite()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_snowwhite);
-        name = "Snow White";
-        desc = "A cold refreshment.";
+        name = Tt.datum_glass_style_drinking_glass_snowwhite.Text;
+        desc = Tt.datum_glass_style_drinking_glass_snowwhite__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "snowwhite";
     }
@@ -2894,8 +2895,8 @@ public partial class datum_glass_style_drinking_glass_demonsblood : datum_glass_
     public datum_glass_style_drinking_glass_demonsblood()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_demonsblood);
-        name = "Demons Blood";
-        desc = "Just looking at this thing makes the hair at the back of your neck stand up.";
+        name = Tt.datum_glass_style_drinking_glass_demonsblood.Text;
+        desc = Tt.datum_glass_style_drinking_glass_demonsblood__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "demonsblood";
     }
@@ -2909,8 +2910,8 @@ public partial class datum_glass_style_drinking_glass_devilskiss : datum_glass_s
     public datum_glass_style_drinking_glass_devilskiss()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_devilskiss);
-        name = "Devils Kiss";
-        desc = "Creepy time!";
+        name = Tt.datum_glass_style_drinking_glass_devilskiss.Text;
+        desc = Tt.datum_glass_style_drinking_glass_devilskiss__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "devilskiss";
     }
@@ -2924,8 +2925,8 @@ public partial class datum_glass_style_drinking_glass_vodkatonic : datum_glass_s
     public datum_glass_style_drinking_glass_vodkatonic()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_vodkatonic);
-        name = "vodka and tonic";
-        desc = "For when a gin and tonic isn't Russian enough.";
+        name = Tt.datum_glass_style_drinking_glass_vodkatonic.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vodkatonic__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "vodkatonicglass";
     }
@@ -2939,8 +2940,8 @@ public partial class datum_glass_style_drinking_glass_ginfizz : datum_glass_styl
     public datum_glass_style_drinking_glass_ginfizz()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_ginfizz);
-        name = "gin fizz";
-        desc = "Refreshingly lemony, deliciously dry.";
+        name = Tt.datum_glass_style_drinking_glass_ginfizz.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ginfizz__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "ginfizzglass";
     }
@@ -2954,8 +2955,8 @@ public partial class datum_glass_style_drinking_glass_bahama_mama : datum_glass_
     public datum_glass_style_drinking_glass_bahama_mama()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bahama_mama);
-        name = "Bahama Mama";
-        desc = "A tropical cocktail with a complex blend of flavors.";
+        name = Tt.datum_glass_style_drinking_glass_bahama_mama.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bahama_mama__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bahama_mama";
     }
@@ -2969,8 +2970,8 @@ public partial class datum_glass_style_drinking_glass_singulo : datum_glass_styl
     public datum_glass_style_drinking_glass_singulo()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_singulo);
-        name = "Singulo";
-        desc = "A blue-space beverage.";
+        name = Tt.datum_glass_style_drinking_glass_singulo.Text;
+        desc = Tt.datum_glass_style_drinking_glass_singulo__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "singulo";
     }
@@ -2984,8 +2985,8 @@ public partial class datum_glass_style_drinking_glass_sbiten : datum_glass_style
     public datum_glass_style_drinking_glass_sbiten()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sbiten);
-        name = "Sbiten";
-        desc = "A spicy mix of Vodka and Spice. Very hot.";
+        name = Tt.datum_glass_style_drinking_glass_sbiten.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sbiten__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sbitenglass";
     }
@@ -2999,8 +3000,8 @@ public partial class datum_glass_style_drinking_glass_red_mead : datum_glass_sty
     public datum_glass_style_drinking_glass_red_mead()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_red_mead);
-        name = "Red Mead";
-        desc = "A true Viking's beverage, made with the blood of their enemies.";
+        name = Tt.datum_glass_style_drinking_glass_red_mead.Text;
+        desc = Tt.datum_glass_style_drinking_glass_red_mead__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "red_meadglass";
     }
@@ -3014,8 +3015,8 @@ public partial class datum_glass_style_drinking_glass_mead : datum_glass_style_d
     public datum_glass_style_drinking_glass_mead()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_mead);
-        name = "Mead";
-        desc = "A drink from Valhalla.";
+        name = Tt.datum_glass_style_drinking_glass_mead.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mead__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "meadglass";
     }
@@ -3029,8 +3030,8 @@ public partial class datum_glass_style_drinking_glass_iced_beer : datum_glass_st
     public datum_glass_style_drinking_glass_iced_beer()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_iced_beer);
-        name = "iced beer";
-        desc = "A beer so frosty, the air around it freezes.";
+        name = Tt.datum_glass_style_drinking_glass_iced_beer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_iced_beer__desc.Text;
         icon_state = "iced_beerglass";
     }
 }
@@ -3043,8 +3044,8 @@ public partial class datum_glass_style_drinking_glass_grog : datum_glass_style_d
     public datum_glass_style_drinking_glass_grog()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_grog);
-        name = "Grog";
-        desc = "A fine and cepa drink for Space.";
+        name = Tt.datum_glass_style_drinking_glass_grog.Text;
+        desc = Tt.datum_glass_style_drinking_glass_grog__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "grogglass";
     }
@@ -3058,8 +3059,8 @@ public partial class datum_glass_style_drinking_glass_aloe : datum_glass_style_d
     public datum_glass_style_drinking_glass_aloe()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_aloe);
-        name = "Aloe";
-        desc = "Very, very, very good.";
+        name = Tt.datum_glass_style_drinking_glass_aloe.Text;
+        desc = Tt.datum_glass_style_drinking_glass_aloe__desc.Text;
         icon_state = "aloe";
     }
 }
@@ -3072,8 +3073,8 @@ public partial class datum_glass_style_drinking_glass_andalusia : datum_glass_st
     public datum_glass_style_drinking_glass_andalusia()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_andalusia);
-        name = "Andalusia";
-        desc = "A nice, strangely named drink.";
+        name = Tt.datum_glass_style_drinking_glass_andalusia.Text;
+        desc = Tt.datum_glass_style_drinking_glass_andalusia__desc.Text;
         icon_state = "andalusia";
     }
 }
@@ -3086,8 +3087,8 @@ public partial class datum_glass_style_drinking_glass_alliescocktail : datum_gla
     public datum_glass_style_drinking_glass_alliescocktail()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_alliescocktail);
-        name = "Allies cocktail";
-        desc = "A drink made from your allies.";
+        name = Tt.datum_glass_style_drinking_glass_alliescocktail.Text;
+        desc = Tt.datum_glass_style_drinking_glass_alliescocktail__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "alliescocktail";
     }
@@ -3101,8 +3102,8 @@ public partial class datum_glass_style_drinking_glass_acid_spit : datum_glass_st
     public datum_glass_style_drinking_glass_acid_spit()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_acid_spit);
-        name = "Acid Spit";
-        desc = "A drink from Nanotrasen. Made from live aliens.";
+        name = Tt.datum_glass_style_drinking_glass_acid_spit.Text;
+        desc = Tt.datum_glass_style_drinking_glass_acid_spit__desc.Text;
         icon_state = "acidspitglass";
     }
 }
@@ -3115,8 +3116,8 @@ public partial class datum_glass_style_drinking_glass_amasec : datum_glass_style
     public datum_glass_style_drinking_glass_amasec()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_amasec);
-        name = "Amasec";
-        desc = "Always handy before COMBAT!!!";
+        name = Tt.datum_glass_style_drinking_glass_amasec.Text;
+        desc = Tt.datum_glass_style_drinking_glass_amasec__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "amasecglass";
     }
@@ -3130,8 +3131,8 @@ public partial class datum_glass_style_drinking_glass_changelingsting : datum_gl
     public datum_glass_style_drinking_glass_changelingsting()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_changelingsting);
-        name = "Changeling Sting";
-        desc = "A stingy drink.";
+        name = Tt.datum_glass_style_drinking_glass_changelingsting.Text;
+        desc = Tt.datum_glass_style_drinking_glass_changelingsting__desc.Text;
         icon = Dm.resource("icons/obj/drinks/soda.dmi");
         icon_state = "changelingsting";
     }
@@ -3145,8 +3146,8 @@ public partial class datum_glass_style_drinking_glass_irishcarbomb : datum_glass
     public datum_glass_style_drinking_glass_irishcarbomb()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_irishcarbomb);
-        name = "Irish Car Bomb";
-        desc = "An Irish car bomb.";
+        name = Tt.datum_glass_style_drinking_glass_irishcarbomb.Text;
+        desc = Tt.datum_glass_style_drinking_glass_irishcarbomb__desc.Text;
         icon_state = "irishcarbomb";
     }
 }
@@ -3159,8 +3160,8 @@ public partial class datum_glass_style_drinking_glass_syndicatebomb : datum_glas
     public datum_glass_style_drinking_glass_syndicatebomb()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_syndicatebomb);
-        name = "Syndicate Bomb";
-        desc = "A syndicate bomb.";
+        name = Tt.datum_glass_style_drinking_glass_syndicatebomb.Text;
+        desc = Tt.datum_glass_style_drinking_glass_syndicatebomb__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "syndicatebomb";
     }
@@ -3174,8 +3175,8 @@ public partial class datum_glass_style_drinking_glass_hiveminderaser : datum_gla
     public datum_glass_style_drinking_glass_hiveminderaser()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_hiveminderaser);
-        name = "Hivemind Eraser";
-        desc = "For when even mindshields can't save you.";
+        name = Tt.datum_glass_style_drinking_glass_hiveminderaser.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hiveminderaser__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "hiveminderaser";
     }
@@ -3189,8 +3190,8 @@ public partial class datum_glass_style_drinking_glass_erikasurprise : datum_glas
     public datum_glass_style_drinking_glass_erikasurprise()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_erikasurprise);
-        name = "Erika Surprise";
-        desc = "The surprise is, it's green!";
+        name = Tt.datum_glass_style_drinking_glass_erikasurprise.Text;
+        desc = Tt.datum_glass_style_drinking_glass_erikasurprise__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "erikasurprise";
     }
@@ -3204,8 +3205,8 @@ public partial class datum_glass_style_drinking_glass_driestmartini : datum_glas
     public datum_glass_style_drinking_glass_driestmartini()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_driestmartini);
-        name = "Driest Martini";
-        desc = "Only for the experienced. You think you see sand floating in the glass.";
+        name = Tt.datum_glass_style_drinking_glass_driestmartini.Text;
+        desc = Tt.datum_glass_style_drinking_glass_driestmartini__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "driestmartiniglass";
     }
@@ -3219,8 +3220,8 @@ public partial class datum_glass_style_drinking_glass_bananahonk : datum_glass_s
     public datum_glass_style_drinking_glass_bananahonk()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bananahonk);
-        name = "Banana Honk";
-        desc = "A drink from Clown Heaven.";
+        name = Tt.datum_glass_style_drinking_glass_bananahonk.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bananahonk__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bananahonkglass";
     }
@@ -3234,8 +3235,8 @@ public partial class datum_glass_style_drinking_glass_silencer : datum_glass_sty
     public datum_glass_style_drinking_glass_silencer()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_silencer);
-        name = "Silencer";
-        desc = "A drink from Mime Heaven.";
+        name = Tt.datum_glass_style_drinking_glass_silencer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_silencer__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "silencerglass";
     }
@@ -3249,8 +3250,8 @@ public partial class datum_glass_style_drinking_glass_drunkenblumpkin : datum_gl
     public datum_glass_style_drinking_glass_drunkenblumpkin()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_drunkenblumpkin);
-        name = "Drunken Blumpkin";
-        desc = "A drink for the drunks.";
+        name = Tt.datum_glass_style_drinking_glass_drunkenblumpkin.Text;
+        desc = Tt.datum_glass_style_drinking_glass_drunkenblumpkin__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "drunkenblumpkin";
     }
@@ -3264,8 +3265,8 @@ public partial class datum_glass_style_drinking_glass_whiskey_sour : datum_glass
     public datum_glass_style_drinking_glass_whiskey_sour()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_whiskey_sour);
-        name = "whiskey sour";
-        desc = "Lemon juice mixed with whiskey and a dash of sugar. Surprisingly satisfying.";
+        name = Tt.datum_glass_style_drinking_glass_whiskey_sour.Text;
+        desc = Tt.datum_glass_style_drinking_glass_whiskey_sour__desc.Text;
         icon_state = "whiskey_sour";
     }
 }
@@ -3278,8 +3279,8 @@ public partial class datum_glass_style_drinking_glass_hcider : datum_glass_style
     public datum_glass_style_drinking_glass_hcider()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_hcider);
-        name = "hard cider";
-        desc = "Tastes like autumn... no wait, fall!";
+        name = Tt.datum_glass_style_drinking_glass_hcider.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hcider__desc.Text;
         icon_state = "whiskeyglass";
     }
 }
@@ -3292,8 +3293,8 @@ public partial class datum_glass_style_drinking_glass_fetching_fizz : datum_glas
     public datum_glass_style_drinking_glass_fetching_fizz()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_fetching_fizz);
-        name = "Fetching Fizz";
-        desc = "Induces magnetism in the imbiber. Started as a barroom prank but evolved to become popular with miners and scrappers. Metallic aftertaste.";
+        name = Tt.datum_glass_style_drinking_glass_fetching_fizz.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fetching_fizz__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "fetching_fizz";
     }
@@ -3307,8 +3308,8 @@ public partial class datum_glass_style_drinking_glass_hearty_punch : datum_glass
     public datum_glass_style_drinking_glass_hearty_punch()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_hearty_punch);
-        name = "Hearty Punch";
-        desc = "Aromatic beverage served piping hot. According to folk tales it can almost wake the dead.";
+        name = Tt.datum_glass_style_drinking_glass_hearty_punch.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hearty_punch__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "hearty_punch";
     }
@@ -3322,8 +3323,8 @@ public partial class datum_glass_style_drinking_glass_bacchus_blessing : datum_g
     public datum_glass_style_drinking_glass_bacchus_blessing()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bacchus_blessing);
-        name = "Bacchus' Blessing";
-        desc = "You didn't think it was possible for a liquid to be so utterly revolting. Are you sure about this...?";
+        name = Tt.datum_glass_style_drinking_glass_bacchus_blessing.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bacchus_blessing__desc.Text;
     }
 }
 
@@ -3335,8 +3336,8 @@ public partial class datum_glass_style_drinking_glass_atomicbomb : datum_glass_s
     public datum_glass_style_drinking_glass_atomicbomb()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_atomicbomb);
-        name = "Atomic Bomb";
-        desc = "Nanotrasen cannot take legal responsibility for your actions after imbibing.";
+        name = Tt.datum_glass_style_drinking_glass_atomicbomb.Text;
+        desc = Tt.datum_glass_style_drinking_glass_atomicbomb__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "atomicbombglass";
     }
@@ -3350,8 +3351,8 @@ public partial class datum_glass_style_drinking_glass_gargle_blaster : datum_gla
     public datum_glass_style_drinking_glass_gargle_blaster()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_gargle_blaster);
-        name = "Pan-Galactic Gargle Blaster";
-        desc = "Like having your brain smashed out by a slice of lemon wrapped around a large gold brick.";
+        name = Tt.datum_glass_style_drinking_glass_gargle_blaster.Text;
+        desc = Tt.datum_glass_style_drinking_glass_gargle_blaster__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "gargleblasterglass";
     }
@@ -3365,8 +3366,8 @@ public partial class datum_glass_style_drinking_glass_neurotoxin : datum_glass_s
     public datum_glass_style_drinking_glass_neurotoxin()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_neurotoxin);
-        name = "Neurotoxin";
-        desc = "A drink that is guaranteed to knock you silly.";
+        name = Tt.datum_glass_style_drinking_glass_neurotoxin.Text;
+        desc = Tt.datum_glass_style_drinking_glass_neurotoxin__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "neurotoxinglass";
     }
@@ -3380,8 +3381,8 @@ public partial class datum_glass_style_drinking_glass_hippies_delight : datum_gl
     public datum_glass_style_drinking_glass_hippies_delight()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_hippies_delight);
-        name = "Hippie's Delight";
-        desc = "A drink enjoyed by people during the 1960's.";
+        name = Tt.datum_glass_style_drinking_glass_hippies_delight.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hippies_delight__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "hippiesdelightglass";
     }
@@ -3395,8 +3396,8 @@ public partial class datum_glass_style_drinking_glass_narsour : datum_glass_styl
     public datum_glass_style_drinking_glass_narsour()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_narsour);
-        name = "Nar'Sour";
-        desc = "A new hit cocktail inspired by THE ARM Breweries will have you shouting Fuu ma'jin in no time!";
+        name = Tt.datum_glass_style_drinking_glass_narsour.Text;
+        desc = Tt.datum_glass_style_drinking_glass_narsour__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "narsour";
     }
@@ -3410,8 +3411,8 @@ public partial class datum_glass_style_drinking_glass_triple_sec : datum_glass_s
     public datum_glass_style_drinking_glass_triple_sec()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_triple_sec);
-        name = "Triple Sec";
-        desc = "A glass of straight Triple Sec.";
+        name = Tt.datum_glass_style_drinking_glass_triple_sec.Text;
+        desc = Tt.datum_glass_style_drinking_glass_triple_sec__desc.Text;
     }
 }
 
@@ -3423,8 +3424,8 @@ public partial class datum_glass_style_drinking_glass_creme_de_menthe : datum_gl
     public datum_glass_style_drinking_glass_creme_de_menthe()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_creme_de_menthe);
-        name = "Creme de Menthe";
-        desc = "You can almost feel the first breath of spring just looking at it.";
+        name = Tt.datum_glass_style_drinking_glass_creme_de_menthe.Text;
+        desc = Tt.datum_glass_style_drinking_glass_creme_de_menthe__desc.Text;
     }
 }
 
@@ -3436,8 +3437,8 @@ public partial class datum_glass_style_drinking_glass_creme_de_cacao : datum_gla
     public datum_glass_style_drinking_glass_creme_de_cacao()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_creme_de_cacao);
-        name = "Creme de Cacao";
-        desc = "A million hazing lawsuits and alcohol poisonings have started with this humble ingredient.";
+        name = Tt.datum_glass_style_drinking_glass_creme_de_cacao.Text;
+        desc = Tt.datum_glass_style_drinking_glass_creme_de_cacao__desc.Text;
     }
 }
 
@@ -3449,8 +3450,8 @@ public partial class datum_glass_style_drinking_glass_creme_de_coconut : datum_g
     public datum_glass_style_drinking_glass_creme_de_coconut()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_creme_de_coconut);
-        name = "Creme de Coconut";
-        desc = "An unintimidating glass of coconut liqueur.";
+        name = Tt.datum_glass_style_drinking_glass_creme_de_coconut.Text;
+        desc = Tt.datum_glass_style_drinking_glass_creme_de_coconut__desc.Text;
     }
 }
 
@@ -3462,8 +3463,8 @@ public partial class datum_glass_style_drinking_glass_quadruple_sec : datum_glas
     public datum_glass_style_drinking_glass_quadruple_sec()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_quadruple_sec);
-        name = "Quadruple Sec";
-        desc = "An intimidating and lawful beverage dares you to violate the law and make its day. Still can't drink it on duty, though.";
+        name = Tt.datum_glass_style_drinking_glass_quadruple_sec.Text;
+        desc = Tt.datum_glass_style_drinking_glass_quadruple_sec__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "quadruple_sec";
     }
@@ -3477,8 +3478,8 @@ public partial class datum_glass_style_drinking_glass_quintuple_sec : datum_glas
     public datum_glass_style_drinking_glass_quintuple_sec()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_quintuple_sec);
-        name = "Quintuple Sec";
-        desc = "Now you are become law, destroyer of clowns.";
+        name = Tt.datum_glass_style_drinking_glass_quintuple_sec.Text;
+        desc = Tt.datum_glass_style_drinking_glass_quintuple_sec__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "quintuple_sec";
     }
@@ -3492,8 +3493,8 @@ public partial class datum_glass_style_drinking_glass_grasshopper : datum_glass_
     public datum_glass_style_drinking_glass_grasshopper()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_grasshopper);
-        name = "Grasshopper";
-        desc = "You weren't aware edible beverages could be that green.";
+        name = Tt.datum_glass_style_drinking_glass_grasshopper.Text;
+        desc = Tt.datum_glass_style_drinking_glass_grasshopper__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "grasshopper";
     }
@@ -3507,8 +3508,8 @@ public partial class datum_glass_style_drinking_glass_stinger : datum_glass_styl
     public datum_glass_style_drinking_glass_stinger()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_stinger);
-        name = "Stinger";
-        desc = "You wonder what would happen if you pointed this at a heat source...";
+        name = Tt.datum_glass_style_drinking_glass_stinger.Text;
+        desc = Tt.datum_glass_style_drinking_glass_stinger__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "stinger";
     }
@@ -3522,8 +3523,8 @@ public partial class datum_glass_style_drinking_glass_bastion_bourbon : datum_gl
     public datum_glass_style_drinking_glass_bastion_bourbon()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bastion_bourbon);
-        name = "Bastion Bourbon";
-        desc = "If you're feeling low, count on the buttery flavor of our own bastion bourbon.";
+        name = Tt.datum_glass_style_drinking_glass_bastion_bourbon.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bastion_bourbon__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bastion_bourbon";
     }
@@ -3537,8 +3538,8 @@ public partial class datum_glass_style_drinking_glass_squirt_cider : datum_glass
     public datum_glass_style_drinking_glass_squirt_cider()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_squirt_cider);
-        name = "Squirt Cider";
-        desc = "Squirt cider will toughen you right up. Too bad about the musty aftertaste.";
+        name = Tt.datum_glass_style_drinking_glass_squirt_cider.Text;
+        desc = Tt.datum_glass_style_drinking_glass_squirt_cider__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "squirt_cider";
     }
@@ -3552,8 +3553,8 @@ public partial class datum_glass_style_drinking_glass_fringe_weaver : datum_glas
     public datum_glass_style_drinking_glass_fringe_weaver()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_fringe_weaver);
-        name = "Fringe Weaver";
-        desc = "It's a wonder it doesn't spill out of the glass.";
+        name = Tt.datum_glass_style_drinking_glass_fringe_weaver.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fringe_weaver__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "fringe_weaver";
     }
@@ -3567,8 +3568,8 @@ public partial class datum_glass_style_drinking_glass_sugar_rush : datum_glass_s
     public datum_glass_style_drinking_glass_sugar_rush()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sugar_rush);
-        name = "Sugar Rush";
-        desc = "If you can't mix a Sugar Rush, you can't tend bar.";
+        name = Tt.datum_glass_style_drinking_glass_sugar_rush.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sugar_rush__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sugar_rush";
     }
@@ -3582,8 +3583,8 @@ public partial class datum_glass_style_drinking_glass_crevice_spike : datum_glas
     public datum_glass_style_drinking_glass_crevice_spike()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_crevice_spike);
-        name = "Crevice Spike";
-        desc = "It'll either knock the drunkenness out of you or knock you out cold. Both, probably.";
+        name = Tt.datum_glass_style_drinking_glass_crevice_spike.Text;
+        desc = Tt.datum_glass_style_drinking_glass_crevice_spike__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "crevice_spike";
     }
@@ -3597,8 +3598,8 @@ public partial class datum_glass_style_drinking_glass_peppermint_patty : datum_g
     public datum_glass_style_drinking_glass_peppermint_patty()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_peppermint_patty);
-        name = "Peppermint Patty";
-        desc = "A boozy minty hot cocoa that warms your belly on a cold night.";
+        name = Tt.datum_glass_style_drinking_glass_peppermint_patty.Text;
+        desc = Tt.datum_glass_style_drinking_glass_peppermint_patty__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "peppermint_patty";
     }
@@ -3612,8 +3613,8 @@ public partial class datum_glass_style_drinking_glass_alexander : datum_glass_st
     public datum_glass_style_drinking_glass_alexander()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_alexander);
-        name = "Alexander";
-        desc = "A creamy, indulgent delight that is stronger than it seems.";
+        name = Tt.datum_glass_style_drinking_glass_alexander.Text;
+        desc = Tt.datum_glass_style_drinking_glass_alexander__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "alexander";
     }
@@ -3627,8 +3628,8 @@ public partial class datum_glass_style_drinking_glass_amaretto_alexander : datum
     public datum_glass_style_drinking_glass_amaretto_alexander()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_amaretto_alexander);
-        name = "Amaretto Alexander";
-        desc = "A creamy, indulgent delight that is in fact as gentle as it seems.";
+        name = Tt.datum_glass_style_drinking_glass_amaretto_alexander.Text;
+        desc = Tt.datum_glass_style_drinking_glass_amaretto_alexander__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "alexanderam";
     }
@@ -3642,8 +3643,8 @@ public partial class datum_glass_style_drinking_glass_sidecar : datum_glass_styl
     public datum_glass_style_drinking_glass_sidecar()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sidecar);
-        name = "Sidecar";
-        desc = "The one ride you'll gladly give up the wheel for.";
+        name = Tt.datum_glass_style_drinking_glass_sidecar.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sidecar__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sidecar";
     }
@@ -3657,8 +3658,8 @@ public partial class datum_glass_style_drinking_glass_between_the_sheets : datum
     public datum_glass_style_drinking_glass_between_the_sheets()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_between_the_sheets);
-        name = "Between the Sheets";
-        desc = "The only drink that comes with a label reminding you of Nanotrasen's zero-tolerance promiscuity policy.";
+        name = Tt.datum_glass_style_drinking_glass_between_the_sheets.Text;
+        desc = Tt.datum_glass_style_drinking_glass_between_the_sheets__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "between_the_sheets";
     }
@@ -3672,8 +3673,8 @@ public partial class datum_glass_style_drinking_glass_kamikaze : datum_glass_sty
     public datum_glass_style_drinking_glass_kamikaze()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_kamikaze);
-        name = "Kamikaze";
-        desc = "Divinely windy.";
+        name = Tt.datum_glass_style_drinking_glass_kamikaze.Text;
+        desc = Tt.datum_glass_style_drinking_glass_kamikaze__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "kamikaze";
     }
@@ -3687,8 +3688,8 @@ public partial class datum_glass_style_drinking_glass_mojito : datum_glass_style
     public datum_glass_style_drinking_glass_mojito()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_mojito);
-        name = "Mojito";
-        desc = "A drink that looks as refreshing as it tastes.";
+        name = Tt.datum_glass_style_drinking_glass_mojito.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mojito__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "mojito";
     }
@@ -3702,8 +3703,8 @@ public partial class datum_glass_style_drinking_glass_moscow_mule : datum_glass_
     public datum_glass_style_drinking_glass_moscow_mule()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_moscow_mule);
-        name = "Moscow Mule";
-        desc = "A chilly drink that reminds you of the Derelict.";
+        name = Tt.datum_glass_style_drinking_glass_moscow_mule.Text;
+        desc = Tt.datum_glass_style_drinking_glass_moscow_mule__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "moscow_mule";
     }
@@ -3717,8 +3718,8 @@ public partial class datum_glass_style_drinking_glass_fernet_cola : datum_glass_
     public datum_glass_style_drinking_glass_fernet_cola()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_fernet_cola);
-        name = "glass of fernet cola";
-        desc = "A sawed-off cola bottle filled with Fernet Cola. Nothing better after eating like a lardass.";
+        name = Tt.datum_glass_style_drinking_glass_fernet_cola.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fernet_cola__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "godlyblend";
     }
@@ -3732,8 +3733,8 @@ public partial class datum_glass_style_drinking_glass_fanciulli : datum_glass_st
     public datum_glass_style_drinking_glass_fanciulli()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_fanciulli);
-        name = "glass of fanciulli";
-        desc = "A glass of Fanciulli. It's just Manhattan with Fernet.";
+        name = Tt.datum_glass_style_drinking_glass_fanciulli.Text;
+        desc = Tt.datum_glass_style_drinking_glass_fanciulli__desc.Text;
         icon_state = "fanciulli";
     }
 }
@@ -3746,8 +3747,8 @@ public partial class datum_glass_style_drinking_glass_branca_menta : datum_glass
     public datum_glass_style_drinking_glass_branca_menta()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_branca_menta);
-        name = "glass of branca menta";
-        desc = "A glass of Branca Menta, perfect for those lazy and hot Sunday summer afternoons.";
+        name = Tt.datum_glass_style_drinking_glass_branca_menta.Text;
+        desc = Tt.datum_glass_style_drinking_glass_branca_menta__desc.Text;
         icon_state = "minted_fernet";
     }
 }
@@ -3760,8 +3761,8 @@ public partial class datum_glass_style_drinking_glass_blank_paper : datum_glass_
     public datum_glass_style_drinking_glass_blank_paper()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_blank_paper);
-        name = "glass of blank paper";
-        desc = "A fizzy cocktail for those looking to start fresh.";
+        name = Tt.datum_glass_style_drinking_glass_blank_paper.Text;
+        desc = Tt.datum_glass_style_drinking_glass_blank_paper__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "blank_paper";
     }
@@ -3775,8 +3776,8 @@ public partial class datum_glass_style_drinking_glass_wizz_fizz : datum_glass_st
     public datum_glass_style_drinking_glass_wizz_fizz()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_wizz_fizz);
-        name = "Wizz Fizz";
-        desc = "The glass bubbles and froths with an almost magical intensity.";
+        name = Tt.datum_glass_style_drinking_glass_wizz_fizz.Text;
+        desc = Tt.datum_glass_style_drinking_glass_wizz_fizz__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "wizz_fizz";
     }
@@ -3790,8 +3791,8 @@ public partial class datum_glass_style_drinking_glass_bug_spray : datum_glass_st
     public datum_glass_style_drinking_glass_bug_spray()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bug_spray);
-        name = "Bug Spray";
-        desc = "Your eyes begin to water as the sting of alcohol reaches them.";
+        name = Tt.datum_glass_style_drinking_glass_bug_spray.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bug_spray__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bug_spray";
     }
@@ -3805,8 +3806,8 @@ public partial class datum_glass_style_drinking_glass_applejack : datum_glass_st
     public datum_glass_style_drinking_glass_applejack()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_applejack);
-        name = "Applejack";
-        desc = "You feel like you could drink this all neigh-t.";
+        name = Tt.datum_glass_style_drinking_glass_applejack.Text;
+        desc = Tt.datum_glass_style_drinking_glass_applejack__desc.Text;
         icon_state = "applejack_glass";
     }
 }
@@ -3819,8 +3820,8 @@ public partial class datum_glass_style_drinking_glass_jack_rose : datum_glass_st
     public datum_glass_style_drinking_glass_jack_rose()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_jack_rose);
-        name = "Jack Rose";
-        desc = "Enough of these, and you really will start to suppose your toeses are roses.";
+        name = Tt.datum_glass_style_drinking_glass_jack_rose.Text;
+        desc = Tt.datum_glass_style_drinking_glass_jack_rose__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "jack_rose";
     }
@@ -3834,8 +3835,8 @@ public partial class datum_glass_style_drinking_glass_turbo : datum_glass_style_
     public datum_glass_style_drinking_glass_turbo()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_turbo);
-        name = "Turbo";
-        desc = "A turbulent cocktail for outlaw hoverbikers.";
+        name = Tt.datum_glass_style_drinking_glass_turbo.Text;
+        desc = Tt.datum_glass_style_drinking_glass_turbo__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "turbo";
     }
@@ -3849,8 +3850,8 @@ public partial class datum_glass_style_drinking_glass_old_timer : datum_glass_st
     public datum_glass_style_drinking_glass_old_timer()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_old_timer);
-        name = "Old Timer";
-        desc = "WARNING! May cause premature aging!";
+        name = Tt.datum_glass_style_drinking_glass_old_timer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_old_timer__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "old_timer";
     }
@@ -3864,8 +3865,8 @@ public partial class datum_glass_style_drinking_glass_rubberneck : datum_glass_s
     public datum_glass_style_drinking_glass_rubberneck()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_rubberneck);
-        name = "Rubberneck";
-        desc = "A popular drink amongst those adhering to an all synthetic diet.";
+        name = Tt.datum_glass_style_drinking_glass_rubberneck.Text;
+        desc = Tt.datum_glass_style_drinking_glass_rubberneck__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "rubberneck";
     }
@@ -3879,8 +3880,8 @@ public partial class datum_glass_style_drinking_glass_duplex : datum_glass_style
     public datum_glass_style_drinking_glass_duplex()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_duplex);
-        name = "Duplex";
-        desc = "To imbibe one component separately from the other is consider a great faux pas.";
+        name = Tt.datum_glass_style_drinking_glass_duplex.Text;
+        desc = Tt.datum_glass_style_drinking_glass_duplex__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "duplex";
     }
@@ -3894,8 +3895,8 @@ public partial class datum_glass_style_drinking_glass_trappist : datum_glass_sty
     public datum_glass_style_drinking_glass_trappist()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_trappist);
-        name = "Trappist Beer";
-        desc = "boozy Catholicism in a glass.";
+        name = Tt.datum_glass_style_drinking_glass_trappist.Text;
+        desc = Tt.datum_glass_style_drinking_glass_trappist__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "trappistglass";
     }
@@ -3909,8 +3910,8 @@ public partial class datum_glass_style_drinking_glass_blazaam : datum_glass_styl
     public datum_glass_style_drinking_glass_blazaam()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_blazaam);
-        name = "Blazaam";
-        desc = "The glass seems to be sliding between realities. Doubles as a Berenstain remover.";
+        name = Tt.datum_glass_style_drinking_glass_blazaam.Text;
+        desc = Tt.datum_glass_style_drinking_glass_blazaam__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "blazaamglass";
     }
@@ -3924,8 +3925,8 @@ public partial class datum_glass_style_drinking_glass_planet_cracker : datum_gla
     public datum_glass_style_drinking_glass_planet_cracker()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_planet_cracker);
-        name = "Planet Cracker";
-        desc = "Although historians believe the drink was originally created to commemorate the end of an important conflict in man's past, its origins have largely been forgotten and it is today seen more as a general symbol of human supremacy.";
+        name = Tt.datum_glass_style_drinking_glass_planet_cracker.Text;
+        desc = Tt.datum_glass_style_drinking_glass_planet_cracker__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "planet_cracker";
     }
@@ -3939,8 +3940,8 @@ public partial class datum_glass_style_drinking_glass_mauna_loa : datum_glass_st
     public datum_glass_style_drinking_glass_mauna_loa()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_mauna_loa);
-        name = "Mauna Loa";
-        desc = "Lavaland in a drink... mug... volcano... thing.";
+        name = Tt.datum_glass_style_drinking_glass_mauna_loa.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mauna_loa__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "mauna_loa";
     }
@@ -3954,8 +3955,8 @@ public partial class datum_glass_style_drinking_glass_painkiller : datum_glass_s
     public datum_glass_style_drinking_glass_painkiller()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_painkiller);
-        name = "Painkiller";
-        desc = "A combination of tropical juices and rum. Surely this will make you feel better.";
+        name = Tt.datum_glass_style_drinking_glass_painkiller.Text;
+        desc = Tt.datum_glass_style_drinking_glass_painkiller__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "painkiller";
     }
@@ -3969,8 +3970,8 @@ public partial class datum_glass_style_drinking_glass_pina_colada : datum_glass_
     public datum_glass_style_drinking_glass_pina_colada()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_pina_colada);
-        name = "Pina Colada";
-        desc = "If you like pina coladas, and getting caught in the rain... well, you'll like this drink.";
+        name = Tt.datum_glass_style_drinking_glass_pina_colada.Text;
+        desc = Tt.datum_glass_style_drinking_glass_pina_colada__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "pina_colada";
     }
@@ -3984,8 +3985,8 @@ public partial class datum_glass_style_drinking_glass_pina_olivada : datum_glass
     public datum_glass_style_drinking_glass_pina_olivada()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_pina_olivada);
-        name = "Piña Olivada";
-        desc = "A balance of fruity pineapple with thick, rich olive oil. Stir well before drinking.";
+        name = Tt.datum_glass_style_drinking_glass_pina_olivada.Text;
+        desc = Tt.datum_glass_style_drinking_glass_pina_olivada__desc.Text;
         icon_state = "pina_olivada";
     }
 }
@@ -3998,8 +3999,8 @@ public partial class datum_glass_style_drinking_glass_ginger_amaretto : datum_gl
     public datum_glass_style_drinking_glass_ginger_amaretto()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_ginger_amaretto);
-        name = "Ginger Amaretto";
-        desc = "The sprig of rosemary adds a nice aroma to the drink, and isn't just to be pretentious afterall!";
+        name = Tt.datum_glass_style_drinking_glass_ginger_amaretto.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ginger_amaretto__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "gingeramaretto";
     }
@@ -4013,8 +4014,8 @@ public partial class datum_glass_style_drinking_glass_godfather : datum_glass_st
     public datum_glass_style_drinking_glass_godfather()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_godfather);
-        name = "Godfather";
-        desc = "A classic from old Italy and enjoyed by gangsters, pray the orange peel doesn't end up in your mouth.";
+        name = Tt.datum_glass_style_drinking_glass_godfather.Text;
+        desc = Tt.datum_glass_style_drinking_glass_godfather__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "godfather";
     }
@@ -4028,8 +4029,8 @@ public partial class datum_glass_style_drinking_glass_godmother : datum_glass_st
     public datum_glass_style_drinking_glass_godmother()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_godmother);
-        name = "Godmother";
-        desc = "A lovely fresh smelling cocktail, a true Sicilian delight.";
+        name = Tt.datum_glass_style_drinking_glass_godmother.Text;
+        desc = Tt.datum_glass_style_drinking_glass_godmother__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "godmother";
     }
@@ -4043,8 +4044,8 @@ public partial class datum_glass_style_drinking_glass_kortara : datum_glass_styl
     public datum_glass_style_drinking_glass_kortara()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_kortara);
-        name = "glass of kortara";
-        desc = "The fermented nectar of the Korta nut, as enjoyed by lizards galaxywide.";
+        name = Tt.datum_glass_style_drinking_glass_kortara.Text;
+        desc = Tt.datum_glass_style_drinking_glass_kortara__desc.Text;
         icon_state = "kortara_glass";
     }
 }
@@ -4057,8 +4058,8 @@ public partial class datum_glass_style_drinking_glass_sea_breeze : datum_glass_s
     public datum_glass_style_drinking_glass_sea_breeze()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sea_breeze);
-        name = "Sea Breeze";
-        desc = "Minty, chocolatey, and creamy. It's like drinkable mint chocolate chip!";
+        name = Tt.datum_glass_style_drinking_glass_sea_breeze.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sea_breeze__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sea_breeze";
     }
@@ -4072,8 +4073,8 @@ public partial class datum_glass_style_drinking_glass_white_tiziran : datum_glas
     public datum_glass_style_drinking_glass_white_tiziran()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_white_tiziran);
-        name = "White Tiziran";
-        desc = "I had a rough night and I hate the fucking humans, man.";
+        name = Tt.datum_glass_style_drinking_glass_white_tiziran.Text;
+        desc = Tt.datum_glass_style_drinking_glass_white_tiziran__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "white_tiziran";
     }
@@ -4087,8 +4088,8 @@ public partial class datum_glass_style_drinking_glass_drunken_espatier : datum_g
     public datum_glass_style_drinking_glass_drunken_espatier()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_drunken_espatier);
-        name = "Drunken Espatier";
-        desc = "A drink to make facing death easier.";
+        name = Tt.datum_glass_style_drinking_glass_drunken_espatier.Text;
+        desc = Tt.datum_glass_style_drinking_glass_drunken_espatier__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "drunken_espatier";
     }
@@ -4102,8 +4103,8 @@ public partial class datum_glass_style_drinking_glass_protein_blend : datum_glas
     public datum_glass_style_drinking_glass_protein_blend()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_protein_blend);
-        name = "Protein Blend";
-        desc = "Vile, even by lizard standards.";
+        name = Tt.datum_glass_style_drinking_glass_protein_blend.Text;
+        desc = Tt.datum_glass_style_drinking_glass_protein_blend__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "protein_blend";
     }
@@ -4117,7 +4118,7 @@ public partial class datum_glass_style_drinking_glass_mushi_kombucha : datum_gla
     public datum_glass_style_drinking_glass_mushi_kombucha()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_mushi_kombucha);
-        name = "glass of mushi kombucha";
+        name = Tt.datum_glass_style_drinking_glass_mushi_kombucha.Text;
     }
 }
 
@@ -4129,8 +4130,8 @@ public partial class datum_glass_style_drinking_glass_triumphal_arch : datum_gla
     public datum_glass_style_drinking_glass_triumphal_arch()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_triumphal_arch);
-        name = "Triumphal Arch";
-        desc = "A toast to the Empire, long may it stand.";
+        name = Tt.datum_glass_style_drinking_glass_triumphal_arch.Text;
+        desc = Tt.datum_glass_style_drinking_glass_triumphal_arch__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "triumphal_arch";
     }
@@ -4144,8 +4145,8 @@ public partial class datum_glass_style_drinking_glass_the_juice : datum_glass_st
     public datum_glass_style_drinking_glass_the_juice()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_the_juice);
-        name = "The Juice";
-        desc = "A concoction of not-so-edible things that apparently lets you feel like you're in two places at once";
+        name = Tt.datum_glass_style_drinking_glass_the_juice.Text;
+        desc = Tt.datum_glass_style_drinking_glass_the_juice__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "thejuice";
     }
@@ -4159,8 +4160,8 @@ public partial class datum_glass_style_drinking_glass_admiralty : datum_glass_st
     public datum_glass_style_drinking_glass_admiralty()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_admiralty);
-        name = "Admiralty";
-        desc = "Hail to the Admiral, for he brings fair tidings, and rum too.";
+        name = Tt.datum_glass_style_drinking_glass_admiralty.Text;
+        desc = Tt.datum_glass_style_drinking_glass_admiralty__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "admiralty";
     }
@@ -4174,8 +4175,8 @@ public partial class datum_glass_style_drinking_glass_long_haul : datum_glass_st
     public datum_glass_style_drinking_glass_long_haul()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_long_haul);
-        name = "Long Haul";
-        desc = "A perfect companion for a lonely long haul flight.";
+        name = Tt.datum_glass_style_drinking_glass_long_haul.Text;
+        desc = Tt.datum_glass_style_drinking_glass_long_haul__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "long_haul";
     }
@@ -4189,8 +4190,8 @@ public partial class datum_glass_style_drinking_glass_long_john_silver : datum_g
     public datum_glass_style_drinking_glass_long_john_silver()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_long_john_silver);
-        name = "Long John Silver";
-        desc = "Named for a famous pirate, who may or may not have been fictional. But hey, why let the truth get in the way of a good yarn?";
+        name = Tt.datum_glass_style_drinking_glass_long_john_silver.Text;
+        desc = Tt.datum_glass_style_drinking_glass_long_john_silver__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "long_john_silver";
     }
@@ -4204,8 +4205,8 @@ public partial class datum_glass_style_drinking_glass_tropical_storm : datum_gla
     public datum_glass_style_drinking_glass_tropical_storm()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_tropical_storm);
-        name = "Tropical Storm";
-        desc = "Less destructive than the real thing.";
+        name = Tt.datum_glass_style_drinking_glass_tropical_storm.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tropical_storm__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "tropical_storm";
     }
@@ -4219,8 +4220,8 @@ public partial class datum_glass_style_drinking_glass_dark_and_stormy : datum_gl
     public datum_glass_style_drinking_glass_dark_and_stormy()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_dark_and_stormy);
-        name = "Dark and Stormy";
-        desc = "Thunder and lightning, very very frightening.";
+        name = Tt.datum_glass_style_drinking_glass_dark_and_stormy.Text;
+        desc = Tt.datum_glass_style_drinking_glass_dark_and_stormy__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "dark_and_stormy";
     }
@@ -4234,8 +4235,8 @@ public partial class datum_glass_style_drinking_glass_salt_and_swell : datum_gla
     public datum_glass_style_drinking_glass_salt_and_swell()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_salt_and_swell);
-        name = "Salt and Swell";
-        desc = "Ah, I do like to be beside the seaside.";
+        name = Tt.datum_glass_style_drinking_glass_salt_and_swell.Text;
+        desc = Tt.datum_glass_style_drinking_glass_salt_and_swell__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "salt_and_swell";
     }
@@ -4249,8 +4250,8 @@ public partial class datum_glass_style_drinking_glass_tiltaellen : datum_glass_s
     public datum_glass_style_drinking_glass_tiltaellen()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_tiltaellen);
-        name = "glass of tiltällen";
-        desc = "Eww... it's curdled.";
+        name = Tt.datum_glass_style_drinking_glass_tiltaellen.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tiltaellen__desc.Text;
         icon_state = "tiltaellen";
     }
 }
@@ -4263,8 +4264,8 @@ public partial class datum_glass_style_drinking_glass_tich_toch : datum_glass_st
     public datum_glass_style_drinking_glass_tich_toch()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_tich_toch);
-        name = "Tich Toch";
-        desc = "Oh god.";
+        name = Tt.datum_glass_style_drinking_glass_tich_toch.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tich_toch__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "tich_toch";
     }
@@ -4278,8 +4279,8 @@ public partial class datum_glass_style_drinking_glass_helianthus : datum_glass_s
     public datum_glass_style_drinking_glass_helianthus()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_helianthus);
-        name = "Helianthus";
-        desc = "Another reason to cut off an ear...";
+        name = Tt.datum_glass_style_drinking_glass_helianthus.Text;
+        desc = Tt.datum_glass_style_drinking_glass_helianthus__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "helianthus";
     }
@@ -4293,8 +4294,8 @@ public partial class datum_glass_style_drinking_glass_plumwine : datum_glass_sty
     public datum_glass_style_drinking_glass_plumwine()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_plumwine);
-        name = "plum wine";
-        desc = "Looks like an evening of writing fine poetry.";
+        name = Tt.datum_glass_style_drinking_glass_plumwine.Text;
+        desc = Tt.datum_glass_style_drinking_glass_plumwine__desc.Text;
         icon_state = "plumwineglass";
     }
 }
@@ -4307,7 +4308,7 @@ public partial class datum_glass_style_drinking_glass_the_hat : datum_glass_styl
     public datum_glass_style_drinking_glass_the_hat()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_the_hat);
-        name = "The Hat";
+        name = Tt.datum_glass_style_drinking_glass_the_hat.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "thehatglass";
     }
@@ -4321,8 +4322,8 @@ public partial class datum_glass_style_drinking_glass_gin_garden : datum_glass_s
     public datum_glass_style_drinking_glass_gin_garden()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_gin_garden);
-        name = "gin garden";
-        desc = "Hey, someone forgot the herb and... the cucumber in my cocktail!";
+        name = Tt.datum_glass_style_drinking_glass_gin_garden.Text;
+        desc = Tt.datum_glass_style_drinking_glass_gin_garden__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "gin_garden";
     }
@@ -4336,8 +4337,8 @@ public partial class datum_glass_style_drinking_glass_wine_voltaic : datum_glass
     public datum_glass_style_drinking_glass_wine_voltaic()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_wine_voltaic);
-        name = "Voltaic Yellow Wine";
-        desc = "Electrically charged wine. Recharges ethereals, but also nontoxic.";
+        name = Tt.datum_glass_style_drinking_glass_wine_voltaic.Text;
+        desc = Tt.datum_glass_style_drinking_glass_wine_voltaic__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "wine_voltaic";
     }
@@ -4351,8 +4352,8 @@ public partial class datum_glass_style_drinking_glass_telepole : datum_glass_sty
     public datum_glass_style_drinking_glass_telepole()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_telepole);
-        name = "Telepole";
-        desc = "A liquid grounding rod. Recharges ethereals and grants temporary shock resistance.";
+        name = Tt.datum_glass_style_drinking_glass_telepole.Text;
+        desc = Tt.datum_glass_style_drinking_glass_telepole__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "telepole";
     }
@@ -4366,8 +4367,8 @@ public partial class datum_glass_style_drinking_glass_pod_tesla : datum_glass_st
     public datum_glass_style_drinking_glass_pod_tesla()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_pod_tesla);
-        name = "Pod Tesla";
-        desc = "Ride the lightning! Recharges ethereals, suppresses phobias, and grants strong temporary shock resistance.";
+        name = Tt.datum_glass_style_drinking_glass_pod_tesla.Text;
+        desc = Tt.datum_glass_style_drinking_glass_pod_tesla__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "pod_tesla";
     }
@@ -4381,8 +4382,8 @@ public partial class datum_glass_style_drinking_glass_yuyakita : datum_glass_sty
     public datum_glass_style_drinking_glass_yuyakita()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_yuyakita);
-        name = "Yūyakita";
-        desc = "And I looked, and behold a pale horse: and his name that sat on him was Death, and Hell followed with him.";
+        name = Tt.datum_glass_style_drinking_glass_yuyakita.Text;
+        desc = Tt.datum_glass_style_drinking_glass_yuyakita__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "yuyakita";
     }
@@ -4396,8 +4397,8 @@ public partial class datum_glass_style_drinking_glass_saibasan : datum_glass_sty
     public datum_glass_style_drinking_glass_saibasan()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_saibasan);
-        name = "Saibāsan";
-        desc = "A drink made in honour of Cybersun Industries' 600th year of continual business. Officially, you're meant to call this a \"Hong Kong Cooler\" on Nanotrasen stations, but that name sucks.";
+        name = Tt.datum_glass_style_drinking_glass_saibasan.Text;
+        desc = Tt.datum_glass_style_drinking_glass_saibasan__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "saibasan";
     }
@@ -4411,8 +4412,8 @@ public partial class datum_glass_style_drinking_glass_banzai_ti : datum_glass_st
     public datum_glass_style_drinking_glass_banzai_ti()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_banzai_ti);
-        name = "Banzai-Tī";
-        desc = "A drink to last ten-thousand years- better sip slowly then.";
+        name = Tt.datum_glass_style_drinking_glass_banzai_ti.Text;
+        desc = Tt.datum_glass_style_drinking_glass_banzai_ti__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "banzai_ti";
     }
@@ -4426,8 +4427,8 @@ public partial class datum_glass_style_drinking_glass_sanraizusoda : datum_glass
     public datum_glass_style_drinking_glass_sanraizusoda()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sanraizusoda);
-        name = "Sanraizusōda";
-        desc = "A popular children's dessert from Japan, made adult with the addition of booze. Kanpai!";
+        name = Tt.datum_glass_style_drinking_glass_sanraizusoda.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sanraizusoda__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sanraizusoda";
     }
@@ -4441,8 +4442,8 @@ public partial class datum_glass_style_drinking_glass_kumicho : datum_glass_styl
     public datum_glass_style_drinking_glass_kumicho()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_kumicho);
-        name = "Kumichō";
-        desc = "Much like the American Godfather, the Kumichō is sophisticated, strong, and almost certainly tied to illicit activities.";
+        name = Tt.datum_glass_style_drinking_glass_kumicho.Text;
+        desc = Tt.datum_glass_style_drinking_glass_kumicho__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "kumicho";
     }
@@ -4456,8 +4457,8 @@ public partial class datum_glass_style_drinking_glass_red_planet : datum_glass_s
     public datum_glass_style_drinking_glass_red_planet()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_red_planet);
-        name = "Red Planet";
-        desc = "A patriotic drink from Mars, commonly enjoyed on September 15th: the day that peace was declared following the Martian uprising, with the Martian Concession granting Mars proper representation as part of the Terran Federation.";
+        name = Tt.datum_glass_style_drinking_glass_red_planet.Text;
+        desc = Tt.datum_glass_style_drinking_glass_red_planet__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "red_planet";
     }
@@ -4471,8 +4472,8 @@ public partial class datum_glass_style_drinking_glass_amaterasu : datum_glass_st
     public datum_glass_style_drinking_glass_amaterasu()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_amaterasu);
-        name = "Amaterasu";
-        desc = "And so Amaterasu emerged from the Heavenly Rock Cave, and light was restored to the world.";
+        name = Tt.datum_glass_style_drinking_glass_amaterasu.Text;
+        desc = Tt.datum_glass_style_drinking_glass_amaterasu__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "amaterasu";
     }
@@ -4486,8 +4487,8 @@ public partial class datum_glass_style_drinking_glass_nekomimosa : datum_glass_s
     public datum_glass_style_drinking_glass_nekomimosa()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_nekomimosa);
-        name = "Nekomimosa";
-        desc = "A syrupy mess of a cocktail, dedicated to a felinid popstar that took Mars by storm a few years ago.";
+        name = Tt.datum_glass_style_drinking_glass_nekomimosa.Text;
+        desc = Tt.datum_glass_style_drinking_glass_nekomimosa__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "nekomimosa";
     }
@@ -4501,8 +4502,8 @@ public partial class datum_glass_style_drinking_glass_sentai_quencha : datum_gla
     public datum_glass_style_drinking_glass_sentai_quencha()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sentai_quencha);
-        name = "Sentai Quencha";
-        desc = "Tastes like ultimate ninja power. And melon. And citrus. And some other stuff.";
+        name = Tt.datum_glass_style_drinking_glass_sentai_quencha.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sentai_quencha__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sentai_quencha";
     }
@@ -4516,8 +4517,8 @@ public partial class datum_glass_style_drinking_glass_bosozoku : datum_glass_sty
     public datum_glass_style_drinking_glass_bosozoku()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bosozoku);
-        name = "Bōsōzoku";
-        desc = "A refreshing summer drink enjoyed across Mars and beyond. Any resemblance to shandies or radlers is unintentional.";
+        name = Tt.datum_glass_style_drinking_glass_bosozoku.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bosozoku__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bosozoku";
     }
@@ -4531,8 +4532,8 @@ public partial class datum_glass_style_drinking_glass_ersatzche : datum_glass_st
     public datum_glass_style_drinking_glass_ersatzche()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_ersatzche);
-        name = "Ersatzche";
-        desc = "An interesting drink invented in the Blue Room Bar and Grill in New Osaka. It's a tasty take on Mexican tepache, made with a beer base.";
+        name = Tt.datum_glass_style_drinking_glass_ersatzche.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ersatzche__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "ersatzche";
     }
@@ -4546,8 +4547,8 @@ public partial class datum_glass_style_drinking_glass_red_city_am : datum_glass_
     public datum_glass_style_drinking_glass_red_city_am()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_red_city_am);
-        name = "Red City AM";
-        desc = "A popular breakfast drink from New Osaka's bars- for the enterprising day drinker.";
+        name = Tt.datum_glass_style_drinking_glass_red_city_am.Text;
+        desc = Tt.datum_glass_style_drinking_glass_red_city_am__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "red_city_am";
     }
@@ -4561,8 +4562,8 @@ public partial class datum_glass_style_drinking_glass_kings_ransom : datum_glass
     public datum_glass_style_drinking_glass_kings_ransom()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_kings_ransom);
-        name = "King's Ransom";
-        desc = "A weird drink that manages to marry a number of seemingly conflicting flavours into a single harmonious taste.";
+        name = Tt.datum_glass_style_drinking_glass_kings_ransom.Text;
+        desc = Tt.datum_glass_style_drinking_glass_kings_ransom__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "kings_ransom";
     }
@@ -4576,8 +4577,8 @@ public partial class datum_glass_style_drinking_glass_four_bit : datum_glass_sty
     public datum_glass_style_drinking_glass_four_bit()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_four_bit);
-        name = "Four Bit";
-        desc = "Straight out of the pits of a Martian hacking convention.";
+        name = Tt.datum_glass_style_drinking_glass_four_bit.Text;
+        desc = Tt.datum_glass_style_drinking_glass_four_bit__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "four_bit";
     }
@@ -4591,8 +4592,8 @@ public partial class datum_glass_style_drinking_glass_white_hawaiian : datum_gla
     public datum_glass_style_drinking_glass_white_hawaiian()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_white_hawaiian);
-        name = "White Hawaiian";
-        desc = "One of the infinite variations on the White Russian, this drink gets away from the frozen north and into the heat of the ring of fire with a host of toasty coconut flavours.";
+        name = Tt.datum_glass_style_drinking_glass_white_hawaiian.Text;
+        desc = Tt.datum_glass_style_drinking_glass_white_hawaiian__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "white_hawaiian";
     }
@@ -4606,8 +4607,8 @@ public partial class datum_glass_style_drinking_glass_maui_sunrise : datum_glass
     public datum_glass_style_drinking_glass_maui_sunrise()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_maui_sunrise);
-        name = "Maui Sunrise";
-        desc = "Take a sip and be transported to the Aloha state. Metaphorically, of course.";
+        name = Tt.datum_glass_style_drinking_glass_maui_sunrise.Text;
+        desc = Tt.datum_glass_style_drinking_glass_maui_sunrise__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "maui_sunrise";
     }
@@ -4621,8 +4622,8 @@ public partial class datum_glass_style_drinking_glass_imperial_mai_tai : datum_g
     public datum_glass_style_drinking_glass_imperial_mai_tai()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_imperial_mai_tai);
-        name = "Imperial Mai Tai";
-        desc = "I mean, who springs for orgeat these days anyway? Korta nut's the new big thing, baby.";
+        name = Tt.datum_glass_style_drinking_glass_imperial_mai_tai.Text;
+        desc = Tt.datum_glass_style_drinking_glass_imperial_mai_tai__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "imperial_mai_tai";
     }
@@ -4636,8 +4637,8 @@ public partial class datum_glass_style_drinking_glass_konococo_rumtini : datum_g
     public datum_glass_style_drinking_glass_konococo_rumtini()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_konococo_rumtini);
-        name = "Konococo Rumtini";
-        desc = "Considered an acceptable breakfast drink in Little Hawaii.";
+        name = Tt.datum_glass_style_drinking_glass_konococo_rumtini.Text;
+        desc = Tt.datum_glass_style_drinking_glass_konococo_rumtini__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "konococo_rumtini";
     }
@@ -4651,8 +4652,8 @@ public partial class datum_glass_style_drinking_glass_blue_hawaiian : datum_glas
     public datum_glass_style_drinking_glass_blue_hawaiian()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_blue_hawaiian);
-        name = "Blue Hawaiian";
-        desc = "It's a tropical vacation in a glass.";
+        name = Tt.datum_glass_style_drinking_glass_blue_hawaiian.Text;
+        desc = Tt.datum_glass_style_drinking_glass_blue_hawaiian__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "blue_hawaiian";
     }
@@ -4666,8 +4667,8 @@ public partial class datum_glass_style_drinking_glass_boston_sour : datum_glass_
     public datum_glass_style_drinking_glass_boston_sour()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_boston_sour);
-        name = "Boston Sour";
-        desc = "A classic twist upon a whiskey sour that uses an egg white to provide texture and structure. Despite what some say, the egg white is not sterilized by the alcohol of the whiskey, but if the eggs are handled properly it's probably fine...";
+        name = Tt.datum_glass_style_drinking_glass_boston_sour.Text;
+        desc = Tt.datum_glass_style_drinking_glass_boston_sour__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "boston_sour";
     }
@@ -4681,8 +4682,8 @@ public partial class datum_glass_style_drinking_glass_star : datum_glass_style_d
     public datum_glass_style_drinking_glass_star()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_star);
-        name = "Star";
-        desc = "This cocktail takes rustic applejack and refines it with sweet vermouth. As comfortable out in the orchard as it is within the estate.";
+        name = Tt.datum_glass_style_drinking_glass_star.Text;
+        desc = Tt.datum_glass_style_drinking_glass_star__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "star";
     }
@@ -4696,8 +4697,8 @@ public partial class datum_glass_style_drinking_glass_old_fashioned : datum_glas
     public datum_glass_style_drinking_glass_old_fashioned()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_old_fashioned);
-        name = "Old Fashioned";
-        desc = "The original Cocktail... With some added anachronisms.";
+        name = Tt.datum_glass_style_drinking_glass_old_fashioned.Text;
+        desc = Tt.datum_glass_style_drinking_glass_old_fashioned__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "old_fashioned";
     }
@@ -4711,8 +4712,8 @@ public partial class datum_glass_style_drinking_glass_sazerac : datum_glass_styl
     public datum_glass_style_drinking_glass_sazerac()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sazerac);
-        name = "Sazerac";
-        desc = "A classic cocktail from New Orleans, this drink uses creole style bitters and an absinthe rinse of the serving glass to impart a delightful anise scent.";
+        name = Tt.datum_glass_style_drinking_glass_sazerac.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sazerac__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sazerac";
     }
@@ -4726,8 +4727,8 @@ public partial class datum_glass_style_drinking_glass_amaretto_sour : datum_glas
     public datum_glass_style_drinking_glass_amaretto_sour()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_amaretto_sour);
-        name = "Amaretto Sour";
-        desc = "This sweet play on the sour formula has gained popularity among tizirian audiences due to it's nutty-eggy nature. It's still perfectly suited to most anyone's palette, as long as they're not vegan.";
+        name = Tt.datum_glass_style_drinking_glass_amaretto_sour.Text;
+        desc = Tt.datum_glass_style_drinking_glass_amaretto_sour__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "amaretto_sour";
     }
@@ -4741,8 +4742,8 @@ public partial class datum_glass_style_drinking_glass_ramos_gin_fizz : datum_gla
     public datum_glass_style_drinking_glass_ramos_gin_fizz()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_ramos_gin_fizz);
-        name = "Ramos Gin Fizz";
-        desc = "This cocktail commits the heresy of combining citrus and cream, but with proper technique avoids curdling and creates a beautifully textural head of foam. Famously delicious, famously innovative, famously annoying to make.";
+        name = Tt.datum_glass_style_drinking_glass_ramos_gin_fizz.Text;
+        desc = Tt.datum_glass_style_drinking_glass_ramos_gin_fizz__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "ramos_gin_fizz";
     }
@@ -4756,8 +4757,8 @@ public partial class datum_glass_style_drinking_glass_french_75 : datum_glass_st
     public datum_glass_style_drinking_glass_french_75()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_french_75);
-        name = "French 75";
-        desc = "Named after a field artillery piece used by french forces in the early 20th century, this classy champagne cocktail has changed many times throughout history, although it's ability to evoke victory has remained constant.";
+        name = Tt.datum_glass_style_drinking_glass_french_75.Text;
+        desc = Tt.datum_glass_style_drinking_glass_french_75__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "french_75";
     }
@@ -4771,8 +4772,8 @@ public partial class datum_glass_style_drinking_glass_sangria : datum_glass_styl
     public datum_glass_style_drinking_glass_sangria()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sangria);
-        name = "Sangria";
-        desc = "A wine punch for hot summer days. No bloodletting is involved in it's creation, one hopes.";
+        name = Tt.datum_glass_style_drinking_glass_sangria.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sangria__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sangria";
     }
@@ -4786,8 +4787,8 @@ public partial class datum_glass_style_drinking_glass_suffering_bastard : datum_
     public datum_glass_style_drinking_glass_suffering_bastard()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_suffering_bastard);
-        name = "Suffering Bastard";
-        desc = "Originally meant as a hangover cure for soldiers away from home, then later adapted into tiki aesthetics, this drink has an uncanny ability to cure headaches and settle stomachs.";
+        name = Tt.datum_glass_style_drinking_glass_suffering_bastard.Text;
+        desc = Tt.datum_glass_style_drinking_glass_suffering_bastard__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "suffering_bastard";
     }
@@ -4801,8 +4802,8 @@ public partial class datum_glass_style_drinking_glass_blue_blazer : datum_glass_
     public datum_glass_style_drinking_glass_blue_blazer()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_blue_blazer);
-        name = "Blue Blazer";
-        desc = "A visually stunning drink created by one of the fathers of cocktail bartending, made by tossing flaming whiskey between two glasses. Not to be served if it's above fifty degrees farenheit outside, although that's not much of a concern on a space station.";
+        name = Tt.datum_glass_style_drinking_glass_blue_blazer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_blue_blazer__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "blue_blazer";
     }
@@ -4816,8 +4817,8 @@ public partial class datum_glass_style_drinking_glass_hot_toddy : datum_glass_st
     public datum_glass_style_drinking_glass_hot_toddy()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_hot_toddy);
-        name = "Hot Toddy";
-        desc = "Transports you away from the cold of whatever sub-zero hellhole you're in, if only for a moment.";
+        name = Tt.datum_glass_style_drinking_glass_hot_toddy.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hot_toddy__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "hot_toddy";
     }
@@ -4831,8 +4832,8 @@ public partial class datum_glass_style_drinking_glass_tizirian_sour : datum_glas
     public datum_glass_style_drinking_glass_tizirian_sour()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_tizirian_sour);
-        name = "Tizirian Sour";
-        desc = "From Trinidad to Tobago to Tiziria, it's quite rare to find a cocktail that uses bitters as a base spirit like this.";
+        name = Tt.datum_glass_style_drinking_glass_tizirian_sour.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tizirian_sour__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "tizirian_sour";
     }
@@ -4846,8 +4847,8 @@ public partial class datum_glass_style_drinking_glass_daiquiri : datum_glass_sty
     public datum_glass_style_drinking_glass_daiquiri()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_daiquiri);
-        name = "Daiquiri";
-        desc = "Pure, simple, natural. A cuban classic.";
+        name = Tt.datum_glass_style_drinking_glass_daiquiri.Text;
+        desc = Tt.datum_glass_style_drinking_glass_daiquiri__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "daiquiri";
     }
@@ -4861,8 +4862,8 @@ public partial class datum_glass_style_drinking_glass_flip_cocktail : datum_glas
     public datum_glass_style_drinking_glass_flip_cocktail()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_flip_cocktail);
-        name = "Flip Cocktail";
-        desc = "No red-hot iron poker included, unfortunately.";
+        name = Tt.datum_glass_style_drinking_glass_flip_cocktail.Text;
+        desc = Tt.datum_glass_style_drinking_glass_flip_cocktail__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "flip_cocktail";
     }
@@ -4876,8 +4877,8 @@ public partial class datum_glass_style_drinking_glass_bartenders_handshake : dat
     public datum_glass_style_drinking_glass_bartenders_handshake()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bartenders_handshake);
-        name = "Bartender's Handshake";
-        desc = "Truly, a drink only its mother (or father) could love.";
+        name = Tt.datum_glass_style_drinking_glass_bartenders_handshake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bartenders_handshake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bartenders_handshake";
     }
@@ -4891,8 +4892,8 @@ public partial class datum_glass_style_drinking_glass_brandy_crusta : datum_glas
     public datum_glass_style_drinking_glass_brandy_crusta()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_brandy_crusta);
-        name = "Brandy Crusta";
-        desc = "The encrusted rim of this drink reminds you of a saccharine snow… or just a sugary margarita.";
+        name = Tt.datum_glass_style_drinking_glass_brandy_crusta.Text;
+        desc = Tt.datum_glass_style_drinking_glass_brandy_crusta__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "brandy_crusta";
     }
@@ -4906,8 +4907,8 @@ public partial class datum_glass_style_drinking_glass_casino : datum_glass_style
     public datum_glass_style_drinking_glass_casino()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_casino);
-        name = "Casino";
-        desc = "For when you want to feel classy while you blow your salary on slots.";
+        name = Tt.datum_glass_style_drinking_glass_casino.Text;
+        desc = Tt.datum_glass_style_drinking_glass_casino__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "casino";
     }
@@ -4921,8 +4922,8 @@ public partial class datum_glass_style_drinking_glass_garibaldi : datum_glass_st
     public datum_glass_style_drinking_glass_garibaldi()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_garibaldi);
-        name = "Garibaldi";
-        desc = "A drink for unifiers and revolutionaries.";
+        name = Tt.datum_glass_style_drinking_glass_garibaldi.Text;
+        desc = Tt.datum_glass_style_drinking_glass_garibaldi__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "garibaldi";
     }
@@ -4936,8 +4937,8 @@ public partial class datum_glass_style_drinking_glass_improved_whiskey : datum_g
     public datum_glass_style_drinking_glass_improved_whiskey()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_improved_whiskey);
-        name = "Improved Whiskey Cocktail";
-        desc = "A descendent of the old fashioned, which also predates the Old Fashioned by about a decade. A student of cocktail histories can resolve this paradox.";
+        name = Tt.datum_glass_style_drinking_glass_improved_whiskey.Text;
+        desc = Tt.datum_glass_style_drinking_glass_improved_whiskey__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "improved_whiskey";
     }
@@ -4951,8 +4952,8 @@ public partial class datum_glass_style_drinking_glass_jungle_bird : datum_glass_
     public datum_glass_style_drinking_glass_jungle_bird()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_jungle_bird);
-        name = "Jungle Bird";
-        desc = "SQUAWK! No drunks in the engine room! SQUAWK!";
+        name = Tt.datum_glass_style_drinking_glass_jungle_bird.Text;
+        desc = Tt.datum_glass_style_drinking_glass_jungle_bird__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "jungle_bird";
     }
@@ -4966,8 +4967,8 @@ public partial class datum_glass_style_drinking_glass_last_word : datum_glass_st
     public datum_glass_style_drinking_glass_last_word()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_last_word);
-        name = "Last Word";
-        desc = "It speaks for itself.";
+        name = Tt.datum_glass_style_drinking_glass_last_word.Text;
+        desc = Tt.datum_glass_style_drinking_glass_last_word__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "last_word";
     }
@@ -4981,8 +4982,8 @@ public partial class datum_glass_style_drinking_glass_mary_pickford : datum_glas
     public datum_glass_style_drinking_glass_mary_pickford()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_mary_pickford);
-        name = "Mary Pickford";
-        desc = "May just leave you feeling a tad coquettish.";
+        name = Tt.datum_glass_style_drinking_glass_mary_pickford.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mary_pickford__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "mary_pickford";
     }
@@ -4996,8 +4997,8 @@ public partial class datum_glass_style_drinking_glass_negroni : datum_glass_styl
     public datum_glass_style_drinking_glass_negroni()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_negroni);
-        name = "Negroni";
-        desc = "Hail to the crimson count.";
+        name = Tt.datum_glass_style_drinking_glass_negroni.Text;
+        desc = Tt.datum_glass_style_drinking_glass_negroni__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "negroni";
     }
@@ -5011,8 +5012,8 @@ public partial class datum_glass_style_drinking_glass_nuclear_daiquiri : datum_g
     public datum_glass_style_drinking_glass_nuclear_daiquiri()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_nuclear_daiquiri);
-        name = "Nuclear daiquiri";
-        desc = "A funk bomb in a glass.";
+        name = Tt.datum_glass_style_drinking_glass_nuclear_daiquiri.Text;
+        desc = Tt.datum_glass_style_drinking_glass_nuclear_daiquiri__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "nuclear_daiquiri";
     }
@@ -5026,8 +5027,8 @@ public partial class datum_glass_style_drinking_glass_nuclear_daiquiri_thermo : 
     public datum_glass_style_drinking_glass_nuclear_daiquiri_thermo()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_nuclear_daiquiri_thermo);
-        name = "Thermonuclear Daiquiri";
-        desc = "You seem to hear an erratic ticking noise when you look at this drink.";
+        name = Tt.datum_glass_style_drinking_glass_nuclear_daiquiri_thermo.Text;
+        desc = Tt.datum_glass_style_drinking_glass_nuclear_daiquiri_thermo__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "nuclear_daiquiri_thermo";
     }
@@ -5041,8 +5042,8 @@ public partial class datum_glass_style_drinking_glass_poets_dream : datum_glass_
     public datum_glass_style_drinking_glass_poets_dream()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_poets_dream);
-        name = "Poet's Dream";
-        desc = "'Those which dwell beyond the veil have little time for poetry,' it is said, 'but they have a tremendous amount of time for poets.' Or was it 'have the most tremendous time with poets?'";
+        name = Tt.datum_glass_style_drinking_glass_poets_dream.Text;
+        desc = Tt.datum_glass_style_drinking_glass_poets_dream__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "poets_dream";
     }
@@ -5056,8 +5057,8 @@ public partial class datum_glass_style_drinking_glass_pousse_cafe : datum_glass_
     public datum_glass_style_drinking_glass_pousse_cafe()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_pousse_cafe);
-        name = "Pousse Cafe";
-        desc = "If a bartender serves you this without you ordering it, they probably want to impress you. If you ordered it yourself, they probably want to put your head on a pike.";
+        name = Tt.datum_glass_style_drinking_glass_pousse_cafe.Text;
+        desc = Tt.datum_glass_style_drinking_glass_pousse_cafe__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "pousse_cafe";
     }
@@ -5071,8 +5072,8 @@ public partial class datum_glass_style_drinking_glass_spritz : datum_glass_style
     public datum_glass_style_drinking_glass_spritz()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_spritz);
-        name = "Spritz";
-        desc = "Perhaps the best way to start a night out on the town.";
+        name = Tt.datum_glass_style_drinking_glass_spritz.Text;
+        desc = Tt.datum_glass_style_drinking_glass_spritz__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "spritz";
     }
@@ -5086,8 +5087,8 @@ public partial class datum_glass_style_drinking_glass_vieux_carre : datum_glass_
     public datum_glass_style_drinking_glass_vieux_carre()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_vieux_carre);
-        name = "Vieux Carré";
-        desc = "Laissez les bons temps rouler!";
+        name = Tt.datum_glass_style_drinking_glass_vieux_carre.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vieux_carre__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "vieux_carre";
     }
@@ -5101,8 +5102,8 @@ public partial class datum_glass_style_drinking_glass_mouthwash_strong : datum_g
     public datum_glass_style_drinking_glass_mouthwash_strong()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_mouthwash_strong);
-        name = "Strong Mouthwash";
-        desc = "A bottle of strong mouthwash, with increased alcohol content. The label proudly proclaims 'Kills 99.9% of all germs'. Another, smaller label reads 'Take responsibility for your hygiene'.";
+        name = Tt.datum_glass_style_drinking_glass_mouthwash_strong.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mouthwash_strong__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "mouthwash_strong";
     }
@@ -5116,8 +5117,8 @@ public partial class datum_glass_style_drinking_glass_sea_lantern : datum_glass_
     public datum_glass_style_drinking_glass_sea_lantern()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_sea_lantern);
-        name = "Sea Lantern";
-        desc = "A layered cocktail of fonarstolbe and strawberry shake composed to roughly mimic a sea lantern, as seen in history books. Advancement in sonar technology and sensors made these buildings long absolote.";
+        name = Tt.datum_glass_style_drinking_glass_sea_lantern.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sea_lantern__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "sea_lantern";
     }
@@ -5131,8 +5132,8 @@ public partial class datum_glass_style_drinking_glass_icegrave : datum_glass_sty
     public datum_glass_style_drinking_glass_icegrave()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_icegrave);
-        name = "Icegrave";
-        desc = "A single big ice cube suspended in liquids mostly unsafe for human consumption. The glass its held in is frosted, its a miracle it hasn't shattered yet.";
+        name = Tt.datum_glass_style_drinking_glass_icegrave.Text;
+        desc = Tt.datum_glass_style_drinking_glass_icegrave__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "icegrave";
     }
@@ -5146,8 +5147,8 @@ public partial class datum_glass_style_drinking_glass_lemonade : datum_glass_sty
     public datum_glass_style_drinking_glass_lemonade()
     {
         required_drink_type = typeof(datum_reagent_consumable_lemonade);
-        name = "pitcher of lemonade";
-        desc = "This drink leaves you feeling nostalgic for some reason.";
+        name = Tt.datum_glass_style_drinking_glass_lemonade.Text;
+        desc = Tt.datum_glass_style_drinking_glass_lemonade__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "lemonpitcher";
     }
@@ -5161,8 +5162,8 @@ public partial class datum_glass_style_drinking_glass_arnold_palmer : datum_glas
     public datum_glass_style_drinking_glass_arnold_palmer()
     {
         required_drink_type = typeof(datum_reagent_consumable_tea_arnold_palmer);
-        name = "Arnold Palmer";
-        desc = "You feel like taking a few golf swings after a few swigs of this.";
+        name = Tt.datum_glass_style_drinking_glass_arnold_palmer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_arnold_palmer__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "arnold_palmer";
     }
@@ -5176,8 +5177,8 @@ public partial class datum_glass_style_drinking_glass_roy_rogers : datum_glass_s
     public datum_glass_style_drinking_glass_roy_rogers()
     {
         required_drink_type = typeof(datum_reagent_consumable_roy_rogers);
-        name = "Roy Rogers";
-        desc = "90% sugar in a glass.";
+        name = Tt.datum_glass_style_drinking_glass_roy_rogers.Text;
+        desc = Tt.datum_glass_style_drinking_glass_roy_rogers__desc.Text;
         icon_state = "royrogers";
     }
 }
@@ -5190,8 +5191,8 @@ public partial class datum_glass_style_drinking_glass_doctor_delight : datum_gla
     public datum_glass_style_drinking_glass_doctor_delight()
     {
         required_drink_type = typeof(datum_reagent_consumable_doctor_delight);
-        name = "Doctor's Delight";
-        desc = "The space doctor's favorite. Guaranteed to restore bodily injury; side effects include cravings and hunger.";
+        name = Tt.datum_glass_style_drinking_glass_doctor_delight.Text;
+        desc = Tt.datum_glass_style_drinking_glass_doctor_delight__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "doctorsdelightglass";
     }
@@ -5205,8 +5206,8 @@ public partial class datum_glass_style_drinking_glass_cinderella : datum_glass_s
     public datum_glass_style_drinking_glass_cinderella()
     {
         required_drink_type = typeof(datum_reagent_consumable_cinderella);
-        name = "Cinderella";
-        desc = "There is not a single drop of alcohol in this thing.";
+        name = Tt.datum_glass_style_drinking_glass_cinderella.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cinderella__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "cinderella";
     }
@@ -5220,8 +5221,8 @@ public partial class datum_glass_style_drinking_glass_triple_citrus : datum_glas
     public datum_glass_style_drinking_glass_triple_citrus()
     {
         required_drink_type = typeof(datum_reagent_consumable_triple_citrus);
-        name = "glass of triple citrus";
-        desc = "A mixture of citrus juices. Tangy, yet smooth.";
+        name = Tt.datum_glass_style_drinking_glass_triple_citrus.Text;
+        desc = Tt.datum_glass_style_drinking_glass_triple_citrus__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "triplecitrus";
     }
@@ -5235,8 +5236,8 @@ public partial class datum_glass_style_drinking_glass_shirley_temple : datum_gla
     public datum_glass_style_drinking_glass_shirley_temple()
     {
         required_drink_type = typeof(datum_reagent_consumable_shirley_temple);
-        name = "Shirley Temple";
-        desc = "Ginger ale with processed grenadine. ";
+        name = Tt.datum_glass_style_drinking_glass_shirley_temple.Text;
+        desc = Tt.datum_glass_style_drinking_glass_shirley_temple__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "shirleytemple";
     }
@@ -5250,8 +5251,8 @@ public partial class datum_glass_style_drinking_glass_red_queen : datum_glass_st
     public datum_glass_style_drinking_glass_red_queen()
     {
         required_drink_type = typeof(datum_reagent_consumable_red_queen);
-        name = "Red Queen";
-        desc = "DRINK ME.";
+        name = Tt.datum_glass_style_drinking_glass_red_queen.Text;
+        desc = Tt.datum_glass_style_drinking_glass_red_queen__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "red_queen";
     }
@@ -5265,8 +5266,8 @@ public partial class datum_glass_style_drinking_glass_agua_fresca : datum_glass_
     public datum_glass_style_drinking_glass_agua_fresca()
     {
         required_drink_type = typeof(datum_reagent_consumable_agua_fresca);
-        name = "Agua Fresca";
-        desc = "90% water, but still refreshing.";
+        name = Tt.datum_glass_style_drinking_glass_agua_fresca.Text;
+        desc = Tt.datum_glass_style_drinking_glass_agua_fresca__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "aguafresca";
     }
@@ -5280,8 +5281,8 @@ public partial class datum_glass_style_drinking_glass_cucumberlemonade : datum_g
     public datum_glass_style_drinking_glass_cucumberlemonade()
     {
         required_drink_type = typeof(datum_reagent_consumable_cucumberlemonade);
-        name = "cucumber lemonade";
-        desc = "The smell of cucumber from lemonade, I'm sure I won't get poisoned.";
+        name = Tt.datum_glass_style_drinking_glass_cucumberlemonade.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cucumberlemonade__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "cucumber_lemonade";
     }
@@ -5295,8 +5296,8 @@ public partial class datum_glass_style_drinking_glass_mississippi_queen : datum_
     public datum_glass_style_drinking_glass_mississippi_queen()
     {
         required_drink_type = typeof(datum_reagent_consumable_mississippi_queen);
-        name = "Mississippi Queen";
-        desc = "Mullets and cut-up jorts not included.";
+        name = Tt.datum_glass_style_drinking_glass_mississippi_queen.Text;
+        desc = Tt.datum_glass_style_drinking_glass_mississippi_queen__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "mississippiglass";
     }
@@ -5310,8 +5311,8 @@ public partial class datum_glass_style_drinking_glass_bitters_soda : datum_glass
     public datum_glass_style_drinking_glass_bitters_soda()
     {
         required_drink_type = typeof(datum_reagent_consumable_ethanol_bitters_soda);
-        name = "Bitters and Soda";
-        desc = "A milder, dryer alternative to ginger beer for the task of settling rumbling tummies. Technically contains alcohol, but in low enough concentrations that children or the pregnant can enjoy without worrying.";
+        name = Tt.datum_glass_style_drinking_glass_bitters_soda.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bitters_soda__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "bitters_soda";
     }
@@ -5325,8 +5326,8 @@ public partial class datum_glass_style_drinking_glass_cherryshake : datum_glass_
     public datum_glass_style_drinking_glass_cherryshake()
     {
         required_drink_type = typeof(datum_reagent_consumable_cherryshake);
-        name = "cherry shake";
-        desc = "A cherry flavored milkshake.";
+        name = Tt.datum_glass_style_drinking_glass_cherryshake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cherryshake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "cherryshake";
     }
@@ -5340,8 +5341,8 @@ public partial class datum_glass_style_drinking_glass_bluecherryshake : datum_gl
     public datum_glass_style_drinking_glass_bluecherryshake()
     {
         required_drink_type = typeof(datum_reagent_consumable_bluecherryshake);
-        name = "blue cherry shake";
-        desc = "An exotic blue milkshake.";
+        name = Tt.datum_glass_style_drinking_glass_bluecherryshake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bluecherryshake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "bluecherryshake";
     }
@@ -5355,8 +5356,8 @@ public partial class datum_glass_style_drinking_glass_vanillashake : datum_glass
     public datum_glass_style_drinking_glass_vanillashake()
     {
         required_drink_type = typeof(datum_reagent_consumable_vanillashake);
-        name = "vanilla shake";
-        desc = "A vanilla flavored milkshake.";
+        name = Tt.datum_glass_style_drinking_glass_vanillashake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vanillashake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "vanillashake";
     }
@@ -5370,8 +5371,8 @@ public partial class datum_glass_style_drinking_glass_caramelshake : datum_glass
     public datum_glass_style_drinking_glass_caramelshake()
     {
         required_drink_type = typeof(datum_reagent_consumable_caramelshake);
-        name = "caramel shake";
-        desc = "A caramel flavored milkshake.";
+        name = Tt.datum_glass_style_drinking_glass_caramelshake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_caramelshake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "caramelshake";
     }
@@ -5385,8 +5386,8 @@ public partial class datum_glass_style_drinking_glass_choccyshake : datum_glass_
     public datum_glass_style_drinking_glass_choccyshake()
     {
         required_drink_type = typeof(datum_reagent_consumable_choccyshake);
-        name = "chocolate shake";
-        desc = "A chocolate flavored milkshake.";
+        name = Tt.datum_glass_style_drinking_glass_choccyshake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_choccyshake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "choccyshake";
     }
@@ -5400,8 +5401,8 @@ public partial class datum_glass_style_drinking_glass_strawberryshake : datum_gl
     public datum_glass_style_drinking_glass_strawberryshake()
     {
         required_drink_type = typeof(datum_reagent_consumable_strawberryshake);
-        name = "strawberry shake";
-        desc = "A strawberry flavored milkshake.";
+        name = Tt.datum_glass_style_drinking_glass_strawberryshake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_strawberryshake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "strawberryshake";
     }
@@ -5415,8 +5416,8 @@ public partial class datum_glass_style_drinking_glass_bananashake : datum_glass_
     public datum_glass_style_drinking_glass_bananashake()
     {
         required_drink_type = typeof(datum_reagent_consumable_bananashake);
-        name = "banana shake";
-        desc = "A banana flavored milkshake.";
+        name = Tt.datum_glass_style_drinking_glass_bananashake.Text;
+        desc = Tt.datum_glass_style_drinking_glass_bananashake__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "bananashake";
     }
@@ -5430,8 +5431,8 @@ public partial class datum_glass_style_drinking_glass_gibbfloats : datum_glass_s
     public datum_glass_style_drinking_glass_gibbfloats()
     {
         required_drink_type = typeof(datum_reagent_consumable_gibbfloats);
-        name = "Gibbfloat";
-        desc = "Dr. Gibb with ice cream on top.";
+        name = Tt.datum_glass_style_drinking_glass_gibbfloats.Text;
+        desc = Tt.datum_glass_style_drinking_glass_gibbfloats__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "gibbfloats";
     }
@@ -5445,8 +5446,8 @@ public partial class datum_glass_style_drinking_glass_strawberry_banana : datum_
     public datum_glass_style_drinking_glass_strawberry_banana()
     {
         required_drink_type = typeof(datum_reagent_consumable_strawberry_banana);
-        name = "strawberry banana smoothie";
-        desc = "A classic drink which countless souls have bonded over...";
+        name = Tt.datum_glass_style_drinking_glass_strawberry_banana.Text;
+        desc = Tt.datum_glass_style_drinking_glass_strawberry_banana__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "strawberry_banana";
     }
@@ -5460,8 +5461,8 @@ public partial class datum_glass_style_drinking_glass_berry_blast : datum_glass_
     public datum_glass_style_drinking_glass_berry_blast()
     {
         required_drink_type = typeof(datum_reagent_consumable_berry_blast);
-        name = "berry blast smoothie";
-        desc = "A classic drink, freshly made with hand picked berries. Or, maybe not.";
+        name = Tt.datum_glass_style_drinking_glass_berry_blast.Text;
+        desc = Tt.datum_glass_style_drinking_glass_berry_blast__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "berry_blast";
     }
@@ -5475,8 +5476,8 @@ public partial class datum_glass_style_drinking_glass_funky_monkey : datum_glass
     public datum_glass_style_drinking_glass_funky_monkey()
     {
         required_drink_type = typeof(datum_reagent_consumable_funky_monkey);
-        name = "funky monkey smoothie";
-        desc = "A classic drink made with chocolate and banana. No monkeys were harmed, officially.";
+        name = Tt.datum_glass_style_drinking_glass_funky_monkey.Text;
+        desc = Tt.datum_glass_style_drinking_glass_funky_monkey__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "funky_monkey";
     }
@@ -5490,8 +5491,8 @@ public partial class datum_glass_style_drinking_glass_green_giant : datum_glass_
     public datum_glass_style_drinking_glass_green_giant()
     {
         required_drink_type = typeof(datum_reagent_consumable_green_giant);
-        name = "green giant smoothie";
-        desc = "A classic drink, if you enjoy juiced wheatgrass and chia seeds.";
+        name = Tt.datum_glass_style_drinking_glass_green_giant.Text;
+        desc = Tt.datum_glass_style_drinking_glass_green_giant__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "green_giant";
     }
@@ -5505,8 +5506,8 @@ public partial class datum_glass_style_drinking_glass_melon_baller : datum_glass
     public datum_glass_style_drinking_glass_melon_baller()
     {
         required_drink_type = typeof(datum_reagent_consumable_melon_baller);
-        name = "melon baller smoothie";
-        desc = "A wonderfully fresh melon smoothie. Guaranteed to brighten your day.";
+        name = Tt.datum_glass_style_drinking_glass_melon_baller.Text;
+        desc = Tt.datum_glass_style_drinking_glass_melon_baller__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "melon_baller";
     }
@@ -5520,8 +5521,8 @@ public partial class datum_glass_style_drinking_glass_vanilla_dream : datum_glas
     public datum_glass_style_drinking_glass_vanilla_dream()
     {
         required_drink_type = typeof(datum_reagent_consumable_vanilla_dream);
-        name = "vanilla dream smoothie";
-        desc = "A classic drink made with vanilla and fresh cream.";
+        name = Tt.datum_glass_style_drinking_glass_vanilla_dream.Text;
+        desc = Tt.datum_glass_style_drinking_glass_vanilla_dream__desc.Text;
         icon = Dm.resource("icons/obj/drinks/shakes.dmi");
         icon_state = "vanilla_dream";
     }
@@ -5535,8 +5536,8 @@ public partial class datum_glass_style_drinking_glass_space_cola : datum_glass_s
     public datum_glass_style_drinking_glass_space_cola()
     {
         required_drink_type = typeof(datum_reagent_consumable_space_cola);
-        name = "glass of Space Cola";
-        desc = "A glass of refreshing Space Cola.";
+        name = Tt.datum_glass_style_drinking_glass_space_cola.Text;
+        desc = Tt.datum_glass_style_drinking_glass_space_cola__desc.Text;
         icon_state = "spacecola";
     }
 }
@@ -5549,8 +5550,8 @@ public partial class datum_glass_style_drinking_glass_nuka_cola : datum_glass_st
     public datum_glass_style_drinking_glass_nuka_cola()
     {
         required_drink_type = typeof(datum_reagent_consumable_nuka_cola);
-        name = "glass of Nuka Cola";
-        desc = "Don't cry, Don't raise your eye, It's only nuclear wasteland.";
+        name = Tt.datum_glass_style_drinking_glass_nuka_cola.Text;
+        desc = Tt.datum_glass_style_drinking_glass_nuka_cola__desc.Text;
         icon = Dm.resource("icons/obj/drinks/soda.dmi");
         icon_state = "nuka_colaglass";
     }
@@ -5564,8 +5565,8 @@ public partial class datum_glass_style_drinking_glass_rootbeer : datum_glass_sty
     public datum_glass_style_drinking_glass_rootbeer()
     {
         required_drink_type = typeof(datum_reagent_consumable_rootbeer);
-        name = "glass of root beer";
-        desc = "A glass of highly potent, incredibly sugary root beer.";
+        name = Tt.datum_glass_style_drinking_glass_rootbeer.Text;
+        desc = Tt.datum_glass_style_drinking_glass_rootbeer__desc.Text;
         icon_state = "spacecola";
     }
 }
@@ -5578,8 +5579,8 @@ public partial class datum_glass_style_drinking_glass_grey_bull : datum_glass_st
     public datum_glass_style_drinking_glass_grey_bull()
     {
         required_drink_type = typeof(datum_reagent_consumable_grey_bull);
-        name = "glass of Grey Bull";
-        desc = "Surprisingly it isn't grey.";
+        name = Tt.datum_glass_style_drinking_glass_grey_bull.Text;
+        desc = Tt.datum_glass_style_drinking_glass_grey_bull__desc.Text;
         icon_state = "grey_bull_glass";
     }
 }
@@ -5592,8 +5593,8 @@ public partial class datum_glass_style_drinking_glass_spacemountainwind : datum_
     public datum_glass_style_drinking_glass_spacemountainwind()
     {
         required_drink_type = typeof(datum_reagent_consumable_spacemountainwind);
-        name = "glass of Space Mountain Wind";
-        desc = "Space Mountain Wind. As you know, there are no mountains in space, only wind.";
+        name = Tt.datum_glass_style_drinking_glass_spacemountainwind.Text;
+        desc = Tt.datum_glass_style_drinking_glass_spacemountainwind__desc.Text;
         icon_state = "Space_mountain_wind_glass";
     }
 }
@@ -5606,8 +5607,8 @@ public partial class datum_glass_style_drinking_glass_dr_gibb : datum_glass_styl
     public datum_glass_style_drinking_glass_dr_gibb()
     {
         required_drink_type = typeof(datum_reagent_consumable_dr_gibb);
-        name = "glass of Dr. Gibb";
-        desc = "Dr. Gibb. Not as dangerous as the container_name might imply.";
+        name = Tt.datum_glass_style_drinking_glass_dr_gibb.Text;
+        desc = Tt.datum_glass_style_drinking_glass_dr_gibb__desc.Text;
         icon_state = "dr_gibb_glass";
     }
 }
@@ -5620,8 +5621,8 @@ public partial class datum_glass_style_drinking_glass_space_up : datum_glass_sty
     public datum_glass_style_drinking_glass_space_up()
     {
         required_drink_type = typeof(datum_reagent_consumable_space_up);
-        name = "glass of Space-Up";
-        desc = "Space-up. It helps you keep your cool.";
+        name = Tt.datum_glass_style_drinking_glass_space_up.Text;
+        desc = Tt.datum_glass_style_drinking_glass_space_up__desc.Text;
         icon_state = "space-up_glass";
     }
 }
@@ -5634,8 +5635,8 @@ public partial class datum_glass_style_drinking_glass_lemon_lime : datum_glass_s
     public datum_glass_style_drinking_glass_lemon_lime()
     {
         required_drink_type = typeof(datum_reagent_consumable_lemon_lime);
-        name = "glass of lemon-lime";
-        desc = "You're pretty certain a real fruit has never actually touched this.";
+        name = Tt.datum_glass_style_drinking_glass_lemon_lime.Text;
+        desc = Tt.datum_glass_style_drinking_glass_lemon_lime__desc.Text;
         icon_state = "lemonlime";
     }
 }
@@ -5648,8 +5649,8 @@ public partial class datum_glass_style_drinking_glass_pwr_game : datum_glass_sty
     public datum_glass_style_drinking_glass_pwr_game()
     {
         required_drink_type = typeof(datum_reagent_consumable_pwr_game);
-        name = "glass of Pwr Game";
-        desc = "Goes well with a Vlad's salad.";
+        name = Tt.datum_glass_style_drinking_glass_pwr_game.Text;
+        desc = Tt.datum_glass_style_drinking_glass_pwr_game__desc.Text;
         icon_state = "pwrgame";
     }
 }
@@ -5662,8 +5663,8 @@ public partial class datum_glass_style_drinking_glass_shamblers : datum_glass_st
     public datum_glass_style_drinking_glass_shamblers()
     {
         required_drink_type = typeof(datum_reagent_consumable_shamblers);
-        name = "glass of Shambler's juice";
-        desc = "Mmm mm, shambly.";
+        name = Tt.datum_glass_style_drinking_glass_shamblers.Text;
+        desc = Tt.datum_glass_style_drinking_glass_shamblers__desc.Text;
         icon_state = "shamblerjuice";
     }
 }
@@ -5676,8 +5677,8 @@ public partial class datum_glass_style_drinking_glass_sodawater : datum_glass_st
     public datum_glass_style_drinking_glass_sodawater()
     {
         required_drink_type = typeof(datum_reagent_consumable_sodawater);
-        name = "glass of soda water";
-        desc = "Soda water. Why not make a scotch and soda?";
+        name = Tt.datum_glass_style_drinking_glass_sodawater.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sodawater__desc.Text;
         icon_state = "glass_clearcarb";
     }
 }
@@ -5690,8 +5691,8 @@ public partial class datum_glass_style_drinking_glass_tonic : datum_glass_style_
     public datum_glass_style_drinking_glass_tonic()
     {
         required_drink_type = typeof(datum_reagent_consumable_tonic);
-        name = "glass of tonic water";
-        desc = "Quinine tastes funny, but at least it'll keep that Space Malaria away.";
+        name = Tt.datum_glass_style_drinking_glass_tonic.Text;
+        desc = Tt.datum_glass_style_drinking_glass_tonic__desc.Text;
         icon_state = "glass_clearcarb";
     }
 }
@@ -5704,8 +5705,8 @@ public partial class datum_glass_style_drinking_glass_monkey_energy : datum_glas
     public datum_glass_style_drinking_glass_monkey_energy()
     {
         required_drink_type = typeof(datum_reagent_consumable_monkey_energy);
-        name = "glass of Monkey Energy";
-        desc = "You can unleash the ape, but without the pop of the can?";
+        name = Tt.datum_glass_style_drinking_glass_monkey_energy.Text;
+        desc = Tt.datum_glass_style_drinking_glass_monkey_energy__desc.Text;
         icon_state = "monkey_energy_glass";
     }
 }
@@ -5718,7 +5719,7 @@ public partial class datum_glass_style_drinking_glass_grape_soda : datum_glass_s
     public datum_glass_style_drinking_glass_grape_soda()
     {
         required_drink_type = typeof(datum_reagent_consumable_grape_soda);
-        name = "glass of grape juice";
+        name = Tt.datum_glass_style_drinking_glass_grape_soda.Text;
     }
 }
 
@@ -5730,8 +5731,8 @@ public partial class datum_glass_style_drinking_glass_cream_soda : datum_glass_s
     public datum_glass_style_drinking_glass_cream_soda()
     {
         required_drink_type = typeof(datum_reagent_consumable_cream_soda);
-        name = "Cream Soda";
-        desc = "A classic space-American vanilla flavored soft drink.";
+        name = Tt.datum_glass_style_drinking_glass_cream_soda.Text;
+        desc = Tt.datum_glass_style_drinking_glass_cream_soda__desc.Text;
         icon = Dm.resource("icons/obj/drinks/mixed_drinks.dmi");
         icon_state = "cream_soda";
     }
@@ -5745,8 +5746,8 @@ public partial class datum_glass_style_drinking_glass_sol_dry : datum_glass_styl
     public datum_glass_style_drinking_glass_sol_dry()
     {
         required_drink_type = typeof(datum_reagent_consumable_sol_dry);
-        name = "Sol Dry";
-        desc = "A soothing, mellow drink made from ginger.";
+        name = Tt.datum_glass_style_drinking_glass_sol_dry.Text;
+        desc = Tt.datum_glass_style_drinking_glass_sol_dry__desc.Text;
         icon_state = "soldry";
     }
 }
@@ -5759,8 +5760,8 @@ public partial class datum_glass_style_drinking_glass_hakka_mate : datum_glass_s
     public datum_glass_style_drinking_glass_hakka_mate()
     {
         required_drink_type = typeof(datum_reagent_consumable_hakka_mate);
-        name = "glass of Hakka-Mate";
-        desc = "The perfect drink for hacking. Just don't pour it on your computer, that'll only slow you down.";
+        name = Tt.datum_glass_style_drinking_glass_hakka_mate.Text;
+        desc = Tt.datum_glass_style_drinking_glass_hakka_mate__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "hakka_mate";
     }
@@ -5774,8 +5775,8 @@ public partial class datum_glass_style_drinking_glass_melon_soda : datum_glass_s
     public datum_glass_style_drinking_glass_melon_soda()
     {
         required_drink_type = typeof(datum_reagent_consumable_melon_soda);
-        name = "glass of melon soda";
-        desc = "As enjoyed by Japanese children and 30-something Japan enthusiasts.";
+        name = Tt.datum_glass_style_drinking_glass_melon_soda.Text;
+        desc = Tt.datum_glass_style_drinking_glass_melon_soda__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "melon_soda";
     }
@@ -5789,8 +5790,8 @@ public partial class datum_glass_style_drinking_glass_volt_energy : datum_glass_
     public datum_glass_style_drinking_glass_volt_energy()
     {
         required_drink_type = typeof(datum_reagent_consumable_volt_energy);
-        name = "glass of 24-Volt Energy";
-        desc = "It's sharp, it's sour, it's electrifying!";
+        name = Tt.datum_glass_style_drinking_glass_volt_energy.Text;
+        desc = Tt.datum_glass_style_drinking_glass_volt_energy__desc.Text;
         icon = Dm.resource("icons/obj/drinks/drinks.dmi");
         icon_state = "volt_energy";
     }

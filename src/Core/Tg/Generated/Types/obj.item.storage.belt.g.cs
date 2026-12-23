@@ -6,6 +6,7 @@
 // Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Tt = Anomaly.Core.Tg.Texts.types_obj_item_storage_belt;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:2
     public obj_item_storage_belt()
     {
-        name = "not actually a toolbelt";
-        desc = "Can hold various things. This is the base type of /belt, are you sure you should have this?";
+        name = Tt.obj_item_storage_belt.Text;
+        desc = Tt.obj_item_storage_belt__desc.Text;
         icon = Dm.resource("icons/obj/clothing/belts.dmi");
         icon_state = "utility";
         inhand_icon_state = "utility";
@@ -49,8 +50,8 @@ public partial class obj_item_storage_belt_champion
     // tg: code/game/objects/items/storage/belt.dm:337
     public obj_item_storage_belt_champion()
     {
-        name = "championship belt";
-        desc = "Proves to the world that you are the strongest!";
+        name = Tt.obj_item_storage_belt_champion.Text;
+        desc = Tt.obj_item_storage_belt_champion__desc.Text;
         icon_state = "championbelt";
         inhand_icon_state = "championbelt";
         worn_icon_state = "championbelt";
@@ -72,7 +73,7 @@ public partial class obj_item_storage_belt_champion_wrestling : obj_item_storage
     // tg: code/datums/martial/wrestling.dm:487
     public obj_item_storage_belt_champion_wrestling()
     {
-        name = "Wrestling Belt";
+        name = Tt.obj_item_storage_belt_champion_wrestling.Text;
     }
 }
 
@@ -83,8 +84,8 @@ public partial class obj_item_storage_belt_utility : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:37
     public obj_item_storage_belt_utility()
     {
-        name = "toolbelt";
-        desc = "Holds tools.";
+        name = Tt.obj_item_storage_belt_utility.Text;
+        desc = Tt.obj_item_storage_belt_utility__desc.Text;
         icon_state = "utility";
         inhand_icon_state = "utility";
         worn_icon_state = "utility";
@@ -103,8 +104,8 @@ public partial class obj_item_storage_belt_utility_chief
     // tg: code/game/objects/items/storage/belt.dm:49
     public obj_item_storage_belt_utility_chief()
     {
-        name = "chief engineer's toolbelt";
-        desc = "Holds tools, looks snazzy.";
+        name = Tt.obj_item_storage_belt_utility_chief.Text;
+        desc = Tt.obj_item_storage_belt_utility_chief__desc.Text;
         icon_state = "utility_ce";
         inhand_icon_state = "utility_ce";
         worn_icon_state = "utility_ce";
@@ -175,7 +176,7 @@ public partial class obj_item_storage_belt_sheath
     // tg: code/game/objects/items/storage/belt.dm:681
     public obj_item_storage_belt_sheath()
     {
-        desc = "holds like, blades and stuff. You should not be seeing this.";
+        desc = Tt.obj_item_storage_belt_sheath__desc.Text;
         w_class = 4;
         interaction_flags_click = 184;
         action_slots = 16896;
@@ -196,8 +197,8 @@ public partial class obj_item_storage_belt_sheath_sabre
     // tg: code/game/objects/items/storage/belt.dm:913
     public obj_item_storage_belt_sheath_sabre()
     {
-        name = "sabre sheath";
-        desc = "An ornate sheath designed to hold an officer's blade.";
+        name = Tt.obj_item_storage_belt_sheath_sabre.Text;
+        desc = Tt.obj_item_storage_belt_sheath_sabre__desc.Text;
         icon_state = "sheath";
         inhand_icon_state = "sheath";
         worn_icon_state = "sheath";
@@ -213,8 +214,8 @@ public partial class obj_item_storage_belt_sheath_sabre_gunpowered : obj_item_st
     // tg: code/game/objects/items/storage/belt.dm:991
     public obj_item_storage_belt_sheath_sabre_gunpowered()
     {
-        name = "modified sabre sheath";
-        desc = "An imitation of a design made by the infamous Cold Space Wind. Has a trigger mechanism to more forcefully draw the blade.";
+        name = Tt.obj_item_storage_belt_sheath_sabre_gunpowered.Text;
+        desc = Tt.obj_item_storage_belt_sheath_sabre_gunpowered__desc.Text;
         icon_state = "gunsheath";
         stored_blade = null;
     }
@@ -234,8 +235,8 @@ public partial class obj_item_storage_belt_sheath_grass_sabre : obj_item_storage
     // tg: code/game/objects/items/storage/belt.dm:922
     public obj_item_storage_belt_sheath_grass_sabre()
     {
-        name = "sabre sheath";
-        desc = "A simple grass sheath designed to hold a sabre of... some sort. An actual metal one might be too sharp, though...";
+        name = Tt.obj_item_storage_belt_sheath_grass_sabre.Text;
+        desc = Tt.obj_item_storage_belt_sheath_grass_sabre__desc.Text;
         icon_state = "grass_sheath";
         inhand_icon_state = "grass_sheath";
         worn_icon_state = "grass_sheath";
@@ -250,8 +251,8 @@ public partial class obj_item_storage_belt_sheath_grass_sabre_gunpowered : obj_i
     // tg: code/game/objects/items/storage/belt.dm:998
     public obj_item_storage_belt_sheath_grass_sabre_gunpowered()
     {
-        name = "modified sabre sheath";
-        desc = "An imitation of a design grown by the infamous Tiziran Plasma Fire. Has a trigger mechanism to more forcefully draw the blade.";
+        name = Tt.obj_item_storage_belt_sheath_grass_sabre_gunpowered.Text;
+        desc = Tt.obj_item_storage_belt_sheath_grass_sabre_gunpowered__desc.Text;
         icon_state = "grass_gunsheath";
     }
 
@@ -270,8 +271,8 @@ public partial class obj_item_storage_belt_sheath_gladius : obj_item_storage_bel
     // tg: code/game/objects/items/storage/belt.dm:930
     public obj_item_storage_belt_sheath_gladius()
     {
-        name = "gladius scabbard";
-        desc = "A fun-sized sheath for a fun-sized sword.";
+        name = Tt.obj_item_storage_belt_sheath_gladius.Text;
+        desc = Tt.obj_item_storage_belt_sheath_gladius__desc.Text;
         icon_state = "gladius_sheath";
         inhand_icon_state = "gladius_sheath";
         worn_icon_state = "gladius_sheath";
@@ -287,8 +288,8 @@ public partial class obj_item_storage_belt_sheath_katana : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:939
     public obj_item_storage_belt_sheath_katana()
     {
-        name = "katana sheath";
-        desc = "A sheath that houses the nimble katana.";
+        name = Tt.obj_item_storage_belt_sheath_katana.Text;
+        desc = Tt.obj_item_storage_belt_sheath_katana__desc.Text;
         icon_state = "katana_sheath";
         inhand_icon_state = "katana_sheath";
         worn_icon_state = "katana_sheath";
@@ -340,8 +341,8 @@ public partial class obj_item_storage_belt_sheath_ninja : obj_item_storage_belt_
     // tg: code/game/objects/items/storage/belt.dm:960
     public obj_item_storage_belt_sheath_ninja()
     {
-        name = "energy katana sheath";
-        desc = "A high tech katana sheath that allows for quick blade movements.";
+        name = Tt.obj_item_storage_belt_sheath_ninja.Text;
+        desc = Tt.obj_item_storage_belt_sheath_ninja__desc.Text;
         icon_state = "ninja_sheath";
         inhand_icon_state = "ninja_sheath";
         worn_icon_state = "ninja_sheath";
@@ -357,8 +358,8 @@ public partial class obj_item_storage_belt_sheath_hanzo_katana : obj_item_storag
     // tg: code/game/objects/items/storage/belt.dm:969
     public obj_item_storage_belt_sheath_hanzo_katana()
     {
-        name = "hanzo katana sheath";
-        desc = "A normal black sheath meant to house the legendary hanzo steel.";
+        name = Tt.obj_item_storage_belt_sheath_hanzo_katana.Text;
+        desc = Tt.obj_item_storage_belt_sheath_hanzo_katana__desc.Text;
         icon_state = "hanzo_sheath";
         inhand_icon_state = "hanzo_sheath";
         worn_icon_state = "hanzo_sheath";
@@ -386,8 +387,8 @@ public partial class obj_item_storage_belt_medical : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:193
     public obj_item_storage_belt_medical()
     {
-        name = "medical belt";
-        desc = "Can hold various medical equipment.";
+        name = Tt.obj_item_storage_belt_medical.Text;
+        desc = Tt.obj_item_storage_belt_medical__desc.Text;
         icon_state = "medical";
         inhand_icon_state = "medical";
         worn_icon_state = "medical";
@@ -404,7 +405,7 @@ public partial class obj_item_storage_belt_medical_paramedic
     // tg: code/game/objects/items/storage/belt.dm:203
     public obj_item_storage_belt_medical_paramedic()
     {
-        name = "EMT belt";
+        name = Tt.obj_item_storage_belt_medical_paramedic.Text;
         icon_state = "emt";
         inhand_icon_state = "security";
         worn_icon_state = "emt";
@@ -433,8 +434,8 @@ public partial class obj_item_storage_belt_security : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:258
     public obj_item_storage_belt_security()
     {
-        name = "security belt";
-        desc = "Can hold security gear like handcuffs and flashes.";
+        name = Tt.obj_item_storage_belt_security.Text;
+        desc = Tt.obj_item_storage_belt_security__desc.Text;
         icon_state = "security";
         inhand_icon_state = "security";
         worn_icon_state = "security";
@@ -454,8 +455,8 @@ public partial class obj_item_storage_belt_security_webbing : obj_item_storage_b
     // tg: code/game/objects/items/storage/belt.dm:275
     public obj_item_storage_belt_security_webbing()
     {
-        name = "security webbing";
-        desc = "Unique and versatile chest rig, can hold security gear.";
+        name = Tt.obj_item_storage_belt_security_webbing.Text;
+        desc = Tt.obj_item_storage_belt_security_webbing__desc.Text;
         icon_state = "securitywebbing";
         inhand_icon_state = "securitywebbing";
         worn_icon_state = "securitywebbing";
@@ -472,8 +473,8 @@ public partial class obj_item_storage_belt_mining : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:285
     public obj_item_storage_belt_mining()
     {
-        name = "explorer's webbing";
-        desc = "A versatile chest rig, cherished by miners and hunters alike.";
+        name = Tt.obj_item_storage_belt_mining.Text;
+        desc = Tt.obj_item_storage_belt_mining__desc.Text;
         icon_state = "explorer1";
         inhand_icon_state = "explorer1";
         worn_icon_state = "explorer1";
@@ -510,8 +511,8 @@ public partial class obj_item_storage_belt_mining_primitive : obj_item_storage_b
     // tg: code/game/objects/items/storage/belt.dm:311
     public obj_item_storage_belt_mining_primitive()
     {
-        name = "hunter's belt";
-        desc = "A versatile belt, woven from sinew.";
+        name = Tt.obj_item_storage_belt_mining_primitive.Text;
+        desc = Tt.obj_item_storage_belt_mining_primitive__desc.Text;
         icon_state = "ebelt";
         inhand_icon_state = "ebelt";
         worn_icon_state = "ebelt";
@@ -526,8 +527,8 @@ public partial class obj_item_storage_belt_soulstone : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:319
     public obj_item_storage_belt_soulstone()
     {
-        name = "soul stone belt";
-        desc = "Designed for ease of access to the shards during a fight, as to not let a single enemy spirit slip away.";
+        name = Tt.obj_item_storage_belt_soulstone.Text;
+        desc = Tt.obj_item_storage_belt_soulstone__desc.Text;
         icon_state = "soulstonebelt";
         inhand_icon_state = "soulstonebelt";
         worn_icon_state = "soulstonebelt";
@@ -552,8 +553,8 @@ public partial class obj_item_storage_belt_military : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:351
     public obj_item_storage_belt_military()
     {
-        name = "chest rig";
-        desc = "A set of tactical webbing worn by Syndicate boarding parties.";
+        name = Tt.obj_item_storage_belt_military.Text;
+        desc = Tt.obj_item_storage_belt_military__desc.Text;
         icon_state = "militarywebbing";
         inhand_icon_state = "militarywebbing";
         worn_icon_state = "militarywebbing";
@@ -569,7 +570,7 @@ public partial class obj_item_storage_belt_military_snack
     // tg: code/game/objects/items/storage/belt.dm:360
     public obj_item_storage_belt_military_snack()
     {
-        name = "tactical snack rig";
+        name = Tt.obj_item_storage_belt_military_snack.Text;
         storage_type = typeof(datum_storage_military_belt_snack);
     }
 }
@@ -585,8 +586,8 @@ public partial class obj_item_storage_belt_military_abductor : obj_item_storage_
     // tg: code/game/objects/items/storage/belt.dm:400
     public obj_item_storage_belt_military_abductor()
     {
-        name = "agent belt";
-        desc = "A belt used by abductor agents.";
+        name = Tt.obj_item_storage_belt_military_abductor.Text;
+        desc = Tt.obj_item_storage_belt_military_abductor__desc.Text;
         icon = Dm.resource("icons/obj/antags/abductor.dmi");
         icon_state = "belt";
         inhand_icon_state = "security";
@@ -606,8 +607,8 @@ public partial class obj_item_storage_belt_military_army : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:418
     public obj_item_storage_belt_military_army()
     {
-        name = "army belt";
-        desc = "A belt used by military forces.";
+        name = Tt.obj_item_storage_belt_military_army.Text;
+        desc = Tt.obj_item_storage_belt_military_army__desc.Text;
         icon_state = "military";
         inhand_icon_state = "security";
         worn_icon_state = "military";
@@ -621,8 +622,8 @@ public partial class obj_item_storage_belt_military_assault : obj_item_storage_b
     // tg: code/game/objects/items/storage/belt.dm:425
     public obj_item_storage_belt_military_assault()
     {
-        name = "assault belt";
-        desc = "A tactical assault belt.";
+        name = Tt.obj_item_storage_belt_military_assault.Text;
+        desc = Tt.obj_item_storage_belt_military_assault__desc.Text;
         icon_state = "assault";
         inhand_icon_state = "security";
         worn_icon_state = "assault";
@@ -645,8 +646,8 @@ public partial class obj_item_storage_belt_grenade : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:439
     public obj_item_storage_belt_grenade()
     {
-        name = "grenadier belt";
-        desc = "A belt for holding grenades.";
+        name = Tt.obj_item_storage_belt_grenade.Text;
+        desc = Tt.obj_item_storage_belt_grenade__desc.Text;
         icon_state = "grenadebeltnew";
         inhand_icon_state = "security";
         worn_icon_state = "grenadebeltnew";
@@ -667,8 +668,8 @@ public partial class obj_item_storage_belt_wands : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:463
     public obj_item_storage_belt_wands()
     {
-        name = "wand belt";
-        desc = "A belt designed to hold various rods of power. A veritable fanny pack of exotic magic.";
+        name = Tt.obj_item_storage_belt_wands.Text;
+        desc = Tt.obj_item_storage_belt_wands__desc.Text;
         icon_state = "soulstonebelt";
         inhand_icon_state = "soulstonebelt";
         worn_icon_state = "soulstonebelt";
@@ -691,8 +692,8 @@ public partial class obj_item_storage_belt_wand_bandolier
     // tg: code/game/objects/items/storage/belt.dm:520
     public obj_item_storage_belt_wand_bandolier()
     {
-        name = "wand bandolier";
-        desc = "A bandolier for holding a whole lot of wands. If worn on your suit, swaps expended wands for fresh ones on the fly.";
+        name = Tt.obj_item_storage_belt_wand_bandolier.Text;
+        desc = Tt.obj_item_storage_belt_wand_bandolier__desc.Text;
         icon_state = "bandolier";
         inhand_icon_state = "bandolier";
         worn_icon_state = "bandolier";
@@ -708,8 +709,8 @@ public partial class obj_item_storage_belt_janitor : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:571
     public obj_item_storage_belt_janitor()
     {
-        name = "janibelt";
-        desc = "A belt used to hold most janitorial supplies.";
+        name = Tt.obj_item_storage_belt_janitor.Text;
+        desc = Tt.obj_item_storage_belt_janitor__desc.Text;
         icon_state = "janibelt";
         inhand_icon_state = "janibelt";
         worn_icon_state = "janibelt";
@@ -730,8 +731,8 @@ public partial class obj_item_storage_belt_bandolier : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:588
     public obj_item_storage_belt_bandolier()
     {
-        name = "bandolier";
-        desc = "A bandolier for holding rifle shotgun, and bigger revolver caliber ammunition.";
+        name = Tt.obj_item_storage_belt_bandolier.Text;
+        desc = Tt.obj_item_storage_belt_bandolier__desc.Text;
         icon_state = "bandolier";
         inhand_icon_state = "bandolier";
         worn_icon_state = "bandolier";
@@ -750,8 +751,8 @@ public partial class obj_item_storage_belt_fannypack : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:601
     public obj_item_storage_belt_fannypack()
     {
-        name = "fannypack";
-        desc = "A dorky fannypack for keeping small items in. Concealed enough, or ugly enough to avert their eyes, that others won't see what you put in or take out easily.";
+        name = Tt.obj_item_storage_belt_fannypack.Text;
+        desc = Tt.obj_item_storage_belt_fannypack__desc.Text;
         icon_state = "fannypack_leather";
         inhand_icon_state = null;
         worn_icon_state = "fannypack_leather";
@@ -768,7 +769,7 @@ public partial class obj_item_storage_belt_fannypack_black : obj_item_storage_be
     // tg: code/game/objects/items/storage/belt.dm:611
     public obj_item_storage_belt_fannypack_black()
     {
-        name = "black fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_black.Text;
         icon_state = "fannypack_black";
         worn_icon_state = "fannypack_black";
     }
@@ -781,7 +782,7 @@ public partial class obj_item_storage_belt_fannypack_black_rogue
     // tg: code/game/objects/items/storage/belt.dm:673
     public obj_item_storage_belt_fannypack_black_rogue()
     {
-        name = "fannypack of ULTIMATE DESPAIR";
+        name = Tt.obj_item_storage_belt_fannypack_black_rogue.Text;
     }
 }
 
@@ -792,7 +793,7 @@ public partial class obj_item_storage_belt_fannypack_red : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:616
     public obj_item_storage_belt_fannypack_red()
     {
-        name = "red fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_red.Text;
         icon_state = "fannypack_red";
         worn_icon_state = "fannypack_red";
     }
@@ -805,7 +806,7 @@ public partial class obj_item_storage_belt_fannypack_purple : obj_item_storage_b
     // tg: code/game/objects/items/storage/belt.dm:621
     public obj_item_storage_belt_fannypack_purple()
     {
-        name = "purple fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_purple.Text;
         icon_state = "fannypack_purple";
         worn_icon_state = "fannypack_purple";
     }
@@ -818,7 +819,7 @@ public partial class obj_item_storage_belt_fannypack_blue : obj_item_storage_bel
     // tg: code/game/objects/items/storage/belt.dm:626
     public obj_item_storage_belt_fannypack_blue()
     {
-        name = "blue fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_blue.Text;
         icon_state = "fannypack_blue";
         worn_icon_state = "fannypack_blue";
     }
@@ -831,7 +832,7 @@ public partial class obj_item_storage_belt_fannypack_orange : obj_item_storage_b
     // tg: code/game/objects/items/storage/belt.dm:631
     public obj_item_storage_belt_fannypack_orange()
     {
-        name = "orange fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_orange.Text;
         icon_state = "fannypack_orange";
         worn_icon_state = "fannypack_orange";
     }
@@ -844,7 +845,7 @@ public partial class obj_item_storage_belt_fannypack_white : obj_item_storage_be
     // tg: code/game/objects/items/storage/belt.dm:636
     public obj_item_storage_belt_fannypack_white()
     {
-        name = "white fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_white.Text;
         icon_state = "fannypack_white";
         worn_icon_state = "fannypack_white";
     }
@@ -857,7 +858,7 @@ public partial class obj_item_storage_belt_fannypack_green : obj_item_storage_be
     // tg: code/game/objects/items/storage/belt.dm:641
     public obj_item_storage_belt_fannypack_green()
     {
-        name = "green fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_green.Text;
         icon_state = "fannypack_green";
         worn_icon_state = "fannypack_green";
     }
@@ -870,7 +871,7 @@ public partial class obj_item_storage_belt_fannypack_pink : obj_item_storage_bel
     // tg: code/game/objects/items/storage/belt.dm:646
     public obj_item_storage_belt_fannypack_pink()
     {
-        name = "pink fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_pink.Text;
         icon_state = "fannypack_pink";
         worn_icon_state = "fannypack_pink";
     }
@@ -883,7 +884,7 @@ public partial class obj_item_storage_belt_fannypack_cyan : obj_item_storage_bel
     // tg: code/game/objects/items/storage/belt.dm:651
     public obj_item_storage_belt_fannypack_cyan()
     {
-        name = "cyan fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_cyan.Text;
         icon_state = "fannypack_cyan";
         worn_icon_state = "fannypack_cyan";
     }
@@ -896,7 +897,7 @@ public partial class obj_item_storage_belt_fannypack_yellow : obj_item_storage_b
     // tg: code/game/objects/items/storage/belt.dm:656
     public obj_item_storage_belt_fannypack_yellow()
     {
-        name = "yellow fannypack";
+        name = Tt.obj_item_storage_belt_fannypack_yellow.Text;
         icon_state = "fannypack_yellow";
         worn_icon_state = "fannypack_yellow";
     }
@@ -913,8 +914,8 @@ public partial class obj_item_storage_belt_fannypack_cummerbund : obj_item_stora
     // tg: code/game/objects/items/storage/belt.dm:661
     public obj_item_storage_belt_fannypack_cummerbund()
     {
-        name = "cummerbund";
-        desc = "A pleated sash that pairs well with a suit jacket.";
+        name = Tt.obj_item_storage_belt_fannypack_cummerbund.Text;
+        desc = Tt.obj_item_storage_belt_fannypack_cummerbund__desc.Text;
         icon_state = "cummerbund";
         inhand_icon_state = null;
         worn_icon_state = "cummerbund";
@@ -928,8 +929,8 @@ public partial class obj_item_storage_belt_plant : obj_item_storage_belt
     // tg: code/game/objects/items/storage/belt.dm:982
     public obj_item_storage_belt_plant()
     {
-        name = "botanical belt";
-        desc = "A sturdy leather belt used to hold most hydroponics supplies.";
+        name = Tt.obj_item_storage_belt_plant.Text;
+        desc = Tt.obj_item_storage_belt_plant__desc.Text;
         icon_state = "plantbelt";
         inhand_icon_state = "utility";
         worn_icon_state = "plantbelt";
@@ -945,8 +946,8 @@ public partial class obj_item_storage_belt_holster
     // tg: code/game/objects/items/storage/holsters.dm:3
     public obj_item_storage_belt_holster()
     {
-        name = "shoulder holster";
-        desc = "A rather plain but still cool looking holster that can hold a handgun.";
+        name = Tt.obj_item_storage_belt_holster.Text;
+        desc = Tt.obj_item_storage_belt_holster__desc.Text;
         icon_state = "holster";
         inhand_icon_state = "holster";
         worn_icon_state = "holster";
@@ -963,8 +964,8 @@ public partial class obj_item_storage_belt_holster_energy : obj_item_storage_bel
     // tg: code/game/objects/items/storage/holsters.dm:22
     public obj_item_storage_belt_holster_energy()
     {
-        name = "energy shoulder holsters";
-        desc = "A rather plain pair of shoulder holsters with a bit of insulated padding inside. Designed to hold energy weaponry.";
+        name = Tt.obj_item_storage_belt_holster_energy.Text;
+        desc = Tt.obj_item_storage_belt_holster_energy__desc.Text;
         storage_type = typeof(datum_storage_holster_energy);
     }
 }
@@ -976,8 +977,8 @@ public partial class obj_item_storage_belt_holster_energy_thermal
     // tg: code/game/objects/items/storage/holsters.dm:27
     public obj_item_storage_belt_holster_energy_thermal()
     {
-        name = "thermal shoulder holsters";
-        desc = "A rather plain pair of shoulder holsters with a bit of insulated padding inside. Meant to hold a twinned pair of thermal pistols, but can fit several kinds of energy handguns as well.";
+        name = Tt.obj_item_storage_belt_holster_energy_thermal.Text;
+        desc = Tt.obj_item_storage_belt_holster_energy_thermal__desc.Text;
     }
 }
 
@@ -988,7 +989,7 @@ public partial class obj_item_storage_belt_holster_energy_disabler
     // tg: code/game/objects/items/storage/holsters.dm:37
     public obj_item_storage_belt_holster_energy_disabler()
     {
-        desc = "A rather plain pair of shoulder holsters with a bit of insulated padding inside. Designed to hold energy weaponry. A production stamp indicates that it was shipped with a disabler.";
+        desc = Tt.obj_item_storage_belt_holster_energy_disabler__desc.Text;
     }
 }
 
@@ -999,7 +1000,7 @@ public partial class obj_item_storage_belt_holster_energy_laser_pistol
     // tg: code/game/objects/items/storage/holsters.dm:43
     public obj_item_storage_belt_holster_energy_laser_pistol()
     {
-        desc = "A rather plain pair of shoulder holsters with a bit of insulated padding inside. Designed to hold energy weaponry. A production stamp indicates that it was shipped with a Type 5C laser pistol.";
+        desc = Tt.obj_item_storage_belt_holster_energy_laser_pistol__desc.Text;
     }
 }
 
@@ -1010,7 +1011,7 @@ public partial class obj_item_storage_belt_holster_energy_smoothbore
     // tg: code/game/objects/items/storage/holsters.dm:49
     public obj_item_storage_belt_holster_energy_smoothbore()
     {
-        desc = "A rather plain pair of shoulder holsters with a bit of insulated padding inside. Designed to hold energy weaponry. Seems it was meant to fit two smoothbores.";
+        desc = Tt.obj_item_storage_belt_holster_energy_smoothbore__desc.Text;
     }
 }
 
@@ -1021,8 +1022,8 @@ public partial class obj_item_storage_belt_holster_detective : obj_item_storage_
     // tg: code/game/objects/items/storage/holsters.dm:57
     public obj_item_storage_belt_holster_detective()
     {
-        name = "detective's holster";
-        desc = "A holster able to carry handguns and some ammo. WARNING: Badasses only.";
+        name = Tt.obj_item_storage_belt_holster_detective.Text;
+        desc = Tt.obj_item_storage_belt_holster_detective__desc.Text;
         w_class = 4;
         storage_type = typeof(datum_storage_holster_detective);
     }
@@ -1039,8 +1040,8 @@ public partial class obj_item_storage_belt_holster_detective_full_ert
     // tg: code/game/objects/items/storage/holsters.dm:69
     public obj_item_storage_belt_holster_detective_full_ert()
     {
-        name = "marine's holster";
-        desc = "Wearing this makes you feel badass, but you suspect it's just a repainted detective's holster from the NT surplus.";
+        name = Tt.obj_item_storage_belt_holster_detective_full_ert.Text;
+        desc = Tt.obj_item_storage_belt_holster_detective_full_ert__desc.Text;
         icon_state = "syndicate_holster";
         inhand_icon_state = "syndicate_holster";
         worn_icon_state = "syndicate_holster";
@@ -1054,8 +1055,8 @@ public partial class obj_item_storage_belt_holster_chameleon : obj_item_storage_
     // tg: code/game/objects/items/storage/holsters.dm:82
     public obj_item_storage_belt_holster_chameleon()
     {
-        name = "syndicate holster";
-        desc = "A hip holster that uses chameleon technology to disguise itself, due to the added chameleon tech, it cannot be mounted onto armor.";
+        name = Tt.obj_item_storage_belt_holster_chameleon.Text;
+        desc = Tt.obj_item_storage_belt_holster_chameleon__desc.Text;
         icon_state = "syndicate_holster";
         inhand_icon_state = "syndicate_holster";
         worn_icon_state = "syndicate_holster";
@@ -1078,8 +1079,8 @@ public partial class obj_item_storage_belt_holster_nukie : obj_item_storage_belt
     // tg: code/game/objects/items/storage/holsters.dm:92
     public obj_item_storage_belt_holster_nukie()
     {
-        name = "operative holster";
-        desc = "A deep shoulder holster capable of holding almost any form of firearm and its ammo.";
+        name = Tt.obj_item_storage_belt_holster_nukie.Text;
+        desc = Tt.obj_item_storage_belt_holster_nukie__desc.Text;
         icon_state = "syndicate_holster";
         inhand_icon_state = "syndicate_holster";
         worn_icon_state = "syndicate_holster";
@@ -1095,7 +1096,7 @@ public partial class obj_item_storage_belt_holster_nukie_cowboy : obj_item_stora
     // tg: code/game/objects/items/storage/holsters.dm:101
     public obj_item_storage_belt_holster_nukie_cowboy()
     {
-        desc = "A deep shoulder holster capable of holding almost any form of small firearm and its ammo. This one's specialized for handguns.";
+        desc = Tt.obj_item_storage_belt_holster_nukie_cowboy__desc.Text;
         storage_type = typeof(datum_storage_holster_nukie_cowboy);
     }
 }
@@ -1121,8 +1122,8 @@ public partial class obj_item_storage_belt_unfathomable_curio
     // tg: code/modules/antagonists/heretic/items/unfathomable_curio.dm:4
     public obj_item_storage_belt_unfathomable_curio()
     {
-        name = "Unfathomable Curio";
-        desc = "It. It looks backs. It looks past. It looks in. It sees. It hides. It opens.";
+        name = Tt.obj_item_storage_belt_unfathomable_curio.Text;
+        desc = Tt.obj_item_storage_belt_unfathomable_curio__desc.Text;
         icon_state = "unfathomable_curio";
         worn_icon_state = "unfathomable_curio";
         content_overlays = 0;
@@ -1139,8 +1140,8 @@ public partial class obj_item_storage_belt_chameleon
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:334
     public obj_item_storage_belt_chameleon()
     {
-        name = "toolbelt";
-        desc = "Holds tools.";
+        name = Tt.obj_item_storage_belt_chameleon.Text;
+        desc = Tt.obj_item_storage_belt_chameleon__desc.Text;
     }
 
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:336
