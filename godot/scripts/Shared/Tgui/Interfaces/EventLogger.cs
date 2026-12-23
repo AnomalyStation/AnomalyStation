@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_EventLogger;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,7 +17,7 @@ public static class EventLogger
     // tg: types.ts  LOG_TYPE_LABELS
     private static string Kind(string logType) => logType switch
     {
-        "text" => "TXT", "location" => "LOC", "turfs" => "TURF", "lines" => "LINE", "path" => "PATH", "maptext" => "MAPTXT", _ => logType,
+        "text" => Tx.txt.Text, "location" => Tx.loc.Text, "turfs" => Tx.turf.Text, "lines" => Tx.line.Text, "path" => Tx.path.Text, "maptext" => Tx.maptxt.Text, _ => logType,
     };
 
     // the most event rows drawn (the server sends at most 1500 events)
@@ -34,10 +35,10 @@ public static class EventLogger
         UiValue track = tracks.FirstOrDefault(t => t.Str("ref") == selected);
 
         var controls = new UiNode(UiKind.Stack) { Align = "center" }.With(
-            new UiNode(UiKind.StackItem) { Key = "run" }.With(new UiNode(UiKind.Button) { Key = "run-button", Icon = running ? "stop" : "play", Color = running ? "bad" : "good", Text = running ? "Stop" : "Start", OnClick = () => c.Act("toggle_running") }),
-            new UiNode(UiKind.StackItem) { Key = "clear" }.With(new UiNode(UiKind.Button) { Key = "clear-button", Icon = "trash", Text = "Clear", OnClick = () => c.Act("clear") }),
-            new UiNode(UiKind.StackItem) { Key = "pick" }.With(new UiNode(UiKind.Button) { Key = "pick-button", Icon = "crosshairs", Selected = d.Truthy("awaiting_pick"), Text = d.Truthy("awaiting_pick") ? "Click a thing..." : "Pick Target", OnClick = () => c.Act("start_pick_target") }),
-            new UiNode(UiKind.StackItem) { Key = "time", Color = "label", Text = start > 0 || running ? "Recording for " + Seconds(now - start) + "s" : "Not started" });
+            new UiNode(UiKind.StackItem) { Key = "run" }.With(new UiNode(UiKind.Button) { Key = "run-button", Icon = running ? "stop" : "play", Color = running ? "bad" : "good", Text = running ? Tx.stop.Text : Tx.start.Text, OnClick = () => c.Act("toggle_running") }),
+            new UiNode(UiKind.StackItem) { Key = "clear" }.With(new UiNode(UiKind.Button) { Key = "clear-button", Icon = "trash", Text = Tx.clear.Text, OnClick = () => c.Act("clear") }),
+            new UiNode(UiKind.StackItem) { Key = "pick" }.With(new UiNode(UiKind.Button) { Key = "pick-button", Icon = "crosshairs", Selected = d.Truthy("awaiting_pick"), Text = d.Truthy("awaiting_pick") ? Tx.click_a_thing.Text : Tx.pick_target.Text, OnClick = () => c.Act("start_pick_target") }),
+            new UiNode(UiKind.StackItem) { Key = "time", Color = "label", Text = start > 0 || running ? Loc.T(Tx.recording_for_s, Seconds(now - start)) : Tx.not_started.Text });
 
         var categories = new UiNode(UiKind.Stack) { Wrap = true };
         foreach (UiValue cat in d.Arr("categories"))
@@ -55,17 +56,17 @@ public static class EventLogger
 
         var body = new List<UiNode>();
         if (track == null)
-            body.Add(new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = tracks.Count == 0 ? "Pick a target and start recording." : "Select a track." });
+            body.Add(new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = tracks.Count == 0 ? Tx.pick_a_target_and_start_recording.Text : Tx.select_a_track.Text });
         else
         {
             string reference = track.Str("ref");
             var enabled = new HashSet<string>(d.Arr("categories").Where(x => x.Truthy("enabled")).Select(x => x.Str("name")));
             var events = track.Arr("events").Where(e => enabled.Contains(e.Str("category"))).ToList();
             body.Add(new UiNode(UiKind.Stack) { Key = "track-buttons" }.With(
-                new UiNode(UiKind.StackItem) { Key = "show-all" }.With(new UiNode(UiKind.Button) { Key = "show-all-button", Icon = "eye", Text = "Show all", OnClick = () => c.Act("select_events", ("ids", UiValue.ListOf(events.Select(e => UiValue.Of(e.Num("id"))).ToList()))) }),
-                new UiNode(UiKind.StackItem) { Key = "hide" }.With(new UiNode(UiKind.Button) { Key = "hide-button", Icon = "eye-slash", Text = "Hide", OnClick = () => c.Act("select_events", ("ids", UiValue.ListOf(new List<UiValue>()))) }),
-                new UiNode(UiKind.StackItem) { Key = "disable" }.With(new UiNode(UiKind.Button) { Key = "disable-button", Icon = "ban", Text = "Stop tracking", OnClick = () => c.Act("disable_evlogging", ("ref", reference)) }),
-                new UiNode(UiKind.StackItem) { Key = "remove" }.With(new UiNode(UiKind.Button) { Key = "remove-button", Color = "bad", Icon = "times", Text = "Remove track", OnClick = () => c.Act("remove_track", ("ref", reference)) })));
+                new UiNode(UiKind.StackItem) { Key = "show-all" }.With(new UiNode(UiKind.Button) { Key = "show-all-button", Icon = "eye", Text = Tx.show_all.Text, OnClick = () => c.Act("select_events", ("ids", UiValue.ListOf(events.Select(e => UiValue.Of(e.Num("id"))).ToList()))) }),
+                new UiNode(UiKind.StackItem) { Key = "hide" }.With(new UiNode(UiKind.Button) { Key = "hide-button", Icon = "eye-slash", Text = Tx.hide.Text, OnClick = () => c.Act("select_events", ("ids", UiValue.ListOf(new List<UiValue>()))) }),
+                new UiNode(UiKind.StackItem) { Key = "disable" }.With(new UiNode(UiKind.Button) { Key = "disable-button", Icon = "ban", Text = Tx.stop_tracking.Text, OnClick = () => c.Act("disable_evlogging", ("ref", reference)) }),
+                new UiNode(UiKind.StackItem) { Key = "remove" }.With(new UiNode(UiKind.Button) { Key = "remove-button", Color = "bad", Icon = "times", Text = Tx.remove_track.Text, OnClick = () => c.Act("remove_track", ("ref", reference)) })));
             foreach (UiValue info in track.Arr("info"))
                 body.Add(new UiNode(UiKind.Box) { Key = "info:" + info.Str("title"), Text = info.Str("title") + ": " + info.Str("entry") });
 
@@ -80,8 +81,8 @@ public static class EventLogger
                     new UiNode(UiKind.TableCell) { Key = "kind:" + key, Text = Kind(e.Str("log_type")) },
                     new UiNode(UiKind.TableCell) { Key = "category:" + key, Text = e.Str("category") },
                     new UiNode(UiKind.TableCell) { Key = "text:" + key, Text = e.Str("info") },
-                    new UiNode(UiKind.TableCell) { Key = "show:" + key }.With(new UiNode(UiKind.Button) { Key = "show-button:" + key, Icon = "eye", Disabled = !hasPlace, Tooltip = "Highlight in the world", OnClick = () => c.Act("select_events", ("ids", UiValue.ListOf(new List<UiValue> { UiValue.Of(id) }))) }),
-                    new UiNode(UiKind.TableCell) { Key = "go:" + key }.With(new UiNode(UiKind.Button) { Key = "go-button:" + key, Icon = "location-arrow", Disabled = !hasPlace, Tooltip = "Teleport to the event", OnClick = () => c.Act("teleport_to_event", ("id", id)) })));
+                    new UiNode(UiKind.TableCell) { Key = "show:" + key }.With(new UiNode(UiKind.Button) { Key = "show-button:" + key, Icon = "eye", Disabled = !hasPlace, Tooltip = Tx.highlight_in_the_world.Text, OnClick = () => c.Act("select_events", ("ids", UiValue.ListOf(new List<UiValue> { UiValue.Of(id) }))) }),
+                    new UiNode(UiKind.TableCell) { Key = "go:" + key }.With(new UiNode(UiKind.Button) { Key = "go-button:" + key, Icon = "location-arrow", Disabled = !hasPlace, Tooltip = Tx.teleport_to_the_event.Text, OnClick = () => c.Act("teleport_to_event", ("id", id)) })));
                 // the snapshot the event carries (an AI controller's tree, its blackboard)
                 foreach (UiValue snap in e.Arr("track_info"))
                     rows.Add(new UiNode(UiKind.TableRow) { Key = "snap:" + key + ":" + snap.Str("category") + ":" + snap.Str("title") }.With(
@@ -94,11 +95,11 @@ public static class EventLogger
         }
 
         c.WindowTheme = "admin";
-        return c.Window(900, 600, "Event Logger", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(900, 600, Tx.event_logger.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "controls" }.With(new UiNode(UiKind.Section).With(controls)),
-            new UiNode(UiKind.StackItem) { Key = "categories" }.With(new UiNode(UiKind.Section) { Title = "Categories" }.With(categories)),
-            new UiNode(UiKind.StackItem) { Key = "tracks" }.With(new UiNode(UiKind.Section) { Title = "Tracks" }.With(tabs)),
-            new UiNode(UiKind.StackItem) { Key = "events", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = "Events", Fill = true, Scrollable = true }.With(body))));
+            new UiNode(UiKind.StackItem) { Key = "categories" }.With(new UiNode(UiKind.Section) { Title = Tx.categories.Text }.With(categories)),
+            new UiNode(UiKind.StackItem) { Key = "tracks" }.With(new UiNode(UiKind.Section) { Title = Tx.tracks.Text }.With(tabs)),
+            new UiNode(UiKind.StackItem) { Key = "events", Grow = 1 }.With(new UiNode(UiKind.Section) { Title = Tx.events.Text, Fill = true, Scrollable = true }.With(body))));
     }
 
     // deciseconds as seconds with one decimal

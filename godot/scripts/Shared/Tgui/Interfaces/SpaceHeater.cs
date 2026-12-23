@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SpaceHeater;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,14 +26,14 @@ public static class SpaceHeater
             // tg: SpaceHeater.jsx:18
             new UiNode(UiKind.Section)
             {
-                Title = "Power",
+                Title = Tx.power.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
                     data.Truthy("chemHacked")
                         ? new UiNode(UiKind.Button)
                         {
                             Key = "eject-beaker",
                             Icon = "eject",
-                            Text = "Eject beaker",
+                            Text = Tx.eject_beaker.Text,
                             Disabled = !data.Truthy("beaker"),
                             OnClick = () => c.Act("ejectBeaker"),
                         }
@@ -41,7 +42,7 @@ public static class SpaceHeater
                     {
                         Key = "eject",
                         Icon = "eject",
-                        Text = "Eject Cell",
+                        Text = Tx.eject_cell.Text,
                         Disabled = !hasPowercell || !open,
                         OnClick = () => c.Act("eject"),
                     },
@@ -49,7 +50,7 @@ public static class SpaceHeater
                     {
                         Key = "power",
                         Icon = on ? "power-off" : "times",
-                        Text = on ? "On" : "Off",
+                        Text = on ? Tx.on.Text : Tx.off.Text,
                         Selected = on,
                         Disabled = !hasPowercell,
                         OnClick = () => c.Act("power"),
@@ -57,7 +58,7 @@ public static class SpaceHeater
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: SpaceHeater.jsx:48  <LabeledList.Item label="Cell" color={!data.hasPowercell && 'bad'}> (the colour is the value cell's)
-                    new UiNode(UiKind.LabeledItem) { Label = "Cell" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.cell.Text }.With(
                         hasPowercell
                             ? new UiNode(UiKind.ProgressBar)
                             {
@@ -71,13 +72,13 @@ public static class SpaceHeater
                                     ("bad", double.NegativeInfinity, 0.3),
                                 },
                             }
-                            : new UiNode(UiKind.Box) { Key = "cell", Color = "bad", Text = "None" }))),
+                            : new UiNode(UiKind.Box) { Key = "cell", Color = "bad", Text = Tx.none.Text }))),
             // tg: SpaceHeater.jsx:66
-            new UiNode(UiKind.Section) { Title = "Thermostat" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.thermostat.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
                     CurrentTemperature(data),
                     // tg: SpaceHeater.jsx:84
-                    new UiNode(UiKind.LabeledItem) { Label = "Target Temperature" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.target_temperature.Text }.With(
                         open
                             ? new UiNode(UiKind.NumberInput)
                             {
@@ -92,13 +93,13 @@ public static class SpaceHeater
                             }
                             : new UiNode(UiKind.Box) { Key = "target", Text = data.Str("targetTemp") + "°C" }),
                     // tg: SpaceHeater.jsx:100
-                    new UiNode(UiKind.LabeledItem) { Label = "Mode" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.mode.Text }.With(
                         !open && !string.IsNullOrEmpty(mode)
                             ? new UiNode(UiKind.Box) { Key = "mode", Text = TguiFormat.Capitalize(mode) }
                             : new UiNode(UiKind.Fragment).With(
-                                ModeButton(c, "auto", "Auto", "thermometer-half", mode),
-                                ModeButton(c, "heat", "Heat", "fire-alt", mode),
-                                ModeButton(c, "cool", "Cool", "fan", mode))))));
+                                ModeButton(c, "auto", Tx.auto.Text, "thermometer-half", mode),
+                                ModeButton(c, "heat", Tx.heat.Text, "fire-alt", mode),
+                                ModeButton(c, "cool", Tx.cool.Text, "fan", mode))))));
     }
 
     // tg: SpaceHeater.jsx:70  the box's colour follows the gap between the target and the current temperature
@@ -106,7 +107,7 @@ public static class SpaceHeater
     {
         // JavaScript: "N/A" minus a number is NaN, and every comparison with NaN is false, so the box reads good
         double gap = Math.Abs(data.Num("targetTemp") - AsJsNumber(data.Field("currentTemp")));
-        return new UiNode(UiKind.LabeledItem) { Label = "Current Temperature" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.current_temperature.Text }.With(
             new UiNode(UiKind.Box)
             {
                 Key = "current",

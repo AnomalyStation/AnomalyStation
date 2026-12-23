@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosHandbook;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -66,25 +67,25 @@ public static class AtmosHandbook
                     new UiNode(UiKind.Stack).With(
                         new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box)
                         {
-                            Text = "Specific Heat:",
+                            Text = Tx.specific_heat.Text,
                             Color = "label",
                             Underline = true,
-                            Tooltip = "The amount of energy required to raise the temperature of one mole of gas by one Kelvin.\nIn simpler terms: The lower the specific heat of the gas, the harder it will be to heat it up.",
+                            Tooltip = Tx.the_amount_of_energy_required_to_raise.Text,
                         }),
                         new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = TguiFormat.JsNumber(specificHeat), Color = SpecificHeatColor(specificHeat) }),
-                        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "J/(mol * K)" }))),
+                        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.j_mol_k.Text }))),
                 exportValue > 0
                     ? new UiNode(UiKind.StackItem) { Key = "gas:export" }.With(
                         new UiNode(UiKind.Stack).With(
                             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box)
                             {
-                                Text = "Export Value:",
+                                Text = Tx.export_value.Text,
                                 Color = "label",
                                 Underline = true,
-                                Tooltip = "The amount of " + data.Str("moneyName") + " gained per mol of gas exported.",
+                                Tooltip = Loc.T(Tx.the_amount_of_gained_per_mol_of, data.Str("moneyName")),
                             }),
                             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = TguiFormat.JsNumber(exportValue), Color = ExportValueColor(exportValue) }),
-                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = data.Str("moneySymbol") + "/mol" })))
+                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Loc.T(Tx.mol, data.Str("moneySymbol")) })))
                     : null);
             if (relevantGas.Field("reactions") is { Kind: UiValueKind.Object } reactions && reactions.Fields.Count > 0)
             {
@@ -106,12 +107,12 @@ public static class AtmosHandbook
                     }));
                 }
                 left.With(new UiNode(UiKind.StackItem) { Key = "gas:reactions", Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Scrollable = true, Fill = true, Title = "Relevant Reactions" }.With(buttons)));
+                    new UiNode(UiKind.Section) { Scrollable = true, Fill = true, Title = Tx.relevant_reactions.Text }.With(buttons)));
             }
         }
         else
             left.With(new UiNode(UiKind.StackItem) { Key = "gas:none", Align = "center" }.With(
-                new UiNode(UiKind.Box) { Text = "No Gas Selected", Color = "label", FontSize = "1.5rem", TextAlign = "center" }));
+                new UiNode(UiKind.Box) { Text = Tx.no_gas_selected.Text, Color = "label", FontSize = "1.5rem", TextAlign = "center" }));
 
         var list = new UiNode(UiKind.Stack) { Vertical = true };
         foreach (UiValue gas in Sorted(shown))
@@ -133,7 +134,7 @@ public static class AtmosHandbook
             Buttons = null,
             Title = null,
         }.With(
-            SearchBar(c, "gases", "Gas Lookup", query, keyword =>
+            SearchBar(c, "gases", Tx.gas_lookup.Text, query, keyword =>
             {
                 UiValue found = gasInfo.FirstOrDefault(g => g.Str("name").StartsWith(keyword, StringComparison.OrdinalIgnoreCase));
                 if (found != null)
@@ -193,7 +194,7 @@ public static class AtmosHandbook
         }
         else
             left.With(new UiNode(UiKind.StackItem) { Key = "reaction:none", Align = "center" }.With(
-                new UiNode(UiKind.Box) { Text = "No reaction selected", Color = "label", FontSize = "1.5rem", TextAlign = "center" }));
+                new UiNode(UiKind.Box) { Text = Tx.no_reaction_selected.Text, Color = "label", FontSize = "1.5rem", TextAlign = "center" }));
 
         var list = new UiNode(UiKind.Stack) { Vertical = true };
         foreach (UiValue reaction in Sorted(shown))
@@ -209,7 +210,7 @@ public static class AtmosHandbook
         }
 
         return new UiNode(UiKind.Section) { Fill = true, Key = "reactions" }.With(
-            SearchBar(c, "reactions", "Reaction Lookup", query, keyword =>
+            SearchBar(c, "reactions", Tx.reaction_lookup.Text, query, keyword =>
             {
                 UiValue found = reactionInfo.FirstOrDefault(r => r.Str("name").StartsWith(keyword, StringComparison.OrdinalIgnoreCase));
                 if (found != null)
@@ -227,8 +228,8 @@ public static class AtmosHandbook
         return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem).With(
                 new UiNode(UiKind.Tabs) { Fluid = true }.With(
-                    new UiNode(UiKind.Tab) { Key = "tab:gases", Text = "Gases", Selected = tab == GasesTab, OnClick = () => c.SetState("handbook:tab", GasesTab) },
-                    new UiNode(UiKind.Tab) { Key = "tab:reactions", Text = "Reactions", Selected = tab == ReactionsTab, OnClick = () => c.SetState("handbook:tab", ReactionsTab) })),
+                    new UiNode(UiKind.Tab) { Key = "tab:gases", Text = Tx.gases.Text, Selected = tab == GasesTab, OnClick = () => c.SetState("handbook:tab", GasesTab) },
+                    new UiNode(UiKind.Tab) { Key = "tab:reactions", Text = Tx.reactions.Text, Selected = tab == ReactionsTab, OnClick = () => c.SetState("handbook:tab", ReactionsTab) })),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(tab == ReactionsTab ? Reactions(c) : Gases(c)));
     }
 }
@@ -240,7 +241,7 @@ public static class GasmixParser
     {
         double totalMoles = gasmix.Num("total_moles");
         if (totalMoles <= 0)
-            return new UiNode(UiKind.Box) { Text = "No Gas Detected!" };
+            return new UiNode(UiKind.Box) { Text = Tx.no_gas_detected.Text };
 
         var gases = new UiNode(UiKind.LabeledList);
         foreach (UiValue gas in gasmix.Arr("gases"))
@@ -254,7 +255,7 @@ public static class GasmixParser
                 item.LabelNode = new UiNode(UiKind.Button) { Key = "gas:" + id, Fluid = true, Text = name, OnClick = () => gasesOnClick(id) };
             else
                 item.Label = name;
-            item.With(new UiNode(UiKind.Box) { Text = TguiFormat.ToFixed(amount, 2) + " mol (" + TguiFormat.ToFixed(amount / totalMoles * 100, 2) + " %)" });
+            item.With(new UiNode(UiKind.Box) { Text = Loc.T(Tx.mol_2, TguiFormat.ToFixed(amount, 2), TguiFormat.ToFixed(amount / totalMoles * 100, 2)) });
             gases.With(item);
         }
 
@@ -264,9 +265,9 @@ public static class GasmixParser
                     new UiNode(UiKind.StackItem) { Width = "60%" }.With(gases),
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                         new UiNode(UiKind.LabeledList).With(
-                            new UiNode(UiKind.LabeledItem) { Label = "Temperature" }.With(new UiNode(UiKind.Box) { Text = (totalMoles != 0 ? TguiFormat.ToFixed(gasmix.Num("temperature"), 2) : "-") + " K" }),
-                            new UiNode(UiKind.LabeledItem) { Label = "Volume" }.With(new UiNode(UiKind.Box) { Text = (totalMoles != 0 ? TguiFormat.ToFixed(gasmix.Num("volume"), 2) : "-") + " L" }),
-                            new UiNode(UiKind.LabeledItem) { Label = "Pressure" }.With(new UiNode(UiKind.Box) { Text = (totalMoles != 0 ? TguiFormat.ToFixed(gasmix.Num("pressure"), 2) : "-") + " kPa" }))))));
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.temperature.Text }.With(new UiNode(UiKind.Box) { Text = (totalMoles != 0 ? TguiFormat.ToFixed(gasmix.Num("temperature"), 2) : "-") + " K" }),
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.volume.Text }.With(new UiNode(UiKind.Box) { Text = (totalMoles != 0 ? TguiFormat.ToFixed(gasmix.Num("volume"), 2) : "-") + " L" }),
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.pressure.Text }.With(new UiNode(UiKind.Box) { Text = Loc.T(Tx.kpa, totalMoles != 0 ? TguiFormat.ToFixed(gasmix.Num("pressure"), 2) : "-") }))))));
 
         IReadOnlyList<UiValue> reactions = gasmix.Arr("reactions");
         if (reactions.Count > 0)
@@ -285,7 +286,7 @@ public static class GasmixParser
             }
             root.With(new UiNode(UiKind.StackItem).With(
                 new UiNode(UiKind.Stack) { Vertical = true }.With(
-                    new UiNode(UiKind.StackItem) { Align = "center" }.With(new UiNode(UiKind.Box) { Text = "Active Reactions", Color = "label", FontSize = "1.2rem", TextAlign = "center" }),
+                    new UiNode(UiKind.StackItem) { Align = "center" }.With(new UiNode(UiKind.Box) { Text = Tx.active_reactions.Text, Color = "label", FontSize = "1.2rem", TextAlign = "center" }),
                     new UiNode(UiKind.StackItem).With(list))));
         }
         return root;

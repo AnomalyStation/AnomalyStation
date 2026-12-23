@@ -2,6 +2,7 @@ using Godot;
 using Anomaly.Client.Audio;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Audio;
+using Tx = Anomaly.Client.Texts.client_BetweenRoundsScreen;
 
 namespace Anomaly.Client;
 
@@ -29,7 +30,7 @@ public partial class BetweenRoundsScreen : Control
         _feed = App.Instance.Feed as GameClient;
         if (_feed == null)
         {
-            App.Instance.GoToConnect("There is no connection.");
+            App.Instance.GoToConnect(Tx.there_is_no_connection.Text);
             return;
         }
         Name = "BetweenRounds";
@@ -52,11 +53,11 @@ public partial class BetweenRoundsScreen : Control
         _panel = new PanelContainer { AnchorLeft = 0.25f, AnchorRight = 0.75f, AnchorTop = 0.42f, AnchorBottom = 0.42f, GrowVertical = GrowDirection.End };
         _panel.AddThemeStyleboxOverride("panel", ConnectScreen.Frame(new Color(0.45f, 0.68f, 1f, 0.55f)));
         _column = new VBoxContainer();
-        _title = new Label { Text = "Please wait", HorizontalAlignment = HorizontalAlignment.Center };
+        _title = new Label { Text = Tx.please_wait.Text, HorizontalAlignment = HorizontalAlignment.Center };
         _title.AddThemeFontOverride("font", Hud.LoadingCover.HeadingFont);
         _title.AddThemeColorOverride("font_color", new Color(0.55f, 0.75f, 1f));
         _status = new Label { Text = _feed.BetweenRoundsStatus, HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
-        _detail = new Label { Text = "The next round starts in a moment.", HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _detail = new Label { Text = Tx.the_next_round_starts_in_a_moment.Text, HorizontalAlignment = HorizontalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         _status.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
         _detail.AddThemeColorOverride("font_color", new Color(0.6f, 0.63f, 0.7f));
         foreach (Label text in new[] { _status, _detail })

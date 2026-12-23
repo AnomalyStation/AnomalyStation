@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LaborClaimConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,27 +16,27 @@ public static class LaborClaimConsole
         bool can_go_home = data.Truthy("can_go_home");
         double unclaimed_points = data.Num("unclaimed_points");
         var list = new UiNode(UiKind.LabeledList) { Key = "status" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "info", Label = "Status", Text = data.Str("status_info") });
+            new UiNode(UiKind.LabeledItem) { Key = "info", Label = Tx.status.Text, Text = data.Str("status_info") });
         if (data.Truthy("shuttle_exists"))
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "shuttle", Label = "Shuttle controls" }.With(
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "shuttle", Label = Tx.shuttle_controls.Text }.With(
                 new UiNode(UiKind.Button)
                 {
                     Key = "move",
-                    Text = "Move shuttle",
+                    Text = Tx.move_shuttle.Text,
                     Disabled = !can_go_home,
                     OnClick = () => c.Act("move_shuttle"),
                 }));
         list.With(
-            new UiNode(UiKind.LabeledItem) { Key = "points", Label = "Points", Text = data.Str("id_points") },
+            new UiNode(UiKind.LabeledItem) { Key = "points", Label = Tx.points.Text, Text = data.Str("id_points") },
             new UiNode(UiKind.LabeledItem)
             {
                 Key = "unclaimed",
-                Label = "Unclaimed points",
+                Label = Tx.unclaimed_points.Text,
                 Text = data.Str("unclaimed_points"),
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "claim",
-                    Text = "Claim points",
+                    Text = Tx.claim_points.Text,
                     Disabled = unclaimed_points == 0,
                     OnClick = () => c.Act("claim_points"),
                 },
@@ -43,15 +44,10 @@ public static class LaborClaimConsole
         // tg: LaborClaimConsole.jsx:17  <Window width={315} height={440}>
         return c.Window(315, 440, null,
             new UiNode(UiKind.Section) { Key = "main" }.With(list),
-            new UiNode(UiKind.Section) { Key = "directions", Title = "Directions" }.With(new UiNode(UiKind.Box)
+            new UiNode(UiKind.Section) { Key = "directions", Title = Tx.directions.Text }.With(new UiNode(UiKind.Box)
             {
                 Wrap = true,
-                Text = "Collect boulders and ores from the mining area and bring them to the unloading machine. Then, pull the lever to smelt "
-                    + "them into sheets. Use the production console to dispense the sheets, and then bring bring them to the claim console to "
-                    + "earn points.\n\nBoulders cannot be smelted directly, and will require additional manual processing - strike them with "
-                    + "a pickaxe to break them down further.\n\nSheets smelted from the labor camp's furnace will be stamped with an official "
-                    + "seal of quality. Only stamped sheets can be claimed for points - so don't bother trying to strip down tables and chairs "
-                    + "for bonus metal.",
+                Text = Tx.collect_boulders_and_ores_from_the_minin.Text,
             }));
     }
 }

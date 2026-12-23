@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemSeparator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,7 +20,7 @@ public static class ChemSeparator
         Value = holder.Num("total_volume"),
         Color = holder.Str("color"),
         Width = width,
-        Text = TguiFormat.JsNumber(Math.Ceiling(holder.Num("total_volume"))) + " of " + TguiFormat.JsNumber(holder.Num("maximum_volume")) + " units at " + TguiFormat.JsNumber(Math.Ceiling(holder.Num("temp"))) + "K",
+        Text = Loc.T(Tx.of_units_at_k, TguiFormat.JsNumber(Math.Ceiling(holder.Num("total_volume"))), TguiFormat.JsNumber(holder.Num("maximum_volume")), TguiFormat.JsNumber(Math.Ceiling(holder.Num("temp")))),
     };
 
     // tg: ChemSeparator.tsx:31
@@ -32,7 +33,7 @@ public static class ChemSeparator
         bool hasBeaker = beaker?.Truthy ?? false, hasFuel = fuel?.Truthy ?? false;
 
         UiNode list = new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "flask", Label = "Flask:" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "flask", Label = Tx.flask.Text }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem).With(HolderBar("flaskBar", flask, "170px")),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
@@ -41,11 +42,11 @@ public static class ChemSeparator
                     TextAlign = "center",
                     Icon = "arrow-down",
                     Disabled = flask.Num("total_volume") <= 0 || !hasBeaker,
-                    Text = "Drain",
+                    Text = Tx.drain.Text,
                     OnClick = () => c.Act("drain"),
                 }))),
             hasBeaker
-                ? new UiNode(UiKind.LabeledItem) { Key = "beaker", Label = "Beaker:" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
+                ? new UiNode(UiKind.LabeledItem) { Key = "beaker", Label = Tx.beaker.Text }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                     new UiNode(UiKind.StackItem).With(HolderBar("beakerBar", beaker, "170px")),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
@@ -54,11 +55,11 @@ public static class ChemSeparator
                         TextAlign = "center",
                         Icon = "filter",
                         Disabled = beaker.Num("total_volume") <= 0,
-                        Text = "Filter",
+                        Text = Tx.filter.Text,
                         OnClick = () => c.Act("filter"),
                     })))
                 : null,
-            new UiNode(UiKind.LabeledItem) { Key = "knob", Label = "Burner Knob:" }.With(new UiNode(UiKind.Knob)
+            new UiNode(UiKind.LabeledItem) { Key = "knob", Label = Tx.burner_knob.Text }.With(new UiNode(UiKind.Knob)
             {
                 Key = "knobValue",
                 Size = 1.3,
@@ -70,18 +71,18 @@ public static class ChemSeparator
                 OnChange = value => c.Act("knob", ("amount", value)),
             }),
             hasFuel
-                ? new UiNode(UiKind.LabeledItem) { Key = "fuel", Label = "Fuel Source:" }.With(HolderBar("fuelBar", fuel, "170px"))
+                ? new UiNode(UiKind.LabeledItem) { Key = "fuel", Label = Tx.fuel_source.Text }.With(HolderBar("fuelBar", fuel, "170px"))
                 : null,
             // tg: :213  condenser_installed && (flask.total_volume > 0 || beaker?.total_volume > 0) && fuel?.total_volume > 0
             data.Truthy("condenser_installed") && (flask.Num("total_volume") > 0 || (hasBeaker && beaker.Num("total_volume") > 0)) && hasFuel && fuel.Num("total_volume") > 0
-                ? new UiNode(UiKind.LabeledItem) { Key = "cooling", Label = "Cooling:" }.With(new UiNode(UiKind.Button)
+                ? new UiNode(UiKind.LabeledItem) { Key = "cooling", Label = Tx.cooling.Text }.With(new UiNode(UiKind.Button)
                 {
                     Key = "cool",
                     Icon = "thermometer-full",
                     Disabled = data.Truthy("burner_on"),
                     Selected = data.Truthy("condenser_on"),
                     FontSize = "15px",
-                    Text = "Start",
+                    Text = Tx.start.Text,
                     OnClick = () => c.Act("cool"),
                 })
                 : null);

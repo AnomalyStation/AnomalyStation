@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemReactionChamber;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -56,7 +57,7 @@ public static class ChemReactionChamber
         return c.Window(290, 570, null,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem).With(
-                    new UiNode(UiKind.Section) { Title = "Conditions", Buttons = ChemMixingChamber.TargetButtons(c) }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.conditions.Text, Buttons = ChemMixingChamber.TargetButtons(c) }.With(
                         new UiNode(UiKind.Stack) { Vertical = true }.With(
                             new UiNode(UiKind.StackItem).With(
                                 new UiNode(UiKind.Stack) { Fill = true }.With(
@@ -79,12 +80,12 @@ public static class ChemReactionChamber
                                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                                         new UiNode(UiKind.Button) { Key = "ph-help", Color = "transparent", Icon = "question", Tooltip = PhTooltip })))))),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Title = "Settings", Fill = true, Scrollable = true, Buttons = ChemMixingChamber.StateBox(c) }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.settings.Text, Fill = true, Scrollable = true, Buttons = ChemMixingChamber.StateBox(c) }.With(
                         new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                             new UiNode(UiKind.StackItem).With(
                                 new UiNode(UiKind.LabeledList).With(
-                                    Limit(c, "Acidic pH limit", "acidic", "acidic", data.Num("reagentAcidic")),
-                                    Limit(c, "Alkaline pH limit", "alkaline", "alkaline", data.Num("reagentAlkaline")))),
+                                    Limit(c, Tx.acidic_ph_limit.Text, "acidic", "acidic", data.Num("reagentAcidic")),
+                                    Limit(c, Tx.alkaline_ph_limit.Text, "alkaline", "alkaline", data.Num("reagentAlkaline")))),
                             new UiNode(UiKind.StackItem).With(ChemMixingChamber.AddRow(c)),
                             new UiNode(UiKind.StackItem).With(
                                 new UiNode(UiKind.Stack) { Vertical = true }.With(
@@ -105,7 +106,7 @@ public static class ChemReactionChamber
                                             OnClick = () => c.Act("remove", ("chem", reagent.Str("name"))),
                                         }))))))),
                 new UiNode(UiKind.StackItem) { Grow = 0.7 }.With(
-                    new UiNode(UiKind.Section) { Title = "Catalysts", Fill = true, Scrollable = true }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.catalysts.Text, Fill = true, Scrollable = true }.With(
                         new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                             catalysts.Select(reagent => ChemMixingChamber.ReagentRow(reagent, "catalyst-row-",
                                 new UiNode(UiKind.Button)

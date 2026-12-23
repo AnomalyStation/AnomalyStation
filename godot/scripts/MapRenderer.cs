@@ -8,6 +8,7 @@ using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_MapRenderer;
 
 namespace Anomaly.Client;
 
@@ -169,7 +170,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public IEnumerator<float> BuildSteps(MapGrid map, ReplicaWorld replica, AppearanceTextures textures)
     {
         var watch = Stopwatch.StartNew();
-        BuildPhase = "Planning the map";
+        BuildPhase = Tx.planning_the_map.Text;
         _width = map.Width;
         _height = map.Height;
         _levels = map.Levels;
@@ -198,7 +199,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         foreach (ChunkPlan planned in _plan.Chunks)
             DropEngineTiles(planned, engines);
         Dev.FrameProbe.Mark("build/plan", watch);
-        BuildPhase = "Laying the floors and walls";
+        BuildPhase = Tx.laying_the_floors_and_walls.Text;
         yield return 0.1f;
 
         _quadMesh = WorldMeshes.PictureBox();
@@ -282,7 +283,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             // the models' textures decode on the thread pool while the records are laid (each model starts its own), and the models that
             // found theirs decoding are built after the loop, waiting for them: the join decodes in parallel, not one texture after another
             _models.WaitForTextures = false;
-            BuildPhase = "Placing the things";
+            BuildPhase = Tx.placing_the_things.Text;
             int things = _plan.Chunks.Sum(c => c.Placed.Count), placedSoFar = 0;
             foreach (ChunkPlan chunk in _plan.Chunks)
             {
@@ -300,7 +301,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 yield return 0.32f + 0.5f * placedSoFar / Math.Max(1, things);
             }
             Dev.FrameProbe.Mark("build/records", watch);
-            BuildPhase = "Building the models";
+            BuildPhase = Tx.building_the_models.Text;
             _models.WaitForTextures = true;
             List<StaticRecord> awaiting = _awaitingIcons.ToList();
             for (int i = 0; i < awaiting.Count; i++)
@@ -311,7 +312,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
             _models.WaitForTextures = false; // in play a model whose textures are not in waits for them off the frame (RetryAwaitingIcons)
             Dev.FrameProbe.Mark("build/models", watch);
-            BuildPhase = "Packing the pictures";
+            BuildPhase = Tx.packing_the_pictures.Text;
             int rebuilt = 0;
             foreach (ChunkBatch batch in _batches.Values)
             {
@@ -827,7 +828,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             : t.Tile.Shape == TileShape.Floor && t.Tile.TypeIndex >= 0 && t.Tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[t.Tile.TypeIndex]))))
         {
             var items = page.ToList();
-            string name = "Tiles" + page.Key.Page + (page.Key.Glass ? "Glass" : "");
+            string name = "Tiles" + page.Key.Page + (page.Key.Glass ? Tx.glass.Text : "");
             used.Add(name);
             MultiMeshInstance3D node = root.GetNodeOrNull<MultiMeshInstance3D>(name);
             if (node == null)

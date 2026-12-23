@@ -1,0 +1,10 @@
+n0-fixed-value = 0 (fixed value)
+n1-fixed-value = 1 (fixed value)
+action = Action
+scale = Scale
+translate = Translate
+shear = Shear
+rotate = Rotate
+pixel-enhanced-transforming = Pixel Enhanced Transforming
+pet = PET
+nobody-wants-to-learn-matrix-math = Nobody Wants to Learn Matrix Math

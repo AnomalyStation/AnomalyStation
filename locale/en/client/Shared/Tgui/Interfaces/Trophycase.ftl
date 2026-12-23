@@ -1,0 +1,10 @@
+insert-key-for-historian-mode = Insert key for historian mode
+lock-historian-mode = Lock historian mode
+edit-description = Edit description
+a-holographic-trophy-is-already-present = A holographic trophy is already present. Replace it with a new trophy to create a new recording.
+no-trophies-located = No trophies located.
+recording-has-begun-trophy-data-will-be = Recording has begun. Trophy data will be saved overnight, as long as the trophy stays within an intact case.
+new-trophy-detected-please-record-a-desc = New trophy detected. Please record a description to begin archival.
+this-exhibit-is-empty-history-awaits-you = This exhibit is empty. History awaits your contribution!
+this-exhibit-is-under-construction-get-t = This exhibit is under construction. Get the curator's key to finalize your contribution!
+under-construction = Under construction.

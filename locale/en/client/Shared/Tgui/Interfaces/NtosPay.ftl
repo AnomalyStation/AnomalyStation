@@ -1,0 +1,13 @@
+you-need-to-insert-your-id-card = You need to insert your ID card into the card slot in order to use this application.
+hi = Hi, { $a1 }.
+your-pay-token-is = Your pay token is { $a1 }.
+account-balance-credit = Account balance: { $a1 } credit{ $a2 }
+transfer-money = Transfer Money
+pay-token = Pay Token
+send-credits = Send credits
+get-token = Get Token
+full-name-of-account = Full name of account.
+get-it = Get it
+amount = Amount
+reason = Reason
+transaction-history = Transaction History

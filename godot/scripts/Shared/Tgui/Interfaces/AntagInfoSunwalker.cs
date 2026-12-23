@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoSunwalker;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,18 +26,18 @@ public static class AntagInfoSunwalker
                     new UiNode(UiKind.Section) { Key = "intro", Fill = true }.With(
                         new UiNode(UiKind.Stack) { Key = "intro", Vertical = true, Fill = true }.With(
                             new UiNode(UiKind.StackItem) { Key = "title" }.With(
-                                new UiNode(UiKind.Box) { Key = "title", FontSize = "25px", Text = "You are the Sunwalker" }),
+                                new UiNode(UiKind.Box) { Key = "title", FontSize = "25px", Text = Tx.you_are_the_sunwalker.Text }),
                             // tg: AntagInfoSunwalker.tsx:22  two <BlockQuote>s
-                            Quote("quote1", "You are an ancient voidwalker, having been caught in a supernova. You are altered, and hateful."),
-                            Quote("quote2", "There will be no lessons or enlightenment, they wont survive to learn from it."),
+                            Quote("quote1", Tx.you_are_an_ancient_voidwalker_having_bee.Text),
+                            Quote("quote2", Tx.there_will_be_no_lessons_or_enlightenmen.Text),
                             new UiNode(UiKind.Divider) { Key = "divider" }))),
                 // tg: AntagInfoSunwalker.tsx:36  <Section fill title="Powers"><LabeledList>
                 new UiNode(UiKind.StackItem) { Key = "right", Width = "60%" }.With(
-                    new UiNode(UiKind.Section) { Key = "powers", Title = "Powers", Fill = true }.With(
+                    new UiNode(UiKind.Section) { Key = "powers", Title = Tx.powers.Text, Fill = true }.With(
                         new UiNode(UiKind.LabeledList) { Key = "powers" }.With(
-                            Power("dive", "Space Dive", "You can move under the station from space, use this to hunt and get to isolated sections of space."),
-                            Power("slash", "Burning Slash", "Your attacks deal great burn damage and ignite those hit."),
-                            Power("physiology", "Burning Physiology", "Your very skin heats the air around you, while the vacuum of space mends any wounds your body might have sustained. You can move through glass freely, but are slowed in gravity."),
-                            Power("charge", "Stellar Charge", "With an exploding burning speed, charge forwards, dealing damage and burning the surroundings.")))))));
+                            Power("dive", Tx.space_dive.Text, Tx.you_can_move_under_the_station_from.Text),
+                            Power("slash", Tx.burning_slash.Text, Tx.your_attacks_deal_great_burn_damage_and.Text),
+                            Power("physiology", Tx.burning_physiology.Text, Tx.your_very_skin_heats_the_air_around.Text),
+                            Power("charge", Tx.stellar_charge.Text, Tx.with_an_exploding_burning_speed_charge_f.Text)))))));
     }
 }

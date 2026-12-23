@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CommunicationsConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -47,7 +48,7 @@ public static class CommunicationsConsole
             MAIN => PageMain(c),
             MESSAGES => PageMessages(c),
             BUYING_SHUTTLE => PageBuyingShuttle(c),
-            _ => new UiNode(UiKind.Box) { Key = "page", Text = "Page not implemented: " + page },
+            _ => new UiNode(UiKind.Box) { Key = "page", Text = Loc.T(Tx.page_not_implemented, page) },
         };
 
         var content = new List<UiNode>();
@@ -55,30 +56,30 @@ public static class CommunicationsConsole
             content.Add(NoConnectionModal());
         if (canLogOut || !authenticated)
         {
-            content.Add(new UiNode(UiKind.Section) { Key = "auth", Title = "Authentication" }.With(new UiNode(UiKind.Button)
+            content.Add(new UiNode(UiKind.Section) { Key = "auth", Title = Tx.authentication.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "toggleAuthentication",
                 Icon = authenticated ? "sign-out-alt" : "sign-in-alt",
                 Color = authenticated ? "bad" : "good",
-                Text = authenticated ? "Log Out" + (string.IsNullOrEmpty(authorizeName) ? "" : $" ({authorizeName})") : "Log In",
+                Text = authenticated ? Loc.T(Tx.log_out, string.IsNullOrEmpty(authorizeName) ? "" : $" ({authorizeName})") : Tx.log_in.Text,
                 OnClick = () => c.Act("toggleAuthentication"),
             }));
         }
         if (canRequestSafeCode)
         {
-            content.Add(new UiNode(UiKind.Section) { Key = "safecode", Title = "Emergency Safe Code" }.With(new UiNode(UiKind.Button)
+            content.Add(new UiNode(UiKind.Section) { Key = "safecode", Title = Tx.emergency_safe_code.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "requestSafeCodes",
                 Icon = "key",
                 Color = "good",
-                Text = "Request Safe Code",
+                Text = Tx.request_safe_code.Text,
                 OnClick = () => c.Act("requestSafeCodes"),
             }));
         }
         else if (safeCodeDeliveryWait != 0)
         {
-            content.Add(new UiNode(UiKind.Section) { Key = "safecodewait", Title = "Emergency Safe Code Delivery", Color = "label" }.With(
-                new UiNode(UiKind.Box) { Text = $"Drop pod to {data.Str("safeCodeDeliveryArea")} in {Math.Round(safeCodeDeliveryWait / 10)}s" }));
+            content.Add(new UiNode(UiKind.Section) { Key = "safecodewait", Title = Tx.emergency_safe_code_delivery.Text, Color = "label" }.With(
+                new UiNode(UiKind.Box) { Text = Loc.T(Tx.drop_pod_to_in_s, data.Str("safeCodeDeliveryArea"), Math.Round(safeCodeDeliveryWait / 10)) }));
         }
         if (authenticated)
             content.Add(currentPage);
@@ -119,7 +120,7 @@ public static class CommunicationsConsole
         var sections = new List<UiNode>();
         if (!syndicate)
         {
-            var shuttle = new UiNode(UiKind.Section) { Key = "shuttle", Title = "Emergency Shuttle" };
+            var shuttle = new UiNode(UiKind.Section) { Key = "shuttle", Title = Tx.emergency_shuttle.Text };
             if (shuttleCalled)
             {
                 shuttle.Children.Add(c.ButtonConfirm("recallShuttle", new UiNode(UiKind.Button)
@@ -128,9 +129,9 @@ public static class CommunicationsConsole
                     Color = "bad",
                     Disabled = !canRecallShuttles || !shuttleRecallable,
                     Tooltip = canRecallShuttles && !shuttleRecallable
-                        ? "It's too late for the emergency shuttle to be recalled."
-                        : "You do not have permission to recall the emergency shuttle.",
-                    Text = "Recall Emergency Shuttle",
+                        ? Tx.its_too_late_for_the_emergency_shuttle.Text
+                        : Tx.you_do_not_have_permission_to_recall.Text,
+                    Text = Tx.recall_emergency_shuttle.Text,
                     OnClick = () => c.Act("recallShuttle"),
                 }));
             }
@@ -142,24 +143,24 @@ public static class CommunicationsConsole
                     Icon = "space-shuttle",
                     Disabled = !canEvacNow,
                     Tooltip = !canEvacNow ? canEvac.AsStr() : null,
-                    Text = "Call Emergency Shuttle",
+                    Text = Tx.call_emergency_shuttle.Text,
                     OnClick = () => c.SetState("callingShuttle", true),
                 });
             }
             if (shuttleCalledPreviously)
             {
                 shuttle.Children.Add(shuttleLastCalled != null
-                    ? new UiNode(UiKind.Box) { Key = "lastcalled", Text = "Most recent shuttle call/recall traced to: " + shuttleLastCalled }
-                    : new UiNode(UiKind.Box) { Key = "lastcalled", Text = "Unable to trace most recent shuttle/recall signal." });
+                    ? new UiNode(UiKind.Box) { Key = "lastcalled", Text = Loc.T(Tx.most_recent_shuttle_call_recall_traced_t, shuttleLastCalled) }
+                    : new UiNode(UiKind.Box) { Key = "lastcalled", Text = Tx.unable_to_trace_most_recent_shuttle_reca.Text });
             }
             sections.Add(shuttle);
         }
 
         if (canSetAlertLevel)
         {
-            sections.Add(new UiNode(UiKind.Section) { Key = "alert", Title = "Alert Level" }.With(
+            sections.Add(new UiNode(UiKind.Section) { Key = "alert", Title = Tx.alert_level.Text }.With(
                 new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "current" }.With(new UiNode(UiKind.Box) { Text = $"Currently on {Capitalize(alertLevel)} Alert" }),
+                    new UiNode(UiKind.StackItem) { Key = "current" }.With(new UiNode(UiKind.Box) { Text = Loc.T(Tx.currently_on_alert, Capitalize(alertLevel)) }),
                     new UiNode(UiKind.StackItem) { Key = "buttons" }.With(
                         AlertButton(c, "green", () => c.SetState("newAlertLevel", "green")),
                         AlertButton(c, "blue", () => c.SetState("newAlertLevel", "blue"))))));
@@ -167,20 +168,20 @@ public static class CommunicationsConsole
 
         var functions = new List<UiNode>();
         if (canMakeAnnouncement)
-            functions.Add(new UiNode(UiKind.Button) { Key = "announce", Icon = "bullhorn", Text = "Make Priority Announcement", OnClick = () => c.Act("makePriorityAnnouncement") });
+            functions.Add(new UiNode(UiKind.Button) { Key = "announce", Icon = "bullhorn", Text = Tx.make_priority_announcement.Text, OnClick = () => c.Act("makePriorityAnnouncement") });
         if (canToggleEmergencyAccess)
         {
             functions.Add(c.ButtonConfirm("emergencyAccess", new UiNode(UiKind.Button)
             {
                 Icon = "id-card-o",
                 Color = emergencyAccess ? "bad" : null,
-                Text = (emergencyAccess ? "Disable" : "Enable") + " Emergency Maintenance Access",
+                Text = Loc.T(Tx.emergency_maintenance_access, emergencyAccess ? Tx.disable.Text : Tx.enable.Text),
                 OnClick = () => c.Act("toggleEmergencyAccess"),
             }));
         }
         if (!syndicate)
-            functions.Add(new UiNode(UiKind.Button) { Key = "status", Icon = "desktop", Text = "Set Status Display", OnClick = () => c.Act("setState", ("state", CHANGING_STATUS)) });
-        functions.Add(new UiNode(UiKind.Button) { Key = "messages", Icon = "envelope-o", Text = "Message List", OnClick = () => c.Act("setState", ("state", MESSAGES)) });
+            functions.Add(new UiNode(UiKind.Button) { Key = "status", Icon = "desktop", Text = Tx.set_status_display.Text, OnClick = () => c.Act("setState", ("state", CHANGING_STATUS)) });
+        functions.Add(new UiNode(UiKind.Button) { Key = "messages", Icon = "envelope-o", Text = Tx.message_list.Text, OnClick = () => c.Act("setState", ("state", MESSAGES)) });
         if (canBuyShuttles != null && !(canBuyShuttles.Kind is UiValueKind.Number or UiValueKind.False && canBuyShuttles.AsNum() == 0))
         {
             bool canBuy = canBuyShuttles.AsNum() == 1 && canBuyShuttles.Kind != UiValueKind.String;
@@ -190,39 +191,39 @@ public static class CommunicationsConsole
                 Icon = "shopping-cart",
                 Disabled = !canBuy,
                 Tooltip = !canBuy ? canBuyShuttles.AsStr() : null, // canBuyShuttles is a string detailing the fail reason
-                Text = "Purchase Shuttle",
+                Text = Tx.purchase_shuttle.Text,
                 OnClick = () => c.Act("setState", ("state", BUYING_SHUTTLE)),
             });
         }
         if (canMessageAssociates)
-            functions.Add(new UiNode(UiKind.Button) { Key = "associates", Icon = "comment-o", Disabled = !importantActionReady, Text = "Send message to " + (emagged ? "[UNKNOWN]" : "CentCom"), OnClick = () => c.SetState("messagingAssociates", true) });
+            functions.Add(new UiNode(UiKind.Button) { Key = "associates", Icon = "comment-o", Disabled = !importantActionReady, Text = Loc.T(Tx.send_message_to, emagged ? "[UNKNOWN]" : "CentCom"), OnClick = () => c.SetState("messagingAssociates", true) });
         if (canRequestNuke)
-            functions.Add(new UiNode(UiKind.Button) { Key = "nuke", Icon = "radiation", Disabled = !importantActionReady, Text = "Request Nuclear Authentication Codes", OnClick = () => c.SetState("requestingNukeCodes", true) });
+            functions.Add(new UiNode(UiKind.Button) { Key = "nuke", Icon = "radiation", Disabled = !importantActionReady, Text = Tx.request_nuclear_authentication_codes.Text, OnClick = () => c.SetState("requestingNukeCodes", true) });
         if (emagged && !syndicate)
-            functions.Add(new UiNode(UiKind.Button) { Key = "restore", Icon = "undo", Text = "Restore Backup Routing Data", OnClick = () => c.Act("restoreBackupRoutingData") });
-        sections.Add(new UiNode(UiKind.Section) { Key = "functions", Title = "Functions" }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(functions)));
+            functions.Add(new UiNode(UiKind.Button) { Key = "restore", Icon = "undo", Text = Tx.restore_backup_routing_data.Text, OnClick = () => c.Act("restoreBackupRoutingData") });
+        sections.Add(new UiNode(UiKind.Section) { Key = "functions", Title = Tx.functions.Text }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(functions)));
 
         if (canMessageAssociates && messagingAssociates)
         {
             sections.Add(MessageModal(c, "associatesModal",
-                $"Message to transmit to {(emagged ? "[ABNORMAL ROUTING COORDINATES]" : "CentCom")} via quantum entanglement",
-                "Please be aware that this process is very expensive, and abuse will lead to...termination. Transmission does not guarantee a response.",
-                "bullhorn", "Send", null,
+                Loc.T(Tx.message_to_transmit_to_via_quantum_entan, emagged ? Tx.abnormal_routing_coordinates.Text : "CentCom"),
+                Tx.please_be_aware_that_this_process_is.Text,
+                "bullhorn", Tx.send.Text, null,
                 () => c.SetState("messagingAssociates", false),
                 message => { c.SetState("messagingAssociates", false); c.Act("messageAssociates", ("message", message)); }));
         }
         if (canRequestNuke && requestingNukeCodes)
         {
             sections.Add(MessageModal(c, "nukeModal",
-                "Reason for requesting nuclear self-destruct codes",
-                "Misuse of the nuclear request system will not be tolerated under any circumstances. Transmission does not guarantee a response.",
-                "bomb", "Request Codes", null,
+                Tx.reason_for_requesting_nuclear_self_destr.Text,
+                Tx.misuse_of_the_nuclear_request_system_wil.Text,
+                "bomb", Tx.request_codes.Text, null,
                 () => c.SetState("requestingNukeCodes", false),
                 reason => { c.SetState("requestingNukeCodes", false); c.Act("requestNukeCodes", ("reason", reason)); }));
         }
         if (callingShuttle)
         {
-            sections.Add(MessageModal(c, "shuttleModal", "Nature of emergency", null, "space-shuttle", "Call Shuttle", callShuttleReasonMinLength,
+            sections.Add(MessageModal(c, "shuttleModal", Tx.nature_of_emergency.Text, null, "space-shuttle", Tx.call_shuttle.Text, callShuttleReasonMinLength,
                 () => c.SetState("callingShuttle", false),
                 reason => { c.SetState("callingShuttle", false); c.Act("callShuttle", ("reason", reason)); }));
         }
@@ -230,7 +231,7 @@ public static class CommunicationsConsole
         {
             sections.Add(new UiNode(UiKind.Modal) { Key = "alertModal" }.With(
                 new UiNode(UiKind.Stack) { Vertical = true, Width = "300px" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { FontSize = "16px", TextAlign = "center", Text = "Swipe ID to confirm change" }),
+                    new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { FontSize = "16px", TextAlign = "center", Text = Tx.swipe_id_to_confirm_change.Text }),
                     new UiNode(UiKind.StackItem) { Key = "buttons" }.With(
                         new UiNode(UiKind.Button)
                         {
@@ -238,14 +239,14 @@ public static class CommunicationsConsole
                             Icon = "id-card-o",
                             Color = "good",
                             FontSize = "16px",
-                            Text = "Swipe ID",
+                            Text = Tx.swipe_id.Text,
                             OnClick = () =>
                             {
                                 c.Act("changeSecurityLevel", ("newSecurityLevel", newAlertLevel));
                                 c.SetState("newAlertLevel", "");
                             },
                         },
-                        new UiNode(UiKind.Button) { Key = "cancel", Icon = "times", Color = "bad", FontSize = "16px", Text = "Cancel", OnClick = () => c.SetState("newAlertLevel", "") }))));
+                        new UiNode(UiKind.Button) { Key = "cancel", Icon = "times", Color = "bad", FontSize = "16px", Text = Tx.cancel.Text, OnClick = () => c.SetState("newAlertLevel", "") }))));
         }
         // tg: Main.tsx:301-347  the allied sectors (canSendToSectors): the cross-server messages, never offered (no other server)
         return new UiNode(UiKind.Box) { Key = "page" }.With(sections);
@@ -301,7 +302,7 @@ public static class CommunicationsConsole
                     Icon = icon,
                     Color = "good",
                     Disabled = !longEnough,
-                    Tooltip = !longEnough ? "You need a longer reason." : "",
+                    Tooltip = !longEnough ? Tx.you_need_a_longer_reason.Text : "",
                     Text = buttonText,
                     OnClick = () =>
                     {
@@ -313,7 +314,7 @@ public static class CommunicationsConsole
                         }
                     },
                 },
-                new UiNode(UiKind.Button) { Key = "back", Icon = "times", Color = "bad", Text = "Cancel", OnClick = onBack }));
+                new UiNode(UiKind.Button) { Key = "back", Icon = "times", Color = "bad", Text = Tx.cancel.Text, OnClick = onBack }));
         if (!string.IsNullOrEmpty(notice))
             column.Children.Add(new UiNode(UiKind.StackItem) { Key = "notice" }.With(new UiNode(UiKind.Box) { Wrap = true, Text = notice }));
         return new UiNode(UiKind.Modal) { Key = key }.With(column);
@@ -335,11 +336,11 @@ public static class CommunicationsConsole
                     {
                         Key = "backButton",
                         Icon = "chevron-left",
-                        Text = "Back",
+                        Text = Tx.back.Text,
                         OnClick = () => c.Act("setState", ("state", MAIN)),
                     }),
                     new UiNode(UiKind.StackItem) { Key = "budget" }.With(
-                        new UiNode(UiKind.Box) { Key = "budgetText", Bold = true, Color = "good", Text = TguiFormat.JsNumber(budget) + " cr" },
+                        new UiNode(UiKind.Box) { Key = "budgetText", Bold = true, Color = "good", Text = Loc.T(Tx.cr, TguiFormat.JsNumber(budget)) },
                         new UiNode(UiKind.Icon) { Key = "coins", Icon = "coins", Color = "gold" }))));
         int index = 0;
         foreach (UiValue shuttle in SortShuttles(data.Arr("shuttles")))
@@ -364,9 +365,9 @@ public static class CommunicationsConsole
 
         string buttonTooltip = null;
         if (budget < creditCost)
-            buttonTooltip = $"You need {TguiFormat.JsNumber(creditCost - budget)} more {displayedCurrencyFullName}.";
+            buttonTooltip = Loc.T(Tx.you_need_more, TguiFormat.JsNumber(creditCost - budget), displayedCurrencyFullName);
         else if (departmentLocked)
-            buttonTooltip = $"Requires {departmentName} Department to have the highest employees count.";
+            buttonTooltip = Loc.T(Tx.requires_department_to_have_the_highest, departmentName);
         else if (emagOnly)
             buttonTooltip = EMAG_SHUTTLE_NOTICE;
 
@@ -381,15 +382,15 @@ public static class CommunicationsConsole
                 Color = departmentLocked ? "danger" : emagOnly ? "red" : "default",
                 Disabled = isButtonDisabled,
                 Tooltip = buttonTooltip,
-                Text = departmentLocked ? "Locked" : emagOnly && !emagged ? "Buy" : $"{TguiFormat.JsNumber(creditCost)} {displayedCurrencyName}",
+                Text = departmentLocked ? Tx.locked.Text : emagOnly && !emagged ? Tx.buy.Text : $"{TguiFormat.JsNumber(creditCost)} {displayedCurrencyName}",
                 OnClick = () => c.Act("purchaseShuttle", ("shuttle", shuttleRef)),
             },
         }.With(
             new UiNode(UiKind.Box) { Key = "description", Wrap = true, Text = shuttle.Str("description") },
-            new UiNode(UiKind.Box) { Key = "occupancy", Color = "teal", FontSize = "10px", Text = "Occupancy Limit: " + shuttle.Str("occupancy_limit") });
+            new UiNode(UiKind.Box) { Key = "occupancy", Color = "teal", FontSize = "10px", Text = Loc.T(Tx.occupancy_limit, shuttle.Str("occupancy_limit")) });
         string prerequisites = shuttle.Str("prerequisites");
         if (!string.IsNullOrEmpty(prerequisites))
-            card.Children.Add(new UiNode(UiKind.Box) { Key = "prerequisites", Color = "violet", FontSize = "10px", Bold = true, Wrap = true, Text = "Prerequisites: " + prerequisites });
+            card.Children.Add(new UiNode(UiKind.Box) { Key = "prerequisites", Color = "violet", FontSize = "10px", Bold = true, Wrap = true, Text = Loc.T(Tx.prerequisites, prerequisites) });
         if (departmentLocked)
         {
             card.Children.Add(new UiNode(UiKind.Box)
@@ -399,7 +400,7 @@ public static class CommunicationsConsole
                 FontSize = "10px",
                 Bold = true,
                 Wrap = true,
-                Text = $"This shuttle can only be purchased if {departmentName} Department has biggest number of employees!",
+                Text = Loc.T(Tx.this_shuttle_can_only_be_purchased_if, departmentName),
             });
         }
         return card;
@@ -411,7 +412,7 @@ public static class CommunicationsConsole
         {
             Key = "backButton",
             Icon = "chevron-left",
-            Text = "Back",
+            Text = Tx.back.Text,
             OnClick = () => c.Act("setState", ("state", MAIN)),
         }),
         StatusDisplayControls.Render(c));
@@ -426,7 +427,7 @@ public static class CommunicationsConsole
             {
                 Key = "backButton",
                 Icon = "chevron-left",
-                Text = "Back",
+                Text = Tx.back.Text,
                 OnClick = () => c.Act("setState", ("state", MAIN)),
             }),
         };
@@ -445,7 +446,7 @@ public static class CommunicationsConsole
                 {
                     Icon = "trash",
                     Color = "red",
-                    Text = "Delete",
+                    Text = Tx.delete.Text,
                     // tg: messageIndex + 1 on the string key of Object.entries: "0" + 1 is "01", which text2num reads as 1
                     OnClick = () => c.Act("deleteMessage", ("message", index + "1")),
                 }),
@@ -470,5 +471,5 @@ public static class CommunicationsConsole
     // tg: CommunicationsConsole/NoConnectionModal.tsx:3
     private static UiNode NoConnectionModal() => new UiNode(UiKind.Modal) { Key = "noconnection" }.With(
         new UiNode(UiKind.Box) { Key = "icon", Color = "red", Icon = "wifi", FontSize = "48px", TextAlign = "center" },
-        new UiNode(UiKind.Box) { Key = "text", FontSize = "16px", TextAlign = "center", Text = "A connection to the station cannot be established." });
+        new UiNode(UiKind.Box) { Key = "text", FontSize = "16px", TextAlign = "center", Text = Tx.a_connection_to_the_station_cannot_be.Text });
 }

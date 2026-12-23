@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SpawnSearch;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -82,23 +83,23 @@ public static class SpawnSearch
             rows.Add(new UiNode(UiKind.Button)
             {
                 Key = "item:" + at, Fluid = true, Color = isAbstract ? "orange" : "transparent", Candystripe = true, Selected = at == selected,
-                Text = path + "   " + item.Str("name") + (isAbstract ? "   Abstract" : ""),
+                Text = path + "   " + item.Str("name") + (isAbstract ? Tx.@abstract.Text : ""),
                 OnClick = () => { if (at != selected) c.SetState("selected", at); },
                 OnDoubleClick = () => HandleSelect(item),
             });
         }
         double total = d.Num("total");
         if (total > items.Count)
-            rows.Add(new UiNode(UiKind.Box) { Key = "more", Color = "label", TextAlign = "center", Text = "Showing the first " + items.Count + " of " + (int)total + " matches: refine the search." });
+            rows.Add(new UiNode(UiKind.Box) { Key = "more", Color = "label", TextAlign = "center", Text = Loc.T(Tx.showing_the_first_of_matches_refine_the, items.Count, (int)total) });
 
-        string modeText = regexSearch ? "RegEx Mode" : "Standard Mode";
+        string modeText = regexSearch ? Tx.regex_mode.Text : Tx.standard_mode.Text;
 
-        return c.Window(400, 500, "Spawn Atom",
+        return c.Window(400, 500, Tx.spawn_atom.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "toggles" }.With(new UiNode(UiKind.Stack) { Justify = "flex-end" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "abstracts" }.With(Toggle("abstracts", "font", includeAbstracts, "Include Abstract Types", "setIncludeAbstracts", "includeAbstracts")),
-                    new UiNode(UiKind.StackItem) { Key = "names" }.With(Toggle("names", "file-signature", searchNames, "Name Search", "setNameSearch", "searchNames")),
-                    new UiNode(UiKind.StackItem) { Key = "fancy" }.With(Toggle("fancy", "wand-magic-sparkles", fancyTypes, "Fancy Type Display", "setFancyTypes", "fancyTypes")))),
+                    new UiNode(UiKind.StackItem) { Key = "abstracts" }.With(Toggle("abstracts", "font", includeAbstracts, Tx.include_abstract_types.Text, "setIncludeAbstracts", "includeAbstracts")),
+                    new UiNode(UiKind.StackItem) { Key = "names" }.With(Toggle("names", "file-signature", searchNames, Tx.name_search.Text, "setNameSearch", "searchNames")),
+                    new UiNode(UiKind.StackItem) { Key = "fancy" }.With(Toggle("fancy", "wand-magic-sparkles", fancyTypes, Tx.fancy_type_display.Text, "setFancyTypes", "fancyTypes")))),
                 new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(rows)),
                 new UiNode(UiKind.StackItem) { Key = "bar" }.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "regex", Width = "32px" }.With(new UiNode(UiKind.Button)
@@ -108,7 +109,7 @@ public static class SpawnSearch
                     }),
                     new UiNode(UiKind.StackItem) { Key = "search", Grow = 1 }.With(new UiNode(UiKind.Input)
                     {
-                        Key = "search-input", Fluid = true, AutoFocus = true, Tooltip = "Search...", TextValue = query, OnInput = HandleSearch,
+                        Key = "search-input", Fluid = true, AutoFocus = true, Tooltip = Tx.search.Text, TextValue = query, OnInput = HandleSearch,
                         OnEnter = () => HandleSelect(Selected()), Color = invalidInput ? "red" : null,
                     })))));
     }

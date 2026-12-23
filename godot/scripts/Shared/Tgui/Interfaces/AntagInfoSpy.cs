@@ -1,5 +1,6 @@
 using System.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoSpy;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -46,8 +47,8 @@ public static class AntagInfoSpy
         IReadOnlyList<UiValue> objectives = c.Data.Arr("objectives");
         bool can_change_objective = c.Data.Truthy("can_change_objective");
 
-        string howTo = "<span style='color:" + GreenColor + "'><b>Use it in hand</b> to access your uplink, and <b>right click</b> on bounty targets to steal them.</span>";
-        string sameBounty = WebUtility.HtmlEncode("Work together or work against them: The choice is yours, but ")
+        string howTo = Loc.T(Tx.use_it_in_hand_to_access_your, GreenColor);
+        string sameBounty = WebUtility.HtmlEncode(Tx.work_together_or_work_against_them_the.Text)
             + "<span style='color:" + RedColor + "'>the same bounty cannot be claimed twice.</span>";
 
         // tg: AntagInfoSpy.tsx:34  <Window width={380} height={450} theme="ntos_darkmode">
@@ -55,20 +56,19 @@ public static class AntagInfoSpy
         // objectives push the plan button under the window's edge.
         c.WindowTheme = "ntos_darkmode";
         return c.Window(380, 530, null,
-            new UiNode(UiKind.Section) { Key = "info", Title = "You are the " + (string.IsNullOrEmpty(antag_name) ? "Spy" : antag_name) + "." }.With(
+            new UiNode(UiKind.Section) { Key = "info", Title = Loc.T(Tx.you_are_the, string.IsNullOrEmpty(antag_name) ? Tx.spy.Text : antag_name) }.With(
                 new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "uplink", FontSize = "14px", Wrap = true,
-                        Text = "You have been equipped with a special uplink device disguised as " + (string.IsNullOrEmpty(uplink_location) ? "something" : uplink_location)
-                            + " that will allow you to steal from the station." },
+                        Text = Loc.T(Tx.you_have_been_equipped_with_a_special, string.IsNullOrEmpty(uplink_location) ? "something" : uplink_location) },
                     HtmlItem("how_to", howTo),
                     new UiNode(UiKind.Divider) { Key = "divider1" },
-                    new UiNode(UiKind.StackItem) { Key = "not_alone", Wrap = true, Text = "You may not be alone: There may be other spies on the station." },
+                    new UiNode(UiKind.StackItem) { Key = "not_alone", Wrap = true, Text = Tx.you_may_not_be_alone_there_may.Text },
                     HtmlItem("same_bounty", sameBounty),
                     new UiNode(UiKind.Divider) { Key = "divider2" },
                     new UiNode(UiKind.StackItem) { Key = "objectives" }.With(
-                        Objectives.ObjectivePrintout(objectives, titleMessage: "Your mission, should you choose to accept it")),
+                        Objectives.ObjectivePrintout(objectives, titleMessage: Tx.your_mission_should_you_choose_to_accept.Text)),
                     new UiNode(UiKind.Divider) { Key = "divider3" },
                     new UiNode(UiKind.StackItem) { Key = "replace", TextAlign = "center" }.With(
-                        Objectives.ReplaceObjectivesButton(c, can_change_objective, "Make Your Own Plan", "green")))));
+                        Objectives.ReplaceObjectivesButton(c, can_change_objective, Tx.make_your_own_plan.Text, "green")))));
     }
 }

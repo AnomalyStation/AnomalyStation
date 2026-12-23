@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PetBuilder;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -50,7 +51,7 @@ public static class PetBuilder
 
         UiNode finalize = new UiNode(UiKind.Button)
         {
-            Key = "finalize", Color = "green", FontSize = "27px", Icon = "paw", Text = "Finalize Pet!",
+            Key = "finalize", Color = "green", FontSize = "27px", Icon = "paw", Text = Tx.finalize_pet.Text,
             OnClick = () => c.Act("finalize_pet",
                 ("selected_path", pet?.Str("pet_path")),
                 ("selected_trick_name", trickName),
@@ -61,7 +62,7 @@ public static class PetBuilder
                 ("selected_carrier", carrier)),
         };
 
-        return c.Window(665, 325, "Create Your Pet!", new UiNode(UiKind.Stack) { Key = "body" }.With(
+        return c.Window(665, 325, Tx.create_your_pet.Text, new UiNode(UiKind.Stack) { Key = "body" }.With(
             new UiNode(UiKind.StackItem) { Key = "left", Width = "50%" }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "selector" }.With(PetSelector(specie, pet, ScrollSpecies, ScrollPets)),
                 new UiNode(UiKind.StackItem) { Key = "finalize" }.With(new UiNode(UiKind.Section) { TextAlign = "center" }.With(finalize)))),
@@ -89,12 +90,12 @@ public static class PetBuilder
 
     // tg: :262  PetDetails: the name and the gender
     private static UiNode PetDetails(TguiContext c, string name, string gender) => new UiNode(UiKind.Stack) { Key = "details", Vertical = true }.With(
-        new UiNode(UiKind.StackItem) { Key = "name-label" }.With(new UiNode(UiKind.Box) { FontSize = "16px", Text = "Pet Name" }),
+        new UiNode(UiKind.StackItem) { Key = "name-label" }.With(new UiNode(UiKind.Box) { FontSize = "16px", Text = Tx.pet_name.Text }),
         new UiNode(UiKind.StackItem) { Key = "name" }.With(new UiNode(UiKind.Input)
         {
             Key = "pet-name", Width = "220px", MaxLength = 30, TextValue = name ?? "", OnInput = v => c.Local.SetQuiet("selectedName", v ?? ""),
         }),
-        new UiNode(UiKind.StackItem) { Key = "gender-label" }.With(new UiNode(UiKind.Box) { FontSize = "16px", Text = "Pet Gender" }),
+        new UiNode(UiKind.StackItem) { Key = "gender-label" }.With(new UiNode(UiKind.Box) { FontSize = "16px", Text = Tx.pet_gender.Text }),
         new UiNode(UiKind.StackItem) { Key = "gender" }.With(new UiNode(UiKind.Stack).With(
             GenderButton(c, gender, "male", "mars"), GenderButton(c, gender, "female", "venus"), GenderButton(c, gender, "neuter", "neuter"))));
 
@@ -120,7 +121,7 @@ public static class PetBuilder
         for (int i = 0; i < sequences.Length; i++)
         {
             int index = i;
-            moves.With(new UiNode(UiKind.LabeledItem) { Key = "move" + i, Label = "Move " + (i + 1) }.With(new UiNode(UiKind.Dropdown)
+            moves.With(new UiNode(UiKind.LabeledItem) { Key = "move" + i, Label = Loc.T(Tx.move, i + 1) }.With(new UiNode(UiKind.Dropdown)
             {
                 Key = "move-dropdown" + i, Options = options, TextValue = sequences[i], OnSelected = v => c.SetState("move" + index, v),
             }));
@@ -130,7 +131,7 @@ public static class PetBuilder
             Key = "trick",
             Title = trickName,
             // tg's Button.Input "Rename": the typed name is the trick's on Enter
-            Buttons = new UiNode(UiKind.Input) { Key = "trick-name", TextValue = trickName, Tooltip = "Rename", OnInput = v => c.Local.SetQuiet("typedTrick", v ?? ""), OnEnter = () => c.SetState("trickName", c.UseState("typedTrick", trickName)) },
+            Buttons = new UiNode(UiKind.Input) { Key = "trick-name", TextValue = trickName, Tooltip = Tx.rename.Text, OnInput = v => c.Local.SetQuiet("typedTrick", v ?? ""), OnEnter = () => c.SetState("trickName", c.UseState("typedTrick", trickName)) },
         }.With(moves);
     }
 }

@@ -1,3 +1,5 @@
+using Tx = Anomaly.Client.Texts.client_Shared_Play_HudSizeSelection;
+
 namespace Anomaly.Client.Shared;
 
 /// <summary>The Sizes page keeps its selection locally. Only applying a preset or resetting the page changes the saved sizes.</summary>
@@ -7,7 +9,7 @@ internal sealed class HudSizeSelection
     public const string Bottom = "Bottom row", Corner = "Corner controls", Status = "Status panel";
 
     // Keys identify sets, not button positions. Switching layouts changes the available buttons, never a set's members.
-    public static IReadOnlyList<string> Areas { get; } = new[] { All, "Action bar", Bottom, "Wearables", "Status icons", Corner, Status, "zone" };
+    public static IReadOnlyList<string> Areas { get; } = new[] { All, Tx.action_bar.Text, Bottom, Tx.wearables.Text, Tx.status_icons.Text, Corner, Status, "zone" };
 
     public static string AreaLabel(string area, HudOptions hud)
     {
@@ -15,13 +17,13 @@ internal sealed class HudSizeSelection
         bool left = docked && hud.BarSide == DockSide.Left;
         return area switch
         {
-            All => "All icons",
-            "Action bar" => "Top actions",
+            All => Tx.all_icons.Text,
+            "Action bar" => Tx.top_actions.Text,
             Bottom or "Wearables" => area,
-            "Status icons" => docked ? null : "Right vitals",
-            Corner => docked ? null : "Bottom right",
-            Status => !docked ? null : left ? "Left status panel" : "Right status panel",
-            "zone" => !docked ? "Targeting" : left ? "Left targeting" : "Right targeting",
+            "Status icons" => docked ? null : Tx.right_vitals.Text,
+            Corner => docked ? null : Tx.bottom_right.Text,
+            Status => !docked ? null : left ? Tx.left_status_panel.Text : Tx.right_status_panel.Text,
+            "zone" => !docked ? Tx.targeting.Text : left ? Tx.left_targeting.Text : Tx.right_targeting.Text,
             _ => null,
         };
     }
@@ -45,9 +47,9 @@ internal sealed class HudSizeSelection
             return label;
         return Scope switch
         {
-            Custom => "Custom",
-            Corner => "Upstream corner",
-            Status => "Docked status panel",
+            Custom => Tx.custom.Text,
+            Corner => Tx.upstream_corner.Text,
+            Status => Tx.docked_status_panel.Text,
             _ => Scope,
         };
     }

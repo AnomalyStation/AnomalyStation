@@ -1,0 +1,15 @@
+intro = Intro
+policy = Policy
+this-is-a-gameplay-suggestion-for-bored = This is a gameplay suggestion for bored traitors. You don't have to follow it, unless you want some ideas for how to spend the round.
+employer = Employer
+your-allegiances = Your allegiances:
+employer-thoughts = Employer thoughts:
+code = Code: { $a1 }
+failsafe = Failsafe: { $a1 }
+uplink = Uplink
+you-have-not-been-supplied-with-codeword = You have not been supplied with codewords. You will have to use alternative methods to find potential allies. Proceed with caution, however, as everyone is a potential foe.
+your-employer-provided-you-with-the-foll = Your employer provided you with the following codewords to identify fellow agents. Use the codewords during regular conversation to identify other agents. Proceed with caution, however, as everyone is a potential foe.
+you-have-memorized-the-codewords-allowin = You have memorized the codewords, allowing you to recognise them when heard.
+code-phrases = Code Phrases:
+code-responses = Code Responses:
+codewords = Codewords

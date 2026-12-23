@@ -1,0 +1,3 @@
+policy-panel = Policy Panel
+search = Search...
+select-a-policy-to-view-these-policies = Select a policy to view. These policies are displayed to players upon gaining the relevant role.

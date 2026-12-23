@@ -7,34 +7,92 @@ using Xunit;
 namespace Anomaly.Server.Tests.Locale;
 
 /// <summary>
-/// The client's lookup of interface text (<see cref="Loc"/>). The language is the process's own, so the keys here
-/// are words no other test shows.
+/// The client's lookup of interface text (<see cref="Loc"/>). The language is the process's own, so a test sets one
+/// made for it and takes it off again.
 /// </summary>
 [Collection("client language")]
 public class ClientLocTests
 {
+    private static readonly TextKey YourName = Anomaly.Client.Texts.client_ConnectScreen.your_name; // "your name"
+
+    // an entry of a language made for the test
+    private static void Write(string folder, TextKey key, string fluent)
+    {
+        int slash = key.Id.LastIndexOf('/');
+        string file = Path.Combine(folder, key.Id.Substring(0, slash) + ".ftl");
+        Directory.CreateDirectory(Path.GetDirectoryName(file));
+        File.AppendAllText(file, key.Id.Substring(slash + 1) + " = " + fluent + "\n");
+    }
+
+    private static void WithLanguage(Action<string> write, Action check)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "anomaly-client-loc-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            write(folder);
+            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf));
+            check();
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally
+        {
+            Loc.Set(null);
+            Directory.Delete(folder, true);
+        }
+    }
+
     [Fact]
     public void Find_TranslatesWholeTextsAndLabelsBuiltFromParts()
     {
-        var lang = new LocaleData { Code = "zz" };
-        lang.Add("Zq size", "Размер зк");
-        lang.Add("Zq body", "Тело зк");
-        lang.Add("zq folder", "папка зк");
-        try
+        WithLanguage(folder =>
         {
-            Loc.Set(lang);
-            Assert.Equal("Размер зк", Loc.T("Zq size"));
-            Assert.Equal("Размер зк: 200%", Loc.T("Zq size: 200%"));
-            Assert.Equal("Размер зк: Тело зк", Loc.T("Zq size: Zq body"));
-            Assert.Equal("Zq other: Тело зк", Loc.T("Zq other: Zq body"));
-            Assert.Equal("▸ Тело зк  · 4", Loc.T("▸ Zq body  · 4"));
-            Assert.Equal("папка зк #1000862", Loc.T("zq folder #1000862"));
+            Write(folder, Anomaly.Client.Texts.client_ConnectScreen.host, "Хост зк");
+            Write(folder, Anomaly.Client.Texts.client_ConnectScreen.port, "Порт зк");
+            Write(folder, YourName, "имя зк");
+        }, () =>
+        {
+            Assert.Equal("Хост зк", Loc.T("Host"));
+            Assert.Equal("Хост зк: 200%", Loc.T("Host: 200%"));
+            Assert.Equal("Хост зк: Порт зк", Loc.T("Host: Port"));
+            Assert.Equal("Zq other: Порт зк", Loc.T("Zq other: Port"));
+            Assert.Equal("▸ Порт зк  · 4", Loc.T("▸ Port  · 4"));
+            Assert.Equal("имя зк #1000862", Loc.T("your name #1000862"));
+            Assert.Equal("Имя зк", Loc.T("Your name"));
             Assert.Equal("Zq nothing", Loc.T("Zq nothing"));
             Assert.Null(Loc.Find("Zq nothing"));
-        }
-        finally { Loc.Set(null); }
-        Assert.Equal("Zq size", Loc.T("Zq size"));
+        });
+        Assert.Equal("Host", Loc.T("Host"));
     }
+
+    /// <summary>Of two keys with one English text the interface's own comes first, then its labels held with no key, then the rest.</summary>
+    [Fact]
+    public void AText_TakesTheInterfacesKeyBeforeATypesName()
+    {
+        var types = TextKey.All(Anomaly.Core.Tg.Texts.TextKeyClasses.All).Values
+            .Where(key => key.Id.StartsWith("types/") && !key.Id.EndsWith("--desc") && key.Shown != null).ToLookup(key => key.Shown);
+        TextKey shown = TextKey.All(Anomaly.Client.Texts.TextKeyClasses.All).Values.First(key => key.Shown != null && types.Contains(key.Shown));
+        TextKey label = TextKey.All([typeof(Anomaly.Core.Tg.Texts.misc_labels)]).Values.First(key => types.Contains(key.Shown));
+        WithLanguage(folder =>
+        {
+            Write(folder, types[shown.Shown].First(), "зк имя");
+            Write(folder, shown, "зк надпись");
+            Write(folder, types[label.Shown].First(), "зк имя типа");
+            Write(folder, label, "зк метка");
+        }, () =>
+        {
+            Assert.Equal("зк надпись", Loc.T(shown.Shown), ignoreCase: true);
+            Assert.Equal("зк метка", Loc.T(label.Shown), ignoreCase: true);
+        });
+    }
+
+    [Fact]
+    public void AnEmotesName_IsFoundByItsEnglish()
+        => WithLanguage(folder => Write(folder, Anomaly.Core.Tg.Texts.misc_emotes.airguitar, "зк гитарист"), () =>
+        {
+            Assert.Equal("зк гитарист", Loc.T("airguitar"));
+            Assert.Equal("Зк гитарист", Loc.T("Airguitar"));
+        });
 
     /// <summary>
     /// A text that arrives with no key, and a name inside a message, is found by its English: a type's name before a
@@ -50,13 +108,7 @@ public class ClientLocTests
         TextKey appendix = TextKey.All(Anomaly.Core.Tg.Texts.TextKeyClasses.All).Values.First(key => key.Id.StartsWith("types/")
             && !key.Id.EndsWith("--desc") && string.Equals(key.Shown, appendixMessage.Shown, StringComparison.OrdinalIgnoreCase));
         string folder = Path.Combine(Path.GetTempPath(), "anomaly-client-loc-" + Guid.NewGuid().ToString("N"));
-        void Entry(TextKey key, string fluent)
-        {
-            int slash = key.Id.LastIndexOf('/');
-            string file = Path.Combine(folder, key.Id.Substring(0, slash) + ".ftl");
-            Directory.CreateDirectory(Path.GetDirectoryName(file));
-            File.AppendAllText(file, key.Id.Substring(slash + 1) + " = " + fluent + "\n");
-        }
+        void Entry(TextKey key, string fluent) => Write(folder, key, fluent);
         Entry(crowbar, "зк лом\n    .gen = зк лома");
         Entry(about, "Зк небольшой лом.");
         Entry(module, "зк модуль");
@@ -100,20 +152,13 @@ public class ClientLocTests
         TextKey on = Anomaly.Core.Tg.Texts.datums_wires_explosive.on;
         Assert.Equal(tool.Shown, nuke.Shown);
         string folder = Path.Combine(Path.GetTempPath(), "anomaly-client-loc-" + Guid.NewGuid().ToString("N"));
-        void Entry(TextKey key, string fluent)
-        {
-            int slash = key.Id.LastIndexOf('/');
-            string file = Path.Combine(folder, key.Id.Substring(0, slash) + ".ftl");
-            Directory.CreateDirectory(Path.GetDirectoryName(file));
-            File.AppendAllText(file, key.Id.Substring(slash + 1) + " = " + fluent + "\n");
-        }
+        void Entry(TextKey key, string fluent) => Write(folder, key, fluent);
         Entry(kicks, "{ $a1 }: { CASE($a2, \"acc\") }");
         Entry(tool, "зк отвёртка\n    .acc = зк отвёртку");
         Entry(nuke, "зк ключ бомбы\n    .acc = зк ключ от бомбы");
         Entry(stop, "зк стой");
         Entry(on, "зк вкл");
-        var lang = new LocaleData { Code = "zz" };
-        lang.Add("zq label", "зк надпись");
+        Entry(YourName, "зк надпись");
         string Kick(string who, string what, ulong key) => Loc.Html("zq line", new[] { new Anomaly.Protocol.TextRun(0, new Anomaly.Protocol.TextRecord(kicks.Hash, new[]
         {
             new Anomaly.Protocol.TextArg(Anomaly.Protocol.TextArgKind.Name, who),
@@ -121,18 +166,75 @@ public class ClientLocTests
         })) });
         try
         {
-            Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf));
+            Loc.Set(new LocaleData { Code = "zz" }, new FluentMessages(folder, "ru", Loc.EntryOf));
             Assert.Equal("Ann: зк отвёртку", Kick("Ann", "screwdriver", tool.Hash));
             Assert.Equal("Ann: зк ключ от бомбы", Kick("Ann", "screwdriver", nuke.Hash));
             Assert.Matches("^Ann: зк (отвёртку|ключ от бомбы)$", Kick("Ann", "screwdriver", 0));
             Assert.Matches("^Ann: зк (отвёртку|ключ от бомбы)$", Kick("Ann", "screwdriver", wrench.Hash)); // no entry for the key: by the text
-            Assert.Equal("Stop!: зк надпись", Kick("Stop!", "zq label", 0)); // a message's text is no name; an interface text is shown plain
+            Assert.Equal("Stop!: зк надпись", Kick("Stop!", YourName.Shown, 0)); // a message's text is no name; an interface text is shown plain
 
             Assert.Equal("зк стой", Loc.T("Stop!"));
             Assert.Equal("STOP!", Loc.T("STOP!"));
             Assert.Equal("stop!", Loc.T("stop!"));
             Assert.Equal("Зк вкл", Loc.T("On"));
             Assert.Equal("ON", Loc.T("ON"));
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally
+        {
+            Loc.Set(null);
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [Fact]
+    public void EveryKeyOfTheClientHasAnEnglishText()
+    {
+        TextKey[] keys = TextKey.All(Anomaly.Client.Texts.TextKeyClasses.All).Values.ToArray();
+        Assert.True(keys.Length > 5000, "the client's key classes were not found");
+        Assert.All(keys, key => Assert.StartsWith("client/", key.Id));
+        Assert.Empty(keys.Where(key => key.Template == key.Id).Select(key => key.Id));
+    }
+
+    /// <summary>In English a text with values is what <c>+</c> made of them; a language gives its own message.</summary>
+    [Fact]
+    public void ATextWithValues_IsTheJoinedEnglishOrTheLanguagesMessage()
+    {
+        TextKey settings = Anomaly.Client.Texts.client_Shared_Play_SettingsGroups.settings; // "· [] settings"
+        TextKey stripping = Anomaly.Client.Texts.client_Shared_Play_StripView.stripping;     // "Stripping: []"
+        TextKey crowbar = Anomaly.Core.Tg.Texts.types_obj_item.obj_item_crowbar;
+        const string text = "[a] \\the \\";
+        void English()
+        {
+            Assert.Equal("· " + 21 + " settings", Loc.T(settings, 21));
+            Assert.Equal("· " + 0.1f + " settings", Loc.T(settings, 0.1f));
+            Assert.Equal("· " + 1234567.25 + " settings", Loc.T(settings, 1234567.25));
+            Assert.Equal("· " + null + " settings", Loc.T(settings, null));
+            Assert.Equal("· " + null + " settings", Loc.T(settings, (string)null));
+            Assert.Equal("· " + text + " settings", Loc.T(settings, text));
+        }
+        English();
+
+        string folder = Path.Combine(Path.GetTempPath(), "anomaly-client-loc-" + Guid.NewGuid().ToString("N"));
+        void Entry(TextKey key, string fluent) => Write(folder, key, fluent);
+        Entry(YourName, "имя зк");
+        Entry(stripping, "зк { CASE($a1, \"acc\") }");
+        Entry(crowbar, "зк лом\n    .acc = зк лома");
+        try
+        {
+            var lang = new LocaleData { Code = "zz" };
+            Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf));
+            English(); // the language has no message for this key
+            Assert.Equal("зк имя зк", Loc.T(stripping, YourName.Shown));
+            Assert.Equal("зк зк лома", Loc.T(stripping, crowbar.Shown));
+            Assert.Equal("зк Ann", Loc.T(stripping, "Ann"));
+
+            Entry(settings, "{ $a1 ->\n    [one] { $a1 } зк\n    [few] { $a1 } зка\n   *[other] { $a1 } зков\n }");
+            Loc.Set(lang, new FluentMessages(folder, "ru", Loc.EntryOf));
+            Assert.Equal("21 зк", Loc.T(settings, 21));
+            Assert.Equal("3 зка", Loc.T(settings, 3f));
+            Assert.Equal("11 зков", Loc.T(settings, "11"));   // a number a window wrote out is still a number
+            Assert.Equal("0.1 зков", Loc.T(settings, 0.1f).Replace(',', '.'));
             Assert.Empty(Loc.Messages.Problems);
         }
         finally

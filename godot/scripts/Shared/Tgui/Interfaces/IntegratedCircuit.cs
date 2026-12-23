@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_IntegratedCircuit;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -67,7 +68,7 @@ public static class IntegratedCircuit
             new UiNode(UiKind.StackItem) { Key = "name" }.With(new UiNode(UiKind.Input)
             {
                 Key = "display_name",
-                Tooltip = "Name",
+                Tooltip = Tx.name.Text,
                 TextValue = display_name,
                 CommitOnly = true,
                 OnCommit = value => c.Act("set_display_name", ("display_name", value)),
@@ -76,7 +77,7 @@ public static class IntegratedCircuit
             {
                 Key = "toggle_variable_menu",
                 Color = "transparent",
-                Tooltip = "Show Variables Menu",
+                Tooltip = Tx.show_variables_menu.Text,
                 Icon = "cog",
                 Selected = variableMenuOpen,
                 OnClick = () => c.SetState("variableMenuOpen", !variableMenuOpen),
@@ -85,7 +86,7 @@ public static class IntegratedCircuit
             {
                 Key = "toggle_component_menu",
                 Color = "transparent",
-                Tooltip = "Show Components Menu",
+                Tooltip = Tx.show_components_menu.Text,
                 Icon = "plus",
                 Selected = componentMenuOpen,
                 OnClick = () => c.SetState("componentMenuOpen", !componentMenuOpen),
@@ -94,7 +95,7 @@ public static class IntegratedCircuit
             {
                 Key = "toggle_grid_mode",
                 Color = "transparent",
-                Tooltip = "Enable Grid Aligning",
+                Tooltip = Tx.enable_grid_aligning.Text,
                 Icon = "th-large",
                 Selected = grid_mode,
                 OnClick = () => c.Act("toggle_grid_mode"),
@@ -210,7 +211,7 @@ public static class IntegratedCircuit
     // tg: IntegratedCircuit/ObjectComponent.jsx:94  render()
     private static UiNode ObjectComponent(TguiContext c, UiValue comp, int index, bool gridMode)
     {
-        string category = comp.Str("category", "Unassigned");
+        string category = comp.Str("category", Tx.unassigned.Text);
         (string bg, string contrast) = Category(category);
         var titleButtons = new List<UiNode>();
         foreach (KeyValuePair<string, UiValue> button in comp.Obj("ui_buttons"))
@@ -479,7 +480,7 @@ public static class IntegratedCircuit
                     Fluid = true,
                     Color = color,
                     Disabled = val.Truthy("is_list"),
-                    Tooltip = "Drag me onto the circuit's grid to make a setter for this variable",
+                    Tooltip = Tx.drag_me_onto_the_circuits_grid_to.Text,
                     Icon = "pen",
                     OnClick = () => Add(true),
                     OnDragStart = () => c.Local.SetQuiet("dragging", "setter:" + name),
@@ -489,7 +490,7 @@ public static class IntegratedCircuit
                     Key = "getter",
                     Fluid = true,
                     Color = color,
-                    Tooltip = "Drag me onto the circuit's grid to make a getter for this variable",
+                    Tooltip = Tx.drag_me_onto_the_circuits_grid_to_2.Text,
                     Icon = "book-open",
                     OnClick = () => Add(false),
                     OnDragStart = () => c.Local.SetQuiet("dragging", "getter:" + name),
@@ -522,7 +523,7 @@ public static class IntegratedCircuit
         return new UiNode(UiKind.Section)
         {
             Key = "variable_options",
-            Title = "Variable Options",
+            Title = Tx.variable_options.Text,
             Fill = true,
             Buttons = new UiNode(UiKind.Button) { Key = "close_variables", Icon = "times", Color = "transparent", OnClick = () => c.SetState("variableMenuOpen", false) },
         }.With(new UiNode(UiKind.Stack) { Key = "menu", Fill = true }.With(
@@ -532,7 +533,7 @@ public static class IntegratedCircuit
                 new UiNode(UiKind.StackItem) { Key = "name" }.With(new UiNode(UiKind.Input)
                 {
                     Key = "variable_name",
-                    Tooltip = "Name",
+                    Tooltip = Tx.name.Text,
                     Fluid = true,
                     TextValue = variable_name,
                     OnInput = text => c.SetState("variable_name", text),
@@ -554,7 +555,7 @@ public static class IntegratedCircuit
     // tg: IntegratedCircuit/ComponentMenu.jsx:52
     private static UiNode ComponentMenu(TguiContext c, UiValue data, bool showAll, double screen_x, double screen_y)
     {
-        string selectedTab = c.UseState("selectedTab", "All");
+        string selectedTab = c.UseState("selectedTab", Tx.all.Text);
         int currentLimit = c.UseState("currentLimit", DEFAULT_COMPONENT_MENU_LIMIT);
         string currentSearch = c.UseState("currentSearch", "");
         // tg: index.jsx:635  components={(stored_designs && Object.keys(stored_designs)) || []}
@@ -562,7 +563,7 @@ public static class IntegratedCircuit
         // DEVIATION(DV568): circuit_components.json comes with the static data; tg sorts it by name (its comparator returns a boolean)
         IEnumerable<UiValue> componentData = data.Arr("circuit_components").OrderBy(v => v.Str("name").ToLowerInvariant(), System.StringComparer.Ordinal);
 
-        var tabs = new List<string> { "All" };
+        var tabs = new List<string> { Tx.all.Text };
         var shownComponents = componentData.Where(val =>
         {
             bool shouldShow = showAll || components.Contains(val.Str("type"));
@@ -573,7 +574,7 @@ public static class IntegratedCircuit
                 tabs.Add(category);
             if (currentSearch != "")
                 return val.Str("name").Contains(currentSearch, System.StringComparison.OrdinalIgnoreCase);
-            return selectedTab == "All" || selectedTab == category;
+            return selectedTab == Tx.all.Text || selectedTab == category;
         }).ToList();
         int trueLength = shownComponents.Count;
 
@@ -584,7 +585,7 @@ public static class IntegratedCircuit
             {
                 Key = "notice",
                 Color = "info",
-                Text = "You can hit this integrated circuit onto a component printer to link it so that you're able to remotely create and add components to this circuit.",
+                Text = Tx.you_can_hit_this_integrated_circuit_onto.Text,
             }));
         }
         foreach (UiValue val in shownComponents.Take(currentLimit))
@@ -600,7 +601,7 @@ public static class IntegratedCircuit
             {
                 Key = "show_more",
                 TextAlign = "center",
-                Text = "Show More",
+                Text = Tx.show_more.Text,
                 Fluid = true,
                 OnClick = () => c.SetState("currentLimit", currentLimit + 5),
             }));
@@ -609,7 +610,7 @@ public static class IntegratedCircuit
         return new UiNode(UiKind.Section)
         {
             Key = "component_menu",
-            Title = "Component Menu",
+            Title = Tx.component_menu.Text,
             Fill = true,
             Scrollable = true,
             Buttons = new UiNode(UiKind.Button) { Key = "close_components", Icon = "times", Color = "transparent", OnClick = () => c.SetState("componentMenuOpen", false) },
@@ -620,7 +621,7 @@ public static class IntegratedCircuit
                 Width = "100%",
                 Options = tabs,
                 TextValue = selectedTab,
-                Tooltip = "Category",
+                Tooltip = Tx.category.Text,
                 Color = "transparent",
                 OnSelected = value =>
                 {
@@ -632,13 +633,13 @@ public static class IntegratedCircuit
             new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
             {
                 Key = "search",
-                Tooltip = "Search..",
+                Tooltip = Tx.search.Text,
                 TextValue = currentSearch,
                 Fluid = true,
                 OnInput = text =>
                 {
                     c.SetState("currentSearch", text);
-                    c.SetState("selectedTab", "All");
+                    c.SetState("selectedTab", Tx.all.Text);
                     c.SetState("currentLimit", DEFAULT_COMPONENT_MENU_LIMIT);
                 },
             }),

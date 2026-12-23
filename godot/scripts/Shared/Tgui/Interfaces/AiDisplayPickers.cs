@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AiDisplayPickers;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,11 +17,11 @@ public static class AiDisplayPickers
         string searchTerm = c.UseState("searchTerm", "");
         IReadOnlyList<UiValue> options = c.Data.Get("options")?.Items ?? Array.Empty<UiValue>();
         List<UiValue> filtered = Filter(options, searchTerm);
-        return c.Window(500, 600, "AI Core Display Options", new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "current" }.With(Current(c, "Current AI Core Display", c.Data.Str("current_display"), "1.2em")),
+        return c.Window(500, 600, Tx.ai_core_display_options.Text, new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "current" }.With(Current(c, Tx.current_ai_core_display.Text, c.Data.Str("current_display"), "1.2em")),
             new UiNode(UiKind.StackItem) { Key = "search" }.With(Search(c, searchTerm)),
             new UiNode(UiKind.StackItem) { Key = "options", Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-                new UiNode(UiKind.StackItem) { Key = "list" }.With(new UiNode(UiKind.Section) { Title = "AI Core Display Options" }.With(OptionsList(c, filtered))),
+                new UiNode(UiKind.StackItem) { Key = "list" }.With(new UiNode(UiKind.Section) { Title = Tx.ai_core_display_options.Text }.With(OptionsList(c, filtered))),
                 filtered.Count == 0 ? NoMatch(searchTerm) : null))));
     }
 
@@ -34,12 +35,12 @@ public static class AiDisplayPickers
         List<UiValue> originalOptions = filtered.Where(o => o.Truthy("is_original")).ToList();
         List<UiValue> newOptions = filtered.Where(o => !o.Truthy("is_original")).ToList();
         string emotion = c.Data.Str("current_emotion");
-        return c.Window(500, 600, "AI Status Display Options", new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "current" }.With(Current(c, "Current Display", string.IsNullOrEmpty(emotion) ? "No Selection" : emotion, "1.4em")),
+        return c.Window(500, 600, Tx.ai_status_display_options.Text, new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "current" }.With(Current(c, Tx.current_display.Text, string.IsNullOrEmpty(emotion) ? Tx.no_selection.Text : emotion, "1.4em")),
             new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Section).With(Search(c, searchTerm))),
             new UiNode(UiKind.StackItem) { Key = "options", Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-                originalOptions.Count > 0 ? new UiNode(UiKind.StackItem) { Key = "original" }.With(new UiNode(UiKind.Section) { Title = "AI Emotions" }.With(OptionsList(c, originalOptions))) : null,
-                newOptions.Count > 0 ? new UiNode(UiKind.StackItem) { Key = "new" }.With(new UiNode(UiKind.Section) { Title = "Additional Status Display Options" }.With(OptionsList(c, newOptions))) : null,
+                originalOptions.Count > 0 ? new UiNode(UiKind.StackItem) { Key = "original" }.With(new UiNode(UiKind.Section) { Title = Tx.ai_emotions.Text }.With(OptionsList(c, originalOptions))) : null,
+                newOptions.Count > 0 ? new UiNode(UiKind.StackItem) { Key = "new" }.With(new UiNode(UiKind.Section) { Title = Tx.additional_status_display_options.Text }.With(OptionsList(c, newOptions))) : null,
                 filtered.Count == 0 ? NoMatch(searchTerm) : null))));
     }
 
@@ -58,13 +59,13 @@ public static class AiDisplayPickers
     {
         Key = "searchTerm",
         Fluid = true,
-        Tooltip = "Search display options...",
+        Tooltip = Tx.search_display_options.Text,
         TextValue = searchTerm,
         OnInput = value => c.SetState("searchTerm", value ?? ""),
     };
 
     private static UiNode NoMatch(string searchTerm)
-        => new UiNode(UiKind.StackItem) { Key = "none" }.With(new UiNode(UiKind.Box) { TextAlign = "center", Color = "average", Text = "No options found matching \"" + searchTerm + "\"" });
+        => new UiNode(UiKind.StackItem) { Key = "none" }.With(new UiNode(UiKind.Box) { TextAlign = "center", Color = "average", Text = Loc.T(Tx.no_options_found_matching, searchTerm) });
 
     // tg: AiCoreDisplayPicker.tsx:117
     private static UiNode OptionsList(TguiContext c, IEnumerable<UiValue> options)

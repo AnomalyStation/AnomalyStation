@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Vendatray;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,11 +24,11 @@ public static class Vendatray
         };
         if (registered)
             // tg: Vendatray.tsx:30  <Section italic>Pays to the account of {owner_name}.</Section>
-            content.Add(new UiNode(UiKind.Section) { Key = "owner" }.With(new UiNode(UiKind.Box) { Key = "owner_text", Text = "Pays to the account of " + data.Str("owner_name") + "." }));
+            content.Add(new UiNode(UiKind.Section) { Key = "owner" }.With(new UiNode(UiKind.Box) { Key = "owner_text", Text = Loc.T(Tx.pays_to_the_account_of, data.Str("owner_name")) }));
         else
         {
-            content.Add(new UiNode(UiKind.Section) { Key = "unregistered" }.With(new UiNode(UiKind.Box) { Key = "unregistered_text", Text = "Tray is unregistered." }));
-            content.Add(new UiNode(UiKind.Button) { Key = "register", Fluid = true, Icon = "cash-register", Text = "Register Tray", Disabled = registered, OnClick = () => c.Act("Register") });
+            content.Add(new UiNode(UiKind.Section) { Key = "unregistered" }.With(new UiNode(UiKind.Box) { Key = "unregistered_text", Text = Tx.tray_is_unregistered.Text }));
+            content.Add(new UiNode(UiKind.Button) { Key = "register", Fluid = true, Icon = "cash-register", Text = Tx.register_tray.Text, Disabled = registered, OnClick = () => c.Act("Register") });
         }
         // tg: Vendatray.tsx:21  <Window width={300} height={270}>
         return c.Window(300, 270, null, content.ToArray());
@@ -43,16 +44,16 @@ public static class Vendatray
         bool hasProduct = !string.IsNullOrEmpty(productName);
         return new UiNode(UiKind.Fragment).With(
             new UiNode(UiKind.Section) { Key = "info", FontSize = "18px", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "name", Bold = true, Text = hasProduct ? productName : "Empty" },
+                new UiNode(UiKind.Box) { Key = "name", Bold = true, Text = hasProduct ? productName : Tx.empty.Text },
                 new UiNode(UiKind.Box) { Key = "cost_row", FontSize = "16px" }.With(
-                    new UiNode(UiKind.Box) { Key = "cost", Text = (hasProduct ? TguiFormat.JsNumber(data.Num("product_cost")) : "N/A") + " cr " },
+                    new UiNode(UiKind.Box) { Key = "cost", Text = Loc.T(Tx.cr, hasProduct ? TguiFormat.JsNumber(data.Num("product_cost")) : Tx.n_a.Text) },
                     new UiNode(UiKind.Button) { Key = "adjust", Icon = "pen", OnClick = () => c.Act("Adjust") })),
             new UiNode(UiKind.Button)
             {
                 Key = "open",
                 Fluid = true,
                 Icon = "window-restore",
-                Text = trayOpen ? "Open" : "Closed",
+                Text = trayOpen ? Tx.open.Text : Tx.closed.Text,
                 Selected = trayOpen,
                 OnClick = () => c.Act("Open"),
             },
@@ -61,7 +62,7 @@ public static class Vendatray
             {
                 Fluid = true,
                 Icon = "money-bill-wave",
-                Text = "Purchase Item",
+                Text = Tx.purchase_item.Text,
                 Disabled = !hasProduct,
                 OnClick = () => c.Act("Buy"),
             }));

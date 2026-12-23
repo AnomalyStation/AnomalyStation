@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ShuttleBlueprints;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,22 +19,22 @@ public static class ShuttleBlueprints
 
     private static readonly string[] BuildProblems =
     {
-        "You are not on a shuttle frame.",
-        "There are too many custom shuttles currently.",
-        "This frame is too large.",
-        "This frame includes the APC of a custom area, but does not enclose the entire area. Remove the APC or add the rest of the area to the frame.",
-        "This frame encroaches on an area custom shuttles may not dock at.",
-        "This frame includes an APC belonging to a non-custom area.",
+        Tx.you_are_not_on_a_shuttle_frame.Text,
+        Tx.there_are_too_many_custom_shuttles_curre.Text,
+        Tx.this_frame_is_too_large.Text,
+        Tx.this_frame_includes_the_apc_of_a.Text,
+        Tx.this_frame_encroaches_on_an_area_custom.Text,
+        Tx.this_frame_includes_an_apc_belonging_to.Text,
     };
 
     private static readonly string[] ExpandProblems =
     {
-        "You must be standing on the shuttle frame you wish to expand the shuttle with.",
-        "This frame is not adjacent to the linked shuttle.",
-        "This frame is too large.",
-        "This frame includes the APC of a custom area, but does not enclose the entire area. Remove the APC or add the rest of the area to the frame.",
-        "This frame encroaches on an area custom shuttles may not dock at.",
-        "This frame includes an APC belonging to a non-custom area.",
+        Tx.you_must_be_standing_on_the_shuttle.Text,
+        Tx.this_frame_is_not_adjacent_to_the.Text,
+        Tx.this_frame_is_too_large.Text,
+        Tx.this_frame_includes_the_apc_of_a.Text,
+        Tx.this_frame_encroaches_on_an_area_custom.Text,
+        Tx.this_frame_includes_an_apc_belonging_to.Text,
     };
 
     // tg: ShuttleBlueprints.tsx:216
@@ -48,8 +49,8 @@ public static class ShuttleBlueprints
         if (data.Field("shuttles") != null)
         {
             // tg: <Dropdown options={[{ displayText: 'None', value: 0 }, ...Object.entries(shuttles)]} selected={linkedShuttle ? shuttles[linkedShuttle] : 'None'}>
-            List<(string Label, string Ref)> shuttles = UniqueLabels(data.Obj("shuttles"), "None");
-            string selected = shuttles.Where(s => s.Ref == linkedShuttle).Select(s => s.Label).FirstOrDefault() ?? "None";
+            List<(string Label, string Ref)> shuttles = UniqueLabels(data.Obj("shuttles"), Tx.none.Text);
+            string selected = shuttles.Where(s => s.Ref == linkedShuttle).Select(s => s.Label).FirstOrDefault() ?? Tx.none.Text;
             buttons.With(new UiNode(UiKind.Dropdown)
             {
                 Key = "shuttles",
@@ -68,7 +69,7 @@ public static class ShuttleBlueprints
         if (linkedShuttle != null && !masterExists && !isMaster)
             buttons.With(c.ButtonConfirm("promote", new UiNode(UiKind.Button)
             {
-                Key = "promote", Text = "Promote To Master Blueprint", OnClick = () => c.Act("promoteToMaster"),
+                Key = "promote", Text = Tx.promote_to_master_blueprint.Text, OnClick = () => c.Act("promoteToMaster"),
             }));
 
         UiNode section = new UiNode(UiKind.Section) { Key = "shuttle", Fill = true, Buttons = buttons }
@@ -117,8 +118,8 @@ public static class ShuttleBlueprints
     // tg: ShuttleBlueprints.tsx:132  VisualizationToggle
     private static UiNode VisualizationToggle(TguiContext c, bool visualizing, string key) => new UiNode(UiKind.Box)
     {
-        Key = key, Text = "Visualization:",
-        Tooltip = "Toggle a visualization of shuttle frames you can use to construct a shuttle. Red tiles indicate frame parts built in invalid areas, or parts of suitable areas that need frame parts built on them.",
+        Key = key, Text = Tx.visualization.Text,
+        Tooltip = Tx.toggle_a_visualization_of_shuttle_frames.Text,
     }.With(new UiNode(UiKind.Button)
     {
         Key = key + "-button", Color = "transparent", Icon = visualizing ? "toggle-on" : "toggle-off",
@@ -167,22 +168,22 @@ public static class ShuttleBlueprints
 
         UiNode build = c.ButtonConfirm("build", new UiNode(UiKind.Button)
         {
-            Key = "build", Text = "Build New Shuttle",
+            Key = "build", Text = Tx.build_new_shuttle.Text,
             Disabled = !onShuttleFrame || tooManyShuttles || problems != 0,
-            Tooltip = ProblemsTooltip("Create a new shuttle using a shuttle frame.",
-                "The following problems prevent you from creating a shuttle with this frame.", problems, BuildProblems),
+            Tooltip = ProblemsTooltip(Tx.create_a_new_shuttle_using_a_shuttle.Text,
+                Tx.the_following_problems_prevent_you_from.Text, problems, BuildProblems),
             OnClick = () => c.Act("tryBuildShuttle", ("dir", shuttleDirection)),
         });
 
         UiNode link = c.ButtonConfirm("link", new UiNode(UiKind.Button)
         {
-            Key = "link", Text = "Connect To Existing Shuttle",
+            Key = "link", Text = Tx.connect_to_existing_shuttle.Text,
             Disabled = !onCustomShuttle || masterExists,
             Tooltip = onCustomShuttle
                 ? masterExists
-                    ? "The master blueprint for this shuttle still exists. Whoever has it can copy it to this set of blueprints."
+                    ? Tx.the_master_blueprint_for_this_shuttle_st.Text
                     : null
-                : "You must be on a custom shuttle to do this.",
+                : Tx.you_must_be_on_a_custom_shuttle.Text,
             OnClick = () => c.Act("tryLinkShuttle"),
         });
 
@@ -194,8 +195,8 @@ public static class ShuttleBlueprints
             new UiNode(UiKind.StackItem) { Key = "link-item" }.With(link));
 
         return new UiNode(UiKind.Stack) { Key = "construction", Justify = "space-around" }.With(
-            new UiNode(UiKind.StackItem) { Key = "direction", Grow = 1 }.With(DirectionPad("Shuttle Direction",
-                "This specifies the direction that the shuttle being built is facing.", AllDirections, shuttleDirection,
+            new UiNode(UiKind.StackItem) { Key = "direction", Grow = 1 }.With(DirectionPad(Tx.shuttle_direction.Text,
+                Tx.this_specifies_the_direction_that_the_sh.Text, AllDirections, shuttleDirection,
                 dir => c.SetState("shuttleDirection", dir))),
             new UiNode(UiKind.StackItem) { Key = "actions-item" }.With(actions));
     }
@@ -230,70 +231,67 @@ public static class ShuttleBlueprints
 
         UiNode designate = c.ButtonConfirm("designate", new UiNode(UiKind.Button)
         {
-            Key = "designate", Text = "Designate New Area", Disabled = !(onShuttle && inDefaultArea),
+            Key = "designate", Text = Tx.designate_new_area.Text, Disabled = !(onShuttle && inDefaultArea),
             Tooltip = onShuttle
                 ? inDefaultArea
-                    ? "Designate a room within the shuttle as its own area."
-                    : "You can only designate a new area from the default area."
-                : "You must be on the linked shuttle to do this.",
+                    ? Tx.designate_a_room_within_the_shuttle_as.Text
+                    : Tx.you_can_only_designate_a_new_area.Text
+                : Tx.you_must_be_on_the_linked_shuttle.Text,
             OnClick = () => c.Act("createNewArea", ("name", name)),
         });
         UiNode rename = c.ButtonConfirm("rename", new UiNode(UiKind.Button)
         {
-            Key = "rename", Text = "Rename Current Area", Disabled = !onShuttle || inDefaultArea,
+            Key = "rename", Text = Tx.rename_current_area.Text, Disabled = !onShuttle || inDefaultArea,
             Tooltip = onShuttle
-                ? inDefaultArea ? "You cannot rename the default area." : null
-                : "You must be on the linked shuttle to do this.",
+                ? inDefaultArea ? Tx.you_cannot_rename_the_default_area.Text : null
+                : Tx.you_must_be_on_the_linked_shuttle.Text,
             OnClick = () => c.Act("renameArea", ("name", name)),
         });
         UiNode merge = c.ButtonConfirm("merge", new UiNode(UiKind.Button)
         {
-            Key = "merge", Text = "Expand Area", Disabled = !(onShuttle && inDefaultArea) || mergeApcConflict,
-            Tooltip = "Expand the selected area with the connected section of the default area."
-                + (onShuttle
+            Key = "merge", Text = Tx.expand_area.Text, Disabled = !(onShuttle && inDefaultArea) || mergeApcConflict,
+            Tooltip = Loc.T(Tx.expand_the_selected_area_with_the_connec, onShuttle
                     ? inDefaultArea
                         ? mergeApcConflict
-                            ? "\nBoth the selected area and the region that it would expand into have APCs. You must remove one first."
+                            ? Tx.both_the_selected_area_and_the_region.Text
                             : ""
-                        : "\nYou can only expand the selected area into the default area."
-                    : "\nYou must be on the linked shuttle to do this."),
+                        : Tx.you_can_only_expand_the_selected_area.Text
+                    : Tx.you_must_be_on_the_linked_shuttle_2.Text),
             OnClick = () => c.Act("mergeIntoArea", ("area", mergeAreaRef)),
         });
         UiNode expand = c.ButtonConfirm("expand", new UiNode(UiKind.Button)
         {
-            Key = "expand", Text = "Expand Shuttle With Connected Frame", Disabled = !(idle && onShuttleFrame) || problems != 0 || tooLarge,
-            Tooltip = ProblemsTooltip("Expand the linked shuttle with an adjacent shuttle frame.",
-                "The following problems prevent you from expanding the shuttle.", problems, ExpandProblems),
+            Key = "expand", Text = Tx.expand_shuttle_with_connected_frame.Text, Disabled = !(idle && onShuttleFrame) || problems != 0 || tooLarge,
+            Tooltip = ProblemsTooltip(Tx.expand_the_linked_shuttle_with_an_adjace.Text,
+                Tx.the_following_problems_prevent_you_from_2.Text, problems, ExpandProblems),
             OnClick = () => c.Act("expandWithFrame"),
         });
         UiNode release = c.ButtonConfirm("release", new UiNode(UiKind.Button)
         {
-            Key = "release", Text = "Undesignate Area", Disabled = !onShuttle || inDefaultArea || removalApcConflict,
-            Tooltip = "Merge the current area into the default area."
-                + (onShuttle
+            Key = "release", Text = Tx.undesignate_area.Text, Disabled = !onShuttle || inDefaultArea || removalApcConflict,
+            Tooltip = Loc.T(Tx.merge_the_current_area_into_the_default, onShuttle
                     ? inDefaultArea
-                        ? "\nYou are already in the default area."
+                        ? Tx.you_are_already_in_the_default_area.Text
                         : removalApcConflict
-                            ? "\nBoth the current and default areas have APCs. You must remove one first."
+                            ? Tx.both_the_current_and_default_areas_have.Text
                             : ""
-                    : "\nYou must be on the linked shuttle to do this."),
+                    : Tx.you_must_be_on_the_linked_shuttle_2.Text),
             OnClick = () => c.Act("releaseArea"),
         });
         UiNode cleanup = c.ButtonConfirm("cleanup", new UiNode(UiKind.Button)
         {
-            Key = "cleanup", Text = "Clean Up Empty Space", Disabled = !idle || !isMaster,
-            Tooltip = "Remove all empty space from the shuttle."
-                + (isMaster
+            Key = "cleanup", Text = Tx.clean_up_empty_space.Text, Disabled = !idle || !isMaster,
+            Tooltip = Loc.T(Tx.remove_all_empty_space_from_the_shuttle, isMaster
                     ? idle
-                        ? "\nThis will delete any areas left without any space, and will decommission the shuttle entirely if there is nothing left of it."
-                        : "\nThe shuttle must be idle to do this."
-                    : "\nOnly the master blueprint can do this."),
+                        ? Tx.this_will_delete_any_areas_left_without.Text
+                        : Tx.the_shuttle_must_be_idle_to_do.Text
+                    : Tx.only_the_master_blueprint_can_do_this.Text),
             OnClick = () => c.Act("cleanupEmptyTurfs"),
         });
 
         UiNode areaDropdown = new UiNode(UiKind.Dropdown)
         {
-            Key = "merge-area", Tooltip = "Select Area",
+            Key = "merge-area", Tooltip = Tx.select_area.Text,
             Options = neighboringAreas.Select(a => a.Label).ToList(),
             TextValue = mergeAreaName,
             OnSelected = value =>
@@ -305,10 +303,10 @@ public static class ShuttleBlueprints
 
         return new UiNode(UiKind.Stack) { Key = "configuration", Fill = true, Vertical = true, Align = "center", Justify = "space-around" }.With(
             new UiNode(UiKind.StackItem) { Key = "current", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "current-label", Bold = true, FontSize = "150%", Text = "Current Area:" },
-                new UiNode(UiKind.Box) { Key = "current-name", Bold = true, FontSize = "117%", Text = onShuttle ? (inDefaultArea ? "Default Area" : currentAreaName) : "Not on Shuttle" }),
+                new UiNode(UiKind.Box) { Key = "current-label", Bold = true, FontSize = "150%", Text = Tx.current_area.Text },
+                new UiNode(UiKind.Box) { Key = "current-name", Bold = true, FontSize = "117%", Text = onShuttle ? (inDefaultArea ? Tx.default_area.Text : currentAreaName) : Tx.not_on_shuttle.Text }),
             new UiNode(UiKind.StackItem) { Key = "naming" }.With(
-                new UiNode(UiKind.Input) { Key = "area-name", Fluid = true, Tooltip = "New Area Name", TextValue = name, OnInput = value => c.SetState("name", value) },
+                new UiNode(UiKind.Input) { Key = "area-name", Fluid = true, Tooltip = Tx.new_area_name.Text, TextValue = name, OnInput = value => c.SetState("name", value) },
                 new UiNode(UiKind.Stack) { Key = "naming-buttons" }.With(
                     new UiNode(UiKind.StackItem) { Key = "designate-item" }.With(designate),
                     new UiNode(UiKind.StackItem) { Key = "rename-item" }.With(rename))),

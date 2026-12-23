@@ -1,0 +1,11 @@
+department-orders = Department Orders
+as-employees-of-nanotrasen-the-selection = As employees of Nanotrasen, the selection of orders here are completely free of charge, only incurring a cooldown on the service. Cheaper items will make you wait for less time before Nanotrasen allows another purchase, to encourage tasteful spending.
+very-long = very long
+cooldown = { $a1 } cooldown.
+ready-for-another-order-in = Ready for another order in { $a1 }...
+this-action-requires-head-of-staff-acces = This action requires Head of Staff access!
+crate-already-shipped-no-cancelling-now = Crate already shipped! No cancelling now!
+override = Override
+unlinked = Unlinked!
+please-insert-a-silver-head-of-staff = Please insert a silver Head of Staff ID and press to continue.
+order = Order

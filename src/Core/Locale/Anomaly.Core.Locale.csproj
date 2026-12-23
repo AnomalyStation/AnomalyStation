@@ -4,7 +4,7 @@
     <AssemblyName>Anomaly.Core.Locale</AssemblyName>
   </PropertyGroup>
   <!--
-    Localization data and rendering (docs/ai/specs/localization.md): the readers of a language's interface texts and
+    Localization data and rendering (docs/ai/specs/localization.md): the readers of a language's description and
     Fluent messages, and the translation inside the game's HTML. It references no project (no tg code, no DM shim, no Godot), so the client, the
     locale tool and the tests share it. Nothing here knows a particular language: a language is a folder of data.
   -->

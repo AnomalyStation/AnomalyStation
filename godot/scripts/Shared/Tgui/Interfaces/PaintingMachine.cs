@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PaintingMachine;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,17 +33,17 @@ public static class PaintingMachine
                 new UiNode(UiKind.Section)
                 {
                     Key = "pda",
-                    Title = "PDA Painter",
+                    Title = Tx.pda_painter.Text,
                     Buttons = new UiNode(UiKind.Fragment).With(
                         c.ButtonConfirm("trim_pda", new UiNode(UiKind.Button)
                         {
-                            Text = "Paint PDA",
+                            Text = Tx.paint_pda.Text,
                             Disabled = !hasPDA,
                             OnClick = () => c.Act("trim_pda", ("selection", selectedPDA)),
                         }),
                         c.ButtonConfirm("reset_pda", new UiNode(UiKind.Button)
                         {
-                            Text = "Reset Imprint",
+                            Text = Tx.reset_imprint.Text,
                             Disabled = !hasPDA,
                             OnClick = () => c.Act("reset_pda"),
                         })),
@@ -54,17 +55,17 @@ public static class PaintingMachine
                 new UiNode(UiKind.Section)
                 {
                     Key = "id",
-                    Title = "ID Trim Imprinter",
+                    Title = Tx.id_trim_imprinter.Text,
                     Buttons = new UiNode(UiKind.Fragment).With(
                         c.ButtonConfirm("reset_card", new UiNode(UiKind.Button)
                         {
-                            Text = "Reset ID Account",
+                            Text = Tx.reset_id_account.Text,
                             Disabled = !hasID,
                             OnClick = () => c.Act("reset_card"),
                         }),
                         c.ButtonConfirm("trim_card", new UiNode(UiKind.Button)
                         {
-                            Text = "Imprint ID Trim",
+                            Text = Tx.imprint_id_trim.Text,
                             Disabled = !hasID,
                             OnClick = () => c.Act("trim_card", ("selection", selectedTrim)),
                         }),
@@ -72,7 +73,7 @@ public static class PaintingMachine
                         {
                             Key = "warning",
                             Icon = "question-circle",
-                            Tooltip = "WARNING: This is destructive and will wipe ALL access on the card.",
+                            Tooltip = Tx.warning_this_is_destructive_and_will_wip.Text,
                         }),
                 }.With(
                     new UiNode(UiKind.Stack) { Vertical = true }.With(

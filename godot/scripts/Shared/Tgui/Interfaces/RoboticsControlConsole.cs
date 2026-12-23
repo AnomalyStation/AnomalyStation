@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RoboticsControlConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,8 +21,8 @@ public static class RoboticsControlConsole
         IReadOnlyList<UiValue> drones = data.Arr("drones");
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs" }.With(
-            new UiNode(UiKind.Tab) { Key = "tab:cyborgs", Icon = "list", Selected = tab == 1, Text = "Cyborgs (" + cyborgs.Count + ")", OnClick = () => c.SetState("tab", 1) },
-            new UiNode(UiKind.Tab) { Key = "tab:drones", Icon = "list", Selected = tab == 2, Text = "Drones (" + drones.Count + ")", OnClick = () => c.SetState("tab", 2) });
+            new UiNode(UiKind.Tab) { Key = "tab:cyborgs", Icon = "list", Selected = tab == 1, Text = Loc.T(Tx.cyborgs, cyborgs.Count), OnClick = () => c.SetState("tab", 1) },
+            new UiNode(UiKind.Tab) { Key = "tab:drones", Icon = "list", Selected = tab == 2, Text = Loc.T(Tx.drones, drones.Count), OnClick = () => c.SetState("tab", 2) });
 
         var content = new UiNode(UiKind.Fragment).With(tabs);
         if (tab == 1)
@@ -38,7 +39,7 @@ public static class RoboticsControlConsole
     private static UiNode Cyborgs(TguiContext c, IReadOnlyList<UiValue> cyborgs, bool canHack, bool canDetonate)
     {
         if (cyborgs.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No cyborg units detected within access parameters" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_cyborg_units_detected_within_access_p.Text };
         var list = new UiNode(UiKind.Fragment) { Key = "cyborgs" };
         foreach (UiValue cyborg in cyborgs)
         {
@@ -47,19 +48,19 @@ public static class RoboticsControlConsole
             bool notResponding = cyborg.Truthy("status");
             var buttons = new UiNode(UiKind.Fragment);
             if (canHack && !cyborg.Truthy("emagged"))
-                buttons.With(new UiNode(UiKind.Button) { Key = "hack", Icon = "terminal", Text = "Hack", Color = "bad", OnClick = () => c.Act("magbot", ("ref", @ref)) });
+                buttons.With(new UiNode(UiKind.Button) { Key = "hack", Icon = "terminal", Text = Tx.hack.Text, Color = "bad", OnClick = () => c.Act("magbot", ("ref", @ref)) });
             buttons.With(c.ButtonConfirm("stop:" + @ref, new UiNode(UiKind.Button)
             {
                 Icon = lockedDown ? "unlock" : "lock",
                 Color = lockedDown ? "good" : "default",
-                Text = lockedDown ? "Release" : "Lockdown",
+                Text = lockedDown ? Tx.release.Text : Tx.lockdown.Text,
                 OnClick = () => c.Act("stopbot", ("ref", @ref)),
             }));
             if (canDetonate)
                 buttons.With(c.ButtonConfirm("kill:" + @ref, new UiNode(UiKind.Button)
                 {
                     Icon = "bomb",
-                    Text = "Detonate",
+                    Text = Tx.detonate.Text,
                     Color = "bad",
                     OnClick = () => c.Act("killbot", ("ref", @ref)),
                 }));
@@ -70,16 +71,16 @@ public static class RoboticsControlConsole
             string master = cyborg.Str("synchronization");
             list.With(new UiNode(UiKind.Section) { Key = @ref, Title = cyborg.Str("name"), Buttons = buttons }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status" }.With(Status(
+                    new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text }.With(Status(
                         notResponding ? "bad" : lockedDown ? "average" : "good",
-                        notResponding ? "Not Responding" : lockedDown ? "Locked Down" : "Nominal")),
-                    new UiNode(UiKind.LabeledItem) { Key = "charge", Label = "Charge" }.With(Status(
+                        notResponding ? Tx.not_responding.Text : lockedDown ? Tx.locked_down.Text : Tx.nominal.Text)),
+                    new UiNode(UiKind.LabeledItem) { Key = "charge", Label = Tx.charge.Text }.With(Status(
                         charge <= 30 ? "bad" : charge <= 70 ? "average" : "good",
-                        hasCharge ? charge + "%" : "Not Found")),
-                    new UiNode(UiKind.LabeledItem) { Key = "model", Label = "Model", Text = cyborg.Str("module") },
-                    new UiNode(UiKind.LabeledItem) { Key = "ai", Label = "Master AI" }.With(Status(
+                        hasCharge ? charge + "%" : Tx.not_found.Text)),
+                    new UiNode(UiKind.LabeledItem) { Key = "model", Label = Tx.model.Text, Text = cyborg.Str("module") },
+                    new UiNode(UiKind.LabeledItem) { Key = "ai", Label = Tx.master_ai.Text }.With(Status(
                         cyborg.Truthy("synchronization") ? "default" : "average",
-                        cyborg.Truthy("synchronization") ? master : "None")))));
+                        cyborg.Truthy("synchronization") ? master : Tx.none.Text)))));
         }
         return list;
     }
@@ -88,7 +89,7 @@ public static class RoboticsControlConsole
     private static UiNode Drones(TguiContext c, IReadOnlyList<UiValue> drones)
     {
         if (drones.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No drone units detected within access parameters" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_drone_units_detected_within_access_pa.Text };
         return new UiNode(UiKind.Fragment) { Key = "drones" }.With(drones.Select(drone =>
         {
             string @ref = drone.Str("ref");
@@ -100,14 +101,14 @@ public static class RoboticsControlConsole
                 Buttons = c.ButtonConfirm("killdrone:" + @ref, new UiNode(UiKind.Button)
                 {
                     Icon = "bomb",
-                    Text = "Detonate",
+                    Text = Tx.detonate.Text,
                     Color = "bad",
                     OnClick = () => c.Act("killdrone", ("ref", @ref)),
                 }),
             }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status" }.With(Status(
+                new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text }.With(Status(
                     notResponding ? "bad" : "good",
-                    notResponding ? "Not Responding" : "Nominal"))));
+                    notResponding ? Tx.not_responding.Text : Tx.nominal.Text))));
         }).ToArray());
     }
 }

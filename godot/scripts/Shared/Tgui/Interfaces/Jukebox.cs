@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Jukebox;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,13 +32,13 @@ public static class Jukebox
         return c.Window(370, 313, null,
             new UiNode(UiKind.Section)
             {
-                Title = "Song Player",
+                Title = Tx.song_player.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "toggle",
                         Icon = active ? "pause" : "play",
-                        Text = active ? "Stop" : "Play",
+                        Text = active ? Tx.stop.Text : Tx.play.Text,
                         Selected = active,
                         OnClick = () => c.Act("toggle"),
                     },
@@ -45,7 +46,7 @@ public static class Jukebox
                     {
                         Key = "loop",
                         Icon = "arrow-rotate-left",
-                        Text = "Repeat",
+                        Text = Tx.repeat.Text,
                         Disabled = active,
                         Checkbox = looping,
                         OnClick = () => c.Act("loop", ("looping", !looping)),
@@ -53,30 +54,30 @@ public static class Jukebox
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: Jukebox.tsx:64
-                    new UiNode(UiKind.LabeledItem) { Label = "Track Selected" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.track_selected.Text }.With(
                         new UiNode(UiKind.Dropdown)
                         {
                             Key = "track",
                             Width = "240px",
                             Options = songsSorted.Select(s => s.Str("name")).ToArray(),
                             Disabled = active,
-                            TextValue = string.IsNullOrEmpty(songSelected?.Str("name")) ? "Select a Track" : songSelected.Str("name"),
+                            TextValue = string.IsNullOrEmpty(songSelected?.Str("name")) ? Tx.select_a_track.Text : songSelected.Str("name"),
                             OnSelected = value => c.Act("select_track", ("track", value)),
                         }),
                     // tg: Jukebox.tsx:77
-                    new UiNode(UiKind.LabeledItem) { Label = "Track Length" }.With(
-                        new UiNode(UiKind.Box) { Text = string.IsNullOrEmpty(selectedLength) ? "No Track Selected" : selectedLength }),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.track_length.Text }.With(
+                        new UiNode(UiKind.Box) { Text = string.IsNullOrEmpty(selectedLength) ? Tx.no_track_selected.Text : selectedLength }),
                     // tg: Jukebox.tsx:80
-                    new UiNode(UiKind.LabeledItem) { Label = "Track Beat" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.track_beat.Text }.With(
                         new UiNode(UiKind.Box)
                         {
-                            Text = (string.IsNullOrEmpty(selectedBeat) || selectedBeat == "0" ? "No Track Selected" : selectedBeat)
-                                + (beatIsOne ? " beat" : " beats"),
+                            Text = (string.IsNullOrEmpty(selectedBeat) || selectedBeat == "0" ? Tx.no_track_selected.Text : selectedBeat)
+                                + (beatIsOne ? Tx.beat.Text : Tx.beats.Text),
                         }))),
             // tg: Jukebox.tsx:86
-            new UiNode(UiKind.Section) { Title = "Machine Settings" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.machine_settings.Text }.With(
                 new UiNode(UiKind.LabeledControls) { Justify = "center" }.With(
-                    new UiNode(UiKind.LabeledControl) { Label = "Volume" }.With(
+                    new UiNode(UiKind.LabeledControl) { Label = Tx.volume.Text }.With(
                         new UiNode(UiKind.Box).With(
                             new UiNode(UiKind.Knob)
                             {

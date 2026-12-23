@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SentienceFunBalloon;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,29 +14,29 @@ public static class SentienceFunBalloon
     {
         UiValue data = c.Data;
         bool antag = data.Num("antag") != 0;
-        var config = new UiNode(UiKind.Section) { Key = "config", Title = "Configure balloon effect:" }.With(new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Group name" }.With(new UiNode(UiKind.Input)
+        var config = new UiNode(UiKind.Section) { Key = "config", Title = Tx.configure_balloon_effect.Text }.With(new UiNode(UiKind.LabeledList).With(
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.group_name.Text }.With(new UiNode(UiKind.Input)
             {
                 Key = "group_name", Fluid = true, TextValue = data.Str("group_name"),
                 OnCommit = v => c.Act("group_name", ("updated_name", v ?? "")),
             }),
-            new UiNode(UiKind.LabeledItem) { Key = "range", Label = "Effect range" }.With(new UiNode(UiKind.NumberInput)
+            new UiNode(UiKind.LabeledItem) { Key = "range", Label = Tx.effect_range.Text }.With(new UiNode(UiKind.NumberInput)
             {
                 Key = "effect_range", Width = "84px", Value = data.Num("range"), MinValue = 1, MaxValue = 100, Step = 1, StepPixelSize = 15,
                 OnChange = v => c.Act("effect_range", ("updated_range", v)),
             }),
-            new UiNode(UiKind.LabeledItem) { Key = "antag", Label = "Make group into antagonists?" }.With(new UiNode(UiKind.Button)
+            new UiNode(UiKind.LabeledItem) { Key = "antag", Label = Tx.make_group_into_antagonists.Text }.With(new UiNode(UiKind.Button)
             {
-                Key = "select_antag", Checkbox = antag, Icon = antag ? "user-secret" : "times", Text = antag ? "Yes" : "No",
+                Key = "select_antag", Checkbox = antag, Icon = antag ? "user-secret" : "times", Text = antag ? Tx.yes.Text : Tx.no.Text,
                 Selected = antag, OnClick = () => c.Act("select_antag"),
             })));
         var pop = new UiNode(UiKind.Section) { Key = "pop" }.With(c.ButtonConfirm("pop", new UiNode(UiKind.Button)
         {
-            Key = "pop", Fluid = true, Icon = "magic", Color = "good", TextAlign = "center", Text = "Pop Balloon",
+            Key = "pop", Fluid = true, Icon = "magic", Color = "good", TextAlign = "center", Text = Tx.pop_balloon.Text,
             OnClick = () => c.Act("pop"),
         }));
         // tg: SentienceFunBalloon.jsx:17  <Window title={'Sentience Fun Balloon'} width={400} height={200}>
-        return c.Window(400, 200, "Sentience Fun Balloon", new UiNode(UiKind.Stack) { Key = "body", Vertical = true }.With(
+        return c.Window(400, 200, Tx.sentience_fun_balloon.Text, new UiNode(UiKind.Stack) { Key = "body", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "config" }.With(config),
             new UiNode(UiKind.StackItem) { Key = "pop" }.With(pop)));
     }

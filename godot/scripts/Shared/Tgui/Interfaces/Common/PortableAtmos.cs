@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_PortableAtmos;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces.Common;
 
@@ -28,29 +29,29 @@ public static class PortableAtmos
             // tg: PortableAtmos.tsx:40
             new UiNode(UiKind.Section)
             {
-                Title = "Status",
+                Title = Tx.status.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "power",
                     Icon = on ? "power-off" : "times",
-                    Text = on ? "On" : "Off",
+                    Text = on ? Tx.on.Text : Tx.off.Text,
                     Selected = on,
                     OnClick = () => c.Act("power"),
                 },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Pressure" }.With(
-                        new UiNode(UiKind.Box) { Key = "pressure-readout", Text = TguiFormat.JsNumber(pressure) + " kPa" }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Port" }.With(
-                        new UiNode(UiKind.Box) { Key = "port", Color = connected ? "good" : "average", Text = connected ? "Connected" : "Not Connected" }),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.pressure.Text }.With(
+                        new UiNode(UiKind.Box) { Key = "pressure-readout", Text = Loc.T(Tx.kpa, TguiFormat.JsNumber(pressure)) }),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.port.Text }.With(
+                        new UiNode(UiKind.Box) { Key = "port", Color = connected ? "good" : "average", Text = connected ? Tx.connected.Text : Tx.not_connected.Text }),
                     // tg: PortableAtmos.tsx:61
                     hasHypernobCrystal
-                        ? new UiNode(UiKind.LabeledItem) { Label = "Reaction Suppression" }.With(
+                        ? new UiNode(UiKind.LabeledItem) { Label = Tx.reaction_suppression.Text }.With(
                             new UiNode(UiKind.Button)
                             {
                                 Key = "reaction_suppression",
                                 Icon = reactionSuppressionEnabled ? "snowflake" : "times",
-                                Text = reactionSuppressionEnabled ? "Enabled" : "Disabled",
+                                Text = reactionSuppressionEnabled ? Tx.enabled.Text : Tx.disabled.Text,
                                 Selected = reactionSuppressionEnabled,
                                 OnClick = () => c.Act("reaction_suppression"),
                             })
@@ -58,23 +59,23 @@ public static class PortableAtmos
             // tg: PortableAtmos.tsx:74
             new UiNode(UiKind.Section)
             {
-                Title = "Holding Tank",
+                Title = Tx.holding_tank.Text,
                 Height = "82px",
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "eject",
                     Icon = "eject",
-                    Text = "Eject",
+                    Text = Tx.eject.Text,
                     Disabled = !hasHolding,
                     OnClick = () => c.Act("eject"),
                 },
             }.With(
                 hasHolding
                     ? new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Label" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.label.Text }.With(
                             new UiNode(UiKind.Box) { Key = "holding-name", Text = holding.Str("name") }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Pressure" }.With(
-                            new UiNode(UiKind.Box) { Key = "holding-pressure", Text = TguiFormat.JsNumber(holding.Num("pressure")) + " kPa" }))
-                    : new UiNode(UiKind.Box) { Key = "no-holding", Color = "average", Text = "No holding tank" }));
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.pressure.Text }.With(
+                            new UiNode(UiKind.Box) { Key = "holding-pressure", Text = Loc.T(Tx.kpa, TguiFormat.JsNumber(holding.Num("pressure"))) }))
+                    : new UiNode(UiKind.Box) { Key = "no-holding", Color = "average", Text = Tx.no_holding_tank.Text }));
     }
 }

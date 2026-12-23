@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_ChatInputModel;
 
 namespace Anomaly.Client.Shared;
 
@@ -137,7 +138,7 @@ public sealed class ChatInputModel
     public string ButtonContent => DepartmentUnavailable || _history.IsAtLatest ? Destination
         : _history.Index.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
-    public string Destination => DepartmentUnavailable ? "Offline" : Prefix == EmoteKey ? "Emote"
+    public string Destination => DepartmentUnavailable ? Tx.offline.Text : Prefix == EmoteKey ? Tx.emote.Text
         : Prefix != null ? SayModel.RadioPrefixes[Prefix] : Channel;
 
     /// <summary>The channel's colour theme (<see cref="SayColours"/>): whisper and shout are said, so Say's.</summary>
@@ -153,7 +154,7 @@ public sealed class ChatInputModel
         foreach (string channel in Channels)
         {
             string hint = channel switch { Whisper => WhisperKey, SayChannels.Radio => ";", _ => "" };
-            choices.Add(new ChannelChoice(channel, hint, channel, null, channel is Whisper or Shout ? SayChannels.Say : channel == Command ? "Cmd" : channel, Allowed(channel), !DepartmentUnavailable && Prefix == null && Channel == channel));
+            choices.Add(new ChannelChoice(channel, hint, channel, null, channel is Whisper or Shout ? SayChannels.Say : channel == Command ? Tx.cmd.Text : channel, Allowed(channel), !DepartmentUnavailable && Prefix == null && Channel == channel));
             if (channel != SayChannels.Radio)
                 continue;
             foreach (string prefix in RadioPrefixes)

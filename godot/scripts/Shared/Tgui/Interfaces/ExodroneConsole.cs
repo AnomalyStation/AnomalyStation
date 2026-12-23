@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ExodroneConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,16 +42,16 @@ public static class ExodroneConsole
     // tg: ExodroneConsole.tsx:191
     private static UiNode SignalLostModal(TguiContext c) => new UiNode(UiKind.Modal) { Key = "signal_lost", Background = "#ff0000", TextAlign = "center", Width = "30em" }.With(
         new UiNode(UiKind.Icon) { Key = "logo", Icon = "tg-nanotrasen-logo", Size = 4.5 }, // tgui-core's bg-nanotrasen.svg, 64 px: tg's icon font's logo
-        new UiNode(UiKind.Box) { Key = "lost", Background = "#000000", Color = "red", FontSize = 2, Text = "CONNECTION LOST" },
+        new UiNode(UiKind.Box) { Key = "lost", Background = "#000000", Color = "red", FontSize = 2, Text = Tx.connection_lost.Text },
         new UiNode(UiKind.Box)
         {
             Key = "text",
             Wrap = true,
-            Text = "Connection to exploration drone interrupted. Please contact nearest Nanotrasen Exploration Division representative for further instructions.",
+            Text = Tx.connection_to_exploration_drone_interrup.Text,
         },
         new UiNode(UiKind.Icon) { Key = "warning", Icon = "exclamation-triangle", Color = "black", Size = 5 },
         new UiNode(UiKind.Box) { Key = "confirm" }.With(
-            new UiNode(UiKind.Button) { Key = "confirm", Color = "orange", Text = "Confirm", OnClick = () => c.Act("confirm_signal_lost") }));
+            new UiNode(UiKind.Button) { Key = "confirm", Color = "orange", Text = Tx.confirm.Text, OnClick = () => c.Act("confirm_signal_lost") }));
 
     // tg: ExodroneConsole.tsx:222
     private static UiNode DroneSelectionSection(TguiContext c, IReadOnlyList<UiValue> allDrones)
@@ -67,11 +68,11 @@ public static class ExodroneConsole
                     new UiNode(UiKind.StackItem) { Key = "grow", Grow = 1 },
                     new UiNode(UiKind.Divider) { Key = "divider2" },
                     new UiNode(UiKind.StackItem) { Key = "control" }.With(drone.Truthy("controlled")
-                        ? new UiNode(UiKind.Box) { Key = "controlled", Text = "Controlled by another console." }
-                        : new UiNode(UiKind.Button) { Key = "assume", Icon = "plug", Text = "Assume Control", OnClick = () => c.Act("select_drone", ("drone_ref", reference)) }))),
+                        ? new UiNode(UiKind.Box) { Key = "controlled", Text = Tx.controlled_by_another_console.Text }
+                        : new UiNode(UiKind.Button) { Key = "assume", Icon = "plug", Text = Tx.assume_control.Text, OnClick = () => c.Act("select_drone", ("drone_ref", reference)) }))),
                 new UiNode(UiKind.Divider) { Key = "divider:" + reference });
         }
-        return new UiNode(UiKind.Section) { Key = "listing", Fill = true, Scrollable = true, Title = "Exploration Drone Listing" }.With(stack);
+        return new UiNode(UiKind.Section) { Key = "listing", Fill = true, Scrollable = true, Title = Tx.exploration_drone_listing.Text }.With(stack);
     }
 
     // tg: ExodroneConsole.tsx:265
@@ -102,11 +103,11 @@ public static class ExodroneConsole
             }
         }
         else
-            tools.With(new UiNode(UiKind.StackItem) { Key = "back" }.With(new UiNode(UiKind.Button) { Key = "back", Text = "Back", OnClick = () => c.SetState(ChoosingToolsKey, false) }));
+            tools.With(new UiNode(UiKind.StackItem) { Key = "back" }.With(new UiNode(UiKind.Button) { Key = "back", Text = Tx.back.Text, OnClick = () => c.SetState(ChoosingToolsKey, false) }));
         return new UiNode(UiKind.Modal) { Key = "tools" }.With(new UiNode(UiKind.Section)
         {
             Key = "tools",
-            Title = "Tool Selection",
+            Title = Tx.tool_selection.Text,
             Buttons = new UiNode(UiKind.Button) { Key = "close", Icon = "xmark", Color = "transparent", OnClick = () => c.SetState(ChoosingToolsKey, false) },
         }.With(tools));
     }
@@ -127,7 +128,7 @@ public static class ExodroneConsole
                     configurable
                         ? new UiNode(UiKind.StackItem) { Key = "eject" }.With(new UiNode(UiKind.Button)
                         {
-                            Key = "eject", Color = "transparent", Icon = "eject", Height = 2.3, Tooltip = "Eject",
+                            Key = "eject", Color = "transparent", Icon = "eject", Height = 2.3, Tooltip = Tx.eject.Text,
                             OnClick = () => c.Act("remove_tool", ("tool_type", name)),
                         })
                         : null));
@@ -140,12 +141,12 @@ public static class ExodroneConsole
                     new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "name", FontSize = "16px", Text = TguiFormat.Capitalize(name) }),
                     new UiNode(UiKind.StackItem) { Key = "jettison" }.With(new UiNode(UiKind.Button)
                     {
-                        Key = "jettison", Color = "transparent", Icon = "eject", Height = 2.3, Tooltip = "Jettison " + name,
+                        Key = "jettison", Color = "transparent", Icon = "eject", Height = 2.3, Tooltip = Loc.T(Tx.jettison, name),
                         OnClick = () => c.Act("jettison", ("target_ref", reference)),
                     })));
             }
             default:
-                return new UiNode(UiKind.Box) { Key = "cargo:" + index, Width = "100%", Height = 3, TextAlign = "center", Color = "label", Opacity = 0.4, Text = "Empty slot" };
+                return new UiNode(UiKind.Box) { Key = "cargo:" + index, Width = "100%", Height = 3, TextAlign = "center", Color = "label", Opacity = 0.4, Text = Tx.empty_slot.Text };
         }
     }
 
@@ -160,12 +161,12 @@ public static class ExodroneConsole
         foreach (UiValue element in drone.Arr("cargo"))
             cargo.With(new UiNode(UiKind.StackItem) { Key = "cargo:" + index }.With(EquipmentBox(c, element, configurable, index++)));
         return new UiNode(UiKind.Stack) { Key = "equipment", Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "master" }.With(new UiNode(UiKind.Section) { Key = "master", Title = "Master Controls", MinWidth = "200px" }.With(
+            new UiNode(UiKind.StackItem) { Key = "master" }.With(new UiNode(UiKind.Section) { Key = "master", Title = Tx.master_controls.Text, MinWidth = "200px" }.With(
                 new UiNode(UiKind.Stack) { Key = "master", Vertical = true, TextAlign = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "status" }.With(new UiNode(UiKind.LabeledList) { Key = "status" }.With(
-                        new UiNode(UiKind.LabeledItem) { Key = "id", Label = "Drone ID", Text = drone.Str("drone_name") },
-                        new UiNode(UiKind.LabeledItem) { Key = "activity", Label = "Activity", Text = TguiFormat.Capitalize(drone.Str("drone_status")) },
-                        new UiNode(UiKind.LabeledItem) { Key = "integrity", Label = "Integrity" }.With(new UiNode(UiKind.ProgressBar)
+                        new UiNode(UiKind.LabeledItem) { Key = "id", Label = Tx.drone_id.Text, Text = drone.Str("drone_name") },
+                        new UiNode(UiKind.LabeledItem) { Key = "activity", Label = Tx.activity.Text, Text = TguiFormat.Capitalize(drone.Str("drone_status")) },
+                        new UiNode(UiKind.LabeledItem) { Key = "integrity", Label = Tx.integrity.Text }.With(new UiNode(UiKind.ProgressBar)
                         {
                             Key = "integrity",
                             Tooltip = TguiFormat.JsNumber(integrity) + "/" + TguiFormat.JsNumber(maxIntegrity),
@@ -180,13 +181,13 @@ public static class ExodroneConsole
                             },
                         }))),
                     new UiNode(UiKind.StackItem) { Key = "disconnect" }.With(
-                        new UiNode(UiKind.Button) { Key = "disconnect", Fluid = true, Icon = "plug", Text = "Disconnect", OnClick = () => c.Act("end_control") }),
+                        new UiNode(UiKind.Button) { Key = "disconnect", Fluid = true, Icon = "plug", Text = Tx.disconnect.Text, OnClick = () => c.Act("end_control") }),
                     new UiNode(UiKind.StackItem) { Key = "destruct" }.With(
-                        c.ButtonConfirm("destruct", new UiNode(UiKind.Button) { Key = "destruct", Fluid = true, Icon = "bomb", Color = "bad", Text = "Self-Destruct", OnClick = () => c.Act("self_destruct") }))))),
+                        c.ButtonConfirm("destruct", new UiNode(UiKind.Button) { Key = "destruct", Fluid = true, Icon = "bomb", Color = "bad", Text = Tx.self_destruct.Text, OnClick = () => c.Act("self_destruct") }))))),
             new UiNode(UiKind.StackItem) { Key = "equipment" }.With(new UiNode(UiKind.Section)
             {
                 Key = "equipment",
-                Title = "Equipment",
+                Title = Tx.equipment.Text,
                 Buttons = configurable
                     ? new UiNode(UiKind.Button) { Key = "tools", Fluid = true, Color = "average", Icon = "wrench", OnClick = () => c.SetState(ChoosingToolsKey, true) }
                     : null,
@@ -196,8 +197,8 @@ public static class ExodroneConsole
     // tg: ExodroneConsole.tsx:540
     private static UiNode NoSiteDimmer() => new UiNode(UiKind.Stack) { Key = "no_sites", Vertical = true, TextAlign = "center" }.With(
         new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Key = "map", Icon = "map", Color = "red", Size = 10 }),
-        new UiNode(UiKind.StackItem) { Key = "text", FontSize = "18px", Color = "red", Text = "No Destinations." },
-        new UiNode(UiKind.StackItem) { Key = "hint", Color = "red", Text = "(Use the Scanner Array Console to find new locations.)" });
+        new UiNode(UiKind.StackItem) { Key = "text", FontSize = "18px", Color = "red", Text = Tx.no_destinations.Text },
+        new UiNode(UiKind.StackItem) { Key = "hint", Color = "red", Text = Tx.use_the_scanner_array_console_to_find.Text });
 
     // tg: ExodroneConsole.tsx:558
     private static UiNode TravelTargetSelectionScreen(TguiContext c, bool showCancelButton, Action onSelectionDone)
@@ -224,35 +225,35 @@ public static class ExodroneConsole
         }
 
         UiNode LaunchButtons(double eta, string reference) => new UiNode(UiKind.Fragment).With(
-            new UiNode(UiKind.Box) { Key = "eta", Text = "ETA: " + TguiFormat.FormatTime(eta, "short") },
+            new UiNode(UiKind.Box) { Key = "eta", Text = Loc.T(Tx.eta, TguiFormat.FormatTime(eta, "short")) },
             new UiNode(UiKind.Button)
             {
                 Key = "launch",
                 Disabled = !canTravel,
                 Icon = canTravel ? "rocket" : "triangle-exclamation",
-                Text = canTravel ? "Launch" : travelError,
+                Text = canTravel ? Tx.launch.Text : travelError,
                 OnClick = () => TravelTo(reference),
             });
 
         var section = new UiNode(UiKind.Section)
         {
             Key = "destinations",
-            Title = "Travel Destinations",
+            Title = Tx.travel_destinations.Text,
             Fill = true,
             Scrollable = true,
-            Buttons = showCancelButton ? new UiNode(UiKind.Button) { Key = "cancel", Text = "Cancel", OnClick = onSelectionDone } : null,
+            Buttons = showCancelButton ? new UiNode(UiKind.Button) { Key = "cancel", Text = Tx.cancel.Text, OnClick = onSelectionDone } : null,
         };
         if (sites != null && sites.Count == 0 && !choosingTools)
             section.With(NoSiteDimmer());
         if (site != null)
-            section.With(new UiNode(UiKind.Section) { Key = "home", Title = "Home", Buttons = LaunchButtons(site.Num("distance") * coefficient, null) });
+            section.With(new UiNode(UiKind.Section) { Key = "home", Title = Tx.home.Text, Buttons = LaunchButtons(site.Num("distance") * coefficient, null) });
         foreach (UiValue destination in (sites ?? Array.Empty<UiValue>()).Where(d => site == null || d.Str("ref") != site.Str("ref")))
         {
             string reference = destination.Str("ref");
             IReadOnlyList<KeyValuePair<string, UiValue>> bandInfo = destination.Obj("band_info");
             var details = new UiNode(UiKind.LabeledList) { Key = "details" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "location", Label = "Location", Text = destination.Str("coordinates") },
-                new UiNode(UiKind.LabeledItem) { Key = "description", Label = "Description", Text = destination.Str("description") },
+                new UiNode(UiKind.LabeledItem) { Key = "location", Label = Tx.location.Text, Text = destination.Str("coordinates") },
+                new UiNode(UiKind.LabeledItem) { Key = "description", Label = Tx.description.Text, Text = destination.Str("description") },
                 new UiNode(UiKind.Divider) { Key = "divider" });
             foreach (KeyValuePair<string, UiValue> band in allBands)
             {
@@ -270,7 +271,7 @@ public static class ExodroneConsole
     private static UiNode TravelDimmer(UiValue drone) => new UiNode(UiKind.Section) { Key = "travel", Fill = true }.With(
         new UiNode(UiKind.Stack) { Key = "travel", Vertical = true, TextAlign = "center" }.With(
             new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Key = "route", Icon = "route", Color = "yellow", Size = 10 }),
-            new UiNode(UiKind.StackItem) { Key = "time", FontSize = "18px", Color = "yellow", Text = "Travel Time: " + TguiFormat.FormatTime(drone.Num("travel_time_left")) }));
+            new UiNode(UiKind.StackItem) { Key = "time", FontSize = "18px", Color = "yellow", Text = Loc.T(Tx.travel_time, TguiFormat.FormatTime(drone.Num("travel_time_left"))) }));
 
     // tg: ExodroneConsole.tsx:703
     private static UiNode TimeoutScreen(UiValue drone) => new UiNode(UiKind.Section) { Key = "busy", Fill = true }.With(
@@ -294,11 +295,11 @@ public static class ExodroneConsole
             return TravelTargetSelectionScreen(c, true, () => c.SetState(TravelDimmerKey, false));
         var stack = new UiNode(UiKind.Stack) { Key = "exploration", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "site", Grow = 1 }.With(new UiNode(UiKind.LabeledList) { Key = "site" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "site", Label = "Site", Text = site.Str("name") },
-                new UiNode(UiKind.LabeledItem) { Key = "location", Label = "Location", Text = site.Str("coordinates") },
-                new UiNode(UiKind.LabeledItem) { Key = "description", Label = "Description", Text = site.Str("description") })),
+                new UiNode(UiKind.LabeledItem) { Key = "site", Label = Tx.site.Text, Text = site.Str("name") },
+                new UiNode(UiKind.LabeledItem) { Key = "location", Label = Tx.location.Text, Text = site.Str("coordinates") },
+                new UiNode(UiKind.LabeledItem) { Key = "description", Label = Tx.description.Text, Text = site.Str("description") })),
             new UiNode(UiKind.StackItem) { Key = "explore", Align = "center" }.With(
-                new UiNode(UiKind.Button) { Key = "explore", Width = "75px", TextAlign = "center", Text = "Explore", OnClick = () => c.Act("explore") }));
+                new UiNode(UiKind.Button) { Key = "explore", Width = "75px", TextAlign = "center", Text = Tx.explore.Text, OnClick = () => c.Act("explore") }));
         foreach (UiValue e in site.Arr("events"))
         {
             string reference = e.Str("ref");
@@ -306,14 +307,14 @@ public static class ExodroneConsole
                 new UiNode(UiKind.Button) { Key = "event", MinWidth = "75px", TextAlign = "center", Text = TguiFormat.Capitalize(e.Str("name")), OnClick = () => c.Act("explore_event", ("target_event", reference)) }));
         }
         stack.With(new UiNode(UiKind.StackItem) { Key = "travel", Align = "center", Grow = 1 }.With(
-            new UiNode(UiKind.Button) { Key = "travel", Width = "75px", TextAlign = "center", Text = "Travel", OnClick = () => c.SetState(TravelDimmerKey, true) }));
-        return new UiNode(UiKind.Section) { Key = "exploration", Fill = true, Title = "Exploration" }.With(stack);
+            new UiNode(UiKind.Button) { Key = "travel", Width = "75px", TextAlign = "center", Text = Tx.travel.Text, OnClick = () => c.SetState(TravelDimmerKey, true) }));
+        return new UiNode(UiKind.Section) { Key = "exploration", Fill = true, Title = Tx.exploration.Text }.With(stack);
     }
 
     // tg: ExodroneConsole.tsx:792
     private static UiNode EventScreen(TguiContext c, UiValue @event)
     {
-        return new UiNode(UiKind.Section) { Key = "event", Fill = true, Title = "Exploration" }.With(
+        return new UiNode(UiKind.Section) { Key = "event", Fill = true, Title = Tx.exploration.Text }.With(
             new UiNode(UiKind.Stack) { Key = "event", Vertical = true, Fill = true, TextAlign = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "scene" }.With(new UiNode(UiKind.Stack) { Key = "scene", Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "image" }.With(new UiNode(UiKind.Box) { Key = "image", DmIcon = AdventurePicture(@event.Str("image")), Width = "250px", Height = "125px" }),
@@ -348,7 +349,7 @@ public static class ExodroneConsole
                 new UiNode(UiKind.Button) { Key = "choice", Fluid = true, TextAlign = "center", Text = choice.Str("text"), OnClick = () => c.Act("adventure_choice", ("choice", key)) }));
         }
         choices.With(new UiNode(UiKind.StackItem) { Key = "grow2", Grow = 1 });
-        return new UiNode(UiKind.Section) { Key = "adventure", Fill = true, Title = "Exploration" }.With(
+        return new UiNode(UiKind.Section) { Key = "adventure", Fill = true, Title = Tx.exploration.Text }.With(
             new UiNode(UiKind.Stack) { Key = "adventure" }.With(
                 new UiNode(UiKind.StackItem) { Key = "description", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "description", Wrap = true, Text = adventureData.Str("description") }),
                 new UiNode(UiKind.Divider) { Key = "divider" },
@@ -425,6 +426,6 @@ public static class ExodroneConsole
                 new UiNode(UiKind.StackItem) { Key = "screen", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "screen", Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "screen", Grow = 1 }.With(DroneScreen(c)),
                     new UiNode(UiKind.StackItem) { Key = "log", Grow = 1 }.With(
-                        new UiNode(UiKind.Section) { Key = "log", Title = "Drone Log", Fill = true, Scrollable = true }.With(log)))))));
+                        new UiNode(UiKind.Section) { Key = "log", Title = Tx.drone_log.Text, Fill = true, Scrollable = true }.With(log)))))));
     }
 }

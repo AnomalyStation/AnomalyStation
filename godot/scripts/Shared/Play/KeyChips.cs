@@ -2,6 +2,7 @@ using System.Linq;
 using Anomaly.Client.Shared.Maptext;
 using Anomaly.Core.DmShim;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_KeyChips;
 
 namespace Anomaly.Client.Shared;
 
@@ -57,9 +58,9 @@ public static class KeyChips
 
     private static string KeyLabel(string key) => key switch
     {
-        "MouseLeft" => "LMB",
-        "MouseRight" => "RMB",
-        "MouseMiddle" => "MMB",
+        "MouseLeft" => Tx.lmb.Text,
+        "MouseRight" => Tx.rmb.Text,
+        "MouseMiddle" => Tx.mmb.Text,
         "Semicolon" => ";",
         "Apostrophe" => "'",
         "Bracketleft" => "[",
@@ -71,10 +72,10 @@ public static class KeyChips
         "Slash" => "/",
         "Minus" => "-",
         "Equal" => "=",
-        "Escape" => "Esc",
-        "Capslock" => "Caps Lock",
-        "Pageup" => "Page Up",
-        "Pagedown" => "Page Down",
+        "Escape" => Tx.esc.Text,
+        "Capslock" => Tx.caps_lock.Text,
+        "Pageup" => Tx.page_up.Text,
+        "Pagedown" => Tx.page_down.Text,
         _ when key.Length == 4 && key.StartsWith("Key", StringComparison.Ordinal) && char.IsAsciiDigit(key[3]) => key[3..],
         _ when key.Length == 3 && key.StartsWith("Kp", StringComparison.Ordinal) && char.IsAsciiDigit(key[2]) => "Num " + key[2],
         _ => key,
@@ -174,7 +175,7 @@ public static class KeyChips
             }
             Found(PlayAction.WorldInteract, hints.EmptyHand);
             if (hints.MoveHere)
-                Found(PlayAction.MovePulled, I18n.T("Move here"));
+                Found(PlayAction.MovePulled, Tx.move_here.Text);
         }
         var lines = new List<PromptLine>(MaxPromptLines);
         for (int rank = 0; rank < Order.Length; rank++)
@@ -189,9 +190,9 @@ public static class KeyChips
     // no click, the wheel running them by label; an inventory item's as their click
     private static readonly (string Label, ClickButton Button, ClickModifiers Modifiers)[] ClickNames =
     {
-        ("Left click", ClickButton.Left, ClickModifiers.None), ("Right click", ClickButton.Right, ClickModifiers.None),
-        ("Ctrl-click", ClickButton.Left, ClickModifiers.Ctrl), ("Alt-click", ClickButton.Left, ClickModifiers.Alt),
-        ("Alt+right click", ClickButton.Right, ClickModifiers.Alt), ("Ctrl+Shift-click", ClickButton.Left, ClickModifiers.Ctrl | ClickModifiers.Shift),
+        (Tx.left_click.Text, ClickButton.Left, ClickModifiers.None), (Tx.right_click.Text, ClickButton.Right, ClickModifiers.None),
+        (Tx.ctrl_click.Text, ClickButton.Left, ClickModifiers.Ctrl), (Tx.alt_click.Text, ClickButton.Left, ClickModifiers.Alt),
+        (Tx.alt_right_click.Text, ClickButton.Right, ClickModifiers.Alt), (Tx.ctrl_shift_click.Text, ClickButton.Left, ClickModifiers.Ctrl | ClickModifiers.Shift),
     };
 
     /// <summary>
@@ -200,7 +201,7 @@ public static class KeyChips
     /// </summary>
     public static void ToUpstream(ContextHintsMessage hints)
     {
-        string pickUp = I18n.T("Pick up");
+        string pickUp = Tx.pick_up.Text;
         hints?.Hints.RemoveAll(h => h.Action == ContextHintAction.Click && h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None && h.Label == pickUp);
     }
 
@@ -259,7 +260,7 @@ public static class KeyChips
         foreach ((string label, ClickButton button, ClickModifiers modifiers) in ClickNames)
         {
             if (hint.Label == I18n.T(label))
-                return new ContextHint(button, modifiers, I18n.T("Use"));
+                return new ContextHint(button, modifiers, Tx.use.Text);
         }
         return null;
     }
@@ -280,7 +281,7 @@ public static class KeyChips
             return lines;
         var keyed = new PromptLine?[Order.Length];
         var others = new List<(Source Source, PromptLine Line)>();
-        string radial = MouseButtonOf(bindings, PlayAction.SecondaryClick) is string hold ? I18n.T("Hold []", hold) : null;
+        string radial = MouseButtonOf(bindings, PlayAction.SecondaryClick) is string hold ? Loc.T(Tx.hold, hold) : null;
         PromptLine? Keyed(PlayAction action) => keyed[Array.IndexOf(Order, action)];
         bool Fill(PlayAction action, string label)
         {
@@ -312,15 +313,15 @@ public static class KeyChips
             bool alt = hint.Action == ContextHintAction.Click && hint.Modifiers is ClickModifiers.Alt or (ClickModifiers.Alt | ClickModifiers.Shift);
             string button = alt ? MouseButtonOf(bindings, hint.Button == ClickButton.Right ? PlayAction.SecondaryClick : PlayAction.PrimaryClick) : null;
             if (button != null && ActionOf(hint) == null)
-                others.Add((Source.Chord, new PromptLine((hint.Modifiers.HasFlag(ClickModifiers.Shift) ? "Alt+Shift+" : "Alt+") + button, Loc.T(hint.Label))));
+                others.Add((Source.Chord, new PromptLine((hint.Modifiers.HasFlag(ClickModifiers.Shift) ? Tx.alt_shift.Text : Tx.alt.Text) + button, Loc.T(hint.Label))));
             else if (radial != null)
                 others.Add((hint.Action is ContextHintAction.DropSelf or ContextHintAction.DropOntoSelf ? Source.Drag : Source.Radial, new PromptLine(radial, Loc.T(hint.Label))));
         }
         Fill(PlayAction.WorldInteract, hints.EmptyHand);
         if (hints.MoveHere)
-            Fill(PlayAction.MovePulled, I18n.T("Move here"));
+            Fill(PlayAction.MovePulled, Tx.move_here.Text);
         if (!basic && hints.Name is not { Length: 0 } && hints.TargetKind is TargetKind.Entity or TargetKind.Turf)
-            Fill(PlayAction.Examine, I18n.T("Examine"));
+            Fill(PlayAction.Examine, Tx.examine.Text);
         int stopRank = Array.IndexOf(Order, PlayAction.StopPulling);
         var shown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (PromptLine? line in keyed)

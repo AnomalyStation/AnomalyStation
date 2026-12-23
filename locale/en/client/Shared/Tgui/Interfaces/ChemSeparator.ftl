@@ -1,0 +1,9 @@
+of-units-at-k = { $a1 } of { $a2 } units at { $a3 }K
+flask = Flask:
+drain = Drain
+beaker = Beaker:
+filter = Filter
+burner-knob = Burner Knob:
+fuel-source = Fuel Source:
+cooling = Cooling:
+start = Start

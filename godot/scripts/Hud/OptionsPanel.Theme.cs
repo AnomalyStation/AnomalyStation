@@ -1,6 +1,7 @@
 using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Theme;
 
 namespace Anomaly.Client.Hud;
 
@@ -15,13 +16,11 @@ public partial class OptionsPanel
     partial void AddThemeRows(VBoxContainer ui, PlayOptions options)
     {
         (string, int)[] themes = Enum.GetValues<UiTheme>().Select(t => (InterfaceColors.TitleOf(t), (int)t)).ToArray();
-        Control row = Choice("Interface theme", themes, (int)options.Theme, v => options.Theme = (UiTheme)v);
+        Control row = Choice(Tx.interface_theme.Text, themes, (int)options.Theme, v => options.Theme = (UiTheme)v);
         var pick = row.GetChild<OptionButton>(1);
         _refreshHandSettings += () => pick.Selected = Array.FindIndex(themes, theme => theme.Item2 == (int)options.Theme);
         ui.AddChild(Tip(row,
-            "The colours of the interface: Settings, the Esc menu, the chat window, machine and console windows (a vending machine, a dispenser) and "
-            + "the HUD's panels (the storage, character and strip panels, the alert chips, the minimap's frame). "
-            + "Classic is the game's own look; Midnight to Detective are tg's HUD styles, in tg's own colours, and draw the hands, slots and buttons in that style's art."));
+            Tx.the_colours_of_the_interface_settings_th.Text));
     }
 
     // DV740: Settings' own panel, title bar, tabs, buttons and switches in the theme, at once when it changes

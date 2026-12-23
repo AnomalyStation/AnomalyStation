@@ -1,4 +1,5 @@
 using Anomaly.Core.DmShim;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_SettingsGroups;
 
 namespace Anomaly.Client.Shared;
 
@@ -8,7 +9,7 @@ namespace Anomaly.Client.Shared;
 /// </summary>
 public static class SettingsGroups
 {
-    public static string Title(string title, bool open) => open ? I18n.T("▾ []", title) : I18n.T("▸ []", title);
+    public static string Title(string title, bool open) => open ? Loc.T(Tx.text, title) : Loc.T(Tx.text_2, title);
 
-    public static string Count(int settings) => settings == 1 ? I18n.T("· 1 setting") : I18n.T("· [] settings", settings);
+    public static string Count(int settings) => settings == 1 ? Tx.n1_setting.Text : Loc.T(Tx.settings, settings);
 }

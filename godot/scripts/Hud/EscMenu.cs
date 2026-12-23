@@ -3,6 +3,7 @@ using Anomaly.Client.Hud.Maptext;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Maptext;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_EscMenu;
 
 namespace Anomaly.Client.Hud;
 
@@ -87,7 +88,7 @@ public partial class EscMenu : Control
         var stack = new VBoxContainer();
         stack.AddThemeConstantOverride("separation", 10);
         _panel.AddChild(stack);
-        stack.AddChild(Text("Another day on...", _textFont, 17, new Color(0.7f, 0.7f, 0.7f)));
+        stack.AddChild(Text(Tx.another_day_on.Text, _textFont, 17, new Color(0.7f, 0.7f, 0.7f)));
         _station = Text("", _titleFont, 48, Colors.White); // a Pixellari step (16 px) above the buttons' 32, which a snapped 38 is not
         _station.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         stack.AddChild(_station);
@@ -232,7 +233,7 @@ public partial class EscMenu : Control
         bool server = Field("stationName") != null; // the server's init has come (tg: 3 s after the connection)
         _station.Text = Field("stationName") ?? "";
         _details.Text = server
-            ? $"Round ID: {Field("roundId") ?? "Unset"}\nServer Time: {Field("serverTime")}\nShift Time: {Field("shiftTime")}\nMap: {Field("mapName")}\nTime Dilation: {Field("timeDilation")}%"
+            ? Loc.T(Tx.round_id_server_time_shift_time_map, Field("roundId") ?? Tx.unset.Text, Field("serverTime"), Field("shiftTime"), Field("mapName"), Field("timeDilation"))
             : "";
         switch (name)
         {
@@ -240,10 +241,10 @@ public partial class EscMenu : Control
                 PlayersPage();
                 break;
             case "leave_body":
-                _page.AddChild(MenuButton("< Back", () => ShowPage("home")));
+                _page.AddChild(MenuButton(Tx.back.Text, () => ShowPage("home")));
                 // tg's leave-body page (tgui-escape-menu/pages/LeaveBodyPage.tsx): Suicide, then Ghost
-                _page.AddChild(MenuButton("Suicide", () => ActAndClose("suicide")));
-                _page.AddChild(MenuButton("Ghost", () => ActAndClose("ghost")));
+                _page.AddChild(MenuButton(Tx.suicide.Text, () => ActAndClose("suicide")));
+                _page.AddChild(MenuButton(Tx.ghost.Text, () => ActAndClose("ghost")));
                 break;
             case "bug_report":
                 _page.AddChild(_bugForm);
@@ -253,38 +254,38 @@ public partial class EscMenu : Control
                 break;
             case "admin":
                 // tg's AdminPage (M10x slice G6): See Admin Notices, Pray and See Notes are not ported (their acts are not translated)
-                _page.AddChild(MenuButton("< Back", () => ShowPage("home")));
-                _page.AddChild(MenuButton("Create Admin Ticket", () => ActAndClose("create_ticket"), !(_data.Get("canAdminHelp")?.Truthy ?? false)));
-                _page.AddChild(Blinking(MenuButton("View Latest Ticket", () => Act?.Invoke("view_ticket", null))));
+                _page.AddChild(MenuButton(Tx.back.Text, () => ShowPage("home")));
+                _page.AddChild(MenuButton(Tx.create_admin_ticket.Text, () => ActAndClose("create_ticket"), !(_data.Get("canAdminHelp")?.Truthy ?? false)));
+                _page.AddChild(Blinking(MenuButton(Tx.view_latest_ticket.Text, () => Act?.Invoke("view_ticket", null))));
                 break;
             case "quit":
-                _page.AddChild(Text(QuitText == null ? "Quit the game?" : QuitText + "?", _titleFont, 26, Colors.White));
-                _page.AddChild(MenuButton(QuitText ?? "Quit", () => Quit?.Invoke()));
-                _page.AddChild(MenuButton("< Back", () => ShowPage("home")));
+                _page.AddChild(Text(QuitText == null ? Tx.quit_the_game.Text : QuitText + "?", _titleFont, 26, Colors.White));
+                _page.AddChild(MenuButton(QuitText ?? Tx.quit.Text, () => Quit?.Invoke()));
+                _page.AddChild(MenuButton(Tx.back.Text, () => ShowPage("home")));
                 break;
             default:
-                _page.AddChild(MenuButton("Resume", Close));
-                _page.AddChild(MenuButton("Character", () => ActAndClose("character"), !server));
-                _page.AddChild(MenuButton("Settings", () =>
+                _page.AddChild(MenuButton(Tx.resume.Text, Close));
+                _page.AddChild(MenuButton(Tx.character.Text, () => ActAndClose("character"), !server));
+                _page.AddChild(MenuButton(Tx.settings.Text, () =>
                 {
                     Close();
                     Settings?.Invoke();
                 }));
-                _page.AddChild(MenuButton("Guidebook", () =>
+                _page.AddChild(MenuButton(Tx.guidebook.Text, () =>
                 {
                     Close();
                     Guidebook?.Invoke();
                 }));
-                _page.AddChild(MenuButton("Players", () => ShowPage("players"), !server));
-                _page.AddChild(MenuButton("Vote", () =>
+                _page.AddChild(MenuButton(Tx.players.Text, () => ShowPage("players"), !server));
+                _page.AddChild(MenuButton(Tx.vote.Text, () =>
                 {
                     Close();
                     Vote?.Invoke();
                 }, !server));
-                _page.AddChild(Blinking(MenuButton("Admin Help", () => ShowPage("admin"), !server)));
-                _page.AddChild(MenuButton("Bug Report", () => ShowPage("bug_report")));
-                _page.AddChild(MenuButton("Leave Body", () => ShowPage("leave_body"), !(_data.Get("canLeaveBody")?.Truthy ?? false)));
-                _page.AddChild(MenuButton(QuitText ?? "Quit", () => ShowPage("quit")));
+                _page.AddChild(Blinking(MenuButton(Tx.admin_help.Text, () => ShowPage("admin"), !server)));
+                _page.AddChild(MenuButton(Tx.bug_report.Text, () => ShowPage("bug_report")));
+                _page.AddChild(MenuButton(Tx.leave_body.Text, () => ShowPage("leave_body"), !(_data.Get("canLeaveBody")?.Truthy ?? false)));
+                _page.AddChild(MenuButton(QuitText ?? Tx.quit.Text, () => ShowPage("quit")));
                 var resources = new HBoxContainer();
                 foreach (UiValue resource in _data.Get("resources")?.Items ?? Array.Empty<UiValue>())
                 {
@@ -311,17 +312,17 @@ public partial class EscMenu : Control
     // tg's PlayersPage without the ignore toggle (the port's OOC ignores nobody, DV161)
     private void PlayersPage()
     {
-        _page.AddChild(MenuButton("< Back", () => ShowPage("home")));
+        _page.AddChild(MenuButton(Tx.back.Text, () => ShowPage("home")));
         var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(0, 320), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         var list = new VBoxContainer();
         list.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         scroll.AddChild(list);
         _page.AddChild(scroll);
         IReadOnlyList<UiValue> admins = _data.Get("admins")?.Items ?? Array.Empty<UiValue>();
-        list.AddChild(Text(admins.Count > 0 ? "Admins" : "No Admins Online!", _titleFont, 25, _look.Accent));
+        list.AddChild(Text(admins.Count > 0 ? Tx.admins.Text : Tx.no_admins_online.Text, _titleFont, 25, _look.Accent));
         foreach (UiValue admin in admins)
             list.AddChild(PlayerLine(admin));
-        list.AddChild(Text("Players", _titleFont, 25, _look.Accent));
+        list.AddChild(Text(Tx.players.Text, _titleFont, 25, _look.Accent));
         foreach (UiValue player in _data.Get("players")?.Items ?? Array.Empty<UiValue>())
             list.AddChild(PlayerLine(player));
     }
@@ -340,19 +341,19 @@ public partial class EscMenu : Control
     {
         _bugForm = new VBoxContainer { CustomMinimumSize = new Vector2(560, 0) };
         _bugForm.AddThemeConstantOverride("separation", 4);
-        _bugForm.AddChild(MenuButton("< Back", BackFromForm));
-        _bugForm.AddChild(Text("Title", _textFont, 17, Colors.White));
-        _bugTitle = new LineEdit { MaxLength = 100, PlaceholderText = "A short summary" };
+        _bugForm.AddChild(MenuButton(Tx.back.Text, BackFromForm));
+        _bugForm.AddChild(Text(Tx.title.Text, _textFont, 17, Colors.White));
+        _bugTitle = new LineEdit { MaxLength = 100, PlaceholderText = Tx.a_short_summary.Text };
         _bugForm.AddChild(Field(_bugTitle));
-        _bugForm.AddChild(Text("What happened", _textFont, 17, Colors.White));
-        _bugWhat = new TextEdit { CustomMinimumSize = new Vector2(0, 100), WrapMode = TextEdit.LineWrappingMode.Boundary, PlaceholderText = "What you saw, and what you expected" };
+        _bugForm.AddChild(Text(Tx.what_happened.Text, _textFont, 17, Colors.White));
+        _bugWhat = new TextEdit { CustomMinimumSize = new Vector2(0, 100), WrapMode = TextEdit.LineWrappingMode.Boundary, PlaceholderText = Tx.what_you_saw_and_what_you_expected.Text };
         _bugForm.AddChild(Field(_bugWhat));
-        _bugForm.AddChild(Text("Steps to reproduce (optional)", _textFont, 17, Colors.White));
+        _bugForm.AddChild(Text(Tx.steps_to_reproduce_optional.Text, _textFont, 17, Colors.White));
         _bugSteps = new TextEdit { CustomMinimumSize = new Vector2(0, 80), WrapMode = TextEdit.LineWrappingMode.Boundary, PlaceholderText = "1. ...\n2. ..." };
         _bugForm.AddChild(Field(_bugSteps));
         var image = new HBoxContainer();
         image.AddThemeConstantOverride("separation", 10);
-        _bugAttach = new CheckBox { Text = "Attach the screenshot", ButtonPressed = true, FocusMode = FocusModeEnum.None };
+        _bugAttach = new CheckBox { Text = Tx.attach_the_screenshot.Text, ButtonPressed = true, FocusMode = FocusModeEnum.None };
         _bugAttach.AddThemeFontOverride("font", _textFont);
         _bugAttach.AddThemeFontSizeOverride("font_size", 15);
         _bugAttach.Toggled += _ => ShowThumb();
@@ -363,7 +364,7 @@ public partial class EscMenu : Control
         _bugStatus = Text("", _textFont, 15, new Color(1f, 0.85f, 0.4f));
         _bugStatus.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _bugForm.AddChild(_bugStatus);
-        _bugForm.AddChild(MenuButton("Send", SendReport));
+        _bugForm.AddChild(MenuButton(Tx.send.Text, SendReport));
     }
 
     /// <summary>D283: the lobby's Vote (DV364), Change Log, Bug Report and Exit buttons, for its bottom right corner (the lobby has no Esc menu).</summary>
@@ -372,7 +373,7 @@ public partial class EscMenu : Control
         var corner = new HBoxContainer { GrowHorizontal = GrowDirection.Begin, GrowVertical = GrowDirection.Begin };
         corner.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomRight, LayoutPresetMode.Minsize, 16);
         corner.AddThemeConstantOverride("separation", 8);
-        foreach ((string text, Action pressed) in new (string, Action)[] { ("Vote", () => Vote?.Invoke()), ("Change Log", () => Act?.Invoke("resource_changelog", null)), ("Bug Report", () => Open(true)), ("Exit", () => Quit?.Invoke()) })
+        foreach ((string text, Action pressed) in new (string, Action)[] { (Tx.vote.Text, () => Vote?.Invoke()), (Tx.change_log.Text, () => Act?.Invoke("resource_changelog", null)), (Tx.bug_report.Text, () => Open(true)), (Tx.exit.Text, () => Quit?.Invoke()) })
         {
             Button button = SmallButton(text, pressed);
             button.AddThemeFontSizeOverride("font_size", 19);
@@ -410,20 +411,20 @@ public partial class EscMenu : Control
         string title = _bugTitle.Text.Trim(), what = _bugWhat.Text.Trim(), steps = _bugSteps.Text.Trim();
         if (title.Length == 0 || what.Length == 0)
         {
-            _bugStatus.Text = "Write a title and what happened.";
+            _bugStatus.Text = Tx.write_a_title_and_what_happened.Text;
             return;
         }
         ulong now = Time.GetTicksMsec();
         if (now < _nextReportMsec)
         {
-            _bugStatus.Text = $"You can send another report in {(_nextReportMsec - now + 999) / 1000} seconds.";
+            _bugStatus.Text = Loc.T(Tx.you_can_send_another_report_in_seconds, (_nextReportMsec - now + 999) / 1000);
             return;
         }
         Image image = _bugAttach.ButtonPressed ? _screenshot : null;
         var report = new BugReportMessage(title, what, steps.Length == 0 ? null : steps, ClientInfo?.Invoke(), image == null ? null : WebP(image));
         if (SendBugReport?.Invoke(report) != true)
         {
-            _bugStatus.Text = "The report could not be sent: a field is too long, or the game is not connected.";
+            _bugStatus.Text = Tx.the_report_could_not_be_sent_a.Text;
             return;
         }
         _nextReportMsec = now + Limits.BugReportCooldownTicks * 50UL; // the server's limit, so a report in the wait is not typed for nothing
@@ -481,7 +482,7 @@ public partial class EscMenu : Control
     {
         if (!(_data.Get("hasTicketNotification")?.Truthy ?? false))
             return button;
-        button.TooltipText = "An admin is trying to talk to you!";
+        button.TooltipText = Tx.an_admin_is_trying_to_talk_to.Text;
         Tween tween = button.CreateTween().SetLoops();
         tween.TweenMethod(Callable.From<Color>(c => button.AddThemeColorOverride("font_color", c)), Colors.White, Colors.Red, 0.4f);
         tween.TweenMethod(Callable.From<Color>(c => button.AddThemeColorOverride("font_color", c)), Colors.Red, Colors.White, 0.4f);

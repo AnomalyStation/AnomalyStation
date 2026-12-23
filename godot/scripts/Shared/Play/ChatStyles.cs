@@ -1,4 +1,5 @@
 using System.Linq;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_ChatStyles;
 
 namespace Anomaly.Client.Shared;
 
@@ -274,7 +275,7 @@ public static class ChatStyles
         ["sans"] = new(Font: "Comic Sans MS"), ["papyrus"] = new(Font: "Papyrus"), ["robot"] = new(Font: "Courier New"), ["tape_recorder"] = new(Font: "Courier New"), // :761-773
         ["command_headset"] = new(1.6f), ["soapbox"] = new(1.35f), ["small"] = new(0.6f), ["smaller"] = new(0.9f), ["slightly_larger"] = new(1.15f), // :778-796
         ["big"] = new(1.85f), ["reallybig"] = new(2.45f), ["extremelybig"] = new(3.1f), ["greentext"] = new(1.85f), ["redtext"] = new(1.85f), // :800-817
-        ["clown"] = new(1.6f, "Comic Sans MS"), ["singing"] = new(Font: "Trebuchet MS"), ["his_grace"] = new(Font: "Courier New"), // :822-834
+        ["clown"] = new(1.6f, Tx.comic_sans_ms.Text), ["singing"] = new(Font: "Trebuchet MS"), ["his_grace"] = new(Font: "Courier New"), // :822-834
         ["hypnophrase"] = new(Effect: Hypnocolor), ["phobia"] = new(Effect: Phobia), // :840, :869
         ["bigicon"] = new(2.5f), ["hugeicon"] = new(5f), ["memoedit"] = new(1.25f), ["policy"] = new(1.25f), // :894-912
         ["drone"] = new(Bg: Hsl(287, 62, 36)), ["upside_down"] = new(Effect: UpsideDown), // :935, :953

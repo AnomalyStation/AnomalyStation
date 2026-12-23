@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using Anomaly.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_Reconnect;
 
 namespace Anomaly.Client.Shared;
 
@@ -226,13 +227,11 @@ public sealed class JoinAttempt : IDisposable
     public static string Explain(string reason, DisconnectReason code, string name) => code switch
     {
         DisconnectReason.NameInUse =>
-            $"{reason}. The server already has a character called \"{name}\": it is taken back only by the client that played it " +
-            "(the client keeps its reconnect token in its user data folder; the server keeps the name for it across restarts). Choose " +
-            "another name, or connect from the computer and user account that played it.",
+            Loc.T(Tx.the_server_already_has_a_character_calle, reason, name),
         DisconnectReason.BadToken =>
-            $"{reason}. Choose another name.",
+            Loc.T(Tx.choose_another_name, reason),
         DisconnectReason.LoginRequired =>
-            $"{reason}. Start the game from the launcher: log in there and pick this server.",
+            Loc.T(Tx.start_the_game_from_the_launcher_log, reason),
         _ => reason,
     };
 

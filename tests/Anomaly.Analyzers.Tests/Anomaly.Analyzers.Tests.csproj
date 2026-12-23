@@ -18,6 +18,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\tools\Anomaly.Analyzers\Anomaly.Analyzers.csproj" />
+    <!-- its rewriting of the client's code works on the syntax tree, as the analyzers do (ClientKeysTests) -->
+    <ProjectReference Include="..\..\tools\Anomaly.Tools.Locale\Anomaly.Tools.Locale.csproj" />
     <!-- The snippets compile against these assemblies (their paths are read from the loaded types). -->
     <ProjectReference Include="..\..\src\Core\Kernel\Anomaly.Core.Kernel.csproj" />
     <ProjectReference Include="..\..\src\Core\DmShim\Anomaly.Core.DmShim.csproj" />

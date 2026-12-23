@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AnomalousWeatherTower;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,7 +42,7 @@ public static class AnomalousWeatherTower
             chargeColor = "yellow";
 
         // tg: AnomalousWeatherTower.tsx:63
-        var activeSection = new UiNode(UiKind.Section) { Key = "active", Title = "Active Weather" };
+        var activeSection = new UiNode(UiKind.Section) { Key = "active", Title = Tx.active_weather.Text };
         if (active.Count > 0)
         {
             foreach (UiValue weather in active)
@@ -56,13 +57,13 @@ public static class AnomalousWeatherTower
                             Icon = "times",
                             Color = "red",
                             Disabled = !canClear,
-                            Tooltip = canClear ? null : "Weather inhibitors are recharging.",
+                            Tooltip = canClear ? null : Tx.weather_inhibitors_are_recharging.Text,
                             OnClick = () => c.Act("clear_weather", ("weather_ref", id)),
                         }))));
             }
         }
         else
-            activeSection.With(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = "None" }));
+            activeSection.With(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.none.Text }));
 
         // tg: AnomalousWeatherTower.tsx:59  <Window width={250} height={winHeight} theme="ntos_darkmode">
         c.WindowTheme = "ntos_darkmode";
@@ -72,7 +73,7 @@ public static class AnomalousWeatherTower
                 new UiNode(UiKind.StackItem).With(
                     new UiNode(UiKind.Section) { Key = "charge" }.With(
                         new UiNode(UiKind.Stack) { Vertical = true, Align = "center" }.With(
-                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { FontSize = "18px", Text = "Core charge" }),
+                            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { FontSize = "18px", Text = Tx.core_charge.Text }),
                             new UiNode(UiKind.StackItem) { Width = "50%" }.With(new UiNode(UiKind.Box)
                             {
                                 Key = "charges",
@@ -85,7 +86,7 @@ public static class AnomalousWeatherTower
                 new UiNode(UiKind.StackItem).With(activeSection),
                 // tg: AnomalousWeatherTower.tsx:113
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Key = "summon", Title = "Summon Weather", Fill = true }.With(
+                    new UiNode(UiKind.Section) { Key = "summon", Title = Tx.summon_weather.Text, Fill = true }.With(
                         new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Dropdown)
                             {
@@ -110,8 +111,8 @@ public static class AnomalousWeatherTower
                                     Height = "100px",
                                     Disabled = !canSummon || coreCharges < weatherChargeCost,
                                     Tooltip = coreCharges < weatherChargeCost
-                                        ? "Not enough charges to summon weather."
-                                        : canSummon ? null : "Weather coils are recharging.",
+                                        ? Tx.not_enough_charges_to_summon_weather.Text
+                                        : canSummon ? null : Tx.weather_coils_are_recharging.Text,
                                     OnClick = () => c.Act("summon_weather", ("weather_type", selected?.Str("id"))),
                                 })))))));
     }

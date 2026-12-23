@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SpyUplink;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,14 +42,14 @@ public static class SpyUplink
                 new UiNode(UiKind.Box) { Key = key + ":name", Color = DifficultyColor(bounty.Str("difficulty")), Wrap = true, Text = Capitalize(bounty.Str("name")) }),
             new UiNode(UiKind.StackItem) { Key = key + ":help" }.With(
                 new UiNode(UiKind.Box) { Key = key + ":help", Color = "label", Wrap = true, Text = bounty.Str("help") }),
-            new UiNode(UiKind.StackItem) { Key = key + ":reward", Wrap = true, Text = "Reward: " + bounty.Str("reward") });
+            new UiNode(UiKind.StackItem) { Key = key + ":reward", Wrap = true, Text = Loc.T(Tx.reward, bounty.Str("reward")) });
 
         UiNode section = new UiNode(UiKind.Section) { Key = key };
         if (claimed)
-            section.With(new UiNode(UiKind.Dimmer) { Key = key + ":dimmer" }.With(body, BountyDimmer(key + ":claimed", "Claimed!", "bad")));
+            section.With(new UiNode(UiKind.Dimmer) { Key = key + ":dimmer" }.With(body, BountyDimmer(key + ":claimed", Tx.claimed.Text, "bad")));
         else if (!can_claim)
             section.With(new UiNode(UiKind.Dimmer) { Key = key + ":dimmer" }.With(body,
-                BountyDimmer(key + ":unfit", "Your benefactors see you unfit to complete this.", "average")));
+                BountyDimmer(key + ":unfit", Tx.your_benefactors_see_you_unfit_to_comple.Text, "average")));
         else
             section.With(body);
         return section;
@@ -80,9 +81,9 @@ public static class SpyUplink
             {
                 Key = "bounties",
                 Fill = true,
-                Title = "Spy Bounties",
+                Title = Tx.spy_bounties.Text,
                 Scrollable = true,
-                Buttons = new UiNode(UiKind.Box) { Key = "time_left", Text = "Time until refresh: " + FormatDeciseconds(time_left) },
+                Buttons = new UiNode(UiKind.Box) { Key = "time_left", Text = Loc.T(Tx.time_until_refresh, FormatDeciseconds(time_left)) },
             }.With(
                 new UiNode(UiKind.Stack) { Key = "list", Vertical = true, Fill = true }.With(
                     bounties.Select((bounty, i) => new UiNode(UiKind.StackItem) { Key = "item:" + i, Candystripe = true }.With(BountyDisplay(bounty, i))))));

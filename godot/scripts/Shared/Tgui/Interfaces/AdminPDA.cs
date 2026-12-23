@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AdminPDA;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class AdminPDA
         if (job.Length == 0)
             reasons.Add("job");
         if (message.Length == 0)
-            reasons.Add("message text");
+            reasons.Add(Tx.message_text.Text);
         return string.Join(", ", reasons);
     }
 
@@ -50,47 +51,47 @@ public static class AdminPDA
         string chosenText = receivers.FirstOrDefault(r => r.Str("ref") == user)?.Str("username") ?? "";
         string chosenOption = options.FirstOrDefault(o => o.Ref == user).Text ?? chosenText;
 
-        UiNode receiverSection = new UiNode(UiKind.Section) { Key = "receiver", Title = "To Who?", TextAlign = "center" }.With(
+        UiNode receiverSection = new UiNode(UiKind.Section) { Key = "receiver", Title = Tx.to_who.Text, TextAlign = "center" }.With(
             new UiNode(UiKind.Dropdown)
             {
-                Key = "user", Width = "275px", Disabled = spam, Tooltip = "Pick a user...", TextValue = chosenOption.Length > 0 ? chosenOption : "Pick a user...",
+                Key = "user", Width = "275px", Disabled = spam, Tooltip = Tx.pick_a_user.Text, TextValue = chosenOption.Length > 0 ? chosenOption : Tx.pick_a_user.Text,
                 Options = options.Select(o => o.Text).ToList(),
                 OnSelected = text => c.SetState("user", options.FirstOrDefault(o => o.Text == text).Ref ?? ""),
             },
             new UiNode(UiKind.Box) { Key = "checks" }.With(
-                new UiNode(UiKind.Button) { Key = "invisible", Fluid = true, Checkbox = showInvisible, Text = "Include invisible?", OnClick = () => c.SetState("invisible", !showInvisible) },
-                new UiNode(UiKind.Button) { Key = "spam", Fluid = true, Checkbox = spam, Text = "Should it be sent to everyone?", OnClick = () => c.SetState("spam", !spam) }));
+                new UiNode(UiKind.Button) { Key = "invisible", Fluid = true, Checkbox = showInvisible, Text = Tx.include_invisible.Text, OnClick = () => c.SetState("invisible", !showInvisible) },
+                new UiNode(UiKind.Button) { Key = "spam", Fluid = true, Checkbox = spam, Text = Tx.should_it_be_sent_to_everyone.Text, OnClick = () => c.SetState("spam", !spam) }));
 
-        UiNode senderSection = new UiNode(UiKind.Section) { Key = "sender", Title = "From Who?", TextAlign = "center" }.With(
+        UiNode senderSection = new UiNode(UiKind.Section) { Key = "sender", Title = Tx.from_who.Text, TextAlign = "center" }.With(
             new UiNode(UiKind.Box) { Key = "name", FontSize = "14px" }.With(new UiNode(UiKind.Input)
             {
-                Key = "name-input", Fluid = true, Tooltip = "Sender name...", TextValue = name, OnInput = text => c.SetState("name", text),
+                Key = "name-input", Fluid = true, Tooltip = Tx.sender_name.Text, TextValue = name, OnInput = text => c.SetState("name", text),
             }),
             new UiNode(UiKind.Box) { Key = "job", FontSize = "14px" }.With(new UiNode(UiKind.Input)
             {
-                Key = "job-input", Fluid = true, Tooltip = "Sender's job...", TextValue = job, OnInput = text => c.SetState("job", text),
+                Key = "job-input", Fluid = true, Tooltip = Tx.senders_job.Text, TextValue = job, OnInput = text => c.SetState("job", text),
             }));
 
         bool blocked = name.Length == 0 || job.Length == 0 || messageText.Length == 0;
-        UiNode messageSection = new UiNode(UiKind.Section) { Key = "message", Title = "Message", TextAlign = "center" }.With(
+        UiNode messageSection = new UiNode(UiKind.Section) { Key = "message", Title = Tx.message.Text, TextAlign = "center" }.With(
             new UiNode(UiKind.TextArea)
             {
-                Key = "text", Fluid = true, Height = "200px", Wrap = true, Tooltip = "Type the message you want to send...", TextValue = messageText,
+                Key = "text", Fluid = true, Height = "200px", Wrap = true, Tooltip = Tx.type_the_message_you_want_to_send.Text, TextValue = messageText,
                 OnInput = text => c.SetState("message", text),
             },
             new UiNode(UiKind.Box) { Key = "send" }.With(
                 new UiNode(UiKind.Button)
                 {
-                    Key = "force", Fluid = true, Checkbox = force, Text = "Force send the message?",
-                    Tooltip = "This will immediately broadcast the message, bypassing telecomms altogether.", OnClick = () => c.SetState("force", !force),
+                    Key = "force", Fluid = true, Checkbox = force, Text = Tx.force_send_the_message.Text,
+                    Tooltip = Tx.this_will_immediately_broadcast_the_mess.Text, OnClick = () => c.SetState("force", !force),
                 },
                 new UiNode(UiKind.Button)
                 {
-                    Key = "send-button", Fluid = true, Disabled = blocked, Icon = "envelope-open-text", Text = "Send Message",
-                    Tooltip = blocked ? "Fill in the following lines: " + ErrorText(name, job, messageText, spam || user.Length > 0) : "Send message to user(s)",
+                    Key = "send-button", Fluid = true, Disabled = blocked, Icon = "envelope-open-text", Text = Tx.send_message.Text,
+                    Tooltip = blocked ? Loc.T(Tx.fill_in_the_following_lines, ErrorText(name, job, messageText, spam || user.Length > 0)) : Tx.send_message_to_user_s.Text,
                     OnClick = () => c.Act("sendMessage", ("force", force), ("include_invisible", showInvisible), ("job", job), ("message", messageText), ("name", name), ("ref", user), ("spam", spam)),
                 }));
 
-        return c.Window(300, 575, "Send PDA Message", receiverSection, senderSection, messageSection);
+        return c.Window(300, 575, Tx.send_pda_message.Text, receiverSection, senderSection, messageSection);
     }
 }

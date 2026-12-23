@@ -1,0 +1,14 @@
+name = Name
+show-variables-menu = Show Variables Menu
+show-components-menu = Show Components Menu
+enable-grid-aligning = Enable Grid Aligning
+unassigned = Unassigned
+drag-me-onto-the-circuits-grid-to = Drag me onto the circuit's grid to make a setter for this variable
+drag-me-onto-the-circuits-grid-to-2 = Drag me onto the circuit's grid to make a getter for this variable
+variable-options = Variable Options
+all = All
+you-can-hit-this-integrated-circuit-onto = You can hit this integrated circuit onto a component printer to link it so that you're able to remotely create and add components to this circuit.
+show-more = Show More
+component-menu = Component Menu
+category = Category
+search = Search..

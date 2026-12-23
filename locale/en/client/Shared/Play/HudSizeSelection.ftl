@@ -1,0 +1,15 @@
+action-bar = Action bar
+wearables = Wearables
+status-icons = Status icons
+all-icons = All icons
+top-actions = Top actions
+right-vitals = Right vitals
+bottom-right = Bottom right
+left-status-panel = Left status panel
+right-status-panel = Right status panel
+targeting = Targeting
+left-targeting = Left targeting
+right-targeting = Right targeting
+custom = Custom
+upstream-corner = Upstream corner
+docked-status-panel = Docked status panel

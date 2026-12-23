@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CrewConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -29,15 +30,15 @@ public static class CrewConsole
     // tg: CrewConsole.tsx:24  SORT_OPTIONS
     private static readonly (string Name, Comparison<UiValue> Sort)[] SORT_OPTIONS =
     {
-        ("Job", (a, b) => a.Num("ijob").CompareTo(b.Num("ijob"))),
-        ("Name", (a, b) => string.CompareOrdinal(a.Str("name"), b.Str("name"))),
-        ("Area", (a, b) =>
+        (Tx.job.Text, (a, b) => a.Num("ijob").CompareTo(b.Num("ijob"))),
+        (Tx.name.Text, (a, b) => string.CompareOrdinal(a.Str("name"), b.Str("name"))),
+        (Tx.area.Text, (a, b) =>
         {
             if (Missing(a, "area")) return 1;
             if (Missing(b, "area")) return -1;
             return string.CompareOrdinal(a.Str("area"), b.Str("area"));
         }),
-        ("Vitals", (a, b) =>
+        (Tx.vitals.Text, (a, b) =>
         {
             if (a.Num("life_status") > b.Num("life_status")) return -1;
             if (a.Num("life_status") < b.Num("life_status")) return 1;
@@ -85,7 +86,7 @@ public static class CrewConsole
 
     // tg: CrewConsole.tsx:131
     public static UiNode Render(TguiContext c) =>
-        c.Window(600, 600, "Crew Monitor", new UiNode(UiKind.Section).With(CrewTable(c)));
+        c.Window(600, 600, Tx.crew_monitor.Text, new UiNode(UiKind.Section).With(CrewTable(c)));
 
     // tg: CrewConsole.tsx:163
     private static UiNode CrewTable(TguiContext c)
@@ -106,11 +107,11 @@ public static class CrewConsole
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
                 new[]
                 {
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "Name" },
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.name.Text },
                     new UiNode(UiKind.TableCell) { Bold = true },
-                    new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = "Vitals" },
-                    new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = "Position" },
-                }.Concat(link_allowed ? new[] { new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = "Tracking" } } : Array.Empty<UiNode>())));
+                    new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = Tx.vitals.Text },
+                    new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = Tx.position.Text },
+                }.Concat(link_allowed ? new[] { new UiNode(UiKind.TableCell) { Bold = true, TextAlign = "center", Text = Tx.tracking.Text } } : Array.Empty<UiNode>())));
         table.With(sorted.Select(s => CrewTableEntry(c, s, link_allowed)));
 
         return new UiNode(UiKind.Section)
@@ -131,7 +132,7 @@ public static class CrewConsole
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
                 {
                     Key = "search",
-                    Tooltip = "Search for name...",
+                    Tooltip = Tx.search_for_name.Text,
                     OnInput = value => c.SetState("searchQuery", value),
                 })),
         }.With(table);
@@ -162,7 +163,7 @@ public static class CrewConsole
                 new UiNode(UiKind.StackItem).With(HealthStat("#e67e22", s.Num("burndam"))),
                 new UiNode(UiKind.StackItem) { Text = "/" },
                 new UiNode(UiKind.StackItem).With(HealthStat("#e74c3c", s.Num("brutedam"))))
-            : new UiNode(UiKind.Box) { Text = life_status != STAT_DEAD ? "Alive" : "Dead" };
+            : new UiNode(UiKind.Box) { Text = life_status != STAT_DEAD ? Tx.alive.Text : Tx.dead.Text };
 
         var row = new UiNode(UiKind.TableRow) { Key = "row:" + reference }.With(
             new UiNode(UiKind.TableCell)
@@ -181,7 +182,7 @@ public static class CrewConsole
             row.With(new UiNode(UiKind.TableCell) .With(new UiNode(UiKind.Button)
             {
                 Key = "track:" + reference,
-                Text = "Track",
+                Text = Tx.track.Text,
                 OnClick = () => c.Act("select_person", ("ref", reference)),
             }));
         }

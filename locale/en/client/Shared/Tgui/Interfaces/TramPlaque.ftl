@@ -1,0 +1,10 @@
+tram-information-plaque = Tram Information Plaque
+skyytram-mk-vi-by-nakamura-engineering = SkyyTram Mk VI by Nakamura Engineering
+constructed = { $a1 } - Constructed { $a2 }
+distance-travelled = Distance Travelled
+km = { $a1 } km
+collisions = Collisions
+tram-history = Tram History
+serial = Serial
+constructed-2 = Constructed
+distance = Distance

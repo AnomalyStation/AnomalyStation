@@ -1,0 +1,10 @@
+head = HEAD
+eyes = EYES
+mouth = MOUTH
+chest = CHEST
+groin = GROIN
+l-arm = L ARM
+r-arm = R ARM
+l-leg = L LEG
+r-leg = R LEG
+missing = { $a1 } MISSING

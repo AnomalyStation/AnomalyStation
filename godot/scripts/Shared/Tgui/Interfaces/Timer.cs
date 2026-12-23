@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Timer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,10 +19,10 @@ public static class Timer
         return c.Window(275, 115, null,
             new UiNode(UiKind.Section)
             {
-                Title = "Timing Unit",
+                Title = Tx.timing_unit.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "repeat", Icon = "sync", Text = loop ? "Repeating" : "Repeat", Selected = loop, OnClick = () => c.Act("repeat") },
-                    new UiNode(UiKind.Button) { Key = "time", Icon = "clock-o", Text = timing ? "Stop" : "Start", Selected = timing, OnClick = () => c.Act("time") }),
+                    new UiNode(UiKind.Button) { Key = "repeat", Icon = "sync", Text = loop ? Tx.repeating.Text : Tx.repeat.Text, Selected = loop, OnClick = () => c.Act("repeat") },
+                    new UiNode(UiKind.Button) { Key = "time", Icon = "clock-o", Text = timing ? Tx.stop.Text : Tx.start.Text, Selected = timing, OnClick = () => c.Act("time") }),
             }.With(Content(c)));
     }
 

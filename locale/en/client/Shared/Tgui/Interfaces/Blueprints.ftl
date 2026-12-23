@@ -1,0 +1,11 @@
+back = Back
+wires = { $a1 } wires:
+blueprints = { $a1 } blueprints
+create-or-modify-an-existing-area = Create or modify an existing area
+change-area-name = Change area name
+allow-shuttle-docking = Allow shuttle docking
+view-wire-color-legend = View wire color legend
+structural-data = { $a1 } structural data
+hide = Hide
+view = View
+refresh-structural-data = Refresh structural data

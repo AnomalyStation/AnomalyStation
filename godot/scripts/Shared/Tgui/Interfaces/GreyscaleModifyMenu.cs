@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_GreyscaleModifyMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,8 +14,8 @@ public static class GreyscaleModifyMenu
     // tg: GreyscaleModifyMenu.tsx:51
     private static readonly (string Dir, string Abbreviation)[] Directions =
     {
-        ("north", "N"), ("northeast", "NE"), ("east", "E"), ("southeast", "SE"),
-        ("south", "S"), ("southwest", "SW"), ("west", "W"), ("northwest", "NW"),
+        ("north", "N"), ("northeast", Tx.ne.Text), ("east", "E"), ("southeast", Tx.se.Text),
+        ("south", "S"), ("southwest", Tx.sw.Text), ("west", "W"), ("northwest", Tx.nw.Text),
     };
 
     // tg: GreyscaleModifyMenu.tsx:294
@@ -34,21 +35,21 @@ public static class GreyscaleModifyMenu
                             Key = "monitor",
                             Icon = "file-image-o",
                             Selected = data.Truthy("monitoring_files"),
-                            Tooltip = "Continuously checks files for changes and reloads when necessary. WARNING: Very expensive",
+                            Tooltip = Tx.continuously_checks_files_for_changes_an.Text,
                             OnClick = () => c.Act("toggle_mass_refresh"),
                         },
                         new UiNode(UiKind.Button)
                         {
                             Key = "refresh",
-                            Text = "Refresh Icon File",
-                            Tooltip = "Loads the json configuration and icon file fresh from disk. This is useful to avoid restarting the server to see changes. WARNING: Expensive",
+                            Text = Tx.refresh_icon_file.Text,
+                            Tooltip = Tx.loads_the_json_configuration_and_icon_fi.Text,
                             OnClick = () => c.Act("refresh_file"),
                         },
                         new UiNode(UiKind.Button)
                         {
                             Key = "save",
-                            Text = "Save Icon File",
-                            Tooltip = "Saves the icon to a temp file in tmp/. This is useful if you want to use a generated icon elsewhere or just view a more accurate representation",
+                            Text = Tx.save_icon_file.Text,
+                            Tooltip = Tx.saves_the_icon_to_a_temp_file.Text,
                             OnClick = () => c.Act("save_dmi"),
                         })
                     : null,
@@ -56,8 +57,8 @@ public static class GreyscaleModifyMenu
                     new UiNode(UiKind.Button)
                     {
                         Key = "apply",
-                        Text = "Apply",
-                        Tooltip = "Applies changes made to the object this menu was created from.",
+                        Text = Tx.apply.Text,
+                        Tooltip = Tx.applies_changes_made_to_the_object_this.Text,
                         Color = "red",
                         OnClick = () => c.Act("apply"),
                     },
@@ -65,8 +66,8 @@ public static class GreyscaleModifyMenu
                     {
                         Key = "full",
                         Icon = data.Truthy("generate_full_preview") ? "check-square-o" : "square-o",
-                        Text = "Full Preview",
-                        Tooltip = "Generates and displays the full sprite generation process instead of just the final output.",
+                        Text = Tx.full_preview.Text,
+                        Tooltip = Tx.generates_and_displays_the_full_sprite_g.Text,
                         Disabled = !data.Truthy("generate_full_preview") && !unlocked,
                         Selected = data.Truthy("generate_full_preview"),
                         OnClick = () => c.Act("toggle_full_preview"),
@@ -74,14 +75,14 @@ public static class GreyscaleModifyMenu
             PreviewDisplay(c),
             data.Truthy("refreshing") ? new UiNode(UiKind.Box) { Key = "loading", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Key = "cog", Icon = "cog", Size = 5, Spin = true }) : null);
         // tg: GreyscaleModifyMenu.tsx:297  <Window title="Color Configuration" width={325} height={800}>
-        return c.Window(325, 800, "Color Configuration", content);
+        return c.Window(325, 800, Tx.color_configuration.Text, content);
     }
 
     // tg: GreyscaleModifyMenu.tsx:73
     private static UiNode ConfigDisplay(TguiContext c) =>
-        new UiNode(UiKind.Section) { Key = "designs", Title = "Designs" }.With(
+        new UiNode(UiKind.Section) { Key = "designs", Title = Tx.designs.Text }.With(
             new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "type", Label = "Design Type" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "type", Label = Tx.design_type.Text }.With(
                     new UiNode(UiKind.Button) { Key = "select", Icon = "cogs", OnClick = () => c.Act("select_config") },
                     new UiNode(UiKind.Input)
                     {
@@ -95,12 +96,12 @@ public static class GreyscaleModifyMenu
     {
         IReadOnlyList<UiValue> colors = c.Data.Arr("colors");
         var list = new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "full", Label = "Full Color String" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "full", Label = Tx.full_color_string.Text }.With(
                 new UiNode(UiKind.Button)
                 {
                     Key = "dice",
                     Icon = "dice",
-                    Tooltip = "Randomizes all color groups.",
+                    Tooltip = Tx.randomizes_all_color_groups.Text,
                     OnClick = () => c.Act("random_all_colors"),
                 },
                 new UiNode(UiKind.Input)
@@ -113,20 +114,20 @@ public static class GreyscaleModifyMenu
         {
             double index = item.Num("index");
             string value = item.Str("value");
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "colorgroup" + index + value, Label = "Color Group " + index, LabelColor = value }.With(
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "colorgroup" + index + value, Label = Loc.T(Tx.color_group, index), LabelColor = value }.With(
                 new UiNode(UiKind.ColorBox) { Key = "box", Color = value },
                 new UiNode(UiKind.Button)
                 {
                     Key = "palette",
                     Icon = "palette",
-                    Tooltip = "Brings up a color pick window to replace this color group.",
+                    Tooltip = Tx.brings_up_a_color_pick_window_to.Text,
                     OnClick = () => c.Act("pick_color", ("color_index", index)),
                 },
                 new UiNode(UiKind.Button)
                 {
                     Key = "dice",
                     Icon = "dice",
-                    Tooltip = "Randomizes the color for this color group.",
+                    Tooltip = Tx.randomizes_the_color_for_this_color_grou.Text,
                     OnClick = () => c.Act("random_color", ("color_index", index)),
                 },
                 new UiNode(UiKind.Input)
@@ -137,7 +138,7 @@ public static class GreyscaleModifyMenu
                     OnCommit = text => c.Act("recolor", ("color_index", index), ("new_color", text)),
                 }));
         }
-        return new UiNode(UiKind.Section) { Key = "colors", Title = "Colors" }.With(list);
+        return new UiNode(UiKind.Section) { Key = "colors", Title = Tx.colors.Text }.With(list);
     }
 
     // tg: GreyscaleModifyMenu.tsx:181
@@ -151,12 +152,12 @@ public static class GreyscaleModifyMenu
             row.With(new UiNode(UiKind.Button)
             {
                 Key = "state-" + item,
-                Text = item.Length > 0 ? item : "Blank State",
+                Text = item.Length > 0 ? item : Tx.blank_state.Text,
                 Disabled = item == current,
                 OnClick = () => c.Act("select_icon_state", ("new_icon_state", item)),
             });
         }
-        return new UiNode(UiKind.Section) { Key = "icon-states", Title = "Icon States" }.With(row);
+        return new UiNode(UiKind.Section) { Key = "icon-states", Title = Tx.icon_states.Text }.With(row);
     }
 
     // tg: GreyscaleModifyMenu.tsx:136
@@ -171,7 +172,7 @@ public static class GreyscaleModifyMenu
             {
                 Key = "button",
                 Text = abbreviation,
-                Tooltip = "Sets the direction of the preview sprite to " + dir,
+                Tooltip = Loc.T(Tx.sets_the_direction_of_the_preview_sprite, dir),
                 Disabled = dir == current,
                 TextAlign = "center",
                 Fluid = true,
@@ -197,13 +198,13 @@ public static class GreyscaleModifyMenu
         UiNode picture = !string.IsNullOrEmpty(finished)
             ? new UiNode(UiKind.Box) { Key = "finished", DmIcon = finished, DmIconState = sprites.Str("finished_icon_state"), Width = "96px", Height = "96px" }
             : new UiNode(UiKind.Box) { Key = "none" }.With(new UiNode(UiKind.Icon) { Key = "image", Icon = "image", Size = 5 });
-        var section = new UiNode(UiKind.Section) { Key = "preview", Title = "Preview (" + data.Str("sprites_dir") + ")" }.With(
+        var section = new UiNode(UiKind.Section) { Key = "preview", Title = Loc.T(Tx.preview, data.Str("sprites_dir")) }.With(
             new UiNode(UiKind.Table) { Key = "table" }.With(
                 new UiNode(UiKind.TableRow) { Key = "row" }.With(
                     new UiNode(UiKind.TableCell) { Key = "compass", Width = "50%" }.With(PreviewCompassSelect(c)),
                     new UiNode(UiKind.TableCell) { Key = "picture" }.With(picture))));
         if (data.Truthy("unlocked"))
-            section.With(new UiNode(UiKind.Box) { Key = "time", Text = "Time Spent: " + (sprites?.Num("time_spent") ?? 0) + "ms" });
+            section.With(new UiNode(UiKind.Box) { Key = "time", Text = Loc.T(Tx.time_spent_ms, sprites?.Num("time_spent") ?? 0) });
         section.With(new UiNode(UiKind.Divider) { Key = "divider" });
         return section;
     }

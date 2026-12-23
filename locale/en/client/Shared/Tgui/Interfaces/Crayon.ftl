@@ -1,0 +1,9 @@
+basic = Basic
+cap = Cap
+on = On
+off = Off
+custom-color = Custom color
+stencil = Stencil
+text = Text
+current-buffer = Current Buffer
+new-text = New Text

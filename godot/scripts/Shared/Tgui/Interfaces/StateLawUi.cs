@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_StateLawUi;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -49,17 +50,17 @@ public static class StateLawUi
             FontSize = "20px",
             Color = "blue",
             Disabled = locked,
-            Text = locked ? "On Cooldown" : "State Laws",
+            Text = locked ? Tx.on_cooldown.Text : Tx.state_laws.Text,
             OnClick = () => c.Act("state_laws"),
         });
         if (stateButton.Text == "Confirm?")
             stateButton.Color = "green"; // confirmColor="green"
 
-        return c.Window(400, System.Math.Max(1, allLaws.Count) * 55 + 150, "State Laws",
-            new UiNode(UiKind.Section) { Title = "Which laws do you want to include when stating them for the crew?", Scrollable = true }.With(
+        return c.Window(400, System.Math.Max(1, allLaws.Count) * 55 + 150, Tx.state_laws.Text,
+            new UiNode(UiKind.Section) { Title = Tx.which_laws_do_you_want_to_include.Text, Scrollable = true }.With(
                 new UiNode(UiKind.Stack) { Vertical = true }.With(
                     allLaws.Count == 0
-                        ? new[] { new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "No laws available!" }) }
+                        ? new[] { new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.no_laws_available.Text }) }
                         : allLaws.Select(Law).ToArray())),
             new UiNode(UiKind.Section).With(stateButton));
     }

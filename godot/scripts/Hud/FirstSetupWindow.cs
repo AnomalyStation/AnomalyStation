@@ -1,5 +1,6 @@
 using Godot;
 using Anomaly.Client.Shared;
+using Tx = Anomaly.Client.Texts.client_Hud_FirstSetupWindow;
 
 namespace Anomaly.Client.Hud;
 
@@ -70,11 +71,11 @@ public partial class FirstSetupWindow : Control
         }
         column.AddChild(new HSeparator());
         var footer = new HBoxContainer();
-        _skip = new Button { Text = "Skip setup", FocusMode = FocusModeEnum.None, TooltipText = "Straight to the last page" };
+        _skip = new Button { Text = Tx.skip_setup.Text, FocusMode = FocusModeEnum.None, TooltipText = Tx.straight_to_the_last_page.Text };
         _skip.Pressed += () => Go(_setup.Skip);
-        _back = new Button { Text = "Back", FocusMode = FocusModeEnum.None };
+        _back = new Button { Text = Tx.back.Text, FocusMode = FocusModeEnum.None };
         _back.Pressed += () => Go(_setup.Back);
-        _next = new Button { Text = "Next", FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(110, 0) };
+        _next = new Button { Text = Tx.next.Text, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(110, 0) };
         _next.Pressed += () =>
         {
             if (!_setup.Last)
@@ -113,7 +114,7 @@ public partial class FirstSetupWindow : Control
             content.Visible = key == page;
         _skip.Visible = !_setup.Last;
         _back.Disabled = !_setup.CanGoBack;
-        _next.Text = _setup.Last ? "Finish" : "Next";
+        _next.Text = _setup.Last ? Tx.finish.Text : Tx.next.Text;
     }
 
     // Enter presses Next (Finish on the last page)

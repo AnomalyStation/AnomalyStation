@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosControlConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -30,7 +31,7 @@ public static class AtmosControlConsole
         // tg: AtmosControlConsole.tsx:62  the chamber selection of a console with several chambers (the ordnance one)
         if (chambers.Count > 1)
         {
-            top.With(new UiNode(UiKind.Section) { Key = "selection", Title = "Chamber Selection" }.With(
+            top.With(new UiNode(UiKind.Section) { Key = "selection", Title = Tx.chamber_selection.Text }.With(
                 new UiNode(UiKind.Dropdown)
                 {
                     Key = "chamber",
@@ -46,12 +47,12 @@ public static class AtmosControlConsole
         top.With(new UiNode(UiKind.Section)
         {
             Key = "reading",
-            Title = selectedChamber != null ? selectedChamber.Str("name") : "Chamber Reading",
-            Buttons = reconnecting ? new UiNode(UiKind.Button) { Key = "reconnect", Icon = "undo", Text = "Reconnect", OnClick = () => c.Act("reconnect") } : null,
+            Title = selectedChamber != null ? selectedChamber.Str("name") : Tx.chamber_reading.Text,
+            Buttons = reconnecting ? new UiNode(UiKind.Button) { Key = "reconnect", Icon = "undo", Text = Tx.reconnect.Text, OnClick = () => c.Act("reconnect") } : null,
         }.With(
             gasmix != null && gasmix.Truthy
                 ? GasmixParser.Render(gasmix, id => AtmosHandbook.SetActiveGas(c, id), id => AtmosHandbook.SetActiveReaction(c, id))
-                : new UiNode(UiKind.Box) { Key = "no-sensor", Text = "No Sensors Detected!" }));
+                : new UiNode(UiKind.Box) { Key = "no-sensor", Text = Tx.no_sensors_detected.Text }));
 
         // tg: AtmosControlConsole.tsx:100  the controls of a console that has them
         if (selectedChamber != null && control)
@@ -59,46 +60,46 @@ public static class AtmosControlConsole
             string id = selectedChamber.Str("id");
             UiValue input = selectedChamber.Get("input_info");
             UiValue output = selectedChamber.Get("output_info");
-            top.With(new UiNode(UiKind.Section) { Key = "controls", Title = "Chamber Controls" }.With(
+            top.With(new UiNode(UiKind.Section) { Key = "controls", Title = Tx.chamber_controls.Text }.With(
                 new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(
                         input != null && input.Truthy
                             ? new UiNode(UiKind.LabeledList).With(
-                                new UiNode(UiKind.LabeledItem) { Label = "Input Injector" }.With(
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.input_injector.Text }.With(
                                     new UiNode(UiKind.Button)
                                     {
                                         Key = "toggle_input",
                                         Icon = input.Truthy("active") ? "power-off" : "times",
-                                        Text = input.Truthy("active") ? "Injecting" : "Off",
+                                        Text = input.Truthy("active") ? Tx.injecting.Text : Tx.off.Text,
                                         Selected = input.Truthy("active"),
                                         OnClick = () => c.Act("toggle_input", ("chamber", id)),
                                     }),
-                                new UiNode(UiKind.LabeledItem) { Label = "Input Rate" }.With(
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.input_rate.Text }.With(
                                     new UiNode(UiKind.NumberInput)
                                     {
                                         Key = "adjust_input",
                                         Step = 1,
                                         Value = input.Num("amount"),
-                                        Unit = "L/s",
+                                        Unit = Tx.l_s.Text,
                                         Width = "63px",
                                         MinValue = 0,
                                         MaxValue = maxInput,
                                         OnChange = value => c.Act("adjust_input", ("chamber", id), ("rate", value)),
                                     }))
-                            : new UiNode(UiKind.Box) { Key = "no-input", Text = "No Input Device Detected!" }),
+                            : new UiNode(UiKind.Box) { Key = "no-input", Text = Tx.no_input_device_detected.Text }),
                     new UiNode(UiKind.StackItem) { Key = "output", Grow = 1 }.With(
                         output != null && output.Truthy
                             ? new UiNode(UiKind.LabeledList).With(
-                                new UiNode(UiKind.LabeledItem) { Label = "Output Regulator" }.With(
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.output_regulator.Text }.With(
                                     new UiNode(UiKind.Button)
                                     {
                                         Key = "toggle_output",
                                         Icon = output.Truthy("active") ? "power-off" : "times",
-                                        Text = output.Truthy("active") ? "Open" : "Closed",
+                                        Text = output.Truthy("active") ? Tx.open.Text : Tx.closed.Text,
                                         Selected = output.Truthy("active"),
                                         OnClick = () => c.Act("toggle_output", ("chamber", id)),
                                     }),
-                                new UiNode(UiKind.LabeledItem) { Label = "Output Pressure" }.With(
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.output_pressure.Text }.With(
                                     new UiNode(UiKind.NumberInput)
                                     {
                                         Key = "adjust_output",
@@ -110,7 +111,7 @@ public static class AtmosControlConsole
                                         Step = 10,
                                         OnChange = value => c.Act("adjust_output", ("chamber", id), ("rate", value)),
                                     }))
-                            : new UiNode(UiKind.Box) { Key = "no-output", Text = "No Output Device Detected !" }))));
+                            : new UiNode(UiKind.Box) { Key = "no-output", Text = Tx.no_output_device_detected.Text }))));
         }
 
         // tg: AtmosControlConsole.tsx:57  <Window width={550} height={600}> <Window.Content scrollable>

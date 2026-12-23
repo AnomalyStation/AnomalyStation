@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_DesignBrowser;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces.Common;
 
@@ -86,7 +87,7 @@ public static class DesignBrowser
             {
                 Key = "tab:" + AllCategory,
                 Selected = selectedCategory == AllCategory,
-                Text = "All Designs (" + root.Descendants.Count + ")",
+                Text = Loc.T(Tx.all_designs, root.Descendants.Count),
                 OnClick = () => OnCategorySelected(AllCategory),
             });
         foreach (Category category in root.Subcategories.Values.OrderBy(cat => cat.Title, StringComparer.Ordinal))
@@ -94,7 +95,7 @@ public static class DesignBrowser
 
         // Left column
         var left = new UiNode(UiKind.StackItem) { Key = "left", Width = "200px" }.With(
-            new UiNode(UiKind.Section) { Key = "categoriesSection", Title = "Categories", Fill = true, Scrollable = true }.With(tabs));
+            new UiNode(UiKind.Section) { Key = "categoriesSection", Title = Tx.categories.Text, Fill = true, Scrollable = true }.With(tabs));
 
         UiNode list;
         if (searchText.Length > 0)
@@ -118,7 +119,7 @@ public static class DesignBrowser
         }
 
         // Right column
-        string title = searchText.Length > 0 ? "Results for \"" + searchText + "\"" : selectedCategory == AllCategory ? "All Designs" : selectedCategory;
+        string title = searchText.Length > 0 ? Loc.T(Tx.results_for, searchText) : selectedCategory == AllCategory ? Tx.all_designs_2.Text : selectedCategory;
         var right = new UiNode(UiKind.StackItem) { Key = "right", Grow = 1 }.With(
             new UiNode(UiKind.Section) { Key = "designs", Title = title, Fill = true }.With(
                 new UiNode(UiKind.Stack) { Key = "column", Vertical = true, Fill = true }.With(
@@ -134,7 +135,7 @@ public static class DesignBrowser
                     // tg: DesignBrowser.tsx:323  {!!busy && <Dimmer><Icon name="cog" spin />{' Building items...'}</Dimmer>}
                     busy
                         ? new UiNode(UiKind.Modal) { Key = "busy" }.With(
-                            new UiNode(UiKind.Box) { Key = "building", FontSize = "2em", TextAlign = "center", Icon = "cog", Spin = true, Text = " Building items..." })
+                            new UiNode(UiKind.Box) { Key = "building", FontSize = "2em", TextAlign = "center", Icon = "cog", Spin = true, Text = Tx.building_items.Text })
                         : null)));
 
         return new UiNode(UiKind.Stack) { Key = "designBrowser", Fill = true }.With(left, right);

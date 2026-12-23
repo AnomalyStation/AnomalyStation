@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PortableChemMixer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class PortableChemMixer
         UiNode dispense = new UiNode(UiKind.Section)
         {
             Key = "dispense",
-            Title = "Dispense Controls",
+            Title = Tx.dispense_controls.Text,
             Buttons = new UiNode(UiKind.Fragment).With(beakerTransferAmounts.Select(amount => new UiNode(UiKind.Button)
             {
                 Key = "amount:" + TguiFormat.JsNumber(amount.AsNum()),
@@ -36,7 +37,7 @@ public static class PortableChemMixer
             Key = "chem:" + chemical.Str("id"),
             Icon = "tint",
             Fluid = true,
-            Tooltip = "pH: " + TguiFormat.JsNumber(chemical.Num("pH")),
+            Tooltip = Loc.T(Tx.ph, TguiFormat.JsNumber(chemical.Num("pH"))),
             Text = "(" + TguiFormat.JsNumber(chemical.Num("volume")) + ") " + chemical.Str("title"),
             OnClick = () => c.Act("dispense", ("reagent", chemical.Str("id"))),
         }).ToArray()));
@@ -44,7 +45,7 @@ public static class PortableChemMixer
         UiNode disposal = new UiNode(UiKind.Section)
         {
             Key = "disposal",
-            Title = "Disposal Controls",
+            Title = Tx.disposal_controls.Text,
             Buttons = new UiNode(UiKind.Fragment).With(beakerTransferAmounts.Select(amount => new UiNode(UiKind.Button)
             {
                 Key = "remove:" + TguiFormat.JsNumber(amount.AsNum()),

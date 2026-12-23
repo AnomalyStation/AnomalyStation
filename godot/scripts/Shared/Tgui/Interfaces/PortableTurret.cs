@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PortableTurret;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,18 +22,18 @@ public static class PortableTurret
 
         // tg: PortableTurret.jsx:24  <Window width={310} height={lasertag_turret ? 110 : 292}>
         return c.Window(310, lasertagTurret ? 110 : 292, null,
-            new UiNode(UiKind.NoticeBox) { Key = "notice", Text = "Swipe an ID card to " + (locked ? "unlock" : "lock") + " this interface." },
+            new UiNode(UiKind.NoticeBox) { Key = "notice", Text = Loc.T(Tx.swipe_an_id_card_to_this_interface, locked ? "unlock" : "lock") },
             new UiNode(UiKind.Section) { Key = "status" }.With(
                 new UiNode(UiKind.LabeledList).With(
                     new UiNode(UiKind.LabeledItem)
                     {
-                        Label = "Status",
+                        Label = Tx.status.Text,
                         Buttons = !lasertagTurret && (allowManualControl || (manualControl && siliconUser))
                             ? new UiNode(UiKind.Button)
                             {
                                 Key = "manual",
                                 Icon = manualControl ? "wifi" : "terminal",
-                                Text = manualControl ? "Remotely Controlled" : "Manual Control",
+                                Text = manualControl ? Tx.remotely_controlled.Text : Tx.manual_control.Text,
                                 Disabled = manualControl,
                                 Color = "bad",
                                 OnClick = () => c.Act("manual"),
@@ -42,7 +43,7 @@ public static class PortableTurret
                     {
                         Key = "power",
                         Icon = on ? "power-off" : "times",
-                        Text = on ? "On" : "Off",
+                        Text = on ? Tx.on.Text : Tx.off.Text,
                         Selected = on,
                         Disabled = locked,
                         OnClick = () => c.Act("power"),
@@ -57,22 +58,22 @@ public static class PortableTurret
         return new UiNode(UiKind.Section)
         {
             Key = "targets",
-            Title = "Target Settings",
+            Title = Tx.target_settings.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "shootheads",
                 Checkbox = !data.Truthy("neutralize_heads"),
-                Text = "Ignore Command",
+                Text = Tx.ignore_command.Text,
                 Disabled = locked,
                 OnClick = () => c.Act("shootheads"),
             },
         }.With(
-            Flag(c, locked, "neutralize_all", "Non-Security and Non-Command", "shootall"),
-            Flag(c, locked, "check_weapons", "Unauthorized Weapons", "authweapon"),
-            Flag(c, locked, "neutralize_unidentified", "Unidentified Life Signs", "checkxenos"),
-            Flag(c, locked, "neutralize_nonmindshielded", "Non-Mindshielded", "checkloyal"),
-            Flag(c, locked, "neutralize_criminals", "Wanted Criminals", "shootcriminals"),
-            Flag(c, locked, "neutralize_cyborgs", "Cyborgs", "shootborgs"));
+            Flag(c, locked, "neutralize_all", Tx.non_security_and_non_command.Text, "shootall"),
+            Flag(c, locked, "check_weapons", Tx.unauthorized_weapons.Text, "authweapon"),
+            Flag(c, locked, "neutralize_unidentified", Tx.unidentified_life_signs.Text, "checkxenos"),
+            Flag(c, locked, "neutralize_nonmindshielded", Tx.non_mindshielded.Text, "checkloyal"),
+            Flag(c, locked, "neutralize_criminals", Tx.wanted_criminals.Text, "shootcriminals"),
+            Flag(c, locked, "neutralize_cyborgs", Tx.cyborgs.Text, "shootborgs"));
     }
 
     // tg: PortableTurret.jsx:72  <Button.Checkbox fluid checked={...} content="..." disabled={locked} onClick={() => act('...')} />

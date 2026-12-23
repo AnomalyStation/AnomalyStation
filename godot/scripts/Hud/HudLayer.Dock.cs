@@ -5,6 +5,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_HudLayer_Dock;
 
 namespace Anomaly.Client.Hud;
 
@@ -89,7 +90,7 @@ public partial class HudLayer
         _grip.Visible = CursorMode && Dock != null;
         _grip.Inert = Locked;
         _grip.MouseDefaultCursorShape = _grip.Inert ? Control.CursorShape.Arrow : Control.CursorShape.Hsize;
-        _grip.TooltipText = _grip.Inert ? I18n.T("The panes are locked. Unlock them with the lock on the map pane's header, or in Settings.") : I18n.T("Drag to resize the bar");
+        _grip.TooltipText = _grip.Inert ? Tx.the_panes_are_locked_unlock_them_with.Text : Tx.drag_to_resize_the_bar.Text;
         PlacePaneGrips();
         PlaceStatusGrip();
         if (Dock != null)
@@ -251,7 +252,7 @@ public partial class HudLayer
         if (_statusGrip == null)
         {
             Vector2? dragSize = null;
-            _statusGrip = new ResizeGrip { Name = "ResizeFloatingStatus", Visible = false, TooltipText = I18n.T("Drag to resize") };
+            _statusGrip = new ResizeGrip { Name = "ResizeFloatingStatus", Visible = false, TooltipText = Tx.drag_to_resize.Text };
             _statusGrip.Dragged += delta =>
             {
                 DockModule status = Dock?.Of(HudModule.Status) ?? default;
@@ -296,7 +297,7 @@ public partial class HudLayer
                 float? dragHeight = null;
                 float? mapAndChat = null;
                 grip = new ResizeGrip { Name = "Resize" + module, CustomMinimumSize = Vector2.Zero, MouseDefaultCursorShape = Control.CursorShape.Vsize,
-                    TooltipText = I18n.T("Drag to resize vertically"), Visible = false };
+                    TooltipText = Tx.drag_to_resize_vertically.Text, Visible = false };
                 grip.Dragged += delta =>
                 {
                     if (Dock == null || Locked)

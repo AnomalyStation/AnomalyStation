@@ -1,0 +1,6 @@
+# machine draft
+speech-to-text-is-off-settings-speech = Распознавание речи выключено (Настройки, Речь)
+# machine draft
+listening = Слушаю...
+# machine draft
+recognizing = Распознаю...

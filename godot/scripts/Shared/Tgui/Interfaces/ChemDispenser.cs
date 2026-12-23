@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemDispenser;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -72,12 +73,12 @@ public static class ChemDispenser
 
         // tg: ChemDispenser.tsx:178  the Status section's buttons
         UiNode statusButtons = new UiNode(UiKind.Fragment).With(
-            recording ? new UiNode(UiKind.Box) { Key = "recording", Color = "red", Text = "● Recording" } : null,
+            recording ? new UiNode(UiKind.Box) { Key = "recording", Color = "red", Text = Tx.recording.Text } : null,
             new UiNode(UiKind.Button)
             {
                 Key = "phcol",
                 Icon = "cog",
-                Tooltip = "Color code the reagents by pH",
+                Tooltip = Tx.color_code_the_reagents_by_ph.Text,
                 Selected = showPhCol,
                 OnClick = () => c.SetState("showbaseph", !showPhCol),
             },
@@ -86,35 +87,35 @@ public static class ChemDispenser
                 Key = "lookup",
                 Icon = "book",
                 Disabled = !hasBeaker,
-                Tooltip = hasBeaker ? "Look up recipes and reagents!" : "Please insert a beaker!",
-                Text = "Reactions",
+                Tooltip = hasBeaker ? Tx.look_up_recipes_and_reagents.Text : Tx.please_insert_a_beaker.Text,
+                Text = Tx.reactions.Text,
                 OnClick = () => c.Act("reaction_lookup"),
             },
             new UiNode(UiKind.Button)
             {
                 Key = "showRecipes",
                 Icon = showReactionList ? "arrow-left" : "arrow-right",
-                Text = "Recipes",
+                Text = Tx.recipes.Text,
                 OnClick = () => c.SetState("showreactions", !showReactionList),
             });
 
         double energy = data.Num("energy"), maxEnergy = data.Num("maxEnergy");
-        UiNode status = new UiNode(UiKind.Section) { Key = "status", Title = "Status", Buttons = statusButtons }.With(
+        UiNode status = new UiNode(UiKind.Section) { Key = "status", Title = Tx.status.Text, Buttons = statusButtons }.With(
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Energy" }.With(new UiNode(UiKind.ProgressBar)
+                new UiNode(UiKind.LabeledItem) { Label = Tx.energy.Text }.With(new UiNode(UiKind.ProgressBar)
                 {
                     Key = "energy",
                     Value = maxEnergy > 0 ? energy / maxEnergy : 0,
-                    Text = UnitsText(data.Get("displayedUnits")) + " / " + UnitsText(data.Get("displayedMaxUnits")) + " units",
+                    Text = Loc.T(Tx.units, UnitsText(data.Get("displayedUnits")), UnitsText(data.Get("displayedMaxUnits"))),
                 })));
 
         // tg: ChemDispenser.tsx:227  Custom Recipes
         IReadOnlyList<KeyValuePair<string, UiValue>> recipes = data.Obj("recipes");
         UiNode recipeButtons = new UiNode(UiKind.Fragment).With(
-            !recording ? new UiNode(UiKind.Button) { Key = "clear", Color = "transparent", Text = "Clear recipes", OnClick = () => c.Act("clear_recipes") } : null,
-            !recording ? new UiNode(UiKind.Button) { Key = "record", Icon = "circle", Disabled = !hasBeaker, Text = "Record", OnClick = () => c.Act("record_recipe") } : null,
-            recording ? new UiNode(UiKind.Button) { Key = "discard", Icon = "ban", Color = "transparent", Text = "Discard", OnClick = () => c.Act("cancel_recording") } : null,
-            recording ? new UiNode(UiKind.Button) { Key = "save", Icon = "save", Color = "green", Text = "Save", OnClick = () => c.Act("save_recording") } : null);
+            !recording ? new UiNode(UiKind.Button) { Key = "clear", Color = "transparent", Text = Tx.clear_recipes.Text, OnClick = () => c.Act("clear_recipes") } : null,
+            !recording ? new UiNode(UiKind.Button) { Key = "record", Icon = "circle", Disabled = !hasBeaker, Text = Tx.record.Text, OnClick = () => c.Act("record_recipe") } : null,
+            recording ? new UiNode(UiKind.Button) { Key = "discard", Icon = "ban", Color = "transparent", Text = Tx.discard.Text, OnClick = () => c.Act("cancel_recording") } : null,
+            recording ? new UiNode(UiKind.Button) { Key = "save", Icon = "save", Color = "green", Text = Tx.save.Text, OnClick = () => c.Act("save_recording") } : null);
         UiNode recipeBox = new UiNode(UiKind.Stack) { Key = "recipeList", Wrap = true };
         foreach (KeyValuePair<string, UiValue> recipe in recipes)
         {
@@ -122,8 +123,8 @@ public static class ChemDispenser
             recipeBox.With(new UiNode(UiKind.Button) { Key = "recipe:" + name, Icon = "tint", Width = "129.5px", Text = name, OnClick = () => c.Act("dispense_recipe", ("recipe", name)) });
         }
         if (recipes.Count == 0)
-            recipeBox.With(new UiNode(UiKind.Box) { Key = "none", Color = "light-gray", Text = "No recipes." });
-        UiNode customRecipes = new UiNode(UiKind.Section) { Key = "custom", Title = "Custom Recipes", Buttons = recipeButtons }.With(recipeBox);
+            recipeBox.With(new UiNode(UiKind.Box) { Key = "none", Color = "light-gray", Text = Tx.no_recipes.Text });
+        UiNode customRecipes = new UiNode(UiKind.Section) { Key = "custom", Title = Tx.custom_recipes.Text, Buttons = recipeButtons }.With(recipeBox);
 
         // tg: ChemDispenser.tsx:290  Dispense
         UiNode dispenseAmounts = new UiNode(UiKind.Fragment).With(beakerTransferAmounts.Select(amount => new UiNode(UiKind.Button)
@@ -137,7 +138,7 @@ public static class ChemDispenser
         UiNode chemicalGrid = new UiNode(UiKind.Stack) { Key = "chemicals", Wrap = true };
         foreach (UiValue chemical in chemicals)
             chemicalGrid.With(new UiNode(UiKind.StackItem) { Key = "chem:" + chemical.Str("id"), Width = "24.5%" }.With(ReagentDispenseButton(c, chemical, showPhCol, true, null)));
-        UiNode dispense = new UiNode(UiKind.Section) { Key = "dispense", Title = "Dispense", Buttons = dispenseAmounts }.With(chemicalGrid);
+        UiNode dispense = new UiNode(UiKind.Section) { Key = "dispense", Title = Tx.dispense.Text, Buttons = dispenseAmounts }.With(chemicalGrid);
 
         // tg: ChemDispenser.tsx:318  Beaker
         UiNode removeAmounts = new UiNode(UiKind.Fragment).With(beakerTransferAmounts.Select(amount => new UiNode(UiKind.Button)
@@ -149,19 +150,19 @@ public static class ChemDispenser
             OnClick = () => c.Act("remove", ("amount", amount.AsNum())),
         }).ToArray());
         UiNode beakerBody = hasBeaker || recording
-            ? BeakerDisplay.Display(c, beaker, recordedContents, recording ? "Virtual beaker" : null, data.Truthy("showpH"))
+            ? BeakerDisplay.Display(c, beaker, recordedContents, recording ? Tx.virtual_beaker.Text : null, data.Truthy("showpH"))
             : new UiNode(UiKind.Stack) { Key = "nobeaker", Justify = "space-between", Align = "center" }.With(
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "label", Text = "No beaker loaded." }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "label", Text = Tx.no_beaker_loaded.Text }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
                     Key = "insert",
                     Icon = "eject",
                     Disabled = !hasBeakerInHand,
-                    Tooltip = !hasBeakerInHand ? "You need to hold a container in your hand!" : null,
-                    Text = "Insert",
+                    Tooltip = !hasBeakerInHand ? Tx.you_need_to_hold_a_container_in.Text : null,
+                    Text = Tx.insert.Text,
                     OnClick = () => c.Act("insert"),
                 }));
-        UiNode beakerSection = new UiNode(UiKind.Section) { Key = "beaker", Fill = true, Title = "Beaker", Buttons = removeAmounts }.With(beakerBody);
+        UiNode beakerSection = new UiNode(UiKind.Section) { Key = "beaker", Fill = true, Title = Tx.beaker.Text, Buttons = removeAmounts }.With(beakerBody);
 
         UiNode main = new UiNode(UiKind.StackItem) { Key = "main", Width = mainWidth + "px", Grow = 1 }.With(
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
@@ -206,16 +207,16 @@ public static class ChemDispenser
                     ReactionDisplay(c, data, pinnedReactions.Contains(reaction.Name) ? DROPDOWN_OPEN : DROPDOWN_CLOSED, reaction, pinnedReactions, 0)));
         }
         else
-            list.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No reactions found." });
+            list.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_reactions_found.Text });
 
         return new UiNode(UiKind.StackItem) { Key = "recipesPanel", Width = width + "px" }.With(
-            new UiNode(UiKind.Section) { Title = "Recipes", Fill = true }.With(
+            new UiNode(UiKind.Section) { Title = Tx.recipes.Text, Fill = true }.With(
                 new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Stack).With(
                         new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input)
                         {
                             Key = "search",
-                            Tooltip = "Search reactions...", // the kit draws an Input's Tooltip as its placeholder
+                            Tooltip = Tx.search_reactions.Text, // the kit draws an Input's Tooltip as its placeholder
                             TextValue = searchTerm,
                             Fluid = true,
                             OnInput = value => c.SetState("searchterm", value),
@@ -239,7 +240,7 @@ public static class ChemDispenser
             Icon = "tint",
             Fluid = true,
             Color = showPhCol ? chemical.Str("pHCol") : chemical.Str("color"),
-            Tooltip = mainscreen ? "pH: " + TguiFormat.JsNumber(chemical.Num("pH")) : null,
+            Tooltip = mainscreen ? Loc.T(Tx.ph, TguiFormat.JsNumber(chemical.Num("pH"))) : null,
             Selected = mainscreen && recipeReagents.Any(r => r.AsStr() == id),
             Text = (prefix ?? "") + chemical.Str("title"),
             OnClick = () => c.Act("dispense", ("reagent", id)),
@@ -251,15 +252,15 @@ public static class ChemDispenser
     {
         UiValue r = reaction.Reaction;
         UiNode recipeList = new UiNode(UiKind.Box) { Key = "recipe", Color = "label" }.With(
-            new UiNode(UiKind.Stack) { Vertical = true }.With(HorizontalBarWithText("Formula")).With(
+            new UiNode(UiKind.Stack) { Vertical = true }.With(HorizontalBarWithText(Tx.formula.Text)).With(
                 r.Arr("required_reagents").Select(reagent => new UiNode(UiKind.StackItem) { Key = reaction.Name + "-" + reagent.Str("name") + "-req" }.With(
                     ReactionComponentDisplay(c, data, reagent, pinnedReactions, depth))).ToArray()).With(
-                r.Arr("required_catalysts").Count > 0 ? HorizontalBarWithText(r.Arr("required_reagents").Count == 1 ? "Catalyst" : "Catalysts") : null).With(
+                r.Arr("required_catalysts").Count > 0 ? HorizontalBarWithText(r.Arr("required_reagents").Count == 1 ? Tx.catalyst.Text : Tx.catalysts.Text) : null).With(
                 r.Arr("required_catalysts").Select(catalyst => new UiNode(UiKind.StackItem) { Key = reaction.Name + "-" + catalyst.Str("name") + "-cat" }.With(
                     ReactionComponentDisplay(c, data, catalyst, pinnedReactions, depth))).ToArray()).With(
-                HorizontalBarWithText("Optimal temperature"),
+                HorizontalBarWithText(Tx.optimal_temperature.Text),
                 new UiNode(UiKind.StackItem) { Key = "temp", FontSize = "0.9em" }.With(new UiNode(UiKind.Box) { Text = GetTemperatureMessage(r.Num("lower_temperature"), r.Num("upper_temperature")) }),
-                HorizontalBarWithText("Optimal pH range"),
+                HorizontalBarWithText(Tx.optimal_ph_range.Text),
                 new UiNode(UiKind.StackItem) { Key = "ph", FontSize = "0.9em" }.With(new UiNode(UiKind.Box) { Text = GetPHMessage(r.Num("lower_ph"), r.Num("upper_ph")) })));
 
         bool pinned = pinnedReactions.Contains(reaction.Name);
@@ -286,7 +287,7 @@ public static class ChemDispenser
 
         UiNode body = dropdownState == NO_DROPDOWN
             ? recipeList
-            : new UiNode(UiKind.Collapsible) { Key = "collapse", Title = "Recipe", Open = dropdownState == DROPDOWN_OPEN }.With(recipeList);
+            : new UiNode(UiKind.Collapsible) { Key = "collapse", Title = Tx.recipe.Text, Open = dropdownState == DROPDOWN_OPEN }.With(recipeList);
 
         return new UiNode(UiKind.Box) { Key = "card:" + reaction.Name, Background = "black" }.With(
             new UiNode(UiKind.Stack) { Vertical = true }.With(
@@ -299,17 +300,17 @@ public static class ChemDispenser
     {
         string l = TguiFormat.JsNumber(lower), u = TguiFormat.JsNumber(upper);
         if (lower == upper)
-            return "Forms at " + l + "°K";
+            return Loc.T(Tx.forms_at_k, l);
         if (lower > 300 && upper > 300)
-            return "Heat between " + l + "°K-" + u + "°K";
+            return Loc.T(Tx.heat_between_k_k, l, u);
         if (lower < 300 && upper < 300)
-            return "Cool between " + TguiFormat.JsNumber(Math.Min(upper, lower)) + "°K-" + TguiFormat.JsNumber(Math.Max(upper, lower)) + "°K";
-        return "Keep between " + l + "°K-" + u + "°K";
+            return Loc.T(Tx.cool_between_k_k, TguiFormat.JsNumber(Math.Min(upper, lower)), TguiFormat.JsNumber(Math.Max(upper, lower)));
+        return Loc.T(Tx.keep_between_k_k, l, u);
     }
 
     // tg: ChemDispenser.tsx:684  getPHMessage
     private static string GetPHMessage(double lower, double upper) =>
-        lower == upper ? "Keep at pH " + TguiFormat.JsNumber(lower) : "Keep between pH " + TguiFormat.JsNumber(lower) + "-" + TguiFormat.JsNumber(upper);
+        lower == upper ? Loc.T(Tx.keep_at_ph, TguiFormat.JsNumber(lower)) : Loc.T(Tx.keep_between_ph, TguiFormat.JsNumber(lower), TguiFormat.JsNumber(upper));
 
     // tg: ChemDispenser.tsx:709  ReactionComponentDisplay: a base reagent dispenses, another recipe opens in a popup, else disabled
     private static UiNode ReactionComponentDisplay(TguiContext c, UiValue data, UiValue component, List<string> pinnedReactions, int depth)
@@ -336,8 +337,8 @@ public static class ChemDispenser
     private static string FormatReagentName(double amount, string name = null)
     {
         if (string.IsNullOrEmpty(name))
-            return TguiFormat.JsNumber(amount) + " part ";
-        return TguiFormat.JsNumber(amount) + " part" + (amount == 1 ? "" : "s") + " " + name;
+            return Loc.T(Tx.part, TguiFormat.JsNumber(amount));
+        return Loc.T(Tx.part_2, TguiFormat.JsNumber(amount), amount == 1 ? "" : "s", name);
     }
 
     // tg: ChemDispenser.tsx:818  HorizontalBarWithText

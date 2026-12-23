@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosNotepad;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -121,7 +122,7 @@ public static class NtosNotepad
         var items = new List<UiNode>
         {
             new UiNode(UiKind.StackItem) { Key = "menubar" }.With(new UiNode(UiKind.Stack).With(
-                Menu("file", "File"), Menu("format", "Format"), Menu("view", "View"), Menu("help", "Help"))),
+                Menu("file", Tx.file.Text), Menu("format", Tx.format.Text), Menu("view", Tx.view.Text), Menu("help", Tx.help.Text))),
         };
         if (openMenu != null)
         {
@@ -129,16 +130,16 @@ public static class NtosNotepad
             {
                 "file" => new[]
                 {
-                    MenuItem("new", "New", NewNote),
-                    MenuItem("open", "Open", OpenNote),
-                    MenuItem("save", "Save", Save),
-                    MenuItem("save_as", "Save As", () => c.SetState("dialog", DialogSave)),
+                    MenuItem("new", Tx.@new.Text, NewNote),
+                    MenuItem("open", Tx.open.Text, OpenNote),
+                    MenuItem("save", Tx.save.Text, Save),
+                    MenuItem("save_as", Tx.save_as.Text, () => c.SetState("dialog", DialogSave)),
                     new UiNode(UiKind.Divider) { Key = "firstSep", Rule = true },
-                    MenuItem("exit", "Exit...", Exit),
+                    MenuItem("exit", Tx.exit.Text, Exit),
                 },
-                "format" => new[] { MenuItem("wordWrap", "Word Wrap", () => c.SetState("wordWrap", !wordWrap), wordWrap) },
-                "view" => new[] { MenuItem("statusBar", "Status Bar", () => c.SetState("statusBar", !showStatusBar), showStatusBar) },
-                _ => new[] { MenuItem("aboutNotepad", "About Notepad", () => c.SetState("dialog", DialogAbout)) },
+                "format" => new[] { MenuItem("wordWrap", Tx.word_wrap.Text, () => c.SetState("wordWrap", !wordWrap), wordWrap) },
+                "view" => new[] { MenuItem("statusBar", Tx.status_bar.Text, () => c.SetState("statusBar", !showStatusBar), showStatusBar) },
+                _ => new[] { MenuItem("aboutNotepad", Tx.about_notepad.Text, () => c.SetState("dialog", DialogAbout)) },
             };
             items.Add(new UiNode(UiKind.StackItem) { Key = "menuitems" }.With(new UiNode(UiKind.Section) { Width = "22rem" }.With(entries)));
         }
@@ -148,10 +149,10 @@ public static class NtosNotepad
         {
             (int line, int column) = StatusCounts(text);
             items.Add(new UiNode(UiKind.StackItem) { Key = "statusbar" }.With(new UiNode(UiKind.Stack) { Key = "status" }.With(
-                new UiNode(UiKind.StackItem) { Width = "25rem", Text = "Press shift-enter to insert new line" },
-                new UiNode(UiKind.StackItem) { Width = "15rem", Text = "Ln " + line + ", Col " + column },
+                new UiNode(UiKind.StackItem) { Width = "25rem", Text = Tx.press_shift_enter_to_insert_new_line.Text },
+                new UiNode(UiKind.StackItem) { Width = "15rem", Text = Loc.T(Tx.ln_col, line, column) },
                 new UiNode(UiKind.StackItem) { Width = "5rem", Text = "100%" },
-                new UiNode(UiKind.StackItem) { Width = "12rem", Text = "NtOS (LF)" },
+                new UiNode(UiKind.StackItem) { Width = "12rem", Text = Tx.ntos_lf.Text },
                 new UiNode(UiKind.StackItem) { Width = "12rem", Text = "UTF-8" })));
         }
 
@@ -159,22 +160,22 @@ public static class NtosNotepad
         if (activeDialog == DialogSelectFile)
         {
             UiValue selected = files.FirstOrDefault(f => f.Num("uid") == selectedUid);
-            dialog = new UiNode(UiKind.Modal) { Key = "openfile" }.With(new UiNode(UiKind.Section) { Title = "Open File" }.With(
-                new UiNode(UiKind.Section) { Title = "Text Files" }.With(files.Count > 0
+            dialog = new UiNode(UiKind.Modal) { Key = "openfile" }.With(new UiNode(UiKind.Section) { Title = Tx.open_file.Text }.With(
+                new UiNode(UiKind.Section) { Title = Tx.text_files.Text }.With(files.Count > 0
                     ? new UiNode(UiKind.Dropdown)
                     {
                         Key = "file",
                         Options = files.Select(f => f.Str("displayName")).ToList(),
                         TextValue = selected?.Str("displayName"),
-                        Tooltip = "Pick a file...",
+                        Tooltip = Tx.pick_a_file.Text,
                         OnSelected = name => c.SetState<double?>("selectedFile", (files.FirstOrDefault(f => f.Str("displayName") == name) ?? files[0]).Num("uid")),
                     }
-                    : new UiNode(UiKind.Box) { Text = "No text files available." }),
+                    : new UiNode(UiKind.Box) { Text = Tx.no_text_files_available.Text }),
                 new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "open",
-                        Text = "Open",
+                        Text = Tx.open.Text,
                         OnClick = () =>
                         {
                             if (selected == null)
@@ -183,65 +184,65 @@ public static class NtosNotepad
                             CloseDialog();
                         },
                     },
-                    new UiNode(UiKind.Button) { Key = "cancel", Text = "Cancel", OnClick = CloseDialog })));
+                    new UiNode(UiKind.Button) { Key = "cancel", Text = Tx.cancel.Text, OnClick = CloseDialog })));
         }
         else if (activeDialog == DialogSave)
         {
-            dialog = new UiNode(UiKind.Modal) { Key = "saveas" }.With(new UiNode(UiKind.Section) { Title = "Save As" }.With(
+            dialog = new UiNode(UiKind.Modal) { Key = "saveas" }.With(new UiNode(UiKind.Section) { Title = Tx.save_as.Text }.With(
                 new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input) { Key = "saveName", AutoFocus = true, Fluid = true, TextValue = saveName, OnInput = v => c.Local.SetQuiet("saveName", v) }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Dropdown) { Key = "extension", Options = new[] { "TXT" }, TextValue = "TXT", Tooltip = "Pick an extension..." })),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Dropdown) { Key = "extension", Options = new[] { Tx.txt.Text }, TextValue = Tx.txt.Text, Tooltip = Tx.pick_an_extension.Text })),
                 new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "save",
-                        Text = "Save",
+                        Text = Tx.save.Text,
                         OnClick = () =>
                         {
                             c.Act("SaveAs", ("name", c.UseState("saveName", DefaultDocumentName)), ("extension", "TXT"), ("note", CurrentText()));
                             CloseDialog();
                         },
                     },
-                    new UiNode(UiKind.Button) { Key = "cancel", Text = "Cancel", OnClick = CloseDialog })));
+                    new UiNode(UiKind.Button) { Key = "cancel", Text = Tx.cancel.Text, OnClick = CloseDialog })));
         }
         else if (activeDialog == DialogUnsavedChanges)
         {
-            dialog = new UiNode(UiKind.Modal) { Key = "unsaved" }.With(new UiNode(UiKind.Section) { Title = "Notepad" }.With(
-                new UiNode(UiKind.Box) { Text = "Do you want to save changes to " + documentName + "?" },
+            dialog = new UiNode(UiKind.Modal) { Key = "unsaved" }.With(new UiNode(UiKind.Section) { Title = Tx.notepad.Text }.With(
+                new UiNode(UiKind.Box) { Text = Loc.T(Tx.do_you_want_to_save_changes_to, documentName) },
                 new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "save",
-                        Text = "Save",
+                        Text = Tx.save.Text,
                         OnClick = () =>
                         {
                             c.Act("Save", ("note", CurrentText()));
                             CloseDialog();
                         },
                     },
-                    new UiNode(UiKind.Button) { Key = "dontsave", Text = "Don't Save", OnClick = CloseDialog },
-                    new UiNode(UiKind.Button) { Key = "cancel", Text = "Cancel", OnClick = CloseDialog })));
+                    new UiNode(UiKind.Button) { Key = "dontsave", Text = Tx.dont_save.Text, OnClick = CloseDialog },
+                    new UiNode(UiKind.Button) { Key = "cancel", Text = Tx.cancel.Text, OnClick = CloseDialog })));
         }
         else if (activeDialog == DialogAbout)
         {
             // tg: NtosNotepad.tsx:320  AboutDialog
             UiValue login = data.Get("login");
-            dialog = new UiNode(UiKind.Modal) { Key = "about" }.With(new UiNode(UiKind.Section) { Title = "About Notepad" }.With(
+            dialog = new UiNode(UiKind.Modal) { Key = "about" }.With(new UiNode(UiKind.Section) { Title = Tx.about_notepad.Text }.With(
                 new UiNode(UiKind.Box) { FontSize = "32px", Bold = true, Text = "NtOS" },
                 new UiNode(UiKind.Divider) { Rule = true },
-                new UiNode(UiKind.Box) { Text = "Nanotrasen NtOS" },
-                new UiNode(UiKind.Box) { Text = "Version 7815696ecbf1c96e6894b779456d330e" },
-                new UiNode(UiKind.Box) { Text = "© NT Corporation. All rights reserved." },
-                new UiNode(UiKind.Box) { Wrap = true, Text = "The NtOS operating system and its user interface are protected by trademark and other pending or existing intellectual property rights in the Sol system and other regions." },
-                new UiNode(UiKind.Box) { Text = "This product is licensed under the NT Corporation Terms to:" },
-                new UiNode(UiKind.Box) { Text = data.Truthy("show_imprint") ? login?.Str("IDName") : "Unknown" },
-                new UiNode(UiKind.Button) { Key = "ok", Text = "Ok", OnClick = CloseDialog }));
+                new UiNode(UiKind.Box) { Text = Tx.nanotrasen_ntos.Text },
+                new UiNode(UiKind.Box) { Text = Tx.version_7815696ecbf1c96e6894b779456d330e.Text },
+                new UiNode(UiKind.Box) { Text = Tx.nt_corporation_all_rights_reserved.Text },
+                new UiNode(UiKind.Box) { Wrap = true, Text = Tx.the_ntos_operating_system_and_its_user.Text },
+                new UiNode(UiKind.Box) { Text = Tx.this_product_is_licensed_under_the_nt.Text },
+                new UiNode(UiKind.Box) { Text = data.Truthy("show_imprint") ? login?.Str("IDName") : Tx.unknown.Text },
+                new UiNode(UiKind.Button) { Key = "ok", Text = Tx.ok.Text, OnClick = CloseDialog }));
         }
         if (dialog != null)
             items.Add(dialog);
 
         // MS Notepad displays an asterisk when there's unsaved changes
         string unsavedAsterisk = text != originalText ? "*" : "";
-        return NtosWindow.Render(c, 840, 900, unsavedAsterisk + documentName + " - Notepad", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(items));
+        return NtosWindow.Render(c, 840, 900, Loc.T(Tx.notepad_2, unsavedAsterisk + documentName), new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(items));
     }
 }

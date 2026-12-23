@@ -11,6 +11,8 @@
          Debug build is the one played from the editor and from a plain dotnet build. Stepping through it in a debugger is less
          exact for it (inlined methods, locals optimized away); build with -p:Optimize=false for a debugging session. -->
     <Optimize>true</Optimize>
+    <!-- The interface's text keys (docs/ai/specs/localization.md 3.3): one class of keys in this namespace per file of locale/en/client. -->
+    <AnomalyTextKeysNamespace>Anomaly.Client.Texts</AnomalyTextKeysNamespace>
   </PropertyGroup>
   <ItemGroup>
     <!-- The GC compacts a fragmented old generation sooner instead of letting the heap grow far past its live data: about
@@ -64,5 +66,13 @@
   <ItemGroup>
     <EmbeddedResource Include="assets/ui/graphite-ember/screen_graphite_ember.png;assets/ui/graphite-ember/screen_graphite_ember.json"
                       LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The key generator, and the English texts it reads; they are built in too, the copy used when no locale folder is found.
+         tests/Anomaly.Server.Tests, which compiles the Shared code, has the same items. -->
+    <ProjectReference Include="..\tools\Anomaly.Analyzers\Anomaly.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <CompilerVisibleProperty Include="AnomalyTextKeysNamespace" />
+    <AdditionalFiles Include="..\locale\en\client\**\*.ftl" />
+    <EmbeddedResource Include="..\locale\en\client\**\*.ftl" WithCulture="false" LogicalName="locale/en/client/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

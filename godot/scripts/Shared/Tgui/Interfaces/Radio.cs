@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Radio;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -12,21 +13,21 @@ public static class Radio
     // tg: tgui/packages/tgui/constants.ts:90  RADIO_CHANNELS
     public static readonly IReadOnlyList<(string Name, int Freq, string Color)> RadioChannels = new (string, int, string)[]
     {
-        ("Syndicate", 1213, "#8f4a4b"),
-        ("Red Team", 1215, "#ff4444"),
-        ("Blue Team", 1217, "#3434fd"),
-        ("Green Team", 1219, "#34fd34"),
-        ("Yellow Team", 1221, "#fdfd34"),
+        (Tx.syndicate.Text, 1213, "#8f4a4b"),
+        (Tx.red_team.Text, 1215, "#ff4444"),
+        (Tx.blue_team.Text, 1217, "#3434fd"),
+        (Tx.green_team.Text, 1219, "#34fd34"),
+        (Tx.yellow_team.Text, 1221, "#fdfd34"),
         ("CentCom", 1337, "#2681a5"),
-        ("Supply", 1347, "#b88646"),
-        ("Service", 1349, "#6ca729"),
-        ("Science", 1351, "#c68cfa"),
-        ("Command", 1353, "#fcdf03"),
-        ("Medical", 1355, "#57b8f0"),
-        ("Engineering", 1357, "#f37746"),
-        ("Security", 1359, "#dd3535"),
-        ("AI Private", 1447, "#d65d95"),
-        ("Common", 1459, "#1ecc43"),
+        (Tx.supply.Text, 1347, "#b88646"),
+        (Tx.service.Text, 1349, "#6ca729"),
+        (Tx.science.Text, 1351, "#c68cfa"),
+        (Tx.command.Text, 1353, "#fcdf03"),
+        (Tx.medical.Text, 1355, "#57b8f0"),
+        (Tx.engineering.Text, 1357, "#f37746"),
+        (Tx.security.Text, 1359, "#dd3535"),
+        (Tx.ai_private.Text, 1447, "#d65d95"),
+        (Tx.common.Text, 1459, "#1ecc43"),
     };
 
     // tg: tgui/packages/tgui/interfaces/Radio.tsx:30
@@ -53,9 +54,9 @@ public static class Radio
         else if (subspace)
             height += 24;
 
-        var frequencyRow = new UiNode(UiKind.LabeledItem) { Label = "Frequency" }.With(
+        var frequencyRow = new UiNode(UiKind.LabeledItem) { Label = Tx.frequency.Text }.With(
             freqlock
-                ? new UiNode(UiKind.Box) { Key = "freq", Color = "light-gray", Text = TguiFormat.ToFixed(frequency / 10, 1) + " kHz" }
+                ? new UiNode(UiKind.Box) { Key = "freq", Color = "light-gray", Text = Loc.T(Tx.khz, TguiFormat.ToFixed(frequency / 10, 1)) }
                 : new UiNode(UiKind.NumberInput)
                 {
                     Key = "freq",
@@ -71,17 +72,17 @@ public static class Radio
                 },
             tuned.Name != null ? new UiNode(UiKind.Box) { Key = "tuned", Color = tuned.Color, Text = "[" + tuned.Name + "]" } : null);
 
-        var audio = new UiNode(UiKind.LabeledItem) { Label = "Audio" }.With(
+        var audio = new UiNode(UiKind.LabeledItem) { Label = Tx.audio.Text }.With(
             new UiNode(UiKind.Button) { Key = "listen", Width = "37px", TextAlign = "center", Icon = listening ? "volume-up" : "volume-mute", Selected = listening, OnClick = () => c.Act("listen") },
             new UiNode(UiKind.Button) { Key = "broadcast", Width = "37px", TextAlign = "center", Icon = broadcasting ? "microphone" : "microphone-slash", Selected = broadcasting, OnClick = () => c.Act("broadcast") },
-            command ? new UiNode(UiKind.Button) { Key = "command", Icon = "bullhorn", Selected = useCommand, Text = "High volume " + (useCommand ? "ON" : "OFF"), OnClick = () => c.Act("command") } : null,
-            subspaceSwitchable ? new UiNode(UiKind.Button) { Key = "subspace", Icon = "bullhorn", Selected = subspace, Text = "Subspace Tx " + (subspace ? "ON" : "OFF"), OnClick = () => c.Act("subspace") } : null);
+            command ? new UiNode(UiKind.Button) { Key = "command", Icon = "bullhorn", Selected = useCommand, Text = Loc.T(Tx.high_volume, useCommand ? Tx.on.Text : Tx.off.Text), OnClick = () => c.Act("command") } : null,
+            subspaceSwitchable ? new UiNode(UiKind.Button) { Key = "subspace", Icon = "bullhorn", Selected = subspace, Text = Loc.T(Tx.subspace_tx, subspace ? Tx.on.Text : Tx.off.Text), OnClick = () => c.Act("subspace") } : null);
 
         UiNode channelRow = null;
         if (subspace || channels.Count > 0)
         {
-            channelRow = new UiNode(UiKind.LabeledItem) { Label = "Channels" }.With(
-                channels.Count == 0 ? new UiNode(UiKind.Box) { Key = "nokeys", Color = "bad", Text = "No encryption keys installed." } : null,
+            channelRow = new UiNode(UiKind.LabeledItem) { Label = Tx.channels.Text }.With(
+                channels.Count == 0 ? new UiNode(UiKind.Box) { Key = "nokeys", Color = "bad", Text = Tx.no_encryption_keys_installed.Text } : null,
                 new UiNode(UiKind.Stack) { Vertical = true }.With(channels.Select(ch => new UiNode(UiKind.Box) { Key = "ch:" + ch.Name }.With(
                     new UiNode(UiKind.Button)
                     {
@@ -95,7 +96,7 @@ public static class Radio
                     {
                         Key = "tune",
                         Icon = "walkie-talkie",
-                        Text = "Tune",
+                        Text = Tx.tune.Text,
                         Disabled = RadioChannels.FirstOrDefault(r => r.Name == ch.Name).Freq == frequency,
                         OnClick = () => c.Act("tune_to_channel", ("channel", ch.Name)),
                     } : null))));

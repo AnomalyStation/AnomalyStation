@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MedicalKiosk;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,10 +15,10 @@ public static class MedicalKiosk
     private static readonly (int Index, string Icon, string Name, string Description)[] Scans =
     {
         // tg: MedicalKiosk.jsx:25-58
-        (1, "procedures", "General Health Scan", "Reads back exact values of your general health scan."),
-        (2, "heartbeat", "Symptom Based Checkup", "Provides information based on various non-obvious symptoms, like blood levels or disease status."),
-        (3, "radiation-alt", "Neurological/Radiological Scan", "Provides information about brain trauma and radiation."),
-        (4, "mortar-pestle", "Chemical and Psychoactive Scan", "Provides a list of consumed chemicals, as well as potential side effects."),
+        (1, "procedures", Tx.general_health_scan.Text, Tx.reads_back_exact_values_of_your_general.Text),
+        (2, "heartbeat", Tx.symptom_based_checkup.Text, Tx.provides_information_based_on_various_no.Text),
+        (3, "radiation-alt", Tx.neurological_radiological_scan.Text, Tx.provides_information_about_brain_trauma.Text),
+        (4, "mortar-pestle", Tx.chemical_and_psychoactive_scan.Text, Tx.provides_a_list_of_consumed_chemicals_as.Text),
     };
 
     // tg: MedicalKiosk.jsx:280 (the blood alcohol bar's ranges)
@@ -76,18 +77,17 @@ public static class MedicalKiosk
             new UiNode(UiKind.Box)
             {
                 Key = "greeting",
-                Text = "Greetings Valued Employee! Please select a desired automatic health check procedure. Diagnosis costs "
-                       + TguiFormat.JsNumber(data.Num("kiosk_cost")) + " credits.",
+                Text = Loc.T(Tx.greetings_valued_employee_please_select, TguiFormat.JsNumber(data.Num("kiosk_cost"))),
             },
             new UiNode(UiKind.Box) { Key = "patient" }.With(
-                new UiNode(UiKind.Box) { Key = "label", Color = "label", Text = "Patient: " + data.Str("patient_name") }),
+                new UiNode(UiKind.Box) { Key = "label", Color = "label", Text = Loc.T(Tx.patient, data.Str("patient_name")) }),
             new UiNode(UiKind.Button)
             {
                 Key = "clearTarget",
-                Tooltip = "Resets the current scanning target, cancelling current scans.",
+                Tooltip = Tx.resets_the_current_scanning_target_cance.Text,
                 Icon = "sync",
                 Color = "average",
-                Text = "Reset Scanner",
+                Text = Tx.reset_scanner.Text,
                 OnClick = () => c.Act("clearTarget"),
             });
     }
@@ -104,41 +104,41 @@ public static class MedicalKiosk
     // tg: MedicalKiosk.jsx:140
     private static UiNode Results1(UiValue data)
     {
-        return new UiNode(UiKind.Section) { Key = "results1", Title = "Patient Health" }.With(
+        return new UiNode(UiKind.Section) { Key = "results1", Title = Tx.patient_health.Text }.With(
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Total Health" }.With(Bar("total", data.Num("patient_health"), null, "%")),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.total_health.Text }.With(Bar("total", data.Num("patient_health"), null, "%")),
                 new UiNode(UiKind.Divider) { Key = "divider" },
-                new UiNode(UiKind.LabeledItem) { Label = "Brute Damage" }.With(Bar("brute", data.Num("brute_health"), "bad")),
-                new UiNode(UiKind.LabeledItem) { Label = "Burn Damage" }.With(Bar("burn", data.Num("burn_health"), "bad")),
-                new UiNode(UiKind.LabeledItem) { Label = "Oxygen Damage" }.With(Bar("oxygen", data.Num("suffocation_health"), "bad")),
-                new UiNode(UiKind.LabeledItem) { Label = "Toxin Damage" }.With(Bar("toxin", data.Num("toxin_health"), "bad"))));
+                new UiNode(UiKind.LabeledItem) { Label = Tx.brute_damage.Text }.With(Bar("brute", data.Num("brute_health"), "bad")),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.burn_damage.Text }.With(Bar("burn", data.Num("burn_health"), "bad")),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.oxygen_damage.Text }.With(Bar("oxygen", data.Num("suffocation_health"), "bad")),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.toxin_damage.Text }.With(Bar("toxin", data.Num("toxin_health"), "bad"))));
     }
 
     // tg: MedicalKiosk.jsx:183
     private static UiNode Results2(UiValue data)
     {
         string bloodName = data.Str("blood_name");
-        return new UiNode(UiKind.Section) { Key = "results2", Title = "Symptom Based Checkup" }.With(
+        return new UiNode(UiKind.Section) { Key = "results2", Title = Tx.symptom_based_checkup.Text }.With(
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Patient Status", Color = "good", Text = data.Str("patient_status") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.patient_status.Text, Color = "good", Text = data.Str("patient_status") },
                 new UiNode(UiKind.Divider) { Key = "divider1" },
-                new UiNode(UiKind.LabeledItem) { Label = "Disease Status", Text = data.Str("patient_illness") },
-                new UiNode(UiKind.LabeledItem) { Label = "Disease information", Text = data.Str("illness_info") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.disease_status.Text, Text = data.Str("patient_illness") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.disease_information.Text, Text = data.Str("illness_info") },
                 new UiNode(UiKind.Divider) { Key = "divider2" },
-                new UiNode(UiKind.LabeledItem) { Label = bloodName + " Levels" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Loc.T(Tx.levels, bloodName) }.With(
                     Bar("blood", data.Num("blood_levels"), "bad"),
                     new UiNode(UiKind.Box) { Key = "bleed", Color = "label", Text = data.Str("bleed_status") }),
-                new UiNode(UiKind.LabeledItem) { Label = bloodName + " Information", Text = data.Str("blood_status") }));
+                new UiNode(UiKind.LabeledItem) { Label = Loc.T(Tx.information, bloodName), Text = data.Str("blood_status") }));
     }
 
     // tg: MedicalKiosk.jsx:227
     private static UiNode Results3(UiValue data)
     {
-        return new UiNode(UiKind.Section) { Key = "results3", Title = "Patient Neurological Health" }.With(
+        return new UiNode(UiKind.Section) { Key = "results3", Title = Tx.patient_neurological_health.Text }.With(
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Brain Damage" }.With(Bar("brain", data.Num("brain_damage"), "good")),
-                new UiNode(UiKind.LabeledItem) { Label = "Brain Status", Color = "health-0", Text = data.Str("brain_health") },
-                new UiNode(UiKind.LabeledItem) { Label = "Brain Trauma Status", Text = data.Str("trauma_status") }));
+                new UiNode(UiKind.LabeledItem) { Label = Tx.brain_damage.Text }.With(Bar("brain", data.Num("brain_damage"), "good")),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.brain_status.Text, Color = "health-0", Text = data.Str("brain_health") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.brain_trauma_status.Text, Text = data.Str("trauma_status") }));
     }
 
     // tg: MedicalKiosk.jsx:249
@@ -148,24 +148,24 @@ public static class MedicalKiosk
         IReadOnlyList<UiValue> overdoses = data.Get("overdose_list")?.Items ?? Array.Empty<UiValue>();
         IReadOnlyList<UiValue> addictions = data.Get("addict_list")?.Items ?? Array.Empty<UiValue>();
         double alcohol = data.Num("blood_alcohol");
-        return new UiNode(UiKind.Section) { Key = "results4", Title = "Chemical and Psychoactive Analysis" }.With(
+        return new UiNode(UiKind.Section) { Key = "results4", Title = Tx.chemical_and_psychoactive_analysis.Text }.With(
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Chemical Contents" }.With(
-                    chemicals.Count == 0 ? new UiNode(UiKind.Box) { Key = "none", Color = "average", Text = "No reagents detected." } : null,
+                new UiNode(UiKind.LabeledItem) { Label = Tx.chemical_contents.Text }.With(
+                    chemicals.Count == 0 ? new UiNode(UiKind.Box) { Key = "none", Color = "average", Text = Tx.no_reagents_detected.Text } : null,
                     new UiNode(UiKind.Fragment).With(chemicals.Select((chem, i) => new UiNode(UiKind.Box)
                     {
                         Key = "chem" + i,
                         Color = "good",
-                        Text = TguiFormat.JsNumber(chem.Num("volume")) + " units of " + chem.Str("name"),
+                        Text = Loc.T(Tx.units_of, TguiFormat.JsNumber(chem.Num("volume")), chem.Str("name")),
                     }))),
-                new UiNode(UiKind.LabeledItem) { Label = "Overdose Status", Color = "bad" }.With(
-                    overdoses.Count == 0 ? new UiNode(UiKind.Box) { Key = "none", Color = "good", Text = "Patient is not overdosing." } : null,
-                    new UiNode(UiKind.Fragment).With(overdoses.Select((chem, i) => new UiNode(UiKind.Box) { Key = "od" + i, Text = "Overdosing on " + chem.Str("name") }))),
-                new UiNode(UiKind.LabeledItem) { Label = "Addiction Status", Color = "bad" }.With(
-                    addictions.Count == 0 ? new UiNode(UiKind.Box) { Key = "none", Color = "good", Text = "Patient has no addictions." } : null,
-                    new UiNode(UiKind.Fragment).With(addictions.Select((chem, i) => new UiNode(UiKind.Box) { Key = "addict" + i, Text = "Addicted to " + chem.Str("name") }))),
-                new UiNode(UiKind.LabeledItem) { Label = "Psychoactive Status", Text = data.Str("hallucinating_status") },
-                new UiNode(UiKind.LabeledItem) { Label = "Blood Alcohol Content" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.overdose_status.Text, Color = "bad" }.With(
+                    overdoses.Count == 0 ? new UiNode(UiKind.Box) { Key = "none", Color = "good", Text = Tx.patient_is_not_overdosing.Text } : null,
+                    new UiNode(UiKind.Fragment).With(overdoses.Select((chem, i) => new UiNode(UiKind.Box) { Key = "od" + i, Text = Loc.T(Tx.overdosing_on, chem.Str("name")) }))),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.addiction_status.Text, Color = "bad" }.With(
+                    addictions.Count == 0 ? new UiNode(UiKind.Box) { Key = "none", Color = "good", Text = Tx.patient_has_no_addictions.Text } : null,
+                    new UiNode(UiKind.Fragment).With(addictions.Select((chem, i) => new UiNode(UiKind.Box) { Key = "addict" + i, Text = Loc.T(Tx.addicted_to, chem.Str("name")) }))),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.psychoactive_status.Text, Text = data.Str("hallucinating_status") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.blood_alcohol_content.Text }.With(
                     new UiNode(UiKind.ProgressBar)
                     {
                         Key = "alcohol",

@@ -1,4 +1,5 @@
 using System.Linq;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_FirstSetup;
 
 namespace Anomaly.Client.Shared;
 
@@ -54,43 +55,35 @@ public sealed class FirstSetup
 
     public static string TitleOf(FirstSetupPage page) => page switch
     {
-        FirstSetupPage.Welcome => "Welcome to Anomaly Station",
-        FirstSetupPage.Controls => "Controls",
-        FirstSetupPage.Interface => "Interface",
-        FirstSetupPage.Translation => "Chat translation",
-        FirstSetupPage.TextToSpeech => "Text to speech",
-        FirstSetupPage.SpeechToText => "Speech to text",
-        _ => "All set",
+        FirstSetupPage.Welcome => Tx.welcome_to_anomaly_station.Text,
+        FirstSetupPage.Controls => Tx.controls.Text,
+        FirstSetupPage.Interface => Tx.@interface.Text,
+        FirstSetupPage.Translation => Tx.chat_translation.Text,
+        FirstSetupPage.TextToSpeech => Tx.text_to_speech.Text,
+        FirstSetupPage.SpeechToText => Tx.speech_to_text.Text,
+        _ => Tx.all_set.Text,
     };
 
     /// <summary>What the page's setting does, in a few lines; the keys it names follow <paramref name="bindings"/>.</summary>
     public static string TextOf(FirstSetupPage page, KeyBindings bindings) => page switch
     {
-        FirstSetupPage.Welcome => "Space Station 13 in first person. Before your first round, a few settings worth a look: one a page, each with a short "
-            + "word on what it does and a way to try it. Pick what suits you, or keep the default and press Next. Skip goes straight to the end.",
-        FirstSetupPage.Controls => "A control preset is the whole set of keys. Defaults are tg's keys where the game has the action, Classic TG is tg's keys "
-            + "throughout, SS14 faithful is Space Station 14's. The table shows the main keys of the one you pick.",
-        FirstSetupPage.Interface => "The look of the windows and menus, how the HUD is laid out, and how big the whole interface is: the HUD, the chat and "
-            + "every window with its text. The theme shows on this window at once, the size once the pointer leaves its slider; the layout shows in the round.",
-        FirstSetupPage.Translation => "Translates other players' chat lines into your language, with the original under the translation. It runs on your "
-            + "computer; turning it on downloads its model (a few hundred megabytes).",
-        FirstSetupPage.TextToSpeech => "Characters' lines are voiced, each character with its own voice (picked in Character Setup). Runs on your computer; "
-            + "turning it on downloads its model.",
-        FirstSetupPage.SpeechToText => $"Hold {Key(bindings, PlayAction.PushToTalk)} and speak: your words are typed into the chat ({Key(bindings, PlayAction.PushToTalkTyping)} "
-            + "while typing). Runs on your computer; turning it on downloads its model.",
-        _ => $"You can change all of these settings at any time in Settings ({Key(bindings, PlayAction.Options)}, or the Esc menu, or Settings in the lobby).\n\n"
-            + "In Graphics, a higher quality preset gives a better picture. If the game runs slowly, lower the preset, the render scale or the "
-            + "fullscreen resolution there.\n\nSettings also holds every key binding, the HUD and its sizes, audio, chat and accessibility options, and much more.",
+        FirstSetupPage.Welcome => Tx.space_station_13_in_first_person_before.Text,
+        FirstSetupPage.Controls => Tx.a_control_preset_is_the_whole_set.Text,
+        FirstSetupPage.Interface => Tx.the_look_of_the_windows_and_menus.Text,
+        FirstSetupPage.Translation => Tx.translates_other_players_chat_lines_into.Text,
+        FirstSetupPage.TextToSpeech => Tx.characters_lines_are_voiced_each_charact.Text,
+        FirstSetupPage.SpeechToText => Loc.T(Tx.hold_and_speak_your_words_are_typed, Key(bindings, PlayAction.PushToTalk), Key(bindings, PlayAction.PushToTalkTyping)),
+        _ => Loc.T(Tx.you_can_change_all_of_these_settings, Key(bindings, PlayAction.Options)),
     };
 
     /// <summary>The main actions the Controls page lists with their keys, each under a short name that fits the page's table.</summary>
     public static readonly (PlayAction Action, string Name)[] KeyActions =
     {
-        (PlayAction.ToggleMoveIntent, "Walk / run"), (PlayAction.Rest, "Rest"), (PlayAction.ToggleCombatMode, "Combat mode"),
-        (PlayAction.CursorMode, "Cursor mode"), (PlayAction.QuickEquip, "Quick equip"), (PlayAction.DropItem, "Put down"),
-        (PlayAction.ThrowMode, "Throw"), (PlayAction.SwapHand, "Swap hands"), (PlayAction.SwapHeldItems, "Swap held items"),
-        (PlayAction.ActivateInHand, "Use in hand"), (PlayAction.Say, "Say"), (PlayAction.Radio, "Radio"), (PlayAction.Ooc, "OOC"),
-        (PlayAction.MoveUpLevel, "Up a level"), (PlayAction.MoveDownLevel, "Down a level"), (PlayAction.Options, "Settings"),
+        (PlayAction.ToggleMoveIntent, Tx.walk_run.Text), (PlayAction.Rest, Tx.rest.Text), (PlayAction.ToggleCombatMode, Tx.combat_mode.Text),
+        (PlayAction.CursorMode, Tx.cursor_mode.Text), (PlayAction.QuickEquip, Tx.quick_equip.Text), (PlayAction.DropItem, Tx.put_down.Text),
+        (PlayAction.ThrowMode, Tx.@throw.Text), (PlayAction.SwapHand, Tx.swap_hands.Text), (PlayAction.SwapHeldItems, Tx.swap_held_items.Text),
+        (PlayAction.ActivateInHand, Tx.use_in_hand.Text), (PlayAction.Say, Tx.say.Text), (PlayAction.Radio, Tx.radio.Text), (PlayAction.Ooc, Tx.ooc.Text),
+        (PlayAction.MoveUpLevel, Tx.up_a_level.Text), (PlayAction.MoveDownLevel, Tx.down_a_level.Text), (PlayAction.Options, Tx.settings.Text),
     };
 
     /// <summary>The Controls page's table: each main action's short name and its keys ("unbound" for none).</summary>

@@ -7,6 +7,7 @@ using Anomaly.Client.Shared.Speech;
 using Anomaly.Client.Shared.World;
 using Anomaly.Client.Speech;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel;
 
 namespace Anomaly.Client.Hud;
 
@@ -60,75 +61,75 @@ public partial class OptionsPanel : PanelContainer
         chrome.MinSize = new Vector2(SettingsLayout.MinimumWidth, SettingsLayout.MinimumHeight);
         var column = new VBoxContainer();
         AddChild(column);
-        column.AddChild(_titleBar = MenuStyle.Restyle(chrome.TitleBar("Settings", () => Visible = false))); // DV740: retinted with the theme
+        column.AddChild(_titleBar = MenuStyle.Restyle(chrome.TitleBar(Tx.settings.Text, () => Visible = false))); // DV740: retinted with the theme
         TabContainer tabs = SettingsNavigation(column, options);
         column.AddChild(ResetRow());
         column.AddChild(chrome.Grip());
-        AddHudRows(Tab(tabs, "HUD"), options);
-        BuildSizesTab(Tab(tabs, "Sizes"), options);
+        AddHudRows(Tab(tabs, Tx.hud.Text), options);
+        BuildSizesTab(Tab(tabs, Tx.sizes.Text), options);
 
         // the owner (2026-11-08): the tabs of most games, each setting in its own one
-        VBoxContainer gameplay = Tab(tabs, "Gameplay");
+        VBoxContainer gameplay = Tab(tabs, Tx.gameplay.Text);
         gameplay.AddChild(LanguageRow(options));
-        VBoxContainer camera = Group(gameplay, "gameplay.camera", I18n.T("Camera"), true);
-        camera.AddChild(Slider("Field of view", PlayOptions.MinFov, PlayOptions.MaxFov, 1, options.FovDegrees, v => options.FovDegrees = (float)v, " deg"));
-        camera.AddChild(Check("Head bob", options.HeadBob, v => options.HeadBob = v));
-        camera.AddChild(Check("Camera shake", options.CameraShake, v => options.CameraShake = v));
-        camera.AddChild(Check("Reduce screen effects (double vision, waves)", options.ReduceScreenEffects, v => options.ReduceScreenEffects = v));
-        VBoxContainer views = Group(gameplay, "gameplay.zero_gravity", I18n.T("Zero gravity and third person"), false);
-        views.AddChild(Level("Zero gravity: the eye floats", options.ZeroGBob, v => options.ZeroGBob = v));
-        views.AddChild(Level("Zero gravity: the view leans into a glide", options.ZeroGRoll, v => options.ZeroGRoll = v));
-        views.AddChild(Check("Third person: shade what your character cannot see", options.ThirdPersonFov, v => options.ThirdPersonFov = v));
-        views.AddChild(Slider("Third person free look: face the aim after a shot", 0, PlayOptions.MaxAimFacingSeconds, 0.1, options.AimFacingSeconds, v => options.AimFacingSeconds = (float)v, " s"));
-        VBoxContainer highlights = Group(gameplay, "gameplay.highlights", I18n.T("Highlights"), true);
-        highlights.AddChild(Check("Outline the floor tile under the crosshair", options.HighlightTile, v => options.HighlightTile = v));
-        highlights.AddChild(Check(I18n.T("Show a translucent box around the target"), options.HighlightThing, v => options.HighlightThing = v));
+        VBoxContainer camera = Group(gameplay, "gameplay.camera", Tx.camera.Text, true);
+        camera.AddChild(Slider(Tx.field_of_view.Text, PlayOptions.MinFov, PlayOptions.MaxFov, 1, options.FovDegrees, v => options.FovDegrees = (float)v, Tx.deg.Text));
+        camera.AddChild(Check(Tx.head_bob.Text, options.HeadBob, v => options.HeadBob = v));
+        camera.AddChild(Check(Tx.camera_shake.Text, options.CameraShake, v => options.CameraShake = v));
+        camera.AddChild(Check(Tx.reduce_screen_effects_double_vision_wave.Text, options.ReduceScreenEffects, v => options.ReduceScreenEffects = v));
+        VBoxContainer views = Group(gameplay, "gameplay.zero_gravity", Tx.zero_gravity_and_third_person.Text, false);
+        views.AddChild(Level(Tx.zero_gravity_the_eye_floats.Text, options.ZeroGBob, v => options.ZeroGBob = v));
+        views.AddChild(Level(Tx.zero_gravity_the_view_leans_into_a.Text, options.ZeroGRoll, v => options.ZeroGRoll = v));
+        views.AddChild(Check(Tx.third_person_shade_what_your_character_c.Text, options.ThirdPersonFov, v => options.ThirdPersonFov = v));
+        views.AddChild(Slider(Tx.third_person_free_look_face_the_aim.Text, 0, PlayOptions.MaxAimFacingSeconds, 0.1, options.AimFacingSeconds, v => options.AimFacingSeconds = (float)v, " s"));
+        VBoxContainer highlights = Group(gameplay, "gameplay.highlights", Tx.highlights.Text, true);
+        highlights.AddChild(Check(Tx.outline_the_floor_tile_under_the_crossha.Text, options.HighlightTile, v => options.HighlightTile = v));
+        highlights.AddChild(Check(Tx.show_a_translucent_box_around_the_target.Text, options.HighlightThing, v => options.HighlightThing = v));
         var scopes = new[]
         {
-            (I18n.T("Off"), (int)TargetScope.Off),
-            (I18n.T("Bodies"), (int)TargetScope.Bodies),
-            (I18n.T("All targets"), (int)TargetScope.All),
+            (Tx.off.Text, (int)TargetScope.Off),
+            (Tx.bodies.Text, (int)TargetScope.Bodies),
+            (Tx.all_targets.Text, (int)TargetScope.All),
         };
-        string bodiesTip = I18n.T("Choose Bodies for characters with targetable body parts, even when lying down. Choose All targets to include objects and other creatures.");
-        highlights.AddChild(Tip(Choice(I18n.T("Red hologram"), scopes, (int)options.TargetHologram,
+        string bodiesTip = Tx.choose_bodies_for_characters_with_target.Text;
+        highlights.AddChild(Tip(Choice(Tx.red_hologram.Text, scopes, (int)options.TargetHologram,
             v => options.TargetHologram = (TargetScope)v),
-            I18n.T("Shade the target in red. On a body, shade just the part under the crosshair.") + "\n" + bodiesTip));
-        highlights.AddChild(Tip(Choice(I18n.T("Inverted target outline"), scopes, (int)options.TargetOutline,
+            Tx.shade_the_target_in_red_on_a.Text + "\n" + bodiesTip));
+        highlights.AddChild(Tip(Choice(Tx.inverted_target_outline.Text, scopes, (int)options.TargetOutline,
             v => options.TargetOutline = (TargetScope)v),
-            I18n.T("Trace the visible edge of targets within reach. The outline inverts colors and boosts contrast on gray.") + "\n" + bodiesTip));
-        highlights.AddChild(Tip(Check(I18n.T("Show body part name"), options.TargetPartName, v => options.TargetPartName = v),
-            I18n.T("Show the name of the body part above the crosshair, even when both highlights are off.")));
+            Tx.trace_the_visible_edge_of_targets_within.Text + "\n" + bodiesTip));
+        highlights.AddChild(Tip(Check(Tx.show_body_part_name.Text, options.TargetPartName, v => options.TargetPartName = v),
+            Tx.show_the_name_of_the_body_part.Text));
 
-        VBoxContainer controls = Tab(tabs, "Controls");
+        VBoxContainer controls = Tab(tabs, Tx.controls.Text);
         BuildControlsTab(controls, options);
 
         // D288: a preset sets every setting under it; changing one of them makes the player's own set, custom
-        VBoxContainer graphics = Tab(tabs, "Graphics");
-        VBoxContainer display = Group(graphics, "graphics.display", I18n.T("Display"), true);
-        display.AddChild(Row("Fullscreen resolution", Resolutions(options)));
-        display.AddChild(Choice("Vertical sync", new[] { ("off", 0), ("on", 1), ("adaptive", 2) }, options.VSync, v => options.VSync = v));
-        display.AddChild(Choice("Frame rate cap", new[] { ("unlimited", 0), ("30", 30), ("60", 60), ("120", 120), ("144", 144), ("165", 165), ("240", 240) },
+        VBoxContainer graphics = Tab(tabs, Tx.graphics.Text);
+        VBoxContainer display = Group(graphics, "graphics.display", Tx.display.Text, true);
+        display.AddChild(Row(Tx.fullscreen_resolution.Text, Resolutions(options)));
+        display.AddChild(Choice(Tx.vertical_sync.Text, new[] { ("off", 0), ("on", 1), ("adaptive", 2) }, options.VSync, v => options.VSync = v));
+        display.AddChild(Choice(Tx.frame_rate_cap.Text, new[] { ("unlimited", 0), ("30", 30), ("60", 60), ("120", 120), ("144", 144), ("165", 165), ("240", 240) },
             options.MaxFps, v => options.MaxFps = v));
         string[] qualityNames = RenderPreset.All.Select(p => p.Name).Append(RenderPreset.CustomName).ToArray();
         var quality = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach (string name in qualityNames)
             quality.AddItem(RenderPreset.TryParse(name, out RenderPreset named) ? named.Label : name);
         quality.Selected = Math.Max(0, Array.IndexOf(qualityNames, options.Quality));
-        VBoxContainer qualityGroup = Group(graphics, "graphics.quality", I18n.T("Quality"), true);
-        qualityGroup.AddChild(Row("Preset", quality));
+        VBoxContainer qualityGroup = Group(graphics, "graphics.quality", Tx.quality.Text, true);
+        qualityGroup.AddChild(Row(Tx.preset.Text, quality));
         // shown under the preset while the top one is chosen: it is not meant to run smoothly
         var extremeWarning = new Label
         {
-            Text = I18n.T("Extreme is every setting at its highest, beyond what current hardware runs smoothly. High is the recommended top preset."),
+            Text = Tx.extreme_is_every_setting_at_its_highest.Text,
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
         };
         extremeWarning.AddThemeColorOverride("font_color", ExtremeWarningColor);
         qualityGroup.AddChild(extremeWarning);
         void ShowWarning() => extremeWarning.Visible = RenderPreset.TryParse(options.Quality, out RenderPreset chosen) && chosen.WarnsOfFrameRate;
         ShowWarning();
-        VBoxContainer details = Group(graphics, "graphics.quality_details", I18n.T("Quality details"), false);
+        VBoxContainer details = Group(graphics, "graphics.quality_details", Tx.quality_details.Text, false);
         // its own group so players find it: the render scale is what buys frames, the upscaler only picks how the smaller picture is enlarged
-        VBoxContainer upscaling = Group(graphics, "graphics.upscaling", I18n.T("Upscaling (FSR): more FPS for a softer picture"), true);
+        VBoxContainer upscaling = Group(graphics, "graphics.upscaling", Tx.upscaling_fsr_more_fps_for_a_softer.Text, true);
         var picks = new List<(GraphicsSetting Setting, OptionButton Pick)>();
         void ShowSettings()
         {
@@ -157,33 +158,33 @@ public partial class OptionsPanel : PanelContainer
             ShowWarning();
         });
         // D298: the post-processing look, a style beside the preset
-        VBoxContainer picture = Group(graphics, "graphics.picture", I18n.T("Picture"), true);
-        picture.AddChild(Choice("Tonemapping", PostLook.Tonemaps, options.Tonemap, v => options.Tonemap = v));
-        picture.AddChild(Slider("Bloom strength", 0, 300, 10, options.BloomPercent, v => options.BloomPercent = (int)v, "%"));
-        picture.AddChild(Check("Station AI: fade walls at the camera", options.AiWallCrossing, v => options.AiWallCrossing = v));
-        picture.AddChild(Check("Station AI: dim binary meson walls", options.AiBinaryMesons, v => options.AiBinaryMesons = v));
-        VBoxContainer effects = Group(graphics, "graphics.effects", I18n.T("Color and effects"), false);
-        effects.AddChild(Slider("Saturation", 0, 200, 5, options.SaturationPercent, v => options.SaturationPercent = (int)v, "%"));
-        effects.AddChild(Slider("Contrast", 50, 150, 5, options.ContrastPercent, v => options.ContrastPercent = (int)v, "%"));
-        effects.AddChild(Slider("Cool shadows, warm lights", 0, 100, 5, options.SplitTonePercent, v => options.SplitTonePercent = (int)v, "%"));
-        effects.AddChild(Choice("Darkness in the distance", PostLook.Fogs, options.FogTiles, v => options.FogTiles = v));
-        effects.AddChild(Slider("Film grain", 0, 100, 5, options.GrainPercent, v => options.GrainPercent = (int)v, "%"));
-        effects.AddChild(Slider("Vignette", 0, 100, 5, options.VignettePercent, v => options.VignettePercent = (int)v, "%"));
-        effects.AddChild(Choice("Bloom threshold", PostLook.BloomThresholds, options.BloomThresholdPercent, v => options.BloomThresholdPercent = v));
-        effects.AddChild(Choice("Edge outlines", PostLook.Outlines, options.OutlineWidth, v => options.OutlineWidth = v));
-        effects.AddChild(Slider("Edge outline strength", 0, 100, 5, options.OutlinePercent, v => options.OutlinePercent = (int)v, "%"));
+        VBoxContainer picture = Group(graphics, "graphics.picture", Tx.picture.Text, true);
+        picture.AddChild(Choice(Tx.tonemapping.Text, PostLook.Tonemaps, options.Tonemap, v => options.Tonemap = v));
+        picture.AddChild(Slider(Tx.bloom_strength.Text, 0, 300, 10, options.BloomPercent, v => options.BloomPercent = (int)v, "%"));
+        picture.AddChild(Check(Tx.station_ai_fade_walls_at_the_camera.Text, options.AiWallCrossing, v => options.AiWallCrossing = v));
+        picture.AddChild(Check(Tx.station_ai_dim_binary_meson_walls.Text, options.AiBinaryMesons, v => options.AiBinaryMesons = v));
+        VBoxContainer effects = Group(graphics, "graphics.effects", Tx.color_and_effects.Text, false);
+        effects.AddChild(Slider(Tx.saturation.Text, 0, 200, 5, options.SaturationPercent, v => options.SaturationPercent = (int)v, "%"));
+        effects.AddChild(Slider(Tx.contrast.Text, 50, 150, 5, options.ContrastPercent, v => options.ContrastPercent = (int)v, "%"));
+        effects.AddChild(Slider(Tx.cool_shadows_warm_lights.Text, 0, 100, 5, options.SplitTonePercent, v => options.SplitTonePercent = (int)v, "%"));
+        effects.AddChild(Choice(Tx.darkness_in_the_distance.Text, PostLook.Fogs, options.FogTiles, v => options.FogTiles = v));
+        effects.AddChild(Slider(Tx.film_grain.Text, 0, 100, 5, options.GrainPercent, v => options.GrainPercent = (int)v, "%"));
+        effects.AddChild(Slider(Tx.vignette.Text, 0, 100, 5, options.VignettePercent, v => options.VignettePercent = (int)v, "%"));
+        effects.AddChild(Choice(Tx.bloom_threshold.Text, PostLook.BloomThresholds, options.BloomThresholdPercent, v => options.BloomThresholdPercent = v));
+        effects.AddChild(Choice(Tx.edge_outlines.Text, PostLook.Outlines, options.OutlineWidth, v => options.OutlineWidth = v));
+        effects.AddChild(Slider(Tx.edge_outline_strength.Text, 0, 100, 5, options.OutlinePercent, v => options.OutlinePercent = (int)v, "%"));
 
-        VBoxContainer audio = Tab(tabs, "Audio");
-        audio.AddChild(Heading(I18n.T("Volume")));
+        VBoxContainer audio = Tab(tabs, Tx.audio.Text);
+        audio.AddChild(Heading(Tx.volume.Text));
         VBoxContainer volume = Framed(audio);
-        volume.AddChild(Slider("Master", 0, 100, 5, options.MasterVolumePercent, v => options.MasterVolumePercent = (int)v, "%"));
-        volume.AddChild(Slider("Effects (steps, doors, weapons, machines)", 0, 100, 5, options.EffectsVolumePercent, v => options.EffectsVolumePercent = (int)v, "%"));
-        volume.AddChild(Slider("Ambience (the area's tracks and odd noises)", 0, 100, 5, options.AmbienceVolumePercent, v => options.AmbienceVolumePercent = (int)v, "%"));
-        volume.AddChild(Slider("Ship hum", 0, 100, 5, options.ShipHumVolumePercent, v => options.ShipHumVolumePercent = (int)v, "%"));
-        volume.AddChild(Slider("Music", 0, 100, 5, options.MusicVolumePercent, v => options.MusicVolumePercent = (int)v, "%"));
-        volume.AddChild(Slider("Interface", 0, 100, 5, options.InterfaceVolumePercent, v => options.InterfaceVolumePercent = (int)v, "%"));
-        volume.AddChild(Slider("OOC message ping (0: off)", 0, 100, 5, options.OocPingVolumePercent, v => options.OocPingVolumePercent = (int)v, "%"));
-        volume.AddChild(Check("Room echo (reverb)", options.Reverb, v => options.Reverb = v));
+        volume.AddChild(Slider(Tx.master.Text, 0, 100, 5, options.MasterVolumePercent, v => options.MasterVolumePercent = (int)v, "%"));
+        volume.AddChild(Slider(Tx.effects_steps_doors_weapons_machines.Text, 0, 100, 5, options.EffectsVolumePercent, v => options.EffectsVolumePercent = (int)v, "%"));
+        volume.AddChild(Slider(Tx.ambience_the_areas_tracks_and_odd_noises.Text, 0, 100, 5, options.AmbienceVolumePercent, v => options.AmbienceVolumePercent = (int)v, "%"));
+        volume.AddChild(Slider(Tx.ship_hum.Text, 0, 100, 5, options.ShipHumVolumePercent, v => options.ShipHumVolumePercent = (int)v, "%"));
+        volume.AddChild(Slider(Tx.music.Text, 0, 100, 5, options.MusicVolumePercent, v => options.MusicVolumePercent = (int)v, "%"));
+        volume.AddChild(Slider(Tx.@interface.Text, 0, 100, 5, options.InterfaceVolumePercent, v => options.InterfaceVolumePercent = (int)v, "%"));
+        volume.AddChild(Slider(Tx.ooc_message_ping_0_off.Text, 0, 100, 5, options.OocPingVolumePercent, v => options.OocPingVolumePercent = (int)v, "%"));
+        volume.AddChild(Check(Tx.room_echo_reverb.Text, options.Reverb, v => options.Reverb = v));
         var achievement = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach (string choice in AchievementSounds.Choices)
             achievement.AddItem(choice);
@@ -193,55 +194,55 @@ public partial class OptionsPanel : PanelContainer
             options.AchievementSound = AchievementSounds.Choices[index];
             AchievementSoundTested?.Invoke(options.AchievementSound);
         });
-        volume.AddChild(Row("Achievement sound", achievement));
-        audio.AddChild(Heading(I18n.T("Devices")));
+        volume.AddChild(Row(Tx.achievement_sound.Text, achievement));
+        audio.AddChild(Heading(Tx.devices.Text));
         VBoxContainer devices = Framed(audio);
-        devices.AddChild(Row("Output device", Devices(AudioServer.GetOutputDeviceList(), () => options.OutputDevice, v => options.OutputDevice = v)));
-        devices.AddChild(Row("Microphone (speech to text)", Microphones(options)));
+        devices.AddChild(Row(Tx.output_device.Text, Devices(AudioServer.GetOutputDeviceList(), () => options.OutputDevice, v => options.OutputDevice = v)));
+        devices.AddChild(Row(Tx.microphone_speech_to_text.Text, Microphones(options)));
 
         // D307: both are off until the player turns them on; turning one on downloads its model
-        VBoxContainer speech = Tab(tabs, "TTS/STT");
-        VBoxContainer tts = Group(speech, "speech.text_to_speech", I18n.T("Text to speech"), true);
+        VBoxContainer speech = Tab(tabs, Tx.tts_stt.Text);
+        VBoxContainer tts = Group(speech, "speech.text_to_speech", Tx.text_to_speech.Text, true);
         tts.AddChild(TextToSpeechSwitch(options));
         tts.AddChild(_ttsStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
         tts.AddChild(_ttsDelete = DeleteButton(SpeechModel.Tts));
-        tts.AddChild(Slider("Voices volume", 0, 100, 5, options.SpeechVolumePercent, v => options.SpeechVolumePercent = (int)v, "%"));
+        tts.AddChild(Slider(Tx.voices_volume.Text, 0, 100, 5, options.SpeechVolumePercent, v => options.SpeechVolumePercent = (int)v, "%"));
         // D309: hear the voice and the radio's effect; the voice and its pitch are the character's (Character Setup, D311)
-        tts.AddChild(new Label { Text = "Test (your character's voice once it has spoken, else a sample voice)", AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        tts.AddChild(new Label { Text = Tx.test_your_characters_voice_once_it_has.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart });
         var tests = new HBoxContainer();
-        var test = new Button { Text = "Test voice", FocusMode = FocusModeEnum.None };
+        var test = new Button { Text = Tx.test_voice.Text, FocusMode = FocusModeEnum.None };
         test.Pressed += () => VoiceTested?.Invoke(false);
-        var testRadio = new Button { Text = "Test over the radio", FocusMode = FocusModeEnum.None };
+        var testRadio = new Button { Text = Tx.test_over_the_radio.Text, FocusMode = FocusModeEnum.None };
         testRadio.Pressed += () => VoiceTested?.Invoke(true);
         tests.AddChild(test);
         tests.AddChild(testRadio);
         tts.AddChild(tests);
         // D308: tg's radio TTS preferences
         var radio = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        radio.AddItem("All channels", (int)RadioSpeech.All);
-        radio.AddItem("Departmental channels only", (int)RadioSpeech.Departmental);
-        radio.AddItem("Off", (int)RadioSpeech.Off);
+        radio.AddItem(Tx.all_channels.Text, (int)RadioSpeech.All);
+        radio.AddItem(Tx.departmental_channels_only.Text, (int)RadioSpeech.Departmental);
+        radio.AddItem(Tx.off.Text, (int)RadioSpeech.Off);
         radio.Selected = (int)options.RadioSpeech;
         radio.ItemSelected += index => Apply(() => options.RadioSpeech = (RadioSpeech)(int)index);
-        VBoxContainer radioVoices = Group(speech, "speech.radio_voices", I18n.T("Radio voices"), false);
-        radioVoices.AddChild(Row("Voice the radio", radio));
-        radioVoices.AddChild(Slider("Radio voices volume", 0, 100, 5, options.RadioSpeechVolumePercent, v => options.RadioSpeechVolumePercent = (int)v, "%"));
-        radioVoices.AddChild(Check("Hear your own radio lines", options.HearOwnRadio, v => options.HearOwnRadio = v));
-        VBoxContainer stt = Group(speech, "speech.speech_to_text", I18n.T("Speech to text"), true);
+        VBoxContainer radioVoices = Group(speech, "speech.radio_voices", Tx.radio_voices.Text, false);
+        radioVoices.AddChild(Row(Tx.voice_the_radio.Text, radio));
+        radioVoices.AddChild(Slider(Tx.radio_voices_volume.Text, 0, 100, 5, options.RadioSpeechVolumePercent, v => options.RadioSpeechVolumePercent = (int)v, "%"));
+        radioVoices.AddChild(Check(Tx.hear_your_own_radio_lines.Text, options.HearOwnRadio, v => options.HearOwnRadio = v));
+        VBoxContainer stt = Group(speech, "speech.speech_to_text", Tx.speech_to_text.Text, true);
         stt.AddChild(SpeechToTextSwitch(options));
         stt.AddChild(_sttStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
-        _sttDelete = new Button { Text = "Delete the downloaded speech to text files", FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        _sttDelete = new Button { Text = Tx.delete_the_downloaded_speech_to_text_fil.Text, FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         _sttDelete.Pressed += () =>
         {
             foreach (SpeechModel model in SttModels.Where(SpeechDownloads.CanDelete))
                 ModelDeleteRequested?.Invoke(model);
         };
         stt.AddChild(_sttDelete);
-        stt.AddChild(Row("Speech to text language", RecognitionPick(options)));
-        VBoxContainer voiced = Group(speech, "speech.languages", I18n.T("Languages"), false);
-        voiced.AddChild(new Label { Text = "Languages to voice and recognize (a line in another language is not voiced)", AutowrapMode = TextServer.AutowrapMode.WordSmart });
+        stt.AddChild(Row(Tx.speech_to_text_language.Text, RecognitionPick(options)));
+        VBoxContainer voiced = Group(speech, "speech.languages", Tx.languages.Text, false);
+        voiced.AddChild(new Label { Text = Tx.languages_to_voice_and_recognize_a_line.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart });
         var languages = new GridContainer { Columns = 3 };
-        Describe(languages, "Languages to voice and recognize", () => "any of " + string.Join(", ", SpeechLanguages.All.Select(l => l.Name)));
+        Describe(languages, Tx.languages_to_voice_and_recognize.Text, () => "any of " + string.Join(", ", SpeechLanguages.All.Select(l => l.Name)));
         foreach ((string code, string name) in SpeechLanguages.All)
         {
             var pick = new CheckBox { Text = name, ButtonPressed = options.SpeechLanguageCodes.Contains(code) };
@@ -257,24 +258,24 @@ public partial class OptionsPanel : PanelContainer
         voiced.AddChild(languages);
         FillRecognitionLanguages(options);
 
-        BuildChatTab(Tab(tabs, "Chat"), options); // OptionsPanel.Highlights.cs: tg's chat panel settings (chat.md 7.3)
+        BuildChatTab(Tab(tabs, Tx.chat.Text), options); // OptionsPanel.Highlights.cs: tg's chat panel settings (chat.md 7.3)
 
-        VBoxContainer access = Tab(tabs, "Accessibility");
+        VBoxContainer access = Tab(tabs, Tx.accessibility.Text);
         AddFontRows(access, options);
         var palette = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        palette.AddItem("Standard: green to red", (int)ColorblindMode.Off);
-        palette.AddItem("Colourblind: red-green", (int)ColorblindMode.RedGreen);
-        palette.AddItem("Colourblind: blue-yellow", (int)ColorblindMode.BlueYellow);
-        palette.AddItem("Colourblind: grey", (int)ColorblindMode.Mono);
+        palette.AddItem(Tx.standard_green_to_red.Text, (int)ColorblindMode.Off);
+        palette.AddItem(Tx.colourblind_red_green.Text, (int)ColorblindMode.RedGreen);
+        palette.AddItem(Tx.colourblind_blue_yellow.Text, (int)ColorblindMode.BlueYellow);
+        palette.AddItem(Tx.colourblind_grey.Text, (int)ColorblindMode.Mono);
         palette.Selected = (int)options.Colorblind;
         palette.ItemSelected += index => Apply(() => options.Colorblind = (ColorblindMode)(int)index);
-        access.AddChild(Row("Health HUD colours", palette));
-        access.AddChild(Check("Health doll: text label per zone", options.ZoneLabels, v => options.ZoneLabels = v));
-        access.AddChild(Check("Health doll: hatching by level", options.HatchCues, v => options.HatchCues = v));
-        access.AddChild(Slider("Fullscreen effects strength", 0, 100, 5, options.FullscreenStrengthPercent, v => options.FullscreenStrengthPercent = (int)v, "%"));
+        access.AddChild(Row(Tx.health_hud_colours.Text, palette));
+        access.AddChild(Check(Tx.health_doll_text_label_per_zone.Text, options.ZoneLabels, v => options.ZoneLabels = v));
+        access.AddChild(Check(Tx.health_doll_hatching_by_level.Text, options.HatchCues, v => options.HatchCues = v));
+        access.AddChild(Slider(Tx.fullscreen_effects_strength.Text, 0, 100, 5, options.FullscreenStrengthPercent, v => options.FullscreenStrengthPercent = (int)v, "%"));
 
-        VBoxContainer developer = Tab(tabs, "Developer");
-        developer.AddChild(Check("Port status: what you aim at (type, sprite) and coloured port balls", options.PortStatus, v => options.PortStatus = v));
+        VBoxContainer developer = Tab(tabs, Tx.developer.Text);
+        developer.AddChild(Check(Tx.port_status_what_you_aim_at_type.Text, options.PortStatus, v => options.PortStatus = v));
         developer.AddChild(_developerSizeLink);
 
         AttachSettingsPreview(options);
@@ -291,14 +292,13 @@ public partial class OptionsPanel : PanelContainer
     {
         var confirm = new ConfirmationDialog
         {
-            Title = "Reset all settings",
-            DialogText = "Every setting and key binding goes back to its default, and the game restarts (you leave the round you are in).\n"
-                + "Your admin keys, downloaded speech files and map editor files stay.",
-            OkButtonText = "Reset and restart",
+            Title = Tx.reset_all_settings.Text,
+            DialogText = Tx.every_setting_and_key_binding_goes_back.Text,
+            OkButtonText = Tx.reset_and_restart.Text,
         };
         confirm.Confirmed += () => ResetRequested?.Invoke();
         AddChild(confirm);
-        var reset = new Button { Text = "Reset all settings...", FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        var reset = new Button { Text = Tx.reset_all_settings_2.Text, FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         reset.Pressed += () => confirm.PopupCentered();
         var row = new MarginContainer();
         row.AddThemeConstantOverride("margin_left", 8);
@@ -310,11 +310,11 @@ public partial class OptionsPanel : PanelContainer
     private void AddChatTranslation(VBoxContainer page, PlayOptions options)
     {
         // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models
-        VBoxContainer chat = Group(page, "gameplay.chat_translation", I18n.T("Chat translation"), false);
+        VBoxContainer chat = Group(page, "gameplay.chat_translation", Tx.chat_translation.Text, false);
         chat.AddChild(TranslationSwitch(options));
-        chat.AddChild(Row("Translate the chat into", TranslationPick(options)));
+        chat.AddChild(Row(Tx.translate_the_chat_into.Text, TranslationPick(options)));
         chat.AddChild(_translationStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
-        _translationDelete = new Button { Text = "Delete the downloaded translation files", FocusMode = FocusModeEnum.None, Visible = false, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _translationDelete = new Button { Text = Tx.delete_the_downloaded_translation_files.Text, FocusMode = FocusModeEnum.None, Visible = false, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         _translationDelete.Pressed += () =>
         {
             if (SpeechDownloads.CanDelete(ChatTranslation.Model))
@@ -336,7 +336,7 @@ public partial class OptionsPanel : PanelContainer
         box.AddThemeConstantOverride("separation", 6);
         margin.AddChild(box);
         tabs.AddChild(scroll);
-        if (title == "Controls")
+        if (title == Tx.controls.Text)
             tabs.MoveChild(scroll, 2);
         tabs.SetTabTitle(tabs.GetTabIdxFromControl(scroll), title);
         _settingsPages.Add(title, scroll);
@@ -443,7 +443,7 @@ public partial class OptionsPanel : PanelContainer
 
     private Button DeleteButton(SpeechModel model)
     {
-        var button = new Button { Text = $"Delete the downloaded {model.Title} files", FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        var button = new Button { Text = Loc.T(Tx.delete_the_downloaded_files, model.Title), FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         button.Pressed += () => ModelDeleteRequested?.Invoke(model);
         return button;
     }
@@ -457,8 +457,7 @@ public partial class OptionsPanel : PanelContainer
 
     // DV795: the action row's explanation names its keys (SettingsHints.ActionRowKeys)
     private static string ActionRowTip(KeyBindings bindings)
-        => I18n.T("The row of action slots at the top left ([]) shows its empty slots too, not only the ones holding an action. Drag an action from the actions menu onto any slot.",
-            SettingsHints.ActionRowKeys(bindings));
+        => Loc.T(Tx.the_row_of_action_slots_at_the, SettingsHints.ActionRowKeys(bindings));
 
     // the explanations that name a key follow the bindings (a preset or a rebind changes them)
     private void RefreshKeyTips()
@@ -525,7 +524,7 @@ public partial class OptionsPanel : PanelContainer
         foreach (OptionButton pick in _recognitionPicks)
         {
             pick.Clear();
-            pick.AddItem("Auto (the closest of the picked languages)");
+            pick.AddItem(Tx.auto_the_closest_of_the_picked_languages.Text);
             pick.SetItemMetadata(0, "");
             pick.Selected = 0;
             foreach ((string code, string name) in SpeechLanguages.All.Where(l => options.SpeechLanguageCodes.Contains(l.Code)))
@@ -558,7 +557,7 @@ public partial class OptionsPanel : PanelContainer
     {
         var pick = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         var codes = new List<string> { "" };
-        pick.AddItem("System language");
+        pick.AddItem(Tx.system_language.Text);
         foreach ((string code, string name) in LocaleSetup.Languages())
         {
             codes.Add(code);
@@ -572,7 +571,7 @@ public partial class OptionsPanel : PanelContainer
             options.Language = codes[(int)index];
             LocaleSetup.Apply(options.Language);
         });
-        return Row("Language", pick);
+        return Row(Tx.language.Text, pick);
     }
 
     // a setting of a few named values on a row (D298)
@@ -615,7 +614,7 @@ public partial class OptionsPanel : PanelContainer
             choices.Add(options.FullscreenResolution);
         var pick = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach ((int width, int height) in choices)
-            pick.AddItem(width == 0 ? $"Monitor's own ({screen.X} x {screen.Y})" : $"{width} x {height}");
+            pick.AddItem(width == 0 ? Loc.T(Tx.monitors_own_x, screen.X, screen.Y) : $"{width} x {height}");
         pick.Selected = choices.IndexOf(options.FullscreenResolution);
         pick.ItemSelected += index => Apply(() => options.FullscreenResolution = choices[(int)index]);
         return pick;

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_HealthSensor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -28,10 +29,10 @@ public static class HealthSensor
         return c.Window(360, 115, null,
             new UiNode(UiKind.Section)
             {
-                Title = "Health Sensor",
+                Title = Tx.health_sensor.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "scanning", Icon = scanning ? "power-off" : "times", Text = scanning ? "On" : "Off", Selected = scanning, OnClick = () => c.Act("scanning") },
-                    new UiNode(UiKind.Button) { Key = "target", Icon = target ? "skull" : "heartbeat", Color = "red", Text = target ? "Checking for Death" : "Checking for Crit", OnClick = () => c.Act("target") }),
+                    new UiNode(UiKind.Button) { Key = "scanning", Icon = scanning ? "power-off" : "times", Text = scanning ? Tx.on.Text : Tx.off.Text, Selected = scanning, OnClick = () => c.Act("scanning") },
+                    new UiNode(UiKind.Button) { Key = "target", Icon = target ? "skull" : "heartbeat", Color = "red", Text = target ? Tx.checking_for_death.Text : Tx.checking_for_crit.Text, OnClick = () => c.Act("target") }),
             }.With(
                 // tg: HealthSensor.tsx:44  {health !== undefined && (<ProgressBar ...>)}: a null health (never scanned) is defined
                 health != null
@@ -40,7 +41,7 @@ public static class HealthSensor
                         Key = "health",
                         Value = scanning ? data.Num("health") / 100 : 0,
                         Ranges = HealthRanges,
-                        Text = scanning ? TguiFormat.JsNumber(data.Num("health")) : "Off",
+                        Text = scanning ? TguiFormat.JsNumber(data.Num("health")) : Tx.off.Text,
                     }
                     : null));
     }

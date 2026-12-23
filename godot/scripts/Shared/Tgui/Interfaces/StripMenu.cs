@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_StripMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -29,20 +30,20 @@ public static class StripMenu
     // tg: StripMenu.tsx:55  ALTERNATE_ACTIONS
     private static readonly Dictionary<string, (string Icon, string Text)> AlternateActions = new(StringComparer.Ordinal)
     {
-        ["knot"] = ("shoe-prints", "Knot"),
-        ["untie"] = ("shoe-prints", "Untie"),
-        ["unknot"] = ("shoe-prints", "Unknot"),
-        ["remove_item_cuffs"] = ("handcuffs", "Remove Handcuffs"),
-        ["enable_internals"] = ("tg-air-tank", "Enable internals"),
-        ["disable_internals"] = ("tg-air-tank-slash", "Disable internals"),
-        ["adjust_jumpsuit"] = ("tshirt", "Adjust jumpsuit"),
-        ["adjust_sensor"] = ("microchip", "Adjust sensors"),
-        ["strip_accessory"] = ("ribbon", "Strip accessory"),
-        ["deploy"] = ("plus", "Deploy MOD"),
-        ["undeploy"] = ("minus", "Undeploy MOD"),
-        ["activate_mod"] = ("power-off", "Activate MOD"),
-        ["deactivate_mod"] = ("power-off", "Deactivate MOD"),
-        ["access_storage"] = ("box-open", "Open"),
+        ["knot"] = ("shoe-prints", Tx.knot.Text),
+        ["untie"] = ("shoe-prints", Tx.untie.Text),
+        ["unknot"] = ("shoe-prints", Tx.unknot.Text),
+        ["remove_item_cuffs"] = ("handcuffs", Tx.remove_handcuffs.Text),
+        ["enable_internals"] = ("tg-air-tank", Tx.enable_internals.Text),
+        ["disable_internals"] = ("tg-air-tank-slash", Tx.disable_internals.Text),
+        ["adjust_jumpsuit"] = ("tshirt", Tx.adjust_jumpsuit.Text),
+        ["adjust_sensor"] = ("microchip", Tx.adjust_sensors.Text),
+        ["strip_accessory"] = ("ribbon", Tx.strip_accessory.Text),
+        ["deploy"] = ("plus", Tx.deploy_mod.Text),
+        ["undeploy"] = ("minus", Tx.undeploy_mod.Text),
+        ["activate_mod"] = ("power-off", Tx.activate_mod.Text),
+        ["deactivate_mod"] = ("power-off", Tx.deactivate_mod.Text),
+        ["access_storage"] = ("box-open", Tx.open.Text),
     };
 
     // tg: StripMenu.tsx:111  SLOTS
@@ -62,15 +63,15 @@ public static class StripMenu
         ["jumpsuit"] = new("uniform", 2, 1, "inventory-uniform.png"),
         ["suit"] = new("suit", 2, 2, "inventory-suit.png"),
         ["gloves"] = new("gloves", 2, 3, "inventory-gloves.png"),
-        ["right_hand"] = new("right hand", 2, 4, "inventory-hand_r.png", "R", "left"),
-        ["left_hand"] = new("left hand", 2, 5, "inventory-hand_l.png", "L", "right"),
+        ["right_hand"] = new(Tx.right_hand.Text, 2, 4, "inventory-hand_r.png", "R", "left"),
+        ["left_hand"] = new(Tx.left_hand.Text, 2, 5, "inventory-hand_l.png", "L", "right"),
         ["shoes"] = new("shoes", 3, 2, "inventory-shoes.png"),
-        ["suit_storage"] = new("suit storage item", 4, 0, "inventory-suit_storage.png"),
-        ["id"] = new("ID", 4, 1, "inventory-id.png"),
+        ["suit_storage"] = new(Tx.suit_storage_item.Text, 4, 0, "inventory-suit_storage.png"),
+        ["id"] = new(Tx.id.Text, 4, 1, "inventory-id.png"),
         ["belt"] = new("belt", 4, 2, "inventory-belt.png"),
         ["back"] = new("backpack", 4, 3, "inventory-back.png"),
-        ["left_pocket"] = new("left pocket", 4, 4, "inventory-pocket.png"),
-        ["right_pocket"] = new("right pocket", 4, 5, "inventory-pocket.png"),
+        ["left_pocket"] = new(Tx.left_pocket.Text, 4, 4, "inventory-pocket.png"),
+        ["right_pocket"] = new(Tx.right_pocket.Text, 4, 5, "inventory-pocket.png"),
     };
 
     /// <summary>Slice 4D-1 (the Tab inventory's strip view): tg's label of an alternate action (<c>ALTERNATE_ACTIONS</c>), null for one tg's window does not draw.</summary>
@@ -112,7 +113,7 @@ public static class StripMenu
         // tg: StripMenu.tsx:262  <Window title={`Stripping ${data.name}`} width={426} height={387}>; (64 + 6) * 6 + 6 = 426. The host's window
         // chrome is a pixel taller in the title bar, has a 16 px row for the resize grip and a border, which tgui has not: the window
         // grows by them so that the grid fits without scrolling.
-        return c.Window(426 + HostBorder, 387 + HostChrome, "Stripping " + data.Str("name"),
+        return c.Window(426 + HostBorder, 387 + HostChrome, Loc.T(Tx.stripping, data.Str("name")),
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 Enumerable.Range(0, Rows).Select(row => new UiNode(UiKind.StackItem) { Key = "row" + row }.With(
                     new UiNode(UiKind.Stack) { Fill = true }.With(

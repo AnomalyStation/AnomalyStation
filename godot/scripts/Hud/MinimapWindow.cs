@@ -4,6 +4,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_MinimapWindow;
 
 namespace Anomaly.Client.Hud;
 
@@ -52,7 +53,7 @@ public partial class MinimapWindow : PanelContainer
         var chrome = new WindowChrome(this, "tg_minimap", options, saved) { MinSize = new Vector2(240, 200), ScalesWithScreen = true };
         var column = new VBoxContainer();
         AddChild(column);
-        column.AddChild(chrome.TitleBar("Minimap", () => Send(MinimapInputKind.Close, 0, 0, false)));
+        column.AddChild(chrome.TitleBar(Tx.minimap.Text, () => Send(MinimapInputKind.Close, 0, 0, false)));
         var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         column.AddChild(body);
 
@@ -73,11 +74,11 @@ public partial class MinimapWindow : PanelContainer
         _floorBox = new Control { CustomMinimumSize = new Vector2(40, 40), MouseFilter = MouseFilterEnum.Ignore };
         _floorBox.Draw += DrawFloor;
         floors.AddChild(_floorBox);
-        _up = new TextureButton { TooltipText = "go up", FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(32, 32), MouseDefaultCursorShape = CursorShape.PointingHand,
+        _up = new TextureButton { TooltipText = Tx.go_up.Text, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(32, 32), MouseDefaultCursorShape = CursorShape.PointingHand,
             IgnoreTextureSize = true, StretchMode = TextureButton.StretchModeEnum.KeepAspectCentered };
         _up.Pressed += () => Send(MinimapInputKind.Floor, 1, 0, false);
         floors.AddChild(_up);
-        _down = new TextureButton { TooltipText = "go down", FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(32, 32), MouseDefaultCursorShape = CursorShape.PointingHand,
+        _down = new TextureButton { TooltipText = Tx.go_down.Text, FocusMode = FocusModeEnum.None, CustomMinimumSize = new Vector2(32, 32), MouseDefaultCursorShape = CursorShape.PointingHand,
             IgnoreTextureSize = true, StretchMode = TextureButton.StretchModeEnum.KeepAspectCentered };
         _down.Pressed += () => Send(MinimapInputKind.Floor, -1, 0, false);
         floors.AddChild(_down);

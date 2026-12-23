@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Achievements;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,7 +18,7 @@ public static class Achievements
         UiValue data = c.Data;
         List<string> categories = data.Arr("categories").Select(x => x.Text ?? "").ToList();
         // useState(categories[0])
-        string selected = c.Local.Get<string>("selectedCategory", null) ?? categories.FirstOrDefault() ?? "High Scores";
+        string selected = c.Local.Get<string>("selectedCategory", null) ?? categories.FirstOrDefault() ?? Tx.high_scores.Text;
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs" };
         foreach (string category in categories.Append("High Scores").Append("Progress"))
@@ -35,7 +36,7 @@ public static class Achievements
             "Progress" => ProgressTable(c),
             _ => AchievementTable(c, selected),
         };
-        return c.Window(540, 680, "Achievements", new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(tabs, body));
+        return c.Window(540, 680, Tx.achievements.Text, new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(tabs, body));
     }
 
     // tg: Achievements.tsx:106
@@ -46,8 +47,8 @@ public static class Achievements
         {
             double value = achievement.Num("value");
             string status = achievement.Truthy("score")
-                ? (value > 0 ? $"Earned {TguiFormat.JsNumber(value)} times" : "Locked")
-                : (achievement.Truthy("value") ? "Unlocked" : "Locked");
+                ? (value > 0 ? Loc.T(Tx.earned_times, TguiFormat.JsNumber(value)) : Tx.locked.Text)
+                : (achievement.Truthy("value") ? Tx.unlocked.Text : Tx.locked.Text);
             bool good = achievement.Truthy("score") ? value > 0 : achievement.Truthy("value");
             var text = new UiNode(UiKind.TableCell) { Key = "text" }.With(
                 new UiNode(UiKind.Box) { Key = "name", Text = achievement.Str("name"), Bold = true, FontSize = "20px" },
@@ -156,8 +157,8 @@ public static class Achievements
         var table = new UiNode(UiKind.Table) { Key = "scores" }.With(
             new UiNode(UiKind.TableRow) { Key = "header", Bold = true }.With(
                 new UiNode(UiKind.TableCell) { Key = "h-rank", Text = "#", TextAlign = "center" },
-                new UiNode(UiKind.TableCell) { Key = "h-key", Text = "Key", TextAlign = "center" },
-                new UiNode(UiKind.TableCell) { Key = "h-score", Text = "Score", TextAlign = "center" }));
+                new UiNode(UiKind.TableCell) { Key = "h-key", Text = Tx.key.Text, TextAlign = "center" },
+                new UiNode(UiKind.TableCell) { Key = "h-score", Text = Tx.score.Text, TextAlign = "center" }));
         int rank = 0;
         foreach (UiValue score in highscores[index].Arr("scores"))
         {

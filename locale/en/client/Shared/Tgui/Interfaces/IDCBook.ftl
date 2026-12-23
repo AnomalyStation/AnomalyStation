@@ -1,0 +1,16 @@
+airborne = Airborne
+e-g-coughing-sneezing = (e.g. coughing, sneezing)
+contact = Contact
+e-g-touching-infected-persons = (e.g. touching infected persons)
+liquids = Liquids
+e-g-touching-contaminated-fluids = (e.g. touching contaminated fluids)
+blood = Blood
+e-g-tranfusion-of-infected-blood = (e.g. tranfusion of infected blood)
+none = None
+description = Description:
+level = Level:
+common-associated-illness = Common associated illness:
+common-cures = Common cures:
+agent = Agent:
+spread-by = Spread By:
+cured-by = Cured By:

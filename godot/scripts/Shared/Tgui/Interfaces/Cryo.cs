@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Cryo;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,10 +14,10 @@ public static class Cryo
     // tg: Cryo.tsx:15
     private static readonly (string Label, string Type)[] DamageTypes =
     {
-        ("Brute", "bruteLoss"),
-        ("Respiratory", "oxyLoss"),
-        ("Toxin", "toxLoss"),
-        ("Burn", "fireLoss"),
+        (Tx.brute.Text, "bruteLoss"),
+        (Tx.respiratory.Text, "oxyLoss"),
+        (Tx.toxin.Text, "toxLoss"),
+        (Tx.burn.Text, "fireLoss"),
     };
 
     // tg: Cryo.tsx:36  stat_to_color
@@ -41,15 +42,15 @@ public static class Cryo
         // tg: Cryo.tsx:65  <Window width={400} height={550}> <Window.Content scrollable>
         return c.Window(400, 550, null,
             // tg: Cryo.tsx:67
-            new UiNode(UiKind.Section) { Title = "Occupant" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.occupant.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Occupant" }.With(
-                        new UiNode(UiKind.Box) { Key = "name", Text = hasOccupant && occupant.Truthy("name") ? occupant.Str("name") : "No Occupant" })).With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.occupant.Text }.With(
+                        new UiNode(UiKind.Box) { Key = "name", Text = hasOccupant && occupant.Truthy("name") ? occupant.Str("name") : Tx.no_occupant.Text })).With(
                     hasOccupant ? OccupantRows(data, occupant) : Array.Empty<UiNode>())),
             // tg: Cryo.tsx:118
-            new UiNode(UiKind.Section) { Title = "Cell" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.cell.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
@@ -57,24 +58,24 @@ public static class Cryo
                             Disabled = isOpen,
                             OnClick = () => c.Act("power"),
                             Color = isOperating ? "green" : null,
-                            Text = isOperating ? "On" : "Off",
+                            Text = isOperating ? Tx.on.Text : Tx.off.Text,
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Temperature" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.temperature.Text }.With(
                         new UiNode(UiKind.Box) { Key = "cell-temperature", Text = TguiFormat.JsNumber(TguiFormat.Round(data.Num("cellTemperature"), 0)) + " K" }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Door" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.door.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "door",
                             Icon = isOpen ? "unlock" : "lock",
                             OnClick = () => c.Act("door"),
-                            Text = isOpen ? "Open" : "Closed",
+                            Text = isOpen ? Tx.open.Text : Tx.closed.Text,
                         },
                         new UiNode(UiKind.Button)
                         {
                             Key = "autoeject",
                             Icon = autoEject ? "sign-out-alt" : "sign-in-alt",
                             OnClick = () => c.Act("autoeject"),
-                            Text = autoEject ? "Auto" : "Manual",
+                            Text = autoEject ? Tx.auto.Text : Tx.manual.Text,
                         }))),
             // tg: Cryo.tsx:155
             BeakerDisplay.SectionDisplay(c, data.Field("beaker"), showPH: false));
@@ -89,10 +90,10 @@ public static class Cryo
         double maxHealth = occupant.Num("maxHealth");
         return new[]
         {
-            new UiNode(UiKind.LabeledItem) { Label = "State" }.With(
+            new UiNode(UiKind.LabeledItem) { Label = Tx.state.Text }.With(
                 new UiNode(UiKind.Box) { Key = "stat", Color = StatColor(stat), Text = stat }),
             // tg: Cryo.tsx:84  green if the mob can actually be healed by cryoxadone
-            new UiNode(UiKind.LabeledItem) { Label = "Temperature" }.With(
+            new UiNode(UiKind.LabeledItem) { Label = Tx.temperature.Text }.With(
                 new UiNode(UiKind.Box)
                 {
                     Key = "body-temperature",
@@ -100,7 +101,7 @@ public static class Cryo
                     Text = TguiFormat.JsNumber(TguiFormat.Round(bodyTemperature, 0)) + " K",
                 }),
             // tg: Cryo.tsx:92
-            new UiNode(UiKind.LabeledItem) { Label = "Health" }.With(
+            new UiNode(UiKind.LabeledItem) { Label = Tx.health.Text }.With(
                 new UiNode(UiKind.ProgressBar)
                 {
                     Key = "health",

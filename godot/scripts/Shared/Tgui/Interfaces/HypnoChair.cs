@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_HypnoChair;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,46 +20,44 @@ public static class HypnoChair
         bool interrogating = data.Truthy("interrogating");
         // tg: HypnoChair.jsx:15  <Window width={375} height={480}>
         return c.Window(375, 480, null,
-            new UiNode(UiKind.Section) { Key = "information", Title = "Information", Background = "#450F44" }.With(new UiNode(UiKind.Box)
+            new UiNode(UiKind.Section) { Key = "information", Title = Tx.information.Text, Background = "#450F44" }.With(new UiNode(UiKind.Box)
             {
-                Text = "The Enhanced Interrogation Chamber is designed to induce a deep-rooted trance trigger into the subject. Once the "
-                    + "procedure is complete, by using the implanted trigger phrase, the authorities are able to ensure immediate and complete "
-                    + "obedience and truthfulness.",
+                Text = Tx.the_enhanced_interrogation_chamber_is_de.Text,
             }),
-            new UiNode(UiKind.Section) { Key = "occupant", Title = "Occupant Information", TextAlign = "center" }.With(
+            new UiNode(UiKind.Section) { Key = "occupant", Title = Tx.occupant_information.Text, TextAlign = "center" }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Name", Text = string.IsNullOrEmpty(occupantName) ? "No Occupant" : occupantName },
+                    new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.name.Text, Text = string.IsNullOrEmpty(occupantName) ? Tx.no_occupant.Text : occupantName },
                     data.Truthy("occupied")
                         ? new UiNode(UiKind.LabeledItem)
                         {
                             Key = "status",
-                            Label = "Status",
+                            Label = Tx.status.Text,
                             Color = stat == 0 ? "good" : stat == 1 ? "average" : "bad",
-                            Text = stat == 0 ? "Conscious" : stat == 1 ? "Unconscious" : "Dead",
+                            Text = stat == 0 ? Tx.conscious.Text : stat == 1 ? Tx.unconscious.Text : Tx.dead.Text,
                         }
                         : null)),
-            new UiNode(UiKind.Section) { Key = "operations", Title = "Operations", TextAlign = "center" }.With(
+            new UiNode(UiKind.Section) { Key = "operations", Title = Tx.operations.Text, TextAlign = "center" }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Key = "door_row", Label = "Door" }.With(new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Key = "door_row", Label = Tx.door.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "door",
                         Icon = open ? "unlock" : "lock",
                         Color = open ? "default" : "red",
-                        Text = open ? "Open" : "Closed",
+                        Text = open ? Tx.open.Text : Tx.closed.Text,
                         OnClick = () => c.Act("door"),
                     }),
-                    new UiNode(UiKind.LabeledItem) { Key = "trigger_row", Label = "Trigger Phrase" }.With(new UiNode(UiKind.Input)
+                    new UiNode(UiKind.LabeledItem) { Key = "trigger_row", Label = Tx.trigger_phrase.Text }.With(new UiNode(UiKind.Input)
                     {
                         Key = "set_phrase",
                         TextValue = data.Str("trigger"),
                         OnCommit = value => c.Act("set_phrase", ("phrase", value)),
                     }),
-                    new UiNode(UiKind.LabeledItem) { Key = "interrogate_row", Label = "Interrogate Occupant" }.With(
+                    new UiNode(UiKind.LabeledItem) { Key = "interrogate_row", Label = Tx.interrogate_occupant.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "interrogate",
                             Icon = "code-branch",
-                            Text = interrogating ? "Interrupt Interrogation" : "Begin Enhanced Interrogation",
+                            Text = interrogating ? Tx.interrupt_interrogation.Text : Tx.begin_enhanced_interrogation.Text,
                             OnClick = () => c.Act("interrogate"),
                         },
                         data.Num("interrogating") == 1 ? new UiNode(UiKind.Icon) { Key = "cog", Icon = "cog", Color = "orange", Spin = true } : null))));

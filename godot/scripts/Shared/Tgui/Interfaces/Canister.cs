@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Canister;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -11,8 +12,8 @@ public static class Canister
     public static string FormatPressure(double value)
     {
         if (value < 10000)
-            return TguiFormat.ToFixed(value) + " kPa";
-        return TguiFormat.FormatSiUnit(value * 1000, 1, "Pa");
+            return Loc.T(Tx.kpa, TguiFormat.ToFixed(value));
+        return TguiFormat.FormatSiUnit(value * 1000, 1, Tx.pa.Text);
     }
 
     // tg: tgui/packages/tgui/interfaces/Canister.tsx:50
@@ -43,21 +44,21 @@ public static class Canister
                     // tg: Canister.tsx:75
                     new UiNode(UiKind.Section)
                     {
-                        Title = "Canister",
+                        Title = Tx.canister.Text,
                         Buttons = new UiNode(UiKind.Fragment).With(
                             new UiNode(UiKind.Button)
                             {
                                 Icon = shielding ? "power-off" : "times",
-                                Text = shielding ? "Shielding-ON" : "Shielding-OFF",
+                                Text = shielding ? Tx.shielding_on.Text : Tx.shielding_off.Text,
                                 Selected = shielding,
                                 OnClick = () => c.Act("shielding"),
                             },
-                            new UiNode(UiKind.Button) { Icon = "pencil-alt", Text = "Relabel", OnClick = () => c.Act("relabel") },
+                            new UiNode(UiKind.Button) { Icon = "pencil-alt", Text = Tx.relabel.Text, OnClick = () => c.Act("relabel") },
                             new UiNode(UiKind.Button) { Icon = "palette", OnClick = () => c.Act("recolor") }),
                     }.With(
                         new UiNode(UiKind.LabeledControls).With(
                             // tg: Canister.tsx:95
-                            new UiNode(UiKind.LabeledControl) { Label = "Pressure", MinWidth = "66px" }.With(
+                            new UiNode(UiKind.LabeledControl) { Label = Tx.pressure.Text, MinWidth = "66px" }.With(
                                 new UiNode(UiKind.RoundGauge)
                                 {
                                     Key = "tankPressure",
@@ -75,7 +76,7 @@ public static class Canister
                                     Format = FormatPressure,
                                 }),
                             // tg: Canister.tsx:110
-                            new UiNode(UiKind.LabeledControl) { Label = "Regulator" }.With(
+                            new UiNode(UiKind.LabeledControl) { Label = Tx.regulator.Text }.With(
                                 new UiNode(UiKind.Box).With(
                                     new UiNode(UiKind.Knob)
                                     {
@@ -105,7 +106,7 @@ public static class Canister
                                         OnClick = () => c.Act("pressure", ("pressure", defaultReleasePressure)),
                                     })),
                             // tg: Canister.tsx:155
-                            new UiNode(UiKind.LabeledControl) { Label = "Valve" }.With(
+                            new UiNode(UiKind.LabeledControl) { Label = Tx.valve.Text }.With(
                                 new UiNode(UiKind.Button)
                                 {
                                     Key = "valve",
@@ -114,29 +115,29 @@ public static class Canister
                                     Height = 2,
                                     TextAlign = "center",
                                     Color = valveOpen ? (hasHoldingTank ? "caution" : "danger") : null,
-                                    Text = valveOpen ? "Open" : "Closed",
+                                    Text = valveOpen ? Tx.open.Text : Tx.closed.Text,
                                     OnClick = () => c.Act("valve"),
                                 }),
                             // tg: Canister.tsx:168
-                            new UiNode(UiKind.LabeledControl) { Label = "Port" }.With(
+                            new UiNode(UiKind.LabeledControl) { Label = Tx.port.Text }.With(
                                 new UiNode(UiKind.Icon)
                                 {
                                     Size = 1.25,
                                     Icon = portConnected ? "plug" : "times",
                                     Color = portConnected ? "good" : "bad",
-                                    Tooltip = portConnected ? "Connected" : "Disconnected",
+                                    Tooltip = portConnected ? Tx.connected.Text : Tx.disconnected.Text,
                                 }))),
                     // tg: Canister.tsx:184
                     new UiNode(UiKind.Section).With(
                         new UiNode(UiKind.LabeledList).With(
-                            new UiNode(UiKind.LabeledItem) { Label = "Cell Charge" }.With(
-                                new UiNode(UiKind.Box) { Text = cellCharge > 0 ? TguiFormat.JsNumber(cellCharge) + "%" : "Missing Cell" }),
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.cell_charge.Text }.With(
+                                new UiNode(UiKind.Box) { Text = cellCharge > 0 ? TguiFormat.JsNumber(cellCharge) + "%" : Tx.missing_cell.Text }),
                             hasHypernobCrystal
-                                ? new UiNode(UiKind.LabeledItem) { Label = "Reaction Suppression" }.With(
+                                ? new UiNode(UiKind.LabeledItem) { Label = Tx.reaction_suppression.Text }.With(
                                     new UiNode(UiKind.Button)
                                     {
                                         Icon = reactionSuppressionEnabled ? "snowflake" : "times",
-                                        Text = reactionSuppressionEnabled ? "Enabled" : "Disabled",
+                                        Text = reactionSuppressionEnabled ? Tx.enabled.Text : Tx.disabled.Text,
                                         Selected = reactionSuppressionEnabled,
                                         OnClick = () => c.Act("reaction_suppression"),
                                     })
@@ -146,22 +147,22 @@ public static class Canister
                     new UiNode(UiKind.Section)
                     {
                         Fill = true,
-                        Title = "Holding Tank",
+                        Title = Tx.holding_tank.Text,
                         Buttons = hasHoldingTank
                             ? new UiNode(UiKind.Button)
                             {
                                 Icon = "eject",
                                 Color = valveOpen ? "danger" : null,
-                                Text = "Eject",
+                                Text = Tx.eject.Text,
                                 OnClick = () => c.Act("eject"),
                             }
                             : null,
                     }.With(
                         hasHoldingTank
                             ? new UiNode(UiKind.LabeledList).With(
-                                new UiNode(UiKind.LabeledItem) { Label = "Label" }.With(
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.label.Text }.With(
                                     new UiNode(UiKind.Box) { Text = holdingTank.Str("name") }),
-                                new UiNode(UiKind.LabeledItem) { Label = "Pressure" }.With(
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.pressure.Text }.With(
                                     new UiNode(UiKind.RoundGauge)
                                     {
                                         Key = "holdingTankPressure",
@@ -179,6 +180,6 @@ public static class Canister
                                         Size = 1.75,
                                     }))
                             : null,
-                        !hasHoldingTank ? new UiNode(UiKind.Box) { Color = "average", Text = "No Holding Tank" } : null))));
+                        !hasHoldingTank ? new UiNode(UiKind.Box) { Color = "average", Text = Tx.no_holding_tank.Text } : null))));
     }
 }

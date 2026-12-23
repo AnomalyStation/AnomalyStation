@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Sleeper;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,10 +15,10 @@ public static class Sleeper
     // tg: Sleeper.jsx:12
     private static readonly (string Label, string Type)[] DamageTypes =
     {
-        ("Brute", "bruteLoss"),
-        ("Burn", "fireLoss"),
-        ("Toxin", "toxLoss"),
-        ("Oxygen", "oxyLoss"),
+        (Tx.brute.Text, "bruteLoss"),
+        (Tx.burn.Text, "fireLoss"),
+        (Tx.toxin.Text, "toxLoss"),
+        (Tx.oxygen.Text, "oxyLoss"),
     };
 
     // tg: Sleeper.jsx:63  the health bar's ranges
@@ -47,19 +48,19 @@ public static class Sleeper
             new UiNode(UiKind.Section)
             {
                 Key = "occupant",
-                Title = occupantName.Length > 0 ? occupantName : "No Occupant",
+                Title = occupantName.Length > 0 ? occupantName : Tx.no_occupant.Text,
                 Buttons = stat.Length > 0 ? new UiNode(UiKind.Box) { Key = "stat", Bold = true, Color = occupant.Str("statstate"), Text = stat } : null,
             }.With(occupied ? OccupantRows(occupant) : Array.Empty<UiNode>()),
             // tg: Sleeper.jsx:99
             new UiNode(UiKind.Section)
             {
                 Key = "medicines",
-                Title = "Medicines",
+                Title = Tx.medicines.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "door",
                     Icon = open ? "door-open" : "door-closed",
-                    Text = open ? "Open" : "Closed",
+                    Text = open ? Tx.open.Text : Tx.closed.Text,
                     OnClick = () => c.Act("door"),
                 },
             }.With(
@@ -103,9 +104,9 @@ public static class Sleeper
                 new UiNode(UiKind.LabeledItem)
                 {
                     Key = "brain",
-                    Label = "Brain",
+                    Label = Tx.brain.Text,
                     Color = occupant.Truthy("brainLoss") ? "bad" : "good",
-                    Text = occupant.Truthy("brainLoss") ? "Abnormal" : "Healthy",
+                    Text = occupant.Truthy("brainLoss") ? Tx.abnormal.Text : Tx.healthy.Text,
                 })),
         };
     }

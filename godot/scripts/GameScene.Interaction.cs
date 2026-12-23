@@ -6,6 +6,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_GameScene_Interaction;
 
 namespace Anomaly.Client;
 
@@ -143,7 +144,7 @@ public partial class GameScene
         _entities.OwnMuzzle = _viewModel.TryMuzzle; // D285: the own bolts start at the gun's muzzle
         _storageWindow = new ContainerWindow();
         windows.AddChild(_storageWindow);
-        _storageWindow.Bind(replica, textures, HudGroup.Storage, "Open container", "storage", _options, SaveOptions);
+        _storageWindow.Bind(replica, textures, HudGroup.Storage, Tx.open_container.Text, "storage", _options, SaveOptions);
         // slice 4B-2: a storage the Tab inventory lists is shown in its right column, never in tg's window
         _storageWindow.Suppress = items => _session != null && (_listedStorage = InventoryRules.ListedStorage(items, _session.Storages.Storages,
             _heldStorage.EmptyTarget(_session.Storages, App.NowSeconds - _actedOn.At < InventoryRules.ActedOnSeconds ? _actedOn.Item : 0))) != 0;
@@ -466,7 +467,7 @@ public partial class GameScene
         if (target.Kind == TargetKind.Entity && _feed.Replica.TryGet(target.Id, out ReplicaEntity e) && !string.IsNullOrEmpty(e.State.Name))
             return e.State.Name;
         if (target.Kind == TargetKind.Ceiling)
-            return Anomaly.Core.DmShim.I18n.T("Ceiling"); // the server names a ceiling only in reach (DV691)
+            return Tx.ceiling.Text; // the server names a ceiling only in reach (DV691)
         return string.Empty;
     }
 
@@ -1759,7 +1760,7 @@ public partial class GameScene
             Vector2 at = HudLayer.ViewCentre(GetViewport());
             if (PlaySession.HoverCarriesZone(_radialTarget, _mouse.CursorMode))
                 _radialTarget = _radialTarget with { Aim = _entities.AimZoneAt(_radialTarget.Id, _radialTarget.IconX, _radialTarget.IconY, _radialTarget.Picture) };
-            OpenPointerMenu(at, _radialTarget.IsSet ? TargetName(_radialTarget) : "Nothing here");
+            OpenPointerMenu(at, _radialTarget.IsSet ? TargetName(_radialTarget) : Tx.nothing_here.Text);
             SyncMouse();
             if (Input.MouseMode == Input.MouseModeEnum.Visible)
                 Input.WarpMouse(at);
@@ -1769,7 +1770,7 @@ public partial class GameScene
         List<ReplicaEntity> pile = PileAt(_radialTarget);
         _radialModel.SetEntries(RadialModel.Build(hints, pile.Count, _radialTarget.Kind == TargetKind.Entity));
         _session.Rehover(); // version 36: fresh hints for what is possible now (OnHints)
-        _radial.Title = _radialTarget.IsSet ? TargetName(_radialTarget) : "Nothing here";
+        _radial.Title = _radialTarget.IsSet ? TargetName(_radialTarget) : Tx.nothing_here.Text;
     }
 
     // The things lying on the tile of the target: entities that are not mobs (a pile), at most ThingsGrid.MaxItems (GameScene.ThingsHere).
@@ -2547,7 +2548,7 @@ public partial class GameScene
                 // third cell; then (thingswheel) a right click on the fourth cell opens its wheel, the pointer aimed up and right
                 At(0.5, () => server.ShotPile(server.ToolboxId, 11));
                 At(0.8, () => AimAtEntity(server.ToolboxId));
-                At(1.8, () => ExecuteChoice(new RadialEntry(RadialKind.ThingsHere, "Things here"), _target));
+                At(1.8, () => ExecuteChoice(new RadialEntry(RadialKind.ThingsHere, Tx.things_here.Text), _target));
                 At(2.2, () => ShotWarpToCell(2));
                 if (scenario == "thingswheel")
                 {
@@ -2639,23 +2640,23 @@ public partial class GameScene
     private static List<RadialEntry> ShotEntries(string scenario)
     {
         RadialEntry Hint(string label, ClickButton button, ClickModifiers modifiers = ClickModifiers.None) => new(RadialKind.Hint, label, button, modifiers);
-        var examine = new RadialEntry(RadialKind.Examine, "Examine", ClickButton.Left, ClickModifiers.Shift);
+        var examine = new RadialEntry(RadialKind.Examine, Tx.examine.Text, ClickButton.Left, ClickModifiers.Shift);
         return scenario switch
         {
-            "radial3" => new() { new(RadialKind.Extra, "Toggle internals"), new(RadialKind.UseInHand, "Use in hand"), examine },
+            "radial3" => new() { new(RadialKind.Extra, Tx.toggle_internals.Text), new(RadialKind.UseInHand, Tx.use_in_hand.Text), examine },
             "radial8" => new()
             {
-                Hint("Open", ClickButton.Right), Hint("Pick up", ClickButton.Left), Hint("Pull", ClickButton.Left, ClickModifiers.Ctrl), examine,
-                new(RadialKind.ThrowAt, "Throw at"), new(RadialKind.SwapHand, "Swap hand"), new(RadialKind.ThingsHere, "Things here"), new(RadialKind.Cancel, "Cancel"),
+                Hint(Tx.open.Text, ClickButton.Right), Hint(Tx.pick_up.Text, ClickButton.Left), Hint(Tx.pull.Text, ClickButton.Left, ClickModifiers.Ctrl), examine,
+                new(RadialKind.ThrowAt, Tx.throw_at.Text), new(RadialKind.SwapHand, Tx.swap_hand.Text), new(RadialKind.ThingsHere, Tx.things_here.Text), new(RadialKind.Cancel, Tx.cancel.Text),
             },
             _ => new()
             {
-                Hint("Help up", ClickButton.Left), Hint("Shove", ClickButton.Right), Hint("Pull", ClickButton.Left, ClickModifiers.Ctrl),
-                Hint("Point at", ClickButton.Middle, ClickModifiers.Shift), Hint("Grab limb", ClickButton.Right, ClickModifiers.Ctrl),
-                Hint("Look closer", ClickButton.Left, ClickModifiers.Ctrl | ClickModifiers.Shift), Hint("Alt use", ClickButton.Left, ClickModifiers.Alt),
-                new(RadialKind.DropOntoSelf, "Strip"), new(RadialKind.Extra, "Offer item"), new(RadialKind.Extra, "Turn over"), new(RadialKind.Extra, "Turn around"),
-                new(RadialKind.DropSelf, "Buckle"), new(RadialKind.Extra, "Climb in"), new(RadialKind.Extra, "Adjust"), new(RadialKind.Extra, "Activate"),
-                new(RadialKind.UseInHand, "Use in hand"), examine, new(RadialKind.ThrowAt, "Throw at"), new(RadialKind.SwapHand, "Swap hand"), new(RadialKind.Cancel, "Cancel"),
+                Hint(Tx.help_up.Text, ClickButton.Left), Hint(Tx.shove.Text, ClickButton.Right), Hint(Tx.pull.Text, ClickButton.Left, ClickModifiers.Ctrl),
+                Hint(Tx.point_at.Text, ClickButton.Middle, ClickModifiers.Shift), Hint(Tx.grab_limb.Text, ClickButton.Right, ClickModifiers.Ctrl),
+                Hint(Tx.look_closer.Text, ClickButton.Left, ClickModifiers.Ctrl | ClickModifiers.Shift), Hint(Tx.alt_use.Text, ClickButton.Left, ClickModifiers.Alt),
+                new(RadialKind.DropOntoSelf, Tx.strip.Text), new(RadialKind.Extra, Tx.offer_item.Text), new(RadialKind.Extra, Tx.turn_over.Text), new(RadialKind.Extra, Tx.turn_around.Text),
+                new(RadialKind.DropSelf, Tx.buckle.Text), new(RadialKind.Extra, Tx.climb_in.Text), new(RadialKind.Extra, Tx.adjust.Text), new(RadialKind.Extra, Tx.activate.Text),
+                new(RadialKind.UseInHand, Tx.use_in_hand.Text), examine, new(RadialKind.ThrowAt, Tx.throw_at.Text), new(RadialKind.SwapHand, Tx.swap_hand.Text), new(RadialKind.Cancel, Tx.cancel.Text),
             },
         };
     }

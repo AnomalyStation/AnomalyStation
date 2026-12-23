@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ProximitySensor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,26 +21,26 @@ public static class ProximitySensor
         // tg: ProximitySensor.jsx:10  <Window width={250} height={185}>
         return c.Window(250, 185, null,
             new UiNode(UiKind.Section).With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Status" }.With(new UiNode(UiKind.Button)
+                new UiNode(UiKind.LabeledItem) { Label = Tx.status.Text }.With(new UiNode(UiKind.Button)
                 {
                     Key = "scanning",
                     Icon = scanning ? "lock" : "unlock",
-                    Text = scanning ? "Armed" : "Not Armed",
+                    Text = scanning ? Tx.armed.Text : Tx.not_armed.Text,
                     Selected = scanning,
                     OnClick = () => c.Act("scanning"),
                 }),
-                new UiNode(UiKind.LabeledItem) { Label = "Detection Range" }.With(new UiNode(UiKind.Stack).With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.detection_range.Text }.With(new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "range-", Icon = "backward", Disabled = scanning, OnClick = () => c.Act("sense", ("range", -1)) }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "range", Text = TguiFormat.JsNumber(sensitivity) }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "range+", Icon = "forward", Disabled = scanning, OnClick = () => c.Act("sense", ("range", 1)) }))))),
             new UiNode(UiKind.Section)
             {
-                Title = "Auto Arm",
+                Title = Tx.auto_arm.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "time",
                     Icon = "clock-o",
-                    Text = timing ? "Stop" : "Start",
+                    Text = timing ? Tx.stop.Text : Tx.start.Text,
                     Selected = timing,
                     Disabled = scanning,
                     OnClick = () => c.Act("time"),

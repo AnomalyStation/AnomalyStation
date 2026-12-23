@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_TguiWindows;
 
 namespace Anomaly.Client.Shared.Tgui;
 
@@ -466,7 +467,7 @@ public static class TguiInterfaces
     public static UiNode Missing(TguiContext c)
     {
         var notice = new UiNode(UiKind.Section) { Fill = true }.With(
-            new UiNode(UiKind.NoticeBox) { Text = "The window \"" + c.Interface + "\" is not ported yet." });
+            new UiNode(UiKind.NoticeBox) { Text = Loc.T(Tx.the_window_is_not_ported_yet, c.Interface) });
         return c.Interface != null && c.Interface.StartsWith("Ntos", StringComparison.Ordinal)
             ? Interfaces.NtosWindow.Render(c, 420, 180, null, notice)
             : c.Window(320, 140, null, notice);

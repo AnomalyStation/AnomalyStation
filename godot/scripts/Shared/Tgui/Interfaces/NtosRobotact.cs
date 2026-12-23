@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosRobotact;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -70,18 +71,18 @@ public static class NtosRobotact
 
         var root = new UiNode(UiKind.Stack) { Key = "root", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Tabs).With(
-                MainTab(1, "Status"), MainTab(2, "Logs"), MainTab(3, "Network"))));
+                MainTab(1, Tx.status.Text), MainTab(2, Tx.logs.Text), MainTab(3, Tx.network.Text))));
 
         if (tabMain == 1)
         {
-            var configuration = new UiNode(UiKind.Section) { Key = "config", Title = "Configuration", Fill = true }.With(new UiNode(UiKind.LabeledList).With(
-                Item("unit", "Unit", null, Slice(borgName, 17)),
-                Item("type", "Type", null, borgType),
-                Item("ai", "AI", null, Slice(masterAI, 17))));
+            var configuration = new UiNode(UiKind.Section) { Key = "config", Title = Tx.configuration.Text, Fill = true }.With(new UiNode(UiKind.LabeledList).With(
+                Item("unit", Tx.unit.Text, null, Slice(borgName, 17)),
+                Item("type", Tx.type.Text, null, borgType),
+                Item("ai", Tx.ai.Text, null, Slice(masterAI, 17))));
 
-            var status = new UiNode(UiKind.Section) { Key = "status", Title = "Status" }.With(
-                new UiNode(UiKind.Box) { Key = "chargelabel", Text = "Charge:" },
-                new UiNode(UiKind.Button) { Key = "alertPower", Text = "Power Alert", Disabled = charge != 0, OnClick = () => c.Act("alertPower") },
+            var status = new UiNode(UiKind.Section) { Key = "status", Title = Tx.status.Text }.With(
+                new UiNode(UiKind.Box) { Key = "chargelabel", Text = Tx.charge.Text },
+                new UiNode(UiKind.Button) { Key = "alertPower", Text = Tx.power_alert.Text, Disabled = charge != 0, OnClick = () => c.Act("alertPower") },
                 new UiNode(UiKind.ProgressBar)
                 {
                     Key = "charge",
@@ -89,7 +90,7 @@ public static class NtosRobotact
                     Ranges = new[] { ("good", 0.5, double.PositiveInfinity), ("average", 0.1, 0.5), ("bad", double.NegativeInfinity, 0.1) },
                     Text = TguiFormat.FormatEnergy(charge),
                 },
-                new UiNode(UiKind.Box) { Key = "integritylabel", Text = "Chassis Integrity:" },
+                new UiNode(UiKind.Box) { Key = "integritylabel", Text = Tx.chassis_integrity.Text },
                 new UiNode(UiKind.ProgressBar)
                 {
                     Key = "integrity",
@@ -98,7 +99,7 @@ public static class NtosRobotact
                     MaxValue = 100,
                     Ranges = new[] { ("bad", double.NegativeInfinity, 25.0), ("average", 25.0, 75.0), ("good", 75.0, double.PositiveInfinity) },
                 });
-            var lamp = new UiNode(UiKind.Section) { Key = "lamp", Title = "Lamp Power" }.With(
+            var lamp = new UiNode(UiKind.Section) { Key = "lamp", Title = Tx.lamp_power.Text }.With(
                 new UiNode(UiKind.Slider)
                 {
                     Key = "lampIntensity",
@@ -109,45 +110,45 @@ public static class NtosRobotact
                     MinValue = 1,
                     OnChange = value => c.Act("lampIntensity", ("ref", value)),
                 },
-                new UiNode(UiKind.Box) { Key = "usage", Text = "Lamp power usage: " + TguiFormat.FormatPower(lampIntensity * lampConsumption) });
+                new UiNode(UiKind.Box) { Key = "usage", Text = Loc.T(Tx.lamp_power_usage, TguiFormat.FormatPower(lampIntensity * lampConsumption)) });
 
             var right = new UiNode(UiKind.Fragment).With(
                 new UiNode(UiKind.Section) { Key = "subtabs" }.With(new UiNode(UiKind.Tabs) { Fluid = true }.With(
-                    SubTab(1, "Actions"), SubTab(2, "Upgrades"), SubTab(3, "Diagnostics"))));
+                    SubTab(1, Tx.actions.Text), SubTab(2, Tx.upgrades.Text), SubTab(3, Tx.diagnostics.Text))));
             if (tabSub == 1)
             {
                 var actions = new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Key = "cover", Label = "Maintenance Cover" }.With(c.ButtonConfirm("coverunlock", new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Key = "cover", Label = Tx.maintenance_cover.Text }.With(c.ButtonConfirm("coverunlock", new UiNode(UiKind.Button)
                     {
-                        Text = "Unlock",
+                        Text = Tx.unlock.Text,
                         Disabled = cover == "UNLOCKED",
                         OnClick = () => c.Act("coverunlock"),
                     })),
-                    new UiNode(UiKind.LabeledItem) { Key = "sensors", Label = "Sensor Overlay" }.With(new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Key = "sensors", Label = Tx.sensor_overlay.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "sensors",
                         Text = sensors,
                         OnClick = () => c.Act("toggleSensors"),
                     }),
-                    new UiNode(UiKind.LabeledItem) { Key = "photos", Label = "Stored Photos (" + TguiFormat.JsNumber(printerPictures) + ")" }.With(
-                        new UiNode(UiKind.Button) { Key = "view", Text = "View", Disabled = printerPictures == 0, OnClick = () => c.Act("viewImage") },
-                        new UiNode(UiKind.Button) { Key = "print", Text = "Print", Disabled = printerPictures == 0, OnClick = () => c.Act("printImage") }),
-                    new UiNode(UiKind.LabeledItem) { Key = "toner", Label = "Printer Toner" }.With(new UiNode(UiKind.ProgressBar)
+                    new UiNode(UiKind.LabeledItem) { Key = "photos", Label = Loc.T(Tx.stored_photos, TguiFormat.JsNumber(printerPictures)) }.With(
+                        new UiNode(UiKind.Button) { Key = "view", Text = Tx.view.Text, Disabled = printerPictures == 0, OnClick = () => c.Act("viewImage") },
+                        new UiNode(UiKind.Button) { Key = "print", Text = Tx.print.Text, Disabled = printerPictures == 0, OnClick = () => c.Act("printImage") }),
+                    new UiNode(UiKind.LabeledItem) { Key = "toner", Label = Tx.printer_toner.Text }.With(new UiNode(UiKind.ProgressBar)
                     {
                         Key = "toner",
                         Value = printerTonerMax > 0 ? printerToner / printerTonerMax : 0,
                     }));
                 if (thrustersInstalled)
-                    actions.With(new UiNode(UiKind.LabeledItem) { Key = "thrusters", Label = "Toggle Thrusters" }.With(new UiNode(UiKind.Button)
+                    actions.With(new UiNode(UiKind.LabeledItem) { Key = "thrusters", Label = Tx.toggle_thrusters.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "thrusters",
                         Text = thrustersStatus,
                         OnClick = () => c.Act("toggleThrusters"),
                     }));
                 if (selfDestructAble)
-                    actions.With(new UiNode(UiKind.LabeledItem) { Key = "selfdestruct", Label = "Self Destruct" }.With(c.ButtonConfirm("selfDestruct", new UiNode(UiKind.Button)
+                    actions.With(new UiNode(UiKind.LabeledItem) { Key = "selfdestruct", Label = Tx.self_destruct.Text }.With(c.ButtonConfirm("selfDestruct", new UiNode(UiKind.Button)
                     {
-                        Text = "ACTIVATE",
+                        Text = Tx.activate.Text,
                         Color = "red",
                         OnClick = () => c.Act("selfDestruct"),
                     })));
@@ -158,12 +159,12 @@ public static class NtosRobotact
                     borgUpgrades.Select((upgrade, i) => new UiNode(UiKind.Box) { Key = "upgrade" + i, Text = upgrade.AsStr() }).ToArray()));
             if (tabSub == 3)
                 right.With(new UiNode(UiKind.Section) { Key = "diagnostics" }.With(new UiNode(UiKind.LabeledList).With(
-                    Item("ai", "AI Connection", wireAI == "FAULT" ? "red" : wireAI == "READY" ? "yellow" : "green", wireAI),
+                    Item("ai", Tx.ai_connection.Text, wireAI == "FAULT" ? "red" : wireAI == "READY" ? "yellow" : "green", wireAI),
                     Item("law", "LawSync", wireLaw == "FAULT" ? "red" : "green", wireLaw),
-                    Item("camera", "Camera", wireCamera == "FAULT" ? "red" : wireCamera == "DISABLED" ? "yellow" : "green", wireCamera),
-                    Item("module", "Module Controller", wireModule == "FAULT" ? "red" : "green", wireModule),
-                    Item("motor", "Motor Controller", locomotion == "FAULT" ? "red" : locomotion == "DISABLED" ? "yellow" : "green", locomotion),
-                    Item("cover", "Maintenance Cover", cover == "UNLOCKED" ? "red" : "green", cover))));
+                    Item("camera", Tx.camera.Text, wireCamera == "FAULT" ? "red" : wireCamera == "DISABLED" ? "yellow" : "green", wireCamera),
+                    Item("module", Tx.module_controller.Text, wireModule == "FAULT" ? "red" : "green", wireModule),
+                    Item("motor", Tx.motor_controller.Text, locomotion == "FAULT" ? "red" : locomotion == "DISABLED" ? "yellow" : "green", locomotion),
+                    Item("cover", Tx.maintenance_cover.Text, cover == "UNLOCKED" ? "red" : "green", cover))));
 
             root.With(new UiNode(UiKind.StackItem) { Key = "status" }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "left", Width = "30%" }.With(configuration),
@@ -173,11 +174,11 @@ public static class NtosRobotact
             root.With(new UiNode(UiKind.StackItem) { Key = "laws", Height = 21 }.With(new UiNode(UiKind.Section)
             {
                 Key = "laws",
-                Title = "Laws",
+                Title = Tx.laws.Text,
                 Fill = true,
                 Scrollable = true,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "lawstate", Text = "State Laws", OnClick = () => c.Act("lawstate") },
+                    new UiNode(UiKind.Button) { Key = "lawstate", Text = Tx.state_laws.Text, OnClick = () => c.Act("lawstate") },
                     new UiNode(UiKind.Button) { Key = "lawchannel", Icon = "volume-off", OnClick = () => c.Act("lawchannel") }),
             }.With(laws.Select((law, i) => new UiNode(UiKind.Box) { Key = "law" + i, Text = law.AsStr() }).ToArray())));
         }
@@ -196,12 +197,12 @@ public static class NtosRobotact
         if (tabMain == 3)
         {
             var network = new UiNode(UiKind.StackItem) { Key = "network", Height = 40 }.With(
-                new UiNode(UiKind.Section) { Key = "master", Title = masterAiConnected ? masterAI : "NOT CONFIGURED", TextAlign = "center" }.With(
-                    new UiNode(UiKind.LabeledList).With(new UiNode(UiKind.LabeledItem) { Key = "status", Label = "Status" }.With(new UiNode(UiKind.Box)
+                new UiNode(UiKind.Section) { Key = "master", Title = masterAiConnected ? masterAI : Tx.not_configured.Text, TextAlign = "center" }.With(
+                    new UiNode(UiKind.LabeledList).With(new UiNode(UiKind.LabeledItem) { Key = "status", Label = Tx.status.Text }.With(new UiNode(UiKind.Box)
                     {
                         Key = "value",
                         Color = masterAiOnline ? "good" : "bad",
-                        Text = !masterAiConnected ? "No Conection" : masterAiOnline ? "Online" : "Unresponsive",
+                        Text = !masterAiConnected ? Tx.no_conection.Text : masterAiOnline ? Tx.online.Text : Tx.unresponsive.Text,
                     }))));
 
             var groups = new UiNode(UiKind.Stack) { Key = "groups", Vertical = true };
@@ -220,20 +221,20 @@ public static class NtosRobotact
                     double borgCharge = hasCharge ? chargeValue.Number : 0;
                     row.With(new UiNode(UiKind.StackItem) { Key = "borg" + borgIndex++, Width = "24.25%" }.With(
                         new UiNode(UiKind.Section) { Key = cyborg.Str("ref"), Title = Slice(cyborg.Str("otherBorgName"), 20) }.With(new UiNode(UiKind.LabeledList).With(
-                            Item("status", "Status", notResponding ? "bad" : lockedDown ? "average" : "good",
-                                notResponding ? "Not Responding" : lockedDown ? "Locked Down" : cyborg.Truthy("shell_discon") ? "Nominal/Disconnected" : "Nominal"),
-                            Item("condition", "Condition", integ <= 25 ? "bad" : integ <= 75 ? "average" : "good",
-                                integ == 0 ? "Hard Fault" : integ <= 25 ? "Functionality Disrupted" : integ <= 75 ? "Functionality Impaired" : "Operational"),
-                            Item("charge", "Charge", borgCharge <= 30 ? "bad" : borgCharge <= 70 ? "average" : "good",
-                                hasCharge ? TguiFormat.JsNumber(borgCharge) + "%" : "No Cell"),
-                            Item("model", "Model", null, cyborg.Str("module"))))));
+                            Item("status", Tx.status.Text, notResponding ? "bad" : lockedDown ? "average" : "good",
+                                notResponding ? Tx.not_responding.Text : lockedDown ? Tx.locked_down.Text : cyborg.Truthy("shell_discon") ? Tx.nominal_disconnected.Text : Tx.nominal.Text),
+                            Item("condition", Tx.condition.Text, integ <= 25 ? "bad" : integ <= 75 ? "average" : "good",
+                                integ == 0 ? Tx.hard_fault.Text : integ <= 25 ? Tx.functionality_disrupted.Text : integ <= 75 ? Tx.functionality_impaired.Text : Tx.operational.Text),
+                            Item("charge", Tx.charge_2.Text, borgCharge <= 30 ? "bad" : borgCharge <= 70 ? "average" : "good",
+                                hasCharge ? TguiFormat.JsNumber(borgCharge) + "%" : Tx.no_cell.Text),
+                            Item("model", Tx.model.Text, null, cyborg.Str("module"))))));
                 }
                 groups.With(new UiNode(UiKind.StackItem) { Key = "group" + groupIndex++ }.With(row, new UiNode(UiKind.Divider) { Key = "divider" }));
             }
             network.With(groups);
             if (cyborgGroups.Count == 0)
                 network.With(new UiNode(UiKind.NoticeBox) { Key = "unavailable", TextAlign = "center" }.With(
-                    new UiNode(UiKind.Box) { Key = "text", FontSize = "2em", Text = "CONNECTION UNAVAILABLE -- NETWORK STATUS UNKNOWN" }));
+                    new UiNode(UiKind.Box) { Key = "text", FontSize = "2em", Text = Tx.connection_unavailable_network_status_un.Text }));
             root.With(network);
         }
 

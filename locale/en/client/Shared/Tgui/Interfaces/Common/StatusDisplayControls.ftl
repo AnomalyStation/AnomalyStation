@@ -1,0 +1,10 @@
+off = Off
+shuttle-eta-off = Shuttle ETA / Off
+graphics = Graphics
+logo = Logo
+security-alert-level = Security Alert Level
+lockdown = Lockdown
+biohazard = Biohazard
+radiation = Radiation
+message = Message
+send = Send

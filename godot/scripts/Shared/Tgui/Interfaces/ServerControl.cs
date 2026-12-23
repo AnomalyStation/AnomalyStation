@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ServerControl;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class ServerControl
                 Key = "disconnected",
                 Color = "danger",
                 TextAlign = "center",
-                Text = "Not connected to a Server. Please sync one using a multitool.",
+                Text = Tx.not_connected_to_a_server_please_sync.Text,
             });
         }
 
@@ -32,11 +33,11 @@ public static class ServerControl
         var content = new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true };
 
         if (servers == null || servers.IsNull)
-            content.With(new UiNode(UiKind.NoticeBox) { Key = "noServers", Color = "info", Text = "No servers found." });
+            content.With(new UiNode(UiKind.NoticeBox) { Key = "noServers", Color = "info", Text = Tx.no_servers_found.Text });
         else
         {
             var table = new UiNode(UiKind.Table) { Key = "servers", TextAlign = "center" }.With(
-                new UiNode(UiKind.TableRow) { Key = "head" }.With(new UiNode(UiKind.TableCell) { Bold = true, Text = "Research Servers" }));
+                new UiNode(UiKind.TableRow) { Key = "head" }.With(new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.research_servers.Text }));
             foreach (UiValue server in servers.Items)
             {
                 bool disabled = server.Truthy("server_disabled");
@@ -48,7 +49,7 @@ public static class ServerControl
                         Key = "lockdown",
                         Tooltip = server.Str("server_details"),
                         Color = disabled ? "bad" : "good",
-                        Text = disabled ? "Offline" : "Online",
+                        Text = disabled ? Tx.offline.Text : Tx.online.Text,
                         Fluid = true,
                         TextAlign = "center",
                         OnClick = () => c.Act("lockdown_server", ("selected_server", @ref)),
@@ -58,22 +59,22 @@ public static class ServerControl
         }
 
         if (consoles == null || consoles.IsNull)
-            content.With(new UiNode(UiKind.NoticeBox) { Key = "noConsoles", Color = "info", Text = "No consoles found." });
+            content.With(new UiNode(UiKind.NoticeBox) { Key = "noConsoles", Color = "info", Text = Tx.no_consoles_found.Text });
         else
         {
             var table = new UiNode(UiKind.Table) { Key = "consoles", TextAlign = "center" }.With(
-                new UiNode(UiKind.TableRow) { Key = "head" }.With(new UiNode(UiKind.TableCell) { Bold = true, Text = "Research Consoles" }));
+                new UiNode(UiKind.TableRow) { Key = "head" }.With(new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.research_consoles.Text }));
             foreach (UiValue console in consoles.Items)
             {
                 bool locked = console.Truthy("console_locked");
                 string @ref = console.Str("console_ref");
                 table.With(new UiNode(UiKind.TableRow) { Key = "console:" + @ref, Candystripe = true }.With(
-                    new UiNode(UiKind.TableCell) { Key = "name", Text = " " + console.Str("console_name") + " - Location: " + console.Str("console_location") + " " },
+                    new UiNode(UiKind.TableCell) { Key = "name", Text = Loc.T(Tx.location, console.Str("console_name"), console.Str("console_location")) },
                     new UiNode(UiKind.TableCell) { Key = "lock" }.With(new UiNode(UiKind.Button)
                     {
                         Key = "lockConsole",
                         Color = locked ? "bad" : "good",
-                        Text = locked ? "LOCKED" : "UNLOCKED",
+                        Text = locked ? Tx.locked.Text : Tx.unlocked.Text,
                         Fluid = true,
                         TextAlign = "center",
                         OnClick = () => c.Act("lock_console", ("selected_console", @ref)),
@@ -82,17 +83,17 @@ public static class ServerControl
             content.With(new UiNode(UiKind.Section) { Key = "consoleSection", Align = "right" }.With(table));
         }
 
-        var history = new UiNode(UiKind.Collapsible) { Key = "history", Title = "Research History" };
+        var history = new UiNode(UiKind.Collapsible) { Key = "history", Title = Tx.research_history.Text };
         if (logs.Count == 0)
-            history.With(new UiNode(UiKind.NoticeBox) { Key = "noHistory", Color = "info", Text = "No history found." });
+            history.With(new UiNode(UiKind.NoticeBox) { Key = "noHistory", Color = "info", Text = Tx.no_history_found.Text });
         else
         {
             var table = new UiNode(UiKind.Table) { Key = "logs" }.With(
                 new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "Research Name" },
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "Cost" },
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "Researcher Name" },
-                    new UiNode(UiKind.TableCell) { Bold = true, Text = "Console Location" }));
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.research_name.Text },
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.cost.Text },
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.researcher_name.Text },
+                    new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.console_location.Text }));
             int index = 0;
             foreach (UiValue log in logs)
             {

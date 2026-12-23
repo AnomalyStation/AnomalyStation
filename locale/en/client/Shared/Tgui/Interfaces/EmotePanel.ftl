@@ -1,0 +1,14 @@
+filters = Filters
+visible = Visible
+audible = Audible
+sound = Sound
+hands = Hands
+params = Params
+search-all-emotes = Search all emotes...
+search-results-of = Search results of "{ $a1 }"
+all-emotes = All Emotes
+show-names = Show Names
+show-keys = Show Keys
+show-icons = Show Icons
+use-params = Use Params
+preview-sound = Preview Sound

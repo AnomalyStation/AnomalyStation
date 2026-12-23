@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_TguiContext;
 
 namespace Anomaly.Client.Shared.Tgui;
 
@@ -169,7 +170,7 @@ public sealed class TguiContext
         button.Key ??= key;
         if (clickedOnce)
         {
-            button.Text = "Confirm?";
+            button.Text = Tx.confirm.Text;
             button.Color = "bad";
             button.Icon = null;
             button.OnClick = () =>

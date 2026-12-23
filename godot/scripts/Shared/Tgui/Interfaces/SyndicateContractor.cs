@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SyndicateContractor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,32 +17,32 @@ public static class SyndicateContractor
     // tg: SyndicateContractor.tsx:51
     private static readonly string[] InfoEntries =
     [
-        "SyndTract v2.0",
+        Tx.syndtract_v2_0.Text,
         "",
-        "We've identified potentional high-value targets that are",
-        "currently assigned to your mission area. They are believed",
-        "to hold valuable information which could be of immediate",
-        "importance to our organisation.",
+        Tx.weve_identified_potentional_high_value_t.Text,
+        Tx.currently_assigned_to_your_mission_area.Text,
+        Tx.to_hold_valuable_information_which_could.Text,
+        Tx.importance_to_our_organisation.Text,
         "",
-        "Listed below are all of the contracts available to you. You",
-        "are to bring the specified target to the designated",
-        "drop-off, and contact us via this uplink. We will send",
-        "a specialised extraction unit to put the body into.",
+        Tx.listed_below_are_all_of_the_contracts.Text,
+        Tx.are_to_bring_the_specified_target_to.Text,
+        Tx.drop_off_and_contact_us_via_this.Text,
+        Tx.a_specialised_extraction_unit_to_put_the.Text,
         "",
-        "We want targets alive - but we will sometimes pay slight",
-        "amounts if they're not, you just won't receive the shown",
-        "bonus. You can redeem your payment through this uplink in",
-        "the form of raw telecrystals, which can be put into your",
-        "regular Syndicate uplink to purchase whatever you may need.",
-        "We provide you with these crystals the moment you send the",
-        "target up to us, which can be collected at anytime through",
-        "this system.",
+        Tx.we_want_targets_alive_but_we_will.Text,
+        Tx.amounts_if_theyre_not_you_just_wont.Text,
+        Tx.bonus_you_can_redeem_your_payment_throug.Text,
+        Tx.the_form_of_raw_telecrystals_which_can.Text,
+        Tx.regular_syndicate_uplink_to_purchase_wha.Text,
+        Tx.we_provide_you_with_these_crystals_the.Text,
+        Tx.target_up_to_us_which_can_be.Text,
+        Tx.this_system.Text,
         "",
-        "Targets extracted will be ransomed back to the station once",
-        "their use to us is fulfilled, with us providing you a small",
-        "percentage cut. You may want to be mindful of them",
-        "identifying you when they come back. We provide you with",
-        "a standard contractor loadout, which will help cover your",
+        Tx.targets_extracted_will_be_ransomed_back.Text,
+        Tx.their_use_to_us_is_fulfilled_with.Text,
+        Tx.percentage_cut_you_may_want_to_be.Text,
+        Tx.identifying_you_when_they_come_back_we.Text,
+        Tx.a_standard_contractor_loadout_which_will.Text,
         "identity.",
     ];
 
@@ -69,26 +70,26 @@ public static class SyndicateContractor
         }
         string[] terminalMessages =
         [
-            "Recording biometric data...",
-            "Analyzing embedded syndicate info...",
-            "STATUS CONFIRMED",
-            "Contacting syndicate database...",
-            "Awaiting response...",
-            "Awaiting response...",
-            "Awaiting response...",
-            "Awaiting response...",
-            "Awaiting response...",
-            "Awaiting response...",
-            "Response received, ack 4851234...",
+            Tx.recording_biometric_data.Text,
+            Tx.analyzing_embedded_syndicate_info.Text,
+            Tx.status_confirmed.Text,
+            Tx.contacting_syndicate_database.Text,
+            Tx.awaiting_response.Text,
+            Tx.awaiting_response.Text,
+            Tx.awaiting_response.Text,
+            Tx.awaiting_response.Text,
+            Tx.awaiting_response.Text,
+            Tx.awaiting_response.Text,
+            Tx.response_received_ack_4851234.Text,
             "CONFIRM ACC " + account.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            "Setting up private accounts...",
-            "CONTRACTOR ACCOUNT CREATED",
-            "Searching for available contracts...",
-            "Searching for available contracts...",
-            "Searching for available contracts...",
-            "Searching for available contracts...",
-            "CONTRACTS FOUND",
-            "WELCOME, AGENT",
+            Tx.setting_up_private_accounts.Text,
+            Tx.contractor_account_created.Text,
+            Tx.searching_for_available_contracts.Text,
+            Tx.searching_for_available_contracts.Text,
+            Tx.searching_for_available_contracts.Text,
+            Tx.searching_for_available_contracts.Text,
+            Tx.contracts_found.Text,
+            Tx.welcome_agent.Text,
         ];
 
         // tg: SyndicateContractor.tsx:116  errorPane
@@ -97,13 +98,13 @@ public static class SyndicateContractor
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Icon = "exclamation-triangle", Size = 4 }),
                 new UiNode(UiKind.StackItem) { Grow = 1, TextAlign = "center" }.With(
                     new UiNode(UiKind.Box) { Width = "260px", TextAlign = "left", Text = error, Wrap = true },
-                    new UiNode(UiKind.Button) { Key = "dismiss", Text = "Dismiss", OnClick = () => c.Act("PRG_clear_error") })));
+                    new UiNode(UiKind.Button) { Key = "dismiss", Text = Tx.dismiss.Text, OnClick = () => c.Act("PRG_clear_error") })));
 
         if (!logged_in)
         {
             var section = new UiNode(UiKind.Section) { Key = "register" }.With(
                 new UiNode(UiKind.Box) { TextAlign = "center" }.With(
-                    new UiNode(UiKind.Button) { Key = "login", Color = "transparent", Text = "REGISTER USER", OnClick = () => c.Act("PRG_login") }));
+                    new UiNode(UiKind.Button) { Key = "login", Color = "transparent", Text = Tx.register_user.Text, OnClick = () => c.Act("PRG_login") }));
             if (!string.IsNullOrEmpty(error))
                 section.With(new UiNode(UiKind.NoticeBox) { Text = error });
             return section;
@@ -126,7 +127,7 @@ public static class SyndicateContractor
                     Fluid = true,
                     Color = "transparent",
                     TextAlign = "center",
-                    Text = "CONTINUE",
+                    Text = Tx.@continue.Text,
                     OnClick = () => c.Act("PRG_toggle_info"),
                 });
         }
@@ -145,20 +146,20 @@ public static class SyndicateContractor
         return new UiNode(UiKind.Section)
         {
             Key = "status",
-            Title = "Contractor Status",
-            Buttons = new UiNode(UiKind.Button) { Key = "info-again", Color = "transparent", Text = "View Information Again", OnClick = () => c.Act("PRG_toggle_info") },
+            Title = Tx.contractor_status.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "info-again", Color = "transparent", Text = Tx.view_information_again.Text, OnClick = () => c.Act("PRG_toggle_info") },
         }.With(new UiNode(UiKind.Stack).With(
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.LabeledList).With(
                 new UiNode(UiKind.LabeledItem)
                 {
-                    Label = "TC Available",
+                    Label = Tx.tc_available.Text,
                     Text = Fmt(redeemable_tc),
-                    Buttons = new UiNode(UiKind.Button) { Key = "claim", Text = "Claim", Disabled = redeemable_tc <= 0, OnClick = () => c.Act("PRG_redeem_TC") },
+                    Buttons = new UiNode(UiKind.Button) { Key = "claim", Text = Tx.claim.Text, Disabled = redeemable_tc <= 0, OnClick = () => c.Act("PRG_redeem_TC") },
                 },
-                new UiNode(UiKind.LabeledItem) { Label = "TC Earned", Text = Fmt(data.Num("earned_tc")) })),
+                new UiNode(UiKind.LabeledItem) { Label = Tx.tc_earned.Text, Text = Fmt(data.Num("earned_tc")) })),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Contracts Completed", Text = Fmt(data.Num("contracts_completed")) },
-                new UiNode(UiKind.LabeledItem) { Label = "Current Status", Text = "ACTIVE" }))));
+                new UiNode(UiKind.LabeledItem) { Label = Tx.contracts_completed.Text, Text = Fmt(data.Num("contracts_completed")) },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.current_status.Text, Text = Tx.active.Text }))));
     }
 
     // tg: SyndicateContractor.tsx:225
@@ -170,11 +171,11 @@ public static class SyndicateContractor
         var list = new UiNode(UiKind.Section)
         {
             Key = "contracts",
-            Title = "Available Contracts",
+            Title = Tx.available_contracts.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "extraction",
-                Text = "Call Extraction",
+                Text = Tx.call_extraction.Text,
                 Disabled = !ongoing_contract || extraction_enroute,
                 OnClick = () => c.Act("PRG_call_extraction"),
             },
@@ -192,26 +193,26 @@ public static class SyndicateContractor
             list.With(new UiNode(UiKind.Section)
             {
                 Key = "contract:" + Fmt(id),
-                Title = !string.IsNullOrEmpty(target) ? $"{target} ({contract.Str("target_rank")})" : "Invalid Target",
+                Title = !string.IsNullOrEmpty(target) ? $"{target} ({contract.Str("target_rank")})" : Tx.invalid_target.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Box) { Bold = true, Text = $"{Fmt(contract.Num("payout"))} (+{Fmt(contract.Num("payout_bonus"))}) TC" },
+                    new UiNode(UiKind.Box) { Bold = true, Text = Loc.T(Tx.tc, Fmt(contract.Num("payout")), Fmt(contract.Num("payout_bonus"))) },
                     new UiNode(UiKind.Button)
                     {
                         Key = "contract-button:" + Fmt(id),
                         Disabled = contract.Truthy("extraction_enroute"),
                         Color = active ? "bad" : null,
-                        Text = active ? "Abort" : "Accept",
+                        Text = active ? Tx.abort.Text : Tx.accept.Text,
                         OnClick = () => c.Act(active ? "PRG_contract_abort" : "PRG_contract-accept", ("contract_id", id)),
                     }),
             }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Box) { Text = contract.Str("message"), Wrap = true }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Stack) { Vertical = true }.With(
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Bold = true, Text = "Dropoff Location:" }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Bold = true, Text = Tx.dropoff_location.Text }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = contract.Str("dropoff") }))))));
         }
         return new UiNode(UiKind.Fragment).With(
             list,
-            new UiNode(UiKind.Section) { Key = "locator", Title = "Dropoff Locator", TextAlign = "center", Opacity = ongoing_contract ? 1 : 0 }.With(
+            new UiNode(UiKind.Section) { Key = "locator", Title = Tx.dropoff_locator.Text, TextAlign = "center", Opacity = ongoing_contract ? 1 : 0 }.With(
                 new UiNode(UiKind.Box) { Bold = true, Text = data.Str("dropoff_direction") }));
     }
 

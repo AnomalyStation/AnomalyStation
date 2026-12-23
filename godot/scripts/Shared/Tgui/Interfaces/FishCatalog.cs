@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_FishCatalog;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -47,7 +48,7 @@ public static class FishCatalog
                         Key = "detailsSection",
                         Fill = true,
                         Scrollable = true,
-                        Title = currentFish != null ? TguiFormat.Capitalize(currentFish.Str("name")) : $"{sponsored_by} Fish Index",
+                        Title = currentFish != null ? TguiFormat.Capitalize(currentFish.Str("name")) : Loc.T(Tx.fish_index, sponsored_by),
                     }.With(currentFish != null ? Details(currentFish) : null))));
     }
 
@@ -60,21 +61,21 @@ public static class FishCatalog
         // className={classes(['fish32x32', currentFish.icon])}
         string icon = fish.Str("icon");
         return new UiNode(UiKind.LabeledList) { Key = "info" }.With(
-            new UiNode(UiKind.LabeledItem) { Label = "Description", Text = fish.Str("desc"), Wrap = true },
-            new UiNode(UiKind.LabeledItem) { Label = "Water type", Text = fish.Str("fluid") },
-            new UiNode(UiKind.LabeledItem) { Label = "Temperature", Text = $"{TguiFormat.JsNumber(fish.Num("temp_min"))} to {TguiFormat.JsNumber(fish.Num("temp_max"))}" },
-            new UiNode(UiKind.LabeledItem) { Label = "Feeding", Text = fish.Str("feed") },
-            new UiNode(UiKind.LabeledItem) { Label = "Acquisition", Text = fish.Str("source") },
-            new UiNode(UiKind.LabeledItem) { Label = "Average size", Text = $"{TguiFormat.JsNumber(fish.Num("size"))} cm" },
-            new UiNode(UiKind.LabeledItem) { Label = "Average weight", Text = $"{TguiFormat.JsNumber(fish.Num("weight"))} kiloclam" },
-            new UiNode(UiKind.LabeledItem) { Label = "Aquarium Beauty Score", Text = fish.Str("beauty") },
-            new UiNode(UiKind.LabeledItem) { Label = "Fishing and Aquarium tips" }.With(
+            new UiNode(UiKind.LabeledItem) { Label = Tx.description.Text, Text = fish.Str("desc"), Wrap = true },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.water_type.Text, Text = fish.Str("fluid") },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.temperature.Text, Text = Loc.T(Tx.to, TguiFormat.JsNumber(fish.Num("temp_min")), TguiFormat.JsNumber(fish.Num("temp_max"))) },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.feeding.Text, Text = fish.Str("feed") },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.acquisition.Text, Text = fish.Str("source") },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.average_size.Text, Text = Loc.T(Tx.cm, TguiFormat.JsNumber(fish.Num("size"))) },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.average_weight.Text, Text = Loc.T(Tx.kiloclam, TguiFormat.JsNumber(fish.Num("weight"))) },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.aquarium_beauty_score.Text, Text = fish.Str("beauty") },
+            new UiNode(UiKind.LabeledItem) { Label = Tx.fishing_and_aquarium_tips.Text }.With(
                 new UiNode(UiKind.LabeledList) { Key = "tips" }.With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Fishing locations", Text = tips.Str("spots"), Wrap = true },
-                    new UiNode(UiKind.LabeledItem) { Label = "Favourite bait", Text = tips.Str("favorite_bait"), Wrap = true },
-                    new UiNode(UiKind.LabeledItem) { Label = "Disliked bait", Text = tips.Str("disliked_bait"), Wrap = true },
-                    new UiNode(UiKind.LabeledItem) { Label = "Behavior", Text = traits, Wrap = true })),
-            new UiNode(UiKind.LabeledItem) { Label = "Illustration" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.fishing_locations.Text, Text = tips.Str("spots"), Wrap = true },
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.favourite_bait.Text, Text = tips.Str("favorite_bait"), Wrap = true },
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.disliked_bait.Text, Text = tips.Str("disliked_bait"), Wrap = true },
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.behavior.Text, Text = traits, Wrap = true })),
+            new UiNode(UiKind.LabeledItem) { Label = Tx.illustration.Text }.With(
                 new UiNode(UiKind.Box) { Key = "illustration", DmIcon = TguiSpritesheets.Fish32, DmIconState = icon, Width = "32px", Height = "32px" }));
     }
 }

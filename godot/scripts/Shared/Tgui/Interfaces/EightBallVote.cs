@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_EightBallVote;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,9 +19,9 @@ public static class EightBallVote
         // tg: EightBallVote.tsx:32  const idealHeight = shaking ? 265 : 70;
         return c.Window(300, shaking ? 265 : 70, null,
             !shaking
-                ? new UiNode(UiKind.NoticeBox) { Color = "red", TextAlign = "center", Text = "No question is currently being asked." }
+                ? new UiNode(UiKind.NoticeBox) { Color = "red", TextAlign = "center", Text = Tx.no_question_is_currently_being_asked.Text }
                 : new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.NoticeBox) { Color = "green", TextAlign = "center", Text = "A question is currently being asked!" },
+                    new UiNode(UiKind.NoticeBox) { Color = "green", TextAlign = "center", Text = Tx.a_question_is_currently_being_asked.Text },
                     Question(c)));
     }
 

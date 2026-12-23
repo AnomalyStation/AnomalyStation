@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Filterrific;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -35,7 +36,7 @@ public static class Filterrific
     {
         UiValue d = c.Data;
         UiValue info = d.Field("filter_info");
-        string target = d.Str("target_name", "Unknown Object");
+        string target = d.Str("target_name", Tx.unknown_object.Text);
         IReadOnlyList<UiValue> filters = d.Arr("target_filter_data");
         string massPath = c.UseState("massPath", "");
         bool mass = c.UseState("mass", false);
@@ -44,27 +45,27 @@ public static class Filterrific
         foreach (UiValue entry in filters)
             list.Add(FilterEntry(c, info, entry));
         if (list.Count == 0)
-            list.Add(new UiNode(UiKind.Box) { Key = "none", Text = "No filters" });
+            list.Add(new UiNode(UiKind.Box) { Key = "none", Text = Tx.no_filters.Text });
 
         var addTypes = (info?.Fields ?? Array.Empty<KeyValuePair<string, UiValue>>()).Select(f => f.Key).ToList();
         var header = new UiNode(UiKind.Stack) { Align = "center" }.With(
             new UiNode(UiKind.StackItem) { Key = "target", Grow = 1 }.With(new UiNode(UiKind.Button) { Key = "target-button", Fluid = true, Color = "transparent", Text = target, OnDoubleClick = () => c.SetState("mass", true) }),
             new UiNode(UiKind.StackItem) { Key = "add" }.With(new UiNode(UiKind.Dropdown)
             {
-                Key = "add-dropdown", Icon = "plus", Tooltip = "Add Filter", Options = addTypes, TextValue = "Add Filter",
+                Key = "add-dropdown", Icon = "plus", Tooltip = Tx.add_filter.Text, Options = addTypes, TextValue = Tx.add_filter.Text,
                 OnSelected = type => c.Act("add_filter", ("name", "default"), ("priority", 10), ("type", type)),
             }));
 
-        var body = new List<UiNode> { new UiNode(UiKind.NoticeBox) { Key = "warning", Text = "DO NOT MESS WITH EXISTING FILTERS IF YOU DO NOT KNOW THE CONSEQUENCES. YOU HAVE BEEN WARNED." }, header };
+        var body = new List<UiNode> { new UiNode(UiKind.NoticeBox) { Key = "warning", Text = Tx.do_not_mess_with_existing_filters_if.Text }, header };
         if (mass)
             body.Add(new UiNode(UiKind.Stack) { Key = "mass", Align = "center" }.With(
-                new UiNode(UiKind.StackItem) { Key = "mass-label", Text = "MASS EDIT:" },
+                new UiNode(UiKind.StackItem) { Key = "mass-label", Text = Tx.mass_edit.Text },
                 new UiNode(UiKind.StackItem) { Key = "mass-path" }.With(new UiNode(UiKind.Input) { Key = "mass-input", TextValue = massPath, OnInput = v => c.SetState("massPath", v) }),
-                new UiNode(UiKind.StackItem) { Key = "mass-apply" }.With(new UiNode(UiKind.Button) { Key = "mass-button", Color = "bad", Text = "Apply", OnClick = () => c.Act("mass_apply", ("path", massPath)) })));
+                new UiNode(UiKind.StackItem) { Key = "mass-apply" }.With(new UiNode(UiKind.Button) { Key = "mass-button", Color = "bad", Text = Tx.apply.Text, OnClick = () => c.Act("mass_apply", ("path", massPath)) })));
         body.AddRange(list);
 
         c.WindowTheme = "admin";
-        return c.Window(500, 500, "Filterrific", new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(body));
+        return c.Window(500, 500, Tx.filterrific.Text, new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(body));
     }
 
     // tg: Filterrific.jsx:431  FilterEntry
@@ -92,7 +93,7 @@ public static class Filterrific
             Key = "filter:" + name, Title = name + " (" + type + ")",
             Buttons = new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "priority:" + name }.With(new UiNode(UiKind.NumberInput) { Key = "priority-number:" + name, Value = entry.Num("priority"), Step = 1, MinValue = -1000, MaxValue = 1000, CommitOnly = true, Width = "60px", OnChange = v => c.Act("change_priority", ("name", name), ("new_priority", v)) }),
-                new UiNode(UiKind.StackItem) { Key = "rename:" + name }.With(new UiNode(UiKind.Input) { Key = "rename-input:" + name, TextValue = "", Tooltip = "Rename", Width = "90px", OnCommit = v => c.Act("rename_filter", ("name", name), ("new_name", v)) }),
+                new UiNode(UiKind.StackItem) { Key = "rename:" + name }.With(new UiNode(UiKind.Input) { Key = "rename-input:" + name, TextValue = "", Tooltip = Tx.rename.Text, Width = "90px", OnCommit = v => c.Act("rename_filter", ("name", name), ("new_name", v)) }),
                 new UiNode(UiKind.StackItem) { Key = "remove:" + name }.With(new UiNode(UiKind.Button) { Key = "remove-button:" + name, Icon = "minus", Color = "bad", OnClick = () => c.Act("remove_filter", ("name", name)) })),
         }.With(new UiNode(UiKind.Section) { Key = "section:" + name }.With(rows));
     }
@@ -181,6 +182,6 @@ public static class Filterrific
                 return grid;
             }
         }
-        return new UiNode(UiKind.Box) { Key = "unknown:" + id, Text = "Not Found (This is an error)" };
+        return new UiNode(UiKind.Box) { Key = "unknown:" + id, Text = Tx.not_found_this_is_an_error.Text };
     }
 }

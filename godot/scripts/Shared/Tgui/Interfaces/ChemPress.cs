@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemPress;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,7 +32,7 @@ public static class ChemPress
         return c.Window(450, 340, null,
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Product" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.product.Text }.With(
                         packaging_types.Select(category =>
                         {
                             string name = category.Str("cat_name");
@@ -43,7 +44,7 @@ public static class ChemPress
                                 OnClick = () => c.SetState("categoryName", name),
                             };
                         })),
-                    new UiNode(UiKind.LabeledItem) { Label = "Volume" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.volume.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "volume",
@@ -57,7 +58,7 @@ public static class ChemPress
                             OnChange = value => c.Act("change_current_volume", ("volume", value)),
                         }),
                     shownName == "pills"
-                        ? new UiNode(UiKind.LabeledItem) { Label = "Duration" }.With(
+                        ? new UiNode(UiKind.LabeledItem) { Label = Tx.duration.Text }.With(
                             new UiNode(UiKind.NumberInput)
                             {
                                 Key = "duration",
@@ -71,14 +72,14 @@ public static class ChemPress
                                 OnChange = value => c.Act("change_pill_duraton", ("duration", value)),
                             })
                         : null,
-                    new UiNode(UiKind.LabeledItem) { Label = "Name" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.name.Text }.With(
                         new UiNode(UiKind.Input)
                         {
                             Key = "name",
                             TextValue = data.Str("product_name"),
                             OnCommit = value => c.Act("change_product_name", ("name", value)),
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Styles" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.styles.Text }.With(
                         (shownCategory?.Arr("products") ?? Array.Empty<UiValue>()).Select(design =>
                         {
                             string @ref = design.Str("ref");

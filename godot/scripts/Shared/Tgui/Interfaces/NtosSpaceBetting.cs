@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosSpaceBetting;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,12 +19,12 @@ public static class NtosSpaceBetting
         bool hasName = !string.IsNullOrEmpty(bankName);
         var content = new List<UiNode>
         {
-            new UiNode(UiKind.Section) { Key = "user", Title = "User Information" }.With(
+            new UiNode(UiKind.Section) { Key = "user", Title = Tx.user_information.Text }.With(
                 new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Icon = "id-card", Size = 3, Color = hasName ? "green" : "red" }),
                     new UiNode(UiKind.StackItem) { Key = "info", Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-                        new UiNode(UiKind.StackItem) { Key = "name", Text = "Username: " + bankName },
-                        new UiNode(UiKind.StackItem) { Key = "money", Text = "Money Available: " + TguiFormat.JsNumber(data.Num("bank_money")) + "cr" })))),
+                        new UiNode(UiKind.StackItem) { Key = "name", Text = Loc.T(Tx.username, bankName) },
+                        new UiNode(UiKind.StackItem) { Key = "money", Text = Loc.T(Tx.money_available_cr, TguiFormat.JsNumber(data.Num("bank_money"))) })))),
             Polls(c),
         };
         if (data.Truthy("can_create_bet"))
@@ -39,7 +40,7 @@ public static class NtosSpaceBetting
         string winner = c.UseState("winner", "");
         var section = new UiNode(UiKind.Section) { Key = "polls" };
         if (bets.Count == 0)
-            return section.With(new UiNode(UiKind.Box) { Text = "There's currently no active polls to bet on, create one below!" });
+            return section.With(new UiNode(UiKind.Box) { Text = Tx.theres_currently_no_active_polls_to_bet.Text });
         var polls = new List<UiNode>();
         foreach (UiValue bet in bets)
         {
@@ -71,11 +72,11 @@ public static class NtosSpaceBetting
                     {
                         Key = "winner",
                         Checkbox = winner == optionName,
-                        Tooltip = "Whether this answer won.",
+                        Tooltip = Tx.whether_this_answer_won.Text,
                         OnClick = () => c.SetState("winner", optionName),
                     };
                 body.Add(new UiNode(UiKind.Box) { Key = "option:" + optionName, Candystripe = true }.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "label", Text = optionName + " (Has " + TguiFormat.JsNumber(option.Num("amount")) + "cr bet on it)" },
+                    new UiNode(UiKind.StackItem) { Key = "label", Text = Loc.T(Tx.has_cr_bet_on_it, optionName, TguiFormat.JsNumber(option.Num("amount"))) },
                     new UiNode(UiKind.StackItem) { Key = "control" }.With(control))));
             }
             if (owner)
@@ -86,8 +87,8 @@ public static class NtosSpaceBetting
                         Key = "lock",
                         Fluid = true,
                         Icon = "minus",
-                        Text = "Lock Betting",
-                        Tooltip = "Lock the ability to place/retract bets. This is irreversible!",
+                        Text = Tx.lock_betting.Text,
+                        Tooltip = Tx.lock_the_ability_to_place_retract_bets.Text,
                         OnClick = () => c.Act("lock_betting", ("bet_selected", name)),
                     })
                     : c.ButtonConfirm("finalize:" + name, new UiNode(UiKind.Button)
@@ -95,21 +96,21 @@ public static class NtosSpaceBetting
                         Key = "finalize",
                         Fluid = true,
                         Icon = "plus",
-                        Text = "Finalize Results",
-                        Tooltip = "Finalize results as the checked answer being the winner.",
+                        Text = Tx.finalize_results.Text,
+                        Tooltip = Tx.finalize_results_as_the_checked_answer_b.Text,
                         OnClick = () => c.Act("select_winner", ("bet_selected", name), ("winning_answer", winner)),
                     }));
             }
-            polls.Add(new UiNode(UiKind.Section) { Key = "bet:" + name, Title = name + " - Created by " + bet.Str("creator") }.With(
+            polls.Add(new UiNode(UiKind.Section) { Key = "bet:" + name, Title = Loc.T(Tx.created_by, name, bet.Str("creator")) }.With(
                 new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(body)),
                     new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button)
                     {
                         Fluid = true,
                         Icon = "minus",
-                        Text = "Cancel Bet",
+                        Text = Tx.cancel_bet.Text,
                         Disabled = locked,
-                        Tooltip = "If you have any bets, this will remove them and refund the money.",
+                        Tooltip = Tx.if_you_have_any_bets_this_will.Text,
                         OnClick = () => c.Act("cancel_bet", ("bet_selected", name)),
                     }))));
         }
@@ -124,16 +125,16 @@ public static class NtosSpaceBetting
         string title = c.UseState("title", "");
         string description = c.UseState("description", "");
         string[] options = { c.UseState("option1", ""), c.UseState("option2", ""), c.UseState("option3", ""), c.UseState("option4", "") };
-        string[] placeholders = { "Option 1", "Option 2", "Option 3 (Optional)", "Option 4 (Optional)" };
+        string[] placeholders = { Tx.option_1.Text, Tx.option_2.Text, Tx.option_3_optional.Text, Tx.option_4_optional.Text };
         var rows = new List<UiNode>
         {
             new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Input)
             {
-                Key = "title", Fluid = true, Tooltip = "Title", MaxLength = maxTitle, TextValue = title, OnInput = v => c.SetState("title", v ?? ""),
+                Key = "title", Fluid = true, Tooltip = Tx.title.Text, MaxLength = maxTitle, TextValue = title, OnInput = v => c.SetState("title", v ?? ""),
             }),
             new UiNode(UiKind.StackItem) { Key = "description" }.With(new UiNode(UiKind.TextArea)
             {
-                Key = "description", Fluid = true, Height = "100px", Width = "100%", MaxLength = maxDescription, Tooltip = "Description",
+                Key = "description", Fluid = true, Height = "100px", Width = "100%", MaxLength = maxDescription, Tooltip = Tx.description.Text,
                 Wrap = true, TextValue = description, OnInput = v => c.SetState("description", v ?? ""),
             }),
         };
@@ -148,10 +149,10 @@ public static class NtosSpaceBetting
         rows.Add(new UiNode(UiKind.StackItem) { Key = "create" }.With(new UiNode(UiKind.Button)
         {
             Fluid = true,
-            Text = "Create Bet!",
+            Text = Tx.create_bet.Text,
             OnClick = () => c.Act("create_bet", ("title", title), ("description", description), ("option1", options[0]), ("option2", options[1]),
                 ("option3", options[2]), ("option4", options[3])),
         }));
-        return new UiNode(UiKind.Collapsible) { Key = "creation", Title = "Bet Creation" }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(rows));
+        return new UiNode(UiKind.Collapsible) { Key = "creation", Title = Tx.bet_creation.Text }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(rows));
     }
 }

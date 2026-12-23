@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PowerMonitor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -64,7 +65,7 @@ public static class PowerMonitor
     {
         UiValue history = c.Data.Get("history");
         if (history == null || history.Kind != UiValueKind.Object)
-            return new UiNode(UiKind.Box) { Key = "loading", Text = "Loading..." };
+            return new UiNode(UiKind.Box) { Key = "loading", Text = Tx.loading.Text };
 
         List<double> supplyHistory = history.Arr("supply").Select(v => v.AsNum()).ToList();
         List<double> demandHistory = history.Arr("demand").Select(v => v.AsNum()).ToList();
@@ -84,10 +85,10 @@ public static class PowerMonitor
                     new UiNode(UiKind.StackItem) { Width = "200px" }.With(
                         new UiNode(UiKind.Section).With(
                             new UiNode(UiKind.LabeledList).With(
-                                new UiNode(UiKind.LabeledItem) { Label = "Supply" }.With(
-                                    new UiNode(UiKind.ProgressBar) { Key = "supply", Value = supply, MinValue = 0, MaxValue = maxValue, Color = "teal", Text = $"{TguiFormat.ToFixed(supply / 1000)} kW" }),
-                                new UiNode(UiKind.LabeledItem) { Label = "Draw" }.With(
-                                    new UiNode(UiKind.ProgressBar) { Key = "draw", Value = demand, MinValue = 0, MaxValue = maxValue, Color = "pink", Text = $"{TguiFormat.ToFixed(demand / 1000)} kW" })))),
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.supply.Text }.With(
+                                    new UiNode(UiKind.ProgressBar) { Key = "supply", Value = supply, MinValue = 0, MaxValue = maxValue, Color = "teal", Text = Loc.T(Tx.kw, TguiFormat.ToFixed(supply / 1000)) }),
+                                new UiNode(UiKind.LabeledItem) { Label = Tx.draw.Text }.With(
+                                    new UiNode(UiKind.ProgressBar) { Key = "draw", Value = demand, MinValue = 0, MaxValue = maxValue, Color = "pink", Text = Loc.T(Tx.kw, TguiFormat.ToFixed(demand / 1000)) })))),
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                         new UiNode(UiKind.Section) { Fill = true }.With(
                             new UiNode(UiKind.Chart) { Key = "chart", Plain = true, Height = "48px" }.With(
@@ -110,7 +111,7 @@ public static class PowerMonitor
     // tg: common/LoadingScreen.tsx:25
     private static UiNode LoadingScreen() => new UiNode(UiKind.Stack) { Key = "loading", Align = "center", Fill = true, Justify = "center", Vertical = true }.With(
         new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Color = "blue", Icon = "toolbox", Size = 4, Spin = true }),
-        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "Please wait..." }));
+        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.please_wait.Text }));
 
     // tg: PowerMonitor.tsx:149
     private static UiNode StationAreas(TguiContext c)
@@ -141,12 +142,12 @@ public static class PowerMonitor
         var table = new UiNode(UiKind.Table).With(
             // tg: PowerMonitor.tsx:209  <Table.Row header>
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Area" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Charge" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Draw", TextAlign = "right", Width = 7 },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Eqp", Tooltip = "Equipment power" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Lgt", Tooltip = "Lighting power" },
-                new UiNode(UiKind.TableCell) { Bold = true, Text = "Env", Tooltip = "Environment power" }));
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.area.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.charge.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.draw.Text, TextAlign = "right", Width = 7 },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.eqp.Text, Tooltip = Tx.equipment_power.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.lgt.Text, Tooltip = Tx.lighting_power.Text },
+                new UiNode(UiKind.TableCell) { Bold = true, Text = Tx.env.Text, Tooltip = Tx.environment_power.Text }));
         for (int i = 0; i < areas.Count; i++)
         {
             Area area = areas[i];
@@ -164,10 +165,10 @@ public static class PowerMonitor
             // tg: PowerMonitor.tsx:179
             new UiNode(UiKind.Section) { Height = 3 }.With(
                 new UiNode(UiKind.Stack).With(
-                    new UiNode(UiKind.Box) { Color = "label", Text = "Sort by:" },
-                    SortBox("name", "Name"),
-                    SortBox("charge", "Charge"),
-                    SortBox("draw", "Draw"))),
+                    new UiNode(UiKind.Box) { Color = "label", Text = Tx.sort_by.Text },
+                    SortBox("name", Tx.name.Text),
+                    SortBox("charge", Tx.charge.Text),
+                    SortBox("draw", Tx.draw.Text))),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                 new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(table)));
     }
@@ -203,7 +204,7 @@ public static class PowerMonitor
                 Key = "box",
                 Color = power ? "good" : "bad",
                 Text = mode ? null : "M",
-                Tooltip = $"{(power ? "On" : "Off")} [{(mode ? "auto" : "manual")}]",
+                Tooltip = $"{(power ? Tx.on.Text : Tx.off.Text)} [{(mode ? "auto" : "manual")}]",
             });
     }
 }

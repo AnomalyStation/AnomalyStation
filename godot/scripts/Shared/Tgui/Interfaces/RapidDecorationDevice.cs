@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RapidDecorationDevice;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,8 +39,8 @@ public static class RapidDecorationDevice
                 new UiNode(UiKind.StackItem).With(
                     new UiNode(UiKind.Section).With(
                         new UiNode(UiKind.LabeledList).With(
-                            new UiNode(UiKind.LabeledItem) { Label = "Units Left", Text = TguiFormat.JsNumber(data.Num("matter")) + "/" + TguiFormat.JsNumber(data.Num("max_matter")) + " Units" },
-                            new UiNode(UiKind.LabeledItem) { Label = "Selected", Text = !string.IsNullOrEmpty(selected_design) ? TguiFormat.CapitalizeAll(selected_design) : "None" }))),
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.units_left.Text, Text = Loc.T(Tx.units, TguiFormat.JsNumber(data.Num("matter")), TguiFormat.JsNumber(data.Num("max_matter"))) },
+                            new UiNode(UiKind.LabeledItem) { Label = Tx.selected.Text, Text = !string.IsNullOrEmpty(selected_design) ? TguiFormat.CapitalizeAll(selected_design) : Tx.none.Text }))),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                     new UiNode(UiKind.Section) { Scrollable = true, Fill = true }.With(
                         categories.Select(category =>

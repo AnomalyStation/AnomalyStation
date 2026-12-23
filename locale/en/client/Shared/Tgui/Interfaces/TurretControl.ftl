@@ -1,0 +1,9 @@
+turret-status = Turret Status
+enabled = Enabled
+disabled = Disabled
+turret-mode = Turret Mode
+lethal = Lethal
+stun = Stun
+target-cyborgs = Target Cyborgs
+yes = Yes
+no = No

@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PortableScrubber;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class PortableScrubber
         return c.Window(320, 420, null,
             PortableAtmos.PortableBasicInfo(c),
             // tg: PortableScrubber.tsx:29
-            new UiNode(UiKind.Section) { Title = "Filters" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.filters.Text }.With(
                 new UiNode(UiKind.Stack) { Wrap = true }.With(
                     data.Arr("filterTypes").Select(filter =>
                     {

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosNetMonitor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,7 +20,7 @@ public static class NtosNetMonitor
         var content = new UiNode(UiKind.Box) { Scrollable = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Tabs).With(
                 new UiNode(UiKind.Tab) { Key = "tab:ntnet", Icon = "network-wired", Text = "NtNet", Selected = tabMain == 1, OnClick = () => c.SetState("tab_main", 1) },
-                new UiNode(UiKind.Tab) { Key = "tab:tablets", Icon = "tablet", Text = "Tablets (" + tablets.Count + ")", Selected = tabMain == 2, OnClick = () => c.SetState("tab_main", 2) })));
+                new UiNode(UiKind.Tab) { Key = "tab:tablets", Icon = "tablet", Text = Loc.T(Tx.tablets, tablets.Count), Selected = tabMain == 2, OnClick = () => c.SetState("tab_main", 2) })));
         if (tabMain == 1)
             content.With(new UiNode(UiKind.StackItem) { Key = "main" }.With(MainPage(c)));
         if (tabMain == 2)
@@ -34,7 +35,7 @@ public static class NtosNetMonitor
         bool idsalarm = data.Truthy("idsalarm");
         bool idsstatus = data.Truthy("idsstatus");
 
-        var relays = new UiNode(UiKind.Section) { Key = "relays", Title = "Wireless Connectivity" };
+        var relays = new UiNode(UiKind.Section) { Key = "relays", Title = Tx.wireless_connectivity.Text };
         foreach (UiValue relay in data.Arr("ntnetrelays"))
         {
             string reference = relay.Str("ref");
@@ -46,22 +47,22 @@ public static class NtosNetMonitor
                 Buttons = c.ButtonConfirm("toggle-relay:" + reference, new UiNode(UiKind.Button)
                 {
                     Color = operational ? "good" : "bad",
-                    Text = operational ? "ENABLED" : "DISABLED",
+                    Text = operational ? Tx.enabled.Text : Tx.disabled.Text,
                     OnClick = () => c.Act("toggle_relay", ("ref", reference)),
                 }),
             });
         }
 
-        var security = new UiNode(UiKind.Section) { Key = "security", Title = "Security Systems" };
+        var security = new UiNode(UiKind.Section) { Key = "security", Title = Tx.security_systems.Text };
         if (idsalarm)
             security.With(
-                new UiNode(UiKind.NoticeBox) { Key = "incursion", Text = "NETWORK INCURSION DETECTED" },
-                new UiNode(UiKind.Box) { Key = "incursion-text", Text = "Abnormal activity has been detected in the network. Check system logs for more information" });
+                new UiNode(UiKind.NoticeBox) { Key = "incursion", Text = Tx.network_incursion_detected.Text },
+                new UiNode(UiKind.Box) { Key = "incursion-text", Text = Tx.abnormal_activity_has_been_detected_in_t.Text });
         var logs = new UiNode(UiKind.Section)
         {
             Key = "log",
-            Title = "System Log",
-            Buttons = c.ButtonConfirm("purgelogs", new UiNode(UiKind.Button) { Icon = "trash", Text = "Clear Logs", OnClick = () => c.Act("purgelogs") }),
+            Title = Tx.system_log.Text,
+            Buttons = c.ButtonConfirm("purgelogs", new UiNode(UiKind.Button) { Icon = "trash", Text = Tx.clear_logs.Text, OnClick = () => c.Act("purgelogs") }),
         };
         int i = 0;
         foreach (UiValue log in data.Arr("ntnetlogs"))
@@ -70,22 +71,22 @@ public static class NtosNetMonitor
             new UiNode(UiKind.LabeledList).With(new UiNode(UiKind.LabeledItem)
             {
                 Key = "ids",
-                Label = "IDS Status",
+                Label = Tx.ids_status.Text,
                 Buttons = new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
                         Key = "toggleIDS",
                         Icon = idsstatus ? "power-off" : "times",
-                        Text = idsstatus ? "ENABLED" : "DISABLED",
+                        Text = idsstatus ? Tx.enabled.Text : Tx.disabled.Text,
                         Selected = idsstatus,
                         OnClick = () => c.Act("toggleIDS"),
                     }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetIDS", Icon = "sync", Text = "Reset", Color = "bad", OnClick = () => c.Act("resetIDS") })),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "resetIDS", Icon = "sync", Text = Tx.reset.Text, Color = "bad", OnClick = () => c.Act("resetIDS") })),
             }),
             logs);
 
         return new UiNode(UiKind.Section).With(
-            new UiNode(UiKind.NoticeBox) { Key = "warning", Text = "WARNING: Disabling wireless transmitters when using a wireless device may prevent you from reenabling them!" },
+            new UiNode(UiKind.NoticeBox) { Key = "warning", Text = Tx.warning_disabling_wireless_transmitters.Text },
             relays,
             security);
     }
@@ -94,7 +95,7 @@ public static class NtosNetMonitor
     private static UiNode TabletPage(TguiContext c, IReadOnlyList<UiValue> tablets)
     {
         if (tablets.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Text = "No tablets detected." };
+            return new UiNode(UiKind.NoticeBox) { Text = Tx.no_tablets_detected.Text };
         var list = new UiNode(UiKind.Stack) { Vertical = true };
         foreach (UiValue tablet in tablets)
         {
@@ -108,13 +109,13 @@ public static class NtosNetMonitor
                 {
                     Icon = spam ? "unlock" : "lock",
                     Color = spam ? "good" : "default",
-                    Text = spam ? "Restrict Mass PDA" : "Allow Mass PDA",
+                    Text = spam ? Tx.restrict_mass_pda.Text : Tx.allow_mass_pda.Text,
                     OnClick = () => c.Act("toggle_mass_pda", ("ref", reference)),
                 }),
             });
         }
         return new UiNode(UiKind.Section).With(
-            new UiNode(UiKind.Stack) { Key = "head", Vertical = true }.With(new UiNode(UiKind.Section) { Fill = true, TextAlign = "center", Icon = "comment", Text = "Active Tablets" }),
+            new UiNode(UiKind.Stack) { Key = "head", Vertical = true }.With(new UiNode(UiKind.Section) { Fill = true, TextAlign = "center", Icon = "comment", Text = Tx.active_tablets.Text }),
             new UiNode(UiKind.Stack) { Key = "list", Vertical = true }.With(new UiNode(UiKind.Section) { Fill = true }.With(list)));
     }
 }

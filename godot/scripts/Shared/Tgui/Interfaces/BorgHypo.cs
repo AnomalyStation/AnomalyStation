@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BorgHypo;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,7 +26,7 @@ public static class BorgHypo
     private static UiNode ReagentDisplay(TguiContext c, IReadOnlyList<UiValue> reagents, string selected, double maxVolume)
     {
         if (reagents.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No reagents available!" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_reagents_available.Text };
         return new UiNode(UiKind.Fragment).With(reagents.Select(reagent =>
         {
             string name = reagent.Str("name");
@@ -51,7 +52,7 @@ public static class BorgHypo
                     Key = "select",
                     Icon = "syringe",
                     Color = name == selected ? "green" : "default",
-                    Text = "Select",
+                    Text = Tx.select.Text,
                     TextAlign = "center",
                     OnClick = () => c.Act(name),
                 }));

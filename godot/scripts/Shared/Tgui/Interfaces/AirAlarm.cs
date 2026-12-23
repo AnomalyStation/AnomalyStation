@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AirAlarm;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -50,7 +51,7 @@ public static class AirAlarm
         if (siliconUser == true)
             return new UiNode(UiKind.NoticeBox) { Color = "grey" }.With(
                 new UiNode(UiKind.Stack) { Align = "center" }.With(
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "Interface lock status:" }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.interface_lock_status.Text }),
                     new UiNode(UiKind.StackItem) { Grow = 1 },
                     new UiNode(UiKind.StackItem).With(
                         new UiNode(UiKind.Button)
@@ -58,28 +59,28 @@ public static class AirAlarm
                             Key = "lock",
                             Color = locked ? "red" : "green",
                             Icon = locked ? "lock" : "unlock",
-                            Text = locked ? "Locked" : "Unlocked",
+                            Text = locked ? Tx.locked.Text : Tx.unlocked.Text,
                             Disabled = preventLocking == true,
                             OnClick = () => c.Act(lockAction), // tg: onLockedStatusChange, act('lock') by default
                         })));
         // For everyone else
-        return new UiNode(UiKind.NoticeBox) { Text = "Swipe " + accessText + " to " + (locked ? "unlock" : "lock") + " this interface." };
+        return new UiNode(UiKind.NoticeBox) { Text = Loc.T(Tx.swipe_to_this_interface, accessText, locked ? "unlock" : "lock") };
     }
 
     // tg: tgui/packages/tgui/interfaces/AirAlarm/AlarmStatus.tsx:6
     private static (string Color, string Text) Danger(double level) => level switch
     {
-        1 => ("average", "Caution"),
-        2 => ("bad", "Danger (Internals Required)"),
-        _ => ("good", "Optimal"),
+        1 => ("average", Tx.caution.Text),
+        2 => ("bad", Tx.danger_internals_required.Text),
+        _ => ("good", Tx.optimal.Text),
     };
 
     // tg: AlarmStatus.tsx:21
     private static (string Color, string Text) Fault(double status) => status switch
     {
-        1 => ("purple", "Manual Trigger"),
-        2 => ("average", "Automatic Detection"),
-        _ => ("good", "None"),
+        1 => ("purple", Tx.manual_trigger.Text),
+        2 => ("average", Tx.automatic_detection.Text),
+        _ => ("good", Tx.none.Text),
     };
 
     private static UiNode Item(string label, string color, string text) =>
@@ -98,7 +99,7 @@ public static class AirAlarm
 
         var list = new UiNode(UiKind.LabeledList);
         if (envData.Count <= 0)
-            list.With(Item("Warning", "bad", "Cannot obtain air sample for analysis."));
+            list.With(Item(Tx.warning.Text, "bad", Tx.cannot_obtain_air_sample_for_analysis.Text));
         else
         {
             foreach (UiValue entry in envData)
@@ -107,25 +108,25 @@ public static class AirAlarm
                 list.With(Item(entry.Str("name"), color, entry.Str("value")));
             }
             list.With(
-                Item("Local Status", localStatus.Color, localStatus.Text),
-                Item("Area Status", atmosAlarm || fireAlarm ? "bad" : "good",
-                    atmosAlarm ? "Atmosphere Alarm" : fireAlarm ? "Fire Alarm" : "Nominal"),
-                Item("Fault Status", areaFault.Color, areaFault.Text),
-                Item("Fault Location", !string.IsNullOrEmpty(faultLocation) ? "blue" : "good", string.IsNullOrEmpty(faultLocation) ? "None" : faultLocation));
+                Item(Tx.local_status.Text, localStatus.Color, localStatus.Text),
+                Item(Tx.area_status.Text, atmosAlarm || fireAlarm ? "bad" : "good",
+                    atmosAlarm ? Tx.atmosphere_alarm.Text : fireAlarm ? Tx.fire_alarm.Text : Tx.nominal.Text),
+                Item(Tx.fault_status.Text, areaFault.Color, areaFault.Text),
+                Item(Tx.fault_location.Text, !string.IsNullOrEmpty(faultLocation) ? "blue" : "good", string.IsNullOrEmpty(faultLocation) ? Tx.none.Text : faultLocation));
         }
         if (data.Truthy("emagged"))
-            list.With(Item("Warning", "bad", "Safety measures offline. Device may exhibit abnormal behavior."));
-        return new UiNode(UiKind.Section) { Title = "Air Status" }.With(list);
+            list.With(Item(Tx.warning.Text, "bad", Tx.safety_measures_offline_device_may_exhib.Text));
+        return new UiNode(UiKind.Section) { Title = Tx.air_status.Text }.With(list);
     }
 
     // tg: tgui/packages/tgui/interfaces/AirAlarm/AlarmControl.tsx:11  AIR_ALARM_ROUTES
     private static readonly (string Screen, string Title, Func<TguiContext, UiNode> Component)[] Routes =
     {
-        ("home", "Air Controls", AirAlarmControlHome),
-        ("vents", "Vent Controls", AirAlarmControlVents),
-        ("scrubbers", "Scrubber Controls", AirAlarmControlScrubbers),
-        ("modes", "Operating Mode", AirAlarmControlModes),
-        ("thresholds", "Alarm Thresholds", AirAlarmControlThresholds),
+        ("home", Tx.air_controls.Text, AirAlarmControlHome),
+        ("vents", Tx.vent_controls.Text, AirAlarmControlVents),
+        ("scrubbers", Tx.scrubber_controls.Text, AirAlarmControlScrubbers),
+        ("modes", Tx.operating_mode.Text, AirAlarmControlModes),
+        ("thresholds", Tx.alarm_thresholds.Text, AirAlarmControlThresholds),
     };
 
     // tg: AlarmControl.tsx:34
@@ -136,7 +137,7 @@ public static class AirAlarm
         (string Screen, string Title, Func<TguiContext, UiNode> Component) route = Routes.FirstOrDefault(r => r.Screen == screen);
         if (route.Component == null)
             route = Routes[0];
-        bool isHome = route.Title == "Air Controls";
+        bool isHome = route.Title == Tx.air_controls.Text;
 
         return new UiNode(UiKind.Section)
         {
@@ -149,7 +150,7 @@ public static class AirAlarm
                 Icon = "arrow-left",
                 OnClick = () => c.SetState(ScreenKey, "home"),
                 Disabled = isHome,
-                Text = "Back",
+                Text = Tx.back.Text,
             },
         }.With(route.Component(c));
     }
@@ -177,7 +178,7 @@ public static class AirAlarm
                     Icon = atmosAlarm ? "exclamation-triangle" : "exclamation",
                     Color = atmosAlarm ? "caution" : null,
                     OnClick = () => c.Act(atmosAlarm ? "reset" : "alarm"),
-                    Text = "Area Atmosphere Alarm",
+                    Text = Tx.area_atmosphere_alarm.Text,
                 }),
             new UiNode(UiKind.StackItem) { Key = "panic" }.With(
                 new UiNode(UiKind.Button)
@@ -185,12 +186,12 @@ public static class AirAlarm
                     Icon = isPanicSiphoning ? "exclamation-triangle" : "exclamation",
                     Color = isPanicSiphoning ? "danger" : null,
                     OnClick = () => c.Act("mode", ("mode", isPanicSiphoning ? filteringPath : panicSiphonPath)),
-                    Text = "Panic Siphon",
+                    Text = Tx.panic_siphon.Text,
                 }),
-            Screen("vents", "sign-out-alt", "Vent Controls"),
-            Screen("scrubbers", "filter", "Scrubber Controls"),
-            Screen("modes", "cog", "Operating Mode"),
-            Screen("thresholds", "chart-bar", "Alarm Thresholds"),
+            Screen("vents", "sign-out-alt", Tx.vent_controls.Text),
+            Screen("scrubbers", "filter", Tx.scrubber_controls.Text),
+            Screen("modes", "cog", Tx.operating_mode.Text),
+            Screen("thresholds", "chart-bar", Tx.alarm_thresholds.Text),
             sensor && allowLinkChange
                 ? new UiNode(UiKind.StackItem) { Key = "disconnect" }.With(
                     c.ButtonConfirm("disconnect_sensor", new UiNode(UiKind.Button)
@@ -198,12 +199,12 @@ public static class AirAlarm
                         Icon = "link-slash",
                         Color = "danger",
                         OnClick = () => c.Act("disconnect_sensor"),
-                        Text = "Disconnect Sensor",
+                        Text = Tx.disconnect_sensor.Text,
                     }))
                 : null);
     }
 
-    private static UiNode NothingToShow() => new UiNode(UiKind.NoticeBox) { Color = "info", TextAlign = "center", Text = "Nothing to show" };
+    private static UiNode NothingToShow() => new UiNode(UiKind.NoticeBox) { Color = "info", TextAlign = "center", Text = Tx.nothing_to_show.Text };
 
     // tg: tgui/packages/tgui/interfaces/AirAlarm/screens/Vents.tsx:8
     public static UiNode AirAlarmControlVents(TguiContext c)
@@ -267,27 +268,27 @@ public static class AirAlarm
                 {
                     Fluid = true,
                     OnClick = () => c.SetState(ModalKey, new ActiveModal(tlv.Str("id"), tlv.Str("name"), thresholdTypeMap.Num(typeVar), typeVar, typeName, tlv.Str("unit"))),
-                    Text = value == -1 ? "Disabled" : TguiFormat.JsNumber(value) + " " + tlv.Str("unit"),
+                    Text = value == -1 ? Tx.disabled.Text : TguiFormat.JsNumber(value) + " " + tlv.Str("unit"),
                 });
         }
 
         var table = new UiNode(UiKind.Table).With(
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                Head("Threshold", null),
-                Head("Danger Below", "bad"),
-                Head("Warning Below", "average"),
-                Head("Warning Above", "average"),
-                Head("Danger Above", "bad"),
-                Head("Actions", null)));
+                Head(Tx.threshold.Text, null),
+                Head(Tx.danger_below.Text, "bad"),
+                Head(Tx.warning_below.Text, "average"),
+                Head(Tx.warning_above.Text, "average"),
+                Head(Tx.danger_above.Text, "bad"),
+                Head(Tx.actions.Text, null)));
         foreach (UiValue tlv in tlvSettings)
         {
             string id = tlv.Str("id");
             table.With(new UiNode(UiKind.TableRow) { Key = "tlv:" + tlv.Str("name"), Candystripe = true }.With(
                 new UiNode(UiKind.TableCell) { Text = tlv.Str("name") },
-                Edit(tlv, "hazard_min", "Minimum Hazard"),
-                Edit(tlv, "warning_min", "Minimum Warning"),
-                Edit(tlv, "warning_max", "Maximum Warning"),
-                Edit(tlv, "hazard_max", "Maximum Hazard"),
+                Edit(tlv, "hazard_min", Tx.minimum_hazard.Text),
+                Edit(tlv, "warning_min", Tx.minimum_warning.Text),
+                Edit(tlv, "warning_max", Tx.maximum_warning.Text),
+                Edit(tlv, "hazard_max", Tx.maximum_hazard.Text),
                 new UiNode(UiKind.TableCell) { Key = "actions" }.With(
                     new UiNode(UiKind.Button)
                     {
@@ -315,16 +316,16 @@ public static class AirAlarm
         return new UiNode(UiKind.Modal).With(
             new UiNode(UiKind.Section)
             {
-                Title = "Threshold Value Editor",
+                Title = Tx.threshold_value_editor.Text,
                 Buttons = new UiNode(UiKind.Button) { Key = "close", OnClick = Finish, Icon = "times", Color = "red" },
             }.With(
-                new UiNode(UiKind.Box) { Text = "Editing the " + modal.TypeName.ToLowerInvariant() + " value for " + modal.Name.ToLowerInvariant() + "..." },
+                new UiNode(UiKind.Box) { Text = Loc.T(Tx.editing_the_value_for, modal.TypeName.ToLowerInvariant(), modal.Name.ToLowerInvariant()) },
                 oldValue == -1
                     ? new UiNode(UiKind.Button)
                     {
                         Key = "enable",
                         OnClick = () => c.Act("set_threshold", ("threshold", modal.Id), ("threshold_type", modal.Type), ("value", 0)),
-                        Text = "Enable",
+                        Text = Tx.enable.Text,
                     }
                     : new UiNode(UiKind.Fragment).With(
                         new UiNode(UiKind.NumberInput)
@@ -343,7 +344,7 @@ public static class AirAlarm
                         {
                             Key = "disable",
                             OnClick = () => c.Act("set_threshold", ("threshold", modal.Id), ("threshold_type", modal.Type), ("value", -1)),
-                            Text = "Disable",
+                            Text = Tx.disable.Text,
                         })));
     }
 
@@ -385,7 +386,7 @@ public static class AirAlarm
                 Key = resetAction,
                 Icon = "undo",
                 Disabled = isDefault,
-                Text = "Reset",
+                Text = Tx.reset.Text,
                 OnClick = () => c.Act(resetAction, ("ref", refID)),
             });
 
@@ -400,7 +401,7 @@ public static class AirAlarm
                     Icon = power ? "power-off" : "times",
                     Selected = power,
                     Disabled = integrity <= 0,
-                    Text = power ? "On" : "Off",
+                    Text = power ? Tx.on.Text : Tx.off.Text,
                     OnClick = () => c.Act("power", ("ref", refID), ("val", power ? 0 : 1)),
                 },
                 new UiNode(UiKind.Button)
@@ -410,31 +411,31 @@ public static class AirAlarm
                     Color = overclock ? "green" : "yellow",
                     Disabled = integrity <= 0,
                     OnClick = () => c.Act("overclock", ("ref", refID)),
-                    Tooltip = (overclock ? "Disable" : "Enable") + " overclocking",
+                    Tooltip = Loc.T(Tx.overclocking, overclock ? Tx.disable.Text : Tx.enable.Text),
                 }),
         }.With(
             new UiNode(UiKind.LabeledList).With(
-                Labeled("Integrity",
+                Labeled(Tx.integrity.Text,
                     new UiNode(UiKind.Box)
                     {
-                        Tooltip = "Overclocking will allow the vent to overpower extreme pressure conditions. However, it will also cause the vent to become damaged over time and eventually fail. The lower the integrity, the less effective the vent will be when in normal operation.",
+                        Tooltip = Tx.overclocking_will_allow_the_vent_to_over.Text,
                         Text = TguiFormat.ToFixed(integrity * 100, 2) + "%",
                     }),
-                Labeled("Mode",
+                Labeled(Tx.mode.Text,
                     new UiNode(UiKind.Button)
                     {
                         Key = "direction",
                         Icon = "sign-in-alt",
-                        Text = direction ? "Pressurizing" : "Siphoning",
+                        Text = direction ? Tx.pressurizing.Text : Tx.siphoning.Text,
                         Color = !direction ? "danger" : null,
                         OnClick = () => c.Act("direction", ("ref", refID), ("val", direction ? 0 : 1)),
                     }),
-                Labeled("Pressure Regulator",
+                Labeled(Tx.pressure_regulator.Text,
                     new UiNode(UiKind.Button)
                     {
                         Key = "incheck",
                         Icon = "sign-in-alt",
-                        Text = "Internal",
+                        Text = Tx.@internal.Text,
                         Selected = incheck,
                         OnClick = () => c.Act("incheck", ("ref", refID), ("val", checks)),
                     },
@@ -442,12 +443,12 @@ public static class AirAlarm
                     {
                         Key = "excheck",
                         Icon = "sign-out-alt",
-                        Text = "External",
+                        Text = Tx.external.Text,
                         Selected = excheck,
                         OnClick = () => c.Act("excheck", ("ref", refID), ("val", checks)),
                     }),
-                incheck ? Target("Internal Target", "internal", @internal, "set_internal_pressure", "reset_internal_pressure", intdefault) : null,
-                excheck ? Target("External Target", "external", external, "set_external_pressure", "reset_external_pressure", extdefault) : null));
+                incheck ? Target(Tx.internal_target.Text, "internal", @internal, "set_internal_pressure", "reset_internal_pressure", intdefault) : null,
+                excheck ? Target(Tx.external_target.Text, "external", external, "set_external_pressure", "reset_external_pressure", extdefault) : null));
     }
 
     // tg: tgui/packages/tgui/interfaces/common/AtmosControls.tsx:192
@@ -468,19 +469,19 @@ public static class AirAlarm
             {
                 Key = "power",
                 Icon = power ? "power-off" : "times",
-                Text = power ? "On" : "Off",
+                Text = power ? Tx.on.Text : Tx.off.Text,
                 Selected = power,
                 OnClick = () => c.Act("power", ("ref", refID), ("val", power ? 0 : 1)),
             },
         }.With(
             new UiNode(UiKind.LabeledList).With(
-                Labeled("Mode",
+                Labeled(Tx.mode.Text,
                     new UiNode(UiKind.Button)
                     {
                         Key = "scrubbing",
                         Icon = scrubbing ? "filter" : "sign-in-alt",
                         Color = !scrubbing ? "danger" : null,
-                        Text = scrubbing ? "Scrubbing" : "Siphoning",
+                        Text = scrubbing ? Tx.scrubbing.Text : Tx.siphoning.Text,
                         OnClick = () => c.Act("scrubbing", ("ref", refID), ("val", scrubbing ? 0 : 1)),
                     },
                     new UiNode(UiKind.Button)
@@ -488,11 +489,11 @@ public static class AirAlarm
                         Key = "widenet",
                         Icon = widenet ? "expand" : "compress",
                         Selected = widenet,
-                        Text = widenet ? "Expanded range" : "Normal range",
+                        Text = widenet ? Tx.expanded_range.Text : Tx.normal_range.Text,
                         OnClick = () => c.Act("widenet", ("ref", refID), ("val", widenet ? 0 : 1)),
                     }),
                 // the filter buttons wrap at the window's width, as tgui's inline buttons do
-                new UiNode(UiKind.LabeledItem) { Key = "Filters", Label = "Filters", Wrap = true }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "Filters", Label = Tx.filters.Text, Wrap = true }.With(
                     scrubbing
                         ? filter_types.Select(filter =>
                         {
@@ -508,6 +509,6 @@ public static class AirAlarm
                                 Text = TguiFormat.GetGasLabel(gas_id, filter.Str("gas_name")),
                             };
                         }).ToArray()
-                        : new[] { new UiNode(UiKind.Box) { Text = "N/A" } })));
+                        : new[] { new UiNode(UiKind.Box) { Text = Tx.n_a.Text } })));
     }
 }

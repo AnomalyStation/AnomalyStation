@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PipeScrubber;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -50,13 +51,13 @@ public static class PipeScrubber
             // tg: PipeScrubber.tsx:70
             new UiNode(UiKind.Section)
             {
-                Title = "Status",
+                Title = Tx.status.Text,
                 Buttons = hasHypernobCrystal
                     ? new UiNode(UiKind.Button)
                     {
                         Key = "reaction_suppression",
                         Icon = reactionSuppressionEnabled ? "snowflake" : "times",
-                        Text = reactionSuppressionEnabled ? "Reaction Suppression Enabled" : "Reaction Suppression Disabled",
+                        Text = reactionSuppressionEnabled ? Tx.reaction_suppression_enabled.Text : Tx.reaction_suppression_disabled.Text,
                         Selected = reactionSuppressionEnabled,
                         OnClick = () => c.Act("reaction_suppression"),
                     }
@@ -64,7 +65,7 @@ public static class PipeScrubber
             }.With(
                 new UiNode(UiKind.LabeledControls).With(
                     // tg: PipeScrubber.tsx:89
-                    new UiNode(UiKind.LabeledControl) { Label = "Buffer Port" }.With(
+                    new UiNode(UiKind.LabeledControl) { Label = Tx.buffer_port.Text }.With(
                         new UiNode(UiKind.Box).With(
                             new UiNode(UiKind.Icon)
                             {
@@ -72,14 +73,14 @@ public static class PipeScrubber
                                 Size = 2,
                                 Icon = connected ? "plug-circle-check" : "plug-circle-xmark",
                                 Color = connected ? "good" : "bad",
-                                Tooltip = connected ? "Connected" : "Disconnected",
+                                Tooltip = connected ? Tx.connected.Text : Tx.disconnected.Text,
                             })),
                     // tg: PipeScrubber.tsx:103
-                    new UiNode(UiKind.LabeledControl) { Label = "Buffer" }.With(Gauge("pressurePump", pressurePump, pressureLimitPump)),
+                    new UiNode(UiKind.LabeledControl) { Label = Tx.buffer.Text }.With(Gauge("pressurePump", pressurePump, pressureLimitPump)),
                     // tg: PipeScrubber.tsx:118
-                    new UiNode(UiKind.LabeledControl) { Label = "Tank" }.With(Gauge("pressureTank", pressureTank, pressureLimitTank)),
+                    new UiNode(UiKind.LabeledControl) { Label = Tx.tank.Text }.With(Gauge("pressureTank", pressureTank, pressureLimitTank)),
                     // tg: PipeScrubber.tsx:133
-                    new UiNode(UiKind.LabeledControl) { Label = "Pump" }.With(
+                    new UiNode(UiKind.LabeledControl) { Label = Tx.pump.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
@@ -87,24 +88,24 @@ public static class PipeScrubber
                             FontSize = "18px",
                             Icon = "power-off",
                             Selected = on,
-                            Text = on ? "On" : "Off",
+                            Text = on ? Tx.on.Text : Tx.off.Text,
                             OnClick = () => c.Act("power"),
                         }))),
             // tg: PipeScrubber.tsx:150
             new UiNode(UiKind.Section)
             {
-                Title = "Direction",
+                Title = Tx.direction.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "direction",
-                    Text = direction ? "Buffer → Tank" : "Tank → Buffer",
+                    Text = direction ? Tx.buffer_tank.Text : Tx.tank_buffer.Text,
                     OnClick = () => c.Act("direction"),
                 },
             }.With(
                 // tg: PipeScrubber.tsx:156
                 direction
                     ? new UiNode(UiKind.Fragment).With(
-                        new UiNode(UiKind.Box) { Text = "Filtering gases from the buffer into the internal tank." },
+                        new UiNode(UiKind.Box) { Text = Tx.filtering_gases_from_the_buffer_into_the.Text },
                         new UiNode(UiKind.Section).With(
                             new UiNode(UiKind.Stack) { Wrap = true }.With(
                                 data.Arr("filterTypes").Select(filter =>
@@ -122,6 +123,6 @@ public static class PipeScrubber
                                 }))))
                     : null,
                 // tg: PipeScrubber.tsx:174
-                !direction ? new UiNode(UiKind.Box) { Text = "Dumping internal tank gases into the buffer." } : null));
+                !direction ? new UiNode(UiKind.Box) { Text = Tx.dumping_internal_tank_gases_into_the_buf.Text } : null));
     }
 }

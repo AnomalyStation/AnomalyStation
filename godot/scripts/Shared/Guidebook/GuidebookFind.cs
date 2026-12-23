@@ -1,4 +1,5 @@
 using System.Text;
+using Tx = Anomaly.Client.Texts.client_Shared_Guidebook_GuidebookFind;
 
 namespace Anomaly.Client.Shared.Guidebook;
 
@@ -54,7 +55,7 @@ public sealed class GuidebookFind
     public bool Capped { get; private set; }
 
     /// <summary>"3 of 12" (with "+" past the cap), "No matches", or empty for an empty query.</summary>
-    public string Status => Query.Trim().Length == 0 ? "" : _matches.Count == 0 ? "No matches" : $"{Current + 1} of {_matches.Count}{(Capped ? "+" : "")}";
+    public string Status => Query.Trim().Length == 0 ? "" : _matches.Count == 0 ? Tx.no_matches.Text : Loc.T(Tx.of, Current + 1, _matches.Count, Capped ? "+" : "");
 
     /// <summary>A block's plain text, as it is searched.</summary>
     public string PlainOf(int block) => _blocks[block].Plain;

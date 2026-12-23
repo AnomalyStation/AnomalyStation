@@ -4,6 +4,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Hud.Tgui;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_StatPanelWindow;
 
 namespace Anomaly.Client.Hud;
 
@@ -72,7 +73,7 @@ public partial class StatPanelWindow : PanelContainer
         AddChild(column);
         // the saved place keeps the Commands window's name, which this window replaces
         _chrome = new WindowChrome(this, "commands", options, saved) { MinSize = new Vector2(260, 180), ScalesWithScreen = true };
-        column.AddChild(_chrome.TitleBar("Stat Panel", Toggle));
+        column.AddChild(_chrome.TitleBar(Tx.stat_panel.Text, Toggle));
         _tabs = new TabBar { ClipTabs = true, FocusMode = FocusModeEnum.None };
         _tabs.TabChanged += OnTab;
         column.AddChild(_tabs);
@@ -83,11 +84,11 @@ public partial class StatPanelWindow : PanelContainer
         column.AddChild(_chrome.Grip());
         layer.AddChild(this);
         _chrome.Place(firstPlace.Position, firstPlace.Size);
-        _toggle = new Button { Text = "Stat Panel", FocusMode = FocusModeEnum.None, Visible = false, Position = new Vector2(96, 8), TooltipText = "tg's stat panel: the status, the verbs and the admin tabs" };
+        _toggle = new Button { Text = Tx.stat_panel.Text, FocusMode = FocusModeEnum.None, Visible = false, Position = new Vector2(96, 8), TooltipText = Tx.tgs_stat_panel_the_status_the_verbs.Text };
         _toggle.TextureFilter = TextureFilterEnum.Nearest; // HUD text is drawn 1:1 (MenuStyle): its pixel faces' whole-step scaling stays sharp
         _toggle.Pressed += Toggle;
         layer.AddChild(_toggle);
-        _edit = new Button { Text = "Edit actions", FocusMode = FocusModeEnum.None, Visible = false, TooltipText = "Arrange your action buttons and their keys" };
+        _edit = new Button { Text = Tx.edit_actions.Text, FocusMode = FocusModeEnum.None, Visible = false, TooltipText = Tx.arrange_your_action_buttons_and_their_ke.Text };
         _edit.TextureFilter = TextureFilterEnum.Nearest;
         _edit.Pressed += () => EditActions?.Invoke();
         layer.AddChild(_edit);
@@ -278,14 +279,14 @@ public partial class StatPanelWindow : PanelContainer
                 break;
             case DebugTab: // draw_debug: the verbs again from the server, the verb tabs and the verbs
                 {
-                    var update = new Button { Text = "Wipe and Update All Verbs", FocusMode = FocusModeEnum.None, Alignment = HorizontalAlignment.Left };
+                    var update = new Button { Text = Tx.wipe_and_update_all_verbs.Text, FocusMode = FocusModeEnum.None, Alignment = HorizontalAlignment.Left };
                     update.Pressed += () => _act?.Invoke("Update-Verbs", UiValue.ObjectOf());
                     _content.AddChild(update);
-                    Line("Verb Tabs:");
+                    Line(Tx.verb_tabs.Text);
                     bool splitTabs = data.Get("split_admin_tabs")?.Truthy == true;
                     foreach (string tab in Items(data.Get("verbs")).Select(v => TabOf(Text(Item(v, 0)), splitTabs)).Where(c => c.Length > 0).Distinct())
                         Line(tab);
-                    Line("Verbs:");
+                    Line(Tx.verbs.Text);
                     Rows(data.Get("verbs"), 2, null);
                     break;
                 }
@@ -309,10 +310,10 @@ public partial class StatPanelWindow : PanelContainer
         string manager = Text(Item(data.Get("interview_manager_links"), 0));
         if (manager.Length == 0)
             return; // no update_interviews yet
-        var header = new Label { Text = "Interviews" };
+        var header = new Label { Text = Tx.interviews.Text };
         header.AddThemeFontSizeOverride("font_size", 17);
         _content.AddChild(header);
-        _content.AddChild(Link("Open Interview Manager Panel", manager));
+        _content.AddChild(Link(Tx.open_interview_manager_panel.Text, manager));
         Rows(data.Get("interview_counts"), 2, null);
         UiValue links = data.Get("interviews_links");
         int i = 0;

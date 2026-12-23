@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_OreContainer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -35,18 +36,18 @@ public static class OreContainer
                         Height = "64px",
                     }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "name:" + id, Text = OreName(TguiFormat.ToTitleCase(ore.Str("name"))) }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "amount:" + id, Text = "Amount: " + TguiFormat.JsNumber(ore.Num("amount")) }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "amount:" + id, Text = Loc.T(Tx.amount, TguiFormat.JsNumber(ore.Num("amount"))) }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
                         Key = "withdraw:" + id,
-                        Text = "Withdraw",
+                        Text = Tx.withdraw.Text,
                         Color = "transparent",
                         OnClick = () => c.Act("withdraw", ("reference", id)),
                     }))));
         }
 
         // tg: OreContainer.tsx:36  <Window title="Ore Container" width={550} height={400}>
-        return c.Window(550, 400, "Ore Container",
+        return c.Window(550, 400, Tx.ore_container.Text,
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section).With(
                     new UiNode(UiKind.Input)
@@ -54,13 +55,13 @@ public static class OreContainer
                         Key = "search",
                         AutoFocus = true,
                         Fluid = true,
-                        Tooltip = "Search Ore...",
+                        Tooltip = Tx.search_ore.Text,
                         TextValue = searchItem,
                         OnInput = v => c.SetState("searchItem", v),
                     })),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section)
                 {
-                    Title = "Stock",
+                    Title = Tx.stock.Text,
                     Fill = true,
                     Scrollable = true,
                 }.With(stock))));

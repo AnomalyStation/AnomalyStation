@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Secrets;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,10 +15,10 @@ public static class Secrets
     // tg: Secrets.jsx:16 TAB2NAME
     private static (string Title, string Blurb, double Gauge) TabInfo(int tab) => tab switch
     {
-        Debugging => ("Debugging", "Where useless shit goes to die", 5),
-        Fun => ("Fun", "How I ran an \"\"\"event\"\"\"", 75),
-        FunForYou => ("Only Fun For You", "How I spent my last day adminning", 95),
-        _ => ("Helpful", "Where fuckwits put logging", 25),
+        Debugging => (Tx.debugging.Text, Tx.where_useless_shit_goes_to_die.Text, 5),
+        Fun => (Tx.fun.Text, Tx.how_i_ran_an_event.Text, 75),
+        FunForYou => (Tx.only_fun_for_you.Text, Tx.how_i_spent_my_last_day_adminning.Text, 95),
+        _ => (Tx.helpful.Text, Tx.where_fuckwits_put_logging.Text, 25),
     };
 
     // the buttons of each tab as (action, text, icon), in tg's order
@@ -26,41 +27,41 @@ public static class Secrets
         // tg: Secrets.jsx:41
         Debugging => new[]
         {
-            ("maint_access_engiebrig", "Change all maintenance doors to engie/brig access only", "question"),
-            ("maint_access_brig", "Change all maintenance doors to brig access only", "question"),
-            ("infinite_sec", "Remove cap on security officers", "question"),
+            ("maint_access_engiebrig", Tx.change_all_maintenance_doors_to_engie_br.Text, "question"),
+            ("maint_access_brig", Tx.change_all_maintenance_doors_to_brig_acc.Text, "question"),
+            ("infinite_sec", Tx.remove_cap_on_security_officers.Text, "question"),
         },
         // tg: Secrets.jsx:92
         Fun => new[]
         {
-            ("makeNerd", "Make N.E.R.D.", "robot"), ("ctf_instagib", "CTF Instagib Mode", "flag"), ("mass_heal", "Mass Heal everyone", "plus"),
-            ("power", "All areas powered", "bolt"), ("unpower", "All areas unpowered", "moon"), ("quickpower", "recharge SMESs", "plug"),
-            ("anon_name", "Anonymous Names", "user-ninja"), ("tripleAI", "Triple AI mode", "robot"), ("onlyone", "THERE CAN ONLY BE-", "bullhorn"),
-            ("guns", "Summon Guns", "grin-beam-sweat"), ("magic", "Summon Magic", "magic"), ("events", "Summon Events", "meteor"),
-            ("eagles", "Egalitarian Station", "hammer"), ("send_shuttle_back", "Send Shuttle Back", "house"), ("ore_vents", "Tap Ore Vents", "oil-well"),
-            ("customportal", "Custom Portal Storm", "bullseye"), ("changebombcap", "Change Bomb Cap", "bomb"), ("department_cooldown_override", "Dpt Order Cooldown", "dollar-sign"),
+            ("makeNerd", Tx.make_n_e_r_d.Text, "robot"), ("ctf_instagib", Tx.ctf_instagib_mode.Text, "flag"), ("mass_heal", Tx.mass_heal_everyone.Text, "plus"),
+            ("power", Tx.all_areas_powered.Text, "bolt"), ("unpower", Tx.all_areas_unpowered.Text, "moon"), ("quickpower", Tx.recharge_smess.Text, "plug"),
+            ("anon_name", Tx.anonymous_names.Text, "user-ninja"), ("tripleAI", Tx.triple_ai_mode.Text, "robot"), ("onlyone", Tx.there_can_only_be.Text, "bullhorn"),
+            ("guns", Tx.summon_guns.Text, "grin-beam-sweat"), ("magic", Tx.summon_magic.Text, "magic"), ("events", Tx.summon_events.Text, "meteor"),
+            ("eagles", Tx.egalitarian_station.Text, "hammer"), ("send_shuttle_back", Tx.send_shuttle_back.Text, "house"), ("ore_vents", Tx.tap_ore_vents.Text, "oil-well"),
+            ("customportal", Tx.custom_portal_storm.Text, "bullseye"), ("changebombcap", Tx.change_bomb_cap.Text, "bomb"), ("department_cooldown_override", Tx.dpt_order_cooldown.Text, "dollar-sign"),
         },
         // tg: Secrets.jsx:342
         FunForYou => new[]
         {
-            ("antag_all", "Everyone is the antag", "user-secret"), ("massbraindamage", "Everyone gets brain damage", "brain"),
-            ("allspecies", "Change everyone's species", "hand-lizard"), ("monkey", "Change everyone to monkeys", "paw"),
-            ("floorlava", "The floor is lava! (DANGEROUS: extremely lame)", "fire"), ("anime", "Chinese Cartoons! (DANGEROUS: no going back, also fuck you)", "fire"),
-            ("masspurrbation", "Mass Purrbation", "cat"), ("massremovepurrbation", "Cure Purrbation", "user"),
-            ("cascade", "CASCAAADE", "explosion"), ("meteormode", "Toggle Meteor Mode", "burst"),
-            ("massimmerse", "Fully Immerse Everyone", "flushed"), ("unmassimmerse", "Shatter the Immersion", "sync-alt"),
-            ("towerOfBabel", "Tower of Babel", "comment-slash"), ("cureTowerOfBabel", "Undo Tower of Babel", "comment"),
+            ("antag_all", Tx.everyone_is_the_antag.Text, "user-secret"), ("massbraindamage", Tx.everyone_gets_brain_damage.Text, "brain"),
+            ("allspecies", Tx.change_everyones_species.Text, "hand-lizard"), ("monkey", Tx.change_everyone_to_monkeys.Text, "paw"),
+            ("floorlava", Tx.the_floor_is_lava_dangerous_extremely_la.Text, "fire"), ("anime", Tx.chinese_cartoons_dangerous_no_going_back.Text, "fire"),
+            ("masspurrbation", Tx.mass_purrbation.Text, "cat"), ("massremovepurrbation", Tx.cure_purrbation.Text, "user"),
+            ("cascade", Tx.cascaaade.Text, "explosion"), ("meteormode", Tx.toggle_meteor_mode.Text, "burst"),
+            ("massimmerse", Tx.fully_immerse_everyone.Text, "flushed"), ("unmassimmerse", Tx.shatter_the_immersion.Text, "sync-alt"),
+            ("towerOfBabel", Tx.tower_of_babel.Text, "comment-slash"), ("cureTowerOfBabel", Tx.undo_tower_of_babel.Text, "comment"),
         },
         // tg: Secrets.jsx:107
         _ => new[]
         {
-            ("clear_virus", "Cure all diseases", "plus"), ("virus", "Trigger Outbreak", "biohazard"), ("fix_gravity", "Fix station gravity", "plane-slash"),
-            ("blackout", "Break all lights", "grin-beam-sweat"), ("whiteout", "Fix all lights", "magic"),
-            ("list_bombers", "List Bombers", "bomb"), ("list_signalers", "List Signalers", "signal"), ("list_lawchanges", "List laws", "robot"),
-            ("manifest", "Show Manifest", "address-book"), ("dna", "Show DNA", "dna"), ("fingerprints", "Show Fingerprints", "fingerprint"),
-            ("ctfbutton", "Toggle CTF", "flag"), ("tdomereset", "Reset Thunderdome", "sync-alt"),
-            ("set_name", "Rename Station", "pencil-alt"), ("reset_name", "Default Station Name", "eraser"),
-            ("moveferry", "Move the CentCom ferry", "ship"), ("togglearrivals", "Toggle the arrivals shuttle", "plane-arrival"), ("movelaborshuttle", "Move the labor shuttle", "truck"),
+            ("clear_virus", Tx.cure_all_diseases.Text, "plus"), ("virus", Tx.trigger_outbreak.Text, "biohazard"), ("fix_gravity", Tx.fix_station_gravity.Text, "plane-slash"),
+            ("blackout", Tx.break_all_lights.Text, "grin-beam-sweat"), ("whiteout", Tx.fix_all_lights.Text, "magic"),
+            ("list_bombers", Tx.list_bombers.Text, "bomb"), ("list_signalers", Tx.list_signalers.Text, "signal"), ("list_lawchanges", Tx.list_laws.Text, "robot"),
+            ("manifest", Tx.show_manifest.Text, "address-book"), ("dna", Tx.show_dna.Text, "dna"), ("fingerprints", Tx.show_fingerprints.Text, "fingerprint"),
+            ("ctfbutton", Tx.toggle_ctf.Text, "flag"), ("tdomereset", Tx.reset_thunderdome.Text, "sync-alt"),
+            ("set_name", Tx.rename_station.Text, "pencil-alt"), ("reset_name", Tx.default_station_name.Text, "eraser"),
+            ("moveferry", Tx.move_the_centcom_ferry.Text, "ship"), ("togglearrivals", Tx.toggle_the_arrivals_shuttle.Text, "plane-arrival"), ("movelaborshuttle", Tx.move_the_labor_shuttle.Text, "truck"),
         },
     };
 
@@ -90,25 +91,25 @@ public static class Secrets
             rows.Add(Act(action, text, icon));
 
         // tg's theme="admin": the kit's default theme
-        return c.Window(500, 520, "Secrets Panel",
+        return c.Window(500, 520, Tx.secrets_panel.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "head" }.With(
                     new UiNode(UiKind.Section)
                     {
-                        Title = "Secrets",
+                        Title = Tx.secrets.Text,
                         Buttons = new UiNode(UiKind.Fragment).With(
-                            new UiNode(UiKind.Button) { Key = "admin_log", Text = "Admin Log", Icon = "address-card", OnClick = () => c.Act("admin_log") },
-                            new UiNode(UiKind.Button) { Key = "show_admins", Text = "Show Admins", Icon = "eye", OnClick = () => c.Act("show_admins") }),
+                            new UiNode(UiKind.Button) { Key = "admin_log", Text = Tx.admin_log.Text, Icon = "address-card", OnClick = () => c.Act("admin_log") },
+                            new UiNode(UiKind.Button) { Key = "show_admins", Text = Tx.show_admins.Text, Icon = "eye", OnClick = () => c.Act("show_admins") }),
                     }.With(
-                        new UiNode(UiKind.NoticeBox) { Color = "black", Text = "\"The first rule of adminbuse is: you don't talk about the adminbuse.\"" },
+                        new UiNode(UiKind.NoticeBox) { Color = "black", Text = Tx.the_first_rule_of_adminbuse_is_you.Text },
                         new UiNode(UiKind.Stack) { Key = "tabs" }.With(
-                            new UiNode(UiKind.StackItem) { Key = "debugging" }.With(TabButton(Debugging, "Debugging", "glasses", !isDebugger)),
-                            new UiNode(UiKind.StackItem) { Key = "helpful" }.With(TabButton(Helpful, "Helpful", "check-circle", false)),
-                            new UiNode(UiKind.StackItem) { Key = "fun" }.With(TabButton(Fun, "Fun", "smile", !isFunmin)),
-                            new UiNode(UiKind.StackItem) { Key = "funforyou" }.With(TabButton(FunForYou, "Only Fun For You", "smile-wink", !isFunmin)),
+                            new UiNode(UiKind.StackItem) { Key = "debugging" }.With(TabButton(Debugging, Tx.debugging.Text, "glasses", !isDebugger)),
+                            new UiNode(UiKind.StackItem) { Key = "helpful" }.With(TabButton(Helpful, Tx.helpful.Text, "check-circle", false)),
+                            new UiNode(UiKind.StackItem) { Key = "fun" }.With(TabButton(Fun, Tx.fun.Text, "smile", !isFunmin)),
+                            new UiNode(UiKind.StackItem) { Key = "funforyou" }.With(TabButton(FunForYou, Tx.only_fun_for_you.Text, "smile-wink", !isFunmin)),
                             new UiNode(UiKind.StackItem) { Key = "gauge" }.With(
                                 new UiNode(UiKind.LabeledControls).With(
-                                    new UiNode(UiKind.LabeledControl) { Label = "Chances of admin complaint", MinWidth = "66px" }.With(
+                                    new UiNode(UiKind.LabeledControl) { Label = Tx.chances_of_admin_complaint.Text, MinWidth = "66px" }.With(
                                         new UiNode(UiKind.RoundGauge)
                                         {
                                             Key = "complaint",
@@ -121,7 +122,7 @@ public static class Secrets
                                             Format = value => value.ToString("0") + "%",
                                         })))))),
                 new UiNode(UiKind.StackItem) { Key = "tab", Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Title = title + " Or: " + blurb, Fill = true, Scrollable = true }.With(
+                    new UiNode(UiKind.Section) { Title = Loc.T(Tx.or, title, blurb), Fill = true, Scrollable = true }.With(
                         new UiNode(UiKind.Stack) { Vertical = true }.With(rows)))));
     }
 }

@@ -5,6 +5,10 @@
     <AssemblyName>Anomaly.Tools.Locale</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <!-- the client's code is rewritten on its syntax tree; the version is the analyzer project's -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Core\Locale\Anomaly.Core.Locale.csproj" />
     <!-- TextGroup: the reader of the English texts, so what the tool writes is checked by what the game reads -->
     <ProjectReference Include="..\..\src\Core\DmShim\Anomaly.Core.DmShim.csproj" />

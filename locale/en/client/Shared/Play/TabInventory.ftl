@@ -1,0 +1,9 @@
+head = Head
+eyes = Eyes
+mouth = Mouth
+chest = Chest
+groin = Groin
+left-arm = Left arm
+right-arm = Right arm
+left-leg = Left leg
+right-leg = Right leg

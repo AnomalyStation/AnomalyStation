@@ -1,0 +1,10 @@
+off-the-name-only = Off: the name only
+classic-tgs-keyed-actions = Classic: tg's keyed actions
+basic-the-main-actions = Basic: the main actions
+all-every-action = All: every action
+actions-listed-beside-the-crosshair = Actions listed beside the crosshair
+hints-beside-the-crosshair = Hints beside the crosshair
+held-items-hint-strip-over-the-hands = Held item's hint strip over the hands
+show-the-keys = Show the keys
+text-only-no-chips-boxes-or-backgrounds = Text only (no chips, boxes or backgrounds)
+hint-opacity = Hint opacity

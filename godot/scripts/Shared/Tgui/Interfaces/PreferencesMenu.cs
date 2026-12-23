@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PreferencesMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,17 +39,17 @@ public static partial class PreferencesMenu
     // preferences/gender.ts
     private static readonly (string Gender, string Icon, string Text)[] Genders =
     {
-        ("male", "mars", "He/Him"),
-        ("female", "venus", "She/Her"),
-        ("plural", "transgender", "They/Them"),
-        ("neuter", "neuter", "It/Its"),
+        ("male", "mars", Tx.he_him.Text),
+        ("female", "venus", Tx.she_her.Text),
+        ("plural", "transgender", Tx.they_them.Text),
+        ("neuter", "neuter", Tx.it_its.Text),
     };
 
     // PreferencesMenu/index.tsx PrefsWindowInner: the window by data.window (PrefsWindow.Character 0, Game 1, Keybindings 2)
     public static UiNode Render(TguiContext c)
     {
         int window = (int)c.Data.Num("window");
-        string title = window switch { 1 => "Game Preferences", 2 => "Keybindings", _ => "Character Preferences" };
+        string title = window switch { 1 => Tx.game_preferences.Text, 2 => Tx.keybindings.Text, _ => Tx.character_preferences.Text };
         UiNode content = window == 0 ? CharacterWindow(c) : GameWindow(c, window == 2);
         return c.Window(920, 770, title, content);
     }
@@ -56,18 +57,18 @@ public static partial class PreferencesMenu
     // GamePreferences/index.tsx GamePreferenceWindow: the Settings and Keybindings page buttons over the page (startingPage: Keybindings for window 2)
     private static UiNode GameWindow(TguiContext c, bool startOnKeybindings)
     {
-        string current = c.UseState("gamePage", startOnKeybindings ? "Keybindings" : "Settings");
+        string current = c.UseState("gamePage", startOnKeybindings ? Tx.keybindings.Text : Tx.settings.Text);
         UiNode Page(string text) => new UiNode(UiKind.StackItem) { Key = "page:" + text, Grow = 1 }.With(new UiNode(UiKind.Button)
         {
             Text = text, Fluid = true, TextAlign = "center", Selected = current == text, OnClick = () => c.SetState("gamePage", text),
         });
         return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "pages" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(Page("Settings"), Page("Keybindings"))),
+            new UiNode(UiKind.StackItem) { Key = "pages" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(Page(Tx.settings.Text), Page(Tx.keybindings.Text))),
             new UiNode(UiKind.Divider) { Key = "divider" },
-            new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(current == "Keybindings"
+            new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(current == Tx.keybindings.Text
                 // DEVIATION(DV1581): tg's page lists the keybinding datums for BYOND's key capture; the port's keys are rebound on the Controls page of the
                 // client's options (D430), which sends them to the server (KeyLayout)
-                ? new UiNode(UiKind.NoticeBox) { Key = "keys", Text = "The keys are rebound on the Controls page of the options window (F10)." }
+                ? new UiNode(UiKind.NoticeBox) { Key = "keys", Text = Tx.the_keys_are_rebound_on_the_controls.Text }
                 : GamePreferencesPage(c)));
     }
 
@@ -85,10 +86,10 @@ public static partial class PreferencesMenu
             var label = new UiNode(UiKind.Box) { Key = "label", Text = name, Tooltip = known ? feature.Description : null };
             UiNode input = known
                 ? GameValueInput(c, preference.Key, preference.Value, c.Data.Get("constant_data")?.Get(preference.Key), feature.Kind)
-                : new UiNode(UiKind.Box) { Key = "unknown", Bold = true, Color = "red", Text = "...is not filled out properly!!!" };
+                : new UiNode(UiKind.Box) { Key = "unknown", Bold = true, Color = "red", Text = Tx.is_not_filled_out_properly.Text };
             var row = new UiNode(UiKind.Stack) { Key = "row:" + preference.Key, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(label), new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(input));
-            string category = known ? feature.Category : "ERROR";
+            string category = known ? feature.Category : Tx.error.Text;
             if (!rows.TryGetValue(category, out var list))
                 rows[category] = list = new();
             list.Add((name, row));
@@ -145,19 +146,19 @@ public static partial class PreferencesMenu
     // CharacterPreferences/index.tsx CharacterPreferenceWindow: the page in useState (Page.Main first) and the PageButtons that set it
     private static UiNode CharacterWindow(TguiContext c)
     {
-        string current = c.UseState("page", "Character");
+        string current = c.UseState("page", Tx.character.Text);
         // PageButton's otherActivePages: the Character button stays selected on the species page
         UiNode Page(string text, bool ported) => new UiNode(UiKind.StackItem) { Key = "page:" + text, Grow = 1 }.With(new UiNode(UiKind.Button)
         {
-            Text = text, Fluid = true, TextAlign = "center", Selected = current == text || text == "Character" && current == "Species", Disabled = !ported,
-            Tooltip = ported ? null : "Not ported yet",
+            Text = text, Fluid = true, TextAlign = "center", Selected = current == text || text == Tx.character.Text && current == Tx.species.Text, Disabled = !ported,
+            Tooltip = ported ? null : Tx.not_ported_yet.Text,
             OnClick = () => c.SetState("page", text),
         });
         var window = new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "profiles" }.With(CharacterProfiles(c)),
             new UiNode(UiKind.Divider) { Key = "profilesDivider" },
             new UiNode(UiKind.StackItem) { Key = "pages" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
-                Page("Character", true), Page("Loadout", true), Page("Occupations", true), Page("Antagonists", true), Page("Quirks and Personality", true))),
+                Page(Tx.character.Text, true), Page(Tx.loadout.Text, true), Page(Tx.occupations.Text, true), Page(Tx.antagonists.Text, true), Page(Tx.quirks_and_personality.Text, true))),
             new UiNode(UiKind.Divider) { Key = "divider" },
             new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(current switch
             {
@@ -171,7 +172,7 @@ public static partial class PreferencesMenu
         if (c.Data.Get("read_only")?.Truthy == true)
         {
             ReadOnly(window);
-            window.Children.Insert(0, new UiNode(UiKind.StackItem) { Key = "readOnly" }.With(new UiNode(UiKind.NoticeBox) { Text = "The character can be changed only in the lobby." }));
+            window.Children.Insert(0, new UiNode(UiKind.StackItem) { Key = "readOnly" }.With(new UiNode(UiKind.NoticeBox) { Text = Tx.the_character_can_be_changed_only_in.Text }));
         }
         return window;
     }
@@ -184,7 +185,7 @@ public static partial class PreferencesMenu
         HashSet<UiNode> pages = window.Walk().Where(n => n.Key?.StartsWith("page:", StringComparison.Ordinal) == true || n.Key == "antags").SelectMany(n => n.Walk()).ToHashSet();
         foreach (UiNode n in window.Walk())
             if (n.Kind is UiKind.Button or UiKind.ImageButton or UiKind.Dropdown or UiKind.Input or UiKind.NumberInput && !pages.Contains(n) && n.Key != "loadoutSearch"
-                && n.Icon is not ("chevron-left" or "chevron-right") && n.Tooltip != "Rotate" && n.Text != "Job Clothes")
+                && n.Icon is not ("chevron-left" or "chevron-right") && n.Tooltip != Tx.rotate.Text && n.Text != Tx.job_clothes.Text)
                 n.Disabled = true;
     }
 
@@ -197,7 +198,7 @@ public static partial class PreferencesMenu
         return new UiNode(UiKind.Stack) { Justify = "center" }.With(profiles.Select((profile, slot) =>
             new UiNode(UiKind.StackItem) { Key = "slot:" + slot }.With(new UiNode(UiKind.Button)
             {
-                Text = profile.Kind == UiValueKind.Null ? "New Character" : profile.Text, Selected = slot == active, Fluid = true,
+                Text = profile.Kind == UiValueKind.Null ? Tx.new_character.Text : profile.Text, Selected = slot == active, Fluid = true,
                 OnClick = () => c.Act("change_slot", ("slot", slot + 1)),
             })));
     }
@@ -216,43 +217,43 @@ public static partial class PreferencesMenu
     // antagonists/antagonists/*.ts (each description's whitespace collapsed as the page shows it)
     internal static readonly Antagonist[] Antagonists =
     {
-        new("abductor", "Abductor", Category.Midround, null, "Abductors are technologically advanced alien society set on cataloging all species in the system. Unfortunately for their subjects their methods are quite invasive.", "You and a partner will become the abductor scientist and agent duo. As an agent, abduct unassuming victims and bring them back to your UFO. As a scientist, scout out victims for your agent, keep them safe, and operate on whoever they bring back."),
-        new("blob", "Blob", Category.Midround, null, "The blob infests the station and destroys everything in its path, including hull, fixtures, and creatures. Spread your mass, collect resources, and consume the entire station. Make sure to prepare your defenses, because the crew will be alerted to your presence!"),
-        new("blobinfection", "Blob Infection", Category.Midround, null, "At any point in the middle of the shift, be strucken with an infection that will turn you into the terrifying blob.", "The blob infests the station and destroys everything in its path, including hull, fixtures, and creatures. Spread your mass, collect resources, and consume the entire station. Make sure to prepare your defenses, because the crew will be alerted to your presence!"),
-        new("bloodbrother", "Blood Brother", Category.Roundstart, null, "Team up with other crew members as blood brothers to combine the strengths of your departments, break each other out of prison, and overwhelm the station."),
-        new("bloodworm", "Blood Worm", Category.Roundstart, null, "Become a giant, parasitic blood worm. Start as a hatchling in a host, consume blood and conquer the entire station alongside your siblings!"),
-        new("bloodworminfestation", "Blood Worm Infestation", Category.Midround, null, "Become a giant, parasitic blood worm. Start as a hatchling, take hosts, consume blood and conquer the entire station alongside your siblings!"),
-        new("changeling", "Changeling", Category.Roundstart, null, "A highly intelligent alien predator that is capable of altering their shape to flawlessly resemble a human.", "Transform yourself or others into different identities, and buy from an arsenal of biological weaponry with the DNA you collect."),
-        new("changelingmidround", "Space Changeling", Category.Midround, null, "A midround changeling does not receive a crew identity, instead arriving from space. This will be more difficult than being a round-start changeling!", "Transform yourself or others into different identities, and buy from an arsenal of biological weaponry with the DNA you collect."),
-        new("clownoperative", "Clown Operative", Category.Roundstart, null, "Honk! You have been chosen, for better or worse to join the Syndicate Clown Operative strike team. Your mission, whether or not you choose to tickle it, is to honk Nanotrasen's most advanced research facility! That's right, you're going to Clown Station 13.", "Retrieve the nuclear authentication disk, use it to activate the nuclear fission explosive, and destroy the station."),
-        new("clownoperativemidround", "Clown Ass-ailant", Category.Midround, null, "A form of clown operative that is offered to ghosts in the middle of the shift.", "Retrieve the nuclear authentication disk, use it to activate the nuclear fission explosive, and destroy the station."),
-        new("cultist", "Cultist", Category.Roundstart, null, "The Geometer of Blood, Nar-Sie, has sent a number of her followers to Space Station 13. As a cultist, you have an abundance of cult magics at your disposal, something for all situations. You must work with your brethren to summon an avatar of your eldritch goddess!", "Armed with blood magic, convert crew members to the Blood Cult, sacrifice those who get in the way, and summon Nar-Sie."),
-        new("fugitive", "Fugitive", Category.Midround, null, "Wherever you come from, you're being hunted. You have 10 minutes to prepare before fugitive hunters arrive and start hunting you and your friends down!"),
-        new("glitch", "Glitch", Category.Midround, null, "The virtual domain is a dangerous place for bitrunners. Make it so.", "You are a short-term antagonist, a glitch in the system. Use martial arts \\ and lethal weaponry to terminate organics."),
-        new("headrevolutionary", "Head Revolutionary", Category.Roundstart, null, "VIVA LA REVOLUTION!", "Armed with a flash, convert as many people to the revolution as you can. Kill or exile all heads of staff on the station."),
-        new("heretic", "Heretic", Category.Roundstart, null, "Forgotten, devoured, gutted. Humanity has forgotten the eldritch forces of decay, but the mansus veil has weakened. We will make them taste fear again...", "Find hidden influences and sacrifice crew members to gain magical powers and ascend as one of several paths."),
-        new("loneoperative", "Lone Operative", Category.Midround, null, "A solo nuclear operative that has a higher chance of spawning the longer the nuclear authentication disk stays in one place.", "Retrieve the nuclear authentication disk, use it to activate the nuclear fission explosive, and destroy the station."),
-        new("malfai", "Malfunctioning AI", Category.Roundstart, null, "With a law zero to complete your objectives at all costs, combine your omnipotence and malfunction modules to wreak havoc across the station. Go delta to destroy the station and all those who opposed you."),
-        new("malfaimidround", "Value Drifted AI", Category.Midround, null, "A form of malfunctioning AI that is given to existing AIs in the middle of the shift.", "With a law zero to complete your objectives at all costs, combine your omnipotence and malfunction modules to wreak havoc across the station. Go delta to destroy the station and all those who opposed you."),
-        new("nightmare", "Nightmare", Category.Midround, null, "Use your light eater to break sources of light to survive and thrive. Jaunt through the darkness and seek your prey with night vision."),
-        new("obsessed", "Obsessed", Category.Midround, null, "You're obsessed with someone! Your obsession may begin to notice their personal items are stolen and their coworkers have gone missing, but will they realize they are your next victim in time?"),
-        new("operative", "Nuclear Operative", Category.Roundstart, null, "Congratulations, agent. You have been chosen to join the Syndicate Nuclear Operative strike team. Your mission, whether or not you choose to accept it, is to destroy Nanotrasen's most advanced research facility! That's right, you're going to Space Station 13.", "Retrieve the nuclear authentication disk, use it to activate the nuclear fission explosive, and destroy the station."),
-        new("operativemidround", "Nuclear Assailant", Category.Midround, null, "A form of nuclear operative that is offered to ghosts in the middle of the shift.", "Retrieve the nuclear authentication disk, use it to activate the nuclear fission explosive, and destroy the station."),
-        new("paradoxclone", "Paradox Clone", Category.Midround, null, "A freak time-space anomaly has teleported you into another reality! Now you have to find your counterpart and kill and replace them."),
-        new("provocateur", "Provocateur", Category.Latejoin, null, "A form of head revolutionary that can activate when joining an ongoing shift.", "Armed with a flash, convert as many people to the revolution as you can. Kill or exile all heads of staff on the station."),
-        new("revenant", "Revenant", Category.Midround, null, "Become the mysterious revenant. Break windows, overload lights, and eat the crew's life force, all while talking to your old community of disgruntled ghosts."),
-        new("sentiencepotionspawn", "Sentient Creature", Category.Midround, null, "Either by cosmic happenstance, or due to crew's shenanigans, you have been given sentience!", "This is a blanket preference. The more benign ones include random human level intelligence events, the cargorilla, and creatures uplifted via sentience potions. The less friendly ones include the regal rat, and the boosted mining elite mobs."),
-        new("spacedragon", "Space Dragon", Category.Midround, null, "Become a ferocious space dragon. Breathe fire, summon an army of space carps, crush walls, and terrorize the station."),
-        new("spaceninja", "Space Ninja", Category.Midround, null, "The Spider Clan practice a sort of augmentation of human flesh in order to achieve a more perfect state of being and follow Postmodern Space Bushido.", "Become a conniving space ninja, equipped with a katana, gloves to hack into airlocks and APCs, a suit to make you go near-invisible, as well as a variety of abilities in your kit. Hack into arrest consoles to mark everyone as arrest, and even hack into communication consoles to summon more threats to cause chaos on the station!"),
-        new("spy", "Spy", Category.Roundstart, null, "Your mission, should you choose to accept it: Infiltrate Space Station 13. Disguise yourself as a member of their crew and steal vital equipment. Should you be caught or killed, your employer will disavow any knowledge of your actions. Good luck agent.", "Complete Spy Bounties to earn rewards from your employer. Use these rewards to sow chaos and mischief!"),
-        new("stowawaychangeling", "Stowaway Changeling", Category.Latejoin, null, "A Changeling that found its way onto the shuttle unbeknownst to the crewmembers on board.", "Transform yourself or others into different identities, and buy from an arsenal of biological weaponry with the DNA you collect."),
-        new("syndicateinfiltrator", "Syndicate Infiltrator", Category.Latejoin, -1, "A form of traitor that can activate when joining an ongoing shift.", "Start with an uplink to purchase your gear and take on your sinister objectives. Ascend through the ranks and become an infamous legend."),
-        new("syndicatesleeperagent", "Syndicate Sleeper Agent", Category.Midround, -1, "A form of traitor that can activate at any point in the middle of the shift.", "Start with an uplink to purchase your gear and take on your sinister objectives. Ascend through the ranks and become an infamous legend."),
-        new("traitor", "Traitor", Category.Roundstart, -1, "An unpaid debt. A score to be settled. Maybe you were just in the wrong place at the wrong time. Whatever the reasons, you were selected to infiltrate Space Station 13.", "Start with an uplink to purchase your gear and take on your sinister objectives. Ascend through the ranks and become an infamous legend."),
-        new("voidwalker", "Voidwalker", Category.Midround, null, "Move through space and pull people into the void. Declare solars an independent nation."),
-        new("wizard", "Wizard", Category.Roundstart, null, "\"GREETINGS. WE'RE THE WIZARDS OF THE WIZARD'S FEDERATION.\"", "Choose between a variety of powerful spells in order to cause chaos among Space Station 13."),
-        new("wizardmidround", "Wizard (Midround)", Category.Midround, null, "A form of wizard that is offered to ghosts in the middle of the shift.", "Choose between a variety of powerful spells in order to cause chaos among Space Station 13."),
-        new("xenomorph", "Xenomorph", Category.Midround, null, "Become the extraterrestrial xenomorph. Start as a larva, and progress your way up the caste, including even the Queen!"),
+        new("abductor", Tx.abductor.Text, Category.Midround, null, Tx.abductors_are_technologically_advanced_a.Text, Tx.you_and_a_partner_will_become_the.Text),
+        new("blob", Tx.blob.Text, Category.Midround, null, Tx.the_blob_infests_the_station_and_destroy.Text),
+        new("blobinfection", Tx.blob_infection.Text, Category.Midround, null, Tx.at_any_point_in_the_middle_of.Text, Tx.the_blob_infests_the_station_and_destroy.Text),
+        new("bloodbrother", Tx.blood_brother.Text, Category.Roundstart, null, Tx.team_up_with_other_crew_members_as.Text),
+        new("bloodworm", Tx.blood_worm.Text, Category.Roundstart, null, Tx.become_a_giant_parasitic_blood_worm_star.Text),
+        new("bloodworminfestation", Tx.blood_worm_infestation.Text, Category.Midround, null, Tx.become_a_giant_parasitic_blood_worm_star_2.Text),
+        new("changeling", Tx.changeling.Text, Category.Roundstart, null, Tx.a_highly_intelligent_alien_predator_that.Text, Tx.transform_yourself_or_others_into_differ.Text),
+        new("changelingmidround", Tx.space_changeling.Text, Category.Midround, null, Tx.a_midround_changeling_does_not_receive_a.Text, Tx.transform_yourself_or_others_into_differ.Text),
+        new("clownoperative", Tx.clown_operative.Text, Category.Roundstart, null, Tx.honk_you_have_been_chosen_for_better.Text, Tx.retrieve_the_nuclear_authentication_disk.Text),
+        new("clownoperativemidround", Tx.clown_ass_ailant.Text, Category.Midround, null, Tx.a_form_of_clown_operative_that_is.Text, Tx.retrieve_the_nuclear_authentication_disk.Text),
+        new("cultist", Tx.cultist.Text, Category.Roundstart, null, Tx.the_geometer_of_blood_nar_sie_has.Text, Tx.armed_with_blood_magic_convert_crew_memb.Text),
+        new("fugitive", Tx.fugitive.Text, Category.Midround, null, Tx.wherever_you_come_from_youre_being_hunte.Text),
+        new("glitch", Tx.glitch.Text, Category.Midround, null, Tx.the_virtual_domain_is_a_dangerous_place.Text, Tx.you_are_a_short_term_antagonist_a.Text),
+        new("headrevolutionary", Tx.head_revolutionary.Text, Category.Roundstart, null, Tx.viva_la_revolution.Text, Tx.armed_with_a_flash_convert_as_many.Text),
+        new("heretic", Tx.heretic.Text, Category.Roundstart, null, Tx.forgotten_devoured_gutted_humanity_has_f.Text, Tx.find_hidden_influences_and_sacrifice_cre.Text),
+        new("loneoperative", Tx.lone_operative.Text, Category.Midround, null, Tx.a_solo_nuclear_operative_that_has_a.Text, Tx.retrieve_the_nuclear_authentication_disk.Text),
+        new("malfai", Tx.malfunctioning_ai.Text, Category.Roundstart, null, Tx.with_a_law_zero_to_complete_your.Text),
+        new("malfaimidround", Tx.value_drifted_ai.Text, Category.Midround, null, Tx.a_form_of_malfunctioning_ai_that_is.Text, Tx.with_a_law_zero_to_complete_your.Text),
+        new("nightmare", Tx.nightmare.Text, Category.Midround, null, Tx.use_your_light_eater_to_break_sources.Text),
+        new("obsessed", Tx.obsessed.Text, Category.Midround, null, Tx.youre_obsessed_with_someone_your_obsessi.Text),
+        new("operative", Tx.nuclear_operative.Text, Category.Roundstart, null, Tx.congratulations_agent_you_have_been_chos.Text, Tx.retrieve_the_nuclear_authentication_disk.Text),
+        new("operativemidround", Tx.nuclear_assailant.Text, Category.Midround, null, Tx.a_form_of_nuclear_operative_that_is.Text, Tx.retrieve_the_nuclear_authentication_disk.Text),
+        new("paradoxclone", Tx.paradox_clone.Text, Category.Midround, null, Tx.a_freak_time_space_anomaly_has_teleporte.Text),
+        new("provocateur", Tx.provocateur.Text, Category.Latejoin, null, Tx.a_form_of_head_revolutionary_that_can.Text, Tx.armed_with_a_flash_convert_as_many.Text),
+        new("revenant", Tx.revenant.Text, Category.Midround, null, Tx.become_the_mysterious_revenant_break_win.Text),
+        new("sentiencepotionspawn", Tx.sentient_creature.Text, Category.Midround, null, Tx.either_by_cosmic_happenstance_or_due_to.Text, Tx.this_is_a_blanket_preference_the_more.Text),
+        new("spacedragon", Tx.space_dragon.Text, Category.Midround, null, Tx.become_a_ferocious_space_dragon_breathe.Text),
+        new("spaceninja", Tx.space_ninja.Text, Category.Midround, null, Tx.the_spider_clan_practice_a_sort_of.Text, Tx.become_a_conniving_space_ninja_equipped.Text),
+        new("spy", Tx.spy.Text, Category.Roundstart, null, Tx.your_mission_should_you_choose_to_accept.Text, Tx.complete_spy_bounties_to_earn_rewards_fr.Text),
+        new("stowawaychangeling", Tx.stowaway_changeling.Text, Category.Latejoin, null, Tx.a_changeling_that_found_its_way_onto.Text, Tx.transform_yourself_or_others_into_differ.Text),
+        new("syndicateinfiltrator", Tx.syndicate_infiltrator.Text, Category.Latejoin, -1, Tx.a_form_of_traitor_that_can_activate.Text, Tx.start_with_an_uplink_to_purchase_your.Text),
+        new("syndicatesleeperagent", Tx.syndicate_sleeper_agent.Text, Category.Midround, -1, Tx.a_form_of_traitor_that_can_activate_2.Text, Tx.start_with_an_uplink_to_purchase_your.Text),
+        new("traitor", Tx.traitor.Text, Category.Roundstart, -1, Tx.an_unpaid_debt_a_score_to_be.Text, Tx.start_with_an_uplink_to_purchase_your.Text),
+        new("voidwalker", Tx.voidwalker.Text, Category.Midround, null, Tx.move_through_space_and_pull_people_into.Text),
+        new("wizard", Tx.wizard.Text, Category.Roundstart, null, Tx.greetings_were_the_wizards_of_the_wizard.Text, Tx.choose_between_a_variety_of_powerful_spe.Text),
+        new("wizardmidround", Tx.wizard_midround.Text, Category.Midround, null, Tx.a_form_of_wizard_that_is_offered.Text, Tx.choose_between_a_variety_of_powerful_spe.Text),
+        new("xenomorph", Tx.xenomorph.Text, Category.Midround, null, Tx.become_the_extraterrestrial_xenomorph_st.Text),
     };
 
     // AntagsPage.tsx:24 binaryInsertAntag: each category sorted by `${priority}_${name}` (an unset priority is "undefined")
@@ -262,9 +263,9 @@ public static partial class PreferencesMenu
     // AntagsPage.tsx:224 AntagsPage
     private static UiNode AntagsPage(TguiContext c)
         => new UiNode(UiKind.Box) { Key = "antags" }.With(
-            AntagSelection(c, "Roundstart", AntagsOf(Category.Roundstart).ToArray()),
-            AntagSelection(c, "Midround", AntagsOf(Category.Midround).ToArray()),
-            AntagSelection(c, "Latejoin", AntagsOf(Category.Latejoin).ToArray()));
+            AntagSelection(c, Tx.roundstart.Text, AntagsOf(Category.Roundstart).ToArray()),
+            AntagSelection(c, Tx.midround.Text, AntagsOf(Category.Midround).ToArray()),
+            AntagSelection(c, Tx.latejoin.Text, AntagsOf(Category.Latejoin).ToArray()));
 
     // AntagsPage.tsx:53 AntagSelection: the section's predicted state starts as the server's selected_antags
     private static UiNode AntagSelection(TguiContext c, string name, Antagonist[] antagonists)
@@ -303,7 +304,7 @@ public static partial class PreferencesMenu
             var parent = new UiNode(UiKind.Button)
             {
                 Key = "icon", Circular = true, Width = "96px", Height = "96px", Color = state switch { "on" => "green", "off" => "red", _ => "grey" },
-                Tooltip = isBanned ? "You are banned from " + antagonist.Name + "." : string.Join("\n\n", antagonist.Description),
+                Tooltip = isBanned ? Loc.T(Tx.you_are_banned_from, antagonist.Name) : string.Join("\n\n", antagonist.Description),
                 Slashed = isBanned, Selected = state == "on",
                 OnClick = () =>
                 {
@@ -315,7 +316,7 @@ public static partial class PreferencesMenu
             if (picture != null && picture.Items.Count >= 2)
                 parent.With(new UiNode(UiKind.Box) { Key = "picture", DmIcon = picture.Items[0].AsStr(), DmIconState = picture.Items[1].AsStr(), Size = 3, Opacity = state == "on" ? null : 0.5 });
             if (daysLeft > 0)
-                parent.With(new UiNode(UiKind.Box) { Key = "days", Bold = false, Text = daysLeft.ToString(System.Globalization.CultureInfo.InvariantCulture) + " days left" });
+                parent.With(new UiNode(UiKind.Box) { Key = "days", Bold = false, Text = Loc.T(Tx.days_left, daysLeft.ToString(System.Globalization.CultureInfo.InvariantCulture)) });
             flex.With(new UiNode(UiKind.StackItem) { Key = "antag:" + antagonist.Key }.With(new UiNode(UiKind.Stack) { Vertical = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "name", Width = "100px" }.With(new UiNode(UiKind.Box) { Bold = true, TextAlign = "center", Text = antagonist.Name }),
                 new UiNode(UiKind.StackItem) { Key = "parent", Align = "center" }.With(parent))));
@@ -325,8 +326,8 @@ public static partial class PreferencesMenu
         {
             Key = "section:" + name, Title = name,
             Buttons = new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Button) { Key = "enable", Color = "good", Text = "Enable All", OnClick = () => Toggle(antagonistKeys, true) },
-                new UiNode(UiKind.Button) { Key = "disable", Color = "bad", Text = "Disable All", OnClick = () => Toggle(antagonistKeys, false) }),
+                new UiNode(UiKind.Button) { Key = "enable", Color = "good", Text = Tx.enable_all.Text, OnClick = () => Toggle(antagonistKeys, true) },
+                new UiNode(UiKind.Button) { Key = "disable", Color = "bad", Text = Tx.disable_all.Text, OnClick = () => Toggle(antagonistKeys, false) }),
         }.With(flex);
     }
 
@@ -336,7 +337,7 @@ public static partial class PreferencesMenu
     private const int PriorityLow = 1, PriorityMedium = 2, PriorityHigh = 3;
     private static readonly (int Value, string Text)[] JoblessRoles =
     {
-        (1, "Join as {0} if unavailable"), (2, "Join as a random job if unavailable"), (3, "Return to lobby if unavailable"),
+        (1, "Join as {0} if unavailable"), (2, Tx.join_as_a_random_job_if_unavailable.Text), (3, Tx.return_to_lobby_if_unavailable.Text),
     };
 
     // JobsPage: the jobless role dropdown over three columns of departments, each column under its priority headers
@@ -349,9 +350,9 @@ public static partial class PreferencesMenu
                 new UiNode(UiKind.StackItem) { Key = "characters", Grow = 1 }.With(CharacterSection(c)),
                 new UiNode(UiKind.StackItem) { Key = "jobless", Width = "280px" }.With(JoblessRoleDropdown(c)))),
             new UiNode(UiKind.StackItem) { Key = "departments" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
-                Column("left", "Engineering", "Science", "Silicon", "Assistant"),
-                Column("middle", "Captain", "Service", "Cargo"),
-                Column("right", "Security", "Medical"))));
+                Column("left", Tx.engineering.Text, Tx.science.Text, Tx.silicon.Text, Tx.assistant.Text),
+                Column("middle", Tx.captain.Text, Tx.service.Text, Tx.cargo.Text),
+                Column("right", Tx.security.Text, Tx.medical.Text))));
     }
 
     // CharacterSection: Show Characters opens tg's menu of the filled slots, each one dragged onto a job's name (JobRow). The menu is
@@ -361,7 +362,7 @@ public static partial class PreferencesMenu
         bool open = c.UseState("charactersOpen", false);
         var section = new UiNode(UiKind.Stack) { Vertical = true }.With(new UiNode(UiKind.StackItem) { Key = "show" }.With(new UiNode(UiKind.Button)
         {
-            Icon = "angle-down", Text = "Show Characters", OnClick = () => c.SetState("charactersOpen", !open),
+            Icon = "angle-down", Text = Tx.show_characters.Text, OnClick = () => c.SetState("charactersOpen", !open),
         }));
         if (!open)
             return section;
@@ -371,7 +372,7 @@ public static partial class PreferencesMenu
                 new UiNode(UiKind.StackItem) { Key = "hint" }.With(new UiNode(UiKind.Box)
                 {
                     TextAlign = "center", Wrap = true,
-                    Text = "Drag a character to a job to load that character if you are selected for that job.",
+                    Text = Tx.drag_a_character_to_a_job_to.Text,
                 }),
                 new UiNode(UiKind.StackItem) { Key = "profiles" }.With(new UiNode(UiKind.Stack).With(profiles
                     .Select((profile, index) => (profile, index))
@@ -440,11 +441,11 @@ public static partial class PreferencesMenu
         UiNode Right(string text) => new UiNode(UiKind.Box) { Text = text, TextAlign = "right", Color = "black" };
         UiNode rightSide;
         if (experience != null)
-            rightSide = Right(Math.Ceiling(experience.Num("required_playtime", 0) / 60) + "h as " + experience.Str("experience_type", ""));
+            rightSide = Right(Loc.T(Tx.h_as, Math.Ceiling(experience.Num("required_playtime", 0) / 60), experience.Str("experience_type", "")));
         else if (daysLeft > 0)
-            rightSide = Right(daysLeft + " day" + (daysLeft == 1 ? "" : "s") + " left");
+            rightSide = Right(Loc.T(Tx.day_left, daysLeft, daysLeft == 1 ? "" : "s"));
         else if (banned)
-            rightSide = Right("Banned");
+            rightSide = Right(Tx.banned.Text);
         else
             rightSide = PriorityButtons(c, name, isOverflow, priority);
 
@@ -454,7 +455,7 @@ public static partial class PreferencesMenu
         bool hovered = c.UseState("hoveringOver", "") == name;
         var nameNode = new UiNode(UiKind.Box)
         {
-            Text = name, Color = "black", Bold = isHead, Tooltip = job?.Str("description", null), FontSize = isHead && name == "Captain" ? "17px" : null,
+            Text = name, Color = "black", Bold = isHead, Tooltip = job?.Str("description", null), FontSize = isHead && name == Tx.captain.Text ? "17px" : null,
             OnDragEnter = () => c.SetState("hoveringOver", name),
             OnDrop = () =>
             {
@@ -493,15 +494,15 @@ public static partial class PreferencesMenu
         UiNode Button(string text, string color, bool enabled, int? level) => new UiNode(UiKind.StackItem) { Key = "p:" + text, Width = "22px" }.With(
             new UiNode(UiKind.Button)
             {
-                Width = "18px", Height = "18px", Color = enabled ? color : "white", Tooltip = text, Circular = true, Slashed = text == "Off",
+                Width = "18px", Height = "18px", Color = enabled ? color : "white", Tooltip = text, Circular = true, Slashed = text == Tx.off.Text,
                 OnClick = () => c.Act("set_job_preference", ("job", name), ("level", level)),
             });
         UiNode[] buttons = isOverflow
-            ? new[] { Button("Off", "light-grey", priority == 0, null), Button("On", "green", priority != 0, PriorityHigh) }
+            ? new[] { Button(Tx.off.Text, "light-grey", priority == 0, null), Button(Tx.on.Text, "green", priority != 0, PriorityHigh) }
             : new[]
             {
-                Button("Off", "light-grey", priority == 0, null), Button("Low", "red", priority == PriorityLow, PriorityLow),
-                Button("Medium", "yellow", priority == PriorityMedium, PriorityMedium), Button("High", "green", priority == PriorityHigh, PriorityHigh),
+                Button(Tx.off.Text, "light-grey", priority == 0, null), Button(Tx.low.Text, "red", priority == PriorityLow, PriorityLow),
+                Button(Tx.medium.Text, "yellow", priority == PriorityMedium, PriorityMedium), Button(Tx.high.Text, "green", priority == PriorityHigh, PriorityHigh),
             };
         return new UiNode(UiKind.Stack) { Justify = "flex-end" }.With(buttons);
     }
@@ -533,7 +534,7 @@ public static partial class PreferencesMenu
             }),
             new UiNode(UiKind.StackItem) { Key = "dice" }.With(new UiNode(UiKind.Button)
             {
-                Icon = "dice", Tooltip = "Randomize", OnClick = () => c.Act("randomize_name", ("preference", nameKey)),
+                Icon = "dice", Tooltip = Tx.randomize.Text, OnClick = () => c.Act("randomize_name", ("preference", nameKey)),
             }));
 
         // CharacterControls: the species button opens the species page; the gender shows unless the species has no sexes
@@ -544,16 +545,16 @@ public static partial class PreferencesMenu
         var controls = new UiNode(UiKind.Stack) { Key = "controlsRow" }.With(
             new UiNode(UiKind.StackItem) { Key = "rotate" }.With(new UiNode(UiKind.Button)
             {
-                Icon = "undo", FontSize = "22px", Tooltip = "Rotate", OnClick = () => c.Act("rotate"),
+                Icon = "undo", FontSize = "22px", Tooltip = Tx.rotate.Text, OnClick = () => c.Act("rotate"),
             }),
             new UiNode(UiKind.StackItem) { Key = "species" }.With(new UiNode(UiKind.Button)
             {
-                Icon = "paw", FontSize = "22px", Tooltip = "Species", OnClick = () => c.SetState("page", "Species"),
+                Icon = "paw", FontSize = "22px", Tooltip = Tx.species.Text, OnClick = () => c.SetState("page", Tx.species.Text),
             }),
             new UiNode(UiKind.StackItem) { Key = "genders", Grow = 1 }.With(showGender ? genders : null),
             new UiNode(UiKind.StackItem) { Key = "delete" }.With(new UiNode(UiKind.Button)
             {
-                Icon = "trash", FontSize = "22px", Color = "red", Tooltip = "Delete Character",
+                Icon = "trash", FontSize = "22px", Color = "red", Tooltip = Tx.delete_character.Text,
                 Disabled = ProfileNames(c).Count(n => !string.IsNullOrEmpty(n)) <= 1,
                 OnClick = () => c.SetState("deleteCharacterPopupOpen", true),
             }));
@@ -618,7 +619,7 @@ public static partial class PreferencesMenu
         bool open = c.UseState("multiNameInputOpen", false);
         var box = new UiNode(UiKind.Box) { Key = "multinames" }.With(new UiNode(UiKind.Button)
         {
-            Key = "alternate", Text = "Alternate names", Icon = "ellipsis-v", Fluid = true, Selected = open,
+            Key = "alternate", Text = Tx.alternate_names.Text, Icon = "ellipsis-v", Fluid = true, Selected = open,
             OnClick = () => c.SetState("multiNameInputOpen", !open),
         });
         if (!open || types == null)
@@ -635,11 +636,11 @@ public static partial class PreferencesMenu
             if (type.Value.Truthy("can_randomize"))
                 row.With(new UiNode(UiKind.StackItem) { Key = "dice" }.With(new UiNode(UiKind.Button)
                 {
-                    Icon = "dice", Tooltip = "Randomize", OnClick = () => c.Act("randomize_name", ("preference", key)),
+                    Icon = "dice", Tooltip = Tx.randomize.Text, OnClick = () => c.Act("randomize_name", ("preference", key)),
                 }));
             list.With(new UiNode(UiKind.LabeledItem) { Key = key, Label = type.Value.Str("explanation", key) }.With(row));
         }
-        return box.With(new UiNode(UiKind.Section) { Key = "alternatesection", Title = "Alternate names" }.With(list));
+        return box.With(new UiNode(UiKind.Section) { Key = "alternatesection", Title = Tx.alternate_names.Text }.With(list));
     }
 
     // MainPage.tsx's sizes
@@ -653,87 +654,87 @@ public static partial class PreferencesMenu
     private const int RandomAntagOnly = 1, RandomDisabled = 2, RandomEnabled = 3;
     private static readonly (int Value, string Text)[] RandomOptions =
     {
-        (RandomDisabled, "Do not randomize"),
-        (RandomEnabled, "Always randomize"),
-        (RandomAntagOnly, "Randomize when antagonist"),
+        (RandomDisabled, Tx.do_not_randomize.Text),
+        (RandomEnabled, Tx.always_randomize.Text),
+        (RandomAntagOnly, Tx.randomize_when_antagonist.Text),
     };
 
     // preferences/features: the names of the ported character preferences (character_preferences/*.tsx, species_features.tsx,
     // randomization.tsx) and which input each takes (FeatureColorInput, FeatureDropdownInput, ...)
     private static readonly Dictionary<string, string> FeatureNames = new(StringComparer.Ordinal)
     {
-        ["age"] = "Age",
-        ["body_type"] = "Body type",
-        ["skin_tone"] = "Skin tone",
-        ["eye_color"] = "Eye color",
-        ["feature_cat_ears"] = "Ears", // gaps SP1: species_features.tsx, FeatureDropdownInput
-        ["feature_cat_tail"] = "Tail",
-        ["feature_lizard_legs"] = "Legs",
-        ["feature_lizard_spines"] = "Spines",
-        ["feature_lizard_tail"] = "Tail",
-        ["feature_mcolor"] = "Mutant color", // FeatureColorInput
-        ["feature_monkey_tail"] = "Tail", // D349: species_features.tsx, FeatureDropdownInput
-        ["feature_vampire_status"] = "Vampire status", // FeatureDropdownInput
-        ["feature_fish_tail_color"] = "Fish tail color", // FeatureColorInput
-        ["feature_cerulean_frills"] = "Fish frills", // CheckboxInput
-        ["heterochromatic"] = "Heterochromatic (Right Eye) color", // FeatureColorInput
+        ["age"] = Tx.age.Text,
+        ["body_type"] = Tx.body_type.Text,
+        ["skin_tone"] = Tx.skin_tone.Text,
+        ["eye_color"] = Tx.eye_color.Text,
+        ["feature_cat_ears"] = Tx.ears.Text, // gaps SP1: species_features.tsx, FeatureDropdownInput
+        ["feature_cat_tail"] = Tx.tail.Text,
+        ["feature_lizard_legs"] = Tx.legs.Text,
+        ["feature_lizard_spines"] = Tx.spines.Text,
+        ["feature_lizard_tail"] = Tx.tail.Text,
+        ["feature_mcolor"] = Tx.mutant_color.Text, // FeatureColorInput
+        ["feature_monkey_tail"] = Tx.tail.Text, // D349: species_features.tsx, FeatureDropdownInput
+        ["feature_vampire_status"] = Tx.vampire_status.Text, // FeatureDropdownInput
+        ["feature_fish_tail_color"] = Tx.fish_tail_color.Text, // FeatureColorInput
+        ["feature_cerulean_frills"] = Tx.fish_frills.Text, // CheckboxInput
+        ["heterochromatic"] = Tx.heterochromatic_right_eye_color.Text, // FeatureColorInput
         // the quirks' own preferences, shown in their customization popups (blindfold_color.tsx, chipped.tsx, food_allergy.tsx,
         // glasses.tsx, hemiplegic.tsx, junkie.tsx, language.tsx, paint_color.tsx, paraplegic.tsx, phobia.tsx, prosthetic_limb.tsx,
         // prosthetic_organ.tsx, rds_limit.tsx, scarred_eye.tsx, spacer_born.tsx, trans_prosthetic.tsx); the iconned dropdowns
         // (chipped, glasses, language) show their icons
-        ["alcoholic"] = "Favorite Drink",
-        ["blindfold_color"] = "Blindfold color", // FeatureColorInput
-        ["chipped"] = "Chipped",
-        ["csl_strength"] = "Language Skill",
-        ["food_allergy"] = "Food Allergy",
-        ["glasses"] = "Glasses",
-        ["hemiplegic"] = "Hemiplegic",
-        ["junkie"] = "Addiction",
-        ["language"] = "Language",
-        ["language_skill"] = "Language Skill",
-        ["language_speakable"] = "Language Speakable", // CheckboxInput
-        ["paint_color"] = "Spray paint color", // FeatureColorInput
-        ["paraplegic"] = "Paraplegic",
-        ["phobia"] = "Phobia",
-        ["prosthetic"] = "Prosthetic",
-        ["prosthetic_organ"] = "Prosthetic Organ",
-        ["rds_limit"] = "Unlimit Hallucinations", // CheckboxInput
-        ["scarred_eye"] = "Scarred Eye",
-        ["smoker"] = "Favorite Brand",
-        ["spacer_height"] = "Character Height",
-        ["character_height"] = "Character Height", // height.tsx, FeatureDropdownInput
-        ["pda_theme"] = "PDA Theme", // pda.tsx, FeatureDropdownInput
-        ["pda_ringtone"] = "PDA Ringtone", // pda.tsx, FeatureShortTextInput
-        ["trans_prosthetic"] = "Augment",
-        ["facial_hair_color"] = "Facial hair color",
-        ["facial_hair_gradient"] = "Facial hair gradient",
-        ["facial_hair_gradient_color"] = "Facial hair gradient color",
-        ["hair_color"] = "Hair color",
-        ["hair_gradient"] = "Hair gradient",
-        ["hair_gradient_color"] = "Hair gradient color",
-        ["underwear_color"] = "Underwear color",
-        ["playtime_reward_cloak"] = "Don gamer cloak", // playtime_reward_cloak.tsx, CheckboxInput
-        ["persistent_scars"] = "Persistent Scars", // persistent_scars.tsx, CheckboxInput
-        ["prefered_security_department"] = "Security department",
-        ["prisoner_crime"] = "Prisoner crime",
-        ["random_body"] = "Random body",
-        ["random_hardcore"] = "Hardcore random",
-        ["random_name"] = "Random name",
-        ["random_species"] = "Random species",
-        ["tts_voice"] = "Voice", // D307: tts_voice.tsx
-        ["tts_voice_pitch"] = "Voice Pitch Adjustment",
-        ["uplink_loc"] = "Uplink Spawn Location", // syndicate A2: uplink_loc.tsx, FeatureDropdownInput
+        ["alcoholic"] = Tx.favorite_drink.Text,
+        ["blindfold_color"] = Tx.blindfold_color.Text, // FeatureColorInput
+        ["chipped"] = Tx.chipped.Text,
+        ["csl_strength"] = Tx.language_skill.Text,
+        ["food_allergy"] = Tx.food_allergy.Text,
+        ["glasses"] = Tx.glasses.Text,
+        ["hemiplegic"] = Tx.hemiplegic.Text,
+        ["junkie"] = Tx.addiction.Text,
+        ["language"] = Tx.language.Text,
+        ["language_skill"] = Tx.language_skill.Text,
+        ["language_speakable"] = Tx.language_speakable.Text, // CheckboxInput
+        ["paint_color"] = Tx.spray_paint_color.Text, // FeatureColorInput
+        ["paraplegic"] = Tx.paraplegic.Text,
+        ["phobia"] = Tx.phobia.Text,
+        ["prosthetic"] = Tx.prosthetic.Text,
+        ["prosthetic_organ"] = Tx.prosthetic_organ.Text,
+        ["rds_limit"] = Tx.unlimit_hallucinations.Text, // CheckboxInput
+        ["scarred_eye"] = Tx.scarred_eye.Text,
+        ["smoker"] = Tx.favorite_brand.Text,
+        ["spacer_height"] = Tx.character_height.Text,
+        ["character_height"] = Tx.character_height.Text, // height.tsx, FeatureDropdownInput
+        ["pda_theme"] = Tx.pda_theme.Text, // pda.tsx, FeatureDropdownInput
+        ["pda_ringtone"] = Tx.pda_ringtone.Text, // pda.tsx, FeatureShortTextInput
+        ["trans_prosthetic"] = Tx.augment.Text,
+        ["facial_hair_color"] = Tx.facial_hair_color.Text,
+        ["facial_hair_gradient"] = Tx.facial_hair_gradient.Text,
+        ["facial_hair_gradient_color"] = Tx.facial_hair_gradient_color.Text,
+        ["hair_color"] = Tx.hair_color.Text,
+        ["hair_gradient"] = Tx.hair_gradient.Text,
+        ["hair_gradient_color"] = Tx.hair_gradient_color.Text,
+        ["underwear_color"] = Tx.underwear_color.Text,
+        ["playtime_reward_cloak"] = Tx.don_gamer_cloak.Text, // playtime_reward_cloak.tsx, CheckboxInput
+        ["persistent_scars"] = Tx.persistent_scars.Text, // persistent_scars.tsx, CheckboxInput
+        ["prefered_security_department"] = Tx.security_department.Text,
+        ["prisoner_crime"] = Tx.prisoner_crime.Text,
+        ["random_body"] = Tx.random_body.Text,
+        ["random_hardcore"] = Tx.hardcore_random.Text,
+        ["random_name"] = Tx.random_name.Text,
+        ["random_species"] = Tx.random_species.Text,
+        ["tts_voice"] = Tx.voice.Text, // D307: tts_voice.tsx
+        ["tts_voice_pitch"] = Tx.voice_pitch_adjustment.Text,
+        ["uplink_loc"] = Tx.uplink_spawn_location.Text, // syndicate A2: uplink_loc.tsx, FeatureDropdownInput
     };
 
     // the features' descriptions, the tooltip of their label (character_preferences/*.tsx)
     private static readonly Dictionary<string, string> FeatureDescriptions = new(StringComparer.Ordinal)
     {
-        ["playtime_reward_cloak"] = "Your reward for playing 5k+ hours. Don a fancy cloak only wearable by fellow super-veterans.",
-        ["persistent_scars"] = "If checked, scars will persist across rounds if you survive to the end.",
-        ["language_speakable"] = "If unchecked, you'll only be able to understand the language, but not speak it.",
-        ["language_skill"] = "The percentage of the language you can understand.",
-        ["csl_strength"] = "The percentage of Common you can understand.",
-        ["rds_limit"] = "Checking this box will remove limitations on hallucinations, causing them to be more frequent, intrusive, and (generally) wacky.",
+        ["playtime_reward_cloak"] = Tx.your_reward_for_playing_5k_hours_don.Text,
+        ["persistent_scars"] = Tx.if_checked_scars_will_persist_across_rou.Text,
+        ["language_speakable"] = Tx.if_unchecked_youll_only_be_able_to.Text,
+        ["language_skill"] = Tx.the_percentage_of_the_language_you_can.Text,
+        ["csl_strength"] = Tx.the_percentage_of_common_you_can_underst.Text,
+        ["rds_limit"] = Tx.checking_this_box_will_remove_limitation.Text,
     };
 
     // the features drawn by FeatureIconnedDropdownInput
@@ -805,7 +806,7 @@ public static partial class PreferencesMenu
                 }),
                 new UiNode(UiKind.StackItem) { Key = "job_clothes" }.With(new UiNode(UiKind.Button)
                 {
-                    Text = "Job Clothes", Checkbox = c.Data.Get("job_clothes")?.Truthy == true, OnClick = () => c.Act("toggle_job_clothes"),
+                    Text = Tx.job_clothes.Text, Checkbox = c.Data.Get("job_clothes")?.Truthy == true, OnClick = () => c.Act("toggle_job_clothes"),
                 }))));
     }
 
@@ -813,7 +814,7 @@ public static partial class PreferencesMenu
     private static UiNode ChoicedSelection(TguiContext c, string key, UiValue catalog, string selected, UiValue supplemental)
     {
         if (catalog.Get("icons") == null)
-            return new UiNode(UiKind.Box) { Color = "red", Text = "Provided catalog had no icons!" };
+            return new UiNode(UiKind.Box) { Color = "red", Text = Tx.provided_catalog_had_no_icons.Text };
         string search = c.UseState("featureSearch:" + key, "");
         string supplementalFeature = catalog.Get("supplemental_feature")?.Text;
         var grid = new UiNode(UiKind.Stack) { Key = "grid", Wrap = true };
@@ -837,9 +838,9 @@ public static partial class PreferencesMenu
         }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "head" }.With(new UiNode(UiKind.Section)
             {
-                Fill = true, Title = "Select " + name.ToLowerInvariant(),
+                Fill = true, Title = Loc.T(Tx.select, name.ToLowerInvariant()),
                 Buttons = supplementalFeature == null ? null : ColorInput(c, supplementalFeature, supplemental?.Str(supplementalFeature), shrink: true),
-            }.With(new UiNode(UiKind.Input) { Key = "search:" + key, Fluid = true, Tooltip = "Search...", TextValue = search, OnInput = v => c.SetState("featureSearch:" + key, v) })),
+            }.With(new UiNode(UiKind.Input) { Key = "search:" + key, Fluid = true, Tooltip = Tx.search.Text, TextValue = search, OnInput = v => c.SetState("featureSearch:" + key, v) })),
             new UiNode(UiKind.StackItem) { Key = "choices", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "choices:" + key, Fill = true, Scrollable = true }.With(grid))));
     }
 
@@ -849,7 +850,7 @@ public static partial class PreferencesMenu
         string color = string.IsNullOrEmpty(value) ? "#ffffff" : value.StartsWith('#') ? value : "#" + value;
         var row = new UiNode(UiKind.Stack) { Align = "center", Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "square" }.With(new UiNode(UiKind.ColorBox) { Color = color, Width = "11px", Height = "11px" }),
-            shrink ? null : new UiNode(UiKind.StackItem) { Key = "change" }.With(new UiNode(UiKind.Box) { Text = "Change" }));
+            shrink ? null : new UiNode(UiKind.StackItem) { Key = "change" }.With(new UiNode(UiKind.Box) { Text = Tx.change.Text }));
         return new UiNode(UiKind.Button) { Key = "color:" + key, OnClick = () => c.Act("set_color_preference", ("preference", key)) }.With(row);
     }
 
@@ -861,7 +862,7 @@ public static partial class PreferencesMenu
         {
             if (!FeatureNames.TryGetValue(preference.Key, out string name))
             {
-                list.With(new UiNode(UiKind.Box) { Key = preference.Key, Bold = true, Text = $"Feature {preference.Key} is not recognized." });
+                list.With(new UiNode(UiKind.Box) { Key = preference.Key, Bold = true, Text = Loc.T(Tx.feature_is_not_recognized, preference.Key) });
                 continue;
             }
             UiNode input = FeatureValueInput(c, preference.Key, preference.Value, constants?.Get(preference.Key), gender);
@@ -913,7 +914,7 @@ public static partial class PreferencesMenu
             {
                 // D311: a woman's voices for a female character, a man's for a male one, all for the others (the server's own check:
                 // datum_controller_subsystem_tts.fits_gender)
-                string prefix = gender switch { "male" => "Man ", "female" => "Woman ", _ => "" };
+                string prefix = gender switch { "male" => Tx.man.Text, "female" => Tx.woman.Text, _ => "" };
                 List<string> voices = (serverData?.Get("choices")?.Items ?? []).Select(i => i.Text)
                     .Where(t => t != null && t.StartsWith(prefix, StringComparison.Ordinal)).ToList();
                 return new UiNode(UiKind.Stack).With(
@@ -925,7 +926,7 @@ public static partial class PreferencesMenu
                     new UiNode(UiKind.StackItem) { Key = "play" }.With(new UiNode(UiKind.Button) { Icon = "play", OnClick = () => c.Act("play_voice") }),
                     new UiNode(UiKind.StackItem) { Key = "robot" }.With(new UiNode(UiKind.Button) { Icon = "robot", OnClick = () => c.Act("play_voice_robot") }),
                     // D312: the port's radio preview
-                    new UiNode(UiKind.StackItem) { Key = "radio" }.With(new UiNode(UiKind.Button) { Icon = "walkie-talkie", Tooltip = "Play over the radio", OnClick = () => c.Act("play_voice_radio") }));
+                    new UiNode(UiKind.StackItem) { Key = "radio" }.With(new UiNode(UiKind.Button) { Icon = "walkie-talkie", Tooltip = Tx.play_over_the_radio.Text, OnClick = () => c.Act("play_voice_radio") }));
             }
             case "random_hardcore": // CheckboxInput
             case "feature_cerulean_frills":
@@ -955,16 +956,16 @@ public static partial class PreferencesMenu
                     row.With(
                         new UiNode(UiKind.StackItem) { Key = "go" }.With(new UiNode(UiKind.Button)
                         {
-                            Text = "Randomize", Color = "green",
+                            Text = Tx.randomize.Text, Color = "green",
                             OnClick = () =>
                             {
                                 c.Act("randomize_character");
                                 c.SetState("randomToggle", false);
                             },
                         }),
-                        new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Text = "Cancel", Color = "red", OnClick = () => c.SetState("randomToggle", false) }));
+                        new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Text = Tx.cancel.Text, Color = "red", OnClick = () => c.SetState("randomToggle", false) }));
                 else
-                    row.With(new UiNode(UiKind.StackItem) { Key = "ask" }.With(new UiNode(UiKind.Button) { Text = "Randomize", OnClick = () => c.SetState("randomToggle", true) }));
+                    row.With(new UiNode(UiKind.StackItem) { Key = "ask" }.With(new UiNode(UiKind.Button) { Text = Tx.randomize.Text, OnClick = () => c.SetState("randomToggle", true) }));
                 return row;
             }
         }
@@ -998,7 +999,7 @@ public static partial class PreferencesMenu
     {
         UiValue serverData = c.Data.Get("constant_data")?.Get("loadout");
         if (serverData == null)
-            return new UiNode(UiKind.NoticeBox) { Text = "Loading..." };
+            return new UiNode(UiKind.NoticeBox) { Text = Tx.loading.Text };
         IReadOnlyList<UiValue> tabs = serverData.Arr("loadout_tabs");
         string search = c.UseState("loadoutSearch", "");
         string selectedTab = c.UseState("loadoutTab", tabs.Count > 0 ? tabs[0].Str("name") : "");
@@ -1023,7 +1024,7 @@ public static partial class PreferencesMenu
             Key = "loadoutHead", Title = " ",
             Buttons = new UiNode(UiKind.Input)
             {
-                Key = "loadoutSearch", Width = "200px", Tooltip = "Search for an item...", TextValue = search, OnInput = v => c.SetState("loadoutSearch", v),
+                Key = "loadoutSearch", Width = "200px", Tooltip = Tx.search_for_an_item.Text, TextValue = search, OnInput = v => c.SetState("loadoutSearch", v),
             },
         }.With(tabRow);
 
@@ -1045,12 +1046,12 @@ public static partial class PreferencesMenu
             string info = activeCategory?.Str("category_info", null);
             catalog = new UiNode(UiKind.Section)
             {
-                Key = "catalog", Title = searching ? "Search results" : "Catalog", Fill = true, Scrollable = true,
+                Key = "catalog", Title = searching ? Tx.search_results.Text : Tx.catalog.Text, Fill = true, Scrollable = true,
                 Buttons = string.IsNullOrEmpty(info) ? null : new UiNode(UiKind.Box) { Text = info, Color = "label" },
             }.With(searching ? LoadoutSearchDisplay(c, tabs, search) : LoadoutItemList(c, activeCategory.Arr("contents")));
         }
         else
-            catalog = new UiNode(UiKind.Section) { Key = "catalog", Fill = true }.With(new UiNode(UiKind.Box) { Text = "No contents for selected tab." });
+            catalog = new UiNode(UiKind.Section) { Key = "catalog", Fill = true }.With(new UiNode(UiKind.Box) { Text = Tx.no_contents_for_selected_tab.Text });
         return new UiNode(UiKind.Stack) { Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "left", Width = "250px", Align = "center", Height = "100%" }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "preview", Height = "60%" }.With(LoadoutPreviewSection(c)),
@@ -1078,10 +1079,10 @@ public static partial class PreferencesMenu
         IReadOnlyList<KeyValuePair<string, UiValue>> loadout = LoadoutList(c)?.Fields ?? [];
         var section = new UiNode(UiKind.Section)
         {
-            Key = "selectedItems", Title = "Selected Items", Scrollable = true, Fill = true,
+            Key = "selectedItems", Title = Tx.selected_items.Text, Scrollable = true, Fill = true,
             Buttons = c.ButtonConfirm("clear_all_items", new UiNode(UiKind.Button)
             {
-                Icon = "times", Color = "red", Text = "Clear All", Disabled = loadout.Count == 0, Tooltip = "Clears ALL selected items from all categories.",
+                Icon = "times", Color = "red", Text = Tx.clear_all.Text, Disabled = loadout.Count == 0, Tooltip = Tx.clears_all_selected_items_from_all_categ.Text,
                 OnClick = () => c.Act("clear_all_items"),
             }),
         };
@@ -1116,8 +1117,8 @@ public static partial class PreferencesMenu
         string mapRef = c.Data.Str("character_preview_view", null);
         return new UiNode(UiKind.Section)
         {
-            Key = "loadoutPreview", Title = "Preview", Fill = true,
-            Buttons = new UiNode(UiKind.Button) { Text = "Job Clothes", Checkbox = c.Data.Truthy("job_clothes"), OnClick = () => c.Act("toggle_job_clothes") },
+            Key = "loadoutPreview", Title = Tx.preview.Text, Fill = true,
+            Buttons = new UiNode(UiKind.Button) { Text = Tx.job_clothes.Text, Checkbox = c.Data.Truthy("job_clothes"), OnClick = () => c.Act("toggle_job_clothes") },
         }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "map", Grow = 1, Align = "center" }.With(string.IsNullOrEmpty(mapRef) ? null : new UiNode(UiKind.ByondUi)
             {
@@ -1186,7 +1187,7 @@ public static partial class PreferencesMenu
         List<UiValue> found = tabs.SelectMany(t => t.Arr("contents"))
             .Where(i => prepared.Length == 0 || i.Str("name").ToLowerInvariant().Contains(prepared, StringComparison.Ordinal))
             .OrderBy(i => i.Str("name"), StringComparer.Ordinal).ToList();
-        return found.Count == 0 ? new UiNode(UiKind.NoticeBox) { Text = "No items found!" } : LoadoutItemList(c, found);
+        return found.Count == 0 ? new UiNode(UiKind.NoticeBox) { Text = Tx.no_items_found.Text } : LoadoutItemList(c, found);
     }
 
     // LoadoutModifyDimmer: the item's panel over the page: its name and picture, its styles (the reskins, green when worn) and its
@@ -1223,7 +1224,7 @@ public static partial class PreferencesMenu
                     : new UiNode(UiKind.Box) { Key = "skinIcon", DmIcon = icon, DmIconState = reskin.Str("skin_icon_state"), Size = 2 });
                 styles.With(new UiNode(UiKind.StackItem) { Key = "skin:" + reskin.Str("tooltip") }.With(button));
             }
-            buttons.With(new UiNode(UiKind.LabeledItem) { Key = "styles", Label = "Styles" }.With(styles));
+            buttons.With(new UiNode(UiKind.LabeledItem) { Key = "styles", Label = Tx.styles.Text }.With(styles));
         }
         foreach (UiValue button in item.Arr("buttons"))
         {
@@ -1256,7 +1257,7 @@ public static partial class PreferencesMenu
                         new UiNode(UiKind.StackItem) { Key = "picture" }.With(LoadoutItemIcon(item, 3))))),
                 new UiNode(UiKind.StackItem) { Key = "buttons", Width = "310px" }.With(new UiNode(UiKind.Section) { Key = "modifySection", Fill = true }.With(buttons)))),
             new UiNode(UiKind.StackItem) { Key = "done" }.With(new UiNode(UiKind.Stack) { Justify = "center" }.With(
-                new UiNode(UiKind.StackItem) { Key = "doneButton" }.With(new UiNode(UiKind.Button) { Text = "Done", OnClick = Close })))));
+                new UiNode(UiKind.StackItem) { Key = "doneButton" }.With(new UiNode(UiKind.Button) { Text = Tx.done.Text, OnClick = Close })))));
     }
 
     // ---- QuirksPage.tsx ----
@@ -1271,7 +1272,7 @@ public static partial class PreferencesMenu
             OnClick = () => c.SetState("contentPage", key),
         });
         return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Stack).With(Tab("quirks", "Quirks"), Tab("personality", "Personality"))),
+            new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Stack).With(Tab("quirks", Tx.quirks.Text), Tab("personality", Tx.personality.Text))),
             contentPage == "personality"
                 ? new UiNode(UiKind.StackItem) { Key = "personalityPage", Grow = 1 }.With(PersonalityPage(c))
                 : new UiNode(UiKind.StackItem) { Key = "quirkPage", Grow = 1 }.With(QuirkPage(c)));
@@ -1319,7 +1320,7 @@ public static partial class PreferencesMenu
                     if (selectedPath == personality.Str("path"))
                         continue;
                     if (incompatibilities.Arr(group.AsStr()).Any(v => v.AsStr() == selectedPath) == true)
-                        return NameOf(selectedPath) ?? "an unknown personality";
+                        return NameOf(selectedPath) ?? Tx.an_unknown_personality.Text;
                 }
             return null;
         }
@@ -1338,7 +1339,7 @@ public static partial class PreferencesMenu
         {
             var names = personalities.Where(p => selected.Contains(p.Str("path"))).Select(p => p.Str("name")).ToList();
             if (names.Count == 0)
-                return "You have no personality.";
+                return Tx.you_have_no_personality.Text;
             names.Sort(string.CompareOrdinal);
             var final = new System.Text.StringBuilder();
             for (int i = 0; i < names.Count; i++)
@@ -1386,7 +1387,7 @@ public static partial class PreferencesMenu
             new UiNode(UiKind.StackItem) { Key = "header", Height = "50px" }.With(header),
             new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
             {
-                Key = "personalitySearch", Tooltip = "Search...", Fluid = true, TextValue = searchQuery, OnInput = v => c.SetState("personalitySearch", v),
+                Key = "personalitySearch", Tooltip = Tx.search.Text, Fluid = true, TextValue = searchQuery, OnInput = v => c.SetState("personalitySearch", v),
             }),
             new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "cards", Fill = true, Scrollable = true }.With(grid))));
     }
@@ -1398,7 +1399,7 @@ public static partial class PreferencesMenu
     {
         (string background, string border, string tooltip) = invalid != null
             ? ("rgba(64, 34, 34, 0.5)", "darkred", $"You cannot select this personality with {invalid}.")
-            : disabled ? ("rgba(64, 64, 64, 0.5)", "#666666", "You are at the maximum number of personalities.")
+            : disabled ? ("rgba(64, 64, 64, 0.5)", "#666666", Tx.you_are_at_the_maximum_number_of.Text)
             : selected ? ("rgba(34, 64, 34, 0.5)", "#008000", null) // the border's CSS green, not tgui's
             : ("rgba(34, 34, 34, 0.5)", "#444444", (string)null);
         bool isDisabled = disabled || invalid != null;
@@ -1470,9 +1471,9 @@ public static partial class PreferencesMenu
             if (value > 0)
             {
                 if (maxPositiveQuirks != -1 && positiveQuirks >= maxPositiveQuirks)
-                    return "You can't have any more positive quirks!";
+                    return Tx.you_cant_have_any_more_positive_quirks.Text;
                 if (pointsEnabled && balance + value > 0)
-                    return "You need a negative quirk to balance this out!";
+                    return Tx.you_need_a_negative_quirk_to_balance.Text;
             }
             string name = quirk.Str("name");
             var selectedQuirkNames = selectedQuirks.Select(k => quirkInfo.Get(k)?.Str("name")).ToList();
@@ -1485,12 +1486,12 @@ public static partial class PreferencesMenu
                         return $"This is incompatible with {incompatibleQuirk}!";
             }
             if (speciesDisallowed.Contains(name))
-                return "This quirk is incompatible with your selected species.";
+                return Tx.this_quirk_is_incompatible_with_your_sel.Text;
             return null;
         }
 
         string GetReasonToNotRemove(string quirkName)
-            => pointsEnabled && balance - quirkInfo.Get(quirkName).Num("value", 0) > 0 ? "You need to remove a positive quirk first!" : null;
+            => pointsEnabled && balance - quirkInfo.Get(quirkName).Num("value", 0) > 0 ? Tx.you_need_to_remove_a_positive_quirk.Text : null;
 
         // the customization popups read the quirks' own preferences from the manually rendered features, with the main page's
         // randomization buttons while the body is random (getRandomization)
@@ -1519,12 +1520,12 @@ public static partial class PreferencesMenu
         UiNode Spacer(bool shown) => new UiNode(UiKind.Box) { Height = shown ? "34px" : "0px" };
 
         var left = new UiNode(UiKind.Stack) { Vertical = true, Fill = true, Align = "center" }.With(
-            new UiNode(UiKind.StackItem) { Key = "positiveHeader" }.With(maxPositiveQuirks > 0 ? Header("Positive Quirks") : Spacer(pointsEnabled)),
+            new UiNode(UiKind.StackItem) { Key = "positiveHeader" }.With(maxPositiveQuirks > 0 ? Header(Tx.positive_quirks.Text) : Spacer(pointsEnabled)),
             new UiNode(UiKind.StackItem) { Key = "positiveCount" }.With(maxPositiveQuirks > 0 ? StatDisplay($"{positiveQuirks} / {TguiFormat.JsNumber(maxPositiveQuirks)}") : Spacer(pointsEnabled)),
-            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Text = "Available Quirks", Bold = true, FontSize = "1.6em" }),
+            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Text = Tx.available_quirks.Text, Bold = true, FontSize = "1.6em" }),
             new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
             {
-                Key = "quirkSearch", Tooltip = "Search quirks...", Width = "200px", TextValue = searchQuery, OnInput = v => c.SetState("quirkSearch", v),
+                Key = "quirkSearch", Tooltip = Tx.search_quirks.Text, Width = "200px", TextValue = searchQuery, OnInput = v => c.SetState("quirkSearch", v),
             }),
             new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(QuirkList(false, available, (quirkName, quirk) =>
             {
@@ -1534,9 +1535,9 @@ public static partial class PreferencesMenu
             })));
 
         var right = new UiNode(UiKind.Stack) { Vertical = true, Fill = true, Align = "center" }.With(
-            new UiNode(UiKind.StackItem) { Key = "balanceHeader" }.With(pointsEnabled ? Header("Quirk Balance") : Spacer(maxPositiveQuirks > 0)),
+            new UiNode(UiKind.StackItem) { Key = "balanceHeader" }.With(pointsEnabled ? Header(Tx.quirk_balance.Text) : Spacer(maxPositiveQuirks > 0)),
             new UiNode(UiKind.StackItem) { Key = "balance" }.With(pointsEnabled ? StatDisplay(TguiFormat.JsNumber(balance)) : Spacer(maxPositiveQuirks > 0)),
-            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Text = "Current Quirks", Bold = true, FontSize = "1.6em" }),
+            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Text = Tx.current_quirks.Text, Bold = true, FontSize = "1.6em" }),
             new UiNode(UiKind.StackItem) { Key = "filler", Height = "24px" },
             new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(QuirkList(true, current, (quirkName, quirk) =>
             {
@@ -1577,7 +1578,7 @@ public static partial class PreferencesMenu
         var corresponding = (manuallyRendered?.Fields ?? []).Where(f => options.Contains(f.Key)).ToList();
         if (quirk.Truthy("customizable") && selected)
         {
-            var cog = new UiNode(UiKind.Button) { Icon = "cog", Tooltip = "Customize", Selected = customizationExpanded };
+            var cog = new UiNode(UiKind.Button) { Icon = "cog", Tooltip = Tx.customize.Text, Selected = customizationExpanded };
             description.With(new UiNode(UiKind.StackItem) { Key = "customize", Align = "flex-end" }.With(!hasExpandableCustomization ? cog
                 : new UiNode(UiKind.Floating)
                 {
@@ -1609,23 +1610,23 @@ public static partial class PreferencesMenu
     // FOOD_ICONS and FOOD_NAMES: the diet's foods (types.ts Food) with an icon and a name
     private static readonly Dictionary<string, (string Icon, string Name)> Foods = new(StringComparer.Ordinal)
     {
-        ["BUGS"] = ("bug", "Bugs"),
-        ["CLOTH"] = ("tshirt", "Clothing"),
-        ["DAIRY"] = ("cheese", "Dairy"),
-        ["FRIED"] = ("bacon", "Fried food"),
-        ["FRUIT"] = ("apple-alt", "Fruit"),
-        ["GORE"] = ("skull", "Gore"),
-        ["GRAIN"] = ("bread-slice", "Grain"),
-        ["GROSS"] = ("trash", "Gross food"),
-        ["JUNKFOOD"] = ("pizza-slice", "Junk food"),
-        ["MEAT"] = ("hamburger", "Meat"),
-        ["NUTS"] = ("seedling", "Nuts"),
-        ["RAW"] = ("drumstick-bite", "Raw"),
-        ["SEAFOOD"] = ("fish", "Seafood"),
-        ["STONE"] = ("gem", "Rocks"),
-        ["SUGAR"] = ("candy-cane", "Sugar"),
-        ["TOXIC"] = ("biohazard", "Toxic food"),
-        ["VEGETABLES"] = ("carrot", "Vegetables"),
+        ["BUGS"] = ("bug", Tx.bugs.Text),
+        ["CLOTH"] = ("tshirt", Tx.clothing.Text),
+        ["DAIRY"] = ("cheese", Tx.dairy.Text),
+        ["FRIED"] = ("bacon", Tx.fried_food.Text),
+        ["FRUIT"] = ("apple-alt", Tx.fruit.Text),
+        ["GORE"] = ("skull", Tx.gore.Text),
+        ["GRAIN"] = ("bread-slice", Tx.grain.Text),
+        ["GROSS"] = ("trash", Tx.gross_food.Text),
+        ["JUNKFOOD"] = ("pizza-slice", Tx.junk_food.Text),
+        ["MEAT"] = ("hamburger", Tx.meat.Text),
+        ["NUTS"] = ("seedling", Tx.nuts.Text),
+        ["RAW"] = ("drumstick-bite", Tx.raw.Text),
+        ["SEAFOOD"] = ("fish", Tx.seafood.Text),
+        ["STONE"] = ("gem", Tx.rocks.Text),
+        ["SUGAR"] = ("candy-cane", Tx.sugar.Text),
+        ["TOXIC"] = ("biohazard", Tx.toxic_food.Text),
+        ["VEGETABLES"] = ("carrot", Tx.vegetables.Text),
     };
 
     // IGNORE_UNLESS_LIKED: foods shown only among the liked
@@ -1637,7 +1638,7 @@ public static partial class PreferencesMenu
     {
         UiValue speciesData = c.Data.Get("constant_data")?.Get("species");
         if (speciesData == null) // LoadingScreen
-            return new UiNode(UiKind.NoticeBox) { Key = "loading", Text = "Loading..." };
+            return new UiNode(UiKind.NoticeBox) { Key = "loading", Text = Tx.loading.Text };
         UiValue icons = c.Data.Get("species_icons");
         string chosen = c.Data.Get("character_preferences")?.Get("misc")?.Str("species", null);
 
@@ -1676,15 +1677,15 @@ public static partial class PreferencesMenu
                     // NOHUNGER species have no diet (diet = null), so we have nothing to show
                     Buttons = current?.Get("diet") is UiValue diet && diet.Kind != UiValueKind.Null ? Diet(diet) : null,
                 }.With(
-                    new UiNode(UiKind.Section) { Key = "description", Title = "Description" }.With(new UiNode(UiKind.Box) { Wrap = true, Text = current?.Str("desc") ?? "" }),
-                    new UiNode(UiKind.Section) { Key = "features", Title = "Features" }.With(SpeciesPerks(current?.Get("perks"))))),
+                    new UiNode(UiKind.Section) { Key = "description", Title = Tx.description.Text }.With(new UiNode(UiKind.Box) { Wrap = true, Text = current?.Str("desc") ?? "" }),
+                    new UiNode(UiKind.Section) { Key = "features", Title = Tx.features.Text }.With(SpeciesPerks(current?.Get("perks"))))),
                 new UiNode(UiKind.StackItem) { Key = "preview", Width = "30%" }.With(CharacterPreview(c, c.Data.Str("character_preview_view", null))))),
-            new UiNode(UiKind.StackItem) { Key = "lore" }.With(new UiNode(UiKind.Section) { Key = "loreSection", Title = "Lore" }.With(lore)));
+            new UiNode(UiKind.StackItem) { Key = "lore" }.With(new UiNode(UiKind.Section) { Key = "loreSection", Title = Tx.lore.Text }.With(lore)));
 
         return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "back" }.With(new UiNode(UiKind.Button)
             {
-                Icon = "arrow-left", Text = "Go Back", OnClick = () => c.SetState("page", "Character"),
+                Icon = "arrow-left", Text = Tx.go_back.Text, OnClick = () => c.SetState("page", Tx.character.Text),
             }),
             new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "list" }.With(new UiNode(UiKind.Section) { Key = "listBox", Fill = true, Scrollable = true }.With(list)),
@@ -1708,9 +1709,9 @@ public static partial class PreferencesMenu
             return new UiNode(UiKind.StackItem) { Key = key }.With(new UiNode(UiKind.Floating) { Key = "diet:" + key, Content = Content }.With(icons));
         }
         return new UiNode(UiKind.Stack) { Key = "diet" }.With(
-            FoodList("liked_food", "heart", "Liked food", "pink", false),
-            FoodList("disliked_food", "thumbs-down", "Disliked food", "red", true),
-            FoodList("toxic_food", "biohazard", "Toxic food", "olive", true));
+            FoodList("liked_food", "heart", Tx.liked_food.Text, "pink", false),
+            FoodList("disliked_food", "thumbs-down", Tx.disliked_food.Text, "red", true),
+            FoodList("toxic_food", "biohazard", Tx.toxic_food.Text, "olive", true));
     }
 
     // SpeciesPerks: the positive perks (green) left, the neutral (grey) and the negative (red) right, each a 32 px icon with its tooltip
@@ -1741,17 +1742,17 @@ public static partial class PreferencesMenu
     {
         void Close() => c.SetState("deleteCharacterPopupOpen", false);
         return new UiNode(UiKind.Modal) { Key = "deleteCharacter" }.With(new UiNode(UiKind.Stack) { Vertical = true, Align = "center" }.With(
-            new UiNode(UiKind.StackItem) { Key = "wait" }.With(new UiNode(UiKind.Box) { Text = "Wait!", FontSize = "36px", TextAlign = "center" }),
+            new UiNode(UiKind.StackItem) { Key = "wait" }.With(new UiNode(UiKind.Box) { Text = Tx.wait.Text, FontSize = "36px", TextAlign = "center" }),
             new UiNode(UiKind.StackItem) { Key = "text", Width = "300px" }.With(new UiNode(UiKind.Box)
             {
-                Wrap = true, TextAlign = "center", Text = $"You're about to delete {name} forever. Are you sure you want to do this?",
+                Wrap = true, TextAlign = "center", Text = Loc.T(Tx.youre_about_to_delete_forever_are_you, name),
             }),
             new UiNode(UiKind.StackItem) { Key = "buttons" }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "delete" }.With(new UiNode(UiKind.Button)
                 {
-                    Text = "Delete", Color = "danger", Width = "80px",
+                    Text = Tx.delete.Text, Color = "danger", Width = "80px",
                     OnClick = () => { c.Act("remove_current_slot"); Close(); },
                 }),
-                new UiNode(UiKind.StackItem) { Key = "keep" }.With(new UiNode(UiKind.Button) { Text = "No, don't delete", OnClick = Close })))));
+                new UiNode(UiKind.StackItem) { Key = "keep" }.With(new UiNode(UiKind.Button) { Text = Tx.no_dont_delete.Text, OnClick = Close })))));
     }
 }

@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_AnatomicalFocus;
 
 namespace Anomaly.Client.Shared;
 
@@ -95,15 +96,15 @@ public static class AnatomicalFocus
     /// <summary>The tag's words for a zone (section 20: the left and right are the mob's own).</summary>
     public static string LabelOf(AimZone zone) => zone switch
     {
-        AimZone.Head => "HEAD",
-        AimZone.Eyes => "EYES",
-        AimZone.Mouth => "MOUTH",
-        AimZone.Chest => "CHEST",
-        AimZone.Groin => "GROIN",
-        AimZone.LeftArm => "L ARM",
-        AimZone.RightArm => "R ARM",
-        AimZone.LeftLeg => "L LEG",
-        AimZone.RightLeg => "R LEG",
+        AimZone.Head => Tx.head.Text,
+        AimZone.Eyes => Tx.eyes.Text,
+        AimZone.Mouth => Tx.mouth.Text,
+        AimZone.Chest => Tx.chest.Text,
+        AimZone.Groin => Tx.groin.Text,
+        AimZone.LeftArm => Tx.l_arm.Text,
+        AimZone.RightArm => Tx.r_arm.Text,
+        AimZone.LeftLeg => Tx.l_leg.Text,
+        AimZone.RightLeg => Tx.r_leg.Text,
         _ => "",
     };
 
@@ -169,7 +170,7 @@ public static class AnatomicalFocus
     }
 
     /// <summary>A zone's tag words: its name, and "MISSING" after it when its area is lost (section 20).</summary>
-    public static string TagOf(AimZone zone, bool missing) => missing ? LabelOf(zone) + " MISSING" : LabelOf(zone);
+    public static string TagOf(AimZone zone, bool missing) => missing ? Loc.T(Tx.missing, LabelOf(zone)) : LabelOf(zone);
 
     /// <summary>
     /// Where each zone's tag line ends: the centre of the zone's pixels, in picture pixels from the top left (x and y of a pixel's centre are its

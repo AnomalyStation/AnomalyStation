@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ProcessingConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,14 +16,14 @@ public static class ProcessingConsole
     {
         bool state = c.Data.Truthy("state");
         // tg: ProcessingConsole.tsx:45  <Window title="Processing Unit Console" width={580} height={500}>
-        return c.Window(580, 500, "Processing Unit Console",
+        return c.Window(580, 500, Tx.processing_unit_console.Text,
             new UiNode(UiKind.Stack) { Key = "root", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "lists", Grow = 1 }.With(
                     new UiNode(UiKind.Stack) { Key = "row", Fill = true }.With(
                         new UiNode(UiKind.StackItem) { Key = "materials", Grow = 1.2 }.With(
-                            new UiNode(UiKind.Section) { Key = "materials", Fill = true, TextAlign = "center", Title = "Materials" }.With(MaterialSelection(c))),
+                            new UiNode(UiKind.Section) { Key = "materials", Fill = true, TextAlign = "center", Title = Tx.materials.Text }.With(MaterialSelection(c))),
                         new UiNode(UiKind.StackItem) { Key = "alloys", Grow = 1 }.With(
-                            new UiNode(UiKind.Section) { Key = "alloys", Fill = true, TextAlign = "center", Title = "Alloys" }.With(AlloySelection(c))))),
+                            new UiNode(UiKind.Section) { Key = "alloys", Fill = true, TextAlign = "center", Title = Tx.alloys.Text }.With(AlloySelection(c))))),
                 new UiNode(UiKind.StackItem) { Key = "toggle" }.With(
                     new UiNode(UiKind.Button)
                     {
@@ -34,7 +35,7 @@ public static class ProcessingConsole
                         FontSize = 1.25,
                         Fluid = true,
                         Bold = true,
-                        Text = state ? "Deactivate" : "Activate",
+                        Text = state ? Tx.deactivate.Text : Tx.activate.Text,
                         OnClick = () => c.Act("toggle"),
                     })));
     }
@@ -48,7 +49,7 @@ public static class ProcessingConsole
         string selectedMaterial = data.Str("selectedMaterial", null);
         double sheet = data.Num("SHEET_MATERIAL_AMOUNT");
         if (materials.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Color = "danger", Text = "No material recipes found!" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Color = "danger", Text = Tx.no_material_recipes_found.Text };
         var table = new UiNode(UiKind.Table) { Key = "list" };
         foreach (UiValue material in materials)
         {
@@ -68,7 +69,7 @@ public static class ProcessingConsole
         IReadOnlyList<UiValue> alloyIcons = data.Arr("alloyIcons");
         string selectedAlloy = data.Str("selectedAlloy", null);
         if (alloys.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Color = "danger", Text = "No alloy recipes found!" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Color = "danger", Text = Tx.no_alloy_recipes_found.Text };
         var table = new UiNode(UiKind.Table) { Key = "list" };
         foreach (UiValue alloy in alloys)
         {

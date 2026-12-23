@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CircuitAdminPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,9 +17,9 @@ public static class CircuitAdminPanel
         var rows = new List<UiNode>
         {
             new UiNode(UiKind.TableRow) { Key = "header", Bold = true }.With(
-                new UiNode(UiKind.TableCell) { Key = "name", Bold = true, Text = "Circuit name" },
-                new UiNode(UiKind.TableCell) { Key = "creator", Bold = true, Text = "Creator" },
-                new UiNode(UiKind.TableCell) { Key = "actions", Bold = true, Text = "Actions" }),
+                new UiNode(UiKind.TableCell) { Key = "name", Bold = true, Text = Tx.circuit_name.Text },
+                new UiNode(UiKind.TableCell) { Key = "creator", Bold = true, Text = Tx.creator.Text },
+                new UiNode(UiKind.TableCell) { Key = "actions", Bold = true, Text = Tx.actions.Text }),
         };
         foreach (UiValue circuit in data.Arr("circuits"))
         {
@@ -26,14 +27,14 @@ public static class CircuitAdminPanel
             UiNode Act(string action, string text) => new UiNode(UiKind.Button) { Key = action, Text = text, OnClick = () => c.Act(action, ("circuit", @ref)) };
             var actions = new List<UiNode>
             {
-                Act("follow_circuit", "Follow"),
-                Act("open_circuit", "Open"),
-                Act("vv_circuit", "VV"),
-                Act("save_circuit", "Save"),
-                Act("duplicate_circuit", "Duplicate"),
+                Act("follow_circuit", Tx.follow.Text),
+                Act("open_circuit", Tx.open.Text),
+                Act("vv_circuit", Tx.vv.Text),
+                Act("save_circuit", Tx.save.Text),
+                Act("duplicate_circuit", Tx.duplicate.Text),
             };
             if (circuit.Truthy("has_inserter"))
-                actions.Add(Act("open_player_panel", "Player Panel"));
+                actions.Add(Act("open_player_panel", Tx.player_panel.Text));
             rows.Add(new UiNode(UiKind.TableRow) { Key = @ref }.With(
                 new UiNode(UiKind.TableCell) { Key = "name", Text = circuit.Str("name") },
                 new UiNode(UiKind.TableCell) { Key = "creator", Text = circuit.Str("creator") },
@@ -42,13 +43,13 @@ public static class CircuitAdminPanel
         }
 
         // <Window title="Circuit Admin Panel" width={1200} height={500}>
-        return c.Window(1200, 500, "Circuit Admin Panel", new UiNode(UiKind.Stack) { Key = "root", Vertical = true }.With(
+        return c.Window(1200, 500, Tx.circuit_admin_panel.Text, new UiNode(UiKind.Stack) { Key = "root", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "top" }.With(new UiNode(UiKind.Stack) { Key = "top" }.With(
                 new UiNode(UiKind.StackItem) { Key = "spacer", Grow = 1 },
                 new UiNode(UiKind.StackItem) { Key = "sound" }.With(new UiNode(UiKind.Button)
                 {
                     Key = "disable_circuit_sound",
-                    Text = "Disable all circuit sound emitters",
+                    Text = Tx.disable_all_circuit_sound_emitters.Text,
                     OnClick = () => c.Act("disable_circuit_sound"),
                 }))),
             new UiNode(UiKind.StackItem) { Key = "table" }.With(new UiNode(UiKind.Table) { Key = "circuits" }.With(rows))));

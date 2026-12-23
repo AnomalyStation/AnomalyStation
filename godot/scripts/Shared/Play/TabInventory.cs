@@ -1,5 +1,6 @@
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_TabInventory;
 
 namespace Anomaly.Client.Shared;
 
@@ -354,15 +355,15 @@ public static class TabInventory
     /// <summary>The words the pointer's prompt names a part of the sprite by; null for none.</summary>
     public static string PartName(AimZone zone) => zone switch
     {
-        AimZone.Head => "Head",
-        AimZone.Eyes => "Eyes",
-        AimZone.Mouth => "Mouth",
-        AimZone.Chest => "Chest",
-        AimZone.Groin => "Groin",
-        AimZone.LeftArm => "Left arm",
-        AimZone.RightArm => "Right arm",
-        AimZone.LeftLeg => "Left leg",
-        AimZone.RightLeg => "Right leg",
+        AimZone.Head => Tx.head.Text,
+        AimZone.Eyes => Tx.eyes.Text,
+        AimZone.Mouth => Tx.mouth.Text,
+        AimZone.Chest => Tx.chest.Text,
+        AimZone.Groin => Tx.groin.Text,
+        AimZone.LeftArm => Tx.left_arm.Text,
+        AimZone.RightArm => Tx.right_arm.Text,
+        AimZone.LeftLeg => Tx.left_leg.Text,
+        AimZone.RightLeg => Tx.right_leg.Text,
         _ => null,
     };
 

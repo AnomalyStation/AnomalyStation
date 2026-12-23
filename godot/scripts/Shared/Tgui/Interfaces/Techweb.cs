@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Techweb;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,14 +42,14 @@ public static class Techweb
         if (data.Truthy("locked"))
         {
             return new UiNode(UiKind.Modal) { Key = "locked", Width = "15em", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "title", Bold = true, Text = "Console Locked" },
-                new UiNode(UiKind.Button) { Key = "unlock", Icon = "unlock", Text = "Unlock", OnClick = () => c.Act("toggleLock") });
+                new UiNode(UiKind.Box) { Key = "title", Bold = true, Text = Tx.console_locked.Text },
+                new UiNode(UiKind.Button) { Key = "unlock", Icon = "unlock", Text = Tx.unlock.Text, OnClick = () => c.Act("toggleLock") });
         }
 
         if (!data.Truthy("stored_research"))
         {
             return new UiNode(UiKind.Modal) { Key = "noWeb", Width = "25em", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "title", Bold = true, Text = "No research techweb found, please synchronize the console." });
+                new UiNode(UiKind.Box) { Key = "title", Bold = true, Text = Tx.no_research_techweb_found_please_synchro.Text });
         }
 
         return Content(c, new Remapped(data));
@@ -142,18 +143,18 @@ public static class Techweb
         IReadOnlyList<KeyValuePair<string, UiValue>> queueNodes = data.Obj("queue_nodes");
 
         var list = new UiNode(UiKind.LabeledList) { Key = "header" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "security", Label = "Security" }.With(
-                new UiNode(UiKind.Box) { Key = "protocols", Color = secProtocols ? "good" : "bad", Text = secProtocols ? "Engaged" : "Disengaged" }));
+            new UiNode(UiKind.LabeledItem) { Key = "security", Label = Tx.security.Text }.With(
+                new UiNode(UiKind.Box) { Key = "protocols", Color = secProtocols ? "good" : "bad", Text = secProtocols ? Tx.engaged.Text : Tx.disengaged.Text }));
         foreach (var (type, amount) in points?.Fields ?? Array.Empty<KeyValuePair<string, UiValue>>())
         {
             double perTick = pointsLastTick.Num(type);
             list.With(new UiNode(UiKind.LabeledItem) { Key = "points:" + type, Label = abbreviations.Str(type) }.With(
                 new UiNode(UiKind.Box) { Key = "amount", Bold = true, Text = amount.AsStr() },
-                perTick != 0 ? new UiNode(UiKind.Box) { Key = "rate", Text = " (+" + TguiFormat.JsNumber(perTick) + "/sec)" } : null));
+                perTick != 0 ? new UiNode(UiKind.Box) { Key = "rate", Text = Loc.T(Tx.sec, TguiFormat.JsNumber(perTick)) } : null));
         }
-        var queue = new UiNode(UiKind.LabeledItem) { Key = "queue", Label = "Queue" };
+        var queue = new UiNode(UiKind.LabeledItem) { Key = "queue", Label = Tx.queue.Text };
         if (queueNodes.Count == 0)
-            queue.Text = "Empty";
+            queue.Text = Tx.empty.Text;
         else
         {
             foreach (var (nodeId, queuer) in queueNodes)
@@ -161,7 +162,7 @@ public static class Techweb
                 queue.With(new UiNode(UiKind.Button)
                 {
                     Key = "queued:" + nodeId,
-                    Tooltip = "Added by: " + queuer.AsStr(),
+                    Tooltip = Loc.T(Tx.added_by, queuer.AsStr()),
                     Text = r.NodeCache.TryGetValue(nodeId, out Remapped.Node queued) ? queued.Name : nodeId,
                 });
             }
@@ -169,14 +170,14 @@ public static class Techweb
         list.With(queue);
 
         var side = new UiNode(UiKind.StackItem) { Key = "side" }.With(
-            new UiNode(UiKind.Button) { Key = "lock", Fluid = true, Icon = "lock", Text = "Lock Console", OnClick = () => c.Act("toggleLock") });
+            new UiNode(UiKind.Button) { Key = "lock", Fluid = true, Icon = "lock", Text = Tx.lock_console.Text, OnClick = () => c.Act("toggleLock") });
         if (data.Truthy("d_disk"))
         {
             side.With(new UiNode(UiKind.Button)
             {
                 Key = "designDisk",
                 Fluid = true,
-                Text = "Design Disk Inserted",
+                Text = Tx.design_disk_inserted.Text,
                 OnClick = () => SetRoute(c, "disk", diskType: "design"),
             });
         }
@@ -186,7 +187,7 @@ public static class Techweb
             {
                 Key = "techDisk",
                 Fluid = true,
-                Text = "Tech Disk Inserted",
+                Text = Tx.tech_disk_inserted.Text,
                 OnClick = () => SetRoute(c, "disk", diskType: "tech"),
             });
         }
@@ -254,10 +255,10 @@ public static class Techweb
         }
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs" }.With(
-            new UiNode(UiKind.Tab) { Key = "researched", Text = "Researched", Selected = !searching && tabIndex == TabResearched, OnClick = () => SwitchTab(TabResearched) },
-            new UiNode(UiKind.Tab) { Key = "available", Text = "Available", Selected = !searching && tabIndex == TabAvailable, OnClick = () => SwitchTab(TabAvailable) },
-            new UiNode(UiKind.Tab) { Key = "future", Text = "Future", Selected = !searching && tabIndex == TabFuture, OnClick = () => SwitchTab(TabFuture) },
-            searching ? new UiNode(UiKind.Tab) { Key = "results", Text = "Search Results", Selected = true } : null);
+            new UiNode(UiKind.Tab) { Key = "researched", Text = Tx.researched.Text, Selected = !searching && tabIndex == TabResearched, OnClick = () => SwitchTab(TabResearched) },
+            new UiNode(UiKind.Tab) { Key = "available", Text = Tx.available.Text, Selected = !searching && tabIndex == TabAvailable, OnClick = () => SwitchTab(TabAvailable) },
+            new UiNode(UiKind.Tab) { Key = "future", Text = Tx.future.Text, Selected = !searching && tabIndex == TabFuture, OnClick = () => SwitchTab(TabFuture) },
+            searching ? new UiNode(UiKind.Tab) { Key = "results", Text = Tx.search_results.Text, Selected = true } : null);
 
         var list = new UiNode(UiKind.Section) { Key = "nodes", Fill = true, Scrollable = true };
         foreach (UiValue n in displayedNodes)
@@ -265,12 +266,12 @@ public static class Techweb
 
         return new UiNode(UiKind.Stack) { Key = "overview", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "headerTabs" }.With(new UiNode(UiKind.Stack) { Key = "tabRow", Justify = "space-between" }.With(
-                new UiNode(UiKind.StackItem) { Key = "title", Align = "center" }.With(new UiNode(UiKind.Box) { Text = "Web View" }),
+                new UiNode(UiKind.StackItem) { Key = "title", Align = "center" }.With(new UiNode(UiKind.Box) { Text = Tx.web_view.Text }),
                 new UiNode(UiKind.StackItem) { Key = "tabs", Grow = 1 }.With(tabs),
                 new UiNode(UiKind.StackItem) { Key = "search", Align = "center" }.With(new UiNode(UiKind.Input)
                 {
                     Key = "searchInput",
-                    Tooltip = "Search...",
+                    Tooltip = Tx.search.Text,
                     TextValue = searchText,
                     OnInput = value => c.SetState("techweb:search", value ?? ""),
                 }))),
@@ -328,7 +329,7 @@ public static class Techweb
                     {
                         Key = "research",
                         Icon = "lightbulb",
-                        Text = "Research",
+                        Text = Tx.research.Text,
                         Disabled = !canUnlock || tier > 1 || !queueEmpty,
                         OnClick = () => c.Act("researchNode", ("node_path", path)),
                     });
@@ -340,19 +341,19 @@ public static class Techweb
                         Key = "dequeue",
                         Icon = "trash",
                         Color = "bad",
-                        Text = "Dequeue",
+                        Text = Tx.dequeue.Text,
                         OnClick = () => c.Act("dequeueNode", ("node_path", path)),
                     });
                 }
                 else if (inQueue && !enqueuedByUser)
-                    buttons.With(new UiNode(UiKind.Button) { Key = "queued", Icon = "check", Color = "good", Text = "Queued" });
+                    buttons.With(new UiNode(UiKind.Button) { Key = "queued", Icon = "check", Color = "good", Text = Tx.queued.Text });
                 else
                 {
                     buttons.With(new UiNode(UiKind.Button)
                     {
                         Key = "enqueue",
                         Icon = "lightbulb",
-                        Text = "Enqueue",
+                        Text = Tx.enqueue.Text,
                         Disabled = !haveExperimentsDone || inQueue || techcompl < cached.PrerequisiteNodes.Count,
                         OnClick = () => c.Act("enqueueNode", ("node_path", path)),
                     });
@@ -364,7 +365,7 @@ public static class Techweb
                 {
                     Key = "details",
                     Icon = "tasks",
-                    Text = "Details",
+                    Text = Tx.details.Text,
                     OnClick = () => SetRoute(c, "details", selectedNode: path),
                 });
             }
@@ -395,7 +396,7 @@ public static class Techweb
                     Key = "bar",
                     Ranges = ProgressRanges,
                     Value = (double)techcompl / cached.PrerequisiteNodes.Count,
-                    Text = "Tech (" + techcompl + "/" + cached.PrerequisiteNodes.Count + ")",
+                    Text = Loc.T(Tx.tech, techcompl, cached.PrerequisiteNodes.Count),
                 }));
             }
             if (cached.RequiredExperiments.Count > 0)
@@ -405,7 +406,7 @@ public static class Techweb
                     Key = "bar",
                     Ranges = ProgressRanges,
                     Value = (double)expcompl / cached.RequiredExperiments.Count,
-                    Text = "Experiments (" + expcompl + "/" + cached.RequiredExperiments.Count + ")",
+                    Text = Loc.T(Tx.experiments, expcompl, cached.RequiredExperiments.Count),
                 }));
             }
             section.With(progress);
@@ -430,7 +431,7 @@ public static class Techweb
 
         if (cached.RequiredExperiments.Count > 0)
         {
-            var required = new UiNode(UiKind.Collapsible) { Key = "requiredExperiments", Title = "Required Experiments" };
+            var required = new UiNode(UiKind.Collapsible) { Key = "requiredExperiments", Title = Tx.required_experiments.Text };
             int index = 0;
             foreach (string k in cached.RequiredExperiments)
             {
@@ -445,7 +446,7 @@ public static class Techweb
 
         if (cached.DiscountExperiments.Count > 0)
         {
-            var discount = new UiNode(UiKind.Collapsible) { Key = "discountExperiments", Title = "Discount-Eligible Experiments" };
+            var discount = new UiNode(UiKind.Collapsible) { Key = "discountExperiments", Title = Tx.discount_eligible_experiments.Text };
             int index = 0;
             foreach (var (k, amount) in cached.DiscountExperiments)
             {
@@ -455,7 +456,7 @@ public static class Techweb
                     : ExperimentConfigure.Experiment(c, thisExp, new UiNode(UiKind.Box)
                     {
                         Key = "discount",
-                        Text = "Provides a discount of " + amount.AsStr() + " points to all required point pools.",
+                        Text = Loc.T(Tx.provides_a_discount_of_points_to_all, amount.AsStr()),
                     }));
                 index++;
             }
@@ -489,12 +490,12 @@ public static class Techweb
                 new UiNode(UiKind.Stack) { Key = "row", Align = "center", Justify = "space-between" }.With(
                     new UiNode(UiKind.StackItem) { Key = "title" }.With(
                         new UiNode(UiKind.Icon) { Key = "lock", Icon = "lock" },
-                        new UiNode(UiKind.Box) { Key = "text", Color = "rgba(0, 0, 0, 0.6)", Text = "Undiscovered Experiment" }),
+                        new UiNode(UiKind.Box) { Key = "text", Color = "rgba(0, 0, 0, 0.6)", Text = Tx.undiscovered_experiment.Text }),
                     new UiNode(UiKind.StackItem) { Key = "tag" }.With(new UiNode(UiKind.Box) { Color = "rgba(0, 0, 0, 0.5)", Text = "???" }))),
             new UiNode(UiKind.Box)
             {
                 Key = "content",
-                Text = "This experiment has not been discovered yet, continue researching nodes in the tree to discover the contents of this experiment.",
+                Text = Tx.this_experiment_has_not_been_discovered.Text,
             });
 
     // tg: Techweb/nodes/detail.tsx:20  TechwebNodeDetail, :44  TechNodeDetail
@@ -512,8 +513,8 @@ public static class Techweb
         List<UiValue> unlockedNodes = nodes.Where(x => cached.UnlockedNodes.Contains(x.Str("path"))).ToList();
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs" }.With(
-            new UiNode(UiKind.Tab) { Key = "required", Text = "Required (" + complPrereq + "/" + prereqNodes.Count + ")", Selected = tabIndex == 0, OnClick = () => c.SetState("techweb:detailTab", 0) },
-            new UiNode(UiKind.Tab) { Key = "unlocks", Text = "Unlocks (" + unlockedNodes.Count + ")", Selected = tabIndex == 1, OnClick = () => c.SetState("techweb:detailTab", 1) });
+            new UiNode(UiKind.Tab) { Key = "required", Text = Loc.T(Tx.required, complPrereq, prereqNodes.Count), Selected = tabIndex == 0, OnClick = () => c.SetState("techweb:detailTab", 0) },
+            new UiNode(UiKind.Tab) { Key = "unlocks", Text = Loc.T(Tx.unlocks, unlockedNodes.Count), Selected = tabIndex == 1, OnClick = () => c.SetState("techweb:detailTab", 1) });
 
         var list = new UiNode(UiKind.Section) { Key = "list", Fill = true, Scrollable = true };
         foreach (UiValue n in tabIndex == 0 ? prereqNodes : unlockedNodes)
@@ -521,13 +522,13 @@ public static class Techweb
 
         return new UiNode(UiKind.Stack) { Key = "detail", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "headerTabs" }.With(new UiNode(UiKind.Stack) { Key = "tabRow", Justify = "space-between" }.With(
-                new UiNode(UiKind.StackItem) { Key = "title", Align = "center" }.With(new UiNode(UiKind.Box) { Text = "Node" }),
+                new UiNode(UiKind.StackItem) { Key = "title", Align = "center" }.With(new UiNode(UiKind.Box) { Text = Tx.node.Text }),
                 new UiNode(UiKind.StackItem) { Key = "tabs", Grow = 1 }.With(tabs),
                 new UiNode(UiKind.StackItem) { Key = "home", Align = "center" }.With(new UiNode(UiKind.Button)
                 {
                     Key = "homeButton",
                     Icon = "home",
-                    Text = "Home",
+                    Text = Tx.home.Text,
                     OnClick = () => SetRoute(c, ""),
                 }))),
             new UiNode(UiKind.StackItem) { Key = "selected" }.With(TechNode(c, r, node, nodetails: true), new UiNode(UiKind.Divider) { Key = "divider" }),
@@ -543,31 +544,31 @@ public static class Techweb
             return null;
 
         UiNode content = diskType == "design" ? DesignDisk(c, r) : TechDisk(c, r);
-        string title = diskType.Length > 0 ? char.ToUpperInvariant(diskType[0]) + diskType[1..] + " Disk" : " Disk";
+        string title = diskType.Length > 0 ? Loc.T(Tx.disk, char.ToUpperInvariant(diskType[0]) + diskType[1..]) : Tx.disk_2.Text;
 
         var actions = new UiNode(UiKind.StackItem) { Key = "actions", Align = "center" };
         if (diskType == "tech")
-            actions.With(new UiNode(UiKind.Button) { Key = "load", Icon = "save", Text = "Web → Disk", OnClick = () => c.Act("loadTech") });
+            actions.With(new UiNode(UiKind.Button) { Key = "load", Icon = "save", Text = Tx.web_disk.Text, OnClick = () => c.Act("loadTech") });
         actions.With(
-            new UiNode(UiKind.Button) { Key = "upload", Icon = "upload", Text = "Disk → Web", OnClick = () => c.Act("uploadDisk", ("type", diskType)) },
+            new UiNode(UiKind.Button) { Key = "upload", Icon = "upload", Text = Tx.disk_web.Text, OnClick = () => c.Act("uploadDisk", ("type", diskType)) },
             new UiNode(UiKind.Button)
             {
                 Key = "eject",
                 Icon = "eject",
-                Text = "Eject",
+                Text = Tx.eject.Text,
                 OnClick = () =>
                 {
                     c.Act("ejectDisk", ("type", diskType));
                     SetRoute(c, "");
                 },
             },
-            new UiNode(UiKind.Button) { Key = "home", Icon = "home", Text = "Home", OnClick = () => SetRoute(c, "") });
+            new UiNode(UiKind.Button) { Key = "home", Icon = "home", Text = Tx.home.Text, OnClick = () => SetRoute(c, "") });
 
         return new UiNode(UiKind.Stack) { Key = "disk", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "headerTabs" }.With(new UiNode(UiKind.Stack) { Key = "tabRow", Justify = "space-between" }.With(
                 new UiNode(UiKind.StackItem) { Key = "title", Align = "center" }.With(new UiNode(UiKind.Box) { Text = title }),
                 new UiNode(UiKind.StackItem) { Key = "tabs", Grow = 1 }.With(new UiNode(UiKind.Tabs) { Key = "tabs" }.With(
-                    new UiNode(UiKind.Tab) { Key = "stored", Text = "Stored Data", Selected = true })),
+                    new UiNode(UiKind.Tab) { Key = "stored", Text = Tx.stored_data.Text, Selected = true })),
                 actions)),
             new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(content));
     }
@@ -582,15 +583,15 @@ public static class Techweb
         int i = 0;
         foreach (UiValue x in disk.Arr("blueprints"))
         {
-            var slot = new UiNode(UiKind.Section) { Key = "slot:" + i, Title = "Slot " + (i + 1) };
+            var slot = new UiNode(UiKind.Section) { Key = "slot:" + i, Title = Loc.T(Tx.slot, i + 1) };
             string design = x.IsNull ? null : x.AsStr();
             if (design == null)
-                slot.Text = "Empty";
+                slot.Text = Tx.empty.Text;
             else
             {
                 r.DesignCache.TryGetValue(design, out Remapped.Design d);
                 slot.With(
-                    new UiNode(UiKind.Box) { Key = "contains", Text = "Contains the design for " },
+                    new UiNode(UiKind.Box) { Key = "contains", Text = Tx.contains_the_design_for.Text },
                     new UiNode(UiKind.Box) { Key = "name", Bold = true, Text = (d?.Name ?? design) + ":" },
                     new UiNode(UiKind.Box) { Key = "pic", DmIcon = TguiSpritesheets.Design32, DmIconState = d?.Class ?? "", Width = "32px", Height = "32px" });
             }

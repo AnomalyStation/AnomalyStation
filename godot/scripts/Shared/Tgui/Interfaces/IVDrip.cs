@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_IVDrip;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -40,7 +41,7 @@ public static class IVDrip
         new UiNode(UiKind.LabeledItem)
         {
             Key = "rate",
-            Label = "Flow Rate",
+            Label = Tx.flow_rate.Text,
             Buttons = new UiNode(UiKind.Fragment).With( // tg: <Box> of two inline buttons
                 new UiNode(UiKind.Button)
                 {
@@ -77,7 +78,7 @@ public static class IVDrip
         new UiNode(UiKind.LabeledItem)
         {
             Key = "direction",
-            Label = "Direction",
+            Label = Tx.direction.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "mode",
@@ -85,7 +86,7 @@ public static class IVDrip
                 Align = "center",
                 Disabled = !canDraw,
                 Color = !mode ? "bad" : null,
-                Text = mode ? "Injecting" : "Draining",
+                Text = mode ? Tx.injecting.Text : Tx.draining.Text,
                 Icon = mode ? "syringe" : "droplet",
                 OnClick = () => c.Act("changeMode"),
             },
@@ -96,8 +97,8 @@ public static class IVDrip
                 Key = "mode-text",
                 Color = !mode ? "bad" : null,
                 Text = mode
-                    ? hasInternalStorage ? "Reagents from network" : "Reagents from container"
-                    : "Blood into container",
+                    ? hasInternalStorage ? Tx.reagents_from_network.Text : Tx.reagents_from_container.Text
+                    : Tx.blood_into_container.Text,
             });
 
     // tg: IVDrip.tsx:121  the container: the bar of its volume (coloured by its reagents) and the eject button, else a notice
@@ -105,12 +106,12 @@ public static class IVDrip
     {
         if (!shown)
         {
-            return new UiNode(UiKind.LabeledItem) { Key = "container", Label = "Container" }.With(
+            return new UiNode(UiKind.LabeledItem) { Key = "container", Label = Tx.container.Text }.With(
                 new UiNode(UiKind.NoticeBox)
                 {
                     Key = "no-container",
-                    Text = "No container attached.",
-                    Tooltip = "Click the drip with a container in hand to attach.",
+                    Text = Tx.no_container_attached.Text,
+                    Tooltip = Tx.click_the_drip_with_a_container_in.Text,
                 });
         }
 
@@ -119,7 +120,7 @@ public static class IVDrip
         return new UiNode(UiKind.LabeledItem)
         {
             Key = "container",
-            Label = "Container",
+            Label = Tx.container.Text,
             Buttons = !hasInternalStorage && canRemoveContainer
                 ? new UiNode(UiKind.Button)
                 {
@@ -127,7 +128,7 @@ public static class IVDrip
                     Width = 8,
                     Align = "center",
                     Icon = "eject",
-                    Text = "Eject",
+                    Text = Tx.eject.Text,
                     OnClick = () => c.Act("eject"),
                 }
                 : null,
@@ -139,7 +140,7 @@ public static class IVDrip
                 MinValue = 0,
                 MaxValue = maximum,
                 Color = data.Field("containerReagentColor") is { Kind: UiValueKind.String } color ? color.Text : null,
-                Text = TguiFormat.JsNumber(current) + " of " + TguiFormat.JsNumber(maximum) + " units",
+                Text = Loc.T(Tx.of_units, TguiFormat.JsNumber(current), TguiFormat.JsNumber(maximum)),
             });
     }
 
@@ -148,26 +149,26 @@ public static class IVDrip
     {
         if (!hasObjectAttached)
         {
-            return new UiNode(UiKind.LabeledItem) { Key = "object", Label = "Object" }.With(
+            return new UiNode(UiKind.LabeledItem) { Key = "object", Label = Tx.@object.Text }.With(
                 new UiNode(UiKind.NoticeBox)
                 {
                     Key = "no-object",
-                    Text = "No object attached.",
-                    Tooltip = "Drag the cursor from the drip and drop it on an object to connect.",
+                    Text = Tx.no_object_attached.Text,
+                    Tooltip = Tx.drag_the_cursor_from_the_drip_and.Text,
                 });
         }
 
         return new UiNode(UiKind.LabeledItem)
         {
             Key = "object",
-            Label = "Object",
+            Label = Tx.@object.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "detach",
                 Width = 8,
                 Align = "center",
                 Icon = "ban",
-                Text = "Disconnect",
+                Text = Tx.disconnect.Text,
                 OnClick = () => c.Act("detach"),
             },
         }.With(

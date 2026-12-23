@@ -1,3 +1,5 @@
+using Tx = Anomaly.Client.Texts.client_Shared_Play_ConnectionLoss;
+
 namespace Anomaly.Client.Shared;
 
 /// <summary>What the client does when a connection ends (M3 I1c).</summary>
@@ -25,7 +27,7 @@ public readonly record struct ConnectionLoss(bool Quit, int ExitCode, string Not
     public static ConnectionLoss Of(ClientArgs args, bool headless, string reason, bool duringGame)
     {
         if (string.IsNullOrWhiteSpace(reason))
-            reason = "the connection ended";
+            reason = Tx.the_connection_ended.Text;
         reason = reason.Trim();
         bool scripted = args.Automated || headless;
         string notice = char.ToUpperInvariant(reason[0]) + reason.Substring(1) + (reason.EndsWith('.') ? string.Empty : ".");

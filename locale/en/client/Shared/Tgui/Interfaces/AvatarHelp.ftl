@@ -1,0 +1,14 @@
+study-the-area-and-do-what-needs = Study the area and do what needs to be done to recover the crate. Pay close attention to domain information and context clues.
+search = Search
+bring-the-crate-to-the-designated-sendin = Bring the crate to the designated sending location in the safehouse. The area may seem out of place. Examine the safehouse to find it.
+recover = Recover
+the-ladder-represents-the-safest-way-to = The ladder represents the safest way to disconnect before the cache is recovered. Should your connection sever, the netpod offers limited resuscitation potential.
+disconnect = Disconnect
+while-connected-you-are-somewhat-safe-fr = While connected, you are somewhat safe from environmental hazards and intrusions, but not completely. Pay close attention to alerts.
+security = Security
+generating-avatars-costs-tremendous-band = Generating avatars costs tremendous bandwidth. Do not waste them.
+limited-attempts = Limited Attempts
+remember-that-you-are-physically-linked = Remember that you are physically linked to this presence. You are a foreign body in a hostile environment. It will attempt to forcefully eject you.
+realized-danger = Realized Danger
+domain-information = Domain Information
+welcome-to-the-virtual-domain = Welcome to the Virtual Domain.

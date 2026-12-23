@@ -1,0 +1,14 @@
+# machine draft
+outcome = Исход
+# machine draft
+weight = Вес
+# machine draft
+probabilty = Вероятность
+# machine draft
+difficulty = Сложность
+# machine draft
+count = Количество
+# machine draft
+bait = Наживка
+# machine draft
+calculate = Рассчитать

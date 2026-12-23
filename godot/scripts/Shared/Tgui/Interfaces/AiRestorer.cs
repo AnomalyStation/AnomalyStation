@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AiRestorer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -36,15 +37,15 @@ public static class AiRestorer
                 ? new UiNode(UiKind.Section)
                 {
                     Key = "status",
-                    Title = ejectable ? "System Status" : name,
-                    Buttons = new UiNode(UiKind.Box) { Bold = true, Color = isDead ? "bad" : "good", Text = isDead ? "Nonfunctional" : "Functional" },
+                    Title = ejectable ? Tx.system_status.Text : name,
+                    Buttons = new UiNode(UiKind.Box) { Bold = true, Color = isDead ? "bad" : "good", Text = isDead ? Tx.nonfunctional.Text : Tx.functional.Text },
                 }.With(
                     new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Integrity" }.With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.integrity.Text }.With(
                             new UiNode(UiKind.ProgressBar) { Value = data.Num("health"), MinValue = 0, MaxValue = 100, Ranges = IntegrityRanges })),
-                    restoring ? new UiNode(UiKind.Box) { Key = "restoring", Bold = true, TextAlign = "center", FontSize = "20px", Color = "good", Text = "RECONSTRUCTION IN PROGRESS" } : null,
-                    new UiNode(UiKind.Button) { Key = "reconstruct", Fluid = true, Icon = "plus", Text = "Begin Reconstruction", Disabled = restoring, OnClick = () => c.Act("PRG_beginReconstruction") },
-                    new UiNode(UiKind.Section) { Key = "laws", Title = "Laws" }.With(
+                    restoring ? new UiNode(UiKind.Box) { Key = "restoring", Bold = true, TextAlign = "center", FontSize = "20px", Color = "good", Text = Tx.reconstruction_in_progress.Text } : null,
+                    new UiNode(UiKind.Button) { Key = "reconstruct", Fluid = true, Icon = "plus", Text = Tx.begin_reconstruction.Text, Disabled = restoring, OnClick = () => c.Act("PRG_beginReconstruction") },
+                    new UiNode(UiKind.Section) { Key = "laws", Title = Tx.laws.Text }.With(
                         laws.Select(law => new UiNode(UiKind.Box) { Key = law.AsStr(), Text = law.AsStr() })))
                 : null);
     }

@@ -1,0 +1,16 @@
+connected-joining-the-game = Connected. Joining the game...
+the-port-must-be-a-number-from = The port must be a number from 1 to 65535.
+enter-the-servers-host-name-or-address = Enter the server's host name or address.
+cancel = Cancel
+anomaly-station = Anomaly Station
+connecting-to = Connecting to { $a1 }:{ $a2 }...
+cancelled = Cancelled.
+connect = Connect
+try-reconnect = Try reconnect
+exit = Exit
+back = Back
+host = Host
+port = Port
+name = Name
+server-address = server address
+your-name = your name

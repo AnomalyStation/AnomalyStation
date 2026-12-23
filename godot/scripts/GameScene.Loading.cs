@@ -6,6 +6,7 @@ using Anomaly.Client.Hud;
 using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
+using Tx = Anomaly.Client.Texts.client_GameScene_Loading;
 
 namespace Anomaly.Client;
 
@@ -50,9 +51,9 @@ public partial class GameScene
         var layer = new CanvasLayer { Name = "LoadingCover", Layer = CoverLayer };
         _cover = app.HasEditor
             ? new LoadingCover(ClientArgs.EditorName, LoadingCover.EditorPicture)
-            : new LoadingCover("Anomaly Station", LoadingCover.GamePicture);
+            : new LoadingCover(Tx.anomaly_station.Text, LoadingCover.GamePicture);
         _cover.Progress = LoadingCover.ConnectShare;
-        _cover.Status = "Building the scene...";
+        _cover.Status = Tx.building_the_scene.Text;
         layer.AddChild(_cover);
         AddChild(layer);
         _buildTextures = textures;
@@ -103,7 +104,7 @@ public partial class GameScene
         _buildTextures = null;
         _builtAt = App.NowSeconds;
         _cover.Progress = BuildEnd;
-        _cover.Status = "Loading the world...";
+        _cover.Status = Tx.loading_the_world.Text;
         _entities.SpawnBudget = BuildBudgetMs; // under the cover the queued things are built as fast as the frame allows
         _map.WarmUpBudget = BuildBudgetMs;
         return true;
@@ -158,7 +159,7 @@ public partial class GameScene
         if (!_warmUp.Done)
         {
             _warmUp.Step(this, _rig.Camera, CoverLayer);
-            return "Preparing the shaders...";
+            return Tx.preparing_the_shaders.Text;
         }
         return null;
     }
@@ -240,19 +241,19 @@ public partial class GameScene
         if (InLobby)
             return null; // tg's lobby: its window is the screen
         if (!_ownSeen)
-            return now - _loadedAt > 1.5 ? "Waiting for the round to start..." : "Joining the round...";
+            return now - _loadedAt > 1.5 ? Tx.waiting_for_the_round_to_start.Text : Tx.joining_the_round.Text;
         // the server streams the things around a new body over the ticks after its join (the interest's join budget): the cover stays until
         // the count has stood about still for CoverQuietSeconds
         if (Math.Abs(_feed.Count - _quietCount) > CoverQuietChange)
             (_quietCount, _quietSince) = (_feed.Count, now);
         if (now - _quietSince < CoverQuietSeconds)
-            return "Placing the things around you...";
+            return Tx.placing_the_things_around_you.Text;
         RenderPose pose = default;
         if (_feed.Replica.TryGet(_feed.OwnEntity, out var own) && _session.Poses.TryGetPose(own, out pose)
             && _entities.PendingNear(pose.X, pose.Y, CoverNearTiles) > 0)
-            return "Placing the things around you...";
+            return Tx.placing_the_things_around_you.Text;
         if (_map.WarmUpPending > 0)
-            return "Preparing the models...";
+            return Tx.preparing_the_models.Text;
         return null;
     }
 

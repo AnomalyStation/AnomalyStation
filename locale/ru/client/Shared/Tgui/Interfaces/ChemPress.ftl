@@ -1,0 +1,10 @@
+# machine draft
+product = Продукт
+# machine draft
+volume = Громкость
+# machine draft
+duration = Длительность
+# machine draft
+name = Имя
+# machine draft
+styles = Стили

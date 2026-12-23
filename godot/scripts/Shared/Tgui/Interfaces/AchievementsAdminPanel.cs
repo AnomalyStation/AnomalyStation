@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AchievementsAdminPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,8 +20,8 @@ public static class AchievementsAdminPanel
             {
                 Key = "orphan:" + key, Label = "", Text = key,
                 Buttons = new UiNode(UiKind.Box).With(
-                    c.ButtonConfirm("archive:" + key, new UiNode(UiKind.Button) { Text = "Archive", OnClick = () => c.Act("archive", ("key", key)) }),
-                    c.ButtonConfirm("cleanup:" + key, new UiNode(UiKind.Button) { Text = "Cleanup", OnClick = () => c.Act("cleanup_orphan", ("key", key)) })),
+                    c.ButtonConfirm("archive:" + key, new UiNode(UiKind.Button) { Text = Tx.archive.Text, OnClick = () => c.Act("archive", ("key", key)) }),
+                    c.ButtonConfirm("cleanup:" + key, new UiNode(UiKind.Button) { Text = Tx.cleanup.Text, OnClick = () => c.Act("cleanup_orphan", ("key", key)) })),
             });
 
         var archived = new UiNode(UiKind.LabeledList) { Key = "archived-list" };
@@ -28,19 +29,19 @@ public static class AchievementsAdminPanel
             archived.With(new UiNode(UiKind.LabeledItem)
             {
                 Key = "archived:" + key, Label = "", Text = key,
-                Buttons = c.ButtonConfirm("archived-cleanup:" + key, new UiNode(UiKind.Button) { Text = "Cleanup", OnClick = () => c.Act("cleanup_orphan", ("key", key)) }),
+                Buttons = c.ButtonConfirm("archived-cleanup:" + key, new UiNode(UiKind.Button) { Text = Tx.cleanup.Text, OnClick = () => c.Act("cleanup_orphan", ("key", key)) }),
             });
 
-        return c.Window(540, 680, "Achievements Admin Panel", new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(
-            new UiNode(UiKind.Section) { Key = "orphaned", Title = "Orphaned achievements" }.With(
+        return c.Window(540, 680, Tx.achievements_admin_panel.Text, new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(
+            new UiNode(UiKind.Section) { Key = "orphaned", Title = Tx.orphaned_achievements.Text }.With(
                 new UiNode(UiKind.NoticeBox)
                 {
                     Key = "orphaned-notice",
-                    Text = "These achievements are present in the database but are missing definitions in code. Most likely these were removed and can be cleaned up safely. If you're sharing the same database on multiple servers it's possible these come from a server with later version of the code than this one.",
+                    Text = Tx.these_achievements_are_present_in_the_da.Text,
                 },
                 orphaned),
-            new UiNode(UiKind.Section) { Key = "archived", Title = "Archived achievements" }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "archived-notice", Text = "Archived achievements in the database." },
+            new UiNode(UiKind.Section) { Key = "archived", Title = Tx.archived_achievements.Text }.With(
+                new UiNode(UiKind.NoticeBox) { Key = "archived-notice", Text = Tx.archived_achievements_in_the_database.Text },
                 archived)));
     }
 }

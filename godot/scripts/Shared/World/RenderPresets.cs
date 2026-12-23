@@ -1,4 +1,5 @@
 using System.Linq;
+using Tx = Anomaly.Client.Texts.client_Shared_World_RenderPresets;
 namespace Anomaly.Client.Shared.World;
 
 // Owner: M3 P6. Engine-free. The graphics presets (scope 2i, D114, D168, D288): the numbers the renderer applies, and the settings the
@@ -128,34 +129,34 @@ public sealed record GraphicsSetting(string Id, string Title, (string Label, int
 
     public static readonly GraphicsSetting[] All =
     {
-        new("light_distance", "Light distance", new[] { ("12 tiles", 12), ("18 tiles", 18), ("24 tiles", 24), ("32 tiles", 32), ("48 tiles", 48) },
+        new("light_distance", Tx.light_distance.Text, new[] { (Tx.n12_tiles.Text, 12), (Tx.n18_tiles.Text, 18), (Tx.n24_tiles.Text, 24), (Tx.n32_tiles.Text, 32), (Tx.n48_tiles.Text, 48) },
             p => p.LightDistance, (p, v) => p with { LightDistance = v }),
-        new("shadowed_lights", "Lamps with shadows", new[] { 0, 2, 4, 6, 8, 10, 12, 16, 24, 32, 48, 64, 96, 128 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
+        new("shadowed_lights", Tx.lamps_with_shadows.Text, new[] { 0, 2, 4, 6, 8, 10, 12, 16, 24, 32, 48, 64, 96, 128 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
             p => p.ShadowedLights, (p, v) => p with { ShadowedLights = v }),
-        new("shadow_atlas", "Shadow resolution", new[] { ("low", 1024), ("medium", 2048), ("high", 4096), ("ultra", 8192) },
+        new("shadow_atlas", Tx.shadow_resolution.Text, new[] { ("low", 1024), ("medium", 2048), ("high", 4096), ("ultra", 8192) },
             p => p.ShadowAtlas, (p, v) => p with { ShadowAtlas = v }),
-        new("shadow_filter", "Shadow softness", new[] { ("hard", 0), ("very low", 1), ("low", 2), ("medium", 3), ("high", 4), ("ultra", 5) },
+        new("shadow_filter", Tx.shadow_softness.Text, new[] { ("hard", 0), (Tx.very_low.Text, 1), ("low", 2), ("medium", 3), ("high", 4), ("ultra", 5) },
             p => p.ShadowFilter, (p, v) => p with { ShadowFilter = v }),
-        new("cube_shadows", "Lamp shadows", new[] { ("fast (dual paraboloid)", 0), ("accurate (cube)", 1) },
+        new("cube_shadows", Tx.lamp_shadows.Text, new[] { (Tx.fast_dual_paraboloid.Text, 0), (Tx.accurate_cube.Text, 1) },
             p => p.CubeShadows ? 1 : 0, (p, v) => p with { CubeShadows = v != 0 }),
-        new("object_shadows", "Object shadows", new[] { ("off", 0), ("lamps", 1), ("lamps and sun", 2) },
+        new("object_shadows", Tx.object_shadows.Text, new[] { ("off", 0), ("lamps", 1), (Tx.lamps_and_sun.Text, 2) },
             p => p.ObjectShadows, (p, v) => p with { ObjectShadows = v }),
-        new("object_shadow_lamps", "Lamps with character shadows", new[] { 2, 4, 8, 16, 32 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
+        new("object_shadow_lamps", Tx.lamps_with_character_shadows.Text, new[] { 2, 4, 8, 16, 32 }.Select(n => (n.ToString(System.Globalization.CultureInfo.InvariantCulture), n)).ToArray(),
             p => p.ObjectShadowLamps, (p, v) => p with { ObjectShadowLamps = v }),
-        new("character_shadows", "Character shadows", OffOn, p => p.CharacterShadows ? 1 : 0, (p, v) => p with { CharacterShadows = v != 0 }),
-        new("sun_shadow", "Sun shadows", new[] { ("off", 0), ("low", 1), ("medium", 2), ("high", 3), ("ultra", 4) },
+        new("character_shadows", Tx.character_shadows.Text, OffOn, p => p.CharacterShadows ? 1 : 0, (p, v) => p with { CharacterShadows = v != 0 }),
+        new("sun_shadow", Tx.sun_shadows.Text, new[] { ("off", 0), ("low", 1), ("medium", 2), ("high", 3), ("ultra", 4) },
             p => p.SunShadow, (p, v) => p with { SunShadow = v }),
-        new("ssao", "Ambient occlusion", Levels, p => p.Ssao, (p, v) => p with { Ssao = v }),
-        new("ssil", "Indirect light", OffOn, p => p.Ssil ? 1 : 0, (p, v) => p with { Ssil = v != 0 }),
-        new("reflections", "Floor reflections", OffOn, p => p.Reflections ? 1 : 0, (p, v) => p with { Reflections = v != 0 }),
-        new("glow", "Bloom", OffOn, p => p.Glow ? 1 : 0, (p, v) => p with { Glow = v != 0 }),
-        new("msaa", "Anti-aliasing", new[] { ("off", 0), ("MSAA 2x", 2), ("MSAA 4x", 4), ("MSAA 8x", 8) }, p => p.Msaa, (p, v) => p with { Msaa = v }),
-        new("render_scale", "Render scale", new[] { ("50% (fastest)", 50), ("67%", 67), ("75%", 75), ("100% (native, no upscaling)", 100) },
+        new("ssao", Tx.ambient_occlusion.Text, Levels, p => p.Ssao, (p, v) => p with { Ssao = v }),
+        new("ssil", Tx.indirect_light.Text, OffOn, p => p.Ssil ? 1 : 0, (p, v) => p with { Ssil = v != 0 }),
+        new("reflections", Tx.floor_reflections.Text, OffOn, p => p.Reflections ? 1 : 0, (p, v) => p with { Reflections = v != 0 }),
+        new("glow", Tx.bloom.Text, OffOn, p => p.Glow ? 1 : 0, (p, v) => p with { Glow = v != 0 }),
+        new("msaa", Tx.anti_aliasing.Text, new[] { ("off", 0), (Tx.msaa_2x.Text, 2), (Tx.msaa_4x.Text, 4), (Tx.msaa_8x.Text, 8) }, p => p.Msaa, (p, v) => p with { Msaa = v }),
+        new("render_scale", Tx.render_scale.Text, new[] { (Tx.n50_fastest.Text, 50), ("67%", 67), ("75%", 75), (Tx.n100_native_no_upscaling.Text, 100) },
             p => p.RenderScalePercent, (p, v) => p with { RenderScalePercent = v }),
-        new("upscaler", "Upscaler", new[] { ("FSR 1.0 (basic)", 0), ("FSR 2.2 (sharper)", 1) }, p => p.Upscaler, (p, v) => p with { Upscaler = v }),
-        new("view_distance", "Draw distance", new[] { 4, 6, 8, 10, 12, 16 }.Select(n => ($"{n} chunks ({n * ChunkMetres} m)", n * ChunkMetres)).ToArray(),
+        new("upscaler", Tx.upscaler.Text, new[] { (Tx.fsr_1_0_basic.Text, 0), (Tx.fsr_2_2_sharper.Text, 1) }, p => p.Upscaler, (p, v) => p with { Upscaler = v }),
+        new("view_distance", Tx.draw_distance.Text, new[] { 4, 6, 8, 10, 12, 16 }.Select(n => ($"{n} chunks ({n * ChunkMetres} m)", n * ChunkMetres)).ToArray(),
             p => (int)p.ViewDistance, (p, v) => p with { ViewDistance = v }),
-        new("object_distance", "Object distance", new[] { 2, 3, 4, 6, 8 }.Select(n => ($"{n} chunks ({n * 8} tiles)", n)).ToArray(),
+        new("object_distance", Tx.object_distance.Text, new[] { 2, 3, 4, 6, 8 }.Select(n => ($"{n} chunks ({n * 8} tiles)", n)).ToArray(),
             p => p.ObjectChunks, (p, v) => p with { ObjectChunks = v }),
     };
 

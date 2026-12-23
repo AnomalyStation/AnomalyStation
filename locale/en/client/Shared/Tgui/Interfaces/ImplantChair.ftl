@@ -1,0 +1,15 @@
+occupant-information = Occupant Information
+name = Name
+no-occupant = No Occupant
+status = Status
+conscious = Conscious
+unconscious = Unconscious
+dead = Dead
+operations = Operations
+door = Door
+open = Open
+closed = Closed
+implant-occupant = Implant Occupant
+implant = Implant
+recharging = Recharging
+implants-remaining = Implants Remaining

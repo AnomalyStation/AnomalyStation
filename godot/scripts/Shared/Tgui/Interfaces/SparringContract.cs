@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SparringContract;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,31 +15,31 @@ public static class SparringContract
     // tg: SparringContract.tsx:13
     private static readonly string[] weaponlist =
     {
-        "Fist Fight",
-        "Ceremonial Weapons",
-        "Melee Only",
-        "Any Weapons",
+        Tx.fist_fight.Text,
+        Tx.ceremonial_weapons.Text,
+        Tx.melee_only.Text,
+        Tx.any_weapons.Text,
     };
 
     // tg: SparringContract.tsx:20
-    private static readonly string[] stakelist = { "No Stakes", "Holy Match", "Money Match", "Your Soul" };
+    private static readonly string[] stakelist = { Tx.no_stakes.Text, Tx.holy_match.Text, Tx.money_match.Text, Tx.your_soul.Text };
 
     // tg: SparringContract.tsx:22
     private static readonly string[] weaponblurb =
     {
-        "You will fight with your fists only. Any weapons will be considered a violation.",
-        "You can only fight with ceremonial weapons. You will be at a severe disadvantage without one!",
-        "You can fight with weapons, or fists if you have none. Ranged weapons are a violation.",
-        "You can fight with any and all weapons as you please. Try not to kill them, okay?",
+        Tx.you_will_fight_with_your_fists_only.Text,
+        Tx.you_can_only_fight_with_ceremonial_weapo.Text,
+        Tx.you_can_fight_with_weapons_or_fists.Text,
+        Tx.you_can_fight_with_any_and_all.Text,
     };
 
     // tg: SparringContract.tsx:29
     private static readonly string[] stakesblurb =
     {
-        "No stakes, just for fun. Who doesn't love some recreational sparring?",
-        "A match for the chaplain's deity. The Chaplain suffers large consequences for failure, but advances their sect by winning.",
-        "A match with money on the line. Whomever wins takes all the money of whomever loses.",
-        "A lethal match with the loser's soul becoming under ownership of the winner.",
+        Tx.no_stakes_just_for_fun_who_doesnt.Text,
+        Tx.a_match_for_the_chaplains_deity_the.Text,
+        Tx.a_match_with_money_on_the_line.Text,
+        Tx.a_lethal_match_with_the_losers_soul.Text,
     };
 
     private static string At(string[] list, int oneBased) => oneBased >= 1 && oneBased <= list.Length ? list[oneBased - 1] : null;
@@ -68,7 +69,7 @@ public static class SparringContract
                 {
                     Key = "sign",
                     Icon = "pen",
-                    Text = "Sign Here",
+                    Text = Tx.sign_here.Text,
                     OnClick = () =>
                     {
                         if (left)
@@ -85,13 +86,13 @@ public static class SparringContract
                 new UiNode(UiKind.Stack) { Key = "root", Vertical = true, Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "weapons" }.With(new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
                         new UiNode(UiKind.StackItem) { Key = "head" }.With(new UiNode(UiKind.Stack) { Key = "row", Fill = true }.With(
-                            new UiNode(UiKind.StackItem) { Key = "label", Grow = 1, FontSize = "16px", Text = "Weapons:" },
+                            new UiNode(UiKind.StackItem) { Key = "label", Grow = 1, FontSize = "16px", Text = Tx.weapons.Text },
                             new UiNode(UiKind.StackItem) { Key = "info" }.With(new UiNode(UiKind.Button)
                             {
                                 Key = "contract",
                                 Icon = "info",
-                                Text = "Contract?",
-                                Tooltip = "The Chaplain's Deity wishes for honorable fighting. As such, it uses contracts. Signing your name will set the terms for the battle. Then, the person you intend to spar with must sign the other side. If terms are changed on an already signed contract, the signatures will erase and the new terms must be re-agreed upon.",
+                                Text = Tx.contract.Text,
+                                Tooltip = Tx.the_chaplains_deity_wishes_for_honorable.Text,
                             }))),
                         new UiNode(UiKind.StackItem) { Key = "dropdown" }.With(new UiNode(UiKind.Dropdown)
                         {
@@ -103,7 +104,7 @@ public static class SparringContract
                         }),
                         new UiNode(UiKind.StackItem) { Key = "blurb" }.With(BlockQuote("text", At(weaponblurb, weapon))))),
                     new UiNode(UiKind.StackItem) { Key = "arena" }.With(new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
-                        new UiNode(UiKind.StackItem) { Key = "label", FontSize = "16px", Text = "Arena:" },
+                        new UiNode(UiKind.StackItem) { Key = "label", FontSize = "16px", Text = Tx.arena.Text },
                         new UiNode(UiKind.StackItem) { Key = "dropdown" }.With(new UiNode(UiKind.Dropdown)
                         {
                             Key = "pick:area",
@@ -114,7 +115,7 @@ public static class SparringContract
                         }),
                         new UiNode(UiKind.StackItem) { Key = "blurb" }.With(BlockQuote("text", "This fight will take place in the " + area + ". Leaving the arena mid-fight is a violation.")))),
                     new UiNode(UiKind.StackItem) { Key = "stakes" }.With(new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
-                        new UiNode(UiKind.StackItem) { Key = "label", FontSize = "16px", Text = "Stakes:" },
+                        new UiNode(UiKind.StackItem) { Key = "label", FontSize = "16px", Text = Tx.stakes.Text },
                         new UiNode(UiKind.StackItem) { Key = "dropdown" }.With(new UiNode(UiKind.Dropdown)
                         {
                             Key = "pick:stakes",
@@ -126,7 +127,7 @@ public static class SparringContract
                         new UiNode(UiKind.StackItem) { Key = "blurb" }.With(BlockQuote("text", At(stakesblurb, stakes))))),
                     new UiNode(UiKind.StackItem) { Key = "signatures", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "row", TextAlign = "center" }.With(
                         SignSlot("left", left_sign, true),
-                        new UiNode(UiKind.StackItem) { Key = "vs", FontSize = "16px", Text = "VS" },
+                        new UiNode(UiKind.StackItem) { Key = "vs", FontSize = "16px", Text = Tx.vs.Text },
                         SignSlot("right", right_sign, false))),
                     new UiNode(UiKind.StackItem) { Key = "footer" }.With(new UiNode(UiKind.Stack) { Key = "row", Fill = true }.With(
                         new UiNode(UiKind.StackItem) { Key = "actions", Grow = 1 }.With(
@@ -134,7 +135,7 @@ public static class SparringContract
                             {
                                 Key = "fight",
                                 Icon = "fist-raised",
-                                Text = "FIGHT!",
+                                Text = Tx.fight.Text,
                                 Disabled = !in_area || (no_chaplains && set_stakes == stakes_holy_match),
                                 OnClick = () => c.Act("fight"),
                             },
@@ -142,8 +143,8 @@ public static class SparringContract
                             {
                                 Key = "clear",
                                 Icon = "door-open",
-                                Text = "Clear",
-                                Tooltip = "If you've already signed but you want to renegotiate the terms, you can clear out the signatures with this button.",
+                                Text = Tx.clear.Text,
+                                Tooltip = Tx.if_youve_already_signed_but_you_want.Text,
                                 OnClick = () => c.Act("clear"),
                             }),
                         new UiNode(UiKind.StackItem) { Key = "status" }.With(
@@ -151,25 +152,25 @@ public static class SparringContract
                             {
                                 Key = "arena",
                                 Icon = "ring",
-                                Text = "Arena",
+                                Text = Tx.arena_2.Text,
                                 Color = in_area ? "green" : "red",
-                                Tooltip = in_area ? "Both participants are present in the " + area + "." : "Both participants need to be in the arena!",
+                                Tooltip = in_area ? Loc.T(Tx.both_participants_are_present_in_the, area) : Tx.both_participants_need_to_be_in_the.Text,
                             },
                             new UiNode(UiKind.Button)
                             {
                                 Key = "signed",
                                 Icon = "file-signature",
-                                Text = "Signatures",
+                                Text = Tx.signatures.Text,
                                 Color = bothSigned ? "green" : "red",
-                                Tooltip = bothSigned ? "Both signatures present, terms agreed upon." : "You need signatures from both fighters on the terms!",
+                                Tooltip = bothSigned ? Tx.both_signatures_present_terms_agreed_upo.Text : Tx.you_need_signatures_from_both_fighters_o.Text,
                             },
                             new UiNode(UiKind.Button)
                             {
                                 Key = "chaplain",
                                 Icon = "cross",
-                                Text = "Chaplain",
+                                Text = Tx.chaplain.Text,
                                 Color = !no_chaplains ? "green" : "yellow",
-                                Tooltip = !no_chaplains ? "At least one chaplain is present. Holy matches allowed." : "No chaplain present for this fight. No Holy Matches!",
+                                Tooltip = !no_chaplains ? Tx.at_least_one_chaplain_is_present_holy.Text : Tx.no_chaplain_present_for_this_fight_no.Text,
                             }))))));
     }
 

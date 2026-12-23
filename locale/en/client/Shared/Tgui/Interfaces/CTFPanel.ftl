@@ -1,0 +1,11 @@
+team = { $a1 } Team
+member = {" "}member
+members = {" "}members
+point = {" "}point
+points = {" "}points
+jump = Jump
+join = Join
+ctf-voters = CTF voters
+unvote-for-ctf = Unvote for CTF
+vote-for-ctf = Vote for CTF
+ctf-panel = CTF Panel

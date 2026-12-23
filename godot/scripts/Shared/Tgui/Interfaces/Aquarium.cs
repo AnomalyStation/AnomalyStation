@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Aquarium;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class Aquarium
                 new UiNode(UiKind.StackItem) { Key = "contents", Grow = 1 }.With(
                     new UiNode(UiKind.Stack) { Key = "columns" }.With(
                         new UiNode(UiKind.StackItem) { Key = "fish-column", Width = "75%", Height = "300px" }.With(
-                            new UiNode(UiKind.Section) { Key = "fish", Title = "Fish", Fill = true, Scrollable = true }.With(
+                            new UiNode(UiKind.Section) { Key = "fish", Title = Tx.fish.Text, Fill = true, Scrollable = true }.With(
                                 new UiNode(UiKind.Stack) { Key = "fish-list", Wrap = true }.With(
                                     data.Arr("fishData").Select(fish => new UiNode(UiKind.StackItem)
                                     {
@@ -69,7 +70,7 @@ public static class Aquarium
                     new UiNode(UiKind.StackItem) { Key = "pet-cell", Width = "50%" }.With(new UiNode(UiKind.Button)
                     {
                         Key = "pet",
-                        Text = "Pet",
+                        Text = Tx.pet.Text,
                         Icon = "paw",
                         Color = "transparent",
                         TextAlign = "center",
@@ -81,7 +82,7 @@ public static class Aquarium
                     new UiNode(UiKind.StackItem) { Key = "rename-cell", Width = "50%" }.With(new UiNode(UiKind.Input)
                     {
                         Key = "rename",
-                        Tooltip = "Rename",
+                        Tooltip = Tx.rename.Text,
                         TextValue = fish.Str("fish_name"),
                         Fluid = true,
                         OnCommit = value => c.Act("rename_fish", ("fish_reference", fishRef), ("chosen_name", value)),
@@ -90,7 +91,7 @@ public static class Aquarium
 
     // tg: Aquarium.tsx:199  PropTypes
     private static UiNode PropTypes(TguiContext c)
-        => new UiNode(UiKind.Section) { Key = "props", Title = "Props", Scrollable = true, Fill = true }.With(
+        => new UiNode(UiKind.Section) { Key = "props", Title = Tx.props.Text, Scrollable = true, Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "prop-list", Vertical = true }.With(
                 c.Data.Arr("propData").Select(prop => new UiNode(UiKind.StackItem) { Key = "prop-" + prop.Str("prop_ref"), Candystripe = true }.With(
                     new UiNode(UiKind.Button)
@@ -133,7 +134,7 @@ public static class Aquarium
         string fluidType = data.Str("fluidType");
         return new UiNode(UiKind.Stack) { Key = "settings-row", Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "temperature-cell", Grow = 1 }.With(
-                new UiNode(UiKind.Section) { Key = "temperature", Title = "Temperature", Fill = true }.With(
+                new UiNode(UiKind.Section) { Key = "temperature", Title = Tx.temperature.Text, Fill = true }.With(
                     locked ? LockedSection("temperature-lock") : null,
                     new UiNode(UiKind.Knob)
                     {
@@ -149,7 +150,7 @@ public static class Aquarium
                         OnChange = value => c.Act("temperature", ("temperature", value)),
                     })),
             new UiNode(UiKind.StackItem) { Key = "fluid-cell", Grow = 1 }.With(
-                new UiNode(UiKind.Section) { Key = "fluid", Title = "Fluid", Fill = true }.With(
+                new UiNode(UiKind.Section) { Key = "fluid", Title = Tx.fluid.Text, Fill = true }.With(
                     locked ? LockedSection("fluid-lock") : null,
                     new UiNode(UiKind.Stack) { Key = "fluids", Vertical = true }.With(
                         data.Arr("fluidTypes").Select(f => f.AsStr()).Select(f => new UiNode(UiKind.StackItem) { Key = "fluid-" + f, Candystripe = true }.With(
@@ -165,9 +166,9 @@ public static class Aquarium
                                 OnClick = () => c.Act("fluid", ("fluid", f)),
                             })).ToArray()))),
             new UiNode(UiKind.StackItem) { Key = "mode-cell", Grow = 1 }.With(
-                new UiNode(UiKind.Section) { Key = "mode", Title = "Settings", Fill = true }.With(
+                new UiNode(UiKind.Section) { Key = "mode", Title = Tx.settings.Text, Fill = true }.With(
                     new UiNode(UiKind.LabeledList) { Key = "options" }.With(
-                        new UiNode(UiKind.LabeledItem) { Key = "aquarium-mode", Label = "Aquarium Mode" }.With(
+                        new UiNode(UiKind.LabeledItem) { Key = "aquarium-mode", Label = Tx.aquarium_mode.Text }.With(
                             new UiNode(UiKind.Dropdown)
                             {
                                 Key = "modes",
@@ -178,7 +179,7 @@ public static class Aquarium
                             },
                             // <Tooltip content={currentTooltip}><Icon name="question-circle" /></Tooltip>
                             new UiNode(UiKind.Icon) { Key = "mode-help", Icon = "question-circle", Color = "blue", Size = 1.5, Tooltip = data.Str("currentTooltip") }),
-                        new UiNode(UiKind.LabeledItem) { Key = "feeding", Label = "Feeding Interval" }.With(
+                        new UiNode(UiKind.LabeledItem) { Key = "feeding", Label = Tx.feeding_interval.Text }.With(
                             new UiNode(UiKind.NumberInput)
                             {
                                 Key = "interval",
@@ -197,7 +198,7 @@ public static class Aquarium
     private static UiNode LockedSection(string key)
         => new UiNode(UiKind.Stack) { Key = key, Vertical = true, Align = "baseline" }.With(
             new UiNode(UiKind.StackItem) { Key = "lock-icon" }.With(new UiNode(UiKind.Icon) { Key = "lock", Icon = "lock", Color = "red", Size = 3 }),
-            new UiNode(UiKind.StackItem) { Key = "locked", Text = "LOCKED", FontSize = "20px" });
+            new UiNode(UiKind.StackItem) { Key = "locked", Text = Tx.locked.Text, FontSize = "20px" });
 
     // tgui-core's capitalizeFirst
     private static string CapitalizeFirst(string text) => string.IsNullOrEmpty(text) ? text : char.ToUpperInvariant(text[0]) + text[1..];

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ExoscannerConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,14 +20,14 @@ public static class ExoscannerConsole
         bool canStartWideScan = scanPower > 0;
 
         var power = new UiNode(UiKind.StackItem) { Key = "power" }.With(
-            new UiNode(UiKind.Section) { Key = "power", Fill = true, Title = "Available array power" }.With(
+            new UiNode(UiKind.Section) { Key = "power", Fill = true, Title = Tx.available_array_power.Text }.With(
                 new UiNode(UiKind.Stack) { Key = "power" }.With(
                     new UiNode(UiKind.StackItem) { Key = "power", Grow = 1 }.With(scanPower > 0
                         ? new UiNode(UiKind.Fragment).With(
                             new UiNode(UiKind.Box) { Key = "power", FontSize = 2, Text = TguiFormat.JsNumber(scanPower) },
                             new UiNode(UiKind.Icon) { Key = "dish", Icon = "satellite-dish", Size = 3 })
-                        : new UiNode(UiKind.Box) { Key = "none", Text = "No properly configured scanner arrays detected." })),
-                new UiNode(UiKind.Section) { Key = "conditions", Title = "Special Scan Condtions" }.With(
+                        : new UiNode(UiKind.Box) { Key = "none", Text = Tx.no_properly_configured_scanner_arrays_de.Text })),
+                new UiNode(UiKind.Section) { Key = "conditions", Title = Tx.special_scan_condtions.Text }.With(
                     data.Arr("scan_conditions").Select(condition => new UiNode(UiKind.NoticeBox) { Key = condition.AsStr(), Text = condition.AsStr() }))));
 
         var stack = new UiNode(UiKind.Stack) { Key = "content", Vertical = true, Fill = true }.With(power);
@@ -39,22 +40,22 @@ public static class ExoscannerConsole
                 {
                     Key = "wide",
                     Fill = true,
-                    Title = "Configure Wide Scan",
-                    Buttons = new UiNode(UiKind.Button) { Key = "scan", Icon = "search", Disabled = !canStartWideScan, Text = "Scan", OnClick = () => c.Act("start_wide_scan") },
+                    Title = Tx.configure_wide_scan.Text,
+                    Buttons = new UiNode(UiKind.Button) { Key = "scan", Icon = "search", Disabled = !canStartWideScan, Text = Tx.scan.Text, OnClick = () => c.Act("start_wide_scan") },
                 }.With(new UiNode(UiKind.Stack) { Key = "wide" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "quote" }.With(new UiNode(UiKind.Box) { Key = "quote", Wrap = true, Text = "Broad spectrum scan looking for anything not matching known start charts." }),
+                    new UiNode(UiKind.StackItem) { Key = "quote" }.With(new UiNode(UiKind.Box) { Key = "quote", Wrap = true, Text = Tx.broad_spectrum_scan_looking_for_anything.Text }),
                     new UiNode(UiKind.StackItem) { Key = "cost" }.With(new UiNode(UiKind.Box)
                     {
                         Key = "cost",
-                        Text = "Cost estimate: " + (scanPower > 0 ? TguiFormat.FormatTime(data.Num("wide_scan_eta"), "short") : "∞ minutes"),
+                        Text = Loc.T(Tx.cost_estimate, scanPower > 0 ? TguiFormat.FormatTime(data.Num("wide_scan_eta"), "short") : Tx.minutes.Text),
                     })))),
                 new UiNode(UiKind.StackItem) { Key = "targeted", Grow = 1 }.With(new UiNode(UiKind.Section)
                 {
                     Key = "targeted",
                     Fill = true,
-                    Title = "Configure Targeted Scans",
+                    Title = Tx.configure_targeted_scans.Text,
                     Scrollable = true,
-                    Buttons = new UiNode(UiKind.Button) { Key = "experiments", Icon = "tasks", Text = "View Experiments", OnClick = () => c.Act("open_experiments") },
+                    Buttons = new UiNode(UiKind.Button) { Key = "experiments", Icon = "tasks", Text = Tx.view_experiments.Text, OnClick = () => c.Act("open_experiments") },
                 }.With(new UiNode(UiKind.Stack) { Key = "sites", Vertical = true }.With(
                     data.Arr("possible_sites").Select(site =>
                     {
@@ -75,8 +76,8 @@ public static class ExoscannerConsole
     // tg: ExoscannerConsole.tsx:34
     private static UiNode ScanFailedModal(TguiContext c) => new UiNode(UiKind.Modal) { Key = "failed" }.With(
         new UiNode(UiKind.Stack) { Key = "failed", Fill = true, Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "text" }.With(new UiNode(UiKind.Box) { Key = "text", Color = "bad", Text = "SCAN FAILURE!" }),
-            new UiNode(UiKind.StackItem) { Key = "confirm" }.With(new UiNode(UiKind.Button) { Key = "confirm", Text = "Confirm", OnClick = () => c.Act("confirm_fail") })));
+            new UiNode(UiKind.StackItem) { Key = "text" }.With(new UiNode(UiKind.Box) { Key = "text", Color = "bad", Text = Tx.scan_failure.Text }),
+            new UiNode(UiKind.StackItem) { Key = "confirm" }.With(new UiNode(UiKind.Button) { Key = "confirm", Text = Tx.confirm.Text, OnClick = () => c.Act("confirm_fail") })));
 
     // tg: ExoscannerConsole.tsx:50
     private static UiNode ScanSelectionSection(TguiContext c)
@@ -91,11 +92,11 @@ public static class ExoscannerConsole
         bool scanAvailable = !pointScanComplete || !deepScanComplete;
 
         var siteData = new UiNode(UiKind.LabeledList) { Key = "site" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Name", Text = site.Str("name") },
-            new UiNode(UiKind.LabeledItem) { Key = "description", Label = "Description", Text = site.Truthy("revealed") ? site.Str("description") : "No Data" },
-            new UiNode(UiKind.LabeledItem) { Key = "distance", Label = "Distance", Text = TguiFormat.JsNumber(site.Num("distance")) },
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.name.Text, Text = site.Str("name") },
+            new UiNode(UiKind.LabeledItem) { Key = "description", Label = Tx.description.Text, Text = site.Truthy("revealed") ? site.Str("description") : Tx.no_data.Text },
+            new UiNode(UiKind.LabeledItem) { Key = "distance", Label = Tx.distance.Text, Text = TguiFormat.JsNumber(site.Num("distance")) },
             new UiNode(UiKind.Divider) { Key = "divider1" },
-            new UiNode(UiKind.LabeledItem) { Key = "spectrography", Label = "Spectrography Data" },
+            new UiNode(UiKind.LabeledItem) { Key = "spectrography", Label = Tx.spectrography_data.Text },
             new UiNode(UiKind.Divider) { Key = "divider2" });
         foreach (KeyValuePair<string, UiValue> band in site.Obj("band_info"))
             siteData.With(new UiNode(UiKind.LabeledItem) { Key = "band:" + band.Key, Label = band.Key, Text = band.Value.AsStr() });
@@ -105,16 +106,16 @@ public static class ExoscannerConsole
             {
                 Key = "site",
                 Fill = true,
-                Title = "Site Data",
-                Buttons = new UiNode(UiKind.Button) { Key = "back", Text = "Back", OnClick = () => c.Act("select_site", ("site_ref", null)) },
+                Title = Tx.site_data.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "back", Text = Tx.back.Text, OnClick = () => c.Act("select_site", ("site_ref", null)) },
             }.With(siteData)));
         if (scanAvailable)
         {
-            var scans = new UiNode(UiKind.Section) { Key = "scans", Fill = true, Title = "Scans" };
+            var scans = new UiNode(UiKind.Section) { Key = "scans", Fill = true, Title = Tx.scans.Text };
             if (!pointScanComplete)
-                scans.With(ScanChoice(c, "point", "Point Scan", "Point scan performs rudimentary scan of the site, revealing its general characteristics.", scanPower, pointCost, "start_point_scan"));
+                scans.With(ScanChoice(c, "point", Tx.point_scan.Text, Tx.point_scan_performs_rudimentary_scan_of.Text, scanPower, pointCost, "start_point_scan"));
             if (!deepScanComplete)
-                scans.With(ScanChoice(c, "deep", "Deep Scan", "Deep scan performs full scan of the site, revealing all details.", scanPower, deepCost, "start_deep_scan"));
+                scans.With(ScanChoice(c, "deep", Tx.deep_scan.Text, Tx.deep_scan_performs_full_scan_of_the.Text, scanPower, deepCost, "start_deep_scan"));
             stack.With(new UiNode(UiKind.StackItem) { Key = "scans" }.With(scans));
         }
         return stack;
@@ -125,20 +126,20 @@ public static class ExoscannerConsole
         new UiNode(UiKind.Section) { Key = key, Title = title }.With(
             new UiNode(UiKind.Box) { Key = "quote", Wrap = true, Text = quote },
             new UiNode(UiKind.Stack) { Key = "scan" }.With(
-                new UiNode(UiKind.StackItem) { Key = "button" }.With(new UiNode(UiKind.Button) { Key = "scan", Text = "Scan", Disabled = scanPower <= 0, OnClick = () => c.Act(action) }),
-                new UiNode(UiKind.StackItem) { Key = "eta" }.With(new UiNode(UiKind.Box) { Key = "eta", Text = "Estimated Time: " + cost + "." })));
+                new UiNode(UiKind.StackItem) { Key = "button" }.With(new UiNode(UiKind.Button) { Key = "scan", Text = Tx.scan.Text, Disabled = scanPower <= 0, OnClick = () => c.Act(action) }),
+                new UiNode(UiKind.StackItem) { Key = "eta" }.With(new UiNode(UiKind.Box) { Key = "eta", Text = Loc.T(Tx.estimated_time, cost) })));
 
     // tg: ExoscannerConsole.tsx:149
     private static UiNode ScanInProgressModal(TguiContext c)
     {
         UiValue data = c.Data;
         return new UiNode(UiKind.Modal) { Key = "scanning" }.With(
-            new UiNode(UiKind.NoticeBox) { Key = "notice", Text = "Scan in Progress!" },
+            new UiNode(UiKind.NoticeBox) { Key = "notice", Text = Tx.scan_in_progress.Text },
             new UiNode(UiKind.LabeledList) { Key = "scan" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "summary", Label = "Scan summary", Text = data.Str("scan_description") },
-                new UiNode(UiKind.LabeledItem) { Key = "time", Label = "Time left", Text = TguiFormat.FormatTime(data.Num("scan_time")) },
-                new UiNode(UiKind.LabeledItem) { Key = "power", Label = "Scanning array power", Text = TguiFormat.JsNumber(data.Num("scan_power")) },
-                new UiNode(UiKind.LabeledItem) { Key = "stop", Label = "Emergency Stop" }.With(
-                    c.ButtonConfirm("stop", new UiNode(UiKind.Button) { Key = "stop", Text = "STOP SCAN", Color = "red", Icon = "times", OnClick = () => c.Act("stop_scan") }))));
+                new UiNode(UiKind.LabeledItem) { Key = "summary", Label = Tx.scan_summary.Text, Text = data.Str("scan_description") },
+                new UiNode(UiKind.LabeledItem) { Key = "time", Label = Tx.time_left.Text, Text = TguiFormat.FormatTime(data.Num("scan_time")) },
+                new UiNode(UiKind.LabeledItem) { Key = "power", Label = Tx.scanning_array_power.Text, Text = TguiFormat.JsNumber(data.Num("scan_power")) },
+                new UiNode(UiKind.LabeledItem) { Key = "stop", Label = Tx.emergency_stop.Text }.With(
+                    c.ButtonConfirm("stop", new UiNode(UiKind.Button) { Key = "stop", Text = Tx.stop_scan.Text, Color = "red", Icon = "times", OnClick = () => c.Act("stop_scan") }))));
     }
 }

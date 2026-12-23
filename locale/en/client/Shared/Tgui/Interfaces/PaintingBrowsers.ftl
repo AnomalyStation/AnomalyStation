@@ -1,0 +1,11 @@
+portrait-picker = Portrait Picker
+select-portrait = Select Portrait
+only-the-23x23-or-24x24-canvas-size = Only the 23x23 or 24x24 canvas size art can be displayed. Make sure you read the warning below before embracing the wide wonderful world of artistic expression!
+warning-while-central-command-loves-art = WARNING: While Central Command loves art as much as you do, choosing erotic art will lead to severe consequences. Additionally, Central Command reserves the right to request you change your display portrait, for any reason.
+print-portrait = Print Portrait
+download = Download
+art-galaxy = Art Galaxy
+search = Search
+search-paintings = Search Paintings...
+no-paintings-found = No paintings found.
+by = By { $a1 }

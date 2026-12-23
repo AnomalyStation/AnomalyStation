@@ -1,0 +1,9 @@
+pays-to-the-account-of = Pays to the account of { $a1 }.
+tray-is-unregistered = Tray is unregistered.
+register-tray = Register Tray
+empty = Empty
+cr = { $a1 } cr{" "}
+n-a = N/A
+open = Open
+closed = Closed
+purchase-item = Purchase Item

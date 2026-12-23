@@ -1,0 +1,3 @@
+speech-to-text-is-still-downloading = Speech to text is still downloading.
+turn-speech-to-text-on-first = Turn speech to text on first.
+listening = Listening...

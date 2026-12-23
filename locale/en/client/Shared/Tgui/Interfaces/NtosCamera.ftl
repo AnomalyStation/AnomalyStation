@@ -1,0 +1,9 @@
+name = Name:
+description = Description:
+caption = Caption:
+save-photo = Save Photo
+print-photo = Print Photo
+you-need-at-least-sheet-of-paper = You need at least { $a1 } sheet{ $a2 } of paper to print a photo.
+phototrasen-images-tap-right-click-with = Phototrasen Images - Tap (right-click) with your tablet to snap a photo!
+half-width-aperture = Half Width Aperture:
+half-height-aperture = Half Height Aperture:

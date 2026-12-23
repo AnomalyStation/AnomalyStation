@@ -1,0 +1,17 @@
+basic-settings = Basic Settings
+designation = Designation
+default-cyborg = Default Cyborg
+servo-motor-functions = Servo Motor Functions
+free = Free
+restricted = Restricted
+cover-panel = Cover Panel
+locked = Locked
+unlocked = Unlocked
+ai-settings = AI Settings
+ai-connection-port = AI Connection Port
+open = Open
+closed = Closed
+master-ai = Master AI
+none = None
+automatic = Automatic
+lawsync-port = LawSync Port

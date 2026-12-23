@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TrackedPlaytime;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,25 +21,25 @@ public static class TrackedPlaytime
         double failReason = d.Num("failReason");
         UiNode content;
         if (failReason == FailTrackingDisabled)
-            content = new UiNode(UiKind.Box) { Key = "fail", Text = "This server has disabled tracking." };
+            content = new UiNode(UiKind.Box) { Key = "fail", Text = Tx.this_server_has_disabled_tracking.Text };
         else if (failReason == FailNoRecords)
-            content = new UiNode(UiKind.Box) { Key = "fail", Text = "You have no records." };
+            content = new UiNode(UiKind.Box) { Key = "fail", Text = Tx.you_have_no_records.Text };
         else
             content = new UiNode(UiKind.Box) { Key = "report" }.With(
-                new UiNode(UiKind.Section) { Key = "total", Title = "Total" }.With(Playtimes("total", new[]
+                new UiNode(UiKind.Section) { Key = "total", Title = Tx.total.Text }.With(Playtimes("total", new[]
                 {
-                    ("Ghost", d.Num("ghostTime")), ("Living", d.Num("livingTime")), ("Admin", d.Num("adminTime")),
+                    (Tx.ghost.Text, d.Num("ghostTime")), (Tx.living.Text, d.Num("livingTime")), (Tx.admin.Text, d.Num("adminTime")),
                 })),
                 new UiNode(UiKind.Section)
                 {
-                    Key = "jobs", Title = "Jobs",
+                    Key = "jobs", Title = Tx.jobs.Text,
                     Buttons = d.Truthy("isAdmin")
-                        ? new UiNode(UiKind.Button) { Key = "exempt", Checkbox = d.Truthy("exemptStatus"), Text = "Job Playtime Exempt", OnClick = () => c.Act("toggle_exempt") }
+                        ? new UiNode(UiKind.Button) { Key = "exempt", Checkbox = d.Truthy("exemptStatus"), Text = Tx.job_playtime_exempt.Text, OnClick = () => c.Act("toggle_exempt") }
                         : null,
                 }.With(Playtimes("jobs", Entries(d.Get("jobPlaytimes")))),
-                new UiNode(UiKind.Section) { Key = "special", Title = "Special" }.With(Playtimes("special", Entries(d.Get("specialPlaytimes")))));
+                new UiNode(UiKind.Section) { Key = "special", Title = Tx.special.Text }.With(Playtimes("special", Entries(d.Get("specialPlaytimes")))));
 
-        return c.Window(550, 650, "Tracked Playtime", new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(content));
+        return c.Window(550, 650, Tx.tracked_playtime.Text, new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(content));
     }
 
     private static IEnumerable<(string Name, double Minutes)> Entries(UiValue playtimes)
@@ -49,7 +50,7 @@ public static class TrackedPlaytime
     {
         List<(string Name, double Minutes)> sorted = playtimes.Where(p => p.Minutes != 0).OrderByDescending(p => p.Minutes).ToList();
         if (sorted.Count == 0)
-            return new UiNode(UiKind.Box) { Key = key, Text = "No recorded playtime hours for this section." };
+            return new UiNode(UiKind.Box) { Key = key, Text = Tx.no_recorded_playtime_hours_for_this_sect.Text };
 
         double mostPlayed = sorted[0].Minutes;
         var table = new UiNode(UiKind.Table) { Key = key };

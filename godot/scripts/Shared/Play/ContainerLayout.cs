@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_ContainerLayout;
 
 namespace Anomaly.Client.Shared;
 
@@ -112,17 +113,17 @@ public sealed class ContainerLayout : IContainerView
             if (p.State == CellState)
             {
                 // The one stretched cell sprite is the whole grid's background: a click on it inserts the held item.
-                _cells.Add(new ContainerCell(p.Entry.Id, 0, 0, ContainerCellRole.Slot, "Storage"));
+                _cells.Add(new ContainerCell(p.Entry.Id, 0, 0, ContainerCellRole.Slot, Tx.storage.Text));
             }
             else if (p.State == CloseState)
-                _cells.Add(new ContainerCell(p.Entry.Id, Math.Max(0, columns), 0, ContainerCellRole.Close, "Close"));
+                _cells.Add(new ContainerCell(p.Entry.Id, Math.Max(0, columns), 0, ContainerCellRole.Close, Tx.close.Text));
             else if (p.State == UpState || (p.State != null && (p.State.StartsWith(CornerPrefix, StringComparison.Ordinal) || p.State.StartsWith(RowjoinPrefix, StringComparison.Ordinal))))
                 _cells.Add(new ContainerCell(p.Entry.Id, 0, 0, ContainerCellRole.Other, Humanise(p.State)));
             else
             {
                 int column = Math.Clamp((int)Math.Round((PixelX(p.Spec.X) - originX) / 32.0), 0, Math.Max(0, columns - 1));
                 int row = Math.Clamp(rows - 1 - (int)Math.Round((PixelY(p.Spec.Y) - originY) / 32.0), 0, Math.Max(0, rows - 1));
-                _cells.Add(new ContainerCell(p.Entry.Id, column, row, ContainerCellRole.Item, LabelOf(p.State, "Item")));
+                _cells.Add(new ContainerCell(p.Entry.Id, column, row, ContainerCellRole.Item, LabelOf(p.State, Tx.item.Text)));
             }
         }
     }

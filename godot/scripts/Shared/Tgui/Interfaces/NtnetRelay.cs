@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtnetRelay;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,19 +24,19 @@ public static class NtnetRelay
         bool crashed = data.Truthy("dos_crashed");
 
         UiNode body = !crashed
-            ? new UiNode(UiKind.ProgressBar) { Key = "buffer", Value = overload, MinValue = 0, MaxValue = capacity, Text = TguiFormat.JsNumber(overload) + " GQ / " + TguiFormat.JsNumber(capacity) + " GQ" }
+            ? new UiNode(UiKind.ProgressBar) { Key = "buffer", Value = overload, MinValue = 0, MaxValue = capacity, Text = Loc.T(Tx.gq_gq, TguiFormat.JsNumber(overload), TguiFormat.JsNumber(capacity)) }
             : new UiNode(UiKind.Box) { Key = "crashed" }.With(
-                new UiNode(UiKind.Box) { FontSize = "20px", Text = "NETWORK BUFFER OVERFLOW" },
-                new UiNode(UiKind.Box) { FontSize = "16px", Text = "OVERLOAD RECOVERY MODE" },
+                new UiNode(UiKind.Box) { FontSize = "20px", Text = Tx.network_buffer_overflow.Text },
+                new UiNode(UiKind.Box) { FontSize = "16px", Text = Tx.overload_recovery_mode.Text },
                 new UiNode(UiKind.Box) { Wrap = true, Text = OutageWarning },
-                new UiNode(UiKind.Box) { FontSize = "20px", Color = "bad", Text = "ADMINISTRATOR OVERRIDE" },
-                new UiNode(UiKind.Box) { FontSize = "16px", Color = "bad", Text = "CAUTION - DATA LOSS MAY OCCUR" },
-                new UiNode(UiKind.Button) { Key = "restart", Icon = "signal", Text = "PURGE BUFFER", Color = "bad", OnClick = () => c.Act("restart") });
+                new UiNode(UiKind.Box) { FontSize = "20px", Color = "bad", Text = Tx.administrator_override.Text },
+                new UiNode(UiKind.Box) { FontSize = "16px", Color = "bad", Text = Tx.caution_data_loss_may_occur.Text },
+                new UiNode(UiKind.Button) { Key = "restart", Icon = "signal", Text = Tx.purge_buffer.Text, Color = "bad", OnClick = () => c.Act("restart") });
 
-        return c.Window(400, 300, "NtNet Quantum Relay", new UiNode(UiKind.Section)
+        return c.Window(400, 300, Tx.ntnet_quantum_relay.Text, new UiNode(UiKind.Section)
         {
-            Title = "Network Buffer",
-            Buttons = new UiNode(UiKind.Button) { Key = "toggle", Icon = "power-off", Selected = enabled, Text = enabled ? "ENABLED" : "DISABLED", OnClick = () => c.Act("toggle") },
+            Title = Tx.network_buffer.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "toggle", Icon = "power-off", Selected = enabled, Text = enabled ? Tx.enabled.Text : Tx.disabled.Text, OnClick = () => c.Act("toggle") },
         }.With(body));
     }
 }

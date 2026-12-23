@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SkillStation;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,14 +24,14 @@ public static class SkillStation
         if (working)
             content.Add(new UiNode(UiKind.NoticeBox) { Key = "working", Color = "danger" }.With(
                 new UiNode(UiKind.Stack) { Key = "working_column", Vertical = true }.With(
-                    new UiNode(UiKind.StackItem) { Key = "warning", Text = "Operation in progress. Please do not leave the chamber." },
-                    new UiNode(UiKind.StackItem) { Key = "timeleft", Text = "Time Left: " + TimeFormat(data.Num("timeleft")) })));
+                    new UiNode(UiKind.StackItem) { Key = "warning", Text = Tx.operation_in_progress_please_do_not_leav.Text },
+                    new UiNode(UiKind.StackItem) { Key = "timeleft", Text = Loc.T(Tx.time_left, TimeFormat(data.Num("timeleft"))) })));
         UiNode inserted = InsertedSkillchip(c);
         if (inserted != null)
             content.Add(inserted);
         content.Add(ImplantedSkillchips(c));
         // tg: SkillStation.jsx:263  <Window title="Skillsoft Station" width={500} height={500}>
-        return c.Window(500, 500, "Skillsoft Station", new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(content.ToArray()));
+        return c.Window(500, 500, Tx.skillsoft_station.Text, new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(content.ToArray()));
     }
 
     // tg: SkillStation.jsx:17
@@ -39,7 +40,7 @@ public static class SkillStation
         UiValue data = c.Data;
         bool working = data.Truthy("working");
         if (!data.Truthy("skillchip_ready"))
-            return working ? null : new UiNode(UiKind.NoticeBox) { Key = "insert", Color = "info", Text = "Please insert a skillchip." };
+            return working ? null : new UiNode(UiKind.NoticeBox) { Key = "insert", Color = "info", Text = Tx.please_insert_a_skillchip.Text };
 
         bool implantable = data.Truthy("implantable");
         string reason = data.Str("implantable_reason");
@@ -48,21 +49,21 @@ public static class SkillStation
         double slotsMax = data.Num("slots_max");
         var rows = new List<UiNode>
         {
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Skillchip" }.With(new UiNode(UiKind.Box) { Bold = true, Text = data.Str("skill_name") }),
-            new UiNode(UiKind.LabeledItem) { Key = "desc", Label = "Description" }.With(new UiNode(UiKind.Box) { Text = data.Str("skill_desc") }),
-            new UiNode(UiKind.LabeledItem) { Key = "complexity", Label = "Complexity" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.skillchip.Text }.With(new UiNode(UiKind.Box) { Bold = true, Text = data.Str("skill_name") }),
+            new UiNode(UiKind.LabeledItem) { Key = "desc", Label = Tx.description.Text }.With(new UiNode(UiKind.Box) { Text = data.Str("skill_desc") }),
+            new UiNode(UiKind.LabeledItem) { Key = "complexity", Label = Tx.complexity.Text }.With(
                 new UiNode(UiKind.Icon) { Icon = "brain" }, new UiNode(UiKind.Box) { Text = " " + data.Str("complexity") }),
-            new UiNode(UiKind.LabeledItem) { Key = "slot", Label = "Slot Size" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "slot", Label = Tx.slot_size.Text }.With(
                 new UiNode(UiKind.Box) { Color = slotsUsed + slotUse > slotsMax ? "red" : null }.With(
                     new UiNode(UiKind.Icon) { Icon = "save" }, new UiNode(UiKind.Box) { Text = " " + data.Str("slot_use") })),
         };
         if (!string.IsNullOrEmpty(reason))
-            rows.Add(new UiNode(UiKind.LabeledItem) { Key = "reason", Label = "Error", Color = implantable ? "good" : "bad", Text = reason });
+            rows.Add(new UiNode(UiKind.LabeledItem) { Key = "reason", Label = Tx.error.Text, Color = implantable ? "good" : "bad", Text = reason });
 
         return new UiNode(UiKind.Section)
         {
             Key = "inserted",
-            Title = "Inserted Skillchip",
+            Title = Tx.inserted_skillchip.Text,
             Buttons = new UiNode(UiKind.Fragment).With(
                 new UiNode(UiKind.Button)
                 {
@@ -70,11 +71,11 @@ public static class SkillStation
                     Icon = "syringe",
                     Disabled = !implantable || working,
                     Color = implantable ? "good" : "default",
-                    Text = "Implant",
+                    Text = Tx.implant.Text,
                     Tooltip = string.IsNullOrEmpty(reason) ? null : reason,
                     OnClick = () => c.Act("implant"),
                 },
-                new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Disabled = working, Text = "Eject", OnClick = () => c.Act("eject") }),
+                new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Disabled = working, Text = Tx.eject.Text, OnClick = () => c.Act("eject") }),
         }.With(
             new UiNode(UiKind.Stack) { Key = "body", Fill = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Icon = data.Str("skill_icon"), Size = 3 }),
@@ -89,19 +90,19 @@ public static class SkillStation
         double complexityUsed = data.Num("complexity_used");
         double complexityMax = data.Num("complexity_max");
         IReadOnlyList<UiValue> current = data.Arr("current");
-        var section = new UiNode(UiKind.Section) { Key = "implanted", Title = "Implanted Skillchips" };
+        var section = new UiNode(UiKind.Section) { Key = "implanted", Title = Tx.implanted_skillchips.Text };
         if (current.Count == 0)
-            return section.With(new UiNode(UiKind.Box) { Key = "none", Text = "No skillchips detected." });
+            return section.With(new UiNode(UiKind.Box) { Key = "none", Text = Tx.no_skillchips_detected.Text });
 
         var rows = new List<UiNode>
         {
             new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(
-                new UiNode(UiKind.TableCell) { Key = "chip", Text = "Chip" },
-                HeadButton("complexity", "brain", "Complexity", $"{data.Str("complexity_used")}/{data.Str("complexity_max")}"),
-                HeadButton("slots", "save", "Slot Size", $"{data.Str("slots_used")}/{data.Str("slots_max")}"),
-                HeadButton("active", "check", "Is Active", null),
-                HeadButton("cooldown", "hourglass-half", "Cooldown", null),
-                HeadButton("actions", "tasks", "Actions", null)),
+                new UiNode(UiKind.TableCell) { Key = "chip", Text = Tx.chip.Text },
+                HeadButton("complexity", "brain", Tx.complexity.Text, $"{data.Str("complexity_used")}/{data.Str("complexity_max")}"),
+                HeadButton("slots", "save", Tx.slot_size.Text, $"{data.Str("slots_used")}/{data.Str("slots_max")}"),
+                HeadButton("active", "check", Tx.is_active.Text, null),
+                HeadButton("cooldown", "hourglass-half", Tx.cooldown.Text, null),
+                HeadButton("actions", "tasks", Tx.actions.Text, null)),
         };
         foreach (UiValue skill in current)
         {
@@ -127,7 +128,7 @@ public static class SkillStation
                         Key = "remove",
                         Icon = removable ? "eject" : "trash",
                         Color = removable ? "good" : "bad",
-                        Tooltip = removable ? "Extract" : "Destroy",
+                        Tooltip = removable ? Tx.extract.Text : Tx.destroy.Text,
                         Disabled = onCooldown || working,
                         OnClick = () => c.Act("remove", ("ref", chipRef)),
                     },
@@ -136,7 +137,7 @@ public static class SkillStation
                         Key = "toggle",
                         Icon = active ? "check-square-o" : "square-o",
                         Color = active ? "good" : "default",
-                        Tooltip = !string.IsNullOrEmpty(activeError) && !active ? activeError : active ? "Deactivate" : "Activate",
+                        Tooltip = !string.IsNullOrEmpty(activeError) && !active ? activeError : active ? Tx.deactivate.Text : Tx.activate.Text,
                         Disabled = onCooldown || working || (!active && complexity + complexityUsed > complexityMax),
                         OnClick = () => c.Act("toggle_activate", ("ref", chipRef)),
                     })));

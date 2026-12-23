@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MODpaint;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,9 +28,9 @@ public static class MODpaint
     // tg: MODpaint.jsx:50
     private static string DisplayText(string prefix) => prefix switch
     {
-        "r" => "Red",
-        "g" => "Green",
-        "b" => "Blue",
+        "r" => Tx.red.Text,
+        "g" => Tx.green.Text,
+        "b" => Tx.blue.Text,
         _ => null,
     };
 
@@ -49,7 +50,7 @@ public static class MODpaint
         var rows = new UiNode(UiKind.StackItem) { Key = "channels", Width = "30%" };
         for (int row = 0; row < 3; row++)
         {
-            var section = new UiNode(UiKind.Section) { Key = "row:" + row, Title = DisplayText(Prefixes[row]) + " turns to:" };
+            var section = new UiNode(UiKind.Section) { Key = "row:" + row, Title = Loc.T(Tx.turns_to, DisplayText(Prefixes[row])) };
             for (int col = 0; col < 3; col++)
             {
                 int index = row * 4 + col;
@@ -97,7 +98,7 @@ public static class MODpaint
         return c.Window(600, 365, null, new UiNode(UiKind.Stack) { Key = "content", Fill = true }.With(
             rows,
             new UiNode(UiKind.StackItem) { Key = "controls", Width = "25%" }.With(
-                new UiNode(UiKind.Section) { Key = "presets", Height = "70%", Title = "Presets" }.With(presets),
+                new UiNode(UiKind.Section) { Key = "presets", Height = "70%", Title = Tx.presets.Text }.With(presets),
                 new UiNode(UiKind.Section) { Key = "actions", TextAlign = "center", FontSize = "28px" }.With(
                     new UiNode(UiKind.Button)
                     {
@@ -106,7 +107,7 @@ public static class MODpaint
                         Width = "50px",
                         Icon = "question",
                         Color = "average",
-                        Tooltip = "This is a color matrix. Think of it as editing the image in 3 layers, red, green, and blue, rather than editing the final image like with RGB.",
+                        Tooltip = Tx.this_is_a_color_matrix_think_of.Text,
                     },
                     new UiNode(UiKind.Button)
                     {
@@ -115,11 +116,11 @@ public static class MODpaint
                         Width = "50px",
                         Icon = "check",
                         Color = "good",
-                        Tooltip = "Confirm changes!",
+                        Tooltip = Tx.confirm_changes.Text,
                         OnClick = () => c.Act("confirm"),
                     })),
             new UiNode(UiKind.StackItem) { Key = "preview_item", Width = "45%" }.With(
-                new UiNode(UiKind.Section) { Key = "preview", Fill = true, Title = "Preview" }.With(new UiNode(UiKind.ByondUi)
+                new UiNode(UiKind.Section) { Key = "preview", Fill = true, Title = Tx.preview.Text }.With(new UiNode(UiKind.ByondUi)
                 {
                     Key = "map:" + mapRef,
                     MapRef = mapRef,

@@ -1,0 +1,10 @@
+spawn-a-reagent-container = Spawn a Reagent Container
+nothing-to-spawn = Nothing to spawn.
+select-container-type = Select Container Type
+add-reagent = Add Reagent
+container = Container { $a1 }
+spawn = Spawn
+spawn-grenade = Spawn Grenade
+both-containers-must-be-beakers = Both containers must be beakers!
+timer = Timer:
+spawned-containers-will-grow-to-fit-all = Spawned containers will grow to fit all listed reagents!

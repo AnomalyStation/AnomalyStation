@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MatrixMathTester;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -59,25 +60,25 @@ public static class MatrixMathTester
             new UiNode(UiKind.TableRow) { Key = "row1" }.With(
                 Cell("a", ComponentInput(c, data.Num("matrix_a"), "a")),
                 Cell("d", ComponentInput(c, data.Num("matrix_d"), "d")),
-                Fixed("z1", "0 (fixed value)")),
+                Fixed("z1", Tx.n0_fixed_value.Text)),
             new UiNode(UiKind.TableRow) { Key = "row2" }.With(
                 Cell("b", ComponentInput(c, data.Num("matrix_b"), "b")),
                 Cell("e", ComponentInput(c, data.Num("matrix_e"), "e")),
-                Fixed("z2", "0 (fixed value)")),
+                Fixed("z2", Tx.n0_fixed_value.Text)),
             new UiNode(UiKind.TableRow) { Key = "row3" }.With(
                 Cell("c", ComponentInput(c, data.Num("matrix_c"), "c")),
                 Cell("f", ComponentInput(c, data.Num("matrix_f"), "f")),
-                Fixed("z3", "1 (fixed value)")));
+                Fixed("z3", Tx.n1_fixed_value.Text)));
 
         var actions = new UiNode(UiKind.Table) { Key = "actions" }.With(
             new UiNode(UiKind.TableRow) { Key = "header", Bold = true }.With(
-                new UiNode(UiKind.TableCell) { Key = "h-action", Text = "Action" },
+                new UiNode(UiKind.TableCell) { Key = "h-action", Text = Tx.action.Text },
                 new UiNode(UiKind.TableCell) { Key = "h-x", Text = "X" },
                 new UiNode(UiKind.TableCell) { Key = "h-y", Text = "Y" }),
             new UiNode(UiKind.TableRow) { Key = "scale" }.With(
                 Cell("scale-button", new UiNode(UiKind.Button)
                 {
-                    Key = "scale", Icon = "up-right-and-down-left-from-center", Fluid = true, Text = "Scale",
+                    Key = "scale", Icon = "up-right-and-down-left-from-center", Fluid = true, Text = Tx.scale.Text,
                     OnClick = () => c.Act("scale", ("x", scaleX), ("y", scaleY)),
                 }),
                 Cell("scale-x", StateInput(c, "scaleX", 1, 0.05, 2)),
@@ -85,7 +86,7 @@ public static class MatrixMathTester
             new UiNode(UiKind.TableRow) { Key = "translate" }.With(
                 Cell("translate-button", new UiNode(UiKind.Button)
                 {
-                    Key = "translate", Icon = "arrow-right", Fluid = true, Text = "Translate",
+                    Key = "translate", Icon = "arrow-right", Fluid = true, Text = Tx.translate.Text,
                     OnClick = () => c.Act("translate", ("x", translateX), ("y", translateY)),
                 }),
                 Cell("translate-x", StateInput(c, "translateX", 0, 1, 0)),
@@ -93,7 +94,7 @@ public static class MatrixMathTester
             new UiNode(UiKind.TableRow) { Key = "shear" }.With(
                 Cell("shear-button", new UiNode(UiKind.Button)
                 {
-                    Key = "shear", Icon = "maximize", Fluid = true, Text = "Shear",
+                    Key = "shear", Icon = "maximize", Fluid = true, Text = Tx.shear.Text,
                     OnClick = () => c.Act("shear", ("x", shearX), ("y", shearY)),
                 }),
                 Cell("shear-x", StateInput(c, "shearX", 0, 0.005, 3)),
@@ -101,18 +102,18 @@ public static class MatrixMathTester
             new UiNode(UiKind.TableRow) { Key = "turn" }.With(
                 Cell("turn-button", new UiNode(UiKind.Button)
                 {
-                    Key = "turn", Icon = "rotate-right", Fluid = true, Text = "Rotate",
+                    Key = "turn", Icon = "rotate-right", Fluid = true, Text = Tx.rotate.Text,
                     OnClick = () => c.Act("turn", ("angle", angle)),
                 }),
                 Cell("turn-angle", StateInput(c, "angle", 0, 0.5, 1, -360, 360)),
                 Cell("pet", new UiNode(UiKind.Button)
                 {
-                    Key = "pet", Icon = "dog", Color = "bad", Selected = data.Truthy("pixelated"), Tooltip = "Pixel Enhanced Transforming",
-                    Fluid = true, Text = "PET", OnClick = () => c.Act("toggle_pixel"),
+                    Key = "pet", Icon = "dog", Color = "bad", Selected = data.Truthy("pixelated"), Tooltip = Tx.pixel_enhanced_transforming.Text,
+                    Fluid = true, Text = Tx.pet.Text, OnClick = () => c.Act("toggle_pixel"),
                 })));
 
         // tg: MatrixMathTester.tsx:61  <Window title="Nobody Wants to Learn Matrix Math" width={290} height={270}>
-        return c.Window(290, 270, "Nobody Wants to Learn Matrix Math",
+        return c.Window(290, 270, Tx.nobody_wants_to_learn_matrix_math.Text,
             new UiNode(UiKind.Section) { Key = "main", Fill = true }.With(components, actions));
     }
 }

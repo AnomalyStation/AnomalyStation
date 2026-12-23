@@ -2,6 +2,7 @@ using Godot;
 using Anomaly.Client.Hud.Tgui;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
+using Tx = Anomaly.Client.Texts.client_Hud_WindowChrome;
 
 namespace Anomaly.Client.Hud;
 
@@ -57,7 +58,7 @@ public sealed class WindowChrome
         label.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         label.MouseFilter = Control.MouseFilterEnum.Ignore;
         row.AddChild(label);
-        var button = new Button { Text = "✕", FocusMode = Control.FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
+        var button = new Button { Text = "✕", FocusMode = Control.FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = Tx.close.Text };
         button.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         button.AddThemeColorOverride("font_hover_color", TguiTheme.Hex("#ff6060"));
         TguiRender.BareCloseButton(button);

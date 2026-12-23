@@ -1,0 +1,11 @@
+this-is-a-key-memory-it-contains = This is a key memory. It contains important information you may want to double-check in the future.
+this-memory-is-not-interesting-at-all = This memory is not interesting at all! It does not make for good art and is unlikely to pass to future generations.
+this-memory-pretty-bland-it-would-make = This memory pretty bland. It would make for some pretty mediocre art and is not likely to pass to future generations.
+this-memory-is-not-super-interesting-it = This memory is not super interesting. It could turn into an okay story but don't bet on it.
+this-memory-is-pretty-okay-some-good = This memory is pretty okay! Some good stories could be told from this and it might even come back in future generations.
+this-memory-is-great-you-could-tell = This memory is great! You could tell a great story from it, and it would have a good chanced pass to future generations!
+this-memory-is-the-stuff-of-legends = This memory is the stuff of legends! It would make for legendary art and is likely to pass to future generations.
+this-memory-has-no-valid-quality-assigne = This memory has no valid quality assigned. We have no idea how good or bad it may be. This is a bug, and should be reported!
+memory-panel = Memory Panel
+memories = Memories
+these-are-your-memories-you-gain-them = These are your memories. You gain them from doing notable things and you can use them in art!

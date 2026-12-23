@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Supermatter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -92,40 +93,40 @@ public static class Supermatter
         List<KeyValuePair<string, UiValue>> gasComposition = composition.OrderBy(gas => -gas.Value.AsNum()).ToList();
 
         var smEntries = new List<UiNode>();
-        smEntries.AddRange(Entry(c, stateKey, "integrity", "Integrity",
+        smEntries.AddRange(Entry(c, stateKey, "integrity", Tx.integrity.Text,
             Bar("integrity", integrity / 100, 0, 1, $"{TguiFormat.ToFixed(integrity, 2)} %",
                 ("good", 0.9, double.PositiveInfinity), ("average", 0.5, 0.9), ("bad", double.NegativeInfinity, 0.5)),
             Factors(sm.Arr("integrity_factors"), f => $"{f.Str("name")} (∆)", amount => amount > 0, f => $"{TguiFormat.ToFixed(f.Num("amount"), 2)} %"),
             alwaysShowChevron: true));
-        smEntries.AddRange(Entry(c, stateKey, "internal_energy", "Internal Energy",
+        smEntries.AddRange(Entry(c, stateKey, "internal_energy", Tx.internal_energy.Text,
             Bar("internal_energy", internalEnergy, 0, 5000, TguiFormat.ToFixed(sm.Num("internal_energy_coefficient"), 3) + sm.Str("internal_energy_unit"),
                 ("good", double.NegativeInfinity, 5000), ("average", 5000, 7000), ("bad", 7000, double.PositiveInfinity)),
             Factors(sm.Arr("internal_energy_factors"), f => $"{f.Str("name")} (∆)", amount => amount > 0, f => TguiFormat.ToFixed(f.Num("amount"), 3) + f.Str("unit")),
             alwaysShowChevron: true));
-        smEntries.AddRange(Entry(c, stateKey, "zap_transmission", "Zap Power Transmission",
+        smEntries.AddRange(Entry(c, stateKey, "zap_transmission", Tx.zap_power_transmission.Text,
             Bar("zap_transmission", zapTransmission, 0, 1e7, TguiFormat.ToFixed(sm.Num("zap_transmission_coefficient"), 2) + sm.Str("zap_transmission_unit"),
                 ("teal", 1e7, double.PositiveInfinity), ("good", 2e6, 1e7), ("average", 1e6, 2e6), ("bad", double.NegativeInfinity, 1e6)),
             Factors(sm.Arr("zap_transmission_factors"), f => f.Str("name"), amount => amount > 0, f => TguiFormat.ToFixed(f.Num("amount"), 2) + f.Str("unit")),
             alwaysShowChevron: true));
-        smEntries.AddRange(Entry(c, stateKey, "absorbed_moles", "Absorbed Moles",
+        smEntries.AddRange(Entry(c, stateKey, "absorbed_moles", Tx.absorbed_moles.Text,
             Bar("absorbed_moles", gasTotalMoles, 0, 2000, $"{TguiFormat.ToFixed(gasTotalMoles, 2)} Moles",
                 ("good", 0, 900), ("average", 900, 1800), ("bad", 1800, double.PositiveInfinity)),
             null));
-        smEntries.AddRange(Entry(c, stateKey, "temperature", "Temperature",
+        smEntries.AddRange(Entry(c, stateKey, "temperature", Tx.temperature.Text,
             Bar("temperature", LogScale(gasTemperature), 0, LogScale(10000), $"{TguiFormat.ToFixed(gasTemperature, 2)} K",
                 ("teal", double.NegativeInfinity, LogScale(100)), ("good", LogScale(100), LogScale(300)),
                 ("average", LogScale(300), LogScale(tempLimit)), ("bad", LogScale(tempLimit), double.PositiveInfinity)),
             null));
-        smEntries.AddRange(Entry(c, stateKey, "temp_limit", "Temperature Limit",
+        smEntries.AddRange(Entry(c, stateKey, "temp_limit", Tx.temperature_limit.Text,
             new UiNode(UiKind.Box) { Key = "temp_limit", Text = $"{TguiFormat.JsNumber(tempLimit)} K" },
             Factors(sm.Arr("temp_limit_factors"), f => f.Str("name"), amount => amount > 0, f => $"{TguiFormat.ToFixed(f.Num("amount"), 2)} K"),
             alwaysShowChevron: true));
-        smEntries.AddRange(Entry(c, stateKey, "waste_multiplier", "Waste Multiplier",
+        smEntries.AddRange(Entry(c, stateKey, "waste_multiplier", Tx.waste_multiplier.Text,
             Bar("waste_multiplier", wasteMultiplier, 0, 20, $"{TguiFormat.ToFixed(wasteMultiplier, 2)} x",
                 ("good", double.NegativeInfinity, 0.8), ("average", 0.8, 2), ("bad", 2, double.PositiveInfinity)),
             Factors(sm.Arr("waste_multiplier_factors"), f => f.Str("name"), amount => amount < 0, f => $"{TguiFormat.ToFixed(f.Num("amount"), 2)} x"),
             alwaysShowChevron: true));
-        smEntries.AddRange(Entry(c, stateKey, "absorption_ratio", "Absorption Ratio",
+        smEntries.AddRange(Entry(c, stateKey, "absorption_ratio", Tx.absorption_ratio.Text,
             new UiNode(UiKind.Box) { Key = "absorption_ratio", Text = $"{TguiFormat.JsNumber(absorbedRatio * 100)}%" },
             null));
 
@@ -134,7 +135,7 @@ public static class Supermatter
         {
             double amount = amountValue.AsNum();
             (string Label, string Color)? gas = TguiFormat.GetGasFromPath(gasPath);
-            gasEntries.AddRange(Entry(c, stateKey, gasPath, gas?.Label ?? "Unknown",
+            gasEntries.AddRange(Entry(c, stateKey, gasPath, gas?.Label ?? Tx.unknown.Text,
                 new UiNode(UiKind.ProgressBar)
                 {
                     Key = "amount",
@@ -165,12 +166,12 @@ public static class Supermatter
                     Key = "gases",
                     Fill = true,
                     Scrollable = true,
-                    Title = "Gases",
+                    Title = Tx.gases.Text,
                     Buttons = new UiNode(UiKind.Button)
                     {
                         Key = "allgas",
                         Icon = allGasActive ? "times" : "book-open",
-                        Text = allGasActive ? "Hide Gases" : "Show All Gases",
+                        Text = allGasActive ? Tx.hide_gases.Text : Tx.show_all_gases.Text,
                         OnClick = () => c.SetState(allGasKey, !allGasActive),
                     },
                 }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(gasEntries))));
@@ -180,17 +181,17 @@ public static class Supermatter
     private static UiNode GasDetail(UiValue metadata)
     {
         if (metadata == null || metadata.Kind != UiValueKind.Object)
-            return new UiNode(UiKind.Box) { Key = "noeffects", Text = "Has no effects" };
+            return new UiNode(UiKind.Box) { Key = "noeffects", Text = Tx.has_no_effects.Text };
         var detail = new UiNode(UiKind.Fragment);
         if (metadata.Truthy("desc"))
             detail.With(new UiNode(UiKind.Box) { Key = "br" }); // {gas_metadata[gas_path].desc && <br />}
         IReadOnlyList<UiValue> numericData = metadata.Arr("numeric_data");
         if (numericData.Count == 0)
-            return detail.With(new UiNode(UiKind.Box) { Key = "nocomposition", Text = "Has no composition effects" });
+            return detail.With(new UiNode(UiKind.Box) { Key = "nocomposition", Text = Tx.has_no_composition_effects.Text });
         // tg: Supermatter.tsx:369  <Box mb={1}>At <b>100% Composition</b> gives:</Box> (the margin is not drawn)
         detail.With(new UiNode(UiKind.Stack) { Key = "composition" }.With(
-            new UiNode(UiKind.StackItem) { Text = "At" },
-            new UiNode(UiKind.StackItem) { Bold = true, Text = "100% Composition" },
+            new UiNode(UiKind.StackItem) { Text = Tx.at.Text },
+            new UiNode(UiKind.StackItem) { Bold = true, Text = Tx.n100_composition.Text },
             new UiNode(UiKind.StackItem) { Text = "gives:" }));
         var list = new UiNode(UiKind.LabeledList) { Key = "effects" };
         foreach (UiValue effect in numericData)

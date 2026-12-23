@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PaperSheet;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -82,7 +83,7 @@ public static class PaperSheet
         var page = new UiNode(UiKind.PaperPage)
         {
             Key = "page",
-            TextValue = "<span class='paper-text'>" + previewText + "</span>",
+            TextValue = Loc.T(Tx.text, previewText),
             Background = paper_color,
             Ghost = interactMode == InteractionStamping && !string.IsNullOrEmpty(stampClass) ? StampNode("ghost", stampClass, 0, 0, 0, 0.5) : null,
         };
@@ -103,7 +104,7 @@ public static class PaperSheet
             {
                 string key = fieldIndex.ToString(CultureInfo.InvariantCulture);
                 fieldRows.Add(new UiNode(UiKind.Stack) { Key = "field-row:" + key }.With(
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "label", Text = $"Field {fieldIndex + 1}:" }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "label", Text = Loc.T(Tx.field, fieldIndex + 1) }),
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input)
                     {
                         Key = "field:" + key,
@@ -125,13 +126,13 @@ public static class PaperSheet
             // tg: PrimaryView.tsx:99  <Flex.Item shrink={1} height={`${TEXTAREA_INPUT_HEIGHT}px`}>
             column.With(new UiNode(UiKind.StackItem) { Height = TEXTAREA_INPUT_HEIGHT + "px" }.With(new UiNode(UiKind.Section)
             {
-                Title = "Insert Text",
+                Title = Tx.insert_text.Text,
                 Fill = true,
                 Buttons = new UiNode(UiKind.Stack).With(
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = tooManyCharacters ? "bad" : null, Text = $"{usedCharacters} / {max_length.ToString(CultureInfo.InvariantCulture)}" }),
                     new UiNode(UiKind.StackItem).With(c.ButtonConfirm("save", new UiNode(UiKind.Button)
                     {
-                        Text = "Save",
+                        Text = Tx.save.Text,
                         Color = "good",
                         Disabled = !savableData || tooManyCharacters,
                         OnClick = () =>
@@ -215,7 +216,7 @@ public static class PaperSheet
         string sanitizedText = SanitizeText(parsedText, advancedHtml);
         (string fielded, int next) = CreateFields(data, sanitizedText, color, forceReadonlyFields, fieldCounter, openFields);
         // tg: Preview.tsx:262 setFontInText
-        string fonted = $"<span style=\"color:{color};font-family:{font};{(bold ? "font-weight: bold;" : "")}\">{fielded}</span>";
+        string fonted = $"<span style=\"color:{color};font-family:{font};{(bold ? Tx.font_weight_bold.Text : "")}\">{fielded}</span>";
         return (fonted, next);
     }
 
@@ -236,7 +237,7 @@ public static class PaperSheet
                 // tg: Preview.tsx:451 createFilledInputField: bold, the field's colour, a signature italic
                 UiValue fieldData = filled.Get("field_data");
                 string fieldColor = Fallback(fieldData?.Str("color", null), color);
-                string style = $"color:{fieldColor};font-weight: bold;" + (filled.Truthy("is_signature") ? "font-style: italic;" : "");
+                string style = $"color:{fieldColor};font-weight: bold;" + (filled.Truthy("is_signature") ? Tx.font_style_italic.Text : "");
                 return $"[<span style=\"{style}\">{Escape(fieldData?.Str("raw_text") ?? "")}</span>]";
             }
             if (!readOnly)

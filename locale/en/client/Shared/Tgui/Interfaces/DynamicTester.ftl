@@ -1,0 +1,9 @@
+roundstart = Roundstart
+ruleset = Ruleset
+weight = Weight
+odds = Odds
+max-antags = Max Antags
+min-antags = Min Antags
+dynamic-weight-tester = Dynamic Weight Tester
+tier = Tier:
+number-of-players = Number of players:

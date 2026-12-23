@@ -1,0 +1,13 @@
+song-player = Song Player
+stop = Stop
+play = Play
+repeat = Repeat
+track-selected = Track Selected
+select-a-track = Select a Track
+track-length = Track Length
+no-track-selected = No Track Selected
+track-beat = Track Beat
+beat = {" "}beat
+beats = {" "}beats
+machine-settings = Machine Settings
+volume = Volume

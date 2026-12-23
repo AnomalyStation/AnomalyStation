@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoChangeling;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -48,18 +49,18 @@ public static class AntagInfoChangeling
         string hive_name = data.Str("hive_name");
         var dna = new UiNode(UiKind.Button)
         {
-            Key = "dna", Icon = "dna", Tooltip = "Absorbed DNA", Color = "purple", Text = TguiFormat.JsNumber(data.Num("absorbed_dna")),
+            Key = "dna", Icon = "dna", Tooltip = Tx.absorbed_dna.Text, Color = "purple", Text = TguiFormat.JsNumber(data.Num("absorbed_dna")),
         };
-        return new UiNode(UiKind.Section) { Key = "intro", Title = "Intro", Fill = true, Scrollable = true, Buttons = dna }.With(
+        return new UiNode(UiKind.Section) { Key = "intro", Title = Tx.intro.Text, Fill = true, Scrollable = true, Buttons = dna }.With(
             new UiNode(UiKind.Stack) { Key = "intro", Vertical = true, Fill = true }.With(
                 // tg: AntagInfoChangeling.tsx:133  You are {true_name} from the <span style={hivestyle}> {hive_name}</span>.
                 new UiNode(UiKind.StackItem) { Key = "name" }.With(new UiNode(UiKind.Stack) { Key = "name" }.With(
-                    new UiNode(UiKind.Box) { Key = "you", FontSize = "25px", Text = "You are " + true_name + " from the" },
+                    new UiNode(UiKind.Box) { Key = "you", FontSize = "25px", Text = Loc.T(Tx.you_are_from_the, true_name) },
                     new UiNode(UiKind.Box) { Key = "hive", FontSize = "25px", Bold = true, Color = "yellow", Text = " " + hive_name },
                     new UiNode(UiKind.Box) { Key = "dot", FontSize = "25px", Text = "." })),
                 // tg: AntagInfoChangeling.tsx:137  <ObjectivePrintout objectives={objectives} objectiveFollowup={<ReplaceObjectivesButton .../>} />
                 new UiNode(UiKind.StackItem) { Key = "objectives" }.With(Objectives.ObjectivePrintout(data.Arr("objectives"),
-                    objectiveFollowup: Objectives.ReplaceObjectivesButton(c, data.Truthy("can_change_objective"), "Evolve New Directives", "green")))));
+                    objectiveFollowup: Objectives.ReplaceObjectivesButton(c, data.Truthy("can_change_objective"), Tx.evolve_new_directives.Text, "green")))));
     }
 
     private static UiNode Paragraph(string key, string html) =>
@@ -69,36 +70,28 @@ public static class AntagInfoChangeling
     private static UiNode AbilitiesSection(UiValue data)
     {
         string true_name = data.Str("true_name");
-        return new UiNode(UiKind.Section) { Key = "abilities", Title = "Abilities", Fill = true }.With(
+        return new UiNode(UiKind.Section) { Key = "abilities", Title = Tx.abilities.Text, Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "abilities", Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "column1", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "column1", Fill = true, Vertical = true }.With(
                     // tg: AntagInfoChangeling.tsx:161
-                    Paragraph("absorb", "Your " + Span(AbsorbStyle, " Absorb DNA") + " ability allows you to steal the DNA and memories of a victim. The "
-                        + Span(AbsorbStyle, " Extract DNA Sting") + " ability also steals the DNA of a victim, and is undetectable, but does not grant you their memories or speech patterns."),
+                    Paragraph("absorb", Loc.T(Tx.your_ability_allows_you_to_steal_the, Span(AbsorbStyle, Tx.absorb_dna.Text), Span(AbsorbStyle, Tx.extract_dna_sting.Text))),
                     new UiNode(UiKind.Divider) { Key = "divider1" },
                     // tg: AntagInfoChangeling.tsx:169
-                    Paragraph("revive", "Your " + Span(ReviveStyle, " Reviving Stasis") + " ability allows you to revive. It means nothing short of a complete body destruction can stop you! "
-                        + "Obviously, this is loud and so should not be done in front of people you are not planning on silencing."))),
+                    Paragraph("revive", Loc.T(Tx.your_ability_allows_you_to_revive_it, Span(ReviveStyle, Tx.reviving_stasis.Text))))),
                 new UiNode(UiKind.Divider) { Key = "divider2" },
                 new UiNode(UiKind.StackItem) { Key = "column2", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "column2", Fill = true, Vertical = true }.With(
                     // tg: AntagInfoChangeling.tsx:182
-                    Paragraph("transform", "Your " + Span(TransformStyle, " Transform") + " ability allows you to change into the form of those you have collected DNA from, "
-                        + "lethally and nonlethally. It will also mimic (NOT REAL CLOTHING) the clothing they were wearing for every slot you have open."),
+                    Paragraph("transform", Loc.T(Tx.your_ability_allows_you_to_change_into, Span(TransformStyle, Tx.transform.Text))),
                     new UiNode(UiKind.Divider) { Key = "divider3" },
                     // tg: AntagInfoChangeling.tsx:190
-                    Paragraph("store", "The " + Span(StoreStyle, " Cellular Emporium") + " is where you purchase more abilities beyond your starting kit. You have 10 genetic points "
-                        + "to spend on abilities and you are able to readapt after absorbing a body, refunding your points for different kits."))),
+                    Paragraph("store", Loc.T(Tx.the_is_where_you_purchase_more_abilities, Span(StoreStyle, Tx.cellular_emporium.Text))))),
                 new UiNode(UiKind.Divider) { Key = "divider4" },
                 new UiNode(UiKind.StackItem) { Key = "column3", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "column3", Fill = true, Vertical = true }.With(
                     // tg: AntagInfoChangeling.tsx:203
-                    Paragraph("chemicals", "All abilities require using " + Span(HivemindStyle, "chemicals") + ", you can see how much you have with the HUD on the left side of the "
-                        + "screen. You may also hover your cursor over it to see the maximum amount of chemicals you can hold. This number can increase by "
-                        + Span(AbsorbStyle, " absorbing") + " other Changelings."),
+                    Paragraph("chemicals", Loc.T(Tx.all_abilities_require_using_you_can_see, Span(HivemindStyle, "chemicals"), Span(AbsorbStyle, Tx.absorbing.Text))),
                     new UiNode(UiKind.Divider) { Key = "divider5" },
                     // tg: AntagInfoChangeling.tsx:213
-                    Paragraph("hivemind", "All Changelings, regardless of origin, are linked together by the " + Span(HivemindStyle, "hivemind") + ". You may communicate to other "
-                        + "Changelings under your mental alias, " + Span(HivemindStyle, true_name) + ", by starting a message with " + Span(HivemindStyle, ":g")
-                        + ". Work together, and you will bring the station to new heights of terror.")))));
+                    Paragraph("hivemind", Loc.T(Tx.all_changelings_regardless_of_origin_are, Span(HivemindStyle, "hivemind"), Span(HivemindStyle, true_name), Span(HivemindStyle, ":g")))))));
     }
 
     // tg: AntagInfoChangeling.tsx:229  BetrayalWarning
@@ -107,8 +100,7 @@ public static class AntagInfoChangeling
         return new UiNode(UiKind.NoticeBox) { Key = "betrayal", Color = "danger" }.With(new UiNode(UiKind.Html)
         {
             Key = "betrayal",
-            TextValue = "Other Changelings are strong allies, but some Changelings may betray you. Changelings grow in power greatly by absorbing their kind, and getting "
-                + "absorbed by another Changeling will leave you as a " + Span(FallenStyle, "Fallen Changeling") + ". There is no greater humiliation.",
+            TextValue = Loc.T(Tx.other_changelings_are_strong_allies_but, Span(FallenStyle, Tx.fallen_changeling.Text)),
         });
     }
 
@@ -122,12 +114,12 @@ public static class AntagInfoChangeling
         var info = new UiNode(UiKind.Button)
         {
             Key = "info", Icon = "info",
-            Tooltip = "Absorbing targets allows you to collect their memories. They should help you impersonate your target!",
+            Tooltip = Tx.absorbing_targets_allows_you_to_collect.Text,
         };
-        var section = new UiNode(UiKind.Section) { Key = "memories", Title = "Stolen Memories", Fill = true, Scrollable = memories.Count > 0, Buttons = info };
+        var section = new UiNode(UiKind.Section) { Key = "memories", Title = Tx.stolen_memories.Text, Fill = true, Scrollable = memories.Count > 0, Buttons = info };
         // tg: AntagInfoChangeling.tsx:271  (!!memories && !memories.length && <Dimmer fontSize="20px">Absorb a victim first!</Dimmer>) || ...
         if (memories.Count == 0)
-            return section.With(new UiNode(UiKind.Box) { Key = "dimmer", FontSize = "20px", TextAlign = "center", Text = "Absorb a victim first!" });
+            return section.With(new UiNode(UiKind.Box) { Key = "dimmer", FontSize = "20px", TextAlign = "center", Text = Tx.absorb_a_victim_first.Text });
         return section.With(new UiNode(UiKind.Stack) { Key = "memories", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "dropdown" }.With(new UiNode(UiKind.Dropdown)
             {
@@ -143,9 +135,9 @@ public static class AntagInfoChangeling
     private static UiNode VictimPatternsSection(UiValue data)
     {
         string stolen_antag_info = data.Str("stolen_antag_info", null);
-        var section = new UiNode(UiKind.Section) { Key = "patterns", Title = "Additional Stolen Information", Fill = true, Scrollable = !string.IsNullOrEmpty(stolen_antag_info) };
+        var section = new UiNode(UiKind.Section) { Key = "patterns", Title = Tx.additional_stolen_information.Text, Fill = true, Scrollable = !string.IsNullOrEmpty(stolen_antag_info) };
         if (string.IsNullOrEmpty(stolen_antag_info))
-            return section.With(new UiNode(UiKind.Box) { Key = "dimmer", FontSize = "20px", TextAlign = "center", Text = "Absorb a victim first!" });
+            return section.With(new UiNode(UiKind.Box) { Key = "dimmer", FontSize = "20px", TextAlign = "center", Text = Tx.absorb_a_victim_first.Text });
         return section.With(new UiNode(UiKind.Box) { Key = "info", Wrap = true, Text = stolen_antag_info });
     }
 }

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ViewVariables;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,15 +25,15 @@ public static class ViewVariables
         top.Add(new UiNode(UiKind.Box) { Key = "type", Bold = true, Text = d.Str("type") });
         top.Add(new UiNode(UiKind.Box) { Key = "ref_line", Color = "label", Text = d.Str("ref_line") });
         if (d.Str("icon").Length > 0)
-            top.Add(new UiNode(UiKind.Box) { Key = "icon", Color = "label", Text = "icon: " + d.Str("icon") + ", state: " + d.Str("icon_state") });
+            top.Add(new UiNode(UiKind.Box) { Key = "icon", Color = "label", Text = Loc.T(Tx.icon_state, d.Str("icon"), d.Str("icon_state")) });
         if (d.Truthy("marked"))
-            top.Add(Flag("marked", "Marked Object"));
+            top.Add(Flag("marked", Tx.marked_object.Text));
         if (d.Num("tagged") != 0)
             top.Add(Flag("tagged", "Tagged Datum #" + TguiFormat.JsNumber(d.Num("tagged"))));
         if (d.Truthy("varedited"))
-            top.Add(Flag("varedited", "Var Edited"));
+            top.Add(Flag("varedited", Tx.var_edited.Text));
         if (d.Truthy("deleted"))
-            top.Add(Flag("deleted", "Deleted"));
+            top.Add(Flag("deleted", Tx.deleted.Text));
 
         // the Actions dropdown: names of the entries, mapped back to their href key; separators are left out
         var names = new List<string>();
@@ -58,10 +59,10 @@ public static class ViewVariables
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "top" }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(top)),
                 new UiNode(UiKind.StackItem) { Key = "controls" }.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "item-refresh" }.With(new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = "Refresh", OnClick = () => c.Act("refresh") }),
+                    new UiNode(UiKind.StackItem) { Key = "item-refresh" }.With(new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = Tx.refresh.Text, OnClick = () => c.Act("refresh") }),
                     new UiNode(UiKind.StackItem) { Key = "item-actions" }.With(new UiNode(UiKind.Dropdown)
                     {
-                        Key = "actions", Width = "200px", Options = names, TextValue = "Actions",
+                        Key = "actions", Width = "200px", Options = names, TextValue = Tx.actions.Text,
                         OnSelected = name =>
                         {
                             int i = names.IndexOf(name);
@@ -71,7 +72,7 @@ public static class ViewVariables
                     }),
                     new UiNode(UiKind.StackItem) { Key = "item-search", Grow = 1 }.With(new UiNode(UiKind.Input)
                     {
-                        Key = "search", Fluid = true, Tooltip = "Search...", TextValue = search, OnInput = v => c.SetState("search", v),
+                        Key = "search", Fluid = true, Tooltip = Tx.search.Text, TextValue = search, OnInput = v => c.SetState("search", v),
                     }))),
                 new UiNode(UiKind.StackItem) { Key = "legend" }.With(new UiNode(UiKind.Box) { Color = "label", Wrap = true, Text = Legend }),
                 new UiNode(UiKind.StackItem) { Key = "item-rows", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "rows", Fill = true, Scrollable = true }.With(rows))));
@@ -121,19 +122,19 @@ public static class ViewVariables
 
         if (edit == "datum")
         {
-            parts.Add(Btn("E", "E", "datumedit", "Edit", "var", name));
-            parts.Add(Btn("C", "C", "datumchange", "Change", "var", name));
-            parts.Add(Btn("M", "M", "massedit", "Mass modify", "var", name));
+            parts.Add(Btn("E", "E", "datumedit", Tx.edit.Text, "var", name));
+            parts.Add(Btn("C", "C", "datumchange", Tx.change.Text, "var", name));
+            parts.Add(Btn("M", "M", "massedit", Tx.mass_modify.Text, "var", name));
         }
         else if (edit == "list")
         {
             double index = row.Num("index");
-            parts.Add(Btn("E", "E", "listedit", "Edit", "var", index));
-            parts.Add(Btn("C", "C", "listchange", "Change", "var", index));
-            parts.Add(Btn("R", "-", "listremove", "Remove", "var", index));
+            parts.Add(Btn("E", "E", "listedit", Tx.edit.Text, "var", index));
+            parts.Add(Btn("C", "C", "listchange", Tx.change.Text, "var", index));
+            parts.Add(Btn("R", "-", "listremove", Tx.remove.Text, "var", index));
         }
         else if (edit == "alist")
-            parts.Add(new UiNode(UiKind.StackItem) { Key = "item-" + "ro:" + path }.With(new UiNode(UiKind.Box) { Color = "label", Text = "(READ ONLY)" }));
+            parts.Add(new UiNode(UiKind.StackItem) { Key = "item-" + "ro:" + path }.With(new UiNode(UiKind.Box) { Color = "label", Text = Tx.read_only.Text }));
 
         // the name is a link when the key is itself a datum or list
         string nameRef = row.Str("name_ref");

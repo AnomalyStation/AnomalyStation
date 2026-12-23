@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BrigTimer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,14 +22,14 @@ public static class BrigTimer
             new UiNode(UiKind.Button)
             {
                 Icon = "clock-o",
-                Text = timing ? "Stop" : "Start",
+                Text = timing ? Tx.stop.Text : Tx.start.Text,
                 Selected = timing,
                 OnClick = () => c.Act(timing ? "stop" : "start"),
             },
             new UiNode(UiKind.Button)
             {
                 Icon = "lightbulb-o",
-                Text = flashCharging ? "Recharging" : "Flash",
+                Text = flashCharging ? Tx.recharging.Text : Tx.flash.Text,
                 Disabled = flashCharging,
                 OnClick = () => c.Act("flash"),
             });
@@ -40,10 +41,10 @@ public static class BrigTimer
             Item(new UiNode(UiKind.Button) { Icon = "forward", OnClick = () => c.Act("time", ("adjust", 100)) }),
             Item(new UiNode(UiKind.Button) { Icon = "fast-forward", OnClick = () => c.Act("time", ("adjust", 600)) }));
         var presets = new UiNode(UiKind.Stack).With(
-            Item(new UiNode(UiKind.Button) { Icon = "hourglass-start", Text = "Short", OnClick = () => c.Act("preset", ("preset", "short")) }),
-            Item(new UiNode(UiKind.Button) { Icon = "hourglass-start", Text = "Medium", OnClick = () => c.Act("preset", ("preset", "medium")) }),
-            Item(new UiNode(UiKind.Button) { Icon = "hourglass-start", Text = "Long", OnClick = () => c.Act("preset", ("preset", "long")) }));
+            Item(new UiNode(UiKind.Button) { Icon = "hourglass-start", Text = Tx.@short.Text, OnClick = () => c.Act("preset", ("preset", "short")) }),
+            Item(new UiNode(UiKind.Button) { Icon = "hourglass-start", Text = Tx.medium.Text, OnClick = () => c.Act("preset", ("preset", "medium")) }),
+            Item(new UiNode(UiKind.Button) { Icon = "hourglass-start", Text = Tx.@long.Text, OnClick = () => c.Act("preset", ("preset", "long")) }));
         return c.Window(300, 138, null,
-            new UiNode(UiKind.Section) { Title = "Cell Timer", Buttons = buttons }.With(time, presets));
+            new UiNode(UiKind.Section) { Title = Tx.cell_timer.Text, Buttons = buttons }.With(time, presets));
     }
 }

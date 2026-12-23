@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosTempPump;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,17 +21,17 @@ public static class AtmosTempPump
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: AtmosTempPump.tsx:27
-                    new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
                             Icon = on ? "power-off" : "times",
-                            Text = on ? "On" : "Off",
+                            Text = on ? Tx.on.Text : Tx.off.Text,
                             Selected = on,
                             OnClick = () => c.Act("power"),
                         }),
                     // tg: AtmosTempPump.tsx:35
-                    new UiNode(UiKind.LabeledItem) { Label = "Heat transfer rate" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.heat_transfer_rate.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "rate",
@@ -46,7 +47,7 @@ public static class AtmosTempPump
                         {
                             Key = "rate-max",
                             Icon = "plus",
-                            Text = "Max",
+                            Text = Tx.max.Text,
                             Disabled = rate == maxRate,
                             OnClick = () => c.Act("rate", ("rate", "max")),
                         }))));

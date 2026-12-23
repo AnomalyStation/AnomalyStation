@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoNinja;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,18 +21,18 @@ public static class AntagInfoNinja
                 new UiNode(UiKind.Section) { Key = "section", Fill = true, Scrollable = true }.With(
                     new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Color = "green" }.With(
                         new UiNode(UiKind.StackItem) { Key = "title", TextAlign = "center", FontSize = "20px" }.With(
-                            new UiNode(UiKind.Box) { Key = "line1", Text = "I am an elite mercenary of the Spider Clan." },
-                            new UiNode(UiKind.Box) { Key = "line2", Text = "A SPACE NINJA!" }),
+                            new UiNode(UiKind.Box) { Key = "line1", Text = Tx.i_am_an_elite_mercenary_of_the.Text },
+                            new UiNode(UiKind.Box) { Key = "line2", Text = Tx.a_space_ninja.Text }),
                         new UiNode(UiKind.StackItem) { Key = "motto", TextAlign = "center",
-                            Text = "Surprise is my weapon. Shadows are my armor. Without them, I am nothing." },
+                            Text = Tx.surprise_is_my_weapon_shadows_are_my.Text },
                         new UiNode(UiKind.StackItem) { Key = "suit" }.With(
                             new UiNode(UiKind.Section) { Key = "suit", Fill = true }.With(
-                                new UiNode(UiKind.Box) { Key = "a", Wrap = true, Text = "Your advanced ninja suit contains many powerful modules." },
-                                new UiNode(UiKind.Box) { Key = "b", Wrap = true, Text = "It can be recharged by right clicking on station APCs or other power sources, in order to drain their battery." },
-                                new UiNode(UiKind.Box) { Key = "c", Wrap = true, Text = "Right clicking on some kinds of machines or items wearing your suit will hack them, to varying effect. Experiment and find out what you can do!" })),
+                                new UiNode(UiKind.Box) { Key = "a", Wrap = true, Text = Tx.your_advanced_ninja_suit_contains_many_p.Text },
+                                new UiNode(UiKind.Box) { Key = "b", Wrap = true, Text = Tx.it_can_be_recharged_by_right_clicking.Text },
+                                new UiNode(UiKind.Box) { Key = "c", Wrap = true, Text = Tx.right_clicking_on_some_kinds_of_machines.Text })),
                         // tg: AntagInfoNinja.tsx:41  <ObjectivePrintout objectives={objectives} objectiveFollowup={<ReplaceObjectivesButton .../>}>
                         new UiNode(UiKind.StackItem) { Key = "printout" }.With(
                             Objectives.ObjectivePrintout(c.Data.Arr("objectives"),
-                                objectiveFollowup: Objectives.ReplaceObjectivesButton(c, c.Data.Truthy("can_change_objective"), "Adapt Mission Parameters", "green")))))));
+                                objectiveFollowup: Objectives.ReplaceObjectivesButton(c, c.Data.Truthy("can_change_objective"), Tx.adapt_mission_parameters.Text, "green")))))));
     }
 }

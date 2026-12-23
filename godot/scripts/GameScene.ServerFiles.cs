@@ -2,6 +2,7 @@ using System.IO;
 using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_GameScene_ServerFiles;
 
 namespace Anomaly.Client;
 
@@ -57,7 +58,7 @@ public partial class GameScene
         _saveDialog?.QueueFree();
         _saveDialog = new FileDialog
         {
-            Title = "Save " + file.Name,
+            Title = Loc.T(Tx.save, file.Name),
             FileMode = FileDialog.FileModeEnum.SaveFile,
             Access = FileDialog.AccessEnum.Filesystem,
             UseNativeDialog = true,

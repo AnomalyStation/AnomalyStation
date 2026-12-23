@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LockedSafe;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,7 +18,7 @@ public static class LockedSafe
         bool locked = data.Truthy("locked");
         bool lockCode = data.Truthy("lock_code");
         c.WindowTheme = "ntos";
-        string status = !lockCode ? "No password set." : !locked ? "Unlocked" : "Locked";
+        string status = !lockCode ? Tx.no_password_set.Text : !locked ? Tx.unlocked.Text : Tx.locked.Text;
         return c.Window(300, 400, null,
             new UiNode(UiKind.Box) { Key = "code", Bold = true, FontSize = "24px", TextAlign = "center", Text = inputCode },
             new UiNode(UiKind.Box) { Key = "status", Bold = true, FontSize = "18px", TextAlign = "center", Text = status },

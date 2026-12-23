@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosGasAnalyzer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,9 +24,9 @@ public static class NtosGasAnalyzer
                 Fluid = true,
                 TextAlign = "center",
                 Tooltip = atmozphereMode == "click"
-                    ? "Right-click on objects while holding the tablet to scan them. Right-click on the tablet to scan the current location."
-                    : "The app will update its gas mixture reading automatically.",
-                Text = atmozphereMode == "click" ? "Scanning tapped objects. Click to switch." : "Scanning current location. Click to switch.",
+                    ? Tx.right_click_on_objects_while_holding_the.Text
+                    : Tx.the_app_will_update_its_gas_mixture.Text,
+                Text = atmozphereMode == "click" ? Tx.scanning_tapped_objects_click_to_switch.Text : Tx.scanning_current_location_click_to_switc.Text,
                 OnClick = () => c.Act("scantoggle"),
             });
         }

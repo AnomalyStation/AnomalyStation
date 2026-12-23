@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PaiWindows;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,7 +16,7 @@ public static class PaiWindows
     {
         UiValue pai = c.Data.Field("pai");
         bool loaded = pai != null && pai.Kind != UiValueKind.Null;
-        return c.Window(400, 400, "pAI Options Menu", loaded ? Options(c, pai) : Download(c));
+        return c.Window(400, 400, Tx.pai_options_menu.Text, loaded ? Options(c, pai) : Download(c));
     }
 
     // tg: PaiCard.tsx:59  the candidates as cards
@@ -25,14 +26,14 @@ public static class PaiWindows
         var stack = new UiNode(UiKind.Stack) { Key = "download", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "head" }.With(new UiNode(UiKind.NoticeBox) { Color = "info" }.With(
                 new UiNode(UiKind.Stack) { Fill = true }.With(
-                    new UiNode(UiKind.StackItem) { Grow = 1, FontSize = "16px", Text = "pAI Candidates" },
+                    new UiNode(UiKind.StackItem) { Grow = 1, FontSize = "16px", Text = Tx.pai_candidates.Text },
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
                         Key = "request",
                         Color = "good",
                         Icon = "bell",
-                        Text = "Request",
-                        Tooltip = "Request more candidates from beyond.",
+                        Text = Tx.request.Text,
+                        Tooltip = Tx.request_more_candidates_from_beyond.Text,
                         OnClick = () => c.Act("request"),
                     })))));
         for (int i = 0; i < candidates.Count; i++)
@@ -46,19 +47,19 @@ public static class PaiWindows
         string ckey = candidate.Str("ckey"), name = candidate.Str("name"), description = candidate.Str("description"), comments = candidate.Str("comments");
         var stack = new UiNode(UiKind.Stack) { Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "name" }.With(
-                new UiNode(UiKind.Box) { Color = "label", Text = "Name:" },
-                string.IsNullOrEmpty(name) ? new UiNode(UiKind.Box) { Text = "None provided - name will be randomized." } : new UiNode(UiKind.Box) { Color = "green", Text = name }));
+                new UiNode(UiKind.Box) { Color = "label", Text = Tx.name.Text },
+                string.IsNullOrEmpty(name) ? new UiNode(UiKind.Box) { Text = Tx.none_provided_name_will_be_randomized.Text } : new UiNode(UiKind.Box) { Color = "green", Text = name }));
         if (!string.IsNullOrEmpty(description))
             stack.With(new UiNode(UiKind.Divider) { Key = "d1" }, new UiNode(UiKind.StackItem) { Key = "description" }.With(
-                new UiNode(UiKind.Box) { Color = "label", Text = "IC Description:" }, new UiNode(UiKind.Box) { Text = description, Wrap = true }));
+                new UiNode(UiKind.Box) { Color = "label", Text = Tx.ic_description.Text }, new UiNode(UiKind.Box) { Text = description, Wrap = true }));
         if (!string.IsNullOrEmpty(comments))
             stack.With(new UiNode(UiKind.Divider) { Key = "d2" }, new UiNode(UiKind.StackItem) { Key = "comments" }.With(
-                new UiNode(UiKind.Box) { Color = "label", Text = "OOC Notes:" }, new UiNode(UiKind.Box) { Text = comments, Wrap = true }));
+                new UiNode(UiKind.Box) { Color = "label", Text = Tx.ooc_notes.Text }, new UiNode(UiKind.Box) { Text = comments, Wrap = true }));
         return new UiNode(UiKind.Section)
         {
             Key = "candidate:" + ckey,
-            Title = "Candidate " + index,
-            Buttons = new UiNode(UiKind.Button) { Key = "dl", Icon = "save", Text = "Download", OnClick = () => c.Act("download", ("ckey", ckey)) },
+            Title = Loc.T(Tx.candidate, index),
+            Buttons = new UiNode(UiKind.Button) { Key = "dl", Icon = "save", Text = Tx.download.Text, OnClick = () => c.Act("download", ("ckey", ckey)) },
         }.With(stack);
     }
 
@@ -70,7 +71,7 @@ public static class PaiWindows
         string master = pai.Str("master"), dna = pai.Str("dna"), name = pai.Str("name");
         double range = pai.Num("range");
         IReadOnlyList<UiValue> laws = pai.Arr("laws");
-        string suppliedLaws = laws.Count > 0 && !string.IsNullOrEmpty(laws[0].AsStr()) ? System.Net.WebUtility.HtmlDecode(laws[0].AsStr()) : "None";
+        string suppliedLaws = laws.Count > 0 && !string.IsNullOrEmpty(laws[0].AsStr()) ? System.Net.WebUtility.HtmlDecode(laws[0].AsStr()) : Tx.none.Text;
 
         UiNode Toggle(string key, bool on, string text, string action, params (string, object)[] args) => new UiNode(UiKind.Button)
         {
@@ -82,26 +83,26 @@ public static class PaiWindows
         };
 
         var list = new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Key = "master", Label = "Master", Text = string.IsNullOrEmpty(master) ? null : master }.With(
-                string.IsNullOrEmpty(master) ? new UiNode(UiKind.Button) { Key = "imprint", Icon = "dna", Text = "Imprint", OnClick = () => c.Act("set_dna") } : null),
-            string.IsNullOrEmpty(master) ? null : new UiNode(UiKind.LabeledItem) { Key = "dna", Label = "DNA", Color = "red", Text = dna },
-            new UiNode(UiKind.LabeledItem) { Key = "laws", Label = "Laws" }.With(new UiNode(UiKind.Box) { Color = "label", Text = suppliedLaws, Wrap = true }),
-            new UiNode(UiKind.LabeledItem) { Key = "holo", Label = "Holoform" }.With(Toggle("holo", canHolo, "Toggle", "toggle_holo")),
-            new UiNode(UiKind.LabeledItem) { Key = "leash", Label = "Leash" }.With(Toggle("leash", leashed, leashed ? "Unleash" : "Leash", "toggle_leash")),
-            new UiNode(UiKind.LabeledItem) { Key = "range", Label = "Holoform Range" }.With(new UiNode(UiKind.Stack).With(
+            new UiNode(UiKind.LabeledItem) { Key = "master", Label = Tx.master.Text, Text = string.IsNullOrEmpty(master) ? null : master }.With(
+                string.IsNullOrEmpty(master) ? new UiNode(UiKind.Button) { Key = "imprint", Icon = "dna", Text = Tx.imprint.Text, OnClick = () => c.Act("set_dna") } : null),
+            string.IsNullOrEmpty(master) ? null : new UiNode(UiKind.LabeledItem) { Key = "dna", Label = Tx.dna.Text, Color = "red", Text = dna },
+            new UiNode(UiKind.LabeledItem) { Key = "laws", Label = Tx.laws.Text }.With(new UiNode(UiKind.Box) { Color = "label", Text = suppliedLaws, Wrap = true }),
+            new UiNode(UiKind.LabeledItem) { Key = "holo", Label = Tx.holoform.Text }.With(Toggle("holo", canHolo, Tx.toggle.Text, "toggle_holo")),
+            new UiNode(UiKind.LabeledItem) { Key = "leash", Label = Tx.leash.Text }.With(Toggle("leash", leashed, leashed ? Tx.unleash.Text : Tx.leash.Text, "toggle_leash")),
+            new UiNode(UiKind.LabeledItem) { Key = "range", Label = Tx.holoform_range.Text }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "dec", Icon = "circle-minus", Disabled = range == rangeMin, OnClick = () => c.Act("decrease_range") }),
                 new UiNode(UiKind.StackItem) { Text = range.ToString(System.Globalization.CultureInfo.InvariantCulture) },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "inc", Icon = "circle-plus", Disabled = range == rangeMax, OnClick = () => c.Act("increase_range") }))),
-            new UiNode(UiKind.LabeledItem) { Key = "transmit", Label = "Transmit" }.With(Toggle("transmit", transmit, "Toggle", "toggle_radio", ("option", "transmit"))),
-            new UiNode(UiKind.LabeledItem) { Key = "receive", Label = "Receive" }.With(Toggle("receive", receive, "Toggle", "toggle_radio", ("option", "receive"))),
-            new UiNode(UiKind.LabeledItem) { Key = "troubleshoot", Label = "Troubleshoot" }.With(
-                new UiNode(UiKind.Button) { Key = "fix", Icon = "comment", Text = "Fix Speech", OnClick = () => c.Act("fix_speech") },
-                new UiNode(UiKind.Button) { Key = "laws", Icon = "edit", Text = "Set Laws", OnClick = () => c.Act("set_laws") }),
-            new UiNode(UiKind.LabeledItem) { Key = "personality", Label = "Personality" }.With(
-                new UiNode(UiKind.Button) { Key = "wipe", Icon = "trash", Text = "Erase", OnClick = () => c.Act("wipe_pai") }));
-        return new UiNode(UiKind.Section) { Key = "options", Fill = true, Scrollable = true, Title = "Settings: " + name.ToUpperInvariant() }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "transmit", Label = Tx.transmit.Text }.With(Toggle("transmit", transmit, Tx.toggle.Text, "toggle_radio", ("option", "transmit"))),
+            new UiNode(UiKind.LabeledItem) { Key = "receive", Label = Tx.receive.Text }.With(Toggle("receive", receive, Tx.toggle.Text, "toggle_radio", ("option", "receive"))),
+            new UiNode(UiKind.LabeledItem) { Key = "troubleshoot", Label = Tx.troubleshoot.Text }.With(
+                new UiNode(UiKind.Button) { Key = "fix", Icon = "comment", Text = Tx.fix_speech.Text, OnClick = () => c.Act("fix_speech") },
+                new UiNode(UiKind.Button) { Key = "laws", Icon = "edit", Text = Tx.set_laws.Text, OnClick = () => c.Act("set_laws") }),
+            new UiNode(UiKind.LabeledItem) { Key = "personality", Label = Tx.personality.Text }.With(
+                new UiNode(UiKind.Button) { Key = "wipe", Icon = "trash", Text = Tx.erase.Text, OnClick = () => c.Act("wipe_pai") }));
+        return new UiNode(UiKind.Section) { Key = "options", Fill = true, Scrollable = true, Title = Loc.T(Tx.settings, name.ToUpperInvariant()) }.With(
             list,
-            emagged ? new UiNode(UiKind.Button) { Key = "reset", Color = "bad", Icon = "bug", Text = "Reset Software", OnClick = () => c.Act("reset_software") } : null);
+            emagged ? new UiNode(UiKind.Button) { Key = "reset", Color = "bad", Icon = "bug", Text = Tx.reset_software.Text, OnClick = () => c.Act("reset_software") } : null);
     }
 
     // tg: PaiSubmit.tsx:23
@@ -118,30 +119,30 @@ public static class PaiWindows
             new UiNode(UiKind.Box) { Bold = true, Color = "label", Text = label },
             new UiNode(UiKind.Input) { Key = "input:" + key, Fluid = true, MaxLength = max, TextValue = value, OnInput = v => c.Local.SetQuiet(key, v) });
         (string, object)[] Args() => new (string, object)[] { ("comments", c.UseState("comments", comments)), ("description", c.UseState("description", description)), ("name", c.UseState("name", name)) };
-        return c.Window(400, 460, "pAI Candidacy Menu",
+        return c.Window(400, 460, Tx.pai_candidacy_menu.Text,
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-                new UiNode(UiKind.StackItem) { Key = "details", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = "Details" }.With(
+                new UiNode(UiKind.StackItem) { Key = "details", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = Tx.details.Text }.With(
                     new UiNode(UiKind.Box) { Color = "label", Wrap = true, Text = PAI_DESCRIPTION + "\n\n" + PAI_RULES })),
-                new UiNode(UiKind.StackItem) { Key = "input" }.With(new UiNode(UiKind.Section) { Fill = true, Title = "Input" }.With(
+                new UiNode(UiKind.StackItem) { Key = "input" }.With(new UiNode(UiKind.Section) { Fill = true, Title = Tx.input.Text }.With(
                     new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
-                        Field("name", "Name", name, 41),
-                        Field("description", "Description", description, 100),
-                        Field("comments", "OOC Comments", comments, 100)))),
+                        Field("name", Tx.name_2.Text, name, 41),
+                        Field("description", Tx.description.Text, description, 100),
+                        Field("comments", Tx.ooc_comments.Text, comments, 100)))),
                 new UiNode(UiKind.StackItem) { Key = "buttons" }.With(new UiNode(UiKind.Section) { Fill = true }.With(new UiNode(UiKind.Stack).With(
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "save", Text = "SAVE", Tooltip = "Saves your candidate data locally.", OnClick = () => c.Act("save", Args()) }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "save", Text = Tx.save.Text, Tooltip = Tx.saves_your_candidate_data_locally.Text, OnClick = () => c.Act("save", Args()) }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {
                         Key = "load",
-                        Text = "LOAD",
-                        Tooltip = "Loads saved candidate data, if any.",
+                        Text = Tx.load.Text,
+                        Tooltip = Tx.loads_saved_candidate_data_if_any.Text,
                         OnClick = () =>
                         {
                             c.Local.Clear(); // the loaded data replaces what was typed
                             c.Act("load");
                         },
                     }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "submit", Text = "SUBMIT", OnClick = () => c.Act("submit", Args()) }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "withdraw", Text = "WITHDRAW", Tooltip = "Withdraws your pAI candidacy, if any.", OnClick = () => c.Act("withdraw") }))))));
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "submit", Text = Tx.submit.Text, OnClick = () => c.Act("submit", Args()) }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "withdraw", Text = Tx.withdraw.Text, Tooltip = Tx.withdraws_your_pai_candidacy_if_any.Text, OnClick = () => c.Act("withdraw") }))))));
     }
 
     // tg: PaiInterface/constants.ts
@@ -151,21 +152,21 @@ public static class PaiWindows
 
     private static readonly Dictionary<string, string> SOFTWARE_DESC = new()
     {
-        ["Atmospheric Sensor"] = "A tool that allows you to analyze local atmospheric contents.",
-        ["Crew Manifest"] = "Allows you to view the crew manifest.",
-        ["Crew Monitor"] = "A tool that allows you to monitor vitals from the crew's suit sensors.",
-        ["Digital Messenger"] = "A tool that allows you to send messages to other crew members.",
-        ["Door Jack"] = "A tool that allows you to open doors.",
-        ["Encryption Slot"] = "Allows you to speak on other radio frequencies. You must get an encryption key inserted.",
-        ["Host Scan"] = "A health analyzer that can be used in hand or to report bound master vitals.",
-        ["Internal GPS"] = "A tool that allows you to broadcast your location.",
-        ["Medical HUD"] = "Allows you to view medical status using an overlay HUD.",
-        ["Music Synthesizer"] = "Synthesizes instruments, plays sounds and imported songs.",
-        ["Newscaster"] = "A tool that allows you to broadcast news to other crew members.",
-        ["Photography Module"] = "A portable camera module. Engage, then click to shoot. Includes a printer and lenses.",
-        ["Remote Signaler"] = "A remote signalling device to transmit and receive codes.",
-        ["Security HUD"] = "Allows you to view security records using an overlay HUD.",
-        ["Universal Translator"] = "Translation module for non-common languages.",
+        ["Atmospheric Sensor"] = Tx.a_tool_that_allows_you_to_analyze.Text,
+        ["Crew Manifest"] = Tx.allows_you_to_view_the_crew_manifest.Text,
+        ["Crew Monitor"] = Tx.a_tool_that_allows_you_to_monitor.Text,
+        ["Digital Messenger"] = Tx.a_tool_that_allows_you_to_send.Text,
+        ["Door Jack"] = Tx.a_tool_that_allows_you_to_open.Text,
+        ["Encryption Slot"] = Tx.allows_you_to_speak_on_other_radio.Text,
+        ["Host Scan"] = Tx.a_health_analyzer_that_can_be_used.Text,
+        ["Internal GPS"] = Tx.a_tool_that_allows_you_to_broadcast.Text,
+        ["Medical HUD"] = Tx.allows_you_to_view_medical_status_using.Text,
+        ["Music Synthesizer"] = Tx.synthesizes_instruments_plays_sounds_and.Text,
+        ["Newscaster"] = Tx.a_tool_that_allows_you_to_broadcast_2.Text,
+        ["Photography Module"] = Tx.a_portable_camera_module_engage_then_cli.Text,
+        ["Remote Signaler"] = Tx.a_remote_signalling_device_to_transmit_a.Text,
+        ["Security HUD"] = Tx.allows_you_to_view_security_records_usin.Text,
+        ["Universal Translator"] = Tx.translation_module_for_non_common_langua.Text,
     };
 
     // DOOR_JACK, HOST_SCAN and PHOTO_MODE (constants.ts): the enums' values
@@ -183,18 +184,18 @@ public static class PaiWindows
             3 => Available(c),
             _ => SystemTab(c),
         };
-        return c.Window(380, 480, "pAI Software Interface v2.5",
+        return c.Window(380, 480, Tx.pai_software_interface_v2_5.Text,
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(content),
                 new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Tabs) { Fluid = true }.With(
-                    Tab(0, "System"), Tab(1, "Directives"), Tab(2, "Installed"), Tab(3, "Download")))));
+                    Tab(0, Tx.system.Text), Tab(1, Tx.directives.Text), Tab(2, Tx.installed.Text), Tab(3, Tx.download.Text)))));
     }
 
     // tg: PaiInterface/System.tsx:8
     private static UiNode SystemTab(TguiContext c)
     {
         bool emagged = c.Data.Truthy("emagged");
-        string owner = !emagged ? "NANOTRASEN" : " SYNDICATE";
+        string owner = !emagged ? Tx.nanotrasen.Text : Tx.syndicate.Text;
         string eyebrows = !emagged ? "/\\ ' /\\" : " \\\\ // ";
         string paiAscii = string.Join("\n",
             " ________  ________  ___",
@@ -226,30 +227,30 @@ public static class PaiWindows
             new UiNode(UiKind.StackItem) { Key = "info", Grow = 1 }.With(new UiNode(UiKind.Section)
             {
                 Fill = true,
-                Title = "System Info",
+                Title = Tx.system_info.Text,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "verify", Disabled = string.IsNullOrEmpty(masterDna), Icon = "dna", Text = "Verify", Tooltip = "Verifies your master's DNA. Must be carried in hand.", OnClick = () => c.Act("check dna") },
-                    new UiNode(UiKind.Button) { Key = "display", Icon = c.Data.Str("screen_image_interface_icon"), Text = "Display", Tooltip = "Change your display image.", OnClick = () => c.Act("change image") }),
+                    new UiNode(UiKind.Button) { Key = "verify", Disabled = string.IsNullOrEmpty(masterDna), Icon = "dna", Text = Tx.verify.Text, Tooltip = Tx.verifies_your_masters_dna_must_be_carrie.Text, OnClick = () => c.Act("check dna") },
+                    new UiNode(UiKind.Button) { Key = "display", Icon = c.Data.Str("screen_image_interface_icon"), Text = Tx.display.Text, Tooltip = Tx.change_your_display_image.Text, OnClick = () => c.Act("change image") }),
             }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "master", Label = "Master", Text = string.IsNullOrEmpty(masterName) ? "None." : masterName },
-                new UiNode(UiKind.LabeledItem) { Key = "dna", Label = "DNA", Color = string.IsNullOrEmpty(masterDna) ? "" : "red", Text = string.IsNullOrEmpty(masterDna) ? "None." : masterDna }))));
+                new UiNode(UiKind.LabeledItem) { Key = "master", Label = Tx.master.Text, Text = string.IsNullOrEmpty(masterName) ? Tx.none_2.Text : masterName },
+                new UiNode(UiKind.LabeledItem) { Key = "dna", Label = Tx.dna.Text, Color = string.IsNullOrEmpty(masterDna) ? "" : "red", Text = string.IsNullOrEmpty(masterDna) ? Tx.none_2.Text : masterDna }))));
     }
 
     // tg: PaiInterface/Directives.tsx:9
     private static UiNode Directives(TguiContext c)
     {
         IReadOnlyList<UiValue> directives = c.Data.Arr("directives");
-        string displayedLaw = directives.Count > 0 ? System.Net.WebUtility.HtmlDecode(directives[0].AsStr()) : "None.";
+        string displayedLaw = directives.Count > 0 ? System.Net.WebUtility.HtmlDecode(directives[0].AsStr()) : Tx.none_2.Text;
         bool hasMaster = !string.IsNullOrEmpty(c.Data.Str("master_name"));
         return new UiNode(UiKind.Stack) { Key = "directives", Fill = true, Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "core", Grow = 2 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = "Logic Core" }.With(
+            new UiNode(UiKind.StackItem) { Key = "core", Grow = 2 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = Tx.logic_core.Text }.With(
                 new UiNode(UiKind.Box) { Color = "label", Wrap = true, Text = DIRECTIVE_COMPREHENSION + "\n\n" + DIRECTIVE_ORDER })),
-            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = "Directives" }.With(
+            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = Tx.directives.Text }.With(
                 !hasMaster
-                    ? new UiNode(UiKind.Box) { Text = "None." }
+                    ? new UiNode(UiKind.Box) { Text = Tx.none_2.Text }
                     : new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Key = "prime", Label = "Prime", Text = "Serve your master." },
-                        new UiNode(UiKind.LabeledItem) { Key = "supplemental", Label = "Supplemental" }.With(new UiNode(UiKind.Box) { Color = "label", Wrap = true, Text = displayedLaw })))));
+                        new UiNode(UiKind.LabeledItem) { Key = "prime", Label = Tx.prime.Text, Text = Tx.serve_your_master.Text },
+                        new UiNode(UiKind.LabeledItem) { Key = "supplemental", Label = Tx.supplemental.Text }.With(new UiNode(UiKind.Box) { Color = "label", Wrap = true, Text = displayedLaw })))));
     }
 
     // tg: PaiInterface/Installed.tsx:19
@@ -257,10 +258,10 @@ public static class PaiWindows
     {
         IReadOnlyList<UiValue> installed = c.Data.Arr("installed");
         string current = c.UseState("selection", "");
-        string title = string.IsNullOrEmpty(current) ? "Select a Program" : current;
-        var buttons = new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = "Installed Software" };
+        string title = string.IsNullOrEmpty(current) ? Tx.select_a_program.Text : current;
+        var buttons = new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = Tx.installed_software.Text };
         if (installed.Count == 0)
-            buttons.With(new UiNode(UiKind.NoticeBox) { Text = "Nothing installed!" });
+            buttons.With(new UiNode(UiKind.NoticeBox) { Text = Tx.nothing_installed.Text });
         else
             buttons.With(installed.Select((s, i) => new UiNode(UiKind.Button) { Key = "sw" + i, Text = s.AsStr(), OnClick = () => c.SetState("selection", s.AsStr()) }));
         return new UiNode(UiKind.Stack) { Key = "installed", Fill = true, Vertical = true }.With(
@@ -280,18 +281,18 @@ public static class PaiWindows
         return current switch
         {
             "Door Jack" => new UiNode(UiKind.Fragment).With(
-                B("cable", "plug", "Extend Cable", DoorJackCable, doorJack, "Drops a cable. Insert into a compatible airlock."),
-                B("hack", "door-open", "Hack Door", DoorJackHack, !doorJack, "Begins overriding the airlock security protocols.", "bad"),
-                B("cancel", "unlink", "Cancel", DoorJackCancel, !doorJack)),
+                B("cable", "plug", Tx.extend_cable.Text, DoorJackCable, doorJack, Tx.drops_a_cable_insert_into_a_compatible.Text),
+                B("hack", "door-open", Tx.hack_door.Text, DoorJackHack, !doorJack, Tx.begins_overriding_the_airlock_security_p.Text, "bad"),
+                B("cancel", "unlink", Tx.cancel.Text, DoorJackCancel, !doorJack)),
             "Host Scan" => new UiNode(UiKind.Fragment).With(
-                B("holder", "hand-holding-heart", "Scan Holder", HostScanTarget, false, "Must be held or scooped up to scan."),
-                B("master", "user-cog", "Scan Master", HostScanMaster, !master, "Scans any bound masters.")),
+                B("holder", "hand-holding-heart", Tx.scan_holder.Text, HostScanTarget, false, Tx.must_be_held_or_scooped_up_to.Text),
+                B("master", "user-cog", Tx.scan_master.Text, HostScanMaster, !master, Tx.scans_any_bound_masters.Text)),
             "Photography Module" => new UiNode(UiKind.Fragment).With(
-                B("camera", "camera-retro", "Camera", PhotoCamera, false, "Toggles the camera. Click an area to take a photo."),
-                B("printer", "print", "Printer", PhotoPrinter, false, "Gives a list of stored photos."),
-                B("zoom", "search-plus", "Zoom", PhotoZoom, false, "Adjusts zoom level on future photographs.")),
-            "Universal Translator" => new UiNode(UiKind.Button) { Key = "install", Icon = "download", Text = !languages ? "Install" : "Installed", Disabled = languages, OnClick = () => c.Act(current) },
-            _ => new UiNode(UiKind.Button) { Key = "toggle", Icon = "power-off", Text = "Toggle", Tooltip = "Attempts to enable the module.", OnClick = () => c.Act(current) },
+                B("camera", "camera-retro", Tx.camera.Text, PhotoCamera, false, Tx.toggles_the_camera_click_an_area_to.Text),
+                B("printer", "print", Tx.printer.Text, PhotoPrinter, false, Tx.gives_a_list_of_stored_photos.Text),
+                B("zoom", "search-plus", Tx.zoom.Text, PhotoZoom, false, Tx.adjusts_zoom_level_on_future_photographs.Text)),
+            "Universal Translator" => new UiNode(UiKind.Button) { Key = "install", Icon = "download", Text = !languages ? Tx.install.Text : Tx.installed.Text, Disabled = languages, OnClick = () => c.Act(current) },
+            _ => new UiNode(UiKind.Button) { Key = "toggle", Icon = "power-off", Text = Tx.toggle.Text, Tooltip = Tx.attempts_to_enable_the_module.Text, OnClick = () => c.Act(current) },
         };
     }
 
@@ -322,8 +323,8 @@ public static class PaiWindows
             Key = "available",
             Fill = true,
             Scrollable = true,
-            Title = "Available Software",
-            Buttons = new UiNode(UiKind.Stack) { Key = "memory", Tooltip = "Available System Memory: " + ram }.With(
+            Title = Tx.available_software.Text,
+            Buttons = new UiNode(UiKind.Stack) { Key = "memory", Tooltip = Loc.T(Tx.available_system_memory, ram) }.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Color = "purple", Icon = "microchip" }),
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.ProgressBar) { MinValue = 0, MaxValue = 100, Ranges = RamRanges, Value = ram, Width = 5, Text = ram.ToString(System.Globalization.CultureInfo.InvariantCulture) })),
         }.With(table);

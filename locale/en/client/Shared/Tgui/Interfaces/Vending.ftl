@@ -1,0 +1,9 @@
+unknown = Unknown
+no-id-detected-contact-the-head-of = No ID detected! Contact the Head of Personnel.
+search = Search...
+products = Products
+left = { $a1 } left
+change-color = Change color
+free = FREE
+view-as-list = View as List
+view-as-grid = View as Grid

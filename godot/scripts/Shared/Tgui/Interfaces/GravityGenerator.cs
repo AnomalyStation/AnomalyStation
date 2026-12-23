@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_GravityGenerator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,7 +18,7 @@ public static class GravityGenerator
         // tg: GravityGenerator.jsx:16  <Window width={400} height={155}>
         return c.Window(400, 155, null,
             // tg: GravityGenerator.jsx:18
-            !operational ? new UiNode(UiKind.NoticeBox) { Text = "No data available" } : null,
+            !operational ? new UiNode(UiKind.NoticeBox) { Text = Tx.no_data_available.Text } : null,
             operational ? Content(c, data) : null);
     }
 
@@ -32,18 +33,18 @@ public static class GravityGenerator
         return new UiNode(UiKind.Section).With(
             new UiNode(UiKind.LabeledList).With(
                 // tg: GravityGenerator.jsx:29
-                new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "power",
                         Icon = breaker ? "power-off" : "times",
-                        Text = breaker ? "On" : "Off",
+                        Text = breaker ? Tx.on.Text : Tx.off.Text,
                         Selected = breaker,
                         Disabled = !data.Truthy("operational"),
                         OnClick = () => c.Act("gentoggle"),
                     }),
                 // tg: GravityGenerator.jsx:38
-                new UiNode(UiKind.LabeledItem) { Label = "Gravity Charge" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.gravity_charge.Text }.With(
                     new UiNode(UiKind.ProgressBar)
                     {
                         Key = "charge",
@@ -56,15 +57,15 @@ public static class GravityGenerator
                         },
                     }),
                 // tg: GravityGenerator.jsx:49
-                new UiNode(UiKind.LabeledItem) { Label = "Charge Mode" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.charge_mode.Text }.With(
                     chargingState == 0
                         ? (on
-                            ? new UiNode(UiKind.Box) { Key = "mode", Color = "good", Text = "Fully Charged" }
-                            : new UiNode(UiKind.Box) { Key = "mode", Color = "bad", Text = "Not Charging" })
+                            ? new UiNode(UiKind.Box) { Key = "mode", Color = "good", Text = Tx.fully_charged.Text }
+                            : new UiNode(UiKind.Box) { Key = "mode", Color = "bad", Text = Tx.not_charging.Text })
                         : chargingState == 1
-                            ? new UiNode(UiKind.Box) { Key = "mode", Color = "average", Text = "Charging" }
+                            ? new UiNode(UiKind.Box) { Key = "mode", Color = "average", Text = Tx.charging.Text }
                             : chargingState == 2
-                                ? new UiNode(UiKind.Box) { Key = "mode", Color = "average", Text = "Discharging" }
+                                ? new UiNode(UiKind.Box) { Key = "mode", Color = "average", Text = Tx.discharging.Text }
                                 : null)));
     }
 }

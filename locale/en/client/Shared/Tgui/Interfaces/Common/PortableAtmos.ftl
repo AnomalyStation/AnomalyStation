@@ -1,0 +1,15 @@
+status = Status
+on = On
+off = Off
+pressure = Pressure
+kpa = { $a1 } kPa
+port = Port
+connected = Connected
+not-connected = Not Connected
+reaction-suppression = Reaction Suppression
+enabled = Enabled
+disabled = Disabled
+holding-tank = Holding Tank
+eject = Eject
+label = Label
+no-holding-tank = No holding tank

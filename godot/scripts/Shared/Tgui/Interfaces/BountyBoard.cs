@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BountyBoard;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,7 +32,7 @@ public static class BountyBoard
         {
             string owner = request.Str("owner");
             UiValue accNumber = request.Get("acc_number");
-            var applicantSection = new UiNode(UiKind.Section) { Key = "applicants", Title = "Request Applicants" };
+            var applicantSection = new UiNode(UiKind.Section) { Key = "applicants", Title = Tx.request_applicants.Text };
             foreach (UiValue applicant in applicants)
             {
                 if (!SameValue(applicant.Get("request_id"), accNumber))
@@ -44,7 +45,7 @@ public static class BountyBoard
                         Key = "pay",
                         Fluid = true,
                         Icon = "cash-register",
-                        Tooltip = "Pay out to this applicant.",
+                        Tooltip = Tx.pay_out_to_this_applicant.Text,
                         OnClick = () => c.Act("payApplicant", ("applicant", requesteeId), ("request", accNumber)),
                     })));
             }
@@ -52,16 +53,16 @@ public static class BountyBoard
                 new UiNode(UiKind.Section) { Key = "section", Width = "300px" }.With(
                     new UiNode(UiKind.Stack) { Key = "head", Align = "baseline" }.With(
                         new UiNode(UiKind.StackItem) { Key = "owner", Bold = true, Width = "310px", Text = owner },
-                        new UiNode(UiKind.StackItem) { Key = "value", Width = "100px", Text = TguiFormat.FormatMoney(request.Num("value")) + " cr" },
+                        new UiNode(UiKind.StackItem) { Key = "value", Width = "100px", Text = Loc.T(Tx.cr, TguiFormat.FormatMoney(request.Num("value"))) },
                         new UiNode(UiKind.StackItem) { Key = "buttons" }.With(
-                            new UiNode(UiKind.Button) { Key = "apply", Fluid = true, Icon = "pen-fancy", Text = "Apply", Disabled = owner == userName, OnClick = () => c.Act("apply", ("request", accNumber)) },
-                            new UiNode(UiKind.Button) { Key = "delete", Fluid = true, Icon = "trash-alt", Text = "Delete", Color = "red", OnClick = () => c.Act("deleteRequest", ("request", accNumber)) })),
+                            new UiNode(UiKind.Button) { Key = "apply", Fluid = true, Icon = "pen-fancy", Text = Tx.apply.Text, Disabled = owner == userName, OnClick = () => c.Act("apply", ("request", accNumber)) },
+                            new UiNode(UiKind.Button) { Key = "delete", Fluid = true, Icon = "trash-alt", Text = Tx.delete.Text, Color = "red", OnClick = () => c.Act("deleteRequest", ("request", accNumber)) })),
                     // tg's BlockQuote: the description in italics between quotes
                     new UiNode(UiKind.Box) { Key = "description", Color = "label", TextAlign = "center", Text = "\"" + request.Str("description") + "\"" },
                     applicantSection)));
         }
 
-        var newBounty = new UiNode(UiKind.StackItem) { Key = "newItem" }.With(new UiNode(UiKind.Collapsible) { Key = "new", Title = "New Bounty", Width = "220px", Color = "green" }.With(
+        var newBounty = new UiNode(UiKind.StackItem) { Key = "newItem" }.With(new UiNode(UiKind.Collapsible) { Key = "new", Title = Tx.new_bounty.Text, Width = "220px", Color = "green" }.With(
             new UiNode(UiKind.Section) { Key = "newSection" }.With(
                 new UiNode(UiKind.TextArea) { Key = "bountyText", Height = "150px", Width = "200px", OnCommit = value => c.Act("bountyText", ("bountytext", value)) },
                 new UiNode(UiKind.Box) { Key = "valueRow" }.With(
@@ -76,14 +77,14 @@ public static class BountyBoard
                         Width = "80px",
                         OnChange = value => c.Act("bountyVal", ("bountyval", value)),
                     },
-                    new UiNode(UiKind.Button) { Key = "submit", Icon = "print", Text = "Submit bounty", Disabled = userName == "Unknown", OnClick = () => c.Act("createBounty") }))));
+                    new UiNode(UiKind.Button) { Key = "submit", Icon = "print", Text = Tx.submit_bounty.Text, Disabled = userName == "Unknown", OnClick = () => c.Act("createBounty") }))));
 
         return new UiNode(UiKind.Fragment) { Key = "bountyBoard" }.With(
             new UiNode(UiKind.Section)
             {
                 Key = "userDetails",
-                Title = "User Details",
-                Buttons = new UiNode(UiKind.Button) { Key = "reset", Icon = "power-off", Text = "Reset Account", OnClick = () => c.Act("clear") },
+                Title = Tx.user_details.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "reset", Icon = "power-off", Text = Tx.reset_account.Text, OnClick = () => c.Act("clear") },
             }.With(Vending.UserDetails(data)),
             new UiNode(UiKind.Stack) { Key = "board" }.With(requestList, newBounty));
     }

@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PlantAnalyzer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -34,7 +35,7 @@ public static class PlantAnalyzer
                     Key = "tab:stats",
                     Fluid = true,
                     Align = "center",
-                    Text = "Stats",
+                    Text = Tx.stats.Text,
                     Selected = active_tab == STATS || graft_data != null,
                     OnClick = () => c.Act("setTab", ("tab", STATS)),
                 }),
@@ -43,7 +44,7 @@ public static class PlantAnalyzer
                     Key = "tab:chem",
                     Fluid = true,
                     Align = "center",
-                    Text = "Chemicals",
+                    Text = Tx.chemicals.Text,
                     Selected = active_tab == CHEM && graft_data == null,
                     Disabled = graft_data != null,
                     OnClick = () => c.Act("setTab", ("tab", CHEM)),
@@ -116,7 +117,7 @@ public static class PlantAnalyzer
                         Key = "autogrow",
                         Icon = "hand-holding-droplet",
                         Color = self_sustaining ? "yellow" : "transparent",
-                        Tooltip = self_sustaining ? "Autogrow active - providing light, reclaiming water and reducing weed and pest levels." : "Autogrow inactive",
+                        Tooltip = self_sustaining ? Tx.autogrow_active_providing_light_reclaimi.Text : Tx.autogrow_inactive.Text,
                         Disabled = true,
                     }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
@@ -124,7 +125,7 @@ public static class PlantAnalyzer
                         Key = "pollinating",
                         Icon = "wind",
                         Color = being_pollinated ? "teal" : "transparent",
-                        Tooltip = being_pollinated ? "Cross pollinating nearby plants - potentially sharing plant reagents." : "Not cross pollinating",
+                        Tooltip = being_pollinated ? Tx.cross_pollinating_nearby_plants_potentia.Text : Tx.not_cross_pollinating.Text,
                         Disabled = true,
                     }),
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
@@ -132,32 +133,32 @@ public static class PlantAnalyzer
                         Key = "bees",
                         Icon = "sun",
                         Color = yield_mod > 1 ? "olive" : "transparent",
-                        Tooltip = yield_mod > 1 ? "Pollinated by bees - doubling yield." : "No yield modifier",
+                        Tooltip = yield_mod > 1 ? Tx.pollinated_by_bees_doubling_yield.Text : Tx.no_yield_modifier.Text,
                         Disabled = true,
                     }))))),
             new UiNode(UiKind.StackItem) { Width = "100%" }.With(new UiNode(UiKind.LabeledList).With(
                 // tg: Tray.tsx:88
-                new UiNode(UiKind.LabeledItem) { Key = "water", Label = "Water", Tooltip = "The plant starts withering without water, unless it is a mushroom." }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "water", Label = Tx.water.Text, Tooltip = Tx.the_plant_starts_withering_without_water.Text }.With(
                     Bar("waterBar", tray_data.Num("water") / tray_data.Num("water_max"), N(tray_data.Num("water")) + " / " + N(tray_data.Num("water_max")), ranges: Standard)),
                 // tg: Tray.tsx:104  the reagents' stacked bars are drawn as one bar of the total (the border's colour, nutriToColor)
-                new UiNode(UiKind.LabeledItem) { Key = "nutrients", Label = "Nutrients", Tooltip = "The plant starts withering without nutrients, unless it is a weed. Nutrients may affect plant and tray stats." }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "nutrients", Label = Tx.nutrients.Text, Tooltip = Tx.the_plant_starts_withering_without_nutri.Text }.With(
                     tray_data.Arr("reagents").Count > 0
                         ? new UiNode(UiKind.ProgressBar) { Key = "nutriBar", Value = nutri / nutri_max, Color = NutriToColor(nutri, nutri_max), Text = N(nutri) + " / " + N(nutri_max) }
                         : Bar("nutriBar", nutri / nutri_max, N(nutri) + " / " + N(nutri_max), ranges: Standard)),
                 // tg: Tray.tsx:144
-                new UiNode(UiKind.LabeledItem) { Key = "light", Label = "Light", Tooltip = "The plant withers when the light is below 40%. Mushrooms need only 20%." }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "light", Label = Tx.light.Text, Tooltip = Tx.the_plant_withers_when_the_light_is.Text }.With(
                     Bar("lightBar", tray_data.Num("light_level"), N(Math.Round(tray_data.Num("light_level") * 100, MidpointRounding.AwayFromZero)) + "%", 1,
                         Ranges(("bad", 0, 0.2), ("average", 0.2, 0.4), ("good", 0.4, double.PositiveInfinity)))),
                 // tg: Tray.tsx:162
-                new UiNode(UiKind.LabeledItem) { Key = "weeds", Label = "Weeds", Tooltip = "Damage the Yield stat of the plant. At high level may invade the tray. Remove by cultivating." }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "weeds", Label = Tx.weeds.Text, Tooltip = Tx.damage_the_yield_stat_of_the_plant.Text }.With(
                     Bar("weedsBar", tray_data.Num("weeds"), N(tray_data.Num("weeds")) + " / " + N(tray_data.Num("weeds_max")), tray_data.Num("weeds_max"),
                         Ranges(("good", double.NegativeInfinity, 5), ("average", 5, 10), ("bad", 10, tray_data.Num("weeds_max"))))),
                 // tg: Tray.tsx:180
-                new UiNode(UiKind.LabeledItem) { Key = "pests", Label = "Pests", Tooltip = "Damage the plant and reduce its Potency stat. Remove with pest controlling nutrients." }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "pests", Label = Tx.pests.Text, Tooltip = Tx.damage_the_plant_and_reduce_its_potency.Text }.With(
                     Bar("pestsBar", tray_data.Num("pests"), N(tray_data.Num("pests")) + " / " + N(tray_data.Num("pests_max")), tray_data.Num("pests_max"),
                         Ranges(("good", double.NegativeInfinity, 4), ("average", 4, 8), ("bad", 8, tray_data.Num("pests_max"))))),
                 // tg: Tray.tsx:198
-                new UiNode(UiKind.LabeledItem) { Key = "toxins", Label = "Toxins", Tooltip = "Damage the plant. Remove with detoxing nutrients." }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "toxins", Label = Tx.toxins.Text, Tooltip = Tx.damage_the_plant_remove_with_detoxing_nu.Text }.With(
                     Bar("toxinsBar", tray_data.Num("toxins"), N(tray_data.Num("toxins")) + " / " + N(toxins_max), toxins_max,
                         Ranges(("good", double.NegativeInfinity, 0), ("average", 1, Math.Round(toxins_max * 0.5, MidpointRounding.AwayFromZero)), ("bad", Math.Round(toxins_max * 0.5, MidpointRounding.AwayFromZero), double.PositiveInfinity))))))));
     }
@@ -169,12 +170,12 @@ public static class PlantAnalyzer
     private static UiNode TrayChems(UiValue tray_data)
     {
         IReadOnlyList<UiValue> reagents = tray_data.Arr("reagents");
-        var section = new UiNode(UiKind.Section) { Key = "trayChems", Title = CapitalizeFirst(tray_data.Str("name") + " Nutrients") };
+        var section = new UiNode(UiKind.Section) { Key = "trayChems", Title = CapitalizeFirst(Loc.T(Tx.nutrients_2, tray_data.Str("name"))) };
         if (reagents.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "red", TextAlign = "center", Text = "No reagents detected" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "red", TextAlign = "center", Text = Tx.no_reagents_detected.Text });
         var table = new UiNode(UiKind.Table) { Key = "reagents" }.With(new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(
-            new UiNode(UiKind.TableCell) { Text = "Reagent" },
-            new UiNode(UiKind.TableCell) { Text = "Volume" }));
+            new UiNode(UiKind.TableCell) { Text = Tx.reagent.Text },
+            new UiNode(UiKind.TableCell) { Text = Tx.volume.Text }));
         for (int i = 0; i < reagents.Count; i++)
         {
             table.With(new UiNode(UiKind.TableRow) { Key = "r" + i, Candystripe = true }.With(
@@ -193,26 +194,26 @@ public static class PlantAnalyzer
         return new UiNode(UiKind.Section)
         {
             Key = "graft",
-            Title = "Graft: " + CapitalizeFirst(graft_data.Str("name")),
+            Title = Loc.T(Tx.graft, CapitalizeFirst(graft_data.Str("name"))),
             Buttons = geneTip,
         }.With(new UiNode(UiKind.Stack).With(
             new UiNode(UiKind.StackItem).With(Picture("graftIcon", graft_data.Str("icon"), graft_data.Str("icon_state"))),
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "endurance", Label = "Endurance" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "endurance", Label = Tx.endurance.Text }.With(
                     Bar("enduranceBar", graft_data.Num("endurance") / 100, N(graft_data.Num("endurance")) + " / 100", ranges: Ranges(("good", 0.5, double.PositiveInfinity), ("average", 0.1, 0.5), ("bad", 0, 0.1)))),
-                new UiNode(UiKind.LabeledItem) { Key = "lifespan", Label = "Lifespan" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "lifespan", Label = Tx.lifespan.Text }.With(
                     Bar("lifespanBar", graft_data.Num("lifespan") / 100, N(graft_data.Num("lifespan")) + " / 100", ranges: Ranges(("good", 0.65, double.PositiveInfinity), ("average", 0.25, 0.65), ("bad", 0, 0.25)))),
-                new UiNode(UiKind.LabeledItem) { Key = "yield", Label = "Yield" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "yield", Label = Tx.yield.Text }.With(
                     Bar("yieldBar", graft_data.Num("yield") / 10, N(graft_data.Num("yield")) + " / 10", ranges: Standard)),
                 // tg: Graft.tsx:81  the Instability row reads weed_chance (tg's own slip)
-                new UiNode(UiKind.LabeledItem) { Key = "instability", Label = "Instability" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "instability", Label = Tx.instability.Text }.With(
                     Bar("instabilityBar", weed_chance, N(weed_chance) + " / 100", 100, Ranges(("good", double.NegativeInfinity, 20), ("average", 20, 40), ("bad", 40, double.PositiveInfinity)))),
-                new UiNode(UiKind.LabeledItem) { Key = "production", Label = "Production", Text = N(graft_data.Num("production") * data.Num("cycle_seconds")) + " seconds" },
+                new UiNode(UiKind.LabeledItem) { Key = "production", Label = Tx.production.Text, Text = Loc.T(Tx.seconds, N(graft_data.Num("production") * data.Num("cycle_seconds"))) },
                 new UiNode(UiKind.LabeledItem)
                 {
                     Key = "weeds",
-                    Label = "Weeds",
-                    Text = weed_chance != 0 && weed_rate != 0 ? N(weed_chance) + "% chance to grow by " + N(weed_rate) : "No weed growth",
+                    Label = Tx.weeds.Text,
+                    Text = weed_chance != 0 && weed_rate != 0 ? Loc.T(Tx.chance_to_grow_by, N(weed_chance), N(weed_rate)) : Tx.no_weed_growth.Text,
                 }))));
     }
 
@@ -238,13 +239,13 @@ public static class PlantAnalyzer
             Icon = "scissors",
             Disabled = true,
             Color = "teal",
-            Tooltip = "Using secateurs on the plant will produce a graft containing the listed gene.",
-            Text = TraitInfo(seed_data.Str("graft_gene"), trait_db)?.Str("name") ?? "No graft gene",
+            Tooltip = Tx.using_secateurs_on_the_plant_will_produc.Text,
+            Text = TraitInfo(seed_data.Str("graft_gene"), trait_db)?.Str("name") ?? Tx.no_graft_gene.Text,
         }));
         if (mutatelist.Count > 0)
         {
             // tg: Seed.tsx:73
-            left.With(new UiNode(UiKind.StackItem) { Width = "100%" }.With(new UiNode(UiKind.Collapsible) { Key = "mutations", Title = "Mutations:", Color = "olive" }.With(
+            left.With(new UiNode(UiKind.StackItem) { Width = "100%" }.With(new UiNode(UiKind.Collapsible) { Key = "mutations", Title = Tx.mutations.Text, Color = "olive" }.With(
                 new UiNode(UiKind.Stack) { Vertical = true }.With(mutatelist.Select(mutation => new UiNode(UiKind.StackItem) { Width = "100%" }.With(new UiNode(UiKind.Button)
                 {
                     Key = "preview_" + mutation.AsStr(),
@@ -252,7 +253,7 @@ public static class PlantAnalyzer
                     Icon = "dna",
                     Disabled = true,
                     Color = "olive",
-                    Tooltip = "Once sufficiently unstable the plant may mutate into the listed plant.",
+                    Tooltip = Tx.once_sufficiently_unstable_the_plant_may.Text,
                     Text = mutation.AsStr(),
                 })).ToArray()))));
         }
@@ -261,38 +262,38 @@ public static class PlantAnalyzer
         if (tray_data != null)
         {
             // tg: Seed.tsx:105
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "health", Label = "Health" }.With(
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "health", Label = Tx.health.Text }.With(
                 Bar("healthBar", tray_data.Num("plant_health") / endurance, N(tray_data.Num("plant_health")) + " / " + N(endurance), ranges: Standard)));
         }
-        list.With(new UiNode(UiKind.LabeledItem) { Key = "endurance", Label = "Endurance", Tooltip = "The health pool of the plant that delays withering. Improves quality of resulting food & drinks." }.With(
+        list.With(new UiNode(UiKind.LabeledItem) { Key = "endurance", Label = Tx.endurance.Text, Tooltip = Tx.the_health_pool_of_the_plant_that.Text }.With(
             Bar("enduranceBar", endurance / 100, N(endurance) + " / 100", ranges: Standard)));
         if (tray_data != null)
         {
             // tg: Seed.tsx:135
-            var age = new UiNode(UiKind.LabeledItem) { Key = "age", Label = "Age" };
+            var age = new UiNode(UiKind.LabeledItem) { Key = "age", Label = Tx.age.Text };
             if (tray_data.Truthy("is_dead"))
-                age.With(new UiNode(UiKind.NoticeBox) { Key = "dead", Color = "red", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Icon = "skull" }, new UiNode(UiKind.Box) { Text = "Dead" }));
+                age.With(new UiNode(UiKind.NoticeBox) { Key = "dead", Color = "red", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Icon = "skull" }, new UiNode(UiKind.Box) { Text = Tx.dead.Text }));
             else
                 age.With(Bar("ageBar", tray_data.Num("plant_age"), N(tray_data.Num("plant_age") * cycle_seconds) + " / " + FormatPerSecond(lifespan, cycle_seconds, false), lifespan,
                     Ranges(("average", 0, maturation), ("good", maturation, lifespan), ("bad", lifespan, double.PositiveInfinity))));
             list.With(age);
         }
         list.With(
-            new UiNode(UiKind.LabeledItem) { Key = "maturation", Label = "Maturation", Tooltip = "The age at which the plant starts growing products.", Text = FormatPerSecond(maturation, cycle_seconds) },
-            new UiNode(UiKind.LabeledItem) { Key = "production", Label = "Production", Tooltip = "The time needed for a mature plant to (re)grow a product.", Text = FormatPerSecond(seed_data.Num("production"), cycle_seconds) },
-            new UiNode(UiKind.LabeledItem) { Key = "lifespan", Label = "Lifespan", Tooltip = "The age at which the plant starts withering. Improves quality of resulting food & drinks.", Text = FormatPerSecond(lifespan, cycle_seconds) },
-            new UiNode(UiKind.LabeledItem) { Key = "yield", Label = "Yield", Tooltip = "The number of products gathered in a single harvest." }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "maturation", Label = Tx.maturation.Text, Tooltip = Tx.the_age_at_which_the_plant_starts.Text, Text = FormatPerSecond(maturation, cycle_seconds) },
+            new UiNode(UiKind.LabeledItem) { Key = "production", Label = Tx.production.Text, Tooltip = Tx.the_time_needed_for_a_mature_plant.Text, Text = FormatPerSecond(seed_data.Num("production"), cycle_seconds) },
+            new UiNode(UiKind.LabeledItem) { Key = "lifespan", Label = Tx.lifespan.Text, Tooltip = Tx.the_age_at_which_the_plant_starts_2.Text, Text = FormatPerSecond(lifespan, cycle_seconds) },
+            new UiNode(UiKind.LabeledItem) { Key = "yield", Label = Tx.yield.Text, Tooltip = Tx.the_number_of_products_gathered_in_a.Text }.With(
                 Bar("yieldBar", seed_data.Num("yield") / 10, N(seed_data.Num("yield")) + " / 10", ranges: Standard)),
-            new UiNode(UiKind.LabeledItem) { Key = "potency", Label = "Potency", Tooltip = "Determines product mass, reagent volume and strength of effects." }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "potency", Label = Tx.potency.Text, Tooltip = Tx.determines_product_mass_reagent_volume_a.Text }.With(
                 Bar("potencyBar", seed_data.Num("potency") / 100, N(seed_data.Num("potency")) + " / 100", ranges: Standard)),
-            new UiNode(UiKind.LabeledItem) { Key = "instability", Label = "Instability", Tooltip = "The likelihood of the plant to randomize stats or mutate. Affects quality of resulting food & drinks." }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "instability", Label = Tx.instability.Text, Tooltip = Tx.the_likelihood_of_the_plant_to_randomize.Text }.With(
                 Bar("instabilityBar", seed_data.Num("instability"), N(seed_data.Num("instability")) + " / 100", 100, Ranges(("good", double.NegativeInfinity, 20), ("average", 20, 40), ("bad", 40, double.PositiveInfinity)))),
-            new UiNode(UiKind.LabeledItem) { Key = "weeds", Label = "Weeds", Text = N(seed_data.Num("weed_chance")) + "% chance to grow by " + N(seed_data.Num("weed_rate")) + " every " + N(cycle_seconds) + " seconds" });
+            new UiNode(UiKind.LabeledItem) { Key = "weeds", Label = Tx.weeds.Text, Text = Loc.T(Tx.chance_to_grow_by_every_seconds, N(seed_data.Num("weed_chance")), N(seed_data.Num("weed_rate")), N(cycle_seconds)) });
         foreach (UiValue label in seed_data.Arr("unique_labels"))
             list.With(new UiNode(UiKind.LabeledItem) { Key = "unique:" + label.Str("label"), Label = label.Str("label"), Text = label.Str("data") });
 
         // tg: Seed.tsx:240  <Collapsible title="Traits:" open color="brown">
-        var traits = new UiNode(UiKind.Collapsible) { Key = "traits", Title = "Traits:", Open = true, Color = "brown" }.With(
+        var traits = new UiNode(UiKind.Collapsible) { Key = "traits", Title = Tx.traits.Text, Open = true, Color = "brown" }.With(
             new UiNode(UiKind.Stack) { Vertical = true }.With(all_traits.Select(trait =>
             {
                 UiValue traitInfo = TraitInfo(trait, trait_db);
@@ -304,7 +305,7 @@ public static class PlantAnalyzer
                     Disabled = true,
                     Tooltip = traitInfo?.Str("description"),
                     Icon = traitInfo?.Str("icon"),
-                    Text = traitInfo?.Str("name") is { Length: > 0 } n ? n : "Unknown Trait",
+                    Text = traitInfo?.Str("name") is { Length: > 0 } n ? n : Tx.unknown_trait.Text,
                 });
             }).ToArray()));
         var right = new UiNode(UiKind.StackItem) { Width = "100%" }.With(list, traits);
@@ -331,16 +332,16 @@ public static class PlantAnalyzer
     private static UiNode SeedChems(UiValue seed_data)
     {
         IReadOnlyList<UiValue> reagents = seed_data.Arr("reagents");
-        var section = new UiNode(UiKind.Section) { Key = "seedChems", Title = CapitalizeFirst(seed_data.Str("name") + " Genes") };
+        var section = new UiNode(UiKind.Section) { Key = "seedChems", Title = CapitalizeFirst(Loc.T(Tx.genes, seed_data.Str("name"))) };
         if (reagents.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "green", TextAlign = "center", Text = "No reagent genes" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "green", TextAlign = "center", Text = Tx.no_reagent_genes.Text });
 
         double totalPercentage = reagents.Sum(r => r.Num("rate") * 100);
         double totalVolume = reagents.Sum(r => ExpectedReagentVolume(r, seed_data));
         var table = new UiNode(UiKind.Table) { Key = "genes" }.With(new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(
-            new UiNode(UiKind.TableCell) { Text = "Reagent" },
-            new UiNode(UiKind.TableCell) { Text = "Percentage" },
-            new UiNode(UiKind.TableCell) { Text = "Expected Volume", Underline = true, Tooltip = "Assuming the plant does not exceed its maximum capacity, this is what you can expect to obtain from consuming or grinding the product of the seed." }));
+            new UiNode(UiKind.TableCell) { Text = Tx.reagent.Text },
+            new UiNode(UiKind.TableCell) { Text = Tx.percentage.Text },
+            new UiNode(UiKind.TableCell) { Text = Tx.expected_volume.Text, Underline = true, Tooltip = Tx.assuming_the_plant_does_not_exceed_its.Text }));
         foreach (UiValue reagent in reagents)
         {
             table.With(new UiNode(UiKind.TableRow) { Key = "r:" + reagent.Str("name"), Candystripe = true }.With(
@@ -350,20 +351,20 @@ public static class PlantAnalyzer
         }
         var totalCell = new UiNode(UiKind.TableCell) { Text = N(totalPercentage) + "%" };
         if (totalPercentage > 100)
-            totalCell.With(new UiNode(UiKind.Button) { Key = "over", Icon = "exclamation-triangle", Disabled = true, Color = "transparent", Tooltip = "Exceeds 100% - each reagent will be proportionally reduced in the product." });
+            totalCell.With(new UiNode(UiKind.Button) { Key = "over", Icon = "exclamation-triangle", Disabled = true, Color = "transparent", Tooltip = Tx.exceeds_100_each_reagent_will_be_proport.Text });
         table.With(
-            new UiNode(UiKind.TableRow) { Key = "total", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = "Total" }, totalCell, new UiNode(UiKind.TableCell) { Text = "~" + N(totalVolume) + "u" }),
-            new UiNode(UiKind.TableRow) { Key = "cap", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = "Cap" }, new UiNode(UiKind.TableCell) { Text = "100%" },
+            new UiNode(UiKind.TableRow) { Key = "total", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = Tx.total.Text }, totalCell, new UiNode(UiKind.TableCell) { Text = "~" + N(totalVolume) + "u" }),
+            new UiNode(UiKind.TableRow) { Key = "cap", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = Tx.cap.Text }, new UiNode(UiKind.TableCell) { Text = "100%" },
                 new UiNode(UiKind.TableCell) { Text = "~" + N(seed_data.Num("volume_mod") * seed_data.Num("volume_units")) + "u" }));
         IReadOnlyList<UiValue> grind = seed_data.Arr("grind_results");
         if (grind.Count > 0)
-            table.With(new UiNode(UiKind.TableRow) { Key = "grind", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = "Grinds nutriments into:" }, new UiNode(UiKind.TableCell),
+            table.With(new UiNode(UiKind.TableRow) { Key = "grind", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = Tx.grinds_nutriments_into.Text }, new UiNode(UiKind.TableCell),
                 new UiNode(UiKind.TableCell) { Text = string.Join(", ", grind.Select(g => g.AsStr())) }));
         if (seed_data.Str("juice_name").Length > 0)
-            table.With(new UiNode(UiKind.TableRow) { Key = "juice", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = "Juices into:" }, new UiNode(UiKind.TableCell),
+            table.With(new UiNode(UiKind.TableRow) { Key = "juice", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = Tx.juices_into.Text }, new UiNode(UiKind.TableCell),
                 new UiNode(UiKind.TableCell) { Text = seed_data.Str("juice_name") }));
         if (seed_data.Str("distill_reagent").Length > 0)
-            table.With(new UiNode(UiKind.TableRow) { Key = "distill", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = "Distills into:" }, new UiNode(UiKind.TableCell),
+            table.With(new UiNode(UiKind.TableRow) { Key = "distill", Candystripe = true }.With(new UiNode(UiKind.TableCell) { Text = Tx.distills_into.Text }, new UiNode(UiKind.TableCell),
                 new UiNode(UiKind.TableCell) { Text = seed_data.Str("distill_reagent") }));
         return section.With(table);
     }
@@ -372,18 +373,18 @@ public static class PlantAnalyzer
     private static UiNode PlantChems(UiValue seed_data, UiValue plant_data)
     {
         IReadOnlyList<UiValue> reagents = plant_data.Arr("reagents");
-        var section = new UiNode(UiKind.Section) { Key = "plantChems", Title = CapitalizeFirst(seed_data.Str("name") + " Contents") };
+        var section = new UiNode(UiKind.Section) { Key = "plantChems", Title = CapitalizeFirst(Loc.T(Tx.contents, seed_data.Str("name"))) };
         if (reagents.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "green", TextAlign = "center", Text = "No reagent genes" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "green", TextAlign = "center", Text = Tx.no_reagent_genes.Text });
         var table = new UiNode(UiKind.Table) { Key = "contents" }.With(new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(
-            new UiNode(UiKind.TableCell) { Text = "Reagent" },
-            new UiNode(UiKind.TableCell) { Text = "Volume" }));
+            new UiNode(UiKind.TableCell) { Text = Tx.reagent.Text },
+            new UiNode(UiKind.TableCell) { Text = Tx.volume.Text }));
         foreach (UiValue reagent in reagents)
             table.With(new UiNode(UiKind.TableRow) { Key = "r:" + reagent.Str("name"), Candystripe = true }.With(
                 new UiNode(UiKind.TableCell) { Text = reagent.Str("name") },
                 new UiNode(UiKind.TableCell) { Text = N(reagent.Num("volume")) }));
         table.With(new UiNode(UiKind.TableRow) { Key = "total", Candystripe = true }.With(
-            new UiNode(UiKind.TableCell) { Text = "Total" },
+            new UiNode(UiKind.TableCell) { Text = Tx.total.Text },
             new UiNode(UiKind.TableCell) { Text = N(reagents.Sum(r => r.Num("volume"))) + "u" }));
         return section.With(table);
     }
@@ -399,13 +400,13 @@ public static class PlantAnalyzer
     private static string FormatPerSecond(double value, double cycle_seconds, bool simplify = true)
     {
         if (!simplify)
-            return N(value * cycle_seconds) + " second" + (value * cycle_seconds > 1 ? "s" : "");
+            return Loc.T(Tx.second, N(value * cycle_seconds), value * cycle_seconds > 1 ? "s" : "");
         double seconds = Math.Round(value * cycle_seconds, MidpointRounding.AwayFromZero);
         if (seconds < 60)
-            return N(seconds) + " second" + (seconds > 1 ? "s" : "");
+            return Loc.T(Tx.second, N(seconds), seconds > 1 ? "s" : "");
         double minutes = Math.Floor(seconds / 60);
         double remainingSeconds = seconds % 60;
-        return N(minutes) + " minute" + (minutes > 1 ? "s" : "") + (remainingSeconds > 0 ? ", " + N(remainingSeconds) + " second" + (remainingSeconds > 1 ? "s" : "") : "");
+        return Loc.T(Tx.minute, N(minutes), minutes > 1 ? "s" : "", remainingSeconds > 0 ? ", " + N(remainingSeconds) + " second" + (remainingSeconds > 1 ? "s" : "") : "");
     }
 
     // tg: PlantAnalyzer/Seed.tsx:522

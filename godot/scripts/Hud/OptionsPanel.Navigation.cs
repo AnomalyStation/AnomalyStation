@@ -2,6 +2,7 @@ using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Navigation;
 
 namespace Anomaly.Client.Hud;
 
@@ -74,7 +75,7 @@ public partial class OptionsPanel
             _settingsColumn.OffsetRight = -insets.Right;
         };
 
-        _showPreview = new Button { Text = I18n.T("Live preview →") };
+        _showPreview = new Button { Text = Tx.live_preview.Text };
         _showPreview.Pressed += () => SetPreviewOnly(true);
         _settingsColumn.AddChild(_showPreview);
         _settingsTabs = new TabContainer { TabsVisible = false, SizeFlagsVertical = SizeFlags.ExpandFill };
@@ -83,12 +84,12 @@ public partial class OptionsPanel
         _hudFooter = new HBoxContainer();
         var reset = new Button
         {
-            Text = I18n.T("Reset HUD"), SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            TooltipText = I18n.T("Restore layout, theme, action and inventory rows, shortcuts, key labels and chat visibility for both layouts. Keep map and version visibility, menus, hints, opacity and sizes."),
+            Text = Tx.reset_hud.Text, SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            TooltipText = Tx.restore_layout_theme_action_and_inventor.Text,
         };
         reset.Pressed += () => Apply(() => SettingsLayout.ResetHud(options));
         _hudFooter.AddChild(reset);
-        var sizes = new Button { Text = I18n.T("Adjust sizes →"), SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        var sizes = new Button { Text = Tx.adjust_sizes.Text, SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         sizes.Pressed += () => ShowSettingsPage("Sizes");
         _hudFooter.AddChild(sizes);
         _settingsColumn.AddChild(_hudFooter);
@@ -115,7 +116,7 @@ public partial class OptionsPanel
             nav.AddChild(button);
             _pageButtons.Add(title, button);
         }
-        _widePreview = new CheckButton { Text = I18n.T("Live preview") };
+        _widePreview = new CheckButton { Text = Tx.live_preview_2.Text };
         _widePreview.Toggled += shown =>
         {
             CancelKeyCapture();
@@ -131,7 +132,7 @@ public partial class OptionsPanel
         AddDivider();
         _previewColumn = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         _settingsBody.AddChild(_previewColumn);
-        _backToSettings = new Button { Text = I18n.T("← Back to settings") };
+        _backToSettings = new Button { Text = Tx.back_to_settings.Text };
         _backToSettings.Pressed += () => SetPreviewOnly(false);
         _previewColumn.AddChild(_backToSettings);
         // The preview fits its monitor to this space and scrolls its own samples separately.
@@ -236,8 +237,8 @@ public partial class OptionsPanel
         {
             CustomMinimumSize = new Vector2(SettingsLayout.GripWidth, 0),
             MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.Hsize,
-            FocusMode = FocusModeEnum.All, AccessibilityName = I18n.T("Resize live preview"),
-            TooltipText = I18n.T("Drag or use the arrow keys to resize. Double-click for equal widths."),
+            FocusMode = FocusModeEnum.All, AccessibilityName = Tx.resize_live_preview.Text,
+            TooltipText = Tx.drag_or_use_the_arrow_keys_to.Text,
         };
         _settingsBody.AddChild(_divider);
         _divider.GuiInput += DividerInput;

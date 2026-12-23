@@ -2,6 +2,7 @@ using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Sizes;
 
 namespace Anomaly.Client.Hud;
 
@@ -41,28 +42,28 @@ public partial class OptionsPanel
     // Accessibility's Fonts group: a font for each kind of interface text, grouped by where it shows (the Sizes page's refresh keeps them in step)
     private void AddFontRows(VBoxContainer page, PlayOptions options)
     {
-        VBoxContainer body = Group(page, "access.fonts", I18n.T("Fonts"), false);
+        VBoxContainer body = Group(page, "access.fonts", Tx.fonts.Text, false);
         (string Heading, (FontRole Role, string Label)[] Rows)[] sections =
         {
-            (I18n.T("HUD"), new[]
+            (Tx.hud.Text, new[]
             {
-                (FontRole.Hotbar, I18n.T("Hotbar and slot labels")), (FontRole.KeyCaps, I18n.T("Key caps")), (FontRole.ActionBar, I18n.T("Action bar")),
-                (FontRole.ThingsGrid, I18n.T("Things here")), (FontRole.Radial, I18n.T("Radial menus")), (FontRole.Screentips, I18n.T("Hover names")),
-                (FontRole.Tooltips, I18n.T("Tooltips")), (FontRole.Balloons, I18n.T("Balloon alerts")), (FontRole.ProgressBars, I18n.T("Progress bars")),
-                (FontRole.Minimap, I18n.T("Minimap labels")), (FontRole.HudText, I18n.T("HUD text (Stat Panel button, cursor mode hint)")),
+                (FontRole.Hotbar, Tx.hotbar_and_slot_labels.Text), (FontRole.KeyCaps, Tx.key_caps.Text), (FontRole.ActionBar, Tx.action_bar.Text),
+                (FontRole.ThingsGrid, Tx.things_here.Text), (FontRole.Radial, Tx.radial_menus.Text), (FontRole.Screentips, Tx.hover_names.Text),
+                (FontRole.Tooltips, Tx.tooltips.Text), (FontRole.Balloons, Tx.balloon_alerts.Text), (FontRole.ProgressBars, Tx.progress_bars.Text),
+                (FontRole.Minimap, Tx.minimap_labels.Text), (FontRole.HudText, Tx.hud_text_stat_panel_button_cursor_mode.Text),
             }),
-            (I18n.T("Chat"), new[] { (FontRole.ChatLog, I18n.T("Chat log")), (FontRole.ChatOverlay, I18n.T("Chat lines over the view")), (FontRole.ChatTabs, I18n.T("Chat tabs and buttons")) }),
-            (I18n.T("Guidebook"), new[] { (FontRole.GuidebookHeadings, I18n.T("Headings")), (FontRole.Guidebook, I18n.T("Text")) }),
-            (I18n.T("Esc menu"), new[] { (FontRole.EscHeadings, I18n.T("Headings and buttons")), (FontRole.EscText, I18n.T("Text")) }),
-            (I18n.T("Settings"), new[] { (FontRole.SettingsHeadings, I18n.T("Headings and tabs")), (FontRole.SettingsButtons, I18n.T("Buttons")), (FontRole.SettingsText, I18n.T("Text")) }),
-            (I18n.T("Game windows"), new[] { (FontRole.TguiTitles, I18n.T("Titles")), (FontRole.TguiText, I18n.T("Text")) }),
-            (I18n.T("HUD windows (Stat Panel, say bar, popups)"), new[] { (FontRole.HudWindowTitles, I18n.T("Titles")), (FontRole.HudWindowText, I18n.T("Text")) }),
-            (I18n.T("Character Preferences and Late Join"), new[] { (FontRole.LobbyTitles, I18n.T("Titles")), (FontRole.LobbyText, I18n.T("Text")) }),
+            (Tx.chat.Text, new[] { (FontRole.ChatLog, Tx.chat_log.Text), (FontRole.ChatOverlay, Tx.chat_lines_over_the_view.Text), (FontRole.ChatTabs, Tx.chat_tabs_and_buttons.Text) }),
+            (Tx.guidebook.Text, new[] { (FontRole.GuidebookHeadings, Tx.headings.Text), (FontRole.Guidebook, Tx.text.Text) }),
+            (Tx.esc_menu.Text, new[] { (FontRole.EscHeadings, Tx.headings_and_buttons.Text), (FontRole.EscText, Tx.text.Text) }),
+            (Tx.settings.Text, new[] { (FontRole.SettingsHeadings, Tx.headings_and_tabs.Text), (FontRole.SettingsButtons, Tx.buttons.Text), (FontRole.SettingsText, Tx.text.Text) }),
+            (Tx.game_windows.Text, new[] { (FontRole.TguiTitles, Tx.titles.Text), (FontRole.TguiText, Tx.text.Text) }),
+            (Tx.hud_windows_stat_panel_say_bar_popups.Text, new[] { (FontRole.HudWindowTitles, Tx.titles.Text), (FontRole.HudWindowText, Tx.text.Text) }),
+            (Tx.character_preferences_and_late_join.Text, new[] { (FontRole.LobbyTitles, Tx.titles.Text), (FontRole.LobbyText, Tx.text.Text) }),
         };
         _fontPicks.Clear();
         // presets set every row at once: Default (each row's default) or Plain (Verdana everywhere, without the pixel faces); Custom marks rows picked apart
         string[] presetFonts = { FontRoles.Default, FontRoles.Verdana };
-        Control presets = Choice(I18n.T("Preset"), new[] { (I18n.T("Default"), 0), (I18n.T("Plain"), 1), (I18n.T("Custom"), 2) }, PresetOf(options), v =>
+        Control presets = Choice(Tx.preset.Text, new[] { (Tx.@default.Text, 0), (Tx.plain.Text, 1), (Tx.custom.Text, 2) }, PresetOf(options), v =>
         {
             if (v >= presetFonts.Length)
                 return;
@@ -72,7 +73,7 @@ public partial class OptionsPanel
             RefreshFontPicks(options);
         });
         _fontPreset = presets.GetChild<OptionButton>(1);
-        _fontPreset.TooltipText = I18n.T("Default: pixel fonts for HUD labels, tabs and titles, Verdana for chat and window text. Plain: Verdana for all text, no pixel fonts");
+        _fontPreset.TooltipText = Tx.default_pixel_fonts_for_hud_labels_tabs.Text;
         body.AddChild(presets);
         foreach ((string heading, (FontRole Role, string Label)[] rows) in sections)
         {
@@ -80,7 +81,7 @@ public partial class OptionsPanel
             foreach ((FontRole role, string label) in rows)
             {
                 // "Default" names the font it stands for, so the list shows what the row draws in now
-                var choices = FontRoles.Fonts.Select((name, i) => (name == FontRoles.Default ? I18n.T("Default") + " (" + FontRoles.DefaultOf(role) + ")" : name, i)).ToArray();
+                var choices = FontRoles.Fonts.Select((name, i) => (name == FontRoles.Default ? Tx.@default.Text + " (" + FontRoles.DefaultOf(role) + ")" : name, i)).ToArray();
                 Control row = Choice(label, choices, Array.IndexOf(FontRoles.Fonts, options.FontOf(role)), v =>
                 {
                     options.SetFont(role, FontRoles.Fonts[v]);
@@ -118,7 +119,7 @@ public partial class OptionsPanel
         {
             var header = new HBoxContainer();
             var value = new Label();
-            var reset = new Button { Text = "↺", TooltipText = I18n.T("Reset [] to 100%", title), CustomMinimumSize = new Vector2(30, 26) };
+            var reset = new Button { Text = "↺", TooltipText = Loc.T(Tx.reset_to_100, title), CustomMinimumSize = new Vector2(30, 26) };
             var caption = SizeNote(title);
             header.AddChild(caption);
             header.AddChild(value);
@@ -139,41 +140,41 @@ public partial class OptionsPanel
             {
                 int percent = read();
                 slider.SetValueNoSignal(percent);
-                value.Text = pixels == null ? $"{percent}%" : $"{percent}% · {pixels(measured)} px";
+                value.Text = pixels == null ? $"{percent}%" : Loc.T(Tx.px, percent, pixels(measured));
                 value.AddThemeColorOverride("font_color", fill.BgColor);
             });
             return caption;
         }
 
-        AddSlider(page, I18n.T("Overall size"), () => sizes.Overall, v => sizes.Overall = v, max: HudSizes.MaxOverall);
+        AddSlider(page, Tx.overall_size.Text, () => sizes.Overall, v => sizes.Overall = v, max: HudSizes.MaxOverall);
         var help = SizeNote("");
         page.AddChild(help);
-        AddSlider(page, I18n.T("Right-click list, wheel and Things here"), () => options.RadialScalePercent, v => options.RadialScalePercent = v, max: 200, min: 50);
-        AddSlider(page, I18n.T("Settings and menu text"), () => sizes.MenuText, v => sizes.MenuText = v, max: HudSizes.MaxMenu, min: HudSizes.MinMenu);
-        AddSlider(page, I18n.T("HUD labels"), () => sizes.HudLabels, v => sizes.HudLabels = v, max: HudSizes.MaxLabels);
-        var chat = AddSlider(page, I18n.T("Chat text"), () => sizes.Chat, v => sizes.Chat = v, p => p.Chat, HudSizes.MaxChat);
-        page.AddChild(BaseSlider("Windows and tooltips scale (Ctrl+=, Ctrl+-)", PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5,
+        AddSlider(page, Tx.right_click_list_wheel_and_things_here.Text, () => options.RadialScalePercent, v => options.RadialScalePercent = v, max: 200, min: 50);
+        AddSlider(page, Tx.settings_and_menu_text.Text, () => sizes.MenuText, v => sizes.MenuText = v, max: HudSizes.MaxMenu, min: HudSizes.MinMenu);
+        AddSlider(page, Tx.hud_labels.Text, () => sizes.HudLabels, v => sizes.HudLabels = v, max: HudSizes.MaxLabels);
+        var chat = AddSlider(page, Tx.chat_text.Text, () => sizes.Chat, v => sizes.Chat = v, p => p.Chat, HudSizes.MaxChat);
+        page.AddChild(BaseSlider(Tx.windows_and_tooltips_scale_ctrl_ctrl.Text, PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5,
             () => options.WindowScalePercent, v => options.WindowScalePercent = v, "%"));
 
-        var icons = Group(page, "sizes.icons", I18n.T("Icon presets"), true);
+        var icons = Group(page, "sizes.icons", Tx.icon_presets.Text, true);
         Action refreshIcons = AddIconPresets(icons, options, selection);
-        var fine = Group(page, "sizes.fine", I18n.T("Fine adjustments for actions, inventory and minimap"), false);
-        AddSlider(fine, I18n.T("Action buttons"), () => sizes.Actions, v => sizes.Actions = v, p => p.Actions);
-        AddSlider(fine, I18n.T("Hands and inventory"), () => sizes.Inventory, v => sizes.Inventory = v, p => p.Inventory);
-        AddSlider(fine, I18n.T("Minimap"), () => sizes.Minimap, v => sizes.Minimap = v, p => p.Minimap);
+        var fine = Group(page, "sizes.fine", Tx.fine_adjustments_for_actions_inventory_a.Text, false);
+        AddSlider(fine, Tx.action_buttons.Text, () => sizes.Actions, v => sizes.Actions = v, p => p.Actions);
+        AddSlider(fine, Tx.hands_and_inventory.Text, () => sizes.Inventory, v => sizes.Inventory = v, p => p.Inventory);
+        AddSlider(fine, Tx.minimap.Text, () => sizes.Minimap, v => sizes.Minimap = v, p => p.Minimap);
         AddLayoutSizes(page, options, fine);
         Action refreshChat = AddChatSizes(page, options);
         AddDetailSizes(page, options);
 
         page.AddChild(new HSeparator());
-        page.AddChild(SizeNote(I18n.T("Reset includes HUD and chat bases. It keeps your font choice, right-click slider and window scale.")));
+        page.AddChild(SizeNote(Tx.reset_includes_hud_and_chat_bases_it.Text));
         var footer = new HFlowContainer();
         var resetPage = new Button
         {
-            Text = I18n.T("Reset sizes"),
-            TooltipText = I18n.T("Restores overall size, menu text, HUD labels, chat text, fine percentages and icon presets. Also resets the four HUD bases and three chat text bases. Window scale and other advanced settings stay unchanged."),
+            Text = Tx.reset_sizes.Text,
+            TooltipText = Tx.restores_overall_size_menu_text_hud_labe.Text,
         };
-        var controls = new Button { Text = I18n.T("Inspect keys →") };
+        var controls = new Button { Text = Tx.inspect_keys.Text };
         resetPage.Pressed += () => EditSizes(() => selection.Reset(sizes));
         controls.Pressed += () => ShowSettingsPage("Controls");
         footer.AddChild(resetPage);
@@ -187,12 +188,12 @@ public partial class OptionsPanel
             refreshChat();
             HudSizeReadout measured = HudSizeReadout.For(options, _sizesPreviewHeight);
             chat.Text = ChatPlacement.UsesWindow(options.Hud)
-                ? I18n.T("Chat text · floating window (base []%)", options.ChatScalePercent)
-                : I18n.T("Chat text · docked log (base [])", options.Hud.ChatText);
+                ? Loc.T(Tx.chat_text_floating_window_base, options.ChatScalePercent)
+                : Loc.T(Tx.chat_text_docked_log_base, options.Hud.ChatText);
             foreach (var update in rows)
                 update(measured);
-            help.Text = I18n.T("Scale the whole interface together: the HUD, minimap, right-click list, chat and every window with its text. Pixels show base sizes at []p before icon presets and layout limits.", _sizesPreviewHeight)
-                + (!sizes.Calibrated ? " " + I18n.T("Percentages use your earlier sizes until you reset this page.") : "");
+            help.Text = Loc.T(Tx.scale_the_whole_interface_together_the_h, _sizesPreviewHeight)
+                + (!sizes.Calibrated ? " " + Tx.percentages_use_your_earlier_sizes_until.Text : "");
         };
         Changed += _refreshSizeRows;
         Changed += refreshIcons;
@@ -202,7 +203,7 @@ public partial class OptionsPanel
 
     private Action AddChatSizes(VBoxContainer parent, PlayOptions options)
     {
-        var page = Group(parent, "sizes.chat", I18n.T("Chat text sizes"), false, out var expand);
+        var page = Group(parent, "sizes.chat", Tx.chat_text_sizes.Text, false, out var expand);
         HudOptions hud = options.Hud;
         Label scale = HudNote("");
         page.AddChild(scale);
@@ -216,20 +217,20 @@ public partial class OptionsPanel
             refreshSizes += () =>
             {
                 int pixels = HudSizeReadout.ChatPixels(options, _sizesPreviewHeight, docked, window);
-                label.Text = I18n.T("[] · [] px (base [])", title, pixels, read() + unit);
+                label.Text = Loc.T(Tx.px_base, title, pixels, read() + unit);
             };
             return row;
         }
-        var first = AddSize(I18n.T("Docked log"), HudOptions.MinChatText, HudOptions.MaxChatText, 1,
+        var first = AddSize(Tx.docked_log.Text, HudOptions.MinChatText, HudOptions.MaxChatText, 1,
             () => hud.ChatText, v => hud.ChatText = v, "", docked: true);
-        _chatSizeLink = SizeLink(I18n.T("Chat text sizes →"), expand, first);
-        AddSize(I18n.T("Floating window"), PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5,
+        _chatSizeLink = SizeLink(Tx.chat_text_sizes_2.Text, expand, first);
+        AddSize(Tx.floating_window.Text, PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5,
             () => options.ChatScalePercent, v => options.ChatScalePercent = v, "%", window: true);
-        AddSize(I18n.T("Recent lines when closed"), PlayOptions.MinChatLinesScale, PlayOptions.MaxChatLinesScale, 5,
+        AddSize(Tx.recent_lines_when_closed.Text, PlayOptions.MinChatLinesScale, PlayOptions.MaxChatLinesScale, 5,
             () => options.ChatLinesScalePercent, v => options.ChatLinesScalePercent = v, "%");
         return () =>
         {
-            scale.Text = I18n.T("At []p with overall size []% and chat text []%.", _sizesPreviewHeight, options.Sizes.Overall, options.Sizes.Chat);
+            scale.Text = Loc.T(Tx.at_p_with_overall_size_and_chat, _sizesPreviewHeight, options.Sizes.Overall, options.Sizes.Chat);
             refreshSizes();
         };
     }
@@ -241,15 +242,15 @@ public partial class OptionsPanel
         var areaButtons = new Dictionary<string, Button>();
         var combine = new CheckBox
         {
-            Text = I18n.T("Combine areas"),
-            TooltipText = I18n.T("Click an area to add it or remove it from the current selection."),
+            Text = Tx.combine_areas.Text,
+            TooltipText = Tx.click_an_area_to_add_it_or.Text,
         };
         var summary = SizeNote("");
         var presets = new HFlowContainer();
         var buttons = new Dictionary<int, Button>();
-        var refine = new Button { Text = I18n.T("Groups and icons"), ToggleMode = true };
-        var clear = new Button { Text = I18n.T("Clear") };
-        var custom = new Button { Text = I18n.T("Custom"), ToggleMode = true, TooltipText = I18n.T("Return to your custom selection.") };
+        var refine = new Button { Text = Tx.groups_and_icons.Text, ToggleMode = true };
+        var clear = new Button { Text = Tx.clear.Text };
+        var custom = new Button { Text = Tx.custom.Text, ToggleMode = true, TooltipText = Tx.return_to_your_custom_selection.Text };
         var list = new VBoxContainer { Visible = false };
         var groups = HudSizes.Icons.GroupBy(icon => icon.Group).ToList();
         var groupChecks = new Dictionary<string, CheckBox>();
@@ -291,19 +292,19 @@ public partial class OptionsPanel
                 button.Disabled = total == 0;
                 button.SetPressedNoSignal(percent == value);
             }
-            string state = percent is int common ? buttons[common].Text : I18n.T("Mixed sizes");
-            summary.Text = total == 0 ? I18n.T("0 icons selected. Choose an area, group or icon.")
-                : selection.Label(options.Hud) + " · " + (total == 1 ? I18n.T("1 icon") : I18n.T("[] icons", total)) + " · " + state;
+            string state = percent is int common ? buttons[common].Text : Tx.mixed_sizes.Text;
+            summary.Text = total == 0 ? Tx.n0_icons_selected_choose_an_area_group.Text
+                : selection.Label(options.Hud) + " · " + (total == 1 ? Tx.n1_icon.Text : Loc.T(Tx.icons, total)) + " · " + state;
         }
 
-        page.AddChild(SizeNote(I18n.T("Choose an area, then a size. Hidden icons in that area are included.")));
+        page.AddChild(SizeNote(Tx.choose_an_area_then_a_size_hidden.Text));
         page.AddChild(areas);
-        Describe(areas, I18n.T("Apply icon preset to"), () => I18n.T("All icons, HUD areas, groups or individual icons"));
+        Describe(areas, Tx.apply_icon_preset_to.Text, () => Tx.all_icons_hud_areas_groups_or_individual.Text);
         foreach (string key in HudSizeSelection.Areas)
         {
             var button = new Button { ToggleMode = true, SizeFlagsHorizontal = SizeFlags.ExpandFill };
             var members = selection.Targets(key).ToHashSet();
-            button.TooltipText = key == HudSizeSelection.All ? I18n.T("Every HUD icon, including hidden icons.")
+            button.TooltipText = key == HudSizeSelection.All ? Tx.every_hud_icon_including_hidden_icons.Text
                 : string.Join("\n", HudSizes.Icons.Where(icon => members.Contains(icon.Id)).Select(icon => icon.Label));
             button.Pressed += () =>
             {
@@ -323,24 +324,24 @@ public partial class OptionsPanel
         page.AddChild(tools);
         page.AddChild(summary);
         page.AddChild(presets);
-        foreach ((int percent, string title) in new[] { (75, I18n.T("Compact")), (100, I18n.T("Standard")), (125, I18n.T("Large")) })
+        foreach ((int percent, string title) in new[] { (75, Tx.compact.Text), (100, Tx.standard.Text), (125, Tx.large.Text) })
         {
             var button = new Button
             {
-                Text = title, TooltipText = I18n.T("[]% of the base icon size", percent),
+                Text = title, TooltipText = Loc.T(Tx.of_the_base_icon_size, percent),
                 ToggleMode = true, SizeFlagsHorizontal = SizeFlags.ExpandFill,
             };
             button.Pressed += () => EditSizes(() => selection.Apply(sizes, percent));
             presets.AddChild(button);
             buttons.Add(percent, button);
         }
-        Describe(presets, I18n.T("Icon presets"), () => I18n.T("Compact 75% / Standard 100% / Large 125%"));
+        Describe(presets, Tx.icon_presets.Text, () => Tx.compact_75_standard_100_large_125.Text);
 
         // Use the page's own scroll so a narrow settings column can still reach every group.
         refine.Toggled += open => { list.Visible = open; Refresh(); };
         page.AddChild(refine);
         page.AddChild(list);
-        list.AddChild(SizeNote(I18n.T("Check groups or icons to adjust the selection. Clear first to start with none.")));
+        list.AddChild(SizeNote(Tx.check_groups_or_icons_to_adjust_the.Text));
         foreach (var group in groups)
         {
             list.AddChild(new HSeparator());
@@ -352,7 +353,7 @@ public partial class OptionsPanel
             groupCheck.Toggled += selected => { selection.Choose(group.Key, selected); Refresh(); };
             groupChecks.Add(group.Key, groupCheck);
             header.AddChild(groupCheck);
-            var only = new Button { Text = I18n.T("Only"), TooltipText = I18n.T("Select only []", group.Key) };
+            var only = new Button { Text = Tx.only.Text, TooltipText = Loc.T(Tx.select_only, group.Key) };
             only.Pressed += () => { selection.Scope = group.Key; Refresh(); };
             header.AddChild(only);
             list.AddChild(header);
@@ -375,7 +376,7 @@ public partial class OptionsPanel
                 checks.Add(icon.Id, check);
             }
         }
-        var done = new Button { Text = I18n.T("Back to icon presets") };
+        var done = new Button { Text = Tx.back_to_icon_presets.Text };
         done.Pressed += () => { refine.ButtonPressed = false; refine.GrabFocus(); };
         list.AddChild(done);
         return Refresh;

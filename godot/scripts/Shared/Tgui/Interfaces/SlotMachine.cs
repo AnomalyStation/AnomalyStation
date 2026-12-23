@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SlotMachine;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,14 +14,14 @@ public static class SlotMachine
     // tg: SlotMachine.tsx:162
     private static readonly string[] BannerTexts =
     {
-        "SPIN! SPIN!", "WARMED UP!", "HOT SLOTS", "SPIN & WIN!", "BELIEVE IT!", "ZERO 2 HERO!", "JUST ONE MORE", "SPIN OF FATE",
-        "BONUS TIME!", "BORN TO SPIN!", "NICE SPIN!", "NO SPIN NO WIN", "BET & FORGET", "HONK 4 LUCK", "DEBT 4 LIFE", "SPINGULARITY",
-        "SPIN CITY", "BURN & EARN", "JACKPOT SOON!", "WIN THE DAY!", "FORTUNE CALLS", "INSTANT GOLD!", "DREAM BIGGER!", "WINNERS ONLY!",
-        "SPIN IS LIFE", "BIG ONE SOON!", "LUCKY SPIN!", "CASH OUT? NO!",
+        Tx.spin_spin.Text, Tx.warmed_up.Text, Tx.hot_slots.Text, Tx.spin_win.Text, Tx.believe_it.Text, Tx.zero_2_hero.Text, Tx.just_one_more.Text, Tx.spin_of_fate.Text,
+        Tx.bonus_time.Text, Tx.born_to_spin.Text, Tx.nice_spin.Text, Tx.no_spin_no_win.Text, Tx.bet_forget.Text, Tx.honk_4_luck.Text, Tx.debt_4_life.Text, Tx.spingularity.Text,
+        Tx.spin_city.Text, Tx.burn_earn.Text, Tx.jackpot_soon.Text, Tx.win_the_day.Text, Tx.fortune_calls.Text, Tx.instant_gold.Text, Tx.dream_bigger.Text, Tx.winners_only.Text,
+        Tx.spin_is_life.Text, Tx.big_one_soon.Text, Tx.lucky_spin.Text, Tx.cash_out_no.Text,
     };
 
     // tg: SlotMachine.tsx:193
-    private static readonly string[] WinningTexts = { null, "FREE SPINS!", "PRIZE!", "BIG PRIZE!", "JACKPOT!!!" };
+    private static readonly string[] WinningTexts = { null, Tx.free_spins.Text, Tx.prize.Text, Tx.big_prize.Text, Tx.jackpot.Text };
 
     // tg: SlotMachine.tsx:153  getBannerPages: title, only a few credits, prize money, title, jackpot, stats
     private const int BannerPages = 6;
@@ -51,12 +52,12 @@ public static class SlotMachine
             reels.Children.Add(new UiNode(UiKind.StackItem) { Key = "reel:" + i }.With(IconStrip(c, i, data.Arr("symbols"), symbols, reelData[i].Arr("symbols"), spinning)));
 
         var jackpot = new UiNode(UiKind.Section) { Key = "jackpot", Fill = true, Align = "center" }.With(
-            new UiNode(UiKind.Box) { Key = "jackpot-label", TextAlign = "center", Color = "good", Bold = true, Text = "Jackpot:" });
+            new UiNode(UiKind.Box) { Key = "jackpot-label", TextAlign = "center", Color = "good", Bold = true, Text = Tx.jackpot_2.Text });
         if (jackpotSymbol != null)
             jackpot.Children.Add(SymbolBox("jackpot-symbol", jackpotSymbol));
         if (trapSymbol != null)
         {
-            jackpot.Children.Add(new UiNode(UiKind.Box) { Key = "trap-label", Color = "bad", Bold = true, Text = "Trap:" });
+            jackpot.Children.Add(new UiNode(UiKind.Box) { Key = "trap-label", Color = "bad", Bold = true, Text = Tx.trap.Text });
             jackpot.Children.Add(SymbolBox("trap-symbol", trapSymbol));
         }
 
@@ -68,13 +69,13 @@ public static class SlotMachine
                 new UiNode(UiKind.StackItem) { Key = "controls", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "controls-row", Align = "stretch" }.With(
                     new UiNode(UiKind.StackItem) { Key = "balance-item", Grow = 1 }.With(new UiNode(UiKind.Section)
                     {
-                        Key = "balance", Fill = true, Title = "Balance",
-                        Buttons = new UiNode(UiKind.Button) { Key = "refund", Text = "Refund", Disabled = balance <= 0, OnClick = () => c.Act("payout") },
-                    }.With(new UiNode(UiKind.Box) { Key = "balance-value", TextAlign = "center", FontSize = 2, Text = TguiFormat.FormatMoney(balance) + " cr" })),
+                        Key = "balance", Fill = true, Title = Tx.balance.Text,
+                        Buttons = new UiNode(UiKind.Button) { Key = "refund", Text = Tx.refund.Text, Disabled = balance <= 0, OnClick = () => c.Act("payout") },
+                    }.With(new UiNode(UiKind.Box) { Key = "balance-value", TextAlign = "center", FontSize = 2, Text = Loc.T(Tx.cr, TguiFormat.FormatMoney(balance)) })),
                     new UiNode(UiKind.StackItem) { Key = "spin-item", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "spin-section", Fill = true }.With(
                         new UiNode(UiKind.Button)
                         {
-                            Key = "spin", Fluid = true, TextAlign = "center", FontSize = 3, Color = "green", Text = "Spin!",
+                            Key = "spin", Fluid = true, TextAlign = "center", FontSize = 3, Color = "green", Text = Tx.spin.Text,
                             Disabled = spinning || balance < cost, OnClick = () => c.Act("spin"),
                         }))))));
     }
@@ -117,9 +118,9 @@ public static class SlotMachine
         {
             double balance = data.Num("balance");
             if (balance <= 0)
-                text = "INSERT COIN";
+                text = Tx.insert_coin.Text;
             else if (balance <= 5)
-                text = "ONE LAST SPIN";
+                text = Tx.one_last_spin.Text;
             else
             {
                 // useRef(pickRandom(BANNER_TEXTS)): picked once for the window
@@ -148,12 +149,12 @@ public static class SlotMachine
         if (variant == 1)
         {
             return new UiNode(UiKind.Box) { Key = "few-creds", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "line1", Text = "For only " + TguiFormat.JsNumber(cost) + " credit" + PluralS(cost) + "!", Bold = true },
-                new UiNode(UiKind.Box) { Key = "line2", FontSize = "12px", Text = "You can fix all your problems!" });
+                new UiNode(UiKind.Box) { Key = "line1", Text = Loc.T(Tx.for_only_credit, TguiFormat.JsNumber(cost), PluralS(cost)), Bold = true },
+                new UiNode(UiKind.Box) { Key = "line2", FontSize = "12px", Text = Tx.you_can_fix_all_your_problems.Text });
         }
         return new UiNode(UiKind.Box) { Key = "few-creds", TextAlign = "center" }.With(
-            new UiNode(UiKind.Box) { Key = "line1", Text = "Only " + TguiFormat.JsNumber(cost) + " credit" + PluralS(cost) + " for a chance" },
-            new UiNode(UiKind.Box) { Key = "line2", Text = "to win big!" });
+            new UiNode(UiKind.Box) { Key = "line1", Text = Loc.T(Tx.only_credit_for_a_chance, TguiFormat.JsNumber(cost), PluralS(cost)) },
+            new UiNode(UiKind.Box) { Key = "line2", Text = Tx.to_win_big.Text });
     }
 
     // tg: SlotMachine.tsx:287
@@ -161,8 +162,8 @@ public static class SlotMachine
     {
         double money = data.Num("money");
         return new UiNode(UiKind.Box) { Key = "prize-money", TextAlign = "center" }.With(
-            new UiNode(UiKind.Box) { Key = "line1", Text = "Available prize money:" },
-            new UiNode(UiKind.Box) { Key = "line2", Bold = true, Text = TguiFormat.JsNumber(money) + " credit" + PluralS(money) });
+            new UiNode(UiKind.Box) { Key = "line1", Text = Tx.available_prize_money.Text },
+            new UiNode(UiKind.Box) { Key = "line2", Bold = true, Text = Loc.T(Tx.credit, TguiFormat.JsNumber(money), PluralS(money)) });
     }
 
     // tg: SlotMachine.tsx:300
@@ -170,8 +171,8 @@ public static class SlotMachine
     {
         double total = data.Num("money") + data.Num("jackpot");
         return new UiNode(UiKind.Box) { Key = "jackpot-banner", TextAlign = "center" }.With(
-            new UiNode(UiKind.Box) { Key = "line1", Text = "Current jackpot:" },
-            new UiNode(UiKind.Box) { Key = "line2", Bold = true, Text = TguiFormat.JsNumber(total) + " credit" + PluralS(total) + "!" });
+            new UiNode(UiKind.Box) { Key = "line1", Text = Tx.current_jackpot.Text },
+            new UiNode(UiKind.Box) { Key = "line2", Bold = true, Text = Loc.T(Tx.credit_2, TguiFormat.JsNumber(total), PluralS(total)) });
     }
 
     // tg: SlotMachine.tsx:313
@@ -180,8 +181,8 @@ public static class SlotMachine
         double plays = data.Num("plays");
         double jackpots = data.Num("jackpots");
         return new UiNode(UiKind.Box) { Key = "stats", TextAlign = "center" }.With(
-            new UiNode(UiKind.Box) { Key = "line1", FontSize = "13px", Text = "So far people have spun " + TguiFormat.JsNumber(plays) + " time" + PluralS(plays) },
-            new UiNode(UiKind.Box) { Key = "line2", Text = "and won " + TguiFormat.JsNumber(jackpots) + " jackpot" + PluralS(jackpots) + "!" });
+            new UiNode(UiKind.Box) { Key = "line1", FontSize = "13px", Text = Loc.T(Tx.so_far_people_have_spun_time, TguiFormat.JsNumber(plays), PluralS(plays)) },
+            new UiNode(UiKind.Box) { Key = "line2", Text = Loc.T(Tx.and_won_jackpot, TguiFormat.JsNumber(jackpots), PluralS(jackpots)) });
     }
 
     // tg: SlotMachine.tsx:338  IconStrip: the reel's three visible symbols; while it spins they roll through random symbols, and it stops

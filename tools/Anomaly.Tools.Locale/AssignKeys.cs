@@ -21,7 +21,7 @@ public static class AssignKeys
         string english = Path.Combine(repo, "locale", "en");
         var classes = new Dictionary<string, string>(StringComparer.Ordinal);
         int files = 0, calls = 0, keys = 0, left = 0;
-        foreach (string file in Extract.SourceFiles(code))
+        foreach (string file in SourceFiles(code))
         {
             string text = File.ReadAllText(file);
             if (!text.Contains("I18n.T(", StringComparison.Ordinal)) continue;
@@ -51,7 +51,7 @@ public static class AssignKeys
                 if (!CSharpStrings.TryRead(text, ref end, out string template) || CSharpStrings.Peek(text, end) is not (',' or ')'))
                 {
                     left++;
-                    if (listLeft) Console.WriteLine($"no key: {Path.GetRelativePath(repo, file).Replace('\\', '/')}:{Extract.Line(text, at)}");
+                    if (listLeft) Console.WriteLine($"no key: {Path.GetRelativePath(repo, file).Replace('\\', '/')}:{Line(text, at)}");
                     continue;
                 }
                 string pattern = Ftl.Pattern(template, out string normal);
@@ -76,12 +76,7 @@ public static class AssignKeys
             var sb = new StringBuilder(text);
             for (int i = edits.Count - 1; i >= 0; i--)
                 sb.Remove(edits[i].Start, edits[i].End - edits[i].Start).Insert(edits[i].Start, edits[i].With);
-            string rewritten = WithAlias(sb.ToString(), className);
-            // the file keeps its byte order mark, or its lack of one
-            byte[] head = new byte[3];
-            using (FileStream stream = File.OpenRead(file)) stream.ReadExactly(head, 0, (int)Math.Min(3, stream.Length));
-            bool mark = head[0] == 0xEF && head[1] == 0xBB && head[2] == 0xBF;
-            File.WriteAllText(file, rewritten, new UTF8Encoding(mark));
+            WriteCode(file, WithAlias(sb.ToString(), TextsNamespace, className));
 
             if (added.Count > 0)
             {
@@ -96,6 +91,21 @@ public static class AssignKeys
         }
         Console.WriteLine($"{calls} calls in {files} files now name a key; {keys} new keys; {left} calls pass text made at run time and have no key" + (listLeft || left == 0 ? "" : " (--list names them)"));
         return 0;
+    }
+
+    static IEnumerable<string> SourceFiles(string folder) =>
+        Directory.EnumerateFiles(folder, "*.cs", SearchOption.AllDirectories)
+            .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar) && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar))
+            .OrderBy(f => f, StringComparer.Ordinal);
+
+    static int Line(string text, int at) => text.AsSpan(0, at).Count('\n') + 1;
+
+    /// <summary>Writes a code file back; it keeps its byte order mark, or its lack of one.</summary>
+    public static void WriteCode(string file, string text)
+    {
+        byte[] head = new byte[3];
+        using (FileStream stream = File.OpenRead(file)) stream.ReadExactly(head, 0, (int)Math.Min(3, stream.Length));
+        File.WriteAllText(file, text, new UTF8Encoding(head[0] == 0xEF && head[1] == 0xBB && head[2] == 0xBF));
     }
 
     /// <summary>The class of a group's keys: as the key generator names it (tools/Anomaly.Analyzers/TextKeysGenerator.cs).</summary>
@@ -158,7 +168,7 @@ public static class AssignKeys
         return char.IsAsciiDigit(slug[0]) ? "n" + slug : slug.ToString();
     }
 
-    static string Unique(string slug, HashSet<string> names, string className)
+    public static string Unique(string slug, HashSet<string> names, string className)
     {
         string name = slug;
         for (int n = 2; !Free(name); n++) name = slug + "-" + n;
@@ -177,9 +187,9 @@ public static class AssignKeys
     }
 
     // The file with "using Tx = <the group's class>;" after its using directives.
-    static string WithAlias(string text, string className)
+    public static string WithAlias(string text, string classes, string className)
     {
-        string directive = "using Tx = " + TextsNamespace + "." + className + ";";
+        string directive = "using Tx = " + classes + "." + className + ";";
         if (text.Contains("using Tx = ", StringComparison.Ordinal)) return text;
         string newline = text.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
         int space = LineStart(text, "namespace ");

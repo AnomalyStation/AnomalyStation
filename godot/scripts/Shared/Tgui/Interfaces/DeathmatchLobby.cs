@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DeathmatchLobby;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -11,7 +12,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 public static class DeathmatchLobby
 {
-    private static readonly string[] HostFunctions = { "Kick", "Transfer host", "Toggle observe" };
+    private static readonly string[] HostFunctions = { Tx.kick.Text, Tx.transfer_host.Text, Tx.toggle_observe.Text };
 
     // tg: DeathmatchLobby.tsx:62
     public static UiNode Render(TguiContext c)
@@ -25,14 +26,14 @@ public static class DeathmatchLobby
         bool isObserver = data.Arr("observers").Any(observer => observer.Str("key") == self);
 
         var buttons = new UiNode(UiKind.StackItem) { Key = "buttons" }.With(
-            new UiNode(UiKind.Button) { Key = "observe", Color = "caution", Text = isObserver ? "Join" : "Observe", OnClick = () => c.Act("observe") },
-            new UiNode(UiKind.Button) { Key = "leave", Color = "bad", Text = "Leave Game", OnClick = () => c.Act("leave_game") },
-            new UiNode(UiKind.Button) { Key = "start", Color = "good", Text = "Start Game", Disabled = !allReady, OnClick = () => c.Act("start_game") });
+            new UiNode(UiKind.Button) { Key = "observe", Color = "caution", Text = isObserver ? Tx.join.Text : Tx.observe.Text, OnClick = () => c.Act("observe") },
+            new UiNode(UiKind.Button) { Key = "leave", Color = "bad", Text = Tx.leave_game.Text, OnClick = () => c.Act("leave_game") },
+            new UiNode(UiKind.Button) { Key = "start", Color = "good", Text = Tx.start_game.Text, Disabled = !allReady, OnClick = () => c.Act("start_game") });
         UiNode force = admin
-            ? new UiNode(UiKind.Button) { Key = "force", Icon = "exclamation", Color = "caution", Text = "Force Start", OnClick = () => c.Act("admin", ("func", "Force start")) }
+            ? new UiNode(UiKind.Button) { Key = "force", Icon = "exclamation", Color = "caution", Text = Tx.force_start.Text, OnClick = () => c.Act("admin", ("func", "Force start")) }
             : null;
 
-        return c.Window(560, 480, "Deathmatch Lobby",
+        return c.Window(560, 480, Tx.deathmatch_lobby.Text,
             showMenu ? ModSelector(c) : null,
             new UiNode(UiKind.Stack) { Key = "lobby", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "main", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "main-row", Fill = true }.With(
@@ -67,14 +68,14 @@ public static class DeathmatchLobby
 
         var table = new UiNode(UiKind.Table) { Key = "players-table" }.With(new UiNode(UiKind.TableRow) { Key = "header", Bold = true }.With(
             new UiNode(UiKind.TableCell) { Key = "h-icon" },
-            new UiNode(UiKind.TableCell) { Key = "h-name", Text = "Name" },
-            new UiNode(UiKind.TableCell) { Key = "h-loadout", Text = "Loadout" },
+            new UiNode(UiKind.TableCell) { Key = "h-name", Text = Tx.name.Text },
+            new UiNode(UiKind.TableCell) { Key = "h-loadout", Text = Tx.loadout.Text },
             new UiNode(UiKind.TableCell) { Key = "h-ready", TextAlign = "center" }.With(new UiNode(UiKind.Icon)
             {
                 Key = "h-ready-icon",
                 Icon = allReady ? "check-circle" : "check",
                 Color = allReady ? "green" : null,
-                Tooltip = allReady ? "Press start!" : "Players are preparing",
+                Tooltip = allReady ? Tx.press_start.Text : Tx.players_are_preparing.Text,
             })));
 
         foreach (UiValue player in players)
@@ -85,9 +86,9 @@ public static class DeathmatchLobby
             bool canBoot = fullAccess && !isSelf;
             var marks = new UiNode(UiKind.TableCell) { Key = "marks:" + key, TextAlign = "center" };
             if (isHost)
-                marks.With(new UiNode(UiKind.Icon) { Key = "host-icon:" + key, Icon = "star", Color = "gold", Tooltip = "Host" });
+                marks.With(new UiNode(UiKind.Icon) { Key = "host-icon:" + key, Icon = "star", Color = "gold", Tooltip = Tx.host.Text });
             if (!host && isSelf)
-                marks.With(new UiNode(UiKind.Icon) { Key = "self-icon:" + key, Icon = "arrow-right", Color = "green", Tooltip = "You" });
+                marks.With(new UiNode(UiKind.Icon) { Key = "self-icon:" + key, Icon = "arrow-right", Color = "green", Tooltip = Tx.you.Text });
             UiNode ready = isSelf
                 ? new UiNode(UiKind.Button) { Key = "ready:" + key, Checkbox = player.Truthy("ready"), OnClick = () => c.Act("ready") }
                 : player.Truthy("ready") ? new UiNode(UiKind.Icon) { Key = "ready-icon:" + key, Icon = "check" } : null;
@@ -115,7 +116,7 @@ public static class DeathmatchLobby
             table.With(new UiNode(UiKind.TableRow) { Key = "observer:" + key }.With(
                 new UiNode(UiKind.TableCell) { Key = "o-icon:" + key }.With(new UiNode(UiKind.Icon) { Key = "o-icon-icon:" + key, Icon = isHost ? "star" : "eye", Tooltip = isHost ? "host" : null }),
                 new UiNode(UiKind.TableCell) { Key = "o-name:" + key }.With(canBoot ? HostMenu("o:" + key, key) : new UiNode(UiKind.Box) { Key = "o-name-box:" + key, Bold = true, Text = key }),
-                new UiNode(UiKind.TableCell) { Key = "o-state:" + key, Color = "label", Text = "Observing" }));
+                new UiNode(UiKind.TableCell) { Key = "o-state:" + key, Color = "label", Text = Tx.observing.Text }));
         }
 
         return new UiNode(UiKind.Section) { Key = "players-section", Fill = true, Scrollable = players.Count > 30 }.With(table);
@@ -134,17 +135,17 @@ public static class DeathmatchLobby
         {
             section.With(
                 new UiNode(UiKind.Divider) { Key = "d2" },
-                new UiNode(UiKind.Button) { Key = "mods", TextAlign = "center", Fluid = true, Text = "Toggle Modifiers", OnClick = () => c.Act("open_mod_menu") });
+                new UiNode(UiKind.Button) { Key = "mods", TextAlign = "center", Fluid = true, Text = Tx.toggle_modifiers.Text, OnClick = () => c.Act("open_mod_menu") });
         }
         section.With(
             new UiNode(UiKind.Divider) { Key = "d3" },
-            new UiNode(UiKind.NoticeBox) { Key = "loadout-title", Color = "info", TextAlign = "center", Text = "Loadout Description" },
+            new UiNode(UiKind.NoticeBox) { Key = "loadout-title", Color = "info", TextAlign = "center", Text = Tx.loadout_description.Text },
             new UiNode(UiKind.Box) { Key = "loadout-desc", TextAlign = "center", Text = data.Str("loadoutdesc") });
         if (data.Truthy("playing"))
         {
             section.With(
                 new UiNode(UiKind.Divider) { Key = "d4" },
-                new UiNode(UiKind.Box) { Key = "in-progress", TextAlign = "center", Text = "The game is currently in progress, or loading." });
+                new UiNode(UiKind.Box) { Key = "in-progress", TextAlign = "center", Text = Tx.the_game_is_currently_in_progress_or.Text });
         }
         return section;
     }
@@ -153,7 +154,7 @@ public static class DeathmatchLobby
     private static UiNode ModSelector(TguiContext c)
     {
         var modal = new UiNode(UiKind.Modal) { Key = "mod-menu" }.With(
-            new UiNode(UiKind.Button) { Key = "go-back", Fluid = true, Color = "bad", Text = "Go Back", OnClick = () => c.Act("exit_mod_menu") });
+            new UiNode(UiKind.Button) { Key = "go-back", Fluid = true, Color = "bad", Text = Tx.go_back.Text, OnClick = () => c.Act("exit_mod_menu") });
         foreach (UiValue mod in c.Data.Arr("modifiers"))
         {
             string modpath = mod.Str("modpath");
@@ -180,7 +181,7 @@ public static class DeathmatchLobby
         UiValue map = data.Get("map");
         string name = map?.Str("name") ?? "";
         if (!host && name.Length == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "no-map", TextAlign = "center", Text = "No map selected" };
+            return new UiNode(UiKind.NoticeBox) { Key = "no-map", TextAlign = "center", Text = Tx.no_map_selected.Text };
 
         UiNode chooser = !host
             ? new UiNode(UiKind.NoticeBox) { Key = "map-name", Color = "danger", Text = name }
@@ -200,9 +201,9 @@ public static class DeathmatchLobby
             new UiNode(UiKind.Box) { Key = "map-desc", Text = map.Str("desc") },
             new UiNode(UiKind.Divider) { Key = "map-divider2" },
             new UiNode(UiKind.LabeledList) { Key = "map-list" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "time", Label = "Max Play Time", Text = TguiFormat.JsNumber(map.Num("time") / 600) + "min" },
-                new UiNode(UiKind.LabeledItem) { Key = "min", Label = "Min Players", Text = TguiFormat.JsNumber(map.Num("min_players")) },
-                new UiNode(UiKind.LabeledItem) { Key = "max", Label = "Max Players", Text = TguiFormat.JsNumber(map.Num("max_players")) },
-                new UiNode(UiKind.LabeledItem) { Key = "current", Label = "Current Players", Text = TguiFormat.JsNumber(data.Arr("players").Count) }));
+                new UiNode(UiKind.LabeledItem) { Key = "time", Label = Tx.max_play_time.Text, Text = Loc.T(Tx.min, TguiFormat.JsNumber(map.Num("time") / 600)) },
+                new UiNode(UiKind.LabeledItem) { Key = "min", Label = Tx.min_players.Text, Text = TguiFormat.JsNumber(map.Num("min_players")) },
+                new UiNode(UiKind.LabeledItem) { Key = "max", Label = Tx.max_players.Text, Text = TguiFormat.JsNumber(map.Num("max_players")) },
+                new UiNode(UiKind.LabeledItem) { Key = "current", Label = Tx.current_players.Text, Text = TguiFormat.JsNumber(data.Arr("players").Count) }));
     }
 }

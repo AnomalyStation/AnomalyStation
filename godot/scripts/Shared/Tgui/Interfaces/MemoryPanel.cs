@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MemoryPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,22 +32,22 @@ public static class MemoryPanel
         return quality switch
         {
             STORY_VALUE_KEY => Quality("key", "transparent", null,
-                "This is a key memory. It contains important information you may want to double-check in the future."),
+                Tx.this_is_a_key_memory_it_contains.Text),
             STORY_VALUE_SHIT => Quality("poop", "transparent", null,
-                "This memory is not interesting at all! It does not make for good art and is unlikely to pass to future generations."),
+                Tx.this_memory_is_not_interesting_at_all.Text),
             STORY_VALUE_NONE => Quality("star", "transparent", null,
-                "This memory pretty bland. It would make for some pretty mediocre art and is not likely to pass to future generations."),
+                Tx.this_memory_pretty_bland_it_would_make.Text),
             STORY_VALUE_MEH => Quality("star", null, "linear-gradient(to right, #964B30, #D68B60, #B66B30, #D68B60, #964B30);",
-                "This memory is not super interesting. It could turn into an okay story but don't bet on it."),
+                Tx.this_memory_is_not_super_interesting_it.Text),
             STORY_VALUE_OKAY => Quality("star", null, "linear-gradient(to right, #636363, #a3a3a3, #6e6e6e, #a3a3a3, #636363)",
-                "This memory is pretty okay! Some good stories could be told from this and it might even come back in future generations."),
+                Tx.this_memory_is_pretty_okay_some_good.Text),
             STORY_VALUE_AMAZING => Quality("star", null, "linear-gradient(to right, #AA771C, #BCB68A, #B38728, #BCB68A, #AA771C)",
-                "This memory is great! You could tell a great story from it, and it would have a good chanced pass to future generations!"),
+                Tx.this_memory_is_great_you_could_tell.Text),
             STORY_VALUE_LEGENDARY => Quality("crown", null, "linear-gradient(to right, #56A5B3, #75D4E2, #56A5B3, #75D4E2, #56A5B3)",
-                "This memory is the stuff of legends! It would make for legendary art and is likely to pass to future generations."),
+                Tx.this_memory_is_the_stuff_of_legends.Text),
             // Default return / error
             _ => Quality("question", null, null,
-                "This memory has no valid quality assigned. We have no idea how good or bad it may be. This is a bug, and should be reported!"),
+                Tx.this_memory_has_no_valid_quality_assigne.Text),
         };
     }
 
@@ -70,18 +71,18 @@ public static class MemoryPanel
                         new UiNode(UiKind.Box) { Key = "name:" + i, Text = name }))));
         }
 
-        return c.Window(400, 500, "Memory Panel",
+        return c.Window(400, 500, Tx.memory_panel.Text,
             // tg: MemoryPanel.jsx:138  <Section maxHeight="32px" title="Memories" buttons={<Button icon="info" ... />} />
             new UiNode(UiKind.Section)
             {
                 Key = "header",
-                Title = "Memories",
+                Title = Tx.memories.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "info",
                     Color = "transparent",
                     Icon = "info",
-                    Tooltip = "These are your memories. You gain them from doing notable things and you can use them in art!",
+                    Tooltip = Tx.these_are_your_memories_you_gain_them.Text,
                 },
             },
             list);

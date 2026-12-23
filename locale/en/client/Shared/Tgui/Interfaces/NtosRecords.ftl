@@ -1,0 +1,13 @@
+nanotrasen-personnel-records-classified = NANOTRASEN PERSONNEL RECORDS (CLASSIFIED)
+filter-results = Filter results...
+rank = Rank: { $a1 }
+species = Species: { $a1 }
+gender = Gender: { $a1 }
+age = Age: { $a1 }
+fingerprint-hash = Fingerprint Hash: { $a1 }
+criminal-status = Criminal Status: { $a1 }
+deleted = DELETED
+bloodtype = Bloodtype: { $a1 }
+minor-disabilities = Minor Disabilities:
+major-disabilities = Major Disabilities:
+notes = Notes: { $a1 }

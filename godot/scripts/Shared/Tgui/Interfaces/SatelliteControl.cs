@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SatelliteControl;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -33,7 +34,7 @@ public static class SatelliteControl
         return new UiNode(UiKind.Section) { Key = "shield" }.With(
             new UiNode(UiKind.LabeledList).With(
                 // tg: SatelliteControl.tsx:48
-                new UiNode(UiKind.LabeledItem) { Label = "Coverage" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.coverage.Text }.With(
                     new UiNode(UiKind.ProgressBar)
                     {
                         Key = "coverage",
@@ -53,7 +54,7 @@ public static class SatelliteControl
     {
         IReadOnlyList<UiValue> satellites = c.Data.Arr("satellites");
 
-        return new UiNode(UiKind.Section) { Key = "satellites", Title = "Satellite Controls" }.With(
+        return new UiNode(UiKind.Section) { Key = "satellites", Title = Tx.satellite_controls.Text }.With(
             new UiNode(UiKind.Box).With(
                 // tg: SatelliteControl.tsx:71
                 satellites.Select(satellite =>

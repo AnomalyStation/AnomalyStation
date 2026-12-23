@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RaptorDex;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,7 +14,7 @@ public static class RaptorDex
     public static UiNode Render(TguiContext c)
     {
         c.WindowTheme = "hackerman";
-        return c.Window(770, 370, "Raptor Data", Content(c));
+        return c.Window(770, 370, Tx.raptor_data.Text, Content(c));
     }
 
     private static UiNode Modifier(string key, string label, double value, double max) => new UiNode(UiKind.LabeledItem) { Key = key, Label = label }.With(
@@ -33,17 +34,17 @@ public static class RaptorDex
     {
         UiValue data = c.Data;
         if (!data.Truthy("raptor_scan"))
-            return new UiNode(UiKind.Modal) { Key = "empty", TextAlign = "center", Text = "No scan data present." };
+            return new UiNode(UiKind.Modal) { Key = "empty", TextAlign = "center", Text = Tx.no_scan_data_present.Text };
 
         // JavaScript's Math.round: halves go up
         double speed = Math.Floor(10 / Math.Max(data.Num("raptor_speed"), 0.5) + 0.5);
         var stats = new UiNode(UiKind.LabeledList) { Key = "stats" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "health", Label = "Health", Text = TguiFormat.JsNumber(data.Num("raptor_health")) + " / " + TguiFormat.JsNumber(data.Num("raptor_max_health")) },
-            new UiNode(UiKind.LabeledItem) { Key = "attack", Label = "Attack", Text = TguiFormat.JsNumber(data.Num("raptor_attack")) },
-            new UiNode(UiKind.LabeledItem) { Key = "speed", Label = "Speed", Text = TguiFormat.JsNumber(speed) },
-            new UiNode(UiKind.LabeledItem) { Key = "gender", Label = "Gender", Text = CapitalizeFirst(data.Str("raptor_gender")) });
+            new UiNode(UiKind.LabeledItem) { Key = "health", Label = Tx.health.Text, Text = TguiFormat.JsNumber(data.Num("raptor_health")) + " / " + TguiFormat.JsNumber(data.Num("raptor_max_health")) },
+            new UiNode(UiKind.LabeledItem) { Key = "attack", Label = Tx.attack.Text, Text = TguiFormat.JsNumber(data.Num("raptor_attack")) },
+            new UiNode(UiKind.LabeledItem) { Key = "speed", Label = Tx.speed.Text, Text = TguiFormat.JsNumber(speed) },
+            new UiNode(UiKind.LabeledItem) { Key = "gender", Label = Tx.gender.Text, Text = CapitalizeFirst(data.Str("raptor_gender")) });
         if (data.Truthy("can_grow"))
-            stats.With(new UiNode(UiKind.LabeledItem) { Key = "growth", Label = "Growth" }.With(
+            stats.With(new UiNode(UiKind.LabeledItem) { Key = "growth", Label = Tx.growth.Text }.With(
                 new UiNode(UiKind.ProgressBar) { Key = "growth", Value = data.Num("raptor_growth"), MaxValue = 100 }));
 
         // tg draws the happiness overlay's row of four hearts as one 72 px picture; here the hearts stand in a row, each
@@ -63,19 +64,19 @@ public static class RaptorDex
             new UiNode(UiKind.StackItem) { Key = "left", Width = "33%" }.With(
                 new UiNode(UiKind.Section) { Key = "picture", TextAlign = "center", Title = TguiFormat.CapitalizeAll(data.Str("raptor_color")) }.With(
                     new UiNode(UiKind.Box) { Key = "raptor", DmIcon = data.Str("raptor_icon"), DmIconState = data.Str("raptor_icon_state"), Width = "224px", Height = "128px" }),
-                new UiNode(UiKind.Section) { Key = "description", Fill = true, Title = "Description" }.With(
+                new UiNode(UiKind.Section) { Key = "description", Fill = true, Title = Tx.description.Text }.With(
                     new UiNode(UiKind.Box) { Key = "text", Wrap = true, Text = data.Str("raptor_description") })),
             new UiNode(UiKind.StackItem) { Key = "middle", Width = "33%", TextAlign = "center" }.With(
-                new UiNode(UiKind.Section) { Key = "stats", Title = "Stats" }.With(stats),
-                new UiNode(UiKind.Section) { Key = "inherit", Title = "Inherit Modifiers" }.With(
+                new UiNode(UiKind.Section) { Key = "stats", Title = Tx.stats.Text }.With(stats),
+                new UiNode(UiKind.Section) { Key = "inherit", Title = Tx.inherit_modifiers.Text }.With(
                     new UiNode(UiKind.LabeledList) { Key = "modifiers" }.With(
-                        Modifier("health", "Health", data.Num("inherited_health"), data.Num("inherited_health_max")),
-                        Modifier("attack", "Attack", data.Num("inherited_attack"), data.Num("inherited_attack_max")),
-                        Modifier("speed", "Speed", data.Num("inherited_speed"), data.Num("inherited_speed_max")),
-                        Modifier("ability", "Capability", data.Num("inherited_ability"), data.Num("inherited_ability_max")),
-                        Modifier("growthSpeed", "Growth Speed", data.Num("inherited_growth"), data.Num("inherited_growth_max"))))),
+                        Modifier("health", Tx.health.Text, data.Num("inherited_health"), data.Num("inherited_health_max")),
+                        Modifier("attack", Tx.attack.Text, data.Num("inherited_attack"), data.Num("inherited_attack_max")),
+                        Modifier("speed", Tx.speed.Text, data.Num("inherited_speed"), data.Num("inherited_speed_max")),
+                        Modifier("ability", Tx.capability.Text, data.Num("inherited_ability"), data.Num("inherited_ability_max")),
+                        Modifier("growthSpeed", Tx.growth_speed.Text, data.Num("inherited_growth"), data.Num("inherited_growth_max"))))),
             new UiNode(UiKind.StackItem) { Key = "right", Width = "33%" }.With(
-                new UiNode(UiKind.Section) { Key = "bond", TextAlign = "center", Title = "Friendship bond" }.With(hearts),
-                new UiNode(UiKind.Section) { Key = "traits", TextAlign = "center", Title = "Inherited Traits" }.With(traits)));
+                new UiNode(UiKind.Section) { Key = "bond", TextAlign = "center", Title = Tx.friendship_bond.Text }.With(hearts),
+                new UiNode(UiKind.Section) { Key = "traits", TextAlign = "center", Title = Tx.inherited_traits.Text }.With(traits)));
     }
 }

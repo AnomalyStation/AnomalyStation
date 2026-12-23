@@ -1,0 +1,12 @@
+status = Status
+online = Online
+offline = Offline
+intake-regulator = Intake Regulator
+turbine-integrity = Turbine Integrity
+turbine-speed = Turbine Speed
+rpm = { $a1 } RPM
+max-turbine-speed = Max Turbine Speed
+input-temperature = Input Temperature
+max-temperature = Max Temperature
+generated-power = Generated Power
+parts-not-connected-close-all-mantainenc = Parts not connected, close all mantainence panels/use a multitool on the rotor before trying again

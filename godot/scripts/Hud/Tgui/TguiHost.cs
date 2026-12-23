@@ -5,6 +5,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_Tgui_TguiHost;
 
 namespace Anomaly.Client.Hud.Tgui;
 
@@ -333,7 +334,7 @@ public partial class TguiHost : Control
         if (InMenuStyle(window))
             frame.Title.AddThemeFontSizeOverride("font_size", 18);
         row.AddChild(frame.Title);
-        var close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
+        var close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = Tx.close.Text };
         close.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         close.AddThemeColorOverride("font_hover_color", TguiTheme.Hex("#ff6060"));
         TguiRender.BareCloseButton(close);

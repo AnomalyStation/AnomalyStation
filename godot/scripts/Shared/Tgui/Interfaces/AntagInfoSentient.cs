@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoSentient;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class AntagInfoSentient
                 ? " You are grateful to be self aware and owe " + enslaved_to + " a great debt. Serve " + enslaved_to + ", and assist " + p_them + " in completing " + p_their + " goals at any cost."
                 : "")
             + (holographic
-                ? " You also become depressingly aware that you are not a real creature, but instead a holoform. Your existence is limited to the parameters of the holodeck."
+                ? Tx.you_also_become_depressingly_aware_that.Text
                 : "");
         // tg: AntagInfoSentient.jsx:10  <Window width={400} height={400} theme="neutral"><Section fill><Stack vertical fill textAlign="center">
         c.WindowTheme = "neutral";
@@ -29,7 +30,7 @@ public static class AntagInfoSentient
             new UiNode(UiKind.Section) { Key = "info", Fill = true }.With(
                 new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true, TextAlign = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "title" }.With(
-                        new UiNode(UiKind.Box) { FontSize = "20px", Text = "You are a sentient creature!" }),
+                        new UiNode(UiKind.Box) { FontSize = "20px", Text = Tx.you_are_a_sentient_creature.Text }),
                     new UiNode(UiKind.StackItem) { Key = "quote" }.With(
                         new UiNode(UiKind.Box) { Text = quote }))));
     }

@@ -1,0 +1,17 @@
+creator-ckey = creator ckey
+creator-name = creator name
+creation-date = creation date
+creation-round-id = creation round id
+patron-ckey = patron ckey
+patron-name = patron name
+credit-value = credit value
+painting-admin-panel = Painting Admin Panel
+painting-information = Painting Information
+close = Close
+actions = Actions
+delete = Delete
+reset-patronage = Reset Patronage
+title = Title
+author = Author
+preview = Preview
+edit = Edit

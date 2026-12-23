@@ -1,0 +1,9 @@
+target = Target
+no-target-set = No Target Set
+fire = FIRE
+bluespace-artillery-is-currently-locked = Bluespace artillery is currently locked.
+awaiting-authorization-via-keycard-reade = Awaiting authorization via keycard reader from at minimum two station heads.
+maintenance = Maintenance
+confirm-position = Confirm Position
+cancel = Cancel
+begin-deployment = Begin Deployment

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AnomalyRefinery;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,7 +15,7 @@ public static class AnomalyRefinery
     private const string TabKey = "exploderTab";
 
     // tg: AnomalyRefinery.jsx:15
-    public static UiNode Render(TguiContext c) => c.Window(550, 350, "Anomaly Refinery", AnomalyRefineryContent(c));
+    public static UiNode Render(TguiContext c) => c.Window(550, 350, Tx.anomaly_refinery.Text, AnomalyRefineryContent(c));
 
     // tg: AnomalyRefinery.jsx:25
     private static UiNode AnomalyRefineryContent(TguiContext c)
@@ -35,20 +36,20 @@ public static class AnomalyRefinery
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                     new UiNode(UiKind.Button)
                     {
-                        Key = "eject_core", Fluid = true, TextAlign = "center", Icon = "eject", Text = "Eject Core", Disabled = !core || active,
+                        Key = "eject_core", Fluid = true, TextAlign = "center", Icon = "eject", Text = Tx.eject_core.Text, Disabled = !core || active,
                         OnClick = () => c.Act("eject_core"),
                     }),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "tab", Fluid = true, TextAlign = "center", Icon = currentTab == 1 ? "server" : "compress-arrows-alt",
-                        Text = currentTab == 1 ? "Run Simulations" : "Implosion Control",
+                        Text = currentTab == 1 ? Tx.run_simulations.Text : Tx.implosion_control.Text,
                         OnClick = () => c.SetState(TabKey, currentTab == 1 ? 2 : 1),
                     }),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                     new UiNode(UiKind.Button)
                     {
-                        Key = "eject_bomb", Fluid = true, TextAlign = "center", Icon = "eject", Text = "Eject Bomb", Disabled = !valvePresent || active,
+                        Key = "eject_bomb", Fluid = true, TextAlign = "center", Icon = "eject", Text = Tx.eject_bomb.Text, Disabled = !valvePresent || active,
                         OnClick = () => c.Act("eject_bomb"),
                     }))));
         return stack;
@@ -71,41 +72,41 @@ public static class AnomalyRefinery
 
         var coreSection = new UiNode(UiKind.Section)
         {
-            Key = "core", Fill = true, ModalHost = true, Title = "Inserted Core",
+            Key = "core", Fill = true, ModalHost = true, Title = Tx.inserted_core.Text,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "start_implosion", Icon = "compress-arrows-alt", Background = "red", Text = "Implode Core",
+                Key = "start_implosion", Icon = "compress-arrows-alt", Background = "red", Text = Tx.implode_core.Text,
                 Disabled = active || !valveReady || !core, OnClick = () => c.Act("start_implosion"),
             },
         };
         if (!core)
-            coreSection.With(new UiNode(UiKind.Modal) { Key = "no-core", TextAlign = "center", Text = "No Core Inserted!" });
+            coreSection.With(new UiNode(UiKind.Modal) { Key = "no-core", TextAlign = "center", Text = Tx.no_core_inserted.Text });
         coreSection.With(new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Name" }.With(new UiNode(UiKind.Box) { Text = core ? data.Str("core") : "-" }),
-            new UiNode(UiKind.LabeledItem) { Key = "radius", Label = "Required Radius" }.With(
-                new UiNode(UiKind.Box) { Text = requiredRadius != 0 ? TguiFormat.ToFixed(requiredRadius) + " tiles" : "Implosion not possible." })));
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.name.Text }.With(new UiNode(UiKind.Box) { Text = core ? data.Str("core") : "-" }),
+            new UiNode(UiKind.LabeledItem) { Key = "radius", Label = Tx.required_radius.Text }.With(
+                new UiNode(UiKind.Box) { Text = requiredRadius != 0 ? Loc.T(Tx.tiles, TguiFormat.ToFixed(requiredRadius)) : Tx.implosion_not_possible.Text })));
 
         var bombSection = new UiNode(UiKind.Section)
         {
-            Key = "bomb", Fill = true, ModalHost = true, Title = "Inserted Bomb",
+            Key = "bomb", Fill = true, ModalHost = true, Title = Tx.inserted_bomb.Text,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "swap", Icon = "exchange-alt", Text = "Swap Merging Order", Disabled = !valveReady, OnClick = () => c.Act("swap"),
+                Key = "swap", Icon = "exchange-alt", Text = Tx.swap_merging_order.Text, Disabled = !valveReady, OnClick = () => c.Act("swap"),
             },
         };
         if (!valvePresent)
-            bombSection.With(new UiNode(UiKind.Modal) { Key = "no-bomb", TextAlign = "center", Text = "No Bomb Inserted!" });
+            bombSection.With(new UiNode(UiKind.Modal) { Key = "no-bomb", TextAlign = "center", Text = Tx.no_bomb_inserted.Text });
         // tg's giver column shows the target tank's moles, and its target column checks the giver's moles for the pressure (kept)
         bombSection.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
             new UiNode(UiKind.StackItem) { Key = "giver", Grow = 1, TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "giver-name", Height = "2em", Width = "100%", Bold = true, Text = "Giver Tank (" + (giver.Truthy("name") ? giver.Str("name") : "Not Available") + ")" },
-                new UiNode(UiKind.Box) { Key = "giver-moles", Height = "2em", Width = "100%", Text = (giver.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("total_moles"), 2) : "-") + " moles at " + (giver.Truthy("total_moles") ? TguiFormat.ToFixed(giver.Num("temperature"), 2) : "-") + " Kelvin" },
-                new UiNode(UiKind.Box) { Key = "giver-pressure", Height = "2em", Width = "100%", Text = (giver.Truthy("total_moles") ? TguiFormat.ToFixed(giver.Num("pressure"), 2) : "-") + " kPa" }),
+                new UiNode(UiKind.Box) { Key = "giver-name", Height = "2em", Width = "100%", Bold = true, Text = Loc.T(Tx.giver_tank, giver.Truthy("name") ? giver.Str("name") : Tx.not_available.Text) },
+                new UiNode(UiKind.Box) { Key = "giver-moles", Height = "2em", Width = "100%", Text = Loc.T(Tx.moles_at_kelvin, giver.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("total_moles"), 2) : "-", giver.Truthy("total_moles") ? TguiFormat.ToFixed(giver.Num("temperature"), 2) : "-") },
+                new UiNode(UiKind.Box) { Key = "giver-pressure", Height = "2em", Width = "100%", Text = Loc.T(Tx.kpa, giver.Truthy("total_moles") ? TguiFormat.ToFixed(giver.Num("pressure"), 2) : "-") }),
             new UiNode(UiKind.StackItem) { Key = "arrow" }.With(new UiNode(UiKind.Icon) { Key = "arrow-right", Icon = "arrow-right", Size = 2 }),
             new UiNode(UiKind.StackItem) { Key = "target", Grow = 1, TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "target-name", Height = "2em", Width = "100%", Bold = true, Text = "Target Tank (" + (target.Truthy("name") ? target.Str("name") : "Not Available") + ")" },
-                new UiNode(UiKind.Box) { Key = "target-moles", Height = "2em", Width = "100%", Text = (target.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("total_moles"), 2) : "-") + " moles at " + (target.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("temperature"), 2) : "-") + " Kelvin" },
-                new UiNode(UiKind.Box) { Key = "target-pressure", Height = "2em", Width = "100%", Text = (giver.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("pressure"), 2) : "-") + " kPa" })));
+                new UiNode(UiKind.Box) { Key = "target-name", Height = "2em", Width = "100%", Bold = true, Text = Loc.T(Tx.target_tank, target.Truthy("name") ? target.Str("name") : Tx.not_available.Text) },
+                new UiNode(UiKind.Box) { Key = "target-moles", Height = "2em", Width = "100%", Text = Loc.T(Tx.moles_at_kelvin, target.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("total_moles"), 2) : "-", target.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("temperature"), 2) : "-") },
+                new UiNode(UiKind.Box) { Key = "target-pressure", Height = "2em", Width = "100%", Text = Loc.T(Tx.kpa, giver.Truthy("total_moles") ? TguiFormat.ToFixed(target.Num("pressure"), 2) : "-") })));
 
         return new[]
         {
@@ -128,14 +129,14 @@ public static class AnomalyRefinery
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "react", Icon = "vial", TextAlign = "center",
-                Tooltip = reactionIncrement == 0 ? "Valve status: Closed" : "Valve status: Open. Current reaction count:" + TguiFormat.ToFixed(reactionIncrement),
-                Text = reactionIncrement == 0 ? "Open Valve" : "React",
+                Tooltip = reactionIncrement == 0 ? Tx.valve_status_closed.Text : Loc.T(Tx.valve_status_open_current_reaction_count, TguiFormat.ToFixed(reactionIncrement)),
+                Text = reactionIncrement == 0 ? Tx.open_valve.Text : Tx.react.Text,
                 Disabled = !Gas(gasList, 0).Truthy("total_moles") || !Gas(gasList, 1).Truthy("total_moles"),
                 OnClick = () => c.Act("react"),
             },
         };
         if (!combined.Truthy("total_moles"))
-            mixSection.With(new UiNode(UiKind.Modal) { Key = "no-gas", TextAlign = "center", Text = "No Gas Present" });
+            mixSection.With(new UiNode(UiKind.Modal) { Key = "no-gas", TextAlign = "center", Text = Tx.no_gas_present.Text });
         mixSection.With(GasmixParser.Render(combined, null, null));
 
         var tanks = new UiNode(UiKind.Stack) { Fill = true };
@@ -145,10 +146,10 @@ public static class AnomalyRefinery
             var section = new UiNode(UiKind.Section)
             {
                 Key = "tank" + i, Fill = true, Scrollable = true, ModalHost = true,
-                Title = individualGasmix.Truthy("name") ? individualGasmix.Str("name") : "Not Available",
+                Title = individualGasmix.Truthy("name") ? individualGasmix.Str("name") : Tx.not_available.Text,
             };
             if (!individualGasmix.Truthy("total_moles"))
-                section.With(new UiNode(UiKind.Modal) { Key = "no-gas", TextAlign = "center", Text = "No Gas Present" });
+                section.With(new UiNode(UiKind.Modal) { Key = "no-gas", TextAlign = "center", Text = Tx.no_gas_present.Text });
             section.With(GasmixParser.Render(individualGasmix, null, null));
             tanks.With(new UiNode(UiKind.StackItem) { Key = "tank-item" + i, Grow = 1 }.With(section));
         }

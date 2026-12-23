@@ -1,0 +1,16 @@
+no-disk-inserted = No Disk Inserted
+eject-disk = Eject Disk
+no-records = No Records
+no-record-selected = No Record Selected
+no-information-available = No information available
+delete = Delete
+save = Save
+save-the-record-selected-to-an-inserted = Save the record selected to an inserted data disk.
+timestamp = Timestamp
+coordinates = Coordinates
+displacement = Displacement
+seconds = { $a1 } seconds
+epicenter-radius = Epicenter Radius
+outer-radius = Outer Radius
+shockwave-radius = Shockwave Radius
+possible-cause-s = Possible Cause(s)

@@ -1,0 +1,10 @@
+fish = Fish
+pet = Pet
+rename = Rename
+props = Props
+temperature = Temperature
+fluid = Fluid
+settings = Settings
+aquarium-mode = Aquarium Mode
+feeding-interval = Feeding Interval
+locked = LOCKED

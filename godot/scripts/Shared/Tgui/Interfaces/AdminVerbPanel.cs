@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AdminVerbPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -99,10 +100,10 @@ public static class AdminVerbPanel
                 {
                     Key = key, Fluid = true, TextValue = value as string ?? "", Tooltip = (type & ArgTypepath) != 0 ? "/datum/..." : name, OnInput = v => SetArg(name, v),
                 });
-            return Row(key, name, new UiNode(UiKind.Box) { Color = "label", Text = (type & ArgSound) != 0 ? "Sound input not yet supported" : "Unknown arg type" });
+            return Row(key, name, new UiNode(UiKind.Box) { Color = "label", Text = (type & ArgSound) != 0 ? Tx.sound_input_not_yet_supported.Text : Tx.unknown_arg_type.Text });
         }
 
-        UiNode categoryColumn = new UiNode(UiKind.Section) { Key = "categories", Title = "Categories", Fill = true, Scrollable = true }.With(
+        UiNode categoryColumn = new UiNode(UiKind.Section) { Key = "categories", Title = Tx.categories.Text, Fill = true, Scrollable = true }.With(
             shownCategories.Select(cat => new UiNode(UiKind.Button)
             {
                 Key = "cat:" + cat, Text = cat, Fluid = true, TextAlign = "left", Color = cat == activeCategory ? "good" : "transparent", OnClick = () => SelectCategory(cat),
@@ -111,7 +112,7 @@ public static class AdminVerbPanel
         UiNode verbColumn = new UiNode(UiKind.Stack) { Key = "verbs", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "search-item" }.With(new UiNode(UiKind.Input)
             {
-                Key = "search", Fluid = true, Tooltip = "Search...", TextValue = search,
+                Key = "search", Fluid = true, Tooltip = Tx.search.Text, TextValue = search,
                 OnInput = v =>
                 {
                     c.SetState("search", v);
@@ -141,10 +142,10 @@ public static class AdminVerbPanel
         UiNode Cell(string text, bool bold = false, string color = null) => new UiNode(UiKind.TableCell) { Text = text, Bold = bold, Color = color };
         UiNode targetSection = entityArg == null ? null : new UiNode(UiKind.Section)
         {
-            Key = "targets", Title = "Target", Fill = true, Scrollable = true,
-            Buttons = new UiNode(UiKind.Input) { Key = "targetSearch", Tooltip = "Filter...", Width = "120px", TextValue = targetSearch, OnInput = v => c.SetState("targetSearch", v) },
+            Key = "targets", Title = Tx.target.Text, Fill = true, Scrollable = true,
+            Buttons = new UiNode(UiKind.Input) { Key = "targetSearch", Tooltip = Tx.filter.Text, Width = "120px", TextValue = targetSearch, OnInput = v => c.SetState("targetSearch", v) },
         }.With(new UiNode(UiKind.Table).With(
-            new[] { new UiNode(UiKind.TableRow) { Key = "header" }.With(isMobList ? new[] { Cell("Name", true), Cell("Job", true), Cell("CKey", true) } : new[] { Cell("Name", true) }) }
+            new[] { new UiNode(UiKind.TableRow) { Key = "header" }.With(isMobList ? new[] { Cell(Tx.name.Text, true), Cell(Tx.job.Text, true), Cell(Tx.ckey.Text, true) } : new[] { Cell(Tx.name.Text, true) }) }
             .Concat(targets.Select(t =>
             {
                 string tref = t.Str("ref");
@@ -158,7 +159,7 @@ public static class AdminVerbPanel
         // the selected verb: description, arguments, invoke (tg: :458)
         UiNode detail;
         if (selected == null)
-            detail = new UiNode(UiKind.Section) { Key = "detail", Fill = true }.With(new UiNode(UiKind.Box) { Color = "label", Text = "Select a verb from the list." });
+            detail = new UiNode(UiKind.Section) { Key = "detail", Fill = true }.With(new UiNode(UiKind.Box) { Color = "label", Text = Tx.select_a_verb_from_the_list.Text });
         else
         {
             var items = new List<UiNode>();
@@ -169,7 +170,7 @@ public static class AdminVerbPanel
             detail = new UiNode(UiKind.Section)
             {
                 Key = "detail", Fill = true, Title = selected.Str("name"),
-                Buttons = new UiNode(UiKind.Button) { Key = "invoke", Icon = "play", Color = "good", Tooltip = "Invoke", OnClick = Invoke },
+                Buttons = new UiNode(UiKind.Button) { Key = "invoke", Icon = "play", Color = "good", Tooltip = Tx.invoke.Text, OnClick = Invoke },
             }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(items));
         }
 
@@ -178,7 +179,7 @@ public static class AdminVerbPanel
             rightItems.Add(new UiNode(UiKind.StackItem) { Key = "targets", Grow = 1 }.With(targetSection));
         rightItems.Add(new UiNode(UiKind.StackItem) { Key = "detail", Grow = 1 }.With(detail));
 
-        return c.Window(800, 520, "Admin Verb Panel",
+        return c.Window(800, 520, Tx.admin_verb_panel.Text,
             new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "categories", Width = "140px" }.With(categoryColumn),
                 new UiNode(UiKind.Divider),

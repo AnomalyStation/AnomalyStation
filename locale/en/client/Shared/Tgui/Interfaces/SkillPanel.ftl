@@ -1,0 +1,9 @@
+level = Level: \[
+total-experience-xp = Total Experience: \[{ $a1 } XP]
+xp-to-next-level = XP To Next Level:
+xp-to-next-level-2 = XP To Next Level:\[{ $a1 } / { $a2 }]
+overall-skill-progress = Overall Skill Progress: \[{ $a1 } / { $a2 }]
+adjust-exp = Adjust Exp
+set-exp = Set Exp
+set-level = Set Level
+manage-skills = Manage Skills

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PersonalCrafting;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -65,67 +66,67 @@ public static class PersonalCrafting
     // tg: tgui/packages/tgui/interfaces/PersonalCrafting/constants.ts:29 (Object.keys keeps this order)
     public static readonly IReadOnlyList<KeyValuePair<string, string>> CATEGORY_ICONS_CRAFTING = new KeyValuePair<string, string>[]
     {
-        new("Can Make", "hammer"),
-        new("Weapons Melee", "hand-fist"),
-        new("Weapons Ranged", "gun"),
-        new("Weapon Ammo", "box"),
-        new("Robotics", "robot"),
-        new("Misc", "shapes"),
-        new("Tribal", "campground"),
-        new("Clothing", "shirt"),
-        new("Drinks", "wine-bottle"),
-        new("Chemistry", "microscope"),
-        new("Atmospherics", "fan"),
-        new("Structures", "cube"),
-        new("Tiles", "border-all"),
-        new("Windows", "person-through-window"),
-        new("Doors", "door-open"),
-        new("Furniture", "chair"),
-        new("Equipment", "calculator"),
-        new("Containers", "briefcase"),
-        new("Tools", "screwdriver-wrench"),
-        new("Entertainment", "masks-theater"),
-        new("Blood Cult", "users"),
-        new("Construction", "trowel-bricks"),
+        new(Tx.can_make.Text, "hammer"),
+        new(Tx.weapons_melee.Text, "hand-fist"),
+        new(Tx.weapons_ranged.Text, "gun"),
+        new(Tx.weapon_ammo.Text, "box"),
+        new(Tx.robotics.Text, "robot"),
+        new(Tx.misc.Text, "shapes"),
+        new(Tx.tribal.Text, "campground"),
+        new(Tx.clothing.Text, "shirt"),
+        new(Tx.drinks.Text, "wine-bottle"),
+        new(Tx.chemistry.Text, "microscope"),
+        new(Tx.atmospherics.Text, "fan"),
+        new(Tx.structures.Text, "cube"),
+        new(Tx.tiles.Text, "border-all"),
+        new(Tx.windows.Text, "person-through-window"),
+        new(Tx.doors.Text, "door-open"),
+        new(Tx.furniture.Text, "chair"),
+        new(Tx.equipment.Text, "calculator"),
+        new(Tx.containers.Text, "briefcase"),
+        new(Tx.tools.Text, "screwdriver-wrench"),
+        new(Tx.entertainment.Text, "masks-theater"),
+        new(Tx.blood_cult.Text, "users"),
+        new(Tx.construction.Text, "trowel-bricks"),
     };
 
     // tg: tgui/packages/tgui/interfaces/PersonalCrafting/constants.ts:54
     public static readonly IReadOnlyList<KeyValuePair<string, string>> CATEGORY_ICONS_COOKING = new KeyValuePair<string, string>[]
     {
-        new("Can Make", "utensils"),
-        new("Appetizer", "bread-slice"),
-        new("Bread", "bread-slice"),
-        new("Burger", "burger"),
-        new("Burrito", "circle-o"),
-        new("Cake", "cake-candles"),
-        new("Candy", "candy-cane"),
-        new("Component", "cubes"),
-        new("Cookie", "cookie"),
-        new("Dessert", "face-grin-beam-sweat"),
-        new("Frozen", "ice-cream"),
-        new("Italian", "pizza-slice"),
-        new("Japanese", "earth-asia"),
-        new("Lizard", "dragon"),
-        new("Martian", "globe"),
-        new("Meat", "bacon"),
-        new("Mexican", "earth-americas"),
-        new("Mothic", "shirt"),
-        new("Noodles", "wheat-awn"),
-        new("Pastry", "cookie"),
-        new("Pie", "chart-pie"),
-        new("Pizza", "pizza-slice"),
-        new("Rice", "bowl-rice"),
-        new("Salad", "leaf"),
-        new("Sandwich", "hotdog"),
-        new("Soup", "mug-hot"),
-        new("Sushi", "fish"),
-        new("Taco", "circle-o"),
-        new("Terran", "earth-europe"),
-        new("Uncategorized", "shapes"),
-        new("Main Course", "drumstick-bite"),
-        new("Breakfast", "sun"),
-        new("Snack", "compress"),
-        new("Condiment", "bottle-water"),
+        new(Tx.can_make.Text, "utensils"),
+        new(Tx.appetizer.Text, "bread-slice"),
+        new(Tx.bread.Text, "bread-slice"),
+        new(Tx.burger.Text, "burger"),
+        new(Tx.burrito.Text, "circle-o"),
+        new(Tx.cake.Text, "cake-candles"),
+        new(Tx.candy.Text, "candy-cane"),
+        new(Tx.component.Text, "cubes"),
+        new(Tx.cookie.Text, "cookie"),
+        new(Tx.dessert.Text, "face-grin-beam-sweat"),
+        new(Tx.frozen.Text, "ice-cream"),
+        new(Tx.italian.Text, "pizza-slice"),
+        new(Tx.japanese.Text, "earth-asia"),
+        new(Tx.lizard.Text, "dragon"),
+        new(Tx.martian.Text, "globe"),
+        new(Tx.meat.Text, "bacon"),
+        new(Tx.mexican.Text, "earth-americas"),
+        new(Tx.mothic.Text, "shirt"),
+        new(Tx.noodles.Text, "wheat-awn"),
+        new(Tx.pastry.Text, "cookie"),
+        new(Tx.pie.Text, "chart-pie"),
+        new(Tx.pizza.Text, "pizza-slice"),
+        new(Tx.rice.Text, "bowl-rice"),
+        new(Tx.salad.Text, "leaf"),
+        new(Tx.sandwich.Text, "hotdog"),
+        new(Tx.soup.Text, "mug-hot"),
+        new(Tx.sushi.Text, "fish"),
+        new(Tx.taco.Text, "circle-o"),
+        new(Tx.terran.Text, "earth-europe"),
+        new(Tx.uncategorized.Text, "shapes"),
+        new(Tx.main_course.Text, "drumstick-bite"),
+        new(Tx.breakfast.Text, "sun"),
+        new(Tx.snack.Text, "compress"),
+        new(Tx.condiment.Text, "bottle-water"),
     };
 
     /// <summary>
@@ -293,7 +294,7 @@ public static class PersonalCrafting
                 return Keys(recipe.Get("reqs")).Contains(activeMaterial);
             else if (tabMode == TABS.category)
             {
-                if (activeCategory == "Can Make")
+                if (activeCategory == Tx.can_make.Text)
                     return Craftable(data, recipe.Str("ref"));
                 if (activeCategory == "Foods")
                 {
@@ -318,14 +319,14 @@ public static class PersonalCrafting
         // active category or material the filter empties gives way to the first one left.
         bool filtering = searchText.Length > 0 || display_craftable_only;
         bool matchesFilter(UiValue recipe) => (!display_craftable_only || Craftable(data, recipe.Str("ref"))) && (searchText.Length == 0 || searchName(recipe));
-        bool inCategory(UiValue recipe, string category) => category == "Can Make" ? Craftable(data, recipe.Str("ref")) : recipe.Str("category") == category;
+        bool inCategory(UiValue recipe, string category) => category == Tx.can_make.Text ? Craftable(data, recipe.Str("ref")) : recipe.Str("category") == category;
         bool categoryShown(string category) => !filtering || allRecipes.Any(r => matchesFilter(r) && inCategory(r, category));
         // the material tab's search is tg's search of the material names (searchMaterial above), so only "craftable only" hides a material
         bool materialShown(string atomId) => !display_craftable_only || allRecipes.Any(r => Craftable(data, r.Str("ref")) && Keys(r.Get("reqs")).Contains(atomId));
         filteredMaterials = filteredMaterials.Where(m => materialShown(m.Str("atom_id"))).ToList();
 
         // tg: :190
-        List<string> canMake = new() { "Can Make" };
+        List<string> canMake = new() { Tx.can_make.Text };
         List<string> categories = canMake
             .Concat(data.Arr("categories").Select(x => x.AsStr()).OrderBy(x => x, StringComparer.Ordinal))
             .Where(i => i == "Weaponry" || !string.IsNullOrEmpty(i))
@@ -344,7 +345,7 @@ public static class PersonalCrafting
             (searchText.Length > 0 || categoryMatch(recipe))).ToList();
         // tg: :178  sortBy(recipes, [(recipe) => [activeCategory === 'Can Make' ? 99 - reqs : Number(craftable), recipe.name.toLowerCase()]])
         recipes = recipes
-            .OrderBy(recipe => activeCategory == "Can Make" ? 99 - Keys(recipe.Get("reqs")).Count() : Craftable(data, recipe.Str("ref")) ? 1 : 0)
+            .OrderBy(recipe => activeCategory == Tx.can_make.Text ? 99 - Keys(recipe.Get("reqs")).Count() : Craftable(data, recipe.Str("ref")) ? 1 : 0)
             .ThenBy(recipe => recipe.Str("name").ToLowerInvariant(), StringComparer.Ordinal)
             .ToList();
         if (searchText.Length > 0)
@@ -389,10 +390,10 @@ public static class PersonalCrafting
                     new UiNode(UiKind.StackItem).With(
                         new UiNode(UiKind.Stack).With(
                             new UiNode(UiKind.StackItem) { Width = "14px", TextAlign = "center" }.With(
-                                new UiNode(UiKind.Icon) { Icon = getFAIcon(cat, mode), Color = cat == "Blood Cult" ? "red" : null }),
-                            new UiNode(UiKind.StackItem) { Grow = 1, Color = cat == "Blood Cult" ? "red" : null }.With(
-                                new UiNode(UiKind.Box) { Text = cat, Color = cat == "Blood Cult" ? "red" : null }),
-                            cat == "Can Make"
+                                new UiNode(UiKind.Icon) { Icon = getFAIcon(cat, mode), Color = cat == Tx.blood_cult.Text ? "red" : null }),
+                            new UiNode(UiKind.StackItem) { Grow = 1, Color = cat == Tx.blood_cult.Text ? "red" : null }.With(
+                                new UiNode(UiKind.Box) { Text = cat, Color = cat == Tx.blood_cult.Text ? "red" : null }),
+                            cat == Tx.can_make.Text
                                 ? new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = CraftableCount(data).ToString(System.Globalization.CultureInfo.InvariantCulture) })
                                 : null)));
                 // Foods are further categorized by cuisine and dish type
@@ -422,7 +423,7 @@ public static class PersonalCrafting
                     {
                         Key = "search",
                         Fluid = true,
-                        Tooltip = "Search in " + allRecipes.Count + (mode ? " recipes..." : " designs..."),
+                        Tooltip = Loc.T(Tx.search_in, allRecipes.Count, mode ? Tx.recipes.Text : Tx.designs.Text),
                         TextValue = searchText,
                         OnInput = value =>
                         {
@@ -435,7 +436,7 @@ public static class PersonalCrafting
                         new UiNode(UiKind.Tab)
                         {
                             Key = "tab:category",
-                            Text = "Category",
+                            Text = Tx.category.Text,
                             Selected = tabMode == TABS.category,
                             OnClick = () =>
                             {
@@ -444,13 +445,13 @@ public static class PersonalCrafting
                                 c.SetState("tabMode", TABS.category);
                                 c.SetState("pages", 1);
                                 IReadOnlyList<UiValue> dataCategories = data.Arr("categories");
-                                c.SetState("activeCategory", (object)(CraftableCount(data) > 0 ? "Can Make" : dataCategories.Count > 0 ? dataCategories[0].AsStr() : null));
+                                c.SetState("activeCategory", (object)(CraftableCount(data) > 0 ? Tx.can_make.Text : dataCategories.Count > 0 ? dataCategories[0].AsStr() : null));
                             },
                         },
                         new UiNode(UiKind.Tab)
                         {
                             Key = "tab:material",
-                            Text = mode ? "Ingredient" : "Material",
+                            Text = mode ? Tx.ingredient.Text : Tx.material.Text,
                             Selected = tabMode == TABS.material,
                             OnClick = () =>
                             {
@@ -469,7 +470,7 @@ public static class PersonalCrafting
                         Key = "toggle_recipes",
                         Fluid = true,
                         Checkbox = display_craftable_only,
-                        Text = "Can make only",
+                        Text = Tx.can_make_only.Text,
                         OnClick = () => c.Act("toggle_recipes"),
                     },
                     new UiNode(UiKind.Button)
@@ -477,7 +478,7 @@ public static class PersonalCrafting
                         Key = "toggle_compact",
                         Fluid = true,
                         Checkbox = display_compact,
-                        Text = "Compact list",
+                        Text = Tx.compact_list.Text,
                         OnClick = () => c.Act("toggle_compact"),
                     }),
                 !forced_mode
@@ -490,7 +491,7 @@ public static class PersonalCrafting
                                     Fluid = true,
                                     Checkbox = !mode,
                                     Icon = "hammer",
-                                    Text = "Craft",
+                                    Text = Tx.craft.Text,
                                     Color = !mode ? "good" : null,
                                     OnClick = () =>
                                     {
@@ -508,7 +509,7 @@ public static class PersonalCrafting
                                     Fluid = true,
                                     Checkbox = mode,
                                     Icon = "utensils",
-                                    Text = "Cook",
+                                    Text = Tx.cook.Text,
                                     Color = mode ? "good" : null,
                                     OnClick = () =>
                                     {
@@ -529,7 +530,7 @@ public static class PersonalCrafting
                 right.With(display_compact ? RecipeContentCompact(c, item) : RecipeContent(c, item));
         }
         else
-            right.With(new UiNode(UiKind.NoticeBox) { Text = "No recipes found." });
+            right.With(new UiNode(UiKind.NoticeBox) { Text = Tx.no_recipes_found.Text });
         if (recipes.Count > displayLimit)
         {
             right.With(new UiNode(UiKind.Section)
@@ -537,7 +538,7 @@ public static class PersonalCrafting
                 Key = "load-more",
                 TextAlign = "center",
                 OnClick = () => c.SetState("pages", pages + 1),
-            }.With(new UiNode(UiKind.Box) { TextAlign = "center", Text = "Load " + Math.Min(pageSize, recipes.Count - displayLimit) + " more..." }));
+            }.With(new UiNode(UiKind.Box) { TextAlign = "center", Text = Loc.T(Tx.load_more, Math.Min(pageSize, recipes.Count - displayLimit)) }));
         }
 
         return c.Window(700, 720, null,
@@ -573,10 +574,10 @@ public static class PersonalCrafting
                 }.With(icons ? null : FoodtypeContent(v, diet, CraftableCount(data)))));
             }
         }
-        Group("Cuisines", cuisines, activeCuisine, "activeFoodCuisine", true, true);
-        Group("Dishes", dishes, activeDish, "activeDishCategory", true, false);
-        Group("Meals", meals, activeMeal, "activeMealCategory", true, false);
-        Group("Type", foodtypes, activeType, "activeFoodType", false, false);
+        Group(Tx.cuisines.Text, cuisines, activeCuisine, "activeFoodCuisine", true, true);
+        Group(Tx.dishes.Text, dishes, activeDish, "activeDishCategory", true, false);
+        Group(Tx.meals.Text, meals, activeMeal, "activeMealCategory", true, false);
+        Group(Tx.type.Text, foodtypes, activeType, "activeFoodType", false, false);
         return column;
     }
 
@@ -627,7 +628,7 @@ public static class PersonalCrafting
         {
             right = new UiNode(UiKind.Box).With(
                 item.Get("tool_behaviors") is { Kind: UiValueKind.Array } behaviors
-                    ? new UiNode(UiKind.Icon) { Icon = "screwdriver-wrench", Tooltip = "Tools: " + string.Join(", ", behaviors.Items.Select(b => b.AsStr())) }
+                    ? new UiNode(UiKind.Icon) { Icon = "screwdriver-wrench", Tooltip = Loc.T(Tx.tools_2, string.Join(", ", behaviors.Items.Select(b => b.AsStr()))) }
                     : null,
                 CraftButton(c, item));
         }
@@ -660,14 +661,14 @@ public static class PersonalCrafting
         UiValue reqs = item.Get("reqs");
         if (reqs is { Kind: UiValueKind.Object } && reqs.Fields.Count > 0)
         {
-            var box = new UiNode(UiKind.Box).With(GroupTitle(mode ? "Ingredients" : "Materials"));
+            var box = new UiNode(UiKind.Box).With(GroupTitle(mode ? Tx.ingredients.Text : Tx.materials.Text));
             foreach (string atom_id in Keys(reqs))
                 box.With(AtomContent(c, atom_id, reqs.Num(atom_id)));
             details.With(box);
         }
         if (item.Get("chem_catalysts") is { Kind: UiValueKind.Object } catalysts)
         {
-            var box = new UiNode(UiKind.Box).With(GroupTitle("Catalysts"));
+            var box = new UiNode(UiKind.Box).With(GroupTitle(Tx.catalysts.Text));
             foreach (string atom_id in Keys(catalysts))
                 box.With(AtomContent(c, atom_id, catalysts.Num(atom_id)));
             details.With(box);
@@ -676,14 +677,14 @@ public static class PersonalCrafting
         UiValue toolBehaviors = item.Get("tool_behaviors");
         if (toolPaths is { Kind: UiValueKind.Array } || toolBehaviors is { Kind: UiValueKind.Array })
         {
-            var box = new UiNode(UiKind.Box).With(GroupTitle("Tools"));
+            var box = new UiNode(UiKind.Box).With(GroupTitle(Tx.tools.Text));
             foreach (UiValue tool in toolPaths?.Items ?? Array.Empty<UiValue>())
                 box.With(AtomContent(c, tool.AsStr(), 1));
             foreach (UiValue tool in toolBehaviors?.Items ?? Array.Empty<UiValue>())
                 box.With(ToolContent(tool.AsStr()));
             details.With(box);
         }
-        foreach ((string list, string title) in new[] { ("machinery", "Machinery"), ("structures", "Structures") })
+        foreach ((string list, string title) in new[] { ("machinery", Tx.machinery.Text), ("structures", Tx.structures.Text) })
         {
             if (item.Get(list) is { Kind: UiValueKind.Array } ids)
             {
@@ -697,7 +698,7 @@ public static class PersonalCrafting
         UiNode steps = null;
         if (item.Arr("steps").Count > 0)
         {
-            steps = new UiNode(UiKind.Box).With(GroupTitle("Steps"));
+            steps = new UiNode(UiKind.Box).With(GroupTitle(Tx.steps.Text));
             foreach (UiValue step in item.Arr("steps"))
                 steps.With(new UiNode(UiKind.Box) { Text = "• " + step.AsStr(), Wrap = true }); // <ul><li>
         }
@@ -708,7 +709,7 @@ public static class PersonalCrafting
                 : CraftButton(c, item, item.Str("name")),
             !nodesc && !string.IsNullOrEmpty(item.Str("desc")) ? new UiNode(UiKind.Box) { Color = "gray", Text = item.Str("desc"), Wrap = true } : null,
             item.Truthy("has_food_effect")
-                ? new UiNode(UiKind.Box) { Color = "pink" }.With(new UiNode(UiKind.Icon) { Icon = "wand-magic-sparkles" }, new UiNode(UiKind.Box) { Color = "pink", Text = "Special effect on consumption." })
+                ? new UiNode(UiKind.Box) { Color = "pink" }.With(new UiNode(UiKind.Icon) { Icon = "wand-magic-sparkles" }, new UiNode(UiKind.Box) { Color = "pink", Text = Tx.special_effect_on_consumption.Text })
                 : null,
             details,
             steps));
@@ -718,7 +719,7 @@ public static class PersonalCrafting
         {
             var sideItem = new UiNode(UiKind.StackItem);
             if (item.Num("complexity") != 0)
-                sideItem.With(new UiNode(UiKind.Box) { Color = "gray", Width = "104px", Text = "Complexity: " + TguiFormat.JsNumber(item.Num("complexity")) });
+                sideItem.With(new UiNode(UiKind.Box) { Color = "gray", Width = "104px", Text = Loc.T(Tx.complexity, TguiFormat.JsNumber(item.Num("complexity"))) });
             if (item.Arr("foodtypes").Count > 0)
             {
                 var types = new UiNode(UiKind.Box) { Color = "gray", Width = "104px" }.With(new UiNode(UiKind.Divider) { Rule = true });
@@ -762,7 +763,7 @@ public static class PersonalCrafting
                         : mode
                             ? "utensils"
                             : "hammer",
-                    Text = buttonText ?? "Make",
+                    Text = buttonText ?? Tx.make.Text,
                     OnClick = () => c.Act("make", ("recipe", reference)),
                 }),
             new UiNode(UiKind.StackItem).With(
@@ -772,7 +773,7 @@ public static class PersonalCrafting
                         Key = "make_mass:" + reference,
                         MinWidth = "30px",
                         TextAlign = "center",
-                        Tooltip = "Repeat this craft until you run out of ingredients.",
+                        Tooltip = Tx.repeat_this_craft_until_you_run_out.Text,
                         Disabled = !craftable || busy,
                         Icon = "repeat",
                         OnClick = () => c.Act("make_mass", ("recipe", reference)),
@@ -871,7 +872,7 @@ public static class PersonalCrafting
         string iconName = "", iconColor = "";
 
         // We use iconName in the return to see if this went through.
-        if (type != "Can Make" && diet != null && diet.Kind == UiValueKind.Object)
+        if (type != Tx.can_make.Text && diet != null && diet.Kind == UiValueKind.Object)
         {
             if (diet.Arr("liked_food").Any(x => x.AsStr() == type))
             {
@@ -893,7 +894,7 @@ public static class PersonalCrafting
         return new UiNode(UiKind.Stack) { Key = "foodtype:" + type }.With(
             new UiNode(UiKind.StackItem) { Width = "14px", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Icon = TYPE_ICONS.TryGetValue(type ?? "", out string icon) ? icon : "circle" }),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Box) { Text = TguiFormat.CssCapitalize((type ?? "").ToLowerInvariant()) }),
-            new UiNode(UiKind.StackItem).With(type == "Can Make"
+            new UiNode(UiKind.StackItem).With(type == Tx.can_make.Text
                 ? new UiNode(UiKind.Box) { Text = (craftableCount ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture) }
                 : iconName.Length > 0 ? new UiNode(UiKind.Icon) { Icon = iconName, Color = iconColor } : null));
     }

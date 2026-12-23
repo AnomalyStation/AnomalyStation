@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_StackCrafting;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -69,7 +70,7 @@ public static class StackCrafting
             {
                 Fill = true,
                 Scrollable = true,
-                Title = "Amount: " + TguiFormat.JsNumber(amount),
+                Title = Loc.T(Tx.amount, TguiFormat.JsNumber(amount)),
                 // tg: :124  <SearchBar expensive style={{ width: '15em' }} query={searchText} onSearch={...} />
                 Buttons = new UiNode(UiKind.Input)
                 {
@@ -77,13 +78,13 @@ public static class StackCrafting
                     Icon = "search",
                     Width = "15em",
                     TextValue = searchText,
-                    Tooltip = "Search...",
+                    Tooltip = Tx.search.Text,
                     OnInput = value => c.SetState("searchText", value),
                 },
             }.With(
                 filteredRecipes != null
                     ? RecipeListBox(c, filteredRecipes, amount, "")
-                    : new UiNode(UiKind.NoticeBox) { Text = "No recipes found." }));
+                    : new UiNode(UiKind.NoticeBox) { Text = Tx.no_recipes_found.Text }));
     }
 
     // tg: tgui/packages/tgui/interfaces/StackCrafting.tsx:142

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoRevolution;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,47 +21,47 @@ public static class AntagInfoRevolution
         if (codes.Count == 1)
             return codes[0];
         if (codes.Count == 2)
-            return codes[0] + " and " + codes[1];
-        return string.Join(", ", codes.Take(codes.Count - 1)) + ", and " + codes[^1];
+            return Loc.T(Tx.and, codes[0], codes[1]);
+        return Loc.T(Tx.and_2, string.Join(", ", codes.Take(codes.Count - 1)), codes[^1]);
     }
 
     // tg: AntagInfoRevolution.tsx:35  these are just placeholders they don't actually get passed to the player
     private static readonly string[] JokeObjectives =
     {
-        "Annoy the heads of staff as much as possible without harming them.",
-        "Disguise as the heads of staff and confuse the crew.",
-        "Make revolutionary artwork and vandalize the station with it.",
-        "Mass produce picket signs and wave them around the station.",
-        "Start a cult worshipping the proletariat.",
+        Tx.annoy_the_heads_of_staff_as_much.Text,
+        Tx.disguise_as_the_heads_of_staff_and.Text,
+        Tx.make_revolutionary_artwork_and_vandalize.Text,
+        Tx.mass_produce_picket_signs_and_wave_them.Text,
+        Tx.start_a_cult_worshipping_the_proletariat.Text,
     };
 
     private static readonly string[] PlaceholderObjectives =
     {
-        "Sabotage the station's power grid.",
-        "Steal the Head of Personnel's pet dog.",
-        "Turn the Head of Security's team against them.",
-        "Waste the station's funds and resources.",
-        "Blow up the Research Director with a bomb.",
-        "Bribe the Quartermaster to self-exile.",
-        "Capture anyone with a mindshield and have it surgically removed.",
-        "Create an army of mechs to march on the bridge.",
-        "Cut off the air supply to the brig.",
-        "Equip your leaders with the best gear you can find.",
-        "Find the remaining heads of staff and eliminate them.",
-        "Follow your leaders as closely as possible.",
-        "Gather weapons and armor.",
-        "Go out in a blaze of glory.",
-        "Lie low until we have enough numbers to strike.",
-        "Occupy the bridge and hold it until the heads of staff surrender.",
-        "Protect your leaders at all costs, even if it means sacrifice.",
-        "Protest in front of the bridge.",
-        "Rescue other revolutionaries from the brig.",
-        "Rush the Captain and take his hat.",
-        "Subvert the AI to betray the heads of staff.",
-        "Take the Chief Medical Officer hostage.",
-        "Throw the Chief Engineer into the Supermatter.",
-        "Trick the heads of staff into exiling themselves.",
-        "Wait for the emergency shuttle, then strike in the chaos.",
+        Tx.sabotage_the_stations_power_grid.Text,
+        Tx.steal_the_head_of_personnels_pet_dog.Text,
+        Tx.turn_the_head_of_securitys_team_against.Text,
+        Tx.waste_the_stations_funds_and_resources.Text,
+        Tx.blow_up_the_research_director_with_a.Text,
+        Tx.bribe_the_quartermaster_to_self_exile.Text,
+        Tx.capture_anyone_with_a_mindshield_and_hav.Text,
+        Tx.create_an_army_of_mechs_to_march.Text,
+        Tx.cut_off_the_air_supply_to_the.Text,
+        Tx.equip_your_leaders_with_the_best_gear.Text,
+        Tx.find_the_remaining_heads_of_staff_and.Text,
+        Tx.follow_your_leaders_as_closely_as_possib.Text,
+        Tx.gather_weapons_and_armor.Text,
+        Tx.go_out_in_a_blaze_of_glory.Text,
+        Tx.lie_low_until_we_have_enough_numbers.Text,
+        Tx.occupy_the_bridge_and_hold_it_until.Text,
+        Tx.protect_your_leaders_at_all_costs_even.Text,
+        Tx.protest_in_front_of_the_bridge.Text,
+        Tx.rescue_other_revolutionaries_from_the_br.Text,
+        Tx.rush_the_captain_and_take_his_hat.Text,
+        Tx.subvert_the_ai_to_betray_the_heads.Text,
+        Tx.take_the_chief_medical_officer_hostage.Text,
+        Tx.throw_the_chief_engineer_into_the_superm.Text,
+        Tx.trick_the_heads_of_staff_into_exiling.Text,
+        Tx.wait_for_the_emergency_shuttle_then_stri.Text,
     };
 
     // tg: AntagInfoRevolution.tsx:35  randomObjectivePlaceholderText (tg rerolls it every 30 seconds for a leader)
@@ -96,23 +97,23 @@ public static class AntagInfoRevolution
         var stack = new UiNode(UiKind.Stack) { Key = "stack", Vertical = true };
         // tg: AntagInfoRevolution.tsx:107  Viva la Revolution!
         stack.With(new UiNode(UiKind.StackItem) { Key = "title" }.With(
-            new UiNode(UiKind.Box) { Key = "title", Color = "red", FontSize = "24px", TextAlign = "center", Text = "Viva la Revolution!" }));
+            new UiNode(UiKind.Box) { Key = "title", Color = "red", FontSize = "24px", TextAlign = "center", Text = Tx.viva_la_revolution.Text }));
 
         var guide = new UiNode(UiKind.Stack) { Key = "guide", Vertical = true };
         if (leader)
         {
             guide.With(Line("wolf", lone_wolf
-                ? "- You are a lone leader of the revolution. It is recommended to act swiftly and decisively - when the revolution is sufficiently large, more leaders will be promoted."
-                : "- There are multiple leaders of the revolution. It is recommended to work together and establish a plan BEFORE you start converting the crew - being outed early can prove extremely detrimental."),
-                Line("flash", "- Convert the crew to your cause with a flash - any flash will work."),
-                Line("mindshield", "- Mindshields will prevent conversion. You can identify them via the flashing blue border around their job icon."),
-                Line("lost", "- The revolution is lost if you and your fellow leaders are all killed or exiled. Do not let that happen!"));
+                ? Tx.you_are_a_lone_leader_of_the.Text
+                : Tx.there_are_multiple_leaders_of_the_revolu.Text),
+                Line("flash", Tx.convert_the_crew_to_your_cause_with.Text),
+                Line("mindshield", Tx.mindshields_will_prevent_conversion_you.Text),
+                Line("lost", Tx.the_revolution_is_lost_if_you_and.Text));
         }
         else
         {
-            guide.With(Line("help", "- Help your cause. Do not harm your fellow freedom fighters."),
-                Line("icons", "- You can identify your comrades by the red \"R\" icons, and your leaders by the blue \"R\" icons."),
-                Line("lost", "- The revolution is lost if all of your leaders are killed or exiled. Do not let that happen!"));
+            guide.With(Line("help", Tx.help_your_cause_do_not_harm_your.Text),
+                Line("icons", Tx.you_can_identify_your_comrades_by_the.Text),
+                Line("lost", Tx.the_revolution_is_lost_if_all_of.Text));
         }
         stack.With(new UiNode(UiKind.StackItem) { Key = "guide" }.With(guide));
 
@@ -122,9 +123,9 @@ public static class AntagInfoRevolution
             stack.With(new UiNode(UiKind.Divider) { Key = "div_heads" });
             var list = new UiNode(UiKind.Stack) { Key = "heads", Vertical = true };
             list.With(new UiNode(UiKind.StackItem) { Key = "heads_title" }.With(
-                new UiNode(UiKind.Box) { Key = "heads_title", FontSize = "16px", TextAlign = "center", Text = "You must kill or exile the heads of staff:" }));
+                new UiNode(UiKind.Box) { Key = "heads_title", FontSize = "16px", TextAlign = "center", Text = Tx.you_must_kill_or_exile_the_heads.Text }));
             for (int i = 0; i < heads.Count; i++)
-                list.With(Line("head-" + i, "- " + heads[i].Str("name") + ", the " + heads[i].Str("role")));
+                list.With(Line("head-" + i, Loc.T(Tx.the, heads[i].Str("name"), heads[i].Str("role"))));
             stack.With(new UiNode(UiKind.StackItem) { Key = "heads" }.With(list));
         }
 
@@ -135,18 +136,18 @@ public static class AntagInfoRevolution
             {
                 stack.With(new UiNode(UiKind.Divider) { Key = "div_codes" });
                 stack.With(new UiNode(UiKind.StackItem) { Key = "codes" }.With(new UiNode(UiKind.Stack) { Key = "codes", Vertical = true }.With(
-                    Line("codes_intro", "To identify your fellow leaders, use the following code:"),
-                    new UiNode(UiKind.StackItem) { Key = "phrases" }.With(new UiNode(UiKind.Box) { Key = "phrases", Color = "blue", Text = "Phrases: " + FormatCodes(code_phrases), Wrap = true }),
-                    new UiNode(UiKind.StackItem) { Key = "responses" }.With(new UiNode(UiKind.Box) { Key = "responses", Color = "red", Text = "Responses: " + FormatCodes(code_responses), Wrap = true }))));
+                    Line("codes_intro", Tx.to_identify_your_fellow_leaders_use_the.Text),
+                    new UiNode(UiKind.StackItem) { Key = "phrases" }.With(new UiNode(UiKind.Box) { Key = "phrases", Color = "blue", Text = Loc.T(Tx.phrases, FormatCodes(code_phrases)), Wrap = true }),
+                    new UiNode(UiKind.StackItem) { Key = "responses" }.With(new UiNode(UiKind.Box) { Key = "responses", Color = "red", Text = Loc.T(Tx.responses, FormatCodes(code_responses)), Wrap = true }))));
                 stack.With(new UiNode(UiKind.Divider) { Key = "div_codes2" });
             }
             // tg: AntagInfoRevolution.tsx:195  the conversion guideline
             stack.With(new UiNode(UiKind.Divider) { Key = "div_guideline" });
             stack.With(new UiNode(UiKind.StackItem) { Key = "guideline" }.With(new UiNode(UiKind.Stack) { Key = "guideline", Vertical = true }.With(
-                Line("guideline_intro", "Set a conversion guideline: This text is shown only to newly converted revolutionaries."),
+                Line("guideline_intro", Tx.set_a_conversion_guideline_this_text_is.Text),
                 new UiNode(UiKind.StackItem) { Key = "guideline_input" }.With(new UiNode(UiKind.Input)
                 {
-                    Key = "guideline", Fluid = true, Tooltip = "Ex: " + s_placeholder, MaxLength = max_length, TextValue = conversion_objective ?? "",
+                    Key = "guideline", Fluid = true, Tooltip = Loc.T(Tx.ex, s_placeholder), MaxLength = max_length, TextValue = conversion_objective ?? "",
                     OnCommit = value => c.Act("set_conversion_objective", ("conversion_objective", value)),
                 }))));
         }

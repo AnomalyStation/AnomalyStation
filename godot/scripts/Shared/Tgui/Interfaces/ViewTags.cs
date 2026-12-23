@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ViewTags;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,12 +14,12 @@ public static class ViewTags
         UiValue d = c.Data;
         var lines = new List<UiNode>
         {
-            new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = "Refresh", OnClick = () => c.Act("refresh") },
+            new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = Tx.refresh.Text, OnClick = () => c.Act("refresh") },
         };
 
         IReadOnlyList<UiValue> tags = d.Arr("tags");
         if (tags.Count == 0)
-            lines.Add(new UiNode(UiKind.Box) { Key = "none", Text = "No datums tagged :(" });
+            lines.Add(new UiNode(UiKind.Box) { Key = "none", Text = Tx.no_datums_tagged.Text });
 
         foreach (UiValue tag in tags)
         {
@@ -26,7 +27,7 @@ public static class ViewTags
             string key = "tag:" + index;
             if (tag.Truthy("null"))
             {
-                lines.Add(new UiNode(UiKind.Box) { Key = key, Text = index + ": Null reference - Check runtime logs!" });
+                lines.Add(new UiNode(UiKind.Box) { Key = key, Text = Loc.T(Tx.null_reference_check_runtime_logs, index) });
                 continue;
             }
 
@@ -43,7 +44,7 @@ public static class ViewTags
             Text("name", index + ": " + tag.Str("name") + " |");
             if (!(tag.Get("health")?.IsNull ?? true))
             {
-                Text("health", "Health: " + TguiFormat.JsNumber(tag.Num("health")), "#ff0000");
+                Text("health", Loc.T(Tx.health, TguiFormat.JsNumber(tag.Num("health"))), "#ff0000");
                 IReadOnlyList<UiValue> losses = tag.Arr("losses");
                 string[] colors = { "#ff3333", "#ff9933", "#00cc66", "#00cccc" };
                 for (int i = 0; i < losses.Count && i < colors.Length; i++)
@@ -54,18 +55,18 @@ public static class ViewTags
                 Text("coords", tag.Str("coords") + " |");
             if (tag.Str("info").Length > 0)
                 Text("info", tag.Str("info") + " |");
-            Link("vv", "VV", "vv");
-            Link("untag", "UNTAG", "untag");
+            Link("vv", Tx.vv.Text, "vv");
+            Link("untag", Tx.untag.Text, "untag");
             if (tag.Truthy("marked"))
-                parts.Add(new UiNode(UiKind.StackItem) { Key = "item-marked" }.With(new UiNode(UiKind.Box) { Bold = true, Text = "Marked" }));
+                parts.Add(new UiNode(UiKind.StackItem) { Key = "item-marked" }.With(new UiNode(UiKind.Box) { Bold = true, Text = Tx.marked.Text }));
             else
-                Link("mark", "MARK", "mark");
+                Link("mark", Tx.mark.Text, "mark");
             parts.Add(new UiNode(UiKind.StackItem) { Key = "item-type" }.With(new UiNode(UiKind.Box) { Bold = true, Text = "(" + tag.Str("type") + ")" }));
 
             lines.Add(new UiNode(UiKind.Stack) { Key = key, Align = "center", Wrap = true }.With(parts));
         }
 
-        return c.Window(800, 480, "Tag Menu",
+        return c.Window(800, 480, Tx.tag_menu.Text,
             new UiNode(UiKind.Section) { Key = "tags", Fill = true, Scrollable = true }.With(lines));
     }
 }

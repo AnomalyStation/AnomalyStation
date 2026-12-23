@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TelecommsMonitor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,7 +18,7 @@ public static class TelecommsMonitor
         double screen = data.Num("screen");
         string statusMessage = data.Str("statusMessage");
 
-        return c.Window(350, 500, "T-comms Monitoring Console", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(350, 500, Tx.t_comms_monitoring_console.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem).With(!string.IsNullOrEmpty(statusMessage) ? new UiNode(UiKind.NoticeBox) { Key = "status", Text = statusMessage } : null),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(screen == 0 ? MainScreen(c) : screen == 1 ? MachineScreen(c) : null)));
     }
@@ -38,13 +39,13 @@ public static class TelecommsMonitor
                         Key = "networkId",
                         Fluid = true,
                         TextValue = networkId,
-                        Tooltip = "Enter Network ID...",
+                        Tooltip = Tx.enter_network_id.Text,
                         OnInput = v => c.SetState("networkId", v),
                         OnEnter = () => c.Act("probe", ("id", c.UseState("networkId", network))),
                     }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "probe", Text = "Probe Network", OnClick = () => c.Act("probe", ("id", networkId)) })))),
-            new UiNode(UiKind.StackItem) { Grow = 1 }.With(MachineList(c, "main", "Detected Network Entities",
-                new UiNode(UiKind.Button) { Key = "flush", Icon = "trash", Color = "red", Tooltip = "Flush Buffer", Disabled = machines.Count == 0, OnClick = () => c.Act("flush") },
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "probe", Text = Tx.probe_network.Text, OnClick = () => c.Act("probe", ("id", networkId)) })))),
+            new UiNode(UiKind.StackItem) { Grow = 1 }.With(MachineList(c, "main", Tx.detected_network_entities.Text,
+                new UiNode(UiKind.Button) { Key = "flush", Icon = "trash", Color = "red", Tooltip = Tx.flush_buffer.Text, Disabled = machines.Count == 0, OnClick = () => c.Act("flush") },
                 machines)));
     }
 
@@ -57,13 +58,13 @@ public static class TelecommsMonitor
         return new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section)
             {
-                Title = "Entity Information",
-                Buttons = new UiNode(UiKind.Button) { Key = "home", Icon = "home", Text = "Main Menu", OnClick = () => c.Act("home") },
+                Title = Tx.entity_information.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "home", Icon = "home", Text = Tx.main_menu.Text, OnClick = () => c.Act("home") },
             }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Network", Text = machine.Str("network") },
-                new UiNode(UiKind.LabeledItem) { Label = "Network ID", Text = machine.Str("id") },
-                new UiNode(UiKind.LabeledItem) { Label = "Network Entity", Text = TguiFormat.ToTitleCase(machine.Str("name")) }))),
-            new UiNode(UiKind.StackItem) { Grow = 1 }.With(MachineList(c, "linked", "Linked Entities", null, linkedMachines)));
+                new UiNode(UiKind.LabeledItem) { Label = Tx.network.Text, Text = machine.Str("network") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.network_id.Text, Text = machine.Str("id") },
+                new UiNode(UiKind.LabeledItem) { Label = Tx.network_entity.Text, Text = TguiFormat.ToTitleCase(machine.Str("name")) }))),
+            new UiNode(UiKind.StackItem) { Grow = 1 }.With(MachineList(c, "linked", Tx.linked_entities.Text, null, linkedMachines)));
     }
 
     // tg: TelecommsMonitor.tsx:148
@@ -75,7 +76,7 @@ public static class TelecommsMonitor
         var sortedMachines = machines.Where(m => m.Str("id").Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
 
         var titleButtons = new UiNode(UiKind.Fragment).With(
-            new UiNode(UiKind.Button) { Key = "search", Icon = "magnifying-glass", Selected = searching, Disabled = machines.Count == 0, Tooltip = "Search by ID", OnClick = () => c.SetState(list + ":searching", !searching) },
+            new UiNode(UiKind.Button) { Key = "search", Icon = "magnifying-glass", Selected = searching, Disabled = machines.Count == 0, Tooltip = Tx.search_by_id.Text, OnClick = () => c.SetState(list + ":searching", !searching) },
             buttons);
 
         UiNode body;
@@ -99,12 +100,12 @@ public static class TelecommsMonitor
                     Fluid = true,
                     AutoFocus = true,
                     TextValue = search,
-                    Tooltip = "Enter machine ID...",
+                    Tooltip = Tx.enter_machine_id.Text,
                     OnInput = v => c.SetState(list + ":search", v),
                 }) : null);
         }
         else
-            body = new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No machines connected!" };
+            body = new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_machines_connected.Text };
 
         return new UiNode(UiKind.Section) { Scrollable = true, Fill = true, Title = title, Buttons = titleButtons }.With(body);
     }

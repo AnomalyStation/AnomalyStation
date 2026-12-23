@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosCamera;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -34,30 +35,30 @@ public static class NtosCamera
                 Width = "320px",
                 Height = "320px",
             }));
-            items.Add(Field("name", "Name:", new UiNode(UiKind.Input)
+            items.Add(Field("name", Tx.name.Text, new UiNode(UiKind.Input)
             {
                 Key = "name", Fluid = true, Disabled = !canEdit, TextValue = data.Str("name"), MaxLength = (int)data.Num("maxNameLength"),
                 OnCommit = v => c.Act("setName", ("value", v ?? "")),
             }));
-            items.Add(Field("desc", "Description:", new UiNode(UiKind.Input)
+            items.Add(Field("desc", Tx.description.Text, new UiNode(UiKind.Input)
             {
                 Key = "desc", Fluid = true, Disabled = !canEdit, TextValue = data.Str("desc"), MaxLength = (int)data.Num("maxDescLength"),
                 OnCommit = v => c.Act("setDesc", ("value", v ?? "")),
             }));
-            items.Add(Field("caption", "Caption:", new UiNode(UiKind.TextArea)
+            items.Add(Field("caption", Tx.caption.Text, new UiNode(UiKind.TextArea)
             {
                 Key = "caption", Fluid = true, Height = "6rem", Wrap = true, Disabled = !canEdit, TextValue = data.Str("caption"),
                 MaxLength = (int)data.Num("maxCaptionLength"), OnCommit = v => c.Act("setCaption", ("value", v ?? "")),
             }));
             items.Add(new UiNode(UiKind.StackItem) { Key = "save", Align = "center" }.With(new UiNode(UiKind.Button)
             {
-                Text = "Save Photo", OnClick = () => c.Act("savePhoto"),
+                Text = Tx.save_photo.Text, OnClick = () => c.Act("savePhoto"),
             }));
             items.Add(new UiNode(UiKind.StackItem) { Key = "print", Align = "center" }.With(new UiNode(UiKind.Button)
             {
-                Text = "Print Photo",
+                Text = Tx.print_photo.Text,
                 Disabled = storedPaper < printCost,
-                Tooltip = storedPaper == 0 ? "You need at least " + TguiFormat.JsNumber(printCost) + " sheet" + (printCost == 1 ? "" : "s") + " of paper to print a photo." : null,
+                Tooltip = storedPaper == 0 ? Loc.T(Tx.you_need_at_least_sheet_of_paper, TguiFormat.JsNumber(printCost), printCost == 1 ? "" : "s") : null,
                 OnClick = () => c.Act("printPhoto"),
             }));
         }
@@ -65,12 +66,12 @@ public static class NtosCamera
         {
             items.Add(new UiNode(UiKind.StackItem) { Key = "notice" }.With(new UiNode(UiKind.NoticeBox)
             {
-                Text = "Phototrasen Images - Tap (right-click) with your tablet to snap a photo!",
+                Text = Tx.phototrasen_images_tap_right_click_with.Text,
             }));
         }
         items.Add(new UiNode(UiKind.StackItem) { Key = "size", Align = "center", Text = data.Str("size") });
-        items.Add(Aperture(c, "width", "Half Width Aperture:", "adjustWidth"));
-        items.Add(Aperture(c, "height", "Half Height Aperture:", "adjustHeight"));
+        items.Add(Aperture(c, "width", Tx.half_width_aperture.Text, "adjustWidth"));
+        items.Add(Aperture(c, "height", Tx.half_height_aperture.Text, "adjustHeight"));
         return new UiNode(UiKind.Stack) { Vertical = true, Fill = true, Width = "100%" }.With(items);
     }
 

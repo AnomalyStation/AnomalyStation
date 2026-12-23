@@ -1,0 +1,12 @@
+implant-mini-computer = Implant Mini-Computer
+eject-case = Eject Case
+saved-deathrattle-group = Saved Deathrattle Group: { $a1 }
+none = None
+current-deathrattle-group = Current Deathrattle Group: { $a1 }
+save-group = Save Group
+set-group = Set Group
+initialize-group = Initialize Group
+implant-information = Implant Information
+implant-extended-information = Implant Extended Information
+no-implant-case-detected-please-insert-o = No implant case detected. Please insert one to see its contents.
+implant-case-does-not-have-an-implant = Implant case does not have an implant. Please insert an implant to continue.

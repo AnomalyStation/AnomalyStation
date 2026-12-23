@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Cargo;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -39,16 +40,16 @@ public static class Cargo
         };
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs", Fluid = true }.With(
-            Tab("catalog", "list", "Catalog", false),
-            Tab("active requests", "envelope", "Requests (" + requests.Count + ")", requests.Count > 0));
+            Tab("catalog", "list", Tx.catalog.Text, false),
+            Tab(Tx.active_requests.Text, "envelope", Loc.T(Tx.requests, requests.Count), requests.Count > 0));
         if (!requestonly)
         {
-            tabs.With(Tab("cart", "shopping-cart", "Checkout (" + amount + ")", amount > 0));
-            tabs.With(Tab("help", "question", "Help", false));
+            tabs.With(Tab("cart", "shopping-cart", Loc.T(Tx.checkout, amount), amount > 0));
+            tabs.With(Tab("help", "question", Tx.help.Text, false));
         }
 
-        UiNode buttons = tab == "active requests" && !requestonly
-            ? new UiNode(UiKind.Button) { Key = "denyall", Icon = "times", Color = "transparent", Text = "Clear", OnClick = () => c.Act("denyall") }
+        UiNode buttons = tab == Tx.active_requests.Text && !requestonly
+            ? new UiNode(UiKind.Button) { Key = "denyall", Icon = "times", Color = "transparent", Text = Tx.clear.Text, OnClick = () => c.Act("denyall") }
             : tab is "catalog" or "cart" ? CartButtons(c, amount) : null;
 
         UiNode body = tab switch
@@ -78,19 +79,19 @@ public static class Cargo
             {
                 Key = "send",
                 Color = grocery ? "orange" : "green",
-                Tooltip = grocery ? "The kitchen is waiting for their grocery supply delivery!" : "",
+                Tooltip = grocery ? Tx.the_kitchen_is_waiting_for_their_grocery.Text : "",
                 Text = location,
                 OnClick = () => c.Act("send"),
             }
             : new UiNode(UiKind.Box) { Key = "send", Text = location };
         var list = new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "shuttle", Label = "Shuttle" }.With(shuttle),
-            new UiNode(UiKind.LabeledItem) { Key = "message", Label = "CentCom Message" }.With(new UiNode(UiKind.Box) { Key = "text", Text = data.Str("message") }));
+            new UiNode(UiKind.LabeledItem) { Key = "shuttle", Label = Tx.shuttle.Text }.With(shuttle),
+            new UiNode(UiKind.LabeledItem) { Key = "message", Label = Tx.centcom_message.Text }.With(new UiNode(UiKind.Box) { Key = "text", Text = data.Str("message") }));
         if (data.Truthy("loan") && !data.Truthy("requestonly"))
         {
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "loan", Label = "Loan" }.With(!data.Truthy("loan_dispatched")
-                ? new UiNode(UiKind.Button) { Key = "loanButton", Disabled = !(data.Truthy("away") && data.Truthy("docked")), Text = "Loan Shuttle", OnClick = () => c.Act("loan") }
-                : new UiNode(UiKind.Box) { Key = "loaned", Color = "bad", Text = "Loaned to Centcom" }));
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "loan", Label = Tx.loan.Text }.With(!data.Truthy("loan_dispatched")
+                ? new UiNode(UiKind.Button) { Key = "loanButton", Disabled = !(data.Truthy("away") && data.Truthy("docked")), Text = Tx.loan_shuttle.Text, OnClick = () => c.Act("loan") }
+                : new UiNode(UiKind.Box) { Key = "loaned", Color = "bad", Text = Tx.loaned_to_centcom.Text }));
         }
         return new UiNode(UiKind.Section)
         {
@@ -106,10 +107,10 @@ public static class Cargo
         UiValue data = c.Data;
         bool canClear = !data.Truthy("requestonly") && data.Truthy("can_send") && data.Truthy("can_approve_requests") && data.Get("cart").Items.Count > 0;
         double total = data.Get("cart").Items.Sum(entry => entry.Num("cost"));
-        string count = amount == 0 ? "Cart is empty" : amount == 1 ? "1 item" : amount + " items";
+        string count = amount == 0 ? Tx.cart_is_empty.Text : amount == 1 ? Tx.n1_item.Text : Loc.T(Tx.items, amount);
         return new UiNode(UiKind.Fragment).With(
             new UiNode(UiKind.Box) { Key = "count", Text = count + " " + (total > 0 ? "(" + TguiFormat.FormatMoney(total) + data.Str("displayed_currency_name") + ")" : "") },
-            new UiNode(UiKind.Button) { Key = "clear", Disabled = !canClear, Icon = "times", Color = "transparent", Text = "Clear", OnClick = () => c.Act("clear") });
+            new UiNode(UiKind.Button) { Key = "clear", Disabled = !canClear, Icon = "times", Color = "transparent", Text = Tx.clear.Text, OnClick = () => c.Act("clear") });
     }
 
     // tg: Cargo/CargoCatalog.tsx:25
@@ -175,8 +176,8 @@ public static class Cargo
                 Fluid = true,
                 Color = selfPaid ? "caution" : "transparent",
                 Icon = selfPaid ? "check-square-o" : "square-o",
-                Tooltip = "Use your own funds to purchase items.",
-                Text = "Buy Privately",
+                Tooltip = Tx.use_your_own_funds_to_purchase_items.Text,
+                Text = Tx.buy_privately.Text,
                 OnClick = () => c.Act("toggleprivate"),
             }));
         }
@@ -224,11 +225,11 @@ public static class Cargo
             {
                 var icons = new UiNode(UiKind.Stack) { Key = "icons", Reverse = true };
                 if (pack.Truthy("small_item"))
-                    icons.With(new UiNode(UiKind.StackItem) { Key = "small" }.With(new UiNode(UiKind.Icon) { Key = "icon", Tooltip = "Small Item", Icon = "compress-alt", Color = "purple" }));
+                    icons.With(new UiNode(UiKind.StackItem) { Key = "small" }.With(new UiNode(UiKind.Icon) { Key = "icon", Tooltip = Tx.small_item.Text, Icon = "compress-alt", Color = "purple" }));
                 if (pack.Truthy("access"))
-                    icons.With(new UiNode(UiKind.StackItem) { Key = "access" }.With(new UiNode(UiKind.Icon) { Key = "icon", Tooltip = "Restricted", Icon = "lock", Color = "average" }));
+                    icons.With(new UiNode(UiKind.StackItem) { Key = "access" }.With(new UiNode(UiKind.Icon) { Key = "icon", Tooltip = Tx.restricted.Text, Icon = "lock", Color = "average" }));
                 if (pack.Truthy("contraband"))
-                    icons.With(new UiNode(UiKind.StackItem) { Key = "contraband" }.With(new UiNode(UiKind.Icon) { Key = "icon", Tooltip = "Contraband", Icon = "pastafarianism", Color = "bad" }));
+                    icons.With(new UiNode(UiKind.StackItem) { Key = "contraband" }.With(new UiNode(UiKind.Icon) { Key = "icon", Tooltip = Tx.contraband.Text, Icon = "pastafarianism", Color = "bad" }));
                 row.With(new UiNode(UiKind.StackItem) { Key = "icons" }.With(icons));
             }
             var prices = new UiNode(UiKind.Stack) { Key = "prices", Vertical = true, Color = "gold", FontSize = 0.85 }.With(
@@ -269,14 +270,14 @@ public static class Cargo
             });
         }
         if (contents.Children.Count == 0)
-            contents.With(new UiNode(UiKind.Box) { Key = "unknown", Color = "label", TextAlign = "center", Text = "We can't find information about even the approximate contents of this order." });
+            contents.With(new UiNode(UiKind.Box) { Key = "unknown", Color = "label", TextAlign = "center", Text = Tx.we_cant_find_information_about_even_the.Text });
         return new UiNode(UiKind.Modal) { Key = "info", Width = "50%", Height = "50%" }.With(
             new UiNode(UiKind.Section)
             {
                 Key = "title",
                 Title = pack.Str("name"),
                 Buttons = new UiNode(UiKind.Button) { Key = "close", Icon = "close", Color = "bad", OnClick = () => c.SetState<string>(ContentsKey, null) },
-            }.With(new UiNode(UiKind.Box) { Key = "desc", Text = pack.Str("desc") ?? "No description available." }),
+            }.With(new UiNode(UiKind.Box) { Key = "desc", Text = pack.Str("desc") ?? Tx.no_description_available.Text }),
             contents);
     }
 
@@ -300,8 +301,8 @@ public static class Cargo
                     Key = "confirmButton",
                     Color = "green",
                     Disabled = !sendable,
-                    Text = "Confirm the order",
-                    Tooltip = sendable ? "" : "Shuttle is at " + data.Str("location"),
+                    Text = Tx.confirm_the_order.Text,
+                    Tooltip = sendable ? "" : Loc.T(Tx.shuttle_is_at, data.Str("location")),
                     OnClick = () => c.Act("send"),
                 }));
             root.With(new UiNode(UiKind.StackItem) { Key = "confirm" }.With(new UiNode(UiKind.Section) { Key = "confirmSection", TextAlign = "right" }.With(confirm)));
@@ -318,15 +319,15 @@ public static class Cargo
         double maxOrder = data.Num("max_order");
         bool isValid = c.UseState("cartAmountValid", true);
         if (cart.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "empty", Text = "Nothing in cart" };
+            return new UiNode(UiKind.NoticeBox) { Key = "empty", Text = Tx.nothing_in_cart.Text };
 
         var table = new UiNode(UiKind.Table) { Key = "cartTable" }.With(
             new UiNode(UiKind.TableRow) { Key = "head", Color = "gray" }.With(
-                new UiNode(UiKind.TableCell) { Key = "id", Bold = true, Text = "ID" },
-                new UiNode(UiKind.TableCell) { Key = "type", Bold = true, Text = "Supply Type" },
-                new UiNode(UiKind.TableCell) { Key = "amount", Bold = true, Text = "Amount" },
+                new UiNode(UiKind.TableCell) { Key = "id", Bold = true, Text = Tx.id.Text },
+                new UiNode(UiKind.TableCell) { Key = "type", Bold = true, Text = Tx.supply_type.Text },
+                new UiNode(UiKind.TableCell) { Key = "amount", Bold = true, Text = Tx.amount.Text },
                 new UiNode(UiKind.TableCell) { Key = "tags", Bold = true },
-                new UiNode(UiKind.TableCell) { Key = "cost", Bold = true, TextAlign = "right", Text = "Cost" }));
+                new UiNode(UiKind.TableCell) { Key = "cost", Bold = true, TextAlign = "right", Text = Tx.cost.Text }));
         foreach (UiValue entry in cart)
         {
             string name = entry.Str("object");
@@ -357,9 +358,9 @@ public static class Cargo
             }
             var tags = new UiNode(UiKind.TableCell) { Key = "tags", Color = "average" };
             if (entry.Truthy("paid"))
-                tags.With(new UiNode(UiKind.Box) { Key = "paid", Bold = true, Text = "[Private x " + entry.Str("amount") + "]" });
+                tags.With(new UiNode(UiKind.Box) { Key = "paid", Bold = true, Text = Loc.T(Tx.private_x, entry.Str("amount")) });
             if (entry.Truthy("dep_order"))
-                tags.With(new UiNode(UiKind.Box) { Key = "dep", Bold = true, Text = "[Department x " + entry.Str("amount") + "]" });
+                tags.With(new UiNode(UiKind.Box) { Key = "dep", Bold = true, Text = Loc.T(Tx.department_x, entry.Str("amount")) });
             table.With(new UiNode(UiKind.TableRow) { Key = "entry:" + entry.Str("id"), Candystripe = true }.With(
                 new UiNode(UiKind.TableCell) { Key = "id", Color = "label", Text = "#" + entry.Str("id") },
                 new UiNode(UiKind.TableCell) { Key = "name", Text = name },
@@ -377,19 +378,19 @@ public static class Cargo
         var requests = data.Get("requests").Items;
         var section = new UiNode(UiKind.Section) { Key = "requests", Fill = true, Scrollable = true };
         if (requests.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "good", Text = "No Requests" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "good", Text = Tx.no_requests.Text });
 
         bool canAct = (!data.Truthy("requestonly") || data.Truthy("can_send")) && data.Truthy("can_approve_requests");
         string currency = data.Str("displayed_currency_name");
         var head = new UiNode(UiKind.TableRow) { Key = "head", Color = "gray" }.With(
-            new UiNode(UiKind.TableCell) { Key = "id", Bold = true, Text = "ID" },
-            new UiNode(UiKind.TableCell) { Key = "object", Bold = true, Text = "Object" },
-            new UiNode(UiKind.TableCell) { Key = "orderer", Bold = true, Text = "Orderer" },
-            new UiNode(UiKind.TableCell) { Key = "reason", Bold = true, Text = "Reason" },
-            new UiNode(UiKind.TableCell) { Key = "account", Bold = true, Text = "Account" },
-            new UiNode(UiKind.TableCell) { Key = "cost", Bold = true, Text = "Cost" });
+            new UiNode(UiKind.TableCell) { Key = "id", Bold = true, Text = Tx.id.Text },
+            new UiNode(UiKind.TableCell) { Key = "object", Bold = true, Text = Tx.@object.Text },
+            new UiNode(UiKind.TableCell) { Key = "orderer", Bold = true, Text = Tx.orderer.Text },
+            new UiNode(UiKind.TableCell) { Key = "reason", Bold = true, Text = Tx.reason.Text },
+            new UiNode(UiKind.TableCell) { Key = "account", Bold = true, Text = Tx.account.Text },
+            new UiNode(UiKind.TableCell) { Key = "cost", Bold = true, Text = Tx.cost.Text });
         if (canAct)
-            head.With(new UiNode(UiKind.TableCell) { Key = "actions", Bold = true, Text = "Actions" });
+            head.With(new UiNode(UiKind.TableCell) { Key = "actions", Bold = true, Text = Tx.actions.Text });
         var table = new UiNode(UiKind.Table) { Key = "table" }.With(head);
         foreach (UiValue request in requests)
         {
@@ -422,30 +423,30 @@ public static class Cargo
     private static UiNode Help()
     {
         UiNode Step(string key, string number, string text) => new UiNode(UiKind.Box) { Key = key, Text = number + " " + text };
-        var departments = new UiNode(UiKind.Section) { Key = "departments", Color = "label", Title = "Department Orders" }.With(
+        var departments = new UiNode(UiKind.Section) { Key = "departments", Color = "label", Title = Tx.department_orders.Text }.With(
             new UiNode(UiKind.Box) { Key = "order", Text = OrderText },
-            new UiNode(UiKind.Box) { Key = "examine", Text = "Examine a department order crate to get specific details about where the crate needs to go." });
-        var mules = new UiNode(UiKind.Section) { Key = "mules", Title = "MULEbots" }.With(
-            new UiNode(UiKind.Box) { Key = "about", Color = "label", Text = "MULEbots are slow but loyal delivery bots that will get crates delivered with minimal technician effort required. It is slow, though, and can be tampered with while en route." },
-            new UiNode(UiKind.Box) { Key = "setup", Bold = true, Color = "green", Text = "Setting up a MULEbot is easy:" },
-            Step("s1", "1.", "Drag the crate you want to deliver next to the MULEbot."),
-            Step("s2", "2.", "Drag the crate on top of MULEbot. It should load on."),
-            Step("s3", "3.", "Open your PDA."),
-            Step("s4", "4.", "Click Delivery Bot Control."),
-            Step("s5", "5.", "Click Scan for Active Bots."),
-            Step("s6", "6.", "Choose your MULE."),
-            Step("s7", "7.", "Click on Destination: (set)."),
-            Step("s8", "8.", "Choose a destination and click OK."),
-            Step("s9", "9.", "Click Proceed."));
-        var disposals = new UiNode(UiKind.Section) { Key = "disposals", Title = "Disposals Delivery System" }.With(
+            new UiNode(UiKind.Box) { Key = "examine", Text = Tx.examine_a_department_order_crate_to_get.Text });
+        var mules = new UiNode(UiKind.Section) { Key = "mules", Title = Tx.mulebots.Text }.With(
+            new UiNode(UiKind.Box) { Key = "about", Color = "label", Text = Tx.mulebots_are_slow_but_loyal_delivery_bot.Text },
+            new UiNode(UiKind.Box) { Key = "setup", Bold = true, Color = "green", Text = Tx.setting_up_a_mulebot_is_easy.Text },
+            Step("s1", "1.", Tx.drag_the_crate_you_want_to_deliver.Text),
+            Step("s2", "2.", Tx.drag_the_crate_on_top_of_mulebot.Text),
+            Step("s3", "3.", Tx.open_your_pda.Text),
+            Step("s4", "4.", Tx.click_delivery_bot_control.Text),
+            Step("s5", "5.", Tx.click_scan_for_active_bots.Text),
+            Step("s6", "6.", Tx.choose_your_mule.Text),
+            Step("s7", "7.", Tx.click_on_destination_set.Text),
+            Step("s8", "8.", Tx.choose_a_destination_and_click_ok.Text),
+            Step("s9", "9.", Tx.click_proceed.Text));
+        var disposals = new UiNode(UiKind.Section) { Key = "disposals", Title = Tx.disposals_delivery_system.Text }.With(
             new UiNode(UiKind.Box) { Key = "about", Color = "label", Text = DisposalText },
-            new UiNode(UiKind.Box) { Key = "easier", Bold = true, Color = "green", Text = "Using the Disposals Delivery System is even easier:" },
-            Step("s1", "1.", "Wrap your item/crate in packaging paper."),
-            Step("s2", "2.", "Use the destinations tagger to choose where to send it."),
-            Step("s3", "3.", "Tag the package."),
-            Step("s4", "4.", "Stick it on the conveyor and let the system handle it."));
+            new UiNode(UiKind.Box) { Key = "easier", Bold = true, Color = "green", Text = Tx.using_the_disposals_delivery_system_is_e.Text },
+            Step("s1", "1.", Tx.wrap_your_item_crate_in_packaging_paper.Text),
+            Step("s2", "2.", Tx.use_the_destinations_tagger_to_choose_wh.Text),
+            Step("s3", "3.", Tx.tag_the_package.Text),
+            Step("s4", "4.", Tx.stick_it_on_the_conveyor_and_let.Text));
         return new UiNode(UiKind.Stack) { Key = "help", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "helpSection", Fill = true, Scrollable = true }.With(departments, mules, disposals)),
-            new UiNode(UiKind.StackItem) { Key = "notice" }.With(new UiNode(UiKind.NoticeBox) { Key = "ask", Color = "info", TextAlign = "center", Text = "Pondering something not included here? When in doubt, ask the QM!" }));
+            new UiNode(UiKind.StackItem) { Key = "notice" }.With(new UiNode(UiKind.NoticeBox) { Key = "ask", Color = "info", TextAlign = "center", Text = Tx.pondering_something_not_included_here_wh.Text }));
     }
 }

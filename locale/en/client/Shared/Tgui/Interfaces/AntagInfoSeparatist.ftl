@@ -1,0 +1,9 @@
+you-are-the-separatist-for-a-free = You are the Separatist for a free { $a1 }!
+s-objectives = { $a1 }'s objectives:
+frequently-asked-questions = Frequently Asked Questions:
+what-even-is-a-separatist = "What even IS a Separatist?"
+separatists-are-semi-antagonists-that-ev = Separatists are semi-antagonists that every department is filled with when the round starts. They do not have the permission to freely go about and kill, but rather defend the soverignity of their department. You may actually recognize them by their historical mode they existed from: Nations!
+what-am-i-supposed-to-do = "What am I supposed to do?"
+each-department-nation-has-an-objective = Each department (nation) has an objective. It's a freeform objective, so try your best to follow it as you would a freeform abductor objective. From experience, eventually nations conflict and devolve into war. As long as both departments know what and why conflict is starting, that's a green light to attack opposing nations.
+is-the-best-nation = "Is { $a1 } the best nation?"
+yes = Yes.

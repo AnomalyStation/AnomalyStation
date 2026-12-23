@@ -9,16 +9,14 @@ namespace Anomaly.Core.Locale;
 /// </summary>
 public static class LocaleHtml
 {
-    /// <param name="html">The English line.</param>
-    /// <param name="missed">Called with each run of text that has letters and no translation.</param>
-    public static string Translate(string html, LocaleData lang, Action<string> missed = null) =>
-        lang == null ? html : Translate(html, s => lang.Text(s), missed);
-
     /// <summary>
-    /// The same walk with any lookup: <paramref name="lookup"/> is asked for each candidate text (trimmed, and with
+    /// The line with its texts replaced: <paramref name="lookup"/> is asked for each candidate text (trimmed, and with
     /// HTML character references resolved) and answers its replacement or null. A lookup that always answers null
     /// sees every candidate of the line, which is how a server finds the parts of a line it has records for.
     /// </summary>
+    /// <param name="html">The English line.</param>
+    /// <param name="lookup">Answers a text's replacement, or null.</param>
+    /// <param name="missed">Called with each run of text that has letters and no translation.</param>
     public static string Translate(string html, Func<string, string> lookup, Action<string> missed = null)
     {
         if (lookup == null || string.IsNullOrEmpty(html)) return html;

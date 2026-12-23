@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosAlertConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,13 +16,13 @@ public static class AtmosAlertConsole
         IReadOnlyList<UiValue> minor = c.Data.Arr("minor");
 
         // <ul>: each <li> a line with its bullet, the alerts' buttons in theirs
-        var section = new UiNode(UiKind.Section) { Key = "alarms", Title = "Alarms" };
+        var section = new UiNode(UiKind.Section) { Key = "alarms", Title = Tx.alarms.Text };
         if (priority.Count == 0)
-            section.With(new UiNode(UiKind.Box) { Key = "no-priority", Color = "good", Text = "• No priority alerts" });
+            section.With(new UiNode(UiKind.Box) { Key = "no-priority", Color = "good", Text = Tx.no_priority_alerts.Text });
         foreach (UiValue alert in priority)
             section.With(Alert(c, "priority:", alert.AsStr(), "bad"));
         if (minor.Count == 0)
-            section.With(new UiNode(UiKind.Box) { Key = "no-minor", Color = "good", Text = "• No minor alerts" });
+            section.With(new UiNode(UiKind.Box) { Key = "no-minor", Color = "good", Text = Tx.no_minor_alerts.Text });
         foreach (UiValue alert in minor)
             section.With(Alert(c, "minor:", alert.AsStr(), "average"));
 

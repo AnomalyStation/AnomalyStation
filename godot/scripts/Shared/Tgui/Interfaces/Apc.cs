@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Apc;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,18 +17,18 @@ public static class Apc
     // tg: Apc.jsx:24
     private static (string Color, string ExternalPowerText, string ChargingText) PowerStatus(double status) => status switch
     {
-        2 => ("good", "External Power", "Fully Charged"),
-        1 => ("average", "Low External Power", "Charging: "),
-        _ => ("bad", "No External Power", "Not Charging"),
+        2 => ("good", Tx.external_power.Text, Tx.fully_charged.Text),
+        1 => ("average", Tx.low_external_power.Text, Tx.charging.Text),
+        _ => ("bad", Tx.no_external_power.Text, Tx.not_charging.Text),
     };
 
     // tg: Apc.jsx:42
     private static (string Icon, string Content, string Action)? MalfStatus(double status) => status switch
     {
-        1 => ("terminal", "Override Programming", "hack"),
-        2 => ("caret-square-down", "Shunt Core Process", "occupy"),
-        3 => ("caret-square-left", "Return to Main Core", "deoccupy"),
-        4 => ("caret-square-down", "Shunt Core Process", "occupy"),
+        1 => ("terminal", Tx.override_programming.Text, "hack"),
+        2 => ("caret-square-down", Tx.shunt_core_process.Text, "occupy"),
+        3 => ("caret-square-left", Tx.return_to_main_core.Text, "deoccupy"),
+        4 => ("caret-square-down", Tx.shunt_core_process.Text, "occupy"),
         _ => null,
     };
 
@@ -45,16 +46,16 @@ public static class Apc
         {
             // tg: Apc.jsx:76
             return new UiNode(UiKind.NoticeBox) { Key = "failure", Color = "info", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Bold = true, FontSize = "1.17em", Text = "SYSTEM FAILURE" },
-                new UiNode(UiKind.Box) { Text = "I/O regulators have malfunctioned!" },
-                new UiNode(UiKind.Box) { Text = "Awaiting system reboot." },
-                new UiNode(UiKind.Box) { Text = "Executing software reboot in " + TguiFormat.JsNumber(data.Num("failTime")) + " seconds..." },
+                new UiNode(UiKind.Box) { Bold = true, FontSize = "1.17em", Text = Tx.system_failure.Text },
+                new UiNode(UiKind.Box) { Text = Tx.i_o_regulators_have_malfunctioned.Text },
+                new UiNode(UiKind.Box) { Text = Tx.awaiting_system_reboot.Text },
+                new UiNode(UiKind.Box) { Text = Loc.T(Tx.executing_software_reboot_in_seconds, TguiFormat.JsNumber(data.Num("failTime"))) },
                 new UiNode(UiKind.Button)
                 {
                     Key = "reboot",
                     Icon = "sync",
-                    Text = "Reboot Now",
-                    Tooltip = "Force an interface reset.",
+                    Text = Tx.reboot_now.Text,
+                    Tooltip = Tx.force_an_interface_reset.Text,
                     OnClick = () => c.Act("reboot"),
                 });
         }
@@ -73,12 +74,12 @@ public static class Apc
                 Key = title,
                 Label = title,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Box) { Key = "state", Color = status >= 2 ? "good" : "bad", Text = status >= 2 ? "On" : "Off" },
+                    new UiNode(UiKind.Box) { Key = "state", Color = status >= 2 ? "good" : "bad", Text = status >= 2 ? Tx.on.Text : Tx.off.Text },
                     new UiNode(UiKind.Button)
                     {
                         Key = "auto",
                         Icon = "sync",
-                        Text = "Auto",
+                        Text = Tx.auto.Text,
                         Selected = !locked && (status == 1 || status == 3),
                         Disabled = locked,
                         OnClick = () => c.Act("channel", Params("auto")),
@@ -87,7 +88,7 @@ public static class Apc
                     {
                         Key = "on",
                         Icon = "power-off",
-                        Text = "On",
+                        Text = Tx.on.Text,
                         Selected = !locked && status == 2,
                         Disabled = locked,
                         OnClick = () => c.Act("channel", Params("on")),
@@ -96,7 +97,7 @@ public static class Apc
                     {
                         Key = "off",
                         Icon = "times",
-                        Text = "Off",
+                        Text = Tx.off.Text,
                         Selected = !locked && status == 0,
                         Disabled = locked,
                         OnClick = () => c.Act("channel", Params("off")),
@@ -104,7 +105,7 @@ public static class Apc
             }.With(new UiNode(UiKind.Box) { Text = channel.Str("powerLoad") }));
         }
         // tg: Apc.jsx:190
-        channels.With(new UiNode(UiKind.LabeledItem) { Key = "total", Label = "Total Load" }.With(
+        channels.With(new UiNode(UiKind.LabeledItem) { Key = "total", Label = Tx.total_load.Text }.With(
             new UiNode(UiKind.Box) { Bold = true, Text = data.Str("totalLoad") }));
 
         bool isOperating = data.Truthy("isOperating");
@@ -115,33 +116,33 @@ public static class Apc
             // tg: Apc.jsx:99
             AirAlarm.InterfaceLockNoticeBox(c, siliconUser: data.Truthy("remoteAccess") || siliconUser, preventLocking: data.Truthy("remoteAccess")),
             // tg: Apc.jsx:103
-            new UiNode(UiKind.Section) { Key = "status", Title = "Power Status" }.With(
+            new UiNode(UiKind.Section) { Key = "status", Title = Tx.power_status.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "breaker",
-                        Label = "Main Breaker",
+                        Label = Tx.main_breaker.Text,
                         Buttons = new UiNode(UiKind.Button)
                         {
                             Key = "breaker",
                             Icon = isOperating ? "power-off" : "times",
-                            Text = isOperating ? "On" : "Off",
+                            Text = isOperating ? Tx.on.Text : Tx.off.Text,
                             Selected = isOperating && !locked,
                             Disabled = locked,
                             OnClick = () => c.Act("breaker"),
                         },
                     }.With(new UiNode(UiKind.Box) { Color = externalPowerStatus.Color, Text = "[ " + externalPowerStatus.ExternalPowerText + " ]" }),
-                    new UiNode(UiKind.LabeledItem) { Key = "cell", Label = "Power Cell" }.With(
+                    new UiNode(UiKind.LabeledItem) { Key = "cell", Label = Tx.power_cell.Text }.With(
                         new UiNode(UiKind.ProgressBar) { Key = "cell", Color = "good", Value = adjustedCellChange }),
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "charge",
-                        Label = "Charge Mode",
+                        Label = Tx.charge_mode.Text,
                         Buttons = new UiNode(UiKind.Button)
                         {
                             Key = "charge",
                             Icon = chargeMode ? "sync" : "times",
-                            Text = chargeMode ? "Auto" : "Off",
+                            Text = chargeMode ? Tx.auto.Text : Tx.off.Text,
                             Disabled = locked,
                             OnClick = () => c.Act("charge"),
                         },
@@ -151,31 +152,31 @@ public static class Apc
                         Text = "[ " + chargingStatus.ChargingText + (data.Num("chargingStatus") == 1 ? data.Str("chargingPowerDisplay") : "") + " ]",
                     }))),
             // tg: Apc.jsx:142
-            new UiNode(UiKind.Section) { Key = "channels", Title = "Power Channels" }.With(channels),
+            new UiNode(UiKind.Section) { Key = "channels", Title = Tx.power_channels.Text }.With(channels),
             // tg: Apc.jsx:195
             new UiNode(UiKind.Section)
             {
                 Key = "misc",
-                Title = "Misc",
+                Title = Tx.misc.Text,
                 Buttons = siliconUser
                     ? new UiNode(UiKind.Fragment).With(
                         data.Truthy("malfStatus") && malfStatus is { } malf
                             ? new UiNode(UiKind.Button) { Key = "malf", Icon = malf.Icon, Text = malf.Content, Color = "bad", OnClick = () => c.Act(malf.Action) }
                             : null,
-                        new UiNode(UiKind.Button) { Key = "overload", Icon = "lightbulb-o", Text = "Overload", OnClick = () => c.Act("overload") })
+                        new UiNode(UiKind.Button) { Key = "overload", Icon = "lightbulb-o", Text = Tx.overload.Text, OnClick = () => c.Act("overload") })
                     : null,
             }.With(
                 new UiNode(UiKind.LabeledList).With(
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "cover",
-                        Label = "Cover Lock",
+                        Label = Tx.cover_lock.Text,
                         Buttons = new UiNode(UiKind.Button)
                         {
                             Key = "cover",
-                            Tooltip = "APC cover can be pried open with a crowbar.",
+                            Tooltip = Tx.apc_cover_can_be_pried_open_with.Text,
                             Icon = coverLocked ? "lock" : "unlock",
-                            Text = coverLocked ? "Engaged" : "Disengaged",
+                            Text = coverLocked ? Tx.engaged.Text : Tx.disengaged.Text,
                             Disabled = locked,
                             OnClick = () => c.Act("cover"),
                         },
@@ -183,13 +184,13 @@ public static class Apc
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "emergency",
-                        Label = "Emergency Lighting",
+                        Label = Tx.emergency_lighting.Text,
                         Buttons = new UiNode(UiKind.Button)
                         {
                             Key = "emergency_lighting",
-                            Tooltip = "Lights use internal power cell when there is no power available.",
+                            Tooltip = Tx.lights_use_internal_power_cell_when_ther.Text,
                             Icon = "lightbulb-o",
-                            Text = data.Truthy("emergencyLights") ? "Enabled" : "Disabled",
+                            Text = data.Truthy("emergencyLights") ? Tx.enabled.Text : Tx.disabled.Text,
                             Disabled = locked,
                             OnClick = () => c.Act("emergency_lighting"),
                         },
@@ -197,13 +198,13 @@ public static class Apc
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "nightshift",
-                        Label = "Night Shift Lighting",
+                        Label = Tx.night_shift_lighting.Text,
                         Buttons = new UiNode(UiKind.Button)
                         {
                             Key = "toggle_nightshift",
-                            Tooltip = "Dim lights to reduce power consumption.",
+                            Tooltip = Tx.dim_lights_to_reduce_power_consumption.Text,
                             Icon = "lightbulb-o",
-                            Text = data.Truthy("nightshiftLights") ? "Enabled" : "Disabled",
+                            Text = data.Truthy("nightshiftLights") ? Tx.enabled.Text : Tx.disabled.Text,
                             Disabled = data.Truthy("disable_nightshift_toggle"),
                             OnClick = () => c.Act("toggle_nightshift"),
                         },

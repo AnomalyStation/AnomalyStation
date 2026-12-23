@@ -1,0 +1,16 @@
+area-name = Area Name
+breakdown = Breakdown
+dismantle = Dismantle
+turfs = Turfs
+max-share = Max Share
+display = Display
+ssair-control-panel = SSAir Control Panel
+freeze-subsystem = Freeze Subsystem
+unfreeze-subsystem = Unfreeze Subsystem
+fire-cnt = Fire Cnt: { $a1 }
+active-turfs = Active Turfs: { $a1 }
+excited-groups = Excited Groups: { $a1 }
+hotspots = Hotspots: { $a1 }
+superconductors = Superconductors: { $a1 }
+personal-view = Personal View
+display-all = Display all

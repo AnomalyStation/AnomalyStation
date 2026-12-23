@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SkillPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,25 +25,25 @@ public static class SkillPanel
                 new UiNode(UiKind.Box) { Key = "desc", Color = "#FFDB58", Bold = true, Text = skill.Str("desc") },
                 // tg: SkillPanel.jsx:83  Level: the level name in hsl(lvlnum * 50, 50%, 50%)
                 new UiNode(UiKind.Stack) { Key = "level" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "label", Text = "Level: [" },
+                    new UiNode(UiKind.StackItem) { Key = "label", Text = Tx.level.Text },
                     new UiNode(UiKind.StackItem) { Key = "name", Bold = true, Color = LevelColor(lvlnum), Text = skill.Str("lvl") },
                     new UiNode(UiKind.StackItem) { Key = "close", Text = "]" }),
-                new UiNode(UiKind.Box) { Key = "exp", Text = $"Total Experience: [{skill.Str("exp")} XP]" },
+                new UiNode(UiKind.Box) { Key = "exp", Text = Loc.T(Tx.total_experience_xp, skill.Str("exp")) },
                 maxxed
                     ? new UiNode(UiKind.Stack) { Key = "next" }.With(
-                        new UiNode(UiKind.StackItem) { Key = "label", Text = "XP To Next Level:" },
+                        new UiNode(UiKind.StackItem) { Key = "label", Text = Tx.xp_to_next_level.Text },
                         new UiNode(UiKind.StackItem) { Key = "maxxed", Color = "lightgreen", Bold = true, Text = "[MAXXED]" })
-                    : new UiNode(UiKind.Box) { Key = "next", Text = $"XP To Next Level:[{skill.Str("exp_prog")} / {skill.Str("exp_req")}]" },
-                new UiNode(UiKind.Box) { Key = "overall", Text = $"Overall Skill Progress: [{skill.Str("exp")} / {skill.Str("max_exp")}]" },
+                    : new UiNode(UiKind.Box) { Key = "next", Text = Loc.T(Tx.xp_to_next_level_2, skill.Str("exp_prog"), skill.Str("exp_req")) },
+                new UiNode(UiKind.Box) { Key = "overall", Text = Loc.T(Tx.overall_skill_progress, skill.Str("exp"), skill.Str("max_exp")) },
                 new UiNode(UiKind.ProgressBar) { Key = "progress", Value = skill.Num("exp_percent"), Color = "good" },
                 new UiNode(UiKind.Stack) { Key = "buttons" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "adj" }.With(new UiNode(UiKind.Button) { Key = "adj_exp", Text = "Adjust Exp", OnClick = () => c.Act("adj_exp", ("skill", path)) }),
-                    new UiNode(UiKind.StackItem) { Key = "set" }.With(new UiNode(UiKind.Button) { Key = "set_exp", Text = "Set Exp", OnClick = () => c.Act("set_exp", ("skill", path)) }),
-                    new UiNode(UiKind.StackItem) { Key = "lvl" }.With(new UiNode(UiKind.Button) { Key = "set_lvl", Text = "Set Level", OnClick = () => c.Act("set_lvl", ("skill", path)) }))));
+                    new UiNode(UiKind.StackItem) { Key = "adj" }.With(new UiNode(UiKind.Button) { Key = "adj_exp", Text = Tx.adjust_exp.Text, OnClick = () => c.Act("adj_exp", ("skill", path)) }),
+                    new UiNode(UiKind.StackItem) { Key = "set" }.With(new UiNode(UiKind.Button) { Key = "set_exp", Text = Tx.set_exp.Text, OnClick = () => c.Act("set_exp", ("skill", path)) }),
+                    new UiNode(UiKind.StackItem) { Key = "lvl" }.With(new UiNode(UiKind.Button) { Key = "set_lvl", Text = Tx.set_level.Text, OnClick = () => c.Act("set_lvl", ("skill", path)) }))));
         }
         // tg: SkillPanel.jsx:26  <Window title="Manage Skills" width={600} height={500}>; the section's title is skills.playername of the
         // array (undefined in tg: no title)
-        return c.Window(600, 500, "Manage Skills", new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(
+        return c.Window(600, 500, Tx.manage_skills.Text, new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(
             new UiNode(UiKind.LabeledList) { Key = "skills" }.With(items.ToArray())));
     }
 

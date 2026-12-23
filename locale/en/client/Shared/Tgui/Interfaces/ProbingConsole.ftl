@@ -1,0 +1,14 @@
+machine-report = Machine Report
+scanner = Scanner
+close = Close
+open = Open
+name = Name
+status = Status
+deceased = Deceased
+unconscious = Unconscious
+conscious = Conscious
+experiments = Experiments
+probe = Probe
+dissect = Dissect
+analyze = Analyze
+no-subject = No Subject

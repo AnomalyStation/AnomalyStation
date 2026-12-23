@@ -1,0 +1,9 @@
+request-applicants = Request Applicants
+pay-out-to-this-applicant = Pay out to this applicant.
+cr = { $a1 } cr
+apply = Apply
+delete = Delete
+new-bounty = New Bounty
+submit-bounty = Submit bounty
+user-details = User Details
+reset-account = Reset Account

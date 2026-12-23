@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SpawnPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,8 +19,8 @@ public static class SpawnPanel
     // tg: constants.tsx
     private static readonly string[] SpawnLocationOptions =
     {
-        "Current location", "Current location (droppod)", "In own mob's hand", "At a marked object", "In the marked object",
-        "Targeted location", "Targeted location (droppod)", "In targeted mob's hand",
+        Tx.current_location.Text, Tx.current_location_droppod.Text, Tx.in_own_mobs_hand.Text, Tx.at_a_marked_object.Text, Tx.in_the_marked_object.Text,
+        Tx.targeted_location.Text, Tx.targeted_location_droppod.Text, Tx.in_targeted_mobs_hand.Text,
     };
 
     private static readonly Dictionary<string, string> SpawnLocationIcons = new()
@@ -33,11 +34,11 @@ public static class SpawnPanel
     private static readonly Dictionary<int, int> DirectionRotation = new() { [1] = 0, [5] = 45, [4] = 90, [6] = 135, [2] = 180, [10] = 225, [8] = 270, [9] = 315 };
     private static readonly Dictionary<int, string> DirectionNames = new()
     {
-        [1] = "NORTH", [2] = "SOUTH", [4] = "EAST", [8] = "WEST", [5] = "NORTHEAST", [6] = "SOUTHEAST", [9] = "NORTHWEST", [10] = "SOUTHWEST",
+        [1] = Tx.north.Text, [2] = Tx.south.Text, [4] = Tx.east.Text, [8] = Tx.west.Text, [5] = Tx.northeast.Text, [6] = Tx.southeast.Text, [9] = Tx.northwest.Text, [10] = Tx.southwest.Text,
     };
 
-    private static readonly string[] Kinds = { "Objects", "Turfs", "Mobs" };
-    private static readonly Dictionary<string, string> KindNames = new() { ["Objects"] = "Search objects", ["Turfs"] = "Search turfs", ["Mobs"] = "Search mobs" };
+    private static readonly string[] Kinds = { Tx.objects.Text, Tx.turfs.Text, Tx.mobs.Text };
+    private static readonly Dictionary<string, string> KindNames = new() { ["Objects"] = Tx.search_objects.Text, ["Turfs"] = Tx.search_turfs.Text, ["Mobs"] = Tx.search_mobs.Text };
 
     // tg: CreateObjectSettings.tsx:60  parseOffset: "x, y, z" as three whole numbers
     private static double[] ParseOffset(string text)
@@ -55,7 +56,7 @@ public static class SpawnPanel
     public static UiNode Render(TguiContext c)
     {
         UiValue d = c.Data;
-        string preciseMode = d.Str("precise_mode", "Off");
+        string preciseMode = d.Str("precise_mode", Tx.off.Text);
         bool anyPrecise = preciseMode != "Off";
         bool targetPrecise = preciseMode == "Target";
         bool markPrecise = preciseMode == "Mark";
@@ -64,13 +65,13 @@ public static class SpawnPanel
         // CreateObjectSettings.tsx:40  the settings the window keeps
         int amount = c.UseState("amount", 1);
         int cordsType = c.UseState("cordsType", 0);
-        string spawnLocation = c.UseState("spawnLocation", "Current location");
+        string spawnLocation = c.UseState("spawnLocation", Tx.current_location.Text);
         int direction = c.UseState("direction", 0);
         string objectName = c.UseState("objectName", "");
         string offset = c.UseState("offset", "");
         // CreateObject.tsx:39  the search settings
         string query = c.UseState("query", "");
-        string kind = c.UseState("kind", "Objects");
+        string kind = c.UseState("kind", Tx.objects.Text);
         bool searchByType = c.UseState("searchBy", false);
         bool hideMapping = c.UseState("hideMapping", false);
         bool showIcons = c.UseState("showIcons", false);
@@ -90,7 +91,7 @@ public static class SpawnPanel
             var settings = new Dictionary<string, object>
             {
                 ["atom_amount"] = (double)amount,
-                ["offset_type"] = cordsType != 0 ? "Absolute offset" : "Relative offset",
+                ["offset_type"] = cordsType != 0 ? Tx.absolute_offset.Text : Tx.relative_offset.Text,
                 ["where_target_type"] = spawnLocation,
                 ["atom_dir"] = (double)DirValues[direction],
                 ["offset"] = UiValue.ListOf(ParseOffset(offset).Select(UiValue.Of)),
@@ -129,7 +130,7 @@ public static class SpawnPanel
 
         // CreateObjectSettings.tsx:288  the amount and direction row
         UiNode amountRow = new UiNode(UiKind.Stack) { Key = "amount-row", Align = "center" }.With(
-            Label("label", "Amnt.:"),
+            Label("label", Tx.amnt.Text),
             Cell("amount", new UiNode(UiKind.NumberInput)
             {
                 Key = "amount", Width = "45px", MinValue = 1, MaxValue = 100, Step = 1, Value = amount, Disabled = anyPrecise, CommitOnly = true,
@@ -139,7 +140,7 @@ public static class SpawnPanel
                     Send("atom_amount", v);
                 },
             }),
-            Cell("dir-label", new UiNode(UiKind.Box) { Text = "Dir:" }),
+            Cell("dir-label", new UiNode(UiKind.Box) { Text = Tx.dir.Text }),
             Cell("dir", new UiNode(UiKind.Button)
             {
                 Key = "dir", Tooltip = DirectionNames[DirValues[direction]], Disabled = anyPrecise,
@@ -165,21 +166,21 @@ public static class SpawnPanel
         // :349  the offset row
         bool offsetDisabled = isTargetMode || isMarkLocation || anyPrecise;
         UiNode offsetRow = new UiNode(UiKind.Stack) { Key = "offset-row", Align = "center" }.With(
-            Label("label", "Offset:"),
+            Label("label", Tx.offset.Text),
             Cell("type", new UiNode(UiKind.Button)
             {
-                Key = "offset-type", Text = cordsType != 0 ? "A" : "R", Tooltip = cordsType != 0 ? "Absolute" : "Relative", Disabled = offsetDisabled,
+                Key = "offset-type", Text = cordsType != 0 ? "A" : "R", Tooltip = cordsType != 0 ? Tx.absolute.Text : Tx.relative.Text, Disabled = offsetDisabled,
                 OnClick = () =>
                 {
                     int next = cordsType != 0 ? 0 : 1;
                     c.SetState("cordsType", next);
-                    Send("offset_type", next != 0 ? "Absolute offset" : "Relative offset");
+                    Send("offset_type", next != 0 ? Tx.absolute_offset.Text : Tx.relative_offset.Text);
                     DisablePreciseMode();
                 },
             }),
             new UiNode(UiKind.StackItem) { Key = "offset", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
-                Key = "offset", Fluid = true, Tooltip = "x, y, z", TextValue = offset, Disabled = offsetDisabled,
+                Key = "offset", Fluid = true, Tooltip = Tx.x_y_z.Text, TextValue = offset, Disabled = offsetDisabled,
                 OnInput = v =>
                 {
                     c.Local.SetQuiet("offset", v);
@@ -189,10 +190,10 @@ public static class SpawnPanel
 
         // :393  the name row
         UiNode nameRow = new UiNode(UiKind.Stack) { Key = "name-row", Align = "center" }.With(
-            Label("label", "Name:"),
+            Label("label", Tx.name.Text),
             new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
-                Key = "name", Fluid = true, Tooltip = "leave empty for initial", TextValue = objectName, Disabled = anyPrecise,
+                Key = "name", Fluid = true, Tooltip = Tx.leave_empty_for_initial.Text, TextValue = objectName, Disabled = anyPrecise,
                 OnInput = v =>
                 {
                     c.Local.SetQuiet("objectName", v);
@@ -206,16 +207,16 @@ public static class SpawnPanel
             Key = key, Icon = icon, Tooltip = tooltip, OnClick = click, Disabled = disabled, Selected = selected,
         });
         UiNode smallButtons = new UiNode(UiKind.Stack) { Key = "small", Vertical = true }.With(
-            Small("advanced", "gear", "Advanced settings", () =>
+            Small("advanced", "gear", Tx.advanced_settings.Text, () =>
             {
                 c.SetState("advanced", true);
                 c.Act("get-icon-states");
             }, anyPrecise),
-            Small("reset", "trash", "Reset advanced settings", () =>
+            Small("reset", "trash", Tx.reset_advanced_settings.Text, () =>
             {
                 c.SetState("amount", 1);
                 c.SetState("cordsType", 0);
-                c.SetState("spawnLocation", "Current location");
+                c.SetState("spawnLocation", Tx.current_location.Text);
                 c.SetState("direction", 0);
                 c.SetState("objectName", "");
                 c.SetState("offset", "");
@@ -225,7 +226,7 @@ public static class SpawnPanel
                     ("offset", UiValue.ListOf(new[] { UiValue.Of(0), UiValue.Of(0), UiValue.Of(0) })), ("atom_name", ""),
                 });
             }, anyPrecise),
-            Small("pick", isMarkLocation ? "thumbtack" : "eye-dropper", isMarkLocation ? "Mark atom" : "Copy atom path",
+            Small("pick", isMarkLocation ? "thumbtack" : "eye-dropper", isMarkLocation ? Tx.mark_atom.Text : Tx.copy_atom_path.Text,
                 () => c.Act("toggle-precise-mode", ("newPreciseType", markPrecise || copyPrecise ? "Off" : isMarkLocation ? "Mark" : "Copy")),
                 anyPrecise && !markPrecise, markPrecise || copyPrecise));
 
@@ -233,7 +234,7 @@ public static class SpawnPanel
         UiNode spawnColumn = new UiNode(UiKind.Stack) { Key = "spawn", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "spawn-button", Grow = 1 }.With(new UiNode(UiKind.Button)
             {
-                Key = "spawn-button", Fluid = true, Height = "100%", TextAlign = "center", FontSize = 1.6, Icon = SpawnLocationIcons[spawnLocation], Text = "SPAWN",
+                Key = "spawn-button", Fluid = true, Height = "100%", TextAlign = "center", FontSize = 1.6, Icon = SpawnLocationIcons[spawnLocation], Text = Tx.spawn.Text,
                 Selected = isTargetMode && targetPrecise, OnClick = HandleSpawn,
             }),
             new UiNode(UiKind.StackItem) { Key = "place" }.With(new UiNode(UiKind.Dropdown)
@@ -264,7 +265,7 @@ public static class SpawnPanel
                 new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Box) { DmIcon = d.Str("icon"), DmIconState = d.Str("iconState"), Size = 1.5 }),
                 new UiNode(UiKind.StackItem) { Key = "text", Grow = 1 }.With(
                     new UiNode(UiKind.Box) { Bold = true, Text = d.Str("selected_name") },
-                    new UiNode(UiKind.Box) { Color = "label", Text = d.Str("selected_description").Length > 0 ? d.Str("selected_description") : "no description" })));
+                    new UiNode(UiKind.Box) { Color = "label", Text = d.Str("selected_description").Length > 0 ? d.Str("selected_description") : Tx.no_description.Text })));
         }
 
         // :272  the search buttons and bar
@@ -272,8 +273,8 @@ public static class SpawnPanel
             new UiNode(UiKind.StackItem) { Key = "buttons" }.With(new UiNode(UiKind.Stack) { Wrap = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "kind" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "kind", Icon = kind == "Objects" ? "cube" : kind == "Turfs" ? "map" : "cat", Text = KindNames[kind],
-                    Tooltip = "Cycle the searching target (objects, mobs, turfs)",
+                    Key = "kind", Icon = kind == Tx.objects.Text ? "cube" : kind == Tx.turfs.Text ? "map" : "cat", Text = KindNames[kind],
+                    Tooltip = Tx.cycle_the_searching_target_objects_mobs.Text,
                     OnClick = () =>
                     {
                         string next = Kinds[(Array.IndexOf(Kinds, kind) + 1) % Kinds.Length];
@@ -283,7 +284,7 @@ public static class SpawnPanel
                 }),
                 new UiNode(UiKind.StackItem) { Key = "by" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "by", Icon = searchByType ? "code" : "font", Text = searchByType ? "By type" : "By name", Tooltip = "Cycle the search method (by name, by type)",
+                    Key = "by", Icon = searchByType ? "code" : "font", Text = searchByType ? Tx.by_type.Text : Tx.by_name.Text, Tooltip = Tx.cycle_the_search_method_by_name_by.Text,
                     OnClick = () =>
                     {
                         c.SetState("searchBy", !searchByType);
@@ -292,7 +293,7 @@ public static class SpawnPanel
                 }),
                 new UiNode(UiKind.StackItem) { Key = "mapping" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "mapping", Checkbox = !hideMapping, Color = hideMapping ? null : "good", Text = "Mapping", Tooltip = "Toggle mapping objects visibility",
+                    Key = "mapping", Checkbox = !hideMapping, Color = hideMapping ? null : "good", Text = Tx.mapping.Text, Tooltip = Tx.toggle_mapping_objects_visibility.Text,
                     OnClick = () =>
                     {
                         c.SetState("hideMapping", !hideMapping);
@@ -301,12 +302,12 @@ public static class SpawnPanel
                 }),
                 new UiNode(UiKind.StackItem) { Key = "icons" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "icons", Checkbox = showIcons, Color = showIcons ? "good" : null, Text = "Icons", Tooltip = "Toggle preview icons",
+                    Key = "icons", Checkbox = showIcons, Color = showIcons ? "good" : null, Text = Tx.icons.Text, Tooltip = Tx.toggle_preview_icons.Text,
                     OnClick = () => c.SetState("showIcons", !showIcons),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "preview" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "preview", Checkbox = showPreview, Color = showPreview ? "good" : null, Text = "Preview", Tooltip = "Toggle the large object preview panel",
+                    Key = "preview", Checkbox = showPreview, Color = showPreview ? "good" : null, Text = Tx.preview.Text, Tooltip = Tx.toggle_the_large_object_preview_panel.Text,
                     OnClick = () => c.SetState("showPreview", !showPreview),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "clear" }.With(new UiNode(UiKind.Button)
@@ -320,7 +321,7 @@ public static class SpawnPanel
                 }))),
             new UiNode(UiKind.StackItem) { Key = "input" }.With(new UiNode(UiKind.Input)
             {
-                Key = "search-input", Fluid = true, Tooltip = "Search here...", TextValue = query,
+                Key = "search-input", Fluid = true, Tooltip = Tx.search_here.Text, TextValue = query,
                 OnInput = v =>
                 {
                     c.Local.SetQuiet("query", v);
@@ -332,9 +333,9 @@ public static class SpawnPanel
         IReadOnlyList<UiValue> results = d.Arr("results");
         UiNode list;
         if (query.Length == 0)
-            list = new UiNode(UiKind.NoticeBox) { Key = "notice", TextAlign = "center", Text = "Begin typing to search..." };
+            list = new UiNode(UiKind.NoticeBox) { Key = "notice", TextAlign = "center", Text = Tx.begin_typing_to_search.Text };
         else if (results.Count == 0)
-            list = new UiNode(UiKind.NoticeBox) { Key = "notice", TextAlign = "center", Text = "Nothing found" };
+            list = new UiNode(UiKind.NoticeBox) { Key = "notice", TextAlign = "center", Text = Tx.nothing_found.Text };
         else
         {
             var rows = new List<UiNode>();
@@ -361,7 +362,7 @@ public static class SpawnPanel
             }
             double total = d.Num("total");
             if (total > results.Count)
-                rows.Add(new UiNode(UiKind.Box) { Key = "more", Color = "label", TextAlign = "center", Text = "Showing the first " + results.Count + " of " + (int)total + " matches: refine the search." });
+                rows.Add(new UiNode(UiKind.Box) { Key = "more", Color = "label", TextAlign = "center", Text = Loc.T(Tx.showing_the_first_of_matches_refine_the, results.Count, (int)total) });
             list = new UiNode(UiKind.Stack) { Vertical = true }.With(rows);
         }
 
@@ -371,7 +372,7 @@ public static class SpawnPanel
             new UiNode(UiKind.StackItem) { Key = "search" }.With(searchBar),
             new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(list)));
 
-        UiNode window = c.Window(500, 550, "Spawn Panel", content);
+        UiNode window = c.Window(500, 550, Tx.spawn_panel.Text, content);
         return advanced ? new UiNode(UiKind.Fragment).With(window, AdvancedSettings(c, d, iconSize, applyIcon)) : window;
     }
 
@@ -390,23 +391,23 @@ public static class SpawnPanel
 
         return new UiNode(UiKind.Modal).With(new UiNode(UiKind.Section)
         {
-            Key = "advanced", Title = "Advanced settings",
+            Key = "advanced", Title = Tx.advanced_settings.Text,
             Buttons = new UiNode(UiKind.Button) { Key = "close", Color = "transparent", Icon = "close", OnClick = () => c.SetState("advanced", false) },
         }.With(new UiNode(UiKind.Stack) { Vertical = true, Width = "420px" }.With(
-            new UiNode(UiKind.StackItem) { Key = "icon" }.With(Row("icon", "Icon:",
-                new UiNode(UiKind.Button) { Key = "icon-button", Fluid = true, Text = icon.Length > 0 ? icon : "Default", OnClick = () => c.Act("select-new-DMI") },
+            new UiNode(UiKind.StackItem) { Key = "icon" }.With(Row("icon", Tx.icon.Text,
+                new UiNode(UiKind.Button) { Key = "icon-button", Fluid = true, Text = icon.Length > 0 ? icon : Tx.@default.Text, OnClick = () => c.Act("select-new-DMI") },
                 ResetButton("icon-reset", () => c.Act("reset-DMI-icon")))),
-            new UiNode(UiKind.StackItem) { Key = "state" }.With(Row("state", "Icon state:",
+            new UiNode(UiKind.StackItem) { Key = "state" }.With(Row("state", Tx.icon_state.Text,
                 new UiNode(UiKind.Dropdown)
                 {
-                    Key = "state-dropdown", Fluid = true, Options = states, TextValue = iconState.Length > 0 ? iconState : "Default",
+                    Key = "state-dropdown", Fluid = true, Options = states, TextValue = iconState.Length > 0 ? iconState : Tx.@default.Text,
                     OnSelected = v => c.Act("select-new-icon-state", ("new_state", v), ("current_icon", icon)),
                 },
                 ResetButton("state-reset", () => c.Act("reset-icon-state")))),
-            new UiNode(UiKind.StackItem) { Key = "override" }.With(Row("override", "Explicitly set icon:",
-                new UiNode(UiKind.Button) { Key = "override-button", Checkbox = applyIcon, Text = "Enabled", OnClick = () => c.Act("set-apply-icon-override", ("value", !applyIcon)) },
+            new UiNode(UiKind.StackItem) { Key = "override" }.With(Row("override", Tx.explicitly_set_icon.Text,
+                new UiNode(UiKind.Button) { Key = "override-button", Checkbox = applyIcon, Text = Tx.enabled.Text, OnClick = () => c.Act("set-apply-icon-override", ("value", !applyIcon)) },
                 new UiNode(UiKind.Box) { Text = " " })),
-            new UiNode(UiKind.StackItem) { Key = "scale" }.With(Row("scale", "Icon scale:",
+            new UiNode(UiKind.StackItem) { Key = "scale" }.With(Row("scale", Tx.icon_scale.Text,
                 new UiNode(UiKind.Slider)
                 {
                     Key = "scale-slider", MinValue = 25, MaxValue = 500, Step = 25, StepPixelSize = 20, Value = iconSize,

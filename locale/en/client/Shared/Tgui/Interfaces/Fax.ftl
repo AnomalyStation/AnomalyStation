@@ -1,0 +1,12 @@
+about-fax = About Fax
+network-name = Network name
+network-id = Network ID
+visible-to-network = Visible to Network
+paper = Paper
+remove = Remove
+paper-in-tray = Paper in tray
+no-paper = No paper
+send = Send
+the-fax-couldnt-detect-any-other-faxes = The fax couldn't detect any other faxes on the network.
+history = History
+clear = Clear

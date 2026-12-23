@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosRestock;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,10 +22,10 @@ public static class NtosRestock
         var rows = new List<UiNode>
         {
             new UiNode(UiKind.Stack) { Key = "head", Fill = true }.With(
-                new UiNode(UiKind.StackItem) { Key = "name", Bold = true, Width = "35%", Text = "Vending Name" },
-                new UiNode(UiKind.StackItem) { Key = "location", Bold = true, Width = "25%", Text = "Location" },
-                new UiNode(UiKind.StackItem) { Key = "stock", Bold = true, Width = "20%", Text = "Stock %" },
-                new UiNode(UiKind.StackItem) { Key = "credits", Bold = true, Width = "20%", Text = "Credits stored" }),
+                new UiNode(UiKind.StackItem) { Key = "name", Bold = true, Width = "35%", Text = Tx.vending_name.Text },
+                new UiNode(UiKind.StackItem) { Key = "location", Bold = true, Width = "25%", Text = Tx.location.Text },
+                new UiNode(UiKind.StackItem) { Key = "stock", Bold = true, Width = "20%", Text = Tx.stock.Text },
+                new UiNode(UiKind.StackItem) { Key = "credits", Bold = true, Width = "20%", Text = Tx.credits_stored.Text }),
             new UiNode(UiKind.Divider) { Key = "hr", Rule = true },
         };
         foreach (UiValue vend in vendors)
@@ -50,8 +51,8 @@ public static class NtosRestock
         }
         if (!vendors.Any())
             rows.Add(new UiNode(UiKind.Section) { Key = "full" }.With(
-                new UiNode(UiKind.Box) { Bold = true, TextAlign = "center", Text = "All vending machines stocked!" })); // tg: RestockTrackerFull
-        return new UiNode(UiKind.Section) { Key = "tracker", Title = "Vendor Stocking Status", Fill = true }.With(
+                new UiNode(UiKind.Box) { Bold = true, TextAlign = "center", Text = Tx.all_vending_machines_stocked.Text })); // tg: RestockTrackerFull
+        return new UiNode(UiKind.Section) { Key = "tracker", Title = Tx.vendor_stocking_status.Text, Fill = true }.With(
             new UiNode(UiKind.Stack) { Vertical = true }.With(rows));
     }
 }

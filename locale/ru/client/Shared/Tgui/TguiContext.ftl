@@ -1,0 +1,2 @@
+# machine draft
+confirm = Подтвердить?

@@ -5,6 +5,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Play;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_ViewWindows;
 
 namespace Anomaly.Client.Hud;
 
@@ -62,7 +63,7 @@ public partial class AreaView : SubViewportContainer
             var eye = aim.Origin(seen);
             ReplicaWorld world = Feed.Replica;
             string name = eye.Hidden != 0 && world?.TryGet(eye.Hidden, out ReplicaEntity mount) == true ? mount.State.Name : null;
-            _blank.Visible = !_screen.Show(eye.Hidden, name ?? "AI EYE", (eye.X, eye.Y, eye.Z, aim.Yaw, aim.Pitch), Feed,
+            _blank.Visible = !_screen.Show(eye.Hidden, name ?? Tx.ai_eye.Text, (eye.X, eye.Y, eye.Z, aim.Yaw, aim.Pitch), Feed,
                 () => Feed.ShowArea(seen, eye.Hidden, false), world?.Tick ?? 0, delta);
             if (_blank.Visible)
                 _screen.Hide();
@@ -186,7 +187,7 @@ public partial class ViewWindows : Node
         bool pip = key.StartsWith("pip:", StringComparison.Ordinal);
         // the multicamera windows share one place in the options (they are made and removed often); a popup keeps its own
         var chrome = new WindowChrome(window, pip ? "multicam" : key, _options, _saved) { MinSize = new Vector2(120, 120) };
-        column.AddChild(chrome.TitleBar(string.IsNullOrEmpty(title) ? "View" : title, close ?? (() => { })));
+        column.AddChild(chrome.TitleBar(string.IsNullOrEmpty(title) ? Tx.view.Text : title, close ?? (() => { })));
         var buttons = new HBoxContainer();
         column.AddChild(buttons);
         var view = new AreaView();
@@ -220,7 +221,7 @@ public partial class ViewWindows : Node
         foreach (ScreenChild child in children)
         {
             string state = _replica.TryGetAppearance(child.Appearance, out AppearanceEntry look) ? _replica.ResolveString(look.IconState) : null;
-            string label = state switch { "x" => "Close", "expand" => "Bigger", "shrink" => "Smaller", "pop" => "Pop out", _ => null };
+            string label = state switch { "x" => Tx.close.Text, "expand" => Tx.bigger.Text, "shrink" => Tx.smaller.Text, "pop" => Tx.pop_out.Text, _ => null };
             if (label == null)
                 continue;
             long id = child.Id;

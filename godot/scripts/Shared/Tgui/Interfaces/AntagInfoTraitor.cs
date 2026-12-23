@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoTraitor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,7 +33,7 @@ public static class AntagInfoTraitor
     // tg: AntagInfoTraitor.tsx:42  IntroductionSection
     private static UiNode IntroductionSection(UiValue data)
     {
-        return new UiNode(UiKind.Section) { Key = "intro", Title = "Intro", Fill = true, Scrollable = true }.With(
+        return new UiNode(UiKind.Section) { Key = "intro", Title = Tx.intro.Text, Fill = true, Scrollable = true }.With(
             new UiNode(UiKind.Stack) { Key = "intro", Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "text" }.With(new UiNode(UiKind.Box) { Key = "text", FontSize = "25px", Text = data.Str("intro"), Wrap = true }),
                 new UiNode(UiKind.StackItem) { Key = "objectives", Grow = 1 }.With(Objectives.ObjectivePrintout(data.Arr("objectives")))));
@@ -43,17 +44,17 @@ public static class AntagInfoTraitor
     {
         var policy = new UiNode(UiKind.Button)
         {
-            Key = "policy", Icon = "hammer", Text = "Policy",
-            Tooltip = "This is a gameplay suggestion for bored traitors. You don't have to follow it, unless you want some ideas for how to spend the round.",
+            Key = "policy", Icon = "hammer", Text = Tx.policy.Text,
+            Tooltip = Tx.this_is_a_gameplay_suggestion_for_bored.Text,
         };
-        return new UiNode(UiKind.Section) { Key = "employer", Title = "Employer", Fill = true, Scrollable = true, Buttons = policy }.With(
+        return new UiNode(UiKind.Section) { Key = "employer", Title = Tx.employer.Text, Fill = true, Scrollable = true, Buttons = policy }.With(
             new UiNode(UiKind.Stack) { Key = "employer", Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "allies" }.With(
-                    new UiNode(UiKind.Box) { Key = "label", Bold = true, Color = AllyColor, Text = "Your allegiances:" },
+                    new UiNode(UiKind.Box) { Key = "label", Bold = true, Color = AllyColor, Text = Tx.your_allegiances.Text },
                     new UiNode(UiKind.Box) { Key = "allies", Text = data.Str("allies"), Wrap = true }),
                 new UiNode(UiKind.Divider) { Key = "divider" },
                 new UiNode(UiKind.StackItem) { Key = "goal" }.With(
-                    new UiNode(UiKind.Box) { Key = "label", Bold = true, Color = GoalColor, Text = "Employer thoughts:" },
+                    new UiNode(UiKind.Box) { Key = "label", Bold = true, Color = GoalColor, Text = Tx.employer_thoughts.Text },
                     new UiNode(UiKind.Box) { Key = "goal", Text = data.Str("goal"), Wrap = true })));
     }
 
@@ -64,10 +65,10 @@ public static class AntagInfoTraitor
         string failsafe_code = data.Str("failsafe_code", null);
         var intro = new UiNode(UiKind.StackItem) { Key = "intro" }.With(new UiNode(UiKind.Box) { Key = "intro", Bold = true, Text = data.Str("uplink_intro"), Wrap = true });
         if (!string.IsNullOrEmpty(code))
-            intro.With(new UiNode(UiKind.Box) { Key = "code", Bold = true, Color = GoalColor, Text = "Code: " + code });
+            intro.With(new UiNode(UiKind.Box) { Key = "code", Bold = true, Color = GoalColor, Text = Loc.T(Tx.code, code) });
         if (!string.IsNullOrEmpty(failsafe_code))
-            intro.With(new UiNode(UiKind.Box) { Key = "failsafe", Bold = true, Color = BadColor, Text = "Failsafe: " + failsafe_code });
-        return new UiNode(UiKind.Section) { Key = "uplink", Title = "Uplink" }.With(
+            intro.With(new UiNode(UiKind.Box) { Key = "failsafe", Bold = true, Color = BadColor, Text = Loc.T(Tx.failsafe, failsafe_code) });
+        return new UiNode(UiKind.Section) { Key = "uplink", Title = Tx.uplink.Text }.With(
             new UiNode(UiKind.Stack) { Key = "uplink", Fill = true }.With(
                 intro,
                 new UiNode(UiKind.Divider) { Key = "divider" },
@@ -83,7 +84,7 @@ public static class AntagInfoTraitor
             row.With(new UiNode(UiKind.Box)
             {
                 Key = "none", Wrap = true,
-                Text = "You have not been supplied with codewords. You will have to use alternative methods to find potential allies. Proceed with caution, however, as everyone is a potential foe.",
+                Text = Tx.you_have_not_been_supplied_with_codeword.Text,
             });
         }
         else
@@ -93,16 +94,16 @@ public static class AntagInfoTraitor
                     new UiNode(UiKind.Box)
                     {
                         Key = "about", Wrap = true,
-                        Text = "Your employer provided you with the following codewords to identify fellow agents. Use the codewords during regular conversation to identify other agents. Proceed with caution, however, as everyone is a potential foe.",
+                        Text = Tx.your_employer_provided_you_with_the_foll.Text,
                     },
-                    new UiNode(UiKind.Box) { Key = "memorized", Bold = true, Color = BadColor, Wrap = true, Text = "You have memorized the codewords, allowing you to recognise them when heard." }),
+                    new UiNode(UiKind.Box) { Key = "memorized", Bold = true, Color = BadColor, Wrap = true, Text = Tx.you_have_memorized_the_codewords_allowin.Text }),
                 new UiNode(UiKind.Divider) { Key = "divider" },
                 new UiNode(UiKind.StackItem) { Key = "words", Grow = 1 }.With(new UiNode(UiKind.Stack) { Key = "words", Vertical = true }.With(
-                    new UiNode(UiKind.StackItem) { Key = "phrases_label" }.With(new UiNode(UiKind.Box) { Text = "Code Phrases:" }),
+                    new UiNode(UiKind.StackItem) { Key = "phrases_label" }.With(new UiNode(UiKind.Box) { Text = Tx.code_phrases.Text }),
                     new UiNode(UiKind.StackItem) { Key = "phrases" }.With(new UiNode(UiKind.Box) { Key = "phrases", Bold = true, Color = "blue", Text = data.Str("phrases"), Wrap = true }),
-                    new UiNode(UiKind.StackItem) { Key = "responses_label" }.With(new UiNode(UiKind.Box) { Text = "Code Responses:" }),
+                    new UiNode(UiKind.StackItem) { Key = "responses_label" }.With(new UiNode(UiKind.Box) { Text = Tx.code_responses.Text }),
                     new UiNode(UiKind.StackItem) { Key = "responses" }.With(new UiNode(UiKind.Box) { Key = "responses", Bold = true, Color = "red", Text = data.Str("responses"), Wrap = true }))));
         }
-        return new UiNode(UiKind.Section) { Key = "codewords", Title = "Codewords" }.With(row);
+        return new UiNode(UiKind.Section) { Key = "codewords", Title = Tx.codewords.Text }.With(row);
     }
 }

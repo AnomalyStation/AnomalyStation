@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosTempGate;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,17 +22,17 @@ public static class AtmosTempGate
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: AtmosTempGate.tsx:27
-                    new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
                             Icon = on ? "power-off" : "times",
-                            Text = on ? "On" : "Off",
+                            Text = on ? Tx.on.Text : Tx.off.Text,
                             Selected = on,
                             OnClick = () => c.Act("power"),
                         }),
                     // tg: AtmosTempGate.tsx:35
-                    new UiNode(UiKind.LabeledItem) { Label = "Heat settings" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.heat_settings.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "temperature",
@@ -47,7 +48,7 @@ public static class AtmosTempGate
                         {
                             Key = "temperature-max",
                             Icon = "plus",
-                            Text = "Max",
+                            Text = Tx.max.Text,
                             Disabled = temperature == maxTemperature,
                             OnClick = () => c.Act("temperature", ("temperature", "max")),
                         }))));

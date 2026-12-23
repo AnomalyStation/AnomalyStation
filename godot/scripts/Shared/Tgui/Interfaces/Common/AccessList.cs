@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_AccessList;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -49,7 +50,7 @@ public static class AccessList
 
             // If there's no wildcard selected, grab accesses in
             // the trimAccess list as they require no wildcard.
-            if (selectedWildcard == "None")
+            if (selectedWildcard == Tx.none.Text)
             {
                 foreach (UiValue access in regionAccess)
                 {
@@ -87,7 +88,7 @@ public static class AccessList
                 parsedRegions.Add(new Region(regionName, parsed, hasSelected, allSelected));
         }
 
-        return new UiNode(UiKind.Section) { Title = "Access", Buttons = extraButtons }.With(
+        return new UiNode(UiKind.Section) { Title = Tx.access.Text, Buttons = extraButtons }.With(
             new UiNode(UiKind.Stack) { Vertical = true, Width = "100%" }.With(
                 new UiNode(UiKind.StackItem).With(FormatWildcards(c, wildcardSlots, showBasic, selectedTrimAccess.Count, trimAccess.Count)),
                 new UiNode(UiKind.StackItem).With(
@@ -102,9 +103,9 @@ public static class AccessList
     private static string SelectedWildcard(TguiContext c, UiValue wildcardSlots, bool showBasic)
     {
         string first = wildcardSlots?.Fields.Count > 0 ? wildcardSlots.Fields[0].Key : null;
-        string initial = showBasic ? "None" : first;
+        string initial = showBasic ? Tx.none.Text : first;
         string wildcardTab = c.UseState("wildcardSelected", initial);
-        if (wildcardTab != "None" && (wildcardTab == null || wildcardSlots?.Get(wildcardTab) is not { IsNull: false }))
+        if (wildcardTab != Tx.none.Text && (wildcardTab == null || wildcardSlots?.Get(wildcardTab) is not { IsNull: false }))
         {
             c.SetState("wildcardSelected", initial);
             return initial;
@@ -121,9 +122,9 @@ public static class AccessList
             tabs.Add(new UiNode(UiKind.Tab)
             {
                 Key = "None",
-                Selected = selectedWildcard == "None",
-                OnClick = () => c.SetState("wildcardSelected", "None"),
-                Text = $"Trim:\n{basicUsed}/{basicMax}",
+                Selected = selectedWildcard == Tx.none.Text,
+                OnClick = () => c.SetState("wildcardSelected", Tx.none.Text),
+                Text = Loc.T(Tx.trim, basicUsed, basicMax),
             });
         foreach (KeyValuePair<string, UiValue> slot in wildcardSlots?.Fields ?? Array.Empty<KeyValuePair<string, UiValue>>())
         {
@@ -194,7 +195,7 @@ public static class AccessList
                     Text = entryName,
                     Disabled = disableButton,
                     Checkbox = selectedList.Contains(id),
-                    OnClick = () => accessMod(id, selWildcard == "None" ? null : selWildcard),
+                    OnClick = () => accessMod(id, selWildcard == Tx.none.Text ? null : selWildcard),
                 });
             }));
     }

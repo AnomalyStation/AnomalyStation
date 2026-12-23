@@ -4,6 +4,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Maptext;
 using Anomaly.Protocol;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Highlights;
 
 namespace Anomaly.Client.Hud;
 
@@ -26,36 +27,36 @@ public partial class OptionsPanel
 
     private void BuildChatTab(VBoxContainer page, PlayOptions options)
     {
-        var common = Group(page, "chat.layout", I18n.T("Layout and appearance"), true);
+        var common = Group(page, "chat.layout", Tx.layout_and_appearance.Text, true);
         AddChatPlacement(common, options);
-        common.AddChild(Check("Compact chat layout", options.CompactChat, v => options.CompactChat = v));
-        common.AddChild(Check("Channel button in chat (when hidden, the input names the channel)", options.ChatChannelButton, v => options.ChatChannelButton = v));
-        common.AddChild(Slider("Chat background opacity", 0, 100, 5, options.ChatOpacityPercent, v => options.ChatOpacityPercent = (int)v, "%"));
+        common.AddChild(Check(Tx.compact_chat_layout.Text, options.CompactChat, v => options.CompactChat = v));
+        common.AddChild(Check(Tx.channel_button_in_chat_when_hidden_the.Text, options.ChatChannelButton, v => options.ChatChannelButton = v));
+        common.AddChild(Slider(Tx.chat_background_opacity.Text, 0, 100, 5, options.ChatOpacityPercent, v => options.ChatOpacityPercent = (int)v, "%"));
         common.AddChild(_chatSizeLink);
 
         ChatHighlightOptions highlights = options.Highlights;
-        VBoxContainer text = Group(page, "chat.highlights", I18n.T("Text highlights"), true);
+        VBoxContainer text = Group(page, "chat.highlights", Tx.text_highlights.Text, true);
         _highlightList = new VBoxContainer();
         _highlightList.AddThemeConstantOverride("separation", 8);
         text.AddChild(_highlightList);
         // Describe the stable list once. Individual rule controls are rebuilt when rules change.
-        Describe(_highlightList, I18n.T("Highlight rule switches"),
+        Describe(_highlightList, Tx.highlight_rule_switches.Text,
             () => string.Join(" / ", SettingsLayout.HighlightSwitches.Select(flag => I18n.T(flag.Label))));
-        var add = new Button { Text = "+ Add highlight setting", FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        var add = new Button { Text = Tx.add_highlight_setting.Text, FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         add.Pressed += () =>
         {
             Apply(() => highlights.Add());
             FillHighlights(highlights);
         };
-        _highlightWarning = new Label { Text = "Large amounts of highlights can potentially cause performance issues!", AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _highlightWarning = new Label { Text = Tx.large_amounts_of_highlights_can_potentia.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         _highlightWarning.AddThemeColorOverride("font_color", new Color(1f, 0.35f, 0.35f));
         var addRow = AdaptiveRow();
         addRow.AddChild(add);
         addRow.AddChild(_highlightWarning);
         text.AddChild(addRow);
-        var apply = new Button { Text = "Apply now", FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        var apply = new Button { Text = Tx.apply_now.Text, FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         apply.Pressed += () => HighlightsApplied?.Invoke();
-        var applyNote = new Label { Text = "New settings take new lines; Apply now highlights the chat again, newest lines first (half a second at most)." };
+        var applyNote = new Label { Text = Tx.new_settings_take_new_lines_apply_now.Text };
         applyNote.AddThemeColorOverride("font_color", MenuStyle.Dim);
         applyNote.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         applyNote.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -66,13 +67,13 @@ public partial class OptionsPanel
         FillHighlights(highlights);
 
         // beyond tg: the character's name and its parts and the job's words, matched only in what is said
-        VBoxContainer auto = Group(page, "chat.auto_highlight", I18n.T("Name and job"), true);
-        auto.AddChild(Tip(Check("Highlight my name and job", highlights.Auto, v =>
+        VBoxContainer auto = Group(page, "chat.auto_highlight", Tx.name_and_job.Text, true);
+        auto.AddChild(Tip(Check(Tx.highlight_my_name_and_job.Text, highlights.Auto, v =>
         {
             highlights.Auto = v;
             _autoWordsShown = false;
-        }), "Your character's name, its parts and your job's words are highlighted in what others say (not in the speaker's own name)."));
-        auto.AddChild(Row("Colour", ColourButton(highlights.AutoColor, ChatHighlightOptions.DefaultAutoColor, c => highlights.AutoColor = c)));
+        }), Tx.your_characters_name_its_parts_and_your.Text));
+        auto.AddChild(Row(Tx.colour.Text, ColourButton(highlights.AutoColor, ChatHighlightOptions.DefaultAutoColor, c => highlights.AutoColor = c)));
         _autoWords = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         _autoWords.AddThemeColorOverride("font_color", MenuStyle.Dim);
         auto.AddChild(_autoWords);
@@ -83,7 +84,7 @@ public partial class OptionsPanel
     private void AddChatPlacement(VBoxContainer page, PlayOptions options)
     {
         HudOptions hud = options.Hud;
-        var placement = HudPair(I18n.T("Chat placement"), I18n.T("Docked"), I18n.T("Floating"),
+        var placement = HudPair(Tx.chat_placement.Text, Tx.docked.Text, Tx.floating.Text,
             () => hud.FloatChat, floating => hud.FloatChat = floating, label: true);
         page.AddChild(placement);
         Label hint = HudNote("");
@@ -93,10 +94,10 @@ public partial class OptionsPanel
         {
             placement.Visible = hud.Layout == HudLayoutKind.Docked;
             string key = SettingsHints.Key(options.Bindings, PlayAction.Say);
-            hint.Text = !hud.ShowChat ? I18n.T("Show chat is off. Enable it on the HUD page to show your chosen placement.")
-                : !placement.Visible ? I18n.T("Chat floats in Upstream. Choose Docked on the HUD page to put chat in the side bar. Type in chat · []", key)
-                : !hud.FloatChat ? I18n.T("Chat stays in the side bar. Choose Floating to move and resize it.")
-                : I18n.T("Drag the title bar to move chat or an edge to resize it. Type in chat · []", key);
+            hint.Text = !hud.ShowChat ? Tx.show_chat_is_off_enable_it_on.Text
+                : !placement.Visible ? Loc.T(Tx.chat_floats_in_upstream_choose_docked_on, key)
+                : !hud.FloatChat ? Tx.chat_stays_in_the_side_bar_choose.Text
+                : Loc.T(Tx.drag_the_title_bar_to_move_chat, key);
         }
         _refreshHandSettings += RefreshChat;
     }
@@ -165,9 +166,9 @@ public partial class OptionsPanel
         filters.AddChild(CharacterFilter(s));
         var jobs = new LineEdit
         {
-            Text = s.JobFilter, PlaceholderText = "Job titles, e.g. (Captain, Assistant)", MaxLength = ChatHighlightOptions.MaxJobFilterChars,
+            Text = s.JobFilter, PlaceholderText = Tx.job_titles_e_g_captain_assistant.Text, MaxLength = ChatHighlightOptions.MaxJobFilterChars,
             CustomMinimumSize = new Vector2(160, 0),
-            SizeFlagsHorizontal = SizeFlags.ExpandFill, TooltipText = "Jobs: empty for all; the setting works only while you play one of these jobs.",
+            SizeFlagsHorizontal = SizeFlags.ExpandFill, TooltipText = Tx.jobs_empty_for_all_the_setting_works.Text,
         };
         void CommitJobs()
         {
@@ -178,7 +179,7 @@ public partial class OptionsPanel
         jobs.TextSubmitted += _ => CommitJobs();
         jobs.FocusExited += CommitJobs;
         filters.AddChild(jobs);
-        var delete = new Button { Text = "✕ Delete", FocusMode = FocusModeEnum.None };
+        var delete = new Button { Text = Tx.delete.Text, FocusMode = FocusModeEnum.None };
         delete.Pressed += () =>
         {
             Apply(() => highlights.Remove(s));
@@ -190,7 +191,7 @@ public partial class OptionsPanel
         var words = new LineEdit
         {
             Text = s.Text, MaxLength = ChatHighlightOptions.MaxTextChars, SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            PlaceholderText = "Put words to highlight here. Separate terms with commas, i.e. (term1, term2, term3)",
+            PlaceholderText = Tx.put_words_to_highlight_here_separate_ter.Text,
         };
         void ShowRegex() => words.AddThemeColorOverride("font_color", s.RegexInvalid ? new Color(1f, 0.35f, 0.35f) : MenuStyle.Text); // tg: a red border
         void CommitWords()
@@ -212,7 +213,7 @@ public partial class OptionsPanel
     {
         if (!MaptextMarkup.TryColor(colour, out uint rgba))
             MaptextMarkup.TryColor(fallback, out rgba);
-        var button = new ColorPickerButton { Color = ChatText.ToColor(rgba | 0xFF), EditAlpha = false, CustomMinimumSize = new Vector2(48, 24), FocusMode = FocusModeEnum.None, TooltipText = "Highlight colour" };
+        var button = new ColorPickerButton { Color = ChatText.ToColor(rgba | 0xFF), EditAlpha = false, CustomMinimumSize = new Vector2(48, 24), FocusMode = FocusModeEnum.None, TooltipText = Tx.highlight_colour.Text };
         button.PopupClosed += () =>
         {
             string picked = "#" + button.Color.ToHtml(false);
@@ -225,7 +226,7 @@ public partial class OptionsPanel
     private Control CharacterFilter(HighlightSetting s)
     {
         var button = new MenuButton { FocusMode = FocusModeEnum.None, Flat = false };
-        void Label() => button.Text = s.CharacterFilter.Count > 0 ? "Characters: " + s.CharacterFilter.Count : "Characters: all";
+        void Label() => button.Text = s.CharacterFilter.Count > 0 ? Loc.T(Tx.characters, s.CharacterFilter.Count) : Tx.characters_all.Text;
         Label();
         PopupMenu menu = button.GetPopup();
         menu.HideOnCheckableItemSelection = false;
@@ -241,7 +242,7 @@ public partial class OptionsPanel
                     names.Add(clean);
             }
             if (names.Count == 0)
-                menu.AddItem("No known characters yet. Join the game once to fill this list.");
+                menu.AddItem(Tx.no_known_characters_yet_join_the_game.Text);
             foreach (string name in names)
             {
                 menu.AddCheckItem(name);
@@ -280,8 +281,8 @@ public partial class OptionsPanel
         _autoWordsShown = true;
         _autoWordsOf = info;
         List<(string Word, bool Whole)> words = _options.Highlights.Auto ? AutoHighlight.Words(info?.Character, info?.Job) : new();
-        _autoWords.Text = !_options.Highlights.Auto ? "Off."
-            : words.Count == 0 ? "Nothing yet: your name and job come when you join the round."
-            : "Highlighted: " + string.Join(", ", words.Select(w => w.Whole ? "\"" + w.Word + "\"" : w.Word));
+        _autoWords.Text = !_options.Highlights.Auto ? Tx.off.Text
+            : words.Count == 0 ? Tx.nothing_yet_your_name_and_job_come.Text
+            : Loc.T(Tx.highlighted, string.Join(", ", words.Select(w => w.Whole ? "\"" + w.Word + "\"" : w.Word)));
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Pandemic;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -57,21 +58,21 @@ public static class Pandemic
         bool cantEmpty = !hasBeaker || volume == 0;
         UiNode content;
         if (!hasBeaker)
-            content = new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No beaker loaded." };
+            content = new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_beaker_loaded.Text };
         else if (volume == 0)
-            content = new UiNode(UiKind.NoticeBox) { Key = "empty", Text = "Beaker is empty." };
+            content = new UiNode(UiKind.NoticeBox) { Key = "empty", Text = Tx.beaker_is_empty.Text };
         else if (!hasBlood)
-            content = new UiNode(UiKind.NoticeBox) { Key = "noblood", Text = "No blood sample loaded." };
+            content = new UiNode(UiKind.NoticeBox) { Key = "noblood", Text = Tx.no_blood_sample_loaded.Text };
         else
             content = new UiNode(UiKind.Stack) { Key = "info", Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "info" }.With(Info(c)),
                 new UiNode(UiKind.StackItem) { Key = "antibodies" }.With(Antibodies(c)));
 
         UiNode buttons = new UiNode(UiKind.Fragment).With(
-            new UiNode(UiKind.Button) { Key = "emptyEject", Icon = "times", Text = "Empty and Eject", Color = "bad", Disabled = cantEmpty, OnClick = () => c.Act("empty_eject_beaker") },
-            new UiNode(UiKind.Button) { Key = "empty", Icon = "trash", Text = "Empty", Disabled = cantEmpty, OnClick = () => c.Act("empty_beaker") },
-            new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = "Eject", Disabled = !hasBeaker, OnClick = () => c.Act("eject_beaker") });
-        return new UiNode(UiKind.Section) { Key = "beakerSection", Title = "Beaker", Buttons = buttons }.With(content);
+            new UiNode(UiKind.Button) { Key = "emptyEject", Icon = "times", Text = Tx.empty_and_eject.Text, Color = "bad", Disabled = cantEmpty, OnClick = () => c.Act("empty_eject_beaker") },
+            new UiNode(UiKind.Button) { Key = "empty", Icon = "trash", Text = Tx.empty.Text, Disabled = cantEmpty, OnClick = () => c.Act("empty_beaker") },
+            new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = Tx.eject.Text, Disabled = !hasBeaker, OnClick = () => c.Act("eject_beaker") });
+        return new UiNode(UiKind.Section) { Key = "beakerSection", Title = Tx.beaker.Text, Buttons = buttons }.With(content);
     }
 
     // tg: Pandemic/Beaker.tsx:72  Info
@@ -79,14 +80,14 @@ public static class Pandemic
     {
         UiValue beaker = c.Data.Get("beaker"), blood = c.Data.Get("blood");
         if (beaker == null || beaker.Kind == UiValueKind.Null || blood == null || blood.Kind == UiValueKind.Null)
-            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No beaker loaded" };
+            return new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_beaker_loaded_2.Text };
         double capacity = beaker.Num("capacity");
         return new UiNode(UiKind.Stack) { Key = "info" }.With(
             new UiNode(UiKind.StackItem) { Key = "blood", Grow = 2 }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-                Item("dna", "DNA", CapitalizeFirst(blood.Str("dna"))),
-                Item("type", "Type", CapitalizeFirst(blood.Str("type"))))),
+                Item("dna", Tx.dna.Text, CapitalizeFirst(blood.Str("dna"))),
+                Item("type", Tx.type.Text, CapitalizeFirst(blood.Str("type"))))),
             new UiNode(UiKind.StackItem) { Key = "container", Grow = 2 }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "container", Label = "Container" }.With(new UiNode(UiKind.ProgressBar)
+                new UiNode(UiKind.LabeledItem) { Key = "container", Label = Tx.container.Text }.With(new UiNode(UiKind.ProgressBar)
                 {
                     Key = "volume",
                     Color = "darkred",
@@ -102,9 +103,9 @@ public static class Pandemic
     {
         bool isReady = c.Data.Truthy("is_ready");
         IReadOnlyList<UiValue> resistances = c.Data.Arr("resistances");
-        UiNode item = new UiNode(UiKind.LabeledItem) { Key = "antibodies", Label = "Antibodies" };
+        UiNode item = new UiNode(UiKind.LabeledItem) { Key = "antibodies", Label = Tx.antibodies.Text };
         if (resistances.Count == 0)
-            item.Text = "None";
+            item.Text = Tx.none.Text;
         else
             foreach (UiValue resistance in resistances)
             {
@@ -114,7 +115,7 @@ public static class Pandemic
                     Key = "vaccine:" + resistance.Str("name") + ":" + id,
                     Icon = "eye-dropper",
                     Disabled = !isReady,
-                    Tooltip = "Creates a vaccine bottle.",
+                    Tooltip = Tx.creates_a_vaccine_bottle.Text,
                     Text = resistance.Str("name"),
                     OnClick = () => c.Act("create_vaccine_bottle", ("index", id)),
                 });
@@ -147,14 +148,14 @@ public static class Pandemic
             Key = "culture",
             Icon = "flask",
             Disabled = !isReady || virus == null,
-            Tooltip = virus != null ? null : "No virus culture found.",
-            Text = "Create Culture Bottle",
+            Tooltip = virus != null ? null : Tx.no_virus_culture_found.Text,
+            Text = Tx.create_culture_bottle.Text,
             OnClick = () => c.Act("create_culture_bottle", ("index", virusIndex)),
         }));
 
-        UiNode section = new UiNode(UiKind.Section) { Key = "specimen", Fill = true, Scrollable = true, Title = "Specimen", Buttons = buttons };
+        UiNode section = new UiNode(UiKind.Section) { Key = "specimen", Fill = true, Scrollable = true, Title = Tx.specimen.Text, Buttons = buttons };
         if (virus == null)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "nothing", Color = "good", Text = "Nothing detected." });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "nothing", Color = "good", Text = Tx.nothing_detected.Text });
         UiNode body = new UiNode(UiKind.Stack) { Key = "virus", Fill = true, Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "virus" }.With(VirusDisplay(c, virus)));
         UiValue symptoms = virus.Get("symptoms");
@@ -189,10 +190,10 @@ public static class Pandemic
             }
             : new UiNode(UiKind.Box) { Key = "name", Color = "bad", Text = TguiFormat.DecodeHtmlEntities(name) };
         return new UiNode(UiKind.LabeledList) { Key = "info" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Name" }.With(nameNode),
-            Item("desc", "Description", virus.Str("description")),
-            Item("agent", "Agent", CapitalizeFirst(virus.Str("agent"))),
-            Item("spread", "Spread", virus.Str("spread")));
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.name.Text }.With(nameNode),
+            Item("desc", Tx.description.Text, virus.Str("description")),
+            Item("agent", Tx.agent.Text, CapitalizeFirst(virus.Str("agent"))),
+            Item("spread", Tx.spread.Text, virus.Str("spread")));
     }
 
     // tg: Pandemic/Virus.tsx:79  Traits
@@ -200,20 +201,20 @@ public static class Pandemic
     {
         double resistance = virus.Num("resistance"), stageSpeed = virus.Num("stage_speed"), stealth = virus.Num("stealth");
         double transmission = virus.Num("transmission"), severity = virus.Num("severity");
-        return new UiNode(UiKind.Section) { Key = "statistics", Title = "Statistics" }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-            Item("resistance", "Resistance", TguiFormat.JsNumber(resistance), GetColor(resistance), "Protection from cures and natural recovery."),
-            Item("stage_speed", "Stage speed", TguiFormat.JsNumber(stageSpeed), GetColor(stageSpeed), "Symptomic progression."),
-            Item("stealth", "Stealth", TguiFormat.JsNumber(stealth), GetColor(stealth), "Detection difficulty from medical equipment."),
-            Item("transmission", "Transmissibility", TguiFormat.JsNumber(transmission), GetColor(transmission), "Decides the spread type."),
-            Item("severity", "Severity", TguiFormat.JsNumber(severity), GetColor(severity), "Overall danger posed by the disease.")));
+        return new UiNode(UiKind.Section) { Key = "statistics", Title = Tx.statistics.Text }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(
+            Item("resistance", Tx.resistance.Text, TguiFormat.JsNumber(resistance), GetColor(resistance), Tx.protection_from_cures_and_natural_recove.Text),
+            Item("stage_speed", Tx.stage_speed.Text, TguiFormat.JsNumber(stageSpeed), GetColor(stageSpeed), Tx.symptomic_progression.Text),
+            Item("stealth", Tx.stealth.Text, TguiFormat.JsNumber(stealth), GetColor(stealth), Tx.detection_difficulty_from_medical_equipm.Text),
+            Item("transmission", Tx.transmissibility.Text, TguiFormat.JsNumber(transmission), GetColor(transmission), Tx.decides_the_spread_type.Text),
+            Item("severity", Tx.severity.Text, TguiFormat.JsNumber(severity), GetColor(severity), Tx.overall_danger_posed_by_the_disease.Text)));
     }
 
     // tg: Pandemic/Symptom.tsx:17  SymptomDisplay
     private static UiNode SymptomDisplay(IReadOnlyList<UiValue> symptoms)
     {
         if (symptoms.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "nosymptoms", Text = "No symptoms detected." };
-        UiNode section = new UiNode(UiKind.Section) { Key = "symptoms", Fill = true, Title = "Symptoms" };
+            return new UiNode(UiKind.NoticeBox) { Key = "nosymptoms", Text = Tx.no_symptoms_detected.Text };
+        UiNode section = new UiNode(UiKind.Section) { Key = "symptoms", Fill = true, Title = Tx.symptoms.Text };
         foreach (UiValue symptom in symptoms)
         {
             string name = symptom.Str("name");
@@ -239,9 +240,9 @@ public static class Pandemic
             UiValueKind.Array => raw.Items.Select((v, i) => new KeyValuePair<string, UiValue>(i.ToString(), v)).ToList(),
             _ => new List<KeyValuePair<string, UiValue>>(),
         };
-        UiNode section = new UiNode(UiKind.Section) { Key = "thresholds", Title = "Thresholds" };
+        UiNode section = new UiNode(UiKind.Section) { Key = "thresholds", Title = Tx.thresholds.Text };
         if (thresholds.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = "None" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.none.Text });
         UiNode list = new UiNode(UiKind.LabeledList) { Key = "list" };
         int row = 0;
         foreach (KeyValuePair<string, UiValue> threshold in thresholds)
@@ -254,12 +255,12 @@ public static class Pandemic
     {
         double level = symptom.Num("level"), resistance = symptom.Num("resistance"), stageSpeed = symptom.Num("stage_speed");
         double stealth = symptom.Num("stealth"), transmission = symptom.Num("transmission");
-        return new UiNode(UiKind.Section) { Key = "modifiers", Title = "Modifiers" }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-            Item("level", "Level", TguiFormat.JsNumber(level), GetColor(level), "Rarity of the symptom."),
-            Item("resistance", "Resistance", TguiFormat.JsNumber(resistance), GetColor(resistance), "Protection from cures and natural recovery."),
-            Item("stage_speed", "Stage Speed", TguiFormat.JsNumber(stageSpeed), GetColor(stageSpeed), "Symptomic progression."),
-            Item("stealth", "Stealth", TguiFormat.JsNumber(stealth), GetColor(stealth), "Detection difficulty from medical equipment."),
-            Item("transmission", "Transmission", TguiFormat.JsNumber(transmission), GetColor(transmission), "Decides the spread type."),
-            Item("cure", "Cure", symptom.Str("symptom_cure"), symptom.Str("cure_color", null), "What reagent remedies this symptom.")));
+        return new UiNode(UiKind.Section) { Key = "modifiers", Title = Tx.modifiers.Text }.With(new UiNode(UiKind.LabeledList) { Key = "list" }.With(
+            Item("level", Tx.level.Text, TguiFormat.JsNumber(level), GetColor(level), Tx.rarity_of_the_symptom.Text),
+            Item("resistance", Tx.resistance.Text, TguiFormat.JsNumber(resistance), GetColor(resistance), Tx.protection_from_cures_and_natural_recove.Text),
+            Item("stage_speed", Tx.stage_speed_2.Text, TguiFormat.JsNumber(stageSpeed), GetColor(stageSpeed), Tx.symptomic_progression.Text),
+            Item("stealth", Tx.stealth.Text, TguiFormat.JsNumber(stealth), GetColor(stealth), Tx.detection_difficulty_from_medical_equipm.Text),
+            Item("transmission", Tx.transmission.Text, TguiFormat.JsNumber(transmission), GetColor(transmission), Tx.decides_the_spread_type.Text),
+            Item("cure", Tx.cure.Text, symptom.Str("symptom_cure"), symptom.Str("cure_color", null), Tx.what_reagent_remedies_this_symptom.Text)));
     }
 }

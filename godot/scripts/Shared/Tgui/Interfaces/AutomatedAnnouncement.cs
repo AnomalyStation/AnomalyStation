@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AutomatedAnnouncement;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -33,8 +34,8 @@ public static class AutomatedAnnouncement
         string search = c.UseState("search", "");
 
         string errorMessage = configEntries.Count == 0
-            ? "No configurable options detected! Please report this to Nanotrasen."
-            : "No match. Refine your search.";
+            ? Tx.no_configurable_options_detected_please.Text
+            : Tx.no_match_refine_your_search.Text;
 
         var sorted = TguiFormat.SortBy(configEntries.Where(e => IsEntryMatch(e, search)), e => e.Str("name"));
 
@@ -58,8 +59,8 @@ public static class AutomatedAnnouncement
                         Icon = enabled ? "power-off" : "times",
                         Selected = enabled,
                         Disabled = !modifiable,
-                        Tooltip = !modifiable ? "Editing disabled by CentCom!" : null,
-                        Text = enabled ? "On" : "Off",
+                        Tooltip = !modifiable ? Tx.editing_disabled_by_centcom.Text : null,
+                        Text = enabled ? Tx.on.Text : Tx.off.Text,
                         OnClick = () => c.Act("Toggle", ("entryRef", entryRef)),
                     }),
             }.With(new UiNode(UiKind.Table).With(Map(entry, "announcementLinesMap").Select(line => new UiNode(UiKind.TableRow) { Key = line.Key }.With(
@@ -75,14 +76,14 @@ public static class AutomatedAnnouncement
                 })))));
         }
 
-        return c.Window(500, 280, "Automated Announcement System",
+        return c.Window(500, 280, Tx.automated_announcement_system.Text,
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Search" }.With(new UiNode(UiKind.Input)
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.search.Text }.With(new UiNode(UiKind.Input)
                     {
                         Key = "search",
                         Fluid = true,
-                        Tooltip = "Name/Line/Var",
+                        Tooltip = Tx.name_line_var.Text,
                         TextValue = search,
                         OnInput = v => c.SetState("search", v),
                     }))),

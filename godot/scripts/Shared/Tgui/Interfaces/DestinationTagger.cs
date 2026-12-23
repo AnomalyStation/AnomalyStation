@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DestinationTagger;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,11 +20,11 @@ public static class DestinationTagger
         var sorted = locations.Select((name, index) => (Name: name.AsStr().ToUpperInvariant(), Id: index + 1))
             .OrderBy(d => d.Name, StringComparer.Ordinal).ToList();
         string title = currentTag < 1 || currentTag > locations.Count
-            ? "Please Select A Location"
-            : "Current Destination: " + locations[currentTag - 1].AsStr();
+            ? Tx.please_select_a_location.Text
+            : Loc.T(Tx.current_destination, locations[currentTag - 1].AsStr());
         // tg: DestinationTagger.tsx:47  <Window theme="retro" title="TagMaster 2.4" width={420} height={500}>
         c.WindowTheme = "retro";
-        return c.Window(420, 500, "TagMaster 2.4",
+        return c.Window(420, 500, Tx.tagmaster_2_4.Text,
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(
                     new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = title }.With(

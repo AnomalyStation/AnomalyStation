@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AtmosPump;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,25 +24,25 @@ public static class AtmosPump
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledList).With(
                     // tg: AtmosPump.tsx:29
-                    new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
                             Icon = on ? "power-off" : "times",
-                            Text = on ? "On" : "Off",
+                            Text = on ? Tx.on.Text : Tx.off.Text,
                             Selected = on,
                             OnClick = () => c.Act("power"),
                         }),
                     // tg: AtmosPump.tsx:37  {max_rate ? (Transfer Rate) : (Output Pressure)}
                     maxRate != 0
-                        ? new UiNode(UiKind.LabeledItem) { Label = "Transfer Rate" }.With(
+                        ? new UiNode(UiKind.LabeledItem) { Label = Tx.transfer_rate.Text }.With(
                             new UiNode(UiKind.NumberInput)
                             {
                                 Key = "rate",
                                 Value = rate,
                                 Step = 1,
                                 Width = "63px",
-                                Unit = "L/s",
+                                Unit = Tx.l_s.Text,
                                 MinValue = 0,
                                 MaxValue = maxRate,
                                 OnChange = value => c.Act("rate", ("rate", value)),
@@ -50,11 +51,11 @@ public static class AtmosPump
                             {
                                 Key = "rate-max",
                                 Icon = "plus",
-                                Text = "Max",
+                                Text = Tx.max.Text,
                                 Disabled = rate == maxRate,
                                 OnClick = () => c.Act("rate", ("rate", "max")),
                             })
-                        : new UiNode(UiKind.LabeledItem) { Label = "Output Pressure" }.With(
+                        : new UiNode(UiKind.LabeledItem) { Label = Tx.output_pressure.Text }.With(
                             new UiNode(UiKind.NumberInput)
                             {
                                 Key = "pressure",
@@ -70,7 +71,7 @@ public static class AtmosPump
                             {
                                 Key = "pressure-max",
                                 Icon = "plus",
-                                Text = "Max",
+                                Text = Tx.max.Text,
                                 Disabled = pressure == maxPressure,
                                 OnClick = () => c.Act("pressure", ("pressure", "max")),
                             }))));

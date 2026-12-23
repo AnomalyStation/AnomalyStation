@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Terminal;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -35,11 +36,11 @@ public static class Terminal
             content.With(new UiNode(UiKind.StackItem) { Key = "message" + index }.With(new UiNode(UiKind.PaperPage)
             {
                 Key = "message" + index,
-                TextValue = "<span style='color:" + text + "'>" + message.Text + "</span>",
+                TextValue = Loc.T(Tx.text, text, message.Text),
                 Background = background,
             }));
             index++;
         }
-        return c.Window(480, 520, "Terminal", new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(content));
+        return c.Window(480, 520, Tx.terminal.Text, new UiNode(UiKind.Section) { Key = "content", Fill = true, Scrollable = true }.With(content));
     }
 }

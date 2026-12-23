@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Photocopier;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,7 +17,7 @@ public static class Photocopier
         string selectedCategory = c.UseState("selectedCategory", "");
 
         // tg: Photocopier.tsx:59  <Window title="Photocopier" width={selectedCategory ? 550 : 325} height={525}>
-        return c.Window(string.IsNullOrEmpty(selectedCategory) ? 325 : 550, 525, "Photocopier",
+        return c.Window(string.IsNullOrEmpty(selectedCategory) ? 325 : 550, 525, Tx.photocopier.Text,
             new UiNode(UiKind.Stack) { Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Grow = string.IsNullOrEmpty(selectedCategory) ? 1 : 0.4 }.With(
                     new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
@@ -53,7 +54,7 @@ public static class Photocopier
                 Fluid = true,
                 DmIcon = paper.Str("icon"),
                 DmIconState = paper.Str("icon_state"),
-                Tooltip = $"{paper.Str("name")} amount is {TguiFormat.ToFixed(amount)}",
+                Tooltip = Loc.T(Tx.amount_is, paper.Str("name"), TguiFormat.ToFixed(amount)),
                 Disabled = amount == 0,
                 Selected = created_paper == type && amount != 0,
                 OnClick = () => c.Act("select_paper_type", ("created_paper", type)),
@@ -63,10 +64,10 @@ public static class Photocopier
         return new UiNode(UiKind.Section)
         {
             Fill = true,
-            Title = "Status",
-            Buttons = new UiNode(UiKind.Button) { Key = "remove_toner", Icon = "eject", Text = "Eject Toner", Disabled = !has_toner, OnClick = () => c.Act("remove_toner") },
+            Title = Tx.status.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "remove_toner", Icon = "eject", Text = Tx.eject_toner.Text, Disabled = !has_toner, OnClick = () => c.Act("remove_toner") },
         }.With(new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Label = "Toner" }.With(has_toner
+            new UiNode(UiKind.LabeledItem) { Label = Tx.toner.Text }.With(has_toner
                 ? new UiNode(UiKind.ProgressBar)
                 {
                     Key = "toner",
@@ -75,8 +76,8 @@ public static class Photocopier
                     MaxValue = max_toner,
                     Ranges = new[] { ("average", bad_toner, average_toner), ("bad", 0.0, bad_toner) },
                 }
-                : new UiNode(UiKind.ProgressBar) { Key = "toner", Color = "bad", MinValue = 0, Value = 0, MaxValue = 1, Text = "No Cartridge" }),
-            new UiNode(UiKind.LabeledItem) { Label = "Paper Stored" }.With(new UiNode(UiKind.ProgressBar)
+                : new UiNode(UiKind.ProgressBar) { Key = "toner", Color = "bad", MinValue = 0, Value = 0, MaxValue = 1, Text = Tx.no_cartridge.Text }),
+            new UiNode(UiKind.LabeledItem) { Label = Tx.paper_stored.Text }.With(new UiNode(UiKind.ProgressBar)
             {
                 Key = "paper",
                 MinValue = 0,
@@ -85,16 +86,16 @@ public static class Photocopier
                 Ranges = new[] { ("average", bad_paper, average_paper), ("bad", 0.0, bad_paper) },
                 Text = $"{TguiFormat.ToFixed(paper_count)} / {TguiFormat.ToFixed(max_paper_count)}",
             }),
-            new UiNode(UiKind.LabeledItem) { Label = "Queue" }.With(new UiNode(UiKind.ProgressBar)
+            new UiNode(UiKind.LabeledItem) { Label = Tx.queue.Text }.With(new UiNode(UiKind.ProgressBar)
             {
                 Key = "queue",
                 MinValue = 0,
                 Value = copies_left,
                 MaxValue = num_copies,
-                Text = copies_left != 0 ? $"{TguiFormat.ToFixed(copies_left)} / {TguiFormat.ToFixed(num_copies)}" : "Empty",
+                Text = copies_left != 0 ? $"{TguiFormat.ToFixed(copies_left)} / {TguiFormat.ToFixed(num_copies)}" : Tx.empty.Text,
             }),
-            new UiNode(UiKind.LabeledItem) { Label = "Blank" }.With(new UiNode(UiKind.Box) { Bold = true, TextAlign = "center", Text = string.IsNullOrEmpty(selectedBlank) ? "Not Selected" : selectedBlank }),
-            new UiNode(UiKind.LabeledItem) { Label = "Paper Type" }.With(paperTypes)));
+            new UiNode(UiKind.LabeledItem) { Label = Tx.blank.Text }.With(new UiNode(UiKind.Box) { Bold = true, TextAlign = "center", Text = string.IsNullOrEmpty(selectedBlank) ? Tx.not_selected.Text : selectedBlank }),
+            new UiNode(UiKind.LabeledItem) { Label = Tx.paper_type.Text }.With(paperTypes)));
     }
 
     // tg: Photocopier.tsx:213
@@ -103,9 +104,9 @@ public static class Photocopier
         UiValue data = c.Data;
         bool has_item = data.Truthy("has_item"), is_photo = data.Truthy("is_photo"), isAI = data.Truthy("isAI");
         string color_mode = data.Str("color_mode");
-        return new UiNode(UiKind.Section) { Fill = true, Title = "Actions" }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return new UiNode(UiKind.Section) { Fill = true, Title = Tx.actions.Text }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Stack) { Align = "center" }.With(
-                new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Box) { Color = "label", Text = "Copies:" }),
+                new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Box) { Color = "label", Text = Tx.copies.Text }),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Slider)
                 {
                     Key = "copies",
@@ -121,7 +122,7 @@ public static class Photocopier
                     Key = "ai_photo",
                     Fluid = true,
                     Icon = "images",
-                    Text = "Print photo from database",
+                    Text = Tx.print_photo_from_database.Text,
                     Disabled = !data.Truthy("can_AI_print"),
                     OnClick = () => c.Act("ai_photo", ("code", selectedBlank)),
                 })
@@ -132,7 +133,7 @@ public static class Photocopier
                     Key = "print_blank",
                     Fluid = true,
                     Icon = "print",
-                    Text = "Print",
+                    Text = Tx.print.Text,
                     Disabled = string.IsNullOrEmpty(selectedBlank),
                     OnClick = () => c.Act("print_blank", ("code", selectedBlank)),
                 }),
@@ -141,21 +142,21 @@ public static class Photocopier
                     Key = "make_copy",
                     Fluid = true,
                     Icon = "copy",
-                    Text = "Copy",
+                    Text = Tx.copy.Text,
                     Disabled = !has_item,
                     OnClick = () => c.Act("make_copy"),
                 }))),
             has_item && is_photo
                 ? new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Stack).With(
-                    new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Button) { Key = "color", Fluid = true, Icon = "palette", Text = "Color", Selected = color_mode == "Color", OnClick = () => c.Act("color_mode", ("mode", "Color")) }),
-                    new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Button) { Key = "greyscale", Fluid = true, Icon = "pen", Text = "Greyscale", Selected = color_mode == "Greyscale", OnClick = () => c.Act("color_mode", ("mode", "Greyscale")) })))
+                    new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Button) { Key = "color", Fluid = true, Icon = "palette", Text = Tx.color.Text, Selected = color_mode == "Color", OnClick = () => c.Act("color_mode", ("mode", "Color")) }),
+                    new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Button) { Key = "greyscale", Fluid = true, Icon = "pen", Text = Tx.greyscale.Text, Selected = color_mode == "Greyscale", OnClick = () => c.Act("color_mode", ("mode", "Greyscale")) })))
                 : null,
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
             {
                 Key = "remove",
                 Fluid = true,
                 Icon = has_item ? "eject" : "times",
-                Text = "Eject Item",
+                Text = Tx.eject_item.Text,
                 Disabled = !has_item,
                 OnClick = () => c.Act("remove"),
             })));
@@ -166,7 +167,7 @@ public static class Photocopier
     {
         var items = new List<UiNode>
         {
-            new UiNode(UiKind.StackItem).With(CategoryButton(c, "All Blanks", selectedCategory)),
+            new UiNode(UiKind.StackItem).With(CategoryButton(c, Tx.all_blanks.Text, selectedCategory)),
         };
         foreach (UiValue category in c.Data.Arr("categories"))
             items.Add(new UiNode(UiKind.StackItem) { Key = category.AsStr() }.With(CategoryButton(c, category.AsStr(), selectedCategory)));
@@ -174,12 +175,12 @@ public static class Photocopier
         {
             Fill = true,
             Scrollable = true,
-            Title = "Blanks",
+            Title = Tx.blanks.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "close_category",
                 Icon = "times",
-                Tooltip = "Close selected blank category",
+                Tooltip = Tx.close_selected_blank_category.Text,
                 Disabled = string.IsNullOrEmpty(selectedCategory),
                 OnClick = () => c.SetState("selectedCategory", ""),
             },
@@ -205,7 +206,7 @@ public static class Photocopier
         List<UiValue> sortedBlanks = c.Data.Arr("blanks").OrderBy(b => b.Str("name"), StringComparer.Ordinal).ToList();
         IEnumerable<UiValue> visibleBlanks = !string.IsNullOrEmpty(searchText)
             ? sortedBlanks.Where(b => b.Str("name").Contains(searchText, StringComparison.OrdinalIgnoreCase))
-            : selectedCategory == "All Blanks"
+            : selectedCategory == Tx.all_blanks.Text
                 ? sortedBlanks
                 : sortedBlanks.Where(b => b.Str("category") == selectedCategory);
 
@@ -219,7 +220,7 @@ public static class Photocopier
                 Key = "search",
                 Width = 8.75,
                 TextValue = searchText,
-                Tooltip = "Search blank...",
+                Tooltip = Tx.search_blank.Text,
                 OnInput = value => c.SetState("searchText", value),
             },
         }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(visibleBlanks.Select(blank =>

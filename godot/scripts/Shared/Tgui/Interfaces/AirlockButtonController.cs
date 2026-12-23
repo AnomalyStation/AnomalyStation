@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AirlockButtonController;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -16,9 +17,9 @@ public static class AirlockButtonController
 
         // tg: AirlockButtonController.tsx:19  <Window width={500} height={130}>
         return c.Window(500, 130, null,
-            new UiNode(UiKind.Section) { Title = "Airlock Controller", TextAlign = "center" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.airlock_controller.Text, TextAlign = "center" }.With(
                 string.IsNullOrEmpty(interior_door) && string.IsNullOrEmpty(exterior_door)
-                    ? new UiNode(UiKind.NoticeBox) { Key = "no-doors", Color = "danger", Text = "No doors detected" }
+                    ? new UiNode(UiKind.NoticeBox) { Key = "no-doors", Color = "danger", Text = Tx.no_doors_detected.Text }
                     : new UiNode(UiKind.Stack).With(
                         string.IsNullOrEmpty(interior_door) ? null : new UiNode(UiKind.StackItem) { Grow = 1, TextAlign = "center" }.With(RetrieveButton(c, interior_door)),
                         string.IsNullOrEmpty(exterior_door) ? null : new UiNode(UiKind.StackItem) { Grow = 1, TextAlign = "center" }.With(RetrieveButton(c, exterior_door)))));
@@ -34,7 +35,7 @@ public static class AirlockButtonController
         bool our_door_closed = data.Truthy(interior ? "interior_door_closed" : "exterior_door_closed");
         bool opposite_door_closed = data.Truthy(interior ? "exterior_door_closed" : "interior_door_closed");
         string opposite_door = interior ? exterior_door : interior_door;
-        string which = interior ? "interior door" : "exterior door";
+        string which = interior ? Tx.interior_door.Text : Tx.exterior_door.Text;
 
         return new UiNode(UiKind.Button)
         {
@@ -52,10 +53,10 @@ public static class AirlockButtonController
                     c.Act("open", ("requested_door", airlockType));
             },
             Text = !our_door_closed
-                ? "Close " + which
+                ? Loc.T(Tx.close, which)
                 : !opposite_door_closed && !string.IsNullOrEmpty(opposite_door)
-                    ? "Cycle to " + which
-                    : "Open " + which,
+                    ? Loc.T(Tx.cycle_to, which)
+                    : Loc.T(Tx.open, which),
         };
     }
 }

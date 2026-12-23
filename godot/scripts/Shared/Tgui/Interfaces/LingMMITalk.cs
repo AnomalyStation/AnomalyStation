@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LingMMITalk;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,7 +21,7 @@ public static class LingMMITalk
         string mmi_view = c.Data.Str("mmi_view");
         string mmiMessage = c.UseState(MessageKey, "");
         // tg: LingMMITalk.tsx:16  <Window title="Decoy Brain MMI View" height={360} width={360}>
-        return c.Window(360, 360, "Decoy Brain MMI View",
+        return c.Window(360, 360, Tx.decoy_brain_mmi_view.Text,
             new UiNode(UiKind.Stack) { Key = "mmi", Vertical = true }.With(
                 // tg: LingMMITalk.tsx:19  <ByondUi width="240px" height="240px" params={{ id: data.mmi_view, type: 'map' }} />
                 new UiNode(UiKind.StackItem) { Key = "view", Align = "center" }.With(
@@ -30,14 +31,14 @@ public static class LingMMITalk
                     new UiNode(UiKind.StackItem) { Key = "message", Width = "85%" }.With(new UiNode(UiKind.TextArea)
                     {
                         Key = "message", Fluid = true, Height = "60px", Wrap = true,
-                        Tooltip = "Send a message to have our decoy brain speak.",
+                        Tooltip = Tx.send_a_message_to_have_our_decoy.Text,
                         TextValue = mmiMessage,
                         OnInput = value => c.SetState(MessageKey, value),
                     }),
                     // tg: LingMMITalk.tsx:39
                     new UiNode(UiKind.StackItem) { Key = "send", Align = "center" }.With(new UiNode(UiKind.Button)
                     {
-                        Key = "send", TextAlign = "center", Text = "Send",
+                        Key = "send", TextAlign = "center", Text = Tx.send.Text,
                         OnClick = () =>
                         {
                             c.Act("send_mmi_message", ("message", mmiMessage));

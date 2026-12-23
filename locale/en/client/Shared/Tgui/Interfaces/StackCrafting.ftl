@@ -1,0 +1,3 @@
+amount = Amount: { $a1 }
+search = Search...
+no-recipes-found = No recipes found.

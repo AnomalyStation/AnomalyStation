@@ -1,0 +1,2 @@
+locked = Locked
+empty = empty

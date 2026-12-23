@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AvatarHelp;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,12 +14,12 @@ public static class AvatarHelp
 
     private static readonly (string Color, string Text, string Icon, string Title)[] BoxHelpEntries =
     {
-        ("purple", "Study the area and do what needs to be done to recover the crate. Pay close attention to domain information and context clues.", "search-location", "Search"),
-        ("green", "Bring the crate to the designated sending location in the safehouse. The area may seem out of place. Examine the safehouse to find it.", "boxes", "Recover"),
-        ("blue", "The ladder represents the safest way to disconnect before the cache is recovered. Should your connection sever, the netpod offers limited resuscitation potential.", "plug", "Disconnect"),
-        ("yellow", "While connected, you are somewhat safe from environmental hazards and intrusions, but not completely. Pay close attention to alerts.", "id-badge", "Security"),
-        ("gold", "Generating avatars costs tremendous bandwidth. Do not waste them.", "coins", "Limited Attempts"),
-        ("red", "Remember that you are physically linked to this presence. You are a foreign body in a hostile environment. It will attempt to forcefully eject you.", "skull-crossbones", "Realized Danger"),
+        ("purple", Tx.study_the_area_and_do_what_needs.Text, "search-location", Tx.search.Text),
+        ("green", Tx.bring_the_crate_to_the_designated_sendin.Text, "boxes", Tx.recover.Text),
+        ("blue", Tx.the_ladder_represents_the_safest_way_to.Text, "plug", Tx.disconnect.Text),
+        ("yellow", Tx.while_connected_you_are_somewhat_safe_fr.Text, "id-badge", Tx.security.Text),
+        ("gold", Tx.generating_avatars_costs_tremendous_band.Text, "coins", Tx.limited_attempts.Text),
+        ("red", Tx.remember_that_you_are_physically_linked.Text, "skull-crossbones", Tx.realized_danger.Text),
     };
 
     // tg: AvatarHelp.tsx:52
@@ -30,10 +31,10 @@ public static class AvatarHelp
         UiNode Row(int first) => new UiNode(UiKind.StackItem) { Key = "row" + first, Grow = 1 }.With(
             new UiNode(UiKind.Stack) { Key = "row", Fill = true }.With(BoxHelp(first), BoxHelp(first + 1)));
 
-        return c.Window(600, 600, "Domain Information",
+        return c.Window(600, 600, Tx.domain_information.Text,
             new UiNode(UiKind.Stack) { Key = "view", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "help", Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Key = "help", Color = "good", Fill = true, Scrollable = true, Title = "Welcome to the Virtual Domain." }.With(
+                    new UiNode(UiKind.Section) { Key = "help", Color = "good", Fill = true, Scrollable = true, Title = Tx.welcome_to_the_virtual_domain.Text }.With(
                         new UiNode(UiKind.Box) { Key = "text", Wrap = true, Text = helpText })),
                 new UiNode(UiKind.StackItem) { Key = "boxes", Grow = 4 }.With(
                     new UiNode(UiKind.Stack) { Key = "boxes", Fill = true, Vertical = true }.With(Row(0), Row(2), Row(4)))));

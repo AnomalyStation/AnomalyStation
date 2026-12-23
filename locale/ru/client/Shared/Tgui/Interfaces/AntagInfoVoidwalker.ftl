@@ -1,0 +1,2 @@
+# machine draft
+expand = Развернуть

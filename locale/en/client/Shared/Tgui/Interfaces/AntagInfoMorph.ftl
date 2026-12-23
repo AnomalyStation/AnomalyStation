@@ -1,0 +1,10 @@
+a-shapeshifting-abomination-that-can-eat = ...a shapeshifting abomination that can eat almost anything. You may take the form of anything you can see by{" "}
+using-your-assume-form-ability-on-it = using your "Assume Form" ability on it. Shift-clicking the object in question will also work.
+this-process-will-alert-any-nearby-obser = {"\u2002"}This process will alert any nearby observers.
+while-morphed-you-move-faster-but-are = While morphed, you move faster, but are unable to attack creatures or eat anything. In addition,
+anyone-within-three-tiles-will-note-an = {"\u2002"}anyone within three tiles will note an uncanny wrongness if examining you.
+you-can-attack-any-item-or-dead = You can attack any item or dead creature to consume it -
+corpses-will-restore-your-health = {"\u2002"}corpses will restore your health.
+finally-you-can-restore-yourself-to-your = Finally, you can restore yourself to your original form while morphed by{" "}
+using-the-assume-form-ability-on-yoursel = using the "Assume Form" ability on yourself. You can also shift-click yourself.
+you-are-a-morph = You are a morph...

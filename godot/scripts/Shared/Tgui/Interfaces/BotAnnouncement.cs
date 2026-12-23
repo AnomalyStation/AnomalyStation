@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BotAnnouncement;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -79,7 +80,7 @@ public static class BotAnnouncement
                 new UiNode(UiKind.Tab)
                 {
                     Key = "tab:announcements",
-                    Text = "Announcements",
+                    Text = Tx.announcements.Text,
                     Selected = tab == TabAnnouncements,
                     OnClick = () =>
                     {
@@ -90,7 +91,7 @@ public static class BotAnnouncement
                 new UiNode(UiKind.Tab)
                 {
                     Key = "tab:shortcuts",
-                    Text = "Shortcuts",
+                    Text = Tx.shortcuts.Text,
                     Selected = tab == TabShortcuts,
                     OnClick = () =>
                     {
@@ -105,7 +106,7 @@ public static class BotAnnouncement
                     Key = "search",
                     Fluid = true,
                     AutoFocus = true,
-                    Tooltip = "Search...",
+                    Tooltip = Tx.search.Text,
                     TextValue = search,
                     OnInput = value => c.SetState("search", value),
                 }),
@@ -126,7 +127,7 @@ public static class BotAnnouncement
                         TextAlign = "center",
                         MinWidth = "96px",
                         Color = tab == TabAnnouncements ? "default" : "red",
-                        Text = tab == TabAnnouncements ? "Make Shortcut" : "Delete Shortcut",
+                        Text = tab == TabAnnouncements ? Tx.make_shortcut.Text : Tx.delete_shortcut.Text,
                         OnClick = () =>
                         {
                             if (tab == TabAnnouncements)
@@ -149,7 +150,7 @@ public static class BotAnnouncement
                         TextAlign = "center",
                         MinWidth = "96px",
                         Disabled = cooldown_left > 0,
-                        Text = "Play " + (cooldown_left > 0 ? "(" + Math.Round(cooldown_left / 10) + "s)" : ""),
+                        Text = Loc.T(Tx.play, cooldown_left > 0 ? "(" + Math.Round(cooldown_left / 10) + "s)" : ""),
                         OnClick = () =>
                         {
                             if (tab == TabAnnouncements)

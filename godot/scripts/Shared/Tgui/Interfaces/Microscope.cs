@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Microscope;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,13 +21,13 @@ public static class Microscope
             new UiNode(UiKind.Section)
             {
                 Key = "dish",
-                Title = hasDish ? "Petri Dish Sample" : "No Petri Dish",
+                Title = hasDish ? Tx.petri_dish_sample.Text : Tx.no_petri_dish.Text,
                 Buttons = hasDish
                     ? new UiNode(UiKind.Button)
                     {
                         Key = "eject",
                         Icon = "eject",
-                        Text = "Take Dish",
+                        Text = Tx.take_dish.Text,
                         OnClick = () => c.Act("eject_petridish"),
                     }
                     : null,
@@ -37,7 +38,7 @@ public static class Microscope
     private static UiNode[] CellList(IReadOnlyList<UiValue> cellLines)
     {
         if (cellLines.Count == 0)
-            return new[] { new UiNode(UiKind.NoticeBox) { Key = "empty", Text = "No micro-organisms found" } };
+            return new[] { new UiNode(UiKind.NoticeBox) { Key = "empty", Text = Tx.no_micro_organisms_found.Text } };
         var nodes = new List<UiNode>();
         for (int i = 0; i < cellLines.Count; i++)
         {
@@ -56,7 +57,7 @@ public static class Microscope
             new UiNode(UiKind.Box)
             {
                 Key = "rates",
-                Text = $"Consume {Format(line.Num("consumption_rate"))} units of every nutrient per second to grow by {Format(line.Num("growth_rate"))}%.",
+                Text = Loc.T(Tx.consume_units_of_every_nutrient_per_seco, Format(line.Num("consumption_rate")), Format(line.Num("growth_rate"))),
             },
         };
         double suspectibility = line.Num("suspectibility");
@@ -65,13 +66,13 @@ public static class Microscope
             text.Add(new UiNode(UiKind.Box)
             {
                 Key = "virus",
-                Text = $"Reduced by {Format(suspectibility)}% when infected with viruses.",
+                Text = Loc.T(Tx.reduced_by_when_infected_with_viruses, Format(suspectibility)),
             });
         }
         text.Add(new UiNode(UiKind.Stack) { Key = "reagents", Fill = true }.With(
-            ReagentColumn("requireds", "Required Reagents", line.Get("requireds"), null, _ => null),
-            ReagentColumn("supplementaries", "Supplements", line.Get("supplementaries"), "good", v => $"+{Format(v)}% growth/sec."),
-            ReagentColumn("suppressives", "Supressives", line.Get("suppressives"), "bad", v => $"{Format(v)}% growth/sec.")));
+            ReagentColumn("requireds", Tx.required_reagents.Text, line.Get("requireds"), null, _ => null),
+            ReagentColumn("supplementaries", Tx.supplements.Text, line.Get("supplementaries"), "good", v => $"+{Format(v)}% growth/sec."),
+            ReagentColumn("suppressives", Tx.supressives.Text, line.Get("suppressives"), "bad", v => $"{Format(v)}% growth/sec.")));
 
         return new UiNode(UiKind.Stack) { Key = key }.With(
             new UiNode(UiKind.StackItem) { Key = "icon" }.With(
@@ -92,7 +93,7 @@ public static class Microscope
                         Key = "help",
                         Color = "transparent",
                         Icon = "circle-question",
-                        Tooltip = "Put the sample into a Growing Vat and pour the required reagents.",
+                        Tooltip = Tx.put_the_sample_into_a_growing_vat.Text,
                     },
                 }.With(text.ToArray())));
     }
@@ -108,7 +109,7 @@ public static class Microscope
                     new UiNode(UiKind.Box)
                     {
                         Key = "text",
-                        Text = "Reduces growth of other cell lines when not suppressed by Spaceacillin.",
+                        Text = Tx.reduces_growth_of_other_cell_lines_when.Text,
                     })));
     }
 

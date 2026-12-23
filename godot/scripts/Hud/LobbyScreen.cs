@@ -4,6 +4,7 @@ using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_LobbyScreen;
 
 namespace Anomaly.Client.Hud;
 
@@ -308,7 +309,7 @@ public partial class LobbyScreen : Control
         int players = (int)(_data.Get("playerCount")?.Number ?? 0);
         string plural = players != 1 ? "s" : "";
         if (phase == "postgame")
-            return new[] { "Game ended,", "restart soon" };
+            return new[] { Tx.game_ended.Text, Tx.restart_soon.Text };
         if (phase == "playing")
             return new[] { _data.Get("mapName")?.Text ?? "", $"{players} player{plural} online", $"{_data.Get("shiftTime")?.Text} in" };
         if (_data.Truthy("isAdmin"))

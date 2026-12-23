@@ -1,0 +1,15 @@
+light-spawn = Light Spawn
+direction = Direction
+spawn = Spawn
+spawn-template = Spawn template
+no-light-templates = No light templates.
+template = Template: { $a1 }
+color-range-tiles-intensity-angle = Color { $a1 }, range { $a2 } tiles, intensity { $a3 }, angle { $a4 }
+change-light-color = Change light color
+enable-disable-the-light = Enable/Disable the light
+isolate-this-light-for-a-bit = Isolate this light for a bit
+angle = Angle
+range-tiles = Range (tiles)
+intensity = Intensity
+use-template = Use template
+lighting = { $a1 }: Lighting

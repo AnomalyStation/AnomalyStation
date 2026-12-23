@@ -1,0 +1,11 @@
+empty-card = Empty Card
+stop-wiping = Stop Wiping
+wipe = Wipe
+status = Status
+offline = Offline
+operation = Operation
+software-integrity = Software Integrity
+settings = Settings
+wireless-activity = Wireless Activity
+subspace-radio = Subspace Radio
+laws = Laws

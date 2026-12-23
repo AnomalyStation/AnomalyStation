@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LogViewer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -48,15 +49,15 @@ public static class LogViewer
         List<string> options = c.Data.Field("tree")?.Arr("enabled").Select(o => o.AsStr("")).OrderBy(o => o, StringComparer.Ordinal).ToList() ?? new List<string>();
 
         UiNode row = new UiNode(UiKind.Stack) { Key = "categories", Wrap = true }.With(
-            new UiNode(UiKind.Button) { Key = "category-none", Selected = active == "", Text = "None", OnClick = () => c.SetState("activeCategory", "") },
-            new UiNode(UiKind.Button) { Key = "category-all", Selected = active == CategoryAll, Tooltip = "This can be slow!", Text = "All", OnClick = () => c.SetState("activeCategory", CategoryAll) });
+            new UiNode(UiKind.Button) { Key = "category-none", Selected = active == "", Text = Tx.none.Text, OnClick = () => c.SetState("activeCategory", "") },
+            new UiNode(UiKind.Button) { Key = "category-all", Selected = active == CategoryAll, Tooltip = Tx.this_can_be_slow.Text, Text = Tx.all.Text, OnClick = () => c.SetState("activeCategory", CategoryAll) });
         foreach (string category in options.Where(o => o.Contains(categorySearch, StringComparison.OrdinalIgnoreCase)))
             row.With(new UiNode(UiKind.Button) { Key = "category:" + category, Selected = category == active, Text = category, OnClick = () => c.SetState("activeCategory", category) });
 
         return new UiNode(UiKind.Section)
         {
-            Key = "category-bar", Title = "Categories",
-            Buttons = new UiNode(UiKind.Input) { Key = "category-search", Tooltip = "Search", TextValue = categorySearch, OnInput = v => c.SetState("categorySearch", v ?? "") },
+            Key = "category-bar", Title = Tx.categories.Text,
+            Buttons = new UiNode(UiKind.Input) { Key = "category-search", Tooltip = Tx.search.Text, TextValue = categorySearch, OnInput = v => c.SetState("categorySearch", v ?? "") },
         }.With(row);
     }
 
@@ -82,18 +83,18 @@ public static class LogViewer
         }
 
         UiNode buttons = new UiNode(UiKind.Stack) { Key = "viewer-tools" }.With(
-            new UiNode(UiKind.Input) { Key = "search", Tooltip = "Search", TextValue = search, OnInput = v => c.SetState("search", v ?? "") },
-            new UiNode(UiKind.Button) { Key = "regex", Icon = "code", Tooltip = "RegEx Search", Selected = searchRegex, OnClick = () => c.SetState("searchRegex", !searchRegex) },
-            new UiNode(UiKind.Button) { Key = "case", Icon = "font", Tooltip = "Case Sensitive", Selected = caseSensitive, OnClick = () => c.SetState("caseSensitive", !caseSensitive) },
+            new UiNode(UiKind.Input) { Key = "search", Tooltip = Tx.search.Text, TextValue = search, OnInput = v => c.SetState("search", v ?? "") },
+            new UiNode(UiKind.Button) { Key = "regex", Icon = "code", Tooltip = Tx.regex_search.Text, Selected = searchRegex, OnClick = () => c.SetState("searchRegex", !searchRegex) },
+            new UiNode(UiKind.Button) { Key = "case", Icon = "font", Tooltip = Tx.case_sensitive.Text, Selected = caseSensitive, OnClick = () => c.SetState("caseSensitive", !caseSensitive) },
             new UiNode(UiKind.Button)
             {
-                Key = "clear", Icon = "trash", Tooltip = "Clear Search", Color = "bad",
+                Key = "clear", Icon = "trash", Tooltip = Tx.clear_search.Text, Color = "bad",
                 OnClick = () => { c.SetState("search", ""); c.SetState("searchRegex", false); },
             });
 
         var rows = new List<UiNode>();
         if (regexError != null)
-            rows.Add(new UiNode(UiKind.NoticeBox) { Key = "regex-error", Color = "danger", Text = "Invalid RegEx: " + regexError });
+            rows.Add(new UiNode(UiKind.NoticeBox) { Key = "regex-error", Color = "danger", Text = Loc.T(Tx.invalid_regex, regexError) });
         else
         {
             StringComparison comparison = caseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
@@ -122,17 +123,17 @@ public static class LogViewer
                     new UiNode(UiKind.StackItem) { Key = "message:" + id }.With(new UiNode(UiKind.Box) { Key = "text:" + id, Text = message, Wrap = true }));
                 UiValue semver = entry.Field("semver");
                 if (semver != null && semver.Truthy)
-                    body.With(new UiNode(UiKind.StackItem) { Key = "semver:" + id }.With(Json("semver-json:" + id, "Semver", semver)));
+                    body.With(new UiNode(UiKind.StackItem) { Key = "semver:" + id }.With(Json("semver-json:" + id, Tx.semver.Text, semver)));
                 UiValue data = entry.Field("data");
                 if (data != null && data.Truthy)
-                    body.With(new UiNode(UiKind.StackItem) { Key = "data:" + id }.With(Json("data-json:" + id, "Data", data)));
+                    body.With(new UiNode(UiKind.StackItem) { Key = "data:" + id }.With(Json("data-json:" + id, Tx.data.Text, data)));
                 rows.Add(new UiNode(UiKind.Collapsible) { Key = "entry:" + id, Title = "[" + id + "] - " + message }.With(body));
             }
             if (matched > MaxRows)
-                rows.Add(new UiNode(UiKind.Box) { Key = "more", Color = "label", Text = "Showing the first " + MaxRows + " of " + matched + " entries: refine the search." });
+                rows.Add(new UiNode(UiKind.Box) { Key = "more", Color = "label", Text = Loc.T(Tx.showing_the_first_of_entries_refine_the, MaxRows, matched) });
         }
 
-        string title = "Category Viewer" + (active.Length > 0 ? " - " + active + "[" + (int)entryCount + "]" : " - Select a category");
+        string title = Loc.T(Tx.category_viewer, active.Length > 0 ? " - " + active + "[" + (int)entryCount + "]" : Tx.select_a_category.Text);
         return new UiNode(UiKind.Section) { Key = "viewer", Title = title, Buttons = buttons }.With(new UiNode(UiKind.Stack) { Key = "entries", Vertical = true }.With(rows));
     }
 

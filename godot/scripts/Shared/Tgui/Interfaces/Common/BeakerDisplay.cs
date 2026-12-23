@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_BeakerDisplay;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces.Common;
 
@@ -26,7 +27,7 @@ public static class BeakerDisplay
         {
             Key = "chemical:" + chemical.Str("name"),
             Color = "label",
-            Text = TguiFormat.JsNumber(chemical.Num("volume")) + " units of " + chemical.Str("name"),
+            Text = Loc.T(Tx.units_of, TguiFormat.JsNumber(chemical.Num("volume")), chemical.Str("name")),
         });
 
     // tg: BeakerDisplay.tsx:27
@@ -35,25 +36,25 @@ public static class BeakerDisplay
         bool loaded = beaker?.Truthy ?? false;
         IReadOnlyList<UiValue> contents = ContentsOf(beaker, replaceContents);
         string heading = !string.IsNullOrEmpty(titleLabel) ? titleLabel
-            : loaded ? TguiFormat.JsNumber(beaker.Num("currentVolume")) + "/" + TguiFormat.JsNumber(beaker.Num("maxVolume")) + " units"
-            : "No beaker";
+            : loaded ? Loc.T(Tx.units, TguiFormat.JsNumber(beaker.Num("currentVolume")), TguiFormat.JsNumber(beaker.Num("maxVolume")))
+            : Tx.no_beaker.Text;
         // tg: BeakerDisplay.tsx:44  (!title_label && !beaker && 'N/A') || (beakerContents.length === 0 && 'Nothing')
-        string note = string.IsNullOrEmpty(titleLabel) && !loaded ? "N/A" : contents.Count == 0 ? "Nothing" : "";
+        string note = string.IsNullOrEmpty(titleLabel) && !loaded ? Tx.n_a.Text : contents.Count == 0 ? Tx.nothing.Text : "";
 
         // tg: BeakerDisplay.tsx:34
         return new UiNode(UiKind.LabeledList).With(
             new UiNode(UiKind.LabeledItem)
             {
-                Label = "Beaker",
+                Label = Tx.beaker.Text,
                 Buttons = loaded
-                    ? new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = "Eject", OnClick = () => c.Act("eject") }
+                    ? new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = Tx.eject.Text, OnClick = () => c.Act("eject") }
                     : null,
             }.With(new UiNode(UiKind.Box) { Key = "heading", Text = heading }),
             // tg: BeakerDisplay.tsx:51
-            new UiNode(UiKind.LabeledItem) { Label = "Contents" }.With(
+            new UiNode(UiKind.LabeledItem) { Label = Tx.contents.Text }.With(
                 new UiNode(UiKind.Box) { Key = "note", Color = "label", Text = note }).With(
                 Chemicals(contents)).With(
-                contents.Count > 0 && showPH ? new UiNode(UiKind.Box) { Key = "ph", Text = "pH:" + TguiFormat.JsNumber(beaker.Num("pH")) } : null));
+                contents.Count > 0 && showPH ? new UiNode(UiKind.Box) { Key = "ph", Text = Loc.T(Tx.ph, TguiFormat.JsNumber(beaker.Num("pH"))) } : null));
     }
 
     // tg: BeakerDisplay.tsx:68
@@ -66,26 +67,26 @@ public static class BeakerDisplay
         // tg: BeakerDisplay.tsx:90  buttons={isBeakerLoaded ? <>...</> : showInsertButton && <Button insert>}
         UiNode buttons = loaded
             ? new UiNode(UiKind.Fragment).With(
-                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = TguiFormat.JsNumber(beaker.Num("currentVolume")) + " / " + TguiFormat.JsNumber(beaker.Num("maxVolume")) + " units " },
-                new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = "Eject", OnClick = () => c.Act("eject") })
+                new UiNode(UiKind.Box) { Key = "volume", Color = "label", Text = Loc.T(Tx.units_2, TguiFormat.JsNumber(beaker.Num("currentVolume")), TguiFormat.JsNumber(beaker.Num("maxVolume"))) },
+                new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Text = Tx.eject.Text, OnClick = () => c.Act("eject") })
             : showInsertButton
                 ? new UiNode(UiKind.Button)
                 {
                     Key = "insert",
                     Icon = "eject",
-                    Text = "Insert",
-                    Tooltip = hasBeakerInHand ? null : "You need to hold a container in your hand",
+                    Text = Tx.insert.Text,
+                    Tooltip = hasBeakerInHand ? null : Tx.you_need_to_hold_a_container_in.Text,
                     OnClick = () => c.Act("insert"),
                 }
                 : null;
 
         // tg: BeakerDisplay.tsx:112  (!beaker && 'No beaker loaded') || (beakerContents.length === 0 && 'Nothing')
-        string note = !loaded ? "No beaker loaded" : contents.Count == 0 ? "Nothing" : "";
+        string note = !loaded ? Tx.no_beaker_loaded.Text : contents.Count == 0 ? Tx.nothing.Text : "";
 
         // tg: BeakerDisplay.tsx:89
-        return new UiNode(UiKind.Section) { Title = !string.IsNullOrEmpty(titleLabel) ? titleLabel : "Beaker", Buttons = buttons }.With(
+        return new UiNode(UiKind.Section) { Title = !string.IsNullOrEmpty(titleLabel) ? titleLabel : Tx.beaker.Text, Buttons = buttons }.With(
             new UiNode(UiKind.Box) { Key = "note", Color = "label", Text = note }).With(
             Chemicals(contents)).With(
-            contents.Count > 0 && showPH ? new UiNode(UiKind.Box) { Key = "ph", Text = "pH:" + TguiFormat.JsNumber(beaker.Num("pH")) } : null);
+            contents.Count > 0 && showPH ? new UiNode(UiKind.Box) { Key = "ph", Text = Loc.T(Tx.ph, TguiFormat.JsNumber(beaker.Num("pH"))) } : null);
     }
 }

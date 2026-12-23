@@ -1,0 +1,16 @@
+outbomb-cuban-pete-ultra = Outbomb Cuban Pete Ultra
+player-health = Player Health
+hp = { $a1 }HP
+player-magic = Player Magic
+mp = { $a1 }MP
+go-in-for-the-kill = Go in for the kill!
+attack = Attack!
+heal-yourself = Heal yourself!
+heal = Heal!
+recharge-your-magic = Recharge your magic!
+recharge = Recharge!
+one-more-game-couldnt-hurt = One more game couldn't hurt.
+begin-game = Begin Game
+claim-at-your-local-arcade-computer-for = Claim at your local Arcade Computer for Prizes!
+claim-tickets = Claim Tickets
+earned-tickets = Earned Tickets: { $a1 }

@@ -1,0 +1,24 @@
+# machine draft
+south = Юг
+# machine draft
+southwest = Юго-запад
+# machine draft
+northwest = Северо-запад
+# machine draft
+insert = Вставить
+# machine draft
+west = Запад
+# machine draft
+southeast = Юго-восток
+# machine draft
+northeast = Северо-восток
+# machine draft
+east = Восток
+# machine draft
+space = Пробел
+# machine draft
+north = Север
+# machine draft
+back = Назад
+# machine draft
+awaiting-input = Ожидание ввода...

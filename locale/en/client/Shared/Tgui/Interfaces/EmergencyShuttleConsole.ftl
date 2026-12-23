@@ -1,0 +1,11 @@
+authorizations = Authorizations
+error = ERROR
+remaining = Remaining: { $a1 }
+no-active-authorizations = No Active Authorizations
+early-launch-authorization = Early Launch Authorization
+repeal-all = Repeal All
+authorize = AUTHORIZE
+repeal = REPEAL
+engines = ENGINES:
+online = {" "}Online
+idle = {" "}Idle

@@ -1,0 +1,16 @@
+status = Status
+reaction-suppression-enabled = Reaction Suppression Enabled
+reaction-suppression-disabled = Reaction Suppression Disabled
+buffer-port = Buffer Port
+connected = Connected
+disconnected = Disconnected
+buffer = Buffer
+tank = Tank
+pump = Pump
+on = On
+off = Off
+direction = Direction
+buffer-tank = Buffer → Tank
+tank-buffer = Tank → Buffer
+filtering-gases-from-the-buffer-into-the = Filtering gases from the buffer into the internal tank.
+dumping-internal-tank-gases-into-the-buf = Dumping internal tank gases into the buffer.

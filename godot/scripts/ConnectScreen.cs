@@ -4,6 +4,7 @@ using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.World;
 using Anomaly.Net;
+using Tx = Anomaly.Client.Texts.client_ConnectScreen;
 
 namespace Anomaly.Client;
 
@@ -40,6 +41,13 @@ public partial class ConnectScreen : Control
         _name = GetNode<LineEdit>("%Name");
         _button = GetNode<Button>("%ConnectButton");
         _formStatus = GetNode<Label>("%Status");
+        // the scene file holds the same words, for the editor only: what is shown is named by key
+        GetNode<Label>("Center/Box/Form/HostLabel").Text = Tx.host.Text;
+        GetNode<Label>("Center/Box/Form/PortLabel").Text = Tx.port.Text;
+        GetNode<Label>("Center/Box/Form/NameLabel").Text = Tx.name.Text;
+        _host.PlaceholderText = Tx.server_address.Text;
+        _name.PlaceholderText = Tx.your_name.Text;
+        _button.Text = Tx.connect.Text;
         StyleForm();
         _button.Pressed += OnButton;
         _host.TextSubmitted += _ => OnButton();
@@ -160,7 +168,7 @@ public partial class ConnectScreen : Control
                 break;
             case FeedPhase.Joining:
                 _joiningAt ??= now;
-                ShowStatus("Connected. Joining the game...", false);
+                ShowStatus(Tx.connected_joining_the_game.Text, false);
                 _loading.Progress = Creep(0.4f, 0.9f, now - _joiningAt.Value);
                 break;
             case FeedPhase.Playing:
@@ -202,13 +210,13 @@ public partial class ConnectScreen : Control
         }
         if (!ClientArgs.TryParsePort(_port.Text.Trim(), out int port))
         {
-            ShowStatus("The port must be a number from 1 to 65535.", true);
+            ShowStatus(Tx.the_port_must_be_a_number_from.Text, true);
             return;
         }
         string host = _host.Text.Trim();
         if (host.Length == 0)
         {
-            ShowStatus("Enter the server's host name or address.", true);
+            ShowStatus(Tx.enter_the_servers_host_name_or_address.Text, true);
             return;
         }
         Begin(host, port, name);
@@ -219,11 +227,11 @@ public partial class ConnectScreen : Control
         App.Instance.LastTarget = (host, port.ToString(CultureInfo.InvariantCulture), name);
         _connectStartedAt = App.NowSeconds;
         _joiningAt = null;
-        _button.Text = "Cancel";
+        _button.Text = Tx.cancel.Text;
         SetFieldsEnabled(false);
-        ShowLoading("Anomaly Station", Hud.LoadingCover.GamePicture);
+        ShowLoading(Tx.anomaly_station.Text, Hud.LoadingCover.GamePicture);
         _loading.Progress = 0;
-        ShowStatus($"Connecting to {host}:{port}...", false);
+        ShowStatus(Loc.T(Tx.connecting_to, host, port), false);
         // Normal mode: the transport's own threads move bytes; its events come only in Poll(), in _Process (D31). A host
         // name is resolved by the transport on a pool thread, so a lookup cannot freeze the main thread either.
         ClientArgs args = App.Instance.Args;
@@ -260,7 +268,7 @@ public partial class ConnectScreen : Control
             _join = null;
         }
         Reset();
-        ShowStatus("Cancelled.", false);
+        ShowStatus(Tx.cancelled.Text, false);
     }
 
     private void Failed(string reason, JoinFailure failure)
@@ -284,7 +292,7 @@ public partial class ConnectScreen : Control
 
     private void Reset()
     {
-        _button.Text = "Connect";
+        _button.Text = Tx.connect.Text;
         SetFieldsEnabled(true);
         // the fields are back
         if (_loading != null)
@@ -508,7 +516,7 @@ public partial class ConnectScreen : Control
     /// </summary>
     private void ShowFailure(JoinFailure failure)
     {
-        ShowLoading("Anomaly Station", Hud.LoadingCover.GamePicture);
+        ShowLoading(Tx.anomaly_station.Text, Hud.LoadingCover.GamePicture);
         _loading.BarVisible = false;
         _loading.Status = string.Empty;
         _failure?.QueueFree();
@@ -524,8 +532,8 @@ public partial class ConnectScreen : Control
         _failureDetail = new Label { Text = failure.Detail, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center, Visible = failure.Detail.Length > 0 };
         _failureDetail.AddThemeColorOverride("font_color", new Color(0.6f, 0.63f, 0.7f));
         var buttons = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-        _retry = new Button { Text = "Try reconnect", Visible = failure.CanRetry };
-        _exit = new Button { Text = App.Instance.Args.FixedTarget ? "Exit" : "Back" };
+        _retry = new Button { Text = Tx.try_reconnect.Text, Visible = failure.CanRetry };
+        _exit = new Button { Text = App.Instance.Args.FixedTarget ? Tx.exit.Text : Tx.back.Text };
         _retry.Pressed += Retry;
         _exit.Pressed += Leave;
         buttons.AddChild(_retry);

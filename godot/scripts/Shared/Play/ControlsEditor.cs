@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_ControlsEditor;
 
 namespace Anomaly.Client.Shared;
 
@@ -33,24 +34,24 @@ public sealed class ControlsEditor
             groups.Add(new BindingGroup("controls." + id, title, actions));
         }
 
-        Add("actions", "Actions", a => a is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton20
+        Add("actions", Tx.actions.Text, a => a is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton20
             or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.ActionsMenu);
-        Add("equipment", "Equipment", a => SlotKeys.CellOf(a) != 0);
-        Add("movement", "Movement and interaction", a => a is PlayAction.MoveForward or PlayAction.MoveBack or PlayAction.MoveLeft
+        Add("equipment", Tx.equipment.Text, a => SlotKeys.CellOf(a) != 0);
+        Add("movement", Tx.movement_and_interaction.Text, a => a is PlayAction.MoveForward or PlayAction.MoveBack or PlayAction.MoveLeft
             or PlayAction.MoveRight or PlayAction.MoveUpLevel or PlayAction.MoveDownLevel or PlayAction.Rest or PlayAction.ToggleMoveIntent
             or PlayAction.ToggleCombatMode or PlayAction.Resist or PlayAction.PrimaryClick or PlayAction.SecondaryClick or PlayAction.MiddleClick
             or PlayAction.CursorMode or PlayAction.Examine or PlayAction.Point or PlayAction.Pull or PlayAction.StopPulling or PlayAction.MovePulled
             or PlayAction.WorldInteract or PlayAction.AltInteract or PlayAction.Navigate);
-        Add("hands", "Hands and inventory", a => a is PlayAction.Inventory or PlayAction.CraftingMenu or PlayAction.DropItem
+        Add("hands", Tx.hands_and_inventory.Text, a => a is PlayAction.Inventory or PlayAction.CraftingMenu or PlayAction.DropItem
             or PlayAction.ThrowMode or PlayAction.HoldThrow or PlayAction.SwapHand or PlayAction.SwapHeldItems or PlayAction.ActivateInHand or PlayAction.AltUseInHand
             or PlayAction.QuickEquip or PlayAction.QuickTransfer or PlayAction.QuickEquipBag or PlayAction.QuickEquipBelt
             or PlayAction.QuickEquipLeftPocket or PlayAction.QuickEquipRightPocket or PlayAction.QuickEquipSuitStorage
             or PlayAction.OpenBackpack or PlayAction.OpenBelt);
-        Add("chat", "Chat and speech", a => a is PlayAction.Say or PlayAction.Radio or PlayAction.Me or PlayAction.Ooc
+        Add("chat", Tx.chat_and_speech.Text, a => a is PlayAction.Say or PlayAction.Radio or PlayAction.Me or PlayAction.Ooc
             or PlayAction.Pray or PlayAction.EmoteWheel or PlayAction.LanguageMenu or PlayAction.PushToTalk
             or PlayAction.PushToTalkTyping or PlayAction.Whisper or PlayAction.ChatCommand or PlayAction.CycleChannel or PlayAction.ChannelWheel);
-        Add("view", "View and windows", a => !KeyBindings.IsBlob(a) && TgKeybindings.Of(a) == null);
-        Add("blob", "Blob", KeyBindings.IsBlob);
+        Add("view", Tx.view_and_windows.Text, a => !KeyBindings.IsBlob(a) && TgKeybindings.Of(a) == null);
+        Add("blob", Tx.blob.Text, KeyBindings.IsBlob);
         foreach (string category in TgKeybindings.All.Select(k => k.Category).Distinct())
             Add("tg." + category.ToLowerInvariant(), TgKeybindings.CategoryTitle(category), a => TgKeybindings.Of(a)?.Category == category);
         return groups;
@@ -58,28 +59,28 @@ public sealed class ControlsEditor
 
     public static string Title(PlayAction action) => action switch
     {
-        >= PlayAction.ActionButton1 and <= PlayAction.ActionButton10 => "Action " + (action - PlayAction.ActionButton1 + 1),
-        >= PlayAction.ActionButton11 and <= PlayAction.ActionButton20 => "Second row action " + (action - PlayAction.ActionButton11 + 1),
+        >= PlayAction.ActionButton1 and <= PlayAction.ActionButton10 => Loc.T(Tx.action, action - PlayAction.ActionButton1 + 1),
+        >= PlayAction.ActionButton11 and <= PlayAction.ActionButton20 => Loc.T(Tx.second_row_action, action - PlayAction.ActionButton11 + 1),
         _ => KeyBindings.TitleOf(action),
     };
 
     public static string KeysText(KeyBindings bindings, PlayAction action)
     {
         IReadOnlyList<string> keys = bindings.KeysOf(action);
-        return keys.Count == 0 ? "Unbound" : string.Join(" / ", keys.Select(KeyChips.Label));
+        return keys.Count == 0 ? Tx.unbound.Text : string.Join(" / ", keys.Select(KeyChips.Label));
     }
 
     public string NumberRow(PlayAction first)
     {
         string start = Keys.KeysOf(first).FirstOrDefault();
         if (start is not ("Key1" or "Shift_Key1" or "Kp1" or "Shift_Kp1"))
-            return "Custom";
+            return Tx.custom.Text;
         string prefix = start[..^1];
         int count = first == PlayAction.SlotSuitStorage ? SlotKeys.Count : ActionSlots.Count;
         for (int i = 1; i < count; ++i)
         {
             if (Keys.KeysOf(first + (byte)i).FirstOrDefault() != prefix + (i + 1) % 10)
-                return "Custom";
+                return Tx.custom.Text;
         }
         return KeyChips.Label(start) + "–" + count % 10;
     }
@@ -87,7 +88,7 @@ public sealed class ControlsEditor
     public (string Title, string Range, string Detail) InventorySummary()
     {
         string Bound(PlayAction action) => KeysText(Keys, action);
-        return ("Equipment slots", NumberRow(PlayAction.SlotSuitStorage),
+        return (Tx.equipment_slots.Text, NumberRow(PlayAction.SlotSuitStorage),
             $"Worn belt · {Bound(PlayAction.SlotBelt)}. Pockets · {Bound(PlayAction.SlotLeftPocket)} and {Bound(PlayAction.SlotRightPocket)}. ID · {Bound(PlayAction.SlotId)}.");
     }
 
@@ -133,9 +134,9 @@ public sealed class ControlsEditor
         Capturing = action;
         Message = action switch
         {
-            PlayAction.PrimaryClick or PlayAction.SecondaryClick or PlayAction.MiddleClick => "Click this binding again with a mouse button.",
-            PlayAction.QuickTransfer => "Use Ctrl or Shift with the left mouse button on this binding.",
-            _ => "Press a key or use a supported mouse button on this binding.",
+            PlayAction.PrimaryClick or PlayAction.SecondaryClick or PlayAction.MiddleClick => Tx.click_this_binding_again_with_a_mouse.Text,
+            PlayAction.QuickTransfer => Tx.use_ctrl_or_shift_with_the_left.Text,
+            _ => Tx.press_a_key_or_use_a_supported.Text,
         };
         Message += " Escape cancels. Backspace clears.";
     }
@@ -161,12 +162,12 @@ public sealed class ControlsEditor
         foreach (string key in keys)
         {
             if (!KeyBindings.IsValidKeyName(key))
-                return Refuse("That key cannot be used here.");
+                return Refuse(Tx.that_key_cannot_be_used_here.Text);
             var owners = KeyBindings.AllActions.Where(other => Keys.Listed(other, bothModes: false)
                 && other != action && !KeyBindings.SharesKeys(action, other) && Keys.Has(other, key)).Select(KeyBindings.TitleOf).ToArray();
             if (owners.Length == 0)
                 continue;
-            return Refuse($"{KeyChips.Label(key)} is already used by {string.Join(", ", owners)}. Clear it there first or choose another key.");
+            return Refuse(Loc.T(Tx.is_already_used_by_clear_it_there, KeyChips.Label(key), string.Join(", ", owners)));
         }
         Cancel();
         if (Keys.KeysOf(action).SequenceEqual(keys))
@@ -189,7 +190,7 @@ public sealed class ControlsEditor
 
     // MouseBindingName has already checked mouse chords, including Quick Transfer's modified left click.
     private BindingInput AssignKeyboard(PlayAction action, string name)
-        => MouseOnly(action) ? Refuse("Use a mouse button on this binding.") : Assign(action, name);
+        => MouseOnly(action) ? Refuse(Tx.use_a_mouse_button_on_this_binding.Text) : Assign(action, name);
 
     private BindingInput Assign(PlayAction action, string name)
     {
@@ -224,7 +225,7 @@ public sealed class ControlsEditor
             return key == "Tab" ? BindingInput.Pass : BindingInput.Handled;
         }
         if (meta || key is "Meta" or "None" || PlayOptions.IsWindowScalePair(key, ctrl))
-            return Refuse("This shortcut is reserved. Choose another key.");
+            return Refuse(Tx.this_shortcut_is_reserved_choose_another.Text);
         if (key == "Backspace")
             return Clear(action);
         return AssignKeyboard(action, KeyBindings.NameOf(key, shift, ctrl, alt));
@@ -243,6 +244,6 @@ public sealed class ControlsEditor
             return BindingInput.Pass;
         }
         string name = alt || meta ? null : KeyBindings.MouseBindingName(action, button, shift, ctrl);
-        return name == null ? Refuse("This action does not support that mouse shortcut. Choose another key.") : Assign(action, name);
+        return name == null ? Refuse(Tx.this_action_does_not_support_that_mouse.Text) : Assign(action, name);
     }
 }

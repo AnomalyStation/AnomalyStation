@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LaunchpadRemote;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,11 +15,11 @@ public static class LaunchpadRemote
         c.WindowTheme = "syndicate";
         UiNode content;
         if (!data.Truthy("has_pad"))
-            content = new UiNode(UiKind.NoticeBox) { Text = "No Launchpad Connected" };
+            content = new UiNode(UiKind.NoticeBox) { Text = Tx.no_launchpad_connected.Text };
         else if (data.Truthy("pad_closed"))
-            content = new UiNode(UiKind.NoticeBox) { Text = "Launchpad Closed" };
+            content = new UiNode(UiKind.NoticeBox) { Text = Tx.launchpad_closed.Text };
         else
             content = LaunchpadConsole.LaunchpadControl(c);
-        return c.Window(340, 275, "Briefcase Launchpad Remote", content);
+        return c.Window(340, 275, Tx.briefcase_launchpad_remote.Text, content);
     }
 }

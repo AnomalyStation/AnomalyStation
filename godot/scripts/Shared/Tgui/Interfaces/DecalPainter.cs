@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DecalPainter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,7 +42,7 @@ public static class DecalPainter
             new UiNode(UiKind.Stack) { Fill = true, Vertical = true }.With(
                 // tg: DecalPainter.tsx:79
                 new UiNode(UiKind.StackItem).With(
-                    new UiNode(UiKind.Section) { Key = "categories", Title = "Category" }.With(
+                    new UiNode(UiKind.Section) { Key = "categories", Title = Tx.category.Text }.With(
                         categories.Select(category =>
                         {
                             string name = category.Str("category");
@@ -56,12 +57,12 @@ public static class DecalPainter
                 // tg: DecalPainter.tsx:96
                 colorList.Count > 1
                     ? new UiNode(UiKind.StackItem).With(
-                        new UiNode(UiKind.Section) { Key = "colors", Title = "Color" }.With(
+                        new UiNode(UiKind.Section) { Key = "colors", Title = Tx.color.Text }.With(
                             colorList.Select(color => ColorButton(c, color, currentColor, customColorSelected, data.Str("current_custom_color")))))
                     : null,
                 // tg: DecalPainter.tsx:132
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Key = "style", Title = "Style", Fill = true, Scrollable = true }.With(
+                    new UiNode(UiKind.Section) { Key = "style", Title = Tx.style.Text, Fill = true, Scrollable = true }.With(
                         new UiNode(UiKind.Stack) { Wrap = true }.With(decalList.Select(decal =>
                         {
                             string state = decal.Str("icon_state");
@@ -92,7 +93,7 @@ public static class DecalPainter
         }.With(
             new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.ColorBox) { Key = "box", Color = custom ? customColor : FilterBoxColor(value) }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "name", Text = custom ? "Custom" : name })));
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "name", Text = custom ? Tx.custom.Text : name })));
     }
 
     // tg: DecalPainter.tsx:181  the icon key `${icon_prefix} ${decal}_${dir}_${color.replace('#', '')}`, a button of the sheet's class

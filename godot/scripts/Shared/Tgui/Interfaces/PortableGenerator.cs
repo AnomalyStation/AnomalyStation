@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PortableGenerator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,20 +22,20 @@ public static class PortableGenerator
         // tg: PortableGenerator.jsx:22  <Window width={450} height={340}> <Window.Content scrollable>
         return c.Window(450, 340, null,
             // tg: PortableGenerator.jsx:24
-            !data.Truthy("anchored") ? new UiNode(UiKind.NoticeBox) { Text = "Generator not anchored." } : null,
+            !data.Truthy("anchored") ? new UiNode(UiKind.NoticeBox) { Text = Tx.generator_not_anchored.Text } : null,
             // tg: PortableGenerator.jsx:25
-            new UiNode(UiKind.Section) { Title = "Status" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.status.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Power switch" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power_switch.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "power",
                             Icon = active ? "power-off" : "times",
                             OnClick = () => c.Act("toggle_power"),
                             Disabled = !data.Truthy("ready_to_boot"),
-                            Text = active ? "On" : "Off",
+                            Text = active ? Tx.on.Text : Tx.off.Text,
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = data.Str("sheet_name") + " sheets" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Loc.T(Tx.sheets, data.Str("sheet_name")) }.With(
                         new UiNode(UiKind.Box) { Key = "sheets", Color = stackPercentState, Text = TguiFormat.JsNumber(sheets) },
                         sheets >= 1
                             ? new UiNode(UiKind.Button)
@@ -43,10 +44,10 @@ public static class PortableGenerator
                                 Icon = "eject",
                                 Disabled = active,
                                 OnClick = () => c.Act("eject"),
-                                Text = "Eject",
+                                Text = Tx.eject.Text,
                             }
                             : null),
-                    new UiNode(UiKind.LabeledItem) { Label = "Current sheet level" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.current_sheet_level.Text }.With(
                         new UiNode(UiKind.ProgressBar)
                         {
                             Key = "level",
@@ -58,26 +59,26 @@ public static class PortableGenerator
                                 ("bad", double.NegativeInfinity, 0.01),
                             },
                         }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Heat level" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.heat_level.Text }.With(
                         currentHeat < 100
-                            ? new UiNode(UiKind.Box) { Key = "heat", Color = "good", Text = "Nominal" }
+                            ? new UiNode(UiKind.Box) { Key = "heat", Color = "good", Text = Tx.nominal.Text }
                             : currentHeat < 200
-                                ? new UiNode(UiKind.Box) { Key = "heat", Color = "average", Text = "Caution" }
-                                : new UiNode(UiKind.Box) { Key = "heat", Color = "bad", Text = "DANGER" }))),
+                                ? new UiNode(UiKind.Box) { Key = "heat", Color = "average", Text = Tx.caution.Text }
+                                : new UiNode(UiKind.Box) { Key = "heat", Color = "bad", Text = Tx.danger.Text }))),
             // tg: PortableGenerator.jsx:78
-            new UiNode(UiKind.Section) { Title = "Output" }.With(
+            new UiNode(UiKind.Section) { Title = Tx.output.Text }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Current output" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.current_output.Text }.With(
                         new UiNode(UiKind.Box) { Key = "output", Text = data.Str("power_output") }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Adjust output" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.adjust_output.Text }.With(
                         new UiNode(UiKind.Button) { Key = "lower", Icon = "minus", OnClick = () => c.Act("lower_power"), Text = data.Str("power_generated") },
                         new UiNode(UiKind.Button) { Key = "higher", Icon = "plus", OnClick = () => c.Act("higher_power"), Text = data.Str("power_generated") }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Power available" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.power_available.Text }.With(
                         new UiNode(UiKind.Box)
                         {
                             Key = "available",
                             Color = !connected ? "bad" : null,
-                            Text = connected ? data.Str("power_available") : "Unconnected",
+                            Text = connected ? data.Str("power_available") : Tx.unconnected.Text,
                         }))));
     }
 }

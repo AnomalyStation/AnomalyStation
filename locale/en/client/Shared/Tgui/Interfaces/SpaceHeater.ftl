@@ -1,0 +1,14 @@
+power = Power
+eject-beaker = Eject beaker
+eject-cell = Eject Cell
+on = On
+off = Off
+cell = Cell
+none = None
+thermostat = Thermostat
+target-temperature = Target Temperature
+mode = Mode
+auto = Auto
+heat = Heat
+cool = Cool
+current-temperature = Current Temperature

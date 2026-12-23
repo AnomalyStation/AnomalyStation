@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemDisposer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,18 +18,18 @@ public static class ChemDisposer
         return c.Window(320, 105, null,
             new UiNode(UiKind.Section)
             {
-                Title = "Control Panel",
+                Title = Tx.control_panel.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "power",
                     Icon = "power-off",
                     Selected = enabled,
-                    Text = enabled ? "On" : "Off",
+                    Text = enabled ? Tx.on.Text : Tx.off.Text,
                     OnClick = () => c.Act("toggle_power"),
                 },
             }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Volume" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.volume.Text }.With(
                         new UiNode(UiKind.NumberInput)
                         {
                             Key = "volume",

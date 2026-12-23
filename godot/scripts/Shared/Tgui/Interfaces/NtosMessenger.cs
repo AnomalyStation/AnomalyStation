@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosMessenger;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -42,12 +43,12 @@ public static class NtosMessenger
 
     // tg: NtosMessenger/index.tsx:93
     private static UiNode AccessDenied() => new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Key = "title", Bold = true, TextAlign = "center", Text = "SpaceMessenger V6.5.3" })),
-        new UiNode(UiKind.NoticeBox) { Key = "refused", Color = "white", Text = "ERROR: CONNECTION REFUSED" },
+        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Key = "title", Bold = true, TextAlign = "center", Text = Tx.spacemessenger_v6_5_3.Text })),
+        new UiNode(UiKind.NoticeBox) { Key = "refused", Color = "white", Text = Tx.error_connection_refused.Text },
         new UiNode(UiKind.Section).With(
-            new UiNode(UiKind.Box) { Text = "Message from host:" },
-            new UiNode(UiKind.Box) { Text = "- Remote access of this application has been restricted." },
-            new UiNode(UiKind.Box) { Text = "- Contact your Administrator for further assistance." }));
+            new UiNode(UiKind.Box) { Text = Tx.message_from_host.Text },
+            new UiNode(UiKind.Box) { Text = Tx.remote_access_of_this_application_has_be.Text },
+            new UiNode(UiKind.Box) { Text = Tx.contact_your_administrator_for_further_a.Text }));
 
     private static string Name(UiValue messenger) => messenger.Str("name") + " (" + messenger.Str("job") + ")";
 
@@ -100,28 +101,28 @@ public static class NtosMessenger
 
         var toolbar = new List<UiNode>
         {
-            new UiNode(UiKind.Button) { Key = "ringer", Icon = "bell", Disabled = !alertAble, Text = alertAble && !alertSilenced ? "Ringer: On" : "Ringer: Off", OnClick = () => c.Act("PDA_toggleAlerts") },
-            new UiNode(UiKind.Button) { Key = "sendreceive", Icon = "address-card", Text = sendingAndReceiving ? "Send / Receive: On" : "Send / Receive: Off", OnClick = () => c.Act("PDA_toggleSendingAndReceiving") },
-            new UiNode(UiKind.Button) { Key = "ringtone", Icon = "bell", Text = "Set Ringtone", OnClick = () => c.Act("PDA_ringSet") },
-            new UiNode(UiKind.Button) { Key = "sort", Icon = "sort", Text = "Sort by: " + (sortByJob ? "Job" : "Name"), OnClick = () => c.Act("PDA_changeSortStyle") },
+            new UiNode(UiKind.Button) { Key = "ringer", Icon = "bell", Disabled = !alertAble, Text = alertAble && !alertSilenced ? Tx.ringer_on.Text : Tx.ringer_off.Text, OnClick = () => c.Act("PDA_toggleAlerts") },
+            new UiNode(UiKind.Button) { Key = "sendreceive", Icon = "address-card", Text = sendingAndReceiving ? Tx.send_receive_on.Text : Tx.send_receive_off.Text, OnClick = () => c.Act("PDA_toggleSendingAndReceiving") },
+            new UiNode(UiKind.Button) { Key = "ringtone", Icon = "bell", Text = Tx.set_ringtone.Text, OnClick = () => c.Act("PDA_ringSet") },
+            new UiNode(UiKind.Button) { Key = "sort", Icon = "sort", Text = Loc.T(Tx.sort_by, sortByJob ? Tx.job.Text : Tx.name.Text), OnClick = () => c.Act("PDA_changeSortStyle") },
         };
         if (virusAttach)
-            toolbar.Add(new UiNode(UiKind.Button) { Key = "virus", Icon = "bug", Color = "bad", Text = "Attach Virus: " + (sendingVirus ? "Yes" : "No"), OnClick = () => c.Act("PDA_toggleVirus") });
+            toolbar.Add(new UiNode(UiKind.Button) { Key = "virus", Icon = "bug", Color = "bad", Text = Loc.T(Tx.attach_virus, sendingVirus ? Tx.yes.Text : Tx.no.Text), OnClick = () => c.Act("PDA_toggleVirus") });
 
         var items = new List<UiNode>
         {
             new UiNode(UiKind.StackItem) { Key = "head" }.With(new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.Stack) { Vertical = true }.With(
-                    new UiNode(UiKind.StackItem) { Key = "title", Bold = true, TextAlign = "center", Icon = "address-card", Text = "SpaceMessenger V6.5.4" },
-                    new UiNode(UiKind.StackItem) { Key = "motto", Opacity = 0.3, TextAlign = "center", Text = "Bringing you spy-proof communications since 2467." },
+                    new UiNode(UiKind.StackItem) { Key = "title", Bold = true, TextAlign = "center", Icon = "address-card", Text = Tx.spacemessenger_v6_5_4.Text },
+                    new UiNode(UiKind.StackItem) { Key = "motto", Opacity = 0.3, TextAlign = "center", Text = Tx.bringing_you_spy_proof_communications_si.Text },
                     new UiNode(UiKind.StackItem) { Key = "toolbar" }.With(new UiNode(UiKind.Stack) { Wrap = true }.With(toolbar))),
                 new UiNode(UiKind.Stack) { Justify = "space-between", Align = "center" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "searchlabel", Icon = "magnifying-glass", Text = "Search For User" },
+                    new UiNode(UiKind.StackItem) { Key = "searchlabel", Icon = "magnifying-glass", Text = Tx.search_for_user.Text },
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
                     {
                         Key = "searchUser",
                         Width = "220px",
-                        Tooltip = "Search by name or job...",
+                        Tooltip = Tx.search_by_name_or_job.Text,
                         TextValue = searchUser,
                         OnInput = v => c.SetState("searchUser", v),
                     })))),
@@ -129,14 +130,14 @@ public static class NtosMessenger
         if (filteredChatButtons.Count > 0)
         {
             items.Add(new UiNode(UiKind.StackItem) { Key = "previous", Grow = 1 }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-                new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Key = "previoustitle", Icon = "comments", Text = "Previous Messages" }),
+                new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Key = "previoustitle", Icon = "comments", Text = Tx.previous_messages.Text }),
                 new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(filteredChatButtons)))));
         }
         items.Add(new UiNode(UiKind.StackItem) { Key = "detected", Grow = 2 }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Key = "detectedtitle", Icon = "address-card", Text = "Detected Messengers" }),
+            new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Key = "detectedtitle", Icon = "address-card", Text = Tx.detected_messengers.Text }),
             new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
                 messengerButtons.Count == 0
-                    ? new[] { new UiNode(UiKind.StackItem) { Key = "nousers", Color = "gray", Icon = "user-slash", Text = "No users found." } }
+                    ? new[] { new UiNode(UiKind.StackItem) { Key = "nousers", Color = "gray", Icon = "user-slash", Text = Tx.no_users_found.Text } }
                     : messengerButtons.ToArray())))));
         if (canSpam)
             items.Add(new UiNode(UiKind.StackItem) { Key = "everyone" }.With(SendToAll(c)));
@@ -147,7 +148,7 @@ public static class NtosMessenger
         // tg: NtosMessenger/index.tsx:376  NoIDDimmer: over the messenger, not the NtOS header, whose close button leads back to Imprint ID
         return new UiNode(UiKind.Dimmer) { Key = "noid", Fill = true }.With(screen,
             new UiNode(UiKind.Box) { Key = "noidicon", Color = "red", Icon = "address-card", FontSize = "48px" },
-            new UiNode(UiKind.Box) { Key = "noidtext", FontSize = "18px", Text = "Please imprint an ID to continue." });
+            new UiNode(UiKind.Box) { Key = "noidtext", FontSize = "18px", Text = Tx.please_imprint_an_id_to_continue.Text });
     }
 
     // tg: NtosMessenger/index.tsx:330  SendToAllSection
@@ -163,14 +164,14 @@ public static class NtosMessenger
         }
         return new UiNode(UiKind.Fragment).With(
             new UiNode(UiKind.Section).With(new UiNode(UiKind.Stack) { Justify = "space-between" }.With(
-                new UiNode(UiKind.StackItem) { Key = "everyonetitle", Icon = "satellite-dish", Text = "Send To All" },
+                new UiNode(UiKind.StackItem) { Key = "everyonetitle", Icon = "satellite-dish", Text = Tx.send_to_all.Text },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                 {
                     Key = "sendeveryone",
                     Icon = "arrow-right",
-                    Text = "Send",
+                    Text = Tx.send.Text,
                     Disabled = onCooldown || message == "",
-                    Tooltip = onCooldown ? "Wait before sending more messages!" : null,
+                    Tooltip = onCooldown ? Tx.wait_before_sending_more_messages.Text : null,
                     OnClick = Send,
                 }))),
             new UiNode(UiKind.Section).With(new UiNode(UiKind.TextArea)
@@ -178,7 +179,7 @@ public static class NtosMessenger
                 Key = "everyoneMessage",
                 Height = 6,
                 TextValue = message,
-                Tooltip = "Send message to everyone...",
+                Tooltip = Tx.send_message_to_everyone.Text,
                 OnInput = v => c.SetState("everyoneMessage", v),
                 OnEnter = Send,
             }));
@@ -224,7 +225,7 @@ public static class NtosMessenger
         var log = new List<UiNode>();
         if (messages.Count > 0 && canReply)
         {
-            log.Add(new UiNode(UiKind.StackItem) { Key = "beginning", TextAlign = "center", Text = "This is the beginning of your chat with " + recipient.Str("name") + "." });
+            log.Add(new UiNode(UiKind.StackItem) { Key = "beginning", TextAlign = "center", Text = Loc.T(Tx.this_is_the_beginning_of_your_chat, recipient.Str("name")) });
             log.Add(new UiNode(UiKind.Divider) { Key = "beginningrule" });
         }
         for (int index = 0; index < messages.Count; index++)
@@ -232,16 +233,16 @@ public static class NtosMessenger
             UiValue entry = messages[index];
             bool outgoing = entry.Truthy("outgoing");
             if (index == messages.Count - unreads)
-                log.Add(new UiNode(UiKind.Divider) { Key = "unread", Rule = true, Text = "Unread Messages" }); // tg: ChatDivider
+                log.Add(new UiNode(UiKind.Divider) { Key = "unread", Rule = true, Text = Tx.unread_messages.Text }); // tg: ChatDivider
             var bubble = new List<UiNode>
             {
                 new UiNode(UiKind.Box) { Key = "text", Wrap = true, Text = HtmlText.ToPlain(entry.Str("message")), Tooltip = entry.Str("timestamp") },
             };
             if (entry.Truthy("everyone"))
-                bubble.Add(new UiNode(UiKind.Box) { Key = "everyone", Opacity = 0.5, Text = "Sent to everyone" });
+                bubble.Add(new UiNode(UiKind.Box) { Key = "everyone", Opacity = 0.5, Text = Tx.sent_to_everyone.Text });
             string photoPath = entry.Str("photo_path", null);
             if (!string.IsNullOrEmpty(photoPath)) // tg: ChatScreen.tsx:422, the photo opens its preview
-                bubble.Add(new UiNode(UiKind.Button) { Key = "image", Tooltip = "View image", Color = "transparent", OnClick = () => c.SetState("previewingImage", photoPath) }
+                bubble.Add(new UiNode(UiKind.Button) { Key = "image", Tooltip = Tx.view_image.Text, Color = "transparent", OnClick = () => c.SetState("previewingImage", photoPath) }
                     .With(Picture("image", photoPath, 160)));
             log.Add(new UiNode(UiKind.StackItem) { Key = "msg:" + index }.With(new UiNode(UiKind.Stack) { Justify = outgoing ? "flex-end" : "flex-start" }.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = outgoing ? "outgoing" : "incoming", Background = outgoing ? "#2c5591" : "#3a3a3a" }.With(bubble)))));
@@ -249,7 +250,7 @@ public static class NtosMessenger
 
         UiNode sendingBar;
         if (!canReply)
-            sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(new UiNode(UiKind.Box) { Key = "noreply", Color = "gray", Text = "You cannot reply to this user." });
+            sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(new UiNode(UiKind.Box) { Key = "noreply", Color = "gray", Text = Tx.you_cannot_reply_to_this_user.Text });
         else if (selectingPhoto)
         {
             // tg: ChatScreen.tsx:219, the stored photos to attach
@@ -270,19 +271,19 @@ public static class NtosMessenger
                 }.With(Picture("thumb", path, 120))));
             }
             sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(
-                new UiNode(UiKind.Button) { Key = "photosback", Icon = "arrow-left", Text = "Back", OnClick = () => c.SetState("selectingPhoto", false) },
+                new UiNode(UiKind.Button) { Key = "photosback", Icon = "arrow-left", Text = Tx.back.Text, OnClick = () => c.SetState("selectingPhoto", false) },
                 photos.Count > 0
                     ? new UiNode(UiKind.Section) { Key = "photos", Scrollable = true }.With(new UiNode(UiKind.Stack) { Fill = true }.With(photos))
-                    : new UiNode(UiKind.Box) { Key = "nophotos", Text = "No photos found" });
+                    : new UiNode(UiKind.Box) { Key = "nophotos", Text = Tx.no_photos_found.Text });
         }
         else
         {
             UiNode attachment = sendingVirus
-                ? new UiNode(UiKind.Button) { Key = "virusattached", Tooltip = "ERROR: File signature is unverified. Please contact an NT support intern.", Icon = "triangle-exclamation", Color = "red" }
+                ? new UiNode(UiKind.Button) { Key = "virusattached", Tooltip = Tx.error_file_signature_is_unverified_pleas.Text, Icon = "triangle-exclamation", Color = "red" }
                 : new UiNode(UiKind.Button)
                 {
                     Key = "attach",
-                    Tooltip = "Add attachment",
+                    Tooltip = Tx.add_attachment.Text,
                     Icon = "image",
                     // tg: handleSelectPicture, a silicon picks its camera's picture on the server
                     OnClick = () =>
@@ -294,14 +295,14 @@ public static class NtosMessenger
                     },
                 };
             UiNode selected = !string.IsNullOrEmpty(selectedPhoto) // tg: ChatScreen.tsx:287, the attached photo, a click removes it
-                ? new UiNode(UiKind.StackItem) { Key = "selectedphoto" }.With(new UiNode(UiKind.Button) { Key = "clearphoto", Tooltip = "Remove attachment", OnClick = () => c.Act("PDA_clearPhoto") }
+                ? new UiNode(UiKind.StackItem) { Key = "selectedphoto" }.With(new UiNode(UiKind.Button) { Key = "clearphoto", Tooltip = Tx.remove_attachment.Text, OnClick = () => c.Act("PDA_clearPhoto") }
                     .With(Picture("selected", selectedPhoto, 160)))
                 : null;
             sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(selected, new UiNode(UiKind.StackItem) { Key = "bar" }.With(new UiNode(UiKind.Stack) { Fill = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input)
                 {
                     Key = "chatInput",
-                    Tooltip = "Send message to " + recipient.Str("name") + "...",
+                    Tooltip = Loc.T(Tx.send_message_to, recipient.Str("name")),
                     Fluid = true,
                     AutoFocus = true,
                     TextValue = message,
@@ -310,7 +311,7 @@ public static class NtosMessenger
                     OnEnter = SendMessage,
                 }),
                 new UiNode(UiKind.StackItem).With(attachment),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "send", Tooltip = "Send", Icon = "arrow-right", OnClick = SendMessage })))));
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "send", Tooltip = Tx.send.Text, Icon = "arrow-right", OnClick = SendMessage })))));
         }
 
         var top = new List<UiNode>
@@ -319,7 +320,7 @@ public static class NtosMessenger
             {
                 Key = "back",
                 Icon = "arrow-left",
-                Text = "Back",
+                Text = Tx.back.Text,
                 OnClick = () =>
                 {
                     if (chatRef != null)
@@ -330,16 +331,16 @@ public static class NtosMessenger
         };
         if (chatRef != null)
         {
-            top.Add(new UiNode(UiKind.Button) { Key = "closechat", Icon = "box-archive", Text = "Close chat", OnClick = () => c.Act("PDA_closeMessages", ("ref", chatRef)) });
-            top.Add(c.ButtonConfirm("deletechat", new UiNode(UiKind.Button) { Icon = "trash-can", Text = "Delete chat", OnClick = () => c.Act("PDA_clearMessages", ("ref", chatRef)) }));
+            top.Add(new UiNode(UiKind.Button) { Key = "closechat", Icon = "box-archive", Text = Tx.close_chat.Text, OnClick = () => c.Act("PDA_closeMessages", ("ref", chatRef)) });
+            top.Add(c.ButtonConfirm("deletechat", new UiNode(UiKind.Button) { Icon = "trash-can", Text = Tx.delete_chat.Text, OnClick = () => c.Act("PDA_clearMessages", ("ref", chatRef)) }));
         }
 
         // tg: ChatScreen.tsx:368, a message's photo previewed over the chat
         UiNode preview = !string.IsNullOrEmpty(previewingImage)
             ? new UiNode(UiKind.Modal) { Key = "imagepreview" }.With(new UiNode(UiKind.Section)
             {
-                Title = "Photo Preview",
-                Buttons = new UiNode(UiKind.Button) { Key = "previewback", Icon = "arrow-left", Text = "Back", OnClick = () => c.SetState<string>("previewingImage", null) },
+                Title = Tx.photo_preview.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "previewback", Icon = "arrow-left", Text = Tx.back.Text, OnClick = () => c.SetState<string>("previewingImage", null) },
             }.With(Picture("preview", previewingImage, 320)))
             : null;
 

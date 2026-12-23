@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NoticeBoard;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,7 +20,7 @@ public static class NoticeBoard
         if (items.Count == 0)
         {
             // tg: NoticeBoard.tsx:21
-            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = "The notice board is empty!" }));
+            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "white", TextAlign = "center", Text = Tx.the_notice_board_is_empty.Text }));
         }
         foreach (UiValue item in items)
         {

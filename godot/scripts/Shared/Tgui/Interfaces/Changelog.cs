@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Changelog;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -77,7 +78,7 @@ public static class Changelog
             }));
 
         var header = new UiNode(UiKind.Section) { Key = "header" }.With(
-            new UiNode(UiKind.Box) { Key = "title", Text = "Anomaly Station", Bold = true, FontSize = "20px" },
+            new UiNode(UiKind.Box) { Key = "title", Text = Tx.anomaly_station.Text, Bold = true, FontSize = "20px" },
             DateDropdown("dates-top"));
 
         UiNode changes = null;
@@ -100,10 +101,10 @@ public static class Changelog
         var footer = new UiNode(UiKind.Section) { Key = "footer" }.With(
             DateDropdown("dates-bottom")); // not tg's License paragraph (the owner, 2026-10-28)
 
-        return c.Window(675, 650, "Changelog", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(675, 650, Tx.changelog.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Grow = 1, Scrollable = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
                 header,
-                changes ?? new UiNode(UiKind.Box) { Key = "loading", Text = "Loading changelog data..." },
+                changes ?? new UiNode(UiKind.Box) { Key = "loading", Text = Tx.loading_changelog_data.Text },
                 footer))));
     }
 }

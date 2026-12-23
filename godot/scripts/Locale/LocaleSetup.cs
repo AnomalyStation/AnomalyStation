@@ -52,7 +52,7 @@ public static class LocaleSetup
             {
                 ulong started = Time.GetTicksMsec();
                 data = LocaleData.Load(folder);
-                GD.Print($"[anomaly] language: {data.Name} ({data.Code}), {data.Count} texts, loaded in {Time.GetTicksMsec() - started} ms");
+                GD.Print($"[anomaly] language: {data.Name} ({data.Code}), loaded in {Time.GetTicksMsec() - started} ms");
             }
             catch (System.Exception e)
             {
@@ -88,16 +88,14 @@ public static class LocaleSetup
         return own;
     }
 
-    /// <summary>Writes the texts shown in English during this run, as a PO template, when the run collected them.</summary>
+    /// <summary>Writes the texts shown in English during this run, one a line, when the run collected them.</summary>
     public static void SaveMisses(string path)
     {
         if (Loc.Missed == null || string.IsNullOrEmpty(path)) return;
-        var po = new PoFile { Header = "Content-Type: text/plain; charset=UTF-8\n" };
         string[] texts;
         lock (Loc.Missed) texts = new List<string>(Loc.Missed).ToArray();
         System.Array.Sort(texts, System.StringComparer.Ordinal);
-        foreach (string text in texts) po.Entries.Add(new PoEntry { Id = text });
-        po.Save(path);
+        File.WriteAllLines(path, System.Array.ConvertAll(texts, text => text.Replace("\r", "").Replace("\n", "\\n")));
         GD.Print($"[anomaly] language: {texts.Length} untranslated texts written to {path}");
     }
 }

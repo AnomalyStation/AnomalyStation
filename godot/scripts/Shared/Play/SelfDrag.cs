@@ -1,5 +1,6 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_SelfDrag;
 
 namespace Anomaly.Client.Shared;
 
@@ -107,11 +108,11 @@ public sealed class SelfDrag
     public TableRef HintPicture(ReplicaWorld replica) => Holding ? DragModel.IconOf(replica, Pressed) : default;
 
     /// <summary>The hint strip's name while the drag is held.</summary>
-    public static string HintName => I18n.T("Yourself");
+    public static string HintName => Tx.yourself.Text;
 
     /// <summary>The hint strip's one line while the drag is held: the primary click's mouse button and "Release on an object" (none when no mouse button is bound to it).</summary>
     public static List<PromptLine> HintLines(KeyBindings bindings)
-        => KeyChips.MouseButtonOf(bindings, PlayAction.PrimaryClick) is string key ? new List<PromptLine> { new(key, I18n.T("Release on an object")) } : new List<PromptLine>();
+        => KeyChips.MouseButtonOf(bindings, PlayAction.PrimaryClick) is string key ? new List<PromptLine> { new(key, Tx.release_on_an_object.Text) } : new List<PromptLine>();
 
     /// <summary>
     /// The prompt's name while the drag is held: a thing under the crosshair named as the prompt names it (<paramref name="promptName"/>,

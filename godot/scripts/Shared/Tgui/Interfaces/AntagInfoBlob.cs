@@ -1,5 +1,6 @@
 using System.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoBlob;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -46,16 +47,16 @@ public static class AntagInfoBlob
         if (string.IsNullOrEmpty(name))
         {
             return stack.With(
-                new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Key = "title", Bold = true, FontSize = "14px", Color = BlobColor, Text = "You haven't revealed your true form yet!" }),
-                new UiNode(UiKind.StackItem) { Key = "pop" }.With(new UiNode(UiKind.Box) { Key = "pop", Wrap = true, Text = "You must succumb to the infection. Find somewhere safe and pop!" }));
+                new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Key = "title", Bold = true, FontSize = "14px", Color = BlobColor, Text = Tx.you_havent_revealed_your_true_form_yet.Text }),
+                new UiNode(UiKind.StackItem) { Key = "pop" }.With(new UiNode(UiKind.Box) { Key = "pop", Wrap = true, Text = Tx.you_must_succumb_to_the_infection_find.Text }));
         }
         stack.With(
-            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Key = "title", Bold = true, FontSize = "24px", Color = BlobColor, Text = "You are the Blob!" }),
-            new UiNode(UiKind.StackItem) { Key = "control" }.With(new UiNode(UiKind.Box) { Key = "control", Text = "As the overmind, you can control the blob." }),
-            Line("reagent", "Your blob reagent is: " + Span(color, name)),
-            Line("description", "The " + Span(color, name) + " reagent " + WebUtility.HtmlEncode(description)));
+            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Key = "title", Bold = true, FontSize = "24px", Color = BlobColor, Text = Tx.you_are_the_blob.Text }),
+            new UiNode(UiKind.StackItem) { Key = "control" }.With(new UiNode(UiKind.Box) { Key = "control", Text = Tx.as_the_overmind_you_can_control_the.Text }),
+            Line("reagent", Loc.T(Tx.your_blob_reagent_is, Span(color, name))),
+            Line("description", Loc.T(Tx.the_reagent, Span(color, name), WebUtility.HtmlEncode(description))));
         if (!string.IsNullOrEmpty(effects))
-            stack.With(Line("effects", "The " + Span(color, name) + " reagent " + WebUtility.HtmlEncode(effects)));
+            stack.With(Line("effects", Loc.T(Tx.the_reagent, Span(color, name), WebUtility.HtmlEncode(effects))));
         return stack;
     }
 
@@ -65,36 +66,35 @@ public static class AntagInfoBlob
     // tg: AntagInfoBlob.tsx:102  Basics
     private static UiNode Basics()
     {
-        return new UiNode(UiKind.Collapsible) { Key = "basics", Title = "The Basics" }.With(new UiNode(UiKind.LabeledList) { Key = "basics" }.With(
-            Item("attacking", "Attacking", "You can expand, which will attack people, damage objects, or place a Normal Blob if the tile is clear."),
-            Item("placement", "Placement", "You will be able to manually place your blob core by pressing the Place Blob Core button in the bottom right corner of the screen.\n\n"
-                + "If you are the blob infection, you can place the core where you are standing by pressing the pop button on the top left corner of the screen."),
-            Item("hud", "HUD", "In addition to the buttons on your HUD, there are a few click shortcuts to speed up expansion and defense."),
-            Item("shortcuts", "Shortcuts", "Click = Expand Blob\nMiddle Mouse Click = Rally Spores\nCtrl Click = Create Shield Blob\nAlt Click = Remove Blob"),
-            Item("comms", "Comms", "Attempting to talk will send a message to all other overminds, allowing you to coordinate with them.")));
+        return new UiNode(UiKind.Collapsible) { Key = "basics", Title = Tx.the_basics.Text }.With(new UiNode(UiKind.LabeledList) { Key = "basics" }.With(
+            Item("attacking", Tx.attacking.Text, Tx.you_can_expand_which_will_attack_people.Text),
+            Item("placement", Tx.placement.Text, Tx.you_will_be_able_to_manually_place.Text),
+            Item("hud", Tx.hud.Text, Tx.in_addition_to_the_buttons_on_your.Text),
+            Item("shortcuts", Tx.shortcuts.Text, Tx.click_expand_blob_middle_mouse_click_ral.Text),
+            Item("comms", Tx.comms.Text, Tx.attempting_to_talk_will_send_a_message.Text)));
     }
 
     // tg: AntagInfoBlob.tsx:138  Minions
     private static UiNode Minions()
     {
-        return new UiNode(UiKind.Collapsible) { Key = "minions", Title = "Minions" }.With(new UiNode(UiKind.LabeledList) { Key = "minions" }.With(
-            Item("blobbernauts", "Blobbernauts", "This unit can be produced from factories for a cost. They are hard to kill, powerful, and moderately smart. The factory used to create one will become fragile and briefly unable to produce spores."),
-            Item("spores", "Spores", "Produced automatically from factories, these are weak, but can be rallied to attack enemies. They will also attack enemies near the factory and attempt to zombify corpses.")));
+        return new UiNode(UiKind.Collapsible) { Key = "minions", Title = Tx.minions.Text }.With(new UiNode(UiKind.LabeledList) { Key = "minions" }.With(
+            Item("blobbernauts", Tx.blobbernauts.Text, Tx.this_unit_can_be_produced_from_factories.Text),
+            Item("spores", Tx.spores.Text, Tx.produced_automatically_from_factories_th.Text)));
     }
 
     // tg: AntagInfoBlob.tsx:157  Structures
     private static UiNode Structures()
     {
-        return new UiNode(UiKind.Collapsible) { Key = "structures", Title = "Structures" }.With(
-            new UiNode(UiKind.Box) { Key = "normal", Wrap = true, Text = "Normal Blobs will expand your reach and can be upgraded into special blobs that perform certain functions. Bear in mind that expanding into space has an 80% chance of failing!" },
-            new UiNode(UiKind.Box) { Key = "upgrade", Wrap = true, Text = "\nYou can upgrade normal blobs into the following types of blob:" },
+        return new UiNode(UiKind.Collapsible) { Key = "structures", Title = Tx.structures.Text }.With(
+            new UiNode(UiKind.Box) { Key = "normal", Wrap = true, Text = Tx.normal_blobs_will_expand_your_reach_and.Text },
+            new UiNode(UiKind.Box) { Key = "upgrade", Wrap = true, Text = Tx.you_can_upgrade_normal_blobs_into_the.Text },
             new UiNode(UiKind.Divider) { Key = "divider" },
             new UiNode(UiKind.LabeledList) { Key = "structures" }.With(
-                Item("strong", "Strong Blobs", "Strong blobs are expensive but take more damage. In additon, they are fireproof and can block air, use these to protect yourself from station fires."),
-                Item("reflective", "Reflective Blobs", "Upgrading strong blobs creates reflective blobs, capable of reflecting most projectiles at the cost of reduced resistance to explosions."),
-                Item("resource", "Resource Blobs", "Blobs which produce more resources for you, build as many of these as possible to consume the station. This type of blob must be placed near node blobs or your core to work."),
-                Item("factory", "Factory Blobs", "Blobs that spawn blob spores which will attack nearby enemies. This type of blob must be placed near node blobs or your core to work."),
-                Item("node", "Node Blobs", "Blobs which grow, like the core. Like the core it can activate resource and factory blobs.")));
+                Item("strong", Tx.strong_blobs.Text, Tx.strong_blobs_are_expensive_but_take_more.Text),
+                Item("reflective", Tx.reflective_blobs.Text, Tx.upgrading_strong_blobs_creates_reflectiv.Text),
+                Item("resource", Tx.resource_blobs.Text, Tx.blobs_which_produce_more_resources_for_y.Text),
+                Item("factory", Tx.factory_blobs.Text, Tx.blobs_that_spawn_blob_spores_which_will.Text),
+                Item("node", Tx.node_blobs.Text, Tx.blobs_which_grow_like_the_core_like.Text)));
     }
 
     // tg: AntagInfoBlob.tsx:196  ObjectiveDisplay
@@ -108,6 +108,6 @@ public static class AntagInfoBlob
             list.With(new UiNode(UiKind.LabeledItem) { Key = "objective" + index, Label = (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), Color = string.IsNullOrEmpty(color) ? "white" : color }
                 .With(new UiNode(UiKind.Box) { Key = "explanation", Wrap = true, Text = objectives[index].Str("explanation") }));
         }
-        return new UiNode(UiKind.Collapsible) { Key = "objectives", Title = "Objectives" }.With(list);
+        return new UiNode(UiKind.Collapsible) { Key = "objectives", Title = Tx.objectives.Text }.With(list);
     }
 }

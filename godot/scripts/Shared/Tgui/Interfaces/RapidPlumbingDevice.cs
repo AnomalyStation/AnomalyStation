@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_RapidPlumbingDevice;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -64,7 +65,7 @@ public static class RapidPlumbingDevice
     public static UiNode LayerSelect(TguiContext c)
     {
         double piping_layer = c.Data.Num("piping_layer");
-        return new UiNode(UiKind.LabeledItem) { Label = "Layer" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.layer.Text }.With(
             new[] { 1, 2, 3, 4, 5 }.Select(layer => new UiNode(UiKind.Button)
             {
                 Key = "layer-" + layer,

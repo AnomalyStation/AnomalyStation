@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoGlitch;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -40,23 +41,22 @@ public static class AntagInfoGlitch
         c.WindowTheme = "ntos_terminal";
         var stack = new UiNode(UiKind.Stack) { Key = "terminal", Vertical = true, Fill = true };
         stack.With(
-            Line("fn", "FN TERMINATE_INTRUDERS (REF)"),
+            Line("fn", Tx.fn_terminate_intruders_ref.Text),
             new UiNode(UiKind.Divider) { Key = "divider1" },
             // tg: AntagInfoGlitch.tsx:32
-            Line("init", Span(VariableStyle, "Initialize(" + antag_name + ")"), "16px", bold: true),
+            Line("init", Span(VariableStyle, Loc.T(Tx.initialize, antag_name)), "16px", bold: true),
             // tg: AntagInfoGlitch.tsx:35
-            Line("crime", Span(DangerStyle, "Bitrunning") + " is a crime. Your mission: " + Span(VariableStyle, "Eliminate")
-                + " organic intruders to maintain the integrity of the system."));
+            Line("crime", Loc.T(Tx.is_a_crime_your_mission_organic_intruder, Span(DangerStyle, Tx.bitrunning.Text), Span(VariableStyle, Tx.eliminate.Text))));
         foreach (UiNode node in SpecificInfo(antag_name))
             stack.With(node);
         stack.With(
             new UiNode(UiKind.Divider) { Key = "divider2" },
             // tg: AntagInfoGlitch.tsx:44
             new UiNode(UiKind.StackItem) { Key = "objective" }.With(new UiNode(UiKind.Box) { Key = "objective", Opacity = 0.6, Text = "// " + explanation, Wrap = true }),
-            Line("targets", "const " + Span(VariableStyle, "TARGETS") + " ="),
-            Line("intruders", Span(VariableStyle, "system.") + Span(DangerStyle, "INTRUDERS")),
-            Line("while", "while " + Span(VariableStyle, "TARGETS") + ".LIFE != " + Span(VariableStyle, "stat.") + "DEAD"),
-            Line("kill", Span(VariableStyle, "action.") + Span(DangerStyle, "KILL()")),
+            Line("targets", Loc.T(Tx.@const, Span(VariableStyle, Tx.targets.Text))),
+            Line("intruders", Span(VariableStyle, "system.") + Span(DangerStyle, Tx.intruders.Text)),
+            Line("while", Loc.T(Tx.while_life_dead, Span(VariableStyle, Tx.targets.Text), Span(VariableStyle, "stat."))),
+            Line("kill", Span(VariableStyle, "action.") + Span(DangerStyle, Tx.kill.Text)),
             Line("call", "terminate_intruders([0x70cf4020])"));
         return c.Window(350, 450, null,
             new UiNode(UiKind.Section) { Key = "glitch", Scrollable = true, Fill = true }.With(stack));
@@ -68,15 +68,15 @@ public static class AntagInfoGlitch
         switch (antag_name)
         {
             case "Cyber Police":
-                yield return Line("specific1", "To assist your task, your program has been loaded with cutting edge " + Span(VariableStyle, "martial arts") + " skills.");
-                yield return Line("specific2", "Ranged weaponry is " + Span(DangerStyle, "forbidden") + ". Ballistic defense is frowned upon. Style is paramount.");
+                yield return Line("specific1", Loc.T(Tx.to_assist_your_task_your_program_has, Span(VariableStyle, Tx.martial_arts.Text)));
+                yield return Line("specific2", Loc.T(Tx.ranged_weaponry_is_ballistic_defense_is, Span(DangerStyle, "forbidden")));
                 break;
             case "Cyber Tac":
-                yield return Line("specific1", "You are an advanced combat unit. You have been outfitted with " + Span(VariableStyle, "lethal weaponry") + ".");
-                yield return Line("specific2", Span(DangerStyle, "Terminate") + " organic life at any cost.");
+                yield return Line("specific1", Loc.T(Tx.you_are_an_advanced_combat_unit_you, Span(VariableStyle, Tx.lethal_weaponry.Text)));
+                yield return Line("specific2", Loc.T(Tx.organic_life_at_any_cost, Span(DangerStyle, Tx.terminate.Text)));
                 break;
             case "NetGuardian Prime":
-                yield return Line("specific1", Span(DangerStyle + ";font-size:16px", "ORGANIC LIFE MUST BE TERMINATED."));
+                yield return Line("specific1", Span(DangerStyle + ";font-size:16px", Tx.organic_life_must_be_terminated.Text));
                 break;
         }
     }

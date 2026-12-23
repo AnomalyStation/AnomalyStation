@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Mecha;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -48,12 +49,12 @@ public static class Mecha
         bool idLock = Has(mechaFlags, flagKeys.Num("ID_LOCK_ON"));
         bool oneAccess = data.Truthy("one_access");
 
-        var idLockItem = new UiNode(UiKind.LabeledItem) { Label = "ID Lock" }.With(
+        var idLockItem = new UiNode(UiKind.LabeledItem) { Label = Tx.id_lock.Text }.With(
             new UiNode(UiKind.Button)
             {
                 Key = "toggle_id_lock",
                 Icon = idLock ? "lock" : "lock-open",
-                Text = idLock ? "Enabled" : "Disabled",
+                Text = idLock ? Tx.enabled.Text : Tx.disabled.Text,
                 Selected = idLock,
                 OnClick = () =>
                 {
@@ -64,14 +65,14 @@ public static class Mecha
         if (idLock)
         {
             idLockItem.With(
-                new UiNode(UiKind.Button) { Key = "edit_access", Tooltip = "Edit Access", Icon = "id-card-o", Selected = editAccess, OnClick = () => c.SetState("edit_access", !editAccess) },
-                new UiNode(UiKind.Button) { Key = "one_access", Tooltip = oneAccess ? "Require Any" : "Require All", Icon = oneAccess ? "check" : "check-double", OnClick = () => c.Act("one_access") });
+                new UiNode(UiKind.Button) { Key = "edit_access", Tooltip = Tx.edit_access.Text, Icon = "id-card-o", Selected = editAccess, OnClick = () => c.SetState("edit_access", !editAccess) },
+                new UiNode(UiKind.Button) { Key = "one_access", Tooltip = oneAccess ? Tx.require_any.Text : Tx.require_all.Text, Icon = oneAccess ? "check" : "check-double", OnClick = () => c.Act("one_access") });
         }
 
         var titleButtons = new UiNode(UiKind.Fragment).With(
-            new UiNode(UiKind.Button) { Key = "changename", Icon = "edit", Tooltip = "Rename", OnClick = () => c.Act("changename") });
+            new UiNode(UiKind.Button) { Key = "changename", Icon = "edit", Tooltip = Tx.rename.Text, OnClick = () => c.Act("changename") });
         if (!data.Truthy("diagnostic_status"))
-            titleButtons.With(new UiNode(UiKind.Button) { Key = "diagnostic", Icon = "tachograph-digital", Color = "violet", Tooltip = "Diagnostic", OnClick = () => c.Act("diagnostic") });
+            titleButtons.With(new UiNode(UiKind.Button) { Key = "diagnostic", Icon = "tachograph-digital", Color = "violet", Tooltip = Tx.diagnostic.Text, OnClick = () => c.Act("diagnostic") });
 
         string mechView = data.Str("mech_view");
         var main = new UiNode(UiKind.Stack) { Vertical = true, Fill = true, MinWidth = "270px" }.With(
@@ -113,10 +114,10 @@ public static class Mecha
     {
         double level = data.Num("power_level"), max = data.Num("power_max");
         UiValue maxValue = data.Field("power_max");
-        string text = maxValue == null || maxValue.IsNull ? "Power cell missing"
-            : level == 1e31 ? "Infinite"
+        string text = maxValue == null || maxValue.IsNull ? Tx.power_cell_missing.Text
+            : level == 1e31 ? Tx.infinite.Text
             : TguiFormat.FormatSiUnit(level, 0, "J") + " of " + TguiFormat.FormatSiUnit(max, 0, "J");
-        return new UiNode(UiKind.LabeledItem) { Label = "Power" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.power.Text }.With(
             new UiNode(UiKind.ProgressBar) { Key = "power", Value = max != 0 ? level / max : 0, Ranges = HalfQuarter, Text = text });
     }
 
@@ -125,13 +126,13 @@ public static class Mecha
     {
         double integrity = data.Num("integrity"), max = data.Num("integrity_max");
         bool scanned = data.Truthy("scanmod_rating");
-        return new UiNode(UiKind.LabeledItem) { Label = "Integrity" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.integrity.Text }.With(
             new UiNode(UiKind.ProgressBar)
             {
                 Key = "integrity",
                 Value = scanned ? integrity / max : 0,
                 Ranges = HalfQuarter,
-                Text = !scanned ? "Unknown" : TguiFormat.JsNumber(integrity) + " of " + TguiFormat.JsNumber(max),
+                Text = !scanned ? Tx.unknown.Text : Loc.T(Tx.of, TguiFormat.JsNumber(integrity), TguiFormat.JsNumber(max)),
             });
     }
 
@@ -141,12 +142,12 @@ public static class Mecha
         double flags = data.Num("mecha_flags");
         UiValue keys = data.Field("mechflag_keys");
         bool hasLights = Has(flags, keys.Num("HAS_LIGHTS")), lightsOn = Has(flags, keys.Num("LIGHTS_ON"));
-        return new UiNode(UiKind.LabeledItem) { Label = "Lights" }.With(
+        return new UiNode(UiKind.LabeledItem) { Label = Tx.lights.Text }.With(
             new UiNode(UiKind.Button)
             {
                 Key = "toggle_lights",
                 Icon = "lightbulb",
-                Text = lightsOn ? "On" : "Off",
+                Text = lightsOn ? Tx.on.Text : Tx.off.Text,
                 Selected = lightsOn,
                 Disabled = !hasLights || data.Num("power_max") == 0 || data.Num("power_level") == 0,
                 OnClick = () => c.Act("toggle_lights"),
@@ -164,28 +165,28 @@ public static class Mecha
         bool pressureHazard = pressure < data.Num("cabin_pressure_hazard_min") || pressure > data.Num("cabin_pressure_hazard_max");
         return new UiNode(UiKind.LabeledItem)
         {
-            Label = "Cabin Air",
+            Label = Tx.cabin_air.Text,
             Buttons = !sealedCabin ? null : new UiNode(UiKind.Fragment).With(
                 new UiNode(UiKind.Button)
                 {
                     Key = "temp",
                     Color = tempHazard ? "danger" : tempWarning ? "average" : "transparent",
                     Icon = "temperature-low",
-                    Tooltip = "Air temperature: " + TguiFormat.JsNumber(temp) + "°C",
+                    Tooltip = Loc.T(Tx.air_temperature_c, TguiFormat.JsNumber(temp)),
                 },
                 new UiNode(UiKind.Button)
                 {
                     Key = "pressure",
                     Color = pressureHazard ? "danger" : pressureWarning ? "average" : "transparent",
                     Icon = "gauge-high",
-                    Tooltip = "Air pressure: " + TguiFormat.JsNumber(pressure) + " kPa",
+                    Tooltip = Loc.T(Tx.air_pressure_kpa, TguiFormat.JsNumber(pressure)),
                 }),
         }.With(
             new UiNode(UiKind.Button)
             {
                 Key = "toggle_cabin_seal",
                 Icon = sealedCabin ? "mask-ventilator" : "wind",
-                Text = sealedCabin ? "Sealed" : "Exposed",
+                Text = sealedCabin ? Tx.@sealed.Text : Tx.exposed.Text,
                 Disabled = !data.Truthy("enclosed"),
                 Selected = sealedCabin,
                 OnClick = () => c.Act("toggle_cabin_seal"),
@@ -197,13 +198,13 @@ public static class Mecha
     {
         string dna = data.Str("dna_lock", null);
         bool locked = !string.IsNullOrEmpty(dna);
-        var item = new UiNode(UiKind.LabeledItem) { Label = "DNA Lock" }.With(
-            new UiNode(UiKind.Button) { Key = "dna_lock", Icon = "syringe", Text = locked ? "Enabled" : "Unset", Tooltip = "Set new DNA key", Selected = locked, OnClick = () => c.Act("dna_lock") });
+        var item = new UiNode(UiKind.LabeledItem) { Label = Tx.dna_lock.Text }.With(
+            new UiNode(UiKind.Button) { Key = "dna_lock", Icon = "syringe", Text = locked ? Tx.enabled.Text : Tx.unset.Text, Tooltip = Tx.set_new_dna_key.Text, Selected = locked, OnClick = () => c.Act("dna_lock") });
         if (locked)
         {
             item.With(
-                new UiNode(UiKind.Button) { Key = "key", Icon = "key", Tooltip = "Key enzyme: " + dna },
-                new UiNode(UiKind.Button) { Key = "reset_dna", Icon = "ban", Tooltip = "Reset DNA lock", OnClick = () => c.Act("reset_dna") });
+                new UiNode(UiKind.Button) { Key = "key", Icon = "key", Tooltip = Loc.T(Tx.key_enzyme, dna) },
+                new UiNode(UiKind.Button) { Key = "reset_dna", Icon = "ban", Tooltip = Tx.reset_dna_lock.Text, OnClick = () => c.Act("reset_dna") });
         }
         return item;
     }
@@ -213,11 +214,11 @@ public static class Mecha
     // tg: tgui/packages/tgui/interfaces/Mecha/AlertPane.tsx:13
     private static readonly Dictionary<string, (string Damaged, string Normal)> InternalDamageDesc = new()
     {
-        ["MECHA_INT_FIRE"] = ("Internal fire detected", "No internal fires detected"),
-        ["MECHA_INT_TEMP_CONTROL"] = ("Thermoregulator offline", "Thermoregulator active"),
-        ["MECHA_CABIN_AIR_BREACH"] = ("Cabin breach detected", "Cabin sealing intact"),
-        ["MECHA_INT_CONTROL_LOST"] = ("Motors damaged", "Motors active"),
-        ["MECHA_INT_SHORT_CIRCUIT"] = ("Circuits shorted", "Circuits operational"),
+        ["MECHA_INT_FIRE"] = (Tx.internal_fire_detected.Text, Tx.no_internal_fires_detected.Text),
+        ["MECHA_INT_TEMP_CONTROL"] = (Tx.thermoregulator_offline.Text, Tx.thermoregulator_active.Text),
+        ["MECHA_CABIN_AIR_BREACH"] = (Tx.cabin_breach_detected.Text, Tx.cabin_sealing_intact.Text),
+        ["MECHA_INT_CONTROL_LOST"] = (Tx.motors_damaged.Text, Tx.motors_active.Text),
+        ["MECHA_INT_SHORT_CIRCUIT"] = (Tx.circuits_shorted.Text, Tx.circuits_operational.Text),
     };
 
     // tg: AlertPane.tsx:29
@@ -237,7 +238,7 @@ public static class Mecha
                     Key = "toggle_overclock",
                     Icon = "forward",
                     Color = overclocking ? (heat > 1 ? "bad" : heat > 0.5 ? "average" : "good") : null,
-                    Text = (overclocking ? "Overclocking " : "Overclock ") + "(" + TguiFormat.JsNumber(Math.Round(Math.Max(heat * 100, 0), MidpointRounding.AwayFromZero)) + "%)",
+                    Text = (overclocking ? Tx.overclocking.Text : Tx.overclock.Text) + "(" + TguiFormat.JsNumber(Math.Round(Math.Max(heat * 100, 0), MidpointRounding.AwayFromZero)) + "%)",
                     OnClick = () =>
                     {
                         if (canOverclock)
@@ -251,7 +252,7 @@ public static class Mecha
                     Key = "toggle_overclock_safety",
                     Icon = safety ? "temperature-arrow-down" : "temperature-arrow-up",
                     Color = safety ? "good" : "bad",
-                    Tooltip = safety ? "OC safety prevents overheat." : "OC safety disabled.",
+                    Tooltip = safety ? Tx.oc_safety_prevents_overheat.Text : Tx.oc_safety_disabled.Text,
                     OnClick = () => c.Act("toggle_overclock_safety"),
                 });
             }
@@ -259,7 +260,7 @@ public static class Mecha
 
         var stack = new UiNode(UiKind.Stack) { Vertical = true };
         if (!data.Truthy("scanmod_rating"))
-            stack.With(new UiNode(UiKind.NoticeBox) { Key = "no-scanner", Text = "Scanning module missing." });
+            stack.With(new UiNode(UiKind.NoticeBox) { Key = "no-scanner", Text = Tx.scanning_module_missing.Text });
         else
         {
             foreach (KeyValuePair<string, UiValue> key in data.Obj("internal_damage_keys"))
@@ -275,12 +276,12 @@ public static class Mecha
                 if (damaged)
                 {
                     row.With(new UiNode(UiKind.StackItem) { Key = "repair" }.With(
-                        new UiNode(UiKind.Button) { Key = "repair", Color = "red", Text = "Repair", OnClick = () => c.Act("repair_int_damage", ("flag", flag)) }));
+                        new UiNode(UiKind.Button) { Key = "repair", Color = "red", Text = Tx.repair.Text, OnClick = () => c.Act("repair_int_damage", ("flag", flag)) }));
                 }
                 stack.With(new UiNode(UiKind.StackItem) { Key = key.Key }.With(row));
             }
         }
-        return new UiNode(UiKind.Section) { Key = "status", Title = "Status", Buttons = buttons }.With(stack);
+        return new UiNode(UiKind.Section) { Key = "status", Title = Tx.status.Text, Buttons = buttons }.With(stack);
     }
 
     // ---- ModulesPane.tsx ----
@@ -297,12 +298,12 @@ public static class Mecha
     // tg: ModulesPane.tsx:39
     private static string ModuleSlotLabel(string slot) => slot switch
     {
-        "mecha_l_arm" => "Left arm module",
-        "mecha_r_arm" => "Right arm module",
-        "mecha_utility" => "Utility module",
-        "mecha_power" => "Power module",
-        "mecha_armor" => "Armor module",
-        _ => "Common module",
+        "mecha_l_arm" => Tx.left_arm_module.Text,
+        "mecha_r_arm" => Tx.right_arm_module.Text,
+        "mecha_utility" => Tx.utility_module.Text,
+        "mecha_power" => Tx.power_module.Text,
+        "mecha_armor" => Tx.armor_module.Text,
+        _ => Tx.common_module.Text,
     };
 
     // tg: ModulesPane.tsx:56
@@ -327,7 +328,7 @@ public static class Mecha
                     new UiNode(UiKind.Box) { Key = "picture", DmIcon = Sheet, DmIconState = module.Str("icon") });
             var row = new UiNode(UiKind.Stack).With(picture);
             if (showModuleList)
-                row.With(new UiNode(UiKind.StackItem) { Key = "name", Text = TguiFormat.CapitalizeAll(empty ? ModuleSlotLabel(module.Str("slot")) + " Slot" : module.Str("name")) });
+                row.With(new UiNode(UiKind.StackItem) { Key = "name", Text = TguiFormat.CapitalizeAll(empty ? Loc.T(Tx.slot, ModuleSlotLabel(module.Str("slot"))) : module.Str("name")) });
             list.With(new UiNode(UiKind.Button)
             {
                 Key = "module" + i,
@@ -345,7 +346,7 @@ public static class Mecha
         return new UiNode(UiKind.Section)
         {
             Key = "modules",
-            Title = showModuleList ? "Equipment" : null,
+            Title = showModuleList ? Tx.equipment.Text : null,
             Fill = true,
             Scrollable = true,
             Buttons = new UiNode(UiKind.Fragment).With(
@@ -354,14 +355,14 @@ public static class Mecha
                     Key = "toggle_safety",
                     Icon = !safety ? "triangle-exclamation" : "helmet-safety",
                     Color = !safety ? "red" : "default",
-                    Text = showModuleList ? (!safety ? "Safety Protocols Disabled" : "Safety Protocols Enabled") : null,
+                    Text = showModuleList ? (!safety ? Tx.safety_protocols_disabled.Text : Tx.safety_protocols_enabled.Text) : null,
                     OnClick = () => c.Act("toggle_safety"),
                 },
                 new UiNode(UiKind.Button)
                 {
                     Key = "minimize",
                     Icon = showModuleList ? "arrow-left" : "arrow-right",
-                    Text = showModuleList ? "Minimize" : "Max",
+                    Text = showModuleList ? Tx.minimize.Text : Tx.max.Text,
                     OnClick = () => c.SetState("showModuleList", !showModuleList),
                 }),
         }.With(new UiNode(UiKind.Stack).With(list, detail));
@@ -381,7 +382,7 @@ public static class Mecha
         if (module.Truthy("detachable"))
         {
             head.With(new UiNode(UiKind.StackItem) { Key = "detach" }.With(
-                new UiNode(UiKind.Button) { Key = "detach", Color = "transparent", Icon = "eject", Tooltip = "Detach", FontSize = 1.5, OnClick = () => Gear(c, reference, "detach") }));
+                new UiNode(UiKind.Button) { Key = "detach", Color = "transparent", Icon = "eject", Tooltip = Tx.detach.Text, FontSize = 1.5, OnClick = () => Gear(c, reference, "detach") }));
         }
 
         UiNode body = snowflakeId switch
@@ -408,7 +409,7 @@ public static class Mecha
         if (integrity < 1)
             yield return IntegrityItem(c, reference, integrity);
         if (!data.Truthy("weapons_safety") && module.Str("slot") is "mecha_l_arm" or "mecha_r_arm")
-            yield return new UiNode(UiKind.LabeledItem) { Key = "safety", Label = "Safety", Color = "red" }.With(new UiNode(UiKind.NoticeBox) { Key = "off", Color = "danger", Text = "SAFETY OFF" });
+            yield return new UiNode(UiKind.LabeledItem) { Key = "safety", Label = Tx.safety.Text, Color = "red" }.With(new UiNode(UiKind.NoticeBox) { Key = "off", Color = "danger", Text = Tx.safety_off.Text });
         double energy = module.Num("energy_per_use");
         if (energy != 0)
         {
@@ -416,22 +417,22 @@ public static class Mecha
             yield return new UiNode(UiKind.LabeledItem)
             {
                 Key = "cost",
-                Label = "Power Cost",
-                Text = TguiFormat.FormatPower(energy) + ", " + (power != 0 ? TguiFormat.ToFixed(power / energy) : "0") + " uses left",
+                Label = Tx.power_cost.Text,
+                Text = Loc.T(Tx.uses_left, TguiFormat.FormatPower(energy), power != 0 ? TguiFormat.ToFixed(power / energy) : "0"),
             };
         }
         if (module.Truthy("equip_cooldown"))
-            yield return new UiNode(UiKind.LabeledItem) { Key = "cooldown", Label = "Cooldown", Text = module.Str("equip_cooldown") };
+            yield return new UiNode(UiKind.LabeledItem) { Key = "cooldown", Label = Tx.cooldown.Text, Text = module.Str("equip_cooldown") };
         bool active = module.Truthy("active");
         if (module.Truthy("can_be_toggled"))
         {
             yield return new UiNode(UiKind.LabeledItem) { Key = "toggle", Label = module.Str("active_label") }.With(
-                new UiNode(UiKind.Button) { Key = "toggle", Icon = "power-off", Text = active ? "Enabled" : "Disabled", Selected = active, OnClick = () => Gear(c, reference, "toggle") });
+                new UiNode(UiKind.Button) { Key = "toggle", Icon = "power-off", Text = active ? Tx.enabled.Text : Tx.disabled.Text, Selected = active, OnClick = () => Gear(c, reference, "toggle") });
         }
         if (module.Truthy("can_be_triggered"))
         {
             yield return new UiNode(UiKind.LabeledItem) { Key = "trigger", Label = module.Str("active_label") }.With(
-                new UiNode(UiKind.Button) { Key = "trigger", Icon = "power-off", Text = "Activate", Disabled = active, OnClick = () => Gear(c, reference, "toggle") });
+                new UiNode(UiKind.Button) { Key = "trigger", Icon = "power-off", Text = Tx.activate.Text, Disabled = active, OnClick = () => Gear(c, reference, "toggle") });
         }
     }
 
@@ -439,8 +440,8 @@ public static class Mecha
         => new UiNode(UiKind.LabeledItem)
         {
             Key = "integrity",
-            Label = "Integrity",
-            Buttons = new UiNode(UiKind.Button) { Key = "repair", Text = "Repair", Icon = "wrench", OnClick = () => Gear(c, reference, "repair") },
+            Label = Tx.integrity.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "repair", Text = Tx.repair.Text, Icon = "wrench", OnClick = () => Gear(c, reference, "repair") },
         }.With(new UiNode(UiKind.ProgressBar) { Key = "integrity", Ranges = ThreeQuarters, Value = integrity });
 
     // tg: ModulesPane.tsx:328
@@ -483,8 +484,8 @@ public static class Mecha
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "fuel",
-                        Label = "Fuel Amount",
-                        Text = fuel == null || fuel.IsNull ? "None" : TguiFormat.ToFixed(fuel.AsNum() * data.Num("sheet_material_amount"), 0) + " cm³",
+                        Label = Tx.fuel_amount.Text,
+                        Text = fuel == null || fuel.IsNull ? Tx.none.Text : Loc.T(Tx.cm, TguiFormat.ToFixed(fuel.AsNum() * data.Num("sheet_material_amount"), 0)),
                     },
                 };
             case OreScannerId:
@@ -496,8 +497,8 @@ public static class Mecha
                     new UiNode(UiKind.LabeledItem)
                     {
                         Key = "cuff",
-                        Label = "Handcuff Suspects",
-                        Buttons = new UiNode(UiKind.Button) { Key = "togglecuff", Text = "Toggle", Color = cuff ? "green" : "blue", Icon = "handcuffs", OnClick = () => Gear(c, reference, "togglecuff") },
+                        Label = Tx.handcuff_suspects.Text,
+                        Buttons = new UiNode(UiKind.Button) { Key = "togglecuff", Text = Tx.toggle.Text, Color = cuff ? "green" : "blue", Icon = "handcuffs", OnClick = () => Gear(c, reference, "togglecuff") },
                     },
                 };
             case RcdId:
@@ -513,19 +514,19 @@ public static class Mecha
         double projectiles = s.Num("projectiles"), magazine = s.Num("max_magazine");
         double cache = s.Num("projectiles_cache"), cacheMax = s.Num("projectiles_cache_max");
         if (s.Truthy("ammo_type"))
-            yield return new UiNode(UiKind.LabeledItem) { Key = "ammo", Label = "Ammo", Text = s.Str("ammo_type") };
+            yield return new UiNode(UiKind.LabeledItem) { Key = "ammo", Label = Tx.ammo.Text, Text = s.Str("ammo_type") };
         yield return new UiNode(UiKind.LabeledItem)
         {
             Key = "loaded",
-            Label = "Loaded",
+            Label = Tx.loaded.Text,
             Buttons = !s.Truthy("disabledreload") && cache > 0
-                ? new UiNode(UiKind.Button) { Key = "reload", Icon = "redo", Text = "Reload", Disabled = projectiles >= magazine, OnClick = () => Gear(c, reference, "reload") }
+                ? new UiNode(UiKind.Button) { Key = "reload", Icon = "redo", Text = Tx.reload.Text, Disabled = projectiles >= magazine, OnClick = () => Gear(c, reference, "reload") }
                 : null,
-        }.With(new UiNode(UiKind.ProgressBar) { Key = "loaded", Value = projectiles / magazine, Text = TguiFormat.JsNumber(projectiles) + " of " + TguiFormat.JsNumber(magazine) });
+        }.With(new UiNode(UiKind.ProgressBar) { Key = "loaded", Value = projectiles / magazine, Text = Loc.T(Tx.of, TguiFormat.JsNumber(projectiles), TguiFormat.JsNumber(magazine)) });
         if (cacheMax != 0)
         {
-            yield return new UiNode(UiKind.LabeledItem) { Key = "stored", Label = "Stored" }.With(
-                new UiNode(UiKind.ProgressBar) { Key = "stored", Value = cache / cacheMax, Text = TguiFormat.JsNumber(cache) + " of " + TguiFormat.JsNumber(cacheMax) });
+            yield return new UiNode(UiKind.LabeledItem) { Key = "stored", Label = Tx.stored.Text }.With(
+                new UiNode(UiKind.ProgressBar) { Key = "stored", Value = cache / cacheMax, Text = Loc.T(Tx.of, TguiFormat.JsNumber(cache), TguiFormat.JsNumber(cacheMax)) });
         }
         if (s.Truthy("mode"))
             yield return SnowflakeMode(c, reference, s);
@@ -537,36 +538,36 @@ public static class Mecha
         UiValue patient = s.Field("patient");
         if (patient == null || !patient.Truthy)
         {
-            yield return new UiNode(UiKind.LabeledItem) { Key = "patient", Label = "Patient", Text = "None" };
+            yield return new UiNode(UiKind.LabeledItem) { Key = "patient", Label = Tx.patient.Text, Text = Tx.none.Text };
             yield break;
         }
         yield return new UiNode(UiKind.LabeledItem)
         {
             Key = "patient",
-            Label = "Patient",
+            Label = Tx.patient.Text,
             Text = patient.Str("patient_name"),
-            Buttons = new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Tooltip = "Eject", OnClick = () => Gear(c, reference, "eject") },
+            Buttons = new UiNode(UiKind.Button) { Key = "eject", Icon = "eject", Tooltip = Tx.eject.Text, OnClick = () => Gear(c, reference, "eject") },
         };
-        yield return new UiNode(UiKind.LabeledItem) { Key = "health", Label = "Health" }.With(
+        yield return new UiNode(UiKind.LabeledItem) { Key = "health", Label = Tx.health.Text }.With(
             new UiNode(UiKind.ProgressBar) { Key = "health", Ranges = ThreeQuarters, Value = patient.Num("patient_health") });
-        yield return Stripe("state", "State", patient.Str("patient_state"));
-        yield return Stripe("temp", "Temperature", patient.Str("core_temp") + " C");
-        yield return Stripe("brute", "Brute Damage", patient.Str("brute_loss"));
-        yield return Stripe("burn", "Burn Severity", patient.Str("burn_loss"));
-        yield return Stripe("tox", "Toxin Content", patient.Str("toxin_loss"));
-        yield return Stripe("oxy", "Respiratory Damage", patient.Str("oxygen_loss"));
+        yield return Stripe("state", Tx.state.Text, patient.Str("patient_state"));
+        yield return Stripe("temp", Tx.temperature.Text, patient.Str("core_temp") + " C");
+        yield return Stripe("brute", Tx.brute_damage.Text, patient.Str("brute_loss"));
+        yield return Stripe("burn", Tx.burn_severity.Text, patient.Str("burn_loss"));
+        yield return Stripe("tox", Tx.toxin_content.Text, patient.Str("toxin_loss"));
+        yield return Stripe("oxy", Tx.respiratory_damage.Text, patient.Str("oxygen_loss"));
         if (s.Truthy("has_brain_damage"))
-            yield return Stripe("brain", "Detected", "Brain Damage");
+            yield return Stripe("brain", Tx.detected.Text, Tx.brain_damage.Text);
         if (s.Truthy("has_traumas"))
-            yield return Stripe("traumas", "Detected", "Traumatic Damage");
-        yield return new UiNode(UiKind.LabeledItem) { Key = "reagents", Label = "Reagent Details" }.With(
+            yield return Stripe("traumas", Tx.detected.Text, Tx.traumatic_damage.Text);
+        yield return new UiNode(UiKind.LabeledItem) { Key = "reagents", Label = Tx.reagent_details.Text }.With(
             s.Arr("contained_reagents").Select(r => new UiNode(UiKind.LabeledItem) { Key = "r:" + r.Str("name"), Candystripe = true, Label = r.Str("name") }.With(
                 new UiNode(UiKind.LabeledItem) { Key = "volume", Label = r.Str("volume") + "u" })));
         UiValue injectible = s.Field("injectible_reagents");
-        yield return new UiNode(UiKind.LabeledItem) { Key = "inject", Label = "Reagent Injection", Text = injectible == null || !injectible.Truthy ? "Unavailable" : null }.With(
+        yield return new UiNode(UiKind.LabeledItem) { Key = "inject", Label = Tx.reagent_injection.Text, Text = injectible == null || !injectible.Truthy ? Tx.unavailable.Text : null }.With(
             s.Arr("injectible_reagents").Select(r => new UiNode(UiKind.LabeledItem) { Key = "i:" + r.Str("name"), Candystripe = true, Label = r.Str("name") }.With(
                 new UiNode(UiKind.LabeledItem) { Key = "volume", Label = r.Str("volume") + "u" }.With(
-                    new UiNode(UiKind.Button) { Key = "inject", Text = "Inject", OnClick = () => Gear(c, reference, "inject_reagent_" + r.Str("name")) }))));
+                    new UiNode(UiKind.Button) { Key = "inject", Text = Tx.inject.Text, OnClick = () => Gear(c, reference, "inject_reagent_" + r.Str("name")) }))));
     }
 
     private static UiNode Stripe(string key, string label, string text) => new(UiKind.LabeledItem) { Key = key, Candystripe = true, Label = label, Text = text };
@@ -575,23 +576,23 @@ public static class Mecha
     private static IEnumerable<UiNode> SnowflakeSyringe(TguiContext c, string reference, UiValue s)
     {
         double syringes = s.Num("syringe"), maxSyringes = s.Num("max_syringe"), reagents = s.Num("reagents"), total = s.Num("total_reagents");
-        yield return new UiNode(UiKind.LabeledItem) { Key = "syringes", Label = "Syringes" }.With(
-            new UiNode(UiKind.ProgressBar) { Key = "syringes", Value = syringes / maxSyringes, Text = TguiFormat.JsNumber(syringes) + " of " + TguiFormat.JsNumber(maxSyringes) });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "reagents", Label = "Reagents" }.With(
-            new UiNode(UiKind.ProgressBar) { Key = "reagents", Value = reagents / total, Text = TguiFormat.JsNumber(reagents) + " of " + TguiFormat.JsNumber(total) + " units" });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "mode", Label = "Mode" }.With(
+        yield return new UiNode(UiKind.LabeledItem) { Key = "syringes", Label = Tx.syringes.Text }.With(
+            new UiNode(UiKind.ProgressBar) { Key = "syringes", Value = syringes / maxSyringes, Text = Loc.T(Tx.of, TguiFormat.JsNumber(syringes), TguiFormat.JsNumber(maxSyringes)) });
+        yield return new UiNode(UiKind.LabeledItem) { Key = "reagents", Label = Tx.reagents.Text }.With(
+            new UiNode(UiKind.ProgressBar) { Key = "reagents", Value = reagents / total, Text = Loc.T(Tx.of_units, TguiFormat.JsNumber(reagents), TguiFormat.JsNumber(total)) });
+        yield return new UiNode(UiKind.LabeledItem) { Key = "mode", Label = Tx.mode.Text }.With(
             new UiNode(UiKind.Button) { Key = "change_mode", Text = s.Str("mode"), OnClick = () => Gear(c, reference, "change_mode") });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "synth", Label = "Synthesizing" }.With(
+        yield return new UiNode(UiKind.LabeledItem) { Key = "synth", Label = Tx.synthesizing.Text }.With(
             s.Arr("analyzed_reagents").Select(r => new UiNode(UiKind.LabeledItem) { Key = "a:" + r.Str("name"), Label = r.Str("name") }.With(
                 new UiNode(UiKind.Button) { Key = "toggle", Checkbox = r.Truthy("enabled"), OnClick = () => Gear(c, reference, "toggle_reagent_" + r.Str("name")) })));
         yield return new UiNode(UiKind.LabeledItem) { Key = "purge_all" }.With(
-            new UiNode(UiKind.Button) { Key = "purge_all", Text = "Purge All", OnClick = () => Gear(c, reference, "purge_all") });
+            new UiNode(UiKind.Button) { Key = "purge_all", Text = Tx.purge_all.Text, OnClick = () => Gear(c, reference, "purge_all") });
         foreach (UiValue r in s.Arr("contained_reagents"))
         {
             string name = r.Str("name");
             yield return new UiNode(UiKind.LabeledItem) { Key = "c:" + name, Label = name }.With(
                 new UiNode(UiKind.LabeledItem) { Key = "volume", Label = r.Str("volume") + "u" }.With(
-                    new UiNode(UiKind.Button) { Key = "purge", Text = "Purge", OnClick = () => Gear(c, reference, "purge_reagent_" + name) }));
+                    new UiNode(UiKind.Button) { Key = "purge", Text = Tx.purge.Text, OnClick = () => Gear(c, reference, "purge_reagent_" + name) }));
         }
     }
 
@@ -604,11 +605,11 @@ public static class Mecha
     private static IEnumerable<UiNode> SnowflakeRadio(TguiContext c, string reference, UiValue s)
     {
         bool microphone = s.Truthy("microphone"), speaker = s.Truthy("speaker");
-        yield return new UiNode(UiKind.LabeledItem) { Key = "mic", Label = "Microphone" }.With(
-            new UiNode(UiKind.Button) { Key = "mic", Selected = microphone, Icon = microphone ? "microphone" : "microphone-slash", Text = (microphone ? "En" : "Dis") + "abled", OnClick = () => Gear(c, reference, "toggle_microphone") });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "speaker", Label = "Speaker" }.With(
-            new UiNode(UiKind.Button) { Key = "speaker", Selected = speaker, Icon = speaker ? "volume-up" : "volume-mute", Text = (speaker ? "En" : "Dis") + "abled", OnClick = () => Gear(c, reference, "toggle_speaker") });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "freq", Label = "Frequency" }.With(
+        yield return new UiNode(UiKind.LabeledItem) { Key = "mic", Label = Tx.microphone.Text }.With(
+            new UiNode(UiKind.Button) { Key = "mic", Selected = microphone, Icon = microphone ? "microphone" : "microphone-slash", Text = Loc.T(Tx.abled, microphone ? Tx.en.Text : Tx.dis.Text), OnClick = () => Gear(c, reference, "toggle_microphone") });
+        yield return new UiNode(UiKind.LabeledItem) { Key = "speaker", Label = Tx.speaker.Text }.With(
+            new UiNode(UiKind.Button) { Key = "speaker", Selected = speaker, Icon = speaker ? "volume-up" : "volume-mute", Text = Loc.T(Tx.abled, speaker ? Tx.en.Text : Tx.dis.Text), OnClick = () => Gear(c, reference, "toggle_speaker") });
+        yield return new UiNode(UiKind.LabeledItem) { Key = "freq", Label = Tx.frequency.Text }.With(
             new UiNode(UiKind.NumberInput)
             {
                 Key = "freq",
@@ -639,32 +640,32 @@ public static class Mecha
         if (integrity < 1)
             integrityList.With(IntegrityItem(c, reference, integrity));
 
-        var sensors = new UiNode(UiKind.Section) { Key = "sensors", Title = "Sensors" }.With(
-            new UiNode(UiKind.Collapsible) { Key = "tank_air", Title = "Tank Air" }.With(GasmixParser.Render(s.Field("tank_air"), null, null)),
+        var sensors = new UiNode(UiKind.Section) { Key = "sensors", Title = Tx.sensors.Text }.With(
+            new UiNode(UiKind.Collapsible) { Key = "tank_air", Title = Tx.tank_air.Text }.With(GasmixParser.Render(s.Field("tank_air"), null, null)),
             sealedCabin
-                ? new UiNode(UiKind.Collapsible) { Key = "cabin_air", Title = "Cabin Air" }.With(GasmixParser.Render(s.Field("cabin_air"), null, null))
+                ? new UiNode(UiKind.Collapsible) { Key = "cabin_air", Title = Tx.cabin_air.Text }.With(GasmixParser.Render(s.Field("cabin_air"), null, null))
                 : new UiNode(UiKind.NoticeBox) { Key = "open" }.With(
                     new UiNode(UiKind.Icon) { Key = "wind", Icon = "wind" },
-                    new UiNode(UiKind.Box) { Key = "text", Text = "Cabin Open" }));
+                    new UiNode(UiKind.Box) { Key = "text", Text = Tx.cabin_open.Text }));
 
         return new UiNode(UiKind.Box) { Key = "airtank" }.With(
             integrityList,
             new UiNode(UiKind.Section)
             {
                 Key = "tank",
-                Title = "Tank",
+                Title = Tx.tank.Text,
                 Buttons = new UiNode(UiKind.Button)
                 {
                     Key = "toggle",
                     Icon = "power-off",
-                    Text = active ? (!sealedCabin ? "Release Paused" : "Pressurizing Cabin") : "Release Off",
+                    Text = active ? (!sealedCabin ? Tx.release_paused.Text : Tx.pressurizing_cabin.Text) : Tx.release_off.Text,
                     Selected = active,
                     OnClick = () => Gear(c, reference, "toggle"),
                 },
             }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "auto", Label = "Automation" }.With(
-                    new UiNode(UiKind.Button) { Key = "auto", Text = auto ? "Pressurize on Seal" : "Manual", Selected = auto, OnClick = () => Gear(c, reference, "toggle_auto_pressurize") }),
-                new UiNode(UiKind.LabeledItem) { Key = "cabin", Label = "Cabin Pressure" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "auto", Label = Tx.automation.Text }.With(
+                    new UiNode(UiKind.Button) { Key = "auto", Text = auto ? Tx.pressurize_on_seal.Text : Tx.manual.Text, Selected = auto, OnClick = () => Gear(c, reference, "toggle_auto_pressurize") }),
+                new UiNode(UiKind.LabeledItem) { Key = "cabin", Label = Tx.cabin_pressure.Text }.With(
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = "release",
@@ -686,19 +687,19 @@ public static class Mecha
                 new UiNode(UiKind.LabeledItem)
                 {
                     Key = "port",
-                    Label = "Pipenet Port",
-                    Buttons = new UiNode(UiKind.Button) { Key = "info", Icon = "info", Color = "transparent", Tooltip = "Park above atmospherics connector port to connect inernal air tank with a gas network." },
+                    Label = Tx.pipenet_port.Text,
+                    Buttons = new UiNode(UiKind.Button) { Key = "info", Icon = "info", Color = "transparent", Tooltip = Tx.park_above_atmospherics_connector_port_t.Text },
                 }.With(
-                    new UiNode(UiKind.Button) { Key = "toggle_port", Selected = port, Text = port ? "Connected" : "Disconnected", OnClick = () => Gear(c, reference, "toggle_port") }))),
+                    new UiNode(UiKind.Button) { Key = "toggle_port", Selected = port, Text = port ? Tx.connected.Text : Tx.disconnected.Text, OnClick = () => Gear(c, reference, "toggle_port") }))),
             new UiNode(UiKind.Section)
             {
                 Key = "pump",
-                Title = "External Pump",
-                Buttons = new UiNode(UiKind.Button) { Key = "toggle_pump", Icon = "power-off", Text = pumpActive ? "On" : "Off", Selected = pumpActive, OnClick = () => Gear(c, reference, "toggle_tank_pump") },
+                Title = Tx.external_pump.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "toggle_pump", Icon = "power-off", Text = pumpActive ? Tx.on.Text : Tx.off.Text, Selected = pumpActive, OnClick = () => Gear(c, reference, "toggle_tank_pump") },
             }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "direction", Label = "Direction" }.With(
-                    new UiNode(UiKind.Button) { Key = "direction", Text = pumpIn ? "Area → Tank" : "Tank → Area", OnClick = () => Gear(c, reference, "toggle_tank_pump_direction") }),
-                new UiNode(UiKind.LabeledItem) { Key = "target", Label = "Target Pressure" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "direction", Label = Tx.direction.Text }.With(
+                    new UiNode(UiKind.Button) { Key = "direction", Text = pumpIn ? Tx.area_tank.Text : Tx.tank_area.Text, OnClick = () => Gear(c, reference, "toggle_tank_pump_direction") }),
+                new UiNode(UiKind.LabeledItem) { Key = "target", Label = Tx.target_pressure.Text }.With(
                     new UiNode(UiKind.NumberInput)
                     {
                         Key = "pump_pressure",
@@ -729,11 +730,11 @@ public static class Mecha
         var section = new UiNode(UiKind.Section)
         {
             Key = "contents",
-            Title = "Contents",
-            Buttons = new UiNode(UiKind.Button) { Key = "dump", Icon = "arrows-down-to-line", Text = "Dump", Disabled = contents.Count == 0, OnClick = () => Gear(c, reference, "dump") },
+            Title = Tx.contents.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "dump", Icon = "arrows-down-to-line", Text = Tx.dump.Text, Disabled = contents.Count == 0, OnClick = () => Gear(c, reference, "dump") },
         };
         if (contents.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "empty", Color = "info", Text = "Ore box is empty" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "empty", Color = "info", Text = Tx.ore_box_is_empty.Text });
         for (int i = 0; i < contents.Count; i++)
         {
             UiValue item = contents[i].Value;
@@ -752,11 +753,11 @@ public static class Mecha
         var section = new UiNode(UiKind.Section)
         {
             Key = "contents",
-            Title = "Contents",
-            Buttons = new UiNode(UiKind.Box) { Key = "count", Text = cargo.Count + " of " + s.Str("cargo_capacity") },
+            Title = Tx.contents.Text,
+            Buttons = new UiNode(UiKind.Box) { Key = "count", Text = Loc.T(Tx.of, cargo.Count, s.Str("cargo_capacity")) },
         };
         if (cargo.Count == 0)
-            section.With(new UiNode(UiKind.NoticeBox) { Key = "empty", Color = "info", Text = "Compartment is empty" });
+            section.With(new UiNode(UiKind.NoticeBox) { Key = "empty", Color = "info", Text = Tx.compartment_is_empty.Text });
         for (int i = 0; i < cargo.Count; i++)
         {
             UiValue item = cargo[i];
@@ -780,27 +781,27 @@ public static class Mecha
         yield return new UiNode(UiKind.LabeledItem)
         {
             Key = "water",
-            Label = "Water",
-            Buttons = new UiNode(UiKind.Button) { Key = "refill", Text = "Refill", Icon = "fill", OnClick = () => Gear(c, reference, "refill") },
+            Label = Tx.water.Text,
+            Buttons = new UiNode(UiKind.Button) { Key = "refill", Text = Tx.refill.Text, Icon = "fill", OnClick = () => Gear(c, reference, "refill") },
         }.With(new UiNode(UiKind.ProgressBar) { Key = "water", Value = reagents, MinValue = 0, MaxValue = s.Num("total_reagents"), Text = TguiFormat.JsNumber(reagents) });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "extinguisher", Label = "Extinguisher" }.With(
-            new UiNode(UiKind.Button) { Key = "activate", Text = "Activate", Color = "red", Disabled = reagents < s.Num("reagents_required"), Icon = "fire-extinguisher", OnClick = () => Gear(c, reference, "activate") });
+        yield return new UiNode(UiKind.LabeledItem) { Key = "extinguisher", Label = Tx.extinguisher.Text }.With(
+            new UiNode(UiKind.Button) { Key = "activate", Text = Tx.activate.Text, Color = "red", Disabled = reagents < s.Num("reagents_required"), Icon = "fire-extinguisher", OnClick = () => Gear(c, reference, "activate") });
     }
 
     // tg: ModulesPane.tsx:1065
     private static UiNode SnowflakeOreScanner(TguiContext c, string reference, UiValue s)
     {
         double cooldown = s.Num("cooldown");
-        return new UiNode(UiKind.LabeledItem) { Key = "scanner", Label = "Vent Scanner" }.With(
+        return new UiNode(UiKind.LabeledItem) { Key = "scanner", Label = Tx.vent_scanner.Text }.With(
             new UiNode(UiKind.NoticeBox) { Key = "notice", Color = cooldown <= 0 ? "info" : null }.With(
-                new UiNode(UiKind.Box) { Key = "text", Text = cooldown / 10 > 0 ? "Recharging..." : "Ready to scan vents" },
+                new UiNode(UiKind.Box) { Key = "text", Text = cooldown / 10 > 0 ? Tx.recharging.Text : Tx.ready_to_scan_vents.Text },
                 new UiNode(UiKind.Button)
                 {
                     Key = "area_scan",
                     Width = "100%",
                     Icon = "satellite-dish",
                     Color = cooldown <= 0 ? "green" : "transparent",
-                    Text = "Scan all nearby vents",
+                    Text = Tx.scan_all_nearby_vents.Text,
                     Disabled = !(cooldown <= 0),
                     OnClick = () => Gear(c, reference, "area_scan"),
                 }));
@@ -810,11 +811,11 @@ public static class Mecha
     private static IEnumerable<UiNode> SnowflakeRcd(TguiContext c, string reference, UiValue s)
     {
         bool deconstructing = s.Truthy("deconstructing");
-        yield return new UiNode(UiKind.LabeledItem) { Key = "scan", Label = "Destruction Scan" }.With(
+        yield return new UiNode(UiKind.LabeledItem) { Key = "scan", Label = Tx.destruction_scan.Text }.With(
             new UiNode(UiKind.Button) { Key = "rcd_scan", Icon = "satellite-dish", Color = s.Truthy("scan_ready") ? "green" : "transparent", OnClick = () => Gear(c, reference, "rcd_scan") });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "deconstruct", Label = "Deconstructing" }.With(
-            new UiNode(UiKind.Button) { Key = "toggle_deconstruct", Icon = "power-off", Text = deconstructing ? "On" : "Off", Color = deconstructing ? "green" : "blue", OnClick = () => Gear(c, reference, "toggle_deconstruct") });
-        yield return new UiNode(UiKind.LabeledItem) { Key = "mode", Label = "Construction Mode" }.With(
+        yield return new UiNode(UiKind.LabeledItem) { Key = "deconstruct", Label = Tx.deconstructing.Text }.With(
+            new UiNode(UiKind.Button) { Key = "toggle_deconstruct", Icon = "power-off", Text = deconstructing ? Tx.on.Text : Tx.off.Text, Color = deconstructing ? "green" : "blue", OnClick = () => Gear(c, reference, "toggle_deconstruct") });
+        yield return new UiNode(UiKind.LabeledItem) { Key = "mode", Label = Tx.construction_mode.Text }.With(
             new UiNode(UiKind.Button) { Key = "change_mode", Text = s.Str("mode"), OnClick = () => Gear(c, reference, "change_mode") });
     }
 

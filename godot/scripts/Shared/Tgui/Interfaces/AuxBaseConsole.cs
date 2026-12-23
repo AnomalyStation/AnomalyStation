@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AuxBaseConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,7 +39,7 @@ public static class AuxBaseConsole
                 {
                     Key = "tab:shuttle",
                     Icon = "list",
-                    Text = type == "shuttle" ? "Shuttle Launch" : "Base Launch",
+                    Text = type == "shuttle" ? Tx.shuttle_launch.Text : Tx.base_launch.Text,
                     Selected = tab == ShuttleTab,
                     OnClick = () => c.SetState(TabKey, ShuttleTab),
                 },
@@ -46,7 +47,7 @@ public static class AuxBaseConsole
                 {
                     Key = "tab:turrets",
                     Icon = "list",
-                    Text = "Turrets (" + turrets + ")",
+                    Text = Loc.T(Tx.turrets, turrets),
                     Selected = tab == AuxTab,
                     OnClick = () => c.SetState(TabKey, AuxTab),
                 }));
@@ -66,20 +67,20 @@ public static class AuxBaseConsole
             Key = "turretControl",
             Fill = true,
             Scrollable = true,
-            Title = "Turret Control",
-            Buttons = turrets.Count > 0 ? new UiNode(UiKind.Button) { Key = "power", Icon = "power-off", Text = "Toggle Power", OnClick = () => c.Act("turrets_power") } : null,
+            Title = Tx.turret_control.Text,
+            Buttons = turrets.Count > 0 ? new UiNode(UiKind.Button) { Key = "power", Icon = "power-off", Text = Tx.toggle_power.Text, OnClick = () => c.Act("turrets_power") } : null,
         };
         if (turrets.Count == 0)
-            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No connected turrets" });
+            return section.With(new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_connected_turrets.Text });
 
         var table = new UiNode(UiKind.Table) { Key = "turrets" }.With(
             new UiNode(UiKind.TableRow) { Key = "header", Bold = true }.With(
-                new UiNode(UiKind.TableCell) { Key = "h-unit", Text = "Unit" },
-                new UiNode(UiKind.TableCell) { Key = "h-condition", Text = "Condition" },
-                new UiNode(UiKind.TableCell) { Key = "h-status", Text = "Status" },
-                new UiNode(UiKind.TableCell) { Key = "h-direction", Text = "Direction" },
-                new UiNode(UiKind.TableCell) { Key = "h-distance", Text = "Distance" },
-                new UiNode(UiKind.TableCell) { Key = "h-power", Text = "Power" }));
+                new UiNode(UiKind.TableCell) { Key = "h-unit", Text = Tx.unit.Text },
+                new UiNode(UiKind.TableCell) { Key = "h-condition", Text = Tx.condition.Text },
+                new UiNode(UiKind.TableCell) { Key = "h-status", Text = Tx.status.Text },
+                new UiNode(UiKind.TableCell) { Key = "h-direction", Text = Tx.direction.Text },
+                new UiNode(UiKind.TableCell) { Key = "h-distance", Text = Tx.distance.Text },
+                new UiNode(UiKind.TableCell) { Key = "h-power", Text = Tx.power.Text }));
         foreach (UiValue turret in turrets)
         {
             string reference = turret.Str("ref");
@@ -94,7 +95,7 @@ public static class AuxBaseConsole
                 {
                     Key = "toggle",
                     Icon = "power-off",
-                    Text = "Toggle",
+                    Text = Tx.toggle.Text,
                     OnClick = () => c.Act("single_turret_power", ("single_turret_power", reference)),
                 })));
         }

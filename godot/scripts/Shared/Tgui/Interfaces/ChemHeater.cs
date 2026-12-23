@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemHeater;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class ChemHeater
     {
         double ph = beaker.Num("pH");
         UiNode buttons = new UiNode(UiKind.Stack) { Key = "ph", Align = "center" }.With(
-            new UiNode(UiKind.StackItem) { Color = "label" }.With(new UiNode(UiKind.Box) { Text = "pH: " + TguiFormat.JsNumber(TguiFormat.Round(ph, 3)) }),
+            new UiNode(UiKind.StackItem) { Color = "label" }.With(new UiNode(UiKind.Box) { Text = Loc.T(Tx.ph, TguiFormat.JsNumber(TguiFormat.Round(ph, 3))) }),
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.RoundGauge)
             {
                 Key = "gauge",
@@ -38,14 +39,14 @@ public static class ChemHeater
                 },
             }));
 
-        UiNode section = new UiNode(UiKind.Section) { Key = "reactions", Title = "Reactions", Buttons = buttons };
+        UiNode section = new UiNode(UiKind.Section) { Key = "reactions", Title = Tx.reactions.Text, Buttons = buttons };
         if (activeReactions.Count == 0)
-            return section.With(new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = "No active reactions." });
+            return section.With(new UiNode(UiKind.Box) { Key = "none", Color = "label", Text = Tx.no_active_reactions.Text });
 
         UiNode table = new UiNode(UiKind.Table) { Key = "table" }.With(new UiNode(UiKind.TableRow) { Key = "head" }.With(
-            new UiNode(UiKind.TableCell) { Key = "r", Bold = true, Color = "label", Text = "Reaction" },
-            new UiNode(UiKind.TableCell) { Key = "s", Bold = true, Color = "label", Text = !highQualityDisplay ? "Status" : "Reaction quality" },
-            new UiNode(UiKind.TableCell) { Key = "t", Bold = true, Color = "label", Text = "Target" }));
+            new UiNode(UiKind.TableCell) { Key = "r", Bold = true, Color = "label", Text = Tx.reaction.Text },
+            new UiNode(UiKind.TableCell) { Key = "s", Bold = true, Color = "label", Text = !highQualityDisplay ? Tx.status.Text : Tx.reaction_quality.Text },
+            new UiNode(UiKind.TableCell) { Key = "t", Bold = true, Color = "label", Text = Tx.target.Text }));
         int row = 0;
         foreach (UiValue reaction in activeReactions)
         {
@@ -111,14 +112,14 @@ public static class ChemHeater
             Key = key,
             Icon = "syringe",
             Disabled = disabled,
-            Tooltip = "Inject",
+            Tooltip = Tx.inject.Text,
             OnClick = () => c.Act(act, ("target", 1)),
         };
         UiNode Draw(string key, string act, bool disabled) => new UiNode(UiKind.Button)
         {
             Key = key,
             Icon = "upload",
-            Tooltip = "Draw all",
+            Tooltip = Tx.draw_all.Text,
             Disabled = disabled,
             OnClick = () => c.Act(act, ("target", -100)),
         };
@@ -126,20 +127,20 @@ public static class ChemHeater
         UiNode controls = new UiNode(UiKind.Section)
         {
             Key = "controls",
-            Title = "Controls",
+            Title = Tx.controls.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "power",
                 Icon = isActive ? "power-off" : "times",
                 Selected = isActive,
-                Text = isActive ? "On" : "Off",
+                Text = isActive ? Tx.on.Text : Tx.off.Text,
                 OnClick = () => c.Act("power"),
             },
         }.With(new UiNode(UiKind.Table) { Key = "table" }.With(
             new UiNode(UiKind.TableRow) { Key = "head" }.With(
-                new UiNode(UiKind.TableCell) { Key = "heat", Bold = true, Color = "label", Text = "Heat" },
+                new UiNode(UiKind.TableCell) { Key = "heat", Bold = true, Color = "label", Text = Tx.heat.Text },
                 new UiNode(UiKind.TableCell) { Key = "blank1" },
-                new UiNode(UiKind.TableCell) { Key = "buffers", Bold = true, Color = "label", Text = "Buffers" },
+                new UiNode(UiKind.TableCell) { Key = "buffers", Bold = true, Color = "label", Text = Tx.buffers.Text },
                 new UiNode(UiKind.TableCell) { Key = "blank2" },
                 new UiNode(UiKind.TableCell) { Key = "vol" }.With(new UiNode(UiKind.NumberInput)
                 {
@@ -154,7 +155,7 @@ public static class ChemHeater
                     OnChange = value => c.Act("disp_vol", ("target", value)),
                 })),
             new UiNode(UiKind.TableRow) { Key = "acid" }.With(
-                new UiNode(UiKind.TableCell) { Key = "label", Color = "label", Text = "Target:" },
+                new UiNode(UiKind.TableCell) { Key = "label", Color = "label", Text = Tx.target_2.Text },
                 new UiNode(UiKind.TableCell) { Key = "target" }.With(new UiNode(UiKind.NumberInput)
                 {
                     Key = "targetTemp",
@@ -167,12 +168,12 @@ public static class ChemHeater
                     MaxValue = 1000,
                     OnChange = value => c.Act("temperature", ("target", value)),
                 }),
-                new UiNode(UiKind.TableCell) { Key = "acidic", Color = "label", Text = "Acidic:" },
+                new UiNode(UiKind.TableCell) { Key = "acidic", Color = "label", Text = Tx.acidic.Text },
                 new UiNode(UiKind.TableCell) { Key = "inject" }.With(Inject("injectAcid", "acidBuffer", acidicBufferVol == 0)),
                 new UiNode(UiKind.TableCell) { Key = "amount", Color = AcidicBufferColor, TextAlign = "center", Text = TguiFormat.JsNumber(acidicBufferVol) + "u" },
                 new UiNode(UiKind.TableCell) { Key = "draw" }.With(Draw("drawAcid", "acidBuffer", acidicBufferVol == 100))),
             new UiNode(UiKind.TableRow) { Key = "base" }.With(
-                new UiNode(UiKind.TableCell) { Key = "label", Color = "label", Text = "Reading:" },
+                new UiNode(UiKind.TableCell) { Key = "label", Color = "label", Text = Tx.reading.Text },
                 new UiNode(UiKind.TableCell) { Key = "readingCell" }.With(new UiNode(UiKind.Box)
                 {
                     Key = "reading",
@@ -180,7 +181,7 @@ public static class ChemHeater
                     TextAlign = "right",
                     Text = isBeakerLoaded ? TguiFormat.ToFixed(data.Num("currentTemp")) + " K" : "—",
                 }),
-                new UiNode(UiKind.TableCell) { Key = "basic", Color = "label", Text = "Basic:" },
+                new UiNode(UiKind.TableCell) { Key = "basic", Color = "label", Text = Tx.basic.Text },
                 new UiNode(UiKind.TableCell) { Key = "inject" }.With(Inject("injectBase", "basicBuffer", basicBufferVol == 0)),
                 new UiNode(UiKind.TableCell) { Key = "amount", Color = BasicBufferColor, TextAlign = "center", Text = TguiFormat.JsNumber(basicBufferVol) + "u" },
                 new UiNode(UiKind.TableCell) { Key = "draw" }.With(Draw("drawBase", "basicBuffer", basicBufferVol == 100)))));

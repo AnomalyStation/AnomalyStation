@@ -1,0 +1,15 @@
+prisoner-management = Prisoner Management
+options = Options
+no-implants-detected = No implants detected.
+id = ID
+points = Points
+goal = Goal
+no-id-inserted = No ID Inserted
+space-law-recommends-quotas-of-100-point = Space Law recommends quotas of 100 points per minute they would normally serve in the brig.
+id-management = ID Management
+security-implants = Security Implants
+secure-your-workspace = Secure Your Workspace.
+log-out = Log Out
+nanotrasen-securityhub = Nanotrasen SecurityHUB
+you-are-not-logged-in = You are not logged in.
+login = Login

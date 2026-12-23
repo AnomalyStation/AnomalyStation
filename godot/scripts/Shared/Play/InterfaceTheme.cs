@@ -1,4 +1,5 @@
 using System;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_InterfaceTheme;
 
 namespace Anomaly.Client.Shared;
 
@@ -64,9 +65,9 @@ public readonly record struct InterfaceColors(string PanelBackground, string Pan
     /// <summary>A theme's name as a player reads it: tg's own name for a tg HUD style ("Trasen-Knox").</summary>
     public static string TitleOf(UiTheme theme) => theme switch
     {
-        UiTheme.Ss14Neutral => "SS14 Neutral",
-        UiTheme.GraphiteEmber => "Graphite Ember",
-        UiTheme.TrasenKnox => "Trasen-Knox",
+        UiTheme.Ss14Neutral => Tx.ss14_neutral.Text,
+        UiTheme.GraphiteEmber => Tx.graphite_ember.Text,
+        UiTheme.TrasenKnox => Tx.trasen_knox.Text,
         _ => theme.ToString(),
     };
 

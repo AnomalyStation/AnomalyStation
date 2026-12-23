@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AirlockController;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -19,15 +20,15 @@ public static class AirlockController
 
         // tg: AirlockController.tsx:28  <Window width={500} height={190}>
         return c.Window(500, 190, null,
-            new UiNode(UiKind.Section) { Title = "Airlock Status", Buttons = AirLockButtons(c, airlockState) }.With(
+            new UiNode(UiKind.Section) { Title = Tx.airlock_status.Text, Buttons = AirLockButtons(c, airlockState) }.With(
                 new UiNode(UiKind.LabeledList).With(
-                    new UiNode(UiKind.LabeledItem) { Label = "Current Status" }.With(new UiNode(UiKind.Box) { Key = "status", Text = primary }),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.current_status.Text }.With(new UiNode(UiKind.Box) { Key = "status", Text = primary }),
                     // tg: AirlockController.tsx:36  <PressureIndicator currentStatus={currentStatus} />
-                    new UiNode(UiKind.LabeledItem) { Label = "Chamber Pressure" }.With(PressureIndicator(data, icon, color)),
-                    new UiNode(UiKind.LabeledItem) { Label = "Control Pump" }.With(new UiNode(UiKind.Box) { Key = "pump", Text = NameToUpperCase(pumpStatus) }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Interior Door" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.chamber_pressure.Text }.With(PressureIndicator(data, icon, color)),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.control_pump.Text }.With(new UiNode(UiKind.Box) { Key = "pump", Text = NameToUpperCase(pumpStatus) }),
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.interior_door.Text }.With(
                         new UiNode(UiKind.Box) { Key = "interior", Color = interiorStatus == "open" ? "good" : null, Text = NameToUpperCase(interiorStatus) }),
-                    new UiNode(UiKind.LabeledItem) { Label = "Exterior Door" }.With(
+                    new UiNode(UiKind.LabeledItem) { Label = Tx.exterior_door.Text }.With(
                         new UiNode(UiKind.Box) { Key = "exterior", Color = exteriorStatus == "open" ? "good" : null, Text = NameToUpperCase(exteriorStatus) }))));
     }
 
@@ -46,19 +47,19 @@ public static class AirlockController
         {
             case "pressurize":
             case "depressurize":
-                return Button("abort", "stop-circle", "Abort", "abort");
+                return Button("abort", "stop-circle", Tx.abort.Text, "abort");
             case "closed":
                 return new UiNode(UiKind.Fragment).With(
-                    Button("cycleInterior", "lock-open", "Open Interior Airlock", "cycleInterior"),
-                    Button("cycleExterior", "lock-open", "Open Exterior Airlock", "cycleExterior"));
+                    Button("cycleInterior", "lock-open", Tx.open_interior_airlock.Text, "cycleInterior"),
+                    Button("cycleExterior", "lock-open", Tx.open_exterior_airlock.Text, "cycleExterior"));
             case "inopen":
                 return new UiNode(UiKind.Fragment).With(
-                    Button("cycleClosed", "lock", "Close Interior Airlock", "cycleClosed"),
-                    Button("cycleExterior", "sync", "Cycle to Exterior Airlock", "cycleExterior"));
+                    Button("cycleClosed", "lock", Tx.close_interior_airlock.Text, "cycleClosed"),
+                    Button("cycleExterior", "sync", Tx.cycle_to_exterior_airlock.Text, "cycleExterior"));
             case "outopen":
                 return new UiNode(UiKind.Fragment).With(
-                    Button("cycleClosed", "lock", "Close Exterior Airlock", "cycleClosed"),
-                    Button("cycleInterior", "sync", "Cycle to Interior Airlock", "cycleInterior"));
+                    Button("cycleClosed", "lock", Tx.close_exterior_airlock.Text, "cycleClosed"),
+                    Button("cycleInterior", "sync", Tx.cycle_to_interior_airlock.Text, "cycleInterior"));
             default:
                 return null;
         }
@@ -71,7 +72,7 @@ public static class AirlockController
         string sensorPressure = data.Str("sensorPressure");
         bool spin = icon == "fan";
 
-        var box = new UiNode(UiKind.Box) { Key = "pressure", Color = color, Text = sensorPressure + " kPa " };
+        var box = new UiNode(UiKind.Box) { Key = "pressure", Color = color, Text = Loc.T(Tx.kpa, sensorPressure) };
         // tg: {icon && <Icon name={icon} spin={spin} />}
         return string.IsNullOrEmpty(icon)
             ? box
@@ -82,11 +83,11 @@ public static class AirlockController
     // tg: AirlockController.tsx:125
     private static (string Primary, string Icon, string Color) GetAirlockStatus(string airlockState) => airlockState switch
     {
-        "inopen" => ("Interior Airlock Open", "", "good"),
-        "pressurize" => ("Cycling to Interior Airlock", "fan", "average"),
-        "closed" => ("Inactive", "", "white"),
-        "depressurize" => ("Cycling to Exterior Airlock", "fan", "average"),
-        "outopen" => ("Exterior Airlock Open", "exclamation-triangle", "bad"),
-        _ => ("Unknown", "", "average"),
+        "inopen" => (Tx.interior_airlock_open.Text, "", "good"),
+        "pressurize" => (Tx.cycling_to_interior_airlock.Text, "fan", "average"),
+        "closed" => (Tx.inactive.Text, "", "white"),
+        "depressurize" => (Tx.cycling_to_exterior_airlock.Text, "fan", "average"),
+        "outopen" => (Tx.exterior_airlock_open.Text, "exclamation-triangle", "bad"),
+        _ => (Tx.unknown.Text, "", "average"),
     };
 }

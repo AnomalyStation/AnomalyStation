@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_PlayerMarkerList;
 
 namespace Anomaly.Client.Shared;
 
@@ -19,10 +20,10 @@ public static class PlayerMarkerList
         {
             if (!mob.Player)
                 continue;
-            string name = string.IsNullOrEmpty(mob.Name) ? "a player" : mob.Name;
+            string name = string.IsNullOrEmpty(mob.Name) ? Tx.a_player.Text : mob.Name;
             seen[name] = seen.TryGetValue(name, out int n) ? n + 1 : 0;
             int tiles = (int)MathF.Round(MathF.Sqrt((mob.X - ownX) * (mob.X - ownX) + (mob.Y - ownY) * (mob.Y - ownY)));
-            marks.Add(new Mark(name + "#" + seen[name], mob.X, mob.Y, name + "\n" + tiles + (tiles == 1 ? " tile" : " tiles")));
+            marks.Add(new Mark(name + "#" + seen[name], mob.X, mob.Y, name + "\n" + tiles + (tiles == 1 ? Tx.tile.Text : Tx.tiles.Text)));
         }
         return marks;
     }

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Security.Cryptography;
 using Godot;
 using Anomaly.Client.Shared.Speech;
+using Tx = Anomaly.Client.Texts.client_Speech_SpeechStore;
 
 namespace Anomaly.Client.Speech;
 
@@ -176,11 +177,11 @@ public static class SpeechDownloads
         lock (Lock)
             States.TryGetValue(model, out state);
         if (state.Running)
-            return $"Downloading {model.Title}: {state.Progress * 100f:0}% of {model.Bytes / 1048576} MB";
+            return Anomaly.Client.Shared.Loc.T(Tx.downloading_of_mb, model.Title, $"{state.Progress * 100f:0}", model.Bytes / 1048576);
         if (SpeechStore.IsInstalled(model))
-            return $"{model.Title}: ready";
+            return Anomaly.Client.Shared.Loc.T(Tx.ready, model.Title);
         if (state.Error != null)
-            return $"{model.Title}: download failed ({state.Error}); turn the option off and on to retry";
-        return $"{model.Title}: not downloaded ({model.Bytes / 1048576} MB, downloaded when turned on)";
+            return Anomaly.Client.Shared.Loc.T(Tx.download_failed_turn_the_option_off_and, model.Title, state.Error);
+        return Anomaly.Client.Shared.Loc.T(Tx.not_downloaded_mb_downloaded_when_turned, model.Title, model.Bytes / 1048576);
     }
 }

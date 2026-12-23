@@ -1,5 +1,6 @@
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_SeedExtractor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class SeedExtractor
                 {
                     Key = "scrap:" + item.Str("key"),
                     Icon = "trash",
-                    Text = "Scrap",
+                    Text = Tx.scrap.Text,
                     Color = "bad",
                     OnClick = () => c.Act("scrap", ("item", item.Str("key"))),
                 },
@@ -30,7 +31,7 @@ public static class SeedExtractor
                 {
                     Key = "take:" + item.Str("key"),
                     Icon = "eject",
-                    Text = "Take",
+                    Text = Tx.take.Text,
                     OnClick = () => c.Act("take", ("item", item.Str("key"))),
                 },
             }));

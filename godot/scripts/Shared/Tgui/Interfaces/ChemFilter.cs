@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemFilter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,7 +22,7 @@ public static class ChemFilter
                 Key = "add-" + titleKey,
                 Icon = "plus",
                 Color = buttonColor,
-                Text = "Add Reagent",
+                Text = Tx.add_reagent.Text,
                 OnClick = () => c.Act("add", ("which", titleKey)),
             },
         }.With(
@@ -42,7 +43,7 @@ public static class ChemFilter
         // tg: ChemFilter.tsx:68  <Window width={500} height={300}>
         return c.Window(500, 300, null,
             new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem) { Grow = 1 }.With(ChemFilterPane(c, "Right", data.Arr("right"), "red")),
-                new UiNode(UiKind.StackItem) { Grow = 1 }.With(ChemFilterPane(c, "Left", data.Arr("left"), "yellow"))));
+                new UiNode(UiKind.StackItem) { Grow = 1 }.With(ChemFilterPane(c, Tx.right.Text, data.Arr("right"), "red")),
+                new UiNode(UiKind.StackItem) { Grow = 1 }.With(ChemFilterPane(c, Tx.left.Text, data.Arr("left"), "yellow"))));
     }
 }

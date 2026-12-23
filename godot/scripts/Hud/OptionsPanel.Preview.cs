@@ -1,6 +1,7 @@
 using Anomaly.Client.Shared;
 using Godot;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Preview;
 
 namespace Anomaly.Client.Hud;
 
@@ -39,24 +40,24 @@ public partial class OptionsPanel
         page.AddChild(toolbar);
         var viewTools = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.End };
         page.AddChild(viewTools);
-        var heading = Heading(I18n.T("HUD preview"));
+        var heading = Heading(Tx.hud_preview.Text);
         heading.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         heading.ClipText = true;
         toolbar.AddChild(heading);
-        var proposed = PreviewButton("Proposed sizes", () => Compare(false));
-        var previous = PreviewButton("1.25 sizes", () => Compare(true));
+        var proposed = PreviewButton(Tx.proposed_sizes.Text, () => Compare(false));
+        var previous = PreviewButton(Tx.n1_25_sizes.Text, () => Compare(true));
         proposed.ToggleMode = previous.ToggleMode = true;
         toolbar.AddChild(proposed);
         toolbar.AddChild(previous);
         var comparison = new OptionButton
         {
-            TooltipText = I18n.T("Compare sizes"), SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            TooltipText = Tx.compare_sizes.Text, SizeFlagsHorizontal = SizeFlags.ExpandFill,
         };
-        comparison.AddItem(I18n.T("Proposed"));
-        comparison.AddItem(I18n.T("1.25 sizes"));
+        comparison.AddItem(Tx.proposed.Text);
+        comparison.AddItem(Tx.n1_25_sizes.Text);
         comparison.ItemSelected += index => Compare(index == 1);
         toolbar.AddChild(comparison);
-        var resolution = new OptionButton { TooltipText = I18n.T("Preview resolution only") };
+        var resolution = new OptionButton { TooltipText = Tx.preview_resolution_only.Text };
         foreach (int height in SettingsPreview.Heights)
             resolution.AddItem($"{height * 16 / 9} × {height}", height);
         resolution.Select(resolution.GetItemIndex(example.Height));
@@ -89,7 +90,7 @@ public partial class OptionsPanel
         bar.AddChild(fullExample);
         var fullTip = PreviewNote("");
         bar.AddChild(fullTip);
-        bar.AddChild(PreviewButton("Exit full view", full.Hide));
+        bar.AddChild(PreviewButton(Tx.exit_full_view.Text, full.Hide));
         Control large = Monitor(fullTip, out _);
         large.SizeFlagsVertical = SizeFlags.ExpandFill;
         expanded.AddChild(large);
@@ -100,7 +101,7 @@ public partial class OptionsPanel
         }
         page.TreeEntered += () => GetViewport().SizeChanged += FitFull;
         page.TreeExiting += () => GetViewport().SizeChanged -= FitFull;
-        var expand = PreviewButton("Full view", () =>
+        var expand = PreviewButton(Tx.full_view.Text, () =>
         {
             CancelKeyCapture();
             full.Theme = Theme;
@@ -108,7 +109,7 @@ public partial class OptionsPanel
             large.QueueRedraw();
             large.GrabFocus();
         });
-        expand.TooltipText = I18n.T("Full view");
+        expand.TooltipText = Tx.full_view.Text;
         viewTools.AddChild(expand);
 
         var scroll = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, FollowFocus = true };
@@ -121,22 +122,18 @@ public partial class OptionsPanel
         framing.AddChild(samples);
         var title = new HFlowContainer();
         samples.AddChild(title);
-        title.AddChild(Heading(I18n.T("Actual size samples")));
-        var adjust = PreviewButton("Adjust sizes →", () => ShowSettingsPage("Sizes"));
+        title.AddChild(Heading(Tx.actual_size_samples.Text));
+        var adjust = PreviewButton(Tx.adjust_sizes.Text, () => ShowSettingsPage("Sizes"));
         adjust.Flat = true;
         title.AddChild(adjust);
         var basis = PreviewNote("");
         samples.AddChild(basis);
         Action refreshSamples = BuildPreviewSamples(samples);
         samples.AddChild(new HSeparator());
-        samples.AddChild(PreviewNote(I18n.T("Six equipment keys select worn slots. The action bar has its own bindings.")));
-        var details = PreviewNote(I18n.T("The background is the game’s lobby picture. The map uses your visible level and heading. " +
-            "Zoom here leaves your minimap zoom unchanged. The inventory and captain’s headset are local examples using game art and your bindings. " +
-            "Classic and SS14 Neutral use Midnight here. Right-click an inventory slot to examine it. " +
-            "The headset menu can try radio access and chat cycling without changing either in play. " +
-            "The 1.25 estimate keeps your layout and keys. Samples show sizes before fitting in the scene."));
+        samples.AddChild(PreviewNote(Tx.six_equipment_keys_select_worn_slots_the.Text));
+        var details = PreviewNote(I18n.T(Tx.the_background_is_the_game_s_lobby.Text));
         details.Visible = false;
-        var explain = PreviewButton("What this comparison shows", () => details.Visible = !details.Visible);
+        var explain = PreviewButton(Tx.what_this_comparison_shows.Text, () => details.Visible = !details.Visible);
         explain.ToggleMode = true;
         explain.Flat = true;
         explain.AutowrapMode = TextServer.AutowrapMode.WordSmart;
@@ -156,9 +153,9 @@ public partial class OptionsPanel
             if (shortCaptions != narrow)
             {
                 shortCaptions = narrow;
-                comparison.SetItemText(0, I18n.T(narrow ? "New" : "Proposed"));
-                comparison.SetItemText(1, I18n.T(narrow ? "1.25" : "1.25 sizes"));
-                expand.Text = I18n.T(narrow ? "Full" : "Full view");
+                comparison.SetItemText(0, I18n.T(narrow ? Tx.@new.Text : Tx.proposed.Text));
+                comparison.SetItemText(1, I18n.T(narrow ? "1.25" : Tx.n1_25_sizes.Text));
+                expand.Text = I18n.T(narrow ? Tx.full.Text : Tx.full_view.Text);
                 for (int i = 0; i < SettingsPreview.Heights.Length; ++i)
                 {
                     int h = SettingsPreview.Heights[i];
@@ -198,10 +195,10 @@ public partial class OptionsPanel
         }
         void RefreshInventoryCaption()
         {
-            string view = !_previewLayout.Docked ? "Upstream" : _previewLayout.West ? "Docked · left" : "Docked · right";
+            string view = !_previewLayout.Docked ? Tx.upstream.Text : _previewLayout.West ? Tx.docked_left.Text : Tx.docked_right.Text;
             fullExample.Text = view;
-            caption.Text = caption.TooltipText = view + (example.Compare125 ? " / 1.25 estimate" : " / Proposed")
-                + (_previewLayout.FittedInventory ? " · equipment fitted" : "") + (_previewLayout.FittedActions ? " · actions fitted" : "");
+            caption.Text = caption.TooltipText = view + (example.Compare125 ? Tx.n1_25_estimate.Text : Tx.proposed_2.Text)
+                + (_previewLayout.FittedInventory ? Tx.equipment_fitted.Text : "") + (_previewLayout.FittedActions ? Tx.actions_fitted.Text : "");
         }
 
         _repaintPreview = () =>
@@ -213,9 +210,9 @@ public partial class OptionsPanel
             RefreshInventoryCaption();
             tip.Text = fullTip.Text = DefaultPreviewTip();
             _previewScreen.TooltipText = large.TooltipText = "";
-            basis.Text = (example.Compare125 ? I18n.T("Estimated 1.25 defaults. Edit a size to return to proposed sizes.")
-                : !options.Sizes.Calibrated ? I18n.T("Your sizes use the earlier base and existing advanced settings.")
-                : I18n.T("Your sizes include advanced settings.")) + " " + I18n.T("The scene fits this panel. Samples use actual pixels.");
+            basis.Text = (example.Compare125 ? Tx.estimated_1_25_defaults_edit_a_size.Text
+                : !options.Sizes.Calibrated ? Tx.your_sizes_use_the_earlier_base_and.Text
+                : Tx.your_sizes_include_advanced_settings.Text) + " " + Tx.the_scene_fits_this_panel_samples_use.Text;
             framing.AddThemeStyleboxOverride("panel", PanelStyle.Dark(1, options.Theme));
             FitPage();
             refreshSamples();
@@ -239,7 +236,7 @@ public partial class OptionsPanel
         return page;
     }
 
-    private static string DefaultPreviewTip() => I18n.T("Hover for names and bindings. Scroll over a visible map to zoom.");
+    private static string DefaultPreviewTip() => Tx.hover_for_names_and_bindings_scroll_over.Text;
 
     private void OpenHeadsetPreview()
     {
@@ -303,7 +300,7 @@ public partial class OptionsPanel
             var hit = _previewLayout.At(at.X, at.Y);
             if (e is InputEventMouseMotion)
             {
-                tip.Text = overMap ? $"Preview map · {example.Zoom}% · Zoom when available" : hit?.Hint ?? DefaultPreviewTip();
+                tip.Text = overMap ? Loc.T(Tx.preview_map_zoom_when_available, example.Zoom) : hit?.Hint ?? DefaultPreviewTip();
                 monitor.TooltipText = !tip.IsVisibleInTree() || monitor.Size.X < 450 ? tip.Text : "";
             }
             if (overMap)
@@ -320,7 +317,7 @@ public partial class OptionsPanel
                 if (step != 0)
                 {
                     example.StepZoom(step);
-                    tip.Text = $"Preview map · {example.Zoom}%";
+                    tip.Text = Loc.T(Tx.preview_map, example.Zoom);
                     monitor.QueueRedraw();
                     _previewScreen.QueueRedraw();
                     monitor.AcceptEvent();
@@ -382,7 +379,7 @@ public partial class OptionsPanel
             update.Add(() =>
             {
                 int n = count();
-                pixels.Text = $"{n} px";
+                pixels.Text = Loc.T(Tx.px, n);
                 pixels.AddThemeColorOverride("font_color", MenuStyle.ColorsOf(_options.Theme).Accent);
                 Vector2 size = cell != null ? Vector2.One * n :
                     MenuStyle.FontOf(FontRole.ChatLog).GetStringSize("Medical · Supplies are ready.", HorizontalAlignment.Left, -1, n) + new Vector2(5, 4);
@@ -391,9 +388,9 @@ public partial class OptionsPanel
                 image.QueueRedraw();
             });
         }
-        Sample("Action 2 · Wave", () => (int)_previewLayout.Wave.Box.Width, () => _previewLayout.Wave);
-        Sample("Left pocket · Gauze", () => (int)_previewLayout.Gauze.Box.Width, () => _previewLayout.Gauze);
-        Sample("Chat text", () => _previewLayout.Sizes.Chat);
+        Sample(Tx.action_2_wave.Text, () => (int)_previewLayout.Wave.Box.Width, () => _previewLayout.Wave);
+        Sample(Tx.left_pocket_gauze.Text, () => (int)_previewLayout.Gauze.Box.Width, () => _previewLayout.Gauze);
+        Sample(Tx.chat_text.Text, () => _previewLayout.Sizes.Chat);
         void Refresh()
         {
             column = 172;

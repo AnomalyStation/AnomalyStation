@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Folder;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,7 +26,7 @@ public static class Folder
         if (contents.Count == 0)
         {
             // tg: Folder.tsx:28
-            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "lightgrey", TextAlign = "center", Text = "This folder is empty!" }));
+            rows.Add(new UiNode(UiKind.Section).With(new UiNode(UiKind.Box) { Color = "lightgrey", TextAlign = "center", Text = Tx.this_folder_is_empty.Text }));
         }
         for (int index = 0; index < contents.Count; index++)
         {
@@ -40,7 +41,7 @@ public static class Folder
 
         // tg: Folder.tsx:20  <Window title={folder_name || 'Folder'} theme={theme} width={400} height={500}>
         //      <Window.Content backgroundColor={bg_color || '#7f7f7f'} scrollable>
-        return c.Window(400, 500, string.IsNullOrEmpty(folder_name) ? "Folder" : folder_name,
+        return c.Window(400, 500, string.IsNullOrEmpty(folder_name) ? Tx.folder.Text : folder_name,
             PaperworkWindows.Content(string.IsNullOrEmpty(bg_color) ? "#7f7f7f" : bg_color, rows.ToArray()));
     }
 }

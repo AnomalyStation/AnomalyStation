@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Gateway;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -29,22 +30,22 @@ public static class Gateway
         {
             // tg: Gateway.jsx:33
             return new UiNode(UiKind.Section) { Key = "no-gateway" }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "notice", Text = "No linked gateway" },
-                new UiNode(UiKind.Button) { Key = "linkup", Fluid = true, Text = "Linkup", OnClick = () => c.Act("linkup") });
+                new UiNode(UiKind.NoticeBox) { Key = "notice", Text = Tx.no_linked_gateway.Text },
+                new UiNode(UiKind.Button) { Key = "linkup", Fluid = true, Text = Tx.linkup.Text, OnClick = () => c.Act("linkup") });
         }
         if (currentTarget != null && currentTarget.Truthy)
         {
             // tg: Gateway.jsx:43
             return new UiNode(UiKind.Section) { Key = "target", Title = currentTarget.Str("name") }.With(
                 new UiNode(UiKind.ByondUi) { Key = "map:" + mapKey, MapRef = mapKey, Height = "320px", Width = "100%" },
-                new UiNode(UiKind.Button) { Key = "deactivate", Fluid = true, TextAlign = "center", Text = "Deactivate", OnClick = () => c.Act("deactivate") });
+                new UiNode(UiKind.Button) { Key = "deactivate", Fluid = true, TextAlign = "center", Text = Tx.deactivate.Text, OnClick = () => c.Act("deactivate") });
         }
         if (destinations.Count == 0)
-            return new UiNode(UiKind.Section) { Key = "none", Text = "No gateway nodes detected." };
+            return new UiNode(UiKind.Section) { Key = "none", Text = Tx.no_gateway_nodes_detected.Text };
 
         // tg: Gateway.jsx:66
         return new UiNode(UiKind.Fragment).With(
-            (gatewayStatus ? null : new UiNode(UiKind.NoticeBox) { Key = "unpowered", Text = "Gateway Unpowered" }),
+            (gatewayStatus ? null : new UiNode(UiKind.NoticeBox) { Key = "unpowered", Text = Tx.gateway_unpowered.Text }),
             new UiNode(UiKind.Fragment) { Key = "destinations" }.With(destinations.Select(dest =>
             {
                 string reference = dest.Str("ref");
@@ -54,13 +55,13 @@ public static class Gateway
                     {
                         Key = "activate",
                         Fluid = true,
-                        Text = "Activate",
+                        Text = Tx.activate.Text,
                         OnClick = () => c.Act("activate", ("destination", reference)),
                     });
                 double timeout = dest.Num("timeout");
                 return section.With(
                     new UiNode(UiKind.Box) { Key = "reason", Color = "bad", Text = dest.Str("reason") },
-                    timeout != 0 ? new UiNode(UiKind.ProgressBar) { Key = "timeout", Value = timeout, Text = "Calibrating..." } : null);
+                    timeout != 0 ? new UiNode(UiKind.ProgressBar) { Key = "timeout", Value = timeout, Text = Tx.calibrating.Text } : null);
             })));
     }
 }

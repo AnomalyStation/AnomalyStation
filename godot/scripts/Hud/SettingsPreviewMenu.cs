@@ -2,6 +2,7 @@ using System.Linq;
 using Anomaly.Client.Shared;
 using Godot;
 using I18n = Anomaly.Core.DmShim.I18n;
+using Tx = Anomaly.Client.Texts.client_Hud_SettingsPreviewMenu;
 
 namespace Anomaly.Client.Hud;
 
@@ -54,7 +55,7 @@ internal sealed class SettingsPreviewMenu
 
     private void Note(string text) => _rows.AddChild(new Label { Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart });
 
-    private string Binding(PlayAction action) => KeyChips.KeyOf(_options.Bindings, action) ?? I18n.T("Unbound");
+    private string Binding(PlayAction action) => KeyChips.KeyOf(_options.Bindings, action) ?? Tx.unbound.Text;
 
     private void Build(Page page)
     {
@@ -89,9 +90,9 @@ internal sealed class SettingsPreviewMenu
         });
         string title = page switch
         {
-            Page.Use => "Radio channels",
-            Page.Cycle => "Chat cycle departments",
-            Page.Examine => "Examine",
+            Page.Use => Tx.radio_channels.Text,
+            Page.Cycle => Tx.chat_cycle_departments.Text,
+            Page.Examine => Tx.examine.Text,
             _ => _item.Name,
         };
         header.AddChild(new Label
@@ -100,18 +101,18 @@ internal sealed class SettingsPreviewMenu
         });
         header.AddChild(Entry("×", _popup.Hide));
         _rows.AddChild(new HSeparator());
-        Note(I18n.T("Local example only"));
+        Note(Tx.local_example_only.Text);
         if (page == Page.Root)
         {
             if (_item.Headset)
             {
-                _rows.AddChild(Entry("Use   ·   Radio ›", () => Build(Page.Use)));
-                var loud = Entry(_sample.Loud ? "Loud mode off" : "Loud mode on", () => _sample.Loud = !_sample.Loud);
-                loud.Pressed += () => loud.Text = I18n.T(_sample.Loud ? "Loud mode off" : "Loud mode on");
+                _rows.AddChild(Entry(Tx.use_radio.Text, () => Build(Page.Use)));
+                var loud = Entry(_sample.Loud ? Tx.loud_mode_off.Text : Tx.loud_mode_on.Text, () => _sample.Loud = !_sample.Loud);
+                loud.Pressed += () => loud.Text = I18n.T(_sample.Loud ? Tx.loud_mode_off.Text : Tx.loud_mode_on.Text);
                 _rows.AddChild(loud);
-                _rows.AddChild(Entry("Chat cycle departments  ›", () => Build(Page.Cycle)));
+                _rows.AddChild(Entry(Tx.chat_cycle_departments_2.Text, () => Build(Page.Cycle)));
             }
-            _rows.AddChild(Entry("Examine     " + Binding(PlayAction.Examine), () => Build(Page.Examine)));
+            _rows.AddChild(Entry(Loc.T(Tx.examine_2, Binding(PlayAction.Examine)), () => Build(Page.Examine)));
             return;
         }
         if (page == Page.Examine)
@@ -119,19 +120,19 @@ internal sealed class SettingsPreviewMenu
             Note(_item.Hint);
             if (_item.Headset)
             {
-                Note("Installed key · " + string.Join(", ", SettingsPreview.Captain.Select(c => c.Name)));
+                Note(Loc.T(Tx.installed_key, string.Join(", ", SettingsPreview.Captain.Select(c => c.Name))));
                 var on = SettingsPreview.Captain.Where(c => _sample.RadioOn(c.Prefix)).Select(c => c.Name);
-                Note("Radio on · " + string.Join(", ", on.DefaultIfEmpty("None")));
+                Note(Loc.T(Tx.radio_on, string.Join(", ", on.DefaultIfEmpty(Tx.none.Text))));
             }
             return;
         }
 
         bool cycle = page == Page.Cycle;
         string key = Binding(PlayAction.CycleChannel);
-        Note(cycle ? $"Pick which departments {key} visits. Radio must also be on."
-            : I18n.T("Turn a department off to stop sending, receiving and cycling it in this example."));
+        Note(cycle ? Loc.T(Tx.pick_which_departments_visits_radio_must, key)
+            : Tx.turn_a_department_off_to_stop_sending.Text);
         var current = cycle ? new Label() : null;
-        void UpdateChannel() => current.Text = I18n.T("Current channel") + " · " + _sample.Channel;
+        void UpdateChannel() => current.Text = Tx.current_channel.Text + " · " + _sample.Channel;
         foreach (var (prefix, name) in SettingsPreview.Captain)
         {
             var line = new HBoxContainer();
@@ -147,7 +148,7 @@ internal sealed class SettingsPreviewMenu
             void UpdateBadge()
             {
                 bool enabled = _sample.RadioOn(prefix);
-                badge.Text = I18n.T(enabled ? "On" : "Radio off");
+                badge.Text = I18n.T(enabled ? Tx.on.Text : Tx.radio_off.Text);
                 badge.AddThemeColorOverride("font_color", enabled ? Color.FromHtml("#8edac9") : MenuStyle.ColorsOf(_options.Theme).Dim);
             }
             UpdateBadge();
@@ -170,14 +171,14 @@ internal sealed class SettingsPreviewMenu
         {
             _rows.AddChild(current);
             UpdateChannel();
-            _rows.AddChild(Entry("Try next channel    " + key, () =>
+            _rows.AddChild(Entry(Loc.T(Tx.try_next_channel, key), () =>
             {
                 _sample.NextChannel();
                 UpdateChannel();
             }));
-            _rows.AddChild(Entry("Radio channels  ›", () => Build(Page.Use)));
+            _rows.AddChild(Entry(Tx.radio_channels_2.Text, () => Build(Page.Use)));
         }
         else
-            _rows.AddChild(Entry("Chat cycle departments  ›", () => Build(Page.Cycle)));
+            _rows.AddChild(Entry(Tx.chat_cycle_departments_2.Text, () => Build(Page.Cycle)));
     }
 }

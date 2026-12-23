@@ -11,6 +11,7 @@ using Anomaly.Client.Shared.Light;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.Motion;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_GameScene;
 
 namespace Anomaly.Client;
 
@@ -331,7 +332,7 @@ public partial class GameScene : Node3D
         if (_feed == null || _feed.Phase != FeedPhase.Playing)
         {
             GD.PrintErr("[anomaly] game: there is no running connection to play on");
-            app.GoToConnect("There is no connection.");
+            app.GoToConnect(Tx.there_is_no_connection.Text);
             _leaving = true;
             return;
         }
@@ -631,7 +632,7 @@ public partial class GameScene : Node3D
         _escMenu.Act = (action, parameters) => _session?.UiAct(Limits.EscapeMenuUiWindow, action, parameters);
         _escMenu.Settings = () => _optionsPanel.Visible = true;
         _escMenu.Guidebook = () => _guidebook.Open();
-        _escMenu.QuitText = App.Instance.Playing ? "Back to the editor" : null;
+        _escMenu.QuitText = App.Instance.Playing ? Tx.back_to_the_editor.Text : null;
         _escMenu.Quit = () =>
         {
             if (App.Instance.Playing)
@@ -1215,7 +1216,7 @@ public partial class GameScene : Node3D
         _lobbyCorner.Scale = Vector2.One * (GetViewport().GetVisibleRect().Size.Y / 1080f);
         if (_cursorHint.Visible)
         {
-            _cursorHint.Text = "Cursor mode: " + KeyLabel(PlayAction.CursorMode) + " returns to the view";
+            _cursorHint.Text = Loc.T(Tx.cursor_mode_returns_to_the_view, KeyLabel(PlayAction.CursorMode));
             _cursorHint.FontSize = Mathf.RoundToInt(20.8f * windowScale); // as the windows: larger on a tall screen
             // at the screen's top edge, or under the build's version tag in the top-right corner where a centred hint reaches it (a narrow window)
             Vector2 hintSize = _cursorHint.GetCombinedMinimumSize();
@@ -1926,7 +1927,7 @@ public partial class GameScene : Node3D
         _statsCorner.TextScale = metrics.TextScale * metrics.StatsScale;
         _statsCorner.Unit = UiTokens.Unit(metrics) * metrics.StatsScale;
         // ui-overhaul.md section 6: the ping and the FPS in one chip, the numbers as the template's arguments
-        _statsCorner.Chip = Anomaly.Core.DmShim.I18n.T("Ping [] ms | [] FPS", _feed.RoundTripMs, (int)Math.Round(Engine.GetFramesPerSecond()));
+        _statsCorner.Chip = Loc.T(Tx.ping_ms_fps, _feed.RoundTripMs, (int)Math.Round(Engine.GetFramesPerSecond()));
         _statsCorner.Lines = new[]
         {
             string.Create(c, $"tick {_feed.Tick} (lag {_session.Clock.LagTicks:0.0})"),
@@ -1943,7 +1944,7 @@ public partial class GameScene : Node3D
     private string WhereLine(CultureInfo c)
     {
         float bearing = Mathf.PosMod(-Mathf.RadToDeg(_rig.Yaw), 360f); // the rig's yaw is counter-clockwise from north
-        string[] names = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
+        string[] names = { "N", Tx.ne.Text, "E", Tx.se.Text, "S", Tx.sw.Text, "W", Tx.nw.Text };
         string facing = names[Mathf.RoundToInt(bearing / 45f) % 8];
         string where = _statsHasOwn ? string.Create(c, $"{Mathf.RoundToInt(_statsPose.X)},{Mathf.RoundToInt(_statsPose.Y)},{_statsPose.Z}") : "-";
         return string.Create(c, $"pos {where}   look {facing} {bearing:0}   pitch {Mathf.RadToDeg(_rig.Pitch):0}   camera {_rig.Mode}");
@@ -1985,10 +1986,10 @@ public partial class GameScene : Node3D
             PredictionCounters pc = p.Counters;
             (float vx, float vy) = p.VisualOffset;
             yield return string.Create(c, $"reconciled {pc.Reconciliations}  corrections {pc.Corrections}  carried {pc.Carried}  snaps {pc.Snaps}  mismatches {pc.Mismatches}  max err {pc.MaxErrorTiles * 2f:0.00} m  offset {Math.Sqrt(vx * vx + vy * vy) * 2:0.00} m");
-            yield return string.Create(c, $"frames sent {p.FramesSent}  pending {p.Pending}  server buffer {p.BufferDepth}  clock x{p.ClockRate:0.000}  speed {p.Params.TilesPerTick * 40f:0.0} m/s{(p.Params.CanMove ? string.Empty : "  (cannot move)")}  {p.Predicted.Posture}");
+            yield return string.Create(c, $"frames sent {p.FramesSent}  pending {p.Pending}  server buffer {p.BufferDepth}  clock x{p.ClockRate:0.000}  speed {p.Params.TilesPerTick * 40f:0.0} m/s{(p.Params.CanMove ? string.Empty : Tx.cannot_move.Text)}  {p.Predicted.Posture}");
         }
         else
-            yield return "waiting for the server's state";
+            yield return Tx.waiting_for_the_servers_state.Text;
         yield return string.Create(c, $"others drawn: p99 {_session.OthersSpeed.P99:0.0} m/s  peak {_session.OthersSpeed.Max:0.0} m/s");
     }
 
@@ -1999,7 +2000,7 @@ public partial class GameScene : Node3D
         if (_statsHasOwn)
             yield return string.Create(c, $"you #{_feed.OwnEntity} at {pose.X:0.00},{pose.Y:0.00} z{pose.Z}{(_targetUnderCrosshair != 0 ? $"   crosshair: #{_targetUnderCrosshair}" : string.Empty)}");
         else
-            yield return "you: no body yet";
+            yield return Tx.you_no_body_yet.Text;
         yield return string.Create(c, $"camera {_rig.Mode}   yaw {Mathf.RadToDeg(_rig.Yaw):0}   eye {WorldScale.EyeHeight:0.##} m");
     }
 
@@ -2008,9 +2009,9 @@ public partial class GameScene : Node3D
     {
         _cameraHint.Text = _rig.Mode switch
         {
-            CameraMode.Free => "Free camera",
-            CameraMode.Orbit => "Third person",
-            _ => "First person",
+            CameraMode.Free => Tx.free_camera.Text,
+            CameraMode.Orbit => Tx.third_person.Text,
+            _ => Tx.first_person.Text,
         };
         // the owner (2026-11-01): sized with the HUD's text, and never small on a small screen
         int size = Math.Max(30, Mathf.RoundToInt(18 * (App.Instance.HudTextScale ?? 1f)));

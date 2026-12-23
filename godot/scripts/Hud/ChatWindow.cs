@@ -4,6 +4,7 @@ using Anomaly.Client.Hud.Tgui;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Client.Shared;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_ChatWindow;
 
 namespace Anomaly.Client.Hud;
 
@@ -160,7 +161,7 @@ public sealed partial class ChatWindow : Control
         _channelButton = channelButton;
         _compact = compact;
         _column.AddThemeConstantOverride("separation", compact ? (int)ChatChrome.Gap : 4);
-        _title.Text = compact ? "" : "  Chat";
+        _title.Text = compact ? "" : Tx.chat.Text;
         _header.CustomMinimumSize = new Vector2(0, compact ? ChatChrome.HeaderHeight : (float)TguiWindows.TitleBarHeight);
         foreach (Button button in _headerButtons.Values)
             button.Visible = compact;
@@ -229,11 +230,11 @@ public sealed partial class ChatWindow : Control
         _header = header;
         var options = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         options.AddThemeConstantOverride("separation", 2);
-        _title = TguiRender.Text("Chat", null, false, 14, null);
+        _title = TguiRender.Text(Tx.chat_2.Text, null, false, 14, null);
         _title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         _title.MouseFilter = MouseFilterEnum.Ignore;
         // tg's ChatPanel settings button: the current page's settings (ChatPageSettings) under the tabs; at the header's left, before the title
-        var gear = new Button { Text = "⚙", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Chat settings" };
+        var gear = new Button { Text = "⚙", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = Tx.chat_settings.Text };
         gear.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         gear.Pressed += () =>
         {
@@ -245,8 +246,8 @@ public sealed partial class ChatWindow : Control
         foreach (ChatChrome.HeaderOption option in Enum.GetValues<ChatChrome.HeaderOption>())
         {
             Button button = option == ChatChrome.HeaderOption.Emotes
-                ? OptionButton(EmotesButton, "Emote panel", () => OnAction(EmotesButton))
-                : OptionButton(MessageButton, "PDA messenger", () => OnAction(MessageButton));
+                ? OptionButton(EmotesButton, Tx.emote_panel.Text, () => OnAction(EmotesButton))
+                : OptionButton(MessageButton, Tx.pda_messenger.Text, () => OnAction(MessageButton));
             _headerButtons.Add(option, button);
             options.AddChild(button);
         }
@@ -291,7 +292,7 @@ public sealed partial class ChatWindow : Control
         _text.MetaHoverEnded += _ => _hoveredLink = null;
         _text.GuiInput += OnLogInput;
         logBox.AddChild(_text);
-        _scrollButton = MakeButton("↓ Scroll to bottom", false);
+        _scrollButton = MakeButton(Tx.scroll_to_bottom.Text, false);
         _scrollButton.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomRight);
         _scrollButton.GrowHorizontal = GrowDirection.Begin;
         _scrollButton.GrowVertical = GrowDirection.Begin;
@@ -360,7 +361,7 @@ public sealed partial class ChatWindow : Control
         _chipBg.SetCornerRadiusAll(2);
         _chipBg.ContentMarginLeft = _chipBg.ContentMarginRight = 6;
         _chipHover = (StyleBoxFlat)_chipBg.Duplicate();
-        _channel = new Button { Text = SayChannels.Say, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = "Channel: where this line goes (click for the list; ; # * first also pick one)", CustomMinimumSize = new Vector2(ChatChrome.ChipWidth, 0) };
+        _channel = new Button { Text = SayChannels.Say, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = Tx.channel_where_this_line_goes_click_for.Text, CustomMinimumSize = new Vector2(ChatChrome.ChipWidth, 0) };
         _channel.SetMeta(KeepSolid, true);
         _channel.AddThemeStyleboxOverride("normal", _chipBg);
         _channel.AddThemeStyleboxOverride("pressed", _chipBg);
@@ -421,7 +422,7 @@ public sealed partial class ChatWindow : Control
         editMenu.AboutToPopup += () =>
         {
             if (editMenu.GetItemIndex(channelsId) < 0)
-                editMenu.AddItem("Choose chat channel…", channelsId);
+                editMenu.AddItem(Tx.choose_chat_channel.Text, channelsId);
         };
         editMenu.IdPressed += id =>
         {
@@ -431,12 +432,12 @@ public sealed partial class ChatWindow : Control
                 OpenPicker();
             }
         };
-        Button mic = _mic = MakeButton("Mic", false);
+        Button mic = _mic = MakeButton(Tx.mic.Text, false);
         mic.TooltipText = SettingsHints.Mic(KeyBindings.Defaults());
         mic.ButtonDown += () => MicHeld?.Invoke(true);
         mic.ButtonUp += () => MicHeld?.Invoke(false);
         inputRow.AddChild(mic);
-        Button send = _send = MakeButton("Send", false);
+        Button send = _send = MakeButton(Tx.send.Text, false);
         send.Pressed += Send;
         inputRow.AddChild(send);
         column.AddChild(inputRow);
@@ -950,7 +951,7 @@ public sealed partial class ChatWindow : Control
         // tg's ChatTabs: the button that adds a page (addChatPage), whose settings then open
         Button add = MakeButton("+", false, transparent: true);
         add.Modulate = new Color(1, 1, 1, _rest ? 0 : 1);
-        add.TooltipText = "New tab";
+        add.TooltipText = Tx.new_tab.Text;
         add.Pressed += () =>
         {
             Changed(() => _log.AddPage());
@@ -1024,31 +1025,31 @@ public sealed partial class ChatWindow : Control
         row.AddThemeConstantOverride("h_separation", 4);
         row.AddThemeConstantOverride("v_separation", 2);
         if (!page.IsMain)
-            row.AddChild(SettingsButton("«", "Reorder tab to the left", () => _log.MovePage(-1)));
+            row.AddChild(SettingsButton("«", Tx.reorder_tab_to_the_left.Text, () => _log.MovePage(-1)));
         var name = new LineEdit { Text = page.Name, SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(100, 0) };
         name.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
         name.FocusExited += () => Rename(name.Text);
         name.TextSubmitted += Rename;
         row.AddChild(name);
         if (!page.IsMain)
-            row.AddChild(SettingsButton("»", "Reorder tab to the right", () => _log.MovePage(1)));
-        var mute = new CheckBox { Text = "Mute", ButtonPressed = page.HideUnreadCount, FocusMode = FocusModeEnum.None, TooltipText = "Disables unread counter" };
+            row.AddChild(SettingsButton("»", Tx.reorder_tab_to_the_right.Text, () => _log.MovePage(1)));
+        var mute = new CheckBox { Text = Tx.mute.Text, ButtonPressed = page.HideUnreadCount, FocusMode = FocusModeEnum.None, TooltipText = Tx.disables_unread_counter.Text };
         Compact(mute);
         mute.Toggled += on => Changed(() => _log.SetHideUnreadCount(on));
         row.AddChild(mute);
         if (!page.IsMain)
-            row.AddChild(SettingsButton("Remove", null, () => _log.RemovePage()));
-        row.AddChild(SettingsButton("Save chat log", "Export current tab history into HTML file", SaveChatLog));
+            row.AddChild(SettingsButton(Tx.remove.Text, null, () => _log.RemovePage()));
+        row.AddChild(SettingsButton(Tx.save_chat_log.Text, Tx.export_current_tab_history_into_html_fil.Text, SaveChatLog));
         _settings.AddChild(row);
 
         var fade = new HFlowContainer();
         fade.AddThemeConstantOverride("h_separation", 6);
-        fade.AddChild(TguiRender.Text("Text fades after", null, true, TguiRender.FontSize, null));
+        fade.AddChild(TguiRender.Text(Tx.text_fades_after.Text, null, true, TguiRender.FontSize, null));
         var delay = new HSlider
         {
             MinValue = PlayOptions.MinChatFadeDelay, MaxValue = PlayOptions.MaxChatFadeDelay, Step = 5, Value = FadeDelay, FocusMode = FocusModeEnum.None,
             CustomMinimumSize = new Vector2(110, 0), SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            TooltipText = "How long a line stays on screen while the chat is not in use (all tabs)",
+            TooltipText = Tx.how_long_a_line_stays_on_screen.Text,
         };
         StyleBoxFlat track = TguiRender.Flat(new Color(1, 1, 1, 0.3f), 2); // the theme's is lost on the see-through backing
         track.ContentMarginTop = track.ContentMarginBottom = 2;
@@ -1080,8 +1081,8 @@ public sealed partial class ChatWindow : Control
             }
             _settings.AddChild(flow);
         }
-        Types("Messages to display", admin: false);
-        Types("Admin stuff", admin: true);
+        Types(Tx.messages_to_display.Text, admin: false);
+        Types(Tx.admin_stuff.Text, admin: true);
     }
 
     // the settings' check boxes at the tabs' text size, without the theme's padding
@@ -1259,7 +1260,7 @@ public sealed partial class ChatWindow : Control
     private void OpenRadioMenu(Control under)
     {
         _radioMenu.Clear();
-        _radioMenu.AddItem("Common", 0);
+        _radioMenu.AddItem(Tx.common.Text, 0);
         _radioMenuPrefixes = _input.RadioPrefixes;
         for (int i = 0; i < _radioMenuPrefixes.Count; i++)
         {

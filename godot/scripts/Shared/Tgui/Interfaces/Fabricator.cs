@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Fabricator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -44,7 +45,7 @@ public static class Fabricator
                 Key = "onHoldText",
                 FontSize = "2em",
                 TextAlign = "center",
-                Text = "Mineral access is on hold, please contact the quartermaster.",
+                Text = Tx.mineral_access_is_on_hold_please_contact.Text,
             })
             : null;
 
@@ -84,7 +85,7 @@ public static class Fabricator
         {
             Key = "max",
             Width = 6.0,
-            Tooltip = "[Max: " + TguiFormat.JsNumber(maxMult) + "]",
+            Tooltip = Loc.T(Tx.max, TguiFormat.JsNumber(maxMult)),
             OnCommit = value => c.Act("build", ("design_path", path), ("amount", value)),
         };
     }

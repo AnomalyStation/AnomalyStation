@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Gps;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -53,51 +54,51 @@ public static class Gps
         var control = new UiNode(UiKind.Section)
         {
             Key = "control",
-            Title = "Control",
+            Title = Tx.control.Text,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "power",
                 Icon = "power-off",
                 Selected = power,
-                Text = power ? "On" : "Off",
+                Text = power ? Tx.on.Text : Tx.off.Text,
                 OnClick = () => c.Act("power"),
             },
         }.With(new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Key = "tag", Label = "Tag" }.With(new UiNode(UiKind.Button)
+            new UiNode(UiKind.LabeledItem) { Key = "tag", Label = Tx.tag.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "rename",
                 Icon = "pencil-alt",
                 Text = tag,
                 OnClick = () => c.Act("rename"),
             }),
-            new UiNode(UiKind.LabeledItem) { Key = "mode", Label = "Scan Mode" }.With(new UiNode(UiKind.Button)
+            new UiNode(UiKind.LabeledItem) { Key = "mode", Label = Tx.scan_mode.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "updating",
                 Icon = updating ? "unlock" : "lock",
                 Color = !updating ? "bad" : null,
-                Text = updating ? "AUTO" : "MANUAL",
+                Text = updating ? Tx.auto.Text : Tx.manual.Text,
                 OnClick = () => c.Act("updating"),
             }),
-            new UiNode(UiKind.LabeledItem) { Key = "range", Label = "Range" }.With(new UiNode(UiKind.Button)
+            new UiNode(UiKind.LabeledItem) { Key = "range", Label = Tx.range.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "globalmode",
                 Icon = "sync",
                 Selected = !globalmode,
-                Text = globalmode ? "MAXIMUM" : "LOCAL",
+                Text = globalmode ? Tx.maximum.Text : Tx.local.Text,
                 OnClick = () => c.Act("globalmode"),
             })));
 
         var content = new UiNode(UiKind.Fragment).With(control);
         if (power)
         {
-            content.With(new UiNode(UiKind.Section) { Key = "location", Title = "Current Location" }.With(
+            content.With(new UiNode(UiKind.Section) { Key = "location", Title = Tx.current_location.Text }.With(
                 new UiNode(UiKind.Box) { Key = "where", FontSize = "18px", Text = currentArea + " (" + currentCoords + ")" }));
 
             var table = new UiNode(UiKind.Table) { Key = "signals" }.With(
                 new UiNode(UiKind.TableRow) { Key = "head", Bold = true }.With(
-                    new UiNode(UiKind.TableCell) { Key = "name", Text = "Name" },
-                    new UiNode(UiKind.TableCell) { Key = "dir", Text = "Direction" },
-                    new UiNode(UiKind.TableCell) { Key = "coords", Text = "Coordinates" }));
+                    new UiNode(UiKind.TableCell) { Key = "name", Text = Tx.name.Text },
+                    new UiNode(UiKind.TableCell) { Key = "dir", Text = Tx.direction.Text },
+                    new UiNode(UiKind.TableCell) { Key = "coords", Text = Tx.coordinates.Text }));
             foreach (Signal signal in signals.Where(searchByName))
             {
                 var direction = new UiNode(UiKind.TableCell)
@@ -118,11 +119,11 @@ public static class Gps
             content.With(new UiNode(UiKind.Section)
             {
                 Key = "detected",
-                Title = "Detected Signals",
+                Title = Tx.detected_signals.Text,
                 Buttons = new UiNode(UiKind.Input)
                 {
                     Key = "search",
-                    Tooltip = "Search by name...",
+                    Tooltip = Tx.search_by_name.Text,
                     Width = "200px",
                     TextValue = searchName,
                     OnInput = value => c.SetState("searchName", value),
@@ -131,6 +132,6 @@ public static class Gps
         }
 
         // <Window title="Global Positioning System" width={470} height={700}><Window.Content scrollable>
-        return c.Window(470, 700, "Global Positioning System", content);
+        return c.Window(470, 700, Tx.global_positioning_system.Text, content);
     }
 }

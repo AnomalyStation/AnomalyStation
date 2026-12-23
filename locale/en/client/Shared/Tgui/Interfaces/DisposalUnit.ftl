@@ -1,0 +1,12 @@
+ready = Ready
+power-disabled = Power Disabled
+pressurizing = Pressurizing
+off = Off
+state = State
+pressure = Pressure
+handle = Handle
+disengage = Disengage
+engage = Engage
+eject = Eject
+eject-contents = Eject Contents
+power = Power

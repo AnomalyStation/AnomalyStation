@@ -1,0 +1,20 @@
+# machine draft
+no-citations-issued = Штрафы не выписаны.
+# machine draft
+citations = Штрафы
+# machine draft
+refresh = Обновить
+# machine draft
+details = Подробности
+# machine draft
+author = Автор
+# machine draft
+time = Время
+# machine draft
+fine = Штраф
+# machine draft
+paid = Оплачено
+# machine draft
+pay = Зарплата
+# machine draft
+print = Печать

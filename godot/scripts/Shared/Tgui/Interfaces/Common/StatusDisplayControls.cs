@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Common_StatusDisplayControls;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces.Common;
 
@@ -27,15 +28,15 @@ public static class StatusDisplayControls
 
         return new UiNode(UiKind.Fragment).With(
             new UiNode(UiKind.Section) { Key = "states" }.With(
-                Picture("off", "toggle-off", "Off", "blank", "bad"),
-                Picture("shuttle", "space-shuttle", "Shuttle ETA / Off", "shuttle")),
-            new UiNode(UiKind.Section) { Key = "graphics", Title = "Graphics" }.With(
-                Picture("default", "flag", "Logo", "default"),
-                Picture("currentalert", "exclamation", "Security Alert Level", "currentalert"),
-                Picture("lockdown", "exclamation-triangle", "Lockdown", "lockdown"),
-                Picture("biohazard", "biohazard", "Biohazard", "biohazard"),
-                Picture("radiation", "radiation", "Radiation", "radiation")),
-            new UiNode(UiKind.Section) { Key = "message", Title = "Message" }.With(
+                Picture("off", "toggle-off", Tx.off.Text, "blank", "bad"),
+                Picture("shuttle", "space-shuttle", Tx.shuttle_eta_off.Text, "shuttle")),
+            new UiNode(UiKind.Section) { Key = "graphics", Title = Tx.graphics.Text }.With(
+                Picture("default", "flag", Tx.logo.Text, "default"),
+                Picture("currentalert", "exclamation", Tx.security_alert_level.Text, "currentalert"),
+                Picture("lockdown", "exclamation-triangle", Tx.lockdown.Text, "lockdown"),
+                Picture("biohazard", "biohazard", Tx.biohazard.Text, "biohazard"),
+                Picture("radiation", "radiation", Tx.radiation.Text, "radiation")),
+            new UiNode(UiKind.Section) { Key = "message", Title = Tx.message.Text }.With(
                 new UiNode(UiKind.Stack) { Vertical = true, Align = "stretch" }.With(
                     new UiNode(UiKind.StackItem) { Key = "upper" }.With(new UiNode(UiKind.Input)
                     {
@@ -57,7 +58,7 @@ public static class StatusDisplayControls
                     {
                         Key = "sendStatus",
                         Icon = "comment-o",
-                        Text = "Send",
+                        Text = Tx.send.Text,
                         OnClick = () => c.Act("setStatusMessage",
                             ("upperText", c.UseState("statusUpperText", "")), ("lowerText", c.UseState("statusLowerText", ""))),
                     }))));

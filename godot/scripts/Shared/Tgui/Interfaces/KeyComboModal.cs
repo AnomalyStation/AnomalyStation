@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_KeyComboModal;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -14,9 +15,9 @@ public static class KeyComboModal
     // tg: :26  KEY_CODE_TO_BYOND, keyed here by Godot's key names; the other keys tg sends as event.key upper-cased (letters, digits, F1...)
     private static readonly Dictionary<string, string> GodotToByond = new()
     {
-        ["Delete"] = "Delete", ["Down"] = "South", ["End"] = "Southwest", ["Home"] = "Northwest", ["Insert"] = "Insert", ["Left"] = "West",
-        ["Pagedown"] = "Southeast", ["Pageup"] = "Northeast", ["Right"] = "East", ["Space"] = "Space", ["Up"] = "North",
-        ["Enter"] = "Return", ["Backspace"] = "Back", ["Tab"] = "Tab",
+        ["Delete"] = Tx.delete.Text, ["Down"] = Tx.south.Text, ["End"] = Tx.southwest.Text, ["Home"] = Tx.northwest.Text, ["Insert"] = Tx.insert.Text, ["Left"] = Tx.west.Text,
+        ["Pagedown"] = Tx.southeast.Text, ["Pageup"] = Tx.northeast.Text, ["Right"] = Tx.east.Text, ["Space"] = Tx.space.Text, ["Up"] = Tx.north.Text,
+        ["Enter"] = Tx.@return.Text, ["Backspace"] = Tx.back.Text, ["Tab"] = Tx.tab.Text,
         ["Minus"] = "-", ["Equal"] = "=", ["Bracketleft"] = "[", ["Bracketright"] = "]", ["Semicolon"] = ";", ["Apostrophe"] = "'",
         ["Comma"] = ",", ["Period"] = ".", ["Slash"] = "/", ["Backslash"] = "\\", ["Quoteleft"] = "`",
     };
@@ -38,14 +39,14 @@ public static class KeyComboModal
             key = godotKey.Substring(3);
         else if (godotKey.Length == 3 && godotKey.StartsWith("Kp") && char.IsDigit(godotKey[2]))
         {
-            numpad = "Numpad";
+            numpad = Tx.numpad.Text;
             key = godotKey.Substring(2);
         }
         else if (godotKey.Length is 2 or 3 && godotKey[0] == 'F' && int.TryParse(godotKey.Substring(1), out int f) && f is >= 1 and <= 24)
             key = godotKey;
         else if (!GodotToByond.TryGetValue(godotKey, out key))
             return null;
-        string text = (alt ? "Alt" : "") + (ctrl ? "Ctrl" : "") + (shift ? "Shift" : "") + numpad + key;
+        string text = (alt ? Tx.alt.Text : "") + (ctrl ? Tx.ctrl.Text : "") + (shift ? Tx.shift.Text : "") + numpad + key;
         return KeybindingNames.IsValidKeyCombo(text) ? text : null;
     }
 
@@ -97,7 +98,7 @@ public static class KeyComboModal
                             c.SetState("input", init_value);
                             c.SetState("binding", true);
                         },
-                        Text = binding ? "Awaiting input..." : input,
+                        Text = binding ? Tx.awaiting_input.Text : input,
                     }),
                     new UiNode(UiKind.StackItem).With(
                         InputButtons.Render(c, () => c.UseState("input", init_value))))));

@@ -1,0 +1,15 @@
+status = Status
+power-output = Power output
+of = { $a1 } of { $a2 } ({ $a3 }%)
+solar-panels = Solar panels
+solar-tracker = Solar tracker
+ok = OK
+n-a = N/A
+controls = Controls
+scan-for-new-hardware = Scan for new hardware
+tracking = Tracking
+off = Off
+timed = Timed
+auto = Auto
+azimuth = Azimuth
+auto-2 = { $a1 } ° (auto)

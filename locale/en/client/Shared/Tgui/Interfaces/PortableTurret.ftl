@@ -1,0 +1,14 @@
+swipe-an-id-card-to-this-interface = Swipe an ID card to { $a1 } this interface.
+status = Status
+remotely-controlled = Remotely Controlled
+manual-control = Manual Control
+on = On
+off = Off
+target-settings = Target Settings
+ignore-command = Ignore Command
+non-security-and-non-command = Non-Security and Non-Command
+unauthorized-weapons = Unauthorized Weapons
+unidentified-life-signs = Unidentified Life Signs
+non-mindshielded = Non-Mindshielded
+wanted-criminals = Wanted Criminals
+cyborgs = Cyborgs

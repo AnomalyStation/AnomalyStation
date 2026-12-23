@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MinigamesMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,9 +21,9 @@ public static class MinigamesMenu
             TextAlign = "center",
             OnClick = () => c.Act(action),
         });
-        return c.Window(530, 320, "Minigames Menu", new UiNode(UiKind.Section) { Key = "games", Title = "Select Minigame", TextAlign = "center", Fill = true }.With(
-            new UiNode(UiKind.Stack) { Key = "row1" }.With(Game("ctf", "CTF"), Game("mafia", "Mafia")),
+        return c.Window(530, 320, Tx.minigames_menu.Text, new UiNode(UiKind.Section) { Key = "games", Title = Tx.select_minigame.Text, TextAlign = "center", Fill = true }.With(
+            new UiNode(UiKind.Stack) { Key = "row1" }.With(Game("ctf", Tx.ctf.Text), Game("mafia", Tx.mafia.Text)),
             new UiNode(UiKind.Divider) { Key = "divider" },
-            new UiNode(UiKind.Stack) { Key = "row2" }.With(Game("basketball", "Basketball"), Game("deathmatch", "Deathmatch"))));
+            new UiNode(UiKind.Stack) { Key = "row2" }.With(Game("basketball", Tx.basketball.Text), Game("deathmatch", Tx.deathmatch.Text))));
     }
 }

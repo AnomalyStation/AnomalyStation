@@ -1,0 +1,9 @@
+stat-panel = Stat Panel
+tgs-stat-panel-the-status-the-verbs = tg's stat panel: the status, the verbs and the admin tabs
+edit-actions = Edit actions
+arrange-your-action-buttons-and-their-ke = Arrange your action buttons and their keys
+wipe-and-update-all-verbs = Wipe and Update All Verbs
+verb-tabs = Verb Tabs:
+verbs = Verbs:
+interviews = Interviews
+open-interview-manager-panel = Open Interview Manager Panel

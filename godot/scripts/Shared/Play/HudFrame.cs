@@ -1,4 +1,5 @@
 using System.Linq;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_HudFrame;
 
 namespace Anomaly.Client.Shared;
 
@@ -1066,11 +1067,11 @@ public static class HudFrame
         // DV1098: hidden Chat is a zero-height insertion point at the end of the stack.
         if (candidate == null || candidate.Chat.Top > candidate.Bar.Bottom
             || module == HudModule.Map && (candidate.PaneShowing != HudModule.Map || candidate.Minimap.Width <= 0f || candidate.Minimap.Height <= 0f))
-            return $"No room to dock the {Title(module).ToLowerInvariant()}. Float another piece first.";
+            return Loc.T(Tx.no_room_to_dock_the_float_another, Title(module).ToLowerInvariant());
         if (showChat && candidate.Chat.Top > candidate.Bar.Bottom - candidate.Bar.Height / 2f)
-            return $"No room to dock the {Title(module).ToLowerInvariant()}: the chat would be under half the bar. Float another piece first.";
+            return Loc.T(Tx.no_room_to_dock_the_the_chat, Title(module).ToLowerInvariant());
         if (module != HudModule.Map && candidate.MapCut > defaultCut + 0.5f)
-            return $"No room to dock the {Title(module).ToLowerInvariant()} without shrinking the map. Float another piece first.";
+            return Loc.T(Tx.no_room_to_dock_the_without_shrinking, Title(module).ToLowerInvariant());
         return null;
     }
 

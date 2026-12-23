@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ShuttleManipulator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,9 +19,9 @@ public static class ShuttleManipulator
 
         UiNode TabButton(int index, string text) => new UiNode(UiKind.Tab) { Key = "tab" + index, Text = text, Selected = tab == index, OnClick = () => c.SetState("tab", index) };
 
-        return c.Window(800, 600, "Shuttle Manipulator",
+        return c.Window(800, 600, Tx.shuttle_manipulator.Text,
             new UiNode(UiKind.Box) { Key = "content", Scrollable = true, Fill = true }.With(
-                new UiNode(UiKind.Tabs) { Key = "tabs" }.With(TabButton(1, "Status"), TabButton(2, "Templates"), TabButton(3, "Modification")),
+                new UiNode(UiKind.Tabs) { Key = "tabs" }.With(TabButton(1, Tx.status.Text), TabButton(2, Tx.templates.Text), TabButton(3, Tx.modification.Text)),
                 tab == 1 ? Status(c) : tab == 2 ? Templates(c) : Modification(c)));
     }
 
@@ -40,14 +41,14 @@ public static class ShuttleManipulator
                 mode.Add(new UiNode(UiKind.Box) { Text = "(" + shuttle.Str("timeleft") + ")" });
                 mode.Add(new UiNode(UiKind.Button)
                 {
-                    Key = "fast_travel:" + id, Text = "Fast Travel", Disabled = !shuttle.Truthy("can_fast_travel"),
+                    Key = "fast_travel:" + id, Text = Tx.fast_travel.Text, Disabled = !shuttle.Truthy("can_fast_travel"),
                     OnClick = () => c.Act("fast_travel", ("id", UiValue.Of(id))),
                 });
             }
 
             rows.Add(new UiNode(UiKind.TableRow) { Key = "shuttle:" + id }.With(
-                Cell(new UiNode(UiKind.Button) { Key = "jump:" + id, Text = "JMP", OnClick = () => c.Act("jump_to", ("type", UiValue.Of("mobile")), ("id", UiValue.Of(id))) }),
-                Cell(new UiNode(UiKind.Button) { Key = "fly:" + id, Text = "Fly", Disabled = !shuttle.Truthy("can_fly"), OnClick = () => c.Act("fly", ("id", UiValue.Of(id))) }),
+                Cell(new UiNode(UiKind.Button) { Key = "jump:" + id, Text = Tx.jmp.Text, OnClick = () => c.Act("jump_to", ("type", UiValue.Of("mobile")), ("id", UiValue.Of(id))) }),
+                Cell(new UiNode(UiKind.Button) { Key = "fly:" + id, Text = Tx.fly.Text, Disabled = !shuttle.Truthy("can_fly"), OnClick = () => c.Act("fly", ("id", UiValue.Of(id))) }),
                 Text(shuttle.Str("name")),
                 Text(id),
                 Text(shuttle.Str("status")),
@@ -59,8 +60,8 @@ public static class ShuttleManipulator
     // the template's description and admin notes, when it has them
     private static UiNode Notes(UiValue template, string key) => template.Truthy("description") || template.Truthy("admin_notes")
         ? new UiNode(UiKind.LabeledList) { Key = key }.With(
-            template.Truthy("description") ? new UiNode(UiKind.LabeledItem) { Label = "Description" }.With(new UiNode(UiKind.Box) { Text = template.Str("description") }) : null,
-            template.Truthy("admin_notes") ? new UiNode(UiKind.LabeledItem) { Label = "Admin Notes" }.With(new UiNode(UiKind.Box) { Text = template.Str("admin_notes") }) : null)
+            template.Truthy("description") ? new UiNode(UiKind.LabeledItem) { Label = Tx.description.Text }.With(new UiNode(UiKind.Box) { Text = template.Str("description") }) : null,
+            template.Truthy("admin_notes") ? new UiNode(UiKind.LabeledItem) { Label = Tx.admin_notes.Text }.With(new UiNode(UiKind.Box) { Text = template.Str("admin_notes") }) : null)
         : null;
 
     // tg: ShuttleManipulator.jsx:104
@@ -90,7 +91,7 @@ public static class ShuttleManipulator
                 Title = template.Str("name"),
                 Buttons = new UiNode(UiKind.Button)
                 {
-                    Key = "select:" + id, Text = isSelected ? "Selected" : "Select", Selected = isSelected,
+                    Key = "select:" + id, Text = isSelected ? Tx.selected.Text : Tx.select.Text, Selected = isSelected,
                     OnClick = () => c.Act("select_template", ("shuttle_id", UiValue.Of(id))),
                 },
             }.With(Notes(template, "notes:" + id)));
@@ -109,29 +110,29 @@ public static class ShuttleManipulator
         UiValue existing = c.Data.Get("existing_shuttle");
         bool hasSelected = selected != null && selected.Truthy("shuttle_id");
         if (!hasSelected)
-            return new UiNode(UiKind.Section) { Key = "modification" }.With(new UiNode(UiKind.Box) { Text = "No shuttle selected" });
+            return new UiNode(UiKind.Section) { Key = "modification" }.With(new UiNode(UiKind.Box) { Text = Tx.no_shuttle_selected.Text });
 
         string id = selected.Str("shuttle_id");
         UiNode existingSection;
         if (existing != null && existing.Truthy("id"))
         {
             string existingId = existing.Str("id");
-            existingSection = new UiNode(UiKind.Section) { Key = "existing", Title = "Existing Shuttle: " + existing.Str("name") }.With(
+            existingSection = new UiNode(UiKind.Section) { Key = "existing", Title = Loc.T(Tx.existing_shuttle, existing.Str("name")) }.With(
                 new UiNode(UiKind.LabeledList).With(new UiNode(UiKind.LabeledItem)
                 {
-                    Label = "Status",
-                    Buttons = new UiNode(UiKind.Button) { Key = "jump_existing", Text = "Jump To", OnClick = () => c.Act("jump_to", ("type", UiValue.Of("mobile")), ("id", UiValue.Of(existingId))) },
+                    Label = Tx.status.Text,
+                    Buttons = new UiNode(UiKind.Button) { Key = "jump_existing", Text = Tx.jump_to.Text, OnClick = () => c.Act("jump_to", ("type", UiValue.Of("mobile")), ("id", UiValue.Of(existingId))) },
                 }.With(new UiNode(UiKind.Box) { Text = existing.Str("status") + (existing.Truthy("timer") ? "(" + existing.Str("timeleft") + ")" : "") })));
         }
         else
-            existingSection = new UiNode(UiKind.Section) { Key = "existing", Title = "Existing Shuttle: None" };
+            existingSection = new UiNode(UiKind.Section) { Key = "existing", Title = Tx.existing_shuttle_none.Text };
 
         return new UiNode(UiKind.Section) { Key = "modification" }.With(
             new UiNode(UiKind.Section) { Key = "selected", Title = selected.Str("name") }.With(Notes(selected, "selected-notes")),
             existingSection,
-            new UiNode(UiKind.Section) { Key = "status", Title = "Status" }.With(
-                new UiNode(UiKind.Button) { Key = "load", Text = "Load", Color = "good", OnClick = () => c.Act("load", ("shuttle_id", UiValue.Of(id))) },
-                new UiNode(UiKind.Button) { Key = "preview", Text = "Preview", OnClick = () => c.Act("preview", ("shuttle_id", UiValue.Of(id))) },
-                new UiNode(UiKind.Button) { Key = "replace", Text = "Replace", Color = "bad", OnClick = () => c.Act("replace", ("shuttle_id", UiValue.Of(id))) }));
+            new UiNode(UiKind.Section) { Key = "status", Title = Tx.status.Text }.With(
+                new UiNode(UiKind.Button) { Key = "load", Text = Tx.load.Text, Color = "good", OnClick = () => c.Act("load", ("shuttle_id", UiValue.Of(id))) },
+                new UiNode(UiKind.Button) { Key = "preview", Text = Tx.preview.Text, OnClick = () => c.Act("preview", ("shuttle_id", UiValue.Of(id))) },
+                new UiNode(UiKind.Button) { Key = "replace", Text = Tx.replace.Text, Color = "bad", OnClick = () => c.Act("replace", ("shuttle_id", UiValue.Of(id))) }));
     }
 }

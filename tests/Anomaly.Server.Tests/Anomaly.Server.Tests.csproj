@@ -8,6 +8,8 @@
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <!-- the client's Shared code below is built as Anomaly Editor's (its editor arguments and its editor; map-editor.md 5.13) -->
     <DefineConstants>$(DefineConstants);ANOMALY_EDITOR</DefineConstants>
+    <!-- and its text keys are made as the client's are (godot/Anomaly.Client.csproj) -->
+    <AnomalyTextKeysNamespace>Anomaly.Client.Texts</AnomalyTextKeysNamespace>
   </PropertyGroup>
   <!--
     The tests of M1's new logic (lead plan): protocol and codec (P2), transports (P2), the server host (P3), replication
@@ -60,5 +62,10 @@
   <ItemGroup>
     <EmbeddedResource Include="../../godot/assets/ui/graphite-ember/screen_graphite_ember.png;../../godot/assets/ui/graphite-ember/screen_graphite_ember.json"
                       LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="AnomalyTextKeysNamespace" />
+    <AdditionalFiles Include="..\..\locale\en\client\**\*.ftl" />
+    <EmbeddedResource Include="..\..\locale\en\client\**\*.ftl" WithCulture="false" LogicalName="locale/en/client/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

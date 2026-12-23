@@ -1,0 +1,11 @@
+disconnect = Disconnect
+connect = Connect
+connectivity-to-this-web-is-maintained-b = Connectivity to this web is maintained by the following servers...
+no-experiments-found-on-this-web = No experiments found on this web
+this-device-is-configured-to-attempt-to = This device is configured to attempt to perform all available experiments, so no further configuration is necessary.
+select-one-of-the-following-experiments = Select one of the following experiments...
+servers = Servers
+please-select-a-techweb-to-connect-to = Please select a techweb to connect to...
+found-no-servers-connected-to-a-techweb = Found no servers connected to a techweb!
+experiments = Experiments
+perform-experiment = Perform Experiment

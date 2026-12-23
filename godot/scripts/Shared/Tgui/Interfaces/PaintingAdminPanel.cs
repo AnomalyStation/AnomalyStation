@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_PaintingAdminPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -41,37 +42,37 @@ public static class PaintingAdminPanel
                 new UiNode(UiKind.LabeledItem) { Key = "item:title", Label = "title" }.With(
                     new UiNode(UiKind.Box) { Key = "title", Text = WebUtility.HtmlDecode(chosen.Str("title")) },
                     new UiNode(UiKind.Button) { Key = "rename", Icon = "edit", OnClick = () => c.Act("rename", ("ref", r)) }),
-                Item("creator ckey", chosen.Str("creator_ckey")),
-                new UiNode(UiKind.LabeledItem) { Key = "item:creator name", Label = "creator name" }.With(
+                Item(Tx.creator_ckey.Text, chosen.Str("creator_ckey")),
+                new UiNode(UiKind.LabeledItem) { Key = "item:creator name", Label = Tx.creator_name.Text }.With(
                     new UiNode(UiKind.Box) { Key = "creator", Text = chosen.Str("creator_name") },
                     new UiNode(UiKind.Button) { Key = "rename-author", Icon = "edit", OnClick = () => c.Act("rename_author", ("ref", r)) }),
-                Item("creation date", chosen.Str("creation_date")),
-                Item("creation round id", chosen.Str("creation_round_id")),
+                Item(Tx.creation_date.Text, chosen.Str("creation_date")),
+                Item(Tx.creation_round_id.Text, chosen.Str("creation_round_id")),
                 Item("medium", chosen.Str("medium")),
                 tags,
-                Item("patron ckey", chosen.Str("patron_ckey")),
-                Item("patron name", chosen.Str("patron_name")),
-                Item("credit value", chosen.Str("credit_value")),
+                Item(Tx.patron_ckey.Text, chosen.Str("patron_ckey")),
+                Item(Tx.patron_name.Text, chosen.Str("patron_name")),
+                Item(Tx.credit_value.Text, chosen.Str("credit_value")),
                 Item("width", chosen.Str("width")),
                 Item("height", chosen.Str("height")));
 
-            return c.Window(800, 600, "Painting Admin Panel", new UiNode(UiKind.Section)
+            return c.Window(800, 600, Tx.painting_admin_panel.Text, new UiNode(UiKind.Section)
             {
-                Key = "painting", Title = "Painting Information",
-                Buttons = new UiNode(UiKind.Button) { Key = "close", Text = "Close", OnClick = () => c.SetState("chosenPaintingRef", "") },
+                Key = "painting", Title = Tx.painting_information.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "close", Text = Tx.close.Text, OnClick = () => c.SetState("chosenPaintingRef", "") },
             }.With(
                 Picture("picture", chosen, 96),
                 list,
-                new UiNode(UiKind.Section) { Key = "actions", Title = "Actions" }.With(
-                    c.ButtonConfirm("delete", new UiNode(UiKind.Button) { Key = "delete", Text = "Delete", OnClick = () => { c.SetState("chosenPaintingRef", ""); c.Act("delete", ("ref", r)); } }),
-                    new UiNode(UiKind.Button) { Key = "dumpit", Text = "Reset Patronage", OnClick = () => c.Act("dumpit", ("ref", r)) })));
+                new UiNode(UiKind.Section) { Key = "actions", Title = Tx.actions.Text }.With(
+                    c.ButtonConfirm("delete", new UiNode(UiKind.Button) { Key = "delete", Text = Tx.delete.Text, OnClick = () => { c.SetState("chosenPaintingRef", ""); c.Act("delete", ("ref", r)); } }),
+                    new UiNode(UiKind.Button) { Key = "dumpit", Text = Tx.reset_patronage.Text, OnClick = () => c.Act("dumpit", ("ref", r)) })));
         }
 
         UiNode table = new UiNode(UiKind.Table) { Key = "paintings" }.With(new UiNode(UiKind.TableRow) { Key = "header" }.With(
-            new UiNode(UiKind.TableCell) { Key = "h-title", Color = "label", Text = "Title" },
-            new UiNode(UiKind.TableCell) { Key = "h-author", Color = "label", Text = "Author" },
-            new UiNode(UiKind.TableCell) { Key = "h-preview", Color = "label", Text = "Preview" },
-            new UiNode(UiKind.TableCell) { Key = "h-actions", Color = "label", Text = "Actions" }));
+            new UiNode(UiKind.TableCell) { Key = "h-title", Color = "label", Text = Tx.title.Text },
+            new UiNode(UiKind.TableCell) { Key = "h-author", Color = "label", Text = Tx.author.Text },
+            new UiNode(UiKind.TableCell) { Key = "h-preview", Color = "label", Text = Tx.preview.Text },
+            new UiNode(UiKind.TableCell) { Key = "h-actions", Color = "label", Text = Tx.actions.Text }));
         foreach (UiValue painting in paintings)
         {
             string r = painting.Str("ref");
@@ -79,8 +80,8 @@ public static class PaintingAdminPanel
                 new UiNode(UiKind.TableCell) { Key = "title:" + r, Text = WebUtility.HtmlDecode(painting.Str("title")) },
                 new UiNode(UiKind.TableCell) { Key = "author:" + r, Text = painting.Str("creator_ckey") },
                 new UiNode(UiKind.TableCell) { Key = "preview:" + r }.With(Picture("picture:" + r, painting, 36)),
-                new UiNode(UiKind.TableCell) { Key = "edit:" + r }.With(new UiNode(UiKind.Button) { Key = "edit-button:" + r, Text = "Edit", OnClick = () => c.SetState("chosenPaintingRef", r) })));
+                new UiNode(UiKind.TableCell) { Key = "edit:" + r }.With(new UiNode(UiKind.Button) { Key = "edit-button:" + r, Text = Tx.edit.Text, OnClick = () => c.SetState("chosenPaintingRef", r) })));
         }
-        return c.Window(800, 600, "Painting Admin Panel", table);
+        return c.Window(800, 600, Tx.painting_admin_panel.Text, table);
     }
 }

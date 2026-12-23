@@ -1,3 +1,5 @@
+using Tx = Anomaly.Client.Texts.client_Shared_Play_SettingsLayout;
+
 namespace Anomaly.Client.Shared;
 
 /// <summary>The Settings pages share space with their preview only when both can be read.</summary>
@@ -57,11 +59,11 @@ public readonly record struct SettingsLayout(int PageWidth, bool ShowPage, bool 
 
     public static IReadOnlyList<HighlightSwitch> HighlightSwitches { get; } = new HighlightSwitch[]
     {
-        new("Enabled", "Use this highlight rule.", s => s.Enabled, (s, v) => s.Enabled = v),
-        new("Whole message", "Highlight the whole message on a match.", s => s.WholeMessage, (s, v) => s.WholeMessage = v),
-        new("Exact", "Match whole words only. Punctuation is unsupported. Regular expressions override this option.", s => s.MatchWord, (s, v) => s.MatchWord = v),
-        new("Case", "Match upper and lower case exactly.", s => s.MatchCase, (s, v) => s.MatchCase = v),
-        new("Sound", "Play a sound on a match.", s => s.PlaySound, (s, v) => s.PlaySound = v),
+        new(Tx.enabled.Text, Tx.use_this_highlight_rule.Text, s => s.Enabled, (s, v) => s.Enabled = v),
+        new(Tx.whole_message.Text, Tx.highlight_the_whole_message_on_a_match.Text, s => s.WholeMessage, (s, v) => s.WholeMessage = v),
+        new(Tx.exact.Text, Tx.match_whole_words_only_punctuation_is_un.Text, s => s.MatchWord, (s, v) => s.MatchWord = v),
+        new(Tx.@case.Text, Tx.match_upper_and_lower_case_exactly.Text, s => s.MatchCase, (s, v) => s.MatchCase = v),
+        new(Tx.sound.Text, Tx.play_a_sound_on_a_match.Text, s => s.PlaySound, (s, v) => s.PlaySound = v),
     };
 
     // Let the flow container wrap measured, translated labels. Beyond this height only the tabs scroll.

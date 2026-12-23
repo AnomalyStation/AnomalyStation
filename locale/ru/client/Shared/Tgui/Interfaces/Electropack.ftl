@@ -1,0 +1,12 @@
+# machine draft
+power = Питание
+# machine draft
+on = Вкл.
+# machine draft
+off = Выкл.
+# machine draft
+frequency = Частота
+# machine draft
+reset = Сброс
+# machine draft
+code = Код

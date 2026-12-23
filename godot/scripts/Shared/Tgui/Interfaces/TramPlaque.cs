@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TramPlaque;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,14 +25,14 @@ public static class TramPlaque
                 tram.Str("serialNumber"), tram.Str("mfgDate"), TguiFormat.JsNumber(tram.Num("distanceTravelled") / 1000) + " km", TguiFormat.JsNumber(tram.Num("tramCollisions")))));
 
         c.WindowTheme = "dark";
-        return c.Window(600, 360, "Tram Information Plaque",
-            new UiNode(UiKind.NoticeBox) { Key = "maker", Color = "info", Text = "SkyyTram Mk VI by Nakamura Engineering" },
-            new UiNode(UiKind.Section) { Key = "current", Title = Join(t => t.Str("serialNumber")) + " - Constructed " + Join(t => t.Str("mfgDate")) }.With(
+        return c.Window(600, 360, Tx.tram_information_plaque.Text,
+            new UiNode(UiKind.NoticeBox) { Key = "maker", Color = "info", Text = Tx.skyytram_mk_vi_by_nakamura_engineering.Text },
+            new UiNode(UiKind.Section) { Key = "current", Title = Loc.T(Tx.constructed, Join(t => t.Str("serialNumber")), Join(t => t.Str("mfgDate"))) }.With(
                 new UiNode(UiKind.LabeledList) { Key = "list" }.With(
-                    new UiNode(UiKind.LabeledItem) { Key = "distance", Label = "Distance Travelled", Text = Join(t => TguiFormat.JsNumber(t.Num("distanceTravelled") / 1000)) + " km" },
-                    new UiNode(UiKind.LabeledItem) { Key = "collisions", Label = "Collisions", Text = Join(t => TguiFormat.JsNumber(t.Num("tramCollisions"))) })),
-            new UiNode(UiKind.Section) { Key = "history", Title = "Tram History" }.With(
-                Row("Serial", "Constructed", "Distance", "Collisions", bold: true),
+                    new UiNode(UiKind.LabeledItem) { Key = "distance", Label = Tx.distance_travelled.Text, Text = Loc.T(Tx.km, Join(t => TguiFormat.JsNumber(t.Num("distanceTravelled") / 1000))) },
+                    new UiNode(UiKind.LabeledItem) { Key = "collisions", Label = Tx.collisions.Text, Text = Join(t => TguiFormat.JsNumber(t.Num("tramCollisions"))) })),
+            new UiNode(UiKind.Section) { Key = "history", Title = Tx.tram_history.Text }.With(
+                Row(Tx.serial.Text, Tx.constructed_2.Text, Tx.distance.Text, Tx.collisions.Text, bold: true),
                 history));
     }
 

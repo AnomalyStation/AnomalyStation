@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CTFPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,12 +26,12 @@ public static class CTFPanel
                 double score = team.Num("score");
                 string refs = team.Str("refs");
                 row.With(new UiNode(UiKind.StackItem) { Key = "team:" + index++ + ":" + name, Grow = 1 }.With(
-                    new UiNode(UiKind.Section) { Key = "section", Title = team.Str("color") + " Team" }.With(
+                    new UiNode(UiKind.Section) { Key = "section", Title = Loc.T(Tx.team, team.Str("color")) }.With(
                         new UiNode(UiKind.Stack) { Key = "counts", Fill = true }.With(
-                            new UiNode(UiKind.StackItem) { Key = "size", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "size-text", Text = TguiFormat.JsNumber(size) + (size == 1 ? " member" : " members") }),
-                            new UiNode(UiKind.StackItem) { Key = "score", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "score-text", Text = TguiFormat.JsNumber(score) + (score == 1 ? " point" : " points") })),
-                        new UiNode(UiKind.Button) { Key = "jump", Text = "Jump", FontSize = "18px", Fluid = true, Color = color, OnClick = () => c.Act("jump", ("refs", refs)) },
-                        new UiNode(UiKind.Button) { Key = "join", Text = "Join", FontSize = "18px", Fluid = true, Color = color, OnClick = () => c.Act("join", ("refs", refs)) })));
+                            new UiNode(UiKind.StackItem) { Key = "size", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "size-text", Text = TguiFormat.JsNumber(size) + (size == 1 ? Tx.member.Text : Tx.members.Text) }),
+                            new UiNode(UiKind.StackItem) { Key = "score", Grow = 1 }.With(new UiNode(UiKind.Box) { Key = "score-text", Text = TguiFormat.JsNumber(score) + (score == 1 ? Tx.point.Text : Tx.points.Text) })),
+                        new UiNode(UiKind.Button) { Key = "jump", Text = Tx.jump.Text, FontSize = "18px", Fluid = true, Color = color, OnClick = () => c.Act("jump", ("refs", refs)) },
+                        new UiNode(UiKind.Button) { Key = "join", Text = Tx.join.Text, FontSize = "18px", Fluid = true, Color = color, OnClick = () => c.Act("join", ("refs", refs)) })));
             }
             content = row;
         }
@@ -40,18 +41,18 @@ public static class CTFPanel
             content = new UiNode(UiKind.Stack) { Key = "vote", Fill = true, Align = "center", Justify = "center", Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "count" }.With(
                     new UiNode(UiKind.Box) { Key = "voters", FontSize = "90px", TextAlign = "center", Text = TguiFormat.JsNumber(data.Num("voters")) + "/" + TguiFormat.JsNumber(data.Num("voters_required")) },
-                    new UiNode(UiKind.Box) { Key = "voters-label", FontSize = "30px", TextAlign = "center", Text = "CTF voters" }),
+                    new UiNode(UiKind.Box) { Key = "voters-label", FontSize = "30px", TextAlign = "center", Text = Tx.ctf_voters.Text }),
                 new UiNode(UiKind.StackItem) { Key = "button" }.With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "vote-button",
                         FontSize = "24px",
                         Color = voted ? "bad" : "good",
-                        Text = voted ? "Unvote for CTF" : "Vote for CTF",
+                        Text = voted ? Tx.unvote_for_ctf.Text : Tx.vote_for_ctf.Text,
                         OnClick = () => c.Act(voted ? "unvote" : "vote"),
                     }));
         }
         // tg: CTFPanel.tsx:30  <Window title="CTF Panel" width={700} height={600}><Window.Content scrollable>
-        return c.Window(700, 600, "CTF Panel", new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(content));
+        return c.Window(700, 600, Tx.ctf_panel.Text, new UiNode(UiKind.Box) { Key = "content", Scrollable = true }.With(content));
     }
 }

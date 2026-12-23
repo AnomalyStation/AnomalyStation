@@ -3,6 +3,7 @@ using Anomaly.Client.Hud.Tgui;
 using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_Radial;
 
 namespace Anomaly.Client.Hud;
 
@@ -310,7 +311,7 @@ public partial class Radial : Control
             List<string> lines = RadialWheel.Wrap(Title, inner - 26f * s.Scale, text => Bold.GetStringSize(text, HorizontalAlignment.Left, -1, titleSize).X);
             for (int k = 0; k < lines.Count; k++)
                 Centred(Bold, lines[k], c + new Vector2(0f, (-8f + (k - (lines.Count - 1) / 2f) * 18f) * s.Scale), titleSize, t.Text);
-            Centred(font, "release to cancel", c + new Vector2(0f, (8f + lines.Count * 9f + 6f) * s.Scale), hintSize, t.Dim);
+            Centred(font, Tx.release_to_cancel.Text, c + new Vector2(0f, (8f + lines.Count * 9f + 6f) * s.Scale), hintSize, t.Dim);
         }
         else
         {
@@ -480,7 +481,7 @@ public partial class Radial : Control
             if (i < 9)
                 DrawString(font, at + new Vector2(10f * scale, 15f * scale), (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), HorizontalAlignment.Left, -1, numberSize, new Color(1f, 1f, 1f, 0.8f));
         }
-        string label = _model.Highlight >= 0 && _model.Highlight < entries.Count ? Loc.T(entries[_model.Highlight].Label) : (_model.ServerCloseButton ? Loc.T("Close Menu") : string.Empty);
+        string label = _model.Highlight >= 0 && _model.Highlight < entries.Count ? Loc.T(entries[_model.Highlight].Label) : (_model.ServerCloseButton ? Loc.T(Tx.close_menu.Text) : string.Empty);
         if (_model.ServerPage.Length > 0)
             label = (label.Length > 0 ? label + "   " : string.Empty) + "(" + _model.ServerPage + ")";
         if (label.Length > 0)

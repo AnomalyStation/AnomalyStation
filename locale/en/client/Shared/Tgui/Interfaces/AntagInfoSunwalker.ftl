@@ -1,0 +1,12 @@
+you-are-the-sunwalker = You are the Sunwalker
+you-are-an-ancient-voidwalker-having-bee = You are an ancient voidwalker, having been caught in a supernova. You are altered, and hateful.
+there-will-be-no-lessons-or-enlightenmen = There will be no lessons or enlightenment, they wont survive to learn from it.
+powers = Powers
+space-dive = Space Dive
+you-can-move-under-the-station-from = You can move under the station from space, use this to hunt and get to isolated sections of space.
+burning-slash = Burning Slash
+your-attacks-deal-great-burn-damage-and = Your attacks deal great burn damage and ignite those hit.
+burning-physiology = Burning Physiology
+your-very-skin-heats-the-air-around = Your very skin heats the air around you, while the vacuum of space mends any wounds your body might have sustained. You can move through glass freely, but are slowed in gravity.
+stellar-charge = Stellar Charge
+with-an-exploding-burning-speed-charge-f = With an exploding burning speed, charge forwards, dealing damage and burning the surroundings.

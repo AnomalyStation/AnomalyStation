@@ -1,0 +1,12 @@
+the-current-alert-level-indicator-become = The current alert level. Indicator becomes more intense when there is a threat, moreso if your department is responsible for handling it.
+eject-id = Eject ID
+imprint-id = Imprint ID
+details = Details
+id-name = ID Name: { $a1 }
+assignment = Assignment: { $a1 }
+eject-pai = Eject pAI
+configure-pai = Configure pAI
+programs = Programs
+close-program = Close program
+syndix-main-menu = Syndix Main Menu
+ntos-main-menu = NtOS Main Menu

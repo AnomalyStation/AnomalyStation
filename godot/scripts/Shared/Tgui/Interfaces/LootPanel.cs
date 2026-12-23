@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_LootPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -62,7 +63,7 @@ public static class LootPanel
                 {
                     Key = "search",
                     Fluid = true,
-                    Tooltip = "Search items...",
+                    Tooltip = Tx.search_items.Text,
                     TextValue = searchText,
                     OnInput = value => c.SetState("searchText", value),
                 }),
@@ -72,7 +73,7 @@ public static class LootPanel
                     Key = "grouping",
                     Icon = grouping ? "layer-group" : "object-ungroup",
                     Selected = grouping,
-                    Tooltip = "Toggle Grouping",
+                    Tooltip = Tx.toggle_grouping.Text,
                     OnClick = () => c.SetState("grouping", !grouping),
                 })),
             // tg: index.tsx:89  <Window.Content fitted scrollable={height === maxHeight}><Section>

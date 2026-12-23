@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BeakerPanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -49,7 +50,7 @@ public static class BeakerPanel
         List<Option> reagents = Options("reagents", e => CapitalizeFirst(e.Str("text")));
         List<Option> containers = Options("containers", e => CapitalizeFirst(e.Str("text") + " (" + e.Num("volume") + "u)"));
         if (reagents.Count == 0 || containers.Count == 0)
-            return c.Window(750, 400, "Spawn a Reagent Container", new UiNode(UiKind.Box) { Key = "empty", Text = "Nothing to spawn." });
+            return c.Window(750, 400, Tx.spawn_a_reagent_container.Text, new UiNode(UiKind.Box) { Key = "empty", Text = Tx.nothing_to_spawn.Text });
 
         Container one = c.UseState("one", new Container(containers[0].Id, new List<(string, double)>()));
         Container two = c.UseState("two", new Container(containers[0].Id, new List<(string, double)>()));
@@ -69,7 +70,7 @@ public static class BeakerPanel
             {
                 new UiNode(UiKind.StackItem) { Key = "type" }.With(new UiNode(UiKind.Dropdown)
                 {
-                    Key = "type-" + number, Fluid = true, Tooltip = "Select Container Type", Options = containers.Select(o => o.Text).ToList(), TextValue = containerText,
+                    Key = "type-" + number, Fluid = true, Tooltip = Tx.select_container_type.Text, Options = containers.Select(o => o.Text).ToList(), TextValue = containerText,
                     OnSelected = text => Update(container with { Type = containers.First(o => o.Text == text).Id }),
                 }),
             };
@@ -88,7 +89,7 @@ public static class BeakerPanel
             items.Add(new UiNode(UiKind.StackItem) { Key = "add" }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "which", Grow = 1 }.With(new UiNode(UiKind.Dropdown)
                 {
-                    Key = "which-" + number, Fluid = true, Tooltip = "Add Reagent", Options = reagents.Select(o => o.Text).ToList(), TextValue = addingText,
+                    Key = "which-" + number, Fluid = true, Tooltip = Tx.add_reagent.Text, Options = reagents.Select(o => o.Text).ToList(), TextValue = addingText,
                     OnSelected = text => c.SetState("adding" + number, reagents.First(o => o.Text == text).Id),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "amount" }.With(new UiNode(UiKind.NumberInput)
@@ -100,29 +101,29 @@ public static class BeakerPanel
 
             return new UiNode(UiKind.Section)
             {
-                Key = "container" + number, Fill = true, Scrollable = true, Title = "Container " + number,
-                Buttons = new UiNode(UiKind.Button) { Key = "spawn-" + number, Icon = "cog", Text = "Spawn", OnClick = () => c.Act("spawn", ("spawn_info", SpawnInfo(container))) },
+                Key = "container" + number, Fill = true, Scrollable = true, Title = Loc.T(Tx.container, number),
+                Buttons = new UiNode(UiKind.Button) { Key = "spawn-" + number, Icon = "cog", Text = Tx.spawn.Text, OnClick = () => c.Act("spawn", ("spawn_info", SpawnInfo(container))) },
             }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(items));
         }
 
-        return c.Window(750, 400, "Spawn a Reagent Container",
+        return c.Window(750, 400, Tx.spawn_a_reagent_container.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "top" }.With(new UiNode(UiKind.Section).With(new UiNode(UiKind.Stack) { Align = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "grenade" }.With(new UiNode(UiKind.Button)
                     {
-                        Key = "grenade-button", Text = "Spawn Grenade", Disabled = !grenadeOk, Tooltip = grenadeOk ? "" : "Both containers must be beakers!",
+                        Key = "grenade-button", Text = Tx.spawn_grenade.Text, Disabled = !grenadeOk, Tooltip = grenadeOk ? "" : Tx.both_containers_must_be_beakers.Text,
                         OnClick = () => c.Act("spawngrenade",
                             ("spawn_info", UiValue.ListOf(new[] { SpawnInfo(one), SpawnInfo(two) })),
                             ("grenade_info", UiValue.ObjectOf(("detonation_type", UiValue.Of("normal")), ("detonation_timer", UiValue.Of(grenadeTimer))))),
                     }),
                     new UiNode(UiKind.StackItem) { Key = "timer", Grow = 1 }.With(new UiNode(UiKind.Stack) { Align = "center" }.With(
-                        new UiNode(UiKind.StackItem) { Key = "timer-label" }.With(new UiNode(UiKind.Box) { Text = "Timer:" }),
+                        new UiNode(UiKind.StackItem) { Key = "timer-label" }.With(new UiNode(UiKind.Box) { Text = Tx.timer.Text }),
                         new UiNode(UiKind.StackItem) { Key = "timer-input" }.With(new UiNode(UiKind.NumberInput)
                         {
                             Key = "timer-number", Step = 0.1, MinValue = 1.0, MaxValue = 10.0, Unit = "seconds", Value = grenadeTimer, AllowFloats = true, CommitOnly = true, Width = "100px",
                             OnChange = v => c.SetState("timer", v),
                         }))),
-                    new UiNode(UiKind.StackItem) { Key = "note" }.With(new UiNode(UiKind.Box) { FontSize = 0.9, Color = "label", Text = "Spawned containers will grow to fit all listed reagents!" })))),
+                    new UiNode(UiKind.StackItem) { Key = "note" }.With(new UiNode(UiKind.Box) { FontSize = 0.9, Color = "label", Text = Tx.spawned_containers_will_grow_to_fit_all.Text })))),
                 new UiNode(UiKind.StackItem) { Key = "containers", Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "one", Grow = 1 }.With(ContainerSection(1, "one", one)),
                     new UiNode(UiKind.StackItem) { Key = "two", Grow = 1 }.With(ContainerSection(2, "two", two))))));

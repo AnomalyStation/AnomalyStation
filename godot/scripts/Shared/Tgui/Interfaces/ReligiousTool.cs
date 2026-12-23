@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ReligiousTool;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,10 +32,10 @@ public static class ReligiousTool
         string alignment = data.Str("alignment");
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs", TextAlign = "center", Fluid = true }.With(
-            new UiNode(UiKind.Tab) { Key = "tab:sect", Text = "Sect ", Icon = "place-of-worship", Color = AlignmentColor(alignment), Selected = tab == 1, OnClick = () => c.SetState(TabKey, 1) });
+            new UiNode(UiKind.Tab) { Key = "tab:sect", Text = Tx.sect.Text, Icon = "place-of-worship", Color = AlignmentColor(alignment), Selected = tab == 1, OnClick = () => c.SetState(TabKey, 1) });
         // tg: ReligiousTool.jsx:40  {!sects && <Tabs.Tab ...>Rites <Icon name="pray" /></Tabs.Tab>}
         if (!hasSects)
-            tabs.With(new UiNode(UiKind.Tab) { Key = "tab:rites", Text = "Rites ", Icon = "pray", Color = AlignmentColor(alignment), Selected = tab == 2, OnClick = () => c.SetState(TabKey, 2) });
+            tabs.With(new UiNode(UiKind.Tab) { Key = "tab:rites", Text = Tx.rites.Text, Icon = "pray", Color = AlignmentColor(alignment), Selected = tab == 2, OnClick = () => c.SetState(TabKey, 2) });
 
         UiNode body = null;
         if (tab == 1)
@@ -69,11 +70,11 @@ public static class ReligiousTool
                 new UiNode(UiKind.StackItem) { Key = "favordesc", Color = favor == 0 ? "white" : "green", Text = data.Str("favordesc") },
                 new UiNode(UiKind.StackItem) { Key = "desc", TextAlign = "left" }.With(BlockQuote("blockquote", data.Str("desc"))),
                 new UiNode(UiKind.StackItem) { Key = "wanted" }.With(
-                    new UiNode(UiKind.Section) { Key = "sacrifices", Title = "Wanted Sacrifices" }.With(
+                    new UiNode(UiKind.Section) { Key = "sacrifices", Title = Tx.wanted_sacrifices.Text }.With(
                         new UiNode(UiKind.Box)
                         {
                             Key = "wanted-text",
-                            Text = string.IsNullOrEmpty(wanted) ? deity + " doesn't want any sacrifices." : deity + " wishes for " + wanted + ".",
+                            Text = string.IsNullOrEmpty(wanted) ? Loc.T(Tx.doesnt_want_any_sacrifices, deity) : Loc.T(Tx.wishes_for, deity, wanted),
                         }))));
     }
 
@@ -102,12 +103,12 @@ public static class ReligiousTool
                             TextAlign = "center",
                             Icon = "plus",
                             Fluid = true,
-                            Text = "Select " + name,
+                            Text = Loc.T(Tx.select, name),
                             OnClick = () => c.Act("sect_select", ("path", path)),
                         })),
                 new UiNode(UiKind.Divider) { Key = "divider:" + path });
         }
-        return new UiNode(UiKind.Section) { Key = "select", Fill = true, Title = "Sect Select", Scrollable = true }.With(stack);
+        return new UiNode(UiKind.Section) { Key = "select", Fill = true, Title = Tx.sect_select.Text, Scrollable = true }.With(stack);
     }
 
     // tg: ReligiousTool.jsx:147
@@ -126,7 +127,7 @@ public static class ReligiousTool
                 new UiNode(UiKind.Stack) { Key = "dimmer", Vertical = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "icon", TextAlign = "center" }.With(
                         new UiNode(UiKind.Icon) { Key = "icon", Icon = data.Str("icon"), Color = AlignmentColor(alignment), Size = 10 }),
-                    new UiNode(UiKind.StackItem) { Key = "text", FontSize = "18px", Color = AlignmentColor(alignment), Text = deity + " does not have any invocations." })));
+                    new UiNode(UiKind.StackItem) { Key = "text", FontSize = "18px", Color = AlignmentColor(alignment), Text = Loc.T(Tx.does_not_have_any_invocations, deity) })));
         }
         var list = new UiNode(UiKind.Stack) { Key = "list", Vertical = true };
         foreach (UiValue rite in rites)
@@ -143,14 +144,14 @@ public static class ReligiousTool
                         Key = "invoke",
                         Color = "transparent",
                         Icon = "arrow-right",
-                        Text = "Invoke",
+                        Text = Tx.invoke.Text,
                         Disabled = favor < cost,
                         OnClick = () => c.Act("perform_rite", ("path", path)),
                     },
                 }.With(
                     new UiNode(UiKind.Box) { Key = "cost", Color = favor < cost ? "red" : "grey" }.With(
                         new UiNode(UiKind.Icon) { Key = "star", Icon = "star", Color = AlignmentColor(alignment) },
-                        new UiNode(UiKind.Box) { Key = "text", Text = " Costs " + TguiFormat.JsNumber(cost) + " favor." }),
+                        new UiNode(UiKind.Box) { Key = "text", Text = Loc.T(Tx.costs_favor, TguiFormat.JsNumber(cost)) }),
                     BlockQuote("desc", rite.Str("desc")))));
         }
         return root.With(list);

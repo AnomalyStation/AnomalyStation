@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Reflector;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,7 +32,7 @@ public static class Reflector
         return c.Window(219, 200, reflectorName,
             new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem).With(
-                    new UiNode(UiKind.Section) { Title = "Presets", TextAlign = "center", Fill = true }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.presets.Text, TextAlign = "center", Fill = true }.With(
                         new UiNode(UiKind.Table).With(
                             new UiNode(UiKind.TableCell).With(
                                 Preset("arrow-left", 45, 315),
@@ -47,9 +48,9 @@ public static class Reflector
                                 Preset("arrow-right", 0, 90),
                                 Preset("arrow-right", 45, 135))))),
                 new UiNode(UiKind.Stack).With(
-                    new UiNode(UiKind.Section) { Title = "Angle", TextAlign = "center", Fill = true }.With(
+                    new UiNode(UiKind.Section) { Title = Tx.angle.Text, TextAlign = "center", Fill = true }.With(
                         new UiNode(UiKind.LabeledControls).With(
-                            new UiNode(UiKind.LabeledControl) { Label = "Set rotation" }.With(
+                            new UiNode(UiKind.LabeledControl) { Label = Tx.set_rotation.Text }.With(
                                 new UiNode(UiKind.NumberInput)
                                 {
                                     Key = "rotation",

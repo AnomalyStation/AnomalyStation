@@ -7,6 +7,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Hud.Maptext;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Hud_AnatomicalFocusView;
 
 namespace Anomaly.Client.Hud;
 
@@ -110,7 +111,7 @@ public sealed partial class AnatomicalFocusView : Control
         }
         _outline.AddRange(corners);
         var middle = new Vector2((corners.Min(p => p.X) + corners.Max(p => p.X)) / 2f, (corners.Min(p => p.Y) + corners.Max(p => p.Y)) / 2f);
-        _tags.Add(TagAt("WHOLE BODY", "no aimed parts", middle, Words, false, TagSide.Right, corners.Min(p => p.X), corners.Max(p => p.X), middle.Y, TagLineHeight));
+        _tags.Add(TagAt(Tx.whole_body.Text, Tx.no_aimed_parts.Text, middle, Words, false, TagSide.Right, corners.Min(p => p.X), corners.Max(p => p.X), middle.Y, TagLineHeight));
         QueueRedraw();
     }
 
@@ -138,7 +139,7 @@ public sealed partial class AnatomicalFocusView : Control
     private void DrawBanner()
     {
         Font font = MenuStyle.FontOf(FontRole.Hotbar);
-        string first = "ANATOMICAL FOCUS", second = "hold " + _key;
+        string first = Tx.anatomical_focus.Text, second = "hold " + _key;
         float width = Math.Max(Semibold.GetStringSize(first, HorizontalAlignment.Left, -1, (int)FontSize).X, font.GetStringSize(second, HorizontalAlignment.Left, -1, (int)SubFontSize).X) + 2 * TagPad;
         var box = new Rect2(GetViewportRect().Size.X / 2f - width / 2f, BannerTop, width, 2 * BannerLine + 6f);
         DrawRect(box, Pill);

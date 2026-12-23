@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_MalfunctionModulePicker;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,7 +28,7 @@ public static class MalfunctionModulePicker
                 Category: module.Str("category"),
                 Desc: module.Str("desc") + (minimumApcs > 0 ? " Requires at least " + TguiFormat.JsNumber(minimumApcs) + " APCs hacked." : ""),
                 LockOthers: false,
-                Cost: TguiFormat.JsNumber(cost) + " PT",
+                Cost: Loc.T(Tx.pt, TguiFormat.JsNumber(cost)),
                 PopulationTooltip: "",
                 InsufficientPopulation: false,
                 Disabled: processingTime < cost || hackedAPCs < minimumApcs,
@@ -40,9 +41,9 @@ public static class MalfunctionModulePicker
                 // tg's inline boxes after the terminal icon: one row here
                 new UiNode(UiKind.StackItem) { Key = "apcs" }.With(new UiNode(UiKind.Section) { Key = "apcs" }.With(new UiNode(UiKind.Stack) { Key = "row", Align = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Key = "icon", Icon = "terminal" }),
-                    new UiNode(UiKind.StackItem) { Key = "label" }.With(new UiNode(UiKind.Box) { Key = "label", Bold = true, Text = "Hacked APCs:" }),
+                    new UiNode(UiKind.StackItem) { Key = "label" }.With(new UiNode(UiKind.Box) { Key = "label", Bold = true, Text = Tx.hacked_apcs.Text }),
                     new UiNode(UiKind.StackItem) { Key = "count" }.With(new UiNode(UiKind.Box) { Key = "count", Text = TguiFormat.JsNumber(hackedAPCs) })))),
                 new UiNode(UiKind.StackItem) { Key = "shop", Grow = 1 }.With(
-                    Uplink.GenericUplink(c, TguiFormat.JsNumber(processingTime) + " PT", categories, items, item => c.Act("buy", ("name", item.Name))))));
+                    Uplink.GenericUplink(c, Loc.T(Tx.pt, TguiFormat.JsNumber(processingTime)), categories, items, item => c.Act("buy", ("name", item.Name))))));
     }
 }

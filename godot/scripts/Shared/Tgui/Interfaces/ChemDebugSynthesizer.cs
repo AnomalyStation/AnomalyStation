@@ -1,5 +1,6 @@
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ChemDebugSynthesizer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,11 +32,11 @@ public static class ChemDebugSynthesizer
                 Number("amount", "u", data.Num("amount"), beaker.Num("maxVolume"), "amount"),
                 Number("temp", "K", data.Num("temp"), 1000, "temp"),
                 Number("purity", "%", data.Num("purity"), 120, "purity"),
-                new UiNode(UiKind.Button) { Key = "input", Icon = "plus", Text = "Input", OnClick = () => c.Act("input") })
-            : new UiNode(UiKind.Button) { Key = "makecup", Icon = "plus", Text = "Create Beaker", OnClick = () => c.Act("makecup") };
+                new UiNode(UiKind.Button) { Key = "input", Icon = "plus", Text = Tx.input.Text, OnClick = () => c.Act("input") })
+            : new UiNode(UiKind.Button) { Key = "makecup", Icon = "plus", Text = Tx.create_beaker.Text, OnClick = () => c.Act("makecup") };
 
         // tg: ChemDebugSynthesizer.tsx:23  <Window width={390} height={330}><Window.Content scrollable>
         return c.Window(390, 330, null,
-            new UiNode(UiKind.Section) { Key = "recipient", Title = "Recipient", Buttons = buttons }.With(BeakerDisplay.Display(c, beaker, showPH: true)));
+            new UiNode(UiKind.Section) { Key = "recipient", Title = Tx.recipient.Text, Buttons = buttons }.With(BeakerDisplay.Display(c, beaker, showPH: true)));
     }
 }

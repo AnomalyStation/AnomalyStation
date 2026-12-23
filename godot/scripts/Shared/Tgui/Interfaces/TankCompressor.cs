@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TankCompressor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -13,7 +14,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 public static class TankCompressor
 {
     // tg: TankCompressor.tsx:52
-    public static UiNode Render(TguiContext c) => c.Window(440, 440, "Tank Compressor", TankCompressorContent(c));
+    public static UiNode Render(TguiContext c) => c.Window(440, 440, Tx.tank_compressor.Text, TankCompressorContent(c));
 
     // tg: TankCompressor.tsx:62
     private static UiNode TankCompressorContent(TguiContext c)
@@ -28,8 +29,8 @@ public static class TankCompressor
                 Key = "disk",
                 Scrollable = true,
                 Fill = true,
-                Title = !string.IsNullOrEmpty(disk) ? disk + " (" + storage + ")" : "No Disk Inserted",
-                Buttons = new UiNode(UiKind.Button) { Key = "eject_disk", Icon = "eject", Disabled = string.IsNullOrEmpty(disk), Text = "Eject Disk", OnClick = () => c.Act("eject_disk") },
+                Title = !string.IsNullOrEmpty(disk) ? disk + " (" + storage + ")" : Tx.no_disk_inserted.Text,
+                Buttons = new UiNode(UiKind.Button) { Key = "eject_disk", Icon = "eject", Disabled = string.IsNullOrEmpty(disk), Text = Tx.eject_disk.Text, OnClick = () => c.Act("eject_disk") },
             }.With(TankCompressorRecords(c))));
     }
 
@@ -53,26 +54,26 @@ public static class TankCompressor
             : !tankPresent ? "blue"
             : pressure > leakPressure ? "average"
             : "good";
-        string noticeText = usingLastData ? "Tank destroyed. Displaying last recorded data."
-            : !tankPresent ? "No Tank Detected"
-            : leaking ? "Tank Leaking"
-            : pressure == 0 ? "No Pressure Detected"
-            : pressure < leakPressure ? "Tank Pressure Nominal"
-            : pressure < fragmentPressure ? "Leak Hazard"
-            : "Explosive Hazard";
+        string noticeText = usingLastData ? Tx.tank_destroyed_displaying_last_recorded.Text
+            : !tankPresent ? Tx.no_tank_detected.Text
+            : leaking ? Tx.tank_leaking.Text
+            : pressure == 0 ? Tx.no_pressure_detected.Text
+            : pressure < leakPressure ? Tx.tank_pressure_nominal.Text
+            : pressure < fragmentPressure ? Tx.leak_hazard.Text
+            : Tx.explosive_hazard.Text;
 
         return new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section)
         {
             Key = "tank",
-            Title = "Tank",
+            Title = Tx.tank.Text,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "eject_tank", Icon = "eject", Disabled = !tankPresent || tankPressure > ejectPressure, Text = "Eject Tank", OnClick = () => c.Act("eject_tank"),
+                Key = "eject_tank", Icon = "eject", Disabled = !tankPresent || tankPressure > ejectPressure, Text = Tx.eject_tank.Text, OnClick = () => c.Act("eject_tank"),
             },
         }.With(
             new UiNode(UiKind.NoticeBox) { Key = "notice", Color = noticeColor, Text = noticeText },
             new UiNode(UiKind.LabeledControls).With(
-                new UiNode(UiKind.LabeledControl) { Key = "pressure", Label = "Pressure" }.With(new UiNode(UiKind.RoundGauge)
+                new UiNode(UiKind.LabeledControl) { Key = "pressure", Label = Tx.pressure.Text }.With(new UiNode(UiKind.RoundGauge)
                 {
                     Key = "gauge",
                     Size = 2.5,
@@ -88,18 +89,18 @@ public static class TankCompressor
                     },
                     Format = Canister.FormatPressure,
                 }),
-                new UiNode(UiKind.LabeledControl) { Key = "flow", Label = "Flow rate" }.With(
+                new UiNode(UiKind.LabeledControl) { Key = "flow", Label = Tx.flow_rate.Text }.With(
                     new UiNode(UiKind.Knob)
                     {
-                        Key = "rate", Size = 2, Value = transferRate, Unit = "Liters/sec.", MinValue = 0, MaxValue = maxTransfer, Step = 1, StepPixelSize = 8,
+                        Key = "rate", Size = 2, Value = transferRate, Unit = Tx.liters_sec.Text, MinValue = 0, MaxValue = maxTransfer, Step = 1, StepPixelSize = 8,
                         OnChange = value => c.Act("change_rate", ("target", value)),
                     },
                     new UiNode(UiKind.Button) { Key = "rate-max", Color = "transparent", Icon = "fast-forward", OnClick = () => c.Act("change_rate", ("target", maxTransfer)) },
                     new UiNode(UiKind.Button) { Key = "rate-reset", Color = "transparent", Icon = "undo", OnClick = () => c.Act("change_rate", ("target", 0)) }),
-                new UiNode(UiKind.LabeledControl) { Key = "compressor", Label = "Compressor" }.With(new UiNode(UiKind.Button)
+                new UiNode(UiKind.LabeledControl) { Key = "compressor", Label = Tx.compressor.Text }.With(new UiNode(UiKind.Button)
                 {
                     Key = "toggle_injection", FontSize = "18px", Icon = "power-off", Disabled = !tankPresent || (leaking && pressure < leakPressure), Selected = active,
-                    Text = active ? "On" : "Off", OnClick = () => c.Act("toggle_injection"),
+                    Text = active ? Tx.on.Text : Tx.off.Text, OnClick = () => c.Act("toggle_injection"),
                 }))));
     }
 
@@ -112,7 +113,7 @@ public static class TankCompressor
         string activeRecordRef = c.UseState("recordRef", records.Count > 0 ? records[0].Str("ref") : null);
         UiValue activeRecord = string.IsNullOrEmpty(activeRecordRef) ? null : records.FirstOrDefault(record => record.Str("ref") == activeRecordRef);
         if (records.Count == 0)
-            return new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { Key = "no-records", Text = "No Records" });
+            return new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { Key = "no-records", Text = Tx.no_records.Text });
 
         UiNode tabs = new UiNode(UiKind.Tabs) { Key = "tabs", Vertical = true }.With(records.Select(record =>
         {
@@ -130,18 +131,18 @@ public static class TankCompressor
             UiNode gases = new UiNode(UiKind.LabeledList) { Key = "gases" }.With(activeRecord.Obj("gases").Select(gas =>
             {
                 double amount = gas.Value.AsNum();
-                return new UiNode(UiKind.LabeledItem) { Key = "gas-" + gas.Key, Label = gas.Key, Text = (amount != 0 ? TguiFormat.ToFixed(amount, 2) : "-") + " moles" };
+                return new UiNode(UiKind.LabeledItem) { Key = "gas-" + gas.Key, Label = gas.Key, Text = Loc.T(Tx.moles, amount != 0 ? TguiFormat.ToFixed(amount, 2) : "-") };
             }));
             detail = new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.LabeledList) { Key = "record" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "title", Label = "Title", Text = activeRecord.Str("name") },
-                new UiNode(UiKind.LabeledItem) { Key = "time", Label = "Time", Text = activeRecord.Str("timestamp") },
-                new UiNode(UiKind.LabeledItem) { Key = "source", Label = "Source", Text = activeRecord.Str("source") },
-                new UiNode(UiKind.LabeledItem) { Key = "gases-row", Label = "Gases" }.With(gases),
-                new UiNode(UiKind.LabeledItem) { Key = "actions", Label = "Actions" }.With(
+                new UiNode(UiKind.LabeledItem) { Key = "title", Label = Tx.title.Text, Text = activeRecord.Str("name") },
+                new UiNode(UiKind.LabeledItem) { Key = "time", Label = Tx.time.Text, Text = activeRecord.Str("timestamp") },
+                new UiNode(UiKind.LabeledItem) { Key = "source", Label = Tx.source.Text, Text = activeRecord.Str("source") },
+                new UiNode(UiKind.LabeledItem) { Key = "gases-row", Label = Tx.gases.Text }.With(gases),
+                new UiNode(UiKind.LabeledItem) { Key = "actions", Label = Tx.actions.Text }.With(
                     new UiNode(UiKind.Button)
                     {
-                        Key = "save_record", Icon = "floppy-disk", Text = "Save to Disk", Disabled = string.IsNullOrEmpty(disk),
-                        Tooltip = "Save the record selected to an inserted data disk.", OnClick = () => c.Act("save_record", ("ref", @ref)),
+                        Key = "save_record", Icon = "floppy-disk", Text = Tx.save_to_disk.Text, Disabled = string.IsNullOrEmpty(disk),
+                        Tooltip = Tx.save_the_record_selected_to_an_inserted.Text, OnClick = () => c.Act("save_record", ("ref", @ref)),
                     },
                     c.ButtonConfirm("delete_record", new UiNode(UiKind.Button)
                     {
@@ -149,7 +150,7 @@ public static class TankCompressor
                     }))));
         }
         else
-            detail = new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { Key = "no-selection", Text = "No Record Selected" });
+            detail = new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { Key = "no-selection", Text = Tx.no_record_selected.Text });
 
         return new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Stack) { Fill = true }.With(new UiNode(UiKind.StackItem).With(tabs), detail));
     }

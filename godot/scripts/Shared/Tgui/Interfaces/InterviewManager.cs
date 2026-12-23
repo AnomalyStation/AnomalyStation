@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_InterviewManager;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,10 +22,10 @@ public static class InterviewManager
     // tg: InterviewManager.jsx:6
     public static UiNode Render(TguiContext c)
     {
-        var active = new UiNode(UiKind.Section) { Key = "active", Title = "Active Interviews" };
+        var active = new UiNode(UiKind.Section) { Key = "active", Title = Tx.active_interviews.Text };
         foreach (UiValue interview in c.Data.Arr("open_interviews"))
             active.With(Entry(c, interview, interview.Truthy("queued") ? null : ColorOf(interview.Str("status"))));
-        var closed = new UiNode(UiKind.Section) { Key = "closed", Title = "Closed Interviews" };
+        var closed = new UiNode(UiKind.Section) { Key = "closed", Title = Tx.closed_interviews.Text };
         foreach (UiValue interview in c.Data.Arr("closed_interviews"))
             closed.With(Entry(c, interview, ColorOf(interview.Str("status"))));
         c.WindowTheme = "admin";
@@ -37,7 +38,7 @@ public static class InterviewManager
         return new UiNode(UiKind.Button)
         {
             Key = "interview:" + interview.Str("id"), Color = color,
-            Text = interview.Str("ckey") + (interview.Truthy("disconnected") ? " (DC)" : ""),
+            Text = interview.Str("ckey") + (interview.Truthy("disconnected") ? Tx.dc.Text : ""),
             OnClick = () => c.Act("open", ("id", id)),
         };
     }

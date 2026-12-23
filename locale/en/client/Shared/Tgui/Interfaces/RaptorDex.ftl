@@ -1,0 +1,14 @@
+raptor-data = Raptor Data
+no-scan-data-present = No scan data present.
+health = Health
+attack = Attack
+speed = Speed
+gender = Gender
+growth = Growth
+description = Description
+stats = Stats
+inherit-modifiers = Inherit Modifiers
+capability = Capability
+growth-speed = Growth Speed
+friendship-bond = Friendship bond
+inherited-traits = Inherited Traits

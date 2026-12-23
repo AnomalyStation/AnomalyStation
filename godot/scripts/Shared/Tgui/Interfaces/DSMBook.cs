@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DSMBook;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -31,14 +32,14 @@ public static class DSMBook
     {
         var title = new UiNode(UiKind.Stack) { Key = "entry_title", Vertical = true }.With(new UiNode(UiKind.StackItem) { Key = "full_name", Text = entry.Str("full_name") });
         if (!CheckIdenticalTraumaNames(entry))
-            title.With(new UiNode(UiKind.StackItem) { Key = "aka", FontSize = "10px", Text = "...aka \"" + entry.Str("scan_name") + "\"" });
+            title.With(new UiNode(UiKind.StackItem) { Key = "aka", FontSize = "10px", Text = Loc.T(Tx.aka, entry.Str("scan_name")) });
         return new UiNode(UiKind.Section) { Key = "trauma", Width = "100%", Title = entry.Str("full_name"), LabelNode = title }.With(
             new UiNode(UiKind.Stack) { Key = "body", Vertical = true, Background = "white", Width = "100%" }.With(
                 new UiNode(UiKind.StackItem) { Key = "desc" }.With(
-                    new UiNode(UiKind.Box) { Key = "desc-label", Color = "label", Text = "Description:" },
+                    new UiNode(UiKind.Box) { Key = "desc-label", Color = "label", Text = Tx.description.Text },
                     new UiNode(UiKind.Box) { Key = "desc", Wrap = true, Text = entry.Str("desc") }),
                 new UiNode(UiKind.StackItem) { Key = "symptoms" }.With(
-                    new UiNode(UiKind.Box) { Key = "symptoms-label", Color = "label", Text = "Diagnosis:" },
+                    new UiNode(UiKind.Box) { Key = "symptoms-label", Color = "label", Text = Tx.diagnosis.Text },
                     new UiNode(UiKind.Box) { Key = "symptoms", Wrap = true, Text = entry.Str("symptoms") })));
     }
 

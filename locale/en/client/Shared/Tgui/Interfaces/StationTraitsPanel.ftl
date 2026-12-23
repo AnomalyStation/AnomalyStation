@@ -1,0 +1,15 @@
+modify-station-traits = Modify Station Traits
+view = View
+edit = Edit
+select-trait-to-add = Select trait to add...
+add = Add
+delete = Delete
+no-station-traits-will-run-next-round = No station traits will run next round.
+the-next-round-will-roll-station-traits = The next round will roll station traits randomly, just like normal
+run-station-traits-normally = Run Station Traits Normally
+no-future-station-traits-are-planned = No future station traits are planned.
+prevent-station-traits-from-running-next = Prevent station traits from running next round
+there-are-no-active-station-traits = There are no active station traits.
+revert = Revert
+this-trait-is-not-revertable = This trait is not revertable.
+its-too-late-to-revert-station-traits = It's too late to revert station traits, the round has already started.

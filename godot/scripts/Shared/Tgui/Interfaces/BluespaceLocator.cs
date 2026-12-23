@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_BluespaceLocator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -37,8 +38,8 @@ public static class BluespaceLocator
             return c.Window(550, 500, null, new UiNode(UiKind.Stack) { Key = "none", Fill = true, Vertical = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1 },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Key = "dish", Icon = "satellite-dish", Size = 4, Color = "rgba(100, 150, 255, 0.5)" }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "not_detected", TextAlign = "center", FontSize = "1.2rem", Text = "Bluespace signatures not detected" }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "no_implants", TextAlign = "center", FontSize = "0.9rem", Color = "label", Text = "No active tracking implants detected within operational range" }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "not_detected", TextAlign = "center", FontSize = "1.2rem", Text = Tx.bluespace_signatures_not_detected.Text }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "no_implants", TextAlign = "center", FontSize = "0.9rem", Color = "label", Text = Tx.no_active_tracking_implants_detected_wit.Text }),
                 new UiNode(UiKind.StackItem) { Grow = 1 }));
         }
 
@@ -54,7 +55,7 @@ public static class BluespaceLocator
                 {
                     Key = "search",
                     Fluid = true,
-                    Tooltip = "Search targets...",
+                    Tooltip = Tx.search_targets.Text,
                     TextValue = searchQuery,
                     OnInput = value => c.SetState("searchQuery", value ?? ""),
                 },
@@ -100,7 +101,7 @@ public static class BluespaceLocator
             return new UiNode(UiKind.Stack) { Key = "no_match", Fill = true, Vertical = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1 },
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Key = "search_icon", Icon = "search", Size = 3, Color = "rgba(200, 200, 200, 0.5)" }),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { TextAlign = "center", FontSize = "1.2rem", Text = "No targets matching search criteria" }),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { TextAlign = "center", FontSize = "1.2rem", Text = Tx.no_targets_matching_search_criteria.Text }),
                 new UiNode(UiKind.StackItem) { Grow = 1 });
         }
         if (selected == null)
@@ -118,7 +119,7 @@ public static class BluespaceLocator
                 Color = ArrowColor(distance, trackingrange),
             }),
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "name", TextAlign = "center", Bold = true, FontSize = "1.3rem", Text = selected.Str("name") }),
-            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "distance", TextAlign = "center", FontSize = "1.1rem", Text = "Distance: " + TguiFormat.JsNumber(distance) }),
+            new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = "distance", TextAlign = "center", FontSize = "1.1rem", Text = Loc.T(Tx.distance, TguiFormat.JsNumber(distance)) }),
             new UiNode(UiKind.StackItem) { Grow = 1 });
     }
 }

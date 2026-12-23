@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosNanopaint;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -46,21 +47,21 @@ public static class NtosNanopaint
             }
             toolbar.Children.Add(new UiNode(UiKind.StackItem) { Key = "undo" }.With(new UiNode(UiKind.Button)
             {
-                Key = "undo", Icon = "undo", Tooltip = undo.Count > 0 ? "Undo " + undo[^1].AsStr() : "Undo", Disabled = undo.Count == 0,
+                Key = "undo", Icon = "undo", Tooltip = undo.Count > 0 ? Loc.T(Tx.undo, undo[^1].AsStr()) : Tx.undo_2.Text, Disabled = undo.Count == 0,
                 OnClick = () => c.Act("spriteEditorCommand", ("command", "undo")),
             }));
             toolbar.Children.Add(new UiNode(UiKind.StackItem) { Key = "redo" }.With(new UiNode(UiKind.Button)
             {
-                Key = "redo", Icon = "redo", Tooltip = redo.Count > 0 ? "Redo " + redo[^1].AsStr() : "Redo", Disabled = redo.Count == 0,
+                Key = "redo", Icon = "redo", Tooltip = redo.Count > 0 ? Loc.T(Tx.redo, redo[^1].AsStr()) : Tx.redo_2.Text, Disabled = redo.Count == 0,
                 OnClick = () => c.Act("spriteEditorCommand", ("command", "redo")),
             }));
             toolbar.Children.Add(new UiNode(UiKind.StackItem) { Key = "zoomout" }.With(new UiNode(UiKind.Button)
             {
-                Key = "zoomout", Icon = "search-minus", Tooltip = "Zoom Out", Disabled = zoom <= MinZoom, OnClick = () => c.SetState("zoom", zoom - 1),
+                Key = "zoomout", Icon = "search-minus", Tooltip = Tx.zoom_out.Text, Disabled = zoom <= MinZoom, OnClick = () => c.SetState("zoom", zoom - 1),
             }));
             toolbar.Children.Add(new UiNode(UiKind.StackItem) { Key = "zoomin" }.With(new UiNode(UiKind.Button)
             {
-                Key = "zoomin", Icon = "search-plus", Tooltip = "Zoom In", Disabled = zoom >= MaxZoom, OnClick = () => c.SetState("zoom", zoom + 1),
+                Key = "zoomin", Icon = "search-plus", Tooltip = Tx.zoom_in.Text, Disabled = zoom >= MaxZoom, OnClick = () => c.SetState("zoom", zoom + 1),
             }));
         }
 
@@ -88,14 +89,14 @@ public static class NtosNanopaint
 
     // tg: NanopaintMenuBar.tsx: File (New, Open, Save, Save As) and Edit (Undo, Redo)
     private static UiNode MenuBar(TguiContext c, bool workspaceOpen, int undoCount, int redoCount) => new UiNode(UiKind.Stack) { Key = "menubar" }.With(
-        new UiNode(UiKind.StackItem) { Key = "filemenu", Bold = true, Text = "File:" },
-        new UiNode(UiKind.StackItem) { Key = "new" }.With(new UiNode(UiKind.Button) { Key = "new", Text = "New", OnClick = () => c.Act("newDialog") }),
-        new UiNode(UiKind.StackItem) { Key = "open" }.With(new UiNode(UiKind.Button) { Key = "open", Text = "Open", OnClick = () => c.Act("openDialog") }),
-        new UiNode(UiKind.StackItem) { Key = "save" }.With(new UiNode(UiKind.Button) { Key = "save", Text = "Save", Disabled = !workspaceOpen, OnClick = () => c.Act("save") }),
-        new UiNode(UiKind.StackItem) { Key = "saveAs" }.With(new UiNode(UiKind.Button) { Key = "saveAs", Text = "Save As", Disabled = !workspaceOpen, OnClick = () => c.Act("saveAsDialog") }),
-        new UiNode(UiKind.StackItem) { Key = "editmenu", Bold = true, Text = "Edit:" },
-        new UiNode(UiKind.StackItem) { Key = "editundo" }.With(new UiNode(UiKind.Button) { Key = "editundo", Text = "Undo", Disabled = !workspaceOpen || undoCount == 0, OnClick = () => c.Act("spriteEditorCommand", ("command", "undo")) }),
-        new UiNode(UiKind.StackItem) { Key = "editredo" }.With(new UiNode(UiKind.Button) { Key = "editredo", Text = "Redo", Disabled = !workspaceOpen || redoCount == 0, OnClick = () => c.Act("spriteEditorCommand", ("command", "redo")) }));
+        new UiNode(UiKind.StackItem) { Key = "filemenu", Bold = true, Text = Tx.file.Text },
+        new UiNode(UiKind.StackItem) { Key = "new" }.With(new UiNode(UiKind.Button) { Key = "new", Text = Tx.@new.Text, OnClick = () => c.Act("newDialog") }),
+        new UiNode(UiKind.StackItem) { Key = "open" }.With(new UiNode(UiKind.Button) { Key = "open", Text = Tx.open.Text, OnClick = () => c.Act("openDialog") }),
+        new UiNode(UiKind.StackItem) { Key = "save" }.With(new UiNode(UiKind.Button) { Key = "save", Text = Tx.save.Text, Disabled = !workspaceOpen, OnClick = () => c.Act("save") }),
+        new UiNode(UiKind.StackItem) { Key = "saveAs" }.With(new UiNode(UiKind.Button) { Key = "saveAs", Text = Tx.save_as.Text, Disabled = !workspaceOpen, OnClick = () => c.Act("saveAsDialog") }),
+        new UiNode(UiKind.StackItem) { Key = "editmenu", Bold = true, Text = Tx.edit.Text },
+        new UiNode(UiKind.StackItem) { Key = "editundo" }.With(new UiNode(UiKind.Button) { Key = "editundo", Text = Tx.undo_2.Text, Disabled = !workspaceOpen || undoCount == 0, OnClick = () => c.Act("spriteEditorCommand", ("command", "undo")) }),
+        new UiNode(UiKind.StackItem) { Key = "editredo" }.With(new UiNode(UiKind.Button) { Key = "editredo", Text = Tx.redo_2.Text, Disabled = !workspaceOpen || redoCount == 0, OnClick = () => c.Act("spriteEditorCommand", ("command", "redo")) }));
 
     // tg: SpriteEditor/Components/LayerManager.tsx: the layer painted on, its eye, a new layer and a layer's delete
     private static UiNode Layers(TguiContext c, UiValue sprite)
@@ -104,22 +105,22 @@ public static class NtosNanopaint
         int current = Math.Clamp(c.UseState("layer", 1), 1, Math.Max(1, layers.Count));
         var list = new UiNode(UiKind.Section)
         {
-            Key = "layers", Title = "Layers", Fill = true, Scrollable = true,
+            Key = "layers", Title = Tx.layers.Text, Fill = true, Scrollable = true,
             Buttons = new UiNode(UiKind.Button)
             {
-                Key = "addlayer", Icon = "plus", Tooltip = "Add Layer",
+                Key = "addlayer", Icon = "plus", Tooltip = Tx.add_layer.Text,
                 OnClick = () => c.Act("spriteEditorCommand", ("command", "transaction"), ("transaction", UiValue.ObjectOf(("type", UiValue.Of("addLayer")), ("name", UiValue.Of("Add Layer"))))),
             },
         };
         for (int i = 0; i < layers.Count; i++)
         {
             int index = i + 1;
-            string name = layers[i].Str("name", "Layer " + index);
+            string name = layers[i].Str("name", Loc.T(Tx.layer, index));
             bool visible = layers[i].Truthy("visible");
             list.Children.Add(new UiNode(UiKind.Stack) { Key = "layer" + index }.With(
                 new UiNode(UiKind.StackItem) { Key = "eye" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "eye", Icon = visible ? "eye" : "eye-slash", Tooltip = visible ? "Hide" : "Show",
+                    Key = "eye", Icon = visible ? "eye" : "eye-slash", Tooltip = visible ? Tx.hide.Text : Tx.show.Text,
                     OnClick = () => c.Act("spriteEditorCommand", ("command", "toggleVisible"), ("layer", index)),
                 }),
                 new UiNode(UiKind.StackItem) { Key = "pick", Grow = 1 }.With(new UiNode(UiKind.Button)
@@ -128,7 +129,7 @@ public static class NtosNanopaint
                 }),
                 new UiNode(UiKind.StackItem) { Key = "delete" }.With(new UiNode(UiKind.Button)
                 {
-                    Key = "delete", Icon = "trash", Tooltip = "Delete", Disabled = layers.Count <= 1,
+                    Key = "delete", Icon = "trash", Tooltip = Tx.delete.Text, Disabled = layers.Count <= 1,
                     OnClick = () => c.Act("spriteEditorCommand", ("command", "transaction"), ("transaction", UiValue.ObjectOf(
                         ("type", UiValue.Of("deleteLayer")), ("name", UiValue.Of("Delete " + name)), ("layer", UiValue.Of(index))))),
                 })));
@@ -186,15 +187,15 @@ public static class NtosNanopaint
         UiValue point = UiValue.ListOf(new[] { UiValue.Of(px), UiValue.Of(py) });
         UiValue transaction;
         if (tool == "eraser")
-            transaction = UiValue.ObjectOf(("type", UiValue.Of("eraser")), ("name", UiValue.Of("Eraser")), ("layer", UiValue.Of(layer)), ("dir", UiValue.Of("2")), ("points", UiValue.ListOf(new[] { point })));
+            transaction = UiValue.ObjectOf(("type", UiValue.Of("eraser")), ("name", UiValue.Of(Tx.eraser.Text)), ("layer", UiValue.Of(layer)), ("dir", UiValue.Of("2")), ("points", UiValue.ListOf(new[] { point })));
         else
         {
             if (string.IsNullOrEmpty(selected))
                 return;
             string colour = selected.Length == 7 ? selected + "ff" : selected;
             transaction = tool == "bucket"
-                ? UiValue.ObjectOf(("type", UiValue.Of("bucket")), ("name", UiValue.Of("Flood Fill")), ("layer", UiValue.Of(layer)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("point", point))
-                : UiValue.ObjectOf(("type", UiValue.Of("pencil")), ("name", UiValue.Of("Pencil")), ("layer", UiValue.Of(layer)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("points", UiValue.ListOf(new[] { point })));
+                ? UiValue.ObjectOf(("type", UiValue.Of("bucket")), ("name", UiValue.Of(Tx.flood_fill.Text)), ("layer", UiValue.Of(layer)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("point", point))
+                : UiValue.ObjectOf(("type", UiValue.Of("pencil")), ("name", UiValue.Of(Tx.pencil.Text)), ("layer", UiValue.Of(layer)), ("dir", UiValue.Of("2")), ("color", UiValue.Of(colour)), ("points", UiValue.ListOf(new[] { point })));
         }
         c.Act("spriteEditorCommand", ("command", "transaction"), ("transaction", transaction));
     }
@@ -233,15 +234,15 @@ public static class NtosNanopaint
                 return new UiNode(UiKind.Section) { Key = "confirm", Title = dialog.Str("title"), Width = "400px" }.With(
                     new UiNode(UiKind.Box) { Key = "message", Wrap = true, Text = dialog.Str("message") },
                     new UiNode(UiKind.Stack) { Key = "buttons", Justify = "end" }.With(
-                        new UiNode(UiKind.StackItem) { Key = "yes" }.With(new UiNode(UiKind.Button) { Key = "yes", Text = "Yes", OnClick = () => c.Act(dialog.Str("action"), args) }),
-                        new UiNode(UiKind.StackItem) { Key = "no" }.With(new UiNode(UiKind.Button) { Key = "no", Text = "No", OnClick = () => c.Act("closeDialog") })));
+                        new UiNode(UiKind.StackItem) { Key = "yes" }.With(new UiNode(UiKind.Button) { Key = "yes", Text = Tx.yes.Text, OnClick = () => c.Act(dialog.Str("action"), args) }),
+                        new UiNode(UiKind.StackItem) { Key = "no" }.With(new UiNode(UiKind.Button) { Key = "no", Text = Tx.no.Text, OnClick = () => c.Act("closeDialog") })));
             }
             case "error":
                 // tg: NanopaintErrorDialog.tsx
-                return new UiNode(UiKind.Section) { Key = "error", Title = "Error", Width = "400px" }.With(
+                return new UiNode(UiKind.Section) { Key = "error", Title = Tx.error.Text, Width = "400px" }.With(
                     new UiNode(UiKind.Box) { Key = "message", Wrap = true, Text = dialog.Str("message") },
                     new UiNode(UiKind.Stack) { Key = "buttons", Justify = "end" }.With(
-                        new UiNode(UiKind.StackItem) { Key = "ok" }.With(new UiNode(UiKind.Button) { Key = "ok", Text = "OK", OnClick = () => c.Act("closeDialog") })));
+                        new UiNode(UiKind.StackItem) { Key = "ok" }.With(new UiNode(UiKind.Button) { Key = "ok", Text = Tx.ok.Text, OnClick = () => c.Act("closeDialog") })));
             default:
                 return null;
         }
@@ -267,20 +268,20 @@ public static class NtosNanopaint
                 OnClick = () => { c.SetState("newWidth", w); c.SetState("newHeight", h); },
             });
         }
-        return new UiNode(UiKind.Section) { Key = "newdialog", Title = "New Image", Width = "400px" }.With(
+        return new UiNode(UiKind.Section) { Key = "newdialog", Title = Tx.new_image.Text, Width = "400px" }.With(
             new UiNode(UiKind.LabeledList) { Key = "size" }.With(
-                new UiNode(UiKind.LabeledItem) { Key = "width", Label = "Width" }.With(new UiNode(UiKind.NumberInput)
+                new UiNode(UiKind.LabeledItem) { Key = "width", Label = Tx.width.Text }.With(new UiNode(UiKind.NumberInput)
                 {
                     Key = "width", Value = width, MinValue = min, MaxValue = max, Step = 1, OnChange = v => c.SetState("newWidth", (int)Math.Round(v)),
                 }),
-                new UiNode(UiKind.LabeledItem) { Key = "height", Label = "Height" }.With(new UiNode(UiKind.NumberInput)
+                new UiNode(UiKind.LabeledItem) { Key = "height", Label = Tx.height.Text }.With(new UiNode(UiKind.NumberInput)
                 {
                     Key = "height", Value = height, MinValue = min, MaxValue = max, Step = 1, OnChange = v => c.SetState("newHeight", (int)Math.Round(v)),
                 })),
-            templateButtons.Count > 0 ? new UiNode(UiKind.Collapsible) { Key = "templates", Title = "Templates" }.With(templateButtons) : null,
+            templateButtons.Count > 0 ? new UiNode(UiKind.Collapsible) { Key = "templates", Title = Tx.templates.Text }.With(templateButtons) : null,
             new UiNode(UiKind.Stack) { Key = "buttons", Justify = "end" }.With(
-                new UiNode(UiKind.StackItem) { Key = "ok" }.With(new UiNode(UiKind.Button) { Key = "create", Text = "OK", OnClick = () => c.Act("new", ("width", width), ("height", height)) }),
-                new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Key = "cancel", Text = "Cancel", OnClick = () => c.Act("closeDialog") })));
+                new UiNode(UiKind.StackItem) { Key = "ok" }.With(new UiNode(UiKind.Button) { Key = "create", Text = Tx.ok.Text, OnClick = () => c.Act("new", ("width", width), ("height", height)) }),
+                new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Key = "cancel", Text = Tx.cancel.Text, OnClick = () => c.Act("closeDialog") })));
     }
 
     // tg: NanopaintSelectDialog.tsx: the drive's or the disk's files, a name typed or picked, the file type, the confirm
@@ -298,8 +299,8 @@ public static class NtosNanopaint
         IReadOnlyList<UiValue> files = data.Arr(tab == "drive" ? "driveFiles" : "diskFiles");
 
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs", Vertical = true }.With(
-            new UiNode(UiKind.Tab) { Key = "drive", Text = "Local Drive", Selected = tab == "drive", OnClick = () => c.SetState("selectTab", "drive") },
-            diskInserted ? new UiNode(UiKind.Tab) { Key = "disk", Text = "Data Disk", Selected = tab == "disk", OnClick = () => c.SetState("selectTab", "disk") } : null);
+            new UiNode(UiKind.Tab) { Key = "drive", Text = Tx.local_drive.Text, Selected = tab == "drive", OnClick = () => c.SetState("selectTab", "drive") },
+            diskInserted ? new UiNode(UiKind.Tab) { Key = "disk", Text = Tx.data_disk.Text, Selected = tab == "disk", OnClick = () => c.SetState("selectTab", "disk") } : null);
         var list = new UiNode(UiKind.Stack) { Key = "files", Vertical = true };
         for (int i = 0; i < files.Count; i++)
         {
@@ -345,6 +346,6 @@ public static class NtosNanopaint
                 })),
             new UiNode(UiKind.Stack) { Key = "buttons", Justify = "end" }.With(
                 new UiNode(UiKind.StackItem) { Key = "confirm" }.With(new UiNode(UiKind.Button) { Key = "confirm", Text = dialog.Str("confirmText"), OnClick = Confirm }),
-                new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Key = "cancel", Text = "Cancel", OnClick = () => c.Act("closeDialog") })));
+                new UiNode(UiKind.StackItem) { Key = "cancel" }.With(new UiNode(UiKind.Button) { Key = "cancel", Text = Tx.cancel.Text, OnClick = () => c.Act("closeDialog") })));
     }
 }

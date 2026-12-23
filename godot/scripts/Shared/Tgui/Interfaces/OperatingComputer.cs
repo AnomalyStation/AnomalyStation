@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_OperatingComputer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,10 +24,10 @@ public static class OperatingComputer
     // tg: types.ts:46  damageTypes
     private static readonly (string Label, string Type)[] DamageTypes =
     {
-        ("Brute", "bruteLoss"),
-        ("Burn", "fireLoss"),
-        ("Toxin", "toxLoss"),
-        ("Respiratory", "oxyLoss"),
+        (Tx.brute.Text, "bruteLoss"),
+        (Tx.burn.Text, "fireLoss"),
+        (Tx.toxin.Text, "toxLoss"),
+        (Tx.respiratory.Text, "oxyLoss"),
     };
 
     // tg: index.tsx:16
@@ -42,9 +43,9 @@ public static class OperatingComputer
         string[] pinned = c.UseState(PinnedKey, Array.Empty<string>());
 
         UiNode Tab(int index, string text) => new UiNode(UiKind.Tab) { Key = "tab" + index, Text = text, Selected = tab == index, OnClick = () => c.SetState(TabKey, index) };
-        var tabs = new UiNode(UiKind.Tabs) { Key = "tabs", Fluid = true }.With(Tab(PatientState, "Patient State"), Tab(OperationCatalog, "Operation Catalog"));
+        var tabs = new UiNode(UiKind.Tabs) { Key = "tabs", Fluid = true }.With(Tab(PatientState, Tx.patient_state.Text), Tab(OperationCatalog, Tx.operation_catalog.Text));
         if (techwebs.Count > 0)
-            tabs.With(Tab(Experiments, "Experiments"));
+            tabs.With(Tab(Experiments, Tx.experiments.Text));
 
         UiNode body = tab switch
         {
@@ -61,7 +62,7 @@ public static class OperatingComputer
                 new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(body),
                 new UiNode(UiKind.StackItem) { Key = "footer", TextAlign = "right", Color = "label", FontSize = "0.7em" }.With(
                     new UiNode(UiKind.Section) { Key = "copyright" }.With(
-                        new UiNode(UiKind.Box) { Key = "text", Text = "DefOS 1.0 © Nanotrasen-Deforest Corporation. All rights reserved.", Color = "label", FontSize = "0.7em", TextAlign = "right" }))));
+                        new UiNode(UiKind.Box) { Key = "text", Text = Tx.defos_1_0_nanotrasen_deforest_corporatio.Text, Color = "label", FontSize = "0.7em", TextAlign = "right" }))));
     }
 
     private static void SetPinned(TguiContext c, string[] pinned, string name) =>
@@ -78,7 +79,7 @@ public static class OperatingComputer
         // operation names may be "make incision", "lobotomy", or "disarticulation (amputation)"
         string name = operation.Str("name"), toolRec = operation.Str("tool_rec");
         if (string.IsNullOrEmpty(name))
-            return ("Error Surgery", "Error", null);
+            return (Tx.error_surgery.Text, Tx.error.Text, null);
         int parenthesis = name.IndexOf('(', StringComparison.Ordinal);
         if (parenthesis == -1)
             return (CapitalizeFirst(name), toolRec, null);
@@ -112,21 +113,21 @@ public static class OperatingComputer
         string OptionalTitle()
         {
             if (optionalRequirements.Count == 1)
-                return hardRequirements.Count == 0 ? "The following is optional:" : "Additionally, the following is optional:";
-            return hardRequirements.Count == 0 ? "All of the following are optional:" : "Additionally, all of the following are optional:";
+                return hardRequirements.Count == 0 ? Tx.the_following_is_optional.Text : Tx.additionally_the_following_is_optional.Text;
+            return hardRequirements.Count == 0 ? Tx.all_of_the_following_are_optional.Text : Tx.additionally_all_of_the_following_are_op.Text;
         }
 
         string BlockedTitle()
         {
             if (blockedRequirements.Count == 1)
-                return hardRequirements.Count == 0 ? "The following would block the procedure:" : "However, the following would block the procedure:";
-            return hardRequirements.Count == 0 ? "Any of the following would block the procedure:" : "However, any of the following would block the procedure:";
+                return hardRequirements.Count == 0 ? Tx.the_following_would_block_the_procedure.Text : Tx.however_the_following_would_block_the_pr.Text;
+            return hardRequirements.Count == 0 ? Tx.any_of_the_following_would_block_the.Text : Tx.however_any_of_the_following_would_block.Text;
         }
 
         return new List<(string, List<string>)>
         {
-            ((hardRequirements.Count == 1 ? "The" : "All of the") + " following are required:", hardRequirements),
-            ("Additionally, one of the following is required:", softRequirements),
+            ((hardRequirements.Count == 1 ? Tx.the.Text : Tx.all_of_the.Text) + " following are required:", hardRequirements),
+            (Tx.additionally_one_of_the_following_is_req.Text, softRequirements),
             (OptionalTitle(), optionalRequirements),
             (BlockedTitle(), blockedRequirements),
         };
@@ -139,11 +140,11 @@ public static class OperatingComputer
     {
         if (!c.Data.Truthy("has_table"))
             return new UiNode(UiKind.Section) { Key = "patient_state", Fill = true }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "notable", Color = "yellow", TextAlign = "center", Text = "No table detected" });
+                new UiNode(UiKind.NoticeBox) { Key = "notable", Color = "yellow", TextAlign = "center", Text = Tx.no_table_detected.Text });
         UiValue patient = c.Data.Field("patient");
         if (patient == null || patient.Kind != UiValueKind.Object)
             return new UiNode(UiKind.Section) { Key = "patient_state", Fill = true }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "nopatient", Color = "red", TextAlign = "center", Text = "No patient detected" });
+                new UiNode(UiKind.NoticeBox) { Key = "nopatient", Color = "red", TextAlign = "center", Text = Tx.no_patient_detected.Text });
         return new UiNode(UiKind.Section) { Key = "patient_state", Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "column", Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "main" }.With(PatientStateMainStateView(patient)),
@@ -157,9 +158,9 @@ public static class OperatingComputer
         double health = patient.Num("health"), maxHealth = patient.Num("maxHealth");
         double bloodLevel = patient.Num("blood_level"), standardBlood = patient.Num("standard_blood_level");
         var list = new UiNode(UiKind.LabeledList) { Key = "vitals" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "row:state", Label = "State", Color = patient.Str("statstate"), Text = patient.Str("stat") },
-            new UiNode(UiKind.LabeledItem) { Key = "row:blood_type", Label = "Blood Type", Text = patient.Str("blood_type") is { Length: > 0 } bt ? bt : "Unable to determine blood type" },
-            new UiNode(UiKind.LabeledItem) { Key = "row:health", Label = "Health" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "row:state", Label = Tx.state.Text, Color = patient.Str("statstate"), Text = patient.Str("stat") },
+            new UiNode(UiKind.LabeledItem) { Key = "row:blood_type", Label = Tx.blood_type.Text, Text = patient.Str("blood_type") is { Length: > 0 } bt ? bt : Tx.unable_to_determine_blood_type.Text },
+            new UiNode(UiKind.LabeledItem) { Key = "row:health", Label = Tx.health.Text }.With(
                 new UiNode(UiKind.ProgressBar)
                 {
                     Key = "health",
@@ -169,7 +170,7 @@ public static class OperatingComputer
                     Color = health >= 0 ? "good" : "average",
                     Text = Math.Round(health, MidpointRounding.AwayFromZero) + "%",
                 }),
-            new UiNode(UiKind.LabeledItem) { Key = "row:blood", Label = "Blood Level" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "row:blood", Label = Tx.blood_level.Text }.With(
                 new UiNode(UiKind.ProgressBar)
                 {
                     Key = "blood",
@@ -229,7 +230,7 @@ public static class OperatingComputer
         var list = new UiNode(UiKind.Stack) { Key = "operations", Vertical = true, Fill = true };
         if (possibleNextOperations.Count == 0)
             list.With(new UiNode(UiKind.StackItem) { Key = "none" }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "none", Color = "green", TextAlign = "center", Text = "No operations available" }));
+                new UiNode(UiKind.NoticeBox) { Key = "none", Color = "green", TextAlign = "center", Text = Tx.no_operations_available.Text }));
         else
         {
             foreach (UiValue operation in possibleNextOperations.Where(operation => filterByTool == allTools[0] || operation.Str("tool_rec").Contains(filterByTool, StringComparison.Ordinal)))
@@ -240,13 +241,13 @@ public static class OperatingComputer
                 bool priority = operation.Truthy("priority");
                 var tooltip = new List<string>();
                 if (priority)
-                    tooltip.Add("! Recommended next step");
+                    tooltip.Add(Tx.recommended_next_step.Text);
                 if (isPinned)
-                    tooltip.Add("Pinned");
+                    tooltip.Add(Tx.pinned.Text);
                 tooltip.Add(operation.Str("desc"));
-                tooltip.Add($"Left click {(isPinned ? "unpins operation from" : "pins operation to")} the top.");
+                tooltip.Add($"Left click {(isPinned ? Tx.unpins_operation_from.Text : Tx.pins_operation_to.Text)} the top.");
                 if (operation.Truthy("show_in_list"))
-                    tooltip.Add("Right click opens operation info.");
+                    tooltip.Add(Tx.right_click_opens_operation_info.Text);
                 var row = new UiNode(UiKind.Stack) { Key = "row", Fill = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "name", Text = name });
                 if (priority)
@@ -284,14 +285,14 @@ public static class OperatingComputer
         return new UiNode(UiKind.Section)
         {
             Key = "possible",
-            Title = "Possible Operations",
+            Title = Tx.possible_operations.Text,
             Scrollable = true,
             Fill = true,
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "filter",
                 Icon = "filter",
-                Tooltip = "Filter by recommended tool. Right click to reset.",
+                Tooltip = Tx.filter_by_recommended_tool_right_click_t.Text,
                 Width = "100px",
                 Selected = filterByTool != allTools[0],
                 Text = CapitalizeFirst(filterByTool),
@@ -347,7 +348,7 @@ public static class OperatingComputer
                 {
                     Key = "search",
                     Width = "215px",
-                    Tooltip = "Search...",
+                    Tooltip = Tx.search.Text,
                     TextValue = searchText,
                     OnInput = value => c.SetState(QueryKey, value),
                 },
@@ -355,9 +356,9 @@ public static class OperatingComputer
                 {
                     Key = "robotic",
                     Icon = "filter",
-                    Tooltip = "Filter out robotic surgeries.",
+                    Tooltip = Tx.filter_out_robotic_surgeries.Text,
                     Selected = filterRobotic,
-                    Text = "Hide Mechanic",
+                    Text = Tx.hide_mechanic.Text,
                     OnClick = () => c.SetState(RoboticKey, !filterRobotic),
                 },
                 new UiNode(UiKind.Button)
@@ -365,7 +366,7 @@ public static class OperatingComputer
                     Key = "sort",
                     Width = "75px",
                     Icon = "sort",
-                    Tooltip = "Cycle between sorting methods.",
+                    Tooltip = Tx.cycle_between_sorting_methods.Text,
                     Text = CapitalizeFirst(sortType),
                     OnClick = () => c.SetState(SortKey, sortType == "default" ? "name" : sortType == "name" ? "tool" : "default"),
                 }),
@@ -403,7 +404,7 @@ public static class OperatingComputer
                         new UiNode(UiKind.Stack) { Key = "body", Vertical = true }.With(
                             new UiNode(UiKind.StackItem) { Key = "desc", Text = surgery.Str("desc"), Bold = true, Wrap = true },
                             new UiNode(UiKind.StackItem) { Key = "requirements" }.With(
-                                new UiNode(UiKind.Collapsible) { Key = "req:" + opName, Title = "Requirements", Open = isPinned }.With(requirements)))))));
+                                new UiNode(UiKind.Collapsible) { Key = "req:" + opName, Title = Tx.requirements.Text, Open = isPinned }.With(requirements)))))));
         }
         return section;
     }
@@ -422,13 +423,13 @@ public static class OperatingComputer
                 new UiNode(UiKind.Section)
                 {
                     Key = "servers",
-                    Title = "Servers",
+                    Title = Tx.servers.Text,
                     Fill = true,
-                    Buttons = new UiNode(UiKind.Button) { Key = "open", Text = "Open Config", OnClick = () => c.Act("open_experiments") },
+                    Buttons = new UiNode(UiKind.Button) { Key = "open", Text = Tx.open_config.Text, OnClick = () => c.Act("open_experiments") },
                 }.With(servers)));
         if (techwebs.Any(e => e.Truthy("selected")))
         {
-            var list = new UiNode(UiKind.Section) { Key = "list", Title = "Experiments", Scrollable = true, Fill = true };
+            var list = new UiNode(UiKind.Section) { Key = "list", Title = Tx.experiments.Text, Scrollable = true, Fill = true };
             if (experiments.Count > 0)
             {
                 // tg: ExperimentView.tsx:29  experiments.sort((a, b) => (a.name > b.name ? 1 : -1)).map((exp, i) => <Experiment key={i} exp={exp} can_select={false} />)
@@ -436,7 +437,7 @@ public static class OperatingComputer
                     list.With(ExperimentConfigure.Experiment(c, exp, null, canSelect: false));
             }
             else
-                list.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "yellow", Text = "No experiments found!" });
+                list.With(new UiNode(UiKind.NoticeBox) { Key = "none", Color = "yellow", Text = Tx.no_experiments_found.Text });
             column.With(new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(list));
         }
         return column;

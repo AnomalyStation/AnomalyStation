@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Policypanel;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -25,7 +26,7 @@ public static class Policypanel
 
         string text = current.Length > 0 ? c.Data.Field("policy")?.Field(current)?.AsStr("") ?? "" : "";
         c.WindowTheme = "admin";
-        return c.Window(400, 300, "Policy Panel", new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+        return c.Window(400, 300, Tx.policy_panel.Text, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "top" }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "dropdown", Width = "50%" }.With(new UiNode(UiKind.Dropdown)
                 {
@@ -33,9 +34,9 @@ public static class Policypanel
                 }),
                 new UiNode(UiKind.StackItem) { Key = "search", Width = "50%" }.With(new UiNode(UiKind.Input)
                 {
-                    Key = "policy-search", Fluid = true, Tooltip = "Search...", OnInput = v => c.Local.SetQuiet("typed", v ?? ""), OnEnter = () => HandleSearch(c.UseState("typed", "")),
+                    Key = "policy-search", Fluid = true, Tooltip = Tx.search.Text, OnInput = v => c.Local.SetQuiet("typed", v ?? ""), OnEnter = () => HandleSearch(c.UseState("typed", "")),
                 }))),
             new UiNode(UiKind.StackItem) { Key = "text", Height = "100%" }.With(new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(
-                new UiNode(UiKind.Box) { Key = "quote", FontSize = "16px", Text = text.Length > 0 ? text : "Select a policy to view. These policies are displayed to players upon gaining the relevant role." }))));
+                new UiNode(UiKind.Box) { Key = "quote", FontSize = "16px", Text = text.Length > 0 ? text : Tx.select_a_policy_to_view_these_policies.Text }))));
     }
 }

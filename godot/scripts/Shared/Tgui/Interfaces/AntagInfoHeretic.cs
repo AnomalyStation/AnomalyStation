@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoHeretic;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -39,7 +40,7 @@ public static class AntagInfoHeretic
         UiValue currentPath = paths.FirstOrDefault(path => tiers.Any(tier => tier.Arr("nodes").Any(node =>
             node.Truthy("done") && node.Str("path") == path.Field("starting_knowledge").Str("path"))));
 
-        string[] labels = { "Information", "Paths", "Research" };
+        string[] labels = { Tx.information.Text, Tx.paths.Text, Tx.research.Text };
         string[] icons = { "info", "info", "book" };
         var tabs = new UiNode(UiKind.Tabs) { Key = "tabs", Fluid = true };
         for (int i = 0; i < labels.Length; i++)
@@ -89,36 +90,29 @@ public static class AntagInfoHeretic
         {
             // tg: AntagInfoHeretic.tsx:133  ObjectivePrintout with the Reject Ascension button
             column.With(new UiNode(UiKind.StackItem) { Key = "objectives" }.With(Objectives.ObjectivePrintout(data.Arr("objectives"),
-                titleMessage: canChange ? "In order to ascend, you have these tasks to fulfill" : "Use your dark knowledge to fulfil your personal goal",
-                objectiveFollowup: Objectives.ReplaceObjectivesButton(c, canChange, "Reject Ascension", "red",
-                    "Turn your back on the Mansus to accomplish a task of your choosing. Selecting this option will prevent you from ascending!"))));
+                titleMessage: canChange ? Tx.in_order_to_ascend_you_have_these.Text : Tx.use_your_dark_knowledge_to_fulfil_your.Text,
+                objectiveFollowup: Objectives.ReplaceObjectivesButton(c, canChange, Tx.reject_ascension.Text, "red",
+                    Tx.turn_your_back_on_the_mansus_to.Text))));
         }
-        return new UiNode(UiKind.Section) { Key = "intro", Title = "You are the Heretic!", Fill = true, Scrollable = true, FontSize = "14px" }.With(column);
+        return new UiNode(UiKind.Section) { Key = "intro", Title = Tx.you_are_the_heretic.Text, Fill = true, Scrollable = true, FontSize = "14px" }.With(column);
     }
 
     // tg: AntagInfoHeretic.tsx:162  FlavorSection
     private static UiNode FlavorSection() =>
         new UiNode(UiKind.StackItem) { Key = "flavor" }.With(new UiNode(UiKind.Stack) { Key = "flavor", Vertical = true, TextAlign = "center" }.With(
-            Paragraph("flavor1", "<i>Another day at a meaningless job. You feel a " + Span(HereticBlue, "shimmer") + " around you, as a realization of something "
-                + Span(HereticRed, "strange") + " in the air unfolds. You look inwards and discover something that will change your life.</i>", "14px"),
-            Paragraph("flavor2", "<b>The " + Span(HereticPurple, "Gates of Mansus") + " open up to your mind.</b>", "14px")));
+            Paragraph("flavor1", Loc.T(Tx.another_day_at_a_meaningless_job_you, Span(HereticBlue, "shimmer"), Span(HereticRed, "strange")), "14px"),
+            Paragraph("flavor2", Loc.T(Tx.the_open_up_to_your_mind, Span(HereticPurple, Tx.gates_of_mansus.Text)), "14px")));
 
     // tg: AntagInfoHeretic.tsx:189  GuideSection
     private static UiNode GuideSection(UiValue data)
     {
         string pointsToAura = TguiFormat.JsNumber(data.Num("points_to_aura"));
         return new UiNode(UiKind.StackItem) { Key = "guide" }.With(new UiNode(UiKind.Stack) { Key = "guide", Vertical = true }.With(
-            Paragraph("influences", "- Find reality smashing " + Span(HereticPurple, "influences") + " around the station invisible to the normal eye and <b>right click</b> on them to harvest them for "
-                + Span(HereticBlue, "knowledge points") + ". Tapping them makes them visible to all after a short time. Dreaming of Mansus may help to find them.", "12px"),
-            Paragraph("heart", "- Use your " + Span(HereticRed, "Living Heart action") + " to track down " + Span(HereticRed, "sacrifice targets")
-                + ", but be careful: Pulsing it will produce a heartbeat sound that nearby people may hear. This action is tied to your <b>heart</b> - if you lose it, you must complete a ritual to regain it.", "12px"),
-            Paragraph("rune", "- Draw a " + Span(HereticGreen, "transmutation rune") + " by using a drawing tool (a pen or crayon) on the floor while having "
-                + Span(HereticGreen, "Mansus Grasp") + " active in your other hand. This rune allows you to complete rituals and sacrifices.", "12px"),
-            Paragraph("sacrifice", "- Follow your " + Span(HereticRed, "Living Heart") + " to find your targets. Bring them back to a " + Span(HereticGreen, "transmutation rune")
-                + " in critical or worse condition to " + Span(HereticRed, "sacrifice") + " them for " + Span(HereticBlue, "knowledge points") + ". The Mansus <b>ONLY</b> accepts targets pointed to by the "
-                + Span(HereticRed, "Living Heart") + ".", "12px"),
-            Paragraph("aura", "- Accumulating a total of <b>" + pointsToAura + "</b> " + Span(HereticBlue, "knowledge points") + " will manifest a visible aura of "
-                + Span(HereticPurple, "Mansus energy") + " around you. This aura will be visible to all those around you and will mark you as a Heretic. Consider the risks before accumulating too much knowledge!", "12px")));
+            Paragraph("influences", Loc.T(Tx.find_reality_smashing_around_the_station, Span(HereticPurple, "influences"), Span(HereticBlue, Tx.knowledge_points.Text)), "12px"),
+            Paragraph("heart", Loc.T(Tx.use_your_to_track_down_but_be, Span(HereticRed, Tx.living_heart_action.Text), Span(HereticRed, Tx.sacrifice_targets.Text)), "12px"),
+            Paragraph("rune", Loc.T(Tx.draw_a_by_using_a_drawing_tool, Span(HereticGreen, Tx.transmutation_rune.Text), Span(HereticGreen, Tx.mansus_grasp.Text)), "12px"),
+            Paragraph("sacrifice", Loc.T(Tx.follow_your_to_find_your_targets_bring, Span(HereticRed, Tx.living_heart.Text), Span(HereticGreen, Tx.transmutation_rune.Text), Span(HereticRed, "sacrifice"), Span(HereticBlue, Tx.knowledge_points.Text), Span(HereticRed, Tx.living_heart.Text)), "12px"),
+            Paragraph("aura", Loc.T(Tx.accumulating_a_total_of_will_manifest_a, pointsToAura, Span(HereticBlue, Tx.knowledge_points.Text), Span(HereticPurple, Tx.mansus_energy.Text)), "12px")));
     }
 
     private static string Points(double charges) => "knowledge point" + (charges != 1 ? "s" : "");
@@ -129,10 +123,10 @@ public static class AntagInfoHeretic
         double charges = data.Num("charges");
         var column = new UiNode(UiKind.Stack) { Key = "information", Vertical = true, Fill = true };
         if (data.Truthy("ascended"))
-            column.With(Paragraph("ascended", "You have <span style='font-size:24px;color:yellow'>ASCENDED</span>!"));
+            column.With(Paragraph("ascended", Tx.you_have_ascended.Text));
         column.With(
-            Paragraph("points", "You have <b>" + TguiFormat.JsNumber(charges) + "</b> " + Span(HereticBlue, Points(charges)) + "."),
-            Paragraph("sacrifices", "You have made a total of <b>" + TguiFormat.JsNumber(data.Num("total_sacrifices")) + "</b> " + Span(HereticRed, "sacrifices") + "."));
+            Paragraph("points", Loc.T(Tx.you_have, TguiFormat.JsNumber(charges), Span(HereticBlue, Points(charges)))),
+            Paragraph("sacrifices", Loc.T(Tx.you_have_made_a_total_of, TguiFormat.JsNumber(data.Num("total_sacrifices")), Span(HereticRed, "sacrifices"))));
         return new UiNode(UiKind.StackItem) { Key = "information" }.With(column);
     }
 
@@ -142,7 +136,7 @@ public static class AntagInfoHeretic
         List<UiValue> nodesToShow = data.Arr("knowledge_tiers").Where(tier => tier.Arr("nodes").Count > 0).ToList();
         var column = new UiNode(UiKind.Stack) { Key = "tiers", Vertical = true };
         if (nodesToShow.Count == 0)
-            column.With(TextItem("none", "None!"));
+            column.With(TextItem("none", Tx.none.Text));
         for (int i = 0; i < nodesToShow.Count; i++)
         {
             var row = new UiNode(UiKind.Stack) { Key = "tier" + i, Justify = "center", Align = "center", Wrap = true };
@@ -150,8 +144,8 @@ public static class AntagInfoHeretic
                 row.With(KnowledgeNode(c, data, node, node.Str("category")));
             column.With(new UiNode(UiKind.StackItem) { Key = "tier" + i }.With(row, new UiNode(UiKind.Divider) { Key = "rule" + i }));
         }
-        return new UiNode(UiKind.Section) { Key = "tree", Title = "Research Tree", Fill = true, Scrollable = true }.With(
-            new UiNode(UiKind.Box) { Key = "dawn", TextAlign = "center", FontSize = "32px", Bold = true, Color = "yellow", Text = "DAWN" },
+        return new UiNode(UiKind.Section) { Key = "tree", Title = Tx.research_tree.Text, Fill = true, Scrollable = true }.With(
+            new UiNode(UiKind.Box) { Key = "dawn", TextAlign = "center", FontSize = "32px", Bold = true, Color = "yellow", Text = Tx.dawn.Text },
             column);
     }
 
@@ -197,7 +191,7 @@ public static class AntagInfoHeretic
             picture.With(new UiNode(UiKind.Box)
             {
                 Key = "cost", Color = "white", Bold = true, Width = "16px", TextAlign = "center",
-                Text = cost > 0 ? TguiFormat.JsNumber(cost) : "FREE",
+                Text = cost > 0 ? TguiFormat.JsNumber(cost) : Tx.free.Text,
             });
         }
 
@@ -210,7 +204,7 @@ public static class AntagInfoHeretic
 
         var item = new UiNode(UiKind.StackItem) { Key = "node:" + path }.With(button);
         if (ascension)
-            item.With(new UiNode(UiKind.Box) { Key = "dusk", TextAlign = "center", FontSize = "32px", Bold = true, Color = "#bd54e0", Text = "DUSK" });
+            item.With(new UiNode(UiKind.Box) { Key = "dusk", TextAlign = "center", FontSize = "32px", Bold = true, Color = "#bd54e0", Text = Tx.dusk.Text });
         return item;
     }
 
@@ -225,9 +219,9 @@ public static class AntagInfoHeretic
             foreach (UiValue knowledge in tier)
                 row.With(KnowledgeNode(c, data, knowledge, knowledge.Str("category")));
             column.With(new UiNode(UiKind.StackItem) { Key = "tier" + tier.Key }.With(
-                new UiNode(UiKind.Box) { Key = "label", Text = "Tier " + tier.Key }, row, new UiNode(UiKind.Divider) { Key = "rule" }));
+                new UiNode(UiKind.Box) { Key = "label", Text = Loc.T(Tx.tier, tier.Key) }, row, new UiNode(UiKind.Divider) { Key = "rule" }));
         }
-        return new UiNode(UiKind.Section) { Key = "shop", Title = "Knowledge Shop", Fill = true, Scrollable = true }.With(column);
+        return new UiNode(UiKind.Section) { Key = "shop", Title = Tx.knowledge_shop.Text, Fill = true, Scrollable = true }.With(column);
     }
 
     // tg: AntagInfoHeretic.tsx:502  ResearchInfo
@@ -241,7 +235,7 @@ public static class AntagInfoHeretic
         return new UiNode(UiKind.Stack) { Key = "research", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "points", TextAlign = "center" }.With(new UiNode(UiKind.Html)
             {
-                Key = "points", FontSize = "20px", TextValue = "You have <b>" + TguiFormat.JsNumber(charges) + "</b> " + Span(HereticBlue, Points(charges)) + " to spend.",
+                Key = "points", FontSize = "20px", TextValue = Loc.T(Tx.you_have_to_spend, TguiFormat.JsNumber(charges), Span(HereticBlue, Points(charges))),
             }),
             new UiNode(UiKind.StackItem) { Key = "columns", Grow = 1 }.With(columns));
     }
@@ -251,8 +245,8 @@ public static class AntagInfoHeretic
     {
         if (paths.Count == 0)
         {
-            return new UiNode(UiKind.Section) { Key = "paths", Title = "Paths", Fill = true }.With(
-                new UiNode(UiKind.NoticeBox) { Key = "none", Text = "No path of the Mansus is open yet." });
+            return new UiNode(UiKind.Section) { Key = "paths", Title = Tx.paths.Text, Fill = true }.With(
+                new UiNode(UiKind.NoticeBox) { Key = "none", Text = Tx.no_path_of_the_mansus_is_open.Text });
         }
         int bought = currentPath == null ? -1 : paths.ToList().FindIndex(path => path.Str("route") == currentPath.Str("route"));
         int currentTab = Math.Clamp(c.UseState("path_tab", bought != -1 ? bought : 0), 0, paths.Count - 1);
@@ -304,22 +298,22 @@ public static class AntagInfoHeretic
                 new UiNode(UiKind.Html)
                 {
                     Key = "complexity", FontSize = "16px",
-                    TextValue = "<b>Complexity: " + Span("color:" + path.Str("complexity_color"), path.Str("complexity")) + "</b>",
+                    TextValue = Loc.T(Tx.complexity, Span("color:" + path.Str("complexity_color"), path.Str("complexity"))),
                 }),
             new UiNode(UiKind.StackItem) { Key = "description" }.With(description),
             new UiNode(UiKind.Divider) { Key = "divider1" },
             new UiNode(UiKind.StackItem) { Key = "passive_row" }.With(new UiNode(UiKind.Stack) { Key = "passive_row" }.With(
                 new UiNode(UiKind.StackItem) { Key = "passive", Width = "50%" }.With(new UiNode(UiKind.Stack) { Key = "passive", Vertical = true }.With(
-                    TextItem("name", "Passive: " + passive.Str("name"), bold: true),
+                    TextItem("name", Loc.T(Tx.passive, passive.Str("name")), bold: true),
                     Paragraph("recharge", "<i>" + passive.Str("recharge") + "</i>"),
                     TextItem("level1", passiveLines.Count > 0 ? passiveLines[0].AsStr() : ""))),
                 new UiNode(UiKind.StackItem) { Key = "abilities", Width = "50%" }.With(new UiNode(UiKind.Stack) { Key = "abilities_column", Vertical = true }.With(
-                    TextItem("title", "Path Abilities:", bold: true),
+                    TextItem("title", Tx.path_abilities.Text, bold: true),
                     new UiNode(UiKind.StackItem) { Key = "nodes" }.With(abilities))))),
             new UiNode(UiKind.Divider) { Key = "divider2" },
             new UiNode(UiKind.StackItem) { Key = "procons" }.With(new UiNode(UiKind.Stack) { Key = "procons" }.With(
-                new UiNode(UiKind.StackItem) { Key = "pros", Width = "50%" }.With(PathProCons("pros", path.Arr("pros"), "Pros")),
-                new UiNode(UiKind.StackItem) { Key = "cons", Width = "50%" }.With(PathProCons("cons", path.Arr("cons"), "Cons")))));
+                new UiNode(UiKind.StackItem) { Key = "pros", Width = "50%" }.With(PathProCons("pros", path.Arr("pros"), Tx.pros.Text)),
+                new UiNode(UiKind.StackItem) { Key = "cons", Width = "50%" }.With(PathProCons("cons", path.Arr("cons"), Tx.cons.Text)))));
     }
 
     // tg: AntagInfoHeretic.tsx:668  PathContentSelected
@@ -331,14 +325,14 @@ public static class AntagInfoHeretic
         for (int i = 0; i < lines.Count; i++)
             column.With(TextItem("line" + i, lines[i].AsStr()));
         column.With(
-            TextItem("passive", "Passive: " + passive.Str("name") + ", level: " + TguiFormat.JsNumber(passiveLevel), bold: true),
+            TextItem("passive", Loc.T(Tx.passive_level, passive.Str("name"), TguiFormat.JsNumber(passiveLevel)), bold: true),
             Paragraph("recharge", "<i>" + passive.Str("recharge") + "</i>"));
         IReadOnlyList<UiValue> levels = passive.Arr("description");
         for (int i = 0; i < levels.Count; i++)
         {
-            column.With(TextItem("level" + i, "Level " + (i + 1) + "\n" + levels[i].AsStr(), color: passiveLevel >= i + 1 ? "#62cc67" : "#808080"));
+            column.With(TextItem("level" + i, Loc.T(Tx.level, i + 1, levels[i].AsStr()), color: passiveLevel >= i + 1 ? "#62cc67" : "#808080"));
         }
-        column.With(TextItem("tips_title", "Tips:", bold: true, align: "left"));
+        column.With(TextItem("tips_title", Tx.tips.Text, bold: true, align: "left"));
         IReadOnlyList<UiValue> tips = path.Arr("tips");
         for (int i = 0; i < tips.Count; i++)
             column.With(TextItem("tip" + i, "• " + tips[i].AsStr(), align: "left"));

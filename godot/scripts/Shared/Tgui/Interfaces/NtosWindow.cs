@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosWindow;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -47,16 +48,16 @@ public static class NtosWindow
         }
         if (showExit)
         {
-            right.Add(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "minimize", Color = "transparent", Icon = "window-minimize-o", Tooltip = "Minimize", OnClick = () => c.Act("PC_minimize") }));
-            right.Add(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "close", Color = "transparent", Icon = "window-close-o", Tooltip = "Close", OnClick = () => c.Act("PC_exit") }));
+            right.Add(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "minimize", Color = "transparent", Icon = "window-minimize-o", Tooltip = Tx.minimize.Text, OnClick = () => c.Act("PC_minimize") }));
+            right.Add(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "close", Color = "transparent", Icon = "window-close-o", Tooltip = Tx.close.Text, OnClick = () => c.Act("PC_exit") }));
         }
         else
-            right.Add(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "shutdown", Color = "transparent", Icon = "power-off", Tooltip = "Power off", OnClick = () => c.Act("PC_shutdown") }));
+            right.Add(new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "shutdown", Color = "transparent", Icon = "power-off", Tooltip = Tx.power_off.Text, OnClick = () => c.Act("PC_shutdown") }));
 
         var header_row = new UiNode(UiKind.Stack) { Key = "ntosheader", Align = "center" }.With(
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "calendar", Color = "transparent", Icon = "calendar", Tooltip = stationDate }),
             new UiNode(UiKind.StackItem) { Key = "time", Bold = true, Text = stationTime },
-            new UiNode(UiKind.StackItem) { Key = "os", Opacity = 0.33, Text = (theme == "syndicate" ? "Syndix" : "NtOS") + (lowPower ? " - RUNNING ON LOW POWER MODE" : "") },
+            new UiNode(UiKind.StackItem) { Key = "os", Opacity = 0.33, Text = (theme == "syndicate" ? Tx.syndix.Text : "NtOS") + (lowPower ? Tx.running_on_low_power_mode.Text : "") },
             new UiNode(UiKind.StackItem) { Grow = 1 },
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Stack) { Align = "center" }.With(right)));
 

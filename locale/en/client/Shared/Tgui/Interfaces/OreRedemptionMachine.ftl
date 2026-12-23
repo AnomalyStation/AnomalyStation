@@ -1,0 +1,15 @@
+ore-redemption-machine = Ore Redemption Machine
+this-machine-only-accepts-ore-gibtonite = This machine only accepts ore. Gibtonite and Slag are not accepted.
+cr = { $a1 } cr
+no-cost = No cost
+max = \[Max: { $a1 }]
+name = Name
+no-name-detected = No Name Detected
+point-balance = Point Balance
+no-balance-detected = No Balance Detected
+compact = Compact
+unclaimed-points = {" "}Unclaimed points:
+claim = Claim
+materials = Materials
+alloys = Alloys
+search-material = Search Material...

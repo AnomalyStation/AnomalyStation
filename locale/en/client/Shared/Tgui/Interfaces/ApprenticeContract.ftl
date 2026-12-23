@@ -1,0 +1,10 @@
+if-you-cannot-reach-any-of-your = If you cannot reach any of your apprentices today, you can feed the contract back into your spellbook to refund it.
+apprentice-of-destruction = Apprentice of Destruction
+knows-magic-missile-and-fireball = Knows Magic Missile and Fireball.
+student-of-translocation = Student of Translocation
+knows-teleport-and-ethereal-jaunt = Knows Teleport and Ethereal Jaunt.
+neophyte-of-restoration = Neophyte of Restoration
+knows-charge-and-forcewall-and-carries-a = Knows Charge and Forcewall and carries a Staff of Healing.
+robeless-pupil = Robeless Pupil
+knows-knock-and-mindswap = Knows Knock and Mindswap.
+summon = Summon

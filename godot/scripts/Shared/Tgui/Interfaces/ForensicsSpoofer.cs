@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ForensicsSpoofer;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -24,7 +25,7 @@ public static class ForensicsSpoofer
 
         c.WindowTheme = "syndicate";
         // tg: ForensicsSpoofer.tsx:38  <Window title="Forensics Spoofing Device" width={460} height={340} theme="syndicate">
-        return c.Window(460, 340, "Forensics Spoofing Device",
+        return c.Window(460, 340, Tx.forensics_spoofing_device.Text,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem).With(
                     new UiNode(UiKind.Section).With(
@@ -34,7 +35,7 @@ public static class ForensicsSpoofer
                                 Key = "stealth",
                                 Fluid = true,
                                 Icon = silent ? "eye-slash" : "eye",
-                                Text = silent ? "Silent Mode: On" : "Silent Mode: Off",
+                                Text = silent ? Tx.silent_mode_on.Text : Tx.silent_mode_off.Text,
                                 OnClick = () => c.Act("stealth"),
                             }),
                             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Button)
@@ -42,15 +43,15 @@ public static class ForensicsSpoofer
                                 Key = "scanmode",
                                 Fluid = true,
                                 Icon = scanmode ? "magnifying-glass" : "share-from-square",
-                                Text = scanmode ? "Mode: Scan" : "Mode: Apply",
+                                Text = scanmode ? Tx.mode_scan.Text : Tx.mode_apply.Text,
                                 Color = scanmode ? "blue" : "red",
                                 OnClick = () => c.Act("scanmode"),
                             })))),
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(
                     new UiNode(UiKind.Section) { Fill = true }.With(
                         new UiNode(UiKind.Tabs) { Fluid = true }.With(
-                            new UiNode(UiKind.Tab) { Key = "tab-prints", Icon = "fingerprint", Selected = currentTab == 0, Text = $"Fingerprints {fingerprints.Count}/{max_storage}", OnClick = () => c.SetState("tab", 0) },
-                            new UiNode(UiKind.Tab) { Key = "tab-fibers", Icon = "shirt", Selected = currentTab == 1, Text = $"Fibers {fibers.Count}/{max_storage}", OnClick = () => c.SetState("tab", 1) }),
+                            new UiNode(UiKind.Tab) { Key = "tab-prints", Icon = "fingerprint", Selected = currentTab == 0, Text = Loc.T(Tx.fingerprints, fingerprints.Count, max_storage), OnClick = () => c.SetState("tab", 0) },
+                            new UiNode(UiKind.Tab) { Key = "tab-fibers", Icon = "shirt", Selected = currentTab == 1, Text = Loc.T(Tx.fibers, fibers.Count, max_storage), OnClick = () => c.SetState("tab", 1) }),
                         new UiNode(UiKind.Divider) { Rule = true },
                         new UiNode(UiKind.Stack) { Vertical = true }.With((currentTab == 0 ? fingerprints : fibers).Select(forensic_data =>
                         {

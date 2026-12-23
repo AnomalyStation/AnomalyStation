@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ProcCallMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,9 +21,9 @@ public static class ProcCallMenu
         bool resolve_weakref = data.Truthy("resolve_weakref");
         IReadOnlyList<UiValue> input_ports = data.Arr("input_ports");
 
-        UiNode options = new UiNode(UiKind.Section) { Key = "options", Title = "Options", Fill = true }.With(
+        UiNode options = new UiNode(UiKind.Section) { Key = "options", Title = Tx.options.Text, Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "options", Vertical = true, Width = "180px" }.With(
-                new UiNode(UiKind.StackItem) { Key = "output_label", Color = "label", Text = "Expected Output:" },
+                new UiNode(UiKind.StackItem) { Key = "output_label", Color = "label", Text = Tx.expected_output.Text },
                 new UiNode(UiKind.StackItem) { Key = "output" }.With(new UiNode(UiKind.Dropdown)
                 {
                     Key = "expected_output",
@@ -37,14 +38,14 @@ public static class ProcCallMenu
                 {
                     Key = "resolve_weakref",
                     Checkbox = resolve_weakref,
-                    Text = "Resolve Weakref",
+                    Text = Tx.resolve_weakref.Text,
                     TextAlign = "center",
                     Fluid = true,
                     OnClick = () => c.Act("resolve_weakref"),
                 }),
-                new UiNode(UiKind.StackItem) { Key = "weakref_info" }.With(new UiNode(UiKind.NoticeBox) { Key = "info", Color = "info", Width = "100%", Text = "This determines whether we automatically resolve any weakrefs in lists." })));
+                new UiNode(UiKind.StackItem) { Key = "weakref_info" }.With(new UiNode(UiKind.NoticeBox) { Key = "info", Color = "info", Width = "100%", Text = Tx.this_determines_whether_we_automatically.Text })));
 
-        UiNode arguments = new UiNode(UiKind.Section) { Key = "arguments", Title = "Arguments", Fill = true }.With(
+        UiNode arguments = new UiNode(UiKind.Section) { Key = "arguments", Title = Tx.arguments.Text, Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "list", Vertical = true }.With(
                 input_ports.Select((val, index) => PortEntry(c, "argument" + index, val.Str("name"), val.Str("datatype"), val.Str("color"), possible_types,
                         onRemove: () => c.Act("remove_argument", ("index", index + 1)),
@@ -54,7 +55,7 @@ public static class ProcCallMenu
                     {
                         Key = "add_argument",
                         Fluid = true,
-                        Text = "Add Argument",
+                        Text = Tx.add_argument.Text,
                         Color = "good",
                         Icon = "plus",
                         OnClick = () => c.Act("add_argument"),
@@ -74,7 +75,7 @@ public static class ProcCallMenu
             new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
                 Key = "name",
-                Tooltip = "Name",
+                Tooltip = Tx.name.Text,
                 TextValue = name,
                 Fluid = true,
                 OnCommit = onEnter,

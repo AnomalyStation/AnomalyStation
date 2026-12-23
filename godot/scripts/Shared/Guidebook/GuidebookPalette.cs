@@ -1,3 +1,5 @@
+using Tx = Anomaly.Client.Texts.client_Shared_Guidebook_GuidebookPalette;
+
 namespace Anomaly.Client.Shared.Guidebook;
 
 /// <summary>
@@ -7,7 +9,7 @@ namespace Anomaly.Client.Shared.Guidebook;
 public sealed class GuidebookPalette
 {
     /// <summary>The mockup's suggestions for an empty search.</summary>
-    public static readonly IReadOnlyList<string> Suggestions = new[] { "supermatter", "how do i set up the engine", "botny", "space law", "cuffs", "medical", "cling", "toxins bomb" };
+    public static readonly IReadOnlyList<string> Suggestions = new[] { "supermatter", Tx.how_do_i_set_up_the_engine.Text, "botny", Tx.space_law.Text, "cuffs", "medical", "cling", Tx.toxins_bomb.Text };
 
     private readonly Func<string, List<GuidebookHit>> _search;
 

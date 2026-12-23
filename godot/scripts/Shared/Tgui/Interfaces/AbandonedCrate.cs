@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AbandonedCrate;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -17,7 +18,7 @@ public static class AbandonedCrate
 
     // tg: AbandonedCrate.tsx:18
     private static string CheckAttempts(double attemptsToCheck) =>
-        attemptsToCheck == 1 ? "on next failed access attempt." : "after " + TguiFormat.JsNumber(attemptsToCheck) + " failed access attempts.";
+        attemptsToCheck == 1 ? Tx.on_next_failed_access_attempt.Text : Loc.T(Tx.after_failed_access_attempts, TguiFormat.JsNumber(attemptsToCheck));
 
     // tg: AbandonedCrate.tsx:28
     public static UiNode Render(TguiContext c)
@@ -29,11 +30,11 @@ public static class AbandonedCrate
         var table = new UiNode(UiKind.Table) { Key = "attempts" };
         if (previousAttempts.Count > 0)
             table.With(new UiNode(UiKind.TableRow) { Key = "header", Bold = true, FontSize = "125%" }.With(
-                new UiNode(UiKind.TableCell) { Key = "h-attempt", Color = "white", TextAlign = "center", Text = "Attempt" },
+                new UiNode(UiKind.TableCell) { Key = "h-attempt", Color = "white", TextAlign = "center", Text = Tx.attempt.Text },
                 new UiNode(UiKind.TableCell) { Key = "h-bulls", TextAlign = "center" }.With(
-                    new UiNode(UiKind.Button) { Key = "bulls-info", Icon = "check", Color = "green", Tooltip = "Correct digits at correct positions" }),
+                    new UiNode(UiKind.Button) { Key = "bulls-info", Icon = "check", Color = "green", Tooltip = Tx.correct_digits_at_correct_positions.Text }),
                 new UiNode(UiKind.TableCell) { Key = "h-cows", TextAlign = "center" }.With(
-                    new UiNode(UiKind.Button) { Key = "cows-info", Icon = "asterisk", Color = "yellow", Tooltip = "Correct digits at incorrect positions" })));
+                    new UiNode(UiKind.Button) { Key = "cows-info", Icon = "asterisk", Color = "yellow", Tooltip = Tx.correct_digits_at_incorrect_positions.Text })));
         int index = 0;
         foreach (UiValue attempt in previousAttempts)
         {
@@ -48,10 +49,10 @@ public static class AbandonedCrate
         var section = new UiNode(UiKind.Section)
         {
             Key = "lock",
-            Title = "Deca-Code Lock",
+            Title = Tx.deca_code_lock.Text,
             Buttons = new UiNode(UiKind.Button) { Key = "info", Icon = "info", Tooltip = BullsCowsInfo },
         }.With(
-            new UiNode(UiKind.NoticeBox) { Key = "warning", Color = "bad", Text = "Anti-Tamper Bomb will activate " + CheckAttempts(attemptsLeft) },
+            new UiNode(UiKind.NoticeBox) { Key = "warning", Color = "bad", Text = Loc.T(Tx.anti_tamper_bomb_will_activate, CheckAttempts(attemptsLeft)) },
             table);
         // tg: AbandonedCrate.tsx:33  <Window width={335} height={180 + previous_attempts.length * 19}>
         return c.Window(335, 180 + previousAttempts.Count * 19, null, section);

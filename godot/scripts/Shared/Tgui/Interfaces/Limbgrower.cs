@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Limbgrower;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,11 +24,11 @@ public static class Limbgrower
         var content = new UiNode(UiKind.Stack) { Key = "content", Vertical = true, Fill = true };
         // tg: Limbgrower.jsx:28  {!!busy && <Dimmer fontSize="32px"><Icon name="cog" spin={1} />{' Building...'}</Dimmer>}
         if (busy)
-            content.With(new UiNode(UiKind.Modal) { Key = "busy" }.With(new UiNode(UiKind.Box) { Key = "building", Icon = "cog", Spin = true, FontSize = "32px", Text = " Building..." }));
+            content.With(new UiNode(UiKind.Modal) { Key = "busy" }.With(new UiNode(UiKind.Box) { Key = "building", Icon = "cog", Spin = true, FontSize = "32px", Text = Tx.building.Text }));
 
         // tg: Limbgrower.jsx:35
-        content.With(new UiNode(UiKind.Section) { Key = "reagents", Title = "Reagents" }.With(
-            new UiNode(UiKind.Box) { Key = "capacity", Text = TguiFormat.JsNumber(data.Num("total_reagents")) + " / " + TguiFormat.JsNumber(data.Num("max_reagents")) + " reagent capacity used." },
+        content.With(new UiNode(UiKind.Section) { Key = "reagents", Title = Tx.reagents.Text }.With(
+            new UiNode(UiKind.Box) { Key = "capacity", Text = Loc.T(Tx.reagent_capacity_used, TguiFormat.JsNumber(data.Num("total_reagents")), TguiFormat.JsNumber(data.Num("max_reagents"))) },
             new UiNode(UiKind.LabeledList) { Key = "reagent_list" }.With(reagents.Select(reagent =>
             {
                 string name = reagent.Str("reagent_name");
@@ -41,7 +42,7 @@ public static class Limbgrower
                     {
                         TextAlign = "center",
                         Width = "120px",
-                        Text = "Remove Reagent",
+                        Text = Tx.remove_reagent.Text,
                         Color = "bad",
                         OnClick = () => c.Act("empty_reagent", ("reagent_type", type)),
                     }),
@@ -49,7 +50,7 @@ public static class Limbgrower
             }).ToArray())));
 
         // tg: Limbgrower.jsx:64
-        content.With(new UiNode(UiKind.Section) { Key = "designs", Title = "Designs" }.With(
+        content.With(new UiNode(UiKind.Section) { Key = "designs", Title = Tx.designs.Text }.With(
             new UiNode(UiKind.Tabs) { Key = "tabs" }.With(categories.Select(category =>
             {
                 string name = category.Str("name");
@@ -74,7 +75,7 @@ public static class Limbgrower
                     Buttons = new UiNode(UiKind.Button)
                     {
                         Key = "make:" + name,
-                        Text = "Make",
+                        Text = Tx.make.Text,
                         Color = "good",
                         OnClick = () => c.Act("make_limb", ("design_path", path), ("active_tab", parent)),
                     },
@@ -82,6 +83,6 @@ public static class Limbgrower
                     new UiNode(UiKind.Box) { Key = "cost:" + reagent.Str("name"), Text = reagent.Str("name") + ": " + TguiFormat.JsNumber(reagent.Num("amount")) + "u" }).ToArray());
             }).ToArray())));
 
-        return c.Window(500, 550, "Limb Grower", new UiNode(UiKind.Section) { Key = "body", Fill = true, Scrollable = true }.With(content));
+        return c.Window(500, 550, Tx.limb_grower.Text, new UiNode(UiKind.Section) { Key = "body", Fill = true, Scrollable = true }.With(content));
     }
 }

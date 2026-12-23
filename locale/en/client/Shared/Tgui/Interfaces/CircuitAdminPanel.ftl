@@ -1,0 +1,11 @@
+circuit-name = Circuit name
+creator = Creator
+actions = Actions
+circuit-admin-panel = Circuit Admin Panel
+disable-all-circuit-sound-emitters = Disable all circuit sound emitters
+follow = Follow
+open = Open
+vv = VV
+save = Save
+duplicate = Duplicate
+player-panel = Player Panel

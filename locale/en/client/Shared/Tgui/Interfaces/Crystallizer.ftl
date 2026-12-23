@@ -1,0 +1,11 @@
+controls = Controls
+power = Power
+on = On
+off = Off
+recipe = Recipe
+gas-input = Gas Input
+requirements-and-progress = Requirements and progress
+progress = Progress
+temperature = Temperature
+gases = Gases
+moles = { $a1 } moles

@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Tank;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -27,7 +28,7 @@ public static class Tank
             new UiNode(UiKind.Section).With(
                 new UiNode(UiKind.LabeledControls).With(
                     // tg: Tank.jsx:34
-                    new UiNode(UiKind.LabeledControl) { Label = "Pressure" }.With(
+                    new UiNode(UiKind.LabeledControl) { Label = Tx.pressure.Text }.With(
                         new UiNode(UiKind.RoundGauge)
                         {
                             Key = "tankPressure",
@@ -45,7 +46,7 @@ public static class Tank
                             Format = Canister.FormatPressure,
                         }),
                     // tg: Tank.jsx:51
-                    new UiNode(UiKind.LabeledControl) { Label = "Pressure Regulator" }.With(
+                    new UiNode(UiKind.LabeledControl) { Label = Tx.pressure_regulator.Text }.With(
                         new UiNode(UiKind.Button)
                         {
                             Key = "min",

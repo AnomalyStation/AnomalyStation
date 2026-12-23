@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Play_StorageColumn;
 
 namespace Anomaly.Client.Shared;
 
@@ -154,7 +155,7 @@ public static class StorageColumn
                 continue;
             if (s.Locked)
             {
-                var locked = new StoragePanel(s.Entity, s.Place, s.Name, "Locked", true, Array.Empty<StorageItem>(), Array.Empty<int>());
+                var locked = new StoragePanel(s.Entity, s.Place, s.Name, Tx.locked.Text, true, Array.Empty<StorageItem>(), Array.Empty<int>());
                 if (s.Place == StoragePlace.Other)
                     other = locked;
                 else

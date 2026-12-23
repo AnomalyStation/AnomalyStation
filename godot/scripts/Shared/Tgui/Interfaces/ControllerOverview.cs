@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ControllerOverview;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -15,14 +16,14 @@ public static class ControllerOverview
     // tg: contants.ts:8  SORTING_TYPES
     private static readonly (string Label, string Prop, bool InDeciseconds)[] Sorting =
     {
-        ("Alphabetical", "name", false),
-        ("Cost", "cost_ms", true),
-        ("Init Order", "init_order", false),
-        ("Last Fire", "last_fire", false),
-        ("Next Fire", "next_fire", false),
-        ("Tick Usage", "tick_usage", true),
-        ("Avg Usage Per Tick", "usage_per_tick", true),
-        ("Subsystem Overtime", "overtime", true),
+        (Tx.alphabetical.Text, "name", false),
+        (Tx.cost.Text, "cost_ms", true),
+        (Tx.init_order.Text, "init_order", false),
+        (Tx.last_fire.Text, "last_fire", false),
+        (Tx.next_fire.Text, "next_fire", false),
+        (Tx.tick_usage.Text, "tick_usage", true),
+        (Tx.avg_usage_per_tick.Text, "usage_per_tick", true),
+        (Tx.subsystem_overtime.Text, "overtime", true),
     };
 
     // tg: index.tsx:13
@@ -76,26 +77,26 @@ public static class ControllerOverview
             new UiNode(UiKind.StackItem) { Key = "filters" }.With(new UiNode(UiKind.Section).With(new UiNode(UiKind.Stack) { Vertical = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
                 {
-                    Key = "query", Tooltip = "By name", TextValue = query, OnInput = v => c.SetState("query", v ?? ""), Width = "85%",
+                    Key = "query", Tooltip = Tx.by_name.Text, TextValue = query, OnInput = v => c.SetState("query", v ?? ""), Width = "85%",
                 }),
                 new UiNode(UiKind.StackItem) { Key = "toggles" }.With(
-                    new UiNode(UiKind.Button) { Key = "small", Disabled = !inDeciseconds, Selected = smallValues, Tooltip = "Hide values under 1", Icon = smallValues ? "eye-slash" : "eye", Text = "Small", OnClick = () => c.SetState("small", !smallValues) },
-                    new UiNode(UiKind.Button) { Key = "inactive", Selected = inactive, Tooltip = "Hide offline/paused", Icon = inactive ? "eye-slash" : "eye", Text = "Inactive", OnClick = () => c.SetState("inactive", !inactive) }),
+                    new UiNode(UiKind.Button) { Key = "small", Disabled = !inDeciseconds, Selected = smallValues, Tooltip = Tx.hide_values_under_1.Text, Icon = smallValues ? "eye-slash" : "eye", Text = Tx.small.Text, OnClick = () => c.SetState("small", !smallValues) },
+                    new UiNode(UiKind.Button) { Key = "inactive", Selected = inactive, Tooltip = Tx.hide_offline_paused.Text, Icon = inactive ? "eye-slash" : "eye", Text = Tx.inactive.Text, OnClick = () => c.SetState("inactive", !inactive) }),
                 new UiNode(UiKind.StackItem) { Key = "sorting" }.With(
                     new UiNode(UiKind.Dropdown) { Key = "sort", Options = Sorting.Select(t => t.Label).ToList(), TextValue = label, OnSelected = OnSort },
-                    new UiNode(UiKind.Button) { Key = "ascending", Selected = ascending, Text = "Ascending", OnClick = () => c.SetState("ascending", true) },
-                    new UiNode(UiKind.Button) { Key = "descending", Selected = !ascending, Text = "Descending", OnClick = () => c.SetState("ascending", false) })))),
+                    new UiNode(UiKind.Button) { Key = "ascending", Selected = ascending, Text = Tx.ascending.Text, OnClick = () => c.SetState("ascending", true) },
+                    new UiNode(UiKind.Button) { Key = "descending", Selected = !ascending, Text = Tx.descending.Text, OnClick = () => c.SetState("ascending", false) })))),
             new UiNode(UiKind.StackItem) { Key = "views", Grow = 1 }.With(new UiNode(UiKind.Section)
             {
-                Key = "subsystems", Fill = true, Scrollable = true, Title = "Subsystem Overview",
+                Key = "subsystems", Fill = true, Scrollable = true, Title = Tx.subsystem_overview.Text,
                 Buttons = new UiNode(UiKind.Stack) { Align = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "count", Color = "label", Text = "(" + sorted.Count + " / " + subsystems.Count + ")" },
-                    new UiNode(UiKind.StackItem) { Key = "bars" }.With(new UiNode(UiKind.Button) { Key = "bars-button", Disabled = !inDeciseconds, Icon = "bars", Selected = bars, Text = "Bars", OnClick = () => c.SetState("bars", !bars) })),
+                    new UiNode(UiKind.StackItem) { Key = "bars" }.With(new UiNode(UiKind.Button) { Key = "bars-button", Disabled = !inDeciseconds, Icon = "bars", Selected = bars, Text = Tx.bars.Text, OnClick = () => c.SetState("bars", !bars) })),
             }.With(new UiNode(UiKind.Table).With(rows))));
 
         if (dialog != null)
             content.With(dialog);
-        return c.Window(500, 600, "Controller Overview", content);
+        return c.Window(500, 600, Tx.controller_overview.Text, content);
     }
 
     // tg: OverviewSection.tsx:7
@@ -108,22 +109,22 @@ public static class ControllerOverview
         string seconds = (rolling / 10).ToString("0.00", CultureInfo.InvariantCulture);
         return new UiNode(UiKind.Section)
         {
-            Key = "master", Fill = true, Title = "Master Overview",
+            Key = "master", Fill = true, Title = Tx.master_overview.Text,
             Buttons = new UiNode(UiKind.Stack) { Align = "center" }.With(
-                new UiNode(UiKind.StackItem) { Key = "fast" }.With(new UiNode(UiKind.Button) { Key = "fast-button", Tooltip = "Fast Update", Checkbox = fast, Color = fast ? "average" : null, Text = "Fast", OnClick = () => c.Act("toggle_fast_update") }),
-                new UiNode(UiKind.StackItem) { Key = "length-label", Text = "Average (s):" },
+                new UiNode(UiKind.StackItem) { Key = "fast" }.With(new UiNode(UiKind.Button) { Key = "fast-button", Tooltip = Tx.fast_update.Text, Checkbox = fast, Color = fast ? "average" : null, Text = Tx.fast.Text, OnClick = () => c.Act("toggle_fast_update") }),
+                new UiNode(UiKind.StackItem) { Key = "length-label", Text = Tx.average_s.Text },
                 new UiNode(UiKind.StackItem) { Key = "length" }.With(new UiNode(UiKind.Input)
                 {
-                    Key = "rolling-length", Tooltip = "Average: " + seconds + " Second(s)", TextValue = seconds, CommitOnly = true, Width = "70px",
+                    Key = "rolling-length", Tooltip = Loc.T(Tx.average_second_s, seconds), TextValue = seconds, CommitOnly = true, Width = "70px",
                     OnCommit = v => c.Act("set_rolling_length", ("rolling_length", v ?? "")),
                 })),
         }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "left", Grow = 1 }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "world-time", Label = "World Time" }.With(new UiNode(UiKind.Box) { Text = c.Data.Num("world_time").ToString("0.0", CultureInfo.InvariantCulture) }),
-                new UiNode(UiKind.LabeledItem) { Key = "map-cpu", Label = "Map CPU" }.With(new UiNode(UiKind.Box) { Text = c.Data.Num("map_cpu").ToString("0.00", CultureInfo.InvariantCulture) + "%" }))),
+                new UiNode(UiKind.LabeledItem) { Key = "world-time", Label = Tx.world_time.Text }.With(new UiNode(UiKind.Box) { Text = c.Data.Num("world_time").ToString("0.0", CultureInfo.InvariantCulture) }),
+                new UiNode(UiKind.LabeledItem) { Key = "map-cpu", Label = Tx.map_cpu.Text }.With(new UiNode(UiKind.Box) { Text = c.Data.Num("map_cpu").ToString("0.00", CultureInfo.InvariantCulture) + "%" }))),
             new UiNode(UiKind.StackItem) { Key = "right", Grow = 1 }.With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Key = "avg", Label = "Overall Avg Usage" }.With(new UiNode(UiKind.Box) { Text = avgUsage.ToString("0.00", CultureInfo.InvariantCulture) + "%" }),
-                new UiNode(UiKind.LabeledItem) { Key = "overrun", Label = "Overall Overrun" }.With(new UiNode(UiKind.Box) { Text = overallOverrun.ToString("0.00", CultureInfo.InvariantCulture) + "%" })))));
+                new UiNode(UiKind.LabeledItem) { Key = "avg", Label = Tx.overall_avg_usage.Text }.With(new UiNode(UiKind.Box) { Text = avgUsage.ToString("0.00", CultureInfo.InvariantCulture) + "%" }),
+                new UiNode(UiKind.LabeledItem) { Key = "overrun", Label = Tx.overall_overrun.Text }.With(new UiNode(UiKind.Box) { Text = overallOverrun.ToString("0.00", CultureInfo.InvariantCulture) + "%" })))));
     }
 
     // tg: SubsystemRow.tsx:22
@@ -133,24 +134,24 @@ public static class ControllerOverview
         string id = subsystem.Str("ref");
         string icon = "play";
         string color = "good";
-        string tooltip = "Operational";
+        string tooltip = Tx.operational.Text;
         if (!subsystem.Truthy("initialized"))
         {
             icon = "circle-exclamation";
             color = "darkgreen";
-            tooltip = "Not initialized";
+            tooltip = Tx.not_initialized.Text;
         }
         else if (subsystem.Truthy("doesnt_fire"))
         {
             icon = "check";
             color = "grey";
-            tooltip = "Does not fire";
+            tooltip = Tx.does_not_fire.Text;
         }
         else if (!subsystem.Truthy("can_fire"))
         {
             icon = "pause";
             color = "grey";
-            tooltip = "Paused";
+            tooltip = Tx.paused.Text;
         }
 
         double value = subsystem.Num(propName);
@@ -178,7 +179,7 @@ public static class ControllerOverview
         return new UiNode(UiKind.TableRow) { Key = "row:" + id }.With(
             new UiNode(UiKind.TableCell) { Key = "icon:" + id }.With(new UiNode(UiKind.Icon) { Key = "state:" + id, Icon = icon, Color = color, Tooltip = tooltip }),
             new UiNode(UiKind.TableCell) { Key = "name-cell:" + id }.With(pick),
-            new UiNode(UiKind.TableCell) { Key = "vv:" + id }.With(new UiNode(UiKind.Button) { Key = "vv-button:" + id, Icon = "wrench", Tooltip = "View Variables", OnClick = () => c.Act("view_variables", ("ref", id)) }));
+            new UiNode(UiKind.TableCell) { Key = "vv:" + id }.With(new UiNode(UiKind.Button) { Key = "vv-button:" + id, Icon = "wrench", Tooltip = Tx.view_variables.Text, OnClick = () => c.Act("view_variables", ("ref", id)) }));
     }
 
     // tg: SubsystemDialog.tsx:20
@@ -186,13 +187,13 @@ public static class ControllerOverview
     {
         static string F(double v) => v.ToString("0.00", CultureInfo.InvariantCulture);
         var list = new UiNode(UiKind.LabeledList).With(
-            new UiNode(UiKind.LabeledItem) { Key = "init", Label = "Init Order" }.With(new UiNode(UiKind.Box) { Text = subsystem.Num("init_order").ToString("0.##", CultureInfo.InvariantCulture) }),
-            new UiNode(UiKind.LabeledItem) { Key = "last", Label = "Last Fire" }.With(new UiNode(UiKind.Box) { Text = subsystem.Num("last_fire").ToString("0.##", CultureInfo.InvariantCulture) }),
-            new UiNode(UiKind.LabeledItem) { Key = "next", Label = "Next Fire" }.With(new UiNode(UiKind.Box) { Text = subsystem.Num("next_fire").ToString("0.##", CultureInfo.InvariantCulture) }),
-            new UiNode(UiKind.LabeledItem) { Key = "cost", Label = "Cost" }.With(new UiNode(UiKind.Box) { Text = F(subsystem.Num("cost_ms")) + "ms" }),
-            new UiNode(UiKind.LabeledItem) { Key = "tick", Label = "Tick Usage" }.With(new UiNode(UiKind.Box) { Text = F(subsystem.Num("tick_usage")) + "%" }),
-            new UiNode(UiKind.LabeledItem) { Key = "avg", Label = "Avg Usage Per Tick" }.With(new UiNode(UiKind.Box) { Text = F(subsystem.Num("usage_per_tick")) + "%" }),
-            new UiNode(UiKind.LabeledItem) { Key = "over", Label = "Tick Overrun" }.With(new UiNode(UiKind.Box) { Text = F(subsystem.Num("overtime")) + "%" }));
+            new UiNode(UiKind.LabeledItem) { Key = "init", Label = Tx.init_order.Text }.With(new UiNode(UiKind.Box) { Text = subsystem.Num("init_order").ToString("0.##", CultureInfo.InvariantCulture) }),
+            new UiNode(UiKind.LabeledItem) { Key = "last", Label = Tx.last_fire.Text }.With(new UiNode(UiKind.Box) { Text = subsystem.Num("last_fire").ToString("0.##", CultureInfo.InvariantCulture) }),
+            new UiNode(UiKind.LabeledItem) { Key = "next", Label = Tx.next_fire.Text }.With(new UiNode(UiKind.Box) { Text = subsystem.Num("next_fire").ToString("0.##", CultureInfo.InvariantCulture) }),
+            new UiNode(UiKind.LabeledItem) { Key = "cost", Label = Tx.cost.Text }.With(new UiNode(UiKind.Box) { Text = Loc.T(Tx.ms, F(subsystem.Num("cost_ms"))) }),
+            new UiNode(UiKind.LabeledItem) { Key = "tick", Label = Tx.tick_usage.Text }.With(new UiNode(UiKind.Box) { Text = F(subsystem.Num("tick_usage")) + "%" }),
+            new UiNode(UiKind.LabeledItem) { Key = "avg", Label = Tx.avg_usage_per_tick.Text }.With(new UiNode(UiKind.Box) { Text = F(subsystem.Num("usage_per_tick")) + "%" }),
+            new UiNode(UiKind.LabeledItem) { Key = "over", Label = Tx.tick_overrun.Text }.With(new UiNode(UiKind.Box) { Text = F(subsystem.Num("overtime")) + "%" }));
         string failure = subsystem.Str("initialization_failure_message");
         if (failure.Length > 0)
             list.With(new UiNode(UiKind.LabeledItem) { Key = "failure", Label = "", LabelColor = "bad" }.With(new UiNode(UiKind.Box) { Color = "bad", Text = failure }));
@@ -203,6 +204,6 @@ public static class ControllerOverview
                 new UiNode(UiKind.StackItem) { Key = "x" }.With(new UiNode(UiKind.Button) { Key = "x-button", Color = "bad", Icon = "times", OnClick = Close })),
             new UiNode(UiKind.Divider) { Key = "divider" },
             new UiNode(UiKind.Box) { Key = "numbers" }.With(list),
-            new UiNode(UiKind.Button) { Key = "close", Color = "good", Text = "Close", OnClick = Close });
+            new UiNode(UiKind.Button) { Key = "close", Color = "good", Text = Tx.close.Text, OnClick = Close });
     }
 }

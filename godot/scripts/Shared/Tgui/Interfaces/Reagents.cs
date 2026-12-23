@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Reagents;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,7 +23,7 @@ public static class Reagents
         return c.Window(720, 850, null,
             new UiNode(UiKind.Stack) { Key = "root", Fill = true, Vertical = true }.With(
                 new UiNode(UiKind.StackItem).With(Lookup(c)),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section) { Key = "tags", Title = "Tags" }.With(TagBox(c))),
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Section) { Key = "tags", Title = Tx.tags.Text }.With(TagBox(c))),
                 new UiNode(UiKind.StackItem) { Grow = 2 }.With(RecipeLibrary(c))));
     }
 
@@ -39,7 +40,7 @@ public static class Reagents
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section)
             {
                 Key = "recipeLookup",
-                Title = "Recipe lookup",
+                Title = Tx.recipe_lookup.Text,
                 MinWidth = "353px",
                 Buttons = new UiNode(UiKind.Fragment).With(
                     new UiNode(UiKind.Button)
@@ -47,20 +48,20 @@ public static class Reagents
                         Key = "sync",
                         Icon = "atom",
                         Color = data.Truthy("beakerSync") ? "green" : "red",
-                        Tooltip = "When enabled the displayed reaction will automatically display ongoing reactions in the associated beaker.",
-                        Text = "Beaker Sync",
+                        Tooltip = Tx.when_enabled_the_displayed_reaction_will.Text,
+                        Text = Tx.beaker_sync.Text,
                         OnClick = () => c.Act("beaker_sync"),
                     },
-                    new UiNode(UiKind.Button) { Key = "searchRecipe", Icon = "search", Color = "purple", Tooltip = "Search for a recipe by product name", Text = "Search", OnClick = () => c.Act("search_recipe") },
+                    new UiNode(UiKind.Button) { Key = "searchRecipe", Icon = "search", Color = "purple", Tooltip = Tx.search_for_a_recipe_by_product_name.Text, Text = Tx.search.Text, OnClick = () => c.Act("search_recipe") },
                     new UiNode(UiKind.Button) { Key = "clearRecipe", Icon = "times", Color = "red", Disabled = !hasRecipe, OnClick = () => c.Act("recipe_click", ("id", null)) }),
             }.With(RecipeLookup(c, hasRecipe ? recipe : null))),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section)
             {
                 Key = "reagentLookup",
-                Title = "Reagent lookup",
+                Title = Tx.reagent_lookup.Text,
                 MinWidth = "300px",
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Button) { Key = "searchReagent", Icon = "search", Tooltip = "Search for a reagent by name", Text = "Search", OnClick = () => c.Act("search_reagents") },
+                    new UiNode(UiKind.Button) { Key = "searchReagent", Icon = "search", Tooltip = Tx.search_for_a_reagent_by_name.Text, Text = Tx.search.Text, OnClick = () => c.Act("search_reagents") },
                     new UiNode(UiKind.Button) { Key = "clearReagent", Icon = "times", Color = "red", Disabled = !hasReagent, OnClick = () => c.Act("reagent_click", ("id", null)) }),
             }.With(ReagentLookup(c, hasReagent ? reagent : null))));
     }
@@ -136,14 +137,14 @@ public static class Reagents
         double pageIndexMax = Math.Ceiling(visibleReactions.Count / 50.0);
 
         UiNode buttons = new UiNode(UiKind.Fragment).With(
-            new UiNode(UiKind.Box) { Key = "beaker", Text = "Beaker: " + data.Str("linkedBeaker") + "  " },
+            new UiNode(UiKind.Box) { Key = "beaker", Text = Loc.T(Tx.beaker, data.Str("linkedBeaker")) },
             new UiNode(UiKind.Button)
             {
                 Key = "filter",
                 Icon = "search",
                 Disabled = bookmarkMode,
                 Color = reagentFilter ? "green" : "red",
-                Text = "Filter by reagents in beaker",
+                Text = Tx.filter_by_reagents_in_beaker.Text,
                 OnClick = () =>
                 {
                     c.SetState("reagentFilter", !reagentFilter);
@@ -155,7 +156,7 @@ public static class Reagents
                 Key = "bookmarks",
                 Icon = "book",
                 Color = bookmarkMode ? "green" : "red",
-                Text = "Bookmarks",
+                Text = Tx.bookmarks.Text,
                 OnClick = () =>
                 {
                     c.SetState("bookmarkMode", !bookmarkMode);
@@ -177,10 +178,10 @@ public static class Reagents
             new UiNode(UiKind.Button) { Key = "next", Icon = "plus", Disabled = page == pageIndexMax, OnClick = () => c.SetState("page", Math.Min(page + 1, pageIndexMax)) });
 
         UiNode table = new UiNode(UiKind.Table) { Key = "reactions" }.With(new UiNode(UiKind.TableRow) { Key = "head" }.With(
-            new UiNode(UiKind.TableCell) { Key = "reaction", Bold = true, Color = "label", Text = "Reaction" },
-            new UiNode(UiKind.TableCell) { Key = "required", Bold = true, Color = "label", Text = "Required reagents" },
-            new UiNode(UiKind.TableCell) { Key = "tags", Bold = true, Color = "label", Text = "Tags" },
-            new UiNode(UiKind.TableCell) { Key = "save", Bold = true, Color = "label", Width = "20px", Text = !bookmarkMode ? "Save" : "Del" }));
+            new UiNode(UiKind.TableCell) { Key = "reaction", Bold = true, Color = "label", Text = Tx.reaction.Text },
+            new UiNode(UiKind.TableCell) { Key = "required", Bold = true, Color = "label", Text = Tx.required_reagents.Text },
+            new UiNode(UiKind.TableCell) { Key = "tags", Bold = true, Color = "label", Text = Tx.tags.Text },
+            new UiNode(UiKind.TableCell) { Key = "save", Bold = true, Color = "label", Width = "20px", Text = !bookmarkMode ? Tx.save.Text : Tx.del.Text }));
         foreach (UiValue reaction in visibleReactions.Skip(startIndex).Take(Math.Max(0, endIndex - startIndex)))
         {
             string id = reaction.Str("id");
@@ -229,7 +230,7 @@ public static class Reagents
             Key = "library",
             Fill = true,
             Scrollable = true,
-            Title = bookmarkMode ? "Bookmarked recipes" : "Possible recipes",
+            Title = bookmarkMode ? Tx.bookmarked_recipes.Text : Tx.possible_recipes.Text,
             Buttons = buttons,
         }.With(table);
     }
@@ -238,12 +239,12 @@ public static class Reagents
     private static UiNode RecipeLookup(TguiContext c, UiValue recipe)
     {
         if (recipe == null)
-            return new UiNode(UiKind.Box) { Key = "none", Text = "No reaction selected!" };
+            return new UiNode(UiKind.Box) { Key = "none", Text = Tx.no_reaction_selected.Text };
         List<string> bookmarks = Bookmarks(c);
         string id = recipe.Str("id");
         bool isCold = recipe.Truthy("isColdRecipe");
         UiNode list = new UiNode(UiKind.LabeledList) { Key = "recipe" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Recipe" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.recipe.Text }.With(
                 new UiNode(UiKind.Icon) { Key = "col", Icon = "circle", Color = recipe.Str("reagentCol") },
                 new UiNode(UiKind.Box) { Key = "text", Bold = true, Text = " " + recipe.Str("name") },
                 new UiNode(UiKind.Button) { Key = "prev", Icon = "arrow-left", Disabled = recipe.Num("subReactIndex") == 1, OnClick = () => c.Act("reduce_index", ("id", recipe.Str("name"))) },
@@ -262,7 +263,7 @@ public static class Reagents
                 }));
         IReadOnlyList<UiValue> products = recipe.Arr("products");
         if (recipe.Get("products")?.Truthy ?? false)
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "products", Label = "Products" }.With(products.Select(product => new UiNode(UiKind.Button)
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "products", Label = Tx.products.Text }.With(products.Select(product => new UiNode(UiKind.Button)
             {
                 Key = "p:" + product.Str("name"),
                 Icon = "vial",
@@ -270,7 +271,7 @@ public static class Reagents
                 Text = TguiFormat.JsNumber(product.Num("ratio")) + "u " + product.Str("name"),
                 OnClick = () => c.Act("reagent_click", ("id", product.Str("id"))),
             }).ToArray()));
-        UiNode reactants = new UiNode(UiKind.LabeledItem) { Key = "reactants", Label = "Reactants" };
+        UiNode reactants = new UiNode(UiKind.LabeledItem) { Key = "reactants", Label = Tx.reactants.Text };
         foreach (UiValue reactant in recipe.Arr("reactants"))
         {
             string rid = reactant.Str("id");
@@ -282,7 +283,7 @@ public static class Reagents
         }
         list.With(reactants);
         if (recipe.Get("catalysts")?.Truthy ?? false)
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "catalysts", Label = "Catalysts" }.With(recipe.Arr("catalysts").Select(catalyst => new UiNode(UiKind.Box) { Key = "c:" + catalyst.Str("id") }.With(new UiNode(UiKind.Button)
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "catalysts", Label = Tx.catalysts.Text }.With(recipe.Arr("catalysts").Select(catalyst => new UiNode(UiKind.Box) { Key = "c:" + catalyst.Str("id") }.With(new UiNode(UiKind.Button)
             {
                 Key = "vial",
                 Icon = "vial",
@@ -292,20 +293,20 @@ public static class Reagents
                 OnClick = () => c.Act("reagent_click", ("id", catalyst.Str("id"))),
             })).ToArray()));
         if (recipe.Str("reqContainer").Length > 0)
-            list.With(new UiNode(UiKind.LabeledItem) { Key = "container", Label = "Container" }.With(new UiNode(UiKind.Button)
+            list.With(new UiNode(UiKind.LabeledItem) { Key = "container", Label = Tx.container.Text }.With(new UiNode(UiKind.Button)
             {
                 Key = "req",
                 Color = "transparent",
                 Text = recipe.Str("reqContainer"),
-                Tooltip = "The required container for this reaction to occur in.",
+                Tooltip = Tx.the_required_container_for_this_reaction.Text,
             }));
         UiNode purity = new UiNode(UiKind.LabeledList) { Key = "purityList" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "ph", Label = "Optimal pH range", Tooltip = "If your reaction is kept within these bounds then the purity of your product will be 100%", Text = TguiFormat.JsNumber(recipe.Num("lowerpH")) + "-" + TguiFormat.JsNumber(recipe.Num("upperpH")) });
+            new UiNode(UiKind.LabeledItem) { Key = "ph", Label = Tx.optimal_ph_range.Text, Tooltip = Tx.if_your_reaction_is_kept_within_these.Text, Text = TguiFormat.JsNumber(recipe.Num("lowerpH")) + "-" + TguiFormat.JsNumber(recipe.Num("upperpH")) });
         if (recipe.Get("inversePurity")?.Truthy ?? false)
-            purity.With(new UiNode(UiKind.LabeledItem) { Key = "inverse", Label = "Inverse purity", Tooltip = "If your purity is below this it will 100% convert into the product's associated Inverse reagent on consumption.", Text = "<" + InversePurityText(recipe.Get("inversePurity")) + "%" });
+            purity.With(new UiNode(UiKind.LabeledItem) { Key = "inverse", Label = Tx.inverse_purity.Text, Tooltip = Tx.if_your_purity_is_below_this_it.Text, Text = "<" + InversePurityText(recipe.Get("inversePurity")) + "%" });
         if (recipe.Get("minPurity")?.Truthy ?? false)
-            purity.With(new UiNode(UiKind.LabeledItem) { Key = "min", Label = "Minimum purity", Tooltip = "If your purity is below this at any point during the reaction, it will cause negative effects, and if it remains below this value on completion it will convert into the product's associated Failed reagent.", Text = "<" + TguiFormat.JsNumber(recipe.Num("minPurity") * 100) + "%" });
-        list.With(new UiNode(UiKind.LabeledItem) { Key = "purity", Label = "Purity" }.With(purity));
+            purity.With(new UiNode(UiKind.LabeledItem) { Key = "min", Label = Tx.minimum_purity.Text, Tooltip = Tx.if_your_purity_is_below_this_at.Text, Text = "<" + TguiFormat.JsNumber(recipe.Num("minPurity") * 100) + "%" });
+        list.With(new UiNode(UiKind.LabeledItem) { Key = "purity", Label = Tx.purity.Text }.With(purity));
 
         // tg: RecipeLookup.jsx:202  the rate profile: the thermodynamics area in green, the explosive band in red
         UiNode chart = new UiNode(UiKind.Chart) { Key = "profile", Height = "50px" }.With(ProfileLine("thermo", recipe.Get("thermodynamics"), "#3cf072"));
@@ -320,22 +321,22 @@ public static class Reagents
             recipe.Get("explosive")?.Truthy ?? false
                 ? new UiNode(UiKind.StackItem) { Key = "high", Tooltip = isCold ? startTip : hotTip, Color = !isCold ? "red" : null }.With(new UiNode(UiKind.Box) { Text = isCold ? tempMin : explodeTemp })
                 : null);
-        list.With(new UiNode(UiKind.LabeledItem) { Key = "rate", Label = "Rate profile" }.With(chart, temps));
-        list.With(new UiNode(UiKind.LabeledItem) { Key = "dynamics", Label = "Dynamics" }.With(
+        list.With(new UiNode(UiKind.LabeledItem) { Key = "rate", Label = Tx.rate_profile.Text }.With(chart, temps));
+        list.With(new UiNode(UiKind.LabeledItem) { Key = "dynamics", Label = Tx.dynamics.Text }.With(
             new UiNode(UiKind.LabeledList) { Key = "dyn" }.With(new UiNode(UiKind.LabeledItem)
             {
                 Key = "optimal",
-                Label = "Optimal rate",
-                Tooltip = "The fastest rate the reaction can go, in units per second. This is the plateu region shown in the rate profile above.",
+                Label = Tx.optimal_rate.Text,
+                Tooltip = Tx.the_fastest_rate_the_reaction_can_go.Text,
                 Text = TguiFormat.JsNumber(recipe.Num("thermoUpper")) + "u/s",
             }),
-            new UiNode(UiKind.Box) { Key = "thermics", Tooltip = "The heat generated by a reaction - exothermic produces heat, endothermic consumes heat.", Text = recipe.Str("thermics") }));
+            new UiNode(UiKind.Box) { Key = "thermics", Tooltip = Tx.the_heat_generated_by_a_reaction_exother.Text, Text = recipe.Str("thermics") }));
         return list;
     }
 
     /// The inverse purity is a number for a reaction with a product and the text "N/A" without one (holder/ui_data.dm:173); JS multiplies
     /// the text by 100 into NaN
-    private static string InversePurityText(UiValue value) => value.Kind == UiValueKind.Number ? TguiFormat.JsNumber(value.AsNum() * 100) : "NaN";
+    private static string InversePurityText(UiValue value) => value.Kind == UiValueKind.Number ? TguiFormat.JsNumber(value.AsNum() * 100) : Tx.nan.Text;
 
     // tg: RecipeLookup.jsx:209  <Chart.Line data={pairs} strokeWidth={0} fillColor>: the line's range is its data's own
     private static UiNode ProfileLine(string key, UiValue pairs, string fill)
@@ -361,14 +362,14 @@ public static class Reagents
     private static UiNode ReagentLookup(TguiContext c, UiValue reagent)
     {
         if (reagent == null)
-            return new UiNode(UiKind.Box) { Key = "none", Text = "No reagent selected!" };
+            return new UiNode(UiKind.Box) { Key = "none", Text = Tx.no_reagent_selected.Text };
         UiNode properties = new UiNode(UiKind.LabeledList) { Key = "props" };
         if (reagent.Get("OD")?.Truthy ?? false)
-            properties.With(new UiNode(UiKind.LabeledItem) { Key = "od", Label = "Overdose", Text = TguiFormat.JsNumber(reagent.Num("OD")) + "u" });
+            properties.With(new UiNode(UiKind.LabeledItem) { Key = "od", Label = Tx.overdose.Text, Text = TguiFormat.JsNumber(reagent.Num("OD")) + "u" });
         IReadOnlyList<UiValue> addictions = reagent.Arr("addictions");
         if (addictions.Count > 0 && addictions[0].Truthy)
-            properties.With(new UiNode(UiKind.LabeledItem) { Key = "addiction", Label = "Addiction" }.With(addictions.Select(a => new UiNode(UiKind.Box) { Key = a.AsStr(), Text = a.AsStr() }).ToArray()));
-        properties.With(new UiNode(UiKind.LabeledItem) { Key = "meta", Label = "Metabolization rate", Text = TguiFormat.JsNumber(reagent.Num("metaRate")) + "u/s" });
+            properties.With(new UiNode(UiKind.LabeledItem) { Key = "addiction", Label = Tx.addiction.Text }.With(addictions.Select(a => new UiNode(UiKind.Box) { Key = a.AsStr(), Text = a.AsStr() }).ToArray()));
+        properties.With(new UiNode(UiKind.LabeledItem) { Key = "meta", Label = Tx.metabolization_rate.Text, Text = TguiFormat.JsNumber(reagent.Num("metaRate")) + "u/s" });
 
         UiNode Linked(string key, string label, string nameField, string idField, string tooltip) =>
             reagent.Get(nameField)?.Truthy ?? false
@@ -382,31 +383,31 @@ public static class Reagents
                 })
                 : null;
         UiNode impurities = new UiNode(UiKind.LabeledList) { Key = "impure" }.With(
-            Linked("impure", "Impure reagent", "impureReagent", "impureId", "This reagent will partially convert into this when the purity is above the Inverse purity on consumption."),
-            Linked("inverse", "Inverse reagent", "inverseReagent", "inverseId", "This reagent will convert into this when the purity is below the Inverse purity on consumption."),
-            Linked("failed", "Failed reagent", "failedReagent", "failedId", "This reagent will turn into this if the purity of the reaction is below the minimum purity on completion."));
+            Linked("impure", Tx.impure_reagent.Text, "impureReagent", "impureId", Tx.this_reagent_will_partially_convert_into.Text),
+            Linked("inverse", Tx.inverse_reagent.Text, "inverseReagent", "inverseId", Tx.this_reagent_will_convert_into_this_when.Text),
+            Linked("failed", Tx.failed_reagent.Text, "failedReagent", "failedId", Tx.this_reagent_will_turn_into_this_if.Text));
         bool none = !(reagent.Get("failedReagent")?.Truthy ?? false) && !(reagent.Get("inverseReagent")?.Truthy ?? false) && !(reagent.Get("impureReagent")?.Truthy ?? false);
 
         return new UiNode(UiKind.LabeledList) { Key = "reagent" }.With(
-            new UiNode(UiKind.LabeledItem) { Key = "name", Label = "Reagent" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "name", Label = Tx.reagent.Text }.With(
                 new UiNode(UiKind.Icon) { Key = "col", Icon = "circle", Color = reagent.Str("reagentCol") },
                 new UiNode(UiKind.Box) { Key = "text", Text = " " + reagent.Str("name") }),
-            new UiNode(UiKind.LabeledItem) { Key = "desc", Label = "Description", Text = reagent.Str("desc") },
+            new UiNode(UiKind.LabeledItem) { Key = "desc", Label = Tx.description.Text, Text = reagent.Str("desc") },
             new UiNode(UiKind.LabeledItem) { Key = "ph", Label = "pH" }.With(
                 new UiNode(UiKind.Icon) { Key = "col", Icon = "circle", Color = reagent.Str("pHCol") },
                 new UiNode(UiKind.Box) { Key = "value", Text = " " + TguiFormat.JsNumber(reagent.Num("pH")) }),
-            new UiNode(UiKind.LabeledItem) { Key = "properties", Label = "Properties" }.With(properties),
-            new UiNode(UiKind.LabeledItem) { Key = "impurities", Label = "Impurities" }.With(
+            new UiNode(UiKind.LabeledItem) { Key = "properties", Label = Tx.properties.Text }.With(properties),
+            new UiNode(UiKind.LabeledItem) { Key = "impurities", Label = Tx.impurities.Text }.With(
                 impurities,
-                reagent.Truthy("isImpure") ? new UiNode(UiKind.Box) { Key = "isImpure", Text = "This reagent is created by impurity." } : null,
-                reagent.Truthy("deadProcess") ? new UiNode(UiKind.Box) { Key = "dead", Text = "This reagent works on the dead." } : null,
-                none ? new UiNode(UiKind.Box) { Key = "noImpure", Text = "This reagent has no impure reagents." } : null),
+                reagent.Truthy("isImpure") ? new UiNode(UiKind.Box) { Key = "isImpure", Text = Tx.this_reagent_is_created_by_impurity.Text } : null,
+                reagent.Truthy("deadProcess") ? new UiNode(UiKind.Box) { Key = "dead", Text = Tx.this_reagent_works_on_the_dead.Text } : null,
+                none ? new UiNode(UiKind.Box) { Key = "noImpure", Text = Tx.this_reagent_has_no_impure_reagents.Text } : null),
             new UiNode(UiKind.LabeledItem) { Key = "find" }.With(new UiNode(UiKind.Button)
             {
                 Key = "findReaction",
                 Icon = "flask",
                 Color = "purple",
-                Text = "Find associated reaction",
+                Text = Tx.find_associated_reaction.Text,
                 OnClick = () => c.Act("find_reagent_reaction", ("id", reagent.Str("id"))),
             }));
     }

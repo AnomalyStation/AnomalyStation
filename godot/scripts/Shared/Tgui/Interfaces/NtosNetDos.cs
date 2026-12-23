@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_NtosNetDos;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,7 +21,7 @@ public static class NtosNetDos
         if (!string.IsNullOrEmpty(error))
             return new UiNode(UiKind.Box).With(
                 new UiNode(UiKind.NoticeBox) { Key = "error", Text = error },
-                new UiNode(UiKind.Button) { Key = "reset", Fluid = true, Text = "Reset", TextAlign = "center", OnClick = () => c.Act("PRG_reset") });
+                new UiNode(UiKind.Button) { Key = "reset", Fluid = true, Text = Tx.reset.Text, TextAlign = "center", OnClick = () => c.Act("PRG_reset") });
 
         double overload = data.Num("overload");
         double capacity = data.Num("capacity");
@@ -37,14 +38,14 @@ public static class NtosNetDos
         if (data.Truthy("target"))
         {
             var flood = new UiNode(UiKind.Section) { Key = "flood", TextAlign = "center" }.With(
-                new UiNode(UiKind.Box) { Key = "speed", Text = "CURRENT SPEED: " + TguiFormat.JsNumber(data.Num("speed")) + " GQ/s" });
+                new UiNode(UiKind.Box) { Key = "speed", Text = Loc.T(Tx.current_speed_gq_s, TguiFormat.JsNumber(data.Num("speed"))) });
             for (int i = 0; i < 5; i++)
                 flood.With(new UiNode(UiKind.Box) { Key = "line:" + i, Text = Generate10String(lineLength) });
             return flood;
         }
 
         string focus = data.Get("focus") is { IsNull: false } f ? f.Text ?? TguiFormat.JsNumber(f.Number) : null;
-        var targets = new UiNode(UiKind.LabeledItem) { Key = "target", Label = "Target" };
+        var targets = new UiNode(UiKind.LabeledItem) { Key = "target", Label = Tx.target.Text };
         foreach (UiValue relay in data.Arr("relays"))
         {
             UiValue id = relay.Get("id");
@@ -59,6 +60,6 @@ public static class NtosNetDos
         }
         return new UiNode(UiKind.Section).With(
             new UiNode(UiKind.LabeledList).With(targets),
-            new UiNode(UiKind.Button) { Key = "execute", Fluid = true, Bold = true, Text = "EXECUTE", Color = "bad", TextAlign = "center", Disabled = focus == null, OnClick = () => c.Act("PRG_execute") });
+            new UiNode(UiKind.Button) { Key = "execute", Fluid = true, Bold = true, Text = Tx.execute.Text, Color = "bad", TextAlign = "center", Disabled = focus == null, OnClick = () => c.Act("PRG_execute") });
     }
 }

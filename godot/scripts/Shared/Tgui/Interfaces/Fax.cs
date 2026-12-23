@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Fax;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -56,25 +57,25 @@ public static class Fax
         return c.Window(340, 540, null,
             new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1, Scrollable = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
-                    new UiNode(UiKind.Section) { Title = "About Fax" }.With(new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Network name" }.With(new UiNode(UiKind.Box) { Text = data.Str("fax_name") }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Network ID" }.With(new UiNode(UiKind.Box) { Text = data.Str("fax_id") }),
-                        new UiNode(UiKind.LabeledItem) { Label = "Visible to Network" }.With(new UiNode(UiKind.Box) { Text = data.Truthy("visible") ? "true" : "false" }))),
+                    new UiNode(UiKind.Section) { Title = Tx.about_fax.Text }.With(new UiNode(UiKind.LabeledList).With(
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.network_name.Text }.With(new UiNode(UiKind.Box) { Text = data.Str("fax_name") }),
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.network_id.Text }.With(new UiNode(UiKind.Box) { Text = data.Str("fax_id") }),
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.visible_to_network.Text }.With(new UiNode(UiKind.Box) { Text = data.Truthy("visible") ? "true" : "false" }))),
                     new UiNode(UiKind.Section)
                     {
-                        Title = "Paper",
-                        Buttons = new UiNode(UiKind.Button) { Key = "remove", Text = "Remove", Disabled = !has_paper, OnClick = () => c.Act("remove") },
+                        Title = Tx.paper.Text,
+                        Buttons = new UiNode(UiKind.Button) { Key = "remove", Text = Tx.remove.Text, Disabled = !has_paper, OnClick = () => c.Act("remove") },
                     }.With(new UiNode(UiKind.LabeledList).With(
-                        new UiNode(UiKind.LabeledItem) { Label = "Paper" }.With(has_paper
-                            ? new UiNode(UiKind.Box) { Color = "green", Text = "Paper in tray" }
-                            : new UiNode(UiKind.Box) { Color = "red", Text = "No paper" }))),
-                    new UiNode(UiKind.Section) { Title = "Send" }.With(faxes.Count == 0 && special_networks.Count == 0
-                        ? new UiNode(UiKind.Box) { Text = "The fax couldn't detect any other faxes on the network." }
+                        new UiNode(UiKind.LabeledItem) { Label = Tx.paper.Text }.With(has_paper
+                            ? new UiNode(UiKind.Box) { Color = "green", Text = Tx.paper_in_tray.Text }
+                            : new UiNode(UiKind.Box) { Color = "red", Text = Tx.no_paper.Text }))),
+                    new UiNode(UiKind.Section) { Title = Tx.send.Text }.With(faxes.Count == 0 && special_networks.Count == 0
+                        ? new UiNode(UiKind.Box) { Text = Tx.the_fax_couldnt_detect_any_other_faxes.Text }
                         : new UiNode(UiKind.Stack) { Wrap = true }.With(sendButtons.Select(b => new UiNode(UiKind.StackItem).With(b)))),
                     new UiNode(UiKind.Section)
                     {
-                        Title = "History",
-                        Buttons = new UiNode(UiKind.Button) { Key = "history_clear", Text = "Clear", Disabled = history == null || history.Kind == UiValueKind.Null, OnClick = () => c.Act("history_clear") },
+                        Title = Tx.history.Text,
+                        Buttons = new UiNode(UiKind.Button) { Key = "history_clear", Text = Tx.clear.Text, Disabled = history == null || history.Kind == UiValueKind.Null, OnClick = () => c.Act("history_clear") },
                     }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(historyRows.Select((h, i) => new UiNode(UiKind.StackItem) { Key = "history:" + i }.With(
                         new UiNode(UiKind.Stack).With(
                             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = h.Str("history_type") == "Send" ? "green" : "red", Text = h.Str("history_type") }),

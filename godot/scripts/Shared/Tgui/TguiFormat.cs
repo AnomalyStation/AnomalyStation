@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_TguiFormat;
 
 namespace Anomaly.Client.Shared.Tgui;
 
@@ -198,24 +199,24 @@ public static class TguiFormat
     private static readonly (string Id, string Path, string Label, string Color)[] Gases =
     {
         ("o2", "/datum/gas/oxygen", "O₂", "blue"), ("n2", "/datum/gas/nitrogen", "N₂", "yellow"),
-        ("co2", "/datum/gas/carbon_dioxide", "CO₂", "grey"), ("plasma", "/datum/gas/plasma", "Plasma", "pink"),
-        ("water_vapor", "/datum/gas/water_vapor", "H₂O", "lightsteelblue"), ("hypernoblium", "/datum/gas/hypernoblium", "Hyper-nob", "teal"),
-        ("n2o", "/datum/gas/nitrous_oxide", "N₂O", "bisque"), ("no2", "/datum/gas/nitrium", "Nitrium", "brown"),
-        ("tritium", "/datum/gas/tritium", "Tritium", "limegreen"), ("bz", "/datum/gas/bz", "BZ", "mediumpurple"),
-        ("pluoxium", "/datum/gas/pluoxium", "Pluoxium", "mediumslateblue"), ("miasma", "/datum/gas/miasma", "Miasma", "olive"),
-        ("freon", "/datum/gas/freon", "Freon", "paleturquoise"), ("hydrogen", "/datum/gas/hydrogen", "H₂", "white"),
-        ("healium", "/datum/gas/healium", "Healium", "salmon"), ("proto_nitrate", "/datum/gas/proto_nitrate", "Proto-Nitrate", "greenyellow"),
-        ("zauker", "/datum/gas/zauker", "Zauker", "darkgreen"), ("halon", "/datum/gas/halon", "Halon", "purple"),
-        ("helium", "/datum/gas/helium", "He", "aliceblue"), ("antinoblium", "/datum/gas/antinoblium", "Anti-Noblium", "maroon"),
-        ("nitrium", "/datum/gas/nitrium", "Nitrium", "brown"),
+        ("co2", "/datum/gas/carbon_dioxide", Tx.co.Text, "grey"), ("plasma", "/datum/gas/plasma", Tx.plasma.Text, "pink"),
+        ("water_vapor", "/datum/gas/water_vapor", Tx.h_o.Text, "lightsteelblue"), ("hypernoblium", "/datum/gas/hypernoblium", Tx.hyper_nob.Text, "teal"),
+        ("n2o", "/datum/gas/nitrous_oxide", Tx.n_o.Text, "bisque"), ("no2", "/datum/gas/nitrium", Tx.nitrium.Text, "brown"),
+        ("tritium", "/datum/gas/tritium", Tx.tritium.Text, "limegreen"), ("bz", "/datum/gas/bz", Tx.bz.Text, "mediumpurple"),
+        ("pluoxium", "/datum/gas/pluoxium", Tx.pluoxium.Text, "mediumslateblue"), ("miasma", "/datum/gas/miasma", Tx.miasma.Text, "olive"),
+        ("freon", "/datum/gas/freon", Tx.freon.Text, "paleturquoise"), ("hydrogen", "/datum/gas/hydrogen", "H₂", "white"),
+        ("healium", "/datum/gas/healium", Tx.healium.Text, "salmon"), ("proto_nitrate", "/datum/gas/proto_nitrate", Tx.proto_nitrate.Text, "greenyellow"),
+        ("zauker", "/datum/gas/zauker", Tx.zauker.Text, "darkgreen"), ("halon", "/datum/gas/halon", Tx.halon.Text, "purple"),
+        ("helium", "/datum/gas/helium", Tx.he.Text, "aliceblue"), ("antinoblium", "/datum/gas/antinoblium", Tx.anti_noblium.Text, "maroon"),
+        ("nitrium", "/datum/gas/nitrium", Tx.nitrium.Text, "brown"),
         // DEVIATION(DV987): the port's chlorine and fluorine gases, in their gas datums' primary colours.
-        ("chlorine", "/datum/gas/chlorine", "Chlorine", "#FFFB89"), ("fluorine", "/datum/gas/fluorine", "Fluorine", "gray"),
+        ("chlorine", "/datum/gas/chlorine", Tx.chlorine.Text, "#FFFB89"), ("fluorine", "/datum/gas/fluorine", Tx.fluorine.Text, "gray"),
     };
 
     // tg: tgui/packages/tgui/constants.ts:319
     public static string GetGasLabel(string gasId, string fallbackValue = null)
     {
-        if (string.IsNullOrEmpty(gasId)) return string.IsNullOrEmpty(fallbackValue) ? "None" : fallbackValue;
+        if (string.IsNullOrEmpty(gasId)) return string.IsNullOrEmpty(fallbackValue) ? Tx.none.Text : fallbackValue;
 
         string gasSearchString = gasId.ToLowerInvariant();
 
@@ -223,7 +224,7 @@ public static class TguiFormat
             if (gas.Id == gasSearchString)
                 return gas.Label;
 
-        return string.IsNullOrEmpty(fallbackValue) ? "None" : fallbackValue;
+        return string.IsNullOrEmpty(fallbackValue) ? Tx.none.Text : fallbackValue;
     }
 
     // tg: tgui/packages/tgui/constants.ts:333  getGasColor (engineering E12a: the crystallizer's gas bars; E12b: the Hypertorus window's gas bars and recipe table)

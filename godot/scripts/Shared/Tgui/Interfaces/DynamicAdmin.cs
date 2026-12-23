@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_DynamicAdmin;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -29,11 +30,11 @@ public static class DynamicAdmin
     internal static string PlayerString(IReadOnlyList<UiValue> players)
     {
         if (players.Count == 0)
-            return "No one";
+            return Tx.no_one.Text;
         if (players.Count == 1)
             return players[0].Str("key");
         if (players.Count == 2)
-            return players[0].Str("key") + " and " + players[1].Str("key");
+            return Loc.T(Tx.and, players[0].Str("key"), players[1].Str("key"));
         string playerString = "";
         for (int i = 0; i < players.Count; i++)
         {
@@ -63,12 +64,12 @@ public static class DynamicAdmin
         bool roundstarted = data.Truthy("roundstarted");
         if (currentTier == null || currentTier.Kind == UiValueKind.Null)
         {
-            return new UiNode(UiKind.LabeledList) { Key = "status" }.With(Item("Current Tier",
-                new UiNode(UiKind.Button) { Key = "set_tier", Text = "(Click to set)", OnClick = () => c.Act("set_tier") }));
+            return new UiNode(UiKind.LabeledList) { Key = "status" }.With(Item(Tx.current_tier.Text,
+                new UiNode(UiKind.Button) { Key = "set_tier", Text = Tx.click_to_set.Text, OnClick = () => c.Act("set_tier") }));
         }
 
         var list = new UiNode(UiKind.LabeledList) { Key = "status" };
-        list.With(Item("Current Tier",
+        list.With(Item(Tx.current_tier.Text,
             Flex("tier",
                 new UiNode(UiKind.Box) { Key = "tier", Text = currentTier.Num("number").ToString(CultureInfo.InvariantCulture) + " (" + currentTier.Str("name") + ")" },
                 roundstarted ? null : new UiNode(UiKind.Button) { Key = "change_tier", Text = "(Change)", OnClick = () => c.Act("set_tier") })));
@@ -77,43 +78,43 @@ public static class DynamicAdmin
             string name = entry.Key;
             double count = entry.Value.AsNum();
             bool editable = name != "roundstart" || !roundstarted;
-            list.With(Item(ReadableCategory(name) + " Ruleset Count", Flex("count:" + name,
+            list.With(Item(Loc.T(Tx.ruleset_count, ReadableCategory(name)), Flex("count:" + name,
                 new UiNode(UiKind.Box) { Key = "count", Text = count.ToString(CultureInfo.InvariantCulture) },
                 editable ? new UiNode(UiKind.Button)
                 {
-                    Key = "add:" + name, Icon = "plus", Tooltip = "Add one max ruleset of this type",
+                    Key = "add:" + name, Icon = "plus", Tooltip = Tx.add_one_max_ruleset_of_this_type.Text,
                     OnClick = () => c.Act("add_ruleset_category_count", ("ruleset_category", name)),
                 } : null,
                 editable ? new UiNode(UiKind.Button)
                 {
-                    Key = "zero:" + name, Icon = "times", Disabled = count == 0, Tooltip = "Set max ruleset of this type to 0",
+                    Key = "zero:" + name, Icon = "times", Disabled = count == 0, Tooltip = Tx.set_max_ruleset_of_this_type_to.Text,
                     OnClick = () => c.Act("set_ruleset_category_count", ("ruleset_category", name), ("ruleset_count", 0)),
                 } : null)));
         }
-        MidroundRows(c, list, "Light", "lights", "light_start_now", "light_midround_chance", "max_light_chance", "light_chance_maxxed");
-        MidroundRows(c, list, "Heavy", "heavies", "heavy_start_now", "heavy_midround_chance", "max_heavy_chance", "heavy_chance_maxxed");
+        MidroundRows(c, list, Tx.light.Text, "lights", "light_start_now", "light_midround_chance", "max_light_chance", "light_chance_maxxed");
+        MidroundRows(c, list, Tx.heavy.Text, "heavies", "heavy_start_now", "heavy_midround_chance", "max_heavy_chance", "heavy_chance_maxxed");
 
         double untilLatejoins = data.Num("time_until_latejoins");
         if (untilLatejoins > 0)
         {
-            list.With(Item("Latejoin Start", Flex("latejoin_start",
+            list.With(Item(Tx.latejoin_start.Text, Flex("latejoin_start",
                 new UiNode(UiKind.Box) { Key = "time", Text = FormatTime(untilLatejoins) },
-                new UiNode(UiKind.Button) { Key = "latejoin_start_now", Text = "Start Now", OnClick = () => c.Act("latejoin_start_now") })));
+                new UiNode(UiKind.Button) { Key = "latejoin_start_now", Text = Tx.start_now.Text, OnClick = () => c.Act("latejoin_start_now") })));
         }
         else
         {
             double nextLatejoin = data.Num("time_until_next_latejoin");
-            list.With(Item("Latejoin Cooldown", Flex("latejoin_cooldown",
-                new UiNode(UiKind.Box) { Key = "time", Text = nextLatejoin != 0 ? FormatTime(nextLatejoin) : "Next latejoin" },
-                new UiNode(UiKind.Button) { Key = "reset_latejoin_cooldown", Text = "Reset Cooldown", Disabled = nextLatejoin <= 0, OnClick = () => c.Act("reset_latejoin_cooldown") })));
-            list.With(Item("Latejoin Chance", Flex("latejoin_chance",
+            list.With(Item(Tx.latejoin_cooldown.Text, Flex("latejoin_cooldown",
+                new UiNode(UiKind.Box) { Key = "time", Text = nextLatejoin != 0 ? FormatTime(nextLatejoin) : Tx.next_latejoin.Text },
+                new UiNode(UiKind.Button) { Key = "reset_latejoin_cooldown", Text = Tx.reset_cooldown.Text, Disabled = nextLatejoin <= 0, OnClick = () => c.Act("reset_latejoin_cooldown") })));
+            list.With(Item(Tx.latejoin_chance.Text, Flex("latejoin_chance",
                 new UiNode(UiKind.Box)
                 {
                     Key = "chance", Underline = true,
-                    Text = Num(data.Num("latejoin_chance")) + "% (" + Num(data.Num("failed_latejoins")) + " failed attempts)",
-                    Tooltip = "Chance the next person who joins the game will selected for a latejoin ruleset. Note this does not GUARANTEE a latejoin ruleset is ran - if it fails, the chance will increase for the next player who joins.",
+                    Text = Loc.T(Tx.failed_attempts, Num(data.Num("latejoin_chance")), Num(data.Num("failed_latejoins"))),
+                    Tooltip = Tx.chance_the_next_person_who_joins_the.Text,
                 },
-                new UiNode(UiKind.Button) { Key = "max_latejoin_chance", Text = data.Truthy("latejoin_chance_maxxed") ? "Reset" : "Set to 100%", OnClick = () => c.Act("max_latejoin_chance") })));
+                new UiNode(UiKind.Button) { Key = "max_latejoin_chance", Text = data.Truthy("latejoin_chance_maxxed") ? Tx.reset.Text : Tx.set_to_100.Text, OnClick = () => c.Act("max_latejoin_chance") })));
         }
         return list;
     }
@@ -127,22 +128,22 @@ public static class DynamicAdmin
         double untilStart = data.Num("time_until_" + until);
         if (untilStart > 0)
         {
-            list.With(Item(kind + " Midround Start", Flex(until + "_start",
+            list.With(Item(Loc.T(Tx.midround_start, kind), Flex(until + "_start",
                 new UiNode(UiKind.Box) { Key = "time", Text = FormatTime(untilStart) },
-                new UiNode(UiKind.Button) { Key = startNow, Text = "Start Now", OnClick = () => c.Act(startNow) })));
+                new UiNode(UiKind.Button) { Key = startNow, Text = Tx.start_now.Text, OnClick = () => c.Act(startNow) })));
             return;
         }
         double nextMidround = data.Num("time_until_next_midround");
-        list.With(Item(kind + " Midround Cooldown", Flex(until + "_cooldown",
-            new UiNode(UiKind.Box) { Key = "time", Text = nextMidround > 0 ? FormatTime(nextMidround) : "Next dynamic tick (" + FormatTime(data.Num("next_dynamic_tick")) + ")" },
-            new UiNode(UiKind.Button) { Key = "reset_midround_cooldown", Text = "Reset Cooldown", Disabled = nextMidround <= 0, OnClick = () => c.Act("reset_midround_cooldown") })));
-        list.With(Item(kind + " Midround Chance", Flex(until + "_chance",
+        list.With(Item(Loc.T(Tx.midround_cooldown, kind), Flex(until + "_cooldown",
+            new UiNode(UiKind.Box) { Key = "time", Text = nextMidround > 0 ? FormatTime(nextMidround) : Loc.T(Tx.next_dynamic_tick, FormatTime(data.Num("next_dynamic_tick"))) },
+            new UiNode(UiKind.Button) { Key = "reset_midround_cooldown", Text = Tx.reset_cooldown.Text, Disabled = nextMidround <= 0, OnClick = () => c.Act("reset_midround_cooldown") })));
+        list.With(Item(Loc.T(Tx.midround_chance, kind), Flex(until + "_chance",
             new UiNode(UiKind.Box)
             {
                 Key = "chance", Underline = true, Text = Num(data.Num(chanceKey)) + "%",
-                Tooltip = "Chance of a " + kind.ToLowerInvariant() + " midround ruleset being selected on next dynamic tick",
+                Tooltip = Loc.T(Tx.chance_of_a_midround_ruleset_being_selec, kind.ToLowerInvariant()),
             },
-            new UiNode(UiKind.Button) { Key = maxAction, Text = data.Truthy(maxxed) ? "Reset" : "Set to 100%", OnClick = () => c.Act(maxAction) })));
+            new UiNode(UiKind.Button) { Key = maxAction, Text = data.Truthy(maxxed) ? Tx.reset.Text : Tx.set_to_100.Text, OnClick = () => c.Act(maxAction) })));
     }
 
     // tg: DynamicAdmin.tsx:400 ConfigPanel: reports the entire config
@@ -150,7 +151,7 @@ public static class DynamicAdmin
     {
         IReadOnlyList<KeyValuePair<string, UiValue>> config = c.Data.Obj("full_config");
         if (config.Count == 0)
-            return new UiNode(UiKind.NoticeBox) { Key = "no_config", Text = "No config loaded - refer to repo defaults for reference." };
+            return new UiNode(UiKind.NoticeBox) { Key = "no_config", Text = Tx.no_config_loaded_refer_to_repo_defaults.Text };
         string shown = c.UseState("shownConfig", config[0].Key);
         UiValue shownConfig = config.FirstOrDefault(e => e.Key == shown).Value ?? config[0].Value;
         var entries = new UiNode(UiKind.LabeledList) { Key = "entries" };
@@ -159,7 +160,7 @@ public static class DynamicAdmin
         return new UiNode(UiKind.Stack) { Key = "config", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "notice" }.With(new UiNode(UiKind.NoticeBox)
             {
-                Text = "This is the current config read by the dynamic system when running rulesets. If you want to edit these values temporarily, you can do so via View Variables. (Note: Editing tier configs has no effect after roundstart)",
+                Text = Tx.this_is_the_current_config_read_by.Text,
             }),
             new UiNode(UiKind.StackItem) { Key = "pick" }.With(new UiNode(UiKind.Dropdown)
             {
@@ -182,19 +183,19 @@ public static class DynamicAdmin
         IReadOnlyList<UiValue> queued = data.Arr("queued_rulesets");
         var queuedStack = new UiNode(UiKind.Stack) { Key = "queued", Vertical = true };
         if (queued.Count == 0)
-            queuedStack.With(new UiNode(UiKind.StackItem) { Key = "none", Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { TextAlign = "center", Text = "No rulesets queued." }));
+            queuedStack.With(new UiNode(UiKind.StackItem) { Key = "none", Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { TextAlign = "center", Text = Tx.no_rulesets_queued.Text }));
         foreach (UiValue ruleset in queued)
         {
             double index = ruleset.Num("index");
             queuedStack.With(new UiNode(UiKind.StackItem) { Key = "queued:" + Num(index) }.With(Flex("row",
-                new UiNode(UiKind.Button) { Key = "remove", Icon = "times", Tooltip = "Remove from queue", OnClick = () => c.Act("remove_queued_ruleset", ("ruleset_index", index)) },
+                new UiNode(UiKind.Button) { Key = "remove", Icon = "times", Tooltip = Tx.remove_from_queue.Text, OnClick = () => c.Act("remove_queued_ruleset", ("ruleset_index", index)) },
                 new UiNode(UiKind.Box) { Key = "name", Text = ruleset.Str("name") + " (" + ruleset.Str("id") + ")" })));
         }
 
         IReadOnlyList<UiValue> active = data.Arr("active_rulesets");
         var activeStack = new UiNode(UiKind.Stack) { Key = "active", Vertical = true };
         if (active.Count == 0)
-            activeStack.With(new UiNode(UiKind.StackItem) { Key = "none", Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { TextAlign = "center", Text = "No rulesets active." }));
+            activeStack.With(new UiNode(UiKind.StackItem) { Key = "none", Grow = 1 }.With(new UiNode(UiKind.NoticeBox) { TextAlign = "center", Text = Tx.no_rulesets_active.Text }));
         foreach (UiValue ruleset in active)
         {
             double index = ruleset.Num("index");
@@ -205,10 +206,10 @@ public static class DynamicAdmin
                     new UiNode(UiKind.Box) { Key = "name", Text = ruleset.Str("name") + " (" + ruleset.Str("id") + ")", Opacity = hidden ? 0.5 : null },
                     new UiNode(UiKind.Button)
                     {
-                        Key = "hide", Checkbox = hidden, Icon = "times", Tooltip = "If checked, this ruleset will not show in the roundend report.",
+                        Key = "hide", Checkbox = hidden, Icon = "times", Tooltip = Tx.if_checked_this_ruleset_will_not_show.Text,
                         OnClick = () => c.Act("hide_ruleset", ("ruleset_index", index)),
                     }),
-                new UiNode(UiKind.Box) { Key = "selected", Text = "Selected: " + PlayerString(ruleset.Arr("selected_players")) }));
+                new UiNode(UiKind.Box) { Key = "selected", Text = Loc.T(Tx.selected, PlayerString(ruleset.Arr("selected_players"))) }));
         }
 
         var columns = new UiNode(UiKind.Stack) { Key = "columns" };
@@ -227,36 +228,36 @@ public static class DynamicAdmin
                     queueable
                         ? new UiNode(UiKind.Button)
                         {
-                            Key = "queue", Icon = "plus", Tooltip = locked ? "Round already started!" : "Add to queue", Disabled = locked,
+                            Key = "queue", Icon = "plus", Tooltip = locked ? Tx.round_already_started.Text : Tx.add_to_queue.Text, Disabled = locked,
                             OnClick = () => c.Act("add_queued_ruleset", ("ruleset_type", typepath)),
                         }
                         : new UiNode(UiKind.Button)
                         {
-                            Key = "execute", Icon = "play", Tooltip = "Execute this ruleset",
+                            Key = "execute", Icon = "play", Tooltip = Tx.execute_this_ruleset.Text,
                             OnClick = () => c.Act("execute_ruleset", ("ruleset_type", typepath)),
                         },
                     locked ? null : new UiNode(UiKind.Button)
                     {
-                        Key = "disable", Checkbox = disabled, Color = disabled ? "bad" : "grey", Tooltip = "If checked, this ruleset will never run randomly.",
+                        Key = "disable", Checkbox = disabled, Color = disabled ? "bad" : "grey", Tooltip = Tx.if_checked_this_ruleset_will_never_run.Text,
                         OnClick = () => c.Act("disable_ruleset", ("ruleset_type", typepath)),
                     },
-                    new UiNode(UiKind.Box) { Key = "name", Underline = true, Text = ruleset.Str("name"), Tooltip = "ID: " + ruleset.Str("id") })));
+                    new UiNode(UiKind.Box) { Key = "name", Underline = true, Text = ruleset.Str("name"), Tooltip = Loc.T(Tx.id, ruleset.Str("id")) })));
             }
             columns.With(new UiNode(UiKind.StackItem) { Key = "category:" + category, Grow = 1 }.With(column));
         }
 
         return new UiNode(UiKind.Stack) { Key = "rulesets", Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "queued" }.With(new UiNode(UiKind.Section) { Title = "Queued Rulesets" }.With(queuedStack)),
+            new UiNode(UiKind.StackItem) { Key = "queued" }.With(new UiNode(UiKind.Section) { Title = Tx.queued_rulesets.Text }.With(queuedStack)),
             new UiNode(UiKind.Divider) { Key = "divider1" },
-            new UiNode(UiKind.StackItem) { Key = "active" }.With(new UiNode(UiKind.Section) { Title = "Active Rulesets" }.With(activeStack)),
+            new UiNode(UiKind.StackItem) { Key = "active" }.With(new UiNode(UiKind.Section) { Title = Tx.active_rulesets.Text }.With(activeStack)),
             new UiNode(UiKind.Divider) { Key = "divider2" },
             new UiNode(UiKind.StackItem) { Key = "available", Height = "330px" }.With(new UiNode(UiKind.Section)
             {
-                Title = "Available Rulesets", Fill = true, Scrollable = true,
+                Title = Tx.available_rulesets.Text, Fill = true, Scrollable = true,
                 Buttons = new UiNode(UiKind.Fragment).With(
-                    new UiNode(UiKind.Input) { Key = "search", Tooltip = "Search for ruleset...", TextValue = searchText, OnInput = value => c.SetState("searchText", value) },
-                    new UiNode(UiKind.Button) { Key = "disable_all", Text = "Disable All", Disabled = allDisabled, OnClick = () => c.Act("disable_all") },
-                    new UiNode(UiKind.Button) { Key = "enable_all", Text = "Enable All", Disabled = !anyDisabled, OnClick = () => c.Act("enable_all") }),
+                    new UiNode(UiKind.Input) { Key = "search", Tooltip = Tx.search_for_ruleset.Text, TextValue = searchText, OnInput = value => c.SetState("searchText", value) },
+                    new UiNode(UiKind.Button) { Key = "disable_all", Text = Tx.disable_all.Text, Disabled = allDisabled, OnClick = () => c.Act("disable_all") },
+                    new UiNode(UiKind.Button) { Key = "enable_all", Text = Tx.enable_all.Text, Disabled = !anyDisabled, OnClick = () => c.Act("enable_all") }),
             }.With(columns)));
     }
 
@@ -273,17 +274,17 @@ public static class DynamicAdmin
             _ => StatusPanel(c),
         };
         bool wide = currentTab == "Rulesets";
-        return c.Window(wide ? 800 : 500, wide ? 600 : 400, "Dynamic Admin Panel",
+        return c.Window(wide ? 800 : 500, wide ? 600 : 400, Tx.dynamic_admin_panel.Text,
             new UiNode(UiKind.Section)
             {
                 Key = "panel", Title = " ", Height = "100%", Width = "100%",
                 Buttons = new UiNode(UiKind.Fragment).With(
                     new UiNode(UiKind.Button)
                     {
-                        Key = "antag_events", Text = "Antag Events", Checkbox = data.Truthy("antag_events_enabled"),
-                        Tooltip = "If checked, random events that spawn antags or dynamic rulesets can trigger.", OnClick = () => c.Act("toggle_antag_events"),
+                        Key = "antag_events", Text = Tx.antag_events.Text, Checkbox = data.Truthy("antag_events_enabled"),
+                        Tooltip = Tx.if_checked_random_events_that_spawn_anta.Text, OnClick = () => c.Act("toggle_antag_events"),
                     },
-                    new UiNode(UiKind.Button) { Key = "vv", Text = "VV", Tooltip = "Opens the Dynamic subsystem VV panel.", OnClick = () => c.Act("dynamic_vv") }),
+                    new UiNode(UiKind.Button) { Key = "vv", Text = Tx.vv.Text, Tooltip = Tx.opens_the_dynamic_subsystem_vv_panel.Text, OnClick = () => c.Act("dynamic_vv") }),
             }.With(
                 new UiNode(UiKind.Tabs) { Key = "tabs" }.With(tabs.Select(tab => new UiNode(UiKind.Tab)
                 {

@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_QuantumConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -34,7 +35,7 @@ public static class QuantumConsole
     {
         UiValue data = c.Data;
         bool connected = data.Num("connected") == 1;
-        return c.Window(500, 500, "Quantum Console",
+        return c.Window(500, 500, Tx.quantum_console.Text,
             connected && !data.Truthy("ready") ? LoadingScreen() : null,
             AccessView(c));
     }
@@ -42,7 +43,7 @@ public static class QuantumConsole
     // tg: common/LoadingScreen.tsx:25
     private static UiNode LoadingScreen() => new UiNode(UiKind.Stack) { Key = "loading", Align = "center", Fill = true, Justify = "center", Vertical = true }.With(
         new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Color = "blue", Icon = "toolbox", Size = 4, Spin = true }),
-        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "Please wait..." }));
+        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = Tx.please_wait.Text }));
 
     // tg: QuantumConsole.tsx:103
     private static UiNode AccessView(TguiContext c)
@@ -51,7 +52,7 @@ public static class QuantumConsole
         int tab = c.UseState(TabKey, 0);
 
         if (data.Num("connected") != 1)
-            return new UiNode(UiKind.NoticeBox) { Key = "noserver", Color = "danger", Text = "No server connected!" };
+            return new UiNode(UiKind.NoticeBox) { Key = "noserver", Color = "danger", Text = Tx.no_server_connected.Text };
 
         bool broadcasting = data.Truthy("broadcasting"), broadcastingOnCd = data.Truthy("broadcasting_on_cd"), randomized = data.Truthy("randomized"), ready = data.Truthy("ready");
         string generatedDomain = data.Field("generated_domain") is { Kind: UiValueKind.String } g ? g.Text : null;
@@ -65,7 +66,7 @@ public static class QuantumConsole
         if (!string.IsNullOrEmpty(generatedDomain))
             selected = randomized ? "???" : sorted.FirstOrDefault(d => d.Str("id") == generatedDomain)?.Str("name") ?? "";
         else
-            selected = "Nothing loaded";
+            selected = Tx.nothing_loaded.Text;
 
         UiNode Tab(int index, string text, string icon) => new UiNode(UiKind.Tab)
         {
@@ -80,7 +81,7 @@ public static class QuantumConsole
         var domains = new UiNode(UiKind.Section)
         {
             Key = "domains",
-            Title = "Virtual Domains",
+            Title = Tx.virtual_domains.Text,
             Fill = true,
             Scrollable = true,
             Buttons = new UiNode(UiKind.Stack) { Key = "buttons", Fill = true }.With(
@@ -89,8 +90,8 @@ public static class QuantumConsole
                     Key = "broadcast",
                     Checkbox = broadcasting,
                     Disabled = broadcastingOnCd,
-                    Text = "Broadcast",
-                    Tooltip = "Toggles whether you broadcast your bitrun to station Entertainment Monitors.",
+                    Text = Tx.broadcast.Text,
+                    Tooltip = Tx.toggles_whether_you_broadcast_your_bitru.Text,
                     OnClick = () => c.Act("broadcast"),
                 },
                 new UiNode(UiKind.Button)
@@ -98,18 +99,18 @@ public static class QuantumConsole
                     Key = "random",
                     Disabled = !ready || occupants > 0 || points < 1 || !string.IsNullOrEmpty(generatedDomain),
                     Icon = "random",
-                    Text = "Randomize",
-                    Tooltip = "Get a random domain for more rewards. Weighted towards your current points. Minimum: 1 point.",
+                    Text = Tx.randomize.Text,
+                    Tooltip = Tx.get_a_random_domain_for_more_rewards.Text,
                     OnClick = () => c.Act("random_domain"),
                 },
-                new UiNode(UiKind.Icon) { Key = "star", Color = "pink", Icon = "star", Tooltip = "Accrued points for purchasing domains." },
-                new UiNode(UiKind.Box) { Key = "points", Text = TguiFormat.JsNumber(points), Tooltip = "Accrued points for purchasing domains." }),
+                new UiNode(UiKind.Icon) { Key = "star", Color = "pink", Icon = "star", Tooltip = Tx.accrued_points_for_purchasing_domains.Text },
+                new UiNode(UiKind.Box) { Key = "points", Text = TguiFormat.JsNumber(points), Tooltip = Tx.accrued_points_for_purchasing_domains.Text }),
         }.With(
             new UiNode(UiKind.Tabs) { Key = "tabs", Fluid = true }.With(
-                Tab(0, "Peaceful", "chevron-down"),
-                Tab(1, "Easy", "chevron-down"),
-                Tab(2, "Medium", "chevron-down"),
-                Tab(3, "Hard", "skull")))
+                Tab(0, Tx.peaceful.Text, "chevron-down"),
+                Tab(1, Tx.easy.Text, "chevron-down"),
+                Tab(2, Tx.medium.Text, "chevron-down"),
+                Tab(3, Tx.hard.Text, "skull")))
             .With(filtered.Select(domain => DomainEntry(c, domain)));
 
         return new UiNode(UiKind.Stack) { Key = "view", Fill = true, Vertical = true }.With(
@@ -124,8 +125,8 @@ public static class QuantumConsole
                             c.ButtonConfirm("stop_domain", new UiNode(UiKind.Button)
                             {
                                 Disabled = !ready || string.IsNullOrEmpty(generatedDomain),
-                                Text = "Stop Domain",
-                                Tooltip = "Begins shutdown. Will notify anyone connected.",
+                                Text = Tx.stop_domain.Text,
+                                Tooltip = Tx.begins_shutdown_will_notify_anyone_conne.Text,
                                 OnClick = () => c.Act("stop_domain"),
                             }))))));
     }
@@ -154,23 +155,23 @@ public static class QuantumConsole
         else if (current)
         {
             buttonIcon = "download";
-            buttonName = "Deployed";
+            buttonName = Tx.deployed.Text;
         }
         else
         {
             buttonIcon = "coins";
-            buttonName = "Deploy";
+            buttonName = Tx.deploy.Text;
         }
 
         bool canView = name != "???";
 
         var header = new UiNode(UiKind.Stack) { Key = "header", Align = "center" };
         if (isModular && canView)
-            header.With(new UiNode(UiKind.Icon) { Key = "modular", Icon = "cubes", Tooltip = "Modular" });
+            header.With(new UiNode(UiKind.Icon) { Key = "modular", Icon = "cubes", Tooltip = Tx.modular.Text });
         if (hasSecondary && canView)
-            header.With(new UiNode(UiKind.Icon) { Key = "secondary", Icon = "gem", Tooltip = "Secondary Objective Available" });
+            header.With(new UiNode(UiKind.Icon) { Key = "secondary", Icon = "gem", Tooltip = Tx.secondary_objective_available.Text });
         if (announceGhosts && canView)
-            header.With(new UiNode(UiKind.Icon) { Key = "ghosts", Icon = "ghost", Tooltip = "Ghost Interaction" });
+            header.With(new UiNode(UiKind.Icon) { Key = "ghosts", Icon = "ghost", Tooltip = Tx.ghost_interaction.Text });
         if (!string.IsNullOrEmpty(gradeSymbol))
             header.With(new UiNode(UiKind.Icon) { Key = "grade", Icon = gradeSymbol });
         header.With(new UiNode(UiKind.Button)
@@ -179,11 +180,11 @@ public static class QuantumConsole
             Disabled = !string.IsNullOrEmpty(generatedDomain) || !ready || occupied || points < cost,
             Icon = buttonIcon,
             Text = buttonName,
-            Tooltip = !string.IsNullOrEmpty(generatedDomain) ? "Stop current domain first." : null,
+            Tooltip = !string.IsNullOrEmpty(generatedDomain) ? Tx.stop_current_domain_first.Text : null,
             OnClick = () => c.Act("set_domain", ("id", id)),
         });
 
-        string text = desc + (isModular ? " (Modular)" : "") + (hasSecondary ? " (Secondary Objective Available)" : "") + (announceGhosts ? " (Ghost Interaction)" : "");
+        string text = desc + (isModular ? Tx.modular_2.Text : "") + (hasSecondary ? Tx.secondary_objective_available_2.Text : "") + (announceGhosts ? Tx.ghost_interaction_2.Text : "");
 
         return new UiNode(UiKind.Collapsible)
         {
@@ -197,8 +198,8 @@ public static class QuantumConsole
                 new UiNode(UiKind.Divider) { Key = "divider" },
                 new UiNode(UiKind.StackItem) { Key = "details", Grow = 1 }.With(
                     new UiNode(UiKind.Table) { Key = "details" }.With(
-                        new UiNode(UiKind.TableRow) { Key = "cost", Tooltip = "Points cost for deploying domain." }.With(DisplayDetails("cost", UiValue.Of(cost), "pink", "star")),
-                        new UiNode(UiKind.TableRow) { Key = "reward", Tooltip = "Reward for competing domain." }.With(DisplayDetails("reward", reward, "gold", "coins"))))));
+                        new UiNode(UiKind.TableRow) { Key = "cost", Tooltip = Tx.points_cost_for_deploying_domain.Text }.With(DisplayDetails("cost", UiValue.Of(cost), "pink", "star")),
+                        new UiNode(UiKind.TableRow) { Key = "reward", Tooltip = Tx.reward_for_competing_domain.Text }.With(DisplayDetails("reward", reward, "gold", "coins"))))));
     }
 
     // tg: QuantumConsole.tsx:350
@@ -210,11 +211,11 @@ public static class QuantumConsole
 
         var buttons = new UiNode(UiKind.Stack) { Key = "buttons", Align = "center" };
         if (!string.IsNullOrEmpty(generatedDomain))
-            buttons.With(new UiNode(UiKind.StackItem) { Key = "bandwidth", Tooltip = "Available bandwidth for new connections." }.With(
+            buttons.With(new UiNode(UiKind.StackItem) { Key = "bandwidth", Tooltip = Tx.available_bandwidth_for_new_connections.Text }.With(
                 new UiNode(UiKind.Table) { Key = "bandwidth" }.With(new UiNode(UiKind.TableRow) { Key = "row" }.With(
                     DisplayDetails("bandwidth", UiValue.Of(retriesLeft), "green", "broadcast-tower")))));
         buttons.With(new UiNode(UiKind.StackItem) { Key = "refresh" }.With(
-            new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = "Refresh", Tooltip = "Refresh avatar data.", OnClick = () => c.Act("refresh") }));
+            new UiNode(UiKind.Button) { Key = "refresh", Icon = "sync", Text = Tx.refresh.Text, Tooltip = Tx.refresh_avatar_data.Text, OnClick = () => c.Act("refresh") }));
 
         var table = new UiNode(UiKind.Table) { Key = "avatars" };
         foreach (UiValue avatar in data.Arr("avatars"))
@@ -230,20 +231,20 @@ public static class QuantumConsole
                 new UiNode(UiKind.StackItem) { Key = "tox" }.With(new UiNode(UiKind.Icon) { Color = tox > 50 ? "green" : "gray", Icon = "skull-crossbones" }),
                 new UiNode(UiKind.StackItem) { Key = "oxy" }.With(new UiNode(UiKind.Icon) { Color = oxy > 50 ? "blue" : "gray", Icon = "lungs" }));
             table.With(new UiNode(UiKind.TableRow) { Key = name }.With(
-                new UiNode(UiKind.TableCell) { Key = "pilot", Color = "label", Text = pilot + " as \"" + name + "\"" },
+                new UiNode(UiKind.TableCell) { Key = "pilot", Color = "label", Text = Loc.T(Tx.@as, pilot, name) },
                 new UiNode(UiKind.TableCell) { Key = "icons" }.With(icons),
                 new UiNode(UiKind.TableCell) { Key = "health" }.With(
                     new UiNode(UiKind.ProgressBar) { MinValue = -100, MaxValue = 100, Ranges = HealthRanges, Value = health })));
         }
 
-        return new UiNode(UiKind.Section) { Key = "avatars", Title = "Connected Clients", Buttons = buttons }.With(table);
+        return new UiNode(UiKind.Section) { Key = "avatars", Title = Tx.connected_clients.Text, Buttons = buttons }.With(table);
     }
 
     // tg: QuantumConsole.tsx:423
     private static UiNode DisplayDetails(string key, UiValue amount, string color, string icon)
     {
         if (amount == null || amount.Kind == UiValueKind.Null || (amount.Kind == UiValueKind.Number && amount.Number == 0))
-            return new UiNode(UiKind.TableCell) { Key = key, Color = "label", Text = "None" };
+            return new UiNode(UiKind.TableCell) { Key = key, Color = "label", Text = Tx.none.Text };
 
         if (amount.Kind == UiValueKind.String)
             return new UiNode(UiKind.TableCell) { Key = key, Color = "label", Text = amount.Text }; // don't ask

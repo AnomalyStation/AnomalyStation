@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_TramControl;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -21,9 +22,9 @@ public static class TramControl
     // tg: TramControl.tsx:50
     private static readonly Dictionary<string, string> Color2Blurb = new()
     {
-        ["blue"] = "This is the tram's current location.",
-        ["green"] = "This is the selected destination.",
-        ["transparent"] = "Click to set destination.",
+        ["blue"] = Tx.this_is_the_trams_current_location.Text,
+        ["green"] = Tx.this_is_the_selected_destination.Text,
+        ["transparent"] = Tx.click_to_set_destination.Text,
     };
 
     // tg: TramControl.tsx:66
@@ -48,17 +49,17 @@ public static class TramControl
             body = new UiNode(UiKind.Section) { Key = "section", Fill = true }.With(
                 moving ? MovingTramDimmer(tram_location) : null,
                 new UiNode(UiKind.Stack) { Key = "stack", Align = "center", Fill = true, FontSize = "16px", Justify = "space-around", Vertical = true }.With(
-                    new UiNode(UiKind.StackItem) { Key = "title", Text = "Nanotrasen Transit System" },
+                    new UiNode(UiKind.StackItem) { Key = "title", Text = Tx.nanotrasen_transit_system.Text },
                     new UiNode(UiKind.StackItem) { Key = "row" }.With(row),
                     new UiNode(UiKind.StackItem) { Key = "send" }.With(new UiNode(UiKind.Button)
                     {
                         Key = "send",
                         Disabled = target == null || tram_location == target.Str("name"),
                         OnClick = () => c.Act("send", ("destination", target.Num("id"))),
-                        Text = "Send Tram",
+                        Text = Tx.send_tram.Text,
                     })));
         }
-        return c.Window(600, 300, "Tram Controls", body);
+        return c.Window(600, 300, Tx.tram_controls.Text, body);
     }
 
     // tg: TramControl.tsx:124
@@ -66,14 +67,14 @@ public static class TramControl
         => new UiNode(UiKind.NoticeBox) { Key = "broken", TextAlign = "center" }.With(
             new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Key = "icon", Color = "red", Icon = "triangle-exclamation", Size = 10 }),
-                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "14px", Color = "red", Text = "Check Tram Controller!" }));
+                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "14px", Color = "red", Text = Tx.check_tram_controller.Text }));
 
     // tg: TramControl.tsx:139
     private static UiNode MovingTramDimmer(string tram_location)
         => new UiNode(UiKind.NoticeBox) { Key = "moving", TextAlign = "center" }.With(
             new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Key = "icon" }.With(new UiNode(UiKind.Icon) { Key = "icon", Icon = "sync-alt", Color = "green", Size = 11 }),
-                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "14px", Color = "green", Text = "The tram is travelling to " + tram_location + "!" }));
+                new UiNode(UiKind.StackItem) { Key = "text", FontSize = "14px", Color = "green", Text = Loc.T(Tx.the_tram_is_travelling_to, tram_location) }));
 
     // tg: TramControl.tsx:157
     private static UiNode Destination(TguiContext c, IReadOnlyList<UiValue> destinations, int index, int transitIndex, string tram_location)

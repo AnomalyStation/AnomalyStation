@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using Anomaly.Client.Shared;
+using Tx = Anomaly.Client.Texts.client_Hud_OptionsPanel_Keys;
 
 namespace Anomaly.Client.Hud;
 
@@ -24,9 +25,9 @@ public partial class OptionsPanel
     private OptionButton PresetPick(PlayOptions options)
     {
         var preset = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        preset.AddItem("Defaults");
-        preset.AddItem("Classic TG");
-        preset.AddItem("SS14 faithful");
+        preset.AddItem(Tx.defaults.Text);
+        preset.AddItem(Tx.classic_tg.Text);
+        preset.AddItem(Tx.ss14_faithful.Text);
         preset.Selected = (int)options.ControlPreset;
         preset.ItemSelected += index => Apply(() => _choosePreset((ControlPreset)index));
         _refreshHandSettings += () => preset.Selected = (int)options.ControlPreset;
@@ -41,12 +42,12 @@ public partial class OptionsPanel
             if (!controls.IsVisibleInTree())
                 CancelKeyCapture();
         };
-        controls.AddChild(Heading("Control preset"));
+        controls.AddChild(Heading(Tx.control_preset.Text));
         OptionButton preset = PresetPick(options);
         controls.AddChild(_keyTipRows.Preset = Tip(preset, SettingsHints.Presets()));
-        Describe(preset, "Control preset", Choices(preset));
+        Describe(preset, Tx.control_preset.Text, Choices(preset));
         VBoxContainer summary = Framed(controls);
-        summary.AddChild(KeyNote("Current bindings"));
+        summary.AddChild(KeyNote(Tx.current_bindings.Text));
         Label NumberKeys(Label title)
         {
             var row = new HBoxContainer();
@@ -57,14 +58,14 @@ public partial class OptionsPanel
             summary.AddChild(row);
             return numbers;
         }
-        _abilityKeys = NumberKeys(KeyNote("Ability slots"));
+        _abilityKeys = NumberKeys(KeyNote(Tx.ability_slots.Text));
         _inventoryTitle = KeyNote("");
         _inventoryKeys = NumberKeys(_inventoryTitle);
         summary.AddChild(_keyMode = KeyNote(""));
         _keyMode.AddThemeColorOverride("font_color", MenuStyle.Dim);
 
-        controls.AddChild(Heading("Find a binding"));
-        _keySearch = new LineEdit { PlaceholderText = "Search actions or keys", ClearButtonEnabled = true };
+        controls.AddChild(Heading(Tx.find_a_binding.Text));
+        _keySearch = new LineEdit { PlaceholderText = Tx.search_actions_or_keys.Text, ClearButtonEnabled = true };
         _keySearch.FocusEntered += CancelKeyCapture;
         _keySearch.TextChanged += text =>
         {
@@ -72,15 +73,15 @@ public partial class OptionsPanel
             RefreshBindings();
         };
         controls.AddChild(_keySearch);
-        controls.AddChild(KeyNote("Select a binding to replace its keys. Escape cancels. Backspace clears."));
+        controls.AddChild(KeyNote(Tx.select_a_binding_to_replace_its_keys.Text));
         foreach (BindingGroup group in ControlsEditor.Groups)
             BuildKeyGroup(controls, group);
-        controls.AddChild(_noBindings = KeyNote("No matching bindings. Try a different action or key."));
+        controls.AddChild(_noBindings = KeyNote(Tx.no_matching_bindings_try_a_different_act.Text));
 
-        VBoxContainer input = Group(controls, "controls.input", "Mouse and interaction", false);
+        VBoxContainer input = Group(controls, "controls.input", Tx.mouse_and_interaction.Text, false);
         var sensitivity = new HSlider { MinValue = 1, MaxValue = 60, Step = 1, Value = options.MouseSensitivity * 10000 };
         var sensitivityLabel = KeyNote("");
-        void ShowSensitivity() => sensitivityLabel.Text = $"Mouse sensitivity · {sensitivity.Value:0}";
+        void ShowSensitivity() => sensitivityLabel.Text = Loc.T(Tx.mouse_sensitivity, $"{sensitivity.Value:0}");
         sensitivity.ValueChanged += value => Apply(() =>
         {
             options.MouseSensitivity = (float)(value / 10000.0);
@@ -89,14 +90,14 @@ public partial class OptionsPanel
         ShowSensitivity();
         input.AddChild(sensitivityLabel);
         input.AddChild(sensitivity);
-        Describe(sensitivity, "Mouse sensitivity", SliderRange(1, 60, 1, ""));
-        CheckButton walk = Check("Hold to switch walk and run", options.WalkHold, v => options.WalkHold = v);
-        CheckButton eat = Check("Use in hand: eat, drink, open", options.UseInHandOnSelf, v => options.UseInHandOnSelf = v);
-        CheckButton sit = Check("Interact to sit", options.InteractToSit, v => options.InteractToSit = v);
+        Describe(sensitivity, Tx.mouse_sensitivity_2.Text, SliderRange(1, 60, 1, ""));
+        CheckButton walk = Check(Tx.hold_to_switch_walk_and_run.Text, options.WalkHold, v => options.WalkHold = v);
+        CheckButton eat = Check(Tx.use_in_hand_eat_drink_open.Text, options.UseInHandOnSelf, v => options.UseInHandOnSelf = v);
+        CheckButton sit = Check(Tx.interact_to_sit.Text, options.InteractToSit, v => options.InteractToSit = v);
         input.AddChild(_keyTipRows.Walk = walk);
         input.AddChild(_keyTipRows.Eat = eat);
         input.AddChild(_keyTipRows.Sit = sit);
-        input.AddChild(_keyTipRows.Cursor = Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v));
+        input.AddChild(_keyTipRows.Cursor = Check(Tx.hold_for_free_cursor.Text, options.FreeCursorHold, v => options.FreeCursorHold = v));
         _choosePreset = chosen =>
         {
             _keyEditor.SelectPreset(chosen);
@@ -107,7 +108,7 @@ public partial class OptionsPanel
         };
 
         var footer = new HBoxContainer();
-        var reset = new Button { Text = "Reset preset", TooltipText = "Restore all bindings of this preset only, including hidden search results." };
+        var reset = new Button { Text = Tx.reset_preset.Text, TooltipText = Tx.restore_all_bindings_of_this_preset_only.Text };
         reset.Pressed += () => Apply(() =>
         {
             _keyEditor.ResetPreset();
@@ -116,7 +117,7 @@ public partial class OptionsPanel
         });
         footer.AddChild(reset);
         footer.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        var layout = new Button { Text = "HUD layout →", Flat = true };
+        var layout = new Button { Text = Tx.hud_layout.Text, Flat = true };
         layout.AddThemeColorOverride("font_color", MenuStyle.Accent);
         layout.Pressed += () => ShowSettingsPage("HUD");
         footer.AddChild(layout);
@@ -133,7 +134,7 @@ public partial class OptionsPanel
         page.AddChild(rows);
         _keyGroups.Add((group, header, rows));
         if (group.Id == "controls.blob")
-            header.TooltipText = "Overmind shortcuts can share keys with body-only actions and take priority as the Blob.";
+            header.TooltipText = Tx.overmind_shortcuts_can_share_keys_with_b.Text;
         header.Pressed += () =>
         {
             CancelKeyCapture();
@@ -163,13 +164,13 @@ public partial class OptionsPanel
                 RefreshBindings();
             };
             row.AddChild(bind);
-            row.AddChild(SmallButton("↺", "Restore this action's preset keys", () => FinishKeyEdit(action, _keyEditor.Restore(action))));
-            row.AddChild(SmallButton("✕", "Clear this binding", () => FinishKeyEdit(action, _keyEditor.Clear(action))));
+            row.AddChild(SmallButton("↺", Tx.restore_this_actions_preset_keys.Text, () => FinishKeyEdit(action, _keyEditor.Restore(action))));
+            row.AddChild(SmallButton("✕", Tx.clear_this_binding.Text, () => FinishKeyEdit(action, _keyEditor.Clear(action))));
             box.AddChild(row);
             Label message = KeyNote("");
             message.AddThemeColorOverride("font_color", MenuStyle.Accent);
             box.AddChild(message);
-            var tab = SmallButton("Bind Tab", "Assign Tab instead of moving focus", () => FinishKeyEdit(action, _keyEditor.BindTab(action)));
+            var tab = SmallButton(Tx.bind_tab.Text, Tx.assign_tab_instead_of_moving_focus.Text, () => FinishKeyEdit(action, _keyEditor.BindTab(action)));
             tab.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
             box.AddChild(tab);
             rows.AddChild(box);
@@ -196,7 +197,7 @@ public partial class OptionsPanel
                     continue;
                 count++;
                 bool capture = _keyEditor.Capturing == action;
-                row.Bind.Text = capture ? "Press a key…" : Bound(action);
+                row.Bind.Text = capture ? Tx.press_a_key.Text : Bound(action);
                 row.Bind.TooltipText = KeyBindings.TitleOf(action) + " · " + Bound(action);
                 row.Tab.Visible = capture && !ControlsEditor.MouseOnly(action);
                 row.Message.Visible = false;
@@ -282,7 +283,7 @@ public partial class OptionsPanel
                 MouseButton.Left => "MouseLeft",
                 MouseButton.Right => "MouseRight",
                 MouseButton.Middle => "MouseMiddle",
-                _ => "Wheel",
+                _ => Tx.wheel.Text,
             };
             result = _keyEditor.Mouse(button, Over(row.Bind), mouse.ShiftPressed, mouse.CtrlPressed, mouse.AltPressed, mouse.MetaPressed);
         }

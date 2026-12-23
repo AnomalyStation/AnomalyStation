@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Godot;
 using Anomaly.Client.Shared.Guidebook;
+using Tx = Anomaly.Client.Texts.client_Hud_GuidebookWindow_Reading;
 
 namespace Anomaly.Client.Hud;
 
@@ -52,7 +53,7 @@ public partial class GuidebookWindow
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 6);
         _findBar.AddChild(row);
-        _findBox = new LineEdit { PlaceholderText = "Find in this page", SizeFlagsHorizontal = SizeFlags.ExpandFill, MaxLength = GuidebookFind.MaxQuery, CaretBlink = true };
+        _findBox = new LineEdit { PlaceholderText = Tx.find_in_this_page.Text, SizeFlagsHorizontal = SizeFlags.ExpandFill, MaxLength = GuidebookFind.MaxQuery, CaretBlink = true };
         _findBox.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
         _findBox.AddThemeFontSizeOverride("font_size", 14);
         _findBox.TextChanged += _ => OnFindText();
@@ -63,9 +64,9 @@ public partial class GuidebookWindow
         _findCount.AddThemeFontSizeOverride("font_size", 13);
         row.AddChild(_findCount);
         Button previous = SmallButton("↑", () => FindStep(-1)), next = SmallButton("↓", () => FindStep(1)), close = SmallButton("×", CloseFind);
-        previous.TooltipText = "Previous match (Shift+Enter or Up)";
-        next.TooltipText = "Next match (Enter or Down)";
-        close.TooltipText = "Close (Esc)";
+        previous.TooltipText = Tx.previous_match_shift_enter_or_up.Text;
+        next.TooltipText = Tx.next_match_enter_or_down.Text;
+        close.TooltipText = Tx.close_esc.Text;
         row.AddChild(previous);
         row.AddChild(next);
         row.AddChild(close);
@@ -256,7 +257,7 @@ public partial class GuidebookWindow
     {
         bool marked = _nav != null && _nav.Page >= 0 && _options.Guidebook.IsBookmarked(_data.Index.Pages[_nav.Page].Title);
         _star.Text = marked ? "★" : "☆";
-        _star.TooltipText = marked ? "Remove the bookmark" : "Bookmark this page";
+        _star.TooltipText = marked ? Tx.remove_the_bookmark.Text : Tx.bookmark_this_page.Text;
         _star.AddThemeColorOverride("font_color", marked ? _look.Accent : _look.Dim);
         _star.AddThemeColorOverride("font_hover_color", _look.Accent);
     }
@@ -279,7 +280,7 @@ public partial class GuidebookWindow
         if (pages.Count == 0)
             return;
         TreeItem header = _tree.CreateItem(root);
-        header.SetText(0, "Bookmarks");
+        header.SetText(0, Tx.bookmarks.Text);
         header.SetSuffix(0, pages.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
         header.SetSelectable(0, false);
         header.SetCustomFont(0, MenuStyle.FontOf(FontRole.GuidebookHeadings));
@@ -350,7 +351,7 @@ public partial class GuidebookWindow
             return;
         _picture.Texture = ImageTexture.CreateFromImage(image);
         _picturePhoto = file.EndsWith(".webp", StringComparison.OrdinalIgnoreCase); // the download keeps photos and screenshots as WebP
-        _pictureCaption.Text = $"{Path.GetFileNameWithoutExtension(file).Replace('_', ' ')}  ·  {image.GetWidth()} × {image.GetHeight()}  ·  click or Esc to close";
+        _pictureCaption.Text = Loc.T(Tx.click_or_esc_to_close, Path.GetFileNameWithoutExtension(file).Replace('_', ' '), image.GetWidth(), image.GetHeight());
         _pictureCaption.AddThemeColorOverride("font_color", _look.Dim);
         _pictureView.Visible = true;
         PlacePicture();

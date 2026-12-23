@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Experimentor;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -23,14 +24,14 @@ public static class Experimentor
 
         UiNode content;
         if (!isServerConnected)
-            content = new UiNode(UiKind.NoticeBox) { Key = "server", Color = "danger", TextAlign = "center", Text = "Not connected to a server. Please sync one using a multitool." };
+            content = new UiNode(UiKind.NoticeBox) { Key = "server", Color = "danger", TextAlign = "center", Text = Tx.not_connected_to_a_server_please_sync.Text };
         else if (!hasItem || loadedItem is not { IsNull: false })
-            content = new UiNode(UiKind.NoticeBox) { Key = "empty", Color = "danger", TextAlign = "center", Text = "No item present in experimentation chamber. Please insert one." };
+            content = new UiNode(UiKind.NoticeBox) { Key = "empty", Color = "danger", TextAlign = "center", Text = Tx.no_item_present_in_experimentation_chamb.Text };
         else
             content = ExperimentScreen(c, loadedItem, availableExperiments, isOnCooldown);
 
         // tg: Experimentor.tsx:56  <Window width={450} height={350} title="E.X.P.E.R.I-MENTOR">
-        return c.Window(450, 350, "E.X.P.E.R.I-MENTOR", content);
+        return c.Window(450, 350, Tx.e_x_p_e_r_i_mentor.Text, content);
     }
 
     // tg: Experimentor.tsx:94
@@ -67,7 +68,7 @@ public static class Experimentor
                         Icon = "eject",
                         Height = "100%",
                         FontSize = 1.5,
-                        Tooltip = "Eject",
+                        Tooltip = Tx.eject.Text,
                         TextAlign = "center",
                         OnClick = () => c.Act("eject"),
                     }),
@@ -83,7 +84,7 @@ public static class Experimentor
     // tg: Experimentor.tsx:174
     private static UiNode NodePreview(IReadOnlyList<UiValue> nodes)
     {
-        var section = new UiNode(UiKind.Section) { Key = "affected", Fill = true, Title = "Affected Nodes" };
+        var section = new UiNode(UiKind.Section) { Key = "affected", Fill = true, Title = Tx.affected_nodes.Text };
         if (nodes.Count > 0)
         {
             int index = 0;
@@ -95,7 +96,7 @@ public static class Experimentor
                     Key = "node:" + index++,
                     Label = node.Str("name"),
                     Color = isUnlocked ? "good" : "bad",
-                    Text = isUnlocked ? "Unlocked" : "Locked",
+                    Text = isUnlocked ? Tx.unlocked.Text : Tx.locked.Text,
                 };
             }).ToArray()));
         }
@@ -143,7 +144,7 @@ public static class Experimentor
                 Icon = discoverExperiment.Str("fa_icon"),
                 Disabled = !isRelic || disabled || !discoverExperiment.Truthy("isAvailable"),
                 OnClick = () => c.Act("experiment", ("id", discoverId)),
-                Text = "Discover!",
+                Text = Tx.discover.Text,
             });
         }
         row.With(discoverItem);

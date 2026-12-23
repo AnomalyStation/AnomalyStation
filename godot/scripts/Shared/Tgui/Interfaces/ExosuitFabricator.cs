@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Client.Shared.Tgui.Interfaces.Common;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_ExosuitFabricator;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -32,7 +33,7 @@ public static class ExosuitFabricator
             {
                 Key = "queueAll",
                 Color = "transparent",
-                Text = "Queue All",
+                Text = Tx.queue_all.Text,
                 OnClick = () => c.Act("build", ("designs", UiValue.ListOf(category.Children.Select(design => UiValue.Of(design.Str("path")))))),
             });
 
@@ -45,7 +46,7 @@ public static class ExosuitFabricator
         var right = new UiNode(UiKind.StackItem) { Key = "queue", Width = "420px" }.With(Queue(c, availableMaterials, sheetMaterialAmount));
 
         // <Window title="Exosuit Fabricator" width={1100} height={600}>
-        return c.Window(1100, 600, "Exosuit Fabricator", new UiNode(UiKind.Stack) { Key = "root", Fill = true }.With(left, right));
+        return c.Window(1100, 600, Tx.exosuit_fabricator.Text, new UiNode(UiKind.Stack) { Key = "root", Fill = true }.With(left, right));
     }
 
     // tg: ExosuitFabricator.tsx:95
@@ -82,7 +83,7 @@ public static class ExosuitFabricator
                 Icon = "plus-circle",
                 Color = "transparent",
                 Disabled = !canPrint,
-                Tooltip = "Add to Queue",
+                Tooltip = Tx.add_to_queue.Text,
                 OnClick = () => c.Act("build", ("designs", UiValue.ListOf(new[] { UiValue.Of(path) }))),
             }),
             new UiNode(UiKind.StackItem) { Key = "now" }.With(new UiNode(UiKind.Button)
@@ -91,7 +92,7 @@ public static class ExosuitFabricator
                 Icon = "play",
                 Color = "transparent",
                 Disabled = !canPrint,
-                Tooltip = "Build Now",
+                Tooltip = Tx.build_now.Text,
                 OnClick = () => c.Act("build", ("designs", UiValue.ListOf(new[] { UiValue.Of(path) })), ("now", true)),
             }));
     }
@@ -119,17 +120,17 @@ public static class ExosuitFabricator
                 Disabled = queue.Count == 0,
                 Color = "bad",
                 Icon = "minus-circle",
-                Text = "Clear Queue",
+                Text = Tx.clear_queue.Text,
                 OnClick = () => c.Act("clear_queue"),
             }),
             processing
-                ? new UiNode(UiKind.Button) { Key = "stop", Disabled = queue.Count == 0, Text = "Stop", Icon = "stop", OnClick = () => c.Act("stop_queue") }
-                : new UiNode(UiKind.Button) { Key = "build", Disabled = queue.Count == 0, Text = "Build Queue", Icon = "play", OnClick = () => c.Act("build_queue") });
+                ? new UiNode(UiKind.Button) { Key = "stop", Disabled = queue.Count == 0, Text = Tx.stop.Text, Icon = "stop", OnClick = () => c.Act("stop_queue") }
+                : new UiNode(UiKind.Button) { Key = "build", Disabled = queue.Count == 0, Text = Tx.build_queue.Text, Icon = "play", OnClick = () => c.Act("build_queue") });
 
         return new UiNode(UiKind.Section) { Key = "queueSection", Fill = true }.With(
             new UiNode(UiKind.Stack) { Key = "queueColumn", Vertical = true, Fill = true }.With(
                 new UiNode(UiKind.StackItem) { Key = "head" }.With(
-                    new UiNode(UiKind.Section) { Key = "queueHead", Title = "Queue", Fill = true, Buttons = buttons }.With(
+                    new UiNode(UiKind.Section) { Key = "queueHead", Title = Tx.queue.Text, Fill = true, Buttons = buttons }.With(
                         MaterialCostSequence.Render("totals", sheetMaterialAmount, availableMaterials, materialCosts))),
                 new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(
                     new UiNode(UiKind.Section) { Key = "queueList", Fill = true, Scrollable = true }.With(QueueList(c, queue, designs, availableMaterials, sheetMaterialAmount)))));
@@ -193,7 +194,7 @@ public static class ExosuitFabricator
                     Key = "remove",
                     Icon = "minus-circle",
                     Color = "transparent",
-                    Tooltip = "Remove from Queue",
+                    Tooltip = Tx.remove_from_queue.Text,
                     OnClick = () => c.Act("del_queue_part", ("index", removeIndex)),
                 }));
             }

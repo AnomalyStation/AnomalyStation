@@ -1,0 +1,11 @@
+infinite = Infinite
+left = { $a1 } left
+jump = Jump
+spawn = Spawn
+description = Description
+origin = Origin
+unknown = Unknown
+directives = Directives
+none = None
+conditions = Conditions
+spawners-menu = Spawners Menu

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_IDCBook;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -29,11 +30,11 @@ public static class IDCBook
     {
         (string Name, string Example)? known = spreadBy.ToLowerInvariant() switch
         {
-            "airborne" => ("Airborne", "(e.g. coughing, sneezing)"),
-            "skin contact" or "contact" => ("Contact", "(e.g. touching infected persons)"),
-            "fluid contact" => ("Liquids", "(e.g. touching contaminated fluids)"),
-            "blood" => ("Blood", "(e.g. tranfusion of infected blood)"),
-            "none" => ("None", "(non-contagious)"),
+            "airborne" => (Tx.airborne.Text, Tx.e_g_coughing_sneezing.Text),
+            "skin contact" or "contact" => (Tx.contact.Text, Tx.e_g_touching_infected_persons.Text),
+            "fluid contact" => (Tx.liquids.Text, Tx.e_g_touching_contaminated_fluids.Text),
+            "blood" => (Tx.blood.Text, Tx.e_g_tranfusion_of_infected_blood.Text),
+            "none" => (Tx.none.Text, "(non-contagious)"),
             _ => null,
         };
         if (known is not (string name, string example))
@@ -74,19 +75,19 @@ public static class IDCBook
         var body = new UiNode(UiKind.Stack) { Key = "body", Vertical = true, Background = FormToColor(entry.Str("form")) };
         if (IsSymptom(entry))
         {
-            body.With(Line("desc", "Description:", entry.Str("desc")), Line("level", "Level:", entry.Str("level")));
+            body.With(Line("desc", Tx.description.Text, entry.Str("desc")), Line("level", Tx.level.Text, entry.Str("level")));
             if (entry.Str("illness") != "Unidentified")
-                body.With(Line("illness", "Common associated illness:", "\"" + entry.Str("illness") + "\""));
+                body.With(Line("illness", Tx.common_associated_illness.Text, "\"" + entry.Str("illness") + "\""));
             if (entry.Truthy("cured_by"))
-                body.With(Line("cured_by", "Common cures:", entry.Str("cured_by")));
+                body.With(Line("cured_by", Tx.common_cures.Text, entry.Str("cured_by")));
         }
         else
         {
             body.With(
-                Line("agent", "Agent:", entry.Str("agent")),
-                Line("desc", "Description:", entry.Str("desc")),
-                Line("spread_by", "Spread By:", FormatSpreadBy(entry.Str("spread_by"))),
-                Line("cured_by", "Cured By:", entry.Str("cured_by")));
+                Line("agent", Tx.agent.Text, entry.Str("agent")),
+                Line("desc", Tx.description.Text, entry.Str("desc")),
+                Line("spread_by", Tx.spread_by.Text, FormatSpreadBy(entry.Str("spread_by"))),
+                Line("cured_by", Tx.cured_by.Text, entry.Str("cured_by")));
         }
         var title = new UiNode(UiKind.Stack) { Key = "entry_title", Align = "end" }.With(
             new UiNode(UiKind.StackItem) { Key = "name", Grow = 1, Text = entry.Str("name") },

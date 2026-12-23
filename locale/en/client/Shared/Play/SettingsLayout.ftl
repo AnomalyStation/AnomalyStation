@@ -1,0 +1,10 @@
+enabled = Enabled
+use-this-highlight-rule = Use this highlight rule.
+whole-message = Whole message
+highlight-the-whole-message-on-a-match = Highlight the whole message on a match.
+exact = Exact
+match-whole-words-only-punctuation-is-un = Match whole words only. Punctuation is unsupported. Regular expressions override this option.
+case = Case
+match-upper-and-lower-case-exactly = Match upper and lower case exactly.
+sound = Sound
+play-a-sound-on-a-match = Play a sound on a match.

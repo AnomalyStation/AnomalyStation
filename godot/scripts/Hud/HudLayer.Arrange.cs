@@ -2,6 +2,7 @@ using I18n = Anomaly.Core.DmShim.I18n;
 using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
+using Tx = Anomaly.Client.Texts.client_Hud_HudLayer_Arrange;
 
 namespace Anomaly.Client.Hud;
 
@@ -43,7 +44,7 @@ public partial class HudLayer
             name.AddThemeFontSizeOverride("font_size", size);
             // a header that is the strip of the Settings, lock and Commands buttons (Status's, with the map floating) leaves its right end to them; drag it out to float
             button.Visible = HudArrangement.Floats(module) && !(module == HudModule.Status && place.Docked && !headless);
-            button.Text = place.Docked ? I18n.T("Float") : I18n.T("Dock");
+            button.Text = place.Docked ? Tx.@float.Text : Tx.dock.Text;
             button.AddThemeFontSizeOverride("font_size", size);
             button.CustomMinimumSize = new Vector2(0f, heading.Height);
             (strip.Position, strip.Size) = (new Vector2(heading.Left, heading.Top), new Vector2(tab ? strip.GetCombinedMinimumSize().X : heading.Width, heading.Height));
@@ -84,7 +85,7 @@ public partial class HudLayer
         if (_handles.TryGetValue(module, out var handle))
             return handle;
         var strip = new PanelContainer { Name = "Arrange" + module, MouseFilter = Control.MouseFilterEnum.Stop, MouseDefaultCursorShape = Control.CursorShape.Move,
-            TooltipText = HudArrangement.Floats(module) ? I18n.T("Drag to move; on the bar it docks") : I18n.T("Drag up or down the bar to reorder; onto the tabs to make it a tab"), Visible = false };
+            TooltipText = HudArrangement.Floats(module) ? Tx.drag_to_move_on_the_bar_it.Text : Tx.drag_up_or_down_the_bar_to.Text, Visible = false };
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         var name = new Label { MouseFilter = Control.MouseFilterEnum.Ignore, VerticalAlignment = VerticalAlignment.Center, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         var button = new Button { FocusMode = Control.FocusModeEnum.None, SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd };
@@ -184,7 +185,7 @@ public partial class HudLayer
     {
         if (_settings == null)
         {
-            _settings = new Button { Name = "DockSettings", Text = I18n.T("Settings"), Flat = true, FocusMode = Control.FocusModeEnum.None, Visible = false };
+            _settings = new Button { Name = "DockSettings", Text = Tx.settings.Text, Flat = true, FocusMode = Control.FocusModeEnum.None, Visible = false };
             _settings.Pressed += () => SettingsPressed?.Invoke();
             _root.AddChild(_settings);
             _paneLock = new Button { Name = "DockPaneLock", Flat = true, FocusMode = Control.FocusModeEnum.None, Visible = false };
@@ -206,7 +207,7 @@ public partial class HudLayer
         HudRect at = HudFrame.StripButton(strip, u, strip.Right, _settings.GetCombinedMinimumSize().X);
         (_settings.Position, _settings.Size) = (new Vector2(at.Left, at.Top), new Vector2(at.Width, at.Height));
         _paneLock.Text = _options.Hud.PanesLocked ? "🔒" : "🔓";
-        _paneLock.TooltipText = _options.Hud.PanesLocked ? I18n.T("Unlock HUD panes") : I18n.T("Lock HUD panes");
+        _paneLock.TooltipText = _options.Hud.PanesLocked ? Tx.unlock_hud_panes.Text : Tx.lock_hud_panes.Text;
         _paneLock.AddThemeFontSizeOverride("font_size", StripFontSize);
         HudRect lockAt = HudFrame.StripButton(strip, u, at.Left, _paneLock.GetCombinedMinimumSize().X);
         (_paneLock.Position, _paneLock.Size) = (new Vector2(lockAt.Left, lockAt.Top), new Vector2(lockAt.Width, lockAt.Height));
@@ -217,8 +218,8 @@ public partial class HudLayer
         if (_tabs.TryGetValue(module, out var made))
             return made;
         var tab = new Control { Name = "PaneTab" + module, MouseFilter = Control.MouseFilterEnum.Stop, Visible = false,
-            TooltipText = I18n.T("The map; in cursor mode drag it off the bar to float it") };
-        var popOut = new Button { Text = I18n.T("Float"), FocusMode = Control.FocusModeEnum.None, Visible = false };
+            TooltipText = Tx.the_map_in_cursor_mode_drag_it.Text };
+        var popOut = new Button { Text = Tx.@float.Text, FocusMode = Control.FocusModeEnum.None, Visible = false };
         popOut.Pressed += () => PopOut(HudModule.Map, null);
         tab.AddChild(popOut);
         tab.GuiInput += e => TabInput(module, e);

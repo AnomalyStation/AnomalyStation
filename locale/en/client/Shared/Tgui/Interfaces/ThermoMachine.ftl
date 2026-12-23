@@ -1,0 +1,12 @@
+status = Status
+temperature = Temperature
+pressure = Pressure
+kpa = { $a1 } kPa
+controls = Controls
+on = On
+off = Off
+target-temperature = Target Temperature
+presets = Presets
+minimum-temperature = Minimum temperature
+room-temperature = Room Temperature
+maximum-temperature = Maximum Temperature

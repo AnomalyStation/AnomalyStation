@@ -1,0 +1,16 @@
+integrity = Integrity
+internal-energy = Internal Energy
+zap-power-transmission = Zap Power Transmission
+absorbed-moles = Absorbed Moles
+temperature = Temperature
+temperature-limit = Temperature Limit
+waste-multiplier = Waste Multiplier
+absorption-ratio = Absorption Ratio
+unknown = Unknown
+gases = Gases
+hide-gases = Hide Gases
+show-all-gases = Show All Gases
+has-no-effects = Has no effects
+has-no-composition-effects = Has no composition effects
+at = At
+n100-composition = 100% Composition

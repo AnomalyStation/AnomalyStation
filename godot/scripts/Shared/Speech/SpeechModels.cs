@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Speech_SpeechModels;
 
 namespace Anomaly.Client.Shared.Speech;
 
@@ -23,7 +24,7 @@ public sealed record SpeechModel(string Folder, string Title, string BaseUrl, IR
     /// Supertone's Supertonic 3 in sherpa-onnx's int8 export (OpenRAIL-M, commercial use allowed; its LICENSE is downloaded beside it):
     /// one model for 31 languages, ten speakers (sid 0-4 women, 5-9 men).
     /// </summary>
-    public static readonly SpeechModel Tts = new("supertonic-3", "Supertonic 3 (text to speech)",
+    public static readonly SpeechModel Tts = new("supertonic-3", Tx.supertonic_3_text_to_speech.Text,
         "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/main/", new[]
         {
             new SpeechModelFile("duration_predictor.int8.onnx", "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db", 3700147),
@@ -40,7 +41,7 @@ public sealed record SpeechModel(string Folder, string Title, string BaseUrl, IR
     /// NVIDIA's Parakeet TDT 0.6B v3 in sherpa-onnx's int8 export (CC BY 4.0): 25 European languages, heard without being told which,
     /// with punctuation; far fewer mistakes than Whisper base in Russian and faster.
     /// </summary>
-    public static readonly SpeechModel Stt = new("parakeet-tdt-0.6b-v3", "Parakeet TDT 0.6B v3 by NVIDIA, CC BY 4.0 (speech to text)",
+    public static readonly SpeechModel Stt = new("parakeet-tdt-0.6b-v3", Tx.parakeet_tdt_0_6b_v3_by_nvidia.Text,
         "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8/", new[]
         {
             new SpeechModelFile("encoder.int8.onnx", "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479", 652282294),
@@ -59,7 +60,7 @@ public sealed record SpeechModel(string Folder, string Title, string BaseUrl, IR
     public static SpeechModel SttFor(IEnumerable<string> languages) => languages.All(ParakeetLanguages.Contains) ? Stt : Whisper;
 
     /// <summary>OpenAI's multilingual Whisper base in sherpa-onnx's int8 export (MIT): 99 languages.</summary>
-    public static readonly SpeechModel Whisper = new("whisper-base", "Whisper base (speech to text)",
+    public static readonly SpeechModel Whisper = new("whisper-base", Tx.whisper_base_speech_to_text.Text,
         "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/", new[]
         {
             new SpeechModelFile("base-encoder.int8.onnx", "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11", 29120534),
@@ -73,12 +74,12 @@ public static class SpeechLanguages
 {
     public static readonly IReadOnlyList<(string Code, string Name)> All = new[]
     {
-        ("en", "English"), ("ru", "Russian"), ("uk", "Ukrainian"), ("de", "German"), ("fr", "French"), ("es", "Spanish"),
-        ("it", "Italian"), ("pt", "Portuguese"), ("pl", "Polish"), ("cs", "Czech"), ("sk", "Slovak"), ("sl", "Slovenian"),
-        ("hr", "Croatian"), ("bg", "Bulgarian"), ("ro", "Romanian"), ("hu", "Hungarian"), ("nl", "Dutch"), ("da", "Danish"),
-        ("sv", "Swedish"), ("fi", "Finnish"), ("et", "Estonian"), ("lv", "Latvian"), ("lt", "Lithuanian"), ("el", "Greek"),
-        ("tr", "Turkish"), ("ar", "Arabic"), ("hi", "Hindi"), ("id", "Indonesian"), ("vi", "Vietnamese"), ("ja", "Japanese"),
-        ("ko", "Korean"),
+        ("en", Tx.english.Text), ("ru", Tx.russian.Text), ("uk", Tx.ukrainian.Text), ("de", Tx.german.Text), ("fr", Tx.french.Text), ("es", Tx.spanish.Text),
+        ("it", Tx.italian.Text), ("pt", Tx.portuguese.Text), ("pl", Tx.polish.Text), ("cs", Tx.czech.Text), ("sk", Tx.slovak.Text), ("sl", Tx.slovenian.Text),
+        ("hr", Tx.croatian.Text), ("bg", Tx.bulgarian.Text), ("ro", Tx.romanian.Text), ("hu", Tx.hungarian.Text), ("nl", Tx.dutch.Text), ("da", Tx.danish.Text),
+        ("sv", Tx.swedish.Text), ("fi", Tx.finnish.Text), ("et", Tx.estonian.Text), ("lv", Tx.latvian.Text), ("lt", Tx.lithuanian.Text), ("el", Tx.greek.Text),
+        ("tr", Tx.turkish.Text), ("ar", Tx.arabic.Text), ("hi", Tx.hindi.Text), ("id", Tx.indonesian.Text), ("vi", Tx.vietnamese.Text), ("ja", Tx.japanese.Text),
+        ("ko", Tx.korean.Text),
     };
 
     public static readonly IReadOnlyList<string> Defaults = new[] { "en", "ru" };
@@ -254,7 +255,7 @@ public static class SpeechVoices
 {
     public static readonly IReadOnlyList<string> Names = new[]
     {
-        "Woman 1", "Woman 2", "Woman 3", "Woman 4", "Woman 5", "Man 1", "Man 2", "Man 3", "Man 4", "Man 5",
+        Tx.woman_1.Text, Tx.woman_2.Text, Tx.woman_3.Text, Tx.woman_4.Text, Tx.woman_5.Text, Tx.man_1.Text, Tx.man_2.Text, Tx.man_3.Text, Tx.man_4.Text, Tx.man_5.Text,
     };
 
     /// <summary>The model's speaker id of a voice; an unknown voice (an old save, a name from elsewhere) gets a steady one from its name.</summary>

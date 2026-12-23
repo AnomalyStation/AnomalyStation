@@ -1,0 +1,17 @@
+generator-not-anchored = Generator not anchored.
+status = Status
+power-switch = Power switch
+on = On
+off = Off
+sheets = { $a1 } sheets
+eject = Eject
+current-sheet-level = Current sheet level
+heat-level = Heat level
+nominal = Nominal
+caution = Caution
+danger = DANGER
+output = Output
+current-output = Current output
+adjust-output = Adjust output
+power-available = Power available
+unconnected = Unconnected

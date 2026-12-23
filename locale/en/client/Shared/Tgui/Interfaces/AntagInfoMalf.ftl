@@ -1,0 +1,16 @@
+intro = Intro
+your-prime-objectives = Your prime objectives
+overwrite-objectives-data = Overwrite Objectives Data
+policy = Policy
+this-is-a-gameplay-suggestion-for-bored = This is a gameplay suggestion for bored ais. You don't have to follow it, unless you want some ideas for how to spend the round.
+diagnostics = Diagnostics
+system-integrity-report = System Integrity Report:
+morality-core-report = Morality Core Report:
+overall-sentience-coherence-grade-failin = Overall Sentience Coherence Grade: FAILING.
+report-to-nanotrasen = >Report to Nanotrasen?
+you-have-not-been-supplied-the-syndicate = You have not been supplied the Syndicate codewords. You will have to use alternative methods to find potential allies. Proceed with caution, however, as everyone is a potential foe.
+new-access-to-restricted-channels-has-pr = New access to restricted channels has provided you with intercepted syndicate codewords. Syndicate agents will respond as if you're one of their own. Proceed with caution, however, as everyone is a potential foe.
+the-speech-recognition-subsystem-has-bee = The speech recognition subsystem has been configured to flag these codewords.
+code-phrases = Code Phrases:
+code-responses = Code Responses:
+codewords = Codewords

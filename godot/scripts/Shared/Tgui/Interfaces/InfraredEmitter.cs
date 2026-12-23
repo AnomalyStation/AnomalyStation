@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_InfraredEmitter;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -18,19 +19,19 @@ public static class InfraredEmitter
         // tg: InfraredEmitter.tsx:17  <Window width={225} height={110}>
         return c.Window(225, 110, null,
             new UiNode(UiKind.Section).With(new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Status" }.With(new UiNode(UiKind.Button)
+                new UiNode(UiKind.LabeledItem) { Label = Tx.status.Text }.With(new UiNode(UiKind.Button)
                 {
                     Key = "power",
                     Icon = on ? "power-off" : "times",
-                    Text = on ? "On" : "Off",
+                    Text = on ? Tx.on.Text : Tx.off.Text,
                     Selected = on,
                     OnClick = () => c.Act("power"),
                 }),
-                new UiNode(UiKind.LabeledItem) { Label = "Visibility" }.With(new UiNode(UiKind.Button)
+                new UiNode(UiKind.LabeledItem) { Label = Tx.visibility.Text }.With(new UiNode(UiKind.Button)
                 {
                     Key = "visibility",
                     Icon = visible ? "eye" : "eye-slash",
-                    Text = visible ? "Visible" : "Invisible",
+                    Text = visible ? Tx.visible.Text : Tx.invisible.Text,
                     Selected = visible,
                     OnClick = () => c.Act("visibility"),
                 }))));

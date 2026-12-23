@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_Newscaster;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -38,8 +39,8 @@ public static class Newscaster
             stack.With(wanted);
         stack.With(
             new UiNode(UiKind.StackItem) { Key = "tabsItem" }.With(new UiNode(UiKind.Tabs) { Key = "tabs", Fluid = true, TextAlign = "center" }.With(
-                new UiNode(UiKind.Tab) { Key = "tab:newscaster", Color = "Green", Selected = screenmode == NEWSCASTER_SCREEN, Text = "Newscaster", OnClick = () => c.SetState(TabKey, NEWSCASTER_SCREEN) },
-                new UiNode(UiKind.Tab) { Key = "tab:bounty", Selected = screenmode == BOUNTYBOARD_SCREEN, Text = "Bounty Board", OnClick = () => c.SetState(TabKey, BOUNTYBOARD_SCREEN) })),
+                new UiNode(UiKind.Tab) { Key = "tab:newscaster", Color = "Green", Selected = screenmode == NEWSCASTER_SCREEN, Text = Tx.newscaster.Text, OnClick = () => c.SetState(TabKey, NEWSCASTER_SCREEN) },
+                new UiNode(UiKind.Tab) { Key = "tab:bounty", Selected = screenmode == BOUNTYBOARD_SCREEN, Text = Tx.bounty_board.Text, OnClick = () => c.SetState(TabKey, BOUNTYBOARD_SCREEN) })),
             new UiNode(UiKind.StackItem) { Key = "screen", Grow = 1 }.With(screenmode == BOUNTYBOARD_SCREEN ? BountyBoard.Content(c) : NewscasterContent(c)));
         return root.With(stack);
     }
@@ -52,14 +53,14 @@ public static class Newscaster
         bool lockedmode = c.UseState(LockedKey, true);
         bool crossSector = c.UseState(CrossSectorKey, false);
         if (data.Truthy("awaiting_approval"))
-            return LoadingScreen("Awaiting Central Command approval...");
+            return LoadingScreen(Tx.awaiting_central_command_approval.Text);
         if (!data.Truthy("creating_channel"))
             return null;
 
         return new UiNode(UiKind.Modal) { Key = "channelCreation", TextAlign = "center" }.With(new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "nameItem" }.With(
                 new UiNode(UiKind.Box) { Key = "nameLabel" }.With(
-                    new UiNode(UiKind.Box) { Key = "nameText", Text = "Enter channel name here:" },
+                    new UiNode(UiKind.Box) { Key = "nameText", Text = Tx.enter_channel_name_here.Text },
                     new UiNode(UiKind.Button) { Key = "cancel", Color = "red", Icon = "times", OnClick = () => c.Act("cancelCreation") }),
                 new UiNode(UiKind.TextArea)
                 {
@@ -68,11 +69,11 @@ public static class Newscaster
                     Width = "240px",
                     Background = "black",
                     MaxLength = 42,
-                    Tooltip = "Channel Name",
+                    Tooltip = Tx.channel_name.Text,
                     OnCommit = value => c.Act("setChannelName", ("channeltext", value)),
                 }),
             new UiNode(UiKind.StackItem) { Key = "descItem" }.With(
-                new UiNode(UiKind.Box) { Key = "descLabel", Text = "Enter channel description here:" },
+                new UiNode(UiKind.Box) { Key = "descLabel", Text = Tx.enter_channel_description_here.Text },
                 new UiNode(UiKind.TextArea)
                 {
                     Key = "desc",
@@ -80,21 +81,21 @@ public static class Newscaster
                     Width = "240px",
                     Background = "black",
                     MaxLength = 512,
-                    Tooltip = "Channel Description",
+                    Tooltip = Tx.channel_description.Text,
                     OnCommit = value => c.Act("setChannelDesc", ("channeldesc", value)),
                 }),
             new UiNode(UiKind.StackItem) { Key = "privacyItem" }.With(new UiNode(UiKind.Section) { Key = "privacy" }.With(
-                new UiNode(UiKind.Box) { Key = "privacyText", Text = "Set Channel as Public or Private" },
+                new UiNode(UiKind.Box) { Key = "privacyText", Text = Tx.set_channel_as_public_or_private.Text },
                 new UiNode(UiKind.Box) { Key = "privacyButtons" }.With(
-                    new UiNode(UiKind.Button) { Key = "public", Selected = !lockedmode, Disabled = crossSector, Text = "Public", OnClick = () => c.SetState(LockedKey, false) },
-                    new UiNode(UiKind.Button) { Key = "private", Selected = lockedmode, Disabled = crossSector, Text = "Private", OnClick = () => c.SetState(LockedKey, true) }))),
+                    new UiNode(UiKind.Button) { Key = "public", Selected = !lockedmode, Disabled = crossSector, Text = Tx.@public.Text, OnClick = () => c.SetState(LockedKey, false) },
+                    new UiNode(UiKind.Button) { Key = "private", Selected = lockedmode, Disabled = crossSector, Text = Tx.@private.Text, OnClick = () => c.SetState(LockedKey, true) }))),
             new UiNode(UiKind.StackItem) { Key = "crossItem" }.With(new UiNode(UiKind.Button)
             {
                 Key = "crossSector",
                 Fluid = true,
                 Checkbox = crossSector,
-                Tooltip = "Cross-sector newscaster messaging will require Central Command approval for each article. Cross-sector channels are automatically locked.",
-                Text = "Make cross-sector?",
+                Tooltip = Tx.cross_sector_newscaster_messaging_will_r.Text,
+                Text = Tx.make_cross_sector.Text,
                 OnClick = () =>
                 {
                     c.SetState(CrossSectorKey, !crossSector);
@@ -104,7 +105,7 @@ public static class Newscaster
             new UiNode(UiKind.StackItem) { Key = "submitItem" }.With(new UiNode(UiKind.Button)
             {
                 Key = "submit",
-                Text = "Submit Channel",
+                Text = Tx.submit_channel.Text,
                 OnClick = () => c.Act("createChannel", ("cross_sector", crossSector), ("lockedmode", lockedmode)),
             })));
     }
@@ -120,7 +121,7 @@ public static class Newscaster
         return new UiNode(UiKind.Modal) { Key = "commentCreation", TextAlign = "center" }.With(new UiNode(UiKind.Stack) { Key = "stack", Vertical = true }.With(
             new UiNode(UiKind.StackItem) { Key = "commentItem" }.With(
                 new UiNode(UiKind.Box) { Key = "commentLabel" }.With(
-                    new UiNode(UiKind.Box) { Key = "commentText", Text = "Enter comment:" },
+                    new UiNode(UiKind.Box) { Key = "commentText", Text = Tx.enter_comment.Text },
                     new UiNode(UiKind.Button) { Key = "cancel", Color = "red", Icon = "times", OnClick = () => c.Act("cancelCreation") }),
                 new UiNode(UiKind.TextArea)
                 {
@@ -129,13 +130,13 @@ public static class Newscaster
                     Width = "240px",
                     Background = "black",
                     MaxLength = 512,
-                    Tooltip = "Channel Name",
+                    Tooltip = Tx.channel_name.Text,
                     OnCommit = value => c.Act("setCommentBody", ("commenttext", value)),
                 }),
             new UiNode(UiKind.StackItem) { Key = "submitItem" }.With(new UiNode(UiKind.Button)
             {
                 Key = "submit",
-                Text = "Submit Comment",
+                Text = Tx.submit_comment.Text,
                 OnClick = () => c.Act("createComment", ("messageID", viewingMessage)),
             })));
     }
@@ -155,7 +156,7 @@ public static class Newscaster
             bool active = activeWanted.Truthy("active");
             var issue = new UiNode(UiKind.Stack) { Key = "issue:" + index++, Vertical = true }.With(new UiNode(UiKind.StackItem) { Key = "issueItem" }.With(
                 new UiNode(UiKind.Box) { Key = "header", Bold = true, Color = "red" }.With(
-                    new UiNode(UiKind.Box) { Key = "headerText", Bold = true, Color = "red", Text = active ? "Active Wanted Issue:" : "Dismissed Wanted Issue:" },
+                    new UiNode(UiKind.Box) { Key = "headerText", Bold = true, Color = "red", Text = active ? Tx.active_wanted_issue.Text : Tx.dismissed_wanted_issue.Text },
                     new UiNode(UiKind.Button) { Key = "close", Color = "red", Icon = "times", OnClick = () => c.Act("cancelCreation") })));
             if (activeWanted.Truthy("criminal"))
             {
@@ -165,7 +166,7 @@ public static class Newscaster
                         string.IsNullOrEmpty(activeWanted.Str("image")) ? null : new UiNode(UiKind.Box) { Key = "wantedPhoto", DmIcon = activeWanted.Str("image"), DmIconState = "", Width = "160px", Height = "160px" },
                         new UiNode(UiKind.Box) { Key = "criminal", Bold = true, Text = activeWanted.Str("criminal") },
                         new UiNode(UiKind.Box) { Key = "crime", Color = "label", Text = activeWanted.Str("crime") }),
-                    new UiNode(UiKind.Box) { Key = "author", Color = "label", Text = "Posted by " + (activeWanted.Truthy("author") ? activeWanted.Str("author") : "N/A") });
+                    new UiNode(UiKind.Box) { Key = "author", Color = "label", Text = Loc.T(Tx.posted_by, activeWanted.Truthy("author") ? activeWanted.Str("author") : Tx.n_a.Text) });
             }
             modal.With(issue, new UiNode(UiKind.Divider) { Key = "divider:" + index });
         }
@@ -177,30 +178,30 @@ public static class Newscaster
             bool photoData = data.Truthy("photo_data");
             modal.With(
                 new UiNode(UiKind.LabeledList) { Key = "wantedFields" }.With(
-                    new UiNode(UiKind.LabeledItem) { Key = "criminalNameItem", Label = "Criminal Name" }.With(new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Key = "criminalNameItem", Label = Tx.criminal_name.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "criminalName",
                         Icon = "pen",
-                        Text = string.IsNullOrEmpty(criminalName) ? " N/A" : criminalName,
+                        Text = string.IsNullOrEmpty(criminalName) ? Tx.n_a_2.Text : criminalName,
                         OnClick = () => c.Act("setCriminalName"),
                     }),
-                    new UiNode(UiKind.LabeledItem) { Key = "crimeItem", Label = "Criminal Activity" }.With(new UiNode(UiKind.Button)
+                    new UiNode(UiKind.LabeledItem) { Key = "crimeItem", Label = Tx.criminal_activity.Text }.With(new UiNode(UiKind.Button)
                     {
                         Key = "crime",
                         Icon = "pen",
-                        Text = string.IsNullOrEmpty(crimeDescription) ? " N/A" : crimeDescription,
+                        Text = string.IsNullOrEmpty(crimeDescription) ? Tx.n_a_2.Text : crimeDescription,
                         OnClick = () => c.Act("setCrimeData"),
                     })),
                 new UiNode(UiKind.Section) { Key = "wantedButtons" }.With(
-                    new UiNode(UiKind.Button) { Key = "photo", Icon = "camera", Selected = photoData, Text = photoData ? "Remove photo" : "Attach photo", OnClick = () => c.Act("togglePhoto") },
-                    new UiNode(UiKind.Button) { Key = "setWanted", Icon = "volume-up", Text = "Set Wanted Issue", OnClick = () => c.Act("submitWantedIssue") },
-                    new UiNode(UiKind.Button) { Key = "clearWanted", Icon = "times", Color = "red", Text = "Clear Wanted", OnClick = () => c.Act("clearWantedIssue") }));
+                    new UiNode(UiKind.Button) { Key = "photo", Icon = "camera", Selected = photoData, Text = photoData ? Tx.remove_photo.Text : Tx.attach_photo.Text, OnClick = () => c.Act("togglePhoto") },
+                    new UiNode(UiKind.Button) { Key = "setWanted", Icon = "volume-up", Text = Tx.set_wanted_issue.Text, OnClick = () => c.Act("submitWantedIssue") },
+                    new UiNode(UiKind.Button) { Key = "clearWanted", Icon = "times", Color = "red", Text = Tx.clear_wanted.Text, OnClick = () => c.Act("clearWantedIssue") }));
         }
         else
         {
             var notice = new UiNode(UiKind.Box) { Key = "notice" };
             foreach (UiValue activeWanted in wanted)
-                notice.With(new UiNode(UiKind.Box) { Text = activeWanted.Truthy("active") ? "Please contact your local security officer if spotted." : "No wanted issue posted. Have a secure day." });
+                notice.With(new UiNode(UiKind.Box) { Text = activeWanted.Truthy("active") ? Tx.please_contact_your_local_security_offic.Text : Tx.no_wanted_issue_posted_have_a_secure.Text });
             modal.With(notice);
         }
         return modal;
@@ -232,22 +233,22 @@ public static class Newscaster
         bool cannotWrite = (channelLocked && channelAuthor != userName) || channelCensored || receivingCrossSector;
 
         UiNode description = channelCensored
-            ? new UiNode(UiKind.Section) { Key = "censored" }.With(new UiNode(UiKind.Box) { Key = "censoredText", Color = "red", Text = "ATTENTION: " + CENSOR_MESSAGE })
+            ? new UiNode(UiKind.Section) { Key = "censored" }.With(new UiNode(UiKind.Box) { Key = "censoredText", Color = "red", Text = Loc.T(Tx.attention, CENSOR_MESSAGE) })
             : new UiNode(UiKind.Section) { Key = "description", Fill = true, Scrollable = true }.With(
                 new UiNode(UiKind.Box) { Key = "descText", FontSize = "1.2em", Wrap = true, Text = System.Net.WebUtility.HtmlDecode(data.Str("channelDesc") ?? "") });
 
         var buttons = new UiNode(UiKind.Box) { Key = "storyButtons" }.With(
-            new UiNode(UiKind.Button) { Key = "story", Icon = "print", Disabled = cannotWrite, Text = "Submit Story", OnClick = () => c.Act("createStory", ("current", viewingChannel)) },
-            new UiNode(UiKind.Button) { Key = "photo", Icon = "camera", Selected = photoData, Disabled = cannotWrite, Text = "Select Photo", OnClick = () => c.Act("togglePhoto") });
+            new UiNode(UiKind.Button) { Key = "story", Icon = "print", Disabled = cannotWrite, Text = Tx.submit_story.Text, OnClick = () => c.Act("createStory", ("current", viewingChannel)) },
+            new UiNode(UiKind.Button) { Key = "photo", Icon = "camera", Selected = photoData, Disabled = cannotWrite, Text = Tx.select_photo.Text, OnClick = () => c.Act("togglePhoto") });
         if (adminMode)
         {
             buttons.With(new UiNode(UiKind.Button)
             {
                 Key = "dnotice",
                 Icon = "ban",
-                Tooltip = "Censor the whole channel and its contents as dangerous to the station.",
+                Tooltip = Tx.censor_the_whole_channel_and_its_content.Text,
                 Disabled = viewingChannel == null || viewingChannel.IsNull,
-                Text = "D-Notice",
+                Text = Tx.d_notice.Text,
                 OnClick = () => c.Act("channelDNotice", ("secure", true), ("channel", viewingChannel)),
             });
         }
@@ -260,9 +261,9 @@ public static class Newscaster
                 {
                     Key = "print",
                     Icon = "newspaper",
-                    Tooltip = paper <= 0 ? "Insert paper first!" : "",
+                    Tooltip = paper <= 0 ? Tx.insert_paper_first.Text : "",
                     Disabled = paper <= 0,
-                    Text = "Print Newspaper",
+                    Text = Tx.print_newspaper.Text,
                     OnClick = () => c.Act("printNewspaper"),
                 }))));
     }
@@ -278,7 +279,7 @@ public static class Newscaster
         foreach (UiValue activeWanted in data.Get("wanted")?.Items ?? Array.Empty<UiValue>())
         {
             bool active = activeWanted.Truthy("active");
-            tabs.With(new UiNode(UiKind.Tab) { Key = "wanted:" + index++, Icon = active ? "skull-crossbones" : null, Color = active ? "red" : "grey", Text = "Wanted Issue", OnClick = () => c.Act("toggleWanted") });
+            tabs.With(new UiNode(UiKind.Tab) { Key = "wanted:" + index++, Icon = active ? "skull-crossbones" : null, Color = active ? "red" : "grey", Text = Tx.wanted_issue.Text, OnClick = () => c.Act("toggleWanted") });
         }
         foreach (UiValue channel in data.Get("channels")?.Items ?? Array.Empty<UiValue>())
         {
@@ -294,7 +295,7 @@ public static class Newscaster
                 OnClick = () => c.Act("setChannel", ("channel", id)),
             });
         }
-        tabs.With(new UiNode(UiKind.Tab) { Key = "create", Color = "Green", Text = "Create Channel [+]", OnClick = () => c.Act("startCreateChannel") });
+        tabs.With(new UiNode(UiKind.Tab) { Key = "create", Color = "Green", Text = Tx.create_channel.Text, OnClick = () => c.Act("startCreateChannel") });
         return new UiNode(UiKind.Section) { Key = "selector", Fill = true }.With(tabs);
     }
 
@@ -306,8 +307,8 @@ public static class Newscaster
         if (data.Truthy("channelCensored"))
         {
             return new UiNode(UiKind.Section) { Key = "messages" }.With(
-                new UiNode(UiKind.Box) { Key = "censored", Color = "red", Text = "ATTENTION: Comments cannot be read at this time." },
-                new UiNode(UiKind.Box) { Key = "censored2", Color = "red", Text = "Thank you for your understanding, and have a secure day." });
+                new UiNode(UiKind.Box) { Key = "censored", Color = "red", Text = Tx.attention_comments_cannot_be_read_at_thi.Text },
+                new UiNode(UiKind.Box) { Key = "censored2", Color = "red", Text = Tx.thank_you_for_your_understanding_and_hav.Text });
         }
         UiValue viewingChannel = data.Get("viewing_channel");
         bool adminMode = data.Truthy("admin_mode");
@@ -328,14 +329,14 @@ public static class Newscaster
             if (adminMode)
             {
                 buttons.With(
-                    new UiNode(UiKind.Button) { Key = "censorStory", Icon = "comment-slash", Tooltip = "Censor Story", OnClick = () => c.Act("storyCensor", ("messageID", id)) },
-                    new UiNode(UiKind.Button) { Key = "censorAuthor", Icon = "user-slash", Tooltip = "Censor Author", OnClick = () => c.Act("authorCensor", ("messageID", id)) });
+                    new UiNode(UiKind.Button) { Key = "censorStory", Icon = "comment-slash", Tooltip = Tx.censor_story.Text, OnClick = () => c.Act("storyCensor", ("messageID", id)) },
+                    new UiNode(UiKind.Button) { Key = "censorAuthor", Icon = "user-slash", Tooltip = Tx.censor_author.Text, OnClick = () => c.Act("authorCensor", ("messageID", id)) });
             }
             buttons.With(new UiNode(UiKind.Button)
             {
                 Key = "comment",
                 Icon = "comment",
-                Tooltip = "Leave a Comment.",
+                Tooltip = Tx.leave_a_comment.Text,
                 Disabled = censoredAuthor || censoredMessage || userName == "Unknown" || (channelLocked && channelAuthor != userName),
                 OnClick = () => c.Act("startComment", ("messageID", id)),
             });
@@ -343,12 +344,12 @@ public static class Newscaster
             var story = new UiNode(UiKind.Section)
             {
                 Key = "message:" + TguiFormat.JsNumber(id.AsNum()),
-                Title = censoredAuthor ? "By: [REDACTED]. D-Notice Notice ." : "By: " + message.Str("auth") + " at " + message.Str("time"),
+                Title = censoredAuthor ? Tx.by_redacted_d_notice_notice.Text : Loc.T(Tx.by_at, message.Str("auth"), message.Str("time")),
                 Color = censoredAuthor ? "red" : null,
                 Buttons = buttons,
             };
             if (censoredMessage)
-                story.With(new UiNode(UiKind.Box) { Key = "censoredBody", Color = "red", Text = "This message was deemed dangerous to the general welfare of the station and therefore marked with a D-Notice." });
+                story.With(new UiNode(UiKind.Box) { Key = "censoredBody", Color = "red", Text = Tx.this_message_was_deemed_dangerous_to_the.Text });
             else
                 story.With(new UiNode(UiKind.Html) { Key = "body", TextValue = message.Str("body") ?? "" });
             // tg: <Image src={message.photo}>: the story's photo, drawn from its image resource
@@ -358,7 +359,7 @@ public static class Newscaster
             foreach (UiValue comment in message.Get("comments")?.Items ?? Array.Empty<UiValue>())
             {
                 story.With(new UiNode(UiKind.Box) { Key = "comment:" + commentIndex++ }.With(
-                    new UiNode(UiKind.Box) { Key = "commentAuthor", Color = "label", Text = "By: " + comment.Str("auth") + " at " + comment.Str("time") },
+                    new UiNode(UiKind.Box) { Key = "commentAuthor", Color = "label", Text = Loc.T(Tx.by_at, comment.Str("auth"), comment.Str("time")) },
                     new UiNode(UiKind.Html) { Key = "commentBody", TextValue = comment.Str("body") ?? "" }));
             }
             story.With(new UiNode(UiKind.Divider) { Key = "divider" });

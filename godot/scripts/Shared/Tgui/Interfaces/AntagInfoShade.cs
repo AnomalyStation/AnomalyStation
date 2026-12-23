@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AntagInfoShade;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,8 +21,8 @@ public static class AntagInfoShade
                 new UiNode(UiKind.Icon) { Key = "ghost", Icon = "ghost", Color = "#660020", Size = 20, Backdrop = true, AnchorX = 0.28, AnchorY = 0.2 },
                 new UiNode(UiKind.Section) { Key = "section", Fill = true }.With(
                     new UiNode(UiKind.Stack) { Key = "stack", Vertical = true, Fill = true, TextAlign = "center" }.With(
-                        new UiNode(UiKind.StackItem) { Key = "captured", FontSize = "20px", Text = "Your soul has been captured!" },
-                        new UiNode(UiKind.StackItem) { Key = "bound", FontSize = "30px", Text = "You are bound to the will of " + master_name + "!" },
-                        new UiNode(UiKind.StackItem) { Key = "help", FontSize = "20px", Text = "Help them succeed in their goals at all costs." }))));
+                        new UiNode(UiKind.StackItem) { Key = "captured", FontSize = "20px", Text = Tx.your_soul_has_been_captured.Text },
+                        new UiNode(UiKind.StackItem) { Key = "bound", FontSize = "30px", Text = Loc.T(Tx.you_are_bound_to_the_will_of, master_name) },
+                        new UiNode(UiKind.StackItem) { Key = "help", FontSize = "20px", Text = Tx.help_them_succeed_in_their_goals_at.Text }))));
     }
 }

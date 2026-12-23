@@ -1,0 +1,9 @@
+zoom-out = Zoom Out
+zoom-in = Zoom In
+finalize = Finalize
+palette = Palette
+remove = Remove
+add = Add { $a1 }
+flood-fill = Flood Fill
+pencil = Pencil
+sponsored-by = Sponsored by { $a1 }

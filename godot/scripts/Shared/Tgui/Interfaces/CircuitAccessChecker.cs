@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_CircuitAccessChecker;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,12 +21,12 @@ public static class CircuitAccessChecker
         // <Window width={420} height={360}>
         return c.Window(420, 360, null,
             new UiNode(UiKind.LabeledList).With(
-                new UiNode(UiKind.LabeledItem) { Label = "Access Required" }.With(
+                new UiNode(UiKind.LabeledItem) { Label = Tx.access_required.Text }.With(
                     new UiNode(UiKind.Button)
                     {
                         Key = "one_access",
                         Icon = oneAccess ? "unlock" : "lock",
-                        Text = oneAccess ? "One" : "All",
+                        Text = oneAccess ? Tx.one.Text : Tx.all.Text,
                         OnClick = () => c.Act("one_access"),
                     })),
             AccessConfig.Render(c,

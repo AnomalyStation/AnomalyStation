@@ -1,0 +1,11 @@
+brute = Brute
+burn = Burn
+toxin = Toxin
+oxygen = Oxygen
+no-occupant = No Occupant
+medicines = Medicines
+open = Open
+closed = Closed
+brain = Brain
+abnormal = Abnormal
+healthy = Healthy

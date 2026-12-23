@@ -1,4 +1,5 @@
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_HighLuminosityEyesMenu;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -20,13 +21,13 @@ public static class HighLuminosityEyesMenu
         bool hasOwner = eyeColor.Truthy("hasOwner");
         bool mode = eyeColor.Truthy("mode");
         var list = new UiNode(UiKind.LabeledList) { Key = "settings_list" }.With(
-            ColorRow(c, "light", "Color", data.Str("lightColor"), LightColor, "Brings up a color pick window to change the light color.",
-                "Randomizes the light color."),
+            ColorRow(c, "light", Tx.color.Text, data.Str("lightColor"), LightColor, Tx.brings_up_a_color_pick_window_to.Text,
+                Tx.randomizes_the_light_color.Text),
             RangeRow(c, data.Num("range")));
         if (hasOwner)
             list = list.With(EyeColorRows(c, eyeColor, mode));
-        return c.Window(hasOwner ? 262 : 225, hasOwner ? (mode ? 170 : 220) : 135, "High Luminosity Eyes",
-            new UiNode(UiKind.Section) { Key = "settings", Fill = true, Title = "Settings" }.With(list));
+        return c.Window(hasOwner ? 262 : 225, hasOwner ? (mode ? 170 : 220) : 135, Tx.high_luminosity_eyes.Text,
+            new UiNode(UiKind.Section) { Key = "settings", Fill = true, Title = Tx.settings.Text }.With(list));
     }
 
     // tg: HighLuminosityEyesMenu.tsx:33  LightColorDisplay (and the two eye rows of EyeColorDisplay, which are the same row)
@@ -43,9 +44,9 @@ public static class HighLuminosityEyesMenu
 
     // tg: HighLuminosityEyesMenu.tsx:65  RangeDisplay
     private static UiNode RangeRow(TguiContext c, double range) =>
-        new UiNode(UiKind.LabeledItem) { Key = "range", Label = "Range" }.With(
-            new UiNode(UiKind.Button) { Key = "range_minus", Icon = "minus-square-o", Tooltip = "Reduces the light range.", OnClick = () => c.Act("set_range", ("new_range", range - 1)) },
-            new UiNode(UiKind.Button) { Key = "range_plus", Icon = "plus-square-o", Tooltip = "Increases the light range.", OnClick = () => c.Act("set_range", ("new_range", range + 1)) },
+        new UiNode(UiKind.LabeledItem) { Key = "range", Label = Tx.range.Text }.With(
+            new UiNode(UiKind.Button) { Key = "range_minus", Icon = "minus-square-o", Tooltip = Tx.reduces_the_light_range.Text, OnClick = () => c.Act("set_range", ("new_range", range - 1)) },
+            new UiNode(UiKind.Button) { Key = "range_plus", Icon = "plus-square-o", Tooltip = Tx.increases_the_light_range.Text, OnClick = () => c.Act("set_range", ("new_range", range + 1)) },
             new UiNode(UiKind.NumberInput)
             {
                 Key = "range_input", Width = "35px", Step = 1, StepPixelSize = 5, Value = range, MinValue = 0, MaxValue = 5,
@@ -55,9 +56,9 @@ public static class HighLuminosityEyesMenu
     // tg: HighLuminosityEyesMenu.tsx:101  EyeColorDisplay
     private static UiNode[] EyeColorRows(TguiContext c, UiValue eyeColor, bool mode)
     {
-        var match = new UiNode(UiKind.LabeledItem) { Key = "match", Label = "Match Color" }.With(new UiNode(UiKind.Button)
+        var match = new UiNode(UiKind.LabeledItem) { Key = "match", Label = Tx.match_color.Text }.With(new UiNode(UiKind.Button)
         {
-            Key = "match_toggle", Checkbox = mode, Tooltip = "Toggles whether eyecolor matches the color of the light.",
+            Key = "match_toggle", Checkbox = mode, Tooltip = Tx.toggles_whether_eyecolor_matches_the_col.Text,
             OnClick = () => c.Act("toggle_eye_color"),
         });
         if (mode)
@@ -65,8 +66,8 @@ public static class HighLuminosityEyesMenu
         return new[]
         {
             match,
-            ColorRow(c, "left", "Left Eye", eyeColor.Str("left"), LeftEye, "Brings up a color pick window to change the light color.", "Randomizes the eye color."),
-            ColorRow(c, "right", "Right Eye", eyeColor.Str("right"), RightEye, "Brings up a color pick window to change the light color.", "Randomizes the eye color."),
+            ColorRow(c, "left", Tx.left_eye.Text, eyeColor.Str("left"), LeftEye, Tx.brings_up_a_color_pick_window_to.Text, Tx.randomizes_the_eye_color.Text),
+            ColorRow(c, "right", Tx.right_eye.Text, eyeColor.Str("right"), RightEye, Tx.brings_up_a_color_pick_window_to.Text, Tx.randomizes_the_eye_color.Text),
         };
     }
 }

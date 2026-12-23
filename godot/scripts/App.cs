@@ -3,6 +3,7 @@ using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Core.Kernel;
+using Tx = Anomaly.Client.Texts.client_App;
 
 namespace Anomaly.Client;
 
@@ -189,7 +190,7 @@ public partial class App : Node
         _versionTag = new Label
         {
             Name = "Version",
-            Text = "Anomaly Station, Development Build, v" + Anomaly.Protocol.BuildInfo.Display, // the phase is in the version (1.0.0-pre-alpha, D280)
+            Text = Loc.T(Tx.anomaly_station_development_build_v, Anomaly.Protocol.BuildInfo.Display), // the phase is in the version (1.0.0-pre-alpha, D280)
             HorizontalAlignment = HorizontalAlignment.Right,
             MouseFilter = Control.MouseFilterEnum.Ignore,
             Modulate = new Color(1, 1, 1, 0.6f), // fixed: the HUD text opacity option leaves the build's name alone
@@ -276,7 +277,7 @@ public partial class App : Node
 
         // The build this run is (docs/versioning.md): in the log and in the window title, so a report names its build.
         GD.Print("[anomaly] Anomaly Station Development Build, client " + Anomaly.Protocol.BuildInfo.Display + ", protocol " + Anomaly.Protocol.ProtocolVersion.Current);
-        DisplayServer.WindowSetTitle((StartsAsEditor ? ClientArgs.EditorName : "Anomaly Station") + " " + Anomaly.Protocol.BuildInfo.Display);
+        DisplayServer.WindowSetTitle((StartsAsEditor ? ClientArgs.EditorName : Tx.anomaly_station.Text) + " " + Anomaly.Protocol.BuildInfo.Display);
         TakeFirstWindow(splash: StartsAsEditor && Args.Errors.Count == 0);
         AddVersionTag();
         Speech.SpeechStore.DeleteObsoleteModels();

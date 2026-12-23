@@ -1,5 +1,6 @@
 using System.Linq;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_AccountingConsole;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
@@ -22,14 +23,14 @@ public static class AccountingConsole
     // tg: helpers.ts:1
     private static readonly string[] DoomMessages =
     {
-        "BUY GOLD!",
-        "BUY LOW, SELL HIGH!",
-        "INVEST IN CRYPTO!",
-        "SELL EVERYTHING!",
-        "THE ECONOMY IS COLLAPSING!",
-        "THE ECONOMY IS RUINED!",
-        "THE MARKET IS CRASHING!",
-        "THE STATION IS GOING BANKRUPT!",
+        Tx.buy_gold.Text,
+        Tx.buy_low_sell_high.Text,
+        Tx.invest_in_crypto.Text,
+        Tx.sell_everything.Text,
+        Tx.the_economy_is_collapsing.Text,
+        Tx.the_economy_is_ruined.Text,
+        Tx.the_market_is_crashing.Text,
+        Tx.the_station_is_going_bankrupt.Text,
     };
 
     // Used when the economy is crashing to get a random funny message.
@@ -49,8 +50,8 @@ public static class AccountingConsole
         c.WindowTheme = "ntOS95";
         UiNode screen = screenmode switch
         {
-            ScreenUsers => new UiNode(UiKind.StackItem) { Key = "users-window", Grow = 1 }.With(FakeWindow(c, "Crew Account Summary", UsersScreen(c))),
-            ScreenAudit => new UiNode(UiKind.StackItem) { Key = "audit-window", Grow = 1 }.With(FakeWindow(c, "Audit Log", AuditScreen(c))),
+            ScreenUsers => new UiNode(UiKind.StackItem) { Key = "users-window", Grow = 1 }.With(FakeWindow(c, Tx.crew_account_summary.Text, UsersScreen(c))),
+            ScreenAudit => new UiNode(UiKind.StackItem) { Key = "audit-window", Grow = 1 }.With(FakeWindow(c, Tx.audit_log.Text, AuditScreen(c))),
             ScreenIan => new UiNode(UiKind.StackItem) { Key = "ian-window" }.With(FakeWindow(c, ianFileName,
                 new UiNode(UiKind.Box) { Key = "ian", DmIcon = "icons/mob/simple/pets.dmi", DmIconState = young_ian ? "puppy" : "corgi", Width = "300px", Height = "300px" })),
             _ => null,
@@ -65,11 +66,11 @@ public static class AccountingConsole
                 screen)),
             new UiNode(UiKind.StackItem) { Key = "toolbar", Grow = 1 }.With(new UiNode(UiKind.Stack).With(
                 new UiNode(UiKind.StackItem) { Key = "user" }.With(new UiNode(UiKind.Button) { Key = "user-button", Disabled = true, Icon = "user" }),
-                new UiNode(UiKind.StackItem) { Key = "tb-users" }.With(FakeToolbarButton(c, "Account Management", screenmode, ScreenUsers)),
-                new UiNode(UiKind.StackItem) { Key = "tb-audit" }.With(FakeToolbarButton(c, "Audit Log", screenmode, ScreenAudit)),
+                new UiNode(UiKind.StackItem) { Key = "tb-users" }.With(FakeToolbarButton(c, Tx.account_management.Text, screenmode, ScreenUsers)),
+                new UiNode(UiKind.StackItem) { Key = "tb-audit" }.With(FakeToolbarButton(c, Tx.audit_log.Text, screenmode, ScreenAudit)),
                 new UiNode(UiKind.StackItem) { Key = "tb-ian" }.With(FakeToolbarButton(c, ianFileName, screenmode, ScreenIan)),
                 new UiNode(UiKind.StackItem) { Key = "spacer", Grow = 1 },
-                new UiNode(UiKind.StackItem) { Key = "clock" }.With(new UiNode(UiKind.Button) { Key = "time", Disabled = true, Text = station_time + " PT" })))));
+                new UiNode(UiKind.StackItem) { Key = "clock" }.With(new UiNode(UiKind.Button) { Key = "time", Disabled = true, Text = Loc.T(Tx.pt, station_time) })))));
     }
 
     // tg: FakeDesktopButton.tsx:13  an icon and its name under it
@@ -192,11 +193,11 @@ public static class AccountingConsole
         })).Select(p => p.account).ToList();
 
         var table = new UiNode(UiKind.Table) { Key = "accounts" }.With(new UiNode(UiKind.TableRow) { Key = "headers" }.With(
-            HeaderCell(c, "sorting_account_name", "Account", accountNameSorting, new[] { "sorting_balance", "sorting_job" }),
-            HeaderCell(c, "sorting_balance", "Balance", balanceSorting, new[] { "sorting_account_name", "sorting_job" }),
-            HeaderCell(c, "sorting_job", "Assignment", jobSorting, new[] { "sorting_account_name", "sorting_balance" }),
-            new UiNode(UiKind.TableCell) { Key = "header:pay", Bold = true, FontSize = "14px", Text = "Pay" },
-            new UiNode(UiKind.TableCell) { Key = "header:advances", Bold = true, FontSize = "14px", Text = "Advances" }));
+            HeaderCell(c, "sorting_account_name", Tx.account.Text, accountNameSorting, new[] { "sorting_balance", "sorting_job" }),
+            HeaderCell(c, "sorting_balance", Tx.balance.Text, balanceSorting, new[] { "sorting_account_name", "sorting_job" }),
+            HeaderCell(c, "sorting_job", Tx.assignment.Text, jobSorting, new[] { "sorting_account_name", "sorting_balance" }),
+            new UiNode(UiKind.TableCell) { Key = "header:pay", Bold = true, FontSize = "14px", Text = Tx.pay.Text },
+            new UiNode(UiKind.TableCell) { Key = "header:advances", Bold = true, FontSize = "14px", Text = Tx.advances.Text }));
         int index = 0;
         foreach (UiValue account in accountsSorted)
         {
@@ -204,7 +205,7 @@ public static class AccountingConsole
             double num_advances = account.Num("num_advances");
             table.With(new UiNode(UiKind.TableRow) { Key = "account_" + id + "_" + index++ }.With(
                 new UiNode(UiKind.TableCell) { Key = "name", Text = account.Str("name") },
-                new UiNode(UiKind.TableCell) { Key = "balance", Text = TguiFormat.JsNumber(account.Num("balance")) + " cr" },
+                new UiNode(UiKind.TableCell) { Key = "balance", Text = Loc.T(Tx.cr, TguiFormat.JsNumber(account.Num("balance"))) },
                 new UiNode(UiKind.TableCell) { Key = "job", Text = account.Str("job") },
                 new UiNode(UiKind.TableCell) { Key = "pay" }.With(new UiNode(UiKind.NumberInput)
                 {
@@ -237,10 +238,10 @@ public static class AccountingConsole
     private static UiNode AuditScreen(TguiContext c)
     {
         var table = new UiNode(UiKind.Table) { Key = "audit" }.With(new UiNode(UiKind.TableRow) { Key = "headers" }.With(
-            new UiNode(UiKind.TableCell) { Key = "h-account", Bold = true, FontSize = "14px", Text = "Account" },
-            new UiNode(UiKind.TableCell) { Key = "h-cost", Bold = true, FontSize = "14px", Text = "Cost" },
-            new UiNode(UiKind.TableCell) { Key = "h-location", Bold = true, FontSize = "14px", Text = "Location" },
-            new UiNode(UiKind.TableCell) { Key = "h-time", Bold = true, FontSize = "14px", Text = "Timestamp" }));
+            new UiNode(UiKind.TableCell) { Key = "h-account", Bold = true, FontSize = "14px", Text = Tx.account.Text },
+            new UiNode(UiKind.TableCell) { Key = "h-cost", Bold = true, FontSize = "14px", Text = Tx.cost.Text },
+            new UiNode(UiKind.TableCell) { Key = "h-location", Bold = true, FontSize = "14px", Text = Tx.location.Text },
+            new UiNode(UiKind.TableCell) { Key = "h-time", Bold = true, FontSize = "14px", Text = Tx.timestamp.Text }));
         int index = 0;
         foreach (UiValue purchase in c.Data.Arr("audit_log"))
         {
@@ -248,9 +249,9 @@ public static class AccountingConsole
             string stationtime = purchase.Str("stationtime", "");
             table.With(new UiNode(UiKind.TableRow) { Key = "audit_" + index++ }.With(
                 new UiNode(UiKind.TableCell) { Key = "account", Text = account.Length > 0 ? account : "???" },
-                new UiNode(UiKind.TableCell) { Key = "cost", Text = TguiFormat.JsNumber(purchase.Num("cost")) + " cr" },
+                new UiNode(UiKind.TableCell) { Key = "cost", Text = Loc.T(Tx.cr, TguiFormat.JsNumber(purchase.Num("cost"))) },
                 new UiNode(UiKind.TableCell) { Key = "vendor", Text = purchase.Str("vendor") },
-                new UiNode(UiKind.TableCell) { Key = "time", Text = (stationtime.Length > 0 ? stationtime : "00:00") + " PT" }));
+                new UiNode(UiKind.TableCell) { Key = "time", Text = Loc.T(Tx.pt, stationtime.Length > 0 ? stationtime : "00:00") }));
         }
         return new UiNode(UiKind.Section) { Key = "audit-screen", Scrollable = true, Fill = true }.With(DoomModal(c), table);
     }
