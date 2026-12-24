@@ -48,3 +48,11 @@ is-now-healthy = { CAPITALIZE(CASE($a1, "nom")) } теперь здоров{ GEN
 new-knowledge-found-surgical-efficacy-im = Получены новые знания! Эффективность хирургии повышена до { $a1 }%!
 # machine draft
 error-surgical-efficacy-decreased-to = Ошибка! Эффективность хирургии снижена до { $a1 }%!
+# machine draft
+phd = { CASE($a1, "nom") }, к. м. н.
+    .gen = { CASE($a1, "gen") }, к. м. н.
+    .dat = { CASE($a1, "dat") }, к. м. н.
+    .acc = { CASE($a1, "acc") }, к. м. н.
+    .ins = { CASE($a1, "ins") }, к. м. н.
+    .pre = { CASE($a1, "pre") }, к. м. н.
+    .gender = { GENDER($a1) }

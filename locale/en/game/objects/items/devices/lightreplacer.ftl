@@ -15,3 +15,4 @@ fabricates-a-new-bulb-from-the-broken = \The { $a1 } fabricates a new bulb from 
 light-already-installed = light already installed!
 light-replacer-empty = light replacer empty!
 on-cooldown = on cooldown!
+shortcircuited = shortcircuited { $a1 }

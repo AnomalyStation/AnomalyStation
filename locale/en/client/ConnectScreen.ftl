@@ -14,3 +14,4 @@ port = Port
 name = Name
 server-address = server address
 your-name = your name
+connecting-to-s = Connecting to { $a1 }... { $a2 } s

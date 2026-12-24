@@ -6,6 +6,7 @@ using Anomaly.Net;
 using Anomaly.Protocol;
 using Anomaly.Server.Admin;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -163,7 +164,7 @@ public sealed partial class ServerHost
         {
             _err.WriteLine("warning: the file " + path + " is not sent to " + s.Ckey + ": " + refused);
             using (World.Enter())
-                to_chat(s.Client, span_warning(I18n.T("The file [] could not be sent to you ([]); it stays on the server.", path, refused)), confidential: Dm.TRUE);
+                to_chat(s.Client, span_warning(I18n.T(Tx.the_file_could_not_be_sent_to_you, path, refused)), confidential: Dm.TRUE);
             return;
         }
         Send(s, Channel.Media, Codec.Encode(new ServerFileMessage(ServerFileKind.Save, name, bytes)));

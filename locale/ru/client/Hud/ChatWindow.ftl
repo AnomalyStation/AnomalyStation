@@ -42,3 +42,5 @@ text-fades-after = Текст гаснет через
 how-long-a-line-stays-on-screen = Сколько строка держится на экране, пока чатом не пользуются (все вкладки)
 # machine draft
 messages-to-display = Показывать сообщения
+# machine draft
+chat-log-saved = Лог чата сохранён: { $a1 }

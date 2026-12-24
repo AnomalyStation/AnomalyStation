@@ -102,3 +102,15 @@ airlock-assembly = каркас шлюза
     .ins = каркасом шлюза
     .pre = каркасе шлюза
     .gender = male
+# machine draft
+assembly = { $a1 }{ $a2 }{ $a3 }каркас ({ WORD($a4) })
+    .gen = каркаса ({ WORD($a4) })
+    .dat = каркасу ({ WORD($a4) })
+    .acc = { $a1 }{ $a2 }{ $a3 }каркас ({ WORD($a4) })
+    .ins = каркасом ({ WORD($a4) })
+    .pre = каркасе ({ WORD($a4) })
+    .gender = male
+# machine draft
+heat-proofed = термостойкий{" "}
+# machine draft
+window = остеклённый{" "}

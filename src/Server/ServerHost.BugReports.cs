@@ -10,6 +10,7 @@ using Anomaly.Core.DmShim;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -62,14 +63,14 @@ public sealed partial class ServerHost
     {
         if (_config.BugReportsFolder == null && _config.BugReportWebhook == null)
         {
-            to_chat(s.Client, span_warning("This server does not collect bug reports."));
+            to_chat(s.Client, span_warning(I18n.T(Tx.this_server_does_not_collect_bug_reports)));
             return false;
         }
         long tick = World.Tick;
         if (_lastBugReportTick.TryGetValue(s.Ckey, out long last) && tick - last < Limits.BugReportCooldownTicks)
         {
             long seconds = (Limits.BugReportCooldownTicks - (tick - last) + 19) / 20;
-            to_chat(s.Client, span_warning(string.Create(CultureInfo.InvariantCulture, $"You can send another bug report in {seconds} seconds.")));
+            to_chat(s.Client, span_warning(I18n.T(Tx.you_can_send_another_bug_report_in_secon, seconds)));
             return false;
         }
         return true;
@@ -82,12 +83,12 @@ public sealed partial class ServerHost
         string round = RoundId ?? "0";
         if (_config.BugReportsFolder != null && !SaveBugReport(round, text, image))
         {
-            to_chat(s.Client, span_warning("Your bug report could not be saved; please try again later."));
+            to_chat(s.Client, span_warning(I18n.T(Tx.your_bug_report_could_not_be_saved_pleas)));
             return;
         }
         if (_config.BugReportWebhook != null)
             LastBugReportPost = PostBugReport(_config.BugReportWebhook, Dm.text("Bug report from [] (round [], []): []", s.Key, round, SSmapping.current_map?.map_name ?? "no map", report.Title), report.Title, text, image);
-        to_chat(s.Client, span_notice("Your bug report was sent. Thank you!"));
+        to_chat(s.Client, span_notice(I18n.T(Tx.your_bug_report_was_sent_thank_you)));
     }
 
     private string BugReportText(Session s, BugReportMessage report, string screenshot)

@@ -25,7 +25,11 @@ no-beacon-found = Маяк не найден
 # machine draft
 print-beacon-for = Напечатать маяк для { CASE($a1, "gen") } { CASE($a2, "gen") }
 # machine draft
-print-beacon-for-2 = Напечатать маяк для { $a1 } { $a2 } ({ $a3 })
+print-beacon-for-2 = Напечатать маяк за { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } ({ $a3 })
 # machine draft
 sales-are-near-instantaneous-please-choo = Продажи происходят почти мгновенно, выбирайте внимательно.
 # machine draft

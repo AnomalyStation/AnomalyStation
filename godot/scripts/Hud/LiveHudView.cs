@@ -41,6 +41,8 @@ public partial class LiveHudView : Control
         public bool HintTextOnly; // DV760: no fill, no chips
         public readonly List<Picture> HintPictures = new();
         public string HintName; // package 3: the held item's name at the strip's head, cut to fit (null: none)
+        public HudRect HintNameLine; // the name's own line over the strip, for a name that does not fit in it (empty: the name is in the strip)
+        public int HintNameFont; // the name's text size on that line
         public readonly CellScene[] Cells = Enumerable.Range(0, LiveHud.BarCells).Select(_ => new CellScene()).ToArray();
     }
 
@@ -267,6 +269,8 @@ public partial class LiveHudView : Control
             if (cell.Rect.Width > 0f)
                 DrawCell(font, cell, cell.Rect.Width / UiTokens.HotbarSlot);
         }
+        if (h.HintNameLine.Width > 0f && !string.IsNullOrEmpty(h.HintName))
+            DrawHintName(font, h);
         if (!h.HintShown)
             return;
         // slice D: the hint strip over the row: a dark fill and rounded ends, the held item's picture, then each key cap and its verb
@@ -274,12 +278,7 @@ public partial class LiveHudView : Control
         float a = h.HintAlpha;
         Color text = ChatLines.Rgba(UiTokens.LocalText, a);
         if (!h.HintTextOnly)
-        {
-            _boxStyle.BgColor = ChatLines.Rgba(UiTokens.ChipBack, a);
-            _boxStyle.SetBorderWidthAll(0);
-            _boxStyle.SetCornerRadiusAll(Math.Max(1, (int)(h.Hint.Height / 2f)));
-            DrawStyleBox(_boxStyle, R(h.Hint));
-        }
+            DrawHintBack(h.Hint, a);
         foreach (Picture p in h.HintPictures)
             DrawTextureRect(p.Texture, p.Rect, false, new Color(1f, 1f, 1f, a));
         (int hintCap, int verbSize) = h.HintFonts;
@@ -288,7 +287,7 @@ public partial class LiveHudView : Control
         if (LabelPercent > 100)
             chipHeight = Math.Min(h.Hint.Height, Math.Max(chipHeight, font.GetHeight(hintCap)));
         float baseline = h.Hint.Top + (h.Hint.Height + font.GetAscent(verbSize) - font.GetDescent(verbSize)) / 2f;
-        if (!string.IsNullOrEmpty(h.HintName)) // package 3: the held item's name leads the line
+        if (!string.IsNullOrEmpty(h.HintName) && h.HintNameLine.Width <= 0f) // package 3: the held item's name leads the line
         {
             x += UiTokens.HintGap * s;
             DrawString(font, new Vector2(x, baseline), h.HintName, HorizontalAlignment.Left, -1, verbSize, text);
@@ -309,6 +308,27 @@ public partial class LiveHudView : Control
             DrawString(font, new Vector2(x, baseline), line.Text, HorizontalAlignment.Left, -1, verbSize, text);
             x += font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, verbSize).X;
         }
+    }
+
+    // The held item's name in the middle of its own line over the strip.
+    private void DrawHintName(Font font, HandsScene h)
+    {
+        HudRect line = h.HintNameLine;
+        if (!h.HintTextOnly)
+            DrawHintBack(line, h.HintAlpha);
+        float width = font.GetStringSize(h.HintName, HorizontalAlignment.Left, -1, h.HintNameFont).X;
+        float baseline = line.Top + (line.Height + font.GetAscent(h.HintNameFont) - font.GetDescent(h.HintNameFont)) / 2f;
+        DrawString(font, new Vector2(line.Left + (line.Width - width) / 2f, baseline), h.HintName, HorizontalAlignment.Left, -1, h.HintNameFont,
+            ChatLines.Rgba(UiTokens.LocalText, h.HintAlpha));
+    }
+
+    // the strip's dark fill with rounded ends
+    private void DrawHintBack(HudRect at, float alpha)
+    {
+        _boxStyle.BgColor = ChatLines.Rgba(UiTokens.ChipBack, alpha);
+        _boxStyle.SetBorderWidthAll(0);
+        _boxStyle.SetCornerRadiusAll(Math.Max(1, (int)(at.Height / 2f)));
+        DrawStyleBox(_boxStyle, R(at));
     }
 
     // A cell of the bar or a panel: section 16's tg slot picture filling it, the item's picture as a hand box draws it (fainter at a look's lower

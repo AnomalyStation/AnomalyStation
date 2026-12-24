@@ -7,7 +7,7 @@ s-materials-order = Заказ материалов { CASE($a1, "gen") }
 # machine draft
 requested-sheets-available-sheets-adjust = { CAPITALIZE(CASE($a1, "nom")) }: запрошено={ $a2 } листов, доступно={ $a3 } листов, скорректировано={ $a4 } листов.
 # machine draft
-order-cancelled-due-to-insufficient-shee = { $a1 }: заказ отменён из-за нехватки листов на рынке.
+order-cancelled-due-to-insufficient-shee = { CASE($a1, "nom") }: заказ отменён из-за нехватки листов на рынке.
 # machine draft
 canister = баллон ({ $a1 })
     .gen = баллона ({ $a1 })

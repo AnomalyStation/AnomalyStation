@@ -143,6 +143,7 @@ public partial class LobbyScreen : Control
         if (_tvFont != null)
             _tvText.AddThemeFontOverride("font", _tvFont);
         _tvText.AddThemeColorOverride("font_color", Colors.White);
+        _tvText.AutoTranslateMode = AutoTranslateModeEnum.Disabled; // TvLines are
         _tv.AddChild(_tvText);
         _tvStatic = Sprite("static_base", 3);
         _tvStatic.Modulate = new Color(1, 1, 1, 0.15f);
@@ -304,23 +305,24 @@ public partial class LobbyScreen : Control
         }
     }
 
+    // in the language already: the sign shows them as one text, which has no translation as a whole
     private IEnumerable<string> TvLines(string phase)
     {
         int players = (int)(_data.Get("playerCount")?.Number ?? 0);
         string plural = players != 1 ? "s" : "";
         if (phase == "postgame")
-            return new[] { Tx.game_ended.Text, Tx.restart_soon.Text };
+            return new[] { Loc.T(Tx.game_ended), Loc.T(Tx.restart_soon) };
         if (phase == "playing")
-            return new[] { _data.Get("mapName")?.Text ?? "", $"{players} player{plural} online", $"{_data.Get("shiftTime")?.Text} in" };
+            return new[] { Loc.T(_data.Get("mapName")?.Text ?? ""), Loc.T(Tx.player_online, players, plural), Loc.T(Tx.@in, _data.Get("shiftTime")?.Text) };
         if (_data.Truthy("isAdmin"))
         {
             return new[]
             {
-                $"Starting in {_data.Get("countdown")?.Text}", $"{players} player{plural}", $"{(int)(_data.Get("readyCount")?.Number ?? 0)} players ready",
-                $"{(int)(_data.Get("adminReadyCount")?.Number ?? 0)} / {(int)(_data.Get("adminCount")?.Number ?? 0)} admins ready",
+                Loc.T(Tx.starting_in, _data.Get("countdown")?.Text), Loc.T(Tx.player, players, plural), Loc.T(Tx.players_ready, (int)(_data.Get("readyCount")?.Number ?? 0)),
+                Loc.T(Tx.admins_ready, (int)(_data.Get("adminReadyCount")?.Number ?? 0), (int)(_data.Get("adminCount")?.Number ?? 0)),
             };
         }
-        return new[] { _data.Get("countdown")?.Text ?? "", $"{players} player{plural}" };
+        return new[] { Loc.T(_data.Get("countdown")?.Text ?? ""), Loc.T(Tx.player, players, plural) };
     }
 
     public override void _Notification(int what)

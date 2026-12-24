@@ -77,7 +77,7 @@ public partial class obj_item_reagent_containers_cup : obj_item_reagent_containe
         if (Dm.truthy(drink_type))
         {
             DmList types = bitfield_to_list(drink_type, FOOD_FLAGS) as DmList;
-            Dm.append(ref dot, span_notice(I18n.T(Tx.the_label_says_it_contains_ingredients, LOWER_TEXT(english_list(types)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_label_says_it_contains_ingredients, food_type_names(types))));
         }
         if (Dm.truthy(can_lid))
         {

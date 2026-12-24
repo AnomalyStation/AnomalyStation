@@ -12,3 +12,9 @@ joining-the-round = Вход в раунд...
 placing-the-things-around-you = Расстановка предметов вокруг вас...
 # machine draft
 preparing-the-models = Подготовка моделей...
+# machine draft
+loading-the-games-files = Загрузка файлов игры... { $a1 }
+# machine draft
+loading-the-sounds = Загрузка звуков... { $a1 }
+# machine draft
+decoding-the-rounds-pictures-left = Декодирование изображений раунда... осталось { $a1 }

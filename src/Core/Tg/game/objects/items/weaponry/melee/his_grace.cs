@@ -262,7 +262,7 @@ public partial class obj_item_his_grace : obj_item
             return;
         awakened = TRUE;
         user.visible_message(span_boldwarning(I18n.T(Tx.begins_to_rattle_thirsts, this, p_They())), span_his_grace(I18n.T(Tx.you_flick_s_latch_up_you_hope, this)));
-        name = Dm.text("[]", p_Their()) + " Grace";
+        name = I18n.Kept(Tx.grace, p_Their());
         desc = I18n.T(Tx.a_bloodthirsty_artifact_created_by_a_pro);
         adjust_bloodthirst(1);
         force_bonus = HIS_GRACE_FORCE_BONUS * Dm.num(LAZYLEN(contents));

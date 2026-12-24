@@ -1,7 +1,7 @@
 # machine draft
 you-need-more-space-to-place-a = Вам нужно больше места, чтобы поставить здесь { CASE($a1, "acc") }.
 # machine draft
-there-is-already-a-here = Здесь уже есть { $a1 }.
+there-is-already-a-here = Здесь уже есть { CASE($a1, "nom") }.
 # machine draft
 you-activate-and-anchor-in-place = Вы активируете и закрепляете { CASE($a2, "acc") } на месте.
 # machine draft

@@ -1534,3 +1534,59 @@ viciously-beats = жестоко избивает
 wave-away = отгоняете взмахом
 # machine draft
 waves-away = отгоняет взмахом
+# machine draft
+meats-2 = МЯСИТ
+# machine draft
+consume = употребляете
+# machine draft
+consumes = употребляет
+# machine draft
+deep-throat = глубоко заглатываете
+# machine draft
+deep-throats = глубоко заглатывает
+# machine draft
+devour = пожираете
+# machine draft
+devours = пожирает
+# machine draft
+drink = пьёте
+# machine draft
+drinks = пьёт
+# machine draft
+gobble = уплетаете
+# machine draft
+gobbles = уплетает
+# machine draft
+gulp-down = заглатываете
+# machine draft
+gulp-downs = заглатывает
+# machine draft
+guzzle = хлещете
+# machine draft
+guzzles = хлещет
+# machine draft
+inhale = вдыхаете
+# machine draft
+inhales = вдыхает
+# machine draft
+quaff = залпом пьёте
+# machine draft
+quaffs = залпом пьёт
+# machine draft
+sip = потягиваете
+# machine draft
+sips = потягивает
+# machine draft
+slurp = прихлёбываете
+# machine draft
+slurps = прихлёбывает
+# machine draft
+sucks = сосёт
+# machine draft
+swallow = глотаете
+# machine draft
+swallows = глотает
+# machine draft
+taste = пробуете
+# machine draft
+tastes = пробует

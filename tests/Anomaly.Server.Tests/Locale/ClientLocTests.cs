@@ -286,8 +286,10 @@ public class ClientLocTests
             Write(folder, pulses, "{ $a1 }: { CASE($a2, \"pre\") }");
             Write(folder, stop, "зк стой\n    .pre = зк стое");
             Write(folder, Anomaly.Core.Tg.Texts.misc_verbs.cut, "зк режете");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_things.apple_tree, "Зк яблоня\n    .pre = Зк яблоне");
             Write(folder, Anomaly.Core.Tg.Texts.misc_phrases.cut, "зк порез\n    .pre = зк порезе");
             Write(folder, Anomaly.Core.Tg.Texts.modules_language_monkey.monkey, "зк обезьяна ({ $a1 })\n    .pre = зк обезьяне ({ $a1 })\n    .gender = female");
+            Write(folder, Anomaly.Core.Tg.Texts.__HELPERS__lists.list, "{ $a1 }{ $a2 }{ $a3 }{ $a4 }\n    .pre = { CASE($a1, \"pre\") }{ CASE($a2, \"pre\") }{ $a3 }{ CASE($a4, \"pre\") }");
             Write(folder, Anomaly.Core.Tg.Texts.modules_mob_living_living.text, "{ $a1 } ({ $a2 })\n    .pre = { CASE($a1, \"pre\") } ({ $a2 })\n    .gender = { GENDER($a1) }");
         }, () =>
         {
@@ -300,6 +302,9 @@ public class ClientLocTests
             // a word that is a verb and a noun: the verb where the sentence asks for a word, the noun where it asks for a form
             Assert.Equal("male: Зк он зк режете", Line(kicks, Raw("He"), Raw("cut")));
             Assert.Equal("chest: зк порезе", Line(pulses, Raw("chest"), Raw("cut")));
+            // a plant's name, which code puts in small letters
+            Assert.Equal("chest: Зк яблоне", Line(pulses, Raw("chest"), Raw("Apple Tree")));
+            Assert.Equal("chest: зк яблоне", Line(pulses, Raw("chest"), Raw("apple tree")));
             // a text with a key of its own gives the forms of that key's entry
             Assert.Equal("chest: зк стое", Line(pulses, Raw("chest"),
                 new(Anomaly.Protocol.TextArgKind.Nested, "Stop!", Nested: new Anomaly.Protocol.TextRecord(stop.Hash, []))));
@@ -315,6 +320,10 @@ public class ClientLocTests
             var numbered = new Anomaly.Protocol.TextArg(Anomaly.Protocol.TextArgKind.Nested, "chest (3)", Nested: new Anomaly.Protocol.TextRecord(
                 Anomaly.Core.Tg.Texts.modules_mob_living_living.text.Hash, [Raw("chest"), new(Anomaly.Protocol.TextArgKind.Number, "3", 3)]));
             Assert.Equal("chest: зк груди (3)", Line(pulses, Raw("chest"), numbered));
+            // a list put together from its things gives each of them in the form the sentence asks the list for
+            var things = new Anomaly.Protocol.TextArg(Anomaly.Protocol.TextArgKind.Nested, "chest and monkey (517)", Nested: new Anomaly.Protocol.TextRecord(
+                Anomaly.Core.Tg.Texts.__HELPERS__lists.list.Hash, [Raw(""), Raw("chest"), Raw(" and "), monkey, Raw(""), Raw(""), Raw("")]));
+            Assert.Equal("chest: зк груди and зк обезьяне (517)", Line(pulses, Raw("chest"), things));
             foreach (string word in new[] { "he", "He", "chest", "slashes" })
             {
                 Assert.Null(Loc.Find(word));

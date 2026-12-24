@@ -34,7 +34,7 @@ public partial class obj_item_slimecross_selfsustaining : obj_item_slimecross
             A.icon = icon;
             A.icon_state = icon_state;
             A.color = color;
-            A.name = "self-sustaining " + colour + " extract";
+            A.name = I18n.Kept(Tx.self_sustaining_extract, colour);
         }
         return INITIALIZE_HINT_QDEL;
     }

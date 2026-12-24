@@ -56,7 +56,7 @@ public sealed class FluentMessages
     /// True for a group of words that code passes into sentences: pronouns, body zones, attack verbs, job titles, say verbs, radio channels, phrases of the types' data. Their entries are
     /// like a name's, and are found by a translation's functions only, never as the translation of a whole text.
     /// </summary>
-    public static bool IsWords(string group) => group is "misc/pronouns" or "misc/zones" or "misc/verbs" or "misc/jobs" or "misc/says" or "misc/channels" or "misc/phrases";
+    public static bool IsWords(string group) => group is "misc/pronouns" or "misc/zones" or "misc/verbs" or "misc/jobs" or "misc/says" or "misc/channels" or "misc/phrases" or "misc/things" or "misc/tastes";
 
     /// <summary>
     /// The message <paramref name="name"/> of <paramref name="group"/> with <paramref name="args"/> as <c>$a1</c>,
@@ -173,7 +173,10 @@ public sealed class FluentMessages
         {
             var (entry, capital) = Known(noun: attribute != null);
             string text = Read(entry, attribute) ?? (orPlain ? Read(entry, null) : null);
-            return text == null ? AsString() : capital ? LocaleData.Capitalize(text) : text;
+            if (string.IsNullOrEmpty(text)) return text ?? AsString();
+            // a plant's name, which its entry has with a capital, in small letters
+            if (entry is ("misc/things", _) && (_arg.English ?? _arg.Text) is { } english && !Array.Exists(english.ToCharArray(), char.IsUpper)) return char.ToLowerInvariant(text[0]) + text.Substring(1);
+            return capital ? LocaleData.Capitalize(text) : text;
         }
 
         public string Gender => Read(Known(noun: true).Entry, "gender") ?? _arg.Gender ?? "other";

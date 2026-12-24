@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_statpanel;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_controller_subsystem_statpanels : datum_controller_su
 
             datum_map_config current_map = SSmapping?.current_map;
             if (current_map == null)
-                global_data = Dm.list("Loading");
+                global_data = Dm.list(I18n.T(Tx.loading));
             else
                 global_data = Dm.list(Dm.text("Map: []", current_map.map_name)); // DV1310: the feedback link is not shown
 

@@ -35,8 +35,8 @@ bet-creation = Создание ставки
 # machine draft
 username = Имя пользователя: { $a1 }
 # machine draft
-money-available-cr = Доступно денег: { $a1 } кр
+money-available-cr = Доступно денег: { $a1 } кр.
 # machine draft
-has-cr-bet-on-it = { $a1 } (поставлено: { $a2 } кр)
+has-cr-bet-on-it = { $a1 } (поставлено: { $a2 } кр.)
 # machine draft
 created-by = { $a1 } - создатель: { $a2 }

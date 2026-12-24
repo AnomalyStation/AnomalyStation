@@ -131,6 +131,26 @@ public class ProtocolV125Tests
     }
 
     [Fact]
+    public void TheReasonOfARefusalMayHaveARecordAfterItsText()
+    {
+        var plain = new DisconnectInfo(DisconnectReason.Kicked, "Kicked by Ann: spam");
+        byte[] bytes = Codec.Encode(plain);
+        Assert.True(Codec.TryDecode(bytes, out DisconnectInfo back, out ProtocolError error), error.ToString());
+        Assert.Equal(plain, back); // as every older version writes it
+        var record = new TextRecord(0x0123456789ABCDEFUL, new[] { new TextArg(TextArgKind.Raw, "Ann"), new TextArg(TextArgKind.Verbatim, "spam") });
+        byte[] keyed = Codec.Encode(plain with { Record = record });
+        Assert.Equal(bytes[1] | 0x80, keyed[1]);
+        Assert.Equal(bytes[2..], keyed[2..bytes.Length]);
+        Assert.InRange(keyed.Length - bytes.Length, 1, TextRecords.SizeOf(record));
+        Assert.True(Codec.TryDecode(keyed, out back, out error), error.ToString());
+        Assert.Equal((plain.Reason, plain.Text, record.Key), (back.Reason, back.Text, back.Record.Key));
+        Assert.Equal(record.Args, back.Record.Args);
+        Assert.False(Codec.TryDecode(keyed[..bytes.Length], out DisconnectInfo _, out _)); // the record that is announced is not there
+        Assert.False(Codec.TryDecode(keyed[..^1], out DisconnectInfo _, out _)); // cut short
+        Assert.False(Codec.TryDecode([.. keyed, 0], out DisconnectInfo _, out _)); // something after the record
+    }
+
+    [Fact]
     public void AKeyedTextKeepsWithinItsBounds()
     {
         TextRecord Deep(int depth) => new(1, new[] { depth <= 1 ? new TextArg(TextArgKind.Raw, "x") : new TextArg(TextArgKind.Nested, "x", Nested: Deep(depth - 1)) });

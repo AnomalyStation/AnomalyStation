@@ -1,5 +1,5 @@
 # machine draft
-deposited-the-is-now = { CAPITALIZE(CASE($a1, "nom")) } внесено! { CAPITALIZE(CASE($a2, "nom")) } теперь { $a3 } { $a4 }.
+deposited-the-is-now = Кредиты внесены! На счёте «{ $a2 }» теперь { $a3 } кр.
 # machine draft
 insufficient-power-halting-siphon = Недостаточно энергии. Откачка остановлена.
 # machine draft
@@ -12,7 +12,7 @@ redit-withdrawal-underway-in = { $a1 ->
 # machine draft
 unauthorized-c = Несанкционированный д
 # machine draft
-siphon-of-station-has-begun = Откачка станции { $a1 } началась!
+siphon-of-station-has-begun = Начата откачка кредитов станции!
 # machine draft
 error-console-not-in-reach-of-station = Ошибка: Консоль вне досягаемости станции, вывод средств невозможен.
 # machine draft

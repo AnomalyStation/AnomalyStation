@@ -1,5 +1,6 @@
 using Anomaly.Net;
 using Anomaly.Protocol;
+using Tx = Anomaly.Client.Texts.client_Shared_GameClient;
 
 namespace Anomaly.Client.Shared;
 
@@ -271,7 +272,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            Close($"could not start the connection: {ex.Message}", false);
+            Close(Loc.T(Tx.could_not_start_the_connection, ex.Message), false);
         }
     }
 
@@ -409,7 +410,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         {
             // Already gone.
         }
-        Close("you disconnected", false);
+        Close(Loc.T(Tx.you_disconnected), false);
     }
 
     public void Dispose()
@@ -716,30 +717,30 @@ public sealed class GameClient : IWorldFeed, IDisposable
             && Codec.TryDecode(disconnect.Data, out DisconnectInfo info, out _))
         {
             reason = info.Reason;
-            detail = string.IsNullOrWhiteSpace(info.Text) ? Describe(info.Reason) : $"{Describe(info.Reason)} ({info.Text})";
+            detail = Reason(info);
         }
         _closeCode = reason;
         switch (disconnect.Kind)
         {
             case TransportDisconnectKind.Rejected:
-                Close("rejected by the server: " + (detail ?? "no reason given"), true);
+                Close(Loc.T(Tx.rejected_by_the_server, detail ?? Tx.no_reason_given.Text), true);
                 break;
             case TransportDisconnectKind.ConnectFailed:
-                Close($"could not connect to {_host}:{_port}", false);
+                Close(Loc.T(Tx.could_not_connect_to, $"{_host}:{_port}"), false);
                 break;
             case TransportDisconnectKind.Timeout:
                 // how much came says where it broke: nothing at all after the connect, the map cut short, or a silence in the middle of play
-                Close(_phase == FeedPhase.Connecting ? $"no answer from {_host}:{_port} (timed out)"
-                    : $"the connection timed out ({_phase}: {_messagesReceived} messages, {_transport.BytesReceived / 1024} KB received; the last {(_lastMessageAt < 0 ? "never" : $"{_now - _lastMessageAt:0} s ago")})", false);
+                Close(_phase == FeedPhase.Connecting ? Loc.T(Tx.no_answer_from, $"{_host}:{_port}")
+                    : Loc.T(Tx.the_connection_timed_out, _phase, _messagesReceived, _transport.BytesReceived / 1024, _lastMessageAt < 0 ? Tx.never.Text : Loc.T(Tx.s_ago, $"{_now - _lastMessageAt:0}")), false);
                 break;
             case TransportDisconnectKind.LocalClose:
-                Close("you disconnected", false);
+                Close(Loc.T(Tx.you_disconnected), false);
                 break;
             default:
                 // A drop by the server: a reject while connecting, else a close with its reason (a kick, a shutdown).
                 Close(_phase == FeedPhase.Connecting && detail != null
-                    ? "rejected by the server: " + detail
-                    : "disconnected by the server: " + (detail ?? "the server closed the connection" + (disconnect.Detail == null ? "" : $" ({disconnect.Detail})")),
+                    ? Loc.T(Tx.rejected_by_the_server, detail)
+                    : Loc.T(Tx.disconnected_by_the_server, detail ?? Tx.the_server_closed_the_connection.Text + (disconnect.Detail == null ? "" : $" ({disconnect.Detail})")),
                     _phase == FeedPhase.Connecting && reason != DisconnectReason.None);
                 break;
         }
@@ -760,6 +761,18 @@ public sealed class GameClient : IWorldFeed, IDisposable
         Close(reason, false);
     }
 
+    // Why the server ended the connection: the reason, and in brackets the server's own words. In another language than English the words are left out
+    // where they say the same as the reason ("the server is shutting down (The server is shutting down.)").
+    private static string Reason(DisconnectInfo info)
+    {
+        string reason = Describe(info.Reason);
+        if (string.IsNullOrWhiteSpace(info.Text))
+            return reason;
+        reason = Loc.T(reason);
+        string words = Loc.Name(info.Text, info.Record);
+        return Loc.Settled(Loc.Current != null && string.Equals(words.Trim().TrimEnd('.'), reason, StringComparison.OrdinalIgnoreCase) ? reason : $"{reason} ({words})");
+    }
+
     private void Close(string reason, bool rejected)
     {
         if (_phase == FeedPhase.Closed)
@@ -772,24 +785,24 @@ public sealed class GameClient : IWorldFeed, IDisposable
     /// <summary>The words for a <see cref="DisconnectReason"/>.</summary>
     public static string Describe(DisconnectReason reason) => reason switch
     {
-        DisconnectReason.None => "no reason given",
-        DisconnectReason.ServerFull => "the server is full",
-        DisconnectReason.WrongVersion => "the client and the server speak different protocol versions",
-        DisconnectReason.BadHello => "the server did not understand the connection request",
-        DisconnectReason.InvalidName => "the name is not allowed",
-        DisconnectReason.NameInUse => "that name is in use",
-        DisconnectReason.BadToken => "the reconnect token is not valid",
-        DisconnectReason.LoginRequired => "this server takes players through the launcher",
-        DisconnectReason.NotReady => "the server is still starting",
-        DisconnectReason.Kicked => "you were kicked",
-        DisconnectReason.Flooding => "too many messages",
-        DisconnectReason.ProtocolViolation => "protocol violations",
-        DisconnectReason.ServerShutdown => "the server is shutting down",
-        DisconnectReason.Replaced => "you connected again from elsewhere",
-        DisconnectReason.Refused => "the game refused the connection",
-        DisconnectReason.ClientDeleted => "the game removed your client",
-        DisconnectReason.RoundRestart => "the round has ended; the server is starting the next one",
-        DisconnectReason.Banned => "you are banned from this server",
+        DisconnectReason.None => Tx.no_reason_given.Text,
+        DisconnectReason.ServerFull => Tx.the_server_is_full.Text,
+        DisconnectReason.WrongVersion => Tx.the_client_and_the_server_speak_differen.Text,
+        DisconnectReason.BadHello => Tx.the_server_did_not_understand_the_connec.Text,
+        DisconnectReason.InvalidName => Tx.the_name_is_not_allowed.Text,
+        DisconnectReason.NameInUse => Tx.that_name_is_in_use.Text,
+        DisconnectReason.BadToken => Tx.the_reconnect_token_is_not_valid.Text,
+        DisconnectReason.LoginRequired => Tx.this_server_takes_players_through_the_la.Text,
+        DisconnectReason.NotReady => Tx.the_server_is_still_starting.Text,
+        DisconnectReason.Kicked => Tx.you_were_kicked.Text,
+        DisconnectReason.Flooding => Tx.too_many_messages.Text,
+        DisconnectReason.ProtocolViolation => Tx.protocol_violations.Text,
+        DisconnectReason.ServerShutdown => Tx.the_server_is_shutting_down.Text,
+        DisconnectReason.Replaced => Tx.you_connected_again_from_elsewhere.Text,
+        DisconnectReason.Refused => Tx.the_game_refused_the_connection.Text,
+        DisconnectReason.ClientDeleted => Tx.the_game_removed_your_client.Text,
+        DisconnectReason.RoundRestart => Tx.the_round_has_ended_the_server_is_starti.Text,
+        DisconnectReason.Banned => Tx.you_are_banned_from_this_server.Text,
         _ => reason.ToString(),
     };
 }

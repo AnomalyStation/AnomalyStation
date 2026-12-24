@@ -21,3 +21,4 @@ how-long-a-line-stays-on-screen = How long a line stays on screen while the chat
 messages-to-display = Messages to display
 admin-stuff = Admin stuff
 common = Common
+chat-log-saved = Chat log saved: { $a1 }

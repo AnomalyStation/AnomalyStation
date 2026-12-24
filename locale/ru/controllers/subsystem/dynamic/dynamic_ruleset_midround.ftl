@@ -33,11 +33,11 @@ clone-of = клон: { $a1 } ({ $a2 })
 # machine draft
 do-you-wish-to-be-considered-for-2 = Хотите ли вы, чтобы вас рассмотрели в группу: { $a1 }?
 # machine draft
-has-awoken = { CAPITALIZE($a1) } пробуждается: { $a2 }!
+has-awoken = { CAPITALIZE(CASE($a1, "nom")) } пробуждается: { $a2 }!
 # machine draft
 come-look = Идите посмотрите!
 # machine draft
-spawner-has-been-created = Создана точка появления: { $a1 }!
+spawner-has-been-created = Создана точка появления: { CASE($a1, "nom") }!
 # machine draft
 spawn-here = Появиться здесь!
 # machine draft

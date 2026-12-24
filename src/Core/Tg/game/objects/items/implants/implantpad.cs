@@ -231,7 +231,7 @@ public partial class obj_item_implantpad : obj_item
         // register current implant
         saved_deathrattle_group.register(inserted_implant);
         user.balloon_alert(user, I18n.T(Tx.registered_to_new_group, saved_deathrattle_group.name));
-        inserted_case.name += Dm.text(" - []", saved_deathrattle_group.name);
+        inserted_case.name = I18n.Kept(Tx.text, inserted_case.name, saved_deathrattle_group.name);
         await update_static_data_for_all_viewers();
         return TRUE;
     }

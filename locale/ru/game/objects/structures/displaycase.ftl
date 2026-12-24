@@ -82,7 +82,11 @@ has-no-account-registered = У { CASE($a1, "gen") } нет зарегистри�
 # machine draft
 you-do-not-possess-the-funds-to = У вас нет средств на покупку этого.
 # machine draft
-you-purchase-for = Вы покупаете { CASE($a1, "acc") } за { $a2 } { $a3 }.
+you-purchase-for = Вы покупаете { CASE($a1, "acc") } за { $a2 } { $a2 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # machine draft
 sale-price-for-this-vend-a-tray = Цена продажи для этого торгового лотка
 # machine draft
@@ -112,7 +116,11 @@ account-owner-reset = владелец счёта сброшен
 # machine draft
 s-card-reader-fizzles-and-smokes = Кардридер { CASE($a1, "gen") } шипит и дымится.
 # machine draft
-is-for-sale-for = { CAPITALIZE(CASE($a1, "nom")) } продаётся за { $a2 } { $a3 }.
+is-for-sale-for = { CAPITALIZE(CASE($a1, "nom")) } продаётся за { $a2 } { $a2 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # machine draft
 is-sparking-and-the-hover-field-generato = { CAPITALIZE(CASE($a1, "nom")) } искрит, и генератор поля парения, похоже, перегружен. Используйте мультитул, чтобы починить его.
 # machine draft

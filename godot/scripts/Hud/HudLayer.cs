@@ -917,6 +917,26 @@ void fragment() {
         float nameRoom = _hands.HintName;
         if (_view.LabelPercent != 100 && scene.Hint.Width > 0f)
             nameRoom = FitHintLabels(scene, metrics, hintColumn, heldName);
+        // the name, cut to the width the layout left it; one that would be cut or left out goes on a line of its own over the strip
+        scene.HintName = nameRoom > 0f ? LiveHud.HintName(heldName, nameRoom, _measureVerb) : null;
+        scene.HintNameLine = default;
+        string wholeName = hint > 0f && !CursorMode ? LiveHud.HintName(heldName, float.PositiveInfinity, _measureVerb) : null;
+        if (scene.HintName != wholeName)
+        {
+            Font nameFont = MenuStyle.FontOf(FontRole.Hotbar);
+            int nameSize = UiTokens.HudHintFonts(scene.HintUnit, _view.LabelPercent).Verb;
+            float NameWidth(string text) => nameFont.GetStringSize(text, HorizontalAlignment.Left, -1, nameSize).X;
+            HandsLayout lined = LiveHud.WithNameLine(metrics, _hands, hintColumn, hint, NameWidth(wholeName), nameFont.GetHeight(nameSize));
+            if (lined.HintNameLine.Width > 0f)
+            {
+                _hands = lined;
+                (scene.Hint, scene.HintShare, scene.HintNameLine, scene.HintNameFont) = (lined.Hint, lined.HintShare, lined.HintNameLine, nameSize);
+                scene.HintFonts = UiTokens.HudHintFonts(scene.HintUnit * scene.HintShare, 100);
+                if (_view.LabelPercent != 100 && scene.Hint.Width > 0f)
+                    FitHintLabels(scene, metrics, hintColumn, null);
+                scene.HintName = LiveHud.HintName(heldName, lined.HintNameLine.Width - 2 * UiTokens.HintPad * scene.HintUnit, NameWidth);
+            }
+        }
         HudRect hintSquare = LiveHud.HintPictureSquare(scene.Hint, scene.HintUnit, scene.HintShare);
         Pictures(_hands.Hint.Width > 0f && !selfDrag ? active : null, hintSquare, scene.HintPictures);
         if (selfDrag && _hands.Hint.Width > 0f && !SelfDragPicture.IsNone && _textures.TryCompose(_replica, SelfDragPicture, 2, _lastNow, out ComposedAppearance own))
@@ -926,8 +946,6 @@ void fragment() {
             scene.HintPictures.Add(new LiveHudView.Picture(own.Texture, new Rect2(at.Left, at.Top, at.Width, at.Height)));
         }
         scene.HintShown = scene.HintPictures.Count > 0 || selfDrag && _hands.Hint.Width > 0f;
-        // package 3: the name, cut to the width the layout left it
-        scene.HintName = nameRoom > 0f ? LiveHud.HintName(heldName, nameRoom, _measureVerb) : null;
         _view.ShowHands();
     }
 

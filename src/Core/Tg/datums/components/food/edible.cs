@@ -276,7 +276,7 @@ public partial class datum_component_edible : datum_component
         if (Dm.truthy(foodtypes))
         {
             object types = bitfield_to_list(foodtypes, FOOD_FLAGS);
-            Dm.append(examine_list, span_notice(I18n.T(Tx.it_is, LOWER_TEXT(english_list(types as DmList)))));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.it_is, food_type_names(types as DmList))));
         }
 
         float quality = Dm.num(Waiting.NoSleep(get_perceived_food_quality(user as mob_living)));
@@ -465,6 +465,7 @@ public partial class datum_component_edible : datum_component
             if (Dm.truthy(IsFoodGone(owner, feeder)))
                 return dot.Value;
             object eatverb = pick(eatverbs);
+            string eats = Dm.text("[]s", eatverb); // a word of its own: another language does not add an "s"
 
             object message_to_nearby_audience = "";
             object message_to_consumer = "";
@@ -497,28 +498,28 @@ public partial class datum_component_edible : datum_component
             {
                 if (HAS_TRAIT(eater, TRAIT_VORACIOUS))
                 {
-                    message_to_nearby_audience = span_notice(I18n.T(Tx.s, eater, eatverb, parent));
+                    message_to_nearby_audience = span_notice(I18n.T(Tx.s, eater, eats, parent));
                     message_to_consumer = span_notice(I18n.T(Tx.you, eatverb, parent));
                 }
                 else
                 {
-                    message_to_nearby_audience = span_notice(I18n.T(Tx.unwillingly_s_a_bit_of, eater, eatverb, parent));
+                    message_to_nearby_audience = span_notice(I18n.T(Tx.unwillingly_s_a_bit_of, eater, eats, parent));
                     message_to_consumer = span_notice(I18n.T(Tx.you_unwillingly_a_bit_of, eatverb, parent));
                 }
             }
             else if (fullness > 150)
             {
-                message_to_nearby_audience = span_notice(I18n.T(Tx.s, eater, eatverb, parent));
+                message_to_nearby_audience = span_notice(I18n.T(Tx.s, eater, eats, parent));
                 message_to_consumer = span_notice(I18n.T(Tx.you, eatverb, parent));
             }
             else if (fullness > 50)
             {
-                message_to_nearby_audience = span_notice(I18n.T(Tx.hungrily_s, eater, eatverb, parent));
+                message_to_nearby_audience = span_notice(I18n.T(Tx.hungrily_s, eater, eats, parent));
                 message_to_consumer = span_notice(I18n.T(Tx.you_hungrily, eatverb, parent));
             }
             else
             {
-                message_to_nearby_audience = span_notice(I18n.T(Tx.hungrily_s_gobbling_it_down, eater, eatverb, parent));
+                message_to_nearby_audience = span_notice(I18n.T(Tx.hungrily_s_gobbling_it_down, eater, eats, parent));
                 message_to_consumer = span_notice(I18n.T(Tx.you_hungrily_gobbling_it_down, eatverb, parent));
             }
 

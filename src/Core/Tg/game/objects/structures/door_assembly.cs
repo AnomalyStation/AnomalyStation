@@ -440,17 +440,17 @@ public partial class obj_structure_door_assembly : obj_structure
     // tg: code/game/objects/structures/door_assembly.dm:394
     public override object update_name(float? updates = null)
     {
-        name = "";
+        string stage = "";
         if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_WIRES))
         {
             if (Dm.truthy(anchored))
-                name = I18n.T(Tx.secured);
+                stage = I18n.T(Tx.secured);
         }
         else if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS))
-            name = I18n.T(Tx.wired);
+            stage = I18n.T(Tx.wired);
         else if (Dm.eq(state, AIRLOCK_ASSEMBLY_NEEDS_SCREWDRIVER))
-            name = I18n.T(Tx.near_finished);
-        name += Dm.text("[][][] assembly", Dm.truthy(heat_proof_finished) ? "heat-proofed " : "", Dm.truthy(glass) ? "window " : "", base_name);
+            stage = I18n.T(Tx.near_finished);
+        name = I18n.Kept(Tx.assembly, stage, Dm.truthy(heat_proof_finished) ? I18n.T(Tx.heat_proofed) : "", Dm.truthy(glass) ? I18n.T(Tx.window) : "", base_name);
         return base.update_name(updates);
     }
 

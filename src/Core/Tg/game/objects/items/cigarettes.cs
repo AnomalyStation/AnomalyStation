@@ -980,7 +980,7 @@ public partial class obj_item_cigarette_pipe : obj_item_cigarette
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.truthy(packeditem) ? Dm.text("[]-packed []", packeditem, Dm.initial(this, (obj_item_cigarette_pipe p) => p.name)) : Dm.text("empty []", Dm.initial(this, (obj_item_cigarette_pipe p) => p.name));
+        name = Dm.truthy(packeditem) ? I18n.Kept(Tx.packed, packeditem, Dm.initial(this, (obj_item_cigarette_pipe p) => p.name)) : I18n.Kept(Tx.empty, Dm.initial(this, (obj_item_cigarette_pipe p) => p.name));
         return dot;
     }
 

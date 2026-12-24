@@ -40,10 +40,22 @@ medal-commendations = Награждение медалями:
 station-economic-summary = <div class='panel stationborder'><span class='header'>Экономическая сводка станции:</span><br>
 # BandaStation: code/__HELPERS/roundend.dm
 service-statistics = <span class='service'>Статистика обслуживания:</span><br>
-# BandaStation: code/__HELPERS/roundend.dm
-the-served-customer-and-made = { CAPITALIZE($a1) } обслужил { $a2 } гостей и заработал { $a3 }{ $a4 }.<br>
-# BandaStation: code/__HELPERS/roundend.dm
-in-total-they-earned = В общем заработав { $a1 }{ $a2 }{ $a3 }<br>
+# machine draft
+the-served-customer-and-made = { CAPITALIZE($a1) } обслужил { $a2 } { $a2 ->
+        [one] гостя
+        [few] гостей
+       *[many] гостей
+    } и заработал { $a3 } { $a3 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.<br>
+# machine draft
+in-total-they-earned = В общем заработано { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }{ $a3 }<br>
 # BandaStation: code/__HELPERS/roundend.dm
 service-did-not-earn-any = Обслуживание не заработало кредитов...
 # BandaStation: code/__HELPERS/roundend.dm
@@ -54,12 +66,20 @@ centcom-is-satisfied-with-services-job-t = Центральное командо
 centcom-is-incredibly-impressed-with-ser = <span class='reallybig greentext'>Центральное командование впечатлено проделанной работой отделом обслуживания! Вот это команда!</span><br>
 # BandaStation: code/__HELPERS/roundend.dm
 general-statistics = <b>Общая статистика:</b><br>
-# BandaStation: code/__HELPERS/roundend.dm
-there-were-collected-by-crew-this-shift = В эту смену экипаж собрал { $a1 }{ $a2 }.<br>
-# BandaStation: code/__HELPERS/roundend.dm
-an-average-of-were-collected = В среднем было собрано { $a1 }{ $a2 }.<br>
-# BandaStation: code/__HELPERS/roundend.dm
-the-most-affluent-crew-member-at-shift = Самым богатым членом экипажа в конце смены был <b>{ $a1 } с { $a2 }</b>{ $a3 }!</div>
+# machine draft
+there-were-collected-by-crew-this-shift = В эту смену экипаж собрал { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.<br>
+# machine draft
+an-average-of-were-collected = В среднем было собрано { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.<br>
+# machine draft
+the-most-affluent-crew-member-at-shift = Самым богатым членом экипажа в конце смены был <b>{ $a1 } с { $a2 } кр.</b>!</div>
 # BandaStation: code/__HELPERS/roundend.dm
 somehow-nobody-made-any-money-this-shift = Каким-то образом, никто не смог заработать кредитов за эту смену...</div>
 # BandaStation: code/__HELPERS/roundend.dm

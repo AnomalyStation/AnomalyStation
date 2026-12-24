@@ -29,7 +29,7 @@ public partial class obj_item_slimecross : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = effect + " " + colour + " extract";
+        name = I18n.Kept(Tx.extract, effect, colour);
         string itemcolor = COLOR_WHITE;
         switch (colour)
         {

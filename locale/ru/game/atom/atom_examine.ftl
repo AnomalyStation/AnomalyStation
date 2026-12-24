@@ -21,7 +21,7 @@ its-empty = Пусто.
 # machine draft
 you-cant-get-a-whiff-of-with = Вы не можете вдохнуть запах { CASE($a1, "gen") } с закрытым лицом.
 # machine draft
-you-catch-a-whiff-of-it-smells = До вас доносится запах { CASE($a1, "gen") }. Пахнет как { $a2 }.
+you-catch-a-whiff-of-it-smells = До вас доносится запах { CASE($a1, "gen") }. Пахнет как { CASE($a2, "nom") }.
 # machine draft
 abstract = абстрактный
 # machine draft

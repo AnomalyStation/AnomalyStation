@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fantasy_prefixes;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,9 +49,9 @@ public partial class datum_fantasy_affix_cosmetic_prefixes : datum_fantasy_affix
     public override async DmTask<object> apply(datum_component_fantasy comp = null, object newName = null)
     {
         if (Dm.gt(comp.quality, 0) || (Dm.eq(comp.quality, 0) && prob(50)))
-            return Dm.text("[] []", pick(goodPrefixes), newName);
+            return I18n.Kept(Tx.text, pick(goodPrefixes), newName);
         else
-            return Dm.text("[] []", pick(badPrefixes), newName);
+            return I18n.Kept(Tx.text, pick(badPrefixes), newName);
     }
 }
 
@@ -62,7 +63,7 @@ public partial class datum_fantasy_affix_tactical : datum_fantasy_affix
     {
         obj_item master = comp.parent as obj_item;
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_tactical)));
-        return Dm.text("tactical []", newName);
+        return I18n.Kept(Tx.tactical, newName);
     }
 }
 
@@ -74,7 +75,7 @@ public partial class datum_fantasy_affix_pyromantic : datum_fantasy_affix
     {
         obj_item master = comp.parent as obj_item;
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_igniter), Dm.clamp(comp.quality, 1, 10)));
-        return Dm.text("pyromantic []", newName);
+        return I18n.Kept(Tx.pyromantic, newName);
     }
 }
 
@@ -92,7 +93,7 @@ public partial class datum_fantasy_affix_vampiric : datum_fantasy_affix
     {
         obj_item master = comp.parent as obj_item;
         await master.AddElement(typeof(datum_element_lifesteal), comp.quality);
-        return Dm.text("vampiric []", newName);
+        return I18n.Kept(Tx.vampiric, newName);
     }
 
     // tg: code/datums/components/fantasy/prefixes.dm:77
@@ -111,7 +112,7 @@ public partial class datum_fantasy_affix_beautiful : datum_fantasy_affix
     {
         obj_item master = comp.parent as obj_item;
         await master.AddElement(typeof(datum_element_beauty), Dm.max(Dm.num(comp.quality), 1) * 250);
-        return Dm.text("[] []", pick("aesthetic", "beautiful", "gorgeous", "pretty"), newName);
+        return I18n.Kept(Tx.text, pick("aesthetic", "beautiful", "gorgeous", "pretty"), newName);
     }
 
     // tg: code/datums/components/fantasy/prefixes.dm:91
@@ -130,7 +131,7 @@ public partial class datum_fantasy_affix_ugly : datum_fantasy_affix
     {
         obj_item master = comp.parent as obj_item;
         await master.AddElement(typeof(datum_element_beauty), Dm.min(Dm.num(comp.quality), -1) * 250);
-        return Dm.text("[] []", pick("fugly", "ugly", "grotesque", "hideous"), newName);
+        return I18n.Kept(Tx.text, pick("fugly", "ugly", "grotesque", "hideous"), newName);
     }
 
     // tg: code/datums/components/fantasy/prefixes.dm:105
@@ -175,7 +176,7 @@ public partial class datum_fantasy_affix_venomous : datum_fantasy_affix
         object poisonname = names[picked_poison];
         await master.AddElement(typeof(datum_element_venomous), picked_poison, Dm.add(comp.quality, 1));
         //seriously don't @ me about the correct use of venom vs poison. shut up.
-        return Dm.text("[]-[] []", poisonname, pick("poisoned", "envenomed", "laced"), newName);
+        return I18n.Kept(Tx.text_2, poisonname, pick("poisoned", "envenomed", "laced"), newName);
     }
 
     // tg's remove names the element without its arguments, so it finds no bespoke element to detach and the venom stays on
@@ -206,7 +207,7 @@ public partial class datum_fantasy_affix_soul_stealer : datum_fantasy_affix
     {
         obj_item master = comp.parent as obj_item;
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_soul_stealer)));
-        return Dm.text("soul-[] []", pick("stealing", "hungering", "devouring"), newName);
+        return I18n.Kept(Tx.soul, pick("stealing", "hungering", "devouring"), newName);
     }
 }
 
@@ -218,7 +219,7 @@ public partial class datum_fantasy_affix_thunderfury : datum_fantasy_affix
     public override async DmTask<object> apply(datum_component_fantasy comp = null, object newName = null)
     {
         await comp.parent.AddElement(typeof(datum_element_chain_lightning_attack), get_damage(comp), get_range(comp), get_limit(comp));
-        return Dm.text("Thunderfury, Blessed []", newName);
+        return I18n.Kept(Tx.thunderfury_blessed, newName);
     }
 
     // tg: code/datums/components/fantasy/prefixes.dm:176

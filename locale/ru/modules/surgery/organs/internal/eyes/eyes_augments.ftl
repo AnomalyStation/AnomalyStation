@@ -9,7 +9,7 @@ high-luminosity-eyes-menu = Меню глаз высокой светимост�
 # machine draft
 your-eyes-sizzle-agonizingly-as-light-is = Ваши глаза мучительно шипят, когда на них падает свет!
 # machine draft
-eyes = { CAPITALIZE(WORD($a1)) } глаза { $a2 }
+eyes = { CAPITALIZE(WORD($a1)) } глаза { CASE($a2, "nom") }
 # machine draft
 your-eyes-they-burn-in-the-light = Ваши глаза! Их жжёт на свету!
 # machine draft

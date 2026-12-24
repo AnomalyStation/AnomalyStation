@@ -7,7 +7,7 @@ namespace Anomaly.Server.Replication;
 // Version 125 (docs/ai/specs/protocol.md section 129): the records behind the names that code made with values, for a session whose client shows
 // another language. A name still travels as English text with its entity, storage, hand or progress bar; its record goes beside it once, and again
 // when the name changes. Only names the client draws by themselves are told: a mob's (the tag over its head), an item's (the lists of what
-// lies near), and those of the own hands, storages and progress bars. The name of a pipe or an air alarm, most of the made names on a station, is only shown
+// lies near), and those of the own hands, storages, progress bars and action buttons. The name of a pipe or an air alarm, most of the made names on a station, is only shown
 // at the crosshair, and the answer to a hover brings its record. A name without values is found by its English text.
 
 public sealed partial class Replicator
@@ -49,6 +49,8 @@ public sealed partial class Replicator
                 TellName(human.get_item_for_held_index(1) as atom);
                 TellName(human.get_item_for_held_index(2) as atom);
             }
+            if (all || PendingActions != null) // a renamed button is a changed list of actions
+                foreach (ActionButtonState action in (_actionsSent ?? ActionsMessage.None).Buttons) TellName(owner, action.Button);
             if (all)
                 foreach (ImageShadow image in _imageShadow.Values) TellName(owner, image.Holder);
             else

@@ -5157,3 +5157,1733 @@ yellow-jumpsuit = желтый комбинезон
     .ins = желтым комбинезоном
     .pre = желтом комбинезоне
     .gender = male
+# machine draft
+n38-magazine-crate = ящик с магазинами .38
+    .gen = ящика с магазинами .38
+    .dat = ящику с магазинами .38
+    .acc = ящик с магазинами .38
+    .ins = ящиком с магазинами .38
+    .pre = ящике с магазинами .38
+    .gender = male
+# machine draft
+activate-in-hand = Активировать в руке
+# machine draft
+advanced-tend-wounds = Продвинутая обработка ран
+# machine draft
+advanced-tend-wounds-2 = Продвинутая обработка ран+
+# machine draft
+advanced-tend-wounds-3 = Продвинутая обработка ран++
+# machine draft
+aggression-suppression-programming-pacif = Программирование подавления агрессии (пацификация)
+# machine draft
+air-filtration-diagnostic-lung-surgery = Диагностика фильтрации воздуха (операция на лёгких)
+# machine draft
+anchor-point-reinforcement-ligament-rein = Укрепление точек крепления (усиление связок)
+# machine draft
+anchor-point-snaplocks-ligament-hooks = Защёлки точек крепления (крючки связок)
+# machine draft
+androtomy-dissection-and-autopsy = Андротомия (препарирование и вскрытие)
+# machine draft
+angelic-signal = Ангельский сигнал
+# machine draft
+antinoblium-supply = Подача антиноблия
+# machine draft
+arthroplasty-ligament-hooks = Артропластика (крючки связок)
+# machine draft
+arthrorrhaphy-ligament-reinforcement = Артрорафия (усиление связок)
+# machine draft
+asexual-pride = Асексуальный прайд
+# machine draft
+automate-mining = Автоматическая добыча
+# machine draft
+bz-supply = Подача BZ
+# machine draft
+balloon-sutra = Сутра воздушных шаров
+# machine draft
+battlebot-enthusiast = Фанат боевых роботов
+# machine draft
+berserk-signal = Сигнал берсерка
+# machine draft
+big-band-musical-instruments-collection = Набор музыкальных инструментов биг-бенда
+    .gen = набора музыкальных инструментов биг-бенда
+    .dat = набору музыкальных инструментов биг-бенда
+    .acc = набор музыкальных инструментов биг-бенда
+    .ins = набором музыкальных инструментов биг-бенда
+    .pre = наборе музыкальных инструментов биг-бенда
+    .gender = male
+# machine draft
+bionecroplasty-necrotic-revival = Бионекропластика (некротическое оживление)
+# machine draft
+bisexual-pride = Бисексуальный прайд
+# machine draft
+black-panther = Чёрная пантера
+# machine draft
+black-and-silver = Чёрный с серебром
+# machine draft
+blank-sign = Пустая табличка
+# machine draft
+bloodchilling-signal = Леденящий кровь сигнал
+# machine draft
+bloody-signal = Кровавый сигнал
+# machine draft
+blued-steel = Воронёная сталь
+# machine draft
+brain-defibrillation-revival = Дефибрилляция мозга (оживление)
+# machine draft
+breed = Размножаться
+# machine draft
+bronchial-dilatation-asthmatic-bypass = Дилатация бронхов (обход астмы)
+# machine draft
+carbon-dioxide-supply = Подача углекислого газа
+# machine draft
+clockwork-signal = Часовой сигнал
+# machine draft
+close-open-uis = Закрыть открытые окна
+# machine draft
+command-blue = Командный синий
+# machine draft
+corectomy-extract-core = Коректомия (извлечение ядра)
+# machine draft
+coronary-artery-bypass-graft-heart-surge = Коронарное шунтирование (операция на сердце)
+# machine draft
+corporate-logo-nanotrasen = Корпоративный логотип — Nanotrasen
+# machine draft
+custom-emote-me = Своя эмоция (/Me)
+# machine draft
+cyan = Голубой
+# machine draft
+cyborg-circuitry = Схемы киборга
+# machine draft
+dagger-and-blaster = Кинжал и бластер
+# machine draft
+dark-blue = Тёмно-синий
+# machine draft
+dark-red-finish = Тёмно-красная отделка
+# machine draft
+dauntless-disposaler = Бесстрашный утилизатор
+# machine draft
+debridement = Хирургическая обработка раны
+# machine draft
+department-bar = Отдел — Бар
+# machine draft
+department-botany-flower = Отдел — Ботаника (цветок)
+# machine draft
+department-botany-tray = Отдел — Ботаника (лоток)
+# machine draft
+department-botany-tray-alt = Отдел — Ботаника (лоток), вариант
+# machine draft
+department-botany-watering-can = Отдел — Ботаника (лейка)
+# machine draft
+department-cargo = Отдел — Снабжение
+# machine draft
+department-cargo-exodrone = Отдел — Снабжение: экзодрон
+# machine draft
+department-chapel = Отдел — Церковь
+# machine draft
+department-chapel-alt = Отдел — Церковь, вариант
+# machine draft
+department-engineering = Отдел — Инженерный
+# machine draft
+department-engineering-atmospherics = Отдел — Инженерный: атмосферика
+# machine draft
+department-janitor = Отдел — Уборщик
+# machine draft
+department-janitor-alt = Отдел — Уборщик, вариант
+# machine draft
+department-legal = Отдел — Юридический
+# machine draft
+department-medbay = Отдел — Медотсек
+# machine draft
+department-medbay-alt = Отдел — Медотсек, вариант
+# machine draft
+department-medbay-chemistry = Отдел — Медотсек: химия
+# machine draft
+department-medbay-chemistry-alt = Отдел — Медотсек: химия, вариант
+# machine draft
+department-medbay-exam-room = Отдел — Медотсек: смотровая
+# machine draft
+department-medbay-morgue = Отдел — Медотсек: морг
+# machine draft
+department-medbay-pharmacy = Отдел — Медотсек: аптека
+# machine draft
+department-medbay-psychology = Отдел — Медотсек: психология
+# machine draft
+department-medbay-virology = Отдел — Медотсек: вирусология
+# machine draft
+department-restaurant = Отдел — Ресторан
+# machine draft
+department-science = Отдел — Научный
+# machine draft
+department-science-alt = Отдел — Научный, вариант
+# machine draft
+department-science-genetics = Отдел — Научный: генетика
+# machine draft
+department-science-r-d-server = Отдел — Научный: сервер РнД
+# machine draft
+department-science-xenobiology = Отдел — Научный: ксенобиология
+# machine draft
+department-science-xenobiology-alt = Отдел — Научный: ксенобиология, вариант
+# machine draft
+department-security = Отдел — Служба безопасности
+# machine draft
+detach-wooden-limb-amputation = Отсоединение деревянной конечности (ампутация)
+# machine draft
+detectives-taste = Вкус детектива
+# machine draft
+disarticulation-amputation = Дезартикуляция (ампутация)
+# machine draft
+dissassembly-amputation = Разборка (ампутация)
+# machine draft
+distribution-loop = Распределительный контур
+# machine draft
+draw-rune = Нарисовать руну
+# machine draft
+drunken-unarmed-proficiency = Мастерство пьяного рукопашного боя
+# machine draft
+erroererrororoeroeorroer = ОШИБОШИБОКАОШИБОКА
+# machine draft
+echoing-signal = Отдающийся эхом сигнал
+# machine draft
+encephalofractoplasty-cortex-folding = Энцефалофрактопластика (складывание коры)
+# machine draft
+encephalopremoplasty-cortex-imprinting = Энцефалопремопластика (импринтинг коры)
+# machine draft
+engine-diagnostic-heart-surgery = Диагностика двигателя (операция на сердце)
+# machine draft
+engineering-circuitry = Инженерные схемы
+# machine draft
+enhanced-pointing = Улучшенное указывание
+# machine draft
+enter-beehive = Войти в улей
+# machine draft
+entrails-reader = Читающий по внутренностям
+# machine draft
+exit-beehive = Выйти из улья
+# machine draft
+experimental-androtomy-experimental-diss = Экспериментальная андротомия (экспериментальное препарирование и вскрытие)
+# machine draft
+faded-grey = Блёклый серый
+# machine draft
+fetch = Апорт
+# machine draft
+fiery-signal = Огненный сигнал
+# machine draft
+fishermans-discernment = Рыбацкая проницательность
+# machine draft
+fitz-special = Фитц Спешиал
+# machine draft
+flop = Шлёпнуться
+# machine draft
+flushed = Покраснение
+# machine draft
+freon-supply = Подача фреона
+# machine draft
+gastrectomy-stomach-surgery = Гастрэктомия (операция на желудке)
+# machine draft
+gastric-lavage-stomach-pump = Промывание желудка (желудочный зонд)
+# machine draft
+gay-pride = Гей-прайд
+# machine draft
+generic-medical = Общемедицинский
+# machine draft
+generic-medical-alt = Общемедицинский, вариант
+# machine draft
+glaive = Глефа
+# machine draft
+gold-trim = Золотая кайма
+# machine draft
+golden = Золотой
+# machine draft
+good-boy = Хороший мальчик
+# machine draft
+grey = Серый
+# machine draft
+halon-supply = Подача галона
+# machine draft
+healium-supply = Подача хилиума
+# machine draft
+hedgetrimming = Стрижка живой изгороди
+# machine draft
+helium-supply = Подача гелия
+# machine draft
+hemodialysis-blood-filtration = Гемодиализ (фильтрация крови)
+# machine draft
+hepatectomy-liver-surgery = Гепатэктомия (операция на печени)
+# machine draft
+hold-throw-mode = Удерживать режим броска
+# machine draft
+hold-to-toggle-move-intent = Удерживать для смены режима передвижения
+# machine draft
+hydraulics-purge-blood-filtration = Продувка гидравлики (фильтрация крови)
+# machine draft
+hydraulics-redundancy-subroutine-muscled = Подпрограмма резервирования гидравлики (мышечные вены)
+# machine draft
+hydraulics-routing-optimization-threaded = Оптимизация маршрутов гидравлики (армированные вены)
+# machine draft
+hydrogen-supply = Подача водорода
+# machine draft
+hypernoblium-supply = Подача гиперноблия
+# machine draft
+ic-radio = Радио от персонажа (;)
+# machine draft
+ic-say = Речь персонажа
+# machine draft
+id-appraisal = Оценка ID-карт
+# machine draft
+impurity-management-system-diagnostic-li = Диагностика системы контроля примесей (операция на печени)
+# machine draft
+incinerator-chamber = Камера сжигания
+# machine draft
+information-tram-statistics = Информация — Статистика трамвая
+# machine draft
+intersex-pride = Интерсекс-прайд
+# machine draft
+joy = Радость
+# machine draft
+l-4-biohazard-beacon = Маяк биоугрозы L-4
+# machine draft
+launch-solarbeam = Запустить солнечный луч
+# machine draft
+lesbian-pride = Лесбийский прайд
+# machine draft
+light-blue = Светло-синий
+# machine draft
+lightbulb-removing = Извлечение лампочек
+# machine draft
+lipoplasty-excise-fat = Липопластика (удаление жира)
+# machine draft
+lobectomy-lung-surgery = Лобэктомия (операция на лёгких)
+# machine draft
+lobotomy-lobotomy = Лоботомия (лоботомия)
+# machine draft
+location-ai-satellite = Локация — Спутник ИИ
+# machine draft
+location-ai-upload = Локация — Загрузка ИИ
+# machine draft
+location-courtroom = Локация — Зал суда
+# machine draft
+location-drop-pods = Локация — Десантные капсулы
+# machine draft
+location-escape-pods = Локация — Спасательные капсулы
+# machine draft
+location-evacuation = Локация — Эвакуация
+# machine draft
+location-maintenance = Локация — Технические туннели
+# machine draft
+location-maintenance-alt = Локация — Технические туннели, вариант
+# machine draft
+location-radstorm-shelter = Локация — Убежище от радиационной бури
+# machine draft
+location-restroom = Локация — Туалет
+# machine draft
+location-telecommunications = Локация — Телекоммуникации
+# machine draft
+location-telecommunications-alt = Локация — Телекоммуникации, вариант
+# machine draft
+location-vault = Локация — Хранилище
+# machine draft
+loose = Свободный
+# machine draft
+maple = Клён
+# machine draft
+memory-of-a-musical = Память о мюзикле
+# machine draft
+mental-flavour-calculus = Мысленное исчисление вкуса
+# machine draft
+miasma-supply = Подача миазмов
+# machine draft
+minebot-ability = Способность минебота
+# machine draft
+minimal-hud = Минимальный интерфейс
+# machine draft
+mix-chamber = Камера смешивания
+# machine draft
+mixed-air-supply = Подача воздушной смеси
+# machine draft
+move-downwards = Двигаться вниз
+# machine draft
+move-upwards = Двигаться вверх
+# machine draft
+myovasculoplasty-muscled-veins = Миоваскулопластика (мышечные вены)
+# machine draft
+neural-brainwashing-brainwash = Нейронное промывание мозгов (промывка мозгов)
+# machine draft
+neural-reprogramming-brainwash = Нейронное перепрограммирование (промывка мозгов)
+# machine draft
+neurosurgery-brain-surgery = Нейрохирургия (операция на мозге)
+# machine draft
+nitrium-supply = Подача нитрия
+# machine draft
+nitrogen-supply = Подача азота
+# machine draft
+nitrous-oxide-supply = Подача закиси азота
+# machine draft
+non-binary-pride = Небинарный прайд
+# machine draft
+nuclear-disk-verification = Проверка ядерного диска
+# machine draft
+nutrient-processing-system-diagnostic-st = Диагностика системы переработки питательных веществ (операция на желудке)
+# machine draft
+nutrient-processor-purge-stomach-pump = Продувка переработчика питательных веществ (желудочный зонд)
+# machine draft
+nutrient-reserve-expulsion-excise-fat = Сброс запаса питательных веществ (удаление жира)
+# machine draft
+oak = Дуб
+# machine draft
+ototomy-ear-surgery = Ототомия (операция на ушах)
+# machine draft
+out-of-character-say-ooc = Сказать вне персонажа (OOC)
+# machine draft
+oxygen-supply = Подача кислорода
+# machine draft
+pansexual-pride = Пансексуальный прайд
+# machine draft
+paperwork-implant-crate = Ящик с имплантами для бумажной работы
+    .gen = ящика с имплантами для бумажной работы
+    .dat = ящику с имплантами для бумажной работы
+    .acc = ящик с имплантами для бумажной работы
+    .ins = ящиком с имплантами для бумажной работы
+    .pre = ящике с имплантами для бумажной работы
+    .gender = male
+# machine draft
+paxopsy-pacification = Паксопсия (пацификация)
+# machine draft
+pensive = Задумчивость
+# machine draft
+plasma-supply = Подача плазмы
+# machine draft
+play-dead = Притвориться мёртвым
+# machine draft
+pleading = Мольба
+# machine draft
+pluoxium-supply = Подача плюоксиума
+# machine draft
+poison-bubble = Ядовитый пузырь
+# machine draft
+police-positive-special = Полис Позитив Спешиал
+# machine draft
+protect-owner = Защищать хозяина
+# machine draft
+proto-nitrate-supply = Подача прото-нитрата
+# machine draft
+pteroplasty-wing-repair = Птеропластика (восстановление крыльев)
+# machine draft
+purple = Фиолетовый
+# machine draft
+quick-equip-bag = Быстро надеть сумку
+# machine draft
+quick-equip-belt = Быстро надеть пояс
+# machine draft
+quick-equip-left-pocket = Быстро положить в левый карман
+# machine draft
+quick-equip-right-pocket = Быстро положить в правый карман
+# machine draft
+quick-equip-suit-storage-slot = Быстро положить в хранилище костюма
+# machine draft
+rainbow-pride = Радужный прайд
+# machine draft
+rapid-seeds = Быстрые семена
+# machine draft
+resonant-signal = Резонирующий сигнал
+# machine draft
+rosewood = Палисандр
+# machine draft
+sabrage-proficiency = Мастерство сабража
+# machine draft
+save-screenshot-as = Сохранить снимок экрана как
+# machine draft
+self-surgery = Самостоятельная хирургия
+# machine draft
+skull = Череп
+# machine draft
+sleeper-agent-implantation-brainwash = Внедрение спящего агента (промывка мозгов)
+# machine draft
+sleeper-agent-programming-brainwash = Программирование спящего агента (промывка мозгов)
+# machine draft
+spinesthetics = Спинэстетика
+# machine draft
+spit = Плюнуть
+# machine draft
+stainless-steel = Нержавеющая сталь
+# machine draft
+standard-finish = Стандартная отделка
+# machine draft
+summon-toads = Призвать жаб
+# machine draft
+supermatter-cognition-theory = Теория познания суперматерии
+# machine draft
+swirl = Завиток
+# machine draft
+symneurodesis-spliced-nerves = Симнейродез (сращённые нервы)
+# machine draft
+symvasculodesis-vein-threading = Симваскулодез (армирование вен)
+# machine draft
+system-automatic-reset-subroutine-splice = Подпрограмма автоматического сброса системы (сращённые нервы)
+# machine draft
+system-failure-analysis-dissection-and-a = Анализ отказов системы (препарирование и вскрытие)
+# machine draft
+system-shock-dampening-grounded-nerves = Гашение системных потрясений (заземлённые нервы)
+# machine draft
+taunt-2-dodge = Дразнилка 2: уклонение
+# machine draft
+tend-wounds = Обработка ран+
+# machine draft
+tend-wounds-2 = Обработка ран++
+# machine draft
+the-peacemaker = Миротворец
+# machine draft
+toggle-throw-mode = Переключить режим броска
+# machine draft
+transgender-pride = Трансгендерный прайд
+# machine draft
+trick-sequence = Последовательность трюков
+# machine draft
+tritium-supply = Подача трития
+# machine draft
+true-strength = Истинная сила
+# machine draft
+underwater-basketweaving = Подводное плетение корзин
+# machine draft
+use-ability = Использовать способность
+# machine draft
+useless-adapter = Бесполезный переходник
+    .gen = бесполезного переходника
+    .dat = бесполезному переходнику
+    .acc = бесполезный переходник
+    .ins = бесполезным переходником
+    .pre = бесполезном переходнике
+    .gender = male
+# machine draft
+view-pet-commands = Команды питомца
+# machine draft
+viroplasty-viral-bonding = Виропластика (вирусное связывание)
+# machine draft
+vitrectomy-eye-surgery = Витрэктомия (операция на глазах)
+# machine draft
+voice-of-the-voiceless = Голос безголосых
+# machine draft
+warning-biohazard = Осторожно — Биоугроза
+# machine draft
+warning-blast-doors = Осторожно — Гермозатворы
+# machine draft
+warning-contaminated-air = Осторожно — Заражённый воздух
+# machine draft
+warning-disposals-leads-to-morgue = Осторожно — Мусоропровод: ведёт в морг
+# machine draft
+warning-disposals-leads-to-space = Осторожно — Мусоропровод: ведёт в космос
+# machine draft
+warning-docking-area = Осторожно — Зона стыковки
+# machine draft
+warning-engineering-safety-protocols = Осторожно — Правила инженерной безопасности
+# machine draft
+warning-explosives = Осторожно — Взрывчатка
+# machine draft
+warning-explosives-alt = Осторожно — Взрывчатка, вариант
+# machine draft
+warning-external-airlock = Осторожно — Внешний шлюз
+# machine draft
+warning-fire-hazard = Осторожно — Пожароопасно
+# machine draft
+warning-firing-range = Осторожно — Стрельбище
+# machine draft
+warning-hard-vacuum = Осторожно — Глубокий вакуум
+# machine draft
+warning-hazardous-chemicals-sign = Осторожно — Знак «Опасные химикаты»
+# machine draft
+warning-high-voltage = Осторожно — Высокое напряжение
+# machine draft
+warning-no-smoking = Осторожно — Не курить
+# machine draft
+warning-no-smoking-alt = Осторожно — Не курить, вариант
+# machine draft
+warning-radiation = Осторожно — Радиация
+# machine draft
+warning-radioactive-area = Осторожно — Радиоактивная зона
+# machine draft
+warning-secure-area = Осторожно — Охраняемая зона
+# machine draft
+warning-temp-cold = Осторожно — Температура: холод
+# machine draft
+warning-temp-hot = Осторожно — Температура: жар
+# machine draft
+warning-testing-area = Осторожно — Испытательный полигон
+# machine draft
+warning-xenos = Осторожно — Ксеноморфы
+# machine draft
+warning-yes-smoking = Осторожно — Курить можно
+# machine draft
+waste-loop = Контур отходов
+# machine draft
+water-vapor-supply = Подача водяного пара
+# machine draft
+wetware-os-destructive-defragmentation-l = Деструктивная дефрагментация ОС мозга (лоботомия)
+# machine draft
+wetware-os-diagnostics-brain-surgery = Диагностика ОС мозга (операция на мозге)
+# machine draft
+wetware-os-labyrinthian-programming-cort = Лабиринтное программирование ОС мозга (складывание коры)
+# machine draft
+wetware-os-ver-2-0-cortex-imprinting = ОС мозга версии 2.0 (импринтинг коры)
+# machine draft
+white = Белый
+# machine draft
+wine-tasting = Дегустация вин
+# machine draft
+xanthoneuroplasty-grounded-nerves = Ксантонейропластика (заземлённые нервы)
+# machine draft
+xenobiology-guide = Руководство по ксенобиологии
+# machine draft
+yellow = Жёлтый
+# machine draft
+zauker-supply = Подача заукера
+# machine draft
+zealous-signal = Рьяный сигнал
+# machine draft
+amphibian-crate = ящик с амфибиями
+    .gen = ящика с амфибиями
+    .dat = ящику с амфибиями
+    .acc = ящик с амфибиями
+    .ins = ящиком с амфибиями
+    .pre = ящике с амфибиями
+    .gender = male
+# machine draft
+antinoblium = антиноблий
+    .gen = антиноблия
+    .dat = антиноблию
+    .acc = антиноблий
+    .ins = антиноблием
+    .pre = антиноблии
+    .gender = male
+# machine draft
+aquarium-fish-crate = ящик с аквариумными рыбками
+    .gen = ящика с аквариумными рыбками
+    .dat = ящику с аквариумными рыбками
+    .acc = ящик с аквариумными рыбками
+    .ins = ящиком с аквариумными рыбками
+    .pre = ящике с аквариумными рыбками
+    .gender = male
+# machine draft
+art-supply-crate = ящик с художественными принадлежностями
+    .gen = ящика с художественными принадлежностями
+    .dat = ящику с художественными принадлежностями
+    .acc = ящик с художественными принадлежностями
+    .ins = ящиком с художественными принадлежностями
+    .pre = ящике с художественными принадлежностями
+    .gender = male
+# machine draft
+autopsy-kit-crate = ящик с набором для вскрытия
+    .gen = ящика с набором для вскрытия
+    .dat = ящику с набором для вскрытия
+    .acc = ящик с набором для вскрытия
+    .ins = ящиком с набором для вскрытия
+    .pre = ящике с набором для вскрытия
+    .gender = male
+# machine draft
+bamboo-cuttings-crate = ящик с черенками бамбука
+    .gen = ящика с черенками бамбука
+    .dat = ящику с черенками бамбука
+    .acc = ящик с черенками бамбука
+    .ins = ящиком с черенками бамбука
+    .pre = ящике с черенками бамбука
+    .gender = male
+# machine draft
+bananium-sheet-crate = ящик с листами бананиума
+    .gen = ящика с листами бананиума
+    .dat = ящику с листами бананиума
+    .acc = ящик с листами бананиума
+    .ins = ящиком с листами бананиума
+    .pre = ящике с листами бананиума
+    .gender = male
+# machine draft
+bar-sign-crate = ящик с барной вывеской
+    .gen = ящика с барной вывеской
+    .dat = ящику с барной вывеской
+    .acc = ящик с барной вывеской
+    .ins = ящиком с барной вывеской
+    .pre = ящике с барной вывеской
+    .gender = male
+# machine draft
+bartending-supply-crate = ящик с барменскими принадлежностями
+    .gen = ящика с барменскими принадлежностями
+    .dat = ящику с барменскими принадлежностями
+    .acc = ящик с барменскими принадлежностями
+    .ins = ящиком с барменскими принадлежностями
+    .pre = ящике с барменскими принадлежностями
+    .gender = male
+# machine draft
+basic-id-card-crate = ящик с базовыми ID-картами
+    .gen = ящика с базовыми ID-картами
+    .dat = ящику с базовыми ID-картами
+    .acc = ящик с базовыми ID-картами
+    .ins = ящиком с базовыми ID-картами
+    .pre = ящике с базовыми ID-картами
+    .gender = male
+# machine draft
+battle-rifle-crate = ящик с боевой винтовкой
+    .gen = ящика с боевой винтовкой
+    .dat = ящику с боевой винтовкой
+    .acc = ящик с боевой винтовкой
+    .ins = ящиком с боевой винтовкой
+    .pre = ящике с боевой винтовкой
+    .gender = male
+# machine draft
+beekeeper-suits = костюмы пчеловода
+    .gen = костюмов пчеловода
+    .dat = костюмам пчеловода
+    .acc = костюмы пчеловода
+    .ins = костюмами пчеловода
+    .pre = костюмах пчеловода
+    .gender = plural
+# machine draft
+beer-keg-crate = ящик с пивным кегом
+    .gen = ящика с пивным кегом
+    .dat = ящику с пивным кегом
+    .acc = ящик с пивным кегом
+    .ins = ящиком с пивным кегом
+    .pre = ящике с пивным кегом
+    .gender = male
+# machine draft
+bicycle-crate = ящик с велосипедом
+    .gen = ящика с велосипедом
+    .dat = ящику с велосипедом
+    .acc = ящик с велосипедом
+    .ins = ящиком с велосипедом
+    .pre = ящике с велосипедом
+    .gender = male
+# machine draft
+biker-kit = набор байкера
+    .gen = набора байкера
+    .dat = набору байкера
+    .acc = набор байкера
+    .ins = набором байкера
+    .pre = наборе байкера
+    .gender = male
+# machine draft
+bio-suit-crate = ящик с биозащитными костюмами
+    .gen = ящика с биозащитными костюмами
+    .dat = ящику с биозащитными костюмами
+    .acc = ящик с биозащитными костюмами
+    .ins = ящиком с биозащитными костюмами
+    .pre = ящике с биозащитными костюмами
+    .gender = male
+# machine draft
+bitrunning-delivery-crate = ящик с доставкой битраннинга
+    .gen = ящика с доставкой битраннинга
+    .dat = ящику с доставкой битраннинга
+    .acc = ящик с доставкой битраннинга
+    .ins = ящиком с доставкой битраннинга
+    .pre = ящике с доставкой битраннинга
+    .gender = male
+# machine draft
+bluespace-artillery-parts-crate = ящик с деталями блюспейс-артиллерии
+    .gen = ящика с деталями блюспейс-артиллерии
+    .dat = ящику с деталями блюспейс-артиллерии
+    .acc = ящик с деталями блюспейс-артиллерии
+    .ins = ящиком с деталями блюспейс-артиллерии
+    .pre = ящике с деталями блюспейс-артиллерии
+    .gender = male
+# machine draft
+body-freezer = морозильник для тел
+    .gen = морозильника для тел
+    .dat = морозильнику для тел
+    .acc = морозильник для тел
+    .ins = морозильником для тел
+    .pre = морозильнике для тел
+    .gender = male
+# machine draft
+bomb-suit-crate = ящик с сапёрным костюмом
+    .gen = ящика с сапёрным костюмом
+    .dat = ящику с сапёрным костюмом
+    .acc = ящик с сапёрным костюмом
+    .ins = ящиком с сапёрным костюмом
+    .pre = ящике с сапёрным костюмом
+    .gender = male
+# machine draft
+boombox-crate = ящик с бумбоксом
+    .gen = ящика с бумбоксом
+    .dat = ящику с бумбоксом
+    .acc = ящик с бумбоксом
+    .ins = ящиком с бумбоксом
+    .pre = ящике с бумбоксом
+    .gender = male
+# machine draft
+booster-pack-pack = набор бустер-паков
+    .gen = набора бустер-паков
+    .dat = набору бустер-паков
+    .acc = набор бустер-паков
+    .ins = набором бустер-паков
+    .pre = наборе бустер-паков
+    .gender = male
+# machine draft
+bowmaking-starter-kit-crate = ящик с набором начинающего лучного мастера
+    .gen = ящика с набором начинающего лучного мастера
+    .dat = ящику с набором начинающего лучного мастера
+    .acc = ящик с набором начинающего лучного мастера
+    .ins = ящиком с набором начинающего лучного мастера
+    .pre = ящике с набором начинающего лучного мастера
+    .gender = male
+# machine draft
+cacti = кактусы
+    .gen = кактусов
+    .dat = кактусам
+    .acc = кактусы
+    .ins = кактусами
+    .pre = кактусах
+    .gender = plural
+# machine draft
+cardboard-sheets-crate = ящик с картонными листами
+    .gen = ящика с картонными листами
+    .dat = ящику с картонными листами
+    .acc = ящик с картонными листами
+    .ins = ящиком с картонными листами
+    .pre = ящике с картонными листами
+    .gender = male
+# machine draft
+cargo-department-supply-crate = ящик с припасами отдела снабжения
+    .gen = ящика с припасами отдела снабжения
+    .dat = ящику с припасами отдела снабжения
+    .acc = ящик с припасами отдела снабжения
+    .ins = ящиком с припасами отдела снабжения
+    .pre = ящике с припасами отдела снабжения
+    .gender = male
+# machine draft
+chemical-crate = ящик с химикатами
+    .gen = ящика с химикатами
+    .dat = ящику с химикатами
+    .acc = ящик с химикатами
+    .ins = ящиком с химикатами
+    .pre = ящике с химикатами
+    .gender = male
+# machine draft
+chemical-implant-crate = ящик с химическими имплантами
+    .gen = ящика с химическими имплантами
+    .dat = ящику с химическими имплантами
+    .acc = ящик с химическими имплантами
+    .ins = ящиком с химическими имплантами
+    .pre = ящике с химическими имплантами
+    .gender = male
+# machine draft
+co2 = углекислый газ
+    .gen = углекислого газа
+    .dat = углекислому газу
+    .acc = углекислый газ
+    .ins = углекислым газом
+    .pre = углекислом газе
+    .gender = male
+# machine draft
+coffeemaker-crate = ящик с кофеваркой
+    .gen = ящика с кофеваркой
+    .dat = ящику с кофеваркой
+    .acc = ящик с кофеваркой
+    .ins = ящиком с кофеваркой
+    .pre = ящике с кофеваркой
+    .gender = male
+# machine draft
+computer-supply-crate = ящик с компьютерными принадлежностями
+    .gen = ящика с компьютерными принадлежностями
+    .dat = ящику с компьютерными принадлежностями
+    .acc = ящик с компьютерными принадлежностями
+    .ins = ящиком с компьютерными принадлежностями
+    .pre = ящике с компьютерными принадлежностями
+    .gender = male
+# machine draft
+concrete-mix-crate = ящик с бетонной смесью
+    .gen = ящика с бетонной смесью
+    .dat = ящику с бетонной смесью
+    .acc = ящик с бетонной смесью
+    .ins = ящиком с бетонной смесью
+    .pre = ящике с бетонной смесью
+    .gender = male
+# machine draft
+cooking-oil-crate = ящик с растительным маслом
+    .gen = ящика с растительным маслом
+    .dat = ящику с растительным маслом
+    .acc = ящик с растительным маслом
+    .ins = ящиком с растительным маслом
+    .pre = ящике с растительным маслом
+    .gender = male
+# machine draft
+cytopro-supply-crate = ящик с припасами для цитопрототипирования
+    .gen = ящика с припасами для цитопрототипирования
+    .dat = ящику с припасами для цитопрототипирования
+    .acc = ящик с припасами для цитопрототипирования
+    .ins = ящиком с припасами для цитопрототипирования
+    .pre = ящике с припасами для цитопрототипирования
+    .gender = male
+# machine draft
+deadsay = чат мёртвых
+# machine draft
+distro = распределительная сеть
+# machine draft
+dna-samplers-crate = ящик с пробоотборниками ДНК
+    .gen = ящика с пробоотборниками ДНК
+    .dat = ящику с пробоотборниками ДНК
+    .acc = ящик с пробоотборниками ДНК
+    .ins = ящиком с пробоотборниками ДНК
+    .pre = ящике с пробоотборниками ДНК
+    .gender = male
+# machine draft
+dna-vault-parts-crate = ящик с деталями хранилища ДНК
+    .gen = ящика с деталями хранилища ДНК
+    .dat = ящику с деталями хранилища ДНК
+    .acc = ящик с деталями хранилища ДНК
+    .ins = ящиком с деталями хранилища ДНК
+    .pre = ящике с деталями хранилища ДНК
+    .gender = male
+# machine draft
+donk-pocket-crate = ящик с донк-покетами
+    .gen = ящика с донк-покетами
+    .dat = ящику с донк-покетами
+    .acc = ящик с донк-покетами
+    .ins = ящиком с донк-покетами
+    .pre = ящике с донк-покетами
+    .gender = male
+# machine draft
+dreadnog-crate = ящик с дредногом
+    .gen = ящика с дредногом
+    .dat = ящику с дредногом
+    .acc = ящик с дредногом
+    .ins = ящиком с дредногом
+    .pre = ящике с дредногом
+    .gender = male
+# machine draft
+emergency-crate = аварийный ящик
+    .gen = аварийного ящика
+    .dat = аварийному ящику
+    .acc = аварийный ящик
+    .ins = аварийным ящиком
+    .pre = аварийном ящике
+    .gender = male
+# machine draft
+empty-license-plate-crate = ящик с пустыми номерными знаками
+    .gen = ящика с пустыми номерными знаками
+    .dat = ящику с пустыми номерными знаками
+    .acc = ящик с пустыми номерными знаками
+    .ins = ящиком с пустыми номерными знаками
+    .pre = ящике с пустыми номерными знаками
+    .gender = male
+# machine draft
+energy-gun-crate = ящик с энергетическим оружием
+    .gen = ящика с энергетическим оружием
+    .dat = ящику с энергетическим оружием
+    .acc = ящик с энергетическим оружием
+    .ins = ящиком с энергетическим оружием
+    .pre = ящике с энергетическим оружием
+    .gender = male
+# machine draft
+engineering-department-wardrobe-supply-c = ящик с гардеробом инженерного отдела
+    .gen = ящика с гардеробом инженерного отдела
+    .dat = ящику с гардеробом инженерного отдела
+    .acc = ящик с гардеробом инженерного отдела
+    .ins = ящиком с гардеробом инженерного отдела
+    .pre = ящике с гардеробом инженерного отдела
+    .gender = male
+# machine draft
+engineering-supply-crate = ящик с инженерными припасами
+    .gen = ящика с инженерными припасами
+    .dat = ящику с инженерными припасами
+    .acc = ящик с инженерными припасами
+    .ins = ящиком с инженерными припасами
+    .pre = ящике с инженерными припасами
+    .gender = male
+# machine draft
+entomology-samples-crate = ящик с энтомологическими образцами
+    .gen = ящика с энтомологическими образцами
+    .dat = ящику с энтомологическими образцами
+    .acc = ящик с энтомологическими образцами
+    .ins = ящиком с энтомологическими образцами
+    .pre = ящике с энтомологическими образцами
+    .gender = male
+# machine draft
+exile-implant-crate = ящик с имплантами изгнания
+    .gen = ящика с имплантами изгнания
+    .dat = ящику с имплантами изгнания
+    .acc = ящик с имплантами изгнания
+    .ins = ящиком с имплантами изгнания
+    .pre = ящике с имплантами изгнания
+    .gender = male
+# machine draft
+exodrone-crate = ящик с экзодроном
+    .gen = ящика с экзодроном
+    .dat = ящику с экзодроном
+    .acc = ящик с экзодроном
+    .ins = ящиком с экзодроном
+    .pre = ящике с экзодроном
+    .gender = male
+# machine draft
+exodrone-fuel-crate = ящик с топливом для экзодронов
+    .gen = ящика с топливом для экзодронов
+    .dat = ящику с топливом для экзодронов
+    .acc = ящик с топливом для экзодронов
+    .ins = ящиком с топливом для экзодронов
+    .pre = ящике с топливом для экзодронов
+    .gender = male
+# machine draft
+explorer-corps-alternate = корпус исследователей — вариант
+# machine draft
+fire-blossom-stems = стебли огненного цветка
+    .gen = стеблей огненного цветка
+    .dat = стеблям огненного цветка
+    .acc = стебли огненного цветка
+    .ins = стеблями огненного цветка
+    .pre = стеблях огненного цветка
+    .gender = plural
+# machine draft
+fire-blossom-vines = лозы огненного цветка
+    .gen = лоз огненного цветка
+    .dat = лозам огненного цветка
+    .acc = лозы огненного цветка
+    .ins = лозами огненного цветка
+    .pre = лозах огненного цветка
+    .gender = plural
+# machine draft
+firefighting-backpack-crate = ящик с пожарными рюкзаками
+    .gen = ящика с пожарными рюкзаками
+    .dat = ящику с пожарными рюкзаками
+    .acc = ящик с пожарными рюкзаками
+    .ins = ящиком с пожарными рюкзаками
+    .pre = ящике с пожарными рюкзаками
+    .gender = male
+# machine draft
+firing-pins-crate = ящик с бойками
+    .gen = ящика с бойками
+    .dat = ящику с бойками
+    .acc = ящик с бойками
+    .ins = ящиком с бойками
+    .pre = ящике с бойками
+    .gender = male
+# machine draft
+floortile-camouflauge-crate = ящик с камуфляжной напольной плиткой
+    .gen = ящика с камуфляжной напольной плиткой
+    .dat = ящику с камуфляжной напольной плиткой
+    .acc = ящик с камуфляжной напольной плиткой
+    .ins = ящиком с камуфляжной напольной плиткой
+    .pre = ящике с камуфляжной напольной плиткой
+    .gender = male
+# machine draft
+flora-turtle-stasis-crate = ящик с флора-черепахой в стазисе
+    .gen = ящика с флора-черепахой в стазисе
+    .dat = ящику с флора-черепахой в стазисе
+    .acc = ящик с флора-черепахой в стазисе
+    .ins = ящиком с флора-черепахой в стазисе
+    .pre = ящике с флора-черепахой в стазисе
+    .gender = male
+# machine draft
+foam-tank-crate = ящик с баком для пены
+    .gen = ящика с баком для пены
+    .dat = ящику с баком для пены
+    .acc = ящик с баком для пены
+    .ins = ящиком с баком для пены
+    .pre = ящике с баком для пены
+    .gender = male
+# machine draft
+fonarstolbe = фонарстолбе
+    .gen = фонарстолбе
+    .dat = фонарстолбе
+    .acc = фонарстолбе
+    .ins = фонарстолбе
+    .pre = фонарстолбе
+    .gender = neuter
+# machine draft
+freshwater-fish-crate = ящик с пресноводными рыбами
+    .gen = ящика с пресноводными рыбами
+    .dat = ящику с пресноводными рыбами
+    .acc = ящик с пресноводными рыбами
+    .ins = ящиком с пресноводными рыбами
+    .pre = ящике с пресноводными рыбами
+    .gender = male
+# machine draft
+galactic-materials-market-delivery-crate = ящик с доставкой с галактического рынка материалов
+    .gen = ящика с доставкой с галактического рынка материалов
+    .dat = ящику с доставкой с галактического рынка материалов
+    .acc = ящик с доставкой с галактического рынка материалов
+    .ins = ящиком с доставкой с галактического рынка материалов
+    .pre = ящике с доставкой с галактического рынка материалов
+    .gender = male
+# machine draft
+gardening-kit = набор садовода
+    .gen = набора садовода
+    .dat = набору садовода
+    .acc = набор садовода
+    .ins = набором садовода
+    .pre = наборе садовода
+    .gender = male
+# machine draft
+general-wardrobes-vendor-refills = пополнения для автоматов общего гардероба
+    .gen = пополнений для автоматов общего гардероба
+    .dat = пополнениям для автоматов общего гардероба
+    .acc = пополнения для автоматов общего гардероба
+    .ins = пополнениями для автоматов общего гардероба
+    .pre = пополнениях для автоматов общего гардероба
+    .gender = plural
+# machine draft
+golf-cart-parts-kit = набор деталей гольф-кара
+    .gen = набора деталей гольф-кара
+    .dat = набору деталей гольф-кара
+    .acc = набор деталей гольф-кара
+    .ins = набором деталей гольф-кара
+    .pre = наборе деталей гольф-кара
+    .gender = male
+# machine draft
+grilling-fuel-kit-crate = ящик с топливом для гриля
+    .gen = ящика с топливом для гриля
+    .dat = ящику с топливом для гриля
+    .acc = ящик с топливом для гриля
+    .ins = ящиком с топливом для гриля
+    .pre = ящике с топливом для гриля
+    .gender = male
+# machine draft
+grilling-starter-kit-crate = ящик с набором начинающего гриль-мастера
+    .gen = ящика с набором начинающего гриль-мастера
+    .dat = ящику с набором начинающего гриль-мастера
+    .acc = ящик с набором начинающего гриль-мастера
+    .ins = ящиком с набором начинающего гриль-мастера
+    .pre = ящике с набором начинающего гриль-мастера
+    .gender = male
+# machine draft
+gun-maintenance-kit-crate = ящик с набором для обслуживания оружия
+    .gen = ящика с набором для обслуживания оружия
+    .dat = ящику с набором для обслуживания оружия
+    .acc = ящик с набором для обслуживания оружия
+    .ins = ящиком с набором для обслуживания оружия
+    .pre = ящике с набором для обслуживания оружия
+    .gender = male
+# machine draft
+gym-left = спортзал (левая часть)
+# machine draft
+harvested-seraka-mushrooms = собранные грибы серака
+    .gen = собранных грибов серака
+    .dat = собранным грибам серака
+    .acc = собранные грибы серака
+    .ins = собранными грибами серака
+    .pre = собранных грибах серака
+    .gender = plural
+# machine draft
+helmet-crate = ящик со шлемами
+    .gen = ящика со шлемами
+    .dat = ящику со шлемами
+    .acc = ящик со шлемами
+    .ins = ящиком со шлемами
+    .pre = ящике со шлемами
+    .gender = male
+# machine draft
+high-capacity-fuel-tank-crate = ящик с топливным баком большой ёмкости
+    .gen = ящика с топливным баком большой ёмкости
+    .dat = ящику с топливным баком большой ёмкости
+    .acc = ящик с топливным баком большой ёмкости
+    .ins = ящиком с топливным баком большой ёмкости
+    .pre = ящике с топливным баком большой ёмкости
+    .gender = male
+# machine draft
+high-traction-floor-tiles-crate = ящик с нескользящей напольной плиткой
+    .gen = ящика с нескользящей напольной плиткой
+    .dat = ящику с нескользящей напольной плиткой
+    .acc = ящик с нескользящей напольной плиткой
+    .ins = ящиком с нескользящей напольной плиткой
+    .pre = ящике с нескользящей напольной плиткой
+    .gender = male
+# machine draft
+hot-air-vent = вентиляция горячего воздуха
+    .gen = вентиляции горячего воздуха
+    .dat = вентиляции горячего воздуха
+    .acc = вентиляцию горячего воздуха
+    .ins = вентиляцией горячего воздуха
+    .pre = вентиляции горячего воздуха
+    .gender = female
+# machine draft
+hydro-vaporizer-crate = ящик с гидроиспарителем
+    .gen = ящика с гидроиспарителем
+    .dat = ящику с гидроиспарителем
+    .acc = ящик с гидроиспарителем
+    .ins = ящиком с гидроиспарителем
+    .pre = ящике с гидроиспарителем
+    .gender = male
+# machine draft
+hydrogel-beads-crate = ящик с гидрогелевыми шариками
+    .gen = ящика с гидрогелевыми шариками
+    .dat = ящику с гидрогелевыми шариками
+    .acc = ящик с гидрогелевыми шариками
+    .ins = ящиком с гидрогелевыми шариками
+    .pre = ящике с гидрогелевыми шариками
+    .gender = male
+# machine draft
+hydroponics-supply-crate = ящик с припасами гидропоники
+    .gen = ящика с припасами гидропоники
+    .dat = ящику с припасами гидропоники
+    .acc = ящик с припасами гидропоники
+    .ins = ящиком с припасами гидропоники
+    .pre = ящике с припасами гидропоники
+    .gender = male
+# machine draft
+hypernoblium = гиперноблий
+    .gen = гиперноблия
+    .dat = гиперноблию
+    .acc = гиперноблий
+    .ins = гиперноблием
+    .pre = гиперноблии
+    .gender = male
+# machine draft
+illegal-shamblers-juice-crate = ящик с нелегальным соком Шамблера
+    .gen = ящика с нелегальным соком Шамблера
+    .dat = ящику с нелегальным соком Шамблера
+    .acc = ящик с нелегальным соком Шамблера
+    .ins = ящиком с нелегальным соком Шамблера
+    .pre = ящике с нелегальным соком Шамблера
+    .gender = male
+# machine draft
+illegal-syrups-box = коробка нелегальных сиропов
+    .gen = коробки нелегальных сиропов
+    .dat = коробке нелегальных сиропов
+    .acc = коробку нелегальных сиропов
+    .ins = коробкой нелегальных сиропов
+    .pre = коробке нелегальных сиропов
+    .gender = female
+# machine draft
+inducer-crate = ящик с индуктором
+    .gen = ящика с индуктором
+    .dat = ящику с индуктором
+    .acc = ящик с индуктором
+    .ins = ящиком с индуктором
+    .pre = ящике с индуктором
+    .gender = male
+# machine draft
+janitorial-cart-crate = ящик с тележкой уборщика
+    .gen = ящика с тележкой уборщика
+    .dat = ящику с тележкой уборщика
+    .acc = ящик с тележкой уборщика
+    .ins = ящиком с тележкой уборщика
+    .pre = ящике с тележкой уборщика
+    .gender = male
+# machine draft
+korta-coir-crate = ящик с кортовым субстратом
+    .gen = ящика с кортовым субстратом
+    .dat = ящику с кортовым субстратом
+    .acc = ящик с кортовым субстратом
+    .ins = ящиком с кортовым субстратом
+    .pre = ящике с кортовым субстратом
+    .gender = male
+# machine draft
+large-toner-crate = ящик с большими картриджами тонера
+    .gen = ящика с большими картриджами тонера
+    .dat = ящику с большими картриджами тонера
+    .acc = ящик с большими картриджами тонера
+    .ins = ящиком с большими картриджами тонера
+    .pre = ящике с большими картриджами тонера
+    .gender = male
+# machine draft
+leafless-mushrooms = безлистные грибы
+    .gen = безлистных грибов
+    .dat = безлистным грибам
+    .acc = безлистные грибы
+    .ins = безлистными грибами
+    .pre = безлистных грибах
+    .gender = plural
+# machine draft
+look-sir-free-crabs = смотрите, сэр, бесплатные крабы
+# machine draft
+materials-market-crate = ящик с рынком материалов
+    .gen = ящика с рынком материалов
+    .dat = ящику с рынком материалов
+    .acc = ящик с рынком материалов
+    .ins = ящиком с рынком материалов
+    .pre = ящике с рынком материалов
+    .gender = male
+# machine draft
+medical-department-wardrobe-supply-crate = ящик с гардеробом медицинского отдела
+    .gen = ящика с гардеробом медицинского отдела
+    .dat = ящику с гардеробом медицинского отдела
+    .acc = ящик с гардеробом медицинского отдела
+    .ins = ящиком с гардеробом медицинского отдела
+    .pre = ящике с гардеробом медицинского отдела
+    .gender = male
+# machine draft
+miasma = миазмы
+    .gen = миазмов
+    .dat = миазмам
+    .acc = миазмы
+    .ins = миазмами
+    .pre = миазмах
+    .gender = plural
+# machine draft
+mindshield-implant-crate = ящик с имплантами защиты разума
+    .gen = ящика с имплантами защиты разума
+    .dat = ящику с имплантами защиты разума
+    .acc = ящик с имплантами защиты разума
+    .ins = ящиком с имплантами защиты разума
+    .pre = ящике с имплантами защиты разума
+    .gender = male
+# machine draft
+mix = смесь
+    .gen = смеси
+    .dat = смеси
+    .acc = смесь
+    .ins = смесью
+    .pre = смеси
+    .gender = female
+# machine draft
+modsuit-radiation-modules = радиационные модули МОД-скафандра
+    .gen = радиационных модулей МОД-скафандра
+    .dat = радиационным модулям МОД-скафандра
+    .acc = радиационные модули МОД-скафандра
+    .ins = радиационными модулями МОД-скафандра
+    .pre = радиационных модулях МОД-скафандра
+    .gender = plural
+# machine draft
+monkey-mind-magnification-crate = ящик с увеличителем разума обезьян
+    .gen = ящика с увеличителем разума обезьян
+    .dat = ящику с увеличителем разума обезьян
+    .acc = ящик с увеличителем разума обезьян
+    .ins = ящиком с увеличителем разума обезьян
+    .pre = ящике с увеличителем разума обезьян
+    .gender = male
+# machine draft
+mousetraps-crate = ящик с мышеловками
+    .gen = ящика с мышеловками
+    .dat = ящику с мышеловками
+    .acc = ящик с мышеловками
+    .ins = ящиком с мышеловками
+    .pre = ящике с мышеловками
+    .gender = male
+# machine draft
+neon-carpet-crate = ящик с неоновыми коврами
+    .gen = ящика с неоновыми коврами
+    .dat = ящику с неоновыми коврами
+    .acc = ящик с неоновыми коврами
+    .ins = ящиком с неоновыми коврами
+    .pre = ящике с неоновыми коврами
+    .gender = male
+# machine draft
+nuvoid-jet-boots-crate = Ящик с реактивными ботинками nuVoid
+    .gen = Ящика с реактивными ботинками nuVoid
+    .dat = Ящику с реактивными ботинками nuVoid
+    .acc = Ящик с реактивными ботинками nuVoid
+    .ins = Ящиком с реактивными ботинками nuVoid
+    .pre = Ящике с реактивными ботинками nuVoid
+    .gender = male
+# machine draft
+nutraslop-serving-dish-crate = ящик с раздаточным блюдом для нутраслопа
+    .gen = ящика с раздаточным блюдом для нутраслопа
+    .dat = ящику с раздаточным блюдом для нутраслопа
+    .acc = ящик с раздаточным блюдом для нутраслопа
+    .ins = ящиком с раздаточным блюдом для нутраслопа
+    .pre = ящике с раздаточным блюдом для нутраслопа
+    .gender = male
+# machine draft
+ordnanceburn = камера сжигания артлаборатории
+    .gen = камеры сжигания артлаборатории
+    .dat = камере сжигания артлаборатории
+    .acc = камеру сжигания артлаборатории
+    .ins = камерой сжигания артлаборатории
+    .pre = камере сжигания артлаборатории
+    .gender = female
+# machine draft
+ordnancefreezer = морозильник артлаборатории
+    .gen = морозильника артлаборатории
+    .dat = морозильнику артлаборатории
+    .acc = морозильник артлаборатории
+    .ins = морозильником артлаборатории
+    .pre = морозильнике артлаборатории
+    .gender = male
+# machine draft
+outsourced-food-crate = ящик с привозной едой
+    .gen = ящика с привозной едой
+    .dat = ящику с привозной едой
+    .acc = ящик с привозной едой
+    .ins = ящиком с привозной едой
+    .pre = ящике с привозной едой
+    .gender = male
+# machine draft
+parrot-crate = ящик с попугаем
+    .gen = ящика с попугаем
+    .dat = ящику с попугаем
+    .acc = ящик с попугаем
+    .ins = ящиком с попугаем
+    .pre = ящике с попугаем
+    .gender = male
+# machine draft
+party-equipment-crate = ящик с праздничным инвентарём
+    .gen = ящика с праздничным инвентарём
+    .dat = ящику с праздничным инвентарём
+    .acc = ящик с праздничным инвентарём
+    .ins = ящиком с праздничным инвентарём
+    .pre = ящике с праздничным инвентарём
+    .gender = male
+# machine draft
+plasmaman-eva-crate = ящик с EVA-снаряжением плазмамена
+    .gen = ящика с EVA-снаряжением плазмамена
+    .dat = ящику с EVA-снаряжением плазмамена
+    .acc = ящик с EVA-снаряжением плазмамена
+    .ins = ящиком с EVA-снаряжением плазмамена
+    .pre = ящике с EVA-снаряжением плазмамена
+    .gender = male
+# machine draft
+plastic-sheets-crate = ящик с листами пластика
+    .gen = ящика с листами пластика
+    .dat = ящику с листами пластика
+    .acc = ящик с листами пластика
+    .ins = ящиком с листами пластика
+    .pre = ящике с листами пластика
+    .gender = male
+# machine draft
+podsneyzka-stems = стебли подснежки
+    .gen = стеблей подснежки
+    .dat = стеблям подснежки
+    .acc = стебли подснежки
+    .ins = стеблями подснежки
+    .pre = стеблях подснежки
+    .gender = plural
+# machine draft
+potting-soil-crate = ящик с почвогрунтом
+    .gen = ящика с почвогрунтом
+    .dat = ящику с почвогрунтом
+    .acc = ящик с почвогрунтом
+    .ins = ящиком с почвогрунтом
+    .pre = ящике с почвогрунтом
+    .gender = male
+# machine draft
+press-to-cycle-move-intent = нажмите, чтобы переключить режим передвижения
+# machine draft
+proto-nitrate = прото-нитрат
+    .gen = прото-нитрата
+    .dat = прото-нитрату
+    .acc = прото-нитрат
+    .ins = прото-нитратом
+    .pre = прото-нитрате
+    .gender = male
+# machine draft
+punch-cooler-crate = ящик с кулером для пунша
+    .gen = ящика с кулером для пунша
+    .dat = ящику с кулером для пунша
+    .acc = ящик с кулером для пунша
+    .ins = ящиком с кулером для пунша
+    .pre = ящике с кулером для пунша
+    .gender = male
+# machine draft
+putrid-dumpster = вонючий мусорный контейнер
+    .gen = вонючего мусорного контейнера
+    .dat = вонючему мусорному контейнеру
+    .acc = вонючий мусорный контейнер
+    .ins = вонючим мусорным контейнером
+    .pre = вонючем мусорном контейнере
+    .gender = male
+# machine draft
+radioactive-nebula-shielding-important = защита от радиоактивной туманности (ВАЖНО)
+    .gen = защиты от радиоактивной туманности (ВАЖНО)
+    .dat = защите от радиоактивной туманности (ВАЖНО)
+    .acc = защиту от радиоактивной туманности (ВАЖНО)
+    .ins = защитой от радиоактивной туманности (ВАЖНО)
+    .pre = защите от радиоактивной туманности (ВАЖНО)
+    .gender = female
+# machine draft
+royal-division = королевская дивизия
+# machine draft
+royal-division-alternate = королевская дивизия — вариант
+# machine draft
+saltwater-fish-crate = ящик с морскими рыбами
+    .gen = ящика с морскими рыбами
+    .dat = ящику с морскими рыбами
+    .acc = ящик с морскими рыбами
+    .ins = ящиком с морскими рыбами
+    .pre = ящике с морскими рыбами
+    .gender = male
+# machine draft
+sandstone-blocks-crate = ящик с блоками песчаника
+    .gen = ящика с блоками песчаника
+    .dat = ящику с блоками песчаника
+    .acc = ящик с блоками песчаника
+    .ins = ящиком с блоками песчаника
+    .pre = ящике с блоками песчаника
+    .gender = male
+# machine draft
+science-department-wardrobe-supply-crate = ящик с гардеробом научного отдела
+    .gen = ящика с гардеробом научного отдела
+    .dat = ящику с гардеробом научного отдела
+    .acc = ящик с гардеробом научного отдела
+    .ins = ящиком с гардеробом научного отдела
+    .pre = ящике с гардеробом научного отдела
+    .gender = male
+# machine draft
+security-barriers-crate = ящик с защитными барьерами
+    .gen = ящика с защитными барьерами
+    .dat = ящику с защитными барьерами
+    .acc = ящик с защитными барьерами
+    .ins = ящиком с защитными барьерами
+    .pre = ящике с защитными барьерами
+    .gender = male
+# machine draft
+security-department-supply-crate = ящик с припасами службы безопасности
+    .gen = ящика с припасами службы безопасности
+    .dat = ящику с припасами службы безопасности
+    .acc = ящик с припасами службы безопасности
+    .ins = ящиком с припасами службы безопасности
+    .pre = ящике с припасами службы безопасности
+    .gender = male
+# machine draft
+security-supply-crate = ящик с охранным снаряжением
+    .gen = ящика с охранным снаряжением
+    .dat = ящику с охранным снаряжением
+    .acc = ящик с охранным снаряжением
+    .ins = ящиком с охранным снаряжением
+    .pre = ящике с охранным снаряжением
+    .gender = male
+# machine draft
+shaft-mining-delivery-crate = ящик с доставкой для шахтёров
+    .gen = ящика с доставкой для шахтёров
+    .dat = ящику с доставкой для шахтёров
+    .acc = ящик с доставкой для шахтёров
+    .ins = ящиком с доставкой для шахтёров
+    .pre = ящике с доставкой для шахтёров
+    .gender = male
+# machine draft
+shield-control-board-crate = ящик с платой управления щитом
+    .gen = ящика с платой управления щитом
+    .dat = ящику с платой управления щитом
+    .acc = ящик с платой управления щитом
+    .ins = ящиком с платой управления щитом
+    .pre = ящике с платой управления щитом
+    .gender = male
+# machine draft
+shield-generators-crate = ящик с генераторами щита
+    .gen = ящика с генераторами щита
+    .dat = ящику с генераторами щита
+    .acc = ящик с генераторами щита
+    .ins = ящиком с генераторами щита
+    .pre = ящике с генераторами щита
+    .gender = male
+# machine draft
+shield-sat-crate = ящик с щитовым спутником
+    .gen = ящика с щитовым спутником
+    .dat = ящику с щитовым спутником
+    .acc = ящик с щитовым спутником
+    .ins = ящиком с щитовым спутником
+    .pre = ящике с щитовым спутником
+    .gender = male
+# machine draft
+shortened-mushrooms = укороченные грибы
+    .gen = укороченных грибов
+    .dat = укороченным грибам
+    .acc = укороченные грибы
+    .ins = укороченными грибами
+    .pre = укороченных грибах
+    .gender = plural
+# machine draft
+shotgun-shell-crate = ящик с патронами для дробовика
+    .gen = ящика с патронами для дробовика
+    .dat = ящику с патронами для дробовика
+    .acc = ящик с патронами для дробовика
+    .ins = ящиком с патронами для дробовика
+    .pre = ящике с патронами для дробовика
+    .gender = male
+# machine draft
+small-mushrooms = маленькие грибы
+    .gen = маленьких грибов
+    .dat = маленьким грибам
+    .acc = маленькие грибы
+    .ins = маленькими грибами
+    .pre = маленьких грибах
+    .gender = plural
+# machine draft
+snacks-supply-crate = ящик с закусками
+    .gen = ящика с закусками
+    .dat = ящику с закусками
+    .acc = ящик с закусками
+    .ins = ящиком с закусками
+    .pre = ящике с закусками
+    .gender = male
+# machine draft
+soft-drinks-supply-crate = ящик с газировкой
+    .gen = ящика с газировкой
+    .dat = ящику с газировкой
+    .acc = ящик с газировкой
+    .ins = ящиком с газировкой
+    .pre = ящике с газировкой
+    .gender = male
+# machine draft
+springy-grass = упругая трава
+    .gen = упругой травы
+    .dat = упругой траве
+    .acc = упругую траву
+    .ins = упругой травой
+    .pre = упругой траве
+    .gender = female
+# machine draft
+stingbang-grenade-pack-crate = ящик с набором светошумовых гранат
+    .gen = ящика с набором светошумовых гранат
+    .dat = ящику с набором светошумовых гранат
+    .acc = ящик с набором светошумовых гранат
+    .ins = ящиком с набором светошумовых гранат
+    .pre = ящике с набором светошумовых гранат
+    .gender = male
+# machine draft
+stun-baton-crate = ящик с оглушающими дубинками
+    .gen = ящика с оглушающими дубинками
+    .dat = ящику с оглушающими дубинками
+    .acc = ящик с оглушающими дубинками
+    .ins = ящиком с оглушающими дубинками
+    .pre = ящике с оглушающими дубинками
+    .gender = male
+# machine draft
+surplus-rations-box = коробка излишков пайков
+    .gen = коробки излишков пайков
+    .dat = коробке излишков пайков
+    .acc = коробку излишков пайков
+    .ins = коробкой излишков пайков
+    .pre = коробке излишков пайков
+    .gender = female
+# machine draft
+survival-knife-crate = ящик с ножами выживания
+    .gen = ящика с ножами выживания
+    .dat = ящику с ножами выживания
+    .acc = ящик с ножами выживания
+    .ins = ящиком с ножами выживания
+    .pre = ящике с ножами выживания
+    .gender = male
+# machine draft
+syndicate-gear-crate = ящик со снаряжением Синдиката
+    .gen = ящика со снаряжением Синдиката
+    .dat = ящику со снаряжением Синдиката
+    .acc = ящик со снаряжением Синдиката
+    .ins = ящиком со снаряжением Синдиката
+    .pre = ящике со снаряжением Синдиката
+    .gender = male
+# machine draft
+tattoo-crate = ящик для татуировок
+    .gen = ящика для татуировок
+    .dat = ящику для татуировок
+    .acc = ящик для татуировок
+    .ins = ящиком для татуировок
+    .pre = ящике для татуировок
+    .gender = male
+# machine draft
+thermal-cannons-crate = ящик с термальными пушками
+    .gen = ящика с термальными пушками
+    .dat = ящику с термальными пушками
+    .acc = ящик с термальными пушками
+    .ins = ящиком с термальными пушками
+    .pre = ящике с термальными пушками
+    .gender = male
+# machine draft
+tiny-mushrooms = крошечные грибы
+    .gen = крошечных грибов
+    .dat = крошечным грибам
+    .acc = крошечные грибы
+    .ins = крошечными грибами
+    .pre = крошечных грибах
+    .gender = plural
+# machine draft
+tiziran-fish-crate = ящик с тизиранской рыбой
+    .gen = ящика с тизиранской рыбой
+    .dat = ящику с тизиранской рыбой
+    .acc = ящик с тизиранской рыбой
+    .ins = ящиком с тизиранской рыбой
+    .pre = ящике с тизиранской рыбой
+    .gender = male
+# machine draft
+tracking-implant-crate = ящик с имплантами слежения
+    .gen = ящика с имплантами слежения
+    .dat = ящику с имплантами слежения
+    .acc = ящик с имплантами слежения
+    .ins = ящиком с имплантами слежения
+    .pre = ящике с имплантами слежения
+    .gender = male
+# machine draft
+tritium = тритий
+    .gen = трития
+    .dat = тритию
+    .acc = тритий
+    .ins = тритием
+    .pre = тритии
+    .gender = male
+# machine draft
+unknown-parts-crate = ящик с неизвестными деталями
+    .gen = ящика с неизвестными деталями
+    .dat = ящику с неизвестными деталями
+    .acc = ящик с неизвестными деталями
+    .ins = ящиком с неизвестными деталями
+    .pre = ящике с неизвестными деталями
+    .gender = male
+# machine draft
+unlabeled-supply-crate = немаркированный ящик с припасами
+    .gen = немаркированного ящика с припасами
+    .dat = немаркированному ящику с припасами
+    .acc = немаркированный ящик с припасами
+    .ins = немаркированным ящиком с припасами
+    .pre = немаркированном ящике с припасами
+    .gender = male
+# machine draft
+vahrezjia-pods = стручки варезии
+    .gen = стручков варезии
+    .dat = стручкам варезии
+    .acc = стручки варезии
+    .ins = стручками варезии
+    .pre = стручках варезии
+    .gender = plural
+# machine draft
+vermaculite-crate = ящик с вермикулитом
+    .gen = ящика с вермикулитом
+    .dat = ящику с вермикулитом
+    .acc = ящик с вермикулитом
+    .ins = ящиком с вермикулитом
+    .pre = ящике с вермикулитом
+    .gender = male
+# machine draft
+waste = отходы
+    .gen = отходов
+    .dat = отходам
+    .acc = отходы
+    .ins = отходами
+    .pre = отходах
+    .gender = plural
+# machine draft
+water-cooler-crate = ящик с кулером для воды
+    .gen = ящика с кулером для воды
+    .dat = ящику с кулером для воды
+    .acc = ящик с кулером для воды
+    .ins = ящиком с кулером для воды
+    .pre = ящике с кулером для воды
+    .gender = male
+# machine draft
+water-vapor = водяной пар
+    .gen = водяного пара
+    .dat = водяному пару
+    .acc = водяной пар
+    .ins = водяным паром
+    .pre = водяном паре
+    .gender = male
+# machine draft
+wood-planks-crate = ящик с деревянными досками
+    .gen = ящика с деревянными досками
+    .dat = ящику с деревянными досками
+    .acc = ящик с деревянными досками
+    .ins = ящиком с деревянными досками
+    .pre = ящике с деревянными досками
+    .gender = male
+# machine draft
+worm-castings-crate = ящик с биогумусом
+    .gen = ящика с биогумусом
+    .dat = ящику с биогумусом
+    .acc = ящик с биогумусом
+    .ins = ящиком с биогумусом
+    .pre = ящике с биогумусом
+    .gender = male
+# machine draft
+young-drake-beet = молодая драконья свёкла
+    .gen = молодой драконьей свёклы
+    .dat = молодой драконьей свёкле
+    .acc = молодую драконью свёклу
+    .ins = молодой драконьей свёклой
+    .pre = молодой драконьей свёкле
+    .gender = female
+# machine draft
+all-nighter = Бессонная ночь
+# machine draft
+bad-back = Больная спина
+# machine draft
+dwarf = Карлик
+# machine draft
+folding-stepladder = Складная стремянка
+    .gen = Складной стремянки
+    .dat = Складной стремянке
+    .acc = Складную стремянку
+    .ins = Складной стремянкой
+    .pre = Складной стремянке
+    .gender = female

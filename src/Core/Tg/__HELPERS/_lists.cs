@@ -369,13 +369,13 @@ public static partial class GlobalProcs
     // Inline at each use (rules 11.1 (b)): it pastes TYPECONT and COMPARISON into its text.
 
     // tg: code/__HELPERS/_lists.dm:243
-    // The default separator and filler words are plain literals: data that reaches a player only through a caller's
+    // The other default separators and the filler word are plain literals: data that reaches a player only through a caller's
     // message (rules 5.3).
     ///Returns a list in plain english as a string
     public static object english_list(DmList input = null, string nothing_text = null, string and_text = null, string comma_text = null, string final_comma_text = null)
     {
         nothing_text ??= "nothing";
-        and_text ??= " " + I18n.T(Tx.and) + " "; // the word is a text of its own: a line with tags is translated part by part
+        and_text ??= I18n.T(Tx.spaced, I18n.T(Tx.and)); // the word is a text of its own: a line with tags is translated part by part
         comma_text ??= ", ";
         final_comma_text ??= "";
         float total = length(input);
@@ -385,21 +385,23 @@ public static partial class GlobalProcs
                 return Dm.text("[]", nothing_text);
             case 1:
                 return Dm.text("[]", input[1]);
-            case 2:
-                return Dm.text("[][][]", input[1], and_text, input[2]);
             default:
-                string output = "";
-                float index = 1;
-                while (index < total)
+                // The list is a text with a key, up to three things at a time and what was joined before them, so a translation reaches
+                // the things in it, in the form its sentence asks the list for.
+                object output = "";
+                for (float index = 1; index <= total; index += 3)
                 {
-                    if (index == total - 1)
-                        comma_text = final_comma_text;
-
-                    output += Dm.text("[][]", input[index], comma_text);
-                    index++;
+                    object[] parts = [output, "", "", "", "", "", ""];
+                    for (int i = 0; i < 3 && index + i <= total; i++)
+                    {
+                        float at = index + i;
+                        parts[1 + i * 2] = input[at] is atom thing && total > 2 && at < total ? I18n.T(Tx.thing, thing) : input[at]; // tg puts each of these into a text of its own: "The" sword
+                        if (at < total)
+                            parts[2 + i * 2] = at < total - 1 ? comma_text : final_comma_text + and_text;
+                    }
+                    output = I18n.T(Tx.list, parts);
                 }
-
-                return Dm.text("[][][]", output, and_text, input[index]);
+                return output;
         }
     }
 

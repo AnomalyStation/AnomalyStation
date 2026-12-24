@@ -1,2 +1,6 @@
 # machine draft
-received = { $a1 } { $a2 }: получено { $a3 }{" "}
+received = { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }: получено { $a3 }{" "}

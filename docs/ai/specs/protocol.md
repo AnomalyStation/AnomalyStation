@@ -4086,7 +4086,7 @@ into a blob tile, nor walking through it with `PASSBLOB`).
 
 ## 129. Version 125 (D476: game text in the client's language)
 
-`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Seven additions, all for localization
+`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Eight additions, all for localization
 (`docs/ai/specs/localization.md` 3.4).
 
 The Hello's flags gain bit 3, `Hello.Localized`: the client shows a language other than English when it connects. The server
@@ -4140,6 +4140,12 @@ themselves stay English, since both ends compare them. A label without values co
 
 `RunechatMessage` ends with one byte more: 1 when a record of the whole maptext follows, written as in a run, else 0. It is set for a
 session that asked, when the words above the head are the game's (an emote, what a machine says); a player's words never have one.
+
+`DisconnectInfo` (id 8) may end with a record of its text, written as in a run, right after the text: bit 7 (128) of the reason's byte says
+so. Without a record the message is as every older version writes it. The server adds it only for a client that said it shows another language and a text with
+a key (who kicked and why, a ban, a name too long), and leaves it out when the message would be over the one packet a transport has for it
+(`Channels.MaxDisconnectBytes`, 1,000 bytes). To a Hello of another protocol version of 125 or more it always adds it, for such a Hello is not read
+further than its version. What an admin typed is a `Verbatim` argument.
 
 `MessageId.EntityNames` (51, server to client, State) is sent after the tick's Delta or the join's Snapshot, before the messages that follow it:
 `[count 0..64] { [varuint entity >= 1] [u8 1, record] or [u8 0] }*`, several messages when there are more than `TextRecords.MaxEntityNames` (64). An

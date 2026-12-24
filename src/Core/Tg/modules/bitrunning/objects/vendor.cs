@@ -88,7 +88,7 @@ public partial class datum_supply_pack_bitrunning : datum_supply_pack
         object cost = Dm.arg(__extra, 1);
         DmList contains = Dm.arg(__extra, 2) as DmList;
         await base.New(__extra);
-        name = Dm.text("[]'s Bitrunning Order", purchaser);
+        name = I18n.Kept(Tx.s_bitrunning_order, purchaser);
         this.cost = Dm.num(cost);
         this.contains = contains;
     }

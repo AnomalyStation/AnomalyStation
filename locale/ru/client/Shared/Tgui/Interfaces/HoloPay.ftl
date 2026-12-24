@@ -23,6 +23,6 @@ forced-fee = Фиксированная плата
 # machine draft
 set-a-forced-fee-rather-than-pay = Задать фиксированную плату вместо оплаты по желанию.
 # machine draft
-cr = { $a1 } кр{" "}
+cr = { $a1 } кр.{" "}
 # machine draft
-pay-cr = Заплатить { $a1 } кр
+pay-cr = Заплатить { $a1 } кр.

@@ -109,3 +109,45 @@ you-start-puffing-on-the-vape = Вы начинаете затягиваться
 suddenly-explodes-in-your-mouth = { CAPITALIZE(CASE($a1, "nom")) } внезапно взрывается у вас во рту!
 # machine draft
 is-huffing-as-quickly-as-can-it = { CAPITALIZE(CASE($a1, "nom")) } изо всех сил затягивается { CASE($a2, "ins") }! Похоже, это попытка заработать себе рак.
+# machine draft
+packed = { CASE($a2, "nom") } с { CASE($a1, "ins") }
+    .gen = { CASE($a2, "gen") } с { CASE($a1, "ins") }
+    .dat = { CASE($a2, "dat") } с { CASE($a1, "ins") }
+    .acc = { CASE($a2, "acc") } с { CASE($a1, "ins") }
+    .ins = { CASE($a2, "ins") } с { CASE($a1, "ins") }
+    .pre = { CASE($a2, "pre") } с { CASE($a1, "ins") }
+    .gender = { GENDER($a2) }
+# machine draft
+empty = { GENDER($a1) ->
+        [female] пустая
+        [neuter] пустое
+        [plural] пустые
+       *[other] пустой
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+        [female] пустой
+        [plural] пустых
+       *[other] пустого
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] пустой
+        [plural] пустым
+       *[other] пустому
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] пустую
+        [neuter] пустое
+        [plural] пустые
+       *[other] пустой
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] пустой
+        [plural] пустыми
+       *[other] пустым
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] пустой
+        [plural] пустых
+       *[other] пустом
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

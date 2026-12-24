@@ -10,3 +10,4 @@ you-return-to-your-normal-mode = You return to your normal mode.
 choose-a-snare-to-replace = Choose a snare to replace.
 remove-snare = Remove Snare
 has-crossed = { $a1 } has crossed { $a2 }.
+snare = { $a1 } snare ({ $a2 })

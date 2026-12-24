@@ -7,7 +7,7 @@ invalid-payment-card = недействительная платёжная ка�
 # machine draft
 you-cannot-use-a-departamental-card-for = Вы не можете использовать для этого карту отдела.
 # machine draft
-this-holopay-has-a-fee-confirm = За этот голоплатёж взимается комиссия { $a1 } { $a2 }. Подтвердить?
+this-holopay-has-a-fee-confirm = За этот голоплатёж взимается комиссия { $a1 } кр. Подтвердить?
 # machine draft
 holopay-fee = Плата голоплатежа
 # machine draft
@@ -47,7 +47,7 @@ holopay = Голоплатёж: { $a1 }
 # machine draft
 you-dont-have-the-money-to-pay = У вас нет денег, чтобы за это заплатить.
 # machine draft
-has-deposited-at-your-holographic-pay-st = { CAPITALIZE(CASE($a1, "nom")) } вносит { $a2 } { $a3 } на вашу голографическую стойку оплаты.
+has-deposited-at-your-holographic-pay-st = { CAPITALIZE(CASE($a1, "nom")) } вносит { $a2 } кр. на вашу голографическую стойку оплаты.
 # machine draft
 thank-you-for-your-patronage = Спасибо за покровительство, { $a1 }!
 # machine draft

@@ -11,6 +11,7 @@ using Atom = Anomaly.Core.Tg.Texts.game_atom_atom_examine;
 using Items = Anomaly.Core.Tg.Texts.game_objects_items;
 using Job = Anomaly.Core.Tg.Texts.modules_jobs_job_types__job;
 using Lists = Anomaly.Core.Tg.Texts.__HELPERS__lists;
+using Said = Anomaly.Core.Tg.Texts.misc_server;
 using Objs = Anomaly.Core.Tg.Texts.game_objects_objs;
 
 namespace Anomaly.Server.Tests.Integration;
@@ -388,6 +389,13 @@ public class KeyedTextGameplayTests
             Anomaly.Core.Kernel.Waiting.NoSleep(body.put_in_hand(tool, 2));
             return (card, tool, inside);
         });
+        // and an action whose name is made with the tool's
+        In(w, () =>
+        {
+            mob body = (GLOB.directory["alice"] as client).mob;
+            var toggle = Dm.@new<datum_action_item_action_toggle>(Dm.@new<obj_item_flashlight>(body.loc));
+            return Dm.truthy(Anomaly.Core.Kernel.Waiting.NoSleep(toggle.Grant(body)));
+        });
         w.Run(Second);
         StorageItem cell = seen.Storages.Storages.SelectMany(s => s.Items).Single(i => i.Entity == stored.dm_id);
         Assert.Equal("Zq Dan's ID Card (Assistant)", cell.Name); // the English travels as it did
@@ -404,6 +412,9 @@ public class KeyedTextGameplayTests
             }
             Assert.Equal("МУЛбот Zq7", Tag(seen, mule));
             Assert.Equal("ID-карта «Zq Ann» (Ассистент)", Tag(seen, lying));
+            ActionButtonState action = seen.Actions.Buttons.Single(button => button.Name == "Toggle flashlight");
+            Assert.NotNull(seen.NameRecordOf(action.Button));
+            Assert.NotEqual(action.Name, Loc.NameOf(seen, action.Button, action.Name));
             Assert.Equal("ID-карта «Zq Dan» (Ассистент)", Loc.NameOf(seen, cell.Entity, cell.Name));
             Assert.Equal("ID-карта «Zq Eve» (Ассистент)", LiveHud.HintName(Loc.NameOf(seen, held.dm_id, seen.Hotbar.LeftHand), 1000, t => t.Length));
             Assert.Equal("Карманный лом (screwdriver)", LiveHud.HintName(Loc.NameOf(seen, labelled.dm_id, seen.Hotbar.RightHand), 1000, t => t.Length));
@@ -485,6 +496,7 @@ public class KeyedTextGameplayTests
             SSsecurity_level.current_security_level.elevating_to_announcement), I18n.T(Anomaly.Core.Tg.Texts.datums_communications.security_level_elevated)));
         ServerText captain = Told("major_announcement_text", () => priority_announce(I18n.Verbatim("Assistant"), type: ANNOUNCEMENT_TYPE_CAPTAIN));
         ServerText ai = Told("minor_announcement_text", () => minor_announce(I18n.Verbatim("Use & <Read>"), I18n.T(Anomaly.Core.Tg.Texts.datums_communications.announces, I18n.Verbatim("Captain"))));
+        ServerText ate = Told("You bite", () => to_chat(a, span_notice(I18n.T(Anomaly.Core.Tg.Texts.datums_components_food_edible.you, "bite", Dm.@new<obj_item_holochip>(a.loc, 5)))));
         ServerText heating = Told("Heating power", () => to_chat(a, "<div>" + heater.heating_examine() + "</div>"));
 
         Loc.Set(new LocaleData { Code = "ru" }, new FluentMessages(Russian(), "ru", Loc.EntryOf, Loc.WordOf));
@@ -502,6 +514,8 @@ public class KeyedTextGameplayTests
             Assert.Contains("Assistant", Shown(captain));
             Assert.Contains("Captain объявляет:", Shown(ai));
             Assert.Contains("Use & <Read>", Shown(ai));
+            Assert.Contains("You bite the 5 credit holochip.", ate.Html);
+            Assert.Equal("Вы кусаете голочип на 5 кредитов.", Shown(ate));
             Assert.Contains("Дисплей состояния показывает:", Shown(heating));
             Assert.Contains("Мощность нагрева:", Shown(heating));
             Assert.DoesNotContain("Target", Shown(heating));
@@ -596,6 +610,75 @@ public class KeyedTextGameplayTests
             Assert.Empty(Loc.Messages.Problems);
         }
         finally { Loc.Set(null); }
+    }
+
+    [Fact]
+    public void Why_a_connection_was_closed_or_refused_comes_with_its_key()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "anomaly-refusals-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            var config = new ServerConfig { Seed = 19120, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f, DatabasePath = Path.Combine(folder, "bans.db") };
+            using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19120, TimeoutSteps = 4000 }, config, strict: false);
+            GameClient Client(string name, bool localized, SessionToken token = default) => new(w.Network.CreateClient(), "127.0.0.1", w.Server.Port, name, token) { Localized = localized };
+            var players = new Dictionary<string, RealHeadlessWorld.Player>();
+            GameClient Joined(string name, bool localized)
+            {
+                GameClient client = Client(name, localized);
+                Assert.Equal(FeedPhase.Playing, w.Connect(client));
+                players[name] = w.Adopt(name, client);
+                players[name].Session.ShowsAnotherLanguage = () => localized;
+                return client;
+            }
+            void Close(string name, string line)
+            {
+                w.Host.EnqueueConsoleLine(line);
+                w.Run(3);
+                players[name].Gone = true;
+            }
+
+            GameClient alice = Joined("Alice", true), bob = Joined("Bob", false);
+            InLanguage([(Said.kicked_by_reason, "Выгнан: { $a1 }. { WORD($a2) }"), (Said.the_server_console, "консоль"),
+                (Said.you_have_been_banned_by_from_the_server, "Забанен: { $a1 }."), (Said.this_is_a_permanent_ban, "Навсегда."),
+                (Said.you_or_another_user_of_this_computer, "Бан { $a1 } за { $a2 }, кто: { $a4 }. { $a7 }"),
+                (Said.the_ban_is_for_and_expires_on, "Срок: { $a1 }."), (Anomaly.Core.Tg.Texts.types_obj_item.obj_item_crowbar, "ломик"),
+                (Said.the_server_is_shutting_down, "Сервер встал."), (Anomaly.Client.Texts.client_Shared_GameClient.the_server_is_shutting_down, "сервер встал")], () =>
+            {
+                Close("Alice", "kick Alice chest");
+                Close("Bob", "kick Bob chest");
+                Assert.EndsWith("(Выгнан: консоль. chest)", alice.CloseReason); // the reason is what somebody typed, also where a text asks for a word
+                Assert.EndsWith("(Kicked by the server console: chest)", bob.CloseReason); // a client that did not ask gets the English alone
+
+                GameClient carol = Joined("Carol", true);
+                Close("Carol", "ban Carol perm no power!");
+                Assert.EndsWith("(Забанен: консоль.)", carol.CloseReason);
+                GameClient again = Client("Carol", true, carol.Token);
+                Assert.Equal(FeedPhase.Closed, w.Connect(again));
+                Assert.EndsWith("(Бан Carol за no power!, кто: консоль. Навсегда.)", again.CloseReason);
+
+                GameClient dave = Joined("Dave", true);
+                Close("Dave", "ban Dave 2h " + new string('x', 700)); // the text and its record do not fit in one packet together
+                again = Client("Dave", true, dave.Token);
+                Assert.Equal(FeedPhase.Closed, w.Connect(again));
+                Assert.Contains("The ban is for 2 hours", again.CloseReason);
+
+                GameClient fay = Joined("Fay", true);
+                Close("Fay", "kick Fay pocket crowbar");
+                Assert.EndsWith("(Выгнан: консоль. pocket crowbar)", fay.CloseReason); // typed, though it is a name of the game too
+
+                GameClient eve = Joined("Eve", true);
+                players["Eve"].Gone = true;
+                w.Host.EnqueueConsoleLine("quit");
+                for (int i = 0; i < 3 && eve.Phase != FeedPhase.Closed; i++)
+                    w.Run(1, _ => eve.Poll(w.Now)); // the tick that applies it is the run's last
+                Assert.EndsWith(": сервер встал", eve.CloseReason); // the server's words say the same as the reason: once
+            });
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
     }
 
     private static TextKey TextKeyOf(string id) => TextKey.All([typeof(Anomaly.Core.Tg.Texts.misc_jobs)])[TextKey.HashOf(id)];

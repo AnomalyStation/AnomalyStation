@@ -47,3 +47,4 @@ his-grace = His Grace
 a-toolbox-painted-bright-green-looking-a = A toolbox painted bright green. Looking at it makes you feel uneasy.
 a-bloodthirsty-artifact-created-by-a-pro = A bloodthirsty artifact created by a profane rite.
 a-legendary-toolbox-and-a-distant-artifa = A legendary toolbox and a distant artifact from The Age of Three Powers. On its three latches engraved are the words "The Sun", "The Moon", and "The Stars". The entire toolbox has the words "The World" engraved into its sides.
+grace = { $a1 } Grace

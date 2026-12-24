@@ -370,7 +370,7 @@ public sealed class ActionsMenuInput
 /// <param name="Slots">The nine slots under the title, slot 1 first.</param>
 /// <param name="List">Where the list of actions is seen (its cells are cut at it).</param>
 /// <param name="Items">The list's cells (each with its name under it), scrolled.</param>
-/// <param name="NameHeight">The height of the name line under each cell.</param>
+/// <param name="NameHeight">The height of the name under each cell, all its lines.</param>
 /// <param name="Scroll">How far the list is scrolled (0 to <paramref name="MaxScroll"/>).</param>
 /// <param name="MaxScroll">How far it can be scrolled.</param>
 public sealed record ActionsMenuLayout(HudRect Window, HudRect Title, HudRect[] Slots, HudRect List, HudRect[] Items, float NameHeight, float Scroll, float MaxScroll)
@@ -488,9 +488,9 @@ public static class ActionsMenu
     /// line, the nine slots in a row (cells of <paramref name="cell"/>, <see cref="UiTokens.ActionCellGap"/> apart), and under them the list of
     /// <paramref name="actions"/> actions in rows of nine, each a cell with its name under it (one cell's room when there are none). The window is as
     /// tall as its content up to <see cref="MaxHeightShare"/> of the screen; past that the list is seen in what is left and scrolls by
-    /// <paramref name="scroll"/>, kept from 0 to the overflow. Everything at whole pixels.
+    /// <paramref name="scroll"/>, kept from 0 to the overflow. A name has room for <paramref name="nameLines"/> lines. Everything at whole pixels.
     /// </summary>
-    public static ActionsMenuLayout Layout(in HudMetrics metrics, float cell, float unit, int actions, float scroll, int rows = 1)
+    public static ActionsMenuLayout Layout(in HudMetrics metrics, float cell, float unit, int actions, float scroll, int rows = 1, int nameLines = 1)
     {
         var slots = new HudRect[ActionSlots.Count * Math.Max(1, rows)];
         float pad, gap, width, slotHeight;
@@ -517,7 +517,7 @@ public static class ActionsMenu
             unit = Math.Max(0.1f, Math.Min(unit - 1f / UiTokens.HotbarSlot, unit * fit));
             cell = MathF.Round(UiTokens.HotbarSlot * unit);
         }
-        float title = MathF.Round(UiTokens.StorageHeaderFont * unit * 1.6f), name = MathF.Round(UiTokens.SwapCapFont * unit * 1.5f);
+        float title = MathF.Round(UiTokens.StorageHeaderFont * unit * 1.6f), name = MathF.Round(UiTokens.SwapCapFont * unit * (1.5f + 1.2f * (nameLines - 1)));
         int listRows = Math.Max(1, (actions + Columns - 1) / Columns);
         float pitch = cell + name + gap;
         float content = listRows * pitch;

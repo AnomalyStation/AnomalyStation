@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_materials_meat;
 
 namespace Anomaly.Core.Tg;
 
@@ -163,7 +164,7 @@ public partial class datum_material_meat_mob_meat : datum_material_meat
         if (source == null)
             return FALSE;
 
-        name = Dm.text("[] []", Dm.truthy(source?.name) ? Dm.text("[]'s", source.name) : "mystery", Dm.initial(this, (datum_material m) => m.name));
+        name = I18n.Kept(Tx.text, Dm.truthy(source?.name) ? I18n.Kept(Tx.s, source.name) : I18n.T(Tx.mystery), Dm.initial(this, (datum_material m) => m.name));
 
         if (Dm.truthy(source.real_name))
             subjectname = Dm.str(source.real_name);
@@ -198,7 +199,7 @@ public partial class datum_material_meat_species_meat : datum_material_meat
         if (source == null)
             return FALSE;
 
-        name = Dm.text("[] []", (source?.name is var or__1 && Dm.truthy(or__1) ? or__1 : "mystery"), Dm.initial(this, (datum_material m) => m.name));
+        name = I18n.Kept(Tx.text, (source?.name is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.mystery)), Dm.initial(this, (datum_material m) => m.name));
 
         if (source.exotic_bloodtype != null)
         {
@@ -226,7 +227,7 @@ public partial class datum_material_meat_blood_meat : datum_material_meat
             return FALSE;
 
         DmList blood_data = source.data as DmList;
-        name = Dm.text("[] []", (blood_data["real_name"] is var or__1 && Dm.truthy(or__1) ? or__1 : "mystery"), Dm.initial(this, (datum_material m) => m.name));
+        name = I18n.Kept(Tx.text, (blood_data["real_name"] is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.mystery)), Dm.initial(this, (datum_material m) => m.name));
         datum_blood_type blood_type = blood_data[BLOOD_DATA_TYPE] as datum_blood_type;
         if (blood_type != null && !Dm.eq(await blood_type.get_color(), BLOOD_COLOR_RED))
         {

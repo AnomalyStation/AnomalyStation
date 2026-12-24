@@ -18,3 +18,6 @@ turned-off = turned off
 furiously-plunging = furiously plunging...
 plunging-shower = plunging shower...
 finished-plunging = finished plunging
+run-until-empty = run until empty
+run-for-15-seconds-or-until-empty = run for 15 seconds or until empty
+keep-running-forever-and-auto-turn-back = keep running forever and auto turn back on

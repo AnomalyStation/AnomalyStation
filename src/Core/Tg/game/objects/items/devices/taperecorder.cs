@@ -559,7 +559,7 @@ public partial class obj_item_tape : obj_item
         initial_icon_state = icon_state; //random tapes will set this after choosing their icon
 
         object mycolor = random_short_color();
-        name += Dm.text(" ([])", mycolor); //multiple tapes can get confusing fast
+        name = I18n.Kept(Tx.text, name, mycolor); //multiple tapes can get confusing fast
         if (icon_state == "tape_greyscale")
             Waiting.NoSleep(add_atom_colour(Dm.text("#[]", mycolor), FIXED_COLOUR_PRIORITY));
 

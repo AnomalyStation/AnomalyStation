@@ -21,8 +21,9 @@ public static class Words
     const string Phrases = "occur_text|examine_desc|(?:simple_|homemade_)?treat_text|treat_text_short|simple_desc|casing_phrasing|throw_blocked_message|throw_message";
     // Where a thing was put on a person ("in your backpack").
     static readonly Regex Places = new(@"\bLOCATION_\w+ = (?<list>""[^""]*"")", RegexOptions.Compiled);
+    const string Quoted = @"""(?:[^""\\]|\\.)*""";
     // A value of theirs: a list of literals or one literal, set directly or given to Dm.named("attack_verb_simple_on", ...).
-    static Regex Values(string names) => new($@"\b(?:{names})""?\s*(?:=|,)\s*(?:string_list\(\s*)?(?:Dm\.list\((?<list>[^)]*)\)|(?<list>""(?:[^""\\]|\\.)*""))", RegexOptions.Compiled);
+    static Regex Values(string names) => new($@"\b(?:{names})""?\s*(?:=|,)\s*(?:string_list\(\s*)?(?:Dm\.list\((?<list>(?:[^()""]|{Quoted}|\((?:[^()""]|{Quoted})*\))*)\)|(?<list>{Quoted}))", RegexOptions.Compiled);
     // A job's title, its superiors, the job on an ID card: these names mean other things in other types.
     static readonly Regex JobFiles = new(@"[\\/](datum\.(job|id_trim)\.g\.cs|modules[\\/]jobs[\\/].*|id_trim[\\/].*)$", RegexOptions.Compiled);
     // The verbs of a say line, on a thing, its tongue or a mob's own; a radio channel's name is a constant.
@@ -60,8 +61,110 @@ public static class Words
         // a window's choices (code compares the answer with them, so they are not keyed in the code), a circuit component's ports
         (new(@"^(?!.*[\\/](?:admin|debug|Generated)[\\/])", RegexOptions.Compiled), new(@"\btgui_(?:alert|input_list)\((?:[^;""]|""(?:[^""\\]|\\.)*"")*?\bDm\.list\((?<list>(?:""(?:[^""\\]|\\.)*""(?:, )?)+)\)", RegexOptions.Compiled), '\0'),
         (In(@"wiremod[\\/].*"), new(@"\badd_(?:input|output|option)_port\((?<list>""[^""]*"")", RegexOptions.Compiled), '\0'),
+        // what the money is called, and what the rows of the status panel begin with
+        (In(@"economy\.g"), Values(@"MONEY_\w+"), '\0'),
+        (In(@"statpanel|overmind|ai|robot|simple_animal|mob"), new(@"(?:ref dot, |global_data\.Add\(|Dm\.list\(|\n\s+)Dm\.text\((?<list>""[^""\[]+: \[[^""]*"")", RegexOptions.Compiled), ':'),
+        // the tabs of the status panel that hold verbs
+        (In(@"datum\.verb_metadata\.g"), new(@"\bcategory = (?<list>""(?!Admin|Debug|Event)[^""]*"")", RegexOptions.Compiled), '\0'),
         (In(@"obj\.machinery\.vending\.g|vending[\\/].*"), new(@"\bDm\.kv\(""name"", (?<list>""[^""]*"")\)", RegexOptions.Compiled), '\0'),
     ];
+
+    // Texts of the types' data that a window, an examine box, a paper or a chat line shows whole: what a reagent, a bounty, an experiment, a gene or a
+    // job is, what a slime extract or an implant does, the pages of a skill book, papers and consoles found in ruins, medical records, the
+    // stages of a disease, a heretic's paths, the weather.
+    const string Shown = "effect_desc|remarks|default_raw_text|content|medical_record_text|medical_symptom_text|transmute_text|report_message|threshold_descs|symptoms"
+        + "|catalog_description|menu_description|tips|pros|cons|explanation_text|helptext|passive_descriptions|(?:pos|neg)_gameplay_desc|implant_info|implant_lore|applied_desc"
+        + "|(?:no|has)_tool_description|deep_scan_description|discovery_log|possible_answers|performance_hint|important_text|harvested_desc|withdrawal_stage_messages|stage[1-5]"
+        + "|emp_message|cooldown_message|desc_controls|added_info|possible_objectives|notice|mood_message|(?:weather|telegraph|end)_message|(?:en|dis)able_text|cultist_desc|effectdesc"
+        + "|analyzerdesc(?:damage|effect)|skill_description|cure_text|upperinfo|venus_flavor_text|guardian_fluff|creator_desc|bonus_desc|threshold_desc|messages|extended_desc|scan_desc|steps|command_desc|special_faces|dream_messages|qualities";
+    // Names that no type's own name gives: a crate's, a harvested plant's, a skin's, a sign's, a surgery's as a console lists it.
+    const string OtherNames = "crate_name|harvested_name|preview_name|sign_change_name|rnd_name|skill_name|command_name|full_name|gps_name|atmos_chambers|variant_name";
+    // Names that sentences take as a value: a stack's single piece, a plant.
+    const string Things = "singular_name|plantname";
+    // What is said of a value of the types' data inside a sentence.
+    const string SaidOf = "prompt_name|ability_action|penlight_message|breath_noise|beat_noise|taste";
+    static readonly Regex NotAdmin = new(@"^(?!.*(?:[\\/](?:admin|debug|unit_tests)[\\/]|datum\.(?:admin_verb|map_template|lazy_template|round_event_control|verb_metadata|outfit|unit_test)))", RegexOptions.Compiled);
+    static readonly Regex Described = In(@"datum\.(?:reagent[\w.]*|bounty|experiment|plant_gene|job|keybinding|techweb_node)\.g|datum\.g");
+
+    static readonly Regex HandNamed = In(@"(?:negative|neutral|positive)_quirks[\\/].*|research[\\/]designs[\\/].*|language[\\/]common|species_types[\\/].*");
+
+    static readonly (string Group, Regex Files, Regex Values)[] Whole =
+    [
+        ("misc/descriptions", NotAdmin, Values(Shown)),
+        ("misc/descriptions", Described, Values("description")),
+        ("misc/names", NotAdmin, Values(OtherNames)),
+        // types whose name and description hand-written code gives
+        ("misc/names", HandNamed, Values("name")), ("misc/descriptions", HandNamed, Values("desc")),
+        ("misc/things", NotAdmin, Values(Things)),
+        ("misc/tastes", NotAdmin, Values("taste_description|tastes")),
+        ("misc/tastes", In(@"datum\.reagent\.consumable\.g"), Values("data")),
+        ("misc/phrases", NotAdmin, Values(SaidOf)),
+        // the parts of names that code puts together: what a door being built will be, a slime extract's effect and colour, a fantasy weapon's prefix and suffix
+        ("misc/phrases", In(@"obj\.structure\.g"), Values("base_name")),
+        ("misc/phrases", In(@"obj\.item\.slimecross\.g"), Values("effect")),
+        ("misc/phrases", In(@"slimes\.g"), new(@"\bSLIME_TYPE_\w+ = (?<list>""[^""]*"")", RegexOptions.Compiled)),
+        ("misc/phrases", In(@"fantasy[\\/](?:prefixes|suffixes)"), Values(@"(?:good|bad)(?:Pre|Suf)fixes")),
+        ("misc/phrases", In(@"fantasy[\\/](?:prefixes|suffixes)"), new(@"\bpick\((?<list>""[^)]*)\)", RegexOptions.Compiled)),
+        // an energy gun's mode, a school of magic, an organ's place
+        ("misc/phrases", In(@"obj\.item\.ammo_casing\.g"), Values("select_name")),
+        ("misc/phrases", In(@"magic\.g|organ_movement\.g|surgery\.g|DNA\.g|dna\.g"), new(@"\b(?:SCHOOL|ORGAN_SLOT)_\w+ = (?<list>""[^""_]*"")", RegexOptions.Compiled)),
+        // a food's quality, the size of a robot customer's serving, the sides of a coin, how a first-aid analyzer cheers up, why prices rise, what a drone is said to lack
+        ("misc/phrases", In(@"__DEFINES[\\/]food"), new(@"\bFOOD_QUALITY_\w+, (?<list>""[^""]*"")", RegexOptions.Compiled)),
+        ("misc/phrases", NotAdmin, Values("serving_sizes|sideslist|encouragements|poss_reasons|faux_gadgets|faux_problems")),
+        // what one does with food and drink; about somebody else the sentence adds an "s"
+        ("misc/verbs", NotAdmin, new(@"\beat_?verbs?(?:"",| =)[^;""]*?(?:pick|Dm\.list)\((?<list>(?:[^()""]|" + Quoted + @"|\((?:[^()""]|" + Quoted + @")*\))*)\)", RegexOptions.Compiled)),
+        ("misc/speech", NotAdmin, Values("inherent")), // laws, which the core finds as it does a mob's line
+        // a parrot's own words, before it learns any; the prefix that names a radio channel is not said
+        ("misc/speech", In(@"parrot[\\/](?:_parrot|poly)"), new(@"(?:default_phrases \?\?= Dm\.list|phrases_to_return, (?:Dm\.list|pick))\((?<list>(?:[^()""]|" + Quoted + @"|\((?:[^()""]|" + Quoted + @")*\))*)\)", RegexOptions.Compiled)),
+    ];
+
+    // Lines of tg's strings folder that a player reads whole, by the file and the lists of it that are taken (none: all of them): tips, what a paper of junk mail or a fishing
+    // tip says, a heretic's whispers, an employer's words, the drones' adventures. Lines put together from picked words (@pick) are not among them.
+    static readonly (string Group, string File, string Lists)[] Strings =
+    [
+        ("misc/strings", "tips.txt", null), ("misc/strings", "sillytips.txt", null), ("misc/strings", "chemistrytips.txt", null),
+        ("misc/strings", "fishing_tips.txt", null), ("misc/strings", "junkmail.txt", null),
+        ("misc/strings", "antagonist_flavor/heretic_influences.json", "drain_message|examine|hypnosis"),
+        ("misc/phrases", "antagonist_flavor/heretic_influences.json", "prefix|postfix|drained"), // the two halves of an influence's name
+        ("misc/strings", "antagonist_flavor/traitor_flavor.json", "allies|goal|introduction|uplink|roundend_report"),
+        ("misc/strings", "antagonist_flavor/malfunction_flavor.json", "allies|goal|introduction|zeroth_law|roundend_report"),
+        ("misc/strings", "antagonist_flavor/spy_objective.json", "objective_body"),
+        ("misc/strings", "valentines.json", null), ("misc/strings", "flavor_reports.json", "reports|intern_reports"), ("misc/strings", "mother.json", "do_something|be_upset|get_reprimanded"),
+        ("misc/strings", "exoadventures/*.json", "adventure_name|description|name|delay_message|deep_scan_description"),
+        // what mobs of the game say
+        ("misc/speech", "wisdoms.txt", null), ("misc/speech", "eigenstasium.json", null), ("misc/speech", "bane.json", null),
+    ];
+
+    /// <summary>The texts in <paramref name="list"/>, code of a list of literals or one literal, that a client can find as a whole: no text with a value put in or a <c>%NAME</c> replaced later.</summary>
+    public static IEnumerable<string> TextsOf(string list)
+    {
+        foreach (Match m in Literal.Matches(list))
+            if (Usable(SyntaxFactory.ParseToken(m.Value).ValueText) is { } text) yield return text;
+    }
+
+    // a text as its entry holds it, a template: "[" is escaped there; null when it cannot be found by its English
+    static string Usable(string text)
+    {
+        text = Regex.Replace(Span.Replace(text.Trim(), "$1"), @"\\(?:im)?proper ?", "").Trim();
+        return !text.Contains('\\') && !text.StartsWith('/') && !Regex.IsMatch(text, @"%[A-Z]{2,}|@pick|\[\]") && Regex.IsMatch(text, "[A-Za-z]{2}") ? text.Replace("[", "\\[") : null;
+    }
+
+    /// <summary>The lines of a file of tg's strings folder: of a text file each, of a JSON file those of the lists (or fields) that <paramref name="lists"/> names, wherever they are.</summary>
+    public static IEnumerable<string> LinesOf(string path, string lists)
+    {
+        IEnumerable<string> lines = path.EndsWith(".json", StringComparison.Ordinal)
+            ? Leaves(System.Text.Json.JsonDocument.Parse(File.ReadAllText(path)).RootElement, lists == null, new Regex($"^(?:{lists})$"))
+            : File.ReadLines(path);
+        return lines.Select(Usable).Where(line => line != null);
+    }
+
+    static IEnumerable<string> Leaves(System.Text.Json.JsonElement e, bool taken, Regex lists) => e.ValueKind switch
+    {
+        System.Text.Json.JsonValueKind.String when taken => [e.GetString()],
+        System.Text.Json.JsonValueKind.Array => e.EnumerateArray().SelectMany(item => Leaves(item, taken, lists)),
+        System.Text.Json.JsonValueKind.Object => e.EnumerateObject().SelectMany(field => Leaves(field.Value, taken || lists.IsMatch(field.Name), lists)),
+        _ => [],
+    };
 
     static Regex In(string file) => new($@"[\\/](?:{file})\.cs$", RegexOptions.Compiled);
 
@@ -89,9 +192,14 @@ public static class Words
             ("misc/emote_messages", Values(EmoteTexts), EmoteFiles, new(StringComparer.Ordinal)),
         };
         var labels = new SortedSet<string>(StringComparer.Ordinal);
+        var whole = Whole.Select(w => w.Group).Concat(Strings.Select(s => s.Group)).Distinct().ToDictionary(name => name, _ => new SortedSet<string>(StringComparer.Ordinal));
         foreach (string file in Code(repo))
         {
-            string text = Regex.Replace(File.ReadAllText(file), @"//[^\n]*", "");
+            string text = Regex.Replace(File.ReadAllText(file), @"(?<!:)//[^\n]*", "");
+            foreach (var (name, files, values) in Whole)
+                if (files.IsMatch(file))
+                    foreach (Match value in values.Matches(text)) whole[name].UnionWith(TextsOf(value.Groups["list"].Value)
+                        .SelectMany<string, string>(t => name == "misc/speech" ? [Regex.Replace(t, "^:e ", "")] : name == "misc/verbs" ? [t, t + "s"] : [t]));
             foreach (var (files, values, separator) in Labels)
                 if (files.IsMatch(file))
                     foreach (Match value in values.Matches(text))
@@ -111,6 +219,18 @@ public static class Words
         }
         RemoveShown(repo, labels);
         Add(repo, "misc/labels", labels);
+        string strings = Path.Combine(repo, "..", "tgstation", "strings");
+        foreach (var (name, file, lists) in Strings)
+            foreach (string path in Directory.EnumerateFiles(Path.Combine(strings, Path.GetDirectoryName(file)), Path.GetFileName(file)).Order(StringComparer.Ordinal))
+                whole[name].UnionWith(LinesOf(path, lists));
+        // a sentence finds a word by its English alone: "orange" stays the taste, and a name with the color orange chooses by the word itself
+        whole["misc/phrases"].ExceptWith(whole["misc/tastes"]);
+        foreach (var (name, found) in whole)
+        {
+            // the core finds a mob's line among those of misc/speech alone, and a sentence its words among the word files
+            if (name != "misc/speech" && !FluentMessages.IsWords(name)) RemoveShown(repo, found);
+            Add(repo, name, found);
+        }
         return 0;
     }
 

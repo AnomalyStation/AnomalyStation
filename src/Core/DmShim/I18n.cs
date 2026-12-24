@@ -168,12 +168,18 @@ public static class I18n
 
     /// <summary>
     /// <paramref name="left"/>, what string work left of the kept text <paramref name="made"/> ("crowbar" of "frozen crowbar"), with
-    /// the record it had as a value of that text. One that was no text of the game there (a player's own) stays without a record.
+    /// the record it had as a value of that text; the whole of it, but for the marks <c>\proper</c> and <c>\improper</c>, keeps its own. One that was no text of the game there (a player's own) stays without a record.
     /// </summary>
     public static string LeftOf(string made, string left)
     {
         if (string.IsNullOrEmpty(left) || OfString(made) is not { } record) return left;
         string shown = DmTextRender.StripMarkers(left);
+        if (shown == DmTextRender.StripMarkers(made))
+        {
+            left = new string(left.AsSpan());
+            OfKept.Add(left, record);
+            return left;
+        }
         foreach (Arg part in record.Args)
         {
             if (part.Text != shown || (part.Nested ?? (part.Key == null ? null : new Record(part.Key, Array.Empty<Arg>()))) is not { } own) continue;

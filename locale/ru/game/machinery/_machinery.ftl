@@ -44,7 +44,7 @@ replaced-with = { CAPITALIZE(CASE($a1, "nom")) } заменён{ GENDER($a1) ->
 # BandaStation: code/game/machinery/_machinery.dm
 it-contains-the-following-parts = Внутри имеются следующие компоненты:
 # machine draft
-text = { CAPITALIZE($a1) } { $a2 }.
+text = { CAPITALIZE($a1) } { CASE($a2, "nom") }.
 # BandaStation: code/game/machinery/_machinery.dm
 it-looks-broken-and-non-functional = Выглядит сломано и нефункционально.
 # BandaStation: code/game/machinery/_machinery.dm

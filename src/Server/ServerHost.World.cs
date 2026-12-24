@@ -11,6 +11,7 @@ using Anomaly.Server.Replication;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -1392,7 +1393,7 @@ public sealed partial class ServerHost
                 if (s.CloseReason == DisconnectReason.None)
                 {
                     s.CloseReason = DisconnectReason.Refused;
-                    s.CloseText = "The world could not take the player in.";
+                    s.CloseText = Tx.the_world_could_not_take_the_player_in.Text;
                 }
                 continue;
             }
@@ -1415,7 +1416,7 @@ public sealed partial class ServerHost
                 if (s.CloseReason == DisconnectReason.None)
                 {
                     s.CloseReason = DisconnectReason.Refused;
-                    s.CloseText = login.Error != null ? "client/New failed: " + login.Error.Message : "client/New refused the connection.";
+                    s.CloseText = login.Error != null ? I18n.Kept(Tx.client_new_failed, login.Error.Message) : Tx.client_new_refused_the_connection.Text;
                 }
             }
         }

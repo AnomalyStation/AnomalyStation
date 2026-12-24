@@ -106,13 +106,13 @@ public static class Loc
         => string.Join(" ", english).Contains(search, StringComparison.OrdinalIgnoreCase)
             || english.Any(text => Find(text)?.Contains(search, StringComparison.OrdinalIgnoreCase) == true);
 
-    // A whole text of the interface: a job's title stands alone in many windows, so there it is more than a word of a sentence.
+    // A whole text of the interface: a job's title stands alone in many windows, so there it is more than a word of a sentence; so do a plant and a piece of a stack.
     private static string Label(string text, bool jobs = true) => Whole(text) ?? (jobs ? JobTitle(text) : null);
 
     private static string JobTitle(string text)
     {
         foreach (TextKey key in _words[text])
-            if (key.Id.StartsWith("misc/jobs/", StringComparison.Ordinal) && Entry(key) is var (group, name) && Messages.Has(group, name))
+            if ((key.Id.StartsWith("misc/jobs/", StringComparison.Ordinal) || key.Id.StartsWith("misc/things/", StringComparison.Ordinal)) && Entry(key) is var (group, name) && Messages.Has(group, name))
                 return Messages.Render(group, name, null);
         return null;
     }
@@ -139,6 +139,9 @@ public static class Loc
         {
             int at = text.IndexOf(joint, StringComparison.Ordinal);
             if (at <= 0) continue;
+            // a label may hold the joint itself ("Free look: face the aim: 0.5 s")
+            for (int next = text.IndexOf(joint, at + joint.Length, StringComparison.Ordinal); next > 0; next = text.IndexOf(joint, next + joint.Length, StringComparison.Ordinal))
+                if (Label(text.Substring(0, next)) != null) at = next;
             string head = text.Substring(0, at), tail = text.Substring(at + joint.Length);
             string headFound = Label(head) ?? (joint == ": " ? Whole(head + ":")?.TrimEnd(':') : null) ?? Words(head, record: false);
             string tailFound = Part(tail);
@@ -212,7 +215,10 @@ public static class Loc
         System.Threading.Tasks.Parallel.ForEach(classes, type => System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle));
         Dictionary<ulong, TextKey> keys = TextKey.All(classes);
         ILookup<bool, TextKey> plain = keys.Values.Where(key => key.Shown != null).ToLookup(key => FluentMessages.IsWords(Entry(key).Group));
-        _words = plain[true].OrderBy(key => key.Id, StringComparer.Ordinal).ToLookup(key => key.Shown, StringComparer.Ordinal);
+        // a plant's name ("Apple Tree") is in small letters inside a sentence
+        _words = plain[true].OrderBy(key => key.Id, StringComparer.Ordinal)
+            .SelectMany(key => Entry(key).Group == "misc/things" && key.Shown.ToLowerInvariant() is var small && small != key.Shown ? new[] { (key.Shown, key), (small, key) } : [(key.Shown, key)])
+            .ToLookup(word => word.Item1, word => word.key, StringComparer.Ordinal);
         _byText = plain[false].OrderBy(Rank).ToLookup(key => key.Shown, StringComparer.OrdinalIgnoreCase);
         _keys = keys;
     }
@@ -299,6 +305,9 @@ public static class Loc
         return english;
     }
 
+    /// <summary>The translation of a whole text of the game (a paper found in a ruin), never of a part of it: a player's own text stays as written.</summary>
+    public static string TextOf(string english) => Whole(english) ?? english;
+
     // A text found with no key, by its English. tg capitalizes names and the starts of sentences in code, so a text
     // with a capital that the entry's own English lacks is shown with a capital.
     private static string Whole(string english, Func<TextKey, bool> of = null)
@@ -374,8 +383,14 @@ public static class Loc
             if (name == null) return null;
             Names.AddOrUpdate(record, name);
         }
-        lock (Cache) Cache[name] = name;
-        return name;
+        return Settled(name);
+    }
+
+    /// <summary>A text that is in the language already, for code that looks it up again (a label, a longer text): the answer is the text itself, so the words of a player in it are not taken for the game's.</summary>
+    public static string Settled(string text)
+    {
+        lock (Cache) Cache[text] = text;
+        return text;
     }
 
     // A record in the language: null when the language has no message for its key. <tagged> translates an argument that holds tags.

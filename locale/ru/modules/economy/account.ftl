@@ -18,5 +18,5 @@ nanotrasen-shift-payment = Нанотрейзен: Оплата смены
 error-aborted-unable-to-contact-departme = ОШИБКА: { $a1 } отменена. Не удалось связаться со счётом отдела.
 # BandaStation: code/modules/economy/account.dm
 error-aborted-departmental-funds-insuffi = ОШИБКА: { $a1 } отменена. Средств отдела недостаточно.
-# BandaStation: code/modules/economy/account.dm
-processed-account-now-holds = { CAPITALIZE($a1) } успешна. На аккаунте теперь { $a2 }{ $a3 }.
+# machine draft
+processed-account-now-holds = Операция «{ $a1 }» выполнена. На счёте теперь { $a2 } кр.

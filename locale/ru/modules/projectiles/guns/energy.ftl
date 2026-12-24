@@ -52,3 +52,5 @@ shot = { $a1 } { $a1 ->
 immense-pain = невыносимой боли
 # machine draft
 their-wounds = полученных ран
+# machine draft
+text = { CASE($a1, "nom") }

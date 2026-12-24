@@ -305,6 +305,12 @@ public class ActionsMenuClientTests
         Assert.Equal(-1, ActionsMenu.ItemAt(menu, menu.Window.Left - 5, menu.Items[0].Top + 1));
         Assert.Equal(4, ActionsMenu.SlotAt(menu.Slots, menu.Slots[3].Left + 1, menu.Slots[3].Top + 1));
 
+        // names of two lines take more room under each cell, and nothing else moves
+        ActionsMenuLayout twoLines = ActionsMenu.Layout(metrics, cell, unit, 12, 0f, nameLines: 2);
+        Assert.True(twoLines.NameHeight >= 1.7f * menu.NameHeight);
+        Assert.Equal(menu.Window.Height + 2 * (twoLines.NameHeight - menu.NameHeight), twoLines.Window.Height, 0);
+        Assert.Equal(menu.Items[0].Left, twoLines.Items[0].Left);
+
         // two hundred actions: the window stops at its share of the screen and the list scrolls, kept within its overflow
         ActionsMenuLayout longList = ActionsMenu.Layout(metrics, cell, unit, 200, 0f);
         Assert.True(longList.Window.Height <= metrics.Height * ActionsMenu.MaxHeightShare);

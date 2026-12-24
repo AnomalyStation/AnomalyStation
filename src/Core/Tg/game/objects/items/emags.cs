@@ -67,7 +67,7 @@ public partial class obj_item_card_emag : obj_item_card
             other_emag.pixel_x = pixel_x + (4 * i);
             other_emag.pixel_y = pixel_y + (4 * i);
             other_emag.layer = layer - (0.01f * i);
-            name += Dm.text("-[]", Dm.initial(other_emag, (obj_item_card_emag p) => p.name));
+            name = I18n.Kept(Tx.text, name, Dm.initial(other_emag, (obj_item_card_emag p) => p.name));
             desc += " There seems to be another card stuck to it...pretty soundly.";
         }
         return TRUE;

@@ -163,7 +163,7 @@ public partial class ConnectScreen : Control
         {
             // (a connection says nothing of how far it is: the bar creeps by the clock through each part and never reaches the part's end)
             case FeedPhase.Connecting:
-                ShowStatus(string.Create(CultureInfo.InvariantCulture, $"Connecting to {_client.Description}... {now - _connectStartedAt:0} s"), false);
+                ShowStatus(Loc.T(Tx.connecting_to_s, _client.Description, (now - _connectStartedAt).ToString("0", CultureInfo.InvariantCulture)), false);
                 _loading.Progress = Creep(0f, 0.4f, now - _connectStartedAt);
                 break;
             case FeedPhase.Joining:
@@ -530,6 +530,7 @@ public partial class ConnectScreen : Control
         _failureText = new Label { Text = failure.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center };
         _failureText.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
         _failureDetail = new Label { Text = failure.Detail, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center, Visible = failure.Detail.Length > 0 };
+        _failureDetail.AutoTranslateMode = AutoTranslateModeEnum.Disabled; // in the language already, and it may hold what an admin typed
         _failureDetail.AddThemeColorOverride("font_color", new Color(0.6f, 0.63f, 0.7f));
         var buttons = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         _retry = new Button { Text = Tx.try_reconnect.Text, Visible = failure.CanRetry };

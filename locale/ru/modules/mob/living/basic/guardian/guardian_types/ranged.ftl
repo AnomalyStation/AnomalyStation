@@ -25,3 +25,11 @@ has-crossed = { CAPITALIZE(CASE($a1, "nom")) } пересека{ GENDER($a1) ->
         [plural] ют
        *[other] ет
     } { CASE($a2, "acc") }.
+# machine draft
+snare = ловушка «{ $a1 }» ({ $a2 })
+    .gen = ловушки «{ $a1 }» ({ $a2 })
+    .dat = ловушке «{ $a1 }» ({ $a2 })
+    .acc = ловушку «{ $a1 }» ({ $a2 })
+    .ins = ловушкой «{ $a1 }» ({ $a2 })
+    .pre = ловушке «{ $a1 }» ({ $a2 })
+    .gender = female

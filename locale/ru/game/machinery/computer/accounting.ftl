@@ -6,9 +6,9 @@ raised = поднято
 cut = разрезаете
 # machine draft
 paycheck-to = Зарплата { $a1 ->
-         [raised] повышена
-        *[cut] урезана
-    } до { $a2 }{ $a3 }.
+        [raised] повышена
+       *[cut] урезана
+    } до { $a2 } кр.
 # machine draft
 paycheck = Зарплата { $a1 ->
          [raised] повышена

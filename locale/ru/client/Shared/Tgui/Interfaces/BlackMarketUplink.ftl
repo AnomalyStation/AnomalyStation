@@ -9,4 +9,4 @@ cancel = Отмена
 # machine draft
 in-stock = В наличии: { $a1 }
 # machine draft
-cr = { $a1 } кр
+cr = { $a1 } кр.

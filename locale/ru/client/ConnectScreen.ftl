@@ -28,3 +28,5 @@ host = Хост
 server-address = адрес сервера
 # machine draft
 your-name = ваше имя
+# machine draft
+connecting-to-s = Подключение к { $a1 }... { $a2 } с

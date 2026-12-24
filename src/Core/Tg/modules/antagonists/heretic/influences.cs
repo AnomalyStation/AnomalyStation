@@ -197,13 +197,13 @@ public partial class obj_effect_heretic_influence : obj_effect
             to_chat(user, span_warning(I18n.T(Tx.begins_to_fade_into_reality, this)));
         }
         var illusion = Dm.@new<obj_effect_visible_heretic_influence>(drop_location());
-        illusion.name = Dm.text("\\improper") + pick_list(HERETIC_INFLUENCE_FILE, "drained") + " " + format_text(name);
+        illusion.name = I18n.Kept(Tx.text, pick_list(HERETIC_INFLUENCE_FILE, "drained"), I18n.LeftOf(name, format_text(name) as string));
         GLOB.reality_smash_track.num_drained++;
         qdel(this);
     }
 
     // tg: code/modules/antagonists/heretic/influences.dm:273
-    public void generate_name() => name = Dm.text("\\improper") + pick_list(HERETIC_INFLUENCE_FILE, "prefix") + " " + pick_list(HERETIC_INFLUENCE_FILE, "postfix");
+    public void generate_name() => name = I18n.Kept(Tx.text, pick_list(HERETIC_INFLUENCE_FILE, "prefix"), pick_list(HERETIC_INFLUENCE_FILE, "postfix"));
 }
 
 public partial class obj_effect_visible_heretic_influence : obj_effect

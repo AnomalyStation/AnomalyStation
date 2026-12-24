@@ -195,7 +195,7 @@ public static class PaperSheet
         var open = new List<(int, int)>();
         foreach (UiValue value in data.Arr("raw_text_input"))
         {
-            string rawText = value.Str("raw_text").Trim();
+            string rawText = Loc.TextOf(value.Str("raw_text").Trim());
             if (rawText.Length == 0)
                 continue;
             string fontColor = Fallback(value.Str("color", null), data.Str("default_pen_color"));

@@ -1,5 +1,5 @@
 # machine draft
-heart-produces = { CAPITALIZE(WORD($a1)) } сердце издаёт звук: { $a2 }.
+heart-produces = { CAPITALIZE(WORD($a1)) } сердце издаёт звук: { CASE($a2, "nom") }.
 # machine draft
 clutches-at-chest-as-if-heart-is = { CAPITALIZE(CASE($a1, "nom")) } хватается за грудь, как будто сердце останавливается!
 # machine draft

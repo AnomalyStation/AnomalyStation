@@ -128,13 +128,13 @@ public partial class obj_item_gun_energy : obj_item_gun
                 continue;
             if (Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) > 0) // Don't divide by 0!!!!!
             {
-                Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from, span_warning(I18n.T(Tx.shot, HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name), Dm.eq(Dm.initial(exam_proj, (obj_projectile p) => p.damage_type), STAMINA) ? I18n.T(Tx.immense_pain) : I18n.T(Tx.their_wounds)));
+                Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from, span_warning(I18n.T(Tx.shot, HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.damage)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(I18n.T(Tx.text, for_ammo.select_name)), Dm.eq(Dm.initial(exam_proj, (obj_projectile p) => p.damage_type), STAMINA) ? I18n.T(Tx.immense_pain) : I18n.T(Tx.their_wounds)));
                 if (Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) > 0) // In case a projectile does damage AND stamina damage (Energy Crossbow)
-                    Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from_immense_p, span_warning(I18n.T(Tx.shot, HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(for_ammo.select_name)));
+                    Dm.append(ref readout, I18n.T(Tx.on_mode_before_collapsing_from_immense_p, span_warning(I18n.T(Tx.shot, HITS_TO_CRIT((Dm.num(Dm.initial(exam_proj, (obj_projectile p) => p.stamina)) * projectile_damage_multiplier) * Dm.num(for_ammo.pellets)))), span_warning(I18n.T(Tx.text, for_ammo.select_name))));
             }
             else
             {
-                Dm.append(ref readout, I18n.T(Tx.a_theoretically_infinite_number_of_shots_2, span_warning(for_ammo.select_name)));
+                Dm.append(ref readout, I18n.T(Tx.a_theoretically_infinite_number_of_shots_2, span_warning(I18n.T(Tx.text, for_ammo.select_name))));
             }
         }
 

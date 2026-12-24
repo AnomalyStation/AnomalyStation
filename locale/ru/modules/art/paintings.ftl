@@ -19,7 +19,7 @@ transaction-failure-please-try-again = Сбой транзакции. Попро
 # machine draft
 painting-patronage-cut = Картина: сокращение покровительства
 # machine draft
-cut-on-patronage-received-account-now-ho = Доля с полученного покровительства вычтена, на счёте теперь { $a1 } { $a2 }.
+cut-on-patronage-received-account-now-ho = Доля с покровительства получена, на счёте теперь { $a1 } кр.
 # machine draft
 nanotrasen-trust-foundation-thanks-you-f = Фонд доверия Нанотрейзен благодарит вас за вклад. Теперь вы официальный покровитель этой картины.
 # machine draft

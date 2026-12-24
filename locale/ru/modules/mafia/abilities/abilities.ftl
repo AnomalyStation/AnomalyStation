@@ -11,7 +11,7 @@ this-can-only-be-used-on-yourself = Это можно использовать �
 # BandaStation: code/modules/mafia/abilities/abilities.dm
 your-was-interrupted = Ваш { $a1 } был прерван!
 # BandaStation: code/modules/mafia/abilities/abilities.dm
-you-will-will-perform-self = Вы%WILL_PERFORM% готовитесь { $a1 }%SELF%
+you-will-will-perform-self = Вы%WILL_PERFORM% готовитесь { CASE($a1, "nom") }%SELF%
 # machine draft
 text = {" "}{ $a1 }.
 # BandaStation: code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm

@@ -6,6 +6,7 @@ using Anomaly.Core.Tg;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -120,7 +121,7 @@ public sealed partial class ServerHost
         try
         {
             old.log_message("was respawned by the dev auto-respawn.", LOG_GAME);
-            to_chat(old, span_boldnotice(I18n.T("Please roleplay correctly!")));
+            to_chat(old, span_boldnotice(I18n.T(Tx.please_roleplay_correctly)));
             c.screen.Cut();
             c.screen.Add(c.@void);
             mob_dead_new_player player = Dm.@new<mob_dead_new_player>();
