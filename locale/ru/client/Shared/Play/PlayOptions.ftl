@@ -188,3 +188,5 @@ second-row-action-button = Кнопка действия второго ряда
 chat-channel-wheel = Колесо каналов чата
 # machine draft
 up-a-level-flying = Уровень вверх (в полёте)
+# machine draft
+now-does-unbound = { $a1 } теперь отвечает за «{ $a2 }»; без этой клавиши теперь: { $a3 }.

@@ -850,3 +850,5 @@ obj-item-melee-touch_attack-shock--desc = Как когда шаркаешь н�
 obj-item-melee-touch_attack-smite--desc = Эта моя рука сияет грозной силой!
 # machine draft
 obj-item-melee-touch_attack-star_touch--desc = Зловещая аура, искажающая течение реальности вокруг. Тех, кто отмечен звёздной меткой, усыпляет на 4 секунды, а неотмеченным ставит метку.
+# machine draft
+obj-item-melee-skateboard-hoverboard-admin--desc = Инженерная сложность космического корабля, уместившаяся в одной доске. И такая же дорогая.

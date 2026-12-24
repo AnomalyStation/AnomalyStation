@@ -63,7 +63,7 @@ public static class ChemDispenser
                     return false;
                 return reactionSearch(reaction);
             })
-            .OrderBy(r => r.Name, StringComparer.Ordinal)
+            .OrderBy(r => r.Name, Loc.Order)
             .OrderBy(r => pinnedReactions.Contains(r.Name) ? 0 : 1)
             .ToList();
 

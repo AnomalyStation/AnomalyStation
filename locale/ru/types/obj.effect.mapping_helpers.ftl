@@ -558,3 +558,5 @@ obj-effect-mapping_helpers-ztrait_injector = инжектор z-признако
     .ins = инжектором z-признаков
     .pre = инжекторе z-признаков
     .gender = male
+# machine draft
+obj-effect-mapping_helpers-blessing--desc = Священные энергии мешают эфирному перемещению в этом месте.

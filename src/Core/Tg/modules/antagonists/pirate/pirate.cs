@@ -173,7 +173,7 @@ public partial class datum_objective_loot : datum_objective
                 break;
             Dm.append(loot_texts, E.total_printout(cargo_hold.total_report, notes: FALSE));
         }
-        return loot_texts.Join(", ");
+        return text_of_pieces(", ", loot_texts);
     }
 
     // tg: code/modules/antagonists/pirate/pirate.dm:100

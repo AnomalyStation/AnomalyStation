@@ -34,7 +34,7 @@ public partial class datum_export_lavaland : datum_export
         }
 
         if (Dm.truthy(prefix))
-            unit_name = Dm.text("[] []", prefix, unit_name);
+            unit_name = I18n.Kept(Tx.text, prefix, unit_name);
     }
 }
 
@@ -48,7 +48,7 @@ public partial class datum_export_lavaland_megafauna : datum_export_lavaland
         notes ??= TRUE;
         object dot = base.total_printout(ex, notes);
         if (Dm.truthy(dot) && Dm.truthy(notes))
-            dot = Dm.add(dot, I18n.T(Tx.on_behalf_of_the_nanotrasen_rnd_division));
+            dot = text_of_pieces("", dot, I18n.T(Tx.on_behalf_of_the_nanotrasen_rnd_division));
         return dot;
     }
 }

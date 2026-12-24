@@ -35,12 +35,10 @@ public partial class datum_market_item_hostage : datum_market_item
             specimen = ((datum_species)humie.dna.species).name;
         }
         desc = pick(Dm.list(
-            I18n.T(Tx.if_youre_looking_for_a_recently_stolen, specimen),
-            I18n.T(Tx.weve_recently_acquired_a_fine_from_a, specimen),
-            I18n.T(Tx.for_a_limited_time_were_offering_this, specimen)));
-        desc = Dm.str(desc) + I18n.T(Tx.disclaimer_the_offer_will_expire_once_th);
-        if (humie_mob)
-            desc = Dm.str(desc) + I18n.Kept(Tx.may_be_delivered_handcuffed_for_safety_o, mob.p_They());
+            I18n.Kept(Tx.if_youre_looking_for_a_recently_stolen, specimen),
+            I18n.Kept(Tx.weve_recently_acquired_a_fine_from_a, specimen),
+            I18n.Kept(Tx.for_a_limited_time_were_offering_this, specimen)));
+        desc = text_of_pieces("", desc, I18n.T(Tx.disclaimer_the_offer_will_expire_once_th), humie_mob ? I18n.Kept(Tx.may_be_delivered_handcuffed_for_safety_o, mob.p_They()) : "");
 
         price = new_price;
         RegisterSignal(mob, COMSIG_LIVING_RETURN_FROM_CAPTURE, nameof(on_return_from_capture));

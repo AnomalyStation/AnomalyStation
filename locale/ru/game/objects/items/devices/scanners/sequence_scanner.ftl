@@ -41,3 +41,5 @@ analyze-potential = Анализ потенциала
 sequence-analyzer = Анализатор последовательностей
 # machine draft
 use-primary-attack-to-scan-mutations-sec = ЛКМ — сканировать мутации, ПКМ — сканировать генетический состав
+# machine draft
+analyzer-slot = Слот анализатора:{ $a1 }

@@ -1,1 +1,15 @@
 has-died-at = <b>{ $a1 }</b> has died at <b>{ $a2 }</b>.
+fuck = FUCK
+git-gud = git gud
+god-damn-it = god damn it
+hey = hey { $a1 }
+i-hate = i{ $a1 } hate { $a2 }
+is-the-ai-rogue = is the AI rogue?
+rip = rip
+shitsec = shitsec
+why-did-i-just-drop-dead = why did i just drop dead?
+why-was-i-gibbed = why was i gibbed
+wizard = wizard?
+you-too = you too?
+dead = DEAD: { $a1 }
+says = {" "}says, "{ $a1 }"

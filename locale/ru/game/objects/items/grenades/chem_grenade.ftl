@@ -63,3 +63,53 @@ you-set-the-time-release-to-units = Вы выставляете замедлит
 please-enter-a-new-spread-amount = Введите новый радиус разброса
 # machine draft
 grenade-spread = Разброс гранаты
+# machine draft
+casing = корпус { CASE($a1, "gen") }
+    .gen = корпуса { CASE($a1, "gen") }
+    .dat = корпусу { CASE($a1, "gen") }
+    .acc = корпус { CASE($a1, "gen") }
+    .ins = корпусом { CASE($a1, "gen") }
+    .pre = корпусе { CASE($a1, "gen") }
+    .gender = male
+# machine draft
+unsecured = { GENDER($a1) ->
+         [female] незакреплённая
+         [neuter] незакреплённое
+         [plural] незакреплённые
+        *[other] незакреплённый
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+         [female] незакреплённой
+         [neuter] незакреплённого
+         [plural] незакреплённых
+        *[other] незакреплённого
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+         [female] незакреплённой
+         [neuter] незакреплённому
+         [plural] незакреплённым
+        *[other] незакреплённому
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+         [female] незакреплённую
+         [neuter] незакреплённое
+         [plural] незакреплённые
+        *[other] незакреплённый
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+         [female] незакреплённой
+         [neuter] незакреплённым
+         [plural] незакреплёнными
+        *[other] незакреплённым
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+         [female] незакреплённой
+         [neuter] незакреплённом
+         [plural] незакреплённых
+        *[other] незакреплённом
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
+# machine draft
+a-do-it-yourself = Сделай сам: { CASE($a1, "nom") }! { $a2 }
+# machine draft
+an-unsecured-assembly = Незакреплённая сборка { CASE($a1, "gen") }.

@@ -20,7 +20,7 @@ public partial class datum_uplink_item_implants_freedom : datum_uplink_item_impl
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        desc += Dm.text(" Implant has enough energy for [] uses before it becomes inert and harmlessly self-destructs.", FREEDOM_IMPLANT_CHARGES);
+        desc = text_of_pieces(" ", desc, I18n.Kept(Tx.implant_has_enough_energy_for_uses_befor, FREEDOM_IMPLANT_CHARGES));
     }
 }
 

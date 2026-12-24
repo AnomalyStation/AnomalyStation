@@ -6,3 +6,7 @@ steamed-ham = steamed ham
 burger = { $a1 } burger
 ooooooo = OoOoOoo.
 ooooooooooo = OoooOOooOoo!!
+ahh-head-of-personnel-welcome-i-hope = Ahh, Head of Personnel, welcome. I hope you're prepared for an unforgettable luncheon!
+and-you-call-these-steamed-hams-despite = And you call these steamed hams despite the fact that they are obviously microwaved?
+aurora-station-13-at-this-time-of = Aurora Station 13? At this time of shift, in this time of year, in this sector of space, localized entirely within your freezer?
+you-know-these-hamburgers-taste-quite-si = You know, these hamburgers taste quite similar to the ones they have at the Maltese Falcon.

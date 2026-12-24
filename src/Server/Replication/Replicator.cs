@@ -2357,7 +2357,7 @@ public sealed partial class Replicator : IReplicator
             UpdateViewAreas(player, full); // version 78 (DV387)
             UpdateVerbs(player, full); // version 78
             UpdateRadials(player, full);
-            UpdateUiWindows(player, full);
+            UpdateUiWindows(player, full, inputs.Localized ? owner._world : null);
             UpdateStatPanelShown(player);
             UpdateTooltip(player, full);
             UpdateCameraShake(owner, player);

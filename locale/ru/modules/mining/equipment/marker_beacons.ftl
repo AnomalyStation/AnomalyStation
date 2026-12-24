@@ -20,3 +20,5 @@ is-disintegrated-by = { CAPITALIZE(CASE($a1, "nom")) } дезинтегриру�
 use-in-hand-to-place-a-alt = Используйте в руке, чтобы установить { CASE($a1, "acc") }.{"\u000A"}Alt+клик — выбор цвета. Текущий цвет: { $a2 }.
 # machine draft
 text = { CASE($a1, "nom") }
+# machine draft
+text-2 = { WORD($a1) }{ WORD($a2) }

@@ -208,7 +208,7 @@ public static class Orbit
             else
                 categories[at].Members.Add(player);
         }
-        return categories.OrderBy(x => x.Title.ToLowerInvariant(), StringComparer.Ordinal).ToList();
+        return categories.OrderBy(x => Loc.T(x.Title).ToLowerInvariant(), StringComparer.Ordinal).ToList();
     }
 
     // tg: OrbitCollapsible.tsx:24

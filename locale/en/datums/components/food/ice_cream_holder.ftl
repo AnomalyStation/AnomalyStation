@@ -6,3 +6,4 @@ filled-with-scoops-of-ice-cream = { $a1 } filled with scoops of { $a2 } ice crea
 broken-unhappy = broken, unhappy
 filled-with-scoops-of-ice-cream-thats = { $a1 } filled with scoops of { $a2 } ice cream. That's as many as { $a3 } scoops!
 too-many-scoops = too many scoops!
+the-cone-and-what-it-holds = { $a1 } { $a2 }

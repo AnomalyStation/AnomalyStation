@@ -41,3 +41,5 @@ destination = Пункт назначения: { $a1 }<br/>
 contents = Содержимое: <br/>
 # machine draft
 stamp-below-to-confirm-receipt-of-goods = <h4>Поставьте печать ниже, чтобы подтвердить получение товара:</h4>
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

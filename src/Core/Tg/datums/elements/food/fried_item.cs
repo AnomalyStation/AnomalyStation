@@ -48,19 +48,19 @@ public partial class datum_element_fried_item : datum_element
         {
             await this_food.add_atom_colour(fried_colors[1], FIXED_COLOUR_PRIORITY);
             this_food.name = I18n.Kept(Tx.lightly_fried, this_food.name);
-            this_food.desc += I18n.T(Tx.its_been_lightly_fried_in_a_deep);
+            this_food.desc = I18n.Kept(Tx.text, this_food.desc, I18n.T(Tx.its_been_lightly_fried_in_a_deep));
         }
         else if (Dm.in_to(sw__1, FRYING_TIME_FRIED, FRYING_TIME_PERFECT))
         {
             await this_food.add_atom_colour(fried_colors[2], FIXED_COLOUR_PRIORITY);
             this_food.name = I18n.Kept(Tx.fried, this_food.name);
-            this_food.desc += I18n.T(Tx.its_been_fried_increasing_its_tastiness, rand(1, 75));
+            this_food.desc = I18n.Kept(Tx.text, this_food.desc, I18n.Kept(Tx.its_been_fried_increasing_its_tastiness, rand(1, 75)));
         }
         else if (Dm.in_to(sw__1, FRYING_TIME_PERFECT, FRYING_TIME_BURNT))
         {
             await this_food.add_atom_colour(fried_colors[3], FIXED_COLOUR_PRIORITY);
             this_food.name = I18n.Kept(Tx.deep_fried, this_food.name);
-            this_food.desc += I18n.T(Tx.deep_fried_to_perfection);
+            this_food.desc = I18n.Kept(Tx.text, this_food.desc, I18n.T(Tx.deep_fried_to_perfection));
         }
         else if (Dm.in_to(sw__1, FRYING_TIME_BURNT, INFINITY))
         {

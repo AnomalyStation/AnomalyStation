@@ -28,8 +28,8 @@ public partial class datum_brain_trauma_mild_phobia : datum_brain_trauma_mild
             phobia_type = pick(GLOB.phobia_types);
 
         gain_text = span_warning(I18n.T(Tx.you_start_finding_very_unnerving, phobia_type));
-        lose_text = span_notice(I18n.T(Tx.you_no_longer_feel_afraid_of, phobia_type));
-        scan_desc += Dm.text(" of []", phobia_type);
+        lose_text = I18n.Kept(Tx.text_2, I18n.Kept(Tx.you_no_longer_feel_afraid_of, phobia_type)); // span_notice, kept until the phobia is gone
+        scan_desc = I18n.Kept(Tx.text, scan_desc, I18n.Kept(Tx.of, phobia_type));
         await base.New(__extra);
     }
 

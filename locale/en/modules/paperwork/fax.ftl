@@ -28,3 +28,7 @@ remove-network-safeties = Remove network safeties
 insert-into-fax-machine = Insert into fax machine
 fax-request = { $a1 }<b><font color=green>FAX REQUEST: </font>{ $a2 }:</b> { $a3 } { $a4 } { $a5 }
 sent-a-fax-message-from-to = sent a fax message from { $a1 }/{ $a2 }{ $a3 } to { $a4 }
+unregistered-fax = Unregistered fax { $a1 }
+fax-notificator = Fax Notificator
+pda-program = PDA Program
+your-fax-has-received-a-new-message = Your fax { $a1 } has received a new message from { $a2 }

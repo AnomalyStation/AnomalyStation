@@ -109,9 +109,9 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
         if (Dm.truthy(base_name))
             name = I18n.Kept(Tx.text, base_name, get_blood_string());
         if (Dm.truthy(base_suffix))
-            name = I18n.Kept(Tx.text, Dm.truthy(base_name) ? name : get_blood_string(), base_suffix);
+            name = I18n.Kept(Tx.with_suffix, Dm.truthy(base_name) ? name : get_blood_string(), base_suffix);
         if (Dm.truthy(dried) && Dm.truthy(dry_prefix))
-            name = I18n.Kept(Tx.text, dry_prefix, name);
+            name = I18n.Kept(Tx.dry, dry_prefix, name);
         return dot;
     }
 

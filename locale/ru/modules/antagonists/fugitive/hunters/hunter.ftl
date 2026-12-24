@@ -74,3 +74,5 @@ all-of-the-fugitives-survived-and-avoide = Все беглецы выжили и
 prank-call = Ложный вызов!
 # machine draft
 s-were-called-yet-there-were-no = Охотников ({ $a1 }) вызвали, а беглецов-то и не было...?
+# machine draft
+and-s-tried-to-hunt-them-down = ...А выследить их пытались охотники ({ WORD($a2) }), числом <B>{ $a1 }</B>!

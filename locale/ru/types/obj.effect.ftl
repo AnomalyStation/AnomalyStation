@@ -2146,3 +2146,11 @@ obj-effect-weakpoint--desc = По земле тянется подозрител
 obj-effect-weakpoint-big--desc = По земле тянется подозрительная трещина. От этой вам особенно не по себе.
 # machine draft
 obj-effect-wisp--desc = Рад осветить вам путь.
+# machine draft
+obj-effect-fun_balloon--desc = Вот это будет умора.
+# machine draft
+obj-effect-fun_balloon-scatter--desc = Когда он лопнет, здесь вас уже не окажется.
+# machine draft
+obj-effect-fun_balloon-sentience--desc = Когда он лопнет, вокруг кое-что станет куда более разумным.
+# machine draft
+obj-effect-timestop--desc = ЗА ВАРУДО

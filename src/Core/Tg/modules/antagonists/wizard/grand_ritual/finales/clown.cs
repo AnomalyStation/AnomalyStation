@@ -24,7 +24,7 @@ public partial class datum_mood_event_clown_world : datum_mood_event
     [DmParams("param")]
     public override async DmTask add_effects(params object[] __extra)
     {
-        description = I18n.T(Tx.i_love_working_at_clown_research_station, station_name());
+        description = I18n.Kept(Tx.i_love_working_at_clown_research_station, station_name());
     }
 }
 

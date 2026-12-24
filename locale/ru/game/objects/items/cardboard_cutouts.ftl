@@ -12,3 +12,5 @@ voila-you-give-a-new-look = Вуаля! Вы даёте { CASE($a1, "dat") } н�
 right-first = Сначала правую { CASE($a1, "acc") }!
 # machine draft
 take-the-cap-off-first = Сначала снимите колпачок!
+# machine draft
+its-been-pushed-over = { $a1 } Фигуру опрокинули.

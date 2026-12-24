@@ -557,7 +557,7 @@ public partial class datum_deathmatch_lobby
             DmList mod_names = Dm.list();
             foreach (object modifier_path in Dm.each(modifiers))
                 Dm.append(mod_names, Dm.initial(modifier_path, (datum_deathmatch_modifier p) => p.name));
-            data["active_mods"] = Dm.text("Selected modifiers: []", english_list(mod_names));
+            data["active_mods"] = I18n.T(Tx.selected_modifiers, english_list(mod_names));
         }
 
         if (is_player && info(user.ckey, players)["loadout"] != null)

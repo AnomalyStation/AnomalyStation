@@ -1,5 +1,5 @@
 # machine draft
-text = { $a1 } { $a2 }
+text = { WORD($a1) } { WORD($a2) }
 # BandaStation: code/game/machinery/slotmachine.dm
 spits-your-coin-back-out = { CAPITALIZE($a1) } выплевывает монету обратно!
 # BandaStation: code/game/machinery/slotmachine.dm

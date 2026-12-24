@@ -18,3 +18,4 @@ order-2 = Order{ $a1 }: { $a2 }<br/>
 destination = Destination: { $a1 }<br/>
 contents = Contents: <br/>
 stamp-below-to-confirm-receipt-of-goods = <h4>Stamp below to confirm receipt of goods:</h4>
+text = { $a1 }{ $a2 }

@@ -1002,7 +1002,7 @@ public partial class obj_item_storage_box_syndie_kit_imp_deathrattle : obj_item_
 
         foreach (object i in Dm.each(implants))
             group.register(i as obj_item_implant_deathrattle);
-        desc += I18n.T(Tx.the_implants_are_registered_to_the_group, group.name);
+        desc = I18n.Kept(Tx.text, desc, I18n.Kept(Tx.the_implants_are_registered_to_the_group, group.name));
     }
 }
 

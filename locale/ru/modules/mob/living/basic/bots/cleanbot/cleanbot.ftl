@@ -22,3 +22,7 @@ couldnt-attach = не удалось прикрепить!
 buzzes-oddly = { CAPITALIZE(CASE($a1, "nom")) } странно жужжит!
 # machine draft
 sprays-hydrofluoric-acid-at = { CAPITALIZE(CASE($a1, "nom")) } обрызгивает { CASE($a2, "acc") } плавиковой кислотой!
+# machine draft
+title-after-the-name = { WORD($a1) } { WORD($a2) }
+# machine draft
+title-before-the-name = { WORD($a1) } { WORD($a2) }

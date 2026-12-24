@@ -69,3 +69,7 @@ these-pages-dont-seem-to-take-the = Эти страницы плохо впит�
 no-description-recorded-this-is-an-error = Описание не записано — это ошибка. Сообщите о недостающем исследовании.
 # machine draft
 read = Читать
+# machine draft
+text = { WORD($a1) }
+# machine draft
+of = { WORD($a1) }: { WORD($a2) }

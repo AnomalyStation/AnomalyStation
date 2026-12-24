@@ -202,7 +202,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
             investigate_log(Dm.text("Blacklisted item found on in-transit Cargo Shuttle: [] ([])", thing_sent_home, thing_sent_home.type), INVESTIGATE_CARGO);
 
         message_admins("Blacklisted item found on in-transit Cargo Shuttle. See cargo logs for more details.");
-        SSshuttle.centcom_message = "Contraband found on Cargo Shuttle. This has been returned via drop pod.";
+        SSshuttle.centcom_message = I18n.T(Tx.contraband_found_on_cargo_shuttle_this_h);
         return dot;
     }
 
@@ -446,7 +446,7 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
         datum_bank_account cargo_budget = SSeconomy.get_dep_account(ACCOUNT_CAR);
         float presale_points = cargo_budget.account_balance;
 
-        string msg = "";
+        DmList sold = Dm.list(); // tg adds each line to a text (text_of_pieces)
 
         var report = Dm.@new<datum_export_report>();
 
@@ -476,10 +476,11 @@ public partial class obj_docking_port_mobile_supply : obj_docking_port_mobile
             if (!Dm.truthy(export_text))
                 continue;
 
-            msg += Dm.text("[]", export_text) + "\n";
+            sold.Add(export_text, "\n");
             cargo_budget.adjust_money(report.total_value[exported_datum]);
         }
 
+        string msg = text_of_pieces("", sold);
         SSshuttle.centcom_message = msg;
         if (Dm.truthy(report.exported_atoms.len))
             investigate_log(Dm.text("contents sold for [] []. Contents: []. Message: []", cargo_budget.account_balance - presale_points, MONEY_NAME, report.exported_atoms.Join(","), msg), INVESTIGATE_CARGO);

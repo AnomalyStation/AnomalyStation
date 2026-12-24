@@ -31,7 +31,7 @@ public partial class datum_wound_burn : datum_wound
             qdel(current_gauze);
             // oops your existing gauze got burned, need a new one now
             obj_effect_decal_cleanable_ash ash = Dm.@new<obj_effect_decal_cleanable_ash>(limb.drop_location());
-            ash.desc += I18n.T(Tx.it_looks_like_it_used_to_be);
+            ash.desc = I18n.Kept(Tx.text_4, ash.desc, I18n.T(Tx.it_looks_like_it_used_to_be));
         }
 
         await base.wound_injury(old_wound, attack_direction);

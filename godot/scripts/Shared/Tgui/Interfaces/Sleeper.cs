@@ -38,7 +38,7 @@ public static class Sleeper
         UiValue occupant = data.Field("occupant");
         // tg: Sleeper.jsx:35  the chems sorted by their lower-cased names (JavaScript's < on strings compares UTF-16 code units)
         IEnumerable<UiValue> chems = (data.Field("chems")?.Items ?? Array.Empty<UiValue>())
-            .OrderBy(chem => chem.Str("name").ToLowerInvariant(), StringComparer.Ordinal);
+            .OrderBy(chem => Loc.T(chem.Str("name")).ToLowerInvariant(), StringComparer.Ordinal);
         string occupantName = occupant.Str("name");
         string stat = occupant.Str("stat");
 

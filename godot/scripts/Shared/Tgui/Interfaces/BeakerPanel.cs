@@ -43,7 +43,7 @@ public static class BeakerPanel
         // the options sorted by their text; the dropdown speaks in texts, so a text two options share gets its type's last word
         List<Option> Options(string key, Func<UiValue, string> text)
         {
-            var list = c.Data.Arr(key).Select(e => new Option(e.Str("id"), text(e))).OrderBy(o => o.Text, StringComparer.Ordinal).ToList();
+            var list = c.Data.Arr(key).Select(e => new Option(e.Str("id"), text(e))).OrderBy(o => o.Text, Loc.Order).ToList();
             var seen = new HashSet<string>();
             return list.Select(o => seen.Add(o.Text) ? o : new Option(o.Id, o.Text + " [" + o.Id[(o.Id.LastIndexOf('/') + 1)..] + "]")).ToList();
         }

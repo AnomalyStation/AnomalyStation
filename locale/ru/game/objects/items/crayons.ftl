@@ -123,7 +123,7 @@ a-color-that-dark-on-an-object = Такой тёмный цвет на тако�
 # machine draft
 invalid-pipe-color = неверный цвет трубы!
 # machine draft
-painted-in-color = покрашено в { $a1 } цвет
+painted-in-color = покрашено в { WORD($a1) } цвет
 # machine draft
 capped = с колпачком
 # machine draft

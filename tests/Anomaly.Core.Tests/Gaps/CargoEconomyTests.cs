@@ -250,6 +250,19 @@ public class CargoEconomyTests
     }
 
     [Fact]
+    public void The_console_shows_its_window_on_a_map_without_the_cargo_shuttle()
+    {
+        Cargo c = Room(9608);
+        var console = Place<obj_machinery_computer_cargo>(c.R, 4, 5);
+        c.R.In(() => SSshuttle.supply = null);
+        DmList data = c.R.In(() => (DmList)Waiting.NoSleep(console.ui_data(c.Bob)));
+        Assert.Equal("Missing", data["location"]);
+        Assert.Equal(FALSE, data["docked"]);
+        Assert.Equal(TRUE, c.R.In(() => Waiting.NoSleep(console.add_item(c.Bob, Dm.text("[]", typeof(datum_supply_pack_organic_hydroponics_beekeeping_fullkit))))));
+        c.R.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void A_goody_needs_a_private_purchase_and_a_private_order_charges_on_delivery()
     {
         Cargo c = Room(9607);

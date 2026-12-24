@@ -262,3 +262,411 @@ obj-machinery-vending-wardrobe-science_wardrobe--desc = Простой торг�
 obj-machinery-vending-wardrobe-sec_wardrobe--desc = Торговый автомат с одеждой для службы безопасности и всего, что с ней связано!
 # machine draft
 obj-machinery-vending-wardrobe-viro_wardrobe--desc = Нестерилизованная машина, выдающая одежду для вирусологов.
+# machine draft
+obj-machinery-vending = торговый автомат Vendomat
+    .gen = торгового автомата Vendomat
+    .dat = торговому автомату Vendomat
+    .acc = торговый автомат Vendomat
+    .ins = торговым автоматом Vendomat
+    .pre = торговом автомате Vendomat
+    .gender = male
+# machine draft
+obj-machinery-vending-assist = торговый автомат Part-Mart
+    .gen = торгового автомата Part-Mart
+    .dat = торговому автомату Part-Mart
+    .acc = торговый автомат Part-Mart
+    .ins = торговым автоматом Part-Mart
+    .pre = торговом автомате Part-Mart
+    .gender = male
+# machine draft
+obj-machinery-vending-autodrobe = торговый автомат AutoDrobe
+    .gen = торгового автомата AutoDrobe
+    .dat = торговому автомату AutoDrobe
+    .acc = торговый автомат AutoDrobe
+    .ins = торговым автоматом AutoDrobe
+    .pre = торговом автомате AutoDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-boozeomat = торговый автомат Booze-O-Mat
+    .gen = торгового автомата Booze-O-Mat
+    .dat = торговому автомату Booze-O-Mat
+    .acc = торговый автомат Booze-O-Mat
+    .ins = торговым автоматом Booze-O-Mat
+    .pre = торговом автомате Booze-O-Mat
+    .gender = male
+# machine draft
+obj-machinery-vending-cart = торговый автомат PTech
+    .gen = торгового автомата PTech
+    .dat = торговому автомату PTech
+    .acc = торговый автомат PTech
+    .ins = торговым автоматом PTech
+    .pre = торговом автомате PTech
+    .gender = male
+# machine draft
+obj-machinery-vending-cigarette = торговый автомат ShadyCigs Deluxe
+    .gen = торгового автомата ShadyCigs Deluxe
+    .dat = торговому автомату ShadyCigs Deluxe
+    .acc = торговый автомат ShadyCigs Deluxe
+    .ins = торговым автоматом ShadyCigs Deluxe
+    .pre = торговом автомате ShadyCigs Deluxe
+    .gender = male
+# machine draft
+obj-machinery-vending-cigarette-beach = торговый автомат ShadyCigs Ultra
+    .gen = торгового автомата ShadyCigs Ultra
+    .dat = торговому автомату ShadyCigs Ultra
+    .acc = торговый автомат ShadyCigs Ultra
+    .ins = торговым автоматом ShadyCigs Ultra
+    .pre = торговом автомате ShadyCigs Ultra
+    .gender = male
+# machine draft
+obj-machinery-vending-cigarette-syndicate = торговый автомат сигарет на завтрак Waffle Co
+    .gen = торгового автомата сигарет на завтрак Waffle Co
+    .dat = торговому автомату сигарет на завтрак Waffle Co
+    .acc = торговый автомат сигарет на завтрак Waffle Co
+    .ins = торговым автоматом сигарет на завтрак Waffle Co
+    .pre = торговом автомате сигарет на завтрак Waffle Co
+    .gender = male
+# machine draft
+obj-machinery-vending-clothing = торговый автомат ClothesMate
+    .gen = торгового автомата ClothesMate
+    .dat = торговому автомату ClothesMate
+    .acc = торговый автомат ClothesMate
+    .ins = торговым автоматом ClothesMate
+    .pre = торговом автомате ClothesMate
+    .gender = male
+# machine draft
+obj-machinery-vending-coffee = торговый автомат Solar's Best Hot Drinks
+    .gen = торгового автомата Solar's Best Hot Drinks
+    .dat = торговому автомату Solar's Best Hot Drinks
+    .acc = торговый автомат Solar's Best Hot Drinks
+    .ins = торговым автоматом Solar's Best Hot Drinks
+    .pre = торговом автомате Solar's Best Hot Drinks
+    .gender = male
+# machine draft
+obj-machinery-vending-cola = торговый автомат Robust Softdrinks
+    .gen = торгового автомата Robust Softdrinks
+    .dat = торговому автомату Robust Softdrinks
+    .acc = торговый автомат Robust Softdrinks
+    .ins = торговым автоматом Robust Softdrinks
+    .pre = торговом автомате Robust Softdrinks
+    .gender = male
+# machine draft
+obj-machinery-vending-cytopro = торговый автомат CytoPro
+    .gen = торгового автомата CytoPro
+    .dat = торговому автомату CytoPro
+    .acc = торговый автомат CytoPro
+    .ins = торговым автоматом CytoPro
+    .pre = торговом автомате CytoPro
+    .gender = male
+# machine draft
+obj-machinery-vending-drugs = торговый автомат NanoDrug Plus
+    .gen = торгового автомата NanoDrug Plus
+    .dat = торговому автомату NanoDrug Plus
+    .acc = торговый автомат NanoDrug Plus
+    .ins = торговым автоматом NanoDrug Plus
+    .pre = торговом автомате NanoDrug Plus
+    .gender = male
+# machine draft
+obj-machinery-vending-engineering = торговый автомат Robco Tool Maker
+    .gen = торгового автомата Robco Tool Maker
+    .dat = торговому автомату Robco Tool Maker
+    .acc = торговый автомат Robco Tool Maker
+    .ins = торговым автоматом Robco Tool Maker
+    .pre = торговом автомате Robco Tool Maker
+    .gender = male
+# machine draft
+obj-machinery-vending-engivend = торговый автомат Engi-Vend
+    .gen = торгового автомата Engi-Vend
+    .dat = торговому автомату Engi-Vend
+    .acc = торговый автомат Engi-Vend
+    .ins = торговым автоматом Engi-Vend
+    .pre = торговом автомате Engi-Vend
+    .gender = male
+# machine draft
+obj-machinery-vending-games = торговый автомат Good Clean Fun
+    .gen = торгового автомата Good Clean Fun
+    .dat = торговому автомату Good Clean Fun
+    .acc = торговый автомат Good Clean Fun
+    .ins = торговым автоматом Good Clean Fun
+    .pre = торговом автомате Good Clean Fun
+    .gender = male
+# machine draft
+obj-machinery-vending-hotdog = торговый автомат Hotdoggo-Vend
+    .gen = торгового автомата Hotdoggo-Vend
+    .dat = торговому автомату Hotdoggo-Vend
+    .acc = торговый автомат Hotdoggo-Vend
+    .ins = торговым автоматом Hotdoggo-Vend
+    .pre = торговом автомате Hotdoggo-Vend
+    .gender = male
+# machine draft
+obj-machinery-vending-hydronutrients = торговый автомат NutriMax
+    .gen = торгового автомата NutriMax
+    .dat = торговому автомату NutriMax
+    .acc = торговый автомат NutriMax
+    .ins = торговым автоматом NutriMax
+    .pre = торговом автомате NutriMax
+    .gender = male
+# machine draft
+obj-machinery-vending-hydroseeds = торговый автомат MegaSeed Servitor
+    .gen = торгового автомата MegaSeed Servitor
+    .dat = торговому автомату MegaSeed Servitor
+    .acc = торговый автомат MegaSeed Servitor
+    .ins = торговым автоматом MegaSeed Servitor
+    .pre = торговом автомате MegaSeed Servitor
+    .gender = male
+# machine draft
+obj-machinery-vending-liberationstation = торговый автомат Liberation Station
+    .gen = торгового автомата Liberation Station
+    .dat = торговому автомату Liberation Station
+    .acc = торговый автомат Liberation Station
+    .ins = торговым автоматом Liberation Station
+    .pre = торговом автомате Liberation Station
+    .gender = male
+# machine draft
+obj-machinery-vending-magivend = торговый автомат MagiVend
+    .gen = торгового автомата MagiVend
+    .dat = торговому автомату MagiVend
+    .acc = торговый автомат MagiVend
+    .ins = торговым автоматом MagiVend
+    .pre = торговом автомате MagiVend
+    .gender = male
+# machine draft
+obj-machinery-vending-medical = торговый автомат NanoMed Plus
+    .gen = торгового автомата NanoMed Plus
+    .dat = торговому автомату NanoMed Plus
+    .acc = торговый автомат NanoMed Plus
+    .ins = торговым автоматом NanoMed Plus
+    .pre = торговом автомате NanoMed Plus
+    .gender = male
+# machine draft
+obj-machinery-vending-medical-syndicate = торговый автомат SyndiMed Plus
+    .gen = торгового автомата SyndiMed Plus
+    .dat = торговому автомату SyndiMed Plus
+    .acc = торговый автомат SyndiMed Plus
+    .ins = торговым автоматом SyndiMed Plus
+    .pre = торговом автомате SyndiMed Plus
+    .gender = male
+# machine draft
+obj-machinery-vending-medical-syndicate-cybersun = торговый автомат CyberMed ++
+    .gen = торгового автомата CyberMed ++
+    .dat = торговому автомату CyberMed ++
+    .acc = торговый автомат CyberMed ++
+    .ins = торговым автоматом CyberMed ++
+    .pre = торговом автомате CyberMed ++
+    .gender = male
+# machine draft
+obj-machinery-vending-modularpc = торговый автомат Deluxe Silicate Selections
+    .gen = торгового автомата Deluxe Silicate Selections
+    .dat = торговому автомату Deluxe Silicate Selections
+    .acc = торговый автомат Deluxe Silicate Selections
+    .ins = торговым автоматом Deluxe Silicate Selections
+    .pre = торговом автомате Deluxe Silicate Selections
+    .gender = male
+# machine draft
+obj-machinery-vending-plasmaresearch = торговый автомат Bombuddy 3000
+    .gen = торгового автомата Bombuddy 3000
+    .dat = торговому автомату Bombuddy 3000
+    .acc = торговый автомат Bombuddy 3000
+    .ins = торговым автоматом Bombuddy 3000
+    .pre = торговом автомате Bombuddy 3000
+    .gender = male
+# machine draft
+obj-machinery-vending-robotics = торговый автомат Robotech Deluxe
+    .gen = торгового автомата Robotech Deluxe
+    .dat = торговому автомату Robotech Deluxe
+    .acc = торговый автомат Robotech Deluxe
+    .ins = торговым автоматом Robotech Deluxe
+    .pre = торговом автомате Robotech Deluxe
+    .gender = male
+# machine draft
+obj-machinery-vending-security = торговый автомат SecTech
+    .gen = торгового автомата SecTech
+    .dat = торговому автомату SecTech
+    .acc = торговый автомат SecTech
+    .ins = торговым автоматом SecTech
+    .pre = торговом автомате SecTech
+    .gender = male
+# machine draft
+obj-machinery-vending-snack = торговый автомат Getmore Chocolate Corp
+    .gen = торгового автомата Getmore Chocolate Corp
+    .dat = торговому автомату Getmore Chocolate Corp
+    .acc = торговый автомат Getmore Chocolate Corp
+    .ins = торговым автоматом Getmore Chocolate Corp
+    .pre = торговом автомате Getmore Chocolate Corp
+    .gender = male
+# machine draft
+obj-machinery-vending-syndichem = торговый автомат SyndiChem
+    .gen = торгового автомата SyndiChem
+    .dat = торговому автомату SyndiChem
+    .acc = торговый автомат SyndiChem
+    .ins = торговым автоматом SyndiChem
+    .pre = торговом автомате SyndiChem
+    .gender = male
+# machine draft
+obj-machinery-vending-tool = торговый автомат YouTool
+    .gen = торгового автомата YouTool
+    .dat = торговому автомату YouTool
+    .acc = торговый автомат YouTool
+    .ins = торговым автоматом YouTool
+    .pre = торговом автомате YouTool
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-atmos_wardrobe = торговый автомат AtmosDrobe
+    .gen = торгового автомата AtmosDrobe
+    .dat = торговому автомату AtmosDrobe
+    .acc = торговый автомат AtmosDrobe
+    .ins = торговым автоматом AtmosDrobe
+    .pre = торговом автомате AtmosDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-bar_wardrobe = торговый автомат BarDrobe
+    .gen = торгового автомата BarDrobe
+    .dat = торговому автомату BarDrobe
+    .acc = торговый автомат BarDrobe
+    .ins = торговым автоматом BarDrobe
+    .pre = торговом автомате BarDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-cargo_wardrobe = торговый автомат CargoDrobe
+    .gen = торгового автомата CargoDrobe
+    .dat = торговому автомату CargoDrobe
+    .acc = торговый автомат CargoDrobe
+    .ins = торговым автоматом CargoDrobe
+    .pre = торговом автомате CargoDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-cent_wardrobe = торговый автомат CentDrobe
+    .gen = торгового автомата CentDrobe
+    .dat = торговому автомату CentDrobe
+    .acc = торговый автомат CentDrobe
+    .ins = торговым автоматом CentDrobe
+    .pre = торговом автомате CentDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-chap_wardrobe = торговый автомат DeusVend
+    .gen = торгового автомата DeusVend
+    .dat = торговому автомату DeusVend
+    .acc = торговый автомат DeusVend
+    .ins = торговым автоматом DeusVend
+    .pre = торговом автомате DeusVend
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-chef_wardrobe = торговый автомат ChefDrobe
+    .gen = торгового автомата ChefDrobe
+    .dat = торговому автомату ChefDrobe
+    .acc = торговый автомат ChefDrobe
+    .ins = торговым автоматом ChefDrobe
+    .pre = торговом автомате ChefDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-chem_wardrobe = торговый автомат ChemDrobe
+    .gen = торгового автомата ChemDrobe
+    .dat = торговому автомату ChemDrobe
+    .acc = торговый автомат ChemDrobe
+    .ins = торговым автоматом ChemDrobe
+    .pre = торговом автомате ChemDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-coroner_wardrobe = торговый автомат MortiDrobe
+    .gen = торгового автомата MortiDrobe
+    .dat = торговому автомату MortiDrobe
+    .acc = торговый автомат MortiDrobe
+    .ins = торговым автоматом MortiDrobe
+    .pre = торговом автомате MortiDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-curator_wardrobe = торговый автомат CuraDrobe
+    .gen = торгового автомата CuraDrobe
+    .dat = торговому автомату CuraDrobe
+    .acc = торговый автомат CuraDrobe
+    .ins = торговым автоматом CuraDrobe
+    .pre = торговом автомате CuraDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-det_wardrobe = торговый автомат DetDrobe
+    .gen = торгового автомата DetDrobe
+    .dat = торговому автомату DetDrobe
+    .acc = торговый автомат DetDrobe
+    .ins = торговым автоматом DetDrobe
+    .pre = торговом автомате DetDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-engi_wardrobe = торговый автомат EngiDrobe
+    .gen = торгового автомата EngiDrobe
+    .dat = торговому автомату EngiDrobe
+    .acc = торговый автомат EngiDrobe
+    .ins = торговым автоматом EngiDrobe
+    .pre = торговом автомате EngiDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-gene_wardrobe = торговый автомат GeneDrobe
+    .gen = торгового автомата GeneDrobe
+    .dat = торговому автомату GeneDrobe
+    .acc = торговый автомат GeneDrobe
+    .ins = торговым автоматом GeneDrobe
+    .pre = торговом автомате GeneDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-hydro_wardrobe = торговый автомат Hydrobe
+    .gen = торгового автомата Hydrobe
+    .dat = торговому автомату Hydrobe
+    .acc = торговый автомат Hydrobe
+    .ins = торговым автоматом Hydrobe
+    .pre = торговом автомате Hydrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-jani_wardrobe = торговый автомат JaniDrobe
+    .gen = торгового автомата JaniDrobe
+    .dat = торговому автомату JaniDrobe
+    .acc = торговый автомат JaniDrobe
+    .ins = торговым автоматом JaniDrobe
+    .pre = торговом автомате JaniDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-law_wardrobe = торговый автомат LawDrobe
+    .gen = торгового автомата LawDrobe
+    .dat = торговому автомату LawDrobe
+    .acc = торговый автомат LawDrobe
+    .ins = торговым автоматом LawDrobe
+    .pre = торговом автомате LawDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-medi_wardrobe = торговый автомат MediDrobe
+    .gen = торгового автомата MediDrobe
+    .dat = торговому автомату MediDrobe
+    .acc = торговый автомат MediDrobe
+    .ins = торговым автоматом MediDrobe
+    .pre = торговом автомате MediDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-robo_wardrobe = торговый автомат RoboDrobe
+    .gen = торгового автомата RoboDrobe
+    .dat = торговому автомату RoboDrobe
+    .acc = торговый автомат RoboDrobe
+    .ins = торговым автоматом RoboDrobe
+    .pre = торговом автомате RoboDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-science_wardrobe = торговый автомат SciDrobe
+    .gen = торгового автомата SciDrobe
+    .dat = торговому автомату SciDrobe
+    .acc = торговый автомат SciDrobe
+    .ins = торговым автоматом SciDrobe
+    .pre = торговом автомате SciDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-sec_wardrobe = торговый автомат SecDrobe
+    .gen = торгового автомата SecDrobe
+    .dat = торговому автомату SecDrobe
+    .acc = торговый автомат SecDrobe
+    .ins = торговым автоматом SecDrobe
+    .pre = торговом автомате SecDrobe
+    .gender = male
+# machine draft
+obj-machinery-vending-wardrobe-viro_wardrobe = торговый автомат ViroDrobe
+    .gen = торгового автомата ViroDrobe
+    .dat = торговому автомату ViroDrobe
+    .acc = торговый автомат ViroDrobe
+    .ins = торговым автоматом ViroDrobe
+    .pre = торговом автомате ViroDrobe
+    .gender = male

@@ -27,3 +27,6 @@ for-the-truth-about-the-arcade-centcom = { $a1 } for the truth about the arcade 
 for-those-feeling-working-at-nanotrasen = { $a1 } for those feeling { $a2 } working at Nanotrasen
 with-incredibly-important-artifact-deliv = { $a1 } with INCREDIBLY IMPORTANT ARTIFACT- DELIVER TO SCIENCE DIVISION. HANDLE WITH CARE.
 important = important { $a1 }
+text = { $a1 }{ $a2 }
+this-model-is-highly-advanced-and-capabl = {" "}This model is highly advanced and capable of compressing items, making mail's storage space comparable to standard backpack.
+this-model-is-the-most-advanced-and = {" "}This model is the most advanced and capable of performing crazy bluespace compressions, making mail's storage space comparable to bluespace backpack.

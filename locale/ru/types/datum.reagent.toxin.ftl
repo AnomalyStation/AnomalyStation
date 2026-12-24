@@ -526,3 +526,11 @@ datum-reagent-toxin-zombiepowder = Зомби-порошок
     .ins = Зомби-порошком
     .pre = Зомби-порошке
     .gender = male
+# machine draft
+datum-reagent-toxin-fakebeer = П1во
+    .gen = П1ва
+    .dat = П1ву
+    .acc = П1во
+    .ins = П1вом
+    .pre = П1ве
+    .gender = neuter

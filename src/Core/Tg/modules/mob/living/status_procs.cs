@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_status_procs;
 
 namespace Anomaly.Core.Tg;
 
@@ -727,8 +728,8 @@ public partial class mob_living : mob
         }
 
         if (!Dm.truthy(length(dat)))
-            return Dm.truthy(medical) ? "No issues have been declared." : "None";
-        return Dm.truthy(medical) ? dat.Join("<br>") : dat.Join(", ");
+            return Dm.truthy(medical) ? I18n.T(Tx.no_issues_have_been_declared) : "None";
+        return text_of_pieces(Dm.truthy(medical) ? "<br>" : ", ", dat);
     }
 
     // tg: code/modules/mob/living/status_procs.dm:526
@@ -787,7 +788,8 @@ public partial class mob_living : mob
         foreach (var personality_type in Dm.each(personalities))
         {
             var personality = (datum_personality)SSpersonalities.personalities_by_type[personality_type];
-            result.Add(span_tooltip(Dm.str(personality.desc), Dm.str(personality.name)));
+            // span_tooltip as a text with the name as its value, so a sentence can ask for the name's form
+            result.Add(I18n.T(Tx.text, personality.desc, personality.name));
         }
         return english_list(result);
     }

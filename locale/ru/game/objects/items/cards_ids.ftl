@@ -383,3 +383,13 @@ agent-card-age = Возраст на карте агента
 activate-wallet-id-spoofing-allowing-thi = Включить подмену ID в бумажнике, чтобы эта карта принудительно занимала видимый слот ID-карты?
 # machine draft
 wallet-id-spoofing = Подмена ID в бумажнике
+# machine draft
+retro-identification-card = ретро ID-карта
+    .gen = ретро ID-карты
+    .dat = ретро ID-карте
+    .acc = ретро ID-карту
+    .ins = ретро ID-картой
+    .pre = ретро ID-карте
+    .gender = female
+# machine draft
+a-card-used-to-provide-id-and = Карта, удостоверяющая личность и определяющая доступ по всей станции.

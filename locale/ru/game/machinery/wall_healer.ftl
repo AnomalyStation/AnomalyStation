@@ -155,3 +155,5 @@ restock = Пополнить
 heal-self = Вылечить себя
 # machine draft
 get-gauze = Взять марлю
+# machine draft
+text = { WORD($a1) } { WORD($a2) }

@@ -75,7 +75,7 @@ public partial class datum_component_tattoo : datum_component
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
         // SIGNAL_HANDLER
-        Dm.append(examine_list, span_boldnotice(Dm.str(tattoo_description)));
+        Dm.append(examine_list, span_boldnotice(I18n.T(Tx.text, tattoo_description)));
     }
 
     // tg: code/datums/components/tattoo.dm:47
@@ -103,6 +103,6 @@ public partial class datum_component_tattoo : datum_component
         }
 
         Dm.append(examine_list, span_notice(I18n.T(Tx.of_has_a_tattoo, tatted_limb, bodypart_owner)));
-        Dm.append(examine_list, span_boldnotice(Dm.str(tattoo_description)));
+        Dm.append(examine_list, span_boldnotice(I18n.T(Tx.text, tattoo_description)));
     }
 }

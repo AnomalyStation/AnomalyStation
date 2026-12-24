@@ -58,3 +58,4 @@ get-gauze = Get gauze
 restock = Restock
 panel = { $a1 } panel
 deconstruct = Deconstruct
+text = { $a1 } { $a2 }

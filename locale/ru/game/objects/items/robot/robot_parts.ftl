@@ -61,3 +61,13 @@ no-active-ais-detected = Активные ИИ не обнаружены.
 you-reset-s-ai-setting = Вы сбрасываете настройки ИИ { CASE($a1, "gen") }.
 # machine draft
 you-set-s-ai-setting-to = Вы задаёте настройку ИИ { CASE($a1, "gen") }: { $a2 }.
+# machine draft
+cyborg-endoskeleton = эндоскелет киборга
+    .gen = эндоскелета киборга
+    .dat = эндоскелету киборга
+    .acc = эндоскелет киборга
+    .ins = эндоскелетом киборга
+    .pre = эндоскелете киборга
+    .gender = male
+# machine draft
+a-complex-metal-backbone-with-standard-l = Сложный металлический остов со стандартными разъёмами для конечностей и креплениями псевдомышц.

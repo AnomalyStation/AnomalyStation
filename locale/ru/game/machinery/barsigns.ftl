@@ -32,3 +32,9 @@ needs-more-support = нужна дополнительная опора!
 available-signage = Доступные вывески
 # machine draft
 bar-sign = Вывеска бара
+# machine draft
+it-displays = На ней отображается «{ WORD($a1) }».
+# machine draft
+can-be-registered-with-a-set-of = {" "}Можно зарегистрировать с помощью <span class='bold'>чертежей станции</span>, чтобы связать вывеску с занимаемой ею зоной.
+# machine draft
+text-2 = { WORD($a1) }{ WORD($a2) }

@@ -34,6 +34,7 @@ Other ways to run it:
 | `godot-mono --path godot -- --connect=127.0.0.1:7777 --sim-latency 100 --sim-loss 2` | a bad network, for the prediction |
 | `godot-mono --path godot --resolution 1280x720 -- --windowed --connect=127.0.0.1:7777` | the client in a window of that size: the game starts fullscreen otherwise (the fullscreen key switches it at any time) |
 | `godot-mono --path godot -- --first-setup --connect=127.0.0.1:7777` | opens the first-run setup in the lobby again, even after it was finished (it shows by itself until its last page's Finish, and again after a reset of the settings) |
+| `godot-mono --path godot --resolution 1280x720 -- --windowed --connect=127.0.0.1:7777 --no-chat-history` | for scripted checks: the client neither shows the chat lines saved by earlier runs nor saves its own over the player's |
 | `dotnet tools/Anomaly.Tools.Bots/bin/Release/net10.0/Anomaly.Tools.Bots.dll --bots 10 --minutes 5 --behaviour mixed` | bots that join and walk around |
 
 Every server option (port, seed, record and replay, metrics) is in `config/server.txt`.

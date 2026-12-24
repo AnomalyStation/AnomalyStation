@@ -90,7 +90,7 @@ public static class DesignBrowser
                 Text = Loc.T(Tx.all_designs, root.Descendants.Count),
                 OnClick = () => OnCategorySelected(AllCategory),
             });
-        foreach (Category category in root.Subcategories.Values.OrderBy(cat => cat.Title, StringComparer.Ordinal))
+        foreach (Category category in root.Subcategories.Values.OrderBy(cat => cat.Title, Loc.Order))
             BrowserTab(tabs, category, 0, 3, selectedCategory, OnCategorySelected);
 
         // Left column
@@ -101,14 +101,14 @@ public static class DesignBrowser
         if (searchText.Length > 0)
         {
             list = new UiNode(UiKind.Fragment) { Key = "results" }.With(root.Descendants.Values
-                .OrderBy(design => design.Str("name"), StringComparer.Ordinal)
+                .OrderBy(design => design.Str("name"), Loc.Order)
                 .Where(design => Loc.Matches(searchText, design.Str("name")))
                 .Select(buildRecipeElement).ToArray());
         }
         else if (selectedCategory == AllCategory)
         {
             list = new UiNode(UiKind.Fragment) { Key = "all" }.With(root.Descendants.Values
-                .OrderBy(design => design.Str("name"), StringComparer.Ordinal)
+                .OrderBy(design => design.Str("name"), Loc.Order)
                 .Select(buildRecipeElement).ToArray());
         }
         else
@@ -153,7 +153,7 @@ public static class DesignBrowser
         });
         if (depth < maxDepth && category.Subcategories.Count > 0 && (depth > 0 || selectedCategory == category.Title))
         {
-            foreach (Category subcategory in category.Subcategories.Values.OrderBy(cat => cat.Title, StringComparer.Ordinal))
+            foreach (Category subcategory in category.Subcategories.Values.OrderBy(cat => cat.Title, Loc.Order))
                 BrowserTab(tabs, subcategory, depth + 1, maxDepth, selectedCategory, setSelectedCategory);
         }
     }
@@ -171,8 +171,8 @@ public static class DesignBrowser
     private static UiNode CategoryView(Category category, int depth, Func<UiValue, UiNode> buildRecipeElement, Func<Category, UiNode> categoryButtons)
     {
         var body = new UiNode(UiKind.Fragment) { Key = "body:" + category.AnchorKey }.With(
-            category.Children.OrderBy(design => design.Str("name"), StringComparer.Ordinal).Select(buildRecipeElement).ToArray());
-        foreach (string categoryName in category.Subcategories.Keys.OrderBy(k => k, StringComparer.Ordinal))
+            category.Children.OrderBy(design => design.Str("name"), Loc.Order).Select(buildRecipeElement).ToArray());
+        foreach (string categoryName in category.Subcategories.Keys.OrderBy(k => k, Loc.Order))
             body.With(CategoryView(category.Subcategories[categoryName], depth + 1, buildRecipeElement, categoryButtons));
 
         if (depth == 0 || category.Children.Count == 0)

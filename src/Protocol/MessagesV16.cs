@@ -253,4 +253,10 @@ public sealed class UiWindowMessage
 
     /// <summary>Version 109: tg's <c>config.interface.layout</c>, the player's layout preference for the window ("grid" or "list"), or null.</summary>
     public string Layout { get; set; }
+
+    /// <summary>
+    /// Version 125: the records behind the texts of this window that the game made with values, by their English as the data has it; null when
+    /// there are none to tell. Each is told once while the window is open.
+    /// </summary>
+    public IReadOnlyDictionary<string, TextRecord> Texts { get; set; }
 }

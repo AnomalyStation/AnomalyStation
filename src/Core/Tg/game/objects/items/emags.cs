@@ -68,7 +68,7 @@ public partial class obj_item_card_emag : obj_item_card
             other_emag.pixel_y = pixel_y + (4 * i);
             other_emag.layer = layer - (0.01f * i);
             name = I18n.Kept(Tx.text, name, Dm.initial(other_emag, (obj_item_card_emag p) => p.name));
-            desc += " There seems to be another card stuck to it...pretty soundly.";
+            desc = I18n.Kept(Tx.text_2, desc, I18n.T(Tx.there_seems_to_be_another_card_stuck));
         }
         return TRUE;
     }

@@ -12,3 +12,5 @@ engine-air-alarm = engine air alarm
 chamber-air-alarm = chamber air alarm
 all-access-air-alarm = all-access air alarm
 this-particular-atmos-control-unit-appea = This particular atmos control unit appears to have no access restrictions.
+kelvin-celcius = { $a1 } Kelvin / { $a2 } Celcius
+moles-kpa = { $a1 } moles / { $a2 } % / { $a3 } kPa

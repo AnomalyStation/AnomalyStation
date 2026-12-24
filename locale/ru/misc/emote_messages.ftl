@@ -522,3 +522,5 @@ wails-as-its-form-turns-into-a = воет, а тело превращается 
 wails-in-chorus-and-dissolves-into-quive = воет хором и растворяется в дрожащую плоть.
 # machine draft
 wails-disintegrating-into-a-pile-of-ecto = воет, распадаясь в груду эктоплазмы!
+# machine draft
+wags = виляет хвостом

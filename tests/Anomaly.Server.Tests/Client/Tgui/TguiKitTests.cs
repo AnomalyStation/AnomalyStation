@@ -344,6 +344,26 @@ public class TguiKitTests
     }
 
     [Fact]
+    public void AWindowWidensForTheWordsOfAnotherLanguageUnlessThePlayerSizedIt()
+    {
+        var windows = new TguiWindows();
+        var states = new Dictionary<int, UiWindowState> { [1] = State(1, "Canister", CanisterData) };
+        windows.Sync(states, 1280, 720, 2);
+        TguiWindow canister = windows.Get(1);
+        double left = canister.X;
+        windows.Widen(canister, 40, 1280, 720, 2);
+        Assert.Equal((390.0, 335.0), canister.Size(1));
+        Assert.Equal(left - 40, canister.X); // 40 at 100 % is 80 pixels at scale 2, half of them to each side
+        windows.Widen(canister, -10, 1280, 720, 2);
+        Assert.Equal(390.0, canister.Size(1).Width); // room to spare: it stays
+        windows.Widen(canister, 5000, 1280, 720, 1);
+        Assert.Equal(350 * TguiWindows.WidestShare, canister.Size(1).Width);
+        windows.Resize(canister, -200, 0, 1280, 720, 1);
+        windows.Widen(canister, 40, 1280, 720, 1);
+        Assert.Equal(325.0, canister.Size(1).Width);
+    }
+
+    [Fact]
     public void AWindowIsResizedByItsCornerAndItsKindOpensAtThatSizeNextTime()
     {
         // The owner (2026-10-20): the game's windows can be resized; the size is remembered per interface (window_size.NAME=w,h).

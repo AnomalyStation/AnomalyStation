@@ -754,9 +754,9 @@ public sealed partial class ServerHost
         if (playerCkey != null)
             _db?.CreateMessage("note", playerCkey, AdminCkey, Dm.html_encode(Dm.text("Banned from the server [] - []", duration == null ? "permanently" : "for " + time_message, reason)), false, null, roundId);
 
-        string expiry = duration == null ? "permanent." : Dm.text("temporary, it will be removed in [].", time_message);
-        string player_ban_notification = span_boldannounce(Dm.text("You have been banned by [] from the server.\nReason: []</span><br>[]", AdminKey, reason, span_danger(Dm.text("This ban is [] The round ID is [].", expiry, roundId))));
-        string other_ban_notification = span_boldannounce(Dm.text("Another player sharing your IP or CID has been banned by [] from the server.\nReason: []</span><br>[]", AdminKey, reason, span_danger(Dm.text("This ban is [] The round ID is [].", expiry, roundId))));
+        string lasts = duration is long lasting ? I18n.T(Tx.ban_duration, lasting < 1_000_000 ? lasting : lasting.ToString(CultureInfo.InvariantCulture), "minute", lasting > 1 ? "s" : "") : null;
+        string player_ban_notification = datum_admins.ban_notice(I18n.T(Tx.you_have_been_banned_by_from_the_server, ShownAdmin(AdminKey)), reason, lasts, roundId);
+        string other_ban_notification = datum_admins.ban_notice(I18n.T(Tx.another_player_has_been_banned_by_from, ShownAdmin(AdminKey), "the server"), reason, lasts, roundId);
         notify_all_banned_players(playerCkey, playerIp, player_ban_notification, other_ban_notification);
         Say(id != 0 ? $"ban #{id.ToString(CultureInfo.InvariantCulture)}: {target}" : $"ban: {target} (no database: the players were told and disconnected only)");
     }
@@ -768,7 +768,6 @@ public sealed partial class ServerHost
     // tg: sql_ban_system.dm:1079  notify_all_banned_players (kick_banned_players for a server ban; applies_to_admins is FALSE: an admin stays)
     private void notify_all_banned_players(string banned_player_ckey, string banned_player_ip, string banned_player_message, string banned_other_message)
     {
-        object appeal_url = config.Get(typeof(datum_config_entry_string_banappeals)) ?? "No ban appeal url set!";
         foreach (Session s in _sessions.ToList())
         {
             if (s.Client == null || s.State == SessionState.Closed)
@@ -777,7 +776,7 @@ public sealed partial class ServerHost
             if (!own && (banned_player_ip == null || s.Address != banned_player_ip))
                 continue;
             client C = s.Client;
-            to_chat(C, span_boldannounce(Dm.text("[]<br><span class='danger'>To appeal this ban go to []", own ? banned_player_message : banned_other_message, appeal_url)), confidential: Dm.TRUE);
+            to_chat(C, datum_admins.ban_notice_with_appeal(own ? banned_player_message : banned_other_message), confidential: Dm.TRUE);
             if (C.holder != null || Dm.truthy(GLOB.deadmins[s.Ckey]))
                 continue;
             if (s.CloseReason == DisconnectReason.None)

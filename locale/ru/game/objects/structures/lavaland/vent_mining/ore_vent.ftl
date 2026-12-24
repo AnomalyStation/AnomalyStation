@@ -48,3 +48,35 @@ you-start-striking-with-your-golems-fist = Вы начинаете бить { CA
 creaks-and-groans-as-the-mining-attempt = { CAPITALIZE(CASE($a1, "nom")) } скрипит и стонет: добыча не удалась, и жерло снова закрывается.
 # machine draft
 scan-vent = Просканировать жерло
+# machine draft
+ore-vent = { $a1 ->
+         [small] малая
+         [medium] средняя
+        *[large] крупная
+    } рудная жила
+    .gen = { $a1 ->
+         [small] малой
+         [medium] средней
+        *[large] крупной
+    } рудной жилы
+    .dat = { $a1 ->
+         [small] малой
+         [medium] средней
+        *[large] крупной
+    } рудной жиле
+    .acc = { $a1 ->
+         [small] малую
+         [medium] среднюю
+        *[large] крупную
+    } рудную жилу
+    .ins = { $a1 ->
+         [small] малой
+         [medium] средней
+        *[large] крупной
+    } рудной жилой
+    .pre = { $a1 ->
+         [small] малой
+         [medium] средней
+        *[large] крупной
+    } рудной жиле
+    .gender = female

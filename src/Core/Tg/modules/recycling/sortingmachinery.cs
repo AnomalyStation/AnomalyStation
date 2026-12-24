@@ -114,7 +114,7 @@ public partial class obj_item_delivery : obj_item
         if (sticker != null)
             Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_attached_to_the_side_the, EXAMINE_HINT("barcode"), EXAMINE_HINT("export."))));
         if (Dm.truthy(sort_tag))
-            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_with_the_destination_set_to, EXAMINE_HINT("sorting tag"), EXAMINE_HINT(Dm.text("[].", GLOB.TAGGERLOCATIONS[sort_tag])))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_with_the_destination_set_to, EXAMINE_HINT("sorting tag"), EXAMINE_HINT(I18n.T(Tx.text, GLOB.TAGGERLOCATIONS[sort_tag])))));
         return dot;
     }
 

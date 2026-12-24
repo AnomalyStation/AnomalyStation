@@ -54,3 +54,11 @@ clean-output-tray = Очистить выходной лоток
 remove-network-safeties = Снять сетевые предохранители
 # machine draft
 insert-into-fax-machine = Вставить в факс
+# machine draft
+unregistered-fax = Незарегистрированный факс { $a1 }
+# machine draft
+fax-notificator = Факс-уведомитель
+# machine draft
+pda-program = Программа КПК
+# machine draft
+your-fax-has-received-a-new-message = На ваш факс «{ WORD($a1) }» пришло новое сообщение. Отправитель: { WORD($a2) }

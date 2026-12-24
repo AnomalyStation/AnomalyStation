@@ -331,7 +331,7 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
             ADD_TRAIT(this, TRAIT_COMMISSIONED, INNATE_TRAIT);
 
         object name_to_add = job_titles[new_job_title];
-        name = Dm.@in(new_job_title, suffix_job_titles) ? Dm.text("[] []", name, name_to_add) : Dm.text("[] []", name_to_add, name);
+        name = Dm.@in(new_job_title, suffix_job_titles) ? I18n.Kept(Tx.title_after_the_name, name, name_to_add) : I18n.Kept(Tx.title_before_the_name, name_to_add, name);
 
         if (Dm.num(length(stolen_valor)) == Dm.num(length(job_titles)))
             ascended = TRUE;

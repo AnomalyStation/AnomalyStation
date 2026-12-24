@@ -25,6 +25,6 @@ public partial class datum_bounty_reagent_chef_soup : datum_bounty_reagent_chef
         reward = CARGO_CRATE_VALUE * round(required_volume / 3);
         // In the future there could be tiers of soup bounty corresponding to soup difficulty
         // (IE, stew is harder to make than tomato soup, so it should reward more)
-        description = Dm.text("[][]", description, I18n.T(Tx.send_us_units_of, required_volume, Dm.initial((Type)wanted_reagent, (datum_reagent p) => p.name)));
+        description = text_of_pieces("", description, I18n.Kept(Tx.send_us_units_of, required_volume, Dm.initial((Type)wanted_reagent, (datum_reagent p) => p.name)));
     }
 }

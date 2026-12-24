@@ -643,7 +643,7 @@ public partial class obj_item_storage_mail_counterfeit_device_advanced : obj_ite
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc += " This model is highly advanced and capable of compressing items, making mail's storage space comparable to standard backpack.";
+        desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_model_is_highly_advanced_and_capabl));
         return dot;
     }
 }
@@ -656,7 +656,7 @@ public partial class obj_item_storage_mail_counterfeit_device_bluespace : obj_it
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc += " This model is the most advanced and capable of performing crazy bluespace compressions, making mail's storage space comparable to bluespace backpack.";
+        desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_model_is_the_most_advanced_and));
         return dot;
     }
 }

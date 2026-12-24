@@ -256,17 +256,15 @@ public partial class atom : datum
         DmList @override = Dm.list(article, null, I18n.T(Tx.text_4, get_visible_name()));
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_GET_EXAMINE_NAME]))
             this._SendSignal(COMSIG_ATOM_GET_EXAMINE_NAME, Dm.list(this, user, @override));
-        if (@override[EXAMINE_POSITION_ARTICLE] != null)
-        {
-            Dm.remove(ref @override, null); // IF there is no "before", don't try to join it
-            // the article is a value of its own: a language without articles leaves it out
-            return I18n.T(Tx.text_8, @override[EXAMINE_POSITION_ARTICLE], jointext(@override.Copy(EXAMINE_POSITION_ARTICLE + 1), " "));
-        }
+        // tg joins these with spaces; here what stands before the name and the name are one text, so a language can order and inflect them
+        object named = @override[EXAMINE_POSITION_NAME];
         if (@override[EXAMINE_POSITION_BEFORE] != null)
-        {
-            Dm.remove(ref @override, null); // There is no article, don't try to join it
-            return I18n.T(Tx.text_5, jointext(@override, " "));
-        }
+            named = I18n.T(Tx.before_name, @override[EXAMINE_POSITION_BEFORE], named);
+        // the article is a value of its own: a language without articles leaves it out
+        if (@override[EXAMINE_POSITION_ARTICLE] != null)
+            return I18n.T(Tx.text_8, @override[EXAMINE_POSITION_ARTICLE], named);
+        if (@override[EXAMINE_POSITION_BEFORE] != null)
+            return I18n.T(Tx.text_5, named);
         return I18n.T(Tx.text_5, this);
     }
 }

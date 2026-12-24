@@ -56,7 +56,7 @@ public partial class obj_machinery_fax : obj_machinery
         if (!Dm.truthy(fax_id))
             fax_id = assign_random_name();
         if (!Dm.truthy(fax_name))
-            fax_name = Dm.text("Unregistered fax []", fax_id);
+            fax_name = I18n.Kept(Tx.unregistered_fax, fax_id);
         set_wires(Dm.@new<datum_wires_fax>(this));
         register_context();
         (special_networks["nanotrasen"] as DmList)["fax_name"] = GLOB.nt_fax_department;
@@ -184,7 +184,7 @@ public partial class obj_machinery_fax : obj_machinery
                 }
             }
             user.log_message(Dm.text("renamed [] (fax machine) to [].", fax_name, new_fax_name), LOG_GAME);
-            fax_name = new_fax_name;
+            fax_name = I18n.Verbatim(Dm.str(new_fax_name));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -527,9 +527,9 @@ public partial class obj_machinery_fax : obj_machinery
         if (!Dm.truthy(length(targets)))
             return;
         datum_signal_subspace_messaging_tablet_message signal = Dm.@new<datum_signal_subspace_messaging_tablet_message>(this, Dm.list(
-            Dm.kv("fakename", "Fax Notificator"),
-            Dm.kv("fakejob", "PDA Program"),
-            Dm.kv("message", Dm.text("Your fax [] has received a new message from []", fax_name, sender_name)),
+            Dm.kv("fakename", I18n.T(Tx.fax_notificator)),
+            Dm.kv("fakejob", I18n.T(Tx.pda_program)),
+            Dm.kv("message", I18n.Kept(Tx.your_fax_has_received_a_new_message, text_of_pieces("", fax_name), text_of_pieces("", sender_name))),
             Dm.kv("targets", targets),
             Dm.kv("automated", TRUE)));
         signal.send_to_receivers();
@@ -757,7 +757,7 @@ public partial class obj_machinery_fax_auto_name : obj_machinery_fax
     {
         area current_area = get_area(this) as area;
         name = I18n.Kept(Tx.s_fax_machine, current_area.name);
-        fax_name = Dm.text("[]", current_area.name);
+        fax_name = I18n.LeftOf(current_area.name, Dm.text("[]", current_area.name));
         return base.Initialize(mapload, __extra);
     }
 }

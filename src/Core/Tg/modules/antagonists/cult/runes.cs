@@ -796,13 +796,14 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
         if (Dm.eq(portal_type, "space"))
         {
             set_light_color(color);
-            desc += Dm.text("<br><b>A tear in reality reveals a black void interspersed with dots of light... something recently teleported here from space.<br><u>The void feels like it's trying to pull you to the []!</u></b>", dir2text(get_dir(T, origin)));
+            desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.a_tear_in_reality_reveals_a_black),
+                I18n.Kept(Tx.the_void_feels_like_its_trying_to, dir2text(get_dir(T, origin))));
         }
         else
         {
             inner_portal.icon_state = "lava";
             set_light_color(LIGHT_COLOR_FIRE);
-            desc += "<br><b>A tear in reality reveals a coursing river of lava... something recently teleported here from the Lavaland Mines!</b>";
+            desc = I18n.Kept(Tx.text_2, desc, I18n.T(Tx.a_tear_in_reality_reveals_a_coursing));
         }
         outer_portal = Dm.@new<obj_effect_temp_visual_cult_rune_spawn_rune2>(T, 600, color);
         set_light_range(4);

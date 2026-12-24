@@ -170,7 +170,7 @@ public partial class obj_item_food_candyheart : obj_item_food
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc = Dm.str(pick(strings(datum_round_event_control_valentines.VALENTINE_FILE, "candyhearts")));
+        desc = Dm.str(pick_list(datum_round_event_control_valentines.VALENTINE_FILE, "candyhearts"));
         icon_state = Dm.str(pick("candyheart", "candyheart2", "candyheart3", "candyheart4"));
         return dot;
     }

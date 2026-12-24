@@ -16,3 +16,4 @@ connection-estabilished = connection estabilished
 connection-lost = connection lost!
 it-appears-to-contain = It appears to contain { $a1 }.
 as-the-last-essence-of-your-being = As the last essence of your being is erased from time, you are taken back to your most enjoyable memory. You feel happy...
+text = { $a1 }<br><span class='info'>{ $a2 }</span>

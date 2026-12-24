@@ -244,7 +244,7 @@ public static class Techweb
         else
         {
             displayedNodes = (tabIndex < 2 ? nodes.Where(x => x.Num("tier") == tabIndex) : nodes.Where(x => x.Num("tier") >= tabIndex))
-                .OrderBy(x => Cached(x)?.Name ?? "", StringComparer.Ordinal);
+                .OrderBy(x => Cached(x)?.Name ?? "", Loc.Order);
         }
 
         void SwitchTab(int tab)

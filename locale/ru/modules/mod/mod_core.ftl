@@ -42,3 +42,5 @@ you-are-ejected-from-as-it-is = Вас выбрасывает из { CASE($a1, "
 no-power-source-detected = Источник питания не обнаружен.
 # machine draft
 yet-another-foray-by-the-wizard-federati = {" "}Очередная вылазка Федерации волшебников в опасную область магии душ.
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

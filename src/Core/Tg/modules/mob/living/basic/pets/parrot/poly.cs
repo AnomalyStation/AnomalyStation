@@ -132,13 +132,13 @@ public partial class mob_living_basic_parrot_poly : mob_living_basic_parrot
         switch (determine_special_poly())
         {
             case POLY_LONGEST_SURVIVAL:
-                desc += Dm.text(" Old as sin, and just as loud. Claimed to be [].", rounds_survived);
+                desc = I18n.Kept(Tx.text, desc, I18n.Kept(Tx.old_as_sin_and_just_as_loud, rounds_survived));
                 break;
             case POLY_BEATING_DEATHSTREAK:
-                desc += Dm.text(" The squawks of [] dead parrots ring out in your ears...", -Dm.num(rounds_survived));
+                desc = I18n.Kept(Tx.text, desc, I18n.Kept(Tx.the_squawks_of_dead_parrots_ring_out, -Dm.num(rounds_survived)));
                 break;
             case POLY_CONSECUTIVE_ROUND:
-                desc += Dm.text(" Over [] shifts without a \"terrible\" \"accident\"!", rounds_survived);
+                desc = I18n.Kept(Tx.text, desc, I18n.Kept(Tx.over_shifts_without_a_terrible_accident, rounds_survived));
                 break;
         }
         return dot;

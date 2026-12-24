@@ -81,3 +81,5 @@ mutation-to-lock = Mutation to lock
 plant-mutation-locks = Plant Mutation Locks
 are-you-sure-you-wish-to-empty = Are you sure you wish to empty the tray's nutrient beaker?
 empty-tray-nutrients = Empty Tray Nutrients?
+text = { $a1 }{ $a2 }
+filled-with = {" "}Filled with { $a1 }.

@@ -70,3 +70,73 @@ form-fitting = облегающий
 it-does-not-block-modsuits-from-deployin = При ношении не мешает развёртыванию модсьютов.
 # machine draft
 item = предмет
+# machine draft
+looks-like-this-used-to-be-some = { WORD($a1) }{"\u000A"}Похоже, когда-то давно это было { CASE($a2, "ins") }.
+# machine draft
+text = { WORD($a1) }
+# machine draft
+looks-like-this-was-some-time-ago = Похоже, какое-то время назад это было вот чем: { CASE($a1, "nom") }.
+# machine draft
+broken = { GENDER($a1) ->
+         [female] сломанная
+         [neuter] сломанное
+         [plural] сломанные
+        *[other] сломанный
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+         [female] сломанной
+         [neuter] сломанного
+         [plural] сломанных
+        *[other] сломанного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+         [female] сломанной
+         [neuter] сломанному
+         [plural] сломанным
+        *[other] сломанному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+         [female] сломанную
+         [neuter] сломанное
+         [plural] сломанные
+        *[other] сломанный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+         [female] сломанной
+         [neuter] сломанным
+         [plural] сломанными
+        *[other] сломанным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+         [female] сломанной
+         [neuter] сломанном
+         [plural] сломанных
+        *[other] сломанном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
+# machine draft
+this-used-to-be-but-it-sure = Когда-то это было вот чем: { CASE($a1, "nom") }, но теперь уж точно нет.
+# machine draft
+force-very-low = <b>Сила:</b> очень низкая
+# machine draft
+force-low = <b>Сила:</b> низкая
+# machine draft
+force-medium = <b>Сила:</b> средняя
+# machine draft
+force-high = <b>Сила:</b> высокая
+# machine draft
+force-robust = <b>Сила:</b> мощная
+# machine draft
+force-very-robust = <b>Сила:</b> очень мощная
+# machine draft
+force-exceptionally-robust = <b>Сила:</b> исключительно мощная
+# machine draft
+force-holy = <b>Сила:</b> святая
+# machine draft
+force-painful = <b>Сила:</b> болезненная
+# machine draft
+force-infinite = <b>Сила:</b> БЕСКОНЕЧНАЯ
+# machine draft
+force-robust-against-germs = <b>Сила:</b> мощная... против микробов
+# machine draft
+force-lord-singuloth-himself = <b>Сила:</b> САМ ЛОРД СИНГУЛОТ

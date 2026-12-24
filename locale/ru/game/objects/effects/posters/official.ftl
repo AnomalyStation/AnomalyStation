@@ -22,3 +22,7 @@ from-our-roots-in-trois-rivi-res = С самых истоков в Труа-Ри
 so-stop-by-jims-today-have-a = Так что загляните сегодня к Джиму, возьмите чашку горячего кофе и пончик и живите, как квебекцы.
 # machine draft
 jim-nortons-qu-b-cois-coffee-toujours = Квебекский кофе Джима Нортона: Toujours Le Bienvenu.
+# machine draft
+yes-erp = Да — ERP
+# machine draft
+this-poster-reminds-the-crew-that-enterp = Этот плакат напоминает экипажу, что планирование ресурсов предприятия (ERP) и эффективно, и критически важно для работы станции.

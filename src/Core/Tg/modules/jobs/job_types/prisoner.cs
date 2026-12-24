@@ -47,7 +47,7 @@ public partial class datum_job_prisoner : datum_job
         datum_record_crew target_record = find_record(crewmember.real_name) as datum_record_crew;
         Dm.append(ref target_record.crimes, past_crime);
         target_record.recreate_manifest_photos(add_height_chart: TRUE);
-        to_chat(crewmember, span_warning(I18n.T(Tx.you_are_imprisoned_for, crime_name)));
+        to_chat(crewmember, span_warning(I18n.T(Tx.you_are_imprisoned_for, crime.name)));
         crewmember.add_mob_memory(typeof(datum_memory_key_permabrig_crimes), Dm.named("crimes", crime_name));
     }
 }

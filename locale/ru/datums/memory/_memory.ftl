@@ -62,3 +62,5 @@ text = { $a1 }
 text-2 = { $a1 }
 # machine draft
 is-uninterested = не проявляет интереса
+# machine draft
+text-3 = { WORD($a1) } { WORD($a2) } { WORD($a3) } { WORD($a4) } { WORD($a5) } { WORD($a6) } { WORD($a7) }

@@ -22,3 +22,5 @@ the-was-assisted-by = <br>{ $a1 }: помощники:
 who-played-space-carps = <li><b>{ $a1 }</b>, сыграно космических карпов: <b>{ $a2 }</b>.</li>
 # machine draft
 your-possible-rift-locations-are = {" "}Возможные места для разломов: { $a1 }
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

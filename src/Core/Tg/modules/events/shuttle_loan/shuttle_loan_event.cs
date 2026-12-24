@@ -94,7 +94,7 @@ public partial class datum_round_event_shuttle_loan : datum_round_event
         SSshuttle.supply.mode = SHUTTLE_CALL;
         SSshuttle.supply.destination = SSshuttle.getDock("cargo_home") as obj_docking_port_stationary;
         SSshuttle.supply.setTimer(delay_time);
-        SSshuttle.centcom_message += situation.shuttle_transit_text;
+        SSshuttle.centcom_message = text_of_pieces("", SSshuttle.centcom_message, situation.shuttle_transit_text);
 
         log_game(Dm.text("Shuttle loan event firing with type '[]'.", situation.logging_desc));
     }

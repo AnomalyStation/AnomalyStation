@@ -14,6 +14,7 @@ public class ClientArgsTests
         Assert.False(args.FakeServer);
         Assert.False(args.SkipConnectScreen);
         Assert.False(args.Automated);
+        Assert.False(args.NoChatHistory);
         Assert.Equal(ClientArgs.DefaultName, args.Name);
     }
 
@@ -24,7 +25,7 @@ public class ClientArgsTests
         {
             "--connect=10.0.0.5:7001", "--name=Alice", "--autowalk", "--quit-after=12.5",
             "--screenshot-after=3,/tmp/a.png", "--screenshot-after=6.5,/tmp/b.png", "--fake-server",
-            "--camera=orbit", "--yaw=-30", "--pitch=15.5", "--names", "--seed=42", "--fake-bots=150",
+            "--camera=orbit", "--yaw=-30", "--pitch=15.5", "--names", "--seed=42", "--fake-bots=150", "--no-chat-history",
         });
         Assert.Empty(args.Errors);
         Assert.Equal("10.0.0.5", args.Host);
@@ -38,6 +39,7 @@ public class ClientArgsTests
         Assert.Equal(-30.0, args.YawDegrees);
         Assert.Equal(15.5, args.PitchDegrees);
         Assert.True(args.Names);
+        Assert.True(args.NoChatHistory);
         Assert.Equal(42, args.Seed);
         Assert.Equal(150, args.FakeBots);
         Assert.True(args.Automated);

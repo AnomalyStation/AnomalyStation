@@ -49,17 +49,17 @@ public partial class datum_station_goal_dna_vault : datum_station_goal
     // tg: code/modules/station_goals/dna_vault.dm:34
     public override object get_report()
     {
-        return Dm.list(
+        return text_of_pieces("\n",
             I18n.T(Tx.our_long_term_prediction_systems_indicat),
             I18n.T(Tx.we_need_you_to_construct_a_dna),
             "",
             I18n.T(Tx.the_dna_vault_needs_to_contain_samples),
-            I18n.T(Tx.unique_animal_data, animal_count),
-            I18n.T(Tx.unique_non_standard_plant_data, plant_count),
-            I18n.T(Tx.unique_sapient_humanoid_dna_data, human_count),
+            I18n.Kept(Tx.unique_animal_data, animal_count),
+            I18n.Kept(Tx.unique_non_standard_plant_data, plant_count),
+            I18n.Kept(Tx.unique_sapient_humanoid_dna_data, human_count),
             "",
             I18n.T(Tx.base_vault_parts_are_available_for_shipp)
-        ).Join("\n");
+        );
     }
 
     // tg: code/modules/station_goals/dna_vault.dm:48

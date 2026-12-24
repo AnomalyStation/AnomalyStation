@@ -28,3 +28,5 @@ rubs-eyes = трёт свои глаза.
 you-fall-asleep = Вы засыпаете.
 # BandaStation: code/datums/brain_damage/severe.dm
 the-words-trigger-something-deep-within = Эти слова затрагивают что-то глубоко внутри вас, и вы чувствуете, как ваше сознание ускользает...
+# machine draft
+text = <span class='notice'>{ WORD($a1) }</span>

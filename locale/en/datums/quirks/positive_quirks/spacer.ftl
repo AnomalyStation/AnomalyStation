@@ -9,3 +9,4 @@ youve-been-here-for-too-long-the = You've been here for too long. The gravity re
 you-start-feeling-better-now-that-youre = You start feeling better now that you're back in space.
 you-feel-better = You feel better.
 you-feel-like-youre-back-in-space = You feel like you're back in space!
+text = { $a1 }{ $a2 }

@@ -3439,3 +3439,11 @@ datum-glass_style-has_foodtype-soup-clown_tears--desc = Не очень-то с�
 datum-glass_style-has_foodtype-soup-tomato-blood--desc = Пахнет медью.
 # machine draft
 datum-glass_style-has_foodtype-soup-watery_soup--desc = Очень мокрая миска.
+# machine draft
+datum-glass_style-drinking_glass-b52 = Б-52
+    .gen = Б-52
+    .dat = Б-52
+    .acc = Б-52
+    .ins = Б-52
+    .pre = Б-52
+    .gender = male

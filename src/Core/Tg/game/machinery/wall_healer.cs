@@ -137,7 +137,7 @@ public partial class obj_machinery_wall_healer : obj_machinery
         // Cost depends on service (so just use 0 here)
         // SSeconomy?: a test harness world that makes machines without Master has none (rules 10.6, as the payment component)
         await AddComponent(typeof(datum_component_payment), 0, SSeconomy?.get_dep_account(ACCOUNT_MED), PAYMENT_FRIENDLY);
-        desc = Dm.text("[] []", desc, I18n.T(Tx.charges_by_the_second_though_all_costs));
+        desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.charges_by_the_second_though_all_costs));
     }
 
     // tg: code/game/machinery/wall_healer.dm:148

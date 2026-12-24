@@ -34,3 +34,5 @@ that-was-stupid = Это было глупо.
 youre-upside-down = вы вверх ногами!
 # machine draft
 theyre-upside-down = они вверх ногами!
+# machine draft
+pc-load-letter = ЗАГРУЗИТЕ БУМАГУ ФОРМАТА LETTER!

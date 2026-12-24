@@ -73,14 +73,14 @@ public partial class datum_mood_event_conditional_see_death : datum_mood_event_c
         if (!Dm.truthy(description))
         {
             if (Dm.truthy(gibbed))
-                description = I18n.T(Tx.dead_mob_just_exploded_in_front_of);
+                description = I18n.Kept(Tx.dead_mob_just_exploded_in_front_of, get_descriptor(dead_mob));
             else if (Dm.truthy(dusted))
-                description = I18n.T(Tx.dead_mob_was_just_vaporized_in_front);
+                description = I18n.Kept(Tx.dead_mob_was_just_vaporized_in_front, get_descriptor(dead_mob));
             else
-                description = I18n.T(Tx.i_just_saw_dead_mob_die_how);
+                description = I18n.Kept(Tx.i_just_saw_dead_mob_die_how, get_descriptor(dead_mob));
         }
 
-        description = capitalize(replacetext(description, "%DEAD_MOB%", get_descriptor(dead_mob)));
+        description = I18n.LeftOf(Dm.str(description), Dm.str(capitalize(description))); // tg puts the descriptor in for %DEAD_MOB% here; the texts take it as a value above
     }
 
     /// Blank proc which allows conditional effects to modify mood, timeout, or description before the main effect is applied
@@ -140,9 +140,9 @@ public partial class datum_mood_event_conditional_see_death : datum_mood_event_c
     public virtual object get_descriptor(mob dead_mob = null)
     {
         if (Dm.truthy(is_pet(dead_mob)))
-            return I18n.T(Tx.text, dead_mob);
+            return I18n.Kept(Tx.text, dead_mob);
         if (dead_mob.name != "Unknown" && Dm.truthy(Dm.bitand(dead_mob.mind?.assigned_role?.job_flags, JOB_CREW_MEMBER)))
-            return I18n.T(Tx.the, LOWER_TEXT(dead_mob.mind?.assigned_role.title));
+            return I18n.Kept(Tx.the, LOWER_TEXT(dead_mob.mind?.assigned_role.title));
         return I18n.T(Tx.someone);
     }
 }
@@ -163,7 +163,7 @@ public partial class datum_mood_event_conditional_see_death_naive : datum_mood_e
     // tg: code/datums/mood_events/death.dm:101
     public override void update_effect(mob dead_mob = null, object dusted = null, object gibbed = null)
     {
-        description = I18n.T(Tx.have_a_good_nap, get_descriptor(dead_mob));
+        description = I18n.Kept(Tx.have_a_good_nap, get_descriptor(dead_mob));
     }
 }
 
@@ -200,7 +200,7 @@ public partial class datum_mood_event_conditional_see_death_revolutionary : datu
     public override void update_effect(mob dead_mob = null, object dusted = null, object gibbed = null)
     {
         datum_job possible_head_job = dead_mob.mind?.assigned_role;
-        description = I18n.T(Tx.is_dead_long_live_the_revolution, Dm.truthy(possible_head_job.title) ? I18n.T(Tx.the_2, LOWER_TEXT(possible_head_job.title)) : I18n.T(Tx.another_head_of_staff));
+        description = I18n.Kept(Tx.is_dead_long_live_the_revolution, Dm.truthy(possible_head_job.title) ? I18n.Kept(Tx.the_2, LOWER_TEXT(possible_head_job.title)) : I18n.T(Tx.another_head_of_staff));
     }
 }
 
@@ -236,11 +236,11 @@ public partial class datum_mood_event_conditional_see_death_dontcare : datum_moo
     public override void update_effect(mob dead_mob = null, object dusted = null, object gibbed = null)
     {
         if (Dm.truthy(gibbed))
-            description = I18n.T(Tx.oh_dead_mob_exploded_now_i_have);
+            description = I18n.Kept(Tx.oh_dead_mob_exploded_now_i_have, get_descriptor(dead_mob));
         else if (Dm.truthy(dusted))
-            description = I18n.T(Tx.oh_dead_mob_was_vaporized_now_i);
+            description = I18n.Kept(Tx.oh_dead_mob_was_vaporized_now_i, get_descriptor(dead_mob));
         else
-            description = I18n.T(Tx.oh_dead_mob_died_shame_i_guess);
+            description = I18n.Kept(Tx.oh_dead_mob_died_shame_i_guess, get_descriptor(dead_mob));
     }
 }
 
@@ -261,13 +261,13 @@ public partial class datum_mood_event_conditional_see_death_ashwalker : datum_mo
     {
         if (Dm.truthy(gibbed))
         {
-            description = I18n.T(Tx.dead_mob_hasss_been_torn_asssunder_glory);
+            description = I18n.Kept(Tx.dead_mob_hasss_been_torn_asssunder_glory, get_descriptor(dead_mob));
             mood_change = Dm.initial(typeof(datum_mood_event_conditional_see_death), (datum_mood_event p) => p.mood_change) * -0.5f;
         }
         else if (Dm.truthy(dusted))
-            description = I18n.T(Tx.oh_dead_mob_wasss_vaporized);
+            description = I18n.Kept(Tx.oh_dead_mob_wasss_vaporized, get_descriptor(dead_mob));
         else
-            description = I18n.T(Tx.oh_dead_mob_died_ssshame_i_guesss);
+            description = I18n.Kept(Tx.oh_dead_mob_died_ssshame_i_guesss, get_descriptor(dead_mob));
     }
 }
 
@@ -287,11 +287,11 @@ public partial class datum_mood_event_conditional_see_death_pet : datum_mood_eve
     public override void update_effect(mob dead_mob = null, object dusted = null, object gibbed = null)
     {
         if (Dm.truthy(gibbed))
-            description = I18n.T(Tx.dead_mob_just_exploded);
+            description = I18n.Kept(Tx.dead_mob_just_exploded, get_descriptor(dead_mob));
         else if (Dm.truthy(dusted))
-            description = I18n.T(Tx.dead_mob_just_vaporized);
+            description = I18n.Kept(Tx.dead_mob_just_vaporized, get_descriptor(dead_mob));
         else
-            description = I18n.T(Tx.dead_mob_just_died);
+            description = I18n.Kept(Tx.dead_mob_just_died, get_descriptor(dead_mob));
 
         // future todo : make the hop care about ian, cmo runtime, etc.
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_animal_friend))))
@@ -433,10 +433,10 @@ public partial class datum_mood_event_conditional_see_death_desensitized : datum
     public override void update_effect(mob dead_mob = null, object dusted = null, object gibbed = null)
     {
         if (Dm.truthy(gibbed))
-            description = I18n.T(Tx.i_saw_dead_mob_explode);
+            description = I18n.Kept(Tx.i_saw_dead_mob_explode, get_descriptor(dead_mob));
         else if (Dm.truthy(dusted))
-            description = I18n.T(Tx.i_saw_dead_mob_get_vaporized);
+            description = I18n.Kept(Tx.i_saw_dead_mob_get_vaporized, get_descriptor(dead_mob));
         else
-            description = I18n.T(Tx.i_saw_dead_mob_die);
+            description = I18n.Kept(Tx.i_saw_dead_mob_die, get_descriptor(dead_mob));
     }
 }

@@ -3723,3 +3723,11 @@ mob-living-basic-wumborian_fugu--desc = Вамборианский фугу бы
 mob-living-basic-zombie--desc = Когда в аду не останется места, мертвецы выйдут в открытый космос.
 # machine draft
 mob-living-basic-zombie-rotten--desc = Этот нежить-изверг, похоже, изрядно разложился.
+# machine draft
+mob-living-basic-pet-cat-runtime = Рантайм
+    .gen = Рантайма
+    .dat = Рантайму
+    .acc = Рантайма
+    .ins = Рантаймом
+    .pre = Рантайме
+    .gender = female

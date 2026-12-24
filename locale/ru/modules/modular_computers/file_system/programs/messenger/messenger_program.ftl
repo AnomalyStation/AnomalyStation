@@ -27,3 +27,7 @@ pda-message-sent-to = Сообщение КПК отправлено { CASE($a1,
 pda-message-from = <b>Сообщение КПК от { $a1 }, </b>"{ $a2 }"{ $a3 } { $a4 }
 # machine draft
 nt-messaging = Сообщения NT{ $a1 }
+# machine draft
+text = { $a1 } ({ WORD($a2) })
+# machine draft
+automated-message = [Автоматическое сообщение]

@@ -138,3 +138,11 @@ but-no-right-to-do-so = { CAPITALIZE($a1) }, но не имеет на это п
 but-have-no-right-to-do-so = { CAPITALIZE($a1) }, но не имеете на это права!
 # machine draft
 though-the-dearth-of-christening-fluid-m = , хотя из-за нехватки крестильной жидкости зрелище вышло невпечатляющим
+# machine draft
+blueprints = чертежи шаттла «{ WORD($a1) }»
+    .gen = чертежей шаттла «{ WORD($a1) }»
+    .dat = чертежам шаттла «{ WORD($a1) }»
+    .acc = чертежи шаттла «{ WORD($a1) }»
+    .ins = чертежами шаттла «{ WORD($a1) }»
+    .pre = чертежах шаттла «{ WORD($a1) }»
+    .gender = plural

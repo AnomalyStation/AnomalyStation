@@ -58,6 +58,9 @@ public sealed partial class ReplicaWorld
         remove => _uiWindowChangedHandlers -= value;
     }
 
+    /// <summary>Raised for the records that came with a window's texts (<see cref="UiWindowMessage.Texts"/>), before the window changes.</summary>
+    public event Action<IReadOnlyDictionary<string, TextRecord>> WindowTextsReceived;
+
     /// <summary>
     /// Applies a <see cref="UiWindowMessage"/>: throws <see cref="ProtocolException"/> (and changes nothing) for one before a Snapshot, a
     /// close of a window that is not open, or data or static data that is not an object.
@@ -78,6 +81,8 @@ public sealed partial class ReplicaWorld
             throw Bad("a UI window's data is not an object");
         if (message.StaticData != null && message.StaticData.Kind != UiValueKind.Object)
             throw Bad("a UI window's static data is not an object");
+        if (message.Texts != null)
+            WindowTextsReceived?.Invoke(message.Texts);
         if (!_uiWindows.TryGetValue(message.Window, out UiWindowState state) || state.Interface != message.Interface)
         {
             state = new UiWindowState(message.Window, message.Interface);

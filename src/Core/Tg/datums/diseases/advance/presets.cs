@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_presets;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,6 +73,6 @@ public partial class datum_disease_advance_random : datum_disease_advance
         }
         await Refresh();
 
-        name = Dm.text("Sample #[]", rand(1, 10000));
+        name = I18n.Kept(Tx.sample, rand(1, 10000));
     }
 }

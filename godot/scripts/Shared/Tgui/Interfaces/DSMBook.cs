@@ -55,7 +55,7 @@ public static class DSMBook
     // tg: DSMBook.tsx:100
     public static UiNode Render(TguiContext c)
     {
-        List<UiValue> traumaEntries = c.Data.Arr("traumas").OrderBy(t => t.Str("full_name"), StringComparer.Ordinal).ToList();
+        List<UiValue> traumaEntries = c.Data.Arr("traumas").OrderBy(t => t.Str("full_name"), Loc.Order).ToList();
         return PaginatedBook.BookUI(c, traumaEntries, "SDSM-35", EstimateHeight, RenderEntry, RenderTocEntry, PaginatedBook.DeForestPage);
     }
 }

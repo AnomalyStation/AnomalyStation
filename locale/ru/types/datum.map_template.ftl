@@ -2960,3 +2960,5 @@ datum-map_template-shuttle-whiteship-tram = Дальний блюспейс-гр
     .ins = Дальним блюспейс-грузовозом НТ
     .pre = Дальнем блюспейс-грузовозе НТ
     .gender = male
+# machine draft
+datum-map_template-shuttle-emergency-clown = Хлопушка(тм)!

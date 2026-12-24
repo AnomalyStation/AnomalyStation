@@ -99,3 +99,9 @@ bzz-bzz = БЗЗ БЗЗ
 bzzzzzzzzzzz = Бзззззззззззз...
 # machine draft
 augh-no-not-the-ants-not-the = АУГХ НЕТ, ТОЛЬКО НЕ МУРАВЬИ! ТОЛЬКО НЕ МУРАВЬИ! АААААУУУГХ, ОНИ У МЕНЯ В ГЛАЗАХ! МОИ ГЛАЗА! АУУГХ!!
+# machine draft
+a-rather-mundane-looking-powder-it-doesn = Довольно невзрачный на вид порошок. Не похоже, чтобы им можно было хоть что-то покрасить...
+# machine draft
+an-invisible-powder-unfortunately-since = Невидимый порошок. К сожалению, поскольку он невидимый, не похоже, чтобы им можно было хоть что-то покрасить...
+# machine draft
+powder-used-for-coloring-things = Порошок для окрашивания вещей. Цвет: { WORD($a1) }.

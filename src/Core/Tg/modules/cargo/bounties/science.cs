@@ -37,7 +37,7 @@ public partial class datum_bounty_item_science_genetics : datum_bounty_item_scie
         await base.New(__extra);
         desired_instability = rand(10, 40);
         reward = Dm.num(reward) + desired_instability * (CARGO_CRATE_VALUE * 0.2f);
-        description = Dm.text("[][]", description, I18n.T(Tx.we_want_a_dna_injector_whose_total, desired_instability));
+        description = text_of_pieces("", description, I18n.Kept(Tx.we_want_a_dna_injector_whose_total, desired_instability));
     }
 
     // tg: code/modules/cargo/bounties/science.dm:39

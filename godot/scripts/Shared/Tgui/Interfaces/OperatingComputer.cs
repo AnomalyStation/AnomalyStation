@@ -330,9 +330,9 @@ public static class OperatingComputer
             .ToList();
 
         if (sortType == "name")
-            surgeryList = surgeryList.OrderBy(s => s.Str("name"), StringComparer.Ordinal).ToList();
+            surgeryList = surgeryList.OrderBy(s => s.Str("name"), Loc.Order).ToList();
         else if (sortType == "tool")
-            surgeryList = surgeryList.OrderBy(s => s.Str("tool_rec"), StringComparer.Ordinal).ToList();
+            surgeryList = surgeryList.OrderBy(s => s.Str("tool_rec"), Loc.Order).ToList();
 
         if (pinned.Length > 0)
             surgeryList = surgeryList.OrderBy(s => pinned.Contains(s.Str("name")) ? 0 : 1).ToList();
@@ -433,7 +433,7 @@ public static class OperatingComputer
             if (experiments.Count > 0)
             {
                 // tg: ExperimentView.tsx:29  experiments.sort((a, b) => (a.name > b.name ? 1 : -1)).map((exp, i) => <Experiment key={i} exp={exp} can_select={false} />)
-                foreach (UiValue exp in experiments.OrderBy(e => e.Str("name"), StringComparer.Ordinal))
+                foreach (UiValue exp in experiments.OrderBy(e => e.Str("name"), Loc.Order))
                     list.With(ExperimentConfigure.Experiment(c, exp, null, canSelect: false));
             }
             else

@@ -20,3 +20,9 @@ scanning = Сканирование...
 active-hemoparasite-presence-detected = Обнаружено активное присутствие гемопаразита!
 # machine draft
 no-anomalous-readings-found = Аномальных показаний не обнаружено.
+# machine draft
+this-one-is-spent = Этот уже израсходован.
+# machine draft
+its-loaded-for-a-single-use = Заряжен на одно применение.
+# machine draft
+text = { WORD($a1) } { WORD($a2) }

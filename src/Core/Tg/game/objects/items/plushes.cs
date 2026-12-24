@@ -479,7 +479,7 @@ public partial class obj_item_toy_plush : obj_item_toy
         desc = Dm.str(normal_desc);
         object dot = base.update_desc(updates);
         if (Dm.truthy(mood_message))
-            desc += Dm.str(mood_message);
+            desc = I18n.Kept(Tx.text, desc, mood_message);
         return dot;
     }
 }

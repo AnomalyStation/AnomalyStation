@@ -1,0 +1,16 @@
+unit-u = { $a1 }u
+unit-s = { $a1 }s
+unit-k = { $a1 } K
+unit-l = { $a1 } L
+unit-cr = { $a1 } cr
+unit-mol = { $a1 } mol
+unit-kpa = { $a1 } kPa
+unit-w = { $a1 } W
+unit-kw = { $a1 } kW
+unit-mw = { $a1 } MW
+unit-gw = { $a1 } GW
+unit-j = { $a1 } J
+unit-kj = { $a1 } kJ
+unit-mj = { $a1 } MJ
+unit-gj = { $a1 } GJ
+unit-sheets = { $a1 } sheets

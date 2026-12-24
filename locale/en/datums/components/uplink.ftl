@@ -7,3 +7,4 @@ buy-raw-tc = Buy Raw TC
 the-computer-softly-beeps = The computer softly beeps.
 as-you-whisper-the-code-into-your = As you whisper the code into your headset, a soft chime fills your ears.
 your-pen-makes-a-clicking-noise-before = Your pen makes a clicking noise, before quickly rotating back to 0 degrees!
+directive = DIRECTIVE { $a1 }

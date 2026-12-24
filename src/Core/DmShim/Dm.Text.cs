@@ -431,6 +431,17 @@ public static partial class Dm
     public static string json_encode(object Value, float flags = 0) => DmJson.Encode(Value, pretty: TextPos(flags) == 1);
 
     /// <summary>
+    /// <c>json_encode</c> for what a window shows: while the world records its texts, the records of those made with values that
+    /// the JSON holds are kept with it (<see cref="I18n.MadeIn"/>).
+    /// </summary>
+    public static string json_encode_shown(object Value)
+    {
+        if (!I18n.IsRecording(Kernel.World.CurrentOrNull)) return json_encode(Value);
+        var made = new Dictionary<string, I18n.Record>(StringComparer.Ordinal);
+        return I18n.WithMade(DmJson.Encode(Value, pretty: false, made), made);
+    }
+
+    /// <summary>
     /// DM <c>json_decode(JSON, flags)</c> (BYOND ref <c>/proc/json_decode</c>): arrays become lists, objects associative
     /// lists with text keys, numbers DM numbers, true and false 1 and 0, <c>{"__number__": ...}</c> the special numbers;
     /// invalid JSON or a JSON that is not text (null included) is a runtime error (OpenDream

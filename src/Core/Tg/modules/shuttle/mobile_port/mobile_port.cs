@@ -752,6 +752,7 @@ public partial class obj_docking_port_mobile : obj_docking_port
     /**
      * Gets shuttle location status in a form of string for tgui interfaces
      */
+    // A map gives most docks their names, so they have no key: as a piece (text_of_pieces) a name is found by its English inside a sentence.
     // tg: code/modules/shuttle/mobile_port/mobile_port.dm:602
     public virtual object get_status_text_tgui()
     {
@@ -762,7 +763,7 @@ public partial class obj_docking_port_mobile : obj_docking_port
         if (Dm.num(timeLeft()) > 1 * 60 * 60 * 10) // 1 HOURS
             return "Hyperspace";
         obj_docking_port_stationary dst = Dm.eq(mode, SHUTTLE_RECALL) ? previous : destination;
-        return Dm.text("In transit to []", Dm.truthy(dst?.name) ? dst.name : "unknown location");
+        return I18n.T(Tx.in_transit_to, Dm.truthy(dst?.name) ? text_of_pieces("", dst.name) : I18n.T(Tx.unknown_location));
     }
 
     // tg: code/modules/shuttle/mobile_port/mobile_port.dm:613
@@ -775,11 +776,11 @@ public partial class obj_docking_port_mobile : obj_docking_port
             if (Dm.num(timeLeft()) > 1 * 60 * 60 * 10) // 1 HOURS
                 return "hyperspace";
             obj_docking_port_stationary dst = Dm.eq(mode, SHUTTLE_RECALL) ? previous : destination;
-            return Dm.text("transit towards [] ([])", Dm.truthy(dst?.name) ? dst.name : "unknown location", getTimerStr());
+            return I18n.T(Tx.transit_towards, Dm.truthy(dst?.name) ? text_of_pieces("", dst.name) : I18n.T(Tx.unknown_location), getTimerStr());
         }
         else if (Dm.eq(mode, SHUTTLE_RECHARGING))
         {
-            return Dm.text("[], recharging []", docked_at, getTimerStr());
+            return I18n.T(Tx.recharging, text_of_pieces("", docked_at), getTimerStr());
         }
         return docked_at;
     }

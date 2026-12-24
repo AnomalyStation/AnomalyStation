@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_fake_chat;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,35 +117,35 @@ public partial class datum_hallucination_chat : datum_hallucination
         {
             if (is_radio)
             {
-                chosen = pick(Dm.list("Help!",
-                    Dm.text("Help [][]", pick_list_replacements(HALLUCINATION_FILE, "location"), prob(50) ? "!" : "!!"),
-                    Dm.text("[] is []!", pick_list_replacements(HALLUCINATION_FILE, "people"), pick_list_replacements(HALLUCINATION_FILE, "accusations")),
-                    Dm.text("[] has []!", pick_list_replacements(HALLUCINATION_FILE, "people"), pick_list_replacements(HALLUCINATION_FILE, "contraband")),
-                    Dm.text("[] in [][]", pick_list_replacements(HALLUCINATION_FILE, "threat"), pick_list_replacements(HALLUCINATION_FILE, "location"), prob(50) ? "!" : "!!"),
-                    Dm.text("[]", pick(Dm.text("Where's []?", first_name(hallucinator.name)), Dm.text("Set [] to arrest!", first_name(hallucinator.name)))),
-                    Dm.text("[]all the shuttle!", pick("C", "Ai, c", "Someone c", "Rec")),
-                    Dm.text("AI []!!", pick("rogue", "is dead")),
-                    "Borgs rogue!"));
+                chosen = pick(Dm.list(I18n.T(Tx.help),
+                    I18n.Kept(Tx.help_2, pick_list_replacements(HALLUCINATION_FILE, "location"), prob(50) ? "!" : "!!"),
+                    I18n.Kept(Tx.@is, pick_list_replacements(HALLUCINATION_FILE, "people"), pick_list_replacements(HALLUCINATION_FILE, "accusations")),
+                    I18n.Kept(Tx.has, pick_list_replacements(HALLUCINATION_FILE, "people"), pick_list_replacements(HALLUCINATION_FILE, "contraband")),
+                    I18n.Kept(Tx.@in, pick_list_replacements(HALLUCINATION_FILE, "threat"), pick_list_replacements(HALLUCINATION_FILE, "location"), prob(50) ? "!" : "!!"),
+                    pick(I18n.Kept(Tx.wheres, first_name(hallucinator.name)), I18n.Kept(Tx.set_to_arrest, first_name(hallucinator.name))),
+                    pick(I18n.T(Tx.call_the_shuttle), I18n.T(Tx.ai_call_the_shuttle), I18n.T(Tx.someone_call_the_shuttle), I18n.T(Tx.recall_the_shuttle)),
+                    pick(I18n.T(Tx.ai_rogue), I18n.T(Tx.ai_is_dead)),
+                    I18n.T(Tx.borgs_rogue)));
             }
             else
             {
-                chosen = pick(Dm.list(Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "suspicion")),
-                    Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "conversation")),
-                    Dm.text("[][]!", pick_list_replacements(HALLUCINATION_FILE, "greetings"), first_name(hallucinator.name)),
-                    Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "getout")),
-                    Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "weird")),
-                    Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "didyouhearthat")),
-                    Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "doubt")),
-                    Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "aggressive")),
-                    Dm.text("[]!!", pick_list_replacements(HALLUCINATION_FILE, "help")),
-                    Dm.text("[]", pick_list_replacements(HALLUCINATION_FILE, "escape")),
-                    Dm.text("I'm infected, []!", pick_list_replacements(HALLUCINATION_FILE, "infection_advice"))));
+                chosen = pick(Dm.list(pick_list_replacements(HALLUCINATION_FILE, "suspicion"),
+                    pick_list_replacements(HALLUCINATION_FILE, "conversation"),
+                    I18n.Kept(Tx.text, pick_list_replacements(HALLUCINATION_FILE, "greetings"), first_name(hallucinator.name)),
+                    pick_list_replacements(HALLUCINATION_FILE, "getout"),
+                    pick_list_replacements(HALLUCINATION_FILE, "weird"),
+                    pick_list_replacements(HALLUCINATION_FILE, "didyouhearthat"),
+                    pick_list_replacements(HALLUCINATION_FILE, "doubt"),
+                    pick_list_replacements(HALLUCINATION_FILE, "aggressive"),
+                    I18n.Kept(Tx.text_2, pick_list_replacements(HALLUCINATION_FILE, "help")),
+                    pick_list_replacements(HALLUCINATION_FILE, "escape"),
+                    I18n.Kept(Tx.im_infected, pick_list_replacements(HALLUCINATION_FILE, "infection_advice"))));
             }
 
-            chosen = capitalize(chosen);
+            chosen = I18n.LeftOf(Dm.str(chosen), Dm.str(capitalize(chosen)));
         }
 
-        chosen = replacetext(chosen, "%TARGETNAME%", first_name(hallucinator.name));
+        chosen = I18n.Replaced(Dm.str(chosen), "%TARGETNAME%", Dm.str(first_name(hallucinator.name)));
 
         // Log the message
         feedback_details += Dm.text("Type: [], Source: [], Message: []", is_radio ? "Radio" : "Talk", speaker.real_name, chosen);

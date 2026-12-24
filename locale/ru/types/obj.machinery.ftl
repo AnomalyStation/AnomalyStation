@@ -4667,3 +4667,7 @@ obj-machinery-wall_healer--desc = Настенный пункт первой п�
 obj-machinery-washing_machine--desc = Избавляет от этих назойливых кровавых пятен, или вернём деньги!
 # machine draft
 obj-machinery-wish_granter--desc = Что-то вы в этом уже не так уверены...
+# machine draft
+obj-machinery-syndicatebomb-badmin--desc = О боже, что внутри этой штуки?
+# machine draft
+obj-machinery-syndicatebomb-badmin-clown--desc = ХОНК.

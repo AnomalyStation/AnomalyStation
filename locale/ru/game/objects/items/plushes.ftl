@@ -157,3 +157,11 @@ ha = Ха.
 rasha-fonn-dest = Ра'ша фонн дест.
 # machine draft
 you-fool-to-come-here = Глупец. Явился сюда.
+# machine draft
+jr = { CASE($a1, "nom") } мл.
+    .gen = { CASE($a1, "gen") } мл.
+    .dat = { CASE($a1, "dat") } мл.
+    .acc = { CASE($a1, "acc") } мл.
+    .ins = { CASE($a1, "ins") } мл.
+    .pre = { CASE($a1, "pre") } мл.
+    .gender = { GENDER($a1) }

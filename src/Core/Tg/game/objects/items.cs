@@ -1210,7 +1210,7 @@ public partial class obj_item : obj
             if (w_class == WEIGHT_CLASS_HUGE || w_class == WEIGHT_CLASS_GIGANTIC)
                 ash_type = typeof(obj_effect_decal_cleanable_ash_large);
             obj_effect_decal_cleanable_ash A = Dm.@new(ash_type, T) as obj_effect_decal_cleanable_ash;
-            A.desc = Dm.str(Dm.add(A.desc, Dm.text("\nLooks like this used to be \\an [] some time ago.", name)));
+            A.desc = I18n.Kept(Tx.looks_like_this_used_to_be_some, A.desc, name);
             await base.burn__proc();
         }
     }
@@ -1407,15 +1407,34 @@ public partial class obj_item : obj
         last_force_string_check = Dm.num(force);
     }
 
+    // The tooltip's line about the force. A tooltip goes to the client as plain English, so each line is a text of its own; a value looked up
+    // alone would not agree with its label in another language.
+    private string force_line() => force_string switch
+    {
+        "very low" => I18n.T(Tx.force_very_low),
+        "low" => I18n.T(Tx.force_low),
+        "medium" => I18n.T(Tx.force_medium),
+        "high" => I18n.T(Tx.force_high),
+        "robust" => I18n.T(Tx.force_robust),
+        "very robust" => I18n.T(Tx.force_very_robust),
+        "exceptionally robust" => I18n.T(Tx.force_exceptionally_robust),
+        "holy" => I18n.T(Tx.force_holy),
+        "painful" => I18n.T(Tx.force_painful),
+        "INFINITE" => I18n.T(Tx.force_infinite),
+        "robust... against germs" => I18n.T(Tx.force_robust_against_germs),
+        "LORD SINGULOTH HIMSELF" => I18n.T(Tx.force_lord_singuloth_himself),
+        _ => Dm.text("<b>Force:</b> []", force_string),
+    };
+
     // tg: code/game/objects/items.dm:1152
     public virtual void openTip(object location = null, object control = null, object @params = null, object user = null)
     {
         if (!Dm.eq(last_force_string_check, force) && !Dm.truthy(Dm.bitand(item_flags, FORCE_STRING_OVERRIDE)))
             set_force_string();
         if (!Dm.truthy(Dm.bitand(item_flags, FORCE_STRING_OVERRIDE)))
-            openToolTip(user as mob, this, @params, title: name, content: Dm.text("[]<br>[]", desc, Dm.truthy(force) ? Dm.text("<b>Force:</b> []", force_string) : ""), theme: "");
+            openToolTip(user as mob, this, @params, title: name, content: Dm.text("[]<br>[]", desc, Dm.truthy(force) ? force_line() : ""), theme: "");
         else
-            openToolTip(user as mob, this, @params, title: name, content: Dm.text("[]<br><b>Force:</b> []", desc, force_string), theme: "");
+            openToolTip(user as mob, this, @params, title: name, content: Dm.text("[]<br>[]", desc, force_line()), theme: "");
     }
 
     // tg: code/game/objects/items.dm:1185

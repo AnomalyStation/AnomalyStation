@@ -12,6 +12,7 @@ namespace Anomaly.Protocol;
 // - MessageId.EntityNames (server to client, State): the same for the names the client shows without asking: mobs' and items', and what the own
 //   hands and storages hold.
 // - DisconnectInfo.Record: the same for why a connection was refused or closed.
+// - UiWindowMessage.Texts: the same for the texts of a window's data, a paper's and a page's among them.
 // - RunechatMessage.Record: the same for a line above a head whose words are the game's (an emote, a machine's speech).
 
 /// <summary>What an argument of a <see cref="TextRecord"/> is, which decides how a client may translate it.</summary>
@@ -84,6 +85,13 @@ public static class TextRecords
     /// <summary>The most names of one <see cref="EntityNamesMessage"/>; the sender sends more in several.</summary>
     public const int MaxEntityNames = 64;
     public const int MaxEntityNamesBytes = 1 + 1 + MaxEntityNames * (10 + 1 + MaxNameRecordBytes);
+
+    /// <summary>The most <see cref="UiWindowMessage.Texts"/> of one message, and that a server remembers to have told of one window; the sender tells the rest with the next update.</summary>
+    public const int MaxWindowTexts = 1024;
+    /// <summary>The largest record of a window's text (a whole report on a paper); the sender leaves a larger one out.</summary>
+    public const int MaxWindowRecordBytes = 64 * 1024;
+    /// <summary>The most bytes the texts of one message take together; the sender tells the rest with the next update.</summary>
+    public const int MaxWindowTextsBytes = 256 * 1024;
 
     /// <summary>At most how many bytes <paramref name="record"/> takes on the wire.</summary>
     public static int SizeOf(TextRecord record)

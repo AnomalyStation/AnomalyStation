@@ -71,7 +71,7 @@ public partial class datum_station_trait : datum
     // tg: code/datums/station_traits/_station_trait.dm:60
     public virtual object get_report()
     {
-        return I18n.T(Tx.text, name, report_message);
+        return I18n.Kept(Tx.text, name, report_message);
     }
 
     /// Will attempt to revert the station trait, used by admins.

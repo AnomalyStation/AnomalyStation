@@ -73,7 +73,7 @@ kicked-by-reason = кем: { $a1 }, причина: { $a2 }
 # machine draft
 you-have-been-banned-by-from-the-server = бан выдан: { $a1 }
 # machine draft
-you-or-another-user-of-this-computer = Вам или другому пользователю этого компьютера или соединения ({ $a1 }) запрещено играть здесь.{"\u000A"}Причина бана: { $a2 }{"\u000A"}Этот бан (BanID #{ $a3 }) выдан администратором { $a4 } { $a5 } в раунде с ID { $a6 }.{"\u000A"}{ $a7 }
+you-or-another-user-of-this-computer = Вам или другому пользователю этого компьютера или соединения ({ $a1 }) запрещено играть здесь.{"\u000A"}Причина бана: { $a2 }{"\u000A"}Этот бан (ID бана: #{ $a3 }) выдан { $a5 } в раунде с ID { $a6 }. Выдал: { $a4 }.{"\u000A"}{ $a7 }
 # machine draft
 this-is-a-permanent-ban = Это бессрочный бан.
 # machine draft
@@ -82,3 +82,69 @@ the-ban-is-for-and-expires-on = {" "}Бан выдан на срок { $a1 } и 
 reason-stickyban-you-or-another-user-of = {"\u000A"}Причина:(StickyBan) Вам или другому пользователю этого компьютера или соединения ({ $a1 }) запрещено играть здесь. Причина бана:{"\u000A"}{ $a2 }{"\u000A"}Этот бан выдан: { $a3 }{"\u000A"}Это бан системы обнаружения обхода банов. Если вы считаете, что это ошибка, подождите РОВНО 6 секунд и попробуйте снова, прежде чем подавать апелляцию.{"\u000A"}
 # machine draft
 reason-you-are-not-on-the-white-list = {"\u000A"}Причина: вас нет в белом списке этого сервера
+# machine draft
+you-have-been-banned-by-from = Вам выдан бан ({ WORD($a2) }). Выдал: { $a1 }.
+# machine draft
+you-have-been-admin-banned-by-from = Вам выдан админ-бан ({ WORD($a2) }). Выдал: { $a1 }.
+# machine draft
+another-player-has-been-banned-by-from = Другому игроку с вашим IP или CID выдан бан ({ WORD($a2) }). Выдал: { $a1 }.
+# machine draft
+banned-and-why = { $a1 }{"\u000A"}Причина: { $a2 }
+# machine draft
+ban-duration = { $a2 ->
+        [second] { $a1 } { $a1 ->
+            [one] секунду
+            [few] секунды
+           *[many] секунд
+        }
+        [hour] { $a1 } { $a1 ->
+            [one] час
+            [few] часа
+           *[many] часов
+        }
+        [day] { $a1 } { $a1 ->
+            [one] день
+            [few] дня
+           *[many] дней
+        }
+        [week] { $a1 } { $a1 ->
+            [one] неделю
+            [few] недели
+           *[many] недель
+        }
+        [month] { $a1 } { $a1 ->
+            [one] месяц
+            [few] месяца
+           *[many] месяцев
+        }
+        [year] { $a1 } { $a1 ->
+            [one] год
+            [few] года
+           *[many] лет
+        }
+       *[minute] { $a1 } { $a1 ->
+            [one] минуту
+            [few] минуты
+           *[many] минут
+        }
+    }
+# machine draft
+this-ban-is-permanent-the-round-id = Этот бан перманентный. ID раунда: { $a1 }.
+# machine draft
+this-ban-is-temporary-the-round-id = Этот бан временный, он будет снят через { $a1 }. ID раунда: { $a2 }.
+# machine draft
+to-appeal-this-ban-go-to = Чтобы обжаловать этот бан, перейдите по адресу { $a1 }
+# machine draft
+no-ban-appeal-url-set = Адрес для обжалования банов не задан!
+# machine draft
+has-removed-a-ban-for-your-key = { $a1 }: с вашего ключа снят бан ({ WORD($a2) }).
+# machine draft
+has-removed-a-ban-for-your-ip = { $a1 }: с вашего IP или CID снят бан ({ WORD($a2) }).
+# machine draft
+has-reactivated-a-ban-for-your-key = { $a1 }: для вашего ключа восстановлен снятый бан ({ WORD($a2) }).
+# machine draft
+has-reactivated-a-ban-for-your-ip = { $a1 }: для вашего IP или CID восстановлен снятый бан ({ WORD($a2) }).
+# machine draft
+has-edited-a-ban-for-your-key = { $a1 }: в бане по вашему ключу изменено: { $a2 }.
+# machine draft
+has-edited-a-ban-for-your-ip = { $a1 }: в бане по вашему IP или CID изменено: { $a2 }.

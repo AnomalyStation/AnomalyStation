@@ -119,8 +119,8 @@ public partial class datum_controller_subsystem_modular_computers : datum_contro
 
         object chosen_promo_message = replacetext(replacetext(I18n.T(Dm.str(pick(promo_messages))), "%GOODY", pack_name), "%DISCOUNT", Dm.text("[]%", chosen_discount * 100));
         var signal = Dm.@new<datum_signal_subspace_messaging_tablet_message>(announcement_system, Dm.list(
-            Dm.kv("fakename", "Coupon Master"),
-            Dm.kv("fakejob", "Goodies Promotion"),
+            Dm.kv("fakename", I18n.T(Tx.coupon_master)),
+            Dm.kv("fakejob", I18n.T(Tx.goodies_promotion)),
             Dm.kv("message", Dm.text("[] []: [][].", chosen_promo_message, I18n.T(Dm.str(pick(code_messages))), coupon_code, expires_in > 0 ? I18n.T(Tx.expires_in, uppertext(DisplayTimeText(expires_in))) : "")),
             Dm.kv("targets", targets),
             Dm.kv("automated", TRUE)));

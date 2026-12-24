@@ -18,3 +18,5 @@ has-died-remain = { CAPITALIZE($a1) } ПОГИБАЕТ.<br>ОСТАЛОСЬ: { $
 not-enough-players-to-start-yet = Пока недостаточно игроков для начала.
 # machine draft
 no-one = никто
+# machine draft
+selected-modifiers = Выбранные модификаторы: { $a1 }

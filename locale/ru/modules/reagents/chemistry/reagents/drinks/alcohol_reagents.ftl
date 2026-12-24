@@ -125,3 +125,79 @@ mixed-wine = смешанное вино ({ $a1 })
     .ins = смешанным вином ({ $a1 })
     .pre = смешанном вине ({ $a1 })
     .gender = neuter
+# machine draft
+natural = { GENDER($a1) ->
+            [female] натуральная
+            [neuter] натуральное
+            [plural] натуральные
+           *[other] натуральный
+        } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+            [female] натуральной
+            [neuter] натурального
+            [plural] натуральных
+           *[other] натурального
+        } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+            [female] натуральной
+            [neuter] натуральному
+            [plural] натуральным
+           *[other] натуральному
+        } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+            [female] натуральную
+            [neuter] натуральное
+            [plural] натуральные
+           *[other] натуральный
+        } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+            [female] натуральной
+            [neuter] натуральным
+            [plural] натуральными
+           *[other] натуральным
+        } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+            [female] натуральной
+            [neuter] натуральном
+            [plural] натуральных
+           *[other] натуральном
+        } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
+# machine draft
+wine = вино из { CASE($a1, "gen") }
+    .gen = вина из { CASE($a1, "gen") }
+    .dat = вину из { CASE($a1, "gen") }
+    .acc = вино из { CASE($a1, "gen") }
+    .ins = вином из { CASE($a1, "gen") }
+    .pre = вине из { CASE($a1, "gen") }
+    .gender = neuter
+# machine draft
+wine-2 = вино из { CASE($a1, "gen") } и { CASE($a2, "gen") }
+    .gen = вина из { CASE($a1, "gen") } и { CASE($a2, "gen") }
+    .dat = вину из { CASE($a1, "gen") } и { CASE($a2, "gen") }
+    .acc = вино из { CASE($a1, "gen") } и { CASE($a2, "gen") }
+    .ins = вином из { CASE($a1, "gen") } и { CASE($a2, "gen") }
+    .pre = вине из { CASE($a1, "gen") } и { CASE($a2, "gen") }
+    .gender = neuter
+# machine draft
+suicidally-strong = самоубийственно крепкий
+# machine draft
+rather-strong = довольно крепкий
+# machine draft
+strong = крепкий
+# machine draft
+rich = насыщенный
+# machine draft
+mild = мягкий
+# machine draft
+sweet = сладкий
+# machine draft
+watery = водянистый
+# machine draft
+other-plants = другие растения
+# machine draft
+a-wine-brewed-from = { CAPITALIZE($a1) } винный напиток. Сырьё: { $a2 }.
+# machine draft
+alcohol = { $a1 } алкоголь
+# machine draft
+with-a-hint-of = { $a1 }, с нотками: { $a2 }

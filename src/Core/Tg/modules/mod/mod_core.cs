@@ -733,19 +733,19 @@ public partial class obj_item_mod_core_soul : obj_item_mod_core
         switch (theme)
         {
             case THEME_CULT:
-                desc += I18n.T(Tx.you_can_feel_unholy_energies_trying_to);
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.you_can_feel_unholy_energies_trying_to));
                 break;
             case THEME_HOLY:
-                desc += I18n.T(Tx.it_emanates_a_divine_aura_that_defies);
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.it_emanates_a_divine_aura_that_defies));
                 break;
             case THEME_WIZARD:
-                desc += I18n.T(Tx.yet_another_foray_by_the_wizard_federati);
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.yet_another_foray_by_the_wizard_federati));
                 break;
             case THEME_HERETIC:
-                desc += I18n.T(Tx.the_surface_of_the_shard_shines_with);
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.the_surface_of_the_shard_shines_with));
                 break;
             default:
-                desc += I18n.T(Tx.or_at_least_thats_what_it_should);
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.or_at_least_thats_what_it_should));
                 break;
         }
         return dot;

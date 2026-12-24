@@ -22,3 +22,5 @@ it-doesnt-contain-anything = Ничего не содержит.
 wont-fit-into = { CAPITALIZE(CASE($a1, "nom")) } не помещается в { CASE($a2, "acc") }.
 # machine draft
 you-slice-the-cable-from = Вы перерезаете кабель от { CASE($a1, "gen") }.
+# machine draft
+non-natural = {" "}Неестественный.

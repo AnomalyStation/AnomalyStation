@@ -6,3 +6,4 @@ heavily-grilled = heavily grilled { $a1 }
 its-been-heavily-grilled = {" "}It's been heavily grilled.
 powerfully-grilled = Powerfully Grilled { $a1 }
 a-reminds-you-of-your-wife-wait = A { $a1 }. Reminds you of your wife, wait, no, it's prettier!
+text = { $a1 }{ $a2 }

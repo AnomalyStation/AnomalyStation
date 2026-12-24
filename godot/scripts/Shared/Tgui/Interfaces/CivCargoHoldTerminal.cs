@@ -107,7 +107,7 @@ public static class CivCargoHoldTerminal
             var button = new UiNode(UiKind.Button) { Key = "pick", Fluid = true, Color = "green", OnClick = () => c.Act("pick", ("value", pickValue)) }.With(
                 new UiNode(UiKind.Box) { Key = "name", Text = name },
                 htmlInfo
-                    ? new UiNode(UiKind.Box) { Key = "infoBox", Color = "black", Background = "linen", TextAlign = "left" }.With(new UiNode(UiKind.Html) { Key = "info", Color = "black", TextValue = info ?? "" })
+                    ? new UiNode(UiKind.Box) { Key = "infoBox", Color = "black", Background = "linen", TextAlign = "left" }.With(new UiNode(UiKind.Html) { Key = "info", Color = "black", TextValue = Loc.TextOf(info ?? "") })
                     : new UiNode(UiKind.Box) { Key = "infoBox", Color = "black", Background = "linen", TextAlign = "left", Text = info },
                 new UiNode(UiKind.Box) { Key = "payout", Text = Loc.T(Tx.payout_cr, value) });
             row.With(new UiNode(UiKind.StackItem) { Key = "choice:" + pickValue, Grow = 0.5 }.With(button));
@@ -193,7 +193,7 @@ public static class CivCargoHoldTerminal
                     MaxValue = localBounty.Num("maximum"),
                     Text = Loc.T(Tx.shipped, localBounty.Str("shipped"), localBounty.Str("maximum")),
                 },
-                new UiNode(UiKind.Html) { Key = "description", TextValue = localBounty.Str("description") ?? "" },
+                new UiNode(UiKind.Html) { Key = "description", TextValue = Loc.TextOf(localBounty.Str("description") ?? "") },
                 new UiNode(UiKind.Box)
                 {
                     Key = "reward",

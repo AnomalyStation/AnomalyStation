@@ -92,3 +92,41 @@ you-let-go-of = Вы отпускаете { CASE($a1, "acc") }.
 forces-to-let-go-of = { CAPITALIZE($a1) } заставляет { CASE($a2, "acc") } отпустить { CASE($a3, "acc") }!
 # BandaStation: code/game/objects/structures/beds_chairs/chair.dm
 forces-you-to-let-go-of = { CAPITALIZE($a1) } заставляет вас отпустить { CASE($a2, "acc") }!
+# machine draft
+tactical = { GENDER($a1) ->
+         [female] тактическая
+         [neuter] тактическое
+         [plural] тактические
+        *[other] тактический
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+         [female] тактической
+         [neuter] тактического
+         [plural] тактических
+        *[other] тактического
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+         [female] тактической
+         [neuter] тактическому
+         [plural] тактическим
+        *[other] тактическому
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+         [female] тактическую
+         [neuter] тактическое
+         [plural] тактические
+        *[other] тактический
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+         [female] тактической
+         [neuter] тактическим
+         [plural] тактическими
+        *[other] тактическим
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+         [female] тактической
+         [neuter] тактическом
+         [plural] тактических
+        *[other] тактическом
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

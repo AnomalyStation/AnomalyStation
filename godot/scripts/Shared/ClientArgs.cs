@@ -33,6 +33,7 @@ public readonly record struct DevCommandRequest(double AfterSeconds, string Text
 /// <item><term><c>--camera=first|free|orbit</c>, <c>--yaw=DEG</c>, <c>--pitch=DEG</c></term><description>the starting camera mode and view (for screenshots)</description></item>
 /// <item><term><c>--keys=SCRIPT</c></term><description>scripted key presses and view turns (see <see cref="InputScript"/>), for input tests without a keyboard</description></item>
 /// <item><term><c>--first-setup</c></term><description>open the first-run setup in the lobby even when it was finished or the run is scripted (D467)</description></item>
+/// <item><term><c>--no-chat-history</c></term><description>neither load nor save the chat history (<c>user://chat.json</c>), so a check leaves the player's own alone</description></item>
 /// <item><term><c>--windowed</c></term><description>start the game in a window (the engine's <c>--resolution</c> sizes it) instead of fullscreen; for test runs and screenshots</description></item>
 /// <item><term><c>--names</c></term><description>start with the names overlay (F4) on</description></item>
 /// <item><term><c>--fake-bots=N</c></term><description>the number of wandering bots of the fake world (default 8, at most 1000; the room grows with them)</description></item>
@@ -88,6 +89,9 @@ public sealed class ClientArgs
     /// written to PATH as a PO template when the game closes; null when absent.
     /// </summary>
     public string LocaleMisses { get; private set; }
+
+    /// <summary><c>--no-chat-history</c>: the chat neither shows the lines saved by earlier runs nor saves its own over them.</summary>
+    public bool NoChatHistory { get; private set; }
 
     public bool FakeServer { get; private set; }
 
@@ -411,6 +415,9 @@ public sealed class ClientArgs
                 break;
             case "--windowed":
                 Windowed = true;
+                break;
+            case "--no-chat-history":
+                NoChatHistory = true;
                 break;
             case "--first-setup":
                 FirstSetup = true;

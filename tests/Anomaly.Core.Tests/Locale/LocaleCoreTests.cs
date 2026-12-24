@@ -110,6 +110,8 @@ public class LocaleHtmlTests
     [InlineData("<p><b>crowbar</b>\n\n&bull; This is <b>bold</b> text.\n&bull; crowbar</p>", "<p><b>лом</b>\n\n&bull; Это <b>жирный</b> текст.\n&bull; лом</p>")]
     [InlineData("<div>crowbar<br>Holds:<br>Nothing.<br>crowbar</div>", "<div>лом<br>Внутри:<br>Ничего.<br>лом</div>")]
     [InlineData("<span data-content=\"can&#39;t reach!\" class=\"tooltip\">crowbar</span>", "<span data-content=\"не дотянуться!\" class=\"tooltip\">лом</span>")]
+    // a tag that nothing closes, at the start of a line and of the block that holds the line
+    [InlineData("<span class='a'>This is <b>bold</b> text.<br><b><span class='b'>crowbar<span class='b'></b></span>", "<span class='a'>Это <b>жирный</b> текст.<br><b><span class='b'>лом<span class='b'></b></span>")]
     [InlineData("<br>\n<br", "<br>\n<br")]
     [InlineData("a < b", "a < b")]
     [InlineData("", "")]

@@ -18,3 +18,13 @@ for = { $a1 } для { CASE($a2, "gen") } ({ WORD($a3) })
     .gender = { GENDER($a1) }
 # machine draft
 this-gift-isnt-for-you-and-you = Этот подарок не для вас, и вы не хотите попасть к Санте в чёрный список!
+# machine draft
+gift = подарок
+    .gen = подарка
+    .dat = подарку
+    .acc = подарок
+    .ins = подарком
+    .pre = подарке
+    .gender = male
+# machine draft
+presents-eek = ПОДАРКИ!!!! и-и-и!

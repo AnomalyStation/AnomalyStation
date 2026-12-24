@@ -38,7 +38,7 @@ public static class EmotePanel
                 && (!filterSound || emote.Truthy("sound"))
                 && (!filterHands || emote.Truthy("hands"))
                 && (!filterUseParams || emote.Truthy("use_params")))
-            .OrderBy(emote => emote.Str("name"), StringComparer.Ordinal)
+            .OrderBy(emote => emote.Str("name"), Loc.Order)
             .ToList();
 
         UiNode Filter(string key, string icon, string tooltip, bool on) => new UiNode(UiKind.Button)

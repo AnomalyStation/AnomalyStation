@@ -158,8 +158,10 @@ public static class TguiFormat
         return item => preparedSearch.Length == 0 || Loc.Matches(preparedSearch, stringifier(item));
     }
 
-    /// <summary>JavaScript's <c>String.prototype.localeCompare</c> for the interfaces' sorts (invariant, case-insensitive first).</summary>
-    public static int LocaleCompare(string a, string b) => string.Compare(a, b, CultureInfo.InvariantCulture, CompareOptions.IgnoreCase) is var c && c != 0 ? c : string.CompareOrdinal(a, b);
+    /// <summary>JavaScript's <c>String.prototype.localeCompare</c> for the interfaces' sorts (invariant, case-insensitive first), of the texts as the player sees them.</summary>
+    public static int LocaleCompare(string english, string other) => Compare(Loc.T(english), Loc.T(other));
+
+    private static int Compare(string a, string b) => string.Compare(a, b, CultureInfo.InvariantCulture, CompareOptions.IgnoreCase) is var c && c != 0 ? c : string.CompareOrdinal(a, b);
 
     /// <summary>es-toolkit's <c>sortBy(list, [key])</c>: a stable sort by the key.</summary>
     public static List<T> SortBy<T>(IEnumerable<T> list, Func<T, string> key) => list.OrderBy(key, Comparer<string>.Create(LocaleCompare)).ToList();

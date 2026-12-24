@@ -27,10 +27,10 @@ public partial class obj_item_food_burger_plain : obj_item_food_burger
         playsound(this, Dm.resource("sound/effects/smoke.ogg"), 50, TRUE);
         visible_message(span_warning(I18n.T(Tx.oh_ye_gods_is_ruined_but_what, this)));
         name = I18n.T(Tx.steamed_ham);
-        desc = Dm.str(pick("Ahh, Head of Personnel, welcome. I hope you're prepared for an unforgettable luncheon!",
-            "And you call these steamed hams despite the fact that they are obviously microwaved?",
-            "Aurora Station 13? At this time of shift, in this time of year, in this sector of space, localized entirely within your freezer?",
-            "You know, these hamburgers taste quite similar to the ones they have at the Maltese Falcon."));
+        desc = Dm.str(pick(I18n.T(Tx.ahh_head_of_personnel_welcome_i_hope),
+            I18n.T(Tx.and_you_call_these_steamed_hams_despite),
+            I18n.T(Tx.aurora_station_13_at_this_time_of),
+            I18n.T(Tx.you_know_these_hamburgers_taste_quite_si)));
         return dot;
     }
 }

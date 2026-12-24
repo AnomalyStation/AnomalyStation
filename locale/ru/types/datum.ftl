@@ -11332,3 +11332,11 @@ datum-weather--desc = Сильные порывы ветра накрывают 
 datum-wound-blunt-bone-critical--desc = Кости пациента переломаны во множестве мест, а кожа прорвана, что вызывает сильную боль и делает конечность почти бесполезной.
 # machine draft
 datum-wound-bruised--desc = Кожа пациента покрыта синяками — это следы сопротивления.
+# machine draft
+datum-dog_fashion-head-kitty = Рантайм
+    .gen = Рантайма
+    .dat = Рантайму
+    .acc = Рантайма
+    .ins = Рантаймом
+    .pre = Рантайме
+    .gender = female

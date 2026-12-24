@@ -59,3 +59,4 @@ no-i-will-not-be-banished-again = NO! I will not be banished again...
 ha = Ha.
 rasha-fonn-dest = Ra'sha fonn dest.
 you-fool-to-come-here = You fool. To come here.
+text = { $a1 }{ $a2 }

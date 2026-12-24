@@ -8,3 +8,5 @@ there-are-souls-trapped-within-it = Внутри заточено <b>{ $a1 }</b>
        *[few] души
         [many] душ
     }.
+# machine draft
+a-staggering-souls-have-been-claimed-by = Им поглощено ошеломляющее число душ: <b>{ $a1 }</b>! И он жаждет ещё!

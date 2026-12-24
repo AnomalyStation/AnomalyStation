@@ -48,3 +48,13 @@ remove-encryption-key = Вынуть ключ шифрования
 screw-in = Прикрутить
 # machine draft
 unscrew = Открутить
+# machine draft
+little-crew-assistants-first-radio = Little-Crew: первое радио ассистента
+    .gen = Little-Crew: первого радио ассистента
+    .dat = Little-Crew: первому радио ассистента
+    .acc = Little-Crew: первое радио ассистента
+    .ins = Little-Crew: первым радио ассистента
+    .pre = Little-Crew: первом радио ассистента
+    .gender = neuter
+# machine draft
+a-little-crew-branded-toy-radio-in = Игрушечное радио марки Little-Crew в виде милого питомца. После того как по штаб-квартире Little-Crew ударили ядерной бомбой Donksoft, такие стали коллекционной редкостью!

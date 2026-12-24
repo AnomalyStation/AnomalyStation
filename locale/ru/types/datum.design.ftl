@@ -7378,3 +7378,35 @@ datum-design-wormhole_projector--desc = Проектор, испускающий
 datum-design-xray--desc = Не так грозно, как звучит
 # machine draft
 datum-design-zipties--desc = Пластиковые одноразовые стяжки, которыми можно временно связать кого-то, но после использования они уничтожаются.
+# machine draft
+datum-design-biogen-end_gro = Эндуро Гроу
+    .gen = Эндуро Гроу
+    .dat = Эндуро Гроу
+    .acc = Эндуро Гроу
+    .ins = Эндуро Гроу
+    .pre = Эндуро Гроу
+    .gender = neuter
+# machine draft
+datum-design-biogen-ez_nut = И-Зи Нутриент
+    .gen = И-Зи Нутриента
+    .dat = И-Зи Нутриенту
+    .acc = И-Зи Нутриент
+    .ins = И-Зи Нутриентом
+    .pre = И-Зи Нутриенте
+    .gender = male
+# machine draft
+datum-design-biogen-l4z_nut = Лефт-4-Зед
+    .gen = Лефт-4-Зед
+    .dat = Лефт-4-Зед
+    .acc = Лефт-4-Зед
+    .ins = Лефт-4-Зед
+    .pre = Лефт-4-Зед
+    .gender = male
+# machine draft
+datum-design-biogen-rh_nut = Робаст Харвест
+    .gen = Робаст Харвеста
+    .dat = Робаст Харвесту
+    .acc = Робаст Харвест
+    .ins = Робаст Харвестом
+    .pre = Робаст Харвесте
+    .gender = male

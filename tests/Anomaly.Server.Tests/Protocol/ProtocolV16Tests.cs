@@ -74,6 +74,7 @@ public class ProtocolV16Tests
             Refreshing = rng.Next(2) == 0,
             Data = rng.Next(3) == 0 ? null : UiValue.ObjectOf(("a", RandomValue(rng, 1)), ("b", RandomValue(rng, 1))),
             StaticData = rng.Next(2) == 0 ? null : UiValue.ObjectOf(("s", RandomValue(rng, 1))),
+            Texts = rng.Next(2) == 0 ? null : Enumerable.Range(0, rng.Next(1, 4)).ToDictionary(i => "made " + i, i => new TextRecord((ulong)rng.NextInt64(), [new TextArg(TextArgKind.Raw, "v" + rng.Next(100))])),
         };
     }
 

@@ -341,7 +341,7 @@ public partial class datum_station_trait_random_event_weight_modifier_ion_storms
     public override object get_pulsar_message()
     {
         object advisory_string = I18n.T(Tx.advisory_level_error);
-        advisory_string = Dm.add(advisory_string, scramble_message_replace_chars(I18n.T(Tx.your_sectors_advisory_level_is_error_an), 35));
+        advisory_string = text_of_pieces("", advisory_string, scramble_message_replace_chars(I18n.T(Tx.your_sectors_advisory_level_is_error_an), 35));
         return advisory_string;
     }
 }
@@ -768,7 +768,7 @@ public partial class datum_station_trait_storm_foreverstorm : datum_station_trai
     public override object get_pulsar_message()
     {
         object advisory_string = I18n.T(Tx.advisory_level_ice_giant);
-        advisory_string = Dm.add(advisory_string, I18n.T(Tx.the_ongoing_blizzard_has_interfered_with));
+        advisory_string = text_of_pieces("", advisory_string, I18n.T(Tx.the_ongoing_blizzard_has_interfered_with));
         return advisory_string;
     }
 }

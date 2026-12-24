@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_fake_message;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_hallucination_message : datum_hallucination
         if (suspicious_personnel != null)
         {
             if (adjacent_to_us)
-                message_pool[span_warning("You feel a tiny prick!")] = 5;
+                message_pool[span_warning(I18n.T(Tx.you_feel_a_tiny_prick))] = 5;
 
             obj_item_storage equipped_backpack = suspicious_personnel.get_item_by_slot(ITEM_SLOT_BACK) as obj_item_storage;
             if (equipped_backpack != null)
@@ -68,26 +69,26 @@ public partial class datum_hallucination_message : datum_hallucination
                     typeof(obj_item_powersink), //this is a bulky item what
                     typeof(obj_item_reagent_containers_hypospray_cmo),
                     typeof(obj_item_spellbook)) as Type;
-                message_pool[span_notice(Dm.text("[] puts the [] into [].", suspicious_personnel, Dm.initial(stashed_item, (obj_item p) => p.name), equipped_backpack))] = 5;
+                message_pool[span_notice(I18n.T(Tx.puts_the_into, suspicious_personnel, Dm.initial(stashed_item, (obj_item p) => p.name), equipped_backpack))] = 5;
             }
 
-            message_pool[Dm.text("[] [].", span_bold(Dm.text("[]", suspicious_personnel)), pick("sneezes", "coughs"))] = 1;
+            message_pool[I18n.T(Tx.text, span_bold(I18n.T(Tx.text_2, suspicious_personnel)), pick("sneezes", "coughs"))] = 1;
         }
 
-        message_pool[span_notice("You hear something squeezing through the ducts...")] = 1;
+        message_pool[span_notice(I18n.T(Tx.you_hear_something_squeezing_through_the))] = 1;
 
-        message_pool[span_warning(Dm.text("Your [] itches.", pick("arm", "leg", "back", "head")))] = 1;
-        message_pool[span_warning(Dm.text("You feel [].", pick("hot", "cold", "dry", "wet", "woozy", "faint")))] = 1;
-        message_pool[span_warning("Your stomach rumbles.")] = 1;
-        message_pool[span_warning("Your head hurts.")] = 1;
-        message_pool[span_warning("You hear a faint buzz in your head.")] = 1;
+        message_pool[span_warning(I18n.T(Tx.your_itches, pick("arm", "leg", "back", "head")))] = 1;
+        message_pool[span_warning(I18n.T(Tx.you_feel, pick("hot", "cold", "dry", "wet", "woozy", "faint")))] = 1;
+        message_pool[span_warning(I18n.T(Tx.your_stomach_rumbles))] = 1;
+        message_pool[span_warning(I18n.T(Tx.your_head_hurts))] = 1;
+        message_pool[span_warning(I18n.T(Tx.you_hear_a_faint_buzz_in_your))] = 1;
 
         if (prob(10))
         {
-            message_pool[span_warning("Behind you.")] = 1;
-            message_pool[span_warning("You hear a faint laughter.")] = 1;
-            message_pool[span_warning("You hear skittering on the ceiling.")] = 1;
-            message_pool[span_warning("You see an inhumanly tall silhouette moving in the distance.")] = 2;
+            message_pool[span_warning(I18n.T(Tx.behind_you))] = 1;
+            message_pool[span_warning(I18n.T(Tx.you_hear_a_faint_laughter))] = 1;
+            message_pool[span_warning(I18n.T(Tx.you_hear_skittering_on_the_ceiling))] = 1;
+            message_pool[span_warning(I18n.T(Tx.you_see_an_inhumanly_tall_silhouette_mov))] = 2;
         }
 
         if (prob(30))

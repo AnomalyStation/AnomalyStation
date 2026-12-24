@@ -133,6 +133,12 @@ to_chat(user, span_notice(I18n.T(Tx.you_start_prying_with, this, I)));
 - `I18n.Kept(Tx.<name>, args...)` is the same for a text that something keeps: an atom's name or description made with values.
   Its record lasts as long as the string does (3.4).
 - `I18n.LeftOf(made, left)` gives what string work left of a kept name ("crowbar" of "frozen crowbar") the record it had inside it.
+- `I18n.Replaced(text, mark, value)` is `replacetext` for a kept text: the mark ("%TARGETNAME%") is replaced in its values too. `LeftOf` also keeps the
+  record of a text that only got a capital or lost the white space around it.
+- `strings_line(line, marks, value)` gives a line of tg's `strings/` folder the key of its entry in `misc/speech` or `misc/strings`, with what is put in for
+  each mark (`@pick(rivals)`) as its values. `pick_list` and `pick_list_replacements` go through it.
+- `text_of_pieces(separator, pieces...)` is a text put together over several statements (a report, a form, a sale's lines), kept with the pieces as its values. A client
+  translates each piece: by its record, else by its English, also the parts between its tags. Its key (`joined`) needs no translation. What a player wrote goes in as `Verbatim`.
 - `I18n.Verbatim(text)` marks a string as what a player wrote, and `I18n.As(text, key, args...)` one as the text of a key whose English
   code changed before showing it (an emote's "their").
 - `I18n.T(string, ...)` stays only for text that has no key yet (text held in data and passed on); the tool lists
@@ -155,6 +161,8 @@ arguments is one string for the whole process, and a text of `I18n.Kept` has its
 holds the string. Both work whether the world records or not, since a thing is named long before a client asks. An atom's
 name and a string passed as an argument are looked up so first. A player's text that reads the same is another string and has no
 record. A copy made by string work (`"[]"` of a name, `replacetext`) loses the record.
+
+A window's update carries the records of the made texts in its data beside the data, each once while the window is open (`UiWindowMessage.Texts`, protocol.md section 129).
 
 A line above a head (`RunechatMessage.Record`) carries the record of its text when its words are the game's.
 
@@ -182,6 +190,9 @@ the name changes. Snapshots and deltas are the same for every client.
 - A thing's name goes to drawing code through `Loc.NameOf(replica, id, english)`: rendered from the record the server sent for that thing,
   else the English, which is looked up by its text as before.
 - Text that arrives with no key (labels and names in window data, an action button's name) is still found by its English text.
+- A text of window data that the game made with values is found by its English too, in a table of records that came with the window (`Loc.Learn`), before the
+  entries: alone, in a joined label, as a value of a client's text, in a search box, and on papers and pages (`Loc.TextOf`, `Loc.Page`).
+- An amount with its unit ("10u", "293.15 K") is a text with a number (`client/Shared/Locale/Loc`). A list that the client sorts goes by the shown text (`Loc.Order`).
 
 ### 3.6 The tool (`tools/Anomaly.Tools.Locale`)
 
@@ -939,6 +950,110 @@ saying its reason once. Left by it:
 - "AVG" in the time dilation row; the vending window's "275 кр" has no dot where the chat's "кр." has one.
 - The lobby's buttons (JOIN GAME, OBSERVE) and the big title of the area are pictures or the map's own text.
 - Not seen: the Админ and OOC tabs, torn (not burnt) clothing, a paycheck's line.
+
+**Done (2026-12-24): texts put together from picked words, joined descriptions, moods, the ban message.** What was found and done:
+- **A decorated donut** had a kept name already; its adjective had no entry and the Russian frame no cases. The same in other food: the size of a dish put
+  together by hand ("small", "monstrous"), "double" and "triple" ice cream, and an ice cream's description, whose cone was put in by `replacetext`.
+- **Two tastes**: the cause was in the Russian text. "some " and the taste are two values of one frame; "some " was translated "вкус " and the taste stayed in the
+  accusative. The frame says "вкус" with the genitive now.
+- **"AVG"** is a label. "кр." has its dot everywhere (12 texts of windows, the label and one description).
+- **Lines with a `@pick`** are a text whose values are the picked words: `misc/speech` has what hallucinations say (68), `misc/strings` a spy's missions, the pieces of a
+  memory's story, a red pill's questions, a fake ascension and what a damaged brain thinks (222). In a word file such a line is there once for each word ("inner left forearm"), so a scar
+  that was saved in an earlier round is found too. The words are in `misc/phrases`: those of ion laws (about 1,000), accusations, places, rivals, scars and so on.
+- **Ion laws** have 88 frames, kept as long as the law. **A memory** has its name kept, and its story is one text of up to seven pieces. **What a hallucination makes a
+  crew member say** is the game's own text: its string never went through `say`, which tells it from the words of the player.
+- **Moods**: 39 set a value and are `I18n.Kept` now. The texts about a death took the dead by `%DEAD_MOB%`; they take a value, so Russian has its cases.
+- **Picked words**: colours of pipes, layers of ducts and cables, sorting destinations, a boxer's blows, phobias, slot machines, a cleaning robot's titles (its name is kept), the
+  adjectives of junk mail (375), a brain trauma's name in a scan. Gases and most organs had entries already; a prisoner's crime is passed as the name of its type, which has one.
+- **Joined descriptions**: 51 are kept texts of what was there and what is added. A kept text put into another is remembered with the texts inside it, for a
+  description of several lines is looked up line by line. A description picked from a list, which has no record, is found by its English inside the examine box.
+- **The ban message**: who, from where and why, how long and the round, and where to appeal have keys in `misc/server` (15), for the console's ban and the panel's; so have the
+  messages about a ban that was lifted, renewed or edited.
+- **Words**: one that code picked with a space after it ("inner ") is found, and a job in small letters ("the captain") as a plant is.
+
+State: 13,997 human, 80,555 machine drafts, 3,941 missing of 98,493 keys. Not seen in the game yet. Still open:
+- 2,688 new keys have no Russian (`build/locale/picked-to-draft.txt`).
+- Shown only in windows or on papers, where no record goes: a contract's reason, the report at the round's start (its lines have entries), an ion law in the windows of laws, the memory
+  panel and a changeling's stolen memories, a random bounty's or a shuttle's description. They need a record in the window's data, a change of the wire.
+- What the game makes a player say through `say` stays as said: brain damage, the voice of god, the "boomer" and Ballmer lines.
+- An engraving or a tattoo of an earlier round is loaded as plain English. The codeword of a split personality stays English, for it has to be said as it is.
+- With no entries: the arcade's enemies, dreams, the texts of the exploration drone's events, the title screen's splashes.
+
+**Done (2026-12-24): made texts in windows and on papers, the photocopier's forms, trading cards, exports, units, sorted lists.** What was found and done:
+- **Why such texts were English.** A window's data goes through `json_encode`, so its strings are copies and their records were lost on the server. The game writes that JSON with
+  `Dm.json_encode_shown` now, which keeps the records of the made strings beside it, and the window's update brings them in a table by their English (3.4; protocol.md section 129, still
+  version 125). The client looks into the table wherever it looks a text up, so no window had to change. Papers are windows too and take the same way; pages of `browse()` (the round's end
+  report) are parted as chat lines are. A window's texts that are drawn as HTML (a console's message, a bounty, a news story) were never looked up and are now.
+- **Texts put together over several statements** lost their record at each `+=`. `text_of_pieces` keeps such a text with its pieces: the report at the round's start with its goals and station
+  traits, the printed copy, what a changeling took from its victims, the cargo console's and the pirates' and the bounty pad's reports. Its key, `joined`, is shown piece by piece in every language and
+  must have no translation: one with `WORD` would take a player's words apart.
+- **Names and sentences that only windows show** are kept texts: a contract's reason, fruit wines and "Natural ...", discounts, asthma, "Sample #...", recipes from an order or a biogenerator,
+  canister crates, patrol bounties, designs' descriptions, the laws on a card and in the integrity restorer, values of the air alarm, the DNA console, NanoPaint's errors.
+- **An export's line** is one text with its sign, amount, unit, plural and what is said after it as values; its Russian was changed by hand. What exports are called (unit and message) is in `misc/phrases`.
+- **The photocopier's forms**: 843 lines hold 146 different texts between their tags, which are entries in `misc/strings`; the names of the forms and their groups are labels. A form is walked over as
+  the client draws it, so its blanks and marks stay.
+- **Trading cards** are 127, with 16 keywords (the 1,600 texts were a count of every field): names in `misc/names`, descriptions in `misc/descriptions`, rules in `misc/strings` with their keywords as values, what a keyword
+  means, and faction, type and rarity in `misc/phrases`. `words` collects all of it, also words that a file gives with their weights.
+- **Units** joined by windows ("10u", "293.15 K", "90.00 kW", "3 sheets") are 16 texts with a number, found by the shape of the label. **Lists** that the client sorts by a name of the game go by the
+  shown name (about 25 windows); in English the order is as before.
+- **A phobia's last line**, and that of a lost sense, is a kept text; `to_chat` made a copy of every line, which lost it, and gives the copy the record now.
+- `WORD` of a player's own text of several words looked them up one by one; it leaves them as typed.
+
+State: 13,997 human, 83,274 machine drafts, 2,139 missing of 99,410 keys, of them 917 new. Not seen in the game yet. Still open:
+- 908 new keys have no Russian (`build/locale/windows-to-draft.txt`).
+- A client that turns its language on while a window is open gets the records of its changing data at once, those of its static data when the window is opened again.
+- Lists that the server sorts by the English: the choices of `tgui_input_list` and of radial menus (`sort_list`, `sort_names`), quirks, fish, jobs in their departments, cameras. The client's order puts "ё" after "я".
+- What a changeling took from more than a few victims, and any text of over eight levels, is English in its oldest part.
+- Raw values of a sentence with words of its own stay English where its Russian does not ask for them (`WORD`, `CASE`). Other values are still built with `Dm.text`: a phobia's name in the DSM book, a fax's notice, names of docks and shuttles, a heretic's ascension check.
+- The stat panel, the lobby and the escape menu are found by their English only.
+
+**Done (2026-12-24): what a Russian run showed after the texts put together from picked words.** What was found and done:
+- **The dead in a mood** ("Я видел, как assistant умер"): the code passes the job in small letters inside "the []", and the Russian of that frame showed the value bare. It asks for the word now.
+- **"blood-stained"** before a worn thing's name: `get_examine_name` joined it to the name with `jointext`, so its record was lost, and the walk over the line met "a blood-stained", which is no text. The
+  two are one text (`before-name`) with two values now, so a language may put the stain after the name; the Russian of the stain is changed by hand for that.
+- **"pool of blood" at the crosshair**: the kept name was there, but "pool of" was in no word file, so the frame rendered English, while the examine box found the whole name by its type. `words` collects the words of
+  such names (7), four kinds of blood are written by hand in `misc/things`, and the three frames (what of what, a suffix, "dried") are three keys, for each needs its own cases.
+- **The gap after an icon that grew** with every examine: only in another language, for English shows the line as it came. The text "[] " around the icon was remembered without its space too, so the next examine
+  found the icon as that text and wrapped it once more. A value found so is what it was before (`I18n.Capture`).
+- **The arrival line** has a key with the job as its value. **"MOTD"** has an entry; it only lacks its Russian. **An area's name** in a death hallucination arrives with its key; "Test Room" is the showroom's own area, whose
+  name is written by hand.
+- **The DSM book**: a phobia's name and what a scanner calls it are kept texts; its list lasts as long as the world, so the other texts with values in it (addictions) are kept too.
+- **Fax notices**: the notice, its sender and "Unregistered fax ..." have keys; a name that a player gave a fax stays as typed. The title of an automatic PDA message is a text of its name and job.
+- **Docks and shuttles**: `words` reads the names that the maps give them (63 in `misc/names`). A console's "In transit to ...", the cargo shuttle's place and the list of the navigation computer have keys, with the
+  name as a piece (`text_of_pieces`), which a client finds by its English.
+- **Lists of quirks and personalities**: quirks are a text of pieces. A personality is a text with its description and its name as values, so the sentence around the list can ask for a case (`CASE($a1, "ins")`) once the names have forms.
+- **"X's laws:"** is said to admins only and stays English.
+- **`--no-chat-history`** starts a client that neither loads nor saves the chat's history, for scripted checks.
+- The records of the texts in a window's JSON are kept per world, as the rest is.
+
+State: 97 new keys. Seen by tests with the Russian files, not in the game yet. Still open:
+- The new keys and "MOTD" have no Russian (`build/locale/c11-to-draft.txt`).
+- A dock's name inside a sentence has no cases (a piece is shown in its plain form): the sentence has to take it so ("Место: ...").
+- Names of personalities have no forms in Russian, so the sentence about them cannot decline them yet.
+- Names that are written by hand in types of the port's own (the showroom's "Test Room"), what a navigation beacon says on the radio, and the senders of other automatic PDA messages (citations, coupons).
+
+**Done (2026-12-24): what a Russian run showed after stains, docks, fax notices and phobias.** What was found and done:
+- **"He is wearing" in English** came from the line about bleeding, not from the stain: tg writes `<span>` twice in it and closes neither, so the box's own `<span>` had no end for the walk over the
+  line (`LocaleHtml`), and the box's first line was read in bits. A tag at the start of a line that nothing closes is now kept and what follows it is read as a line. The English HTML is as before.
+- **"He is bleeding from his chest!"** is one text with the limbs as a list in it; its two Russian sentences were changed by hand for that.
+- **Ingredients with a count** in the crafting window have a space that breaks no line before the count; the client takes such a label apart too.
+- **"LAMARR IS HUMAN"** is a line of a silicon's status tab. The stat panel is a window whose records the server collected and did not send; it sends them now, so its other lines with values are translated too.
+- **"dried pool of blood"** was looked up and never shown: a thing's name is asked for before the server's answer to the hover comes, and nothing is drawn until then. The spawned pool whose hover said "пол" was not
+  under the pointer: the crosshair was on bare floor beside it.
+- **The cargo console** failed on a map without the cargo shuttle, and so does tg's, which reads the shuttle without a check. The console, the budget app and department orders show the shuttle as "Missing".
+- **What a ban is from**: "the server", "Server", the roles that are no jobs and the antagonists' roles are in `misc/phrases` (`words` collects them), and a list of roles is a text. Four Russian sentences about lifted bans ask for the word.
+- **Alt-click hints**: "Fold plane" was one of 91 that went through a helper of their file, where `assign-keys` did not see them. The file calls `I18n.T` itself now.
+- **The force in an item's tooltip** is one text with its label, 12 in all, for a tooltip brings no records. **The chat settings** show a page's name as its tab does. **A navigation beacon's** radio message and the
+  **senders of automatic PDA messages** (citations, coupons, the security department) have keys.
+- **Windows** in another language than English become as wide as their content needs, up to one and a half times tgui's width, unless the player sized them (`TguiWindows.Widen`). The names in a vending machine's grid have two
+  lines, then a smaller font, then the cut, as the names of actions have.
+
+State: 171 new keys. Seen in the game: the examine box, the cargo console, the chemistry dispenser, the law rack and the vending machine; the rest by tests or by reading the code. Still open:
+- The new keys have no Russian (`build/locale/c12-to-draft.txt`).
+- The body of a coupon's PDA message: its sentences are picked from lists and take the goods by `%GOODY`.
+- The fields named in the message about an edited ban are English.
+- A window that the player sized keeps its size, so its words may still be cut; so may those in a list that scrolls sideways inside a window.
+- A long name in the vending machine's grid can become as small as 60% of its size.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

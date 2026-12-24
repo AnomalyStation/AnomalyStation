@@ -30,3 +30,5 @@ vacated-rooms = Vacated Rooms:
 no-vacated-rooms = No vacated rooms.
 hilberts-hotel-room = Hilbert's Hotel Room { $a1 }
 room-storage = Room { $a1 } Storage
+text = { $a1 }<br/><span class='info'>{ $a2 }</span>
+the-door-to-this-hotel-room-the = The door to this hotel room. The placard reads 'Room { $a1 }'. Strangely, this door doesn't even seem openable. The doorknob, however, seems to buzz with unusual energy...

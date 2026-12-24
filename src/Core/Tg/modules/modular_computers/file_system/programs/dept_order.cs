@@ -302,7 +302,7 @@ public partial class datum_computer_file_program_department_order : datum_comput
             }
         }
 
-        if (Dm.eq(SSshuttle.supply.get_order_count(pack), OVER_ORDER_LIMIT))
+        if (Dm.eq(SSshuttle.supply?.get_order_count(pack), OVER_ORDER_LIMIT))
         {
             playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
             await computer.physical.say(I18n.T(Tx.error_no_more_then_of_any_pack, CARGO_MAX_ORDER));

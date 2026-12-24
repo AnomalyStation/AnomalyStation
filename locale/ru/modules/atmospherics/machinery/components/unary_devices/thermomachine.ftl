@@ -31,9 +31,9 @@ open-panel = откройте панель!
 # machine draft
 you-change-the-circuitboard-to-layer = Вы переключаете плату на слой { $a1 }.
 # machine draft
-set-s-pipe-color-to = { CAPITALIZE(CASE($a1, "nom")) } задаёт цвет трубы { CASE($a2, "gen") }: { $a3 }.
+set-s-pipe-color-to = { CAPITALIZE(CASE($a1, "nom")) } задаёт цвет трубы { CASE($a2, "gen") }: { WORD($a3) }.
 # machine draft
-you-set-s-pipe-color-to = Вы задаёте цвет трубы { CASE($a1, "gen") }: { $a2 }.
+you-set-s-pipe-color-to = Вы задаёте цвет трубы { CASE($a1, "gen") }: { WORD($a2) }.
 # machine draft
 set-new-target-k = Задайте новую цель ({ $a1 }-{ $a2 } K):
 # machine draft

@@ -203,7 +203,7 @@ public static class Photocopier
     private static UiNode Blanks(TguiContext c, string selectedCategory, string selectedBlank)
     {
         string searchText = c.UseState("searchText", "");
-        List<UiValue> sortedBlanks = c.Data.Arr("blanks").OrderBy(b => b.Str("name"), StringComparer.Ordinal).ToList();
+        List<UiValue> sortedBlanks = c.Data.Arr("blanks").OrderBy(b => b.Str("name"), Loc.Order).ToList();
         IEnumerable<UiValue> visibleBlanks = !string.IsNullOrEmpty(searchText)
             ? sortedBlanks.Where(b => Loc.Matches(searchText, b.Str("name")))
             : selectedCategory == Tx.all_blanks.Text

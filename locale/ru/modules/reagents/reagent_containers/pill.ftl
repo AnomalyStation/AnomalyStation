@@ -36,7 +36,7 @@ was-that-in = Это было в { CASE($a1, "pre") }?
 # machine draft
 its-sugary-shell-will-last-approximately = Сахарная оболочка продержится в человеческом желудке примерно { $a1 } сек.
 # machine draft
-text = { $a1 }
+text = { WORD($a1) }
     .gen = { CASE($a1, "gen") }
     .dat = { CASE($a1, "dat") }
     .acc = { CASE($a1, "acc") }

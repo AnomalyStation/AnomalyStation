@@ -1,6 +1,7 @@
 using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
 using Anomaly.Core.Locale;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
@@ -8,6 +9,7 @@ using Anomaly.Protocol;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 using Atom = Anomaly.Core.Tg.Texts.game_atom_atom_examine;
+using IonStorm = Anomaly.Core.Tg.Texts.modules_events_ion_storm;
 using Items = Anomaly.Core.Tg.Texts.game_objects_items;
 using Job = Anomaly.Core.Tg.Texts.modules_jobs_job_types__job;
 using Lists = Anomaly.Core.Tg.Texts.__HELPERS__lists;
@@ -153,6 +155,64 @@ public class KeyedTextGameplayTests
             Loc.Set(null);
             Directory.Delete(folder, true);
         }
+    }
+
+    [Fact]
+    public void A_window_and_a_paper_bring_the_records_of_their_made_texts()
+    {
+        var config = new ServerConfig { Seed = 19115, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19115, TimeoutSteps = 4000 }, config, strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice"), bob = w.Join("Bob");
+        alice.Session.ShowsAnotherLanguage = () => true;
+        bob.Session.ShowsAnotherLanguage = () => false;
+        var aliceGot = new List<IReadOnlyDictionary<string, TextRecord>>();
+        var bobGot = new List<IReadOnlyDictionary<string, TextRecord>>();
+        var lines = new List<ServerText>();
+        alice.Client.ServerTextReceived += lines.Add;
+        alice.Client.Replica.WindowTextsReceived += aliceGot.Add;
+        bob.Client.Replica.WindowTextsReceived += bobGot.Add;
+        w.Run(Second);
+
+        In(w, () =>
+        {
+            mob a = (GLOB.directory["alice"] as client).mob, b = (GLOB.directory["bob"] as client).mob;
+            foreach (mob reader in new[] { a, b })
+            {
+                var made = Dm.@new<obj_item_paper>(reader.loc);
+                made.add_raw_text(text_of_pieces("", "<hr>A report: ", I18n.Kept(HandTo, 3, I18n.T(NoPower)), "<br>", I18n.Verbatim("typed")));
+                made.add_raw_text("written by hand");
+                Waiting.NoSleep(made.ui_interact(reader));
+            }
+            // a line that was made long before it is said (what a phobia says when it is gone) has its key still
+            var phobia = Dm.@new<datum_brain_trauma_mild_phobia>("spiders");
+            for (int i = 0; i < 9000; i++) I18n.T(HandTo, i, "no one");
+            to_chat(a, phobia.lose_text);
+            // the laws on a silicon's status tab: a window too
+            var laws = (datum_ai_laws)Dm.@new<datum_ai_laws>();
+            laws.add_hacked_law(I18n.Kept(IonStorm.is_human, "LAMARR"));
+            a.client.stat_panel.send_message("update_stat", Dm.list(Dm.kv("global_data", Dm.list()), Dm.kv("other_str", laws.get_law_list(render_html: 0f))), force: 1f);
+            return 0;
+        });
+        w.Run(2 * Second);
+
+        const string english = "<hr>A report: You hand 3 to no power!.<br>typed";
+        foreach (RealHeadlessWorld.Player reader in new[] { alice, bob }) // both windows have the same English
+        {
+            UiWindowState window = Assert.Single(reader.Client.Replica.UiWindows.Values, open => open.Interface == "PaperSheet");
+            Assert.Equal([english, "written by hand"], window.Merged.Get("raw_text_input").Items.Select(input => input.Get("raw_text").Text));
+        }
+        Assert.Empty(bobGot);
+        TextRecord fear = Assert.Single(Records(Assert.Single(lines, line => line.Html?.Contains("no longer feel afraid") == true)), record => record.Args[0].Text == "spiders");
+        Assert.Equal(Anomaly.Core.Tg.Texts.datums_brain_damage_phobia.you_no_longer_feel_afraid_of.Hash, fear.Key);
+        TextRecord told = Assert.Single(aliceGot.SelectMany(texts => texts), text => text.Key == english).Value; // told once, though the window is refreshed
+        Assert.Equal(TextArgKind.Verbatim, told.Args[3].Kind);
+        string law = Assert.Single(aliceGot.SelectMany(texts => texts.Keys), text => text.EndsWith(" LAMARR IS HUMAN"));
+        InLanguage([(HandTo, "Вы отдаёте { $a1 }: { $a2 }"), (NoPower, "зк"), (IonStorm.is_human, "{ $a1 } — ЧЕЛОВЕК"), (Anomaly.Core.Tg.Texts.datums_ai_laws_ai_laws.law, "{ $a1 } { $a2 }")], () =>
+        {
+            Assert.EndsWith(": LAMARR — ЧЕЛОВЕК", Loc.T(law));
+            Assert.Equal("<hr>A report: Вы отдаёте 3: зк<br>typed", Loc.TextOf(english));
+            Assert.Equal("written by hand", Loc.TextOf("written by hand"));
+        });
     }
 
     [Fact]
@@ -333,6 +393,104 @@ public class KeyedTextGameplayTests
             Assert.Equal("ID-карта «Zq Ann» (Ассистент)", Loc.Name(cardName.Name, cardName.NameRecord));
             Assert.Equal("ID-карта «Zq Ann» (Ассистент)", Loc.T(Loc.Name(cardName.Name, cardName.NameRecord))); // looked up again as it is drawn
             Assert.Equal("ХимМастер 3000", Loc.Name(machineName.Name, machineName.NameRecord));
+            Assert.Empty(Loc.Messages.Problems);
+        }
+        finally { Loc.Set(null); }
+    }
+
+    /// <summary>
+    /// Values that sat in Russian sentences as English words: the dead of a mood by their job, the blood on a worn thing, a newcomer's job, an area, a dock that the
+    /// map named; and a person examined several times, whose icons keep one space after them.
+    /// </summary>
+    [Fact]
+    public void Jobs_stains_areas_and_docks_inside_sentences_are_in_the_language()
+    {
+        var config = new ServerConfig { Seed = 19117, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19117, TimeoutSteps = 4000 }, config, strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice"), bob = w.Join("Bob");
+        alice.Session.ShowsAnotherLanguage = () => true;
+        var got = new List<ServerText>();
+        alice.Client.ServerTextReceived += got.Add;
+        ContextHintsMessage hover = null;
+        alice.Client.ContextHintsReceived += h => hover = h;
+        w.Run(Second);
+        var a = (mob_living_carbon_human)In(w, () => (GLOB.directory["alice"] as client).mob);
+        var b = (mob_living_carbon_human)In(w, () => (GLOB.directory["bob"] as client).mob);
+
+        ServerText Told(string part, Action act)
+        {
+            got.Clear();
+            In(w, () => { act(); return 0; });
+            w.Run(Second);
+            return Assert.Single(got, t => (t.Html ?? "").Contains(part));
+        }
+        DmList Blood() => Dm.list(Dm.kv("Test DNA", get_blood_type(typeof(datum_blood_type_human_o_minus))));
+
+        ServerText mood = Told("I just saw", () =>
+        {
+            b.mind.set_assigned_role(SSjob.get_job_type(typeof(datum_job_assistant)) as datum_job);
+            var seen = (datum_mood_event)Dm.@new<datum_mood_event_conditional_see_death>("test");
+            seen.owner = a;
+            Anomaly.Core.Kernel.Waiting.NoSleep(seen.add_effects(b, 0f, 0f));
+            to_chat(a, span_warning(Dm.str(seen.description)));
+        });
+        ServerText died = Told("has died at", () =>
+            to_chat(a, span_deadsay(I18n.T(Anomaly.Core.Tg.Texts.modules_hallucination_fake_death.has_died_at, "Zq Bob", get_area_name(Dm.@new<area_station_hallway_primary_central>())))));
+        ServerText bound = Told("Jumped to", () => to_chat(a, I18n.T(Anomaly.Core.Tg.Texts.modules_shuttle_shuttle_consoles_navigation_computer.jumped_to, text_of_pieces("", new string("mining shuttle")))));
+
+        In(w, () =>
+        {
+            Anomaly.Core.Kernel.Waiting.NoSleep(b.w_uniform.add_blood_DNA(Blood()));
+            return 0;
+        });
+        var boxes = Enumerable.Range(0, 3).Select(_ => Told("fieldset_legend", () => Anomaly.Core.Kernel.Waiting.Detach(a.run_examinate(b)))).ToList();
+        Assert.All(boxes, box => Assert.Contains("a blood-stained <em>black jumpsuit</em>", box.Html));
+
+        obj_effect_decal_cleanable_blood pool = In(w, () =>
+        {
+            var made = Dm.@new<obj_effect_decal_cleanable_blood>(a.loc);
+            made.update_name();
+            return made;
+        });
+        Assert.True(alice.Session.Hover(new ClickTarget(TargetKind.Entity, In(w, () => pool.dm_id), 0, 0, 0, 16, 16), w.Now));
+        w.Run(Second);
+        Assert.Equal("pool of blood", hover.Name);
+
+        // the line about bleeding leaves tags open (as tg's does), inside the box's own: the other lines are read all the same
+        In(w, () =>
+        {
+            Anomaly.Core.Kernel.Waiting.NoSleep(b.forceMove(a.loc));
+            var sword = Dm.@new<obj_item_claymore>(a.loc);
+            Anomaly.Core.Kernel.Waiting.NoSleep(a.put_in_hands(sword));
+            for (int i = 0; i < 3; i++)
+            {
+                a.next_move = 0;
+                Anomaly.Core.Kernel.Waiting.Detach(sword.melee_attack_chain(a, b, Dm.list()));
+            }
+            return 0;
+        });
+        w.Run(Second);
+        ServerText bleeding = Told("fieldset_legend", () => Anomaly.Core.Kernel.Waiting.Detach(a.run_examinate(b)));
+        Assert.Contains("<b><span class='warning'>He is bleeding from his chest!<span class='warning'></b>", bleeding.Html);
+        boxes.Add(bleeding);
+
+        Loc.Set(new LocaleData { Code = "ru" }, new FluentMessages(Russian(), "ru", Loc.EntryOf, Loc.WordOf));
+        try
+        {
+            Assert.Equal("Я видел, как ассистент умер. Как ужасно...", HtmlText.ToPlain(Loc.Html(mood.Html, mood.Runs)));
+            Assert.DoesNotMatch("[A-Za-z]", HtmlText.ToPlain(Loc.Html(died.Html, died.Runs)).Replace("Zq Bob", ""));
+            Assert.DoesNotContain("mining", Loc.Html(bound.Html, bound.Runs));
+            foreach (ServerText box in boxes)
+            {
+                string shown = Loc.Html(box.Html, box.Runs);
+                Assert.Contains("в пятнах крови", shown);
+                Assert.DoesNotContain("blood-stained", shown);
+                Assert.DoesNotContain("wearing", shown);
+                Assert.Matches("<img[^>]*> <em>", shown);
+                Assert.DoesNotMatch("<img[^>]*>  ", shown);
+            }
+            Assert.Contains("Он истекает кровью из груди!", Loc.Html(bleeding.Html, bleeding.Runs));
+            Assert.EndsWith(" крови", Loc.Name(hover.Name, hover.NameRecord));
             Assert.Empty(Loc.Messages.Problems);
         }
         finally { Loc.Set(null); }

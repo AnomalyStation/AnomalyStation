@@ -26,3 +26,5 @@ id = ID: { $a1 }.
 points-collected = Набрано очков: { $a1 } / { $a2 }.
 # machine draft
 collect-points-by-bringing-smelted-miner = Зарабатывайте очки, принося выплавленные минералы к укладчику трудового шаттла. Выполните норму, чтобы заслужить освобождение.
+# machine draft
+you-are-points-away = До цели не хватает очков: { $a1 }.

@@ -17,3 +17,4 @@ has-no-readable-genetic-makeup = { $a1 } has no readable genetic makeup!
 subject-s-dna-sequence-has-been-saved = Subject { $a1 }'s DNA sequence has been saved to buffer.
 analyze-potential = Analyze Potential
 sequence-analyzer = Sequence Analyzer
+analyzer-slot = Analyzer Slot:{ $a1 }

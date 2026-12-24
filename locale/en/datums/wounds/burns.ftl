@@ -51,3 +51,4 @@ you-flash-the-burns-on-with = You flash the burns on { $a1 } { $a2 } with { $a3 
 your = your
 s = { $a1 }'s
 the-flesh-on-this-limb-has-several = The flesh on this limb has several ornate symbols burned into it, with pitting throughout.
+text-4 = { $a1 }{ $a2 }

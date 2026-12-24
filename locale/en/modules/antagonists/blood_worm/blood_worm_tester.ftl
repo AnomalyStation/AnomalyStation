@@ -9,3 +9,6 @@ you-jab-yourself-with = You jab yourself with \the { $a1 }.
 scanning = Scanning...
 active-hemoparasite-presence-detected = Active hemoparasite presence detected!
 no-anomalous-readings-found = No anomalous readings found.
+text = { $a1 } { $a2 }
+this-one-is-spent = This one is spent.
+its-loaded-for-a-single-use = It's loaded for a single use.

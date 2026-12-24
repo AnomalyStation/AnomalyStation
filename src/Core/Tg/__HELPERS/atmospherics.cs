@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_atmospherics;
 
 namespace Anomaly.Core.Tg;
 
@@ -175,7 +176,7 @@ public static partial class GlobalProcs
                     factor_info["factor_name"] = factor;
                     factor_info["factor_type"] = "misc";
                     if (Dm.eq(factor, "Temperature") || Dm.eq(factor, "Pressure"))
-                        factor_info["tooltip"] = Dm.text("Reaction is influenced by the [] of the place where the reaction is occurring.", LOWER_TEXT(factor));
+                        factor_info["tooltip"] = I18n.T(Tx.reaction_is_influenced_by_the_of_the, LOWER_TEXT(factor));
                     else if (Dm.eq(factor, "Energy"))
                         factor_info["tooltip"] = "Energy released by the reaction. May or may not result in linear temperature change depending on a slew of other factors.";
                     else if (Dm.eq(factor, "Radiation"))

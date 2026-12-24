@@ -348,7 +348,7 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         if (Dm.truthy(sending))
             return null;
 
-        status_report = I18n.T(Tx.predicted_value);
+        DmList lines = Dm.list(I18n.T(Tx.predicted_value)); // tg adds each to status_report (text_of_pieces)
         float value = 0;
 
         var pad = pad_ref?.resolve() as obj_machinery_piratepad;
@@ -356,13 +356,13 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
 
         foreach (datum_export exported_datum in Dm.each<datum_export>(report.total_amount))
         {
-            status_report += Dm.text("[]", exported_datum.total_printout(report, notes: FALSE));
-            status_report += " ";
+            lines.Add(exported_datum.total_printout(report, notes: FALSE), " ");
             value += Dm.num(report.total_value[exported_datum]);
         }
 
         if (value == 0)
-            status_report += "0";
+            lines.Add("0");
+        status_report = text_of_pieces("", lines);
         return null;
     }
 
@@ -378,7 +378,7 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         var pad = pad_ref?.resolve() as obj_machinery_piratepad;
         datum_export_report report = await pirate_export_loop(pad, dry_run: FALSE);
 
-        status_report = I18n.T(Tx.sold);
+        DmList lines = Dm.list(I18n.T(Tx.sold));
         float value = 0;
         foreach (datum_export exported_datum in Dm.each<datum_export>(report.total_amount))
         {
@@ -386,8 +386,7 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
             if (!Dm.truthy(export_text))
                 continue;
 
-            status_report += Dm.text("[]", export_text);
-            status_report += " ";
+            lines.Add(export_text, " ");
             value += Dm.num(report.total_value[exported_datum]);
         }
 
@@ -407,7 +406,8 @@ public partial class obj_machinery_computer_piratepad_control : obj_machinery_co
         points += value;
 
         if (value == 0)
-            status_report += I18n.T(Tx.nothing);
+            lines.Add(I18n.T(Tx.nothing));
+        status_report = text_of_pieces("", lines);
 
         pad.visible_message(span_notice(I18n.T(Tx.activates, pad)));
         pad.finish_sending();

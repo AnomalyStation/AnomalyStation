@@ -5,3 +5,4 @@ text = \improper { $a1 } { $a2 } { $a3 }
 the-sales-tag-indicates-it-was-s = {" "}The sales tag indicates it was <i>{ $a1 } ({ $a2 })</i>'s reward for completing the <i>{ $a3 }</i> bounty.
 you-arent-eligible-to-use-this = You aren't eligible to use this!
 it-cant-detect-your-bank-account = It can't detect your bank account.
+text-2 = { $a1 }{ $a2 }

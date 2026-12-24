@@ -104,7 +104,7 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
         if (!Dm.truthy(chosen_tag))
             return null;
 
-        string new_name = Dm.text("[] []", Dm.initial(this, (obj_machinery_spaceship_navigation_beacon p) => p.name), chosen_tag);
+        string new_name = I18n.Kept(Tx.text_2, Dm.initial(this, (obj_machinery_spaceship_navigation_beacon p) => p.name), I18n.Verbatim(Dm.str(chosen_tag)));
         if (Dm.truthy(new_name) && Dm.truthy(await Adjacent(user)))
         {
             name = new_name;
@@ -144,9 +144,9 @@ public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
     {
         if (Dm.num(next_automatic_message_time) <= world.time && radio != null) // COOLDOWN_FINISHED
         {
-            string automatic_nav_message = Dm.text("[], Sector [], [], Grid Coordinates, [] East, [] North.", this, z, Dm.truthy(locked) ? "Beacon Locked" : "Beacon Operational", x, y);
+            string automatic_nav_message = I18n.T(Tx.sector_grid_coordinates_east_north, this, z, Dm.truthy(locked) ? I18n.T(Tx.beacon_locked) : I18n.T(Tx.beacon_operational), x, y);
 
-            radio.talk_into(this, Dm.text("[]", automatic_nav_message));
+            radio.talk_into(this, automatic_nav_message);
 
             next_automatic_message_time = world.time + automatic_message_cooldown; // COOLDOWN_START
         }

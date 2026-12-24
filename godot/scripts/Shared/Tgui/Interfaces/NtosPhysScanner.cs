@@ -15,5 +15,5 @@ public static class NtosPhysScanner
             new UiNode(UiKind.Section) { Key = "hint", Text = Tx.tap_something_right_click_with_your_tabl.Text },
             new UiNode(UiKind.Section) { Key = "result" }.With(
                 new UiNode(UiKind.Box) { Key = "title", Bold = true, Text = Tx.last_saved_result.Text },
-                new UiNode(UiKind.Html) { Key = "record", TextValue = c.Data.Str("last_record") })));
+                new UiNode(UiKind.Html) { Key = "record", TextValue = Loc.TextOf(c.Data.Str("last_record")) })));
 }

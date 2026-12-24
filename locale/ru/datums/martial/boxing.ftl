@@ -64,11 +64,11 @@ stringing-together-effective-combos-rest = <b><i>Эффективные комб
 # machine draft
 your-hunter-boxing-abilities-are-only-ab = <b><i>Ваши способности охотничьего бокса применимы только к разной флоре, фауне и неестественным существам этой вселенной. Против обычных гуманоидов вы просто боксёр.</i></b>
 # BandaStation: code/datums/martial/boxing.dm
-knocks-the-absolute-bajeezus-out-of-util = { CAPITALIZE(CASE($a1, "nom")) } полностью выбивают всю дурь из { CASE($a2, "gen") } ужасающим { $a3 }{ $a4 }!!!
+knocks-the-absolute-bajeezus-out-of-util = { CAPITALIZE(CASE($a1, "nom")) } полностью выбивают всю дурь из { CASE($a2, "gen") } ужасающим { WORD($a3) }{ WORD($a4) }!!!
 # BandaStation: code/datums/martial/boxing.dm
 you-have-the-absolute-bajeezus-knocked-o = Из вас полностью выбивают всю дурь ударом от { CASE($a1, "gen") }!!!
 # BandaStation: code/datums/martial/boxing.dm
-you-knock-the-absolute-bajeezus-out-of = Вы полностью выбиваете всю дурь из { CASE($a1, "gen") } своим ужасающим { $a2 }{ $a3 }!!!
+you-knock-the-absolute-bajeezus-out-of = Вы полностью выбиваете всю дурь из { CASE($a1, "gen") } своим ужасающим { WORD($a2) }{ WORD($a3) }!!!
 # machine draft
 you-focus-on-your-form-visualizing-how = <b><i>Вы сосредотачиваетесь на стойке, представляя, как лучше всего нанести удар.</i></b>
 # machine draft

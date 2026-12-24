@@ -38,3 +38,17 @@ text = { $a1 } { $a2 }-{ $a3 }
 edit-beacon-name = Изменить название маяка
 # machine draft
 lock-unlock-beacon = Запереть или отпереть маяк
+# machine draft
+text-2 = { CASE($a1, "nom") } { $a2 }
+    .gen = { CASE($a1, "gen") } { $a2 }
+    .dat = { CASE($a1, "dat") } { $a2 }
+    .acc = { CASE($a1, "acc") } { $a2 }
+    .ins = { CASE($a1, "ins") } { $a2 }
+    .pre = { CASE($a1, "pre") } { $a2 }
+    .gender = { GENDER($a1) }
+# machine draft
+sector-grid-coordinates-east-north = { CAPITALIZE(CASE($a1, "nom")) }, сектор { $a2 }, { $a3 }, координаты сетки: { $a4 } на восток, { $a5 } на север.
+# machine draft
+beacon-locked = Маяк заблокирован
+# machine draft
+beacon-operational = Маяк работает

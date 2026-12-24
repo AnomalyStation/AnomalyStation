@@ -34,3 +34,21 @@ rip-up-poster = Сорвать плакат
 clean-up-remnants = Убрать обрывки
 # machine draft
 take-down-poster = Снять плакат
+# machine draft
+text = { CASE($a1, "nom") } - { $a2 }
+    .gen = { CASE($a1, "gen") } - { $a2 }
+    .dat = { CASE($a1, "dat") } - { $a2 }
+    .acc = { CASE($a1, "acc") } - { $a2 }
+    .ins = { CASE($a1, "ins") } - { $a2 }
+    .pre = { CASE($a1, "pre") } - { $a2 }
+    .gender = { GENDER($a1) }
+# machine draft
+poster = плакат - { $a1 }
+    .gen = плаката - { $a1 }
+    .dat = плакату - { $a1 }
+    .acc = плакат - { $a1 }
+    .ins = плакатом - { $a1 }
+    .pre = плакате - { $a1 }
+    .gender = male
+# machine draft
+a-large-piece-of-space-resistant-printed = Большой лист печатной бумаги, стойкой к космосу. { $a1 }

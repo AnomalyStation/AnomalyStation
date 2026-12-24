@@ -1011,7 +1011,7 @@ public sealed partial class ServerHost
             UiWindowMessage With(IEnumerable<KeyValuePair<string, UiValue>> statics, bool first) => new()
             {
                 Kind = window.Kind, Window = window.Window, Interface = window.Interface, Title = window.Title, Status = window.Status,
-                Refreshing = window.Refreshing, Data = first ? window.Data : null, StaticData = UiValue.ObjectOf(statics),
+                Refreshing = window.Refreshing, Data = first ? window.Data : null, StaticData = UiValue.ObjectOf(statics), Texts = first ? window.Texts : null,
             };
             foreach (KeyValuePair<string, UiValue> field in window.StaticData.Fields)
             {

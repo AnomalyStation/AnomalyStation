@@ -38,3 +38,4 @@ you-clear-the-registered-account = You clear the registered account.
 profit-will-be-received-if-a-package = { $a1 }% profit will be received if a package with a barcode is sold.
 how-much-would-you-like-to-pay = How much would you like to pay out to the registered card?
 percentage-profit = Percentage Profit ({ $a1 }% - { $a2 }%)
+text = { $a1 }.

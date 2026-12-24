@@ -152,7 +152,7 @@ public partial class obj_item_sequence_scanner : obj_item
             return;
 
         genetic_makeup_buffer = Dm.list(
-            Dm.kv("label", Dm.text("Analyzer Slot:[]", target.real_name)),
+            Dm.kv("label", I18n.T(Tx.analyzer_slot, target.real_name)),
             Dm.kv("UI", target.dna.unique_identity),
             Dm.kv("UE", target.dna.unique_enzymes),
             Dm.kv("UF", target.dna.unique_features),

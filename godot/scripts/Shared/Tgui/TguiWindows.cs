@@ -529,13 +529,16 @@ public sealed class TguiWindow
     /// <summary>The screen the window is on (<see cref="TguiWindows.Sync"/>), which its size never exceeds.</summary>
     internal (double Width, double Height) Room = (double.MaxValue, double.MaxValue);
 
+    /// <summary>The width that the words of another language need (<see cref="TguiWindows.Widen"/>); 0 while tgui's own is enough.</summary>
+    internal double WordsWidth;
+
     /// <summary>
     /// The window's size on the screen: the player's, else tgui's Window width and height (plus the title bar), times the HUD scale, no larger than
     /// the screen (its content scrolls then, as in a window resized smaller).
     /// </summary>
     public (double Width, double Height) Size(double scale)
     {
-        (double w, double h) = UserSize ?? (Context?.WindowWidth ?? 400, Context?.WindowHeight ?? 300);
+        (double w, double h) = UserSize ?? (Math.Max(Context?.WindowWidth ?? 400, WordsWidth), Context?.WindowHeight ?? 300);
         return (Math.Min(w * scale, Room.Width), Math.Min(h * scale, Room.Height));
     }
 
@@ -748,6 +751,24 @@ public sealed class TguiWindows
         window.UserSize = (Math.Clamp(w + dx / scale, MinWidth, Math.Max(MinWidth, screenWidth / scale)),
             Math.Clamp(h + dy / scale, MinHeight, Math.Max(MinHeight, screenHeight / scale)));
         Raise(window);
+    }
+
+    /// <summary>How much wider than tgui's own a window may become for its words; what needs more is scrolled to.</summary>
+    public const double WidestShare = 1.5;
+
+    /// <summary>
+    /// The window's content is <paramref name="missing"/> pixels (at 100 %) wider than its room, for the words of another language are longer than
+    /// the English its width was made for: it becomes that much wider, to both sides. One that the player sized keeps its size.
+    /// </summary>
+    public void Widen(TguiWindow window, double missing, double screenWidth, double screenHeight, double scale)
+    {
+        if (window.UserSize != null || missing <= 0)
+            return;
+        double before = window.Size(scale).Width;
+        window.WordsWidth = Math.Min(Math.Ceiling(window.Size(1).Width + missing), (window.Context?.WindowWidth ?? 400) * WidestShare);
+        window.X = Math.Max(0, window.X - (window.Size(scale).Width - before) / 2);
+        Clamp(window, screenWidth, screenHeight, scale);
+        Remember(window, screenWidth, screenHeight);
     }
 
     /// <summary>A resize ended: the window type's size is remembered (the options file).</summary>

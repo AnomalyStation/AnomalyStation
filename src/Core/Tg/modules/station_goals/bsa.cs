@@ -27,13 +27,13 @@ public partial class datum_station_goal_bluespace_cannon : datum_station_goal
     // tg: code/modules/station_goals/bsa.dm:19
     public override object get_report()
     {
-        return Dm.list(
+        return text_of_pieces("\n",
             I18n.T(Tx.our_military_presence_is_inadequate_in_y),
-            I18n.T(Tx.we_need_you_to_construct_bsa_artillery, rand(1, 99)),
+            I18n.Kept(Tx.we_need_you_to_construct_bsa_artillery, rand(1, 99)),
             "",
             I18n.T(Tx.base_parts_are_available_for_shipping_vi),
             I18n.T(Tx.nanotrasen_naval_command)
-        ).Join("\n");
+        );
     }
 
     // tg: code/modules/station_goals/bsa.dm:28

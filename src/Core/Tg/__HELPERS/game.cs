@@ -339,7 +339,7 @@ public static partial class GlobalProcs
         if (Dm.truthy(announce_to_ghosts))
         {
             area player_area = get_area(character) as area;
-            deadchat_broadcast(span_game(I18n.T(Tx.has_arrived_at_the_station_at, span_name(Dm.str(player_area.name)))), span_game(Dm.text("[] ([])", span_name(Dm.str(character.real_name)), rank)), follow_target: character, message_type: DEADCHAT_ARRIVALRATTLE);
+            deadchat_broadcast(span_game(I18n.T(Tx.has_arrived_at_the_station_at, span_name(Dm.str(player_area.name)))), span_game(I18n.T(Tx.text, span_name(Dm.str(character.real_name)), rank)), follow_target: character, message_type: DEADCHAT_ARRIVALRATTLE);
         }
         if (character.mind != null && Dm.truthy(Dm.bitand(character.mind.assigned_role.job_flags, JOB_ANNOUNCE_ARRIVAL)))
             await aas_config_announce(typeof(datum_aas_config_entry_arrival), Dm.list(Dm.kv("PERSON", character.real_name), Dm.kv("RANK", rank)));

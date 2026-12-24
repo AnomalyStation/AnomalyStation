@@ -1,0 +1,9 @@
+text = { $a1 }{ $a2 }
+this-one-is-in-a-bright-red = {" "}This one is in a bright red color.
+this-one-is-in-a-citrus-orange = {" "}This one is in a citrus orange color.
+this-one-is-in-a-bright-yellow = {" "}This one is in a bright yellow color.
+this-one-is-in-a-grassy-green = {" "}This one is in a grassy green color.
+this-one-is-in-a-soothing-blue = {" "}This one is in a soothing blue color.
+this-one-is-in-a-vibrant-purple = {" "}This one is in a vibrant purple color.
+this-one-is-in-a-midnight-black = {" "}This one is in a midnight black color.
+this-one-is-in-a-pure-white = {" "}This one is in a pure white color.

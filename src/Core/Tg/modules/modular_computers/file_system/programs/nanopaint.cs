@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_nanopaint;
 
 namespace Anomaly.Core.Tg;
 
@@ -247,7 +248,7 @@ public partial class datum_computer_file_program_nanopaint : datum_computer_file
             {
                 if (computer.inserted_disk is not obj_item_disk_computer disk)
                 {
-                    dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - The disk has been removed.", new_file_name)));
+                    dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.the_disk_has_been_removed, new_file_name)));
                     return TRUE;
                 }
                 existing_file = Dm.truthy(uid) ? computer.find_file_by_uid(uid, disk) : computer.find_file_by_full_name(Dm.text("[].[]", new_file_name, extension), disk);
@@ -261,7 +262,7 @@ public partial class datum_computer_file_program_nanopaint : datum_computer_file
                     dialog = Dm.list(
                         Dm.kv("type", "confirm"),
                         Dm.kv("title", "Confirm Save As"),
-                        Dm.kv("message", Dm.text("[] already exists. Do you want to overwrite this file?", new_file_name)),
+                        Dm.kv("message", I18n.T(Tx.already_exists_do_you_want_to_overwrite, new_file_name)),
                         Dm.kv("action", "overwrite"),
                         Dm.kv("params", Dm.list(Dm.kv("uid", uid),
                             Dm.kv("name", new_file_name),
@@ -279,7 +280,7 @@ public partial class datum_computer_file_program_nanopaint : datum_computer_file
             }
             if (!Dm.truthy(filter_illegal_filename_chars(new_file_name)))
             {
-                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - File names cannot include the following characters. \n \\ / : * ? \" < > |", new_file_name)));
+                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.file_names_cannot_include_the_following, new_file_name)));
                 return TRUE;
             }
             Waiting.Detach(save_file(user, new_file_name, new_file_type, Dm.truthy(saving_to_disk) ? computer.inserted_disk as obj_item_disk_computer : null));
@@ -307,7 +308,7 @@ public partial class datum_computer_file_program_nanopaint : datum_computer_file
         {
             if (computer.inserted_disk is not obj_item_disk_computer disk)
             {
-                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - The disk has been removed.", full_file_name)));
+                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.the_disk_has_been_removed, full_file_name)));
                 return;
             }
             file_being_opened = Dm.truthy(uid) ? computer.find_file_by_uid(uid, disk) : computer.find_file_by_full_name(full_file_name, disk);
@@ -316,13 +317,13 @@ public partial class datum_computer_file_program_nanopaint : datum_computer_file
             file_being_opened = Dm.truthy(uid) ? computer.find_file_by_uid(uid) : computer.find_file_by_full_name(full_file_name);
         if (file_being_opened == null)
         {
-            dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - The selected file could not be found", full_file_name)));
+            dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.the_selected_file_could_not_be_found, full_file_name)));
             return;
         }
         object base_supported_type = is_type_in_typecache(file_being_opened, GLOB.nanopaint_supported_filetypes);
         if (!Dm.truthy(base_supported_type))
         {
-            dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - Unsupported format", full_file_name)));
+            dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.unsupported_format, full_file_name)));
             return;
         }
         close_workspace();
@@ -338,19 +339,19 @@ public partial class datum_computer_file_program_nanopaint : datum_computer_file
             icon image = image_file.stored_icon;
             if (image == null) // DV843: a photo's image still coming
             {
-                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - Invalid dimensions", file_name)));
+                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.invalid_dimensions, file_name)));
                 return;
             }
             float image_width = image.Width();
             float image_height = image.Height();
             if (image_width <= 0 || image_height <= 0)
             {
-                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - Invalid dimensions", file_name)));
+                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.invalid_dimensions, file_name)));
                 return;
             }
             if (image_width > SANE_PHOTO_EDITING_SIZE_LIMIT || image_height > SANE_PHOTO_EDITING_SIZE_LIMIT)
             {
-                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - Too large", file_name)));
+                dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.too_large, file_name)));
                 return;
             }
             current_workspace = Dm.@new<datum_sprite_editor_workspace>(image_width, image_height);
@@ -404,7 +405,7 @@ public partial class datum_computer_file_program_nanopaint : datum_computer_file
             await write_to_file(user, file);
         else
         {
-            dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", Dm.text("[] - Unable to save file", name)));
+            dialog = Dm.list(Dm.kv("type", "error"), Dm.kv("message", I18n.T(Tx.unable_to_save_file, name)));
             SStgui.update_uis(computer);
         }
     }

@@ -111,3 +111,5 @@ brain = мозг
     .gender = male
 # machine draft
 a-piece-of-juicy-meat-found-in = Сочный кусок мяса, найденный в голове человека.
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

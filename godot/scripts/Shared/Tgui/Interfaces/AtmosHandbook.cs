@@ -43,7 +43,7 @@ public static class AtmosHandbook
                 new UiNode(UiKind.Button) { Key = key + ":icon", Icon = "search" }));
     }
 
-    private static IEnumerable<UiValue> Sorted(IEnumerable<UiValue> items) => items.OrderBy(i => i.Str("name"), StringComparer.Ordinal);
+    private static IEnumerable<UiValue> Sorted(IEnumerable<UiValue> items) => items.OrderBy(i => i.Str("name"), Loc.Order);
 
     // tg: AtmosHandbook.tsx:158  GasHandbook
     private static UiNode Gases(TguiContext c)
@@ -91,7 +91,7 @@ public static class AtmosHandbook
             {
                 // tg: AtmosHandbook.tsx:253  Object.entries(relevantGas.reactions).sort((a, b) => (a[1] > b[1] ? 1 : -1))
                 var buttons = new UiNode(UiKind.Stack) { Vertical = true };
-                foreach (KeyValuePair<string, UiValue> entry in reactions.Fields.OrderBy(f => f.Value.AsStr(), StringComparer.Ordinal))
+                foreach (KeyValuePair<string, UiValue> entry in reactions.Fields.OrderBy(f => f.Value.AsStr(), Loc.Order))
                 {
                     string reactionId = entry.Key;
                     buttons.With(new UiNode(UiKind.StackItem) { Key = "gasreaction:" + reactionId }.With(new UiNode(UiKind.Button)

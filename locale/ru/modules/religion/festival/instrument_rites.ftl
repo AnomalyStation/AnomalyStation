@@ -8,3 +8,5 @@ your-target-left-the-altar = Ваша цель покинула алтарь!
 glows-for-a-moment = { CAPITALIZE(CASE($a1, "nom")) } на мгновение светится.
 # machine draft
 wow-the-ending-of-that-song-was = Ух ты, конец этой песни был... довольно красивым...
+# machine draft
+text = { WORD($a1) }

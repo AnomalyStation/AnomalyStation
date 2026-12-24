@@ -35,7 +35,7 @@ public partial class datum_reagent_consumable_ethanol : datum_reagent_consumable
             if (data["quality"] != null)
             {
                 quality = Dm.num_or_null(data["quality"]);
-                name = "Natural " + name;
+                name = I18n.Kept(Tx.natural, name);
             }
             if (Dm.truthy(data["boozepwr"]))
                 boozepwr = Dm.num(data["boozepwr"]);
@@ -1617,38 +1617,34 @@ public partial class datum_reagent_consumable_ethanol_fruit_wine : datum_reagent
         }
 
         float minimum_name_percent = 0.35f;
-        name = "";
+        DmList main_fruits = Dm.list();
         DmList names_in_order = sortTim(names, "/proc/" + nameof(GlobalProcs.cmp_numeric_dsc), TRUE) as DmList;
-        float named = FALSE;
         foreach (object fruit_name in Dm.each(names))
         {
             if (Dm.num(names[fruit_name]) >= minimum_name_percent)
-            {
-                name += Dm.text("[] ", fruit_name);
-                named = TRUE;
-            }
+                main_fruits.Add(fruit_name);
         }
-        if (Dm.truthy(named))
-            name += "Wine";
+        if (main_fruits.len > 0) // at most two have a share of 35%
+            name = main_fruits.len == 1 ? I18n.Kept(Tx.wine, main_fruits[1]) : I18n.Kept(Tx.wine_2, main_fruits[1], main_fruits[2]);
         else
             name = I18n.Kept(Tx.mixed_wine, names_in_order[1]);
 
         string alcohol_description;
         float sw__2 = boozepwr;
         if (sw__2 >= 120)
-            alcohol_description = "suicidally strong";
+            alcohol_description = I18n.T(Tx.suicidally_strong);
         else if (sw__2 >= 90 && sw__2 <= 120)
-            alcohol_description = "rather strong";
+            alcohol_description = I18n.T(Tx.rather_strong);
         else if (sw__2 >= 70 && sw__2 <= 90)
-            alcohol_description = "strong";
+            alcohol_description = I18n.T(Tx.strong);
         else if (sw__2 >= 40 && sw__2 <= 70)
-            alcohol_description = "rich";
+            alcohol_description = I18n.T(Tx.rich);
         else if (sw__2 >= 20 && sw__2 <= 40)
-            alcohol_description = "mild";
+            alcohol_description = I18n.T(Tx.mild);
         else if (sw__2 >= 0 && sw__2 <= 20)
-            alcohol_description = "sweet";
+            alcohol_description = I18n.T(Tx.sweet);
         else
-            alcohol_description = "watery"; //How the hell did you get negative boozepwr?
+            alcohol_description = I18n.T(Tx.watery); //How the hell did you get negative boozepwr?
 
         DmList fruits = Dm.list();
         if (names_in_order.len <= 3)
@@ -1659,20 +1655,16 @@ public partial class datum_reagent_consumable_ethanol_fruit_wine : datum_reagent
         {
             for (float i = 1; i <= 3; i++)
                 Dm.append(ref fruits, names_in_order[i]);
-            Dm.append(ref fruits, "other plants");
+            Dm.append(ref fruits, I18n.T(Tx.other_plants));
         }
         object fruit_list = english_list(fruits);
-        description = Dm.text("A [] wine brewed from [].", alcohol_description, fruit_list);
+        description = I18n.Kept(Tx.a_wine_brewed_from, alcohol_description, fruit_list);
 
-        string flavor = "";
         if (!Dm.truthy(primary_tastes.len))
-            primary_tastes = Dm.list(Dm.text("[] alcohol", alcohol_description));
-        flavor += Dm.str(english_list(primary_tastes));
+            primary_tastes = Dm.list(I18n.Kept(Tx.alcohol, alcohol_description));
+        string flavor = Dm.str(english_list(primary_tastes));
         if (Dm.truthy(secondary_tastes.len))
-        {
-            flavor += ", with a hint of ";
-            flavor += Dm.str(english_list(secondary_tastes));
-        }
+            flavor = I18n.Kept(Tx.with_a_hint_of, flavor, english_list(secondary_tastes));
         taste_description = flavor;
     }
 }

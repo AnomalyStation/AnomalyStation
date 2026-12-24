@@ -94,7 +94,7 @@ public partial class obj_machinery_mineral_labor_claim_console : obj_machinery_m
                 data["status_info"] = "Goal met!";
             }
             else
-                data["status_info"] = Dm.text("You are [] points away.", Dm.num(worn_prisoner_id.goal) - worn_prisoner_id.points);
+                data["status_info"] = I18n.T(Tx.you_are_points_away, Dm.num(worn_prisoner_id.goal) - worn_prisoner_id.points);
         }
         else
         {

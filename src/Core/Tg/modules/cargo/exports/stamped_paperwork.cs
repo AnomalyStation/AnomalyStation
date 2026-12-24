@@ -53,7 +53,7 @@ public partial class datum_export_photocopy : datum_export
         if (Dm.truthy(backfired))
         {
             backfired = FALSE;
-            dot = Dm.add(dot, I18n.T(Tx.counterfeit_paperwork_was_detected_in_th));
+            dot = text_of_pieces("", dot, I18n.T(Tx.counterfeit_paperwork_was_detected_in_th));
         }
         return dot;
     }

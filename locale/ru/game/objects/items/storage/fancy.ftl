@@ -26,3 +26,13 @@ remove-lighter = Убрать зажигалку
 remove = Убрать { $a1 }
 # machine draft
 theres-a-coupon-on-the-back-of = На обороте пачки есть купон! Его можно оторвать, когда она опустеет.
+# machine draft
+discarded-cigarette-packet = выброшенная пачка сигарет
+    .gen = выброшенной пачки сигарет
+    .dat = выброшенной пачке сигарет
+    .acc = выброшенную пачку сигарет
+    .ins = выброшенной пачкой сигарет
+    .pre = выброшенной пачке сигарет
+    .gender = female
+# machine draft
+an-old-cigarette-packet-with-the-back = Старая сигаретная пачка с оторванной задней стенкой, теперь не стоящая ровным счётом ничего.

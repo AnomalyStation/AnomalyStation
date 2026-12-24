@@ -27,7 +27,7 @@ mark-detonation-to-briefly-rebuke-the-ta = детонация метки нен�
         [many] секунд
     }
 # machine draft
-text = { $a1 }!
+text = { WORD($a1) }!
 # machine draft
 mark-detonation-launches-projectiles-in = детонация метки запускает снаряды в основных направлениях с перезарядкой 10 секунд. Также даёт вам область поражения при добыче минералов
 # machine draft

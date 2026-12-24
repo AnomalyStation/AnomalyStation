@@ -51,7 +51,7 @@ public static class CellularEmporium
         List<Ability> filteredItems = (searchText.Length > 0
                 ? abilities.Where(item => Loc.Matches(searchText, item.Name, item.Desc, item.Helptext))
                 : abilities.Where(item => item.Category == selectedCategory))
-            .OrderBy(a => a.Name, StringComparer.CurrentCulture).ToList();
+            .OrderBy(a => a.Name, Loc.OrderOr(StringComparer.CurrentCulture)).ToList();
 
         // tg: CellularEmporium.tsx:105  the readapt button in the title
         var readapt = new UiNode(UiKind.Button)

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_designs_mechfabricator_designs;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_design_mod_plating : datum_design
         await base.New(__extra);
         Type armor_type = build_path;
         datum_mod_theme theme = GLOB.mod_themes[Dm.initial(armor_type, (obj_item_mod_construction_plating p) => p.theme)] as datum_mod_theme;
-        desc = Dm.text("External plating for a MODsuit. []", theme.desc);
+        desc = text_of_pieces(" ", I18n.T(Tx.external_plating_for_a_modsuit), theme.desc);
     }
 }
 
@@ -32,6 +33,6 @@ public partial class datum_design_module : datum_design
     {
         await base.New(__extra);
         Type module = build_path;
-        desc = Dm.text("[] It uses [] complexity.", Dm.initial(module, (obj_item_mod_module m) => m.desc), Dm.initial(module, (obj_item_mod_module m) => m.complexity));
+        desc = text_of_pieces(" ", Dm.initial(module, (obj_item_mod_module m) => m.desc), I18n.Kept(Tx.it_uses_complexity, Dm.initial(module, (obj_item_mod_module m) => m.complexity)));
     }
 }

@@ -18,7 +18,7 @@ public static class DestinationTagger
         int currentTag = (int)data.Num("currentTag");
         // tg: DestinationTagger.tsx:28  sortDestinations: upper case, alphabetical, each keeping its 1-based id
         var sorted = locations.Select((name, index) => (Name: name.AsStr().ToUpperInvariant(), Id: index + 1))
-            .OrderBy(d => d.Name, StringComparer.Ordinal).ToList();
+            .OrderBy(d => d.Name, Loc.Order).ToList();
         string title = currentTag < 1 || currentTag > locations.Count
             ? Tx.please_select_a_location.Text
             : Loc.T(Tx.current_destination, locations[currentTag - 1].AsStr());

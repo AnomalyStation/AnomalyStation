@@ -80,20 +80,20 @@ public partial class datum_hallucination_death : datum_hallucination
 
                 DmList dead_chat_salt = Dm.list(
                     "...",
-                    "FUCK",
-                    "git gud",
-                    "god damn it",
-                    Dm.text("hey []", first_name(hallucinator.name)),
-                    Dm.text("i[] hate []", prob(50) ? " fucking" : "", pick(things_to_hate)),
-                    "is the AI rogue?",
-                    "rip",
-                    "shitsec",
-                    "why did i just drop dead?",
-                    "why was i gibbed",
-                    "wizard?",
-                    "you too?");
+                    I18n.T(Tx.fuck),
+                    I18n.T(Tx.git_gud),
+                    I18n.T(Tx.god_damn_it),
+                    I18n.Kept(Tx.hey, first_name(hallucinator.name)),
+                    I18n.Kept(Tx.i_hate, prob(50) ? " fucking" : "", pick(things_to_hate)),
+                    I18n.T(Tx.is_the_ai_rogue),
+                    I18n.T(Tx.rip),
+                    I18n.T(Tx.shitsec),
+                    I18n.T(Tx.why_did_i_just_drop_dead),
+                    I18n.T(Tx.why_was_i_gibbed),
+                    I18n.T(Tx.wizard),
+                    I18n.T(Tx.you_too));
 
-                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), hallucinator, span_deadsay(Dm.text("<b>DEAD: []</b> says, \"[]\"", who_is_salting.name, pick(dead_chat_salt)))), delay, file: "code/modules/hallucination/fake_death.dm", line: 75);
+                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), hallucinator, span_deadsay(Dm.text("<b>[]</b>[]", I18n.Kept(Tx.dead, who_is_salting.name), I18n.Kept(Tx.says, pick(dead_chat_salt))))), delay, file: "code/modules/hallucination/fake_death.dm", line: 75);
             }
         }
 

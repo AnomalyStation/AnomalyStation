@@ -14,3 +14,5 @@ its-been-heavily-grilled = {" "}Сильно прожарено на гриле.
 powerfully-grilled = Мощно прожаренный { $a1 }
 # machine draft
 a-reminds-you-of-your-wife-wait = { CAPITALIZE(CASE($a1, "nom")) }. Напоминает вам вашу жену, постойте, нет, он красивее!
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

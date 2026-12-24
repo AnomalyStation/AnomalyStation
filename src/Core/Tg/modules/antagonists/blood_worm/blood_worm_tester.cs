@@ -36,7 +36,7 @@ public partial class obj_item_blood_worm_tester : obj_item
     // tg: code/modules/antagonists/blood_worm/blood_worm_tester.dm:26
     public override object update_desc(float? updates = null)
     {
-        desc = Dm.text("[] []", Dm.initial(this, nameof(desc)), Dm.truthy(spent) ? "This one is spent." : "It's loaded for a single use.");
+        desc = I18n.Kept(Tx.text, Dm.initial(this, nameof(desc)), Dm.truthy(spent) ? I18n.T(Tx.this_one_is_spent) : I18n.T(Tx.its_loaded_for_a_single_use));
         return base.update_desc(updates);
     }
 

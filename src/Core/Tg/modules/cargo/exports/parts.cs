@@ -21,7 +21,7 @@ public partial class datum_export_refill_canister : datum_export
         notes ??= TRUE;
         object dot = base.total_printout(ex, notes);
         if (Dm.truthy(dot) && Dm.truthy(notes))
-            dot = Dm.add(dot, I18n.T(Tx.thank_you_for_restocking_the_station));
+            dot = text_of_pieces("", dot, I18n.T(Tx.thank_you_for_restocking_the_station));
         return dot;
     }
 }

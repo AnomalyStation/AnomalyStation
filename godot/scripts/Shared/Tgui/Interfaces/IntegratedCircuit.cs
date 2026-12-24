@@ -561,7 +561,7 @@ public static class IntegratedCircuit
         // tg: index.jsx:635  components={(stored_designs && Object.keys(stored_designs)) || []}
         var components = new HashSet<string>(data.Obj("stored_designs").Select(kv => kv.Key), System.StringComparer.Ordinal);
         // DEVIATION(DV568): circuit_components.json comes with the static data; tg sorts it by name (its comparator returns a boolean)
-        IEnumerable<UiValue> componentData = data.Arr("circuit_components").OrderBy(v => v.Str("name").ToLowerInvariant(), System.StringComparer.Ordinal);
+        IEnumerable<UiValue> componentData = data.Arr("circuit_components").OrderBy(v => Loc.T(v.Str("name")).ToLowerInvariant(), System.StringComparer.Ordinal);
 
         var tabs = new List<string> { Tx.all.Text };
         var shownComponents = componentData.Where(val =>
