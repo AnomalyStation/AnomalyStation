@@ -106,6 +106,30 @@ public class RaisedMountsTests
         }
     }
 
+    // DV1758: nothing lies below the glass floor of the lowest level
+    [Fact]
+    public void ACameraOverAGlassFloorOfTheLowestLevelJoinsTheAisView()
+    {
+        World world = Boot(out TgTestWorld.Log log, open: true);
+        using (world.Enter())
+        {
+            bool Seen(int z) => SScameras.is_visible_by_cameras(locate(3, 3, z));
+            Waiting.NoSleep(locate(3, 3, 1).ChangeTurf(typeof(turf_open_floor_glass)));
+            Assert.False(Seen(1)); // the view is made before the camera comes
+
+            var camera = Dm.@new<obj_machinery_camera>(locate(3, 3, 2));
+            world.Step(Second);
+            Assert.True(Seen(2));
+            Assert.True(Seen(1));
+
+            camera.toggle_cam(null, 0);
+            world.Step(Second);
+            Assert.False(Seen(2));
+            Assert.False(Seen(1));
+            Assert.True(log.Runtimes.Count == 0, string.Join("\n", log.Runtimes));
+        }
+    }
+
     // DV425: what hangs over open space is out of reach from the floor below; from a stepladder's top (DV1700) the bulb is changed and
     // the camera is cut by plain clicks
     [Fact]
