@@ -844,6 +844,15 @@ public class DevCommandTests
     }
 
     [Fact]
+    public void InfinitePowerParsesWithoutArguments()
+    {
+        Assert.True(DevCommandLine.TryParse("infinitepower", out DevCommand on, out _));
+        Assert.Equal(DevVerb.InfinitePower, on.Verb);
+        Assert.False(DevCommandLine.TryParse("infinitepower me", out _, out string usage));
+        Assert.Contains("usage: infinitepower", usage);
+    }
+
+    [Fact]
     public void SmCrystalParsesAndSetsOrReportsTheCrystal()
     {
         // smcrystal X Y [Z] power N | damage N | status

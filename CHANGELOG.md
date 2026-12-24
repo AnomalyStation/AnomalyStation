@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Admins: the `infinitepower` command and the dev panel's Infinite station power switch keep the station's SMESes always full.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol

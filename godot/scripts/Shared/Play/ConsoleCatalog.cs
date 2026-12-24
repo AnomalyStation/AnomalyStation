@@ -139,6 +139,7 @@ public static class ConsoleCatalog
         new("explode", ConsoleRoute.Dev, "explode X Y [Z] DEV HEAVY LIGHT [FLASH FLAME]", "tg's admin Drop Bomb: an explosion at X Y Z with those ranges (no cap)"),
         new("emp", ConsoleRoute.Dev, "emp X Y [Z] HEAVY LIGHT", "tg's admin EM Pulse: an electromagnetic pulse at X Y Z, heavy within HEAVY tiles and light out to LIGHT (drains cells, trips doors, alarms and machines)"),
         new("recharge", ConsoleRoute.Dev, "recharge all|X Y [Z]", "fills the charge of the power storage unit (SMES) at X Y Z, or of every one: the station's stored power for long playtests"),
+        new("infinitepower", ConsoleRoute.Dev, "infinitepower", "toggle infinite station power: the station's SMESes are at full output and stay full"),
         new("irradiate", ConsoleRoute.Dev, "irradiate X Y [Z] INTENSITY [THRESHOLD]", "tg's radiation pulse at X Y Z out to INTENSITY tiles, stopped where the insulation falls to THRESHOLD (0.7 by default: a wall)"),
         new("zap", ConsoleRoute.Dev, "zap X Y [Z] POWER", "tg's tesla zap from X Y Z: a lightning bolt of POWER joules (at least 400000) that strikes a tesla coil first (power for the network), then a grounding rod, a mob, a machine or a structure"),
         new("smcrystal", ConsoleRoute.Dev, "smcrystal X Y [Z] status|power|damage [N]", "the supermatter crystal at X Y Z: sets its internal energy (MeV) or its damage (100 starts the countdown), or reports its energy, integrity, status and gas"),

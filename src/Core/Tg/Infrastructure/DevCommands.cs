@@ -2074,6 +2074,26 @@ public static class DevCommands
         return Inv($"recharge: {units} power storage unit{(units == 1 ? "" : "s")} {where} full, {Dm.str(stored / 1000000f)} MJ stored");
     }
 
+    /// <summary>The infinite station power's trait on SSstation (no tg trait: the port's own), so it ends with the round.</summary>
+    public const string TRAIT_DEV_INFINITE_POWER = "anomaly_dev_infinite_power";
+
+    /// <summary>
+    /// <c>infinitepower</c>: the station's power storage units (SMES) are set to their full output and stay full: they give power without
+    /// losing charge (<c>adjust_charge</c>) and one built later fills on its next <c>process</c>. The grid itself stays
+    /// tg's: a cut cable or a broken APC still leaves a room dark. Again: off.
+    /// </summary>
+    public static string InfinitePower()
+    {
+        if (HAS_TRAIT(SSstation, TRAIT_DEV_INFINITE_POWER))
+        {
+            REMOVE_TRAIT(SSstation, TRAIT_DEV_INFINITE_POWER, ADMIN_TRAIT);
+            return "infinitepower off (the station's SMESes drain again, from a full charge)";
+        }
+        Waiting.NoSleep(recharge_station_smes());
+        ADD_TRAIT(SSstation, TRAIT_DEV_INFINITE_POWER, ADMIN_TRAIT);
+        return "infinitepower on (the station's SMESes are at full output and stay full)";
+    }
+
     /// <summary>
     /// M7 radiation slice: <c>irradiate</c> calls tg's <c>radiation_pulse(epicenter, max_range, threshold)</c>
     /// (__HELPERS/radiation.dm:25) with tg's default chance (DEFAULT_RADIATION_CHANCE) and no minimum exposure time. SSradiation
@@ -2325,6 +2345,7 @@ public static class DevCommands
         Row("Dev", "invuln", () => HAS_TRAIT(target, TRAIT_DEV_INVULNERABLE) ? "on" : "off");
         Row("Dev", "invisimin", () => HAS_TRAIT(target, TRAIT_INVISIMIN) ? "on" : "off");
         Row("Dev", "farcam", () => HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA) ? "on" : "off");
+        Row("Dev", "infinitepower", () => HAS_TRAIT(SSstation, TRAIT_DEV_INFINITE_POWER) ? "on" : "off"); // the station's, not the mob's
 
         Row("Damage", "brute", () => N(target.get_brute_loss()));
         Row("Damage", "burn", () => N(target.get_fire_loss()));
