@@ -74,3 +74,7 @@ room-storage = хранилище номера { $a1 }
     .ins = хранилищем номера { $a1 }
     .pre = хранилище номера { $a1 }
     .gender = neuter
+# machine draft
+the-door-to-this-hotel-room-the = Дверь в этот номер отеля. Табличка гласит: «Номер { WORD($a1) }». Как ни странно, эта дверь даже не выглядит открывающейся. Зато дверная ручка будто гудит необычной энергией...
+# machine draft
+text = { WORD($a1) }<br/><span class='info'>{ WORD($a2) }</span>

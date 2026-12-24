@@ -277,24 +277,10 @@ public partial class datum_export : datum
         object total_value = ex.total_value[this];
         object total_amount = ex.total_amount[this];
 
-        string msg = I18n.T(Tx.received, total_value, MONEY_NAME, total_amount);
-        if (Dm.num(total_value) > 0)
-            msg = "+" + msg;
-
-        if (Dm.truthy(unit_name))
-        {
-            msg += unit_name;
-            if (Dm.num(total_amount) > 1)
-                msg += plural_s(unit_name);
-            if (Dm.truthy(message))
-                msg += " ";
-        }
-
-        if (Dm.truthy(message))
-            msg += message;
-
-        msg += ".";
-        return msg;
+        // tg adds these to the text one by one; here they are its values, so a translation orders them its own way
+        bool named = Dm.truthy(unit_name);
+        return I18n.Kept(Tx.received, Dm.num(total_value) > 0 ? "+" : "", total_value, MONEY_NAME, total_amount,
+            named ? unit_name : "", named && Dm.num(total_amount) > 1 ? plural_s(unit_name) : "", named && Dm.truthy(message) ? " " : "", message);
     }
 }
 

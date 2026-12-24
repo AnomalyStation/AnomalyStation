@@ -2400,3 +2400,141 @@ cracker = Крекер?
 hello = Привет!
 # machine draft
 hi = Приветик!
+# machine draft
+but = Но...
+# machine draft
+did-you-hear-that = Ты это слышал?
+# machine draft
+did-you-see-that = Ты это видел?
+# machine draft
+good-luck-youll-need-it = Удачи. Она тебе понадобится.
+# machine draft
+hmm = Хм
+# machine draft
+hmm-not-sure-about-that = Хм... не уверен насчёт этого.
+# machine draft
+hold-on = Погоди
+# machine draft
+i-doubt-it = Сомневаюсь
+# machine draft
+i-saw-that = Я это видел
+# machine draft
+im-watching-you = Я слежу за тобой
+# machine draft
+its-here = Оно здесь!
+# machine draft
+just-do-it = Просто сделай это.
+# machine draft
+kill-that-person-you-know-who = Убей того человека. Ты знаешь кого.
+# machine draft
+look-out = Берегись!
+# machine draft
+nah = Не-а
+# machine draft
+no = Нет
+# machine draft
+no-stop-what-youre-doing = Нет. Прекрати то, что делаешь.
+# machine draft
+out = ВОН!
+# machine draft
+oh-shit = Вот чёрт!
+# machine draft
+something-is-coming = Что-то приближается.
+# machine draft
+something-is-wrong = Что-то не так.
+# machine draft
+that-person-wants-to-kill-you = Тот человек хочет тебя убить.
+# machine draft
+theyre-behind-me = Они у меня за спиной!
+# machine draft
+theyre-coming-for-you = Они идут за тобой.
+# machine draft
+theyre-coming = Они идут!
+# machine draft
+theyre-out-to-get-you = Они хотят до тебя добраться.
+# machine draft
+this-will-end-badly = Это плохо кончится.
+# machine draft
+trust-no-one = Не доверяй никому.
+# machine draft
+trust-that-person = Доверься тому человеку.
+# machine draft
+uh = Э-э...
+# machine draft
+wait-what = Стоп, что?
+# machine draft
+weird = Странно
+# machine draft
+what-was-that = Что это было?
+# machine draft
+what = Что?
+# machine draft
+why-2 = Почему?
+# machine draft
+yeah = Ага
+# machine draft
+yeah-i-know = Ага, знаю
+# machine draft
+yes = Да
+# machine draft
+yes-youre-doing-the-right-thing = Да. Ты всё делаешь правильно.
+# machine draft
+you-have-my-permission-do-it = Разрешаю. Сделай это.
+# machine draft
+you-should-be-wary-of-that-person = С тем человеком лучше быть настороже.
+# machine draft
+you-should-go-somewhere-else-quickly = Тебе лучше уйти куда-нибудь ещё. Быстро.
+# machine draft
+yup = Угу
+# machine draft
+run = { WORD($a1) }БЕГИ!!
+# machine draft
+be-careful = { WORD($a1) }осторожнее
+# machine draft
+dont-get-close = { WORD($a1) }не подходи
+# machine draft
+follow-me = { WORD($a1) }за мной
+# machine draft
+follow-me-2 = { WORD($a1) }за мной!
+# machine draft
+fuck-off = { WORD($a1) }отвали
+# machine draft
+fuck-off-2 = { WORD($a1) }отвали!
+# machine draft
+fuck-you = { WORD($a1) }пошёл ты!
+# machine draft
+get-out = { WORD($a1) }убирайся
+# machine draft
+get-out-2 = { WORD($a1) }убирайся!
+# machine draft
+give-me-that = { WORD($a1) }отдай это мне!
+# machine draft
+go-away = { WORD($a1) }уходи
+# machine draft
+help-me = { WORD($a1) }помоги мне
+# machine draft
+hold-on-2 = { WORD($a1) }погоди
+# machine draft
+i-know-what-youre-doing = { WORD($a1) }я знаю, что ты делаешь
+# machine draft
+im-going-to-kill-you = { WORD($a1) }я тебя убью!
+# machine draft
+im-watching-you-2 = { WORD($a1) }я за тобой слежу...
+# machine draft
+kill-me = { WORD($a1) }убей меня
+# machine draft
+look-out-2 = { WORD($a1) }берегись!
+# machine draft
+out-2 = { WORD($a1) }вон!
+# machine draft
+stay-away = { WORD($a1) }не подходи ко мне
+# machine draft
+stop-it = { WORD($a1) }прекрати!
+# machine draft
+stop = { WORD($a1) }стой!!
+# machine draft
+wait = { WORD($a1) }подожди
+# machine draft
+what-are-you-hiding = { WORD($a1) }что ты скрываешь?
+# machine draft
+ooga = уга

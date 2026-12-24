@@ -1,5 +1,7 @@
 using System.Linq;
 using System.Text.Json;
+using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
@@ -36,6 +38,56 @@ public sealed partial class Replicator
             public string LastDataJson;
             public UiValue Data = UiValue.ObjectOf();
             public UiValue StaticData = UiValue.ObjectOf();
+            // Version 125: the records told of the window's made texts, by the text as the data has it; null: too large to tell
+            public readonly Dictionary<string, TextRecord> Texts = new(StringComparer.Ordinal);
+        }
+
+        // the world whose made texts the client is told of; null: it shows English
+        private World _uiWorld;
+
+        // The records of the made texts in json that the window's client was not told yet; null when there are none, or the client shows English.
+        private IReadOnlyDictionary<string, TextRecord> NewTexts(UiShadow shadow, string json)
+        {
+            if (_uiWorld == null || I18n.MadeIn(_uiWorld, json) is not { } made)
+                return null;
+            Dictionary<string, TextRecord> texts = null;
+            int bytes = 0;
+            foreach ((string text, I18n.Record record) in made)
+            {
+                string english = Clip(text, Limits.MaxUiStringBytes);
+                if (shadow.Texts.ContainsKey(english) || texts?.ContainsKey(english) == true)
+                    continue;
+                TextRecord wire = ServerHost.NameRecord(record, TextRecords.MaxWindowRecordBytes);
+                if (wire == null)
+                {
+                    shadow.Texts[english] = null;
+                    continue;
+                }
+                bytes += 5 + System.Text.Encoding.UTF8.GetByteCount(english) + TextRecords.SizeOf(wire);
+                if (bytes > TextRecords.MaxWindowTextsBytes || texts?.Count == TextRecords.MaxWindowTexts)
+                    break; // the window's next update tells the rest
+                (texts ??= new(StringComparer.Ordinal))[english] = wire;
+            }
+            if (texts == null)
+                return null;
+            if (shadow.Texts.Count + texts.Count > TextRecords.MaxWindowTexts)
+                shadow.Texts.Clear(); // told again when they are shown again
+            foreach ((string english, TextRecord wire) in texts)
+                shadow.Texts[english] = wire;
+            return texts;
+        }
+
+        // What a client that joins is told of an open window's texts: all that its session was told before.
+        private IReadOnlyDictionary<string, TextRecord> KnownTexts(UiShadow shadow)
+        {
+            if (_uiWorld == null)
+                return null;
+            var texts = new Dictionary<string, TextRecord>(StringComparer.Ordinal);
+            int bytes = 0;
+            foreach ((string english, TextRecord record) in shadow.Texts)
+                if (record != null && (bytes += 5 + System.Text.Encoding.UTF8.GetByteCount(english) + TextRecords.SizeOf(record)) <= TextRecords.MaxWindowTextsBytes)
+                    texts.Add(english, record);
+            return texts.Count == 0 ? null : texts;
         }
 
         private readonly SortedDictionary<int, UiShadow> _uiShadow = new();
@@ -49,9 +101,10 @@ public sealed partial class Replicator
         /// <summary>The UiWindow messages of the last <see cref="Update"/>, in the order tg wrote them.</summary>
         public List<UiWindowMessage> PendingUi { get; } = new();
 
-        private void UpdateUiWindows(client player, bool full)
+        private void UpdateUiWindows(client player, bool full, World localized)
         {
             PendingUi.Clear();
+            _uiWorld = localized;
             foreach (int closed in _closedBrowse)
                 CloseUi(closed);
             _closedBrowse.Clear();
@@ -63,6 +116,7 @@ public sealed partial class Replicator
                     {
                         Kind = UiWindowKind.Update, Window = index, Interface = shadow.Interface, Title = shadow.Title, Status = shadow.Status,
                         Refreshing = shadow.Refreshing, Data = shadow.Data, StaticData = shadow.StaticData, Layout = shadow.Layout,
+                        Texts = KnownTexts(shadow),
                     });
                 }
             }
@@ -119,7 +173,7 @@ public sealed partial class Replicator
         // the page builds them, so the client sends back only hrefs the server made (ServerHost records them, DV59). The page's
         // "check_spells" has no handler there. "update_interviews" (:893) keeps the interviews of the Tickets tab: the manager's link (a
         // list of one, so it is recorded as the rows' links are), the counts as [name, value] rows, and the queued interviews with their links.
-        private void TakeStatPanelMessage(string type, UiValue payload)
+        private void TakeStatPanelMessage(string type, UiValue payload, string json)
         {
             bool fresh = !_uiShadow.TryGetValue(Limits.StatPanelUiWindow, out UiShadow shadow);
             UiValue verbs = fresh ? null : shadow.Data.Get("verbs");
@@ -193,16 +247,16 @@ public sealed partial class Replicator
                 shadow = new UiShadow { Interface = Limits.StatPanelUiInterface, Title = "", Status = 2 };
                 _uiShadow[Limits.StatPanelUiWindow] = shadow;
             }
-            ChangeStatPanel(shadow, Sanitize(change, 0));
+            ChangeStatPanel(shadow, Sanitize(change, 0), NewTexts(shadow, json));
         }
 
-        private void ChangeStatPanel(UiShadow shadow, UiValue change)
+        private void ChangeStatPanel(UiShadow shadow, UiValue change, IReadOnlyDictionary<string, TextRecord> texts = null)
         {
             shadow.Data = shadow.Data.MergedWith(change);
             PendingUi.Add(new UiWindowMessage
             {
                 Kind = UiWindowKind.Update, Window = Limits.StatPanelUiWindow, Interface = shadow.Interface, Title = shadow.Title,
-                Status = shadow.Status, Refreshing = false, Data = change, StaticData = null,
+                Status = shadow.Status, Refreshing = false, Data = change, StaticData = null, Texts = texts,
             });
         }
 
@@ -337,7 +391,7 @@ public sealed partial class Replicator
             PendingUi.Add(new UiWindowMessage
             {
                 Kind = UiWindowKind.Update, Window = index, Interface = shadow.Interface, Title = shadow.Title, Status = shadow.Status,
-                Refreshing = false, Data = shadow.Data, StaticData = null,
+                Refreshing = false, Data = shadow.Data, StaticData = null, Texts = NewTexts(shadow, output.Json),
             });
         }
 
@@ -370,7 +424,7 @@ public sealed partial class Replicator
             }
             if (index == Limits.StatPanelUiWindow)
             {
-                TakeStatPanelMessage(type, message.Get("payload"));
+                TakeStatPanelMessage(type, message.Get("payload"), json);
                 return;
             }
             if (index == Limits.LobbyUiWindow || index == Limits.EscapeMenuUiWindow)
@@ -401,7 +455,8 @@ public sealed partial class Replicator
                 shadow = new UiShadow { Interface = Clip(@interface, Limits.MaxUiInterfaceBytes) };
                 _uiShadow[index] = shadow;
             }
-            else if (statics == null && shadow.Title == title && shadow.Status == status && shadow.Refreshing == refreshing && shadow.Layout == layout
+            IReadOnlyDictionary<string, TextRecord> texts = NewTexts(shadow, json);
+            if (!fresh && texts == null && statics == null && shadow.Title == title && shadow.Status == status && shadow.Refreshing == refreshing && shadow.Layout == layout
                 && (data == null || dataJson == shadow.LastDataJson))
             {
                 return; // SStgui's periodic update repeated what the client has
@@ -420,7 +475,7 @@ public sealed partial class Replicator
             PendingUi.Add(new UiWindowMessage
             {
                 Kind = UiWindowKind.Update, Window = index, Interface = shadow.Interface, Title = title, Status = status, Refreshing = refreshing,
-                Data = data, StaticData = statics, Layout = layout,
+                Data = data, StaticData = statics, Layout = layout, Texts = texts,
             });
         }
 

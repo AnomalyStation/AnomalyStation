@@ -20,3 +20,5 @@ assembly-3 = сборка ({ $a1 })
     .ins = сборкой ({ $a1 })
     .pre = сборке ({ $a1 })
     .gender = female
+# machine draft
+text-2 = { WORD($a1) }-{ WORD($a2) }

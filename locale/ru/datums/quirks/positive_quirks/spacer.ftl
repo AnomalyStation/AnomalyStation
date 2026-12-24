@@ -23,3 +23,5 @@ you-start-feeling-better-now-that-youre = Вы начинаете чувство
 you-feel-better = Вам становится легче.
 # machine draft
 you-feel-like-youre-back-in-space = Вам кажется, что вы снова в космосе!
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

@@ -30,3 +30,4 @@ this-took-place-in-of-on = This took place in { $a1 } of { $a2 } on { $a3 }.
 the-unfamiliar-person = the unfamiliar person
 text = \the { $a1 }
 text-2 = \a { $a1 }
+text-3 = { $a1 } { $a2 } { $a3 } { $a4 } { $a5 } { $a6 } { $a7 }

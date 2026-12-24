@@ -61,7 +61,7 @@ public static class Newspaper
                     // tg: {!!message.photo && <Image src={message.photo} />}: the story's photo, drawn from its image resource
                     box.With(
                         new UiNode(UiKind.Box) { Key = "message:" + index }.With(
-                            new UiNode(UiKind.Html) { Key = "text", TextValue = message.Str("message") ?? "" },
+                            new UiNode(UiKind.Html) { Key = "text", TextValue = Loc.TextOf(message.Str("message") ?? "") },
                             string.IsNullOrEmpty(message.Str("photo")) ? null : new UiNode(UiKind.Box) { Key = "photo", DmIcon = message.Str("photo"), DmIconState = "", Width = "160px", Height = "160px" },
                             new UiNode(UiKind.Box) { Key = "writer", Text = Loc.T(Tx.written_by, message.Str("author")) }),
                         new UiNode(UiKind.Divider) { Key = "divider:" + index });

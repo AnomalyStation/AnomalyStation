@@ -8,3 +8,5 @@ one-paper = one paper
 it-doesnt-contain-anything = It doesn't contain anything.
 wont-fit-into = { $a1 } won't fit into { $a2 }.
 you-slice-the-cable-from = You slice the cable from { $a1 }.
+text = { $a1 }{ $a2 }
+non-natural = {" "}Non-natural.

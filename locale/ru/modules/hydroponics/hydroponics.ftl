@@ -195,3 +195,7 @@ plant-mutation-locks = Блокировки мутаций растения
 are-you-sure-you-wish-to-empty = Вы уверены, что хотите опустошить ёмкость с удобрениями в лотке?
 # machine draft
 empty-tray-nutrients = Опустошить удобрения лотка?
+# machine draft
+filled-with = {" "}Заполнено: { WORD($a1) }.
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

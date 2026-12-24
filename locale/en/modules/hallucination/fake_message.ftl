@@ -1,0 +1,14 @@
+you-feel-a-tiny-prick = You feel a tiny prick!
+puts-the-into = { $a1 } puts the { $a2 } into { $a3 }.
+text = { $a1 } { $a2 }.
+text-2 = { $a1 }
+you-hear-something-squeezing-through-the = You hear something squeezing through the ducts...
+your-itches = Your { $a1 } itches.
+you-feel = You feel { $a1 }.
+your-stomach-rumbles = Your stomach rumbles.
+your-head-hurts = Your head hurts.
+you-hear-a-faint-buzz-in-your = You hear a faint buzz in your head.
+behind-you = Behind you.
+you-hear-a-faint-laughter = You hear a faint laughter.
+you-hear-skittering-on-the-ceiling = You hear skittering on the ceiling.
+you-see-an-inhumanly-tall-silhouette-mov = You see an inhumanly tall silhouette moving in the distance.

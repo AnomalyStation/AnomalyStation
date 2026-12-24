@@ -96,3 +96,5 @@ you-attempt-to-produce-a-blobbernaut = Вы пытаетесь создать б
 you-could-not-conjure-a-sentience-for = Не удалось призвать разум для вашего блобернаута. Очки возвращены. Попробуйте позже.
 # machine draft
 blobbernaut = блобернаут
+# machine draft
+text = { WORD($a1) }

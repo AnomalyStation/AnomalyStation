@@ -70,6 +70,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
     private void NewReplica()
     {
         _replica = new ReplicaWorld();
+        _replica.WindowTextsReceived += Loc.Learn; // version 125
         _minimaps.Clear(); // D306: the next round's levels send their own
         MinimapMobs = null;
         MinimapBlips = null;

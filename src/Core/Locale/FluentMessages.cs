@@ -162,7 +162,7 @@ public sealed class FluentMessages
         private ((string Group, string Name)? Entry, bool Capital) Known(bool noun)
         {
             if (_arg.Verbatim) return (null, false);
-            string english = _arg.English ?? _arg.Text;
+            string english = (_arg.English ?? _arg.Text)?.TrimEnd(); // code picks a word with the space after it ("inner ")
             if (_entry != null || !(_arg.Raw || _arg.English != null) || string.IsNullOrEmpty(english)) return (_entry, false);
             if (_lang._wordEntry?.Invoke(english, noun) is { } word) return (word, false);
             return char.IsUpper(english[0]) && _lang._wordEntry?.Invoke(char.ToLowerInvariant(english[0]) + english.Substring(1), noun) is { } lower
@@ -174,14 +174,16 @@ public sealed class FluentMessages
             var (entry, capital) = Known(noun: attribute != null);
             string text = Read(entry, attribute) ?? (orPlain ? Read(entry, null) : null);
             if (string.IsNullOrEmpty(text)) return text ?? AsString();
-            // a plant's name, which its entry has with a capital, in small letters
-            if (entry is ("misc/things", _) && (_arg.English ?? _arg.Text) is { } english && !Array.Exists(english.ToCharArray(), char.IsUpper)) return char.ToLowerInvariant(text[0]) + text.Substring(1);
-            return capital ? LocaleData.Capitalize(text) : text;
+            string english = _arg.English ?? _arg.Text ?? "";
+            string space = entry == _arg.Entry ? "" : english.Substring(english.TrimEnd().Length);
+            // a plant's name or a job, which its entry has with a capital, in small letters
+            if (entry is ("misc/things" or "misc/jobs", _) && !Array.Exists(english.ToCharArray(), char.IsUpper)) return char.ToLowerInvariant(text[0]) + text.Substring(1) + space;
+            return (capital ? LocaleData.Capitalize(text) : text) + space;
         }
 
         public string Gender => Read(Known(noun: true).Entry, "gender") ?? _arg.Gender ?? "other";
         // a phrase the code joined from words ("ineffectively" and a verb) has no entry as a whole: it is said word by word
-        public string Word => _arg.Raw && Known(noun: false).Entry == null && (_arg.English ?? _arg.Text) is { } phrase && phrase.Contains(' ')
+        public string Word => _arg.Raw && !_arg.Verbatim && Known(noun: false).Entry == null && (_arg.English ?? _arg.Text) is { } phrase && phrase.Contains(' ')
             ? string.Join(' ', Array.ConvertAll(phrase.Split(' '), part => new NameValue(new LocaleArg(part) { Raw = true }, _lang).Word))
             : Form(null, false);
         // a form is named by its first three letters: "accusative" is .acc

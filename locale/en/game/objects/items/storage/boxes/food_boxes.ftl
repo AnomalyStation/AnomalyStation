@@ -20,3 +20,4 @@ if-the-maximum-dosage-is-exceeded-inform = If the maximum dosage is exceeded, in
 ingredients-each-strip-contains-500mg-of = Ingredients: each strip contains 500mg of Activin (dextro-methamphetamine). Other ingredients include Green Dye 450 (Verdant Meadow) and artificial herb flavouring.
 storage-keep-in-a-cool-dry-place = Storage: keep in a cool dry place. Do not use after the use-by date: 32/4/350.
 you-can-faintly-make-out-the-word = {" "}You can faintly make out the word 'Hemopagopril' was once scribbled on it.
+text-2 = { $a1 }{ $a2 }

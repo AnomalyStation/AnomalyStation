@@ -10,3 +10,13 @@ remote-control-disabled-temporarily-plea = Удалённое управлени
 remote-control-over-stopped = Дистанционное управление { CASE($a1, "ins") } прекращено.
 # machine draft
 ai-wire-cut-machine-uncontrollable = Провод ИИ перерезан, машина неуправляема.
+# machine draft
+bug = жучок
+    .gen = жучка
+    .dat = жучку
+    .acc = жучок
+    .ins = жучком
+    .pre = жучке
+    .gender = male
+# machine draft
+where-da-bug-goin = Куды жучок попёр?

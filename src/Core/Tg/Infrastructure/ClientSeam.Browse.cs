@@ -40,7 +40,18 @@ public static partial class ClientSeam
         json["title"] = title.Success ? title.Groups[1].Value.Trim() : "";
         json["width"] = size.Length == 2 && int.TryParse(size[0], out int w) ? w : 0;
         json["height"] = size.Length == 2 && int.TryParse(size[1], out int h) ? h : 0;
-        player.dm_tgui_write(new TguiOutput(window, TguiOutputKind.Browse, Dm.json_encode(json)));
+        string shown = Dm.json_encode(json);
+        if (I18n.IsRecording(Kernel.World.CurrentOrNull))
+        {
+            var made = new Dictionary<string, I18n.Record>(StringComparer.Ordinal);
+            Anomaly.Core.Locale.LocaleHtml.Translate(page, part =>
+            {
+                if (I18n.Find(part) is { Args.Length: > 0 } record) made.TryAdd(part, record);
+                return null;
+            });
+            I18n.WithMade(shown, made);
+        }
+        player.dm_tgui_write(new TguiOutput(window, TguiOutputKind.Browse, shown));
     }
 
     private static readonly Regex SourceAttribute = new("\\bsrc\\s*=\\s*(['\"])([^'\"]*)\\1", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);

@@ -304,7 +304,7 @@ public partial class obj_item_paper_bin_bundlenatural : obj_item_paper_bin
     {
         binding_cable = Dm.@new<obj_item_stack_cable_coil>(this, 2);
         binding_cable.set_cable_color(CABLE_COLOR_BROWN);
-        binding_cable.desc += " Non-natural.";
+        binding_cable.desc = I18n.Kept(Tx.text, binding_cable.desc, I18n.T(Tx.non_natural));
         return base.Initialize(mapload, __extra);
     }
 

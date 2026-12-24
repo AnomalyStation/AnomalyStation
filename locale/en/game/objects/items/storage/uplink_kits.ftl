@@ -7,3 +7,4 @@ you-are-now-a-nuclear-operative-your = You are now a nuclear operative. Your mai
 this-implant-does-not-in-any-way = This implant does NOT, in any way, brainwash you. If you were a normal crew member beforehand, forcibly implanted or otherwise, you are still one and cannot assist the nuclear operatives.
 you-feel-a-little-less-nuclear = You feel a little less nuclear.
 youre-no-longer-identified-as-a-nuclear = You're no longer identified as a nuclear operative! You are free to follow any valid goals you wish, even continuing to secure the disk. Just make sure neither any turrets nor operatives kill you on sight.
+text = { $a1 }{ $a2 }

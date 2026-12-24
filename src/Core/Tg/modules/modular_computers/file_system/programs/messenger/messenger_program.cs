@@ -838,7 +838,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         // chat is null for rigged messages, we do in fact have to nullcheck
         datum_computer_file_program_messenger sender_messenger = chat?.recipient?.resolve() as datum_computer_file_program_messenger;
 
-        object sender_title = is_fake_user ? STRINGIFY_PDA_TARGET(fake_name, fake_job) : get_messenger_name(sender_messenger);
+        object sender_title = is_fake_user ? I18n.T(Tx.text, fake_name, fake_job) : get_messenger_name(sender_messenger);
         object sender_name = is_fake_user ? fake_name : sender_messenger.computer.saved_identification;
 
         if (Dm.truthy(computer._listen_lookup?[COMSIG_MODULAR_PDA_MESSAGE_RECEIVED]))
@@ -854,13 +854,13 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
             string photo_href = Dm.truthy(signal.data["rigged"]) ? "explode" : "open";
             string reply;
             if (Dm.truthy(is_automated))
-                reply = "[Automated Message]";
+                reply = I18n.T(Tx.automated_message);
             else
                 reply = Dm.text("(<a href='byond://?src=[];choice=[];skiprefresh=1;target=[]'>Reply</a>)", REF(this), reply_href, REF(chat));
 
             // if (isAI(messaged_mob)) the sender title's AI tracking link (:717-718): the AI (a later milestone)
 
-            string inbound_message = Dm.text("[]", signal.format_message());
+            string inbound_message = Dm.str(signal.format_message());
 
             string photo_message = Dm.truthy(signal.data["photo"]) ? Dm.text(" (<a href='byond://?src=[];choice=[];skiprefresh=1;target=[]'>Photo Attached</a>)", REF(this), photo_href, REF(chat)) : "";
             to_chat(messaged_mob, span_infoplain(Dm.text("[] []", icon2html(computer, messaged_mob), I18n.T(Tx.pda_message_from, sender_title, inbound_message, photo_message, reply))), type: MESSAGE_TYPE_PDA);

@@ -21,10 +21,15 @@ client's top-right corner, in its window title and in the first line of the serv
 - Russian now covers most object names, game messages and the interface (largely machine drafts awaiting review); descriptions are mostly English.
 - Say-mode keys work when typed in the Russian keyboard layout (`:у` selects the same channel as `:e`).
 - Examine boxes and the messages of joining a round are shown in the chosen language too, where it has them.
+- Ion laws, hallucinations, memories, scars, spy missions and ban notices can be translated too; two tastes in one line agree in Russian.
+- Texts the game puts together for windows and papers, the photocopier's forms and trading cards can be translated; lists sort by the shown names.
+- Shuttle docks and consoles, fax notices, phobias in the DSM book, blood stains and jobs in death moods can be translated too.
+- Alt-click hints, a silicon's laws on the status tab, and an item's force can be translated too; windows widen for longer words.
 
 ### Fixed
 
 - An examine box shows the description on its own line, not run together with the name.
+- The cargo console opens on a map without the cargo shuttle.
 - A held item's name that does not fit beside its key hints is shown whole on a line above them, not cut or left out.
 
 ## [1.31.0-pre-alpha] - 2026-12-23

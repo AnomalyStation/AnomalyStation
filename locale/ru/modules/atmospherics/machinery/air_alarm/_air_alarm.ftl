@@ -53,3 +53,7 @@ all-access-air-alarm = воздушная сигнализация с полны
     .gender = female
 # machine draft
 this-particular-atmos-control-unit-appea = У этого блока управления атмосферой, судя по всему, нет ограничений доступа.
+# machine draft
+kelvin-celcius = { $a1 } К / { $a2 } °C
+# machine draft
+moles-kpa = { $a1 } моль / { $a2 } % / { $a3 } кПа

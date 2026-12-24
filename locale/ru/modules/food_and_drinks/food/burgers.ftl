@@ -31,3 +31,11 @@ burger = бургер «{ $a1 }»
 ooooooo = ОоОоОоо.
 # machine draft
 ooooooooooo = ОоооООооОоо!!
+# machine draft
+ahh-head-of-personnel-welcome-i-hope = А, глава персонала, добро пожаловать. Надеюсь, вы готовы к незабываемому ланчу!
+# machine draft
+and-you-call-these-steamed-hams-despite = И вы называете это паровыми котлетами, хотя они очевидно разогреты в микроволновке?
+# machine draft
+aurora-station-13-at-this-time-of = Станция «Аврора-13»? В это время смены, в это время года, в этом секторе космоса, и полностью внутри вашего морозильника?
+# machine draft
+you-know-these-hamburgers-taste-quite-si = Знаете, эти гамбургеры на вкус очень похожи на те, что подают в «Мальтийском соколе».

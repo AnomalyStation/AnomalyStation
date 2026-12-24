@@ -6801,3 +6801,5 @@ obj-structure-water_source-puddle--desc = Лужа, в которой можно
 obj-structure-weightmachine--desc = Один взгляд на эту штуку нагоняет усталость.
 # machine draft
 obj-structure-windoor_assembly--desc = Небольшая сборка из стекла и проводов для вин-дверей.
+# machine draft
+obj-structure-transport-linear-debug--desc = Лёгкая платформа. Движется в любом направлении, кроме как вверх и вниз.

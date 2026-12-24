@@ -36,7 +36,7 @@ public partial class datum_mood_event_overdose : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T(Tx.i_think_i_took_a_bit_too, drug_name);
+        description = I18n.Kept(Tx.i_think_i_took_a_bit_too, drug_name);
     }
 }
 
@@ -48,7 +48,7 @@ public partial class datum_mood_event_withdrawal_light : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T(Tx.i_could_use_some, drug_name);
+        description = I18n.Kept(Tx.i_could_use_some, drug_name);
     }
 }
 
@@ -60,7 +60,7 @@ public partial class datum_mood_event_withdrawal_medium : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T(Tx.i_really_need, drug_name);
+        description = I18n.Kept(Tx.i_really_need, drug_name);
     }
 }
 
@@ -72,7 +72,7 @@ public partial class datum_mood_event_withdrawal_severe : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T(Tx.oh_god_i_need_some_of_that, drug_name);
+        description = I18n.Kept(Tx.oh_god_i_need_some_of_that, drug_name);
     }
 }
 

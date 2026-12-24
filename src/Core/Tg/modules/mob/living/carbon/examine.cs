@@ -254,34 +254,11 @@ public partial class mob_living_carbon : mob_living
 
             if (Dm.truthy(LAZYLEN(bleeding_limbs)))
             {
-                string bleed_text = "<b>";
-                if (appears_dead)
-                {
-                    bleed_text += "<span class='deadsay'>";
-                    bleed_text += I18n.T(Tx.blood_is_visible_in_open, t_his);
-                }
-                else
-                {
-                    bleed_text += "<span class='warning'>";
-                    bleed_text += I18n.T(Tx.bleeding_from, t_He, t_is, t_his);
-                }
-
-                bleed_text += Dm.str(english_list(bleeding_limbs, and_text: " and "));
-
-                if (appears_dead)
-                    bleed_text += I18n.T(Tx.but_it_has_pooled_and_is_not);
-                else
-                {
-                    if (HAS_TRAIT(this, TRAIT_BLOOD_FOUNTAIN))
-                        bleed_text += I18n.T(Tx.incredibly_quickly);
-                    bleed_text += "!";
-                }
-
-                if (appears_dead)
-                    bleed_text += "<span class='deadsay'>";
-                else
-                    bleed_text += "<span class='warning'>";
-                bleed_text += "</b>";
+                // tg adds the sentence up piece by piece; here it is one text, so a translation has the limbs in the form it needs
+                object limbs = english_list(bleeding_limbs);
+                string bleed_text = appears_dead
+                    ? "<b><span class='deadsay'>" + I18n.T(Tx.blood_is_visible_in_open, t_his, limbs) + "<span class='deadsay'></b>"
+                    : "<b><span class='warning'>" + I18n.T(Tx.bleeding_from, t_He, t_is, t_his, limbs, HAS_TRAIT(this, TRAIT_BLOOD_FOUNTAIN) ? I18n.T(Tx.incredibly_quickly) : "") + "<span class='warning'></b>";
 
                 Dm.append(ref dot, bleed_text);
                 if (Dm.truthy(LAZYLEN(grasped_limbs)))

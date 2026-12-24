@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_engraved;
 
 namespace Anomaly.Core.Tg;
 
@@ -114,7 +115,7 @@ public partial class datum_component_engraved : datum_component
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_boldnotice(Dm.text("[]", engraved_description)));
+        Dm.append(ref examine_list, span_boldnotice(I18n.T(Tx.text, engraved_description)));
     }
 
     ///returns all the information SSpersistence needs in a list to load up this engraving on a future round!

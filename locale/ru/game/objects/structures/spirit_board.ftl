@@ -20,3 +20,11 @@ doesnt-seem-to-be-paying-attention = { CAPITALIZE(CASE($a1, "nom")) }, похо�
 there-arent-enough-people-around-to-use = Вокруг недостаточно людей, чтобы использовать { CASE($a1, "acc") }!
 # machine draft
 spirit-board = Спиритическая доска
+# machine draft
+luigi-board = доска Луиджи
+    .gen = доски Луиджи
+    .dat = доске Луиджи
+    .acc = доску Луиджи
+    .ins = доской Луиджи
+    .pre = доске Луиджи
+    .gender = female

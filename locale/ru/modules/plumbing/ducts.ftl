@@ -1,5 +1,5 @@
 # machine draft
-its-current-color-and-layer-are-and = Его текущие цвет и слой: { $a1 } и { $a2 }. Используйте в руке, чтобы изменить.
+its-current-color-and-layer-are-and = Его текущие цвет и слой: { WORD($a1) } и { WORD($a2) }. Используйте в руке, чтобы изменить.
 # machine draft
 it-can-be-apart = Его можно разобрать <b>гаечным ключом</b>.
 # BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm

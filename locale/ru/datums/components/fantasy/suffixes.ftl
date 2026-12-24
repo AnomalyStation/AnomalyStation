@@ -96,3 +96,5 @@ of-the-windseeker = { CASE($a1, "nom") } Искателя ветра
     .ins = { CASE($a1, "ins") } Искателя ветра
     .pre = { CASE($a1, "pre") } Искателя ветра
     .gender = { GENDER($a1) }
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

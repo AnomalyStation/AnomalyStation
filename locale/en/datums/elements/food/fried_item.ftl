@@ -6,3 +6,4 @@ deep-fried = deep-fried { $a1 }
 deep-fried-to-perfection = {" "}Deep-fried to perfection.
 the-physical-manifestation-of-the-very-c = \proper the physical manifestation of the very concept of fried foods
 a-heavily-fried-something-who-can-tell = A heavily-fried... something. Who can tell anymore?
+text = { $a1 }{ $a2 }

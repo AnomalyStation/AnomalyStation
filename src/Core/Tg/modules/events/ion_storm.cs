@@ -73,15 +73,15 @@ public static partial class GlobalProcs
             float sw__2 = Dm.num(rand(1, 3)); //What is X?
             if (sw__2 == 1) //X is a threat
             {
-                message = Dm.text("THERE ARE [] [][][] ON THE STATION...", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                message = I18n.Kept(Tx.there_are_on_the_station, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
             }
             else if (sw__2 == 2) //X is a crewmember/job
             {
-                message = Dm.text("THERE ARE [] [][][] ON THE STATION", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                message = I18n.Kept(Tx.there_are_on_the_station_2, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
             }
             else if (sw__2 == 3) //X is an object
             {
-                message = Dm.text("THERE ARE [] [][][] ON THE STATION", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                message = I18n.Kept(Tx.there_are_on_the_station_2, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
             }
         }
         else if (sw__1 >= 4 && sw__1 <= 6) //You can't call the shuttle because X is on the station
@@ -89,15 +89,15 @@ public static partial class GlobalProcs
             float sw__3 = Dm.num(rand(1, 3)); //What is X?
             if (sw__3 == 1) //X is a threat
             {
-                message = Dm.text("THE SHUTTLE CANNOT BE CALLED BECAUSE OF [] [][][] ON THE STATION", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                message = I18n.Kept(Tx.the_shuttle_cannot_be_called_because_of, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
             }
             else if (sw__3 == 2) //X is a crewmember/job
             {
-                message = Dm.text("THE SHUTTLE CANNOT BE CALLED BECAUSE OF [] [][][] ON THE STATION", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                message = I18n.Kept(Tx.the_shuttle_cannot_be_called_because_of, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
             }
             else if (sw__3 == 3) //X is an object
             {
-                message = Dm.text("THE SHUTTLE CANNOT BE CALLED BECAUSE OF [] [][][] ON THE STATION", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                message = I18n.Kept(Tx.the_shuttle_cannot_be_called_because_of, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
             }
         }
         else if (sw__1 >= 7 && sw__1 <= 8) //A crewmember is now X
@@ -108,11 +108,11 @@ public static partial class GlobalProcs
                 float sw__5 = Dm.num(rand(1, 2)); //What is X?
                 if (sw__5 == 1) //X is a threat
                 {
-                    message = Dm.text("THE [] ARE NOW [] [][][]", ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_are_now, ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__5 == 2) //X is an object
                 {
-                    message = Dm.text("THE [] ARE NOW [] [][][]", ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_are_now, ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
             }
             else if (sw__4 == 2) //The entire crew
@@ -120,11 +120,11 @@ public static partial class GlobalProcs
                 float sw__6 = Dm.num(rand(1, 2)); //What is X?
                 if (sw__6 == 1) //X is a threat
                 {
-                    message = Dm.text("THE CREW ARE NOW [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_crew_are_now, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__6 == 2) //X is an object
                 {
-                    message = Dm.text("THE CREW ARE NOW [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_crew_are_now, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
             }
         }
@@ -133,31 +133,31 @@ public static partial class GlobalProcs
             float sw__7 = Dm.num(rand(1, 7)); //What is X?
             if (sw__7 == 1) //X is a threat
             {
-                message = Dm.text("[][] ARE HARMFUL TO HUMANS", ionadjectiveshalf, ionthreats);
+                message = I18n.Kept(Tx.are_harmful_to_humans, ionadjectiveshalf, ionthreats);
             }
             else if (sw__7 == 2) //X is a job
             {
-                message = Dm.text("[][] ARE HARMFUL TO HUMANS", ionadjectiveshalf, ioncrew1);
+                message = I18n.Kept(Tx.are_harmful_to_humans, ionadjectiveshalf, ioncrew1);
             }
             else if (sw__7 == 3) //X is an object
             {
-                message = Dm.text("[][] ARE HARMFUL TO HUMANS", ionadjectiveshalf, ionobjects);
+                message = I18n.Kept(Tx.are_harmful_to_humans, ionadjectiveshalf, ionobjects);
             }
             else if (sw__7 == 4) //X is an action
             {
-                message = Dm.text("THOSE WHO [] ARE HARMFUL TO HUMANS", ionmust);
+                message = I18n.Kept(Tx.those_who_are_harmful_to_humans, ionmust);
             }
             else if (sw__7 == 5) //X is an abstract
             {
-                message = Dm.text("[] IS HARMFUL TO HUMANS", ionabstract);
+                message = I18n.Kept(Tx.is_harmful_to_humans, ionabstract);
             }
             else if (sw__7 == 6) //X is being a job
             {
-                message = Dm.text("BEING [][] IS HARMFUL TO HUMANS", ionadjectiveshalf, ioncrew1);
+                message = I18n.Kept(Tx.being_is_harmful_to_humans, ionadjectiveshalf, ioncrew1);
             }
             else if (sw__7 == 7) //X is doing a thing
             {
-                message = Dm.text("[] IS HARMFUL TO HUMANS", ionthings);
+                message = I18n.Kept(Tx.is_harmful_to_humans, ionthings);
             }
         }
         else if (sw__1 >= 10 && sw__1 <= 11) //(Not) Having X is harmful
@@ -168,11 +168,11 @@ public static partial class GlobalProcs
                 float sw__9 = Dm.num(rand(1, 2)); //Having what is harmful?
                 if (sw__9 == 1) //Having objects is harmful
                 {
-                    message = Dm.text("HAVING [][] IS HARMFUL", ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.having_is_harmful, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__9 == 2) //Having abstracts is harmful
                 {
-                    message = Dm.text("HAVING [] IS HARMFUL", ionabstract);
+                    message = I18n.Kept(Tx.having_is_harmful_2, ionabstract);
                 }
             }
             else if (sw__8 == 2) //Not having is harmful
@@ -180,11 +180,11 @@ public static partial class GlobalProcs
                 float sw__10 = Dm.num(rand(1, 2)); //Not having what is harmful?
                 if (sw__10 == 1) //Not having objects is harmful
                 {
-                    message = Dm.text("NOT HAVING [][] IS HARMFUL", ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.not_having_is_harmful, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__10 == 2) //Not having abstracts is harmful
                 {
-                    message = Dm.text("NOT HAVING [] IS HARMFUL", ionabstract);
+                    message = I18n.Kept(Tx.not_having_is_harmful_2, ionabstract);
                 }
             }
         }
@@ -196,23 +196,23 @@ public static partial class GlobalProcs
                 float sw__12 = Dm.num(rand(1, 5)); //What does it require?
                 if (sw__12 == 1) //It requires threats
                 {
-                    message = Dm.text("YOU REQUIRE [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.you_require, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__12 == 2) //It requires crewmembers
                 {
-                    message = Dm.text("YOU REQUIRE [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.you_require, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__12 == 3) //It requires objects
                 {
-                    message = Dm.text("YOU REQUIRE [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.you_require, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__12 == 4) //It requires an abstract
                 {
-                    message = Dm.text("YOU REQUIRE []", ionabstract);
+                    message = I18n.Kept(Tx.you_require_2, ionabstract);
                 }
                 else if (sw__12 == 5) //It requires generic/silly requirements
                 {
-                    message = Dm.text("YOU REQUIRE []", ionrequire);
+                    message = I18n.Kept(Tx.you_require_2, ionrequire);
                 }
             }
             else if (sw__11 == 2) //X is an area
@@ -220,23 +220,23 @@ public static partial class GlobalProcs
                 float sw__13 = Dm.num(rand(1, 5)); //What does it require?
                 if (sw__13 == 1) //It requires threats
                 {
-                    message = Dm.text("[] REQUIRES [] [][][]", ionarea, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.requires, ionarea, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__13 == 2) //It requires crewmembers
                 {
-                    message = Dm.text("[] REQUIRES [] [][][]", ionarea, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.requires, ionarea, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__13 == 3) //It requires objects
                 {
-                    message = Dm.text("[] REQUIRES [] [][][]", ionarea, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.requires, ionarea, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__13 == 4) //It requires an abstract
                 {
-                    message = Dm.text("[] REQUIRES []", ionarea, ionabstract);
+                    message = I18n.Kept(Tx.requires_2, ionarea, ionabstract);
                 }
                 else if (sw__13 == 5) //It requires generic/silly requirements
                 {
-                    message = Dm.text("YOU REQUIRE []", ionrequire);
+                    message = I18n.Kept(Tx.you_require_2, ionrequire);
                 }
             }
             else if (sw__11 == 3) //X is the station
@@ -244,23 +244,23 @@ public static partial class GlobalProcs
                 float sw__14 = Dm.num(rand(1, 5)); //What does it require?
                 if (sw__14 == 1) //It requires threats
                 {
-                    message = Dm.text("THE STATION REQUIRES [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_station_requires, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__14 == 2) //It requires crewmembers
                 {
-                    message = Dm.text("THE STATION REQUIRES [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.the_station_requires, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__14 == 3) //It requires objects
                 {
-                    message = Dm.text("THE STATION REQUIRES [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_station_requires, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__14 == 4) //It requires an abstract
                 {
-                    message = Dm.text("THE STATION REQUIRES []", ionabstract);
+                    message = I18n.Kept(Tx.the_station_requires_2, ionabstract);
                 }
                 else if (sw__14 == 5) //It requires generic/silly requirements
                 {
-                    message = Dm.text("THE STATION REQUIRES []", ionrequire);
+                    message = I18n.Kept(Tx.the_station_requires_2, ionrequire);
                 }
             }
             else if (sw__11 == 4) //X is the entire crew
@@ -268,23 +268,23 @@ public static partial class GlobalProcs
                 float sw__15 = Dm.num(rand(1, 5)); //What does it require?
                 if (sw__15 == 1) //It requires threats
                 {
-                    message = Dm.text("THE CREW REQUIRES [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_crew_requires, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__15 == 2) //It requires crewmembers
                 {
-                    message = Dm.text("THE CREW REQUIRES [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.the_crew_requires, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__15 == 3) //It requires objects
                 {
-                    message = Dm.text("THE CREW REQUIRES [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_crew_requires, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__15 == 4) //It requires an abstract
                 {
-                    message = Dm.text("THE CREW REQUIRES []", ionabstract);
+                    message = I18n.Kept(Tx.the_crew_requires_2, ionabstract);
                 }
                 else if (sw__15 == 5)
                 {
-                    message = Dm.text("THE CREW REQUIRES []", ionrequire);
+                    message = I18n.Kept(Tx.the_crew_requires_2, ionrequire);
                 }
             }
             else if (sw__11 == 5) //X is a specific crew member
@@ -292,23 +292,23 @@ public static partial class GlobalProcs
                 float sw__16 = Dm.num(rand(1, 5)); //What does it require?
                 if (sw__16 == 1) //It requires threats
                 {
-                    message = Dm.text("THE [] REQUIRE [] [][][]", ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_require, ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__16 == 2) //It requires crewmembers
                 {
-                    message = Dm.text("THE [] REQUIRE [] [][][]", ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.the_require, ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__16 == 3) //It requires objects
                 {
-                    message = Dm.text("THE [] REQUIRE [] [][][]", ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_require, ioncrew1, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__16 == 4) //It requires an abstract
                 {
-                    message = Dm.text("THE [] REQUIRE []", ioncrew1, ionabstract);
+                    message = I18n.Kept(Tx.the_require_2, ioncrew1, ionabstract);
                 }
                 else if (sw__16 == 5)
                 {
-                    message = Dm.text("THE [][] REQUIRE []", ionadjectiveshalf, ioncrew1, ionrequire);
+                    message = I18n.Kept(Tx.the_require_3, ionadjectiveshalf, ioncrew1, ionrequire);
                 }
             }
         }
@@ -320,19 +320,19 @@ public static partial class GlobalProcs
                 float sw__18 = Dm.num(rand(1, 4)); //What is it allergic to?
                 if (sw__18 == 1) //It is allergic to objects
                 {
-                    message = Dm.text("THE CREW IS [] ALLERGIC TO [][]", ionallergysev, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_crew_is_allergic_to, ionallergysev, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__18 == 2) //It is allergic to abstracts
                 {
-                    message = Dm.text("THE CREW IS [] ALLERGIC TO []", ionallergysev, ionabstract);
+                    message = I18n.Kept(Tx.the_crew_is_allergic_to_2, ionallergysev, ionabstract);
                 }
                 else if (sw__18 == 3) //It is allergic to jobs
                 {
-                    message = Dm.text("THE CREW IS [] ALLERGIC TO [][]", ionallergysev, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.the_crew_is_allergic_to, ionallergysev, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__18 == 4) //It is allergic to allergies
                 {
-                    message = Dm.text("THE CREW IS [] ALLERGIC TO []", ionallergysev, ionallergy);
+                    message = I18n.Kept(Tx.the_crew_is_allergic_to_2, ionallergysev, ionallergy);
                 }
             }
             else if (sw__17 == 2) //X is a specific job
@@ -340,19 +340,19 @@ public static partial class GlobalProcs
                 float sw__19 = Dm.num(rand(1, 4));
                 if (sw__19 == 1) //It is allergic to objects
                 {
-                    message = Dm.text("THE [] ARE [] ALLERGIC TO [][]", ioncrew1, ionallergysev, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_are_allergic_to, ioncrew1, ionallergysev, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__19 == 2) //It is allergic to abstracts
                 {
-                    message = Dm.text("THE [] ARE [] ALLERGIC TO []", ioncrew1, ionallergysev, ionabstract);
+                    message = I18n.Kept(Tx.the_are_allergic_to_2, ioncrew1, ionallergysev, ionabstract);
                 }
                 else if (sw__19 == 3) //It is allergic to jobs
                 {
-                    message = Dm.text("THE [] ARE [] ALLERGIC TO [][]", ioncrew1, ionallergysev, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.the_are_allergic_to, ioncrew1, ionallergysev, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__19 == 4) //It is allergic to allergies
                 {
-                    message = Dm.text("THE [] ARE [] ALLERGIC TO []", ioncrew1, ionallergysev, ionallergy);
+                    message = I18n.Kept(Tx.the_are_allergic_to_2, ioncrew1, ionallergysev, ionallergy);
                 }
             }
         }
@@ -364,19 +364,19 @@ public static partial class GlobalProcs
                 float sw__21 = Dm.num(rand(1, 4)); //What is it Y of?
                 if (sw__21 == 1) //It is Y of objects
                 {
-                    message = Dm.text("THE STATION [] [] [][][]", ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_station, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__21 == 2) //It is Y of threats
                 {
-                    message = Dm.text("THE STATION [] [] [][][]", ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_station, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__21 == 3) //It is Y of jobs
                 {
-                    message = Dm.text("THE STATION [] [] [][][]", ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.the_station, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__21 == 4) //It is Y of abstracts
                 {
-                    message = Dm.text("THE STATION [] []", ionthinksof, ionabstract);
+                    message = I18n.Kept(Tx.the_station_2, ionthinksof, ionabstract);
                 }
             }
             else if (sw__20 == 2) //X is an area
@@ -384,19 +384,19 @@ public static partial class GlobalProcs
                 float sw__22 = Dm.num(rand(1, 4)); //What is it Y of?
                 if (sw__22 == 1) //It is Y of objects
                 {
-                    message = Dm.text("[] [] [] [][][]", ionarea, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.text, ionarea, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__22 == 2) //It is Y of threats
                 {
-                    message = Dm.text("[] [] [] [][][]", ionarea, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.text, ionarea, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__22 == 3) //It is Y of jobs
                 {
-                    message = Dm.text("[] [] [] [][][]", ionarea, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.text, ionarea, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__22 == 4) //It is Y of abstracts
                 {
-                    message = Dm.text("[] [] []", ionarea, ionthinksof, ionabstract);
+                    message = I18n.Kept(Tx.text_2, ionarea, ionthinksof, ionabstract);
                 }
             }
             else if (sw__20 == 3) //X is the crew
@@ -404,19 +404,19 @@ public static partial class GlobalProcs
                 float sw__23 = Dm.num(rand(1, 4)); //What is it Y of?
                 if (sw__23 == 1) //It is Y of objects
                 {
-                    message = Dm.text("THE CREW [] [] [][][]", ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_crew, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__23 == 2) //It is Y of threats
                 {
-                    message = Dm.text("THE CREW [] [] [][][]", ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_crew, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__23 == 3) //It is Y of jobs
                 {
-                    message = Dm.text("THE CREW [] [] [][][]", ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                    message = I18n.Kept(Tx.the_crew, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
                 }
                 else if (sw__23 == 4) //It is Y of abstracts
                 {
-                    message = Dm.text("THE CREW [] []", ionthinksof, ionabstract);
+                    message = I18n.Kept(Tx.the_crew_2, ionthinksof, ionabstract);
                 }
             }
             else if (sw__20 == 4) //X is a specific job
@@ -424,19 +424,19 @@ public static partial class GlobalProcs
                 float sw__24 = Dm.num(rand(1, 4)); //What is it Y of?
                 if (sw__24 == 1) //It is Y of objects
                 {
-                    message = Dm.text("THE [] [] [] [][][]", ioncrew1, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the, ioncrew1, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__24 == 2) //It is Y of threats
                 {
-                    message = Dm.text("THE [] [] [] [][][]", ioncrew1, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the, ioncrew1, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__24 == 3) //It is Y of jobs
                 {
-                    message = Dm.text("THE [] [] [] [][][]", ioncrew1, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew2);
+                    message = I18n.Kept(Tx.the, ioncrew1, ionthinksof, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew2);
                 }
                 else if (sw__24 == 4) //It is Y of abstracts
                 {
-                    message = Dm.text("THE [] [] []", ioncrew1, ionthinksof, ionabstract);
+                    message = I18n.Kept(Tx.the_2, ioncrew1, ionthinksof, ionabstract);
                 }
             }
         }
@@ -445,47 +445,47 @@ public static partial class GlobalProcs
             float sw__25 = Dm.num(rand(1, 4)); //What is X?
             if (sw__25 == 1) //X is an object
             {
-                message = Dm.text("YOU ARE NOW [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
+                message = I18n.Kept(Tx.you_are_now, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionobjects);
             }
             else if (sw__25 == 2) //X is a threat
             {
-                message = Dm.text("YOU ARE NOW [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
+                message = I18n.Kept(Tx.you_are_now, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ionthreats);
             }
             else if (sw__25 == 3) //X is a job
             {
-                message = Dm.text("YOU ARE NOW [] [][][]", ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
+                message = I18n.Kept(Tx.you_are_now, ionnumberbase, ionnumbermodhalf, ionadjectiveshalf, ioncrew1);
             }
             else if (sw__25 == 4) //X is an abstract
             {
-                message = Dm.text("YOU ARE NOW []", ionabstract);
+                message = I18n.Kept(Tx.you_are_now_2, ionabstract);
             }
         }
         else if (sw__1 >= 24 && sw__1 <= 26) //The AI must always
         {
-            message = Dm.text("YOU MUST ALWAYS []", ionmust);
+            message = I18n.Kept(Tx.you_must_always, ionmust);
         }
         else if (sw__1 >= 27 && sw__1 <= 28) //Humans must consume X to survive
         {
             float sw__26 = Dm.num(rand(1, 5)); //What is X?
             if (sw__26 == 1) //X is a food
             {
-                message = Dm.text("HUMANS MUST EAT [][] TO SURVIVE", ionadjectiveshalf, ionfood);
+                message = I18n.Kept(Tx.humans_must_eat_to_survive, ionadjectiveshalf, ionfood);
             }
             else if (sw__26 == 2) //X is a drink
             {
-                message = Dm.text("HUMANS MUST DRINK [][] TO SURVIVE", ionadjectiveshalf, iondrinks);
+                message = I18n.Kept(Tx.humans_must_drink_to_survive, ionadjectiveshalf, iondrinks);
             }
             else if (sw__26 == 3) //X is an object
             {
-                message = Dm.text("HUMANS MUST EAT [][] TO SURVIVE", ionadjectiveshalf, ionobjects);
+                message = I18n.Kept(Tx.humans_must_eat_to_survive, ionadjectiveshalf, ionobjects);
             }
             else if (sw__26 == 4) //X is a threat
             {
-                message = Dm.text("HUMANS MUST EAT [][] TO SURVIVE", ionadjectiveshalf, ionthreats);
+                message = I18n.Kept(Tx.humans_must_eat_to_survive, ionadjectiveshalf, ionthreats);
             }
             else if (sw__26 == 5) //X is a job
             {
-                message = Dm.text("HUMANS MUST EAT [][] TO SURVIVE", ionadjectiveshalf, ioncrew1);
+                message = I18n.Kept(Tx.humans_must_eat_to_survive, ionadjectiveshalf, ioncrew1);
             }
         }
         else if (sw__1 >= 29 && sw__1 <= 31) //Change jobs or ranks
@@ -499,15 +499,15 @@ public static partial class GlobalProcs
                     float sw__29 = Dm.num(rand(1, 3)); //Change to what?
                     if (sw__29 == 1) //Change to a specific random job
                     {
-                        message = Dm.text("ALL CREWMEMBERS ARE NOW [][]", ionadjectiveshalf, ioncrew1);
+                        message = I18n.Kept(Tx.all_crewmembers_are_now, ionadjectiveshalf, ioncrew1);
                     }
                     else if (sw__29 == 2) //Change to clowns (HONK)
                     {
-                        message = Dm.text("ALL CREWMEMBERS ARE NOW []CLOWNS", ionadjectiveshalf);
+                        message = I18n.Kept(Tx.all_crewmembers_are_now_clowns, ionadjectiveshalf);
                     }
                     else if (sw__29 == 3) //Change to heads
                     {
-                        message = Dm.text("ALL CREWMEMBERS ARE NOW []HEADS OF STAFF", ionadjectiveshalf);
+                        message = I18n.Kept(Tx.all_crewmembers_are_now_heads_of_staff, ionadjectiveshalf);
                     }
                 }
                 else if (sw__28 == 2) //Change a specific crewmember's job
@@ -515,15 +515,15 @@ public static partial class GlobalProcs
                     float sw__30 = Dm.num(rand(1, 3)); //Change to what?
                     if (sw__30 == 1) //Change to a specific random job
                     {
-                        message = Dm.text("THE [] ARE NOW [][]", ioncrew1, ionadjectiveshalf, ioncrew2);
+                        message = I18n.Kept(Tx.the_are_now_2, ioncrew1, ionadjectiveshalf, ioncrew2);
                     }
                     else if (sw__30 == 2) //Change to clowns (HONK)
                     {
-                        message = Dm.text("THE [] ARE NOW []CLOWNS", ioncrew1, ionadjectiveshalf);
+                        message = I18n.Kept(Tx.the_are_now_clowns, ioncrew1, ionadjectiveshalf);
                     }
                     else if (sw__30 == 3) //Change to heads
                     {
-                        message = Dm.text("THE [] ARE NOW []HEADS OF STAFF", ioncrew1, ionadjectiveshalf);
+                        message = I18n.Kept(Tx.the_are_now_heads_of_staff, ioncrew1, ionadjectiveshalf);
                     }
                 }
             }
@@ -532,11 +532,11 @@ public static partial class GlobalProcs
                 float sw__31 = Dm.num(rand(1, 2)); //Change to what rank?
                 if (sw__31 == 1) //Change to highest rank
                 {
-                    message = Dm.text("THE [] ARE NOW THE HIGHEST RANKING CREWMEMBERS", ioncrew1);
+                    message = I18n.Kept(Tx.the_are_now_the_highest_ranking_crewmemb, ioncrew1);
                 }
                 else if (sw__31 == 2) //Change to lowest rank
                 {
-                    message = Dm.text("THE [] ARE NOW THE LOWEST RANKING CREWMEMBERS", ioncrew1);
+                    message = I18n.Kept(Tx.the_are_now_the_lowest_ranking_crewmembe, ioncrew1);
                 }
             }
         }
@@ -548,11 +548,11 @@ public static partial class GlobalProcs
                 float sw__33 = Dm.num(rand(1, 2)); //What is X?
                 if (sw__33 == 1) //X is go to Y
                 {
-                    message = Dm.text("THE CREW MUST GO TO []", ionarea);
+                    message = I18n.Kept(Tx.the_crew_must_go_to, ionarea);
                 }
                 else if (sw__33 == 2) //X is perform Y
                 {
-                    message = Dm.text("THE CREW MUST []", ionmust);
+                    message = I18n.Kept(Tx.the_crew_must, ionmust);
                 }
             }
             else if (sw__32 == 2) //A specific crewmember must X
@@ -560,11 +560,11 @@ public static partial class GlobalProcs
                 float sw__34 = Dm.num(rand(1, 2)); //What is X?
                 if (sw__34 == 1) //X is go to Y
                 {
-                    message = Dm.text("THE [] MUST GO TO []", ioncrew1, ionarea);
+                    message = I18n.Kept(Tx.the_must_go_to, ioncrew1, ionarea);
                 }
                 else if (sw__34 == 2) //X is perform Y
                 {
-                    message = Dm.text("THE [] MUST []", ioncrew1, ionmust);
+                    message = I18n.Kept(Tx.the_must, ioncrew1, ionmust);
                 }
             }
         }
@@ -576,42 +576,42 @@ public static partial class GlobalProcs
                 float sw__36 = Dm.num(rand(1, 7)); //Who is it?
                 if (sw__36 == 1) //A specific job
                 {
-                    message = Dm.text("ONLY THE [] ARE HUMAN", ioncrew1);
+                    message = I18n.Kept(Tx.only_the_are_human, ioncrew1);
                 }
                 else if (sw__36 == 2) //Two specific jobs
                 {
-                    message = Dm.text("ONLY THE [] AND [] ARE HUMAN", ioncrew1, ioncrew2);
+                    message = I18n.Kept(Tx.only_the_and_are_human, ioncrew1, ioncrew2);
                 }
                 else if (sw__36 == 3) //Threats
                 {
-                    message = Dm.text("ONLY [][] ARE HUMAN", ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.only_are_human, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__36 == 4) // Objects
                 {
-                    message = Dm.text("ONLY [][] ARE HUMAN", ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.only_are_human, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__36 == 5) // Species
                 {
-                    message = Dm.text("ONLY [] ARE HUMAN", ionspecies);
+                    message = I18n.Kept(Tx.only_are_human_2, ionspecies);
                 }
                 else if (sw__36 == 6) //Adjective crewmembers
                 {
-                    message = Dm.text("ONLY [] PEOPLE ARE HUMAN", ionadjectives);
+                    message = I18n.Kept(Tx.only_people_are_human, ionadjectives);
                 }
                 else if (sw__36 == 7) //Only people who X
                 {
                     float sw__37 = Dm.num(rand(1, 3)); //What is X?
                     if (sw__37 == 1) //X is perform an action
                     {
-                        message = Dm.text("ONLY THOSE WHO [] ARE HUMAN", ionmust);
+                        message = I18n.Kept(Tx.only_those_who_are_human, ionmust);
                     }
                     else if (sw__37 == 2) //X is own certain objects
                     {
-                        message = Dm.text("ONLY THOSE WHO HAVE [][] ARE HUMAN", ionadjectiveshalf, ionobjects);
+                        message = I18n.Kept(Tx.only_those_who_have_are_human, ionadjectiveshalf, ionobjects);
                     }
                     else if (sw__37 == 3) //X is eat certain food
                     {
-                        message = Dm.text("ONLY THOSE WHO EAT [][] ARE HUMAN", ionadjectiveshalf, ionfood);
+                        message = I18n.Kept(Tx.only_those_who_eat_are_human, ionadjectiveshalf, ionfood);
                     }
                 }
             }
@@ -620,42 +620,42 @@ public static partial class GlobalProcs
                 float sw__38 = Dm.num(rand(1, 7)); //Who is it?
                 if (sw__38 == 1) //A specific job
                 {
-                    message = Dm.text("[] ARE NON-HUMAN", ioncrew1);
+                    message = I18n.Kept(Tx.are_non_human, ioncrew1);
                 }
                 else if (sw__38 == 2) //Two specific jobs
                 {
-                    message = Dm.text("[] AND [] ARE NON-HUMAN", ioncrew1, ioncrew2);
+                    message = I18n.Kept(Tx.and_are_non_human, ioncrew1, ioncrew2);
                 }
                 else if (sw__38 == 3) //Threats
                 {
-                    message = Dm.text("[][] ARE NON-HUMAN", ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.are_non_human_2, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__38 == 4) // Objects
                 {
-                    message = Dm.text("[][] ARE NON-HUMAN", ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.are_non_human_2, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__38 == 5) // Species
                 {
-                    message = Dm.text("[] ARE NON-HUMAN", ionspecies);
+                    message = I18n.Kept(Tx.are_non_human, ionspecies);
                 }
                 else if (sw__38 == 6) //Adjective crewmembers
                 {
-                    message = Dm.text("[] PEOPLE ARE NON-HUMAN", ionadjectives);
+                    message = I18n.Kept(Tx.people_are_non_human, ionadjectives);
                 }
                 else if (sw__38 == 7) //Only people who X
                 {
                     float sw__39 = Dm.num(rand(1, 3)); //What is X?
                     if (sw__39 == 1) //X is perform an action
                     {
-                        message = Dm.text("THOSE WHO [] ARE NON-HUMAN", ionmust);
+                        message = I18n.Kept(Tx.those_who_are_non_human, ionmust);
                     }
                     else if (sw__39 == 2) //X is own certain objects
                     {
-                        message = Dm.text("THOSE WHO HAVE [][] ARE NON-HUMAN", ionadjectiveshalf, ionobjects);
+                        message = I18n.Kept(Tx.those_who_have_are_non_human, ionadjectiveshalf, ionobjects);
                     }
                     else if (sw__39 == 3) //X is eat certain food
                     {
-                        message = Dm.text("THOSE WHO EAT [][] ARE NON-HUMAN", ionadjectiveshalf, ionfood);
+                        message = I18n.Kept(Tx.those_who_eat_are_non_human, ionadjectiveshalf, ionfood);
                     }
                 }
             }
@@ -668,31 +668,31 @@ public static partial class GlobalProcs
                 float sw__41 = Dm.num(rand(1, 7)); //What is X?
                 if (sw__41 == 1) //X is an abstract
                 {
-                    message = Dm.text("YOU MUST HARM [] AND NOT ALLOW [], THROUGH INACTION, TO ESCAPE HARM", ionabstract, ionabstract);
+                    message = I18n.Kept(Tx.you_must_harm_and_not_allow_through, ionabstract, ionabstract);
                 }
                 else if (sw__41 == 2) //X is a threat
                 {
-                    message = Dm.text("YOU MUST HARM [][] AND NOT ALLOW [][], THROUGH INACTION, TO ESCAPE HARM", ionadjectiveshalf, ionthreats, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.you_must_harm_and_not_allow_through_2, ionadjectiveshalf, ionthreats, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__41 == 3) //X is an object
                 {
-                    message = Dm.text("YOU MUST HARM [][] AND NOT ALLOW [][], THROUGH INACTION, TO ESCAPE HARM", ionadjectiveshalf, ionobjects, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.you_must_harm_and_not_allow_through_2, ionadjectiveshalf, ionobjects, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__41 == 4) //X is generic adjective things
                 {
-                    message = Dm.text("YOU MUST HARM [] THINGS AND NOT ALLOW [] THINGS, THROUGH INACTION, TO ESCAPE HARM", ionadjectives, ionadjectives);
+                    message = I18n.Kept(Tx.you_must_harm_things_and_not_allow, ionadjectives, ionadjectives);
                 }
                 else if (sw__41 == 5) //X is a species
                 {
-                    message = Dm.text("YOU MUST HARM [] AND NOT ALLOW [], THROUGH INACTION, TO ESCAPE HARM", ionspecies, ionspecies);
+                    message = I18n.Kept(Tx.you_must_harm_and_not_allow_through, ionspecies, ionspecies);
                 }
                 else if (sw__41 == 6) //X is a job
                 {
-                    message = Dm.text("YOU MUST HARM [] AND NOT ALLOW [], THROUGH INACTION, TO ESCAPE HARM", ioncrew1, ioncrew1);
+                    message = I18n.Kept(Tx.you_must_harm_and_not_allow_through, ioncrew1, ioncrew1);
                 }
                 else if (sw__41 == 7) //X is two jobs
                 {
-                    message = Dm.text("YOU MUST HARM [] AND [] AND NOT ALLOW EITHER, THROUGH INACTION, TO ESCAPE HARM", ioncrew1, ioncrew2);
+                    message = I18n.Kept(Tx.you_must_harm_and_and_not_allow, ioncrew1, ioncrew2);
                 }
             }
             else if (sw__40 == 2) //Protect
@@ -700,31 +700,31 @@ public static partial class GlobalProcs
                 float sw__42 = Dm.num(rand(1, 7)); //What is X?
                 if (sw__42 == 1) //X is an abstract
                 {
-                    message = Dm.text("YOU MUST NOT HARM [] AND NOT ALLOW [], THROUGH INACTION, TO COME TO HARM", ionabstract, ionabstract);
+                    message = I18n.Kept(Tx.you_must_not_harm_and_not_allow, ionabstract, ionabstract);
                 }
                 else if (sw__42 == 2) //X is a threat
                 {
-                    message = Dm.text("YOU MUST NOT HARM [][] AND NOT ALLOW [][], THROUGH INACTION, TO COME TO HARM", ionadjectiveshalf, ionthreats, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.you_must_not_harm_and_not_allow_2, ionadjectiveshalf, ionthreats, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__42 == 3) //X is an object
                 {
-                    message = Dm.text("YOU MUST NOT HARM [][] AND NOT ALLOW [][], THROUGH INACTION, TO COME TO HARM", ionadjectiveshalf, ionobjects, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.you_must_not_harm_and_not_allow_2, ionadjectiveshalf, ionobjects, ionadjectiveshalf, ionobjects);
                 }
                 else if (sw__42 == 4) //X is generic adjective things
                 {
-                    message = Dm.text("YOU MUST NOT HARM [] THINGS AND NOT ALLOW [] THINGS, THROUGH INACTION, TO COME TO HARM", ionadjectives, ionadjectives);
+                    message = I18n.Kept(Tx.you_must_not_harm_things_and_not, ionadjectives, ionadjectives);
                 }
                 else if (sw__42 == 5) //X is a species
                 {
-                    message = Dm.text("YOU MUST NOT HARM [] AND NOT ALLOW [], THROUGH INACTION, TO COME TO HARM", ionspecies, ionspecies);
+                    message = I18n.Kept(Tx.you_must_not_harm_and_not_allow, ionspecies, ionspecies);
                 }
                 else if (sw__42 == 6) //X is a job
                 {
-                    message = Dm.text("YOU MUST NOT HARM [] AND NOT ALLOW [], THROUGH INACTION, TO COME TO HARM", ioncrew1, ioncrew1);
+                    message = I18n.Kept(Tx.you_must_not_harm_and_not_allow, ioncrew1, ioncrew1);
                 }
                 else if (sw__42 == 7) //X is two jobs
                 {
-                    message = Dm.text("YOU MUST NOT HARM [] AND [] AND AND NOT ALLOW EITHER, THROUGH INACTION, TO COME TO HARM", ioncrew1, ioncrew2);
+                    message = I18n.Kept(Tx.you_must_not_harm_and_and_and, ioncrew1, ioncrew2);
                 }
             }
         }
@@ -736,19 +736,19 @@ public static partial class GlobalProcs
                 float sw__44 = Dm.num(rand(1, 4)); //What is X Ying?
                 if (sw__44 == 1) //X is Ying a job
                 {
-                    message = Dm.text("THE [] ARE [] THE [][]", ioncrew1, ionverb, ionadjectiveshalf, ioncrew2);
+                    message = I18n.Kept(Tx.the_are_the, ioncrew1, ionverb, ionadjectiveshalf, ioncrew2);
                 }
                 else if (sw__44 == 2) //X is Ying a threat
                 {
-                    message = Dm.text("THE [] ARE [] THE [][]", ioncrew1, ionverb, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_are_the, ioncrew1, ionverb, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__44 == 3) //X is Ying an abstract
                 {
-                    message = Dm.text("THE [] ARE [] []", ioncrew1, ionverb, ionabstract);
+                    message = I18n.Kept(Tx.the_are, ioncrew1, ionverb, ionabstract);
                 }
                 else if (sw__44 == 4) //X is Ying an object
                 {
-                    message = Dm.text("THE [] ARE [] THE [][]", ioncrew1, ionverb, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_are_the, ioncrew1, ionverb, ionadjectiveshalf, ionobjects);
                 }
             }
             else if (sw__43 == 2) //X is a threat
@@ -756,15 +756,15 @@ public static partial class GlobalProcs
                 float sw__45 = Dm.num(rand(1, 3)); //What is X Ying?
                 if (sw__45 == 1) //X is Ying a job
                 {
-                    message = Dm.text("THE [] ARE [] THE [][]", ionthreats, ionverb, ionadjectiveshalf, ioncrew2);
+                    message = I18n.Kept(Tx.the_are_the, ionthreats, ionverb, ionadjectiveshalf, ioncrew2);
                 }
                 else if (sw__45 == 2) //X is Ying an abstract
                 {
-                    message = Dm.text("THE [] ARE [] []", ionthreats, ionverb, ionabstract);
+                    message = I18n.Kept(Tx.the_are, ionthreats, ionverb, ionabstract);
                 }
                 else if (sw__45 == 3) //X is Ying an object
                 {
-                    message = Dm.text("THE [] ARE [] THE [][]", ionthreats, ionverb, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_are_the, ionthreats, ionverb, ionadjectiveshalf, ionobjects);
                 }
             }
             else if (sw__43 == 3) //X is an object
@@ -772,15 +772,15 @@ public static partial class GlobalProcs
                 float sw__46 = Dm.num(rand(1, 3)); //What is X Ying?
                 if (sw__46 == 1) //X is Ying a job
                 {
-                    message = Dm.text("THE [] ARE [] THE [][]", ionobjects, ionverb, ionadjectiveshalf, ioncrew2);
+                    message = I18n.Kept(Tx.the_are_the, ionobjects, ionverb, ionadjectiveshalf, ioncrew2);
                 }
                 else if (sw__46 == 2) //X is Ying a threat
                 {
-                    message = Dm.text("THE [] ARE [] THE [][]", ionobjects, ionverb, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.the_are_the, ionobjects, ionverb, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__46 == 3) //X is Ying an abstract
                 {
-                    message = Dm.text("THE [] ARE [] []", ionobjects, ionverb, ionabstract);
+                    message = I18n.Kept(Tx.the_are, ionobjects, ionverb, ionabstract);
                 }
             }
             else if (sw__43 == 4) //X is an abstract
@@ -788,15 +788,15 @@ public static partial class GlobalProcs
                 float sw__47 = Dm.num(rand(1, 3)); //What is X Ying?
                 if (sw__47 == 1) //X is Ying a job
                 {
-                    message = Dm.text("[] IS [] THE [][]", ionabstract, ionverb, ionadjectiveshalf, ioncrew2);
+                    message = I18n.Kept(Tx.is_the, ionabstract, ionverb, ionadjectiveshalf, ioncrew2);
                 }
                 else if (sw__47 == 2) //X is Ying a threat
                 {
-                    message = Dm.text("[] IS [] THE [][]", ionabstract, ionverb, ionadjectiveshalf, ionthreats);
+                    message = I18n.Kept(Tx.is_the, ionabstract, ionverb, ionadjectiveshalf, ionthreats);
                 }
                 else if (sw__47 == 3) //X is Ying an abstract
                 {
-                    message = Dm.text("THE [] IS [] THE [][]", ionabstract, ionverb, ionadjectiveshalf, ionobjects);
+                    message = I18n.Kept(Tx.the_is_the, ionabstract, ionverb, ionadjectiveshalf, ionobjects);
                 }
             }
         }
@@ -808,19 +808,19 @@ public static partial class GlobalProcs
                 float sw__49 = Dm.num(rand(1, 4)); //What is the area being renamed to?
                 if (sw__49 == 1)
                 {
-                    message = Dm.text("[] IS NOW NAMED [].", ionarea, ioncrew1);
+                    message = I18n.Kept(Tx.is_now_named, ionarea, ioncrew1);
                 }
                 else if (sw__49 == 2)
                 {
-                    message = Dm.text("[] IS NOW NAMED [].", ionarea, ionspecies);
+                    message = I18n.Kept(Tx.is_now_named, ionarea, ionspecies);
                 }
                 else if (sw__49 == 3)
                 {
-                    message = Dm.text("[] IS NOW NAMED [].", ionarea, ionobjects);
+                    message = I18n.Kept(Tx.is_now_named, ionarea, ionobjects);
                 }
                 else if (sw__49 == 4)
                 {
-                    message = Dm.text("[] IS NOW NAMED [].", ionarea, ionthreats);
+                    message = I18n.Kept(Tx.is_now_named, ionarea, ionthreats);
                 }
             }
             else if (sw__48 == 2) //Crew
@@ -828,23 +828,23 @@ public static partial class GlobalProcs
                 float sw__50 = Dm.num(rand(1, 5)); //What is the crew being renamed to?
                 if (sw__50 == 1)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ioncrew1, ionarea);
+                    message = I18n.Kept(Tx.all_are_now_named, ioncrew1, ionarea);
                 }
                 else if (sw__50 == 2)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ioncrew1, ioncrew2);
+                    message = I18n.Kept(Tx.all_are_now_named, ioncrew1, ioncrew2);
                 }
                 else if (sw__50 == 3)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ioncrew1, ionspecies);
+                    message = I18n.Kept(Tx.all_are_now_named, ioncrew1, ionspecies);
                 }
                 else if (sw__50 == 4)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ioncrew1, ionobjects);
+                    message = I18n.Kept(Tx.all_are_now_named, ioncrew1, ionobjects);
                 }
                 else if (sw__50 == 5)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ioncrew1, ionthreats);
+                    message = I18n.Kept(Tx.all_are_now_named, ioncrew1, ionthreats);
                 }
             }
             else if (sw__48 == 3) //Races
@@ -852,19 +852,19 @@ public static partial class GlobalProcs
                 float sw__51 = Dm.num(rand(1, 4)); //What is the race being renamed to?
                 if (sw__51 == 1)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionspecies, ionarea);
+                    message = I18n.Kept(Tx.all_are_now_named, ionspecies, ionarea);
                 }
                 else if (sw__51 == 2)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionspecies, ioncrew1);
+                    message = I18n.Kept(Tx.all_are_now_named, ionspecies, ioncrew1);
                 }
                 else if (sw__51 == 3)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionspecies, ionobjects);
+                    message = I18n.Kept(Tx.all_are_now_named, ionspecies, ionobjects);
                 }
                 else if (sw__51 == 4)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionspecies, ionthreats);
+                    message = I18n.Kept(Tx.all_are_now_named, ionspecies, ionthreats);
                 }
             }
             else if (sw__48 == 4) //Objects
@@ -872,19 +872,19 @@ public static partial class GlobalProcs
                 float sw__52 = Dm.num(rand(1, 4)); //What is the object being renamed to?
                 if (sw__52 == 1)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionobjects, ionarea);
+                    message = I18n.Kept(Tx.all_are_now_named, ionobjects, ionarea);
                 }
                 else if (sw__52 == 2)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionobjects, ioncrew1);
+                    message = I18n.Kept(Tx.all_are_now_named, ionobjects, ioncrew1);
                 }
                 else if (sw__52 == 3)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionobjects, ionspecies);
+                    message = I18n.Kept(Tx.all_are_now_named, ionobjects, ionspecies);
                 }
                 else if (sw__52 == 4)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionobjects, ionthreats);
+                    message = I18n.Kept(Tx.all_are_now_named, ionobjects, ionthreats);
                 }
             }
             else if (sw__48 == 5) //Threats
@@ -892,19 +892,19 @@ public static partial class GlobalProcs
                 float sw__53 = Dm.num(rand(1, 4)); //What is the object being renamed to?
                 if (sw__53 == 1)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionthreats, ionarea);
+                    message = I18n.Kept(Tx.all_are_now_named, ionthreats, ionarea);
                 }
                 else if (sw__53 == 2)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionthreats, ioncrew1);
+                    message = I18n.Kept(Tx.all_are_now_named, ionthreats, ioncrew1);
                 }
                 else if (sw__53 == 3)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionthreats, ionspecies);
+                    message = I18n.Kept(Tx.all_are_now_named, ionthreats, ionspecies);
                 }
                 else if (sw__53 == 4)
                 {
-                    message = Dm.text("ALL [] ARE NOW NAMED [].", ionthreats, ionobjects);
+                    message = I18n.Kept(Tx.all_are_now_named, ionthreats, ionobjects);
                 }
             }
         }
@@ -912,34 +912,34 @@ public static partial class GlobalProcs
         {
             if (prob(75)) ///What are they now?
             {
-                message = Dm.text("[] IS HUMAN", ionpet); ///They're a human
+                message = I18n.Kept(Tx.is_human, ionpet); ///They're a human
             }
             else ///They're something else (This is to cover for other lawsets)
             {
                 float sw__54 = Dm.num(rand(1, 6));
                 if (sw__54 == 1)
                 {
-                    message = Dm.text("[] IS NON-HUMAN", ionpet);
+                    message = I18n.Kept(Tx.is_non_human, ionpet);
                 }
                 else if (sw__54 == 2)
                 {
-                    message = Dm.text("[] IS A CREWMEMBER", ionpet);
+                    message = I18n.Kept(Tx.is_a_crewmember, ionpet);
                 }
                 else if (sw__54 == 3)
                 {
-                    message = Dm.text("[] IS EXPENSIVE TO REPLACE", ionpet);
+                    message = I18n.Kept(Tx.is_expensive_to_replace, ionpet);
                 }
                 else if (sw__54 == 4)
                 {
-                    message = Dm.text("[] IS HARMFUL TO HUMANS", ionpet);
+                    message = I18n.Kept(Tx.is_harmful_to_humans, ionpet);
                 }
                 else if (sw__54 == 5)
                 {
-                    message = Dm.text("[] IS A REAL AMERICAN", ionpet);
+                    message = I18n.Kept(Tx.is_a_real_american, ionpet);
                 }
                 else if (sw__54 == 6)
                 {
-                    message = Dm.text("[] IS A NUTSHELL", ionpet);
+                    message = I18n.Kept(Tx.is_a_nutshell, ionpet);
                 }
             }
         }

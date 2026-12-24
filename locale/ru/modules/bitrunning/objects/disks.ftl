@@ -12,3 +12,5 @@ select-an-ability = Выберите способность
 bitrunning-program = Программа битраннинга
 # BandaStation: code/modules/bitrunning/objects/disks.dm
 selected = выбрано
+# machine draft
+a-disk-containing-source-code-it-can = Диск с исходным кодом. С его помощью можно заранее загружать предметы в виртуальный домен.

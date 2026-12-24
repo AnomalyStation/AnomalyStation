@@ -48,7 +48,8 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
     public override async DmTask<object> ui_data(mob user = null)
     {
         DmList data = Dm.list();
-        data["location"] = SSshuttle.supply.getStatusText();
+        var supply = SSshuttle.supply; // none on a map without the cargo shuttle, as in the cargo console
+        data["location"] = supply != null ? supply.getStatusText() : "Missing";
         data["department"] = "Cargo";
 
         datum_bank_account buyer = SSeconomy.get_dep_account(cargo_account);
@@ -109,9 +110,9 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
         data["supplies"] = supplies;
 
         //Data regarding the User's capability to buy things.
-        data["away"] = Dm.eq(SSshuttle.supply.getDockedId(), docking_away) ? TRUE : FALSE;
+        data["away"] = Dm.eq(supply?.getDockedId(), docking_away) ? TRUE : FALSE;
         data["self_paid"] = self_paid;
-        data["docked"] = Dm.eq(SSshuttle.supply.mode, SHUTTLE_IDLE) ? TRUE : FALSE;
+        data["docked"] = supply != null && Dm.eq(supply.mode, SHUTTLE_IDLE) ? TRUE : FALSE;
         data["loan"] = SSshuttle.shuttle_loan != null ? TRUE : FALSE;
         data["loan_dispatched"] = SSshuttle.shuttle_loan != null && Dm.truthy(SSshuttle.shuttle_loan.dispatched) ? TRUE : FALSE;
         data["can_send"] = FALSE; //There is no situation where I want the app to be able to send the shuttle AWAY from the station, but conversely is fine.
@@ -317,7 +318,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                     return null;
                 }
 
-                if (Dm.eq(SSshuttle.supply.get_order_count(pack), OVER_ORDER_LIMIT))
+                if (Dm.eq(SSshuttle.supply?.get_order_count(pack), OVER_ORDER_LIMIT))
                 {
                     playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
                     await computer.say(I18n.T(Tx.error_no_more_then_of_any_pack, CARGO_MAX_ORDER));

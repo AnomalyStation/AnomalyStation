@@ -70,3 +70,7 @@ server-not-found-click-button-to-scan = Сервер не найден, нажм
 connect-to-server = Подключиться к серверу
 # machine draft
 delete = Удалить
+# machine draft
+e-or-crit-cal-ss-stem-fai = ОШ%*#БКА: КРИТ#%^ИЧЕСКИЙ Сб&@ОЙ СИСТ++~|ЕМЫ...
+# machine draft
+en-bling-u-e-reb-00t-prot = ВК*люЧА u&*Ю ПРОТ0к0Л ПЕРЕЗАГР-00ЗКИ/.\;L...

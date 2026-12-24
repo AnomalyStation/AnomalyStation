@@ -73,16 +73,16 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
     public override async DmTask<object> ui_data(mob user = null)
     {
         DmList data = Dm.list();
-        var supply = SSshuttle.supply;
+        var supply = SSshuttle.supply; // none on a map without the cargo shuttle, where tg's console runtimes and shows nothing
         data["department"] = "Cargo"; // Hardcoded here, for customization in budgetordering.dm AKA NT IRN
-        data["location"] = supply.getStatusText();
+        data["location"] = supply != null ? supply.getStatusText() : "Missing";
         datum_bank_account bank = SSeconomy.get_dep_account(cargo_account);
         if (bank != null)
             data["points"] = bank.account_balance;
         data["grocery"] = SSshuttle.chef_groceries.len;
-        data["away"] = Dm.eq(supply.getDockedId(), docking_away) ? TRUE : FALSE;
+        data["away"] = Dm.eq(supply?.getDockedId(), docking_away) ? TRUE : FALSE;
         data["self_paid"] = self_paid;
-        data["docked"] = Dm.eq(supply.mode, SHUTTLE_IDLE) ? TRUE : FALSE;
+        data["docked"] = supply != null && Dm.eq(supply.mode, SHUTTLE_IDLE) ? TRUE : FALSE;
         data["loan"] = SSshuttle.shuttle_loan != null ? TRUE : FALSE;
         data["loan_dispatched"] = SSshuttle.shuttle_loan != null && Dm.truthy(SSshuttle.shuttle_loan.dispatched) ? TRUE : FALSE;
         data["can_send"] = can_send;
@@ -335,7 +335,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
             return null;
         }
 
-        object similar_count = SSshuttle.supply.get_order_count(pack);
+        object similar_count = SSshuttle.supply?.get_order_count(pack);
         if (Dm.eq(similar_count, OVER_ORDER_LIMIT))
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);

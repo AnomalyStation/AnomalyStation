@@ -1,0 +1,17 @@
+help = Help!
+help-2 = Help { $a1 }{ $a2 }
+is = { $a1 } is { $a2 }!
+has = { $a1 } has { $a2 }!
+in = { $a1 } in { $a2 }{ $a3 }
+wheres = Where's { $a1 }?
+set-to-arrest = Set { $a1 } to arrest!
+call-the-shuttle = Call the shuttle!
+ai-call-the-shuttle = Ai, call the shuttle!
+someone-call-the-shuttle = Someone call the shuttle!
+recall-the-shuttle = Recall the shuttle!
+ai-rogue = AI rogue!!
+ai-is-dead = AI is dead!!
+borgs-rogue = Borgs rogue!
+text = { $a1 }{ $a2 }!
+text-2 = { $a1 }!!
+im-infected = I'm infected, { $a1 }!

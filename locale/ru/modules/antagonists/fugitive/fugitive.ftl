@@ -42,3 +42,9 @@ i-worked-on-them-i-made-them = Я над ними работал, я их СОЗ
 you-are-not-an-antagonist-in-that = Вы не антагонист в том смысле, что не можете убивать кого вздумается, но вы можете делать что угодно, чтобы не быть пойманным.
 # machine draft
 fugitive-took-refuge-on = <B>{ $a1 }</B> беглец укрылся на станции { $a2 }!
+# machine draft
+fugitives-took-refuge-on = <B>{ $a1 }</B> { $a1 ->
+        [one] беглец укрылся
+        [few] беглеца укрылись
+       *[many] беглецов укрылись
+    } на станции { $a2 }!

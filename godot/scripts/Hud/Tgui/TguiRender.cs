@@ -1148,9 +1148,14 @@ public static class TguiRender
         Control content = Container(node.Children, env, false);
         content.ClipContents = true;
         content.CustomMinimumSize = new Vector2(side, 0);
-        // tgui-core's content: one line cut with an ellipsis (overflow hidden), the whole name in the tooltip; a label's full width no longer widens the card
+        // tgui-core's content: one line cut with an ellipsis (overflow hidden), the whole name in the tooltip; a label's full width no longer widens the card.
+        // The words of other languages are longer than the English it was made for: they have a second line, and a smaller font, before the cut.
+        if (Loc.Current != null)
+            button.CustomMinimumSize += new Vector2(0, MathF.Round(FontSize * 1.4f));
         foreach (Label name in Labels(content))
         {
+            if (Loc.Current != null)
+                name.Ready += () => FitName(name, side);
             name.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
             name.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         }
@@ -1867,6 +1872,15 @@ public static class TguiRender
         if (Total() > width)
             foreach (Label l in labels)
                 l.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+    }
+
+    // A card's name in two lines, then smaller, then cut, as the names of actions are (LiveHud.NameLines).
+    private static void FitName(Label label, float width)
+    {
+        Font font = label.GetThemeFont("font");
+        (string[] lines, int size) = LiveHud.NameLines(Loc.T(label.Text), width, 2, label.GetThemeFontSize("font_size"), (t, s) => font.GetStringSize(t, HorizontalAlignment.Left, -1, s).X);
+        label.Text = Loc.Settled(string.Join('\n', lines));
+        label.AddThemeFontSizeOverride("font_size", size);
     }
 
     private static void IgnoreMouse(Control c)

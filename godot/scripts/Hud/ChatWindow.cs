@@ -497,13 +497,16 @@ public sealed partial class ChatWindow : Control
     /// <summary>The place and size, screen pixels, of a window with no saved place or size, from the screen's size and the window's scale (the round's, <see cref="ChatPlace.RoundDefault"/>); null: <see cref="DefaultShare"/>'s.</summary>
     public Func<Vector2, float, Rect2> DefaultPlace { get; set; }
 
+    /// <summary>False: the lines of earlier sessions are neither loaded nor saved over (<c>--no-chat-history</c>). Set before <see cref="Bind"/>.</summary>
+    public bool KeepsHistory { get; init; } = true;
+
     /// <summary>Binds the log and the input.</summary>
     public void Bind(ChatLog log, ChatInputModel input)
     {
         _log = log;
         _input = input;
         // tg's loadChatFromStorage: the pages and lines of the last session
-        if (FileAccess.FileExists(SavedChatPath))
+        if (KeepsHistory && FileAccess.FileExists(SavedChatPath))
             _log.Load(FileAccess.GetFileAsString(SavedChatPath), Time.GetTicksMsec() / 1000.0);
         FollowTab();
     }
@@ -528,7 +531,7 @@ public sealed partial class ChatWindow : Control
     private void SaveChat()
     {
         double now = Time.GetTicksMsec() / 1000.0;
-        if (now < _savedAt + ChatLog.SaveInterval)
+        if (!KeepsHistory || now < _savedAt + ChatLog.SaveInterval)
             return;
         _savedAt = now;
         using FileAccess file = FileAccess.Open(SavedChatPath, FileAccess.ModeFlags.Write);
@@ -1026,7 +1029,7 @@ public sealed partial class ChatWindow : Control
         row.AddThemeConstantOverride("v_separation", 2);
         if (!page.IsMain)
             row.AddChild(SettingsButton("«", Tx.reorder_tab_to_the_left.Text, () => _log.MovePage(-1)));
-        var name = new LineEdit { Text = page.Name, SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(100, 0) };
+        var name = new LineEdit { Text = Loc.T(page.Name), SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(100, 0) };
         name.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
         name.FocusExited += () => Rename(name.Text);
         name.TextSubmitted += Rename;
@@ -1096,7 +1099,7 @@ public sealed partial class ChatWindow : Control
 
     private void Rename(string name)
     {
-        if (name != _log.Current.Name)
+        if (name != Loc.T(_log.Current.Name)) // the field shows a name the game gave as its tab does
             Changed(() => _log.RenamePage(name));
     }
 

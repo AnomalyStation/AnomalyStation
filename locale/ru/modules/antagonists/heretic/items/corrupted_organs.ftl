@@ -26,3 +26,5 @@ you-think-about-biting-someones-throat = Вы думаете о том, чтоб
 your-stomach-growls-and-you-feel-a = Ваш желудок урчит, и вы чувствуете металлический привкус во рту.
 # machine draft
 pronoun-their-abdomen-is-distended-and-w = %PRONOUN_Their живот раздут... и шевелится.
+# machine draft
+the-inside-of-pronoun-their-mouth-is = Изнутри рот %PRONOUN_their полон звёзд.

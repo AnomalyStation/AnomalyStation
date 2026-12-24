@@ -8,3 +8,5 @@ shimmering-golden-glow = мерцающее золотое сияние
 mottled-black-glow = пятнистое чёрное свечение
 # machine draft
 the-is-covered-by-a-and-then = { CAPITALIZE(CASE($a1, "nom")) } покрывается { CASE($a2, "ins") }, а затем превращается в { CASE($a3, "acc") }!
+# machine draft
+text = { WORD($a1) } { WORD($a2) }{ WORD($a3) }

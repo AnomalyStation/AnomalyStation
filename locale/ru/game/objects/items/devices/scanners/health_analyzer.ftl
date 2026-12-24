@@ -112,7 +112,7 @@ organ-status-organ-status = <span class='info ml-1'>Состояние орга�
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 dmg = <td style='width:4em;'><font color='#ff0000'><b>Урон</b></font></td>
 # machine draft
-missing = <tr><td><font color='#cc3333'>{ $a1 }:</font></td>{ $a2 }<td><font color='#cc3333'>Отсутствует</font></td></tr>
+missing = <tr><td><font color='#cc3333'>{ WORD($a1) }:</font></td>{ $a2 }<td><font color='#cc3333'>Отсутствует</font></td></tr>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 genetic-stability = <span class='info ml-1'>Генетическая стабильность: { $a1 }%.</span><br>
 # machine draft

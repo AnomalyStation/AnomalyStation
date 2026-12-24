@@ -3,7 +3,7 @@ it-is = Содержит { CASE($a1, "acc") }.
 # machine draft
 you-find-this-meal = По-вашему, это { WORD($a1) } пища.
 # BandaStation: code/datums/components/food/edible.dm
-you-find-this-meal-edible = Это пища выглядит съедобно.
+you-find-this-meal-edible = Эта пища выглядит съедобной.
 # BandaStation: code/datums/components/food/edible.dm
 you-may-die-from-eating-this-meal = Вы можете умереть, употребив эту пищу.
 # BandaStation: code/datums/components/food/edible.dm

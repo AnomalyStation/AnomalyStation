@@ -54,12 +54,12 @@ for = { $a1 }: { $a2 } ({ WORD($a3) })
     .pre = { CASE($a1, "pre") }: { $a2 } ({ WORD($a3) })
     .gender = { GENDER($a1) }
 # machine draft
-for-adventurers = { CASE($a1, "nom") } для искателей приключений
-    .gen = { CASE($a1, "gen") } для искателей приключений
-    .dat = { CASE($a1, "dat") } для искателей приключений
-    .acc = { CASE($a1, "acc") } для искателей приключений
-    .ins = { CASE($a1, "ins") } для искателей приключений
-    .pre = { CASE($a1, "pre") } для искателей приключений
+for-adventurers = { CASE($a1, "nom") } для любителей приключений ({ WORD($a2) })
+    .gen = { CASE($a1, "gen") } для любителей приключений ({ WORD($a2) })
+    .dat = { CASE($a1, "dat") } для любителей приключений ({ WORD($a2) })
+    .acc = { CASE($a1, "acc") } для любителей приключений ({ WORD($a2) })
+    .ins = { CASE($a1, "ins") } для любителей приключений ({ WORD($a2) })
+    .pre = { CASE($a1, "pre") } для любителей приключений ({ WORD($a2) })
     .gender = { GENDER($a1) }
 # machine draft
 for-the-truth-about-the-arcade-centcom = { CASE($a1, "nom") } с правдой об игровом автомате, которую Центком не желает слышать
@@ -70,12 +70,12 @@ for-the-truth-about-the-arcade-centcom = { CASE($a1, "nom") } с правдой 
     .pre = { CASE($a1, "pre") } с правдой об игровом автомате, которую Центком не желает слышать
     .gender = { GENDER($a1) }
 # machine draft
-for-those-feeling-working-at-nanotrasen = { CASE($a1, "nom") } для тех, у кого особые чувства к работе в Нанотрейзен
-    .gen = { CASE($a1, "gen") } для тех, у кого особые чувства к работе в Нанотрейзен
-    .dat = { CASE($a1, "dat") } для тех, у кого особые чувства к работе в Нанотрейзен
-    .acc = { CASE($a1, "acc") } для тех, у кого особые чувства к работе в Нанотрейзен
-    .ins = { CASE($a1, "ins") } для тех, у кого особые чувства к работе в Нанотрейзен
-    .pre = { CASE($a1, "pre") } для тех, у кого особые чувства к работе в Нанотрейзен
+for-those-feeling-working-at-nanotrasen = { CASE($a1, "nom") } для тех, кто от работы в Нанотрейзен чувствует себя так: { WORD($a2) }
+    .gen = { CASE($a1, "gen") } для тех, кто от работы в Нанотрейзен чувствует себя так: { WORD($a2) }
+    .dat = { CASE($a1, "dat") } для тех, кто от работы в Нанотрейзен чувствует себя так: { WORD($a2) }
+    .acc = { CASE($a1, "acc") } для тех, кто от работы в Нанотрейзен чувствует себя так: { WORD($a2) }
+    .ins = { CASE($a1, "ins") } для тех, кто от работы в Нанотрейзен чувствует себя так: { WORD($a2) }
+    .pre = { CASE($a1, "pre") } для тех, кто от работы в Нанотрейзен чувствует себя так: { WORD($a2) }
     .gender = { GENDER($a1) }
 # machine draft
 with-incredibly-important-artifact-deliv = { CASE($a1, "nom") } с НЕВЕРОЯТНО ВАЖНЫМ АРТЕФАКТОМ - ДОСТАВИТЬ В НАУЧНЫЙ ОТДЕЛ. ОБРАЩАТЬСЯ ОСТОРОЖНО.
@@ -119,3 +119,15 @@ important = { GENDER($a1) ->
        *[other] важном
     } { CASE($a1, "pre") }
     .gender = { GENDER($a1) }
+# machine draft
+this-model-is-highly-advanced-and-capabl = {" "}Эта модель очень продвинута и умеет сжимать предметы, так что вместимость письма сравнима со стандартным рюкзаком.
+# machine draft
+this-model-is-the-most-advanced-and = {" "}Это самая продвинутая модель, способная на безумное блюспейс-сжатие, так что вместимость письма сравнима с блюспейс-рюкзаком.
+# machine draft
+dead-envelope = мёртвый конверт
+    .gen = мёртвого конверта
+    .dat = мёртвому конверту
+    .acc = мёртвый конверт
+    .ins = мёртвым конвертом
+    .pre = мёртвом конверте
+    .gender = male

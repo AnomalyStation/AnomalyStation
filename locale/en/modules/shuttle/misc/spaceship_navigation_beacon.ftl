@@ -12,3 +12,7 @@ a-device-that-constantly-transmits-its-p = A device that constantly transmits it
 text = { $a1 } { $a2 }-{ $a3 }
 edit-beacon-name = Edit beacon name
 lock-unlock-beacon = Lock/Unlock beacon
+text-2 = { $a1 } { $a2 }
+sector-grid-coordinates-east-north = { $a1 }, Sector { $a2 }, { $a3 }, Grid Coordinates, { $a4 } East, { $a5 } North.
+beacon-locked = Beacon Locked
+beacon-operational = Beacon Operational

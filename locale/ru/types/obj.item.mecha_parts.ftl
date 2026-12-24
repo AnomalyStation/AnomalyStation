@@ -1088,3 +1088,5 @@ obj-item-mecha_parts-part-savannah_ivanov_right_arm--desc = Правая рук�
 obj-item-mecha_parts-part-savannah_ivanov_right_leg--desc = Правая нога «Саванна-Иванов». При производстве их рассчитывали на перевозку более двух пассажиров, так что прыжки добавили, чтобы потенциал не пропадал.
 # machine draft
 obj-item-mecha_parts-part-savannah_ivanov_torso--desc = Торс «Саванна-Иванов». В нём не хватает огромного куска пространства...
+# machine draft
+obj-item-mecha_parts-mecha_equipment-weapon-energy-thermal--desc = Особый прототип тяжёлого теплового орудия для экзокостюмов. Этот экземпляр заряжен отладочными зарядами.

@@ -42,3 +42,5 @@ balloon-extraction-pack = Пакет эвакуационных шаров
 what-would-you-like-to-name-the = Как вы хотите назвать маяк?
 # machine draft
 fulton-beacon = Маяк Фултона
+# machine draft
+text = { WORD($a1) } ({ WORD($a2) }) ({ WORD($a3) })

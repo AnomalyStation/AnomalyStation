@@ -55,3 +55,5 @@ power-fist = силовая перчатка
     .ins = силовой перчаткой
     .pre = силовой перчатке
     .gender = female
+# machine draft
+a-metal-gauntlet-with-a-piston-powered = Металлическая перчатка с поршневым тараном сверху — чтобы удар вышел с дополнительным «ух».

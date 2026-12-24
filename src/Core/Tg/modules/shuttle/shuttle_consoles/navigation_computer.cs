@@ -594,7 +594,7 @@ public partial class datum_action_innate_camera_jump_shuttle_docker : datum_acti
             if (Dm.truthy(console.z_lock.len) && !Dm.@in(S.z, console.z_lock))
                 continue;
             if (Dm.truthy(console.jump_to_ports[S.shuttle_id]))
-                L[Dm.text("([])[]", L.len, S.name)] = S;
+                L[I18n.Kept(Tx.text, L.len, text_of_pieces("", S.name))] = S;
         }
 
         foreach (object V in Dm.each(SSshuttle.beacon_list))
@@ -608,9 +608,9 @@ public partial class datum_action_innate_camera_jump_shuttle_docker : datum_acti
             if (!Dm.truthy(nav_beacon.z) || Dm.truthy(SSmapping.level_has_any_trait(nav_beacon.z, console.locked_traits)))
                 break;
             if (!Dm.truthy(nav_beacon.locked))
-                L[Dm.text("([]) [] located: [] [] []", L.len, nav_beacon.name, nav_beacon.x, nav_beacon.y, nav_beacon.z)] = nav_beacon;
+                L[I18n.Kept(Tx.located, L.len, nav_beacon.name, nav_beacon.x, nav_beacon.y, nav_beacon.z)] = nav_beacon;
             else
-                L[Dm.text("([]) [] locked", L.len, nav_beacon.name)] = null;
+                L[I18n.Kept(Tx.locked, L.len, nav_beacon.name)] = null;
         }
 
         playsound(console, "sound/machines/terminal/terminal_prompt.ogg", 25, FALSE);

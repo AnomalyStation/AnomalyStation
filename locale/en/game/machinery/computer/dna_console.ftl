@@ -28,3 +28,4 @@ you-eject-from = You eject { $a1 } from { $a2 }.
 activator = { $a1 } activator
 mutator = { $a1 } mutator
 advanced-injector = Advanced { $a1 } injector
+slot = Slot { $a1 }:{ $a2 }

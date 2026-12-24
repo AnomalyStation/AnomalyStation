@@ -1,11 +1,11 @@
 # BandaStation: code/datums/mood_events/death.dm
-dead-mob-just-exploded-in-front-of = %DEAD_MOB% просто взорвался напротив меня!!
+dead-mob-just-exploded-in-front-of = { CAPITALIZE(CASE($a1, "nom")) } просто взорвался напротив меня!!
 # BandaStation: code/datums/mood_events/death.dm
-dead-mob-was-just-vaporized-in-front = %DEAD_MOB% просто испарился у меня на глазах!!
+dead-mob-was-just-vaporized-in-front = { CAPITALIZE(CASE($a1, "nom")) } просто испарился у меня на глазах!!
 # BandaStation: code/datums/mood_events/death.dm
-i-just-saw-dead-mob-die-how = Я видел, как %DEAD_MOB% умер. Как ужасно...
+i-just-saw-dead-mob-die-how = Я видел, как { CASE($a1, "nom") } умер. Как ужасно...
 # machine draft
-the = { $a1 }
+the = { WORD($a1) }
 # BandaStation: code/datums/mood_events/death.dm
 someone = кто-то
 # BandaStation: code/datums/mood_events/death.dm
@@ -18,27 +18,27 @@ is-dead-long-live-the-revolution = { CAPITALIZE(CASE($a1, "nom")) } мёртв{ 
         [plural] ы
     }! Да здравствует революция!
 # machine draft
-the-2 = { $a1 }
+the-2 = { WORD($a1) }
 # BandaStation: code/datums/mood_events/death.dm
 another-head-of-staff = Ещё один глава отдела
 # BandaStation: code/datums/mood_events/death.dm
-oh-dead-mob-exploded-now-i-have = Оу, %DEAD_MOB% взорвался. Что ж, пора за шваброй.
+oh-dead-mob-exploded-now-i-have = Оу, { CASE($a1, "nom") } взорвался. Что ж, пора за шваброй.
 # BandaStation: code/datums/mood_events/death.dm
-oh-dead-mob-was-vaporized-now-i = Оу, %DEAD_MOB% испарился. Придётся искать совок.
+oh-dead-mob-was-vaporized-now-i = Оу, { CASE($a1, "nom") } испарился. Придётся искать совок.
 # BandaStation: code/datums/mood_events/death.dm
-oh-dead-mob-died-shame-i-guess = Оу, %DEAD_MOB% умер. Досадно, наверное.
+oh-dead-mob-died-shame-i-guess = Оу, { CASE($a1, "nom") } умер. Досадно, наверное.
 # machine draft
-dead-mob-hasss-been-torn-asssunder-glory = %DEAD_MOB% был разорван на чассстии, слава Некрополюссу!
+dead-mob-hasss-been-torn-asssunder-glory = { CAPITALIZE(CASE($a1, "nom")) } был разорван на чассстии, слава Некрополюссу!
 # machine draft
-oh-dead-mob-wasss-vaporized = О, %DEAD_MOB% был испаррррён.
+oh-dead-mob-wasss-vaporized = О, { CASE($a1, "nom") } был испаррррён.
 # machine draft
-oh-dead-mob-died-ssshame-i-guesss = О, %DEAD_MOB% умер. Жаль, наверное.
+oh-dead-mob-died-ssshame-i-guesss = О, { CASE($a1, "nom") } умер. Жаль, наверное.
 # BandaStation: code/datums/mood_events/death.dm
-dead-mob-just-exploded = %DEAD_MOB% просто взорвался!!
+dead-mob-just-exploded = { CAPITALIZE(CASE($a1, "nom")) } просто взорвался!!
 # BandaStation: code/datums/mood_events/death.dm
-dead-mob-just-vaporized = %DEAD_MOB% просто испарился!!
+dead-mob-just-vaporized = { CAPITALIZE(CASE($a1, "nom")) } просто испарился!!
 # BandaStation: code/datums/mood_events/death.dm
-dead-mob-just-died = %DEAD_MOB% просто умер!!
+dead-mob-just-died = { CAPITALIZE(CASE($a1, "nom")) } просто умер!!
 # BandaStation: code/datums/mood_events/death.dm
 fine-day-whenever-those-slugs-get-squish = Прекрасный день, когда давят этих червей.
 # BandaStation: code/datums/mood_events/death.dm
@@ -52,8 +52,10 @@ seeing-the-xenomorph-queen-blown-to-bits = Вид королевы ксеном�
 # BandaStation: code/datums/mood_events/death.dm
 theres-something-inside-of-me-churning-a = Что-то внутри меня всколыхнулось после того, как я увидел смерть того ксеноморфа.
 # BandaStation: code/datums/mood_events/death.dm
-i-saw-dead-mob-explode = Я увидел, как %DEAD_MOB% взорвался.
+i-saw-dead-mob-explode = Я увидел, как { CASE($a1, "nom") } взорвался.
 # BandaStation: code/datums/mood_events/death.dm
-i-saw-dead-mob-get-vaporized = Я увидел, как %DEAD_MOB% испарился.
+i-saw-dead-mob-get-vaporized = Я увидел, как { CASE($a1, "nom") } испарился.
 # BandaStation: code/datums/mood_events/death.dm
-i-saw-dead-mob-die = Я увидел, как %DEAD_MOB% умер.
+i-saw-dead-mob-die = Я увидел, как { CASE($a1, "nom") } умер.
+# machine draft
+text = { WORD($a1) }

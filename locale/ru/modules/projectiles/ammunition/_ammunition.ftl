@@ -29,3 +29,5 @@ impact = { $a1 } { $a1 ->
     }
 # machine draft
 this-one-is-spent = {" "}Выстрел уже произведён.
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

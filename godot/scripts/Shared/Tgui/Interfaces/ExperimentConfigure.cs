@@ -173,7 +173,7 @@ public static class ExperimentConfigure
         IReadOnlyList<UiValue> techwebs = data.Arr("techwebs");
 
         // tg: ExperimentConfigure.tsx:230  data.experiments.sort((a, b) => a.name.localeCompare(b.name))
-        List<UiValue> experiments = data.Arr("experiments").OrderBy(e => e.Str("name"), StringComparer.CurrentCultureIgnoreCase).ToList();
+        List<UiValue> experiments = data.Arr("experiments").OrderBy(e => e.Str("name"), Loc.OrderOr(StringComparer.CurrentCultureIgnoreCase)).ToList();
 
         // Group servers together by web
         var webs = new List<(string WebId, List<UiValue> Techwebs)>();

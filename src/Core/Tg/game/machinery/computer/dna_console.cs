@@ -1376,7 +1376,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             // Set the new information
             genetic_makeup_buffer[buffer_index] = Dm.list(
-                Dm.kv("label", Dm.text("Slot []:[]", buffer_index, scanner_occupant.real_name)),
+                Dm.kv("label", I18n.T(Tx.slot, buffer_index, scanner_occupant.real_name)),
                 Dm.kv("UI", scanner_occupant.dna.unique_identity),
                 Dm.kv("UE", scanner_occupant.dna.unique_enzymes),
                 Dm.kv("UF", scanner_occupant.dna.unique_features),

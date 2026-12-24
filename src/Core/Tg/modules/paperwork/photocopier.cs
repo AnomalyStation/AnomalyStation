@@ -729,7 +729,7 @@ public partial class obj_machinery_photocopier : obj_machinery
             Dm.append(ref printinfo, infoline);
 
         printblank.name = I18n.Kept(Tx.paper, printname);
-        printblank.add_raw_text(printinfo, color: copy_colour);
+        printblank.add_raw_text(text_of_pieces("", printinfo), color: copy_colour);
         printblank.update_appearance();
         use_toner(PAPER_TONER_USE);
         return printblank;

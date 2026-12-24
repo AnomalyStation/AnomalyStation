@@ -10,3 +10,5 @@ create-adminhelp = Создать Adminhelp
 admin-help = Помощь админа
 # machine draft
 submit = Отправить
+# machine draft
+input-to-proceed = Введите «{ $a1 }», чтобы продолжить.

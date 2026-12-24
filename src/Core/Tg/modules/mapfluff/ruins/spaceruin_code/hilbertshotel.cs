@@ -295,7 +295,8 @@ public partial class obj_item_hilbertshotel : obj_item
             if (current is turf_closed_indestructible_hoteldoor door)
             {
                 door.parentSphere = this;
-                door.desc = Dm.text("The door to this hotel room. The placard reads 'Room []'. Strangely, this door doesn't even seem openable. The doorknob, however, seems to buzz with unusual energy...<br/>[]", currentRoomnumber, span_info(I18n.T(Tx.alt_click_to_look_through_the_peephole)));
+                door.desc = I18n.Kept(Tx.text, I18n.Kept(Tx.the_door_to_this_hotel_room_the, currentRoomnumber),
+                    I18n.T(Tx.alt_click_to_look_through_the_peephole)); // span_info, inside the text
             }
             else if (current is turf_open_space_bluespace BSturf)
                 BSturf.parentSphere = this;

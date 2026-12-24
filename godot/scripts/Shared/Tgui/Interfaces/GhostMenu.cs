@@ -98,7 +98,7 @@ public static class GhostMenu
         IReadOnlyList<UiValue> notifications = c.Data.Arr("notification_data");
         if (notifications.Count == 0)
             return new UiNode(UiKind.Box) { Text = Tx.no_notifications.Text };
-        var ignores = notifications.OrderBy(n => n.Str("desc").ToLowerInvariant(), StringComparer.Ordinal).ToList();
+        var ignores = notifications.OrderBy(n => Loc.T(n.Str("desc")).ToLowerInvariant(), StringComparer.Ordinal).ToList();
         return new UiNode(UiKind.Section)
         {
             Key = "notifications",

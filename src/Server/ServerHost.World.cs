@@ -1503,8 +1503,8 @@ public sealed partial class ServerHost
     }
 
     // The record of a name or a short text in the protocol's form; null when it is too large to send.
-    internal static TextRecord NameRecord(I18n.Record made)
-        => ChatRouter.Wire(made, 1) is { } record && TextRecords.SizeOf(record) <= TextRecords.MaxNameRecordBytes ? record : null;
+    internal static TextRecord NameRecord(I18n.Record made, int most = TextRecords.MaxNameRecordBytes)
+        => ChatRouter.Wire(made, 1) is { } record && TextRecords.SizeOf(record) <= most ? record : null;
 
     // tg chat for sessions, queued as ServerText and sent after the tick (on Control, once the session is Joined). It only
     // records: a sink never changes the world (presentation-seam.md).

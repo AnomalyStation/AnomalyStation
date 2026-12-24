@@ -120,3 +120,5 @@ slime-processor = переработчик слаймов
 select-an-item = Выберите предмет
 # machine draft
 choose-a-new-brand = Выберите новую марку
+# machine draft
+n3000 = { WORD($a1) } 3000

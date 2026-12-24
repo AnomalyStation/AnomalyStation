@@ -254,12 +254,12 @@ public static class PersonalCrafting
                     ? DEFAULT_CAT_COOKING
                     : DEFAULT_CAT_CRAFTING);
 
-        List<string> Distinct(Func<UiValue, string> key) => allRecipes.Select(key).Where(v => !string.IsNullOrEmpty(v)).Distinct().OrderBy(v => v, StringComparer.Ordinal).ToList();
+        List<string> Distinct(Func<UiValue, string> key) => allRecipes.Select(key).Where(v => !string.IsNullOrEmpty(v)).Distinct().OrderBy(v => v, Loc.Order).ToList();
         // tg: :61-97
         List<string> allFoodCuisines = Distinct(r => r.Str("cuisine_category", null));
         List<string> allDishCategories = Distinct(r => r.Str("dish_category", null));
         List<string> allMealCategories = Distinct(r => r.Str("meal_category", null));
-        List<string> allFoodtypes = allRecipes.SelectMany(r => r.Arr("foodtypes").Select(f => f.AsStr())).Distinct().OrderBy(v => v, StringComparer.Ordinal).ToList();
+        List<string> allFoodtypes = allRecipes.SelectMany(r => r.Arr("foodtypes").Select(f => f.AsStr())).Distinct().OrderBy(v => v, Loc.Order).ToList();
 
         List<string> activeFoodCuisine = c.UseState<List<string>>("activeFoodCuisine", null);
         List<string> activeDishCategory = c.UseState<List<string>>("activeDishCategory", null);
@@ -328,7 +328,7 @@ public static class PersonalCrafting
         // tg: :190
         List<string> canMake = new() { Tx.can_make.Text };
         List<string> categories = canMake
-            .Concat(data.Arr("categories").Select(x => x.AsStr()).OrderBy(x => x, StringComparer.Ordinal))
+            .Concat(data.Arr("categories").Select(x => x.AsStr()).OrderBy(x => x, Loc.Order))
             .Where(i => i == "Weaponry" || !string.IsNullOrEmpty(i))
             .Where(categoryShown)
             .ToList();
@@ -346,7 +346,7 @@ public static class PersonalCrafting
         // tg: :178  sortBy(recipes, [(recipe) => [activeCategory === 'Can Make' ? 99 - reqs : Number(craftable), recipe.name.toLowerCase()]])
         recipes = recipes
             .OrderBy(recipe => activeCategory == Tx.can_make.Text ? 99 - Keys(recipe.Get("reqs")).Count() : Craftable(data, recipe.Str("ref")) ? 1 : 0)
-            .ThenBy(recipe => recipe.Str("name").ToLowerInvariant(), StringComparer.Ordinal)
+            .ThenBy(recipe => Loc.T(recipe.Str("name")).ToLowerInvariant(), StringComparer.Ordinal)
             .ToList();
         if (searchText.Length > 0)
             recipes = recipes.Where(searchName).ToList();

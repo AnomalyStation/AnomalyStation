@@ -124,7 +124,7 @@ public partial class datum_mood_event_seen_ugly_mutation : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T(Tx.something_is_seriously_wrong_with, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_guy));
+        description = I18n.Kept(Tx.something_is_seriously_wrong_with, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_guy));
     }
 }
 
@@ -136,7 +136,7 @@ public partial class datum_mood_event_seen_ugly_mutation_weak : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T(Tx.something_looks_wrong_about, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_guy));
+        description = I18n.Kept(Tx.something_looks_wrong_about, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_guy));
     }
 }
 
@@ -158,7 +158,7 @@ public partial class datum_mood_event_seen_pretty_mutation : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T(Tx.looks_pretty_good_must_be_a_new, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_person));
+        description = I18n.Kept(Tx.looks_pretty_good_must_be_a_new, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_person));
     }
 }
 
@@ -170,6 +170,6 @@ public partial class datum_mood_event_seen_pretty_mutation_weak : datum_mood_eve
     public override async DmTask add_effects(params object[] __extra)
     {
         mob mutant = Dm.arg<mob>(__extra, 0);
-        description = I18n.T(Tx.looks_alright_it_must_be_the_lighting, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_person));
+        description = I18n.Kept(Tx.looks_alright_it_must_be_the_lighting, Dm.truthy(mutant) ? mutant : I18n.T(Tx.that_person));
     }
 }

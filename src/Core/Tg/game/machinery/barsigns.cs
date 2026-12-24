@@ -349,7 +349,7 @@ public partial class datum_barsign : datum
     {
         await DmTask.CompletedTask;
         if (!Dm.truthy(desc))
-            desc = Dm.text("It displays \"[]\".", name);
+            desc = I18n.Kept(Tx.it_displays, name);
     }
 }
 
@@ -360,7 +360,7 @@ public partial class obj_item_wallframe_barsign : obj_item_wallframe
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        desc += Dm.text(" Can be registered with a set of [] to associate the sign with the area it occupies.", span_bold("station blueprints"));
+        desc = I18n.Kept(Tx.text_2, desc, I18n.T(Tx.can_be_registered_with_a_set_of));
         return dot;
     }
 

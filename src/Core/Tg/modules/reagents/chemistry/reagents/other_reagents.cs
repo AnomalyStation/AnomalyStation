@@ -2035,11 +2035,11 @@ public partial class datum_reagent_colorful_reagent_powder : datum_reagent_color
     public override async DmTask New(params object[] __extra)
     {
         if (Dm.eq(colorname, "none"))
-            description = "A rather mundane-looking powder. It doesn't look like it'd color much of anything...";
+            description = I18n.T(Tx.a_rather_mundane_looking_powder_it_doesn);
         else if (Dm.eq(colorname, "invisible"))
-            description = "An invisible powder. Unfortunately, since it's invisible, it doesn't look like it'd color much of anything...";
+            description = I18n.T(Tx.an_invisible_powder_unfortunately_since);
         else
-            description = Dm.text("\\An [] powder, used for coloring things [].", colorname, colorname);
+            description = I18n.Kept(Tx.powder_used_for_coloring_things, colorname, colorname);
         await base.New(__extra);
     }
 }

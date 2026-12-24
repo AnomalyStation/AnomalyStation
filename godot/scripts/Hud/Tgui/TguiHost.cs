@@ -419,7 +419,15 @@ public partial class TguiHost : Control
         if (frame.Env.Modal != null) // a tgui-core Modal: over the content (a MarginContainer stacks its children)
             frame.Content.AddChild(frame.Env.Modal);
         TakeTips(frame.Content);
-        _afterLayout.Add(() => { }); // the hover is refreshed even with no scrolled box
+        _afterLayout.Add(() => // also refreshes the hover, with no scrolled box too
+        {
+            if (Loc.Current == null || !IsInstanceValid(scroll) || !scroll.IsVisibleInTree())
+                return;
+            VScrollBar bar = scroll.GetVScrollBar();
+            float room = scroll.Size.X - (bar.Visible ? bar.GetCombinedMinimumSize().X : 0);
+            Vector2 screen = GetViewportRect().Size;
+            _windows.Widen(window, content.GetCombinedMinimumSize().X - room, screen.X, screen.Y, _scale);
+        });
         frame.Title.Text = window.Title ?? window.Interface;
         frame.Close.Visible = window.Context?.CanClose != false; // tgui's Window canClose
         frame.StatusIcon.Text = TguiTheme.Glyph(window.Status == 0 ? "eye-slash" : "eye");

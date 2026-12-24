@@ -28,3 +28,5 @@ group-already-set = группа уже задана!
 registered-to-new-group = зарегистрировано в новой группе { $a1 }
 # machine draft
 there-seems-to-be-something-inside-it = Кажется, внутри что-то есть, но отсюда не разобрать что...
+# machine draft
+text = { WORD($a1) } - { WORD($a2) }

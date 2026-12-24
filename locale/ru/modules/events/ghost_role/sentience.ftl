@@ -5,7 +5,7 @@ due-to-freak-radiation-and-or-chemicals = Из-за странной радиа�
 # machine draft
 medium-priority-update = { $a1 }: Оповещение средней важности
 # machine draft
-based-on-we-believe-that-of-the = Источник данных: { $a1 }. Мы полагаем, что среди категории «{ $a3 }» на станции разум и способность общаться { $a2 ->
+based-on-we-believe-that-of-the = Источник данных: { WORD($a1) }. Мы полагаем, что среди категории «{ WORD($a3) }» на станции разум и способность общаться { $a2 ->
         [all] обрели все
        *[one] обрёл один представитель
     }. Уровень интеллекта: { $a4 ->
@@ -16,5 +16,5 @@ based-on-we-believe-that-of-the = Источник данных: { $a1 }. Мы �
         [command] уровня командования
         [clown] клоунский
         [low] низкий
-       *[other] { $a4 }
+       *[other] { WORD($a4) }
     }.

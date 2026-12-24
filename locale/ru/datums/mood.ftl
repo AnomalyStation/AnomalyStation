@@ -57,7 +57,7 @@ i-wish-i-was-dead = Лучше бы я подох!
 # BandaStation: code/datums/mood.dm
 i-feel-terrible = Я чувствую себя ужасно...
 # BandaStation: code/datums/mood.dm
-i-feel-very-upset = Я чувствую себя расстроенно.
+i-feel-very-upset = Я очень расстроен.
 # BandaStation: code/datums/mood.dm
 im-a-bit-sad = Я немного грущу.
 # BandaStation: code/datums/mood.dm

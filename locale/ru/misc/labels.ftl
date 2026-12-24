@@ -2884,3 +2884,29 @@ interview = Собеседование
 mmi = ИМК
 # machine draft
 avg = СРЕДНЕЕ
+# machine draft
+autopsy-report = Протокол вскрытия
+# machine draft
+command-department = Командный отдел
+# machine draft
+court-summons = Повестка в суд
+# machine draft
+engineering-department = Инженерный отдел
+# machine draft
+job-reassignment = Переназначение на должность
+# machine draft
+job-termination = Увольнение с должности
+# machine draft
+lunch-bill = Счёт за обед
+# machine draft
+medical-department = Медицинский отдел
+# machine draft
+medical-prescription = Медицинский рецепт
+# machine draft
+research-department = Научный отдел
+# machine draft
+search-warrant = Ордер на обыск
+# machine draft
+security-department = Отдел безопасности
+# machine draft
+supply-department = Отдел снабжения

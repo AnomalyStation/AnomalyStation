@@ -62,7 +62,7 @@ public partial class datum_syndicate_contract : datum
         object verb_string = pick_list(WANTED_FILE, "verb");
         object noun = pick_list_weighted(WANTED_FILE, "noun");
         object location = pick_list_weighted(WANTED_FILE, "location");
-        wanted_message = Dm.text("[] [] [] [].", @base, verb_string, noun, location);
+        wanted_message = I18n.Kept(Tx.text, @base, verb_string, noun, location);
     }
 
     // tg: code/modules/antagonists/traitor/contractor/syndicate_contract.dm:58

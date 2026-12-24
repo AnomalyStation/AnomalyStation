@@ -20,3 +20,4 @@ or-at-least-thats-what-it-should = {" "}Or at least, that's what it should be. <
 is-ejected-from-as-it-is-inserted = { $a1 } is ejected from { $a2 } as it is inserted into { $a3 }!
 you-are-ejected-from-as-it-is = You are ejected from { $a1 } as it is inserted into { $a2 }!
 no-power-source-detected = No power source detected.
+text = { $a1 }{ $a2 }

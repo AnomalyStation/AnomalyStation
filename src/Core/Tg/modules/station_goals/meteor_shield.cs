@@ -24,12 +24,12 @@ public partial class datum_station_goal_station_shield : datum_station_goal
     // tg: code/modules/station_goals/meteor_shield.dm:21
     public override object get_report()
     {
-        return Dm.list(
+        return text_of_pieces("\n",
             I18n.T(Tx.the_station_is_located_in_a_zone),
             I18n.T(Tx.we_have_a_prototype_shielding_system_you),
             "",
             I18n.T(Tx.you_can_order_the_satellites_and_control)
-        ).Join("\n");
+        );
     }
 
     // tg: code/modules/station_goals/meteor_shield.dm:30

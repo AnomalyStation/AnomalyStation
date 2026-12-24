@@ -6887,3 +6887,777 @@ folding-stepladder = Складная стремянка
     .ins = Складной стремянкой
     .pre = Складной стремянке
     .gender = female
+# machine draft
+abductor-combat-armour = боевая броня Похитителей
+    .gen = боевой брони Похитителей
+    .dat = боевой броне Похитителей
+    .acc = боевую броню Похитителей
+    .ins = боевой бронёй Похитителей
+    .pre = боевой броне Похитителей
+    .gender = female
+# machine draft
+adrenals = надпочечники
+    .gen = надпочечников
+    .dat = надпочечникам
+    .acc = надпочечники
+    .ins = надпочечниками
+    .pre = надпочечниках
+    .gender = plural
+# machine draft
+angry-stickman = сердитый человечек из палочек
+    .gen = сердитого человечка из палочек
+    .dat = сердитому человечку из палочек
+    .acc = сердитого человечка из палочек
+    .ins = сердитым человечком из палочек
+    .pre = сердитом человечке из палочек
+    .gender = male
+# machine draft
+apadyne-technologies-tyrant-class-hardsh = хардшелл класса «Тиран» компании Apadyne Technologies
+    .gen = хардшелла класса «Тиран» компании Apadyne Technologies
+    .dat = хардшеллу класса «Тиран» компании Apadyne Technologies
+    .acc = хардшелл класса «Тиран» компании Apadyne Technologies
+    .ins = хардшеллом класса «Тиран» компании Apadyne Technologies
+    .pre = хардшелле класса «Тиран» компании Apadyne Technologies
+    .gender = male
+# machine draft
+apadyne-technologies-mk-2-r-i-o = костюм R.I.O.T. Mk.2 компании Apadyne Technologies (капитанская версия)
+    .gen = костюма R.I.O.T. Mk.2 компании Apadyne Technologies (капитанская версия)
+    .dat = костюму R.I.O.T. Mk.2 компании Apadyne Technologies (капитанская версия)
+    .acc = костюм R.I.O.T. Mk.2 компании Apadyne Technologies (капитанская версия)
+    .ins = костюмом R.I.O.T. Mk.2 компании Apadyne Technologies (капитанская версия)
+    .pre = костюме R.I.O.T. Mk.2 компании Apadyne Technologies (капитанская версия)
+    .gender = male
+# machine draft
+apadyne-technologies-mk-3-r-i-o = панцирь R.I.O.T. Mk.3 компании Apadyne Technologies
+    .gen = панциря R.I.O.T. Mk.3 компании Apadyne Technologies
+    .dat = панцирю R.I.O.T. Mk.3 компании Apadyne Technologies
+    .acc = панцирь R.I.O.T. Mk.3 компании Apadyne Technologies
+    .ins = панцирем R.I.O.T. Mk.3 компании Apadyne Technologies
+    .pre = панцире R.I.O.T. Mk.3 компании Apadyne Technologies
+    .gender = male
+# machine draft
+armoured-changeling = бронированный генокрад
+    .gen = бронированного генокрада
+    .dat = бронированному генокраду
+    .acc = бронированного генокрада
+    .ins = бронированным генокрадом
+    .pre = бронированном генокраде
+    .gender = male
+# machine draft
+atmospherics-incident = атмосферное происшествие
+    .gen = атмосферного происшествия
+    .dat = атмосферному происшествию
+    .acc = атмосферное происшествие
+    .ins = атмосферным происшествием
+    .pre = атмосферном происшествии
+    .gender = neuter
+# machine draft
+b-e-p-i-s-chamber = камера B.E.P.I.S.
+    .gen = камеры B.E.P.I.S.
+    .dat = камере B.E.P.I.S.
+    .acc = камеру B.E.P.I.S.
+    .ins = камерой B.E.P.I.S.
+    .pre = камере B.E.P.I.S.
+    .gender = female
+# machine draft
+bag-of-greed = мешок жадности
+    .gen = мешка жадности
+    .dat = мешку жадности
+    .acc = мешок жадности
+    .ins = мешком жадности
+    .pre = мешке жадности
+    .gender = male
+# machine draft
+black-ambrosia-gaia = чёрная амброзия гайя
+    .gen = чёрной амброзии гайя
+    .dat = чёрной амброзии гайя
+    .acc = чёрную амброзию гайя
+    .ins = чёрной амброзией гайя
+    .pre = чёрной амброзии гайя
+    .gender = female
+# machine draft
+bluespace-barrage = блюспейс-обстрел
+    .gen = блюспейс-обстрела
+    .dat = блюспейс-обстрелу
+    .acc = блюспейс-обстрел
+    .ins = блюспейс-обстрелом
+    .pre = блюспейс-обстреле
+    .gender = male
+# machine draft
+bluespace-flux = блюспейс-поток
+    .gen = блюспейс-потока
+    .dat = блюспейс-потоку
+    .acc = блюспейс-поток
+    .ins = блюспейс-потоком
+    .pre = блюспейс-потоке
+    .gender = male
+# machine draft
+borgi-ian = Борги-Иан
+    .gen = Борги-Иана
+    .dat = Борги-Иану
+    .acc = Борги-Иана
+    .ins = Борги-Ианом
+    .pre = Борги-Иане
+    .gender = male
+# machine draft
+chrono-legionnaire = хронолегионер
+    .gen = хронолегионера
+    .dat = хронолегионеру
+    .acc = хронолегионера
+    .ins = хронолегионером
+    .pre = хронолегионере
+    .gender = male
+# machine draft
+committed-botanist = преданный ботаник
+    .gen = преданного ботаника
+    .dat = преданному ботанику
+    .acc = преданного ботаника
+    .ins = преданным ботаником
+    .pre = преданном ботанике
+    .gender = male
+# machine draft
+cyborg-clown-shell = киборг (клоунский корпус)
+    .gen = киборга (клоунский корпус)
+    .dat = киборгу (клоунский корпус)
+    .acc = киборга (клоунский корпус)
+    .ins = киборгом (клоунский корпус)
+    .pre = киборге (клоунский корпус)
+    .gender = male
+# machine draft
+cyborg-custodial-shell = киборг (уборочный корпус)
+    .gen = киборга (уборочный корпус)
+    .dat = киборгу (уборочный корпус)
+    .acc = киборга (уборочный корпус)
+    .ins = киборгом (уборочный корпус)
+    .pre = киборге (уборочный корпус)
+    .gender = male
+# machine draft
+cyborg-engineering-shell = киборг (инженерный корпус)
+    .gen = киборга (инженерный корпус)
+    .dat = киборгу (инженерный корпус)
+    .acc = киборга (инженерный корпус)
+    .ins = киборгом (инженерный корпус)
+    .pre = киборге (инженерный корпус)
+    .gender = male
+# machine draft
+cyborg-medical-shell = киборг (медицинский корпус)
+    .gen = киборга (медицинский корпус)
+    .dat = киборгу (медицинский корпус)
+    .acc = киборга (медицинский корпус)
+    .ins = киборгом (медицинский корпус)
+    .pre = киборге (медицинский корпус)
+    .gender = male
+# machine draft
+cyborg-mining-shell = киборг (шахтёрский корпус)
+    .gen = киборга (шахтёрский корпус)
+    .dat = киборгу (шахтёрский корпус)
+    .acc = киборга (шахтёрский корпус)
+    .ins = киборгом (шахтёрский корпус)
+    .pre = киборге (шахтёрский корпус)
+    .gender = male
+# machine draft
+cyborg-peacekeeper-shell = киборг (корпус «Миротворец»)
+    .gen = киборга (корпус «Миротворец»)
+    .dat = киборгу (корпус «Миротворец»)
+    .acc = киборга (корпус «Миротворец»)
+    .ins = киборгом (корпус «Миротворец»)
+    .pre = киборге (корпус «Миротворец»)
+    .gender = male
+# machine draft
+cyborg-security-shell = киборг (охранный корпус)
+    .gen = киборга (охранный корпус)
+    .dat = киборгу (охранный корпус)
+    .acc = киборга (охранный корпус)
+    .ins = киборгом (охранный корпус)
+    .pre = киборге (охранный корпус)
+    .gender = male
+# machine draft
+cyborg-service-shell-beercan = киборг (сервисный корпус — пивная банка)
+    .gen = киборга (сервисный корпус — пивная банка)
+    .dat = киборгу (сервисный корпус — пивная банка)
+    .acc = киборга (сервисный корпус — пивная банка)
+    .ins = киборгом (сервисный корпус — пивная банка)
+    .pre = киборге (сервисный корпус — пивная банка)
+    .gender = male
+# machine draft
+cyborg-service-shell-classic = киборг (сервисный корпус — классический)
+    .gen = киборга (сервисный корпус — классический)
+    .dat = киборгу (сервисный корпус — классический)
+    .acc = киборга (сервисный корпус — классический)
+    .ins = киборгом (сервисный корпус — классический)
+    .pre = киборге (сервисный корпус — классический)
+    .gender = male
+# machine draft
+cyborg-service-shell-skirted = киборг (сервисный корпус — в юбке)
+    .gen = киборга (сервисный корпус — в юбке)
+    .dat = киборгу (сервисный корпус — в юбке)
+    .acc = киборга (сервисный корпус — в юбке)
+    .ins = киборгом (сервисный корпус — в юбке)
+    .pre = киборге (сервисный корпус — в юбке)
+    .gender = male
+# machine draft
+cyborg-service-shell-flamboyant = киборг (сервисный корпус — вычурный)
+    .gen = киборга (сервисный корпус — вычурный)
+    .dat = киборгу (сервисный корпус — вычурный)
+    .acc = киборга (сервисный корпус — вычурный)
+    .ins = киборгом (сервисный корпус — вычурный)
+    .pre = киборге (сервисный корпус — вычурный)
+    .gender = male
+# machine draft
+cyborg-service-shell-ritzy = киборг (сервисный корпус — шикарный)
+    .gen = киборга (сервисный корпус — шикарный)
+    .dat = киборгу (сервисный корпус — шикарный)
+    .acc = киборга (сервисный корпус — шикарный)
+    .ins = киборгом (сервисный корпус — шикарный)
+    .pre = киборге (сервисный корпус — шикарный)
+    .gender = male
+# machine draft
+deforest-medical-corporation-lifesaver-c = панцирь «Спасатель» компании DeForest Medical Corporation
+    .gen = панциря «Спасатель» компании DeForest Medical Corporation
+    .dat = панцирю «Спасатель» компании DeForest Medical Corporation
+    .acc = панцирь «Спасатель» компании DeForest Medical Corporation
+    .ins = панцирем «Спасатель» компании DeForest Medical Corporation
+    .pre = панцире «Спасатель» компании DeForest Medical Corporation
+    .gender = male
+# machine draft
+economy-crash = экономический крах
+    .gen = экономического краха
+    .dat = экономическому краху
+    .acc = экономический крах
+    .ins = экономическим крахом
+    .pre = экономическом крахе
+    .gender = male
+# machine draft
+elite-syndicate-nuclear-stormtrooper = элитный ядерный штурмовик Синдиката
+    .gen = элитного ядерного штурмовика Синдиката
+    .dat = элитному ядерному штурмовику Синдиката
+    .acc = элитного ядерного штурмовика Синдиката
+    .ins = элитным ядерным штурмовиком Синдиката
+    .pre = элитном ядерном штурмовике Синдиката
+    .gender = male
+# machine draft
+explorer = исследователь
+    .gen = исследователя
+    .dat = исследователю
+    .acc = исследователя
+    .ins = исследователем
+    .pre = исследователе
+    .gender = male
+# machine draft
+ghost-ian = призрачный Иан
+    .gen = призрачного Иана
+    .dat = призрачному Иану
+    .acc = призрачного Иана
+    .ins = призрачным Ианом
+    .pre = призрачном Иане
+    .gender = male
+# machine draft
+glitch-in-the-system = сбой в системе
+    .gen = сбоя в системе
+    .dat = сбою в системе
+    .acc = сбой в системе
+    .ins = сбоем в системе
+    .pre = сбое в системе
+    .gender = male
+# machine draft
+good-planning = хорошее планирование
+    .gen = хорошего планирования
+    .dat = хорошему планированию
+    .acc = хорошее планирование
+    .ins = хорошим планированием
+    .pre = хорошем планировании
+    .gender = neuter
+# machine draft
+honk-ltd-entertainment-voidsuit = развлекательный скафандр HONK Ltd.
+    .gen = развлекательного скафандра HONK Ltd.
+    .dat = развлекательному скафандру HONK Ltd.
+    .acc = развлекательный скафандр HONK Ltd.
+    .ins = развлекательным скафандром HONK Ltd.
+    .pre = развлекательном скафандре HONK Ltd.
+    .gender = male
+# machine draft
+immoral-surgeon = аморальный хирург
+    .gen = аморального хирурга
+    .dat = аморальному хирургу
+    .acc = аморального хирурга
+    .ins = аморальным хирургом
+    .pre = аморальном хирурге
+    .gender = male
+# machine draft
+inquisitors-hardsuit = хардсьют Инквизитора
+    .gen = хардсьюта Инквизитора
+    .dat = хардсьюту Инквизитора
+    .acc = хардсьют Инквизитора
+    .ins = хардсьютом Инквизитора
+    .pre = хардсьюте Инквизитора
+    .gender = male
+# machine draft
+justifiable-casualties = оправданные потери
+    .gen = оправданных потерь
+    .dat = оправданным потерям
+    .acc = оправданные потери
+    .ins = оправданными потерями
+    .pre = оправданных потерях
+    .gender = plural
+# machine draft
+nt-p-a-v-suit-command = костюм NT P.A.V. (командный)
+    .gen = костюма NT P.A.V. (командный)
+    .dat = костюму NT P.A.V. (командный)
+    .acc = костюм NT P.A.V. (командный)
+    .ins = костюмом NT P.A.V. (командный)
+    .pre = костюме NT P.A.V. (командный)
+    .gender = male
+# machine draft
+nt-p-a-v-suit-engineering = костюм NT P.A.V. (инженерный)
+    .gen = костюма NT P.A.V. (инженерный)
+    .dat = костюму NT P.A.V. (инженерный)
+    .acc = костюм NT P.A.V. (инженерный)
+    .ins = костюмом NT P.A.V. (инженерный)
+    .pre = костюме NT P.A.V. (инженерный)
+    .gender = male
+# machine draft
+nt-p-a-v-suit-medical = костюм NT P.A.V. (медицинский)
+    .gen = костюма NT P.A.V. (медицинский)
+    .dat = костюму NT P.A.V. (медицинский)
+    .acc = костюм NT P.A.V. (медицинский)
+    .ins = костюмом NT P.A.V. (медицинский)
+    .pre = костюме NT P.A.V. (медицинский)
+    .gender = male
+# machine draft
+nt-p-a-v-suit-security = костюм NT P.A.V. (охранный)
+    .gen = костюма NT P.A.V. (охранный)
+    .dat = костюму NT P.A.V. (охранный)
+    .acc = костюм NT P.A.V. (охранный)
+    .ins = костюмом NT P.A.V. (охранный)
+    .pre = костюме NT P.A.V. (охранный)
+    .gender = male
+# machine draft
+nakamura-engineering-b-o-m-b-suit = костюм B.O.M.B.Suit компании Nakamura Engineering
+    .gen = костюма B.O.M.B.Suit компании Nakamura Engineering
+    .dat = костюму B.O.M.B.Suit компании Nakamura Engineering
+    .acc = костюм B.O.M.B.Suit компании Nakamura Engineering
+    .ins = костюмом B.O.M.B.Suit компании Nakamura Engineering
+    .pre = костюме B.O.M.B.Suit компании Nakamura Engineering
+    .gender = male
+# machine draft
+nakamura-engineering-r-i-g-suit-advanced = костюм R.I.G.Suit компании Nakamura Engineering (улучшенный)
+    .gen = костюма R.I.G.Suit компании Nakamura Engineering (улучшенный)
+    .dat = костюму R.I.G.Suit компании Nakamura Engineering (улучшенный)
+    .acc = костюм R.I.G.Suit компании Nakamura Engineering (улучшенный)
+    .ins = костюмом R.I.G.Suit компании Nakamura Engineering (улучшенный)
+    .pre = костюме R.I.G.Suit компании Nakamura Engineering (улучшенный)
+    .gender = male
+# machine draft
+personal-ai-device-drone-shell = персональное ИИ-устройство (корпус дрона)
+    .gen = персонального ИИ-устройства (корпус дрона)
+    .dat = персональному ИИ-устройству (корпус дрона)
+    .acc = персональное ИИ-устройство (корпус дрона)
+    .ins = персональным ИИ-устройством (корпус дрона)
+    .pre = персональном ИИ-устройстве (корпус дрона)
+    .gender = neuter
+# machine draft
+personal-ai-device-rabbit-shell = персональное ИИ-устройство (корпус кролика)
+    .gen = персонального ИИ-устройства (корпус кролика)
+    .dat = персональному ИИ-устройству (корпус кролика)
+    .acc = персональное ИИ-устройство (корпус кролика)
+    .ins = персональным ИИ-устройством (корпус кролика)
+    .pre = персональном ИИ-устройстве (корпус кролика)
+    .gender = neuter
+# machine draft
+ratvarian-clockwork-cuirass = ратварианская заводная кираса
+    .gen = ратварианской заводной кирасы
+    .dat = ратварианской заводной кирасе
+    .acc = ратварианскую заводную кирасу
+    .ins = ратварианской заводной кирасой
+    .pre = ратварианской заводной кирасе
+    .gender = female
+# machine draft
+re-education = перевоспитание
+    .gen = перевоспитания
+    .dat = перевоспитанию
+    .acc = перевоспитание
+    .ins = перевоспитанием
+    .pre = перевоспитании
+    .gender = neuter
+# machine draft
+scientist-moth = учёный (мотылёк)
+    .gen = учёного (мотылёк)
+    .dat = учёному (мотылёк)
+    .acc = учёного (мотылёк)
+    .ins = учёным (мотылёк)
+    .pre = учёном (мотылёк)
+    .gender = male
+# machine draft
+scroll-of-the-sleeping-carp = свиток Спящего карпа
+    .gen = свитка Спящего карпа
+    .dat = свитку Спящего карпа
+    .acc = свиток Спящего карпа
+    .ins = свитком Спящего карпа
+    .pre = свитке Спящего карпа
+    .gender = male
+# machine draft
+staff-assistant = ассистент
+    .gen = ассистента
+    .dat = ассистенту
+    .acc = ассистента
+    .ins = ассистентом
+    .pre = ассистенте
+    .gender = male
+# machine draft
+station-engineer-plasmaman = инженер (плазмамен)
+    .gen = инженера (плазмамен)
+    .dat = инженеру (плазмамен)
+    .acc = инженера (плазмамен)
+    .ins = инженером (плазмамен)
+    .pre = инженере (плазмамен)
+    .gender = male
+# machine draft
+swarmer = свармер
+    .gen = свармера
+    .dat = свармеру
+    .acc = свармера
+    .ins = свармером
+    .pre = свармере
+    .gender = male
+# machine draft
+the-nuclear-option = ядерный вариант
+    .gen = ядерного варианта
+    .dat = ядерному варианту
+    .acc = ядерный вариант
+    .ins = ядерным вариантом
+    .pre = ядерном варианте
+    .gender = male
+# machine draft
+tough-choices = трудный выбор
+    .gen = трудного выбора
+    .dat = трудному выбору
+    .acc = трудный выбор
+    .ins = трудным выбором
+    .pre = трудном выборе
+    .gender = male
+# machine draft
+virologist = вирусолог
+    .gen = вирусолога
+    .dat = вирусологу
+    .acc = вирусолога
+    .ins = вирусологом
+    .pre = вирусологе
+    .gender = male
+# machine draft
+weekend-at-nanotrasens = уикенд у Нанотрейзен
+    .gen = уикенда у Нанотрейзен
+    .dat = уикенду у Нанотрейзен
+    .acc = уикенд у Нанотрейзен
+    .ins = уикендом у Нанотрейзен
+    .pre = уикенде у Нанотрейзен
+    .gender = male
+# machine draft
+wizard-federation-standard-issue-hardsui = стандартный хардсьют Федерации волшебников
+    .gen = стандартного хардсьюта Федерации волшебников
+    .dat = стандартному хардсьюту Федерации волшебников
+    .acc = стандартный хардсьют Федерации волшебников
+    .ins = стандартным хардсьютом Федерации волшебников
+    .pre = стандартном хардсьюте Федерации волшебников
+    .gender = male
+# machine draft
+xenoborg = ксеноборг
+    .gen = ксеноборга
+    .dat = ксеноборгу
+    .acc = ксеноборга
+    .ins = ксеноборгом
+    .pre = ксеноборге
+    .gender = male
+# machine draft
+xenomorph-boiler = кипятильщик Чужих
+    .gen = кипятильщика Чужих
+    .dat = кипятильщику Чужих
+    .acc = кипятильщика Чужих
+    .ins = кипятильщиком Чужих
+    .pre = кипятильщике Чужих
+    .gender = male
+# machine draft
+xenomorph-bull = бык Чужих
+    .gen = быка Чужих
+    .dat = быку Чужих
+    .acc = быка Чужих
+    .ins = быком Чужих
+    .pre = быке Чужих
+    .gender = male
+# machine draft
+xenomorph-carrier = носитель Чужих
+    .gen = носителя Чужих
+    .dat = носителю Чужих
+    .acc = носителя Чужих
+    .ins = носителем Чужих
+    .pre = носителе Чужих
+    .gender = male
+# machine draft
+xenomorph-creep = смоляная поросль Чужих
+    .gen = смоляной поросли Чужих
+    .dat = смоляной поросли Чужих
+    .acc = смоляную поросль Чужих
+    .ins = смоляной порослью Чужих
+    .pre = смоляной поросли Чужих
+    .gender = female
+# machine draft
+xenomorph-crusher = крушитель Чужих
+    .gen = крушителя Чужих
+    .dat = крушителю Чужих
+    .acc = крушителя Чужих
+    .ins = крушителем Чужих
+    .pre = крушителе Чужих
+    .gender = male
+# machine draft
+xenomorph-defender = защитник Чужих
+    .gen = защитника Чужих
+    .dat = защитнику Чужих
+    .acc = защитника Чужих
+    .ins = защитником Чужих
+    .pre = защитнике Чужих
+    .gender = male
+# machine draft
+xenomorph-defiler = осквернитель Чужих
+    .gen = осквернителя Чужих
+    .dat = осквернителю Чужих
+    .acc = осквернителя Чужих
+    .ins = осквернителем Чужих
+    .pre = осквернителе Чужих
+    .gender = male
+# machine draft
+xenomorph-drone = дрон Чужих
+    .gen = дрона Чужих
+    .dat = дрону Чужих
+    .acc = дрона Чужих
+    .ins = дроном Чужих
+    .pre = дроне Чужих
+    .gender = male
+# machine draft
+xenomorph-hivelord = повелитель улья Чужих
+    .gen = повелителя улья Чужих
+    .dat = повелителю улья Чужих
+    .acc = повелителя улья Чужих
+    .ins = повелителем улья Чужих
+    .pre = повелителе улья Чужих
+    .gender = male
+# machine draft
+xenomorph-hivemind = коллективный разум Чужих
+    .gen = коллективного разума Чужих
+    .dat = коллективному разуму Чужих
+    .acc = коллективный разум Чужих
+    .ins = коллективным разумом Чужих
+    .pre = коллективном разуме Чужих
+    .gender = male
+# machine draft
+xenomorph-hunter-2560-core-set = охотник Чужих (базовый набор 2560)
+    .gen = охотника Чужих (базовый набор 2560)
+    .dat = охотнику Чужих (базовый набор 2560)
+    .acc = охотника Чужих (базовый набор 2560)
+    .ins = охотником Чужих (базовый набор 2560)
+    .pre = охотнике Чужих (базовый набор 2560)
+    .gender = male
+# machine draft
+xenomorph-hunter-resin-frontier = охотник Чужих («Смоляной фронтир»)
+    .gen = охотника Чужих («Смоляной фронтир»)
+    .dat = охотнику Чужих («Смоляной фронтир»)
+    .acc = охотника Чужих («Смоляной фронтир»)
+    .ins = охотником Чужих («Смоляной фронтир»)
+    .pre = охотнике Чужих («Смоляной фронтир»)
+    .gender = male
+# machine draft
+xenomorph-praetorian = преторианец Чужих
+    .gen = преторианца Чужих
+    .dat = преторианцу Чужих
+    .acc = преторианца Чужих
+    .ins = преторианцем Чужих
+    .pre = преторианце Чужих
+    .gender = male
+# machine draft
+xenomorph-queen-resin-frontier = королева Чужих («Смоляной фронтир»)
+    .gen = королевы Чужих («Смоляной фронтир»)
+    .dat = королеве Чужих («Смоляной фронтир»)
+    .acc = королеву Чужих («Смоляной фронтир»)
+    .ins = королевой Чужих («Смоляной фронтир»)
+    .pre = королеве Чужих («Смоляной фронтир»)
+    .gender = female
+# machine draft
+xenomorph-ravager = опустошитель Чужих
+    .gen = опустошителя Чужих
+    .dat = опустошителю Чужих
+    .acc = опустошителя Чужих
+    .ins = опустошителем Чужих
+    .pre = опустошителе Чужих
+    .gender = male
+# machine draft
+xenomorph-runner = бегун Чужих
+    .gen = бегуна Чужих
+    .dat = бегуну Чужих
+    .acc = бегуна Чужих
+    .ins = бегуном Чужих
+    .pre = бегуне Чужих
+    .gender = male
+# machine draft
+xenomorph-screecher = крикун Чужих
+    .gen = крикуна Чужих
+    .dat = крикуну Чужих
+    .acc = крикуна Чужих
+    .ins = крикуном Чужих
+    .pre = крикуне Чужих
+    .gender = male
+# machine draft
+xenomorph-sentinel = страж Чужих
+    .gen = стража Чужих
+    .dat = стражу Чужих
+    .acc = стража Чужих
+    .ins = стражем Чужих
+    .pre = страже Чужих
+    .gender = male
+# machine draft
+xenomorph-shrike = сорокопут Чужих
+    .gen = сорокопута Чужих
+    .dat = сорокопуту Чужих
+    .acc = сорокопута Чужих
+    .ins = сорокопутом Чужих
+    .pre = сорокопуте Чужих
+    .gender = male
+# machine draft
+xenomorph-spitter = плевальщик Чужих
+    .gen = плевальщика Чужих
+    .dat = плевальщику Чужих
+    .acc = плевальщика Чужих
+    .ins = плевальщиком Чужих
+    .pre = плевальщике Чужих
+    .gender = male
+# machine draft
+xenomorph-warrior = воин Чужих
+    .gen = воина Чужих
+    .dat = воину Чужих
+    .acc = воина Чужих
+    .ins = воином Чужих
+    .pre = воине Чужих
+    .gender = male
+# machine draft
+ark-emergency-shuttle = Эвакуационный шаттл «Ковчег»
+# machine draft
+asteroid-emergency-shuttle = Эвакуационный шаттл «Астероид»
+# machine draft
+aux-base-zone = Зона вспомогательной базы
+# machine draft
+b-baller-emergency-shuttle = Эвакуационный шаттл «B-BALLER»
+# machine draft
+backup-shuttle-dock = Док резервного шаттла
+# machine draft
+birdboat-emergency-escape-shuttle = Эвакуационный спасательный шаттл «Бёрдбот»
+# machine draft
+box-emergency-shuttle = Эвакуационный шаттл «Бокс»
+# machine draft
+casino-emergency-shuttle = Эвакуационный шаттл «Казино»
+# machine draft
+catwalk-emergency-shuttle = Эвакуационный шаттл «Кэтвок»
+# machine draft
+centcom-emergency-shuttle-dock = Док эвакуационного шаттла ЦентКома
+# machine draft
+centcom-ferry-dock = Паромный док ЦентКома
+# machine draft
+cere-emergency-shuttle = Эвакуационный шаттл «Цере»
+# machine draft
+delta-emergency-shuttle = Эвакуационный шаттл «Дельта»
+# machine draft
+donk-co-trading-outpost-dock-2 = Торговый аванпост Donk Co: док 2
+# machine draft
+donut-emergency-shuttle = Эвакуационный шаттл «Донат»
+# machine draft
+emergency-shuttle-dock = Док эвакуационного шаттла
+# machine draft
+hall-of-fame-emergency-shuttle = Эвакуационный шаттл «Зал славы»
+# machine draft
+hugcage = Обнимашечная клетка
+# machine draft
+kss13-derelict = KSS13: заброшенная станция
+# machine draft
+kilo-emergency-shuttle = Эвакуационный шаттл «Кило»
+# machine draft
+lance-emergency-shuttle = Эвакуационный шаттл «Копьё»
+# machine draft
+medisim-emergency-shuttle = Эвакуационный шаттл «Медисим»
+# machine draft
+meta-emergency-shuttle = Эвакуационный шаттл «Мета»
+# machine draft
+metastation-emergency-evac-bay = Эвакуационный отсек Метастанции
+# machine draft
+mini-emergency-shuttle = Эвакуационный шаттл «Мини»
+# machine draft
+mining-base-public-dock = Общественный док шахтёрской базы
+# machine draft
+nt-heavy-salvage-ship = Тяжёлый корабль-утилизатор NT
+# machine draft
+ntss-shadow-emergency-shuttle = Эвакуационный шаттл NTSS «Тень»
+# machine draft
+nebula-emergency-shuttle = Эвакуационный шаттл «Небула»
+# machine draft
+north-star-abandoned-hangar = «Северная звезда»: заброшенный ангар
+# machine draft
+oh-hi-daniel = О, привет, Дэниел
+# machine draft
+omega-emergency-shuttle = Эвакуационный шаттл «Омега»
+# machine draft
+outpost-emergency-dock = Эвакуационный док аванпоста
+# machine draft
+outpost-emergency-shuttle = Эвакуационный шаттл аванпоста
+# machine draft
+patrol-bee = Патрульная пчела
+# machine draft
+pirate-ship = Пиратский корабль
+# machine draft
+pubbystation-emergency-shuttle = Эвакуационный шаттл станции Пабби
+# machine draft
+research-emergency-shuttle = Эвакуационный шаттл «Исследование»
+# machine draft
+ss13-auxiliary-dock-station-port = SS13: вспомогательный док, левый борт станции
+# machine draft
+scrapheap-challenge = Вызов свалки
+# machine draft
+secure-transport-vessel-5 = Защищённое транспортное судно 5
+# machine draft
+shuttle-under-construction = Строящийся шаттл
+# machine draft
+silverscale-cruiser = Крейсер «Серебряная чешуя»
+# machine draft
+syndicate-auxiliary-shuttle-dock = Вспомогательный док шаттлов Синдиката
+# machine draft
+syndicate-listening-post = Пост прослушивания Синдиката
+# machine draft
+tombstone-shuttle = Шаттл «Надгробие»
+# machine draft
+trade-route = Торговый маршрут
+# machine draft
+tram-emergency-shuttle = Эвакуационный шаттл «Трам»
+# machine draft
+tramstation-emergency-evac-bay = Эвакуационный отсек Трамстанции
+# machine draft
+tranquility-emergency-shuttle = Эвакуационный шаттл «Спокойствие»
+# machine draft
+waystation-r-4532-supply-dock = Станция R-4532: грузовой док
+# machine draft
+zeta-emergency-shuttle = Эвакуационный шаттл «Зета»
+# machine draft
+birdshot-emergency-shuttle = эвакуационный шаттл «Бёрдшот»
+# machine draft
+ferry-shuttle = паромный шаттл
+# machine draft
+food-truck = фургон с едой
+# machine draft
+fore-bay-1 = носовой отсек 1
+# machine draft
+lavaland-mine = шахта Лаваленда
+# machine draft
+north-star-arrivals = прибытие «Северной звезды»
+# machine draft
+northstar-arrivals-shuttle = шаттл прибытия «Северной звезды»
+# machine draft
+port-bay-2 = отсек левого борта 2
+# machine draft
+recovery-ship = корабль-спасатель
+# machine draft
+syndicate-recon-outpost = разведывательный аванпост Синдиката
+# machine draft
+a-monastery-with-engines-strapped-to-it = монастырь с привязанными двигателями

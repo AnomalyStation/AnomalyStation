@@ -8,3 +8,4 @@ the-game-has-ended-the-winner-is = THE GAME HAS ENDED.<BR>THE WINNER IS: { $a1 }
 has-died-remain = { $a1 } HAS DIED.<br>{ $a2 } REMAIN.
 not-enough-players-to-start-yet = Not enough players to start yet.
 no-one = no one
+selected-modifiers = Selected modifiers: { $a1 }

@@ -363,3 +363,9 @@ you-push-out-of-the-way = Вы убираете { $a1 }.
 you-push-back-into-place = Вы ставите обратно { $a1 }.
 # machine draft
 the-extremely-low-pressure-is-the-bigges = Главная опасность космического вакуума — крайне низкое давление.
+# machine draft
+can-store-item = { CAPITALIZE(CASE($a1, "nom")) } может хранить { $a2 } <a href='byond://?src={ $a3 };show_valid_pocket_items=1'>{ $a2 ->
+        [one] предмет
+        [few] предмета
+       *[many] предметов
+    }</a>.{"\u000A"}

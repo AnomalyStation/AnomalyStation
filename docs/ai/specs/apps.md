@@ -402,6 +402,7 @@ The scene code reads the world through `IWorldFeed`, whose entities are `Replica
 | `--quit-after=S` | quit S seconds after the program started; prints the summary line |
 | `--screenshot-after=S,PATH` | save the frame S seconds after the game scene started, to the absolute PATH (repeatable; quits after the last one unless `--quit-after` is given). Needs a window: the dummy renderer of `--headless` draws nothing |
 | `--screenshot=PATH` | the M0 form: after 10 rendered frames from the start (any scene), save and quit; PATH absolute, or `res://`, `user://` |
+| `--no-chat-history` | neither load nor save the chat's saved history (`user://chat.json`): for every scripted check, so its lines do not get into the player's own chat and old lines do not get into `--locale-misses` |
 | `--fake-server` | play in the client's own scripted world (2.7), no server needed |
 | `--camera=first\|free\|orbit`, `--yaw=DEG`, `--pitch=DEG` | the starting camera and view (yaw 90 faces west; pitch negative looks down, the mouse turns it from 135 degrees down, back past straight down, to 89 up: `LookDown`, slice T5a) |
 | `--names` | start with the names overlay on |

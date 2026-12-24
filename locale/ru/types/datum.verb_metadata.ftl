@@ -1018,3 +1018,5 @@ datum-verb_metadata-togglebuildmode = Переключить режим стро
     .ins = Переключить режим строительства
     .pre = Переключить режим строительства
     .gender = male
+# machine draft
+datum-verb_metadata-client-motd = Сообщение дня

@@ -111,7 +111,7 @@ public partial class datum_component_ice_cream_holder : datum_component
             if (!Dm.truthy(flavour?.desc)) //I scream.
                 source.desc = Dm.initial(source, (atom a) => a.desc);
             else
-                source.desc = replacetext(replacetext(I18n.Kept(Tx.text_2, flavour.desc_prefix, flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key);
+                source.desc = I18n.Replaced(I18n.Replaced(I18n.Kept(Tx.the_cone_and_what_it_holds, strings_line(flavour.desc_prefix, @"\$CONE_NAME", _ => Dm.initial(source, (atom a) => a.name)), flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", Dm.str(key));
         }
         else /// Many flavours.
             source.desc = I18n.Kept(Tx.a_delicious_filled_with_scoops_of_ice, Dm.initial(source, (atom a) => a.name), english_list(scoops), scoops_len);
@@ -139,7 +139,7 @@ public partial class datum_component_ice_cream_holder : datum_component
             if (Dm.truthy(flavour?.desc)) //I scream.
                 Dm.append(ref examine_list, I18n.T(Tx.filled_with_scoops_of_ice_cream, source.p_Theyre(), flavour != null ? flavour.name : I18n.T(Tx.broken_unhappy)));
             else
-                Dm.append(ref examine_list, replacetext(replacetext(I18n.T(Tx.text_2, source.p_Theyre(), flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", key));
+                Dm.append(ref examine_list, I18n.Replaced(I18n.Replaced(I18n.Kept(Tx.the_cone_and_what_it_holds, source.p_Theyre(), flavour.desc), "$CONE_NAME", Dm.initial(source, (atom a) => a.name)), "$CUSTOM_NAME", Dm.str(key)));
         }
         else /// Many flavours.
             Dm.append(ref examine_list, I18n.T(Tx.filled_with_scoops_of_ice_cream_thats, source.p_Theyre(), english_list(scoops), scoops_len));

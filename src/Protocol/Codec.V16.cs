@@ -6,8 +6,10 @@ namespace Anomaly.Protocol;
 //
 //   UiWindow (server to client, State): [u8 id = 16] [u8 kind: 0 update, 1 close] [varuint window 1..200]
 //     update: [str(1..64) interface] [str(0..256) title] [u8 status + 1: 0..3]
-//             [u8 flags: bit 0 refreshing, bit 1 data, bit 2 static data; bits 3-7 zero]
-//             (data: [value]) (static data: [value])
+//             [u8 flags: bit 0 refreshing, bit 1 data, bit 2 static data, bit 3 layout (version 109),
+//              bit 4 texts (version 125); bits 5-7 zero]
+//             (layout: [str(16)]) (data: [value]) (static data: [value])
+//             (texts: [count 1..1024] { [str(MaxUiStringBytes) English] [record, as in a KeyedText run] }*, no English twice)
 //     close:  nothing more
 //   value: [u8 tag] then by tag:
 //     0 null, 1 false, 2 true: nothing
@@ -46,7 +48,7 @@ public static partial class Codec
         w.WriteVarUInt((ulong)message.Window);
         if (message.Kind == UiWindowKind.Close)
         {
-            if (message.Interface != null || message.Title != null || message.Status != 0 || message.Refreshing || message.Data != null || message.StaticData != null || message.Layout != null)
+            if (message.Interface != null || message.Title != null || message.Status != 0 || message.Refreshing || message.Data != null || message.StaticData != null || message.Layout != null || message.Texts != null)
                 throw Bad("a UI window close with an update's fields");
             return Finish(ref w, Limits.MaxUiWindowBytes);
         }
@@ -57,7 +59,7 @@ public static partial class Codec
         if (message.Status < -1 || message.Status > 2)
             throw Bad("a UI window status " + message.Status);
         w.WriteByte((byte)(message.Status + 1));
-        byte flags = (byte)((message.Refreshing ? 1 : 0) | (message.Data != null ? 2 : 0) | (message.StaticData != null ? 4 : 0) | (message.Layout != null ? 8 : 0));
+        byte flags = (byte)((message.Refreshing ? 1 : 0) | (message.Data != null ? 2 : 0) | (message.StaticData != null ? 4 : 0) | (message.Layout != null ? 8 : 0) | (message.Texts != null ? 16 : 0));
         w.WriteByte(flags);
         if (message.Layout != null)
             w.WriteString(message.Layout, Limits.MaxUiLayoutBytes); // version 109
@@ -66,6 +68,17 @@ public static partial class Codec
             WriteUiValue(ref w, message.Data, 0, ref budget);
         if (message.StaticData != null)
             WriteUiValue(ref w, message.StaticData, 0, ref budget);
+        if (message.Texts != null)
+        {
+            if (message.Texts.Count == 0)
+                throw Bad("a UI window update with an empty table of texts");
+            w.WriteCount(message.Texts.Count, TextRecords.MaxWindowTexts);
+            foreach ((string english, TextRecord record) in message.Texts)
+            {
+                w.WriteString(english, Limits.MaxUiStringBytes);
+                WriteRecord(ref w, record, 1);
+            }
+        }
         return Finish(ref w, Limits.MaxUiWindowBytes);
     }
 
@@ -103,7 +116,7 @@ public static partial class Codec
                     throw Bad("a UI window status " + (status - 1));
                 result.Status = status - 1;
                 byte flags = r.ReadByte();
-                if ((flags & ~15) != 0)
+                if ((flags & ~31) != 0)
                     throw Bad("a UI window update with unknown flag bits");
                 result.Refreshing = (flags & 1) != 0;
                 if ((flags & 8) != 0)
@@ -113,6 +126,20 @@ public static partial class Codec
                     result.Data = ReadUiValue(ref r, 0, ref budget);
                 if ((flags & 4) != 0)
                     result.StaticData = ReadUiValue(ref r, 0, ref budget);
+                if ((flags & 16) != 0) // version 125
+                {
+                    int count = r.ReadCount(TextRecords.MaxWindowTexts, 10);
+                    if (count == 0)
+                        throw Bad("a UI window update with an empty table of texts");
+                    var texts = new Dictionary<string, TextRecord>(count, StringComparer.Ordinal);
+                    for (int i = 0; i < count; i++)
+                    {
+                        string english = r.ReadString(Limits.MaxUiStringBytes) ?? throw new ProtocolException(ProtocolError.BadString, "a null text of a UI window");
+                        if (!texts.TryAdd(english, ReadRecord(ref r, 1)))
+                            throw Bad("a text of a UI window with two records");
+                    }
+                    result.Texts = texts;
+                }
             }
             r.ExpectEnd();
             value = result;

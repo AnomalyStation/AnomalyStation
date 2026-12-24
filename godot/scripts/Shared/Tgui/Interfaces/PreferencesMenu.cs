@@ -97,7 +97,7 @@ public static partial class PreferencesMenu
         var sections = new UiNode(UiKind.Stack) { Vertical = true };
         foreach ((string category, var list) in rows)
         {
-            var shown = list.Where(r => search.Length < 2 || Loc.Matches(search, r.Name)).OrderBy(r => r.Name, StringComparer.Ordinal).ToList();
+            var shown = list.Where(r => search.Length < 2 || Loc.Matches(search, r.Name)).OrderBy(r => r.Name, Loc.Order).ToList();
             if (shown.Count > 0)
                 sections.With(new UiNode(UiKind.StackItem) { Key = "section:" + category }.With(new UiNode(UiKind.Section) { Title = category }.With(shown.Select(r => r.Row).ToArray())));
         }
@@ -1186,7 +1186,7 @@ public static partial class PreferencesMenu
         string prepared = search.Trim().ToLowerInvariant();
         List<UiValue> found = tabs.SelectMany(t => t.Arr("contents"))
             .Where(i => prepared.Length == 0 || i.Str("name").ToLowerInvariant().Contains(prepared, StringComparison.Ordinal))
-            .OrderBy(i => i.Str("name"), StringComparer.Ordinal).ToList();
+            .OrderBy(i => i.Str("name"), Loc.Order).ToList();
         return found.Count == 0 ? new UiNode(UiKind.NoticeBox) { Text = Tx.no_items_found.Text } : LoadoutItemList(c, found);
     }
 
@@ -1339,7 +1339,7 @@ public static partial class PreferencesMenu
             var names = personalities.Where(p => selected.Contains(p.Str("path"))).Select(p => p.Str("name")).ToList();
             if (names.Count == 0)
                 return Tx.you_have_no_personality.Text;
-            names.Sort(string.CompareOrdinal);
+            names.Sort(Loc.Order);
             var final = new System.Text.StringBuilder();
             for (int i = 0; i < names.Count; i++)
             {

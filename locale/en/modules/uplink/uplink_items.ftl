@@ -1,2 +1,16 @@
 materializes-into-your-hands = { $a1 } materializes into your hands!
 materializes-onto-the-floor = { $a1 } materializes onto the floor!
+void-where-prohibited = Void where prohibited.
+not-recommended-for-children = Not recommended for children.
+contains-small-parts = Contains small parts.
+check-local-laws-for-legality-in-region = Check local laws for legality in region.
+do-not-taunt = Do not taunt.
+not-responsible-for-direct-indirect-inci = Not responsible for direct, indirect, incidental or consequential damages resulting from any defect, error or failure to perform.
+keep-away-from-fire-or-flames = Keep away from fire or flames.
+product-is-provided-as-is-without-any = Product is provided "as is" without any implied or expressed warranties.
+as-seen-on-tv = As seen on TV.
+for-recreational-use-only = For recreational use only.
+use-only-as-directed = Use only as directed.
+n16-sales-tax-will-be-charged-for = 16% sales tax will be charged for orders originating within Space Nebraska.
+off = { $a1 } ({ $a2 }% off!)
+normally-costs-tc-all-sales-final = Normally costs { $a1 } TC. All sales final. { $a2 }

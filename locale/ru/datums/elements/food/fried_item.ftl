@@ -14,3 +14,5 @@ deep-fried-to-perfection = {" "}Прожарено во фритюре до со
 a-heavily-fried-something-who-can-tell = Сильно зажаренное... что-то. Кто теперь разберёт?
 # machine draft
 the-physical-manifestation-of-the-very-c = физическое воплощение самой идеи жареной пищи
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

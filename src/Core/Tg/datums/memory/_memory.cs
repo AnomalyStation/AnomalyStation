@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/datums/memory/_memory.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -89,7 +90,8 @@ public partial class datum_memory : datum
             return;
         }
 
-        name = capitalize(pick(potential_names));
+        object potential_name = pick(potential_names);
+        name = I18n.LeftOf(Dm.str(potential_name), Dm.str(capitalize(potential_name)));
     }
 
     /**
@@ -232,9 +234,12 @@ public partial class datum_memory : datum
     public virtual object get_locations()
     {
         return Dm.list(
-            I18n.T(Tx.@in, where),
-            I18n.T(Tx.while_in, where));
+            I18n.Kept(Tx.@in, where),
+            I18n.Kept(Tx.while_in, where));
     }
+
+    // what a line of memories.json has where a name goes
+    private const string STORY_MARKS = "%(?:MEMORIZER|PROTAGONIST|SOMETHING|CREWMEMBER|STORY_TYPE)";
 
     /**
      * Generates a story based on this memory.
@@ -329,7 +334,7 @@ public partial class datum_memory : datum
         DmList story_pieces = Dm.list();
 
         //The forewords for this specific type of story (E.g. This engraving depicts)
-        Dm.append(ref story_pieces, pick(forewords));
+        Dm.append(ref story_pieces, strings_line(pick(forewords), STORY_MARKS, mark => mark.Value));
         //The story start for this specific action. (E.g. The Chef carving into The Clown)
         Dm.append(ref story_pieces, pick(story_starts));
         //The location it happend, which isn't always included, but commonly is. (E.g. in Space, while in the Bar)
@@ -341,20 +346,22 @@ public partial class datum_memory : datum
         //A nonsensical addition, using the memorizer, protagonist or even random crew / things (E.g. in the meantime, the Clown is being arrested, clutching a skub.")
         if (prob(75))
         {
-            object chosen_addition = pick(somethings);
-            chosen_addition = replacetext(chosen_addition, "%MEMORIZER", Dm.text("[]", memorizer));
-            chosen_addition = replacetext(chosen_addition, "%PROTAGONIST", protagonist_name);
-            chosen_addition = replacetext(chosen_addition, "%SOMETHING", Dm.initial(something, (atom thing) => thing.name));
-            chosen_addition = replacetext(chosen_addition, "%CREWMEMBER", build_story_character(crew_member));
-            chosen_addition = replacetext(chosen_addition, "%STORY_TYPE", story_type);
-
-            Dm.append(ref story_pieces, chosen_addition);
+            object the_crew_member = build_story_character(crew_member);
+            // tg: :341-345  a replacetext for each of the names
+            Dm.append(ref story_pieces, strings_line(pick(somethings), STORY_MARKS, mark => mark.Value switch
+            {
+                "%MEMORIZER" => memorizer,
+                "%PROTAGONIST" => protagonist_name,
+                "%SOMETHING" => Dm.initial(something, (atom thing) => thing.name),
+                "%CREWMEMBER" => the_crew_member,
+                _ => story_type,
+            }));
         }
         //Explains any unique styling the art has. e.g. (The engraving has a cubist style.)
         if (Dm.truthy(length(styles)) && prob(75))
-            Dm.append(ref story_pieces, pick(styles));
+            Dm.append(ref story_pieces, strings_line(pick(styles), STORY_MARKS, mark => mark.Value)); // tg leaves "%STORY_TYPE" in a style as it is
 
-        string parsed_story = "";
+        DmList told = Dm.list();
 
         bool capitalize_next_line = false;
 
@@ -363,7 +370,7 @@ public partial class datum_memory : datum
             object line = piece;
             if (capitalize_next_line)
             {
-                line = capitalize(line);
+                line = I18n.LeftOf(Dm.str(line), Dm.str(capitalize(line)));
                 capitalize_next_line = false;
             }
 
@@ -371,21 +378,21 @@ public partial class datum_memory : datum
                 capitalize_next_line = true;
 
             if (!Dm.eq(line, story_pieces[story_pieces.len])) //not the last line
-                parsed_story += Dm.text("[] ", line);
+                told.Add(line);
         }
 
         //after replacement section for performance
         if (Dm.truthy(Dm.bitand(story_flags, STORY_FLAG_DATED)))
         {
             if (Dm.truthy(Dm.bitand(memory_flags, MEMORY_FLAG_NOSTATIONNAME)))
-                parsed_story += I18n.T(Tx.this_took_place_in_of, time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR);
+                told.Add(I18n.Kept(Tx.this_took_place_in_of, time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR));
             else
-                parsed_story += I18n.T(Tx.this_took_place_in_of_on, time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR, station_name());
+                told.Add(I18n.Kept(Tx.this_took_place_in_of_on, time2text(world.realtime, "Month", NO_TIMEZONE), CURRENT_STATION_YEAR, station_name()));
         }
 
-        parsed_story = Dm.str(trim_right(parsed_story));
-
-        return parsed_story;
+        // the story is a text whose values are its pieces, at most seven; what is not there leaves only spaces at the end
+        string parsed_story = I18n.Kept(Tx.text_3, Enumerable.Range(1, 7).Select(piece => piece <= told.len ? told[piece] : "").ToArray());
+        return I18n.LeftOf(parsed_story, Dm.str(trim_right(parsed_story)));
     }
 
     /**
@@ -417,10 +424,10 @@ public partial class datum_memory : datum
         }
 
         if (character is datum_mind character_mind)
-            return I18n.T(Tx.text, LOWER_TEXT(Dm.initial(character_mind.assigned_role, (datum_job job) => job.title)));
+            return I18n.Kept(Tx.text, LOWER_TEXT(Dm.initial(character_mind.assigned_role, (datum_job job) => job.title)));
 
         // Generic result - mobs get "the guy", objs / turfs get "a thing"
-        return ismob(character) ? I18n.T(Tx.text, character) : I18n.T(Tx.text_2, character);
+        return ismob(character) ? I18n.Kept(Tx.text, character) : I18n.Kept(Tx.text_2, character);
     }
 
     /**

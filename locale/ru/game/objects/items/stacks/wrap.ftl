@@ -20,3 +20,61 @@ begins-wrapping-self-in-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } нач�
 select-a-base-color = Выберите основной цвет
 # machine draft
 select-a-ribbon-color = Выберите цвет ленты
+# machine draft
+floppy-disk-parcel = посылка с дискетой
+    .gen = посылки с дискетой
+    .dat = посылке с дискетой
+    .acc = посылку с дискетой
+    .ins = посылкой с дискетой
+    .pre = посылке с дискетой
+    .gender = female
+# machine draft
+parcel = { $a1 ->
+         [tiny] крошечная
+         [small] маленькая
+         [bulky] громоздкая
+         [huge] огромная
+         [gigantic] гигантская
+        *[normal-sized] средняя
+    } посылка
+    .gen = { $a1 ->
+         [tiny] крошечной
+         [small] маленькой
+         [bulky] громоздкой
+         [huge] огромной
+         [gigantic] гигантской
+        *[normal-sized] средней
+    } посылки
+    .dat = { $a1 ->
+         [tiny] крошечной
+         [small] маленькой
+         [bulky] громоздкой
+         [huge] огромной
+         [gigantic] гигантской
+        *[normal-sized] средней
+    } посылке
+    .acc = { $a1 ->
+         [tiny] крошечную
+         [small] маленькую
+         [bulky] громоздкую
+         [huge] огромную
+         [gigantic] гигантскую
+        *[normal-sized] среднюю
+    } посылку
+    .ins = { $a1 ->
+         [tiny] крошечной
+         [small] маленькой
+         [bulky] громоздкой
+         [huge] огромной
+         [gigantic] гигантской
+        *[normal-sized] средней
+    } посылкой
+    .pre = { $a1 ->
+         [tiny] крошечной
+         [small] маленькой
+         [bulky] громоздкой
+         [huge] огромной
+         [gigantic] гигантской
+        *[normal-sized] средней
+    } посылке
+    .gender = female

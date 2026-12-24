@@ -1,9 +1,15 @@
 # machine draft
-text = { $a1 } { $a2 } { $a3 }
+text = { WORD($a1) } { CASE($a3, "nom") } ({ $a2 })
+    .gen = { WORD($a1) } { CASE($a3, "gen") } ({ $a2 })
+    .dat = { WORD($a1) } { CASE($a3, "dat") } ({ $a2 })
+    .acc = { WORD($a1) } { CASE($a3, "acc") } ({ $a2 })
+    .ins = { WORD($a1) } { CASE($a3, "ins") } ({ $a2 })
+    .pre = { WORD($a1) } { CASE($a3, "pre") } ({ $a2 })
+    .gender = { GENDER($a3) }
 # machine draft
 it = Это { $a1 }.
 # machine draft
-contains-making-a-sized = содержит { $a1 }, делая { $a2 }-размерный { CASE($a3, "acc") }
+contains-making-a-sized = содержит: { CASE($a1, "nom") }; размер блюда «{ CASE($a3, "nom") }»: { WORD($a2) }
 # machine draft
 does-not-contain-any-ingredients = не содержит ингредиентов
 # machine draft

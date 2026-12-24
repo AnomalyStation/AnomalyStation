@@ -15,7 +15,7 @@ queue = Очередь
 # machine draft
 empty = Пусто
 # machine draft
-blank = Пустой
+blank = Бланк
 # machine draft
 not-selected = Не выбрано
 # machine draft

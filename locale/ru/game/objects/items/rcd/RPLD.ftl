@@ -1,7 +1,7 @@
 # machine draft
 you-can-scroll-your-mouse-wheel-to = Вы можете прокручивать колесо мыши, чтобы менять слой труб.
 # machine draft
-you-set-the-layer-to = Вы устанавливаете слой { $a1 }.
+you-set-the-layer-to = Вы устанавливаете слой: { WORD($a1) }.
 # machine draft
 you-can-right-click-a-fluid-duct = Можно щёлкнуть ПКМ по жидкостной трубе, чтобы настроить сантехнический RPD на её цвет и слой.
 # BandaStation: modular_bandastation/translations/public/ru_names/Plumbing_Constructor.toml
@@ -33,4 +33,6 @@ using-layer = { $a1 ->
         [purple] пурпурный
         [violet] фиолетовый
        *[other] { $a1 }
-    } цвет, слой: { $a2 }
+    } цвет, слой: { WORD($a2) }
+# machine draft
+an-expertly-modified-rcd-outfitted-to-co = Умело переделанное RCD, приспособленное для сборки сантехнического оборудования.

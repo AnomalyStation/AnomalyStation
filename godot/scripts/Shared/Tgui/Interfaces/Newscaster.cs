@@ -351,7 +351,7 @@ public static class Newscaster
             if (censoredMessage)
                 story.With(new UiNode(UiKind.Box) { Key = "censoredBody", Color = "red", Text = Tx.this_message_was_deemed_dangerous_to_the.Text });
             else
-                story.With(new UiNode(UiKind.Html) { Key = "body", TextValue = message.Str("body") ?? "" });
+                story.With(new UiNode(UiKind.Html) { Key = "body", TextValue = Loc.TextOf(message.Str("body") ?? "") });
             // tg: <Image src={message.photo}>: the story's photo, drawn from its image resource
             if (!string.IsNullOrEmpty(message.Str("photo")))
                 story.With(new UiNode(UiKind.Box) { Key = "photo", DmIcon = message.Str("photo"), DmIconState = "", Width = "160px", Height = "160px" });

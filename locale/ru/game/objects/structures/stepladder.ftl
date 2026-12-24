@@ -36,3 +36,15 @@ climb-down = Спуститься
 climb-up = Подняться
 # machine draft
 fold-up = Сложить
+# machine draft
+stepladder = стремянка
+    .gen = стремянки
+    .dat = стремянке
+    .acc = стремянку
+    .ins = стремянкой
+    .pre = стремянке
+    .gender = female
+# machine draft
+a-folding-two-sided-stepladder-unfold-it = Складная двусторонняя стремянка. Разложите её под проёмом, чтобы забраться на палубу выше.
+# machine draft
+a-two-sided-stepladder-its-platform-reac = Двусторонняя стремянка. Её площадка достаёт до палубы выше.

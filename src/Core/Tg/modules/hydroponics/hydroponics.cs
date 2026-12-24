@@ -500,7 +500,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             return dot;
         desc = Dm.initial(this, (atom a) => a.desc);
         if (current_soil != null)
-            desc += Dm.text(" Filled with [].", current_soil.name);
+            desc = I18n.Kept(Tx.text, desc, I18n.Kept(Tx.filled_with, current_soil.name));
         return dot;
     }
 

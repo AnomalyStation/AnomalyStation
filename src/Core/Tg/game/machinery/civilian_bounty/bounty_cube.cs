@@ -88,7 +88,7 @@ public partial class obj_item_bounty_cube : obj_item
         bounty_holder_accounts = my_bounty.contribution;
 
         name = I18n.Kept(Tx.text, bounty_value, MONEY_SYMBOL, name);
-        desc = Dm.text("[][]", desc, I18n.Kept(Tx.the_sales_tag_indicates_it_was_s, bounty_holder, bounty_holder_job, bounty_name));
+        desc = I18n.Kept(Tx.text_2, desc, I18n.Kept(Tx.the_sales_tag_indicates_it_was_s, bounty_holder, bounty_holder_job, bounty_name));
         await AddComponent(typeof(datum_component_pricetag), bounty_holder_accounts.Copy(), holder_cut, FALSE);
         await AddComponent(typeof(datum_component_gps), Dm.text("[]", this));
 

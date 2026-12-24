@@ -34,7 +34,7 @@ public static partial class GlobalProcs
         trailing_newline ??= TRUE;
         confidential ??= FALSE;
         // Useful where the integer 0 is the entire message. Use case is enabling to_chat(target, some_boolean) while preventing to_chat(target, "")
-        html = Dm.text("[]", html);
+        html = html is string kept ? I18n.LeftOf(kept, Dm.text("[]", html)) : Dm.text("[]", html); // a line kept until it is said is known by its key still
         text = Dm.text("[]", text);
 
         if (!Dm.truthy(target))
@@ -84,7 +84,7 @@ public static partial class GlobalProcs
         }
 
         // Useful where the integer 0 is the entire message. Use case is enabling to_chat(target, some_boolean) while preventing to_chat(target, "")
-        html = Dm.text("[]", html);
+        html = html is string kept ? I18n.LeftOf(kept, Dm.text("[]", html)) : Dm.text("[]", html); // a line kept until it is said is known by its key still
         text = Dm.text("[]", text);
 
         if (!Dm.truthy(target))

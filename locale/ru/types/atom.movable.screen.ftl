@@ -2610,3 +2610,5 @@ atom-movable-screen-palette_scroll-down--desc = <b>Нажмите</b>, чтоб�
 atom-movable-screen-palette_scroll-up--desc = <b>Нажмите</b>, чтобы прокрутить действия выше вверх
 # machine draft
 atom-movable-screen-slime_power--desc = Сколько электричества они вырабатывают. Чем больше, тем сильнее ваши атаки.
+# machine draft
+atom-movable-screen-alert-status_effect-brimdust_coating--desc = На вас взрывоопасная пыль (%STACKS%), и кинетический удар заставит её сдетонировать! Взрыв не причинит вам вреда, пока вы не находитесь под атмосферным давлением. Щёлкните по этому значку, чтобы стряхнуть пыль.

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_records_crime;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,8 +69,8 @@ public partial class datum_crime_citation : datum_crime
                 continue;
 
             datum_signal_subspace_messaging_tablet_message signal = Dm.@new<datum_signal_subspace_messaging_tablet_message>(source, Dm.list(
-                Dm.kv("fakename", "Security Citation"),
-                Dm.kv("fakejob", "Citation Server"),
+                Dm.kv("fakename", I18n.T(Tx.security_citation)),
+                Dm.kv("fakejob", I18n.T(Tx.citation_server)),
                 Dm.kv("message", message),
                 Dm.kv("targets", Dm.list(messenger)),
                 Dm.kv("automated", TRUE)));

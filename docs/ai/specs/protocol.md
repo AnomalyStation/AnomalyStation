@@ -1662,8 +1662,8 @@ a UiWindow message, the page's messages are UiAct and UiClose actions (DV44).
 ```
 UiWindow (server to client, State): [u8 id = 16] [u8 kind: 0 update, 1 close] [varuint window 1..200]
   update: [str(1..64) interface] [str(0..256) title] [u8 status + 1: 0..3]
-          [u8 flags: bit 0 refreshing, bit 1 data, bit 2 static data; bits 3-7 zero]
-          (data: [value]) (static data: [value])
+          [u8 flags: bit 0 refreshing, bit 1 data, bit 2 static data, bit 3 layout (version 109), bit 4 texts (version 125, section 129); bits 5-7 zero]
+          (layout: [str(16)]) (data: [value]) (static data: [value]) (texts)
   close:  nothing more
 value: [u8 tag] then
   0 null, 1 false, 2 true:  nothing
@@ -4086,7 +4086,7 @@ into a blob tile, nor walking through it with `PASSBLOB`).
 
 ## 129. Version 125 (D476: game text in the client's language)
 
-`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Eight additions, all for localization
+`ProtocolVersion.Current` is 125 (`MessagesV125.cs`, `Codec.V125.cs`). Nine additions, all for localization
 (`docs/ai/specs/localization.md` 3.4).
 
 The Hello's flags gain bit 3, `Hello.Localized`: the client shows a language other than English when it connects. The server
@@ -4124,7 +4124,7 @@ makes by a key with that key and its arguments, found again by the text's value,
 change. A line going to a session that asked is walked as HTML (`LocaleHtml.Translate` with a lookup that only observes) and each
 part that is a recorded text becomes a run. A session that did not ask is sent the plain `ServerText`, as before, so an
 English client pays nothing. Chat lines, `Output` lines, balloon alerts, lines above heads, and the name and labels in the answer to a hover carry
-records, and `EntityNames` brings those of names shown with no hover; tooltips, window data and action buttons have none. A name that code gave a thing long ago has its record still
+records, `EntityNames` brings those of names shown with no hover, and a window's update those of its texts; tooltips have none. A name that code gave a thing long ago has its record still
 (`I18n.OfString`).
 
 `ContextHintsMessage.NameRecord` is the name's: bit 5 (32) of the message's tail flags (section 100), set only for a session
@@ -4155,6 +4155,18 @@ name; each once, and again when the name changes. The client keeps them by the t
 sight, until the next Snapshot. A client that turns its language on in play is told those of all it has. The names themselves stay in
 `NetField.Name` and the other messages, in English, and are the same for every client. A record over `TextRecords.MaxNameRecordBytes` is left out. On
 MetaStation a join costs about 1.5 KB; a session that did not ask is sent nothing.
+
+`UiWindowMessage.Texts` (`UiWindow`, section 25) is a table of the texts of the window's data that the game made with values: bit 4 (16) of the
+update's flags, and after the static data `[count 1..1024] { [str(MaxUiStringBytes) English] [record, as in a run] }*`. The English is the string as the
+data has it (a cut one as it is cut), wherever it stands there: a value, a field's name, the window's title, or a part of a page that `browse()`
+shows (the walk above over the page's HTML gives the parts). The data itself is unchanged and the same for every client. While the world records,
+`Dm.json_encode_shown` remembers the records of the strings it writes beside the JSON (`I18n.MadeIn`), and the replicator takes those with arguments: a text
+without values is found by its English, as before. Each text is told once while its window is open, also when the rest of the update repeats what
+the client has, and all of them again after a rejoin. A window that has told more than `TextRecords.MaxWindowTexts` (1,024) forgets which, and tells
+those it shows again. A record over `MaxWindowRecordBytes` (64 KiB) is left out; what is over `MaxWindowTextsBytes` (256 KiB) of a message goes with the
+next update. The codec refuses an empty table, a text told twice, and a table on a close. The client keeps them by the English, for all
+windows together (`Loc.Learn`). The stat panel, the lobby and the escape menu have none. A session that did not ask is sent nothing; for one that did, a sale's
+line of 32 characters costs 85 bytes, an ion law 73, the report at the round's start (1.3 KB of text) 3.3 KB.
 
 A chat line's mentions are marked after the line was made, so the server looks a part up with the marks taken out (`ChatMentionMarks.Unmark`)
 and marks the `Verbatim` arguments of what it finds.

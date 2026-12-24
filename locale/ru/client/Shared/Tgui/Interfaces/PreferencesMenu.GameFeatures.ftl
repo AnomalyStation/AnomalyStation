@@ -340,3 +340,5 @@ ui-style = Стиль интерфейса
 enable-window-flashing = Включить мигание окна
 # machine draft
 when-toggled-some-important-events-will = Если включено, при некоторых важных событиях значок игры будет мигать на панели задач.
+# machine draft
+runechat = Runechat

@@ -104,3 +104,5 @@ you-suddenly-lose-all-sensation-of-the = <b>Вы внезапно переста
 you-can-barely-feel-your-again-and = Вы снова едва чувствуете { CASE($a1, "acc") }, и вам приходится напрягаться, чтобы сохранить управление!
 # machine draft
 the-infection-in-your-is-literally-dripp = <b>Инфекция в { CASE($a1, "pre") } буквально сочится наружу, вам ужасно плохо!</b>
+# machine draft
+text-4 = { WORD($a1) }{ WORD($a2) }

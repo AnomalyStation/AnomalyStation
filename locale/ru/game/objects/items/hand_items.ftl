@@ -217,3 +217,11 @@ on-the-cheek = {" "}в щёку
 blows-at = <b>{ $a1 }</b> посылает { CASE($a2, "acc") } { CASE($a3, "dat") }!
 # machine draft
 gives = <b>{ $a1 }</b> дарит { CASE($a2, "dat") } { CASE($a3, "acc") }!!
+# machine draft
+blown-by = { CASE($a1, "nom") } от { CASE($a2, "gen") }
+    .gen = { CASE($a1, "gen") } от { CASE($a2, "gen") }
+    .dat = { CASE($a1, "dat") } от { CASE($a2, "gen") }
+    .acc = { CASE($a1, "acc") } от { CASE($a2, "gen") }
+    .ins = { CASE($a1, "ins") } от { CASE($a2, "gen") }
+    .pre = { CASE($a1, "pre") } от { CASE($a2, "gen") }
+    .gender = { GENDER($a1) }

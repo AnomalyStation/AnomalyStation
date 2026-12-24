@@ -36,7 +36,7 @@ public partial class datum_bounty_patrol : datum_bounty
     // tg: code/modules/cargo/bounties/security.dm:2
     public datum_bounty_patrol()
     {
-        name = "Patrol Station";
+        name = I18n.T(Tx.patrol_station);
         description = "Perform a routine patrol of %AREA_NAME%. You must travel at least %AREA_COVERAGE% meters within the area. Your ID card will update you as you progress.";
         reward = CARGO_CRATE_VALUE * 5;
         allow_duplicate = TRUE;
@@ -55,9 +55,9 @@ public partial class datum_bounty_patrol : datum_bounty
         needed_coverage = round(total_coverage * rand(4, 8) * 0.1f, 1);
 
         object area_name = Dm.initial(demanded_area, (area p) => p.name);
-        name = Dm.text("[]: []", name, area_name);
-        description = replacetext(description, "%AREA_NAME%", area_name);
-        description = replacetext(description, "%AREA_COVERAGE%", needed_coverage);
+        name = text_of_pieces(": ", name, area_name);
+        // tg puts both into its description by replacetext
+        description = I18n.Kept(Tx.perform_a_routine_patrol_of_you_must, area_name, needed_coverage);
 
         // scale the reward based on how big the area is, so you don't feel like you're wasting time
         // central primary hallway can have somewhere in the ballpark of 500 turfs

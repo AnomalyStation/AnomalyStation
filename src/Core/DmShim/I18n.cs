@@ -76,6 +76,8 @@ public static class I18n
         // The texts without arguments seen so far, kept for good: such a text is often made long before it is shown
         // (a description set when the thing is made). At most as many as the code has such keys.
         public readonly Dictionary<string, Record> Plain = new(StringComparer.Ordinal);
+        // The records of the texts inside a longer one that is no text of the game itself (a window's JSON), by that very string.
+        public readonly System.Runtime.CompilerServices.ConditionalWeakTable<string, IReadOnlyDictionary<string, Record>> InShown = new();
     }
 
     private const int RecentLimit = 8192;
@@ -168,13 +170,13 @@ public static class I18n
 
     /// <summary>
     /// <paramref name="left"/>, what string work left of the kept text <paramref name="made"/> ("crowbar" of "frozen crowbar"), with
-    /// the record it had as a value of that text; the whole of it, but for the marks <c>\proper</c> and <c>\improper</c>, keeps its own. One that was no text of the game there (a player's own) stays without a record.
+    /// the record it had as a value of that text; the whole of it, but for the marks <c>\proper</c> and <c>\improper</c>, white space around it and capitals, keeps its own. One that was no text of the game there (a player's own) stays without a record.
     /// </summary>
     public static string LeftOf(string made, string left)
     {
         if (string.IsNullOrEmpty(left) || OfString(made) is not { } record) return left;
         string shown = DmTextRender.StripMarkers(left);
-        if (shown == DmTextRender.StripMarkers(made))
+        if (string.Equals(shown.Trim(), DmTextRender.StripMarkers(made).Trim(), StringComparison.OrdinalIgnoreCase))
         {
             left = new string(left.AsSpan());
             OfKept.Add(left, record);
@@ -191,6 +193,27 @@ public static class I18n
     }
 
     /// <summary>
+    /// <paramref name="text"/> with <paramref name="value"/> in place of each <paramref name="mark"/>, as <c>replacetext</c> gives it. A text of
+    /// the game stays known by its key, with the mark replaced in the values it was made with; one whose own words hold the mark is no text of the game any more.
+    /// </summary>
+    public static string Replaced(string text, string mark, string value)
+    {
+        if (string.IsNullOrEmpty(text) || !text.Contains(mark, StringComparison.OrdinalIgnoreCase)) return text;
+        string replaced = Dm.replacetext(text, mark, value);
+        if (replaced.Length > 0 && OfString(text) is { } record && In(record) is { } kept) OfKept.AddOrUpdate(replaced, kept);
+        return replaced;
+
+        Record In(Record of) => of.Key.Template.Contains(mark, StringComparison.OrdinalIgnoreCase) ? null : new(of.Key, Array.ConvertAll(of.Args, Value));
+
+        Arg Value(Arg arg)
+        {
+            if (arg.Text == null || !arg.Text.Contains(mark, StringComparison.OrdinalIgnoreCase)) return arg;
+            Record nested = arg.Nested == null ? null : In(arg.Nested);
+            return new Arg(nested == null ? ArgKind.Raw : arg.Kind, Dm.replacetext(arg.Text, mark, value), arg.Number, arg.Gender, nested);
+        }
+    }
+
+    /// <summary>
     /// A text that has no key: exactly <c>Dm.text(template, args)</c>, and never recorded. Only for text held in data
     /// and passed on, and for code that has not been given keys yet (the locale tool's <c>assign-keys</c> gives them).
     /// </summary>
@@ -198,6 +221,16 @@ public static class I18n
         => args != null && args.Length == 0 && template != null && template.IndexOf('[') < 0 && template.IndexOf('\\') < 0
             ? template
             : Dm.text(template, args);
+
+    /// <summary><paramref name="shown"/>, what a window is sent, with the records of the texts in it; <see cref="MadeIn"/> gives them back.</summary>
+    public static string WithMade(string shown, IReadOnlyDictionary<string, Record> made)
+    {
+        if (made.Count > 0) Of(World.Current).InShown.AddOrUpdate(shown, made);
+        return shown;
+    }
+
+    /// <summary>The records of the texts made with values that <paramref name="shown"/>, a string made in <paramref name="world"/>, holds, by the text; null when it holds none.</summary>
+    public static IReadOnlyDictionary<string, Record> MadeIn(World world, string shown) => shown != null && Of(world).InShown.TryGetValue(shown, out var made) ? made : null;
 
     /// <summary>The record of an English text the current world made, or null.</summary>
     public static Record Find(string english)
@@ -254,8 +287,16 @@ public static class I18n
     private static Record Shown(Store store, string text, string shown)
     {
         Record kept = OfString(text);
-        if (kept is { Args.Length: > 0 } && store is { Recording: true }) Put(store, shown, kept);
+        if (store is { Recording: true }) PutAll(store, shown, kept);
         return kept;
+    }
+
+    // A record and those of its values: a description of several lines is shown, and looked up, line by line.
+    private static void PutAll(Store store, string text, Record record)
+    {
+        if (record is not { Args.Length: > 0 } || string.IsNullOrEmpty(text)) return;
+        Put(store, text, record);
+        foreach (Arg arg in record.Args) PutAll(store, arg.Text, arg.Nested);
     }
 
     // store: what the current world remembers, or null outside a world
@@ -278,7 +319,10 @@ public static class I18n
             case string s:
             {
                 string shown = DmTextRender.StripMarkers(s);
-                Record made = Shown(store, s, shown) ?? ByValue(store, s);
+                Record made = Shown(store, s, shown);
+                // Found by its value, it may be the text that only adds a space to this one ("[] " with an icon in it): that text's value
+                // is what is given here, else each use would wrap it once more.
+                if (made == null && (made = ByValue(store, s)) is { Args: [var only] } && only.Text == s && made.Key.Render([s]) != s) return only;
                 return made != null ? new Arg(ArgKind.Nested, shown, nested: made) : new Arg(ArgKind.Raw, s);
             }
             case double or float or int or long or short or byte:

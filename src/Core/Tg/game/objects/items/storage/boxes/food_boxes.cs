@@ -394,7 +394,7 @@ public partial class obj_item_storage_box_gum_happiness : obj_item_storage_box_g
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(25))
-            desc += I18n.T(Tx.you_can_faintly_make_out_the_word);
+            desc = I18n.Kept(Tx.text_2, desc, I18n.T(Tx.you_can_faintly_make_out_the_word));
         return dot;
     }
 }

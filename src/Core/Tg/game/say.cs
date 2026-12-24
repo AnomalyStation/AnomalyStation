@@ -479,7 +479,12 @@ public static partial class GlobalProcs
     {
         if (speaker is atom_movable_virtualspeaker { source: not null } radio)
             speaker = radio.source;
-        if (speaker is mob { ckey: not null } || words is not string text)
+        if (words is not string text)
+            return null;
+        // words that never went through say() (it encodes them into a new string) and are known as the game's own: what a hallucination makes a player say
+        if (I18n.OfString(text) is { } known)
+            return known;
+        if (speaker is mob { ckey: not null })
             return null;
         string plain = html_decode(text); // say() encodes what it is given
         return I18n.Find(text) ?? I18n.Find(plain) ?? I18n.Find(mob_line(plain) as string);
@@ -493,9 +498,22 @@ public static partial class GlobalProcs
     {
         if (text is not string line || !I18n.IsRecording(World.CurrentOrNull) || I18n.IsVerbatim(line) || I18n.Find(line) != null)
             return text;
-        Dictionary<string, TextKey> keys = TgState.Current.mob_line__keys
-            ??= TextKey.All([typeof(Texts.misc_speech)]).Values.ToDictionary(key => key.Text);
-        return keys.TryGetValue(line, out TextKey key) ? I18n.As(line, key) : text;
+        return mob_line__keys.TryGetValue(line.Replace("[", "\\["), out TextKey key) ? I18n.As(line, key) : text;
+    }
+
+    // The keys of what mobs say and do by their types' data and of the lines of the strings folder, by the template: a line with a word picked for it has "[]" there.
+    private static Dictionary<string, TextKey> mob_line__keys
+    {
+        get
+        {
+            if (TgState.Current.mob_line__keys is { } known)
+                return known;
+            Dictionary<string, TextKey> keys = new(StringComparer.Ordinal);
+            foreach (Type texts in new[] { typeof(Texts.misc_speech), typeof(Texts.misc_strings) })
+                foreach (TextKey key in TextKey.All([texts]).Values)
+                    keys.TryAdd(key.Template, key);
+            return TgState.Current.mob_line__keys = keys;
+        }
     }
 
     /**
@@ -721,6 +739,6 @@ public partial class atom_movable_virtualspeaker : atom_movable
 
 public sealed partial class TgState
 {
-    // the keys of what mobs say and do by their types' data, by the text
+    // GlobalProcs.mob_line__keys, once it is made
     internal Dictionary<string, TextKey> mob_line__keys;
 }

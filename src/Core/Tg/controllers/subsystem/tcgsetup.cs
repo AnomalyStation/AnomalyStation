@@ -121,7 +121,8 @@ public partial class datum_controller_subsystem_trading_card_game : datum_contro
             search_through = replacetext(search_through, Dm.text("{$[]}", keyword), replacement);
         }
 
-        return search_through;
+        // the rules that have an entry keep it, with the keywords as their values
+        return strings_line(starting_text, @"\{\$([^}]*)\}", match => keywords[match.Groups[1].Value]) is string known && Dm.eq(known, search_through) ? known : search_through;
     }
 
     ///Loads the contents of a json file into our global card list

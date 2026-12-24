@@ -1,0 +1,1 @@
+sample = Sample #{ $a1 }

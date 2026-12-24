@@ -32,3 +32,5 @@ rapid-construction-device-rcd = устройство быстрого строи
     .ins = устройством быстрого строительства
     .pre = устройстве быстрого строительства
     .gender = neuter
+# machine draft
+access-control = Контроль доступа

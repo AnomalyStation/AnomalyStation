@@ -1,6 +1,7 @@
 using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Maptext;
+using Anomaly.Client.Shared.Tgui;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Locale;
 using Anomaly.Protocol;
@@ -88,6 +89,67 @@ public class ClientLocTests
         });
     }
 
+    /// <summary>
+    /// A text of a window's data that was made with values is shown from its record, alone, in a label joined by the client and as a value of the
+    /// client's own text; a text put together from pieces has each piece translated, by its record or its English, between its tags too.
+    /// </summary>
+    [Fact]
+    public void AWindowsMadeText_IsShownFromItsRecord()
+    {
+        TextKey wine = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_drinks_alcohol_reagents.mixed_wine;
+        TextKey joined = Anomaly.Core.Tg.Texts.__HELPERS__string_lists.joined, search = Anomaly.Client.Texts.client_Shared_Tgui_Interfaces_StackCrafting.amount;
+        WithLanguage(folder =>
+        {
+            Write(folder, wine, "зк вино ({ $a1 })\n    .gen = зк вина ({ $a1 })");
+            Write(folder, YourName, "имя зк");
+            Write(folder, joined, "{ WORD($a1) }"); // it is only its pieces in every language, whatever a language says of it
+            Write(folder, search, "Нет { CASE($a1, \"gen\") }");
+        }, () =>
+        {
+            Assert.Null(Loc.Find("Mixed zq Wine"));
+            Loc.Learn(new Dictionary<string, TextRecord>
+            {
+                ["Mixed zq Wine"] = new(wine.Hash, [new TextArg(TextArgKind.Raw, "zq")]),
+                ["<b>your name</b>, typed your name, Mixed zq Wine"] = new(joined.Hash,
+                    [new TextArg(TextArgKind.Raw, "<b>your name</b>"), new TextArg(TextArgKind.Raw, ", "), new TextArg(TextArgKind.Verbatim, "typed your name"), new TextArg(TextArgKind.Raw, ", "),
+                        new TextArg(TextArgKind.Nested, "Mixed zq Wine", Nested: new(wine.Hash, [new TextArg(TextArgKind.Raw, "zq")]))]),
+            });
+            Assert.Equal("зк вино (zq)", Loc.T("Mixed zq Wine"));
+            Assert.Equal("зк вино (zq): 5", Loc.T("Mixed zq Wine: 5"));
+            Assert.Equal("Нет зк вина (zq)", Loc.T(search, "Mixed zq Wine"));
+            Assert.True(Loc.Matches("вино", "Mixed zq Wine"));
+            Assert.Equal("<b>имя зк</b>, typed your name, зк вино (zq)", Loc.TextOf("<b>your name</b>, typed your name, Mixed zq Wine"));
+            Assert.Equal("<h1>зк вино (zq)</h1><p>имя зк</p>", Loc.Page("<h1>Mixed zq Wine</h1><p>your name</p>"));
+        });
+        Assert.Equal("Mixed zq Wine", Loc.T("Mixed zq Wine"));
+    }
+
+    [Fact]
+    public void AnAmount_IsShownWithItsUnitAndAListSortedAsItIsShown()
+    {
+        var units = typeof(Anomaly.Client.Texts.client_Shared_Locale_Loc);
+        TextKey Unit(string name) => (TextKey)units.GetField("unit_" + name).GetValue(null);
+        WithLanguage(folder =>
+        {
+            Write(folder, Unit("u"), "{ $a1 } зк");
+            Write(folder, Unit("k"), "{ $a1 } К");
+            Write(folder, Unit("sheets"), "{ $a1 } { $a1 ->\n    [one] лист\n    [few] листа\n   *[many] листов\n }");
+            Write(folder, YourName, "аа зк");
+            Write(folder, Anomaly.Client.Texts.client_ConnectScreen.host, "яя зк");
+        }, () =>
+        {
+            Assert.Equal("10 зк", Loc.T("10u"));
+            Assert.Equal("293.15 К", Loc.T("293.15 K"));
+            Assert.Equal("аа зк 10 зк", Loc.T("your name 10u"));
+            Assert.Equal("аа зк: 2 зк", Loc.T("your name: 2u"));
+            Assert.Equal(["1 лист", "3 листа", "5 листов"], new[] { "1 sheet", "3 sheets", "5 sheets" }.Select(Loc.T));
+            Assert.Equal("5 kW", Loc.T("5 kW")); // the language has no such unit
+            Assert.Equal(["your name", "Host"], new[] { "Host", "your name" }.OrderBy(text => text, Loc.Order));
+        });
+        Assert.Equal(["Host", "your name"], new[] { "your name", "Host" }.OrderBy(text => text, Loc.Order));
+        Assert.Equal("10u", Loc.T("10u"));
+    }
+
     [Fact]
     public void ALabelOfAnAction_IsShownByItsRecordElseByItsEnglish()
     {
@@ -133,6 +195,15 @@ public class ClientLocTests
         });
     }
 
+    /// <summary>A tooltip comes with no records: its line about an item's force is one text, so the value agrees with the label.</summary>
+    [Fact]
+    public void AnItemsForce_IsOneTextWithItsLabel()
+        => WithLanguage(folder =>
+        {
+            Write(folder, Anomaly.Core.Tg.Texts.game_objects_items.force_low, "<b>Сила:</b> низкая");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_phrases.low, "низких");
+        }, () => Assert.Equal("Zq thing<br><b>Сила:</b> низкая", Loc.Html("Zq thing<br><b>Force:</b> low")));
+
     /// <summary>What windows make of the names in their data: a job alone or after a name, amounts, lists. Names nobody knows stay.</summary>
     [Fact]
     public void NamesInWindowData_AreShownInTheLanguageAndFoundByIt()
@@ -153,6 +224,7 @@ public class ClientLocTests
             Assert.Equal("зк лом 2.5u", Loc.T(crowbar + " 2.5u"));
             Assert.Equal("зк лом (12)", Loc.T(crowbar + " (12)"));
             Assert.Equal("зк лом 2x, зк ключ", Loc.T($"{crowbar} 2x, {wrench}"));
+            Assert.Equal("Зк лом\u00A04x", Loc.T(TguiFormat.CssCapitalize(crowbar) + "\u00A04x")); // the crafting window: a space that breaks no line
             Assert.Null(Loc.Find($"Zq take it, {wrench}")); // a sentence, not a list of names
 
             Assert.True(Loc.Matches("ЛОМ", crowbar));
@@ -275,8 +347,12 @@ public class ClientLocTests
         string Line(TextKey key, params Anomaly.Protocol.TextArg[] args)
             => Loc.Html("zq line", [new Anomaly.Protocol.TextRun(0, new Anomaly.Protocol.TextRecord(key.Hash, args))]);
         static Anomaly.Protocol.TextArg Raw(string text) => new(Anomaly.Protocol.TextArgKind.Raw, text);
+        TextKey examined = Anomaly.Core.Tg.Texts.game_atom_atom_examine.text; // "<i>[]</i>", around a description
+        TextKey described = Anomaly.Core.Tg.Texts.misc_descriptions.free_pills_at_no_cost_how_could;
         WithLanguage(folder =>
         {
+            Write(folder, described, "зк тир");
+            Write(folder, Anomaly.Core.Tg.Texts.misc_jobs.assistant, "Зк ассистент\n    .pre = Зк ассистенте");
             Write(folder, Anomaly.Core.Tg.Texts.misc_pronouns.he, "зк он\n    .gender = male");
             Write(folder, Anomaly.Core.Tg.Texts.misc_zones.chest, "зк грудь\n    .pre = зк груди");
             Write(folder, Anomaly.Core.Tg.Texts.misc_verbs.slashes, "зк режет");
@@ -302,6 +378,14 @@ public class ClientLocTests
             // a word that is a verb and a noun: the verb where the sentence asks for a word, the noun where it asks for a form
             Assert.Equal("male: Зк он зк режете", Line(kicks, Raw("He"), Raw("cut")));
             Assert.Equal("chest: зк порезе", Line(pulses, Raw("chest"), Raw("cut")));
+            // a word that code picked with the space after it, and a job in small letters
+            Assert.Equal("male: Зк он  зк режет", Line(kicks, Raw("He "), Raw("slashes")));
+            Assert.Equal("chest: зк груди", Line(pulses, Raw("chest"), Raw("chest "))); // the line's own end has no space
+            Assert.Equal("chest: зк ассистенте", Line(pulses, Raw("chest"), Raw("assistant")));
+            Assert.Equal("chest: Зк ассистенте", Line(pulses, Raw("chest"), Raw("Assistant")));
+            // a description picked from a list has no record: inside a text that is only marks around it, it is found by its English; a word or a name is not
+            Assert.Equal("<i>зк тир</i>", Loc.Html("<i>a shot</i>", [new Anomaly.Protocol.TextRun(0, new Anomaly.Protocol.TextRecord(examined.Hash, [Raw(described.Shown)]))]));
+            Assert.Equal("<i>chest</i>", Loc.Html("<i>chest</i>", [new Anomaly.Protocol.TextRun(0, new Anomaly.Protocol.TextRecord(examined.Hash, [Raw("chest")]))]));
             // a plant's name, which code puts in small letters
             Assert.Equal("chest: Зк яблоне", Line(pulses, Raw("chest"), Raw("Apple Tree")));
             Assert.Equal("chest: зк яблоне", Line(pulses, Raw("chest"), Raw("apple tree")));

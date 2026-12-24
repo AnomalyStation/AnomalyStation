@@ -35,7 +35,7 @@ overall-brute-burn-toxin-suffocation = <tr><td><b>Итого:</b></td><td><b>{ $
 # machine draft
 organ-data-organ-dmg-status = <u><b>Данные об органах:</b></u><table class='ml-2'><tr><td style='width:10em;'><b>Орган:</b></td><td style='width:6em;'><b>Урон</b></td><td style='width:30em;'><b>Состояние</b></td></tr>
 # machine draft
-missing = <tr><td><b>{ $a1 }:</b></td><td>-</td><td><u>Отсутствует</u></td></tr>
+missing = <tr><td><b>{ WORD($a1) }:</b></td><td>-</td><td><u>Отсутствует</u></td></tr>
 # BandaStation: code/modules/surgery/bodyparts/_bodyparts.dm
 ok = невредимой
 # machine draft

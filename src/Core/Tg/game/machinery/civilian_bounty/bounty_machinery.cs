@@ -108,12 +108,12 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
                 continue;
             if (Dm.truthy(inserted_scan_id.registered_account.civilian_bounty.applies_to(possible_shippable as obj)))
             {
-                status_report += I18n.T(Tx.target_applicable);
+                status_report = text_of_pieces("", status_report, I18n.T(Tx.target_applicable));
                 playsound(loc, Dm.resource("sound/machines/synth/synth_yes.ogg"), 30, TRUE);
                 return null;
             }
         }
-        status_report += I18n.T(Tx.not_applicable);
+        status_report = text_of_pieces("", status_report, I18n.T(Tx.not_applicable));
         playsound(loc, Dm.resource("sound/machines/synth/synth_no.ogg"), 30, TRUE);
         return null;
     }
@@ -171,7 +171,7 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
 
         if (active_count >= 1)
         {
-            status_report += I18n.T(Tx.bounty_target_found_x, active_count > 1 ? "s" : "", active_count);
+            status_report = text_of_pieces("", status_report, I18n.Kept(Tx.bounty_target_found_x, active_count > 1 ? "s" : "", active_count));
 
             SStgui.update_uis(this); //update Ui data to display how much of the bounty remains
         }
@@ -214,7 +214,7 @@ public partial class obj_machinery_computer_piratepad_control_civilian : obj_mac
         }
         if (active_count >= 1)
         {
-            status_report += I18n.T(Tx.x_bount_completed_please_give_your_bount, active_count, active_count > 1 ? "ies" : "y", active_count > 1 ? "s" : "");
+            status_report = text_of_pieces("", status_report, I18n.Kept(Tx.x_bount_completed_please_give_your_bount, active_count, active_count > 1 ? "ies" : "y", active_count > 1 ? "s" : ""));
         }
 
         if (Dm.truthy(check_global))

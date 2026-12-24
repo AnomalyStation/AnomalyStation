@@ -328,12 +328,12 @@ public partial class datum_ai_laws : datum
         DmList data = Dm.list();
 
         if (Dm.truthy(include_zeroth) && Dm.truthy(zeroth))
-            Dm.append(data, Dm.text("[] []", Dm.truthy(show_numbers) ? "0:" : "", Dm.truthy(render_html) ? Dm.text("<font color='#ff0000'><b>[]</b></font>", zeroth) : zeroth));
+            Dm.append(data, I18n.T(Tx.law, Dm.truthy(show_numbers) ? "0:" : "", Dm.truthy(render_html) ? I18n.T(Tx.text, mob_line(zeroth)) : mob_line(zeroth)));
 
         foreach (object law in Dm.each(hacked))
         {
             if (Dm.length(law) > 0)
-                Dm.append(data, Dm.text("[] []", Dm.truthy(show_numbers) ? Dm.text("[]:", ion_num()) : "", Dm.truthy(render_html) ? Dm.text("<font color='#c00000'>[]</font>", law) : law));
+                Dm.append(data, I18n.T(Tx.law, Dm.truthy(show_numbers) ? Dm.text("[]:", ion_num()) : "", Dm.truthy(render_html) ? I18n.T(Tx.text_2, mob_line(law)) : mob_line(law)));
         }
 
         float number = 1;
@@ -351,7 +351,7 @@ public partial class datum_ai_laws : datum
         {
             if (Dm.length(law) > 0)
             {
-                Dm.append(data, Dm.text("[] []", Dm.truthy(show_numbers) ? Dm.text("[]:", Dm.truthy(is_ioned) ? ion_num() : number) : "", Dm.truthy(render_html) ? Dm.text("<font color='#990099'>[]</font>", law) : law));
+                Dm.append(data, I18n.T(Tx.law, Dm.truthy(show_numbers) ? Dm.text("[]:", Dm.truthy(is_ioned) ? ion_num() : number) : "", Dm.truthy(render_html) ? I18n.T(Tx.text_3, mob_line(law)) : mob_line(law)));
                 if (!Dm.truthy(is_ioned))
                     number++;
             }

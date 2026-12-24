@@ -12,3 +12,4 @@ no-goal-required-for-this-id = No goal required for this ID.
 id = ID: { $a1 }.
 points-collected = Points Collected: { $a1 } / { $a2 }.
 collect-points-by-bringing-smelted-miner = Collect points by bringing smelted minerals to the Labor Shuttle stacking machine. Reach your quota to earn your release.
+you-are-points-away = You are { $a1 } points away.

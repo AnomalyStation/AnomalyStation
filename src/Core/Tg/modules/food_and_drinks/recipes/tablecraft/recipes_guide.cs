@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_recipes_tablecraft_recipes_guide;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class datum_crafting_recipe_food_order : datum_crafting_recipe_fo
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        name = Dm.text("Store Bought []", name);
+        name = I18n.Kept(Tx.store_bought, name);
     }
 }
 
@@ -71,6 +72,6 @@ public partial class datum_crafting_recipe_food_biogenerator : datum_crafting_re
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        name = Dm.text("Synthetic []", name);
+        name = I18n.Kept(Tx.synthetic, name);
     }
 }

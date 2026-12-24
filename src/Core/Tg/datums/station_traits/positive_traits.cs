@@ -294,7 +294,7 @@ public partial class datum_station_trait_random_event_weight_modifier_wise_cows 
     public override object get_pulsar_message()
     {
         object advisory_string = I18n.T(Tx.advisory_level_cow_planet); //We're gonna go fast and we're gonna go far.
-        advisory_string = Dm.add(advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_cow_plane));
+        advisory_string = text_of_pieces("", advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_cow_plane));
         return advisory_string;
     }
 }
@@ -332,7 +332,7 @@ public partial class datum_station_trait_random_event_weight_modifier_assistant_
     public override object get_pulsar_message()
     {
         object advisory_string = I18n.T(Tx.advisory_level_grey_sky);
-        advisory_string = Dm.add(advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_grey_sky));
+        advisory_string = text_of_pieces("", advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_grey_sky));
         return advisory_string;
     }
 }

@@ -23,7 +23,7 @@ public partial class datum_station_trait_bananium_shipment : datum_station_trait
     public override object get_pulsar_message()
     {
         object advisory_string = I18n.T(Tx.advisory_level_clown_planet);
-        advisory_string = Dm.add(advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_clown_pla));
+        advisory_string = text_of_pieces("", advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_clown_pla));
         return advisory_string;
     }
 }
@@ -120,7 +120,7 @@ public partial class datum_station_trait_announcement_intern : datum_station_tra
     public override object get_pulsar_message()
     {
         object advisory_string = I18n.T(Tx.advisory_level_title_here);
-        advisory_string = Dm.add(advisory_string, I18n.T(Tx.copy_paste_the_summary_provided_by_the));
+        advisory_string = text_of_pieces("", advisory_string, I18n.T(Tx.copy_paste_the_summary_provided_by_the));
         return advisory_string;
     }
 }

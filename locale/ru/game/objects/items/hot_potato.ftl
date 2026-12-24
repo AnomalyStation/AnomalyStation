@@ -47,3 +47,41 @@ you-hear-a-mechanical-click-and-two = Вы слышите механически
 has-primed-a-hot-potato = { CAPITALIZE(CASE($a1, "nom")) } запускает Горячую картошку!
 # machine draft
 hot-hot-hot = Горячо-горячо-горячо!
+# machine draft
+primed = { GENDER($a1) ->
+         [female] активированная
+         [neuter] активированное
+         [plural] активированные
+        *[other] активированный
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+         [female] активированной
+         [neuter] активированного
+         [plural] активированных
+        *[other] активированного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+         [female] активированной
+         [neuter] активированному
+         [plural] активированным
+        *[other] активированному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+         [female] активированную
+         [neuter] активированное
+         [plural] активированные
+        *[other] активированный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+         [female] активированной
+         [neuter] активированным
+         [plural] активированными
+        *[other] активированным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+         [female] активированной
+         [neuter] активированном
+         [plural] активированных
+        *[other] активированном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

@@ -578,7 +578,7 @@ public partial class obj_item_shuttle_blueprints : obj_item
     // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:407
     public virtual object get_linked_name(obj_docking_port_mobile shuttle = null)
     {
-        return Dm.text("\\improper [] blueprints", shuttle.name);
+        return I18n.Kept(Tx.blueprints, shuttle.name);
     }
 
     // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:410

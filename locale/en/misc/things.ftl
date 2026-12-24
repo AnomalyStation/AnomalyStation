@@ -471,3 +471,7 @@ wrapping-sheet = wrapping sheet
 yellow-stained-glass-floor-tile = yellow stained glass floor tile
 yellow-titanium-floor-tile = yellow titanium floor tile
 zaukerite-crystal = zaukerite crystal
+colorful-reagent = Colorful Reagent
+liquid-electricity = Liquid Electricity
+slime-jelly = Slime Jelly
+space-lube = Space Lube

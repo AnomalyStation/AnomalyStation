@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_designs_AI_module_designs;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,6 +22,6 @@ public partial class datum_design_board_ai_law_rack : datum_design_board
         Type board = build_path;
         Type rack = Dm.initial(board, (obj_item_circuitboard b) => b.build_path);
         float law_slots = Dm.num(Dm.initial(rack, (obj_machinery_ai_law_rack r) => r.law_slots));
-        desc += Dm.text(" Can hold [] module[][].", law_slots, law_slots == 1 ? "" : "s", Dm.truthy(Dm.initial(rack, (obj_machinery_ai_law_rack r) => r.has_core_slot)) ? ", including a core module slot" : "");
+        desc = text_of_pieces(" ", desc, I18n.Kept(Tx.can_hold_module, law_slots, law_slots == 1 ? "" : "s", Dm.truthy(Dm.initial(rack, (obj_machinery_ai_law_rack r) => r.has_core_slot)) ? I18n.T(Tx.including_a_core_module_slot) : ""));
     }
 }

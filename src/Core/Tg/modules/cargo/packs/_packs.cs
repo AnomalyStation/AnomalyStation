@@ -364,7 +364,7 @@ public partial class datum_supply_pack_materials_gas_canisters : datum_supply_pa
                 pack.access = ACCESS_ATMOSPHERICS;
                 pack.access_view = ACCESS_ATMOSPHERICS;
             }
-            pack.crate_name = Dm.text("[] canister crate", canname);
+            pack.crate_name = I18n.Kept(Tx.canister_crate, canname);
             pack.id = Dm.text("[]([])", GetType(), canname);
 
             pack.cost = cost + moleCount * Dm.num(Dm.initial(gas, "base_value")) * 1.6f;

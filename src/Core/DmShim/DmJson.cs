@@ -32,20 +32,22 @@ internal static class DmJson
         NewLine = "\n",
     };
 
-    internal static string Encode(object value, bool pretty)
+    /// <param name="made">Gets the records of the texts made with values that the JSON holds, by the text (<see cref="I18n.Find"/>); null: none are looked for.</param>
+    internal static string Encode(object value, bool pretty, Dictionary<string, I18n.Record> made = null)
     {
         using var stream = new MemoryStream();
         using (var writer = new Utf8JsonWriter(stream, pretty ? PrettyOptions : CompactOptions))
         {
-            Write(writer, value, pretty, new HashSet<DmList>(ReferenceEqualityComparer.Instance), arrayItem: false);
+            Write(writer, value, pretty, new HashSet<DmList>(ReferenceEqualityComparer.Instance), arrayItem: false, made);
         }
         return Encoding.UTF8.GetString(stream.ToArray());
     }
 
     // `open` holds the lists being written around this value: "Situations where a list has a reference to itself will
     // cause the nested version to print a null value instead" (BYOND ref /proc/json_encode).
-    private static void Write(Utf8JsonWriter writer, object value, bool pretty, HashSet<DmList> open, bool arrayItem)
+    private static void Write(Utf8JsonWriter writer, object value, bool pretty, HashSet<DmList> open, bool arrayItem, Dictionary<string, I18n.Record> made)
     {
+        Note(value, made);
         // "In parity with DM, we give up and just print a 'null' at the maximum recursion" (OpenDream).
         if (writer.CurrentDepth >= MaxDepth)
         {
@@ -69,7 +71,7 @@ internal static class DmJson
                     writer.WriteNullValue();
                     return;
                 }
-                WriteList(writer, list, pretty, open);
+                WriteList(writer, list, pretty, open, made);
                 open.Remove(list);
                 return;
             case matrix m:
@@ -124,21 +126,29 @@ internal static class DmJson
     // A finite number as the writer writes it (the shortest text that reads back as the same float).
     private static string NumberText(float f) => f.ToString("R", CultureInfo.InvariantCulture);
 
-    private static void WriteList(Utf8JsonWriter writer, DmList list, bool pretty, HashSet<DmList> open)
+    private static void Note(object value, Dictionary<string, I18n.Record> made)
+    {
+        // a text without values is found by its English
+        if (made != null && (value as string ?? (value as IDmAtom)?.name) is { } text && I18n.Find(text) is { Args.Length: > 0 } record)
+            made.TryAdd(DmTextRender.StripMarkers(text), record);
+    }
+
+    private static void WriteList(Utf8JsonWriter writer, DmList list, bool pretty, HashSet<DmList> open, Dictionary<string, I18n.Record> made)
     {
         object[] items = list.CopyItems();
         if (!list.HasAssociations)
         {
             writer.WriteStartArray();
-            foreach (object item in items) Write(writer, item, pretty, open, arrayItem: true);
+            foreach (object item in items) Write(writer, item, pretty, open, arrayItem: true, made);
             writer.WriteEndArray();
             return;
         }
         writer.WriteStartObject();
         foreach (object item in items)
         {
+            Note(item, made);
             writer.WritePropertyName(DmTextRender.StripMarkers(DmTextRender.Plain(item)));
-            if (list.TryGetAssociated(item, out object associated)) Write(writer, associated, pretty, open, arrayItem: false);
+            if (list.TryGetAssociated(item, out object associated)) Write(writer, associated, pretty, open, arrayItem: false, made);
             else writer.WriteNullValue();
         }
         writer.WriteEndObject();

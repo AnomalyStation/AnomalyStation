@@ -1,5 +1,5 @@
 # machine draft
-reporting-levels-of-paranormal-activity = Сообщается об уровне паранормальной активности: { $a1 }!
+reporting-levels-of-paranormal-activity = Сообщается об уровне паранормальной активности: { WORD($a1) }!
 # machine draft
 sniffer-turned = нюхач { $a1 ->
         [on] включён

@@ -1,2 +1,2 @@
 # machine draft
-stained = запачканное кровью
+stained = в пятнах { CASE($a1, "gen") }

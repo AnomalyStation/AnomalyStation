@@ -150,3 +150,5 @@ check-cistern = Проверить бачок
 remove-reclaimer = Снять регенератор
 # machine draft
 install-reclaimer = Установить регенератор
+# machine draft
+its-a-secret = { $a1 } Это секрет!

@@ -3026,3 +3026,5 @@ obj-item-clothing-under-trek-engsec--desc = Устаревшая форма оф
 obj-item-clothing-under-trek-medsci--desc = Устаревшая форма офицеров медицинской и научной служб.
 # machine draft
 obj-item-clothing-under-trek-q--desc = С этой формой что-то не так...
+# machine draft
+obj-item-clothing-under-misc-adminsuit--desc = Кибернетически улучшенный комбинезон для административной работы.

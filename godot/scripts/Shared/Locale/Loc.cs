@@ -1,6 +1,7 @@
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Locale;
+using Tx = Anomaly.Client.Texts.client_Shared_Locale_Loc;
 
 namespace Anomaly.Client.Shared;
 
@@ -65,7 +66,9 @@ public static class Loc
         {
             var text = (string)shown[i];
             // windows pass many numbers already written out; one that reads back the same is still a number
-            values[i] = double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double number)
+            values[i] = Messages is { } language && RecordOf(text) is { } record
+                    ? ArgsOf(language, new Anomaly.Protocol.TextRecord(0, [new(Anomaly.Protocol.TextArgKind.Nested, text, Nested: record)]), Walk)[0]
+                : double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double number)
                     && number.ToString(System.Globalization.CultureInfo.InvariantCulture) == text ? new LocaleArg(text, number)
                 // a name keeps its entry, for its grammatical forms
                 : EntryOf(text) != null ? new LocaleArg(text)
@@ -106,8 +109,54 @@ public static class Loc
         => string.Join(" ", english).Contains(search, StringComparison.OrdinalIgnoreCase)
             || english.Any(text => Find(text)?.Contains(search, StringComparison.OrdinalIgnoreCase) == true);
 
+    /// <summary>
+    /// How a list of the game's texts is sorted: as the player sees them, in English by their characters as tgui sorts.
+    /// </summary>
+    public static IComparer<string> Order => OrderOr(StringComparer.Ordinal);
+
+    /// <summary><see cref="Order"/> for a list that sorts its English in another way.</summary>
+    public static IComparer<string> OrderOr(IComparer<string> english)
+        => Messages == null ? english : Comparer<string>.Create((a, b) => string.Compare(T(a), T(b), StringComparison.OrdinalIgnoreCase));
+
     // A whole text of the interface: a job's title stands alone in many windows, so there it is more than a word of a sentence; so do a plant and a piece of a stack.
-    private static string Label(string text, bool jobs = true) => Whole(text) ?? (jobs ? JobTitle(text) : null);
+    private static string Label(string text, bool jobs = true) => (Made(text) is { } made ? Settled(made) : null) ?? Whole(text) ?? (jobs ? JobTitle(text) : null);
+
+    // The records of the texts that windows' data holds and the game made with values, by their English, the oldest first.
+    private static readonly Dictionary<string, Anomaly.Protocol.TextRecord> MadeTexts = new(StringComparer.Ordinal);
+    private static readonly Queue<string> MadeOrder = new();
+    // shortcut: a window that stays open while this many other texts arrive shows its oldest ones in English, raise it if that is ever seen
+    private const int MadeLimit = 20000;
+
+    /// <summary>
+    /// Remembers the records that came with a window's data (<see cref="Anomaly.Protocol.UiWindowMessage.Texts"/>): from now on their English is
+    /// shown in the language wherever a window draws it, alone or as a part of a label.
+    /// </summary>
+    public static void Learn(IReadOnlyDictionary<string, Anomaly.Protocol.TextRecord> texts)
+    {
+        if (texts == null) return;
+        lock (Cache)
+        {
+            foreach ((string english, Anomaly.Protocol.TextRecord record) in texts)
+            {
+                if (!MadeTexts.ContainsKey(english)) MadeOrder.Enqueue(english);
+                MadeTexts[english] = record;
+            }
+            while (MadeTexts.Count > MadeLimit) MadeTexts.Remove(MadeOrder.Dequeue());
+            // what was looked up before its record came; a settled text answers itself and stays
+            foreach ((string english, string found) in Cache)
+                if (!ReferenceEquals(english, found)) Cache.Remove(english);
+        }
+    }
+
+    private static Anomaly.Protocol.TextRecord RecordOf(string text)
+    {
+        lock (Cache) return MadeTexts.GetValueOrDefault(text);
+    }
+
+    private static string Made(string text) => RecordOf(text) is { } record ? Render(Framed(record), Walk) : null;
+
+    // the texts of the game in a piece of its HTML
+    private static string Walk(string html) => LocaleHtml.Translate(html, part => Whole(part));
 
     private static string JobTitle(string text)
     {
@@ -119,13 +168,30 @@ public static class Loc
 
     private static readonly string[] Joints = [": ", " | ", " - "];
 
-    // a name with its amount before or after it, as windows write it: "2x crowbar", "water 10u", "iron sheet 5x"
+    // a name with its amount before or after it, as windows write it: "2x crowbar", "water 10u", "iron sheet 5x" (the space may be one that breaks no line)
     private static readonly System.Text.RegularExpressions.Regex Counted =
-        new(@"^(\d[\d.]*x )(.+)$|^(.+)( \d[\d.]*[xu])$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        new(@"^(\d[\d.]*x )(.+)$|^(.+)([ \u00A0]\d[\d.]*[xu])$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    // an amount with its unit, as windows write it: "10u", "293.15 K", "90.00 kW", "~3 s"
+    private static readonly System.Text.RegularExpressions.Regex Amount =
+        new(@"^(~?-?\d[\d.,\u2009]*(?:e[-+]?\d+)?) ?([A-Za-z]+)$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    private static readonly Dictionary<string, TextKey> Units = new(StringComparer.Ordinal)
+    {
+        ["u"] = Tx.unit_u, ["s"] = Tx.unit_s, ["K"] = Tx.unit_k, ["L"] = Tx.unit_l, ["cr"] = Tx.unit_cr, ["mol"] = Tx.unit_mol, ["kPa"] = Tx.unit_kpa,
+        ["W"] = Tx.unit_w, ["kW"] = Tx.unit_kw, ["MW"] = Tx.unit_mw, ["GW"] = Tx.unit_gw, ["J"] = Tx.unit_j, ["kJ"] = Tx.unit_kj, ["MJ"] = Tx.unit_mj, ["GJ"] = Tx.unit_gj,
+        ["sheet"] = Tx.unit_sheets, ["sheets"] = Tx.unit_sheets,
+    };
+
+    private static string InUnits(string text)
+        => Amount.Match(text) is { Success: true } amount && Units.TryGetValue(amount.Groups[2].Value, out TextKey unit) && Entry(unit) is var (group, name) && Messages.Has(group, name)
+            ? T(unit, amount.Groups[1].Value) : null;
 
     private static string Parts(string text, bool record)
     {
         static string Part(string part) => Label(part) ?? Parts(part, record: false);
+
+        if (InUnits(text) is { } measured) return measured;
 
         // a list of names: only when every one of them is known, for a sentence has commas too
         if (text.Contains(", "))
@@ -157,7 +223,7 @@ public static class Loc
             if (headFound != null || innerFound != null) return (headFound ?? head) + " (" + (innerFound ?? inner) + ")";
         }
         if (Counted.Match(text) is { Success: true } counted && Label(counted.Groups[2].Value + counted.Groups[3].Value) is { } thing)
-            return counted.Groups[1].Value + thing + counted.Groups[4].Value;
+            return counted.Groups[1].Value + thing + (counted.Groups[4].Value is { Length: > 1 } after && InUnits(after.Substring(1)) is { } volume ? after[0] + volume : counted.Groups[4].Value);
         return Words(text, record);
     }
 
@@ -215,9 +281,10 @@ public static class Loc
         System.Threading.Tasks.Parallel.ForEach(classes, type => System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle));
         Dictionary<ulong, TextKey> keys = TextKey.All(classes);
         ILookup<bool, TextKey> plain = keys.Values.Where(key => key.Shown != null).ToLookup(key => FluentMessages.IsWords(Entry(key).Group));
-        // a plant's name ("Apple Tree") is in small letters inside a sentence
-        _words = plain[true].OrderBy(key => key.Id, StringComparer.Ordinal)
-            .SelectMany(key => Entry(key).Group == "misc/things" && key.Shown.ToLowerInvariant() is var small && small != key.Shown ? new[] { (key.Shown, key), (small, key) } : [(key.Shown, key)])
+        // a plant's name ("Apple Tree") and a job are in small letters inside a sentence; a word that has them itself comes first
+        TextKey[] words = [.. plain[true].OrderBy(key => key.Id, StringComparer.Ordinal)];
+        _words = words.Select(key => (key.Shown, key))
+            .Concat(words.Where(key => Entry(key).Group is "misc/things" or "misc/jobs" && key.Shown.ToLowerInvariant() != key.Shown).Select(key => (key.Shown.ToLowerInvariant(), key)))
             .ToLookup(word => word.Item1, word => word.key, StringComparer.Ordinal);
         _byText = plain[false].OrderBy(Rank).ToLookup(key => key.Shown, StringComparer.OrdinalIgnoreCase);
         _keys = keys;
@@ -306,7 +373,10 @@ public static class Loc
     }
 
     /// <summary>The translation of a whole text of the game (a paper found in a ruin), never of a part of it: a player's own text stays as written.</summary>
-    public static string TextOf(string english) => Whole(english) ?? english;
+    public static string TextOf(string english) => english == null ? null : Made(english) ?? Whole(english.Trim()) ?? english;
+
+    /// <summary>A page of the game's HTML that a window shows, with the texts in it translated part by part.</summary>
+    public static string Page(string html) => Messages == null ? html : LocaleHtml.Translate(html, part => Made(part) ?? Whole(part));
 
     // A text found with no key, by its English. tg capitalizes names and the starts of sentences in code, so a text
     // with a capital that the entry's own English lacks is shown with a capital.
@@ -341,9 +411,15 @@ public static class Loc
         // line: they are rendered inside it too. The depth bounds a record whose argument is its own text.
         string Part(string part, int depth)
             => (recorded.TryGetValue(part, out Anomaly.Protocol.TextRecord record)
-                ? Render(record, raw => depth < Anomaly.Protocol.TextRecords.MaxDepth ? LocaleHtml.Translate(raw, inner => Part(inner, depth + 1)) : raw) : null) ?? Whole(part);
+                ? Render(Framed(record), raw => depth < Anomaly.Protocol.TextRecords.MaxDepth ? LocaleHtml.Translate(raw, inner => Part(inner, depth + 1)) : raw) : null) ?? Whole(part);
         return LocaleHtml.Translate(html, part => Part(part, 1), missed);
     }
+
+    // A text that is only its one value inside marks, and that value has no record: a description picked from a list of the types' data ("<i>[]</i>" in an
+    // examine box). It is found by its English, as a text with no record is; never as a name.
+    private static Anomaly.Protocol.TextRecord Framed(Anomaly.Protocol.TextRecord record)
+        => record.Args is [{ Kind: Anomaly.Protocol.TextArgKind.Raw } value] && _keys.TryGetValue(record.Key, out TextKey key) && IsFrame(key) && Whole(value.Text, of => !IsName(of)) is { } found
+            ? record with { Args = [value with { Text = found }] } : record;
 
     /// <summary>
     /// The name of a thing that the server sent with its record: rendered from it, else found by its English text as any other.
@@ -393,6 +469,8 @@ public static class Loc
         return text;
     }
 
+    private static readonly TextKey Joined = Anomaly.Core.Tg.Texts.__HELPERS__string_lists.joined;
+
     // A record in the language: null when the language has no message for its key. <tagged> translates an argument that holds tags.
     private static string Render(Anomaly.Protocol.TextRecord record, Func<string, string> tagged)
     {
@@ -402,13 +480,15 @@ public static class Loc
 
     private static LocaleArg[] ArgsOf(FluentMessages messages, Anomaly.Protocol.TextRecord record, Func<string, string> tagged)
     {
+        // a text of the game put together from pieces: a piece that has no record is a text of its own too
+        if (record.Key == Joined.Hash) tagged = Walk;
         var args = new LocaleArg[record.Args.Length];
         for (int i = 0; i < args.Length; i++)
         {
             Anomaly.Protocol.TextArg a = record.Args[i];
             switch (a.Kind)
             {
-                case Anomaly.Protocol.TextArgKind.Raw: args[i] = new LocaleArg(a.Text.Contains('<') ? tagged(a.Text) : a.Text) { Raw = true }; break;
+                case Anomaly.Protocol.TextArgKind.Raw: args[i] = new LocaleArg(a.Text.Contains('<') || record.Key == Joined.Hash ? tagged(a.Text) : a.Text) { Raw = true }; break;
                 case Anomaly.Protocol.TextArgKind.Verbatim: args[i] = new LocaleArg(a.Text) { Raw = true, Verbatim = true }; break;
                 case Anomaly.Protocol.TextArgKind.Number: args[i] = new LocaleArg(a.Text, a.Number); break;
                 case Anomaly.Protocol.TextArgKind.Name: args[i] = Name(messages, a); break;
@@ -438,7 +518,7 @@ public static class Loc
     private static string Render(FluentMessages messages, TextKey key, LocaleArg[] args)
     {
         var (group, name) = Entry(key);
-        if (messages.Has(group, name) || !IsFrame(key)) return messages.Render(group, name, args);
+        if (key != Joined && messages.Has(group, name) || !IsFrame(key)) return messages.Render(group, name, args);
         return I18n.T(key, [.. args.Select(arg => !arg.Raw && arg.Number == null && (arg.Entry ?? EntryOf(arg.Text)) is { } entry ? messages.Render(entry.Group, entry.Name, null) ?? arg.Text : arg.Text)]);
     }
 

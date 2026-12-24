@@ -23,7 +23,23 @@ public static class LocaleHtml
         if (html.IndexOf('<') < 0) return Text(html, lookup, missed);
         string whole = Lookup(html, lookup);
         if (whole != null) return whole;
+        int marks = NeverClosed(html);
+        if (marks > 0) return html.Substring(0, marks) + Translate(html.Substring(marks), lookup, missed);
         return LineEnd(html, 0) < html.Length ? Lines(html, lookup, missed) : Elements(html, lookup, missed);
+    }
+
+    // How long the opening tags are that the line begins with and that nothing closes. An examine box has one round all its lines when a line in it
+    // forgot to close its own: what follows such a tag is read as it would be without it.
+    static int NeverClosed(string html)
+    {
+        int at = 0;
+        while (at < html.Length && html[at] == '<' && TagName(html, at) is { } name && name is not ("img" or "br" or "hr" or "input"))
+        {
+            int end = html.IndexOf('>', at);
+            if (end < 0 || end + 1 == html.Length || html[end - 1] == '/' || MatchingClose(html, end + 1, name) >= 0) break;
+            at = end + 1;
+        }
+        return at;
     }
 
     // A block of several lines (an examine box: a title and sentences joined by <br>; a job's greeting: a list joined by line feeds): each line is a text of its own.

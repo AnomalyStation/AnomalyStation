@@ -285,7 +285,7 @@ public partial class obj_machinery_airalarm : obj_machinery
         )));
         Dm.append(envData, Dm.list(Dm.list(
             Dm.kv("name", "Temperature"),
-            Dm.kv("value", Dm.text("[] Kelvin / [] Celcius", round(temp, 0.01f), round(temp, 0.01f) - T0C)),
+            Dm.kv("value", I18n.T(Tx.kelvin_celcius, round(temp, 0.01f), round(temp, 0.01f) - T0C)),
             Dm.kv("danger", ((datum_tlv)tlv_collection["temperature"]).check_value(temp))
         )));
         if (Dm.truthy(total_moles))
@@ -297,7 +297,7 @@ public partial class obj_machinery_airalarm : obj_machinery
                 float portion = moles / total_moles;
                 Dm.append(envData, Dm.list(Dm.list(
                     Dm.kv("name", gas_names[gas_path]),
-                    Dm.kv("value", Dm.text("[] moles / [] % / [] kPa", round(moles, 0.01f), round(100 * portion, 0.01f), round(portion * pressure, 0.01f))),
+                    Dm.kv("value", I18n.T(Tx.moles_kpa, round(moles, 0.01f), round(100 * portion, 0.01f), round(portion * pressure, 0.01f))),
                     Dm.kv("danger", ((datum_tlv)tlv_collection[gas_path]).check_value(portion * pressure))
                 )));
             }

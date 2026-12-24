@@ -18,3 +18,5 @@ looks-unnaturally-poised = { CAPITALIZE(CASE($a1, "nom")) } выглядит н�
     }{ $a2 }.
 # machine draft
 and-ready-to-strike-out = {" "}и вот-вот нанесёт удар
+# machine draft
+effect-owner-theyre-standing-stalwartly = %EFFECT_OWNER_THEYRE — сама стойкость.

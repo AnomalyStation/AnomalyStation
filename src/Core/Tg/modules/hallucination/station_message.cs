@@ -107,7 +107,7 @@ public partial class datum_hallucination_station_message_heretic : datum_halluci
             return CANCEL_FAKE_ALERT;
 
         DmList fake_ascension = pick(ascension_bodies) as DmList;
-        object announcement_text = replacetext(fake_ascension["text"], "%FAKENAME%", totally_real_heretic.real_name);
+        object announcement_text = strings_line(fake_ascension["text"], "%FAKENAME%", _ => I18n.Verbatim(Dm.str(totally_real_heretic.real_name))); // its lines are in misc/strings
         priority_announce(
             text: I18n.T(Tx.text, generate_heretic_text(), announcement_text, generate_heretic_text()),
             title: Dm.text("[]", generate_heretic_text()),

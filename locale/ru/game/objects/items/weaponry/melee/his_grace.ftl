@@ -150,3 +150,17 @@ grace = { $a1 ->
        *[His] Его
     } Милости
     .gender = female
+# machine draft
+her-grace = Её Милость
+    .gen = Её Милости
+    .dat = Её Милости
+    .acc = Её Милость
+    .ins = Её Милостью
+    .pre = Её Милости
+    .gender = female
+# machine draft
+a-toolbox-painted-bright-pink-looking-at = Ящик с инструментами, выкрашенный в ярко-розовый. От одного взгляда на него становится не по себе.
+# machine draft
+a-bloodthirsty-artifact-created-by-a-pro = Кровожадный артефакт, созданный нечестивым обрядом.
+# machine draft
+a-legendary-toolbox-and-a-distant-artifa = Легендарный ящик с инструментами и далёкий артефакт эпохи Трёх Сил. На трёх его защёлках выгравированы слова «Солнце», «Луна» и «Звёзды». А на боках ящика вырезано слово «Мир».

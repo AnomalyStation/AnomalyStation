@@ -31,7 +31,7 @@ public partial class obj_effect_spawner_xeno_egg_delivery : obj_effect_spawner
         log_game(Dm.text("An alien egg has been delivered to []", AREACOORD(spawn_turf)));
 
         datum_command_footnote footnote = Dm.@new<datum_command_footnote>();
-        footnote.message = I18n.T(Tx.we_have_entrusted_your_crew_with_a, get_area(this));
+        footnote.message = I18n.Kept(Tx.we_have_entrusted_your_crew_with_a, get_area(this));
         footnote.signature = I18n.T(Tx.central_command);
 
         Dm.append(GLOB.communications_controller.command_report_footnotes, footnote);

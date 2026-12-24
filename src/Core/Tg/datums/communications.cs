@@ -95,7 +95,7 @@ public partial class datum_communciations_controller : datum
                 {
                     obj_item_paper printed_paper = Dm.@new<obj_item_paper>(C.loc);
                     printed_paper.name = I18n.Kept(Tx.paper, sending.title);
-                    printed_paper.add_raw_text(Dm.text("</center>[]", sending.content), advanced_html: contains_advanced_html);
+                    printed_paper.add_raw_text(text_of_pieces("", "</center>", sending.content), advanced_html: contains_advanced_html);
                     printed_paper.color = "#deebff";
                     printed_paper.update_appearance();
                 }
@@ -119,12 +119,12 @@ public partial class datum_communciations_controller : datum
             return null;
         }
 
-        string dot = "";
+        DmList report = Dm.list(); // the report's pieces: tg adds each to a text (text_of_pieces)
         // DEVIATION(DV845): tg's asset url of "nanotrasen-logo" is the picture's own path in the client's copy of tg's icons (the asset
         // transport is the client's, DV44), which the paper draws
-        dot += "<center><img src='icons/ui/logos/nanotrasen-logo.png' width='50%'></center><hr>";
-        dot += Dm.text("<center><h2>[], TCD [] []</h2></center><hr>", command_name(), time2text(world.realtime, "DDD, MMM DD"), CURRENT_STATION_YEAR);
-        dot += Dm.truthy(command_report_main_content) ? command_report_main_content : Dm.str(get_main_report_content());
+        report.Add("<center><img src='icons/ui/logos/nanotrasen-logo.png' width='50%'></center><hr>");
+        report.Add(I18n.Kept(Tx.tcd, command_name(), time2text(world.realtime, "DDD, MMM DD"), CURRENT_STATION_YEAR));
+        report.Add(Dm.truthy(command_report_main_content) ? command_report_main_content : Dm.str(get_main_report_content()));
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_no_dynamic_report)))) // CONFIG_GET(flag/no_dynamic_report)
         {
             if (greenshift == null)
@@ -136,8 +136,8 @@ public partial class datum_communciations_controller : datum
             if (greenshift == null) // if we're not forced to be greenshift or not - check if we are an actual greenshift
                 greenshift = Dm.num(Dm.eq(SSdynamic.current_tier.tier, 0) && Dm.eq(dynamic_report, Dm.initial(typeof(datum_dynamic_tier_greenshift), "advisory_report")));
 
-            dot += "<hr><h3>Nanotrasen Department of Intelligence Threat Advisory, Spinward Sector:</h3>";
-            dot += Dm.str(dynamic_report);
+            report.Add(I18n.T(Tx.nanotrasen_department_of_intelligence_th));
+            report.Add(Dm.str(dynamic_report));
         }
 
         // tg: :98  (gaps R1: the station goals)
@@ -146,7 +146,7 @@ public partial class datum_communciations_controller : datum
         DmList station_goal_strings = Dm.list();
         if (Dm.truthy(greenshift))
         {
-            Dm.append(ref station_goal_strings, "All special orders have been authorized for the shift. Feel free to pick one your crew wishes to specialize in - you are not expected to complete them all.");
+            Dm.append(ref station_goal_strings, I18n.T(Tx.all_special_orders_have_been_authorized));
             announced_greenshift = TRUE;
         }
         else
@@ -160,8 +160,8 @@ public partial class datum_communciations_controller : datum
 
         if (Dm.length(station_goal_strings) > 0) // if we have any special orders to report, add them in
         {
-            dot += Dm.text("<hr><h4>Special Orders for []:</h4>", station_name());
-            dot += station_goal_strings.Join("<hr>");
+            report.Add(I18n.Kept(Tx.special_orders_for, station_name()));
+            report.Add(text_of_pieces("<hr>", station_goal_strings));
         }
 
         DmList trait_list_strings = Dm.list();
@@ -169,26 +169,30 @@ public partial class datum_communciations_controller : datum
         {
             if (!Dm.truthy(station_trait.show_in_report))
                 continue;
-            Dm.append(ref trait_list_strings, Dm.text("[]<BR>", station_trait.get_report()));
+            trait_list_strings.Add(station_trait.get_report(), "<BR>");
         }
         if (Dm.length(trait_list_strings) > 0)
-            dot += "<hr><h4>Identified shift divergencies:</h4>" + trait_list_strings.Join("");
+        {
+            report.Add(I18n.T(Tx.identified_shift_divergencies));
+            report.Add(text_of_pieces("", trait_list_strings));
+        }
 
         if (Dm.truthy(Dm.length(command_report_footnotes)))
         {
-            string footnote_pile = "";
+            DmList footnote_pile = Dm.list();
 
             foreach (datum_command_footnote footnote in Dm.each_cast<datum_command_footnote>(command_report_footnotes))
             {
-                footnote_pile += Dm.text("[]<BR>", footnote.message);
-                footnote_pile += Dm.text("~ <i>[]</i><BR>", footnote.signature);
-                footnote_pile += "<BR>";
+                footnote_pile.Add(footnote.message, "<BR>");
+                footnote_pile.Add("~ <i>", footnote.signature, "</i><BR>", "<BR>");
             }
 
-            dot += "<hr><h4>Additional Notes: </h4>" + footnote_pile;
+            report.Add(I18n.T(Tx.additional_notes));
+            report.Add(text_of_pieces("", footnote_pile));
         }
 
-        print_command_report(dot, Dm.text("[] Status Summary", command_name()), announce: FALSE, contains_advanced_html: TRUE);
+        string dot = text_of_pieces("", report);
+        print_command_report(dot, I18n.Kept(Tx.status_summary, command_name()), announce: FALSE, contains_advanced_html: TRUE);
         if (Dm.truthy(greenshift))
         {
             priority_announce(

@@ -9726,3 +9726,5 @@ obj-item-food-wendigo_feast--desc = Полная порция мяса, холо
 obj-item-food-wild_duck_fries--desc = Картошка фри с рваной уткой, кетчупом, майонезом и приправой Red Bay. Классика уличной еды на Марсе, хотя чаще всего ассоциируется с «Kwik-Kwak», любимой (да и единственной) марсианской сетью фастфуда с утиной темой.
 # machine draft
 obj-item-food-yakiimo--desc = Приготовлено из печёного батата!
+# machine draft
+obj-item-food-baguette--desc = Бон аппети!

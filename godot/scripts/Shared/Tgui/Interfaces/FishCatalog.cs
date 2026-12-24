@@ -17,7 +17,7 @@ public static class FishCatalog
     {
         UiValue data = c.Data;
         // sortBy(fish_info || [], [(fish) => fish.name])
-        List<UiValue> fish_by_name = data.Arr("fish_info").OrderBy(f => f.Str("name"), StringComparer.Ordinal).ToList();
+        List<UiValue> fish_by_name = data.Arr("fish_info").OrderBy(f => f.Str("name"), Loc.Order).ToList();
         // React's useState<FishInfo | null>(null): the chosen fish, kept by its name
         string currentName = c.UseState<string>("currentFish", null);
         UiValue currentFish = currentName == null ? null : fish_by_name.FirstOrDefault(f => f.Str("name") == currentName);

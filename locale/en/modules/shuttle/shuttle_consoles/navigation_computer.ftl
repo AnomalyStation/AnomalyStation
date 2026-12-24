@@ -9,3 +9,6 @@ jumped-to = Jumped to { $a1 }.
 old = Old { $a1 }
 choose-location-to-jump-to = Choose location to jump to
 locations = Locations
+text = ({ $a1 }){ $a2 }
+located = ({ $a1 }) { $a2 } located: { $a3 } { $a4 } { $a5 }
+locked = ({ $a1 }) { $a2 } locked

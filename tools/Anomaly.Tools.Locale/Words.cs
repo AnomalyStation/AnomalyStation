@@ -76,13 +76,13 @@ public static class Words
         + "|catalog_description|menu_description|tips|pros|cons|explanation_text|helptext|passive_descriptions|(?:pos|neg)_gameplay_desc|implant_info|implant_lore|applied_desc"
         + "|(?:no|has)_tool_description|deep_scan_description|discovery_log|possible_answers|performance_hint|important_text|harvested_desc|withdrawal_stage_messages|stage[1-5]"
         + "|emp_message|cooldown_message|desc_controls|added_info|possible_objectives|notice|mood_message|(?:weather|telegraph|end)_message|(?:en|dis)able_text|cultist_desc|effectdesc"
-        + "|analyzerdesc(?:damage|effect)|skill_description|cure_text|upperinfo|venus_flavor_text|guardian_fluff|creator_desc|bonus_desc|threshold_desc|messages|extended_desc|scan_desc|steps|command_desc|special_faces|dream_messages|qualities";
+        + "|analyzerdesc(?:damage|effect)|skill_description|cure_text|upperinfo|venus_flavor_text|guardian_fluff|creator_desc|bonus_desc|threshold_desc|messages|extended_desc|steps|command_desc|special_faces|dream_messages|qualities|advisory_report|shuttle_transit_text";
     // Names that no type's own name gives: a crate's, a harvested plant's, a skin's, a sign's, a surgery's as a console lists it.
     const string OtherNames = "crate_name|harvested_name|preview_name|sign_change_name|rnd_name|skill_name|command_name|full_name|gps_name|atmos_chambers|variant_name";
     // Names that sentences take as a value: a stack's single piece, a plant.
     const string Things = "singular_name|plantname";
     // What is said of a value of the types' data inside a sentence.
-    const string SaidOf = "prompt_name|ability_action|penlight_message|breath_noise|beat_noise|taste";
+    const string SaidOf = "scan_desc|decorated_adjective|prompt_name|ability_action|penlight_message|breath_noise|beat_noise|taste";
     static readonly Regex NotAdmin = new(@"^(?!.*(?:[\\/](?:admin|debug|unit_tests)[\\/]|datum\.(?:admin_verb|map_template|lazy_template|round_event_control|verb_metadata|outfit|unit_test)))", RegexOptions.Compiled);
     static readonly Regex Described = In(@"datum\.(?:reagent[\w.]*|bounty|experiment|plant_gene|job|keybinding|techweb_node)\.g|datum\.g");
 
@@ -100,11 +100,29 @@ public static class Words
         ("misc/tastes", In(@"datum\.reagent\.consumable\.g"), Values("data")),
         ("misc/phrases", NotAdmin, Values(SaidOf)),
         // the parts of names that code puts together: what a door being built will be, a slime extract's effect and colour, a fantasy weapon's prefix and suffix
+        // what an export is counted in and what is said after it in the cargo report
+        ("misc/phrases", In(@"datum\.export\.g"), Values("unit_name|message|prefix")),
         ("misc/phrases", In(@"obj\.structure\.g"), Values("base_name")),
+        ("misc/phrases", In(@"obj\.effect\.decal\.g"), Values("base_name|base_suffix|dry_prefix")), // a pool or a trail of blood
         ("misc/phrases", In(@"obj\.item\.slimecross\.g"), Values("effect")),
         ("misc/phrases", In(@"slimes\.g"), new(@"\bSLIME_TYPE_\w+ = (?<list>""[^""]*"")", RegexOptions.Compiled)),
         ("misc/phrases", In(@"fantasy[\\/](?:prefixes|suffixes)"), Values(@"(?:good|bad)(?:Pre|Suf)fixes")),
         ("misc/phrases", In(@"fantasy[\\/](?:prefixes|suffixes)"), new(@"\bpick\((?<list>""[^)]*)\)", RegexOptions.Compiled)),
+        // what a hallucination notices about others and about oneself, what a report of animals with a mind rests on
+        ("misc/phrases", In(@"hallucination[\\/]fake_message|ghost_role[\\/]sentience"), new(@"\bpick\((?<list>""[^)]*)\)", RegexOptions.Compiled)),
+        // phobias, the places a parcel is sorted to, layers of ducts and cables, colors of pipes; how large a dish put together by hand is, how many scoops an ice cream has
+        ("misc/phrases", In(@"phobias|lists[\\/](?:disposals|plumbing|piping_colors_lists)"), new(@"\w = (?:\(DmList\)sort_list\()?Dm\.list\((?<list>[^;]*);", RegexOptions.Compiled)),
+        ("misc/phrases", In(@"power\.g"), new(@"\bCABLE_LAYER_\d_NAME = (?<list>""[^""]*"")", RegexOptions.Compiled)),
+        ("misc/phrases", In("ingredients_holder"), new(@"\breturn (?<list>""[a-z]+"");", RegexOptions.Compiled)),
+        ("misc/phrases", In("maths"), new(@"make_tuple__one_to_nine => [^;]*?Dm\.list\((?<list>[^;]*);", RegexOptions.Compiled)),
+        // a slot machine's name, a boxer's blows, the word on a smoke bomb, what a fang shouts, what the dead hate, what a cleaning robot is called after an officer, a changeling's reasons, a maintenance pill's name
+        ("misc/phrases", NotAdmin, Values("slot_adjectives|slot_nouns|first_word_strike|second_word_strike|bruh_moment|things_to_hate")),
+        ("misc/phrases", In(@"trophies_fauna|cleanbot|pill"), new(@"\b(?:comic_phrases|job_titles|names) => [^;]*?Dm\.list\((?<list>[^;]*);", RegexOptions.Compiled)),
+        ("misc/phrases", In("void_adaption"), new(@"active_reasons, (?<list>""[^""]*"")", RegexOptions.Compiled)),
+        ("misc/descriptions", In("pill"), new(@"\bdescs => [^;]*?Dm\.list\((?<list>[^;]*);", RegexOptions.Compiled)),
+        // what a ban is from: the server, or roles that are no jobs
+        ("misc/phrases", In(@"sql_ban_system\.panels"), new(@"(?:\bbanned_from = is_server_ban \? |roles_to_ban\.Add\(|""Abstract"", new List<string> \{ )(?<list>""[^""]*""(?:, ""[^""]*"")*)", RegexOptions.Compiled)),
+        ("misc/phrases", In(@"role_preferences\.g"), new(@"\bROLE_\w+ = (?<list>""[^""]*"")", RegexOptions.Compiled)),
         // an energy gun's mode, a school of magic, an organ's place
         ("misc/phrases", In(@"obj\.item\.ammo_casing\.g"), Values("select_name")),
         ("misc/phrases", In(@"magic\.g|organ_movement\.g|surgery\.g|DNA\.g|dna\.g"), new(@"\b(?:SCHOOL|ORGAN_SLOT)_\w+ = (?<list>""[^""_]*"")", RegexOptions.Compiled)),
@@ -119,7 +137,7 @@ public static class Words
     ];
 
     // Lines of tg's strings folder that a player reads whole, by the file and the lists of it that are taken (none: all of them): tips, what a paper of junk mail or a fishing
-    // tip says, a heretic's whispers, an employer's words, the drones' adventures. Lines put together from picked words (@pick) are not among them.
+    // tip says, a heretic's whispers, an employer's words, the drones' adventures. A line put together from picked words (@pick) has them as its values, and they are words.
     static readonly (string Group, string File, string Lists)[] Strings =
     [
         ("misc/strings", "tips.txt", null), ("misc/strings", "sillytips.txt", null), ("misc/strings", "chemistrytips.txt", null),
@@ -133,6 +151,25 @@ public static class Words
         ("misc/strings", "exoadventures/*.json", "adventure_name|description|name|delay_message|deep_scan_description"),
         // what mobs of the game say
         ("misc/speech", "wisdoms.txt", null), ("misc/speech", "eigenstasium.json", null), ("misc/speech", "bane.json", null),
+        // what a hallucination says, and the words it picks
+        ("misc/speech", "hallucination.json", "suspicion|conversation|getout|didyouhearthat|doubt|aggressive|escape|advice|infection_advice"),
+        ("misc/phrases", "hallucination.json", "greetings|people|accusations|contraband|threat|location|sublocation|help"), ("misc/phrases", "mother.json", "verb|relative"),
+        // the words of an ion storm's laws (a pet's name stays as it is)
+        ("misc/phrases", "ion_laws.json", "ion(?!pet)\\w+"),
+        // a scar and its place; a spy's missions; a memory's story; the nonsense a damaged brain thinks
+        ("misc/phrases", "wounds/*_scar_desc.json", null), ("misc/phrases", "wounds/scar_loc.json", null),
+        ("misc/phrases", "antagonist_flavor/spy_objective.json", "department|location|happenings|affected|rivals|stealables|escape"),
+        ("misc/strings", "memories.json", null),
+        // how strange a place is to a paranormal sniffer, what a letter of junk mail calls its reader, what a red pill says
+        ("misc/phrases", "spook_levels.txt", null), ("misc/phrases", "names/adjectives.txt", null), ("misc/strings", "redpill.json", null),
+        ("misc/strings", "traumas.json", "brain_damage"), ("misc/phrases", "traumas.json", "mutations|george|mellens|random_gibberish|servers|create_verbs|create_nouns|bug"),
+        // what a contractor's target is wanted for
+        ("misc/phrases", "wanted_message.json", null),
+        // trading cards: the name (of the summoned creature too), the text, the rules with their keywords as values, what a keyword means; the words of the lines about a card
+        ("misc/names", "tcg/set_*.json", "name"), ("misc/descriptions", "tcg/set_*.json", "desc"), ("misc/strings", "tcg/set_*.json", "rules"), ("misc/strings", "tcg/keywords.json", null),
+        ("misc/phrases", "tcg/set_*.json", "faction|cardtype|cardsubtype|rarity"),
+        // the photocopier's forms, as its window lists them; what is printed on them is Forms
+        ("misc/labels", "../config/blanks.json", "name|category"),
     ];
 
     /// <summary>The texts in <paramref name="list"/>, code of a list of literals or one literal, that a client can find as a whole: no text with a value put in or a <c>%NAME</c> replaced later.</summary>
@@ -149,22 +186,50 @@ public static class Words
         return !text.Contains('\\') && !text.StartsWith('/') && !Regex.IsMatch(text, @"%[A-Z]{2,}|@pick|\[\]") && Regex.IsMatch(text, "[A-Za-z]{2}") ? text.Replace("[", "\\[") : null;
     }
 
-    /// <summary>The lines of a file of tg's strings folder: of a text file each, of a JSON file those of the lists (or fields) that <paramref name="lists"/> names, wherever they are.</summary>
-    public static IEnumerable<string> LinesOf(string path, string lists)
+    // where a line of the strings folder has a value: a word picked from another list of its file, a keyword of a trading card, a name in a memory's story (they have no closing sign)
+    static readonly Regex Marks = new(@"@pick\((\D+?)\)|\{\$[^}]*\}|%(?:MEMORIZER|PROTAGONIST|SOMETHING|CREWMEMBER|STORY_TYPE)", RegexOptions.Compiled);
+
+    /// <summary>
+    /// The lines of a file of tg's strings folder: of a text file each, of a JSON file those of the lists (or fields) that <paramref name="lists"/> names, wherever they are.
+    /// A line with a word picked for it (<c>@pick(rivals)</c>) has a value there (<c>[]</c>); with <paramref name="words"/>, for a word file, it is a line for each such word.
+    /// </summary>
+    public static IEnumerable<string> LinesOf(string path, string lists, bool words = false)
     {
-        IEnumerable<string> lines = path.EndsWith(".json", StringComparison.Ordinal)
-            ? Leaves(System.Text.Json.JsonDocument.Parse(File.ReadAllText(path)).RootElement, lists == null, new Regex($"^(?:{lists})$"))
-            : File.ReadLines(path);
-        return lines.Select(Usable).Where(line => line != null);
+        IEnumerable<string> lines;
+        if (path.EndsWith(".json", StringComparison.Ordinal))
+        {
+            var root = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path)).RootElement;
+            lines = Leaves(root, lists == null, new Regex($"^(?:{lists})$"));
+            if (words)
+                lines = lines.SelectMany(line => Marks.Match(line) is { Success: true } mark && mark.Groups[1].Success
+                    ? root.GetProperty(mark.Groups[1].Value).EnumerateArray().Select(word => Marks.Replace(line, word.GetString(), 1)) : [line]);
+        }
+        else lines = File.ReadLines(path);
+        const string value = "\u0001";
+        return lines.Select(line => Usable(Marks.Replace(line, value))?.Replace(value, "[]")).Where(line => line != null);
     }
 
     static IEnumerable<string> Leaves(System.Text.Json.JsonElement e, bool taken, Regex lists) => e.ValueKind switch
     {
         System.Text.Json.JsonValueKind.String when taken => [e.GetString()],
         System.Text.Json.JsonValueKind.Array => e.EnumerateArray().SelectMany(item => Leaves(item, taken, lists)),
+        // words by their weights
+        System.Text.Json.JsonValueKind.Object when taken && e.EnumerateObject().All(field => field.Value.ValueKind == System.Text.Json.JsonValueKind.Number) => e.EnumerateObject().Select(field => field.Name),
         System.Text.Json.JsonValueKind.Object => e.EnumerateObject().SelectMany(field => Leaves(field.Value, taken || lists.IsMatch(field.Name), lists)),
         _ => [],
     };
+
+    /// <summary>The texts printed on the photocopier's forms, each run between the tags: a client translates a form by walking over it in the same way.</summary>
+    public static IEnumerable<string> Forms(string path)
+    {
+        var texts = new List<string>();
+        foreach (var form in System.Text.Json.JsonDocument.Parse(File.ReadAllText(path)).RootElement.EnumerateArray())
+            LocaleHtml.Translate(string.Concat(form.GetProperty("info").EnumerateArray().Select(line => line.GetString())), _ => null, texts.Add);
+        return texts.Select(Usable).Where(text => text != null);
+    }
+
+    // the name a map gives a dock or a shuttle, which consoles list
+    static readonly Regex Docks = new(@"/obj/docking_port/[\w/]*\{(?:[^}""]|" + Quoted + @")*?\bname = (?<list>" + Quoted + ")", RegexOptions.Compiled);
 
     static Regex In(string file) => new($@"[\\/](?:{file})\.cs$", RegexOptions.Compiled);
 
@@ -219,12 +284,18 @@ public static class Words
         }
         RemoveShown(repo, labels);
         Add(repo, "misc/labels", labels);
+        foreach (string map in Directory.EnumerateFiles(Path.Combine(repo, "maps"), "*.as3dmap", SearchOption.AllDirectories))
+            foreach (Match dock in Docks.Matches(File.ReadAllText(map))) whole["misc/names"].UnionWith(TextsOf(dock.Groups["list"].Value.Replace(@"\proper ", "")));
         string strings = Path.Combine(repo, "..", "tgstation", "strings");
         foreach (var (name, file, lists) in Strings)
             foreach (string path in Directory.EnumerateFiles(Path.Combine(strings, Path.GetDirectoryName(file)), Path.GetFileName(file)).Order(StringComparer.Ordinal))
-                whole[name].UnionWith(LinesOf(path, lists));
-        // a sentence finds a word by its English alone: "orange" stays the taste, and a name with the color orange chooses by the word itself
+                whole[name].UnionWith(LinesOf(path, lists, FluentMessages.IsWords(name)));
+        whole["misc/strings"].UnionWith(System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(strings, "tcg", "keywords.json"))).RootElement.EnumerateObject().Select(keyword => keyword.Name));
+        whole["misc/strings"].UnionWith(Forms(Path.Combine(strings, "..", "config", "blanks.json")));
+        // a sentence finds a word by its English alone: "orange" stays the taste, and a name with the color orange chooses by the word itself; so does what another word file has
         whole["misc/phrases"].ExceptWith(whole["misc/tastes"]);
+        foreach (string other in new[] { "misc/zones", "misc/jobs", "misc/channels", "misc/things", "misc/pronouns", "misc/tastes" })
+            whole["misc/phrases"].ExceptWith(TextGroup.Parse(FtlFile.ReadText(Messages.FileOf(repo, "en", other)), null).Values.Select(text => text.Template));
         foreach (var (name, found) in whole)
         {
             // the core finds a mob's line among those of misc/speech alone, and a sentence its words among the word files

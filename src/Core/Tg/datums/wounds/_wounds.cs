@@ -797,7 +797,7 @@ public partial class datum_wound : datum
         else
             desc = I18n.Kept(Tx.text_3, victim.p_Their(), limb.plaintext_zone, examine_desc);
 
-        desc = Dm.text("[]", modify_desc_before_span(desc, user));
+        desc = Dm.str(modify_desc_before_span(desc, user));
 
         return get_desc_intensity(desc);
     }

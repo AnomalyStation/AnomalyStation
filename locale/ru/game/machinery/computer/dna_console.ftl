@@ -86,3 +86,5 @@ advanced-injector = улучшенный инъектор «{ $a1 }»
     .ins = улучшенным инъектором «{ $a1 }»
     .pre = улучшенном инъекторе «{ $a1 }»
     .gender = male
+# machine draft
+slot = Слот { $a1 }:{ $a2 }

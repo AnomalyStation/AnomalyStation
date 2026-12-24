@@ -28,3 +28,13 @@ attached = прикрепление
 using-it-in-hand-activates-the-assembly = Использование в руке активирует сборку, то есть таймеры начинают отсчёт и так далее.
 # machine draft
 you-could-stuff-something-in-or-fill = Внутрь можно что-нибудь засунуть или залить топливо или другое летучее химическое вещество..
+# machine draft
+improvised-explosive = самодельная взрывчатка
+    .gen = самодельной взрывчатки
+    .dat = самодельной взрывчатке
+    .acc = самодельную взрывчатку
+    .ins = самодельной взрывчаткой
+    .pre = самодельной взрывчатке
+    .gender = female
+# machine draft
+an-improvised-explosive-device = Самодельное взрывное устройство.

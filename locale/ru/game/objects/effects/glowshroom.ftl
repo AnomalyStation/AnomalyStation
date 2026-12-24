@@ -13,3 +13,13 @@ this-is-a-generation = Это { $a1 }-е поколение { CASE($a2, "gen") }
 scan-shroom-stats = Сканировать параметры грибов
 # machine draft
 scan-shroom-chemicals = Сканировать химию грибов
+# machine draft
+glowshroom = светогриб
+    .gen = светогриба
+    .dat = светогрибу
+    .acc = светогриб
+    .ins = светогрибом
+    .pre = светогрибе
+    .gender = male
+# machine draft
+mycena-bregprox-a-species-of-mushroom-th = Mycena Bregprox — вид грибов, светящихся в темноте.

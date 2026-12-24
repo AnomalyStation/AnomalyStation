@@ -137,7 +137,7 @@ public partial class datum_brain_trauma_severe_paralysis : datum_brain_trauma_se
         }
 
         gain_text = span_warning(I18n.T(Tx.you_cant_feel_anymore, subject));
-        lose_text = span_notice(I18n.T(Tx.you_can_feel_again, subject));
+        lose_text = I18n.Kept(Tx.text, I18n.Kept(Tx.you_can_feel_again, subject)); // span_notice, kept until the trauma is gone
         await DmTask.CompletedTask;
     }
 

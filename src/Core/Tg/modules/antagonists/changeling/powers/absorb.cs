@@ -122,29 +122,30 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
             changeling.stolen_memories[stolen_memory.name] = stolen_memory.generate_story(STORY_CHANGELING_ABSORB, STORY_FLAG_NO_STYLE);
         }
         suckedbrain.wipe_memory();
+        DmList taken = Dm.list(changeling.antag_memory); // tg adds each piece to antag_memory (text_of_pieces)
 
         foreach (datum_antagonist antagonist_datum in Dm.each_cast<datum_antagonist>(suckedbrain.antag_datums))
         {
             DmList all_objectives = antagonist_datum.objectives.Copy();
             if (Dm.truthy(antagonist_datum.antag_memory))
-                changeling.antag_memory += I18n.T(Tx.s_antagonist_memories, target, antagonist_datum.antag_memory);
+                taken.Add(I18n.Kept(Tx.s_antagonist_memories, target, antagonist_datum.antag_memory));
             if (!Dm.truthy(LAZYLEN(all_objectives)))
                 continue;
-            changeling.antag_memory += I18n.T(Tx.objectives);
+            taken.Add(I18n.T(Tx.objectives));
             float obj_count = 1;
             foreach (datum_objective objective in Dm.each_cast<datum_objective>(all_objectives))
             {
                 if (objective == null) //nulls? in my objective list? it's more likely than you think.
                     continue;
-                changeling.antag_memory += I18n.T(Tx.objective, obj_count++, objective.explanation_text);
+                taken.Add(I18n.Kept(Tx.objective, obj_count++, objective.explanation_text));
                 DmList other_owners = Dm.sub(objective.get_owners(), suckedbrain) as DmList;
                 if (!Dm.truthy(other_owners.len))
                     continue;
                 foreach (datum_mind conspirator in Dm.each_cast<datum_mind>(other_owners))
-                    changeling.antag_memory += I18n.T(Tx.objective_conspirator, conspirator.name);
+                    taken.Add(I18n.Kept(Tx.objective_conspirator, conspirator.name));
             }
         }
-        changeling.antag_memory += I18n.T(Tx.thats_all_had, target);
+        taken.Add(I18n.Kept(Tx.thats_all_had, target));
 
         //Some of target's recent speech, so the changeling can attempt to imitate them better.
         //Recent as opposed to all because rounds tend to have a LOT of text.
@@ -153,16 +154,18 @@ public partial class datum_action_changeling_absorb_dna : datum_action_changelin
 
         if (Dm.truthy(recent_speech.len))
         {
-            changeling.antag_memory += I18n.T(Tx.some_of_s_speech_patterns_we_should, target, target.p_them());
+            taken.Add(I18n.Kept(Tx.some_of_s_speech_patterns_we_should, target, target.p_them()));
             to_chat(owner, span_boldnotice(I18n.T(Tx.some_of_s_speech_patterns_we_should_2, target, target.p_them())));
             foreach (object spoken_memory in Dm.each(recent_speech))
             {
-                changeling.antag_memory += Dm.text(" \"[]\"", spoken_memory);
+                taken.Add(" \"", I18n.Verbatim(Dm.str(spoken_memory)), "\"");
                 to_chat(owner, span_notice(Dm.text("\"[]\"", spoken_memory)));
             }
-            changeling.antag_memory += I18n.T(Tx.we_have_no_more_knowledge_of_s, target);
+            taken.Add(I18n.Kept(Tx.we_have_no_more_knowledge_of_s, target));
             to_chat(owner, span_boldnotice(I18n.T(Tx.we_have_no_more_knowledge_of_s_2, target)));
         }
+
+        changeling.antag_memory = text_of_pieces("", taken);
 
         datum_antagonist_changeling target_ling = IS_CHANGELING(target) as datum_antagonist_changeling;
         if (target_ling != null)//If the target was a changeling, suck out their extra juice and objective points!

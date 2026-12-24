@@ -63,7 +63,7 @@ public partial class obj_item_clothing_accessory_medal : obj_item_clothing_acces
         updates ??= ALL;
         object dot = base.update_desc(updates);
         if (Dm.truthy(commendation_message) && Dm.truthy(awarded_to) && Dm.truthy(awarder))
-            desc += span_info(I18n.T(Tx.the_inscription_reads_awarded_to_by, commendation_message, awarded_to, awarder));
+            desc = I18n.Kept(Tx.text, desc, I18n.Kept(Tx.the_inscription_reads_awarded_to_by, commendation_message, awarded_to, awarder)); // span_info, inside the text
         return dot;
     }
 }

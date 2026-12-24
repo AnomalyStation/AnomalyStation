@@ -39,18 +39,18 @@ public static partial class GlobalProcs
             datum_uplink_item uplink_item = Dm.@new(taken_item.GetType()) as datum_uplink_item;
             float discount = Dm.num(uplink_item.get_discount());
             DmList disclaimer = TgState.Current.create_uplink_sales__disclaimer ??= Dm.list(
-                "Void where prohibited.",
-                "Not recommended for children.",
-                "Contains small parts.",
-                "Check local laws for legality in region.",
-                "Do not taunt.",
-                "Not responsible for direct, indirect, incidental or consequential damages resulting from any defect, error or failure to perform.",
-                "Keep away from fire or flames.",
-                "Product is provided \"as is\" without any implied or expressed warranties.",
-                "As seen on TV.",
-                "For recreational use only.",
-                "Use only as directed.",
-                "16% sales tax will be charged for orders originating within Space Nebraska.");
+                I18n.T(Tx.void_where_prohibited),
+                I18n.T(Tx.not_recommended_for_children),
+                I18n.T(Tx.contains_small_parts),
+                I18n.T(Tx.check_local_laws_for_legality_in_region),
+                I18n.T(Tx.do_not_taunt),
+                I18n.T(Tx.not_responsible_for_direct_indirect_inci),
+                I18n.T(Tx.keep_away_from_fire_or_flames),
+                I18n.T(Tx.product_is_provided_as_is_without_any),
+                I18n.T(Tx.as_seen_on_tv),
+                I18n.T(Tx.for_recreational_use_only),
+                I18n.T(Tx.use_only_as_directed),
+                I18n.T(Tx.n16_sales_tax_will_be_charged_for));
 
             //We want to limit the purchase amount of some items without adjusting the pricing.
             if (uplink_item.limited_discount_stock > 0)
@@ -66,8 +66,8 @@ public static partial class GlobalProcs
             uplink_item.category = category;
             uplink_item.cost = max(round(uplink_item.cost * (1 - discount)), 1);
             float initial_cost = Dm.initial(uplink_item, (datum_uplink_item p) => p.cost);
-            uplink_item.name += Dm.text(" ([]% off!)", round((initial_cost - uplink_item.cost) / initial_cost * 100));
-            uplink_item.desc += Dm.text(" Normally costs [] TC. All sales final. []", initial_cost, pick(disclaimer));
+            uplink_item.name = I18n.Kept(Tx.off, uplink_item.name, round((initial_cost - uplink_item.cost) / initial_cost * 100));
+            uplink_item.desc = text_of_pieces(" ", uplink_item.desc, I18n.Kept(Tx.normally_costs_tc_all_sales_final, initial_cost, pick(disclaimer)));
             uplink_item.item = taken_item.item;
             uplink_item.discounted = TRUE;
 

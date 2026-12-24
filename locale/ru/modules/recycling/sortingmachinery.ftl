@@ -78,3 +78,5 @@ profit-split-on-sale-is-currently-set = Доля прибыли с продаж�
 how-much-would-you-like-to-pay = Сколько вы хотите выплатить на зарегистрированную карту?
 # machine draft
 percentage-profit = Процент прибыли ({ $a1 }% - { $a2 }%)
+# machine draft
+text = { WORD($a1) }.

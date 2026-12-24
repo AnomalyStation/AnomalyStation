@@ -40,6 +40,8 @@
   <ItemGroup>
     <ProjectReference Include="..\DmShim\Anomaly.Core.DmShim.csproj" />
     <ProjectReference Include="..\Kernel\Anomaly.Core.Kernel.csproj" />
+    <!-- the walk over a page of HTML, as clients walk over it to translate it -->
+    <ProjectReference Include="..\Locale\Anomaly.Core.Locale.csproj" />
     <!-- M2: the motion core (the locomotion bridge in Infrastructure/Locomotion steps capsules with it). -->
     <ProjectReference Include="..\Motion\Anomaly.Core.Motion.csproj" />
     <!-- The admin Lua editor's Luau binding and its native libraries. -->

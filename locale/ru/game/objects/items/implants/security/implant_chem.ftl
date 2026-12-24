@@ -6,3 +6,5 @@ you-hear-a-faint-click-from-your = Вы слышите слабый щелчок
 you-sync-to-s-code-frequency = Вы синхронизируете { CASE($a1, "acc") } с кодом и частотой { CASE($a2, "gen") }{ $a3 }.
 # machine draft
 disabling-other-methods-of-activation = , отключая другие способы активации
+# machine draft
+inject-u = Ввести { $a1 } ед.

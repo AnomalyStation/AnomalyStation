@@ -77,6 +77,30 @@ public class ProtocolV125Tests
     }
 
     [Fact]
+    public void AWindowsUpdateCarriesTheRecordsOfItsTexts()
+    {
+        var sold = new TextRecord(5, [new TextArg(TextArgKind.Number, "3", 3), new TextArg(TextArgKind.Nested, "crate", Nested: new TextRecord(6, []))]);
+        UiWindowMessage With(IReadOnlyDictionary<string, TextRecord> texts) => new()
+        {
+            Kind = UiWindowKind.Update, Window = 4, Interface = "Cargo", Title = "", Status = 2, Data = UiValue.ObjectOf(("message", UiValue.Of("Received 3 crate"))), Texts = texts,
+        };
+        byte[] bytes = Codec.Encode(With(new Dictionary<string, TextRecord> { ["Received 3 crate"] = sold, ["other"] = new TextRecord(7, []) }));
+        Assert.True(Codec.TryDecode(bytes, out UiWindowMessage back, out ProtocolError error), error.ToString());
+        Assert.Equal(["Received 3 crate", "other"], back.Texts.Keys);
+        Assert.Equal((5UL, 3f, 6UL), (back.Texts["Received 3 crate"].Key, back.Texts["Received 3 crate"].Args[0].Number, back.Texts["Received 3 crate"].Args[1].Nested.Key));
+        Assert.Equal(bytes, Codec.Encode(back));
+        Assert.InRange(bytes.Length - Codec.Encode(With(null)).Length, 1, 2 + "Received 3 crate".Length + "other".Length + 2 + TextRecords.SizeOf(sold) + 9);
+
+        Assert.Throws<ProtocolException>(() => Codec.Encode(With(new Dictionary<string, TextRecord>())));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(With(Enumerable.Range(0, TextRecords.MaxWindowTexts + 1).ToDictionary(i => "t" + i, _ => sold))));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(new UiWindowMessage { Kind = UiWindowKind.Close, Window = 4, Texts = back.Texts }));
+        // one text told twice: "other" made "Received 3 crate" again is refused
+        byte[] twice = Codec.Encode(With(new Dictionary<string, TextRecord> { ["same"] = new TextRecord(7, []), ["sane"] = new TextRecord(7, []) }));
+        twice[^(1 + 8 + 2)] = (byte)'m'; // the "n" of "sane", before its key and its count
+        Assert.False(Codec.TryDecode(twice, out UiWindowMessage _, out _));
+    }
+
+    [Fact]
     public void AHoverAnswerCarriesItsNamesRecord()
     {
         var record = new TextRecord(5, [new TextArg(TextArgKind.Raw, "Ann"), new TextArg(TextArgKind.Nested, "in", Nested: new TextRecord(6, []))]);

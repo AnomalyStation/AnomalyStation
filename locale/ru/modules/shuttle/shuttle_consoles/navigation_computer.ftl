@@ -56,3 +56,9 @@ old = { GENDER($a1) ->
 locations = Локации
 # machine draft
 choose-location-to-jump-to = Выберите, куда прыгнуть
+# machine draft
+text = ({ $a1 }){ WORD($a2) }
+# machine draft
+located = ({ $a1 }) { WORD($a2) } — координаты: { $a3 } { $a4 } { $a5 }
+# machine draft
+locked = ({ $a1 }) { WORD($a2) } — заблокирован

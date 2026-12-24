@@ -44,7 +44,7 @@ public partial class datum_mood_event_dismembered : datum_mood_event
     {
         obj_item_bodypart limb = Dm.arg<obj_item_bodypart>(__extra, 0);
         if (Dm.truthy(limb))
-            description = I18n.T(Tx.ahh_my_i_was_using_that, uppertext(limb.plaintext_zone));
+            description = I18n.Kept(Tx.ahh_my_i_was_using_that, uppertext(limb.plaintext_zone));
     }
 }
 
@@ -57,7 +57,7 @@ public partial class datum_mood_event_reattachment : datum_mood_event
     {
         obj_item_bodypart limb = Dm.arg<obj_item_bodypart>(__extra, 0);
         if (Dm.truthy(limb))
-            description = I18n.T(Tx.ouch_my_feels_like_i_fell_asleep, limb.plaintext_zone);
+            description = I18n.Kept(Tx.ouch_my_feels_like_i_fell_asleep, limb.plaintext_zone);
     }
 }
 
@@ -87,7 +87,7 @@ public partial class datum_mood_event_table_limbsmash : datum_mood_event
     {
         obj_item_bodypart banged_limb = Dm.arg<obj_item_bodypart>(__extra, 0);
         if (Dm.truthy(banged_limb))
-            description = I18n.T(Tx.my_fucking_man_that_hurts, banged_limb.plaintext_zone);
+            description = I18n.Kept(Tx.my_fucking_man_that_hurts, banged_limb.plaintext_zone);
     }
 }
 
@@ -99,7 +99,7 @@ public partial class datum_mood_event_brain_damage : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object damage_message = pick_list_replacements(BRAIN_DAMAGE_FILE, "brain_damage");
-        description = I18n.T(Tx.hurr_durr, damage_message);
+        description = I18n.Kept(Tx.hurr_durr, damage_message);
     }
 }
 
@@ -138,7 +138,7 @@ public partial class datum_mood_event_notcreepingsevere : datum_mood_event
         for (float i = 1, i__end = rand(3, 5); i <= i__end; i++)
             Dm.append(ref unstable, copytext_char(name, -1));
         string unhinged = uppertext(unstable.Join("")); //example Tinea Luxor > TINEA LUXORRRR (with randomness in how long that slur is)
-        description = I18n.T(Tx.they_neeeeeeed, unhinged);
+        description = I18n.Kept(Tx.they_neeeeeeed, unhinged);
     }
 }
 

@@ -9,6 +9,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 using Tx = Anomaly.Core.Tg.Texts.modules_admin_sql_ban_system_panels;
+using Notice = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Core.Tg;
 
@@ -540,10 +541,11 @@ public partial class datum_admins
         if (Dm.truthy(player_ckey))
             await create_message("note", player_ckey, admin_ckey, note_reason, null, null, 0, 0, null, 0, severity);
 
-        string banned_from = is_server_ban ? "the server" : " Roles: " + string.Join(", ", roles_to_ban);
-        string expiry = span_danger(Dm.text("This ban is [] The round ID is [].", num_duration == null ? "permanent." : Dm.text("temporary, it will be removed in [].", time_message), GLOB.round_id));
-        string player_ban_notification = span_boldannounce(Dm.text("You have been [] by [] from [].\nReason: []</span><br>[]", applies_to_admins ? "admin banned" : "banned", usr.client.key, banned_from, reason, expiry));
-        string other_ban_notification = span_boldannounce(Dm.text("Another player sharing your IP or CID has been banned by [] from [].\nReason: []</span><br>[]", usr.client.key, banned_from, reason, expiry));
+        string banned_from = is_server_ban ? "the server" : I18n.T(Tx.roles, english_list(Dm.list([.. roles_to_ban]), and_text: ", "));
+        string lasts = num_duration == null ? null : I18n.T(Notice.ban_duration, num_duration, interval_text.ToLowerInvariant(), Dm.num(num_duration) > 1 ? "s" : "");
+        string admin_shown = I18n.Verbatim(usr.client.key);
+        string player_ban_notification = ban_notice(applies_to_admins ? I18n.T(Notice.you_have_been_admin_banned_by_from, admin_shown, banned_from) : I18n.T(Notice.you_have_been_banned_by_from, admin_shown, banned_from), reason, lasts, GLOB.round_id);
+        string other_ban_notification = ban_notice(I18n.T(Notice.another_player_has_been_banned_by_from, admin_shown, banned_from), reason, lasts, GLOB.round_id);
 
         notify_all_banned_players(player_ckey, player_ip, player_cid, player_ban_notification, other_ban_notification, is_server_ban, applies_to_admins);
 
@@ -679,7 +681,7 @@ public partial class datum_admins
         if (C != null)
         {
             build_ban_cache(C);
-            to_chat(C, span_boldannounce(Dm.text("[] has removed a ban from [] for your key.", usr.client.key, role)), confidential: TRUE);
+            to_chat(C, span_boldannounce(I18n.T(Notice.has_removed_a_ban_for_your_key, I18n.Verbatim(usr.client.key), role)), confidential: TRUE);
         }
         foreach (client i in Dm.each<client>(GLOB.clients))
         {
@@ -688,7 +690,7 @@ public partial class datum_admins
             if (Dm.truthy(player_ip) && Dm.eq(i.address, player_ip) || Dm.truthy(player_cid) && Dm.eq(i.computer_id, player_cid))
             {
                 build_ban_cache(i);
-                to_chat(i, span_boldannounce(Dm.text("[] has removed a ban from [] for your IP or CID.", usr.client.key, role)), confidential: TRUE);
+                to_chat(i, span_boldannounce(I18n.T(Notice.has_removed_a_ban_for_your_ip, I18n.Verbatim(usr.client.key), role)), confidential: TRUE);
             }
         }
         unban_panel(player_key, admin_key, player_ip, player_cid, page);
@@ -728,8 +730,8 @@ public partial class datum_admins
         log_admin_private(Dm.text("[] has rebanned [] from [].", kn, target, role));
         message_admins(Dm.text("[] has rebanned [] from [].", kna, target, role));
 
-        string banned_player_message = span_boldannounce(Dm.text("[] has re-activated a removed ban from [] for your key.", usr.client.key, role));
-        string banned_other_message = span_boldannounce(Dm.text("[] has re-activated a removed ban from [] for your IP or CID.", usr.client.key, role));
+        string banned_player_message = span_boldannounce(I18n.T(Notice.has_reactivated_a_ban_for_your_key, I18n.Verbatim(usr.client.key), role));
+        string banned_other_message = span_boldannounce(I18n.T(Notice.has_reactivated_a_ban_for_your_ip, I18n.Verbatim(usr.client.key), role));
         bool kick_banned_players = Dm.eq(role, "Server");
 
         notify_all_banned_players(ckey(player_key), player_ip, player_cid, banned_player_message, banned_other_message, kick_banned_players, admin_ban);
@@ -804,8 +806,8 @@ public partial class datum_admins
         message_admins(Dm.text("[] has edited the [] of a ban for [].", kna, changes_keys_text, whose));
         // tg: :973-974  send2adminchat's BAN ALERT when the ban's admin flag changed (the TGS relay, not ported)
 
-        string player_edit_message = span_boldannounce(Dm.text("[] has edited the [] of a ban for your key.", usr.client.key, changes_keys_text));
-        string other_edit_message = span_boldannounce(Dm.text("[] has edited the [] of a ban for your IP or CID.", usr.client.key, changes_keys_text));
+        string player_edit_message = span_boldannounce(I18n.T(Notice.has_edited_a_ban_for_your_key, I18n.Verbatim(usr.client.key), changes_keys_text));
+        string other_edit_message = span_boldannounce(I18n.T(Notice.has_edited_a_ban_for_your_ip, I18n.Verbatim(usr.client.key), changes_keys_text));
 
         bool kick_banned_players = is_server_ban && (Dm.truthy(changes["Key"]) || Dm.truthy(changes["IP"]) || Dm.truthy(changes["CID"]));
 
@@ -868,6 +870,18 @@ public partial class datum_admins
         return true;
     }
 
+    /// <summary>
+    /// What a banned player is told: <paramref name="banned"/>, a text that says by whom and from what, then why, for how long (null: for good) and in which round.
+    /// The chat translates a message by its elements, so what stands in one of them is one text.
+    /// </summary>
+    public static string ban_notice(string banned, object reason, string lasts, object round_id)
+        => span_boldannounce(Dm.text("[]</span><br>[]", I18n.T(Notice.banned_and_why, banned, I18n.Verbatim(Dm.str(reason))),
+            span_danger(lasts == null ? I18n.T(Notice.this_ban_is_permanent_the_round_id, round_id) : I18n.T(Notice.this_ban_is_temporary_the_round_id, lasts, round_id))));
+
+    /// <summary><paramref name="message"/>, a <see cref="ban_notice"/>, with where the ban can be appealed under it.</summary>
+    public static string ban_notice_with_appeal(string message)
+        => span_boldannounce(Dm.text("[]<br><span class='danger'>[]", message, I18n.T(Notice.to_appeal_this_ban_go_to, config.Get(typeof(datum_config_entry_string_banappeals)) ?? I18n.T(Notice.no_ban_appeal_url_set))));
+
     /**
      * Notifies all banned players about their ban and gives them a link to appeal from the config. If it was a server ban, it also kicks them.
      *
@@ -882,14 +896,13 @@ public partial class datum_admins
     {
         client player_client = Dm.truthy(banned_player_ckey) ? GLOB.directory[banned_player_ckey] as client : null;
 
-        object appeal_url = config.Get(typeof(datum_config_entry_string_banappeals)) ?? "No ban appeal url set!";
         string kick_text = I18n.Kept(Tx.you_have_been_banned_by_from_the, I18n.Verbatim(usr?.client?.key));
 
         bool is_admin = false;
         if (player_client != null)
         {
             build_ban_cache(player_client);
-            to_chat(player_client, span_boldannounce(Dm.text("[]<br><span class='danger'>To appeal this ban go to []", banned_player_message, appeal_url)), confidential: TRUE);
+            to_chat(player_client, ban_notice_with_appeal(banned_player_message), confidential: TRUE);
             if (GLOB.admin_datums[player_client.ckey] != null || Dm.truthy(GLOB.deadmins[player_client.ckey]))
                 is_admin = true;
             if (kick_banned_players && (!is_admin || applies_to_admins))
@@ -908,7 +921,7 @@ public partial class datum_admins
                 || Dm.truthy(banned_player_cid) && Dm.eq(other_player_client.computer_id, banned_player_cid))
             {
                 build_ban_cache(other_player_client);
-                to_chat(other_player_client, span_boldannounce(Dm.text("[]<br><span class='danger'>To appeal this ban go to []", banned_other_message, appeal_url)), confidential: TRUE);
+                to_chat(other_player_client, ban_notice_with_appeal(banned_other_message), confidential: TRUE);
                 if (GLOB.admin_datums[other_player_client.ckey] != null || Dm.truthy(GLOB.deadmins[other_player_client.ckey]))
                     is_admin = true;
                 if (kick_banned_players && (!is_admin || applies_to_admins))

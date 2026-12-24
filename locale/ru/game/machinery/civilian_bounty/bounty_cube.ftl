@@ -26,3 +26,5 @@ the-sales-tag-indicates-it-was-s = {" "}Торговая бирка показы
 you-arent-eligible-to-use-this = Вы не можете этим пользоваться!
 # machine draft
 it-cant-detect-your-bank-account = Он не обнаруживает ваш банковский счёт.
+# machine draft
+text-2 = { WORD($a1) }{ WORD($a2) }

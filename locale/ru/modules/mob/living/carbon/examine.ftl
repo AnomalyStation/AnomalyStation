@@ -147,14 +147,12 @@ resemble-a-crushed-empty-juice-pouch = <b>{ CAPITALIZE(WORD($a1)) } напоми
        *[other] ет
     } раздавленный пустой пакетик из-под сока.</b>
 # machine draft
-blood-is-visible-in-open = Видна кровь в открытых ранах:{" "}
+blood-is-visible-in-open = Видна кровь в открытых ранах { CASE($a2, "gen") }, но она скопилась и не течёт.
 # machine draft
 bleeding-from = { CAPITALIZE(WORD($a1)) } истека{ GENDER($a1) ->
         [plural] ют
        *[other] ет
-    } кровью, раны:{" "}
-# BandaStation: code/modules/mob/living/carbon/examine.dm
-but-it-has-pooled-and-is-not = , но кровь скопилась и не течет.
+    } кровью{ $a5 } из { CASE($a4, "gen") }!
 # BandaStation: code/modules/mob/living/carbon/examine.dm
 incredibly-quickly = {" "}невероятно быстро
 # machine draft
@@ -449,3 +447,5 @@ appear-to-have-been-dissected-useless-fo = Похоже, тело уже вск�
 text-9 = <a href='byond://?src={ $a1 };hud=m;physical_status=1;examine_time={ $a2 }'>[{ $a3 }]</a>
 # machine draft
 text-10 = <a href='byond://?src={ $a1 };hud=m;mental_status=1;examine_time={ $a2 }'>[{ $a3 }]</a>
+# machine draft
+text-7 = <a href='byond://?src={ WORD($a1) };see_id=1;id_ref={ WORD($a2) };id_name={ WORD($a3) };examine_time={ WORD($a4) }'>{ WORD($a5) }</a>

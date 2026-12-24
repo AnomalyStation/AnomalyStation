@@ -66,3 +66,4 @@ but-no-right-to-do-so = { $a1 }, but { $a2 } no right to do so!
 but-have-no-right-to-do-so = { $a1 }, but have no right to do so!
 text = { $a1 }{ $a2 }.
 though-the-dearth-of-christening-fluid-m = , though the dearth of christening fluid makes for an unimpressive display
+blueprints = \improper { $a1 } blueprints

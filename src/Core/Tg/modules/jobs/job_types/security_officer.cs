@@ -220,8 +220,8 @@ public partial class datum_job_security_officer : datum_job
 
         // I thought it would be great, if AAS also modifies PDA messages. Especially because it's AASs message.
         var signal = Dm.@new<datum_signal_subspace_messaging_tablet_message>(announcement_system, Dm.list(
-            Dm.kv("fakename", "Security Department Update"),
-            Dm.kv("fakejob", "Automated Announcement System"),
+            Dm.kv("fakename", I18n.T(Tx.security_department_update)),
+            Dm.kv("fakejob", I18n.T(Tx.automated_announcement_system)),
             Dm.kv("message", announcement_system.compile_config_message(typeof(datum_aas_config_entry_announce_officer), Dm.list(
                 Dm.kv("OFFICER", officer.real_name),
                 Dm.kv("DEPARTMENT", department)

@@ -18,10 +18,10 @@ public partial class datum_disease_asthma_attack : datum_disease
     /// A assoc list of (severity -> string), where string will be suffixed to our name in (suffix) format.
     // tg: code/datums/diseases/asthma_attack.dm:40  (var/static/list)
     public static DmList severity_to_suffix => TgState.Current.datum_disease_asthma_attack__severity_to_suffix ??= Dm.list(
-        Dm.kv(DISEASE_SEVERITY_MEDIUM, "Minor"),
-        Dm.kv(DISEASE_SEVERITY_HARMFUL, "Moderate"),
-        Dm.kv(DISEASE_SEVERITY_DANGEROUS, "Severe"),
-        Dm.kv(DISEASE_SEVERITY_BIOHAZARD, "EXTREME"));
+        Dm.kv(DISEASE_SEVERITY_MEDIUM, I18n.T(Tx.minor)),
+        Dm.kv(DISEASE_SEVERITY_HARMFUL, I18n.T(Tx.moderate)),
+        Dm.kv(DISEASE_SEVERITY_DANGEROUS, I18n.T(Tx.severe)),
+        Dm.kv(DISEASE_SEVERITY_BIOHAZARD, I18n.T(Tx.extreme)));
 
     // tg: code/datums/diseases/asthma_attack.dm:50
     public override async DmTask New(params object[] __extra)
@@ -45,7 +45,7 @@ public partial class datum_disease_asthma_attack : datum_disease
     // tg: code/datums/diseases/asthma_attack.dm:66
     public virtual void suffix_name()
     {
-        name = Dm.text("[] ([])", name, severity_to_suffix[severity]);
+        name = I18n.Kept(Tx.text, name, severity_to_suffix[severity]);
     }
 
     /// Returns the asthma quirk of our victim. As we can only be applied to asthmatics, this should never return null.
@@ -81,8 +81,8 @@ public partial class datum_disease_asthma_attack : datum_disease
         {
             in_remission = TRUE;
             stage_prob = 0;
-            name = Dm.text("[] (Remission)", name);
-            desc = Dm.text("[] <i>The attack has entered remission. It will slowly decrease in intensity before vanishing.</i>", desc);
+            name = I18n.Kept(Tx.remission, name);
+            desc = text_of_pieces(" ", desc, I18n.T(Tx.the_attack_has_entered_remission_it_will));
         }
         progress_to_stage_demotion += (progress_to_demotion_per_second * Dm.num(seconds_per_tick));
         if (progress_to_stage_demotion >= progress_needed_to_demote)

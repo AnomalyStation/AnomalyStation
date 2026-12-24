@@ -51,8 +51,29 @@ public class UnkeyedTests
         Assert.Equal(["It says \"no\".", "A <b>bold</b> one (really)", "Line\nline", "Field: \\[___]"], global::Anomaly.Tools.Locale.Words.TextsOf(
             """Dm.kv("It says \"no\".", 1), "<span class='notice'>A <b>bold</b> one (really)</span>", " Line\nline ", "Field: [___]", "Give us %PAYOFF", "3", "/proc/x" """));
         string file = System.IO.Path.GetTempFileName() + ".json";
-        System.IO.File.WriteAllText(file, """{"nodes": [{"id": "node one", "name": "Go on"}], "lines": ["First.", "@pick(word) second."], "name": "Third"}""");
-        try { Assert.Equal(["Go on", "First.", "Third"], global::Anomaly.Tools.Locale.Words.LinesOf(file, "name|lines")); }
+        System.IO.File.WriteAllText(file, """{"nodes": [{"id": "node one", "name": "Go on"}], "lines": ["First.", "@pick(word) second."], "name": "Third", "word": ["A ", "The "]}""");
+        try
+        {
+            // a picked word is a value of its line; a word file has the line with each word
+            Assert.Equal(["Go on", "First.", "[] second.", "Third"], global::Anomaly.Tools.Locale.Words.LinesOf(file, "name|lines"));
+            Assert.Equal(["Go on", "First.", "A  second.", "The  second.", "Third"], global::Anomaly.Tools.Locale.Words.LinesOf(file, "name|lines", words: true));
+        }
+        finally { System.IO.File.Delete(file); }
+    }
+
+    [Fact]
+    public void WordsByWeightKeywordsOfACardAndAForm_AreTakenFromTheirFiles()
+    {
+        string file = System.IO.Path.GetTempFileName() + ".json";
+        try
+        {
+            System.IO.File.WriteAllText(file, """{"noun": {"a cult": 1, "an emag": 4}, "cards": [{"rules": "{$Fury} {$Holy}"}, {"rules": "{$On Summon}: Draw a card."}]}""");
+            Assert.Equal(["a cult", "an emag"], global::Anomaly.Tools.Locale.Words.LinesOf(file, "noun", words: true));
+            Assert.Equal(["[]: Draw a card."], global::Anomaly.Tools.Locale.Words.LinesOf(file, "rules"));
+            // the texts between the tags; a line's blank has none
+            System.IO.File.WriteAllText(file, """[{"info": ["<h1><b>Court order</b></h1>", "<p>[___]</p>", "<p>[__] GST</p>"]}]""");
+            Assert.Equal(["Court order", "\\[__] GST"], global::Anomaly.Tools.Locale.Words.Forms(file));
+        }
         finally { System.IO.File.Delete(file); }
     }
 }

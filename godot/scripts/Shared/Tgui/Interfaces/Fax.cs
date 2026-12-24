@@ -18,7 +18,7 @@ public static class Fax
         // tg: Fax.tsx:44  the visible faxes (and not the syndicate's unless this one is on its network), sorted by name
         List<UiValue> faxes = data.Arr("faxes")
             .Where(f => f.Truthy("visible") && (syndicate || !f.Truthy("syndicate_network")))
-            .OrderBy(f => f.Str("fax_name"), StringComparer.Ordinal)
+            .OrderBy(f => f.Str("fax_name"), Loc.Order)
             .ToList();
         List<UiValue> special_networks = data.Arr("special_faxes").Where(f => syndicate || !f.Truthy("emag_needed")).ToList();
 

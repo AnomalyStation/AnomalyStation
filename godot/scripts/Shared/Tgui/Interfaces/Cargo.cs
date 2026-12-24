@@ -116,7 +116,7 @@ public static class Cargo
     // tg: Cargo/CargoCatalog.tsx:25
     public static UiNode Catalog(TguiContext c, bool express = false)
     {
-        var categories = c.Data.Get("supplies").Fields.Select(field => field.Value).OrderBy(category => category.Str("name"), StringComparer.Ordinal).ToList();
+        var categories = c.Data.Get("supplies").Fields.Select(field => field.Value).OrderBy(category => category.Str("name"), Loc.Order).ToList();
         string searchText = c.UseState(SearchKey, "");
         string active = c.UseState(SupplyKey, categories.FirstOrDefault()?.Str("name"));
         string showContents = c.UseState<string>(ContentsKey, null);
@@ -127,7 +127,7 @@ public static class Cargo
                 .Where(pack => Loc.Matches(searchText, pack.Str("name"), pack.Str("desc")))
                 .Take(25)
             : categories.FirstOrDefault(category => category.Str("name") == active)?.Get("packs").Items ?? Array.Empty<UiValue>();
-        var sorted = packs.OrderBy(pack => pack.Str("name"), StringComparer.Ordinal).ToList();
+        var sorted = packs.OrderBy(pack => pack.Str("name"), Loc.Order).ToList();
 
         // tg: Cargo/CargoCatalog.tsx:95  CatalogTabs
         var tabs = new UiNode(UiKind.Tabs) { Key = "categories", Vertical = true };

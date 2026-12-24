@@ -47,7 +47,7 @@ public static class CameraConsole
             Func<UiValue, bool> testSearch = TguiFormat.CreateSearch<UiValue>(searchText, camera => camera.Str("name"));
             queried = queried.Where(testSearch);
         }
-        return queried.OrderBy(c => c.Str("name"), StringComparer.Ordinal).ToList();
+        return queried.OrderBy(c => c.Str("name"), Loc.Order).ToList();
     }
 
     // tg: CameraConsole.tsx:86  DEVIATION(DV1737): 900 by 580 for tg's 850 by 708, about the 4 by 3 picture beside a list of a set width

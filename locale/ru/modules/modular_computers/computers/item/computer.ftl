@@ -157,3 +157,5 @@ remove-secondary-id = Вынуть вторую ID-карту
 remove-pai = Вынуть пИИ
 # machine draft
 remove-disk = Вынуть диск
+# machine draft
+this-computer-is-turned-off-would-you = Этот компьютер выключен. Хотите включить его?

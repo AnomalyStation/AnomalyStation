@@ -23,7 +23,7 @@ public partial class datum_export_crate : datum_export
         notes ??= TRUE;
         object dot = base.total_printout(ex, notes);
         if (Dm.truthy(dot) && Dm.truthy(notes))
-            dot = Dm.add(dot, I18n.T(Tx.thanks_for_participating_in_nanotrasen_c));
+            dot = text_of_pieces("", dot, I18n.T(Tx.thanks_for_participating_in_nanotrasen_c));
         return dot;
     }
 }

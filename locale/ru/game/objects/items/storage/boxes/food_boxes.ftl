@@ -42,3 +42,5 @@ the-design-on-this-paper-sack-is = Рисунок на этом бумажном
 storage-keep-in-a-cool-dry-place = Хранение: держать в сухом прохладном месте. Не употреблять по истечении срока годности: 32/4/350.
 # machine draft
 you-can-faintly-make-out-the-word = {" "}Можно с трудом разобрать, что на нём когда-то было нацарапано слово «Гемопагоприл».
+# machine draft
+text-2 = { WORD($a1) }{ WORD($a2) }

@@ -1017,7 +1017,7 @@ public partial class obj_item_organ_brain : obj_item_organ
                 trauma_desc = conditional_tooltip(I18n.T(Tx.persistent), I18n.T(Tx.only_repairable_via_magic), add_tooltips);
             else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_ABSOLUTE))
                 trauma_desc = conditional_tooltip(I18n.T(Tx.permanent), I18n.T(Tx.irreparable_under_normal_circumstances), add_tooltips);
-            trauma_desc += Dm.str(capitalize(trauma.scan_desc));
+            trauma_desc = I18n.T(Tx.text, trauma_desc, I18n.LeftOf(trauma.scan_desc, Dm.str(capitalize(trauma.scan_desc))));
             LAZYADD(ref trauma_text, trauma_desc);
         }
         return LAZYLEN(trauma_text) != 0 ? I18n.T(Tx.mental_trauma, english_list(trauma_text, and_text: ", and ")) : null;

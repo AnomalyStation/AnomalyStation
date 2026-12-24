@@ -210,9 +210,9 @@ public partial class datum_component_uplink : datum_component
             {
                 DmList task_data = Dm.list();
                 if (Dm.num(length(primary_objectives)) > Dm.num(length(GLOB.phonetic_alphabet)))
-                    task_data["task_name"] = Dm.text("DIRECTIVE []", Dm.num(length(primary_objectives)) + 1); //The english alphabet is WEAK
+                    task_data["task_name"] = I18n.T(Tx.directive, Dm.num(length(primary_objectives)) + 1); //The english alphabet is WEAK
                 else
-                    task_data["task_name"] = Dm.text("DIRECTIVE []", uppertext(GLOB.phonetic_alphabet[Dm.num(length(primary_objectives)) + 1]));
+                    task_data["task_name"] = I18n.T(Tx.directive, uppertext(GLOB.phonetic_alphabet[Dm.num(length(primary_objectives)) + 1]));
                 task_data["task_text"] = task.explanation_text;
                 Dm.append(primary_objectives, Dm.list(task_data));
             }

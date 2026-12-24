@@ -2202,3 +2202,1026 @@ was-in-legal-trouble = — под судебным преследованием.
 was-part-of-nanotrasen-internal-affairs = — из отдела внутренних дел Нанотрейзен.
 # machine draft
 hey-have-you-ever-tried-appending-the = ♪ Эй, а вы пробовали ставить символ % перед сообщениями, когда говорите в игре? ♫
+# machine draft
+my-face = >моё лицо
+# machine draft
+a-stands-in-the-background = На заднем плане стоит { WORD($a1) }.
+# machine draft
+a-car-is-driving-across-the-tattoo = По татуировке едет машина.
+# machine draft
+a-chinese-dragon-swirls-around-the-tatto = Вокруг татуировки вьётся китайский дракон.
+# machine draft
+a-classic-easter-egg-can-be-found = Можно найти классическую пасхалку в виде { CASE($a1, "gen") }
+# machine draft
+a-cobra-stares-out-from-the-tattoo = С татуировки пристально смотрит кобра.
+# machine draft
+a-crowd-can-be-seen-cheering-in = На заднем плане ликует толпа.
+# machine draft
+a-frankenstein-is-coming-to-life-in = На татуировке оживает франкенштейн.
+# machine draft
+a-giant-chelp-is-in-the-background = На заднем плане татуировки виднеется гигантская надпись «ЧЕЛП».
+# machine draft
+a-heavily-pixelated-is-sitting-there-omi = Тут зловеще сидит сильно пикселизированный объект: { WORD($a1) }.
+# machine draft
+a-monthperson-is-zipping-a-jumpsuit-over = На заднем плане какой-то месяцечеловек натягивает комбинезон через голову.
+# machine draft
+a-rainbow-is-at-the-top-of = Вверху татуировки — радуга.
+# machine draft
+a-space-kraken-is-holding-the-tattoo = Татуировку держит космический кракен.
+# machine draft
+a-story-of-the-past-reveals-itself = Оживает история из прошлого, повествующая:
+# machine draft
+a-tarantula-is-fighting-a-on-the = Тарантул на татуировке дерётся с { CASE($a1, "ins") }.
+# machine draft
+a-two-headed-space-eagle-soars-across = Через всю татуировку парит двуглавый космический орёл.
+# machine draft
+a-weeping-statue-of-liberty-can-be = В углу виднеется плачущая статуя Свободы
+# machine draft
+all-systems-are-operational-and-function = Все системы исправны и работают в пределах параметров категории «{ WORD($a1) }». Не забывайте сообщать инженерному отделу станции о любых неполадках в системах станции.
+# machine draft
+an-inked-anchor-weighs-down-the-tattoo = Татуировку оттягивает вниз набитый якорь.
+# machine draft
+bi-is-the-best-of-both-worlds = Би — это ЛУЧШЕЕ ИЗ ДВУХ МИРОВ>
+# machine draft
+dont-ever-tuch-me = НИКОГДА НЕ ТРОШ МЕНЯ
+# machine draft
+deeply-tangled-in-their-mind-is-a = Глубоко в их разуме запуталось воспоминание:
+# machine draft
+deprive-the-station-of-as-many-as = Лишите станцию как можно большего числа { CASE($a1, "gen") }.
+# machine draft
+embedded-in-the-wall-is-a-story = В стене запечатлена история:
+# machine draft
+ensure-is-by-the-end-of-the = Добейтесь, чтобы к концу смены об объекте «{ WORD($a1) }» можно было сказать: «{ WORD($a2) }».
+# machine draft
+ensure-all-the-station = Проследите, чтобы все { WORD($a1) } смогли { WORD($a2) } станцию.
+# machine draft
+ensure-all-succeed-in-their-objectives = Добейтесь, чтобы все { WORD($a1) } выполнили свои цели.
+# machine draft
+ensure-at-least-some-the-station = Проследите, чтобы хотя бы некоторые из { CASE($a1, "gen") } смогли { WORD($a2) } станцию. Как именно: { WORD($a3) }.
+# machine draft
+ensure-at-least-some-do-not-leave = Проследите, чтобы хотя бы некоторые из { CASE($a1, "gen") } не ушли со смены в состоянии «{ WORD($a2) }».
+# machine draft
+ensure-at-least-some-leave-the-shift = Проследите, чтобы хотя бы некоторые из { CASE($a1, "gen") } ушли со смены в состоянии «{ WORD($a2) }».
+# machine draft
+ensure-no-the-station = Проследите, чтобы никто из { CASE($a1, "gen") } не смог { WORD($a2) } станцию. Как именно: { WORD($a3) }.
+# machine draft
+ensure-no-the-station-2 = Проследите, чтобы никто из { CASE($a1, "gen") } не смог { WORD($a2) } станцию.
+# machine draft
+ensure-no-succeed-in-their-objectives = Проследите, чтобы никто из { CASE($a1, "gen") } не выполнил свои цели.
+# machine draft
+ensure-no-heads-of-staff-the-station = Проследите, чтобы никто из глав отделов не смог { WORD($a1) } станцию.
+# machine draft
+ensure-no-members-of-the-station = Проследите, чтобы никто из отдела «{ WORD($a1) }» не смог { WORD($a2) } станцию.
+# machine draft
+ensure-the-stations-turn-out = Добейтесь, чтобы станционные { WORD($a1) } обернулись вот так: «{ WORD($a2) }».
+# machine draft
+for-teh-emprah = ЗА ИМПИРАТОРА
+# machine draft
+fus-ro-dah = ФУС РО ДА
+# machine draft
+for-some-reason-is-also-there = Почему-то здесь же присутствует { WORD($a1) }.
+# machine draft
+gey-away-from-me-u-greifing-prick = АТВАЛИ АТ МИНЯ ТЫ ГРИФИРСКИЙ КАЗЁЛ!!!!
+# machine draft
+halt-the-stations = Сорвите на станции { CASE($a1, "acc") }.
+# machine draft
+help-the-station-succeed-in-its = Помогите станции добиться успеха. Направление: { WORD($a1) }.
+# machine draft
+holy-shit-is-that-a = Охренеть, это что, { WORD($a1) }?
+# machine draft
+i-am-alpha-man = Я АЛЬФА МУЖИК!!
+# machine draft
+instll-teg = ПАСТАВЬ ТЭГ
+# machine draft
+in-the-engraving-you-can-see-the = На гравюре можно разглядеть сказание:
+# machine draft
+inked-into-the-skin-is-a-story = В кожу вбита история:
+# machine draft
+invoke-a-mutiny-in = Поднимите мятеж в отделе «{ WORD($a1) }».
+# machine draft
+keep-everyone-out-of = Не пускайте никого сюда: { WORD($a1) }.
+# machine draft
+make-jiant-cristal-burn-i-kept-throwing = ПАДЖЕЧЬ БАЛЬШОЙ КРЕСТАЛ Я КИДАЛ СВАРКИ ОН СВЕТИЛ
+# machine draft
+make-it-difficult-but-not-impossible-to = Сделайте так, чтобы { WORD($a1) } станцию было трудно, но всё же возможно.
+# machine draft
+no-im-onna-kill-you-motherfucker-old = НЕТ ЩА Я ТЯ УБЬЮ МАЗАФАКА ПА СТАРИНКЕ
+# machine draft
+on-the-tattoo-is-a-tale-of = На татуировке — сказание:
+# machine draft
+on-the-wall-you-see = На стене вы видите:
+# machine draft
+one-of-the-companys-containment-faciliti = Один из объектов содержания компании недавно был { WORD($a1) } Мародёрами Горлекса. Объект использовался для хранения нескольких опасных и экзотических образцов, включая образец под кодовым именем { WORD($a2) } — высокоадаптивное и опасное инопланетное существо. Предполагается, что Тигриный кооператив принял этот объект в свои ряды и, вероятно, будет использовать его для проникновения на станции и в колонии по всему сектору и диверсий на них.
+# machine draft
+one-of-the-companys-trading-routes-was = Один из торговых маршрутов компании недавно был { WORD($a1) } Мародёрами Горлекса. Сообщается о больших потерях, однако в ходе спасательных работ замечено, что похищено было немногое, за исключением содержимого одного корабля — транспорта повышенной защиты, перевозившего ядерное взрывное устройство деления. К счастью, устройство нельзя взвести без кода ядерной авторизации от Центрального командования. На данный момент их планы относительно устройства нам неизвестны, но мы советуем капитану и службе безопасности хранить коды самоуничтожения станции в надёжном месте, так как существует вероятность, что их можно разобрать и использовать для обхода защиты устройства.
+# machine draft
+packets = ПАКЕТЫ!!!
+# machine draft
+pshooom = ПШУУУМ
+# machine draft
+protect-the-stations = Защитите на станции { CASE($a1, "acc") }.
+# machine draft
+remove-singularity = УДАЛИТЬ СИНГУЛЯРНОСТЬ
+# machine draft
+revirt-coby-chem = РИВЁРТ КОБИ ХИМИЮ!!!!!!!!
+# machine draft
+recently-a-shuttle-full-of-evacuees-flee = Недавно шаттл, полный эвакуированных с исследовательской станции Nanotrasen (статус: { WORD($a1) }), стал местом странного происшествия: сразу после посадки в назначенном пункте высадки Центрального командования все эвакуированные сорвались и забили друг друга насмерть в жуткой и яростной вспышке насилия. У компании нет сведений о причинах случившегося, и она рекомендует всему персоналу своевременно проходить психологическое освидетельствование.
+# machine draft
+reports-that-a-strange-have-been-spreadi = В последнее время по новостным агентствам расходятся сообщения о том, что по Коалиции Спинвардского сектора распространяется странный вирус «{ WORD($a1) }». Все крупные организации выступили с заявлениями, отрицающими какую-либо причастность к распространению этого вируса, и лекарство пока неизвестно. Случаи его проникновения на орбитальные станции единичны, но мы советуем медицинскому персоналу следить за любыми странными симптомами у пациентов и немедленно сообщать о всех подозрительных случаях главному врачу.
+# machine draft
+rumors-that-interdyne-pharmaceuticals-ha = Слухи о том, что «Интердайн Фармацевтикс» удалось синтезировать крайне смертоносный и заразный вирус «{ WORD($a1) }», правдоподобны, хотя на данный момент у нас нет конкретных доказательств. В случае контакта с персоналом Синдиката мы советуем медицинскому персоналу следить за странными и необычными симптомами у пациентов и сообщать о всех подозрительных случаях главному врачу.
+# machine draft
+rumors-that-unmarked-found-on-the-floor = Слухи о том, что немаркированные { WORD($a1) }, найденные на полу технических туннелей, могут наделить вас «суперспособностями», совершенно беспочвенны. «ДеФорест Медикал» не одобряет использование немаркированных таблеток и шприцев и советует всем членам экипажа приносить любые немаркированные таблетки и шприцы медицинскому персоналу для опознания и утилизации.
+# machine draft
+solirs-can-power-the-hole-station-aneway = СОЛНЕЧКИ МОГУТ ЗАПИТАТЬ ВСЮ СТАНЦЫЮ И ТАК { WORD($a1) }
+# machine draft
+sotp-it = ПРИКРАТИ#
+# machine draft
+spess-mahreens = КОСМОДЕСАНТНЕГИ
+# machine draft
+some-space-politician-is-dancing-on-the = Сбоку татуировки пляшет какой-то космический политик.
+# machine draft
+station-diagnostics-indicate-that-all-sy = Диагностика станции показывает, что все системы в состоянии «{ WORD($a1) }». Приятной смены, и не забывайте сообщать инженерному отделу станции о любых неполадках в системах станции.
+# machine draft
+steal-all-the-from = Украдите все { CASE($a1, "acc") }. Источник: { WORD($a2) }.
+# machine draft
+steal-as-many-as-you-can = Украдите как можно больше { CASE($a1, "gen") }.
+# machine draft
+the-saiyans-screwed = Саяны облажались
+# machine draft
+turbin-is-best-engiene = ТУРБИНА ЛУТШИЙ ДВИГАТИЛЬ
+# machine draft
+terrorize-enough-to-be-attacked-on-sight = Терроризируйте отдел «{ WORD($a1) }» настолько, чтобы по вам открывали огонь, едва увидев.
+# machine draft
+terrorize-enough-to-be-branded-a-hero = Терроризируйте { CASE($a1, "acc") } настолько, чтобы вас объявили героем.
+# machine draft
+the-internal-affairs-division-have-relea-2 = Отдел внутренних расследований выступил с заявлением, осуждающим недавние действия Синдиката, и обвинил его в ответственности за несколько недавних инцидентов в Спинвардском секторе, включая распространение опасного вируса «{ WORD($a1) }» и недавние волнения среди сотрудников. Синдикат отверг эти обвинения, и на данный момент нет конкретных доказательств в пользу какой-либо из сторон.
+# machine draft
+the-has-a-generic-style = Стиль изображения самый обыкновенный.
+# machine draft
+the-bottom-left-has-been-signed-by = Слева внизу стоит подпись автора: { WORD($a1) }
+# machine draft
+the-engraving-depicts = Гравюра изображает:
+# machine draft
+the-engraving-has-a-cubist-style = Гравюра выполнена в стиле кубизма.
+# machine draft
+the-engraving-has-a-minimalist-style = Гравюра выполнена в минималистичном стиле.
+# machine draft
+the-engraving-has-a-surrealist-style = Гравюра выполнена в сюрреалистическом стиле.
+# machine draft
+the-engraving-has-repeating-text-behind = На гравюре позади переднего плана повторяется текст.
+# machine draft
+the-stations-communications-systems-are = Системы связи станции работают в пределах параметров категории «{ WORD($a1) }». Удачной смены, и не забывайте сообщать инженерному отделу станции о любых неполадках со связью.
+# machine draft
+the-tattoo-depicts = Татуировка изображает:
+# machine draft
+the-tattoo-has-a-drawing-of-a = На татуировке нарисовано, как { WORD($a1) } говорит: «Я ПРОИГРАЛ СПОР».
+# machine draft
+the-tattoo-has-a-giant-flaming-skull = На татуировке — гигантский пылающий череп.
+# machine draft
+the-tattoo-has-a-little-dish-with = На татуировке — маленькое блюдце, а на нём { WORD($a1) }.
+# machine draft
+the-tattoo-has-weird-philosophical-quote = На татуировке странные философские цитаты.
+# machine draft
+the-tattoo-is-bordered-by-a-swirling = Татуировку обрамляет вьющийся космический дракон.
+# machine draft
+the-tattoo-is-in-a-mad-max = Татуировка выполнена в стиле «Безумного Макса».
+# machine draft
+the-tattoo-is-styled-to-look-cyberpunk = Татуировка стилизована под киберпанк.
+# machine draft
+the-tattoo-looks-cartoony = Татуировка выглядит мультяшной.
+# machine draft
+the-tattoo-looks-like-it-was-done = Татуировку, похоже, делал любитель.
+# machine draft
+the-tattoo-looks-professional = Татуировка выглядит профессионально.
+# machine draft
+the-tattoo-says-something-in-nekomimetic = На татуировке что-то написано по-некомиметски.
+# machine draft
+the-top-part-is-dominated-by-a = В верхней части главенствует { WORD($a1) }.
+# machine draft
+there-is-a-circle-of-danging-s = Здесь круг из болтающихся фигурок: { WORD($a1) }.
+# machine draft
+there-is-a-tiny-in-the-corner = В углу притаился крошечный объект: { WORD($a1) }.
+# machine draft
+this-piece-depicts = Это произведение изображает:
+# machine draft
+this-tattoo-is-nanotrasen-approved = Эта татуировка одобрена Nanotrasen
+# machine draft
+this-tattoo-is-syndicate-approved = Эта татуировка одобрена Синдикатом
+# machine draft
+this-tattoos-story-is-of = Эта татуировка повествует:
+# machine draft
+wheres-the-slip-rewrite-where-thr-fuck = ГДЕ РЕРАЙТ СКОЛЬЖЕНИЯ ГДЕ ОН БЛЯТЬ?
+# machine draft
+you-should-your-once-in-a-while = ХОТЬ ИНОГДА { $a1 ->
+        [CALL] ЗВОНИ { CASE($a2, "dat") }
+        [HELP] ПОМОГАЙ { CASE($a2, "dat") }
+       *[VISIT] НАВЕЩАЙ { CASE($a2, "acc") }
+    }!
+# machine draft
+you-continue-to-peel-away-the-story = Вы продолжаете снимать слой за слоем эту историю.
+# machine draft
+you-unravel-a-story-about = Вы распутываете историю:
+# machine draft
+your-mental-spines-begin-unravelling-a-s = Ваши ментальные шипы начинают распутывать историю:
+# machine draft
+your-mental-spines-dive-deeper-into-the = Ваши ментальные шипы погружаются глубже в воспоминание.
+# machine draft
+your-stations-ai-is-functioning-within-p = ИИ вашей станции функционирует в пределах параметров категории «{ WORD($a1) }». Не забывайте сообщать директору по исследованиям о любых неполадках с ним.
+# machine draft
+is-grifing-me-halp = { WORD($a1) } { WORD($a2) } { WORD($a3) } миня грифирит ПАМАГИТЕ!!!
+# machine draft
+also-appears-to-be-locked-inside-of = Кроме того, { WORD($a1) }, похоже, { GENDER($a1) ->
+        [female] заперта
+       *[other] заперт
+    } в спасательной капсуле.
+# machine draft
+can-also-be-seen-cringing-at-the = Также видно, как { WORD($a1) } морщится при виде { CASE($a2, "gen") }.
+# machine draft
+can-also-be-seen-secretly-admiring-a = Также видно, как { WORD($a1) } тайком любуется { CASE($a2, "ins") }.
+# machine draft
+has-a-cartoony-thought-bubble-in-the = У { CASE($a1, "gen") } на гравюре мультяшный пузырь с мыслями.
+# machine draft
+is-also-shown-floating-slightly-above-th = Также изображено, как { WORD($a1) } парит над самой землёй.
+# machine draft
+is-berating-over-the-ordeal = { WORD($a1) } отчитывает { CASE($a2, "acc") } за случившееся.
+# machine draft
+is-doing-a-sick-ass-backflip-in = А { WORD($a1) } тем временем крутит охрененно крутое сальто назад!
+# machine draft
+is-down = { WORD($a1) } лежит!! { WORD($a2) }
+# machine draft
+is-lying-on-the-floor-defeated-by = { WORD($a1) } лежит на полу: { WORD($a2) } не { GENDER($a1) ->
+        [female] оставил ей
+       *[other] оставил ему
+    } шансов.
+# machine draft
+is-shocked-by-the-situation = { WORD($a1) } в шоке от происходящего.
+# machine draft
+is-watching-crying-at-the-situation = { WORD($a1) } смотрит на происходящее и плачет.
+# machine draft
+is-watching-laughing-at = { WORD($a1) } смотрит и смеётся над { CASE($a2, "ins") }.
+# machine draft
+looms-over-the-tattoo = { WORD($a1) } нависает над татуировкой.
+# machine draft
+a-pirate-appear = { WORD($a1) }ПОЯВИСЬ ПИРАТ
+# machine draft
+ai-law-22-open-door = { WORD($a1) }ИИ закоН 22 Открой дверь
+# machine draft
+cal-teh-shuttle = { WORD($a1) }ВЫЗАВ; ШАТЛ!!!!!
+# machine draft
+captains-a-comdom = { WORD($a1) }КАПИТАН ГАНДОН
+# machine draft
+crashing-this-sttaytion-with-nio-survivr = { WORD($a1) }РАЗБИВАЮ ЭТУ СТТАНЦЫЮ БИЗ ВЫЖЫФШИХ
+# machine draft
+give-me-free-robux-please-just-enough = { WORD($a1) }ДАЙТЕ БЕСПЛАТНЫХ РОБУКСОВ ПЖ НА ФУТБОЛКУ И ШТАНЫ ХВАТИТ
+# machine draft
+help-shitecirty-murderin-mee = { WORD($a1) }ПАМАГИТЕ ЩИТКЮРИТИ УБИВАИТ  МИНЯ!!!
+# machine draft
+how-do-i-set-up-the-show = { WORD($a1) }Как настроить этот. КАк настроИт ь Сингу. как мне срунгулярнсть????
+# machine draft
+i-wanna-pet-teh-monkeys = { WORD($a1) }ХОЧУ ПОГЛАДИТЬ ТИХ обезьянОК
+# machine draft
+ive-got-balls-of-steel = { WORD($a1) }У МЕНЯ СТАЛЬНЫЕ ЯЙЦА
+# machine draft
+im-a-pony-neeeeeeiiiiiiiiigh = { WORD($a1) }Я ПОНИ ИИИИИИИГОГООООО
+# machine draft
+n-nyaaaaaa = { WORD($a1) }Н-ня-я-я-я~
+# machine draft
+tajaran-has-warrrres-if-you-have-coin = { WORD($a1) }У таджарана есть тавар-р-ры, если есть монета
+# machine draft
+i-ran-into-the-supermattre-ten-i = { WORD($a1) }я врезалса в суперматре потом я исчех { WORD($a2) }
+# machine draft
+pray-can-u = { WORD($a1) }памалитесь можити { WORD($a2) } { WORD($a3) }???
+# machine draft
+s-border-around-the-main-work = { CAPITALIZE(CASE($a1, "nom")) } повторяется по кайме вокруг основного рисунка.
+# machine draft
+the-ai-and-borgs-are-mettacomming-i = { WORD($a1) }ии и борги кажется меттакомят
+# machine draft
+this-si-my-station = { WORD($a1) }это МОЯ стАНЦия......
+# machine draft
+wtf = { WORD($a1) }чзх??????????? { WORD($a2) }
+# machine draft
+also-depicted-is-standing-on-top-of = также изображено, как { WORD($a1) } стоит на ящике из-под мыла.
+# machine draft
+built-different-i-stack-paper = я ДРУГОЙ породы. Гребу бабки лопатой!
+# machine draft
+can-u-give-me = дайте { WORD($a1) } пж?
+# machine draft
+closd-for-merbegging = закрыто на слиянеи
+# machine draft
+dem-dwarfs-man-dem-dwarfs = ох уж эти дворфы, чел, эти дворфы
+# machine draft
+depicted-also-is-having-an-intellectual = также изображено, как { WORD($a1) } ведёт умную беседу с { CASE($a2, "ins") }.
+# machine draft
+fucking-4rries = ебучие 4рии!
+# machine draft
+get-the-fuck-outttt = пошОЛ НАХУУУЙ
+# machine draft
+hwat-dose-tha-mean = шо значит { WORD($a1) }?????
+# machine draft
+hwee-did-eet-fhor-khayosss = эта сдила ради хаосссс
+# machine draft
+i-will-snatch-erry-motherfucker-birthday = я стырю каждый сраный день рождения
+# machine draft
+in-the-meantime-is-being-arrested-clutch = тем временем { WORD($a1) } подвергается аресту, сжимая в руках { CASE($a2, "acc") }.
+# machine draft
+in-the-middle-a-is-being-worshipped = в центре { WORD($a2) } поклоняется { CASE($a1, "dat") }.
+# machine draft
+it-is-engraved-as-a-political-comic = гравюра выполнена как политическая карикатура, где { WORD($a1) } отпускает язвительную реплику в левом нижнем углу.
+# machine draft
+its-gonna-be-like-9-11-all = эта будит как 11 сентября апять тока вместо этава будит сук
+# machine draft
+lifelike-texture = правдоподобная текстура ;_;
+# machine draft
+lol2cat = лол2кот
+# machine draft
+luv-can-bloooom = любов цветьоооот
+# machine draft
+parasteng-was-best = парастанция была лучше
+# machine draft
+port-ba-med = порт ба{ WORD($a1) } мед!!!!
+# machine draft
+red-wonz-go-fasta = красные быстрее еду
+# machine draft
+roll-it-easy = катись легко!
+# machine draft
+shiggey-diggey = шигги дигги!!
+# machine draft
+stat-me = статни миня
+# machine draft
+stop-grifing-me = хватит миня грифирить!!!!
+# machine draft
+there-is-also-a-etched-in-the = а ещё в углу вытравлен объект: { WORD($a1) }. Сделано так коряво, будто это трёхлетка.
+# machine draft
+u-just-did-the-world-a-little = ты только что сделал чей-то мир чуточку печальнее
+# machine draft
+ur-a-fuckeing-idot = ты ИДИОТ ебаный!
+# machine draft
+waaaaaagh = вааааааагх!!!
+# machine draft
+wearnig-singuarlty-is-fine-hahaaa = насить сиНГУЛО эта.... НАРМАЛЬНА хаХААА
+# machine draft
+who-the-hell-do-u-thenk-u = ты вообще КЕМ себя возамнил?!!!!
+# machine draft
+without-oxigen-blob-dont-evoluate = бес кислорода блоб ни эвалюционирует?
+# machine draft
+youed-call-her-a-toeugh-bithc = ты бы назвал её круттой сукай
+# machine draft
+n2010-was-550-years-ago = 2010-й был 550 лет назад.
+# machine draft
+all-the-crew-are-just-greytiders-with = Весь экипаж — просто грейтайдеры, только в другой краске.
+# machine draft
+everyone-is-controlled-by-strings-behind = Всеми управляют ниточки по ту сторону светящегося экрана
+# machine draft
+how-can-an-escape-pod-only-take = Почему в спасательную капсулу обычно влезают только двое, а лёжа — сколько угодно народу?
+# machine draft
+how-come-a-hole-in-the-floor = Почему дыра в полу не высасывает тебя в космос?
+# machine draft
+how-do-i-know-the-name-of = Откуда я знаю имя человека, просто услышав, как он говорит?
+# machine draft
+how-do-i-know-the-names-of = Откуда я знаю имена всех этих людей, которых ни разу не видел?
+# machine draft
+how-do-mirrors-give-people-haircuts = Как зеркала умудряются стричь людей?
+# machine draft
+how-do-the-morgue-trays-know-whether = Откуда поддоны морга знают, осталась ли душа человека в теле?
+# machine draft
+how-is-everyone-a-complete-expert-in = Почему каждый — крупный эксперт по всем угрозам во вселенной?
+# machine draft
+if-magic-is-real-why-arent-we = Если магия существует, почему мы её не исследуем?
+# machine draft
+if-suit-sensors-are-so-important-why = Если датчики костюма так важны, почему они не всегда включены на максимум с самого начала?
+# machine draft
+if-two-miners-were-in-lavaland-and = Вот если бы два шахтёра были на Лаваленде и один убил другого киркой, это же был бы какой-то пиздец, не?
+# machine draft
+if-we-can-wash-clothes-in-a = Если одежду можно стирать в раковине, зачем нам стиральные машины?
+# machine draft
+it-doesnt-take-much-for-people-to = Людям не так уж много нужно, чтобы убить своих друзей.
+# machine draft
+nanotrasen-just-clones-us-every-shift = Nanotrasen просто клонирует нас каждую смену.
+# machine draft
+separation-is-absolute = Разделение абсолютно.
+# machine draft
+space-stations-are-no-substitute-for-hea = Космические станции не заменят здорового общения.
+# machine draft
+space-wind-how-does-that-even-make = Космический ветер? Это вообще как?
+# machine draft
+the-gods-are-always-watching-and-will = Боги всегда наблюдают и сотрут тебя из бытия, если облажаешься.
+# machine draft
+the-ultimate-god-is-really-really-stoned = Верховный бог очень, очень накурен.
+# machine draft
+the-universe-always-ends-after-we-reach = Вселенная всегда кончается, когда мы долетаем до ЦентКома.
+# machine draft
+theres-no-biological-difference-between = Между ящерами и людьми нет никакой биологической разницы.
+# machine draft
+this-is-all-an-endless-looping-nightmare = Всё это — бесконечно повторяющийся кошмар страданий.
+# machine draft
+what-happened-to-the-ceiling = Что случилось с потолком?
+# machine draft
+what-the-fuck-is-carbon-dioxide = Что это, блин, за углекислый газ?
+# machine draft
+where-does-the-cook-get-all-this = Откуда повар берёт всё это мясо?
+# machine draft
+who-hires-all-these-unqualified-violent = Кто нанимает всех этих неквалифицированных буйных ассистентов?
+# machine draft
+why-are-there-fire-alarms-everywhere-but = Почему пожарные сигнализации повсюду, а разбрызгивателей нет?
+# machine draft
+why-do-people-just-randomly-murder-all = Почему в некоторые смены люди ни с того ни с сего убивают всех своих друзей?
+# machine draft
+why-does-nanotrasen-hire-clowns-and-mime = Зачем Nanotrasen нанимает клоунов и мимов на каждую станцию?
+# machine draft
+why-does-space-circle-around-on-itself = Почему космос замыкается сам на себя?
+# machine draft
+why-is-it-called-the-emergency-shuttle = Почему шаттл называется аварийным, если он прилетает каждую смену?
+# machine draft
+why-is-space-cold = Почему в космосе холодно?
+# machine draft
+why-is-the-stations-air-supply-connected = Почему воздуховоды станции подключены к баку с плазмой?
+# machine draft
+why-is-there-a-floor-but-no = Почему есть пол, но нет крыши?
+# machine draft
+why-is-this-a-plasma-research-station = Зачем это плазменная исследовательская станция, если мы и так всё знаем о плазме?
+# machine draft
+why-is-this-station-so-poorly-designed = Почему эта станция так паршиво спроектирована?
+# machine draft
+a-delicious = Вкуснейшее: { WORD($a1) }
+# machine draft
+a-suspicious = Подозрительное: { WORD($a1) }
+# machine draft
+fear-the-blaze-for-the-ashlord = Страшитесь пламени, ибо Повелитель пепла, { WORD($a1) } { GENDER($a1) ->
+        [female] вознеслась
+       *[other] вознёсся
+    }! Пламя поглотит всё!
+# machine draft
+master-of-blades-the-torn-champions = Мастер клинков, ученик Разорванного чемпиона, { WORD($a1) } { GENDER($a1) ->
+        [female] вознеслась
+       *[other] вознёсся
+    }! Их сталь разрежет реальность в вихре серебра!
+# machine draft
+ever-coiling-vortex-reality-unfolded = Вечно вьющийся вихрь. Реальность развёрнута. РУКИ ПРОСТЁРТЫ, ВЛАДЫКА НОЧИ, { WORD($a1) } { GENDER($a1) ->
+        [female] вознеслась
+       *[other] вознёсся
+    }! Страшитесь вечно извивающейся руки!
+# machine draft
+fear-the-decay-for-the-rustbringer = Страшитесь тлена, ибо Приносящий ржавчину, { WORD($a1) } { GENDER($a1) ->
+        [female] вознеслась
+       *[other] вознёсся
+    }! Никто не спасётся от разложения!
+# machine draft
+the-nobleman-of-void-has-arrived = Вельможа пустоты { WORD($a1) } { GENDER($a1) ->
+        [female] прибыла
+       *[other] прибыл
+    }, ступая в вальсе, что губит миры!
+# machine draft
+access-grants = Предоставляемый доступ:
+# machine draft
+access-request = Запрос доступа
+# machine draft
+actions-taken = Принятые меры:
+# machine draft
+affected-parties = Затронутые стороны:
+# machine draft
+all-active-creatures-take-3-damage-durin = Все активные существа получают 3 урона во время первой фазы игры каждого хода. Эта карта уничтожается после того, как эффект сработает 4 раза.
+# machine draft
+all-cards-cost-1-extra-plasma-to = Призыв всех карт стоит на 1 плазму дороже.
+# machine draft
+all-friendly-creatures-everywhere-gain-w = Все дружественные существа повсюду получают { WORD($a1) }, пока эта карта на поле.
+# machine draft
+all-your-other-creatures-gain-1-power = Все ваши остальные существа получают +1 к силе.
+# machine draft
+an-order-may-be-addressed-not-only = Приказ может быть адресован не только конкретному лицу, но и группе лиц, а также отделу. Это следует указать в тексте приказа. Лицо, ответственное за исполнение приказа, должно расписаться от имени лица, получившего приказ.
+# machine draft
+applicants-name-with-signature = Имя заявителя (с подписью):
+# machine draft
+appointment-decision = Решение о назначении
+# machine draft
+arrestees-name = Имя арестованного:
+# machine draft
+autopsy-report = Протокол вскрытия
+# machine draft
+autopsy-result = Результат вскрытия:
+# machine draft
+battlefield-cards-you-control-cannot-be = Карты поля боя под вашим контролем не могут быть уничтожены.
+# machine draft
+blocker = Блокировщик
+# machine draft
+body-name = Имя покойного:
+# machine draft
+by-signing-this-document-you-agree-to = Подписывая этот документ, вы соглашаетесь с правилами Нанотрейзен по охране труда, технике безопасности и гигиене труда, компенсациям и конфиденциальности.
+# machine draft
+by-writing-and-signing-this-complaint-yo = Составляя и подписывая эту жалобу, вы даёте согласие на обработку ваших персональных данных корпорацией Нанотрейзен.
+# machine draft
+by-writing-and-signing-this-form-you = Заполняя и подписывая эту форму, вы даёте согласие на обработку ваших персональных данных корпорацией Нанотрейзен.
+# machine draft
+cause-of-death = Причина смерти:
+# machine draft
+clockwork = Заводной
+# machine draft
+complainants-name-with-signature = Имя подавшего жалобу (с подписью):
+# machine draft
+complaint-form = Бланк жалобы
+# machine draft
+complaint-text = Текст жалобы:
+# machine draft
+condemnation-review = Пересмотр приговора
+# machine draft
+confirmation-of-death = Подтверждение смерти:
+# machine draft
+coroners-name-with-signature = Имя коронера (с подписью):
+# machine draft
+court-order = Судебный приказ
+# machine draft
+damage-to-the-equipped-creature-cannot-e = Урон по существу с этим снаряжением не может превышать 2.
+# machine draft
+date-the-complaint-was-reviewed = Дата рассмотрения жалобы:
+# machine draft
+date-the-suit-was-reviewed = Дата рассмотрения иска:
+# machine draft
+date = Дата:
+# machine draft
+deadeye = Меткий глаз
+# machine draft
+death-certificate = Свидетельство о смерти
+# machine draft
+decision-date = Дата решения:
+# machine draft
+decision-on-access-request = Решение по запросу доступа
+# machine draft
+department-heads-decision = Решение главы отдела:
+# machine draft
+description-of-events = Описание событий:
+# machine draft
+description-of-research = Описание исследования:
+# machine draft
+description-of-the-reason-for-dismissal = Описание причины увольнения:
+# machine draft
+description-of-work = Описание работ:
+# machine draft
+desired-position = Желаемая должность
+# machine draft
+destroy-a-creature-on-the-opponents-batt = Уничтожьте существо на поле боя противника.
+# machine draft
+destroy-an-opposing-equipment-card = Уничтожьте карту снаряжения противника.
+# machine draft
+destroy-the-active-battlefield-card-dest = Уничтожьте активную карту поля боя. Уничтожьте всех существ на обоих полях боя.
+# machine draft
+does-not-deal-damage-to-other-creature = Не наносит урон другим картам существ, только игрокам.
+# machine draft
+draw-the-top-three-cards-from-your = Возьмите три верхние карты своей колоды. Выберите одну, чтобы добавить в руку, а две другие сбросьте.
+# machine draft
+draw-two-cards-from-your-deck = Возьмите две карты из своей колоды.
+# machine draft
+during-the-draw-phase-you-may-sacrifice = Во время фазы взятия вы можете пожертвовать «Амброзией Гайя», чтобы получить 3 плазмы.
+# machine draft
+end-date-of-interrogation = Дата окончания допроса:
+# machine draft
+enemy-creatures-cannot-block-this-unit-i = Существа противника не могут блокировать этот отряд, если он атакует напрямую.
+# machine draft
+execution-order = Приказ о казни
+# machine draft
+faction = Фракция
+# machine draft
+first-strike = Первый удар
+# machine draft
+flip-a-coin-if-heads-gain-4 = Подбросьте монету. Если выпал орёл, получите 4 плазмы.
+# machine draft
+fury = Ярость
+# machine draft
+grant-2-1-to-a-creature-card = Дайте карте существа под вашим контролем +2/+1 до конца этого хода.
+# machine draft
+graytide = Серая волна
+# machine draft
+groupings-of-cards-that-can-often-share = Группы карт, которые часто имеют общие эффекты и свойства
+# machine draft
+head-of-personnel-decision = Решение главы персонала:
+# machine draft
+hivemind = Коллективный разум
+# machine draft
+holy = Святость
+# machine draft
+if-a-medical-faction-card-on-your = Если карта фракции медиков на вашей стороне поля должна получить силу или решимость от события, снаряжения или эффекта карты, она получает на 1 больше.
+# machine draft
+if-the-equipped-card-is-a-xenomorph = Если экипированная карта — ксеноморф, дайте ей { WORD($a1) } { WORD($a2) } { WORD($a3) }.
+# machine draft
+if-this-card-destroys-a-creature-via = Если эта карта уничтожает существо в бою, вы можете сбросить карту из руки, чтобы добавить в руку карту из сброса со стоимостью призыва не более 2.
+# machine draft
+if-this-card-is-destroyed-flip-a = Если эта карта уничтожена, подбросьте монету. Если выпал орёл, верните эту карту в руку.
+# machine draft
+immunity = Иммунитет
+# machine draft
+immunity-to-all-event-cards = Иммунитет ко всем картам событий
+# machine draft
+interrogation-report = Протокол допроса
+# machine draft
+job-application = Заявление о приёме на работу
+# machine draft
+job-reassignment = Перевод на другую должность
+# machine draft
+job-termination = Увольнение с должности
+# machine draft
+lawsuit-request-form = Бланк искового заявления
+# machine draft
+list-of-deliveries = Список поставок:
+# machine draft
+list-of-equipment = Список снаряжения:
+# machine draft
+list-of-items = Список предметов:
+# machine draft
+list-of-services-rendered = Список оказанных услуг
+# machine draft
+list-of-treating-drugs = Список лечебных препаратов:
+# machine draft
+lunch-bill = Счёт за обед
+# machine draft
+medical-prescription = Медицинский рецепт
+# machine draft
+must-declare-a-direct-attack-when-attack = При атаке обязано объявлять прямую атаку (но всё ещё может быть заблокировано). { WORD($a1) }: Нанесите 3 урона противнику или отряду. { WORD($a2) }
+# machine draft
+name-of-interrogated = Имя допрашиваемого:
+# machine draft
+name-of-affected-department-head-with-si = Имя главы затронутого отдела (с подписью):
+# machine draft
+name-of-department-head-or-deputy-head = Имя главы отдела или заместителя (с подписью):
+# machine draft
+name-of-issuing-equipment-with-signature = Имя выдающего снаряжение (с подписью):
+# machine draft
+name-of-official-to-take-action = Имя должностного лица, которому надлежит принять меры:
+# machine draft
+name-of-requestee-with-signature = Имя запрашивающего (с подписью):
+# machine draft
+name-of-service-provider-with-signature = Имя исполнителя услуг (с подписью):
+# machine draft
+name-of-the-head-of-personnel-or = Имя главы персонала или заместителя (с подписью):
+# machine draft
+name-of-the-dismissed-person = Имя увольняемого:
+# machine draft
+name-of-the-executor-with-signature = Имя исполнителя&nbsp;(с подписью):
+# machine draft
+name-of-the-head-of-security-or = Имя главы службы безопасности или его заместителя (с подписью):
+# machine draft
+name-of-the-interrogator-with-signature = Имя допрашивающего (с подписью):
+# machine draft
+name-of-the-person-being-searched = Имя обыскиваемого:
+# machine draft
+name-of-the-person-to-be-reassigned = Имя переводимого:
+# machine draft
+name-of-the-person-who-approved-the = Имя одобрившего поставку (с подписью):
+# machine draft
+name-of-the-person-who-received-the = Имя принявшего жалобу (с подписью):
+# machine draft
+name-of-the-person-who-received-the-2 = Имя принявшего отчёт (с подписью):
+# machine draft
+name-of-the-place = Название места:
+# machine draft
+name-of-the-reporting-person-with-signat = Имя сообщившего (с подписью):
+# machine draft
+name-of-the-requesting-equipment-with-si = Имя запрашивающего снаряжение (с подписью):
+# machine draft
+nanotrasen-corporation-recommends-the-us = Корпорация Нанотрейзен рекомендует использовать средства записи допросов.
+# machine draft
+new-position = Новая должность
+# machine draft
+notes = Примечания:
+# machine draft
+official-decision = Официальное решение:
+# machine draft
+on-equip = При экипировке
+# machine draft
+on-equip-tap-the-equipped-creature-it = При экипировке: поверните экипированное существо. Оно получает иммунитет к картам поля боя.
+# machine draft
+on-play-add-a-silicon-from-your = При розыгрыше: добавьте кремниевое существо из колоды в руку.
+# machine draft
+on-play-gain-1-1-until-the = При розыгрыше: получает +1/+1 до конца хода
+# machine draft
+on-play-gain-3-power-until-the = При розыгрыше: получает +3 к силе до конца этого хода.
+# machine draft
+on-summon = При призыве
+# machine draft
+on-summon-the-creature-can-copy-a = При призыве: существо может скопировать одно ключевое слово другого существа на поле, пока не потеряет ключевое слово «Заводной» или не покинет поле
+# machine draft
+once-per-turn-equip-deforest-medical-cor = Один раз за ход: экипируйте панцирь «Спасатель» медицинской корпорации DeForest на другое существо на вашей стороне поля.
+# machine draft
+only-the-top-management-of-the-nanotrase = Приказ о казни может отдать только высшее руководство объекта Нанотрейзен, Центральное командование Нанотрейзен или Совет директоров Нанотрейзен. Помните, что казнь — это исключительная мера наказания. Подписывая этот приказ, вы берёте на себя полную ответственность за любые возможные ошибки. После исполнения наказания этот приказ должен быть прикреплён к форме NT-MDC-DC.
+# machine draft
+order-form = Бланк приказа
+# machine draft
+order-text = Текст приказа:
+# machine draft
+other-materials-interrogation-notes = Прочие материалы (заметки с допроса):
+# machine draft
+other-materials-notes = Прочие материалы (заметки):
+# machine draft
+other-notes = Прочие заметки:
+# machine draft
+owners-name = Имя владельца:
+# machine draft
+patient-name = Имя пациента:
+# machine draft
+pay-2-lifeshards-to-gain-1-plasma = Заплатите 2 осколка жизни, чтобы получить 1 плазму.
+# machine draft
+permission-requestors-name-with-signatur = Имя запрашивающего разрешение (с подписью):
+# machine draft
+permission-to-execute-a-non-standard-ord = Разрешение на исполнение нестандартного приказа
+# machine draft
+permission-to-perform-non-standard-resea = Разрешение на проведение нестандартного исследования
+# machine draft
+permission-to-perform-non-standard-work = Разрешение на проведение нестандартных работ
+# machine draft
+permission-to-possess = Разрешение на владение
+# machine draft
+permit-for-the-issuance-of-engineering-e = Разрешение на выдачу инженерного снаряжения
+# machine draft
+permit-for-the-issuance-of-research-equi = Разрешение на выдачу исследовательского оборудования
+# machine draft
+permit-to-perform-hazardous-work = Разрешение на проведение опасных работ
+# machine draft
+place-for-a-stamp = Место для печати
+# machine draft
+position-held = Занимаемая должность
+# machine draft
+prosecuterss-name-with-signature = Имя обвинителя (с подписью):
+# machine draft
+provision-of-paid-services = Оказание платных услуг
+# machine draft
+purpose-of-application-of-the-equipment = Цель применения снаряжения:
+# machine draft
+purpose-of-delivery-target = Цель и назначение поставки:
+# machine draft
+reason = Причина :
+# machine draft
+reason-for-access-request = Причина запроса доступа:
+# machine draft
+reason-for-request = Причина запроса:
+# machine draft
+reason-for-execution = Основание для казни:
+# machine draft
+reason-for-interrogation = Причина допроса:
+# machine draft
+reason-2 = Причина:
+# machine draft
+recommendations-for-treatment = Рекомендации по лечению:
+# machine draft
+report-date = Дата составления отчёта:
+# machine draft
+report-text = Текст отчёта:
+# machine draft
+request-decision = Решение по запросу:
+# machine draft
+request-review = Рассмотрение запроса
+# machine draft
+requested-punishment = Запрашиваемое наказание:
+# machine draft
+requested-to-attend-by-at-the-latest = Требуется явиться не позднее [__] : [__]. (По станционному времени)
+# machine draft
+requesting-party-with-signature = Запрашивающая сторона (с подписью):
+# machine draft
+responsibility-for-any-damage-caused-to = Ответственность за любой ущерб, причинённый Нанотрейзен в ходе выполнения описанных работ, несут лицо, запросившее разрешение, и лицо, выдавшее разрешение.
+# machine draft
+responsibility-for-any-damage-caused-to-2 = Ответственность за любой ущерб, причинённый объекту Нанотрейзен в ходе проведения описанного здесь исследования, несут лицо, запросившее разрешение, и лицо, выдавшее разрешение.
+# machine draft
+responsibility-for-any-damage-to-propert = Ответственность за любой ущерб имуществу или сотрудникам корпорации Нанотрейзен в ходе выполнения опасных работ несут лицо, запросившее разрешение, и лицо, выдавшее разрешение.
+# machine draft
+responsibility-for-improper-receipt-of-e = Ответственность за ненадлежащее получение снаряжения несёт лицо, подписавшее разрешение на выдачу снаряжения. При заполнении списка снаряжения необходимо вписать значение VOID
+# machine draft
+responsibility-for-improper-receipt-of-e-2 = Ответственность за ненадлежащее получение снаряжения несёт лицо, подписавшее разрешение на выдачу снаряжения. При заполнении списка снаряжения необходимо вписать значение VOID.
+# machine draft
+responsibility-for-proper-handling-of-ac = Ответственность за надлежащее обращение с доступом в зоны ограниченного доступа или с находящимся там оборудованием несёт запрашивающий. Все пустые поля должны быть заполнены значением VOID, иначе форма недействительна.
+# machine draft
+return-a-creature-card-from-your-graveya = Верните карту существа из кладбища на поле боя.
+# machine draft
+review-date = Дата рассмотрения:
+# machine draft
+sacrifice-this-card-reduce-the-cost-of = Пожертвуйте этой картой: стоимость призыва вашей следующей карты фракции медиков в этом ходу уменьшается на 2 плазмы.
+# machine draft
+sacrifice-two-friendly-creatures-from-th = Пожертвуйте два дружественных существа с поля боя, затем призовите существо из руки без затрат плазмы.
+# machine draft
+search-warrant = Ордер на обыск
+# machine draft
+search-your-deck-for-an-equipment-card = Найдите в своей колоде карту снаряжения. Добавьте её в руку, затем перетасуйте колоду.
+# machine draft
+select-a-creature-with-that-you-control = Выберите существо со свойством «{ WORD($a1) }» под вашим контролем. Уберите у него свойство «{ WORD($a2) }».
+# machine draft
+shuffle-into-the-opponents-deck-any-crea = Замешайте в колоду противника всех существ, уничтоженных в бою с экипированным существом. Эффекты замешанной карты при уничтожении не срабатывают.
+# machine draft
+squad-tactics = Тактика отряда
+# machine draft
+start-date-of-the-interrogation = Дата начала допроса:
+# machine draft
+start-of-turn-heal-1-lifeshard = В начале хода: восстановите 1 осколок жизни.
+# machine draft
+tap-this-card-add-a-silicon-card = Поверните эту карту: добавьте кремниевую карту из сброса в руку.
+# machine draft
+tap-this-card-until-the-start-of = Поверните эту карту: до начала вашего следующего хода у этой карты иммунитет к существам.
+# machine draft
+tap-add-a-card-from-your-discard = Поворот: добавьте карту из сброса в руку, кроме другого «Врача».
+# machine draft
+tap-another-animal-you-control-gains-hol = Поворот: другое животное под вашим контролем получает «Святость» и не может получить урон до конца этого хода.
+# machine draft
+tap-destroy-an-equipment-card-on-the = Поворот: уничтожьте карту снаряжения на поле.
+# machine draft
+tap-flip-a-coin-if-heads-gain = Поворот: подбросьте монету; если выпал орёл, получите 1 плазму.
+# machine draft
+tap-gain-1-plasma = Поворот: получите 1 плазму.
+# machine draft
+tap-give-a-creature-1-1 = Поворот: дайте существу +1/-1.
+# machine draft
+tap-give-a-friendly-creature-until-this = Поворот: дайте дружественному существу { WORD($a1) }, пока эта карта не покинет поле.
+# machine draft
+tap-give-another-unit-2-2-destroy = Поворот: дайте другому отряду +2/+2. Уничтожьте его в конце хода.
+# machine draft
+tap-look-at-the-top-3-cards = Поворот: посмотрите 3 верхние карты своей колоды, выберите одну, чтобы добавить в руку, а остальные замешайте обратно в колоду.
+# machine draft
+tap-reduce-the-power-of-all-opponent = Поворот: уменьшите силу всех существ противника до 0 на этот ход.
+# machine draft
+tap-remove-the-keyword-off-of-another = Поворот: уберите ключевое слово «{ WORD($a1) }» с другого дружественного кремниевого существа.
+# machine draft
+tap-tap-an-opponents-card-until-the = Поворот: поверните карту противника до начала вашего следующего хода
+# machine draft
+tap-target-creature-and-all-its-attached = Поворот: выбранное существо и всё прикреплённое к нему снаряжение теряют весь текст эффектов, пока эта карта не покинет поле.
+# machine draft
+tap-the-effect-of-the-next-event = Поворот: эффект следующей карты события или мгновенной карты, которую вы активируете в этом ходу, срабатывает дважды.
+# machine draft
+taunt = Провокация
+# machine draft
+the-accused-party = Обвиняемая сторона:
+# machine draft
+the-arrest-form-is-legally-and-corporate = Бланк ареста имеет юридическую и корпоративную силу, если на нём стоят печать и подпись главы службы безопасности или его заместителя. Бланки ареста следует использовать только при зелёном и СИНЕМ кодах угрозы объекта Нанотрейзен. При более высоком коде угрозы корпорация Нанотрейзен разрешает сотрудникам службы безопасности производить аресты с устного одобрения главы службы безопасности.
+# machine draft
+the-attending-doctor-with-signature = Лечащий врач (с подписью):
+# machine draft
+the-course-of-the-interrogation = Ход допроса:
+# machine draft
+the-creature-cannot-be-affected-by-card = На существо не действуют эффекты карт и бой того типа, к которому у него иммунитет. Это касается как дружественных, так и вражеских эффектов
+# machine draft
+the-creature-cannot-declare-attacks-but = Существо не может объявлять атаки, но может защищаться
+# machine draft
+the-creature-enters-combat-with-a-hivemi = Существо вступает в бой с жетоном коллективного разума. Когда эта карта должна впервые получить урон, вместо этого уберите жетон. Это не относится к эффектам немедленного удаления — только к урону
+# machine draft
+the-decision-of-the-head-of-staff = Решение главы отдела или его заместителя является достаточным основанием для увольнения. Если решение об увольнении принимает только глава персонала или его заместитель, в поля главы отдела необходимо вписать значения VOID.
+# machine draft
+the-decision-to-issue = Решение о выдаче:
+# machine draft
+the-following-effect-triggers-when-the-c = Следующий эффект срабатывает, когда существо наносит урон противнику.
+# machine draft
+the-following-effect-triggers-when-this = Следующий эффект срабатывает, когда эта карта находится на поле и в вашу руку добавляется любая другая карта.
+# machine draft
+the-name-of-the-condemned-to-the = Имя приговорённого к казни:
+# machine draft
+the-name-of-the-orderer-with-signature = Имя отдавшего приказ (с подписью):
+# machine draft
+the-name-of-the-permittee-with-signature = Имя получающего разрешение (с подписью):
+# machine draft
+the-name-of-the-person-requesting-the = Имя запрашивающего поставку&nbsp;(с подписью):
+# machine draft
+the-opponent-chooses-a-creature-they-con = Противник выбирает существо под своим контролем. Оно уничтожается. Если у противника нет существ, нанесите 5 урона напрямую ему.
+# machine draft
+the-person-who-signed-the-permission-to = Лицо, подписавшее разрешение на получение посылки, несёт ответственность за ненадлежащее получение посылки. При заполнении списка снаряжения необходимо вписать значение VOID.
+# machine draft
+the-reason-for-the-autopsy = Основание для вскрытия:
+# machine draft
+this-creature-gains-1-1-for-the = Это существо получает +1/+1 за каждое другое существо с «Серой волной» на вашей стороне поля.
+# machine draft
+this-creature-has-attack-priority-in-com = Это существо имеет приоритет атаки в бою
+# machine draft
+this-creature-is-not-tapped-when-it = Это существо не поворачивается, когда убивает другой отряд в бою.
+# machine draft
+this-creature-possesses-all-creature-sub = Это существо одновременно обладает всеми подтипами существ, даже вне поля. Любые эффекты, действующие на определённый подтип, действуют и на генокрадов
+# machine draft
+this-document-entitles-you-to-receive-st = Этот документ даёт вам право получать, хранить и применять перечисленные препараты. Пациентам следует соблюдать рекомендации врача при приёме препаратов. Заполняя эту форму, врач должен вписать в пустые поля значение VOID во избежание подделки.
+# machine draft
+this-document-is-the-property-of-nanotra = Этот документ является собственностью корпорации Нанотрейзен. Без подписей и печатей руководителей или их заместителей документ не имеет корпоративной силы.
+# machine draft
+this-document-is-the-property-of-nanotra-2 = Этот документ является собственностью корпорации Нанотрейзен. Без подписей и печатей глав или их заместителей документ не имеет корпоративной силы и не может считаться доказательством зачисления кандидата на желаемую должность.
+# machine draft
+this-document-is-the-property-of-nanotra-3 = Этот документ является собственностью корпорации Нанотрейзен. Без подписей и печатей глав или их заместителей документ не имеет корпоративной силы и не может использоваться при принятии решений о распределении доступа.
+# machine draft
+this-effect-is-activated-once-its-creatu = Этот эффект активируется, когда оплачена стоимость существа и оно выходит на поле боя
+# machine draft
+this-effect-is-activated-once-its-item = Этот эффект активируется, когда оплачена стоимость предмета и он выходит на поле боя, экипируясь на выбранную карту на вашей стороне поля (если не указано иное)
+# machine draft
+this-effect-is-activated-when-a-card = Этот эффект активируется, когда в вашу руку добавляется карта.
+# machine draft
+this-is-evidence-that-the-designated-per = Настоящим подтверждается, что указанное лицо окончательно мертво и не может быть воскрешено. Лицо, подписавшее свидетельство, несёт ответственность за ошибочное объявление о смерти.
+# machine draft
+this-payment-document-is-the-property-of = Этот платёжный документ является собственностью Нанотрейзен. Вы обязаны передать его главе персонала объекта Нанотрейзен в течение 24 часов после оказания услуги для независимого налогового учёта.
+# machine draft
+this-permit-authorizes-the-possession-cu = Это разрешение даёт право на владение, хранение и использование перечисленного снаряжения лицу, указанному в разрешении. Указанное лицо обязано предъявить это разрешение любому офицеру службы безопасности по первому требованию. Разрешение может быть отозвано и изъято в любое время без объяснения причин. Заполняя эту форму, выдающий разрешение должен заполнить пустые поля обозначением VOID.
+# machine draft
+total-price-includes-the-cost-of-paper = Итоговая цена (включая стоимость бумаги)
+# machine draft
+type-of-execution = Способ казни:
+# machine draft
+waiters-name-with-signature = Имя официанта (с подписью):
+# machine draft
+when-legion-is-destroyed-search-your-dec = Когда «Легион» уничтожен, найдите в своей колоде карту существа стоимостью 3 или меньше и добавьте её в руку. Затем перетасуйте колоду.
+# machine draft
+when-a-creature-on-your-battlefield-dies = Когда существо на вашем поле боя погибает, «Ревенант» получает 1/0.
+# machine draft
+when-an-opponent-attacks-with-a-creature = Когда противник атакует существом с силой 3 или меньше, эта карта получает { WORD($a1) }.
+# machine draft
+when-destroyed-add-this-card-back-to = При уничтожении: верните эту карту в руку.
+# machine draft
+when-the-equipped-card-destroys-a-creatu = Когда экипированная карта уничтожает существо: она наносит 1 урон другому существу.
+# machine draft
+whenever-the-equipped-unit-deals-damage = Каждый раз, когда экипированный отряд наносит урон, он лечит вас (игрока) на это количество.
+# machine draft
+while-committed-botanist-is-on-your-batt = Пока «Увлечённый ботаник» на вашем поле боя, вы можете разыгрывать карты растений за половину стоимости с округлением вверх.
+# machine draft
+while-equipped-give-the-equipped-unit = Пока экипировано, дайте экипированному отряду { WORD($a1) }.
+# machine draft
+while-equipped-give-the-equipped-unit-ga = Пока экипировано, дайте экипированному отряду { WORD($a1) }: получает +1/+1 до конца хода.
+# machine draft
+while-this-card-is-active-deal-1 = Пока эта карта активна, наносите 1/1 каждому существу во время первой фазы эффектов.
+# machine draft
+while-this-card-is-active-once-a = Пока эта карта активна, один раз за раунд во время фазы игры каждый игрок может заплатить 2 плазмы, чтобы призвать верхнюю карту своей колоды.
+# machine draft
+work-description = Описание работ:
+# machine draft
+you-cannot-be-damaged-while-this-unit = Вы не можете получить урон, пока этот отряд на поле. Святость.
+# machine draft
+you-may-sacrifice-a-silicon-reducing-the = Вы можете пожертвовать кремниевым существом, уменьшив стоимость этой карты на стоимость плазмы пожертвованного существа, чтобы призвать эту карту из руки.
+# machine draft
+all-enemy-creatures-gain-and-1-resolve = { WORD($a1) } Все существа противника получают { WORD($a2) } и -1 к решимости, пока эта карта на поле.
+# machine draft
+at-the-start-of-your-turn-tap = { WORD($a1) } В начале вашего хода: Поворот: получите 2 плазмы.
+# machine draft
+on-play-remove-from-a-creature = { WORD($a1) } При розыгрыше: уберите { WORD($a2) } у существа.
+# machine draft
+on-play-you-the-player-heal-1 = { WORD($a1) } При розыгрыше: вы (игрок) лечитесь на 1 за каждое существо на вашей стороне поля.
+# machine draft
+on-destroyed-both-players-can-summon-a = { WORD($a1) } При уничтожении: оба игрока могут бесплатно призвать существо из руки.
+# machine draft
+tap-add-1-xenomorph-creature-from-your = { WORD($a1) } Поворот: добавьте 1 существо-ксеноморфа из колоды в руку.
+# machine draft
+tap-destroy-or-return-to-the-hand = { WORD($a1) } Поворот: уничтожьте или верните в руку карту поля боя на поле.
+# machine draft
+tap-draw-1-card = { WORD($a1) } Поворот: возьмите 1 карту.
+# machine draft
+tap-reset-a-cards-resolve-to-its = { WORD($a1) } Поворот: верните решимость карты к исходному значению (если возможно) и вылечите её (если возможно).
+# machine draft
+when-this-attacks-deal-1-damage-to = { WORD($a1) } Когда атакует, наносит 1 урон блокировщику до разрешения боя (игнорируя Азимова).
+# machine draft
+when-damaged-return-this-card-to-the = { WORD($a1) } { WORD($a2) } { WORD($a3) } При получении урона: верните эту карту в руку.
+# machine draft
+add-1-creature-with-changeling-from-your = { WORD($a1) } { WORD($a2) }: добавьте 1 существо с «Генокрадом» из колоды в руку.
+# machine draft
+deal-1-damage-to-your-opponent = { WORD($a1) } { WORD($a2) }: нанесите 1 урон противнику.
+# machine draft
+shuffle-a-card-from-the-opponents-discar = { WORD($a1) } { WORD($a2) }: замешайте карту из сброса противника в его колоду.
+# machine draft
+shuffle-up-to-3-cards-from-the = { WORD($a1) } { WORD($a2) }: замешайте до 3 карт из сброса противника в его колоду.
+# machine draft
+to-battlefields-when-this-creature-dies = { WORD($a1) } к картам поля боя. Когда это существо погибает, нанесите 1 урон всем остальным существам.
+# machine draft
+add-one-xenomorph-from-your-deck-to = { WORD($a1) }, { WORD($a2) }: добавьте одного ксеноморфа из колоды в руку.
+# machine draft
+create-a-1-1-swarmer-spawn-token = { WORD($a1) }, { WORD($a2) }: создайте жетон «Отродье роя» 1/1.
+# machine draft
+for-every-equipment-in-play-gain-1 = { WORD($a1) }, за каждое снаряжение в игре получает +1 к решимости только во время хода противника.
+# machine draft
+gains-2-2-and-loses-when-its = { WORD($a1) }, получает +2/+2 и теряет { WORD($a2) }, когда это единственная карта на вашей стороне поля.
+# machine draft
+tap-add-xenomorph-queen-from-your-discar = { WORD($a1) }. Поворот: добавьте «Королеву ксеноморфов» из сброса в руку.
+# machine draft
+tap-draw-the-top-2-cards-of = { WORD($a1) }. Поворот: возьмите 2 верхние карты своей колоды, затем сбросьте все, что не являются ксеноморфами.
+# machine draft
+tap-summon-a-xeno-faction-creature-for = { WORD($a1) }. Поворот: призовите существо фракции ксено на 1 плазму дешевле.
+# machine draft
+tap-summon-a-0-2-resin-wall = { WORD($a1) }. Поворот; призовите существо-жетон «Смоляная стена» 0/2. У каждой «Смоляной стены» есть { WORD($a2) }.
+# machine draft
+the-buff-this-card-gains-from-graytide = { WORD($a1) }. Усиление, которое эта карта получает от «Серой волны», удваивается.
+# machine draft
+this-creatures-direct-attacks-cannot-be = { WORD($a1) }. Прямые атаки этого существа нельзя заблокировать..
+# machine draft
+while-this-creature-is-on-the-field = { WORD($a1) }. Пока это существо на поле, все существа противника теряют 1 силу.
+# machine draft
+you-may-sacrifice-this-card-in-play = { WORD($a1) }. Вы можете пожертвовать этой картой в игре: призовите из руки карту типа «кремниевый» стоимостью не более двойной стоимости этой карты.
+# machine draft
+on-summon-add-a-xenomorph-queen-card = { WORD($a1) }. {"{"}При призыве{"}"}: добавьте карту «Королева ксеноморфов» из колоды в руку.
+# machine draft
+all-tapped-enemy-creatures-take-1-damage = { WORD($a1) }: все повёрнутые существа противника получают 1 урон.
+# machine draft
+destroy-a-creature-with-4-or-more = { WORD($a1) }: уничтожьте существо с силой 4 или больше.
+# machine draft
+draw-1-card = { WORD($a1) }: возьмите 1 карту.
+# machine draft
+draw-1-card-cannot-be-attacked-if = { WORD($a1) }: возьмите 1 карту. Не может быть атаковано, если у вас есть другие неповёрнутые существа.
+# machine draft
+heal-this-unit-to-full-resolve = { WORD($a1) }: полностью восстановите решимость этого отряда.
+# machine draft
+search-your-deck-for-a-battlefield-card = { WORD($a1) }: найдите в колоде карту поля боя и добавьте её в руку. Затем перетасуйте колоду.
+# machine draft
+the-equipped-creature-cannot-attack-targ = { WORD($a1) }: экипированное существо не может атаковать цели, у которых есть { WORD($a2) }.
+# machine draft
+you-can-pay-1-plasma-to-summon = { WORD($a1) }: вы можете заплатить 1 плазму, чтобы призвать «Злого человечка» из сброса.
+# machine draft
+your-opponent-must-show-you-their-entire = { WORD($a1) }: противник должен показать вам всю свою руку.
+# machine draft
+give-the-equipped-unit-holy = { WORD($a1) }: дайте экипированному отряду «Святость».
+# machine draft
+give-the-equipped-unit = { WORD($a1) }: дайте экипированному отряду { WORD($a2) }.
+# machine draft
+if-the-equipped-creature-is-of-the = { WORD($a1) }: если экипированное существо принадлежит фракции службы безопасности, оно получает { WORD($a2) }.
+# machine draft
+tap-the-equipped-card-for-2-turns = { WORD($a1) }: поверните экипированную карту на 2 хода, не активируя эффекты выбранной карты.
+# machine draft
+gst = [______] НДС

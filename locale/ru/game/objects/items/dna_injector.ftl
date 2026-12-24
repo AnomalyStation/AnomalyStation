@@ -28,3 +28,5 @@ you-inject-yourself-with = Вы делаете себе укол { CASE($a1, "ge
 it-appears-that-does-not-have-compatible = Похоже, у { CASE($a1, "gen") } несовместимая ДНК.
 # machine draft
 this-one-is-used-up = Этот уже использован.
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

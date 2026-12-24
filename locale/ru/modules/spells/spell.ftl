@@ -26,3 +26,5 @@ you-need-to-be-living-to-invoke = Чтобы призвать { CASE($a1, "acc")
 you-cant-position-your-hands-correctly-t-2 = Вы не можете правильно сложить руки, чтобы призвать { CASE($a1, "acc") }!
 # machine draft
 you-cant-get-the-words-out-to = Вы не можете выговорить слова, чтобы призвать { CASE($a1, "acc") }!
+# machine draft
+text = { WORD($a1) }{ WORD($a2) }

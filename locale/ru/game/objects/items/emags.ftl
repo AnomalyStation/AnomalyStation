@@ -43,3 +43,9 @@ is-unable-to-interface-with-this-it-2 = { CAPITALIZE(CASE($a1, "nom")) } не м
 charge = <b>ЗАРЯД №{ $a1 }: { $a2 } ({ $a3 })</b>
 # machine draft
 rigged-to-blow = заряжено на взрыв
+# machine draft
+there-seems-to-be-another-card-stuck = {" "}Похоже, к ней прилипла ещё одна карта... и довольно крепко.
+# machine draft
+text = { WORD($a1) }-{ WORD($a2) }
+# machine draft
+text-2 = { WORD($a1) }{ WORD($a2) }

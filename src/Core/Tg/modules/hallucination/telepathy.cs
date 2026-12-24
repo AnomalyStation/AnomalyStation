@@ -49,6 +49,6 @@ public partial class datum_hallucination_telepathy : datum_hallucination
             first_name(hallucinator.real_name),
             last_name(hallucinator.real_name));
 
-        return replacetext(memo, "%TARGETNAME%", names);
+        return I18n.Replaced(Dm.str(memo), "%TARGETNAME%", Dm.str(names));
     }
 }

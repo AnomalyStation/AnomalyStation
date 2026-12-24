@@ -124,3 +124,13 @@ lets-out-an-urgent-beep-and-lets = { CAPITALIZE(CASE($a1, "nom")) } издаёт
 no-intelligence-pattern-can-be-detected = В мозгу пациента не обнаружено признаков разума. Дальнейшие попытки бесполезны.
 # machine draft
 pings-patients-heart-has-stabilized-furt = { CAPITALIZE(CASE($a1, "nom")) } пищит: Сердце пациента стабилизировалось, может потребоваться повторное применение.
+# machine draft
+defibrillator = дефибриллятор
+    .gen = дефибриллятора
+    .dat = дефибриллятору
+    .acc = дефибриллятор
+    .ins = дефибриллятором
+    .pre = дефибрилляторе
+    .gender = male
+# machine draft
+a-device-that-delivers-powerful-shocks-t = Прибор, подающий мощные разряды на съёмные электроды, чтобы реанимировать недееспособных пациентов. Сзади есть кронштейн для настенных креплений и медицинских киборгов.

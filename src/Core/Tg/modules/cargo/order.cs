@@ -167,7 +167,7 @@ public partial class datum_supply_order : datum
         if (Dm.truthy(owner) && !Dm.eq(owner, "Cargo"))
         {
             manifest_text += I18n.T(Tx.direct_purchase_from, owner);
-            manifest_paper.name += I18n.T(Tx.purchased_by, owner);
+            manifest_paper.name = I18n.Kept(Tx.text, manifest_paper.name, I18n.Kept(Tx.purchased_by, owner));
         }
         manifest_text += I18n.T(Tx.order_2, Dm.truthy(packname) ? "" : "s", id);
         manifest_text += I18n.T(Tx.destination, station_name);

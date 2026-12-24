@@ -11,3 +11,4 @@ nobody-department-order = nobody (department order)
 goody-crate-purchased-by = goody crate - purchased by { $a1 }
 goody-case-purchased-by = goody case - purchased by { $a1 }
 crate-order = { $a1 } - #{ $a2 }
+contraband-found-on-cargo-shuttle-this-h = Contraband found on Cargo Shuttle. This has been returned via drop pod.

@@ -244,3 +244,23 @@ spirit-realm = Мир духов
 manifest-rune-invoked-in = Руна проявления активирована в зоне «{ $a1 }».
 # machine draft
 manifest-rune = Руна проявления
+# machine draft
+a-tear-in-reality-reveals-a-black = Разрыв в реальности открывает чёрную пустоту, усеянную точками света... сюда только что что-то телепортировалось из космоса.
+# machine draft
+the-void-feels-like-its-trying-to = Кажется, пустота пытается утянуть вас { $a1 ->
+        [north] на север
+        [south] на юг
+        [east] на восток
+        [west] на запад
+        [northeast] на северо-восток
+        [northwest] на северо-запад
+        [southeast] на юго-восток
+        [southwest] на юго-запад
+       *[other] в сторону { WORD($a1) }
+    }!
+# machine draft
+a-tear-in-reality-reveals-a-coursing = Разрыв в реальности открывает бурлящую реку лавы... сюда только что что-то телепортировалось из шахт Лаваленда!
+# machine draft
+text = { WORD($a1) }<br><b>{ WORD($a2) }<br><u>{ WORD($a3) }</u></b>
+# machine draft
+text-2 = { WORD($a1) }<br><b>{ WORD($a2) }</b>

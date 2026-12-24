@@ -2563,3 +2563,35 @@ datum-reagent-rdx = гексоген
 # machine draft
 datum-reagent-tatp = ТАТП
     .gender = male
+# machine draft
+datum-reagent-plantnutriment-endurogrow = Эндуро Гроу
+    .gen = Эндуро Гроу
+    .dat = Эндуро Гроу
+    .acc = Эндуро Гроу
+    .ins = Эндуро Гроу
+    .pre = Эндуро Гроу
+    .gender = neuter
+# machine draft
+datum-reagent-plantnutriment-eznutriment = И-Зи Нутриент
+    .gen = И-Зи Нутриента
+    .dat = И-Зи Нутриенту
+    .acc = И-Зи Нутриент
+    .ins = И-Зи Нутриентом
+    .pre = И-Зи Нутриенте
+    .gender = male
+# machine draft
+datum-reagent-plantnutriment-left4zednutriment = Лефт-4-Зед
+    .gen = Лефт-4-Зед
+    .dat = Лефт-4-Зед
+    .acc = Лефт-4-Зед
+    .ins = Лефт-4-Зед
+    .pre = Лефт-4-Зед
+    .gender = male
+# machine draft
+datum-reagent-plantnutriment-robustharvestnutriment = Робаст Харвест
+    .gen = Робаст Харвеста
+    .dat = Робаст Харвесту
+    .acc = Робаст Харвест
+    .ins = Робаст Харвестом
+    .pre = Робаст Харвесте
+    .gender = male

@@ -19,3 +19,5 @@ is-unable-to-interface-with-this-it-2 = { $a1 } is unable to interface with this
 charge = <b>CHARGE #{ $a1 }: { $a2 } ({ $a3 })</b>
 rigged-to-blow = rigged to blow
 text = { $a1 }-{ $a2 }
+text-2 = { $a1 }{ $a2 }
+there-seems-to-be-another-card-stuck = {" "}There seems to be another card stuck to it...pretty soundly.

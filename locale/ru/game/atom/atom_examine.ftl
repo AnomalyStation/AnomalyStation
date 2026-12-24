@@ -86,3 +86,13 @@ thats = Это
 this-is = Это
 # machine draft
 text-8 = { $a2 }
+# machine draft
+text-2 = {" "}{ WORD($a1) }
+# machine draft
+before-name = { CASE($a2, "nom") } { WORD($a1) }
+    .gen = { CASE($a2, "gen") } { WORD($a1) }
+    .dat = { CASE($a2, "dat") } { WORD($a1) }
+    .acc = { CASE($a2, "acc") } { WORD($a1) }
+    .ins = { CASE($a2, "ins") } { WORD($a1) }
+    .pre = { CASE($a2, "pre") } { WORD($a1) }
+    .gender = { GENDER($a2) }

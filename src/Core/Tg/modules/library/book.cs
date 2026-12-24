@@ -445,8 +445,8 @@ public partial class obj_item_tgui_book_manual_dsm : obj_item_tgui_book_manual
             foreach (Type addiction_type in Dm.each_cast<Type>(GLOB.addictions))
             {
                 DmList trauma_data = Dm.list();
-                trauma_data["full_name"] = I18n.T(Tx.addiction, capitalize(Dm.initial(addiction_type, (datum_addiction p) => p.name)));
-                trauma_data["scan_name"] = I18n.T(Tx.addiction_2, Dm.initial(addiction_type, (datum_addiction p) => p.name));
+                trauma_data["full_name"] = I18n.Kept(Tx.addiction, capitalize(Dm.initial(addiction_type, (datum_addiction p) => p.name)));
+                trauma_data["scan_name"] = I18n.Kept(Tx.addiction_2, Dm.initial(addiction_type, (datum_addiction p) => p.name));
                 trauma_data["desc"] = Dm.initial(addiction_type, (datum_addiction p) => p.description);
                 trauma_data["symptoms"] = Dm.initial(addiction_type, (datum_addiction p) => p.symptoms);
                 trauma_data["id"] = addiction_type;
@@ -456,9 +456,9 @@ public partial class obj_item_tgui_book_manual_dsm : obj_item_tgui_book_manual
             foreach ((object phobia_type, object phobia_name) in Dm.pairs(GLOB.phobia_types))
             {
                 DmList trauma_data = Dm.list();
-                trauma_data["full_name"] = phobia_name;
-                trauma_data["scan_name"] = Dm.text("[] of []", Dm.initial(typeof(datum_brain_trauma_mild_phobia), (datum_brain_trauma_mild_phobia p) => p.scan_desc), phobia_type);
-                trauma_data["desc"] = I18n.T(Tx.patient_is_irrationally_afraid_of, phobia_type);
+                trauma_data["full_name"] = I18n.Kept(Tx.text, phobia_name); // the list lasts as long as the world, so its texts are kept
+                trauma_data["scan_name"] = I18n.Kept(Tx.of, Dm.initial(typeof(datum_brain_trauma_mild_phobia), (datum_brain_trauma_mild_phobia p) => p.scan_desc), phobia_type);
+                trauma_data["desc"] = I18n.Kept(Tx.patient_is_irrationally_afraid_of, phobia_type);
                 trauma_data["symptoms"] = Dm.initial(typeof(datum_brain_trauma_mild_phobia), (datum_brain_trauma_mild_phobia p) => p.symptoms);
                 trauma_data["id"] = Dm.text("[]/[]", typeof(datum_brain_trauma_mild_phobia), phobia_type);
                 Dm.append(ref ui_static_data__trauma_info, Dm.list(trauma_data));

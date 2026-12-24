@@ -1669,3 +1669,5 @@ zombie = Зомби
 machine = Машина
 # machine draft
 no-id = Без ID
+# machine draft
+nope = НЕ-А

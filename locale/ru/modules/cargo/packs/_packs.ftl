@@ -18,3 +18,11 @@ canister = баллон ({ $a1 })
     .gender = male
 # machine draft
 contains-a-canister-of = Содержит баллон: { $a1 }.
+# machine draft
+canister-crate = ящик с баллоном { CASE($a1, "gen") }
+    .gen = ящика с баллоном { CASE($a1, "gen") }
+    .dat = ящику с баллоном { CASE($a1, "gen") }
+    .acc = ящик с баллоном { CASE($a1, "gen") }
+    .ins = ящиком с баллоном { CASE($a1, "gen") }
+    .pre = ящике с баллоном { CASE($a1, "gen") }
+    .gender = male

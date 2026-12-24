@@ -1,9 +1,9 @@
 # machine draft
-faction = Фракция: { $a1 }
+faction = Фракция: { WORD($a1) }
 # machine draft
 cost = Цена: { $a1 }
 # machine draft
-type = Тип: { $a1 } - { $a2 }
+type = Тип: { WORD($a1) } - { WORD($a2) }
 # machine draft
 power-resolve = Сила/Решимость: { $a1 }/{ $a2 }
 # machine draft
@@ -33,4 +33,4 @@ you-shuffle = Вы тасуете { CASE($a1, "acc") }!
 # machine draft
 wow-check-out-these-cards = Ого! Посмотрите на эти карты!
 # machine draft
-and-it-came-with-a-flipper-too = ...и он ещё и с ластой!
+and-it-came-with-a-flipper-too = ...и в нём ещё и монетка для подбрасывания!

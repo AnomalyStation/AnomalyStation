@@ -37,7 +37,7 @@ public partial class obj_item_implant_chem : obj_item_implant
         foreach (object i in Dm.each(implant_sizes))
         {
             Dm.append(buttons, Dm.list(Dm.list( // UNTYPED_LIST_ADD: the button is one element
-                Dm.kv("name", Dm.text("Inject []u", i)),
+                Dm.kv("name", I18n.T(Tx.inject_u, i)),
                 Dm.kv("color", "good"),
                 Dm.kv("action_key", "inject"),
                 Dm.kv("action_params", Dm.list(Dm.kv("amount", i))))));

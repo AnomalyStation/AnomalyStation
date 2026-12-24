@@ -70,7 +70,7 @@ public partial class datum_quirk_spacer_born : datum_quirk
 
         // Supply them with some patches to help out on their new assignment
         var disgust_killers = Dm.@new<obj_item_storage_pill_bottle_ondansetron>();
-        disgust_killers.desc += I18n.T(Tx.best_to_take_one_when_travelling_to);
+        disgust_killers.desc = I18n.Kept(Tx.text, disgust_killers.desc, I18n.T(Tx.best_to_take_one_when_travelling_to));
         if (Dm.truthy(quirk_holder.equip_to_storage(disgust_killers, ITEM_SLOT_BACK, indirect_action: TRUE, del_on_fail: TRUE)))
             to_chat(quirk_holder, span_info(I18n.T(Tx.you_have_been_given_some_anti_emetic, spacer_account == null ? " " : I18n.T(Tx.also))));
         return DmTask.CompletedTask;

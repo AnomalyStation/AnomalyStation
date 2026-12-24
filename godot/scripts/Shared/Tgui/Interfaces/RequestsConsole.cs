@@ -219,7 +219,7 @@ public static class RequestsConsole
             OnClick = () => c.SetState("priority", value),
         });
         string listKey = requestType == Assistance ? "assistance_consoles" : requestType == Supplies ? "supply_consoles" : "information_consoles";
-        List<string> recipients = (data.Get(listKey)?.Items ?? Array.Empty<UiValue>()).Select(v => v.AsStr()).OrderBy(s => s, StringComparer.Ordinal).ToList();
+        List<string> recipients = (data.Get(listKey)?.Items ?? Array.Empty<UiValue>()).Select(v => v.AsStr()).OrderBy(s => s, Loc.Order).ToList();
         bool canSend = !string.IsNullOrEmpty(messageText) && !string.IsNullOrEmpty(recipient);
         return new UiNode(UiKind.Section) { Key = "write" }.With(
             new UiNode(UiKind.Stack) { Key = "types", Fill = true }.With(

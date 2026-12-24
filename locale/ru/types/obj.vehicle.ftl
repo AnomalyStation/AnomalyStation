@@ -400,3 +400,5 @@ obj-vehicle-sealed-mecha-ripley-paddy--desc = Автономный силово�
 obj-vehicle-sealed-mecha-savannah_ivanov--desc = Безумно раздутый мех, легко крушащий противников-одиночек. Цена — для управления им нужны два пилота.
 # machine draft
 obj-vehicle-sealed-mecha-vim--desc = Миниатюрный экзокостюм от Нанотрейзен, разработанный, чтобы незаменимые питомцы станции жили чуть подольше.
+# machine draft
+obj-vehicle-ridden-scooter-skateboard-hoverboard-admin--desc = Инженерная сложность космического корабля, уместившаяся в одной доске. И такая же дорогая.

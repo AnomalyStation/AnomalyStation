@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_rainbow_bunch;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,49 +30,49 @@ public partial class obj_item_food_grown_flower_rainbow_flower : obj_item_food_g
                 Waiting.NoSleep(set_greyscale("#c50b0b"));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_red), 3));
                 dye_color = DYE_RED;
-                desc += " This one is in a bright red color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_bright_red));
                 break;
             case 2:
                 Waiting.NoSleep(set_greyscale("#f76f07"));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_orange), 3));
                 dye_color = DYE_ORANGE;
-                desc += " This one is in a citrus orange color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_citrus_orange));
                 break;
             case 3:
                 Waiting.NoSleep(set_greyscale("#d8ce13"));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_yellow), 3));
                 dye_color = DYE_YELLOW;
-                desc += " This one is in a bright yellow color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_bright_yellow));
                 break;
             case 4:
                 Waiting.NoSleep(set_greyscale("#a0da23"));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_green), 3));
                 dye_color = DYE_GREEN;
-                desc += " This one is in a grassy green color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_grassy_green));
                 break;
             case 5:
                 Waiting.NoSleep(set_greyscale("#0862c1"));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_blue), 3));
                 dye_color = DYE_BLUE;
-                desc += " This one is in a soothing blue color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_soothing_blue));
                 break;
             case 6:
                 Waiting.NoSleep(set_greyscale("#ad00cc"));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_purple), 3));
                 dye_color = DYE_PURPLE;
-                desc += " This one is in a vibrant purple color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_vibrant_purple));
                 break;
             case 7:
                 Waiting.NoSleep(set_greyscale("#161616"));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_black), 3));
                 dye_color = DYE_BLACK;
-                desc += " This one is in a midnight black color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_midnight_black));
                 break;
             case 8:
                 Waiting.NoSleep(set_greyscale(COLOR_WHITE));
                 Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_colorful_reagent_powder_white), 3));
                 dye_color = DYE_WHITE;
-                desc += " This one is in a pure white color.";
+                desc = I18n.Kept(Tx.text, desc, I18n.T(Tx.this_one_is_in_a_pure_white));
                 break;
         }
         return dot;

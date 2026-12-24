@@ -224,3 +224,11 @@ nothing-happens-and-appears-on-the-small = Ничего не происходи�
 is-hitting-self-with-it-looks-like = { CAPITALIZE(CASE($a1, "nom")) } бьёт себя { CASE($a3, "ins") }! Похоже на попытку забанить себя из жизни.
 # machine draft
 change-blade-color = Изменить цвет клинка
+# machine draft
+text-3 = { WORD($a1) }{ CASE($a2, "nom") }
+    .gen = { WORD($a1) }{ CASE($a2, "gen") }
+    .dat = { WORD($a1) }{ CASE($a2, "dat") }
+    .acc = { WORD($a1) }{ CASE($a2, "acc") }
+    .ins = { WORD($a1) }{ CASE($a2, "ins") }
+    .pre = { WORD($a1) }{ CASE($a2, "pre") }
+    .gender = { GENDER($a2) }

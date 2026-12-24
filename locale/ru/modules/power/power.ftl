@@ -1,7 +1,7 @@
 # BandaStation: code/modules/power/terminal.dm
-its-operating-on-the = Работает в { $a1 }.
+its-operating-on-the = Работает на { CASE($a1, "pre") }.
 # BandaStation: code/modules/power/terminal.dm
-its-disconnected-from-the = Отключён в { $a1 }.
+its-disconnected-from-the = Отключён от { CASE($a1, "gen") }.
 # machine draft
 its-power-line-can-be-changed-with = Линию питания можно сменить, используя { $a1 }.
 # machine draft

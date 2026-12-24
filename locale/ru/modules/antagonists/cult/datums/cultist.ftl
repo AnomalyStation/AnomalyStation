@@ -18,3 +18,5 @@ you-have-been-demoted-from-being-the = Вы лишены звания Масте
 the-cults-master-has-fallen-in = Мастер культа, { $a1 }, пал здесь: { $a2 }!
 # machine draft
 these-will-help-you-start-the-cult = Всё это поможет вам основать культ на этой станции. Используйте с умом и помните: вы не одни.</span>
+# machine draft
+you-have-in-your = { CAPITALIZE(CASE($a1, "nom")) } теперь у вас: { WORD($a2) }.

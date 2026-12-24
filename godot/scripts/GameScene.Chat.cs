@@ -80,7 +80,7 @@ public partial class GameScene
         string player = (_feed as GameClient)?.PlayerName ?? App.Instance.Args.Name;
         _chatInput = new ChatInputModel(Say, _options.ChatDepartmentsFor(player));
         _chatInput.SetRadioPrefixes(_feed.Replica?.RadioPrefixes); // join can precede the scene's subscriptions
-        _chatWindow = new ChatWindow();
+        _chatWindow = new ChatWindow { KeepsHistory = !App.Instance.Args.NoChatHistory };
         ui.AddChild(_chatWindow);
         _chatWindow.Bind(_chatLog, _chatInput);
         _chatWindow.Now = () => App.NowSeconds;

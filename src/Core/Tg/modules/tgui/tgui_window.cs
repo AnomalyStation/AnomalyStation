@@ -315,7 +315,7 @@ public partial class datum_tgui_window : datum
             return;
         // TGUI_CREATE_MESSAGE(type, payload) (__DEFINES/tgui.dm): url_encode(json_encode(list("type" = type, "payload" = payload)))
         // DEVIATION(DV44): the JSON without the browser transport's url_encode.
-        string message = json_encode(Dm.list(Dm.kv("type", type), Dm.kv("payload", payload)));
+        string message = Dm.json_encode_shown(Dm.list(Dm.kv("type", type), Dm.kv("payload", payload)));
         // Place into queue if window is still loading
         if (!Dm.truthy(force) && status != TGUI_WINDOW_READY)
         {
