@@ -112,7 +112,7 @@ public static partial class GlobalProcs
     }
 
     // the loop tg writes out twice (events.dm:55-62, :85-92)
-    private static async DmTask recharge_station_smes()
+    internal static async DmTask recharge_station_smes()
     {
         foreach (obj_machinery_power_smes smes in Dm.each<obj_machinery_power_smes>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_power_smes))))
         {

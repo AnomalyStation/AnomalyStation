@@ -359,6 +359,10 @@ public enum DevVerb : byte
     /// the station pays; with <c>dock</c> there is no threat: the ghosts' poll, the gang's ship and its announcement come at once and
     /// the ship flies to the station's auxiliary dock, as an admin's shuttle move does.</summary>
     Pirates,
+
+    /// <summary><c>infinitepower</c> switches the station's infinite power on or off: its power storage units (SMES) are at full
+    /// output and stay full.</summary>
+    InfinitePower,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -521,6 +525,7 @@ public static class DevCommandLine
         + "  door WHO | door X Y [Z]                  opens the door WHO faces (or at X Y Z), or shuts it when open\n"
         + "  areapower X Y [Z] equip|light|environ|all on|off  a power channel of the area at X Y Z, as its APC sets it (lights go to their emergency cells)\n"
         + "  recharge X Y [Z] | recharge all          fills the charge of the SMES at X Y Z (or of every one): the station's stored power for long playtests\n"
+        + "  infinitepower                            toggle: the station's SMESes are at full output and stay full\n"
         + "  airmode WHO MODE                         the air alarm of WHO's area: filtering, contaminated, draught, refill, cycle, siphon, panic or off\n"
         + "  ignite WHO | ignite X Y [Z]              a spark on the turf WHO faces (or at X Y Z): burns plasma, tritium or hydrogen\n"
         + "  explode X Y [Z] DEV HEAVY LIGHT [FLASH FLAME]  tg's admin Drop Bomb: explosion() at X Y Z with those ranges (no cap)\n"
@@ -961,6 +966,13 @@ public static class DevCommandLine
                     || (w.Length == 3 && !w[2].Equals("dock", StringComparison.OrdinalIgnoreCase)))
                     return Fail("usage: hunters cops|russian|bounty|psyker|mi13 [dock]", out error);
                 command = new DevCommand(verb, Mode: w.Length == 3 ? pack + " dock" : pack);
+                return true;
+            }
+            case DevVerb.InfinitePower:
+            {
+                if (w.Length != 1)
+                    return Fail("usage: infinitepower", out error);
+                command = new DevCommand(verb);
                 return true;
             }
             case DevVerb.Battlecruiser:
@@ -1526,6 +1538,7 @@ public static class DevCommandLine
             case "explode": verb = DevVerb.Explode; return true;
             case "emp": verb = DevVerb.Emp; return true;
             case "recharge": verb = DevVerb.Recharge; return true;
+            case "infinitepower": verb = DevVerb.InfinitePower; return true;
             case "irradiate": verb = DevVerb.Irradiate; return true;
             case "zap": verb = DevVerb.Zap; return true;
             case "smcrystal": verb = DevVerb.SmCrystal; return true;

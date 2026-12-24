@@ -420,6 +420,39 @@ public class SmesTests
     }
 
     [Fact]
+    public void TheInfinitePowerSwitchKeepsTheStationsUnitsFull()
+    {
+        var (r, _) = Room();
+        float full = r.In(() => Smes(r).total_capacity);
+        r.In(() => { GLOB.station_levels_cache.len = 1; GLOB.station_levels_cache[1] = TRUE; }); // the room's level has no traits
+
+        Assert.StartsWith("infinitepower on", r.In(DevCommands.InfinitePower));
+        MachinesTick(r, 3);
+        Assert.Equal(full, Charge(r));
+        Assert.Equal(r.In(() => Smes(r).output_level_max), r.In(() => Smes(r).output_level));
+        Assert.Equal(r.In(() => Dm.num(power_to_energy(Smes(r).output_level_max))), r.In(() => Dm.num(Out(r).avail)));
+
+        // a unit that lost its charge (or was built since) fills by itself
+        r.In(() =>
+        {
+            foreach (obj_item_stock_parts_power_store cell in Dm.each<obj_item_stock_parts_power_store>(Smes(r).component_parts))
+                cell.charge = 0;
+        });
+        MachinesTick(r);
+        Assert.Equal(full, Charge(r));
+
+        // off the station a unit drains as always, and so does the station's once the switch is off
+        r.In(() => GLOB.station_levels_cache[1] = FALSE);
+        r.In(() => Waiting.NoSleep(Smes(r).adjust_charge(-5000000)));
+        Assert.Equal(full - 5000000, Charge(r));
+        r.In(() => GLOB.station_levels_cache[1] = TRUE);
+        Assert.StartsWith("infinitepower off", r.In(DevCommands.InfinitePower));
+        r.In(() => Waiting.NoSleep(Smes(r).adjust_charge(-5000000)));
+        Assert.Equal(full - 10000000, Charge(r));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void TheRechargeDevCommandFillsTheUnitsAtAPlaceOrEverywhere()
     {
         var (r, _) = Room(typeof(obj_machinery_power_smes));

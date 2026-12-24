@@ -114,6 +114,7 @@ public partial class GameScene
             Switch("Invisible (like a ghost)", "invisimin", who);
             Switch("Far camera (third person over the ceilings)", "farcam", who);
             if (ImGui.Button("All four")) OnConsoleSubmitted("god " + who);
+            Switch("Infinite station power", "infinitepower", "", first: true); // the whole station's, whoever the target is
 
             if (ImGui.Button("Heal")) OnConsoleSubmitted("heal " + who);
             ImGui.SameLine();
@@ -411,7 +412,7 @@ public partial class GameScene
         bool on = _mobInfo.IsOn(verb);
         if (ImGui.Checkbox(label, ref on))
         {
-            OnConsoleSubmitted(verb + " " + who);
+            OnConsoleSubmitted((verb + " " + who).TrimEnd());
             _nextMobInfoAt = 0; // show the new state at once
         }
     }

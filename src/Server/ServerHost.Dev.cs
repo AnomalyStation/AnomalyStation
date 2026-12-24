@@ -207,6 +207,8 @@ public sealed partial class ServerHost
                 return DevCommands.Hunters(dev.Mode.Split(' ')[0], dev.Mode.EndsWith(" dock", StringComparison.Ordinal));
             case DevVerb.Battlecruiser:
                 return DevCommands.Battlecruiser();
+            case DevVerb.InfinitePower:
+                return DevCommands.InfinitePower();
             case DevVerb.Tram:
                 return DevCommands.Tram((int)dev.Number);
             case DevVerb.NukeCode:

@@ -219,6 +219,8 @@ public partial class obj_machinery_power_smes : obj_machinery_power
         object dot = null;
         bool give = Dm.num(charge_adjust) > 0;
         charge_adjust = Math.Abs(Dm.num(charge_adjust));
+        if (!give && always_full()) // DEVIATION(DV1741): gives charge as the magical unit does
+            return charge_adjust;
         foreach (obj_item_stock_parts_power_store power_cell in Dm.each<obj_item_stock_parts_power_store>(component_parts))
         {
             object amount_adjusted;
@@ -234,6 +236,9 @@ public partial class obj_machinery_power_smes : obj_machinery_power
         }
         return dot;
     }
+
+    // DEVIATION(DV1741): the infinitepower switch holds for the station's units
+    private bool always_full() => HAS_TRAIT(SSstation, DevCommands.TRAIT_DEV_INFINITE_POWER) && Dm.truthy(is_station_level(z));
 
     // tg: code/modules/power/smes.dm:192
     public override async DmTask<object> RefreshParts()
@@ -477,6 +482,9 @@ public partial class obj_machinery_power_smes : obj_machinery_power
         object last_disp = chargedisplay();
         float last_chrg = inputting;
         float last_onln = outputting;
+
+        if (always_full()) // DEVIATION(DV1741): also fills a unit built or given new cells since the switch
+            Waiting.NoSleep(adjust_charge(total_capacity));
 
         //outputting
         if (Dm.truthy(output_attempt) && Dm.truthy(powernet))
