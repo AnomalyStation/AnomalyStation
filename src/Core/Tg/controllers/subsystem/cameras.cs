@@ -97,7 +97,7 @@ public partial class datum_controller_subsystem_cameras : datum_controller_subsy
     {
         x = GET_CHUNK_COORD(x);
         y = GET_CHUNK_COORD(y);
-        if (Dm.num(GET_LOWEST_STACK_OFFSET(z)) != 0)
+        if (OTHER_LEVELS_IN_STACK(z) != 0) // tg: GET_LOWEST_STACK_OFFSET(z) (DV367)
         {
             turf lowest = get_lowest_turf(locate(x, y, z)) as turf;
             return chunks[Dm.text("[],[],[]", x, y, lowest.z)] as datum_camerachunk;
