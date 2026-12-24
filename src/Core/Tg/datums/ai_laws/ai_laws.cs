@@ -7,6 +7,8 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_laws_ai_laws;
+
 namespace Anomaly.Core.Tg;
 
 // The round's default lawset (GLOB.round_default_lawset and its four global procs, gaps G3, D291) and the lawset datum with its
@@ -339,7 +341,7 @@ public partial class datum_ai_laws : datum
         {
             if (Dm.length(law) > 0)
             {
-                Dm.append(data, Dm.text("[] []", Dm.truthy(show_numbers) ? Dm.text("[]:", Dm.truthy(is_ioned) ? ion_num() : number) : "", law));
+                Dm.append(data, I18n.T(Tx.law, Dm.truthy(show_numbers) ? Dm.text("[]:", Dm.truthy(is_ioned) ? ion_num() : number) : "", mob_line(law)));
                 if (!Dm.truthy(is_ioned))
                     number++;
             }

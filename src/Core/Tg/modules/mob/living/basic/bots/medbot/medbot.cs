@@ -156,7 +156,7 @@ public partial class mob_living_basic_bot_medbot : mob_living_basic_bot
         update_appearance();
         damage_type_healer = HEAL_ALL_DAMAGE;
         if (prob(50))
-            name += ", PhD.";
+            name = I18n.Kept(Tx.phd, name);
 
         return INITIALIZE_HINT_LATELOAD;
     }

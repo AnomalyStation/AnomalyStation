@@ -18,7 +18,7 @@ the-board-can-be-ejected-via = Плату можно извлечь: <b>Ctrl-к�
 # machine draft
 the-following-components-must-be-inserte = Следующие компоненты нужно вставить вручную перед упаковкой:
 # machine draft
-text = { $a1 }: { $a2 }.
+text = { CASE($a1, "nom") }: { $a2 }.
 # BandaStation: code/datums/elements/wall_tearer.dm
 busy = заняты!
 # machine draft

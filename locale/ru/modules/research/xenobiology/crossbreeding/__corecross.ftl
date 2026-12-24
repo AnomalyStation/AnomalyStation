@@ -17,3 +17,11 @@ you-press-against-yourself-and-it-flatte = Вы прижимаете { CASE($a1,
     } расплющивается о вас!
 # machine draft
 theres-no-place-to-stick = Некуда приклеить { CASE($a1, "acc") }!
+# machine draft
+extract = { WORD($a1) } { WORD($a2) } экстракт
+    .gen = { CASE($a1, "gen") } { CASE($a2, "gen") } экстракта
+    .dat = { CASE($a1, "dat") } { CASE($a2, "dat") } экстракту
+    .acc = { CASE($a1, "acc") } { CASE($a2, "acc") } экстракт
+    .ins = { CASE($a1, "ins") } { CASE($a2, "ins") } экстрактом
+    .pre = { CASE($a1, "pre") } { CASE($a2, "pre") } экстракте
+    .gender = male

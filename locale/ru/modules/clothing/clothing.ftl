@@ -11,15 +11,123 @@ torn = рвётся
 # BandaStation: code/modules/clothing/clothing.dm
 burned = прогорает
 # machine draft
-the-on-s-is-away = { CAPITALIZE(CASE($a1, "nom")) } на { CASE($a3, "pre") } { CASE($a2, "gen") } { $a4 }!
+the-on-s-is-away = Одежда { CASE($a2, "gen") } ({ $a3 }) { $a4 } на { CASE($a1, "pre") }!
 # machine draft
-the-on-your-is-away = { CAPITALIZE(CASE($a1, "nom")) } на вашей одежде ({ $a2 }) { $a3 }!
+the-on-your-is-away = Ваша одежда ({ $a2 }) { $a3 } на { CASE($a1, "pre") }!
 # machine draft
-damaged = повреждено { $a1 }
+damaged = { GENDER($a1) ->
+        [female] повреждённая
+        [neuter] повреждённое
+        [plural] повреждённые
+       *[male] повреждённый
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+            [female] повреждённой
+            [neuter] повреждённого
+            [plural] повреждённых
+           *[male] повреждённого
+        } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+            [female] повреждённой
+            [neuter] повреждённому
+            [plural] повреждённым
+           *[male] повреждённому
+        } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+            [female] повреждённую
+            [neuter] повреждённое
+            [plural] повреждённые
+           *[male] повреждённый
+        } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+            [female] повреждённой
+            [neuter] повреждённым
+            [plural] повреждёнными
+           *[male] повреждённым
+        } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+            [female] повреждённой
+            [neuter] повреждённом
+            [plural] повреждённых
+           *[male] повреждённом
+        } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
 # machine draft
-mangy = облезлый { $a1 }
+mangy = { GENDER($a1) ->
+        [female] облезлая
+        [neuter] облезлое
+        [plural] облезлые
+       *[male] облезлый
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+            [female] облезлой
+            [neuter] облезлого
+            [plural] облезлых
+           *[male] облезлого
+        } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+            [female] облезлой
+            [neuter] облезлому
+            [plural] облезлым
+           *[male] облезлому
+        } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+            [female] облезлую
+            [neuter] облезлое
+            [plural] облезлые
+           *[male] облезлый
+        } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+            [female] облезлой
+            [neuter] облезлым
+            [plural] облезлыми
+           *[male] облезлым
+        } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+            [female] облезлой
+            [neuter] облезлом
+            [plural] облезлых
+           *[male] облезлом
+        } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
 # machine draft
-tattered = потрёпанный { $a1 }
+tattered = { GENDER($a1) ->
+        [female] потрёпанная
+        [neuter] потрёпанное
+        [plural] потрёпанные
+       *[male] потрёпанный
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+            [female] потрёпанной
+            [neuter] потрёпанного
+            [plural] потрёпанных
+           *[male] потрёпанного
+        } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+            [female] потрёпанной
+            [neuter] потрёпанному
+            [plural] потрёпанным
+           *[male] потрёпанному
+        } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+            [female] потрёпанную
+            [neuter] потрёпанное
+            [plural] потрёпанные
+           *[male] потрёпанный
+        } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+            [female] потрёпанной
+            [neuter] потрёпанным
+            [plural] потрёпанными
+           *[male] потрёпанным
+        } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+            [female] потрёпанной
+            [neuter] потрёпанном
+            [plural] потрёпанных
+           *[male] потрёпанном
+        } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
 # BandaStation: code/modules/clothing/clothing.dm
 completely-shredded-and-require-mending = <b>Материалы одежды повреждены и требуют починки, прежде чем можно будет носить!</b>
 # machine draft
@@ -210,7 +318,43 @@ fall-apart-completely-shredded = { CAPITALIZE(CASE($a1, "nom")) } { GENDER($a1) 
        *[other] разваливается
     } на кусочки!
 # machine draft
-shredded = измельчено { $a1 }
+shredded = { GENDER($a1) ->
+        [female] изорванная
+        [neuter] изорванное
+        [plural] изорванные
+       *[male] изорванный
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+            [female] изорванной
+            [neuter] изорванного
+            [plural] изорванных
+           *[male] изорванного
+        } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+            [female] изорванной
+            [neuter] изорванному
+            [plural] изорванным
+           *[male] изорванному
+        } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+            [female] изорванную
+            [neuter] изорванное
+            [plural] изорванные
+           *[male] изорванный
+        } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+            [female] изорванной
+            [neuter] изорванным
+            [plural] изорванными
+           *[male] изорванным
+        } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+            [female] изорванной
+            [neuter] изорванном
+            [plural] изорванных
+           *[male] изорванном
+        } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }
 # BandaStation: code/modules/clothing/clothing.dm
 the-damaged-threads-on-your-chafe = Порванные нити на { CASE($a1, "pre") } трутся и натирают кожу!
 # BandaStation: code/modules/clothing/clothing.dm

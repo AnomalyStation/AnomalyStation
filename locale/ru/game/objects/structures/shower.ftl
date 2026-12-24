@@ -46,3 +46,9 @@ turned-on = включение
 is-dry = { $a1 }: сухо!
 # machine draft
 plunging-shower = прочистка душа...
+# machine draft
+run-until-empty = работать, пока не опустеет
+# machine draft
+run-for-15-seconds-or-until-empty = работать 15 секунд или пока не опустеет
+# machine draft
+keep-running-forever-and-auto-turn-back = работать бесконечно и включаться снова автоматически

@@ -6,6 +6,7 @@ using Anomaly.Protocol;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -77,6 +78,9 @@ public sealed partial class ServerHost
     // Who the console's logs and messages name: the server console, or the player who typed the command (tg's key_name).
     private string ConsoleActor => _consoleRequester == null ? ConsoleName
         : MobOf(_consoleRequester) is mob m ? Dm.str(key_name(m)) : _consoleRequester.Key;
+
+    // An admin's name inside a player's message: the console is a text of the game, a key is what its player typed.
+    private static string ShownAdmin(string name) => name == ConsoleName ? Tx.the_server_console.Text : I18n.Verbatim(name);
 
     // A line of a console command's answer: the server's output always (the log of what was done), and the typing player.
     private void Say(string line)
@@ -388,7 +392,7 @@ public sealed partial class ServerHost
             if (s.CloseReason == DisconnectReason.None)
             {
                 s.CloseReason = DisconnectReason.ServerShutdown;
-                s.CloseText = "The server is shutting down.";
+                s.CloseText = Tx.the_server_is_shutting_down.Text;
             }
             ApplyLeave(world, s);
         }
@@ -539,9 +543,9 @@ public sealed partial class ServerHost
         if (s != null && s.CloseReason == DisconnectReason.None)
         {
             s.CloseReason = DisconnectReason.Kicked;
-            s.CloseText = reason != null ? "Kicked by " + ConsoleActor + ": " + reason : "Kicked by " + ConsoleActor + ".";
+            s.CloseText = reason != null ? I18n.Kept(Tx.kicked_by_reason, ShownAdmin(ConsoleActor), I18n.Verbatim(reason)) : I18n.Kept(Tx.kicked_by, ShownAdmin(ConsoleActor));
         }
-        to_chat(M, span_danger(Dm.text("You have been kicked from the server by []." + (reason != null ? " Reason: []" : ""), ConsoleActor, reason)), confidential: Dm.TRUE);
+        to_chat(M, span_danger(reason != null ? I18n.T(Tx.you_have_been_kicked_from_the_server_rea, ShownAdmin(ConsoleActor), I18n.Verbatim(reason)) : I18n.T(Tx.you_have_been_kicked_from_the_server, ShownAdmin(ConsoleActor))), confidential: Dm.TRUE);
         log_admin(Dm.text("[] kicked [].", ConsoleActor, key_name(M)));
         qdel(M.client);
         Say($"kicked {who}");

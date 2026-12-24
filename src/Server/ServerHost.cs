@@ -11,6 +11,7 @@ using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
 using Anomaly.Server.Replication;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -857,7 +858,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         foreach (Session s in _sessions)
         {
             if (s.Connection != null && s.Connection.IsConnected)
-                CloseConnection(s, DisconnectReason.ServerShutdown, "The server is shutting down.");
+                CloseConnection(s, DisconnectReason.ServerShutdown, Tx.the_server_is_shutting_down.Text);
             if (s.State != SessionState.Closed) s.State = SessionState.Closed;
         }
         if (_transport != null)

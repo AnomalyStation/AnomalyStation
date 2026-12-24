@@ -5,4 +5,8 @@ unsecured = не закреплено
 # machine draft
 this-has-no-value = это ничего не стоит!
 # machine draft
-inserted = вставлено { $a1 } { $a2 }.
+inserted = вставлено { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.

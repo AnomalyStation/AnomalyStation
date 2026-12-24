@@ -9,6 +9,7 @@ using Anomaly.Net;
 using Anomaly.Protocol;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -23,7 +24,7 @@ public sealed partial class ServerHost
     public int Restarts { get; private set; }
 
     /// <summary>The status line the waiting clients get (<see cref="BetweenRounds.Type"/>).</summary>
-    public const string RoundRestartText = "The server is restarting...";
+    public static string RoundRestartText => Tx.the_server_is_restarting.Text;
 
     /// <summary>D306: the next round's world while a worker builds it (null otherwise); the tick only pumps the network meanwhile.</summary>
     private Task<World> _nextWorld;

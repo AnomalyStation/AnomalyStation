@@ -7,7 +7,7 @@ slurps-up-in-one-go = { CAPITALIZE(CASE($a1, "nom")) } выхлёбывает { 
 # machine draft
 you-slurp-up-in-one-go = Вы выхлёбываете { CASE($a1, "acc") } залпом.
 # machine draft
-ill-take-a-of = Мне { $a1 } { CASE($a2, "gen") }
+ill-take-a-of = Мне { WORD($a1) }: { CASE($a2, "nom") }
 # machine draft
 pours-right-down-hatch = { CAPITALIZE(CASE($a1, "nom")) } выливает { CASE($a2, "acc") } прямо себе в глотку!
 # machine draft

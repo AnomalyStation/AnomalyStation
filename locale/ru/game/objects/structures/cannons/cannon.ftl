@@ -18,7 +18,7 @@ using-welding-fuel-will-weaken-the-force = Сварочное топливо о�
 # machine draft
 its-gonna-fire = сейчас выстрелит!
 # machine draft
-loaded-a = заряжено: { $a1 }
+loaded-a = заряжено: { CASE($a1, "nom") }
 # machine draft
 needs-u-of-charge = нужно { $a1 } ед. заряда!
 # machine draft

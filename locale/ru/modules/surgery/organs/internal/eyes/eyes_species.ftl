@@ -1,2 +1,2 @@
 # machine draft
-eyes = { CAPITALIZE(WORD($a1)) } глаза { $a2 }
+eyes = { CAPITALIZE(WORD($a1)) } глаза { CASE($a2, "nom") }

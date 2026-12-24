@@ -724,20 +724,25 @@ public static partial class Codec
         }
     }
 
+    // On the reason's byte: a record follows the text (version 125). Without one the message is as every older version writes and reads it.
+    private const byte DisconnectFlagRecord = 0x80;
+
     public static int Encode(in DisconnectInfo message, Span<byte> destination)
     {
         if (message.Reason > DisconnectReason.LoginRequired)
             throw Bad("an unknown disconnect reason " + (byte)message.Reason);
         var w = new WireWriter(destination);
         w.WriteMessageId(MessageId.Disconnect);
-        w.WriteByte((byte)message.Reason);
+        w.WriteByte((byte)((byte)message.Reason | (message.Record != null ? DisconnectFlagRecord : 0)));
         w.WriteString(message.Text, Limits.MaxDisconnectTextBytes);
+        if (message.Record != null)
+            WriteRecord(ref w, message.Record, 1);
         return Finish(ref w, Limits.MaxOutboundMessageBytes);
     }
 
     public static byte[] Encode(in DisconnectInfo message)
     {
-        long bound = 1 + 1 + 10 + MaxUtf8(message.Text, Limits.MaxDisconnectTextBytes);
+        long bound = 1 + 1 + 10 + MaxUtf8(message.Text, Limits.MaxDisconnectTextBytes) + (message.Record == null ? 0 : TextRecords.SizeOf(message.Record));
         Span<byte> buffer = bound <= 1024 ? stackalloc byte[(int)bound] : new byte[bound];
         return buffer.Slice(0, Encode(message, buffer)).ToArray();
     }
@@ -751,12 +756,13 @@ public static partial class Codec
         {
             var r = new WireReader(message);
             r.ReadMessageId();
-            byte reason = r.ReadByte();
+            byte first = r.ReadByte(), reason = (byte)(first & ~DisconnectFlagRecord);
             if (reason > (byte)DisconnectReason.LoginRequired)
                 throw Bad("an unknown disconnect reason " + reason);
             string text = r.ReadString(Limits.MaxDisconnectTextBytes);
+            TextRecord record = (first & DisconnectFlagRecord) != 0 ? ReadRecord(ref r, 1) : null;
             r.ExpectEnd();
-            value = new DisconnectInfo((DisconnectReason)reason, text);
+            value = new DisconnectInfo((DisconnectReason)reason, text, record);
             return true;
         }
         catch (ProtocolException e)

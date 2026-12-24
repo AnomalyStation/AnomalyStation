@@ -223,7 +223,7 @@ public partial class obj_item_lightreplacer : obj_item
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? Dm.text("shortcircuited []", Dm.initial(this, (atom a) => a.name)) : (string)Dm.initial(this, (atom a) => a.name);
+        name = Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? I18n.Kept(Tx.shortcircuited, Dm.initial(this, (atom a) => a.name)) : (string)Dm.initial(this, (atom a) => a.name);
         return dot;
     }
 

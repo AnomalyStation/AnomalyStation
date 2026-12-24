@@ -10,3 +10,5 @@ scan-seed-chemicals = Сканировать химию семян
 write-a-new-product-description = Напишите новое описание продукта
 # machine draft
 product-description = Описание продукта
+# machine draft
+text = { CASE($a1, "nom") }

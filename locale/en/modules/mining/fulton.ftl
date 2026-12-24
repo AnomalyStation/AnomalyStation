@@ -20,3 +20,4 @@ beacon-to-connect-to = Beacon to connect to
 balloon-extraction-pack = Balloon Extraction Pack
 what-would-you-like-to-name-the = What would you like to name the beacon?
 fulton-beacon = Fulton Beacon
+text = { $a1 } ({ $a2 }) ({ $a3 })

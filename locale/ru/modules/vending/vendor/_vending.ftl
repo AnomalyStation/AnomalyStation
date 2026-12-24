@@ -28,7 +28,7 @@ is-fully-stocked = { CAPITALIZE(CASE($a1, "nom")) } полностью запо�
 # machine draft
 it-should-have-a-handfull-of-stored = Судя по недостающим предметам, там должна храниться горсть { CASE($a1, "gen") }.
 # machine draft
-it-should-have-at-least-a-full = Внутри должно быть как минимум целая зарплата в { $a1 }!
+it-should-have-at-least-a-full = Внутри должна быть как минимум целая зарплата в кредитах!
 # machine draft
 this-boards-card-reader-component-has-be = Модуль считывателя карт на этой плате вырезан вместе с диском выбора бренда.
 # machine draft

@@ -124,3 +124,29 @@ his-grace = Его Милость
     .ins = Его Милостью
     .pre = Его Милости
     .gender = female
+# machine draft
+grace = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милость
+    .gen = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .dat = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .acc = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милость
+    .ins = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милостью
+    .pre = { $a1 ->
+        [Her] Её
+       *[His] Его
+    } Милости
+    .gender = female

@@ -567,8 +567,9 @@ public enum DisconnectReason : byte
 
 /// <summary>
 /// Server to client, in the transport's reject data (a refused connection request) or disconnect data (a closed session):
-/// <c>[Disconnect][u8 reason][text]</c>.
+/// <c>[Disconnect][u8 reason][text]</c>; since version 125 bit 7 of the reason says that a <see cref="TextRecord"/> follows the text.
 /// </summary>
 /// <param name="Reason">Why.</param>
 /// <param name="Text">Human-readable detail, at most <see cref="Limits.MaxDisconnectTextBytes"/> bytes; may be null.</param>
-public readonly record struct DisconnectInfo(DisconnectReason Reason, string Text);
+/// <param name="Record">Version 125: the key and the arguments behind the text, for a client that shows another language; null: none.</param>
+public readonly record struct DisconnectInfo(DisconnectReason Reason, string Text, TextRecord Record = null);

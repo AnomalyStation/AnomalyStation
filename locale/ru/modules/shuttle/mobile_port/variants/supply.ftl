@@ -5,15 +5,23 @@ produce-order-for-the-kitchen-deliver-to = Заказ продуктов для 
 # machine draft
 order-had-the-following-orders-adjusted = В заказе №{ $a1 } ({ $a2 }) были скорректированы следующие позиции<br>{ $a3 }<br>.
 # machine draft
-goody-order-size-exceeds-free-shipping-l = Размер заказа Goody превышает лимит бесплатной доставки: взимается сбор за доставку { $a1 } { $a2 }.
+goody-order-size-exceeds-free-shipping-l = Размер заказа Goody превышает лимит бесплатной доставки: взимается сбор за доставку { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # BandaStation: code/modules/events/shuttle_loan/shuttle_loan_event.dm
 cargo = Отдел снабжения: { $a1 }
 # machine draft
-cargo-order-rejected-due-to-lack-of = Заказ карго №{ $a1 } отклонён из-за нехватки средств. Требуется { $a2 }: { $a3 }
+cargo-order-rejected-due-to-lack-of = Заказ карго №{ $a1 } отклонён из-за нехватки средств. Требуется кредитов: { $a3 }
 # machine draft
 cargo-order-has-shipped = Грузовой заказ №{ $a1 } отправлен.
 # machine draft
-have-been-charged-to-your-bank-account = {" "}{ $a1 } { $a2 } списано с вашего банковского счёта
+have-been-charged-to-your-bank-account = {" "}С вашего банковского счёта списано { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }
 # machine draft
 nobody-department-order = никто (заказ отдела)
 # machine draft

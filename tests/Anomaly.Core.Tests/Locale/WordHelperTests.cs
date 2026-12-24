@@ -87,4 +87,29 @@ public class WordHelperTests
         Assert.Equal("2 hours and 30 minutes", DisplayTimeText(2 * 36000 + 18000));
         Assert.Equal("1 day and 2 hours", DisplayTimeText(26 * 36000));
     }
+
+    [Fact]
+    public void AListIsTgsEnglish_AndATranslationReachesItsItems()
+    {
+        var r = new AudioRoom(12, 9, seed: 8812);
+        r.In(() =>
+        {
+            Assert.Equal("nothing", english_list(list()));
+            Assert.Equal("a", english_list(list("a")));
+            Assert.Equal("a and b", english_list(list("a", "b")));
+            Assert.Equal("a, b and c", english_list(list("a", "b", "c")));
+            Assert.Equal("a, b, c and d", english_list(list("a", "b", "c", "d")));
+            Assert.Equal("a; b; c; d; e; f+ or g", english_list(list("a", "b", "c", "d", "e", "f", "g"), and_text: " or ", comma_text: "; ", final_comma_text: "+"));
+
+            I18n.SetRecording(Anomaly.Core.Kernel.World.Current, true);
+            I18n.Record four = I18n.Find((string)english_list(list("a", "b", "c", I18n.T(Anomaly.Core.Tg.Texts.misc_speech.hello))));
+            Assert.Equal("Hello!", four.Args[1].Text);
+            Assert.Equal(Anomaly.Core.Tg.Texts.misc_speech.hello, four.Args[1].Nested.Key);
+            Assert.Equal(["", "a", ", ", "b", ", ", "c", " and "], System.Linq.Enumerable.Select(four.Args[0].Nested.Args, arg => arg.Text));
+
+            // a parrot's own words are the game's; another line of it is what somebody taught it
+            Assert.NotNull(I18n.Find((string)mob_line("Cracker?")));
+            Assert.Null(I18n.Find((string)mob_line("Cracker for the captain?")));
+        });
+    }
 }

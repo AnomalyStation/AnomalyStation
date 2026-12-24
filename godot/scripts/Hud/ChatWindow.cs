@@ -541,7 +541,7 @@ public sealed partial class ChatWindow : Control
         string name = "ss13-chatlog-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture) + ".html";
         using (FileAccess file = FileAccess.Open("user://" + name, FileAccess.ModeFlags.Write))
             file?.StoreString(_log.SaveHtml());
-        _log.Add(ChatLog.TypeInternal, "<span class='notice'>Chat log saved: " + System.Net.WebUtility.HtmlEncode(ProjectSettings.GlobalizePath("user://" + name)) + "</span>", Time.GetTicksMsec() / 1000.0);
+        _log.Add(ChatLog.TypeInternal, "<span class='notice'>" + Loc.T(Tx.chat_log_saved, System.Net.WebUtility.HtmlEncode(ProjectSettings.GlobalizePath("user://" + name))) + "</span>", Time.GetTicksMsec() / 1000.0);
     }
 
     /// <summary>Puts the window at its saved place (the top left's share of the screen) and size (at scale 1); null: <see cref="DefaultShare"/>'s.</summary>

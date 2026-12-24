@@ -10,6 +10,7 @@ using Anomaly.Server.Admin;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -508,7 +509,7 @@ public sealed partial class ServerHost
                 else
                 {
                     log_access(Dm.text("Failed Login: [] - Not on whitelist", ckey));
-                    return "\nReason: You are not on the white list for this server";
+                    return Tx.reason_you_are_not_on_the_white_list.Text;
                 }
             }
             if (_db == null)
@@ -533,11 +534,11 @@ public sealed partial class ServerHost
                         continue;
                     }
                 }
-                string expires = "This is a permanent ban.";
+                string expires = Tx.this_is_a_permanent_ban.Text;
                 if (i.ExpirationTime != null)
-                    expires = Dm.text(" The ban is for [] and expires on [] (server time).", DisplayTimeText((float)((i.DurationMinutes ?? 0) * 600)), i.ExpirationTime);
-                string desc = Dm.text("You, or another user of this computer or connection ([]) is banned from playing here.\nThe ban reason is: []\nThis ban (BanID #[]) was applied by [] on [] during round ID [].\n[]",
-                    i.Key, i.Reason, i.Id.ToString(CultureInfo.InvariantCulture), i.AdminKey, i.BanTime, i.RoundId, expires);
+                    expires = I18n.Kept(Tx.the_ban_is_for_and_expires_on, DisplayTimeText((float)((i.DurationMinutes ?? 0) * 600)), i.ExpirationTime);
+                string desc = I18n.Kept(Tx.you_or_another_user_of_this_computer,
+                    I18n.Verbatim(i.Key), I18n.Verbatim(i.Reason), i.Id.ToString(CultureInfo.InvariantCulture), ShownAdmin(i.AdminKey), i.BanTime, i.RoundId, expires);
                 log_suspicious_login(Dm.text("Failed Login: [] [] [] - Banned (#[])", ckey, null, address, i.Id.ToString(CultureInfo.InvariantCulture)));
                 return desc;
             }
@@ -600,8 +601,8 @@ public sealed partial class ServerHost
             _db.RecordStickyMatch(bannedckey, ckey, address);
 
             string message = Dm.html_decode(ban.Reason);
-            string desc = Dm.text("\nReason:(StickyBan) You, or another user of this computer or connection ([]) is banned from playing here. The ban reason is:\n[]\nThis ban was applied by []\nThis is a BanEvasion Detection System ban, if you think this ban is a mistake, please wait EXACTLY 6 seconds, then try again before filing an appeal.\n",
-                bannedckey, message, ban.Admin);
+            string desc = I18n.Kept(Tx.reason_stickyban_you_or_another_user_of,
+                I18n.Verbatim(bannedckey), I18n.Verbatim(message), ShownAdmin(ban.Admin));
             log_suspicious_login(Dm.text("Failed Login: [] [] [] - StickyBanned [] Target Username: [] Placed by []", ckey, null, address, message, bannedckey, ban.Admin));
             return desc;
         }
@@ -782,7 +783,7 @@ public sealed partial class ServerHost
             if (s.CloseReason == DisconnectReason.None)
             {
                 s.CloseReason = DisconnectReason.Banned;
-                s.CloseText = Dm.text("You have been banned by [] from the server.", AdminKey);
+                s.CloseText = I18n.Kept(Tx.you_have_been_banned_by_from_the_server, ShownAdmin(AdminKey));
             }
             qdel(C);
         }

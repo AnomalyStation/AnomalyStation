@@ -43,4 +43,4 @@ your-beeps-as-it-reconfigures-its-tracki = Ваш { $a1 } пищит, перен
 # machine draft
 its-pair-is-being-held-by = Его пару держит { CASE($a1, "nom") }.
 # machine draft
-located-s = Найдено { $a1 } { $a2 }!
+located-s = Найдено { $a1 } { CASE($a2, "nom") }!

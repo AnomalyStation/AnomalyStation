@@ -44,4 +44,15 @@ public class UnkeyedTests
         Assert.Equal(code, Wrap(code, type: "event_admin_setup"));
         Assert.Equal("if (!check_rights(R_FUN)) return; " + code, Wrap("if (!check_rights(R_FUN)) return; " + code));
     }
+
+    [Fact]
+    public void TextsOfTheTypesData_AreTakenAsAPlayerReadsThem()
+    {
+        Assert.Equal(["It says \"no\".", "A <b>bold</b> one (really)", "Line\nline", "Field: \\[___]"], global::Anomaly.Tools.Locale.Words.TextsOf(
+            """Dm.kv("It says \"no\".", 1), "<span class='notice'>A <b>bold</b> one (really)</span>", " Line\nline ", "Field: [___]", "Give us %PAYOFF", "3", "/proc/x" """));
+        string file = System.IO.Path.GetTempFileName() + ".json";
+        System.IO.File.WriteAllText(file, """{"nodes": [{"id": "node one", "name": "Go on"}], "lines": ["First.", "@pick(word) second."], "name": "Third"}""");
+        try { Assert.Equal(["Go on", "First.", "Third"], global::Anomaly.Tools.Locale.Words.LinesOf(file, "name|lines")); }
+        finally { System.IO.File.Delete(file); }
+    }
 }

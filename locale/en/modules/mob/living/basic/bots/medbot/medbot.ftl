@@ -12,3 +12,4 @@ places-tools-back-into = { $a1 } places { $a2 } tools back into { $a3 }.
 is-now-healthy = { $a1 } is now healthy!
 new-knowledge-found-surgical-efficacy-im = New knowledge found! Surgical efficacy improved to { $a1 }%!
 error-surgical-efficacy-decreased-to = Error! Surgical efficacy decreased to { $a1 }%!
+phd = { $a1 }, PhD.

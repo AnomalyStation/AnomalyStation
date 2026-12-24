@@ -184,7 +184,7 @@ public partial class datum_component_fantasy : datum_component
             newName = await affix.apply(this, newName);
 
         if (!Dm.eq(quality, 0))
-            newName = Dm.text("[] [][]", newName, Dm.gt(quality, 0) ? "+" : "", quality);
+            newName = I18n.Kept(Tx.text, newName, Dm.gt(quality, 0) ? "+" : "", quality);
 
         if (Dm.truthy(canFail) && prob(Dm.num(Dm.mul(Dm.sub(quality, 9), 10))))
         {
@@ -194,7 +194,7 @@ public partial class datum_component_fantasy : datum_component
             return;
         }
 
-        master.name = Dm.text("[]", newName);
+        master.name = newName as string;
         if (Dm.truthy(announce))
             this.announce__proc();
     }

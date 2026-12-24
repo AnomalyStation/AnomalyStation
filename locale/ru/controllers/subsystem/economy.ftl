@@ -13,6 +13,10 @@ sector-economic-report-sector-vendor-pri = <b>Экономический отч�
         *[many] кредитов
     }</b>.<br><br>{ $a7 }
 # machine draft
-our-gmm-spotlight-would-like-to-alert = Наш GMM Spotlight сообщает, что <b>{ $a1 }</b> - самый состоятельный член экипажа вашей станции! Успех пришёл с { $a2 } { $a3 } накоплений.{" "}
+our-gmm-spotlight-would-like-to-alert = Наша рубрика «В центре внимания GMM» сообщает, что <b>{ $a1 }</b> — самый состоятельный член экипажа вашей станции! Ему удалось накопить целое состояние: { $a2 } { $a2 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.{" "}
 # machine draft
 thats-all-from-the-nanotrasen-economist = На этом всё от <i>Экономического отдела Нанотрейзен</i>.

@@ -5,7 +5,7 @@ namespace Anomaly.Core.Locale;
 /// <summary>
 /// Translates the text inside a line of the game's HTML by whole-text lookup (docs/ai/specs/localization.md 4.4,
 /// level 1): the line itself, else each of the lines a <c>&lt;br&gt;</c>, a line feed or a box's title parts it into, else the inside of
-/// each element, else each run of text between tags, whichever is a key of the language. Tags are never changed, and text that is no key stays English.
+/// each element, else each run of text between tags, whichever is a key of the language. Tags are never changed but for the text of a tooltip (<c>data-content</c>), and text that is no key stays English.
 /// </summary>
 public static class LocaleHtml
 {
@@ -113,12 +113,27 @@ public static class LocaleHtml
                 continue;
             }
             int closeEnd = html.IndexOf('>', close);
-            sb.Append(html, open, tagEnd + 1 - open);
+            AppendTag(sb, html, open, tagEnd + 1, lookup);
             sb.Append(Translate(html.Substring(tagEnd + 1, close - tagEnd - 1), lookup, missed));
             sb.Append(html, close, closeEnd + 1 - close);
             i = closeEnd + 1;
         }
         return sb.ToString();
+    }
+
+    const string Tip = " data-content=\"";
+
+    // An opening tag. It is kept as it is, but for the text that hovering over the element shows.
+    static void AppendTag(StringBuilder sb, string html, int open, int end, Func<string, string> lookup)
+    {
+        int tip = html.IndexOf(Tip, open, end - open, StringComparison.Ordinal);
+        int from = tip + Tip.Length, to = tip < 0 ? -1 : html.IndexOf('"', from, end - from);
+        if (to < 0 || Lookup(html.Substring(from, to - from), lookup) is not { } found)
+        {
+            sb.Append(html, open, end - open);
+            return;
+        }
+        sb.Append(html, open, from - open).Append(found.Replace("\"", "&quot;")).Append(html, to, end - to);
     }
 
     /// <summary>A run of text: translated as a whole, keeping the white space around it.</summary>

@@ -42,7 +42,7 @@ turning-the-scrambler-on-will-make-the = Если включить скремб�
 # machine draft
 scrambler = Скремблер
 # machine draft
-you-retrieve-the-siphoned = Вы забираете выкачанное: { $a1 }!
+you-retrieve-the-siphoned = Вы забираете выкачанные кредиты!
 # machine draft
 theres-nothing-to-withdraw = Снимать нечего.
 # machine draft

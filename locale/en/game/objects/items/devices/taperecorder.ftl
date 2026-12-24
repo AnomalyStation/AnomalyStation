@@ -35,3 +35,4 @@ unspooled-tape = unspooled tape
 respooling-tape = respooling tape...
 respooling-failed = respooling failed!
 tape-respooled = tape respooled
+text = { $a1 } ({ $a2 })

@@ -17,7 +17,7 @@ there-are-in-the-stack = В стопке { $a1 } { $a1 ->
         [many] штук
     } { CASE($a2, "gen") }.
 # machine draft
-there-is-in-the-stack = В стопке { $a1 } { $a2 }.
+there-is-in-the-stack = В стопке { $a1 } { CASE($a2, "nom") }.
 # machine draft
 there-are-in-the-stack-2 = В стопке { $a1 }.
 # machine draft

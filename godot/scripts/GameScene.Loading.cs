@@ -83,7 +83,7 @@ public partial class GameScene
         {
             // the map's models and sheets come from the start's preload: it is waited for, not read a second time beside it
             _cover.Progress = LoadingCover.ConnectShare + PreloadShare * AssetPreload.Progress;
-            _cover.Status = string.Create(CultureInfo.InvariantCulture, $"Loading the game's files... {AssetPreload.Progress:P0}");
+            _cover.Status = Loc.T(Tx.loading_the_games_files, AssetPreload.Progress.ToString("P0", CultureInfo.InvariantCulture));
             return true;
         }
         PrefetchRound(common: false); // (their decodes run beside the build, which waits for one it needs rather than reading it again)
@@ -152,7 +152,7 @@ public partial class GameScene
     private string LoadingWaitsFor()
     {
         if (!AssetPreload.SoundsDone)
-            return string.Create(CultureInfo.InvariantCulture, $"Loading the sounds... {AssetPreload.Progress:P0}");
+            return Loc.T(Tx.loading_the_sounds, AssetPreload.Progress.ToString("P0", CultureInfo.InvariantCulture));
         PrefetchRound();
         if (Pending() is { } sheets)
             return sheets;
@@ -210,7 +210,7 @@ public partial class GameScene
     private string Pending()
     {
         _icons.Pump();
-        return _icons.PendingCount > 0 ? string.Create(CultureInfo.InvariantCulture, $"Decoding the round's pictures... {_icons.PendingCount} left") : null;
+        return _icons.PendingCount > 0 ? Loc.T(Tx.decoding_the_rounds_pictures_left, _icons.PendingCount) : null;
     }
 
     private void SendLoaded(double now)

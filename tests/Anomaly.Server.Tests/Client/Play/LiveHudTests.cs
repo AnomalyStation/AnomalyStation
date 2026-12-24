@@ -1437,6 +1437,20 @@ public class LiveHudTests
         HandsLayout full = LiveHud.Hands(metrics, true, false, column, 800f, name: 80f);
         Assert.Equal(0f, full.HintName);
         Assert.Equal(LiveHud.Hands(metrics, true, false, column, 800f), full);
+        // a name that would be cut or left out can have a line of its own over the strip, which is then as wide as its keys and no more
+        HandsLayout own = LiveHud.WithNameLine(metrics, cut, column, 300f, name: 400f, textHeight: 20f);
+        Assert.Equal((unnamed.Hint, 0f), (own.Hint, own.HintName));
+        Assert.Equal(new HudRect(960 - 208, 954 - 3 - 24, 416, 24), own.HintNameLine);
+        // it is never wider than the row, and stands in the strip's place where the keys are too many for a strip
+        Assert.Equal(new HudRect(960 - 288, 954 - 3 - 24, 576, 24), LiveHud.WithNameLine(metrics, cut, column, 300f, name: 5000f, textHeight: 20f).HintNameLine);
+        HandsLayout alone = LiveHud.WithNameLine(metrics, full, column, 800f, name: 80f, textHeight: 20f);
+        Assert.Equal((default, new HudRect(960 - 48, 986 - 24, 96, 24)), (alone.Hint, alone.HintNameLine));
+        // the smaller screen has room for it too
+        var small = new HudMetrics(1280, 720, 1f);
+        LiveHudLayout smallColumn = LiveHud.Layout(small, human: true);
+        Assert.True(LiveHud.WithNameLine(small, LiveHud.Hands(small, true, false, smallColumn, 300f, name: 400f), smallColumn, 300f, 300f, 16f).HintNameLine.Width > 0f);
+        // no strip was asked for (no vitals): no line
+        Assert.Equal(default, LiveHud.WithNameLine(metrics, LiveHud.Hands(metrics, true, false), default, 300f, 400f, 20f).HintNameLine);
         // the text: tg's lower-case name capitalised, cut with an ellipsis to the width (here 10 pixels a letter); nothing for no name
         static float Measure(string s) => 10f * s.Length;
         Assert.Equal("Welding tool", LiveHud.HintName("welding tool", 120f, Measure));
@@ -1445,6 +1459,17 @@ public class LiveHudTests
         Assert.Equal(string.Empty, LiveHud.HintName("welding tool", 5f, Measure));
         Assert.Null(LiveHud.HintName(null, 500f, Measure));
         Assert.Null(LiveHud.HintName(" ", 500f, Measure));
+        // an action's name in two lines: broken between words, then smaller, then cut (here a letter is as wide as the font's size)
+        static float Sized(string s, int size) => size * s.Length;
+        static string Named(string name, float width, int lines, int size) => LiveHud.NameLines(name, width, lines, size, Sized) is var (text, at) ? string.Join("|", text) + " " + at : null;
+        Assert.Equal("Welding tool 10", Named("welding tool", 120f, 2, 10));
+        Assert.Equal("Welding|tool 10", Named("welding tool", 70f, 2, 10));
+        Assert.Equal("Welding|tool 9", Named("welding tool", 65f, 2, 10));
+        (string[] cutLines, int least) = LiveHud.NameLines("welding tool of some kind", 70f, 2, 10, Sized);
+        Assert.Equal(2, cutLines.Length);
+        Assert.True(least < 10 && cutLines[1].EndsWith('…') && Sized(cutLines[1], least) <= 70f);
+        Assert.Equal("Welding… 10", Named("welding tool", 90f, 1, 10)); // one line: cut as any other name
+        Assert.Empty(LiveHud.NameLines(null, 90f, 2, 10, Sized).Lines);
         Assert.Equal(80f, LiveHud.HintNameWidth(metrics, named, 300f, 79.4f)); // whole pixels
     }
 

@@ -79,11 +79,11 @@ public partial class obj_item_door_remote : obj_item
     {
         string op = mode switch
         {
-            WAND_OPEN => "Open Door",
-            WAND_BOLT => "Toggle Bolts",
-            WAND_EMERGENCY => "Toggle Emergency Access",
-            WAND_SHOCK => "Shock Door",
-            _ => "Depower Door",
+            WAND_OPEN => I18n.T(Tx.open_door),
+            WAND_BOLT => I18n.T(Tx.toggle_bolts),
+            WAND_EMERGENCY => I18n.T(Tx.toggle_emergency_access),
+            WAND_SHOCK => I18n.T(Tx.shock_door),
+            _ => I18n.T(Tx.depower_door),
         };
         switch (mode)
         {
@@ -109,11 +109,11 @@ public partial class obj_item_door_remote : obj_item
         await update_icon_state();
         op = mode switch
         {
-            WAND_OPEN => "Open Door",
-            WAND_BOLT => "Toggle Bolts",
-            WAND_EMERGENCY => "Toggle Emergency Access",
-            WAND_SHOCK => "Shock Door",
-            _ => "Depower Door",
+            WAND_OPEN => I18n.T(Tx.open_door),
+            WAND_BOLT => I18n.T(Tx.toggle_bolts),
+            WAND_EMERGENCY => I18n.T(Tx.toggle_emergency_access),
+            WAND_SHOCK => I18n.T(Tx.shock_door),
+            _ => I18n.T(Tx.depower_door),
         };
         balloon_alert(user, I18n.T(Tx.mode, I18n.T(op)));
         if (mode_switch_sound != null)

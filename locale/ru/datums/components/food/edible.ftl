@@ -1,7 +1,7 @@
-# BandaStation: code/datums/components/food/edible.dm
-it-is = Состав пищи: { $a1 }.
-# BandaStation: code/datums/components/food/edible.dm
-you-find-this-meal = Это выглядит, как { $a1 } пища.
+# machine draft
+it-is = Содержит { CASE($a1, "acc") }.
+# machine draft
+you-find-this-meal = По-вашему, это { WORD($a1) } пища.
 # BandaStation: code/datums/components/food/edible.dm
 you-find-this-meal-edible = Это пища выглядит съедобно.
 # BandaStation: code/datums/components/food/edible.dm
@@ -50,21 +50,21 @@ cannot-force-any-more-of-to-go = { CAPITALIZE(CASE($a1, "nom")) } больше �
 # BandaStation: code/datums/components/food/edible.dm
 you-cannot-force-any-more-of-to = Вы больше не можете протолкнуть { CASE($a1, "acc") } себе в горло!
 # machine draft
-s = { CAPITALIZE(CASE($a1, "nom")) } { $a2 } { CASE($a3, "acc") }.
+s = { CAPITALIZE(CASE($a1, "nom")) } { WORD($a2) } { CASE($a3, "acc") }.
 # machine draft
-you = Вы { $a1 } { CASE($a2, "acc") }.
+you = Вы { WORD($a1) } { CASE($a2, "acc") }.
 # machine draft
-unwillingly-s-a-bit-of = { CAPITALIZE(CASE($a1, "nom")) } нехотя { $a2 } немного { CASE($a3, "gen") }.
+unwillingly-s-a-bit-of = { CAPITALIZE(CASE($a1, "nom")) } нехотя { WORD($a2) } немного { CASE($a3, "gen") }.
 # machine draft
-you-unwillingly-a-bit-of = Вы нехотя { $a1 } немного { CASE($a2, "gen") }.
+you-unwillingly-a-bit-of = Вы нехотя { WORD($a1) } немного { CASE($a2, "gen") }.
 # machine draft
-hungrily-s = { CAPITALIZE(CASE($a1, "nom")) } жадно { $a2 } { CASE($a3, "acc") }.
+hungrily-s = { CAPITALIZE(CASE($a1, "nom")) } жадно { WORD($a2) } { CASE($a3, "acc") }.
 # machine draft
-you-hungrily = Вы жадно { $a1 } { CASE($a2, "acc") }.
+you-hungrily = Вы жадно { WORD($a1) } { CASE($a2, "acc") }.
 # machine draft
-hungrily-s-gobbling-it-down = { CAPITALIZE(CASE($a1, "nom")) } жадно { $a2 } { CASE($a3, "acc") }, заглатывая целиком!
+hungrily-s-gobbling-it-down = { CAPITALIZE(CASE($a1, "nom")) } жадно { WORD($a2) } { CASE($a3, "acc") }, заглатывая целиком!
 # machine draft
-you-hungrily-gobbling-it-down = Вы жадно { $a1 } { CASE($a2, "acc") }, заглатывая целиком!
+you-hungrily-gobbling-it-down = Вы жадно { WORD($a1) } { CASE($a2, "acc") }, заглатывая целиком!
 # BandaStation: code/datums/components/food/edible.dm
 doesnt-seem-to-have-a-mouth = { CAPITALIZE(CASE($a1, "nom")) }, кажется, не имеет рта!
 # machine draft
@@ -105,8 +105,8 @@ you-try-to-feed-but-it-fades = Вы пытаетесь накормить { CASE
 what-the-hell-was-that-thing = Что это, черт побери, было?!
 # BandaStation: code/datums/components/food/edible.dm
 that-didnt-taste-very-good = Эта пища была ужасна...
-# BandaStation: code/datums/components/food/edible.dm
-thats-meal = Это { $a1 } пища.
+# machine draft
+thats-meal = Это { WORD($a1) } пища.
 # BandaStation: code/datums/components/food/edible.dm
 there-is-nothing-left-of-oh-no = Ничего более не осталось от { CASE($a1, "gen") }, о нет!
 # machine draft

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_persistent_paintings;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,7 +97,7 @@ public partial class datum_painting : datum
         canvas.generated_icon = icon;
         canvas.icon_generated = TRUE;
         canvas.finalized = TRUE;
-        canvas.name = Dm.text("painting - []", title);
+        canvas.name = I18n.Kept(Tx.painting, I18n.Verbatim(Dm.text("[]", title)));
         ///this is a copy of something that is already in the database- it should not be able to be saved.
         canvas.no_save = TRUE;
         Waiting.NoSleep(canvas.update_icon());

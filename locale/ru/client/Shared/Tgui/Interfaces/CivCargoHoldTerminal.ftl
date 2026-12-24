@@ -55,7 +55,7 @@ to-begin-insert-your-id-into-the = Для начала вставьте ID в к
 # machine draft
 bounty-choice = Выбор награды
 # machine draft
-payout-cr = Выплата: { $a1 } кр
+payout-cr = Выплата: { $a1 } кр.
 # machine draft
 bount-served = Выполнено наград: { $a1 }{ $a3 }
 # machine draft
@@ -63,4 +63,4 @@ shipped = Отправлено: { $a1 } / { $a2 }.
 # machine draft
 youll-receive-a-cut-of-credits = Ваша доля составит { $a1 } кр.
 # machine draft
-reward-credits = Награда: { $a1 } кр
+reward-credits = Награда: { $a1 } кр.

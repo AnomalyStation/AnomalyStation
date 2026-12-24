@@ -452,6 +452,12 @@ public static class UiTokens
     /// <summary>The gap between the strip and the top of the hands' row (the active box) under it.</summary>
     public const float HintRise = 6f;
 
+    /// <summary>The height of the held item's name on a line of its own over the strip, for a name that does not fit in it.</summary>
+    public const float HintNameHeight = 24f;
+
+    /// <summary>The gap between that line and the strip.</summary>
+    public const float HintNameRise = 3f;
+
     /// <summary>The room at each end of the strip.</summary>
     public const float HintPad = 8f;
 

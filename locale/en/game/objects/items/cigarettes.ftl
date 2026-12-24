@@ -47,3 +47,5 @@ broken = broken { $a1 }
 this-one-is-lit = { $a1 } This one is lit.
 this-one-has-seen-better-days = { $a1 } This one has seen better days.
 this-one-is-broken = { $a1 } This one is broken.
+packed = { $a1 }-packed { $a2 }
+empty = empty { $a1 }

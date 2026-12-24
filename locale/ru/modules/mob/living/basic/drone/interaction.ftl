@@ -15,7 +15,7 @@ you-repair-yourself-using-s-remains = Вы восстанавливаете се
 # machine draft
 you-need-to-remain-still-to-cannibalize = Чтобы разобрать { CASE($a1, "acc") } на части, нужно стоять неподвижно!
 # machine draft
-you-cant-seem-to-find-the-without = Вы не можете найти { $a1 }! Без этого { CASE($a2, "nom") } не заработает.
+you-cant-seem-to-find-the-without = Вы не можете найти { CASE($a1, "acc") }! Без этого { CASE($a2, "nom") } { WORD($a3) }.
 # machine draft
 begins-to-reactivate = { CAPITALIZE(CASE($a1, "nom")) } начинает реактивировать { CASE($a2, "acc") }.
 # machine draft

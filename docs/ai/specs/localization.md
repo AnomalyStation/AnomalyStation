@@ -97,11 +97,13 @@ obj-item-crowbar--desc = Небольшой лом...
   { CASE($a1, "gen") }`).
 - `locale/en/misc/names.ftl` holds names that no key gives (a variable, data) but a language has forms for; the client finds
   them by their English text.
-- **The word files**: `misc/pronouns`, `misc/zones`, `misc/verbs`, `misc/jobs`, `misc/says`, `misc/channels` and `misc/phrases` hold the small words code
+- **The word files**: `misc/pronouns`, `misc/zones`, `misc/verbs`, `misc/jobs`, `misc/says`, `misc/channels`, `misc/phrases`, `misc/things` (a plant, a single piece of a stack) and `misc/tastes` hold the small words code
   passes into sentences (a pronoun, a body zone, an attack verb, a job's title and its superiors, a say verb, a radio channel, a phrase of the types' data such as how a wound happens). Their entries have forms and a gender as names have. A translation asks for
-  them with a function (3.5); they never translate a whole text, but for a job's title where a control or a label of the interface shows it.
+  them with a function (3.5); they never translate a whole text, but for a job's title, a plant and a piece of a stack where a control or a label of the interface shows it.
 - `misc/speech` holds whole lines that mobs without a player say and the emotes they do ("Woof!"), which the core finds by their English
   (`mob_line`) and never for a player's mob; `misc/messages` holds messages of the types' data that are sent whole, which the client finds by their English.
+- `misc/descriptions` holds texts of the types' data that windows, examine boxes and papers show whole, `misc/strings` the lines of tg's `strings/` folder that a player
+  reads whole, `misc/server` the server's own messages to players.
 - `misc/emote_messages` holds the emotes' texts ("laughs.", "points at { $a1 }."), whole texts that the core finds by their English in the
   types' data (`misc/emotes` holds the emotes' names).
 
@@ -190,7 +192,7 @@ the name changes. Snapshots and deltas are the same for every client.
 | `update` | Brings every language up to `en`: new keys listed as missing, a changed English text marks its translation `needs review` and keeps it, a removed key's translation is moved to an `obsolete` file, never deleted silently. |
 | `stats`, `check` | Coverage by human text, machine drafts and missing; broken entries (unknown arguments, HTML tags or `%TOKENS` that differ, mixed scripts, a term outside the glossary). `check` also runs in the test suite. |
 | `draft-export`, `draft-apply` | Lists for drafting and their return, marked as machine drafts. `--keys FILE` lists chosen keys with the Russian they have and their call sites; `--replace` puts an answer over a translation that is there. `--name` names the lists. |
-| `words` | Adds to `misc/verbs`, `misc/zones`, `misc/jobs`, `misc/says`, `misc/channels`, `misc/phrases` and `misc/emote_messages` the attack verbs (those of a touch and a push too), zone names, job titles, say verbs, radio channels, wounds' phrases and emote texts of the types' data that they lack, to `misc/speech` the lines and emotes of animals, robots and traders, to `misc/messages` the messages of the types' data that are sent whole (moods, quirks, mutations, brain traumas, reactions), and to `misc/labels` the values windows show that no entry has (programs, research nodes, circuit components and their ports, crate groups, accesses, design categories, wires, a vending machine's shelves and advertisements, the choices of a question): run after the types are generated anew. |
+| `words` | Adds to `misc/verbs`, `misc/zones`, `misc/jobs`, `misc/says`, `misc/channels`, `misc/phrases` and `misc/emote_messages` the attack verbs (those of a touch and a push too), zone names, job titles, say verbs, radio channels, wounds' phrases and emote texts of the types' data that they lack, to `misc/speech` the lines and emotes of animals, robots and traders, to `misc/messages` the messages of the types' data that are sent whole (moods, quirks, mutations, brain traumas, reactions), and to `misc/labels` the values windows show that no entry has (programs, research nodes, circuit components and their ports, crate groups, accesses, design categories, wires, a vending machine's shelves and advertisements, the choices of a question), to `misc/descriptions`, `misc/names`, `misc/things` and `misc/tastes` the other texts of the types' data, and to `misc/strings` and `misc/speech` the whole lines of `../tgstation/strings`: run after the types are generated anew. |
 | `pieces` | Lists the messages whose call passes a bare English word (`build/locale/pieces.txt`), for `draft-export --keys`. |
 | `import-banda` | BandaStation's text, by key. |
 
@@ -824,6 +826,119 @@ buttons. Corrected after it:
   "Server Time", "Time Dilation"), "It is made out of glass", "Please Confirm", "Third person free look" have no Russian or no
   key; the area names of the showroom map are the map's own text; the HUD's buttons (PULL, REST, RESIST) are pictures. The
   chat box's prompt is cut in English too, so that is the box and no matter of the language.
+
+**Done (2026-12-24): the texts of the types' data and of the `strings/` folder that had no entry.** What was seen and why:
+- **The "6,600 texts without an entry"** were a count of every literal; names and descriptions of types were never among them. "Description" is a var of its
+  own: of the 2,033, about 1,350 are what a player reads (reagents 850, bounties 123, experiments, plant genes, jobs, key bindings), the rest are admin verbs, map
+  templates and round events. The tool's `words` collects by the var's name now: `misc/descriptions` (3,857: also what slime extracts and implants do, the pages of skill
+  books, papers and consoles of ruins, medical records, disease stages, heretics' paths, weather), 431 more names (crates, skins, signs, surgeries), 150 phrases. A text
+  with a value put in, a `%NAME` or a `@pick` is left out. A paper's text is looked up whole (`Loc.TextOf`), so what a player wrote is never taken apart.
+- **Tastes** (1,119) and the **single names of stacks and plants** (473) are word files: 54 Russian values were bare and ask for a form now.
+- **Lists.** `english_list` is a text with a key, up to three things at a time, so the things in a list are translated, in the case that the sentence asks the
+  list for (`{ CASE($a1, "gen") }` of a list is each thing's genitive). Its English is the same.
+- **`strings/`**: `misc/strings` (1,107: tips, fishing tips, junk mail, employers' words, a heretic's whispers, valentines, reports, the drones' adventures), and in `misc/speech` the
+  wise cow's wisdoms, the lines of eigenstates and Bane's.
+- **Laws** are in `misc/speech`; the list of laws in the chat is a keyed line for each law, and the law windows find a law whole.
+- **A parrot's own words** are a list in code, not a var of the types: they are in `misc/speech` now. A line that somebody taught it stays, unless it reads the same as a
+  line of the game.
+- **The status panel**: its rows begin with labels that have entries now. A label that holds ": " itself ("Third person free look: face the aim ...: 0.5 s") was cut at
+  the first one. **A tooltip with a value** ("It is made out of glass") has a record as any other part: the walk over a line visits `data-content`. "credits" is a label.
+- **The server's own messages**: 29 in `misc/server`, and 25 of the client's words for a lost connection. The chat lines go by key.
+- **Action buttons**: the list under the buttons drew a name without asking for a translation. A name made with a value ("Toggle flashlight") has its record sent by the
+  button's id in `EntityNames`.
+
+Still open:
+- The 7,832 new keys have no Russian (`build/locale/rest-to-draft.txt`).
+- Why a connection was refused or closed, when the text has a value (a kick's reason and who kicked, a ban's text, the versions): `DisconnectInfo` holds plain text. It
+  needs an optional `TextRecord` beside the text, a change of the wire.
+- Texts put together from picked words: ion laws, hallucinated speech, memories, scars, a spy's mission with a `@pick`. Each needs its frames as keys and its words as a word
+  file. The photocopier's forms (843 lines), the trading cards (1,600 texts) and what exports are called in the cargo report have no entries.
+- Laws that a player's silicon states go through `say` with a player's key, so they stay as said. A plant's name that code puts in small letters is not found.
+- "Please Confirm" is the engine's own default title of a dialog; no dialog of the game was found that shows it.
+
+**Done (2026-12-24): the held item's name, why a connection ended, names joined piece by piece.**
+- **The held-item bar.** The name had only the room that the action labels left it in a strip as wide as the hands' row, and Russian labels fill the
+  row. A name that would be cut or left out stands on a line of its own above the strip now (`LiveHud.WithNameLine`), at full size and up to the row's
+  width, also where the strip itself has too many labels to be shown. A name that fits stays in the strip, so most English items look as before.
+- **Why a connection was refused or closed.** `DisconnectInfo` may end with a `TextRecord` (protocol.md section 129): who kicked and why, both ban
+  texts with their durations, the protocol versions, a name too long, the whitelist. What an admin typed is `Verbatim`. A message whose record does not fit in
+  the 1,000 bytes a transport has for it goes without the record.
+- **Names joined piece by piece** are `I18n.Kept` texts: a door assembly (its stage, plating and window are texts of their own), assemblies joined
+  together, a fantasy weapon's prefixes, suffixes and quality, a curse's suffix, slime extracts, a heretic's influences, tapes, stuck emags, an implant case with
+  its group, fulton beacons, His Grace, a carp's and a medbot's "Jr." and "PhD.", a pipe with what is in it, a shorted light replacer, letters, meat
+  as a material, a painting (its title as typed). `I18n.LeftOf` keeps the whole record of a name that only lost its `\improper`.
+- **Words of those names** (231 in `misc/phrases`, collected by `words`): what a door will be, the effects and colors of slime extracts, the affixes, the halves of
+  an influence's name, energy guns' modes, schools of magic, organs' places. A word that is a taste already ("orange", "blue", "metal", 16 of them) is not added
+  again, for a sentence finds a word by its English alone: a translation of a slime extract's name chooses those by the word itself.
+- **Plants in small letters**: `WORD` and `CASE` find "apple tree" by "Apple Tree" and give the translation a small letter.
+- The control wand's modes and the shower's shut-off programs are keyed texts.
+
+Still open:
+- The new keys have no Russian (`build/locale/small-to-draft.txt`).
+- Names that only windows show, where no record goes: a reagent named by code (a fruit wine, "Natural ..."), uplink discounts, diseases, generated supply packs.
+- A cleaning robot's job titles, the adjectives of junk mail and the slots of a missing organ in an autopsy are English values.
+- Descriptions that code joins (`desc += ...`), about 40.
+- The cargo console's report is put together from amounts, names and plurals and shown in a window, so it needs a record in the window's data, not only
+  entries.
+- The chat message that a banned player gets besides the reason (the round, where to appeal) has no key.
+
+**Done (2026-12-24): what a Russian run showed after the texts of the data, the server's messages and the held item's name.**
+The 7,566 texts of the two parts above have Russian drafts, and the 290 words of the last part. State: 14,030 human, 80,395
+machine drafts, 1,253 missing of 95,678 keys. Seen in the game (Russian clients, the showroom map): a blade's attack with its
+verb ("Вы режете обезьяну (198) в грудь с помощью клеймора!"), a blocked bite in the genitive ("блокирует укус обезьяны (83)"),
+a capital at a line's start, a parrot's own word ("Попугай восклицает: "Привет!""), what food tastes of ("Вы чувствуете сильный
+аромат пончика и нотку сладости."), the status panel's rows, an action button's name, the held item's name whole on its own line
+("Механический ящик для инструментов", "Аварийный спаскомплект") with nothing covered, the screen of a lost connection
+("Сервер выключается. Попробуйте снова, когда он вернётся.") and of a kick ("Вас выгнали с сервера."). Left by it:
+- The verbs of eating are English ("Вы gobble пончик.", "Это very good пища."): they are picked from lists in code and in the
+  types' data (`edible.cs`, `basic_eating.cs`, `eatverbs`) and have no word entries.
+- A holochip's name keeps its English amount ("1 credit голочип").
+- The small line under a kick shows the server's English ("Kicked by the server console: ..."), and the one under a shutdown says
+  its reason twice.
+- The status panel's first row reads "Loading"; the material tooltip ("It is made out of glass") is still among the texts
+  the client did not find, though the examine line itself is Russian.
+- An action button's name is cut under its button ("Перекл...", "Боевой..."); a holochip's action label is cut ("Объединить с...").
+- A piece of clothing's damage line has no agreement ("повреждено бирюзовый комбинезон"). The laws' window of a silicon was
+  empty in English too on this map.
+- Not seen: a reagent's or a quirk's description in its window, the hardhat's button, a kick by a real admin with a typed reason.
+
+**Done (2026-12-24): eating, money names, the lost connection's small line, loading texts, cut names.** What was found and done:
+- **Words picked from lists.** 91 sentences took a word picked from a list or a table and showed it bare in Russian. `words` collects the
+  verbs of eating and drinking (28, each also with the "s" of the third person, which the code passes as a word of its own now: "bites"), a
+  food's quality, a robot customer's serving, a coin's sides, a first-aid analyzer's encouragements, why prices rise and what a drone lacks
+  (55 phrases); the names of food types (22) are written by hand, in small letters. The list of a food's types is put in small letters thing by thing, so its words are found.
+  Left bare: 74, of which many are names of people; the rest are colors of pipes, layers of cables and ducts, sorting destinations, a boxer's blows, crimes, phobias, a slot machine's name.
+- **Names with an amount**: a holochip (two places) and a bounty cube are the only ones; the amount was a number already, so only the
+  Russian changed ("голочип на 5 кредитов"). 80 more Russian sentences show "credits" or "cr" as the English word ("164cr."): listed for drafting.
+- **The small line**: the kick's Russian had been drafted after the run that showed English. The line is put together once in the language, leaves out the server's
+  words where they repeat the reason, and is not looked up again, so a typed reason that is also a name of the game ("pocket crowbar") stays
+  as typed. A connection that timed out has a key too. In English the line is as before, repeats included.
+- **Texts of the client**: the loading screen, "Connecting to ...", the lobby's sign (its lines are translated one by one), "Loading" of the status panel, the tabs of verbs, "Chat log saved".
+- **"It is made out of glass" was no fault**: the tooltip is translated; the misses came from old lines in the chat's saved history (`user://chat.json`), which every client shows again.
+- **Action names** in another language than English have two lines under the button and in it, then a smaller font (down to 60%), then the cut. "Объединить с..." was no cut
+  either but the whole Russian text; it is "Объединить" now.
+- **Damaged clothing**: "повреждённый", "облезлый", "потрёпанный", "изорванный" have genders and cases; the sentence is "Ваша одежда (...) рвётся на груди!".
+
+State: 14,023 human, 80,409 machine drafts, 1,372 missing of 95,804 keys. Still open: the 119 new entries and the 80 sentences about money
+(`build/locale/run9-to-draft.txt`); not seen in the game yet. 34 mood events with a value are `I18n.T`, not `I18n.Kept` (two of food are
+corrected), so their record may be gone when the mood is read later.
+
+**Done (2026-12-24): what a Russian run showed after the words picked from lists.** The 199 texts of the part above have
+Russian (119 new, 80 sentences written again so that money is "N кредитов" and "кр."). State: 13,997 human, 80,554 machine
+drafts, 1,253 missing of 95,804 keys; the quick suite shows the four known failures only. Seen in the game (Russian clients,
+the showroom map): eating and drinking with Russian verbs and quality ("Вы делаете глоток из космической колы.", "Это очень
+хорошая пища.", "Содержит фастфуд, злаки, молочные продукты, жареное, сахар и завтрак."), a holochip's name on hover, in the
+hand and on examine ("голочип на 164 кредита") with its labels whole, the actions list with names on two lines or smaller and
+none cut, the status panel ("Загрузка", "ID раунда", "Время сервера/NST"), burnt clothing with an adjective that agrees
+("Ваша одежда (повреждённый комбинезон ботаника) прогорает на груди!"), money ("Заряжено: 164 кр.", "баланс: 275
+кредитов."), a kick ("Отключено сервером: вас выгнали (кем: консоль сервера, причина: too loud).") and a shutdown, each
+saying its reason once. Left by it:
+- A decorated donut's name keeps its English word ("sprinkled пончик") and has no case ("от sprinkled пончик"): the name is
+  joined in code from an adjective and the name.
+- The second taste of two is in the wrong case ("аромат говяжьей котлеты и вкус булочку").
+- "AVG" in the time dilation row; the vending window's "275 кр" has no dot where the chat's "кр." has one.
+- The lobby's buttons (JOIN GAME, OBSERVE) and the big title of the area are pictures or the map's own text.
+- Not seen: the Админ and OOC tabs, torn (not burnt) clothing, a paycheck's line.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

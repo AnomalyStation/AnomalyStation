@@ -9,6 +9,7 @@ using Anomaly.Net;
 using Anomaly.Protocol;
 using Anomaly.Server.Admin;
 using Anomaly.Server.Replication;
+using Tx = Anomaly.Core.Tg.Texts.misc_server;
 
 namespace Anomaly.Server;
 
@@ -29,12 +30,12 @@ public sealed partial class ServerHost
         _requestsThisPoll++;
         if (_quitQueued || _stopRequested || Finished)
         {
-            Reject(request, DisconnectReason.ServerShutdown, "The server is shutting down.");
+            Reject(request, DisconnectReason.ServerShutdown, Tx.the_server_is_shutting_down.Text);
             return;
         }
         if (_requestsThisPoll > Limits.MaxPendingConnectionRequests)
         {
-            Reject(request, DisconnectReason.ServerFull, "Too many connection requests; try again.");
+            Reject(request, DisconnectReason.ServerFull, Tx.too_many_connection_requests_try_again.Text);
             return;
         }
         ReadOnlySpan<byte> data = request.Data;
@@ -48,10 +49,12 @@ public sealed partial class ServerHost
             Reject(request, DisconnectReason.BadHello, "The connection request holds no valid Hello (" + error + ").");
             return;
         }
+        // Why, with the text's key for a client that shows another language.
+        void Refuse(DisconnectReason reason, string text) => Reject(request, reason, text, hello.Localized);
         if (hello.Protocol != ProtocolVersion.Current)
         {
-            Reject(request, DisconnectReason.WrongVersion,
-                string.Create(CultureInfo.InvariantCulture, $"The server speaks protocol {ProtocolVersion.Current}, the client {hello.Protocol}."));
+            // a Hello of another version tells nothing but its number, and every client since 125 reads the key
+            Reject(request, DisconnectReason.WrongVersion, I18n.Kept(Tx.the_server_speaks_protocol_the_client, (int)ProtocolVersion.Current, (int)hello.Protocol), hello.Protocol >= 125);
             return;
         }
         // D335: a server that holds the hub's key takes players through the launcher, and the login token names the player. A
@@ -60,29 +63,29 @@ public sealed partial class ServerHost
         string login = LoginName(hello.LoginToken, out long loginExpires, out string account, out string accountJoined);
         if (_hubKey != null && login == null && hello.ReconnectToken.IsNone)
         {
-            Reject(request, DisconnectReason.LoginRequired, hello.LoginToken == null
-                ? "This server takes players through the launcher."
-                : "The login is not valid here or has expired; join through the launcher again.");
+            Refuse(DisconnectReason.LoginRequired, hello.LoginToken == null
+                ? Tx.this_server_takes_players_through_the_la.Text
+                : Tx.the_login_is_not_valid_here_or_has.Text);
             return;
         }
         string name = login ?? hello.Name;
         if (!ValidateName(name, out string why))
         {
-            Reject(request, DisconnectReason.InvalidName, why);
+            Refuse(DisconnectReason.InvalidName, why);
             return;
         }
         if (!JoinsOpen)
         {
-            Reject(request, DisconnectReason.NotReady, "The world is still starting; try again in a moment.");
+            Refuse(DisconnectReason.NotReady, Tx.the_world_is_still_starting_try_again_in.Text);
             return;
         }
 
         string ckey = Dm.ckey(name);
         // tg's world/IsBanned, a server ban of the key or the address; the sticky bans are matched once the connection is accepted
         string address = AddressOf(request.RemoteEndPoint);
-        if (BanRefusal(ckey, address) is string banned)
+        if (BanText(hello.Localized, BanRefusal, ckey, address) is string banned)
         {
-            Reject(request, DisconnectReason.Banned, banned);
+            Refuse(DisconnectReason.Banned, banned);
             return;
         }
         Session live = LiveSession(ckey);
@@ -92,12 +95,12 @@ public sealed partial class ServerHost
         // D447: with the hub, a key belongs to the launcher account that first joined with it, and an account holds one key
         if (login != null && seen?.AccountId != null && seen.AccountId != account)
         {
-            Reject(request, DisconnectReason.NameInUse, "That name is held by another account on this server.");
+            Refuse(DisconnectReason.NameInUse, Tx.that_name_is_held_by_another_account_on.Text);
             return;
         }
         if (login != null && _db?.AccountCkey(account) is string held && held != ckey)
         {
-            Reject(request, DisconnectReason.NameInUse, "Your account plays on this server under another name.");
+            Refuse(DisconnectReason.NameInUse, Tx.your_account_plays_on_this_server_under.Text);
             return;
         }
         if (player == null && seen != null)
@@ -111,12 +114,12 @@ public sealed partial class ServerHost
         {
             if (login == null && !hello.ReconnectToken.IsNone)
             {
-                Reject(request, DisconnectReason.BadToken, "This server has no session of that name to take back.");
+                Refuse(DisconnectReason.BadToken, Tx.this_server_has_no_session_of_that_name.Text);
                 return;
             }
             if (LiveSessionCount() >= _config.MaxPlayers)
             {
-                Reject(request, DisconnectReason.ServerFull, "The server is full.");
+                Refuse(DisconnectReason.ServerFull, Tx.the_server_is_full.Text);
                 return;
             }
             player = created = new PlayerRecord(key, _newToken());
@@ -131,22 +134,22 @@ public sealed partial class ServerHost
             bool host = login == null && !_config.NoLocalhostTrust && IPAddress.TryParse(address, out IPAddress ip) && IPAddress.IsLoopback(ip);
             if (login == null && hello.ReconnectToken.IsNone && !host)
             {
-                Reject(request, DisconnectReason.NameInUse, "That name is taken on this server.");
+                Refuse(DisconnectReason.NameInUse, Tx.that_name_is_taken_on_this_server.Text);
                 return;
             }
             if (login == null && hello.ReconnectToken != player.Token && !host)
             {
-                Reject(request, DisconnectReason.BadToken, "The reconnect token does not match that name.");
+                Refuse(DisconnectReason.BadToken, Tx.the_reconnect_token_does_not_match_that.Text);
                 return;
             }
             if (login == null && _hubKey != null && !player.LoggedIn)
             {
-                Reject(request, DisconnectReason.LoginRequired, "This server takes players through the launcher.");
+                Refuse(DisconnectReason.LoginRequired, Tx.this_server_takes_players_through_the_la.Text);
                 return;
             }
             if (live == null && LiveSessionCount() >= _config.MaxPlayers)
             {
-                Reject(request, DisconnectReason.ServerFull, "The server is full.");
+                Refuse(DisconnectReason.ServerFull, Tx.the_server_is_full.Text);
                 return;
             }
             key = player.Key; // the player's first spelling of the name: the mob's key
@@ -155,18 +158,18 @@ public sealed partial class ServerHost
         IConnection connection = request.Accept();
         // The sticky bans match and record only now: the key has passed its checks and the address is the one that answered the handshake,
         // so a forged Hello cannot make a ban catch a key or an address, or count toward its rogue limit.
-        if (StickyBanRefusal(ckey, address) is string sticky)
+        if (BanText(hello.Localized, StickyBanRefusal, ckey, address) is string sticky)
         {
             if (created != null)
                 _players.Remove(ckey);
             _rejectedRequests++;
             if (_rejectLinesThisWindow++ < 10)
                 _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"refused a connection at tick {World.Tick}: {DisconnectReason.Banned} (sticky ban)"));
-            connection.Disconnect(_codec.Encode(new DisconnectInfo(DisconnectReason.Banned, Truncate(sticky, Limits.MaxDisconnectTextBytes))));
+            connection.Disconnect(DisconnectData(DisconnectReason.Banned, sticky, hello.Localized));
             return;
         }
         if (live != null)
-            CloseSession(live, DisconnectReason.Replaced, "A newer connection took this session over.");
+            CloseSession(live, DisconnectReason.Replaced, Tx.a_newer_connection_took_this_session_ove.Text);
         if (login != null)
         {
             player.LoggedIn = true;
@@ -197,12 +200,38 @@ public sealed partial class ServerHost
         _byOrdinal[session.Ordinal] = session;
     }
 
-    private void Reject(IConnectionRequest request, DisconnectReason reason, string text)
+    private void Reject(IConnectionRequest request, DisconnectReason reason, string text, bool localized = false)
     {
         _rejectedRequests++;
         if (_rejectLinesThisWindow++ < 10)
             _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"refused a connection at tick {World.Tick}: {reason} ({text})"));
-        request.Reject(_codec.Encode(new DisconnectInfo(reason, Truncate(text, Limits.MaxDisconnectTextBytes))));
+        request.Reject(DisconnectData(reason, text, localized));
+    }
+
+    // The message that ends a connection. For a client that shows another language it holds the text's key too, as long as both fit in the one
+    // packet a transport has for it.
+    private byte[] DisconnectData(DisconnectReason reason, string text, bool localized)
+    {
+        // a longer message is sent as no reason at all, so the text leaves room for the id, the reason and its own length
+        var info = new DisconnectInfo(reason, Truncate(text, Channels.MaxDisconnectBytes - 8));
+        if (localized && I18n.OfString(text) is { } made && NameRecord(made) is { } record)
+        {
+            byte[] keyed = _codec.Encode(info with { Record = record });
+            if (keyed.Length <= Channels.MaxDisconnectBytes)
+                return keyed;
+        }
+        return _codec.Encode(info);
+    }
+
+    // The text of a ban that refuses a connection, or null. No client is connected under it yet, so the values in the text (how long the ban
+    // lasts, what an admin typed) are remembered for the time it is made.
+    private string BanText(bool localized, Func<string, string, string> refusal, string ckey, string address)
+    {
+        if (localized)
+            I18n.SetRecording(World, true);
+        string text = refusal(ckey, address);
+        RefreshTextRecording();
+        return text;
     }
 
     /// <summary>
@@ -215,18 +244,18 @@ public sealed partial class ServerHost
     public static bool ValidateName(string name, out string why)
     {
         why = null;
-        if (string.IsNullOrEmpty(name)) { why = "The name is empty."; return false; }
+        if (string.IsNullOrEmpty(name)) { why = Tx.the_name_is_empty.Text; return false; }
         if (!NameRules.IsValid(name))
         {
             int runes = 0;
             foreach (Rune _ in name.EnumerateRunes()) runes++;
             why = runes > Limits.MaxNameChars
-                ? string.Create(CultureInfo.InvariantCulture, $"The name is longer than {Limits.MaxNameChars} characters.")
-                : "The name has control characters or is not valid text.";
+                ? I18n.Kept(Tx.the_name_is_longer_than_characters, Limits.MaxNameChars)
+                : Tx.the_name_has_control_characters_or_is_no.Text;
             return false;
         }
-        if (char.IsWhiteSpace(name[0]) || char.IsWhiteSpace(name[^1])) { why = "The name starts or ends with a space."; return false; }
-        if (string.IsNullOrEmpty(Dm.ckey(name))) { why = "The name needs at least one letter or digit."; return false; }
+        if (char.IsWhiteSpace(name[0]) || char.IsWhiteSpace(name[^1])) { why = Tx.the_name_starts_or_ends_with_a_space.Text; return false; }
+        if (string.IsNullOrEmpty(Dm.ckey(name))) { why = Tx.the_name_needs_at_least_one_letter_or.Text; return false; }
         return true;
     }
 
@@ -723,7 +752,7 @@ public sealed partial class ServerHost
         while (s.FloodTicks.Count > 0 && tick - s.FloodTicks.Peek() >= Limits.StrikeWindowTicks)
             s.FloodTicks.Dequeue();
         if (s.FloodTicks.Count >= FloodDropLimit)
-            CloseSession(s, DisconnectReason.Flooding, "Too many commands: the rate limit was exceeded.");
+            CloseSession(s, DisconnectReason.Flooding, Tx.too_many_commands_the_rate_limit_was_exc.Text);
     }
 
     // ---- disconnects ----
@@ -766,7 +795,7 @@ public sealed partial class ServerHost
             s.CloseText = text;
         }
         if (s.Connection != null && s.Connection.IsConnected)
-            s.Connection.Disconnect(_codec.Encode(new DisconnectInfo(s.CloseReason, Truncate(s.CloseText, Limits.MaxDisconnectTextBytes))));
+            s.Connection.Disconnect(DisconnectData(s.CloseReason, s.CloseText, s.Localized));
     }
 
     // The session's connection is gone: a Join not applied yet is dropped; a session in the world gets its Leave.
@@ -797,12 +826,12 @@ public sealed partial class ServerHost
             if (_replay) continue; // a replay's commands come only from the log, which holds the Leave the live run queued here
             if (s.State is SessionState.Joining or SessionState.LoggingIn or SessionState.Joined)
                 CloseSession(s, s.CloseReason == DisconnectReason.None ? DisconnectReason.ClientDeleted : s.CloseReason,
-                    s.CloseText ?? "The world ended the connection.");
+                    s.CloseText ?? Tx.the_world_ended_the_connection.Text);
         }
     }
 
     /// <summary>The waiting screen's line while a reconnected client joins again (BYOND's reconnect).</summary>
-    public const string ReconnectText = "Reconnecting...";
+    public static string ReconnectText => Tx.reconnecting.Text;
 
     // DEVIATION(DV1366): BYOND's .reconnect, asked from inside the world during the tick (tg's approved interview). BYOND's client drops
     // the connection and connects again; here the connection stays, as across a round restart (D306): the session leaves the world

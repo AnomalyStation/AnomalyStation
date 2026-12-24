@@ -109,6 +109,7 @@ public class LocaleHtmlTests
     [InlineData("<div><legend>crowbar</legend>This is <b>bold</b> text.<br>crowbar</div>", "<div><legend>лом</legend>Это <b>жирный</b> текст.<br>лом</div>")]
     [InlineData("<p><b>crowbar</b>\n\n&bull; This is <b>bold</b> text.\n&bull; crowbar</p>", "<p><b>лом</b>\n\n&bull; Это <b>жирный</b> текст.\n&bull; лом</p>")]
     [InlineData("<div>crowbar<br>Holds:<br>Nothing.<br>crowbar</div>", "<div>лом<br>Внутри:<br>Ничего.<br>лом</div>")]
+    [InlineData("<span data-content=\"can&#39;t reach!\" class=\"tooltip\">crowbar</span>", "<span data-content=\"не дотянуться!\" class=\"tooltip\">лом</span>")]
     [InlineData("<br>\n<br", "<br>\n<br")]
     [InlineData("a < b", "a < b")]
     [InlineData("", "")]
@@ -245,6 +246,14 @@ public class KeptNameTests
             Assert.Equal(("screwdriver", "screwdriver"), (own, players));
             Assert.Same(Anomaly.Core.Tg.Texts.types_obj_item.obj_item_screwdriver, Anomaly.Core.DmShim.I18n.OfString(own).Key);
             Assert.Null(Anomaly.Core.DmShim.I18n.OfString(players));
+
+            // a heretic's influence: the name as the joined text was, and its record stays when only \improper's mark is taken off
+            var pair = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_influences.text;
+            string influence = Anomaly.Core.DmShim.I18n.Kept(pair, "aggressive", "cold");
+            Assert.Equal(Anomaly.Core.DmShim.Dm.text("\\improper") + "aggressive" + " " + "cold", influence);
+            string bare = Anomaly.Core.DmShim.I18n.LeftOf(influence, Anomaly.Core.Tg.GlobalProcs.format_text(influence) as string);
+            Assert.Equal(Anomaly.Core.Tg.GlobalProcs.format_text(influence), bare);
+            Assert.Same(pair, Anomaly.Core.DmShim.I18n.OfString(bare).Key);
         }
     }
 

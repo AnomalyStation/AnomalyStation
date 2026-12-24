@@ -9,3 +9,4 @@ you-pull-your-hand-away-from-the = You pull your hand away from the hole as the 
 psychic-endrils-lash-out-from-batting-in = Psychic endrils lash out from { $a1 }, batting ineffectively at { $a2 }'s head.
 psychic-tendrils-lash-out-from-psychical = Psychic tendrils lash out from { $a1 }, psychically grabbing onto { $a2 }'s psychically sensitive mind and tearing { $a3 } head off!
 your-mind-burns-as-you-stare-at = Your mind burns as you stare at the tear!
+text = \improper{ $a1 } { $a2 }

@@ -138,7 +138,7 @@ public partial class obj_item_fish_baby_carp : obj_item_fish
             return;
         // carp grow big and strong inside the nutritious innards of the human
         mob_living_basic_carp_mega babby = Dm.@new<mob_living_basic_carp_mega>(get_turf(user));
-        babby.name = user.name + " Jr.";
+        babby.name = I18n.Kept(Tx.jr, user.name);
 
         obj_item_bodypart chest = user.get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart;
         if (chest != null)

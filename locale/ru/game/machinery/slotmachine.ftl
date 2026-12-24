@@ -50,14 +50,18 @@ already-spinning = машина уже крутится!
 insufficient-balance = недостаточно кредитов!
 # machine draft
 big-loser-prepare-for-your-special-prize = Большой неудачник! Приготовьтесь к особому призу!
-# BandaStation: code/game/machinery/slotmachine.dm
-jackpot-you-win = ДЖЕКПОТ! Вы выиграли { $a1 } { $a2 }!
+# machine draft
+jackpot-you-win = ДЖЕКПОТ! Вы выиграли { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }!
 # BandaStation: code/game/machinery/slotmachine.dm
 congratulations-to-for-winning-the-jackp = Поздравляем { $a1 } с крупным выигрышем в { $a2 }!
-# BandaStation: code/game/machinery/slotmachine.dm
-big-winner-you-win-a-thousand = Большой выигрыш! Вы выиграли 1000{ $a1 }!
-# BandaStation: code/game/machinery/slotmachine.dm
-winner-you-win-four-hundred = Выигрыш! Вы выиграли 400{ $a1 }!
+# machine draft
+big-winner-you-win-a-thousand = Большой выигрыш! Вы выиграли 1000 кредитов!
+# machine draft
+winner-you-win-four-hundred = Выигрыш! Вы выиграли 400 кредитов!
 # BandaStation: code/game/machinery/slotmachine.dm
 won-3-free-games = получено 3 фриспина!
 # BandaStation: code/game/machinery/slotmachine.dm

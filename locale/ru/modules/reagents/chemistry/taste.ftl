@@ -1,8 +1,8 @@
 # BandaStation: code/modules/reagents/chemistry/taste.dm
-the-strong-flavor-of = сильный аромат { $a1 }
+the-strong-flavor-of = сильный аромат { CASE($a1, "gen") }
 # machine draft
-text = { $a1 }{ $a2 }
+text = вкус { CASE($a2, "gen") }
 # BandaStation: code/modules/reagents/chemistry/taste.dm
 some = вкус{" "}
 # BandaStation: code/modules/reagents/chemistry/taste.dm
-a-hint-of = нотку { $a1 }
+a-hint-of = нотку { CASE($a1, "gen") }

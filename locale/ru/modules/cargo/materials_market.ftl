@@ -41,10 +41,10 @@ locked-in = заперт внутри
 # machine draft
 sell-it = Продать
 # machine draft
-is-worth-from-selling-sheets-of = { CAPITALIZE(CASE($a1, "nom")) } стоит { $a2 } { $a3 } за продажу { $a4 } { $a4 ->
-        [one] лист
-       *[few] листа
-        [many] листов
+is-worth-from-selling-sheets-of = { CAPITALIZE(CASE($a1, "nom")) } стоит { $a2 } кр. за продажу { $a4 } { $a4 ->
+        [one] листа
+        [few] листов
+       *[many] листов
     } { CASE($a5, "gen") }.
 # machine draft
 is-starting-to-become-liquid = { CAPITALIZE(CASE($a1, "nom")) } начинает превращаться в жидкость!
@@ -56,4 +56,4 @@ becomes-liquid = { CAPITALIZE(CASE($a1, "nom")) } становится жидк�
         [plural] и
     }!
 # machine draft
-you-have-created-a-stock-block-worth = Вы создали биржевой блок стоимостью { $a1 } { $a2 }! Продайте его, пока он не стал ликвидным!
+you-have-created-a-stock-block-worth = Вы создали биржевой блок стоимостью { $a1 } кр.! Продайте его, пока он не стал ликвидным!

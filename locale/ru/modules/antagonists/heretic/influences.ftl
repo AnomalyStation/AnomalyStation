@@ -25,3 +25,11 @@ psychic-tendrils-lash-out-from-psychical = Псионические щупаль
     } голову!
 # BandaStation: code/modules/antagonists/heretic/influences.dm
 your-mind-burns-as-you-stare-at = Ваш разум горит, когда вы смотрите на разрыв!
+# machine draft
+text = { WORD($a1) } { WORD($a2) }
+    .gen = { CASE($a1, "gen") } { CASE($a2, "gen") }
+    .dat = { CASE($a1, "dat") } { CASE($a2, "dat") }
+    .acc = { CASE($a1, "acc") } { CASE($a2, "acc") }
+    .ins = { CASE($a1, "ins") } { CASE($a2, "ins") }
+    .pre = { CASE($a1, "pre") } { CASE($a2, "pre") }
+    .gender = { GENDER($a2) }

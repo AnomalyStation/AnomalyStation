@@ -53,12 +53,12 @@ battery = батарея ({ $a1 })
 # machine draft
 a-rechargeable-plant-based-power-cell-th = Перезаряжаемый растительный элемент питания. Ёмкость этого - { $a1 }, и глотать его не стоит.
 # machine draft
-text = { CASE($a1, "nom") } ({ $a2 })
-    .gen = { CASE($a1, "gen") } ({ $a2 })
-    .dat = { CASE($a1, "dat") } ({ $a2 })
-    .acc = { CASE($a1, "acc") } ({ $a2 })
-    .ins = { CASE($a1, "ins") } ({ $a2 })
-    .pre = { CASE($a1, "pre") } ({ $a2 })
+text = { CASE($a1, "nom") } ({ CASE($a2, "nom") })
+    .gen = { CASE($a1, "gen") } ({ CASE($a2, "nom") })
+    .dat = { CASE($a1, "dat") } ({ CASE($a2, "nom") })
+    .acc = { CASE($a1, "acc") } ({ CASE($a2, "nom") })
+    .ins = { CASE($a1, "ins") } ({ CASE($a2, "nom") })
+    .pre = { CASE($a1, "pre") } ({ CASE($a2, "nom") })
     .gender = { GENDER($a1) }
 # machine draft
 make-battery = Сделать батарею из { CASE($a1, "gen") }

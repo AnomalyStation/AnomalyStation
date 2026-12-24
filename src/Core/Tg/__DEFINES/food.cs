@@ -36,6 +36,15 @@ public static partial class GlobalProcs
         "STONE",
         "EGG"
     );
+
+    /// <summary>LOWER_TEXT(english_list(<paramref name="types"/>)) of names of <see cref="FOOD_FLAGS"/>, each put in small letters by itself: the list as one changed text would have no words to translate.</summary>
+    public static object food_type_names(DmList types)
+    {
+        DmList names = Dm.list();
+        foreach (object type in Dm.each(types))
+            Dm.append(ref names, LOWER_TEXT(type));
+        return english_list(names);
+    }
 }
 
 // tg: code/__DEFINES/food.dm:127 (interleaved types, rules 1.9)

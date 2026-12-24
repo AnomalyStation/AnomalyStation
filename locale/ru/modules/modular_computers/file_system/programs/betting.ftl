@@ -13,20 +13,20 @@ refund-gamble-cancelled = Возврат: ставка на { CASE($a1, "acc") }
 # machine draft
 won-gamble = Выигрыш: { $a1 }
 # machine draft
-you-won-from-having-a-correct-guess = Вы выиграли { $a1 }{ $a2 } за правильную догадку насчёт { CASE($a3, "gen") }!
+you-won-from-having-a-correct-guess = Вы выиграли { $a1 } кр. за правильную догадку насчёт { CASE($a3, "gen") }!
 # machine draft
 refunded-changed-bet-for = Возврат: ставка на { CASE($a1, "acc") } изменена.
 # machine draft
 gambling-on = Азартная игра на { CASE($a1, "acc") }.
 # machine draft
-additional-deducted-for-your-bet-on = Дополнительно списано { $a1 }{ $a2 } за вашу ставку на { CASE($a3, "acc") }.
+additional-deducted-for-your-bet-on = Дополнительно списано { $a1 } кр. за вашу ставку на { CASE($a3, "acc") }.
 # machine draft
-refunded-for-taking-money-out-of-your = Возвращено { $a1 }{ $a2 } за изъятие денег из вашей ставки на { CASE($a3, "acc") }.
+refunded-for-taking-money-out-of-your = Возвращено { $a1 } кр. за изъятие денег из вашей ставки на { CASE($a3, "acc") }.
 # machine draft
 refund-from-gambling-on = Возврат за ставку на { CASE($a1, "acc") }.
 # machine draft
 gambling-on-2 = Азартная игра на { CASE($a1, "acc") }
 # machine draft
-deducted-for-your-bet-on = Списано { $a1 }{ $a2 } за вашу ставку на { CASE($a3, "acc") }.
+deducted-for-your-bet-on = Списано { $a1 } кр. за вашу ставку на { CASE($a3, "acc") }.
 # machine draft
-refunded-for-cancelling-your-bet-on = Возвращено { $a1 }{ $a2 } за отмену вашей ставки на { CASE($a3, "acc") }.
+refunded-for-cancelling-your-bet-on = Возвращено { $a1 } кр. за отмену вашей ставки на { CASE($a3, "acc") }.

@@ -24,9 +24,9 @@ public partial class datum_controller_global_vars : datum_controller
     public virtual void InitGlobalshower_mode_descriptions()
     {
         shower_mode_descriptions = Dm.list(
-            Dm.kv(Dm.text("[]", obj_machinery_shower.SHOWER_MODE_UNTIL_EMPTY), "run until empty"),
-            Dm.kv(Dm.text("[]", obj_machinery_shower.SHOWER_MODE_TIMED), "run for 15 seconds or until empty"),
-            Dm.kv(Dm.text("[]", obj_machinery_shower.SHOWER_MODE_FOREVER), "keep running forever and auto turn back on"));
+            Dm.kv(Dm.text("[]", obj_machinery_shower.SHOWER_MODE_UNTIL_EMPTY), I18n.T(Tx.run_until_empty)),
+            Dm.kv(Dm.text("[]", obj_machinery_shower.SHOWER_MODE_TIMED), I18n.T(Tx.run_for_15_seconds_or_until_empty)),
+            Dm.kv(Dm.text("[]", obj_machinery_shower.SHOWER_MODE_FOREVER), I18n.T(Tx.keep_running_forever_and_auto_turn_back)));
         Dm.append(ref gvars_datum_init_order, "shower_mode_descriptions");
     }
 }

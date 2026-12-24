@@ -48,7 +48,11 @@ in-the-eyes-of-your-wealth-is = В глазах { CASE($a1, "gen") } ваше б
 # machine draft
 you-need-a-way-to-pay-for = Вам нужен способ оплатить лечение!
 # machine draft
-healing-from-costs-for-30-health = Лечение от { CASE($a1, "gen") } стоит { $a2 } { $a3 } за 30 здоровья!
+healing-from-costs-for-30-health = Лечение от { CASE($a1, "gen") } стоит { $a2 } { $a2 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } за 30 здоровья!
 # machine draft
 barters-a-heal-for-from = { CAPITALIZE(CASE($a1, "nom")) } выменивает лечение за { CASE($a2, "acc") } у { CASE($a3, "gen") }!
 # machine draft

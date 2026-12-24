@@ -14,3 +14,13 @@ only-airlocks = только шлюзы!
 shock-pulse-resetting = импульс шока сбрасывается!
 # machine draft
 already-electrified = уже под напряжением!
+# machine draft
+open-door = Открыть дверь
+# machine draft
+toggle-bolts = Переключить болты
+# machine draft
+toggle-emergency-access = Переключить аварийный доступ
+# machine draft
+shock-door = Пустить ток на дверь
+# machine draft
+depower-door = Обесточить дверь

@@ -114,7 +114,11 @@ citation-crime = Причина штрафа
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 citation-fine = Размер штрафа
 # machine draft
-you-have-been-fined-for-fines-may = Вас оштрафовали на { $a1 } { $a2 } за '{ $a3 }'. Штрафы можно оплатить в службе безопасности.
+you-have-been-fined-for-fines-may = Вас оштрафовали на { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } за '{ $a3 }'. Штрафы можно оплатить в службе безопасности.
 # BandaStation: code/modules/mob/living/carbon/human/human.dm
 crime-name = Название преступления
 # BandaStation: code/modules/mob/living/carbon/human/human.dm

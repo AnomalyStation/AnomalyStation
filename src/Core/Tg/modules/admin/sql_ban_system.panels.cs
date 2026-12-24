@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_sql_ban_system_panels;
 
 namespace Anomaly.Core.Tg;
 
@@ -882,7 +883,7 @@ public partial class datum_admins
         client player_client = Dm.truthy(banned_player_ckey) ? GLOB.directory[banned_player_ckey] as client : null;
 
         object appeal_url = config.Get(typeof(datum_config_entry_string_banappeals)) ?? "No ban appeal url set!";
-        string kick_text = Dm.text("You have been banned by [] from the server.", usr?.client?.key);
+        string kick_text = I18n.Kept(Tx.you_have_been_banned_by_from_the, I18n.Verbatim(usr?.client?.key));
 
         bool is_admin = false;
         if (player_client != null)

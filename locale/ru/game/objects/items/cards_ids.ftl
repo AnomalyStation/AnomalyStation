@@ -38,8 +38,12 @@ you-need-to-be-standing-on-or = Для этого нужно стоять на �
 must-be-between-3-42-characters = Должно быть от 3 до 42 символов.
 # BandaStation: code/game/objects/items/cards_ids.dm
 your-id-smartly-rejects-the-strange-shar = Ваша ID-карта ловко отклоняет странный осколок стекла. Кто бы мог подумать, что на самом деле он не представляет ценности!
-# BandaStation: code/game/objects/items/cards_ids.dm
-you-stuff-the-contents-into-the-card = Вы вставляете содержимое на карту! Они исчезают в клубах блюспейс-дыма, пополняя счёт на { $a1 }{ $a2 }. к привязанному аккаунту.
+# machine draft
+you-stuff-the-contents-into-the-card = Вы вставляете содержимое на карту! Оно исчезает в клубах блюспейс-дыма, пополняя привязанный счёт на { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 doesnt-have-a-linked-account-to-deposit = У { CASE($a1, "acc") } нет привязанного аккаунта, на который можно было бы внести { CASE($a2, "acc") }!
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -47,11 +51,23 @@ doesnt-seem-to-be-worth-anything = { CASE($a1, "acc") } кажется, ниче
 # BandaStation: code/game/objects/items/cards_ids.dm
 system-deposit = Система: Пополнение
 # machine draft
-you-stuff-into-it-disappears-in-a = Вы засовываете { CASE($a1, "acc") } в { CASE($a2, "acc") }. Оно исчезает в небольшом облачке блюспейс-дыма, добавляя { $a3 } { $a4 } на связанный счёт.
+you-stuff-into-it-disappears-in-a = Вы засовываете { CASE($a1, "acc") } в { CASE($a2, "acc") }. Оно исчезает в небольшом облачке блюспейс-дыма, добавляя { $a3 } { $a3 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } на связанный счёт.
 # machine draft
-you-insert-into-adding-to-the-linked = Вы вставляете { CASE($a1, "acc") } в { CASE($a2, "acc") }, добавляя { $a3 } { $a4 } на связанный счёт.
-# BandaStation: code/game/objects/items/cards_ids.dm
-the-linked-account-now-reports-a-balance = Текущий баланс счёта: { $a1 }{ $a2 }.
+you-insert-into-adding-to-the-linked = Вы вставляете { CASE($a1, "acc") } в { CASE($a2, "acc") }, добавляя { $a3 } { $a3 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } на связанный счёт.
+# machine draft
+the-linked-account-now-reports-a-balance = Текущий баланс счёта: { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 doesnt-have-a-linked-account-to-deposit-2 = { CASE($a1, "acc") } нет привязанного аккаунта для пополнения!
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -64,8 +80,12 @@ link-bank-account = Привязать банковский аккаунт
 the-account-id-was-already-assigned-to = Аккаунт уже был присвоен этой карте.
 # BandaStation: code/game/objects/items/cards_ids.dm
 the-account-id-number-provided-is-invali = Номер счёта является недействительным.
-# BandaStation: code/game/objects/items/cards_ids.dm
-the-provided-account-has-been-linked-to = Указанный аккаунт был привязан к этой ID-карте. Он содержит { $a1 }{ $a2 }.
+# machine draft
+the-provided-account-has-been-linked-to = Указанный аккаунт был привязан к этой ID-карте. На нём { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # BandaStation: code/game/objects/items/cards_ids.dm
 choose-an-action = Выберите действие
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -80,28 +100,52 @@ this-cards-account-is-unassigned-would-y = Счёт к этой карте не 
 link-account = Привязать аккаунт
 # BandaStation: code/game/objects/items/cards_ids.dm
 leave-unassigned = Оставить незаполненным
-# BandaStation: code/game/objects/items/cards_ids.dm
-how-much-do-you-want-to-withdraw = Сколько вы хотите вывести? (Макс: { $a1 }{ $a2 }.)
+# machine draft
+how-much-do-you-want-to-withdraw = Сколько вы хотите вывести? (Макс.: { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    })
 # BandaStation: code/game/objects/items/cards_ids.dm
 withdraw-funds = Вывести средства
 # BandaStation: code/datums/station_traits/neutral_traits.dm
 system-withdrawal = Система: Вывод средств
 # BandaStation: code/game/objects/items/cards_ids.dm
 error-the-linked-account-requires-more-t = ОШИБКА: Для вывода средств с привязанного аккаунта требуется на { $a1 } кр. больше.
-# BandaStation: code/game/objects/items/cards_ids.dm
-you-withdraw-into-a-holochip = Вы выводите { $a1 }{ $a2 } в голочип.
-# BandaStation: code/game/objects/items/cards_ids.dm
-how-much-do-you-want-to-pay = Сколько вы хотите заплатить? (Макс: { $a1 }{ $a2 }.)
+# machine draft
+you-withdraw-into-a-holochip = Вы выводите { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } в голочип.
+# machine draft
+how-much-do-you-want-to-pay = Сколько вы хотите заплатить? (Макс.: { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    })
 # BandaStation: code/game/objects/items/cards_ids.dm
 debt-payment = Выплата долга
-# BandaStation: code/game/objects/items/cards_ids.dm
-you-pay-of-a-debt-to-go = Вы заплатили { $a1 } кредитов из { $a3 }{ $a4 } вашего долга. Осталось выплатить { $a5 }{ $a6 }.
-# BandaStation: code/game/objects/items/cards_ids.dm
-you-pay-the-last-of-your-debt = Вы заплатили последние { $a1 }{ $a2 } из вашего долга, погасив его. Поздравляем!
-# BandaStation: code/game/objects/items/cards_ids.dm
-the-account-linked-to-the-id-belongs = Аккаунт привязанный к ID-карте принадлежит '{ $a1 }' и отображает баланс в размере { $a2 }{ $a3 }.
-# BandaStation: code/game/objects/items/cards_ids.dm
-the-linked-to-the-id-reports-a = { CAPITALIZE($a1) } привязанный к ID-карте отображает баланс { $a2 }{ $a3 }.
+# machine draft
+you-pay-of-a-debt-to-go = Вы заплатили { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } из долга в { $a3 } кр. Осталось выплатить { $a5 } кр.
+# machine draft
+you-pay-the-last-of-your-debt = Вы выплатили остаток долга — { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    } — и погасили его. Поздравляем!
+# machine draft
+the-account-linked-to-the-id-belongs = Аккаунт, привязанный к ID-карте, принадлежит '{ $a1 }', баланс: { $a2 } { $a2 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
+# machine draft
+the-linked-to-the-id-reports-a = Счёт «{ $a1 }», привязанный к ID-карте, показывает баланс { $a2 } кр.
 # BandaStation: code/game/objects/items/cards_ids.dm
 alt-right-click-the-id-to-set = Alt-ПКМ, чтобы привязать ID-карту к банковскому счёту.
 # BandaStation: code/game/objects/items/cards_ids.dm
@@ -128,10 +172,14 @@ theres-mining-point-loaded-onto-the-card = На банковский счёт к
        *[few] очка
         [many] очков
     } добычи.
-# BandaStation: code/game/objects/items/cards_ids.dm
-the-account-is-currently-indebted-for-of = На данный момент на счёте имеется задолженность в размере { $a1 }{ $a2 }. { $a3 }% заработанных средств пойдет на его погашение.
-# BandaStation: code/game/objects/items/cards_ids.dm
-the-reports-a-balance-of = { CAPITALIZE($a1) } имеет баланс { $a2 }{ $a3 }.
+# machine draft
+the-account-is-currently-indebted-for-of = На данный момент на счёте имеется задолженность в размере { $a1 } { $a1 ->
+        [one] кредита
+        [few] кредитов
+       *[many] кредитов
+    }. { $a3 }% заработанных средств пойдёт на её погашение.
+# machine draft
+the-reports-a-balance-of = Баланс счёта «{ $a1 }»: { $a2 } кр.
 # BandaStation: code/game/objects/items/cards_ids.dm
 alt-click-the-id-to-pull-money = Alt-ЛКМ, чтобы снять деньги с ID-карты в виде голочипов.
 # BandaStation: code/game/objects/items/cards_ids.dm

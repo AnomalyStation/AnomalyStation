@@ -169,6 +169,9 @@ public readonly record struct HandsLayout(HudRect Left, HudRect Right, HudRect H
     int SplitAt = 0, bool Together = false, bool StorageEnds = false, bool Belt = false, bool Condensed = false,
     HudRect ExtraLeft = default, HudRect ExtraRight = default, HudRect BeltItems = default, bool Equipment = true)
 {
+    /// <summary>The held item's name on a line of its own over the hint strip (<see cref="LiveHud.WithNameLine"/>); empty where the name is in the strip.</summary>
+    public HudRect HintNameLine { get; init; }
+
     internal SlotWidths Gear { get; init; }
     internal float LeftUnit { get; init; }
     internal float RightUnit { get; init; }
@@ -1003,6 +1006,36 @@ public static class LiveHud
         return Cut(char.ToUpperInvariant(name[0]) + name[1..], width, measure);
     }
 
+    /// <summary>
+    /// An action's name in at most <paramref name="lines"/> lines of <paramref name="width"/> pixels: broken between its words at the largest font size
+    /// from <paramref name="size"/> down to <see cref="UiTokens.CapLeastShare"/> of it at which every line fits, else at that least size with what does
+    /// not fit cut. With one line the name is <see cref="HintName"/>'s, at its own size. Empty for no name.
+    /// </summary>
+    public static (string[] Lines, int Size) NameLines(string name, float width, int lines, int size, Func<string, int, float> measure)
+    {
+        if (lines <= 1)
+            return (HintName(name, width, t => measure(t, size)) is { Length: > 0 } one ? [one] : [], size);
+        if (HintName(name, float.PositiveInfinity, _ => 0f) is not { } whole)
+            return ([], size);
+        int least = Math.Max(1, (int)MathF.Ceiling(size * UiTokens.CapLeastShare));
+        for (int at = size; ; at--)
+        {
+            var broken = new List<string>();
+            foreach (string word in whole.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                // the last line takes every word that is left
+                if (broken.Count > 0 && (at <= least && broken.Count == lines || measure(broken[^1] + " " + word, at) <= width))
+                    broken[^1] += " " + word;
+                else
+                    broken.Add(word);
+            }
+            if (at <= least)
+                return ([.. broken.ConvertAll(line => Cut(line, width, t => measure(t, at)))], at);
+            if (broken.Count <= lines && broken.TrueForAll(line => measure(line, at) <= width))
+                return ([.. broken], at);
+        }
+    }
+
     // `text` whole where it fits `width`, else its longest head that fits with an ellipsis after it; an empty string where not even that fits
     private static string Cut(string text, float width, Func<string, float> measure)
     {
@@ -1488,7 +1521,35 @@ public static class LiveHud
         if (fit * UiTokens.HintShare < UiTokens.HintLeastShare - 0.0001f)
             return default;
         float width = MathF.Floor(natural * fit), height = MathF.Round(UiTokens.HintHeight * u * fit);
-        float bottom = HintBottom(metrics, row);
+        HudRect hint = OverRow(metrics, row, column, width, height, HintBottom(metrics, row));
+        share = hint.Width > 0f ? fit : 0f;
+        return hint;
+    }
+
+    /// <summary>
+    /// The row with the held item's name on a line of its own over the hint strip (<see cref="HandsLayout.HintNameLine"/>), for a name the strip would
+    /// cut or leave out: the strip is as wide as its keys (natural width <paramref name="hint"/>), and the name's pill, as wide as the name
+    /// (<paramref name="name"/>) and no wider than the row, stands over it, or in its place where the strip is left out. The row unchanged where that
+    /// line has no clear place.
+    /// </summary>
+    public static HandsLayout WithNameLine(in HudMetrics metrics, in HandsLayout row, in LiveHudLayout column, float hint, float name, float textHeight)
+    {
+        if (name <= 0f || hint <= 0f || column.Doll.Width <= 0f)
+            return row;
+        float u = UiTokens.BarUnit(metrics);
+        HudRect strip = HintBy(metrics, row, column, hint, out float share);
+        float height = MathF.Ceiling(Math.Max(textHeight, UiTokens.HintNameHeight * u));
+        float width = Math.Min(MathF.Ceiling(name + 2 * UiTokens.HintPad * u), MathF.Floor(RowWidth(row)));
+        float bottom = strip.Width > 0f ? strip.Top - MathF.Max(1f, MathF.Round(UiTokens.HintNameRise * u)) : HintBottom(metrics, row);
+        HudRect line = OverRow(metrics, row, column, width, height, bottom);
+        return line.Width > 0f ? row with { Hint = strip, HintShare = share, HintName = 0f, HintNameLine = line } : row;
+    }
+
+    // A pill of the hint strip centred on the hotbar with its bottom at `bottom`, raised over the additional hands; empty where it would leave the
+    // screen or cover another part of the HUD
+    private static HudRect OverRow(in HudMetrics metrics, in HandsLayout row, in LiveHudLayout column, float width, float height, float bottom)
+    {
+        float u = UiTokens.BarUnit(metrics);
         var hint = new HudRect(MathF.Round(RowMiddle(row) - width / 2f), bottom - height, width, height);
         if (Over(hint, row.ExtraLeft) || Over(hint, row.ExtraRight))
         {
@@ -1516,10 +1577,7 @@ public static class LiveHud
         float edge = Math.Min(LeftOfVitals(column, metrics), LeftOfAlerts(chips, metrics));
         HudRect prompt = KeyChips.PromptBlock(metrics, metrics.PromptLines, UiTokens.PromptMaxWidth * UiTokens.TipUnit(metrics), metrics.Width / 2f, metrics.Height / 2f,
             KeyChips.SightReach(false, 0f, 70f, metrics.Height, 1f), edge);
-        if (Over(hint, prompt))
-            return default;
-        share = fit;
-        return hint;
+        return Over(hint, prompt) ? default : hint;
     }
 
     // the hint strip's bottom: at the whole pixel above the active box (the row's place can end at a fraction of one), so the strip and its picture

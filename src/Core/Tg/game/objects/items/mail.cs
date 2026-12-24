@@ -256,13 +256,13 @@ public partial class obj_item_mail : obj_item
 
         string initial_name = Dm.initial(this, (obj_item_mail p) => p.name);
         DmList junk_names = Dm.list(
-            Dm.kv(typeof(obj_item_paper_pamphlet_gateway), Dm.text("[] for [] adventurers", initial_name, pick(GLOB.adjectives))),
-            Dm.kv(typeof(obj_item_paper_pamphlet_violent_video_games), Dm.text("[] for the truth about the arcade centcom doesn't want to hear", initial_name)),
-            Dm.kv(typeof(obj_item_paper_fluff_junkmail_redpill), Dm.text("[] for those feeling [] working at Nanotrasen", initial_name, pick(GLOB.adjectives))),
-            Dm.kv(typeof(obj_effect_decal_cleanable_ash), Dm.text("[] with INCREDIBLY IMPORTANT ARTIFACT- DELIVER TO SCIENCE DIVISION. HANDLE WITH CARE.", initial_name)));
+            Dm.kv(typeof(obj_item_paper_pamphlet_gateway), I18n.Kept(Tx.for_adventurers, initial_name, pick(GLOB.adjectives))),
+            Dm.kv(typeof(obj_item_paper_pamphlet_violent_video_games), I18n.Kept(Tx.for_the_truth_about_the_arcade_centcom, initial_name)),
+            Dm.kv(typeof(obj_item_paper_fluff_junkmail_redpill), I18n.Kept(Tx.for_those_feeling_working_at_nanotrasen, initial_name, pick(GLOB.adjectives))),
+            Dm.kv(typeof(obj_effect_decal_cleanable_ash), I18n.Kept(Tx.with_incredibly_important_artifact_deliv, initial_name)));
 
         color = pick(department_colors); //eh, who gives a shit.
-        name = Dm.truthy(special_name) ? Dm.str(junk_names[junk]) : Dm.text("important []", initial_name);
+        name = Dm.truthy(special_name) ? Dm.str(junk_names[junk]) : I18n.Kept(Tx.important, initial_name);
 
         junk = Dm.@new((System.Type)junk, this);
         return TRUE;

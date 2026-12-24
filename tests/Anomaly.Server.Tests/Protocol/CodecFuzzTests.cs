@@ -563,7 +563,8 @@ public class CodecFuzzTests
             list.Add(Codec.Encode(new InputFrame((uint)rng.NextInt64(0, uint.MaxValue), (HeldDirs)rng.Next(0, 16))));
             list.Add(Codec.Encode(new Welcome(rng.Next(0, 1000), token, rng.NextInt64(0, 1L << 40), (byte)rng.Next(1, 255), rng.NextInt64(0, 1L << 30))));
             list.Add(Codec.Encode(new ServerText(rng.Next(3) == 0 ? null : RandomString(rng, 20), RandomString(rng, 200))));
-            list.Add(Codec.Encode(new DisconnectInfo((DisconnectReason)rng.Next(0, 15), rng.Next(3) == 0 ? null : RandomString(rng, 100))));
+            list.Add(Codec.Encode(new DisconnectInfo((DisconnectReason)rng.Next(0, 15), rng.Next(3) == 0 ? null : RandomString(rng, 100),
+                rng.Next(2) == 0 ? null : new TextRecord((ulong)rng.NextInt64(), new[] { new TextArg(TextArgKind.Verbatim, RandomString(rng, 20)) }))));
             var radio = new RadioChannelsMessage(); // version 40
             foreach (char key in "emcs".Take(rng.Next(0, 5)))
                 radio.Prefixes.Add(":" + key + " ");

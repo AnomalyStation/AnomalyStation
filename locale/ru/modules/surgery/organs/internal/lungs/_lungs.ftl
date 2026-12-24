@@ -17,7 +17,7 @@ grabs-throat-struggling-for-breath = { CAPITALIZE(CASE($a1, "nom")) } хвата
 # machine draft
 you-suddenly-feel-like-you-cant-breathe = Вы вдруг чувствуете, что не можете дышать!
 # machine draft
-lungs-emit = { CAPITALIZE(WORD($a1)) } лёгкие издают звук: { $a2 }.
+lungs-emit = { CAPITALIZE(WORD($a1)) } лёгкие издают звук: { CASE($a2, "nom") }.
 # machine draft
 your-lungs-hurt-madly = Ваши лёгкие безумно болят{ $a1 }!
 # machine draft

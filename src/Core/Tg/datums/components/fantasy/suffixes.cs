@@ -60,7 +60,7 @@ public partial class datum_fantasy_affix_cosmetic_suffixes : datum_fantasy_affix
         object dot;
         if (Dm.gt(comp.quality, 0) || (Dm.eq(comp.quality, 0) && prob(50)))
         {
-            dot = Dm.text("[] of []", newName, pick(goodSuffixes));
+            dot = I18n.Kept(Tx.of, newName, pick(goodSuffixes));
             if (Dm.ge(comp.quality, 10))
             {
                 START_PROCESSING(SSprocessing, this);
@@ -71,7 +71,7 @@ public partial class datum_fantasy_affix_cosmetic_suffixes : datum_fantasy_affix
             }
         }
         else
-            dot = Dm.text("[] of []", newName, pick(badSuffixes));
+            dot = I18n.Kept(Tx.of, newName, pick(badSuffixes));
         return dot;
     }
 }
@@ -116,7 +116,7 @@ public partial class datum_fantasy_affix_bane : datum_fantasy_affix
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_bane),
             Dm.named("should_bane_callback", Dm.@new<datum_callback>(this, nameof(is_slain_type), picked_mobtype)),
             Dm.named("damage_multiplier", 2)));
-        return Dm.text("[] of [] slaying", newName, initial_name(picked_mobtype));
+        return I18n.Kept(Tx.of_slaying, newName, initial_name(picked_mobtype));
     }
 
     /// Whether a target is of the type an "of <mobtype> slaying" item is made against: a mob of the type, or a human of the
@@ -184,7 +184,7 @@ public partial class datum_fantasy_affix_summoning : datum_fantasy_affix
             Dm.named("mob_types", Dm.list(picked_mobtype)),
             Dm.named("max_mobs", max_mobs),
             Dm.named("spawn_delay", spawn_delay)));
-        return Dm.text("[] of [] summoning", newName, Dm.initial(picked_mobtype, (atom a) => a.name));
+        return I18n.Kept(Tx.of_summoning, newName, Dm.initial(picked_mobtype, (atom a) => a.name));
     }
 }
 
@@ -224,7 +224,7 @@ public partial class datum_fantasy_affix_shrapnel : datum_fantasy_affix
 
         obj_item master = comp.parent as obj_item;
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_mirv), picked_projectiletype));
-        return Dm.text("[] of [] shrapnel", newName, Dm.initial(picked_projectiletype, (atom a) => a.name));
+        return I18n.Kept(Tx.of_shrapnel, newName, Dm.initial(picked_projectiletype, (atom a) => a.name));
     }
 }
 
@@ -237,7 +237,7 @@ public partial class datum_fantasy_affix_strength : datum_fantasy_affix
         object dot = await base.apply(comp, newName);
         obj_item master = comp.parent as obj_item;
         await master.AddElement(typeof(datum_element_knockback), CEILING(Dm.num(comp.quality) / 2, 1), FLOOR(Dm.num(comp.quality) / 10, 1));
-        return Dm.text("[] of strength", newName);
+        return I18n.Kept(Tx.of_strength, newName);
     }
 
     // tg: code/datums/components/fantasy/suffixes.dm:177
@@ -261,7 +261,7 @@ public partial class datum_fantasy_affix_fool : datum_fantasy_affix
         DmList sounds = Dm.list();
         sounds[Dm.resource("sound/items/bikehorn.ogg")] = 1;
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_squeak), sounds, 50, Dm.named("falloff_exponent", 20)));
-        return Dm.text("[] of the fool", newName);
+        return I18n.Kept(Tx.of_the_fool, newName);
     }
 }
 
@@ -284,10 +284,10 @@ public partial class datum_fantasy_affix_curse_of_hunger : datum_fantasy_affix
         object dot = await base.apply(comp, newName);
         obj_item master = comp.parent as obj_item;
         string filter_color = "#8a0c0ca1"; //clarified args
-        object new_name = pick(", eternally hungry", " of the glutton", " cursed with hunger", ", consumer of all", " of the feast");
+        object new_name = pick(I18n.T(Tx.eternally_hungry), I18n.T(Tx.of_the_glutton), I18n.T(Tx.cursed_with_hunger), I18n.T(Tx.consumer_of_all), I18n.T(Tx.of_the_feast));
         await master.AddElement(typeof(datum_element_curse_announcement), I18n.T(Tx.is_cursed_with_the_curse_of_hunger, master), filter_color, "", comp);
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_curse_of_hunger)));
-        return Dm.text("[][]", newName, new_name);
+        return I18n.Kept(Tx.text, newName, new_name);
     }
 
     // tg: code/datums/components/fantasy/suffixes.dm:216
@@ -318,7 +318,7 @@ public partial class datum_fantasy_affix_curse_of_polymorph : datum_fantasy_affi
         object dot = await base.apply(comp, newName);
         obj_item master = comp.parent as obj_item;
         string filter_color = "#800080a1"; //clarified args
-        object new_name = pick(", transforming", " of the polymorph", " cursed with polymorphing", ", changer of all", " of changing");
+        object new_name = pick(I18n.T(Tx.transforming), I18n.T(Tx.of_the_polymorph), I18n.T(Tx.cursed_with_polymorphing), I18n.T(Tx.changer_of_all), I18n.T(Tx.of_changing));
         DmList possible_results = Dm.list(
             WABBAJACK_MONKEY,
             WABBAJACK_ROBOT,
@@ -328,7 +328,7 @@ public partial class datum_fantasy_affix_curse_of_polymorph : datum_fantasy_affi
             WABBAJACK_ANIMAL);
         await master.AddElement(typeof(datum_element_curse_announcement), I18n.T(Tx.is_cursed_with_the_curse_of_polymorph, master), filter_color, "", comp);
         comp.appliedComponents.Add(await master.AddComponent(typeof(datum_component_curse_of_polymorph), pick(possible_results)));
-        return Dm.text("[][]", newName, new_name);
+        return I18n.Kept(Tx.text, newName, new_name);
     }
 
     // tg: code/datums/components/fantasy/suffixes.dm:250
@@ -356,7 +356,7 @@ public partial class datum_fantasy_affix_speed : datum_fantasy_affix
         object dot = await base.apply(comp, newName);
         obj_item master = comp.parent as obj_item;
         master.slowdown = Dm.min(-Dm.num(comp.quality) / 5, master.slowdown);
-        return Dm.text("[] of speed", newName);
+        return I18n.Kept(Tx.of_speed, newName);
     }
 
     // tg: code/datums/components/fantasy/suffixes.dm:270
@@ -375,7 +375,7 @@ public partial class datum_fantasy_affix_doot : datum_fantasy_affix
     {
         object dot = await base.apply(comp, newName);
         await comp.parent.AddElement(typeof(datum_element_spooky), Dm.named("too_spooky", Dm.gt(comp.quality, 17) ? TRUE : FALSE), Dm.named("stam_damage_mult", Dm.num(comp.quality) * 0.15f));
-        return Dm.text("[] of []", newName, pick("dooting", "spooks", "rattling", "the bones"));
+        return I18n.Kept(Tx.of, newName, pick("dooting", "spooks", "rattling", "the bones"));
     }
 
     // tg: code/datums/components/fantasy/suffixes.dm:285
@@ -393,7 +393,7 @@ public partial class datum_fantasy_affix_windseeker : datum_fantasy_affix
     public override async DmTask<object> apply(datum_component_fantasy comp = null, object newName = null)
     {
         await comp.parent.AddElement(typeof(datum_element_slow_target_click_cd_attack), get_cd_penalty(comp));
-        return Dm.text("[] of the Windseeker", newName);
+        return I18n.Kept(Tx.of_the_windseeker, newName);
     }
 
     // tg: code/datums/components/fantasy/suffixes.dm:299

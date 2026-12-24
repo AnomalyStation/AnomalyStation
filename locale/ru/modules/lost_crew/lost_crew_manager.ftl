@@ -9,7 +9,7 @@ bodyswapping-permitted = ОБМЕН ТЕЛАМИ РАЗРЕШЁН
 # machine draft
 body-swapping-is-covered-by-medical-insu = Обмен телами покрывается медицинской страховкой в случае иссушения и недостатка навыков у практика.
 # machine draft
-given-to-as-starting-fund = { $a1 }{ $a2 } выдано { CASE($a3, "dat") } как стартовый капитал.
+given-to-as-starting-fund = { $a1 } кр. выдано { CASE($a3, "dat") } как стартовый капитал.
 # machine draft
 my-account-number-was = Номер моего счёта был { $a1 }.
 # BandaStation: code/game/machinery/barsigns.dm

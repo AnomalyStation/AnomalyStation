@@ -2826,3 +2826,61 @@ yes-disable-purchases-events = Да, отключить покупки/собы�
 youre-right = Вы правы
 # machine draft
 scissors = ножницы
+# machine draft
+ai-shell-beacons-detected = Обнаружено маяков оболочек ИИ
+# machine draft
+backup-power = Резервное питание
+# machine draft
+blobs-to-win = Блобов до победы
+# machine draft
+charge-left = Остаток заряда
+# machine draft
+connected-cyborgs = Подключённые киборги
+# machine draft
+core-health = Здоровье ядра
+# machine draft
+credits = Кредиты
+# machine draft
+next-map = Следующая карта
+# machine draft
+power-stored = Запасённая энергия
+# machine draft
+round-id = ID раунда
+# machine draft
+s-integrity = Целостность системы
+# machine draft
+server-time-nst = Время сервера/NST
+# machine draft
+shift-time-pt = Время смены/PT
+# machine draft
+system-integrity = Целостность системы
+# machine draft
+time-before-automatic-placement = Время до автоматического размещения
+# machine draft
+time-before-manual-placement = Время до ручного размещения
+# machine draft
+time-dilation = Замедление времени
+# machine draft
+cr = кр.
+# machine draft
+credit = кредит
+# machine draft
+credits-2 = кредиты
+# machine draft
+mp = мп
+# machine draft
+np = нп
+# machine draft
+soon = СКОРО
+# machine draft
+delayed = ЗАДЕРЖКА
+# machine draft
+pre-game = До игры
+# machine draft
+ai-commands = Команды ИИ
+# machine draft
+interview = Собеседование
+# machine draft
+mmi = ИМК
+# machine draft
+avg = СРЕДНЕЕ

@@ -3,7 +3,7 @@ already-calling-an-apprentice = ученик уже вызывается!
 # machine draft
 contacting-apprentice = связываемся с подмастерьем...
 # machine draft
-do-you-want-to-play-as-s = Хотите сыграть за ученика { CASE($a1, "gen") } ({ $a2 })?
+do-you-want-to-play-as-s = Хотите сыграть за ученика { CASE($a1, "gen") } ({ WORD($a2) })?
 # machine draft
 unable-to-reach-your-apprentice-you-can = Не удаётся связаться с вашим учеником! Вы можете ударить книгу заклинаний контрактом, чтобы вернуть очки, или подождать и попробовать позже.
 # machine draft

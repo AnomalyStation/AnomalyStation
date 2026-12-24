@@ -212,8 +212,8 @@ no-wounds-detected-in-subject = <span class='notice ml-1'>У субъекта н
 warning-detected-name-type-stage-cure = <span class='alert ml-1'><b>Внимание: обнаружено: { $a1 }</b><br><div class='ml-2'>Название: { $a2 }.<br>Тип: { $a3 }.<br>Стадия: { $a4 }/{ $a5 }.<br>Лечение: { $a6 }</div></span>
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 makes-a-happy-ping-and-briefly-displays-2 = { CAPITALIZE(CASE($a1, "nom")) } радостно пикает и на короткое время показывает смайлик с несколькими восклицательными знаками! Он рад сообщить, что { $a2 } не имеет болезней!
-# BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
-makes-a-happy-ping-and = { CAPITALIZE(CASE($a1, "nom")) } издает радостный звуковой сигнал и { $a2 }!
+# machine draft
+makes-a-happy-ping-and = { CAPITALIZE(CASE($a1, "nom")) } издает радостный звуковой сигнал и { WORD($a2) }!
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm
 displays-an-eerily-high-definition-frown = На экране { CASE($a1, "gen") } появляется лицо пугающе высокого разрешения, упрекающее вас за то, что вы просите слишком настойчиво.
 # BandaStation: code/game/objects/items/devices/scanners/health_analyzer.dm

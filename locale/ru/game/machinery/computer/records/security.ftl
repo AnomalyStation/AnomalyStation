@@ -1,7 +1,11 @@
 # machine draft
 you-must-enter-a-name-for-the = Вы должны ввести название преступления.
 # machine draft
-the-maximum-fine-is = Максимальный штраф: { $a1 } { $a2 }.
+the-maximum-fine-is = Максимальный штраф: { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # BandaStation: code/game/machinery/computer/records/security.dm
 printer-busy = принтер занят
 # BandaStation: code/game/machinery/computer/records/security.dm
@@ -17,4 +21,4 @@ redacted = <b>--РЕДАКТИРОВАНО--</b>
 # BandaStation: code/game/machinery/computer/records/security.dm
 details = <b>Детали:</b> { $a1 }{"\u000A"}
 # machine draft
-you-have-been-issued-a-citation-for = Вам выписан штраф { $a1 }{ $a2 } за { $a3 }. Штрафы оплачиваются в службе безопасности.
+you-have-been-issued-a-citation-for = Вам выписан штраф { $a1 } кр. за { $a3 }. Штрафы оплачиваются в службе безопасности.

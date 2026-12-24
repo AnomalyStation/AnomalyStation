@@ -9,4 +9,4 @@ siphon-credits = Откачать кредиты
 # machine draft
 vault = Хранилище: { $a1 }
 # machine draft
-cr = { $a1 } кр
+cr = { $a1 } кр.

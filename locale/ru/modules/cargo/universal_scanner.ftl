@@ -23,7 +23,7 @@ set-price = Задать цену
 # machine draft
 price = Цена
 # machine draft
-will-now-give-things-a-tag = { CAPITALIZE(CASE($a1, "nom")) } теперь будет ставить на вещи метку { $a2 } { $a3 }.
+will-now-give-things-a-tag = { CAPITALIZE(CASE($a1, "nom")) } теперь будет ставить на вещи метку { $a2 } кр.
 # machine draft
 you-clear-the-registered-account = Вы очищаете зарегистрированный счёт.
 # machine draft
@@ -53,7 +53,11 @@ scanned = Просканировано { $a1 }
 # machine draft
 scanned-and-its-contents = Отсканирован { $a1 } и его содержимое
 # machine draft
-total-value = , общая стоимость: <b>{ $a1 }</b> { $a2 }
+total-value = , общая стоимость: <b>{ $a1 }</b> { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }
 # machine draft
 no-export-values = , нет экспортной стоимости
 # machine draft
@@ -61,7 +65,11 @@ undeterminable-value-detected-final-valu = {" "}(Обнаружено неопр
 # machine draft
 unable-to-determine-value = , не удаётся определить значение.
 # machine draft
-value = , значение: <b>{ $a1 }</b> { $a2 }.
+value = , стоимость: <b>{ $a1 }</b> { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # machine draft
 no-export-value = , нет экспортной стоимости.
 # machine draft
@@ -79,8 +87,8 @@ was-scanned-in-by = <b>{ $a1 }</b> был отсканирован в <b>{ CASE(
 # machine draft
 bank-account-not-detected-handling-tip-n = Банковский счёт не обнаружен. Чаевые не зарегистрированы.
 # machine draft
-you-set-the-price-of-to = Вы устанавливаете цену { CASE($a1, "gen") } в { $a2 } { $a3 }.
+you-set-the-price-of-to = Вы устанавливаете цену { CASE($a1, "gen") } в { $a2 } кр.
 # machine draft
 profit-split-on-sale-is-currently-set = Доля прибыли при продаже сейчас: { $a1 }%. <b>Alt-клик</b>, чтобы изменить.
 # machine draft
-the-current-custom-price-is-set-to = Сейчас задана своя цена: { $a1 } { $a2 }. <b>Правый клик</b>, чтобы изменить.
+the-current-custom-price-is-set-to = Сейчас задана своя цена: { $a1 } кр. <b>Правый клик</b>, чтобы изменить.

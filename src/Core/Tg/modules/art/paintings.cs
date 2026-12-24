@@ -782,7 +782,7 @@ public partial class obj_structure_sign_painting : obj_structure_sign
     // tg: code/modules/art/paintings.dm:668
     public override object update_name(float? updates = null)
     {
-        name = current_canvas != null ? Dm.text("painting - []", current_canvas.painting_metadata.title) : Dm.initial(this, (obj_structure_sign_painting p) => p.name) as string;
+        name = current_canvas != null ? I18n.Kept(Tx.painting, I18n.Verbatim(Dm.text("[]", current_canvas.painting_metadata.title))) : Dm.initial(this, (obj_structure_sign_painting p) => p.name) as string;
         return base.update_name(updates);
     }
 

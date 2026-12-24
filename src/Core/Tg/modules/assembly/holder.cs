@@ -114,11 +114,10 @@ public partial class obj_item_assembly_holder : obj_item
     public virtual async DmTask add_assembly(obj_item_assembly attached_assembly = null, mob user = null)
     {
         await attach(attached_assembly, user);
-        name = "";
+        string joined = null;
         foreach (obj_item_assembly assembly in Dm.each_cast<obj_item_assembly>(assemblies))
-            name += I18n.T(Tx.text, assembly.name);
-        name = splicetext(name, length(name), length(name) + 1, "");
-        name += I18n.T(Tx.assembly_2);
+            joined = joined == null ? assembly.name : I18n.Kept(Tx.text_2, joined, assembly.name);
+        name = I18n.Kept(Tx.assembly_3, joined);
         update_appearance();
     }
 

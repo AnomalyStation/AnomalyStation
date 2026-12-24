@@ -1,5 +1,5 @@
 # machine draft
-the-label-says-it-contains-ingredients = На этикетке указано, что внутри ингредиентов: { $a1 }.
+the-label-says-it-contains-ingredients = Согласно этикетке, содержит { CASE($a1, "acc") }.
 # machine draft
 its-sealed-with-a-bright-orange-rubber = Он запечатан ярко-оранжевой резиновой крышкой{ $a1 }.
 # machine draft

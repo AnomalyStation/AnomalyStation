@@ -40,3 +40,37 @@ light-replacer-empty = заменитель ламп пуст!
 on-cooldown = на перезарядке!
 # machine draft
 fabricates-a-new-bulb-from-the-broken = { CAPITALIZE(CASE($a1, "nom")) } изготавливает новую лампу из накопленного битого стекла. { $a2 }
+# machine draft
+shortcircuited = { GENDER($a1) ->
+        [female] закороченная
+        [neuter] закороченное
+        [plural] закороченные
+       *[other] закороченный
+    } { CASE($a1, "nom") }
+    .gen = { GENDER($a1) ->
+        [female] закороченной
+        [plural] закороченных
+       *[other] закороченного
+    } { CASE($a1, "gen") }
+    .dat = { GENDER($a1) ->
+        [female] закороченной
+        [plural] закороченным
+       *[other] закороченному
+    } { CASE($a1, "dat") }
+    .acc = { GENDER($a1) ->
+        [female] закороченную
+        [neuter] закороченное
+        [plural] закороченные
+       *[other] закороченный
+    } { CASE($a1, "acc") }
+    .ins = { GENDER($a1) ->
+        [female] закороченной
+        [plural] закороченными
+       *[other] закороченным
+    } { CASE($a1, "ins") }
+    .pre = { GENDER($a1) ->
+        [female] закороченной
+        [plural] закороченных
+       *[other] закороченном
+    } { CASE($a1, "pre") }
+    .gender = { GENDER($a1) }

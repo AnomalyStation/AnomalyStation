@@ -7,7 +7,11 @@ please-swipe-a-valid-id-first = Сначала проведите действи
 # machine draft
 bounties-request-completed = Заказы: запрос выполнен
 # machine draft
-paid-out = Выплачено { $a1 } { $a2 }.
+paid-out = Выплачено { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # machine draft
 account-reset = Аккаунт сброшен.
 # machine draft

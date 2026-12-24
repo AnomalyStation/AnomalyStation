@@ -216,7 +216,7 @@ public partial class obj_effect_abstract_surveillance_snare : obj_effect_abstrac
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload);
-        name = Dm.text("[] snare ([])", get_area(this), rand(1, 1000));
+        name = I18n.Kept(Tx.snare, get_area(this), rand(1, 1000));
         Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), loc_connections));
         return dot;
     }

@@ -422,7 +422,7 @@ public partial class obj_structure_extraction_point : obj_structure
     {
         object dot = base.Initialize(mapload, __extra);
         var creator = (__extra.Length > 0 ? __extra[0] : null) as mob;
-        name += Dm.text(" ([]) ([])", rand(100, 999), get_area_name(this, TRUE));
+        name = I18n.Kept(Tx.text, name, rand(100, 999), get_area_name(this, TRUE));
         Waiting.Detach(poll_name(creator));
         GLOB.total_extraction_beacons.Add(WEAKREF(this));
         update_appearance(UPDATE_OVERLAYS);

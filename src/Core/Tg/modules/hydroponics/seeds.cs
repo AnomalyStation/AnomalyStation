@@ -293,7 +293,7 @@ public partial class obj_item_seeds : obj_item
                 t_prod = Dm.@new(product, output_loc, Dm.named("new_seed", descendent_seed)) as obj_item;
             }
             if (parent.myseed.plantname != Dm.initial(parent.myseed, (obj_item_seeds s) => s.plantname))
-                t_prod.name = LOWER_TEXT(parent.myseed.plantname);
+                t_prod.name = I18n.Kept(Tx.text, LOWER_TEXT(parent.myseed.plantname));
             if (Dm.truthy(productdesc))
                 t_prod.desc = productdesc as string;
             obj_item_seeds prod_seed = t_prod.get_plant_seed() as obj_item_seeds;

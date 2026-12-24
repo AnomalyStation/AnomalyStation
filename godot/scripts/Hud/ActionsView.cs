@@ -109,7 +109,7 @@ public partial class ActionsView : Control
         _buttons.AddRange(ClientActions.All);
         if (Mouse.Dragging && !_buttons.Contains(Mouse.Dragged))
             Mouse.Cancel(); // the dragged action went away
-        _layout = Open ? ActionsMenu.Layout(metrics, cell, unit, _buttons.Count, _scroll, slots?.Rows ?? 1) : null;
+        _layout = Open ? ActionsMenu.Layout(metrics, cell, unit, _buttons.Count, _scroll, slots?.Rows ?? 1, NameLinesMost) : null;
         if (_layout != null)
         {
             (_cell, _unit) = (_layout.Cell, _layout.Unit);
@@ -238,7 +238,20 @@ public partial class ActionsView : Control
         return item >= 0 && item < _buttons.Count ? _buttons[item] : 0;
     }
 
-    private string NameOf(long button) => ClientActions.NameOf(button) ?? _message.Find(button)?.Name;
+    // The lines a name may take. English names are written for one; the words of other languages are longer.
+    private static int NameLinesMost => Loc.Current == null ? 1 : 2;
+
+    private static float Measure(Font font, string text, int size) => font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X;
+
+    // the lines of a name, each centred in `width`, the first one's baseline at `baseline`
+    private void DrawName(Font font, string[] lines, float left, float baseline, float width, int size, Color ink)
+    {
+        for (int i = 0; i < lines.Length; i++)
+            DrawString(font, new Vector2(left, baseline + i * MathF.Round(size * 1.2f)), lines[i], HorizontalAlignment.Center, width, size, ink);
+    }
+
+    // in the client's language: found by its English, or by the record the server sent for a name made with values ("Toggle crowbar")
+    private string NameOf(long button) => Loc.T(ClientActions.NameOf(button) ?? Loc.NameOf(_replica, button, _message.Find(button)?.Name));
 
     private static Rect2 R(HudRect r) => new(r.Left, r.Top, r.Width, r.Height);
 
@@ -279,7 +292,7 @@ public partial class ActionsView : Control
         _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * _unit)));
         DrawStyleBox(_back, R(l.Window));
         int titleSize = FontPx(UiTokens.StorageHeaderFont, _unit);
-        string title = Loc.T(_hovered != 0 ? NameOf(_hovered) ?? ActionsTitle : ActionsTitle);
+        string title = _hovered != 0 && NameOf(_hovered) is { } hovered ? hovered : Loc.T(ActionsTitle);
         title = LiveHud.HintName(title, l.Title.Width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, titleSize).X);
         float baseline = l.Title.Top + (l.Title.Height + font.GetAscent(titleSize) - font.GetDescent(titleSize)) / 2f;
         if (!string.IsNullOrEmpty(title))
@@ -314,10 +327,8 @@ public partial class ActionsView : Control
             States(cell, _buttons[i], font, picture: true);
             string name = NameOf(_buttons[i]);
             float pitch = cell.Width + MathF.Round(UiTokens.ActionCellGap * _unit);
-            string cut = LiveHud.HintName(name, pitch, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, nameSize).X);
-            if (!string.IsNullOrEmpty(cut))
-                DrawString(font, new Vector2(cell.Left - (pitch - cell.Width) / 2f, cell.Bottom + font.GetAscent(nameSize) + MathF.Round(_unit)), cut,
-                    HorizontalAlignment.Center, pitch, nameSize, ChatLines.Rgba(UiTokens.LocalText));
+            (string[] lines, int size) = LiveHud.NameLines(name, pitch, NameLinesMost, nameSize, (t, s) => Measure(font, t, s));
+            DrawName(font, lines, cell.Left - (pitch - cell.Width) / 2f, cell.Bottom + font.GetAscent(nameSize) + MathF.Round(_unit), pitch, size, ChatLines.Rgba(UiTokens.LocalText));
         }
         if (l.MaxScroll > 0f)
         {
@@ -475,10 +486,10 @@ public partial class ActionsView : Control
             while (size > 1 && font.GetHeight(size) > height)
                 size--;
         }
-        string name = LiveHud.HintName(ClientActions.NameOf(button), cell.Width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
-        if (!string.IsNullOrEmpty(name))
-            DrawString(font, new Vector2(cell.Left, top + (height + font.GetAscent(size) - font.GetDescent(size)) / 2f), name, HorizontalAlignment.Center, cell.Width, size,
-                ChatLines.Rgba(UiTokens.LocalText, alpha));
+        int most = font.GetHeight(size) * NameLinesMost <= height ? NameLinesMost : 1;
+        (string[] lines, size) = LiveHud.NameLines(Loc.T(ClientActions.NameOf(button)), cell.Width, most, size, (t, s) => Measure(font, t, s));
+        float first = top + (height + font.GetAscent(size) - font.GetDescent(size) - (lines.Length - 1) * MathF.Round(size * 1.2f)) / 2f;
+        DrawName(font, lines, cell.Left, first, cell.Width, size, ChatLines.Rgba(UiTokens.LocalText, alpha));
     }
 
     // tg's button picture (its background, icon and overlays, tinted red while unavailable) fitted to the square as the HUD fits an icon

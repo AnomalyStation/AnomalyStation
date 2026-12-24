@@ -47,9 +47,9 @@ you-detach-the-string-from-the-coin = Вы отвязываете верёвку
 # machine draft
 the-coin-wont-flip-very-well-with = Монета не очень хорошо подбросится с чем-то прикреплённым!
 # machine draft
-flips-it-lands-on = { CAPITALIZE(CASE($a1, "nom")) } подбрасывает { CASE($a2, "acc") }. Выпадает { $a3 }.
+flips-it-lands-on = { CAPITALIZE(CASE($a1, "nom")) } подбрасывает { CASE($a2, "acc") }. Выпадает { WORD($a3) }.
 # machine draft
-you-flip-it-lands-on = Вы подбрасываете { CASE($a1, "acc") }. Выпадает { $a2 }.
+you-flip-it-lands-on = Вы подбрасываете { CASE($a1, "acc") }. Выпадает { WORD($a2) }.
 # machine draft
 you-hear-the-clattering-of-loose-change = Вы слышите звон мелочи.
 # machine draft

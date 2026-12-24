@@ -25,7 +25,11 @@ you-insert-dishes-into-s-compartment = Вы вставляете { $a1 } { $a1 -
 # machine draft
 you-loaded-items-in = Вы загрузили { $a1 } предметов в { CASE($a2, "acc") }{ $a3 }
 # machine draft
-and-are-rewarded = , и получаете { $a1 } { $a2 }.
+and-are-rewarded = , и получаете { $a1 } { $a1 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.
 # machine draft
 vending-restock = Торговля: пополнение
 # machine draft

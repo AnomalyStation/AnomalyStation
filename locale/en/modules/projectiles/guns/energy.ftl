@@ -16,3 +16,4 @@ mode = { $a1 } mode\s
 shot = { $a1 } shot\s
 immense-pain = immense pain
 their-wounds = their wounds
+text = { $a1 }

@@ -8,8 +8,12 @@ has-messaged-at = {" "}отправил сообщение { CASE($a1, "dat") }:
 this-shuttle-can-be-buyed-only-if = Этот шаттл можно купить только если в этом отделе больше всего сотрудников.
 # machine draft
 you-have-not-met-the-requirements-for = Вы не выполнили требования для покупки этого шаттла.
-# BandaStation: code/game/machinery/computer/communications.dm
-has-purchased-for = { $a1 } купил { $a2 } за { $a3 }{ $a4 }.{ $a5 }
+# machine draft
+has-purchased-for = { $a1 } купил { $a2 } за { $a3 } { $a3 ->
+        [one] кредит
+        [few] кредита
+       *[many] кредитов
+    }.{ $a5 }
 # BandaStation: code/game/machinery/computer/communications.dm
 shuttle-purchase = Покупка шаттла
 # machine draft

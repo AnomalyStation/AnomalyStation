@@ -11,6 +11,7 @@ namespace Anomaly.Protocol;
 // - ContextHintsMessage.LabelRecords: the same for the labels of its actions.
 // - MessageId.EntityNames (server to client, State): the same for the names the client shows without asking: mobs' and items', and what the own
 //   hands and storages hold.
+// - DisconnectInfo.Record: the same for why a connection was refused or closed.
 // - RunechatMessage.Record: the same for a line above a head whose words are the game's (an emote, a machine's speech).
 
 /// <summary>What an argument of a <see cref="TextRecord"/> is, which decides how a client may translate it.</summary>

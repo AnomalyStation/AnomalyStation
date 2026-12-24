@@ -79,7 +79,7 @@ public partial class datum_element_curse_announcement : datum_element
         if (perchance_to_dream != null)
         {
             quality_suffix_text = Dm.text(" []", perchance_to_dream.quality);
-            cursed_item.name = replacetext(cursed_item.name, quality_suffix_text, "") as string;
+            cursed_item.name = I18n.LeftOf(cursed_item.name, replacetext(cursed_item.name, quality_suffix_text, "") as string);
         }
 
         //modifications to the item so it looks cursed
@@ -89,7 +89,7 @@ public partial class datum_element_curse_announcement : datum_element
 
         //this is from rpgloot, readd the quality suffix
         if (Dm.truthy(quality_suffix_text))
-            cursed_item.name += quality_suffix_text;
+            cursed_item.name = I18n.Kept(Tx.text, cursed_item.name, quality_suffix_text);
         cursed_item.RemoveElement(typeof(datum_element_curse_announcement));
     }
 }

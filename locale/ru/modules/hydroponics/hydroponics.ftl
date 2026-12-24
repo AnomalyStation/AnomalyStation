@@ -6,7 +6,7 @@ plant = { $a1 ->
 # machine draft
 s-auto-grow-functionality-shuts-off = Функция автороста { CASE($a1, "gen") } отключается!
 # machine draft
-it-has-planted = Посажено: { $a1 }.
+it-has-planted = Посажено: { CASE($a1, "nom") }.
 # machine draft
 its-dead = Оно мертво!
 # machine draft
@@ -26,7 +26,7 @@ its-filled-with-weeds = Оно заполнено сорняками!
 # machine draft
 its-filled-with-tiny-worms = Оно набито крошечными червями!
 # machine draft
-the-is-overtaken-by-some = На месте { CASE($a1, "gen") } теперь растёт: { $a2 }!
+the-is-overtaken-by-some = На месте { CASE($a1, "gen") } теперь растёт: { CASE($a2, "nom") }!
 # machine draft
 suddenly-mutates-into = { CAPITALIZE(CASE($a1, "nom")) } вдруг мутирует в { CASE($a2, "acc") }!
 # machine draft
@@ -138,9 +138,9 @@ you-plant = Вы сажаете { CASE($a1, "acc") }.
 # machine draft
 the-status-display-reads-tray-efficiency = Дисплей состояния показывает: эффективность грядки <b>{ $a1 }%</b>.
 # machine draft
-you-carefully-shear-the-genes-off-of = Вы аккуратно срезаете гены с растения { $a1 }, и оно выглядит ослабшим.
+you-carefully-shear-the-genes-off-of = Вы аккуратно срезаете гены с растения { CASE($a1, "nom") }, и оно выглядит ослабшим.
 # machine draft
-you-carefully-integrate-the-grafted-plan = Вы аккуратно приживляете привитую ветвь к растению { $a1 }, наделяя его чертой { $a2 }.
+you-carefully-integrate-the-grafted-plan = Вы аккуратно приживляете привитую ветвь к растению { CASE($a1, "nom") }, наделяя его чертой { $a2 }.
 # machine draft
 use-ctrl-click-to-activate-autogrow-rmb = <b>Ctrl+клик</b> включает автовыращивание. <b>ПКМ</b> опустошает запас удобрений в лотке.
 # machine draft
@@ -178,12 +178,12 @@ compost = В компост
 # machine draft
 activate-auto-grow = Включить автовыращивание
 # machine draft
-name-plant = { CASE($a1, "nom") } ({ $a2 })
-    .gen = { CASE($a1, "gen") } ({ $a2 })
-    .dat = { CASE($a1, "dat") } ({ $a2 })
-    .acc = { CASE($a1, "acc") } ({ $a2 })
-    .ins = { CASE($a1, "ins") } ({ $a2 })
-    .pre = { CASE($a1, "pre") } ({ $a2 })
+name-plant = { CASE($a1, "nom") } ({ CASE($a2, "nom") })
+    .gen = { CASE($a1, "gen") } ({ CASE($a2, "nom") })
+    .dat = { CASE($a1, "dat") } ({ CASE($a2, "nom") })
+    .acc = { CASE($a1, "acc") } ({ CASE($a2, "nom") })
+    .ins = { CASE($a1, "ins") } ({ CASE($a2, "nom") })
+    .pre = { CASE($a1, "pre") } ({ CASE($a2, "nom") })
     .gender = { GENDER($a1) }
 # machine draft
 plant-trait-removal = Удаление свойства растения

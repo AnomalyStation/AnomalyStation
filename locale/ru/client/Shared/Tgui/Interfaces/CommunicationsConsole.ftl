@@ -89,7 +89,7 @@ message-to-transmit-to-via-quantum-entan = Сообщение для перед�
 # machine draft
 abnormal-routing-coordinates = [АНОМАЛЬНЫЕ КООРДИНАТЫ МАРШРУТИЗАЦИИ]
 # machine draft
-cr = { $a1 } кр
+cr = { $a1 } кр.
 # machine draft
 you-need-more = Не хватает: { $a1 } { $a2 }.
 # machine draft

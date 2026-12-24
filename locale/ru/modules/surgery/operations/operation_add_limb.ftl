@@ -37,7 +37,7 @@ you-begin-to-to-s-body = Вы начинаете прикреплять { $a1 } 
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 begins-to-to-s-body = { CAPITALIZE($a1) } начинает прикреплять { $a2 } { $a3 } к телу у { CASE($a4, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
-begins-to-something-to-s-body = { CAPITALIZE($a1) } начинает прикреплять { $a2 } к телу у { CASE($a3, "gen") }.
+begins-to-something-to-s-body = { CAPITALIZE($a1) } начинает прикреплять { CASE($a2, "acc") } к телу у { CASE($a3, "gen") }.
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
 begins-to-to-your-body = { CAPITALIZE($a1) } прикрепляет { $a2 } { $a3 } к вашему телу!
 # BandaStation: code/modules/surgery/operations/operation_add_limb.dm
