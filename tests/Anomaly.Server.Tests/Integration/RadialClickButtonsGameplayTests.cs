@@ -1,9 +1,13 @@
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.Models;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
+using Anomaly.Server.Tests.Client.Render;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.GlobalProcs;
 
@@ -174,6 +178,85 @@ public class RadialClickButtonsGameplayTests
             Assert.False(In(w, () => Dm.truthy(table.is_flipped)), "the server rechecks a stale choice against the current state");
         }
         Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
+
+    // The client's ReplicaTables (godot/scripts/Render, not in this test project): the replica's tables for the compositor.
+    private sealed class Tables(ReplicaWorld replica) : IAppearanceSource
+    {
+        public bool TryGetAppearance(TableRef reference, out AppearanceEntry entry) => replica.TryGetAppearance(reference, out entry);
+        public string ResolveString(TableRef reference) => replica.ResolveString(reference);
+        public string ResolveResource(TableRef reference) => replica.ResolveResource(reference);
+    }
+
+    // Small sheets of one state each, whose pictures are read when the test opens the gate.
+    private sealed class GatedSheets : IIconFiles
+    {
+        public readonly ManualResetEventSlim Gate = new(false);
+        private readonly MemoryIconFiles _files = new();
+
+        public void Add(string sheet, string state)
+        {
+            _files.Text(System.IO.Path.ChangeExtension(sheet, ".json"), "{\"version\":\"4.0\",\"width\":4,\"height\":4,\"sheetWidth\":4,\"sheetHeight\":4,\"states\":[{\"name\":\""
+                + state + "\",\"dirs\":1,\"frames\":1,\"delays\":null,\"loop\":0,\"rewind\":false,\"movement\":false,\"hotspot\":null,\"first\":0,\"rects\":[[0,0,4,4]]}]}");
+            _files.Files[System.IO.Path.ChangeExtension(sheet, ".png")] = PngEncoder.Encode(Raster.Solid(4, 4, 0xFF0000FF), 6, 8, 0, false);
+        }
+
+        public bool TryRead(string relativePath, out byte[] bytes)
+        {
+            if (relativePath.EndsWith(".png", StringComparison.Ordinal))
+                Gate.Wait(TimeSpan.FromSeconds(10));
+            return _files.TryRead(relativePath, out bytes);
+        }
+    }
+
+    /// <summary>
+    /// A table flipped for the first time changes to a sheet the client has not read yet. MapRenderer keeps the upright table drawn until it is in;
+    /// it drew nothing from then on, while the table could still be aimed at.
+    /// </summary>
+    [Fact]
+    public void A_table_flipped_for_the_first_time_stays_drawn_on_the_client_while_its_sheet_loads()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5317, TimeoutSteps = 8000 });
+        RealHeadlessWorld.Player p = w.Join("Alice");
+        var table = Beside<obj_structure_table>(w, w.MobOf(p), Dm.EAST);
+        w.Run(Second);
+        ReplicaWorld replica = p.Session.Replica;
+        var tables = new Tables(replica);
+        (TableRef Look, string Sheet, string State) Shown()
+        {
+            Assert.True(replica.TryGet(table.dm_id, out ReplicaEntity seen));
+            Assert.True(replica.TryGetAppearance(seen.State.Appearance, out AppearanceEntry entry));
+            return (seen.State.Appearance, replica.ResolveResource(entry.Icon), replica.ResolveString(entry.IconState));
+        }
+        var upright = Shown();
+
+        PickTableAction(p, table, TableEntries(w, p, table), "Flip", asList: false);
+        w.Run(8 * Second);
+        Assert.True(In(w, () => Dm.truthy(table.is_flipped)));
+        var flipped = Shown();
+        Assert.Equal("icons/obj/flipped_tables.dmi", flipped.Sheet);
+        Assert.NotEqual(upright.Sheet, flipped.Sheet);
+        ModelCatalog catalog = ModelCatalog.Parse(System.IO.File.ReadAllText(ModelCatalog.Locate()));
+        Assert.NotNull(catalog.Find(upright.Sheet, upright.State));
+        Assert.EndsWith("_flipped", catalog.Find(flipped.Sheet, flipped.State)?.Id);
+        Assert.True(replica.TryGet(table.dm_id, out ReplicaEntity entity));
+        Assert.Equal(RenderKind.Table, PropKinds.Classify(entity.TypePath, flipped.State));
+
+        var sheets = new GatedSheets();
+        sheets.Add(flipped.Sheet, flipped.State);
+        var compositor = new AppearanceCompositor(new IconLibrary(sheets) { Background = true });
+        Assert.True(StaticPropRule.KeepsOldLook(drawn: true, byModel: true, piece: true));
+        Assert.True(compositor.IsLoading(tables, flipped.Look), "the upright table stays on screen");
+
+        sheets.Gate.Set();
+        for (int i = 0; i < 1000 && compositor.Library.PendingCount > 0; i++)
+        {
+            compositor.Library.Pump();
+            Thread.Sleep(5);
+        }
+        Assert.Equal(1, compositor.Library.CompletedLoads);
+        Assert.False(compositor.IsLoading(tables, flipped.Look));
+        Assert.True(compositor.TryCompose(tables, flipped.Look, ByondDir.South, 0, out _), "the flipped table is drawn");
     }
 
     [Fact]
