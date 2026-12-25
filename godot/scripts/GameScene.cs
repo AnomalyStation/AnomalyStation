@@ -2144,7 +2144,7 @@ public partial class GameScene : Node3D
             _bodyTopOf = own;
             _bodyTop = 0f;
         }
-        if ((body.State.Posture & PostureBits.Lying) == 0 && _entities.TryGetPictureTop(own, out float top))
+        if ((body.State.Posture & PostureBits.Lying) == 0 && _entities.TryGetBodyTop(own, out float top))
             _bodyTop = top;
         bool covered = BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
         return BodyEyes.For(body.TypePath, _bodyTop, covered, BodyEyes.HeightCut(_feed.Replica, body.State.Appearance));
