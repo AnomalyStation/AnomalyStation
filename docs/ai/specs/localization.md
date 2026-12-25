@@ -205,6 +205,7 @@ the name changes. Snapshots and deltas are the same for every client.
 | `draft-export`, `draft-apply` | Lists for drafting and their return, marked as machine drafts. `--keys FILE` lists chosen keys with the Russian they have and their call sites; `--replace` puts an answer over a translation that is there. `--name` names the lists. |
 | `words` | Adds to `misc/verbs`, `misc/zones`, `misc/jobs`, `misc/says`, `misc/channels`, `misc/phrases` and `misc/emote_messages` the attack verbs (those of a touch and a push too), zone names, job titles, say verbs, radio channels, wounds' phrases and emote texts of the types' data that they lack, to `misc/speech` the lines and emotes of animals, robots and traders, to `misc/messages` the messages of the types' data that are sent whole (moods, quirks, mutations, brain traumas, reactions), and to `misc/labels` the values windows show that no entry has (programs, research nodes, circuit components and their ports, crate groups, accesses, design categories, wires, a vending machine's shelves and advertisements, the choices of a question), to `misc/descriptions`, `misc/names`, `misc/things` and `misc/tastes` the other texts of the types' data, and to `misc/strings` and `misc/speech` the whole lines of `../tgstation/strings`: run after the types are generated anew. |
 | `pieces` | Lists the messages whose call passes a bare English word (`build/locale/pieces.txt`), for `draft-export --keys`. |
+| `wiki-pages` | Asks the wiki of `--lang`'s `guidebook.toml` what it calls the guidebook's pages and writes their titles there. The only command that uses the network. |
 | `import-banda` | BandaStation's text, by key. |
 
 ### 3.7 What is removed from the branch
@@ -1054,6 +1055,60 @@ State: 171 new keys. Seen in the game: the examine box, the cargo console, the c
 - The fields named in the message about an edited ban are English.
 - A window that the player sized keeps its size, so its words may still be cut; so may those in a list that scrolls sideways inside a window.
 - A long name in the vending machine's grid can become as small as 60% of its size.
+
+**Done (2026-12-24): the Russian guidebook.** What was found and done:
+- **The wiki** (`bs.ss220.club`) is a MediaWiki (1.43) with an open API, the same calls the English download makes. Many of its pages
+  have Russian titles, and the /tg/station titles lead to them by redirects. It names no licence; its main page says it is based on the
+  /tg/station wiki.
+- **A language names its wiki as data**, in `godot/assets/locale/<code>/guidebook.toml` (`WikiSource`; `guidebook.md`, "The wiki of a
+  language"). A language without the file keeps the English wiki. The download is in a folder of its own.
+- **The titles** come from the tool's new command `wiki-pages`, which asks the wiki. Of the guidebook's 324 pages 149 have a Russian page (147
+  pages, for two of them answer to two titles). The other 175 fall back to English: 132 are not there, 43 are there but empty or in English.
+- **The parser** needed little: the names of namespaces, the `/index.php/` addresses and the link to a file the wiki lacks are not English there.
+- **The guidebook's own lines** (progress, the panel, a page's foot, the last edit) have keys; the crumbs and the foot of the game's own pages
+  are shown in the language.
+
+State: 13 new keys. Seen in the game: the download by the panel's button (147 of 147 pages), a page opened by its English title, its pictures
+downloaded, a page of tables. The English fallback was checked by tests only. Still open:
+- The new keys have no Russian (`build/locale/guidebook-to-draft.txt`).
+- The English pages are downloaded only while the game is in English; the panel does not say so.
+- 30 of the Russian pages are under "More", for that wiki gives them none of the categories the groups are made from.
+- The tables of the game's own pages (Controls, Maps, Settings) are English inside.
+- A link in a Russian page to a page the wiki has only in English is plain text, also when the English page is downloaded.
+- The wiki's pages change: run `wiki-pages` again before a release.
+
+**State at the end of 4.5 (2026-12-24).** 99,690 keys: 13,996 with a person's Russian, 84,693 machine drafts, 1,001 with none.
+A drafting pass over the keys with no Russian answered 232 and left the rest on purpose: texts for admins and developers,
+brands, formulas, key names, gibberish, what players type. Rules that the drafts of this day taught, now in the drafting
+instructions: a value shown bare stays English, so a sentence asks `WORD(...)` or `CASE(...)` for a word the game picked; a
+text made only of values still needs a Russian entry that asks for them (73 such entries were written); an adjective picked
+before a noun has one form, so the pair stands where the nominative fits (the ion laws were written again for it).
+Left of 4.5, none of it in the way of 4.6:
+- Lists that the server sorts keep their English order (input lists, radial menus, quirks, fish, jobs, cameras).
+- The guidebook: 175 of its 324 entries have no Russian page on the wiki and show the English one.
+- A window that was open when the language changed keeps its English data until it is opened again; a window the player sized
+  does not widen.
+- Laws that a player's silicon states aloud, engravings and tattoos of earlier rounds, a codeword that must be said exactly
+  stay as they are.
+- The machine drafts are not reviewed, and one term can have two translations ("ионный шторм", "ионная буря").
+
+**Done (2026-12-25): the guidebook in one download.** What was done:
+- **The game's own pages** (Controls, Maps, Settings) are in the client's language, their tables and foot included. Their titles stay English
+  in the code and are the pages' names in every language, so a bookmark or the last page is found again after a change of the language. They
+  use the keys of the Settings window; 11 texts, the download's lines among them, got new keys.
+- **The search** knows a page by the title the contents show and by its English title.
+- **One download brings both wikis**: the Russian pages, then the /tg/station wiki's for those that have none, in the English guidebook's own
+  folder, so neither language downloads a page again (`guidebook.md`, "The wiki of a language").
+- **Links** in a Russian page to a page that exists only in English open it: by its English title, by a redirect of the /tg/station wiki, and by
+  the title the Russian wiki gives its untranslated page (12 pages, the new table `[untranslated]` of `guidebook.toml`, written by `wiki-pages`).
+- "On this page" shows an English page's headings as the page has them; some were translated by chance.
+
+State: seen in the game from an empty folder: 147 Russian and 175 English pages in under two minutes, an English page with its own wiki's foot
+line, a link from a Russian page to it, the Controls and Settings pages, and "175 of 324 guides" in English. Search by a Russian name was checked by tests
+only. Still open:
+- The new keys have no Russian (`build/locale/guidebook2-to-draft.txt`).
+- "Delete the wiki" deletes the language's download only; the English pages that came with it are deleted with the game in English.
+- A Russian guidebook downloaded before this keeps plain text for such links until it is deleted and downloaded again.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

@@ -5,7 +5,7 @@ crafting-failed = Не удалось создать{ $a1 }
 # machine draft
 text = { $a1 }
 # BandaStation: code/datums/elements/slapcrafting.dm
-you-think-could-be-used-to-make = Вы думаете, что { CASE($a1, "acc") } можно использовать для создания: { $a2 }! Осмотрите еще раз для подробностей...
+you-think-could-be-used-to-make = Вы думаете, что { CASE($a1, "acc") } можно использовать для создания: { $a2 }! Осмотрите ещё раз для подробностей...
 # machine draft
 you-could-craft-by-applying-one-of = Вы могли бы создать { CASE($a1, "acc") }, применив к нему один из этих предметов!
 # BandaStation: code/datums/elements/slapcrafting.dm

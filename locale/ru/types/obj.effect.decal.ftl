@@ -481,7 +481,7 @@ obj-effect-decal-cleanable-insectguts = кишки насекомых
     .pre = кишках насекомых
     .gender = plural
 # BandaStation: code/game/objects/effects/decals/cleanable/mess.dm
-obj-effect-decal-cleanable-insectguts--desc = Один жук раздавлен. На его месте вырастут еще четыре.
+obj-effect-decal-cleanable-insectguts--desc = Один жук раздавлен. На его месте вырастут ещё четыре.
 # machine draft
 obj-effect-decal-cleanable-leaper_sludge = жижа прыгуна
     .gen = жижи прыгуна

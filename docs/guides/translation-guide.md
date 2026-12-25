@@ -25,6 +25,7 @@ locale/
 godot/assets/locale/
   ru/
     language.toml    the language's own name, genders and keyboard layout
+    guidebook.toml   the wiki the in-game guidebook downloads its guides from in this language
   fonts/             fonts for letters the game's pixel fonts lack
 ```
 
@@ -253,6 +254,7 @@ Before a pull request, run `check` and `stats`. `check` must report no problems.
 | `unkeyed` | for developers: lists the messages that the code shows to a player with no key; `--wrap` prepares them for `assign-keys` |
 | `pieces` | lists the messages that get an English word from the code, for `draft-export --keys` |
 | `assign-keys` | for developers: gives new text in the code a key and writes it into `locale/en`; `--client` does it for the interface |
+| `wiki-pages` | asks the wiki named in the language's `guidebook.toml` what it calls the guidebook's pages, and writes their titles there; it uses the network |
 | `import-banda` | does not work at the moment |
 
 `--lang CODE` limits `update`, `stats` and `check` to one language. The two draft commands use `ru` without it.
@@ -321,7 +323,12 @@ translation is no longer found. Translations are always safe to change.
 4. If the pixel fonts lack your letters, add a `.ttf` font to `godot/assets/locale/fonts/`, named after the font it
    stands in for (for example `Pixellari.<anything>.ttf`). Note its licence in `LICENSE.txt` there; the licence must
    allow redistribution.
-5. Start the game and choose the language in the settings. The option `--locale-misses=FILE` (with a full path) writes
+5. If there is a Space Station 13 wiki in your language that runs on MediaWiki, the guidebook can download its guides from
+   it. Make `godot/assets/locale/<code>/guidebook.toml` with the wiki's `name`, `host` and `articles` (what comes before a
+   page's title in its address, such as `/index.php/`), and `licence` and `licence_url` if the wiki states a licence. Then
+   run `wiki-pages --lang <code>`, which adds the titles of its pages. Never copy the wiki's text or pictures into the game.
+   Pages your wiki does not have are downloaded from the English /tg/station wiki. Without this file the guidebook uses only that one.
+6. Start the game and choose the language in the settings. The option `--locale-misses=FILE` (with a full path) writes
    the texts that had no translation to FILE, one a line, when the game closes.
 
 ## Not translated yet

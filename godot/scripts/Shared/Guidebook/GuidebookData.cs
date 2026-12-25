@@ -30,6 +30,18 @@ public sealed class GuidebookIndex
     public List<GuidebookPageInfo> Pages { get; set; } = new();
     /// <summary>The wiki's redirects to the listed pages (title to "Title" or "Title#Anchor"): a page downloaded later resolves its links and aliases with them.</summary>
     public Dictionary<string, string> Redirects { get; set; } = new();
+    /// <summary>Other names a page is found by when no page has that title: the /tg/station wiki's titles of a language's wiki pages.</summary>
+    [JsonIgnore]
+    public IReadOnlyDictionary<string, string> OtherTitles { get; set; } = new Dictionary<string, string>();
+
+    /// <summary>The title of the page a name of the wiki means: the page's own, or where the redirect of that name leads; null when it is not listed.</summary>
+    public string Find(string name)
+    {
+        if (Pages.Exists(p => p.Title == name))
+            return name;
+        string to = Redirects.GetValueOrDefault(name)?.Split('#')[0];
+        return to != null && Pages.Exists(p => p.Title == to) ? to : null;
+    }
 }
 
 /// <summary>One page of the contents.</summary>
@@ -43,6 +55,9 @@ public sealed class GuidebookPageInfo
     public string Url { get; set; }
     /// <summary>The page's last edit on the wiki, yyyy-MM-dd.</summary>
     public string Modified { get; set; }
+    /// <summary>The wiki whose download it was loaded from; null for one of the game's own pages.</summary>
+    [JsonIgnore]
+    public WikiSource Wiki { get; set; }
 }
 
 /// <summary>One page: its sections and its foot (the source and licence line).</summary>

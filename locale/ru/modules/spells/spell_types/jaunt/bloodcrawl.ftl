@@ -7,7 +7,7 @@ starts-to-sink-into = { CAPITALIZE(CASE($a1, "nom")) } начинает погр
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm
 sinks-into = { CAPITALIZE($a1) } погружается в { CASE($a2, "acc") }!
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm
-you-cannot-exit-yet = Вы еще не можете выйти!!
+you-cannot-exit-yet = Вы ещё не можете выйти!!
 # machine draft
 starts-to-bubble = { CAPITALIZE(CASE($a1, "nom")) } начинает пузыриться...
 # BandaStation: code/modules/antagonists/heretic/magic/space_crawl.dm

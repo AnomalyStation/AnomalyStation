@@ -82,7 +82,7 @@ is-thrown-towards-by = { CAPITALIZE(CASE($a1, "nom")) } брошен в стор
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 grabs-you-and-throws-you-towards = Вас хватает { $a1 } и бросает в сторону { CASE($a2, "gen") }!
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
-we-inflate-our-hand-into-a-strong = Мы надуваем руку, превращая ее в прочный щит.
+we-inflate-our-hand-into-a-strong = Мы надуваем руку, превращая её в прочный щит.
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm
 with-a-sickening-crunch-reforms-shield-i = С жутким хрустом { $a1 } превращает свой щит в руку!
 # BandaStation: code/modules/antagonists/changeling/powers/mutations.dm

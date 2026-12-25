@@ -18,3 +18,5 @@ type-what-you-want-to-know-pages = Type what you want to know. Pages, sections a
 pages-sections = { $a1 } pages, { $a2 } sections
 nothing-found-for-try-fewer-words = Nothing found for "{ $a1 }". Try fewer words.
 results = { $a1 } results
+last-edited-on-the-wiki = last edited on the wiki { $a1 }
+also = also

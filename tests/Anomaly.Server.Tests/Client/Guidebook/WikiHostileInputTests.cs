@@ -55,7 +55,7 @@ public class WikiHostileInputTests
         string root = NewFolder();
         try
         {
-            string folder = WikiDownloader.WikiFolder(root);
+            string folder = WikiSource.Tg.FolderIn(root);
             Directory.CreateDirectory(Path.Combine(folder, "pages"));
             File.WriteAllText(Path.Combine(folder, "index.json"), "{\"groups\":[\"Guides\"],\"pages\":[{\"title\":\"A\",\"file\":\"A\",\"group\":\"Guides\"}]}");
             File.WriteAllText(Path.Combine(folder, "pages", "A.json"), "{\"title\":\"A\",\"sections\":[null]}");
@@ -138,7 +138,7 @@ public class WikiHostileInputTests
         try
         {
             Dictionary<string, string> before = Snapshot(root);
-            var wiki = new GuidebookWiki(root, WikiFixture.Picture, () => new WikiClient(new WikiFixture { Delay = TimeSpan.FromMilliseconds(20) }, TimeSpan.Zero), WikiFixture.Titles);
+            var wiki = new GuidebookWiki(root, WikiFixture.Picture, _ => new WikiClient(new WikiFixture { Delay = TimeSpan.FromMilliseconds(20) }, TimeSpan.Zero), WikiFixture.Titles);
             Assert.True(wiki.StartPageDownload("Chemist"));
             var stages = new List<WikiDownloadStage>();
             wiki.Progress.OnStage = stage =>
@@ -173,7 +173,7 @@ public class WikiHostileInputTests
                 Assert.Equal((1, 0, 1), (result.Pages, result.Pictures, result.SkippedPictures));
             }
             Assert.DoesNotContain(fixture.Requests, r => r.Uri.AbsolutePath.Contains("Nothumb", StringComparison.Ordinal));
-            Assert.Empty(Directory.GetFiles(Path.Combine(WikiDownloader.WikiFolder(root), "images")));
+            Assert.Empty(Directory.GetFiles(Path.Combine(WikiSource.Tg.FolderIn(root), "images")));
         }
         finally
         {

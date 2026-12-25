@@ -1,9 +1,9 @@
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm
-we-prepare-our-sting-alt-click-or = Готовим жало. Используйте Alt+Клик или СКМ по цели, чтобы ужалить ее.
+we-prepare-our-sting-alt-click-or = Готовим жало. Используйте Alt+Клик или СКМ по цели, чтобы ужалить её.
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm
 we-retract-our-sting-we-cant-sting = Мы убираем свое жало, пока что мы не можем никого ужалить.
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm
-we-havent-prepared-our-sting-yet = Мы еще не подготовили наше жало!
+we-havent-prepared-our-sting-yet = Мы ещё не подготовили наше жало!
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm
 we-stealthily-sting = Мы незаметно жалим { $a1 }.
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm

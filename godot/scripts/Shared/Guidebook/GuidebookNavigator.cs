@@ -107,12 +107,13 @@ public sealed class GuidebookNavigator
             list.RemoveAt(0);
     }
 
-    /// <summary>A page by its title (exactly, else ignoring case); -1 when none has it.</summary>
+    /// <summary>A page by its title (exactly, else ignoring case, else by its other name, <see cref="GuidebookIndex.OtherTitles"/>); -1 when none has it.</summary>
     public int FindPage(string title)
     {
         if (string.IsNullOrEmpty(title))
             return -1;
-        return _byTitle.TryGetValue(title, out int page) ? page : _byTitleIgnoringCase.TryGetValue(title, out page) ? page : -1;
+        return _byTitle.TryGetValue(title, out int page) ? page : _byTitleIgnoringCase.TryGetValue(title, out page) ? page
+            : _data.Index.OtherTitles.TryGetValue(title, out string other) && _byTitle.TryGetValue(other, out page) ? page : -1;
     }
 
     /// <summary>The section of a page with that anchor (exactly, else ignoring case); 0 (the top) when none has it.</summary>

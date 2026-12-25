@@ -3,7 +3,7 @@ no-dont-my-gloves-auuuuurgh = Нет! Не надо! Только не мои п
 # BandaStation: code/datums/mood_events/drug_events.dm
 i-think-i-took-a-bit-too = Кажется, я немного переборщил с { CASE($a1, "ins") }!
 # BandaStation: code/datums/mood_events/drug_events.dm
-i-could-use-some = Вот бы еще немножечко { CASE($a1, "gen") }...
+i-could-use-some = Вот бы ещё немножечко { CASE($a1, "gen") }...
 # BandaStation: code/datums/mood_events/drug_events.dm
 i-really-need = Мне очень нужно { CASE($a1, "gen") }.
 # BandaStation: code/datums/mood_events/drug_events.dm

@@ -35,7 +35,7 @@ you-reach-out-and-catch-as-it-3 = Вы протягиваете руку и ло
 # machine draft
 you-reach-out-and-catch-as-it-4 = Вы протягиваете руку и ловите { CASE($a1, "acc") }, вылетающ{ GENDER($a1) ->
         [female] ую
-        [neuter] ее
+        [neuter] её
         [plural] ие
        *[male] ий
     } из { CASE($a2, "gen") }. Круто. Правда, { CASE($a3, "nom") } бол{ GENDER($a3) ->

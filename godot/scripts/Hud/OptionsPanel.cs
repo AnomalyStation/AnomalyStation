@@ -242,7 +242,7 @@ public partial class OptionsPanel : PanelContainer
         VBoxContainer voiced = Group(speech, "speech.languages", Tx.languages.Text, false);
         voiced.AddChild(new Label { Text = Tx.languages_to_voice_and_recognize_a_line.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart });
         var languages = new GridContainer { Columns = 3 };
-        Describe(languages, Tx.languages_to_voice_and_recognize.Text, () => "any of " + string.Join(", ", SpeechLanguages.All.Select(l => l.Name)));
+        Describe(languages, Tx.languages_to_voice_and_recognize.Text, () => Loc.T(Tx.any_of, string.Join(", ", SpeechLanguages.All.Select(l => Loc.T(l.Name)))));
         foreach ((string code, string name) in SpeechLanguages.All)
         {
             var pick = new CheckBox { Text = name, ButtonPressed = options.SpeechLanguageCodes.Contains(code) };
@@ -511,7 +511,7 @@ public partial class OptionsPanel : PanelContainer
     {
         var box = new CheckButton { Text = text, ButtonPressed = value, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         box.Toggled += pressed => Apply(() => set(pressed));
-        Describe(box, text, () => "on or off");
+        Describe(box, text, () => Loc.T(Tx.on_or_off));
         return box;
     }
 

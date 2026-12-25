@@ -354,9 +354,9 @@ public partial class GuidebookWindow : PanelContainer
         bool own = GuidebookGenerated.IsGenerated(info);
         _pageTitle.Text = info.Title;
         _shownTitle = own ? null : info.Title;
-        _meta.Text = own ? Loc.T(Tx.the_games_own_page_made_from_its, info.Group) : info.Group + (string.IsNullOrEmpty(info.Modified) ? "" : "  ·  last edited on the wiki " + info.Modified);
-        _crumbs.Text = info.Group + "  ›  " + info.Title;
-        _foot.Text = page.Foot ?? "";
+        _meta.Text = own ? Loc.T(Tx.the_games_own_page_made_from_its, info.Group) : Loc.T(info.Group) + (string.IsNullOrEmpty(info.Modified) ? "" : "  ·  " + Loc.T(Tx.last_edited_on_the_wiki, info.Modified));
+        _crumbs.Text = Loc.T(info.Group) + "  ›  " + Loc.T(info.Title);
+        _foot.Text = info.Wiki?.Foot(info.Title, info.Url, translated: true) ?? page.Foot ?? "";
         _back.Disabled = !_nav.CanGoBack;
         _forward.Disabled = !_nav.CanGoForward;
         UpdateStar();
@@ -388,7 +388,8 @@ public partial class GuidebookWindow : PanelContainer
                 continue;
             any = true;
             int at = s;
-            var entry = new Button { Text = section.Heading, Flat = true, Alignment = HorizontalAlignment.Left, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = section.Heading };
+            var entry = new Button { Text = section.Heading, Flat = true, Alignment = HorizontalAlignment.Left, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = section.Heading,
+                AutoTranslateMode = AutoTranslateModeEnum.Disabled }; // as the page has it, whose text may be in English
             entry.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.Guidebook));
             entry.AddThemeFontSizeOverride("font_size", 13);
             entry.AddThemeColorOverride("font_color", _look.Dim);
@@ -472,7 +473,7 @@ public partial class GuidebookWindow : PanelContainer
             _body.ScrollToParagraph(_sectionParagraphs[section]);
     }
 
-    private static readonly Regex ImageTag = new(@"\[img width=(\d+) height=(\d+)\](" + Regex.Escape(GuidebookImages.ResPrefix) + @"[^\[\]]+)\[/img\]", RegexOptions.Compiled);
+    private static readonly Regex ImageTag = new(@"\[img width=(\d+) height=(\d+)\](res://guidebook-wiki(?:-[A-Za-z0-9._-]+)?/images/[^\[\]]+)\[/img\]", RegexOptions.Compiled);
 
     // The widest picture the page shows at its size (GuidebookImages.PageSize); a wider one is drawn smaller (LoadImages makes it that size).
     // shortcut: measured when the page opens; a page left open while the window is resized keeps its pictures' sizes until it is opened again.
@@ -526,7 +527,7 @@ public partial class GuidebookWindow : PanelContainer
                 keep[path] = had;
                 continue;
             }
-            string file = GuidebookImages.FileOf(_wiki.Folder, path);
+            string file = _wiki.PictureFile(path);
             if (file == null || !File.Exists(file))
                 continue; // a missing picture shows nothing in its place
             Image image = Image.LoadFromFile(file);
@@ -708,7 +709,7 @@ public partial class GuidebookWindow : PanelContainer
             empty.AddChild(text);
             var tries = new HFlowContainer();
             foreach (string suggestion in GuidebookPalette.Suggestions)
-                tries.AddChild(SmallButton(suggestion, () => OpenPalette(suggestion)));
+                tries.AddChild(SmallButton(suggestion, () => OpenPalette(Loc.T(suggestion))));
             empty.AddChild(tries);
             _results.AddChild(Padded(empty));
             _stat.Text = Loc.T(Tx.pages_sections, _data.Pages.Count, _search.DocumentCount);
@@ -729,13 +730,13 @@ public partial class GuidebookWindow : PanelContainer
             var row = new PanelContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand };
             row.AddThemeStyleboxOverride("panel", RowBox(n == _palette.Selected));
             var lines = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-            var title = new StringBuilder("[b]").Append(GuidebookData.Escape(info.Title)).Append("[/b]");
+            var title = new StringBuilder("[b]").Append(GuidebookData.Escape(Loc.T(info.Title))).Append("[/b]");
             if (!string.IsNullOrEmpty(section.Heading))
                 title.Append(" [color=#").Append(accent).Append("]› ").Append(GuidebookData.Escape(section.Heading)).Append("[/color]");
             if (hit.Via != null)
-                title.Append(" [color=#").Append(accent).Append("](also \"").Append(GuidebookData.Escape(hit.Via)).Append("\")[/color]");
+                title.Append(" [color=#").Append(accent).Append("](").Append(Loc.T(Tx.also)).Append(" \"").Append(GuidebookData.Escape(hit.Via)).Append("\")[/color]");
             title.Append("   [color=#").Append(dim).Append("][font_size=").Append(_options.Sizes.MenuPixels(12)).Append(']')
-                .Append(GuidebookData.Escape(info.Group)).Append("[/font_size][/color]");
+                .Append(GuidebookData.Escape(Loc.T(info.Group))).Append("[/font_size][/color]");
             lines.AddChild(Rich(title.ToString(), 15));
             lines.AddChild(Rich(Marked(hit.Excerpt, hit.Marks, accent), 13, _look.Dim));
             row.AddChild(lines);
@@ -937,6 +938,7 @@ public partial class GuidebookWindow : PanelContainer
     public override void _EnterTree()
     {
         InterfaceThemes.Changed += ApplyTheme;
+        Loc.Changed += OnLanguageChanged;
         if (_titleBar != null)
             ApplyTheme();
     }
@@ -944,6 +946,7 @@ public partial class GuidebookWindow : PanelContainer
     public override void _ExitTree()
     {
         InterfaceThemes.Changed -= ApplyTheme;
+        Loc.Changed -= OnLanguageChanged;
         _wiki?.Cancel(); // leaving the game stops a download; the earlier one stays
         if (Visible)
             SaveLastPlace(); // leaving the game with the window open: it opens there next time

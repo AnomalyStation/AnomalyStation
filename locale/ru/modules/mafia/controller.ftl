@@ -51,4 +51,4 @@ you-sign-up-for-mafia = Вы вошли в мафию.
 # BandaStation: code/modules/mafia/controller.dm
 sorry-the-starting-mafia-game-has-too = Извините, в начинающейся игре слишком много игроков, и вы не были включены в игру.
 # BandaStation: code/modules/mafia/controller.dm
-youre-still-signed-up-getting-messages-f = Вы все еще остаетесь зарегистрированным, получаете сообщения от текущего раунда и имеете шанс присоединиться, когда закончится рунд который начался сейчас.
+youre-still-signed-up-getting-messages-f = Вы все ещё остаетесь зарегистрированным, получаете сообщения от текущего раунда и имеете шанс присоединиться, когда закончится рунд который начался сейчас.

@@ -36,7 +36,6 @@ press-again-to-delete = Press again to delete
 this-deletes-every-guide-and-picture-dow = This deletes every guide and picture downloaded from the wiki.
 download-this-guide = Download this guide
 download-pictures = Download pictures
-this-guide-is-on-the-tg-station = This guide is on the /tg/station wiki and has not been downloaded yet. Once downloaded, it stays on your computer.
 shout = Shout
 emotes = Emotes
 corner-controls = Corner controls

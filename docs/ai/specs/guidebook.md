@@ -40,7 +40,9 @@ search palette).
   (`KeyBindings.ClassicTg`), DV720, and marks keys the player changed from it), the
   maps (read from the client's own `maps/map_jsons`, the folder the server's map vote reads: no message tells the
   client the server's list, so a server with other maps than the client's install is not reflected), and the settings (each option's name and range as the Settings window has them). Their
-  titles name what they list. They are marked as the game's own, not the wiki's.
+  titles name what they list. They are marked as the game's own, not the wiki's. They are in the client's language and are made
+  again when it changes; a page keeps its English title as its name (links, bookmarks, the last page), so it is the same page in
+  every language.
 
 ## Downloading (opt-in)
 
@@ -84,7 +86,7 @@ search palette).
   anchor is matched when it is followed (as written, its legacy decoding, or another case), since the page it names
   may be downloaded later.
 - **Downloaded content is untrusted.**
-  - HTTPS to `wiki.tgstation13.org` only (its default port, no user name): every address, the API's thumbnail
+  - HTTPS to `wiki.tgstation13.org` only, or to the one host of the language's wiki (its default port, no user name): every address, the API's thumbnail
     addresses included, is checked before the request; a redirect is followed (at most 3) only when it stays on that
     host over HTTPS, and one off it is refused.
   - Size caps: 1 MiB for an `action=query` answer, 4 MiB for a page (`action=parse`; the largest page is about
@@ -112,6 +114,40 @@ search palette).
     so in the panel; the downloaded part and its search index are made together, and any failure of them falls back
     to the game's own pages.
 
+## The wiki of a language
+
+- A language can name a wiki of its own in `godot/assets/locale/<code>/guidebook.toml`: `name`, `host`, `articles` (the path
+  its page addresses start with), `api`, `licence` and `licence_url` when the wiki states one, and the table `[pages]`, each
+  of the guidebook's pages by its /tg/station title with that wiki's title. `WikiSource` reads it. A language without the
+  file keeps the /tg/station wiki. Russian names BandaStation's wiki (D368).
+- Nothing of that wiki ships but the titles of its pages. The panel, the download, its limits and its rules are the ones
+  above; only the host is another. Where the wiki names no licence, a page's foot says so.
+- Its download is in a folder of its own, `user://guidebook/wiki-<code>/`, and its pictures have a path prefix of their own
+  (`res://guidebook-wiki-<code>/images/`), so no two wikis overwrite each other. "Delete the wiki" deletes the one of the
+  language in use and, in a language with a wiki of its own, the English pages too, which the same download brought.
+- A page the language's wiki does not have, or has only in English, is shown from the /tg/station wiki. "Get guides from the
+  wiki" downloads both, one after the other: the language's pages, then from the /tg/station wiki the pages it lacks. The line
+  names the wiki ("Downloading 12 of 175 guides in English from wiki.tgstation13.org") and each wiki fills half of the bar.
+  While nothing is downloaded in the language, all downloaded English pages are shown.
+- The English pages go into the English guidebook's own folder, `wiki/`. Its `index.json` lists all 324 pages, also those not
+  downloaded because the language has them, so nothing is downloaded twice: in English the panel says "175 of 324 guides" and
+  "Update the guides" gets the others. A page left out keeps in the index the last edit of the text on disk, so a later download
+  still sees that it changed.
+- When the download stops at the /tg/station wiki, the language's pages stay and are shown; the pages still missing are listed
+  among the guides left out, as "not in this language".
+- A link in a page of the language to a name its wiki has no page of is kept in the page's file and settled when the pages load
+  (`GuidebookWiki.Load`): it opens the /tg/station wiki's page of that name or redirect, or the language's page when that wiki
+  has the page under another name; a name of neither wiki is plain text.
+- An English page's link, or a bookmark or the last page kept from English, opens the language's page of that name.
+- Changing the language in Settings cancels a download under way and loads the pages of the other wiki.
+- The table `[untranslated]` has the pages the wiki has in English only under a title of its own ("Позитронный мозг"), so that links
+  to them open the English page. The tool writes it with `[pages]`.
+- `[pages]` is written by the tool: `dotnet run --project tools/Anomaly.Tools.Locale -- wiki-pages --lang ru`. It asks the
+  wiki for each title: the page itself, where a redirect leads, or where the wiki's log says it was moved. It leaves out
+  empty pages and, for a language with letters of its own, pages with under a tenth of their letters in it.
+- The names of a wiki's namespaces are in its language ("Категория:", "Файл:"), so the download does not compare them. A title
+  with letters other than ASCII gets a file name with a hash of the title.
+
 ## The window (the contributor's mockup)
 
 - Opened from the Esc menu's "Guidebook" button; no key. A normal game window (moved, resized, remembered), the
@@ -129,6 +165,7 @@ search palette).
 - A palette over the window: as the player types, results come at once, ranked: page titles first, then the wiki's
   redirects as aliases ("SM" finds the Supermatter), section headings, then the text; section-level results that open
   the page at that section; at most two results per page; the matching words marked in a short excerpt.
+- In another language than English a page is found by the title the contents show and by its English one.
 - Typos tolerated in longer words, prefixes match, common English words ignored ("how do I arrest someone" finds
   Space Law's arresting procedure), old pages ranked down.
 - Keyboard: up and down choose, Enter opens, Esc closes. An empty search shows a few suggestions.

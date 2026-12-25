@@ -1,7 +1,7 @@
 # machine draft
 text = { $a1 }<br>
 # BandaStation: code/datums/mood.dm
-my-current-mental-status = <EM>Мое текущее ментальное состояние:</EM>
+my-current-mental-status = <EM>Моё текущее ментальное состояние:</EM>
 # BandaStation: code/datums/mood.dm
 my-hunger = Мой текущий голод:{" "}
 # BandaStation: code/datums/mood.dm
@@ -77,6 +77,6 @@ text-2 = &bull; { $a1 }<br>
 # BandaStation: code/datums/mood.dm
 i-dont-have-much-of-a-reaction = Сейчас у меня нет особой реакции на что-либо.
 # machine draft
-you-know-yourself-to-be = Вы знаете, что вы { $a1 }.<br>
+you-know-yourself-to-be = Ваш характер: { $a1 }.<br>
 # BandaStation: code/datums/mood.dm
 you-have-these-quirks = У вас имеются следующие модификаторы: { $a1 }.

@@ -41,7 +41,7 @@ public partial class OptionsPanel
         text.AddChild(_highlightList);
         // Describe the stable list once. Individual rule controls are rebuilt when rules change.
         Describe(_highlightList, Tx.highlight_rule_switches.Text,
-            () => string.Join(" / ", SettingsLayout.HighlightSwitches.Select(flag => I18n.T(flag.Label))));
+            () => string.Join(" / ", SettingsLayout.HighlightSwitches.Select(flag => Loc.T(flag.Label))));
         var add = new Button { Text = Tx.add_highlight_setting.Text, FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         add.Pressed += () =>
         {

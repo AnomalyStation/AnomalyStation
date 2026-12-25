@@ -17,7 +17,7 @@ finishes-performing-surgery-on-s-brain = { CAPITALIZE($a1) } заканчива�
 # BandaStation: code/modules/surgery/operations/operation_lobotomy.dm
 your-head-goes-totally-numb-for-a = Ваша голова на мгновение полностью немеет, боль просто невыносима!
 # BandaStation: code/modules/surgery/operations/operation_lobotomy.dm
-you-remove-the-wrong-part-causing-more = Вы удалили не ту часть, нанеся еще больше повреждений!
+you-remove-the-wrong-part-causing-more = Вы удалили не ту часть, нанеся ещё больше повреждений!
 # machine draft
 unsuccessfully-attempts-to-lobotomize = { CAPITALIZE(CASE($a1, "nom")) } безуспешно пытается сделать лоботомию { CASE($a2, "dat") }!
 # BandaStation: code/modules/surgery/operations/operation_bioware.dm

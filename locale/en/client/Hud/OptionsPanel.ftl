@@ -109,3 +109,5 @@ auto-the-closest-of-the-picked-languages = Auto (the closest of the picked langu
 system-language = System language
 language = Language
 monitors-own-x = Monitor's own ({ $a1 } x { $a2 })
+any-of = any of { $a1 }
+on-or-off = on or off

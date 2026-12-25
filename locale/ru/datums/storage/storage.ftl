@@ -1,7 +1,7 @@
 # BandaStation: code/datums/storage/storage.dm
 can-hold = { CAPITALIZE(CASE($a1, "nom")) } может вмещать: { $a2 }
 # BandaStation: code/datums/storage/storage.dm
-you-can-examine-this-further-to-check = Осмотрите подробнее, чтобы узнать, какие еще предметы могут поместиться.
+you-can-examine-this-further-to-check = Осмотрите подробнее, чтобы узнать, какие ещё предметы могут поместиться.
 # machine draft
 text = { $a1 }
 # BandaStation: code/datums/storage/storage.dm

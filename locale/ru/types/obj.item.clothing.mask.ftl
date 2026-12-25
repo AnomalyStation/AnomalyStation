@@ -655,7 +655,7 @@ obj-item-clothing-mask-madness_mask = маска Безумия
     .pre = маске Безумия
     .gender = female
 # BandaStation: code/modules/antagonists/heretic/items/madness_mask.dm
-obj-item-clothing-mask-madness_mask--desc = Маска, созданная из страданий существования. Заглянув в ее глаза, вы замечаете, как что-то смотрит на вас в ответ.
+obj-item-clothing-mask-madness_mask--desc = Маска, созданная из страданий существования. Заглянув в её глаза, вы замечаете, как что-то смотрит на вас в ответ.
 # machine draft
 obj-item-clothing-mask-mummy = маска мумии
     .gen = маски мумии

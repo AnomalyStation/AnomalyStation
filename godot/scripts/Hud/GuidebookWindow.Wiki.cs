@@ -2,11 +2,12 @@ using Anomaly.Client.Shared;
 using System.Globalization;
 using Godot;
 using Anomaly.Client.Shared.Guidebook;
+using Anomaly.Core.Locale;
 
 namespace Anomaly.Client.Hud;
 
 /// <summary>
-/// The guidebook's "/tg/station wiki" panel and a page's own Download (docs/ai/specs/guidebook.md, "Downloading"), drawn from
+/// The guidebook's panel of its wiki (the /tg/station wiki, or the one the client's language names) and a page's own Download (docs/ai/specs/guidebook.md, "Downloading"), drawn from
 /// <see cref="GuidebookWiki.Panel"/> and <see cref="GuidebookWiki.PageView"/>: under the contents, "Get guides from the wiki" in the accent
 /// colour downloads the list of guides and every guide's text; while it runs, a progress bar and Cancel; an error in the panel itself; once
 /// downloaded, how many guides, "Update the guides" and "Delete the wiki" (pressed twice). A page whose pictures are not downloaded yet shows a
@@ -28,11 +29,12 @@ public partial class GuidebookWindow
     private Control BuildWikiPanel()
     {
         _wiki = new GuidebookWiki(ShotRoot() ?? ProjectSettings.GlobalizePath(GuidebookWiki.CacheFolder), ToPicture);
+        _wiki.Use(LanguageWiki());
         _wikiPanel = new PanelContainer();
         var column = new VBoxContainer();
         column.AddThemeConstantOverride("separation", 6);
         _wikiPanel.AddChild(column);
-        _wikiTitle = new Label { Text = "/tg/station wiki" };
+        _wikiTitle = new Label { Text = LocaleData.Capitalize(_wiki.Source.Name), AutowrapMode = TextServer.AutowrapMode.WordSmart };
         _wikiTitle.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.GuidebookHeadings));
         _wikiTitle.AddThemeFontSizeOverride("font_size", 17);
         column.AddChild(_wikiTitle);
@@ -51,7 +53,7 @@ public partial class GuidebookWindow
             if (_wiki.Downloading)
                 _wiki.Cancel();
             else if (_wiki.StartDownload(DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)))
-                GD.Print($"[anomaly] guidebook: listing {GuidebookWikiPages.Titles.Length} pages from {WikiClient.Host} into {_wiki.Root}");
+                GD.Print($"[anomaly] guidebook: listing {_wiki.Source.Titles.Count} pages from {_wiki.Source.Host}{(_wiki.Source == WikiSource.Tg ? "" : " and the others from " + WikiSource.Tg.Host)} into {_wiki.Root}");
             UpdateWikiPanel();
         };
         column.AddChild(_wikiButton);
@@ -71,6 +73,31 @@ public partial class GuidebookWindow
         };
         column.AddChild(_wikiDelete);
         return _wikiPanel;
+    }
+
+    // the wiki of the client's language; the /tg/station wiki when the language names none
+    private static WikiSource LanguageWiki()
+    {
+        try
+        {
+            return Loc.Code == "en" ? WikiSource.Tg : WikiSource.Load(System.IO.Path.Combine(LocaleSetup.Root, Loc.Code));
+        }
+        catch (Exception e) when (e is FormatException or System.IO.IOException or UnauthorizedAccessException)
+        {
+            GD.PrintErr($"[anomaly] guidebook: the wiki of the language {Loc.Code}: {e.Message}; using the {WikiSource.Tg.Name}");
+            return WikiSource.Tg;
+        }
+    }
+
+    private void OnLanguageChanged()
+    {
+        if (_wiki == null)
+            return;
+        _wiki.Use(LanguageWiki());
+        _wikiTitle.Text = LocaleData.Capitalize(_wiki.Source.Name);
+        if (_data != null || _wiki.Loading != null)
+            StartLoading(); // also when the wiki stays: the game's own pages and the search are made in the language
+        UpdateWikiPanel();
     }
 
     /// <summary>The box above a page whose text or pictures are not downloaded yet: a line, its progress bar, a note and Download.</summary>
@@ -96,7 +123,7 @@ public partial class GuidebookWindow
             if (_wiki.DownloadingPage == title)
                 _wiki.Cancel();
             else if (title != null && _wiki.StartPageDownload(title))
-                GD.Print($"[anomaly] guidebook: downloading \"{title}\" from {WikiClient.Host}");
+                GD.Print($"[anomaly] guidebook: downloading \"{title}\"");
             UpdatePagePanel();
             UpdateWikiPanel();
         };
@@ -193,6 +220,7 @@ public partial class GuidebookWindow
 
     private void StepDownload()
     {
+        bool contents = _wiki.DownloadingPage == null;
         WikiDownloadStep step = _wiki.StepDownload();
         switch (step)
         {
@@ -209,6 +237,8 @@ public partial class GuidebookWindow
                 StartLoading(); // the new contents or page, then the panel says so
                 break;
         }
+        if (contents && step is WikiDownloadStep.Cancelled or WikiDownloadStep.Failed)
+            StartLoading(); // the guides downloaded before it stopped
         UpdateWikiPanel();
         UpdatePagePanel();
     }

@@ -13,17 +13,15 @@ public sealed class WikiStopException : Exception
 }
 
 /// <summary>
-/// The guidebook's only way to the network (docs/ai/specs/guidebook.md, "Downloading"): GET requests over HTTPS to the /tg/station wiki's host
-/// and nowhere else. A redirect is followed only when it stays on that host over HTTPS; every response has a size cap and every request counts
+/// The guidebook's only way to the network (docs/ai/specs/guidebook.md, "Downloading"): GET requests over HTTPS to the host of its wiki
+/// (<see cref="WikiSource"/>) and nowhere else. A redirect is followed only when it stays on that host over HTTPS; every response has a size cap and every request counts
 /// towards <see cref="TotalCap"/>; at most <see cref="MaxInFlight"/> requests are under way and their starts are at least
 /// <see cref="Spacing"/> apart, so the wiki sees a few requests a second. A generic User-Agent names the client and nothing about the player.
 /// The <see cref="HttpMessageHandler"/> is the tests' seam: they answer from fixtures and nothing goes to the network.
 /// </summary>
 public sealed class WikiClient : IDisposable
 {
-    public const string Host = "wiki.tgstation13.org";
     public const string UserAgent = "AnomalyStation-Guidebook/1.0";
-    public static readonly Uri Api = new("https://" + Host + "/api.php");
 
     public const int MaxInFlight = 2;
     public static readonly TimeSpan Spacing = TimeSpan.FromMilliseconds(250);
@@ -41,12 +39,17 @@ public sealed class WikiClient : IDisposable
     private DateTime _nextStart = DateTime.MinValue;
     private long _received;
 
+    /// <summary>The wiki it asks.</summary>
+    public WikiSource Source { get; }
+
     /// <param name="handler">null: the network (no automatic redirects, no cookies); a test's handler otherwise.</param>
     /// <param name="spacing">The least time between two requests' starts; null: <see cref="Spacing"/>.</param>
     /// <param name="totalCap">The cap on all the responses together; null: <see cref="TotalCap"/>.</param>
     /// <param name="timeout">How long one request may take, its body included; null: <see cref="Timeout"/>.</param>
-    public WikiClient(HttpMessageHandler handler = null, TimeSpan? spacing = null, long? totalCap = null, TimeSpan? timeout = null)
+    /// <param name="source">The wiki; null: <see cref="WikiSource.Tg"/>.</param>
+    public WikiClient(HttpMessageHandler handler = null, TimeSpan? spacing = null, long? totalCap = null, TimeSpan? timeout = null, WikiSource source = null)
     {
+        Source = source ?? WikiSource.Tg;
         handler ??= new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, AutomaticDecompression = DecompressionMethods.All };
         _http = new HttpClient(handler) { Timeout = System.Threading.Timeout.InfiniteTimeSpan }; // each request's own deadline covers its body too (GetAsync)
         _http.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
@@ -58,11 +61,6 @@ public sealed class WikiClient : IDisposable
     /// <summary>The bytes received so far.</summary>
     public long Received => Interlocked.Read(ref _received);
 
-    /// <summary>Whether the guidebook may fetch <paramref name="uri"/>: HTTPS, the wiki's host, its default port, no user name in it.</summary>
-    public static bool Allowed(Uri uri) =>
-        uri != null && uri.IsAbsoluteUri && uri.Scheme == Uri.UriSchemeHttps && string.Equals(uri.Host, Host, StringComparison.OrdinalIgnoreCase)
-        && uri.IsDefaultPort && uri.UserInfo.Length == 0;
-
     /// <summary>
     /// The body of <paramref name="uri"/>, at most <paramref name="maxBytes"/> long. Throws <see cref="HttpRequestException"/> (or
     /// <see cref="IOException"/>, <see cref="TimeoutException"/>) when this one request fails, and <see cref="WikiStopException"/> when the whole
@@ -73,7 +71,7 @@ public sealed class WikiClient : IDisposable
     {
         for (int hop = 0; ; hop++)
         {
-            if (!Allowed(uri))
+            if (!Source.Allows(uri))
                 throw new HttpRequestException("refused: " + (hop == 0 ? "not the wiki's address" : "a redirect off the wiki") + $" ({uri})");
             await _slots.WaitAsync(cancel).ConfigureAwait(false);
             try

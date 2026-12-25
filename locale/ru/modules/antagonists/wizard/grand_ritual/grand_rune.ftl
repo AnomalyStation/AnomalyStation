@@ -7,7 +7,7 @@ unusual-anomalous-energy-fluctuations-de = Необычные аномальны
 # BandaStation: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm
 its-power-seems-to-have-been-expended = Её сила, похоже, была исчерпана.
 # BandaStation: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm
-invoke-this-rune-more-times-to-complete = Задействуйте эту руну еще { $a1 } раз, чтобы завершить ритуал.
+invoke-this-rune-more-times-to-complete = Задействуйте эту руну ещё { $a1 } раз, чтобы завершить ритуал.
 # BandaStation: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm
 invoking-rune = призываем руну...
 # BandaStation: code/datums/elements/wall_tearer.dm

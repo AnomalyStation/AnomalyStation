@@ -163,7 +163,7 @@ public sealed class WikiFixture : HttpMessageHandler
 
     private HttpResponseMessage Answer(Uri uri)
     {
-        if (uri.Host != WikiClient.Host)
+        if (uri.Host != WikiSource.Tg.Host)
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Png(8, 8)) }; // never asked for, the tests check
         if (uri.AbsolutePath == "/api.php")
         {
@@ -228,8 +228,8 @@ public sealed class WikiFixture : HttpMessageHandler
                     new
                     {
                         size = 100, width = f.Width, height = f.Height,
-                        thumburl = f.Thumb == null ? null : f.Thumb.StartsWith("https:", StringComparison.Ordinal) ? f.Thumb : "https://" + WikiClient.Host + f.Thumb,
-                        url = "https://" + WikiClient.Host + "/images/originals/" + name, mime = "image/png",
+                        thumburl = f.Thumb == null ? null : f.Thumb.StartsWith("https:", StringComparison.Ordinal) ? f.Thumb : "https://" + WikiSource.Tg.Host + f.Thumb,
+                        url = "https://" + WikiSource.Tg.Host + "/images/originals/" + name, mime = "image/png",
                     },
                 },
             }
@@ -374,7 +374,7 @@ public sealed class WikiFixture : HttpMessageHandler
     private static readonly Lazy<(Result Result, string Folder, GuidebookData Data)> Shared = new(() =>
     {
         (Result result, string root) = Download();
-        string folder = WikiDownloader.WikiFolder(root);
+        string folder = WikiSource.Tg.FolderIn(root);
         return (result, folder, GuidebookData.Load(folder));
     });
 

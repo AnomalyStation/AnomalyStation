@@ -291,7 +291,7 @@ datum-mutation-extrastun = Две левые ноги
     .pre = Двух левых ногах
     .gender = plural
 # BandaStation: code/datums/mutations/body.dm
-datum-mutation-extrastun--desc = Мутация заменяет правую ногу еще одной левой ногой. Симптомы включают в себя поцелуй пола при каждом шаге.
+datum-mutation-extrastun--desc = Мутация заменяет правую ногу ещё одной левой ногой. Симптомы включают в себя поцелуй пола при каждом шаге.
 # machine draft
 datum-mutation-farsight = дальновидение
     .gen = дальновидения

@@ -793,7 +793,7 @@ obj-item-reagent_containers-condiment-soymilk = соевое молоко
     .pre = соевом молоке
     .gender = neuter
 # BandaStation: code/modules/reagents/reagent_containers/condiment.dm
-obj-item-reagent_containers-condiment-soymilk--desc = Соевое молоко. Божество прозрачное, но все еще питательное!
+obj-item-reagent_containers-condiment-soymilk--desc = Соевое молоко. Божество прозрачное, но все ещё питательное!
 # machine draft
 obj-item-reagent_containers-condiment-soysauce = соевый соус
     .gen = соевого соуса

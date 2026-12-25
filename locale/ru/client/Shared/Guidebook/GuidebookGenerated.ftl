@@ -12,3 +12,11 @@ b-name-on-the-server-b = [b]Имя на сервере[/b]
 the-maps-folders-map-jsons = map_jsons из папки карт.
 # machine draft
 the-settings-windows-rows = Строки окна настроек.
+# machine draft
+changed-from-the-preset = Изменено относительно набора:
+# machine draft
+keys = Клавиши
+# machine draft
+changed = (изменено)
+# machine draft
+unbound = (не назначено)

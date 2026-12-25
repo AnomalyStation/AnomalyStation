@@ -13,4 +13,8 @@
     <!-- TextGroup: the reader of the English texts, so what the tool writes is checked by what the game reads -->
     <ProjectReference Include="..\..\src\Core\DmShim\Anomaly.Core.DmShim.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- the titles of the guidebook's pages, for wiki-pages -->
+    <Compile Include="..\..\godot\scripts\Shared\Guidebook\GuidebookWikiPages.cs" LinkBase="Client" />
+  </ItemGroup>
 </Project>

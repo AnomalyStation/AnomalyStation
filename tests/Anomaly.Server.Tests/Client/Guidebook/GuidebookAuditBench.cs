@@ -54,7 +54,7 @@ public class GuidebookAuditBench
             string text = File.ReadAllText(Path.Combine(dump, e.GetProperty("html").GetString()));
             html[info.Title] = text;
             var categories = e.GetProperty("categories").EnumerateArray().Select(c => c.GetString()).ToList();
-            pages.Add(new WikiPage(info.Title, WikiDownloader.PageUrl(info.Title), info.Modified, text, categories));
+            pages.Add(new WikiPage(info.Title, WikiSource.Tg.PageUrl(info.Title), info.Modified, text, categories));
         }
         pages.Sort((a, b) => string.CompareOrdinal(a.Title, b.Title));
         var redirects = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(dump, "redirects.json")));

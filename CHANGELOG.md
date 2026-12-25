@@ -25,6 +25,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Texts the game puts together for windows and papers, the photocopier's forms and trading cards can be translated; lists sort by the shown names.
 - Shuttle docks and consoles, fax notices, phobias in the DSM book, blood stains and jobs in death moods can be translated too.
 - Alt-click hints, a silicon's laws on the status tab, and an item's force can be translated too; windows widen for longer words.
+- In Russian, the guidebook downloads its guides from the BandaStation wiki, when you ask for them.
+- That download also brings the English guides the Russian wiki lacks, and the guidebook's Controls, Maps and Settings pages are in your language.
 
 ### Fixed
 

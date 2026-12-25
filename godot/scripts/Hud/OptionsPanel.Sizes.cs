@@ -299,7 +299,7 @@ public partial class OptionsPanel
 
         page.AddChild(SizeNote(Tx.choose_an_area_then_a_size_hidden.Text));
         page.AddChild(areas);
-        Describe(areas, Tx.apply_icon_preset_to.Text, () => Tx.all_icons_hud_areas_groups_or_individual.Text);
+        Describe(areas, Tx.apply_icon_preset_to.Text, () => Loc.T(Tx.all_icons_hud_areas_groups_or_individual));
         foreach (string key in HudSizeSelection.Areas)
         {
             var button = new Button { ToggleMode = true, SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -335,7 +335,7 @@ public partial class OptionsPanel
             presets.AddChild(button);
             buttons.Add(percent, button);
         }
-        Describe(presets, Tx.icon_presets.Text, () => Tx.compact_75_standard_100_large_125.Text);
+        Describe(presets, Tx.icon_presets.Text, () => Loc.T(Tx.compact_75_standard_100_large_125));
 
         // Use the page's own scroll so a narrow settings column can still reach every group.
         refine.Toggled += open => { list.Visible = open; Refresh(); };

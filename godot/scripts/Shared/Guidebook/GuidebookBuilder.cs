@@ -14,15 +14,13 @@ public sealed record WikiPage(string Title, string Url, string Modified, string 
 public sealed class GuidebookBuilder
 {
     public const int MaxImageSide = 1024;
-    public const string Licence = "CC BY-NC-SA 4.0";
-    public const string LicenceUrl = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
-    public const string Source = "https://wiki.tgstation13.org/";
 
     /// <summary>The contents groups in order (the mockup's, without the groups the curation emptied; the game's own pages come in the client).</summary>
     public static readonly string[] Groups =
         { Tx.guides.Text, Tx.jobs.Text, Tx.game_modes_and_antagonists.Text, Tx.chemistry.Text, Tx.species.Text, Tx.objects.Text, Tx.locations.Text, Tx.more.Text };
 
     private readonly IReadOnlyList<WikiPage> _pages;
+    private readonly WikiSource _source;
     private readonly IReadOnlyDictionary<string, string> _redirects;
     private readonly Dictionary<string, WikiPage> _byTitle = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, LinkTarget> _aliases = new(StringComparer.OrdinalIgnoreCase);
@@ -31,8 +29,10 @@ public sealed class GuidebookBuilder
 
     /// <param name="pages">The downloaded pages, sorted by title.</param>
     /// <param name="redirects">Redirect title to its target ("Title" or "Title#Anchor").</param>
-    public GuidebookBuilder(IReadOnlyList<WikiPage> pages, IReadOnlyDictionary<string, string> redirects)
+    /// <param name="source">The wiki they are from; null: <see cref="WikiSource.Tg"/>.</param>
+    public GuidebookBuilder(IReadOnlyList<WikiPage> pages, IReadOnlyDictionary<string, string> redirects, WikiSource source = null)
     {
+        _source = source ?? WikiSource.Tg;
         _pages = pages;
         _redirects = redirects;
         foreach (WikiPage p in pages)
@@ -64,14 +64,17 @@ public sealed class GuidebookBuilder
         return null;
     }
 
-    /// <summary>A link's target in the guidebook: the page itself, else the page a redirect of that name leads to.</summary>
+    /// <summary>
+    /// A link's target in the guidebook: the page itself, else the page a redirect of that name leads to. Any other name on a language's wiki is
+    /// kept as it is: it may be one of the /tg/station wiki's pages, which is known when both downloads are loaded (<see cref="GuidebookWiki.Load"/>).
+    /// </summary>
     public LinkTarget? Resolve(string title, string anchor)
     {
         if (_byTitle.TryGetValue(title, out WikiPage page))
             return new LinkTarget(page.Title, anchor);
         if (_aliases.TryGetValue(title, out LinkTarget alias))
             return new LinkTarget(alias.Title, string.IsNullOrEmpty(anchor) ? alias.Anchor : anchor);
-        return null;
+        return _source == WikiSource.Tg ? null : new LinkTarget(title, anchor);
     }
 
     public static string GroupOf(IReadOnlyList<string> categories)
@@ -104,8 +107,15 @@ public sealed class GuidebookBuilder
         return unsafeName ? "_" + name.Substring(0, Math.Min(name.Length, MaxNameLength - 1)) : name;
     }
 
-    public static string Foot(WikiPage page) =>
-        $"From the /tg/station wiki: \"{page.Title}\" ({page.Url}). Licensed under {Licence} ({LicenceUrl}); wording unchanged, formatted for the game.";
+    // A page's file name. A title with letters a safe name drops gets a hash of itself, so its file does not depend on which other pages are listed.
+    private static string FileStem(string title)
+    {
+        string name = SafeName(title);
+        if (title.All(char.IsAscii))
+            return name;
+        string hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(title)), 0, 4);
+        return SafeName(name.Trim('_').Substring(0, Math.Min(name.Trim('_').Length, MaxNameLength - 9)) + "_" + hash);
+    }
 
     /// <summary>
     /// The full-size station maps are left out (the game has its own minimap): a picture on a page of the wiki's Maps
@@ -116,14 +126,14 @@ public sealed class GuidebookBuilder
         Math.Min(width, height) >= 1000 && shownOn.Any(p => p.Categories.Contains("Maps"));
 
     /// <summary>The wiki files a page shows (its file names as the converter reads them). Throws as the converter does on a page it cannot read.</summary>
-    public static HashSet<string> ImagesOf(WikiPage page)
+    public static HashSet<string> ImagesOf(WikiPage page, WikiSource source = null)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
         new PageConverter(page.Title, (_, _) => null, name =>
         {
             names.Add(name);
             return null;
-        }).Convert(page.Html);
+        }, source).Convert(page.Html);
         return names;
     }
 
@@ -160,9 +170,9 @@ public sealed class GuidebookBuilder
     {
         var index = new GuidebookIndex
         {
-            Source = Source,
-            Licence = Licence,
-            LicenceUrl = LicenceUrl,
+            Source = _source.PageUrl(""),
+            Licence = _source.Licence,
+            LicenceUrl = _source.LicenceUrl,
             Scraped = downloaded,
             Groups = Groups.ToList(),
             Redirects = new Dictionary<string, string>(_redirects, StringComparer.Ordinal),
@@ -170,7 +180,7 @@ public sealed class GuidebookBuilder
         var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (WikiPage wiki in _pages)
         {
-            string stem = SafeName(wiki.Title), file = stem;
+            string stem = FileStem(wiki.Title), file = stem;
             for (int n = 2; !files.Add(file); n++)
             {
                 string suffix = "_" + n; // within the name's length, so GuidebookData.Load takes it
@@ -191,8 +201,8 @@ public sealed class GuidebookBuilder
     /// <summary>One page converted: its sections with links and pictures resolved, the redirects to it as aliases, and its attribution.</summary>
     public GuidebookPage BuildPage(WikiPage wiki, IReadOnlyDictionary<string, ImageRef> images)
     {
-        var conv = new PageConverter(wiki.Title, Resolve, name => images.TryGetValue(name, out ImageRef r) ? r : null);
-        var page = new GuidebookPage { Title = wiki.Title, Foot = Foot(wiki), Sections = conv.Convert(wiki.Html) };
+        var conv = new PageConverter(wiki.Title, Resolve, name => images.TryGetValue(name, out ImageRef r) ? r : null, _source);
+        var page = new GuidebookPage { Title = wiki.Title, Foot = _source.Foot(wiki.Title, wiki.Url), Sections = conv.Convert(wiki.Html) };
         if (page.Sections.Count == 0)
             page.Sections.Add(new GuidebookSection());
         if (_aliasesOf.TryGetValue(wiki.Title, out var aliases))

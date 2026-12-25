@@ -16,6 +16,7 @@ public enum WikiDownloadStage { Starting, Pages, PictureList, Pictures, Writing 
 public sealed class WikiDownloadProgress
 {
     private int _stage, _done, _total;
+    private (int Part, int Of, string Host) _wiki = (0, 1, null);
     public WikiDownloadStage Stage => (WikiDownloadStage)Volatile.Read(ref _stage);
     public int Done => Volatile.Read(ref _done);
     public int Total => Volatile.Read(ref _total);
@@ -31,21 +32,32 @@ public sealed class WikiDownloadProgress
         OnStage?.Invoke(stage);
     }
 
+    /// <summary>A download from several wikis, one after the other: which one this is (from 0), of how many, and its host.</summary>
+    internal void Wiki(int part, int of, string host)
+    {
+        lock (this) _wiki = (part, of, host);
+        Set(WikiDownloadStage.Starting, 0);
+    }
+
     internal void Step() => Interlocked.Increment(ref _done);
 
-    /// <summary>The progress line ("Downloading 12 of 30 pictures") and the bar's fill, 0 to 1.</summary>
+    /// <summary>The progress line ("Downloading 12 of 30 pictures") and the bar's fill, 0 to 1 (over all the wikis, a like share for each).</summary>
     public (string Text, float Done) Describe()
     {
         int done = Done, total = Total;
-        float fill = Math.Clamp(done / (float)Math.Max(1, total), 0, 1);
+        (int part, int of, string host) wiki;
+        lock (this) wiki = _wiki;
+        float Whole(float fill) => (wiki.part + fill) / wiki.of;
+        float fill = Whole(Math.Clamp(done / (float)Math.Max(1, total), 0, 1));
         static string N(int v) => v.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
         return Stage switch
         {
-            WikiDownloadStage.Pages => (total > 1 ? $"Downloading {N(done)} of {N(total)} guides" : Tx.downloading_the_guide.Text, fill),
-            WikiDownloadStage.PictureList => ($"Finding {N(done)} of {N(total)} pictures", fill),
-            WikiDownloadStage.Pictures => ($"Downloading {N(done)} of {N(total)} pictures", fill),
-            WikiDownloadStage.Writing => (Tx.writing.Text, 1),
-            _ => (Tx.getting_the_list_of_guides_from_the.Text, 0),
+            WikiDownloadStage.Pages when wiki.of > 1 => (Loc.T(wiki.part == 0 ? Tx.downloading_guides_from : Tx.downloading_guides_in_english, N(done), N(total), wiki.host), fill),
+            WikiDownloadStage.Pages => (total > 1 ? Loc.T(Tx.downloading_guides, N(done), N(total)) : Tx.downloading_the_guide.Text, fill),
+            WikiDownloadStage.PictureList => (Loc.T(Tx.finding_pictures, N(done), N(total)), fill),
+            WikiDownloadStage.Pictures => (Loc.T(Tx.downloading_pictures, N(done), N(total)), fill),
+            WikiDownloadStage.Writing => (Tx.writing.Text, Whole(1)),
+            _ => (Tx.getting_the_list_of_guides_from_the.Text, Whole(0)),
         };
     }
 }
@@ -53,8 +65,8 @@ public sealed class WikiDownloadProgress
 /// <summary>A page's finished download: its pictures (downloaded, or on disk before) and the ones left out.</summary>
 public sealed record WikiPageResult(int Pictures, int SkippedPictures);
 
-/// <summary>A finished download of the guides' text: the contents, the guides downloaded, the ones kept (unchanged on the wiki) and the ones that failed.</summary>
-public sealed record WikiIndexResult(GuidebookIndex Index, int Downloaded, int Kept, int Failed);
+/// <summary>A finished download of the guides' text: the contents, the guides downloaded, the ones kept (unchanged on the wiki), the ones that failed and the ones left out because another wiki has them.</summary>
+public sealed record WikiIndexResult(GuidebookIndex Index, int Downloaded, int Kept, int Failed, int Covered = 0);
 
 /// <summary>
 /// Downloads the guidebook's wiki pages on the player's machine, when the player asks (docs/ai/specs/guidebook.md, "Downloading"), in two
@@ -78,25 +90,24 @@ public sealed class WikiDownloader
     private const int MaxContinues = 10;
     private const int MaxTitleLength = 255; // MediaWiki's own
 
-    public const string WikiFolderName = "wiki";
-
     private readonly WikiClient _client;
+    private readonly WikiSource _source;
     private readonly Func<byte[], WikiPicture> _picture;
     private readonly IReadOnlyList<string> _titles;
 
     /// <param name="picture">A downloaded picture's bytes to the file to keep (decoded, scaled to at most 1,024, encoded again); null when it is not a picture.</param>
-    /// <param name="titles">The pages the contents list; null: <see cref="GuidebookWikiPages.Titles"/>.</param>
-    public WikiDownloader(WikiClient client, Func<byte[], WikiPicture> picture, IReadOnlyList<string> titles = null)
+    /// <param name="titles">The pages the contents list; null: the wiki's (<see cref="WikiSource.Titles"/>).</param>
+    /// <param name="progress">The progress to write, when it goes on from another download; null: one of its own.</param>
+    public WikiDownloader(WikiClient client, Func<byte[], WikiPicture> picture, IReadOnlyList<string> titles = null, WikiDownloadProgress progress = null)
     {
         _client = client;
+        _source = client.Source;
         _picture = picture;
-        _titles = titles ?? GuidebookWikiPages.Titles;
+        _titles = titles ?? _source.Titles;
+        Progress = progress ?? new WikiDownloadProgress();
     }
 
-    public WikiDownloadProgress Progress { get; } = new();
-
-    /// <summary>The folder the downloaded wiki is in, under the guidebook's cache folder <paramref name="root"/>.</summary>
-    public static string WikiFolder(string root) => Path.Combine(root, WikiFolderName);
+    public WikiDownloadProgress Progress { get; }
 
     /// <summary>
     /// Downloads the contents, writes them as index.json in place of the earlier contents, then downloads the text of every listed page that is
@@ -107,25 +118,31 @@ public sealed class WikiDownloader
     /// </summary>
     /// <param name="root">The guidebook's cache folder (the client's user data folder).</param>
     /// <param name="downloaded">Today, yyyy-MM-dd.</param>
-    public async Task<WikiIndexResult> RunIndexAsync(string root, string downloaded, CancellationToken cancel)
+    /// <param name="covered">Listed titles whose text is not downloaded: another wiki has these pages. They are listed all the same, so the
+    /// contents are whole and a later download without <paramref name="covered"/> gets only them.</param>
+    public async Task<WikiIndexResult> RunIndexAsync(string root, string downloaded, CancellationToken cancel, IReadOnlyCollection<string> covered = null)
     {
         Progress.Set(WikiDownloadStage.Starting, _titles.Count);
         (Dictionary<string, Listed> found, Dictionary<string, string> redirects) = await Metadata(cancel).ConfigureAwait(false);
         List<WikiPage> pages = found.Values.DistinctBy(p => p.Title).OrderBy(p => p.Title, StringComparer.Ordinal)
-            .Select(p => new WikiPage(p.Title, PageUrl(p.Title), p.Modified, "", p.Categories)).ToList();
+            .Select(p => new WikiPage(p.Title, _source.PageUrl(p.Title), p.Modified, "", p.Categories)).ToList();
         if (pages.Count == 0)
             throw new WikiStopException("none of the guides is on the wiki");
-        var builder = new GuidebookBuilder(pages, redirects);
+        var builder = new GuidebookBuilder(pages, redirects, _source);
         GuidebookIndex index = builder.BuildIndex(downloaded);
-        index.Skipped = _titles.Where(t => !found.ContainsKey(t)).Select(t => t + ": not on the wiki").OrderBy(s => s, StringComparer.Ordinal).ToList();
-        string folder = WikiFolder(root), indexFile = Path.Combine(folder, "index.json"), imagesFolder = Path.Combine(folder, "images");
+        index.Skipped = _titles.Where(t => !found.ContainsKey(t)).Select(t => t + ": " + Tx.not_on_the_wiki.Text).OrderBy(s => s, StringComparer.Ordinal).ToList();
+        string folder = _source.FolderIn(root), indexFile = Path.Combine(folder, "index.json"), imagesFolder = Path.Combine(folder, "images");
         GuidebookIndex before = ReadIndex(indexFile);
         Directory.CreateDirectory(Path.Combine(folder, "pages"));
+        HashSet<string> left = (covered ?? Array.Empty<string>()).Where(found.ContainsKey).Select(t => found[t].Title).ToHashSet(StringComparer.Ordinal);
+        // the contents name the edit of the text on disk, so a later download sees that a page left out now has changed
+        foreach (GuidebookPageInfo info in index.Pages.Where(p => left.Contains(p.Title) && File.Exists(GuidebookData.PageFile(folder, p.File))))
+            info.Modified = before?.Pages.Find(p => p.Title == info.Title)?.Modified ?? "";
         cancel.ThrowIfCancellationRequested();
         WriteWhole(indexFile, JsonSerializer.Serialize(index, GuidebookData.Json));
 
         // shortcut: a page unchanged on the wiki keeps the file an earlier converter wrote; deleting the wiki and getting it again converts it anew
-        List<GuidebookPageInfo> fetch = index.Pages.Where(p => !Unchanged(before, p, folder)).ToList();
+        List<GuidebookPageInfo> fetch = index.Pages.Where(p => !left.Contains(p.Title) && !Unchanged(before, p, folder)).ToList();
         Progress.Set(WikiDownloadStage.Pages, fetch.Count);
         var failed = new ConcurrentBag<string>();
         var converting = new object(); // one page converted at a time: the downloads overlap, the converter's memory does not
@@ -133,10 +150,10 @@ public sealed class WikiDownloader
         {
             try
             {
-                WikiPage page = await Page(info.Title, info.Modified, ct).ConfigureAwait(false) with { Title = info.Title, Url = PageUrl(info.Title) };
+                WikiPage page = await Page(info.Title, info.Modified, ct).ConfigureAwait(false) with { Title = info.Title, Url = _source.PageUrl(info.Title) };
                 lock (converting)
                 {
-                    HashSet<string> shown = GuidebookBuilder.ImagesOf(page);
+                    HashSet<string> shown = GuidebookBuilder.ImagesOf(page, _source);
                     Dictionary<string, ImageRef> have = OnDisk(imagesFolder, shown);
                     GuidebookPage built = builder.BuildPage(page, have);
                     built.MissingPictures = shown.Count - have.Count;
@@ -158,7 +175,7 @@ public sealed class WikiDownloader
             WriteWhole(indexFile, JsonSerializer.Serialize(index, GuidebookData.Json));
             Progress.Step();
         }
-        return new WikiIndexResult(index, fetch.Count - failed.Count, index.Pages.Count - fetch.Count, failed.Count);
+        return new WikiIndexResult(index, fetch.Count - failed.Count, index.Pages.Count - left.Count - fetch.Count, failed.Count, left.Count);
     }
 
     // the contents downloaded before; null when there are none or they cannot be read (every page is downloaded again)
@@ -188,7 +205,7 @@ public sealed class WikiDownloader
     /// <param name="title">The page's title as the contents name it.</param>
     public async Task<WikiPageResult> RunPageAsync(string root, string title, CancellationToken cancel)
     {
-        string folder = WikiFolder(root);
+        string folder = _source.FolderIn(root);
         GuidebookIndex index = GuidebookData.ParseIndex(File.ReadAllText(Path.Combine(folder, "index.json")));
         GuidebookPageInfo info = index.Pages.Find(p => p.Title == title) ?? throw new WikiStopException("the page is not in the guidebook's contents");
 
@@ -197,8 +214,8 @@ public sealed class WikiDownloader
         HashSet<string> shown;
         try
         {
-            page = await Page(info.Title, info.Modified, cancel).ConfigureAwait(false) with { Title = info.Title, Url = PageUrl(info.Title) };
-            shown = GuidebookBuilder.ImagesOf(page); // converted once here: a page the converter cannot read stops like any other failure
+            page = await Page(info.Title, info.Modified, cancel).ConfigureAwait(false) with { Title = info.Title, Url = _source.PageUrl(info.Title) };
+            shown = GuidebookBuilder.ImagesOf(page, _source); // converted once here: a page the converter cannot read stops like any other failure
         }
         catch (Exception e) when (Skippable(e, cancel))
         {
@@ -238,7 +255,7 @@ public sealed class WikiDownloader
         GuidebookPage built;
         try
         {
-            built = new GuidebookBuilder(listed, index.Redirects).BuildPage(page, images);
+            built = new GuidebookBuilder(listed, index.Redirects, _source).BuildPage(page, images);
             GuidebookBuilder.FixAnchors(new GuidebookIndex { Pages = { info } }, new[] { built }, cancel);
         }
         catch (Exception e) when (Skippable(e, cancel))
@@ -273,9 +290,9 @@ public sealed class WikiDownloader
     // ---- the API
 
     /// <summary>An API address: api.php with these parameters, JSON in its format version 2.</summary>
-    public static Uri ApiUri(IEnumerable<(string Key, string Value)> parameters)
+    private Uri ApiUri(IEnumerable<(string Key, string Value)> parameters)
     {
-        var sb = new StringBuilder(WikiClient.Api.ToString()).Append('?');
+        var sb = new StringBuilder(_source.Api.ToString()).Append('?');
         foreach ((string key, string value) in parameters.Append(("format", "json")).Append(("formatversion", "2")))
             sb.Append(Uri.EscapeDataString(key)).Append('=').Append(Uri.EscapeDataString(value)).Append('&');
         sb.Length--;
@@ -343,9 +360,10 @@ public sealed class WikiDownloader
                             pages[title] = modified.Length >= 10 ? modified.Substring(0, 10) : "";
                         if (!categories.TryGetValue(title, out List<string> of))
                             categories[title] = of = new List<string>();
+                        // a namespace's name is in the wiki's language ("Категория:Guides"), so only its colon is looked for
                         foreach (JsonElement c in Items(page, "categories"))
-                            if (Title(c, "title") is string category && category.StartsWith("Category:", StringComparison.Ordinal) && of.Count < 100)
-                                of.Add(category.Substring("Category:".Length).Replace('_', ' '));
+                            if (Title(c, "title") is string category && category.IndexOf(':') is > 0 and int colon && of.Count < 100)
+                                of.Add(category.Substring(colon + 1).Replace('_', ' '));
                         foreach (JsonElement r in Items(page, "redirects"))
                             if (Title(r, "title") is string alias)
                                 redirects[alias] = Str(r, "fragment") is string f && f.Length > 0 ? title + "#" + Clip(f) : title;
@@ -378,12 +396,8 @@ public sealed class WikiDownloader
             throw new FormatException("no page text in the wiki's answer");
         string name = Title(parse, "title") ?? title;
         var categories = Items(parse, "categories").Select(c => Str(c, "category")).Where(c => c != null).Select(c => c.Replace('_', ' ')).ToList();
-        return new WikiPage(name, PageUrl(name), modified, html, categories);
+        return new WikiPage(name, _source.PageUrl(name), modified, html, categories);
     }
-
-    /// <summary>A page's address on the wiki, as the guidebook's attribution line names it.</summary>
-    public static string PageUrl(string title) =>
-        GuidebookBuilder.Source + string.Join("/", title.Replace(' ', '_').Split('/').Select(Uri.EscapeDataString)).Replace("%3A", ":");
 
     /// <summary>A picture's thumbnail address and its original size.</summary>
     private readonly record struct Thumb(Uri Url, int Width, int Height);
@@ -416,14 +430,14 @@ public sealed class WikiDownloader
                 continue;
             foreach (JsonElement page in Items(query, "pages"))
             {
-                if (Title(page, "title") is not string title || !title.StartsWith("File:", StringComparison.Ordinal))
+                if (Title(page, "title") is not string title || title.IndexOf(':') is not (> 0 and int colon)) // "File:" in the wiki's language
                     continue;
-                string name = title.Substring(5).Replace(' ', '_');
+                string name = title.Substring(colon + 1).Replace(' ', '_');
                 JsonElement info = Items(page, "imageinfo").FirstOrDefault();
                 if (!wanted.Contains(name) || info.ValueKind != JsonValueKind.Object)
                     continue;
                 string url = Str(info, "thumburl"); // the wiki's thumbnail only: with none, the picture is left out rather than its original fetched
-                if (url != null && Uri.TryCreate(url, UriKind.Absolute, out Uri uri) && WikiClient.Allowed(uri))
+                if (url != null && Uri.TryCreate(url, UriKind.Absolute, out Uri uri) && _source.Allows(uri))
                     thumbs[name] = new Thumb(uri, Num(info, "width"), Num(info, "height"));
             }
         }
@@ -445,7 +459,7 @@ public sealed class WikiDownloader
                 file = $"{stem}_{n}{picture.Extension}";
         }
         await File.WriteAllBytesAsync(Path.Combine(folder, file), picture.Bytes, cancel).ConfigureAwait(false);
-        return new ImageRef(GuidebookImages.ResPrefix + file, picture.Width, picture.Height);
+        return new ImageRef(_source.ImagePrefix + file, picture.Width, picture.Height);
     }
 
     // pages are downloaded one at a time into one images/ folder, so every file is named with a hash of the wiki's exact name: two pictures
@@ -455,7 +469,7 @@ public sealed class WikiDownloader
         Path.GetFileNameWithoutExtension(GuidebookBuilder.SafeName(name)) + "_" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(name)), 0, 4);
 
     /// <summary>The pictures of <paramref name="names"/> already in <paramref name="folder"/> (images/), their sizes read from their headers; a file that cannot be read is left out.</summary>
-    private static Dictionary<string, ImageRef> OnDisk(string folder, IEnumerable<string> names)
+    private Dictionary<string, ImageRef> OnDisk(string folder, IEnumerable<string> names)
     {
         var found = new Dictionary<string, ImageRef>(StringComparer.Ordinal);
         var head = new byte[64];
@@ -473,7 +487,7 @@ public sealed class WikiDownloader
                         read = stream.ReadAtLeast(head, head.Length, throwOnEndOfStream: false);
                     if (WikiPictures.Sniff(head[..read]) is (WikiPictureKind.Png or WikiPictureKind.Webp, int w, int h))
                     {
-                        found[name] = new ImageRef(GuidebookImages.ResPrefix + file, w, h);
+                        found[name] = new ImageRef(_source.ImagePrefix + file, w, h);
                         break;
                     }
                 }
