@@ -151,14 +151,14 @@ public partial class LightLayer : Node3D
     // D325: the camera's multi-z stack (its lowest and highest level): the textures hold every level of it, a block of rows each
     private int _stackLow, _stackHigh;
     private byte[] _stackTexels, _cellStackTexels, _exteriorStackTexels;
+    private DoorCellMap _doorCells; // the shut doors' cells of each level
     private byte[] _tallMask; // TallRoomLight: the stack's cells whose open space continues the room below
     private bool _tallMaskStale = true;
     private ImageTexture _texture;
     private int _textureWidth, _textureHeight;
     private bool _globalsDirty = true;
     private bool _failed;
-    private ImageTexture _cellTexture; // DoorCellLight's codes of the active level (anomaly_light_cells)
-    private byte[] _cellTexels;
+    private ImageTexture _cellTexture; // DoorCellLight's codes of the stack's levels (anomaly_light_cells)
     private bool _cellsDirty = true;
     private readonly Dictionary<(int X, int Y), MultiMeshInstance3D> _doorBlocks = new(); // the shut doors' cells as the lamps' shadows see them, by chunk, each sharing its instances with the flashlights' (PlaceDoorBlocks)
 
@@ -391,6 +391,7 @@ public partial class LightLayer : Node3D
             MapGrid map = feed.Map;
             _levels = map.Levels;
             _cells = new ReplicaLightCells(_replica, map.Width, map.Height);
+            _doorCells = NewDoorCells();
             _replica.LightChanged += OnLightChanged;
             _replica.StarlightChanged += OnStarlightChanged;
             _replica.CellsChanged += OnCellsChanged;
@@ -422,6 +423,7 @@ public partial class LightLayer : Node3D
     {
         Detach();
         _cells = cells;
+        _doorCells = NewDoorCells();
         _levels = levels;
         _camera = camera;
         _failed = false;
@@ -449,11 +451,16 @@ public partial class LightLayer : Node3D
     {
         if (_byZ.TryGetValue(z, out Level level))
             level.Grid.CellOpacityChanged(x, y);
-        _cellsDirty = true;
+        _doorCells?.Touch(x, y, z);
         _exteriorDirty = _exteriorFull = true;
         _tallMaskStale = true;
         _skyByZ.Clear();
     }
+
+    /// <summary>What <see cref="DoorFaceAt"/> says of a cell may have changed: a door came, went or turned there.</summary>
+    public void DoorFaceChanged(int x, int y, int z) => _doorCells?.Touch(x, y, z);
+
+    private DoorCellMap NewDoorCells() => new(_cells, (x, y, z) => DoorFaceAt?.Invoke(x, y, z) ?? 0);
 
     /// <summary>The preset's lamps (D288): how far they are drawn, how many cast shadows (the grid's D114 lights take the same budget), their shadow mode and the sun's shadow.</summary>
     public void SetPreset(RenderPreset preset)
@@ -524,19 +531,20 @@ public partial class LightLayer : Node3D
         z = Math.Clamp(z, 1, Math.Max(1, _levels));
         Level level = LevelFor(z);
         (int low, int high) = StackOf(z);
-        if (!ReferenceEquals(level, _active) || low != _stackLow || high != _stackHigh)
+        bool moved = !ReferenceEquals(level, _active) || low != _stackLow || high != _stackHigh;
+        if (moved)
         {
             bool newStack = low != _stackLow || high != _stackHigh;
             _active = level;
             (_stackLow, _stackHigh) = (low, high);
             _globalsDirty = true;
-            _cellsDirty = true;
             _exteriorDirty = true;
             _exteriorLevel = z;
-            // another level of the same stack (stairs, a ladder): every level's grid and sky mask is already current (each stack level is
-            // flushed every frame), only the uploads follow the new level; a new stack's levels are written whole
+            // another level of the same stack (stairs, a ladder): every level's grid, door cells and sky mask are already current (each stack
+            // level is flushed every frame), only the uploads follow the new level; a new stack's levels are written whole
             if (newStack)
             {
+                _cellsDirty = true;
                 _exteriorFull = true;
                 _tallMaskStale = true;
                 for (int s = low; s <= high; s++)
@@ -544,9 +552,13 @@ public partial class LightLayer : Node3D
             }
         }
 
-        if (_cellsDirty)
+        bool doorsChanged = _doorCells.Update().Count > 0;
+        if (moved || doorsChanged || _cellsDirty)
+            using (Anomaly.Client.Dev.FrameProbe.Scope("light/blocks"))
+                PlaceDoorBlocks(z);
+        if (doorsChanged || _cellsDirty)
             using (Anomaly.Client.Dev.FrameProbe.Scope("light/cells"))
-                UploadCells(level, z);
+                UploadCells(z);
         if (_exteriorDirty)
             using (Anomaly.Client.Dev.FrameProbe.Scope("light/exterior"))
                 UploadExterior(z);
@@ -794,6 +806,7 @@ public partial class LightLayer : Node3D
         int w = _cells.MaxX + 1;
         foreach ((int x, int y, int z) in cells)
         {
+            _doorCells.Touch(x, y, z);
             if (!_byZ.TryGetValue(z, out Level level) || x < 1 || y < 1 || x > _cells.MaxX || y > _cells.MaxY)
                 continue;
             byte now = ExteriorFlags(x, y, z);
@@ -802,10 +815,7 @@ public partial class LightLayer : Node3D
             if (((now ^ was) & CellFlags.Starlight) != 0)
                 level.Grid.SetSource(StarKey(x, y, w), x, y, (now & CellFlags.Starlight) != 0 ? _replica.Starlight : LightState.None);
             if (((now ^ was) & CellFlags.Opaque) != 0)
-            {
                 level.Grid.CellOpacityChanged(x, y);
-                _cellsDirty = true;
-            }
             level.Grid.CellBaseLightChanged(x, y);
             // D325: what lets the stars in from above also lights the cells under it on the stack (ReceivesExteriorLight)
             for (int below = z - 1; _replica.IsLinkedBelow(below + 1); below--)
@@ -926,27 +936,15 @@ public partial class LightLayer : Node3D
     // The shader raises the grid to the floor before scaling it, so the floor is divided by the share: the vision sees as far as it did.
     private void PushVisionFloor() => RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Floor, _visionFloor / GridShare);
 
-    // A door opening or closing changes one cell; the whole level is refilled (a byte per tile, well under a millisecond on MetaStation).
-    private void UploadCells(Level level, int z)
+    // The door cells of the stack's levels (DoorCellMap), uploaded when one changed or another stack is entered: they do not depend on the level
+    // one stands on (the door blocks, the lamps' shadows, stay the camera level's).
+    private void UploadCells(int z)
     {
         _cellsDirty = false;
-        LightGrid grid = level.Grid;
-        if (_cellTexels == null || _cellTexels.Length != grid.Width * grid.Height)
-            _cellTexels = new byte[grid.Width * grid.Height];
-        DoorCellLight.Fill(_cellTexels, _cells, z, DoorFaceAt ?? ((_, _, _) => 0));
-        PlaceDoorBlocks(_cells.MaxX + 1, z);
-        // D325: the other levels of the stack read their own doors' codes (the door blocks, the lamps' shadows, stay the camera level's)
-        byte[] texels = Stacked(ref _cellStackTexels, _cellTexels, s =>
-        {
-            if (s == z)
-                return _cellTexels;
-            var other = new byte[_cellTexels.Length];
-            DoorCellLight.Fill(other, _cells, s, DoorFaceAt ?? ((_, _, _) => 0));
-            return other;
-        });
-        int height = grid.Height * StackCount;
-        var image = Image.CreateFromData(grid.Width, height, false, Image.Format.R8, texels);
-        if (_cellTexture == null || _cellTexture.GetWidth() != grid.Width || _cellTexture.GetHeight() != height)
+        byte[] texels = Stacked(ref _cellStackTexels, _doorCells.Level(z), _doorCells.Level);
+        int width = _doorCells.Width, height = _doorCells.Height * StackCount;
+        var image = Image.CreateFromData(width, height, false, Image.Format.R8, texels);
+        if (_cellTexture == null || _cellTexture.GetWidth() != width || _cellTexture.GetHeight() != height)
         {
             _cellTexture = ImageTexture.CreateFromImage(image);
             RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Cells, _cellTexture);
@@ -960,33 +958,34 @@ public partial class LightLayer : Node3D
     // D288 (the owner's play tests): a shut door's cell (opaque in tg, DoorCellLight's code) blocks every lamp and flashlight whatever its model's
     // seams and thinness: a box over it drawn only into their shadows, of which door_block.gdshader keeps the half beyond the door from each light,
     // its face as far toward the light as the light's shadow bias allows.
-    private void PlaceDoorBlocks(int width, int z)
+    private void PlaceDoorBlocks(int z)
     {
+        byte[] cells = _doorCells.Level(z);
+        int width = _doorCells.Width, height = _doorCells.Height;
         _doorBlockMesh ??= new BoxMesh();
         _lampBlockMaterial ??= DoorBlockMaterial(LampShadowBias);
         _beamBlockMaterial ??= DoorBlockMaterial(BeamBlockFace);
         // One MultiMesh a chunk (DoorBlockChunk tiles square), refilled only where a door's cell changed: a level-wide one told every lamp on the
         // level to draw its shadow again whenever any door opened or shut
-        bool all = _doorBlockCells == null || _doorBlockCells.Length != _cellTexels.Length || _doorBlockLevel != z;
+        bool all = _doorBlockCells == null || _doorBlockCells.Length != cells.Length || _doorBlockLevel != z;
         if (all)
         {
             foreach (MultiMeshInstance3D node in _doorBlocks.Values)
                 node.Multimesh.InstanceCount = 0;
-            _doorBlockCells = new byte[_cellTexels.Length];
+            _doorBlockCells = new byte[cells.Length];
             _doorBlockLevel = z;
         }
-        int height = _cellTexels.Length / width;
         for (int cy = 0; cy * DoorBlockChunk < height; cy++)
             for (int cx = 0; cx * DoorBlockChunk < width; cx++)
                 if (all || ChunkChanged(cx, cy))
-                    FillDoorBlocks(cx, cy, width, height, z);
-        Array.Copy(_cellTexels, _doorBlockCells, _cellTexels.Length);
+                    FillDoorBlocks(cells, cx, cy, width, height, z);
+        Array.Copy(cells, _doorBlockCells, cells.Length);
 
         bool ChunkChanged(int cx, int cy)
         {
             for (int y = cy * DoorBlockChunk; y < Math.Min(height, (cy + 1) * DoorBlockChunk); y++)
                 for (int x = cx * DoorBlockChunk; x < Math.Min(width, (cx + 1) * DoorBlockChunk); x++)
-                    if (_cellTexels[y * width + x] != _doorBlockCells[y * width + x])
+                    if (cells[y * width + x] != _doorBlockCells[y * width + x])
                         return true;
             return false;
         }
@@ -998,13 +997,13 @@ public partial class LightLayer : Node3D
     private byte[] _doorBlockCells; // the door cells the blocks were last placed for
     private int _doorBlockLevel;
 
-    private void FillDoorBlocks(int cx, int cy, int width, int height, int z)
+    private void FillDoorBlocks(byte[] cells, int cx, int cy, int width, int height, int z)
     {
         int x0 = cx * DoorBlockChunk, y0 = cy * DoorBlockChunk, x1 = Math.Min(width, x0 + DoorBlockChunk), y1 = Math.Min(height, y0 + DoorBlockChunk);
         int count = 0;
         for (int y = y0; y < y1; y++)
             for (int x = x0; x < x1; x++)
-                if (_cellTexels[y * width + x] != 0)
+                if (cells[y * width + x] != 0)
                     count++;
         if (!_doorBlocks.TryGetValue((cx, cy), out MultiMeshInstance3D node))
         {
@@ -1028,7 +1027,7 @@ public partial class LightLayer : Node3D
         {
             for (int x = x0; x < x1; x++)
             {
-                byte code = _cellTexels[y * width + x];
+                byte code = cells[y * width + x];
                 if (code == 0)
                     continue;
                 var at = new Vector3(TileSpace.WorldX(x), TileSpace.WorldY(z) + WorldScale.WallHeight * 0.5f, TileSpace.WorldZ(y));
@@ -2076,5 +2075,7 @@ public partial class LightLayer : Node3D
         foreach (MultiMeshInstance3D node in _doorBlocks.Values)
             node.Multimesh.InstanceCount = 0;
         _doorBlockCells = null;
+        _doorCells = null;
+        _cellsDirty = true;
     }
 }
