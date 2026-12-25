@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Character setup: the customization popup of a quirk opens at its full height.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
