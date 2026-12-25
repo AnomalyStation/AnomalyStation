@@ -103,6 +103,26 @@ public static class BodyEyes
             && !above.StartsWith("/turf/open/openspace", StringComparison.Ordinal) && !above.StartsWith("/turf/open/space", StringComparison.Ordinal);
     }
 
+    /// <summary>The least height a body on a structure is drawn at, metres, however near the structure's top is to the ceiling.</summary>
+    public const float MinRoom = 0.2f;
+
+    /// <summary>
+    /// The share of its height a body is drawn at when it stands <paramref name="height"/> metres over the floor (on a table, a crate) and its picture
+    /// reaches <paramref name="top"/> metres over its feet: under a ceiling it ends there, in the open it keeps its height.
+    /// </summary>
+    public static float CeilingFit(float top, float height, bool covered)
+        => covered && height > 0f ? WorldScale.FitUnderCeiling(top, Math.Max(WorldScale.WallHeight - height, MinRoom)) : 1f;
+
+    /// <summary>
+    /// How far the camera rises for a body standing <paramref name="height"/> metres over the floor whose eye there is <paramref name="eye"/> and
+    /// which is drawn at <paramref name="fit"/> of its height (<see cref="CeilingFit"/>): to its drawn eyes, always under the ceiling.
+    /// </summary>
+    public static float RiseOn(float height, float eye, float fit, bool covered)
+    {
+        float at = height + eye * fit;
+        return (covered ? Math.Min(at, WorldScale.WallHeight - UnderCeiling) : at) - eye;
+    }
+
     /// <summary>The eye lying of a body whose standing eye is <paramref name="bodyEye"/>.</summary>
     public static float Lying(float bodyEye) => Math.Min(CameraLayer.LyingEye, bodyEye * LyingShare);
 }

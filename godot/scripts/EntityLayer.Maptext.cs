@@ -73,13 +73,13 @@ public partial class EntityLayer
         if (quads.Count == 0)
             return;
         // the icon's bottom left in the card's plane: the picture's rectangle is the composed raster's, whose origin is the icon's corner
-        float pixel = (float)rect.PixelSize;
-        float left = (float)rect.Left + raster.OriginX * pixel, bottom = (float)rect.Bottom + raster.OriginY * pixel;
+        float pixel = (float)rect.PixelSize, pixelHeight = (float)rect.PixelHeight;
+        float left = (float)rect.Left + raster.OriginX * pixel, bottom = (float)rect.Bottom + raster.OriginY * pixelHeight;
         foreach (WorldTextQuad q in quads)
         {
             WorldTextRegion r = q.Region;
-            q.Quad.Size = new Vector2(r.Width * pixel, r.Height * pixel);
-            q.Quad.CenterOffset = new Vector3(left + r.CenterX * pixel, bottom + r.CenterY * pixel, TextLift);
+            q.Quad.Size = new Vector2(r.Width * pixel, r.Height * pixelHeight);
+            q.Quad.CenterOffset = new Vector3(left + r.CenterX * pixel, bottom + r.CenterY * pixelHeight, TextLift);
             e.Billboard.AddText(q.Node);
         }
         e.Texts = quads;

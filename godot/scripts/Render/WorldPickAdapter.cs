@@ -146,8 +146,8 @@ public partial class HoverHighlight : Node3D
         });
         if (trim[2] <= 0 || trim[3] <= 0)
             return r;
-        double left = r.Left + trim[0] * r.PixelSize, top = r.Top - trim[1] * r.PixelSize;
-        return new SpriteRect(left, left + trim[2] * r.PixelSize, top - trim[3] * r.PixelSize, top, r.PixelSize);
+        double left = r.Left + trim[0] * r.PixelSize, top = r.Top - trim[1] * r.PixelHeight;
+        return r with { Left = left, Right = left + trim[2] * r.PixelSize, Bottom = top - trim[3] * r.PixelHeight, Top = top };
     }
 
     /// <summary>A short brighter flash (a click was sent).</summary>

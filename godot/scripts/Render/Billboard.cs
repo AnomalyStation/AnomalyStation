@@ -679,9 +679,26 @@ public partial class Billboard : Node3D
             Place();
     }
 
+    private float _heightShare = 1f;
+
+    /// <summary>The share of its height the picture is drawn at, its width kept: a body on a table ends under the ceiling (<see cref="BodyEyes.CeilingFit"/>).</summary>
+    // shortcut: a thick picture's trace (picture_thick.gdshaderinc) takes square pixels, so its pixels' top and bottom sides are a little off; give the shader the share if it shows
+    public float HeightShare
+    {
+        get => _heightShare;
+        set
+        {
+            if (value == _heightShare)
+                return;
+            _heightShare = value;
+            if (_raster != null)
+                Place();
+        }
+    }
+
     private void Place()
     {
-        SpriteRect rect = _unshifted with { Left = _unshifted.Left + _across, Right = _unshifted.Right + _across };
+        SpriteRect rect = (_unshifted with { Left = _unshifted.Left + _across, Right = _unshifted.Right + _across }).AtHeight(_heightShare);
         Rect = rect;
         float left = (float)rect.Left, right = (float)rect.Right, bottom = (float)rect.Bottom, top = (float)rect.Top;
         WorldMeshes.FillPictureBox(_box, left, right, bottom, top, (right - left) / Math.Max(_raster.Image.Width, 1));

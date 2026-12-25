@@ -43,6 +43,28 @@ public class BodyEyesTests
         Assert.Equal(0.9f * BodyEyes.EyeShare, BodyEyes.For("/mob/living/carbon/human/species/monkey", 0.9f, heightCut: 6).Value, 4);
     }
 
+    [Theory]
+    [InlineData(0.6f, 0.53f)] // a corgi
+    [InlineData(1.45f, 1.3f)] // a human
+    [InlineData(1.75f, 1.3f)] // in a tall hat
+    [InlineData(2.4f, 1.85f)] // a creature taller than the walls
+    public void On_a_table_or_a_higher_structure_a_body_ends_under_the_ceiling_and_its_eye_stays_in_it(float top, float eye)
+    {
+        foreach (float height in new[] { WorldScale.TableTop, 1.3f, 1.95f })
+        {
+            float fit = BodyEyes.CeilingFit(top, height, covered: true);
+            Assert.InRange(fit, 0.01f, 1f);
+            Assert.True(height + top * fit <= Math.Max(WorldScale.WallHeight, height + BodyEyes.MinRoom) + 1e-4f);
+            Assert.True(fit == 1f || height + top * fit >= WorldScale.WallHeight - 1e-4f, "it fills the room up to the ceiling");
+            float at = eye + BodyEyes.RiseOn(height, eye, fit, covered: true);
+            Assert.True(at <= WorldScale.WallHeight - BodyEyes.UnderCeiling + 1e-4f);
+            // in the open it keeps its height and its eye rises as much as its feet
+            Assert.Equal(1f, BodyEyes.CeilingFit(top, height, covered: false));
+            Assert.Equal(height, BodyEyes.RiseOn(height, eye, 1f, covered: false), 4);
+        }
+        Assert.Equal(1f, BodyEyes.CeilingFit(top, 0f, covered: true)); // on the floor
+    }
+
     [Fact]
     public void A_corgi_and_a_mouse_see_from_their_height()
     {

@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- On a table under a low ceiling your view stays below the ceiling, and everyone standing there is drawn no taller than the room above the table.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol

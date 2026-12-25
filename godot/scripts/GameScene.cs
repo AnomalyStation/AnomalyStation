@@ -949,8 +949,8 @@ public partial class GameScene : Node3D
             hasOwn = true;
             _ownSeen = true;
             _ownPose = pose;
-            // D239: on a table or a crate he climbed the eye rises with the body (EntityLayer's StandOn), standing only, and stays under the
-            // ceiling by the margin the highest eye setting keeps (DV154)
+            // D239: on a table or a crate he climbed the eye rises with the body (EntityLayer's StandOn), standing only, to its drawn eyes,
+            // under the ceiling (DV154)
             // DEVIATION(DV370): on the stairs the eye rises with the flight, to the level above at its far edge
             if (_map.TryRampOn(pose.X, pose.Y, (int)MathF.Round(pose.Z), out float ramp))
                 standHeight = ramp;
@@ -958,7 +958,11 @@ public partial class GameScene : Node3D
             else if (_entities != null && _entities.TryRiderLift(own, out float riderLift))
                 standHeight = Math.Max(0f, riderLift);
             else if (_session.Prediction.Params.OnClimbable && !_session.Prediction.Params.NoClip && !PostureBits.IsLying(pose.Posture) && _map.TryStandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float h))
-                standHeight = Math.Clamp(h, 0f, WorldScale.WallHeight - (WorldScale.MinWallHeight - WorldScale.MaxEyeHeight) - WorldScale.EyeHeight);
+            {
+                bool covered = BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
+                float ownEye = OwnBodyEye(own, false, pose) ?? CameraLayer.StandingEye;
+                standHeight = BodyEyes.RiseOn(h, ownEye, BodyEyes.CeilingFit(_bodyTop, h, covered), covered);
+            }
             // DV127: lying on a bed or a table the eye rises with the body drawn on its top (EntityLayer's LieOn)
             else if (PostureBits.IsLying(pose.Posture) && _session.Poses.DrawnMount(ownEntity)?.IsMob() != true
                 && PlayerSpritePose.SupportCell(ownEntity.TypePath, ownEntity.State, pose, ownEntity.FlightAt(_session.RenderTick)) is { } lieCell
@@ -2144,7 +2148,7 @@ public partial class GameScene : Node3D
             _bodyTopOf = own;
             _bodyTop = 0f;
         }
-        if ((body.State.Posture & PostureBits.Lying) == 0 && _entities.TryGetPictureTop(own, out float top))
+        if ((body.State.Posture & PostureBits.Lying) == 0 && _entities.TryGetPictureTop(own, out float top, natural: true))
             _bodyTop = top;
         bool covered = BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
         return BodyEyes.For(body.TypePath, _bodyTop, covered, BodyEyes.HeightCut(_feed.Replica, body.State.Appearance));

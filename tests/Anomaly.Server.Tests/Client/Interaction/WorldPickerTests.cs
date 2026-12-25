@@ -10,6 +10,24 @@ namespace Anomaly.Server.Tests.Client.Interaction;
 /// <summary>M4a P7: the world pick over fixtures (docs/ai/specs/interaction.md 4.1-4.3): every surface, walls hiding what is behind them, the table over the floor, icon-x and icon-y.</summary>
 public class WorldPickerTests
 {
+    [Theory]
+    [InlineData(1.0)]
+    [InlineData(0.6)] // a body on a table, shortened under the ceiling
+    public void A_body_drawn_shorter_is_met_on_the_pixel_that_is_drawn_there(double share)
+    {
+        Raster image = Raster.Solid(32, 32, 0xFFFFFFFF);
+        SpriteRect full = SpriteRect.Of(32, 32, 0, 0), rect = full.AtHeight(share);
+        Assert.Equal(full.Width, rect.Width);
+        PickShape body = PickShape.StandingPicture(1, PickSurface.Billboard, 3, 3, 1, 5, 5, 0.75, rect, image, 0, 0);
+        double At(int pixel) => 0.75 + (pixel - 0.5) * full.PixelSize * share;
+        foreach (int pixel in new[] { 1, 13, 26, 32 })
+        {
+            Assert.True(body.TryHit(new PickRay(5.01, 3, At(pixel), 1, 0, 1, 0, 4), 4, out _, out _, out _, out _, out _, out byte y));
+            Assert.Equal(pixel, y);
+        }
+        Assert.False(body.TryHit(new PickRay(5.01, 3, At(33), 1, 0, 1, 0, 4), 4, out _, out _, out _, out _, out _, out _)); // over the head
+    }
+
     private const double Eye = 1.2;
 
     [Fact]

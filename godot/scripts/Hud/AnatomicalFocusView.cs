@@ -219,7 +219,7 @@ public sealed partial class AnatomicalFocusView : Control
     }
 
     // The point at picture pixel (col, row) in the billboard's local plane.
-    private static (double U, double V) PictureMetres(SpriteRect rect, double col, double row) => (rect.Left + col * rect.PixelSize, rect.Top - row * rect.PixelSize);
+    private static (double U, double V) PictureMetres(SpriteRect rect, double col, double row) => (rect.Left + col * rect.PixelSize, rect.Top - row * rect.PixelHeight);
 
     private static bool ScreenOf(Camera3D camera, Billboard board, Vector3 right, (double U, double V) at, out Vector2 screen)
     {
