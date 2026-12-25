@@ -276,7 +276,8 @@ public partial class mob_living_basic_mining_goliath_ancient_immortal : mob_livi
         retarget_turfs_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START(src, retarget_turfs_cooldown, 5 SECONDS)
         LAZYCLEARLIST(tentacle_target_turfs);
         foreach (turf_open floor in Dm.each<turf_open>(orange(4, loc)))
-            LAZYADD(ref tentacle_target_turfs, floor);
+            if (Dm.truthy(can_see(this, floor, 4))) // DV1742
+                LAZYADD(ref tentacle_target_turfs, floor);
     }
 }
 
