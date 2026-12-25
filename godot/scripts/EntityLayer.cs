@@ -1338,6 +1338,19 @@ public partial class EntityLayer : Node3D
             e.SeatLift = RiderPose.SeatLiftPixels(root.PixelZ, e.Billboard.BottomTrim) * (TileSpace.TileSize / 32f) * scale;
             ground.Y += e.SeatLift;
         }
+        // DEVIATION(DV1743): a small flyer hovers
+        if (hasRoot && e.Mount == null && !e.IsVisual && e.Entity.IsMob())
+        {
+            float hover = 0f;
+            if (!lying && !PostureBits.IsBuckled(pose.Posture))
+            {
+                AtlasBuilder.TrimBounds(raster.Image, out _, out int clear, out _, out _);
+                hover = FlyerHeights.Of(e.Entity.TypePath, _tables.ResolveString(root.IconState), (float)(e.Billboard.Rect.Top - clear * e.Billboard.Rect.PixelSize));
+            }
+            e.Hover = e.HoverAt > 0 && !lying ? Mathf.MoveToward(e.Hover, hover, (float)(now - e.HoverAt) * FlyerHeights.ClimbSpeed) : hover;
+            e.HoverAt = now;
+            ground.Y += e.Hover;
+        }
         e.Billboard.ShiftAcross(across);
         if (prone)
         {
@@ -3215,6 +3228,8 @@ public partial class EntityLayer : Node3D
         public float DrawnMobScale => MobScale > 0f ? MobScale : Entity.MobDrawScale();
         public float Stoop; // DV1713: how far the queen has stooped under a low roof, 0 to 1
         public double StoopAt;
+        public float Hover; // DV1743: how high a flyer's picture is over the floor now, metres
+        public double HoverAt;
         public int ListIndex; // where it is in _list
         public List<WorldTextQuad> Texts; // its maptext on its card (EntityLayer.Maptext.cs) and what they were made for
         public TableRef TextLook;

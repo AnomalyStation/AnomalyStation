@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Bees, butterflies, parrots, bats, carp and other small flyers hover over the floor instead of crawling on it.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
