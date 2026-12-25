@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Changing decks no longer freezes the picture for a moment.
 - On stations with many decks, a door that opens or shuts holds up the picture less.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
