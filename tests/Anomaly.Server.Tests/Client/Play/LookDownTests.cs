@@ -289,6 +289,20 @@ public class LookDownTests
     }
 
     [Fact]
+    public void ASlimeFeedingOnTheOwnBodyIsSeenThroughBeforeTheEye()
+    {
+        Assert.True(LookDown.Latches("/mob/living/basic/slime"));
+        Assert.False(LookDown.Latches("/mob/living/carbon/human")); // a piggyback rider stays behind
+        Assert.False(LookDown.Latches("/mob/living/basic/parrot"));
+        Assert.InRange(LookDown.LatchedAlpha, 0.3f, 0.7f);
+        Assert.True(LookDown.LatchedAheadMetres > Near);
+        // its top is just under the standing eye, so a level crosshair goes over it; from a lying eye it stands on the floor
+        const float slime = 0.9f;
+        Assert.Equal(Eye - LookDown.LatchedUnderEyeMetres, LookDown.LatchedLift(Eye, slime) + slime, 4);
+        Assert.Equal(0f, LookDown.LatchedLift(0.4, slime));
+    }
+
+    [Fact]
     public void TheHeldThingsGoDownAsTheBodyRisesIntoView()
     {
         double from = LookDown.BodyFrom(75, Near, Eye);

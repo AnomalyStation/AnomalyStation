@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- A slime feeding on you is drawn half see-through in front of you, so you can see it and pull it off.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
