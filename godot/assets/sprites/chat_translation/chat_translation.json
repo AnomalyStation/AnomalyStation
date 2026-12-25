@@ -1,0 +1,28 @@
+{
+  "version": "4.0",
+  "width": 16,
+  "height": 16,
+  "sheetWidth": 16,
+  "sheetHeight": 16,
+  "states": [
+    {
+      "name": "on",
+      "dirs": 1,
+      "frames": 1,
+      "delays": null,
+      "loop": 0,
+      "rewind": false,
+      "movement": false,
+      "hotspot": null,
+      "first": 0,
+      "rects": [
+        [
+          0,
+          0,
+          16,
+          16
+        ]
+      ]
+    }
+  ]
+}

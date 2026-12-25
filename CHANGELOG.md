@@ -39,6 +39,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Tables offer working Flip and Flip upright actions in the right-click menu, even with an item in hand.
 - A table flipped for the first time, or anything else whose new look is still loading, no longer disappears until you reconnect.
 - Admins: the `infinitepower` command and the dev panel's Infinite station power switch keep the station's SMESes always full.
+- A small icon by a player's name in the chat shows that they use chat auto-translation.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 

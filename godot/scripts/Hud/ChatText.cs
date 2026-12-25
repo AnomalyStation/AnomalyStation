@@ -370,7 +370,7 @@ public static class ChatText
             return;
         float height = style.IconSized ? Math.Max(16, fontSize * style.Scale) : picture.GetHeight();
         float width = Math.Max(style.IconSized ? 16 : 1, height * picture.GetWidth() / picture.GetHeight());
-        text.AddImage(picture, (int)MathF.Round(width), (int)MathF.Round(height), inlineAlign: InlineAlignment.Bottom);
+        text.AddImage(picture, (int)MathF.Round(width), (int)MathF.Round(height), inlineAlign: InlineAlignment.Bottom, tooltip: style.Tip ?? "");
     }
 
     /// <summary>An RGBA colour (0xRRGGBBAA).</summary>

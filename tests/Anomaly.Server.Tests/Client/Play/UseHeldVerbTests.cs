@@ -16,5 +16,7 @@ public class UseHeldVerbTests
         Assert.Equal(ClientSeam.UseHeldEquipsOffVerb, PlayOptions.UseHeldEquipsOffVerb);
         Assert.Equal(ClientSeam.ToolClickFallbackOnVerb, PlayOptions.ToolClickFallbackOnVerb); // DV1083
         Assert.Equal(ClientSeam.ToolClickFallbackOffVerb, PlayOptions.ToolClickFallbackOffVerb);
+        Assert.Equal(ClientSeam.ChatTranslationOnVerb, PlayOptions.ChatTranslationOnVerb); // DV1742
+        Assert.Equal(ClientSeam.ChatTranslationOffVerb, PlayOptions.ChatTranslationOffVerb);
     }
 }

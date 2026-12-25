@@ -149,12 +149,18 @@ public sealed class PlaySession : IDisposable
         if (_feed.Phase != FeedPhase.Playing)
         {
             _objectChunksSent = 0; // a new join's session starts at the server's own distance
+            _chatTranslationSent = false;
             return;
         }
         if (_objectChunks != 0 && _objectChunks != _objectChunksSent)
         {
             _objectChunksSent = _objectChunks;
             Send(Make(ActionKind.ObjectRange) with { ObjectChunks = _objectChunks });
+        }
+        if (Options.ChatTranslation != _chatTranslationSent) // DV1742: the others see it by the player's name in the chat
+        {
+            _chatTranslationSent = Options.ChatTranslation;
+            Send(Make(ActionKind.Verb, text: _chatTranslationSent ? PlayOptions.ChatTranslationOnVerb : PlayOptions.ChatTranslationOffVerb));
         }
         Hotbar.Apply(_feed.Hotbar, _feed.HotbarRefusals, _feed.HotbarRefusedCell, now); // version 100 also (DV693)
         Storages.Apply(_feed.Storages, _feed.StoragesRefusals, _feed.StoragesRefusedItem, now); // version 100 also (DV696)
@@ -944,6 +950,7 @@ public sealed class PlaySession : IDisposable
     public int DropsSent { get; private set; }
 
     private int _objectChunks, _objectChunksSent;
+    private bool _chatTranslationSent;
 
     /// <summary>
     /// Protocol version 117: the object distance in chunks of 8 tiles (the Graphics page's setting): how far the server sends the rooms the view sees,

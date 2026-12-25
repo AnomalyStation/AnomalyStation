@@ -153,6 +153,7 @@ public partial class client : datum
         string key_prefix = "";
         if (Dm.truthy(prefs?.hearted))
             key_prefix = Dm.text("<span style='vertical-align: text-top; padding-right: 0.2em'>[]</span>", icon2html(EMOJI_SET, world, "heart", extra_classes: "emoji"));
+        key_prefix += ClientSeam.ChatTranslationIcon(this); // DEVIATION(DV1742)
         keyname = Dm.text("[][]", key_prefix, keyname);
 
         //The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url

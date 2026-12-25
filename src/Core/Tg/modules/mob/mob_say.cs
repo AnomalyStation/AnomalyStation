@@ -273,7 +273,7 @@ public partial class mob : atom_movable
         }
 
         object spanned = generate_messagepart(message);
-        object source = Dm.text("<span class='game'><span class='prefix'>DEAD:</span> <span class='name'>[]</span>[]", name, alt_name);
+        object source = Dm.text("<span class='game'><span class='prefix'>DEAD:</span> <span class='name'>[][]</span>[]", ClientSeam.ChatTranslationIcon(client), name, alt_name); // DEVIATION(DV1742): the translator's picture
         // tg: :155
         object rendered = Dm.text(" <span class='message'>[]</span></span>", emoji_parse(spanned));
         // tg: :156

@@ -160,4 +160,76 @@ public class ChatIconsGameplayTests(ITestOutputHelper output)
         }
         Assert.Empty(library.Problems);
     }
+
+    /// <summary>DV1742: a player whose chat translator is on has its picture in front of their name, but not under a borrowed voice.</summary>
+    [Fact]
+    public void A_player_with_the_chat_translator_has_its_picture_by_their_name()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 19127, TimeoutSteps = 4000 });
+        RealHeadlessWorld.Player speaker = w.Join("Speaker"), hearer = w.Join("Hearer");
+        var speakerMob = (mob_living_carbon_human)w.MobOf(speaker);
+        var hearerMob = (mob_living_carbon_human)w.MobOf(hearer);
+        var chat = new List<ServerText>();
+        hearer.Client.ServerTextReceived += chat.Add;
+        w.Run(4 * Second);
+        In(w, () => { Waiting.NoSleep(hearerMob.forceMove(Beside(speakerMob))); return 0; });
+        w.Run(Second);
+        int bootRuntimes = w.World.RuntimeErrorCount;
+
+        // the heard line's words are "marker"; its picture is the translator's, and the name after it is still the link that mentions the speaker
+        void Heard(string marker, string type, bool picture, string name)
+        {
+            w.Run(4 * Second); // a station-bounced radio waits 2 s for the telecomms, which this world lacks
+            ServerText line = chat.LastOrDefault(t => t.Html.Contains(marker, StringComparison.OrdinalIgnoreCase));
+            Assert.True(line.Html != null, marker + " was not heard: " + string.Join(" | ", chat.Select(t => t.Html)));
+            output.WriteLine(line.Html);
+            ChatEntry entry = new ChatLog().Add(type, line.Html, 0);
+            ChatSpan[] pictures = (entry.Spans ?? new List<ChatSpan>()).Where(s => s.Style.Image?.Contains("chat_translation.dmi", StringComparison.Ordinal) == true).ToArray();
+            Assert.Equal(picture ? 1 : 0, pictures.Length);
+            if (picture)
+                Assert.False(string.IsNullOrEmpty(pictures[0].Style.Tip), "the picture has a tooltip");
+            ChatLink link = Assert.Single(entry.Links, l => ChatMentions.TryTarget(l.Href, out _));
+            Assert.Equal(name, entry.Plain.Substring(link.Start, link.Length));
+            if (picture)
+                Assert.True(pictures[0].Start < link.Start, "the picture stands in front of the name");
+        }
+        void Say(string words) => In(w, () => { Waiting.NoSleep(speakerMob.say(words)); return 0; });
+        obj_item_radio radio = In(w, () => Dm.@new<obj_item_radio>(hearerMob.loc));
+        void Radio(string words) => In(w, () => radio.talk_into(speakerMob, words));
+
+        string own = In(w, () => Dm.str(speakerMob.real_name));
+        Say("before");
+        Heard("before", ChatLog.TypeLocalChat, false, own);
+
+        speaker.Session.Options.ChatTranslation = true;
+        w.Run(Second);
+        Say("aloud");
+        Heard("aloud", ChatLog.TypeLocalChat, true, own);
+        Radio("over the radio");
+        Heard("over the radio", ChatLog.TypeRadio, true, own);
+        speaker.Session.Say(new SayOut(SayTypes.Entry, SayChannels.Ooc, "out of character", false));
+        Heard("out of character", ChatLog.TypeOoc, true, "Speaker");
+
+        In(w, () => { speakerMob.override_voice = "Somebody Else"; return 0; });
+        Radio("borrowed voice");
+        Heard("borrowed voice", ChatLog.TypeRadio, false, "Somebody Else");
+        In(w, () => { speakerMob.override_voice = ""; return 0; });
+
+        speaker.Session.Options.ChatTranslation = false;
+        w.Run(Second);
+        Say("off again");
+        Heard("off again", ChatLog.TypeLocalChat, false, own);
+
+        speaker.Session.Options.ChatTranslation = true;
+        w.Run(Second);
+        In(w, () => { hearerMob.ghostize(Dm.FALSE); return 0; });
+        w.Run(Second);
+        In(w, () => speakerMob.say_dead("from beyond"));
+        Heard("from beyond", ChatLog.TypeDeadChat, true, own);
+        Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+
+        string root = Anomaly.Server.Tests.M3Maps.I1d.MetaPictureTests.IconRoot();
+        if (root != null)
+            Assert.True(new IconLibrary(new DirectoryIconFiles(root)).TryGetIcon("icons/obj/custom/chat_translation.dmi", out IIcon icon) && icon.TryGetState("on", out _));
+    }
 }

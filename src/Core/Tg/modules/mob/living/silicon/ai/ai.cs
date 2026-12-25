@@ -1161,7 +1161,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             }
         }
 
-        string rendered = Dm.text("<i><span class='game say'>[][]<span class='message'>[]</span></span></i>", start, span_name(Dm.text("[][] ([])</a> ", hrefpart, namepart, jobpart)), treated_message);
+        string rendered = Dm.text("<i><span class='game say'>[][]<span class='message'>[]</span></span></i>", start, span_name(Dm.text("[][][] ([])</a> ", ClientSeam.ChatTranslationIcon(speaker, namepart), hrefpart, namepart, jobpart)), treated_message);
 
         if (Dm.truthy(safe_read_pref(client, typeof(datum_preference_toggle_enable_runechat))) &&
             (Dm.truthy(safe_read_pref(client, typeof(datum_preference_toggle_enable_runechat_non_mobs))) || ismob(speaker)))

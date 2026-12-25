@@ -1510,6 +1510,9 @@ public sealed class PlayOptions
     /// <summary>DV1083: the verbs that turn the server's tool click fallback on and off for this player (the core's <c>ClientSeam.ToolClickFallbackOnVerb</c> and <c>ToolClickFallbackOffVerb</c>; a test keeps the pairs equal).</summary>
     public const string ToolClickFallbackOnVerb = "/mob/proc/tool_click_fallback_on", ToolClickFallbackOffVerb = "/mob/proc/tool_click_fallback_off";
 
+    /// <summary>DV1742: the verbs that tell the server whether this player's chat translator is on (the core's <c>ClientSeam.ChatTranslationOnVerb</c> and <c>ChatTranslationOffVerb</c>; a test keeps the pairs equal).</summary>
+    public const string ChatTranslationOnVerb = "/mob/proc/chat_translation_on", ChatTranslationOffVerb = "/mob/proc/chat_translation_off";
+
     /// <summary>DV1086: the verbs that set the server's use-in-hand equip rule for this player.</summary>
     public const string UseHeldEquipsOnVerb = "/mob/proc/use_held_equips_on", UseHeldEquipsOffVerb = "/mob/proc/use_held_equips_off";
 

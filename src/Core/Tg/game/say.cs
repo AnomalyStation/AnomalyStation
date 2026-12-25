@@ -276,13 +276,16 @@ public partial class atom_movable : atom
             }
         }
 
+        // DEVIATION(DV1742): the picture of a speaker who uses the chat translator
+        string translationicon = ClientSeam.ChatTranslationIcon(speaker, namepart);
+
         // The actual message part.
         object messagepart = speaker.generate_messagepart(raw_message, spans, message_mods);
         messagepart = Dm.text(" <span class='message'>[]</span></span>", messagepart);
 
         object speaker_voice_description = (message_mods[MODE_SPEAKER_GENDER_OVERRIDE] is var or__3 && Dm.truthy(or__3) ? or__3 : speaker.get_voice_description());
 
-        return Dm.text("[][][][][][][][][]", spanpart1, spanpart2, freqpart, languageicon, compose_track_href(speaker, namepart), span_tooltip_subtle(Dm.str(speaker_voice_description), Dm.str(namepart)), compose_job(speaker, message_language, raw_message, radio_freq), endspanpart, messagepart);
+        return Dm.text("[][][][][][][][][][]", spanpart1, spanpart2, freqpart, languageicon, translationicon, compose_track_href(speaker, namepart), span_tooltip_subtle(Dm.str(speaker_voice_description), Dm.str(namepart)), compose_job(speaker, message_language, raw_message, radio_freq), endspanpart, messagepart);
     }
 
     // tg: code/game/say.dm:191
