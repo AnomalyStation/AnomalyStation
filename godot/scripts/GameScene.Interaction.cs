@@ -2010,6 +2010,12 @@ public partial class GameScene
                 if (altTarget.IsSet)
                     SendClick(altTarget, ClickButton.Left, ClickModifiers.Alt);
                 break;
+            case PlayAction.SearchTile:
+                // DEVIATION(DV1754): tg's Alt-Shift-click as a key of its own; in cursor mode on the world under the pointer, nothing over the HUD
+                ClickTarget searched = !_mouse.CursorMode ? _target : PointerHud().IsSet ? default : ClickTarget.Of(PointerWorldPick(_rig.Camera, out _));
+                if (searched.IsSet)
+                    SendClick(searched, ClickButton.Left, ClickModifiers.Alt | ClickModifiers.Shift);
+                break;
             case PlayAction.AltUseInHand:
                 // slice 4E: tg's alt-click on the item in the active hand, as a click on it in its hand slot with Alt; DV723: with the fill-ins the
                 // server decides (a held smokable goes on the mouth, anything else is that alt-click)

@@ -81,7 +81,7 @@ public class BlobKeybindTests
     {
         // the overmind has no hands, items, slots, belt bar, pulling, rest or combat mode: those keys share
         foreach (PlayAction body in new[] { PlayAction.DropItem, PlayAction.WorldInteract, PlayAction.QuickEquip, PlayAction.StopPulling, PlayAction.Hotbar1, PlayAction.Hotbar10,
-            PlayAction.SlotSuitStorage, PlayAction.SlotRightPocket })
+            PlayAction.SlotSuitStorage, PlayAction.SlotRightPocket, PlayAction.SearchTile })
             Assert.True(KeyBindings.SharesKeys(PlayAction.BlobNode, body) && KeyBindings.SharesKeys(body, PlayAction.BlobHelp), body.ToString());
         // what stays live for the overmind does not: moving, the clicks, cursor mode, speech, the function keys, the action buttons, another blob key
         foreach (PlayAction live in new[] { PlayAction.MoveForward, PlayAction.PrimaryClick, PlayAction.Pull, PlayAction.AltInteract, PlayAction.CursorMode, PlayAction.Say,

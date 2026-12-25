@@ -113,6 +113,20 @@ public class ControlPresetTests
         Assert.Empty(read.Bindings.KeysOf(PlayAction.MiddleClick));
     }
 
+    // DV1754
+    [Fact]
+    public void SearchThisTileIsUnboundInEveryPresetAndKeepsTheKeyItIsGiven()
+    {
+        foreach (KeyBindings preset in new[] { KeyBindings.Defaults(), KeyBindings.ClassicTg(), KeyBindings.Ss14() })
+            Assert.Empty(preset.KeysOf(PlayAction.SearchTile));
+        Assert.StartsWith("Search this tile", KeyBindings.TitleOf(PlayAction.SearchTile));
+        var options = new PlayOptions();
+        options.LoadControlPreset(ControlPreset.Ss14);
+        options.Bindings.Bind(PlayAction.SearchTile, "Alt_Q");
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.Equal(PlayAction.SearchTile, read.Bindings.ActionOfPress("Q", shift: false, ctrl: false, alt: true));
+    }
+
     // DV722: the Settings capture's rule (what OptionsPanel asks of a mouse press, not Bind): Point takes the middle button, plain or with Shift
     // (SS14's key), never the left or right one, which are the primary and secondary clicks, nor Ctrl with the middle button
     [Fact]

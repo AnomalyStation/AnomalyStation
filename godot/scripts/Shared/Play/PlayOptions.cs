@@ -334,6 +334,9 @@ public enum PlayAction : ushort // D430: tg's keybinding datums are actions past
     /// <summary>DEVIATION(DV1722) [Shift+X]: puts the active hand's item in the other hand and that hand's item in the active one (tg has no such key).</summary>
     SwapHeldItems,
 
+    /// <summary>DV1754: tg's Alt-Shift-click (<c>alt_shift_click_on</c>) on what the crosshair points at, the search of its tile, as a key of its own [unbound].</summary>
+    SearchTile,
+
     /// <summary>
     /// DEVIATION(DV918): the blob overmind's keys (tg has none): each presses one of the overmind's HUD buttons, as a click on it does
     /// (<see cref="LiveHud.ButtonEntry"/>) [1 to 6, Q, E, R, H]. Live only while the own mob is the overmind, where they come before the body's keys
@@ -688,7 +691,7 @@ public sealed class KeyBindings
     public static bool IsBodyOnly(PlayAction action) => action is PlayAction.Rest or PlayAction.ToggleMoveIntent or PlayAction.ToggleCombatMode
         or PlayAction.DropItem or PlayAction.ThrowMode or PlayAction.SwapHand or PlayAction.SwapHeldItems or PlayAction.ActivateInHand or PlayAction.QuickEquip or PlayAction.HoldThrow
         or PlayAction.StopPulling or PlayAction.Resist or PlayAction.CraftingMenu or PlayAction.ViewPetCommands or PlayAction.Inventory
-        or (>= PlayAction.Hotbar1 and <= PlayAction.Hotbar10) or PlayAction.QuickTransfer or PlayAction.WorldInteract or PlayAction.AltUseInHand
+        or (>= PlayAction.Hotbar1 and <= PlayAction.Hotbar10) or PlayAction.QuickTransfer or PlayAction.WorldInteract or PlayAction.AltUseInHand or PlayAction.SearchTile
         or PlayAction.QuickEquipBag or PlayAction.QuickEquipBelt or PlayAction.QuickEquipLeftPocket or PlayAction.QuickEquipRightPocket
         or PlayAction.QuickEquipSuitStorage or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.MovePulled or PlayAction.Climb
         or (>= PlayAction.SlotSuitStorage and <= PlayAction.SlotRightPocket); // section 10: the bottom slot keys click a body's slots
@@ -995,6 +998,7 @@ public sealed class KeyBindings
         PlayAction.WorldInteract => Tx.interact_an_empty_hands_use_of_what.Text,
         PlayAction.AltInteract => Tx.alt_click_what_the_crosshair_points_at.Text,
         PlayAction.AltUseInHand => Tx.alt_click_the_item_in_hand.Text,
+        PlayAction.SearchTile => Tx.search_this_tile_list_what_lies_on.Text,
         PlayAction.QuickEquipBag => Tx.quick_equip_backpack.Text,
         PlayAction.QuickEquipBelt => Tx.quick_equip_belt.Text,
         PlayAction.QuickEquipLeftPocket => Tx.quick_equip_left_pocket.Text,

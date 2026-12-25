@@ -233,6 +233,28 @@ public static class RadialExtras
             && Dm.truthy(Waiting.NoSleep(body.Adjacent(holder))) && CanCarry(holder, body);
 
     /// <summary>
+    /// DV1754: what keeps <paramref name="user"/> from carrying the person he pulls, as a line for him; null when <paramref name="target"/> is not a
+    /// person he pulls, the preset is another or he can carry him.
+    /// </summary>
+    internal static string Ss14CarryRefusal(mob user, atom target)
+    {
+        if (user is not mob_living puller || !ClientSeam.Ss14Faithful(puller) || target is not mob_living_carbon_human person || puller.pulling != person
+            || CanSs14Carry(user, target))
+            return null;
+        if (puller is not mob_living_carbon_human)
+            return I18n.T(Tx.you_cant_carry, person);
+        if (person.buckled != null)
+            return I18n.T(Tx.must_be_unbuckled_before_you_can_carry, person, person.p_them());
+        bool lying = person.body_position == LYING_DOWN;
+        if (puller.grab_state < GRAB_AGGRESSIVE)
+            return lying ? I18n.T(Tx.your_grip_on_is_too_loose_to, person, person.p_them())
+                : I18n.T(Tx.must_be_lying_down_and_in_a, person, person.p_them());
+        if (puller.grab_state > GRAB_AGGRESSIVE) // (a neck grab has him on the floor already)
+            return I18n.T(Tx.your_grip_on_is_too_tight_to, person, person.p_them());
+        return lying ? I18n.T(Tx.you_cant_carry_right_now, person) : I18n.T(Tx.must_be_lying_down_before_you_can, person, person.p_them());
+    }
+
+    /// <summary>
     /// DV891: whether <paramref name="rider"/>'s drag of himself onto <paramref name="carrier"/> would start tg's piggyback now, asked quietly: the
     /// drag's checks (<see cref="ClimbIn.DropPasses"/>) and <c>mouse_buckle_handling</c>'s way to <c>piggyback</c> (human.dm:870): the carrier
     /// holds him in an aggressive grab and is conscious, and <c>can_piggyback</c> takes him; one who rides already is not offered it.
@@ -250,11 +272,14 @@ public static class RadialExtras
         ArgumentNullException.ThrowIfNull(player);
         if (!player.dm_connected || player.gc_destroyed != null || player.mob is not mob user || target == null)
             return;
-        // DEVIATION(DV1754): the Alt-left shortcut selects the offered Carry entry. A stale choice does nothing.
-        if (target is mob_living_carbon && ClientSeam.Ss14Faithful(user) && label == I18n.T("Carry"))
+        // DEVIATION(DV1754): the Alt-left shortcut selects Carry, also on a person he pulls and cannot carry yet, who gets the reason. A stale choice does nothing.
+        if (target is mob_living_carbon && ClientSeam.Ss14Faithful(user) && label == CarryLabel)
         {
-            if (CanSs14Carry(user, target))
-                ClientSeam.Click(player, target, ClientSeam.ClickParams(LEFT_CLICK, false, false, true, 16, 16) + ";" + Ss14CarryClickParam + "=1");
+            string click = ClientSeam.ClickParams(LEFT_CLICK, false, false, true, 16, 16);
+            if (CanSs14Carry(user, target) || Ss14CarryRefusal(user, target) != null)
+                ClientSeam.Click(player, target, click + ";" + Ss14CarryClickParam + "=1");
+            else if (user.pulling is mob_living { buckled: { } host } && host == target)
+                ClientSeam.Click(player, target, click); // the client sees one whose rider he pulls as pulled too (the entity's mount): the usual Alt click
             return;
         }
         if (target is obj_item own)

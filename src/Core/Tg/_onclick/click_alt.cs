@@ -56,7 +56,7 @@ public partial class mob_living : mob
     {
         DmList click = dm_attack_target == target && dm_attack_tick == World.Current.Tick ? dm_attack_modifiers : null;
         bool carry = Dm.truthy(LAZYACCESS(click, RadialExtras.Ss14CarryClickParam));
-        if (carry && !RadialExtras.CanSs14Carry(this, target))
+        if (carry && !RadialExtras.CanSs14Carry(this, target) && RadialExtras.Ss14CarryRefusal(this, target) == null)
             return TRUE;
 
         object dot = null;
@@ -65,7 +65,7 @@ public partial class mob_living : mob
             return dot;
 
         // DEVIATION(DV1754): a checked Carry choice still goes through the native Alt hooks, then the usual drag.
-        // Recheck after the hooks and consume a stale choice even if it can no longer start a drag.
+        // Recheck after the hooks and consume the choice even if it cannot start a drag: a person he pulls never opens the loot panel here.
         if (carry)
         {
             if (RadialExtras.CanSs14Carry(this, target))
@@ -73,6 +73,8 @@ public partial class mob_living : mob
                 string drag = ClientSeam.DropParams(LEFT_CLICK, false, false, false, 16, 16, null);
                 ClientSeam.Drop(client, target, this, drag, drag, 255);
             }
+            else if (RadialExtras.Ss14CarryRefusal(this, target) is string refusal)
+                to_chat(this, span_warning(refusal));
             return TRUE;
         }
 

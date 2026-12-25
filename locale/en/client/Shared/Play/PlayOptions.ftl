@@ -96,3 +96,4 @@ place-blob-core = Place blob core
 blob-help-the-blobs-information-window = Blob help (the blob's information window)
 default = Default
 climb-what-the-crosshair-points-at-a = Climb what the crosshair points at (a table, rail or crate)
+search-this-tile-list-what-lies-on = Search this tile (list what lies on it)

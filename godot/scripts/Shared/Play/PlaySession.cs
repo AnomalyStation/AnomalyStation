@@ -340,15 +340,23 @@ public sealed class PlaySession : IDisposable
         SyncToolClickFallback();
         if (!target.IsSet || button == ClickButton.None || LiveHud.IsOurs(target)) // slice 4A: any other of ours (the own sprite) is never sent
             return false;
-        // DV1754: only a plain physical Alt-left click can select the matching Carry offer.
+        // DV1754: only a plain physical Alt-left click can select Carry: where it is offered, and on any person pulled (the server says what is missing).
         if (carryShortcut && Options.ToolClickFallback && target.Kind == TargetKind.Entity
             && button == ClickButton.Left && modifiers == ClickModifiers.Alt
-            && KeyChips.AnswerFor(Hints, target)?.Hints.Any(hint =>
-                hint.Action == ContextHintAction.DropOntoSelf && hint.Label == RadialEntry.CarryLabel) == true)
+            && (Offers(target, ContextHintAction.DropOntoSelf, RadialEntry.CarryLabel) || PullsPerson(target)))
             return ContextPick(target, RadialEntry.CarryLabel);
         Send(MakeTargeted(ActionKind.Click, target, button, modifiers, aim));
         return true;
     }
+
+    private bool Offers(in ClickTarget target, ContextHintAction action, string label = null)
+        => KeyChips.AnswerFor(Hints, target)?.Hints.Any(hint => hint.Action == action && (label == null || hint.Label == label)) == true;
+
+    // A pulled mob names its puller as its mount. One buckled to something names that instead, so the offered Stop pulling tells it.
+    private bool PullsPerson(in ClickTarget target)
+        => _replica.TryGet(target.Id, out ReplicaEntity thing) && thing.TypePath != null && World.PropKinds.Is(thing.TypePath, "/mob/living/carbon/human")
+            && (PostureBits.IsBuckled(thing.State.Posture) ? Offers(target, ContextHintAction.StopPulling)
+                : _replica.OwnEntity != 0 && thing.State.Mount == _replica.OwnEntity);
 
     /// <summary>Whether a physical mouse press may choose the SS14 carry action; a cursor release still has to be a click.</summary>
     public static bool IsCarryMousePress(bool leftButton, ClickModifiers modifiers, bool extraModifierPressed)
