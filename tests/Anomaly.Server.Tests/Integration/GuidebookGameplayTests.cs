@@ -53,7 +53,7 @@ public class GuidebookGameplayTests
             Assert.NotNull(alice.Session.Replica.UiWindows.GetValueOrDefault(Limits.EscapeMenuUiWindow));
 
             // Esc > Guidebook: the game's own pages, the first open, and the panel offering the list of guides
-            var wiki = new GuidebookWiki(root, WikiFixture.Picture, () => new WikiClient(new WikiFixture { Delay = TimeSpan.FromMilliseconds(15) }, TimeSpan.Zero), WikiFixture.Titles);
+            var wiki = new GuidebookWiki(root, WikiFixture.Picture, _ => new WikiClient(new WikiFixture { Delay = TimeSpan.FromMilliseconds(15) }, TimeSpan.Zero), WikiFixture.Titles);
             KeyBindings keys = KeyBindings.Defaults();
             GuidebookLoaded before = await Opened(wiki, keys);
             Assert.Null(before.WikiError);
@@ -92,7 +92,7 @@ public class GuidebookGameplayTests
             Assert.Contains(data.Index.Pages, p => p.Title == "Space Law" && p.Group == "Guides");
             panel = wiki.Panel(data);
             Assert.Equal((GuidebookWiki.AgainButton, false, GuidebookWiki.DeleteButton), (panel.Button, panel.Highlight, panel.Delete));
-            Assert.Equal("6 guides from wiki.tgstation13.org, downloaded on 2026-12-04.", panel.Text);
+            Assert.Equal("4 of 6 guides from wiki.tgstation13.org, downloaded on 2026-12-04.", panel.Text);
             Assert.StartsWith("3 guides were left out: Broken page: ", panel.Note);
             Assert.Contains("Gone page: not on the wiki", panel.Note);
             int law = data.Index.Pages.FindIndex(p => p.Title == "Space Law");
@@ -162,7 +162,7 @@ public class GuidebookGameplayTests
         try
         {
             var fixture = new WikiFixture { Delay = TimeSpan.FromMilliseconds(200) };
-            var wiki = new GuidebookWiki(root, WikiFixture.Picture, () => new WikiClient(fixture, TimeSpan.Zero), WikiFixture.Titles);
+            var wiki = new GuidebookWiki(root, WikiFixture.Picture, _ => new WikiClient(fixture, TimeSpan.Zero), WikiFixture.Titles);
             GuidebookLoaded before = await Opened(wiki, KeyBindings.Defaults());
             Assert.True(wiki.StartDownload("2026-12-04"));
             wiki.Cancel();

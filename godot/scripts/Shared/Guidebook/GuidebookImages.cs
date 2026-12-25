@@ -6,7 +6,7 @@ namespace Anomaly.Client.Shared.Guidebook;
 public static class GuidebookImages
 {
     /// <summary>
-    /// The prefix of a picture's path in the pages' [img] tags: no file of the game's; the window reads the picture from the download's
+    /// The prefix of a picture's path in the pages' [img] tags (another language's wiki has its own, <see cref="WikiSource.ImagePrefix"/>): no file of the game's; the window reads the picture from the download's
     /// images/ folder and puts its texture in Godot's resource cache under this path, where the page's label finds it.
     /// </summary>
     public const string ResPrefix = "res://guidebook-wiki/images/";
@@ -14,14 +14,14 @@ public static class GuidebookImages
     private static readonly char[] Separators = { '/', '\\', ':' };
 
     /// <summary>
-    /// The file of an [img] path in the downloaded wiki's folder; null for a path that is not one of the folder's pictures: another prefix, a name with a
+    /// The file of an [img] path that starts with the wiki's <paramref name="prefix"/> in the downloaded wiki's folder; null for a path that is not one of the folder's pictures: another prefix, a name with a
     /// folder separator or a drive ('/', '\', ':'), a rooted name, or "." or "..". A name that only contains ".." ("Jawed_fishing_hook..png") is a file.
     /// </summary>
-    public static string FileOf(string folder, string resPath)
+    public static string FileOf(string folder, string resPath, string prefix = ResPrefix)
     {
-        if (folder == null || resPath == null || !resPath.StartsWith(ResPrefix, StringComparison.Ordinal))
+        if (folder == null || resPath == null || !resPath.StartsWith(prefix, StringComparison.Ordinal))
             return null;
-        string name = resPath.Substring(ResPrefix.Length);
+        string name = resPath.Substring(prefix.Length);
         if (name.Length == 0 || name is "." or ".." || Path.IsPathRooted(name) || name.IndexOfAny(Separators) >= 0)
             return null;
         return Path.Combine(folder, "images", name);

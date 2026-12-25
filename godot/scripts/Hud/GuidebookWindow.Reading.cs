@@ -343,7 +343,7 @@ public partial class GuidebookWindow
     /// </summary>
     private void ShowPicture(string path)
     {
-        string file = GuidebookImages.FileOf(_wiki.Folder, path);
+        string file = _wiki.PictureFile(path);
         if (file == null || !File.Exists(file))
             return;
         Image image = Image.LoadFromFile(file);

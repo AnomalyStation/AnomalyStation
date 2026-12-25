@@ -30,7 +30,7 @@ public class WikiDownloaderTests
     public async Task The_contents_come_with_every_guides_text_and_a_pages_pictures_only_when_asked()
     {
         string root = NewRoot();
-        string folder = WikiDownloader.WikiFolder(root);
+        string folder = WikiSource.Tg.FolderIn(root);
         var wiki = new WikiFixture();
         using (var client = new WikiClient(wiki, TimeSpan.Zero))
         {
@@ -148,7 +148,7 @@ public class WikiDownloaderTests
         Assert.Equal(4, D.Result.SkippedPictures); // the station map, the one that is no picture, the one off the wiki, the one redirected off it
         // nothing was written outside the download's folder (the climbing file name stayed a plain name)
         string root = Path.GetDirectoryName(D.Folder);
-        Assert.Equal(new[] { WikiDownloader.WikiFolderName }, Directory.GetDirectories(root).Select(Path.GetFileName));
+        Assert.Equal(new[] { WikiSource.Tg.Folder }, Directory.GetDirectories(root).Select(Path.GetFileName));
         Assert.Empty(Directory.GetFiles(root));
 
         // the GIF's first frame, as a PNG
@@ -221,11 +221,11 @@ public class WikiDownloaderTests
     [Fact]
     public async Task Addresses_off_the_wiki_are_refused_before_any_request()
     {
-        Assert.True(WikiClient.Allowed(new Uri("https://wiki.tgstation13.org/api.php")));
-        Assert.True(WikiClient.Allowed(new Uri("https://WIKI.tgstation13.org/images/a.png")));
+        Assert.True(WikiSource.Tg.Allows(new Uri("https://wiki.tgstation13.org/api.php")));
+        Assert.True(WikiSource.Tg.Allows(new Uri("https://WIKI.tgstation13.org/images/a.png")));
         foreach (string url in new[] { "http://wiki.tgstation13.org/api.php", "https://tgstation13.org/wiki/api.php", "https://wiki.tgstation13.org.evil.example/",
                      "https://evil.example/?wiki.tgstation13.org", "https://wiki.tgstation13.org:8443/api.php", "https://user@wiki.tgstation13.org/", "file:///C:/x.png" })
-            Assert.False(WikiClient.Allowed(new Uri(url)), url);
+            Assert.False(WikiSource.Tg.Allows(new Uri(url)), url);
         var wiki = new WikiFixture();
         using var client = new WikiClient(wiki, TimeSpan.Zero);
         await Assert.ThrowsAsync<HttpRequestException>(() => client.GetAsync(new Uri("http://wiki.tgstation13.org/x"), 100, CancellationToken.None));
@@ -323,7 +323,7 @@ public class WikiDownloaderTests
             WikiFixture.Result result = await WikiFixture.DownloadAllAsync(client, root, new[] { "Table bomb" });
             Assert.Equal(1, result.Pages);
         }
-        GuidebookData data = GuidebookData.Load(WikiDownloader.WikiFolder(root));
+        GuidebookData data = GuidebookData.Load(WikiSource.Tg.FolderIn(root));
         string text = string.Concat(data.Pages[0].Sections.Select(s => s.Text));
         Assert.DoesNotContain("[table=", text);
         Assert.Contains("boom", text);
@@ -335,7 +335,7 @@ public class WikiDownloaderTests
     private static string WithEarlierDownload()
     {
         (_, string root) = WikiFixture.Download(titles: new[] { "Chemist" });
-        Assert.Equal(new[] { "Chemist" }, GuidebookData.Load(WikiDownloader.WikiFolder(root)).Index.Pages.Select(p => p.Title));
+        Assert.Equal(new[] { "Chemist" }, GuidebookData.Load(WikiSource.Tg.FolderIn(root)).Index.Pages.Select(p => p.Title));
         return root;
     }
 
@@ -383,18 +383,18 @@ public class WikiDownloaderTests
     public async Task Updating_the_guides_replaces_the_contents_downloads_the_new_ones_and_keeps_the_unchanged_ones()
     {
         string root = WithEarlierDownload();
-        string chemist = Path.Combine(WikiDownloader.WikiFolder(root), "pages", "Chemist.json");
+        string chemist = Path.Combine(WikiSource.Tg.FolderIn(root), "pages", "Chemist.json");
         string chemistBefore = File.ReadAllText(chemist);
         WikiIndexResult result;
         using (var client = new WikiClient(new WikiFixture(), TimeSpan.Zero))
             result = await new WikiDownloader(client, WikiFixture.Picture, new[] { "Space Law", "Chemist" }).RunIndexAsync(root, "2026-12-05", CancellationToken.None);
-        GuidebookData data = GuidebookData.Load(WikiDownloader.WikiFolder(root));
+        GuidebookData data = GuidebookData.Load(WikiSource.Tg.FolderIn(root));
         Assert.Equal(new[] { "Chemist", "Space Law" }, data.Index.Pages.Select(p => p.Title));
         Assert.Equal((1, 1), (result.Downloaded, result.Kept));
         Assert.Equal(new[] { false, false }, data.Pages.Select(p => p.NotDownloaded));
         Assert.Equal(chemistBefore, File.ReadAllText(chemist)); // unchanged on the wiki: kept as it was downloaded, its pictures included
         Assert.Equal("2026-12-05", data.Index.Scraped);
-        Assert.Equal(new[] { WikiDownloader.WikiFolderName }, Directory.GetDirectories(root).Select(Path.GetFileName));
+        Assert.Equal(new[] { WikiSource.Tg.Folder }, Directory.GetDirectories(root).Select(Path.GetFileName));
         Directory.Delete(root, true);
     }
 

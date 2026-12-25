@@ -90,7 +90,7 @@ falls-out-of-your = { CAPITALIZE(CASE($a1, "nom")) } выпадает у вас 
 # machine draft
 that-was-embedded-in-your-disappears = { CAPITALIZE(CASE($a1, "nom")) }, застрявш{ GENDER($a1) ->
         [female] ая
-        [neuter] ее
+        [neuter] её
         [plural] ие
        *[male] ий
     } в { CASE($a2, "pre") }, исчезает!

@@ -1,5 +1,5 @@
 # BandaStation: code/modules/antagonists/brother/brother.dm
-the-syndicate-have-higher-expectations-f = Синдикат возлагает на вас большие надежды, чем на других. Они предоставили вам вспышку, чтобы вы могли пробудить еще одного агента.
+the-syndicate-have-higher-expectations-f = Синдикат возлагает на вас большие надежды, чем на других. Они предоставили вам вспышку, чтобы вы могли пробудить ещё одного агента.
 # BandaStation: code/datums/actions/action.dm
 in-critical = в критическом состоянии
 # BandaStation: code/datums/actions/action.dm

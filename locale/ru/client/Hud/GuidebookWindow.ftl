@@ -36,3 +36,7 @@ pages-sections = Страниц: { $a1 }, разделов: { $a2 }
 nothing-found-for-try-fewer-words = По запросу «{ $a1 }» ничего не найдено. Попробуйте меньше слов.
 # machine draft
 results = Результатов: { $a1 }
+# machine draft
+last-edited-on-the-wiki = последняя правка на вики: { $a1 }
+# machine draft
+also = также

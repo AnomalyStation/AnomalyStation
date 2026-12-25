@@ -216,3 +216,7 @@ master = Общая
 delete-the-downloaded-files = Удалить загруженные файлы: { $a1 }
 # machine draft
 monitors-own-x = Как у монитора ({ $a1 } x { $a2 })
+# machine draft
+any-of = любое из: { $a1 }
+# machine draft
+on-or-off = вкл. или выкл.

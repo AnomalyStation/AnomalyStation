@@ -22,6 +22,7 @@ namespace Anomaly.Tools.Locale;
 /// pieces        list the messages whose call passes a bare English word as a value, for draft-export --keys (build/locale/pieces.txt);
 ///               --keyed also takes a value that is a short text with a key of its own (build/locale/pieces-keyed.txt)
 /// unkeyed       list the messages the code shows to a player with no key (build/locale/unkeyed.txt); --wrap writes I18n.T around those that can take one, for assign-keys
+/// wiki-pages    ask the wiki that --lang names in its guidebook.toml what it calls the guidebook's pages, and write their titles there (uses the network)
 /// import-banda   not available until it is rewritten to fill the messages by key (--selftest checks its converter of DM literals)
 /// </code>
 /// Options: <c>--repo DIR</c> (default: found by walking up from the working folder), <c>--lang CODE</c> (default: all; ru for the drafts).
@@ -30,7 +31,7 @@ public static class Program
 {
     public static int Main(string[] args)
     {
-        if (args.Length == 0) { Console.Error.WriteLine("usage: Anomaly.Tools.Locale assign-keys [--client]|update|stats|check|draft-export|draft-apply|words|pieces|unkeyed|import-banda [--repo DIR] [--lang CODE]"); return 2; }
+        if (args.Length == 0) { Console.Error.WriteLine("usage: Anomaly.Tools.Locale assign-keys [--client]|update|stats|check|draft-export|draft-apply|words|pieces|unkeyed|wiki-pages|import-banda [--repo DIR] [--lang CODE]"); return 2; }
         string repo = Option(args, "--repo") ?? FindRepo();
         string lang = Option(args, "--lang");
         string name = Option(args, "--name") ?? "messages";
@@ -45,6 +46,7 @@ public static class Program
             case "words": return Words.Collect(repo);
             case "pieces": return Words.Pieces(repo, Path.Combine(repo, "build", "locale", args.Contains("--keyed") ? "pieces-keyed.txt" : "pieces.txt"), args.Contains("--keyed"));
             case "unkeyed": return Unkeyed.Run(repo, args.Contains("--wrap"));
+            case "wiki-pages": return WikiPages.Run(repo, lang ?? "ru");
             case "stats": return Messages.Stats(repo, lang);
             case "check": return Messages.Check(repo, lang);
             case "import-banda":

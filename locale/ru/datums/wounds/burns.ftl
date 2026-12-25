@@ -79,7 +79,7 @@ surgical-debridement-antibiotics-sterili = {"\u0009"}Хирургическая 
 # BandaStation: code/datums/wounds/burns.dm
 flesh-damage-detected-application-of-oin = Обнаружено повреждение ткани: Применение мази, регенеративной сетки, синтплоти или шахтерской мази помогут восстановить поврежденную кожу. Хорошее питание, отдых и поддержание чистоты раны также могут медленно восстановить плоть.{"\u000A"}
 # BandaStation: code/datums/wounds/burns.dm
-is-still-recharging = { CAPITALIZE(CASE($a1, "nom")) } еще перезаряжается!
+is-still-recharging = { CAPITALIZE(CASE($a1, "nom")) } ещё перезаряжается!
 # machine draft
 theres-no-infection-to-treat-on-s = У { CASE($a1, "gen") } нет инфекции для лечения на { CASE($a2, "pre") }!
 # machine draft

@@ -86,9 +86,10 @@ public sealed class GuidebookSearch
                 string text = GuidebookData.Plain(section.Text);
                 if (text.Length > TextLimit)
                     text = text.Substring(0, TextLimit);
-                fields[Title] = s == 0 ? page.Title : "";
-                fields[Aliases] = string.Join(" | ", section.Aliases);
-                fields[PageTitle] = page.Title;
+                string title = Loc.T(page.Title); // as the contents show it
+                fields[Title] = s == 0 ? title : "";
+                fields[Aliases] = string.Join(" | ", AliasesOf(page, s));
+                fields[PageTitle] = title;
                 fields[Heading] = section.Heading ?? "";
                 fields[Text] = text;
                 Add(fields, p, s, text, boost);
@@ -207,7 +208,7 @@ public sealed class GuidebookSearch
                 Section = section,
                 Score = score,
                 Terms = r.Matched,
-                Via = r.ViaAlias ? MatchedAlias(_data.Pages[page].Sections[section].Aliases, r.Matched) : null,
+                Via = r.ViaAlias ? MatchedAlias(AliasesOf(_data.Pages[page], section), r.Matched) : null,
                 Excerpt = excerpt,
                 Marks = marks,
             });
@@ -217,7 +218,11 @@ public sealed class GuidebookSearch
         return hits;
     }
 
-    private static string MatchedAlias(List<string> aliases, List<string> terms) =>
+    // the wiki's redirects to a section; a page shown under a translated title is also found by its own
+    private static IEnumerable<string> AliasesOf(GuidebookPage page, int section) =>
+        section == 0 && Loc.T(page.Title) != page.Title ? page.Sections[0].Aliases.Append(page.Title) : page.Sections[section].Aliases;
+
+    private static string MatchedAlias(IEnumerable<string> aliases, List<string> terms) =>
         aliases.FirstOrDefault(a => terms.Any(t => a.Contains(t, StringComparison.OrdinalIgnoreCase)));
 
     private Dictionary<int, Raw> Combine(List<string> terms, bool and)

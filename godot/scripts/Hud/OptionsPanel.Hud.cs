@@ -174,7 +174,7 @@ public partial class OptionsPanel
             _refreshHandSettings += () => button.SetPressedNoSignal(read() == choice);
             row.AddChild(button);
         }
-        Describe(row, title, () => first + " / " + second);
+        Describe(row, title, () => Loc.T(first) + " / " + Loc.T(second));
         return row;
     }
 

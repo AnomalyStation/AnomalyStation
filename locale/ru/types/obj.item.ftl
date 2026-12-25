@@ -6061,7 +6061,7 @@ obj-item-heretic_labyrinth_handbook = справочник лабиринта
     .pre = справочнике лабиринта
     .gender = male
 # BandaStation: code/modules/antagonists/heretic/items/labyrinth_handbook.dm
-obj-item-heretic_labyrinth_handbook--desc = Книга содержит в себе законы и правила Запертого Лабиринта, написанные неизвестным веществом. Ее страницы корчатся и напрягаются, пытаясь вырваться и убежать.
+obj-item-heretic_labyrinth_handbook--desc = Книга содержит в себе законы и правила Запертого Лабиринта, написанные неизвестным веществом. Её страницы корчатся и напрягаются, пытаясь вырваться и убежать.
 # machine draft
 obj-item-hfr_box = корпус ТЯР
     .gen = корпуса ТЯР

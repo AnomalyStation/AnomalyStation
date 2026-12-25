@@ -285,7 +285,7 @@ datum-action-changeling-sting-cryo = криогенное жало
     .pre = криогенном жале
     .gender = neuter
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm
-datum-action-changeling-sting-cryo--desc = Мы беззвучно жалим жертву коктейлем из химикатов, который замораживает ее изнутри. Стоит 15 химикатов.
+datum-action-changeling-sting-cryo--desc = Мы беззвучно жалим жертву коктейлем из химикатов, который замораживает её изнутри. Стоит 15 химикатов.
 # machine draft
 datum-action-changeling-sting-extract_dna = жало извлечения ДНК
     .gen = жала извлечения ДНК
@@ -295,7 +295,7 @@ datum-action-changeling-sting-extract_dna = жало извлечения ДНК
     .pre = жале извлечения ДНК
     .gender = neuter
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm
-datum-action-changeling-sting-extract_dna--desc = Мы незаметно жалим цель и извлекаем ее ДНК. Стоит 25 химикатов.
+datum-action-changeling-sting-extract_dna--desc = Мы незаметно жалим цель и извлекаем её ДНК. Стоит 25 химикатов.
 # machine draft
 datum-action-changeling-sting-false_armblade = жало ложного клинка из руки
     .gen = жала ложного клинка из руки
@@ -305,7 +305,7 @@ datum-action-changeling-sting-false_armblade = жало ложного клин�
     .pre = жале ложного клинка из руки
     .gender = neuter
 # BandaStation: code/modules/antagonists/changeling/powers/tiny_prick.dm
-datum-action-changeling-sting-false_armblade--desc = Мы бесшумно жалим человека, впрыскивая ретровирус, который мутирует его руку, временно превращая ее в армблейд. Стоит 20 химикатов.
+datum-action-changeling-sting-false_armblade--desc = Мы бесшумно жалим человека, впрыскивая ретровирус, который мутирует его руку, временно превращая её в армблейд. Стоит 20 химикатов.
 # machine draft
 datum-action-changeling-sting-lsd = жало галлюцинаций
     .gen = жала галлюцинаций

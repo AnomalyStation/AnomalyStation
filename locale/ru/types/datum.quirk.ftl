@@ -17,7 +17,7 @@ datum-quirk-bilingual = Билингв
     .pre = Билингве
     .gender = male
 # BandaStation: code/datums/quirks/positive_quirks/bilingual.dm
-datum-quirk-bilingual--desc = За эти годы вы освоили еще один язык!
+datum-quirk-bilingual--desc = За эти годы вы освоили ещё один язык!
 # machine draft
 datum-quirk-blooddeficiency = Малокровие
     .gen = Малокровия
@@ -615,7 +615,7 @@ datum-quirk-no_taste = Агевзия
     .pre = Агевзии
     .gender = female
 # BandaStation: code/datums/quirks/neutral_quirks/no_taste.dm
-datum-quirk-no_taste--desc = Вы не сможете ничего попробовать на вкус! Токсичная пища всё еще может отравить вас.
+datum-quirk-no_taste--desc = Вы не сможете ничего попробовать на вкус! Токсичная пища всё ещё может отравить вас.
 # machine draft
 datum-quirk-nonviolent = Пацифист
     .gen = Пацифиста

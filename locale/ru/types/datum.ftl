@@ -9727,13 +9727,13 @@ datum-venue-restaurant = ресторан
     .pre = ресторане
     .gender = male
 # machine draft
-datum-vote-custom_vote = Пользовательский
-    .gen = Пользовательского
-    .dat = Пользовательскому
-    .acc = Пользовательский
-    .ins = Пользовательским
-    .pre = Пользовательском
-    .gender = male
+datum-vote-custom_vote = Своё
+    .gen = Своего
+    .dat = Своему
+    .acc = Своё
+    .ins = Своим
+    .pre = Своём
+    .gender = neuter
 # machine draft
 datum-vote-map_vote = Карта
     .gen = Карты

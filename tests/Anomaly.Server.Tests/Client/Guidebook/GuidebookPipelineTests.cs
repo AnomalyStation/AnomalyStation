@@ -179,8 +179,8 @@ public class GuidebookPipelineTests
     {
         var pages = new List<WikiPage>
         {
-            new("Chemist", WikiDownloader.PageUrl("Chemist"), "2024-01-02", "<p>Mixes.</p>", new[] { "Jobs", "Chemistry" }),
-            new("Space Law", WikiDownloader.PageUrl("Space Law"), "2026-04-10",
+            new("Chemist", WikiSource.Tg.PageUrl("Chemist"), "2024-01-02", "<p>Mixes.</p>", new[] { "Jobs", "Chemistry" }),
+            new("Space Law", WikiSource.Tg.PageUrl("Space Law"), "2026-04-10",
                 "<p>See the <a href=\"/Chemist\">chemist</a>, <a href=\"/Abductor\">abductors</a> and <a href=\"/Laws\">laws</a>.</p>"
                 + "<h2><span class=\"mw-headline\" id=\"Major_Crimes\">Major Crimes</span></h2><p>Murder.</p>", new[] { "Guides" }),
         };
@@ -203,9 +203,9 @@ public class GuidebookPipelineTests
     [Fact]
     public void Page_addresses_are_the_wikis()
     {
-        Assert.Equal("https://wiki.tgstation13.org/Space_Law", WikiDownloader.PageUrl("Space Law"));
-        Assert.Equal("https://wiki.tgstation13.org/Common_Core:Felinids", WikiDownloader.PageUrl("Common Core:Felinids"));
-        Assert.Equal("https://wiki.tgstation13.org/Guide_to_food_%26_drinks", WikiDownloader.PageUrl("Guide to food & drinks"));
+        Assert.Equal("https://wiki.tgstation13.org/Space_Law", WikiSource.Tg.PageUrl("Space Law"));
+        Assert.Equal("https://wiki.tgstation13.org/Common_Core:Felinids", WikiSource.Tg.PageUrl("Common Core:Felinids"));
+        Assert.Equal("https://wiki.tgstation13.org/Guide_to_food_%26_drinks", WikiSource.Tg.PageUrl("Guide to food & drinks"));
     }
 
     [Fact]

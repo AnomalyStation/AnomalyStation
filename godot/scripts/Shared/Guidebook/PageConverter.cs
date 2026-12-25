@@ -30,6 +30,7 @@ public sealed class PageConverter
     private readonly string _title;
     private readonly Func<string, string, LinkTarget?> _resolveLink;
     private readonly Func<string, ImageRef?> _resolveImage;
+    private readonly WikiSource _source;
 
     private readonly List<GuidebookSection> _sections = new();
     private GuidebookSection _section;
@@ -44,11 +45,13 @@ public sealed class PageConverter
     /// <param name="title">The page's own title (its in-page links name it).</param>
     /// <param name="resolveLink">A wiki title and anchor to a guidebook page, null when the page is not in the guidebook.</param>
     /// <param name="resolveImage">A wiki file name (as in File:Name.png, spaces as underscores) to the image, null when it is left out.</param>
-    public PageConverter(string title, Func<string, string, LinkTarget?> resolveLink, Func<string, ImageRef?> resolveImage)
+    /// <param name="source">The wiki the page is from, for the addresses of its links; null: <see cref="WikiSource.Tg"/>.</param>
+    public PageConverter(string title, Func<string, string, LinkTarget?> resolveLink, Func<string, ImageRef?> resolveImage, WikiSource source = null)
     {
         _title = title;
         _resolveLink = resolveLink;
         _resolveImage = resolveImage;
+        _source = source ?? WikiSource.Tg;
     }
 
     /// <summary>The wiki's text has a few broken byte pairs (BYOND's "\improper" marker, shown as "ÿ" and U+FFFD); they go.</summary>
@@ -420,7 +423,8 @@ public sealed class PageConverter
     private void Link(HtmlNode n)
     {
         string href = n.Attr("href");
-        if (href != null && href.Contains("Special:Upload", StringComparison.OrdinalIgnoreCase))
+        // (wpDestFile: the upload page's name is in the wiki's language)
+        if (href != null && (href.Contains("Special:Upload", StringComparison.OrdinalIgnoreCase) || href.Contains("wpDestFile=", StringComparison.Ordinal)))
             return; // a file the wiki does not have: nothing in its place
         LinkTarget? target = _linkDepth == 0 && href != null ? Target(href) : null;
         if (target == null)
@@ -447,7 +451,11 @@ public sealed class PageConverter
     {
         if (href.StartsWith('#'))
             return href.Length > 1 ? new LinkTarget(_title, Anchor(href.Substring(1))) : null;
-        string path;
+        string path, home = "https://" + _source.Host + "/";
+        if (href.StartsWith(home, StringComparison.OrdinalIgnoreCase))
+            href = href.Substring(home.Length - 1);
+        if (_source.Articles.Length > 1 && href.StartsWith(_source.Articles, StringComparison.Ordinal))
+            href = href.Substring(_source.Articles.Length - 1);
         Match m = Regex.Match(href, @"^https?://(?:wiki\.)?tgstation13\.org(?:/wiki)?/(.+)$", RegexOptions.IgnoreCase);
         if (m.Success)
             path = m.Groups[1].Value;
@@ -455,6 +463,9 @@ public sealed class PageConverter
             path = href.StartsWith("/wiki/", StringComparison.OrdinalIgnoreCase) ? href.Substring(6) : href.Substring(1);
         else
             return null; // another site
+        // a page the wiki does not have ("index.php?title=Crew_Monitor&action=edit&redlink=1"): the builder may know it from elsewhere
+        if (Regex.Match(path, @"^index\.php\?title=([^&]+)&.*redlink=1", RegexOptions.IgnoreCase) is { Success: true } red)
+            path = red.Groups[1].Value;
         if (path.Length == 0 || path.StartsWith("index.php", StringComparison.OrdinalIgnoreCase) || path.StartsWith("images/", StringComparison.OrdinalIgnoreCase))
             return null;
         int q = path.IndexOf('?');

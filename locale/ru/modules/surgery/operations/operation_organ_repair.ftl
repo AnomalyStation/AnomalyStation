@@ -129,7 +129,7 @@ the-pain-in-your-head-receeds-thinking = Боль в голове отступа
 # machine draft
 s-brain-looks-like-it-could-be = Мозг { CASE($a1, "gen") }, похоже, можно подлечить ещё.
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
-you-screw-up-causing-more-damage = Вы совершаете ошибку, нанося еще больше повреждений!
+you-screw-up-causing-more-damage = Вы совершаете ошибку, нанося ещё больше повреждений!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm
 screws-up-causing-brain-damage = { CAPITALIZE($a1) } совершает ошибку, вызывая повреждение мозга!
 # BandaStation: code/modules/surgery/operations/operation_organ_repair.dm

@@ -1,7 +1,7 @@
 # BandaStation: code/game/objects/items/religion.dm
 activate-it-in-your-hand-to-inspire = Активируйте его в своей руке, чтобы вдохновить ближайших союзников на верность этому знамени!
 # BandaStation: code/game/objects/items/religion.dm
-you-arent-feeling-inspired-enough-to-flo = Вы еще не чувствуете достаточного вдохновения, чтобы снова использовать { CASE($a1, "acc") }.
+you-arent-feeling-inspired-enough-to-flo = Вы ещё не чувствуете достаточного вдохновения, чтобы снова использовать { CASE($a1, "acc") }.
 # BandaStation: code/game/objects/items/religion.dm
 flourishes = <span class='big notice'>{ $a1 } устремляет ввысь { CASE($a2, "acc") }!</span>
 # BandaStation: code/game/objects/items/religion.dm

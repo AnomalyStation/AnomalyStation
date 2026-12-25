@@ -9,6 +9,12 @@ using Xunit;
 
 namespace Anomaly.Server.Tests.Locale;
 
+/// <summary>The language is the process's own: the tests that set one run alone, so no other test reads a text of theirs.</summary>
+[CollectionDefinition("client language", DisableParallelization = true)]
+public class ClientLanguageCollection
+{
+}
+
 /// <summary>
 /// The client's lookup of interface text (<see cref="Loc"/>). The language is the process's own, so a test sets one
 /// made for it and takes it off again.
@@ -19,7 +25,7 @@ public class ClientLocTests
     private static readonly TextKey YourName = Anomaly.Client.Texts.client_ConnectScreen.your_name; // "your name"
 
     // an entry of a language made for the test
-    private static void Write(string folder, TextKey key, string fluent)
+    internal static void Write(string folder, TextKey key, string fluent)
     {
         int slash = key.Id.LastIndexOf('/');
         string file = Path.Combine(folder, key.Id.Substring(0, slash) + ".ftl");
@@ -27,7 +33,7 @@ public class ClientLocTests
         File.AppendAllText(file, key.Id.Substring(slash + 1) + " = " + fluent + "\n");
     }
 
-    private static void WithLanguage(Action<string> write, Action check)
+    internal static void WithLanguage(Action<string> write, Action check)
     {
         string folder = Path.Combine(Path.GetTempPath(), "anomaly-client-loc-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);

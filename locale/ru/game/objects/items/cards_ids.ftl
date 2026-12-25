@@ -155,7 +155,7 @@ this-id-was-created-in-this-sector = Этот ID был сделан в этом
 # BandaStation: code/game/objects/items/cards_ids.dm
 look-at-that-subtle-coloring-the-tastefu = Посмотрите, какой нежный оттенок... На изысканную толщину. Боже мой, на нём даже есть водяной знак...
 # BandaStation: code/game/objects/items/cards_ids.dm
-theres-more-information-below-you-can-lo = <i>Ниже приведена более подробная информация, вы можете просмотреть её еще раз, чтобы рассмотреть поближе...</i>
+theres-more-information-below-you-can-lo = <i>Ниже приведена более подробная информация, вы можете просмотреть её ещё раз, чтобы рассмотреть поближе...</i>
 # BandaStation: code/game/objects/items/cards_ids.dm
 you-examine-closer-and-note-the-followin = <i>Вы рассматриваете { CASE($a1, "acc") } ближе, и подмечаете...</i>
 # machine draft

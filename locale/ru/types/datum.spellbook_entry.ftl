@@ -57,7 +57,7 @@ datum-spellbook_entry-challenge-antiwizard = Дружелюбная волшеб
     .pre = Дружелюбной волшебной швали
     .gender = female
 # BandaStation: code/modules/antagonists/wizard/equipment/spellbook_entries/challenges.dm
-datum-spellbook_entry-challenge-antiwizard--desc = «Дружелюбный» волшебник будет защищать станцию и пытаться убить вас. Он получит книгу заклинаний, как и вы, но будет использовать ее «во благо».
+datum-spellbook_entry-challenge-antiwizard--desc = «Дружелюбный» волшебник будет защищать станцию и пытаться убить вас. Он получит книгу заклинаний, как и вы, но будет использовать её «во благо».
 # machine draft
 datum-spellbook_entry-challenge-multiverse = Меч мультивселенной
     .gen = Меча мультивселенной
