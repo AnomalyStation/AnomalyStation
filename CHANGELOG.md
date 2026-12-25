@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Silicons: a photo picked from your camera in the messenger is shown, and is sent with the message.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
