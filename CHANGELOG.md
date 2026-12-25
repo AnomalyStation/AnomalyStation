@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Your own body no longer blocks your flashlight when you look down.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
