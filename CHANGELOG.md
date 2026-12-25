@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Opening a door or using a machine with an empty hand in combat mode no longer sounds like a missed punch.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
