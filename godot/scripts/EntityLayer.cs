@@ -474,6 +474,9 @@ public partial class EntityLayer : Node3D
             e.DrawnProne = false;
             if (!TryPose(e.Entity, renderTick, out RenderPose pose))
                 continue;
+            // a mob let out of a morgue slides from it by tg's animate(): its capsule's own glide between the same two tiles would move it twice
+            if (e.Entity.IsMob() && AnimationPlayback.FromNextTile(e.Entity.Animation, renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond))
+                pose = pose with { X = e.Entity.State.X, Y = e.Entity.State.Y };
             if (NearEyeFade.Applies(e.Entity.TypePath))
             {
                 if (!e.ShiftKnown && hasOwn)
@@ -582,6 +585,10 @@ public partial class EntityLayer : Node3D
                 e.LiesOnTop = true;
                 (e.LastLieHeight, e.LastSupport, e.LastLieAt) = (lieHeight, e.Support, nowSeconds);
             }
+            // a body bag (or what slides into a morgue) lies on the tray, the bed or the table under it
+            else if (LieOn != null && e.Ground.Bulky && e.Ground.CanUseSupport(e.Entity.State, AtRest(pose, out int bagX, out int bagY), motion, out _)
+                && LieOn(bagX, bagY, pose.Z, out float bagHeight, out e.Support))
+                position += new Vector3(e.Support.Offset.X, bagHeight, e.Support.Offset.Z);
             // a body buckled to a pushed or pulled bed: its tile and the bed's cell change a moment apart, so for that moment it keeps the bed
             else if (restCell.HasValue && PostureBits.IsBuckled(e.Entity.State.Posture) && nowSeconds - e.LastLieAt < HeldSupportSeconds)
             {
@@ -644,7 +651,7 @@ public partial class EntityLayer : Node3D
             // DV374: a mob the own SEE_MOBS shows is drawn whatever the third-person sight hides
             e.NodeVisible = own ? !hideOwn || ownShadow : throughWalls || InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z));
             if (shownAsPicture && e.Billboard is { LiesFlat: true, Shown: true, Raster: not null }
-                && !e.Entity.IsMob() && !e.IsVisual && !e.OnSlot && !e.InModel)
+                && !e.Entity.IsMob() && !e.IsVisual && !e.OnSlot && !e.InModel && !e.Ground.Bulky)
             {
                 _flatPictures.Add(e);
                 hasLoosePictures |= e.Billboard.SpriteDepth > 0f && !e.Ground.OnFloor;
@@ -1205,7 +1212,9 @@ public partial class EntityLayer : Node3D
         // D121: even a tile-sized plant rests on its bottom pixels, like the static items of the map renderer.
         bool pointArrow = e.Entity.TypePath != null && e.Entity.TypePath.StartsWith(PointArrowType, StringComparison.Ordinal);
         bool item = (!e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath)) || pointArrow;
-        float scale = item ? PropKinds.ItemPictureScale(e.Entity.TypePath) : e.Entity.IsMob() ? e.MobScale = MobScaleOf(e, pose, now) : 1f;
+        // tg turns a lying body's appearance (living_update_icons.dm): what slides into a morgue turned is a body, unturned, a bag
+        float turn = e.Ground.Bulky && ownEntry?.Transform is { Length: >= 6 } m6 && MathF.Abs(m6[1]) > 0.5f ? MathF.Atan2(m6[1], m6[4]) : 0f;
+        float scale = item ? PropKinds.ItemPictureScale(e.Entity.TypePath) : e.Entity.IsMob() ? e.MobScale = MobScaleOf(e, pose, now) : e.Ground.Bulky ? WorldScale.MobScale : 1f; // (a bag is as long as the body in it)
         if (groundDepth == 0f && !item && !lying && !e.Entity.IsMob() && !e.IsVisual)
         {
             scale = TallFit(e, raster, own);
@@ -1227,11 +1236,12 @@ public partial class EntityLayer : Node3D
             e.Billboard.Fullbright = 1f; // (the inside of a rock has no light)
         e.Billboard.LiesFlat = liesFlat || prone;
         e.Billboard.FlatThin = liesFlat && !prone && groundDepth == 0f && look.Mode != WorldLookMode.Floor && !e.Entity.IsMob() && !PropKinds.IsItem(e.Entity.TypePath); // as MapRenderer's floor decals; a tuned floor look keeps its thickness
-        e.Billboard.FlatYaw = prone ? PlayerSpritePose.Yaw(pose.Posture, yaw, e.Support.Model, e.Support.Yaw) : 0f;
+        e.Billboard.FlatYaw = prone ? PlayerSpritePose.Yaw(pose.Posture, yaw, e.Support.Model, e.Support.Yaw)
+            : e.Ground.Bulky ? PlayerSpritePose.BagYaw(e.Support.Model, e.Support.Yaw, turn) : 0f;
         if (!prone)
             e.Billboard.LieBasis = default;
         e.LyingShadowWanted = prone;
-        e.Billboard.SpriteDepth = playerBody ? Billboard.BodyDepth : groundDepth;
+        e.Billboard.SpriteDepth = playerBody || turn != 0f ? Billboard.BodyDepth : groundDepth;
         e.Billboard.SetPicture(raster, picture, lying, scale, e.IsVisual ? e.HostTrim : pointArrow ? PointArrowTrim : null,
             restAtTileScale: !e.IsVisual && item && PropKinds.IsPottedPlant(e.Entity.TypePath));
         // The mirrors' reflection (MirrorPass.cs): a mob or an item often faces a different side there than the main camera sees (the owner,
@@ -1289,7 +1299,7 @@ public partial class EntityLayer : Node3D
         bool hasRoot = _tables.TryGetAppearance(own, out AppearanceEntry root);
         // D329: an item's offset is where tg put it on its tile (a table's placing at the clicked pixel, the drop key's point), not scaled with
         // its picture; a thing on a flight's arc or at its rest point is drawn at that point (DV416), its offset not added
-        float offsetScale = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) ? 1f : scale;
+        float offsetScale = e.Ground.Bulky || !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) ? 1f : scale;
         // a body on a bed or a table lies across its top's middle: tg's lying pixel_y (-6, living.dm:750) pulls the 2D sprite onto the
         // table's drawn top, in 3D it put the body on the table's south edge
         int groundY = e.LiesOnTop ? 0 : root.PixelY;
@@ -1416,7 +1426,7 @@ public partial class EntityLayer : Node3D
         ApplyThrow(e, picture, lying, now);
         ApplyLunge(e, picture, lying, scale, now);
         if (!pointArrow && !e.InTank) // (the tank's picture has each helper's chain drawn into it already)
-            ApplyAnimation(e, picture, lying, item, scale, hasRoot ? root : null);
+            ApplyAnimation(e, picture, lying, item, scale, e.LiesOnTop ? 1f : offsetScale, hasRoot ? root : null);
         ApplyHit(e, now);
         UpdateParticles(e, tables, appearance, ground + new Vector3(0, (float)(e.Billboard.Rect.Bottom + e.Billboard.Rect.Top) / 2f, 0));
         return true;
@@ -1476,7 +1486,7 @@ public partial class EntityLayer : Node3D
     // pixel_z up (up the screen is up for a standing picture), pixel_w to the side in its plane; color and alpha scale its colour; the
     // transform turns and scales it in its plane after its own, about the icon's centre (an item's or a lying mob's: its picture's middle).
     // The lunge and the throw own the material while they play.
-    private void ApplyAnimation(Entry e, GodotPicture picture, bool lying, bool item, float scale, AppearanceEntry root)
+    private void ApplyAnimation(Entry e, GodotPicture picture, bool lying, bool item, float scale, float groundScale, AppearanceEntry root)
     {
         MeshInstance3D quad = e.Billboard.Quad;
         EntityAnimation animation = e.Entity.Animation;
@@ -1516,11 +1526,11 @@ public partial class EntityLayer : Node3D
             e.Animating = false;
             return;
         }
-        float metresPerPixel = TileSpace.TileSize / 32f * scale;
+        float metresPerPixel = TileSpace.TileSize / 32f * scale, onGround = TileSpace.TileSize / 32f * groundScale;
         if (!e.MeleeVisual && e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) != true)
             e.Billboard.At += e.VisualFlat
                 ? new Vector3((float)look.PixelX * metresPerPixel, (float)(look.PixelY + look.PixelZ) * metresPerPixel, 0f)
-                : new Vector3((float)look.PixelX * metresPerPixel, (float)look.PixelZ * metresPerPixel, -(float)look.PixelY * metresPerPixel);
+                : new Vector3((float)look.PixelX * onGround, (float)look.PixelZ * metresPerPixel, -(float)look.PixelY * onGround);
         if (e.Spinning || e.Lunging || quad == null)
             return;
         _animateShader ??= GD.Load<Shader>("res://shaders/picture_billboard_animate.gdshader");

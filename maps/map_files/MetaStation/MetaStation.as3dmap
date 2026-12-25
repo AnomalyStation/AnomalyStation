@@ -2426,7 +2426,7 @@ default /turf/open/space/basic | /area/space
 101,83: /obj/machinery/status_display/evac/directional/north | /obj/structure/filingcabinet/chestdrawer | /turf/open/floor/iron/dark | /area/station/medical/morgue
 102,83: /obj/machinery/newscaster/directional/north | /obj/machinery/vending/wardrobe/coroner_wardrobe | /turf/open/floor/iron/dark | /area/station/medical/morgue
 103,83: /obj/effect/turf_decal/trimline/neutral/warning{dir = 9} | /obj/machinery/light/small/directional/north | /obj/structure/sign/poster/official/report_crimes/directional/north | /turf/open/floor/iron/dark/smooth_half{dir = 4} | /area/station/medical/morgue
-104,83: /obj/structure/bodycontainer/morgue/beeper_off | /obj/structure/bodycontainer/morgue/beeper_off{dir = 8} | /obj/effect/turf_decal/trimline/neutral/warning{dir = 1} | /obj/effect/turf_decal/trimline/neutral/mid_joiner{dir = 1} | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/iron/dark/smooth_half{dir = 4} | /area/station/medical/morgue
+104,83: /obj/structure/bodycontainer/morgue/beeper_off{dir = 8} | /obj/effect/turf_decal/trimline/neutral/warning{dir = 1} | /obj/effect/turf_decal/trimline/neutral/mid_joiner{dir = 1} | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/iron/dark/smooth_half{dir = 4} | /area/station/medical/morgue
 105,83: /turf/closed/wall | /area/station/medical/morgue
 106,83: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/neutral{dir = 1} | /turf/open/floor/iron | /area/station/hallway/primary/aft
 107,83: /obj/structure/cable | /turf/open/floor/iron | /area/station/hallway/primary/aft

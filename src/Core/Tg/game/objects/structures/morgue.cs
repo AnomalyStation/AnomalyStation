@@ -238,7 +238,9 @@ public partial class obj_structure_bodycontainer : obj_structure
             }
             else if (entering is obj_effect_dummy_phased_mob || isdead(entering))
                 continue;
-            animate_slide_in(entering, close_loc);
+            // (a loose thing's picture is drawn at its own small scale only as an item: its stand-in would be a tile wide)
+            if (entering is not obj_item)
+                animate_slide_in(entering, close_loc);
             await entering.forceMove(this);
         }
         update_appearance();
@@ -306,6 +308,12 @@ public partial class obj_effect_temp_visual_morgue_content : obj_effect_temp_vis
         alpha = sliding_in.alpha;
         base_pixel_x = sliding_in.base_pixel_x;
         base_pixel_y = sliding_in.base_pixel_y;
+        // DEVIATION(DV1744): the client lays a body along the tray's middle, without the lying offset that puts tg's sprite on the drawn tray
+        if (sliding_in is mob_living)
+        {
+            pixel_x = base_pixel_x;
+            pixel_y = base_pixel_y;
+        }
         return dot;
     }
 }

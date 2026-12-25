@@ -47,6 +47,35 @@ public class GroundSpriteTests
     }
 
     [Theory]
+    [InlineData("/obj/structure/closet/body_bag")]
+    [InlineData("/obj/structure/closet/body_bag/bluespace")]
+    public void A_body_bag_lies_flat_by_itself_and_the_morgues_tray_stays_a_model(string bag)
+    {
+        Assert.True(GroundSprite.For(bag) is { Depth: > 0f, Bulky: true, OnFloor: false });
+        Assert.False(StaticPropRule.IsCandidate(bag, hasPos: false));
+        Assert.Equal(0f, GroundSprite.For("/obj/structure/closet").Depth);
+        Assert.True(StaticPropRule.IsCandidate(GroundSprite.MorgueContentType, hasPos: false)); // the batch draws the sliding tray's model
+    }
+
+    [Theory]
+    [InlineData("morgue_tray")]
+    [InlineData("crematorium_tray")]
+    [InlineData("station_bed")]
+    public void A_bag_lies_along_its_tray_and_a_body_sliding_in_keeps_its_head_where_it_lay(string model)
+    {
+        const float yaw = 0.7f, quarter = MathF.PI / 2;
+        Assert.Equal(PlayerSpritePose.HeadYaw(0, model, yaw) + quarter, PlayerSpritePose.BagYaw(model, yaw), 5);
+        foreach (int angle in new[] { 90, 270 })
+        {
+            byte lying = (byte)(PostureBits.Lying | (angle / 90) << PostureBits.AngleShift);
+            float turn = angle == 90 ? quarter : -quarter; // as its appearance's matrix gives it
+            float difference = PlayerSpritePose.Yaw(lying, 0, model, yaw) - PlayerSpritePose.BagYaw(model, yaw, turn);
+            Assert.Equal(0f, MathF.IEEERemainder(difference, MathF.Tau), 4);
+        }
+        Assert.Equal(0f, PlayerSpritePose.BagYaw(null, yaw)); // on the floor
+    }
+
+    [Theory]
     [InlineData(Card)]
     [InlineData(Bin)]
     public void A_visible_item_wins_at_the_tabletop_but_a_gap_exposes_the_table_and_never_the_vine_underneath(string type)

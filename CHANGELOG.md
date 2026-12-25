@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Morgue and crematorium trays slide out without tearing up the floor, and bodies, body bags and items lie on them instead of vanishing.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
