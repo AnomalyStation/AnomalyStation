@@ -1107,8 +1107,28 @@ State: seen in the game from an empty folder: 147 Russian and 175 English pages 
 line, a link from a Russian page to it, the Controls and Settings pages, and "175 of 324 guides" in English. Search by a Russian name was checked by tests
 only. Still open:
 - The new keys have no Russian (`build/locale/guidebook2-to-draft.txt`).
-- "Delete the wiki" deletes the language's download only; the English pages that came with it are deleted with the game in English.
+- "Delete the wiki" deleted the language's download only; since later that day it deletes the English pages with it.
 - A Russian guidebook downloaded before this keeps plain text for such links until it is deleted and downloaded again.
+
+**Done (2026-12-25): the server's cost.** MetaStation, seed 1, 30 `fiddle` bots, 8 minutes, two runs of each build, alternating:
+- **A first comparison with `main` was wrong**: it showed +0.5 ms of replication per tick, +160 MB and +4 s of boot, but each server read the
+  `data/persistence` of its own checkout, so one seed gave two different worlds. With fresh data folders for each run the worlds are the same,
+  and replication is 3.62 against 3.58 ms, the heap at the end 2,979 against 2,940 MB (two runs of one build differ by up to 30), the boot 70 s for both.
+- **What did cost: the garbage collector's pauses**, 11.5 ms per collection against 9.2. The table of kept texts (`I18n.Kept`) had 21,236
+  entries after the boot, 12,115 of them pipes' names, and the collector visits each in every collection. Only 3,523 of the texts were different:
+  a text made again with the same record is now the same string.
+- **Before and after**: 12.0 and 8.9 ms per collection; the world step's 99th percentile 22.6 and 21.2 ms. The mean tick (9.5 and 9.2 ms) and
+  the memory did not change by more than two runs of one build differ.
+
+Still open:
+- Clients in another language, chat and windows were not measured: these bots show English and do not talk.
+- The server keeps every loaded key with its id and template (46,081 keys after the boot); small beside a heap of 3 GB, so left as it is.
+
+**State of 4.6 (2026-12-25).** `main` (1.31.0, protocol 124) is merged into the branch. The full suites ran before the merge
+with 43 failures, all of them tests that `main` had brought up to date; after the merge the quick suite is green but for
+`BuildInfoTests.TheVersionNamesTheProtocolItSpeaks`, which waits for the release, and the 38 MetaStation tests of those 43 pass.
+The server's cost is measured (the part above). Left, and the owner's: a round played in Russian with the untranslated text
+collected (`--locale-misses=<file>`) and the release for protocol 125.
 
 ## 5. Recommended by the agent, not yet confirmed by the owner
 

@@ -234,6 +234,25 @@ public class KeptNameTests
     }
 
     [Fact]
+    public void ANameMadeAgainIsTheSameStringOnlyWithTheSameRecord()
+    {
+        using (new Anomaly.Core.Kernel.World(118).Enter())
+        {
+            var shared = new Anomaly.Core.DmShim.TextKey("test/shared", "zw-shared []", null);
+            string own = new Anomaly.Core.Tg.obj_item_screwdriver().name;
+            string made = Anomaly.Core.DmShim.I18n.Kept(shared, own);
+            Assert.Same(made, Anomaly.Core.DmShim.I18n.Kept(shared, own));
+
+            // the same words with a player's text in them: a record of its own, and the first keeps its
+            string players = Anomaly.Core.DmShim.I18n.Kept(shared, new string("screwdriver"));
+            Assert.Equal(made, players);
+            Assert.NotSame(made, players);
+            Assert.NotNull(Assert.Single(Anomaly.Core.DmShim.I18n.OfString(made).Args).Nested);
+            Assert.Null(Assert.Single(Anomaly.Core.DmShim.I18n.OfString(players).Args).Nested);
+        }
+    }
+
+    [Fact]
     public void ANameCutBackHasItsRecordAgainAndAPlayersTextHasNone()
     {
         using (new Anomaly.Core.Kernel.World(117).Enter())

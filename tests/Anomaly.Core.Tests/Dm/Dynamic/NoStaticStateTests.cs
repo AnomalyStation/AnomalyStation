@@ -48,6 +48,9 @@ public class NoStaticStateTests
         // facts about a string, which no other world holds or can change
         (typeof(I18n), "OfKey"),
         (typeof(I18n), "OfKept"),
+        // the last kept texts by value, so that an equal text with an equal record is one string: a world gets the same
+        // characters and the same record with or without it
+        (typeof(I18n), "SharedKept"),
     };
 
     [Fact]

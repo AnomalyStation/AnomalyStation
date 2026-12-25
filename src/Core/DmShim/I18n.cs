@@ -87,6 +87,11 @@ public static class I18n
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Record> OfKey = new(ReferenceEqualityComparer.Instance);
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<string, Record> OfKept = new();
 
+    // The last texts of Kept, by value: one made again with the same record is the same string. The collector visits each entry of
+    // OfKept in every collection, and a station has thousands of pipes with a few hundred names.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> SharedKept = new(StringComparer.Ordinal);
+    private const int SharedKeptLimit = 4096;
+
     // What OfKept holds for a player's own text.
     private static readonly Record Own = new(null, Array.Empty<Arg>());
 
@@ -134,8 +139,24 @@ public static class I18n
         string text = T(key, args);
         if (args is not { Length: > 0 } || text.Length == 0) return text;
         World world = World.CurrentOrNull;
-        OfKept.AddOrUpdate(text, new Record(key, CaptureAll(world == null ? null : Of(world), args)));
+        var record = new Record(key, CaptureAll(world == null ? null : Of(world), args));
+        if (SharedKept.TryGetValue(text, out string same) && OfKept.TryGetValue(same, out Record known) && Same(known, record)) return same;
+        OfKept.AddOrUpdate(text, record);
+        if (SharedKept.Count >= SharedKeptLimit) SharedKept.Clear();
+        SharedKept[text] = text;
         return text;
+    }
+
+    private static bool Same(Record a, Record b)
+    {
+        if (a == null || b == null) return a == b;
+        if (a.Key != b.Key || a.Args.Length != b.Args.Length) return false;
+        for (int i = 0; i < a.Args.Length; i++)
+        {
+            Arg x = a.Args[i], y = b.Args[i];
+            if (x.Kind != y.Kind || x.Text != y.Text || !x.Number.Equals(y.Number) || x.Gender != y.Gender || x.Key != y.Key || !Same(x.Nested, y.Nested)) return false;
+        }
+        return true;
     }
 
     /// <summary>
