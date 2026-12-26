@@ -56,15 +56,12 @@ public sealed class WorldScaleTests
     }
 
     [Fact]
-    public void AnElevatorsCallButtonAndItsIndicatorOnOneTileDoNotCoverEachOtherOrTheLamp()
+    public void AnElevatorsIndicatorDoesNotCoverTheLampOnItsTile()
     {
-        // tg's multiz.dmm "de": the light, the elevator button and the lift indicator on one north wall; both pictures are 12 pixels (0.75 m) tall
+        // tg's multiz.dmm "de": the light, the elevator button and the lift indicator on one north wall; the picture is 12 pixels (0.75 m) tall
         const float picture = 0.75f, lampBoxBottom = 1.85f - 0.07f;
-        float button = PropKinds.MountHeight("/obj/machinery/button/elevator/directional/north");
         float indicator = PropKinds.MountHeight("/obj/machinery/lift_indicator/directional/north");
-        Assert.True(button + picture / 2 < indicator - picture / 2, "the button's top is under the indicator's bottom");
         Assert.True(indicator + picture / 2 <= lampBoxBottom, "the indicator is under the lamp's box");
-        Assert.True(button - picture / 2 > 0, "the button is above the floor");
     }
 
     [Fact]

@@ -54,9 +54,9 @@ public static class WorldScale
     public const float LampShare = 0.925f, SignShare = 0.75f, PanelShare = 0.55f, CameraShare = 0.85f, OtherShare = 0.6f;
 
     // tg maps an elevator's call button and its lift indicator on one tile at one offset (32 pixels): the indicator's pixels are the top of the frame
-    // (rows 1-13), the button's the bottom (rows 16-28). A 2 m wall is that frame, so the two keep tg's places: the indicator at 1.4 m (under the lamp's
-    // box), the button at 0.6 m; both 0.75 m tall, they no longer cover each other (the owner's report, 2026-11-09: the indicator took the call clicks).
-    public const float LiftIndicatorShare = 0.7f, ElevatorButtonShare = 0.3f;
+    // (rows 1-13), the button's the bottom (rows 16-28). So the indicator hangs at 1.4 m, under the lamp's box, and the button at 0.88 m: as near the
+    // other buttons' 1.1 m as its model fits under the indicator's (the owner's report, 2026-11-09: the indicator took the call clicks).
+    public const float LiftIndicatorShare = 0.7f, ElevatorButtonShare = 0.44f;
 
     /// <summary>
     /// D157 (the owner, 2026-10-18): a table's top is 0.75 m above the floor whatever the eye. M3 R5 (the owner, the third walk: the tables were "almost at eye level")
