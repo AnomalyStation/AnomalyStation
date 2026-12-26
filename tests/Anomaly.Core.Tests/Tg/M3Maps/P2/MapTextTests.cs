@@ -72,6 +72,35 @@ public class MapTextTests
         Assert.Equal("bad", e.SourceName);
     }
 
+    [Theory]
+    [InlineData(16)]
+    [InlineData(17)]
+    [InlineData(19)]
+    [InlineData(64)]
+    public void Reads_a_chunk_on_the_highest_declared_level(int levels)
+    {
+        string text = $"anomaly-map 1\nsize 1 1 {levels}\nchunk 32\ndefault /turf/a | /area/b\n"
+            + $"[chunk 1 1 {levels}]\n1,1: /turf/c | /area/b\n";
+        ParsedMapText map = MapText.Parse(text, "tower");
+        Assert.Equal(levels, map.Levels);
+        Assert.Equal("/turf/c", map.ModelAt(1, 1, levels).Members[0].Path);
+        Assert.Same(map.Default, map.ModelAt(1, 1, levels - 1));
+    }
+
+    [Theory]
+    [InlineData(0, 1, 2)]
+    [InlineData(65, 1, 2)]
+    [InlineData(19, 20, 5)]
+    [InlineData(64, 65, 5)]
+    public void Rejects_invalid_level_counts_and_out_of_bounds_chunks(int levels, int z, int line)
+    {
+        string text = $"anomaly-map 1\nsize 1 1 {levels}\nchunk 32\ndefault /turf/a | /area/b\n"
+            + $"[chunk 1 1 {z}]\n1,1: /turf/c | /area/b\n";
+        MapTextException error = Assert.Throws<MapTextException>(() => MapText.Parse(text, "tower"));
+        Assert.Equal(line, error.Line);
+        if (line == 2) Assert.Contains("1 to 64", error.Message);
+    }
+
     [Fact]
     public void Values_follow_parse_constant()
     {

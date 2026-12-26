@@ -206,6 +206,19 @@ below. The view keeps looking at the same point from as far away.
 The Tile panel also sets the **ceiling** over the selected tile or rectangle: the game's rule (a ceiling over what is
 indoors), none (open to the sky), glass, a catwalk, any floor.
 
+**A lift that skips floors.** A lift stops at every floor of its shaft unless the map lists its stops. Select the
+landmark on its car that holds its ID (`/obj/effect/landmark/transport/transport_id`) and set `specific_transport_id`
+to a list, here for a lift that serves the first and third levels:
+
+```
+list("id"="my_lift","stops"=list(1,3))
+```
+
+The doors, the hall buttons and the panel keep the plain ID, `"my_lift"`. The stops are the map's own levels, 1 at the
+bottom, as numbers without quotes. They are not tg's numbers: `preset_destination_names` on the panel does use those, one
+higher, so level 1 is `"2"` there. The car needs its control panel (`/obj/machinery/elevator_control_panel`), which finds
+the floors of the shaft: a lift with a stop list and no panel refuses every call.
+
 ## 6. Seeing more
 
 - **T-ray** (view bar): the cables, pipes and disposal pipes under the floor. The mouse marks the cable or the pipe
