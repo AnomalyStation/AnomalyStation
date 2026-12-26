@@ -7,6 +7,13 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Lifts with a stop list show and accept only the floors they serve.
+
+### Fixed
+
+- Maps up to 64 levels deep now load.
 ### Fixed
 
 - Pulling a fire alarm by hand, signaler or circuit closes the area's other fire doors, even after a hot or cold spot has closed some of them.

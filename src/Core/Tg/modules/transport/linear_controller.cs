@@ -24,6 +24,25 @@ public partial class datum_transport_controller_linear : datum_transport_control
     // tg: code/modules/transport/linear_controller.dm:12  var/static/list/ignored_smashthroughs (rules 10.6: a TgState field, below)
     public static ref DmList ignored_smashthroughs => ref TgState.Current.datum_transport_controller_linear__ignored_smashthroughs;
 
+    // DEVIATION(DV1756): no entry means stock behavior. A configured car shares its stops across panels and hall calls.
+    private static ref DmList stops_by_lift => ref TgState.Current.datum_transport_controller_linear__stops_by_lift;
+
+    internal bool serves_z_level(object target_z)
+    {
+        if (stops_by_lift?[this] is not DmList stops)
+            return true;
+
+        // Only numeric levels discovered in the shaft can enter the intersection.
+        return isnum(target_z) && Dm.@in(target_z, stops["served"]);
+    }
+
+    internal void limit_stops_to_shaft(DmList raw_destinations)
+    {
+        // Recompute from the map on relink so a temporarily blocked shaft cannot erase a stop.
+        if (stops_by_lift?[this] is DmList stops)
+            stops["served"] = Dm.bitand(stops["mapped"], raw_destinations);
+    }
+
     // tg: code/modules/transport/linear_controller.dm:42
     [DmParams("transport_module")]
     public override async DmTask New(params object[] __extra)
@@ -44,6 +63,7 @@ public partial class datum_transport_controller_linear : datum_transport_control
     // tg: code/modules/transport/linear_controller.dm:54
     public override object Destroy(float? force = null)
     {
+        LAZYREMOVE(ref stops_by_lift, this);
         foreach (obj_structure_transport_linear transport_module in Dm.each<obj_structure_transport_linear>(transport_modules))
             transport_module.transport_controller_datum = null;
         transport_modules = null;
@@ -141,7 +161,20 @@ public partial class datum_transport_controller_linear : datum_transport_control
         if (landmark is not obj_effect_landmark_transport_transport_id)//transport_controller subtypes can want differnet id's than the base type wants
             return;
 
-        if (Dm.truthy(landmark.specific_transport_id))
+        // DEVIATION(DV1756): only the car landmark takes a structured ID. All links still use the plain ID.
+        if (Dm.eq(transport_id, TRANSPORT_TYPE_ELEVATOR) && landmark.specific_transport_id is DmList config && Dm.@in("stops", config))
+        {
+            specific_transport_id = config["id"];
+            DmList mapped = config["stops"] as DmList;
+            if (specific_transport_id is not string { Length: > 0 } || !Dm.truthy(length(mapped)))
+            {
+                log_mapping(Dm.text("Invalid elevator ID or stop list at [].", AREACOORD(landmark)));
+                mapped = Dm.list();
+            }
+            // Until a panel discovers the shaft, no destination has been verified.
+            LAZYSET(ref stops_by_lift, this, Dm.list(Dm.kv("mapped", mapped), Dm.kv("served", Dm.list())));
+        }
+        else if (Dm.truthy(landmark.specific_transport_id))
             specific_transport_id = landmark.specific_transport_id;
 
         qdel(landmark);
@@ -453,6 +486,19 @@ public partial class datum_transport_controller_linear : datum_transport_control
     // tg: code/modules/transport/linear_controller.dm:388
     public virtual async DmTask<object> simple_move_wrapper(object direction = null, object lift_move_duration = null, mob user = null)
     {
+        // DEVIATION(DV1756): a single-step command ends on the adjacent floor. A through ride never uses this wrapper.
+        if (stops_by_lift?[this] != null)
+        {
+            if (!Dm.eq(direction, UP) && !Dm.eq(direction, DOWN))
+                return FALSE;
+            float step_z = Dm.eq(direction, UP) ? 1 : -1;
+            foreach (obj_structure_transport_linear platform in Dm.each<obj_structure_transport_linear>(transport_modules))
+            {
+                if (!serves_z_level(platform.z + step_z))
+                    return FALSE;
+            }
+        }
+
         if (!Dm.truthy(Check_lift_move(direction)))
             return FALSE;
 
@@ -508,6 +554,10 @@ public partial class datum_transport_controller_linear : datum_transport_control
     // tg: code/modules/transport/linear_controller.dm:440
     public virtual async DmTask<object> move_to_zlevel(object target_z = null, datum_callback loop_callback = null, mob user = null)
     {
+        // DEVIATION(DV1756): check the requested landing once, before locking or cycling doors.
+        if (!serves_z_level(target_z))
+            return FALSE;
+
         if (!isnum(target_z) || Dm.num(target_z) <= 0)
             throw Dm.CRASH(Dm.text("[] move_to_zlevel was passed an invalid target_z ([]).", type, target_z), "code/modules/transport/linear_controller.dm", 442);
 
@@ -752,6 +802,9 @@ public partial class datum_transport_controller_linear : datum_transport_control
 
 public sealed partial class TgState
 {
+    // DEVIATION(DV1756): per-world, keyed by the controller rather than a reusable map ID.
+    internal DmList datum_transport_controller_linear__stops_by_lift;
+
     // tg: code/modules/transport/linear_controller.dm:12  var/static/list/ignored_smashthroughs
     internal DmList datum_transport_controller_linear__ignored_smashthroughs = Dm.list(
         typeof(obj_machinery_power_supermatter_crystal),
