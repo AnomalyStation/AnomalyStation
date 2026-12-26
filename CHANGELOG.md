@@ -41,6 +41,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins: the `infinitepower` command and the dev panel's Infinite station power switch keep the station's SMESes always full.
 - A small icon by a player's name in the chat shows that they use chat auto-translation.
 
+### Changed
+
+- MetaStation Tall, the arrivals and labor shuttles and the box white ship: signs, lights, cameras and wall fixtures placed better, by Tamuren.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
