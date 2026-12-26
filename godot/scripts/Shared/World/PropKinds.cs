@@ -368,7 +368,7 @@ public static class PropKinds
     {
         "/obj/structure/sign", "/obj/machinery/light", "/obj/machinery/power/apc", "/obj/machinery/airalarm", "/obj/machinery/firealarm",
         "/obj/machinery/button", "/obj/machinery/light_switch", "/obj/machinery/camera", "/obj/structure/extinguisher_cabinet",
-        "/obj/item/radio/intercom", "/obj/machinery/newscaster", "/obj/machinery/status_display", "/obj/machinery/requests_console",
+        "/obj/item/radio/intercom", "/obj/item/storage/pod", "/obj/machinery/newscaster", "/obj/machinery/status_display", "/obj/machinery/requests_console",
         "/obj/structure/noticeboard", "/obj/machinery/defibrillator_mount", "/obj/structure/light_construct",
         "/obj/machinery/flasher", "/obj/structure/mirror", "/obj/structure/urinal", "/obj/structure/secure_safe", "/obj/structure/fireaxecabinet",
         "/obj/machinery/door_buttons", "/obj/machinery/airlock_controller", "/obj/machinery/airlock_sensor",
