@@ -110,7 +110,7 @@ public partial class turf_open_lava : turf_open
     {
         bool border_turf = false;
         DmList turfs_to_check = RANGE_TURFS(1, this);
-        if (Dm.truthy(GET_LOWEST_STACK_OFFSET(z)))
+        if (OTHER_LEVELS_IN_STACK(z) != 0) // tg: GET_LOWEST_STACK_OFFSET(z) (DV367)
         {
             var above = GET_TURF_ABOVE(this) as turf;
             if (above != null)
@@ -145,7 +145,7 @@ public partial class turf_open_lava : turf_open
         {
             // We have gone from a lava turf to a non lava turf, time to let them know
             DmList turfs_to_check = RANGE_TURFS(1, result);
-            if (Dm.truthy(GET_LOWEST_STACK_OFFSET(z)))
+            if (OTHER_LEVELS_IN_STACK(result.z) != 0) // tg: GET_LOWEST_STACK_OFFSET(z) (DV367); this turf has left the map
             {
                 var above = GET_TURF_ABOVE(result) as turf;
                 if (above != null)

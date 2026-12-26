@@ -359,7 +359,7 @@ public partial class turf : atom
             stack_trace("Incorrect turf deletion", "code/game/turfs/turf.dm", 209);
 
         changing_turf = FALSE;
-        if (Dm.truthy(GET_LOWEST_STACK_OFFSET(z)))
+        if (OTHER_LEVELS_IN_STACK(z) != 0) // tg: GET_LOWEST_STACK_OFFSET(z) (DV367)
         {
             turf T = GET_TURF_ABOVE(this) as turf;
             if (Dm.truthy(T))

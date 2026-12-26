@@ -32,6 +32,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Morgue and crematorium trays slide out without tearing up the floor, and bodies, body bags and items lie on them instead of vanishing.
 - Cyborgs: the camera no longer jumps while you type or weld.
 - On a table under a low ceiling your view stays below the ceiling, and everyone standing there is drawn no taller than the room above the table.
+- On stations with several decks, a pool of lava gives off light all over, not only along its edge.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 
