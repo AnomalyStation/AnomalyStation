@@ -85,6 +85,7 @@ internal static class MenuStyle
     /// </summary>
     public static void SetDrawScale(FontRole role, float scale)
     {
+        SetPixelScale(role, scale);
         if (DrawScales.TryGetValue(role, out float old) && Mathf.IsEqualApprox(old, scale))
             return;
         DrawScales[role] = scale;
@@ -93,6 +94,11 @@ internal static class MenuStyle
             own.Oversampling = scale;
             return;
         }
+        SetBase(role);
+    }
+
+    private static void SetBase(FontRole role)
+    {
         RoleFaces faces = Roles[(int)role];
         faces.Body.BaseFont = faces.Bold.BaseFont = faces.Italic.BaseFont = faces.BoldItalic.BaseFont = BaseOf(role, RoleFonts[(int)role]);
     }
@@ -107,8 +113,7 @@ internal static class MenuStyle
             if (RoleFonts[(int)role] == name)
                 continue;
             RoleFonts[(int)role] = name;
-            RoleFaces faces = Roles[(int)role];
-            faces.Body.BaseFont = faces.Bold.BaseFont = faces.Italic.BaseFont = faces.BoldItalic.BaseFont = BaseOf(role, name);
+            SetBase(role);
             changed = true;
         }
         if (!changed)
@@ -131,9 +136,6 @@ internal static class MenuStyle
     /// <summary>Whether the role draws in one of tg's pixel faces (Grand9K, Pixellari).</summary>
     public static bool IsPixel(FontRole role) => PixelOf(RoleFonts[(int)role]) != null;
 
-    // (the guidebook's headings: in Settings' pixel copies, as the window shares Settings' scale)
-    private static bool IsMenu(FontRole role) => role is >= FontRole.EscHeadings and <= FontRole.SettingsText or FontRole.GuidebookHeadings;
-
     // the HUD's roles draw their text 1:1, in HudFace's pixel copies (HUD text: in controls that sample whole pixels)
     private static bool IsDrawn(FontRole role) => role <= FontRole.HudText;
 
@@ -142,7 +144,7 @@ internal static class MenuStyle
     {
         if (PixelOf(RoleFonts[(int)role]) is not MaptextFont pixel)
             return pixels;
-        int grid = pixel == MaptextFont.Pixellari ? 16 : 8;
+        int grid = GridSize(pixel);
         return Math.Max(16, Mathf.RoundToInt(pixels / (float)grid) * grid);
     }
 
@@ -151,7 +153,7 @@ internal static class MenuStyle
     private static Font BaseOf(FontRole role, string name)
     {
         if (PixelOf(name) is MaptextFont pixel)
-            return IsMenu(role) ? CopiesOf(role).Face(pixel) : MaptextRenderer.Shared.Fonts.Get(pixel, false, false);
+            return CopiesOf(role) is { } copies ? copies.Face(pixel) : MaptextRenderer.Shared.Fonts.Get(pixel, false, false);
         // tg's fonts besides its pixel ones are the player's system fonts; Verdana's nearest free match where it is missing, as on Linux, is
         // DejaVu Sans (Bitstream Vera's design); a font the system lacks altogether draws in the faces' fallback. Text the HUD draws 1:1 takes
         // its own instance rasterized at its size, not at the viewport's oversampling (which follows the chat's scale): its views sample whole
@@ -178,8 +180,8 @@ internal static class MenuStyle
         return bold && italic ? faces.BoldItalic : bold ? faces.Bold : italic ? faces.Italic : faces.Body;
     }
 
-    // A menu's own copies of the pixel faces, drawn at its scale rather than the viewport's oversampling (which follows the chat), so a font
-    // pixel is a whole number of screen pixels in it. The Esc menu and Settings each keep theirs: both can be open at different scales
+    // A window's own copies of the pixel faces, drawn at its scale rather than the viewport's oversampling (which follows the chat), so a font
+    // pixel is a whole number of screen pixels in it. Each kind of window keeps its own: they can be open at different scales
     private sealed class MenuCopies
     {
         public FontFile Grand9K, Pixellari;
@@ -188,8 +190,11 @@ internal static class MenuStyle
         public Font Face(MaptextFont font)
         {
             ref FontFile copy = ref font == MaptextFont.Pixellari ? ref Pixellari : ref Grand9K;
-            if (copy == null && (copy = MaptextRenderer.Shared.Fonts.Copy(font)) != null)
-                copy.Oversampling = Scale;
+            if (copy == null && (copy = MaptextRenderer.Shared.Fonts.Copy(font, file => PixelFontGrid.Fit(file, Scale))) != null)
+            {
+                copy.Oversampling = MathF.Round(Scale * 64f) / 64f; // (the engine cuts it to 64ths, and its raster size to whole pixels)
+                copy.SubpixelPositioning = TextServer.SubpixelPositioning.OneHalf; // (Fit made the file for it)
+            }
             return (Font)copy ?? MaptextRenderer.Shared.Fonts.Get(font, false, false);
         }
 
@@ -198,16 +203,38 @@ internal static class MenuStyle
             if (Mathf.IsEqualApprox(Scale, scale))
                 return false;
             Scale = scale;
-            foreach (FontFile copy in new[] { Grand9K, Pixellari })
-                if (copy != null)
-                    copy.Oversampling = scale;
+            Grand9K = Pixellari = null; // made again for the scale: a font file keeps what it read of its first data
+            foreach (FontRole role in FontRoles.All)
+                if (CopiesOf(role) == this && IsPixel(role))
+                    SetBase(role);
             return true;
         }
     }
 
-    private static readonly MenuCopies EscCopies = new(), SettingsCopies = new();
+    private static readonly MenuCopies EscCopies = new(), SettingsCopies = new(), ChatCopies = new(), LogCopies = new(), TguiCopies = new(), FrameCopies = new(), GuideCopies = new();
+    private static readonly MenuCopies[] AllCopies = { EscCopies, SettingsCopies, ChatCopies, LogCopies, TguiCopies, FrameCopies, GuideCopies };
 
-    private static MenuCopies CopiesOf(FontRole role) => role is FontRole.EscHeadings or FontRole.EscText ? EscCopies : SettingsCopies;
+    // null: text drawn 1:1, in the shared faces (the guidebook's headings: Settings' copies, as the window shares Settings' scale)
+    private static MenuCopies CopiesOf(FontRole role) => role switch
+    {
+        FontRole.EscHeadings or FontRole.EscText => EscCopies,
+        FontRole.SettingsHeadings or FontRole.SettingsButtons or FontRole.SettingsText or FontRole.GuidebookHeadings => SettingsCopies,
+        FontRole.ChatTabs => ChatCopies,
+        FontRole.ChatLog => LogCopies,
+        FontRole.TguiTitles or FontRole.TguiText or FontRole.LobbyTitles or FontRole.LobbyText => TguiCopies,
+        FontRole.HudWindowTitles => FrameCopies,
+        FontRole.Guidebook => GuideCopies,
+        _ => null,
+    };
+
+    /// <summary>The scale the window of <paramref name="role"/>'s text is drawn at; the window re-snaps its text after a change (<see cref="ApplyText"/>).</summary>
+    public static void SetPixelScale(FontRole role, float scale) => CopiesOf(role)?.SetScale(scale);
+
+    /// <summary>A role's font for text drawn 1:1 outside its scaled window (the chat's channel list, a window that does not scale).</summary>
+    public static Font UnscaledFontOf(FontRole role) => PixelOf(RoleFonts[(int)role]) is MaptextFont pixel ? MaptextRenderer.Shared.Fonts.Get(pixel, false, false) : FontOf(role);
+
+    /// <summary>What the chat's input types in: the log's font, a pixel face at the chat frame's scale (the log can have a scale of its own inside it).</summary>
+    public static Font ChatInputFont => PixelOf(RoleFonts[(int)FontRole.ChatLog]) is MaptextFont pixel ? ChatCopies.Face(pixel) : FontOf(FontRole.ChatLog);
 
     /// <summary>The scale Settings (and the windows in its look) is drawn at; its pixel faces' sizes snap to it.</summary>
     public static float RasterScale => SettingsCopies.Scale;
@@ -235,12 +262,13 @@ internal static class MenuStyle
         (int grid, float scale) = GridOf(font);
         if (grid == 0)
             return pixels;
-        // at least 16 screen pixels: one font pixel per screen pixel is Grand9K's map size, too small to read in a menu
-        int cells = Math.Max(Math.Max(1, 16 / grid), (int)Math.Round(pixels * scale / grid, MidpointRounding.AwayFromZero));
-        return Math.Max(1, Mathf.RoundToInt(cells * grid / scale));
+        return PixelFontGrid.Size(pixels, grid, scale);
     }
 
-    // a pixel face's grid and the scale it is drawn at: a menu's copy at its menu's, the shared face (a tgui window's) at Settings'
+    // a pixel face's em in font pixels
+    private static int GridSize(MaptextFont font) => font == MaptextFont.Pixellari ? 16 : 8;
+
+    // a pixel face's grid and the scale it is drawn at: a window's copy at its window's, the shared face 1:1
     private static (int Grid, float Scale) GridOf(Font font)
     {
         while (font is FontVariation variation && variation.BaseFont != null)
@@ -248,11 +276,11 @@ internal static class MenuStyle
         MaptextFonts fonts = MaptextRenderer.Shared.Fonts;
         if (font == null)
             return (0, 1f);
-        foreach (MenuCopies copies in new[] { EscCopies, SettingsCopies })
+        foreach (MenuCopies copies in AllCopies)
             if (font == copies.Grand9K || font == copies.Pixellari)
                 return (font == copies.Pixellari ? 16 : 8, copies.Scale);
-        return font == fonts.Get(MaptextFont.Grand9K, false, false) ? (8, RasterScale)
-            : font == fonts.Get(MaptextFont.Pixellari, false, false) ? (16, RasterScale) : (0, 1f);
+        return font == fonts.Get(MaptextFont.Grand9K, false, false) ? (8, 1f)
+            : font == fonts.Get(MaptextFont.Pixellari, false, false) ? (16, 1f) : (0, 1f);
     }
 
     // CanvasLayer breaks theme inheritance. Include future top-level controls and leave custom themes intact.
@@ -275,7 +303,7 @@ internal static class MenuStyle
         face = MaptextRenderer.Shared.Fonts.Copy(pixel);
         if (face != null)
         {
-            face.FixedSize = pixel == MaptextFont.Pixellari ? 16 : 8;
+            face.FixedSize = GridSize(pixel);
             face.FixedSizeScaleMode = TextServer.FixedSizeScaleMode.IntegerOnly;
             face.Oversampling = 1f;
             face.Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont };
@@ -359,16 +387,24 @@ internal static class MenuStyle
     {
         control.SetMeta(BaseFontPixels, pixels);
         control.AddThemeFontSizeOverride("font_size", FontPixels(pixels, font));
+        SampleText(control, font);
     }
 
-    public static void ApplyText(Control root, HudSizes sizes)
+    // a pixel face is sampled in whole pixels, as its window can stand between two screen pixels; in a mixed window only its own controls are
+    private static void SampleText(Control control, Font font) =>
+        control.TextureFilter = GridOf(font).Grid != 0 ? CanvasItem.TextureFilterEnum.Nearest : CanvasItem.TextureFilterEnum.ParentNode;
+
+    /// <summary>Re-snaps every text size set under <paramref name="root"/> to its font and scale (null <paramref name="sizes"/>: the sizes as asked, no menu text size).</summary>
+    public static void ApplyText(Control root, HudSizes sizes = null)
     {
         if (root.HasThemeFontSizeOverride("font_size"))
         {
             int current = root.GetThemeFontSize("font_size");
             if (!root.HasMeta(BaseFontPixels))
                 root.SetMeta(BaseFontPixels, current);
-            int target = FontPixels(sizes.MenuPixels(root.GetMeta(BaseFontPixels).AsInt32()), root.GetThemeFont("font"));
+            Font font = root.GetThemeFont("font");
+            int target = FontPixels(sizes?.MenuPixels(root.GetMeta(BaseFontPixels).AsInt32()) ?? root.GetMeta(BaseFontPixels).AsInt32(), font);
+            SampleText(root, font);
             if (target != current)
                 root.AddThemeFontSizeOverride("font_size", target);
         }

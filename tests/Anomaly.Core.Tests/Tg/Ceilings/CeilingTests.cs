@@ -306,6 +306,23 @@ public class CeilingTests
     }
 
     [Fact]
+    public void A_shuttle_docked_before_the_ceilings_are_made_keeps_its_maps_ceiling()
+    {
+        const string White = "/turf/open/floor/mineral/titanium/white";
+        var r = new T2Room();
+        r.In(() =>
+        {
+            var from = (turf)locate(8, 8, 1);
+            from.ceiling = White;
+            from.baseturfs = Dm.list(typeof(turf_open_floor_plating), typeof(turf_baseturf_skipover_shuttle), typeof(turf_open_floor_plating));
+            Waiting.NoSleep(from.onShuttleMove((turf)locate(5, 5, 1), null, null));
+            var s = CeilingSystem.Of(r.World); s.Initialize();
+            Assert.Equal(White, s.At(5, 5, 1).Turf);
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void OnlyUnsealedBoundariesLeakAndRepairStopsTheOutlet()
     {
         var r = new T2Room();

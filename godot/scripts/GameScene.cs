@@ -1188,7 +1188,7 @@ public partial class GameScene : Node3D
 
         // M5 slice 3: tg's windows; while one is open the mouse is free for it (as for the dev menu), and captured again after the last.
         // The owner (2026-10-16): the windows and the tooltips follow the screen's height and their own scale, not the HUD's.
-        float windowScale = _options.WindowScaleFor(GetViewport().GetVisibleRect().Size.Y);
+        float windowScale = PixelFontGrid.Snap(_options.WindowScaleFor(GetViewport().GetVisibleRect().Size.Y));
         SyncLobbyChat();
         _screenEffects?.Update(InLobby ? null : _feed.Replica, _options.FullscreenStrength, (float)delta);
         if (_tguiHost != null)
@@ -1215,9 +1215,8 @@ public partial class GameScene : Node3D
         _cursorHint.Visible = _mouse.CursorMode && !PointerPanelsOpen && !InLobby;
         _cursorFrame.Visible = _mouse.CursorMode && !InLobby;
         _lobbyCorner.Visible = InLobby && !PointerPanelsOpen;
-        // The owner (2026-11-02): the corner's buttons and margin keep their share of the screen, scaled about the screen's corner.
-        _lobbyCorner.PivotOffset = _lobbyCorner.Size + new Vector2(16, 16);
-        _lobbyCorner.Scale = Vector2.One * (GetViewport().GetVisibleRect().Size.Y / 1080f);
+        // the corner's buttons and margin keep their share of the screen
+        _escMenu.ScaleLobbyCorner(GetViewport().GetVisibleRect().Size.Y / 1080f);
         if (_cursorHint.Visible)
         {
             _cursorHint.Text = "Cursor mode: " + KeyLabel(PlayAction.CursorMode) + " returns to the view";

@@ -105,8 +105,7 @@ public static class TgLightMath
 
     /// <summary>
     /// The factor <c>update_objects</c> (<c>lighting_corner.dm:113-116</c>) scales a corner's sums by: <paramref name="cap"/> over the
-    /// largest channel when that is above it, else 1, so the hue is kept. <c>world_light.gdshaderinc</c> applies it to the Godot lights'
-    /// running sum as each light is added, with the cap at <c>anomaly_light_cap</c> units of tg's light.
+    /// largest channel when that is above it, else 1, so the hue is kept.
     /// </summary>
     public static float CapFactor(float r, float g, float b, float cap)
     {

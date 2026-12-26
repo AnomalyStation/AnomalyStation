@@ -3,8 +3,10 @@
 // fragment(): anomaly_sun_share = anomaly_sun_share_at(world_pos, world_normal, length(VERTEX))), so it never lights the inside of the station
 // past the reach of its shadow.
 
-// the Godot light of one unit of tg's corner light at its peak (LightLayer.LampEnergy)
-const float ANOMALY_LAMP_LUM = 3.0;
+// The lamps' summed light on a surface levels off at anomaly_light_cap times the picture's own colour (0: no limit), as tg's corner light is held
+// at 1 (lighting_corner.dm update_objects). Up to this share of the cap it is left as it is, above it it bends over smoothly, so a pale thing
+// keeps its picture under several lamps, a face turned to a lamp stays brighter than one turned away, and dim places are as they were.
+const float ANOMALY_LIGHT_KNEE = 0.4;
 
 varying float anomaly_sun_share;
 #ifdef ANOMALY_WRAP_VARYING
@@ -24,10 +26,18 @@ void light() {
 #endif
 #endif
 	float facing = wrap + (1.0 - wrap) * clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
-	vec3 sum = DIFFUSE_LIGHT + facing * ATTENUATION * LIGHT_COLOR / PI * share;
-	// tg's corner (lighting_corner.dm update_objects, TgLightMath.CapFactor): the summed light's brightest channel is held at the cap, its
-	// hue kept, so stacked sources do not burn out; the grid's cap (anomaly_light_cap, 0 for none) over a unit of tg's light leaves one lamp as it was
-	float cap = anomaly_light_cap * ANOMALY_LAMP_LUM;
-	float top = max(sum.r, max(sum.g, sum.b));
-	DIFFUSE_LIGHT = anomaly_light_cap > 0.0 && top > cap ? sum * (cap / top) : sum;
+	vec3 add = facing * ATTENUATION * LIGHT_COLOR / PI * share;
+	if (anomaly_light_cap <= 0.0) {
+		DIFFUSE_LIGHT += add;
+	} else {
+		// the running sum is unbent, this light added, and the sum bent again: the order of the lights does not matter; the hue is kept
+		float knee = ANOMALY_LIGHT_KNEE * anomaly_light_cap;
+		float room = anomaly_light_cap - knee;
+		float bent = max(DIFFUSE_LIGHT.r, max(DIFFUSE_LIGHT.g, DIFFUSE_LIGHT.b));
+		float over = min((bent - knee) / room, 0.999);
+		vec3 sum = DIFFUSE_LIGHT * (over > 0.0 ? (knee + room * over / (1.0 - over)) / bent : 1.0) + add;
+		float top = max(sum.r, max(sum.g, sum.b));
+		over = (top - knee) / room;
+		DIFFUSE_LIGHT = over > 0.0 ? sum * ((knee + room * over / (1.0 + over)) / top) : sum;
+	}
 }

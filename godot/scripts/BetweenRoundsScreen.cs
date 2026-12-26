@@ -81,9 +81,9 @@ public partial class BetweenRoundsScreen : Control
         float unit = screen.Y / 100f;
         ((StyleBox)_panel.GetThemeStylebox("panel")).SetContentMarginAll(Math.Max(16, (int)(unit * 3f)));
         _column.AddThemeConstantOverride("separation", Math.Max(10, (int)(unit * 1.6f)));
-        _title.AddThemeFontSizeOverride("font_size", Math.Max(20, (int)(unit * 4.6f)));
-        _status.AddThemeFontSizeOverride("font_size", Math.Max(13, (int)(unit * 2.6f)));
-        _detail.AddThemeFontSizeOverride("font_size", Math.Max(11, (int)(unit * 1.9f)));
+        _title.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 4.6f), Hud.LoadingCover.HeadingFont));
+        _status.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 2.6f), Hud.LoadingCover.PixelFont));
+        _detail.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 1.9f), Hud.LoadingCover.PixelFont));
     }
 
     public override void _Process(double delta)

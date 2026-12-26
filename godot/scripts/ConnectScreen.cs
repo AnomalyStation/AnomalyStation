@@ -476,8 +476,8 @@ public partial class ConnectScreen : Control
             return;
         float unit = screen.Y / 100f;
         Hud.LoadingCover.PlaceLogo(_logo, screen);
-        _formTheme.DefaultFontSize = Math.Max(12, (int)(unit * 2.4f));
-        _formTheme.SetFontSize("font_size", "Button", Math.Max(14, (int)(unit * 3.2f)));
+        _formTheme.DefaultFontSize = Hud.MenuStyle.FontPixels((int)(unit * 2.4f), Hud.LoadingCover.PixelFont);
+        _formTheme.SetFontSize("font_size", "Button", Hud.MenuStyle.FontPixels((int)(unit * 3.2f), Hud.LoadingCover.HeadingFont));
         _box.CustomMinimumSize = new Vector2(Math.Max(440f, unit * 52f), 0);
         _box.AddThemeConstantOverride("separation", Math.Max(12, (int)(unit * 1.4f)));
         _button.CustomMinimumSize = new Vector2(0, Math.Max(40f, unit * 6f));
@@ -545,9 +545,9 @@ public partial class ConnectScreen : Control
         var box = (StyleBoxFlat)_failure.GetThemeStylebox("panel");
         box.SetContentMarginAll(margin);
         ((VBoxContainer)_failure.GetChild(0)).AddThemeConstantOverride("separation", Math.Max(10, (int)(unit * 1.6f)));
-        _failureTitle.AddThemeFontSizeOverride("font_size", Math.Max(20, (int)(unit * 4.6f)));
-        _failureText.AddThemeFontSizeOverride("font_size", Math.Max(13, (int)(unit * 2.6f)));
-        _failureDetail.AddThemeFontSizeOverride("font_size", Math.Max(11, (int)(unit * 1.9f)));
+        _failureTitle.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 4.6f), Hud.LoadingCover.HeadingFont));
+        _failureText.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 2.6f), Hud.LoadingCover.PixelFont));
+        _failureDetail.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 1.9f), Hud.LoadingCover.PixelFont));
         foreach (Button button in new[] { _retry, _exit })
             button.CustomMinimumSize = new Vector2(Math.Max(140f, unit * 22f), Math.Max(40f, unit * 6f));
         ((HBoxContainer)_exit.GetParent()).AddThemeConstantOverride("separation", margin);

@@ -64,7 +64,8 @@ public static class ChatText
         Font face = style.Mono
             ? style.Bold && style.Italic ? _monoBoldItalic : style.Bold ? _monoBold : style.Italic ? _monoItalic : _mono
             : style.Bold || style.Italic ? MenuStyle.FontOf(FontRole.ChatLog, style.Bold, style.Italic) : null;
-        return (face, (int)MathF.Round(fontSize * style.Scale));
+        int size = (int)MathF.Round(fontSize * style.Scale);
+        return (face, style.Mono ? size : MenuStyle.FontPixels(size, MenuStyle.FontOf(FontRole.ChatLog)));
     }
 
     /// <summary>
@@ -231,7 +232,9 @@ public static class ChatText
     /// <summary>The label's look: the font sizes, tg's line height and its base colour.</summary>
     public static void Style(RichTextLabel text, int fontSize)
     {
-        text.AddThemeFontOverride("normal_font", MenuStyle.FontOf(FontRole.ChatLog));
+        Font font = MenuStyle.FontOf(FontRole.ChatLog);
+        text.AddThemeFontOverride("normal_font", font);
+        fontSize = MenuStyle.FontPixels(fontSize, font);
         foreach (string name in new[] { "normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size" })
             text.AddThemeFontSizeOverride(name, fontSize);
         text.AddThemeConstantOverride("line_separation", 3); // tg's line height 1.2

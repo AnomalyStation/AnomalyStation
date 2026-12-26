@@ -143,7 +143,7 @@ public partial class LoadingCover : Control
         _title.SetAnchorsAndOffsetsPreset(LayoutPreset.TopLeft, LayoutPresetMode.Minsize, margin);
         if (_logo != null)
             PlaceLogo(_logo, GetViewportRect().Size, small);
-        StatusLabel.AddThemeFontSizeOverride("font_size", Math.Max(10, (int)(unit * (small ? 4.2f : 2f))));
+        StatusLabel.AddThemeFontSizeOverride("font_size", MenuStyle.FontPixels((int)(unit * (small ? 4.2f : 2f)), PixelFont));
         _bar.CustomMinimumSize = new Vector2(0, Math.Max(6f, unit * (small ? 2.6f : 2f)));
         _bottom.AddThemeConstantOverride("separation", Math.Max(2, (int)(unit * (small ? 2f : 1f))));
         _bottom.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomWide, LayoutPresetMode.Minsize, margin);

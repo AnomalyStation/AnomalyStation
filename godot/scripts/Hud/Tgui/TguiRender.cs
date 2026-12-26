@@ -631,6 +631,7 @@ public static class TguiRender
             {
                 Label text = Text(node.Title ?? "", null, true, 14, null);
                 text.AddThemeFontOverride("font", MenuStyle.FontOf(env.Titles)); // a section's title: the window's titles' font
+                MenuStyle.SetFontPixels(text, 14, MenuStyle.FontOf(env.Titles));
                 if (MenuStyle.IsPixel(env.Titles))
                     text.AddThemeConstantOverride("outline_size", 0); // tgui's bold drawn as an outline in the same ink smears a pixel face
                 if (node.Color != null) // a named colour (the orbit menu's "label") or a hex; the bold outline in the same ink, or the default shows round it

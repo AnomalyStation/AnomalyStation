@@ -758,7 +758,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             // glass is drawn to both sides already
             if (!tile.Ceiling.IsGlass && !TurfAbove(tile.X, tile.Y, tile.Z))
+            {
+                (page, layer) = RoofLayer(tile, page, layer);
                 list.Add((tile with { Hull = HullFace.Roof }, page, layer, -1, default));
+            }
             return;
         }
         // a wall has its ceiling too (CeilingSystem.DefaultPresent), drawn only as its roof: the wall's own top picture stayed in the hull's plating
@@ -766,6 +769,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             TileCell over = new(tile.X, tile.Y, tile.Z, TileShape.Ceiling, _pictures ? _replica.CeilingLookAt(tile.X, tile.Y, tile.Z) : TableRef.None, tile.TypeIndex) { Ceiling = ceiling };
             (int roofPage, int roofLayer) = _tileKit.LayerOf(over, _replica.TurfTypes);
+            (roofPage, roofLayer) = RoofLayer(over, roofPage, roofLayer);
             list.Add((tile with { Hull = HullFace.Roof }, roofPage, roofLayer, -1, default));
         }
         if (TurfBelow(tile.X, tile.Y, tile.Z) || tile.Shape == TileShape.Floor && tile.TypeIndex >= 0 && tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[tile.TypeIndex]))
@@ -774,6 +778,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         (int platingPage, int platingLayer) = _tileKit.LayerOf(ChunkPlanner.UnderLevelAbove(tile.X, tile.Y, tile.Z, tile.TypeIndex), _replica.TurfTypes);
         list.Add((tile with { Hull = HullFace.Underside }, platingPage, platingLayer, -1, default));
     }
+
+    // A ceiling's tile lies on its underside, the side the room sees: from outside the roof is the plating it is laid on. A lattice has no plating.
+    private (int Page, int Layer) RoofLayer(TileCell ceiling, int page, int layer)
+        => ceiling.Ceiling.Sealed ? _tileKit.LayerOf(ChunkPlanner.UnderLevelAbove(ceiling.X, ceiling.Y, ceiling.Z, ceiling.TypeIndex), _replica.TurfTypes) : (page, layer);
 
     // A turf of the linked level over or under level z at (x, y) that closes the tile off there (open space and space do not).
     private bool TurfAbove(int x, int y, int z) => LevelAbove(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) != TurfKind.Void;

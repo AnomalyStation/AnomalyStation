@@ -41,7 +41,8 @@ public partial class EscMenu : Control
     private HudSizes _sizes;
     private int _menuText;
     private float _raster = 1f;
-    private Control _corner;
+    private HBoxContainer _corner;
+    private (float Scale, int MenuText, int Fonts) _cornerFor;
     private PanelContainer _panel;
     private Label _station;
     private VBoxContainer _page;
@@ -108,11 +109,6 @@ public partial class EscMenu : Control
         _menuText = _sizes.MenuText;
         _raster = MenuStyle.EscRasterScale;
         MenuStyle.ApplyText(_panel, _sizes);
-        if (_corner != null)
-        {
-            MenuStyle.ApplyText(_corner, _sizes);
-            _corner.ResetSize();
-        }
         if (_bugForm.IsInsideTree())
             RefreshReportMenus();
     }
@@ -152,7 +148,7 @@ public partial class EscMenu : Control
         if (want != _fitFor.Want || Size != _fitFor.Screen || _pageName != _fitFor.Page)
             (_fitFor, _fitCap) = ((want, Size, _pageName), float.MaxValue);
         _fitCap = Mathf.Min(_fitCap, Mathf.Min(Size.X / Mathf.Max(_panel.Size.X, 1f), Size.Y / Mathf.Max(_panel.Size.Y, 1f)) * 0.96f);
-        _panel.Scale = Vector2.One * Mathf.Min(want, _fitCap);
+        _panel.Scale = Vector2.One * PixelFontGrid.Snap(Mathf.Min(want, _fitCap), _fitCap);
         if (MenuStyle.SetRasterScale(_panel.Scale.X, escMenu: true))
             Callable.From(RefreshMenuText).CallDeferred(); // the pixel text re-snaps to the new scale
         _panel.TextureFilter = MenuStyle.FilterFor(FontRole.EscHeadings, FontRole.EscText);
@@ -370,18 +366,32 @@ public partial class EscMenu : Control
     public Control LobbyCorner()
     {
         var corner = new HBoxContainer { GrowHorizontal = GrowDirection.Begin, GrowVertical = GrowDirection.Begin };
-        corner.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomRight, LayoutPresetMode.Minsize, 16);
-        corner.AddThemeConstantOverride("separation", 8);
         foreach ((string text, Action pressed) in new (string, Action)[] { ("Vote", () => Vote?.Invoke()), ("Change Log", () => Act?.Invoke("resource_changelog", null)), ("Bug Report", () => Open(true)), ("Exit", () => Quit?.Invoke()) })
         {
             Button button = SmallButton(text, pressed);
-            button.AddThemeFontSizeOverride("font_size", 19);
-            button.CustomMinimumSize = new Vector2(0, 34);
             corner.AddChild(button);
         }
         _corner = corner;
-        MenuStyle.ApplyText(corner, _sizes);
+        ScaleLobbyCorner(1f);
         return corner;
+    }
+
+    /// <summary>Sizes the lobby's corner buttons for the screen: laid out at the scale, not stretched by it, so their pixel font stays whole.</summary>
+    internal void ScaleLobbyCorner(float scale)
+    {
+        if (_cornerFor == (scale, _sizes.MenuText, MenuStyle.FontsVersion))
+            return;
+        _cornerFor = (scale, _sizes.MenuText, MenuStyle.FontsVersion);
+        Font font = MenuStyle.UnscaledFontOf(FontRole.EscText);
+        foreach (Node child in _corner.GetChildren())
+        {
+            var button = (Button)child;
+            button.AddThemeFontOverride("font", font);
+            MenuStyle.SetFontPixels(button, Mathf.RoundToInt(_sizes.MenuPixels(19) * scale), font);
+            button.CustomMinimumSize = new Vector2(0, Mathf.Round(34 * scale));
+        }
+        _corner.AddThemeConstantOverride("separation", Mathf.RoundToInt(8 * scale));
+        _corner.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomRight, LayoutPresetMode.Minsize, Mathf.RoundToInt(16 * scale));
     }
 
     private void BackFromForm()

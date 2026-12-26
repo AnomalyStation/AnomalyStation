@@ -352,7 +352,7 @@ public partial class LobbyScreen : Control
         _shutter.Position = new Vector2(-73, -143 - ShutterExtra + _shutterDown) * _scale;
         _shutter.Size = new Vector2(_shutter.Size.X, _shutter.Size.Y + ShutterExtra * _scale);
         _blip.Size = (_blip.Texture?.GetSize() ?? Vector2.Zero) * _scale;
-        _traitFeedback.AddThemeFontSizeOverride("font_size", Math.Max(1, (int)Math.Round(12 * _scale)));
+        _traitFeedback.AddThemeFontSizeOverride("font_size", MenuStyle.FontPixels((int)Math.Round(12 * _scale), _tvFont));
 
         // .lobby__tv: right 0, top 50% - 208px, 128 x 96; collapsed it slides right 146px
         var tv = new Vector2(128, 96) * _scale;
@@ -369,12 +369,26 @@ public partial class LobbyScreen : Control
             _tvScanlines.Size = new Vector2(94, 94 * _tvScanlines.Texture.GetHeight() / (float)_tvScanlines.Texture.GetWidth()) * _scale;
         _tvText.Position = new Vector2(14, 28) * _scale;
         _tvText.Size = new Vector2(80, 50) * _scale;
-        _tvText.AddThemeFontSizeOverride("font_size", Math.Max(1, (int)Math.Round(7 * _scale)));
-        _tvText.AddThemeConstantOverride("line_spacing", (int)Math.Round(7 * 0.5 * _scale));
+        SizeTvText(7 * _scale);
         bool showStatic = _tvActive && !_collapsed;
         _tvText.Visible = _tvActive;
         _tvStatic.Visible = showStatic;
         _tvScanlines.Visible = showStatic;
+    }
+
+    // whole font pixels, rounded down as the text has to fit the screen, with the lines as far apart as at the size asked for; in a small window,
+    // where the least such size does not fit, a smooth font
+    private void SizeTvText(float pixels)
+    {
+        if (_tvFont == null)
+            return;
+        bool whole = pixels >= 13f;
+        Font font = whole ? _tvFont : Maptext.MaptextRenderer.Shared.Fonts.Get(Shared.Maptext.MaptextFont.Sans, false, false);
+        int size = whole ? Math.Max(PixelFontGrid.LeastPixels, (int)pixels / 8 * 8) : Math.Max(1, (int)Math.Round(pixels));
+        float line = _tvFont.GetHeight(PixelFontGrid.LeastPixels) / PixelFontGrid.LeastPixels * pixels + pixels / 2;
+        _tvText.AddThemeFontOverride("font", font);
+        _tvText.AddThemeFontSizeOverride("font_size", size);
+        _tvText.AddThemeConstantOverride("line_spacing", (int)Math.Round(line - font.GetHeight(size)));
     }
 
     private void Fit(Control node)

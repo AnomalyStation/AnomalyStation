@@ -366,12 +366,12 @@ public sealed partial class ChatWindow : Control
         _channel.AddThemeStyleboxOverride("pressed", _chipBg);
         _channel.AddThemeStyleboxOverride("hover", _chipHover);
         _channel.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
-        _channel.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        MenuStyle.SetFontPixels(_channel, LogFontSize, MenuStyle.FontOf(FontRole.ChatTabs));
         _channel.Pressed += OpenPicker;
         inputRow.AddChild(_channel);
         // With the chip disabled the placeholder disappears while typing. Keep a read-only destination beside the draft.
         _destination = new Label { Visible = false, MouseFilter = MouseFilterEnum.Ignore };
-        _destination.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        _destination.AddThemeFontSizeOverride("font_size", LogFontSize);
         inputRow.AddChild(_destination);
         _edit = new InputTextEdit
         {
@@ -791,6 +791,9 @@ public sealed partial class ChatWindow : Control
         }
         Vector2 screen = GetViewportRect().Size;
         (_scale, float logScale) = ChatChrome.Fit(scale, _compact, Docked, screen.X, screen.Y);
+        float logTotal = _scale * logScale; // the log keeps its size, but in a pixel face
+        _scale = PixelFontGrid.Snap(_scale, _scale < scale ? _scale : float.MaxValue);
+        logScale = (MenuStyle.IsPixel(FontRole.ChatLog) ? PixelFontGrid.Snap(logTotal) : logTotal) / _scale;
         // section 13: the round's backing (the panel, the header, the tabs) at its rest share unless typed in or hovered under Tab; the log's text whole
         bool pointerOver = CursorMode && _frame.GetGlobalRect().HasPoint(GetViewport().GetMousePosition());
         _hovered = Round && Docked == null && pointerOver;
@@ -822,6 +825,7 @@ public sealed partial class ChatWindow : Control
         Place();
         if (_text.Scale.X != logScale)
             FitLog(logScale);
+        SnapText(logScale);
         if (_inputRow.Visible)
         {
             int rows = 1 + _edit.GetLineWrapCount(0);
@@ -834,9 +838,12 @@ public sealed partial class ChatWindow : Control
         SyncTabs();
         SyncSettings();
         // typed text as the log shows it; the empty field's hint ("Type here…") in the tabs' and buttons' font
-        Font inputFont = MenuStyle.FontOf(_edit.Text.Length > 0 ? FontRole.ChatLog : FontRole.ChatTabs);
+        Font inputFont = _edit.Text.Length > 0 ? MenuStyle.ChatInputFont : MenuStyle.FontOf(FontRole.ChatTabs);
         if (_edit.GetThemeFont("font") != inputFont)
+        {
             _edit.AddThemeFontOverride("font", inputFont);
+            SizeInput(logScale);
+        }
         SaveChat();
         SyncLog();
         if (anchor is ChatScrollAnchor saved)
@@ -873,8 +880,32 @@ public sealed partial class ChatWindow : Control
         float inset = _compact ? 2f : 4f;
         _text.OffsetLeft = _text.OffsetTop = inset;
         _text.OffsetRight = _text.OffsetBottom = inset - (inset + 2f) / scale;
-        _edit.AddThemeFontSizeOverride("font_size", (int)MathF.Round(LogFontSize * scale));
+        SizeInput(scale);
     }
+
+    private void SizeInput(float logScale) => MenuStyle.SetFontPixels(_edit, (int)MathF.Round(LogFontSize * logScale), _edit.GetThemeFont("font"));
+
+    private (float Frame, float Log, int Fonts) _snapped;
+
+    // After a change of scale or fonts the pixel faces are drawn at the new scale, their sizes at whole font pixels of it.
+    private void SnapText(float logScale)
+    {
+        if (_snapped == (_scale, logScale, MenuStyle.FontsVersion))
+            return;
+        _snapped = (_scale, logScale, MenuStyle.FontsVersion);
+        MenuStyle.SetPixelScale(FontRole.ChatTabs, _scale);
+        MenuStyle.SetPixelScale(FontRole.ChatLog, _scale * logScale);
+        MenuStyle.ApplyText(_frame);
+        bool pixelLog = MenuStyle.IsPixel(FontRole.ChatLog);
+        if (!pixelLog && !_pixelLog)
+            return;
+        _pixelLog = pixelLog;
+        _text.TextureFilter = pixelLog ? TextureFilterEnum.Nearest : TextureFilterEnum.ParentNode;
+        ChatText.Style(_text, LogFontSize);
+        _generation = -1; // the drawn lines hold the sizes they were made with
+    }
+
+    private bool _pixelLog;
 
     // the place and size, screen pixels, of a window with no saved place or size
     private Rect2 DefaultRect
@@ -1026,7 +1057,7 @@ public sealed partial class ChatWindow : Control
         if (!page.IsMain)
             row.AddChild(SettingsButton("«", "Reorder tab to the left", () => _log.MovePage(-1)));
         var name = new LineEdit { Text = page.Name, SizeFlagsHorizontal = SizeFlags.ExpandFill, CustomMinimumSize = new Vector2(100, 0) };
-        name.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        name.AddThemeFontSizeOverride("font_size", LogFontSize);
         name.FocusExited += () => Rename(name.Text);
         name.TextSubmitted += Rename;
         row.AddChild(name);
@@ -1043,7 +1074,7 @@ public sealed partial class ChatWindow : Control
 
         var fade = new HFlowContainer();
         fade.AddThemeConstantOverride("h_separation", 6);
-        fade.AddChild(TguiRender.Text("Text fades after", null, true, TguiRender.FontSize, null));
+        fade.AddChild(TguiRender.Text("Text fades after", null, true, LogFontSize, null));
         var delay = new HSlider
         {
             MinValue = PlayOptions.MinChatFadeDelay, MaxValue = PlayOptions.MaxChatFadeDelay, Step = 5, Value = FadeDelay, FocusMode = FocusModeEnum.None,
@@ -1053,7 +1084,7 @@ public sealed partial class ChatWindow : Control
         StyleBoxFlat track = TguiRender.Flat(new Color(1, 1, 1, 0.3f), 2); // the theme's is lost on the see-through backing
         track.ContentMarginTop = track.ContentMarginBottom = 2;
         delay.AddThemeStyleboxOverride("slider", track);
-        Label seconds = TguiRender.Text(FadeDelay + " s", null, false, TguiRender.FontSize, null);
+        Label seconds = TguiRender.Text(FadeDelay + " s", null, false, LogFontSize, null);
         delay.ValueChanged += value =>
         {
             FadeDelay = (int)value;
@@ -1066,7 +1097,7 @@ public sealed partial class ChatWindow : Control
 
         void Types(string heading, bool admin)
         {
-            _settings.AddChild(TguiRender.Text(heading, null, true, TguiRender.FontSize, null));
+            _settings.AddChild(TguiRender.Text(heading, null, true, LogFontSize, null));
             var flow = new HFlowContainer();
             flow.AddThemeConstantOverride("h_separation", 2);
             flow.AddThemeConstantOverride("v_separation", 0);
@@ -1082,12 +1113,13 @@ public sealed partial class ChatWindow : Control
         }
         Types("Messages to display", admin: false);
         Types("Admin stuff", admin: true);
+        MenuStyle.ApplyText(_settings);
     }
 
     // the settings' check boxes at the tabs' text size, without the theme's padding
     private static void Compact(CheckBox box)
     {
-        box.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        box.AddThemeFontSizeOverride("font_size", LogFontSize);
         box.AddThemeConstantOverride("h_separation", 2);
         foreach (string state in new[] { "normal", "hover", "pressed", "hover_pressed", "focus" })
             box.AddThemeStyleboxOverride(state, new StyleBoxEmpty { ContentMarginLeft = 1, ContentMarginRight = 4 });
@@ -1300,16 +1332,17 @@ public sealed partial class ChatWindow : Control
             _pickerList.RemoveChild(old);
             old.QueueFree();
         }
-        int font = (int)MathF.Round(TguiRender.FontSize * _scale);
+        Font face = MenuStyle.UnscaledFontOf(FontRole.ChatTabs); // the list is a popup of its own, not scaled with the frame
+        int font = (int)MathF.Round(LogFontSize * _scale);
         foreach (ChannelChoice choice in _input.Choices())
-            _pickerList.AddChild(PickerButton(choice, font));
+            _pickerList.AddChild(PickerButton(choice, face, font));
         Rect2 chip = _channel.Visible ? _channel.GetGlobalRect() : _edit.GetGlobalRect();
         Vector2 size = _pickerList.GetCombinedMinimumSize() + Vector2.One * 6;
         int width = (int)MathF.Max(size.X, ChatChrome.ChipWidth * _scale), top = (int)(chip.Position.Y - size.Y);
         _picker.Popup(new Rect2I((int)chip.Position.X, top >= 0 ? top : (int)chip.End.Y, width, (int)size.Y));
     }
 
-    private Button PickerButton(ChannelChoice choice, int font)
+    private Button PickerButton(ChannelChoice choice, Font face, int font)
     {
         (float r, float g, float b) = SayColours.Of(choice.Theme);
         var edge = new Color(r, g, b);
@@ -1335,7 +1368,8 @@ public sealed partial class ChatWindow : Control
         button.AddThemeStyleboxOverride("hover", hover);
         button.AddThemeStyleboxOverride("pressed", hover);
         button.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
-        button.AddThemeFontSizeOverride("font_size", font);
+        button.AddThemeFontOverride("font", face);
+        MenuStyle.SetFontPixels(button, font, face);
         foreach (string name in new[] { "font_color", "font_hover_color", "font_pressed_color" })
             button.AddThemeColorOverride(name, choice.Selected ? Colors.White : edge);
         button.AddThemeColorOverride("font_disabled_color", edge with { A = 0.4f });
@@ -1589,7 +1623,7 @@ public sealed partial class ChatWindow : Control
         button.AddThemeColorOverride("font_color", colour);
         button.AddThemeColorOverride("font_hover_color", TguiTheme.Text);
         button.AddThemeColorOverride("font_pressed_color", colour);
-        button.AddThemeFontSizeOverride("font_size", TguiRender.FontSize);
+        MenuStyle.SetFontPixels(button, LogFontSize, MenuStyle.FontOf(FontRole.ChatTabs));
         button.CustomMinimumSize = new Vector2(0, 20);
         return button;
     }

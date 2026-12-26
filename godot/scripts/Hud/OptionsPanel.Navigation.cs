@@ -39,8 +39,9 @@ public partial class OptionsPanel
         Vector2 minimum = GetCombinedMinimumSize();
         var frame = SettingsLayout.Window(_options, screen.X, screen.Y, _settingsScale,
             Math.Max(SettingsLayout.MinimumWidth, minimum.X), Math.Max(SettingsLayout.MinimumHeight, minimum.Y));
-        Scale = Vector2.One * frame.Scale;
-        if (MenuStyle.SetRasterScale(frame.Scale))
+        float scale = PixelFontGrid.Snap(frame.Scale, frame.Scale); // (the frame fits the screen at its own)
+        Scale = Vector2.One * scale;
+        if (MenuStyle.SetRasterScale(scale))
             Callable.From(RefreshMenuText).CallDeferred(); // the pixel text re-snaps to the new scale
         TextureFilter = MenuStyle.FilterFor(FontRole.SettingsHeadings, FontRole.SettingsButtons, FontRole.SettingsText);
         Size = new Vector2(frame.Width, frame.Height);

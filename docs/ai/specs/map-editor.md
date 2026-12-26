@@ -1264,7 +1264,7 @@ picture shows one side to every viewer, and the way it faces cannot be read off 
 
 `Hull` on the view bar (View's item; no key until one is given; kept in the settings) shows the station's outer skin,
 which the game draws whenever the ceilings show: the roof (`TileKitParts.Roof`, `DiagonalRoof`) over a ceiling or a wall with no turf of a linked
-level above it, and the plating underside (`Underside`, a diagonal wall's triangle `DiagonalUnderside`) of a floor or a
+level above it (plating, whatever tile the ceiling shows the room under it; a lattice or a catwalk its own picture), and the plating underside (`Underside`, a diagonal wall's triangle `DiagonalUnderside`) of a floor or a
 wall with none under it. Off by default, so the rooms are seen from above and from below; the tools pick through it.
 
 `Arrows` on the view bar (View's item; no key until one is given; kept in the settings) draws a flat arrow over each

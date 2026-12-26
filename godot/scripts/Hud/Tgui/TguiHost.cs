@@ -33,6 +33,7 @@ public partial class TguiHost : Control
         public float ButtonOpacity = -1f; // TguiHost.Opacity its buttons were built with
         public UiTheme Theme; // DV740: the interface theme it was built in
         public int Fonts;
+        public double TextScale; // the scale its pixel text is snapped for
         public PanelContainer Root;
         public StyleBoxFlat Background;
         public PanelContainer Bar;
@@ -154,6 +155,7 @@ public partial class TguiHost : Control
         if (_windows == null)
             return;
         _scale = scale;
+        MenuStyle.SetPixelScale(FontRole.TguiText, (float)scale); // (every game window's)
         _replica = replica;
         Vector2 screen = GetViewportRect().Size;
         UpdateTip(screen);
@@ -185,6 +187,7 @@ public partial class TguiHost : Control
                 frame = MakeFrame(window);
                 _frames[window.Index] = frame;
             }
+            bool snap = frame.TextScale != scale;
             if (frame.Version != window.Version || frame.ButtonOpacity != Opacity || frame.Theme != InterfaceThemes.Current || frame.Fonts != MenuStyle.FontsVersion)
             {
                 frame.Fonts = MenuStyle.FontsVersion;
@@ -192,7 +195,11 @@ public partial class TguiHost : Control
                 frame.Theme = InterfaceThemes.Current; // DV740: a change in Settings redraws the open windows
                 Rebuild(window, frame);
                 TguiRender.ButtonOpacity = 1f;
+                snap |= MenuStyle.IsPixel(RolesOf(window).Text); // (the titles are built snapped)
             }
+            if (snap && !InMenuStyle(window))
+                MenuStyle.ApplyText(frame.Root);
+            frame.TextScale = scale;
             frame.Root.Scale = new Vector2((float)scale, (float)scale);
             (double w, double h) = window.Size(scale); // no larger than the screen, a size or scale change included
             frame.Root.CustomMinimumSize = frame.Root.Size = new Vector2((float)(w / scale), (float)(h / scale));
@@ -330,8 +337,7 @@ public partial class TguiHost : Control
         frame.Title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         frame.Title.ClipText = true;
         frame.Title.AddThemeFontOverride("font", MenuStyle.FontOf(RolesOf(window).Titles));
-        if (InMenuStyle(window))
-            frame.Title.AddThemeFontSizeOverride("font_size", 18);
+        MenuStyle.SetFontPixels(frame.Title, InMenuStyle(window) ? 18 : 14, MenuStyle.FontOf(RolesOf(window).Titles));
         row.AddChild(frame.Title);
         var close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
         close.AddThemeColorOverride("font_color", TguiTheme.TitleText);

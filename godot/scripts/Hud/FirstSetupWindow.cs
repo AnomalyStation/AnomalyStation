@@ -134,7 +134,7 @@ public partial class FirstSetupWindow : Control
         {
             Vector2 screen = GetViewportRect().Size;
             float fit = Mathf.Min(screen.X / Mathf.Max(_panel.Size.X, 1f), screen.Y / Mathf.Max(_panel.Size.Y, 1f)) * 0.96f; // a tall page on a small screen
-            _panel.Scale = Vector2.One * Mathf.Min(ScaleFor(screen.Y), fit);
+            _panel.Scale = Vector2.One * PixelFontGrid.Snap(Mathf.Min(ScaleFor(screen.Y), fit), fit);
             _panel.PivotOffset = _panel.Size / 2; // scaled about its middle, where the CenterContainer puts it
         }
         Tick?.Invoke();

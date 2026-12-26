@@ -57,9 +57,9 @@ public sealed class MaptextFonts : IMaptextMetrics
         return face;
     }
 
-    /// <summary>A fresh copy of a pixel face's file with its own settings (the menus' and the HUD's sizes snap apart); null when it is not there.</summary>
-    public FontFile Copy(MaptextFont font) => Face(font) is FontFile shared
-        ? new FontFile { Data = shared.Data, Antialiasing = shared.Antialiasing, SubpixelPositioning = shared.SubpixelPositioning, Hinting = shared.Hinting, GenerateMipmaps = false }
+    /// <summary>A fresh copy of a pixel face's file with its own settings (the menus' and the HUD's sizes snap apart), its data changed by <paramref name="fit"/>; null when it is not there.</summary>
+    public FontFile Copy(MaptextFont font, Func<byte[], byte[]> fit = null) => Face(font) is FontFile shared
+        ? new FontFile { Data = fit?.Invoke(shared.Data) ?? shared.Data, Antialiasing = shared.Antialiasing, SubpixelPositioning = shared.SubpixelPositioning, Hinting = shared.Hinting, GenerateMipmaps = false }
         : null;
 
     private Font Face(MaptextFont font)
@@ -81,6 +81,7 @@ public sealed class MaptextFonts : IMaptextMetrics
                     SubpixelPositioning = TextServer.SubpixelPositioning.Disabled,
                     Hinting = TextServer.Hinting.None,
                     GenerateMipmaps = false,
+                    Oversampling = 1f, // drawn 1:1, whatever the viewport's oversampling (which follows the chat's scale); a scaled window takes a copy (MenuStyle)
                 };
                 face = file;
                 Loaded++;

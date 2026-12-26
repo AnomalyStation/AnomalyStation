@@ -194,7 +194,6 @@ public partial class App : Node
             MouseFilter = Control.MouseFilterEnum.Ignore,
             Modulate = new Color(1, 1, 1, 0.6f), // fixed: the HUD text opacity option leaves the build's name alone
         };
-        _versionTag.AddThemeFontOverride("font", Hud.Maptext.MaptextRenderer.Shared.Fonts.Get(Shared.Maptext.MaptextFont.Grand9K, false, false)); // tg's pixel UI font
         _versionTag.AddThemeColorOverride("font_color", Colors.White);
         _versionTag.AddThemeColorOverride("font_outline_color", new Color(0, 0, 0, 0.85f));
         _versionTag.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopRight, Control.LayoutPresetMode.Minsize);
@@ -233,9 +232,19 @@ public partial class App : Node
         (_versionTagScale, _versionTagWidth, _versionTagInset) = (scale, VersionTagWidth, VersionTagInset);
         int Px(float px) => Math.Max(1, (int)Math.Round(px * scale));
         // DV785: one line, drawn smaller where the docked Status pane's Info band is narrower than it
-        int size = Px(14.3f);
-        if (VersionTagWidth > 0f)
-            size = HudFrame.FitFont(size, _versionTag.GetThemeFont("font").GetStringSize(_versionTag.Text, HorizontalAlignment.Left, -1, size).X, VersionTagWidth);
+        int asked = Px(14.3f);
+        Font font = Hud.Maptext.MaptextRenderer.Shared.Fonts.Get(Shared.Maptext.MaptextFont.Grand9K, false, false); // tg's pixel UI font
+        int size = Hud.MenuStyle.FontPixels(asked, font);
+        float Width() => font.GetStringSize(_versionTag.Text, HorizontalAlignment.Left, -1, size).X;
+        if (asked < 14 || (VersionTagWidth > 0f && Width() > VersionTagWidth))
+        {
+            // no room for the least size of whole font pixels: a smooth font
+            font = Hud.Maptext.MaptextRenderer.Shared.Fonts.Get(Shared.Maptext.MaptextFont.Sans, false, false);
+            size = asked;
+            if (VersionTagWidth > 0f)
+                size = HudFrame.FitFont(size, Width(), VersionTagWidth);
+        }
+        _versionTag.AddThemeFontOverride("font", font);
         _versionTag.AddThemeFontSizeOverride("font_size", size);
         _versionTag.AddThemeConstantOverride("outline_size", Px(4));
         _versionTag.Size = Vector2.Zero; // shrink to the new text before the anchors place it
@@ -263,6 +272,7 @@ public partial class App : Node
         if (ClientArgs.EditorByName(OS.GetExecutablePath()) && !userArgs.Any(a => a.StartsWith("--editor", StringComparison.Ordinal)))
             userArgs = userArgs.Append("--editor").ToArray();
 #endif
+        GetTree().Root.GlobalCanvasTransform = new Transform2D(0f, Vector2.One * PixelFontGrid.CanvasShift);
         Args = ClientArgs.Parse(userArgs);
         foreach (string error in Args.Errors)
             GD.PrintErr($"[anomaly] argument error: {error}");

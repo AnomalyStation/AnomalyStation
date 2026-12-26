@@ -21,6 +21,7 @@ public sealed class WindowChrome
     private Vector2 _dragLast;
     private Vector2 _at, _size; // saved pixels (PlayOptions.WindowScreen)
     private Viewport _following;
+    private Label _title;
 
     /// <summary>The smallest the grip makes the window.</summary>
     public Vector2 MinSize { get; set; } = new(200, 120);
@@ -31,7 +32,7 @@ public sealed class WindowChrome
     /// </summary>
     public bool ScalesWithScreen { get; set; }
 
-    private float Factor => ScalesWithScreen ? Math.Max(1f, _options.WindowScaleFor(_window.GetViewportRect().Size.Y)) : 1f;
+    private float Factor => ScalesWithScreen ? PixelFontGrid.Snap(Math.Max(1f, _options.WindowScaleFor(_window.GetViewportRect().Size.Y))) : 1f;
 
     /// <param name="window">The window: placed from the top left of the screen by this frame.</param>
     /// <param name="name">Its key in the options file.</param>
@@ -44,6 +45,8 @@ public sealed class WindowChrome
         _saved = saved;
     }
 
+    private const int TitlePixels = 14;
+
     /// <summary>The title bar to put at the top of the window's content: dragging it moves the window, its button calls <paramref name="close"/>.</summary>
     public Control TitleBar(string title, Action close)
     {
@@ -53,7 +56,10 @@ public sealed class WindowChrome
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         Label label = TguiRender.Text("  " + title, null, false, 14, null);
         label.AddThemeColorOverride("font_color", TguiTheme.TitleText);
-        label.AddThemeFontOverride("font", MenuStyle.FontOf(FontRole.HudWindowTitles));
+        Font font = ScalesWithScreen ? MenuStyle.FontOf(FontRole.HudWindowTitles) : MenuStyle.UnscaledFontOf(FontRole.HudWindowTitles);
+        label.AddThemeFontOverride("font", font);
+        MenuStyle.SetFontPixels(label, TitlePixels, font);
+        _title = label;
         label.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         label.MouseFilter = Control.MouseFilterEnum.Ignore;
         row.AddChild(label);
@@ -122,7 +128,13 @@ public sealed class WindowChrome
         if (!_window.IsInsideTree())
             return;
         if (ScalesWithScreen)
+        {
             _window.Scale = Vector2.One * Factor;
+            MenuStyle.SetPixelScale(FontRole.HudWindowTitles, Factor);
+            Font font = MenuStyle.FontOf(FontRole.HudWindowTitles);
+            if (_title?.GetThemeFont("font") == font) // (the guidebook's title is Settings')
+                MenuStyle.SetFontPixels(_title, TitlePixels, font);
+        }
         _window.Size = OnScreen(_size) / _window.Scale.X;
         _window.Position = OnScreen(_at);
         Keep();

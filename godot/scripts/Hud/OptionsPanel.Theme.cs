@@ -39,6 +39,8 @@ public partial class OptionsPanel
         MenuStyle.ApplyText(_titleBar, sizes);
         MenuStyle.ApplyText(_categoryStrip, sizes);
         MenuStyle.ApplyText(_settingsColumn, sizes);
+        MenuStyle.ApplyText(_previewHeading, sizes);
+        MenuStyle.ApplyText(_samplesHeading, sizes);
         StyleNavigation();
     }
 

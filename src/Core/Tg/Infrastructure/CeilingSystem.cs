@@ -329,6 +329,7 @@ public sealed partial class CeilingSystem
     /// </summary>
     public void ShuttleArrived(turf oldT, turf newT)
     {
+        newT.ceiling = oldT.ceiling; // a round-start shuttle docks before Initialize, which reads its map's ceiling off the docked turf
         if (!Initialized) return;
         (int X, int Y, int Z) cell = ((int)newT.x, (int)newT.y, (int)newT.z);
         CeilingState under = At(cell.X, cell.Y, cell.Z);

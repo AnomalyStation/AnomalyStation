@@ -16,6 +16,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Maps up to 64 levels deep now load.
 - The space suit safe of an escape pod hangs on its wall instead of lying on the floor.
+- Shuttles docked at round start keep the ceiling tiles set in the map editor.
+- A ceiling tile shows only from inside the room; from outside the roof is plating.
 - Curtains hang at the edge of their tile instead of its middle, and the map editor can put one on any of the four edges.
 - Pulling a fire alarm by hand, signaler or circuit closes the area's other fire doors, even after a hot or cold spot has closed some of them.
 - Changing decks no longer freezes the picture for a moment.
@@ -40,6 +42,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - A table flipped for the first time, or anything else whose new look is still loading, no longer disappears until you reconnect.
 - Admins: the `infinitepower` command and the dev panel's Infinite station power switch keep the station's SMESes always full.
 - A small icon by a player's name in the chat shows that they use chat auto-translation.
+- White floors and pale things no longer burn out to plain white under the lamps.
+- Pixel fonts in the chat, windows and menus are sharp and evenly spaced at every window size and interface scale.
 
 ### Changed
 

@@ -11,6 +11,7 @@ public partial class OptionsPanel
     private SettingsPreviewLayout _previewLayout;
     private SettingsPreviewDrawing _previewDrawing;
     private Control _previewScreen;
+    private Label _previewHeading, _samplesHeading;
     private Action _repaintPreview;
     private Action<PreviewCell> _openExample;
 
@@ -39,7 +40,7 @@ public partial class OptionsPanel
         page.AddChild(toolbar);
         var viewTools = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.End };
         page.AddChild(viewTools);
-        var heading = Heading(I18n.T("HUD preview"));
+        Label heading = _previewHeading = Heading(I18n.T("HUD preview"));
         heading.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         heading.ClipText = true;
         toolbar.AddChild(heading);
@@ -121,7 +122,7 @@ public partial class OptionsPanel
         framing.AddChild(samples);
         var title = new HFlowContainer();
         samples.AddChild(title);
-        title.AddChild(Heading(I18n.T("Actual size samples")));
+        title.AddChild(_samplesHeading = Heading(I18n.T("Actual size samples")));
         var adjust = PreviewButton("Adjust sizes →", () => ShowSettingsPage("Sizes"));
         adjust.Flat = true;
         title.AddChild(adjust);
