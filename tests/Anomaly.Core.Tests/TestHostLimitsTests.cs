@@ -30,6 +30,20 @@ public class TestHostLimitsTests
     public void TheTestsRunAtOnceFitTheCap(double heapGb, int configured, int threads) =>
         Assert.Equal(threads, TestHostLimits.Threads((long)(heapGb * GB), configured));
 
+    [Theory]
+    [InlineData(4, 4, 8)] // a test per core, as on CI: a thread for each test's background work
+    [InlineData(2, 4, 4)] // a test per two cores: the pool's own minimum has them
+    [InlineData(16, 32, 32)]
+    public void ThePoolHasAThreadFreeForEachTest(int tests, int minimum, int threads) =>
+        Assert.Equal(threads, TestHostLimits.PoolThreads(tests, minimum));
+
+    [Fact]
+    public void ThisProcessKeepsPoolThreadsFree()
+    {
+        ThreadPool.GetMinThreads(out int workers, out _);
+        Assert.True(workers >= FittedTestFramework.AppliedThreads * 2, $"{workers} pool threads for {FittedTestFramework.AppliedThreads} tests at once");
+    }
+
     [Fact]
     public void ThisProcessRunsUnderTheCap()
     {
