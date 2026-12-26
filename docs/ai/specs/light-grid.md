@@ -365,12 +365,14 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   orthographic shadow pass). Every lit world material has `world_light.gdshaderinc`'s `light()` (plain Lambert diffuse with
   Godot's shadow): the sun reaches a point only within 0.75 of the shadow's distance (`anomaly_sun_reach`), where its shadow
   decides (windows let it in), and beyond that only where the sky is open, so the inside of the station is never sunlit past its
-  shadow. Under a covered cell the band just below the ceiling (from 0.1 to 0.25 m, wider farther off, where the coarser splits
+  shadow. Under a ceiling the band just below it (from 0.1 to 0.25 m, wider farther off, where the coarser splits
   leak more) gets no sun: the shadow leaks at the joint of a wall and the ceiling by its bias and showed as a strip of light in
-  the dark, and the sun through a window reaches that high only at the window. The sun is drawn only while a cell open to the sky lies within its shadow's reach of the camera (checked twice a
+  the dark, and the sun through a window reaches that high only at the window. A cell that goes on into the level above (a room two
+  levels high) has no ceiling and no band. The sun is drawn only while a cell open to the sky lies within its shadow's reach of the camera (checked twice a
   second over the mask below; it fades over 0.5 s), so deep inside the station its shadow pass is not drawn at all.
 - **The light of space** (`SkyLight`): `anomaly_exterior` is one byte per tile of the camera's level, 255 where the cell is open to
-  the sky (`ILightCells.IsOpenToSky`: not opaque and no metal ceiling, `ReplicaLightCells` reads the ceilings), updated per cell
+  the sky (`ILightCells.IsOpenToSky`: not opaque and no metal ceiling, `ReplicaLightCells` reads the ceilings) and 127 where a covered
+  cell goes on into the level above (`OpensBelow` of the cell above; only the sun's band reads it), updated per cell
   from the replica's cell changes. A material adds `ALBEDO * anomaly_sky_light(world_pos, world_normal)`: the cell half a tile along
   its normal (a hull's outer face reads the space before it), blended between tile centres, times an ambient cube by the normal:
   tg's `COLOR_STARLIGHT` from above (0.9) and the sides (0.7), the magma planet's red (1, 0.3, 0.08) from below (1.1) and a little

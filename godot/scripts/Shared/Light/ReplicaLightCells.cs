@@ -54,7 +54,7 @@ public sealed class ReplicaLightCells : ILightCells
         => _world.IsLinkedBelow(z) && !_world.IsOpaque(x, y, z) && IsVoid(_world.TurfTypeAt(x, y, z)) && !_world.CeilingAt(x, y, z - 1).Sealed;
 
     /// <summary>
-    /// <see cref="IsOpenToSky"/> of every level of the stack in one pass down each column (the owner, 2026-11-15: filled level by level, each cell
+    /// <see cref="SkyLight.At"/> of every level of the stack in one pass down each column (the owner, 2026-11-15: filled level by level, each cell
     /// looking up the whole stack, a 13-level stack froze the game for half a second at every change of level).
     /// </summary>
     public void FillSkyStack(byte[][] levels, int low, int x0 = 1, int y0 = 1, int x1 = int.MaxValue, int y1 = int.MaxValue)
@@ -65,12 +65,16 @@ public sealed class ReplicaLightCells : ILightCells
             for (int x = fromX; x <= toX; x++)
             {
                 bool open = true; // nothing over this cell of the level below blocks the sky so far
+                bool gap = false; // the cell of the level above is open space, with nothing opaque in it
                 for (int i = levels.Length - 1; i >= 0; i--)
                 {
                     int z = low + i;
-                    bool clear = open && !_world.IsOpaque(x, y, z) && _world.CeilingAt(x, y, z).TransmitsLight;
-                    levels[i][y * w + x] = clear ? (byte)255 : (byte)0;
-                    open = clear && IsVoid(_world.TurfTypeAt(x, y, z));
+                    bool opaque = _world.IsOpaque(x, y, z);
+                    var ceiling = _world.CeilingAt(x, y, z);
+                    bool clear = open && !opaque && ceiling.TransmitsLight;
+                    levels[i][y * w + x] = clear ? SkyLight.Open : gap && !ceiling.Sealed ? SkyLight.OpenAbove : (byte)0;
+                    gap = !opaque && IsVoid(_world.TurfTypeAt(x, y, z));
+                    open = clear && gap;
                 }
             }
         }

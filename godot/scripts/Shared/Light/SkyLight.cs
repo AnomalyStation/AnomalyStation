@@ -37,8 +37,11 @@ public static class SkyLight
 
     private static (float, float, float) Scale((float R, float G, float B) c, float k) => (c.R * k, c.G * k, c.B * k);
 
-    /// <summary>A cell's mask byte: 255 where it is open to the sky (<see cref="ILightCells.IsOpenToSky"/>), else 0.</summary>
-    public static byte At(ILightCells cells, int x, int y, int z) => cells.IsOpenToSky(x, y, z) ? (byte)255 : (byte)0;
+    /// <summary>The mask bytes of a cell open to the sky, and of a covered one that goes on into the level above (a room two levels high): it has no ceiling of its own.</summary>
+    public const byte Open = 255, OpenAbove = 127;
+
+    /// <summary>A cell's mask byte: <see cref="Open"/> (<see cref="ILightCells.IsOpenToSky"/>), <see cref="OpenAbove"/> (<see cref="ILightCells.OpensBelow"/> of the cell above), else 0.</summary>
+    public static byte At(ILightCells cells, int x, int y, int z) => cells.IsOpenToSky(x, y, z) ? Open : cells.OpensBelow(x, y, z + 1) ? OpenAbove : (byte)0;
 
     /// <summary>Fills <paramref name="texels"/> (<c>(MaxX + 1) * (MaxY + 1)</c> bytes, texel (x, y) is tile (x, y)) with level <paramref name="z"/>'s mask.</summary>
     public static void Fill(byte[] texels, ILightCells cells, int z)

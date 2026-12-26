@@ -49,7 +49,7 @@ public static class LightGridUniforms
     /// </summary>
     public const string Cells = "anomaly_light_cells";
 
-    /// <summary><c>sampler2DArray</c>: D288, one byte per tile (R8, the grid's size and layers; texel (x, y) is tile (x, y)), 255 where the cell is open to the sky (<see cref="SkyLight"/>).</summary>
+    /// <summary><c>sampler2DArray</c>: D288, one byte per tile (R8, the grid's size and layers; texel (x, y) is tile (x, y)), 255 where the cell is open to the sky, 127 where a covered cell goes on into the level above (<see cref="SkyLight.At"/>).</summary>
     public const string Exterior = "anomaly_exterior";
 
     /// <summary><c>vec3</c>: D288, the light from space a surface open to the sky gets facing up (the stars), sideways and down (the lava planet): the ambient cube.</summary>

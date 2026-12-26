@@ -1660,7 +1660,7 @@ public partial class LightLayer : Node3D
         int x0 = Math.Max(1, cx - r), x1 = Math.Min(_cells.MaxX, cx + r), y0 = Math.Max(1, cy - r), y1 = Math.Min(_cells.MaxY, cy + r);
         for (int y = y0; y <= y1; y++)
             for (int x = x0; x <= x1; x++)
-                if (open[y * w + x] != 0)
+                if (open[y * w + x] == SkyLight.Open)
                     return true;
         return false;
     }
