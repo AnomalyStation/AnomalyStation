@@ -202,6 +202,9 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
         // Get all destinations above us
         add_destinations_in_a_direction_recursively(starting_locs, UP, raw_destinations);
 
+        // DEVIATION(DV1756): bound the car's stops, keeping every physical level for reset_doors.
+        linked_lift.limit_stops_to_shaft(raw_destinations);
+
         linked_elevator_destination = Dm.list();
         foreach (object z_level in Dm.each(raw_destinations))
         {
@@ -332,13 +335,19 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
     {
         DmList data = Dm.list();
 
+        datum_transport_controller_linear lift = lift_weakref?.resolve() as datum_transport_controller_linear;
         data["all_floor_data"] = Dm.list();
         foreach (object destination in Dm.each(linked_elevator_destination))
         {
+            // DEVIATION(DV1756): keep the existing order and DV239 names.
+            object z_level = text2num(destination);
+            if (lift != null && !lift.serves_z_level(z_level))
+                continue;
+
             DmList floors = (DmList)data["all_floor_data"];
             Dm.append(ref floors, Dm.list(Dm.list(
                 Dm.kv("name", linked_elevator_destination[destination]),
-                Dm.kv("z_level", text2num(destination)))));
+                Dm.kv("z_level", z_level))));
             data["all_floor_data"] = floors;
         }
 
@@ -365,12 +374,16 @@ public partial class obj_machinery_elevator_control_panel : obj_machinery
                     return dot;
                 }
 
+                // DEVIATION(DV1756): reject unserved or malformed requests before conversion, dispatch or recording a target.
+                datum_transport_controller_linear lift = lift_weakref?.resolve() as datum_transport_controller_linear;
+                if (lift != null && !lift.serves_z_level(@params?["z"]))
+                    return TRUE;
+
                 object desired_z = @params["z"];
                 // num2text here is required as the z is stored as strings in the list, but passed here as a number.
                 if (!Dm.@in(num2text(Dm.num(desired_z)), linked_elevator_destination))
                     return TRUE; // Something is inaccurate, update UI
 
-                datum_transport_controller_linear lift = lift_weakref?.resolve() as datum_transport_controller_linear;
                 if (lift == null || Dm.truthy(Dm.bitand(lift.controller_status, CONTROLS_LOCKED)))
                     return TRUE; // We shouldn't be moving anything, update UI
 

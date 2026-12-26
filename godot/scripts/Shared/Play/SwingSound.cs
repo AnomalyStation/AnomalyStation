@@ -1,5 +1,6 @@
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.Tg;
+using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
 
@@ -38,6 +39,12 @@ public static class SwingSound
 
     /// <summary>tg's <c>WEIGHT_CLASS_BULKY</c>: a thing this big or bigger swings heavy.</summary>
     public const int Bulky = 4;
+
+    /// <summary>
+    /// Whether an empty hand's click swings: in combat mode, at a mob or at nothing (<paramref name="on"/> null: the floor, the air). On anything
+    /// else tg's empty hand uses the thing or picks it up in any mode (UnarmedAttack, its attack_hand): no punch.
+    /// </summary>
+    public static bool EmptyHandSwings(bool combat, ReplicaEntity on) => combat && (on?.TypePath == null || on.IsMob());
 
     /// <summary>The whoosh of the <paramref name="count"/>th swing (the sharp ones take turns).</summary>
     public static string FileOf(SwingKind kind, int count) => kind switch
