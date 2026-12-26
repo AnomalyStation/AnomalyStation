@@ -6,19 +6,25 @@ namespace Anomaly.Client.Shared.World;
 internal enum GroundMotion { None, Slide, Flight }
 
 // DEVIATION(DV1103): these pictures lie on their support with a shallow edge, even before the first move.
-internal readonly record struct GroundSprite(float Depth, bool OnFloor = false)
+// Bulky: too thick for a pile of loose things (GroundSettling), it lies on its support by itself.
+internal readonly record struct GroundSprite(float Depth, bool OnFloor = false, bool Bulky = false)
 {
+    /// <summary>What slides into a closing morgue or crematorium (morgue.dm animate_slide_in): the tray is its model, a body or a bag lies on it.</summary>
+    public const string MorgueContentType = "/obj/effect/temp_visual/morgue_content";
+
     // Metres. The card's screen and the vine's growth stages change the picture, not the type.
     // The triage stacks and natural paper bundle also descend from paper_bin but use different art.
     public static GroundSprite For(string typePath) => typePath switch
     {
         "/obj/structure/spacevine" => new(0.056f, OnFloor: true),
+        MorgueContentType => new(0.25f, Bulky: true),
         "/obj/item/pai_card" => new(0.018f),
         "/obj/item/paper_bin" or "/obj/item/paper_bin/construction" or "/obj/item/paper_bin/carbon" => new(0.065f),
         "/obj/item/clipboard" => new(0.013f),
         "/obj/item/newspaper" => new(0.005f),
         string p when PropKinds.Is(p, "/obj/item/folder") && !PropKinds.Is(p, "/obj/item/folder/biscuit") => new(0.006f),
         string p when PropKinds.Is(p, "/obj/item/paper") && IsSheet(p) => new(0.003f),
+        string p when PropKinds.Is(p, "/obj/structure/closet/body_bag") => new(0.25f, Bulky: true),
         string p when PropKinds.Is(p, "/obj/item/disk") => new(0.012f),
         string p when PropKinds.Is(p, "/obj/item/circuitboard") => new(0.016f),
         string p when PropKinds.Is(p, "/obj/item/card/id") => new(0.004f),

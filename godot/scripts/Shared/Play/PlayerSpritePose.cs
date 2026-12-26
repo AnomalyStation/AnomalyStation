@@ -50,11 +50,18 @@ public static class PlayerSpritePose
     {
         "operating_table" or "station_bed" => -MathF.PI / 2,
         "emergency_stretcher" => MathF.PI / 2,
-        "morgue_tray" => 0f,
+        "morgue_tray" or "crematorium_tray" => 0f,
         // the capsule's raised headrest (stasis_v3_*.glb, Stasis_Head_Backplate) is at its -Z end
         "stasis" => 0f,
         _ => null
     };
+
+    /// <summary>
+    /// The yaw of a body bag's picture (drawn from west to east): along the bed or tray it lies on, unturned elsewhere. A lying body's picture is
+    /// turned already, clockwise by <paramref name="turn"/> radians (0: a bag's), and points its head the way <see cref="HeadYaw"/> does.
+    /// </summary>
+    public static float BagYaw(string model, float modelYaw, float turn = 0f)
+        => HeadTurn(model) is float head ? modelYaw + head + (turn != 0f ? turn : MathF.PI / 2) : 0f;
 
     /// <summary>The way <see cref="HeadYaw"/> points, east and north.</summary>
     public static (double East, double North) HeadWay(float headYaw) => (-Math.Sin(headYaw), Math.Cos(headYaw));

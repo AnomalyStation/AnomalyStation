@@ -646,8 +646,10 @@ public static class ChunkPlanner
             if (probe.OverOpenSpace != null && PropKinds.Is(e.TypePath, CobwebType))
                 for (int up = e.Z + 1; probe.OverOpenSpace(e.X, e.Y, up); up++)
                     lift += TileSpace.LevelHeight;
+            // (what slides into a morgue ends in the morgue's own tile)
+            float most = e.TypePath == GroundSprite.MorgueContentType ? TileSpace.TileSize : MaxGroundOffset;
             placed = new Placed(e.Id, standing, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, 0, lift,
-                Math.Clamp(offsetX, -MaxGroundOffset, MaxGroundOffset) + look.X, Math.Clamp(offsetY, -MaxGroundOffset, MaxGroundOffset) + look.Z, e.Appearance, e.Light, e.IconState,
+                Math.Clamp(offsetX, -most, most) + look.X, Math.Clamp(offsetY, -most, most) + look.Z, e.Appearance, e.Light, e.IconState,
                 Scale: look.Size);
             return true;
         }

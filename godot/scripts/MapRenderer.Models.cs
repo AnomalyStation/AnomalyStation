@@ -57,8 +57,8 @@ public partial class MapRenderer
 
     /// <summary>
     /// Where a thing on a tile rests (D121, docs/ai/specs/models.md), for the things the map renderer does not draw (a thing a player dropped): on a closet's shelf when a
-    /// closet model stands on the tile (<paramref name="onSlot"/>: the place is the slot itself, the thing's own pixel offset is not used), else on a table's top
-    /// (the tile's centre at the table's height; the offset still applies). False: on the floor.
+    /// closet model stands on the tile (<paramref name="onSlot"/>: the place is the slot itself, the thing's own pixel offset is not used), else on the top of a
+    /// table, a bed, a stretcher or a morgue's tray (the tile's centre at that height; the offset still applies). False: on the floor.
     /// </summary>
     public bool TryRest(long entityId, int x, int y, int z, out Vector3 world, out bool onSlot)
     {
@@ -82,6 +82,11 @@ public partial class MapRenderer
         if (_plan != null && _plan.Index.Tables.Contains((x, y, z)))
         {
             world += new Vector3(0f, TableTopAt(x, y, z), 0f);
+            return true;
+        }
+        if (TryLieOn(x, y, z, out float top))
+        {
+            world.Y += top;
             return true;
         }
         return false;
@@ -132,9 +137,10 @@ public partial class MapRenderer
                     Vector3 tile = TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z);
                     height = record.ModelOrigin.Y - tile.Y + _models.LieTopOf(record.Model);
                     Vector3 centre = record.ModelOrigin;
-                    // The sliding tray's offset is baked into its fitted mesh, away from the tile centre.
-                    if (record.Model.Id == "morgue_tray" && record.Instances[0] is { Mesh: >= 0 } tray)
-                        centre = tray.Transform * ModelMeshAt(tray.Mesh).GetAabb().GetCenter();
+                    // The sliding tray's offset is baked into its fitted mesh, away from the tile centre. Where it is on its slide does not
+                    // count: what lies on it slides by its own animation.
+                    if (record.Model.Id is "morgue_tray" or "crematorium_tray" && record.Instances[0] is { Mesh: >= 0 } tray)
+                        centre = tile + tray.Transform.Basis * ModelMeshAt(tray.Mesh).GetAabb().GetCenter();
                     support = (record.Model.Id, record.ModelYaw, new Vector3(centre.X - tile.X, 0, centre.Z - tile.Z));
                     return true;
                 }
@@ -169,7 +175,8 @@ public partial class MapRenderer
                 if (record.Model == null || record.Instances.Count == 0 || _models.TopOf(record.Model) <= 0f || record.Model.FitHeight == "wall" || record.Model.Rule == ModelRule.Wall
                     || MathF.Abs(record.ModelOrigin.Y - TileCenter(x, y, z).Y) > 0.05f)
                     continue;
-                float top = _models.TopOf(record.Model);
+                // (on a bed or a morgue's tray he stands on what a body lies on, not on its end plate)
+                float top = record.Model.RestOnTop ? _models.LieTopOf(record.Model) : _models.TopOf(record.Model);
                 if (!found || top > height)
                     height = top;
                 found = true;

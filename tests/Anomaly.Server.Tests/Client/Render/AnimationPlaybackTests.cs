@@ -29,6 +29,18 @@ public class AnimationPlaybackTests
     }
 
     [Fact]
+    public void Only_a_chain_that_starts_a_tile_away_comes_from_the_next_tile_and_only_while_it_plays()
+    {
+        EntityAnimation From(float x, float end) => One(new AnimationTrack { StartTick = 100, Start = Px(x, 0), Steps = new[] { new AnimationStep(3, 0, AnimationEasing.Cubic, 0, Px(end, 0)) } });
+        Assert.True(AnimationPlayback.FromNextTile(From(-32, 0), 98, Tps)); // about to start: it stands at its start already
+        Assert.True(AnimationPlayback.FromNextTile(From(-32, 0), 103, Tps));
+        Assert.False(AnimationPlayback.FromNextTile(From(-32, 0), 107, Tps));
+        Assert.False(AnimationPlayback.FromNextTile(From(-32, -32), 103, Tps)); // a wide mob's own offset
+        Assert.False(AnimationPlayback.FromNextTile(From(8, 0), 103, Tps)); // a lunge
+        Assert.False(AnimationPlayback.FromNextTile(null, 103, Tps));
+    }
+
+    [Fact]
     public void A_dropped_item_fades_in_and_slides_to_its_place_by_the_cubic_curve()
     {
         // tg's do_drop_animation: from 10 pixels up and transparent to its place over 3 ds, CUBIC_EASING (in and out)
