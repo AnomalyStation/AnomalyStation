@@ -16,6 +16,9 @@ namespace Anomaly.Core.Tg;
 // tg: code/controllers/subsystem/tutorials.dm:2 SUBSYSTEM_DEF(tutorials)
 public partial class datum_controller_subsystem_tutorials : datum_controller_subsystem
 {
+    // DEVIATION(DV1760): no player is given a tutorial while this is off: tg's hints and flying pictures do not fit the first-person view yet
+    public bool enabled;
+
     // The New() that SUBSYSTEM_DEF(tutorials) defines (__DEFINES/MC.dm), with NEW_SS_GLOBAL(SStutorials) (__DEFINES/MC.dm:29)
     // expanded inline (it reads src).
     // tg: code/controllers/subsystem/tutorials.dm:2
@@ -49,6 +52,9 @@ public partial class datum_controller_subsystem_tutorials : datum_controller_sub
     // tg: code/controllers/subsystem/tutorials.dm:22
     public virtual void suggest_tutorial(mob user, Type tutorial_type, params object[] __extra)
     {
+        if (!enabled) // DEVIATION(DV1760)
+            return;
+
         datum_tutorial_manager tutorial_manager = tutorial_managers[tutorial_type] as datum_tutorial_manager;
         if (tutorial_manager == null)
             throw Dm.CRASH(Dm.text("[] is not a valid tutorial type", tutorial_type), "code/controllers/subsystem/tutorials.dm", 25);

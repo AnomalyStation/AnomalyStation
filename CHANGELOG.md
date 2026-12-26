@@ -44,6 +44,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - MetaStation Tall, the arrivals and labor shuttles and the box white ship: signs, lights, cameras and wall fixtures placed better, by Tamuren.
+- The switch hands and drop tutorials are off for now, until they work better in first person.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 

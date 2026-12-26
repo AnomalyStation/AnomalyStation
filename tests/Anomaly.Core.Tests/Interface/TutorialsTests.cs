@@ -19,10 +19,12 @@ namespace Anomaly.Core.Tests.Interface;
 /// </summary>
 public class TutorialsTests
 {
-    private static (AudioRoom R, mob_living_carbon_human Bob, TutorialsDb Db) Room(ulong seed, TutorialsDb db)
+    private static (AudioRoom R, mob_living_carbon_human Bob, TutorialsDb Db) Room(ulong seed, TutorialsDb db, bool enable = true)
     {
         var r = new AudioRoom(11, 9, seed: seed, configure: db == null ? null : w => AdminSqlSeam.Install(w, db.Proxy));
         Listen(r);
+        if (enable)
+            r.Command(() => SStutorials.enabled = true); // DV1760: off in the game
         mob_living_carbon_human bob = r.Join(4, 4, "Bob");
         r.Step(Second);
         return (r, bob, db);
@@ -149,6 +151,16 @@ public class TutorialsTests
 
         HitAnItem(r, bob); // it comes again
         Assert.True(Performing(r, typeof(datum_tutorial_switch_hands), "bob"));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void Tutorials_are_off_by_default()
+    {
+        (AudioRoom r, mob_living_carbon_human bob, _) = Room(19214, NewPlayers(), enable: false);
+        Hold<obj_item_crowbar>(r, bob);
+        HitAnItem(r, bob);
+        Assert.False(Performing(r, typeof(datum_tutorial_switch_hands), "bob"));
         r.AssertNoRuntimes();
     }
 

@@ -47,6 +47,7 @@ public class TutorialsGameplayTests
         Assert.NotNull(In(w, () => bobMob.client.player_join_date)); // the player row's firstseen
         using (w.World.Enter())
         {
+            SStutorials.enabled = true; // DV1760: off in the game
             Waiting.NoSleep(bobMob.drop_all_held_items());
             Waiting.NoSleep(bobMob.put_in_active_hand(Dm.@new<obj_item_crowbar>(bobMob.loc)));
         }
