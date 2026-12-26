@@ -137,17 +137,8 @@ public sealed class TileKit
         var key = (icon + "#" + state + (overlays ? "#" + tile.Appearance.Index : ""), page);
         if (_sideLayers.TryGetValue(key, out int known))
             return known;
-        if (!StraightRun.TryGetPicture(_tables, tile.Appearance, _textures.Library, out Raster picture, junction))
+        if (!StraightRun.TryGetSide(_tables, tile.Appearance, shown ?? entry, _textures.Compositor, Side, out Raster square, junction))
             return -1;
-        Raster square = StraightRun.TileSquare(_tables, tile.Appearance, picture, Side);
-        if (overlays)
-        {
-            foreach (TableRef overlay in shown.Overlays)
-            {
-                if (_textures.TryGet(_tables, overlay, ByondDir.South, 0, out ComposedRaster drawn, out _))
-                    square.Blend(drawn.Image, IconBlend.Overlay, -drawn.OriginX, -(drawn.Image.Height - drawn.OriginY - Side));
-            }
-        }
         Image image = AppearanceTextures.ToImage(square);
         image.GenerateMipmaps();
         // Side pictures are few (a wall type's junctions that show): a page that is full still takes them (the engine's limit is 2048 layers, the page's own 1800 leaves room)
