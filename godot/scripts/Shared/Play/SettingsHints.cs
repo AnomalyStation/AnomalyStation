@@ -23,6 +23,12 @@ public static class SettingsHints
         => $"The interact key ({Key(bindings, PlayAction.WorldInteract)}), or a click with your hand empty, on a free chair, stool or bed sits you in it, as Buckle in the right-click menu does "
         + "(a click in combat mode does not); the same key or a click on the seat you sit in gets you up. Things with their own empty-hand use keep it. On with SS14-style and SS14 faithful, off with Classic TG.";
 
+    /// <summary>DV1755: the "Up-a-level key climbs" switch's explanation.</summary>
+    public static string UpKeyClimbs(KeyBindings bindings)
+        => $"The up-a-level key ({Key(bindings, PlayAction.MoveUpLevel)}) climbs the table, rail or crate you face and can reach, as the climb key ({Key(bindings, PlayAction.Climb)}) does. "
+        + "Anywhere else it does what it always does, and when you can go up a level (on a ladder, floating, as a ghost) it still goes up. "
+        + "On with SS14 faithful, off otherwise.";
+
     /// <summary>The "Hold to switch walk and run" switch's explanation.</summary>
     public static string WalkHold(KeyBindings bindings)
         => $"On: the walk key ({Key(bindings, PlayAction.ToggleMoveIntent)}) switches walk and run while you hold it and back when you let go (/tg/'s 'Hold to toggle move intent'). "

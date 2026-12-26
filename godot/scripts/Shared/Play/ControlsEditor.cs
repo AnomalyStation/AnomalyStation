@@ -37,7 +37,7 @@ public sealed class ControlsEditor
             or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.ActionsMenu);
         Add("equipment", "Equipment", a => SlotKeys.CellOf(a) != 0);
         Add("movement", "Movement and interaction", a => a is PlayAction.MoveForward or PlayAction.MoveBack or PlayAction.MoveLeft
-            or PlayAction.MoveRight or PlayAction.MoveUpLevel or PlayAction.MoveDownLevel or PlayAction.Rest or PlayAction.ToggleMoveIntent
+            or PlayAction.MoveRight or PlayAction.MoveUpLevel or PlayAction.MoveDownLevel or PlayAction.Climb or PlayAction.Rest or PlayAction.ToggleMoveIntent
             or PlayAction.ToggleCombatMode or PlayAction.Resist or PlayAction.PrimaryClick or PlayAction.SecondaryClick or PlayAction.MiddleClick
             or PlayAction.CursorMode or PlayAction.Examine or PlayAction.Point or PlayAction.Pull or PlayAction.StopPulling or PlayAction.MovePulled
             or PlayAction.WorldInteract or PlayAction.AltInteract or PlayAction.Navigate);

@@ -1456,6 +1456,9 @@ public partial class GameScene : Node3D
             case PlayAction.ToggleCombatMode:
                 _session.ToggleCombatMode();
                 break;
+            case PlayAction.MoveUpLevel when ClimbKey.UpKeyClimbs(_options.UpKeyClimbs, OwnChangesLevel(), HintsFor(_target)):
+                DropSelfOn(_target); // DV1755: the wheel's Climb
+                break;
             case PlayAction.MoveUpLevel:
             case PlayAction.MoveDownLevel:
                 // DV422, DV1091: the server decides whether the mob can change level; for any other the key does nothing.
