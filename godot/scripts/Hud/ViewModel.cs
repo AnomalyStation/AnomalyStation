@@ -129,16 +129,15 @@ public partial class ViewModel : Node3D
     /// <summary>
     /// The own click on the world with the active hand (GameScene.SendClick): a thing that is no gun swings, as Minecraft's does on every click (tg's
     /// attack lunge alone missed hits on the own tile and uses that lunge nothing). The swing whooshes (DV586), an empty hand's in combat mode
-    /// only (out of it an empty hand neither swings nor whooshes): its whoosh, null for none. An empty hand's click on an item
-    /// (<paramref name="onItem"/>) never swings: tg's empty hand picks an item up in any mode (UnarmedAttack, the item's attack_hand).
+    /// only, at a mob or at nothing (<see cref="SwingSound.EmptyHandSwings"/>, by the clicked entity <paramref name="on"/>): its whoosh, null for none.
     /// </summary>
-    public SwingSound.Whoosh? Clicked(bool onItem = false)
+    public SwingSound.Whoosh? Clicked(ReplicaEntity on = null)
     {
         _mechRight = false; // tg's mech: the left button uses the left arm (_mecha.dm:705)
         Hand hand = _leftActive ? _left : _right;
         if (_hands.Mech || hand.Kind == HeldKind.Gun && hand.Node != null || _now - _lungeAt < Math.Max(SwingLength * 0.8, ClickCooldown))
             return null;
-        if (hand.Node == null && (!_hands.Combat || onItem))
+        if (hand.Node == null && !SwingSound.EmptyHandSwings(_hands.Combat, on))
             return null;
         StartSwing(_now);
         SwingKind kind = SwingSound.KindOf(SwingLooks, hand.Node == null ? null : hand.Icon, hand.State, hand.Kind == HeldKind.Long);

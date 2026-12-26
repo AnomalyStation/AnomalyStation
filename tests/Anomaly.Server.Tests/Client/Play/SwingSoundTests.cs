@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.World;
+using Anomaly.Protocol;
 using Xunit.Abstractions;
 
 namespace Anomaly.Server.Tests.Client.Play;
@@ -36,6 +37,18 @@ public class SwingSoundTests(ITestOutputHelper output)
         Assert.Equal(SwingSound.SlashOne, SwingSound.FileOf(SwingKind.Sharp, 2));
         foreach (string file in new[] { SwingSound.Fist, SwingSound.Soft, SwingSound.Hard, SwingSound.SlashOne, SwingSound.SlashTwo })
             Assert.True(System.IO.File.Exists(System.IO.Path.Combine(RepoRoot(), "godot", "assets", "tg", file)), file);
+    }
+
+    [Fact]
+    public void AnEmptyHandSwingsInCombatModeAtAMobOrAtNothingOnly()
+    {
+        var feed = new FakeFeed("Tester");
+        feed.Poll(0.0);
+        ReplicaEntity mob = feed.Entities.First(e => e.IsMob()), thing = feed.Entities.First(e => !e.IsMob());
+        Assert.True(SwingSound.EmptyHandSwings(true, null)); // the floor, the air
+        Assert.True(SwingSound.EmptyHandSwings(true, mob));
+        Assert.False(SwingSound.EmptyHandSwings(true, thing)); // a machine, a door, a locker: used, not punched
+        Assert.False(SwingSound.EmptyHandSwings(false, mob));
     }
 
     private static string RepoRoot()

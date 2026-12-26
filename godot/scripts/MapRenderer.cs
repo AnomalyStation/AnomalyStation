@@ -115,6 +115,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>The face of the door the plan stands at a cell (<see cref="DoorAxis"/>: NORTH, EAST), 0 for no door (the light layer's <c>DoorFaceAt</c>).</summary>
     public byte DoorFaceAt(int x, int y, int z) => _plan != null && _plan.Index.DoorFaces.TryGetValue((x, y, z), out byte face) ? face : (byte)0;
 
+    /// <summary>What <see cref="DoorFaceAt"/> says of a cell may have changed: a door came, went or turned (the light layer keeps its answers).</summary>
+    public event Action<int, int, int> DoorFaceChanged;
+
     /// <summary>Static props (billboards and decals) and pieces in the batches now.</summary>
     public int PropCount => _records.Values.Count(r => r.Placed.Kind != PlacedKind.Piece);
 
@@ -1194,7 +1197,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (!ChunkPlanner.TryPlace(p, Probe, out Placed placed))
             return true; // nothing to draw for it
         if (placed.Kind == PlacedKind.Piece && placed.Face != 0 && placed.Shape is RenderKind.Airlock or RenderKind.PodDoor or RenderKind.Firelock)
+        {
             _plan.Index.DoorFaces[(p.X, p.Y, p.Z)] = placed.Face;
+            DoorFaceChanged?.Invoke(p.X, p.Y, p.Z);
+        }
         if (!_batches.TryGetValue((ChunkPlanner.ChunkIndex(p.X), ChunkPlanner.ChunkIndex(p.Y), p.Z), out ChunkBatch batch))
             batch = NewBatch(ChunkPlanner.ChunkIndex(p.X), ChunkPlanner.ChunkIndex(p.Y), p.Z);
         _iconsCanWait = true;
@@ -1367,6 +1373,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
         }
         _plan.Index.Forget(cell, windowLeft, grilleLeft, frameDoorLeft, doorLeft, girderLeft);
+        if (!doorLeft)
+            DoorFaceChanged?.Invoke(cell.X, cell.Y, cell.Z);
         Rejoin(cell.X, cell.Y, cell.Z);
         if (!windowLeft)
             HangAgainAround(cell.X, cell.Y, cell.Z); // (what hung on a window that is gone)
@@ -1434,6 +1442,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         if (again.Face != 0 && again.Shape is RenderKind.Airlock or RenderKind.PodDoor or RenderKind.Firelock)
             _plan.Index.DoorFaces[cell] = again.Face;
+        DoorFaceChanged?.Invoke(cell.X, cell.Y, cell.Z);
         if (again.Face == record.Placed.Face)
             return;
         record.Placed = again;

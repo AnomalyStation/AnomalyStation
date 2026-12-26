@@ -642,6 +642,7 @@ public partial class EntityLayer : Node3D
             if (e.Billboard != null)
             {
                 e.Billboard.ShadowOnly = own && hideOwn && !OwnBodyInView; // reset when no longer own: an exosuit the pilot left stayed shadow-only
+                e.Billboard.OwnBody = own && hideOwn;
                 e.Billboard.FacesBack = own && hideOwn && !e.Billboard.FacesEye && !e.Billboard.LiesFlat; // T5a: its picture and its shadow, standing
                 e.Billboard.ThroughWalls = throughWalls;
             }
@@ -1201,6 +1202,9 @@ public partial class EntityLayer : Node3D
         e.NearFade = nearApplies ? LookDown.NearFade(nearAhead, nearSide, NearView.Pitch, NearView.FovDegrees, _nearPlane, NearView.EyeMetres, NearView.FirstPerson) : 1f;
         if (nearApplies && e.Entity.Id == _ownId && !NearView.FirstPerson)
             e.NearFade = Math.Max(e.NearFade, LookDown.OwnBodyNearAlpha); // the third person's own body never vanishes under the camera
+        bool latched = nearApplies && NearView.FirstPerson && _hideOwn && e.Mount != null && e.Mount.Entity.Id == _ownId && LookDown.Latches(e.Entity.TypePath);
+        if (latched)
+            e.NearFade = LookDown.LatchedAlpha;
         // its name tag stands over the eye: not drawn while it is near, even looked down at (the own body has none either)
         e.NearCamera = nearApplies && LookDown.IsNear(nearAhead, nearSide);
         e.EyeFade *= e.NearFade;
@@ -1339,6 +1343,14 @@ public partial class EntityLayer : Node3D
             int lift = RiderPose.LiftPixels(e.Billboard.BottomTrim, e.Mount.Billboard?.BottomTrim ?? 0, root.PixelY, root.PixelZ);
             e.RiderLift = lift * m;
             ground = new Vector3(east * m, e.RiderLift, -north * m);
+            if (latched)
+            {
+                // DV1442: before the own eye, which stands where the picture would
+                AtlasBuilder.TrimBounds(raster.Image, out _, out int clear, out _, out _);
+                float height = (float)(e.Billboard.Rect.Top - clear * e.Billboard.Rect.PixelSize);
+                ground = new Vector3((float)(_nearX + _nearAheadX * LookDown.LatchedAheadMetres) - position.X, LookDown.LatchedLift(NearView.EyeMetres, height),
+                    (float)(_nearZ + _nearAheadZ * LookDown.LatchedAheadMetres) - position.Z);
+            }
             across = 0f;
         }
         // a standing mob's own pixel_z (a stool's sitter, chair.dm:336) is height: the picture's drop to the floor would take it away
@@ -1347,6 +1359,19 @@ public partial class EntityLayer : Node3D
         {
             e.SeatLift = RiderPose.SeatLiftPixels(root.PixelZ, e.Billboard.BottomTrim) * (TileSpace.TileSize / 32f) * scale;
             ground.Y += e.SeatLift;
+        }
+        // DEVIATION(DV1743): a small flyer hovers
+        if (hasRoot && e.Mount == null && !e.IsVisual && e.Entity.IsMob())
+        {
+            float hover = 0f;
+            if (!lying && !PostureBits.IsBuckled(pose.Posture))
+            {
+                AtlasBuilder.TrimBounds(raster.Image, out _, out int clear, out _, out _);
+                hover = FlyerHeights.Of(e.Entity.TypePath, _tables.ResolveString(root.IconState), (float)(e.Billboard.Rect.Top - clear * e.Billboard.Rect.PixelSize));
+            }
+            e.Hover = e.HoverAt > 0 && !lying ? Mathf.MoveToward(e.Hover, hover, (float)(now - e.HoverAt) * FlyerHeights.ClimbSpeed) : hover;
+            e.HoverAt = now;
+            ground.Y += e.Hover;
         }
         e.Billboard.ShiftAcross(across);
         if (prone)
@@ -3225,6 +3250,8 @@ public partial class EntityLayer : Node3D
         public float DrawnMobScale => MobScale > 0f ? MobScale : Entity.MobDrawScale();
         public float Stoop; // DV1713: how far the queen has stooped under a low roof, 0 to 1
         public double StoopAt;
+        public float Hover; // DV1743: how high a flyer's picture is over the floor now, metres
+        public double HoverAt;
         public int ListIndex; // where it is in _list
         public List<WorldTextQuad> Texts; // its maptext on its card (EntityLayer.Maptext.cs) and what they were made for
         public TableRef TextLook;
