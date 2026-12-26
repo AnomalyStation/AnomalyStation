@@ -853,8 +853,9 @@ public static partial class PreferencesMenu
         return new UiNode(UiKind.Button) { Key = "color:" + key, OnClick = () => c.Act("set_color_preference", ("preference", key)) }.With(row);
     }
 
-    // PreferenceList: a labeled row per preference, sorted by its feature's name, with the feature's input (FeatureValueInput)
-    private static UiNode PreferenceList(TguiContext c, string key, IEnumerable<KeyValuePair<string, UiValue>> preferences, UiValue constants, string gender, Func<string, int?> randomizations)
+    // PreferenceList: a labeled row per preference, sorted by its feature's name, with the feature's input (FeatureValueInput). A popup takes
+    // its content's height and a scrolled list has none, so a popup's list is not scrollable.
+    private static UiNode PreferenceList(TguiContext c, string key, IEnumerable<KeyValuePair<string, UiValue>> preferences, UiValue constants, string gender, Func<string, int?> randomizations, bool scrollable = true)
     {
         var list = new UiNode(UiKind.LabeledList) { Key = "list" };
         foreach (KeyValuePair<string, UiValue> preference in preferences.OrderBy(p => FeatureNames.TryGetValue(p.Key, out string n) ? n : "\uffff" + p.Key, StringComparer.Ordinal))
@@ -876,7 +877,7 @@ public static partial class PreferencesMenu
                 item.LabelNode = new UiNode(UiKind.Box) { Key = "label", Color = "label", Text = name + ":", Tooltip = description };
             list.With(item.With(row));
         }
-        return new UiNode(UiKind.StackItem) { Key = key, Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "list:" + key, Fill = true, Scrollable = true }.With(list));
+        return new UiNode(UiKind.StackItem) { Key = key, Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "list:" + key, Fill = true, Scrollable = scrollable }.With(list));
     }
 
     // FeatureValueInput: the input of each ported feature
@@ -1585,7 +1586,7 @@ public static partial class PreferencesMenu
                     OnOpenChange = open => c.SetState(expandedKey, open),
                     // the box of tg's popper: black, at most 300 px wide
                     Content = () => new UiNode(UiKind.Box) { Key = "popup", Background = "black", Width = "300px" }.With(
-                        PreferenceList(c, "customization:" + quirkKey, corresponding, serverData, gender, key => corresponding.Any(f => f.Key == key) ? randomizations(key) : null)),
+                        PreferenceList(c, "customization:" + quirkKey, corresponding, serverData, gender, key => corresponding.Any(f => f.Key == key) ? randomizations(key) : null, scrollable: false)),
                 }.With(cog)));
         }
 

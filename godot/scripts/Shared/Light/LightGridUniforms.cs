@@ -16,13 +16,13 @@ public static class LightGridUniforms
     /// <summary>The function of the include: the light the grid gives a surface point (world position in metres); a material adds <c>ALBEDO * anomaly_grid_light(world_pos)</c> to <c>EMISSION</c>.</summary>
     public const string LightFunction = "anomaly_grid_light";
 
-    /// <summary><c>sampler2D</c>: the corner texture (RGBA16F, (maxx + 1) x (maxy + 1) texels) of the level the camera is on; texel (i, j) is the corner at the south-west of tile (i + 1, j + 1).</summary>
+    /// <summary><c>sampler2DArray</c>: the corner texture (RGBA16F, (maxx + 1) x (maxy + 1) texels), a layer for each level of the camera's stack, the lowest first; texel (i, j) is the corner at the south-west of tile (i + 1, j + 1).</summary>
     public const string Grid = "anomaly_light_grid";
 
-    /// <summary><c>vec2</c>: the texture's size in texels.</summary>
+    /// <summary><c>vec2</c>: a layer's size in texels.</summary>
     public const string GridSize = "anomaly_light_grid_size";
 
-    /// <summary><c>vec3</c>: the world position (metres) of corner (0, 0), the south-west corner of tile (1, 1) on the camera's level (<c>TileSpace</c>: X = 0, Z = 0, Y the level's floor).</summary>
+    /// <summary><c>vec3</c>: the world position (metres) of corner (0, 0), the south-west corner of tile (1, 1) on the stack's lowest level (<c>TileSpace</c>: X = 0, Z = 0, Y the level's floor).</summary>
     public const string GridOrigin = "anomaly_light_grid_origin";
 
     /// <summary><c>float</c>: metres per tile (<c>TileSpace.TileSize</c>, 2).</summary>
@@ -44,12 +44,12 @@ public static class LightGridUniforms
     public const string Floor = "anomaly_light_floor";
 
     /// <summary>
-    /// <c>sampler2D</c>: one byte per tile of the camera's level (R8, the grid's size; texel (x, y) is tile (x, y)), <see cref="DoorCellLight"/>'s code times 127:
+    /// <c>sampler2DArray</c>: one byte per tile (R8, the grid's size and layers; texel (x, y) is tile (x, y)), <see cref="DoorCellLight"/>'s code times 127:
     /// in a closed door's cell a point reads the corners of its own side of the door.
     /// </summary>
     public const string Cells = "anomaly_light_cells";
 
-    /// <summary><c>sampler2D</c>: D288, one byte per tile of the camera's level (R8, texel (x, y) is tile (x, y)), 255 where the cell is open to the sky (<see cref="SkyLight"/>).</summary>
+    /// <summary><c>sampler2DArray</c>: D288, one byte per tile (R8, the grid's size and layers; texel (x, y) is tile (x, y)), 255 where the cell is open to the sky (<see cref="SkyLight"/>).</summary>
     public const string Exterior = "anomaly_exterior";
 
     /// <summary><c>vec3</c>: D288, the light from space a surface open to the sky gets facing up (the stars), sideways and down (the lava planet): the ambient cube.</summary>
@@ -61,8 +61,8 @@ public static class LightGridUniforms
     /// <summary>D288: a level's height in metres (<c>TileSpace.LevelHeight</c>, the walls' height): the sun stays out of the band under a covered cell's ceiling.</summary>
     public const string LevelHeight = "anomaly_level_height";
 
-    /// <summary>D325: how many levels of a multi-z stack the grid, cells and exterior textures hold, the lowest first, one block of rows each
-    /// (the shader picks a point's block by its height above <see cref="GridOrigin"/>); 1 off multi-z maps.</summary>
+    /// <summary>D325: how many levels of a multi-z stack the grid, cells and exterior textures hold, the lowest first, a layer each
+    /// (the shader picks a point's layer by its height above <see cref="GridOrigin"/>); 1 off multi-z maps.</summary>
     public const string Levels = "anomaly_light_grid_levels";
 
     /// <summary>D383: 1 while a map view draws another level than the camera's stack (Render/MapViewSight.cs): a point off the stack gets none

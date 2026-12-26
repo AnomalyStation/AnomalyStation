@@ -635,6 +635,7 @@ public partial class EntityLayer : Node3D
             if (e.Billboard != null)
             {
                 e.Billboard.ShadowOnly = own && hideOwn && !OwnBodyInView; // reset when no longer own: an exosuit the pilot left stayed shadow-only
+                e.Billboard.OwnBody = own && hideOwn;
                 e.Billboard.FacesBack = own && hideOwn && !e.Billboard.FacesEye && !e.Billboard.LiesFlat; // T5a: its picture and its shadow, standing
                 e.Billboard.ThroughWalls = throughWalls;
             }
