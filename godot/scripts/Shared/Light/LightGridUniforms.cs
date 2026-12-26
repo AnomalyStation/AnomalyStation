@@ -49,7 +49,7 @@ public static class LightGridUniforms
     /// </summary>
     public const string Cells = "anomaly_light_cells";
 
-    /// <summary><c>sampler2DArray</c>: D288, one byte per tile (R8, the grid's size and layers; texel (x, y) is tile (x, y)), 255 where the cell is open to the sky, 127 where a covered cell goes on into the level above (<see cref="SkyLight.At"/>).</summary>
+    /// <summary><c>sampler2DArray</c>: D288, one byte per tile (R8, the grid's size and layers; texel (x, y) is tile (x, y)), 255 where the cell is open to the sky, 127 where a covered cell has no ceiling, or a glass one (<see cref="SkyLight.At"/>).</summary>
     public const string Exterior = "anomaly_exterior";
 
     /// <summary><c>vec3</c>: D288, the light from space a surface open to the sky gets facing up (the stars), sideways and down (the lava planet): the ambient cube.</summary>
@@ -58,7 +58,10 @@ public static class LightGridUniforms
     /// <summary><c>float</c>: D288, how far from the camera (metres) the sun's shadow alone decides where it lights; beyond, only where the sky is open. 0: everywhere only there.</summary>
     public const string SunReach = "anomaly_sun_reach";
 
-    /// <summary>D288: a level's height in metres (<c>TileSpace.LevelHeight</c>, the walls' height): the sun stays out of the band under a covered cell's ceiling.</summary>
+    /// <summary><c>vec3</c>: the way to the sun, in the world's frame: a ceiling on it keeps the sun out (<see cref="SkyLight.SunPastCeiling"/>).</summary>
+    public const string SunDirection = "anomaly_sun_direction";
+
+    /// <summary>D288: a level's height in metres (<c>TileSpace.LevelHeight</c>, the walls' height).</summary>
     public const string LevelHeight = "anomaly_level_height";
 
     /// <summary>D325: how many levels of a multi-z stack the grid, cells and exterior textures hold, the lowest first, a layer each
@@ -70,5 +73,5 @@ public static class LightGridUniforms
     public const string StackOnly = "anomaly_light_stack_only";
 
     /// <summary>Every global uniform name, in the order above (a test checks that <c>project.godot</c> declares each).</summary>
-    public static readonly string[] All = { Grid, GridSize, GridOrigin, TileMetres, Ambient, Strength, Cap, Floor, Cells, Exterior, SkyUp, SkySide, SkyDown, SunReach, LevelHeight, Levels, StackOnly };
+    public static readonly string[] All = { Grid, GridSize, GridOrigin, TileMetres, Ambient, Strength, Cap, Floor, Cells, Exterior, SkyUp, SkySide, SkyDown, SunReach, SunDirection, LevelHeight, Levels, StackOnly };
 }

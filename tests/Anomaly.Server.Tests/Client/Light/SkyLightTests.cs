@@ -69,9 +69,9 @@ public class SkyLightTests
             (Iron, Gap, Iron),     // a room two decks high under a roof
             (Iron, Gap, Glass),    // one under a glass roof
             (Iron, Gap, null),     // one open to the sky
-            (Iron, Glass, null),   // a room under a glass floor: that is a ceiling
+            (Iron, Glass, null),   // a room under a glass floor: that is no sky, but the sun comes through it
             (Iron, Wall, Iron)));  // and one under a wall
-        Assert.Equal(new[] { Covered, SkyLight.OpenAbove, SkyLight.Open, SkyLight.Open, Covered, Covered }, lower);
+        Assert.Equal(new[] { Covered, SkyLight.OpenAbove, SkyLight.Open, SkyLight.Open, SkyLight.OpenAbove, Covered }, lower);
         Assert.Equal(new[] { Covered, Covered, SkyLight.Open, SkyLight.Open, SkyLight.Open, Covered }, upper); // the top deck has nothing above to go on into
     }
 

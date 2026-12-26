@@ -37,11 +37,11 @@ public static class SkyLight
 
     private static (float, float, float) Scale((float R, float G, float B) c, float k) => (c.R * k, c.G * k, c.B * k);
 
-    /// <summary>The mask bytes of a cell open to the sky, and of a covered one that goes on into the level above (a room two levels high): it has no ceiling of its own.</summary>
+    /// <summary>The mask bytes of a cell open to the sky, and of a covered one with no ceiling of its own (a room two levels high) or a glass one.</summary>
     public const byte Open = 255, OpenAbove = 127;
 
-    /// <summary>A cell's mask byte: <see cref="Open"/> (<see cref="ILightCells.IsOpenToSky"/>), <see cref="OpenAbove"/> (<see cref="ILightCells.OpensBelow"/> of the cell above), else 0.</summary>
-    public static byte At(ILightCells cells, int x, int y, int z) => cells.IsOpenToSky(x, y, z) ? Open : cells.OpensBelow(x, y, z + 1) ? OpenAbove : (byte)0;
+    /// <summary>A cell's mask byte: <see cref="Open"/> (<see cref="ILightCells.IsOpenToSky"/>), <see cref="OpenAbove"/> (<see cref="ILightCells.LightPassesHead"/>), else 0.</summary>
+    public static byte At(ILightCells cells, int x, int y, int z) => cells.IsOpenToSky(x, y, z) ? Open : cells.LightPassesHead(x, y, z) ? OpenAbove : (byte)0;
 
     /// <summary>Fills <paramref name="texels"/> (<c>(MaxX + 1) * (MaxY + 1)</c> bytes, texel (x, y) is tile (x, y)) with level <paramref name="z"/>'s mask.</summary>
     public static void Fill(byte[] texels, ILightCells cells, int z)
@@ -51,5 +51,27 @@ public static class SkyLight
         for (int y = 1; y <= cells.MaxY; y++)
             for (int x = 1; x <= cells.MaxX; x++)
                 texels[y * w + x] = At(cells, x, y, z);
+    }
+
+    /// <summary>Metres over which the sun fades across a ceiling's edge (light_grid.gdshaderinc's SUN_EDGE).</summary>
+    public const float SunEdge = 0.1f;
+
+    /// <summary>
+    /// How much of the sun a level's ceilings let through to a point (light_grid.gdshaderinc's anomaly_sun_past_ceiling): 0 where its ray to the sun meets the
+    /// level's head in a cell with a ceiling. <paramref name="mask"/> is the level's (<paramref name="width"/> texels a row, texel (x, y) is tile (x, y));
+    /// the point is metres east and north of the map's corner and <paramref name="under"/> metres under the level's head.
+    /// </summary>
+    public static float SunPastCeiling(byte[] mask, int width, float east, float north, float under, (float East, float North, float Up) sun)
+    {
+        if (sun.Up <= 0f)
+            return 1f;
+        float u = (east + sun.East * under / sun.Up) / TileSpace.TileSize + 0.5f, v = (north + sun.North * under / sun.Up) / TileSpace.TileSize + 0.5f;
+        int x = (int)MathF.Floor(u), y = (int)MathF.Floor(v);
+        if (x < 1 || y < 1 || x + 1 >= width || (y + 2) * width > mask.Length)
+            return 1f;
+        float Passes(int dx, int dy) => mask[(y + dy) * width + x + dx] >= 0.25f * 255f ? 1f : 0f;
+        static float Fade(float f) => Math.Clamp((f - 0.5f) * TileSpace.TileSize / SunEdge + 0.5f, 0f, 1f);
+        float fx = Fade(u - x);
+        return float.Lerp(float.Lerp(Passes(0, 0), Passes(1, 0), fx), float.Lerp(Passes(0, 1), Passes(1, 1), fx), Fade(v - y));
     }
 }

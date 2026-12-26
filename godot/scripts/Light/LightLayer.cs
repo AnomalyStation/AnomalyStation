@@ -1647,6 +1647,7 @@ public partial class LightLayer : Node3D
         _sunShown = SunDirection;
         Vector3 up = Mathf.Abs(SunDirection.Y) > 0.99f ? Vector3.Forward : Vector3.Up;
         _sun.GlobalBasis = Basis.LookingAt(-SunDirection, up);
+        RenderingServer.GlobalShaderParameterSet(LightGridUniforms.SunDirection, SunDirection);
     }
 
     // Whether a cell of the camera level's open-sky mask lies within reachTiles of the camera (a square, scanned twice a second).

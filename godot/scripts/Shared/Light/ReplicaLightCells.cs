@@ -53,6 +53,16 @@ public sealed class ReplicaLightCells : ILightCells
     public bool OpensBelow(int x, int y, int z)
         => _world.IsLinkedBelow(z) && !_world.IsOpaque(x, y, z) && IsVoid(_world.TurfTypeAt(x, y, z)) && !_world.CeilingAt(x, y, z - 1).Sealed;
 
+    public bool LightPassesHead(int x, int y, int z)
+        => _world.CeilingAt(x, y, z).TransmitsLight && (!_world.IsLinkedBelow(z + 1) || SeesThrough(_world.TurfTypeAt(x, y, z + 1))) && !FillsTile(x, y, z);
+
+    private bool SeesThrough(string type) => IsVoid(type) || TurfStyle.GlassFloor(type);
+
+    // A wall as wide as its tile; the diagonal corner of a shuttle's hull (tg's SMOOTH_DIAGONAL_CORNERS) leaves half of it free.
+    private bool FillsTile(int x, int y, int z)
+        => _world.IsOpaque(x, y, z) && IsWallTurf(x, y, z) && !(_world.TryGetAppearance(_world.TurfAppearance(x, y, z), out AppearanceEntry look)
+            && _world.ResolveString(look.IconState) is string state && state.EndsWith("-diagonal", StringComparison.Ordinal));
+
     /// <summary>
     /// <see cref="SkyLight.At"/> of every level of the stack in one pass down each column (the owner, 2026-11-15: filled level by level, each cell
     /// looking up the whole stack, a 13-level stack froze the game for half a second at every change of level).
@@ -65,16 +75,17 @@ public sealed class ReplicaLightCells : ILightCells
             for (int x = fromX; x <= toX; x++)
             {
                 bool open = true; // nothing over this cell of the level below blocks the sky so far
-                bool gap = false; // the cell of the level above is open space, with nothing opaque in it
+                bool through = true; // light passes the turf of the level above, or there is none
                 for (int i = levels.Length - 1; i >= 0; i--)
                 {
                     int z = low + i;
                     bool opaque = _world.IsOpaque(x, y, z);
                     var ceiling = _world.CeilingAt(x, y, z);
                     bool clear = open && !opaque && ceiling.TransmitsLight;
-                    levels[i][y * w + x] = clear ? SkyLight.Open : gap && !ceiling.Sealed ? SkyLight.OpenAbove : (byte)0;
-                    gap = !opaque && IsVoid(_world.TurfTypeAt(x, y, z));
-                    open = clear && gap;
+                    levels[i][y * w + x] = clear ? SkyLight.Open : through && ceiling.TransmitsLight && !FillsTile(x, y, z) ? SkyLight.OpenAbove : (byte)0;
+                    string type = _world.TurfTypeAt(x, y, z);
+                    open = clear && IsVoid(type);
+                    through = SeesThrough(type);
                 }
             }
         }

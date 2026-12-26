@@ -11,13 +11,14 @@ global uniform float anomaly_light_strength;
 global uniform float anomaly_light_cap; // the most a surface gets after the scale (tg: never brighter than its sprite); 0 for no cap
 global uniform vec3 anomaly_light_floor; // protocol 31: tg's lighting cutoff (the mesons' and night vision's), the least light a surface gets
 global uniform sampler2DArray anomaly_light_cells; // per tile (texel (x, y) = tile (x, y)): DoorCellLight's code * 127, 0 for most cells
-// D288: the light of space (SkyLight.cs): per tile 1 where the cell is open to the sky, a half where a covered one has no ceiling
-// (it goes on into the level above); the ambient cube's faces; how far the sun's shadow decides alone
+// D288: the light of space (SkyLight.cs): per tile 1 where the cell is open to the sky, a half where a covered one has no
+// ceiling, or a glass one; the ambient cube's faces; how far the sun's shadow decides alone
 global uniform sampler2DArray anomaly_exterior;
 global uniform vec3 anomaly_sky_up;
 global uniform vec3 anomaly_sky_side;
 global uniform vec3 anomaly_sky_down;
 global uniform float anomaly_sun_reach;
+global uniform vec3 anomaly_sun_direction; // toward the sun
 global uniform float anomaly_level_height;
 global uniform float anomaly_light_grid_levels; // D325: the levels of the camera's multi-z stack, the textures' layers
 global uniform float anomaly_light_stack_only; // D383: 1 while a map view draws another level (anomaly_on_stack)
@@ -107,15 +108,6 @@ float anomaly_open_sky(vec3 world_pos, vec3 world_normal) {
 	return mix(mix(sky.x, sky.y, f.x), mix(sky.z, sky.w, f.x), f.y);
 }
 
-// 1 where the cell a surface faces has no ceiling: the sky is over it, or the level above in a room two levels high. That cell alone, not
-// blended: a room's corner would mix in the walls beside it.
-float anomaly_no_ceiling(vec3 world_pos, vec3 world_normal) {
-	vec3 q = world_pos + world_normal * (0.5 * anomaly_light_tile_metres);
-	vec2 t = vec2(q.x - anomaly_light_grid_origin.x, anomaly_light_grid_origin.z - q.z) / anomaly_light_tile_metres + vec2(1.0);
-	ivec2 cell = clamp(ivec2(floor(t)), ivec2(0), textureSize(anomaly_exterior, 0).xy - ivec2(1));
-	return step(0.25, texelFetch(anomaly_exterior, ivec3(cell, anomaly_stack_layer(world_pos)), 0).r);
-}
-
 // The light of space a surface gets (add ALBEDO times it to EMISSION): the stars and the planet as an ambient cube by the world normal, where the sky is open.
 vec3 anomaly_sky_light(vec3 world_pos, vec3 world_normal) {
 	float open = anomaly_open_sky(world_pos, world_normal) * anomaly_on_stack(world_pos);
@@ -123,22 +115,46 @@ vec3 anomaly_sky_light(vec3 world_pos, vec3 world_normal) {
 	return open * (n2.y * (world_normal.y > 0.0 ? anomaly_sky_up : anomaly_sky_down) + (n2.x + n2.z) * anomaly_sky_side);
 }
 
-// How much of the sun a surface may get: within anomaly_sun_reach of the camera its shadow decides (walls and ceilings shade it, windows let
-// it in), beyond that only where the sky is open (no shadow is drawn there). view_distance: the fragment's distance from the camera.
-// Under a ceiling the band just below it gets none: the shadow leaks at the joint of a wall and the ceiling (its bias,
-// wider in the farther and coarser splits), and the sun through a window reaches that high only at the window. Where the cell goes on into
-// the level above there is no ceiling and no band: it was a dark strip across the wall at every level's height.
-float anomaly_sun_share_at(vec3 world_pos, vec3 world_normal, float view_distance) {
-	float near = anomaly_sun_reach > 0.0 ? 1.0 - smoothstep(anomaly_sun_reach * 0.85, anomaly_sun_reach, view_distance) : 0.0;
+const float SUN_EDGE = 0.1; // metres over which the sun fades across a ceiling's edge
+
+// 0 where the ceiling of the point's own level keeps the sun from it, 1 where its ray to the sun leaves the level through a cell with none, or with
+// a glass one. The sun's shadow map cannot tell that close under a ceiling: Godot moves each point toward the sun by a bias that grows with the
+// split's size and the shadows' softness, past the ceiling from a metre and more under it in the far split. That lit a patch of wall which came and
+// went with the viewer's distance. (SkyLight.SunPastCeiling is the same rule in C#, for the tests.)
+float anomaly_sun_past_ceiling(vec3 at) {
 	float lh = max(anomaly_level_height, 0.01);
-	// moved along the normal and a little down: a floor (at the level's foot) and a ceiling (at its head, the same height) fall on their sides
-	vec3 at = world_pos + vec3(0.0, world_normal.y * 0.02 - 0.005, 0.0);
-	float below = lh - mod(at.y - anomaly_light_grid_origin.y, lh);
-	float band = smoothstep(0.1 + 0.02 * view_distance, 0.25 + 0.03 * view_distance, below);
-	if (near > 0.0 && band < 1.0) {
-		band = max(band, anomaly_no_ceiling(at, world_normal) * anomaly_on_stack(at)); // of the level the band is measured in
+	float level = floor((at.y - anomaly_light_grid_origin.y) / lh);
+	if (anomaly_sun_direction.y <= 0.0 || level < 0.0 || level >= max(anomaly_light_grid_levels, 1.0)) {
+		return 1.0; // over the top level's roof, or on a level these textures do not hold
 	}
-	return max(near * band, anomaly_open_sky(world_pos, world_normal));
+	float under = anomaly_light_grid_origin.y + (level + 1.0) * lh - at.y;
+	vec3 head = at + anomaly_sun_direction * (under / anomaly_sun_direction.y);
+	vec2 t = vec2(head.x - anomaly_light_grid_origin.x, anomaly_light_grid_origin.z - head.z) / anomaly_light_tile_metres + vec2(0.5);
+	ivec2 cell = ivec2(floor(t));
+	if (any(lessThan(cell, ivec2(1))) || any(greaterThanEqual(cell + ivec2(1), textureSize(anomaly_exterior, 0).xy))) {
+		return 1.0; // off the map
+	}
+	vec4 open = step(0.25, vec4(
+		texelFetch(anomaly_exterior, ivec3(cell, int(level)), 0).r, texelFetch(anomaly_exterior, ivec3(cell + ivec2(1, 0), int(level)), 0).r,
+		texelFetch(anomaly_exterior, ivec3(cell + ivec2(0, 1), int(level)), 0).r, texelFetch(anomaly_exterior, ivec3(cell + ivec2(1, 1), int(level)), 0).r));
+	vec2 f = clamp((fract(t) - 0.5) * anomaly_light_tile_metres / SUN_EDGE + 0.5, 0.0, 1.0);
+	return mix(mix(open.x, open.y, f.x), mix(open.z, open.w, f.x), f.y);
+}
+
+// How much of the sun a surface may get: within anomaly_sun_reach of the camera its shadow decides (walls and ceilings shade it, windows let
+// it in), beyond that only where the sky is open (no shadow is drawn there), and nowhere where a ceiling is in the way. shown_at: the point of the
+// surface that is lit; stands_at: where it reads the sky (a picture turned to the eye: the place it stands at). view_distance: the fragment's
+// distance from the camera.
+float anomaly_sun_share_of(vec3 shown_at, vec3 stands_at, vec3 world_normal, float view_distance) {
+	float near = anomaly_sun_reach > 0.0 ? 1.0 - smoothstep(anomaly_sun_reach * 0.85, anomaly_sun_reach, view_distance) : 0.0;
+	float share = max(near, anomaly_open_sky(stands_at, world_normal));
+	// off the surface by half the edge, so that a wall's top is asked from the cell before it, and a little down: a floor (at the level's foot) and a
+	// ceiling (at its head, the same height) fall on their sides
+	return share > 0.0 ? share * anomaly_sun_past_ceiling(shown_at + world_normal * (0.5 * SUN_EDGE) - vec3(0.0, 0.005, 0.0)) : 0.0;
+}
+
+float anomaly_sun_share_at(vec3 world_pos, vec3 world_normal, float view_distance) {
+	return anomaly_sun_share_of(world_pos, world_pos, world_normal, view_distance);
 }
 
 // The light the grid gives a surface point at world_pos (metres): tg's lighting object blends the four corner values of a
