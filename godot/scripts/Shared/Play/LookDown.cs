@@ -131,6 +131,24 @@ public static class LookDown
         return (float)(t * t * (3 - 2 * t));
     }
 
+    /// <summary>How much of a mob latched onto the own body the first person draws (its alpha): seen and clicked, and seen through.</summary>
+    public const float LatchedAlpha = 0.5f;
+
+    /// <summary>How far ahead of the first-person eye a mob latched onto the own body is drawn, metres.</summary>
+    public const double LatchedAheadMetres = 0.6;
+
+    /// <summary>The space between the first-person eye and the top of a mob latched onto the own body, metres: a level look goes over it.</summary>
+    public const float LatchedUnderEyeMetres = 0.1f;
+
+    /// <summary>
+    /// DEVIATION(DV1442): whether a rider of <paramref name="typePath"/> on the own mob holds on to its front (a feeding slime, which tg draws over
+    /// its victim): the first person draws it before the eye. Other riders (a piggyback, a carried body, a perched parrot) are behind or beside it.
+    /// </summary>
+    public static bool Latches(string typePath) => typePath != null && typePath.StartsWith("/mob/living/basic/slime", StringComparison.Ordinal);
+
+    /// <summary>How high over the feet a latched mob <paramref name="heightMetres"/> tall is drawn before an eye <paramref name="eyeMetres"/> up: under the eye, never under the floor.</summary>
+    public static float LatchedLift(double eyeMetres, float heightMetres) => Math.Max(0f, (float)eyeMetres - LatchedUnderEyeMetres - heightMetres);
+
     /// <summary>Whether looking down far enough would show the own body (<see cref="ShowsOwnBody"/> at any pitch): a held drag of oneself ends when it would not.</summary>
     public static bool CanShowOwnBody(bool firstPerson, bool onTurf, bool ghost, bool observing, bool lying, bool limp, bool exosuit, bool scoped)
         => firstPerson && onTurf && !ghost && !observing && !lying && !limp && !exosuit && !scoped;

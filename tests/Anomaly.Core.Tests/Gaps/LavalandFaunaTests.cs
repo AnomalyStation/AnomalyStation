@@ -144,6 +144,53 @@ public class LavalandFaunaTests
     }
 
     [Fact]
+    public void The_goliaths_tentacles_do_not_come_up_behind_a_wall()
+    {
+        var r = new AudioRoom(13, 9, seed: 13120);
+        var goliath = r.In(() => Dm.@new<mob_living_basic_mining_goliath>(locate(4, 4, 1)));
+        r.In(() =>
+        {
+            goliath.ai_controller = null;
+            for (int y = 2; y <= 8; y++) // a wall across the room, its gap at the bottom out of the goliath's lines
+                Dm.@new<turf_closed_wall>(locate(6, y, 1));
+        });
+        r.Step(2);
+        List<(float X, float Y)> Tentacles() => r.In(() => Dm.each<obj_effect_goliath_tentacle>().Select(t => (Dm.num(t.x), Dm.num(t.y))).ToList());
+
+        // a turf behind the wall is refused, and the ability is still ready
+        Assert.False(Dm.truthy(r.In(() => Waiting.NoSleep(goliath.tentacles.Trigger(null, null, locate(8, 4, 1))))));
+        Assert.Empty(Tentacles());
+        Assert.True(Dm.truthy(r.In(() => Waiting.NoSleep(goliath.tentacles.IsAvailable()))));
+
+        // on its own side they come up under the target and around it, none in or behind the wall
+        Assert.True(Dm.truthy(r.In(() => Waiting.NoSleep(goliath.tentacles.Trigger(null, null, locate(5, 4, 1))))));
+        var up = Tentacles();
+        Assert.Contains((5f, 4f), up);
+        Assert.Contains((5f, 5f), up);
+        Assert.All(up, t => Assert.True(t.X < 6, $"a tentacle at {t}"));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void The_ancient_goliath_raises_no_tentacles_behind_a_wall()
+    {
+        var r = new AudioRoom(13, 9, seed: 13121);
+        r.In(() =>
+        {
+            for (int y = 1; y <= 9; y++)
+                Dm.@new<turf_closed_wall>(locate(6, y, 1));
+        });
+        var ancient = r.In(() => Dm.@new<mob_living_basic_mining_goliath_ancient_immortal>(locate(4, 4, 1)));
+        r.In(() =>
+        {
+            ancient.cache_nearby_turfs();
+            var turfs = Dm.each<turf>(ancient.tentacle_target_turfs).Select(t => Dm.num(t.x)).ToList();
+            Assert.NotEmpty(turfs);
+            Assert.All(turfs, x => Assert.True(x < 6));
+        });
+    }
+
+    [Fact]
     public void A_goliath_bites_what_stands_next_to_it()
     {
         var r = new AudioRoom(13, 9, seed: 13105);

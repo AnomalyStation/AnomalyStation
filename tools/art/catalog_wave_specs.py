@@ -853,7 +853,7 @@ SPECS += [
     # powered variant waits. 2.64 m long: drawn at 0.72 to lie inside its tile.
     variants('stasis', 'stasis', 'icons/obj/machines/stasis.dmi',
              {'stasis_v3_normal': {'states': ['stasis']}, 'stasis_v3_maintenance': {'states': ['stasis_maintenance']},
-              'stasis_v3_broken': {'states': ['stasis_broken']}}, 2.78, 2.0),
+              'stasis_v3_broken': {'states': ['stasis_broken']}}, 2.78, 2.0, rest='top'),
     # suit_storage_unit.dm (classic): _open while open, _panel with its panel open, _uvstrong / _uv while it cleans, _locked; else shut. 2.28 m tall,
     # drawn at 0.83 under the 2 m ceiling. It replaces the atlas model (the owner, 2026-10-27).
     variants('suit_storage', 'suit_storage_classic', 'icons/obj/machines/suit_storage.dmi',

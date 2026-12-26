@@ -94,6 +94,30 @@ public class MortuaryMD2Tests
     }
 
     [Fact]
+    public void Closing_the_morgue_slides_in_the_tray_and_a_body_centred_on_it_but_no_stand_in_for_an_item()
+    {
+        var (r, _, bob) = Room(9803);
+        var morgue = Place<obj_structure_bodycontainer_morgue>(r, 4, 4);
+        r.In(() => Waiting.NoSleep(bob.Move(locate(4, 5, 1), NORTH))); // off the tray's tile
+        r.In(() => Waiting.NoSleep(morgue.open()));
+        r.Step(Second);
+        var body = r.Dummy(5, 4);
+        r.In(() => Waiting.NoSleep(body.death()));
+        r.Step(Second);
+        var box = r.In(() => Dm.@new<obj_item_storage_toolbox>(locate(5, 4, 1)));
+        Assert.NotEqual(0f, r.In(() => Dm.num(body.pixel_y))); // tg's lying offset
+
+        r.In(() => Waiting.NoSleep(morgue.close()));
+        Assert.Same(morgue, r.In(() => box.loc));
+        var shown = r.In(() => Dm.each<obj_effect_temp_visual_morgue_content>(locate(5, 4, 1).contents)
+            .Select(v => (Icon: Dm.str(v.icon), X: Dm.num(v.pixel_x), Y: Dm.num(v.pixel_y))).ToList());
+        Assert.Equal(2, shown.Count); // the tray and the body
+        Assert.All(shown, v => Assert.Equal((-32f, 0f), (v.X, v.Y))); // animate() leaves the end values: a tile west, into the morgue
+        Assert.DoesNotContain(shown, v => v.Icon == r.In(() => Dm.str(box.icon)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void A_tagged_body_bag_labels_the_morgue_and_the_crematorium_burns_its_load_at_its_button()
     {
         var (r, feed, bob) = Room(9802);

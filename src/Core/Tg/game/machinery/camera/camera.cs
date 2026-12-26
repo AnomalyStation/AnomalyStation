@@ -542,7 +542,9 @@ public partial class obj_machinery_camera : obj_machinery
                     while (below != null && istransparentturf(below))
                     {
                         below = GET_TURF_BELOW(below) as turf;
-                        Dm.append(ref see, RANGE_TURFS(1, below));
+                        // DEVIATION(DV1758): a see-through floor of the lowest level has nothing below it to add
+                        if (below != null)
+                            Dm.append(ref see, RANGE_TURFS(1, below));
                     }
                 }
                 if (check_higher)
