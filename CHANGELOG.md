@@ -26,6 +26,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Character setup: the customization popup of a quirk opens at its full height.
 - Opening a door or using a machine with an empty hand in combat mode no longer sounds like a missed punch.
 - A slime feeding on you is drawn half see-through in front of you, so you can see it and pull it off.
+- A goliath's tentacles no longer come up behind walls.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 
