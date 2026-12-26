@@ -93,8 +93,13 @@ public partial class MapRenderer
             foreach ((PropInstance instance, AtlasAnimation animation) in record.OverlayFrames)
             {
                 int picture = animation.Ids[animation.Timeline.FrameAt(_clock)];
-                if (instance.Custom.R != picture % 2048 || instance.Custom.G != picture / 2048)
-                    record.Batch.SetPieceCustom(instance, new Color(picture % 2048, picture / 2048, instance.Custom.B, instance.Custom.A));
+                if (instance.Custom.R == picture % 2048 && instance.Custom.G == picture / 2048)
+                    continue;
+                var custom = new Color(picture % 2048, picture / 2048, instance.Custom.B, instance.Custom.A);
+                if (instance.Mesh >= 0)
+                    record.Batch.SetPieceCustom(instance, custom);
+                else
+                    record.Batch.SetQuadCustom(instance, custom); // a display case's item
             }
     }
 
@@ -168,6 +173,48 @@ public partial class MapRenderer
         }
     }
 
+    // The item in a thing whose model shows one (ModelEntry.Showpiece: a display case), or none.
+    private TableRef ShowpieceOf(AppearanceEntry entry)
+        => _models != null && _tables != null && Showpieces.Of(_tables, entry) is { IsNone: false } item
+            && _models.Catalog.Find(_tables.ResolveResource(entry.Icon), _tables.ResolveString(entry.IconState), OverlayStates(entry))?.Showpiece != null
+            ? item : TableRef.None;
+
+    // The pick box of the item in a display case (world metres, where the case was placed): a click on the item is one on the case, as on tg's overlay.
+    private readonly Dictionary<StaticRecord, Aabb> _showpieceBoxes = new();
+
+    /// <summary>
+    /// The item in a display case (displaycase.dm update_overlays): it stands on the model's <see cref="ModelEntry.Showpiece"/> spot as a loose item stands on a table,
+    /// a thick picture turned to the eye, in the middle of the case. tg draws it over the flat case at 0.6 of its size; here the catalog says how big it is.
+    /// </summary>
+    private void AddShowpiece(StaticRecord record, AppearanceEntry entry, ModelEntry model)
+    {
+        if (model.Showpiece is not ShowpieceSpot spot || ShowpieceOf(entry) is not { IsNone: false } item)
+            return;
+        TableRef look = _stripper.FullSize(item);
+        if (!_atlas.TryPictureFacing(_tables, look, ByondDir.South, trim: true, out int id))
+            return; // its icon still loads: the record is built again when it is in (Rebuild)
+        (float width, float middle) = _atlas.QuadWidthOf(id);
+        float height = _atlas.QuadHeightOf(id);
+        if (width <= 0f || height <= 0f)
+            return;
+        float scale = spot.ScaleOf(width * WorldScale.ItemScale, height * WorldScale.ItemScale), size = scale * WorldScale.ItemScale;
+        Vector3 at = record.ModelOrigin + new Basis(Vector3.Up, record.ModelYaw) * new Vector3(spot.At.X, spot.At.Y, spot.At.Z);
+        var instance = new PropInstance
+        {
+            Transform = new Transform3D(TunedBasis(1f, -middle * size), at),
+            Color = new Color(PieceParts.ModeItem / 8f, DepthRank.Of(entry.Layer, record.Entity.Id), 0, scale),
+            Custom = new Color(id % 2048, id / 2048, 0, 1),
+        };
+        record.Instances.Add(instance);
+        record.Batch.Quads.Add(instance);
+        if (_atlas.TryAnimation(_tables, look, ByondDir.South, trim: true, once: false, out AtlasAnimation animation) && animation != null)
+        {
+            record.OverlayFrames.Add((instance, animation));
+            _overlayAnimated.Add(record);
+        }
+        _showpieceBoxes[record] = new Aabb(at - new Vector3(width * size / 2f, 0f, width * size / 2f), new Vector3(width, height, width) * size);
+    }
+
     // What stands in or lies on a carried model (a dragged tray's plant, a rolled bed's sheet) moves with it.
     private void MoveStanding(StaticRecord record, Vector3 by)
     {
@@ -184,6 +231,7 @@ public partial class MapRenderer
     private void ClearStandingOverlays(StaticRecord record)
     {
         _sheetBoxes.Remove(record);
+        _showpieceBoxes.Remove(record);
         if (!_standing.Remove(record, out var nodes))
             return;
         foreach (MeshInstance3D node in nodes)

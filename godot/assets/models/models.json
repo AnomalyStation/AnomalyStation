@@ -16750,7 +16750,10 @@
       "parts": {
         "model": {"file": "station_props/furniture_wave/display_case.glb", "node": "Display_Base"},
         "Broken_Glass": {"file": "station_props/furniture_wave/display_case.glb", "node": "Broken_Glass", "overlays": ["glassbox_broken"]}
-      }
+      },
+      // The item inside: "at" is where it stands (metres, the file's Showpiece node), "scale" its size as a share of its size lying about; one wider than
+      // "width" or higher than "height" (metres, the room under the glass) is drawn smaller, until it fits.
+      "showpiece": {"at": [0.0, 0.83, 0.0], "scale": 0.8, "width": 1.0, "height": 0.78}
     },
     {
       "id": "food_display_case",
@@ -16764,7 +16767,9 @@
       "parts": {
         "model": {"file": "station_props/furniture_wave/food_display_case.glb", "node": "Display_Base"},
         "Broken_Glass": {"file": "station_props/furniture_wave/food_display_case.glb", "node": "Broken_Glass", "states": ["laserbox_broken"]}
-      }
+      },
+      // As the display case's; its glass is lower.
+      "showpiece": {"at": [0.0, 0.31, 0.0], "scale": 0.8, "width": 1.0, "height": 0.7}
     },
     {
       "id": "linen_bin",
