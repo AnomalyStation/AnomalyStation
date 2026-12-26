@@ -14,6 +14,7 @@ uniform sampler2D metrics : filter_nearest, repeat_disable;
 uniform vec2 atlas_size = vec2(2048.0, 2048.0);
 uniform float scissor = 0.5;
 const float MODEL_FLOOR_LIFT = 0.002; // metres: a model's floor-level vertices above the floor's plane, its ceiling-level ones under the ceiling's
+const float LIGHT_OVER_FEET = 0.3; // metres over its feet, or over the floor when they are under it: where a picture turned to the eye takes its light
 #ifdef GLASS_PASS
 #include "res://shaders/self_reflection.gdshaderinc"
 uniform sampler2D glass_depth : hint_depth_texture, filter_nearest;
@@ -183,7 +184,9 @@ void vertex() {
 			MODELVIEW_MATRIX = depth_ordered(MODELVIEW_MATRIX, VIEW_MATRIX, PROJECTION_MATRIX, here, !item, COLOR.g);
 			MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 			NORMAL = vec3(0.0, 0.0, 1.0);
-			v_world = here + vec3(0.0, 0.3, 0.0);
+			// A type tuned to sit low in the ground (WorldLooks) has its feet under its floor, by the instance colour's blue: there it took the light of the
+			// level below, and was black over a dark room.
+			v_world = here + vec3(0.0, LIGHT_OVER_FEET - min(COLOR.b, 0.0), 0.0);
 			// A thick picture: its box goes thickness pixels behind the front face (a pixel is quad.y / rect.w metres at scale s). The ray from the
 			// eye to this vertex, taken into texel space, interpolates to the exact ray of each fragment (the map is affine).
 			float depth = s * anomaly_sprite_thickness * quad.y / max(rect.w, 1.0);
@@ -385,8 +388,9 @@ void fragment() {
 		discard;
 	}
 #endif
-	// the editor's preview: a picture turned to the eye (modes 0, 3, 5) is asked where it stands and a floor decal (4) where it lies, 0.3 m under v_world
-	vec3 previewed_at = v_mode < 0.5 || v_mode > 2.5 && v_mode < 5.5 ? v_world - vec3(0.0, 0.3, 0.0) : v_world;
+	bool turned = v_mode < 0.5 || v_mode > 2.5 && v_mode < 3.5 || v_mode > 4.5 && v_mode < 5.5; // a billboard, an item or a resting billboard: a picture turned to the eye
+	// the editor's preview: a picture turned to the eye is asked where it stands and a floor decal (4) where it lies, under v_world
+	vec3 previewed_at = turned || v_mode > 3.5 && v_mode < 4.5 ? v_world - vec3(0.0, LIGHT_OVER_FEET - min(v_flag, 0.0), 0.0) : v_world;
 	if (anomaly_ghosted(previewed_at, FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 #ifdef ANOMALY_TARGET_FOCUS
 	float edge = 0.0;
@@ -445,14 +449,19 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
-	EMISSION += ALBEDO * anomaly_sky_light(v_world, wn) * v_shade * vol_shade;
+	// The sky is looked for half a tile before a surface, in the cell a solid's face looks at. A picture turned to the eye has the sky of the tile it
+	// stands on, seen from any side (for an eye over the wall beside it, that wall is before it): it asks from half a tile behind its tile's centre.
+	vec3 sky_from = v_world;
+	if (turned) {
+		sky_from.xz = floor(v_world.xz * 0.5) * 2.0 + 1.0 - wn.xz * 0.5 * anomaly_light_tile_metres;
+	}
+	EMISSION += ALBEDO * anomaly_sky_light(sky_from, wn) * v_shade * vol_shade;
 #ifdef GLASS_PASS
 	// a pane draws no shadow (shadows_disabled), so the ceilings cannot keep the sun off it: only the open sky lets it in
 	anomaly_sun_share = anomaly_open_sky(v_world, wn);
 #else
-	anomaly_sun_share = anomaly_sun_share_of((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, v_world, wn, length(VERTEX));
+	anomaly_sun_share = anomaly_sun_share_of((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, sky_from, wn, length(VERTEX));
 #endif
-	// a billboard, an item or a resting billboard (modes 0, 3, 5) is a picture turned to the eye
 #ifdef GLASS_PASS
 	// a sheen that grows toward a grazing view (Schlick's fresnel), in the light of its place, so a pane reads as glass and not as a hole
 	// only on the face turned to the eye: a window block's far and side faces, seen from inside, doubled the sheen and showed the
@@ -529,5 +538,5 @@ void fragment() {
 	}
 #endif
 #endif
-	anomaly_wrap = v_mode < 0.5 || v_mode > 2.5 && v_mode < 3.5 || v_mode > 4.5 && v_mode < 5.5 ? 0.5 : 0.0;
+	anomaly_wrap = turned ? 0.5 : 0.0;
 }
