@@ -713,6 +713,45 @@ public static class ModelMesh
         return float.IsNaN(best) ? best : best + model.Pivot.Y;
     }
 
+    /// <summary>
+    /// The mattress of a bed whose length runs along Z (fitted metres, the model unturned): the faces level with <see cref="TopAtCentre"/>, as wide as they are at
+    /// the tile's centre (a stasis bed's head pad is wider and reaches under its rails); null when no face is over the centre.
+    /// </summary>
+    public static (float MinX, float MinZ, float MaxX, float MaxZ)? MattressOf(ModelMeshData model)
+    {
+        float top = TopAtCentre(model);
+        if (float.IsNaN(top))
+            return null;
+        float minX = float.MaxValue, minZ = float.MaxValue, maxX = float.MinValue, maxZ = float.MinValue;
+        for (int i = 0; i + 2 < model.Indices.Length; i += 3)
+        {
+            Vector3 a = model.Positions[model.Indices[i]] + model.Pivot, b = model.Positions[model.Indices[i + 1]] + model.Pivot, c = model.Positions[model.Indices[i + 2]] + model.Pivot;
+            Vector3 min = Vector3.Min(a, Vector3.Min(b, c)), max = Vector3.Max(a, Vector3.Max(b, c));
+            if (min.Y < top - 0.005f || max.Y > top + 0.005f)
+                continue;
+            (minZ, maxZ) = (MathF.Min(minZ, min.Z), MathF.Max(maxZ, max.Z));
+            if (min.Z <= 0f && max.Z >= 0f)
+                (minX, maxX) = (MathF.Min(minX, min.X), MathF.Max(maxX, max.X));
+        }
+        return maxX > minX && maxZ > minZ ? (minX, minZ, maxX, maxZ) : null;
+    }
+
+    /// <summary>
+    /// Where a bedsheet covering the share <paramref name="from"/> to <paramref name="to"/> of a bed lies: its rectangle in a frame with the bed's foot at -X and
+    /// its head at +X, and that frame's yaw in the model's. A bed with its head at -Z is measured by its mattress (null without one), any other by its face and depth.
+    /// </summary>
+    public static (float X0, float X1, float Z0, float Z1, float Turn)? SheetOnBed(string model, (float Min, float Max) width, float depth,
+        (float MinX, float MinZ, float MaxX, float MaxZ)? mattress, float from, float to)
+    {
+        if (PlayerSpritePose.HeadTurn(model) != 0f)
+            // shortcut: the depth is taken as symmetric about the origin and the head as at +X; measure the mattress when such a bed is not centred
+            return (width.Min + from * (width.Max - width.Min), width.Min + to * (width.Max - width.Min), -depth, depth, 0f);
+        if (mattress is not { } m)
+            return null;
+        float length = m.MaxZ - m.MinZ;
+        return (-m.MaxZ + from * length, -m.MaxZ + to * length, m.MinX, m.MaxX, MathF.PI / 2);
+    }
+
     /// <summary>Where things rest inside a crate (fitted metres, the model unturned): the lowest upward level of its inside (its floor), up to four places along it.</summary>
     public static Vector3[] Floor(ModelMeshData inside)
     {
