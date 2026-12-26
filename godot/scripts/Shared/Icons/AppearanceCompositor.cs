@@ -135,6 +135,25 @@ public sealed partial class AppearanceCompositor
     public int StateDirections(string icon, string state)
         => icon != null && state != null && _library.TryGetIconNow(icon, out IIcon sheet, out _) && sheet.TryGetShown(state, out IIconState shown) ? shown.Dirs : 0;
 
+    /// <summary>
+    /// The clear rows of <paramref name="picture"/> (the composed picture of <paramref name="root"/>, standing) over the root's own state, its overlays
+    /// left out (a speech bubble, a light's mask, a hat); null when the root has no picture of its own (a body made of overlays) or it is loading.
+    /// Measured on the state's first frame facing south, so it stays the same while the body turns or its animation plays.
+    /// </summary>
+    public int? RowsOverRoot(IAppearanceSource tables, TableRef root, ComposedRaster picture)
+    {
+        if (picture?.Image == null || !tables.TryGetAppearance(root, out AppearanceEntry entry) || entry.Icon.IsNone
+            || !_library.TryGetIconNow(tables.ResolveResource(entry.Icon), out IIcon sheet, out _)
+            || !sheet.TryGetShown(tables.ResolveString(entry.IconState) ?? string.Empty, out IIconState state) || !TryRootPlacement(tables, root, out Affine placement))
+            return null;
+        Raster frame = state.Get(0, 0);
+        World.AtlasBuilder.TrimBounds(frame, out _, out int clear, out _, out int height);
+        if (height == 0)
+            return null;
+        double top = placement.Apply(frame.Width / 2.0, frame.Height - clear).Item2; // over the icon square's bottom
+        return Math.Max(0, picture.Image.Height - picture.OriginY - (int)Math.Round(top));
+    }
+
     private void MaxDirs(IAppearanceSource tables, TableRef reference, string parentIcon, int depth, ref int max)
     {
         if (depth > MaxDepth || !tables.TryGetAppearance(reference, out AppearanceEntry entry))

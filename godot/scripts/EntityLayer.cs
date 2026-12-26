@@ -754,7 +754,7 @@ public partial class EntityLayer : Node3D
         // the mouth is just under the eye the first-person camera would have in this body (BodyEyes: by the picture's height, so a
         // monkey, a dwarf or a large creature pours from its own head), lower when it lies
         bool lying = PostureBits.IsLying(h.Entity.State.Posture);
-        float pictureTop = !lying && TryGetPictureTop(host, out float top) ? top : 0f;
+        float pictureTop = !lying && TryGetBodyTop(host, out float top) ? top : 0f;
         int heightCut = _replica != null ? BodyEyes.HeightCut(_replica, h.Entity.State.Appearance) : 0;
         float eye = BodyEyes.For(h.Entity.TypePath, pictureTop, true, heightCut) ?? CameraLayer.StandingEye;
         if (lying)
@@ -831,6 +831,32 @@ public partial class EntityLayer : Node3D
             AtlasBuilder.TrimBounds(e.TopRaster.Image, out _, out e.TopTransparent, out _, out _);
         }
         top = e.Billboard.At.Y + (float)(e.Billboard.Rect.Top - e.TopTransparent * e.Billboard.Rect.PixelSize);
+        return true;
+    }
+
+    /// <summary>
+    /// As <see cref="TryGetPictureTop"/>, of the body alone: what is drawn over it (a speech bubble, a light's mask, sparks) does not count, so the
+    /// eye (<see cref="BodyEyes"/>) keeps its height while they come and go. The whole picture's top where the body cannot be told apart.
+    /// </summary>
+    public bool TryGetBodyTop(long id, out float top)
+    {
+        if (!TryGetPictureTop(id, out top))
+            return false;
+        Entry e = _entries[id];
+        if (!ReferenceEquals(e.BodyTopRaster, e.TopRaster))
+        {
+            e.BodyTopRaster = e.TopRaster;
+            e.BodyTransparent = e.TopTransparent;
+            if (BodyMaskOf(e) is Raster body)
+            {
+                AtlasBuilder.TrimBounds(body, out _, out int clear, out _, out int height);
+                if (height > 0)
+                    e.BodyTransparent = clear;
+            }
+            else if (Textures != null && _tables != null)
+                e.BodyTransparent = Textures.Compositor.RowsOverRoot(_tables, e.Entity.State.Appearance, e.TopRaster) ?? e.TopTransparent;
+        }
+        top += (float)((e.TopTransparent - e.BodyTransparent) * e.Billboard.Rect.PixelSize);
         return true;
     }
 
@@ -3325,6 +3351,8 @@ public partial class EntityLayer : Node3D
         public int NameTransparentTop;
         public ComposedRaster TopRaster; // D346: the picture TryGetPictureTop last measured, and its transparent rows on top
         public int TopTransparent;
+        public ComposedRaster BodyTopRaster; // the picture TryGetBodyTop last measured, and its rows clear of the body on top
+        public int BodyTransparent;
         public EntityPose Pose;
         public bool HasPose;
         public bool HasLast;
