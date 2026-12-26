@@ -22,6 +22,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A camera above a glass floor on the lowest level shows its picture and no longer freezes the AI's view around it.
 - In zero gravity you can steer into a doorway you face: the wall beside the door counts as a handhold on the diagonal.
 - Your own body no longer blocks your flashlight when you look down.
+- Silicons: a photo picked from your camera in the messenger is shown, and is sent with the message.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 
