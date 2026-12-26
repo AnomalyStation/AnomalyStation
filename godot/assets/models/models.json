@@ -17911,6 +17911,7 @@
       "icons": ["icons/obj/machines/stasis.dmi"],
       "states": ["stasis", "stasis_broken", "stasis_maintenance"],
       "rule": "single",
+      "rest": "top",
       "texture": "model",
       "flatColors": true,
       "source": {"width": 2.78, "height": 2.78},
