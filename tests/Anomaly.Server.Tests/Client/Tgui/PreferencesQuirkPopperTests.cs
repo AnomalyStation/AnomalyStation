@@ -38,6 +38,7 @@ public class PreferencesQuirkPopperTests
         Assert.True(popper.Open);
         Assert.True(popper.Children.Single().Selected);
         Assert.Contains(popper.Content().Walk(), n => n.Kind == UiKind.LabeledItem && n.Key == "chipped");
+        Assert.DoesNotContain(popper.Content().Walk(), n => n.Scrollable); // the popup is as tall as its content, and a scrolled box has no height of its own
     }
 
     [Fact]

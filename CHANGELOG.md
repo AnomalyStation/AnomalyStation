@@ -23,6 +23,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - In zero gravity you can steer into a doorway you face: the wall beside the door counts as a handhold on the diagonal.
 - Your own body no longer blocks your flashlight when you look down.
 - Silicons: a photo picked from your camera in the messenger is shown, and is sent with the message.
+- Character setup: the customization popup of a quirk opens at its full height.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 
