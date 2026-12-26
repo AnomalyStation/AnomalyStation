@@ -69,7 +69,7 @@ public readonly record struct SpriteRect(double Left, double Right, double Botto
 
     public bool IsCentredBigIcon(int pixelX, int pixelY)
     {
-        double widthPx = Math.Round(Width / PixelSize), heightPx = Math.Round((Top - Bottom) / PixelSize);
+        double widthPx = Math.Round(Width / PixelSize), heightPx = Math.Round((Top - Bottom) / PixelHeight);
         if (widthPx <= 32 && heightPx <= 32)
             return false;
         // within CentreTolerancePx: tg's Nar'Sie (504 x 532) is at -236, -256, six pixels off the exact -250
@@ -86,6 +86,15 @@ public readonly record struct SpriteRect(double Left, double Right, double Botto
         double widthPx = Math.Round(Width / PixelSize);
         return widthPx > 32 && pixelX == -(widthPx - 32) / 2;
     }
+
+    /// <summary>The share of its height taken off (<see cref="AtHeight"/>).</summary>
+    public double Shortened { get; init; }
+
+    /// <summary>The height of one of the picture's pixels in metres: <see cref="PixelSize"/>, less when the picture is drawn shorter.</summary>
+    public double PixelHeight => PixelSize * (1 - Shortened);
+
+    /// <summary>The same rectangle drawn at <paramref name="k"/> of its height about its origin (the feet), as wide as before.</summary>
+    public SpriteRect AtHeight(double k) => k == 1 ? this : this with { Bottom = Bottom * k, Top = Top * k, Shortened = 1 - k };
 
     /// <summary>The same rectangle <paramref name="k"/> times as big about its origin (the feet of a standing picture, the tile's centre of a flat one).</summary>
     public SpriteRect Times(double k) => k == 1 ? this : new SpriteRect(Left * k, Right * k, Bottom * k, Top * k, PixelSize * k);
@@ -251,7 +260,7 @@ public static class BillboardMath
         if (image == null)
             return true;
         int col = (int)Math.Floor((u - rect.Left) / rect.PixelSize);
-        int fromBottom = (int)Math.Floor((v - rect.Bottom) / rect.PixelSize);
+        int fromBottom = (int)Math.Floor((v - rect.Bottom) / rect.PixelHeight);
         if (col < 0 || col >= image.Width || fromBottom < 0 || fromBottom >= image.Height)
             return false;
         int row = image.Height - 1 - fromBottom;

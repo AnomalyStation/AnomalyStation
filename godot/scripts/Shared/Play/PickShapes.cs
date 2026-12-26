@@ -407,7 +407,7 @@ public sealed class PickShape
             double inside = side ? at + 1e-7 : at;
             double x = u + du * inside, y = v + dv * inside;
             int col = (int)Math.Floor((x - Rect.Left) / Rect.PixelSize);
-            int row = Image.Height - 1 - (int)Math.Floor((y - Rect.Bottom) / Rect.PixelSize);
+            int row = Image.Height - 1 - (int)Math.Floor((y - Rect.Bottom) / Rect.PixelHeight);
             int source = AlphaAt(row, col);
             if (side && (source < BillboardMath.SpriteEdgeAlpha || AlphaAt(row + edgeY, col + edgeX) >= BillboardMath.SpriteEdgeAlpha))
                 return;
@@ -428,7 +428,7 @@ public sealed class PickShape
                     Check((Rect.Left + col * Rect.PixelSize - u) / du, edgeX: -Math.Sign(du));
             if (Math.Abs(dv) > 1e-9)
                 for (int row = 0; row <= Image.Height; row++)
-                    Check((Rect.Bottom + row * Rect.PixelSize - v) / dv, edgeY: Math.Sign(dv));
+                    Check((Rect.Bottom + row * Rect.PixelHeight - v) / dv, edgeY: Math.Sign(dv));
         }
         if (double.IsPositiveInfinity(best))
             return false;
@@ -452,12 +452,12 @@ public sealed class PickShape
         pictureX = pictureY = 0;
         if (u < Rect.Left || u >= Rect.Right || v < Rect.Bottom || v >= Rect.Top)
             return false;
-        double pixel = Rect.PixelSize;
+        double pixel = Rect.PixelSize, pixelHeight = Rect.PixelHeight;
         Raster test = HitMask ?? Image;
         if (test != null)
         {
             int col = (int)Math.Floor((u - Rect.Left) / pixel);
-            int fromBottom = (int)Math.Floor((v - Rect.Bottom) / pixel);
+            int fromBottom = (int)Math.Floor((v - Rect.Bottom) / pixelHeight);
             if (col < 0 || col >= test.Width || fromBottom < 0 || fromBottom >= test.Height)
                 return false;
             int row = test.Height - 1 - fromBottom;
@@ -474,9 +474,9 @@ public sealed class PickShape
             u += (found - col) * pixel;
         }
         // The icon square's lower left corner is OriginX, OriginY pixels in from the rectangle's.
-        double squareLeft = Rect.Left + OriginX * pixel, squareBottom = Rect.Bottom + OriginY * pixel;
+        double squareLeft = Rect.Left + OriginX * pixel, squareBottom = Rect.Bottom + OriginY * pixelHeight;
         pictureX = (int)Math.Floor((u - squareLeft) / pixel) + 1;
-        pictureY = (int)Math.Floor((v - squareBottom) / pixel) + 1;
+        pictureY = (int)Math.Floor((v - squareBottom) / pixelHeight) + 1;
         return true;
     }
 

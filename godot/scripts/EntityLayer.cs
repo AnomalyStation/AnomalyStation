@@ -565,6 +565,7 @@ public partial class EntityLayer : Node3D
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
             e.LiesOnTop = false;
+            e.StandsAt = 0f;
             e.Support = default;
             var restCell = e.Entity.IsMob() && e.Mount == null && PostureBits.IsLying(pose.Posture)
                 ? PlayerSpritePose.SupportCell(e.Entity.TypePath, e.Entity.State, pose, e.Entity.FlightAt(renderTick))
@@ -601,7 +602,10 @@ public partial class EntityLayer : Node3D
             else if (StandOn != null && e.Entity.IsMob() && (e.Mount != null || !PostureBits.IsLying(pose.Posture)) && !PostureBits.IsIncorporeal(pose.Posture)
                 && (e.Entity.Id != ownId || OwnCanStandOn?.Invoke() != false)
                 && StandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float standHeight))
+            {
                 position += new Vector3(0f, standHeight, 0f);
+                e.StandsAt = standHeight;
+            }
             // the owner (2026-10-26): the arrow stands over the thing pointed at where the 3D view draws it (on a table, a mob's head)
             if (e.PointSpot is Vector3 pointSpot)
             {
@@ -759,6 +763,7 @@ public partial class EntityLayer : Node3D
         float eye = BodyEyes.For(h.Entity.TypePath, pictureTop, true, heightCut) ?? CameraLayer.StandingEye;
         if (lying)
             eye = BodyEyes.Lying(eye);
+        eye *= h.Billboard?.HeightShare ?? 1f;
         Vector3 mouth = h.Node.GlobalPosition + Vector3.Up * (eye * MouthShare) + forward * Math.Min(0.18f, eye * 0.15f);
         bool ownView = false;
         if (own && _hideOwn && GetViewport()?.GetCamera3D() is Camera3D camera)
@@ -820,27 +825,34 @@ public partial class EntityLayer : Node3D
     /// D346: the height of the visible top of an entity's picture over its node (its floor), metres, as the name tag measures it (the
     /// picture's transparent rows above it left out); false without a drawn picture. The own body's is there too (its shadow-only picture).
     /// </summary>
-    public bool TryGetPictureTop(long id, out float top)
+    /// <param name="natural">The top at the picture's own height, not as shortened under a ceiling (<see cref="Billboard.HeightShare"/>).</param>
+    public bool TryGetPictureTop(long id, out float top, bool natural = false)
     {
         top = 0f;
         if (!_entries.TryGetValue(id, out Entry e) || e.Billboard?.Raster == null)
             return false;
+        top = e.Billboard.At.Y / (natural ? e.Billboard.HeightShare : 1f) + PictureTop(e, natural);
+        return true;
+    }
+
+    // The visible top of the entity's picture over its own origin, metres.
+    private static float PictureTop(Entry e, bool natural)
+    {
         if (!ReferenceEquals(e.TopRaster, e.Billboard.Raster))
         {
             e.TopRaster = e.Billboard.Raster;
             AtlasBuilder.TrimBounds(e.TopRaster.Image, out _, out e.TopTransparent, out _, out _);
         }
-        top = e.Billboard.At.Y + (float)(e.Billboard.Rect.Top - e.TopTransparent * e.Billboard.Rect.PixelSize);
-        return true;
+        return (float)(e.Billboard.Rect.Top - e.TopTransparent * e.Billboard.Rect.PixelHeight) / (natural ? e.Billboard.HeightShare : 1f);
     }
 
     /// <summary>
     /// As <see cref="TryGetPictureTop"/>, of the body alone: what is drawn over it (a speech bubble, a light's mask, sparks) does not count, so the
-    /// eye (<see cref="BodyEyes"/>) keeps its height while they come and go. The whole picture's top where the body cannot be told apart.
+    /// eye (<see cref="BodyEyes"/>) keeps its height while they come and go. At the picture's own height, not as shortened under a ceiling. The whole picture's top where the body cannot be told apart.
     /// </summary>
     public bool TryGetBodyTop(long id, out float top)
     {
-        if (!TryGetPictureTop(id, out top))
+        if (!TryGetPictureTop(id, out top, natural: true))
             return false;
         Entry e = _entries[id];
         if (!ReferenceEquals(e.BodyTopRaster, e.TopRaster))
@@ -1372,8 +1384,7 @@ public partial class EntityLayer : Node3D
             if (latched)
             {
                 // DV1442: before the own eye, which stands where the picture would
-                AtlasBuilder.TrimBounds(raster.Image, out _, out int clear, out _, out _);
-                float height = (float)(e.Billboard.Rect.Top - clear * e.Billboard.Rect.PixelSize);
+                float height = PictureTop(e, natural: true);
                 ground = new Vector3((float)(_nearX + _nearAheadX * LookDown.LatchedAheadMetres) - position.X, LookDown.LatchedLift(NearView.EyeMetres, height),
                     (float)(_nearZ + _nearAheadZ * LookDown.LatchedAheadMetres) - position.Z);
             }
@@ -1392,14 +1403,23 @@ public partial class EntityLayer : Node3D
             float hover = 0f;
             if (!lying && !PostureBits.IsBuckled(pose.Posture))
             {
-                AtlasBuilder.TrimBounds(raster.Image, out _, out int clear, out _, out _);
-                hover = FlyerHeights.Of(e.Entity.TypePath, _tables.ResolveString(root.IconState), (float)(e.Billboard.Rect.Top - clear * e.Billboard.Rect.PixelSize));
+                hover = FlyerHeights.Of(e.Entity.TypePath, _tables.ResolveString(root.IconState), PictureTop(e, natural: true));
             }
             e.Hover = e.HoverAt > 0 && !lying ? Mathf.MoveToward(e.Hover, hover, (float)(now - e.HoverAt) * FlyerHeights.ClimbSpeed) : hover;
             e.HoverAt = now;
             ground.Y += e.Hover;
         }
         e.Billboard.ShiftAcross(across);
+        if (e.Entity.IsMob())
+        {
+            // on a table under a ceiling the body is drawn from the table's top to the ceiling, whatever its height
+            float fit = e.StandsAt > 0f
+                ? BodyEyes.CeilingFit(ground.Y + PictureTop(e, natural: true), e.StandsAt, BodyEyes.Covered(_replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z)) : 1f;
+            e.Billboard.HeightShare = fit;
+            ground.Y *= fit;
+            e.RiderLift *= fit;
+            e.SeatLift *= fit;
+        }
         if (prone)
         {
             e.DrawnProne = true;
@@ -1828,6 +1848,8 @@ public partial class EntityLayer : Node3D
                 e.NodePosition = new Vector3(spot.Origin.X, spot.Origin.Y, spot.Origin.Z);
                 e.Node.Rotation = Vector3.Zero;
                 bool pic = UpdateVisual(e, new RenderPose(at.X, at.Y, at.Z, at.Dir, 0, 0), e.NodePosition, now, false, 0, 0);
+                if (e.Billboard != null)
+                    e.Billboard.HeightShare = hostEntry.Billboard?.HeightShare ?? 1f; // shortened with its mob
                 bool drawn = pic && (InSight == null || InSight(at.X, at.Y, at.Z));
                 if (drawn && e.Billboard?.Raster != null && _tables.TryGetAppearance(v.State.Appearance, out AppearanceEntry look))
                 {
@@ -3210,7 +3232,7 @@ public partial class EntityLayer : Node3D
                 e.NameRaster = e.Billboard.Raster;
                 AtlasBuilder.TrimBounds(e.NameRaster.Image, out _, out e.NameTransparentTop, out _, out _);
             }
-            float spriteTop = e.Billboard.At.Y + (float)(e.Billboard.Rect.Top - e.NameTransparentTop * e.Billboard.Rect.PixelSize);
+            float spriteTop = e.Billboard.At.Y + (float)(e.Billboard.Rect.Top - e.NameTransparentTop * e.Billboard.Rect.PixelHeight);
             float ceiling = TileSpace.WorldY(e.Entity.State.Z) + WorldScale.WallHeight - e.NodePosition.Y;
             up = NameTagPlacement.Height(spriteTop, ceiling);
         }
@@ -3272,6 +3294,7 @@ public partial class EntityLayer : Node3D
 
     private sealed class Entry
     {
+        public float StandsAt; // how far over the floor it stands on a structure (StandOn), metres; 0 on the floor
         public float MobScale; // the scale its mob picture was last drawn at (MobScaleOf), 0 before the first
         public float DrawnMobScale => MobScale > 0f ? MobScale : Entity.MobDrawScale();
         public float Stoop; // DV1713: how far the queen has stooped under a low roof, 0 to 1
