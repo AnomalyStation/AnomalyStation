@@ -197,6 +197,9 @@ public sealed class WalkFix2ItemTests : WalkFixBase
         bool Wall(int x, int y, int z) => y == 7;
         Assert.True(ChunkPlanner.TryPlace(Thing(1, "/obj/item/radio/intercom/directional/north", 6, 6, 0, 27), Wall, out Placed intercom));
         Assert.Equal(PlacedKind.WallDecal, intercom.Kind);
+        // so is an escape pod's safe of space suits
+        Assert.True(ChunkPlanner.TryPlace(Thing(1, "/obj/item/storage/pod/directional/north", 6, 6, 0, 32), Wall, out Placed safe));
+        Assert.Equal((PlacedKind.WallDecal, (byte)1), (safe.Kind, safe.Face));
     }
 
     [Fact]
