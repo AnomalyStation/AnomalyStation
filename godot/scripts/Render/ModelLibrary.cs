@@ -27,6 +27,7 @@ public sealed class ModelLibrary
     private readonly Dictionary<string, float> _backs = new(StringComparer.Ordinal);
     private readonly Dictionary<string, float> _tops = new(StringComparer.Ordinal);
     private readonly Dictionary<string, float> _lieTops = new(StringComparer.Ordinal); // DV127: the top over the tile's centre
+    private readonly Dictionary<string, (float MinX, float MinZ, float MaxX, float MaxZ)> _mattresses = new(StringComparer.Ordinal); // MattressOf
     private readonly Dictionary<string, float> _fronts = new(StringComparer.Ordinal); // gaps W1: the frontmost z of its meshes (FrontOf)
     private readonly Dictionary<string, (float MinX, float MinY, float MaxX, float MaxY)> _faces = new(StringComparer.Ordinal); // gaps W1: FaceOf
     private readonly Dictionary<string, int> _pictures = new(StringComparer.Ordinal);
@@ -294,6 +295,7 @@ public sealed class ModelLibrary
         _backs.Remove(id);
         _tops.Remove(id);
         _lieTops.Remove(id);
+        _mattresses.Remove(id);
         _fronts.Remove(id);
         _faces.Remove(id);
         _attach.Remove(id);
@@ -486,11 +488,17 @@ public sealed class ModelLibrary
     /// <summary>DV127: the height a body lies at on the model: its top over the tile's centre (a bed's mattress, not its headrest), else <see cref="TopOf"/>.</summary>
     public float LieTopOf(ModelEntry entry) => _lieTops.TryGetValue(entry.Id, out float top) ? top : TopOf(entry);
 
+    /// <summary>The mattress a bedsheet lies on (<see cref="ModelMesh.MattressOf"/>, of the piece <see cref="LieTopOf"/> is measured on); null before one is built.</summary>
+    public (float MinX, float MinZ, float MaxX, float MaxZ)? MattressOf(ModelEntry entry) => _mattresses.TryGetValue(entry.Id, out var mattress) ? mattress : null;
+
     private void NoteLieTop(string id, ModelMeshData data)
     {
         float top = ModelMesh.TopAtCentre(data);
-        if (!float.IsNaN(top))
-            _lieTops[id] = Math.Max(top, _lieTops.TryGetValue(id, out float seen) ? seen : float.MinValue);
+        if (float.IsNaN(top) || (_lieTops.TryGetValue(id, out float seen) && seen >= top))
+            return;
+        _lieTops[id] = top;
+        if (ModelMesh.MattressOf(data) is { } mattress)
+            _mattresses[id] = mattress;
     }
 
     /// <summary>How far a model's body reaches behind its origin (fitted metres, unturned: toward -Z), once its body is built; 0 before.</summary>
