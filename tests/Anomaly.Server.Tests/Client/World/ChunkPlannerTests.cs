@@ -234,6 +234,14 @@ public sealed class ChunkPlannerTests
         Assert.True(StaticPropRule.HasMoved((5, 5, 1), 5, 5, 2));
     }
 
+    [Theory]
+    [InlineData(true, false, false, true)] // an item drawn as its picture
+    [InlineData(true, true, true, true)] // a table: its model is chosen after its picture is read
+    [InlineData(true, true, false, false)] // a chair: its new model at once
+    [InlineData(false, true, true, false)] // nothing on screen to keep
+    public void AThingThatNeedsItsPictureKeepsItsOldLookWhileTheNewOneLoads(bool drawn, bool byModel, bool piece, bool expected)
+        => Assert.Equal(expected, StaticPropRule.KeepsOldLook(drawn, byModel, piece));
+
     [Fact]
     public void ADoorStandsAcrossTheCorridorBetweenItsWalls()
     {

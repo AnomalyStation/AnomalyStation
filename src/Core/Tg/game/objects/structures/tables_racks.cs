@@ -48,13 +48,7 @@ public partial class obj_structure_table : obj_structure
         Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), Initialize__loc_connections));
         register_context();
 
-        if (Dm.truthy(can_flip))
-        {
-            Waiting.NoSleep(AddElement(
-                typeof(datum_element_contextual_screentip_bare_hands),
-                Dm.named("rmb_text", "Flip")));
-        }
-
+        // DEVIATION(DV503): no bare-hand "Flip" screentip; RadialExtras supplies Flip and Flip upright for the context menu.
         ADD_TRAIT(this, TRAIT_COMBAT_MODE_SKIP_INTERACTION, INNATE_TRAIT);
 
         if (Dm.truthy(can_flip) && Dm.truthy(is_flipped))

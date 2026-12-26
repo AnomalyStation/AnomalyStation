@@ -178,6 +178,14 @@ public sealed partial class AppearanceCompositor
     public bool TryCompose(IAppearanceSource tables, TableRef root, byte dir, double seconds, out ComposedRaster composed, bool rootOffset = false, bool rootOpaque = false)
         => TryCompose(tables, root, dir, seconds, out composed, rootOffset, rootOpaque, null);
 
+    /// <summary>Whether <paramref name="look"/> cannot be drawn whole yet because an icon sheet of it is still being read (<see cref="IconLibrary.Background"/>); starts the read.</summary>
+    public bool IsLoading(IAppearanceSource tables, TableRef look)
+    {
+        int misses = _library.PendingMisses;
+        TryCompose(tables, look, ByondDir.South, 0, out _);
+        return _library.PendingMisses != misses;
+    }
+
     /// <summary>
     /// Version 26 (D156): as <see cref="TryCompose(IAppearanceSource, TableRef, byte, double, out ComposedRaster, bool, bool)"/> with the
     /// filters of the entries in <paramref name="filterLooks"/> drawn as it gives them (a filter animation's values now,
