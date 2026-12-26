@@ -3055,7 +3055,7 @@ speed, where the client draws them).
 **MapGrid** ends with the levels linked to the level below them (tg's `ZTRAIT_DOWN`): `[varuint: count][varuint: z]*`, ascending, each
 from 2 to the map's levels (a level out of order, the lowest level or one past the map is refused). A level and the one under it are one
 multi-z stack (`ReplicaWorld.IsLinkedBelow`, `SameStack`). The client draws every level of its own stack, each at its height, and lights
-it from textures that hold every level of the stack, a block of rows each (`anomaly_light_grid_levels`); open space draws nothing, and a
+it from textures that hold every level of the stack, a layer each (`anomaly_light_grid_levels`); open space draws nothing, and a
 cell under a floor or wall of the level above gets that turf's underside as its ceiling. The server's interest holds the chunks round
 the eye on every level of the eye's stack.
 

@@ -27,9 +27,13 @@ public static class DoorCellLight
     public static byte Code(bool opaque, byte doorFace)
         => !opaque || doorFace == 0 ? None : doorFace == ByondDirConst.North ? SnapY : SnapX;
 
+    /// <summary>The cell's <see cref="Code"/> as the texture holds it: times 127, so the shader's <c>round(r * 2)</c> is the code. It depends on the cell and its four neighbours (<see cref="Face"/>).</summary>
+    public static byte Texel(ILightCells cells, int x, int y, int z, Func<int, int, int, byte> doorFace)
+        => cells.IsOpaque(x, y, z) ? (byte)(Code(true, Face(cells, x, y, z, doorFace)) * 127) : (byte)0;
+
     /// <summary>
     /// Fills <paramref name="texels"/> (one byte per tile, (maxX + 1) x (maxY + 1), texel (x, y) = tile (x, y), row by row) for level <paramref name="z"/>:
-    /// the code times 127, so the shader's <c>round(r * 2)</c> is the code.
+    /// the cell's <see cref="Texel"/>.
     /// </summary>
     public static void Fill(byte[] texels, ILightCells cells, int z, Func<int, int, int, byte> doorFace)
     {
@@ -38,7 +42,7 @@ public static class DoorCellLight
         for (int y = 1; y <= cells.MaxY; y++)
             for (int x = 1; x <= cells.MaxX; x++)
                 if (cells.IsOpaque(x, y, z))
-                    texels[y * w + x] = (byte)(Code(true, Face(cells, x, y, z, doorFace)) * 127);
+                    texels[y * w + x] = Texel(cells, x, y, z, doorFace);
     }
 
     /// <summary>

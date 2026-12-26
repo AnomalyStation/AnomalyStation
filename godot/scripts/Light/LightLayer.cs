@@ -147,18 +147,14 @@ public partial class LightLayer : Node3D
     private int _levels;
     private readonly Dictionary<int, Level> _byZ = new();
     private readonly Dictionary<long, (int X, int Y, int Z, LightState S, bool CornerOnly)> _lit = new();
-    private Level _active;
-    // D325: the camera's multi-z stack (its lowest and highest level): the textures hold every level of it, a block of rows each
-    private int _stackLow, _stackHigh;
-    private byte[] _stackTexels, _cellStackTexels, _exteriorStackTexels;
-    private byte[] _tallMask; // TallRoomLight: the stack's cells whose open space continues the room below
-    private bool _tallMaskStale = true;
-    private ImageTexture _texture;
-    private int _textureWidth, _textureHeight;
+    private readonly StackInView _stack = new(); // D325: the camera's multi-z stack: the textures hold every level of it, a layer each
+    private readonly SentUniforms _sent = new();
+    private StackLight _stackLight; // the stack's grids as drawn, a tall room's light shared by its levels
+    private DoorCellMap _doorCells; // the shut doors' cells of each level
+    private readonly LevelLayers _gridLayers = new(Image.Format.Rgbah), _cellLayers = new(Image.Format.R8), _exteriorLayers = new(Image.Format.R8);
+    private bool _gridDark; // the grid's layers hold no light (UploadTexture)
     private bool _globalsDirty = true;
     private bool _failed;
-    private ImageTexture _cellTexture; // DoorCellLight's codes of the active level (anomaly_light_cells)
-    private byte[] _cellTexels;
     private bool _cellsDirty = true;
     private readonly Dictionary<(int X, int Y), MultiMeshInstance3D> _doorBlocks = new(); // the shut doors' cells as the lamps' shadows see them, by chunk, each sharing its instances with the flashlights' (PlaceDoorBlocks)
 
@@ -197,13 +193,10 @@ public partial class LightLayer : Node3D
     private float _sunCheckIn, _sunFade;
     private bool _sunWanted = true;
     private const float SunCheckEvery = 0.5f, SunFadeSeconds = 0.5f;
-    private byte[] _zeroTexels;
-    private ImageTexture _exteriorTexture;
-    private byte[] _exteriorTexels;
     // each level's sky mask (SkyLight), kept while nothing on the stack changes: it does not depend on the level one stands on
     private readonly Dictionary<int, byte[]> _skyByZ = new();
     private bool _exteriorDirty = true, _exteriorFull = true;
-    private int _exteriorLevel;
+    private readonly HashSet<int> _exteriorChanged = new(); // the levels whose mask changed since the last upload
     private float _skyGain = 0.2f; // the owner (2026-10-29): 0.2 (was 1)
 
     /// <summary>The drawn poses of the entities (the session's), so another holder's beam follows its drawn body; null: the replica's tiles.</summary>
@@ -244,7 +237,7 @@ public partial class LightLayer : Node3D
                 return;
             _fullbright = value;
             // the uniforms are pushed only when the grid changes: a switch would wait for the next light change
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Ambient, value ? Vector3.One : Ambient);
+            Send(LightGridUniforms.Ambient, value ? Vector3.One : Ambient);
         }
     }
 
@@ -391,6 +384,7 @@ public partial class LightLayer : Node3D
             MapGrid map = feed.Map;
             _levels = map.Levels;
             _cells = new ReplicaLightCells(_replica, map.Width, map.Height);
+            _doorCells = NewDoorCells();
             _replica.LightChanged += OnLightChanged;
             _replica.StarlightChanged += OnStarlightChanged;
             _replica.CellsChanged += OnCellsChanged;
@@ -422,6 +416,7 @@ public partial class LightLayer : Node3D
     {
         Detach();
         _cells = cells;
+        _doorCells = NewDoorCells();
         _levels = levels;
         _camera = camera;
         _failed = false;
@@ -449,11 +444,16 @@ public partial class LightLayer : Node3D
     {
         if (_byZ.TryGetValue(z, out Level level))
             level.Grid.CellOpacityChanged(x, y);
-        _cellsDirty = true;
+        _doorCells?.Touch(x, y, z);
         _exteriorDirty = _exteriorFull = true;
-        _tallMaskStale = true;
+        _stackLight?.OpeningsReplaced();
         _skyByZ.Clear();
     }
+
+    /// <summary>What <see cref="DoorFaceAt"/> says of a cell may have changed: a door came, went or turned there.</summary>
+    public void DoorFaceChanged(int x, int y, int z) => _doorCells?.Touch(x, y, z);
+
+    private DoorCellMap NewDoorCells() => new(_cells, (x, y, z) => DoorFaceAt?.Invoke(x, y, z) ?? 0);
 
     /// <summary>The preset's lamps (D288): how far they are drawn, how many cast shadows (the grid's D114 lights take the same budget), their shadow mode and the sun's shadow.</summary>
     public void SetPreset(RenderPreset preset)
@@ -522,43 +522,43 @@ public partial class LightLayer : Node3D
 
         int z = ViewLevel > 0 ? ViewLevel : 1 + (int)MathF.Floor(_camera.GlobalPosition.Y / TileSpace.LevelHeight);
         z = Math.Clamp(z, 1, Math.Max(1, _levels));
-        Level level = LevelFor(z);
         (int low, int high) = StackOf(z);
-        if (!ReferenceEquals(level, _active) || low != _stackLow || high != _stackHigh)
+        // another level of the same stack (stairs, a ladder) changes nothing here: every level's grid, door cells and sky mask are current (each
+        // stack level is flushed every frame) and in the textures already
+        if (_stack.Enter(z, low, high))
         {
-            bool newStack = low != _stackLow || high != _stackHigh;
-            _active = level;
-            (_stackLow, _stackHigh) = (low, high);
+            using var probe = Anomaly.Client.Dev.FrameProbe.Scope("light/stack");
             _globalsDirty = true;
             _cellsDirty = true;
-            _exteriorDirty = true;
-            _exteriorLevel = z;
-            // another level of the same stack (stairs, a ladder): every level's grid and sky mask is already current (each stack level is
-            // flushed every frame), only the uploads follow the new level; a new stack's levels are written whole
-            if (newStack)
-            {
-                _exteriorFull = true;
-                _tallMaskStale = true;
-                for (int s = low; s <= high; s++)
-                    LevelFor(s).Grid.MarkAllDirty();     // a full texture upload
-            }
+            _exteriorDirty = _exteriorFull = true;
+            _stackLight = new StackLight(_cells, low, _stack.Count); // every layer is uploaded
+            for (int s = low; s <= high; s++)
+                LevelFor(s).Grid.MarkAllDirty();
         }
 
-        if (_cellsDirty)
+        IReadOnlyList<(int X, int Y, int Z)> doors = _doorCells.Update();
+        if (doors.Count > 0 || _cellsDirty || z != _doorBlockLevel) // (the door blocks stand on the camera's level alone)
+            using (Anomaly.Client.Dev.FrameProbe.Scope("light/blocks"))
+                PlaceDoorBlocks(z);
+        if (doors.Count > 0 || _cellsDirty)
             using (Anomaly.Client.Dev.FrameProbe.Scope("light/cells"))
-                UploadCells(level, z);
+                UploadCells(doors);
         if (_exteriorDirty)
             using (Anomaly.Client.Dev.FrameProbe.Scope("light/exterior"))
-                UploadExterior(z);
+                UploadExterior();
 
         // D288: while the Godot lights draw the sources the grid is their bounce (FillShare of it), or nothing at a share of 0
         bool changed = false;
         using (Anomaly.Client.Dev.FrameProbe.Scope("light/flush"))
             for (int s = low; s <= high; s++)
-                changed |= LevelFor(s).Grid.Flush(out _, out _, out _, out _);
+                if (LevelFor(s).Grid.Flush(out _, out _, out _, out _))
+                {
+                    _stackLight.GridChanged(s);
+                    changed = true;
+                }
         if (_globalsDirty || (changed && (!_dynamic || _fillShare > 0f)))
             using (Anomaly.Client.Dev.FrameProbe.Scope("light/texture"))
-                UploadTexture(level, z);
+                UploadTexture();
 
         _moveIn -= delta;
         if (_moveIn <= 0)
@@ -628,30 +628,35 @@ public partial class LightLayer : Node3D
         return (low, high);
     }
 
-    // D325: the texels of every level of the stack, one block of rows each, lowest first (the level's own array when the stack is one level)
-    private byte[] Stacked(ref byte[] into, byte[] one, Func<int, byte[]> levelTexels)
+    // One of the light's textures (the grid, the door cells, the open sky): a layer for each level of the stack, each uploaded on its own. It is made
+    // anew only for another size, so what reads it stays bound to it (SentUniforms).
+    private sealed class LevelLayers(Image.Format format)
     {
-        int n = _stackHigh - _stackLow + 1;
-        if (n <= 1)
-            return one;
-        if (into == null || into.Length != one.Length * n)
-            into = new byte[one.Length * n];
-        for (int s = _stackLow; s <= _stackHigh; s++)
-            Array.Copy(levelTexels(s), 0, into, (s - _stackLow) * one.Length, one.Length);
-        return into;
+        private int _width, _height, _levels;
+
+        public Texture2DArray Texture { get; private set; }
+
+        // Uploads the layers named in changed, all of them into a new texture; texels: a layer's.
+        public void Upload(int width, int height, int levels, IEnumerable<int> changed, Func<int, byte[]> texels)
+        {
+            if (Texture != null && (width, height, levels) == (_width, _height, _levels))
+            {
+                foreach (int layer in changed)
+                    Texture.UpdateLayer(Picture(layer), layer);
+                return;
+            }
+            (_width, _height, _levels) = (width, height, levels);
+            var pictures = new Godot.Collections.Array<Image>();
+            for (int layer = 0; layer < levels; layer++)
+                pictures.Add(Picture(layer));
+            Texture = new Texture2DArray();
+            Texture.CreateFromImages(pictures);
+
+            Image Picture(int layer) => Image.CreateFromData(width, height, false, format, texels(layer));
+        }
     }
 
-    private int StackCount => Math.Max(1, _stackHigh - _stackLow + 1);
-
-    // One cell of the tall rooms' mask, kept current while the mask is (a stale one is filled whole at the next upload).
-    private void TallMaskCell(int x, int y, int z)
-    {
-        if (_tallMaskStale || _tallMask == null || z <= _stackLow || z > _stackHigh)
-            return;
-        _tallMask[((z - _stackLow) * (_cells.MaxY + 1) + y) * (_cells.MaxX + 1) + x] = _cells.OpensBelow(x, y, z) ? (byte)1 : (byte)0;
-    }
-
-    private bool InStack(int z) => z >= _stackLow && z <= _stackHigh;
+    private IEnumerable<int> AllLayers => Enumerable.Range(0, _stack.Count);
 
     private Level LevelFor(int z)
     {
@@ -794,6 +799,7 @@ public partial class LightLayer : Node3D
         int w = _cells.MaxX + 1;
         foreach ((int x, int y, int z) in cells)
         {
+            _doorCells.Touch(x, y, z);
             if (!_byZ.TryGetValue(z, out Level level) || x < 1 || y < 1 || x > _cells.MaxX || y > _cells.MaxY)
                 continue;
             byte now = ExteriorFlags(x, y, z);
@@ -802,10 +808,7 @@ public partial class LightLayer : Node3D
             if (((now ^ was) & CellFlags.Starlight) != 0)
                 level.Grid.SetSource(StarKey(x, y, w), x, y, (now & CellFlags.Starlight) != 0 ? _replica.Starlight : LightState.None);
             if (((now ^ was) & CellFlags.Opaque) != 0)
-            {
                 level.Grid.CellOpacityChanged(x, y);
-                _cellsDirty = true;
-            }
             level.Grid.CellBaseLightChanged(x, y);
             // D325: what lets the stars in from above also lights the cells under it on the stack (ReceivesExteriorLight)
             for (int below = z - 1; _replica.IsLinkedBelow(below + 1); below--)
@@ -817,32 +820,41 @@ public partial class LightLayer : Node3D
                     under.Grid.SetSource(StarKey(x, y, w), x, y, (flags & CellFlags.Starlight) != 0 ? _replica.Starlight : LightState.None);
                 under.Seen[y * w + x] = flags;
             }
-            TallMaskCell(x, y, z);
-            TallMaskCell(x, y, z + 1); // (its ceiling is the cell above's floor)
+            _stackLight?.OpeningChanged(x, y, z);
+            _stackLight?.OpeningChanged(x, y, z + 1); // (its ceiling is the cell above's floor)
             // a door, a wall or a ceiling changed what is open to the sky (D288); D325: on a stack it changes its column on every level under it
             // too, refilled at once (the whole stack is refilled only when it is entered)
-            if (z >= _stackLow && z <= _stackHigh)
+            if (_stack.Contains(z))
             {
-                if (!_exteriorFull)
-                    SkyColumnRefilled(x, y); // (a stack not all kept is filled whole by the upload)
-                _exteriorDirty = true;
+                if (!_exteriorFull) // (else the upload fills the whole stack)
+                    RefillSkyColumn(x, y);
+                _exteriorDirty |= _exteriorFull || _exteriorChanged.Count > 0;
             }
             else
                 _skyByZ.Remove(z); // another stack's: refilled when it is entered
         }
     }
 
-    // The kept sky masks of the stack's levels at column (x, y), refilled; false when the stack's masks are not all kept (a full fill comes).
-    private bool SkyColumnRefilled(int x, int y)
+    // Refills the kept sky masks of the stack's levels at column (x, y) and notes the levels where it changed; a stack whose masks are not all kept is
+    // filled whole by the next upload.
+    private void RefillSkyColumn(int x, int y)
     {
-        var levels = new byte[_stackHigh - _stackLow + 1][];
-        for (int s = _stackLow; s <= _stackHigh; s++)
+        var levels = new byte[_stack.Count][];
+        var was = new byte[_stack.Count];
+        int at = y * (_cells.MaxX + 1) + x;
+        for (int i = 0; i < levels.Length; i++)
         {
-            if (!_skyByZ.TryGetValue(s, out levels[s - _stackLow]))
-                return false;
+            if (!_skyByZ.TryGetValue(_stack.Low + i, out levels[i]))
+            {
+                _exteriorFull = true;
+                return;
+            }
+            was[i] = levels[i][at];
         }
-        _cells.FillSkyStack(levels, _stackLow, x, y, x, y);
-        return true;
+        _cells.FillSkyStack(levels, _stack.Low, x, y, x, y);
+        for (int i = 0; i < levels.Length; i++)
+            if (levels[i][at] != was[i])
+                _exteriorChanged.Add(_stack.Low + i);
     }
 
     // A lit entity that moved (a mob carrying a light): its source follows.
@@ -866,127 +878,96 @@ public partial class LightLayer : Node3D
                 ApplyEntityLight(e);
     }
 
-    private void UploadTexture(Level level, int z)
+    private void UploadTexture()
     {
-        LightGrid grid = level.Grid;
+        LightGrid grid = LevelFor(_stack.Low).Grid;
         // D288: the Godot lights draw the sources, and the grid is the light they bounce, FillShare of it (no Godot light reaches round a
         // corner or lights the side turned away, the grid does, and stops at the walls as tg's light). With no fill the texture is dark
         // and only the floor of the vision (mesons, night vision) and the ambient stay.
         bool dark = _dynamic && _fillShare <= 0f;
-        byte[] texels = Stacked(ref _stackTexels, grid.Texels, s => LevelFor(s).Grid.Texels);
-        if (StackCount > 1)
+        if (dark)
         {
-            // a room two levels high: its lower level's light runs up through its open space (the copy is the stack's, the levels' grids stay tg's)
-            int cellsPerStack = grid.Width * grid.Height * StackCount;
-            if (_tallMaskStale || _tallMask == null || _tallMask.Length != cellsPerStack)
-            {
-                if (_tallMask == null || _tallMask.Length != cellsPerStack)
-                    _tallMask = new byte[cellsPerStack];
-                TallRoomLight.FillMask(_tallMask, _cells, _stackLow, StackCount);
-                _tallMaskStale = false;
-            }
-            TallRoomLight.Share(texels, _tallMask, grid.Width, grid.Height, StackCount);
-        }
-        int height = grid.Height * StackCount;
-        if (dark && (_zeroTexels == null || _zeroTexels.Length != texels.Length))
-            _zeroTexels = new byte[texels.Length];
-        var image = Image.CreateFromData(grid.Width, height, false, Image.Format.Rgbah, dark ? _zeroTexels : texels);
-        if (_texture == null || _textureWidth != grid.Width || _textureHeight != height)
-        {
-            _texture = ImageTexture.CreateFromImage(image);
-            _textureWidth = grid.Width;
-            _textureHeight = height;
-            _globalsDirty = true;
+            var none = new byte[grid.Texels.Length];
+            _gridLayers.Upload(grid.Width, grid.Height, _stack.Count, AllLayers, _ => none);
         }
         else
         {
-            _texture.Update(image);
+            if (_gridDark)
+                _stackLight.Renew(); // the layers hold none of it
+            IReadOnlyList<int> changed = _stackLight.Update(s => LevelFor(s).Grid.Texels);
+            _gridLayers.Upload(grid.Width, grid.Height, _stack.Count, changed, _stackLight.Drawn);
         }
+        _gridDark = dark;
 
-        if (_globalsDirty)
-        {
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Grid, _texture);
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.GridSize, new Vector2(grid.Width, height));
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.GridOrigin, new Vector3(0f, TileSpace.WorldY(_stackLow), 0f));
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Levels, (float)StackCount);
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.LevelHeight, TileSpace.LevelHeight);
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.TileMetres, TileSpace.TileSize);
-            _globalsDirty = false;
-        }
-
-        RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Ambient, Fullbright ? Vector3.One : Ambient);
-        RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Strength, Strength * GridShare);
-        RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Cap, Cap);
+        _globalsDirty = false;
+        Send(LightGridUniforms.Grid, _gridLayers.Texture);
+        Send(LightGridUniforms.GridSize, new Vector2(grid.Width, grid.Height));
+        Send(LightGridUniforms.GridOrigin, new Vector3(0f, TileSpace.WorldY(_stack.Low), 0f));
+        Send(LightGridUniforms.Levels, (float)_stack.Count);
+        Send(LightGridUniforms.LevelHeight, TileSpace.LevelHeight);
+        Send(LightGridUniforms.TileMetres, TileSpace.TileSize);
+        Send(LightGridUniforms.Ambient, Fullbright ? Vector3.One : Ambient);
+        Send(LightGridUniforms.Strength, Strength * GridShare);
+        Send(LightGridUniforms.Cap, Cap);
         PushVisionFloor();
+    }
+
+    // Sets a global shader parameter that differs from the last one sent (SentUniforms).
+    private void Send(string name, Variant value)
+    {
+        if (!_sent.Take(name, value.Obj))
+            return;
+        if (Anomaly.Client.Dev.FrameProbe.On && value.Obj is Texture)
+            GD.Print($"[frameprobe] light: every material binds {name} anew");
+        RenderingServer.GlobalShaderParameterSet(name, value);
     }
 
     // The grid's share of the light: all of it on the old grid, FillShare as the Godot lights' bounce (1 with no fill: its texture is dark).
     private float GridShare => _dynamic && _fillShare > 0f ? _fillShare : 1f;
 
     // The shader raises the grid to the floor before scaling it, so the floor is divided by the share: the vision sees as far as it did.
-    private void PushVisionFloor() => RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Floor, _visionFloor / GridShare);
+    private void PushVisionFloor() => Send(LightGridUniforms.Floor, _visionFloor / GridShare);
 
-    // A door opening or closing changes one cell; the whole level is refilled (a byte per tile, well under a millisecond on MetaStation).
-    private void UploadCells(Level level, int z)
+    // The door cells of the stack's levels (DoorCellMap): the levels with a changed one, or all of another stack's.
+    private void UploadCells(IReadOnlyList<(int X, int Y, int Z)> doors)
     {
+        IEnumerable<int> changed = _cellsDirty ? AllLayers : doors.Where(d => _stack.Contains(d.Z)).Select(d => d.Z - _stack.Low).Distinct();
         _cellsDirty = false;
-        LightGrid grid = level.Grid;
-        if (_cellTexels == null || _cellTexels.Length != grid.Width * grid.Height)
-            _cellTexels = new byte[grid.Width * grid.Height];
-        DoorCellLight.Fill(_cellTexels, _cells, z, DoorFaceAt ?? ((_, _, _) => 0));
-        PlaceDoorBlocks(_cells.MaxX + 1, z);
-        // D325: the other levels of the stack read their own doors' codes (the door blocks, the lamps' shadows, stay the camera level's)
-        byte[] texels = Stacked(ref _cellStackTexels, _cellTexels, s =>
-        {
-            if (s == z)
-                return _cellTexels;
-            var other = new byte[_cellTexels.Length];
-            DoorCellLight.Fill(other, _cells, s, DoorFaceAt ?? ((_, _, _) => 0));
-            return other;
-        });
-        int height = grid.Height * StackCount;
-        var image = Image.CreateFromData(grid.Width, height, false, Image.Format.R8, texels);
-        if (_cellTexture == null || _cellTexture.GetWidth() != grid.Width || _cellTexture.GetHeight() != height)
-        {
-            _cellTexture = ImageTexture.CreateFromImage(image);
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Cells, _cellTexture);
-        }
-        else
-        {
-            _cellTexture.Update(image);
-        }
+        _cellLayers.Upload(_doorCells.Width, _doorCells.Height, _stack.Count, changed, i => _doorCells.Level(_stack.Low + i));
+        Send(LightGridUniforms.Cells, _cellLayers.Texture);
     }
 
     // D288 (the owner's play tests): a shut door's cell (opaque in tg, DoorCellLight's code) blocks every lamp and flashlight whatever its model's
     // seams and thinness: a box over it drawn only into their shadows, of which door_block.gdshader keeps the half beyond the door from each light,
     // its face as far toward the light as the light's shadow bias allows.
-    private void PlaceDoorBlocks(int width, int z)
+    private void PlaceDoorBlocks(int z)
     {
+        byte[] cells = _doorCells.Level(z);
+        int width = _doorCells.Width, height = _doorCells.Height;
         _doorBlockMesh ??= new BoxMesh();
         _lampBlockMaterial ??= DoorBlockMaterial(LampShadowBias);
         _beamBlockMaterial ??= DoorBlockMaterial(BeamBlockFace);
         // One MultiMesh a chunk (DoorBlockChunk tiles square), refilled only where a door's cell changed: a level-wide one told every lamp on the
         // level to draw its shadow again whenever any door opened or shut
-        bool all = _doorBlockCells == null || _doorBlockCells.Length != _cellTexels.Length || _doorBlockLevel != z;
+        bool all = _doorBlockCells == null || _doorBlockCells.Length != cells.Length || _doorBlockLevel != z;
         if (all)
         {
             foreach (MultiMeshInstance3D node in _doorBlocks.Values)
                 node.Multimesh.InstanceCount = 0;
-            _doorBlockCells = new byte[_cellTexels.Length];
+            _doorBlockCells = new byte[cells.Length];
             _doorBlockLevel = z;
         }
-        int height = _cellTexels.Length / width;
         for (int cy = 0; cy * DoorBlockChunk < height; cy++)
             for (int cx = 0; cx * DoorBlockChunk < width; cx++)
                 if (all || ChunkChanged(cx, cy))
-                    FillDoorBlocks(cx, cy, width, height, z);
-        Array.Copy(_cellTexels, _doorBlockCells, _cellTexels.Length);
+                    FillDoorBlocks(cells, cx, cy, width, height, z);
+        Array.Copy(cells, _doorBlockCells, cells.Length);
 
         bool ChunkChanged(int cx, int cy)
         {
             for (int y = cy * DoorBlockChunk; y < Math.Min(height, (cy + 1) * DoorBlockChunk); y++)
                 for (int x = cx * DoorBlockChunk; x < Math.Min(width, (cx + 1) * DoorBlockChunk); x++)
-                    if (_cellTexels[y * width + x] != _doorBlockCells[y * width + x])
+                    if (cells[y * width + x] != _doorBlockCells[y * width + x])
                         return true;
             return false;
         }
@@ -998,13 +979,13 @@ public partial class LightLayer : Node3D
     private byte[] _doorBlockCells; // the door cells the blocks were last placed for
     private int _doorBlockLevel;
 
-    private void FillDoorBlocks(int cx, int cy, int width, int height, int z)
+    private void FillDoorBlocks(byte[] cells, int cx, int cy, int width, int height, int z)
     {
         int x0 = cx * DoorBlockChunk, y0 = cy * DoorBlockChunk, x1 = Math.Min(width, x0 + DoorBlockChunk), y1 = Math.Min(height, y0 + DoorBlockChunk);
         int count = 0;
         for (int y = y0; y < y1; y++)
             for (int x = x0; x < x1; x++)
-                if (_cellTexels[y * width + x] != 0)
+                if (cells[y * width + x] != 0)
                     count++;
         if (!_doorBlocks.TryGetValue((cx, cy), out MultiMeshInstance3D node))
         {
@@ -1028,7 +1009,7 @@ public partial class LightLayer : Node3D
         {
             for (int x = x0; x < x1; x++)
             {
-                byte code = _cellTexels[y * width + x];
+                byte code = cells[y * width + x];
                 if (code == 0)
                     continue;
                 var at = new Vector3(TileSpace.WorldX(x), TileSpace.WorldY(z) + WorldScale.WallHeight * 0.5f, TileSpace.WorldZ(y));
@@ -1164,7 +1145,7 @@ public partial class LightLayer : Node3D
         _fireLamps.Clear();
         foreach ((long id, var at) in _lit)
         {
-            if (InStack(at.Z) && IsFire(id)) // D325: every level of the camera's stack
+            if (_stack.Contains(at.Z) && IsFire(id)) // D325: every level of the camera's stack
             {
                 long group = ShadowedLightSelector.FireGroup(at.X, at.Y);
                 _fireLamps[group] = _fireLamps.TryGetValue(group, out long first) ? Math.Min(first, id) : id;
@@ -1174,7 +1155,7 @@ public partial class LightLayer : Node3D
         _turfLamps.Clear();
         foreach ((long id, var at) in _lit)
         {
-            if (InStack(at.Z) && IsTurfKey(id))
+            if (_stack.Contains(at.Z) && IsTurfKey(id))
             {
                 var group = (ShadowedLightSelector.FireGroup(at.X, at.Y), at.Z, (id & CeilingKeyBit) != 0);
                 _turfLamps[group] = _turfLamps.TryGetValue(group, out var had) ? (Math.Min(had.First, id), had.Count + 1) : (id, 1);
@@ -1182,7 +1163,7 @@ public partial class LightLayer : Node3D
         }
         foreach ((long id, var at) in _lit)
         {
-            if (!InStack(at.Z) || at.CornerOnly || FlashlightBeam.IsBeam(at.S)) // D325: the lamps of every level of the camera's stack
+            if (!_stack.Contains(at.Z) || at.CornerOnly || FlashlightBeam.IsBeam(at.S)) // D325: the lamps of every level of the camera's stack
                 continue;
             if (IsFire(id) && _fireLamps[ShadowedLightSelector.FireGroup(at.X, at.Y)] != id)
                 continue;
@@ -1304,7 +1285,7 @@ public partial class LightLayer : Node3D
         _viewOrder.Clear();
         foreach ((long id, var at) in _lit)
         {
-            if (InStack(at.Z) || at.CornerOnly || FlashlightBeam.IsBeam(at.S))
+            if (_stack.Contains(at.Z) || at.CornerOnly || FlashlightBeam.IsBeam(at.S))
                 continue;
             float best = float.MaxValue;
             foreach (MapViewSight.Eye eye in _otherEyes)
@@ -1671,7 +1652,7 @@ public partial class LightLayer : Node3D
     // Whether a cell of the camera level's open-sky mask lies within reachTiles of the camera (a square, scanned twice a second).
     private bool OpenSkyNear(float reachTiles)
     {
-        if (_exteriorTexels == null || _cells == null || _camera == null)
+        if (_cells == null || _camera == null || !_skyByZ.TryGetValue(_stack.Level, out byte[] open))
             return true;
         int w = _cells.MaxX + 1;
         int cx = (int)MathF.Round(_camera.GlobalPosition.X / TileSpace.TileSize + 0.5f), cy = (int)MathF.Round(-_camera.GlobalPosition.Z / TileSpace.TileSize + 0.5f);
@@ -1679,7 +1660,7 @@ public partial class LightLayer : Node3D
         int x0 = Math.Max(1, cx - r), x1 = Math.Min(_cells.MaxX, cx + r), y0 = Math.Max(1, cy - r), y1 = Math.Min(_cells.MaxY, cy + r);
         for (int y = y0; y <= y1; y++)
             for (int x = x0; x <= x1; x++)
-                if (_exteriorTexels[y * w + x] != 0)
+                if (open[y * w + x] != 0)
                     return true;
         return false;
     }
@@ -1694,41 +1675,31 @@ public partial class LightLayer : Node3D
         RenderingServer.GlobalShaderParameterSet(LightGridUniforms.SkyDown, new Vector3(down.R, down.G, down.B));
     }
 
-    // The camera level's open-sky mask (anomaly_exterior): filled when the level is first shown or the plain cells changed, cell by cell from the
-    // replica's changes (OnCellsChanged), uploaded when touched.
-    private void UploadExterior(int z)
+    // The stack's open-sky masks (anomaly_exterior): filled when the stack is first shown or the plain cells changed, cell by cell from the
+    // replica's changes (OnCellsChanged); a level is uploaded when its mask changed.
+    private void UploadExterior()
     {
         _exteriorDirty = false;
         int w = _cells.MaxX + 1, h = _cells.MaxY + 1;
-        for (int s = _stackLow; s <= _stackHigh && !_exteriorFull; s++)
+        for (int s = _stack.Low; s <= _stack.High && !_exteriorFull; s++)
             _exteriorFull = !_skyByZ.TryGetValue(s, out byte[] kept) || kept.Length != w * h;
         if (_exteriorFull)
         {
             // the whole stack in one pass down each column (ILightCells.FillSkyStack)
-            var levels = new byte[_stackHigh - _stackLow + 1][];
-            for (int s = _stackLow; s <= _stackHigh; s++)
+            var levels = new byte[_stack.Count][];
+            for (int s = _stack.Low; s <= _stack.High; s++)
             {
                 if (!_skyByZ.TryGetValue(s, out byte[] mask) || mask.Length != w * h)
                     _skyByZ[s] = mask = new byte[w * h];
-                levels[s - _stackLow] = mask;
+                levels[s - _stack.Low] = mask;
             }
-            _cells.FillSkyStack(levels, _stackLow);
-            _exteriorFull = false;
+            _cells.FillSkyStack(levels, _stack.Low);
         }
-        _exteriorTexels = _skyByZ[z];
-        // D325: every level of the stack, its own block of rows (the camera level's texels are also the sun's reach)
-        byte[] texels = Stacked(ref _exteriorStackTexels, _exteriorTexels, s => _skyByZ[s]);
-        h *= StackCount;
-        var image = Image.CreateFromData(w, h, false, Image.Format.R8, texels);
-        if (_exteriorTexture == null || _exteriorTexture.GetWidth() != w || _exteriorTexture.GetHeight() != h)
-        {
-            _exteriorTexture = ImageTexture.CreateFromImage(image);
-            RenderingServer.GlobalShaderParameterSet(LightGridUniforms.Exterior, _exteriorTexture);
-        }
-        else
-        {
-            _exteriorTexture.Update(image);
-        }
+        IEnumerable<int> changed = _exteriorFull ? AllLayers : _exteriorChanged.Where(_stack.Contains).Select(z => z - _stack.Low);
+        _exteriorLayers.Upload(w, h, _stack.Count, changed, i => _skyByZ[_stack.Low + i]);
+        _exteriorFull = false;
+        _exteriorChanged.Clear();
+        Send(LightGridUniforms.Exterior, _exteriorLayers.Texture);
     }
 
     // ---- the dev flashlight ----
@@ -2060,7 +2031,8 @@ public partial class LightLayer : Node3D
         _replica = null;
         _byZ.Clear();
         _lit.Clear();
-        _active = null;
+        _stack.Leave();
+        _sent.Clear();
         foreach (SpotLight3D spot in _beams.Values)
             spot.QueueFree();
         _beams.Clear();
@@ -2071,10 +2043,13 @@ public partial class LightLayer : Node3D
         _lamps.Clear();
         _instant.Clear();
         _exteriorDirty = _exteriorFull = true;
-        _tallMaskStale = true;
+        _exteriorChanged.Clear();
+        _stackLight = null;
         _skyByZ.Clear();
         foreach (MultiMeshInstance3D node in _doorBlocks.Values)
             node.Multimesh.InstanceCount = 0;
         _doorBlockCells = null;
+        _doorCells = null;
+        _cellsDirty = true;
     }
 }
