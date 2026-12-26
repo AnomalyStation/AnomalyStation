@@ -22,13 +22,17 @@ public class SunCeilingTests
     private static readonly (float East, float North, float Up) Sun = (-0.539f, 0.235f, 0.809f);
 
     [Theory]
-    [InlineData(1, 0)] // the presets' sun shadow and shadow softness: low
-    [InlineData(2, 2)] // medium
-    [InlineData(3, 3)] // high
-    [InlineData(4, 4)] // extreme
-    [InlineData(2, 5)] // a coarse shadow with the softest edge: the widest leak
-    public void TheSunOnAWallAtACeilingsEdgeIsTheSameFromEveryDistance(int sunShadow, int softness)
+    [InlineData(1)] // the sun's shadow in the graphics settings: low
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)] // extreme
+    public void TheSunOnAWallAtACeilingsEdgeIsTheSameFromEveryDistance(int sunShadow)
     {
+        // what the rule is for: past the medium shadow's first split (6 m) the lit patch jumps from a few centimetres to a metre
+        Assert.InRange(Leak(2, 5, 4f), 0.1f, 0.25f);
+        Assert.InRange(Leak(2, 5, 8f), 0.9f, 1.3f);
+        Assert.Equal(Leak(2, 5, 8f), Leak(2, 5, 14f));
+
         byte[][] masks = Masks(Room());
         float lh = TileSpace.LevelHeight, face = (WallX - 1) * TileSpace.TileSize, edge = GlassTo * TileSpace.TileSize;
         int sunny = 0, shaded = 0;
@@ -41,24 +45,16 @@ public class SunCeilingTests
                 bool sun = over < 0f;
                 _ = sun ? sunny++ : shaded++;
                 foreach (float distance in new[] { 4f, 8f, 14f })
-                {
-                    float shadowMap = sun || under < Leak(sunShadow, softness, distance) ? 1f : 0f;
-                    int deck = under < lh ? 1 : 0;
-                    float past = SkyLight.SunPastCeiling(masks[deck], Width + 1, face - SkyLight.SunEdge / 2f, north, under - (1 - deck) * lh, Sun);
-                    Assert.True(MathF.Abs(shadowMap * past - (sun ? 1f : 0f)) < 0.001f,
-                        $"{north:0.0} m along the wall, {under:0.00} m under the roof, seen from {distance} m: {shadowMap * past} of the sun, not {(sun ? 1 : 0)}");
-                }
+                    for (int softness = 0; softness < 6; softness++) // the shadows' softness has a setting of its own
+                    {
+                        float shadowMap = sun || under < Leak(sunShadow, softness, distance) ? 1f : 0f;
+                        int deck = under < lh ? 1 : 0;
+                        float past = SkyLight.SunPastCeiling(masks[deck], Width + 1, face - SkyLight.SunEdge / 2f, north, under - (1 - deck) * lh, Sun);
+                        Assert.True(MathF.Abs(shadowMap * past - (sun ? 1f : 0f)) < 0.001f,
+                            $"{north:0.0} m along the wall, {under:0.00} m under the roof, softness {softness}, seen from {distance} m: {shadowMap * past} of the sun, not {(sun ? 1 : 0)}");
+                    }
             }
         Assert.True(sunny > 100 && shaded > 100, $"{sunny} sunny points, {shaded} shaded ones");
-    }
-
-    [Fact]
-    public void TheShadowMapAloneLeaksMoreInItsFarSplit()
-    {
-        // what the rule is for: past the medium shadow's first split (6 m) the lit patch jumps from a few centimetres to a metre
-        Assert.InRange(Leak(2, 5, 4f), 0.1f, 0.25f);
-        Assert.InRange(Leak(2, 5, 8f), 0.9f, 1.3f);
-        Assert.Equal(Leak(2, 5, 8f), Leak(2, 5, 14f));
     }
 
     [Fact]
@@ -109,9 +105,9 @@ public class SunCeilingTests
     public void TheShaderAsksTheCeilingsForEveryPoint()
     {
         string shader = File.ReadAllText(RepoFile("godot", "shaders", "light_grid.gdshaderinc"));
-        Assert.Equal(SkyLight.SunEdge, float.Parse(Regex.Match(shader, @"const float SUN_EDGE = ([\d.]+);").Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture));
         Assert.Contains("share * anomaly_sun_past_ceiling(shown_at", Regex.Match(shader, @"float anomaly_sun_share_of\(.*?\n\}", RegexOptions.Singleline).Value);
         Assert.DoesNotContain("view_distance", Regex.Match(shader, @"float anomaly_sun_past_ceiling\(.*?\n\}", RegexOptions.Singleline).Value);
+        Assert.Equal(SkyLight.SunEdge, float.Parse(Regex.Match(shader, @"const float SUN_EDGE = ([\d.]+);").Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture));
     }
 
     // Metres under a ceiling that the sun's shadow map still leaves lit at a distance from the camera. Godot 4.7 moves a point toward the light by
