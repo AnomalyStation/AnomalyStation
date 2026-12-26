@@ -457,7 +457,8 @@ public sealed class MotionPredictor
     }
 
     // tg's get_spacemove_backup (mob_movement.dm:306) as the view knows it: DV534's handhold (a solid cell, a lattice) within the hand's reach of the centre,
-    // but not a door in the cell the mob moves into (moving, the BYOND direction of the gate's step; None for a drift's or a step's check).
+    // but not a door in the cell the mob moves into (moving, the BYOND direction of the gate's step; None for a drift's halt check, which also reaches
+    // its diagonal tiles no farther than the metre).
     private static bool InReach(in MotionState state, ICollisionView view, byte moving = MotionDir.None)
     {
         int aheadX = (moving & MotionDir.East) != 0 ? 1 : (moving & MotionDir.West) != 0 ? -1 : 0;
@@ -467,7 +468,7 @@ public sealed class MotionPredictor
             for (int dx = -1; dx <= 1; dx++)
             {
                 int x = state.TileX + dx, y = state.TileY + dy;
-                if (MotionMath.InHandReach(state.X, state.Y, x, y) && view.IsHandhold(x, y, state.Z)
+                if (MotionMath.InHandReach(state.X, state.Y, x, y, steering: moving != MotionDir.None) && view.IsHandhold(x, y, state.Z)
                     && !(moving != MotionDir.None && dx == aheadX && dy == aheadY && view.DoorAt(x, y, state.Z)))
                     return true;
             }

@@ -437,6 +437,7 @@ public partial class GameScene : Node3D
         _cameraStatic.Bind(_feed.Replica);
         _light.GasAt = _gasFog.At;
         _light.DoorFaceAt = _map.DoorFaceAt; // a closed door's cell is lit by its sides (DoorCellLight)
+        _map.DoorFaceChanged += _light.DoorFaceChanged;
         if (ReplicaHasLightState(_feed.Replica))
             _light.Attach(_feed, _rig.Camera);
         else

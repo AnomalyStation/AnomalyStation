@@ -108,6 +108,9 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         return dictionary;
     }
 
+    /// <summary>tg's <c>TEMP_IMAGE_PATH(REF(src))</c>: the asset name of the silicon's camera picture chosen for the next message.</summary>
+    private object dm_temp_image_path() => Dm.text("ntos_messenger[]_temp_image.png", REF(this));
+
     /// Checks if the person can send an everyone message
     // tg: code/modules/modular_computers/file_system/programs/messenger/messenger_program.dm:109
     public virtual bool can_send_everyone_message()
@@ -388,10 +391,12 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
             var user = (mob_living_silicon)usr;
             if (user.aicamera == null)
                 return FALSE;
-            if (await user.aicamera.selectpicture(user) is not datum_picture)
+            if (await user.aicamera.selectpicture(user) is not datum_picture selected_photo)
                 return FALSE;
-            // tg registers the picture as the asset of this name; there is no asset transport, the name stands for the attachment
-            selected_image = Dm.text("ntos_messenger[]_temp_image.png", REF(this)); // TEMP_IMAGE_PATH
+            if (selected_photo.picture_image == null) // DV843: the image is still coming
+                return FALSE;
+            datum_computer_file_image.dm_register_picture_asset(dm_temp_image_path(), selected_photo.picture_image); // SSassets.transport.register_asset
+            selected_image = dm_temp_image_path();
             update_pictures_for_all();
             return TRUE;
         }
@@ -590,8 +595,14 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         if (!Dm.truthy(message))
             return FALSE;
 
-        // upgrade the image asset to a permanent key (:483-488): the temporary image is the silicons' camera picture (the camera)
+        // upgrade the image asset to a permanent key
         object photo_asset_key = selected_image;
+        if (Dm.eq(photo_asset_key, dm_temp_image_path()))
+        {
+            var img_asset = GLOB.dm_picture_assets?[photo_asset_key] as icon; // SSassets.cache
+            photo_asset_key = SSmodular_computers.get_next_picture_name();
+            datum_computer_file_image.dm_register_picture_asset(photo_asset_key, img_asset);
+        }
 
         // our sender targets
         DmList target_messengers = Dm.list();

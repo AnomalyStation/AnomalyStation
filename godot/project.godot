@@ -64,7 +64,7 @@ anomaly_ai_map={
 "value": Vector4(0, 0, 0, 0)
 }
 anomaly_light_grid={
-"type": "sampler2D",
+"type": "sampler2DArray",
 "value": ""
 }
 anomaly_light_grid_size={
@@ -144,11 +144,11 @@ anomaly_light_floor={
 "value": Vector3(0, 0, 0)
 }
 anomaly_light_cells={
-"type": "sampler2D",
+"type": "sampler2DArray",
 "value": ""
 }
 anomaly_exterior={
-"type": "sampler2D",
+"type": "sampler2DArray",
 "value": ""
 }
 anomaly_sky_up={
