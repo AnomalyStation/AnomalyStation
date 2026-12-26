@@ -115,6 +115,10 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/_planes.dm:69
     public static object GET_LOWEST_STACK_OFFSET(float z) => ((Dm.truthy(SSmapping.max_plane_offset)) ? SSmapping.z_level_to_lowest_plane_offset[z] : 0);
 
+    /// How many other levels are in a z level's "stack": what tg's lowest plane offset is there. The port keeps every offset at 0 (DV367),
+    /// so code that asks the offset whether there is a level above or below asks this instead
+    public static float OTHER_LEVELS_IN_STACK(float z) => length(SSmapping.get_connected_levels(z)) - 1;
+
     /// Takes a plane, returns the canonical, unoffset plane it represents
     // tg: code/__HELPERS/_planes.dm:71
     public static object PLANE_TO_TRUE(float plane) => ((Dm.truthy(SSmapping.plane_offset_to_true)) ? SSmapping.plane_offset_to_true[Dm.text("[]", plane)] : plane);

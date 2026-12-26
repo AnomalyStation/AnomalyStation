@@ -27,11 +27,32 @@ public partial class datum_wires_firealarm : datum_wires
     public override bool interactable(mob user) => base.interactable(user)
         && holder is obj_machinery_firealarm alarm && Dm.truthy(alarm.panel_open) && Dm.eq(alarm.buildstage, FIRE_ALARM_BUILD_SECURED);
 
+    // DEVIATION(DV1752): set while an attached assembly, such as a signaler, pulses its wire, so that its pull of the trigger
+    // wire counts as deliberate; an EMP's pulse of the same wire does not. Nothing between here and on_pulse sleeps.
+    private bool pulsing_assembly;
+
+    public override async DmTask<object> pulse_assembly(obj_item_assembly assembly = null)
+    {
+        pulsing_assembly = true;
+        try
+        {
+            return await base.pulse_assembly(assembly);
+        }
+        finally
+        {
+            pulsing_assembly = false;
+        }
+    }
+
     public override async DmTask on_pulse(object wire = null, mob_living user = null)
     {
         var alarm = (obj_machinery_firealarm)holder;
         if (Dm.eq(wire, WIRE_FIRE_DETECT)) alarm.toggle_fire_detect(user, TRUE);
-        else if (Dm.eq(wire, WIRE_FIRE_TRIGGER)) alarm.alarm(user, TRUE);
+        else if (Dm.eq(wire, WIRE_FIRE_TRIGGER))
+        {
+            if (pulsing_assembly) alarm.deliberate_alarm(TRUE);
+            else alarm.alarm(user, TRUE);
+        }
         else if (Dm.eq(wire, WIRE_FIRE_RESET)) alarm.reset(user, TRUE);
     }
 
