@@ -27,7 +27,7 @@
 
 **Status: pre-alpha.** You can start a server, join a round from the lobby, pick a job and play on converted ss13 map or in new 3d multilevel maps with much of
 tg's station working: atmospherics and power, medicine and surgery, chemistry, botany, cargo, research, weapons and mechs.
-Some jobs, Lavaland and most antagonists are still being ported, many objects still wait for their 3D models, and you
+The jobs, Lavaland and the antagonists are ported too. Much of it still needs testing by hand, many objects still wait for their 3D models, and you
 will find bugs. See the [roadmap](docs/ROADMAP.md) and the [changelog](CHANGELOG.md).
 
 **Want to play?** Get the [launcher](https://github.com/AnomalyStation/AnomalyLauncher#download): it lists the servers,

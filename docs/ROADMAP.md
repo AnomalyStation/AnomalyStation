@@ -12,7 +12,7 @@ Where Anomaly Station is going, and how far it has come. What changed in each re
 | 5 | Optimizing the client and the server | ✅ Done |
 | 6 | The map editor | ✅ Done |
 | 7 | Joining a game from the launcher | ✅ Done, not tested yet |
-| 8 | Porting the remaining mechanics: jobs, Lavaland, antagonists | 🟡 Partly done |
+| 8 | Porting the remaining mechanics: jobs, Lavaland, antagonists | ✅ Done |
 | 9 | A stress test of the game | ⬜ To do |
 | 10 | Alpha release | ⬜ To do |
 | 11 | A better, simpler interface and controls | ⬜ To do |
