@@ -283,13 +283,19 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
         }
     }
 
-    // A powered public airlock at (10, 12) between walls, the mob weightless at the tile south of it; a wall west of the mob when it has a handhold.
-    private static obj_machinery_door_airlock Doorway(RealHeadlessWorld w, mob_living me, bool handhold)
+    // A powered public airlock at (10, 12), the mob weightless at the tile south of it; walls beside the door (its jambs, on the mob's diagonals) when
+    // it is set in a wall, and a wall west of the mob when it has a handhold.
+    private static obj_machinery_door_airlock Doorway(RealHeadlessWorld w, mob_living me, bool handhold, bool jambs = true)
     {
         using (w.World.Enter())
         {
             ((area)get_area(locate(10, 12, 1))).requires_power = FALSE;
-            foreach ((int x, int y) in handhold ? new[] { (9, 12), (11, 12), (9, 11) } : new[] { (9, 12), (11, 12) })
+            var walls = new List<(int X, int Y)>();
+            if (jambs)
+                walls.AddRange([(9, 12), (11, 12)]);
+            if (handhold)
+                walls.Add((9, 11));
+            foreach ((int x, int y) in walls)
                 Waiting.NoSleep(locate(x, y, 1).ChangeTurf(typeof(turf_closed_wall), flags: CHANGETURF_NO_AREA_CHANGE));
             var door = Dm.@new<obj_machinery_door_airlock>(locate(10, 12, 1));
             door.power_change();
@@ -327,8 +333,8 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
     }
 
     // The owner's report: pressing into a closed airlock without gravity opened it and shut it again at once, with a correction. tg's
-    // get_spacemove_backup does not push off a dense thing the mob moves into, so with nothing else in the hand's reach the gate refuses the step
-    // and the door is never bumped; the client predicts the same refusal, so it guesses no opening.
+    // get_spacemove_backup does not push off a dense thing the mob moves into, so with nothing else in reach (a door standing alone, no wall
+    // beside it) the gate refuses the step and the door is never bumped; the client predicts the same refusal, so it guesses no opening.
     [Theory]
     [InlineData(0)]
     [InlineData(2)]
@@ -338,7 +344,7 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
         var (w, p, me) = Prepare(latency, false);
         using (w)
         {
-            var door = Doorway(w, me, handhold: false);
+            var door = Doorway(w, me, handhold: false, jambs: false);
             w.Run(2 * latency + 10);
             Assert.True((ReplicatedFields.WireDoor(door).Flags & DoorFlags.Openable) != 0);
             var before = p.Counters;
@@ -357,6 +363,31 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
             w.Run(2 * latency + 10);
             Assert.True(w.ServerState(p).X > x + MotionMath.SubunitsPerTile / 4, $"moved along the door from {x} to {w.ServerState(p).X}");
             Assert.Equal(before.Mismatches, p.Counters.Mismatches);
+            Report(w, p, before);
+        }
+    }
+
+    // DV534: a step reaches the walls on its diagonals as tg's 3x3 block does, so a mob centred in front of an airlock set in a wall (the jambs are
+    // on its diagonals) steps forward: the bump opens the door, the mob reaches the doorway, and the client agrees with the server throughout.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    [InlineData(4)]
+    public void AMobCentredInFrontOfAnAirlockInAWallStepsUpToItAndThroughTheDoorway(int latency)
+    {
+        var (w, p, me) = Prepare(latency, false);
+        using (w)
+        {
+            var door = Doorway(w, me, handhold: false);
+            w.Run(2 * latency + 10);
+            var before = p.Counters;
+            int made = p.Session.Guesses.Made;
+            Assert.True(PressNorth(w, p, door, latency));
+            Assert.True(p.Session.Guesses.Made > made);
+            Assert.Equal(0, p.Session.Guesses.Refused);
+            Assert.True(w.ServerState(p).Y > 12 * MotionMath.SubunitsPerTile - MotionMath.SubunitsPerTile / 2, $"the mob reached the doorway: {w.ServerState(p).Y}");
+            Assert.Equal(before.Mismatches, p.Counters.Mismatches);
+            Assert.Equal(before.Corrections, p.Counters.Corrections);
             Report(w, p, before);
         }
     }

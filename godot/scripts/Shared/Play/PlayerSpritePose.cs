@@ -42,12 +42,18 @@ public static class PlayerSpritePose
     }
 
     /// <summary>The yaw the head points at (the flat shader's convention: its up, (-sin, 0, -cos), points to the head).</summary>
-    public static float HeadYaw(byte facing, string model, float modelYaw) => model switch
+    public static float HeadYaw(byte facing, string model, float modelYaw)
+        => HeadTurn(model) is float turn ? modelYaw + turn : -facing * (MathF.Tau / 256f);
+
+    /// <summary>The yaw from a support model's -Z to its head end (the model unturned); null for a model with no head end of its own.</summary>
+    public static float? HeadTurn(string model) => model switch
     {
-        "operating_table" or "station_bed" => modelYaw - MathF.PI / 2,
-        "emergency_stretcher" => modelYaw + MathF.PI / 2,
-        "morgue_tray" => modelYaw,
-        _ => -facing * (MathF.Tau / 256f)
+        "operating_table" or "station_bed" => -MathF.PI / 2,
+        "emergency_stretcher" => MathF.PI / 2,
+        "morgue_tray" => 0f,
+        // the capsule's raised headrest (stasis_v3_*.glb, Stasis_Head_Backplate) is at its -Z end
+        "stasis" => 0f,
+        _ => null
     };
 
     /// <summary>The way <see cref="HeadYaw"/> points, east and north.</summary>
