@@ -9,6 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Changing decks no longer freezes the picture for a moment.
+- On stations with many decks, doors and changing lights hold up the picture less.
 - Lamps light the floors below them through open space for plants, reading and sleep too, not only for the eye.
 - The AI loses the picture of a camera on an upper floor as soon as it is cut.
 - A camera above a glass floor on the lowest level shows its picture and no longer freezes the AI's view around it.
