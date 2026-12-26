@@ -396,14 +396,22 @@ public static class MotionMath
     /// <summary>
     /// DV534: whether tile (<paramref name="tileX"/>, <paramref name="tileY"/>) is within <see cref="HandReach"/> of the centre
     /// (<paramref name="x"/>, <paramref name="y"/>, subunits): the distance from the centre to the tile's square, so the tile the centre
-    /// is on is always in reach and a wall beside a tile's centre just is.
+    /// is on is always in reach and a wall beside a tile's centre just is. A mob that <paramref name="steering"/> (a key press, tg's
+    /// <c>continuous_move</c> false) also reaches a tile on its diagonal when it is within a metre of that tile on each axis (as tg's whole
+    /// 3x3 block is in range), so the walls on either side of a door it faces from the middle of a tile are holds, though their corner is
+    /// 1.41 m away. A drift's halt check keeps the metre, so a mob still stops a metre from a wall.
     /// </summary>
-    public static bool InHandReach(int x, int y, int tileX, int tileY)
+    public static bool InHandReach(int x, int y, int tileX, int tileY, bool steering = false)
     {
         long dx = Math.Max(0, Math.Abs(x - tileX * SubunitsPerTile) - SubunitsPerTile / 2);
         long dy = Math.Max(0, Math.Abs(y - tileY * SubunitsPerTile) - SubunitsPerTile / 2);
-        return dx * dx + dy * dy <= (long)HandReach * HandReach;
+        bool diagonalCorner = steering && dx <= HandReach && dy <= HandReach && IsDiagonalTile(x, y, tileX, tileY);
+        return diagonalCorner || dx * dx + dy * dy <= (long)HandReach * HandReach;
     }
+
+    // Whether the tile is neither in the column nor in the row of the tile the centre is on.
+    private static bool IsDiagonalTile(int x, int y, int tileX, int tileY)
+        => tileX != TileOf(x) && tileY != TileOf(y);
 
     /// <summary>DV263: a velocity's unit, 1/65536 tile a tick (a subunit is 256 of them), fine enough that a ramp's steps keep their speed.</summary>
     public const int VelocityPerTile = 65536;

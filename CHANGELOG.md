@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- In zero gravity you can steer into a doorway you face: the wall beside the door counts as a handhold on the diagonal.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol
