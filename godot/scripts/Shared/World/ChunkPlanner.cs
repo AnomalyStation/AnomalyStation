@@ -555,6 +555,26 @@ public static class ChunkPlanner
         return plan;
     }
 
+    // How far from its tile's middle a curtain hangs: at the edge, just inside a window or a windoor on that edge.
+    private const float CurtainReach = 0.85f;
+
+    /// <summary>
+    /// The edge of its tile a curtain's dir hangs it on, 0 for none: SOUTH is every type's default and says nothing, so what is around the curtain
+    /// decides (its open side). A diagonal is its north or south side, which leaves SOUTHWEST and SOUTHEAST to say south.
+    /// </summary>
+    public static byte CurtainEdgeOf(byte dir)
+        => dir == ByondDirConst.South ? (byte)0
+            : (dir & ByondDirConst.North) != 0 ? ByondDirConst.North
+            : (dir & ByondDirConst.South) != 0 ? ByondDirConst.South
+            : WallMounts.IsCardinal(dir) ? dir : (byte)0;
+
+    /// <summary>The edge of its tile a placed curtain hangs on (a cardinal BYOND dir).</summary>
+    public static byte CurtainEdge(in Placed curtain) => WallMounts.DirOfStep(Math.Sign(curtain.OffsetX), Math.Sign(curtain.OffsetY));
+
+    private static byte AxisOf(byte edge) => edge is ByondDirConst.North or ByondDirConst.South ? ByondDirConst.North : ByondDirConst.East;
+
+    private static (float X, float Y) CurtainOffset(byte edge) => WallMounts.Step(edge) is var (dx, dy) ? (dx * CurtainReach, dy * CurtainReach) : default;
+
     /// <summary>How one entity is drawn; false when it draws nothing.</summary>
     public static bool TryPlace(PlanEntity e, Func<int, int, int, bool> isWall, out Placed placed) => TryPlace(e, new PlanProbe { IsWall = isWall }, out placed);
 
@@ -697,10 +717,11 @@ public static class ChunkPlanner
             case RenderKind.DoorAssembly:
             case RenderKind.Curtain:
                 offsetX = offsetY = 0f;
-                // A curtain hangs where the mapper turned it; SOUTH is every type's default and says nothing, so it hangs across the passage.
-                if (shape == RenderKind.Curtain && WallMounts.IsCardinal(e.Dir) && e.Dir != ByondDirConst.South)
+                byte curtainEdge = shape == RenderKind.Curtain ? CurtainEdgeOf(e.Dir) : (byte)0;
+                if (curtainEdge != 0)
                 {
-                    pieceFace = e.Dir == ByondDirConst.North ? ByondDirConst.North : ByondDirConst.East;
+                    pieceFace = AxisOf(curtainEdge);
+                    (offsetX, offsetY) = CurtainOffset(curtainEdge);
                     break;
                 }
                 // Across the passage it closes (D121): its own cell's face when the plan already decided it, else the rule (and the doors beside it).
@@ -711,6 +732,13 @@ public static class ChunkPlanner
                     pieceFace = probe.DoorFace?.Invoke(e.X, e.Y, e.Z) ?? 0;
                 if (pieceFace == 0)
                     pieceFace = DoorAxis.Choose(e.X, e.Y, e.Z, probe.Class, probe.DoorFace, e.Dir);
+                if (shape == RenderKind.Curtain)
+                {
+                    // the edge of the open side: its first one, unless a wall is behind that one alone
+                    byte first = pieceFace == ByondDirConst.North ? ByondDirConst.South : ByondDirConst.East, second = WallMounts.Opposite(first);
+                    bool Walled(byte edge) => WallMounts.Step(edge) is var (dx, dy) && probe.IsWall(e.X + dx, e.Y + dy, e.Z);
+                    (offsetX, offsetY) = CurtainOffset(Walled(first) && !Walled(second) ? second : first);
+                }
                 break;
             default:
                 offsetX = offsetY = 0f;

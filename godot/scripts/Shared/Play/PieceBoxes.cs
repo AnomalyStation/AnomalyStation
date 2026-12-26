@@ -101,6 +101,8 @@ public static class PieceBoxes
                 break;
             case RenderKind.Curtain:
                 Local(boxes, -1.0, -t, 1.0, t, 0, top, placed.Face);
+                PieceBox sheet = boxes[0];
+                boxes[0] = new PieceBox(sheet.MinEast + placed.OffsetX, sheet.MinNorth + placed.OffsetY, sheet.MinUp, sheet.MaxEast + placed.OffsetX, sheet.MaxNorth + placed.OffsetY, sheet.MaxUp);
                 break;
             case RenderKind.Flap:
                 Local(boxes, -0.77, -0.06, 0.77, 0.06, 0, top, 0);

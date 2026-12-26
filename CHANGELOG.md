@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Maps up to 64 levels deep now load.
+- Curtains hang at the edge of their tile instead of its middle, and the map editor can put one on any of the four edges.
 - Pulling a fire alarm by hand, signaler or circuit closes the area's other fire doors, even after a hot or cold spot has closed some of them.
 - Changing decks no longer freezes the picture for a moment.
 - On stations with many decks, doors and changing lights hold up the picture less.

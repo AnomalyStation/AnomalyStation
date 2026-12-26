@@ -78,7 +78,7 @@ public partial class GameScene
                 return;
             }
             int own = XformTypeInt(member.Path, "dir");
-            XformTurn(dir == 0 ? (byte)(own > 0 ? own : ByondDir.South) : dir);
+            XformTurn(dir == 0 ? (byte)(own > 0 ? own : ByondDir.South) : dir, own: dir == 0);
             return;
         }
         if (_editorTool != EditorTool.Place)

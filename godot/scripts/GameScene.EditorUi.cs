@@ -915,13 +915,16 @@ public partial class GameScene
     }
 
     // A wall mount turns to hang on the wall on that side of its tile (its family's directional type, MapEdits.Mounted); anything else takes the dir.
-    private void XformTurn(byte dir)
+    // own: the dir is the type's own, put back.
+    private void XformTurn(byte dir, bool own = false)
     {
         if (_editorSelected is not { Member: >= 0 } selected)
             return;
         MapMember member = _editor.Document[selected.X, selected.Y, selected.Z].Members[selected.Member];
         if (MapEdits.Hangs(member.Path) && dir is 1 or 2 or 4 or 8)
             EditorMoveThing((selected.X, selected.Y, selected.Z), dir);
+        else if (!own && MapTurns.Pointed(member.Path, dir) is var pointed && pointed != dir)
+            EditorSetVar(selected, "dir", pointed.ToString(CultureInfo.InvariantCulture));
         else
             EditorSetVar(selected, "dir", dir == XformTypeInt(member.Path, "dir") ? null : dir.ToString(CultureInfo.InvariantCulture));
         _propsShown = default;
