@@ -115,6 +115,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>The face of the door the plan stands at a cell (<see cref="DoorAxis"/>: NORTH, EAST), 0 for no door (the light layer's <c>DoorFaceAt</c>).</summary>
     public byte DoorFaceAt(int x, int y, int z) => _plan != null && _plan.Index.DoorFaces.TryGetValue((x, y, z), out byte face) ? face : (byte)0;
 
+    /// <summary>What <see cref="DoorFaceAt"/> says of a cell may have changed: a door came, went or turned (the light layer keeps its answers).</summary>
+    public event Action<int, int, int> DoorFaceChanged;
+
     /// <summary>Static props (billboards and decals) and pieces in the batches now.</summary>
     public int PropCount => _records.Values.Count(r => r.Placed.Kind != PlacedKind.Piece);
 
@@ -1194,7 +1197,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (!ChunkPlanner.TryPlace(p, Probe, out Placed placed))
             return true; // nothing to draw for it
         if (placed.Kind == PlacedKind.Piece && placed.Face != 0 && placed.Shape is RenderKind.Airlock or RenderKind.PodDoor or RenderKind.Firelock)
+        {
             _plan.Index.DoorFaces[(p.X, p.Y, p.Z)] = placed.Face;
+            DoorFaceChanged?.Invoke(p.X, p.Y, p.Z);
+        }
         if (!_batches.TryGetValue((ChunkPlanner.ChunkIndex(p.X), ChunkPlanner.ChunkIndex(p.Y), p.Z), out ChunkBatch batch))
             batch = NewBatch(ChunkPlanner.ChunkIndex(p.X), ChunkPlanner.ChunkIndex(p.Y), p.Z);
         _iconsCanWait = true;
@@ -1212,7 +1218,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         StaticRecord record = _records[entity.Id];
         if (!Claim(record, misses))
             return false;
-        if (entity.State.Flight.IsNone || record.Model != null || _awaitingIcons.Contains(record))
+        if (entity.State.Flight.IsNone && entity.TypePath != GroundSprite.MorgueContentType || record.Model != null || _awaitingIcons.Contains(record))
             return true;
         RemoveRecord(record);
         return false;
@@ -1367,6 +1373,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
         }
         _plan.Index.Forget(cell, windowLeft, grilleLeft, frameDoorLeft, doorLeft, girderLeft);
+        if (!doorLeft)
+            DoorFaceChanged?.Invoke(cell.X, cell.Y, cell.Z);
         Rejoin(cell.X, cell.Y, cell.Z);
         if (!windowLeft)
             HangAgainAround(cell.X, cell.Y, cell.Z); // (what hung on a window that is gone)
@@ -1434,6 +1442,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         if (again.Face != 0 && again.Shape is RenderKind.Airlock or RenderKind.PodDoor or RenderKind.Firelock)
             _plan.Index.DoorFaces[cell] = again.Face;
+        DoorFaceChanged?.Invoke(cell.X, cell.Y, cell.Z);
         if (again.Face == record.Placed.Face)
             return;
         record.Placed = again;
@@ -1750,7 +1759,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             float across = AcrossOf(record) * p.Scale;
             WorldLook look = WorldLooks.Active.Find(record.Entity.TypePath);
             Vector3 rest = (p.Kind == PlacedKind.Item || PropKinds.IsPottedPlant(record.Entity.TypePath)) && TryShelf(record, out Vector3 shelf) ? shelf
-                : center + new Vector3(across == 0f ? p.OffsetX : look.X, p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height, -p.OffsetY);
+                : center + new Vector3(across == 0f ? p.OffsetX : look.X, p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z)
+                    : p.Kind == PlacedKind.Item && TryLieOn(p.X, p.Y, p.Z, out float bedTop) ? bedTop : p.Height, -p.OffsetY);
             rest.Y += look.Y;
             instance = new PropInstance
             {
@@ -2900,7 +2910,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public IPoseSource Poses { get; set; }
 
     // M4v slice 1 (protocol version 9, D143): tg's animate() chains on a static billboard, item or resting machine (AnimationPlayback):
-    // pixel_x and pixel_y move the quad on the ground (scaled with an item, as its placement), pixel_z and the transform's vertical move
+    // pixel_x and pixel_y move the quad on the ground (at the tile's scale, as its placement), pixel_z and the transform's vertical move
     // lift it; the rest of the look rides in the instance's basis, which a billboard does not use otherwise (prop_atlas.gdshader: the
     // transform's linear part and pixel_w in the quad's plane, the colour and alpha factors). Decals, floor decals and pieces stay still.
     private void StepLooks()
@@ -2912,7 +2922,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         foreach (StaticRecord record in _looks)
         {
             if (!StepLook(record, tick))
+            {
+                record.LookInstance = null; // at rest again: the next chain starts from where it stands then
                 (done ??= new List<StaticRecord>()).Add(record);
+            }
         }
         if (done != null)
             foreach (StaticRecord record in done)
@@ -2924,6 +2937,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         Placed p = record.Placed;
         if (record.Instances.Count != 1 || p.Kind is not (PlacedKind.Billboard or PlacedKind.Item or PlacedKind.Resting or PlacedKind.FloorDecal or PlacedKind.WallDecal))
+            return false;
+        // A model is moved by its pixel offsets (a morgue's tray slides, a machine shakes); its instance is in its mesh's MultiMesh, never the quads'.
+        // One with a motion of its own is placed by that motion each frame.
+        bool model = record.Model != null;
+        if (model && (_carried.Contains(record) || record.Hinged.Count + record.Spinning.Count + record.ClipParts.Count + record.SunHeads.Count > 0))
             return false;
         PropInstance instance = record.Instances[0];
         if (!ReferenceEquals(instance, record.LookInstance))
@@ -2937,7 +2955,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             && !look.IsNone;
         if (!playing)
         {
-            if (instance.Transform != record.LookRest)
+            if (model)
+                record.Batch.SetModelTransform(instance, record.LookRest);
+            else if (instance.Transform != record.LookRest)
                 record.Batch.SetQuadTransform(instance, record.LookRest);
             return record.SeenAnimation != null && record.SeenAnimation.EndTick(MotionMath.TicksPerSecond) > tick; // not started yet, or between steps
         }
@@ -2961,10 +2981,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         else
         {
-            move = new Vector3((float)look.PixelX * metresPerPixel, (float)(look.PixelZ + t.F) * metresPerPixel, -(float)look.PixelY * metresPerPixel);
+            float onGround = TileSpace.TileSize / 32f; // an item's place on its tile is not scaled with its picture (D329)
+            move = new Vector3((float)look.PixelX * onGround, (float)(look.PixelZ + t.F) * metresPerPixel, -(float)look.PixelY * onGround);
             sideways = (t.C + look.PixelW) * metresPerPixel + record.LookRest.Basis.Y.Z; // (DV49: a wide picture's rest is moved across already)
         }
         var origin = record.LookRest.Origin + move;
+        if (model)
+        {
+            record.Batch.SetModelTransform(instance, record.LookRest with { Origin = origin });
+            return true;
+        }
         float size = p.Kind == PlacedKind.FloorDecal ? record.LookRest.Basis.X.X : 1f; // a flat thing's tuned size (WorldLooks; 1 for none) under animate()'s transform (a standing one's is the colour's alpha)
         var basis = new Basis(
             new Vector3((float)t.A * size, (float)t.D * size, 1f - (float)Math.Min(look.Alpha, 1.0)),

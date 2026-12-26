@@ -213,10 +213,11 @@ public partial class datum_light_source : datum
         c._turf_z = source_turf.z;
         c._sheet = get_sheet() as DmList;
         c._multiz_sheet = Dm.list();
-        if (Dm.truthy(GET_LOWEST_STACK_OFFSET(source_turf.z)))
+        float other_levels = OTHER_LEVELS_IN_STACK(source_turf.z); // tg: GET_LOWEST_STACK_OFFSET(source_turf.z) (DV367)
+        if (other_levels != 0)
             c._multiz_sheet = get_sheet(multiz: TRUE) as DmList;
         c._range_offset = CEILING(Dm.num(light_range), 1) + 0.5f + 1 + Dm.num(visual_offset);
-        c._multiz_offset = Dm.num(SSmapping.max_plane_offset) + 1;
+        c._multiz_offset = other_levels + 1; // the middle of generate_sheet_multiz's sheets
         c._light_power = Dm.num(light_power);
         c._applied_lum_r = Dm.num(applied_lum_r);
         c._applied_lum_g = Dm.num(applied_lum_g);
@@ -274,12 +275,14 @@ public partial class datum_light_source : datum
     {
         multiz ??= FALSE;
         object range = max(1, Dm.num(light_range));
-        string key = Dm.text("[]-[]-[]-[]-[]-[]-[]-[]", range, visual_offset, offset_x, offset_y, light_dir, light_angle, light_height, multiz);
+        // tg's key ends with multiz: the sheets of every stack are as many as the tallest one needs. Here each height of stack has its own
+        float other_levels = Dm.truthy(multiz) ? OTHER_LEVELS_IN_STACK(source_turf.z) : 0;
+        string key = Dm.text("[]-[]-[]-[]-[]-[]-[]-[]", range, visual_offset, offset_x, offset_y, light_dir, light_angle, light_height, other_levels);
         DmList hand_back = GLOB.lighting_sheets[key] as DmList;
         if (!Dm.truthy(hand_back))
         {
             if (Dm.truthy(multiz))
-                hand_back = generate_sheet_multiz(range, visual_offset, offset_x, offset_y, light_dir, light_angle, light_height) as DmList;
+                hand_back = generate_sheet_multiz(range, visual_offset, offset_x, offset_y, light_dir, light_angle, light_height, other_levels) as DmList;
             else
                 hand_back = generate_sheet(range, visual_offset, offset_x, offset_y, light_dir, light_angle, light_height) as DmList;
             GLOB.lighting_sheets[key] = hand_back;
@@ -321,10 +324,9 @@ public partial class datum_light_source : datum
     /// Takes anything that impacts our generation as input
     /// This function should be "pure", no side effects or reads from the passed object
     // tg: code/modules/lighting/lighting_source.dm:259
-    public virtual object generate_sheet_multiz(object range = null, object visual_offset = null, object x_offset = null, object y_offset = null, object center_dir = null, object angle = null, object height = null)
+    public virtual object generate_sheet_multiz(object range = null, object visual_offset = null, object x_offset = null, object y_offset = null, object center_dir = null, object angle = null, object height = null, float z_range = 0)
     {
         DmList encode = Dm.list();
-        float z_range = Dm.num(SSmapping.max_plane_offset); // Let's just be safe yeah?
         for (float z = -z_range; z <= z_range; z++)
         {
             DmList sheet = generate_sheet(range, visual_offset, x_offset, y_offset, center_dir, angle, height, z) as DmList;
@@ -555,7 +557,7 @@ public partial class datum_light_source : datum
         float working_range = ceil(Dm.num(light_range) + Dm.num(visual_offset));
         source_turf.luminosity = working_range;
 
-        bool uses_multiz = Dm.truthy(GET_LOWEST_STACK_OFFSET(source_turf.z));
+        bool uses_multiz = OTHER_LEVELS_IN_STACK(source_turf.z) != 0; // tg: GET_LOWEST_STACK_OFFSET(source_turf.z) (DV367)
 
         if (!uses_multiz) // Yes I know this could be acomplished with an if in the for loop, but it's fukin lighting code man
         {

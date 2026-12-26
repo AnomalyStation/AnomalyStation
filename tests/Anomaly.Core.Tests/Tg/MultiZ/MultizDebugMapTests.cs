@@ -99,6 +99,51 @@ public class MultizDebugMapTests
         }
     }
 
+    // DV1756: every linked panel agrees, including the ones with no preset labels.
+    [Fact]
+    public void Lift_stop_list_intersects_the_shaft_on_all_panels_and_preserves_door_reset()
+    {
+        string folder = Folder();
+        Assert.NotNull(folder);
+        string file = Path.GetFullPath(Path.Combine(folder, "map_files", "debug", "multiz.as3dmap"));
+        string source = File.ReadAllText(file);
+        const string original = "specific_transport_id = \"test_vator\"";
+        // 9 is above the cap. A duplicate 6 and the text "7" cannot add buttons.
+        const string configured = "specific_transport_id = list(\"id\"=\"test_vator\",\"stops\"=list(6,8,9,6,\"7\"))";
+        Assert.Equal(2, source.Split(original).Length);
+        var texts = new Dictionary<string, string> { [file] = source.Replace(original, configured) };
+        World world = TgTestWorld.Boot(out var log, configure: w => MapSeam.Select(w, new MapSelection(folder, "multiz_debug", texts)),
+            compiledMap: TgWorld.CompiledMap, maxTicks: 400);
+        world.Step(20);
+        using (world.Enter())
+        {
+            var lift = TestVator();
+            var panels = All<obj_machinery_elevator_control_panel>();
+            Assert.True(panels.Count > 1);
+            Assert.Contains(panels, p => p.preset_destination_names != null);
+            Assert.Contains(panels, p => p.preset_destination_names == null);
+            foreach (var panel in panels)
+            {
+                Assert.Same(lift, panel.lift_weakref.resolve());
+                Assert.Equal(3, panel.linked_elevator_destination.len);
+                var data = (DmList)Waiting.NoSleep(panel.ui_static_data());
+                var rows = Dm.each<DmList>(data["all_floor_data"]).Select(f => (Dm.num(f["z_level"]), Dm.str(f["name"]))).ToArray();
+                Assert.Equal(panel.preset_destination_names != null
+                    ? new[] { (8f, "Top Floor"), (6f, "Bottom Floor") }
+                    : new[] { (8f, "Floor 8"), (6f, "Floor 6") }, rows);
+            }
+            Assert.False(Dm.truthy(Waiting.NoSleep(lift.move_to_zlevel(9))));
+            var bypassed = Dm.each<obj_machinery_door>(GLOB.elevator_doors)
+                .Where(d => d.z == 7 && Dm.eq(d.transport_linked_id, lift.specific_transport_id)).ToArray();
+            Assert.NotEmpty(bypassed);
+            lift.update_lift_doors(action: CYCLE_OPEN);
+            Assert.All(bypassed, d => Assert.True(Dm.eq(d.elevator_status, LIFT_PLATFORM_UNLOCKED)));
+            panels[0].reset_doors();
+            Assert.All(bypassed, d => Assert.True(Dm.eq(d.elevator_status, LIFT_PLATFORM_LOCKED)));
+            Assert.Empty(log.Runtimes);
+        }
+    }
+
     [Fact]
     public void ACallButtonOnAnotherLevelBringsTheCarWithItsRiderAndOpensTheDoorsThere()
     {

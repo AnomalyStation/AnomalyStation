@@ -9,7 +9,7 @@ namespace Anomaly.Client.Shared;
 /// picture over the floor, as tg's human's eyes (<c>human_eyes.dmi</c>, 25.5 pixels up) are of its head's top (about 29). A creature taller
 /// than the walls (a megafauna, a xenomorph queen) sees from its own height where nothing is over it (open sky, open space), and from just
 /// under the ceiling where something is (its cell's ceiling, or the floor of the level above): the camera would be in the ceiling otherwise.
-/// Engine-free: the game scene measures the picture (EntityLayer.TryGetPictureTop) and sets <see cref="CameraLayer.BodyEye"/>.
+/// Engine-free: the game scene measures the picture (EntityLayer.TryGetBodyTop) and sets <see cref="CameraLayer.BodyEye"/>.
 /// </summary>
 public static class BodyEyes
 {

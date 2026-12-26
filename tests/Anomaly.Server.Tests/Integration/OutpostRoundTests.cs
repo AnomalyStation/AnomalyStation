@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Core.DmShim;
@@ -150,11 +151,13 @@ public class OutpostRoundTests(ITestOutputHelper output)
     }
 
     // The round on the Outpost with the lobby: the named players take the given jobs and the round starts.
-    private RealHeadlessWorld Round(ulong seed, (string Name, string Job)[] crew, out RealHeadlessWorld.Player[] players)
+    private RealHeadlessWorld Round(ulong seed, (string Name, string Job)[] crew, out RealHeadlessWorld.Player[] players,
+        IReadOnlyDictionary<string, string> mapTexts = null)
     {
         var config = new ServerConfig
         {
             Seed = 7, Console = false, StatusEveryTicks = 100000, Map = "outpost", MapsFolder = MultizDebugBreachTests.RepoMaps(), MoveSpeedScale = 1f,
+            MapTexts = mapTexts,
             Lobby = true, OpenJobs = true, NoInterest = true,
         };
         var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 200000 }, config, strict: false);
@@ -303,6 +306,111 @@ public class OutpostRoundTests(ITestOutputHelper output)
         }
         return leaks;
     });
+
+    // DV1756: exercise the native map reader, the actual hall assembly and the network panel on the same shaft.
+    [Fact]
+    public void Mapped_lift_refuses_blind_calls_and_passes_through() => CheckLiftStops(restricted: true);
+
+    [Fact]
+    public void Stock_lift_still_serves_every_landing() => CheckLiftStops(restricted: false);
+
+    private void CheckLiftStops(bool restricted)
+    {
+        Dictionary<string, string> texts = null;
+        if (restricted)
+        {
+            string file = Path.GetFullPath(Path.Combine(MultizDebugBreachTests.RepoMaps(), "map_files", "Outpost", "Outpost.as3dmap"));
+            string source = File.ReadAllText(file);
+            const string original = "specific_transport_id = \"outpost_lift\"";
+            const string configured = "specific_transport_id = list(\"id\"=\"outpost_lift\",\"stops\"=list(1,3))";
+            Assert.Equal(2, source.Split(original).Length);
+            texts = new() { [file] = source.Replace(original, configured) };
+        }
+
+        using RealHeadlessWorld w = Round(91, new[] { ("Carol", JOB_ATMOSPHERIC_TECHNICIAN) }, out var players, texts);
+        var player = Assert.Single(players);
+        var rider = MobOf(w, player);
+        var panel = In(w, () => Dm.each<obj_machinery_elevator_control_panel>(Dm.world).Single());
+        var lift = In(w, () => Assert.IsAssignableFrom<datum_transport_controller_linear>(panel.lift_weakref.resolve()));
+        var doors = In(w, () => Dm.each<obj_machinery_door>(GLOB.elevator_doors)
+            .Where(d => Dm.eq(d.transport_linked_id, panel.linked_elevator_id)).ToArray());
+        var lantern = In(w, () => Dm.each<obj_machinery_lift_indicator>(Floor(17, 37, 3)).Single());
+        Assert.Same(lift, In(w, () => lantern.lift_ref.resolve()));
+        Assert.Equal(6, doors.Length);
+        Assert.Equal(3, In(w, () => panel.linked_elevator_destination.len));
+        Assert.Equal(1, Tile(w, panel).Z);
+
+        bool Moving() => Dm.truthy(Dm.bitand(lift.controller_status, CONTROLS_LOCKED));
+        void Arrive(int z) => RunUntil(w, () => panel.z == z && !Moving() &&
+            doors.All(d => Dm.truthy(d.density) == (d.z != z)), 30 * Second, $"doors open only at {z}");
+
+        Walk(w, player, 17, 37);
+        var top = In(w, () => Dm.each<obj_machinery_button_elevator>(Floor(17, 37, 3)).Single());
+        Assert.True(Click(w, player, top));
+        RunUntil(w, () => panel.z == 2 && Moving(), 20 * Second, "crossing the middle deck upwards");
+        Assert.True(In(w, () => doors.All(d => Dm.truthy(d.density) && Dm.eq(d.elevator_status, LIFT_PLATFORM_LOCKED))));
+        Arrive(3);
+        Assert.Equal(3f, In(w, () => lantern.current_lift_floor));
+        WalkTo(w, player, 18, 37);
+        WalkTo(w, player, 19, 37);
+        Assert.Equal((19, 37, 3), Tile(w, rider));
+        Assert.True(Click(w, player, panel));
+        TguiWindow cabin = Window(WindowsOf(player), player.Session.Replica, "ElevatorPanel");
+        Assert.NotNull(cabin);
+        var rows = cabin.Context.Data.Arr("all_floor_data").Select(f => (f.Num("z_level"), f.Str("name"))).ToArray();
+        Assert.Equal(restricted
+            ? new[] { (3d, "Atmospherics"), (1d, "Engineering") }
+            : new[] { (3d, "Atmospherics"), (2d, "Gallery"), (1d, "Engineering") }, rows);
+
+        if (restricted)
+        {
+            using (w.World.Enter())
+            {
+                var middle = Dm.each<obj_machinery_button_elevator>(Floor(17, 37, 2)).Single();
+                var call = Assert.IsType<obj_item_assembly_control_elevator>(middle.device_instance);
+                Assert.Same(lift, call.lift_weakref.resolve());
+                Assert.False(Dm.truthy(Waiting.NoSleep(call.call_elevator(rider))));
+                Assert.False(Dm.truthy(Waiting.NoSleep(lift.simple_move_wrapper(Dm.DOWN))));
+                foreach (object z in new object[] { 2, 0, -1, 4, 1.5f, "1", null, Dm.list(1), float.NaN, float.PositiveInfinity })
+                    Assert.False(Dm.truthy(Waiting.NoSleep(lift.move_to_zlevel(z))));
+            }
+
+            // Bypass the button list with a stale or malformed action. The next valid request uses this very window.
+            foreach (object z in new object[] { 2, 4, 0, -1, 1.5f, "1", null })
+            {
+                if (z == null)
+                    cabin.Context.Act("move_lift");
+                else
+                    cabin.Context.Act("move_lift", ("z", z));
+                w.Run(Second / 2);
+                using (w.World.Enter())
+                {
+                    Assert.False(Moving());
+                    Assert.Null(panel.last_move_target);
+                    Assert.Equal(3f, rider.z);
+                    Assert.All(Dm.each<obj_structure_transport_linear>(lift.transport_modules), p => Assert.Equal(3f, p.z));
+                    Assert.All(doors, d =>
+                    {
+                        Assert.Equal(d.z != 3, Dm.truthy(d.density));
+                        Assert.True(Dm.eq(d.elevator_status, d.z == 3 ? LIFT_PLATFORM_UNLOCKED : LIFT_PLATFORM_LOCKED));
+                    });
+                }
+            }
+        }
+
+        int destination = restricted ? 1 : 2;
+        cabin.Context.Act("move_lift", ("z", destination));
+        if (restricted)
+        {
+            RunUntil(w, () => rider.z == 2 && Moving(), 20 * Second, "return through the middle deck");
+            Assert.True(In(w, () => doors.All(d => Dm.truthy(d.density) && Dm.eq(d.elevator_status, LIFT_PLATFORM_LOCKED))));
+        }
+        Arrive(destination);
+        Assert.Equal(destination, Tile(w, rider).Z);
+        Assert.Equal((float)destination, In(w, () => lantern.current_lift_floor));
+        Assert.True(In(w, () => Dm.eq(panel.last_move_target, destination)));
+        Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
 
     [Fact]
     public void The_Outpost_has_its_crew_at_their_posts_and_power_light_gravity_and_air_that_stays_in()

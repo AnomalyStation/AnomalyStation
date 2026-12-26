@@ -19,6 +19,9 @@ public partial class datum_action_cooldown_mob_cooldown_goliath_tentacles : datu
         target = get_turf(target) as atom;
         if (Dm.num(get_dist(owner, target)) > max_range)
             return FALSE;
+        // DEVIATION(DV1759): the tentacles come up only on a turf the goliath sees; tg's come up behind a wall too
+        if (!Dm.truthy(can_see(owner, target, max_range)))
+            return FALSE;
         return await base.PreActivate(target);
     }
 
@@ -30,6 +33,8 @@ public partial class datum_action_cooldown_mob_cooldown_goliath_tentacles : datu
         {
             turf adjacent_target = get_step(target, Dm.num(spawndir)) as turf;
             if (isgroundlessturf(adjacent_target) && !islava(adjacent_target))
+                continue;
+            if (!Dm.truthy(can_see(owner, adjacent_target, max_range + 1))) // DV1759
                 continue;
             if (isopenturf(adjacent_target) || ismineralturf(adjacent_target))
                 Dm.@new<obj_effect_goliath_tentacle>(adjacent_target);

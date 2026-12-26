@@ -343,6 +343,80 @@ public class NtosImageFileTests
     }
 
     [Fact]
+    public void ASiliconsCameraPictureIsShownInTheMessengerAndSentUnderItsOwnName()
+    {
+        var (r, bob) = Room(16208);
+        var alice = r.Join(6, 4, "Alice");
+        r.In(() => Waiting.NoSleep(bob.Robotize()));
+        r.Step(2 * Second);
+        var borg = r.In(() => Dm.each<mob_living_silicon_robot>(GLOB.silicon_mobs).Single());
+        var pda = r.In(() => Dm.@new<obj_item_modular_computer_pda_crew_assistant>(borg.loc));
+        var messenger = Install<datum_computer_file_program_messenger>(r, pda);
+        var other = Install<datum_computer_file_program_messenger>(r, r.In(() => Dm.@new<obj_item_modular_computer_pda_crew_assistant>(alice.loc)));
+        r.In(() =>
+        {
+            // a messenger is listed under the name on its PDA
+            pda.imprint_id("Borg", "Cyborg");
+            (other.computer as obj_item_modular_computer_pda).imprint_id("Alice", "Assistant");
+        });
+
+        datum_picture Shot(string name, int size) => r.In(() =>
+        {
+            var picture = Dm.@new<datum_picture>();
+            picture.picture_name = name;
+            picture.picture_image = size == 0 ? null : Made(name, size);
+            borg.aicamera.stored[picture] = TRUE;
+            return picture;
+        });
+        static icon Made(string name, int size)
+        {
+            string path = Anomaly.Core.DmShim.icon.RuntimePrefix + name + ".png";
+            DmWorldState.Current.AddRuntimeResource(path, Png(size, size));
+            return Dm.icon(Dm.resource(path)) as icon;
+        }
+        void Choose(string name)
+        {
+            r.In(() => borg.client.dm_tgui_output.Clear());
+            r.In(() =>
+            {
+                World w = World.Current;
+                object caller = w.usr;
+                w.usr = borg;
+                Waiting.Detach(messenger.ui_act("PDA_siliconSelectPhoto", Dm.list(), null));
+                w.usr = caller;
+            });
+            r.Step(4);
+            string window = r.In(() => borg.client.dm_tgui_output.Last(o => o.Kind == TguiOutputKind.Message && o.Json.Contains("ListInputWindow")).WindowId);
+            r.Command(() => ClientSeam.TguiMessage(borg.client, window, "act/submit", Dm.list(Dm.kv("entry", name))));
+            r.Step(6);
+        }
+        object Shown() => r.In(() => (Waiting.NoSleep(messenger.ui_data(borg)) as DmList)["selected_photo_path"]);
+
+        datum_picture first = Shot("First", 32), second = Shot("Second", 64);
+        Shot("Coming", 0);
+        Choose("Coming"); // its image has not come from the client yet: nothing is attached
+        Assert.Null(Shown());
+        Choose("First");
+        Assert.Equal(r.In(() => first.picture_image.dm_resource()), Shown());
+
+        r.In(() => Dm.@new<obj_machinery_telecomms_allinone_indestructible>(locate(10, 7, 1))); // the network that carries the message
+        r.Step(Second);
+        object sent = null;
+        async DmTask Send() => sent = await messenger.send_message(borg, "look", Dm.list(other));
+        r.In(() => Waiting.Detach(Send()));
+        r.Step(4);
+        Assert.True(Dm.truthy(sent));
+        Choose("Second"); // the next picture takes the temporary name: the sent one keeps its own
+        Assert.Equal(r.In(() => second.picture_image.dm_resource()), Shown());
+        r.In(() =>
+        {
+            var received = Dm.each<datum_pda_message>(((datum_pda_chat)other.saved_chats[other.saved_chats[1]]).messages).Single();
+            Assert.Equal(first.picture_image.dm_resource(), received.get_ui_data(alice)["photo_path"]);
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ARecordMadeFromAPhotoShowsThePhotoInItsPreviewAtATilesSize()
     {
         var (r, bob) = Room(16206);

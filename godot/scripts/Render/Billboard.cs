@@ -146,6 +146,25 @@ public partial class Billboard : Node3D
 
     private bool _castsShadow;
 
+    /// <summary>
+    /// The picture is the own body's, seen in first person (looking down at it): its shadow copy is on the own body's layer, which the own
+    /// flashlight's shadow leaves out, as it leaves out the shadow-only picture (the light is held before the body).
+    /// </summary>
+    public bool OwnBody
+    {
+        get => _ownBody;
+        set
+        {
+            if (value == _ownBody)
+                return;
+            _ownBody = value;
+            if (_instance != null)
+                Apply();
+        }
+    }
+
+    private bool _ownBody;
+
     /// <summary>D288 (the owner, 2026-10-29): the picture is not drawn, only its shadow is (the own body in first person); nothing without <see cref="CastsShadow"/>.</summary>
     public bool ShadowOnly
     {
@@ -219,7 +238,7 @@ public partial class Billboard : Node3D
             _shadow = new MeshInstance3D
             {
                 Name = "Shadow", Mesh = _box, MaterialOverride = _instance.MaterialOverride,
-                CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly, Layers = Anomaly.Client.Light.LightLayer.CharacterLayer,
+                CastShadow = GeometryInstance3D.ShadowCastingSetting.ShadowsOnly,
             };
             AddChild(_shadow); // after the picture's own instance: EntityLayer reads the quad as the first child
             _shadow.SetInstanceShaderParameter("sprite_volume", _spriteDepth > 0f);
@@ -233,6 +252,12 @@ public partial class Billboard : Node3D
             _shadow.SetInstanceShaderParameter("sway", _sway);
             _shadow.SetInstanceShaderParameter("depth_rank", _depthRank);
             _shadow.SetInstanceShaderParameter("depth_snap", _depthSnap);
+        }
+        uint layer = _ownBody ? Anomaly.Client.Light.LightLayer.OwnBodyLayer : Anomaly.Client.Light.LightLayer.CharacterLayer;
+        if (_shadow.Layers != layer)
+        {
+            _shadow.Visible = false; // hidden while its layer changes, as in Apply
+            _shadow.Layers = layer;
         }
         _shadow.Visible = true;
     }

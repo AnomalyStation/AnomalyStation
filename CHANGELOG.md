@@ -7,8 +7,29 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Lifts with a stop list show and accept only the floors they serve.
+
 ### Fixed
 
+- Maps up to 64 levels deep now load.
+- Pulling a fire alarm by hand, signaler or circuit closes the area's other fire doors, even after a hot or cold spot has closed some of them.
+- Changing decks no longer freezes the picture for a moment.
+- On stations with many decks, doors and changing lights hold up the picture less.
+- Lamps light the floors below them through open space for plants, reading and sleep too, not only for the eye.
+- The AI loses the picture of a camera on an upper floor as soon as it is cut.
+- A camera above a glass floor on the lowest level shows its picture and no longer freezes the AI's view around it.
+- In zero gravity you can steer into a doorway you face: the wall beside the door counts as a handhold on the diagonal.
+- Your own body no longer blocks your flashlight when you look down.
+- Silicons: a photo picked from your camera in the messenger is shown, and is sent with the message.
+- Character setup: the customization popup of a quirk opens at its full height.
+- Opening a door or using a machine with an empty hand in combat mode no longer sounds like a missed punch.
+- A slime feeding on you is drawn half see-through in front of you, so you can see it and pull it off.
+- A goliath's tentacles no longer come up behind walls.
+- Bees, butterflies, parrots, bats, carp and other small flyers hover over the floor instead of crawling on it.
+- Morgue and crematorium trays slide out without tearing up the floor, and bodies, body bags and items lie on them instead of vanishing.
+- Cyborgs: the camera no longer jumps while you type or weld.
 - On a table under a low ceiling your view stays below the ceiling, and everyone standing there is drawn no taller than the room above the table.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
@@ -114,6 +135,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A person who has lost both arms can no longer pull things: the pull ends when the last hand goes, and a hand back lets them pull again.
 - Linen bins and food processors stand on a table's top instead of clipping through it; the processor is slightly shorter to fit the ceiling.
 - The AI's core no longer twitches when its player holds a movement key: the keys fly the AI's eye and the core stays put.
+- A patient buckled to a stasis bed now lies along its mattress with the head at the raised headrest, instead of across the bed.
 
 ## [1.30.0-pre-alpha] - 2026-12-20
 

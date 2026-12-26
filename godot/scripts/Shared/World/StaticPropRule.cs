@@ -58,7 +58,8 @@ public static class StaticPropRule
     /// </summary>
     public static bool IsCandidate(string typePath, bool hasPos)
         // DV1103: the entity layer owns the same solid picture and hit geometry before and after a move.
-        => IsCore(typePath) || !hasPos && GroundSprite.For(typePath).Depth == 0f
+        // (a morgue's sliding tray is the batch's by its model; MapRenderer.OnSpawned hands over what lies on it)
+        => IsCore(typePath) || !hasPos && (GroundSprite.For(typePath).Depth == 0f || typePath == GroundSprite.MorgueContentType)
             && !(typePath != null && (typePath.StartsWith("/mob", StringComparison.Ordinal) && !typePath.StartsWith(MimicCratePrefix, StringComparison.Ordinal) || typePath == HotspotType || typePath == BlastType
             || typePath.StartsWith(ParticlePrefix, StringComparison.Ordinal) || typePath.StartsWith(PointArrowPrefix, StringComparison.Ordinal) || typePath == MiningPingType || typePath == HologramType || typePath == NarsieType || ShotLook.KindOf(typePath) != ShotKind.None
             || typePath.StartsWith(FoamedMetalPrefix, StringComparison.Ordinal) || typePath.StartsWith(WoodenBarricadePrefix, StringComparison.Ordinal)

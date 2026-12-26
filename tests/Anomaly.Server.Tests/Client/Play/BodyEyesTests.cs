@@ -1,4 +1,7 @@
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Icons;
+using Anomaly.Protocol;
+using Anomaly.Server.Tests.Client.Render;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -83,6 +86,33 @@ public class BodyEyesTests
         Assert.True(BodyEyes.For(drake, tall, covered: false).Value > WorldScale.WallHeight);
         Assert.Equal(WorldScale.WallHeight - BodyEyes.UnderCeiling, BodyEyes.For(drake, tall, covered: true).Value, 4);
         Assert.Equal(BodyEyes.MaxEye, BodyEyes.For(drake, 50f, covered: false).Value, 4); // a picture made absurd by an effect
+    }
+
+    [Fact]
+    public void What_is_drawn_over_a_body_does_not_count_to_its_height()
+    {
+        // a cyborg 28 rows tall; typing puts a bubble over its head, which made the picture taller and the camera rise
+        var body = new Raster(32, 32);
+        for (int row = 4; row < 32; row++)
+            body.Set(16, row, 0xFFFFFFFF);
+        var library = new IconLibrary(new MemoryIconFiles());
+        library.Register("borg.dmi", new FakeIcon().State("robot", 1, 1, body));
+        library.Register("talk.dmi", new FakeIcon().Solid("robot0", 0xFFFFFFFF));
+        var tables = new TestTables();
+        var compositor = new AppearanceCompositor(library);
+        TableRef bubble = tables.Add("talk.dmi", "robot0", e => e.PixelZ = 20);
+        TableRef quiet = tables.Add("borg.dmi", "robot"), typing = tables.Add("borg.dmi", "robot", e => e.Overlays.Add(bubble));
+        int Body(TableRef look)
+        {
+            Assert.True(compositor.TryCompose(tables, look, ByondDir.South, 0, out ComposedRaster picture));
+            return picture.Image.Height - picture.OriginY - compositor.RowsOverRoot(tables, look, picture).Value;
+        }
+        Assert.Equal(28, Body(quiet));
+        Assert.Equal(28, Body(typing));
+        // a body made of overlays (a monkey's limbs) has no picture of its own: its body mask measures it
+        TableRef limbs = tables.Add(null, null, e => e.Overlays.Add(quiet));
+        Assert.True(compositor.TryCompose(tables, limbs, ByondDir.South, 0, out ComposedRaster made));
+        Assert.Null(compositor.RowsOverRoot(tables, limbs, made));
     }
 
     [Fact]

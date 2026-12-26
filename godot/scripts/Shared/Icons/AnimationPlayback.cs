@@ -118,6 +118,21 @@ public static class AnimationPlayback
         return true;
     }
 
+    /// <summary>Whether a chain playing at <paramref name="renderTick"/> brings the thing in over the ground from a tile or more away (a morgue's sliding load).</summary>
+    public static bool FromNextTile(EntityAnimation animation, double renderTick, int ticksPerSecond)
+    {
+        foreach (AnimationTrack track in animation?.Tracks ?? Array.Empty<AnimationTrack>())
+        {
+            if (track.Steps.Length == 0 || track.Filter != 0 || !track.Child.IsNone || (Named(track) & (AnimatedVar.PixelX | AnimatedVar.PixelY)) == 0
+                || !TryTrack(track, (renderTick - track.StartTick) * 10.0 / ticksPerSecond, out _, out Vals end))
+                continue;
+            Vals start = From(track.Start, default);
+            if (Math.Abs(start.PX - end.PX) >= 32 || Math.Abs(start.PY - end.PY) >= 32)
+                return true;
+        }
+        return false;
+    }
+
     // A colour or alpha channel shown over one the picture was composed with (0 there: the picture has nothing to scale).
     private static double Factor(double shown, double composed)
         => composed <= 0 ? 1 : Math.Clamp(Math.Clamp(shown, 0, 255) / composed, 0, 4);

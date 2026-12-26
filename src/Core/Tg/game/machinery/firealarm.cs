@@ -294,7 +294,15 @@ public partial class obj_machinery_firealarm : obj_machinery
     public virtual void alarm(mob user = null, float? silent = null)
     {
         silent ??= FALSE;
-        if (!Dm.truthy(is_operational) || !Dm.truthy(can_trigger) || Dm.truthy(my_area?.fire))
+        // DEVIATION(DV1752): tg returns whenever the area's fire effect is on. A firelock's own trip closes only its merge group
+        // but turns the whole area's fire effect on (add_as_source), so tg's early return left the area's other firelocks open.
+        // A deliberate pull still closes them and marks the fault manual; firelocks already closed by a trip keep their own
+        // reset. A pull is deliberate when it has a user (a hand, the AI's or a cyborg's click, a trigger wire pulsed by hand
+        // with a multitool) or comes through deliberate_alarm (the circuit component's Set input, an assembly such as a
+        // signaler on the trigger wire). A fault that is already manual, or a trigger by an EMP (its own roll or its pulse of
+        // the trigger wire) or by damage, still returns as in tg. Pull and reset stay separate inputs, as in tg.
+        if (!Dm.truthy(is_operational) || !Dm.truthy(can_trigger)
+            || (Dm.truthy(my_area?.fire) && ((user == null && !pulling_deliberately) || my_area.fault_status == AREA_FAULT_MANUAL)))
             return;
         my_area.alarm_manager.send_alarm(ALARM_FIRE, my_area);
         // This'll setup our visual effects, so we only need to worry about the alarm
@@ -312,6 +320,23 @@ public partial class obj_machinery_firealarm : obj_machinery
         if (Dm.truthy(_listen_lookup?[COMSIG_FIREALARM_ON_TRIGGER])) // SEND_SIGNAL (__DEFINES/dcs/helpers.dm:7)
             _SendSignal(COMSIG_FIREALARM_ON_TRIGGER, Dm.list(this));
         update_use_power(ACTIVE_POWER_USE);
+    }
+
+    // DEVIATION(DV1752): a pull with no user that is still deliberate, from the circuit component's Set input or an assembly
+    // such as a signaler on the trigger wire. alarm() reads the flag and never sleeps, so it cannot leak to another pull.
+    private bool pulling_deliberately;
+
+    public void deliberate_alarm(float? silent = null)
+    {
+        pulling_deliberately = true;
+        try
+        {
+            alarm(null, silent);
+        }
+        finally
+        {
+            pulling_deliberately = false;
+        }
     }
 
     /**
@@ -940,7 +965,7 @@ public partial class obj_item_circuit_component_firealarm : obj_item_circuit_com
     public override object input_received(datum_port_input port = null, DmList return_values = null)
     {
         if (COMPONENT_TRIGGERED_BY(alarm_trigger, port))
-            attached_alarm?.alarm();
+            attached_alarm?.deliberate_alarm(); // DEVIATION(DV1752): the Set input is a deliberate pull (tg: alarm())
 
         if (COMPONENT_TRIGGERED_BY(reset_trigger, port))
             attached_alarm?.reset();
