@@ -14,8 +14,6 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Maps up to 64 levels deep now load.
-### Fixed
-
 - Pulling a fire alarm by hand, signaler or circuit closes the area's other fire doors, even after a hot or cold spot has closed some of them.
 - Changing decks no longer freezes the picture for a moment.
 - On stations with many decks, doors and changing lights hold up the picture less.
@@ -23,6 +21,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The AI loses the picture of a camera on an upper floor as soon as it is cut.
 - A camera above a glass floor on the lowest level shows its picture and no longer freezes the AI's view around it.
 - In zero gravity you can steer into a doorway you face: the wall beside the door counts as a handhold on the diagonal.
+- Your own body no longer blocks your flashlight when you look down.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 
