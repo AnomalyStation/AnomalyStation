@@ -219,6 +219,9 @@ public partial class LightLayer : Node3D
     /// <summary>The face of the door standing at a cell (<see cref="DoorAxis"/>: NORTH, EAST, 0 for none; the map renderer's), so a closed door's cell is lit by its sides (<see cref="DoorCellLight"/>); null: no doors.</summary>
     public Func<int, int, int, byte> DoorFaceAt { get; set; }
 
+    /// <summary>Whether a ladder's hatch is open in the floor of a cell (<see cref="ReplicaLightCells.LadderHoleAt"/>).</summary>
+    public Func<int, int, int, bool> LadderHoleAt { get; set; }
+
     private LightState _ownLight;
 
     /// <summary>The number of other flashlights' spots drawn now (DV62).</summary>
@@ -383,7 +386,7 @@ public partial class LightLayer : Node3D
             _replica = feed.Replica;
             MapGrid map = feed.Map;
             _levels = map.Levels;
-            _cells = new ReplicaLightCells(_replica, map.Width, map.Height);
+            _cells = new ReplicaLightCells(_replica, map.Width, map.Height) { LadderHoleAt = (x, y, z) => LadderHoleAt?.Invoke(x, y, z) ?? false };
             _doorCells = NewDoorCells();
             _replica.LightChanged += OnLightChanged;
             _replica.StarlightChanged += OnStarlightChanged;
@@ -452,6 +455,13 @@ public partial class LightLayer : Node3D
 
     /// <summary>What <see cref="DoorFaceAt"/> says of a cell may have changed: a door came, went or turned there.</summary>
     public void DoorFaceChanged(int x, int y, int z) => _doorCells?.Touch(x, y, z);
+
+    /// <summary>What <see cref="LadderHoleAt"/> says of a cell changed: the cell under it lets the sun in, or no longer.</summary>
+    public void LadderHoleChanged(int x, int y, int z)
+    {
+        if (_cells != null && x >= 1 && y >= 1 && x <= _cells.MaxX && y <= _cells.MaxY)
+            SkyColumnChanged(x, y, z - 1);
+    }
 
     private DoorCellMap NewDoorCells() => new(_cells, (x, y, z) => DoorFaceAt?.Invoke(x, y, z) ?? 0);
 
@@ -824,15 +834,20 @@ public partial class LightLayer : Node3D
             _stackLight?.OpeningChanged(x, y, z + 1); // (its ceiling is the cell above's floor)
             // a door, a wall or a ceiling changed what is open to the sky (D288); D325: on a stack it changes its column on every level under it
             // too, refilled at once (the whole stack is refilled only when it is entered)
-            if (_stack.Contains(z))
-            {
-                if (!_exteriorFull) // (else the upload fills the whole stack)
-                    RefillSkyColumn(x, y);
-                _exteriorDirty |= _exteriorFull || _exteriorChanged.Count > 0;
-            }
-            else
-                _skyByZ.Remove(z); // another stack's: refilled when it is entered
+            SkyColumnChanged(x, y, z);
         }
+    }
+
+    private void SkyColumnChanged(int x, int y, int z)
+    {
+        if (_stack.Contains(z))
+        {
+            if (!_exteriorFull) // (else the upload fills the whole stack)
+                RefillSkyColumn(x, y);
+            _exteriorDirty |= _exteriorFull || _exteriorChanged.Count > 0;
+        }
+        else
+            _skyByZ.Remove(z); // another stack's: refilled when it is entered
     }
 
     // Refills the kept sky masks of the stack's levels at column (x, y) and notes the levels where it changed; a stack whose masks are not all kept is

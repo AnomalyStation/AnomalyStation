@@ -372,7 +372,7 @@ the share so mesons and night vision see as far as before. At a share of 0 the t
   second over the mask below; it fades over 0.5 s), so deep inside the station its shadow pass is not drawn at all.
 - **The light of space** (`SkyLight`): `anomaly_exterior` is one byte per tile of the camera's level, 255 where the cell is open to
   the sky (`ILightCells.IsOpenToSky`: not opaque and no metal ceiling, `ReplicaLightCells` reads the ceilings) and 127 where light
-  passes a covered cell's head (`LightPassesHead`: no ceiling, or a glass one; only the sun's ceilings read it), updated per cell
+  passes a covered cell's head (`LightPassesHead`: no ceiling, a glass one, or a ladder's hatch; only the sun's ceilings read it), updated per cell
   from the replica's cell changes. A material adds `ALBEDO * anomaly_sky_light(world_pos, world_normal)`: the cell half a tile along
   its normal (a hull's outer face reads the space before it), blended between tile centres, times an ambient cube by the normal:
   tg's `COLOR_STARLIGHT` from above (0.9) and the sides (0.7), the magma planet's red (1, 0.3, 0.08) from below (1.1) and a little

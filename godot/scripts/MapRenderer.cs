@@ -119,6 +119,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>What <see cref="DoorFaceAt"/> says of a cell may have changed: a door came, went or turned (the light layer keeps its answers).</summary>
     public event Action<int, int, int> DoorFaceChanged;
 
+    /// <summary>Whether a ladder's hatch is cut out of the floor at a cell, and of the ceiling under it (<see cref="PlanIndex.Holes"/>).</summary>
+    public bool LadderHoleAt(int x, int y, int z) => _plan != null && _plan.Index.Holes.Contains((x, y, z));
+
+    /// <summary>A ladder's hatch was cut or closed: <see cref="LadderHoleAt"/> says something else of the cell.</summary>
+    public event Action<int, int, int> LadderHoleChanged;
+
     /// <summary>Static props (billboards and decals) and pieces in the batches now.</summary>
     public int PropCount => _records.Values.Count(r => r.Placed.Kind != PlacedKind.Piece);
 
@@ -570,6 +576,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _turfDirty.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z));
         if (z > 1)
             _turfDirty.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z - 1));
+        LadderHoleChanged?.Invoke(x, y, z);
     }
 
     // A smoothing wall at (x, y, z): one a wall joins (a diagonal one keeps the inside of a corner framed).

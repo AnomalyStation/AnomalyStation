@@ -90,6 +90,22 @@ public class SunCeilingTests
     }
 
     [Fact]
+    public void TheSunFallsThroughALaddersHatchWhileItIsOpen()
+    {
+        var map = new MapGrid { Width = 3, Height = 1, Levels = 2 };
+        map.TurfTypes.AddRange(new[] { Iron, Glass, Gap, Wall });
+        foreach (string turf in new[] { Iron, Iron, Wall, Iron, Iron, Iron })
+            Add(map, turf, 1);
+        map.Ceilings.Add(new(2, 1, 1, CeilingState.Of(CeilingState.Plating))); // the hatch is cut out of the ceiling under it too
+        ReplicaWorld replica = Replica(map);
+        var holes = new HashSet<(int, int, int)> { (2, 1, 2), (3, 1, 2) };
+        bool Hole(int x, int y, int z) => holes.Contains((x, y, z));
+        Assert.Equal(new byte[] { 0, 0, SkyLight.OpenAbove, 0 }, Masks(replica, Hole)[0][4..]); // over the wall there is nothing to fall into
+        holes.Clear();
+        Assert.Equal(new byte[] { 0, 0, 0, 0 }, Masks(replica, Hole)[0][4..]);
+    }
+
+    [Fact]
     public void TheShaderAsksTheCeilingsForEveryPoint()
     {
         string shader = File.ReadAllText(RepoFile("godot", "shaders", "light_grid.gdshaderinc"));
@@ -149,9 +165,9 @@ public class SunCeilingTests
     }
 
     // both decks' masks, lower first, filled in one pass; every cell is what SkyLight.At says of it alone
-    private static byte[][] Masks(ReplicaWorld replica)
+    private static byte[][] Masks(ReplicaWorld replica, Func<int, int, int, bool> holes = null)
     {
-        var cells = new ReplicaLightCells(replica, replica.Map.Width, replica.Map.Height);
+        var cells = new ReplicaLightCells(replica, replica.Map.Width, replica.Map.Height) { LadderHoleAt = holes };
         int w = cells.MaxX + 1;
         var levels = new[] { new byte[w * (cells.MaxY + 1)], new byte[w * (cells.MaxY + 1)] };
         cells.FillSkyStack(levels, 1);

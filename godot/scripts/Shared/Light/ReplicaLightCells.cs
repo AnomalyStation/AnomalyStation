@@ -53,8 +53,15 @@ public sealed class ReplicaLightCells : ILightCells
     public bool OpensBelow(int x, int y, int z)
         => _world.IsLinkedBelow(z) && !_world.IsOpaque(x, y, z) && IsVoid(_world.TurfTypeAt(x, y, z)) && !_world.CeilingAt(x, y, z - 1).Sealed;
 
+    /// <summary>Whether a ladder's hatch is open in the floor of a cell, and in the ceiling under it (the map renderer's plan knows them); null: nowhere.</summary>
+    public Func<int, int, int, bool> LadderHoleAt { get; init; }
+
     public bool LightPassesHead(int x, int y, int z)
-        => _world.CeilingAt(x, y, z).TransmitsLight && (!_world.IsLinkedBelow(z + 1) || SeesThrough(_world.TurfTypeAt(x, y, z + 1))) && !FillsTile(x, y, z);
+        => (_world.CeilingAt(x, y, z).TransmitsLight && (!_world.IsLinkedBelow(z + 1) || SeesThrough(_world.TurfTypeAt(x, y, z + 1))) || HatchOver(x, y, z))
+            && !FillsTile(x, y, z);
+
+    // The hatch is smaller than its tile: the shadow map draws its rim.
+    private bool HatchOver(int x, int y, int z) => LadderHoleAt?.Invoke(x, y, z + 1) == true && _world.IsLinkedBelow(z + 1);
 
     private bool SeesThrough(string type) => IsVoid(type) || TurfStyle.GlassFloor(type);
 
@@ -82,7 +89,7 @@ public sealed class ReplicaLightCells : ILightCells
                     bool opaque = _world.IsOpaque(x, y, z);
                     var ceiling = _world.CeilingAt(x, y, z);
                     bool clear = open && !opaque && ceiling.TransmitsLight;
-                    levels[i][y * w + x] = clear ? SkyLight.Open : through && ceiling.TransmitsLight && !FillsTile(x, y, z) ? SkyLight.OpenAbove : (byte)0;
+                    levels[i][y * w + x] = clear ? SkyLight.Open : (through && ceiling.TransmitsLight || HatchOver(x, y, z)) && !FillsTile(x, y, z) ? SkyLight.OpenAbove : (byte)0;
                     string type = _world.TurfTypeAt(x, y, z);
                     open = clear && IsVoid(type);
                     through = SeesThrough(type);
