@@ -291,8 +291,8 @@ internal static class MapTextReader
                     }
                     string[] size = line.Split(' ');
                     if (size.Length != 4 || size[0] != "size"
-                        || !TryInt(size[1], 1, 255, out width) || !TryInt(size[2], 1, 255, out height) || !TryInt(size[3], 1, 16, out levels))
-                        throw new MapTextException(sourceName, number, "expected 'size <W> <H> <Z>' (1 to 255, 1 to 255, 1 to 16)");
+                        || !TryInt(size[1], 1, 255, out width) || !TryInt(size[2], 1, 255, out height) || !TryInt(size[3], 1, MapDocument.MaxLevels, out levels))
+                        throw new MapTextException(sourceName, number, $"expected 'size <W> <H> <Z>' (1 to 255, 1 to 255, 1 to {MapDocument.MaxLevels})");
                     tiles = new int[width * height * levels];
                     header = 2;
                     continue;
@@ -375,7 +375,7 @@ internal static class MapTextReader
         x = y = z = 0;
         if (!line.StartsWith("[chunk ", StringComparison.Ordinal) || line[^1] != ']') return false;
         string[] parts = line.Substring(7, line.Length - 8).Split(' ');
-        return parts.Length == 3 && TryInt(parts[0], 1, 255, out x) && TryInt(parts[1], 1, 255, out y) && TryInt(parts[2], 1, 16, out z);
+        return parts.Length == 3 && TryInt(parts[0], 1, 255, out x) && TryInt(parts[1], 1, 255, out y) && TryInt(parts[2], 1, MapDocument.MaxLevels, out z);
     }
 
     // A decimal integer in [min, max] without sign, padding or leading zeros.
