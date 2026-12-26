@@ -16813,7 +16813,7 @@ default /turf/open/space/basic | /area/space
 131,181: /obj/structure/cable | /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "hosspace"; name = "Space Shutters"} | /turf/open/floor/iron/dark | /area/station/command/heads_quarters/hos
 133,181: /turf/closed/wall | /area/station/commons/fitness/recreation
 134,181: /turf/open/floor/iron/freezer | /area/station/commons/fitness/recreation
-135,181: /obj/machinery/shower/directional/south | /obj/structure/curtain{dir = 1} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/machinery/door/window/left/directional/south{name = "Shower"} | /turf/open/floor/iron/freezer | /area/station/commons/fitness/recreation
+135,181: /obj/machinery/shower/directional/south | /obj/structure/curtain{dir = 10} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/machinery/door/window/left/directional/south{name = "Shower"} | /turf/open/floor/iron/freezer | /area/station/commons/fitness/recreation
 136,181: /turf/closed/wall | /area/station/commons/fitness/recreation
 137,181: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/item/kirbyplants/organic/plant14 | /turf/open/floor/iron/dark | /area/station/commons/fitness/recreation
 138,181: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/station/commons/fitness/recreation

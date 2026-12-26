@@ -1,4 +1,5 @@
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Play;
 using Anomaly.Client.Shared.World;
 using Xunit.Abstractions;
 
@@ -225,15 +226,20 @@ public sealed class WalkFix2DoorTests : WalkFixBase
     }
 
     [Theory]
-    [InlineData(2, 1)] // the default: across the passage between the walls east and west
-    [InlineData(1, 1)]
-    [InlineData(4, 4)] // turned by the mapper: as it says, whatever is around it
-    [InlineData(8, 4)]
-    public void ACurtainHangsAsItsDirSaysAndAcrossThePassageByDefault(int dir, int face)
+    [InlineData(2, 1, 2)] // the default: across the passage between the walls east and west
+    [InlineData(2, 1, 1, true)] // ... on its open side
+    [InlineData(1, 1, 1)] // pointed by the mapper: the edge it says, whatever is around it
+    [InlineData(10, 1, 2, true)]
+    [InlineData(4, 4, 4)]
+    [InlineData(8, 4, 8)]
+    public void ACurtainHangsOnTheEdgeItsDirSaysAndAcrossThePassageByDefault(int dir, int face, int edge, bool wallSouth = false)
     {
         Assert.True(ChunkPlanner.TryPlace(new PlanEntity(9, "/obj/structure/curtain", 5, 5, 1, (byte)dir, Anomaly.Protocol.TableRef.Public(9), 0, 0, Anomaly.Protocol.LightState.None, "bathroom-open"),
-            (x, y, z) => x is 4 or 6, (x, y, z) => x is 4 or 6, out Placed placed));
+            (x, y, z) => x is 4 or 6 || wallSouth && y == 4, (x, y, z) => x is 4 or 6 || wallSouth && y == 4, out Placed placed));
         Assert.Equal(face, placed.Face);
+        Assert.Equal(edge, ChunkPlanner.CurtainEdge(placed));
+        PieceBox box = Assert.Single(PieceBoxes.For(placed, 3.0, open: false)); // aimed at where it is drawn
+        Assert.Equal((placed.OffsetX, placed.OffsetY), ((float)(box.MinEast + box.MaxEast) / 2, (float)(box.MinNorth + box.MaxNorth) / 2));
     }
 
     [Fact]

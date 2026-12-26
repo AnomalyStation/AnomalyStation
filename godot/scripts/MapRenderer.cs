@@ -1443,7 +1443,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (again.Face != 0 && again.Shape is RenderKind.Airlock or RenderKind.PodDoor or RenderKind.Firelock)
             _plan.Index.DoorFaces[cell] = again.Face;
         DoorFaceChanged?.Invoke(cell.X, cell.Y, cell.Z);
-        if (again.Face == record.Placed.Face)
+        if (again.Face == record.Placed.Face && again.OffsetX == record.Placed.OffsetX && again.OffsetY == record.Placed.OffsetY)
             return;
         record.Placed = again;
         BuildInstances(record);
@@ -1953,7 +1953,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             origin += p.Face is ByondDirConst.North or ByondDirConst.South ? new Vector3(p.OffsetX, 0, 0) : new Vector3(0, 0, -p.OffsetX);
         var basis = new Basis(Vector3.Up, yaw);
         if (p.Shape == RenderKind.Curtain)
+        {
+            origin += new Vector3(p.OffsetX, 0f, -p.OffsetY); // at its edge of the tile
             basis *= Basis.FromScale(new Vector3(1f, 1f, CurtainThin)); // a cloth sheet, not the pod door's 24 cm slab it borrows
+        }
         if (p.Shape == RenderKind.LightFixture)
             basis *= Basis.FromScale(new Vector3(record.LampHalfWidth / WorldGeometry.LampHalfWidth, record.LampHalfHeight / WorldGeometry.LampHalfHeight, 1f));
         float glow = p.Shape == RenderKind.LightFixture && LightIsOn(record) ? 1f : 0f;
@@ -3553,9 +3556,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public bool OpenBelow(int x, int y, int z)
         => _replica != null && z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void;
 
-    /// <summary>The way a curtain is drawn to hang (NORTH or EAST); 0 for any other thing.</summary>
+    /// <summary>The edge of its tile a curtain is drawn to hang on; 0 for any other thing.</summary>
     public byte CurtainFace(long entityId)
-        => _records.TryGetValue(entityId, out StaticRecord record) && record.Placed.Shape == RenderKind.Curtain ? record.Placed.Face : (byte)0;
+        => _records.TryGetValue(entityId, out StaticRecord record) && record.Placed.Shape == RenderKind.Curtain ? ChunkPlanner.CurtainEdge(record.Placed) : (byte)0;
 
     /// <summary>True when a 3D model draws the static thing (its way to face is the model's turn; a picture's is one of its sides).</summary>
     public bool DrawnByModel(long entityId) => _records.TryGetValue(entityId, out StaticRecord record) && (record.Model != null || record.ModelOverride != null);

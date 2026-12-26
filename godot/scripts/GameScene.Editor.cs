@@ -1218,7 +1218,7 @@ public partial class GameScene
         if (map.InStep)
             return;
         // the way a thing is seen to face: the game turns some by its own rules (a closet away from the wall behind it), whatever the map says,
-        // and a curtain hangs across its passage
+        // and a curtain nobody pointed hangs on its open side
         int Facing(int x, int y, int z, int member)
             => _editor.Feed.Shown && _editor.Feed.ThingOf(x, y, z, member) is var id and not 0 && _editor.Feed.Replica.TryGet(id, out ReplicaEntity thing)
                 ? _map.CurtainFace(id) is var hangs and not 0 ? hangs : thing.State.Dir : 0;
@@ -1502,7 +1502,7 @@ public partial class GameScene
         if (dir == 0 || !MapEdits.IsThing(bare.Path))
             return bare;
         // a family with tg's directional types hangs on that side of its tile (a lamp, an alarm); anything else is turned that way
-        return MapEdits.Directional(bare.Path, dir) != null ? MapEdits.Mounted(bare, dir) : MapEdits.WithVar(bare, "dir", dir.ToString(CultureInfo.InvariantCulture));
+        return MapEdits.Directional(bare.Path, dir) != null ? MapEdits.Mounted(bare, dir) : MapEdits.WithVar(bare, "dir", MapTurns.Pointed(bare.Path, dir).ToString(CultureInfo.InvariantCulture));
     }
 
     // A type was chosen in the palette: it is what the place tool places now.

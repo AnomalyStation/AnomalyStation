@@ -52,11 +52,15 @@ public sealed class MapTurnsTests
         // a turf turns the dir it has, an area nothing
         Assert.Equal("/turf/open/floor/iron", Text(MapTurns.Turned(Member("/turf/open/floor/iron"), clockwise: true)));
         Assert.Equal("/turf/open/floor/iron{dir = 4}", Text(MapTurns.Turned(Member("/turf/open/floor/iron{dir = 1}"), clockwise: true)));
-        // a curtain turns from the way it hangs, between its two ways; an unseen one the map does not turn is left to its surroundings
+        // a curtain turns from the edge it hangs on, south written as south-west; an unseen one the map does not point is left to its surroundings
         Assert.Equal("/obj/structure/curtain{dir = 4}", Text(MapTurns.Turned(Member("/obj/structure/curtain{dir = 1}"), clockwise: true, facing: 1)));
-        Assert.Equal("/obj/structure/curtain{dir = 1}", Text(MapTurns.Turned(Member("/obj/structure/curtain"), clockwise: true, facing: 4)));
+        Assert.Equal("/obj/structure/curtain{dir = 10}", Text(MapTurns.Turned(Member("/obj/structure/curtain"), clockwise: true, facing: 4)));
+        Assert.Equal("/obj/structure/curtain{dir = 8}", Text(MapTurns.Turned(Member("/obj/structure/curtain{dir = 10}"), clockwise: true)));
         Assert.Equal("/obj/structure/curtain", Text(MapTurns.Turned(Member("/obj/structure/curtain"), clockwise: true)));
         Assert.Equal("/area/space", Text(MapTurns.Turned(Member("/area/space"), clockwise: true)));
+        // a curtain pointed south says so, not what its surroundings say; anything else takes the dir as it is
+        Assert.Equal(new byte[] { 1, 10, 4, 8 }, new byte[] { 1, 2, 4, 8 }.Select(dir => MapTurns.Pointed("/obj/structure/curtain/cloth", dir)));
+        Assert.Equal(2, MapTurns.Pointed("/obj/structure/chair", 2));
     }
 
     [Fact]

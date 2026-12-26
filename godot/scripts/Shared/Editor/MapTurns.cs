@@ -63,6 +63,13 @@ public static class MapTurns
     }
 
     /// <summary>
+    /// The <c>dir</c> to write for a type a mapper points <paramref name="dir"/>. A curtain's SOUTH leaves its edge to what is around it
+    /// (<see cref="ChunkPlanner.CurtainEdgeOf"/>), so one pointed south gets SOUTHWEST.
+    /// </summary>
+    public static byte Pointed(string path, byte dir)
+        => dir == ByondDirConst.South && PropKinds.Classify(path) == RenderKind.Curtain ? (byte)(ByondDirConst.South | ByondDirConst.West) : dir;
+
+    /// <summary>
     /// A member turned a quarter. A thing hung on a wall of its tile by its type (tg's <c>/directional/north</c> family) becomes the type of the next
     /// wall. Any other thing gets its <c>dir</c> written, turned from <paramref name="facing"/>: the way it is seen to face (the game turns a
     /// closet away from the wall behind it, and a random spawner's pick shows another way than the map says), or 0 for what the map says. A turf
@@ -92,10 +99,9 @@ public static class MapTurns
             return turned;
         if (PropKinds.Classify(member.Path) == RenderKind.Curtain)
         {
-            // A curtain hangs one of two ways, and SOUTH leaves the way to what is around it (ChunkPlanner): it turns from the way it is seen to
-            // hang between NORTH and EAST; one nobody sees and the map does not turn follows its surroundings, which turn with it.
-            int hangs = facing > 0 ? facing : DirOf(member);
-            return facing <= 0 && hangs == 2 ? turned : MapEdits.WithVar(turned, "dir", hangs is 4 or 8 ? "1" : "4");
+            // It turns from the edge it is seen to hang on; one nobody sees and the map does not point follows its surroundings, which turn with it.
+            int edge = facing > 0 ? facing : ChunkPlanner.CurtainEdgeOf((byte)DirOf(member));
+            return edge == 0 ? turned : MapEdits.WithVar(turned, "dir", Pointed(member.Path, (byte)Dir(edge, clockwise)).ToString(CultureInfo.InvariantCulture));
         }
         int now = said || facing <= 0 ? DirOf(member) : facing;
         return MapEdits.WithVar(turned, "dir", Dir(now, clockwise).ToString(CultureInfo.InvariantCulture));
