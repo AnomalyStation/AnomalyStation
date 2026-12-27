@@ -802,7 +802,8 @@
     {
       // tg's large airlock (multi_tile/public/glass.dmi, airlock.dm multi_tile): one model over its own tile and its filler's, half a tile toward the filler.
       // Its sprite is a 64 x 64 frame drawn from above for EAST and WEST, so the model keeps its own texture (the south frame) and turns with its dir.
-      // The leaves part sideways and the middle panel rises into the lintel, as tg's opening frames.
+      // The leaves part sideways and the middle panel rises into the lintel, as tg's opening frames. Open, each leaf keeps the foot of its slanted edge in the
+      // doorway and the middle panel three sprite pixels under the lintel, as tg's open frame (a hair less than the pixels, so no face lies in the ceiling's plane).
       "id": "public_airlock_large",
       "icons": [ "icons/obj/doors/airlocks/multi_tile/public/glass.dmi" ],
       "rule": "airlock",
@@ -812,9 +813,9 @@
       "source": { "width": 2.0, "height": 2.0 },
       "fit": { "width": "tile", "height": "wall" },
       "parts": {
-        "left": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Door_Left", "slide": -1.5 },
-        "right": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Door_Right", "slide": 1.5 },
-        "centre": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Centre_lift", "slide": [0, 2.0] }
+        "left": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Door_Left", "slide": -1.125 },
+        "right": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Door_Right", "slide": 1.125 },
+        "centre": { "file": "doors/public_glass_large/public_glass_large.glb", "node": "public_glass_large_Centre_lift", "slide": [0, 1.82] }
       }
     },
     {

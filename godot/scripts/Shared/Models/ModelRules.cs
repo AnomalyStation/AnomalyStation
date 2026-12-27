@@ -82,13 +82,16 @@ public static class ModelRules
     /// </summary>
     public static float AzimuthOf(float a, float b) => MathF.Atan2(b, a) * 180f / MathF.PI;
 
+    /// <summary>Whether a two-tile door's second tile is north of its own (<c>get_adjusted_dir</c>: EAST or WEST); else it is east.</summary>
+    public static bool SpansNorth(byte dir) => dir is ByondDirConst.East or ByondDirConst.West;
+
     private static ModelPlacement[] ChooseUnturned(ModelEntry entry, string iconState, byte dir, byte face)
     {
         switch (entry.Rule)
         {
             case ModelRule.Airlock:
                 // a two-tile door turns its +x toward its filler: east (unturned) for NORTH or SOUTH, north (a quarter turn west) for EAST or WEST
-                float yaw = entry.MultiTile ? (dir is ByondDirConst.East or ByondDirConst.West ? TileSpace.DirYaw(ByondDirConst.West) : 0f)
+                float yaw = entry.MultiTile ? (SpansNorth(dir) ? TileSpace.DirYaw(ByondDirConst.West) : 0f)
                     : TileSpace.DirYaw(face == 0 ? ByondDirConst.North : face);
                 return entry.Parts.Keys.Select(part => new ModelPlacement(part, yaw)).ToArray();
             case ModelRule.Crate:

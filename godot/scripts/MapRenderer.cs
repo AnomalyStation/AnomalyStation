@@ -3854,7 +3854,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 case PlacedKind.Piece:
                     bool open = PieceOpen(record);
                     bool standalone = p.Shape == RenderKind.Grille && !_plan.Index.Windows.Contains((p.X, p.Y, p.Z));
-                    foreach (PieceBox box in AcrossGlass(p) ? PieceBoxes.AcrossGlass(p, wall, open) : PieceBoxes.For(p, wall, open, standalone))
+                    foreach (PieceBox box in record.Model is { MultiTile: true } ? PieceBoxes.TwoTileDoor(wall, open, ModelRules.SpansNorth(record.Entity.State.Dir))
+                        : AcrossGlass(p) ? PieceBoxes.AcrossGlass(p, wall, open) : PieceBoxes.For(p, wall, open, standalone))
                     {
                         PickShape piece = PickShape.BoxOf(p.EntityId, PickSurface.Piece, p.X, p.Y, p.Z, cx + box.MinEast, cy + box.MinNorth, box.MinUp, cx + box.MaxEast, cy + box.MaxNorth, box.MaxUp, wall);
                         // a table's top is picked thicker than drawn: what stands on it (a microwave) keeps the click at its foot (the owner, 2026-10-20)
@@ -3942,12 +3943,24 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
     }
 
+    private static readonly bool[] SecondTileWays = { false, true };
+
     private IEnumerable<StaticRecord> PickRecords(int x, int y, int z, List<StaticRecord> here)
     {
         if (here != null)
             foreach (StaticRecord record in here)
                 if (HungLevels(record) == 0)
                     yield return record;
+
+        // A two-tile door is recorded on its own tile only: its second one, east or north of it, picks it too.
+        foreach (bool north in SecondTileWays)
+        {
+            if (!_byCell.TryGetValue((north ? x : x - 1, north ? y - 1 : y, z), out List<StaticRecord> beside))
+                continue;
+            foreach (StaticRecord record in beside)
+                if (record.Model is { MultiTile: true } && ModelRules.SpansNorth(record.Entity.State.Dir) == north)
+                    yield return record;
+        }
 
         // A cobweb on a lower turf can hang here only through an open shaft.
         for (int below = 1; below < z && OpenBelow(x, y, z - below + 1); below++)

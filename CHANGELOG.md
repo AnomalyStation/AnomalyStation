@@ -44,6 +44,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A crate opened, shut or locked while you pull it no longer has its body drawn away from its lid.
 - Security records: posters and rapsheets carry the header, alias and description you typed.
 - Security records: details you type between the two clicks of Create are kept.
+- Wide two-tile glass airlocks can be aimed at, clicked and walked open on both halves, and their leaves' edges stay visible when open.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 
