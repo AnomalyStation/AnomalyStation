@@ -1320,6 +1320,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 _retryUnfinished = true;
                 break;
             }
+            if (NewLookLoading(record))
+                continue; // another thing's sheet landed: this one stays drawn as it was until its own is in
             int misses = _textures.Library.PendingMisses, pending = _models?.PendingTextures ?? 0;
             _iconsCanWait = true;
             BuildInstances(record);

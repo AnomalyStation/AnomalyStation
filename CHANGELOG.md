@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- A table flipped for the first time no longer disappears for a moment while the pictures of other things load.
+
 ## [1.32.0-pre-alpha] - 2026-12-27
 
 ### Protocol
