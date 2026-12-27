@@ -159,24 +159,52 @@ public class OverheadSightTests
     }
 
     [Fact]
-    public void AnAnswerFollowsADoorAndCostsAFewLinesTenTimesASecond()
+    public void AnAnswerFollowsADoorAndCostsAFewLinesFourTimesASecond()
     {
         var rooms = new Rooms();
         OverheadSight sight = From(rooms, 5, 5, 1 + Eye);
         Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0));
         rooms.DoorShut(true);
         Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.05));
-        Assert.False(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.11)); // the line still hangs there, and goes
+        Assert.False(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.25)); // the line still hangs there, and goes
         rooms.DoorShut(false);
-        Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.22)); // and comes back for the rest of its life
+        Assert.False(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.45));
+        Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.5)); // and comes back for the rest of its life
+        rooms.DoorShut(true);
+        Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.6, since: 0.3));
+        Assert.False(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.61, since: 0.61)); // a new line is looked for at once
+        rooms.DoorShut(false);
 
         long before = sight.Lines;
         for (int frame = 0; frame < 200; frame++)
             Assert.False(sight.SeesBody(2, new SightPoint(11, 9, 1), 1 + frame / 200.0));
-        Assert.InRange(sight.Lines - before, 10, 44);
+        Assert.InRange(sight.Lines - before, 10, 20); // the first look, one for its turn and three more
         for (int id = 3; id < 2000; id++) // the ones not asked for again are let go
             sight.SeesBody(id, new SightPoint(3, 9, 1), 10 + id);
         Assert.False(sight.SeesBody(2, new SightPoint(11, 9, 1), 5000));
+    }
+
+    [Fact]
+    public void ACrowdThatStartsTogetherIsNotLookedForInOneFrame()
+    {
+        OverheadSight sight = From(new Rooms(), 5, 5, 1 + Eye);
+        Assert.Equal(8 * 4, Frame(0)); // new: all at once
+        long most = 0, all = 0;
+        for (int frame = 1; frame <= 256; frame++)
+        {
+            long lines = Frame(frame / 256.0);
+            (most, all) = (Math.Max(most, lines), all + lines);
+        }
+        Assert.Equal(4, most); // one of them
+        Assert.InRange(all, 8 * 4 * 4, 8 * 4 * 5);
+
+        long Frame(double now)
+        {
+            long before = sight.Lines;
+            for (int id = 1; id <= 8; id++)
+                Assert.False(sight.SeesBody(id, new SightPoint(11, 9, 1), now));
+            return sight.Lines - before;
+        }
     }
 
     [Fact]

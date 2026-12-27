@@ -12,7 +12,7 @@ public partial class EntityLayer
     public OverheadSight Overhead { get; set; }
 
     /// <summary>Whether the viewer sees the speaker <paramref name="id"/>: the own body and a mob seen through the walls (<see cref="SeeMobs"/>) always.</summary>
-    public bool SeesSpeaker(long id, double now)
+    public bool SeesSpeaker(long id, double now, double since)
     {
         if (Overhead == null || id == _ownId)
             return true;
@@ -35,7 +35,7 @@ public partial class EntityLayer
         {
             return false;
         }
-        return (InSight == null || InSight(x, y, z)) && Overhead.SeesBody(id, feet, now);
+        return (InSight == null || InSight(x, y, z)) && Overhead.SeesBody(id, feet, now, since);
     }
 
     // Whether the viewer sees both the pointer's tile, where tg's arrow is, and the point the arrow stands on (world space).

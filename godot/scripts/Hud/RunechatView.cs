@@ -89,7 +89,7 @@ public sealed partial class RunechatView : Control
             foreach ((long target, List<RunechatLine> lines) in _model.Seen)
             {
                 if (!entities.TryGetChatPoint(target, out Vector3 point, out bool shown) || !shown || camera.IsPositionBehind(point)
-                    || !entities.SeesSpeaker(target, now)) // (being UI, a line is not hidden by the wall before its speaker)
+                    || !entities.SeesSpeaker(target, now, since: lines[^1].AnimateStart)) // (being UI, a line is not hidden by the wall before its speaker)
                     continue;
                 Vector2 anchor = camera.UnprojectPosition(point);
                 float pixelsPerMetre = camera.UnprojectPosition(point + camera.GlobalBasis.Y).DistanceTo(anchor);
