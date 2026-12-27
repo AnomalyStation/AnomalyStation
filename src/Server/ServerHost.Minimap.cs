@@ -6,7 +6,7 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Server;
 
-// Version 67 (D315): the minimap of the level a session's mob stands on, after the Delta, once per level and join. A level's minimap is
+// Version 67 (D315): the minimap of the level a session looks at, after the Delta, once per level and join. A level's minimap is
 // made once a round (MinimapSeam runs tg's load_z outside the step and changes nothing of the world) and kept encoded for every session;
 // the map's later changes are not in it, as tg's get_minimap_for_z keeps the first picture it made of a level.
 
@@ -15,9 +15,12 @@ public sealed partial class ServerHost
     private World _minimapWorld;
     private readonly Dictionary<int, byte[]> _minimaps = new(); // null for a level with nothing tg draws, or one that failed
 
-    private void SendMinimap(Session s) => SendMinimapOf(s, TurfOf(s.Client?.mob) is turf t ? (int)t.z : 0);
+    private void SendMinimap(Session s) => SendMinimapOf(s, ViewedLevelOf(s));
 
-    // A level's minimap, once a join: the own mob's level, or the level tg's display shows (version 113)
+    // The level the client draws its minimap of: that of the mob it looks from (client.eye: the AI's camera eye, an observed mob), else the own mob's
+    private static int ViewedLevelOf(Session s) => (TurfOf(s.Client?.eye as mob) ?? TurfOf(s.Client?.mob)) is turf t ? (int)t.z : 0;
+
+    // A level's minimap, once a join: the level the session looks at, or the level tg's display shows (version 113)
     private void SendMinimapOf(Session s, int z)
     {
         if (z is < 1 or > Limits.MaxMapLevels || !s.MinimapLevels.Add(z))
@@ -41,7 +44,7 @@ public sealed partial class ServerHost
         return thing as turf;
     }
 
-    // D315's dev trackers (minimapmobs on): every living mob of the session's level but its own (tg's GLOB.alive_mob_list, read raw), twice a
+    // D315's dev trackers (minimapmobs on): every living mob of the level the session looks at but its own (tg's GLOB.alive_mob_list, read raw), twice a
     // second; a mob a player has (a ckey, connected or not) apart from the rest, with its name for the hover.
     private const int MinimapMobsEveryTicks = 10;
 
@@ -50,7 +53,7 @@ public sealed partial class ServerHost
         if (!s.MinimapMobs || tick % MinimapMobsEveryTicks != 0)
             return;
         mob own = s.Client?.mob;
-        int z = TurfOf(own) is turf t ? (int)t.z : 0;
+        int z = ViewedLevelOf(s);
         if (z is < 1 or > Limits.MaxMapLevels)
             return;
         var message = new MinimapMobsMessage { Z = z };
@@ -67,7 +70,7 @@ public sealed partial class ServerHost
     }
 
     // Version 112 (D430 question 2): tg's minimap blips (code/modules/minimap/_minimap.dm) of the tags the session's mob is shown (its
-    // minimap actions' displays), on its own level, drawn on the client's minimap. Read twice a second as the trackers; sent when they changed,
+    // minimap actions' displays), on the level the session looks at, drawn on the client's minimap. Read twice a second as the trackers; sent when they changed,
     // and once empty when the mob is shown none any more.
     private const int MinimapBlipsEveryTicks = 10;
 
@@ -76,7 +79,7 @@ public sealed partial class ServerHost
         if (tick % MinimapBlipsEveryTicks != 0)
             return;
         mob own = s.Client?.mob;
-        int z = TurfOf(own) is turf t ? (int)t.z : 0;
+        int z = ViewedLevelOf(s);
         List<string> tags = MinimapSeam.BlipTagsOf(World, own);
         if (z is < 1 or > Limits.MaxMapLevels)
             return;

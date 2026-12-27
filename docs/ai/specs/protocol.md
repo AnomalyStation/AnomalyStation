@@ -2943,12 +2943,12 @@ correction of a ramped walk never comes from the client not knowing the velocity
 code]...` (`Limits.MaxMinimapAreas`; the code is the area's department, `CMD`, `SEC`, `MED`, `SCI`, `ENG`, `CRG`, `SRV`, `MNT` or empty)
 and the cells' area runs (1 is the first area, 0 none). The picture is tg's `load_z` (`modules/minimap/minimap.dm`) of that level, cropped
 to what it draws: no larger than the map, its runs covering its cells and their values within the tables (refused otherwise). The server
-makes a level's minimap once a round (`MinimapSeam`, outside the world's step, DV266) when a session's mob first stands on that level and
-sends it to each session once per level and join; a level that tg draws nothing of (space, the reserved levels) has none. The client
+makes a level's minimap once a round (`MinimapSeam`, outside the world's step, DV266) when a session first looks at that level (the level of its
+`client.eye` when that is a mob, such as the AI's camera eye, else of its own mob) and sends it to each session once per level and join; a level that tg draws nothing of (space, the reserved levels) has none. The client
 keeps the levels' minimaps of its join (`GameClient.Minimaps`) and draws the own level's (`Hud/MinimapPanel.cs`).
 
 Tests: `Protocol/ProtocolV67Tests` (the round trip, a picture off the map, runs past its cells and an index past its table refused),
-`Integration/MinimapGameplayTests` (a join gets its level's minimap once, every drawn cell named after its area; Meta's departments),
+`Integration/MinimapGameplayTests` (a join gets its level's minimap once, every drawn cell named after its area; an eye on another level gets that level's; Meta's departments),
 `Minimap/MinimapSeamTests` in Core (tg's colours, the areas, the world's state hash unchanged).
 
 ## 69. Version 68 (D315: the minimap's dev trackers)

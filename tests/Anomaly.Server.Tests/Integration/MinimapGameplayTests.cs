@@ -1,3 +1,4 @@
+using Anomaly.Core.DmShim;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -61,6 +62,27 @@ public class MinimapGameplayTests(ITestOutputHelper output)
         AssertTheMobsCellIsDrawn(w, p, map);
         AssertTheCellsAreNamedAfterTheirAreas(w, map);
         Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
+
+    // The client draws the minimap of the level it looks at: an AI whose core stands on one level needs the map of the level its eye is on
+    [Fact]
+    public void A_client_looking_from_an_eye_on_another_level_gets_that_levels_minimap_and_trackers()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 400 }, MapJoinTests.MapConfig("multiz", MultiZGameplayTests.Fixture()), strict: false);
+        RealHeadlessWorld.Player p = w.Join("Mapper");
+        w.Run(20);
+        AssertTheMobsCellIsDrawn(w, p, p.Client.MinimapOf(2)); // the fixture's players join on the upper level
+        Assert.Null(p.Client.MinimapOf(1));
+
+        p.Session.DevCommand("minimapmobs on");
+        In(w, () => w.MobOf(p).client.eye = Dm.@new<mob_living_carbon_human>(Builtins.locate(2, 2, 1)));
+        w.Run(25);
+
+        MinimapMessage lower = p.Client.MinimapOf(1);
+        Assert.NotNull(lower);
+        AssertTheCellsAreNamedAfterTheirAreas(w, lower);
+        Assert.Equal(1, p.Client.MinimapMobs.Z);
+        Assert.Single(p.Client.MinimapMobs.Mobs);
     }
 
     [MetaServerFact]
