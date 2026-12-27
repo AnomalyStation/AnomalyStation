@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Mappers can turn a ladder so that it is climbed from any side of its tile; ladders in existing maps stay as they are.
+- The exosuit fabricator prints the exosuits' chassis, limbs, armor, equipment and weapons, so the crew can build exosuits.
 
 ### Changed
 

@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tests.Silicons;
 /// <summary>
 /// Silicons SI3 (D326): research and the exosuit fabricator. SSresearch makes every design and node and the station's science techweb
 /// with its starter nodes researched; a node researched with its points unlocks its designs; the fabricator offers the techweb's
-/// fabricator designs but the inert items' and the mechs' (DV384), takes a new design from the techweb, and prints a cyborg
+/// fabricator designs but the inert items' (DV384), every exosuit part among them, takes a new design from the techweb, and prints a cyborg
 /// endoskeleton from its materials; the cybernetic organs fail under an EMP and the best heart stabilises its owner.
 /// </summary>
 public class ResearchTests
@@ -104,7 +104,7 @@ public class ResearchTests
     }
 
     [Fact]
-    public void TheFabricatorOffersTheTechwebsDesignsButTheInertAndTheMechs()
+    public void TheFabricatorOffersTheTechwebsDesignsButTheInert()
     {
         var r = Room(9403);
         var fab = Fab(r);
@@ -115,9 +115,9 @@ public class ResearchTests
         Assert.Contains(typeof(datum_design_borg_chest), offered);
         Assert.Contains(typeof(datum_design_basic_cell), offered);
         Assert.Contains(typeof(datum_design_mod_shell), offered); // the starting Modular Suits node's shell, live since gaps MO1
-        Assert.DoesNotContain(typeof(datum_design_ripley_chassis), offered); // DV384: the mechs are inert
+        Assert.Contains(typeof(datum_design_ripley_chassis), offered); // the starting Exosuit Assembly node's
         // a MOD department module (the magboots) is live since gaps MO2
-        r.In(() => Assert.True(obj_machinery_mecha_part_fabricator.offers_design(SSresearch.techweb_designs[typeof(datum_design_module_mod_magboot)] as datum_design)));
+        r.In(() => Assert.False((SSresearch.techweb_designs[typeof(datum_design_module_mod_magboot)] as datum_design).builds_inert_item()));
         Assert.DoesNotContain(typeof(datum_design_board_mechfab), offered); // a circuit imprinter's design
 
         // a design the techweb gains reaches the fabricator after its batching timer, and it says so
@@ -128,6 +128,72 @@ public class ResearchTests
         r.Step(3 * Second);
         Assert.Contains(typeof(datum_design_cybernetic_heart_tier2), r.In(() => Dm.each<object>(fab.cached_designs).ToList()));
         Assert.True(feed.Any("Received 1 new design."), "the fabricator announces its new design");
+        r.AssertNoRuntimes();
+    }
+
+    // A limb or armor plate is a step of some chassis' construction; everything else that is no chassis goes on a finished exosuit.
+    [Fact]
+    public void TheFabricatorOffersEveryResearchedExosuitPartAndEachHasAnExosuitItFits()
+    {
+        var r = Room(9406);
+        var fab = Fab(r);
+        var web = Science(r);
+        mob_living_carbon_human bob = r.Join(4, 4, "Bob");
+        r.Step(Second);
+        var parts = r.In(() => Dm.each<object>(SSresearch.techweb_designs).Select(p => (datum_design)SSresearch.techweb_designs[p])
+            .Where(d => Dm.truthy(Dm.bitand(d.build_type, MECHFAB)) && Dm.ispath(d.build_path, typeof(obj_item_mecha_parts))).ToList());
+        Assert.True(parts.Count >= 100, $"{parts.Count} exosuit part designs");
+        r.In(() =>
+        {
+            foreach (datum_design design in parts)
+                web.add_design(design.type);
+        });
+        r.Step(3 * Second);
+        var offered = r.In(() => Dm.each<object>(fab.cached_designs).ToList());
+        Assert.All(parts, d => Assert.Contains(d.type, offered));
+
+        var steps = new HashSet<Type>();
+        r.In(() =>
+        {
+            foreach (datum_design design in parts.Where(d => Dm.ispath(d.build_path, typeof(obj_item_mecha_parts_chassis))))
+            {
+                var chassis = (obj_item_mecha_parts_chassis)Waiting.NoSleep(design.create_result(locate(5, 4, 1)));
+                var limbs = (datum_component_construction_unordered_mecha_chassis)chassis.GetComponent(chassis.construct_type);
+                steps.UnionWith(Dm.each<Type>(limbs.steps));
+                Waiting.NoSleep(limbs.spawn_result());
+                var path = (datum_component_construction_mecha)chassis.GetComponent(typeof(datum_component_construction_mecha));
+                steps.UnionWith(Dm.each<DmList>(path.steps).Select(step => step["key"]).OfType<Type>());
+                qdel(chassis);
+            }
+        });
+
+        Type[] exosuits =
+        {
+            typeof(obj_vehicle_sealed_mecha_ripley), typeof(obj_vehicle_sealed_mecha_clarke), typeof(obj_vehicle_sealed_mecha_odysseus),
+            typeof(obj_vehicle_sealed_mecha_gygax), typeof(obj_vehicle_sealed_mecha_durand), typeof(obj_vehicle_sealed_mecha_honker),
+            typeof(obj_vehicle_sealed_mecha_phazon), typeof(obj_vehicle_sealed_mecha_savannah_ivanov), typeof(obj_vehicle_sealed_mecha_ripley_paddy),
+        };
+        bool GoesOn(datum_design design, Type exosuit)
+        {
+            var mech = (obj_vehicle_sealed_mecha)Dm.@new(exosuit, locate(5, 4, 1));
+            mech.mecha_flags = Dm.bitor(mech.mecha_flags, PANEL_OPEN); // the Ripley's conversion kits ask for it
+            var part = (obj_item_mecha_parts)Waiting.NoSleep(design.create_result(bob.loc as atom));
+            Assert.True(Dm.truthy(Waiting.NoSleep(bob.put_in_hands(part))), design.type.Name + " in hand");
+            Waiting.NoSleep(part.try_attach_part(bob, mech, FALSE));
+            bool fits = part.loc == mech || QDELETED(mech); // a conversion kit replaces the exosuit
+            if (!QDELETED(part))
+                qdel(part);
+            foreach (obj_vehicle_sealed_mecha left in Dm.each<obj_vehicle_sealed_mecha>((locate(5, 4, 1) as turf).contents.Copy()))
+                qdel(left);
+            return fits;
+        }
+        foreach (datum_design design in parts.Where(d => !Dm.ispath(d.build_path, typeof(obj_item_mecha_parts_chassis))))
+        {
+            bool fits = Dm.ispath(design.build_path, typeof(obj_item_mecha_parts_part))
+                ? steps.Contains(design.build_path)
+                : r.In(() => exosuits.Any(exosuit => GoesOn(design, exosuit)));
+            Assert.True(fits, design.type.Name + " fits no exosuit");
+        }
         r.AssertNoRuntimes();
     }
 

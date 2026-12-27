@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 
 // Silicons SI3 (D326): the exosuit fabricator, whole, with its ExosuitFabricator window. It links to the station's science techweb
 // (an R&D server's at round start since gaps RD2, else tg's fallback web) and its materials to the ore silo. DV384: designs that would build an
-// inert item, and the mechs' parts (the mechs are not this campaign), are not offered. The var block is generated (D111).
+// inert item are not offered. The var block is generated (D111).
 
 // tg: code/modules/vehicles/mecha/mech_fabricator.dm:1
 public partial class obj_machinery_mecha_part_fabricator : obj_machinery
@@ -162,7 +162,8 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         foreach (object design_path in Dm.each(stored_research.researched_designs))
         {
             datum_design design = SSresearch.techweb_designs[design_path] as datum_design;
-            if (Dm.truthy(Dm.bitand(design.build_type, MECHFAB)) && offers_design(design))
+            // DEVIATION(DV384): a design whose built item is inert (a prop) is not offered; tg offers every design its techweb has researched.
+            if (Dm.truthy(Dm.bitand(design.build_type, MECHFAB)) && !design.builds_inert_item())
                 cached_designs = Dm.bitor(cached_designs, design_path) as DmList;
         }
 
@@ -175,18 +176,6 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         }
 
         await update_static_data_for_all_viewers();
-    }
-
-    /// DEVIATION(DV384): a design whose item is inert (its own procs wait for their system; the MODsuit core's parts, plating and
-    /// general modules are offered since gaps MO1, the department modules since gaps MO2; the fabricators' shared check,
-    /// datum_design.builds_inert_item) or a mech's part (the mechs are inert) is not offered; tg's techweb offers every MECHFAB design
-    /// it has researched.
-    public static bool offers_design(datum_design design)
-    {
-        Type build_path = design.build_path;
-        if (build_path == null)
-            return true;
-        return !design.builds_inert_item() && !ispath(build_path, typeof(obj_item_mecha_parts));
     }
 
     /**
