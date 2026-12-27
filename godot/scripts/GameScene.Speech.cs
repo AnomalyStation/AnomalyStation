@@ -51,7 +51,7 @@ public partial class GameScene
 
     // What hides overhead speech and tg's point arrow (EntityLayer.Overhead): lines of sight from where this view looks, through what it draws. The third
     // person looks from the own mob, whose sight it shows (FovMask), every other view from its camera (where the last frame left it).
-    private void UpdateOverheadSight(RenderPose pose, bool ceilingShown)
+    private void UpdateOverheadSight(RenderPose pose, bool ceilingShown, bool stationAiEye)
     {
         if (EditorOn || _rig.Camera == null)
         {
@@ -81,6 +81,7 @@ public partial class GameScene
             if (_map.TryRampOn(pose.X, pose.Y, pose.Z, out float ramp))
                 (floorEye, eye) = (eye, eye with { Level = eye.Level + ramp / TileSpace.LevelHeight });
         }
+        _overhead.AiLevel = stationAiEye ? pose.Z : 0;
         _overhead.LookFrom(eye, camera, reach / TileSpace.TileSize, floorEye);
         _entities.Overhead = _overhead;
     }

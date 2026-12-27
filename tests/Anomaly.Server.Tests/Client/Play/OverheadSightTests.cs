@@ -193,6 +193,28 @@ public class OverheadSightTests
     }
 
     [Fact]
+    public void TheStationAiReadsSpeechOnTheTilesNoCameraSeesAndSeesNoArrowThere()
+    {
+        var rooms = new Rooms();
+        OverheadSight sight = From(rooms, 5, 5, 1 + Eye, reach: 20);
+        sight.Covered = (x, _, _) => x > 10;
+        Assert.False(sight.SeesBody(1, new SightPoint(12, 5, 1), 0)); // another view under the static
+        sight.AiLevel = 1;
+        Assert.True(sight.SeesBody(2, new SightPoint(12, 5, 1), 0));
+        Assert.True(sight.SeesBody(3, new SightPoint(12, 9, 1), 0)); // behind a wall too
+        Assert.False(sight.SeesBody(4, new SightPoint(30, 5, 1), 0)); // past the end of the view
+        Assert.False(sight.SeesArrow(5, Standing(12, 5), new SightPoint(12, 6, 1.4), 0));
+        Assert.True(sight.SeesArrow(6, Standing(5, 9), new SightPoint(6, 9, 1.4), 0)); // where a camera sees
+
+        // on the deck under its eye: through the openings alone, static or none
+        sight = From(Stairs(), 3, 5, 2 + Eye);
+        sight.Covered = (_, _, _) => true;
+        sight.AiLevel = 2;
+        Assert.True(sight.SeesBody(1, new SightPoint(8, 5, 1.5), 0));
+        Assert.False(sight.SeesBody(2, new SightPoint(3, 9, 1), 0));
+    }
+
+    [Fact]
     public void AnArrowIsSeenOnlyByWhoSeesBothThePointerAndThePoint()
     {
         var rooms = new Rooms();
