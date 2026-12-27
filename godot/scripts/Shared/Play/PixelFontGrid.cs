@@ -46,8 +46,11 @@ public static class PixelFontGrid
     {
         int best = 0;
         float off = float.MaxValue;
-        foreach (int step in Steps(scale))
+        int near = Steps(scale)[0];
+        foreach (int step in new[] { near, near - 1, near + 1, near - 2, near + 2 }) // (snapping moves the scale: its step can be one past those Snap tried)
         {
+            if (step < 1)
+                continue;
             float by = MathF.Abs(scale * step - MathF.Round(scale * step));
             if (by < off - 1e-3f)
                 (best, off) = (step, by);
