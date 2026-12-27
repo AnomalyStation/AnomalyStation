@@ -29,7 +29,8 @@ public partial class datum_state_laws_ui : datum
     // tg: code/datums/ai_laws/state_laws_ui.dm:17
     public virtual void update_inherent_stated_laws(datum_ai_laws laws = null)
     {
-        to_state = assoc_to_values(laws.inherent) as DmList;
+        // DEVIATION(DV1761): the laws' texts; tg takes the values (the ion flags), so no law starts ticked
+        to_state = assoc_to_keys(laws.inherent) as DmList;
     }
 
     // tg: code/datums/ai_laws/state_laws_ui.dm:20
@@ -85,6 +86,7 @@ public partial class datum_state_laws_ui : datum
         ui = await SStgui.try_update_ui(user, this, ui) as datum_tgui;
         if (!Dm.truthy(ui))
         {
+            update_inherent_stated_laws(owner.laws); // DEVIATION(DV1761): a law rack may have changed the laws since
             ui = Dm.@new<datum_tgui>(user, this, "StateLawUi");
             await ui.open();
         }

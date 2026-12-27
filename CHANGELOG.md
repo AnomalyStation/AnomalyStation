@@ -77,6 +77,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The item in a display case or a vend-a-tray now stands inside it. It was painted on the sides of the base, where it could hardly be made out.
 - The sides of rocks no longer show black squares.
 - A crate unloaded from a golf cart no longer leaves its picture on the cart's bed.
+- Silicons: the State Laws window opens with the core laws ticked, so confirming it states them.
 - The far camera clicks through the ceilings it hides, so things in the rooms can be picked up, and hides the dirt, blood and bullet holes on them too.
 
 ### Changed

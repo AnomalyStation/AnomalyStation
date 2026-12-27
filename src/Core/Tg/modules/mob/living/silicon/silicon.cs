@@ -201,6 +201,7 @@ public partial class mob_living_silicon : mob_living
     public virtual void statelaws(float? force = null)
     {
         force ??= FALSE;
+        law_ui.update_inherent_stated_laws(laws); // DEVIATION(DV1761): the laws as they are now
         law_ui.state_laws(force);
     }
 

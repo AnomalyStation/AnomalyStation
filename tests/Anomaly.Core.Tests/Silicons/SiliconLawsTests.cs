@@ -196,16 +196,27 @@ public class SiliconLawsTests
         Assert.Equal(4, all.len);
         Assert.Equal(("core", 1f), (Dm.str(((DmList)all[1])["type"]), Dm.num(((DmList)all[1])["number"])));
         Assert.Equal(("supplied", 4f), (Dm.str(((DmList)all[4])["type"]), Dm.num(((DmList)all[4])["number"])));
-        // tg: to_state starts as assoc_to_values(laws.inherent), the ion flags (|= keeps one FALSE), not the law texts
-        Assert.Equal(1, ((DmList)data["stated_laws"]).len);
+        // DEVIATION(DV1761): the core laws start ticked, the supplied one does not
+        Assert.Equal(Enumerable.Range(1, 3).Select(i => Dm.str(((DmList)all[i])["text"])), Dm.each((DmList)data["stated_laws"]).Cast<object>().Select(l => Dm.str(l)));
         r.In(() => Waiting.NoSleep(silicon.law_ui.ui_act("toggle_stated", Dm.list(Dm.kv("law", "Protect the bar.")), Dm.@new<datum_tgui>(silicon, silicon.law_ui, "StateLawUi"), null)));
-        Assert.Equal(2, r.In(() => ((DmList)Waiting.NoSleep(silicon.law_ui.ui_data(silicon)))["stated_laws"] is DmList l ? l.len : 0));
+        Assert.Equal(4, r.In(() => ((DmList)Waiting.NoSleep(silicon.law_ui.ui_data(silicon)))["stated_laws"] is DmList l ? l.len : 0));
 
         // stating the laws says each chosen law a second apart, then locks for three seconds
         r.In(() => silicon.law_ui.state_laws(force_all_laws: TRUE));
         r.Step(6 * Second);
         Assert.True(feed.Any("Current Active Laws:"));
         Assert.True(feed.Any("4. Protect the bar."));
+
+        // laws changed while no window is open (a law rack does it): the ones there now are stated, without a tick
+        r.Step(4 * Second);
+        r.In(() =>
+        {
+            silicon.laws.clear_inherent_laws();
+            silicon.laws.add_inherent_law("Keep the lights on.");
+            silicon.statelaws();
+        });
+        r.Step(3 * Second);
+        Assert.True(feed.Any("1. Keep the lights on."));
         r.AssertNoRuntimes();
     }
 
