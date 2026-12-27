@@ -51,7 +51,8 @@ public sealed class PropAtlas
 
     private readonly ShaderMaterial _glass;
 
-    private void Set(string name, Variant value)
+    /// <summary>Sets a parameter of the props' shader, on its glass pass too.</summary>
+    public void Set(string name, Variant value)
     {
         Material.SetShaderParameter(name, value);
         _glass.SetShaderParameter(name, value);

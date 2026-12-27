@@ -51,7 +51,7 @@ public partial class MapRenderer
             {
                 Transform = new Transform3D(GasBasis(p.Scale, record.GasShown), center + new Vector3(p.OffsetX, 0f, -p.OffsetY)),
                 // over the pipe and under the next rank of the floor's stack (FloorLayers.RankStep)
-                Color = new Color(PieceParts.ModeFloorDecal / 8f, (p.Height + FloorLayers.RankStep * 0.5f) * PieceParts.LiftScale, 0, 0),
+                Color = new Color(PieceParts.ModeFloorDecal / 8f, (p.Height + FloorLayers.RankStep * 0.5f) * PieceParts.LiftScale, RoofMark(p.X, p.Y, p.Z), 0),
                 Custom = new Color(id % 2048, id / 2048, 0, 1),
             };
             record.Instances.Add(instance);

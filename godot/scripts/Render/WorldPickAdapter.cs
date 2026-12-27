@@ -92,6 +92,8 @@ public sealed class WorldPickAdapter : IPickWorld
     public bool OpenBelow(int x, int y, int z)
         => (PickFloorLevel == 0 || z > PickFloorLevel) && (VoidOverride?.Invoke(x, y, z) is { } open ? open && _map.LevelAbove(z - 1) : _map.OpenBelow(x, y, z));
 
+    public bool FloorHidden(int x, int y, int z) => _map.FloorHidden(x, y, z);
+
     public bool LevelAbove(int x, int y, int z) => (PickTopLevel == 0 || z < PickTopLevel) && _map.LevelAbove(z);
 }
 

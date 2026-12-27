@@ -80,6 +80,21 @@ public sealed class MultiLevelPickTests
         Assert.Equal((PickSurface.Wall, 4, 5, 2), (hit.Surface, hit.X, hit.Y, hit.Z));
         Assert.Equal(2.0, hit.HitUp, 6); // its top
     }
+
+    [Fact]
+    public void TheFarCameraPicksTheItemUnderAHiddenRoof()
+    {
+        // the camera 5 m over level 1's floor, over level 2's roof, looks straight down at an item in the room
+        var world = new PickFixture { Levels = 2 };
+        world.AddStatic(PickShape.BoxOf(7, PickSurface.StaticProp, 5, 5, 1, 8.5, 8.5, 0, 9.5, 9.5, 0.3, 2.0));
+        var ray = new PickRay(PickFixture.CentreOf(5), PickFixture.CentreOf(5), 5.0, 1, 0, 0, -1, 30);
+        PickHit roof = new WorldPicker(world).Pick(ray, exclude: 0);
+        Assert.Equal((TargetKind.Turf, 2), (roof.Kind, roof.Z)); // a drawn roof takes the click
+        world.Hidden.Add((5, 5, 2));
+        PickHit item = new WorldPicker(world).Pick(ray, exclude: 0);
+        Assert.Equal((TargetKind.Entity, 7L, 1), (item.Kind, item.Id, item.Z));
+    }
+
     [Fact]
     public void LookingDownFromTheTopOfAStepladderPicksItThroughTheOpenSpace()
     {

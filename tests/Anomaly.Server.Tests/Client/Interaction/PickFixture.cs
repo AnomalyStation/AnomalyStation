@@ -33,6 +33,11 @@ internal sealed class PickFixture : IPickWorld
 
     public bool OpenBelow(int x, int y, int z) => z > 1 && Open.Contains((x, y, z));
 
+    /// <summary>Floors the view does not draw (the far camera's roofs).</summary>
+    public HashSet<(int X, int Y, int Z)> Hidden { get; } = new();
+
+    public bool FloorHidden(int x, int y, int z) => Hidden.Contains((x, y, z));
+
     public bool LevelAbove(int x, int y, int z) => z < Levels;
 
     public void CollectMoving(in PickRay ray, List<PickShape> into) => into.AddRange(Moving);

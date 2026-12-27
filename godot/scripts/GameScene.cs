@@ -1237,6 +1237,7 @@ public partial class GameScene : Node3D
         bool aiAim = cameraEye && !ghost && !EditorOn && _feed.Replica.TryGet(own, out ReplicaEntity aimOwner)
             && AiWallCrossing.MainEye(aimOwner.TypePath, eyeEntity.TypePath, false);
         _picker.CeilingsHidden = !ceilingShown;
+        _pickWorld.PickTopLevel = _hideAbove; // a level the view does not draw takes no click
         _picker.AiCameraTarget = aiAim ? (_aiTargetCheck ??= AiTargetVisible) : null;
         UpdateInteraction(now);
         _interactionTicks += System.Diagnostics.Stopwatch.GetTimestamp() - interactionStart;

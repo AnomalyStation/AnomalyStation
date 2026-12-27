@@ -24,6 +24,9 @@ const float POD_DOOR_LIP = 0.12; // metres of an open pod door or shutters left 
 uniform float wall_height = 2.0; // WorldScale.WallHeight (D119); the pod door rises by it, into the ceiling
 uniform float item_scale = 0.5; // WorldScale.ItemScale (D121)
 uniform float floor_lift = 0.0; // the least a floor decal floats above the floor (metres): the planner's height (FloorLayers.BaseLift and up) is all of it
+// What the view hides goes with what lies on it (a floor decal's blue): 1 on a roof floor, gone over this height (turf_kit.gdshader's floors_above); 2 under a ceiling
+uniform float floors_above = 1e9;
+uniform bool ceilings = true;
 uniform float frame_half = 1.0; // half the icon square (metres): its centre's height in a billboard's frame (BYOND turns a transform about it)
 // A picture turned to the eye (modes 0, 3, 5) and a flat item (mode 4) are drawn anomaly_sprite_thickness of their own pixels thick (sprite_trace.gdshaderinc).
 #define SPRITE_TEXEL_ALPHA(base, cell) texelFetch(atlas, ivec3(base.xy + cell, base.z), 0).a
@@ -284,6 +287,9 @@ void vertex() {
 	// DV1113: MapRenderer.SetMainLens marks just the selected camera quad.
 	if ((mode < 1.5 && INSTANCE_CUSTOM.z >= 512.0 && ai_main_eye(CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz))
 			|| ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz)) {
+		VERTEX = vec3(0.0);
+	}
+	if (mode > 3.5 && mode < 4.5 && (COLOR.b > 1.5 ? !ceilings : COLOR.b > 0.5 && MODEL_MATRIX[3].y > floors_above)) {
 		VERTEX = vec3(0.0);
 	}
 	// No piece of a lamp model (MapRenderer marks them all with the lamp's 2 in blue) casts a shadow: a lamp blocks no light in tg, and its

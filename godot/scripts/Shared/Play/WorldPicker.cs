@@ -39,6 +39,9 @@ public interface IPickWorld
     /// <summary>D325: true when the open cell's floor is open space over a level linked under it: a ray goes on down into that level.</summary>
     bool OpenBelow(int x, int y, int z) => false;
 
+    /// <summary>True when the view does not draw the open cell's floor (a roof under the far camera): a ray passes through it as through open space.</summary>
+    bool FloorHidden(int x, int y, int z) => false;
+
     /// <summary>D325: true when a level stands on <paramref name="z"/>: the turf over the cell is its ceiling.</summary>
     bool LevelAbove(int x, int y, int z) => false;
 }
@@ -375,7 +378,7 @@ public sealed class WorldPicker : IWorldPicker
             int fx = PickGrid.CellOf(e), fy = PickGrid.CellOf(n);
             if (fx >= 1 && fy >= 1 && fx <= _world.Width && fy <= _world.Height && !_world.IsWallCell(fx, fy, z))
             {
-                if (limitSurface == PickSurface.Floor && z > 1 && _world.OpenBelow(fx, fy, z))
+                if (limitSurface == PickSurface.Floor && z > 1 && (_world.OpenBelow(fx, fy, z) || _world.FloorHidden(fx, fy, z)))
                     return Pick(ray with { Z = z - 1, OriginUp = ray.OriginUp + _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                 // (a ceiling tool wants the empty ceiling itself, not what is above it: on a lower level the pick went on up to the next level's turf)
                 if (limitSurface == PickSurface.Ceiling && z < _world.Levels && EmptyCeilingsYield && AiCameraTarget == null && !_world.HasCeiling(fx, fy, z)
@@ -387,7 +390,7 @@ public sealed class WorldPicker : IWorldPicker
                 }
                 if (limitSurface == PickSurface.Ceiling && z < _world.Levels && !CeilingAt(fx, fy, z) && _world.LevelAbove(fx, fy, z))
                 {
-                    if (_world.OpenBelow(fx, fy, z + 1))
+                    if (_world.OpenBelow(fx, fy, z + 1) || _world.FloorHidden(fx, fy, z + 1))
                         return Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                     if (!entitiesOnly)
                         return new PickHit(_world.IsWallCell(fx, fy, z + 1) ? PickSurface.Wall : PickSurface.Floor, TargetKind.Turf, 0, fx, fy, z + 1, tLimit, e, n, 0,

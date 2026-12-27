@@ -210,7 +210,7 @@ public partial class MapRenderer
         var instance = new PropInstance
         {
             Transform = new Transform3D(Basis.Identity, TileCenter(tile.X, tile.Y, tile.Z)),
-            Color = new Color(PieceParts.ModeFloorDecal / 8f, lift * PieceParts.LiftScale, 0, 0),
+            Color = new Color(PieceParts.ModeFloorDecal / 8f, lift * PieceParts.LiftScale, top ? 2f : RoofMark(tile.X, tile.Y, tile.Z), 0), // (2: hidden with the ceiling)
             Custom = new Color(id % 2048, id / 2048, 0, 1),
         };
         batch.Quads.Add(instance);

@@ -732,7 +732,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         AddOccluder(turfs, chunk);
         _turfNodes[key] = turfs;
         if (_atlas != null)
+        {
             AttachTurfs(key, chunk.Tiles, batch); // a charge planted on a wall or a floor, or gone
+            MarkRoofThings(chunk);
+        }
     }
 
     // A tile's extra instances: the floor and the ceiling a diagonal wall's cut corner shows, and the station's outer skin (TileKitParts.Underside, Roof)
@@ -1149,11 +1152,39 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     public void SetCeilingVisible(bool visible)
     {
         _tileKit?.SetParameter("ceilings", visible);
+        _atlas?.Set("ceilings", visible); // the shots' dents on them
         _carpet?.SetCeilingVisible(visible); // DV916: the jelly blob's ceiling lining goes with the ceiling
     }
 
     /// <summary>Hides the roofs (IsRoof) over this height in metres: the far camera's levels above its own.</summary>
-    public void SetFloorsAbove(float y) => _tileKit?.SetParameter("floors_above", y);
+    public void SetFloorsAbove(float y)
+    {
+        _floorsAbove = y;
+        _tileKit?.SetParameter("floors_above", y);
+        _atlas?.Set("floors_above", y); // what lies flat on them
+    }
+
+    private float _floorsAbove = 1e9f;
+
+    /// <summary>True when the cell's floor is a roof the far camera hides (<see cref="SetFloorsAbove"/>): the world pick goes on down through it.</summary>
+    public bool FloorHidden(int x, int y, int z) => TileSpace.WorldY(z) > _floorsAbove && InMap(x, y, z) && IsRoof(x, y, z);
+
+    // The mark of a flat picture lying on the cell's floor (its instance colour's blue): on a roof it is hidden with the roof (prop_atlas.gdshaderinc).
+    private float RoofMark(int x, int y, int z) => IsRoof(x, y, z) ? 1f : 0f;
+
+    // The flat things of a rebuilt chunk whose floor became a roof, or is one no more.
+    private void MarkRoofThings(ChunkPlan chunk)
+    {
+        foreach (TileCell tile in chunk.Tiles)
+        {
+            if (tile.Shape != TileShape.Floor || !_byCell.TryGetValue((tile.X, tile.Y, tile.Z), out List<StaticRecord> here))
+                continue;
+            foreach (StaticRecord record in here)
+                if (record.Placed.Kind == PlacedKind.FloorDecal && record.Instances.Count > 0 && record.Instances[0].Mesh < 0
+                    && record.Instances[0].Color.B != RoofMark(tile.X, tile.Y, tile.Z))
+                    Rebuild(record);
+        }
+    }
 
     /// <summary>Shows the station's outer skin (TileKitParts.Underside, Roof): the roof over the top ceilings and the underside of the lowest floors and walls.</summary>
     public void SetHullVisible(bool visible) => _tileKit?.SetParameter("hull", visible);
@@ -1794,7 +1825,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             instance = new PropInstance
             {
                 Transform = new Transform3D(TunedBasis(p.Scale, 0f), center + new Vector3(p.OffsetX, 0f, -p.OffsetY)), // (a tuned size about the tile's centre)
-                Color = new Color(PieceParts.ModeFloorDecal / 8f, p.Height * PieceParts.LiftScale, 0, 0),
+                Color = new Color(PieceParts.ModeFloorDecal / 8f, p.Height * PieceParts.LiftScale, RoofMark(p.X, p.Y, p.Z), 0),
                 Custom = new Color(id % 2048, id / 2048, PropKinds.IsItem(record.Entity.TypePath) ? 1 : 0, 1), // z: a flat item is drawn thick, floor things stay flat
             };
         }
@@ -1857,7 +1888,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             var instance = new PropInstance
             {
                 Transform = new Transform3D(Basis.Identity, center + new Vector3(p.OffsetX, 0f, -p.OffsetY)),
-                Color = new Color(PieceParts.ModeFloorDecal / 8f, p.Height * PieceParts.LiftScale, 0, 0),
+                Color = new Color(PieceParts.ModeFloorDecal / 8f, p.Height * PieceParts.LiftScale, RoofMark(p.X, p.Y, p.Z), 0),
                 Custom = new Color(id % 2048, id / 2048, 0, 1),
             };
             record.Instances.Add(instance);
@@ -3747,6 +3778,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         into.Add(decal);
                     }
                     break;
+                case PlacedKind.FloorDecal when FloorHidden(x, y, z):
+                    break; // not drawn either
                 case PlacedKind.FloorDecal:
                     // Pipes, cables, vents, scrubbers and the other things lying flat (D122) are picked on their own pixels at their layer's height,
                     // as drawn (their own dir, the picture's up pointing north), so the crosshair finds them over the floor (the owner's play test
