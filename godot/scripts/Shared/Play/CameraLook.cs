@@ -2,21 +2,22 @@ namespace Anomaly.Client.Shared;
 
 /// <summary>
 /// DEVIATION(DV1737): where a viewer's camera window looks, in degrees off the camera's own aim. It sweeps slowly from side to side; the
-/// window's buttons turn it, faster than the sweep but never at once, and it sweeps again when left alone unless it is locked. Every viewer turns
-/// only their own picture. Engine-free.
+/// window's stick and swipes turn it, faster than the sweep but never at once, and it sweeps again when left alone unless it is locked. Every
+/// viewer turns only their own picture. Engine-free.
 /// </summary>
 public sealed class CameraLook
 {
-    /// <summary>How far one press turns it, how far it turns to either side, and the steepest it looks up and down.</summary>
-    public const float Step = 5f, SideLimit = 70f, HighestPitch = 10f, LowestPitch = -80f;
+    /// <summary>How far it turns to either side, and the steepest it looks up and down.</summary>
+    public const float SideLimit = 70f, HighestPitch = 10f, LowestPitch = -80f;
 
-    /// <summary>Degrees per second: the sweep's and the buttons'.</summary>
-    public const float SweepSpeed = 7f, TurnSpeed = 16f;
+    /// <summary>Degrees per second: the sweep's and the viewer's own turning.</summary>
+    public const float SweepSpeed = 7f, TurnSpeed = 22.4f;
 
-    private const float SweepSide = 45f, SweepAcceleration = 12f, TurnAcceleration = 36f, SweepPause = 1.5f, IdleBeforeSweep = 10f, Arrived = 0.02f;
+    private const float SweepSide = 45f, SweepAcceleration = 12f, TurnAcceleration = 50f, SweepPause = 1.5f, IdleBeforeSweep = 10f, Arrived = 0.02f;
 
     private readonly float _down, _up;
     private float _yaw, _pitch, _yawSpeed, _pitchSpeed, _toYaw = SweepSide, _toPitch, _still;
+    private (float Right, float Up) _stick;
     private bool _manual;
 
     /// <param name="restPitch">The camera's own pitch in degrees, down negative.</param>
@@ -34,16 +35,25 @@ public sealed class CameraLook
 
     public NightVision Night { get; } = new();
 
-    /// <summary>Whether it is within a press of where the buttons sent it: a held button sends it on then.</summary>
-    public bool NearTarget => !_manual || Math.Abs(_toYaw - _yaw) < Step / 2 && Math.Abs(_toPitch - _pitch) < Step / 2;
-
-    /// <summary>One press of a direction button: <paramref name="right"/> and <paramref name="up"/> are -1, 0 or 1.</summary>
-    public void Turn(int right, int up)
+    /// <summary>A swipe: sends it on by so many degrees.</summary>
+    public void Turn(float right, float up)
     {
         if (!_manual)
             (_toYaw, _toPitch) = (_yaw, _pitch);
-        Aim(Math.Clamp(_toYaw + right * Step, -SideLimit, SideLimit), Math.Clamp(_toPitch + up * Step, _down, _up));
+        Aim(Math.Clamp(_toYaw + right, -SideLimit, SideLimit), Math.Clamp(_toPitch + up, _down, _up));
     }
+
+    /// <summary>The stick, each way -1 to 1 of the full speed: it turns until the stick is let go (0, 0), then brakes to a stop.</summary>
+    public void Steer(float right, float up)
+    {
+        if ((right, up) != (0f, 0f))
+            Aim(right < 0f ? -SideLimit : SideLimit, up < 0f ? _down : _up);
+        else if (_stick != (0f, 0f))
+            Aim(Math.Clamp(Braked(_yaw, _yawSpeed), -SideLimit, SideLimit), Math.Clamp(Braked(_pitch, _pitchSpeed), _down, _up));
+        _stick = (right, up);
+    }
+
+    private static float Braked(float at, float speed) => at + speed * Math.Abs(speed) / (2f * TurnAcceleration);
 
     /// <summary>The centre button: back to the camera's own aim.</summary>
     public void Centre() => Aim(0f, 0f);
@@ -65,8 +75,10 @@ public sealed class CameraLook
     {
         float dt = (float)Math.Clamp(seconds, 0, 0.25);
         (float speed, float acceleration) = _manual ? (TurnSpeed, TurnAcceleration) : (SweepSpeed, SweepAcceleration);
-        bool arrived = Move(ref _yaw, ref _yawSpeed, _toYaw, speed, acceleration, dt) & Move(ref _pitch, ref _pitchSpeed, _toPitch, speed, acceleration, dt);
-        _still = arrived ? _still + dt : 0f;
+        bool steered = _stick != (0f, 0f);
+        (float side, float tilt) = steered ? (speed * Math.Abs(_stick.Right), speed * Math.Abs(_stick.Up)) : (speed, speed);
+        bool arrived = Move(ref _yaw, ref _yawSpeed, _toYaw, side, acceleration, dt) & Move(ref _pitch, ref _pitchSpeed, _toPitch, tilt, acceleration, dt);
+        _still = arrived && !steered ? _still + dt : 0f;
         if (_manual && !Locked && _still >= IdleBeforeSweep)
             Sweep();
         else if (!_manual && _still >= SweepPause)

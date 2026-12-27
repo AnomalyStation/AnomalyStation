@@ -30,7 +30,7 @@ public partial class AreaView : SubViewportContainer
     internal void BindFeed(Func<SubViewport, CameraFeed> create) => Feed = create?.Invoke(_viewport);
     private CameraScreen _screen; // an AI's camera window's monitor; null for a map seen from above
 
-    /// <summary>A left press on the view.</summary>
+    /// <summary>A left click on the view: let go without a swipe, which turns the camera.</summary>
     public event Action Clicked;
 
     public AreaView()
@@ -50,7 +50,7 @@ public partial class AreaView : SubViewportContainer
         AddChild(_blank);
         GuiInput += e =>
         {
-            if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+            if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: false } && _screen?.Swiped != true)
                 Clicked?.Invoke();
         };
     }

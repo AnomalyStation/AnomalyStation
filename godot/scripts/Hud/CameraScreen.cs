@@ -11,15 +11,16 @@ namespace Anomaly.Client.Hud;
 
 /// <summary>
 /// DEVIATION(DV1737): the monitor of every camera window (the consoles', the telescreens', the AI's): it turns the lens
-/// (<see cref="CameraLook"/>), draws the picture at a tape's rate and look, lights the dark by night vision and puts the buttons, the
-/// camera's name and the round's clock over it.
+/// (<see cref="CameraLook"/>), draws the picture at a tape's rate and look, lights the dark by night vision and puts the stick, the
+/// buttons, the camera's name and the round's clock over it. A swipe over the picture drags it, which turns the lens too.
 /// </summary>
 internal sealed class CameraScreen
 {
     private const double FrameSeconds = 1.0 / 18, TurnSeconds = 1.0 / 40, BurstSeconds = 0.45;
     private const float PictureLines = 480f, FogStart = 16f, FogEnd = CameraViewPose.DrawnReach * TileSpace.TileSize - 2f;
 
-    private const float PanelHeight = 410f; // the picture's height at which the buttons have their own size, the console window's first
+    private const float Fov = 70f, SwipeStart = 4f; // pixels the pointer goes before a press is a swipe and not a click
+    private const float PanelHeight = 410f; // the picture's height at which the stick and the buttons have their own size, the console window's first
 
     private static Shader _shader;
     private static readonly Queue<CameraScreen> Waiting = new();
@@ -52,7 +53,7 @@ internal sealed class CameraScreen
     private readonly OmniLight3D _lens = new() { OmniRange = 26f, OmniAttenuation = 0.8f, LightEnergy = 1.6f, LightSpecular = 0f, Visible = false };
     private readonly Label _name, _clock;
     private readonly HBoxContainer _panel = new() { MouseFilter = Control.MouseFilterEnum.Ignore };
-    private readonly List<(Button Button, int Right, int Up)> _arrows = new();
+    private readonly CameraStick _stick = new();
     private readonly Dictionary<long, CameraLook> _looks = new(); // each camera of the window as it was left, a lock with it
     private Button _lock, _night;
     private CameraLook _look;
@@ -60,6 +61,10 @@ internal sealed class CameraScreen
     private double _due, _burst;
     private Vector2 _drawnSize;
     private bool _live;
+    private Vector2? _swipeAt;
+
+    /// <summary>The last press on the picture was a swipe, so its release is no click.</summary>
+    internal bool Swiped { get; private set; }
 
     internal CameraScreen(SubViewportContainer view, SubViewport viewport, Camera3D camera, ColorRect blank)
     {
@@ -69,6 +74,13 @@ internal sealed class CameraScreen
         _tape = new ShaderMaterial { Shader = _shader };
         _tape.SetShaderParameter("seed", seed);
         _view.Material = _tape;
+        if (_view.MouseFilter == Control.MouseFilterEnum.Ignore)
+            _view.MouseFilter = Control.MouseFilterEnum.Pass;
+        _view.GuiInput += e =>
+        {
+            if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+                (_swipeAt, Swiped) = (_view.GetGlobalMousePosition(), false);
+        };
         var noise = new ShaderMaterial { Shader = _shader };
         noise.SetShaderParameter("seed", seed);
         noise.SetShaderParameter("signal", 0f);
@@ -95,9 +107,8 @@ internal sealed class CameraScreen
             (_due, _burst) = (0, BurstSeconds);
             Mark();
         }
-        foreach ((Button button, int right, int up) in _arrows)
-            if (button.ButtonPressed && _look.NearTarget)
-                _look.Turn(right, up);
+        _look.Steer(_stick.Value.X, -_stick.Value.Y);
+        Swipe();
         _look.Advance(delta);
         _burst = Math.Max(0, _burst - delta);
         _due -= delta;
@@ -137,6 +148,25 @@ internal sealed class CameraScreen
         _viewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Disabled;
     }
 
+    // The picture goes with the pointer. Read each frame, not from motion events: a window's rebuild takes the view out of the tree and
+    // the events of a held button with it.
+    private void Swipe()
+    {
+        if (_swipeAt is not Vector2 from)
+            return;
+        if (!Input.IsMouseButtonPressed(MouseButton.Left))
+        {
+            _swipeAt = null;
+            return;
+        }
+        Vector2 at = _view.GetGlobalMousePosition(), moved = at - from;
+        if (!Swiped && moved.Length() < SwipeStart)
+            return;
+        (_swipeAt, Swiped) = (at, true);
+        float degrees = Fov / Math.Max(1f, _view.GetGlobalRect().Size.Y);
+        _look.Turn(-moved.X * degrees, moved.Y * degrees);
+    }
+
     // The monitors take turns, the one that waits the longest first, never two in a frame: many open windows get slower, the game does not.
     private bool MyTurn()
     {
@@ -173,7 +203,7 @@ internal sealed class CameraScreen
         _lens.Visible = _look.Night.On;
         _camera.Environment = _air;
         _camera.Projection = Camera3D.ProjectionType.Perspective;
-        _camera.Fov = 70f;
+        _camera.Fov = Fov;
         _camera.Far = FogEnd + 4f;
         _camera.Position = new Vector3(rest.X, rest.Y, rest.Z);
         _camera.Rotation = new Vector3(rest.Pitch + Mathf.DegToRad(_look.Pitch), rest.Yaw - Mathf.DegToRad(_look.Yaw), 0f);
@@ -196,34 +226,16 @@ internal sealed class CameraScreen
         return label;
     }
 
-    // Four arrows about a centre button, the lock and the night vision beside them.
+    // The stick, and to its right the centre button, the night vision and the lock.
     private void BuildPanel()
     {
-        var pad = new GridContainer { Columns = 3, MouseFilter = Control.MouseFilterEnum.Ignore };
-        pad.AddThemeConstantOverride("h_separation", 2);
-        pad.AddThemeConstantOverride("v_separation", 2);
-        void Gap() => pad.AddChild(new Control { MouseFilter = Control.MouseFilterEnum.Ignore });
-        void Arrow(string icon, string tip, int right, int up)
-        {
-            Button button = Key(icon, tip, false);
-            _arrows.Add((button, right, up));
-            button.ButtonDown += () => _look?.Turn(right, up);
-            pad.AddChild(button);
-        }
-        Gap();
-        Arrow("chevron-up", Tx.tilt_up.Text, 0, 1);
-        Gap();
-        Arrow("chevron-left", Tx.turn_left.Text, -1, 0);
+        var column = new VBoxContainer { Alignment = BoxContainer.AlignmentMode.End, MouseFilter = Control.MouseFilterEnum.Ignore };
         Button centre = Key("crosshairs", Tx.centre_the_camera.Text, false);
         centre.Pressed += () => _look?.Centre();
-        pad.AddChild(centre);
-        Arrow("chevron-right", Tx.turn_right.Text, 1, 0);
-        Gap();
-        Arrow("chevron-down", Tx.tilt_down.Text, 0, -1);
-        Gap();
+        column.AddChild(centre);
         _panel.AddThemeConstantOverride("separation", 6);
-        _panel.AddChild(new VBoxContainer { Alignment = BoxContainer.AlignmentMode.End, MouseFilter = Control.MouseFilterEnum.Ignore });
-        _panel.AddChild(pad);
+        _panel.AddChild(_stick);
+        _panel.AddChild(column);
         _view.AddChild(_panel);
         _panel.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomRight);
         (_panel.GrowHorizontal, _panel.GrowVertical) = (Control.GrowDirection.Begin, Control.GrowDirection.Begin);
@@ -234,7 +246,7 @@ internal sealed class CameraScreen
     // The two switches again, lit as they stand.
     private void Mark()
     {
-        Node column = _panel.GetChild(0);
+        Node column = _panel.GetChild(1);
         _lock?.QueueFree();
         _night?.QueueFree();
         bool locked = _look?.Locked == true;

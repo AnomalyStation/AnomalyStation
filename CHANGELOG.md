@@ -78,6 +78,12 @@ client's top-right corner, in its window title and in the first line of the serv
 - The sides of rocks no longer show black squares.
 - A crate unloaded from a golf cart no longer leaves its picture on the cart's bed.
 
+### Changed
+
+- MetaStation Tall, the arrivals, labor, mining, pirate and box emergency shuttles and the box white ship: signs, lights, cameras and wall fixtures placed better, by Tamuren.
+- The switch hands and drop tutorials are off for now, until they work better in first person.
+- Camera screens: a round stick turns the camera instead of the arrow buttons, dragging the picture turns it too, and it turns 40% faster.
+
 ## [1.31.0-pre-alpha] - 2026-12-23
 
 ### Protocol

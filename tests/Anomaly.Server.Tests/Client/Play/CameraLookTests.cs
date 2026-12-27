@@ -41,20 +41,18 @@ public class CameraLookTests
     }
 
     [Fact]
-    public void APressTurnsFiveDegreesAndTheLimitsHold()
+    public void ASwipeTurnsItSoFarAndTheLimitsHold()
     {
         var look = new CameraLook(-20f);
-        look.Turn(1, 0);
+        look.Turn(5, 0);
         Assert.Equal(0f, look.Yaw); // it turns there, it is not there at once
         Run(look, 1);
         Assert.Equal(5f, look.Yaw);
-        for (int i = 0; i < 40; i++)
-            look.Turn(1, -1);
+        look.Turn(200, -200);
         Run(look, 9);
         Assert.Equal(CameraLook.SideLimit, look.Yaw);
         Assert.Equal(-60f, look.Pitch); // 80 degrees down in all
-        for (int i = 0; i < 40; i++)
-            look.Turn(0, 1);
+        look.Turn(0, 200);
         Run(look, 10.5);
         Assert.Equal(30f, look.Pitch); // 10 degrees up in all
         look.Centre();
@@ -63,10 +61,36 @@ public class CameraLookTests
     }
 
     [Fact]
+    public void TheStickTurnsItAsFarAsItIsPushedUntilLetGo()
+    {
+        var look = new CameraLook(-20f);
+        look.Steer(1f, 0f);
+        Run(look, 2);
+        float full = look.Yaw;
+        Assert.InRange(full, CameraLook.TurnSpeed * 1.5f, CameraLook.TurnSpeed * 2f);
+        Assert.Equal(0f, look.Pitch, 3); // straight to the side
+        look.Steer(0f, 0f);
+        Run(look, 2);
+        Assert.InRange(look.Yaw, full, full + 6f); // it brakes, and does not come back
+        float stopped = look.Yaw;
+        Run(look, 2);
+        Assert.Equal(stopped, look.Yaw);
+
+        look.Steer(-0.5f, 0.5f);
+        Run(look, 2);
+        Assert.InRange(stopped - look.Yaw, CameraLook.TurnSpeed * 0.75f, CameraLook.TurnSpeed); // half pushed, half the speed
+        Run(look, 30);
+        Assert.Equal((-CameraLook.SideLimit, 30f), (look.Yaw, look.Pitch)); // held at the limits, it does not go back to the sweep
+        look.Steer(0f, 0f);
+        Run(look, 20);
+        Assert.NotEqual(-CameraLook.SideLimit, look.Yaw);
+    }
+
+    [Fact]
     public void ItSweepsAgainWhenLeftAloneUnlessLocked()
     {
         var look = new CameraLook(-20f);
-        look.Turn(1, 1);
+        look.Turn(5, 5);
         Run(look, 9);
         Assert.Equal((5f, 5f), (look.Yaw, look.Pitch));
         Run(look, 6);
@@ -76,7 +100,7 @@ public class CameraLookTests
         float held = look.Yaw;
         Run(look, 60);
         Assert.Equal(held, look.Yaw);
-        look.Turn(-1, 0); // the buttons turn a locked camera, and it stays there
+        look.Turn(-5, 0); // a swipe turns a locked camera, and it stays there
         Run(look, 60);
         Assert.Equal(held - 5f, look.Yaw, 3);
         look.ToggleLock();
