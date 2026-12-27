@@ -17,7 +17,7 @@ namespace Anomaly.Client;
 /// <c>--fake-server</c> the screen connects at once, without waiting for a click, and a scripted run that fails exits with
 /// status 1 after printing the reason. While a connection is made, and while the map editor's world starts, the fields give way to
 /// the loading screen (<see cref="ShowLoading"/>): the program's name, and a bar along the bottom under what is being done. A failed or lost
-/// connection shows the failure panel (<see cref="ShowFailure"/>); started by the launcher (<see cref="ClientArgs.FixedTarget"/>), the screen never
+/// connection shows the failure panel (<see cref="ShowFailure"/>), an unsupported renderer the same panel's warning first (<see cref="WarnOfRenderer"/>); started by the launcher (<see cref="ClientArgs.FixedTarget"/>), the screen never
 /// shows the fields at all.
 /// </summary>
 public partial class ConnectScreen : Control
@@ -97,10 +97,13 @@ public partial class ConnectScreen : Control
 
         // A scripted start leaves the screen on the first frame (the scene tree is still being set up in _Ready).
         _autoStartPending = (args.SkipConnectScreen && string.IsNullOrEmpty(_status.Text) && _failure == null) || editorStarts;
+        WarnOfRenderer(args, editorStarts);
     }
 
     public override void _Process(double delta)
     {
+        if (_warning)
+            return; // the start waits until the player has read it
         double now = App.NowSeconds;
         if (_autoStartPending)
         {
@@ -516,6 +519,69 @@ public partial class ConnectScreen : Control
     /// </summary>
     private void ShowFailure(JoinFailure failure)
     {
+        ShowPanel(failure.Title, failure.Text, failure.Detail);
+        _retry.Text = Tx.try_reconnect.Text;
+        _retry.Visible = failure.CanRetry;
+        _exit.Text = App.Instance.Args.FixedTarget ? Tx.exit.Text : Tx.back.Text;
+        _retry.Pressed += Retry;
+        _exit.Pressed += Leave;
+        (failure.CanRetry ? _retry : _exit).CallDeferred(Control.MethodName.GrabFocus); // Enter presses it
+    }
+
+    private static bool _rendererWarned; // once a run, not after every lost connection
+    private bool _warning; // the panel is the renderer's warning
+
+    /// <summary>
+    /// Without Vulkan, Direct3D 12 or Metal the engine silently falls back to OpenGL (its Compatibility renderer), on which some of the game's shaders do
+    /// not compile and the lighting is wrong: the panel says so and what to try, before any connection is made. A scripted run and
+    /// the map editor (its start is a small window) only log it.
+    /// </summary>
+    private void WarnOfRenderer(ClientArgs args, bool editorStarts)
+    {
+        if (_rendererWarned || DisplayServer.GetName() == "headless" || RenderingServer.GetCurrentRenderingMethod() != "gl_compatibility")
+            return;
+        _rendererWarned = true;
+        string[] driver = OS.GetVideoAdapterDriverInfo();
+        string card = $"{RenderingServer.GetVideoAdapterName()}, driver {(driver.Length > 1 ? driver[1] : "unknown")}, OpenGL {RenderingServer.GetVideoAdapterApiVersion()}";
+        GD.PushWarning("[anomaly] unsupported renderer: OpenGL (Compatibility); the picture will be wrong. " + card);
+#if ANOMALY_EDITOR
+        editorStarts |= args.Editor;
+#endif
+        if (args.Automated || editorStarts)
+            return;
+        _warning = true;
+        Anomaly.Core.DmShim.TextKey steps = OS.GetName() switch
+        {
+            "Windows" => Tx.install_the_newest_graphics_driver,
+            "Linux" => Tx.install_your_cards_vulkan_driver,
+            _ => Tx.install_all_system_updates,
+        };
+        ShowPanel(Tx.graphics_not_supported.Text, Loc.T(Tx.the_game_needs_vulkan, Loc.T(steps)), card);
+        // a long text: wide, and in the middle of the screen, over the logo
+        (_failure.AnchorLeft, _failure.AnchorRight) = (0.12f, 0.88f);
+        _failure.AnchorTop = _failure.AnchorBottom = 0.5f;
+        _failure.GrowVertical = GrowDirection.Both;
+        _failureText.HorizontalAlignment = HorizontalAlignment.Left;
+        _retry.Text = Tx.play_anyway.Text;
+        _exit.Text = Tx.exit.Text;
+        _retry.Pressed += ContinueAnyway;
+        _exit.Pressed += () => App.Instance.Quit(0);
+        _exit.CallDeferred(Control.MethodName.GrabFocus);
+    }
+
+    // The warning was read: the fields, or the start that waited for it.
+    private void ContinueAnyway()
+    {
+        _warning = false;
+        _failure.QueueFree();
+        _failure = null;
+        _loading.BarVisible = true; // for the connection's loading screen
+        Reset();
+    }
+
+    // The panel over the loading picture with its two buttons, for the caller to name and connect.
+    private void ShowPanel(string title, string text, string detail)
+    {
         ShowLoading(Tx.anomaly_station.Text, Hud.LoadingCover.GamePicture);
         _loading.BarVisible = false;
         _loading.Status = string.Empty;
@@ -524,19 +590,17 @@ public partial class ConnectScreen : Control
         _failure = new PanelContainer { Theme = _formTheme, AnchorLeft = 0.25f, AnchorRight = 0.75f, AnchorTop = 0.42f, AnchorBottom = 0.42f, GrowVertical = GrowDirection.End };
         _failure.AddThemeStyleboxOverride("panel", box);
         var column = new VBoxContainer();
-        _failureTitle = new Label { Text = failure.Title, HorizontalAlignment = HorizontalAlignment.Center };
+        _failureTitle = new Label { Text = title, HorizontalAlignment = HorizontalAlignment.Center };
         _failureTitle.AddThemeFontOverride("font", Hud.LoadingCover.HeadingFont);
         _failureTitle.AddThemeColorOverride("font_color", new Color(1f, 0.55f, 0.5f));
-        _failureText = new Label { Text = failure.Text, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center };
+        _failureText = new Label { Text = text, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center };
         _failureText.AddThemeColorOverride("font_color", new Color(0.92f, 0.95f, 1f));
-        _failureDetail = new Label { Text = failure.Detail, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center, Visible = failure.Detail.Length > 0 };
+        _failureDetail = new Label { Text = detail, AutowrapMode = TextServer.AutowrapMode.WordSmart, HorizontalAlignment = HorizontalAlignment.Center, Visible = detail.Length > 0 };
         _failureDetail.AutoTranslateMode = AutoTranslateModeEnum.Disabled; // in the language already, and it may hold what an admin typed
         _failureDetail.AddThemeColorOverride("font_color", new Color(0.6f, 0.63f, 0.7f));
         var buttons = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-        _retry = new Button { Text = Tx.try_reconnect.Text, Visible = failure.CanRetry };
-        _exit = new Button { Text = App.Instance.Args.FixedTarget ? Tx.exit.Text : Tx.back.Text };
-        _retry.Pressed += Retry;
-        _exit.Pressed += Leave;
+        _retry = new Button();
+        _exit = new Button();
         buttons.AddChild(_retry);
         buttons.AddChild(_exit);
         foreach (Control part in new Control[] { _failureTitle, _failureText, _failureDetail, buttons })
@@ -544,7 +608,6 @@ public partial class ConnectScreen : Control
         _failure.AddChild(column);
         AddChild(_failure);
         LayoutFailure(GetViewportRect().Size.Y / 100f);
-        (failure.CanRetry ? _retry : _exit).CallDeferred(Control.MethodName.GrabFocus); // Enter presses it
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
@@ -555,7 +618,7 @@ public partial class ConnectScreen : Control
         box.SetContentMarginAll(margin);
         ((VBoxContainer)_failure.GetChild(0)).AddThemeConstantOverride("separation", Math.Max(10, (int)(unit * 1.6f)));
         _failureTitle.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 4.6f), Hud.LoadingCover.HeadingFont));
-        _failureText.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 2.6f), Hud.LoadingCover.PixelFont));
+        _failureText.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * (_warning ? 1.9f : 2.6f)), Hud.LoadingCover.PixelFont));
         _failureDetail.AddThemeFontSizeOverride("font_size", Hud.MenuStyle.FontPixels((int)(unit * 1.9f), Hud.LoadingCover.PixelFont));
         foreach (Button button in new[] { _retry, _exit })
             button.CustomMinimumSize = new Vector2(Math.Max(140f, unit * 22f), Math.Max(40f, unit * 6f));
@@ -588,7 +651,7 @@ public partial class ConnectScreen : Control
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (_failure != null && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
+        if (_failure != null && !_warning && e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
             GetViewport().SetInputAsHandled();
             Leave();

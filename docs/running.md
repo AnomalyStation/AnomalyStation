@@ -54,6 +54,10 @@ Unzip it anywhere and keep its folders together.
   damaged); clear that once with `xattr -dr com.apple.quarantine "Anomaly Station.app"`. From Terminal:
   `"Anomaly Station.app/Contents/MacOS/Anomaly Station" -- --connect=SERVER_IP:7777`.
 
+The client needs Vulkan, Direct3D 12 or Metal. When the graphics card or its driver offers none of them, Godot falls back to
+OpenGL and the picture is wrong (black areas, missing outlines and shading): the client then warns at the start and says what to
+try, first of all the newest graphics driver.
+
 ## Controls
 
 The defaults, Space Station 14's where it has the same function; F10 rebinds them. A settings file saved before keeps its

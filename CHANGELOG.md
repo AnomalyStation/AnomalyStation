@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- When the graphics card or its driver is not supported and the game falls back to OpenGL, a warning at the start says so and what to try.
 - Lifts with a stop list show and accept only the floors they serve.
 - Shift+Space climbs the table, rail or crate you face; plain Space can climb too, and does by default in SS14 faithful.
 - Choose the game's language in Settings → Gameplay. Russian is the first translation: incomplete, and partly machine-drafted.
