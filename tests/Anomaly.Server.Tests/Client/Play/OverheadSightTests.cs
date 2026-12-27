@@ -180,16 +180,12 @@ public class OverheadSightTests
     }
 
     [Fact]
-    public void PastTheEndOfTheViewAndUnderACameraEyesStaticNothingIsSeen()
+    public void PastTheEndOfTheViewNothingIsSeen()
     {
         var rooms = new Rooms();
         OverheadSight sight = From(rooms, 5, 5, 1 + Eye, reach: 20);
         Assert.True(sight.SeesBody(1, new SightPoint(20, 5, 1), 0));
         Assert.False(sight.SeesBody(2, new SightPoint(30, 5, 1), 0));
-        sight = From(rooms, 5, 5, 1 + Eye);
-        sight.Covered = (x, _, _) => x > 15;
-        Assert.True(sight.SeesBody(1, new SightPoint(12, 5, 1), 0));
-        Assert.False(sight.SeesBody(2, new SightPoint(20, 5, 1), 0));
     }
 
     [Fact]
@@ -198,7 +194,6 @@ public class OverheadSightTests
         var rooms = new Rooms();
         OverheadSight sight = From(rooms, 5, 5, 1 + Eye, reach: 20);
         sight.Covered = (x, _, _) => x > 10;
-        Assert.False(sight.SeesBody(1, new SightPoint(12, 5, 1), 0)); // another view under the static
         sight.AiLevel = 1;
         Assert.True(sight.SeesBody(2, new SightPoint(12, 5, 1), 0));
         Assert.True(sight.SeesBody(3, new SightPoint(12, 9, 1), 0)); // behind a wall too
@@ -212,6 +207,27 @@ public class OverheadSightTests
         sight.AiLevel = 2;
         Assert.True(sight.SeesBody(1, new SightPoint(8, 5, 1.5), 0));
         Assert.False(sight.SeesBody(2, new SightPoint(3, 9, 1), 0));
+    }
+
+    [Fact]
+    public void TheStaticOfACameraEyeHidesTheArrowDrawnThereAndNoSpeech()
+    {
+        var rooms = new Rooms();
+        OverheadSight sight = From(rooms, 5, 5, 1 + Eye, reach: 20);
+        sight.Covered = (x, _, _) => x > 10;
+        Assert.True(sight.SeesBody(1, new SightPoint(12, 5, 1), 0)); // a free line
+        Assert.False(sight.SeesBody(2, new SightPoint(12, 9, 1), 0)); // a wall between
+        Assert.False(sight.SeesArrow(3, Standing(5, 5), new SightPoint(12, 5, 1.4), 0)); // the point under the static
+        Assert.True(sight.SeesArrow(4, Standing(12, 5), new SightPoint(6, 5, 1.4), 0)); // its pointer alone there
+    }
+
+    [Fact]
+    public void OnlyAStationAiThatSeesTheMobsReadsAllTheSpeechOnItsLevel()
+    {
+        var whole = new VisionState(SightFlags.SeeTurfs | SightFlags.SeeMobs | SightFlags.SeeObjs, 0, 0, 0, 0);
+        Assert.Equal(3, ObserverVision.AiSpeechLevel(aiView: true, whole, 3));
+        Assert.Equal(0, ObserverVision.AiSpeechLevel(aiView: true, VisionState.Normal, 3)); // it lost its power
+        Assert.Equal(0, ObserverVision.AiSpeechLevel(aiView: false, whole, 3));
     }
 
     [Fact]

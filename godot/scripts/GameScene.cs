@@ -1074,7 +1074,7 @@ public partial class GameScene : Node3D
         };
         _entities.SeeMobs = hasOwn && !observing && ObserverVision.SeesMobs(_feed.Replica?.OwnVision ?? VisionState.Normal, ghost,
             _feed.Replica.TryGet(own, out ReplicaEntity seer) ? seer.State.Posture : (byte)0);
-        UpdateOverheadSight(pose, ceilingShown, stationAiEye);
+        UpdateOverheadSight(pose, ceilingShown, aiView);
         _entities.PlayerNames = _namesOverHeads && DevAccessAllowed && !_interfaceHiddenNow; // the hidden interface hides the names over heads too
         _entities.MirrorViewer = _mirrors.Update(_rig.Camera, _map, delta); // the camera's place is last frame's: a frame late, unseen
         // T5a: looking down far enough, the own body is drawn for its own eye (its pose's posture: lying and limp, as the entity layer draws it)

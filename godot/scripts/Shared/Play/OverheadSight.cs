@@ -30,12 +30,15 @@ public sealed class OverheadSight
 
     public OverheadSight(ISightCells cells) => _cells = cells ?? throw new ArgumentNullException(nameof(cells));
 
-    /// <summary>Whether the view covers a cell (the static of a camera eye where no camera sees); null: none.</summary>
+    /// <summary>
+    /// Whether the view covers a cell (the static of a camera eye where no camera sees); null: none. It hides the arrow drawn there, not speech: in tg
+    /// the camera static (CAMERA_STATIC_PLANE) lies over POINT_PLANE and under RUNECHAT_PLANE.
+    /// </summary>
     public Func<int, int, int, bool> Covered { get; set; }
 
     /// <summary>
-    /// The level the station AI's eye is on, 0 in any other view. tg shows the AI every mob there, behind walls too, and draws speech over the camera
-    /// static (RUNECHAT_PLANE over CAMERA_STATIC_PLANE), but the arrow under it (POINT_PLANE).
+    /// The level whose speakers are all in sight, behind walls too: the station AI's eye's, as tg shows the AI every mob there
+    /// (<see cref="ObserverVision.AiSpeechLevel"/>); 0: none.
     /// </summary>
     public int AiLevel { get; set; }
 
@@ -56,7 +59,7 @@ public sealed class OverheadSight
         if (AiLevel != 0 && (int)Math.Floor(feet.Level + Lifted) == AiLevel)
             return _camera.DistanceTo(feet) <= _reach;
         if (!Kept(id, now, out bool seen))
-            Keep(id, seen = Body(feet, AiLevel != 0 ? null : Covered), now);
+            Keep(id, seen = Body(feet), now);
         return seen;
     }
 
@@ -67,16 +70,22 @@ public sealed class OverheadSight
     public bool SeesArrow(long id, in SightPoint pointer, in SightPoint aim, double now)
     {
         if (!Kept(id, now, out bool seen))
-            Keep(id, seen = Spot(SightLine.InFrontOf(_cells, aim, Over(pointer, EyeOver)), Covered) && Body(pointer, Covered), now);
+            Keep(id, seen = Uncovered(SightLine.InFrontOf(_cells, aim, Over(pointer, EyeOver))) && Body(pointer), now);
         return seen;
     }
 
-    private bool Body(SightPoint feet, Func<int, int, int, bool> covered)
+    private bool Uncovered(in SightPoint point)
+    {
+        (int x, int y, int z) = point.Cell;
+        return Covered?.Invoke(x, y, z) != true && Spot(point);
+    }
+
+    private bool Body(SightPoint feet)
     {
         SightPoint middle = Over(feet, Middle);
-        if (Spot(middle, covered) || Spot(Over(feet, Head), covered))
+        if (Spot(middle) || Spot(Over(feet, Head)))
             return true;
-        if (feet.Level - Math.Floor(feet.Level + Lifted) > Lifted && Spot(Over(feet, Low), covered))
+        if (feet.Level - Math.Floor(feet.Level + Lifted) > Lifted && Spot(Over(feet, Low)))
             return true;
         double wayX = feet.X - _eye.X, wayY = feet.Y - _eye.Y, way = Math.Sqrt(wayX * wayX + wayY * wayY);
         if (way < 1e-6)
@@ -90,22 +99,16 @@ public sealed class OverheadSight
         {
             var side = new SightPoint(feet.X + dx, feet.Y + dy, middle.Level);
             (int cx, int cy, int cz) = side.Cell;
-            return ((cx, cy, cz) == own || !_cells.IsOpaque(cx, cy, cz)) && Spot(side, covered);
+            return ((cx, cy, cz) == own || !_cells.IsOpaque(cx, cy, cz)) && Spot(side);
         }
     }
 
     private static SightPoint Over(in SightPoint feet, double levels) => feet with { Level = feet.Level + levels };
 
-    private bool Spot(in SightPoint at, Func<int, int, int, bool> covered)
+    private bool Spot(in SightPoint at)
     {
         if (_camera.DistanceTo(at) > _reach)
             return false;
-        if (covered != null)
-        {
-            (int x, int y, int z) = at.Cell;
-            if (covered(x, y, z))
-                return false;
-        }
         Lines++;
         if (SightLine.Clear(_cells, _eye, at))
             return true;
