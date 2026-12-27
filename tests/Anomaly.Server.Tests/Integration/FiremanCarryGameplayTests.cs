@@ -321,7 +321,7 @@ public class FiremanCarryGameplayTests(ITestOutputHelper output)
         (double de, double dn, double du) = RayPicker.Direction(yaw, pitch);
         double ge = -Math.Sin(yaw), gn = Math.Cos(yaw);
         var ray = new PickRay(TileSpace.WorldX(eye.X) + ge * forward, -TileSpace.WorldZ(eye.Y) + gn * forward, eyeHeight - down, eye.Z,
-            de, dn, du, WorldPicker.DefaultRange, de, dn, du, Math.Cos(yaw), Math.Sin(yaw));
+            de, dn, du, WorldPicker.Range, de, dn, du, Math.Cos(yaw), Math.Sin(yaw));
         return new WorldPicker(world).Pick(ray, own);
     }
 

@@ -44,6 +44,14 @@ public sealed partial class ServerHost
             SendMobInfo(s, dev, requester);
             return;
         }
+        if (dev.Verb == DevVerb.Shapes)
+        {
+            // asked once a second by the client's view of the shapes: no admin log line, as mobinfo
+            mob_living around = ResolveTarget(dev.Who, requester, out string nobody);
+            string list = System.Net.WebUtility.HtmlEncode(around == null ? nobody : DevCommands.Shapes(around)), cut = Truncate(list, Limits.MaxServerTextBytes);
+            s.Outbox.Enqueue(new ServerText(ShapesTextType, cut.Length < list.Length ? cut[..cut.LastIndexOf('\n')] : cut)); // (whole lines only)
+            return;
+        }
         if (dev.Verb == DevVerb.MinimapMobs)
         {
             s.MinimapMobs = dev.Mode == "on"; // D315: a view of this session's, nothing in the world
@@ -59,6 +67,9 @@ public sealed partial class ServerHost
 
     /// <summary>The ServerText type of a <c>mobinfo</c> answer (the dev menu's player panel takes it, not the chat; D140).</summary>
     public const string MobInfoTextType = "dev_mob";
+
+    /// <summary>The ServerText type of a <c>shapelist</c> answer (the client's view of the shapes takes it, or its console).</summary>
+    public const string ShapesTextType = "dev_shapes";
 
     // D140: mobinfo, read only and asked twice a second by the dev menu: no admin log line. The answer is one ServerText of
     // the type above: "section<TAB>key<TAB>value" lines, the online players first (section "players", key "#id").
@@ -520,6 +531,7 @@ public sealed partial class ServerHost
             case DevVerb.FarCamera: return DevCommands.FarCamera(target);
             case DevVerb.God: return DevCommands.God(target);
             case DevVerb.Up: return DevCommands.Level(target, up: true);
+            case DevVerb.Shapes: return DevCommands.Shapes(target);
             case DevVerb.Down: return DevCommands.Level(target, up: false);
             case DevVerb.Analyze: return DevCommands.Analyze(requester, target);
             case DevVerb.Give: return DevCommands.Give(target, dev.TypePath);

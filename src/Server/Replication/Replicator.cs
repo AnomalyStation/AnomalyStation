@@ -729,13 +729,13 @@ public sealed partial class Replicator : IReplicator
 
         grid.Starlight = StarlightState(_starlight);
         // read raw, outside the world's step (protocol 60): the levels with tg's ZTRAIT_NOPARALLAX (Lavaland)
-        DmList levels = Dm.each<datum_controller_subsystem_mapping>(TgState.Of(_world).Master?.subsystems).FirstOrDefault()?.z_list;
+        DmList levels = MapView.LevelsOf(_world);
         for (int z = 1; z <= Math.Min(grid.Levels, levels?.Count ?? 0); z++)
             if (levels[z] is datum_space_level level && Dm.truthy(level.traits?[ZTRAIT_NOPARALLAX]))
                 grid.NoParallaxLevels.Add(z);
         // protocol 76 (D325): the levels that stand on the level below them (tg's ZTRAIT_DOWN), the multi-z stacks
         for (int z = 2; z <= Math.Min(grid.Levels, levels?.Count ?? 0); z++)
-            if (levels[z] is datum_space_level level && Dm.truthy(level.traits?[ZTRAIT_DOWN]))
+            if (MapView.LinkedBelow(levels, z))
                 grid.LinkedBelowLevels.Add(z);
         grid.Look = MapLookOf(_world);
         grid.WallHeightMillimetres = (int)Math.Round(LevelHeight.Of(_world).Metres * 1000f); // protocol 91: the clients build their world with it
@@ -1195,7 +1195,7 @@ public sealed partial class Replicator : IReplicator
         int count = list.Count;
         for (int i = 1; i <= count; i++)
         {
-            if (list[(float)i] is atom_movable visual && (ReplicatedFields.IsHeldVisual(visual) || ReplicatedFields.IsInnerVisual(visual) || ReplicatedFields.IsInsideVisual(visual)) && visual.dm_id != 0 && visual.gc_destroyed == null)
+            if (list[(float)i] is atom_movable visual && (HeldVisuals.IsHeld(visual) || HeldVisuals.IsInner(visual) || HeldVisuals.IsInside(visual)) && visual.dm_id != 0 && visual.gc_destroyed == null)
                 _visuals[visual.dm_id] = holder;
         }
     }

@@ -172,6 +172,11 @@ public sealed class DevConsoleModel
             AddLog(Interface?.Invoke(words.Length > 1 ? words[1].ToLowerInvariant() : "toggle") ?? "ui: there is no interface here");
             return true;
         }
+        if (words[0].ToLowerInvariant() == "shapes")
+        {
+            AddLog(Shapes?.Invoke(words.Length > 1 ? words[1].ToLowerInvariant() : "toggle") ?? "shapes: there is no world here");
+            return true;
+        }
         HelpStart = _log.Count - 1;
         foreach ((string plain, string markup) in words.Length > 1 ? ConsoleCatalog.HelpFor(words[1]) : ConsoleCatalog.Help())
             Add(plain.Replace(UiKeyToken, UiKeyLabel()), markup.Replace(UiKeyToken, UiKeyLabel()));
@@ -180,6 +185,9 @@ public sealed class DevConsoleModel
 
     /// <summary>The scene's interface switch for <c>ui hide|show|toggle</c>: the mode in, the answer for the log out.</summary>
     public Func<string, string> Interface { get; set; }
+
+    /// <summary>The scene's view of the collision shapes for <c>shapes hit|walk|both|off</c>: the mode in, the answer for the log out.</summary>
+    public Func<string, string> Shapes { get; set; }
 
     /// <summary>The label of the hide-interface key as the player has it bound, for the help's "its key" (the catalog's <see cref="UiKeyToken"/>); null: unbound.</summary>
     public Func<string> UiKey { get; set; }

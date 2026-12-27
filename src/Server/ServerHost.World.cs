@@ -628,13 +628,13 @@ public sealed partial class ServerHost
         s.ActionsApplied++;
     }
 
-    // tg's view range in tiles (a 15 x 15 view): a click or hover target farther than this from the player's mob, or on another
-    // level, is forged or stale (interaction.md section 2). Reach is tg's own (Adjacent, IsReachableBy) and stricter.
-    private const int InteractionViewRange = 7;
+    // DEVIATION(DV2002): how far off, in tiles, a click's or a hover's target may be: as far as a client is shown the world, not tg's screen of 7 tiles. One farther
+    // off, or on a level that is not linked to the player's, is forged or stale (interaction.md section 2). Reach is tg's own (Adjacent, IsReachableBy).
+    private static readonly int SightRange = new InterestOptions().FarTiles;
 
     // The target of a click or a hover (D40, interaction.md section 2), resolved in the command phase where the world is at the
-    // tick of the player's frame: an entity must be one the replicator shows (a registered movable on a turf, not invisible)
-    // on the mob's level within view range; a turf must be inside the map, on the mob's level and within view range; a screen
+    // tick of the player's frame: an entity must be one the player's client is shown (a registered movable on a turf, not invisible)
+    // within sight on the mob's levels; a turf must be inside the map and within sight on the mob's levels; a screen
     // object must be in the client's screen list now, or (protocol version 12) be a clickable vis_contents child of an object
     // there: BYOND sends a click on the item drawn in a hand or slot (inventory_slot.dm:55) to the item itself
     // (ClientSeam.ScreenHolderOf). A forged or stale id is dropped and counted (ClicksRejected).
@@ -660,7 +660,7 @@ public sealed partial class ServerHost
                 // Version 119: BYOND gives a click on an object drawn in a world atom's vis_contents to that object (the steak on a griddle)
                 if (found is atom child && !ReplicatedFields.IsEntity(found, out _, out _))
                 {
-                    if (mob == null || !ShownInView(child, mob, here))
+                    if (mob == null || !ShownInView(s, child, mob, here))
                         return false;
                     target = child;
                     return true;
@@ -671,7 +671,7 @@ public sealed partial class ServerHost
                 // never has a ghost's id; one that guesses it is refused like an unknown id).
                 if (mob == null || entity.invisibility > mob.see_invisible)
                     return false;
-                if (!InViewOf(here, on))
+                if (!InViewOf(here, on) || !_replicator.Shows(s.Ordinal, id))
                     return false;
                 target = entity;
                 return true;
@@ -698,14 +698,14 @@ public sealed partial class ServerHost
 
     // Version 119: the child is one the replicator sends as a world entity's vis_contents child (ReplicatedFields.IsWorldVisChild), held in the
     // vis_contents of an entity the mob may target (not invisible to it, in view). Reach is tg's own (IsContainedAtomAccessible).
-    private static bool ShownInView(atom child, mob mob, turf here)
+    private bool ShownInView(Session s, atom child, mob mob, turf here)
     {
         if (!ReplicatedFields.IsWorldVisChild(child))
             return false;
         foreach (object holder in Dm.each_cast<object>(child.vis_locs))
         {
             if (ReplicatedFields.IsEntity(holder, out atom_movable shown, out turf on) && !QDELETED(shown) && Dm.@in(child, shown.vis_contents)
-                && shown.invisibility <= mob.see_invisible && InViewOf(here, on))
+                && shown.invisibility <= mob.see_invisible && InViewOf(here, on) && _replicator.Shows(s.Ordinal, shown.dm_id))
                 return true;
         }
         return false;
@@ -713,8 +713,8 @@ public sealed partial class ServerHost
 
     private static bool InViewOf(turf here, turf there)
         => here != null && there != null && (Dm.eq(here.z, there.z)
-            ? Dm.le(get_dist(here, there), InteractionViewRange)
-            : OnOneStack(here, there) && Math.Max(Math.Abs(Dm.num(here.x) - Dm.num(there.x)), Math.Abs(Dm.num(here.y) - Dm.num(there.y))) <= InteractionViewRange);
+            ? Dm.le(get_dist(here, there), SightRange)
+            : OnOneStack(here, there) && Math.Max(Math.Abs(Dm.num(here.x) - Dm.num(there.x)), Math.Abs(Dm.num(here.y) - Dm.num(there.y))) <= SightRange);
 
     // D325 (the owner, 2026-11-10: hovering, pointing and shooting at another level were refused here): the 3D client shows the levels of
     // the eye's stack through open space and the floor over it, so a target on a linked level is in view as one on the own level would be.

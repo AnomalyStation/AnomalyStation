@@ -147,6 +147,9 @@ public interface IReplicator
     /// <summary>The counters of the last <see cref="BuildDelta"/>.</summary>
     ReplicationStats LastStats { get; }
 
+    /// <summary>Whether the session's client is shown the entity, so that it may name it as a target (<see cref="InterestOptions"/>).</summary>
+    bool Shows(int session, long id) => true;
+
     // ---- protocol version 2 (M2 contracts; M2 P5 implements them in Replicator, the host calls them, M2 P6) ----
     //
     // The version-2 Delta body (BuildDelta) also carries the public appearance, resource and string tables' new entries,

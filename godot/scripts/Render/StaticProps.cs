@@ -49,6 +49,9 @@ internal sealed class StaticRecord
     public Placed Placed;
     public ChunkBatch Batch;
     public (int X, int Y, int Z) Cell;
+
+    /// <summary>The cells its model reaches into beside its own (MapRenderer._reaching).</summary>
+    public readonly List<(int X, int Y, int Z)> Reach = new();
     public TableRef SeenAppearance;
 
     /// <summary>The dir the entity had when its instances were last built (M3 R5: a flat thing is turned by it, and smart pipes change theirs when the atmos init gives them their connections).</summary>

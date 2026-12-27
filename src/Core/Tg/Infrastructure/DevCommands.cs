@@ -2300,6 +2300,26 @@ public static class DevCommands
         _ => throw new ArgumentOutOfRangeException(nameof(type)),
     };
 
+    /// <summary>
+    /// <c>shapelist</c>: the things whose shape reaches into a tile within four of the target (<see cref="ShapeIndex"/>), the nearest first, a line each: its id, type and tile,
+    /// how it is drawn and how many boxes a shot meets, whom it stops and the boxes a body bumps into (from corner to corner: metres east, up, south).
+    /// </summary>
+    public static string Shapes(mob target)
+    {
+        if (get_turf(target) is not turf centre)
+            return "nowhere";
+        ShapeIndex index = ShapeIndex.Of(World.Current);
+        var things = new HashSet<ShapeIndex.Solid>();
+        const int Reach = 4; // tiles; the nearest come first, for a list that is cut
+        for (int ring = 0; ring <= Reach; ring++)
+            for (int x = (int)centre.x - ring; x <= (int)centre.x + ring; x++)
+                for (int y = (int)centre.y - ring; y <= (int)centre.y + ring; y++)
+                    things.UnionWith(index.At(x, y, (int)centre.z));
+        return string.Join("\n", things.Select(t => Inv($"#{t.Thing.dm_id} {DmTypes.PathOf(t.Thing.GetType())} {t.Thing.x} {t.Thing.y} {t.Thing.z}")
+            + Inv($" | {t.Drawn}, {t.Hit.Sum(p => p.Boxes.Boxes.Length)} hit boxes | {t.Stops}")
+            + (t.Walk.Count == 0 ? "" : ": " + string.Join("; ", t.Walk.Select(b => Inv($"{b.Min.X:0.###} {b.Min.Y:0.###} {b.Min.Z:0.###} {b.Max.X:0.###} {b.Max.Y:0.###} {b.Max.Z:0.###}"))))));
+    }
+
     /// <summary>One row of <see cref="MobInfo"/>: a section, a name and a value.</summary>
     public readonly record struct InfoRow(string Section, string Key, string Value);
 

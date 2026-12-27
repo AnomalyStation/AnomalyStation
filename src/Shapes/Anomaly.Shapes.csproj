@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Anomaly.Shapes</RootNamespace>
+    <AssemblyName>Anomaly.Shapes</AssemblyName>
+  </PropertyGroup>
+  <!--
+    Where things stand and what shape they are (docs/ai/specs/real-3d.md, section 5.1). The server, the Godot client and the shape
+    tool (tools/Anomaly.Tools.Shapes) use the same code and the same table, so what a player aims at is what the server hits. It knows
+    the wire's types and the models' catalog, never the world, tg's types or Godot.
+    The files taken over from the client keep their namespaces.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Protocol\Anomaly.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Anomaly.Client" />
+    <InternalsVisibleTo Include="Anomaly.Core.Tests" />
+    <InternalsVisibleTo Include="Anomaly.Server.Tests" />
+    <InternalsVisibleTo Include="Anomaly.Tools.Shapes" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Made by tools/Anomaly.Tools.Shapes from the models and tg's icons; the server reads no model and no picture at run time (D104). -->
+    <EmbeddedResource Include="Generated/ModelShapes.txt" LogicalName="Anomaly.Shapes.ModelShapes.txt" />
+    <EmbeddedResource Include="Generated/PictureShapes.bin" LogicalName="Anomaly.Shapes.PictureShapes.bin" />
+    <EmbeddedResource Include="..\..\godot\assets\models\models.json" LogicalName="Anomaly.Shapes.models.json" />
+    <EmbeddedResource Include="..\..\godot\assets\world_looks.json" LogicalName="Anomaly.Shapes.world_looks.json" />
+  </ItemGroup>
+</Project>

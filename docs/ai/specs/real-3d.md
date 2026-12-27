@@ -1,0 +1,448 @@
+# Real 3D: collision shapes, real distances, free bodies
+
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stage 1 and the wall buttons of stage 0 are
+built. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
+navigation.
+
+## 1. The goal
+
+The owner's wish (2026-12-27):
+
+- Everything has its own collision shape. Aim, shots, melee and all damage go by it.
+- Every radius is a real distance in 3D, so a button can be pressed from another floor.
+- The tile grid is only for building. Dragging and moving things work as in a normal 3D game.
+- Every creature, with a player or without, is a physical capsule and moves about as players do. None steps from tile to
+  tile. Where the old navigation cannot work in such a world, it is replaced.
+- Falls, pushes and flight are physical. A body flies in any direction and between levels; for now the only limit is the
+  number of levels.
+- Nothing limits aiming at things on another level.
+- Later: jumping, sprinting and more on top of this.
+
+## 2. The stages
+
+| # | Stage | What a player notices | Needs | Size |
+|---|---|---|---|---|
+| 0 | Measurements, wall buttons | Only the alarm itself presses the alarm | | small |
+| 1 | Shapes for everything | The crosshair picks exactly what it points at, at any distance | 0 | large |
+| 2 | Hits and reach by shape | Shots, blows and hands meet what one sees; buttons work across floors | 1 | large |
+| 3 | Every creature is a capsule | Animals, monsters and bots move as smoothly as players | 0, 2 for their attacks | large |
+| 4 | Bodies with height | Real falls, stairs and pushes; one walks past a locker, not around its tile | 1, 3 | very large |
+| 5 | New navigation | Creatures find their way through gaps, up stairs and between levels | 3, 4 | large |
+| 6 | Free flight | Flying in any direction and through levels | 4, 5 for creatures | medium |
+| 7 | Loose things | Crates and items are dragged, pushed and dropped as real objects | 4 | large |
+| 8 | All other distances | Hearing, sight, explosions and auras are round instead of square | 2 | medium |
+| 9 | Jumping and sprinting | New moves | 4 | small |
+
+Each stage is playable on its own and ends with a play test by the owner. Stages 2 and 3 touch mostly different code and
+can be worked on side by side, and so can stage 8 and stages 4 to 7. The sizes compare the stages with each other. There
+are no dates, because nothing has been measured yet.
+
+## 3. Where the tiles still show
+
+Found by reading the code at the start, not by reproducing each case in the game.
+
+| What a player sees | Why |
+|---|---|
+| A click on the wall presses the alarm hanging there (gone since stage 0) | tg passes a hand's click anywhere on that wall tile to the alarm (`redirect_attack_hand_from_turf.cs:128`) |
+| A shot hits something it flew past | `modules/projectiles/projectile.cs:525`: a dense object is hit by any shot that crosses its tile; another one is hit when the crosshair was on it |
+| Shots of turrets and creatures ignore height | Only a player's aimed shot is a 3D line (DV94); the rest use tg's flat rule |
+| The hand reaches 2 m or 4 m, depending on where one stands | `adjacent.cs:61`: one's own tile and its eight neighbours |
+| A button on the floor below cannot be pressed | Hands reach only upwards through an opening (DV425) |
+| One slips on a peel lying a metre away | `slippery.cs:339`: it triggers when the tile is entered |
+| A small step cancels a long action | `datums/timed_actions.cs:284`: it is cancelled when the tile is left |
+| Nobody gets past a small locker | `LocomotionSeam.cs:279`: a dense object closes its whole 2 x 2 m tile |
+| Creatures move in jerks and get stuck behind machines and windows | They take one-tile steps, chosen by a search that sees only walls (`map.builtin.cs:205`) |
+
+## 4. Rules for the whole work
+
+1. **tg decides, geometry measures.** Shapes answer "do they touch" and "how far is it". What blocks what, who may pass,
+   how much it hurts and what happens next stays tg's code and numbers (D86).
+2. **tg still sees tiles.** A body's tile is the tile and level under its centre. Every border it crosses stays a real tg
+   `Move` (D105), so doors, air, areas and everything else that reacts to tiles keeps working.
+3. **One set of shapes.** The server, the client and the tools use the same code and data for shapes and for where a thing
+   is placed, so what one aims at is what gets hit.
+4. **Our own movement code, no physics engine.** The client predicts its own body by repeating the server's steps exactly
+   (D314). The physics library considered in D32, Bepu, promises equal results only on one and the same machine, so it
+   cannot do that between a server and its players. Capsules against boxes need no engine.
+5. **One stage at a time, in the branch `3d-enhancements`,** finished: its gameplay tests, its measured cost, the owner's
+   play test. `main` keeps the old behaviour, so a stage needs no switch back: the old code goes as soon as the new passes.
+   The branch is brought up to date with `main` before and after every stage, and goes there when the owner says so.
+6. **What is not converted keeps working.** When tg code moves a creature by one tile, its body slides there, as a
+   player's does today.
+
+What stays on the grid: walls, floors, windows, doors and the places of machines; pipes, cables and disposals; power, air,
+gas and fire; areas and the map format; and tg's rules between built things (a console finds the machine beside it).
+
+## 5. The design
+
+### 5.1 Shapes
+
+Every thing gets up to two shapes:
+
+- The **hit shape** is what the crosshair, shots, blows, thrown things and hands meet. It follows the drawn thing closely.
+- The **walk shape** is what moving bodies bump into: a few plain boxes, or none. An alarm on a wall can be hit but not
+  walked into. The shape also says whom it stops: everybody and everything, or only things and not creatures.
+
+| Thing | Hit shape | Walk shape |
+|---|---|---|
+| A 3D model | A few boxes made from the model by a tool, their sides on sprite pixels (6.25 cm) | One or a few boxes around it |
+| Walls, windows, doors, railings, tables | The boxes the client aims at today (`PieceBoxes`), without their extra thickness | The same |
+| Chairs, stools, beds | Boxes made from the model | Plain boxes that stop things and let creatures through |
+| Items and other flat pictures | The outline of the picture | None; a solid thing without a model fills its tile |
+| People | The drawn body parts, as today (DV95) | A capsule |
+| Creatures | The picture as the shooter sees it, since it always turns to the viewer | A capsule, sized by type |
+
+**Chairs and beds** stay open to every creature for now, as in tg, but a shot, a thrown item or a dragged crate hits them. A
+bed on wheels with a patient on it is solid for everybody in tg and stays so. Closing them for creatures later is one word
+in their entry of the catalog.
+
+**As few boxes as possible.** Every box costs time in each shot, look, hand and step that comes near it, so a thing gets at most
+six, and one more for each metre that it is bigger than a tile. The parts of a model that always stand together share one shape;
+only doors, lids, drawers and parts that come and go have their own. A shut locker or crate is one box around it, an open one is
+hollow. A gap under 25 cm is closed, a bump of a pixel is dropped, and a machine is solid behind its glass and panels. Of 1,122
+models that leaves 1,791 shapes with 3,910 boxes, 2.2 each; more than half are a single box. None is made by hand. A metal chair keeps
+six: the seat, the back, the legs and the free space between them.
+
+The tool's first version followed every pixel of a model, with up to 48 boxes for each of 3,807 parts and 42,000 in all: a crate had
+117. That is exact and useless: nobody can see whether a shot met a crate's hinge, and all of it would have to be asked every time.
+
+**Where the code goes.** A new library without Godot, `src/Shapes`, used by the server, the client and the tool. The
+client's code that picks a model, fits it and places a thing on its wall is already free of Godot and moves there
+(`godot/scripts/Shared/Models`, `WallMounts` in `Shared/World/ChunkPlanner.cs`, `WorldGeometry`, `Shared/Play/PieceBoxes.cs`).
+The tool writes a table that is built into the server, like the body-part masks (D179): the server reads no 3D models
+or pictures while it runs (D104), only the catalog's text. A part marked `"passable"` in `models.json` has no shape. The boxes of
+models as high as a wall are made for walls of 2 m, the height the game is played with; for another height (the server's
+setting) they would have to be scaled.
+
+**Finding them fast.** Each tile lists the things whose shape reaches into it, because a wall alarm stands on one tile and
+hangs over another. A shot or a hand asks only the tiles along its line.
+
+**The passage check.** A test walks a capsule over a map twice, by the old rule and by the shapes, and lists every
+place that opens or closes. Two rules keep locked rooms locked: a shut door also closes the sides of its doorway, and a machine
+built into a line of walls closes it from side to side. A gap under 0.7 m stays shut for a person anyway. What does open are
+corners of a tile or two that furniture closed off: one squeezes past a locker into them. The same walk with a crate shows
+where a chair or a bed would close its only way.
+
+### 5.2 Distances
+
+A tile is 2 m. A distance of n tiles in tg becomes **2n + 1 metres**, measured to the nearest point of the thing's shape. A
+hand reaches one tile, so 3 m, measured from the eye.
+
+| tg's rule | Tiles | Metres |
+|---|---|---|
+| Touch, press, pick up, use a tool, hit | 1 | 3 m from the eye |
+| Hit with a long weapon | 2 | 5 m |
+| An open window works / only shows / closes | 1 / 2 / 5 | 3 / 5 / 11 m |
+| Sight and hearing | 7 | 15 m |
+| A long action is cancelled | on leaving the tile | after moving 0.5 m |
+
+These are starting values, to be tuned in play. With the eye at 1.3 m, 3 m of reach means:
+
+| What one reaches for | In reach |
+|---|---|
+| A thing on the floor | up to 2.7 m away |
+| A button one floor up, through an opening | up to 2.4 m to the side |
+| A button one floor down, through a hole | up to 2 m to the side |
+| A device on the wall behind a table | yes, the wall is about 2.3 m from the eye |
+
+A hand needs a **clear line** from the eye to the point it touches. tg's list of what blocks a hand stays (`ClickCross`),
+so nobody reaches through glass or through a solid floor.
+
+### 5.3 Shots, blows and throws
+
+- One routine finds the first shape on a 3D line. Bullets, beams, blows, thrown things, hands and creatures all use it.
+- Turrets and creatures shoot along a 3D line from the muzzle to the target's body.
+- A stray shot hits the furniture, machines and fixtures it touches, chairs and beds included. It passes loose items, the
+  things one can pick up (tools, guns, clothes, food, papers), unless the crosshair is on them. For items that is tg's own
+  rule, and it keeps litter from becoming cover.
+- A blow lands on the first thing the crosshair's line meets within the weapon's reach.
+- The server's rewind for a shooter's delay (DV527) covers every moving body.
+
+### 5.4 Bodies
+
+Players, creatures, vehicles and dragged things share one body: a position, a height above the floor, a speed in three
+directions, a radius, a standing height and a posture. The positions stay whole numbers (1/256 of a tile), so a replay
+stays exact.
+
+The movement code (`MotionStep`) gets:
+
+- **Collision with walk shapes** instead of whole tiles. Built things face one of four ways, so their boxes stay square to
+  the grid and the arithmetic stays simple. Touching a thing while walking into it is tg's `Bump`, at tg's pace.
+- **Height**: gravity, floors and ceilings, slopes for stairs, stepping onto low things without a key.
+- **Levels**: a body that passes the border between two levels makes tg's level move there. Falling is no special case any
+  more. The damage is tg's, by the height fallen; a level is 2 m.
+- **Pushes**: a shove gives a speed that carries a body tg's one tile (2 m) over a free floor. Walls and people in the way
+  stop it by tg's shove rules, and an edge lets it fall.
+- **Stepping on things**: 212 places react when a tile is entered. Those that mean "stepped on it" (peels, glass, traps,
+  mines, pressure plates) react when the feet touch the thing. Those that mean "is on this tile" (fire, water, belts) stay.
+
+### 5.5 Creatures without a player
+
+**What stays:** tg's AI picks targets, decides and attacks as it does now.
+
+**What changes** is the last step of every order: not "step one tile" but "walk to this point at this speed".
+
+- Every living creature gets a body when it is created. Today only players' bodies are driven: the gate asks for a
+  connected player (`LocomotionSeam.Phase.cs:175`). It will ask the creature itself: stunned, tied, dead, pulled.
+- tg's move orders (`SSmove_manager`) stay as orders: who, where to, how near, how fast, when to stop. The one-tile step
+  sits in eight lines of `movement_types.cs`; for a body they set its goal instead. About ten behaviours step by themselves
+  (random walks, the dog, the goose, the monkey) and get the same goal.
+- The speed is tg's delay per tile turned into metres a second, with the players' gathering and losing of speed.
+- **Steering** turns the goal into a direction every tick: toward the next point, away from walls and bodies close by. A
+  creature that has not moved for a second looks for a new way; after three failures it gives up and tg's AI picks something
+  else.
+- **Sizes** come from the picture, with a list of exceptions: small (a mouse, 0.2 m), a person (0.35 m), large (up to
+  0.9 m). Nothing gets wider than that, so whatever passes a one-tile door in tg still does.
+- **Who blocks whom** stays tg's `density`: mice and cockroaches block nobody. A friendly creature steps aside for a player,
+  where tg swaps their places.
+- **Attacks** reach the same 3 m as a player's hand. A creature wider than a person reaches further by the difference, so
+  neither side gains. A creature still closes in to about 1 m, which looks right.
+- **Sleep** stays tg's: away from the station a creature with no player near does nothing. A body that stands still costs
+  almost nothing.
+
+AI eyes and holograms already fly freely (DV423, DV429) and only gain height in stage 6.
+
+### 5.6 Finding the way
+
+**Can tg's navigation stay?** Only in part:
+
+| Part | In the new world | Verdict |
+|---|---|---|
+| Choosing a target and what to do | Does not depend on how a body moves | Stays |
+| Move orders | Good as orders; only the one-tile step is wrong | Stays, the step is replaced |
+| `get_step_to`, behind the most common creature movement (`basic_avoidance`, 119 uses) | Sees only walls. Machines, windows and closed doors do not exist for it | Replaced |
+| The path search (JPS: bots and a few creatures) | A tile is free or blocked, every body is a point, and it refuses other levels (`jps.cs:129`) | Used in stage 3, replaced in stage 5 |
+| Who may open which door (`CanAStarPass`) | Does not depend on geometry | Stays, asked at every door |
+
+In stage 3 bodies still collide with whole tiles, so tg's search gives good enough paths and all creatures use it. From
+stage 4 on, a person can stand beside a locker on a tile the old search calls blocked, and creatures could not come after
+them. That is why stage 5 replaces it, and why stage 4 does not go to `main` without it.
+
+**The new navigation** is our own, on the model of Space Station 14's (MIT licence), which solves the same problem on a
+flat map. Body sizes, heights and levels are what we add.
+
+- Each tile is cut into 4 x 4 cells of 0.5 m. A cell knows its floor's height, the free height above it and how wide a body
+  fits. Equal neighbours merge into one area: an empty tile is a single area.
+- Areas are joined by links, and a link says what passing takes: walking, opening a door, climbing, smashing, stairs, a
+  ladder, a drop through a hole, a lift, flying up or down.
+- The search (A*) has a limit on areas visited per search and per tick. It counts areas, not milliseconds, so a run with
+  the same seed can be repeated.
+- When something is built, broken or moved, only its tile is cut again, at most about twice a second. An opening door
+  changes nothing: its link is asked when a creature wants through.
+- Most chases need no search at all: when a straight strip as wide as the body is free, the creature simply goes.
+- Flyers steer straight at their target in 3D. Openings between levels are links for them both ways.
+
+**A ready-made library** was considered: DotRecast, a C# port of Recast and Detour (zlib licence, maintained). It is the
+fallback, not the first choice. It builds a mesh for walking on free-form surfaces; our world is boxes on a grid that change
+all the time, it does not fly, and tg's door access would have to be added anyway. We try it if our own search misses its
+limit in stage 5.
+
+### 5.7 Free flight
+
+- A weightless or flying body has a speed in three directions. The keys push where one looks, Space up and Ctrl down. They
+  stop being "change the level" keys (DV422).
+- The head stays up; the body does not roll over (section 10).
+- tg's numbers stay: thrust, gas use, drift. Pushing off needs a surface within reach, in any direction.
+- Ghosts and eyes fly the same way through everything.
+- MetaStation has one level, so flight over it is 2 m high; MetaStation Tall has two. More room needs empty levels above and
+  below. They are not free: a space level with its ruins takes about 190 MB on the server (`13-memory.md`). Not part of
+  this plan unless the owner asks for it.
+
+### 5.8 Loose things
+
+- A dragged crate, locker or person follows on a short invisible rope: it keeps its distance, slides round corners and stops
+  at walls. Space Station 14 does it the same way.
+- Chairs and beds are in the way of other things: a crate stops at a bolted chair and pushes a loose one along, a thrown item
+  hits it and drops, a dropped one lies on top. A dragged person passes through, like any creature.
+- Walking into a loose crate pushes it at the speed its weight allows, not a tile at a time. Over an edge it falls.
+- Items lie where they land (that part exists, DV416), fall when their table is flipped, and slide off slopes.
+- Things slide, fall and stop, but do not tumble (section 10). What tg bolts down does not move.
+- A thing at rest costs nothing until something touches it.
+
+### 5.9 Network
+
+- For walking, the server sends each tile the number of a ready list of boxes, in place of today's "solid" bit. The client
+  collides with the server's own numbers, so the two cannot disagree.
+- For aiming, the client works out the hit shapes itself and sends what it aimed at. The server checks the line, the
+  distance and the shape on its side.
+- A position gains its height. Creatures far from a player are sent less often, because the traffic has no room left
+  (section 7).
+- The protocol changes, so bringing the branch to `main` means a release (`docs/versioning.md`).
+
+## 6. The stages in detail
+
+### Stage 0. Measurements and wall buttons
+
+- Fire alarms and light switches stop taking the clicks on their wall (`game/machinery/firealarm.cs:55`,
+  `game/machinery/lightswitch.cs:29`). Doors keep theirs, for the floor of the doorway, until stage 2.
+- Count the creatures alive and awake in a started round on MetaStation, MetaStation Tall and Lavaland. No number exists.
+- Repeat the load run with 100 bots; the last one is from 2026-10-27.
+- Trial: give every creature a body in a test build, standing and wandering, and measure the time and traffic per body.
+
+Done when section 7 holds measured numbers. If the creatures alone need more than their share, the owner decides how to go on.
+
+### Stage 1. Shapes for everything
+
+- The library, the tool and its tables: boxes for the models, outlines for the pictures.
+- The lists of what reaches into a tile, kept up to date as things move, turn, open and break.
+- A debug view in the client that draws both kinds of shape, and a dev command that shows the server's.
+- The passage check, first report.
+- The crosshair uses the hit shapes and loses its own range limit (8 m today, 14 m for looking).
+
+Done when a test over MetaStation, MetaStation Tall and Lavaland finds a hit shape for everything that can be clicked or hit,
+and the server's shapes equal the client's.
+
+### Stage 2. Hits and reach by shape
+
+- Shots, blows and throws by section 5.3, in place of the tile rule in `can_hit_target`.
+- Reach by section 5.2 where a creature or a player is one of the two: `IsReachableBy` and `Adjacent`. Built things among
+  themselves keep the tile rule.
+- Open windows, long actions, drag and drop and handing things over by the same distances, up and down through openings.
+- A check that lists, for every map, the devices and machines no hand reaches from anywhere one can stand.
+
+Done when gameplay tests show: a shot through the gap in a chair passes and one at its back hits; a shot flies between two
+lockers and over a table; a turret and a creature follow the same rules; the wall beside an alarm does nothing; a button one
+floor up works from under a hole, one floor down from its edge, and neither through a floor; nothing is reached through glass.
+
+### Stage 3. Every creature is a capsule
+
+- Bodies for all living creatures, the new gate, move orders as goals, steering, sizes, attacks (section 5.5).
+- Paths from tg's search for every creature, not only for bots.
+
+Done when a test counts no one-tile step of a living creature in a running round outside the marked leftovers; a mouse, a
+carp, a cleanbot, a monkey and a goliath walk, chase, attack, get pushed and pulled in gameplay tests; tg's AI tests pass;
+the cost and the traffic stay within section 7.
+
+### Stage 4. Bodies with height
+
+- The movement code of section 5.4 for the server and the client's prediction, written once for walking, falling and,
+  later, flying.
+- Walk shapes in place of solid tiles, after the passage check is clean.
+- Stairs, holes, ladders, tables and railings as real shapes; lifts keep their announced ride.
+- Things one steps on react to the feet.
+
+Done when gameplay tests show: a fall through a hole with tg's damage; stairs up and down; a person passes a gap wider than
+0.7 m and not a narrower one, and walks through a chair; a shove over an edge; a peel that is slipped on only when stepped on.
+The client's prediction needs no correction in any of them.
+
+### Stage 5. New navigation
+
+- The areas, links and search of section 5.6, their upkeep, and a debug view.
+- The old search is removed from creature movement.
+
+Done when gameplay tests show: a creature reaches a player who stands beside a locker on its tile; it follows up the stairs and
+down a hole; a cleanbot opens the doors its access allows and no others; a goliath does not try a gap that is too narrow;
+and a round in which every creature chases someone stays within its limit.
+
+### Stage 6. Free flight
+
+- Section 5.7 for players, ghosts, eyes and flying creatures; the zero-gravity drift in three directions.
+
+Done when a jetpack crosses two levels on thrust alone, a weightless person shoots, grabs and pushes off at any height, a carp
+chases in 3D, and none of it needs a correction.
+
+### Stage 7. Loose things
+
+- Section 5.8; the dragged thing is predicted for the one who drags it.
+
+Done when a crate is dragged round a corner without a jerk, stops at a bolted chair, is pushed down a hole and lands, items
+fall off a flipped table, and a full cargo bay at rest costs nothing.
+
+### Stage 8. All other distances
+
+- About 1,700 places ask for tile distances (`get_dist`, `range`, `view`, `hearers`, `in_range`). The functions keep their
+  names and their whole numbers, but measure between the real positions, levels included, so most of these places need no
+  edit. Those that mean "the next building tile" are sorted out and keep the grid.
+- Explosions, pulses, radiation, smoke and auras; hearing and sight; what creatures notice.
+
+Done when a table of tg's radii against the measured ones agrees to half a tile, and hearing and sight pass their tests on one
+level and across an opening.
+
+### Stage 9. Jumping and sprinting
+
+- A jump is a starting speed upwards; a sprint is a speed with a cost. Both need numbers from the owner.
+- A level is 2 m high and a person 1.8 m tall, so there is almost no room to jump indoors. The server's setting allows
+  levels up to 4 m; higher ones change how every map looks. To be decided when this stage starts.
+
+## 7. Limits
+
+| What | Now | Limit |
+|---|---|---|
+| Server time per tick, the worst 1 % of ticks, 100 players | 24.5 to 27.1 ms (2026-10-27) | 30 ms (`PLAN.md`) |
+| Traffic per player, on average | 20.5 to 20.9 KB/s (2026-10-27) | 20 KB/s (`PLAN.md`) |
+| New corrections of the client's own movement during a tested move (a climb, stairs, a ride) | 0 | 0 |
+
+All stages together therefore have about 3 ms to spend, and no extra traffic. First shares, to be corrected after stage 0:
+bodies of creatures 1.5 ms, navigation 0.8 ms, shots and reach 0.4 ms, loose things 0.3 ms. What does not fit is made cheaper
+or goes to the owner; it is not cut silently.
+
+## 8. Earlier decisions this replaces
+
+| Decision | Today | With this plan |
+|---|---|---|
+| D105 | A flat capsule against solid tiles | A capsule with height against shapes; tg still gets every tile crossing |
+| D146, D160, DV69 | Weightless movement stays on the deck's plane | Free in 3D |
+| DV422 | Space and Ctrl change the level | They push up and down |
+| DV425 | Hands reach up one level, never down | Any direction, by distance and a clear line |
+| DV94 to DV97 | A player's aimed shot is a 3D line; objects are hit by tile | Every shot, and every thing by its shape |
+| DV17, DV535 | A shove and a push move a whole tile | A physical push of the same length |
+| DV533 | A pulled thing follows one tile behind | It follows on a rope |
+| DV370, DV371 | Stairs and falls are drawn rides | Real slopes and falls |
+| D239 | Standing on tables is a special flag | Standing on a shape |
+
+Unchanged: D86 (tg's logic and numbers), D314 (exact prediction), D32 (no physics engine), D104 (characters are flat
+pictures). The list is recorded as D483 in `DECISIONS.md`. An older decision holds until its stage is built, and each stage
+adds its own entries to `DEVIATIONS.md`, numbered from DV2001 so that they never meet the ones `main` adds meanwhile.
+
+## 9. Risks
+
+| Risk | Answer |
+|---|---|
+| Ways open that closed tiles kept shut | The passage check runs on every map before stage 4 goes in, and as a test after it |
+| More kinds of contact, more mispredictions | One gameplay test per kind counts corrections; the limit is zero |
+| The server's time and traffic | Stage 0 measures first; each stage has a share |
+| Balance: free creatures can be led around, a longer or shorter reach | tg's speeds and damage stay; the owner plays after stage 3 |
+| Things tg reaches are out of an arm's reach | The check in stage 2 lists them for every map |
+| Central files break something elsewhere (`click.cs`, `projectile.cs`, the movement code) | One stage at a time, in a branch of its own; `main` stays as it is |
+| The branch drifts from `main`, where new things are still written for tiles | It is brought up to date before and after every stage, and what is new is converted with it |
+| People look flat from above or below when one flies over them | Known (D104) and not part of this plan |
+
+Not in this plan: ships that move and turn as bodies, walking on walls and ceilings, 3D bodies for characters.
+
+## 10. The owner's answers
+
+Given on 2026-12-27. Lines 1, 2, 3 and 5 are this plan's proposals that the owner did not change. All of them can still be
+changed.
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Do "all radii" include hearing, sight and explosions? | Yes, after hands and weapons (stage 8) |
+| 2 | Can a weightless body turn upside down? | No: harder to control, and characters are flat pictures |
+| 3 | Do crates and items tumble? | No: they slide, fall and stop |
+| 4 | How far does a hand reach? | 3 m from the eye |
+| 5 | What does a stray shot hit? | Furniture, machines and fixtures it touches; loose items, the things one can pick up, only when aimed at |
+| 6 | Do chairs and beds, which tg lets one walk through, block the way? | Not for creatures, for now. For shots and other things they are solid |
+| 7 | Where does this go on the roadmap? | Nowhere for now: separate work in its own branch |
+
+**Why not 2 m.** A table is 2 m deep, so the wall behind it is about 2.3 m from the eye of a person who stands at the table.
+With 2 m of reach about 300 of MetaStation's 1,267 wall devices (alarms, buttons, power controllers, intercoms) could no
+longer be used from the floor, though all of them are in reach by tg's rule. With 3 m distance costs none, on either station
+map. For 11 devices on each map the count found no free line at all, since it lets every solid thing fill its tile; the check
+of stage 2 looks at them with the real shapes.
+
+## 11. Where the numbers come from
+
+- **Shapes** (2026-12-27): the table of the tool `tools/Anomaly.Tools.Shapes`, which fits every part of `models.json` as the
+  game does, marks the cells its surfaces pass through, fills closed bodies and merges the cells into boxes.
+- **Reach** (2026-12-27): a throwaway script read both station maps, let every solid thing fill its tile as it does today, and
+  looked for the nearest place to stand with a free line to each wall device a hand uses, lamps left out. Real shapes will free
+  some of them (a locker is narrower than its tile), but not those behind tables.
+- **Creatures and navigation**: read in the code on 2026-12-27, not run. The number of living creatures in a round is not
+  known; the MetaStation map places 38.
+- **Space Station 14**: read in its source (commit 51f066a06f): `SharedPathfindingSystem.cs` (4 x 4 cells, chunks of 8 x 8
+  tiles), `SharedInteractionSystem.cs:93` (reach 1.5 tiles), `PullingSystem.cs`. Its code is under the MIT licence; anything
+  taken over keeps its notice.
+- **Libraries**: [DotRecast](https://github.com/ikpil/DotRecast) (zlib), [BepuPhysics](https://github.com/bepu/bepuphysics2)
+  (Apache-2.0).
+- **Load**: `multiplayer.md` section 14. **Limits**: `PLAN.md`.

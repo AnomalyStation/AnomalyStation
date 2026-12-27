@@ -49,7 +49,9 @@ public static class Program
             config = replay.ReplayConfig(config);
         }
 
-        // scope risk 2: fewer blocking gen2 collections in a paced run; the loop never calls GC.Collect.
+        Anomaly.Client.Shared.WorldScale.SetWallHeight(config.WallHeight); // (the collision shapes' too; one world in a process)
+
+        // scope risk 2: fewer blocking gen2 collections in a paced run (the young ones: RealtimePacer).
         if (config.Realtime)
             GCSettings.LatencyMode = GCLatencyMode.SustainedLowLatency;
 

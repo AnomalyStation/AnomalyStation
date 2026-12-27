@@ -1,4 +1,7 @@
+using System.Linq;
+using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using static Anomaly.Core.Tg.Defines;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,4 +27,14 @@ public static class MapView
 
     /// <summary>The turf of the cell (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>), null outside the map.</summary>
     public static turf TurfAt(World world, int x, int y, int z) => MapGrid.Of(world).TurfAt(x, y, z);
+
+    /// <summary>Whether the level stands on the one below it (tg's <c>ZTRAIT_DOWN</c>).</summary>
+    public static bool LinkedBelow(World world, int z) => LinkedBelow(LevelsOf(world), z);
+
+    /// <summary>The same for a host that asks it of every level: <paramref name="levels"/> is <see cref="LevelsOf"/>.</summary>
+    public static bool LinkedBelow(DmList levels, int z)
+        => z > 1 && z <= (levels?.Count ?? 0) && levels[z] is datum_space_level level && Dm.truthy(level.traits?[ZTRAIT_DOWN]);
+
+    /// <summary>tg's <c>SSmapping.z_list</c>; null before the world has one.</summary>
+    public static DmList LevelsOf(World world) => Dm.each<datum_controller_subsystem_mapping>(TgState.Of(world).Master?.subsystems).FirstOrDefault()?.z_list;
 }

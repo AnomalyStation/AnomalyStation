@@ -355,7 +355,7 @@ public partial class MapRenderer
                 (bedLeft, bedWidth) = (bx - bedPicture.OriginX, bw);
         }
         float from = Mathf.Clamp((left - sheet.OriginX - bedLeft) / bedWidth, 0f, 1f), to = Mathf.Clamp((left + width - sheet.OriginX - bedLeft) / bedWidth, 0f, 1f);
-        if (ModelMesh.SheetOnBed(bed.Model.Id, (face.MinX, face.MaxX), _models.FrontOf(bed.Model), _models.MattressOf(bed.Model), from, to)
+        if (LaidSheet.OnBed(bed.Model.Id, (face.MinX, face.MaxX), _models.FrontOf(bed.Model), _models.MattressOf(bed.Model), from, to)
                 is not var (x0, x1, z0, z1, turn) || x1 - x0 <= 0f)
             return null;
         float y = _models.LieTopOf(bed.Model) + 0.005f;

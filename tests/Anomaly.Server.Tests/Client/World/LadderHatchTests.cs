@@ -1,14 +1,12 @@
-using System.IO;
 using System.Numerics;
-using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
+using Anomaly.Shapes;
 
 namespace Anomaly.Server.Tests.Client.World;
 
 /// <summary>
 /// DV397 (the owner, 2026-11-11): a ladder's hatch is a 1.2 x 0.6 m opening at the ladder's side of the tile, not the whole tile: the tile kit's hatch floor and
-/// ceiling cover the tile but the opening, each strip with its share of the floor's picture, and the ladder models' frame lines the same opening; the frame is
-/// picked apart from the rails, so the rails' box does not hold the eye of someone standing on the tile.
+/// ceiling cover the tile but the opening, each strip with its share of the floor's picture, and the ladder models' frame lines the same opening.
 /// </summary>
 public sealed class LadderHatchTests
 {
@@ -42,24 +40,18 @@ public sealed class LadderHatchTests
         => p.X > q.Corners.Min(c => c.X) && p.X < q.Corners.Max(c => c.X) && p.Y > q.Corners.Min(c => c.Z) && p.Y < q.Corners.Max(c => c.Z);
 
     [Theory]
-    [InlineData("ladder01")]
-    [InlineData("ladder11")]
-    public void TheLadderModelsFrameTheHatchAndPickItApartFromTheRails(string state)
+    [InlineData("ladder_down")]
+    [InlineData("ladder_through")]
+    public void TheLadderModelsFrameTheHatchAndLeaveItOpen(string model)
     {
-        string root = Path.GetDirectoryName(ModelCatalog.Locate()!)!;
-        ModelCatalog catalog = ModelCatalog.Parse(File.ReadAllText(Path.Combine(root, ModelCatalog.FileName)));
-        ModelEntry entry = catalog.Find("icons/obj/structures.dmi", state)!;
-        Assert.NotNull(entry);
-        ModelPart part = entry.Parts.Values.Single();
-        ModelMeshData data = ModelMesh.Build(GlbFile.Read(File.ReadAllBytes(Path.Combine(root, part.File))), entry, part, 2, Wall, .75f);
-        Assert.NotNull(data.PickBoxes);
-        Assert.Equal(2, data.PickBoxes.Count);
-        (Vector3 rails, Vector3 railsMax) = data.PickBoxes[0];
-        (Vector3 frame, Vector3 frameMax) = data.PickBoxes[1];
-        // the frame lies on the floor around the opening (its inner edges are the hatch's)
-        Assert.True(frameMax.Y < 0.05f && frame.X < WorldGeometry.HatchWest && frameMax.X > WorldGeometry.HatchEast);
-        Assert.True(-frameMax.Z < WorldGeometry.HatchSouth && -frame.Z >= WorldGeometry.HatchNorth);
-        // the rails stand along the north side, well north of the opening's south edge: an eye over the tile's middle or at the climbing spot is outside
-        Assert.True(-railsMax.Z > 0.75f && railsMax.Y > 0.5f, $"rails from {rails} to {railsMax}");
+        PartBoxes ladder = ShapeTable.Default.Find(model, "model");
+        // the frame lies on the floor around the opening (its inner edges are the hatch's), give or take a sprite pixel
+        const float pixel = 1f / 16f;
+        Assert.True(ladder.Min.X < WorldGeometry.HatchWest && ladder.Max.X > WorldGeometry.HatchEast);
+        Assert.True(-ladder.Max.Z < WorldGeometry.HatchSouth && -ladder.Min.Z >= WorldGeometry.HatchNorth - pixel, $"{ladder.Min} {ladder.Max} {WorldGeometry.HatchNorth}");
+        // what stands up, the rails and the rungs, is along the north side: a look or a shot goes down through the hatch, and someone on the tile sees past them
+        Assert.All(ladder.Boxes.Where(b => b.Max.Y > 0.07f), b => Assert.True(-b.Max.Z >= 0.75f, $"{b} stands in the opening"));
+        var overTheHatch = new Vector3(0f, 1.3f, -(WorldGeometry.HatchSouth + WorldGeometry.HatchNorth) / 2f);
+        Assert.False(new ShapePart(ladder, Matrix4x4.Identity).Hit(overTheHatch, -Vector3.UnitY, 3f, out _, out _));
     }
 }

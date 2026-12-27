@@ -8,6 +8,7 @@ using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
+using Anomaly.Shapes;
 using Tx = Anomaly.Client.Texts.client_MapRenderer;
 
 namespace Anomaly.Client;
@@ -33,7 +34,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private readonly Dictionary<long, StaticRecord> _records = new();
     // M4a P7: the static records by cell, for the world pick (CollectStatic).
     private readonly Dictionary<(int, int, int), List<StaticRecord>> _byCell = new();
-    private readonly Dictionary<StaticRecord, Dictionary<(int, int, int), List<PickShape>>> _gatewayCells = new();
+    // The things whose models reach into a cell from another one (a gateway, an engine, a closet's open door).
+    private readonly Dictionary<(int, int, int), List<StaticRecord>> _reaching = new();
+    private readonly HashSet<StaticRecord> _gateways = new();
     private readonly List<StaticRecord> _doors = new();
     private readonly HashSet<StaticRecord> _animated = new(); // D142: the things whose picture animates or flicks now (StepAnimations)
     private readonly HashSet<StaticRecord> _looks = new(); // M4v: the things an animate() chain may move or tint now (StepLooks)
@@ -545,8 +548,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             RestackWindows(x, y, z);
         }
         // A new floor or ceiling above the rim changes the room available to this instance.
-        if (_gatewayCells.Count != 0)
-            foreach (var gate in _gatewayCells.Keys.ToArray())
+        if (_gateways.Count != 0)
+            foreach (StaticRecord gate in _gateways.ToArray())
                 if (cells.Any(c => c.Z >= gate.Cell.Z && c.Z <= gate.Cell.Z + 2 && Math.Abs(c.X - gate.Cell.X) <= 2 && Math.Abs(c.Y - gate.Cell.Y) <= 2))
                     BuildInstances(gate);
     }
@@ -1195,22 +1198,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private static bool IsStaticCandidate(ReplicaEntity e, bool inFlight = false)
         => !e.IsVisual && (inFlight || e.State.Flight.IsNone) && StaticPropRule.IsCandidate(e.TypePath, e.HasPos);
 
-    private PlanEntity ToPlan(ReplicaEntity e)
-    {
-        EntityState s = e.State;
-        short px = 0, py = 0;
-        string state = null;
-        float plane = 0f, layer = 0f;
-        if (_replica.TryGetAppearance(s.Appearance, out AppearanceEntry entry))
-        {
-            px = entry.PixelX;
-            py = entry.PixelY;
-            state = _replica.ResolveString(entry.IconState);
-            plane = entry.Plane;
-            layer = entry.Layer;
-        }
-        return new PlanEntity(e.Id, e.TypePath, s.X, s.Y, s.Z, s.Dir, s.Appearance, px, py, s.Light, state, plane, layer);
-    }
+    private PlanEntity ToPlan(ReplicaEntity e) => ReplicaShapes.PlanOf(_replica, e);
 
     public bool OnSpawned(ReplicaEntity entity)
     {
@@ -1680,8 +1668,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void ClearInstances(StaticRecord record)
     {
-        if (record.Model?.Id == "gateway")
-            _gatewayCells.Remove(record);
+        _gateways.Remove(record);
+        foreach (var cell in record.Reach)
+            _reaching[cell].Remove(record);
+        record.Reach.Clear();
         ClearMaptext(record);
         DetachFromRecord(record);
         ClearModelLights(record);
@@ -1724,6 +1714,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     && !record.ClipParts.Any(h => ReferenceEquals(h.Instance, instance)))
                     MoveCarried(record, instance, instance.Transform);
         }
+        NoteReach(record);
         AttachToRecord(record);
         AddMaptext(record); // gaps W1: its maptext (MapRenderer.Maptext.cs)
         // a build with an icon still loading (a door's panels without their overlays; nothing at all, when a thing a model drew changes to a look
@@ -2478,11 +2469,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.ModelOrigin = origin;
         record.ModelYaw = parts[0].Yaw;
         if (model.Id == "gateway")
-        {
-            var boxes = new List<PickShape>();
-            AddModelBoxes(record, WorldScale.WallHeight, boxes);
-            _gatewayCells[record] = ModelMesh.GatewayPickCells(boxes);
-        }
+            _gateways.Add(record);
         foreach (var part in parts.GroupBy(p => p.Spec).Select(g => g.First()))
             if (part.Spec?.Light != null)
                 AddModelLight(record, part.Spec, part.Pivot);
@@ -3674,11 +3661,6 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         if (_replica != null)
             _carpet?.CollectPick(x, y, z, into);
-        // The walk visits only cells along the ray, and starts a new walk with local heights on every open level.
-        // Include the turned rim even for a ray that never crosses the anchor cell.
-        foreach (var cells in _gatewayCells.Values)
-            if (cells.TryGetValue((x, y, z), out var boxes))
-                into.AddRange(boxes);
         if (_replica == null)
             return;
         _byCell.TryGetValue((x, y, z), out List<StaticRecord> here);
@@ -3698,8 +3680,6 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         foreach (StaticRecord record in PickRecords(x, y, z, here))
         {
-            if (record.Model?.Id == "gateway")
-                continue; // already collected across its span
             if (_mainLens != 0 && record.Entity?.Id == _mainLens)
                 continue;
             if (EffectsClickThrough && ClickThrough.IsType(record.Entity?.TypePath))
@@ -3710,7 +3690,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             double wall = WorldScale.WallHeight;
             // Anything a 3D model draws is picked on its model (the owner, 2026-10-20), but the shaped pieces: a door's, a window's and a lamp's boxes know
             // its open state and its glass. Its picture is no guide: a model's PictureId is the whole tg sheet it samples.
-            if (p.Kind != PlacedKind.Piece && (record.Model != null || record.ModelOverride != null) && AddModelBoxes(record, wall, into))
+            if ((p.Kind != PlacedKind.Piece || p.Shape == RenderKind.LightFixture) && (record.Model != null || record.ModelOverride != null) && AddModelParts(record, z, into))
                 continue;
             // a bedsheet laid on a bed: over the bed, as tg's sheet layer is over it
             if (_sheetBoxes.TryGetValue(record, out Aabb sheetBox))
@@ -3843,6 +3823,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     yield return record;
         }
 
+        if (_reaching.TryGetValue((x, y, z), out List<StaticRecord> reaching))
+            foreach (StaticRecord record in reaching)
+                yield return record;
+
         // A cobweb on a lower turf can hang here only through an open shaft.
         for (int below = 1; below < z && OpenBelow(x, y, z - below + 1); below++)
         {
@@ -3857,40 +3841,85 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private static int HungLevels(StaticRecord record)
         => record.Model == null && record.ModelOverride == null ? LiftedPick.Levels(record.Placed, record.Entity?.TypePath) : 0;
 
-    // One pick box per piece a model-drawn thing's instances draw (world boxes of its meshes, where they are drawn: turned, carried, copied), at least a
-    // hand's thickness on each axis so that a flat plate can be aimed at. False when it has no model instance yet.
-    private bool AddModelBoxes(StaticRecord record, double wall, List<PickShape> into)
+    // The solid parts of a model-drawn thing where they are drawn (turned, carried, half open), in the frame of level z. False when it has no model instance yet.
+    private bool AddModelParts(StaticRecord record, int z, List<PickShape> into)
     {
         Placed p = record.Placed;
-        double floor = TileSpace.WorldY(p.Z);
-        bool any = false;
-        foreach (PropInstance instance in record.Instances)
+        double wall = WorldScale.WallHeight;
+        List<ShapePart> parts = PartsOf(record, z, out bool any);
+        if (parts.Count > 0)
         {
-            if (instance.Mesh < 0)
-                continue;
-            var parts = _models.PickBoxesAt(instance.Mesh);
-            for (int i = 0; i < (parts?.Count ?? 1); i++)
-            {
-                Aabb local = parts == null ? ModelMeshAt(instance.Mesh).GetAabb()
-                    : new Aabb(new Vector3(parts[i].Min.X, parts[i].Min.Y, parts[i].Min.Z), new Vector3(parts[i].Max.X - parts[i].Min.X, parts[i].Max.Y - parts[i].Min.Y, parts[i].Max.Z - parts[i].Min.Z));
-                Aabb box = (instance.Transform * local).Grow(0.04f);
-                PickShape shape = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, box.Position.X, -box.End.Z, box.Position.Y - floor,
-                    box.End.X, -box.Position.Z, box.End.Y - floor, wall);
-                shape.Yields = true;
-                shape.OnWall = p.Kind == PlacedKind.WallDecal;
-                into.Add(shape);
-            }
-            any = true;
+            PickShape shape = PickShape.PartsOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, z, parts, wall);
+            shape.OnWall = p.Kind == PlacedKind.WallDecal;
+            into.Add(shape);
         }
         if (any && _showpieceBoxes.TryGetValue(record, out Aabb item))
         {
+            double floor = TileSpace.WorldY(z);
             item.Position += record.CarryOffset;
-            PickShape shape = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, item.Position.X, -item.End.Z, item.Position.Y - floor,
+            PickShape shape = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, z, item.Position.X, -item.End.Z, item.Position.Y - floor,
                 item.End.X, -item.Position.Z, item.End.Y - floor, wall);
             shape.Yields = true;
             into.Add(shape);
         }
         return any;
+    }
+
+    // A part is drawn by one mesh for each of its materials, and each of them knows the whole part's boxes: they count once.
+    private List<ShapePart> PartsOf(StaticRecord record, int z, out bool any)
+    {
+        var parts = new List<ShapePart>();
+        any = false;
+        bool shut = record.Model != null && ModelPose.IsContainer(record.Model) && record.ClosetOpen <= 0f;
+        foreach (PropInstance instance in record.Instances)
+        {
+            if (instance.Mesh < 0)
+                continue;
+            any = true;
+            if (shut && ShapeTable.Default.Whole(record.Model.Id) is { } whole)
+            {
+                if (!record.Hinged.Any(h => ReferenceEquals(h.Instance, instance)))
+                    return [new ShapePart(whole, ToNumerics(instance.Transform, TileSpace.WorldY(z)))];
+                continue;
+            }
+            if (_models.SolidAt(instance.Mesh) is not { } boxes)
+                continue;
+            var part = new ShapePart(boxes, ToNumerics(instance.Transform, TileSpace.WorldY(z)));
+            if (!parts.Contains(part))
+                parts.Add(part);
+        }
+        return parts;
+    }
+
+    // Godot's transform as the shapes library's matrix (its rows are the basis' columns), its height counted from a level's floor.
+    private static System.Numerics.Matrix4x4 ToNumerics(in Transform3D t, float floor)
+        => new(t.Basis.X.X, t.Basis.X.Y, t.Basis.X.Z, 0f, t.Basis.Y.X, t.Basis.Y.Y, t.Basis.Y.Z, 0f, t.Basis.Z.X, t.Basis.Z.Y, t.Basis.Z.Z, 0f,
+            t.Origin.X, t.Origin.Y - floor, t.Origin.Z, 1f);
+
+    // Lists the thing in the cells beside its own that its model reaches into, so that a ray through them finds it.
+    private void NoteReach(StaticRecord record)
+    {
+        foreach (var cell in record.Reach)
+            _reaching[cell].Remove(record);
+        record.Reach.Clear();
+        const float touch = 0.01f; // what ends at the tile's edge is not past it
+        float swing = record.Hinged.Count > 0 ? 1f : 0f; // a door or a lid that opens later
+        foreach (ShapePart part in PartsOf(record, record.Cell.Z, out _))
+        {
+            (System.Numerics.Vector3 min, System.Numerics.Vector3 max) = part.Bounds();
+            for (int z = record.Cell.Z + Math.Max(0, (int)MathF.Floor((min.Y + touch) / TileSpace.LevelHeight)); z <= _levels && TileSpace.WorldY(z) - TileSpace.WorldY(record.Cell.Z) < max.Y - touch; z++)
+                for (int x = TileSpace.TileAt(min.X + touch - swing); x <= TileSpace.TileAt(max.X - touch + swing); x++)
+                    for (int y = TileSpace.TileAt(-max.Z + touch - swing); y <= TileSpace.TileAt(-min.Z - touch + swing); y++)
+                    {
+                        var cell = (x, y, z);
+                        if (cell == record.Cell || record.Reach.Contains(cell))
+                            continue;
+                        record.Reach.Add(cell);
+                        if (!_reaching.TryGetValue(cell, out List<StaticRecord> there))
+                            _reaching[cell] = there = new List<StaticRecord>();
+                        there.Add(record);
+                    }
+        }
     }
 
     /// <summary>

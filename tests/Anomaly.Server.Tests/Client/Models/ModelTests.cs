@@ -357,14 +357,14 @@ public sealed class ModelTests
 
         // a sheet over the first 0.6875 of the bed's picture (22 of 32 pixels): on the pads (z -0.71 to 0.72, 0.48 wide between the rails), from the foot (south), short of
         // the head pad (its south edge at z -0.403)
-        (float x0, float x1, float z0, float z1, float turn) = ModelMesh.SheetOnBed("stasis", (-1f, 1f), 1f, ModelMesh.MattressOf(mesh), 0f, .6875f)!.Value;
+        (float x0, float x1, float z0, float z1, float turn) = LaidSheet.OnBed("stasis", (-1f, 1f), 1f, ModelMesh.MattressOf(mesh), 0f, .6875f)!.Value;
         Vector3 At(float x, float z) => Vector3.Transform(new Vector3(x, 0f, z), Matrix4x4.CreateRotationY(turn)); // as Godot's Basis(Up, turn)
         Assert.InRange(At(x0, 0f).Z, .70f, .73f);
         Assert.InRange(At(x1, 0f).Z, -.30f, -.24f);
         Assert.InRange(At(0f, z0).X, -.246f, -.22f);
         Assert.InRange(At(0f, z1).X, .22f, .246f);
         // a bed with its head at +X keeps its own frame
-        Assert.Equal((-1f, .5f, -.4f, .4f, 0f), ModelMesh.SheetOnBed("station_bed", (-1f, 1f), .4f, null, 0f, .75f)!.Value);
+        Assert.Equal((-1f, .5f, -.4f, .4f, 0f), LaidSheet.OnBed("station_bed", (-1f, 1f), .4f, null, 0f, .75f)!.Value);
     }
 
     [Fact]

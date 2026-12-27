@@ -77,6 +77,7 @@ public class PullPredictionTests
 
     private void Pull(RealHeadlessWorld w, RealHeadlessWorld.Player p, mob_living me, atom_movable thing, string what, int latencySteps)
     {
+        w.Run(2); // the puller's client is shown the thing: the server takes no click on one it has not sent
         float before = In(w, () => Dm.num(me.cached_multiplicative_slowdown));
         Assert.True(p.Session.Click(thing.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
         w.Run(10);

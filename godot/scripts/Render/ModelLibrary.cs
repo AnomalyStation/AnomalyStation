@@ -8,6 +8,7 @@ using Godot;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Models;
+using Anomaly.Shapes;
 
 namespace Anomaly.Client.Render;
 
@@ -60,7 +61,7 @@ public sealed class ModelLibrary
     private readonly Dictionary<string, (byte[] Png, IconSheet Sheet)> _sheets = new(StringComparer.Ordinal);
     private readonly Dictionary<byte[], Task<string>> _hashing = new(ReferenceEqualityComparer.Instance);
     private readonly List<ArrayMesh> _meshes = new();
-    private readonly Dictionary<int, List<(System.Numerics.Vector3 Min, System.Numerics.Vector3 Max)>> _pickBoxes = new(); // ModelEntry.PickApart
+    private readonly Dictionary<int, PartBoxes> _solids = new();
     private readonly Dictionary<int, Material> _materials = new();
     private readonly Dictionary<int, ArrayMesh> _hulls = new();
     private readonly Dictionary<string, AttachPoint[]> _attach = new(StringComparer.Ordinal);
@@ -256,8 +257,8 @@ public sealed class ModelLibrary
     private readonly Dictionary<int, System.Numerics.Vector2> _slides = new();
     internal System.Numerics.Vector2 SlideAt(int index) => _slides.GetValueOrDefault(index);
 
-    /// <summary>A mesh's pick boxes in its own frame (<see cref="ModelEntry.PickApart"/>); null: its bounds.</summary>
-    public List<(System.Numerics.Vector3 Min, System.Numerics.Vector3 Max)> PickBoxesAt(int index) => _pickBoxes.GetValueOrDefault(index);
+    /// <summary>The solid boxes of the part a mesh draws, in the mesh's own frame; null for one that is only light.</summary>
+    public PartBoxes SolidAt(int index) => _solids.GetValueOrDefault(index);
 
     /// <summary>The material a mesh is drawn by when it is not the prop shader (a part's <see cref="ModelPart.Shader"/>: the supermatter's crystal); null: the prop atlas's.</summary>
     public Material MaterialAt(int index) => _materials.GetValueOrDefault(index);
@@ -331,8 +332,7 @@ public sealed class ModelLibrary
             _meshes.Add(ToMesh(data));
             if (spec.Slide != default && data.Uv2.Length > 0)
                 _slides[mesh] = ModelMeshData.SlideOf(data.Uv2[0]);
-            if (data.PickBoxes != null)
-                _pickBoxes[mesh] = data.PickBoxes;
+            _solids[mesh] = ShapeTable.Default.Find(entry.Id, part);
             pivot = new Vector3(data.Pivot.X, data.Pivot.Y, data.Pivot.Z);
             float top = data.Positions.Max(v => v.Y) + data.Pivot.Y;
             _tops[entry.Id] = Math.Max(top, _tops.TryGetValue(entry.Id, out float seen) ? seen : 0f);
@@ -661,8 +661,7 @@ public sealed class ModelLibrary
             _meshes.Add(ToMesh(data));
         if (spec.Slide != default && data.Uv2.Length > 0)
             _slides[mesh] = ModelMeshData.SlideOf(data.Uv2[0]);
-        if (data.PickBoxes != null)
-            _pickBoxes[mesh] = data.PickBoxes;
+        _solids[mesh] = ShapeTable.Default.Find(entry.Id, part);
         if (spec.Shader != null)
         {
             _materials[mesh] = ShaderMaterialOf(spec, spec.Color is System.Numerics.Vector3 c ? new System.Numerics.Vector4(Linear(c.X), Linear(c.Y), Linear(c.Z), color.W) : color);

@@ -154,19 +154,13 @@ public static class ReplicatedFields
         => IsVisualOf(obj, host, out visual, out on, out hostId);
 
     /// <summary>
-    /// A visual that sits inside its host and joins its <c>vis_contents</c>: a gun's firing effect (D176), and the smart SMG's lock reticle on the
-    /// mob its bullets home on (DV96).
-    /// </summary>
-    /// <summary>
     /// Version 119: a child of a world entity's <c>vis_contents</c> that takes its own clicks (<see cref="NetField.VisChildren"/>): clickable
     /// (<see cref="ClientSeam.IsClickableVisChild"/>), in something (the steak in a griddle, griddle.dm:153; not a nullspace object such as a shared
     /// vis overlay), and no visual the clients draw as an entity of its own (a held, inner or inside visual).
     /// </summary>
     public static bool IsWorldVisChild(atom child)
         => child != null && child.loc != null && ClientSeam.IsClickableVisChild(child)
-            && !(child is atom_movable m && (IsHeldVisual(m) || IsInnerVisual(m) || IsInsideVisual(m)));
-
-    public static bool IsInsideVisual(atom_movable v) => v is obj_effect_temp_visual_dir_setting_firing_effect or obj_effect_temp_visual_smartgun_target;
+            && !(child is atom_movable m && HeldVisuals.IsOwnThing(m));
 
     private static bool IsVisualOf(object obj, atom host, out atom_movable visual, out turf on, out long hostId)
     {
@@ -178,8 +172,8 @@ public static class ReplicatedFields
         // A gun's firing effect (tg's temp_visual/dir_setting/firing_effect) is such a visual too, but it sits inside its host (the shooter, whose
         // vis_contents it joins in its Initialize), not in nullspace: the clients draw the muzzle flash from it (D176).
         if (obj is not atom_movable v || v.invisibility > MaxEntityInvisibility || host == null || host.gc_destroyed != null
-            || !(IsHeldVisual(v) && v.loc == null || IsInsideVisual(v) && ReferenceEquals(v.loc, host)
-                || IsInnerVisual(v) && Within(v, host)))
+            || !(HeldVisuals.IsHeld(v) && v.loc == null || HeldVisuals.IsInside(v) && ReferenceEquals(v.loc, host)
+                || HeldVisuals.IsInner(v) && Within(v, host)))
             return false;
         if (!Holds(host.vis_contents, v))
             return false;
@@ -214,18 +208,6 @@ public static class ReplicatedFields
             if (ReferenceEquals(at, host)) return true;
         return false;
     }
-
-    /// <summary>
-    /// A visual drawn in its holder's picture that is not in nullspace (the guns' firing effects are drawn on their own): tg's eyelid effect,
-    /// and the big manipulator's arm (E16: the claw in the manipulator's vis_contents, which tg turns with animate() on its transform).
-    /// </summary>
-    public static bool IsInnerVisual(atom_movable v) => v is obj_effect_abstract_eyelid_effect or obj_effect_big_manipulator_arm;
-
-    /// <remarks>An aquarium's visual of a fish or a prop (tg's <c>/obj/effect/aquarium</c>, made in nullspace by the content's
-    /// <c>aquarium_content</c> component and kept in the aquarium's <c>vis_contents</c>) is one too: the fish's swimming is its own
-    /// <c>animate()</c> chain.</remarks>
-    public static bool IsHeldVisual(atom_movable v)
-        => v is atom_movable_flick_visual or atom_movable_visual or obj_effect_aquarium || v is obj_effect_overlay_vis { cache_expiration: -1 };
 
     /// <summary>
     /// Version 116: the world id of what carries <paramref name="movable"/>, 0 for nothing: what a mob is buckled to (tg's <c>buckled</c>: a mob

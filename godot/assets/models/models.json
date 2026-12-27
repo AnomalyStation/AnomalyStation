@@ -1853,9 +1853,8 @@
     },
     {
       // D325 (structures/multilevel): tg's ladder (ladders.dm update_icon_state: "ladder[!!up][!!down]"): the foot of a ladder up, the head of one down (its
-      // opening on the floor), and one that goes on both ways. They stand as tg draws them, whatever their dir. The hatch frame is picked apart from the ladder
-      // (pickApart), so the ladder is aimed at from its own tile (the owner, 2026-11-11). One linked to nothing (ladder00, every ladder of a single-level
-      // station) has no model: tg's picture of a ladder lying down, flat on its tile (FloorLayers, the owner, 2026-11-14).
+      // opening on the floor), and one that goes on both ways. They stand as tg draws them, whatever their dir. One linked to nothing
+      // (ladder00, every ladder of a single-level station) has no model: tg's picture of a ladder lying down, flat on its tile (FloorLayers).
       "id": "ladder_up",
       "rotate": false,
       "icons": [ "icons/obj/structures.dmi" ],
@@ -1871,7 +1870,6 @@
     {
       "id": "ladder_down",
       "rotate": false,
-      "pickApart": [ "Opening liner" ],
       "icons": [ "icons/obj/structures.dmi" ],
       "states": [ "ladder01" ],
       "rule": "single",
@@ -1885,7 +1883,6 @@
     {
       "id": "ladder_through",
       "rotate": false,
-      "pickApart": [ "Opening liner" ],
       "icons": [ "icons/obj/structures.dmi" ],
       "states": [ "ladder11" ],
       "rule": "single",
@@ -16060,7 +16057,6 @@
       "texture": "model",
       "offset": [0, 0, 2.5],
       "tip": 90,
-      "pickApart": ["Ring_Support"],
       "overlayFrames": true,
       "source": {"width": 6.0, "height": 6.0},
       "fit": {"width": "uniform", "height": 6.0},
@@ -17470,7 +17466,7 @@
       "open": {"states": ["scangate_open"], "seconds": 0.53},
       "parts": {
         "model": {"file": "station_props/station_extras/weapon_scanner_gate.glb", "node": "Scanner_Arch"},
-        "Scan_Field": {"file": "station_props/station_extras/weapon_scanner_gate.glb", "node": "Scan_Field", "overlays": ["passive", "scanning", "alarm"]},
+        "Scan_Field": {"file": "station_props/station_extras/weapon_scanner_gate.glb", "node": "Scan_Field", "overlays": ["passive", "scanning", "alarm"], "passable": true},
         "Service_Hatch": {"file": "station_props/station_extras/weapon_scanner_gate.glb", "node": "Service_Hatch", "pivot": true, "axis": [-1.0, 0.0, 0.0], "degrees": 90.0}
       }
     },

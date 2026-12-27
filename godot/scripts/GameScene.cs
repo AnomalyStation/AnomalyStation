@@ -259,6 +259,7 @@ public partial class GameScene : Node3D
     private VisorOverlay _visor; // the view through a worn helmet, mask or glasses
     private CompassPanel _compass;
     private Hud.BodyMarker _bodyMarker; // DV54: where a ghost's body lies (protocol version 23)
+    private Dev.ShapesView _shapesView;
     private Render.MesonLayer _mesonLayer; // protocol version 31: the turfs of SEE_TURFS (the mesons) through the walls
     private (float R, float G, float B) _lightFloor;
     private Render.ViewBlurLayer _viewBlur; // protocol version 29: the game plane's blur (tg's eye blur) over the 3D view
@@ -524,6 +525,9 @@ public partial class GameScene : Node3D
         weather.Bind(_feed, _rig.Camera);
         _mesonLayer = new Render.MesonLayer { Name = "MesonView" };
         AddChild(_mesonLayer);
+        _shapesView = new Dev.ShapesView { Name = "ShapesView" };
+        AddChild(_shapesView);
+        _consoleModel.Shapes = _shapesView.Command;
         // D290: the own mob's burning, toxins, radiation, shock and hits over the 3D view, under every HUD layer (as tg's fullscreens)
         var effects = new CanvasLayer { Name = "ScreenEffectsLayer", Layer = 0 };
         AddChild(effects);
@@ -1179,6 +1183,7 @@ public partial class GameScene : Node3D
         bool mesons = hasOwn && !_aiLensObstructed && (!aiView || stationAiEye) && ObserverVision.Mesons(vision, ghost, posture);
         bool binaryMesons = _map.UpdateAiBinaryWalls(mesons && aiOrbit && _options.AiBinaryMesons, delta);
         _mesonLayer.Update(_feed.Replica, pose.X, pose.Y, (int)pose.Z, mesons && !binaryMesons, delta, aiView);
+        _shapesView.Update(now, _pickWorld, pose.X, pose.Y, (int)pose.Z, _session.DevCommand);
         // DV900: the echolocation's view: black but for the pale outlines of what the echo reaches round the eye
         if (EditorOn || !hasOwn)
             _echoView.Update(null, 0, 0, 0, now);
@@ -2070,6 +2075,16 @@ public partial class GameScene : Node3D
 
     private void OnServerText(ServerText text)
     {
+        if (text.Type == Dev.ShapesView.TextType)
+        {
+            string list = System.Net.WebUtility.HtmlDecode(text.Html ?? string.Empty);
+            if (_shapesView.TakesAnswers)
+                _shapesView.Take(list);
+            else
+                foreach (string line in list.Split('\n'))
+                    _consoleModel.AddLog(line);
+            return;
+        }
         if (TakeMobInfo(text))
             return; // D140: the dev menu's Player tab
         // the text inside the line in the interface language, where the language has it; what follows sees the line as it is shown

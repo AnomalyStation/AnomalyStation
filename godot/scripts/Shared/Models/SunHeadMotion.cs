@@ -1,5 +1,3 @@
-using Anomaly.Core.Tg;
-
 namespace Anomaly.Client.Shared.Models;
 
 /// <summary>
@@ -47,15 +45,6 @@ public sealed class SunHeadMotion
         Azimuth = (_fromAzimuth + Delta(_fromAzimuth, _toAzimuth) * s + 360f) % 360f;
         Tilt = _fromTilt + (_toTilt - _fromTilt) * s;
     }
-
-    /// <summary>
-    /// The tilt a head at <paramref name="azimuth"/> aims at: a panel still at the bearing it started at keeps its own tilt (DV197: <c>anomaly_start_tilt</c>);
-    /// one that something turned, and every tracker, faces the sun's height.
-    /// </summary>
-    public static float TiltFor(long id, float azimuth, bool panel)
-        => panel && MathF.Abs(Delta(azimuth, obj_machinery_power_solar.anomaly_start_azimuth(id))) < 0.1f
-            ? obj_machinery_power_solar.anomaly_start_tilt(id)
-            : 90f - ModelRules.SunElevationDegrees;
 
     private static float Delta(float from, float to) => ((to - from) % 360f + 540f) % 360f - 180f;
 }

@@ -10,7 +10,7 @@ internal enum GroundMotion { None, Slide, Flight }
 internal readonly record struct GroundSprite(float Depth, bool OnFloor = false, bool Bulky = false)
 {
     /// <summary>What slides into a closing morgue or crematorium (morgue.dm animate_slide_in): the tray is its model, a body or a bag lies on it.</summary>
-    public const string MorgueContentType = "/obj/effect/temp_visual/morgue_content";
+    public const string MorgueContentType = ChunkPlanner.MorgueContentType;
 
     // Metres. The card's screen and the vine's growth stages change the picture, not the type.
     // The triage stacks and natural paper bundle also descend from paper_bin but use different art.

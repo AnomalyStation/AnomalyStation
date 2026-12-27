@@ -103,10 +103,10 @@ public sealed class SolarModelTests
         {
             float start = obj_machinery_power_solar.anomaly_start_azimuth(id);
             Assert.InRange(start, 0f, 359.99f);
-            float tilt = SunHeadMotion.TiltFor(id, start, panel: true);
+            float tilt = AtomShapes.SunTilt(id, start, panel: true);
             Assert.InRange(tilt, 0f, 75f); // its face never below 15 degrees over the horizon
-            Assert.Equal(90f - ModelRules.SunElevationDegrees, SunHeadMotion.TiltFor(id, start + 5f, panel: true));
-            Assert.Equal(90f - ModelRules.SunElevationDegrees, SunHeadMotion.TiltFor(id, start, panel: false));
+            Assert.Equal(90f - ModelRules.SunElevationDegrees, AtomShapes.SunTilt(id, start + 5f, panel: true));
+            Assert.Equal(90f - ModelRules.SunElevationDegrees, AtomShapes.SunTilt(id, start, panel: false));
         }
     }
 }

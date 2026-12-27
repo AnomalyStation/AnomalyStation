@@ -62,18 +62,17 @@ public class HostV4Tests
     }
 
     [Fact]
-    public void AnEntityBeyondTgsViewRangeIsDroppedNotAStrike()
+    public void AnEntityTheClientIsNotShownIsDroppedNotAStrike()
     {
-        // get_dist 7 is in view (a 15 x 15 view); 8 is not.
-        var (server, alice, _, _, bobMob) = Pair(gap: 7);
+        // tg's screen ends seven tiles away; in the 3D view a client targets what it is shown, however far off.
+        var (server, alice, _, _, bobMob) = Pair(gap: 15);
         using (server)
         {
             alice.ActionV4(Click(TargetKind.Entity, bobMob.dm_id));
             server.Tick();
             Assert.Single(server.Clients.Clicks);
-            server.Host.EnqueueConsoleLine("teleport Bob 12 4");
-            server.Tick(2);
             server.Clients.Clicks.Clear();
+            server.Replicator.Hidden.Add(bobMob.dm_id);
             alice.ActionV4(Click(TargetKind.Entity, bobMob.dm_id));
             alice.ActionV4(Hover(TargetKind.Entity, bobMob.dm_id));
             server.Tick();
@@ -126,10 +125,8 @@ public class HostV4Tests
     [Theory]
     [InlineData(200, 200, 1)]   // inside the protocol's range, outside the room
     [InlineData(4, 4, 2)]       // another level (the room has one)
-    [InlineData(12, 4, 1)]      // 8 tiles away
-    [InlineData(4, 13, 1)]      // 9 tiles away
     [InlineData(4, 4, 16)]      // the highest level the protocol knows
-    public void ATurfOutsideTheMapTheLevelOrTheViewIsDroppedNotAStrike(int x, int y, int z)
+    public void ATurfOutsideTheMapOrTheLevelIsDroppedNotAStrike(int x, int y, int z)
     {
         var (server, alice, _, _, _) = Pair();
         using (server)

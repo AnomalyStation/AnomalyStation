@@ -4,6 +4,7 @@ using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
+using Anomaly.Shapes;
 using FlightArc = Anomaly.Core.Motion.FlightArc;
 
 namespace Anomaly.Server.Tests.Client.Interaction;
@@ -39,12 +40,11 @@ public class WorldPickerTests
         // Cross the opening at 12.5 m. The room's floor would be 32.5 m away.
         var ray = new PickRay(1, 5, 1.25, 2, Math.Sqrt(0.99), 0, -0.1, WorldPicker.ViewRange);
         var picker = new WorldPicker(world) { AiCameraTarget = (_, _, _, _) => true };
-        Assert.False(picker.PickToRangeFrom(ray, 0, WorldPicker.ViewRange).IsHit);
-        Assert.False(picker.PickPoint(ray, 0).IsHit);
-        Assert.False(ClickTarget.Of(picker.PickInView(ray, 0)).IsSet);
+        Assert.False(picker.PickOrCell(ray, 0).IsHit);
+        Assert.False(ClickTarget.Of(picker.PickOrCell(ray, 0)).IsSet);
 
         picker.AiCameraTarget = null; // other eyes keep the usual ranged click
-        PickHit ordinary = picker.PickInView(ray, 0);
+        PickHit ordinary = picker.PickOrCell(ray, 0);
         Assert.Equal(PickSurface.Floor, ordinary.Surface);
         Assert.Equal((7, 3, 2), (ordinary.X, ordinary.Y, ordinary.Z));
     }
@@ -56,16 +56,16 @@ public class WorldPickerTests
         world.Open.Add((3, 3, 3));
         world.Open.Add((3, 3, 2));
         world.AddStatic(PickShape.BoxOf(30, PickSurface.StaticProp, 3, 3, 1, 4.2, 4.2, 0, 5.8, 5.8, 1, 2));
-        var ray = new PickRay(5, 5, 1, 3, 0, 0, -1, WorldPicker.DefaultRange);
+        var ray = new PickRay(5, 5, 1, 3, 0, 0, -1, WorldPicker.Range);
         var covered = new HashSet<(int, int, int)> { (3, 3, 1), (3, 3, 3) };
         var picker = new WorldPicker(world) { AiCameraTarget = (x, y, z, _) => covered.Contains((x, y, z)) };
         Assert.Equal(30L, picker.Pick(ray, 0).Id);
         covered.Remove((3, 3, 1));
-        Assert.False(picker.PickInView(ray, 0).IsHit);
+        Assert.False(picker.PickOrCell(ray, 0).IsHit);
         Assert.Null(picker.LastShape);
         covered.Add((3, 3, 1));
         world.Open.Remove((3, 3, 2));
-        Assert.False(picker.PickPoint(ray, 0).IsHit);
+        Assert.False(picker.PickOrCell(ray, 0).IsHit);
         covered.Add((3, 3, 2));
         PickHit floor = picker.Pick(ray, 0);
         Assert.Equal(PickSurface.Floor, floor.Surface);
@@ -80,7 +80,7 @@ public class WorldPickerTests
         var world = new PickFixture { Levels = 2 };
         world.Open.Add((3, 3, 2));
         world.AddStatic(PickShape.BoxOf(31, PickSurface.StaticProp, 3, 3, 2, 4.2, 4.2, 0.2, 5.8, 5.8, 1, 2));
-        var ray = new PickRay(5, 5, 1, 1, 0, 0, 1, WorldPicker.DefaultRange);
+        var ray = new PickRay(5, 5, 1, 1, 0, 0, 1, WorldPicker.Range);
         var picker = new WorldPicker(world) { CeilingsHidden = true, PickEmptyCeilings = true };
         Assert.Equal(PickSurface.Ceiling, picker.Pick(ray, 0).Surface);
         picker.AiCameraTarget = (_, _, _, _) => true;
@@ -106,10 +106,9 @@ public class WorldPickerTests
         PickRay ray = PickFixture.RayTo(1, 5, PickFixture.CentreOf(10), PickFixture.CentreOf(targetY), Eye, eye: cameraHeight);
         double lead = WorldPicker.CameraLead(ray, PickFixture.CentreOf(4), PickFixture.CentreOf(5), Eye);
         Assert.True(lead > 0);
-        Assert.NotEqual(20, picker.PickPoint(ray, 1).Id); // Camera-to-target distance exceeds view range.
-        Assert.Equal(20, picker.PickPoint(ray, 1, lead).Id);
+        Assert.Equal(20, picker.PickOrCell(ray, 1, lead).Id);
         world.Walls.Add((9, targetY, 1));
-        Assert.NotEqual(20, picker.PickPoint(ray, 1, lead).Id);
+        Assert.NotEqual(20, picker.PickOrCell(ray, 1, lead).Id);
     }
 
     // The map editor's camera stands beside a small map: a ray from outside the map's rectangle meets the walls and the things of the map as one from
@@ -138,14 +137,12 @@ public class WorldPickerTests
     }
 
     [Fact]
-    public void ThirdPersonPointingDoesNotGainReachFromCameraDistance()
+    public void AThirdPersonClickIntoOpenSpaceLandsAsFarFromTheCharacterAsTheFirstPersons()
     {
-        var world = new PickFixture { Width = 24 };
-        world.Moving.Add(PickFixture.Mob(20, 12, 5)); // Eight tiles ahead of the character, outside tg's view radius.
-        var picker = new WorldPicker(world);
+        var picker = new WorldPicker(new PickFixture { Width = 24 });
         PickRay ray = PickFixture.Look(1, 5, 1, 0);
         double lead = WorldPicker.CameraLead(ray, PickFixture.CentreOf(4), PickFixture.CentreOf(5), Eye);
-        Assert.NotEqual(20, picker.PickPoint(ray, 1, lead).Id);
+        Assert.Equal((4 + 7, 5), (picker.PickOrCell(ray, 1, lead).X, picker.PickOrCell(ray, 1, lead).Y));
     }
 
     [Fact]
@@ -155,10 +152,9 @@ public class WorldPickerTests
         world.Moving.Add(PickFixture.Mob(20, 9, 3));
         var picker = new WorldPicker(world);
         PickRay ray = PickFixture.Look(3, 3, 1, 0);
-        Assert.False(picker.Pick(ray, 1).IsHit); // Six tiles away, beyond ordinary interaction picking.
-        Assert.Equal(20, picker.PickPoint(ray, 1).Id);
+        Assert.Equal(20, picker.PickOrCell(ray, 1).Id);
         world.Walls.Add((6, 3, 1));
-        PickHit blocked = picker.PickPoint(ray, 1);
+        PickHit blocked = picker.PickOrCell(ray, 1);
         Assert.Equal(TargetKind.Turf, blocked.Kind);
         Assert.Equal((6, 3, 1), (blocked.X, blocked.Y, blocked.Z));
     }
@@ -328,10 +324,8 @@ public class WorldPickerTests
     {
         // MetaStation's theatre: seated in the wing chair east of the piano, the chair's west wing stood across the look at the piano.
         double east = PickFixture.CentreOf(6), north = PickFixture.CentreOf(3);
-        PickShape wing = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east - 0.7, north - 0.6, 0.4, east - 0.5, north + 0.6, 1.6, 2.0);
-        wing.Yields = true;
-        PickShape piano = PickShape.BoxOf(31, PickSurface.StaticProp, 5, 3, 1, PickFixture.CentreOf(5) - 0.9, north - 0.6, 0, PickFixture.CentreOf(5) + 0.9, north + 0.6, 1.2, 2.0);
-        piano.Yields = true;
+        PickShape wing = Model(30, 6, 3, east - 0.7, north - 0.6, 0.4, east - 0.5, north + 0.6, 1.6);
+        PickShape piano = Model(31, 5, 3, PickFixture.CentreOf(5) - 0.9, north - 0.6, 0, PickFixture.CentreOf(5) + 0.9, north + 0.6, 1.2);
         var world = new PickFixture();
         world.AddStatic(wing);
         world.AddStatic(piano);
@@ -345,45 +339,31 @@ public class WorldPickerTests
         Assert.Equal(30, seated.Pick(atWing, exclude: 1).Id);
         Assert.Same(wing, seated.LastShape);
         // another model past the seat on its own tile does not take the click from it either (the seat's click unbuckles)
-        PickShape under = PickShape.BoxOf(32, PickSurface.StaticProp, 6, 3, 1, east - 1.0, north - 0.6, 0, east - 0.8, north + 0.6, 0.3, 2.0);
-        under.Yields = true;
-        world.AddStatic(under);
+        world.AddStatic(Model(32, 6, 3, east - 1.0, north - 0.6, 0, east - 0.8, north + 0.6, 0.3));
         Assert.Equal(30, seated.Pick(atWing, exclude: 1).Id);
     }
 
     [Fact]
-    public void TheSeatAroundTheEyeTakesTheClickOnItsOwnTileOnly()
+    public void AThingOnTheWallOfTheSeatsOwnTileTakesTheClickPastTheSeat()
     {
-        // A shuttle seat whose model reaches over the eye of whoever sits or stands in it: the ray never entered its box and went on to the floor.
+        // An escape pod: its control computer hangs on the wall of the seat's own tile (pixel_x -32), and the seat's restraint stands before the seated eye.
         double east = PickFixture.CentreOf(6), north = PickFixture.CentreOf(3);
-        PickShape seat = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east - 0.9, north - 0.9, 0, east + 0.9, north + 0.9, 1.8, 2.0);
-        seat.Yields = true;
-        PickShape piano = PickShape.BoxOf(31, PickSurface.StaticProp, 5, 3, 1, PickFixture.CentreOf(5) - 0.9, north - 0.6, 0, PickFixture.CentreOf(5) + 0.9, north + 0.6, 1.2, 2.0);
-        piano.Yields = true;
-        var world = new PickFixture();
-        world.AddStatic(seat);
-        world.AddStatic(piano);
-        foreach (WorldPicker picker in new[] { new WorldPicker(world), new WorldPicker(world) { SeatTile = (6, 3, 1) } })
-        {
-            Assert.Equal(30, picker.Pick(PickFixture.RayTo(6, 3, east + 0.1, north - 0.3, 0), exclude: 1).Id);
-            Assert.Same(seat, picker.LastShape);
-            Assert.Equal(31, picker.Pick(PickFixture.RayTo(6, 3, PickFixture.CentreOf(5), north, 1.0), exclude: 1).Id);
-            PickHit floor = picker.Pick(PickFixture.RayTo(6, 3, east, PickFixture.CentreOf(1), 0), exclude: 1);
-            Assert.Equal((TargetKind.Turf, 6, 1), (floor.Kind, floor.X, floor.Y));
-            Assert.False(picker.Pick(PickFixture.RayTo(6, 3, east + 100, north, 1.2), exclude: 1).IsHit); // nowhere: no click on the seat
-        }
-        // An escape pod: its control computer hangs on the wall of the seat's own tile (pixel_x -32), before the seated eye.
-        PickShape console = PickShape.BoxOf(32, PickSurface.StaticProp, 6, 3, 1, east - 0.5, north + 0.92, 0.8, east + 0.5, north + 1.0, 1.6, 2.0);
+        PickShape console = Model(32, 6, 3, east - 0.5, north + 0.92, 0.8, east + 0.5, north + 1.0, 1.6);
         console.OnWall = true;
+        var world = new PickFixture();
+        world.AddStatic(Model(30, 6, 3, east - 0.5, north + 0.3, 1.0, east + 0.5, north + 0.5, 1.4));
         world.AddStatic(console);
-        foreach (WorldPicker picker in new[] { new WorldPicker(world), new WorldPicker(world) { SeatTile = (6, 3, 1) } })
-            Assert.Equal(32, picker.Pick(PickFixture.RayTo(6, 3, east, north + 1.0, 1.2), exclude: 1).Id);
-        // a model drawn there instead, behind a box of the seat that stands before the eye
-        PickShape restraint = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east - 0.5, north + 0.3, 1.0, east + 0.5, north + 0.5, 1.4, 2.0);
-        restraint.Yields = true;
-        console.Yields = true;
-        world.AddStatic(restraint);
-        Assert.Equal(32, new WorldPicker(world) { SeatTile = (6, 3, 1) }.Pick(PickFixture.RayTo(6, 3, east, north + 1.0, 1.2), exclude: 1).Id);
+        PickRay ahead = PickFixture.RayTo(6, 3, east, north + 1.0, 1.2);
+        Assert.Equal(30, new WorldPicker(world).Pick(ahead, exclude: 1).Id);
+        Assert.Equal(32, new WorldPicker(world) { SeatTile = (6, 3, 1) }.Pick(ahead, exclude: 1).Id);
+    }
+
+    // A thing drawn by a model that is one box.
+    private static PickShape Model(long id, int tileX, int tileY, double west, double south, double low, double east, double north, double high)
+    {
+        static int Units(double metres) => (int)Math.Round(metres * ShapeBox.UnitsPerMetre);
+        var box = new ShapeBox(Units(west), Units(low), Units(-north), Units(east), Units(high), Units(-south));
+        return PickShape.PartsOf(id, PickSurface.StaticProp, tileX, tileY, 1, [new ShapePart(new PartBoxes([box]), System.Numerics.Matrix4x4.Identity)], 2.0);
     }
 
     [Fact]
@@ -553,27 +533,30 @@ public class WorldPickerTests
     }
 
     [Fact]
-    public void TheOrdinaryRangeIsFourTilesAndThrowModeHasFourteenMetres()
+    public void TheCrosshairSeesAsFarAsThePlayerAndTheNearestThingStillWins()
     {
-        var world = new PickFixture();
-        world.Moving.Add(PickFixture.Mob(10, 8, 3)); // 10 m from the eye
+        var world = new PickFixture { Width = 60 };
+        world.AddStatic(PickShape.BoxOf(10, PickSurface.StaticProp, 50, 3, 1, 98.5, 4.5, 0, 99.5, 5.5, 2, 2)); // 93 m from the eye
         var picker = new WorldPicker(world);
-        Assert.False(picker.Pick(PickFixture.Look(3, 3, 1, 0), exclude: 1).IsHit);
-        Assert.Equal(10, picker.PickThrow(PickFixture.Look(3, 3, 1, 0), exclude: 1).Id);
-        // With nothing in the way a throw aimed past the room still names a cell: the floor where the view meets it, or the cell at the range.
-        PickHit floor = picker.PickThrow(PickFixture.Look(3, 5, 0, 1, -10), exclude: 1);
+        PickRay ray = PickFixture.Look(3, 3, 1, 0);
+        Assert.Equal(10, picker.PickOrCell(ray, exclude: 1).Id);
+        world.AddStatic(PickShape.BoxOf(11, PickSurface.StaticProp, 30, 3, 1, 58.5, 4.5, 0, 59.5, 5.5, 2, 2));
+        Assert.Equal(11, picker.PickOrCell(ray, exclude: 1).Id);
+        world.Moving.Add(PickFixture.Mob(12, 9, 3));
+        Assert.Equal(12, picker.PickOrCell(ray, exclude: 1).Id);
+        // With nothing in the way a click still names a cell: the floor where the view meets it, or one ahead.
+        PickHit floor = picker.PickOrCell(PickFixture.Look(3, 5, 0, 1, -10), exclude: 1);
         Assert.Equal(TargetKind.Turf, floor.Kind);
-        PickHit far = picker.PickThrow(PickFixture.Look(1, 5, 1, 0, 0), exclude: 1);
+        PickHit far = picker.PickOrCell(PickFixture.Look(1, 5, 1, 0, 0), exclude: 1);
         Assert.Equal(TargetKind.Turf, far.Kind);
-        Assert.Equal(PickFixture.CentreOf(1) + WorldPicker.ThrowRange, far.HitEast, 6);
+        Assert.Equal(PickFixture.CentreOf(1) + WorldPicker.ViewRange, far.HitEast, 6);
     }
 
     [Fact]
     public void AClickIntoOpenSpaceOrDownALongCorridorStillLandsOnATurfInView()
     {
-        // The space play test (2026-10-15): looking out into space (no ceiling, the floor too far away for the 4-tile pick) a click hit nothing
-        // and was never sent, so the extinguisher could not be sprayed (nor push its user away) in space; BYOND's screen always has a turf
-        // under the mouse.
+        // Looking out into space (no ceiling, no floor ahead) a click that hits nothing would never be sent, and the extinguisher could not be sprayed
+        // (nor push its user away) in space; BYOND's screen always has a turf under the mouse.
         var world = new PickFixture { Width = 20, Height = 10 };
         for (int x = 1; x <= 20; x++)
             for (int y = 1; y <= 10; y++)
@@ -581,22 +564,21 @@ public class WorldPickerTests
         var picker = new WorldPicker(world);
         PickRay level = PickFixture.Look(2, 5, 1, 0);
         Assert.False(picker.Pick(level, exclude: 1).IsHit);
-        PickHit space = picker.PickInView(level, exclude: 1);
+        PickHit space = picker.PickOrCell(level, exclude: 1);
         Assert.Equal(TargetKind.Turf, space.Kind);
         Assert.Equal((2 + 7, 5), (space.X, space.Y)); // the view's 7 tiles along the look
         Assert.Equal(PickFixture.CentreOf(2) + WorldPicker.ViewRange, space.HitEast, 6);
-        PickHit up = picker.PickInView(PickFixture.Look(2, 5, 1, 0, 30), exclude: 1);
+        PickHit up = picker.PickOrCell(PickFixture.Look(2, 5, 1, 0, 30), exclude: 1);
         Assert.Equal(TargetKind.Turf, up.Kind); // looking up into space: no ceiling there, still a turf ahead
         Assert.True(up.X > 2 && up.Y == 5);
-        // Slightly down a long corridor: the floor where the view meets it, past the ordinary range.
+        // Slightly down a long corridor: the floor where the view meets it.
         PickRay down = PickFixture.Look(2, 5, 1, 0, -6);
-        Assert.False(picker.Pick(down, exclude: 1).IsHit);
-        PickHit floor = picker.PickInView(down, exclude: 1);
+        PickHit floor = picker.Pick(down, exclude: 1);
         Assert.Equal((PickSurface.Floor, TargetKind.Turf, 5), (floor.Surface, floor.Kind, floor.Y));
         Assert.Equal(2 + 6, floor.X); // 1.2 m / tan 6 degrees = 11.4 m: the sixth tile ahead
-        // Something within the view range is still what is clicked.
-        world.Moving.Add(PickFixture.Mob(10, 7, 5));
-        Assert.Equal(10, picker.PickInView(level, exclude: 1).Id);
+        // Something ahead is still what is clicked.
+        world.Moving.Add(PickFixture.Mob(10, 17, 5));
+        Assert.Equal(10, picker.PickOrCell(level, exclude: 1).Id);
     }
 
     [Fact]
@@ -625,7 +607,7 @@ public class WorldPickerTests
         }
         world.AddStatic(PickShape.BoxOf(40, PickSurface.StaticProp, 4, 3, 2, 6.6, 4.4, 1.2, 7.9, 5.6, 1.9, 2));
         double pitch = 33 * Math.PI / 180;
-        var ray = new PickRay(3, 5, Eye, 1, Math.Cos(pitch), 0, Math.Sin(pitch), WorldPicker.DefaultRange);
+        var ray = new PickRay(3, 5, Eye, 1, Math.Cos(pitch), 0, Math.Sin(pitch), WorldPicker.Range);
         var picker = new WorldPicker(world) { PickEmptyCeilings = true, EmptyCeilingsYield = true };
         PickHit lamp = picker.Pick(ray, 0);
         Assert.Equal(40L, lamp.Id);
@@ -1150,7 +1132,7 @@ public class WorldPickerTests
                 foreach ((double de, double dn) in new[] { (0.0, 0.0), (0.2, 0.0), (-0.2, 0.0), (0.0, 0.2), (0.0, -0.2) })
                 {
                     PickRay ray = PickFixture.RayTo(ex, ey, east + de, north + dn, top + 0.1, eye: eye);
-                    if (!item.TryHit(ray, WorldPicker.DefaultRange, out _, out _, out _, out _, out _, out _, out _, out _))
+                    if (!item.TryHit(ray, WorldPicker.Range, out _, out _, out _, out _, out _, out _, out _, out _))
                         continue;
                     hits++;
                     Assert.Equal(40, picker.Pick(ray, exclude: 1).Id);

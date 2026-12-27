@@ -41,6 +41,8 @@
     <ProjectReference Include="..\..\tools\Anomaly.Tools.Bots\Anomaly.Tools.Bots.csproj" />
     <!-- the sound tool's copy indexes the MIDI notes' renders (MidiInstrumentGameplayTests) -->
     <ProjectReference Include="..\..\tools\Anomaly.Tools.Sounds\Anomaly.Tools.Sounds.csproj" />
+    <!-- the shape tool, whose table a test makes again (Shapes/ShapeTests) -->
+    <ProjectReference Include="..\..\tools\Anomaly.Tools.Shapes\Anomaly.Tools.Shapes.csproj" />
     <ProjectReference Include="..\..\src\Core\Tg\Anomaly.Core.Tg.csproj" />
     <ProjectReference Include="..\..\src\Core\Motion\Anomaly.Core.Motion.csproj" />
     <ProjectReference Include="..\..\src\Core\Locale\Anomaly.Core.Locale.csproj" />

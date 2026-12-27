@@ -91,7 +91,7 @@ internal sealed class PickFixture : IPickWorld
     }
 
     /// <summary>A ray from tile (<paramref name="ex"/>, <paramref name="ey"/>) at the standing eye (1.2 m) toward the point (east, north, up) metres.</summary>
-    public static PickRay RayTo(int ex, int ey, double toEast, double toNorth, double toUp, double max = WorldPicker.DefaultRange, double eye = 1.2)
+    public static PickRay RayTo(int ex, int ey, double toEast, double toNorth, double toUp, double max = WorldPicker.Range, double eye = 1.2)
     {
         double oe = CentreOf(ex), on = CentreOf(ey), ou = eye;
         double de = toEast - oe, dn = toNorth - on, du = toUp - ou;
@@ -100,7 +100,7 @@ internal sealed class PickFixture : IPickWorld
     }
 
     /// <summary>A ray along a bearing: dx, dy a ground direction, pitch up positive in degrees.</summary>
-    public static PickRay Look(int ex, int ey, double dirEast, double dirNorth, double pitchDegrees = 0, double max = WorldPicker.DefaultRange)
+    public static PickRay Look(int ex, int ey, double dirEast, double dirNorth, double pitchDegrees = 0, double max = WorldPicker.Range)
     {
         double h = Math.Sqrt(dirEast * dirEast + dirNorth * dirNorth);
         double p = pitchDegrees * Math.PI / 180.0;

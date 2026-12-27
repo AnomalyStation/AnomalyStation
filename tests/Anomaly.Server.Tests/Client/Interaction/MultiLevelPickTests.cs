@@ -106,7 +106,7 @@ public sealed class MultiLevelPickTests
         ladder.Yields = true;
         world.AddStatic(ladder);
         double p = -85 * Math.PI / 180;
-        var ray = new PickRay(PickFixture.CentreOf(5), PickFixture.CentreOf(5), 1.7, 2, 0, -Math.Cos(p), Math.Sin(p), WorldPicker.DefaultRange);
+        var ray = new PickRay(PickFixture.CentreOf(5), PickFixture.CentreOf(5), 1.7, 2, 0, -Math.Cos(p), Math.Sin(p), WorldPicker.Range);
         PickHit hit = new WorldPicker(world).Pick(ray, exclude: 0);
         Assert.Equal((TargetKind.Entity, 9L, 1), (hit.Kind, hit.Id, hit.Z));
     }

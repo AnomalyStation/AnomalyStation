@@ -120,16 +120,10 @@ public sealed class TypeDefaults
     public TypeDefaults Copy() => (TypeDefaults)MemberwiseClone();
 }
 
-/// <summary>The BYOND direction values this folder needs (the icon pipeline's <c>ByondDir</c> has them too).</summary>
 /// <summary>D115's entity threshold, as <c>ReplicatedFields.MaxEntityInvisibility</c> on the server (SEE_INVISIBLE_LIVING).</summary>
 internal static class ReplicatedFieldsLimit
 {
     public const float MaxEntityInvisibility = 25f;
-}
-
-internal static class ByondDirConst
-{
-    public const byte North = 1, South = 2, East = 4, West = 8;
 }
 
 /// <summary>Where <see cref="FakeMap"/> gets a type's defaults.</summary>

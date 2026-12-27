@@ -2476,6 +2476,7 @@ of the same target goes out again and its fresh hints replace the open radial's 
 
 ## 46. Version 37, slice C (M8z, D239: standing on tables)
 
+
 ### 46.1 The rule
 
 tg lets a mover with `TRAIT_ON_CLIMBABLE` (given by a `climb_walkable` structure's turf to a dense mob that entered it: a table, a closed
@@ -2706,6 +2707,7 @@ Motion (the unreliable channel may reorder) and not older than its spawn or Snap
 still be on the reliable channel). The sample ring stays in tick order: a Motion ahead of the Delta pushes its tick, and a Delta change
 of an older tick then lands on the newest sample. `MotionTick` and `NewestTick` (the newer of the Delta's and the Motion's) drive the
 render clock (`PlaySession`), so the others keep moving while a Delta is held back. The bots apply it too.
+
 
 ### 51.5 Tests
 
@@ -3010,6 +3012,7 @@ click builds: a taken layer, a second chosen layer, a loose fitting with and wit
 
 ## 73. Version 72 (DV357: the wind and gravity pulls around the own mob)
 
+
 **OwnBlock motion parameters** end with the space wind around the own mob (`MotionParams.Wind`, a `BeltField` laid out as version 69's
 belts: `[varuint speed]`, then the centre tile and four words; a tile's code is the wind's direction there, the speed this mob's push) and
 a gravity pull: `[varuint speed]` (subunits a tick, 0: none, nothing follows), then `[varuint x][varuint y]`, the tile it draws the mob
@@ -3075,6 +3078,7 @@ Tests: `Protocol/ProtocolV77Tests`, `Client/Play/LevelRiseTests`, `Integration/M
 climb drawn without a jump and with no misprediction).
 
 ## 79. Version 81 (DV416: free motion)
+
 
 An entity's `Flight` field (`NetField.Flight`, bit 23; `Anomaly.Core.Motion.FlightArc`, Codec.V81.cs): one segment of a movable's free motion, sent when it starts (a throw, a hit, a bounce, a fall to another level, a landing, a push of the air): from `StartTick` (ticks with a fraction) the point is (`X0`, `Y0`) tiles plus the velocity times the time, `Lift0` tile pixels (32 to a level) above level `Z`'s floor plus `VLift` times the time less half `Gravity` times its square; a horizontal speed under `Friction` slows at that rate until it stops. A segment with no speed and no gravity is a rest point, kept while the thing lies there. On the wire `[varuint z]` (0: none) and then `[f32 start tick - message tick] [f32 x0] [f32 y0] [f32 lift0] [u8 moving]` and, when moving, `[f32 vx] [f32 vy] [f32 vlift] [f32 gravity] [f32 friction]` (finite, on the map's scale, no negative gravity or friction). In a change record it follows Tram; in an entity record it is bit 16 of the extension byte. The server polls a movable while it moves and once after each change. The client draws the segment under way at its render time (`ReplicaEntity.FlightAt`: the replica keeps the last six it replaced), its lift counted in the drawn height so a fall through a level is no jump; when it ends the tile glide starts from the point last drawn.
 
@@ -3751,6 +3755,7 @@ keyDown loop body for the datum `GLOB.keybindings_by_name[name]` (`can_use`, the
 `up`; a name no datum has does nothing. The turf is passed only when the player may see it (a click's target checks), else none. It takes the
 keybinding bucket, as the version 4 keybinding does, and is logged as any action (its name as the text).
 
+
 **KeyCombo** (client to server, Control channel, action kind 33, DV1324): `[str(32) key]`, a key pressed with its modifiers in tg's `full_key` form
 ("ShiftF", "CtrlNumpad1", "North", "`": `KeybindingNames.IsValidKeyCombo`, ASCII letters, digits and the punctuation keys BYOND names by their
 character). The client sends every key pressed outside a text field, as BYOND's keyDown does; the server runs the end of tg's keyDown, the admin
@@ -4178,3 +4183,116 @@ walk over the whole line too, so their runs are found by their text. A text that
 needs no entry in the language. A `Verbatim` argument is shown as it is: nothing in it is looked up, not even by a function of the translation.
 
 Tests: `Protocol/ProtocolV125Tests`, `Protocol/ProtocolV38Tests`, `Integration/KeyedTextGameplayTests`, `Locale/I18nRecordTests` and `Locale/TextKeyTests` (core).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

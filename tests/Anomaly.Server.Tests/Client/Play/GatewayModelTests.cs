@@ -4,6 +4,7 @@ using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Server.Tests.Client.Interaction;
+using Anomaly.Shapes;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -63,8 +64,10 @@ public sealed class GatewayModelTests
         Assert.InRange(width, 3.79f, 3.82f);
         Assert.InRange(width / height, .98f, 1.02f);
         Assert.All(rim, p => Assert.InRange(Vector3.Dot(front, p), -.095f, .095f));
-        void OnFloor((Vector3 Min, Vector3 Max) box) => Assert.Equal(0f, WorldPoint(box.Min).Y, 5);
-        Assert.Collection(feet.PickBoxes, OnFloor, OnFloor);
+        var place = Matrix4x4.CreateTranslation(gate.Offset) * Matrix4x4.CreateScale(scale) * turn;
+        ShapePart Part(string name) => new(ShapeTable.Default.Find("gateway", name), place);
+        Assert.Null(ShapeTable.Default.Find("gateway", "Ring_Support")); // (the ring's shape has its feet)
+        Assert.Equal(0f, Part("model").Bounds().Min.Y, 5);
         foreach (var mesh in new[] { ring, feet, lights, transit })
             Assert.All(mesh.Positions.Select(WorldPoint), p => Assert.InRange(p.Y, -.00001f, 3.951f));
         Assert.Equal(3.95f, rim.Max(p => p.Y), 4);
@@ -83,20 +86,14 @@ public sealed class GatewayModelTests
             Assert.Equal(5f / 18f, face.Uvs.Max(v => v.X) - face.Uvs.Min(v => v.X), 4);
         }
 
-        // Along the facing axis, test the same transformed boxes and 4cm margin as AddModelBoxes.
-        bool Hits(ModelMeshData mesh, float across, float y) => mesh.PickBoxes.Any(box =>
-        {
-            var a = WorldPoint(box.Min);
-            var b = WorldPoint(box.Max);
-            return Vector3.Dot(right, a) - .04f <= across && across <= Vector3.Dot(right, b) + .04f
-                && a.Y - .04f <= y && y <= b.Y + .04f;
-        });
+        // Along the facing axis the rim is solid and the opening is not, but for the portal while it is lit.
+        bool Hits(string name, float across, float y) => Part(name).Hit(4 * front + across * right + y * Vector3.UnitY, -front, 10f, out _, out _);
         float centre = 2.75f * scale;
-        Assert.True(Hits(ring, -2.25f * scale, centre));
-        foreach (var mesh in new[] { ring, feet, lights })
-            Assert.False(Hits(mesh, 0, centre));
-        Assert.True(Hits(transit, 0, centre));
-        Assert.False(Hits(transit, 1.8f, 3.8f));
+        Assert.True(Hits("model", -2.25f * scale, centre));
+        foreach (string name in new[] { "model", "Ready_Lights_Frame_0" })
+            Assert.False(Hits(name, 0, centre));
+        Assert.True(Hits("Transit_Surface_Frame_0", 0, centre));
+        Assert.False(Hits("Transit_Surface_Frame_0", 1.8f, 3.8f));
 
         var world = new PickFixture { Levels = 2 };
         for (int i = 1; i <= 10; i++)
@@ -105,16 +102,14 @@ public sealed class GatewayModelTests
                 world.NoCeiling.Add((i, j, 1));
                 world.Open.Add((i, j, 2));
             }
-        var boxes = ring.PickBoxes.Select(box =>
+        for (int level = 1; level <= 2; level++)
         {
-            var a = WorldPoint(box.Min);
-            var b = WorldPoint(box.Max);
-            var lo = Vector3.Min(a, b) - new Vector3(.04f);
-            var hi = Vector3.Max(a, b) + new Vector3(.04f);
-            return PickShape.BoxOf(42, PickSurface.StaticProp, 5, 5, 1, 9 + lo.X, 9 - hi.Z, lo.Y, 9 + hi.X, 9 - lo.Z, hi.Y, 2);
-        });
-        foreach (var pair in ModelMesh.GatewayPickCells(boxes))
-            world.Static.Add(pair.Key, pair.Value);
+            ShapePart rimOnDeck = Part("model") with { Place = place * Matrix4x4.CreateTranslation(9, (1 - level) * 2, -9) };
+            PickShape shape = PickShape.PartsOf(42, PickSurface.StaticProp, 5, 5, level, [rimOnDeck], 2);
+            for (int i = 1; i <= 10; i++)
+                for (int j = 1; j <= 10; j++)
+                    world.Static[(i, j, level)] = [shape];
+        }
         var picker = new WorldPicker(world);
         PickHit Aim(float across, int deck, float eye, float rise)
         {

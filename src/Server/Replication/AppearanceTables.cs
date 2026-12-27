@@ -294,7 +294,7 @@ internal sealed class AppearanceTables
             // M8y: so is a unique vis overlay (the stasis bed's mattress, whose 5 s fade the clients play).
             // A held visual is an entity only while its holder stands in the world (ReplicatedFields.IsVisualOf): a holder in a hand, a pocket
             // or a bag draws it in its own picture, as BYOND does (a fish tank's fish in the inventory, aquarium_content.dm:87).
-            if ((child is Anomaly.Core.Tg.atom_movable m && (ReplicatedFields.IsInsideVisual(m) || ReplicatedFields.IsHeldVisual(m) && InTheWorld(holder) || ReplicatedFields.IsInnerVisual(m))) && holder is not Anomaly.Core.Tg.atom_movable_screen) continue;
+            if ((child is Anomaly.Core.Tg.atom_movable m && (Anomaly.Core.Tg.HeldVisuals.IsInside(m) || Anomaly.Core.Tg.HeldVisuals.IsHeld(m) && InTheWorld(holder) || Anomaly.Core.Tg.HeldVisuals.IsInner(m))) && holder is not Anomaly.Core.Tg.atom_movable_screen) continue;
             // DV32: a turf's gas overlays (tg's update_visuals puts GAS_OVERLAYS in its vis_contents) travel as the cell's gas levels
             // (protocol version 5) and the client draws them as a haze; in the turf's picture they were drawn twice, and every level
             // a spreading gas passed through was a new turf picture the client rebuilt its chunk for.

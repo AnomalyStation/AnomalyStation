@@ -1,6 +1,6 @@
 # 12. Full 3D: what moving the mechanics off the tiles would take
 
-Status: research note, 2026-11-18, for the owner's decision. Nothing here is decided. The estimates are the lead's guesses and have not been measured.
+Status: research note, 2026-11-18, for the owner's decision. Nothing here is decided. The estimates are the lead's guesses and have not been measured. The plan that followed: [real-3d.md](../specs/real-3d.md) (2026-12-27).
 
 The question (the owner, 2026-11-18): movement, shooting and interaction still work by tiles, not by distance, and moving between levels follows special-case rules. What would it take for the game to play in real 3D, roughly like Space Engineers, and what would it cost?
 

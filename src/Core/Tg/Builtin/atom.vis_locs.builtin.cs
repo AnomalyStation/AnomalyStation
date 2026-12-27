@@ -93,7 +93,7 @@ public partial class atom
     }
 
     // The holders that hold this atom now, after reading the vis_contents written since the last look (null: none).
-    private List<atom> dm_current_vis_holders()
+    internal List<atom> dm_current_vis_holders()
     {
         World world = World.CurrentOrNull;
         if (world != null)

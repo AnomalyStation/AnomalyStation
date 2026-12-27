@@ -9,6 +9,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+
+### Changed
+
+- The crosshair reaches as far as you see, on every level: anything in view can be examined, pointed at and aimed at.
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.

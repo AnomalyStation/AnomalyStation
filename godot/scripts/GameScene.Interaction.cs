@@ -73,7 +73,6 @@ public partial class GameScene
     private WorldMenuSource _worldSource;
 
     private PickRay? _throwRay; // D328: the crosshair's ray this frame, for the one-key throw
-    private bool _throwThird;
     private double _throwLead;
     private long _throwExclude;
     private ClickModifiers _rightModifiers;
@@ -475,11 +474,13 @@ public partial class GameScene
 
     // ---- the frame ----
 
-    private PickRay MakeRay(Camera3D camera, int z, double maxMetres)
+    // The first person's ray: through the screen's middle (the crosshair) or the pointer.
+    private PickRay MakeRay(Camera3D camera, int z, bool pointer = false)
     {
-        Vector3 origin = camera.GlobalPosition;
-        Vector3 forward = (-camera.GlobalTransform.Basis.Z).Normalized();
-        return Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, forward.X, -forward.Z, forward.Y, maxMetres), camera);
+        Vector2 at = GetViewport().GetMousePosition();
+        Vector3 origin = pointer ? camera.ProjectRayOrigin(at) : camera.GlobalPosition;
+        Vector3 dir = pointer ? camera.ProjectRayNormal(at) : (-camera.GlobalTransform.Basis.Z).Normalized();
+        return Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.Range), camera);
     }
 
     // The camera's forward and right on a ray (PickShape.FacesEye: an item's picture is square to the view, its right the camera's). T5a: past
@@ -492,7 +493,7 @@ public partial class GameScene
     }
 
     // The third-person pick's ray: from the camera through the screen's middle (the crosshair) or the pointer. lead is how far along it the
-    // own mob is (the camera's distance from it), so the pick ranges count from the mob as the first person's count from the eye.
+    // own mob is (the camera's distance from it), so the pick's distances count from the mob as the first person's count from the eye.
     private PickRay ThirdPersonRay(Camera3D camera, int z, bool pointer, out double lead)
     {
         Vector3 origin, dir;
@@ -510,9 +511,9 @@ public partial class GameScene
         (float px, float py, int pz) = ViewerPosition();
         var mob = new Vector3(TileSpace.WorldX(px), TileSpace.WorldY(pz) + _session.Camera.EyeHeight, TileSpace.WorldZ(py));
         Vector3 view = (-camera.GlobalTransform.Basis.Z).Normalized(); // the camera's forward: an item's picture is square to it (PickShape.FacesEye)
-        var ray = new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.DefaultRange, view.X, -view.Z, view.Y);
+        var ray = new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.Range, view.X, -view.Z, view.Y);
         lead = WorldPicker.CameraLead(ray, mob.X, -mob.Z, mob.Y - TileSpace.WorldY(z));
-        return ray with { MaxMetres = lead + WorldPicker.DefaultRange };
+        return ray with { MaxMetres = lead + WorldPicker.Range };
     }
 
     // Version 34 (DV94): the third person aims from the own mob's eye toward what the camera's ray hit (or along the ray): a shot leaves the
@@ -572,41 +573,21 @@ public partial class GameScene
             long exclude = thirdPerson && pointerAim ? 0 : OwnPickExclude;
             _pickWorld.PickExclude = exclude;
             double lead = 0;
-            PickRay ray = thirdPerson ? ThirdPersonRay(camera, z, pointerAim, out lead) : MakeRay(camera, z, WorldPicker.DefaultRange);
+            PickRay ray = thirdPerson ? ThirdPersonRay(camera, z, pointerAim, out lead) : MakeRay(camera, z, pointerAim);
             bool altCeiling = Input.IsKeyPressed(Key.Alt);
             _picker.PickEmptyCeilings = altCeiling || HoldsACeilingTool();
             _picker.EmptyCeilingsYield = !altCeiling;
             _picker.SeeIntoWalls = _entities.TRayShown; // DV356
             _picker.SeatTile = _feed.Replica != null && _feed.Replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && PostureBits.IsBuckled(me.State.Posture)
                 ? (me.State.X, me.State.Y, me.State.Z) : default;
-            if (thirdPerson)
-            {
-                // The ranges are the eye's: from the camera they start where the ray comes level with the own mob.
-                _hit = _throwModeOn ? _picker.PickToRangeFrom(ray, exclude, lead + WorldPicker.ThrowRange) : _picker.Pick(ray with { MaxMetres = lead + WorldPicker.DefaultRange }, exclude);
-                if (!_hit.IsHit && !_throwModeOn)
-                    _hit = _picker.PickToRangeFrom(ray, exclude, lead + WorldPicker.ViewRange);
-                // what the mob cannot see is not clicked (it is in the dark)
-                if (_fovOn && _hit.IsHit && !_fov.CellVisible(_hit.X, _hit.Y, _fov.Z))
-                    _hit = default;
-            }
-            else
-            {
-                if (pointerAim)
-                {
-                    Vector2 at = GetViewport().GetMousePosition();
-                    Vector3 origin = camera.ProjectRayOrigin(at), dir = camera.ProjectRayNormal(at);
-                    ray = Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.DefaultRange), camera);
-                }
-                _hit = _throwModeOn ? _picker.PickThrow(ray, exclude) : _picker.Pick(ray, exclude);
-                // Nothing within the ordinary range (open space, a long corridor): the click lands on what is in view farther on, as BYOND's
-                // screen always has a turf under the mouse (a ranged item's target: the extinguisher's spray and its push in zero gravity).
-                if (!_hit.IsHit && !_throwModeOn)
-                    _hit = _picker.PickInView(ray, exclude);
-            }
+            _hit = _picker.PickOrCell(ray, exclude, lead);
+            // third person: what the mob cannot see is not clicked (it is in the dark)
+            if (thirdPerson && _fovOn && _hit.IsHit && !_fov.CellVisible(_hit.X, _hit.Y, _fov.Z))
+                _hit = default;
             _spillSurface = _hit;
             _hit = _picker.SpillTarget(_hit, ray, exclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             _hitShape = _hit.IsHit ? _picker.LastShape : null;
-            (_throwRay, _throwThird, _throwLead, _throwExclude) = (ray, thirdPerson, lead, exclude); // the one-key throw's pick (ThrowAtCrosshair)
+            (_throwRay, _throwLead, _throwExclude) = (ray, lead, exclude); // the one-key throw's pick (ThrowAtCrosshair)
             PickHit reached = LiftedPick.ForReach(_hit, _feed.Replica);
             reach = WorldPicker.InReach((int)Math.Round(ox), (int)Math.Round(oy), z, reached, _picker.ReachesUp((int)Math.Round(ox), (int)Math.Round(oy), z, reached));
             // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
@@ -858,13 +839,12 @@ public partial class GameScene
     private readonly DoubleClick _doubleClick = new();
 
     // The owner (2026-11-13, D328): one key throws the held thing (or a mob held in an aggressive grab, as tg's throw does) at once where
-    // the crosshair points, along the camera's aim (protocol 81's Throw action), with the throw pick's longer reach (the floor the crosshair
-    // meets, as in throw mode).
+    // the crosshair points, along the camera's aim (protocol 81's Throw action), whatever a spill under the crosshair would pass the click to.
     private void ThrowAtCrosshair()
     {
         if (_throwRay is not PickRay ray)
             return;
-        PickHit hit = _throwModeOn ? _hit : _throwThird ? _picker.PickToRangeFrom(ray, _throwExclude, _throwLead + WorldPicker.ThrowRange) : _picker.PickThrow(ray, _throwExclude);
+        PickHit hit = _throwModeOn ? _hit : _picker.PickOrCell(ray, _throwExclude, _throwLead);
         SendThrow(ClickTarget.Of(hit));
     }
 
@@ -991,14 +971,8 @@ public partial class GameScene
             double lead = 0;
             PickRay ray = _rig.Mode == CameraMode.Orbit
                 ? ThirdPersonRay(camera, z, _mouse.CursorMode, out lead)
-                : MakeRay(camera, z, WorldPicker.ViewRange);
-            if (_mouse.CursorMode && _rig.Mode != CameraMode.Orbit)
-            {
-                Vector2 pointer = GetViewport().GetMousePosition();
-                Vector3 origin = camera.ProjectRayOrigin(pointer), direction = camera.ProjectRayNormal(pointer);
-                ray = Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, direction.X, -direction.Z, direction.Y, WorldPicker.ViewRange), camera);
-            }
-            PickHit pointed = _picker.PickPoint(ray, OwnPickExclude, lead);
+                : MakeRay(camera, z, _mouse.CursorMode);
+            PickHit pointed = _picker.PickOrCell(ray, OwnPickExclude, lead);
             if (pointed.IsHit && (!_fovOn || _fov.CellVisible(pointed.X, pointed.Y, _fov.Z)))
                 // DV232: the aim from the eye through the point aimed at, where the server puts the arrow
                 SendClick(ClickTarget.Of(pointed), button, modifiers, PlaySession.AimOf(_rig.Mode == CameraMode.Orbit ? EyeRay(ray, ox, oy, z, pointed) : ray));
@@ -1237,26 +1211,21 @@ public partial class GameScene
             return default;
         if (_rig.Mode == CameraMode.Orbit)
         {
-            // third-person play: the pointer's ray from the camera, the ranges counted from the own mob, nothing out of its sight
+            // third-person play: the pointer's ray from the camera, nothing out of the own mob's sight
             (_, _, int oz) = ViewerPosition();
             _pickWorld.PickExclude = 0;
             PickRay far = ThirdPersonRay(camera, oz, true, out double lead);
-            PickHit found = _picker.Pick(far with { MaxMetres = lead + WorldPicker.DefaultRange }, 0);
-            if (!found.IsHit)
-                found = _picker.PickToRangeFrom(far, 0, lead + WorldPicker.ViewRange);
+            PickHit found = _picker.PickOrCell(far, 0, lead);
             if (_fovOn && found.IsHit && !_fov.CellVisible(found.X, found.Y, _fov.Z))
                 return default;
             found = _picker.SpillTarget(found, far, 0, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             shape = found.IsHit ? _picker.LastShape : null;
             return found;
         }
-        Vector2 pointer = GetViewport().GetMousePosition();
-        Vector3 origin = camera.ProjectRayOrigin(pointer);
-        Vector3 dir = camera.ProjectRayNormal(pointer);
         (_, _, int z) = ViewerPosition(); // DV917: the overmind's eye is not predicted, its level is the drawn one
         _pickWorld.PickExclude = OwnPickExclude;
-        PickRay ray = Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.DefaultRange), camera);
-        PickHit hit = _picker.Pick(ray, OwnPickExclude);
+        PickRay ray = MakeRay(camera, z, pointer: true);
+        PickHit hit = _picker.PickOrCell(ray, OwnPickExclude);
         hit = _picker.SpillTarget(hit, ray, OwnPickExclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
         shape = _picker.LastShape;
         return hit;

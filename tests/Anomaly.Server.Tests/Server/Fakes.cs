@@ -536,6 +536,12 @@ internal sealed class FakeReplicator : IReplicator
 {
     public World Attached { get; private set; }
     public List<long> DeltaTicks { get; } = new();
+
+    /// <summary>The entities no client is shown.</summary>
+    public HashSet<long> Hidden { get; } = new();
+
+    public bool Shows(int session, long id) => !Hidden.Contains(id);
+
     public List<(long Tick, long Own, uint Seq)> Joins { get; } = new();
     public List<int> Forgotten { get; } = new();
 

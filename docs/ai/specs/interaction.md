@@ -30,8 +30,8 @@ A click (`ActionKind.Click`) or a hover (`ActionKind.Hover`) names one of three 
 
 | Kind | What the player hit | What the server resolves | D40 checks before tg runs |
 |---|---|---|---|
-| `Entity` (id) | a billboard (a mob, a moved item), a static prop of a chunk batch, a D113 piece (airlock, window, grille, table, firelock) | the object with that world id | it exists, it is an entity the replicator sends (`ReplicatedFields.IsEntity`: a movable on a turf, `invisibility <= 25`), it is not deleted, its turf is on the mob's level and within tg's view range (`get_dist(mob, target) <= 7`) |
-| `Turf` (x, y, z) | a floor, a wall face, a ceiling cell | tg's `locate(x, y, z)` | inside the map, z is the mob's level, within view range |
+| `Entity` (id) | a billboard (a mob, a moved item), a static prop of a chunk batch, a D113 piece (airlock, window, grille, table, firelock) | the object with that world id | it exists, it is an entity the replicator sends (`ReplicatedFields.IsEntity`: a movable on a turf, `invisibility <= 25`), it is not deleted, the player's client is shown it (`IReplicator.Shows`), its turf is on the mob's level or one linked to it and within the 64 tiles a client is shown (`ServerHost.SightRange`, DV2002) |
+| `Turf` (x, y, z) | a floor, a wall face, a ceiling cell | tg's `locate(x, y, z)` | inside the map, z is the mob's level or one linked to it, within the same 64 tiles |
 | `Screen` (id) | a HUD entry or a cell of a native window in cursor mode, or the item drawn in a hand or slot entry (version 12) | the screen object with that id | it is in the session's `client.screen` now (tg's slot and hand objects and an open storage's cells and items all are), or it is a clickable `vis_contents` child of an object there (the item in a hand or slot) |
 
 - A click on an item shown in the user's own storage window is a `Screen` click on the item's id: tg puts the item itself in
@@ -93,20 +93,19 @@ it, so they agree.
 - **Order.** The nearest hit wins. A table piece in front of its floor cell wins over the floor (dropping onto a table is a
   click on the table, tg's `table_place`). A piece or prop behind the first wall face is never hit.
 - **Piles.** The nearest opaque pixel wins; the radial's "Things here" (section 6.3) lists the cell's other items.
-- **Distance.** 8 m (4 tiles) for ordinary clicks; in throw mode the held item's `throw_range` (7 tiles, 14 m), and with no
-  hit the target is the floor cell where the ray meets the floor, or the cell at that range along the view. An ordinary
-  click with no hit within its 4 tiles takes the same pick over tg's view radius (7 tiles, 14 m, `WorldPicker.PickInView`;
-  the space play test, 2026-10-15): BYOND's screen always has a turf under the mouse, so looking out into space (no
-  ceiling, the floor far below the 4-tile ray) or down a long corridor a click still lands on a turf (a space turf over the
-  starfield), and tg's ranged items get their target (the extinguisher sprays toward it and pushes a weightless user the
-  other way). The 3D distance only chooses what is under the crosshair; whether it is in reach is tg's, on the server.
+- **Distance.** One range for clicks, throws and points: 128 m (`WorldPicker.Range`), as far as the server shows a client the
+  world, on every level the look goes through. A click that meets nothing (`WorldPicker.PickOrCell`) lands on the floor cell the
+  ray goes down to, or on the cell 14 m ahead: BYOND's screen always has a turf under the mouse, so looking out into space a click
+  still lands on a turf (a space turf over the starfield), and tg's ranged items get their target (the extinguisher sprays toward
+  it and pushes a weightless user the other way). The 3D distance only chooses what is under the crosshair; whether it is in reach
+  is the server's to say. The walk over the cells stops two tiles past the nearest thing met, so a long look costs little.
 - **Particle effects** (`/obj/effect/particle_effect`: trails, water puffs, smoke) are never picked: tg makes them
   mouse-transparent (`effect_system.dm:13`, `effects_water.dm:7`).
 - **`entitiesOnly`** leaves the cells out as hits (they still stop the ray): the hover of an empty hand.
 - Tests (`tests/Anomaly.Server.Tests/Client/Interaction/`, P7): every surface, behind walls, the table over the floor, a pile,
-  the throw-mode range, `icon-x`/`icon-y` for a billboard, a prop, a floor and a table top.
+  the long range, `icon-x`/`icon-y` for a billboard, a prop, a floor and a table top.
 
-**As built (M4a P7, `docs/ai/specs/apps.md` 2.12).** `WorldPicker` is engine-free over `IPickWorld` (the map's walls and ceilings, `CollectStatic` per cell, `CollectMoving`); the Godot adapters are `WorldPickAdapter`, `MapRenderer.CollectStatic` and `EntityLayer.CollectPickShapes`. Differences from the table: a table is a box from the floor to its top (a ray at its side must not reach the floor under it); an open door's pick boxes are its two ends; floor decals (pipes, wires) are not picked; a wall decal is a thin slab on its face, not its picture's alpha. `WorldPicker.LastShape` is the shape the highlight draws around; `PickThrow` is the throw-mode pick.
+**As built (M4a P7, `docs/ai/specs/apps.md` 2.12).** `WorldPicker` is engine-free over `IPickWorld` (the map's walls and ceilings, `CollectStatic` per cell, `CollectMoving`); the Godot adapters are `WorldPickAdapter`, `MapRenderer.CollectStatic` and `EntityLayer.CollectPickShapes`. Differences from the table: a table is a box from the floor to its top (a ray at its side must not reach the floor under it); an open door's pick boxes are its two ends; floor decals (pipes, wires) are not picked; a wall decal is a thin slab on its face, not its picture's alpha. `WorldPicker.LastShape` is the shape the highlight draws around; `PickOrCell` is the pick of a click, a throw and a point.
 
 ### 4.2 `icon-x` and `icon-y`
 

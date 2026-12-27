@@ -53,11 +53,14 @@ public interface IPickWorld
 /// </summary>
 public sealed class WorldPicker : IWorldPicker
 {
-    /// <summary>The ordinary pick range: 4 tiles (interaction.md 4.1).</summary>
-    public const double DefaultRange = 8.0;
+    /// <summary>How far the crosshair looks, in metres: as far as the server shows a client the world (<c>InterestOptions.FarTiles</c>).</summary>
+    public const double Range = 128.0;
 
-    /// <summary>Throw mode's range: the held item's <c>throw_range</c> of 7 tiles.</summary>
-    public const double ThrowRange = 14.0;
+    /// <summary>tg's view radius, 7 tiles: how far off a click lands that meets nothing (open space, <see cref="PickOrCell"/>).</summary>
+    public const double ViewRange = 14.0;
+
+    // Past the nearest thing met, the walk goes on by this much: the rules that give a click to another thing of the same tile look at those too.
+    private const double PastTheNearest = 2 * PickGrid.Tile;
 
     private readonly IPickWorld _world;
     private readonly List<PickShape> _shapes = new();
@@ -117,7 +120,7 @@ public sealed class WorldPicker : IWorldPicker
     {
         PickRay own = OnOwnLevel(ray);
         PickHit hit = Pick(own, exclude, 0, entitiesOnly, 0);
-        if (SeatTile == default || LastShape is not { Yields: true } seat || (seat.TileX, seat.TileY, seat.TileZ) != SeatTile)
+        if (SeatTile == default || LastShape is not { Parts: not null } seat || (seat.TileX, seat.TileY, seat.TileZ) != SeatTile)
             return Covered(hit);
         // only a thing of another tile: what lies under the seat on its own tile never takes the click from it (a click on the seat unbuckles)
         PickHit past = Pick(own, exclude, seat.EntityId, true, 0);
@@ -212,6 +215,8 @@ public sealed class WorldPicker : IWorldPicker
 
         _shapes.Clear();
         _world.CollectMoving(ray, _shapes);
+        int met = 0;
+        double nearest = max; // the nearest thing so far: nothing far behind it is looked at
 
         // Walk the cells along the ground track (Amanatides and Woo) until the first wall or the limit; a cell's static shapes join the candidates.
         double gx = ray.OriginEast / PickGrid.Tile + 1.0, gy = ray.OriginNorth / PickGrid.Tile + 1.0;
@@ -286,8 +291,11 @@ public sealed class WorldPicker : IWorldPicker
                 }
                 _world.CollectStatic(cx, cy, z, _shapes);
             }
+            for (; met < _shapes.Count; met++)
+                if (!Skipped(_shapes[met], exclude, skip) && _shapes[met].TileZ == z && _shapes[met].TryHit(ray, nearest, out double t, out _, out _, out _, out _, out _))
+                    nearest = Math.Min(nearest, t);
             double next = Math.Min(tNextX, tNextY);
-            if (next > tLimit || next == double.MaxValue)
+            if (next > tLimit || next > nearest + PastTheNearest || next == double.MaxValue)
                 break;
             tEnter = next;
             if (tNextX < tNextY)
@@ -348,21 +356,6 @@ public sealed class WorldPicker : IWorldPicker
             }
             if (top != null && !OtherTileBefore(ray, best, topT, exclude, skip, z))
                 (best, bestT, bestE, bestN, bestU, bestIx, bestIy, bestPx, bestPy) = (top, topT, topE, topN, topU, topIx, topIy, topPx, topPy);
-        }
-        // A model around the eye (the seat one sits or stands in) is never entered, so the ray passed through it to the floor under it. It takes
-        // the click where the ray leaves it when the ray would end on its own tile; a thing of another tile or on a wall beyond it keeps it, and a ray
-        // that ends nowhere picks nothing (a click into space would unbuckle). shortcut: only the first such model counts, enough for one seat.
-        foreach (PickShape shape in _shapes)
-        {
-            if (!shape.Yields || Skipped(shape, exclude, skip) || shape.TileZ != z
-                || !shape.TryExit(ray, ray.MaxMetres, out double t, out double e, out double n, out double u, out byte ix, out byte iy))
-                continue;
-            bool ownTile = best != null ? SameTile(best, shape) && !best.OnWall && bestT >= t
-                : !(wallHit && tWall <= tLimit) && limitSurface != PickSurface.None
-                  && (PickGrid.CellOf(ray.OriginEast + ray.DirEast * tLimit), PickGrid.CellOf(ray.OriginNorth + ray.DirNorth * tLimit)) == (shape.TileX, shape.TileY);
-            if (ownTile)
-                (best, bestT, bestE, bestN, bestU, bestIx, bestIy, bestPx, bestPy) = (shape, t, e, n, u, ix, iy, ix, iy);
-            break;
         }
         if (best != null)
         {
@@ -465,47 +458,25 @@ public sealed class WorldPicker : IWorldPicker
         return false;
     }
 
-    /// <summary>tg's view radius, 7 tiles (the server's interaction view range): the farthest turf a BYOND player can click on the screen.</summary>
-    public const double ViewRange = 14.0;
-
-    /// <summary>
-    /// The pick for throw mode (interaction.md 4.1): the nearest hit within <see cref="ThrowRange"/>; with none, the floor cell where the ray
-    /// meets the floor, or the cell at that range along the view. The result is a turf or an entity; <see cref="PickHit.None"/> only outside the map.
-    /// </summary>
-    public PickHit PickThrow(in PickRay ray, long exclude) => PickToRange(ray, exclude, ThrowRange);
-
-    /// <summary>
-    /// The click's pick when the ordinary <see cref="Pick"/> finds nothing within its range (the space play test, 2026-10-15): BYOND's screen
-    /// shows every turf in view and a click always lands on one, so tg's ranged items (the extinguisher sprays toward a clicked space or
-    /// distant floor turf and pushes its user the other way in zero gravity) get a target. The nearest hit within <see cref="ViewRange"/>, else
-    /// the floor cell the ray meets, else the cell at that range along the view (a space turf over the starfield). The server decides reach.
-    /// </summary>
-    public PickHit PickInView(in PickRay ray, long exclude) => PickToRange(ray, exclude, ViewRange);
-
-    /// <summary>Point at the first visible surface over the full view range, independently of interaction reach.</summary>
-    public PickHit PickPoint(in PickRay ray, long exclude, double cameraLead = 0) => PickToRange(ray, exclude, cameraLead + ViewRange);
-
     /// <summary>Distance along an orbit camera's ray to the plane through the character's eye.</summary>
     public static double CameraLead(in PickRay ray, double eyeEast, double eyeNorth, double eyeUp)
         => Math.Max(0, (eyeEast - ray.OriginEast) * ray.DirEast + (eyeNorth - ray.OriginNorth) * ray.DirNorth + (eyeUp - ray.OriginUp) * ray.DirUp);
 
     /// <summary>
-    /// <see cref="Pick"/> within <paramref name="range"/> metres, with the throw pick's fallback (the floor cell the ray meets, else the cell at
-    /// the range): the third-person view's pick, whose ray starts at the camera some metres behind the own mob.
+    /// The pick of a click, a throw and a point: <see cref="Pick"/>, and where the ray meets nothing the floor cell it goes down to, or the cell <see cref="ViewRange"/>
+    /// along it past <paramref name="lead"/> (how far before the eye the ray starts, <see cref="CameraLead"/>): a space turf over the starfield. BYOND's screen
+    /// always has a turf under the mouse, and tg's ranged items need one: an extinguisher sprays toward it and pushes its weightless user the other way.
     /// </summary>
-    public PickHit PickToRangeFrom(in PickRay ray, long exclude, double range) => PickToRange(ray, exclude, range);
-
-    private PickHit PickToRange(in PickRay ray, long exclude, double range)
+    public PickHit PickOrCell(in PickRay ray, long exclude, double lead = 0)
     {
-        var longRay = ray with { MaxMetres = range };
-        PickHit hit = Pick(longRay, exclude);
+        PickHit hit = Pick(ray, exclude);
         if (hit.IsHit || AiCameraTarget != null)
             return hit;
-        double t = range;
+        double t = lead + ViewRange;
         if (ray.DirUp < -1e-9)
         {
             double tf = -ray.OriginUp / ray.DirUp;
-            if (tf > 0 && tf < range)
+            if (tf > 0 && tf < t)
                 t = tf;
         }
         double e = ray.OriginEast + ray.DirEast * t, n = ray.OriginNorth + ray.DirNorth * t;

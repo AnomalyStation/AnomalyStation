@@ -12,7 +12,7 @@ public sealed partial class Bot
     /// <summary>Updates between two interactions of a fiddling bot (4 a second, under every action rate).</summary>
     public const int FiddlePeriodUpdates = 5;
 
-    /// <summary>How far, in tiles, a fiddling bot looks for something to touch (tg's reach is one tile; the server's view range is 7).</summary>
+    /// <summary>How far, in tiles, a fiddling bot looks for something to touch (tg's reach is one tile).</summary>
     public const int FiddleReachTiles = 2;
 
     /// <summary>Interactions in a cycle of <see cref="Fiddle"/>.</summary>

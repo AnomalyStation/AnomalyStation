@@ -275,7 +275,7 @@ public partial class GameScene
         if (camera == null || _session == null || _feed?.Replica == null)
             return;
         (_, _, int z) = _session.Prediction.RenderPosition();
-        PickHit hit = _picker.Pick(MakeRay(camera, z, WorldPicker.ViewRange), _feed.OwnEntity);
+        PickHit hit = _picker.Pick(MakeRay(camera, z), _feed.OwnEntity);
         if (!hit.IsHit || !_feed.Replica.TryGet(hit.Id, out ReplicaEntity entity) || entity.TypePath == null)
         {
             _lookStatus = hit.IsHit ? "that is no thing of the world (a wall, a floor)" : "nothing under the crosshair";
@@ -346,7 +346,7 @@ public partial class GameScene
         if (camera == null || _session == null || _map == null)
             return;
         (_, _, int z) = _session.Prediction.RenderPosition();
-        PickHit hit = _picker.Pick(MakeRay(camera, z, WorldPicker.ViewRange), _feed.OwnEntity);
+        PickHit hit = _picker.Pick(MakeRay(camera, z), _feed.OwnEntity);
         ModelEntry model = hit.IsHit ? _map.ModelOf(hit.Id) : null;
         if (model == null)
         {

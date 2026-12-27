@@ -44,6 +44,8 @@
     <ProjectReference Include="..\Locale\Anomaly.Core.Locale.csproj" />
     <!-- M2: the motion core (the locomotion bridge in Infrastructure/Locomotion steps capsules with it). -->
     <ProjectReference Include="..\Motion\Anomaly.Core.Motion.csproj" />
+    <!-- The shapes of things, the same code and table as the client's (docs/ai/specs/real-3d.md, section 5.1). -->
+    <ProjectReference Include="..\..\Shapes\Anomaly.Shapes.csproj" />
     <!-- The admin Lua editor's Luau binding and its native libraries. -->
     <ProjectReference Include="..\Luau\Anomaly.Core.Luau.csproj" />
   </ItemGroup>

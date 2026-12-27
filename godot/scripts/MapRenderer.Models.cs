@@ -6,6 +6,7 @@ using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.Motion;
+using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client;
@@ -20,11 +21,11 @@ public partial class MapRenderer
     private readonly HashSet<StaticRecord> _sunTurning = new();
     private const float SolarPanelLift = 0.12f; // metres
 
-    // A panel's or tracker's head aims at tg's azimuth and the tilt for it (SunHeadMotion.TiltFor); one first seen shows its aim at once.
+    // A panel's or tracker's head aims at tg's azimuth and the tilt for it (AtomShapes.SunTilt); one first seen shows its aim at once.
     private SunHeadMotion AimSunHead(StaticRecord record, ModelEntry model, float azimuth)
     {
         long id = record.Entity.Id;
-        float tilt = SunHeadMotion.TiltFor(id, azimuth, model.Azimuth == "solar_panel_");
+        float tilt = AtomShapes.SunTilt(id, azimuth, model.Azimuth == "solar_panel_");
         if (_sunMotions.TryGetValue(id, out SunHeadMotion motion))
             motion.Aim(azimuth, tilt);
         else

@@ -1,6 +1,7 @@
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
+using Anomaly.Shapes;
 
 namespace Anomaly.Client.Shared;
 
@@ -114,6 +115,9 @@ public sealed class PickShape
     /// <summary>The box, for <see cref="PickShapeKind.Box"/>.</summary>
     public double MinEast, MinNorth, MinUp, MaxEast, MaxNorth, MaxUp;
 
+    /// <summary>The solid parts of a thing drawn by a 3D model, in its level's frame: the ray must meet one of them, and the box is only their bounds.</summary>
+    public IReadOnlyList<ShapePart> Parts;
+
     /// <summary>
     /// Drawn over its cell's other things (an item on a rack's shelf, tg's item layer over the rack's): a hit on it wins against a nearer hit on a picture or
     /// a model of its own tile that is not so (never a piece: a door, a window), as BYOND gives a click to the top layer's opaque pixel.
@@ -181,6 +185,20 @@ public sealed class PickShape
     public static PickShape FlatPicture(long id, PickSurface surface, int tileX, int tileY, int z, double east, double north, double up, SpriteRect rect, Raster image, int originX, int originY, double yaw = 0, double depth = 0)
         => new() { EntityId = id, Surface = surface, Kind = PickShapeKind.Flat, FlatYaw = yaw, SpriteDepth = depth, TileX = tileX, TileY = tileY, TileZ = z, East = east, North = north, Up = up, Rect = rect, Image = image, OriginX = originX, OriginY = originY };
 
+    /// <summary>A thing drawn by a 3D model: a ray between a chair's legs passes.</summary>
+    public static PickShape PartsOf(long id, PickSurface surface, int tileX, int tileY, int z, IReadOnlyList<ShapePart> parts, double wallHeight)
+    {
+        var (min, max) = (new System.Numerics.Vector3(float.MaxValue), new System.Numerics.Vector3(float.MinValue));
+        foreach (ShapePart part in parts)
+        {
+            (System.Numerics.Vector3 low, System.Numerics.Vector3 high) = part.Bounds();
+            (min, max) = (System.Numerics.Vector3.Min(min, low), System.Numerics.Vector3.Max(max, high));
+        }
+        PickShape shape = BoxOf(id, surface, tileX, tileY, z, min.X, -max.Z, min.Y, max.X, -min.Z, max.Y, wallHeight);
+        shape.Parts = parts;
+        return shape;
+    }
+
     /// <summary>A box.</summary>
     public static PickShape BoxOf(long id, PickSurface surface, int tileX, int tileY, int z, double minEast, double minNorth, double minUp, double maxEast, double maxNorth, double maxUp, double wallHeight)
         => new() { EntityId = id, Surface = surface, Kind = PickShapeKind.Box, TileX = tileX, TileY = tileY, TileZ = z, MinEast = minEast, MinNorth = minNorth, MinUp = minUp, MaxEast = maxEast, MaxNorth = maxNorth, MaxUp = maxUp, WallHeight = wallHeight };
@@ -201,7 +219,7 @@ public sealed class PickShape
     {
         if (Kind != PickShapeKind.Standing && Kind != PickShapeKind.Flat)
         {
-            bool box = HitBox(ray, maxT, out t, out east, out north, out up, out iconX, out iconY);
+            bool box = Parts != null ? HitParts(ray, maxT, out t, out east, out north, out up, out iconX, out iconY) : HitBox(ray, maxT, out t, out east, out north, out up, out iconX, out iconY);
             (pictureX, pictureY) = (iconX, iconY);
             return box;
         }
@@ -510,25 +528,13 @@ public sealed class PickShape
     private static bool Opaque(Raster test, int row, int col)
         => col >= 0 && col < test.Width && test.Pixels[(row * test.Width + col) * 4 + 3] >= BillboardMath.PickAlpha;
 
-    /// <summary>
-    /// Where a ray whose eye is inside this box leaves it within <paramref name="maxT"/> (a seat's model around the eye of its rider); false for any
-    /// other shape or an eye outside the box. <see cref="TryHit(in PickRay, double, out double, out double, out double, out double, out byte, out byte)"/> never hits from inside.
-    /// </summary>
-    public bool TryExit(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY)
-    {
-        if (Kind == PickShapeKind.Box)
-            return HitBox(ray, maxT, out t, out east, out north, out up, out iconX, out iconY, fromInside: true);
-        (t, east, north, up, iconX, iconY) = (0, 0, 0, 0, 0, 0);
-        return false;
-    }
-
-    private bool HitBox(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY, bool fromInside = false)
+    private bool HitBox(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY)
     {
         t = 0;
         east = north = up = 0;
         iconX = iconY = 0;
         double tMin = 0, tMax = double.MaxValue;
-        int axis = -1, exitAxis = -1;
+        int axis = -1;
         for (int a = 0; a < 3; a++)
         {
             double o = a == 0 ? ray.OriginEast : a == 1 ? ray.OriginNorth : ray.OriginUp;
@@ -549,27 +555,41 @@ public sealed class PickShape
                 tMin = t1;
                 axis = a;
             }
-            if (t2 < tMax)
-            {
-                tMax = t2;
-                exitAxis = a;
-            }
+            tMax = Math.Min(tMax, t2);
             if (tMin > tMax)
                 return false;
         }
-        bool inside = axis < 0 || tMin <= 1e-6;
-        if (inside != fromInside)
-            return false;
-        if (fromInside)
-            (t, axis) = (tMax, exitAxis);
-        else
-            t = tMin;
-        if (axis < 0 || t > maxT)
+        t = tMin;
+        if (axis < 0 || tMin <= 1e-6 || t > maxT) // (an eye inside the box looks out of it freely)
             return false;
         east = ray.OriginEast + ray.DirEast * t;
         north = ray.OriginNorth + ray.DirNorth * t;
         up = ray.OriginUp + ray.DirUp * t;
-        // tg's pixel of the face hit: a top or bottom face is the tile-relative point (east is x, north is y); a side face is the position along it and the height.
+        FacePixel(axis, east, north, up, out iconX, out iconY);
+        return true;
+    }
+
+    // Where the ray first enters one of the parts (System.Numerics: x east, y up, z south).
+    private bool HitParts(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY)
+    {
+        var from = new System.Numerics.Vector3((float)ray.OriginEast, (float)ray.OriginUp, (float)-ray.OriginNorth);
+        var along = new System.Numerics.Vector3((float)ray.DirEast, (float)ray.DirUp, (float)-ray.DirNorth);
+        float nearest = (float)maxT;
+        System.Numerics.Vector3 face = default;
+        foreach (ShapePart part in Parts)
+            if (part.Hit(from, along, nearest, out float at, out System.Numerics.Vector3 normal))
+                (nearest, face) = (at, normal);
+        t = nearest;
+        (east, north, up) = (ray.OriginEast + ray.DirEast * t, ray.OriginNorth + ray.DirNorth * t, ray.OriginUp + ray.DirUp * t);
+        System.Numerics.Vector3 size = System.Numerics.Vector3.Abs(face);
+        FacePixel(size.Y >= size.X && size.Y >= size.Z ? 2 : size.Z >= size.X ? 1 : 0, east, north, up, out iconX, out iconY);
+        return face != default;
+    }
+
+    // tg's pixel of the face hit (0: it looks east or west, 1: north or south, 2: up or down): a top or bottom face is the tile-relative point (east is x,
+    // north is y); a side face is the position along it and the height.
+    private void FacePixel(int axis, double east, double north, double up, out byte iconX, out byte iconY)
+    {
         byte height = (byte)Math.Clamp((int)Math.Ceiling(up / WallHeight * 32.0), 1, 32);
         if (axis == 2)
         {
@@ -586,6 +606,5 @@ public sealed class PickShape
             iconX = PickGrid.PixelIn(north, TileY);
             iconY = height;
         }
-        return true;
     }
 }

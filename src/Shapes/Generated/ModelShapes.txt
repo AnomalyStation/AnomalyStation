@@ -1,0 +1,1792 @@
+# The solid boxes of every model part, in 1/128 m: made by tools/Anomaly.Tools.Shapes, read by src/Shapes/ShapeTable.cs. Do not edit.
+abductor_bed	model	1	0 0 0 -127 0 -61 127 71 61
+access_button_cycle_green	model	1	0 0 0 -16 -10 0 16 10 8
+access_button_off	model	1	0 0 0 -16 -10 0 16 10 8
+access_button_standby	model	1	0 0 0 -16 -10 0 16 10 8
+ai_core	model	1	0 0 0 -128 0 -128 128 256 128
+ai_core_build_0	model	1	0 0 0 -128 0 -128 128 256 128
+ai_core_build_1	model	1	0 0 0 -128 0 -128 128 256 128
+ai_core_build_2	model	1	0 0 0 -128 0 -128 128 256 128
+ai_core_build_3	model	1	0 0 0 -128 0 -128 128 256 128
+ai_core_build_3b	model	1	0 0 0 -128 0 -128 128 256 128
+ai_core_build_4	model	1	0 0 0 -128 0 -128 128 256 128
+ai_core_law_rack	model	1	0 0 0 -73 2 -45 73 249 45
+air_alarm_circuit_unwired	model	1	0 0 0 -69 32 24 69 48 72 -64 -48 0 64 48 24
+air_alarm_frame	model	1	0 0 0 -69 32 24 69 48 72 -64 -48 0 64 48 24
+air_alarm_hazard	model	1	0 0 0 -69 -48 0 69 48 24
+air_alarm_normal	model	1	0 0 0 -69 -48 0 69 48 24
+air_alarm_panel_open	model	1	0 0 0 -81 -72 16 -56 -24 24 -56 -48 8 56 -16 24 56 -78 16 72 48 24 -56 -48 0 64 54 8 -72 32 24 72 48 72 -72 24 8 72 54 32
+air_alarm_remote_hazard	model	1	0 0 0 -69 -48 0 69 54 24
+air_alarm_remote_normal	model	1	0 0 0 -69 -48 0 69 54 24
+air_alarm_remote_unpowered	model	1	0 0 0 -69 -48 0 69 54 24
+air_alarm_remote_warning	model	1	0 0 0 -69 -48 0 69 54 24
+air_alarm_unpowered	model	1	0 0 0 -69 -48 0 69 48 24
+air_alarm_warning	model	1	0 0 0 -69 -48 0 69 48 24
+airlock_controller_off	model	1	0 0 0 -22 -18 0 22 18 13
+airlock_controller_process_0	model	1	0 0 0 -22 -18 0 22 18 13
+airlock_controller_standby	model	1	0 0 0 -22 -18 0 22 18 13
+airlock_pressure_controller_off	model	1	0 0 0 -22 -22 0 22 22 13
+airlock_pressure_controller_process_0	model	1	0 0 0 -22 -22 0 22 22 13
+airlock_pressure_controller_standby	model	1	0 0 0 -22 -22 0 22 22 13
+airlock_sensor_alert_0	model	1	0 0 0 -20 -10 0 20 10 8
+airlock_sensor_cycle_0	model	1	0 0 0 -20 -10 0 20 10 8
+airlock_sensor_off	model	1	0 0 0 -20 -10 0 20 10 8
+airlock_sensor_standby	model	1	0 0 0 -20 -10 0 20 10 8
+altar_of_gods	model	1	0 0 0 -80 0 -64 -56 119 -40 -80 0 40 -56 119 64 -40 0 80 40 119 88 56 0 -64 80 119 -40 56 0 40 80 119 64 -96 96 -84 96 119 88
+announcement_system	Service_Hatch	1	33 49 55 -37 -38 0 38 0 6
+announcement_system	model	1	0 0 0 -16 2 -54 96 200 -48 -16 2 -48 96 8 56 -8 8 48 96 200 56 88 8 -48 96 200 48 -8 192 -48 88 200 48 -107 2 -32 -16 244 32
+anomaly_refinery	model	1	0 0 0 -24 80 -24 24 232 24 -32 168 -40 32 224 40 -100 0 -52 100 72 52
+apc_breaker_off	model	1	0 0 0 -68 -56 0 68 56 36
+apc_broken	model	1	0 0 0 -64 -104 24 16 56 32 -68 -56 0 68 56 36
+apc_broken_removed_cell	model	1	0 0 0 -68 -32 0 68 48 24
+apc_broken_removed_empty	model	1	0 0 0 -68 -32 0 68 48 16
+apc_channels_auto_off	model	1	0 0 0 -68 -56 0 68 56 36
+apc_channels_manual_on	model	1	0 0 0 -68 -56 0 68 56 36
+apc_channels_off	model	1	0 0 0 -68 -56 0 68 56 36
+apc_charged	model	1	0 0 0 -68 -56 0 68 56 36
+apc_charging	model	1	0 0 0 -68 -56 0 68 56 36
+apc_closed_base	model	1	0 0 0 -68 -56 0 68 56 36
+apc_cover_removed_cell	model	1	0 0 0 -68 -32 0 68 48 24
+apc_cover_removed_empty	model	1	0 0 0 -68 -32 0 68 48 16
+apc_hacked_flicker	model	1	0 0 0 -68 -56 0 68 56 36
+apc_maintenance	model	1	0 0 0 -56 -64 24 16 -56 48 -68 80 40 68 128 48 -64 -56 0 64 48 32
+apc_not_charging	model	1	0 0 0 -68 -56 0 68 56 36
+apc_open_cell	model	1	0 0 0 -56 -64 24 16 -56 48 -68 80 40 68 128 48 -68 -32 0 -48 72 32 -64 -56 0 64 48 32
+apc_open_empty	model	1	0 0 0 -56 -64 24 16 -56 48 -68 80 40 68 128 48 -64 -56 0 64 48 32
+apc_unlocked	model	1	0 0 0 -68 -56 0 68 56 36
+apc_wiring_open	model	1	0 0 0 -68 -56 0 68 56 40
+apiary	model	1	0 0 0 -64 0 -56 64 160 64 -73 136 -59 73 168 64
+aquarium	model	1	0 0 0 -117 0 -69 117 64 69 -117 64 -56 104 176 56
+arcade	model	1	0 0 0 -74 0 -64 74 225 56
+atmos_multideck_adapter	fitting	1	0 0 0 -128 12 -128 128 13 128
+atmos_multideck_adapter	fitting_1_1	1	0 0 0 -208 12 -128 48 13 128
+atmos_multideck_adapter	fitting_1_2	1	0 0 0 -48 12 -128 208 13 128
+atmos_multideck_adapter	fitting_1_4	1	0 0 0 -128 12 -48 128 13 208
+atmos_multideck_adapter	fitting_1_8	1	0 0 0 -128 12 -208 128 13 48
+atmos_multideck_adapter	fitting_2_1	1	0 0 0 -168 12 -128 88 13 128
+atmos_multideck_adapter	fitting_2_2	1	0 0 0 -88 12 -128 168 13 128
+atmos_multideck_adapter	fitting_2_4	1	0 0 0 -128 12 -88 128 13 168
+atmos_multideck_adapter	fitting_2_8	1	0 0 0 -128 12 -168 128 13 88
+atmos_multideck_adapter	fitting_3_1	1	0 0 0 -128 12 -128 128 13 128
+atmos_multideck_adapter	fitting_3_4	1	0 0 0 -128 12 -128 128 13 128
+atmos_multideck_adapter	fitting_3_8	1	0 0 0 -128 12 -128 128 13 128
+atmos_multideck_adapter	fitting_4_1	1	0 0 0 -88 12 -128 168 13 128
+atmos_multideck_adapter	fitting_4_2	1	0 0 0 -168 12 -128 88 13 128
+atmos_multideck_adapter	fitting_4_4	1	0 0 0 -128 12 -168 128 13 88
+atmos_multideck_adapter	fitting_4_8	1	0 0 0 -128 12 -88 128 13 168
+atmos_multideck_adapter	fitting_5_1	1	0 0 0 -48 12 -128 208 13 128
+atmos_multideck_adapter	fitting_5_2	1	0 0 0 -208 12 -128 48 13 128
+atmos_multideck_adapter	fitting_5_4	1	0 0 0 -128 12 -208 128 13 48
+atmos_multideck_adapter	fitting_5_8	1	0 0 0 -128 12 -48 128 13 208
+atmos_multideck_adapter	hub_1_1	1	0 0 0 -112 16 -32 -48 40 32 -104 40 -24 -56 256 24
+atmos_multideck_adapter	hub_1_2	1	0 0 0 48 16 -32 112 40 32 56 40 -24 104 256 24
+atmos_multideck_adapter	hub_1_4	1	0 0 0 -32 16 48 32 40 112 -24 40 56 24 256 104
+atmos_multideck_adapter	hub_1_8	1	0 0 0 -32 16 -112 32 40 -48 -24 40 -104 24 256 -56
+atmos_multideck_adapter	hub_2_1	1	0 0 0 -72 16 -32 -8 40 32 -64 40 -24 -16 256 24
+atmos_multideck_adapter	hub_2_2	1	0 0 0 8 16 -32 72 40 32 16 40 -24 64 256 24
+atmos_multideck_adapter	hub_2_4	1	0 0 0 -32 16 8 32 40 72 -24 40 16 24 256 64
+atmos_multideck_adapter	hub_2_8	1	0 0 0 -32 16 -72 32 40 -8 -24 40 -64 24 256 -16
+atmos_multideck_adapter	hub_3_1	1	0 0 0 -32 16 -32 32 40 32 -24 40 -24 24 256 24
+atmos_multideck_adapter	hub_3_4	1	0 0 0 -32 16 -32 32 40 32 -24 40 -24 24 256 24
+atmos_multideck_adapter	hub_3_8	1	0 0 0 -32 16 -32 32 40 32 -24 40 -24 24 256 24
+atmos_multideck_adapter	hub_4_1	1	0 0 0 8 16 -32 72 40 32 16 40 -24 64 256 24
+atmos_multideck_adapter	hub_4_2	1	0 0 0 -72 16 -32 -8 40 32 -64 40 -24 -16 256 24
+atmos_multideck_adapter	hub_4_4	1	0 0 0 -32 16 -72 32 40 -8 -24 40 -64 24 256 -16
+atmos_multideck_adapter	hub_4_8	1	0 0 0 -32 16 8 32 40 72 -24 40 16 24 256 64
+atmos_multideck_adapter	hub_5_1	1	0 0 0 48 16 -32 112 40 32 56 40 -24 104 256 24
+atmos_multideck_adapter	hub_5_2	1	0 0 0 -112 16 -32 -48 40 32 -104 40 -24 -56 256 24
+atmos_multideck_adapter	hub_5_4	1	0 0 0 -32 16 -112 32 40 -48 -24 40 -104 24 256 -56
+atmos_multideck_adapter	hub_5_8	1	0 0 0 -32 16 48 32 40 112 -24 40 56 24 256 104
+atmos_multideck_adapter	model	1	0 0 0 -32 16 -32 32 40 32 -24 40 -24 24 256 24
+atmos_multideck_adapter	stub_1_1	1	0 0 0 -96 2 -128 -72 8 -28
+atmos_multideck_adapter	stub_1_2	1	0 0 0 64 2 -128 88 8 -28
+atmos_multideck_adapter	stub_1_4	1	0 0 0 64 2 -128 88 8 -28
+atmos_multideck_adapter	stub_1_8	1	0 0 0 -96 2 -128 -72 8 -28
+atmos_multideck_adapter	stub_2_1	1	0 0 0 -56 2 -128 -32 8 -28
+atmos_multideck_adapter	stub_2_2	1	0 0 0 24 2 -128 48 8 -28
+atmos_multideck_adapter	stub_2_4	1	0 0 0 24 2 -128 48 8 -28
+atmos_multideck_adapter	stub_2_8	1	0 0 0 -56 2 -128 -32 8 -28
+atmos_multideck_adapter	stub_3_1	1	0 0 0 -16 2 -128 8 8 -28
+atmos_multideck_adapter	stub_3_2	1	0 0 0 -16 2 -128 8 8 -28
+atmos_multideck_adapter	stub_3_4	1	0 0 0 -16 2 -128 8 8 -28
+atmos_multideck_adapter	stub_3_8	1	0 0 0 -16 2 -128 8 8 -28
+atmos_multideck_adapter	stub_4_1	1	0 0 0 24 2 -128 48 8 -28
+atmos_multideck_adapter	stub_4_2	1	0 0 0 -56 2 -128 -32 8 -28
+atmos_multideck_adapter	stub_4_4	1	0 0 0 -56 2 -128 -32 8 -28
+atmos_multideck_adapter	stub_4_8	1	0 0 0 24 2 -128 48 8 -28
+atmos_multideck_adapter	stub_5_1	1	0 0 0 64 2 -128 88 8 -28
+atmos_multideck_adapter	stub_5_2	1	0 0 0 -96 2 -128 -72 8 -28
+atmos_multideck_adapter	stub_5_4	1	0 0 0 -96 2 -128 -72 8 -28
+atmos_multideck_adapter	stub_5_8	1	0 0 0 64 2 -128 88 8 -28
+atmospheric_shield_generator	model	1	0 0 0 -128 0 -15 128 18 15
+autolathe	Service_Hatch	1	-1 201 60 -40 -54 0 41 0 1
+autolathe	model	1	0 0 0 -108 32 -64 48 226 64 -108 5 -64 108 152 64
+bamboo_bench_left	model	1	0 0 0 -112 0 -40 -88 114 -24 -112 0 24 -88 72 40 88 0 -40 112 114 -24 88 0 24 112 72 40 -128 48 -48 128 114 -24 -128 48 -40 128 96 48
+bamboo_bench_middle	model	1	0 0 0 -112 0 -40 -88 114 -24 -112 0 24 -88 72 40 -128 48 -48 128 114 -24 -128 48 -24 128 72 48
+bamboo_bench_right	model	1	0 0 0 -112 0 24 -88 72 40 -128 48 -24 128 72 48 88 0 -40 112 114 40 -128 0 -48 128 114 -24
+bamboo_stool	model	1	0 0 0 -40 0 -40 -24 72 -24 -40 0 24 -24 72 40 24 0 -40 40 72 -24 24 0 24 40 72 40 -43 56 -47 43 72 47
+bar_sign_alohasnackbar	model	1	0 0 0 -124 -50 0 124 62 12
+bar_sign_bargonia	model	1	0 0 0 -124 -50 0 124 58 12
+bar_sign_chalkboard_menu	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_cold-ones	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_combocafe	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_cult-cove	model	1	0 0 0 -128 -38 0 112 70 12
+bar_sign_doctors-orders	model	1	0 0 0 -120 -54 0 120 66 12
+bar_sign_emergencyrumparty	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_empbarsign	model	1	0 0 0 -120 -46 0 120 58 12
+bar_sign_empty	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_goose	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_honkednloaded	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_le_cafe_silencieux	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_little_treats	model	1	0 0 0 -124 -54 0 124 70 12
+bar_sign_maidcafe	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_maltesefalcon	model	1	0 0 0 -120 -50 0 124 66 12
+bar_sign_maltroach	model	1	0 0 0 -128 -58 0 128 70 12
+bar_sign_moths-moths-moths	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_neon-flamingo	model	1	0 0 0 -124 -58 0 128 64 12
+bar_sign_officerbeersky	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_oldcockinn	model	1	0 0 0 -124 -50 0 120 66 12
+bar_sign_orangejuice	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_pun-puns-pub	model	1	0 0 0 -124 -54 0 124 66 12
+bar_sign_robustacafe	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_rock-bottom	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_scotchservinwill	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_slipperyshots	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_slowdive	model	1	0 0 0 -128 -38 0 112 70 12
+bar_sign_syndibarsign	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_the-assembly-line	model	1	0 0 0 -128 -50 0 128 58 12
+bar_sign_the-red-mons	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_the-wizard	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_the_lightbulb	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_theadminbus	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thealenath	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thebark	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thecavern	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_thecoderbus	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thedrunkcarp	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thegreytide	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_theharmbaton	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thenest	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thenet	model	1	0 0 0 -124 -50 0 120 58 12
+bar_sign_theouterspess	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_therune	model	1	0 0 0 -120 -50 0 120 64 12
+bar_sign_theshaken	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_thesingulo	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_thesmallrounyinn	model	1	0 0 0 -120 -50 0 120 50 12
+bar_sign_thewretchedhive	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_vladssaladbar	model	1	0 0 0 -120 -50 0 120 58 12
+bar_sign_wrong-turn	model	1	0 0 0 -112 -54 0 124 66 12
+barbeque_grill	Hinged lid shell and handle	1	0 129 -56 -88 -3 -24 88 111 -16 -88 -3 -16 88 39 -8 -80 -3 0 80 -2 1
+barbeque_grill	model	1	0 0 0 -88 0 -56 88 128 56 -120 80 -56 120 128 56
+basketball_hoop	model	1	0 0 0 -32 0 -84 32 16 -24 -8 16 -64 8 216 -48 -24 176 -8 24 200 0 -75 152 -56 75 249 -40 -32 152 0 -16 200 56 16 152 0 32 200 56
+bci_implanter	model	1	0 0 0 -96 0 -48 80 24 48 -80 0 -81 48 24 81 -80 0 -48 80 208 16 -64 24 -64 32 214 48
+beer_keg	model	1	0 0 0 -71 0 -71 71 150 71
+bench_corner	model	1	0 0 0 -56 48 56 63 80 128 -104 0 -56 -88 80 48 32 0 -56 63 127 128 -128 48 -63 63 127 56
+bench_left	model	1	0 0 0 -104 0 -56 -88 80 -32 -104 0 24 -88 80 48 88 0 -56 104 80 -32 88 0 24 104 80 48 -128 48 -56 128 80 52 -128 48 -63 128 127 -40
+bench_middle	model	1	0 0 0 -104 0 -56 -88 80 -32 -104 0 24 -88 80 48 88 0 -56 104 80 -32 88 0 24 104 80 48 -128 48 -56 128 80 52 -128 48 -63 128 127 -40
+bench_press	model	1	0 0 0 -104 120 -81 -80 184 -24 80 120 -81 104 184 -24 -40 64 -80 40 96 84 -64 0 48 64 72 64 -105 0 -64 105 160 -48
+bench_right	model	1	0 0 0 -104 0 -56 -88 80 -32 -104 0 24 -88 80 48 88 0 -56 104 80 -32 88 0 24 104 80 48 -128 48 -56 128 80 52 -128 48 -63 128 127 -40
+bench_solo	model	1	0 0 0 -104 0 -56 -88 80 -32 -104 0 24 -88 80 48 88 0 -56 104 80 -32 88 0 24 104 80 48 -128 48 -56 128 80 52 -128 48 -63 128 127 -40
+big_manipulator	model	1	0 0 0 -16 80 -8 16 107 168 -16 56 168 16 107 204 -117 0 32 117 24 72 -32 48 -32 32 104 32 -88 0 -72 88 48 72 -48 0 -131 48 48 88
+bioelectricity_generator	model	1	0 0 0 -117 0 -69 117 64 69 -117 64 -56 104 176 56
+biogenerator	Service_Hatch	1	0 59 55 -85 -27 0 63 0 8
+biogenerator	model	1	0 0 0 -105 3 -62 105 32 62 -105 32 -56 105 199 -48 -105 32 -48 -104 199 56 -104 32 48 105 199 56 104 32 -48 105 199 48 -104 192 -48 104 199 48
+bitrunning_supplies_order_console	model	1	0 0 0 -98 0 -42 98 213 42
+blackbox_recorder	model	1	0 0 0 -105 2 -56 105 216 56
+bonfire	Grill	1	0 0 0 -92 0 -92 -80 138 -80 -92 0 80 -80 138 92 80 0 -92 92 138 -80 80 0 80 92 138 92 -92 128 -92 92 138 92
+bonfire	Stake	1	0 0 0 -9 0 -9 9 248 9
+bonfire	model	2	0 0 0 -16 0 48 16 48 99 -96 0 -64 96 48 -32 -48 0 -95 48 64 -48 -64 48 -64 64 96 48 32 0 -32 98 64 32 -98 0 0 80 64 80
+bookbinder	Service_Hatch	1	41 92 54 -36 -71 -1 36 1 4
+bookbinder	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_0	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_1	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_2	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_3	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_4	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_5	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_6	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_7	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookbinder_bind_8	model	1	0 0 0 -88 5 -56 88 144 -48 -88 5 -48 88 8 56 -88 8 -48 -80 144 56 -80 8 48 88 144 56 80 8 -48 88 144 48 -98 96 -62 98 173 62
+bookcase	model	1	0 0 0 -109 0 -32 109 231 24
+booze_dispenser	model	1	0 0 0 -84 0 -24 84 24 54 -80 24 -24 80 149 8 -84 0 -45 84 112 24
+bot_pad	model	1	0 0 0 -95 0 -95 95 18 95
+boulder_refinery	Machine_Housing	1	0 0 0 80 40 -56 100 126 56 -100 40 -71 100 126 -56 -96 40 56 100 126 71 -100 40 -64 -80 126 71 -80 72 -64 100 126 64
+boulder_refinery	Stacker_Control_stacker	1	0 0 0 -94 50 70 94 109 73
+boulder_refinery	Stacker_Control_stacker-off	1	0 0 0 -94 50 70 94 109 73
+boulder_refinery	model	1	0 0 0 -84 0 -57 84 52 57
+boulder_retrieval_matrix	model	1	0 0 0 -96 72 -84 96 128 -56 -112 5 -84 112 64 96
+boulder_smelter	model	1	0 0 0 -88 0 -80 88 231 80
+box_cardboard	body	1	0 0 0 -59 0 -50 59 97 -40 -59 0 -40 59 8 50 -59 8 -40 -56 97 50 -56 8 40 59 97 50 56 8 -40 59 97 40
+box_cardboard	doorFront	1	0 97 50 -59 -1 -50 59 2 0
+box_cardboard	doorFront2	1	0 97 -50 -59 -1 0 59 2 50
+box_cardboard	doorFront3	1	-59 97 0 0 -3 -50 59 -1 50
+box_cardboard	doorFront4	1	59 97 0 -59 -3 -50 0 -1 50
+box_metal	body	1	0 0 0 -90 0 -76 90 147 -64 -90 0 -64 90 8 76 -90 8 -64 -80 147 76 -80 8 64 90 147 76 80 8 -64 90 147 64
+box_metal	doorFront	1	0 147 75 -90 -1 -75 90 3 1
+box_metal	doorFront2	1	0 147 -75 -90 -1 -1 90 3 75
+brass_chair	model	1	0 0 0 -56 56 -48 56 72 48 -8 0 24 8 24 50 -58 72 -40 -40 104 40 40 72 -40 58 104 40 -56 72 -48 56 161 -24 -48 0 -48 48 24 24
+breach_shield_generator	model	1	0 0 0 -64 0 -48 64 24 48 -32 32 -32 32 231 32 -48 0 -64 48 32 64
+broadcast_law_rack	model	1	0 0 0 -82 0 -41 82 187 41
+bsa_bore	model	1	0 0 0 -112 0 -96 112 163 96
+bsa_cannon	model	4	0 0 0 -1123 0 -192 -1056 96 192 -512 0 -192 -416 96 192 640 32 -64 1632 256 64 -416 64 -96 0 128 0 1568 32 -96 1666 256 -32 -416 0 96 -320 64 344 352 0 -228 416 96 256 1024 0 -192 1088 160 192 1280 0 -192 1344 160 192 960 32 -160 1088 96 160 1216 32 -160 1344 96 160 -256 0 160 128 32 344 1504 0 -192 1600 160 192 512 0 -228 608 96 256 736 0 -192 832 160 192 -128 32 -192 832 96 192 0 0 -228 128 96 256 480 96 -128 1664 256 128 -32 32 -128 640 256 128 -1123 32 -128 -416 256 160
+bsa_control_console	model	1	0 0 0 -109 0 -53 109 48 -24 -88 128 -53 88 240 -24 -109 48 -53 -72 240 -24 72 48 -53 109 240 -24 -104 104 -24 104 144 70
+bsa_fusor	model	1	0 0 0 -98 0 -120 98 131 120
+bsa_generator	model	1	0 0 0 -72 32 -112 72 112 112 -111 0 -122 111 72 122
+byteforge	Service_Hatch	1	0 38 96 -26 -28 -1 26 0 0
+byteforge	model	1	0 0 0 -104 72 -72 -56 145 -32 56 48 -72 104 145 -32 -104 0 -95 104 80 95
+byteforge	on_particles_angry_frame_0	1	0 0 0 24 101 8 32 136 23 -32 104 -16 -16 136 -8 -8 104 -27 8 128 -24 -42 128 -16 -32 152 0 -16 128 0 0 158 8
+byteforge	on_particles_frame_0	1	0 0 0 24 101 8 32 136 23 -32 104 -16 -16 136 -8 -8 104 -27 8 128 -24 -42 128 -16 -32 152 0 -16 128 0 0 158 8
+c4_planted	model	1	0 0 0 -26 -32 0 26 32 16
+cabinet_wood	body	1	0 0 0 -77 0 -42 77 256 42
+cabinet_wood	doorFront	1	-77 0 44 0 25 -3 77 203 2
+cabinet_wood	doorFront2	1	77 0 44 -77 25 -3 0 203 2
+cable_hub_multiz	cable_l1	1	0 0 0 -128 1 -128 128 2 128
+cable_hub_multiz	cable_l2	1	0 0 0 -128 1 -128 128 2 128
+cable_hub_multiz	cable_l4	1	0 0 0 -128 1 -128 128 2 128
+cable_hub_multiz	fitting	1	0 0 0 -128 2 -128 128 3 128
+cable_hub_multiz	model	1	0 0 0 -48 0 -48 48 16 48 -24 32 -24 24 256 24
+canister_default	model	1	0 0 0 -56 136 -16 56 218 16 -32 144 -40 32 218 40 -56 0 -56 56 144 56
+canister_double_stripe	model	1	0 0 0 -56 136 -16 56 218 16 -32 144 -40 32 218 40 -56 0 -56 56 144 56
+canister_hazard	model	1	0 0 0 -56 136 -16 56 218 16 -32 144 -40 32 218 40 -56 0 -56 56 144 56
+canister_stripe	model	1	0 0 0 -56 136 -16 56 218 16 -32 144 -40 32 218 40 -56 0 -56 56 144 56
+captains_spare_safe	model	1	0 0 0 -56 0 -41 56 93 41
+carp_chair	model	1	0 0 0 -56 0 24 56 72 40 -56 0 -48 56 161 -24 -58 56 -48 56 104 47
+cell_charger_bscell	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_empty	model	1	0 0 0 -46 0 -24 46 16 24 -46 16 -24 -24 63 16
+cell_charger_hcell	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_hpcell	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_icell	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_level_0	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_level_1	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_level_2	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_level_3	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_level_4	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_off	model	1	0 0 0 -46 0 -24 46 48 24
+cell_charger_scell	model	1	0 0 0 -46 0 -24 46 48 24
+chair_bar	model	1	0 0 0 -8 8 -8 8 88 8 -24 0 -24 24 8 24 -28 72 -26 28 88 26
+chair_comfy	model	1	0 0 0 -48 0 -47 48 153 -24 -52 0 -40 48 104 41
+chair_office_dark	model	1	0 0 0 -40 0 -8 40 16 8 -8 16 -8 8 72 8 -8 0 -39 8 16 38 -40 56 -24 40 72 38 -40 56 -39 40 151 -24
+chair_office_white	model	1	0 0 0 -40 0 -8 40 16 8 -8 16 -8 8 72 8 -8 0 -39 8 16 38 -40 56 -24 40 72 38 -40 56 -39 40 151 -24
+chair_stool	model	1	0 0 0 -40 0 -37 -24 80 -24 -40 0 24 -24 72 37 24 0 -37 40 80 -24 24 0 24 40 72 37 -42 48 -32 42 72 37
+chair_wooden	model	1	0 0 0 -40 0 -35 -32 144 -24 -40 0 24 -32 72 35 32 0 -35 40 144 -24 32 0 24 40 72 35 -32 48 -35 32 155 -24 -41 48 -32 41 72 35
+chair_wooden_wings	model	1	0 0 0 -40 0 -35 -32 144 -24 -40 0 24 -32 72 35 32 0 -35 40 144 -24 32 0 24 40 72 35 -48 48 -32 48 72 35 -58 48 -35 58 155 -24
+chem_dispenser	Chemical_Service_Hatch	1	-51 46 52 -21 -36 -1 22 1 0
+chem_dispenser	model	1	0 0 0 -83 0 -47 -72 216 52 -72 0 -47 83 64 52 -72 64 -47 -16 216 -8 -72 192 -32 -32 228 52 -32 64 -47 83 216 52
+chem_heater	model	1	0 0 0 -56 0 -50 56 184 54
+chem_master	Rear_Service_Panel	1	-35 145 -50 -33 -66 -2 33 0 0
+chem_master	model	1	0 0 0 -88 0 -53 84 64 -32 -72 0 24 -48 64 40 -88 64 -53 16 160 32 -88 48 -32 84 72 57 -80 144 -53 80 198 24 48 0 -32 80 72 40
+chem_separator	Receiving_Beaker	1	0 0 0 8 8 -15 38 50 15
+chem_separator	model	1	0 0 0 -52 0 -23 52 16 22 -48 56 -8 32 88 8 -40 16 -16 0 100 16
+chem_separator	separator_b_80	1	0 0 0 11 10 -12 35 43 12
+chemical_foam	model	1	0 0 0 -86 0 -45 86 48 52 -80 40 -40 8 205 40 -80 40 -32 86 192 32
+chemical_fuel_high	model	1	0 0 0 -86 0 -45 86 48 52 -80 40 -40 8 205 40 -80 40 -32 86 192 32
+chemical_fuel_stationary	model	1	0 0 0 -86 0 -45 88 48 52 -80 40 -40 88 205 40
+chemical_synthesizer	model	1	0 0 0 -81 0 -67 81 32 67 -56 32 -48 32 172 32 -56 64 -48 56 172 48
+chemical_tank_stationary	model	1	0 0 0 -86 0 -45 88 48 52 -80 40 -40 88 205 40
+chemical_water_high	model	1	0 0 0 -86 0 -45 86 48 52 -80 40 -40 8 205 40 -80 40 -32 86 192 32
+chemical_water_stationary	model	1	0 0 0 -72 0 -38 72 175 40
+circuit_bot	model	1	0 0 0 -67 0 -38 67 76 38
+circuit_dispenser	model	1	0 0 0 -40 0 -38 40 94 38 -76 0 -16 76 72 16
+circuit_imprinter	Service_Hatch	1	81 101 67 -19 -50 -1 15 1 0
+circuit_imprinter	model	1	0 0 0 -104 5 -67 100 187 67
+circuit_money_bot	model	1	0 0 0 -69 0 -53 69 134 51
+circuit_server	model	1	0 0 0 -45 0 -40 45 184 38
+circuit_wall_box	model	1	0 0 0 -47 0 0 47 93 19
+civilian_bounty_pad	model	1	0 0 0 -121 32 -16 -96 56 16 -8 32 -112 8 84 -88 96 32 -16 121 56 16 -120 0 -116 120 32 116
+civilian_laptop	model	1	0 0 0 -36 0 -32 36 48 -24 -36 0 -16 36 8 25
+cloning_pod_exhibit	model	1	0 0 0 -56 64 -32 56 232 32 -80 0 -80 80 24 80 -64 24 -64 64 64 64 -40 64 -56 40 236 56
+codex_gigas	model	1	0 0 0 -43 0 -59 43 16 64
+coffeemaker	model	1	0 0 0 -64 0 -31 64 57 31
+coffeemaker_impressa	model	1	0 0 0 8 88 -32 48 112 8 -52 0 -39 52 88 37
+component_printer	Service_Hatch	1	0 77 52 -71 -48 0 71 0 5
+component_printer	Status_Lights_Frame_0	1	0 0 0 -68 98 56 68 113 57
+component_printer	model	1	0 0 0 -107 32 -64 -72 200 64 -72 136 -40 72 228 48 72 32 -64 107 200 64 -80 32 -64 80 228 -40 -107 3 -67 107 96 67
+computer	body	1	0 0 0 -85 0 8 85 112 72 -85 0 -57 85 185 8
+computer_frame	model	1	0 0 0 -85 0 8 85 112 72 -85 0 -57 85 185 8
+computer_ratvar	body	1	0 0 0 -92 0 -56 92 104 54 -88 48 -56 88 185 8
+condi_master	Rear_Service_Panel	1	-35 145 -50 -33 -66 -2 33 0 0
+condi_master	model	1	0 0 0 -88 0 -53 84 64 -32 -72 0 24 -48 64 40 -88 64 -53 16 160 32 -88 48 -32 84 72 57 -80 144 -53 80 198 24 48 0 -32 80 72 40
+containment_field_generator	Terminal	1	0 0 0 -40 186 -40 40 222 40
+containment_field_generator	model	1	0 0 0 -59 0 -59 59 32 59 -32 32 -32 32 190 32
+conveyor_flipped_forward	corner	1	0 0 0 -128 0 -120 120 24 128
+conveyor_flipped_forward	model	1	0 0 0 -120 0 -128 120 16 128
+conveyor_flipped_reverse	corner	1	0 0 0 -128 0 -120 120 24 128
+conveyor_flipped_reverse	model	1	0 0 0 -120 0 -128 120 16 128
+conveyor_flipped_stopped	corner	1	0 0 0 -128 0 -120 120 24 128
+conveyor_flipped_stopped	model	1	0 0 0 -120 0 -128 120 16 128
+conveyor_forward	corner	1	0 0 0 -128 0 -120 120 24 128
+conveyor_forward	model	1	0 0 0 -120 0 -128 120 16 128
+conveyor_reverse	corner	1	0 0 0 -128 0 -120 120 24 128
+conveyor_reverse	model	1	0 0 0 -120 0 -128 120 16 128
+conveyor_stopped	corner	1	0 0 0 -128 0 -120 120 24 128
+conveyor_stopped	model	1	0 0 0 -120 0 -128 120 16 128
+conveyor_switch_fwd	Lever	1	0 131 15 -7 -1 -6 7 93 7
+conveyor_switch_fwd	model	1	0 0 0 -24 106 -14 24 142 16
+conveyor_switch_off	model	1	0 0 0 -24 106 -14 24 144 16 -8 120 8 8 224 22
+conveyor_switch_rev	Lever	1	0 131 15 -7 -1 -6 7 93 7
+conveyor_switch_rev	model	1	0 0 0 -24 106 -14 24 142 16
+cooking_oil_vat	model	1	0 0 0 -107 0 -72 107 125 72 -72 0 -93 72 125 114
+corp_sofa_corner	model	1	0 0 0 -112 0 64 -80 64 96 -128 40 -88 128 64 128 80 0 -88 128 121 128 -128 0 -128 128 121 -56
+corp_sofa_left	model	1	0 0 0 -128 40 -58 128 121 -32 -112 0 -40 -80 64 48 80 0 -40 112 64 48 -128 40 -40 128 80 58
+corp_sofa_middle	model	1	0 0 0 -112 0 -40 -80 64 -24 -112 0 24 -80 64 48 80 0 -40 112 64 -24 80 0 24 112 64 48 -128 40 -40 128 64 58 -128 40 -58 128 121 -32
+corp_sofa_right	model	1	0 0 0 -112 0 -40 -80 64 -24 -112 0 24 -80 64 48 80 0 -40 112 64 -24 80 0 24 112 64 48 -112 40 -40 128 64 58 -128 40 -58 128 121 -32
+crate_ancient_sarcophagus	body	1	0 0 0 -96 4 -47 96 72 -40 -96 16 -40 -88 72 47 -88 16 40 96 72 47 88 16 -40 96 72 40 -96 4 -40 96 16 47
+crate_ancient_sarcophagus	lid	1	0 72 -46 -96 0 -1 96 8 93
+crate_animal_crate	body	1	0 0 0 -64 4 -53 64 16 53 -64 16 -53 64 128 -48 -64 16 -48 -56 128 53 56 16 -48 64 134 53 -64 96 48 56 134 53 -40 128 -53 64 134 48
+crate_animal_crate	door	1	-60 20 52 0 0 0 120 80 5
+crate_cardboard_crate	body	1	0 0 0 -61 4 -50 61 93 -40 -61 4 -40 61 16 50 -61 16 -40 -56 93 50 -56 16 40 61 93 50 56 16 -40 61 93 40
+crate_cardboard_crate	flapBack	1	0 93 -50 -61 -1 0 61 7 50
+crate_cardboard_crate	flapEast	1	60 93 0 -60 -1 -50 1 7 50
+crate_cardboard_crate	flapFront	1	0 93 50 -61 -1 -50 61 7 0
+crate_cardboard_crate	flapWest	1	-60 93 0 -1 -1 -50 60 7 50
+crate_coffin	body	1	0 0 0 -116 4 -32 -104 55 32 -80 4 -45 80 55 -40 -80 4 40 80 55 45 104 4 -32 116 55 32 -104 4 -40 104 16 40
+crate_coffin	lid	1	0 54 -45 -116 0 0 116 8 90
+crate_freezer_crate	body	1	0 0 0 -64 4 -48 -56 73 50 56 24 -40 64 73 48 -56 16 40 64 73 50 -64 4 -50 64 73 -40 -56 4 -40 64 24 50
+crate_freezer_crate	lid	1	0 72 -50 -64 0 2 64 8 100
+crate_large_wooden_crate	body	1	0 0 0 56 16 -48 64 155 48 -56 0 -56 64 155 -48 -56 16 48 64 155 56 -56 0 -48 64 16 57 -56 136 -56 64 155 57 -64 0 -56 -48 155 57
+crate_laundry_cart	body	1	0 0 0 -64 0 -48 -56 88 52 -56 0 -40 64 24 52 56 24 -40 64 88 40 -64 0 -52 64 88 -40 -56 24 40 64 88 52
+crate_laundry_cart	lid	1	0 88 -51 -64 0 -1 64 7 103
+crate_mail_crate	body	1	0 0 0 -62 4 -47 62 86 -40 -62 4 -40 -56 86 47 -56 16 40 62 86 47 56 16 -40 62 86 40 -56 4 -40 62 16 47
+crate_mail_crate	lid	1	0 85 -46 -62 0 -1 62 8 93
+crate_metal_crate	body	1	0 0 0 -64 4 -48 -56 73 50 -56 4 -40 64 16 50 56 16 -40 64 73 48 -56 16 40 64 73 50 -64 4 -50 64 73 -40
+crate_metal_crate	lid	1	0 72 -50 -64 0 2 64 8 100
+crate_mining_cart	body	1	0 0 0 -56 0 -48 64 83 -40 -40 0 -40 56 24 48 -64 48 -24 -56 83 24 56 48 -24 64 83 24 -64 56 48 64 83 52 -56 0 -40 -40 56 48
+crate_mining_cart	lid	1	0 83 -51 -64 -1 -1 64 7 103
+crate_necropolis_chest	body	1	0 0 0 -56 4 -40 64 16 50 -56 16 40 64 88 50 56 16 -50 64 98 50 -64 4 -50 -56 98 50 -56 4 -50 64 88 -40
+crate_necropolis_chest	lid	1	0 83 -50 -64 -1 0 64 7 100
+crate_ribbed_crate	body	1	0 0 0 -64 4 -48 -56 80 50 -56 4 -40 64 16 50 -56 16 40 64 80 50 56 16 -40 64 80 40 -64 4 -50 64 80 -40
+crate_ribbed_crate	lid	1	0 80 -50 -64 0 2 64 8 100
+crate_trash_bin	body	1	0 0 0 -24 4 -32 24 16 32 -24 16 -32 24 106 -16 -24 16 16 24 106 32 16 4 -24 32 106 24 -32 4 -24 -16 106 24
+crate_trash_bin	lid	1	0 106 -33 -32 -1 1 32 6 25 -32 -1 41 32 7 65
+crate_trash_cart	body	1	0 0 0 -84 0 -67 84 32 67 -84 32 -67 -72 136 67 72 32 -56 84 144 64 0 128 -67 84 151 67 -72 32 -67 84 136 -56 -72 32 56 84 136 67
+crate_trash_cart	lidLeft	1	-42 134 -67 -42 -1 0 42 17 134
+crate_treasure_chest	body	1	0 0 0 -64 4 -48 -56 86 50 -56 4 -40 64 16 50 56 16 -50 64 86 48 -56 16 40 64 86 50 -64 4 -50 64 86 -40
+crate_treasure_chest	lid	1	0 85 -50 -64 0 0 64 13 100
+crate_wooden_crate	body	1	0 0 0 -64 4 -48 -56 73 50 -56 4 -40 64 16 50 56 16 -40 64 73 48 -56 16 40 64 73 50 -64 4 -50 64 73 -40
+crate_wooden_crate	lid	1	0 72 -50 -64 0 2 64 8 100
+crematorium	model	1	0 0 0 -80 5 -116 80 84 112
+crematorium_tray	model	1	0 0 0 -67 16 40 67 72 50 -64 16 -168 64 32 40
+cryo_cell	Cryo_Left_Glass	1	-61 41 0 13 -1 0 61 0 62 -1 -1 0 61 199 48 21 -1 0 61 203 62
+cryo_cell	Cryo_Right_Glass	1	61 41 0 -61 -1 0 -13 0 62 -61 -1 0 1 203 48 -61 -1 0 -21 203 62
+cryo_cell	model	1	0 0 0 -64 40 -40 64 240 8 -75 0 -48 75 48 48 -56 0 -75 56 48 75 -48 40 -64 48 248 56
+cyborg_recharge_station	model	1	0 0 0 -90 0 -75 90 32 88 -88 32 -72 88 236 40
+deep_fryer	Basket_0	1	0 0 0 32 152 72 56 166 108 -56 152 56 -32 166 108 40 144 40 56 166 72 -84 107 -51 84 144 64
+deep_fryer	model	1	0 0 0 -100 0 -71 100 147 -48 -100 0 -56 100 136 72
+defib_mount_penlite	leftClamp	1	0 0 0 -34 -32 4 -24 -16 29 -34 16 4 -24 32 29
+defib_mount_penlite	model	1	0 0 0 -44 -32 0 44 32 10
+defib_mount_penlite	rightClamp	1	0 0 0 24 -32 4 34 -16 29 24 16 4 34 32 29
+defib_mount_standard	leftClamp	1	0 0 0 -34 -32 4 -24 -16 29 -34 16 4 -24 32 29
+defib_mount_standard	model	1	0 0 0 -44 -32 0 44 32 10
+defib_mount_standard	rightClamp	1	0 0 0 24 -32 4 34 -16 29 24 16 4 34 32 29
+dehydrator	model	1	0 0 0 -84 0 -50 84 157 49
+delivery_chute	model	1	0 0 0 -77 16 -48 -64 168 64 64 16 -48 77 176 64 -77 32 -64 77 186 -48 -64 136 16 64 168 65 -77 152 -48 77 184 24 -77 0 -64 77 48 64
+desk_bell	model	1	0 0 0 -24 0 -24 24 24 24
+destructive_analyzer	model	1	0 0 0 -100 0 -54 100 118 57
+destructive_scanner	model	1	0 0 0 -56 80 -56 56 248 56 -77 0 -77 77 80 77
+digital_clock	model	1	0 0 0 -56 -32 0 56 32 15
+dirty_mattress	model	1	0 0 0 -120 0 -61 120 24 61
+dish_drive	model	1	0 0 0 -50 0 -48 50 72 48
+disk_compartmentalizer	Service cover.001	1	0 8 49 -16 0 -2 16 48 -1
+disk_compartmentalizer	model	1	0 0 0 -65 0 -49 65 72 48
+display_case	Broken_Glass	1	0 0 0 32 102 68 48 134 71 -85 102 68 -40 120 71
+display_case	model	1	0 0 0 -95 0 -77 95 103 77
+display_case_chassis	model	1	0 0 0 -102 0 -102 102 101 102
+disposal_outlet	model	1	0 0 0 -57 0 -47 57 143 43
+disposal_riser_down	model	1	0 0 0 -64 0 -128 64 16 -24 -72 0 -72 72 24 72
+disposal_riser_up	model	1	0 0 0 -64 0 -128 64 16 -24 -72 0 -72 72 24 72 -64 24 -64 64 256 64
+disposal_unit	Flush_Lever	1	12 82 41 -1 -4 -2 0 4 -1 20 -4 -2 24 4 -1 -1 -4 -2 24 -3 -1
+disposal_unit	model	1	0 0 0 -24 0 -16 41 56 40 -41 0 -24 -24 113 40 -41 0 -40 41 113 -16 -32 56 16 41 113 40
+dna_infuser	Infuser_Left_Door	1	-97 15 0 25 0 0 59 217 59 -1 0 0 59 225 48
+dna_infuser	Infuser_Right_Door	1	20 15 0 -59 0 0 1 217 40 -59 0 0 -12 225 56
+dna_infuser	model	1	0 0 0 0 0 -48 107 184 48 -103 0 -64 107 16 64 -72 16 -64 0 232 48 -103 0 -48 24 240 32
+dna_scanner	DNA_Left_Glass	1	-13 22 55 0 -1 0 58 208 6
+dna_scanner	DNA_Right_Glass	1	102 22 55 -58 -1 0 1 208 6
+dna_scanner	model	1	0 0 0 -105 0 -56 112 248 63
+dna_vault	model	1	0 0 0 -384 0 -384 384 176 -192 -184 120 -192 -120 184 -136 120 120 -208 184 184 -136 72 176 -248 184 232 -184 -184 176 -248 -72 232 -184 184 0 -192 384 200 384 -384 0 -192 -184 200 384 -200 176 -352 200 253 -232
+dog_bed	model	1	0 0 0 -93 16 -32 -56 32 32 56 16 -32 93 32 32 -72 0 -80 72 34 -64 -72 0 56 72 34 80 -93 0 -64 93 16 72
+door_button_error	model	1	0 0 0 -20 -14 0 20 14 10
+door_button_nopower	model	1	0 0 0 -20 -14 0 20 14 10
+door_button_normal	model	1	0 0 0 -20 -14 0 20 14 10
+door_button_open_board	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_open_board_device	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_open_board_signaler	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_open_device	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_open_empty	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_open_signaler	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_success	model	1	0 0 0 -20 -14 0 20 14 10
+door_button_warning_error	model	1	0 0 0 -20 -14 0 20 14 10
+door_button_warning_nopower	model	1	0 0 0 -20 -14 0 20 14 10
+door_button_warning_normal	model	1	0 0 0 -20 -14 0 20 14 10
+door_button_warning_open_board	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_warning_open_board_device	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_warning_open_board_signaler	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_warning_open_device	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_warning_open_empty	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_warning_open_signaler	model	1	0 0 0 -20 -16 0 20 14 8 -16 -20 8 16 -8 31
+door_button_warning_success	model	1	0 0 0 -20 -14 0 20 14 10
+doppler_array	Service_Hatch	1	-51 60 59 -37 -41 -1 36 1 3
+doppler_array	model	1	0 0 0 24 168 -48 80 232 8 -104 0 -59 104 176 59
+double_bed	model	1	0 0 0 -127 0 -111 127 72 111
+drawer_cabinet	Drawer_2	1	0 52 0 -60 0 -40 60 35 52
+drawer_cabinet	model	1	0 0 0 -66 7 -49 66 135 52
+dresser	model	1	0 0 0 -86 10 -56 86 123 57
+drone_dispenser	model	1	0 0 0 -98 0 -62 -64 207 64 -64 0 -62 98 207 -40 -64 0 -40 64 48 68 64 0 -40 98 207 64 -64 96 -40 64 207 64
+drying_rack	model	1	0 0 0 -72 56 -56 72 160 -48 64 56 -48 72 160 48 -64 152 -48 64 160 56 -72 48 -32 -56 160 64 -88 0 -64 88 104 64
+easel	model	1	0 0 0 -40 136 -24 40 208 0 -8 0 -77 8 192 -24 -64 0 16 64 128 48
+ecto_sniffer	Service_Hatch	1	0 22 32 -21 -17 0 21 0 3
+ecto_sniffer	model	1	0 0 0 -41 0 -32 41 32 32 -16 32 -24 16 107 24
+electric_chair	model	1	0 0 0 -56 0 24 56 72 40 -56 0 -48 56 161 -24 -58 56 -48 56 104 47
+electrolyzer	Service_Hatch	1	0 142 43 -35 -75 -1 35 0 2
+electrolyzer	model	1	0 0 0 -48 0 -43 48 160 43 -96 16 -16 96 201 16 -102 0 -24 102 160 24
+elevator_control_panel	model	1	0 0 0 -25 74 -6 25 138 8
+elevator_floor	model	1	0 0 0 -128 -21 -128 128 0 128
+emergency_stretcher	model	1	0 0 0 -112 0 -40 -96 107 -32 -112 0 32 -96 104 48 96 0 -40 112 104 -32 96 0 32 112 104 48 -120 72 -50 120 104 50
+emitter	Service_Hatch	1	0 63 35 -10 -31 -1 10 1 2
+emitter	model	1	0 0 0 -32 0 -63 32 16 64 -16 16 16 16 119 40 -8 16 -56 8 119 16 -24 80 -63 24 119 64
+employment_cabinet	Drawer_2	1	0 78 0 -40 -1 -40 41 60 52
+employment_cabinet	model	1	0 0 0 -47 7 -49 47 212 52
+entertainment_monitor	Closed_Screen_Glass	1	0 0 0 -90 -60 0 90 60 24
+exodrone_launcher	model	1	0 0 0 -112 2 -77 112 16 77 -112 16 -64 -56 38 72 56 16 -72 112 38 72
+exoscanner	Service_Hatch	1	0 44 67 -49 -29 -1 49 0 3
+exoscanner	model	1	0 0 0 -56 104 48 56 136 72 32 144 -16 72 192 8 -56 136 -16 24 176 16 -64 160 -32 64 200 -16 -72 104 8 72 160 48 -90 0 -75 90 104 79
+experimentor	Service_Hatch	1	-146 37 55 -66 -23 0 66 1 1
+experimentor	model	1	0 0 0 -244 0 -56 244 56 56 -244 56 -56 104 120 56
+extinguisher_cabinet_advanced_closed	model	1	0 0 0 -34 -56 0 34 40 40
+extinguisher_cabinet_advanced_open	model	1	0 0 0 40 -56 48 48 40 88 -34 -56 0 40 40 40
+extinguisher_cabinet_crafted_closed	model	1	0 0 0 -34 -56 0 34 40 40
+extinguisher_cabinet_crafted_open	model	1	0 0 0 40 -56 48 48 40 88 -34 -56 0 40 40 40
+extinguisher_cabinet_default_closed	model	1	0 0 0 -34 -56 0 34 40 40
+extinguisher_cabinet_default_open	model	1	0 0 0 40 -56 48 48 40 88 -34 -56 0 40 40 40
+extinguisher_cabinet_empty_closed	model	1	0 0 0 -34 -56 0 34 40 40
+extinguisher_cabinet_empty_open	model	1	0 0 0 40 -56 48 48 40 88 -34 -56 0 40 40 40
+extinguisher_cabinet_frame	model	1	0 0 0 -34 -56 0 34 40 34
+extinguisher_cabinet_mini_closed	model	1	0 0 0 -34 -56 0 34 40 40
+extinguisher_cabinet_mini_open	model	1	0 0 0 40 -56 48 48 40 88 -34 -56 0 40 40 40
+fax_idle	model	1	0 0 0 -24 0 -34 24 51 -24 -48 0 -32 48 32 48
+fax_loaded_cash	model	1	0 0 0 -24 0 -35 24 61 -24 -48 0 -32 48 32 48
+fax_loaded_food	model	1	0 0 0 -24 0 -35 24 61 -24 -48 0 -32 48 32 48
+fax_loaded_id	model	1	0 0 0 -24 0 -35 24 61 -24 -48 0 -32 48 32 48
+fax_loaded_paper	model	1	0 0 0 -24 0 -35 24 61 -24 -48 0 -32 48 32 48
+fax_loaded_pbiscuit	model	1	0 0 0 -24 0 -35 24 61 -24 -48 0 -32 48 32 48
+fax_loaded_photo	model	1	0 0 0 -24 0 -35 24 61 -24 -48 0 -32 48 32 48
+fax_loaded_star	model	1	0 0 0 -24 0 -35 24 56 -24 -48 0 -32 48 32 48
+fax_loaded_tcg	model	1	0 0 0 -24 0 -35 24 61 -24 -48 0 -32 48 32 48
+fax_service	model	1	0 0 0 -24 0 -34 24 51 -24 -48 0 -32 48 32 48
+fax_transfer	model	1	0 0 0 -24 0 -34 24 51 -24 -48 0 -32 48 32 48
+fence_corner	corner	1	0 0 0 -128 16 -8 8 240 0 -8 16 16 0 240 129 -8 0 -9 8 248 16
+fence_corner	model	1	0 0 0 -128 16 -8 8 240 0 -8 16 16 0 240 129 -8 0 -9 8 248 16
+fence_door	gate Diamond wire.011	1	0 0 0 -56 8 -6 64 240 0
+fence_door	model	1	0 0 0 72 0 -9 88 248 9 88 0 -8 128 240 0 -88 0 -9 -72 248 9 -128 0 -8 -72 240 0
+fence_end	model	1	0 0 0 -8 0 -9 8 248 9 8 0 -8 128 240 0
+fence_post	model	1	0 0 0 -128 0 -8 128 240 0 -8 0 -9 8 248 9
+fence_straight	model	1	0 0 0 -128 0 -6 128 240 0
+fence_straight_cut1	model	1	0 0 0 48 104 -6 128 240 0 -8 144 -6 48 240 0 -128 104 -6 -8 240 0 -128 0 -6 128 104 0
+fence_straight_cut2	model	1	0 0 0 -128 56 -6 -48 240 0 -128 168 -6 32 240 0 -128 0 -6 128 88 0 32 88 -6 128 240 0
+fence_straight_cut3	model	1	0 0 0 32 160 -6 96 240 0 -128 56 -6 -80 240 0 80 72 -6 128 240 0 -128 192 -6 32 240 0 -128 0 -6 128 56 0
+fermenting_barrel	Removable_Lid	1	0 0 0 -43 140 -43 43 145 43
+fermenting_barrel	model	1	0 0 0 -60 0 -40 60 136 40 -48 0 -60 48 136 60
+filing_cabinet	Drawer_2	1	0 78 0 -40 -1 -40 41 60 52
+filing_cabinet	model	1	0 0 0 -47 7 -49 47 212 52
+filing_cabinet_white	Drawer_2	1	0 78 0 -40 -1 -40 41 60 52
+filing_cabinet_white	model	1	0 0 0 -47 7 -49 47 212 52
+fire_alarm_alerting	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_broken	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_circuit_unwired	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_detection_disabled	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_emagged	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_frame	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_level_0	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_level_1	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_level_2	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_level_3	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_offstation	model	1	0 0 0 -20 -34 0 20 34 16
+fire_alarm_panel_open	model	1	0 0 0 -24 -34 0 24 34 16 -24 -16 16 -16 16 42
+fire_alarm_unpowered	model	1	0 0 0 -20 -34 0 20 34 16
+fire_axe_cabinet	handle	1	0 36 19 -15 -58 0 15 -48 1
+fire_axe_cabinet	model	1	0 0 0 -68 -36 0 68 36 20
+firelock_border_frame	model	1	0 0 0 -128 0 94 128 8 128 32 8 96 128 256 128 -104 248 94 104 256 128 -128 8 94 -32 256 128
+firelock_border_frame_wired	model	1	0 0 0 -128 0 94 128 8 128 32 8 96 128 256 128 -104 248 94 104 256 128 -128 8 94 -32 256 128
+fish_mount	model	1	0 0 0 -80 102 -9 80 206 2
+fishing_portal_generator	Service_Hatch	1	0 29 72 -25 -21 -1 25 1 0
+fishing_portal_generator	model	1	0 0 0 40 32 -48 96 56 -16 40 32 16 96 56 48 -72 0 -48 104 32 48 -80 0 -72 80 56 -48 -80 0 48 80 56 72 -96 0 -48 -32 56 48
+flatpack_cart	model	1	0 0 0 -56 40 -48 -32 191 -32 -56 40 32 -32 191 48 -68 136 -48 -56 191 48 -56 0 -50 72 64 50
+flatpacker	Lower service cover	1	-100 24 69 0 -16 0 54 1 1
+flatpacker	model	1	0 0 0 -108 0 -70 108 132 -32 -108 0 -32 108 96 70 -108 96 -32 -24 132 70 -24 96 32 108 132 70 40 96 -32 108 132 32
+floodlight	model	1	0 0 0 -8 0 24 8 24 52 -32 40 -8 32 208 8 -24 184 -16 24 234 16 -50 0 0 50 24 24 -32 0 -32 32 40 16
+floodlight_frame_1	model	1	0 0 0 -8 0 24 8 24 52 -8 24 -8 8 202 8 -24 184 -16 24 202 16 -50 0 0 50 24 24 -40 0 -44 32 24 0
+floodlight_frame_2	model	1	0 0 0 -8 0 24 8 24 52 -8 24 -8 8 202 8 -24 184 -16 24 202 16 -50 0 0 50 24 24 -40 0 -44 32 24 0
+floodlight_frame_3	model	1	0 0 0 -8 0 24 8 24 52 -8 24 -8 8 234 8 -24 184 -16 24 234 16 -50 0 0 50 24 24 -40 0 -44 32 24 0
+floodlight_on	model	1	0 0 0 -8 0 24 8 24 52 -32 40 -8 32 208 8 -24 184 -16 24 234 16 -50 0 0 50 24 24 -32 0 -32 32 40 16
+floor_safe	model	1	0 0 0 -69 -50 -67 69 0 67
+floor_safe_open	model	1	0 0 0 -69 -50 -67 72 0 67 56 0 -67 74 123 67
+foam_dispenser	model	1	0 0 0 -80 0 -80 80 8 80
+foam_dispenser_ready	model	1	0 0 0 -80 0 -80 80 8 80
+food_cart	model	1	0 0 0 -123 184 -72 0 216 16 -104 0 -72 32 152 71 -104 0 -64 128 136 64
+food_cart_stand	model	1	0 0 0 -384 0 -116 -368 256 -96 -384 0 96 -368 240 116 -144 0 -116 -128 256 -96 -144 0 96 -128 240 116 128 0 -116 144 256 -96 128 0 96 144 240 116 368 0 -116 384 256 -96 368 0 96 384 240 116 -384 200 -116 384 256 116
+food_display_case	Broken_Glass	1	0 0 0 32 35 68 48 67 71 -85 35 68 -40 56 71
+food_display_case	model	1	0 0 0 -93 0 -67 93 36 67
+food_processor	Service_Hatch	1	45 86 47 -13 -52 -6 11 0 1
+food_processor	model	1	0 0 0 -32 32 48 32 88 67 -62 0 -54 62 158 48
+frame_table	model	1	0 0 0 -128 80 -104 -104 96 128 -128 0 88 128 88 128 -128 0 -128 88 96 -88 88 0 -128 128 96 104
+frame_table_alien	model	1	0 0 0 -128 80 -104 -104 96 128 -128 0 88 128 88 128 -128 0 -128 88 96 -88 88 0 -128 128 96 104
+frame_table_wood	model	1	0 0 0 -128 80 -104 -104 96 128 -128 0 88 128 88 128 -128 0 -128 88 96 -88 88 0 -128 128 96 104
+fuel_tank	model	1	0 0 0 -86 0 -45 86 48 52 -80 40 -40 8 205 40 -80 40 -32 86 192 32
+gas_crystallizer	model	1	0 0 0 -56 0 -52 57 72 52 -48 72 -48 48 224 48
+gas_turbine_core	Axial_Hub	1	0 131 0 -15 -16 -14 15 15 14
+gas_turbine_core	Axial_Hub_still	1	0 0 0 -15 115 -14 15 146 14
+gas_turbine_core	Pitched_Blades	1	0 131 0 -64 -51 -6 64 37 6 -40 -64 -6 48 63 6
+gas_turbine_core	Pitched_Blades_still	1	0 0 0 -64 80 -6 64 168 6 -40 67 -6 48 194 6
+gas_turbine_core	Service_Hatch	2	57 209 1 -2 -78 74 -1 -65 75 -2 -49 -75 -1 -33 75 -2 -78 -65 7 -77 75 7 -65 -75 39 -17 75 -2 -17 -75 7 -1 75
+gas_turbine_core	model	2	0 0 0 -64 96 -32 16 235 -16 -80 0 -112 -48 224 128 -48 176 -128 48 235 135 48 0 -128 80 224 128 -80 0 -128 80 112 128
+gas_turbine_inlet	Axial_Hub	1	0 131 -99 -15 -16 -13 15 15 14
+gas_turbine_inlet	Axial_Hub_still	1	0 0 0 -15 115 -112 15 146 -85
+gas_turbine_inlet	Pitched_Blades	1	0 131 -99 -48 -64 -5 48 63 3 -64 -35 -5 64 37 6
+gas_turbine_inlet	Pitched_Blades_still	1	0 0 0 -48 67 -104 48 194 -96 -64 96 -104 64 168 -93
+gas_turbine_inlet	Service_Hatch	2	56 208 65 -2 -77 -31 40 3 31
+gas_turbine_inlet	model	2	0 0 0 -48 96 -80 16 224 -64 -64 176 -128 64 224 128 -80 0 -128 -48 208 128 48 0 -128 80 208 128 -64 0 -128 80 96 135
+gas_turbine_outlet	Axial_Hub	1	0 131 99 -15 -16 -14 15 15 13
+gas_turbine_outlet	Axial_Hub_still	1	0 0 0 -15 115 85 15 146 112
+gas_turbine_outlet	Pitched_Blades	1	0 131 99 -64 -59 -6 64 61 5
+gas_turbine_outlet	Pitched_Blades_still	1	0 0 0 -64 72 93 64 192 104
+gas_turbine_outlet	Service_Hatch	2	54 205 -74 -2 -74 -34 38 -1 33
+gas_turbine_outlet	model	2	0 0 0 -64 80 64 48 240 80 80 48 -16 112 208 128 -64 176 -128 64 224 128 -16 0 -128 64 80 128 48 0 -128 80 224 128 -80 0 -128 -48 240 128
+gateway	Ready_Lights_Frame_0	1	0 0 0 -320 304 -304 -272 408 -303 264 304 -304 320 408 -303 -40 488 -304 32 608 -303 88 432 -304 152 528 -303 -56 96 -304 48 296 -303 -176 432 -304 -88 536 -303 -176 176 -304 152 272 -303
+gateway	Transit_Surface_Frame_0	1	0 0 0 -104 200 -304 96 512 -303 -160 240 -304 152 472 -303
+gateway	model	1	0 0 0 -200 96 -336 -120 288 -304 120 112 -336 248 288 -304 136 240 -336 232 600 -304 -256 120 -336 -144 600 -304 -120 0 -336 120 224 -304 -264 488 -336 248 640 -304 232 0 -382 304 432 -304 -312 0 -382 -224 432 -304
+gibber	Grinding_Jaw_0	1	-38 128 -42 -26 -26 -1 26 26 83
+gibber	Grinding_Jaw_0_still	1	0 0 0 -64 102 -43 -12 154 41
+gibber	Grinding_Jaw_1	1	38 128 -42 -26 -26 -1 26 26 83
+gibber	Grinding_Jaw_1_still	1	0 0 0 12 102 -43 64 154 41
+gibber	model	1	0 0 0 -94 3 -63 94 134 -48 -94 3 -48 94 16 66 -94 16 -48 -80 134 64 80 16 -48 94 134 56 -94 16 56 94 134 66 -80 112 -48 80 134 56
+gizmo_tucker_tubes	model	1	0 0 0 -109 0 -85 109 55 85
+gravity_generator	model	4	0 0 0 -371 0 -371 371 32 371 -96 32 160 96 96 352 -64 96 -64 64 256 64 -96 64 -320 96 256 -192 -320 64 -32 -128 256 128 128 64 -32 320 256 128 -352 32 -320 -160 224 -192 -352 32 192 -160 224 320 160 32 -320 352 224 -192 160 32 192 352 224 320
+gravity_generator_fix0	model	4	0 0 0 -371 0 -371 371 32 371 -96 32 160 96 96 352 -64 96 -64 64 256 64 -96 64 -320 96 256 -192 -320 64 -32 -128 256 128 128 64 -32 320 256 128 -352 32 -320 -160 224 -192 -352 32 192 -160 224 320 160 32 -320 352 224 -192 160 32 192 352 224 320
+gravity_generator_fix1	model	4	0 0 0 -371 0 -371 371 32 371 -96 32 160 96 96 352 -64 96 -64 64 256 64 -96 64 -320 96 256 -192 -320 64 -32 -128 256 128 128 64 -32 320 256 128 -352 32 -320 -160 224 -192 -352 32 192 -160 224 320 160 32 -320 352 224 -192 160 32 192 352 224 320
+gravity_generator_fix2	model	4	0 0 0 -371 0 -371 371 32 371 -96 32 160 96 96 352 -64 96 -64 64 256 64 -96 64 -320 96 256 -192 -320 64 -32 -128 256 128 128 64 -32 320 256 128 -352 32 -320 -160 224 -192 -352 32 192 -160 224 320 160 32 -320 352 224 -192 160 32 192 352 224 320
+gravity_generator_fix3	model	4	0 0 0 -371 0 -371 371 32 371 -96 32 160 96 96 352 -64 96 -64 64 256 64 -96 64 -320 96 256 -192 -320 64 -32 -128 256 128 128 64 -32 320 256 128 -352 32 -320 -160 224 -192 -352 32 192 -160 224 320 160 32 -320 352 224 -192 160 32 192 352 224 320
+gravity_generator_off	model	4	0 0 0 -371 0 -371 371 32 371 -96 32 160 96 96 352 -64 96 -64 64 256 64 -96 64 -320 96 256 -192 -320 64 -32 -128 256 128 128 64 -32 320 256 128 -352 32 -320 -160 224 -192 -352 32 192 -160 224 320 160 32 -320 352 224 -192 160 32 192 352 224 320
+greenscreen_camera	model	1	0 0 0 32 8 -8 40 56 8 -27 -2 -45 -16 16 -32 -27 -2 32 -16 16 48 -27 128 -45 32 198 52 -24 16 -40 24 192 32
+griddle	model	1	0 0 0 -88 0 -64 104 40 -48 -104 88 -72 112 136 76 -104 0 -72 -88 136 72 88 0 -72 104 146 72
+griddle_stand	model	1	0 0 0 -112 0 -77 112 127 91
+grounding_rod	model	1	0 0 0 -16 72 -16 16 224 16 -48 0 -24 50 24 -8 -8 16 -24 8 88 40 -24 168 -32 24 224 32 -32 0 -32 32 72 32
+grounding_rod_hit_0	model	1	0 0 0 -16 0 24 16 16 56 -48 0 -24 56 24 -8 24 144 0 105 208 8 -80 152 0 56 224 16 -32 0 -32 32 224 24
+grounding_rod_hit_1	model	1	0 0 0 -16 0 24 16 16 56 -48 0 -24 56 24 -8 40 120 0 99 160 8 -93 128 0 64 224 16 -32 0 -32 32 224 24
+grounding_rod_hit_2	model	1	0 0 0 -16 0 24 16 16 56 -48 0 -24 56 24 -8 -64 128 0 105 216 8 -80 128 0 80 224 16 -32 0 -24 32 224 24
+grounding_rod_hit_3	model	1	0 0 0 -48 0 -24 56 24 -8 -16 0 24 16 24 56 -40 152 0 99 216 8 -72 120 0 24 192 16 -48 136 0 80 208 16 -32 0 -24 32 224 24
+grounding_rod_hit_4	model	1	0 0 0 88 192 0 105 226 8 32 184 0 80 216 16 -48 0 -24 56 24 -8 -16 0 24 16 24 56 -80 136 0 40 224 16 -32 0 -32 32 216 24
+growing_vat	model	1	0 0 0 24 88 -8 104 164 8 24 0 -40 105 136 72 -96 0 -80 56 112 80
+gulag_item_reclaimer	model	1	0 0 0 -68 23 -31 68 167 16
+gun_case	body	1	0 0 0 -108 0 -50 108 359 50
+gun_case	doorFront	1	-108 0 52 1 30 -3 108 284 3
+gun_case	doorFront2	1	108 0 52 -108 30 -3 -1 284 3
+hedge	center	1	0 0 0 -128 0 -128 128 179 128
+hedge	corner	1	0 0 0 -116 0 -128 128 179 116
+hedge	cornerOpen	1	0 0 0 -116 0 -128 128 179 116
+hedge	end	1	0 0 0 -116 0 -116 128 179 116
+hedge	single	1	0 0 0 -116 0 -116 116 179 116
+hedge	straight	1	0 0 0 -128 0 -116 128 179 116
+hedge	tee	1	0 0 0 -128 0 -128 128 179 116
+holopad	model	1	0 0 0 -40 0 -58 32 11 52 -58 0 -32 58 11 40
+holopad_active	model	1	0 0 0 -40 0 -58 32 11 52 -58 0 -32 58 11 40
+hplc	Service_Hatch	1	0 29 58 -45 -24 -1 45 1 1
+hplc	model	1	0 0 0 -88 0 -58 88 40 58 -72 40 -48 72 200 40
+hydroponics_tray	model	1	0 0 0 -120 0 -52 120 80 52
+hypnochair	model	1	0 0 0 -105 0 -69 102 96 69 -40 32 -69 102 239 69
+icecream_vat	model	1	0 0 0 -123 184 -72 0 216 16 -104 0 -72 -8 232 -24 -104 0 -64 128 144 71
+improvised_chemical_heater	Service_Hatch	1	-81 86 28 1 -25 -1 9 0 0
+improvised_chemical_heater	model	1	0 0 0 -85 0 -32 82 189 32
+incident_display	model	1	0 0 0 -116 96 -11 116 230 8
+industrial_suit_storage	Service_Hatch	1	-83 55 63 -10 -36 -1 9 1 0
+industrial_suit_storage	model	1	0 0 0 -100 0 -59 100 245 56
+interdyne_shipping_container	model	1	0 0 0 -384 0 -128 384 251 128
+iron_foam	model	1	0 0 0 -128 0 -128 128 256 128
+iv_drip	Container_reagent0	1	0 0 0 23 159 -8 39 161 8
+iv_drip	Container_reagent10	1	0 0 0 23 159 -8 39 163 8
+iv_drip	Container_reagent25	1	0 0 0 23 159 -8 39 168 8
+iv_drip	Container_reagent50	1	0 0 0 23 159 -8 39 176 8
+iv_drip	Container_reagent75	1	0 0 0 24 159 -8 39 185 8
+iv_drip	Container_reagent80	1	0 0 0 24 159 -8 39 186 8
+iv_drip	Container_reagent90	1	0 0 0 24 159 -8 39 190 8
+iv_drip	Drip_Line_active	1	0 0 0 0 132 0 32 144 5
+iv_drip	Drip_Line_idle	1	0 0 0 24 136 -2 34 152 5
+iv_drip	IV_Reservoir	1	0 0 0 22 150 -8 40 205 8
+iv_drip	model	1	0 0 0 -8 24 -8 8 220 8 8 200 -8 38 220 8 -24 112 -16 8 160 8 -38 0 -24 38 24 32
+janitorial_cart	Broom	1	0 0 0 -80 152 -58 -43 171 -43 -64 31 -56 -56 171 -43
+janitorial_cart	Light_Replacer	1	0 0 0 14 122 -46 35 161 -25
+janitorial_cart	Mop	1	0 0 0 -64 31 -16 -56 96 -10 -64 48 -24 -56 162 -16 -74 128 -31 -51 152 -10
+janitorial_cart	Spray	1	0 0 0 -36 122 -28 -18 155 -16
+janitorial_cart	Trash_Bag	1	0 0 0 56 56 -56 80 115 -17
+janitorial_cart	Trash_Bag_Bluespace	1	0 0 0 56 56 -56 80 115 -17
+janitorial_cart	model	1	0 0 0 -56 40 -80 56 144 -72 -40 112 -72 40 128 -8 -65 144 -56 -64 145 -48 56 64 -48 61 104 -24 -64 0 -84 61 88 88
+jukebox	model	1	0 0 0 -86 0 -43 86 256 40
+keycard_auth_table	model	1	0 0 0 -37 0 -29 37 20 29
+keycard_auth_wall	model	1	0 0 0 -32 -24 0 32 24 15
+kitchen_oven	Oven_Door	1	0 26 68 -89 -1 0 57 0 1 -88 -1 0 57 91 12 -89 -1 0 -88 91 1
+kitchen_oven	Oven_Tray	1	0 0 0 -80 47 -46 48 56 56
+kitchen_oven	model	1	0 0 0 -99 0 -68 99 151 -48 -99 0 -48 99 32 72 -80 112 -48 48 151 72 -99 32 -48 -72 151 72 40 32 -48 99 151 72
+kitchen_range	Oven_Door	1	0 21 55 -72 -1 0 46 74 9
+kitchen_range	Oven_Tray	1	0 0 0 -65 38 -38 39 46 45
+kitchen_range	model	1	0 0 0 -80 0 -55 80 120 -40 -56 0 -40 80 32 56 32 24 -40 80 120 56 -64 88 -40 64 123 56 -80 0 -40 -56 120 60
+kitchen_sink	model	1	0 0 0 -8 56 -32 8 128 0 -49 80 -24 48 112 24
+ladder_down	model	1	0 0 0 -88 -10 -120 -72 8 4 -72 -10 -8 88 8 4 72 -10 -120 88 8 -8 -72 -8 -120 72 72 -104
+ladder_through	model	1	0 0 0 -88 -10 -120 -72 8 4 -72 -10 -8 88 8 4 72 -10 -120 88 8 -8 -72 -8 -120 72 256 -104
+ladder_up	model	1	0 0 0 -67 0 -116 -48 256 -103 48 0 -116 67 256 -103 -67 0 -116 67 240 -104
+law_rack	model	1	0 0 0 -82 0 -41 82 175 41
+library_console	model	1	0 0 0 -52 0 -39 52 136 40
+library_scanner	model	1	0 0 0 -96 0 -56 -80 123 -32 -96 0 32 -80 123 56 80 0 -56 96 123 -32 80 0 32 96 123 56 -103 96 -62 103 123 62
+library_scanner_scan_0	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_1	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_10	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_11	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_12	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_13	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_14	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_15	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_16	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_17	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_18	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_19	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_2	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_20	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_21	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_22	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_23	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_24	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_25	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_26	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_27	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_28	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_29	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_3	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_30	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_31	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_32	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_33	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_34	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_4	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_5	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_6	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_7	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_8	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+library_scanner_scan_9	model	1	0 0 0 -96 0 -56 -80 124 -32 -96 0 32 -80 124 56 80 0 -56 96 124 -32 80 0 32 96 124 56 -103 96 -62 103 124 62
+lift_indicator	model	1	0 0 0 -59 138 0 66 227 15
+light_bulb_broken	model	1	0 0 0 -12 -2 0 12 24 23
+light_bulb_burned	model	1	0 0 0 -12 -2 0 12 32 23
+light_bulb_construct_stage1	model	1	0 0 0 -12 0 0 12 12 24
+light_bulb_construct_stage2	model	1	0 0 0 -12 0 0 12 16 24
+light_bulb_emergency	model	1	0 0 0 -12 -2 0 12 32 23
+light_bulb_empty	model	1	0 0 0 -12 -2 0 12 16 23
+light_bulb_nightshift	model	1	0 0 0 -12 -2 0 12 32 23
+light_bulb_off	model	1	0 0 0 -12 -2 0 12 32 23
+light_bulb_on	model	1	0 0 0 -12 -2 0 12 32 23
+light_floor_broken	model	1	0 0 0 -48 -46 -48 48 0 48
+light_floor_burned	model	1	0 0 0 -48 -46 -48 48 0 48
+light_floor_emergency	model	1	0 0 0 -48 -46 -48 48 0 48
+light_floor_empty	model	1	0 0 0 -48 -46 -48 48 0 48
+light_floor_nightshift	model	1	0 0 0 -48 -46 -48 48 0 48
+light_floor_off	model	1	0 0 0 -48 -46 -48 48 0 48
+light_floor_on	model	1	0 0 0 -48 -46 -48 48 0 48
+light_switch_nopower	model	1	0 0 0 -15 -20 0 15 20 10
+light_switch_off	model	1	0 0 0 -15 -20 0 15 20 11
+light_switch_on	model	1	0 0 0 -15 -20 0 15 20 11
+light_tube_broken	model	1	0 0 0 -58 0 0 58 16 8 -58 0 0 -24 19 22 24 0 0 58 19 22
+light_tube_burned	model	1	0 0 0 -58 0 0 58 16 22
+light_tube_construct_stage1	model	1	0 0 0 -58 0 0 -32 20 24 -32 0 0 58 16 8 32 0 0 58 20 24
+light_tube_construct_stage2	model	1	0 0 0 -58 0 0 58 16 8 -58 0 0 -24 20 24 24 0 0 58 20 24
+light_tube_emergency	model	1	0 0 0 -58 0 0 58 16 22
+light_tube_empty	model	1	0 0 0 -58 0 0 58 16 8 -58 0 0 -32 19 22 32 0 0 58 19 22
+light_tube_nightshift	model	1	0 0 0 -58 0 0 58 16 22
+light_tube_off	model	1	0 0 0 -58 0 0 58 16 22
+light_tube_on	model	1	0 0 0 -58 0 0 58 16 22
+limb_grower	model	1	0 0 0 -131 0 -56 119 240 56
+linen_bin	model	1	0 0 0 -62 5 -52 62 93 52
+lipid_extractor	model	1	0 0 0 -112 0 -86 86 226 86
+locker_abductor	body	1	0 0 0 -80 200 56 88 323 59 80 16 -59 90 296 59 -90 0 -59 -80 296 59 -64 312 -59 64 323 48 -90 0 -59 90 208 48
+locker_abductor	doorFront	1	-90 0 61 1 17 -3 90 207 3
+locker_abductor	doorFront2	1	90 0 61 -90 17 -3 -1 207 3
+locker_cursed	body	1	0 0 0 -80 8 48 -72 323 54 72 0 -54 81 323 -48 -81 0 -48 81 40 48 -81 40 -48 -40 128 -40 -81 224 -48 -72 323 54 -81 272 -54 81 323 54
+locker_cursed	doorFront	1	-81 0 56 1 7 -3 161 267 4
+locker_freezer	body	1	0 0 0 -58 0 -39 58 231 32
+locker_freezer	doorFront	1	-58 0 36 0 0 -3 116 224 3
+locker_old	body	1	0 0 0 -86 0 -54 86 323 -40 -86 0 -40 40 16 54 72 0 -40 86 323 54 -86 16 -40 -72 323 54 -72 296 -40 40 323 54
+locker_old	doorFront	1	-85 0 56 0 8 -3 170 296 4
+locker_rack	body	1	0 0 0 -56 160 -32 56 168 32 -56 224 -16 48 231 34 -58 0 -32 58 16 34 -58 0 -39 58 231 -16 -58 16 -32 -56 224 34 56 16 -32 58 224 34
+locker_rack	doorFront	1	-58 0 36 0 0 -3 116 224 3
+locker_shelves	body	1	0 0 0 -58 0 -39 58 224 34
+locker_shelves	doorFront	1	-58 0 36 0 0 -3 116 224 3
+locker_wardrobe	body	1	0 0 0 -58 0 -39 58 231 -32 -56 160 -32 56 168 32 -56 224 -16 48 231 34 -58 0 -32 58 16 34 -58 16 -32 -56 224 34 56 16 -32 58 224 34
+locker_wardrobe	doorFront	1	-58 0 36 0 0 -3 116 224 3
+long_range_transceiver	model	1	0 0 0 -72 0 -58 70 96 58 24 96 -32 40 166 -8 -74 88 -8 -8 160 56
+loom	model	1	0 0 0 -104 0 -51 -80 16 51 80 0 -51 104 16 51 -104 16 -8 -88 184 8 88 16 -8 104 184 8 -105 72 -8 105 184 8
+machine_frame	model	1	0 0 0 -87 0 -43 87 130 43
+mail_sorter	model	1	0 0 0 -87 0 -60 87 235 64
+manufacturing_crafter	model	1	0 0 0 -128 0 -128 128 52 128
+manufacturing_crusher	model	1	0 0 0 -125 0 -115 125 147 115
+manufacturing_lathe	model	1	0 0 0 -125 0 -115 125 147 115
+manufacturing_router	model	1	0 0 0 -128 0 -128 128 64 128 -128 64 -48 -96 90 48 -48 64 -128 48 90 -96 -48 64 96 48 90 128 96 64 -48 128 90 48
+manufacturing_smelter	model	1	0 0 0 -125 0 -115 125 147 115
+manufacturing_sorter	model	1	0 0 0 -128 0 -128 128 52 128
+manufacturing_storage	model	1	0 0 0 -125 0 -115 125 139 115
+manufacturing_unloader	model	1	0 0 0 -125 0 -115 125 139 115
+marker_beacon	model	1	0 0 0 -28 0 -28 28 24 28
+mass_driver	Service_Hatch	1	0 78 -93 -29 0 -1 29 4 23
+mass_driver	model	1	0 0 0 -24 32 -56 24 64 116 -88 0 -116 96 40 116 -113 0 -104 113 81 -56
+materials_market	model	1	0 0 0 16 64 -56 104 160 40 -107 0 -61 107 64 61 -104 64 -40 104 175 -16
+meat_spike	Installed_Spikes	1	0 0 0 -52 199 8 52 224 16 -52 200 16 52 216 31
+meat_spike	model	1	0 0 0 -88 0 -50 -72 16 50 -72 0 -8 88 16 8 -88 16 -8 -72 241 8 72 16 -8 88 241 8 -72 224 -8 72 241 8 72 0 -50 88 16 50
+mech_bay_power_port	Service_Hatch	1	0 157 -39 -55 -3 -1 55 3 79
+mech_bay_power_port	model	1	0 0 0 -72 72 72 -56 88 116 56 72 72 72 88 116 -90 10 -75 90 160 80
+mech_pad	Service_Hatch	1	0 18 68 -26 -5 -1 26 0 45
+mech_pad	model	1	0 0 0 -123 1 -123 123 14 123
+mech_removal_cabinet	handle	1	0 36 19 -15 -58 0 15 -48 1
+mech_removal_cabinet	model	1	0 0 0 -68 -36 0 68 36 20
+mecha_fabricator	Service_Hatch	1	0 77 52 -71 -48 0 71 0 5
+mecha_fabricator	Status_Lights_Frame_0	1	0 0 0 -68 98 56 68 113 57
+mecha_fabricator	model	1	0 0 0 -107 32 -64 -72 200 64 -72 136 -40 72 228 48 72 32 -64 107 200 64 -80 32 -64 80 228 -40 -107 3 -67 107 96 67
+medical_kiosk	Service_Hatch	1	-51 189 49 -13 -164 -1 17 1 0
+medical_kiosk	model	1	0 0 0 -73 0 -50 73 222 49
+medical_laptop	model	1	0 0 0 -52 0 -36 52 80 -24 -52 0 -24 52 16 38
+medipen_refiller	model	1	0 0 0 -59 0 -36 56 104 36 -59 8 -36 0 168 36
+messaging_server	model	1	0 0 0 -108 0 -71 108 114 71
+metal_chair	model	1	0 0 0 -42 56 -32 42 72 38 -40 0 -40 -24 112 -24 24 0 -40 40 112 -24 -42 0 24 -24 72 38 24 0 24 42 72 38 -40 56 -40 40 148 -24
+metal_foam	model	1	0 0 0 -128 0 -128 128 256 128
+metal_table	center	1	0 0 0 -129 88 -129 129 96 129
+metal_table	corner	1	0 0 0 -96 0 80 -80 96 96 -103 80 -129 129 96 103
+metal_table	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 80 -129 129 96 103
+metal_table	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 80 -103 129 96 103
+metal_table	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 80 -103 103 96 103
+metal_table	straight	1	0 0 0 -129 84 -103 129 96 103
+metal_table	tee	1	0 0 0 -129 84 -129 129 96 103
+metal_table_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 32 128 256 48
+meteor_shield_satellite	model	1	0 0 0 24 168 -16 32 244 -8 -72 6 -63 72 128 56 -80 32 -56 64 192 56
+microscope	model	1	0 0 0 -8 24 -24 24 56 0 -8 32 -8 8 79 16 -30 0 -24 30 32 24
+microwave_broken	model	1	0 0 0 -82 0 96 -64 77 112 -64 0 -44 -48 77 88 -48 0 -44 60 77 48
+microwave_charging	model	1	0 0 0 -60 0 -44 60 77 48
+microwave_cooking	model	1	0 0 0 -60 0 -44 60 77 48
+microwave_dirty	model	1	0 0 0 -60 0 -44 60 77 48
+microwave_dirty_open	model	1	0 0 0 -48 0 -44 60 16 48 -48 16 -44 60 77 -32 16 16 -32 60 77 48 -48 72 -32 16 77 48 -82 0 96 -64 77 112 -64 0 -44 -48 77 88
+microwave_dirty_operating	model	1	0 0 0 -60 0 -44 60 77 48
+microwave_engineering_broken	model	1	0 0 0 -60 88 64 56 101 88 -60 0 -44 56 88 48
+microwave_engineering_cell_0	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_cell_25	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_cell_75	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_charging	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_cooking	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_dirty	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_dirty_open	model	1	0 0 0 -60 88 48 56 96 88 -60 72 -32 56 88 64 -60 0 -44 56 88 48
+microwave_engineering_dirty_operating	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_idle	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_engineering_open	model	1	0 0 0 -60 88 48 56 96 88 -60 72 -32 56 88 64 -60 0 -44 56 88 48
+microwave_engineering_service	model	1	0 0 0 -60 0 -44 56 82 48
+microwave_idle	model	1	0 0 0 -60 0 -44 60 77 48
+microwave_open	model	1	0 0 0 -48 0 -44 60 16 48 -48 16 -44 60 77 -32 16 16 -32 60 77 48 -48 72 -32 16 77 48 -82 0 96 -64 77 112 -64 0 -44 -48 77 88
+microwave_service	model	1	0 0 0 -60 0 -44 64 77 72
+mini_fridge	body	1	0 0 0 -59 0 -48 59 8 50 -48 56 24 56 64 48 -59 128 -50 48 144 50 48 8 -48 59 136 50 -59 8 -50 -48 136 50 -59 0 -50 59 136 -24
+mini_fridge	doorFront	1	-58 0 52 0 7 -3 116 130 3
+minimoog	model	1	0 0 0 -96 0 -56 -72 16 54 -96 16 24 -80 104 48 80 16 24 96 104 48 72 0 -56 96 16 54 -112 0 -48 112 144 -16 -113 72 -56 113 136 54
+minimoog_broken	model	1	0 0 0 -96 0 -56 -72 16 54 -96 16 24 -80 104 48 80 16 24 96 104 48 72 0 -56 96 16 54 -112 0 -48 112 144 -16 -113 72 -56 113 136 54
+mining_equipment_order_console	model	1	0 0 0 -71 0 -42 71 196 42
+mining_weather_monitor	model	1	0 0 0 -48 99 -11 48 203 12
+modular_console	model	1	0 0 0 -85 0 8 85 112 72 -85 0 -57 85 185 8
+modular_shield_cable	model	1	0 0 0 -128 0 -16 -104 24 16 -16 0 104 16 24 128 -8 0 -104 8 16 104 104 0 -16 128 24 16 -72 0 -48 72 16 8 -16 0 -128 16 28 -16
+modular_shield_charger	model	1	0 0 0 -24 0 56 24 32 128 -32 0 -104 32 55 -72 -64 0 -72 64 48 -24 -113 0 -24 113 48 56
+modular_shield_gate	model	1	0 0 0 -128 0 -16 -104 24 16 -72 0 -48 72 16 -8 -16 0 -128 16 24 -104 48 0 -8 128 16 8 -16 0 -104 16 16 128 -32 0 -72 32 90 -8
+modular_shield_generator	model	1	0 0 0 -96 80 -32 -72 112 16 -24 80 -40 24 128 16 72 80 -32 96 112 16 -56 0 -72 56 80 72 -24 0 -128 24 48 128 -128 0 -48 128 80 48
+modular_shield_node	model	1	0 0 0 -24 0 -128 24 48 128 -128 0 -72 128 55 72
+modular_shield_relay	model	1	0 0 0 -24 0 72 24 32 128 -42 0 -53 42 64 72
+modular_shield_well	model	1	0 0 0 -24 0 88 24 32 128 -82 0 -71 82 62 88
+module_duplicator	Service_Hatch	1	0 63 58 -43 -48 -1 43 0 4
+module_duplicator	model	1	0 0 0 -107 6 -59 -32 221 59 32 24 -59 107 221 59 -40 6 -59 107 184 59
+monkey_recycler	Maintenance_Hatch	1	0 79 60 -29 -47 0 29 1 3
+monkey_recycler	model	1	0 0 0 -81 10 -61 81 16 61 -81 16 -61 -80 168 61 -80 16 -61 81 168 -56 -80 16 56 81 120 61 80 16 -56 81 168 61 -80 96 -56 80 168 61
+mop_bucket	model	1	0 0 0 -40 0 -32 -32 88 47 -32 0 -8 40 48 47 -32 48 32 40 88 47 32 40 -47 44 88 47 -40 0 -47 40 98 -8
+morgue	model	1	0 0 0 -80 5 -116 80 84 112
+morgue_tray	model	1	0 0 0 -67 16 40 67 72 50 -64 16 -168 64 32 40
+mounted_flash_flash_start	model	1	0 0 0 -20 -16 0 20 16 8
+mounted_flash_flash_white	model	1	0 0 0 -20 -16 0 20 16 8
+mounted_flash_flash_yellow	model	1	0 0 0 -20 -16 0 20 16 8
+mounted_flash_off	model	1	0 0 0 -20 -16 0 20 16 8
+mounted_flash_ready	model	1	0 0 0 -20 -16 0 20 16 8
+mounted_igniter_disabled	model	1	0 0 0 -28 -16 0 24 32 12
+mounted_igniter_ready	model	1	0 0 0 -24 -16 0 24 20 12
+mounted_igniter_spark_0	model	1	0 0 0 -24 -16 0 24 20 12
+mounted_igniter_spark_1	model	1	0 0 0 -24 -16 0 24 20 12
+mounted_igniter_spark_2	model	1	0 0 0 -24 -16 0 24 20 12
+mounted_igniter_spark_3	model	1	0 0 0 -24 -16 0 24 20 12
+mounted_igniter_unpowered	model	1	0 0 0 -24 -16 0 24 20 12
+navigation_gigabeacon	model	1	0 0 0 -8 120 -8 8 180 8 -38 0 -30 38 120 30
+nebula_shielding	model	1	0 0 0 -72 136 -48 72 254 48 -80 0 -70 80 216 70 -190 0 -56 190 120 56
+netpod	model	1	0 0 0 -99 0 -48 109 24 71 -99 224 -64 48 250 71 32 24 -48 109 224 56 -99 0 -48 -48 250 0 -80 0 -71 32 250 -24
+newscaster_assembly	model	1	0 0 0 -75 -24 0 64 60 24 -75 -48 0 64 -24 44 -40 -78 0 75 -32 44
+newscaster_normal	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_normal_crack_1	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_normal_crack_2	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_off	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_off_crack_1	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_off_crack_2	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_off_crack_3	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_wanted	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+newscaster_wanted_alert	model	1	0 0 0 -69 -32 0 63 78 24 -64 -72 0 56 -24 45
+notice_board_1_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_2_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_3_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_4_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_5_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_6_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_7_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_8_notices	model	1	0 0 0 -88 -55 0 88 55 15
+notice_board_empty	model	1	0 0 0 -88 -55 0 88 55 15
+nuclear_bomb	model	1	0 0 0 -120 48 -48 88 136 48
+nuclear_terminal	model	1	0 0 0 -80 3 -50 80 226 -48 -80 3 -48 80 8 50 -80 8 -48 -72 226 50 -72 8 48 80 226 50 72 8 -48 80 226 48 -72 224 -48 72 226 48
+old_cyborg_showcase	model	1	0 0 0 -64 0 -31 64 32 30 -48 32 -24 48 256 24 -78 88 -31 78 192 30
+old_sleeper_exhibit	model	1	0 0 0 -56 176 24 64 208 40 -56 144 -16 64 176 8 -71 0 -117 71 144 -32 -71 0 -80 71 88 117
+operating_table	model	1	0 0 0 72 104 -48 102 126 48 -102 80 -48 102 104 48 40 0 -48 72 16 -24 40 0 24 72 16 48 -24 24 -24 24 104 24 -56 0 -40 40 24 32
+ore_box	model	1	0 0 0 -88 0 -79 88 130 -64 -88 0 -64 88 16 79 -88 16 -64 -72 130 79 -72 16 64 88 130 79 72 16 -64 88 130 64
+ore_redemption	Service_Hatch	1	0 92 -50 -92 -1 0 92 3 100
+ore_redemption	model	1	0 0 0 -32 0 72 32 16 113 -100 0 -71 100 92 72
+ore_silo	model	2	0 0 0 -107 0 -48 98 192 48 -96 0 -77 48 224 77
+organ_harvester	Lid metal perimeter	1	0 93 -67 -64 0 0 64 12 171
+organ_harvester	model	1	0 0 0 -72 0 -56 72 96 112 -72 0 -112 72 134 -56
+pacman_generator	model	1	0 0 0 -103 0 -72 91 164 72 -88 0 -100 88 104 100
+pacman_generator_active	model	1	0 0 0 -103 0 -72 91 164 72 -88 0 -100 88 104 100
+pandemic_2200	model	1	0 0 0 -88 88 -64 88 189 -16 -96 136 -64 96 189 24 -99 0 -71 99 88 71
+pda_painter	model	1	0 0 0 -84 3 -56 84 137 56
+pepper_spray_refiller	model	1	0 0 0 -58 -56 0 58 56 29
+pew_left	model	1	0 0 0 -120 0 32 -80 64 48 80 0 32 120 64 48 -128 0 -56 128 121 -32 -128 40 -48 128 88 57
+pew_middle	model	1	0 0 0 -120 0 -48 -80 121 -32 -120 0 32 -80 64 48 80 0 -48 120 121 -32 80 0 32 120 64 48 -128 40 -56 128 121 -32 -128 40 -32 128 64 57
+pew_right	model	1	0 0 0 -120 0 32 -80 64 48 80 0 32 120 64 48 -128 40 -32 128 64 57 96 40 -32 128 88 56 -128 0 -56 128 121 -32
+photobooth	model	1	0 0 0 -116 2 -100 116 251 103
+photocopier	Service_Hatch	1	0 40 59 -76 -30 -1 75 0 4
+photocopier	model	1	0 0 0 -90 3 -59 90 128 -56 -90 3 -56 90 8 59 -90 8 -56 -88 145 56 -90 8 56 90 128 59 88 8 -56 90 145 56 -88 120 -56 88 145 56
+piano	model	1	0 0 0 -16 0 -104 16 104 -72 -24 0 32 24 104 88 -96 0 64 96 88 88 -97 64 -116 97 104 102
+piano_broken	model	1	0 0 0 -16 0 -104 16 104 -72 -24 0 32 24 104 88 -96 0 64 96 88 88 -97 64 -116 97 104 102
+picture_frame_photo_empty	model	1	0 0 0 -39 -39 -1 39 39 7
+picture_frame_portrait_fruit	model	1	0 0 0 -39 -39 -1 39 39 7
+picture_frame_portrait_monkey	model	1	0 0 0 -39 -39 -1 39 39 7
+picture_frame_portrait_rat	model	1	0 0 0 -39 -39 -1 39 39 7
+picture_frame_portrait_ratvar	model	1	0 0 0 -39 -39 -1 39 39 7
+pipe_dispenser	model	1	0 0 0 -107 2 -63 107 228 63
+pipe_scrubber	model	1	0 0 0 16 80 -24 80 136 0 -104 0 -40 107 80 40 -104 0 -59 16 164 59
+plank_barricade	model	1	0 0 0 -125 -2 -8 -32 56 8 -125 56 -22 125 152 0 -125 16 -8 125 208 8
+plank_barricade_snow	model	1	0 0 0 -125 -2 -8 -32 56 8 -125 56 -22 125 152 0 -125 16 -8 125 208 8
+plankman	model	1	0 0 0 -57 0 -47 58 91 47
+plankman_active	model	1	0 0 0 -57 0 -47 58 91 47
+plastic_chair	model	1	0 0 0 -54 56 -48 54 72 47 -40 0 -48 -32 24 8 32 0 -48 40 24 8 -48 0 -8 -40 72 40 40 0 -8 48 72 40 -48 40 -48 48 133 -24
+plastic_flaps	model	1	0 0 0 -128 0 -5 128 256 0
+plate_press	Press_Ram	1	0 0 0 -77 64 -24 6 77 29
+plate_press	model	1	0 0 0 -100 0 -75 100 32 75 -96 32 -64 24 128 -24 -88 104 -24 16 128 48 -56 72 -24 -16 128 24 16 32 -64 96 144 48
+platform_bamboo	model	1	0 0 0 -128 0 -128 128 96 128
+platform_bronze	model	1	0 0 0 -128 0 -128 128 96 128
+platform_cult	model	1	0 0 0 -128 0 -128 128 96 128
+platform_gold	model	1	0 0 0 -128 0 -128 128 96 128
+platform_hotel	model	1	0 0 0 -128 0 -128 128 96 128
+platform_iron	model	1	0 0 0 -128 0 -128 128 96 128
+platform_material	model	1	0 0 0 -128 0 -128 128 96 128
+platform_normal	model	1	0 0 0 -128 0 -128 128 96 128
+platform_paperframe	model	1	0 0 0 -128 0 -128 128 96 128
+platform_pizza	model	1	0 0 0 -128 0 -128 128 96 128
+platform_plastitanium	model	1	0 0 0 -128 0 -128 128 96 128
+platform_rusty	model	1	0 0 0 -128 0 -128 128 96 128
+platform_sandstone	model	1	0 0 0 -128 0 -128 128 96 128
+platform_shuttle	model	1	0 0 0 -128 0 -128 128 96 128
+platform_silver	model	1	0 0 0 -128 0 -128 128 96 128
+platform_uranium	model	1	0 0 0 -128 0 -128 128 96 128
+platform_wood	model	1	0 0 0 -128 0 -128 128 96 128
+plumbing_acclimator	model	1	0 0 0 -84 0 -74 84 143 74
+plumbing_bottler	model	1	0 0 0 -51 0 -42 51 24 42 -24 24 -32 24 120 16
+plumbing_buffer	model	1	0 0 0 -64 0 -64 64 161 64
+plumbing_disposer	model	1	0 0 0 -64 0 -64 64 68 64
+plumbing_fermenter	model	1	0 0 0 -89 0 -44 89 24 44 -80 24 -32 80 125 32 -88 24 -44 24 125 44
+plumbing_filter	model	1	0 0 0 -80 0 -80 80 19 80
+plumbing_grinder	model	1	0 0 0 -89 0 -44 89 40 44 -88 24 -44 24 125 44
+plumbing_input	model	1	0 0 0 -60 0 -60 60 19 60
+plumbing_iv	model	1	0 0 0 -58 0 -58 64 161 58
+plumbing_manifold	model	1	0 0 0 -80 0 -80 80 19 80
+plumbing_output	model	1	0 0 0 -60 0 -60 60 19 60
+plumbing_pill_press	model	1	0 0 0 -68 0 -56 68 155 56
+plumbing_pump	model	1	0 0 0 -65 0 -58 65 24 58 -56 24 -56 56 78 56
+plumbing_reaction_chamber	model	1	0 0 0 -71 0 -47 71 146 47
+plumbing_receiver	model	1	0 0 0 -56 0 -46 56 80 46 -32 80 -32 32 134 32
+plumbing_sender	model	1	0 0 0 -64 0 -64 64 19 64
+plumbing_splitter	model	1	0 0 0 -80 0 -80 80 19 80
+plumbing_synthesizer_booze	model	1	0 0 0 -77 0 -58 77 32 58 -64 32 -48 64 130 48
+plumbing_synthesizer_soda	model	1	0 0 0 -77 0 -58 77 32 58 -64 32 -48 64 130 48
+plumbing_tank	model	1	0 0 0 -64 0 -64 64 161 64
+plumbing_tap	model	1	0 0 0 -16 24 -24 16 120 8 -8 96 -32 8 120 16 -51 0 -42 51 24 42
+pod_control_computer	model	1	0 0 0 -65 0 -8 65 40 27 -64 0 -11 64 129 16
+portable_air_pump	model	1	0 0 0 -53 0 -44 56 152 44
+portable_air_scrubber	Connector	1	0 0 0 -17 19 -82 17 34 -58
+portable_air_scrubber	model	1	0 0 0 -85 0 -59 85 40 61 -80 32 -56 80 109 56
+portable_flasher	model	1	0 0 0 -31 0 -32 31 136 32
+portable_gravity	model	1	0 0 0 -80 80 -56 -48 120 -24 -80 80 24 80 120 40 -48 80 -40 80 120 -24 -40 80 -40 40 149 40 -82 0 -59 82 80 59
+portable_gravity_open	model	1	0 0 0 -80 80 -56 -48 120 -24 -80 80 24 80 120 40 -48 80 -40 80 120 -24 -40 80 -40 40 149 40 -82 0 -59 82 80 59
+portable_smes	model	1	0 0 0 -103 0 -75 103 134 75
+portable_smes_open	model	1	0 0 0 -103 0 -75 103 134 75
+power_connector	model	1	0 0 0 -104 0 -104 104 38 104
+power_connector_open	model	1	0 0 0 -104 0 -104 104 38 104
+prison_gate_scanner	model	1	0 0 0 -128 0 -16 -104 256 16 104 0 -16 128 256 16
+protolathe	Service_Hatch	1	63 201 60 -35 -54 0 36 0 1
+protolathe	model	1	0 0 0 -108 5 -64 108 226 64
+puddle	model	1	0 0 0 -128 1 -128 128 2 128
+puddle	puddle-splash_0	1	0 0 0 -128 1 -128 128 2 128
+puddle	puddle_0	1	0 0 0 -128 1 -128 128 2 128
+punching_bag	model	1	0 0 0 -8 216 -8 8 255 8 -37 12 -32 37 176 32 -24 12 -37 24 216 37
+quantum_pad	model	1	0 0 0 -16 0 -108 16 34 108 -108 0 -96 108 32 96
+quantum_server	model	1	0 0 0 -80 0 -52 79 237 52
+quartermaster_statue	model	1	0 0 0 40 72 -16 84 128 24 -56 112 -16 -40 168 16 -32 32 -24 40 233 24 -77 0 -77 80 32 77
+radiant_dance_machine	Mirror globe active 0	2	0 0 0 -48 94 -48 48 239 48 -64 112 -72 64 224 72
+radiant_dance_machine	Mirror globe broken	2	0 0 0 -48 94 -48 48 239 48 -64 112 -72 64 224 72
+radiant_dance_machine	Mirror globe idle	2	0 0 0 -48 94 -48 48 239 48 -64 112 -72 64 224 72
+radiant_dance_machine	model	1	0 0 0 -77 0 -40 77 24 40 -32 24 -16 48 116 8 -16 24 -32 16 116 32 -64 115 -32 64 116 32 -40 104 -40 40 116 40 -48 115 -40 48 116 40
+radioisotope_thermoelectric_generator	Service shutter	1	0 186 17 -10 -106 -2 10 1 3
+radioisotope_thermoelectric_generator	model	1	0 0 0 -78 0 -56 78 56 53 -24 72 -32 24 207 16 -56 72 0 24 192 8 8 72 16 16 192 40 -16 72 -59 -8 192 -32 24 72 -32 56 192 -16
+railing	corner	1	0 0 0 -128 0 -8 136 128 8 120 0 -256 136 128 -8
+railing	model	1	0 0 0 -96 40 -8 96 64 8 -128 104 -8 128 128 8 -128 0 -8 -96 128 8 -16 0 -8 16 128 8 96 0 -8 128 128 8
+railing_corner_post	model	1	0 0 0 -128 0 -8 -112 128 8 -128 40 -24 -96 64 8 -128 104 -24 -96 128 8
+railing_end	model	1	0 0 0 -128 0 -8 -112 128 8
+railing_end_flip	model	1	0 0 0 -128 0 -8 -112 128 8
+reagent_grinder	model	1	0 0 0 -20 0 -20 20 24 20 -16 24 -16 16 88 16
+receive_only_intercom	model	1	0 0 0 -56 148 -3 57 210 17
+recycler	Intake_Roller_0	1	0 0 0 -90 18 40 -53 69 92
+recycler	Intake_Roller_0_Spin	1	-71 44 66 -19 -26 -26 18 25 26
+recycler	Intake_Roller_1	1	0 0 0 -55 17 40 -18 70 92
+recycler	Intake_Roller_1_Spin	1	-36 44 66 -19 -27 -26 18 26 26
+recycler	Intake_Roller_2	1	0 0 0 -19 18 40 18 69 92
+recycler	Intake_Roller_2_Spin	1	0 44 66 -19 -26 -26 18 25 26
+recycler	Intake_Roller_3	1	0 0 0 17 17 40 53 70 92
+recycler	Intake_Roller_3_Spin	1	36 44 66 -19 -27 -26 17 26 26
+recycler	Intake_Roller_4	1	0 0 0 52 18 40 89 69 92
+recycler	Intake_Roller_4_Spin	1	71 44 66 -19 -26 -26 18 25 26
+recycler	model	1	0 0 0 -111 0 -73 111 98 -16 -111 0 -16 111 24 72 -80 24 56 111 98 72 -80 72 -16 80 98 56 -111 0 -16 -80 98 94 80 0 -16 111 98 94
+reflector_box	head_Beam_Port	1	0 0 0 -58 88 -16 -48 118 16 -16 88 -58 16 118 -48 -16 88 48 16 118 58 48 88 -16 58 118 16
+reflector_box	head_Diamond_Optical_Housing	1	0 0 0 -53 66 -53 53 136 53
+reflector_box	head_Optical_Window	1	0 0 0 -59 93 -16 -56 113 16 -16 93 -59 16 113 -56 -16 93 56 16 113 59 56 93 -16 59 113 16
+reflector_box	head_Rotor_Hub	1	0 0 0 -21 38 -21 21 69 21
+reflector_box	model	1	0 0 0 -86 0 -16 86 16 16 -16 0 -86 16 16 86 -48 0 -48 48 32 48 -48 39 -48 48 40 48
+reflector_double	head_Optical_Cassette	1	0 0 0 -83 67 -20 83 128 20
+reflector_double	head_Rotor_Hub	1	0 0 0 -21 38 -21 21 69 21
+reflector_double	model	1	0 0 0 -86 0 -16 86 16 16 -16 0 -86 16 16 86 -80 39 -16 80 40 16 -48 0 -48 48 32 48
+reflector_single	head_Optical_Cassette	1	0 0 0 -83 67 -20 83 128 20
+reflector_single	head_Rear_Service_Panel	1	0 0 0 -72 76 17 72 118 18
+reflector_single	head_Rotor_Hub	1	0 0 0 -21 38 -21 21 69 21
+reflector_single	model	1	0 0 0 -86 0 -16 86 16 16 -16 0 -86 16 16 86 -80 39 -16 80 40 16 -48 0 -48 48 32 48
+requests_console_emergency	model	1	0 0 0 -32 -60 0 64 -32 43 -75 -40 0 69 66 24
+requests_console_high_priority	model	1	0 0 0 -32 -60 0 64 -32 43 -75 -40 0 69 66 24
+requests_console_new_message	model	1	0 0 0 -32 -60 0 64 -32 43 -75 -40 0 69 66 24
+requests_console_normal	model	1	0 0 0 -32 -60 0 64 -32 43 -75 -40 0 69 66 24
+requests_console_off	model	1	0 0 0 -32 -60 0 64 -32 43 -75 -40 0 69 66 24
+requests_console_panel_open	model	1	0 0 0 -32 -60 0 64 -40 43 -75 -40 0 69 66 24
+rescue_jaws_cabinet	handle	1	0 36 19 -15 -58 0 15 -48 3
+rescue_jaws_cabinet	model	1	0 0 0 -64 -36 0 64 36 16
+research_server	HDD_Panel_Open	1	0 0 0 -67 12 58 67 50 64 -67 12 64 67 16 99
+research_server	Service_Hatch	1	-52 105 55 -38 -47 0 37 0 1
+research_server	model	1	0 0 0 -105 5 -59 105 205 59
+restaurant_portal	Service_Hatch	1	106 134 24 -7 -40 0 8 1 3
+restaurant_portal	model	1	0 0 0 -100 0 -27 100 16 27 -100 16 -27 -80 254 27 -80 16 -8 100 254 0 80 16 -27 100 254 27 -80 192 -27 80 254 27
+ripley_wreckage	model	1	0 0 0 56 0 -40 112 160 71 -114 0 -40 80 64 71 -96 24 -72 104 195 16
+roulette_table	model	1	0 0 0 -112 0 -106 112 92 109
+safe	Safe_Door	1	-67 26 56 0 -1 0 134 128 15
+safe	model	1	0 0 0 -80 12 -63 80 167 56
+sandbags	center	1	0 0 0 -128 0 -128 128 96 128
+sandbags	corner	1	0 0 0 -72 0 -128 128 96 72
+sandbags	cornerOpen	1	0 0 0 -72 0 -128 72 96 72 72 0 -72 128 96 72
+sandbags	end	1	0 0 0 -72 0 -72 128 96 72
+sandbags	single	1	0 0 0 -72 0 -72 72 96 72
+sandbags	straight	1	0 0 0 -128 0 -72 128 96 72
+sandbags	tee	1	0 0 0 -128 0 -128 128 96 72
+scanner_gate	Service_Hatch	1	0 248 24 -24 -19 0 -23 0 1 23 -19 0 24 0 1 -24 -16 0 24 0 1
+scanner_gate	model	1	0 0 0 -126 0 -24 -104 254 24 104 0 -24 126 254 24 -126 224 -24 126 254 25
+security_barricade	model	2	0 0 0 -96 0 -116 116 16 116 -116 0 -112 -96 208 112 96 0 -112 116 208 112 -112 0 -116 112 224 -96 -112 0 96 112 224 116 -116 160 -116 116 231 116
+security_camera_emp	model	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_in_use	Body_1	1	0 0 0 -4 -24 0 4 32 24 -4 -16 24 4 16 96
+security_camera_in_use	Body_2	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_in_use	Body_3	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_in_use	Body_4	1	0 0 0 -4 -24 0 4 32 16 -4 -24 56 4 16 88 -4 -16 16 4 24 56
+security_camera_in_use	Body_5	1	0 0 0 -4 -24 0 4 32 24 -4 -32 72 4 8 96 -4 -24 24 4 16 72
+security_camera_in_use	Body_6	1	0 0 0 -4 -24 0 4 32 32 -4 -32 24 4 16 88
+security_camera_in_use	model	1	0 0 0 -4 -24 0 4 32 88
+security_camera_off	model	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_on	Body_1	1	0 0 0 -4 -24 0 4 32 24 -4 -16 24 4 16 96
+security_camera_on	Body_2	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_on	Body_3	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_on	Body_4	1	0 0 0 -4 -24 0 4 32 16 -4 -24 56 4 16 88 -4 -16 16 4 24 56
+security_camera_on	Body_5	1	0 0 0 -4 -24 0 4 32 24 -4 -32 72 4 8 96 -4 -24 24 4 16 72
+security_camera_on	Body_6	1	0 0 0 -4 -24 0 4 32 32 -4 -32 24 4 16 88
+security_camera_on	model	1	0 0 0 -4 -24 0 4 32 88
+security_camera_panel_open	Body_1	1	0 0 0 -4 -24 0 4 32 24 -4 -16 24 4 16 96
+security_camera_panel_open	Body_2	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_panel_open	Body_3	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 96
+security_camera_panel_open	Body_4	1	0 0 0 -4 -24 0 4 32 16 -4 -24 56 4 16 88 -4 -16 16 4 24 56
+security_camera_panel_open	Body_5	1	0 0 0 -4 -24 0 4 32 24 -4 -32 72 4 8 96 -4 -24 24 4 16 72
+security_camera_panel_open	Body_6	1	0 0 0 -4 -24 0 4 32 32 -4 -32 24 4 16 88
+security_camera_panel_open	model	1	0 0 0 -4 -24 0 4 32 88
+security_camera_xray_emp	model	1	0 0 0 -4 -16 64 4 40 96 -4 -24 0 4 32 72
+security_camera_xray_in_use	Body_1	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_in_use	Body_2	1	0 0 0 -4 -24 0 4 32 24 -4 -16 24 4 16 96 -4 -24 56 4 32 88
+security_camera_xray_in_use	Body_3	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_in_use	Body_4	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_in_use	Body_5	1	0 0 0 -4 -24 0 4 32 24 -4 -32 24 4 16 104
+security_camera_xray_in_use	Body_6	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 104
+security_camera_xray_in_use	model	1	0 0 0 -4 -24 0 4 32 88
+security_camera_xray_off	model	1	0 0 0 -4 -16 64 4 40 96 -4 -24 0 4 32 72
+security_camera_xray_on	Body_1	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_on	Body_2	1	0 0 0 -4 -24 0 4 32 24 -4 -16 24 4 16 96 -4 -24 56 4 32 88
+security_camera_xray_on	Body_3	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_on	Body_4	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_on	Body_5	1	0 0 0 -4 -24 0 4 32 24 -4 -32 24 4 16 104
+security_camera_xray_on	Body_6	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 104
+security_camera_xray_on	model	1	0 0 0 -4 -24 0 4 32 88
+security_camera_xray_panel_open	Body_1	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_panel_open	Body_2	1	0 0 0 -4 -24 0 4 32 24 -4 -16 24 4 16 96 -4 -24 56 4 32 88
+security_camera_xray_panel_open	Body_3	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_panel_open	Body_4	1	0 0 0 -4 -24 0 4 32 96
+security_camera_xray_panel_open	Body_5	1	0 0 0 -4 -24 0 4 32 24 -4 -32 24 4 16 104
+security_camera_xray_panel_open	Body_6	1	0 0 0 -4 -24 0 4 32 24 -4 -24 24 4 16 104
+security_camera_xray_panel_open	model	1	0 0 0 -4 -24 0 4 32 88
+seed_extractor	Service_Hatch	1	-18 166 51 -50 -78 0 50 1 5
+seed_extractor	model	1	0 0 0 -82 3 -52 48 212 52 48 3 -48 107 136 -40 48 3 -40 107 8 48 48 8 40 107 136 48 104 8 -40 107 136 40 48 128 -40 104 136 40
+serving_dish	model	1	0 0 0 -102 1 -57 102 40 57
+sheetifier	model	1	0 0 0 -102 1 -72 102 72 72 -96 72 -56 -32 178 56 -32 72 -56 96 168 40
+shield_wall_generator	Wiring_Hatch	1	0 26 26 -21 0 -1 21 17 2
+shield_wall_generator	model	1	0 0 0 -54 0 -54 54 24 54 -48 48 -16 48 203 16 -40 144 -40 40 203 40
+shower_frame	model	1	0 0 0 -19 -17 -11 19 16 0 -16 -16 32 16 8 62 -8 -8 0 8 8 32
+shuttle_chair	Safety_Restraint	1	0 154 -27 -24 -55 -5 24 5 3 -30 -42 51 30 -10 64 -30 -18 -5 30 5 35 -30 -55 -5 30 -54 59
+shuttle_chair	model	1	0 0 0 -32 0 -16 32 72 40 -32 0 -39 32 171 -16 -43 40 -39 43 96 40
+shuttle_heater	model	1	0 0 0 -113 0 -93 113 128 -88 -113 0 -88 113 16 96 -113 16 -88 -112 128 96 112 16 -88 113 128 88 -112 120 -88 112 144 88 -112 16 88 113 128 113
+shuttle_huge_engine	core	2	0 0 0 -384 0 -384 384 256 -352 -272 48 240 -160 208 384 -176 160 336 176 224 384 144 48 336 272 224 384 -176 32 336 224 96 384 -288 32 224 288 224 336 -384 0 -288 384 240 -192 -384 0 -64 384 256 96 -368 32 -352 368 224 224 -304 0 -352 304 256 224
+shuttle_large_engine	core	2	0 0 0 -256 0 -256 256 256 -224 -176 64 208 -112 192 256 112 64 208 176 192 256 -80 160 208 80 224 256 -112 32 208 112 96 256 -144 48 208 -64 224 256 64 48 208 144 224 256 -208 32 -224 208 224 208 -192 0 -224 192 256 176 -256 48 -224 256 208 176
+shuttle_propulsion	core	1	0 0 0 -128 0 -128 128 256 -96 -56 0 -96 56 232 56 -80 32 -56 80 224 104 -104 32 -96 104 224 88
+shuttle_propulsion_left	core	1	0 0 0 -128 0 -128 128 256 -96 -56 0 -96 56 232 56 -80 32 -56 80 224 104 -104 32 -96 104 224 88
+shuttle_propulsion_right	core	1	0 0 0 -128 0 -128 128 256 -96 -56 0 -96 56 232 56 -80 32 -56 80 224 104 -104 32 -96 104 224 88
+sink_greyscale	model	1	0 0 0 -16 0 -32 16 138 0 -50 80 -37 50 120 37
+skeletal_minibar	model	1	0 0 0 -96 40 -48 -80 133 -32 80 40 -48 96 133 -32 -96 120 -48 96 133 50 -96 0 32 -80 133 50 80 0 32 96 133 50 -98 0 -48 98 40 48
+skeleton_mannequin	model	1	0 0 0 -24 0 -8 24 16 25 -24 16 -8 24 216 8 -16 176 -15 16 230 16 -47 88 0 47 176 16
+skill_station	model	1	0 0 0 -107 0 -48 104 24 64 -107 24 -40 0 88 56 -32 224 -68 107 246 68 -104 88 -16 -64 240 0 -32 0 -64 104 246 0
+slime_processor	Service_Hatch	1	42 83 46 -13 -54 0 14 1 6
+slime_processor	model	1	0 0 0 -56 3 -48 56 182 -40 -56 3 -40 56 8 48 -56 8 -40 -48 182 48 -48 8 40 56 182 48 48 8 -40 56 182 40 -62 112 -50 62 182 50
+slot_machine	model	1	0 0 0 -56 0 -42 72 194 43
+slot_machine_broken	model	1	0 0 0 -56 0 -42 72 194 43
+small_law_rack	model	1	0 0 0 -82 0 -41 82 136 41
+small_steps	model	1	0 0 0 -128 0 -66 128 96 0 -128 0 0 128 48 66
+smartfridge	Service_Hatch	1	63 51 87 -20 -30 -1 19 1 0
+smartfridge	model	1	0 0 0 -84 10 -90 94 244 90
+smes	Captive_Screw_1	1	53 100 98 -106 -72 -3 0 75 12
+smes	model	1	0 0 0 -101 0 -101 101 200 101
+smoke_machine	model	1	0 0 0 -88 0 -75 88 134 75
+snowman	model	1	0 0 0 -48 88 -40 48 152 40 -32 96 -32 32 208 48 -64 0 -53 64 96 56
+soda_dispenser	model	1	0 0 0 -84 0 -45 84 136 -24 -84 0 -24 84 24 54 -84 104 -24 84 136 40 -80 24 8 80 136 32
+sofa_corner	model	1	0 0 0 -128 72 -80 -96 121 120 -128 40 -104 128 72 126 -120 0 72 120 72 104 -128 0 -125 128 120 -72
+sofa_left	model	1	0 0 0 -120 0 -48 -80 121 -32 -120 0 32 -80 72 48 80 0 -48 120 121 -32 80 0 32 120 72 48 -128 40 -56 128 121 -32 -128 40 -32 128 72 57
+sofa_middle	model	1	0 0 0 -120 0 -48 -80 121 -32 -120 0 32 -80 72 48 80 0 -48 120 121 -32 80 0 32 120 72 48 -128 40 -56 128 121 -32 -128 40 -32 128 72 57
+sofa_right	model	1	0 0 0 -120 0 -48 -80 121 -32 -120 0 32 -80 72 48 80 0 -48 120 121 -32 80 0 32 120 72 48 -128 40 -56 128 121 -32 -128 40 -32 128 72 57
+soil_bed	model	1	0 0 0 -87 0 -87 87 16 87
+solar_panel	base	1	0 0 0 -52 0 -16 52 8 16 -16 8 -16 16 80 16 -16 0 -52 16 8 52
+solar_panel	head	1	0 82 0 -83 -5 -83 83 2 83
+solar_panel_broken	base	1	0 0 0 -52 0 -16 52 8 16 -16 8 -16 16 80 16 -16 0 -52 16 8 52
+solar_panel_broken	head	1	0 82 0 -77 -5 -77 83 2 83
+solar_tracker	base	1	0 0 0 -52 0 -16 52 8 16 -16 8 -16 16 80 16 -16 0 -52 16 8 52
+solar_tracker	head	1	0 82 0 -16 -5 -95 16 1 40 -48 -5 40 48 1 83 -71 -5 -88 71 1 -40
+space_heater	Service_Hatch	1	-81 86 28 8 -25 0 9 -24 4 1 -25 0 9 0 1
+space_heater	model	1	0 0 0 -85 0 -32 82 154 32
+spirit_board	model	1	0 0 0 -77 104 -46 77 122 46 -40 0 -32 40 16 32 -56 72 -8 56 122 8 -16 16 -16 16 122 16
+stacking_machine_console	model	1	0 0 0 -32 16 -32 32 224 16 -72 112 16 72 128 61 -79 112 -32 79 224 16
+stairs	model	1	0 0 0 -128 0 -128 128 64 128 -128 64 -64 128 128 128 -128 128 0 128 192 128 -128 192 64 128 256 128
+stairs_frame	model	1	0 0 0 -117 2 80 117 64 112 -112 80 -32 -96 176 32 96 80 -32 112 176 32 -117 168 -112 117 240 -40 -117 64 -8 117 136 64
+stairs_frame_wood	model	1	0 0 0 -117 2 80 117 64 112 -112 80 -32 -96 176 32 96 80 -32 112 176 32 -117 168 -112 117 240 -40 -117 64 -8 117 136 64
+stasis	model	1	0 0 0 -50 0 -128 -32 112 -96 32 0 -128 50 112 -96 -50 48 -128 50 122 -88 -48 40 -96 48 72 104 -40 0 -64 32 72 96
+stasis	stasis_v3_broken	1	0 0 0 -56 0 -128 -32 112 -96 32 0 -128 56 120 -96 -56 48 -128 56 122 -88 -48 40 -96 48 72 104 -56 0 -64 56 48 32 -40 0 -64 40 72 96
+stasis	stasis_v3_maintenance	1	0 0 0 -56 0 -128 -32 112 -96 32 0 -128 56 112 -96 -56 48 -128 56 122 -88 -48 40 -96 48 72 104 -40 0 -64 32 72 96
+station_bed	model	1	0 0 0 -112 0 -40 -96 72 -32 -112 0 32 -96 72 48 96 0 -40 112 80 -32 96 0 32 112 72 48 -120 48 -48 120 72 48
+station_intercom_broadcasting	model	1	0 0 0 -60 -30 0 60 30 19
+station_intercom_listening	model	1	0 0 0 -60 -30 0 60 30 19
+station_intercom_off	model	1	0 0 0 -60 -30 0 60 30 18
+station_intercom_quiet	model	1	0 0 0 -60 -30 0 60 30 18
+station_intercom_two_way	model	1	0 0 0 -60 -30 0 60 30 19
+stationary_tank	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j111	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j111	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j111	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j111	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j111	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j111	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j111	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j12	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j12	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j12	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j12	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j12	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j12	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j12	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j127	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j127	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j127	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j127	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j127	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j127	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j127	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j13	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j13	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j13	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j13	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j13	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j13	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j13	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j141	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j141	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j141	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j141	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j141	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j141	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j141	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j143	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j143	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j143	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j143	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j143	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j143	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j143	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j15	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j15	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j15	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j15	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j15	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j15	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j15	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j157	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j157	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j157	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j157	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j157	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j157	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j157	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j159	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j159	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j159	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j159	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j159	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j159	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j159	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j175	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j175	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j175	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j175	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j175	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j175	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j175	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j191	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j191	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j191	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j191	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j191	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j191	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j191	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j207	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j207	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j207	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j207	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j207	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j207	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j207	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j21	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j21	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j21	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j21	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j21	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j21	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j21	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j223	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j223	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j223	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j223	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j223	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j223	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j223	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j239	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j239	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j239	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j239	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j239	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j239	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j239	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j255	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j255	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j255	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j255	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j255	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j255	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j255	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j29	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j29	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j29	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j29	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j29	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j29	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j29	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j31	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j31	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j31	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j31	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j31	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j31	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j31	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j4	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j4	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j4	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j4	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j4	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j4	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j4	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j47	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j47	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j47	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j47	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j47	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j47	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j47	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j5	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j5	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j5	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j5	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j5	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j5	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j5	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j63	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j63	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j63	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j63	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j63	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j63	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j63	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j79	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j79	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j79	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j79	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j79	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j79	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j79	tee	1	0 0 0 -128 0 -128 128 235 120
+stationary_tank_j95	center	1	0 0 0 -128 29 -128 128 235 128
+stationary_tank_j95	corner	1	0 0 0 -96 192 -128 128 235 96 -123 0 -128 128 192 120
+stationary_tank_j95	cornerOpen	1	0 0 0 -123 0 -128 128 192 120 -96 176 -128 128 235 96
+stationary_tank_j95	end	1	0 0 0 -123 0 -123 128 160 123 -112 0 -112 128 232 112
+stationary_tank_j95	single	1	0 0 0 -112 0 -112 112 232 112 -123 0 -123 123 160 123
+stationary_tank_j95	straight	1	0 0 0 -128 0 -123 128 232 123
+stationary_tank_j95	tee	1	0 0 0 -128 0 -128 128 235 120
+status_display_ai_awesome	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_bsod	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_confused	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_dead	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_download	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_facepalm	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_friend	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_hal	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_happy	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_neutral	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_off	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_sad	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_sal	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_surprised	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_thinking	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_trollface	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_unsure	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_urist	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_ai_veryhappy	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_biohazard	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_blank	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_bluealert	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_default	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_deltaalert	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_greenalert	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_lockdown	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_radiation	model	1	0 0 0 -99 -66 0 93 78 24
+status_display_redalert	model	1	0 0 0 -99 -66 0 93 78 24
+stepladder	model	1	0 0 0 -64 0 72 64 80 96 -64 0 -96 64 80 -64 -64 80 24 64 256 56 -64 80 -56 64 256 -24 -72 120 -64 72 256 64
+storage_rack	model	1	0 0 0 -112 0 -72 112 16 80 -112 16 -72 -88 56 80 88 16 -72 112 56 72 -88 80 -72 88 88 80 -88 16 72 112 80 80 -112 0 -80 112 120 -72
+stove	model	1	0 0 0 -97 0 -78 97 131 78
+suit_storage	model	1	0 0 0 -62 0 88 -48 184 109 -56 0 -46 56 24 48 -56 0 -24 -40 214 88 -56 144 -46 56 214 48 -40 24 -46 56 214 -24 24 24 -24 56 214 40
+suit_storage	suit_storage_v3_closed	1	0 0 0 -55 0 -46 56 214 46
+suit_storage	suit_storage_v3_locked	1	0 0 0 -55 0 -46 56 214 46
+suit_storage	suit_storage_v3_maintenance	1	0 0 0 -55 0 -89 56 214 46
+suit_storage	suit_storage_v3_uv	1	0 0 0 -55 0 -46 56 214 46
+suit_storage	suit_storage_v3_uvstrong	1	0 0 0 -55 0 -46 56 214 46
+supermatter	crystal	2	0 0 0 -32 144 -48 32 240 48 -32 32 -48 80 176 80 -92 8 -80 93 128 64
+supermatter	crystalPsy	2	0 0 0 -32 144 -48 32 240 48 -32 32 -48 80 176 80 -92 8 -80 93 128 64
+supermatter	hat	1	0 0 0 -16 216 -21 24 240 21
+supermatter	model	1	0 0 0 -95 0 -95 95 32 95
+supermatter_glow	crystal	2	0 0 0 -32 144 -48 32 240 48 -32 32 -48 80 176 80 -92 8 -80 93 128 64
+supermatter_glow	crystalPsy	2	0 0 0 -32 144 -48 32 240 48 -32 32 -48 80 176 80 -92 8 -80 93 128 64
+supermatter_glow	hat	1	0 0 0 -16 216 -21 24 240 21
+supermatter_glow	model	1	0 0 0 -95 0 -95 95 32 95
+superpacman	model	1	0 0 0 -56 0 -59 54 96 59
+superpacman_active	model	1	0 0 0 -56 0 -59 54 96 59
+syndicate_pinata	model	1	0 0 0 -8 184 -8 8 256 8 40 168 -24 117 192 24 -56 78 -24 -24 160 24 40 136 -24 88 216 24 24 78 -24 72 232 24 -60 104 -25 72 168 25
+syndicate_singularity_beacon	model	1	0 0 0 -32 2 -117 32 32 117 -117 2 -40 117 32 40
+syndicate_sleeper	Canopy end 1	1	0 101 -82 -64 -16 -7 64 3 -6 -56 -13 98 56 3 178 -68 -5 -7 68 11 98 -64 -16 -7 64 -15 190
+syndicate_sleeper	model	1	0 0 0 -71 0 -117 71 111 -80 -71 0 -80 71 88 117
+syndicate_turret	model	1	0 0 0 -48 64 64 -24 80 107 24 64 64 48 80 107 -48 40 -48 48 89 64 -75 0 -66 75 40 72
+table_alien_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_alien_table	corner	1	0 0 0 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_alien_table	cornerOpen	1	0 0 0 96 0 -120 120 96 -96 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_alien_table	end	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 -103 80 -103 129 96 103
+table_alien_table	single	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 80 16 -96 96 96 -80 80 16 80 96 96 96 -103 80 -103 103 96 103
+table_alien_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_alien_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_alien_table_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 32 128 256 48
+table_brass_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_brass_table	corner	1	0 0 0 -96 16 80 -80 96 96 -103 80 -129 129 96 88
+table_brass_table	cornerOpen	1	0 0 0 96 0 -120 120 96 -96 -96 16 80 -80 96 96 -103 80 -129 129 96 88
+table_brass_table	end	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 -88 80 -88 129 96 88
+table_brass_table	single	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 80 16 -96 96 96 -80 80 16 80 96 96 96 -88 80 -88 88 96 88
+table_brass_table	straight	1	0 0 0 -129 80 -88 129 96 88
+table_brass_table	tee	1	0 0 0 -129 80 -129 129 96 88
+table_brass_table_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -112 16 32 128 256 48 -128 216 -48 -88 256 32 88 216 -48 128 256 32
+table_fancy_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_black	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_black	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_black	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_black	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_black	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_black	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_black	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_black_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_blue	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_blue	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_blue	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_blue	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_blue	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_blue	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_blue	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_blue_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_cyan	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_cyan	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_cyan	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_cyan	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_cyan	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_cyan	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_cyan	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_cyan_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_green	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_green	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_green	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_green	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_green	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_green	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_green	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_green_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_orange	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_orange	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_orange	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_orange	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_orange	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_orange	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_orange	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_orange_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_purple	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_purple	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_purple	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_purple	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_purple	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_purple	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_purple	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_purple_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_red	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_red	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_red	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_red	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_red	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_red	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_red	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_red_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_royalblack	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_royalblack	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_royalblack	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_royalblack	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_royalblack	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_royalblack	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_royalblack	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_royalblack_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_fancy_table_royalblue	center	1	0 0 0 -129 84 -129 129 96 129
+table_fancy_table_royalblue	corner	1	0 0 0 -96 0 80 -80 96 96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_royalblue	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 56 -120 -88 96 103 -96 56 88 129 96 103 -103 80 -129 129 96 88
+table_fancy_table_royalblue	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 56 -96 -88 96 103 -103 56 -103 129 96 -88 -96 56 88 129 96 103 -88 80 -88 129 96 88
+table_fancy_table_royalblue	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 56 -103 103 96 103
+table_fancy_table_royalblue	straight	1	0 0 0 -129 61 -103 129 96 -88 -129 61 88 129 96 103 -129 80 -88 129 96 88
+table_fancy_table_royalblue	tee	1	0 0 0 -129 61 88 129 96 103 -129 80 -129 129 96 88
+table_fancy_table_royalblue_flipped	model	1	0 0 0 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 -48 128 40 48 -128 16 8 128 256 48
+table_glass_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_glass_table	corner	1	0 0 0 -96 0 80 -80 96 96 -103 80 -129 129 96 103
+table_glass_table	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 80 -129 129 96 103
+table_glass_table	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 80 -103 129 96 103
+table_glass_table	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 80 -103 103 96 103
+table_glass_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_glass_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_glass_table_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 32 128 256 48
+table_plasmaglass_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_plasmaglass_table	corner	1	0 0 0 -96 0 80 -80 96 96 -103 80 -129 129 96 103
+table_plasmaglass_table	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 80 -129 129 96 103
+table_plasmaglass_table	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 80 -103 129 96 103
+table_plasmaglass_table	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 80 -103 103 96 103
+table_plasmaglass_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_plasmaglass_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_plasmaglass_table_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 32 128 256 48
+table_plastitaniumglass_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_plastitaniumglass_table	corner	1	0 0 0 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_plastitaniumglass_table	cornerOpen	1	0 0 0 96 0 -120 120 96 -96 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_plastitaniumglass_table	end	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 -103 80 -103 129 96 103
+table_plastitaniumglass_table	single	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 80 16 -96 96 96 -80 80 16 80 96 96 96 -103 80 -103 103 96 103
+table_plastitaniumglass_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_plastitaniumglass_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_poker_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_poker_table	corner	1	0 0 0 -96 0 80 -80 96 96 -103 80 -129 129 96 103
+table_poker_table	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 80 -129 129 96 103
+table_poker_table	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 80 -103 129 96 103
+table_poker_table	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 80 -103 103 96 103
+table_poker_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_poker_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_poker_table_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 32 128 256 48
+table_reinforced_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_reinforced_table	corner	1	0 0 0 -96 16 80 -80 96 96 -103 80 -129 129 96 88
+table_reinforced_table	cornerOpen	1	0 0 0 96 0 -120 120 96 -96 -96 16 80 -80 96 96 -103 80 -129 129 96 88
+table_reinforced_table	end	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 -88 80 -88 129 96 88
+table_reinforced_table	single	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 80 16 -96 96 96 -80 80 16 80 96 96 96 -88 80 -88 88 96 88
+table_reinforced_table	straight	1	0 0 0 -129 80 -88 129 96 88
+table_reinforced_table	tee	1	0 0 0 -129 80 -129 129 96 88
+table_rglass_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_rglass_table	corner	1	0 0 0 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_rglass_table	cornerOpen	1	0 0 0 96 0 -120 120 96 -96 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_rglass_table	end	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 -103 80 -103 129 96 103
+table_rglass_table	single	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 80 16 -96 96 96 -80 80 16 80 96 96 96 -103 80 -103 103 96 103
+table_rglass_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_rglass_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_rollingtable	model	1	0 0 0 -120 0 -120 -96 96 -96 -120 0 96 -96 96 120 96 0 -120 120 96 -96 96 0 96 120 96 120 -128 80 -128 128 96 128
+table_rplasmaglass_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_rplasmaglass_table	corner	1	0 0 0 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_rplasmaglass_table	cornerOpen	1	0 0 0 96 0 -120 120 96 -96 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_rplasmaglass_table	end	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 -103 80 -103 129 96 103
+table_rplasmaglass_table	single	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 80 16 -96 96 96 -80 80 16 80 96 96 96 -103 80 -103 103 96 103
+table_rplasmaglass_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_rplasmaglass_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_table_greyscale	center	1	0 0 0 -129 88 -129 129 96 129
+table_table_greyscale	corner	1	0 0 0 -96 0 80 -80 96 96 -103 80 -129 129 96 103
+table_table_greyscale	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 80 -129 129 96 103
+table_table_greyscale	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 80 -103 129 96 103
+table_table_greyscale	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 80 -103 103 96 103
+table_table_greyscale	straight	1	0 0 0 -129 84 -103 129 96 103
+table_table_greyscale	tee	1	0 0 0 -129 84 -129 129 96 103
+table_table_greyscale_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 32 128 256 48
+table_titaniumglass_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_titaniumglass_table	corner	1	0 0 0 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_titaniumglass_table	cornerOpen	1	0 0 0 96 0 -120 120 96 -96 -96 16 80 -80 96 96 -103 80 -129 129 96 103
+table_titaniumglass_table	end	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 -103 80 -103 129 96 103
+table_titaniumglass_table	single	1	0 0 0 -96 16 -96 -80 96 -80 -96 16 80 -80 96 96 80 16 -96 96 96 -80 80 16 80 96 96 96 -103 80 -103 103 96 103
+table_titaniumglass_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_titaniumglass_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_wood_table	center	1	0 0 0 -129 84 -129 129 96 129
+table_wood_table	corner	1	0 0 0 -96 0 80 -80 96 96 -103 80 -129 129 96 103
+table_wood_table	cornerOpen	1	0 0 0 -96 0 80 -80 96 96 96 0 -120 120 96 -96 -103 80 -129 129 96 103
+table_wood_table	end	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 -103 80 -103 129 96 103
+table_wood_table	single	1	0 0 0 -96 0 -96 -80 96 -80 -96 0 80 -80 96 96 80 0 -96 96 96 -80 80 0 80 96 96 96 -103 80 -103 103 96 103
+table_wood_table	straight	1	0 0 0 -129 84 -103 129 96 103
+table_wood_table	tee	1	0 0 0 -129 84 -129 129 96 103
+table_wood_table_flipped	model	1	0 0 0 -128 0 -48 -88 40 48 88 0 -48 128 40 32 -128 216 -48 -88 256 32 88 216 -48 128 256 32 -128 0 32 128 256 48
+tank_compressor	Compression_Door	1	-63 17 55 0 -1 0 74 129 6
+tank_compressor	model	1	0 0 0 -84 0 -56 84 215 56
+tank_dispenser	model	1	0 0 0 -72 4 -60 -16 176 55 -73 4 -48 85 178 40
+tank_holder	holder_anesthetic_Body	1	0 0 0 -26 15 -24 26 152 24
+tank_holder	holder_anesthetic_Handle	1	0 0 0 -15 161 -6 18 168 6
+tank_holder	holder_anesthetic_Valve	1	0 0 0 -9 151 -8 9 165 8
+tank_holder	holder_anesthetic_warning_Body	1	0 0 0 -26 15 -24 26 152 24
+tank_holder	holder_anesthetic_warning_Handle	1	0 0 0 -15 161 -6 18 168 6
+tank_holder	holder_anesthetic_warning_Valve	1	0 0 0 -9 151 -8 9 165 8
+tank_holder	holder_emergency_Handle	1	0 0 0 -15 97 -6 18 104 6
+tank_holder	holder_emergency_Valve	1	0 0 0 -9 87 -8 9 101 8
+tank_holder	holder_emergency_clown_Handle	1	0 0 0 -15 97 -6 18 104 6
+tank_holder	holder_emergency_clown_Valve	1	0 0 0 -9 87 -8 9 101 8
+tank_holder	holder_emergency_engi_Handle	1	0 0 0 -15 97 -6 18 104 6
+tank_holder	holder_emergency_engi_Valve	1	0 0 0 -9 87 -8 9 101 8
+tank_holder	holder_extinguisher_Body	1	0 0 0 -26 15 -24 26 139 24
+tank_holder	holder_extinguisher_Handle	1	0 0 0 -13 149 -6 20 157 6
+tank_holder	holder_extinguisher_Hose	1	0 0 0 -31 69 -11 -24 152 -3 -24 144 -11 -8 152 -3
+tank_holder	holder_extinguisher_Nozzle	1	0 0 0 1 154 -5 36 176 5
+tank_holder	holder_extinguisher_Valve	1	0 0 0 -9 138 -8 9 152 8
+tank_holder	holder_foam_extinguisher_Body	1	0 0 0 -26 15 -24 26 139 24
+tank_holder	holder_foam_extinguisher_Handle	1	0 0 0 -13 149 -6 20 157 6
+tank_holder	holder_foam_extinguisher_Hose	1	0 0 0 -31 69 -11 -24 152 -3 -24 144 -11 -8 152 -3
+tank_holder	holder_foam_extinguisher_Nozzle	1	0 0 0 1 154 -5 36 176 5
+tank_holder	holder_foam_extinguisher_Valve	1	0 0 0 -9 138 -8 9 152 8
+tank_holder	holder_generic_Body	1	0 0 0 -26 15 -24 26 152 24
+tank_holder	holder_generic_Handle	1	0 0 0 -15 161 -6 18 168 6
+tank_holder	holder_generic_Valve	1	0 0 0 -9 151 -8 9 165 8
+tank_holder	holder_oxygen_Body	1	0 0 0 -26 15 -24 26 152 24
+tank_holder	holder_oxygen_Handle	1	0 0 0 -15 161 -6 18 168 6
+tank_holder	holder_oxygen_Valve	1	0 0 0 -9 151 -8 9 165 8
+tank_holder	holder_oxygen_f_Body	1	0 0 0 -26 15 -24 26 152 24
+tank_holder	holder_oxygen_f_Handle	1	0 0 0 -15 161 -6 18 168 6
+tank_holder	holder_oxygen_f_Valve	1	0 0 0 -9 151 -8 9 165 8
+tank_holder	holder_oxygen_fr_Body	1	0 0 0 -26 15 -24 26 152 24
+tank_holder	holder_oxygen_fr_Handle	1	0 0 0 -15 161 -6 18 168 6
+tank_holder	holder_oxygen_fr_Valve	1	0 0 0 -9 151 -8 9 165 8
+tank_holder	model	1	0 0 0 -40 16 -8 40 84 8 -16 32 -16 16 84 16 -32 72 -36 32 80 36 -41 0 -36 41 32 36
+telecomms_broadcaster	Service_Hatch	1	0 28 44 -26 -20 -1 26 1 3
+telecomms_broadcaster	model	1	0 0 0 -8 64 -8 8 113 8 -48 0 -48 48 64 48 -16 56 -108 16 72 108 -104 48 -72 104 72 72 -80 40 -88 80 72 88
+telecomms_bus	Service_Hatch	1	-67 37 60 -33 -27 -1 33 1 0
+telecomms_bus	model	1	0 0 0 -16 176 -32 48 208 32 -8 208 -8 24 248 8 -104 168 -48 64 176 56 -105 3 -58 105 152 60
+telecomms_hub	Service_Hatch	1	79 114 55 -9 -61 0 1 0 1
+telecomms_hub	model	1	0 0 0 -86 2 -56 88 241 56
+telecomms_processor	Service_Hatch	1	-67 37 60 -33 -27 -1 33 1 0
+telecomms_processor	model	1	0 0 0 -80 176 -40 -8 237 40 -105 3 -58 105 176 60
+telecomms_receiver	Service_Hatch	1	0 28 44 -26 -20 -1 26 1 3
+telecomms_receiver	model	1	0 0 0 -8 64 -8 8 113 8 -48 0 -48 48 64 48 -16 56 -108 16 72 108 -104 48 -72 104 72 72 -80 40 -88 80 72 88
+telecomms_relay	model	1	0 0 0 8 168 -8 40 203 8 -32 0 -50 80 168 50 -96 0 -48 95 112 48
+telecomms_server	Service_Hatch	1	-52 105 55 -38 -47 0 37 0 1
+telecomms_server	model	1	0 0 0 -105 5 -59 105 205 59
+teleporter_hub	Coil_Service_Hatch_1	1	-108 147 33 -4 -46 0 12 -45 1 -4 -46 0 4 1 1 11 -46 0 12 1 1 4 0 0 12 1 1
+teleporter_hub	Coil_Service_Hatch_28	1	108 147 33 -12 -46 0 4 -45 1 -12 -46 0 -11 1 1 -4 -46 0 4 1 1 -12 0 0 -4 1 1
+teleporter_hub	model	1	0 0 0 -120 0 -32 -96 245 32 96 24 -32 120 245 32 -96 0 -32 125 24 32 -96 216 -32 125 245 32
+teleporter_station	Service_Hatch	1	86 148 40 -17 -96 0 18 1 5
+teleporter_station	model	1	0 0 0 -96 2 -56 72 8 56 -96 8 -56 72 223 -48 -96 8 -48 -88 223 56 -88 8 48 72 223 56 -88 216 -48 64 223 48 64 8 -48 107 223 48
+telescreen_broken	model	1	0 0 0 -51 -39 0 51 39 15
+telescreen_normal	model	1	0 0 0 -51 -39 0 51 39 15
+television	model	1	0 0 0 -37 0 -22 37 72 21
+tesla_coil	Coil_Service_Guard	1	-7 52 24 -1 -1 -2 15 117 2
+tesla_coil	model	1	0 0 0 -50 0 -32 50 24 -8 -16 0 -32 16 40 56 -48 0 -8 48 200 8 -32 0 -24 32 216 24
+tesla_coil_hit_0	model	1	0 0 0 -50 0 -32 56 24 -8 -16 0 -32 16 40 56 -48 0 -8 48 200 8 -32 0 -24 32 216 32
+tesla_coil_hit_1	model	1	0 0 0 -56 0 -32 56 24 -8 -16 0 -32 16 40 56 -48 0 -8 48 200 8 -56 88 0 62 208 16 -32 0 -24 32 216 32
+tesla_coil_hit_2	model	1	0 0 0 -16 0 32 16 24 56 -56 0 -32 56 24 -8 -56 48 -8 48 224 16 -32 0 -24 32 226 32
+tesla_coil_hit_3	model	1	0 0 0 -50 0 -32 56 24 -8 -48 48 -8 48 200 16 -24 0 -24 24 224 40
+tesla_coil_hit_4	model	1	0 0 0 -50 0 -32 50 24 -8 -16 0 -32 16 40 56 -48 0 -8 48 200 8 -32 0 -24 32 216 32
+tesla_coil_hit_5	model	1	0 0 0 -50 0 -32 50 24 -8 -16 0 -32 16 40 56 -48 0 -8 48 200 8 -32 0 -24 32 216 32
+thermomachine	model	1	0 0 0 -119 0 -119 119 128 97
+ticket_machine_empty	model	1	0 0 0 24 -58 16 64 8 24 -77 -40 -3 77 -16 8 -64 -40 0 64 24 24
+ticket_machine_off	model	1	0 0 0 24 -58 16 64 8 24 -77 -40 -3 77 -16 8 -64 -40 0 64 24 24
+ticket_machine_ready	model	1	0 0 0 24 -58 16 64 8 24 -77 -40 -3 77 -16 8 -64 -40 0 64 24 24
+toilet	lid	1	0 64 -18 -31 -3 -8 31 2 66
+toilet	model	1	0 0 0 -32 32 -24 32 64 48 -32 48 -58 32 116 -24 -24 0 -24 24 72 32
+training_bomb	model	1	0 0 0 -61 5 -36 61 117 37
+training_machine	model	1	0 0 0 -40 32 -32 40 64 32 -8 64 -8 8 171 8 -52 0 -47 52 32 47
+tram_alt_controls	Status tram_alt_01 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_02 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_04 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_08 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_1 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_2 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_3 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_NIS 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	Status tram_alt_broken 0	1	0 0 0 -128 0 8 128 256 9
+tram_alt_controls	model	1	0 0 0 -104 120 -8 104 200 8
+tram_anchor	model	1	0 0 0 -32 -9 14 32 0 117 -128 0 40 128 22 88
+tram_call_button	Hinged service cover	1	-20 0 8 0 75 -2 40 111 2
+tram_call_button	model	1	0 0 0 -29 70 -8 29 116 8
+tram_central_controller	Status home-active 0	1	0 0 0 -112 0 40 72 168 41
+tram_central_controller	Status home-comms 0	1	0 0 0 -112 0 40 72 168 41
+tram_central_controller	Status home-doors 0	1	0 0 0 -112 0 40 72 168 41
+tram_central_controller	Status home-estop 0	1	0 0 0 -112 0 40 72 168 41
+tram_central_controller	Status home-fatal 0	1	0 0 0 -112 0 41 72 168 42
+tram_central_controller	Status home-fault 0	1	0 0 0 -112 0 41 72 168 42
+tram_central_controller	Status home-normal 0	1	0 0 0 -112 0 41 72 168 42
+tram_central_controller	Status home-power 0	1	0 0 0 -112 0 41 72 168 42
+tram_central_controller	model	1	0 0 0 -112 0 -40 72 80 40 -16 208 -8 32 240 8 -32 0 -41 72 208 40
+tram_controls	Status tram_01 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_02 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_04 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_08 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_1 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_2 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_3 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_NIS 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	Status tram_broken 0	1	0 0 0 -128 64 8 128 320 9
+tram_controls	model	1	0 0 0 -104 120 -8 104 200 8
+tram_crossing_signal	model	1	0 0 0 -120 192 -15 88 256 12 80 0 -8 128 256 8
+tram_destination_sign	model	1	0 0 0 -128 176 -16 128 256 16
+tram_information_plate	model	1	0 0 0 -80 136 -8 80 216 4
+tram_local_controller	Protective controller door	1	-80 0 16 0 48 -4 88 192 4
+tram_local_controller	model	1	0 0 0 -83 48 -16 80 192 16
+tram_platform_indicator	model	1	0 0 0 -106 112 -16 106 205 10
+tram_power_rectifier	model	1	0 0 0 -80 47 -24 80 141 24
+tram_rail	model	1	0 0 0 -128 0 47 128 22 84
+tram_rail_floor	model	1	0 0 0 -120 0 42 128 8 89
+tram_railend	model	1	0 0 0 -128 0 47 48 22 84
+tram_spoiler	Blade carriage	1	0 0 0 -16 101 -16 16 113 -15 0 101 -16 16 113 16
+tram_spoiler	Exposed sliding blade 11	1	0 0 0 104 112 96 120 128 120 72 112 64 104 128 120 -120 112 -121 -56 128 120 -56 112 -64 8 128 120 8 112 0 72 128 120
+tram_spoiler	model	1	0 0 0 -16 0 0 130 16 64 8 16 8 130 256 64 -128 0 -128 130 256 -64 -64 16 -64 130 256 8 64 0 -130 130 256 129
+tram_subfloor	model	1	0 0 0 -56 -17 -128 16 -3 -96 -16 -17 96 56 -3 128 -112 -17 -80 -16 -3 -40 16 -17 40 112 -3 80 -128 -17 -40 16 -3 16 -16 -17 -16 128 -3 40
+tram_subfloor_corner_ne	model	1	0 0 0 32 -17 -77 88 -3 -56 0 -17 -56 112 -3 -24 -77 -17 48 104 -3 88 -32 -17 -24 128 -3 48 -72 -17 8 64 -3 112
+tram_subfloor_corner_nw	model	1	0 0 0 32 -17 -77 88 -3 -56 0 -17 -56 112 -3 -24 -77 -17 48 104 -3 88 -32 -17 -24 128 -3 48 -72 -17 8 64 -3 112
+tram_subfloor_corner_se	model	1	0 0 0 32 -17 -77 88 -3 -56 0 -17 -56 112 -3 -24 -77 -17 48 104 -3 88 -32 -17 -24 128 -3 48 -72 -17 8 64 -3 112
+tram_subfloor_corner_sw	model	1	0 0 0 32 -17 -77 88 -3 -56 0 -17 -56 112 -3 -24 -77 -17 48 104 -3 88 -32 -17 -24 128 -3 48 -72 -17 8 64 -3 112
+transit_dispenser0	model	2	0 0 0 -128 64 -96 -80 192 -64 -128 64 64 -80 192 96 80 64 -96 128 192 -64 80 64 64 128 192 96 -128 3 -80 128 48 80 -128 160 -64 128 208 64
+transit_dispenser1	model	2	0 0 0 -128 64 -96 -80 192 -64 -128 64 64 -80 192 96 80 64 -96 128 192 -64 80 64 64 128 192 96 -128 3 -80 128 48 80 -128 160 -64 128 208 64
+transit_pod	model	1	0 0 0 -48 47 -64 48 194 64 -73 64 -64 73 176 64
+transit_pod_occupied	model	1	0 0 0 -48 47 -64 48 194 64 -73 64 -64 73 176 64
+transit_station0	Boarding_Door_front	2	0 0 0 -128 64 80 128 176 96 -128 192 -48 128 208 48 -128 64 -96 -80 208 -32 80 64 -96 128 208 -32 -128 3 -80 128 48 80
+transit_station0	model	1	0 120 0 -84 -83 -64 -80 -82 -46 80 -83 -64 84 -82 -46 -80 72 -56 80 84 -46 -84 -80 -64 84 -56 -48 -84 -72 -80 84 -40 -64 -84 -32 -96 84 56 -80
+transit_station1	Boarding_Door_front	1	0 120 0 -84 -83 46 -80 -82 64 80 -83 46 84 -82 64 -80 72 46 80 84 56 -84 -83 46 84 -64 56 -84 -80 56 84 -48 72 -84 -32 80 84 56 96
+transit_station1	model	2	0 0 0 -128 64 -96 128 176 -80 -128 192 -48 128 208 48 -128 64 32 -80 208 96 80 64 32 128 208 96 -128 3 -80 128 48 80
+transit_temppod	model	1	0 0 0 -48 47 -64 48 194 64 -73 64 -64 73 176 64
+transit_temppod_occupied	model	1	0 0 0 -48 47 -64 48 194 64 -73 64 -64 73 176 64
+transit_terminus0	Boarding_Door_front	1	0 0 0 -112 192 -48 128 208 56 80 72 -88 128 176 -72 -128 64 72 128 184 88 -128 3 -96 -72 208 96 -72 3 -72 128 72 72
+transit_terminus0	model	1	0 120 0 -84 -83 -64 -80 -82 -46 80 -83 -64 84 -82 -46 -80 72 -56 80 84 -46 -84 -80 -64 84 -56 -48 -84 -72 -80 84 -40 -64 -84 -32 -96 84 56 -80
+transit_terminus1	Boarding_Door_front	1	0 120 0 -84 -83 46 -80 -82 64 80 -83 46 84 -82 64 -80 72 46 80 84 56 -84 -83 46 84 -64 56 -84 -80 56 84 -48 72 -84 -32 80 84 56 96
+transit_terminus1	model	1	0 0 0 -112 192 -56 128 208 48 80 72 72 128 176 88 -128 64 -88 128 184 -72 -128 3 -96 -72 208 96 -72 3 -72 128 72 72
+transit_terminusdispenser0	model	1	0 0 0 -112 192 -48 128 208 48 80 72 -88 128 176 -72 80 72 72 128 176 88 -128 3 -96 -72 208 96 -72 3 -72 128 72 72
+transit_terminusdispenser1	model	1	0 0 0 -112 192 -48 128 208 48 80 72 -88 128 176 -72 80 72 72 128 176 88 -128 3 -96 -72 208 96 -72 3 -72 128 72 72
+transit_tube_crossing	model	1	0 0 0 -48 192 -128 48 208 128 -88 56 -128 -64 176 128 64 56 -128 88 176 128 -48 24 -128 48 48 128
+transit_tube_curved	model	4	0 0 0 -160 192 32 -32 217 160 -96 96 128 -32 217 192 -96 64 -128 -64 217 0 -128 32 -128 32 64 160 -192 32 0 -128 217 96 32 32 -128 96 217 96
+transit_tube_curved_flipped	model	4	0 0 0 64 64 -96 128 192 0 -64 32 -128 128 64 96 -32 64 32 32 217 128 128 64 0 192 217 96 -96 32 -128 -32 192 0 -64 160 -128 96 217 32
+transit_tube_diagonal	model	4	0 0 0 -96 32 128 -32 217 192 32 32 -192 96 217 -128 -64 32 -96 192 96 -32 -160 160 -32 32 217 160 -32 160 -160 160 217 32 -192 32 -32 128 96 96
+transit_tube_diagonal_crossing	model	4	0 0 0 -96 32 128 -32 217 192 32 32 -192 96 217 -128 -64 32 -96 192 96 -32 -160 160 -32 32 217 160 -32 160 -160 160 217 32 -192 32 -32 128 96 96
+transit_tube_junction	model	4	0 0 0 64 32 -128 96 217 0 128 32 32 192 217 96 -96 32 128 96 217 192 -128 32 -128 -64 217 32 -160 24 -128 160 64 128 -160 160 -128 160 217 128
+transit_tube_junction_flipped	model	4	0 0 0 64 32 -128 96 217 0 128 32 32 192 217 96 -96 32 128 96 217 192 -128 32 -128 -64 217 32 -160 24 -128 160 64 128 -160 160 -128 160 217 128
+transit_tube_straight	model	1	0 0 0 -48 192 -128 48 208 128 64 64 -128 88 176 128 -88 56 -128 -64 176 128 -48 24 -128 48 48 128
+turret_controller	model	1	0 0 0 -36 -22 0 36 22 8
+turret_cover	Circular_Lid_-1	1	0 0 0 -85 37 80 85 45 82
+turret_cover	Circular_Lid_1	1	0 0 0 -85 37 -82 85 45 -80
+turret_cover	model	1	0 0 0 -88 2 16 -56 48 48 72 2 -56 88 48 56 -88 2 -56 -48 48 -32 -93 2 -32 -64 48 24 -56 2 -88 72 48 -64 -56 2 64 72 48 88
+turret_frame	model	1	0 0 0 -72 0 -120 72 66 -88 -72 0 88 72 66 120 -96 0 -96 96 66 -72 -96 0 72 96 66 96 -112 0 -64 -64 66 64 64 0 -64 112 66 64
+turret_frame_armoured	model	1	0 0 0 -120 0 -120 120 66 120
+turret_standard	model	1	0 0 0 -40 44 -45 40 107 16 -45 44 -32 45 88 48
+uranium_nuke_statue	model	1	0 0 0 -56 0 -49 57 40 49 -32 40 -32 32 221 32 -40 88 -48 40 208 48 -56 80 -32 56 216 32
+urinal	model	1	0 0 0 -8 144 0 8 167 16 -35 80 0 35 144 24 -35 56 0 35 112 40
+vending_atmosdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_bardrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_boozeomat	model	1	0 0 0 -133 0 -62 133 239 63
+vending_cargodrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_cart	model	1	0 0 0 -111 0 -49 111 230 -48 -111 0 -48 -104 230 49 -104 0 -48 111 8 49 104 8 -48 111 230 48 -104 224 -48 104 230 48 -104 8 24 111 230 49
+vending_centdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_chapdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_chefdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_chemdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_cigs	model	1	0 0 0 -88 0 -49 89 230 49
+vending_clothes	model	1	0 0 0 -88 0 -49 89 230 49
+vending_coffee	model	1	0 0 0 -88 0 -49 89 230 49
+vending_cola_black	model	1	0 0 0 -88 0 -49 89 230 49
+vending_cola_machine	model	1	0 0 0 -88 0 -49 89 230 49
+vending_coroner_drobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_curadrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_custom	model	1	0 0 0 -106 0 -49 106 230 49
+vending_cytopro	model	1	0 0 0 -88 0 -49 89 230 49
+vending_detdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_dinnerware	model	1	0 0 0 -88 0 -49 89 230 49
+vending_drug	model	1	0 0 0 -111 0 -49 111 230 49
+vending_engi	model	1	0 0 0 -111 0 -49 111 230 49
+vending_engidrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_engivend	model	1	0 0 0 -88 0 -49 89 230 49
+vending_games	model	1	0 0 0 -88 0 -49 89 230 49
+vending_genedrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_generic	model	1	0 0 0 -88 0 -49 89 230 49
+vending_greed	model	1	0 0 0 -106 0 -49 106 230 49
+vending_hotdog_vendor	model	1	0 0 0 -98 0 -49 98 230 56
+vending_hydrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_janidrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_lawdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_liberationstation	model	1	0 0 0 -115 0 -49 115 230 49
+vending_magivend	model	1	0 0 0 -88 0 -49 89 230 49
+vending_med	model	1	0 0 0 -111 0 -49 111 230 49
+vending_medidrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_modularpc	model	1	0 0 0 -111 0 -49 111 230 49
+vending_nt_donk	model	1	0 0 0 -115 0 -49 115 230 49
+vending_nutri	model	1	0 0 0 -88 0 -49 89 230 49
+vending_parts	model	1	0 0 0 -77 0 -43 77 200 43
+vending_pwr_game	model	1	0 0 0 -88 0 -49 89 230 49
+vending_red_cola	model	1	0 0 0 -88 0 -49 89 230 49
+vending_robodrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_robotics	model	1	0 0 0 -106 0 -49 106 230 49
+vending_runicvendor	model	1	0 0 0 -88 0 -49 89 230 49
+vending_scidrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_sec	model	1	0 0 0 -111 0 -49 111 230 49
+vending_secdrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_seeds	model	1	0 0 0 -88 0 -49 89 230 49
+vending_shamblers_juice	model	1	0 0 0 -88 0 -49 89 230 49
+vending_snack	model	1	0 0 0 -88 0 -49 89 230 49
+vending_snackblue	model	1	0 0 0 -88 0 -49 89 230 49
+vending_snackdonk	model	1	0 0 0 -115 0 -49 115 230 49
+vending_snackgreen	model	1	0 0 0 -88 0 -49 89 230 49
+vending_snackorange	model	1	0 0 0 -88 0 -49 89 230 49
+vending_snackteal	model	1	0 0 0 -88 0 -49 89 230 49
+vending_soda	model	1	0 0 0 -88 0 -49 89 230 49
+vending_sovietsoda	model	1	0 0 0 -88 0 -49 89 230 55
+vending_space_up	model	1	0 0 0 -88 0 -49 89 230 49
+vending_starkist	model	1	0 0 0 -88 0 -49 89 230 49
+vending_sustenance	model	1	0 0 0 -88 0 -49 89 230 49
+vending_sustenance_labor	model	1	0 0 0 -88 0 -49 89 230 49
+vending_syndi	model	1	0 0 0 -115 0 -49 115 230 49
+vending_theater	model	1	0 0 0 -88 0 -49 89 230 49
+vending_tool	model	1	0 0 0 -88 0 -49 89 230 49
+vending_virodrobe	model	1	0 0 0 -88 0 -49 89 230 49
+vending_wallmed	model	1	0 0 0 -57 0 -24 57 136 16
+vent_pump_in	model	1	0 0 0 -46 0 -46 46 10 46
+vent_pump_off	model	1	0 0 0 -46 0 -46 46 10 46
+vent_pump_out	model	1	0 0 0 -46 0 -46 46 10 46
+vent_pump_welded	model	1	0 0 0 -46 0 -46 46 10 46
+vent_scrubber_off	model	1	0 0 0 -46 0 -46 46 10 46
+vent_scrubber_on	model	1	0 0 0 -46 0 -46 46 10 46
+vent_scrubber_purge	model	1	0 0 0 -46 0 -46 46 10 46
+vent_scrubber_welded	model	1	0 0 0 -46 0 -46 46 10 46
+vent_scrubber_wide	model	1	0 0 0 -46 0 -46 46 10 46
+virus_food_dispenser	model	1	0 0 0 24 70 -11 80 218 16 32 112 16 72 136 35 -80 136 -11 80 218 24
+vitals_monitor	model	1	0 0 0 -82 89 -11 82 218 11
+wall_healer	model	1	0 0 0 -46 -51 0 46 51 20
+wall_mirror	model	1	0 0 0 -48 189 -7 48 317 0
+wall_safe_broken_lock	model	1	0 0 0 -44 -39 0 44 10 35
+wall_safe_locked	model	1	0 0 0 -44 -39 0 44 10 35
+wall_safe_unlocked	model	1	0 0 0 -44 -39 0 44 10 35
+wall_shower	model	1	0 0 0 -15 232 0 15 254 28 -8 124 -28 8 254 -8
+wall_shower	splash	1	0 0 0 -44 0 -6 44 1 82
+wall_shower	water	1	0 0 0 -8 128 8 8 259 32 -16 -2 32 16 136 64
+warning_sign_bio	model	1	0 0 0 -53 -53 0 53 53 2
+warning_sign_bodysposal	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_chemdiamond	model	1	0 0 0 -32 -68 0 32 68 2 -68 -40 0 68 40 2
+warning_sign_cold	model	1	0 0 0 -48 -53 0 53 48 2
+warning_sign_deathsposal	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_doors	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_explosives	model	1	0 0 0 -63 -58 0 68 48 2
+warning_sign_explosives2	model	1	0 0 0 -72 -58 0 72 58 2
+warning_sign_fire	model	1	0 0 0 -32 16 0 24 39 2 -63 -44 0 58 16 2
+warning_sign_firingrange	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_gasmask	model	1	0 0 0 -53 -53 0 48 53 2
+warning_sign_heat	model	1	0 0 0 -53 -53 0 53 53 2
+warning_sign_nosmoking	model	1	0 0 0 -44 -44 0 44 39 2
+warning_sign_nosmoking2	model	1	0 0 0 -44 -48 0 39 48 2
+warning_sign_pods	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_radiation	model	1	0 0 0 -44 -39 0 44 39 2
+warning_sign_radshelter	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_safety	model	1	0 0 0 -68 -68 0 72 72 2
+warning_sign_securearea	model	1	0 0 0 -48 -34 0 44 16 2
+warning_sign_shock	model	1	0 0 0 -32 16 0 24 39 2 -68 -48 0 63 16 2
+warning_sign_space	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_testchamber	model	1	0 0 0 -58 -68 0 53 68 2
+warning_sign_xeno_warning	model	1	0 0 0 -53 -53 0 53 53 2
+warning_sign_yessmoking	model	1	0 0 0 -44 -44 0 44 39 2
+washbasin	basin_water	1	0 95 4 -3 0 -2 3 1 2
+washbasin	model	1	0 0 0 -8 52 -32 8 128 8 -34 88 -32 34 112 26
+washing_machine	Washer_Glass	1	-55 78 63 -1 -51 -1 106 51 15
+washing_machine	model	1	0 0 0 -74 0 -64 74 198 64
+water_cooler	Liquid	1	0 0 0 -32 130 -32 32 190 32
+water_cooler	Liquid_half	1	0 0 0 -32 130 -32 32 190 32
+water_cooler	Removable_Jug	1	0 0 0 -36 120 -32 36 201 32
+water_cooler	model	1	0 0 0 -48 0 -41 47 121 47
+water_cooler_tipped	model	1	0 0 0 -48 81 -128 47 169 -8
+water_tank	model	1	0 0 0 -73 0 -38 73 40 44 -64 40 -24 64 175 24 -72 40 -38 0 168 40 -72 40 -38 72 128 40
+weapon_recharger_charging	model	1	0 0 0 -24 0 -24 24 20 25
+weapon_recharger_empty	model	1	0 0 0 -24 0 -24 24 20 25
+weapon_recharger_full	model	1	0 0 0 -24 0 -24 24 20 25
+weapon_recharger_off	model	1	0 0 0 -24 0 -24 24 20 25
+weapon_recharger_open	model	1	0 0 0 -24 0 -24 24 20 34
+weight_machine	model	1	0 0 0 -88 128 0 -56 144 24 -40 64 -48 40 88 84 -64 0 48 64 72 64 48 128 -16 82 168 24 -93 0 -81 80 224 -16
+windoor_assembly	model	1	0 0 0 -128 0 104 128 16 128 -128 16 104 -104 256 128 -104 240 104 128 256 128
+windoor_assembly_secure	model	1	0 0 0 -128 0 104 128 16 128 -128 16 104 -104 256 128 -104 240 104 128 256 128
+windoor_assembly_secure_wired	model	1	0 0 0 -128 0 104 128 16 128 -128 16 104 -104 256 128 -104 240 104 128 256 128
+windoor_assembly_wired	model	1	0 0 0 -128 0 104 128 16 128 -128 16 104 -104 256 128 -104 240 104 128 256 128
+wooden_barricade	model	1	0 0 0 -118 0 -16 118 212 16

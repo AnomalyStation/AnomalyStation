@@ -67,6 +67,9 @@ public enum DevVerb : byte
     /// <summary>The owner (2026-11-10): <c>up WHO</c>, tg's Move Upwards key (<c>mob.up()</c>): a flyer or a climber goes up a level; with noclip through the floor.</summary>
     Up,
 
+    /// <summary><c>shapelist WHO</c>: the collision shapes within four tiles of WHO, as the server has them (docs/ai/specs/real-3d.md, stage 1).</summary>
+    Shapes,
+
     /// <summary>The owner (2026-11-10): <c>down WHO</c>, tg's Move Downwards key (<c>mob.down()</c>).</summary>
     Down,
 
@@ -490,6 +493,7 @@ public static class DevCommandLine
         + "  invisimin WHO                            toggles tg's Invisimin: only ghosts and esp see WHO\n"
         + "  farcam WHO                               toggles WHO's far third-person camera: over the walls and ceilings, not inside the room\n"
         + "  god WHO                                  fly, noclip, godmode, farcam on together (off when all four are on)\n"
+        + "  shapelist WHO                            the collision shapes within four tiles of WHO\n"
         + "  up WHO | down WHO                        tg's Move Upwards / Downwards [PageUp, PageDown]: flying, a level up or down (with noclip through the floor)\n"
         + "  startnow                                 tg's admin Start Now: the round starts at once (again before then: cancels, 3 minutes)\n"
         + "  tram [PLATFORM]                          calls the tram to the platform (tg's call button request; default the next one on its line)\n"
@@ -720,6 +724,7 @@ public static class DevCommandLine
             case DevVerb.FarCamera:
             case DevVerb.God:
             case DevVerb.Up:
+            case DevVerb.Shapes:
             case DevVerb.Down:
             case DevVerb.Rift:
                 if (w.Length != 2) return Fail($"usage: {w[0].ToLowerInvariant()} WHO", out error);
@@ -1499,6 +1504,7 @@ public static class DevCommandLine
             case "farcam": verb = DevVerb.FarCamera; return true;
             case "god": verb = DevVerb.God; return true;
             case "up": verb = DevVerb.Up; return true;
+            case "shapelist": verb = DevVerb.Shapes; return true;
             case "down": verb = DevVerb.Down; return true;
             case "startnow": verb = DevVerb.StartNow; return true;
             case "tram": verb = DevVerb.Tram; return true;

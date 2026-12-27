@@ -56,6 +56,9 @@ public sealed partial class Replicator
     /// <summary>Diagnostics: true when the session's client holds the entity.</summary>
     public bool Holds(int session, long id) => _sessions.TryGetValue(session, out SessionState s) && s.Holds(id);
 
+    /// <inheritdoc />
+    public bool Shows(int session, long id) => !InterestOn || Holds(session, id);
+
     /// <summary>Diagnostics: the entities the session's client wants and does not have yet (P3.7's queue; tests wait for a join's stream).</summary>
     public int QueuedCount(int session) => _sessions.TryGetValue(session, out SessionState s) ? s.QueuedCount : 0;
 
@@ -114,8 +117,8 @@ public sealed partial class Replicator
     {
         _stackLow = new int[_levels + 1];
         _stackHigh = new int[_levels + 1];
-        DmList levels = Dm.each<datum_controller_subsystem_mapping>(TgState.Of(_world).Master?.subsystems).FirstOrDefault()?.z_list;
-        bool LinkedBelow(int z) => z > 1 && z <= (levels?.Count ?? 0) && levels[z] is datum_space_level level && Dm.truthy(level.traits?[ZTRAIT_DOWN]);
+        DmList levels = MapView.LevelsOf(_world);
+        bool LinkedBelow(int z) => MapView.LinkedBelow(levels, z);
         for (int z = 1; z <= _levels; z++)
             _stackLow[z] = LinkedBelow(z) ? _stackLow[z - 1] : z;
         for (int z = _levels; z >= 1; z--)
