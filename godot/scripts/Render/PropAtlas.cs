@@ -289,6 +289,9 @@ public sealed class PropAtlas
         return (e.CenterX - e.QuadWidth / 2f <= -half + slack, e.CenterX + e.QuadWidth / 2f >= half - slack);
     }
 
+    /// <summary>A trimmed picture's width (metres) and how far its middle is right of its frame's.</summary>
+    public (float Width, float Middle) QuadWidthOf(int id) => id >= 0 && id < _builder.Entries.Count ? (_builder.Entries[id].QuadWidth, _builder.Entries[id].CenterX) : default;
+
     public float QuadHeightOf(int id) => id >= 0 && id < _builder.Entries.Count ? _builder.Entries[id].QuadHeight : 0f;
 
     /// <summary>How high the middle of a trimmed picture's drawn pixels is over its frame's bottom (metres, its offsets in it).</summary>

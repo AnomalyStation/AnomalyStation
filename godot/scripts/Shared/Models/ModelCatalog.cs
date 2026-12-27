@@ -365,6 +365,12 @@ public sealed class ModelEntry
     public string[] StandingOverlays = Array.Empty<string>();
 
     /// <summary>
+    /// Where a display case shows its item (the catalog's <c>showpiece</c>: <c>{ "at": [x, y, z], "scale", "width", "height" }</c>); the item's overlay
+    /// (<see cref="Showpieces"/>) is then left out of the live picture. Null: the model shows none.
+    /// </summary>
+    public ShowpieceSpot Showpiece;
+
+    /// <summary>
     /// Overlay states of the entry's icons (the catalog's <c>modelOverlays</c>) that a part of the model draws as a model of its own, so the live picture
     /// leaves them out (a bonfire's grill: its bars are not painted on the logs under the grill's model as well).
     /// </summary>
@@ -655,6 +661,15 @@ public sealed class ModelCatalog
             System.Numerics.Vector3.Normalize(V3(p.GetProperty("normal"))))).ToArray();
     }
 
+    private static ShowpieceSpot ReadShowpiece(JsonElement e)
+    {
+        if (!e.TryGetProperty("showpiece", out JsonElement spot))
+            return null;
+        JsonElement at = spot.GetProperty("at");
+        return new ShowpieceSpot(new System.Numerics.Vector3(at[0].GetSingle(), at[1].GetSingle(), at[2].GetSingle()), spot.GetProperty("scale").GetSingle(),
+            spot.GetProperty("width").GetSingle(), spot.GetProperty("height").GetSingle());
+    }
+
     /// <summary>Reads a catalog; throws <see cref="InvalidDataException"/> on a malformed one (an unknown rule, a missing part the rule needs).</summary>
     public static ModelCatalog Parse(string json)
     {
@@ -676,6 +691,7 @@ public sealed class ModelCatalog
                 AttachPoints = ReadAttachPoints(e),
                 Output = Anomaly.Core.Motion.MachineOutput.Read(e),
                 StandingOverlays = Strings(e, "standingOverlays"),
+                Showpiece = ReadShowpiece(e),
                 ModelOverlays = Strings(e, "modelOverlays"),
                 Rule = Enum.Parse<ModelRule>(e.GetProperty("rule").GetString() ?? string.Empty, ignoreCase: true),
                 Texture = Enum.Parse<ModelTexture>(e.GetProperty("texture").GetString() ?? string.Empty, ignoreCase: true),
