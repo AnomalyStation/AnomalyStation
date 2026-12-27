@@ -68,33 +68,37 @@ public class TurfBaseTests
     }
 
     [Fact]
-    public void DestroyTellsTheTurfsAboveAndBelowOnlyOnLevelsThatAreNotTheLowestOfTheirStack()
+    public void DestroyTellsTheTurfsAboveAndBelowOnlyInAStack()
     {
         var t = new TurfAreaWorld(1, 1, 3);
         using (t.World.Enter())
         {
-            SSmapping.max_plane_offset = 2;
-            SSmapping.z_level_to_plane_offset = Dm.list(0, 1, 2);
-            SSmapping.z_level_to_lowest_plane_offset = Dm.list(0, 0, 0);   // one stack: every level's lowest is 0 ...
             SSmapping.multiz_levels = Dm.list(Dm.list(TRUE, FALSE), Dm.list(TRUE, TRUE), Dm.list(FALSE, TRUE));
             turf z1 = locate(1, 1, 1), z2 = locate(1, 1, 2), z3 = locate(1, 1, 3);
             var watch = Listener("multiz_del");
-            watch.RegisterSignal(z1, COMSIG_TURF_MULTIZ_DEL, nameof(datum_test_turfarea_listener.on_any));
-            watch.RegisterSignal(z3, COMSIG_TURF_MULTIZ_DEL, nameof(datum_test_turfarea_listener.on_any));
-            z2.changing_turf = TRUE;
+            foreach (turf level in new[] { z1, z2, z3 })
+                watch.RegisterSignal(level, COMSIG_TURF_MULTIZ_DEL, nameof(datum_test_turfarea_listener.on_any));
+            string[] ToldBy(turf removed)
+            {
+                Lines(t).Clear();
+                removed.changing_turf = TRUE;
+                removed.Destroy();
+                return Lines(t).ToArray();
+            }
 
-            z2.Destroy();
-            Assert.Empty(Lines(t));   // `if(GET_LOWEST_STACK_OFFSET(z))` is 0 here (turf.dm:212)
+            Assert.Empty(ToldBy(z2)); // no stack: `if(GET_LOWEST_STACK_OFFSET(z))` is 0 there (turf.dm:212)
 
-            SSmapping.z_level_to_lowest_plane_offset = Dm.list(0, 1, 0);   // ... now level 2 is above the lowest of its stack
-            z2.changing_turf = TRUE;
-            z2.Destroy();
-
+            DmList stack = Dm.list(3f, 2f, 1f);
+            SSmapping.z_level_to_stack = Dm.list(stack, stack, stack);
             Assert.Equal(new[]
             {
                 "multiz_del turf(1,1,3)(turf(1,1,2)," + Dm.str(DOWN) + ",null,null)",
                 "multiz_del turf(1,1,1)(turf(1,1,2)," + Dm.str(UP) + ",null,null)",
-            }, Lines(t));
+            }, ToldBy(z2));
+            // the top and the bottom level have one neighbour
+            Assert.Equal(new[] { "multiz_del turf(1,1,2)(turf(1,1,3)," + Dm.str(UP) + ",null,null)" }, ToldBy(z3));
+            Assert.Equal(new[] { "multiz_del turf(1,1,2)(turf(1,1,1)," + Dm.str(DOWN) + ",null,null)" }, ToldBy(z1));
+            Assert.Empty(t.Runtimes);
         }
     }
 
