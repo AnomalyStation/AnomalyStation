@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.32.0-pre-alpha] - 2026-12-27
+
+### Protocol
+
+- Network protocol 125: clients and servers older than 1.32.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - When the graphics card or its driver is not supported and the game falls back to OpenGL, a warning at the start says so and what to try.
