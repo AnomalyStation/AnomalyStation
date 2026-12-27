@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - A table flipped for the first time no longer disappears for a moment while the pictures of other things load.
+- The map editor frames a raised cobweb where it hangs, not the floor under it.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 

@@ -399,7 +399,7 @@ public partial class GameScene
             {
                 // (a thing hung on a wall is drawn, and kept, over the tile it hangs from or its own: both are looked at)
                 _editorPreviewShapes.Clear();
-                _map.CollectStatic(selected.X, selected.Y, selected.Z, _editorPreviewShapes);
+                _map.CollectStatic(selected.X, selected.Y, selected.Z, _editorPreviewShapes, onOwnCell: true);
                 _entities.CollectPickShapes(_editorPreviewShapes, 0);
                 foreach (PickShape shape in _editorPreviewShapes)
                 {
@@ -758,7 +758,7 @@ public partial class GameScene
             any = true;
             if (turf != null && _editorTintBoxes.Count < PreviewBoxes.Most)
                 _editorTintBoxes.Add(PreviewBoxes.OfTurf(x, y, z, turf.StartsWith("/turf/closed", StringComparison.Ordinal)));
-            _map.CollectStatic(x, y, z, _editorPreviewShapes);
+            _map.CollectStatic(x, y, z, _editorPreviewShapes, onOwnCell: true);
         }
         if (any)
         {
@@ -785,7 +785,7 @@ public partial class GameScene
         if (!_editor.Feed.Previewed(x, y, z) || EditorShuttleOnly(x, y, z))
             return null;
         _editorPreviewShapes.Clear();
-        _map.CollectStatic(x, y, z, _editorPreviewShapes);
+        _map.CollectStatic(x, y, z, _editorPreviewShapes, onOwnCell: true);
         _entities.CollectPickShapes(_editorPreviewShapes, 0);
         foreach (PickShape shape in _editorPreviewShapes)
         {
