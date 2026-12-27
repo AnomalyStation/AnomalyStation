@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
@@ -20,6 +21,83 @@ public class HudArrangementTests
         Assert.Equal(180f, new HudOptions().DockedChatMinimumWidth);
     }
 
+
+    [Theory]
+    [InlineData(HudLayoutKind.Docked, true, "/mob/living/carbon/human", true)]
+    [InlineData(HudLayoutKind.Docked, false, "/mob/dead/observer", true)]
+    [InlineData(HudLayoutKind.Docked, false, "/mob/living/silicon/robot", false)]
+    [InlineData(HudLayoutKind.Docked, false, null, false)] // not known yet
+    [InlineData(HudLayoutKind.Upstream, true, "/mob/living/carbon/human", false)]
+    [InlineData(HudLayoutKind.Upstream, false, "/mob/dead/observer", false)]
+    public void TheBarIsShownOnTheHumanHudAndToAGhost(HudLayoutKind layout, bool humanHud, string ownType, bool shown)
+    {
+        Assert.Equal(shown, HudFrame.Docks(layout, humanHud, ownType, inventoryOpen: false, hudShown: true));
+        Assert.False(HudFrame.Docks(layout, humanHud, ownType, inventoryOpen: true, hudShown: true));
+        Assert.False(HudFrame.Docks(layout, humanHud, ownType, inventoryOpen: false, hudShown: false));
+    }
+
+    [Theory]
+    [InlineData(1920, 1080)]
+    [InlineData(1280, 720)]
+    public void AGhostsBarHoldsTheMapAndTheChatWithoutABodysParts(int width, int height)
+    {
+        var metrics = new HudMetrics(width, height, 1f);
+        float map = 200f * height / 1080f;
+        DockedLayout body = HudFrame.Docked(metrics, 0f, 288f, map, wornOpen: true, keys: true);
+        DockedLayout ghost = HudFrame.Docked(metrics, 0f, 288f, map, visibleKeys: new HashSet<TgKeyButton>(), visibleVitals: new HashSet<LiveHudRole>(), wornTab: false);
+        Assert.Equal((body.Bar, body.World), (ghost.Bar, ghost.World)); // the bar does not move or change its width at death
+        Assert.Equal((body.Minimap.Left, body.Minimap.Top, body.Minimap.Width), (ghost.Minimap.Left, ghost.Minimap.Top, ghost.Minimap.Width));
+        Assert.True(ghost.Minimap.Height >= body.Minimap.Height && ghost.Chat.Height >= body.Chat.Height && ghost.Minimap.Bottom < ghost.Chat.Top);
+        Assert.Equal((body.Chat.Left, body.Chat.Bottom, body.Chat.Width), (ghost.Chat.Left, ghost.Chat.Bottom, ghost.Chat.Width));
+        Assert.True(body.Status.Height > 0f && body.WornTab.Width > 0f);
+        Assert.All(new[] { ghost.Status, ghost.WornTab, ghost.Worn }, none => Assert.Equal(default(HudRect), none));
+    }
+
+    [Theory]
+    [InlineData(DockSide.Right, 1920, 1080)]
+    [InlineData(DockSide.Left, 1920, 1080)]
+    [InlineData(DockSide.Right, 1280, 720)]
+    [InlineData(DockSide.Left, 1280, 720)]
+    public void AnObservedAliensButtonsStandOnTheViewBesideAGhostsBar(DockSide side, int width, int height)
+    {
+        var metrics = new HudMetrics(width, height, 1f);
+        DockedLayout ghost = HudFrame.Docked(metrics, 0f, 288f, 0f, side, visibleKeys: new HashSet<TgKeyButton>(), visibleVitals: new HashSet<LiveHudRole>(), wornTab: false);
+        Assert.Equal(default, ghost.Combat); // the bar has no cell for the observed mob's combat toggle
+        HudMetrics view = metrics with { Width = ghost.World.Width };
+        var cells = new List<HudRect>();
+        foreach (var role in new[] { LiveHudRole.CombatToggle, LiveHudRole.Pull, LiveHudRole.Rest, LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.Language })
+        {
+            HudRect square = LiveHud.AlienCornerSquare(role, view, LiveHud.Layout(view)).Value;
+            HudRect cell = LiveHud.DrawnPart(role, square with { Left = square.Left + ghost.World.Left });
+            Assert.True(cell.Width > 0f && Inside(cell, ghost.World), $"{role}: {cell} outside {ghost.World}");
+            Assert.All(cells, other => Assert.False(Overlaps(cell, other), $"{role}: {cell} over {other}"));
+            cells.Add(cell);
+        }
+    }
+
+    // The drawing needs the engine, so this reads the client's source: a body's own parts take the bar's places only through BodyDock, which is null off the human HUD.
+    [Fact]
+    public void OnlyTheHumanHudsPartsTakeTheBarsPlaces()
+    {
+        string layer = File.ReadAllText(RepoFile("godot", "scripts", "Hud", "HudLayer.cs")), dock = File.ReadAllText(RepoFile("godot", "scripts", "Hud", "HudLayer.Dock.cs"));
+        Assert.Contains("private DockedLayout BodyDock => _humanHud ? Dock : null;", dock);
+        Assert.Contains("BodyDock.Combat", layer);
+        Assert.DoesNotMatch(@"\bDock\??\.(Vitals|Combat|ZoneSelector|UtilitySquare)\b", layer + dock);
+        Assert.DoesNotMatch(@"Shown\(RoleNow\(item\), CursorMode, Dock\b", layer);
+    }
+
+    private static string RepoFile(params string[] parts)
+    {
+        string dir = AppContext.BaseDirectory;
+        while (dir != null)
+        {
+            string candidate = Path.Combine(new[] { dir }.Concat(parts).ToArray());
+            if (File.Exists(candidate))
+                return candidate;
+            dir = Path.GetDirectoryName(dir);
+        }
+        throw new FileNotFoundException(string.Join("/", parts));
+    }
 
     [Theory]
     [InlineData(DockSide.Right)]

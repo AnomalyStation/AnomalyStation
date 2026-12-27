@@ -17,7 +17,7 @@ public partial class HudLayer
     /// <summary>DV782: the HUD pick's id of the docked bar's backing (ours, below zero: never sent; a drop there is on the HUD, not the world).</summary>
     public const long DockPanelId = -6000;
 
-    /// <summary>DV782: the docked layout this frame; null with the upstream layout, with the inventory open, off the human HUD or where it does not fit.</summary>
+    /// <summary>DV782: the docked layout this frame; null with the upstream layout, with the inventory open, for a mob that is neither on the human HUD nor a ghost, or where it does not fit.</summary>
     public DockedLayout Dock { get; private set; }
 
     /// <summary>DV782: the player let go of the bar's edge after dragging it (the new width is in the options).</summary>
@@ -58,11 +58,18 @@ public partial class HudLayer
 
     private float ViewLeft => Dock?.World.Left ?? 0f;
 
+    /// <summary>
+    /// The docked places of a body's own parts (its vitals, combat toggle, zone selector and small buttons): the bar's on the human HUD only. A ghost's bar has
+    /// none of them, and the HUD of a mob it observes stands on the view beside the bar.
+    /// </summary>
+    private DockedLayout BodyDock => _humanHud ? Dock : null;
+
     private void UpdateDock(in HudMetrics metrics)
     {
         HudOptions hud = _options.Hud;
         _dockMetrics = metrics;
-        bool wantsDock = hud.Layout == HudLayoutKind.Docked && _humanHud && !InventoryOpen && _root.Visible;
+        string ownType = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity own) ? own.TypePath : null;
+        bool wantsDock = HudFrame.Docks(hud.Layout, _humanHud, ownType, InventoryOpen, _root.Visible);
         Dock = wantsDock ? DockFor(metrics, hud.Arrangement) : null;
         bool needsRoom = wantsDock && Dock == null;
         if (needsRoom != _dockNeedsRoom)
@@ -128,11 +135,12 @@ public partial class HudLayer
     private DockedLayout DockFor(in HudMetrics metrics, HudArrangement arrangement)
     {
         HudOptions hud = _options.Hud;
+        bool wornTab = hud.DockWornTab && _humanHud;
         return HudFrame.Docked(metrics, hud.PanelWidth, hud.DockedChatMinimumWidth,
             _options.Minimap ? MinimapLayout.FloatingSide(metrics, _options.MinimapSizePercent) : 0f, hud.BarSide, hud.ViewCentre,
-            _options.ShowStats, _chipsShown, hud.DockWornTab && hud.WornOpen, arrangement, CompactShown,
+            _options.ShowStats, _chipsShown, wornTab && hud.WornOpen, arrangement, CompactShown,
             _dockKeys.Any(key => key != TgKeyButton.FloorChanger), hud.VitalsSize, false,
-            hud.MapHeightPercent, hud.StatusHeightPercent, hud.DockChatHeightPercent, _dockKeys, _dockVitals, hud.HandsShown, hud.DockStorageSlots, hud.DockWornTab,
+            hud.MapHeightPercent, hud.StatusHeightPercent, hud.DockChatHeightPercent, _dockKeys, _dockVitals, hud.HandsShown, hud.DockStorageSlots, wornTab,
             _floorSquare, hud.ActionBar, showChat: hud.DockChatShown,
             chatPreferredWidth: metrics.Sizes is { Legacy: false }
                 ? ChatChrome.PreferredWidth(_options.ChatTextPixels(metrics.Height, true), _options.CompactChat) : 0f);
@@ -175,7 +183,7 @@ public partial class HudLayer
     private void PlaceKeyButtons()
     {
         _keyPlaces.Clear();
-        if (Dock == null)
+        if (BodyDock == null)
             return;
         var arts = new Dictionary<TgKeyButton, (float Width, float Height)>();
         var entries = new Dictionary<TgKeyButton, (long Id, HudRect Art, Texture2D Picture, bool Split)>();

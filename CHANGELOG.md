@@ -23,6 +23,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
 - Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
 - Security records: a new crime's Create button wakes as soon as its name has three letters, instead of staying grey until something else changes.
+- With the docked HUD layout the bar with the map and the chat stays when you die and while you are a ghost.
 
 ## [1.32.0-pre-alpha] - 2026-12-27
 
