@@ -141,6 +141,63 @@ public class FiremanCarryGameplayTests(ITestOutputHelper output)
         Assert.Null(bodyPlayer.Session.Poses.DrawnMount(own));
     }
 
+    // Outside combat mode: the pull, then the radial's own Grip (a ctrl-click here lets go, DV66); the first grip upgrade is instant.
+    private void PullAndGripFromRadial(RealHeadlessWorld w, RealHeadlessWorld.Player puller, mob_living_carbon_human pulled)
+    {
+        using (w.World.Enter())
+            Waiting.NoSleep(((mob_living)w.MobOf(puller)).start_pulling(pulled));
+        w.Run(Second);
+        Assert.Same(pulled, In(w, () => ((mob_living)w.MobOf(puller)).pulling));
+        Assert.False(In(w, () => Dm.truthy(((mob_living)w.MobOf(puller)).combat_mode)));
+        RadialEntry grip = Offered(w, puller, pulled.dm_id, "Grip") ?? throw new Xunit.Sdk.XunitException("no Grip on the radial");
+        Assert.Equal(RadialKind.Extra, grip.Kind);
+        Assert.True(puller.Session.ContextPick(Entity(pulled.dm_id), "Grip"));
+        w.Run(Second);
+        Assert.Equal(GRAB_AGGRESSIVE, In(w, () => ((mob_living)w.MobOf(puller)).grab_state));
+    }
+
+    [Fact]
+    public void A_carrier_pulls_grips_from_the_radial_and_carries_a_lying_crewman()
+    {
+        using RealHeadlessWorld w = NewWorld(17411);
+        RealHeadlessWorld.Player carrierPlayer = w.Join("Carrier");
+        RealHeadlessWorld.Player bodyPlayer = w.Join("Body");
+        var carrier = (mob_living_carbon_human)w.MobOf(carrierPlayer);
+        var body = (mob_living_carbon_human)w.MobOf(bodyPlayer);
+        w.Run(Second);
+        Put(w, carrier, 18, 15);
+        Put(w, body, 19, 15);
+        bodyPlayer.Session.Rest();
+        w.Run(Second);
+        Assert.Equal(LYING_DOWN, In(w, () => body.body_position));
+
+        PullAndGripFromRadial(w, carrierPlayer, body);
+        RadialEntry carry = Offered(w, carrierPlayer, body.dm_id, "Carry") ?? throw new Xunit.Sdk.XunitException("no Carry on the radial");
+        Assert.True(carry.Carries);
+        Assert.True(carrierPlayer.Session.Drop(new DragRelease(Entity(body.dm_id), Entity(carrierPlayer.Client.OwnEntity), ClickButton.Left, ClickModifiers.None, 255)));
+        w.Run(6 * Second); // tg's carry delay and a second more
+        Assert.Same(carrier, In(w, () => body.buckled));
+    }
+
+    [Fact]
+    public void A_standing_crewman_held_in_an_aggressive_grip_is_offered_no_Carry()
+    {
+        using RealHeadlessWorld w = NewWorld(17412);
+        RealHeadlessWorld.Player carrierPlayer = w.Join("Carrier");
+        RealHeadlessWorld.Player bodyPlayer = w.Join("Body");
+        var carrier = (mob_living_carbon_human)w.MobOf(carrierPlayer);
+        var body = (mob_living_carbon_human)w.MobOf(bodyPlayer);
+        w.Run(Second);
+        Put(w, carrier, 18, 15);
+        Put(w, body, 19, 15);
+        w.Run(Second);
+        Assert.Equal(STANDING_UP, In(w, () => body.body_position));
+
+        PullAndGripFromRadial(w, carrierPlayer, body);
+        Assert.Null(Offered(w, carrierPlayer, body.dm_id, "Carry"));
+        Assert.Null(In(w, () => body.buckled));
+    }
+
     [Fact]
     public void A_grabbed_crewman_rides_his_grabbers_back_and_is_shoved_off()
     {

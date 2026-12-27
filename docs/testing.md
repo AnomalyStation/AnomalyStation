@@ -43,6 +43,8 @@ memory and cores, and leaves room for the other programs on it (`tests/Shared/Te
 - **Tests at once fit the cap.** xUnit runs as many tests at once as the cap holds (about 0.8 GB each over 1 GB), at most one
   per two cores (`maxParallelThreads` in the projects' `xunit.runner.json`, lowered by `FittedTestFramework` in `TestHostLimits.cs`),
   and the test process runs below normal priority, so other programs keep the CPU.
+- **Room for background work.** xUnit runs the tests on the thread pool's threads, so the pool's minimum is raised to two threads for
+  each test run at once: what a test hands to the pool (an icon's load, a lookup) starts at once, with a test on every core too.
 - **The Meta tests** need 3 GB or more for each MetaStation they boot at once (twelve z-levels). The Server tests' helper
   boots as many at once as the cap holds at 5 GB each, at least one (`ANOMALY_META_PARALLEL` sets the count); the Core tests'
   gate does the same, at most four, and starts a boot only while 4 GB stays free under the cap and on the machine. With a cap

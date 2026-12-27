@@ -1231,7 +1231,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private bool Claim(StaticRecord record, int pendingMisses)
     {
         // a hidden part (ModelEntry.Hidden: a gravity generator's outer parts, spawned after the map) has no instance of its own: another thing's model draws it
-        if (record.Instances.Count > 0 || record.Placed.Appearance.IsNone || record.Model is { Hidden: true })
+        if (record.Instances.Count > 0 || DrawsNothing(record))
             return true;
         if (_textures.Library.PendingMisses != pendingMisses)
         {
@@ -1247,6 +1247,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return false;
     }
 
+    private static bool DrawsNothing(StaticRecord record) => record.Placed.Appearance.IsNone || record.Model is { Hidden: true };
+
     // When background icon loads or model texture decodes landed: the waiting things are built again, within RetryBudgetMs a frame (the rest
     // the next frame); one whose icon turned out missing goes to the layer's placeholder; a model still decoding keeps waiting.
     private const double RetryBudgetMs = 4;
@@ -1258,11 +1260,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     // draw nothing until the next change of its look, as a chameleon item scrambled by an EMP every second showed a just-picked look as nothing.
     private bool NewLookLoading(StaticRecord record)
     {
-        if (record.Instances.Count == 0 || record.Model != null || _tables == null)
+        if (_tables == null || !StaticPropRule.KeepsOldLook(record.Instances.Count > 0, record.Model != null, record.Placed.Kind == PlacedKind.Piece))
             return false;
-        int misses = _textures.Library.PendingMisses;
-        _textures.Compositor.TryCompose(_tables, record.Entity.State.Appearance, ByondDir.South, 0, out _);
-        return _textures.Library.PendingMisses != misses;
+        return _textures.Compositor.IsLoading(_tables, record.Entity.State.Appearance);
     }
 
     private void RetryAwaitingIcons()
@@ -1293,6 +1293,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
             else if (_textures.Library.PendingMisses == misses)
             {
+                if (DrawsNothing(record))
+                {
+                    _awaitingIcons.Remove(record);
+                    continue;
+                }
                 RemoveRecord(record);
                 HandedOver++;
                 PropMoved?.Invoke(record.Entity);
@@ -1681,9 +1686,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         AttachToRecord(record);
         AddMaptext(record); // gaps W1: its maptext (MapRenderer.Maptext.cs)
-        // a build that drew something with an icon still loading (a door's panels without their overlays), or a model whose textures still
-        // decode (nothing drawn yet), is built again when they are in
-        if ((record.Instances.Count > 0 && _textures.Library.PendingMisses != misses) || (_models != null && _models.PendingTextures != pending))
+        // a build with an icon still loading (a door's panels without their overlays; nothing at all, when a thing a model drew changes to a look
+        // whose sheet is not in yet), or a model whose textures still decode, is built again when they are in
+        if (_textures.Library.PendingMisses != misses || (_models != null && _models.PendingTextures != pending))
             _awaitingIcons.Add(record);
     }
 
@@ -3188,8 +3193,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.SeenDir = s.Dir;
                 Reface(record);
             }
-            // A thing a model draws turned by its dir (a chair) is turned again.
-            else if (s.Dir != record.SeenDir && record.Instances.Any(i => i.Mesh >= 0))
+            // A thing a model draws turned by its dir (a chair) is turned again; one whose new look still loads, when that is built (a table flipped).
+            else if (s.Dir != record.SeenDir && !_awaitingIcons.Contains(record) && record.Instances.Any(i => i.Mesh >= 0))
             {
                 record.SeenDir = s.Dir;
                 BuildInstances(record);
@@ -3627,20 +3632,24 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         foreach (var cells in _gatewayCells.Values)
             if (cells.TryGetValue((x, y, z), out var boxes))
                 into.AddRange(boxes);
-        if (_replica == null || !_byCell.TryGetValue((x, y, z), out List<StaticRecord> here))
+        if (_replica == null)
             return;
-        // a moving bedsheet laid on a bed here (TrySheetOnBed): over the bed, as tg's sheet layer is over it
-        foreach ((long id, var laid) in _laidSheets)
+        _byCell.TryGetValue((x, y, z), out List<StaticRecord> here);
+        if (here != null)
         {
-            if (laid.Cell != new Vector3I(x, y, z))
-                continue;
-            double floor = TileSpace.WorldY(z);
-            PickShape sheet = PickShape.BoxOf(id, PickSurface.StaticProp, x, y, z, laid.Box.Position.X, -laid.Box.End.Z, laid.Box.Position.Y - floor,
-                laid.Box.End.X, -laid.Box.Position.Z, laid.Box.End.Y - floor, WorldScale.WallHeight);
-            sheet.OnTop = true;
-            into.Add(sheet);
+            // a moving bedsheet laid on a bed here (TrySheetOnBed): over the bed, as tg's sheet layer is over it
+            foreach ((long id, var laid) in _laidSheets)
+            {
+                if (laid.Cell != new Vector3I(x, y, z))
+                    continue;
+                double floor = TileSpace.WorldY(z);
+                PickShape sheet = PickShape.BoxOf(id, PickSurface.StaticProp, x, y, z, laid.Box.Position.X, -laid.Box.End.Z, laid.Box.Position.Y - floor,
+                    laid.Box.End.X, -laid.Box.Position.Z, laid.Box.End.Y - floor, WorldScale.WallHeight);
+                sheet.OnTop = true;
+                into.Add(sheet);
+            }
         }
-        foreach (StaticRecord record in here)
+        foreach (StaticRecord record in PickRecords(x, y, z, here))
         {
             if (record.Model?.Id == "gateway")
                 continue; // already collected across its span
@@ -3754,8 +3763,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                             rect = rect.Times(p.Scale);
                             if (across != 0f)
                                 rect = rect with { Left = rect.Left + across, Right = rect.Right + across };
-                            PickShape standing = PickShape.StandingPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
-                                (p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height) + look.Y, rect, image, raster.OriginX, raster.OriginY);
+                            PickShape standing = LiftedPick.StandingPicture(p, HungLevels(record), cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
+                                (p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height) + look.Y, rect, raster);
                             standing.FacesEye = Billboard.FaceEyeEverywhere; // (prop_atlas.gdshaderinc: upright in the game, facing the eye in the editor)
                             into.Add(standing);
                         }
@@ -3764,6 +3773,27 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
         }
     }
+
+    private IEnumerable<StaticRecord> PickRecords(int x, int y, int z, List<StaticRecord> here)
+    {
+        if (here != null)
+            foreach (StaticRecord record in here)
+                if (HungLevels(record) == 0)
+                    yield return record;
+
+        // A cobweb on a lower turf can hang here only through an open shaft.
+        for (int below = 1; below < z && OpenBelow(x, y, z - below + 1); below++)
+        {
+            if (!_byCell.TryGetValue((x, y, z - below), out List<StaticRecord> under))
+                continue;
+            foreach (StaticRecord record in under)
+                if (HungLevels(record) == below)
+                    yield return record;
+        }
+    }
+
+    private static int HungLevels(StaticRecord record)
+        => record.Model == null && record.ModelOverride == null ? LiftedPick.Levels(record.Placed, record.Entity?.TypePath) : 0;
 
     // One pick box per piece a model-drawn thing's instances draw (world boxes of its meshes, where they are drawn: turned, carried, copied), at least a
     // hand's thickness on each axis so that a flat plate can be aimed at. False when it has no model instance yet.

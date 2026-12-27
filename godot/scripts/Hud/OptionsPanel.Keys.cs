@@ -93,9 +93,11 @@ public partial class OptionsPanel
         CheckButton walk = Check("Hold to switch walk and run", options.WalkHold, v => options.WalkHold = v);
         CheckButton eat = Check("Use in hand: eat, drink, open", options.UseInHandOnSelf, v => options.UseInHandOnSelf = v);
         CheckButton sit = Check("Interact to sit", options.InteractToSit, v => options.InteractToSit = v);
+        CheckButton climb = Check("Up-a-level key climbs", options.UpKeyClimbs, v => options.UpKeyClimbs = v); // DV1755
         input.AddChild(_keyTipRows.Walk = walk);
         input.AddChild(_keyTipRows.Eat = eat);
         input.AddChild(_keyTipRows.Sit = sit);
+        input.AddChild(_keyTipRows.Climb = climb);
         input.AddChild(_keyTipRows.Cursor = Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v));
         _choosePreset = chosen =>
         {
@@ -103,6 +105,7 @@ public partial class OptionsPanel
             walk.SetPressedNoSignal(options.WalkHold);
             eat.SetPressedNoSignal(options.UseInHandOnSelf);
             sit.SetPressedNoSignal(options.InteractToSit);
+            climb.SetPressedNoSignal(options.UpKeyClimbs);
             RefreshBindings();
         };
 

@@ -604,7 +604,8 @@ public partial class GameScene
             _hit = _picker.SpillTarget(_hit, ray, exclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             _hitShape = _hit.IsHit ? _picker.LastShape : null;
             (_throwRay, _throwThird, _throwLead, _throwExclude) = (ray, thirdPerson, lead, exclude); // the one-key throw's pick (ThrowAtCrosshair)
-            reach = WorldPicker.InReach((int)Math.Round(ox), (int)Math.Round(oy), z, _hit, _picker.ReachesUp((int)Math.Round(ox), (int)Math.Round(oy), z, _hit));
+            PickHit reached = LiftedPick.ForReach(_hit, _feed.Replica);
+            reach = WorldPicker.InReach((int)Math.Round(ox), (int)Math.Round(oy), z, reached, _picker.ReachesUp((int)Math.Round(ox), (int)Math.Round(oy), z, reached));
             // D320: the held tool's next build on the aimed tile; the server names the tile, none where a click would not build
             BuildPreviewMessage preview = _feed.BuildPreview;
             _buildGhost?.Show(preview, BuildGhostPlacement.Shows(preview, _hit), preview.X, preview.Y, preview.Z, _ghostIcons);
@@ -877,9 +878,23 @@ public partial class GameScene
         _viewModel?.Clicked(); // D285: the held thing swings as it leaves the hand
     }
 
-    // DV724: the wheel's Buckle, tg's drag of oneself onto the seat (D230), the server's to check: its buckle checks and delays all apply
-    private void SitOn(in ClickTarget seat)
-        => _session.Drop(new DragRelease(new ClickTarget(TargetKind.Entity, _feed.OwnEntity, 0, 0, 0, 16, 16), seat, ClickButton.Left, ClickModifiers.None, 255));
+    // DV724, DV1755: the wheel's Buckle or Climb, tg's drag of oneself onto the thing (D230), the server's to check: its checks, delays and stun all apply
+    private void DropSelfOn(in ClickTarget thing)
+    {
+        if (_feed.OwnEntity != 0)
+            _session.Drop(new DragRelease(new ClickTarget(TargetKind.Entity, _feed.OwnEntity, 0, 0, 0, 16, 16), thing, ClickButton.Left, ClickModifiers.None, 255));
+    }
+
+    // DV1755: the client's part of DV422's rule for whether the up-a-level key changes the own mob's level (ClimbKey.ChangesLevel)
+    private bool OwnChangesLevel()
+    {
+        ReplicaWorld replica = _feed.Replica;
+        if (replica == null)
+            return false;
+        bool onLadder = replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && replica.LadderAt(me.State.X, me.State.Y, me.State.Z);
+        bool cameraEye = replica.TryGet(replica.EyeEntity, out ReplicaEntity eye) && ObserverVision.IsCameraEye(eye.TypePath);
+        return ClimbKey.ChangesLevel(_session.Prediction.Params.NoClip, _session.Prediction.Weightless, onLadder, cameraEye);
+    }
 
     private void SendClick(in ClickTarget clicked, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
     {
@@ -905,7 +920,7 @@ public partial class GameScene
         if (button == ClickButton.Left && modifiers == ClickModifiers.None && _feed.OwnEntity != 0
             && InteractToSit.ClickSits(_options.InteractToSit, target, _hudLayer.HeldItem, _hudLayer.CombatOn, HintsFor(target)))
         {
-            SitOn(target);
+            DropSelfOn(target);
             return;
         }
         if (_throwRay is PickRay ray && _spillSurface.Kind == TargetKind.Entity && target == ClickTarget.Of(_hit))
@@ -1963,9 +1978,21 @@ public partial class GameScene
                 _heldStorage.Clicked(interacted.Id);
                 // DV724: on a seat whose empty-hand click does nothing, the wheel's Buckle (tg's drag of oneself onto it), the server's to check
                 if (_options.InteractToSit && _feed.OwnEntity != 0 && InteractToSit.Buckles(HintsFor(interacted), _hudLayer.HeldItem != 0))
-                    SitOn(interacted);
+                    DropSelfOn(interacted);
                 else
                     _session.Interact(interacted);
+                break;
+            case PlayAction.Climb:
+                // DV1755: the wheel's Climb on what the crosshair points at; changing level first where the plain key is the up-a-level key
+                switch (ClimbKey.OnPress(OwnChangesLevel(), HintsFor(_target), _options.Bindings.ActionOfPress(_pressKey, shift: false)))
+                {
+                    case ClimbKey.Press.Climb:
+                        DropSelfOn(_target);
+                        break;
+                    case ClimbKey.Press.UpLevel:
+                        _session.Keybinding(KeybindingCode.ZLevelUp);
+                        break;
+                }
                 break;
             case PlayAction.AltInteract:
                 // slice 4E: tg's alt-click on what the crosshair points at; in cursor mode on what the pointer is over (a HUD entry, else the world)
