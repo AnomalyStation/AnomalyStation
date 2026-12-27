@@ -70,6 +70,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - The cargo console opens on a map without the cargo shuttle.
 - A held item's name that does not fit beside its key hints is shown whole on a line above them, not cut or left out.
 - The item in a display case or a vend-a-tray now stands inside it. It was painted on the sides of the base, where it could hardly be made out.
+- The sides of rocks no longer show black squares.
+- A crate unloaded from a golf cart no longer leaves its picture on the cart's bed.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 
