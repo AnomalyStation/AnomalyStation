@@ -181,8 +181,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _textures = replica == null ? null : textures;
         _tables = replica == null ? null : textures?.TablesOf(replica);
         // The overlays drawn as models on what they are stuck to (a C-4 charge) and those that stand in a model (a tray's plant) are left out of the pictures of
-        // things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o) || IsModelOverlay(o));
+        // things drawn in 3D (Look), and so is the item in a display case (AddShowpiece).
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o) || IsModelOverlay(o),
+            ShowpieceOf);
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;
@@ -1691,7 +1692,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             foreach (PropInstance instance in record.Instances)
                 if (!record.Hinged.Any(h => ReferenceEquals(h.Instance, instance)) && !record.Spinning.Any(h => ReferenceEquals(h.Instance, instance))
                     && !record.ClipParts.Any(h => ReferenceEquals(h.Instance, instance)))
-                    record.Batch.SetModelTransform(instance, instance.Transform with { Origin = instance.Transform.Origin + record.CarryOffset });
+                    MoveCarried(record, instance, instance.Transform);
         }
         AttachToRecord(record);
         AddMaptext(record); // gaps W1: its maptext (MapRenderer.Maptext.cs)
@@ -2457,6 +2458,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 AddModelLight(record, part.Spec, part.Pivot);
         TrackModelFilters(record, entry);
         AddStandingOverlays(record, entry, model);
+        AddShowpiece(record, entry, model);
         record.Batch.Dirty = true;
         _dirty.Add(record.Batch);
         if (model.Rule == ModelRule.Smooth4 || model.RestOnTop || model.RestOnShelves)
@@ -3392,6 +3394,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         here.Add(record);
     }
 
+    // Draws one instance of a carried record at its base transform moved by the carry's offset.
+    private static void MoveCarried(StaticRecord record, PropInstance instance, Transform3D at)
+    {
+        at.Origin += record.CarryOffset;
+        if (instance.Mesh >= 0 || record.Placed.Kind == PlacedKind.Piece) // a piece's instance is in its batch's piece mesh (DV403: a tram's walls)
+            record.Batch.SetModelTransform(instance, at);
+        else
+            record.Batch.SetQuadTransform(instance, at); // a picture a ride carries (DV371), a display case's item
+    }
+
     private void StepCarried(double renderTick)
     {
         // DV535: what the own body presses on and will push is drawn by its pose from that first press, not from its first tile step: it stood
@@ -3445,11 +3457,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i]))
                     || record.ClipParts.Any(h => ReferenceEquals(h.Instance, record.Instances[i])))
                     continue; // a door on its hinge: HingeTransform adds the offset (as SpinTransform and ClipTransform do)
-                Transform3D at = record.CarryBase[i];
-                if (record.Model != null || record.Placed.Kind == PlacedKind.Piece) // a piece's instance is in its batch's piece mesh (DV403: a tram's walls)
-                    record.Batch.SetModelTransform(record.Instances[i], at with { Origin = at.Origin + record.CarryOffset });
-                else
-                    record.Batch.SetQuadTransform(record.Instances[i], at with { Origin = at.Origin + record.CarryOffset }); // a picture a ride carries (DV371)
+                MoveCarried(record, record.Instances[i], record.CarryBase[i]);
             }
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float degrees, Vector3 move, ModelFlick flick, Vector3 flickMove, Vector3 openScale) in record.Hinged)
                 record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
@@ -3828,6 +3836,14 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 into.Add(shape);
             }
             any = true;
+        }
+        if (any && _showpieceBoxes.TryGetValue(record, out Aabb item))
+        {
+            item.Position += record.CarryOffset;
+            PickShape shape = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, item.Position.X, -item.End.Z, item.Position.Y - floor,
+                item.End.X, -item.Position.Z, item.End.Y - floor, wall);
+            shape.Yields = true;
+            into.Add(shape);
         }
         return any;
     }

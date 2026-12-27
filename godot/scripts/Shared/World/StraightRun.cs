@@ -53,9 +53,38 @@ public static class StraightRun
     {
         if (picture.Width == side && picture.Height == side)
             return picture.Clone();
-        int shiftX = 0, shiftY = 0;
-        if (tables.TryGetAppearance(appearance, out AppearanceEntry entry) && entry.Transform is { Length: 6 } m && Affine.FromMatrix(m).IsTranslation)
-            (shiftX, shiftY) = (-(int)MathF.Round(m[2]), -(int)MathF.Round(m[5]));
-        return picture.Crop(shiftX, picture.Height - shiftY - side, side, side);
+        (int x, int y) = tables.TryGetAppearance(appearance, out AppearanceEntry entry) ? MoveOf(entry) : (0, 0);
+        return picture.Crop(-x, picture.Height + y - side, side, side);
+    }
+
+    // How many pixels right and up an appearance's transform moves its picture; none for one that turns or scales it.
+    private static (int X, int Y) MoveOf(AppearanceEntry entry)
+        => entry.Transform is { Length: 6 } m && Affine.FromMatrix(m).IsTranslation ? ((int)MathF.Round(m[2]), (int)MathF.Round(m[5])) : (0, 0);
+
+    /// <summary>
+    /// The picture of a wall's side: the <see cref="TileSquare"/> of the run of <paramref name="junction"/>, with the overlays of <paramref name="look"/> (the wall's appearance
+    /// without those drawn another way) where the wall's own picture has them (<see cref="AppearanceCompositor"/>): moved by the wall's transform unless RESET_TRANSFORM, and
+    /// under the wall when their plane is (a rock's copy on WALL_PLANE). An emissive or an emissive blocker is no paint: a rock's blocker is the rock itself in black. False as
+    /// <see cref="TryFind"/>.
+    /// </summary>
+    public static bool TryGetSide(IAppearanceSource tables, TableRef appearance, AppearanceEntry look, AppearanceCompositor compositor, int side, out Raster square, int junction = Smoothing.EastWest)
+    {
+        square = null;
+        if (!TryGetPicture(tables, appearance, compositor.Library, out Raster picture, junction))
+            return false;
+        square = TileSquare(tables, appearance, picture, side);
+        if (look.OverlayCount == 0)
+            return true;
+        (int moveX, int moveY) = MoveOf(look);
+        foreach (TableRef reference in look.Overlays)
+        {
+            if (!tables.TryGetAppearance(reference, out AppearanceEntry overlay) || FloorLayers.IsEmissive(overlay.Plane)
+                || !compositor.TryCompose(tables, reference, ByondDir.South, 0, out ComposedRaster drawn, rootOffset: true))
+                continue;
+            (int x, int y) = (overlay.AppearanceFlags & AppearanceFlag.ResetTransform) != 0 ? (0, 0) : (moveX, moveY);
+            bool under = overlay.Plane != FloorLayers.FloatPlane && overlay.Plane < look.Plane;
+            square.Blend(drawn.Image, under ? IconBlend.Underlay : IconBlend.Overlay, x - drawn.OriginX, side + drawn.OriginY - drawn.Image.Height - y);
+        }
+        return true;
     }
 }

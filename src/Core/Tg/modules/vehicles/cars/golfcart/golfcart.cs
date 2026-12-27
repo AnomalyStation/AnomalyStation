@@ -793,7 +793,7 @@ public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
                 cargo_image.pixel_y = offsets.y;
                 cargo_image.pixel_z = 11;
                 cargo_image.layer = base_overlay.layer;
-                Dm.append(vis_contents, cargo_image);
+                // tg appends it to vis_contents once more here; add_vis_overlay already has, and the second entry would stay on the unloaded cart
             }
         }
         else
