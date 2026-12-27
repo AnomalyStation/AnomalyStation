@@ -64,11 +64,26 @@ public partial class HudLayer
     /// </summary>
     private DockedLayout BodyDock => _humanHud ? Dock : null;
 
+    /// <summary>Whether the docked layout is chosen for a mob that never has the bar (<see cref="HudFrame.Barless"/>).</summary>
+    public bool Barless { get; private set; }
+
+    /// <summary>Adds where the own mob's HUD buttons are drawn, screen pixels: without the alerts and the pictures over the whole view.</summary>
+    public void ButtonsDrawn(List<HudRect> into)
+    {
+        foreach (Item item in _order)
+        {
+            if (item.Container.Visible && !item.Hidden && item.Whole != null && item.Whole.Visible && !item.Fullscreen && !item.Splash && !item.UnderHud && !item.OverUi
+                && RoleNow(item) != LiveHudRole.Alert)
+                into.Add(item.LastRect);
+        }
+    }
+
     private void UpdateDock(in HudMetrics metrics)
     {
         HudOptions hud = _options.Hud;
         _dockMetrics = metrics;
         string ownType = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity own) ? own.TypePath : null;
+        Barless = HudFrame.Barless(hud.Layout, _humanHud, ownType);
         bool wantsDock = HudFrame.Docks(hud.Layout, _humanHud, ownType, InventoryOpen, _root.Visible);
         Dock = wantsDock ? DockFor(metrics, hud.Arrangement) : null;
         bool needsRoom = wantsDock && Dock == null;

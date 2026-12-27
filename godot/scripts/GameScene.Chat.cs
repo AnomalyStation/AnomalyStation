@@ -106,6 +106,9 @@ public partial class GameScene
     private bool _chatHudShown = true;
     private ChatPlacement _appliedPlacement;
 
+    private bool _chatOpenedForBody; // its window was opened for a mob without the bar, not by the player's choice
+    private readonly List<HudRect> _bodyButtons = new(); // that mob's own buttons, which the window's default place keeps clear of
+
     private void UpdateChatWindow(float windowScale)
     {
         if (_chatWindow == null)
@@ -118,14 +121,27 @@ public partial class GameScene
         if (!shown && _chatHudShown && !ChatTyping && !_chatWindow.ChoosingChannel)
             _chatWindow.Close();
         _chatHudShown = shown;
+        bool barless = _hudLayer?.Barless == true;
         ChatPlacement next = ChatPlacement.For(_options.Hud, _chatPlace == ChatRoundName && !InLobby,
-            _hudLayer?.Dock != null, _hudLayer?.ChatDock);
+            _hudLayer?.Dock != null, _hudLayer?.ChatDock, barless);
         // Open without focusing the editor. Set the open state before detaching from the bar.
         if (next.OpensAfter(_appliedPlacement))
+        {
             _chatWindow.SetPlaceOpen(true);
+            _chatOpenedForBody = barless && !ChatPlacement.UsesWindow(_options.Hud);
+        }
         _appliedPlacement = next;
+        _bodyButtons.Clear();
+        if (barless)
+            _hudLayer.ButtonsDrawn(_bodyButtons);
         _chatWindow.Docked = next.Column;
         _chatWindow.InBar = next.InBar;
+        // Back in the bar: the window counts as closed again, so it does not stay open where the bar gives way to the inventory.
+        if (next.InBar && _chatOpenedForBody)
+        {
+            _chatWindow.SetPlaceOpen(false);
+            _chatOpenedForBody = false;
+        }
         float scale = _options.ChatTextPixels(GetViewport().GetVisibleRect().Size.Y, _chatWindow.InBar, window: true) / ChatWindow.LogFontSize;
         // Oversample text at its drawn size so the scaled controls stay sharp.
         float oversampling = Math.Max(1f, Math.Max(windowScale, scale));
@@ -193,7 +209,8 @@ public partial class GameScene
         else
             _chatWindow.DefaultPlace = (screen, scale) =>
             {
-                HudRect r = ChatPlace.RoundDefault(_options.HudMetricsAt(screen.X, screen.Y), scale);
+                HudMetrics metrics = _options.HudMetricsAt(screen.X, screen.Y);
+                HudRect r = ChatPlace.ClearOf(ChatPlace.RoundDefault(metrics, scale), _bodyButtons, metrics, scale);
                 return new Rect2(r.Left, r.Top, r.Width, r.Height);
             };
         Vector2? size = _options.WindowSizes.TryGetValue(place, out (int Width, int Height) s) ? new Vector2(s.Width, s.Height) : null;
