@@ -14,6 +14,8 @@ public partial class GameScene
 {
     private RunechatView _runechat;
     private DataHudView _dataHud; // DV1723: the data HUDs over the hosts, the same kind of world-anchored UI
+    private OverheadSight _overhead;
+    private ReplicaSightCells _sightCells;
 
     private void BuildSpeechUi(CanvasLayer ui, IconLibrary library)
     {
@@ -46,6 +48,33 @@ public partial class GameScene
     private void OnSayModal(SayModalMessage message) => _chatInput?.OnServer(message);
 
     // OnRunechat: GameScene.ChatTranslation (D319: the text over the head shows the translation)
+
+    // What hides overhead speech and tg's point arrow (EntityLayer.Overhead): lines of sight from where this view looks, through what it draws. The third
+    // person looks from the own mob, whose sight it shows (FovMask), every other view from its camera (where the last frame left it).
+    private void UpdateOverheadSight(RenderPose pose, bool ceilingShown)
+    {
+        if (EditorOn || _rig.Camera == null)
+        {
+            _entities.Overhead = null;
+            return;
+        }
+        if (_overhead == null)
+        {
+            ReplicaWorld replica = _feed.Replica;
+            _sightCells = new ReplicaSightCells(replica)
+            {
+                FloorHidden = _map.FloorHidden,
+                WallFaded = (x, y, z) => _pickWorld?.AiFadedWalls?.Contains(new Vector3I(x, y, z)) == true,
+            };
+            _overhead = new OverheadSight(_sightCells) { Covered = replica.IsObscured };
+        }
+        (_sightCells.CeilingsHidden, _sightCells.LevelsTo) = (!ceilingShown, _hideAbove);
+        Vector3 at = _rig.Camera.GlobalPosition;
+        SightPoint camera = SightPoint.OfWorld(at.X, at.Y, at.Z);
+        float reach = Render.Quality.Environment is { FogEnabled: true } fog ? Math.Min(_rig.Camera.Far, fog.FogDepthEnd) : _rig.Camera.Far;
+        _overhead.LookFrom(_fovOn ? new SightPoint(pose.X, pose.Y, pose.Z + TileSpace.EyeHeight / TileSpace.LevelHeight) : camera, camera, reach / TileSpace.TileSize);
+        _entities.Overhead = _overhead;
+    }
 
     private void UpdateSpeech(double now, float windowScale, float hudScale)
     {

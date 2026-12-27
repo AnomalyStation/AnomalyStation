@@ -607,10 +607,12 @@ public partial class EntityLayer : Node3D
                 e.StandsAt = standHeight;
             }
             // the owner (2026-10-26): the arrow stands over the thing pointed at where the 3D view draws it (on a table, a mob's head)
+            bool pointArrow = e.Entity.TypePath?.StartsWith(PointArrowType, StringComparison.Ordinal) == true;
+            Vector3 pointAim = position + Vector3.Up * (TileSpace.LevelHeight / 2f); // without an aim: the middle of the tile it points at
             if (e.PointSpot is Vector3 pointSpot)
             {
                 // DV232: on the aimed point (or the followed thing's), drawn over everything (Billboard.OnTop), after tg's slide from the pointer
-                position = e.PointFollow == 0 ? pointSpot
+                position = pointAim = e.PointFollow == 0 ? pointSpot
                     : _entries.TryGetValue(e.PointFollow, out Entry followed) && followed.HasLast ? followed.LastPosition + pointSpot : e.LastPosition;
                 position = e.PointStart.Lerp(position, PointArrowPlacement.Slide(nowSeconds - e.PointBorn));
                 // the same size on the screen near or far, as tg's 32-pixel arrow (the owner, 2026-10-31: a near door's was huge, a far floor's small)
@@ -654,7 +656,9 @@ public partial class EntityLayer : Node3D
                 e.LyingShadow.Visible = e.LyingShadowWanted && shownAsPicture && e.Billboard is { ShadowOnly: false } && LyingTuning.ShadowOpacity > 0;
             bool ownShadow = own && hideOwn && shownAsPicture; // its shadow, and its reflection in a mirror (Billboard.ShadowOnly)
             // DV374: a mob the own SEE_MOBS shows is drawn whatever the third-person sight hides
-            e.NodeVisible = own ? !hideOwn || ownShadow : throughWalls || InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            // DV232: the arrow has no depth test, so it is hidden here while its pointer or its point is out of sight
+            e.NodeVisible = own ? !hideOwn || ownShadow : throughWalls || (InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z)))
+                && (!pointArrow || SeesArrow(e, pointAim, nowSeconds));
             if (shownAsPicture && e.Billboard is { LiesFlat: true, Shown: true, Raster: not null }
                 && !e.Entity.IsMob() && !e.IsVisual && !e.OnSlot && !e.InModel && !e.Ground.Bulky)
             {
@@ -662,7 +666,8 @@ public partial class EntityLayer : Node3D
                 hasLoosePictures |= e.Billboard.SpriteDepth > 0f && !e.Ground.OnFloor;
             }
             // D383: a thing the own sight hides on another level a map view's eye sees is drawn on the map views' layer alone
-            bool viewOnly = !e.NodeVisible && InMapView != null && InMapView(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            bool viewOnly = !e.NodeVisible && (InMapView != null && InMapView(pose.X, pose.Y, (int)MathF.Round(pose.Z))
+                || pointArrow && OnMapView(pose.X, pose.Y, (int)MathF.Round(pose.Z)));
             if (viewOnly || e.ViewOnly)
             {
                 e.ViewOnly = viewOnly;

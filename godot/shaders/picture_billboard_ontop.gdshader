@@ -1,5 +1,6 @@
 // DV232: tg's point arrow (POINT_PLANE, over everything and the lighting): the picture billboard (picture_billboard.gdshader) drawn unlit in
-// its own colours with no depth test, so no model or wall face in front of the pointed point hides it.
+// its own colours with no depth test, so no model or wall face in front of the pointed point hides it. The entity layer hides it while the viewer
+// does not see both the pointer and the point (EntityLayer.SeesArrow).
 shader_type spatial;
 render_mode cull_disabled, unshaded, depth_test_disabled, depth_draw_never;
 
