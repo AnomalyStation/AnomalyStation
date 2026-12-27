@@ -42,9 +42,13 @@ public static class TileKitParts
 
     /// <summary>
     /// DEVIATION(DV397): a ladder's hatch: the floor (4) and the ceiling under it (5) with the ladder's opening cut out (<see cref="WorldGeometry.HatchWest"/>
-    /// and the rest), where tg makes the whole turf see-through under its hole mask. The shader draws them as the floor and the ceiling.
+    /// and the rest), where tg makes the whole turf see-through under its hole mask. The shader draws them as the floor and the ceiling. They are cut for a ladder that
+    /// looks south; an instance turns them for another (<see cref="HatchTurns"/>), and the shader keeps the tile's picture as it lies.
     /// </summary>
     public const int HatchFloor = 4, HatchCeiling = 5;
+
+    /// <summary>The quarter turns (clockwise from above) of the hatch's floor and ceiling for the ladder's dir.</summary>
+    public static int HatchTurns(byte dir) => dir switch { ByondDirConst.West => 1, ByondDirConst.North => 2, ByondDirConst.East => 3, _ => 0 };
 
     /// <summary>
     /// The station's outer skin, seen from outside it: the underside (6) of a floor or a wall with no turf of a linked level under it, a diagonal corner wall's
@@ -93,7 +97,7 @@ public static class WorldGeometry
 
     /// <summary>
     /// DV397: a ladder hatch's opening in a tile, in shares of half the tile from its centre: from west to east, and from south to north (the ladder stands at its
-    /// north side, LadderBody's rails): 1.2 x 0.9 m of a 2 m tile (the owner widened it from 0.6 m, 2026-11-13), the ladder models' hatch frame (ladder_down, ladder_through).
+    /// north side, LadderBody's rails, when it looks south): 1.2 x 0.9 m of a 2 m tile (the owner widened it from 0.6 m, 2026-11-13), the ladder models' hatch frame (ladder_down, ladder_through).
     /// </summary>
     public const float HatchWest = -0.6f, HatchEast = 0.6f, HatchSouth = 0.05f, HatchNorth = 0.95f;
 

@@ -323,7 +323,7 @@ public static partial class LocomotionSeam
 
         public bool IsBlob(int x, int y, int z) => LocomotionSeam.IsBlob(_world, x, y, z);
 
-        public bool LadderAt(int x, int y, int z) => LocomotionSeam.LadderAt(_world, x, y, z);
+        public byte LadderDir(int x, int y, int z) => LocomotionSeam.LadderDir(_world, x, y, z);
 
         public bool DoorAt(int x, int y, int z) => LocomotionSeam.DoorAt(_world, x, y, z);
 

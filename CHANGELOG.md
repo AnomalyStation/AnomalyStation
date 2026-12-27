@@ -7,6 +7,14 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Mappers can turn a ladder so that it is climbed from any side of its tile; ladders in existing maps stay as they are.
+
+### Changed
+
+- A ladder you build from rods stands on the side you are looking at, so you stand in front of it.
+
 ## [1.32.0-pre-alpha] - 2026-12-27
 
 ### Protocol

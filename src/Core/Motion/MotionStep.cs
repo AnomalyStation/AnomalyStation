@@ -119,10 +119,10 @@ public interface ICollisionView
     (float Dx, float Dy) TramDrawShift(int x, int y, int z, float phase) => (0f, 0f);
 
     /// <summary>
-    /// DV397: whether a ladder (tg's /obj/structure/ladder) stands on the tile: its rails are fixed obstacles across the tile's north side
-    /// (<see cref="LadderBody"/>), the rest of the tile stays open. A view that cannot tell answers false.
+    /// DV397: the dir of a ladder (tg's /obj/structure/ladder) standing on the tile, 0 for none: its rails are fixed obstacles across the side
+    /// behind it (<see cref="LadderBody"/>), the rest of the tile stays open. A view that cannot tell answers 0.
     /// </summary>
-    bool LadderAt(int x, int y, int z) => false;
+    byte LadderDir(int x, int y, int z) => 0;
 
     /// <summary>
     /// DEVIATION(DV915): whether an airlock or a windoor (tg's /obj/machinery/door/airlock, /obj/machinery/door/window) stands on the tile:
@@ -134,16 +134,17 @@ public interface ICollisionView
 }
 
 /// <summary>
-/// DEVIATION(DV397): a ladder's body in the capsule controller. tg's ladder is not dense (a mob walks onto its tile); in 3D it stands against the
-/// north side of its tile (the models' rails, whatever its dir), and walking through it looked broken (the owner, 2026-11-11): its rails are three
-/// small fixed circles along that side, too close together for a capsule to pass between, so only the ladder blocks and the rest of the tile is free.
+/// DEVIATION(DV397): a ladder's body in the capsule controller. tg's ladder is not dense (a mob walks onto its tile); in 3D it stands against one
+/// side of its tile, and walking through it looked broken (the owner, 2026-11-11): its rails are three small fixed circles along that side, too close
+/// together for a capsule to pass between, so only the ladder blocks and the rest of the tile is free. Its dir names the side a climber stands on:
+/// south by default, the rails at the tile's north side. Each level's ladder has its own.
 /// </summary>
 public static class LadderBody
 {
-    /// <summary>How far north of the tile's centre the rails' line runs (subunits: the models' rails at 0.86 m of a 2 m tile).</summary>
+    /// <summary>How far behind the tile's centre the rails' line runs (subunits: the models' rails at 0.86 m of a 2 m tile).</summary>
     public const int Line = 110;
 
-    /// <summary>The east and west circles' distance from the tile's centre line (subunits: the stiles at 0.47 m).</summary>
+    /// <summary>The outer circles' distance from the middle one (subunits: the stiles at 0.47 m).</summary>
     public const int HalfSpan = 60;
 
     /// <summary>A circle's radius in tiles (8 subunits, 6 cm: a stile's half thickness).</summary>
@@ -158,12 +159,34 @@ public static class LadderBody
     /// </summary>
     public const string LyingState = "ladder00";
 
+    /// <summary>The step from the rails toward the climber of a ladder of <paramref name="dir"/> (a BYOND dir; south for 0 and for what is no side).</summary>
+    public static (int X, int Y) Toward(byte dir) => dir switch
+    {
+        1 => (0, 1),
+        4 => (1, 0),
+        8 => (-1, 0),
+        _ => (0, -1),
+    };
+
     /// <summary>
-    /// The spot before the ladder of tile (x, y) a capsule of <paramref name="radiusSubunits"/> stands at touching its rails from the south: where a climber
+    /// A point given from its tile's centre (east, north), seen as if the ladder there looked south: how far along the rails it is, and how far toward them.
+    /// </summary>
+    public static (double Along, double Behind) Unturned(byte dir, double east, double north)
+    {
+        (int x, int y) = Toward(dir);
+        return (north * x - east * y, -(east * x + north * y));
+    }
+
+    /// <summary>
+    /// The spot before the ladder of tile (x, y) a capsule of <paramref name="radiusSubunits"/> stands at touching its rails: where a climber
     /// arrives on the ladder's other level, and where the client draws a climber over the climb.
     /// </summary>
-    public static (int X, int Y) Front(int x, int y, int radiusSubunits)
-        => (x * MotionMath.SubunitsPerTile, y * MotionMath.SubunitsPerTile + Line - (int)MathF.Round(RailRadius * MotionMath.SubunitsPerTile) - radiusSubunits);
+    public static (int X, int Y) Front(int x, int y, byte dir, int radiusSubunits)
+    {
+        (int tx, int ty) = Toward(dir);
+        int from = Line - (int)MathF.Round(RailRadius * MotionMath.SubunitsPerTile) - radiusSubunits;
+        return (x * MotionMath.SubunitsPerTile - tx * from, y * MotionMath.SubunitsPerTile - ty * from);
+    }
 
     /// <summary>Adds the rails of the ladders on the tiles around tile (x, y) of level z (the mover's tile and its eight neighbours), in a fixed order.</summary>
     public static void Gather(ICollisionView view, int x, int y, int z, List<CapsuleObstacle> into)
@@ -172,12 +195,13 @@ public static class LadderBody
         {
             for (int tx = x - 1; tx <= x + 1; tx++)
             {
-                if (!view.LadderAt(tx, ty, z))
+                byte dir = view.LadderDir(tx, ty, z);
+                if (dir == 0)
                     continue;
-                int cx = tx * MotionMath.SubunitsPerTile, cy = ty * MotionMath.SubunitsPerTile + Line;
-                into.Add(new CapsuleObstacle(Id, cx - HalfSpan, cy, RailRadius));
-                into.Add(new CapsuleObstacle(Id, cx, cy, RailRadius));
-                into.Add(new CapsuleObstacle(Id, cx + HalfSpan, cy, RailRadius));
+                (int sx, int sy) = Toward(dir);
+                int cx = tx * MotionMath.SubunitsPerTile - sx * Line, cy = ty * MotionMath.SubunitsPerTile - sy * Line;
+                for (int i = -1; i <= 1; i++)
+                    into.Add(new CapsuleObstacle(Id, cx - i * sy * HalfSpan, cy + i * sx * HalfSpan, RailRadius));
             }
         }
     }
@@ -1262,7 +1286,7 @@ internal sealed class ClimberView : ICollisionView
 
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
 
-    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+    public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 
@@ -1291,7 +1315,7 @@ internal sealed class BlobPasserView : ICollisionView
 
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
 
-    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+    public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 
@@ -1320,7 +1344,7 @@ internal sealed class FlapsView : ICollisionView
 
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
 
-    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+    public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 

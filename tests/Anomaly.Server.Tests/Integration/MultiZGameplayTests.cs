@@ -267,7 +267,7 @@ public class MultiZGameplayTests
         long Misses() => p.Counters.Corrections + p.Counters.Snaps + p.Counters.Mismatches;
         long before = Misses();
         Assert.True(p.Client.Replica.TryGet(p.Client.OwnEntity, out ReplicaEntity drawn));
-        (int fx, int fy) = LadderBody.Front(2, 2, MotionMath.Quantize(MotionMath.DefaultRadius));
+        (int fx, int fy) = LadderBody.Front(2, 2, 2, MotionMath.Quantize(MotionMath.DefaultRadius));
         (float spotX, float spotY) = (MotionMath.ToTiles(fx), MotionMath.ToTiles(fy));
 
         using (w.World.Enter())
@@ -298,6 +298,190 @@ public class MultiZGameplayTests
         Assert.True(server.Y <= fy, $"walked into the rails to {server.Y}");
         Assert.Equal(spotY, p.Session.Poses.TryGetPose(drawn, out RenderPose stood) ? stood.Y : float.NaN, 2);
         Assert.Equal(before, Misses());
+    }
+
+    // DV397: a ladder's dir names the side it is climbed from: from beside it a climber is drawn onto that side and arrives there before the rails of the other
+    // level's ladder, which may look another way; the rails stop the body and the way before them is free, the same on the server and in the prediction
+    [Theory]
+    [InlineData(2, 3, 1, 1)]
+    [InlineData(2, 3, 2, 2)]
+    [InlineData(3, 2, 4, 4)]
+    [InlineData(3, 2, 8, 8)]
+    [InlineData(3, 2, 8, 4)]
+    public void AClimberArrivesOnTheSideTheLadderLooksAtAndWalksAwayThere(int x, int y, byte bottomDir, byte topDir)
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 400 }, MapJoinTests.MapConfig("multiz", Fixture()), strict: false);
+        RealHeadlessWorld.Player p = w.Join("Climber");
+        mob own = w.World.Objects.TryGet(p.Client.OwnEntity, out object o) ? o as mob : null;
+        Assert.True(own is mob_living_carbon_human);
+        obj_structure_ladder bottom;
+        using (w.World.Enter())
+        {
+            bottom = Dm.@new<obj_structure_ladder>(locate(x, y, 1));
+            Waiting.NoSleep(bottom.setDir((float)bottomDir));
+            Waiting.NoSleep(Dm.@new<obj_structure_ladder>(locate(x, y, 2)).setDir((float)topDir));
+            Waiting.NoSleep(own.forceMove(locate(3, 3, 1)));
+        }
+        w.Run(40);
+        Assert.Equal((bottomDir, topDir), (p.Client.Replica.LadderDir(x, y, 1), p.Client.Replica.LadderDir(x, y, 2)));
+        long Misses() => p.Counters.Corrections + p.Counters.Snaps + p.Counters.Mismatches;
+        long before = Misses();
+        int radius = MotionMath.Quantize(MotionMath.DefaultRadius);
+        Assert.True(p.Client.Replica.TryGet(p.Client.OwnEntity, out ReplicaEntity drawn));
+        Assert.True(p.Session.Poses.TryGetPose(drawn, out RenderPose last));
+
+        using (w.World.Enter())
+            Waiting.Detach(bottom.start_travelling(own, 1f));
+        (int bx, int by) = LadderBody.Front(x, y, bottomDir, radius);
+        float nearest = float.MaxValue;
+        for (int i = 0; i < 40; i++)
+        {
+            w.Run(1);
+            Assert.True(p.Session.Poses.TryGetPose(drawn, out RenderPose pose));
+            Assert.True(Math.Abs(pose.X - last.X) < 0.45f && Math.Abs(pose.Y - last.Y) < 0.45f, $"the drawn climber jumps from {last.X}, {last.Y} to {pose.X}, {pose.Y} at tick {i}");
+            last = pose;
+            if (pose.Z == 1)
+                nearest = Math.Min(nearest, Math.Abs(pose.X - MotionMath.ToTiles(bx)) + Math.Abs(pose.Y - MotionMath.ToTiles(by)));
+        }
+        Assert.True(nearest < 0.01f, $"drawn no nearer than {nearest} to the lower ladder's side");
+        (int fx, int fy) = LadderBody.Front(x, y, topDir, radius);
+        MotionState server = w.ServerState(p);
+        Assert.Equal((2, fx, fy), (server.Z, server.X, server.Y));
+        Assert.Equal((MotionMath.ToTiles(fx), MotionMath.ToTiles(fy)), (last.X, last.Y), new Near());
+        Assert.Equal(before, Misses());
+
+        // into the rails, then away from them
+        double away = YawTo(topDir);
+        p.Yaw = away > 0 ? away - Math.PI : away + Math.PI;
+        p.Keys = MoveKeys.Forward;
+        w.Run(20);
+        server = w.ServerState(p);
+        (int tx, int ty) = LadderBody.Toward(topDir);
+        Assert.Equal((2, x, y), (server.Z, server.TileX, server.TileY));
+        Assert.True((server.X - fx) * tx + (server.Y - fy) * ty >= 0, $"walked into the rails to {server.X}, {server.Y}");
+        p.Yaw = away;
+        w.Run(20);
+        p.Keys = MoveKeys.None;
+        w.Run(10);
+        server = w.ServerState(p);
+        Assert.Equal((2, x + tx, y + ty), (server.Z, server.TileX, server.TileY));
+        Assert.Equal(before, Misses());
+    }
+
+    // DV397: ladders built from rods on the tiles of a map's turned ladders (tg counts only built ones there): the map's stand first on both sides, so the
+    // rails are the same on the server and in the prediction
+    [Fact]
+    public void LaddersBuiltOnATurnedLaddersTilesLeaveItsRailsWhereTheyAre()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 400 }, MapJoinTests.MapConfig("multiz", Fixture()), strict: false);
+        RealHeadlessWorld.Player p = w.Join("Climber");
+        mob own = w.World.Objects.TryGet(p.Client.OwnEntity, out object o) ? o as mob : null;
+        using (w.World.Enter())
+        {
+            for (int z = 1; z <= 2; z++)
+                Waiting.NoSleep(Dm.@new<obj_structure_ladder>(locate(3, 2, z)).setDir(Dm.EAST));
+            for (int z = 1; z <= 2; z++)
+            {
+                var built = Dm.@new<obj_structure_ladder_crafted>(locate(3, 2, z));
+                built.icon_state = "ladder11"; // linked, as to one built on a level beyond these two: it has rails of its own
+            }
+            Waiting.NoSleep(own.forceMove(locate(4, 2, 1)));
+        }
+        w.Run(40);
+        for (int z = 1; z <= 2; z++)
+        {
+            byte server;
+            using (w.World.Enter())
+                server = LocomotionSeam.LadderDir(w.World, 3, 2, z);
+            Assert.Equal((4, 4), (server, p.Client.Replica.LadderDir(3, 2, z)));
+        }
+        long Misses() => p.Counters.Corrections + p.Counters.Snaps + p.Counters.Mismatches;
+        long before = Misses();
+        p.Yaw = YawTo(8); // against the rails
+        p.Keys = MoveKeys.Forward;
+        w.Run(30);
+        p.Keys = MoveKeys.None;
+        w.Run(10);
+        MotionState stopped = w.ServerState(p);
+        int spot = LadderBody.Front(3, 2, 4, MotionMath.Quantize(MotionMath.DefaultRadius)).X;
+        Assert.InRange(stopped.X, spot - 12, spot + 12); // (a little nearer between two of the rails' circles)
+        Assert.Equal(before, Misses());
+    }
+
+    // DV397: a ladder built from rods has its rails on the side its builder looks at, on the tile before them or on their own: they stand before it, walk into
+    // the rails and away again, the same on the server and in the prediction
+    [Theory]
+    [InlineData(1, 2, false)]
+    [InlineData(2, 1, false)]
+    [InlineData(4, 8, false)]
+    [InlineData(8, 4, false)]
+    [InlineData(1, 2, true)]
+    [InlineData(2, 1, true)]
+    [InlineData(4, 8, true)]
+    [InlineData(8, 4, true)]
+    public void ABuilderStandsBeforeTheLadderTheyBuiltAndWalksAway(byte looks, byte side, bool ownTile)
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 5, TimeoutSteps = 400 }, MapJoinTests.MapConfig("multiz", Fixture()), strict: false);
+        RealHeadlessWorld.Player p = w.Join("Builder");
+        mob own = w.World.Objects.TryGet(p.Client.OwnEntity, out object o) ? o as mob : null;
+        Assert.True(own is mob_living_carbon_human);
+        (int tx, int ty) = LadderBody.Toward(side);
+        int x = 3 - tx, y = 3 - ty; // a tile at the lower room's wall
+        (int sx, int sy) = ownTile ? (x, y) : (3, 3);
+        using (w.World.Enter())
+            Waiting.NoSleep(own.forceMove(locate(2, 3, 1))); // straight down first: a change of level keeps the place on the tile (DV370), a move on one level goes to the centre
+        w.Run(10);
+        using (w.World.Enter())
+            Waiting.NoSleep(own.forceMove(locate(sx, sy, 1)));
+        w.Run(10);
+        MotionState server = w.ServerState(p);
+        Assert.Equal((1, sx * MotionMath.SubunitsPerTile, sy * MotionMath.SubunitsPerTile), (server.Z, server.X, server.Y));
+        p.Yaw = YawTo(looks);
+        p.Keys = ownTile ? MoveKeys.Forward : MoveKeys.None; // on the ladder's own tile: pressed to the wall, where the rails will be
+        w.Run(30);
+        p.Keys = MoveKeys.None;
+        w.Run(10);
+        using (w.World.Enter())
+        {
+            Assert.Equal((float)looks, own.dir);
+            ClientSeam.Hover(own.client, (turf)locate(x, y, 1));
+            var rods = Dm.@new<obj_item_stack_rods>(own.loc, 30, Dm.FALSE);
+            datum_stack_recipe recipe = Dm.each(rods.recipes).OfType<datum_stack_recipe>().Single(r => r.title == "ladder");
+            recipe.time = 0;
+            Waiting.NoSleep(rods.make_item(own, recipe, 1));
+            Assert.NotNull(Dm.locate<obj_structure_ladder_crafted>(locate(x, y, 1)));
+            // the ladder above it links the two: only now they have rails
+            Waiting.NoSleep(Dm.@new<obj_structure_ladder_crafted>(locate(x, y, 2)).on_craft_completion(Dm.list(), null, own));
+            Assert.Equal((side, side), (LocomotionSeam.LadderDir(w.World, x, y, 1), LocomotionSeam.LadderDir(w.World, x, y, 2)));
+        }
+        w.Run(40);
+        Assert.Equal((side, side), (p.Client.Replica.LadderDir(x, y, 1), p.Client.Replica.LadderDir(x, y, 2)));
+        long Misses() => p.Counters.Corrections + p.Counters.Snaps + p.Counters.Mismatches;
+        long before = Misses();
+        (int fx, int fy) = LadderBody.Front(x, y, side, MotionMath.Quantize(MotionMath.DefaultRadius));
+        int Before(MotionState s) => (s.X - fx) * tx + (s.Y - fy) * ty;
+        p.Keys = MoveKeys.Forward;
+        w.Run(20);
+        server = w.ServerState(p);
+        Assert.Equal((1, x, y), (server.Z, server.TileX, server.TileY));
+        Assert.True(Before(server) >= -12, $"in the rails at {server.X}, {server.Y}"); // (a little nearer between two of the rails' circles)
+        p.Yaw = YawTo(side);
+        w.Run(20);
+        p.Keys = MoveKeys.None;
+        w.Run(10);
+        server = w.ServerState(p);
+        Assert.True((server.TileX - x) * tx + (server.TileY - y) * ty >= 1, $"still on the ladder's tile at {server.X}, {server.Y}");
+        Assert.Equal(before, Misses());
+    }
+
+    // the view's yaw toward a dir: 0 is north, and Godot's yaw turns left
+    private static double YawTo(byte dir) => dir switch { 1 => 0, 4 => -Math.PI / 2, 8 => Math.PI / 2, _ => Math.PI };
+
+    private sealed class Near : IEqualityComparer<(float X, float Y)>
+    {
+        public bool Equals((float X, float Y) a, (float X, float Y) b) => Math.Abs(a.X - b.X) < 0.01f && Math.Abs(a.Y - b.Y) < 0.01f;
+
+        public int GetHashCode((float X, float Y) at) => 0;
     }
 
     // the owner (2026-11-10): still a misprediction going up the stairs. tg's debug map has lone stairs in an open room, walked onto at any angle

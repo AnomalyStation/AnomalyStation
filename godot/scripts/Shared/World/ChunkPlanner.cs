@@ -42,8 +42,11 @@ public readonly record struct TileCell(int X, int Y, int Z, TileShape Shape, Tab
     /// <summary>A wall's diagonal neighbours that are walls it joins (<see cref="BlockFaces.DiagonalsOf"/>): the inside of a corner keeps its frame.</summary>
     public byte Diagonals { get; init; }
 
-    /// <summary>DV397: a floor or a ceiling with a ladder hatch's opening cut out (<see cref="TileKitParts.HatchFloor"/>, <see cref="TileKitParts.HatchCeiling"/>).</summary>
-    public bool Hatch { get; init; }
+    /// <summary>
+    /// DV397: a floor or a ceiling with a ladder hatch's opening cut out (<see cref="TileKitParts.HatchFloor"/>, <see cref="TileKitParts.HatchCeiling"/>): the dir of the
+    /// ladder it is cut for, 0 for none.
+    /// </summary>
+    public byte Hatch { get; init; }
 
     /// <summary>The station's outer skin of this tile (<see cref="TileKitParts.Underside"/>, <see cref="TileKitParts.Roof"/>): a floor's or a wall's underside, a ceiling's or a wall's roof.</summary>
     public HullFace Hull { get; init; }
@@ -275,6 +278,42 @@ public sealed class PlanIndex
 
     public const string LadderHoleType = "/obj/effect/abstract/ladder_hole";
 
+    // DV397: the ladders on a cell, their dirs by their ids: the first is the one that counts, as on the server (one built from rods may stand on a map's ladder's tile)
+    private readonly Dictionary<(int X, int Y, int Z), SortedList<long, byte>> _ladders = new();
+
+    /// <summary>DV397: a ladder came to a cell or turned there; false when nothing changed.</summary>
+    public bool SetLadder((int X, int Y, int Z) cell, long id, byte dir)
+    {
+        if (!_ladders.TryGetValue(cell, out SortedList<long, byte> here))
+            _ladders[cell] = here = new SortedList<long, byte>();
+        if (here.TryGetValue(id, out byte known) && known == dir)
+            return false;
+        here[id] = dir;
+        return true;
+    }
+
+    /// <summary>DV397: a ladder left a cell; false when it was not known there.</summary>
+    public bool RemoveLadder((int X, int Y, int Z) cell, long id)
+        => _ladders.TryGetValue(cell, out SortedList<long, byte> here) && here.Remove(id) && (here.Count > 0 || _ladders.Remove(cell));
+
+    private byte LadderDir((int X, int Y, int Z) cell) => _ladders.TryGetValue(cell, out SortedList<long, byte> here) ? here.Values[0] : (byte)0;
+
+    public static bool IsLadder(string typePath) => typePath != null && PropKinds.Is(typePath, "/obj/structure/ladder");
+
+    /// <summary>
+    /// DV397: the dir a cell's opening is cut for (<see cref="TileCell.Hatch"/>), 0 for no opening: in its floor (a hole there) or in its ceiling (a hole in the floor over
+    /// it). Either is where the cell's own ladder stands, so the ladders of one shaft may look different ways; with no ladder there, where the one over it does.
+    /// </summary>
+    public byte HatchOf(int x, int y, int z, bool ceiling)
+    {
+        if (!Holes.Contains((x, y, ceiling ? z + 1 : z)))
+            return 0;
+        byte dir = LadderDir((x, y, z));
+        if (dir == 0 && ceiling)
+            dir = LadderDir((x, y, z + 1));
+        return dir == 0 ? ByondDirConst.South : dir;
+    }
+
     /// <summary>
     /// M5 slice 5: forgets the full-tile window or grille of a cell when none is left there (<paramref name="windowLeft"/>, <paramref name="grilleLeft"/>: whether
     /// another one still stands in it), so that its neighbours stop joining it.
@@ -314,6 +353,8 @@ public sealed class PlanIndex
             Holes.Add(cell);
             return;
         }
+        if (IsLadder(e.TypePath))
+            SetLadder(cell, e.Id, e.Dir == 0 ? ByondDirConst.South : e.Dir);
         switch (PropKinds.Classify(e.TypePath, e.IconState))
         {
             case RenderKind.FullWindow:
@@ -498,7 +539,7 @@ public static class ChunkPlanner
                 for (int x = 1; x <= map.Width; x++, cellIndex++)
                 {
                     int type = cells[cellIndex];
-                    bool hatchAbove = index.Holes.Contains((x, y, z + 1)); // DV397: the ceiling under a ladder's hatch has its opening
+                    byte hatchAbove = index.HatchOf(x, y, z, ceiling: true); // DV397: the ceiling under a ladder's hatch has its opening
                     if (options.Ceilings && ceilings.TryGetValue((x, y, z), out var ceiling) && ceiling.State.Exists && kinds[type] != TurfKind.Closed)
                         plan.Chunk(ChunkIndex(x), ChunkIndex(y), z).Tiles.Add(new TileCell(x, y, z, TileShape.Ceiling, ceiling.Look, type) { Ceiling = ceiling.State, Hatch = hatchAbove });
                     else if (options.Ceilings && type < kinds.Length && kinds[type] != TurfKind.Closed && z < map.Levels && map.LinkedBelowLevels.Contains(z + 1)
@@ -524,7 +565,7 @@ public static class ChunkPlanner
                         });
                         continue;
                     }
-                    chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Floor, appearance, type) { Hatch = index.Holes.Contains((x, y, z)) });
+                    chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Floor, appearance, type) { Hatch = index.HatchOf(x, y, z, ceiling: false) });
 
                 }
             }

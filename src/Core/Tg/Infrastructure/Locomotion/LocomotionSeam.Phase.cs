@@ -690,8 +690,8 @@ public static partial class LocomotionSeam
         MotionStep.Displace(ref c.State, x, y, z, GlideTicks(mob.glide_size), c.State.Driver == MotionDriver.ZeroG ? 2 : 1);
         // DEVIATION(DV397): a climber arrives before the ladder of the other level, where the client drew the climb (LadderPull); a level change
         // onto a ladder's tile is a climb (a ladder holds what stands above it: no fall ends there)
-        if (z != tz && World.CurrentOrNull is World world && LadderAt(world, x, y, z))
-            (c.State.X, c.State.Y) = LadderBody.Front(x, y, MotionMath.Quantize(MotionMath.DefaultRadius));
+        if (z != tz && World.CurrentOrNull is World world && LadderDir(world, x, y, z) is > 0 and byte ladder)
+            (c.State.X, c.State.Y) = LadderBody.Front(x, y, ladder, MotionMath.Quantize(MotionMath.DefaultRadius));
         // DEVIATION(DV1700): a stepladder's climber arrives on the middle of its platform going up (from its edge the capsule slid off into
         // the open space beside it and fell), and against its step side going down, where the client drew the climb (LadderPull)
         else if (z == tz + 1 && World.CurrentOrNull is World up && StepladderAt(up, x, y, tz))

@@ -206,6 +206,11 @@ below. The view keeps looking at the same point from as far away.
 The Tile panel also sets the **ceiling** over the selected tile or rectangle: the game's rule (a ceiling over what is
 indoors), none (open to the sky), glass, a catwalk, any floor.
 
+**A ladder's side.** A ladder's `Facing` is the side it is climbed from; its rails stand at the opposite side of the
+tile. Without one it is climbed from the south. Turn it so that the tile it faces is free: who arrives stands between
+the rails and that side. Only north, south, east and west count. Each level's ladder has its own `Facing`; give the
+ladders of one shaft the same one where you can, or the openings in floor and ceiling do not lie over each other.
+
 **A lift that skips floors.** A lift stops at every floor of its shaft unless the map lists its stops. Select the
 landmark on its car that holds its ID (`/obj/effect/landmark/transport/transport_id`) and set `specific_transport_id`
 to a list, here for a lift that serves the first and third levels:

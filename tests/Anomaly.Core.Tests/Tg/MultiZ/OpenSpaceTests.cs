@@ -371,6 +371,53 @@ public class OpenSpaceTests
         }
     }
 
+    // DV397: the opening turns with the ladder's dir: 8 px behind the tile's centre is in it, 8 px before the centre is not. An eye as above shoots
+    // west so that its line meets the floor or the ceiling at that point: through the opening it goes on to the other level's west wall, (1, 4), else it
+    // hits the floor of (2, 4, 2), from above or from under it (DV97). The shot's own level decides, whichever way the other level's ladder looks.
+    [Theory]
+    [InlineData(2, 1, 0, -8, true)]
+    [InlineData(2, 1, 0, 8, false)]
+    [InlineData(2, 4, -8, 0, true)]
+    [InlineData(2, 4, 8, 0, false)]
+    [InlineData(2, 8, 8, 0, true)]
+    [InlineData(2, 8, -8, 0, false)]
+    [InlineData(1, 1, 0, -8, true)]
+    [InlineData(1, 4, -8, 0, true)]
+    [InlineData(1, 8, 8, 0, true)]
+    [InlineData(1, 8, -8, 0, false)]
+    public void AnAimedShotFliesThroughATurnedLaddersHatch(int shooterZ, int dir, int east, int north, bool through)
+    {
+        World world = Boot(out TgTestWorld.Log log);
+        obj_projectile_beam_emitter_hitscan p;
+        using (world.Enter())
+        {
+            for (int z = 1; z <= 2; z++)
+            {
+                var ladder = Dm.@new<obj_structure_ladder>(locate(2, 4, z));
+                Waiting.NoSleep(ladder.setDir(z == shooterZ ? dir : SOUTH));
+            }
+            Dm.@new<obj_structure_ladder_crafted>(locate(2, 4, shooterZ)); // one built on its tile has no say
+        }
+        world.Step(1);
+        using (world.Enter())
+        {
+            mob_living_carbon_human alice = Dm.@new<mob_living_carbon_human>(locate(4, 4, shooterZ));
+            p = Dm.@new<obj_projectile_beam_emitter_hitscan>(locate(4, 4, shooterZ));
+            p.firer = alice;
+            p.fired_from = alice;
+            double pitch = (shooterZ == 2 ? -Math.Atan2(20.8, 64 - east) : Math.Atan2(11.2, 64 - east)) * 180 / Math.PI;
+            string aim = "icon-x=16;icon-y=16;left=1;button=left;" + ClientSeam.AimParam(128, 128 + north, 20.8, 270, pitch);
+            Waiting.NoSleep(p.aim_projectile(locate(2, 4, shooterZ), alice, Dm.params2list(aim), 0f));
+            Waiting.NoSleep(p.fire());
+        }
+        world.Step(2);
+        using (world.Enter())
+        {
+            Assert.Equal(through ? (1, 4, 3 - shooterZ) : (2, 4, 2), ((int)Dm.num(p.last_impact_turf.x), (int)Dm.num(p.last_impact_turf.y), (int)Dm.num(p.last_impact_turf.z)));
+            Assert.Empty(log.Runtimes);
+        }
+    }
+
     [Fact]
     public void OurCeilingsLeaveOutEveryTurfWithALevelAbove()
     {

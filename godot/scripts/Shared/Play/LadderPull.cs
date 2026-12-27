@@ -26,17 +26,17 @@ public sealed class LadderPull
 
     /// <summary>
     /// Where to draw a thing whose own place is (<paramref name="x"/>, <paramref name="y"/>) on level <paramref name="z"/> (BYOND tiles), <paramref name="ride"/> its
-    /// newest announced ride, <paramref name="ladderAt"/> whether a ladder stands on a tile, <paramref name="dt"/> real seconds since the last frame.
+    /// newest announced ride, <paramref name="ladderDir"/> the dir of a ladder standing on a tile, 0 for none, <paramref name="dt"/> real seconds since the last frame.
     /// </summary>
     /// <remarks>
     /// DV1700: a stepladder's climber (<paramref name="stepladderDir"/> gives a stepladder's dir on a tile, 0 for none) is drawn on the step side
     /// it climbs: going up, the side nearest it beside the ladder; going down from its top, the side its <paramref name="dir"/> faces along the
     /// ladder, else the ladder's front, the other side when that tile is solid, as the server lands it (<c>obj_structure_stepladder.landing_turf</c>).
     /// </remarks>
-    public (float X, float Y) Pull(float x, float y, int z, RideState ride, double renderTick, long newestTick, double dt, Func<int, int, int, bool> ladderAt,
+    public (float X, float Y) Pull(float x, float y, int z, RideState ride, double renderTick, long newestTick, double dt, Func<int, int, int, byte> ladderDir,
         Func<int, int, int, byte> stepladderDir = null, byte dir = 0, Func<int, int, int, bool> isSolid = null)
     {
-        if (!ride.IsNone && ride != _ride && (TryStepladder(x, y, z, ride.Dz, dir, stepladderDir, isSolid, out float lx, out float ly) || TryLadder(x, y, z, ladderAt, out lx, out ly)))
+        if (!ride.IsNone && ride != _ride && (TryStepladder(x, y, z, ride.Dz, dir, stepladderDir, isSolid, out float lx, out float ly) || TryLadder(x, y, z, ladderDir, out lx, out ly)))
             (_ride, _from, _toX, _toY) = (ride, z, lx, ly);
         // as LevelRise: held until the drawn level changes, or the ride clearly ended without arriving
         bool holding = !_ride.IsNone && z == _from
@@ -107,10 +107,10 @@ public sealed class LadderPull
     private static (float X, float Y) Step(byte dir) => ((dir & 4) != 0 ? 1 : (dir & 8) != 0 ? -1 : 0, (dir & 1) != 0 ? 1 : (dir & 2) != 0 ? -1 : 0);
 
     // The nearest spot before a ladder on the thing's tile or one beside it (tg's in_range).
-    private static bool TryLadder(float x, float y, int z, Func<int, int, int, bool> ladderAt, out float lx, out float ly)
+    private static bool TryLadder(float x, float y, int z, Func<int, int, int, byte> ladderDir, out float lx, out float ly)
     {
         lx = ly = 0;
-        if (ladderAt == null)
+        if (ladderDir == null)
             return false;
         int cx = (int)MathF.Round(x), cy = (int)MathF.Round(y);
         float best = float.MaxValue;
@@ -118,9 +118,10 @@ public sealed class LadderPull
         {
             for (int tx = cx - 1; tx <= cx + 1; tx++)
             {
-                if (!ladderAt(tx, ty, z))
+                byte ladder = ladderDir(tx, ty, z);
+                if (ladder == 0)
                     continue;
-                (int fx, int fy) = LadderBody.Front(tx, ty, MotionMath.Quantize(MotionMath.DefaultRadius));
+                (int fx, int fy) = LadderBody.Front(tx, ty, ladder, MotionMath.Quantize(MotionMath.DefaultRadius));
                 float sx = MotionMath.ToTiles(fx), sy = MotionMath.ToTiles(fy);
                 float d = (sx - x) * (sx - x) + (sy - y) * (sy - y);
                 if (d < best)

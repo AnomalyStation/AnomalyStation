@@ -572,6 +572,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             _turfDirty.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z - 1));
     }
 
+    // A ladder came, went or turned: the openings it has a say in (PlanIndex.HatchOf) are cut again.
+    private void DirtyHatch(int x, int y, int z)
+    {
+        if (_plan.Index.Holes.Contains((x, y, z)))
+            DirtyHole(x, y, z);
+        if (_plan.Index.Holes.Contains((x, y, z + 1)))
+            DirtyHole(x, y, z + 1);
+    }
+
     // A smoothing wall at (x, y, z): one a wall joins (a diagonal one keeps the inside of a corner framed).
     private bool JoinsWall(int x, int y, int z) => InMap(x, y, z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Closed && Smooths(x, y, z);
 
@@ -667,7 +676,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 _drawnLook[i] = look;
                 _drawnCeiling[i] = _replica.CeilingAt(x, y, z);
                 _drawnCeilingLook[i] = _replica.CeilingLookAt(x, y, z);
-                bool hatchAbove = _plan.Index.Holes.Contains((x, y, z + 1)); // DV397: the ceiling under a ladder's hatch has its opening
+                byte hatchAbove = _plan.Index.HatchOf(x, y, z, ceiling: true); // DV397: the ceiling under a ladder's hatch has its opening
                 if (_drawnCeiling[i].Exists && KindOf(type) != TurfKind.Closed)
                     chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Ceiling, _pictures ? _drawnCeilingLook[i] : TableRef.None, type) { Ceiling = _drawnCeiling[i], Hatch = hatchAbove });
                 else if (KindOf(type) is not TurfKind.Closed && z < _levels && _replica.IsLinkedBelow(z + 1) && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) != TurfKind.Void
@@ -686,7 +695,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         WallCount++;
                         break;
                     case TurfKind.Open:
-                        chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Floor, look, type) { Hatch = _plan.Index.Holes.Contains((x, y, z)) });
+                        chunk.Tiles.Add(new TileCell(x, y, z, TileShape.Floor, look, type) { Hatch = _plan.Index.HatchOf(x, y, z, ceiling: false) });
 
                         _open[i] = true;
                         FloorCount++;
@@ -757,7 +766,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void AddHull(List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> list, TileCell tile, int page, int layer)
     {
-        if (tile.Hatch)
+        if (tile.Hatch != 0)
             return;
         if (tile.Shape == TileShape.Ceiling)
         {
@@ -873,11 +882,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 int layer = group >= 0 ? _tileKit.Frames.LayerNow(group) : items[i].Layer;
                 // a diagonal corner wall is the triangle part, turned a quarter per step (clockwise from above: Godot's yaw by -90 degrees each)
                 int turns = _tileKit.DiagonalTurnsOf(t);
-                float c = turns is 1 or 3 ? 0f : turns == 2 ? -1f : 1f, s = turns == 1 ? -1f : turns == 3 ? 1f : 0f;
+                bool hatch = turns < 0 && t.Hatch != 0 && t.Hull == HullFace.None;
+                int quarters = hatch ? TileKitParts.HatchTurns(t.Hatch) : turns;
+                float c = quarters is 1 or 3 ? 0f : quarters == 2 ? -1f : 1f, s = quarters == 1 ? -1f : quarters == 3 ? 1f : 0f;
                 (v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8]) = (c, 0f, s, 0f, 1f, 0f, -s, 0f, c);
                 float part = t.Hull == HullFace.Roof ? (turns >= 0 ? TileKitParts.DiagonalRoof : TileKitParts.Roof)
                     : t.Hull == HullFace.Underside ? (turns >= 0 ? TileKitParts.DiagonalUnderside : TileKitParts.Underside)
-                    : turns >= 0 ? TileKitParts.DiagonalWall : t.Hatch ? (t.Shape == TileShape.Ceiling ? TileKitParts.HatchCeiling : TileKitParts.HatchFloor) : (float)t.Shape;
+                    : turns >= 0 ? TileKitParts.DiagonalWall : hatch ? (t.Shape == TileShape.Ceiling ? TileKitParts.HatchCeiling : TileKitParts.HatchFloor) : (float)t.Shape;
                 (v[9], v[10], v[11]) = (at.X, at.Y, at.Z);
                 // w: a ceiling's support (1, or -1 unsupported); a wet floor 2 (TileKit.IsWet); a wall with nothing over it 3 (its top at the full height, turf_kit.gdshader);
                 // a polished floor 4 (TurfStyle.Polished: it reflects the room); a floor or ceiling block that gives light glows, 5 (-5 unsupported; protocol 96)
@@ -1235,6 +1246,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             DirtyHole(p.X, p.Y, p.Z);
             return true;
         }
+        if (PlanIndex.IsLadder(p.TypePath))
+            DirtyHatch(p.X, p.Y, p.Z);
         if (!ChunkPlanner.TryPlace(p, Probe, out Placed placed))
             return true; // nothing to draw for it
         if (placed.Kind == PlacedKind.Piece && placed.Face != 0 && placed.Shape is RenderKind.Airlock or RenderKind.PodDoor or RenderKind.Firelock)
@@ -1373,6 +1386,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (!_records.TryGetValue(entity.Id, out StaticRecord record))
             return false;
         RemoveRecord(record);
+        if (PlanIndex.IsLadder(entity.TypePath) && _plan != null && _plan.Index.RemoveLadder(record.Cell, entity.Id))
+            DirtyHatch(record.Cell.X, record.Cell.Y, record.Cell.Z);
         if (JoinsNeighbours(entity.TypePath))
             _leftCells.Add(record.Cell); // M5 slice 5: a destroyed window or grille leaves its neighbours' arms toward it
         if (record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.DirectionalWindow)
@@ -3143,6 +3158,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 (moved ??= new List<StaticRecord>()).Add(record);
                 continue;
             }
+            if (s.Dir != record.SeenDir && PlanIndex.IsLadder(record.Entity.TypePath) && _plan.Index.SetLadder(record.Cell, record.Entity.Id, s.Dir))
+                DirtyHatch(s.X, s.Y, s.Z); // DV397: its opening turns with it
             if (s.GasColour != record.SeenGasColour)
                 NoteGasColour(record); // DV822: a pipe's gas colour fades to the new one
             // A wall mount hung on another face of the same cell (the dev mount and rotate tools, DV56).
