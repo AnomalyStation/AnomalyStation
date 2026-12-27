@@ -41,7 +41,7 @@ public sealed class ControlsEditor
             or PlayAction.MoveRight or PlayAction.MoveUpLevel or PlayAction.MoveDownLevel or PlayAction.Climb or PlayAction.Rest or PlayAction.ToggleMoveIntent
             or PlayAction.ToggleCombatMode or PlayAction.Resist or PlayAction.PrimaryClick or PlayAction.SecondaryClick or PlayAction.MiddleClick
             or PlayAction.CursorMode or PlayAction.Examine or PlayAction.Point or PlayAction.Pull or PlayAction.StopPulling or PlayAction.MovePulled
-            or PlayAction.WorldInteract or PlayAction.AltInteract or PlayAction.Navigate);
+            or PlayAction.WorldInteract or PlayAction.AltInteract or PlayAction.SearchTile or PlayAction.Navigate);
         Add("hands", Tx.hands_and_inventory.Text, a => a is PlayAction.Inventory or PlayAction.CraftingMenu or PlayAction.DropItem
             or PlayAction.ThrowMode or PlayAction.HoldThrow or PlayAction.SwapHand or PlayAction.SwapHeldItems or PlayAction.ActivateInHand or PlayAction.AltUseInHand
             or PlayAction.QuickEquip or PlayAction.QuickTransfer or PlayAction.QuickEquipBag or PlayAction.QuickEquipBelt

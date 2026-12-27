@@ -117,7 +117,7 @@ public class PlayOptionsTests
             // no default (V and Shift+V are free; the inventory key does the same)
             // DV722: Point has no default key (Shift with the middle click points)
             // DV792: the ability page keys have no default
-            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.Point or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.AdminHelp or PlayAction.CharacterMenu or PlayAction.EscapeMenu or PlayAction.ChatCommand))
+            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.Point or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.AdminHelp or PlayAction.CharacterMenu or PlayAction.EscapeMenu or PlayAction.ChatCommand or PlayAction.SearchTile))
                 Assert.NotEmpty(keys.KeysOf(action));
             foreach (string key in keys.KeysOf(action))
             {
@@ -701,6 +701,7 @@ public class PlayOptionsTests
         [PlayAction.Scoreboard] = new[] { "Capslock" }, // section 15: K is the actions menu
         [PlayAction.ActionsMenu] = new[] { "K" },
         [PlayAction.Point] = new string[0], // DV722: unbound; Shift with the middle click points
+        [PlayAction.SearchTile] = new string[0], // DV1754: unbound; Alt+Shift+left click searches the tile
         [PlayAction.PreviousAbilityPage] = new string[0], // DV792: the ability slots' pages turn with the pager; the keys are the player's to bind
         [PlayAction.NextAbilityPage] = new string[0],
         [PlayAction.AdminHelp] = new[] { "F1" },
@@ -940,7 +941,7 @@ public class PlayOptionsTests
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give, analyzer, ceiling, names, flashlight and chat window keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3 - 11 - 1 - 1 - 1, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus, action buttons 10 to 20, swap held items, the channel wheel and climb
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3 - 11 - 1 - 1 - 1 - 1, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus, action buttons 10 to 20, swap held items, the channel wheel, climb and search this tile
         // quick equip stays on E there, and world interact has its own Ctrl+E
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Equal(new[] { "Ctrl_E" }, options.Bindings.KeysOf(PlayAction.WorldInteract));

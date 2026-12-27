@@ -325,6 +325,7 @@ public sealed class PlaySession : IDisposable
     {
         if (target == 0 || button == ClickButton.None)
             return false;
+        SyncToolClickFallback();
         Send(Make(ActionKind.Click, target, button, modifiers));
         return true;
     }
@@ -334,14 +335,32 @@ public sealed class PlaySession : IDisposable
     /// Version 34: <paramref name="aim"/> is the camera's ray (<see cref="AimOf"/>) of a click on the world, so a shot flies along the crosshair (DV94).
     /// False, and nothing sent, for local HUD targets (including stale belt cells), missing targets or missing buttons.
     /// </summary>
-    public bool Click(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
+    public bool Click(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null, bool carryShortcut = false)
     {
         SyncToolClickFallback();
         if (!target.IsSet || button == ClickButton.None || LiveHud.IsOurs(target)) // slice 4A: any other of ours (the own sprite) is never sent
             return false;
+        // DV1754: only a plain physical Alt-left click can select Carry: where it is offered, and on any person pulled (the server says what is missing).
+        if (carryShortcut && Options.ToolClickFallback && target.Kind == TargetKind.Entity
+            && button == ClickButton.Left && modifiers == ClickModifiers.Alt
+            && (Offers(target, ContextHintAction.DropOntoSelf, RadialEntry.CarryLabel) || PullsPerson(target)))
+            return ContextPick(target, RadialEntry.CarryLabel);
         Send(MakeTargeted(ActionKind.Click, target, button, modifiers, aim));
         return true;
     }
+
+    private bool Offers(in ClickTarget target, ContextHintAction action, string label = null)
+        => KeyChips.AnswerFor(Hints, target)?.Hints.Any(hint => hint.Action == action && (label == null || hint.Label == label)) == true;
+
+    // A pulled mob names its puller as its mount. One buckled to something names that instead, so the offered Stop pulling tells it.
+    private bool PullsPerson(in ClickTarget target)
+        => _replica.TryGet(target.Id, out ReplicaEntity thing) && thing.TypePath != null && World.PropKinds.Is(thing.TypePath, "/mob/living/carbon/human")
+            && (PostureBits.IsBuckled(thing.State.Posture) ? Offers(target, ContextHintAction.StopPulling)
+                : _replica.OwnEntity != 0 && thing.State.Mount == _replica.OwnEntity);
+
+    /// <summary>Whether a physical mouse press may choose the SS14 carry action; a cursor release still has to be a click.</summary>
+    public static bool IsCarryMousePress(bool leftButton, ClickModifiers modifiers, bool extraModifierPressed)
+        => leftButton && modifiers == ClickModifiers.Alt && !extraModifierPressed;
 
     /// <summary>
     /// Version 81 (D328): throw what the hand holds at <paramref name="target"/> (an entity or a turf), with the crosshair's body zone on a mob and the
@@ -568,7 +587,7 @@ public sealed class PlaySession : IDisposable
         _feed.SendKeyLayout(layout);
     }
 
-    // DV1083–1085, DV1091: send the SS14 faithful switch before the first click, interact, key or verb after a preset change.
+    // DV1083–1085, DV1091, DV1753: send the preset switch before the first action or hover after a change.
     private bool _toolClickFallbackSent;
 
     private void SyncToolClickFallback()
@@ -577,6 +596,8 @@ public sealed class PlaySession : IDisposable
             return;
         _toolClickFallbackSent = Options.ToolClickFallback;
         RunVerb(Options.ToolClickFallback ? PlayOptions.ToolClickFallbackOnVerb : PlayOptions.ToolClickFallbackOffVerb);
+        Hints = null;
+        _refreshHoverForPreset = true;
     }
 
     /// <summary>Protocol version 78: run the command verb <paramref name="path"/> of the own mob (a <see cref="VerbEntry.Path"/> the server listed).</summary>
@@ -681,6 +702,8 @@ public sealed class PlaySession : IDisposable
     private ClickTarget _hovered;
     private ClickTarget _pendingHover;
     private bool _hasPendingHover;
+    // DV1753: refresh the preset-dependent hints without discarding the server's last hover, which may still need an exit.
+    private bool _refreshHoverForPreset;
     private double _lastHoverAt = double.NegativeInfinity;
 
     /// <summary>The target the last hover named (what the hints belong to); none after the pointer left it.</summary>
@@ -712,17 +735,20 @@ public sealed class PlaySession : IDisposable
     /// </summary>
     public bool Hover(in ClickTarget target, double now)
     {
+        SyncToolClickFallback();
         if (LiveHud.IsOurs(target)) // a belt cell, the own sprite (slice 4A)
             return Hover(ClickTarget.None, now);
         if (!target.SameThing(_hintsLook))
             (_hintsLook, Hints) = (target, null); // DV691: a new look, or none: the answer in hand was for an earlier one
-        bool repeat = target.IsSet && target.Kind != TargetKind.Screen && !_heldKeybindings.Contains(KeybindingCode.ViewPetCommands) && now - _lastHoverAt >= RepeatHoverInterval; // DV691
+        bool repeat = !_heldKeybindings.Contains(KeybindingCode.ViewPetCommands)
+            && (_refreshHoverForPreset || target.IsSet && target.Kind != TargetKind.Screen && now - _lastHoverAt >= RepeatHoverInterval); // DV691
         if (!target.IsSet)
         {
             _hovered = default;
             if (!_serverHovered.IsSet)
             {
                 _hasPendingHover = false;
+                _refreshHoverForPreset = false;
                 return false;
             }
         }
@@ -735,17 +761,18 @@ public sealed class PlaySession : IDisposable
             return false;
         _lastHoverAt = now;
         _hasPendingHover = false;
+        if (_pendingHover.IsSet && _pendingHover.SameThing(_serverHovered) && _pendingHover.Aim == _serverHovered.Aim && !repeat)
+        {
+            _hovered = _pendingHover; // back on what the server still has: nothing to send
+            return false;
+        }
+        _refreshHoverForPreset = false;
         if (!_pendingHover.IsSet)
         {
             _serverHovered = default;
             UnhoversSent++;
             Send(Make(ActionKind.Unhover));
             return true;
-        }
-        if (_pendingHover.SameThing(_serverHovered) && _pendingHover.Aim == _serverHovered.Aim && !repeat)
-        {
-            _hovered = _pendingHover; // back on what the server still has: nothing to send
-            return false;
         }
         _hovered = _pendingHover;
         _serverHovered = _pendingHover;

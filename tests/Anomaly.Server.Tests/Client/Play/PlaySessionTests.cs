@@ -72,6 +72,59 @@ public class PlaySessionTests
     }
 
     [Theory]
+    [InlineData(true, ContextHintAction.DropOntoSelf, ActionKind.ContextPick)]
+    [InlineData(false, ContextHintAction.DropOntoSelf, ActionKind.Click)]
+    [InlineData(true, ContextHintAction.DropSelf, ActionKind.Click)]
+    public void Carry_mouse_routing_requires_the_current_targets_carry_offer(bool matchingTarget, ContextHintAction offered, ActionKind expected)
+    {
+        (RecordingFeed feed, PlayRig rig) = Rig();
+        rig.Run(0.5);
+        rig.Session.Options.LoadControlPreset(ControlPreset.Ss14);
+        var target = new ClickTarget(TargetKind.Entity, feed.OwnEntity + 100, 0, 0, 0);
+        Assert.True(rig.Session.Hover(target, 1));
+        feed.Actions.Clear();
+        var hints = new ContextHintsMessage { TargetKind = TargetKind.Entity, Target = matchingTarget ? target.Id : target.Id + 1 };
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Carry", offered));
+        rig.Session.HintsArrived(hints);
+
+        Assert.True(rig.Session.Click(target, ClickButton.Left, ClickModifiers.Alt, carryShortcut: true));
+        ActionMessage sent = Assert.Single(feed.Actions, action => action.Kind is ActionKind.ContextPick or ActionKind.Click);
+        Assert.Equal(expected, sent.Kind);
+        Assert.Equal(target.Id, sent.Target);
+        if (expected == ActionKind.ContextPick)
+            Assert.Equal("Carry", sent.Text);
+        else
+            Assert.Equal(ClickModifiers.Alt, sent.Modifiers);
+    }
+
+    [Theory]
+    [InlineData(ClickModifiers.Alt, false)]
+    [InlineData(ClickModifiers.Ctrl, false)]
+    [InlineData(ClickModifiers.None, true)]
+    public void Alt_fallback_and_grip_routes_keep_the_server_hover(ClickModifiers modifiers, bool radialGrip)
+    {
+        (RecordingFeed feed, PlayRig rig) = Rig();
+        rig.Run(0.5);
+        rig.Session.Options.LoadControlPreset(ControlPreset.Ss14);
+        var target = new ClickTarget(TargetKind.Entity, feed.OwnEntity + 100, 0, 0, 0);
+        Assert.True(rig.Session.Hover(target, 1));
+        var hints = new ContextHintsMessage { TargetKind = TargetKind.Entity, Target = target.Id };
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, "Grip"));
+        rig.Session.HintsArrived(hints);
+        rig.Session.Keybinding(KeybindingCode.ViewPetCommands);
+
+        if (radialGrip)
+            Assert.True(rig.Session.ContextPick(target, "Grip"));
+        else
+            Assert.True(rig.Session.Click(target, ClickButton.Left, modifiers, carryShortcut: modifiers == ClickModifiers.Alt));
+
+        Assert.False(rig.Session.Hover(target, 1.6)); // the held pet menu suppresses same-target repeats
+        Assert.True(rig.Session.Hover(ClickTarget.None, 1.7));
+        Assert.Single(feed.Actions, action => action.Kind == ActionKind.Hover);
+        Assert.Single(feed.Actions, action => action.Kind == ActionKind.Unhover);
+    }
+
+    [Theory]
     [InlineData(ClickButton.Left)]
     [InlineData(ClickButton.Middle)]
     public void WorldActionListEndsAnExistingMouseHoldExactlyOnce(ClickButton button)
@@ -280,6 +333,174 @@ public class PlaySessionTests
         for (int frame = 0; frame < 120; frame++)
             Assert.False(rig.Session.Hover(ClickTarget.None, u + 7 + frame / 60.0));
         Assert.Equal(before, Hovers());
+    }
+
+    [Fact]
+    public void Switching_the_preset_keeps_due_and_throttled_pointer_exits()
+    {
+        var target = new ClickTarget(TargetKind.Entity, 7, 0, 0, 0, 16, 16);
+        const double at = 100;
+        foreach (bool toFaithful in new[] { true, false })
+        {
+            foreach (bool pendingExit in new[] { true, false })
+            {
+                (RecordingFeed feed, PlayRig rig) = Rig(bots: 0);
+                rig.Run(0.5);
+                PlaySession session = rig.Session;
+                session.Options.LoadControlPreset(toFaithful ? ControlPreset.Default : ControlPreset.Ss14);
+                Assert.True(session.Hover(target, at));
+                session.HintsArrived(new ContextHintsMessage { Name = "Mob", TargetKind = TargetKind.Entity, Target = target.Id });
+                feed.Actions.Clear();
+
+                if (pendingExit)
+                    Assert.False(session.Hover(ClickTarget.None, at + 0.02));
+                session.Options.LoadControlPreset(toFaithful ? ControlPreset.Ss14 : ControlPreset.Default);
+                if (pendingExit)
+                {
+                    Assert.False(session.Hover(ClickTarget.None, at + 0.05));
+                    Assert.Equal(ActionKind.Verb, Assert.Single(feed.Actions).Kind);
+                }
+                Assert.True(session.Hover(ClickTarget.None, at + 0.2));
+                Assert.Null(session.Hints);
+                Assert.False(session.Hover(ClickTarget.None, at + 0.4));
+                Assert.Equal(new[] { ActionKind.Verb, ActionKind.Unhover }, feed.Actions.Select(a => a.Kind));
+                Assert.Equal(toFaithful ? PlayOptions.ToolClickFallbackOnVerb : PlayOptions.ToolClickFallbackOffVerb, feed.Actions[0].Text);
+                Assert.Equal(1, session.UnhoversSent);
+            }
+        }
+    }
+
+    [Fact]
+    public void Switching_the_preset_refreshes_the_same_hover_once_after_the_preset_verb()
+    {
+        var target = new ClickTarget(TargetKind.Entity, 7, 0, 0, 0, 16, 16, AimZone.Head);
+        const double at = 100;
+        foreach (bool toFaithful in new[] { true, false })
+        {
+            (RecordingFeed feed, PlayRig rig) = Rig(bots: 0);
+            rig.Run(0.5);
+            PlaySession session = rig.Session;
+            session.Options.LoadControlPreset(toFaithful ? ControlPreset.Default : ControlPreset.Ss14);
+            Assert.True(session.Hover(target, at));
+            session.HintsArrived(new ContextHintsMessage { Name = "Mob", TargetKind = TargetKind.Entity, Target = target.Id });
+            feed.Actions.Clear();
+
+            session.Options.LoadControlPreset(toFaithful ? ControlPreset.Ss14 : ControlPreset.Default);
+            Assert.False(session.Hover(target, at + 0.02));
+            Assert.Null(session.Hints);
+            Assert.Equal(ActionKind.Verb, Assert.Single(feed.Actions).Kind);
+            Assert.True(session.Hover(target, at + 0.2));
+            Assert.False(session.Hover(target, at + 0.4));
+            Assert.Equal(new[] { ActionKind.Verb, ActionKind.Hover }, feed.Actions.Select(a => a.Kind));
+            Assert.Equal(toFaithful ? PlayOptions.ToolClickFallbackOnVerb : PlayOptions.ToolClickFallbackOffVerb, feed.Actions[0].Text);
+            Assert.Equal((target.Id, target.Aim), (feed.Actions[1].Target, feed.Actions[1].AimZone));
+            Assert.Equal(0, session.UnhoversSent);
+        }
+    }
+
+    [Fact]
+    public void Switching_the_preset_defers_a_stationary_hover_until_pet_commands_are_released()
+    {
+        var target = new ClickTarget(TargetKind.Entity, 7, 0, 0, 0, 16, 16, AimZone.Head);
+        const double at = 100;
+        foreach (bool toFaithful in new[] { true, false })
+        {
+            foreach (bool pendingZone in new[] { true, false })
+            {
+                (RecordingFeed feed, PlayRig rig) = Rig(bots: 0);
+                rig.Run(0.5);
+                PlaySession session = rig.Session;
+                session.Options.LoadControlPreset(toFaithful ? ControlPreset.Default : ControlPreset.Ss14);
+                Assert.True(session.Hover(target, at));
+                session.HintsArrived(new ContextHintsMessage { Name = "Mob", TargetKind = TargetKind.Entity, Target = target.Id });
+                session.Keybinding(KeybindingCode.ViewPetCommands);
+                if (pendingZone)
+                    Assert.False(session.Hover(target with { Aim = AimZone.Chest }, at + 0.01));
+                feed.Actions.Clear();
+
+                session.Options.LoadControlPreset(toFaithful ? ControlPreset.Ss14 : ControlPreset.Default);
+                Assert.False(session.Hover(target, at + 0.02));
+                Assert.Null(session.Hints);
+                Assert.False(session.Hover(target, at + 0.15));
+                Assert.False(session.Hover(target, at + 0.18));
+                Assert.Equal(ActionKind.Verb, Assert.Single(feed.Actions).Kind);
+                Assert.Equal(toFaithful ? PlayOptions.ToolClickFallbackOnVerb : PlayOptions.ToolClickFallbackOffVerb, feed.Actions[0].Text);
+
+                session.Keybinding(KeybindingCode.ViewPetCommands, up: true);
+                Assert.True(session.Hover(target, at + 0.28));
+                Assert.False(session.Hover(target, at + 0.45));
+                Assert.Equal(new[] { ActionKind.Verb, ActionKind.Keybinding, ActionKind.Hover }, feed.Actions.Select(a => a.Kind));
+                Assert.True(feed.Actions[1].KeyUp);
+                Assert.Equal((target.Id, target.Aim), (feed.Actions[2].Target, feed.Actions[2].AimZone));
+                Assert.True(session.Hover(target, at + 0.8)); // the regular repeat resumes
+            }
+        }
+    }
+
+    [Fact]
+    public void Leaving_while_a_preset_refresh_is_deferred_sends_the_owed_exit()
+    {
+        var target = new ClickTarget(TargetKind.Entity, 7, 0, 0, 0, 16, 16);
+        const double at = 100;
+        foreach (bool toFaithful in new[] { true, false })
+        {
+            (RecordingFeed feed, PlayRig rig) = Rig(bots: 0);
+            rig.Run(0.5);
+            PlaySession session = rig.Session;
+            session.Options.LoadControlPreset(toFaithful ? ControlPreset.Default : ControlPreset.Ss14);
+            Assert.True(session.Hover(target, at));
+            session.Keybinding(KeybindingCode.ViewPetCommands);
+            feed.Actions.Clear();
+
+            session.Options.LoadControlPreset(toFaithful ? ControlPreset.Ss14 : ControlPreset.Default);
+            Assert.False(session.Hover(target, at + 0.02));
+            Assert.False(session.Hover(ClickTarget.None, at + 0.05));
+            Assert.True(session.Hover(ClickTarget.None, at + 0.11));
+            Assert.False(session.Hover(ClickTarget.None, at + 0.2));
+            session.Keybinding(KeybindingCode.ViewPetCommands, up: true);
+            Assert.False(session.Hover(ClickTarget.None, at + 0.3));
+            Assert.Equal(new[] { ActionKind.Verb, ActionKind.Unhover, ActionKind.Keybinding }, feed.Actions.Select(a => a.Kind));
+            Assert.Equal(1, session.UnhoversSent);
+
+            var other = target with { Id = 8 };
+            Assert.True(session.Hover(other, at + 0.4));
+            Assert.False(session.Hover(other, at + 0.6));
+            Assert.Equal(other.Id, feed.Actions[^1].Target);
+        }
+    }
+
+    [Fact]
+    public void A_real_target_or_zone_change_satisfies_the_deferred_preset_refresh()
+    {
+        var target = new ClickTarget(TargetKind.Entity, 7, 0, 0, 0, 16, 16, AimZone.Head);
+        const double at = 100;
+        foreach (bool toFaithful in new[] { true, false })
+        {
+            foreach (bool changeZone in new[] { true, false })
+            {
+                (RecordingFeed feed, PlayRig rig) = Rig(bots: 0);
+                rig.Run(0.5);
+                PlaySession session = rig.Session;
+                session.Options.LoadControlPreset(toFaithful ? ControlPreset.Default : ControlPreset.Ss14);
+                Assert.True(session.Hover(target, at));
+                session.Keybinding(KeybindingCode.ViewPetCommands);
+                feed.Actions.Clear();
+
+                session.Options.LoadControlPreset(toFaithful ? ControlPreset.Ss14 : ControlPreset.Default);
+                Assert.False(session.Hover(target, at + 0.02));
+                ClickTarget changed = changeZone ? target with { Aim = AimZone.Chest } : target with { Id = 8 };
+                Assert.False(session.Hover(changed, at + 0.04));
+                if (changeZone)
+                    Assert.False(session.Hover(changed, at + 0.11));
+                Assert.True(session.Hover(changed, at + (changeZone ? 0.14 : 0.11)));
+                Assert.Equal(new[] { ActionKind.Verb, ActionKind.Hover }, feed.Actions.Select(a => a.Kind));
+                Assert.Equal((changed.Id, changed.Aim), (feed.Actions[1].Target, feed.Actions[1].AimZone));
+
+                session.Keybinding(KeybindingCode.ViewPetCommands, up: true);
+                Assert.False(session.Hover(changed, at + 0.32));
+                Assert.Equal(2, session.HoversSent);
+            }
+        }
     }
 
     [Fact]

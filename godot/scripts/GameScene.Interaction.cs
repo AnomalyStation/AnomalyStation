@@ -83,6 +83,7 @@ public partial class GameScene
     private long _fitsAsked; // DV1726: the dragged item last asked about, 0 while nothing is dragged
     private InvPlace _dragFrom; // slice 4B-2: the inventory item a cursor-mode press was on (Kind None: none), checked against each new message
     private bool _pressQuick; // slice 4B-2: that press was bound to the quick transfer
+    private bool _dragCarryShortcut;
     private readonly InventoryNotice _inventoryNotice = new(); // slice 4B-2: the "inventory opened" notice, once per opening
     private (long Item, double At) _actedOn; // slice 4B-2: what the player last clicked or used in hand (a listed storage opening by it)
     private readonly HeldStorageView _heldStorage = new();
@@ -898,7 +899,7 @@ public partial class GameScene
         return ClimbKey.ChangesLevel(_session.Prediction.Params.NoClip, _session.Prediction.Weightless, onLadder, cameraEye);
     }
 
-    private void SendClick(in ClickTarget clicked, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
+    private void SendClick(in ClickTarget clicked, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null, bool carryShortcut = false)
     {
         if (!CanAimAt(clicked))
             return;
@@ -932,7 +933,7 @@ public partial class GameScene
         if (target.Kind == TargetKind.Entity && target.IconX != 0)
             aimed = target with { Aim = _entities.AimZoneAt(target.Id, target.IconX, target.IconY, target.Picture) };
         // version 34 (DV94): a click on the world carries the camera's aim (a gun's shot flies along the crosshair)
-        bool sent = _session.Click(aimed, button, modifiers, target.Kind is TargetKind.Entity or TargetKind.Turf or TargetKind.Ceiling ? aim ?? _aim : null);
+        bool sent = _session.Click(aimed, button, modifiers, target.Kind is TargetKind.Entity or TargetKind.Turf or TargetKind.Ceiling ? aim ?? _aim : null, carryShortcut);
         if (sent)
         {
             // DV1109: sample the aim at the sent New Camera press, before the server round trip.
@@ -979,7 +980,7 @@ public partial class GameScene
     }
 
     // Left, middle or a right tap in the captured view: a click on what is under the crosshair; in cursor mode, on the HUD entry under the pointer.
-    private void ClickAtCrosshair(ClickButton button, ClickModifiers modifiers)
+    private void ClickAtCrosshair(ClickButton button, ClickModifiers modifiers, bool carryShortcut = false)
     {
         if (button == ClickButton.Middle && (modifiers & ClickModifiers.Shift) != 0 && (!_mouse.CursorMode || !PointerHud().IsSet))
         {
@@ -1011,7 +1012,7 @@ public partial class GameScene
             {
                 PickHit world = PointerWorldPick(_rig.Camera, out _);
                 if (world.IsHit)
-                    SendClick(ClickTarget.Of(world), button, modifiers);
+                    SendClick(ClickTarget.Of(world), button, modifiers, carryShortcut: carryShortcut);
                 return;
             }
             SendClick(ClickTarget.Of(hud), button, modifiers);
@@ -1023,7 +1024,7 @@ public partial class GameScene
                 _session.Keybinding(KeybindingCode.SwapHands); // tg's middle click is swap_hand(): with nothing under the crosshair it is the keybinding
             return;
         }
-        SendClick(_target, button, modifiers);
+        SendClick(_target, button, modifiers, carryShortcut: carryShortcut);
     }
 
     private bool OrbitZoomable(bool shift) => _rig.Mode == CameraMode.Orbit && !shift
@@ -1161,6 +1162,8 @@ public partial class GameScene
             MovePulledAtCrosshair();
             return;
         }
+        bool carryShortcut = PlaySession.IsCarryMousePress(button.ButtonIndex == MouseButton.Left, modifiers,
+            button.CtrlPressed || button.ShiftPressed || button.MetaPressed);
         switch (action)
         {
             case PlayAction.PrimaryClick when _mouse.CursorMode && button.ButtonIndex == MouseButton.Left:
@@ -1177,8 +1180,9 @@ public partial class GameScene
                     modifiers |= ClickModifiers.Ctrl;
                 _dragFrom = pressedPlace.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && pressedPlace.Item != 0 ? pressedPlace : default;
                 _pressQuick = InventoryRules.IsQuickTransfer(_options.Bindings, KeyBindings.NameOf(name, button.ShiftPressed, button.CtrlPressed), button.AltPressed);
+                _dragCarryShortcut = carryShortcut;
                 if (!_drag.Press(source, ClickButton.Left, modifiers, button.Position.X, button.Position.Y, App.NowSeconds, !wallMount))
-                    ClickAtCrosshair(ClickButton.Left, modifiers); // nothing under the pointer: as before
+                    ClickAtCrosshair(ClickButton.Left, modifiers, carryShortcut); // nothing under the pointer: as before
                 break;
             case PlayAction.PrimaryClick when button.ButtonIndex == MouseButton.Left && _selfDrag.Press(_target, _feed.OwnEntity, _mouse.CursorMode, modifiers, App.NowSeconds):
                 // DV695: a plain press on the own body sends nothing (no MouseDown either, so no full auto or held use): the release decides
@@ -1187,7 +1191,7 @@ public partial class GameScene
                 // version 34: BYOND's MouseDown before the press's click (tg's full auto takes the press and drops the click)
                 if (button.ButtonIndex == MouseButton.Left && _aim.HasValue && CanAimAt(_target))
                     _session.MouseDown(_target, ClickButton.Left, modifiers, _aim, App.NowSeconds);
-                ClickAtCrosshair(ClickButton.Left, modifiers);
+                ClickAtCrosshair(ClickButton.Left, modifiers, carryShortcut);
                 break;
             case PlayAction.SecondaryClick:
                 if (_mouse.CursorMode && OpenStripMenu(button.Position))
@@ -1266,8 +1270,8 @@ public partial class GameScene
         bool dragged = _drag.Dragging;
         if (dragged)
             over = DragModel.SelfOnDoll(over, _hudLayer.IsDoll, _feed.OwnEntity);
-        (InvPlace from, bool quick) = (_dragFrom, _pressQuick);
-        (_dragFrom, _pressQuick) = (default, false);
+        (InvPlace from, bool quick, bool carryShortcut) = (_dragFrom, _pressQuick, _dragCarryShortcut);
+        (_dragFrom, _pressQuick, _dragCarryShortcut) = (default, false, false);
         _hudLayer.DragOver = default;
         DragOutcome outcome = _drag.Release(over, App.NowSeconds, out DragRelease release);
         _dragIcon.Visible = false;
@@ -1299,7 +1303,7 @@ public partial class GameScene
             case DragOutcome.Click:
                 if (DragModel.ClickIsSent(release))
                     SendClick(DragModel.SelfCtrlClickOnDoll(release.Source, release.Modifiers, _hudLayer.IsDoll, _feed.OwnEntity,
-                        release.Source.Kind == TargetKind.Screen ? _hudLayer.DollZoneAt(release.Source.Id, release.Source.IconX, release.Source.IconY) : AimZone.None), release.Button, release.Modifiers);
+                        release.Source.Kind == TargetKind.Screen ? _hudLayer.DollZoneAt(release.Source.Id, release.Source.IconX, release.Source.IconY) : AimZone.None), release.Button, release.Modifiers, carryShortcut: carryShortcut);
                 break;
             case DragOutcome.Drop:
                 SendDrop(DragModel.SelfFromDoll(release, _hudLayer.IsDoll, _feed.OwnEntity)); // DV417
@@ -2005,6 +2009,12 @@ public partial class GameScene
                     altTarget = InventoryRules.AltInteractTarget(altTarget, _hudLayer.PlaceOf(altTarget), _pressExtraShift, _pressExtraCtrl);
                 if (altTarget.IsSet)
                     SendClick(altTarget, ClickButton.Left, ClickModifiers.Alt);
+                break;
+            case PlayAction.SearchTile:
+                // DEVIATION(DV1754): tg's Alt-Shift-click as a key of its own; in cursor mode on the world under the pointer, nothing over the HUD
+                ClickTarget searched = !_mouse.CursorMode ? _target : PointerHud().IsSet ? default : ClickTarget.Of(PointerWorldPick(_rig.Camera, out _));
+                if (searched.IsSet)
+                    SendClick(searched, ClickButton.Left, ClickModifiers.Alt | ClickModifiers.Shift);
                 break;
             case PlayAction.AltUseInHand:
                 // slice 4E: tg's alt-click on the item in the active hand, as a click on it in its hand slot with Alt; DV723: with the fill-ins the
