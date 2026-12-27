@@ -432,6 +432,17 @@ public sealed class ModelTests
     }
 
     [Fact]
+    public void AnOpenTwoTileAirlockKeepsTheEdgesOfItsLeavesAndItsMiddlePanel()
+    {
+        const float pixel = Tile / 32f;
+        // the doorway runs from -2 to 2 about the model's middle, and up to the ceiling
+        Assert.InRange(OpenBounds(Build("public_airlock_large", "left")).Max.X, -2f + 3 * pixel, -2f + 8 * pixel);
+        Assert.InRange(OpenBounds(Build("public_airlock_large", "right")).Min.X, 2f - 8 * pixel, 2f - 3 * pixel);
+        ModelMeshData centre = Build("public_airlock_large", "centre");
+        Assert.InRange(OpenBounds(centre).Min.Y, Bounds(centre).Max.Y * 0.9f, Bounds(centre).Max.Y * 0.95f);
+    }
+
+    [Fact]
     public void ASpriteFaceTakesThePixelItStandsOn()
     {
         const float p = 2f / 32f;

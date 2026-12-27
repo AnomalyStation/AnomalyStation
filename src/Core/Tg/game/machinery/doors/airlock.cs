@@ -2542,6 +2542,10 @@ public partial class obj_structure_fluff_airlock_filler : obj_structure_fluff
         return dot;
     }
 
+    // No tg line: in BYOND the door's own 64-pixel bounds are bumped on its second tile; here only the filler stands there.
+    public override object Bumped(atom_movable bumped_atom = null)
+        => filled_airlock != null ? filled_airlock.Bumped(bumped_atom) : base.Bumped(bumped_atom);
+
     // tg: code/game/machinery/doors/airlock.dm:1929
     [DmParams("user", "force")]
     public override object can_be_pulled(object user = null, object force = null)

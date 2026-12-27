@@ -371,6 +371,21 @@ public class WallTests
     }
 
     [Fact]
+    public void WalkingIntoADoubleAirlocksSecondTileOpensIt()
+    {
+        var (r, bob) = Room(5414);
+        var door = r.In(() => Dm.@new<obj_machinery_door_airlock_multi_tile_public_glass>(locate(4, 5, 1)));
+        r.Step(2);
+        turf second = r.In(() => (turf)door.filler.loc);
+        r.In(() => Waiting.NoSleep(bob.forceMove(get_step(second, SOUTH))));
+        r.In(() => Waiting.NoSleep(bob.Move(second, NORTH)));
+        r.Step(3 * Second);
+        Assert.False(r.In(() => Dm.truthy(door.density)));
+        Assert.False(r.In(() => Dm.truthy(door.filler.density)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ADoubleAirlockAndItsAssemblyTakeTwoTilesOfBoundsAlongTheirWay()
     {
         // icons.dm:1266-1285 (the M5 leftovers, 2026-10-16): set_bounds from the icon's width (64: the file's DMI header) and

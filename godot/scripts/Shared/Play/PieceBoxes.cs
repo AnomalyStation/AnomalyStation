@@ -128,6 +128,25 @@ public static class PieceBoxes
     }
 
     /// <summary>
+    /// The boxes of a two-tile door (tg's <c>multi_tile</c>), around its own tile's centre: both tiles, whatever the walls say of its face;
+    /// open, the ends its leaves slid into. <paramref name="spansNorth"/>: its second tile is north of its own, else east.
+    /// </summary>
+    public static List<PieceBox> TwoTileDoor(double wallHeight, bool open, bool spansNorth)
+    {
+        var boxes = new List<PieceBox>(2);
+        byte face = spansNorth ? ByondDir.West : ByondDir.North; // west turns the frame's +x to north
+        double t = open ? 0.15 : MinHalfThickness;
+        if (open)
+        {
+            Local(boxes, -1.0, -t, -0.7, t, 0, wallHeight, face);
+            Local(boxes, 2.7, -t, 3.0, t, 0, wallHeight, face);
+        }
+        else
+            Local(boxes, -1.0, -t, 3.0, t, 0, wallHeight, face);
+        return boxes;
+    }
+
+    /// <summary>
     /// D152 (block windows): the boxes of a door, shutters or a firelock that shares its cell with a window block and is drawn on both faces of the glass
     /// (MapRenderer.SplitAcrossGlass): a sheet just outside each face, so the crosshair finds the shutters before the window behind them. An open pod door keeps its
     /// lip under the ceiling; any other open door has nothing to aim at.

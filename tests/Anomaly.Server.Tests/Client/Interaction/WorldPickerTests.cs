@@ -1081,6 +1081,21 @@ public class WorldPickerTests
     }
 
     [Fact]
+    public void ATwoTileDoorIsPickedOnBothItsTiles()
+    {
+        PieceBox east = Assert.Single(PieceBoxes.TwoTileDoor(2.0, open: false, spansNorth: false));
+        Assert.Equal((-1.0, 3.0), (east.MinEast, east.MaxEast));
+        Assert.True(east.MaxNorth <= 0.15);
+        PieceBox north = Assert.Single(PieceBoxes.TwoTileDoor(2.0, open: false, spansNorth: true));
+        Assert.Equal((-1.0, 3.0), (north.MinNorth, north.MaxNorth));
+        Assert.True(north.MaxEast <= 0.15);
+        // open, only the far ends of the doorway are left, none where its two tiles meet
+        List<PieceBox> open = PieceBoxes.TwoTileDoor(2.0, open: true, spansNorth: false);
+        Assert.Equal(2, open.Count);
+        Assert.DoesNotContain(open, b => b.MinEast < 2.5 && b.MaxEast > -0.5);
+    }
+
+    [Fact]
     public void ALampIsPickedOnItsWallFaceAtItsHeightAndSize()
     {
         // D142 (the owner's play test 2026-10-14: a lamp could not be aimed at, so its tube could not be taken out). A small bulb on the
