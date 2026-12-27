@@ -180,6 +180,54 @@ public class DragGroupTests
         Assert.InRange(most, 0.8f, 1.1f);
     }
 
+    // A watcher draws the puller a moment behind the server, so the crate is on the tile he is still drawn leaving: he hopped onto it at every tile.
+    [Fact]
+    public void A_watcher_sees_the_puller_of_a_crate_on_the_floor_and_a_climber_on_top()
+    {
+        using RealHeadlessWorld w = Hall();
+        RealHeadlessWorld.Player p = w.Join("Puller"), o = w.Join("Watcher");
+        var me = w.MobOf(p);
+        w.Run(20);
+        int z = In(w, () => (int)Dm.num(me.z));
+        Place(w, me, 8, 13, z);
+        Place(w, w.MobOf(o), 12, 16, z);
+        var crate = In(w, () => Dm.@new<obj_structure_closet_crate>(Builtins.locate(7, 13, z)));
+        w.Run(10);
+        Assert.True(p.Session.Click(crate.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
+        w.Run(5);
+        Assert.Same(crate, In(w, () => me.pulling));
+
+        int over = 0, raised = 0; // frames he is drawn over a solid tile, and of them raised onto it, as EntityLayer decides it
+        bool stood = false;
+        w.AfterFrame = () =>
+        {
+            ReplicaWorld replica = o.Session.Replica;
+            if (!replica.TryGet(me.dm_id, out ReplicaEntity e) || !o.Session.Poses.TryGetPose(e, out RenderPose pose))
+                return;
+            bool solid = replica.IsSolid((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z);
+            stood = solid && PlayerSpritePose.StandsOnTop(replica, e.State, stood);
+            over += solid ? 1 : 0;
+            raised += stood ? 1 : 0;
+        };
+        Walk(w, p, (20, 13));
+        w.Run(20);
+        _output.WriteLine($"pulling: drawn over the crate's tile in {over} frames, raised in {raised}");
+        Assert.True(over > 0, "the puller was never drawn over the crate's tile: the test shows nothing");
+        Assert.Equal(0, raised);
+
+        // on the crate he is raised, and stays so until he is drawn off it
+        p.Session.Keybinding(KeybindingCode.StopPulling);
+        (int cx, int cy) = In(w, () => ((int)Dm.num(crate.x), (int)Dm.num(crate.y)));
+        Place(w, me, cx, cy, z);
+        w.Run(20);
+        Assert.True(stood, "a climber was not raised onto the crate");
+        (over, raised) = (0, 0);
+        Place(w, me, cx + 1, cy, z);
+        w.Run(20);
+        Assert.False(stood);
+        Assert.Equal(over, raised);
+    }
+
     [Fact]
     public void A_patient_on_a_pulled_bed_is_drawn_on_it_in_every_view_whichever_of_the_two_is_pulled()
     {

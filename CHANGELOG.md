@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A player who pulls a crate or a locker no longer hops up and down in other players' view.
 - Wide two-tile glass airlocks can be aimed at, clicked and walked open on both halves, and their leaves' edges stay visible when open.
 
 ## [1.32.0-pre-alpha] - 2026-12-27

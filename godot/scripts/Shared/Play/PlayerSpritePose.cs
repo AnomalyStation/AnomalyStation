@@ -29,6 +29,13 @@ public static class PlayerSpritePose
             : ((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z);
     }
 
+    /// <summary>
+    /// DEVIATION(DV154): whether another's standing body may be raised onto the structure on the tile it is drawn over. It is drawn a moment behind the
+    /// server, so a crate it pulls is already on the tile it is still drawn leaving: only one the server has on a solid tile climbed, and one
+    /// that <paramref name="stood"/> on a structure stays up until it is drawn off it.
+    /// </summary>
+    public static bool StandsOnTop(ReplicaWorld replica, in EntityState state, bool stood) => stood || replica.IsSolid(state.X, state.Y, state.Z);
+
     // Both pillows rise 75 mm above the mattress, the full depth of a human. Leave 10 mm above a
     // sheet (5 mm over the mattress), keeping the face clear of the pillow without raising the floor pose.
     public static float Clearance(string model)

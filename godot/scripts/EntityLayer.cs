@@ -565,6 +565,7 @@ public partial class EntityLayer : Node3D
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
             e.LiesOnTop = false;
+            bool stood = e.StandsAt > 0f;
             e.StandsAt = 0f;
             e.Support = default;
             var restCell = e.Entity.IsMob() && e.Mount == null && PostureBits.IsLying(pose.Posture)
@@ -600,8 +601,8 @@ public partial class EntityLayer : Node3D
             // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation); a rider
             // (DV890), lying or not, is raised with his carrier's tile
             else if (StandOn != null && e.Entity.IsMob() && (e.Mount != null || !PostureBits.IsLying(pose.Posture)) && !PostureBits.IsIncorporeal(pose.Posture)
-                && (e.Entity.Id != ownId || OwnCanStandOn?.Invoke() != false)
-                && StandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float standHeight))
+                && StandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float standHeight)
+                && (e.Entity.Id == ownId ? OwnCanStandOn?.Invoke() != false : PlayerSpritePose.StandsOnTop(_replica, e.Entity.State, stood)))
             {
                 position += new Vector3(0f, standHeight, 0f);
                 e.StandsAt = standHeight;
