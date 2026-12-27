@@ -164,7 +164,9 @@ public class GolfCartAndBikesTests
         r.In(() => Waiting.NoSleep(cart.mouse_drop_receive(crate, bob)));
         Assert.Same(crate, r.In(() => bed.cargo));
         Assert.Same(bed, r.In(() => crate.loc));
-        Assert.NotNull(r.In(() => cart.cargo_image));
+        obj_effect_overlay_vis drawn = r.In(() => cart.cargo_image);
+        Assert.NotNull(drawn);
+        Assert.True(r.In(() => Dm.@in(drawn, cart.vis_contents)));
         Assert.Contains("crate", r.In(() => Dm.str(Waiting.NoSleep(cart.examine(bob)) is DmList l ? string.Join(" ", Dm.each(l).Select(Dm.str)) : "")));
         // nobody sits on a loaded bed
         var ann = r.Join(6, 6, "Ann");
@@ -175,6 +177,7 @@ public class GolfCartAndBikesTests
         Assert.Null(r.In(() => bed.cargo));
         Assert.True(r.In(() => isturf(crate.loc)));
         Assert.Null(r.In(() => cart.cargo_image));
+        Assert.False(r.In(() => Dm.@in(drawn, cart.vis_contents)));
 
         // two standing passengers ride the bed, a third finds it full
         var cal = r.Join(7, 5, "Cal");
