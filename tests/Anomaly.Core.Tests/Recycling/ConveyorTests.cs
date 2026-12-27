@@ -13,8 +13,9 @@ namespace Anomaly.Core.Tests.Recycling;
 /// tg's conveyors (recycling/conveyor.dm, the owner 2026-11-04) in a booted toy room: a switch runs every belt of its id forward
 /// (a hand), backward (the right button) or off, with tg's lever sounds and icon states; what lies on a running belt rides it a tile
 /// per 0.2 s and stops where the belts end; a one-way switch only runs forward; a human rides as an item does; a corner belt turns
-/// what it carries; a screwdriver inverts or flips a belt (its icon state with it); a crowbar lifts a belt into a stack that keeps its
-/// id, which lays belts facing the layer; a switch assembly links stacks and builds a switch where its belts are in view.
+/// what it carries; machines on a belt pass their output on along it; a screwdriver inverts or flips a belt (its icon state with it);
+/// a crowbar lifts a belt into a stack that keeps its id, which lays belts facing the layer; a switch assembly links stacks and builds
+/// a switch where its belts are in view.
 /// </summary>
 public class ConveyorTests
 {
@@ -134,6 +135,65 @@ public class ConveyorTests
         r.Step(2 * Second);
         Assert.Equal((6f, Y + 2f), At(r, box)); // east, then north at the corner, off the last belt
         Assert.Equal((6f, Y + 2f), At(r, pat));
+        r.AssertNoRuntimes();
+    }
+
+    // the sheets of type T on (x, Y)
+    private static float Sheets<T>(AudioRoom r, int x) where T : obj_item_stack_sheet
+        => r.In(() => Dm.each<T>(locate(x, Y, 1)).Sum(s => Dm.num(s.amount)));
+
+    private static T Machine<T>(AudioRoom r, int x, float dir) where T : obj_machinery => r.In(() =>
+    {
+        (get_area(locate(x, Y, 1)) as area).requires_power = FALSE;
+        T machine = Dm.@new<T>(locate(x, Y, 1));
+        Waiting.NoSleep(machine.setDir(dir));
+        return machine;
+    });
+
+    [Fact]
+    public void A_belt_takes_a_boulder_from_the_smelter_into_the_refinery_beside_it()
+    {
+        var (r, bob) = Room();
+        Line(r, 4, 6, EAST);
+        var sw = Switch<obj_machinery_conveyor_switch>(r, 3, Y + 2);
+        var smelter = Machine<obj_machinery_bouldertech_refinery_smelter>(r, 5, EAST);
+        var refinery = Machine<obj_machinery_bouldertech_refinery>(r, 6, EAST);
+        var boulder = r.In(() =>
+        {
+            var made = Dm.@new<obj_item_boulder>(locate(4, Y, 1));
+            Waiting.NoSleep(made.set_custom_materials(Dm.list(
+                Dm.kv(typeof(datum_material_iron), 20 * SHEET_MATERIAL_AMOUNT), Dm.kv(typeof(datum_material_glass), 10 * SHEET_MATERIAL_AMOUNT))));
+            return made;
+        });
+        Hand(r, sw, bob);
+        for (int i = 0; i < 60 && !r.In(() => QDELETED(boulder)); i++)
+        {
+            r.Step(Second / 2);
+            r.In(() =>
+            {
+                smelter.process();
+                refinery.process();
+            });
+        }
+        Assert.True(r.In(() => QDELETED(boulder)), "the refinery never got the boulder");
+        r.Step(Second);
+        // no silo: both machines' sheets ride on to the tile behind the belt
+        Assert.Equal(20f, Sheets<obj_item_stack_sheet_iron>(r, 7));
+        Assert.Equal(10f, Sheets<obj_item_stack_sheet_glass>(r, 7));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void A_recyclers_sheets_ride_on_with_the_belt_and_not_back_into_it()
+    {
+        var (r, bob) = Room();
+        Line(r, 4, 6, EAST);
+        var sw = Switch<obj_machinery_conveyor_switch>(r, 3, Y + 2);
+        var recycler = Machine<obj_machinery_recycler>(r, 5, WEST); // it eats what comes from the side it faces
+        Hand(r, sw, bob);
+        r.In(() => Dm.@new<obj_item_stack_sheet_iron>(locate(4, Y, 1), 40));
+        r.Step(2 * Second);
+        Assert.Equal(40 * r.In(() => recycler.amount_produced) / 100, Sheets<obj_item_stack_sheet_iron>(r, 7));
         r.AssertNoRuntimes();
     }
 

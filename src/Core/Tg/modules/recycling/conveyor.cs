@@ -362,6 +362,7 @@ public partial class obj_machinery_conveyor : obj_machinery
         if (!ismovable(thing))
             return;
         GLOB.move_manager.stop_looping(thing, SSconveyors);
+        OutputSeam.NoteArrived(thing); // DEVIATION(DV1030): what a stopped belt leaves on a solid thing's tile is moved off it
     }
 
     // attack with item, place item on conveyor

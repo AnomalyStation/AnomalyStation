@@ -15,6 +15,8 @@ namespace Anomaly.Core.Tg;
 // faces, else its user's when the user stands next to it, else one at random; several leave one at a time (a stack or casings at once). It flies there
 // from the thing's output point (the model catalog's "output", MachineOutput) with the output's sound, unless the thing itself just played one. With no
 // free tile it stays; an anchored item (a wall's intercom) never moves. A thrown item is looked at once it comes to rest; a map placed one is moved at once and quietly when the map is made.
+// An item a running conveyor belt carries is left to the belt, as in tg: a boulder rides from the smelter into the refinery beside it, a recycler's
+// sheets ride on behind it. When the belt stops, the item is looked at again.
 
 /// <summary>DV1030: moving items off the tiles of solid things, and the output flight (also the hydroponics payout's, DV935).</summary>
 public sealed class OutputSeam
@@ -128,9 +130,14 @@ public sealed class OutputSeam
         return null;
     }
 
+    // A running belt carries the item (its move loop stands also while something ahead holds the item up).
+    private static bool RidesBelt(obj_item item)
+        => item.move_packet != null && SSconveyors != null && GLOB.move_manager.processing_on(item, SSconveyors) != null;
+
     private static async DmTask Spill(obj_item item, turf here, mob user, bool waited = false)
     {
-        if (QDELETED(item) || item.loc != here || Dm.truthy(item.throwing) || Dm.truthy(item.anchored) || FlightSeam.Of(World.Current).IsFlying(item))
+        if (QDELETED(item) || item.loc != here || Dm.truthy(item.throwing) || Dm.truthy(item.anchored) || FlightSeam.Of(World.Current).IsFlying(item)
+            || RidesBelt(item))
             return;
         if (await BlockerOn(here, item) is not obj blocker)
             return;
