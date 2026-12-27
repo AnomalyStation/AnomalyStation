@@ -65,10 +65,11 @@ public class MaptextTests
     }
 
     [Fact]
-    public void ANewlineAndABrBreakALineAndWhitespaceCollapses()
+    public void ANewlineAndABrBreakALineAndOnlyATooltipCollapsesSpaces()
     {
         MaptextDocument doc = MaptextMarkup.Parse("<span class='maptext'>3\n  4/5<br>a   b</span>");
-        Assert.Equal(new[] { "3", "\n", "4/5", "\n", "a b" }, doc.Paragraphs.Single().Runs.Select(r => r.Text).ToArray());
+        Assert.Equal(new[] { "3", "\n", "4/5", "\n", "a   b" }, doc.Paragraphs.Single().Runs.Select(r => r.Text).ToArray());
+        Assert.Equal("a b", Text(MaptextMarkup.Parse("a   b", MaptextStyle.Default, MaptextSheet.Tooltip)));
     }
 
     [Fact]
@@ -124,6 +125,8 @@ public class MaptextTests
         Assert.Equal(62f, narrow.Items[1].Baseline); // at the box's bottom: the second line's top is 64 - 12, its baseline 10 below
         MaptextLayoutResult wide = MaptextLayout.Place(MaptextMarkup.Parse("<span class='maptext'>aaaa bbbb</span>"), m, 64, 64);
         Assert.Equal("aaaa bbbb", Assert.Single(wide.Items).Text);
+        PlacedText spaced = Assert.Single(MaptextLayout.Place(MaptextMarkup.Parse("<span class='maptext'>aa    bb</span>"), m, 64, 64).Items);
+        Assert.Equal(("aa    bb", 40f), (spaced.Text, spaced.Width)); // a run of spaces takes its whole width
         MaptextLayoutResult hard = MaptextLayout.Place(MaptextMarkup.Parse("<span class='maptext'>a\nb</span>"), m, 64, 64);
         Assert.Equal(2, hard.Lines);
     }

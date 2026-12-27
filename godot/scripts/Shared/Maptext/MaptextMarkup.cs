@@ -172,7 +172,7 @@ public static class MaptextMarkup
         private readonly List<Frame> _stack = new();
         private MaptextParagraph _paragraph;
         private readonly StringBuilder _text = new();
-        private bool _pendingSpace;
+        private int _pendingSpaces; // seen since the last text, added when more text follows on the line
         private bool _lineStart = true; // no text yet on the line: leading spaces are dropped
         private bool _sawVAlign, _sawOffset;
         private int _runs;
@@ -238,15 +238,13 @@ public static class MaptextMarkup
                 }
                 else if (!literal && (ch == ' ' || ch == '\t'))
                 {
-                    if (!_lineStart) _pendingSpace = true;
+                    // BYOND keeps a map text's runs of spaces (tg's status display spaces its marquee's copies with four); a tooltip is a web page
+                    if (!_lineStart) _pendingSpaces = _sheet == MaptextSheet.Tooltip ? 1 : _pendingSpaces + 1;
                 }
                 else
                 {
-                    if (_pendingSpace)
-                    {
-                        _text.Append(' ');
-                        _pendingSpace = false;
-                    }
+                    _text.Append(' ', _pendingSpaces);
+                    _pendingSpaces = 0;
 
                     _text.Append(ch);
                     _lineStart = false;
@@ -297,7 +295,7 @@ public static class MaptextMarkup
             if (_runs >= MaxRuns) return;
             Paragraph().Runs.Add(new MaptextRun("\n", Top.Style));
             _runs++;
-            _pendingSpace = false;
+            _pendingSpaces = 0;
             _lineStart = true;
         }
 
@@ -305,7 +303,7 @@ public static class MaptextMarkup
         {
             FlushText();
             _paragraph = null;
-            _pendingSpace = false;
+            _pendingSpaces = 0;
             _lineStart = true;
         }
 
