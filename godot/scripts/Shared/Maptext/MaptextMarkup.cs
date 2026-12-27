@@ -489,6 +489,15 @@ public static class MaptextMarkup
                     case "color":
                         if (TryColor(value, out uint rgba)) st = st with { Rgba = rgba };
                         break;
+                    case "font":
+                        // shortcut: a size and a family (tg's status display, the only maptext with it), upgrade when one names a weight or a style.
+                        // Its scrolling lines run the next declaration into the family (12pt 'TinyUnicode'text-align:right): the name ends at its quote.
+                        string[] font = value.Split(' ', 2, StringSplitOptions.TrimEntries);
+                        if (font.Length < 2 || !TrySize(font[0], st.SizePx, out float fontPx)) break;
+                        string family = font[1];
+                        int quote = family.Length > 0 && family[0] is '\'' or '"' ? family.IndexOf(family[0], 1) : -1;
+                        if (TryFont(quote > 0 ? family[..quote] : family, out MaptextFont named)) st = st with { Font = named, SizePx = fontPx, LineHeight = 1f };
+                        break;
                     case "font-family":
                         if (TryFont(value, out MaptextFont f)) st = st with { Font = f };
                         break;

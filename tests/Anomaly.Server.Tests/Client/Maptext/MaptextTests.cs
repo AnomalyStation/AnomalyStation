@@ -93,6 +93,12 @@ public class MaptextTests
         Assert.False(MaptextMarkup.TryColor("nonsense", out _));
         Assert.Equal(16f, MaptextMarkup.Parse("<span style='font-size: 16px'>x</span>").Paragraphs[0].Runs[0].Style.SizePx);
         Assert.Equal(16f, MaptextMarkup.Parse("<span style='font-size: 12pt'>x</span>").Paragraphs[0].Runs[0].Style.SizePx);
+        // tg's status display (generate_text): its centred lines, and its scrolling ones with no semicolon after the font
+        foreach (string rest in new[] { ";text-align:center", "text-align:right" })
+        {
+            MaptextStyle display = MaptextMarkup.Parse($"<div style=\"color:#ffaa00;font:12pt 'TinyUnicode'{rest}\" valign=\"top\">x</div>").Paragraphs[0].Runs[0].Style;
+            Assert.Equal((MaptextFont.TinyUnicode, 16f, 0xFFAA00FFu), (display.Font, display.SizePx, display.Rgba));
+        }
     }
 
     [Fact]
