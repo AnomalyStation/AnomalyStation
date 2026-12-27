@@ -153,8 +153,6 @@ deconstruct = Разобрать
 # machine draft
 disassemble = Разобрать
 # machine draft
-flip = Перевернуть
-# machine draft
 deal-card = Раздать карту
 # machine draft
 deal-card-faceup = Раздать карту лицом вверх

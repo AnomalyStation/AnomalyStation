@@ -11,6 +11,28 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Lifts with a stop list show and accept only the floors they serve.
 - Shift+Space climbs the table, rail or crate you face; plain Space can climb too, and does by default in SS14 faithful.
+- Choose the game's language in Settings → Gameplay. Russian is the first translation: incomplete, and partly machine-drafted.
+- Game messages, object names and the interface are shown in the chosen language where it has them; names take their case forms in Russian.
+- In Russian, body parts and pronouns inside many game messages are Russian words in the right form.
+- In Russian, the line around what someone says, radio channels, emotes and pop-up texts are shown in Russian; what players write stays as typed.
+- In Russian, the action hints at the crosshair and by the held item, station announcements and the round-start title are shown in Russian.
+- In Russian, ID cards, labelled things and other names the game puts together are Russian in hands, bags, the lists of near things and over heads too.
+- In Russian, names with a job, an amount or in a list are Russian in windows too, and search boxes find things by their Russian names.
+- A language is a folder of plain files (`assets/locale`), so another language can be added without changing the game.
+- Russian now covers most object names, game messages and the interface (largely machine drafts awaiting review); descriptions are mostly English.
+- Say-mode keys work when typed in the Russian keyboard layout (`:у` selects the same channel as `:e`).
+- Examine boxes and the messages of joining a round are shown in the chosen language too, where it has them.
+- Ion laws, hallucinations, memories, scars, spy missions and ban notices can be translated too; two tastes in one line agree in Russian.
+- Texts the game puts together for windows and papers, the photocopier's forms and trading cards can be translated; lists sort by the shown names.
+- Shuttle docks and consoles, fax notices, phobias in the DSM book, blood stains and jobs in death moods can be translated too.
+- Alt-click hints, a silicon's laws on the status tab, and an item's force can be translated too; windows widen for longer words.
+- In Russian, the guidebook downloads its guides from the BandaStation wiki, when you ask for them.
+- That download also brings the English guides the Russian wiki lacks, and the guidebook's Controls, Maps and Settings pages are in your language.
+
+### Changed
+
+- MetaStation Tall, the arrivals and labor shuttles and the box white ship: signs, lights, cameras and wall fixtures placed better, by Tamuren.
+- The switch hands and drop tutorials are off for now, until they work better in first person.
 
 ### Fixed
 
@@ -44,31 +66,6 @@ client's top-right corner, in its window title and in the first line of the serv
 - A small icon by a player's name in the chat shows that they use chat auto-translation.
 - White floors and pale things no longer burn out to plain white under the lamps.
 - Pixel fonts in the chat, windows and menus are sharp and evenly spaced at every window size and interface scale.
-
-### Changed
-
-- MetaStation Tall, the arrivals and labor shuttles and the box white ship: signs, lights, cameras and wall fixtures placed better, by Tamuren.
-- The switch hands and drop tutorials are off for now, until they work better in first person.
-- Choose the game's language in Settings → Gameplay. Russian is the first translation: incomplete, and partly machine-drafted.
-- Game messages, object names and the interface are shown in the chosen language where it has them; names take their case forms in Russian.
-- In Russian, body parts and pronouns inside many game messages are Russian words in the right form.
-- In Russian, the line around what someone says, radio channels, emotes and pop-up texts are shown in Russian; what players write stays as typed.
-- In Russian, the action hints at the crosshair and by the held item, station announcements and the round-start title are shown in Russian.
-- In Russian, ID cards, labelled things and other names the game puts together are Russian in hands, bags, the lists of near things and over heads too.
-- In Russian, names with a job, an amount or in a list are Russian in windows too, and search boxes find things by their Russian names.
-- A language is a folder of plain files (`assets/locale`), so another language can be added without changing the game.
-- Russian now covers most object names, game messages and the interface (largely machine drafts awaiting review); descriptions are mostly English.
-- Say-mode keys work when typed in the Russian keyboard layout (`:у` selects the same channel as `:e`).
-- Examine boxes and the messages of joining a round are shown in the chosen language too, where it has them.
-- Ion laws, hallucinations, memories, scars, spy missions and ban notices can be translated too; two tastes in one line agree in Russian.
-- Texts the game puts together for windows and papers, the photocopier's forms and trading cards can be translated; lists sort by the shown names.
-- Shuttle docks and consoles, fax notices, phobias in the DSM book, blood stains and jobs in death moods can be translated too.
-- Alt-click hints, a silicon's laws on the status tab, and an item's force can be translated too; windows widen for longer words.
-- In Russian, the guidebook downloads its guides from the BandaStation wiki, when you ask for them.
-- That download also brings the English guides the Russian wiki lacks, and the guidebook's Controls, Maps and Settings pages are in your language.
-
-### Fixed
-
 - An examine box shows the description on its own line, not run together with the name.
 - The cargo console opens on a map without the cargo shuttle.
 - A held item's name that does not fit beside its key hints is shown whole on a line above them, not cut or left out.

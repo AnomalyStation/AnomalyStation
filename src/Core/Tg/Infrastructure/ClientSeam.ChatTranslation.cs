@@ -1,5 +1,6 @@
 using Anomaly.Core.DmShim;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_ClientSeam_ChatTranslation;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public static partial class ClientSeam
 
     /// <summary>DV1742: the picture in front of the name of a player whose chat translator is on, else nothing.</summary>
     public static string ChatTranslationIcon(client player) => player is not { chat_translation: true } ? ""
-        : span_tooltip_subtle(I18n.T("Uses chat auto-translation"), icon2html("icons/obj/custom/chat_translation.dmi", player, "on")) + " ";
+        : span_tooltip_subtle(I18n.T(Tx.uses_chat_auto_translation), icon2html("icons/obj/custom/chat_translation.dmi", player, "on")) + " ";
 
     /// <summary>
     /// DV1742: the same for a said line that names its speaker <paramref name="shown"/>. A line that does not give the speaker's own name

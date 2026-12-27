@@ -23,9 +23,7 @@ public static class SettingsHints
 
     /// <summary>DV1755: the "Up-a-level key climbs" switch's explanation.</summary>
     public static string UpKeyClimbs(KeyBindings bindings)
-        => $"The up-a-level key ({Key(bindings, PlayAction.MoveUpLevel)}) climbs the table, rail or crate you face and can reach, as the climb key ({Key(bindings, PlayAction.Climb)}) does. "
-        + "Anywhere else it does what it always does, and when you can go up a level (on a ladder, floating, as a ghost) it still goes up. "
-        + "On with SS14 faithful, off otherwise.";
+        => Loc.T(Tx.the_up_a_level_key_climbs_the, Key(bindings, PlayAction.MoveUpLevel), Key(bindings, PlayAction.Climb));
 
     /// <summary>The "Hold to switch walk and run" switch's explanation.</summary>
     public static string WalkHold(KeyBindings bindings)
@@ -57,7 +55,7 @@ public static class SettingsHints
     public static string ChatPlaceholder(KeyBindings bindings, string channel = null)
     {
         string cycle = KeyChips.KeyOf(bindings, PlayAction.CycleChannel);
-        string next = cycle == null ? "Shift+Tab" : Loc.T(Tx.shift_tab_or, cycle);
+        string next = cycle == null ? Tx.shift_tab.Text : Loc.T(Tx.shift_tab_or, cycle);
         return (channel == null ? "" : (Loc.Find(channel) ?? Loc.Word(channel)) + ": ") + Loc.T(Tx.type_here_enter_sends_or_esc_returns, Key(bindings, PlayAction.CursorMode), next);
     }
 

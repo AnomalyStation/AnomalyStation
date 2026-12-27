@@ -7,3 +7,5 @@ switches-between-key-sets-each-keeping-y = Switches between key sets, each keepi
 hold-and-speak-your-words-go-into = Hold and speak: your words go into the input (speech to text; { $a1 } does it too while typing)
 type-here-enter-sends-or-esc-returns = Type here; Enter sends, { $a1 } or Esc returns to the game, { $a2 }: channel
 shift-tab-or = Shift+Tab or { $a1 }
+shift-tab = Shift+Tab
+the-up-a-level-key-climbs-the = The up-a-level key ({ $a1 }) climbs the table, rail or crate you face and can reach, as the climb key ({ $a2 }) does. Anywhere else it does what it always does, and when you can go up a level (on a ladder, floating, as a ghost) it still goes up. On with SS14 faithful, off otherwise.

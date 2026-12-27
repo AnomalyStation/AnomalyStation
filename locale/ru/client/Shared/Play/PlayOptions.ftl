@@ -190,3 +190,5 @@ chat-channel-wheel = Колесо каналов чата
 up-a-level-flying = Уровень вверх (в полёте)
 # machine draft
 now-does-unbound = { $a1 } теперь отвечает за «{ $a2 }»; без этой клавиши теперь: { $a3 }.
+# machine draft
+climb-what-the-crosshair-points-at-a = Залезть на то, на что указывает прицел (стол, перила или ящик)

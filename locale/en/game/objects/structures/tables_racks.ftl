@@ -63,7 +63,6 @@ assembles = { $a1 } assembles \a { $a2 }.
 you-assemble = You assemble \a { $a1 }.
 smashes-into-bits = { $a1 } smashes into bits!
 you-hear-the-loud-cracking-of-wood = You hear the loud cracking of wood being split.
-flip = Flip
 deal-card = Deal card
 deal-card-faceup = Deal card faceup
 disassemble = Disassemble

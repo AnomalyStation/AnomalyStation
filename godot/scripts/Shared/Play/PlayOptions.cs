@@ -987,7 +987,7 @@ public sealed class KeyBindings
         PlayAction.PushToTalkTyping => Tx.push_to_talk_while_typing_in_the.Text,
         PlayAction.MoveUpLevel => Tx.up_a_level_flying.Text,
         PlayAction.MoveDownLevel => Tx.down_a_level_flying.Text,
-        PlayAction.Climb => "Climb what the crosshair points at (a table, rail or crate)",
+        PlayAction.Climb => Tx.climb_what_the_crosshair_points_at_a.Text,
         PlayAction.Pull => Tx.pull_what_the_crosshair_points_at.Text,
         PlayAction.Scoreboard => Tx.scoreboard_deathmatch_while_held.Text,
         PlayAction.QuickTransfer => Tx.quick_transfer_an_item_of_the_tab.Text,
