@@ -133,9 +133,21 @@ public sealed class MaptextFonts : IMaptextMetrics
 
     /// <inheritdoc />
     public float LineHeight(in MaptextStyle style)
-        => Get(style.Font, style.Bold, style.Italic).GetHeight(ScreenSize(style.SizePx, 1f));
+    {
+        (Rid own, int size) = Own(style);
+        TextServer server = TextServerManager.GetPrimaryInterface();
+        return (float)(server.FontGetAscent(own, size) + server.FontGetDescent(own, size));
+    }
 
     /// <inheritdoc />
     public float Ascent(in MaptextStyle style)
-        => Get(style.Font, style.Bold, style.Italic).GetAscent(ScreenSize(style.SizePx, 1f));
+    {
+        (Rid own, int size) = Own(style);
+        return (float)TextServerManager.GetPrimaryInterface().FontGetAscent(own, size);
+    }
+
+    // The face alone: Font.GetAscent is the tallest of the face and its fallbacks, and Grand9K's Cyrillic letters stand 3 pixels taller than
+    // TinyUnicode, which put a status display's lines below its screen.
+    private (Rid Face, int Size) Own(in MaptextStyle style)
+        => (Get(style.Font, style.Bold, style.Italic).GetRids()[0], ScreenSize(style.SizePx, 1f));
 }

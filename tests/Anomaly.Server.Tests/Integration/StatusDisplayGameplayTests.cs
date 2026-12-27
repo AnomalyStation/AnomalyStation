@@ -127,6 +127,7 @@ public class StatusDisplayGameplayTests(ITestOutputHelper output)
         // first starts again (tg's four spaces between the copies, all of them laid out)
         MaptextLayoutResult laid = MaptextLayout.Place(MaptextMarkup.Parse(bottom.Text), new TgMetrics(w), bottom.Width, bottom.Height);
         string line = Assert.Single(laid.Items).Text;
+        Assert.Equal((MaptextFont.TinyUnicode, 16f), (laid.Items[0].Style.Font, laid.Items[0].Style.SizePx)); // the font tg measured the loop with
         float turn = scroll.Steps[0].Vars.MaptextX;
         Assert.InRange(turn + new TgMetrics(w).Width(default, Long), -100f, 3f);
         Assert.Equal(bottom.MaptextX, turn + new TgMetrics(w).Width(default, line[..line.IndexOf(Long, 1, StringComparison.Ordinal)]));
