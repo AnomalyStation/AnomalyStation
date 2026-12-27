@@ -2,6 +2,7 @@ using System.IO;
 using System.Numerics;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Models;
+using Anomaly.Client.Shared.World;
 
 namespace Anomaly.Server.Tests.Client.Models;
 
@@ -35,6 +36,27 @@ public sealed class ModelTests
 
     private static (Vector3 Min, Vector3 Max) Bounds(ModelMeshData m)
         => (m.Positions.Aggregate(Vector3.Min), m.Positions.Aggregate(Vector3.Max));
+
+    [Fact]
+    public void ACallButtonHangsAtHandHeightAndUnderTheIndicatorOnItsTile()
+    {
+        (float low, float high) = Hung("tram_call_button", "/obj/machinery/button/elevator/directional/north");
+        (float indicatorLow, float indicatorHigh) = Hung("lift_indicator", "/obj/machinery/lift_indicator/directional/north");
+        Assert.Equal(0.88f, (low + high) / 2f, 0.01f);
+        Assert.Equal(1.4f, (indicatorLow + indicatorHigh) / 2f, 0.03f);
+        Assert.True(high < indicatorLow, $"the button ends at {high} m, the indicator starts at {indicatorLow} m");
+        // a tram's call button is the same model, beside no indicator
+        (low, high) = Hung("tram_call_button", "/obj/machinery/button/transport/tram/directional/north");
+        Assert.Equal(PropKinds.MountHeight("/obj/machinery/button/door/directional/north"), (low + high) / 2f, 0.01f);
+
+        // the model's lowest and highest point as the renderer hangs it: the catalog's offset from the type's mount height
+        static (float Low, float High) Hung(string id, string type)
+        {
+            (Vector3 min, Vector3 max) = Bounds(Build(id, "model"));
+            float at = PropKinds.MountHeight(type) + Catalog.Entries.Single(e => e.Id == id).Offset.Y;
+            return (at + min.Y, at + max.Y);
+        }
+    }
 
     [Fact]
     public void EveryPartOfEveryModelBuilds()
