@@ -16,7 +16,7 @@ namespace Anomaly.Core.Tests.Gaps;
 /// Gaps package ST2 (D333): the station's furniture and odd structures in a booted toy room with Bob as a player: the curtains (drawn
 /// by hand, the cloth one blocking the view, wrenched and cut apart; the theatre's mechanical curtains and their button), the bookcase
 /// (built, filled, emptied by its list, pried apart; the mapped manual shelves and the library subsystem), the display cases (opened
-/// by access, a showpiece put in and taken out, the burglar alarm of a broken case, the glass fix), the trophy case and its window,
+/// by access, a showpiece put in and taken out, the burglar alarm of a broken case, the glass fix; DV1757's with a random prize), the trophy case and its window,
 /// the vend-a-tray and its window (registered, stocked and bought from), the showcase's deconstruction, the mannequin's clothes, the
 /// tank holder, the broken flooring, the basketball hoop and the plaques (engraved, unwrenched and fastened to a wall).
 /// </summary>
@@ -371,6 +371,66 @@ public class FurnitureST2Tests
             Assert.False(Dm.truthy(display.broken));
             Assert.Equal(display.max_integrity, Dm.num(display.atom_integrity));
             Assert.Equal(3f, Dm.num(glass.amount));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void ThePrizeCaseHoldsOneListedPrizeAndGivesItWhenOpenedOrBroken()
+    {
+        var (r, feed, bob) = Room(8208);
+
+        // every case holds one listed prize, shown in the glass; over many cases each prize comes up
+        var seen = new HashSet<Type>();
+        var listed = new HashSet<Type>();
+        for (int i = 0; i < 150; i++)
+        {
+            var sample = Place<obj_structure_displaycase_prize>(r, 8, 6);
+            List<string> shown = Overlays(r, sample);
+            r.In(() =>
+            {
+                listed.UnionWith(Dm.each_cast<Type>(sample.prizes));
+                Assert.Same(sample.showpiece, Assert.Single(Dm.each(sample.contents)));
+                Assert.Contains(sample.showpiece.GetType(), listed);
+                Assert.Contains(sample.showpiece.icon_state, shown);
+                seen.Add(sample.showpiece.GetType());
+                qdel(sample);
+            });
+        }
+        Assert.Equal(12, listed.Count);
+        Assert.Equal(listed, seen);
+
+        // opened with an ID, an empty hand takes the prize out; no alarm
+        var opened = Place<obj_structure_displaycase_prize>(r, 5, 4);
+        obj_item prize = r.In(() => opened.showpiece);
+        r.In(() => IdCards.Hold(bob, "maint_tunnels"));
+        Use(r, bob, opened);
+        r.In(() => Assert.True(Dm.truthy(opened.open)));
+        r.In(() => bob.swap_hand());
+        Use(r, bob, opened);
+        r.In(() =>
+        {
+            Assert.Null(opened.showpiece);
+            Assert.Contains(prize, Around<obj_item>(opened));
+            Assert.False(Dm.truthy((get_area(opened) as area).fire));
+        });
+
+        // broken, the alarm goes off and the same hand takes the prize out
+        var broken = Place<obj_structure_displaycase_prize>(r, 4, 5);
+        prize = r.In(() => broken.showpiece);
+        r.In(() => Waiting.NoSleep(broken.take_damage(160))); // below its integrity_failure (a quarter), not destroyed
+        r.Step(2);
+        r.In(() =>
+        {
+            Assert.True(Dm.truthy(broken.broken));
+            Assert.Same(prize, broken.showpiece);
+            Assert.True(Dm.truthy((get_area(broken) as area).fire));
+        });
+        Use(r, bob, broken);
+        r.In(() =>
+        {
+            Assert.Null(broken.showpiece);
+            Assert.Contains(prize, Around<obj_item>(broken));
         });
         r.AssertNoRuntimes();
     }
