@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- The shader test shapes of the loading screen no longer stay in the view when loading takes very long.
+
 ## [1.32.0-pre-alpha] - 2026-12-27
 
 ### Protocol
