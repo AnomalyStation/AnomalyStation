@@ -30,7 +30,12 @@ public class SiliconLateJoinLawsTests
         public readonly Dictionary<string, List<string>> Chat = new();
         private readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("anomaly-latejoin-");
 
-        public Round(ulong seed, params string[] players)
+        public Round(ulong seed, params string[] players) : this(seed, null, players)
+        {
+        }
+
+        /// <summary>With <paramref name="jobs"/>, every player asks for a job of their own and readies before the round starts.</summary>
+        public Round(ulong seed, string[] jobs, string[] players)
         {
             var config = new ServerConfig
             {
@@ -51,7 +56,13 @@ public class SiliconLateJoinLawsTests
             World.Run(Second);
             // the first player readies and starts the round; the others stay in the lobby to late-join
             RealHeadlessWorld.Player starter = World.Players[0];
-            Window(Windows(starter), starter, Limits.LobbyUiInterface).Context.Act("ready_toggle");
+            for (int i = 0; i < jobs?.Length; i++)
+            {
+                int at = i;
+                In(() => ((client)GLOB.directory[Dm.ckey(players[at])]).prefs.job_preferences[jobs[at]] = Defines.JP_HIGH);
+            }
+            foreach (RealHeadlessWorld.Player player in World.Players.Take(jobs?.Length ?? 1))
+                Window(Windows(player), player, Limits.LobbyUiInterface).Context.Act("ready_toggle");
             World.Run(Second / 2);
             starter.Session.DevCommand("startnow");
             for (int i = 0; i < 40 * Second && In(() => SSticker.current_state) != 3; i++)
@@ -132,6 +143,27 @@ public class SiliconLateJoinLawsTests
         {
             World.Dispose();
             _folder.Delete(recursive: true);
+        }
+    }
+
+    [MetaServerTheory]
+    [InlineData("Cyborg", "Cyborg", "Cyborg")]
+    [InlineData("Cyborg", "AI", "Cyborg")]
+    public void Cyborgs_that_start_the_round_have_laws_and_are_told_them(params string[] jobs)
+    {
+        string[] names = { "Alice", "Bob", "Carol" };
+        using var round = new Round(80, jobs, names);
+        bool withAi = jobs.Contains("AI");
+        for (int i = 0; i < names.Length; i++)
+        {
+            var silicon = Assert.IsAssignableFrom<mob_living_silicon>(round.MobOf(names[i]));
+            Assert.Equal(3, round.LawCount(silicon));
+            Assert.True(round.LawMessages(names[i]) >= 1, $"{names[i]} was not told the laws: {string.Join(" | ", round.Chat[names[i]])}");
+            if (silicon is mob_living_silicon_robot borg)
+            {
+                Assert.Equal(withAi, round.In(() => borg.connected_ai != null)); // from the AI, else from the core law rack
+                Assert.True(withAi || round.Linked(borg));
+            }
         }
     }
 

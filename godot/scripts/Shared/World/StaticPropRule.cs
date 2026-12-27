@@ -67,6 +67,13 @@ public static class StaticPropRule
             || typePath.StartsWith("/obj/projectile", StringComparison.Ordinal) || typePath.StartsWith("/obj/effect/projectile", StringComparison.Ordinal)
             || typePath.StartsWith("/obj/effect/ebeam", StringComparison.Ordinal)));
 
+    /// <summary>
+    /// Whether a thing whose look changed may keep the old one on screen until the new look's icon sheet is loaded: a <paramref name="drawn"/> one that
+    /// needs the picture. One drawn <paramref name="byModel"/> takes its new model at once, but a shaped <paramref name="piece"/> reads the picture
+    /// before its model is chosen: a table flipped for the first time drew nothing.
+    /// </summary>
+    public static bool KeepsOldLook(bool drawn, bool byModel, bool piece) => drawn && (!byModel || piece);
+
     /// <summary>Whether the entity left the cell it spawned in (so it is no longer static, for good).</summary>
     public static bool HasMoved((int X, int Y, int Z) spawnCell, int x, int y, int z) => spawnCell != (x, y, z);
 

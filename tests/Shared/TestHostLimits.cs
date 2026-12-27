@@ -19,7 +19,8 @@ namespace Anomaly.Tests.Shared;
 /// <item>it caps its GC heap at the memory the machine has free at that moment, less a reserve left to other programs (a
 /// quarter of the memory, at least 4 GB), and at most 40% of the memory;</item>
 /// <item>it runs below normal priority, so other programs keep the CPU, and runs as many tests at once as the cap holds, at most
-/// one per two cores (xunit.runner.json; <see cref="FittedTestFramework"/>).</item>
+/// one per two cores (xunit.runner.json; <see cref="FittedTestFramework"/>);</item>
+/// <item>its thread pool keeps a thread free for each test that runs (<see cref="PoolThreads"/>).</item>
 /// </list>
 /// ANOMALY_TEST_HEAP_EXTRA_GB adds that many gigabytes to the computed cap on a machine whose owner knows it has the room, still
 /// leaving 4 GB free. DOTNET_GCHeapHardLimit or DOTNET_GCHeapHardLimitPercent set in the environment replace the computed cap.
@@ -59,6 +60,13 @@ internal static class TestHostLimits
     /// at 12 GB with 32 at once and passed with 16), at most <paramref name="configured"/>.
     /// </summary>
     internal static int Threads(long heap, int configured) => (int)Math.Clamp((heap - GB) / (GB * 4 / 5), 1, Math.Max(1, configured));
+
+    /// <summary>
+    /// The least threads the pool starts without delay: two for each of the <paramref name="tests"/> run at once, never fewer than the
+    /// <paramref name="minimum"/> it has. xUnit runs the tests on the pool's own threads, and its minimum is one per core: with a test per core
+    /// (CI) none was left for the work a test hands to the pool (an icon's load, the VPN lookup), which waited longer than its test did.
+    /// </summary>
+    internal static int PoolThreads(int tests, int minimum) => Math.Max(minimum, tests * 2);
 
     /// <summary>
     /// The heap cap for a machine with <paramref name="total"/> bytes of memory, <paramref name="free"/> of them free, raised by
@@ -106,7 +114,8 @@ internal static class TestHostLimits
 
 /// <summary>
 /// xUnit's own framework, with the number of tests run at once lowered to what the heap holds
-/// (<see cref="TestHostLimits.Threads"/>). The test projects name it in their csproj (TestFrameworkAttribute).
+/// (<see cref="TestHostLimits.Threads"/>) and room in the thread pool for their background work
+/// (<see cref="TestHostLimits.PoolThreads"/>). The test projects name it in their csproj (TestFrameworkAttribute).
 /// </summary>
 public sealed class FittedTestFramework : XunitTestFramework
 {
@@ -131,6 +140,8 @@ public sealed class FittedTestFramework : XunitTestFramework
             ConfiguredThreads = options.MaxParallelThreadsOrDefault();
             AppliedThreads = TestHostLimits.Threads(heap, ConfiguredThreads);
             options.SetValue("xunit.execution.MaxParallelThreads", AppliedThreads);
+            ThreadPool.GetMinThreads(out int workers, out int ports);
+            ThreadPool.SetMinThreads(TestHostLimits.PoolThreads(AppliedThreads, workers), ports);
             base.RunTestCases(testCases, sink, options);
         }
     }

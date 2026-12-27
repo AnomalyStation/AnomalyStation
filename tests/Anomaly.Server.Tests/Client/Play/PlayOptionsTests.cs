@@ -709,6 +709,7 @@ public class PlayOptionsTests
         [PlayAction.ChatCommand] = new string[0], // DV871: Slash only in SS14 faithful
         [PlayAction.MoveUpLevel] = new[] { "Space", "Pageup" },
         [PlayAction.MoveDownLevel] = new[] { "Ctrl", "Pagedown" },
+        [PlayAction.Climb] = new[] { "Shift_Space" }, // DV1755: no other action uses the chord
         [PlayAction.CameraMode] = new[] { "Shift_F1" }, // the free camera: admins only
         [PlayAction.ThirdPersonView] = new[] { "F5" },
         [PlayAction.Options] = new[] { "F10" },
@@ -939,7 +940,7 @@ public class PlayOptionsTests
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give, analyzer, ceiling, names, flashlight and chat window keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3 - 11 - 1 - 1, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus, action buttons 10 to 20, swap held items and the channel wheel
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 6 - 2 - 3 - 1 - 3 - 11 - 1 - 1 - 1, lines); // less the two ability page keys, three escape menu keys, stat panel, chat command, channel cycle and anatomical focus, action buttons 10 to 20, swap held items, the channel wheel and climb
         // quick equip stays on E there, and world interact has its own Ctrl+E
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Equal(new[] { "Ctrl_E" }, options.Bindings.KeysOf(PlayAction.WorldInteract));

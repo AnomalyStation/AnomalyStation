@@ -22,7 +22,7 @@ public partial class OptionsPanel : PanelContainer
     private PlayOptions _options;
     private readonly ModifierTap _modifierCapture = new(); // ui-overhaul.md section 5: a Shift or Ctrl binds itself only when it was alone
     // the rows whose explanation names a key: rewritten when the bindings change (RefreshKeyTips)
-    private (Control Eat, Control Sit, Control Walk, Control Preset, Control Cursor, Control ActionRow) _keyTipRows;
+    private (Control Eat, Control Sit, Control Climb, Control Walk, Control Preset, Control Cursor, Control ActionRow) _keyTipRows;
     private Label _ttsStatus;
     private Label _sttStatus;
     private Button _ttsDelete;
@@ -466,6 +466,7 @@ public partial class OptionsPanel : PanelContainer
             return;
         SetTip(_keyTipRows.Eat, SettingsHints.UseInHand(_options.Bindings));
         SetTip(_keyTipRows.Sit, SettingsHints.InteractToSit(_options.Bindings));
+        SetTip(_keyTipRows.Climb, SettingsHints.UpKeyClimbs(_options.Bindings));
         SetTip(_keyTipRows.Walk, SettingsHints.WalkHold(_options.Bindings));
         SetTip(_keyTipRows.Preset, SettingsHints.Presets());
         SetTip(_keyTipRows.Cursor, SettingsHints.FreeCursor(_options.Bindings));

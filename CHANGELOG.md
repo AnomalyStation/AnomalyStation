@@ -10,10 +10,12 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Lifts with a stop list show and accept only the floors they serve.
+- Shift+Space climbs the table, rail or crate you face; plain Space can climb too, and does by default in SS14 faithful.
 
 ### Fixed
 
 - Maps up to 64 levels deep now load.
+- The space suit safe of an escape pod hangs on its wall instead of lying on the floor.
 - Curtains hang at the edge of their tile instead of its middle, and the map editor can put one on any of the four edges.
 - Pulling a fire alarm by hand, signaler or circuit closes the area's other fire doors, even after a hot or cold spot has closed some of them.
 - Changing decks no longer freezes the picture for a moment.
@@ -33,6 +35,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Cyborgs: the camera no longer jumps while you type or weld.
 - On a table under a low ceiling your view stays below the ceiling, and everyone standing there is drawn no taller than the room above the table.
 - A cobweb drawn under the ceiling of a tall room can now be aimed at and cleaned, also with a mop or soap in hand.
+- Tables offer working Flip and Flip upright actions in the right-click menu, even with an item in hand.
+- A table flipped for the first time, or anything else whose new look is still loading, no longer disappears until you reconnect.
 
 ## [1.31.0-pre-alpha] - 2026-12-23
 

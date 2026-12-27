@@ -75,7 +75,7 @@ public class WorldScreentipsTests
     }
 
     [Fact]
-    public void A_wall_names_its_wall_support_and_a_table_its_flip_and_tools()
+    public void A_wall_names_its_wall_support_and_a_table_its_tools()
     {
         var r = new AudioRoom(7, 7, seed: 15202);
         mob_living_carbon_human user = r.Dummy(2, 2);
@@ -93,7 +93,7 @@ public class WorldScreentipsTests
             Assert.Null(HintExtras.Context(wall, user, welder)); // tg's wall names no welder action (walls.dm:63)
 
             var table = Dm.@new<obj_structure_table>(locate(3, 2, 1));
-            Assert.Equal("Flip", Label(HintExtras.Context(table, user, null), SCREENTIP_CONTEXT_RMB));
+            Assert.Null(Label(HintExtras.Context(table, user, null), SCREENTIP_CONTEXT_RMB));
             Assert.Equal("Deconstruct", Label(HintExtras.Context(table, user, wrench), SCREENTIP_CONTEXT_RMB));
             Assert.Equal("Disassemble", Label(HintExtras.Context(table, user, screwdriver), SCREENTIP_CONTEXT_RMB));
             qdel(table);

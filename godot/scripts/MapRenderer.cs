@@ -1231,7 +1231,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private bool Claim(StaticRecord record, int pendingMisses)
     {
         // a hidden part (ModelEntry.Hidden: a gravity generator's outer parts, spawned after the map) has no instance of its own: another thing's model draws it
-        if (record.Instances.Count > 0 || record.Placed.Appearance.IsNone || record.Model is { Hidden: true })
+        if (record.Instances.Count > 0 || DrawsNothing(record))
             return true;
         if (_textures.Library.PendingMisses != pendingMisses)
         {
@@ -1247,6 +1247,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return false;
     }
 
+    private static bool DrawsNothing(StaticRecord record) => record.Placed.Appearance.IsNone || record.Model is { Hidden: true };
+
     // When background icon loads or model texture decodes landed: the waiting things are built again, within RetryBudgetMs a frame (the rest
     // the next frame); one whose icon turned out missing goes to the layer's placeholder; a model still decoding keeps waiting.
     private const double RetryBudgetMs = 4;
@@ -1258,11 +1260,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     // draw nothing until the next change of its look, as a chameleon item scrambled by an EMP every second showed a just-picked look as nothing.
     private bool NewLookLoading(StaticRecord record)
     {
-        if (record.Instances.Count == 0 || record.Model != null || _tables == null)
+        if (_tables == null || !StaticPropRule.KeepsOldLook(record.Instances.Count > 0, record.Model != null, record.Placed.Kind == PlacedKind.Piece))
             return false;
-        int misses = _textures.Library.PendingMisses;
-        _textures.Compositor.TryCompose(_tables, record.Entity.State.Appearance, ByondDir.South, 0, out _);
-        return _textures.Library.PendingMisses != misses;
+        return _textures.Compositor.IsLoading(_tables, record.Entity.State.Appearance);
     }
 
     private void RetryAwaitingIcons()
@@ -1293,6 +1293,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
             else if (_textures.Library.PendingMisses == misses)
             {
+                if (DrawsNothing(record))
+                {
+                    _awaitingIcons.Remove(record);
+                    continue;
+                }
                 RemoveRecord(record);
                 HandedOver++;
                 PropMoved?.Invoke(record.Entity);
@@ -1681,9 +1686,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         }
         AttachToRecord(record);
         AddMaptext(record); // gaps W1: its maptext (MapRenderer.Maptext.cs)
-        // a build that drew something with an icon still loading (a door's panels without their overlays), or a model whose textures still
-        // decode (nothing drawn yet), is built again when they are in
-        if ((record.Instances.Count > 0 && _textures.Library.PendingMisses != misses) || (_models != null && _models.PendingTextures != pending))
+        // a build with an icon still loading (a door's panels without their overlays; nothing at all, when a thing a model drew changes to a look
+        // whose sheet is not in yet), or a model whose textures still decode, is built again when they are in
+        if (_textures.Library.PendingMisses != misses || (_models != null && _models.PendingTextures != pending))
             _awaitingIcons.Add(record);
     }
 
@@ -3188,8 +3193,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.SeenDir = s.Dir;
                 Reface(record);
             }
-            // A thing a model draws turned by its dir (a chair) is turned again.
-            else if (s.Dir != record.SeenDir && record.Instances.Any(i => i.Mesh >= 0))
+            // A thing a model draws turned by its dir (a chair) is turned again; one whose new look still loads, when that is built (a table flipped).
+            else if (s.Dir != record.SeenDir && !_awaitingIcons.Contains(record) && record.Instances.Any(i => i.Mesh >= 0))
             {
                 record.SeenDir = s.Dir;
                 BuildInstances(record);
