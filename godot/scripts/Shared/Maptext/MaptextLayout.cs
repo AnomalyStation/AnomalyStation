@@ -123,7 +123,8 @@ public static class MaptextLayout
         Line line = NewLine(paragraph, lines);
         MaptextStyle last = MaptextStyle.Default;
         bool lineHasWord = false;
-        float pendingSpace = 0f; // the width of a space seen since the last word, added when another word follows on the line
+        float pendingSpace = 0f; // the width of the spaces seen since the last word, added when another word follows on the line
+        int pendingSpaces = 0; // and their number
         MaptextStyle pendingStyle = last;
         foreach (MaptextRun run in paragraph.Runs)
         {
@@ -134,6 +135,7 @@ public static class MaptextLayout
                 line = NewLine(paragraph, lines);
                 lineHasWord = false;
                 pendingSpace = 0f;
+                pendingSpaces = 0;
                 continue;
             }
 
@@ -146,6 +148,7 @@ public static class MaptextLayout
                     if (lineHasWord)
                     {
                         pendingSpace += metrics.Width(run.Style, " ");
+                        pendingSpaces++;
                         pendingStyle = run.Style;
                     }
 
@@ -162,8 +165,9 @@ public static class MaptextLayout
                     // OpenDream's word wrap (MapTextRenderer.WordWrap): a word longer than the whole box is split where the line
                     // overflows, the rest going on to the next lines (a word that fits a line moves to the next line whole, below).
                     if (lineHasWord && pendingSpace > 0f)
-                        Append(line, " ", pendingSpace, metrics, pendingStyle);
+                        Append(line, new string(' ', pendingSpaces), pendingSpace, metrics, pendingStyle);
                     pendingSpace = 0f;
+                    pendingSpaces = 0;
                     int k = 0;
                     while (k < word.Length)
                     {
@@ -200,12 +204,14 @@ public static class MaptextLayout
                     line = NewLine(paragraph, lines);
                     lineHasWord = false;
                     pendingSpace = 0f;
+                    pendingSpaces = 0;
                 }
 
                 if (lineHasWord && pendingSpace > 0f)
                 {
-                    Append(line, " ", pendingSpace, metrics, pendingStyle);
+                    Append(line, new string(' ', pendingSpaces), pendingSpace, metrics, pendingStyle);
                     pendingSpace = 0f;
+                    pendingSpaces = 0;
                 }
 
                 Append(line, word, w, metrics, run.Style);

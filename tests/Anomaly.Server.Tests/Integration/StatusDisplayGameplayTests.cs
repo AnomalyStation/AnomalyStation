@@ -31,6 +31,15 @@ public class StatusDisplayGameplayTests(ITestOutputHelper output)
         public string ResolveResource(TableRef reference) => replica.ResolveResource(reference);
     }
 
+    /// <summary>tg's own table of the display's font (get_metrics leaves out a text's outer bearings: measured between two marks).</summary>
+    private sealed class TgMetrics(RealHeadlessWorld w) : IMaptextMetrics
+    {
+        public float Width(in MaptextStyle style, string text)
+            => In(w, () => Dm.num(GLOB.status_font.get_metrics("]" + text + "]")) - Dm.num(GLOB.status_font.get_metrics("]]")));
+        public float LineHeight(in MaptextStyle style) => 13f;
+        public float Ascent(in MaptextStyle style) => 11f;
+    }
+
     private static T In<T>(RealHeadlessWorld w, Func<T> f)
     {
         using (w.World.Enter())
@@ -113,6 +122,14 @@ public class StatusDisplayGameplayTests(ITestOutputHelper output)
         output.WriteLine($"maptext_x {early} then {later}");
         Assert.InRange(later - early, -6.5, -6.0); // tg's 0.04 s a pixel: about 6.25 pixels a quarter second
         Assert.False(AnimationPlayback.TryMaptextX(e.Animation, top.Source, scroll.StartTick + Second, Second, top.MaptextX, out _));
+
+        // the loop shows no jump: where it starts over, the first copy is off the screen's left edge (the mask's 3) and the second stands where the
+        // first starts again (tg's four spaces between the copies, all of them laid out)
+        MaptextLayoutResult laid = MaptextLayout.Place(MaptextMarkup.Parse(bottom.Text), new TgMetrics(w), bottom.Width, bottom.Height);
+        string line = Assert.Single(laid.Items).Text;
+        float turn = scroll.Steps[0].Vars.MaptextX;
+        Assert.InRange(turn + new TgMetrics(w).Width(default, Long), -100f, 3f);
+        Assert.Equal(bottom.MaptextX, turn + new TgMetrics(w).Width(default, line[..line.IndexOf(Long, 1, StringComparison.Ordinal)]));
 
         // where the client draws them: the short line in its box, the long one inside the screen's mask
         Assert.True(WorldMaptextPlacement.TryRegion(top, null, out WorldTextRegion topRegion));
