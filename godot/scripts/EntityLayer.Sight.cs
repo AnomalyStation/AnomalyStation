@@ -18,17 +18,24 @@ public partial class EntityLayer
             return true;
         float x, y;
         int z;
+        SightPoint feet;
         if (_entries.TryGetValue(id, out Entry e) && e.HasPose)
         {
             if (SeeMobs && e.Entity.IsMob())
                 return true;
             (x, y, z) = (e.Pose.X, e.Pose.Y, e.Pose.Z);
+            feet = SightPoint.OfWorld(e.LastPosition.X, e.LastPosition.Y, e.LastPosition.Z); // (up the stairs' flight, DV370)
         }
         else if (_replica != null && _replica.TryGet(id, out ReplicaEntity prop))
+        {
             (x, y, z) = (prop.State.X, prop.State.Y, prop.State.Z);
+            feet = new SightPoint(x, y, z);
+        }
         else
+        {
             return false;
-        return (InSight == null || InSight(x, y, z)) && Overhead.SeesBody(id, x, y, z, now);
+        }
+        return (InSight == null || InSight(x, y, z)) && Overhead.SeesBody(id, feet, now);
     }
 
     // Whether the viewer sees both the pointer's tile, where tg's arrow is, and the point the arrow stands on (world space).
@@ -37,7 +44,8 @@ public partial class EntityLayer
         if (Overhead == null)
             return true;
         EntityState at = arrow.Entity.State;
-        var pointer = new SightPoint(at.X, at.Y, at.Z + TileSpace.EyeHeight / TileSpace.LevelHeight);
+        float up = RampOn != null && RampOn(at.X, at.Y, at.Z, out float ramp) ? ramp : 0f; // a pointer on the stairs stands up their flight (DV370)
+        var pointer = new SightPoint(at.X, at.Y, at.Z + up / TileSpace.LevelHeight);
         return Overhead.SeesArrow(arrow.Entity.Id, pointer, SightPoint.OfWorld(aim.X, aim.Y, aim.Z), now);
     }
 

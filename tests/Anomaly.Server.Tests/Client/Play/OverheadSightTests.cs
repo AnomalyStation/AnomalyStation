@@ -45,8 +45,8 @@ public class OverheadSightTests
         return sight;
     }
 
-    private static bool Sees(ISightCells cells, (double X, double Y, double Level) eye, double x, double y, int z)
-        => From(cells, eye.X, eye.Y, eye.Level).SeesBody(1, x, y, z, 0);
+    private static bool Sees(ISightCells cells, (double X, double Y, double Level) eye, double x, double y, double feet)
+        => From(cells, eye.X, eye.Y, eye.Level).SeesBody(1, new SightPoint(x, y, feet), 0);
 
     [Fact]
     public void ASpeakerBehindAWallOrAShutDoorIsNotSeenAndOneInAnOpenDoorwaysViewIs()
@@ -88,6 +88,66 @@ public class OverheadSightTests
         Assert.False(Sees(decks, (5, 5, 1 + Eye), 16, 5, 2));
     }
 
+    // Two decks with stairs on the tile (8, 5) of the lower one: the upper floor is open over that tile alone.
+    private static Rooms Stairs()
+    {
+        var decks = new Rooms { Levels = 2 };
+        decks.Opaque.Clear();
+        decks.OpenFloors.Add((8, 5, 2));
+        return decks;
+    }
+
+    [Fact]
+    public void ASpeakerUpTheStairsIsSeenFromBothDecks()
+    {
+        Rooms decks = Stairs();
+        for (int away = 1; away <= 12; away++)
+        {
+            foreach (double feet in new[] { 1.4, 1.5, 1.7, 1.95 }) // the head is over the upper floor
+            {
+                Assert.True(Sees(decks, (8 - away, 5, 2 + Eye), 8, 5, feet), $"{feet} from {away} tiles on the upper deck");
+                Assert.True(Sees(decks, (8 + away, 5 + away, 2 + Eye), 8, 5, feet), $"{feet} from {away} tiles aslant on the upper deck");
+            }
+            foreach (double feet in new[] { 1.0, 1.4, 1.5, 1.7 }) // the legs at least are under it
+                Assert.True(Sees(decks, (8 - away, 5, 1 + Eye), 8, 5, feet), $"{feet} from {away} tiles on the lower deck");
+        }
+        Assert.False(Sees(decks, (3, 5, 2 + Eye), 8, 5, 1)); // at the foot of the flight, under the floor
+        decks.Opaque.Add((6, 5, 2));
+        Assert.False(Sees(decks, (3, 5, 2 + Eye), 8, 5, 1.5)); // a wall on the upper deck hides the head
+    }
+
+    [Fact]
+    public void AViewerOnTheStairsSeesTheSpeakersOfBothDecks()
+    {
+        Rooms decks = Stairs();
+        decks.Opaque.Add((11, 5, 1));
+        var floorEye = new SightPoint(8, 5, 1 + Eye);
+        foreach (double up in new[] { 0.4, 0.5, 0.7, 0.95 })
+        {
+            var eye = new SightPoint(8, 5, 1 + up + Eye);
+            var sight = new OverheadSight(decks);
+            sight.LookFrom(eye, eye, 40, floorEye);
+            for (int away = 1; away <= 12; away++)
+            {
+                Assert.True(sight.SeesBody(away, new SightPoint(8 + away, 5, 2), 0), $"up {up}: {away} tiles away on the upper deck");
+                Assert.True(sight.SeesBody(100 + away, new SightPoint(8 - away, 5, 1), 0), $"up {up}: {away} tiles away on the lower deck");
+            }
+            Assert.False(sight.SeesBody(200, new SightPoint(14, 5, 1), 0), $"up {up}: behind the lower deck's wall");
+        }
+        // either eye alone misses a deck
+        Assert.False(Sees(decks, (8, 5, 1 + Eye), 14, 5, 2));
+        Assert.False(Sees(decks, (8, 5, 1.5 + Eye), 3, 5, 1));
+    }
+
+    [Fact]
+    public void AnArrowWhosePointerIsUpTheStairsIsSeenFromTheUpperDeck()
+    {
+        Rooms decks = Stairs();
+        var aim = new SightPoint(12, 5, 2.4);
+        Assert.True(From(decks, 3, 5, 2 + Eye).SeesArrow(1, new SightPoint(8, 5, 1.5), aim, 0));
+        Assert.False(From(decks, 3, 5, 2 + Eye).SeesArrow(1, new SightPoint(8, 5, 1), aim, 0)); // the pointer is at the foot of the flight
+    }
+
     [Fact]
     public void ACameraOverTheRoomsSeesIntoThemOverTheWallsOnceTheCeilingsAreNotDrawn()
     {
@@ -103,20 +163,20 @@ public class OverheadSightTests
     {
         var rooms = new Rooms();
         OverheadSight sight = From(rooms, 5, 5, 1 + Eye);
-        Assert.True(sight.SeesBody(1, 11, 5, 1, 0));
+        Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0));
         rooms.DoorShut(true);
-        Assert.True(sight.SeesBody(1, 11, 5, 1, 0.05));
-        Assert.False(sight.SeesBody(1, 11, 5, 1, 0.11)); // the line still hangs there, and goes
+        Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.05));
+        Assert.False(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.11)); // the line still hangs there, and goes
         rooms.DoorShut(false);
-        Assert.True(sight.SeesBody(1, 11, 5, 1, 0.22)); // and comes back for the rest of its life
+        Assert.True(sight.SeesBody(1, new SightPoint(11, 5, 1), 0.22)); // and comes back for the rest of its life
 
         long before = sight.Lines;
         for (int frame = 0; frame < 200; frame++)
-            Assert.False(sight.SeesBody(2, 11, 9, 1, 1 + frame / 200.0));
+            Assert.False(sight.SeesBody(2, new SightPoint(11, 9, 1), 1 + frame / 200.0));
         Assert.InRange(sight.Lines - before, 10, 44);
         for (int id = 3; id < 2000; id++) // the ones not asked for again are let go
-            sight.SeesBody(id, 3, 9, 1, 10 + id);
-        Assert.False(sight.SeesBody(2, 11, 9, 1, 5000));
+            sight.SeesBody(id, new SightPoint(3, 9, 1), 10 + id);
+        Assert.False(sight.SeesBody(2, new SightPoint(11, 9, 1), 5000));
     }
 
     [Fact]
@@ -124,12 +184,12 @@ public class OverheadSightTests
     {
         var rooms = new Rooms();
         OverheadSight sight = From(rooms, 5, 5, 1 + Eye, reach: 20);
-        Assert.True(sight.SeesBody(1, 20, 5, 1, 0));
-        Assert.False(sight.SeesBody(2, 30, 5, 1, 0));
+        Assert.True(sight.SeesBody(1, new SightPoint(20, 5, 1), 0));
+        Assert.False(sight.SeesBody(2, new SightPoint(30, 5, 1), 0));
         sight = From(rooms, 5, 5, 1 + Eye);
         sight.Covered = (x, _, _) => x > 15;
-        Assert.True(sight.SeesBody(1, 12, 5, 1, 0));
-        Assert.False(sight.SeesBody(2, 20, 5, 1, 0));
+        Assert.True(sight.SeesBody(1, new SightPoint(12, 5, 1), 0));
+        Assert.False(sight.SeesBody(2, new SightPoint(20, 5, 1), 0));
     }
 
     [Fact]
@@ -169,7 +229,7 @@ public class OverheadSightTests
         for (int x = 7; x <= 9; x++)
             for (int y = 4; y <= 7; y++)
                 decks.OpenFloors.Add((x, y, 2));
-        var pointer = new SightPoint(5, 5, 2 + Eye);
+        var pointer = new SightPoint(5, 5, 2);
         var floor = new SightPoint(9.4, 5, 1);
         Assert.True(From(decks, 5, 6, 2 + Eye).SeesArrow(1, pointer, floor, 0));
         Assert.True(From(decks, 9, 9, 1 + Eye).SeesArrow(1, pointer, floor, 0));
@@ -255,7 +315,7 @@ public class OverheadSightTests
         Assert.Equal((12, 7, 3), SightPoint.OfWorld(TileSpace.WorldX(12), TileSpace.WorldY(3), TileSpace.WorldZ(7)).Cell); // on the floor itself
     }
 
-    private static SightPoint Standing(double x, double y) => new(x, y, 1 + Eye);
+    private static SightPoint Standing(double x, double y) => new(x, y, 1);
 
     private static bool Arrow(ISightCells cells, (double X, double Y) eye, SightPoint pointer, SightPoint aim)
         => From(cells, eye.X, eye.Y, 1 + Eye).SeesArrow(1, pointer, aim, 0);

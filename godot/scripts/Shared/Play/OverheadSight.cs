@@ -14,12 +14,18 @@ public sealed class OverheadSight
     // Where a body is looked for: its middle and head, in levels over its floor, and as far to its sides as it is wide, in tiles.
     private const double Middle = 0.5, Head = 0.85, Side = 0.3;
 
+    // A body up the stairs may show no more than its legs under the deck above, so it is looked for low down too.
+    private const double Low = 0.1, Lifted = 0.05;
+
+    private static double EyeOver => TileSpace.EyeHeight / TileSpace.LevelHeight;
+
     private const int KeptAtMost = 128;
 
     private readonly ISightCells _cells;
     private readonly Dictionary<long, (bool Seen, double At)> _known = new();
     private readonly List<long> _old = new();
     private SightPoint _eye, _camera;
+    private SightPoint? _floorEye;
     private double _reach = double.PositiveInfinity;
 
     public OverheadSight(ISightCells cells) => _cells = cells ?? throw new ArgumentNullException(nameof(cells));
@@ -32,48 +38,55 @@ public sealed class OverheadSight
 
     /// <summary>
     /// Where the viewer looks from this frame: the camera, or the own mob's eye while the third person shows only what the mob sees. The view
-    /// ends <paramref name="reach"/> tiles from the camera (the distance fog, the draw distance).
+    /// ends <paramref name="reach"/> tiles from the camera (the distance fog, the draw distance). A mob on the stairs is between two decks and the
+    /// third person shows it both: <paramref name="floorEye"/> is its eye without the stairs' height, and what either eye sees is seen.
     /// </summary>
-    public void LookFrom(in SightPoint eye, in SightPoint camera, double reach) => (_eye, _camera, _reach) = (eye, camera, reach);
+    public void LookFrom(in SightPoint eye, in SightPoint camera, double reach, SightPoint? floorEye = null)
+        => (_eye, _camera, _reach, _floorEye) = (eye, camera, reach, floorEye);
 
-    /// <summary>Whether the body <paramref name="id"/> at (<paramref name="x"/>, <paramref name="y"/>) on level <paramref name="z"/> is in sight.</summary>
-    public bool SeesBody(long id, double x, double y, int z, double now)
+    /// <summary>Whether the body <paramref name="id"/> is in sight, its feet at <paramref name="feet"/> as it is drawn (up the stairs' flight, not at its level's floor).</summary>
+    public bool SeesBody(long id, in SightPoint feet, double now)
     {
         if (!Kept(id, now, out bool seen))
-            Keep(id, seen = Body(x, y, z), now);
+            Keep(id, seen = Body(feet), now);
         return seen;
     }
 
     /// <summary>
-    /// Whether both ends of the arrow <paramref name="id"/> are in sight: the tile of <paramref name="pointer"/> (a place at a pointer's eye) and the
+    /// Whether both ends of the arrow <paramref name="id"/> are in sight: the pointer's place <paramref name="pointer"/> (its feet, as drawn) and the
     /// side of the point <paramref name="aim"/> that the pointer sees.
     /// </summary>
     public bool SeesArrow(long id, in SightPoint pointer, in SightPoint aim, double now)
     {
         if (!Kept(id, now, out bool seen))
-            Keep(id, seen = Spot(SightLine.InFrontOf(_cells, aim, pointer)) && Body(pointer.X, pointer.Y, pointer.Cell.Z), now);
+            Keep(id, seen = Spot(SightLine.InFrontOf(_cells, aim, Over(pointer, EyeOver))) && Body(pointer), now);
         return seen;
     }
 
-    private bool Body(double x, double y, int z)
+    private bool Body(SightPoint feet)
     {
-        if (Spot(new SightPoint(x, y, z + Middle)) || Spot(new SightPoint(x, y, z + Head)))
+        SightPoint middle = Over(feet, Middle);
+        if (Spot(middle) || Spot(Over(feet, Head)))
             return true;
-        double wayX = x - _eye.X, wayY = y - _eye.Y, way = Math.Sqrt(wayX * wayX + wayY * wayY);
+        if (feet.Level - Math.Floor(feet.Level + Lifted) > Lifted && Spot(Over(feet, Low)))
+            return true;
+        double wayX = feet.X - _eye.X, wayY = feet.Y - _eye.Y, way = Math.Sqrt(wayX * wayX + wayY * wayY);
         if (way < 1e-6)
             return false;
         double acrossX = -wayY / way * Side, acrossY = wayX / way * Side;
-        (int, int, int) own = new SightPoint(x, y, z + Middle).Cell;
+        (int, int, int) own = middle.Cell;
         return Beside(acrossX, acrossY) || Beside(-acrossX, -acrossY);
 
         // (a side that reaches into the wall beside the body is not looked for: it would be seen from the other side of that wall)
         bool Beside(double dx, double dy)
         {
-            var side = new SightPoint(x + dx, y + dy, z + Middle);
+            var side = new SightPoint(feet.X + dx, feet.Y + dy, middle.Level);
             (int cx, int cy, int cz) = side.Cell;
             return ((cx, cy, cz) == own || !_cells.IsOpaque(cx, cy, cz)) && Spot(side);
         }
     }
+
+    private static SightPoint Over(in SightPoint feet, double levels) => feet with { Level = feet.Level + levels };
 
     private bool Spot(in SightPoint at)
     {
@@ -86,7 +99,12 @@ public sealed class OverheadSight
                 return false;
         }
         Lines++;
-        return SightLine.Clear(_cells, _eye, at);
+        if (SightLine.Clear(_cells, _eye, at))
+            return true;
+        if (_floorEye is not { } floorEye)
+            return false;
+        Lines++;
+        return SightLine.Clear(_cells, floorEye, at);
     }
 
     private bool Kept(long id, double now, out bool seen)

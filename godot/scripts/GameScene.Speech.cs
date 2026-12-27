@@ -72,7 +72,16 @@ public partial class GameScene
         Vector3 at = _rig.Camera.GlobalPosition;
         SightPoint camera = SightPoint.OfWorld(at.X, at.Y, at.Z);
         float reach = Render.Quality.Environment is { FogEnabled: true } fog ? Math.Min(_rig.Camera.Far, fog.FogDepthEnd) : _rig.Camera.Far;
-        _overhead.LookFrom(_fovOn ? new SightPoint(pose.X, pose.Y, pose.Z + TileSpace.EyeHeight / TileSpace.LevelHeight) : camera, camera, reach / TileSpace.TileSize);
+        SightPoint eye = camera;
+        SightPoint? floorEye = null;
+        if (_fovOn)
+        {
+            eye = new SightPoint(pose.X, pose.Y, pose.Z + TileSpace.EyeHeight / TileSpace.LevelHeight);
+            // (the stairs alone lift it out of its level: on a table or on a carrier's shoulders a room's ceiling is over it)
+            if (_map.TryRampOn(pose.X, pose.Y, pose.Z, out float ramp))
+                (floorEye, eye) = (eye, eye with { Level = eye.Level + ramp / TileSpace.LevelHeight });
+        }
+        _overhead.LookFrom(eye, camera, reach / TileSpace.TileSize, floorEye);
         _entities.Overhead = _overhead;
     }
 
