@@ -67,16 +67,16 @@ internal sealed class GridView : ICollisionView
 
     public bool IsBlob(int x, int y, int z) => z == 1 && _blob.Contains((x, y));
 
-    private readonly HashSet<(int X, int Y)> _ladders = new();
+    private readonly Dictionary<(int X, int Y), byte> _ladders = new();
 
-    /// <summary>DV397: a ladder on a tile (its rails block, LadderBody).</summary>
-    public GridView Ladder(int x, int y)
+    /// <summary>DV397: a ladder on a tile (its rails block, LadderBody), looking south or <paramref name="dir"/>.</summary>
+    public GridView Ladder(int x, int y, byte dir = 2)
     {
-        _ladders.Add((x, y));
+        _ladders[(x, y)] = dir;
         return this;
     }
 
-    public bool LadderAt(int x, int y, int z) => z == 1 && _ladders.Contains((x, y));
+    public byte LadderDir(int x, int y, int z) => z == 1 ? _ladders.GetValueOrDefault((x, y)) : (byte)0;
 
     private readonly HashSet<(int X, int Y)> _doors = new();
 

@@ -894,7 +894,7 @@ public partial class GameScene
         ReplicaWorld replica = _feed.Replica;
         if (replica == null)
             return false;
-        bool onLadder = replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && replica.LadderAt(me.State.X, me.State.Y, me.State.Z);
+        bool onLadder = replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && replica.LadderDir(me.State.X, me.State.Y, me.State.Z) != 0;
         bool cameraEye = replica.TryGet(replica.EyeEntity, out ReplicaEntity eye) && ObserverVision.IsCameraEye(eye.TypePath);
         return ClimbKey.ChangesLevel(_session.Prediction.Params.NoClip, _session.Prediction.Weightless, onLadder, cameraEye);
     }

@@ -47,8 +47,9 @@ void vertex() {
 		float face = NORMAL.z > 0.5 ? COLOR.r : NORMAL.x > 0.5 ? COLOR.g : NORMAL.z < -0.5 ? COLOR.b : COLOR.a;
 		if (face > 0.5) { v_layer = floor(face + 0.5) - 1.0; }
 	}
-	if (kind > 2.5 && kind < 3.5 && floor(UV2.y + 0.5) < 0.5) {
-		// The top of a diagonal corner wall: its picture already is the one turned for its junction, so the mesh's turn (the instance's basis) must not turn it again:
+	if (kind > 2.5 && kind < 3.5 && floor(UV2.y + 0.5) < 0.5 || want > 3.5 && want < 5.5) {
+		// The top of a diagonal corner wall: its picture already is the one turned for its junction, so the mesh's turn (the instance's basis) must not turn it again
+		// (nor the floor's and the ceiling's picture where the opening is turned for a ladder's dir, DV397):
 		// the uv follows the vertex's place in the unturned tile (north up).
 		vec3 turned = (MODEL_MATRIX * vec4(VERTEX, 0.0)).xyz;
 		UV = vec2(turned.x * 0.5 + 0.5, turned.z * 0.5 + 0.5);

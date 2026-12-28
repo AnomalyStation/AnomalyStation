@@ -30,6 +30,10 @@ void vertex() {
 	if (want > 1.5 && floor(UV2.y + 0.5) > 0.5 && INSTANCE_CUSTOM.z > 0.5) {
 		v_layer = floor(INSTANCE_CUSTOM.z + 0.5) - 1.0;
 	}
+	if (want > 3.5 && want < 5.5) {
+		vec3 turned = (MODEL_MATRIX * vec4(VERTEX, 0.0)).xyz; // the opening is turned for a ladder's dir, the picture is not (as in turf_kit)
+		UV = vec2(turned.x * 0.5 + 0.5, turned.z * 0.5 + 0.5);
+	}
 	v_part = kind;
 	v_condition = INSTANCE_CUSTOM.w;
 	bool hidden_tile = part == want && ai_hidden(MODEL_MATRIX[3].xyz, CAMERA_VISIBLE_LAYERS, INV_VIEW_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);

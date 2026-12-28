@@ -206,7 +206,7 @@ public static class ShotGeometry
         // DEVIATION(DV525): a ladder's hole is a floor tg only draws see-through (ladders.dm make_base_transparent); the 3D client cuts the hatch's
         // opening out of it (DV397), and a shot through that opening goes on, down or up
         // DEVIATION(DV595): a shot that passes glass (a laser's PASSGLASS) goes on through a glass floor between the levels
-        if (!InHatch(p, down ? here : next) && !(PassesGlass(p) && (down ? here : next) is turf_open_floor_glass)
+        if (!InHatch(p, here, down ? here : next) && !(PassesGlass(p) && (down ? here : next) is turf_open_floor_glass)
             && (Dm.num(here.zPassOut(dir)) == 0 || Dm.num(next.zPassIn(dir)) == 0))
             return false;
         p.free_hitscan_forceMove = TRUE;
@@ -406,18 +406,24 @@ public static class ShotGeometry
 
     /// <summary>
     /// DV525: a ladder hatch's opening in its tile, in shares of half the tile from its centre, west to east and south to north (the client's
-    /// <c>WorldGeometry.HatchWest</c> and on: 1.2 x 0.9 m at the tile's north side).
+    /// <c>WorldGeometry.HatchWest</c> and on: 1.2 x 0.9 m at the tile's north side, for a ladder that looks south).
     /// </summary>
     public const float HatchWest = -0.6f, HatchEast = 0.6f, HatchSouth = 0.05f, HatchNorth = 0.95f;
 
-    /// <summary>DV525: the shot's point now is over the opening of a ladder's hole cut out of <paramref name="floor"/>.</summary>
-    public static bool InHatch(obj_projectile p, turf floor)
+    /// <summary>
+    /// DV525: the shot's point now is over, or under, the opening of a ladder's hole cut out of <paramref name="floor"/>. The opening is where the ladder of the shot's own
+    /// cell <paramref name="here"/> stands, in its floor and in its ceiling (the client's <c>PlanIndex.HatchOf</c>); with none there, where the one over it does.
+    /// </summary>
+    public static bool InHatch(obj_projectile p, turf here, turf floor)
     {
         if (!Dm.each<obj_effect_abstract_ladder_hole>(floor).Any())
             return false;
         (double x, double y) = PointOf(p);
         double half = PixelsPerTile / 2;
         double e = (x - Dm.num(floor.x) * PixelsPerTile) / half, n = (y - Dm.num(floor.y) * PixelsPerTile) / half;
+        obj_structure_ladder ladder = Dm.locate<obj_structure_ladder>(here) ?? Dm.locate<obj_structure_ladder>(floor);
+        if (ladder != null)
+            (e, n) = Anomaly.Core.Motion.LadderBody.Unturned(LocomotionSeam.SideOf(ladder), e, n);
         return e >= HatchWest && e <= HatchEast && n >= HatchSouth && n <= HatchNorth;
     }
 

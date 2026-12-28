@@ -167,12 +167,58 @@ public class StairsAndLaddersTests
         {
             var lone = Dm.@new<obj_structure_ladder>(locate(4, 4, 1));
             Assert.Equal(Anomaly.Core.Motion.LadderBody.LyingState, lone.icon_state);
-            Assert.False(LocomotionSeam.LadderAt(world, 4, 4, 1));
+            Assert.Equal(0, LocomotionSeam.LadderDir(world, 4, 4, 1));
             var bottom = Dm.@new<obj_structure_ladder>(locate(2, 2, 1));
             Dm.@new<obj_structure_ladder>(locate(2, 2, 2));
-            Assert.True(LocomotionSeam.LadderAt(world, 2, 2, 1));
-            Assert.True(LocomotionSeam.LadderAt(world, 2, 2, 2));
+            Assert.Equal(2, LocomotionSeam.LadderDir(world, 2, 2, 1));
+            Assert.Equal(2, LocomotionSeam.LadderDir(world, 2, 2, 2));
+            Waiting.NoSleep(bottom.setDir(EAST));
+            Assert.Equal(4, LocomotionSeam.LadderDir(world, 2, 2, 1));
+            Assert.Equal(2, LocomotionSeam.LadderDir(world, 2, 2, 2));
+            Waiting.NoSleep(bottom.setDir(NORTHEAST)); // one of the four sides, never a corner
+            Assert.Equal(1, LocomotionSeam.LadderDir(world, 2, 2, 1));
             Assert.Empty(log.Runtimes);
         }
+    }
+
+    // DV397: the rails of a ladder built from rods go on the side the builder looks at, so it is climbed from the opposite side; one linked to it
+    // follows its own builder and turns no other
+    [Theory]
+    [InlineData(NORTH, SOUTH)]
+    [InlineData(SOUTH, NORTH)]
+    [InlineData(EAST, WEST)]
+    [InlineData(WEST, EAST)]
+    [InlineData(NORTHEAST, SOUTH)]
+    [InlineData(SOUTHWEST, NORTH)]
+    public void ABuiltLaddersRailsStandWhereItsBuilderLooks(float looks, float side)
+    {
+        World world = Boot(out TgTestWorld.Log log);
+        using (world.Enter())
+        {
+            mob_living_carbon_human bob = Dm.@new<mob_living_carbon_human>(locate(2, 2, 1));
+            world.Step(2);
+            obj_structure_ladder lower = Build(bob, looks);
+            Assert.Equal(side, lower.dir);
+            Waiting.NoSleep(bob.forceMove(locate(2, 2, 2)));
+            obj_structure_ladder upper = Build(bob, looks == EAST ? NORTH : EAST);
+            float other = looks == EAST ? SOUTH : WEST;
+            Assert.Same(lower, upper.down);
+            Assert.Equal((side, other), (lower.dir, upper.dir));
+            Assert.Equal(((byte)side, (byte)other), (LocomotionSeam.LadderDir(world, 2, 2, 1), LocomotionSeam.LadderDir(world, 2, 2, 2)));
+            Assert.Empty(log.Runtimes);
+        }
+    }
+
+    // builds a ladder from rods on the tile the builder stands on, as the recipe does, without its 15 seconds
+    private static obj_structure_ladder Build(mob_living_carbon_human builder, float looks)
+    {
+        Waiting.NoSleep(builder.setDir(looks));
+        var rods = Dm.@new<obj_item_stack_rods>(builder.loc, 30, FALSE);
+        datum_stack_recipe recipe = Dm.each(rods.recipes).OfType<datum_stack_recipe>().Single(r => r.title == "ladder");
+        recipe.time = 0;
+        Waiting.NoSleep(rods.make_item(builder, recipe, 1));
+        obj_structure_ladder built = Dm.locate<obj_structure_ladder_crafted>(builder.loc);
+        Assert.NotNull(built);
+        return built;
     }
 }

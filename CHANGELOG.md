@@ -7,6 +7,13 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Mappers can turn a ladder so that it is climbed from any side of its tile; ladders in existing maps stay as they are.
+
+### Changed
+
+- A ladder you build from rods stands on the side you are looking at, so you stand in front of it.
 ### Fixed
 
 - Machines on a running conveyor belt pass their output on along it: boulders reach the refinery, and a recycler no longer eats its own sheets.

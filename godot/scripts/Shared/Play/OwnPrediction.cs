@@ -37,7 +37,7 @@ public sealed class OwnExcludingView : ICollisionView
 
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
-    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+    public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 
@@ -88,7 +88,7 @@ internal sealed class OpenCellView : ICollisionView
 
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
-    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+    public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 

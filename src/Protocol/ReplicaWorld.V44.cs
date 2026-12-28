@@ -115,25 +115,25 @@ public sealed partial class ReplicaWorld
         return false;
     }
 
-    private readonly HashSet<(int X, int Y, int Z)> _ladders = new();
+    private readonly Dictionary<(int X, int Y, int Z), byte> _ladders = new();
     private long _laddersTick = long.MinValue;
     private int _laddersCount = -1;
 
     /// <summary>
-    /// DV397: whether a ladder (tg's /obj/structure/ladder) stands on the tile: its rails block capsules (<c>Anomaly.Core.Motion.LadderBody</c>), as the server's
-    /// <c>LocomotionSeam.LadderAt</c>. The ladders' tiles are gathered once per applied tick (the predictor asks every step).
+    /// DV397: the dir of a ladder (tg's /obj/structure/ladder) standing on the tile, 0 for none: its rails block capsules (<c>Anomaly.Core.Motion.LadderBody</c>), as
+    /// the server's <c>LocomotionSeam.LadderDir</c>. The ladders' tiles are gathered once per applied tick (the predictor asks every step).
     /// </summary>
-    public bool LadderAt(int x, int y, int z)
+    public byte LadderDir(int x, int y, int z)
     {
         if (_laddersTick != _tick || _laddersCount != Count)
         {
             _ladders.Clear();
             foreach (ReplicaEntity e in Entities)
                 if (IsOrUnder(e.TypePath, "/obj/structure/ladder") && !(TryGetAppearance(e.State.Appearance, out AppearanceEntry look) && ResolveString(look.IconState) == LadderBody.LyingState))
-                    _ladders.Add((e.State.X, e.State.Y, e.State.Z));
+                    _ladders.TryAdd((e.State.X, e.State.Y, e.State.Z), e.State.Dir == 0 ? (byte)2 : e.State.Dir); // (of two on a tile the first, as the server)
             (_laddersTick, _laddersCount) = (_tick, Count);
         }
-        return _ladders.Contains((x, y, z));
+        return _ladders.GetValueOrDefault((x, y, z));
     }
 
     /// <summary>DV915: whether an airlock or a windoor stands on the tile, as the server's <c>LocomotionSeam.DoorAt</c> (asked only for a pressed tile).</summary>

@@ -22,6 +22,7 @@ public partial class obj_structure_ladder : obj_structure
         obj_structure_ladder up = Dm.arg<obj_structure_ladder>(__extra, 0);
         obj_structure_ladder down = Dm.arg<obj_structure_ladder>(__extra, 1);
         base.Initialize(mapload, __extra);
+        dir = Side(dir);
         Dm.append(ref GLOB.ladders, this);
         if (up != null)
             link_up(up);
@@ -57,6 +58,20 @@ public partial class obj_structure_ladder : obj_structure
         disconnect();
         return base.Destroy(force);
     }
+
+    // DEVIATION(DV397): tg gives what is built from rods its builder's dir (stack.dm), which its ladders do not show; here the rails go on the side the
+    // builder looks at, so its dir, the side it is climbed from, is the opposite one, whichever way the ladders it is linked to look
+    public override async DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
+    {
+        await base.on_craft_completion(components, current_recipe, crafter);
+        await setDir(crafter != null ? REVERSE_DIR(Side(crafter.dir)) : SOUTH);
+    }
+
+    // DEVIATION(DV397): a ladder stands at one of its tile's four sides
+    public override async DmTask setDir(object newdir = null) => await base.setDir(Side(Dm.num(newdir)));
+
+    // a diagonal dir's north or south part
+    private static float Side(float dir) => ISDIAGONALDIR(dir) != 0 ? NSCOMPONENT(dir) : dir;
 
     /// Trait source applied by ladder holes
     // tg: code/game/objects/structures/ladders.dm:48  #define SOURCE_LADDER(ladder) "ladder_[REF(ladder)]" (file-local, rules 11)

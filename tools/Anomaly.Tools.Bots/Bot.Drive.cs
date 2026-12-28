@@ -373,7 +373,7 @@ internal sealed class SelfExcludingView : ICollisionView
 
     public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
 
-    public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+    public byte LadderDir(int x, int y, int z) => _inner.LadderDir(x, y, z);
 
     public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 

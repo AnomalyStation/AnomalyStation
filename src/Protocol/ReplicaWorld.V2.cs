@@ -592,7 +592,7 @@ public sealed partial class ReplicaWorld
 
         public bool OnLift(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LiftAt(x, y, z); }
 
-        public bool LadderAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LadderAt(x, y, z); }
+        public byte LadderDir(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LadderDir(x, y, z); }
 
         public bool DoorAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.DoorAt(x, y, z); }
 

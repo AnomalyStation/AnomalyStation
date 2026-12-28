@@ -395,20 +395,23 @@ public static partial class LocomotionSeam
         return false;
     }
 
-    /// <summary>DV397: whether a ladder stands on the tile (x, y, z): its rails block capsules (<see cref="LadderBody"/>); one linked to nothing lies flat and blocks nothing. Outside the map: false.</summary>
-    public static bool LadderAt(World world, int x, int y, int z)
+    /// <summary>DV397: the dir of a ladder standing on the tile (x, y, z), 0 for none: its rails block capsules (<see cref="LadderBody"/>); one linked to nothing lies flat and blocks nothing. Outside the map: 0.</summary>
+    public static byte LadderDir(World world, int x, int y, int z)
     {
         ArgumentNullException.ThrowIfNull(world);
         turf cell = MapView.TurfAt(world, x, y, z);
         if (cell == null)
-            return false;
+            return 0;
         foreach (atom thing in cell.dm_held)
         {
             if (thing is obj_structure_ladder ladder && ladder.icon_state != LadderBody.LyingState)
-                return true;
+                return SideOf(ladder);
         }
-        return false;
+        return 0;
     }
+
+    /// <summary>DV397: a ladder's dir as the wire says it: a side of its tile, south when it has none.</summary>
+    internal static byte SideOf(obj_structure_ladder ladder) => ladder.dir > 0 ? (byte)ladder.dir : (byte)Dm.SOUTH;
 
     /// <summary>
     /// DV360: whether tg's plastic flaps (plasticflaps.dm:203 <c>CanAllowThrough</c>) let <paramref name="mob"/> through while it stands:
