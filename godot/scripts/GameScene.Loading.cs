@@ -263,6 +263,7 @@ public partial class GameScene
         double now = App.NowSeconds;
         _cover.GetParent().QueueFree();
         _cover = null;
+        _warmUp.End(); // (the time limit does not wait for it)
         _entities.SpawnBudget = EntityLayer.SpawnBudgetMs;
         _map.WarmUpBudget = MapRenderer.WarmUpBudgetMs;
         // the script's clock and --screenshot-after count from here, as they counted from the scene's start when the map was built in _Ready

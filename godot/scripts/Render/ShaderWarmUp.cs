@@ -11,7 +11,8 @@ namespace Anomaly.Client.Render;
 /// compiled pipelines in the frame. Its docs' advice is followed: draw each once behind a cover. Every spatial shader of <c>res://shaders</c> is
 /// drawn on a small quad in front of the camera, the canvas ones on a small rectangle under the cover, the particle one on a particle system, and
 /// the real effect nodes are made once (the shots, the flash, fire, smoke, the blast, foam, the hit sparks); all of it stays <see cref="Frames"/>
-/// frames and goes. Godot keeps the compiled pipelines in its cache (<c>user://vulkan</c>) for the next start as well.
+/// frames and goes, with the loading screen at the latest (<see cref="End"/>). Godot keeps the compiled pipelines in its cache (<c>user://vulkan</c>) for
+/// the next start as well.
 /// </summary>
 public sealed class ShaderWarmUp
 {
@@ -20,10 +21,10 @@ public sealed class ShaderWarmUp
 
     private Node3D _root;
     private CanvasLayer _canvas;
-    private int _frames;
+    private readonly WarmUpFrames _life = new(Frames);
     private string _before;
 
-    public bool Done { get; private set; }
+    public bool Done => _life.Done;
 
     /// <summary>Godot's pipeline compilations so far, by kind (Performance's monitors).</summary>
     public static string Pipelines()
@@ -38,22 +39,27 @@ public sealed class ShaderWarmUp
     {
         if (Done)
             return;
-        if (_root == null)
-        {
-            _before = Pipelines();
-            Begin(scene, camera, coverLayer);
-            return;
-        }
-        if (++_frames < Frames)
-            return;
+        _life.Step(() => Begin(scene, camera, coverLayer), Free);
+        if (Done)
+            GD.Print($"[anomaly] shaders: warmed up; pipeline compilations before: {_before}; after: {Pipelines()}");
+    }
+
+    /// <summary>The loading screen goes: a warm-up still drawn goes with it, or it would stay in the view. One that never began does not begin any more.</summary>
+    public void End()
+    {
+        if (_life.End(Free))
+            GD.Print($"[anomaly] shaders: the warm-up ended early, with the loading screen; pipeline compilations before: {_before}; so far: {Pipelines()}");
+    }
+
+    private void Free()
+    {
         _root.QueueFree();
         _canvas.QueueFree();
-        Done = true;
-        GD.Print($"[anomaly] shaders: warmed up; pipeline compilations before: {_before}; after: {Pipelines()}");
     }
 
     private void Begin(Node scene, Camera3D camera, int coverLayer)
     {
+        _before = Pipelines();
         // in front of the eye, small, so every quad is in the view and none covers another's pixels for long
         _root = new Node3D { Name = "ShaderWarmUp", Position = new Vector3(0, 0, -1.2f) };
         camera.AddChild(_root);
