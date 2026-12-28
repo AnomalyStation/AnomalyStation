@@ -36,6 +36,9 @@ public interface ILightCells
     /// <summary>D325: whether the cell is open space over the level below with nothing between (a room two levels high): its air is that room's.</summary>
     bool OpensBelow(int x, int y, int z) => false;
 
+    /// <summary>Whether light passes the cell's head, the plane its ceiling lies in: no ceiling is there, or a glass one, and no wall that fills the tile.</summary>
+    bool LightPassesHead(int x, int y, int z) => IsOpenToSky(x, y, z);
+
     /// <summary>
     /// <see cref="SkyLight.Fill"/> for the levels <paramref name="low"/> up of a multi-z stack at once, <c>levels[i]</c> being level <c>low + i</c>
     /// (the top one the stack's top), in the tiles (<paramref name="x0"/>, <paramref name="y0"/>) to (<paramref name="x1"/>, <paramref name="y1"/>)

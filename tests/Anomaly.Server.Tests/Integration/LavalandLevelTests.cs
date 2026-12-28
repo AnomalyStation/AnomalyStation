@@ -139,6 +139,7 @@ public class LavalandLevelTests
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 78, TimeoutSteps = 40000 },
             MapJoinTests.MapConfig("metastation", MetaServer.Folder(), noInterest: true), strict: false);
+        obj_item_boulder boulder;
         using (w.World.Enter())
         {
             // Lavaland's tapped iron and glass vent stands on the mining epicenter
@@ -162,8 +163,23 @@ public class LavalandLevelTests
             Assert.NotEmpty(Dm.each<obj_item_boulder>(SSore_generation.available_boulders));
             brm.manual_teleport_cooldown = 0;
             Assert.Equal(1f, Waiting.NoSleep(brm.pre_collect_boulder()));
-            Assert.Single(Dm.each<obj_item_boulder>(brm.loc));
+            boulder = Assert.Single(Dm.each<obj_item_boulder>(brm.loc));
+
+            // the lever starts the belt under the BRM
+            Waiting.NoSleep(Dm.each<obj_machinery_conveyor_switch>(Dm.world).Single(s => Dm.eq(s.id, "mining")).on_user_activation());
         }
+        // it brings the boulder to the refinery, and what is left of it on into the smelter: each lets it in only along the way it faces
+        var way = new List<Type>();
+        for (int tick = 0; tick < 3000 && way.Count < 2; tick++)
+        {
+            w.Run(1);
+            using (w.World.Enter())
+            {
+                if (boulder.loc is obj_machinery_bouldertech machine && !way.Contains(machine.GetType()))
+                    way.Add(machine.GetType());
+            }
+        }
+        Assert.Equal(new[] { typeof(obj_machinery_bouldertech_refinery), typeof(obj_machinery_bouldertech_refinery_smelter) }, way);
         foreach (string file in new[] { "ore_vent.dm", "boss_vent.dm", "gulag_vent.dm", "vent_misc.dm", "boulder.dm", "_boulder_processing.dm", "refinery.dm", "brm.dm", "ore_generation.dm" })
             Assert.DoesNotContain(file, w.Err.ToString());
     }

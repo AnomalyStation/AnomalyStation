@@ -87,5 +87,5 @@ void fragment() {
 	}
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	EMISSION += ALBEDO * anomaly_sky_light(v_world, wn);
-	anomaly_sun_share = anomaly_sun_share_at(v_world, wn, length(VERTEX));
+	anomaly_sun_share = anomaly_sun_share_of((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, v_world, wn, length(VERTEX));
 }

@@ -119,6 +119,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>What <see cref="DoorFaceAt"/> says of a cell may have changed: a door came, went or turned (the light layer keeps its answers).</summary>
     public event Action<int, int, int> DoorFaceChanged;
 
+    /// <summary>Whether a ladder's hatch is cut out of the floor at a cell, and of the ceiling under it (<see cref="PlanIndex.Holes"/>).</summary>
+    public bool LadderHoleAt(int x, int y, int z) => _plan != null && _plan.Index.Holes.Contains((x, y, z));
+
+    /// <summary>A ladder's hatch was cut or closed: <see cref="LadderHoleAt"/> says something else of the cell.</summary>
+    public event Action<int, int, int> LadderHoleChanged;
+
     /// <summary>Static props (billboards and decals) and pieces in the batches now.</summary>
     public int PropCount => _records.Values.Count(r => r.Placed.Kind != PlacedKind.Piece);
 
@@ -570,6 +576,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _turfDirty.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z));
         if (z > 1)
             _turfDirty.Add((ChunkPlanner.ChunkIndex(x), ChunkPlanner.ChunkIndex(y), z - 1));
+        LadderHoleChanged?.Invoke(x, y, z);
     }
 
     // A ladder came, went or turned: the openings it has a say in (PlanIndex.HatchOf) are cut again.
@@ -1333,6 +1340,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 _retryUnfinished = true;
                 break;
             }
+            if (NewLookLoading(record))
+                continue; // another thing's sheet landed: this one stays drawn as it was until its own is in
             int misses = _textures.Library.PendingMisses, pending = _models?.PendingTextures ?? 0;
             _iconsCanWait = true;
             BuildInstances(record);
@@ -3687,8 +3696,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// M4a P7 (interaction.md 4.1): the pick shapes of the static things in cell (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>):
     /// a prop's picture as a standing quad at its scale on its support (the picture's alpha decides a hit), a wall decal as a thin slab on its face, a
     /// piece as its boxes (<see cref="PieceBoxes"/>; an open door's panels are only at its ends). Floor decals (pipes, wires) are not picked: the floor is.
+    /// A cobweb hung levels above its cell is in the cell it is drawn in, or with <paramref name="onOwnCell"/> in its own, at the same place in the world.
     /// </summary>
-    public void CollectStatic(int x, int y, int z, List<PickShape> into)
+    public void CollectStatic(int x, int y, int z, List<PickShape> into, bool onOwnCell = false)
     {
         if (_replica != null)
             _carpet?.CollectPick(x, y, z, into);
@@ -3714,7 +3724,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 into.Add(sheet);
             }
         }
-        foreach (StaticRecord record in PickRecords(x, y, z, here))
+        foreach (StaticRecord record in onOwnCell ? here ?? Enumerable.Empty<StaticRecord>() : PickRecords(x, y, z, here))
         {
             if (record.Model?.Id == "gateway")
                 continue; // already collected across its span
@@ -3830,7 +3840,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                             rect = rect.Times(p.Scale);
                             if (across != 0f)
                                 rect = rect with { Left = rect.Left + across, Right = rect.Right + across };
-                            PickShape standing = LiftedPick.StandingPicture(p, HungLevels(record), cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
+                            PickShape standing = LiftedPick.StandingPicture(p, onOwnCell ? 0 : HungLevels(record), cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
                                 (p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height) + look.Y, rect, raster);
                             standing.FacesEye = Billboard.FaceEyeEverywhere; // (prop_atlas.gdshaderinc: upright in the game, facing the eye in the editor)
                             into.Add(standing);

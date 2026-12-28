@@ -450,7 +450,7 @@ void fragment() {
 	// a pane draws no shadow (shadows_disabled), so the ceilings cannot keep the sun off it: only the open sky lets it in
 	anomaly_sun_share = anomaly_open_sky(v_world, wn);
 #else
-	anomaly_sun_share = anomaly_sun_share_at(v_world, wn, length(VERTEX));
+	anomaly_sun_share = anomaly_sun_share_of((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, v_world, wn, length(VERTEX));
 #endif
 	// a billboard, an item or a resting billboard (modes 0, 3, 5) is a picture turned to the eye
 #ifdef GLASS_PASS
