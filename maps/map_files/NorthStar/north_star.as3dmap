@@ -36650,7 +36650,7 @@ default /turf/open/space/openspace | /area/space
 125,134: /obj/structure/railing/corner/end{dir = 1} | /obj/effect/turf_decal/tile/brown/opposingcorners{dir = 1} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
 126,134: /obj/structure/cable | /obj/machinery/conveyor{dir = 5; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
 127,134: /obj/machinery/conveyor{dir = 4; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
-128,134: /obj/structure/cable | /obj/machinery/bouldertech/refinery/smelter | /obj/machinery/conveyor/inverted{dir = 10; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
+128,134: /obj/structure/cable | /obj/machinery/bouldertech/refinery/smelter{dir = 8} | /obj/machinery/conveyor/inverted{dir = 10; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
 97,133: /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/siding/thinplating_new{dir = 8} | /obj/effect/turf_decal/tile/brown{dir = 4} | /obj/machinery/rnd/production/techfab/department/cargo | /obj/machinery/light/small/directional/east | /turf/open/floor/iron/smooth | /area/station/cargo/office
 98,133: /turf/closed/wall | /area/station/cargo/office
 99,133: /obj/machinery/conveyor{id = "mailbelt"} | /turf/open/floor/iron/textured_large | /area/station/cargo/sorting
@@ -36681,7 +36681,7 @@ default /turf/open/space/openspace | /area/space
 124,133: /turf/closed/wall | /area/station/cargo/miningdock
 125,133: /obj/machinery/newscaster/directional/west | /obj/effect/turf_decal/tile/brown/opposingcorners{dir = 1} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
 126,133: /obj/structure/cable | /obj/machinery/conveyor{dir = 9; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
-127,133: /obj/effect/decal/cleanable/dirt | /obj/machinery/bouldertech/refinery | /obj/machinery/conveyor{dir = 8; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
+127,133: /obj/effect/decal/cleanable/dirt | /obj/machinery/bouldertech/refinery{dir = 4} | /obj/machinery/conveyor{dir = 8; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
 128,133: /obj/structure/cable | /obj/machinery/conveyor/inverted{dir = 6; id = "mining"} | /turf/open/floor/iron/checker | /area/station/cargo/miningdock
 97,132: /obj/machinery/autolathe | /obj/effect/turf_decal/siding/thinplating_new{dir = 8} | /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/tile/brown{dir = 4} | /turf/open/floor/iron/smooth | /area/station/cargo/office
 98,132: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/station/cargo/office

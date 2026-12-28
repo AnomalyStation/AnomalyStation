@@ -146,6 +146,33 @@ public class OutputSeamTests
     }
 
     [Fact]
+    public void ARunningBeltTakesTheItemAndAStoppedOneLeavesItToTheMachine()
+    {
+        var (r, bob) = Room(9714);
+        r.In(() =>
+        {
+            for (int x = 6; x <= 8; x++)
+                Dm.@new<obj_machinery_conveyor>(locate(x, 5, 1), EAST, "line");
+        });
+        var lever = r.In(() => Dm.@new<obj_machinery_conveyor_switch>(locate(4, 4, 1), "line"));
+        Place<obj_machinery_microwave>(r, 7, 5); // on the belt's middle, facing south
+        r.In(() => Waiting.NoSleep(lever.attack_hand(bob)));
+        var pen = PenAt(r, 7, 5);
+        r.Step(Second);
+        Assert.Same(r.In(() => locate(9, 5, 1)), r.In(() => pen.loc)); // off the belt's end, not in front of the microwave
+
+        // something solid ahead: the pen waits on the belt, and once the belt stops it comes out in front as anywhere else
+        Place<obj_machinery_microwave>(r, 8, 5);
+        var held = PenAt(r, 7, 5);
+        r.Step(Second);
+        Assert.Same(r.In(() => locate(7, 5, 1)), r.In(() => held.loc));
+        r.In(() => Waiting.NoSleep(lever.attack_hand(bob)));
+        r.Step(2);
+        Assert.Same(r.In(() => locate(7, 4, 1)), r.In(() => held.loc));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void AnItemTakenInHandAtOnceIsLeftAlone()
     {
         var (r, bob) = Room(9703);

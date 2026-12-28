@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Machines on a running conveyor belt pass their output on along it: boulders reach the refinery, and a recycler no longer eats its own sheets.
 - The shader test shapes of the loading screen no longer stay in the view when loading takes very long.
 - A table flipped for the first time no longer disappears for a moment while the pictures of other things load.
 - The map editor frames a raised cobweb where it hangs, not the floor under it.
