@@ -155,42 +155,6 @@ public partial class MapRenderer
         return false;
     }
 
-    /// <summary>
-    /// D239: the height a standing mob on the tile is drawn and his eye placed at: on a tile solid only through climb_walkable structures (a table, a
-    /// closed crate: MapGrid's climb-walkable bit) or solid at all (a rack, a canister he climbed: tg's elevation lifts him there too), the top of the
-    /// highest structure model on it, else a table's top; false: on the floor.
-    /// </summary>
-    // DEVIATION(DV154): tg's elevation element (a pixel shift of the climber's sprite) is the structure model's top in 3D
-    public bool TryStandOn(int x, int y, int z, out float height)
-    {
-        height = 0f;
-        if (_replica == null || !_replica.IsClimbWalkable(x, y, z) && !_replica.IsSolid(x, y, z))
-            return false;
-        bool found = false;
-        if (_byCell.TryGetValue((x, y, z), out List<StaticRecord> here))
-        {
-            foreach (StaticRecord record in here)
-            {
-                // a structure standing on the floor and lower than a wall (not a wall-mounted sign or lamp, not a full-height machine)
-                // (a wall fixture mapped on the tile, such as the vitals monitor beside an operating table, is no surface: ModelRule.Wall)
-                if (record.Model == null || record.Instances.Count == 0 || _models.TopOf(record.Model) <= 0f || record.Model.FitHeight == "wall" || record.Model.Rule == ModelRule.Wall
-                    || MathF.Abs(record.ModelOrigin.Y - TileCenter(x, y, z).Y) > 0.05f)
-                    continue;
-                // (on a bed or a morgue's tray he stands on what a body lies on, not on its end plate)
-                float top = record.Model.RestOnTop ? _models.LieTopOf(record.Model) : _models.TopOf(record.Model);
-                if (!found || top > height)
-                    height = top;
-                found = true;
-            }
-        }
-        if (!found && _plan != null && _plan.Index.Tables.Contains((x, y, z)))
-        {
-            height = TableTopAt(x, y, z);
-            found = true;
-        }
-        return found;
-    }
-
     /// <summary>The height things on a table rest at: a table model's own top (its catalog fit may make it higher than the world's table top), else the table top.</summary>
     private float TableTopAt(int x, int y, int z)
     {

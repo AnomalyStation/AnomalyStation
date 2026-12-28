@@ -222,7 +222,8 @@ Dm.resource("sound/items/bubblewrap.ogg"),
     // tg: code/modules/mob/living/basic/space_fauna/netherworld/migo.dm:72
     public override async DmTask<object> Move(atom newloc = null, object direct = null, float? glide_size_override = null, float? update_dir = null)
     {
-        if (!Dm.truthy(dodging) && !Dm.truthy(ckey) && prob(dodge_prob) && Dm.num(moving_diagonally) == 0 && isturf(loc) && isturf(newloc))
+        if (!Dm.truthy(dodging) && !Dm.truthy(ckey) && prob(dodge_prob) && Dm.num(moving_diagonally) == 0 && isturf(loc) && isturf(newloc)
+            && !LocomotionSeam.Swerve(this)) // DEVIATION(DV2006): a body swerves on its further way
             return await dodge(newloc, direct);
         return await base.Move(newloc, direct, glide_size_override, update_dir);
     }

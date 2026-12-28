@@ -45,11 +45,11 @@ public sealed partial class ReplicaEntity
         if (tick <= _motionTick || tick < _spawnTick)
             return;
         _motionTick = tick;
-        _state = _state with { HasPos = true, PosX = e.PosX, PosY = e.PosY, Yaw = e.Yaw };
+        _state = _state with { HasPos = true, PosX = e.PosX, PosY = e.PosY, Height = e.Height, Yaw = e.Yaw };
         if (_count > 0 && tick < _ring[_head].Tick)
         {
             // A Delta of a later tick already gave the newest sample: it takes the position (still older than that tick's, but newer than it held).
-            _ring[_head] = _ring[_head] with { PosX = e.PosX, PosY = e.PosY, Yaw = e.Yaw };
+            _ring[_head] = _ring[_head] with { PosX = e.PosX, PosY = e.PosY, Height = e.Height, Yaw = e.Yaw };
             return;
         }
         Push(tick);

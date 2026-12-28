@@ -120,7 +120,8 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
 
         if (!Dm.truthy(source.combat_mode))
         {
-            await step_away(victim, chassis);
+            if (!LocomotionSeam.PushAway(victim, chassis)) // DEVIATION(DV2013)
+                await step_away(victim, chassis);
             if (Dm.truthy(killer_clamp))
                 target.visible_message(span_danger(I18n.T(Tx.tosses_like_a_piece_of_paper, chassis, target)),
                     span_userdanger(I18n.T(Tx.tosses_you_like_a_piece_of_paper, chassis)));

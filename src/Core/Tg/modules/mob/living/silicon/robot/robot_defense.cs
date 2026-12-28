@@ -398,7 +398,8 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         else
         {
             await Stun(40);
-            await step(this, get_dir(user, this));
+            if (!LocomotionSeam.PushAway(this, user)) // DEVIATION(DV2013)
+                await step(this, get_dir(user, this));
             visible_message(span_danger(I18n.T(Tx.forces_back, user, this)),
                 span_userdanger(I18n.T(Tx.forces_you_back, user)), null, COMBAT_MESSAGE_RANGE);
             log_combat(user, this, "pushed");
@@ -433,6 +434,8 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         if (!Dm.truthy(dot))
             return dot;
         await spark_system.start();
+        if (LocomotionSeam.PushAway(this, user, 2)) // DEVIATION(DV2013)
+            return dot;
         await step_away(this, user, 15);
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, nameof(_step_away), this, get_turf(user), 15), 0.3f * SECONDS, file: "code/modules/mob/living/silicon/robot/robot_defense.dm", line: 292);
         return dot;

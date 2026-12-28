@@ -44,6 +44,8 @@ public partial class obj_item_singularityhammer : obj_item
             }
             if (Dm.truthy(movable.anchored) || isobserver(movable))
                 continue;
+            if (LocomotionSeam.PushToward(movable, pull, 3)) // DEVIATION(DV2013)
+                continue;
             for (int step = 0; step < 3; step++)
                 await step_towards(movable, pull);
         }

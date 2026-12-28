@@ -60,7 +60,7 @@ public partial class datum_bt_node_ai_behavior_agile_melee_movement : datum_bt_n
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED;
 
         mob pawn = controller.pawn as mob;
-        float distance = get_dist(pawn, target);
+        float distance = LocomotionSeam.TilesTo(pawn, target); // DEVIATION(DV2007)
 
         if (Dm.truthy(wait_after_attack) && isliving(pawn))
         {

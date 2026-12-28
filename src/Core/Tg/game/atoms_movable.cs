@@ -1871,6 +1871,10 @@ public partial class atom_movable : atom
         if (!isturf(loc) || Dm.truthy(await Process_Spacemove(Dm.num_or_null(angle2dir(Dm.num(inertia_angle))), continuous_move: TRUE)))
             return FALSE;
 
+        // DEVIATION(DV416): a thing floats off in one motion, not a tile at a time
+        if (LocomotionSeam.Float(this, Dm.num(inertia_angle), Dm.num(drift_force), Dm.num_or_null(controlled_cap)))
+            return TRUE;
+
         if (Dm.truthy(drift_handler?.newtonian_impulse(inertia_angle, start_delay, drift_force, Dm.num_or_null(controlled_cap), force_loop)))
             return TRUE;
 

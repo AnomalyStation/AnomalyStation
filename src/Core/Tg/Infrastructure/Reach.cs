@@ -2,6 +2,7 @@ using System.Numerics;
 using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Shapes;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
@@ -84,8 +85,12 @@ public static class Reach
         float nearest = float.PositiveInfinity;
         foreach (ShapePart part in Volume(world, target, null))
             nearest = Math.Min(nearest, Vector3.Distance(eye, part.Nearest(eye)));
-        return nearest;
+        return Math.Max(0f, nearest - Wider(world, body));
     }
+
+    // A creature wider than a person cannot come as near and reaches further by the difference, metres.
+    private static float Wider(World world, atom_movable body)
+        => Math.Max(0f, LocomotionSeam.WidthOf(world, body) - MotionMath.DefaultRadius) * TileSpace.TileSize;
 
     /// <summary>Whether a hand gets to a point of a level: <paramref name="point"/> in metres east, up from its floor and south.</summary>
     internal static bool Touches(mob_living who, turf on, Vector3 point, float tiles = 1f)
@@ -95,13 +100,14 @@ public static class Reach
             return false;
         Vector3 eye = EyeOf(world, body, out int z);
         point.Y += (on.z - z) * LevelHeight.Of(world).Metres;
-        return Vector3.Distance(eye, point) <= Metres(tiles) + Slack && Clear(world, body, on, z, eye, point, Metres(tiles) + Slack);
+        float reach = Metres(tiles) + Slack + Wider(world, body);
+        return Vector3.Distance(eye, point) <= reach && Clear(world, body, on, z, eye, point, reach);
     }
 
     /// <summary>The point of a tile nearest to a body, <paramref name="inside"/> tile pixels from its edge at least and <paramref name="up"/> pixels over its floor: metres.</summary>
     internal static Vector3 PointOn(turf cell, mob_living who, double inside, double up)
     {
-        (double x, double y, _, _) = Bodies.PlaceOf(World.Current, BodyOf(who) ?? who);
+        (double x, double y, _, _, _) = Bodies.PlaceOf(World.Current, BodyOf(who) ?? who);
         double half = ShotGeometry.PixelsPerTile / 2 - inside, east = cell.x * ShotGeometry.PixelsPerTile, north = cell.y * ShotGeometry.PixelsPerTile;
         return ShotGeometry.ToMetres(Math.Clamp(x, east - half, east + half), Math.Clamp(y, north - half, north + half), up);
     }
@@ -122,12 +128,9 @@ public static class Reach
 
     private static Vector3 EyeOf(World world, atom_movable body, out int z)
     {
-        (double x, double y, z, _) = Bodies.PlaceOf(world, body);
+        (double x, double y, z, _, _) = Bodies.PlaceOf(world, body); // (one in a locker stands in it, not on it)
         bool lying = body is mob_living living && DeadBasicLying.Lies(living);
-        // (one in a locker stands in it, not on it)
-        double up = body is not (mob or obj_vehicle) ? 0
-            : lying ? Bodies.Under(world, MapView.TurfAt(world, Bodies.TileOf(x), Bodies.TileOf(y), z), x, y, lying: true, out _) : Bodies.Under(world, body, x, y, z);
-        return ShotGeometry.ToMetres(x, y, up + (lying ? ShotGeometry.LyingEyePixels : ShotGeometry.StandingEyePixels));
+        return ShotGeometry.ToMetres(x, y, Bodies.UpOf(world, body) + (lying ? ShotGeometry.LyingEyePixels : ShotGeometry.StandingEyePixels));
     }
 
     /// <summary>Whether somebody who stands so many metres east and north of a tile's middle reaches a thing from there.</summary>
@@ -147,20 +150,20 @@ public static class Reach
         if (get_turf(target) is not turf on)
             return false;
         World world = World.Current;
-        float reach = Metres(tiles) + Slack, up = (on.z - z) * LevelHeight.Of(world).Metres;
+        float reach = Metres(tiles) + Slack + Wider(world, body), up = (on.z - z) * LevelHeight.Of(world).Metres;
         Vector3 local = eye - new Vector3(0f, up, 0f);
         // where it is, and where a player saw it who clicked on it
         mob clicker = body as mob;
         bool aimed = clicker?.dm_attack_target == target && clicker.dm_attack_tick == world.Tick;
         for (int seen = 0; seen < (aimed && target is mob or obj_vehicle ? 2 : 1); seen++)
         {
-            (double, double, int)? place = null;
+            (double, double, int, double)? place = null;
             if (seen == 1)
             {
                 if (ClientSeam.ReadRewind(clicker.dm_attack_modifiers) is not (> 0 and var ticks)
-                    || !ShotRewind.TryPointAt(world, target.dm_id, world.Tick - ticks, out double x, out double y, out int level) || level != (int)on.z)
+                    || !ShotRewind.TryPointAt(world, target.dm_id, world.Tick - ticks, out double x, out double y, out int level, out double feet) || level != (int)on.z)
                     return false;
-                place = (x, y, level);
+                place = (x, y, level, feet);
             }
             List<ShapePart> parts = Volume(world, target, place);
             (Vector3 nearest, float away) = (default, float.PositiveInfinity);
@@ -189,7 +192,7 @@ public static class Reach
             ? OnLine(parts, ShotGeometry.ToMetres(east, north, up) - new Vector3(0f, over, 0f), yaw, pitch) : null;
 
     /// <summary>Where a line of sight (degrees) from an eye in the frame of a thing's level first meets the thing; null when it passes it.</summary>
-    internal static Vector3? PointOf(World world, atom target, (double, double, int)? place, Vector3 eye, double yaw, double pitch)
+    internal static Vector3? PointOf(World world, atom target, (double, double, int, double)? place, Vector3 eye, double yaw, double pitch)
         => OnLine(Volume(world, Outermost(target), place), eye, yaw, pitch);
 
     private static Vector3? OnLine(List<ShapePart> parts, Vector3 from, double yaw, double pitch)
@@ -206,7 +209,7 @@ public static class Reach
     }
 
     /// <summary>What a thing fills, in its level's metres: its hit shape; a body's box; a flat picture's place (a sign on the wall, a tool or dirt on the floor).</summary>
-    internal static List<ShapePart> Volume(World world, atom target, (double X, double Y, int Z)? place)
+    internal static List<ShapePart> Volume(World world, atom target, (double X, double Y, int Z, double Up)? place)
     {
         var parts = new List<ShapePart>();
         if (target is turf cell)
@@ -217,24 +220,24 @@ public static class Reach
         var thing = (atom_movable)target;
         if (thing is mob or obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(thing))
         {
-            (double x, double y, int z, byte yaw) = Bodies.PlaceOf(world, thing);
+            (double x, double y, int z, byte yaw, double up) = Bodies.PlaceOf(world, thing);
             if (place is { } seen)
-                (x, y, z) = seen;
+                (x, y, z, up) = seen;
             if (thing is mob_living living && DeadBasicLying.Lies(living))
             {
-                parts.Add(Bodies.LyingBox(world, living, x, y, z, yaw));
+                parts.Add(Bodies.LyingBox(world, living, x, y, z, yaw, up));
                 return parts;
             }
             if (thing is not mob && AtomShapes.Hit(world, thing, parts) != DrawnAs.Picture && parts.Count > 0) // its model stands where the vehicle does, not in its tile's middle
             {
-                var beside = Matrix4x4.CreateTranslation((float)(x / 16 - thing.x * 2), 0f, (float)(thing.y * 2 - y / 16));
+                var beside = Matrix4x4.CreateTranslation((float)(x / 16 - thing.x * 2), (float)(up / 16), (float)(thing.y * 2 - y / 16));
                 for (int i = 0; i < parts.Count; i++)
                     parts[i] = parts[i] with { Place = parts[i].Place * beside };
                 return parts;
             }
             parts.Clear();
             BodyPicture picture = thing is mob_living_carbon_human ? null : Bodies.PictureOf(thing, 2);
-            Vector3 foot = ShotGeometry.ToMetres(x, y, Bodies.Under(world, thing, x, y, z));
+            Vector3 foot = ShotGeometry.ToMetres(x, y, up);
             parts.Add(picture == null ? Box(foot.X, foot.Z, 0.35f, foot.Y, foot.Y + 1.8f)
                 : Box(foot.X + picture.East, foot.Z - picture.North, Math.Max(picture.Width / 2, 0.1f), foot.Y + picture.Foot, foot.Y + picture.Foot + picture.Height));
             return parts;
@@ -248,12 +251,17 @@ public static class Reach
         }
         if (thing.loc is turf { density: not 0f } wall) // a poster in its wall
             return Volume(world, wall, null);
-        // A picture is at most drawn at its tile's edge: on the wall beside the tile, not in it.
-        double Near(double pixels) => Math.Clamp(pixels, -12, 12);
-        (double east, double north) = (thing.x * ShotGeometry.PixelsPerTile + Near(thing.pixel_x), thing.y * ShotGeometry.PixelsPerTile + Near(thing.pixel_y));
-        Vector3 spot = ShotGeometry.ToMetres(east, north, Bodies.Under(world, get_turf(thing), east, north, lying: false, out _));
+        Vector3 spot = SpotOf(world, thing);
         parts.Add(Box(spot.X, spot.Z, 0.25f, spot.Y, spot.Y + (thing is obj_item ? 0.25f : 1.8f)));
         return parts;
+    }
+
+    /// <summary>Where a loose picture stands, metres: at most at its tile's edge, on the wall beside the tile, not in it.</summary>
+    internal static Vector3 SpotOf(World world, atom_movable thing)
+    {
+        static double Near(double pixels) => Math.Clamp(pixels, -12, 12);
+        (double east, double north) = (thing.x * ShotGeometry.PixelsPerTile + Near(thing.pixel_x), thing.y * ShotGeometry.PixelsPerTile + Near(thing.pixel_y));
+        return ShotGeometry.ToMetres(east, north, Bodies.Under(world, get_turf(thing), east, north, lying: false, out _));
     }
 
     private static ShapePart Box(float east, float south, float half, float low, float high)

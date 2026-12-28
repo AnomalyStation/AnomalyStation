@@ -5,8 +5,8 @@ namespace Anomaly.Protocol;
 //   tick, sent after the tick's Delta on the Input channel (unreliable); several messages when they do not fit one. A Delta's change
 //   record carries Pos and Yaw only while the entity is not yet a capsule (its first record); a spawn record carries them as before.
 
-/// <summary>Version 42: one capsule mob's continuous position (1/256 tile, as <see cref="NetField.Pos"/>) and yaw at the message's tick.</summary>
-public readonly record struct MotionEntry(long Id, int PosX, int PosY, byte Yaw);
+/// <summary>Version 42: one capsule mob's continuous position (1/256 tile, as <see cref="NetField.Pos"/>) and yaw at the message's tick; version 128: the height of its feet.</summary>
+public readonly record struct MotionEntry(long Id, int PosX, int PosY, byte Yaw, short Height = 0);
 
 /// <summary>
 /// Version 42: server to client, Input channel (unreliable): the capsule mobs' positions at <see cref="Tick"/>. The client applies an

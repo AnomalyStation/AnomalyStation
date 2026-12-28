@@ -67,7 +67,7 @@ public class M2ScenarioTests
         Assert.Equal((after.X, after.Y), (aliceSeen.State.PosX, aliceSeen.State.PosY));
         Assert.Equal(0, alice.Counters.Corrections);
 
-        // Shove: Bob stands a tile east of Alice; her right click moves him a full tile east.
+        // Shove: Bob stands a tile east of Alice; her right click drives him a full tile east.
         (int ax, int ay) = Tile(w, aliceMob);
         using (w.World.Enter())
             Waiting.NoSleep(bobMob.forceMove(Builtins.locate(ax + 1, ay, 1)));

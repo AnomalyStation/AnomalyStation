@@ -1,6 +1,7 @@
 using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -102,15 +103,37 @@ public class CreaturesGameplayTests(ITestOutputHelper output)
         var startTom = In(w, () => (tom.x, tom.y));
         var startPete = In(w, () => (pete.x, pete.y));
         bool tomMoved = false, peteMoved = false;
-        // a cowardly mouse in a closed room idles a while between steps (mouse.dm:424): give both animals minutes
-        for (int i = 0; i < 300 && !(tomMoved && peteMoved); i++)
+        // DV2006: nobody of the station's creatures is moved a whole tile at once by its own mind (a body slid over by tg's step), and enough of them do walk
+        List<mob_living> walkers = In(w, () => Dm.each<mob_living>(world).Where(m => m.client == null).ToList());
+        var stepped = new Dictionary<string, int>();
+        var sliding = new HashSet<long>();
+        var moved = new HashSet<long>();
+        void Look(long tick)
         {
-            w.Run(Second);
+            foreach (mob_living mob in walkers)
+            {
+                if (QDELETED(mob) || !LocomotionSeam.TryGetState(w.World, mob.dm_id, out MotionState s, out _))
+                    continue;
+                if (s.VelX != 0 || s.VelY != 0)
+                    moved.Add(mob.dm_id);
+                if (!s.Slide.Active)
+                    sliding.Remove(mob.dm_id);
+                else if (sliding.Add(mob.dm_id) && mob.pulledby == null && !Dm.truthy(mob.buckled) && mob.throwing == null && !HAS_TRAIT(mob, TRAIT_PARROT_PERCHED)) // (a parrot hops onto its perch)
+                    stepped[mob.GetType().Name] = stepped.GetValueOrDefault(mob.GetType().Name) + 1;
+            }
+        }
+        // a cowardly mouse in a closed room idles a while between steps (mouse.dm:424): give both animals minutes
+        for (int i = 0; i < 300 && !(i >= 60 && tomMoved && peteMoved); i++)
+        {
+            w.Run(Second, Look);
             tomMoved |= In(w, () => (tom.x, tom.y)) != startTom;
             peteMoved |= In(w, () => (pete.x, pete.y)) != startPete;
         }
         Assert.True(tomMoved, "Tom wandered");
         Assert.True(peteMoved, "Pete wandered");
+        output.WriteLine($"{walkers.Count} creatures, {moved.Count} walked");
+        Assert.True(stepped.Count == 0, "moved a whole tile: " + string.Join(", ", stepped.Select(p => $"{p.Key} {p.Value}")));
+        Assert.True(moved.Count > 15, $"only {moved.Count} creatures walked");
 
         // the client sees Pete: walk the crewman next to him and read the replica
         var me = (mob_living_carbon_human)w.MobOf(p);

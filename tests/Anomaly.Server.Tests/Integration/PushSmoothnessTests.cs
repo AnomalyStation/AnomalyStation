@@ -72,7 +72,7 @@ public class PushSmoothnessTests
         Assert.True(In(w, () => Math.Abs(Dm.num(crate.x) - cx) + Math.Abs(Dm.num(crate.y) - cy)) >= length, "the crate was pushed along");
         float ahead = trace.Ahead(ux, uy).Min();
         _output.WriteLine($"ahead of the own body's centre at least {ahead:0.00} tiles");
-        Assert.True(ahead > PoseSource.PushContact - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
+        Assert.True(ahead > Contact(p, crate.dm_id, ux, uy) - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
         trace.AssertNoRestart("the pushed crate");
         trace.AssertBodyNeverSlows("pushing");
         trace.AssertSettled(p, crate.dm_id);
@@ -146,7 +146,7 @@ public class PushSmoothnessTests
         Assert.True(max < 1.5f * mean, $"the crate rushed at {max:0.00} of a mean {mean:0.00}");
         float ahead = back.Ahead(-1, 0).Skip(Fps / 2).Min();
         _output.WriteLine($"ahead of the own body's centre at least {ahead:0.00} tiles");
-        Assert.True(ahead > PoseSource.PushContact - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
+        Assert.True(ahead > Contact(p, crate.dm_id, -1, 0) - 0.02f, $"the crate was drawn {ahead:0.00} tiles ahead: inside the body");
         back.AssertNoRestart("the crate");
         back.AssertBodyNeverSlows("walking back into it");
         back.AssertSettled(p, crate.dm_id);
@@ -195,6 +195,15 @@ public class PushSmoothnessTests
             Assert.Equal(e.State.X, x, 2);
             Assert.Equal(e.State.Y, y, 2);
         }
+    }
+
+    // How near the body's centre a crate it pushes along (ux, uy) is drawn: its box touches the body.
+    private static float Contact(RealHeadlessWorld.Player p, long crate, int ux, int uy)
+    {
+        Assert.True(p.Session.Replica.TryGet(crate, out ReplicaEntity e));
+        float contact = p.Session.Poses.PushContact(e.State.X, e.State.Y, e.State.Z, ux, uy);
+        Assert.InRange(contact, 0.35f, 0.65f); // less than from a full tile
+        return contact;
     }
 
     // Steers the player to `to` from its own predicted position, as a player would, then stands for a second; the crate's pose is drawn every frame.

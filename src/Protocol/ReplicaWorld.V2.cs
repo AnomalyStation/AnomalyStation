@@ -139,8 +139,8 @@ public sealed partial class ReplicaWorld
         if (_map == null || x < 1 || y < 1 || z < 1 || x > _map.Width || y > _map.Height || z > _map.Levels)
             return true;
         int i = CellIndex(x, y, z);
-        if (Guessed(i) is bool guessed) // version 43: an airlock the client guessed open, a thing it guessed pushed
-            return guessed;
+        if (GuessAt(i) is { } guess) // version 43: an airlock the client guessed open, a thing it guessed pushed
+            return guess.Solid;
         return _solid != null && (_solid[i >> 3] & (1 << (i & 7))) != 0;
     }
 
@@ -548,7 +548,7 @@ public sealed partial class ReplicaWorld
     /// The collision view of this replica for the own capsule's predictor (D103, scope 2d): solidity from the map, and the
     /// other standing capsule mobs at their NEWEST received <see cref="NetField.Pos"/> (not the render-delayed position),
     /// lying ones left out (D51), the own entity excluded by the caller's id. One instance per replica, valid for its life.
-    /// Every capsule has the default radius (the server's capsules differ only by their parameters, which are not replicated for others).
+    /// Each is as wide as the server says (<see cref="NetField.Radius"/>).
     /// </summary>
     public ICollisionView CollisionView => _collisionView ??= new CollisionViewImpl(this);
 
@@ -578,17 +578,13 @@ public sealed partial class ReplicaWorld
 
         public bool IsOutsideMap(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsOutsideMap(x, y, z); }
 
-        public bool IsClimbWalkable(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsClimbWalkable(x, y, z); }
+        public int LevelHeight => _world.LevelHeight;
 
-        public bool IsFlaps(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsFlaps(x, y, z); }
-
-        public bool IsBlob(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsBlob(x, y, z); }
+        public WalkTile ShapeAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.ShapeAt(x, y, z); }
 
         public bool IsHandhold(int x, int y, int z) { (x, y) = At(x, y, z); return _world.IsSolid(x, y, z) || _world.IsLattice(x, y, z); }
 
         public TileEdges EdgesOf(int x, int y, int z) { (x, y) = At(x, y, z); return _world.FacesOf(x, y, z); }
-
-        public int LevelShift(int x, int y, int z, byte dir) { (x, y) = At(x, y, z); return _world.LevelShiftGuess(x, y, z, dir); }
 
         public bool OnLift(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LiftAt(x, y, z); }
 
@@ -606,6 +602,7 @@ public sealed partial class ReplicaWorld
             // DV1719: the stepping body's own ridden vehicle is no obstacle to it (the own prediction excludes itself afterwards: OwnExcludingView)
             long rider = exclude != 0 ? exclude : _world.OwnEntity;
             long ownRide = _world.TryGet(rider, out ReplicaEntity self) && _world.TryGet(self.State.Mount, out ReplicaEntity seat) && IsFreeRide(seat) ? seat.Id : 0;
+            bool passesMobs = self != null && self.HasPos && self.State.Radius == 0; // version 126: a mouse goes through the other bodies
             foreach (ReplicaEntity e in _world.Entities)
             {
                 // few things are capsules: the rest are passed before their whole state is copied (the own prediction asks at every step of every frame)
@@ -613,8 +610,8 @@ public sealed partial class ReplicaWorld
                     continue;
                 EntityState s = e.State;
                 // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both; DV1719: so does a ridden vehicle's rider
-                if (!s.HasPos || s.Id == exclude || s.Id == ownRide || s.Z != z || PostureBits.IsLying(s.Posture)
-                    || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && (mount.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true || IsFreeRide(mount)))
+                if (s.Radius == 0 || s.Id == exclude || s.Id == ownRide || s.Z != z || PostureBits.IsLying(s.Posture) || passesMobs && IsMob(e)
+                    || PostureBits.IsBuckled(s.Posture) && _world.TryGet(s.Mount, out ReplicaEntity mount) && (IsMob(mount) || IsFreeRide(mount)))
                     continue;
                 int px = s.PosX, py = s.PosY;
                 if (_frameTick != long.MinValue && _world.TramTrips.Count > 0)
@@ -626,12 +623,11 @@ public sealed partial class ReplicaWorld
                 }
                 if (Math.Abs(px - x) > range || Math.Abs(py - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(s.Id, px, py, e.TypePath?.StartsWith(MechPath, StringComparison.Ordinal) == true ? MotionMath.MechRadius
-                    : IsFreeRide(e) ? MotionMath.VehicleRadius : MotionMath.DefaultRadius));
+                into.Add(new CapsuleObstacle(s.Id, px, py, s.Radius / (float)MotionMath.SubunitsPerTile, s.Height));
             }
         }
 
-        private const string MechPath = "/obj/vehicle/sealed/mecha";
+        private static bool IsMob(ReplicaEntity e) => e.TypePath?.StartsWith("/mob", StringComparison.Ordinal) == true;
 
         // DV1719: a ridden vehicle with a free place (the server sends one for every ridden vehicle but the golf cart)
         private static bool IsFreeRide(ReplicaEntity e) => e.HasPos && e.TypePath?.StartsWith("/obj/vehicle/ridden", StringComparison.Ordinal) == true;

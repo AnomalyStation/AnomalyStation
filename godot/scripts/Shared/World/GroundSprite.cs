@@ -38,10 +38,10 @@ internal readonly record struct GroundSprite(float Depth, bool OnFloor = false, 
             && path is not ("/obj/item/paper/holy_writ" or "/obj/item/paper/fluff/ruins/tram_syndicate/blueprints"
                 or "/obj/item/paper/ruins/derelict_sulaco/birthday" or "/obj/item/paper/valentine");
 
-    // FlightSeam also sends a horizontal slide as an arc. Only slides have friction. A level throw in
+    // FlightSeam also sends a horizontal slide as an arc. Only slides change their speed evenly. A level throw in
     // zero gravity still counts as airborne, even after the latest snapshot has cleared the thrown flag.
     private static bool Airborne(in FlightArc arc)
-        => arc.IsMoving && (arc.Friction <= 0f || arc.VLift != 0f || arc.Gravity != 0f);
+        => arc.IsMoving && (arc.RampTicks <= 0f || arc.VLift != 0f || arc.Gravity != 0f);
 
     // The latest segment can be a rest point while PoseSource still draws the arc that preceded it.
     public GroundMotion Motion(ReplicaEntity entity, double renderTick)

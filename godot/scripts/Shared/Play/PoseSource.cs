@@ -1,3 +1,4 @@
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 using Anomaly.Client.Shared.Icons;
@@ -21,7 +22,7 @@ public sealed class PoseSource : IPoseSource
     private readonly Dictionary<long, Track> _tracks = new();
     private readonly PoseSample[] _buffer;
     private long _frame;
-    private double _renderTick;
+    private double _renderTick, _lastRenderTick;
     private double _dt;
     private double _clock; // the real time of the frames so far (seconds)
     private readonly Func<int, int, int, bool> _ladderAt;
@@ -55,7 +56,7 @@ public sealed class PoseSource : IPoseSource
     public void BeginFrame(double renderTick, double dtSeconds)
     {
         _frame++;
-        _renderTick = renderTick;
+        (_lastRenderTick, _renderTick) = (_renderTick, renderTick);
         _dt = dtSeconds;
         _clock += Math.Max(0, dtSeconds);
         bool drawn = _own != null && _own.Active && !_own.TileDriven;
@@ -117,8 +118,19 @@ public sealed class PoseSource : IPoseSource
     /// <summary>DV533: the time the drawing takes to stop following, eased (seconds); it starts following where it is drawn, at once.</summary>
     public const double FollowBlendSeconds = 0.5;
 
-    /// <summary>DV535: the nearest a pushed thing is drawn to the own body's centre along the push (tiles): the capsule's edge on the thing's side.</summary>
-    public const float PushContact = 0.5f + MotionMath.DefaultRadius;
+    /// <summary>
+    /// DV535: how near a thing pushed along (ux, uy) from the tile (x, y, z) is drawn to the own body's centre (tiles): the near side of its box and the body's radius;
+    /// 0 when no such thing is on that tile.
+    /// </summary>
+    public float PushContact(int x, int y, int z, int ux, int uy)
+    {
+        int near = 0;
+        WalkTile tile = _replica.ShapeAt(x, y, z);
+        foreach (WalkBox box in tile.Boxes)
+            if (!tile.IsPane(box.Thing))
+                near = Math.Max(near, ux > 0 ? -box.West : ux < 0 ? box.East : uy > 0 ? -box.South : box.North);
+        return near > 0 ? MotionMath.ToTiles(near) + MotionMath.DefaultRadius : 0f;
+    }
 
     /// <summary>DV535: how a pushed thing too slow to slide eases onto its tile (seconds: the time constant).</summary>
     public const double PushEaseSeconds = 0.1;
@@ -129,7 +141,7 @@ public sealed class PoseSource : IPoseSource
     private bool _ownDrawn;
     private float _ownX, _ownY;
 
-    /// <summary>D325: the stairs' rise under a point (DV370), so a climb up the flight is no level jump for <see cref="LevelRise"/>.</summary>
+    /// <summary>D325: the stairs' rise under a point (DV370), for what has no body of its own: going up the flight is no level jump for <see cref="LevelRise"/>.</summary>
     public RampHeight RampOn { get; set; }
 
     /// <summary>Frees what is kept for an entity that despawned.</summary>
@@ -191,6 +203,7 @@ public sealed class PoseSource : IPoseSource
             return track.Has;
         }
         // not drawn last frame (a model at rest in the map's batch is drawn by its pose only while it moves): what it followed then is stale
+        track.Shown = track.Has && track.Frame == _frame - 1;
         if (track.Frame != _frame - 1)
         {
             track.FollowBlend = 0;
@@ -200,11 +213,13 @@ public sealed class PoseSource : IPoseSource
         track.Has = Evaluate(entity, track, out track.Pose);
         if (track.Has)
             track.Pose = Carry(entity, track, track.Pose);
+        if (track.OnFeet && track.FollowBlend > 0)
+            track.Lift = FeetAt(track.Pose); // drawn behind its puller, not where its body is
         // DEVIATION(DV1719): the own ridden vehicle's place is its rider's capsule: it is drawn where the own prediction is, not at the server's place a
         // round trip behind
         if (track.Has && IsFreeRide(entity) && OwnRides(entity.Id))
         {
-            (float ox, float oy, _) = _own.RenderPosition();
+            (float ox, float oy, _) = _own.RenderPosition(out track.Lift);
             track.Pose = track.Pose with { X = ox, Y = oy };
         }
         // DEVIATION(DV573): a mob buckled to an object is drawn where that object is drawn (a dragged bed and its patient, a wheelchair and its
@@ -216,16 +231,17 @@ public sealed class PoseSource : IPoseSource
         {
             track.Pose = track.Pose with { X = carrier.X, Y = carrier.Y };
             track.MountId = mount.Id;
+            (track.Lift, track.OnFeet) = _tracks.TryGetValue(mount.Id, out Track under) ? (under.Lift, under.OnFeet) : default;
         }
         if (track.Has)
         {
             // DV371: no level change is a jump (an announced ride crosses the level over its ticks, a fall eases down)
             RenderPose p = track.Pose;
-            float ramp = RampOn != null && RampOn(p.X, p.Y, p.Z, out float h) ? h : 0f;
+            float ramp = !track.OnFeet && RampOn != null && RampOn(p.X, p.Y, p.Z, out float h) ? h : 0f;
             // DV397: a ladder's climber is drawn on the ladder
             (float px, float py) = track.Pull.Pull(p.X, p.Y, p.Z, entity.State.Ride, _renderTick, _replica.Tick, _dt, _ladderAt, _stepladderDir, entity.State.Dir, _replica.IsSolid);
-            // DV416: a free motion's height above its level's floor counts as the drawn height, so its fall to the level below is no jump to ease
-            track.Pose = p with { X = px, Y = py, Climb = (float)track.Pull.Share, Rise = track.Rise.Rise(p.X, p.Y, p.Z, ramp + track.Lift, entity.State.Ride, _renderTick, _replica.Tick, _clock) + track.Lift };
+            // DV416: a free motion's height above its level's floor counts as the drawn height, so its fall to the level below is no jump to ease; so does the height of a body's feet
+            track.Pose = p with { X = px, Y = py, Climb = (float)track.Pull.Share, Rise = track.Rise.Rise(p.X, p.Y, p.Z, ramp + track.Lift, entity.State.Ride, _renderTick, _replica.Tick, _clock) + track.Lift, OnFeet = track.OnFeet };
         }
         pose = track.Pose;
         return track.Has;
@@ -256,6 +272,10 @@ public sealed class PoseSource : IPoseSource
         return id != 0 && _replica.TryGet(id, out ReplicaEntity mount) && !mount.IsVisual && !PostureBits.IsBuckled(mount.State.Posture) ? mount : null;
     }
 
+    // How high a body stands at the place it is drawn at (metres): on the stairs, on a table, on the floor.
+    private float FeetAt(in RenderPose p)
+        => MotionMath.ToTiles(MotionStep.RestHeight(_replica.CollisionView, MotionMath.Quantize(p.X), MotionMath.Quantize(p.Y), p.Z, MotionParams.DefaultRun, PostureBits.IsLying(p.Posture))) * TileSpace.TileSize;
+
     // The mob that pulls a thing by the server's word (its mount while it is not buckled, version 116): tg's pulledby, or the puller of a mob
     // buckled to it. None for two mobs pulling each other (each walks on its own), nor for what the own body just pushed off.
     private ReplicaEntity PullerOf(ReplicaEntity thing)
@@ -278,14 +298,17 @@ public sealed class PoseSource : IPoseSource
         EntityState state = entity.State;
         // DEVIATION(DV416) stage 2: the own body thrown is drawn on the server's arc, the camera with it (its capsule takes no wish in the air)
         track.Lift = 0f;
-        FlightArc arc = entity.FlightAt(_renderTick);
-        if (!arc.IsNone && (arc.IsMoving || !entity.IsOwn))
+        track.OnFeet = false;
+        FlightArc arc = entity.FlightAt(_renderTick, out FlightArc next);
+        if (!arc.IsNone && (!entity.IsOwn || arc.IsMoving && !state.Flight.IsNone)) // (the own body is the prediction's again as soon as it has landed)
             return ArcPose(entity, track, arc, out pose);
         // D151: a ghost (tile-driven, no capsule) is drawn as any entity, by tg's glide from its replicated tiles.
         if (entity.IsOwn && _own != null && _own.Active && !_own.TileDriven)
         {
-            (float x, float y, int z) = _own.RenderPosition();
+            (float x, float y, int z) = _own.RenderPosition(out float height);
             MotionState predicted = _own.Predicted;
+            if (!_own.Params.NoClip) // (a ghost has no feet: it is drawn up the stairs it is over, as a thing)
+                (track.Lift, track.OnFeet) = (height, true);
             bool lying = predicted.Posture == Posture.Lying;
             int angle = PostureBits.IsLying(state.Posture) ? PostureBits.LyingAngle(state.Posture) : 90;
             byte posture = PostureBits.Encode(lying, lying ? angle : 0, PostureBits.IsLimp(state.Posture));
@@ -313,14 +336,16 @@ public sealed class PoseSource : IPoseSource
                     px -= carried * ux;
                     py -= carried * uy;
                 }
-                _buffer[age] = new PoseSample(s.Tick, px, py, s.Z, s.Yaw, s.Posture);
+                _buffer[age] = new PoseSample(s.Tick, px, py, s.Z, s.Yaw, s.Posture, s.Height);
             }
-            if (!SampleInterpolator.TryEvaluate(_buffer.AsSpan(0, count), _renderTick, _replica.Tick, _options, out SampledPose sampled))
+            if (!SampleInterpolator.TryEvaluate(_buffer.AsSpan(0, count), _renderTick, _replica.Tick, _options, out SampledPose sampled, _replica.LevelHeight))
             {
                 pose = default;
                 return false;
             }
             (float dx, float dy) = track.Smoother.Follow(sampled.X, sampled.Y, sampled.Z, _dt);
+            if (!PostureBits.IsIncorporeal(state.Posture))
+                (track.Lift, track.OnFeet) = (sampled.Height * TileSpace.TileSize, true);
             if (onTram)
             {
                 float steps = (float)tram.StepsAt(DrawTick());
@@ -342,14 +367,17 @@ public sealed class PoseSource : IPoseSource
             // (by the time since it was last drawn: a thing out of sight for a while is not evaluated every frame)
             double since = track.Drift == null ? 0 : _clock - track.DriftClock;
             track.DriftClock = _clock;
+            (float ownX, float ownY) = !next.IsNone || track.Drift == null && track.HadFlight ? OwnPoint(entity) : (0f, 0f);
             if (track.Drift == null && track.HadFlight)
             {
                 // DV416: from where its free motion left it to its tile
                 track.Drift = TileDrift.NewGlide(entity.TypePath);
-                track.Drift.Start(track.FlightEnd.X, track.FlightEnd.Y, track.FlightEnd.Z);
+                track.Drift.Start(track.FlightEnd.X - ownX, track.FlightEnd.Y - ownY, track.FlightEnd.Z);
             }
             track.HadFlight = false;
-            (float gx, float gy, int gz) = TileDrift.Step(track.Drift ??= TileDrift.NewGlide(entity.TypePath), state.X, state.Y, state.Z, since, state.GlideSize);
+            // (a free motion that is announced but starts only after the drawn time: it stays where that starts, not on the tile the server has it on by now)
+            (double toX, double toY, int toZ) = next.IsNone ? (state.X, state.Y, state.Z) : (next.X0 - ownX, next.Y0 - ownY, next.Z);
+            (float gx, float gy, int gz) = TileDrift.Step(track.Drift ??= TileDrift.NewGlide(entity.TypePath), toX, toY, toZ, since, state.GlideSize);
             pose = new RenderPose(gx, gy, gz, state.Dir, BillboardMath.YawOfDir(state.Dir), UnsampledPosture(entity)); // a mob with an AI turns by its dir
             return true;
         }
@@ -357,20 +385,55 @@ public sealed class PoseSource : IPoseSource
         return false;
     }
 
+    /// <summary>DV416: how long (seconds) a thing takes to come onto the path of a free motion that it was drawn beside when that took over.</summary>
+    public const double JoinSeconds = 0.4;
+
+    /// <summary>DV416: farther than this (tiles) from where it was drawn, a free motion starts in another place, not beside it.</summary>
+    public const float JoinReach = 3f;
+
     // DEVIATION(DV416): a thing in free motion (a throw's arc, a fall, a slide) or resting where one left it is drawn on the server's own
-    // segment at the render time; when it ends the tile glide starts from the point last drawn
+    // segment at the render time. Where it was drawn beside that until now (by the glide, which trails the server's tile, or on along the old
+    // segment, when the new one came late), it goes on from there and comes onto the segment's path. When it ends the tile glide starts from the point last drawn
     private bool ArcPose(ReplicaEntity entity, Track track, FlightArc arc, out RenderPose pose)
     {
         EntityState state = entity.State;
         (double fx, double fy, double fl) = arc.At(_renderTick);
+        if (!track.Shown)
+            track.Join = 0;
+        else if (!track.HadFlight || track.Arc != arc)
+        {
+            // the drawn point and the new segment's at one time: when it starts, or in the last frame, when it came later than that
+            double when = _lastRenderTick, up = 0;
+            (float ownX, float ownY) = track.HadFlight ? (0f, 0f) : OwnPoint(entity);
+            (double fromX, double fromY) = (track.Pose.X + ownX, track.Pose.Y + ownY);
+            if (track.HadFlight)
+            {
+                when = Math.Max(when, Math.Min(arc.StartTick, _renderTick));
+                (fromX, fromY, up) = track.Arc.At(when);
+                float still = Eased(track.Join);
+                (fromX, fromY) = (fromX + track.JoinX * still, fromY + track.JoinY * still);
+                up += track.JoinLift * still + (track.Arc.Z - arc.Z) * FlightArc.PixelsPerTile - arc.At(when).Lift;
+            }
+            (double toX, double toY, _) = arc.At(when);
+            (track.JoinX, track.JoinY, track.JoinLift) = ((float)(fromX - toX), (float)(fromY - toY), (float)up);
+            track.Join = Math.Abs(track.Pose.Z - arc.Z) <= 1 && Apart(track.JoinX, track.JoinY, 0, 0) <= JoinReach ? 1 : 0;
+            track.FollowBlend = 0;
+        }
+        track.Join = Math.Max(0, track.Join - _dt / JoinSeconds);
+        float beside = Eased(track.Join), x = (float)fx + track.JoinX * beside, y = (float)fy + track.JoinY * beside;
         track.Drift = null;
-        track.FlightEnd = ((float)fx, (float)fy, arc.Z);
+        track.Arc = arc;
+        track.FlightEnd = (x, y, arc.Z);
         track.HadFlight = true;
-        track.Lift = (float)(fl * TileSpace.LevelHeight / FlightArc.PixelsPerTile);
+        track.Lift = (float)((fl + track.JoinLift * beside) * TileSpace.LevelHeight / FlightArc.PixelsPerTile);
         byte yaw = entity.HasPos ? state.Yaw : BillboardMath.YawOfDir(state.Dir);
-        pose = new RenderPose((float)fx, (float)fy, arc.Z, state.Dir, yaw, state.Posture);
+        pose = new RenderPose(x, y, arc.Z, state.Dir, yaw, state.Posture);
         return true;
     }
+
+    // Where on its tile an item lies (tiles off its middle): its picture is drawn that far off a tile's pose, and a free motion starts from there.
+    private (float X, float Y) OwnPoint(ReplicaEntity entity)
+        => PropKinds.IsItem(entity.TypePath) && _replica.TryGetAppearance(entity.State.Appearance, out AppearanceEntry look) ? (look.PixelX / 32f, look.PixelY / 32f) : (0f, 0f);
 
     // DEVIATION(DV533): a pulled thing is drawn following its puller's drawn body along the way that body went, tg's one tile behind it: a
     // capsule walking at an angle makes tg step the pulled thing along a staircase at uneven times (into each tile the puller leaves), which its
@@ -530,7 +593,10 @@ public sealed class PoseSource : IPoseSource
         // a new push starts where it is drawn this frame, which already has this frame's move: it slides on from the next
         bool starts = float.IsNaN(track.PushAlong);
         if (starts)
-            track.PushAlong = glide;
+            (track.PushAlong, track.PushContact) = (glide, 0f);
+        // its box is on its tile, or on the one it comes from until the frame that pushes it is stepped
+        if (PushContact(s.X, s.Y, s.Z, ux, uy) is > 0f and var near || (near = PushContact(s.X - ux, s.Y - uy, s.Z, ux, uy)) > 0f)
+            track.PushContact = near;
         float before = track.PushAlong, left = (tile - before) * dir;
         float glideSpeed = (s.GlideSize > 0 ? s.GlideSize : 8f) / 32f * MotionMath.TicksPerSecond;
         if (!starts && left > 0.001f && _dt > 0)
@@ -548,9 +614,10 @@ public sealed class PoseSource : IPoseSource
         else if (!starts && left < -0.001f && _dt > 0)
             track.PushAlong += dir * MathF.Max(left, -PushCreep * (float)_dt); // drawn past its tile for a push that did not come: back to it
         // (only from behind it: a body ahead of it in its row does not push it, and it was drawn carried before that body)
-        if (_ownDrawn && (alongX ? MathF.Abs(pose.Y - _ownY) : MathF.Abs(pose.X - _ownX)) < PushContact && (tile - (alongX ? _ownX : _ownY)) * dir > 0)
+        float contact = track.PushContact > 0f ? track.PushContact : 0.5f + MotionMath.DefaultRadius;
+        if (_ownDrawn && (alongX ? MathF.Abs(pose.Y - _ownY) : MathF.Abs(pose.X - _ownX)) < contact && (tile - (alongX ? _ownX : _ownY)) * dir > 0)
         {
-            float off = (alongX ? _ownX : _ownY) + dir * PushContact;
+            float off = (alongX ? _ownX : _ownY) + dir * contact;
             track.PushAlong = dir > 0 ? MathF.Max(track.PushAlong, off) : MathF.Min(track.PushAlong, off);
         }
         if (_dt > 0)
@@ -591,8 +658,13 @@ public sealed class PoseSource : IPoseSource
         public double DriftClock;
         public readonly LevelRise Rise = new();
         public readonly LadderPull Pull = new();
-        public float Lift; // DV416: the free motion's height above its level's floor this frame, metres
+        public float Lift; // how high it is above its level's floor this frame, metres: in free motion (DV416), or a body's feet
+        public bool OnFeet; // a body: Lift is the height of its feet, on whatever it stands
+        public bool Shown; // it was drawn in the last frame
         public bool HadFlight; // DV416: it was in free motion when last drawn
+        public FlightArc Arc; // DV416: the segment it was drawn along then
+        public float JoinX, JoinY, JoinLift; // DV416: how far beside its segment it was drawn when that took over (tiles, tile pixels of height: stairs take it up at once)
+        public double Join; // DV416: how much of that is left (1: all)
         public (float X, float Y, int Z) FlightEnd; // DV416: where it was then
         public (int X, int Y, int Z) TrailTile; // DV535: its server tile when last drawn
         public List<(float X, float Y)> Way; // DV533: where its puller went, from where it is drawn to the puller
@@ -605,6 +677,7 @@ public sealed class PoseSource : IPoseSource
         public (int X, int Y) PushDir; // DV535: the own body's push of it, else (0, 0)
         public float PushAlong = float.NaN; // DV535: where it is drawn along the push
         public float PushSpeed; // DV535: its speed along the push, tiles a second
+        public float PushContact; // DV535: how near the body it is drawn, 0 until its box is known
         public long MountId; // DV573, DV890: what it is drawn riding this frame, 0 for none
     }
 }

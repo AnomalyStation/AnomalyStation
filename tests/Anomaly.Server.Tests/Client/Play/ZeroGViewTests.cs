@@ -13,7 +13,7 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// </summary>
 public class ZeroGViewTests
 {
-    private sealed class Room : ICollisionView
+    internal sealed class Room : ICollisionView
     {
         public bool IsSolid(int x, int y, int z) => x < 2 || y < 2 || x > 39 || y > 39 || z != 1;
         public TileEdges EdgesOf(int x, int y, int z) => TileEdges.None;
@@ -31,7 +31,7 @@ public class ZeroGViewTests
 
     private static MotionState SlidingTo(MotionState s, int x, int y, ushort ticks)
     {
-        MotionStep.Displace(ref s, x, y, 1, ticks, 2);
+        MotionStep.Displace(ref s, x, y, 1, ticks, new Room(), MotionParams.DefaultRun, 2);
         return s;
     }
 
@@ -160,7 +160,7 @@ public class ZeroGViewTests
         var p = new OwnPrediction(new Room());
         p.OnOwnState(State(MotionState.AtTile(10, 10, 1)));
         MotionState shoved = MotionState.AtTile(10, 10, 1);
-        MotionStep.Displace(ref shoved, 11, 10, 1, 4);
+        MotionStep.Displace(ref shoved, 11, 10, 1, 4, new Room(), MotionParams.DefaultRun);
         p.OnOwnState(State(shoved));
         var xs = new List<float>();
         for (int i = 0; i < 24; i++)

@@ -81,7 +81,7 @@ public partial class datum_bt_node_ai_behavior_acquire_target_update_interaction
     // tg: code/modules/mob/living/basic/bots/medbot/medbot_ai.dm:72
     public override void on_target_found(datum_ai_controller controller = null, atom target = null, datum_targeting_strategy strategy = null)
     {
-        if (QDELETED(controller.pawn) || Dm.num(get_dist(controller.pawn, target)) <= 1)
+        if (QDELETED(controller.pawn) || Reach.IsNear(controller.pawn, target)) // DEVIATION(DV2007)
             return;
         datum_action_cooldown_bot_announcement announcement = controller.blackboard[BB_ANNOUNCE_ABILITY] as datum_action_cooldown_bot_announcement;
         announcement?.announce(pick(controller.blackboard[BB_WAIT_SPEECH] as DmList));
@@ -101,7 +101,7 @@ public partial class datum_bt_node_ai_behavior_tend_to_patient : datum_bt_node_a
                 EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] tend_to_patient: patient gone (deleted=[], stat=[])", controller.pawn, QDELETED(patient) ? 1 : 0, patient?.stat));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         }
-        if (Dm.num(get_dist(controller.pawn, patient)) > 1)
+        if (!Reach.IsNear(controller.pawn, patient)) // DEVIATION(DV2007)
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED; //We technically failed, but we want to try again so succeed.
         mob_living_basic_bot_medbot bot_pawn = (mob_living_basic_bot_medbot)controller.pawn;
         if (Dm.truthy(check_if_healed(patient, bot_pawn.heal_threshold, bot_pawn.damage_type_healer, bot_pawn.bot_access_flags)))

@@ -94,6 +94,9 @@ public sealed class MotionPredictor
     /// <summary>About how long a smoothed error takes to disappear.</summary>
     public const float DecaySeconds = 0.1f;
 
+    /// <summary>The same for a shove, most of whose half a second is over when the client hears of it: the view catches up at about a run's speed instead of jumping most of two metres.</summary>
+    public const float ShoveDecaySeconds = 0.3f;
+
     /// <summary>Frames repeated in every input message (scope 2d: "each message repeating the last 4 frames").</summary>
     public const int Redundancy = 4;
 
@@ -113,6 +116,7 @@ public sealed class MotionPredictor
     private PredictionCounters _counters;
     private float _offsetX;
     private float _offsetY;
+    private float _offsetH;
     private float _decayRate; // tiles per second of the linear decay of the visible error
 
     // The walk/run toggles sent and not yet acknowledged: the seq of the frame each takes effect at (ToggleIntentAt).
@@ -151,6 +155,9 @@ public sealed class MotionPredictor
     /// <summary>The visible error still being smoothed away, in tiles: draw the capsule (and the camera) at <see cref="Predicted"/> plus this.</summary>
     public (float X, float Y) VisualOffset => (_offsetX, _offsetY);
 
+    /// <summary>The same for how high it is, in tiles.</summary>
+    public float VisualHeightOffset => _offsetH;
+
     /// <summary>
     /// A new frame for the next tick: gives it the next seq, steps the prediction with it under <paramref name="parameters"/>
     /// (the newest the server sent) and <paramref name="view"/>, rings the frame with the state after it, and returns the
@@ -176,8 +183,8 @@ public sealed class MotionPredictor
         bool drifted = events.Drifting;
         events.Drifting |= driftedBefore;
         ApplyPushes(ref _predicted, in before, in frame, events, firstEvent, in stepParams, view);
-        ApplyLevelShift(ref _predicted, events, firstEvent, in stepParams, view);
-        PredictedParams = HaltAtHandhold(in _predicted, in stepParams, OffClimbable(before, _predicted, DriftAfterInput(before, _predicted, frame, parameters, view), view), drifted, frame.Seq, view);
+        MotionStep.ChangeLevel(ref _predicted, events, firstEvent, in stepParams, view);
+        PredictedParams = HaltAtHandhold(in _predicted, in stepParams, DriftAfterInput(before, _predicted, frame, parameters, view), drifted && !before.Flow.Active, frame.Seq, view);
         if (_count == _frames.Length)
         {
             _head = (_head + 1) % _frames.Length;
@@ -236,7 +243,6 @@ public sealed class MotionPredictor
         _intentToggles.RemoveAll(seq => seq <= ackedSeq); // the server's parameters after the acknowledged frame have them
 
         MotionState old = _predicted;
-        bool climbed = parameters.OnClimbable && !PredictedParams.OnClimbable; // tg's climb (do_climb's forceMove) finished: not the player's step
         MotionState state = authoritative;
         MotionParams replayParams = parameters;
         for (int i = 0; i < _count; i++)
@@ -250,8 +256,8 @@ public sealed class MotionPredictor
             events.Clear();
             MotionStep.Step(ref state, in _frames[slot], in stepParams, view, events);
             ApplyPushes(ref state, in before, in _frames[slot], events, 0, in stepParams, view);
-            ApplyLevelShift(ref state, events, 0, in stepParams, view);
-            replayParams = HaltAtHandhold(in state, in stepParams, OffClimbable(before, state, DriftAfterInput(before, state, _frames[slot], replayParams, view), view), events.Drifting, _frames[slot].Seq, view);
+            MotionStep.ChangeLevel(ref state, events, 0, in stepParams, view);
+            replayParams = HaltAtHandhold(in state, in stepParams, DriftAfterInput(before, state, _frames[slot], replayParams, view), events.Drifting && !before.Flow.Active, _frames[slot].Seq, view);
             _after[slot] = state;
         }
         view.SteppingFrame = _nextSeq - 1;
@@ -259,17 +265,23 @@ public sealed class MotionPredictor
         PredictedParams = replayParams;
 
         _counters.Reconciliations++;
+        // tg's climb (do_climb's forceMove) finished: the server slides the body up onto a table, which is not the player's step
+        bool climbed = !old.Slide.Active && authoritative.Slide is { Active: true } climb
+            && MotionStep.RestHeight(view, climb.TargetX, climb.TargetY, authoritative.Z, in parameters) > authoritative.Height;
         // D325: an elevator's car moved its rider a level (tg's group_move on the lift's timer) or a ladder its climber: a carry, as a transit tube's
         bool lifted = old.Z != state.Z && (view.OnLift(state.TileX, state.TileY, state.Z) || view.OnLift(old.TileX, old.TileY, old.Z));
-        // DV422: a level up or down the same column (a flyer's or a ghost's level key, a fall through open space) is the server's move too; the
-        // predictor changes the level only on stairs, which its replay makes as the server does
+        // DV422: a level up or down the same column (a flyer's or a ghost's level key, a hole that opened) is the server's move too; the predictor changes the level only on
+        // stairs and over a hole it knows, which its replay does as the server
         bool column = old.Z != state.Z && Math.Abs(old.TileX - state.TileX) <= 1 && Math.Abs(old.TileY - state.TileY) <= 1;
-        bool carried = !parameters.CanMove || climbed || lifted || column; // only the server moves it: nothing the client could have predicted
+        bool shoved = authoritative.Lurch is { Active: true, Shoves: true }; // DV2013
+        bool carried = !parameters.CanMove || climbed || lifted || column || shoved; // only the server moves it: nothing the client could have predicted
         if (!SameBits(in old, in state) && !carried)
             _counters.Mismatches++;
         float ex = MotionMath.ToTiles(old.X - state.X);
         float ey = MotionMath.ToTiles(old.Y - state.Y);
-        float error = old.Z != state.Z ? float.PositiveInfinity : MathF.Sqrt(ex * ex + ey * ey);
+        // (how high in the world: a fall that one side made a tick before the other is a small error, a lift's or a ladder's level a whole one)
+        float eh = MotionMath.ToTiles(old.Height - state.Height + (old.Z - state.Z) * view.LevelHeight);
+        float error = old.Z != state.Z && !(MathF.Abs(eh) < SnapAboveTiles / 2) ? float.PositiveInfinity : MathF.Sqrt(ex * ex + ey * ey + eh * eh);
         if (error > _counters.MaxErrorTiles && !float.IsInfinity(error) && !carried)
             _counters.MaxErrorTiles = error;
         CorrectionKind kind;
@@ -277,15 +289,16 @@ public sealed class MotionPredictor
         {
             kind = CorrectionKind.None; // taken as is: under a centimetre nobody sees it
         }
-        // DV357: the wind or a pull that changes its strength moves the server's state by its change times the frames ahead: smoothed as a slide
-        else if (error <= (authoritative.Slide.Active || parameters.Wind.Active || parameters.PullSpeed > 0 ? SlideReachTiles : SnapAboveTiles))
+        // DV357: a client farther behind than a flow's period hears of a knot late: smoothed as a slide
+        else if (error <= (authoritative.Slide.Active || shoved || authoritative.Flow.Active ? SlideReachTiles : SnapAboveTiles))
         {
             kind = CorrectionKind.Smoothed;
             Count(carried);
             // Draw where the old prediction was drawn, then let the difference decay to the new state.
             _offsetX += ex;
             _offsetY += ey;
-            _decayRate = MathF.Sqrt(_offsetX * _offsetX + _offsetY * _offsetY) / DecaySeconds;
+            _offsetH += eh;
+            _decayRate = MathF.Sqrt(_offsetX * _offsetX + _offsetY * _offsetY + _offsetH * _offsetH) / (shoved ? ShoveDecaySeconds : DecaySeconds);
         }
         else
         {
@@ -293,9 +306,7 @@ public sealed class MotionPredictor
             Count(carried);
             if (!carried)
                 _counters.Snaps++;
-            _offsetX = 0f;
-            _offsetY = 0f;
-            _decayRate = 0f;
+            ClearOffset();
         }
         if (float.IsInfinity(error))
             error = column ? 0f : SnapAboveTiles + 1f; // another level: a snap (no error shown, so no shake, for the server's move up or down a column)
@@ -309,34 +320,6 @@ public sealed class MotionPredictor
     public PushGuess Pushes { get; set; }
 
     private readonly MotionEvents _replayEvents = new();
-
-    // D325, DV370: the first crossing of the step that tg's code turns into a level change (the stairs' climb, a fall through open space)
-    // moves the capsule as the server's bridge follows the mob (MotionStep.Displace keeps its place and speed); the server stops the
-    // step's later events there
-    public static void ApplyLevelShift(ref MotionState state, MotionEvents events, int first, in MotionParams parameters, ICollisionView view)
-    {
-        if (state.Driver != MotionDriver.Grounded)
-            return;
-        for (int i = first; i < events.Count; i++)
-        {
-            MotionEvent e = events[i];
-            if (e.Kind is not (MotionEventKind.Crossed or MotionEventKind.Pressing))
-                continue;
-            int shift = view.LevelShift(e.FromX, e.FromY, state.Z, e.Dir);
-            // a press against the face the stairs go up by climbs too: the server's bridge Moves the pressing mob, and the stairs' on_exit
-            // takes it up before the wall or railing ahead is asked (the owner's report: tg's stairs end against a wall or a railing); a fall
-            // needs the crossing
-            if (shift == 0 || e.Kind == MotionEventKind.Pressing && shift < 0)
-                continue;
-            if (parameters.NoClip && (shift < 0 || e.Kind != MotionEventKind.Crossed))
-                continue; // DV1441: a ghost or a noclip mob crosses off the top stair and climbs; it neither presses nor falls
-            if (e.Kind == MotionEventKind.Pressing)
-                MotionStep.Displace(ref state, e.ToX, e.ToY, state.Z + shift, 0); // the stairs' zMove onto the turf over the one ahead, as the capsule follows it
-            else
-                MotionStep.Displace(ref state, state.TileX, state.TileY, state.Z + shift, 0);
-            return;
-        }
-    }
 
     // DEVIATION(DV403): the server's tram steps in its world phase, before the capsules: one that steps in the frame's tick carries a capsule
     // standing on it by its tile, as the server's bridge does when tg's group_move moves the mob (MotionStep.Carry)
@@ -359,7 +342,7 @@ public sealed class MotionPredictor
             MotionEvent e = events[i];
             if (e.Kind != MotionEventKind.Pressing || !Pushes(in e, state.Z, frame.Seq, glide))
                 continue;
-            if (MotionStep.WalksOnAfterPush(in state, events, first))
+            if (MotionStep.WalksOnAfterPush(in state, events))
             {
                 view.SteppingFrame = frame.Seq + 1;
                 MotionStep.StepAgain(ref state, in before, in frame, in parameters, view, events);
@@ -502,13 +485,6 @@ public sealed class MotionPredictor
         return parameters.GravityMask != 0 && Math.Abs(dx) <= 3 && Math.Abs(dy) <= 3 && ((parameters.GravityMask >> ((dy + 3) * 7 + dx + 3)) & 1) != 0;
     }
 
-    // climb_walkable's on_climb_exit (climb_walkable.dm:44): a step off a table or crate onto a tile without one takes TRAIT_ON_CLIMBABLE away,
-    // so the frames after it are stopped by the table again, as the server's are, before the server's parameters say so.
-    private static MotionParams OffClimbable(in MotionState before, in MotionState after, in MotionParams parameters, ICollisionView view)
-        => parameters.OnClimbable && (after.TileX != before.TileX || after.TileY != before.TileY) && !view.IsClimbWalkable(after.TileX, after.TileY, after.Z)
-            ? parameters with { OnClimbable = false }
-            : parameters;
-
     // DV177: the server updates tg's inertia after accepted continuous input, even without a cell crossing.
     // Predict that direction for subsequent idle frames and replay it in sequence. The server still supplies
     // the drift's speed and whether thrust is possible; a first impulse in open space starts at the server's ImpulseSpeed
@@ -556,25 +532,26 @@ public sealed class MotionPredictor
 
     /// <summary>
     /// Lets <paramref name="seconds"/> of render time pass: the visible error decays toward zero, linearly, so that an
-    /// error disappears <see cref="DecaySeconds"/> after the correction that made it.
+    /// error disappears <see cref="DecaySeconds"/> (a shove's <see cref="ShoveDecaySeconds"/>) after the correction that made it.
     /// </summary>
     public void Decay(float seconds)
     {
-        if (!(seconds > 0f) || (_offsetX == 0f && _offsetY == 0f))
+        if (!(seconds > 0f) || (_offsetX == 0f && _offsetY == 0f && _offsetH == 0f))
             return;
-        float length = MathF.Sqrt(_offsetX * _offsetX + _offsetY * _offsetY);
+        float length = MathF.Sqrt(_offsetX * _offsetX + _offsetY * _offsetY + _offsetH * _offsetH);
         float left = length - _decayRate * seconds;
         if (left <= 0f || length == 0f)
         {
-            _offsetX = 0f;
-            _offsetY = 0f;
-            _decayRate = 0f;
+            ClearOffset();
             return;
         }
         float k = left / length;
         _offsetX *= k;
         _offsetY *= k;
+        _offsetH *= k;
     }
+
+    private void ClearOffset() => _offsetX = _offsetY = _offsetH = _decayRate = 0f;
 
     /// <summary>
     /// Shows the prediction from where something else drew the capsule (M4c slice 7: the own body leaving zero gravity, drawn until then by
@@ -584,13 +561,9 @@ public sealed class MotionPredictor
     public void Blend(float dx, float dy)
     {
         float length = MathF.Sqrt(dx * dx + dy * dy);
+        ClearOffset();
         if (!(length >= IgnoreBelowTiles) || length > SnapAboveTiles)
-        {
-            _offsetX = 0f;
-            _offsetY = 0f;
-            _decayRate = 0f;
             return;
-        }
         _offsetX = dx;
         _offsetY = dy;
         _decayRate = length / DecaySeconds;
@@ -604,14 +577,13 @@ public sealed class MotionPredictor
         _head = 0;
         _count = 0;
         _intentToggles.Clear();
-        _offsetX = 0f;
-        _offsetY = 0f;
-        _decayRate = 0f;
+        ClearOffset();
     }
 
+    // (not the flow: a knot the server has just set is news, and moves nothing yet)
     private static bool SameBits(in MotionState a, in MotionState b)
         => a.X == b.X && a.Y == b.Y && a.Z == b.Z && a.Yaw == b.Yaw && a.Posture == b.Posture && a.Driver == b.Driver
-           && a.Slide == b.Slide && a.Lurch == b.Lurch && a.PressTimer == b.PressTimer && a.VelX == b.VelX && a.VelY == b.VelY;
+           && a.Slide == b.Slide && a.Lurch == b.Lurch && a.PressTimer == b.PressTimer && a.VelX == b.VelX && a.VelY == b.VelY && a.Height == b.Height && a.VelH == b.VelH;
 }
 
 /// <summary>

@@ -278,14 +278,14 @@ public sealed class PlaySession : IDisposable
         // A displacement the player did not make (a shove) shows as an error of a good part of a tile. DV69: weightless, an error is a drift
         // tg started on the server (a push off into space, a spray), not a blow: no shake. Nor is it one for a body that cannot move (carried
         // on the bed it is buckled to), or when such errors keep coming (the wind, being pulled): only the first of them shakes. Nor is climbing
-        // onto a table or a crate (the server's parameters say it stands on it now; the owner's play test of 2026-10-27).
+        // onto a table or a crate.
         if (r.ErrorTiles < 0.15f)
             return;
         long tick = _replica.Own.Tick;
         bool steady = tick - _lastPushTick <= SteadyPushTicks;
         _lastPushTick = tick;
         // DV357: nor while the wind or a gravity pull carries it (a change of its strength is felt as the glide's change, not a blow)
-        if (!steady && !Prediction.Weightless && Prediction.Params.CanMove && !Prediction.Params.OnClimbable && !Prediction.Params.Wind.Active && Prediction.Params.PullSpeed == 0)
+        if (!steady && !Prediction.Weightless && Prediction.Params.CanMove && Prediction.Predicted.Height == 0 && !Prediction.Predicted.Flow.Active)
         {
             Camera.AddShake(0.05f, 0.3f);
             CorrectionShakes++;

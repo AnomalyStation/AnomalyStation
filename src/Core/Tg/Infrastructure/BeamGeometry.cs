@@ -37,7 +37,7 @@ public static class BeamGeometry
             shown = holder;
         return shown switch
         {
-            mob_living living => living.body_position == LYING_DOWN ? LyingMiddlePixels : ShotGeometry.UnaimedHeightPixels,
+            mob_living living => (living.body_position == LYING_DOWN ? LyingMiddlePixels : ShotGeometry.UnaimedHeightPixels) + (float)Bodies.UpOf(Anomaly.Core.Kernel.World.Current, living),
             turf_closed => ShotGeometry.CeilingPixels / 2f,
             turf => FloorPixels,
             _ when shown.plane <= FLOOR_PLANE => FloorPixels,

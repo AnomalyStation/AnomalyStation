@@ -27,6 +27,9 @@ public readonly record struct EntitySample(long Tick, int X, int Y, int Z, byte 
     /// <summary><see cref="NetField.Pos"/> y in 1/256 tile.</summary>
     public int PosY { get; init; }
 
+    /// <summary><see cref="NetField.Pos"/>, the feet over the floor of the level in 1/256 tile.</summary>
+    public short Height { get; init; }
+
     /// <summary><see cref="NetField.Yaw"/>.</summary>
     public byte Yaw { get; init; }
 
@@ -766,16 +769,35 @@ public sealed partial class ReplicaEntity
             GasColour = (mask & NetField.GasColour) != 0 ? change.GasColour : _state.GasColour,
             Mount = (mask & NetField.Mount) != 0 ? change.Mount : _state.Mount,
             VisChildren = (mask & NetField.VisChildren) != 0 ? change.VisChildren : _state.VisChildren,
+            Radius = (mask & NetField.Radius) != 0 ? change.Radius : _state.Radius,
         };
         if ((mask & NetField.Pos) != 0)
-            next = next with { HasPos = true, PosX = change.PosX, PosY = change.PosY };
+            next = next with { HasPos = true, PosX = change.PosX, PosY = change.PosY, Height = change.Height };
         else if (!next.HasPos && (mask & (NetField.X | NetField.Y)) != 0)
             next = next with { PosX = x * MotionMath.SubunitsPerTile, PosY = y * MotionMath.SubunitsPerTile };
+        if (next.HasPos && z != _state.Z)
+            next = OnLevel(next, tick);
         if (next.Flight != _state.Flight)
-            KeepFlight(_state.Flight); // version 81: the segment it replaces is drawn until the new one starts
+            KeepFlight(tick); // version 81: the segment it replaces is drawn until the new one starts
         _state = next;
-        if ((mask & ~(NetField.Name | NetField.Light | NetField.Flags | NetField.Flick | NetField.Animation | NetField.VisHost | NetField.Shot | NetField.Door | NetField.Ride | NetField.Tram | NetField.Flight | NetField.GasColour | NetField.Mount | NetField.VisChildren)) != 0)
+        // a body's place comes with its Motion: the step from tile to tile alone is no sample of it (the old place would be drawn once more)
+        NetField byTile = next.HasPos ? NetField.X | NetField.Y | NetField.GlideSize | NetField.LastMoveTick : NetField.None;
+        if ((mask & ~(byTile | NetField.Name | NetField.Light | NetField.Flags | NetField.Flick | NetField.Animation | NetField.VisHost | NetField.Shot | NetField.Door | NetField.Ride | NetField.Tram | NetField.Flight | NetField.GasColour | NetField.Mount | NetField.VisChildren | NetField.Radius)) != 0)
             Push(tick);
+    }
+
+    // Version 128: a body's level comes with the Delta, its height with the Motion of the same tick, and either may come first. Until the Motion is there the body is as
+    // high in the world as it was; what a Motion brought before the Delta was for the new level.
+    private EntityState OnLevel(EntityState next, long tick)
+    {
+        if (_motionTick < tick)
+            return next with { Height = (short)Math.Clamp(next.Height + (_state.Z - next.Z) * _world.LevelHeight, 0, short.MaxValue) };
+        for (int age = 0; age < _count && Sample(age).Tick >= tick; age++)
+        {
+            int at = (_head - age + _ring.Length) % _ring.Length;
+            _ring[at] = _ring[at] with { Z = next.Z };
+        }
+        return next;
     }
 
     private void Push(long tick)
@@ -787,6 +809,7 @@ public sealed partial class ReplicaEntity
         {
             PosX = _state.PosX,
             PosY = _state.PosY,
+            Height = _state.Height,
             Yaw = _state.Yaw,
             Posture = _state.Posture,
             Appearance = _state.Appearance,

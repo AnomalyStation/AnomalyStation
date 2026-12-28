@@ -63,8 +63,10 @@ public static class ShotLine
         foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)here.x, (int)here.y, (int)here.z))
             if (!Passed(p, solid.Thing))
                 Test(solid, line, most, met);
-        foreach (Bodies.Body body in Bodies.Of(world).On((int)here.z))
-            Test(world, p, body, line, most, met);
+        (int from, int to) = Bodies.LevelsAround(world, (int)here.z);
+        for (int level = from; level <= to; level++)
+            foreach (Bodies.Body body in Bodies.Of(world).On(level))
+                Test(world, p, body, line, most, met);
         p.dm_moved_at = world.Tick;
         TestAimedPicture(p, line, most, ends || next is { density: not 0f }, met);
         if (await Nearest(p, met) is { } first)
@@ -177,23 +179,24 @@ public static class ShotLine
             met.Add(new Met(thing, at, normal, Solid: solid));
     }
 
-    private static void Test(World world, obj_projectile p, in Bodies.Body body, in Line line, double most, List<Met> met)
+    private static void Test(World world, obj_projectile p, in Bodies.Body body, Line line, double most, List<Met> met)
     {
         const double near = 4 * ShotGeometry.PixelsPerTile; // a big picture's half, and a step since the bodies were looked for
         double reach = most + (p.dm_rewind > 0 ? 2 * near : near);
         if (Math.Abs(body.X - line.X) > reach || Math.Abs(body.Y - line.Y) > reach || body.Thing.loc is not turf || Passed(p, body.Thing))
             return;
         atom_movable thing = body.Thing;
-        (double x, double y, int z, byte yaw) = ShotGeometry.SeenAt(p, thing);
+        (double x, double y, int z, byte yaw, double feet) = ShotGeometry.SeenAt(p, thing);
         (double ahead, double aside, _) = line.Across(x, y);
-        if (z != (int)p.z || Math.Abs(aside) > near || ahead > most + near || ahead < -near)
+        if (Math.Abs(aside) > near || ahead > most + near || ahead < -near || !Bodies.ReachesInto(world, (int)p.z, x, y, z))
             return;
+        line = line with { H = line.H + (p.z - z) * ShotGeometry.CeilingPixels }; // over the floor of its level
         if (thing is not mob_living)
         {
             var parts = new List<ShapePart>();
             if (AtomShapes.Hit(world, thing, parts) != DrawnAs.Picture && parts.Count > 0) // its model stands where the vehicle does, not in its tile's middle
             {
-                Test(thing, parts, line.Shifted(thing.x * ShotGeometry.PixelsPerTile - x, thing.y * ShotGeometry.PixelsPerTile - y), most, met, null);
+                Test(thing, parts, line.Shifted(thing.x * ShotGeometry.PixelsPerTile - x, thing.y * ShotGeometry.PixelsPerTile - y) with { H = line.H - feet }, most, met, null);
                 return;
             }
         }
@@ -212,7 +215,7 @@ public static class ShotLine
                 (crossed, at) = (false, at - line.Flown);
                 break;
             default:
-                crossed = CrossesPicture(world, thing, x, y, z, yaw, line, out at, out normal);
+                crossed = CrossesPicture(world, thing, x, y, z, yaw, feet, line, out at, out normal);
                 break;
         }
         // DEVIATION(DV96): a homing shot hits the body it homes on where it passes it (its homing offsets put the line beside the drawn body as often as on it)
@@ -226,24 +229,24 @@ public static class ShotLine
 
     private static bool WasAhead(World world, obj_projectile p, in Bodies.Body body, in Line line)
     {
-        if (ShotRewind.TickOf(p) is double tick && ShotRewind.TryPointAt(world, body.Thing.dm_id, tick, out _, out _, out int z))
-            return ShotRewind.TryPointAt(world, body.Thing.dm_id, tick - 1, out double x, out double y, out int then) && then == z && line.Across(x, y).At > 0;
+        if (ShotRewind.TickOf(p) is double tick && ShotRewind.TryPointAt(world, body.Thing.dm_id, tick, out _, out _, out int z, out _))
+            return ShotRewind.TryPointAt(world, body.Thing.dm_id, tick - 1, out double x, out double y, out int then, out _) && then == z && line.Across(x, y).At > 0;
         return body.Known && line.Across(body.PastX, body.PastY).At > 0;
     }
 
     // A creature or an exosuit without body parts: its drawn pixels, a lying one's box; a man's size when no pixels of it are known.
-    private static bool CrossesPicture(World world, atom_movable thing, double x, double y, int z, byte yaw, in Line line, out double at, out Vector3 normal)
+    private static bool CrossesPicture(World world, atom_movable thing, double x, double y, int z, byte yaw, double feet, in Line line, out double at, out Vector3 normal)
     {
         if (thing is mob_living living && DeadBasicLying.Lies(living) && living.buckled is not mob_living)
         {
-            bool hit = Bodies.LyingBox(world, living, x, y, z, yaw).Hit(line.From, line.Way, 1e6f, out float entered, out normal);
+            bool hit = Bodies.LyingBox(world, living, x, y, z, yaw, feet).Hit(line.From, line.Way, 1e6f, out float entered, out normal);
             at = hit ? entered : -1;
             return hit;
         }
         BodyPicture picture = Bodies.PictureOf(thing, ShotGeometry.ChooseDir(yaw, x, y, x - line.Ux, y - line.Uy));
         (x, y) = (x + (picture?.East ?? 0f) * 16, y + (picture?.North ?? 0f) * 16);
         (at, double right, double up) = line.Across(x, y);
-        up -= Bodies.Under(world, thing, x, y, z);
+        up -= feet;
         normal = line.Round(right);
         return picture?.Seen((float)(right / 16), (float)(up / 16)) ?? (Math.Abs(right) <= 5.6 && up >= 0 && up <= 28.8);
     }

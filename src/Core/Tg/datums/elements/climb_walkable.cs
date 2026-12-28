@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8z slice C (D239): the whole file. The capsule of a mob with TRAIT_ON_CLIMBABLE walks through the tiles solid only through this
-// element's structures (LocomotionSeam.IsClimbWalkable, MapGrid's climb-walkable bit); tg's own CanPass below stays the truth for the
-// crossing's Move.
+// M8z slice C (D239): the whole file. A body walks over the tops of this element's structures (BoxKind.Climbed) and gets TRAIT_ON_CLIMBABLE for it
+// (LocomotionSeam.StandsOver); tg's own CanPass below stays the truth for the crossing's Move.
 
 /// Allows objects that entered parent's tile to move freely through other objects with this component regardless of density
 // tg: code/datums/elements/climb_walkable.dm:2

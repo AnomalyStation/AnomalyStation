@@ -27,15 +27,6 @@ public sealed partial class ReplicaWorld
     /// <summary>The cell's blocked faces (<see cref="CellFlags.FacesOf"/> of <see cref="CellFlagsAt"/>): what <see cref="CollisionView"/>'s <c>EdgesOf</c> returns from version 3 on.</summary>
     public TileEdges FacesOf(int x, int y, int z) => CellFlags.FacesOf(CellFlagsAt(x, y, z));
 
-    /// <summary>Version 37 (D239): whether the cell is solid only through <c>climb_walkable</c> structures (<see cref="CellFlags.ClimbWalkable"/>); outside the map: false.</summary>
-    public bool IsClimbWalkable(int x, int y, int z) => (CellFlagsAt(x, y, z) & CellFlags.ClimbWalkable) != 0;
-
-    /// <summary>Version 73 (DV360): whether tg's plastic flaps that refuse a standing mob stand on the cell (<see cref="CellFlags.Flaps"/>); outside the map: false.</summary>
-    public bool IsFlaps(int x, int y, int z) => (CellFlagsAt(x, y, z) & CellFlags.Flaps) != 0;
-
-    /// <summary>Version 124: whether the cell is solid only through tg's blob tiles (<see cref="CellFlags.Blob"/>); outside the map: false.</summary>
-    public bool IsBlob(int x, int y, int z) => (CellFlagsAt(x, y, z) & CellFlags.Blob) != 0;
-
     /// <summary>Whether the cell blocks light (<see cref="CellFlags.Opaque"/>); outside the map: true.</summary>
     public bool IsOpaque(int x, int y, int z) => !InMap(x, y, z) || (CellFlagsAt(x, y, z) & CellFlags.Opaque) != 0;
 
@@ -95,10 +86,12 @@ public sealed partial class ReplicaWorld
         }
 
         _starlight = grid.Starlight;
+        TakeShapes(grid);
     }
 
     private void ApplyCellChangesV3(Delta delta)
     {
+        ApplyShapeChanges(delta);
         foreach (CellFlagsChange c in delta.CellFlagsChanged)
         {
             CheckCell(c.X, c.Y, c.Z);

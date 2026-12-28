@@ -170,7 +170,7 @@ public class MoveFeelTests
         Step(ref stunned, Frame(127, 0, yaw: East), Feel with { CanMove = false }, view);
         Assert.Equal((0, 0), (stunned.VelX, stunned.VelY));
         MotionState shoved = s;
-        MotionStep.Displace(ref shoved, shoved.TileX, shoved.TileY + 1, 1, 4);
+        Displace(ref shoved, shoved.TileX, shoved.TileY + 1, 1, 4);
         Assert.Equal((0, 0), (shoved.VelX, shoved.VelY));
         MotionState weightless = s;
         weightless.Driver = MotionDriver.ZeroG;

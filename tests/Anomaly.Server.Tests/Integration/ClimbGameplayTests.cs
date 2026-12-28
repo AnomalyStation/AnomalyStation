@@ -151,7 +151,10 @@ public class ClimbGameplayTests(ITestOutputHelper output)
         w.Run(Second / 2);
         Assert.Equal((fx + 2, fy), Tile(w, a));
         Assert.True(In(w, () => HAS_TRAIT(a, TRAIT_ON_CLIMBABLE)));
-        Assert.True(In(w, () => LocomotionSeam.IsClimbWalkable(w.World, fx + 2, fy, z) && LocomotionSeam.IsSolid(w.World, fx + 2, fy, z)));
+        int top = w.ServerState(alice).Height;
+        Assert.InRange(top, 90, 130); // she stands on it: about 0.9 m
+        Assert.Equal(top, alice.Session.Prediction.Predicted.Height);
+        Assert.True(bob.Client.Replica.TryGet(a.dm_id, out ReplicaEntity seen) && bob.Session.Poses.TryGetPose(seen, out RenderPose drawn) && Math.Abs(drawn.Rise - top / 128f) < 0.02f);
         alice.Keys = MoveKeys.Left;
         for (int i = 0; i < 2 * Second && Tile(w, a).X != fx - 1; i++)
             w.Run(1);
@@ -160,6 +163,7 @@ public class ClimbGameplayTests(ITestOutputHelper output)
         Assert.Equal((fx - 1, fy), Tile(w, a));
         Assert.False(In(w, () => HAS_TRAIT(a, TRAIT_ON_CLIMBABLE)));
         MotionState server = w.ServerState(alice);
+        Assert.Equal(0, server.Height);
         Assert.Equal((server.X, server.Y), (alice.Session.Prediction.Predicted.X, alice.Session.Prediction.Predicted.Y));
         Assert.Equal(before, alice.Counters.Corrections + alice.Counters.Snaps + alice.Counters.Mismatches);
         output.WriteLine($"walked over the tables and down, corrections {alice.Counters.Corrections}, snaps {alice.Counters.Snaps}");
@@ -201,13 +205,14 @@ public class ClimbGameplayTests(ITestOutputHelper output)
         w.Run((int)(crateTime / 10 * Second) + Second / 2);
         Assert.Equal((px + 1, py), Tile(w, a));
         Assert.True(In(w, () => a.IsStun() == null && HAS_TRAIT(a, TRAIT_ON_CLIMBABLE)));
-        Assert.True(In(w, () => LocomotionSeam.IsClimbWalkable(w.World, px + 1, py, z)));
+        Assert.InRange(w.ServerState(alice).Height, 70, 90);
         alice.Keys = MoveKeys.Left;
         for (int i = 0; i < Second && Tile(w, a).X != px; i++)
             w.Run(1);
         alice.Keys = MoveKeys.None;
         w.Run(Second / 2);
-        Assert.Equal((px, py), Tile(w, a));
+        Assert.InRange(Tile(w, a).X, px - 2, px); // she runs off it, and comes down as far away as her speed takes her
+        Assert.Equal(0, w.ServerState(alice).Height);
         output.WriteLine("crate climbed");
 
         // ---- 6. She starts climbing the table again; Bob's click on it knocks her off (tg's 4 s paralysis, the line to both).

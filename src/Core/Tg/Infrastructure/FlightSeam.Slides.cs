@@ -1,0 +1,384 @@
+using System.Linq;
+using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
+using static Anomaly.Core.DmShim.Dm;
+using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.GlobalProcs;
+
+namespace Anomaly.Core.Tg;
+
+// DEVIATION(DV416): the wind and gravity pulls carry a thing as they carry a body (LocomotionSeam.Wind): it takes on their speed evenly and keeps it while they last, then the
+// floor's friction stops it, or it flies on where it is weightless, and there a push has it float off the same way, at the speed of tg's drift. tg steps it a tile once an air
+// pass, once a pull or once in a drift's delay: a jump and a pause each time. Every tile it comes to is
+// still tg's own Move, asked for before the thing is drawn there. An item goes anywhere and asks where its side would touch a wall. A thing that fills its tile (a crate, a machine,
+// a girder) goes tg's own way over the tiles' middles: it asks for the next tile a little before the middle of its own, so where it is refused it brakes onto that middle and is
+// never drawn inside a wall, it turns only near a middle, and it comes to rest in one.
+
+public sealed partial class FlightSeam
+{
+    /// <summary>In how many ticks a slide takes on another speed.</summary>
+    public const float TakeTicks = 10f;
+
+    /// <summary>How often (ticks) what carries a thing is looked at again; a push, a pull and a new tile have it looked at at once.</summary>
+    public const int LookTicks = 10;
+
+    // How far (tiles) before the middle of its tile a big thing asks for the next one, and how far off the middle of the other axis it may be then.
+    private const double BrakeWay = 0.2, TurnWay = 0.3;
+
+    // How often a slide asks again for a tile that something loose is on, a tick later each time: that may be on its way too.
+    private const int MostTries = 4;
+
+    // A speed that differs from the one a segment was made for by less than this share is no reason for another segment.
+    private const double SameShare = 0.08;
+
+    // The speed at which a thing sets off that is where it cannot stay, and the speed that is none (tiles a tick).
+    private const double SettleSpeed = 0.05, NoSpeed = 1e-3;
+
+    // Nearer than this (tiles) to a middle is in it. An item farther than the second from the middle of its tile is over the next one, and goes on until it is within the third.
+    private const double There = 1e-3, OffTile = 0.49, OnTile = 0.45;
+
+    // The things pushed since the last flight phase, in their order: a pull takes the nearest first, so it has left its tile when the one behind it asks for that.
+    private readonly List<long> _pushed = new();
+
+    /// <summary>
+    /// What the wind and pulls do to <paramref name="thing"/>, which they carry from now on. Null for what tg goes on to step: no object, an effect or a shot with a motion of its
+    /// own, a thing somebody drags, one on no turf.
+    /// </summary>
+    internal static LocomotionSeam.Force ForceOn(atom_movable thing) => Hold(thing) is { } body ? body.Force ??= new LocomotionSeam.Force() : null;
+
+    /// <summary>
+    /// tg's newtonian_move of <paramref name="thing"/>: it floats off at <paramref name="speed"/> (tiles a tick) along (<paramref name="east"/>, <paramref name="north"/>), unless it is
+    /// as fast that way already. False for what the seam does not carry: tg's own loop steps that.
+    /// </summary>
+    internal static bool Float(atom_movable thing, double east, double north, double speed)
+    {
+        if (Hold(thing) is not { } body)
+            return false;
+        (double vx, double vy, _) = body.Arc.VelocityAt(body.Clock);
+        // (a tile of its own way is no push)
+        if (!(body.Bridging && body.Throw == null) && (speed == 0 || body.Throw != null || vx * east + vy * north < speed))
+            body.Drift = (east * speed, north * speed);
+        return true;
+    }
+
+    // The body of a thing something pushes, looked at again in the next flight phase; null for what ForceOn leaves to tg.
+    private static Body Hold(atom_movable thing)
+    {
+        if (thing is not obj || thing is obj_effect or obj_projectile || QDELETED(thing) || thing.loc is not turf here || Dm.truthy(thing.pulledby))
+            return null;
+        World world = World.Current;
+        FlightSeam seam = Of(world);
+        if (!seam._bodies.TryGetValue(thing.dm_id, out Body body))
+        {
+            FlightArc was = thing.dm_flight;
+            (double x, double y) = LiesAt(thing);
+            double lift = Dm.truthy(thing.has_gravity(here)) ? FloorLift(here) : 0;
+            if (!was.IsNone && was.Z == (int)here.z)
+                (x, y, lift) = was.At(world.Tick);
+            body = new Body { Thing = thing, Kind = Kind.Slide, Clock = world.Tick, Unmoved = !was.IsMoving, Arc = FlightArc.Rest(world.Tick, (float)x, (float)y, (int)here.z, (float)lift) };
+            seam._bodies[thing.dm_id] = body;
+        }
+        (body.HeldX, body.HeldY, body.Tries, body.Next) = (0, 0, 0, world.Tick); // it tries again what stood in its way
+        seam._pushed.Add(thing.dm_id);
+        return body;
+    }
+
+    /// <summary>Where the seam moves <paramref name="thing"/> along now (tiles); false when it does not.</summary>
+    public bool TryPlace(atom_movable thing, out double x, out double y)
+    {
+        (x, y) = (0, 0);
+        if (!_bodies.TryGetValue(thing.dm_id, out Body body))
+            return false;
+        (x, y, _) = body.Arc.At(body.Clock);
+        return true;
+    }
+
+    // Whether it stands in its tile's middle only: neither an item nor a body.
+    private static bool Fills(atom_movable am) => am is not obj_item && !(am is mob_living mob && LocomotionSeam.HasCapsule(World.Current, mob));
+
+    // From here on it slides, at the speed it has.
+    private static void Slides(Body body, double x, double y, int z, double lift, double vx, double vy)
+    {
+        (body.Kind, body.Next, body.Turn) = (Kind.Slide, body.Clock, body.Clock);
+        body.Arc = new FlightArc(body.Clock, (float)x, (float)y, z, (float)lift, (float)vx, (float)vy, 0f, 0f); // (Steer sends its own)
+    }
+
+    // Follows a slide to `until`: nothing is done between two of its events.
+    private async DmTask Slide(Body body, double until)
+    {
+        atom_movable am = body.Thing;
+        for (int guard = 0; guard < 64 && body.Next <= until; guard++)
+        {
+            body.Clock = Math.Max(body.Clock, body.Next);
+            (double x, double y, _) = body.Arc.At(body.Clock);
+            if (QDELETED(am) || am.loc is not turf here || Dm.truthy(am.pulledby) || body.Arc.Z != (int)here.z || Math.Abs(x - here.x) > 1.5 || Math.Abs(y - here.y) > 1.5)
+            {
+                Drop(body); // tg moved it, or somebody took hold of it
+                return;
+            }
+            if (!await Steer(body))
+                return;
+            if (!body.Arc.IsMoving && !body.Again)
+            {
+                await Rest(body);
+                if (!Drives(body))
+                    return;
+            }
+        }
+        body.Next = Math.Max(body.Next, Math.BitIncrement(until));
+        body.Clock = until;
+        PlaceCapsule(body);
+    }
+
+    private bool Drives(Body body) => _bodies.TryGetValue(body.Thing.dm_id, out Body live) && ReferenceEquals(live, body);
+
+    // What its slide does from this point on: tg's Move into the tile it comes to, the speed that carries it, or a stop. False when it does not slide any more: it fell, it is gone.
+    private async DmTask<bool> Steer(Body body)
+    {
+        World world = World.Current;
+        LocomotionSeam.Seam seam = LocomotionSeam.Seam.Of(world);
+        atom_movable am = body.Thing;
+        bool fills = Fills(am), waits;
+        double x, y, lift, toX, toY;
+        (double vx, double vy, _) = body.Arc.VelocityAt(body.Clock);
+        if (body.Again)
+            (body.Again, body.HeldX, body.HeldY) = (false, 0, 0);
+        for (int guard = 0; ; guard++)
+        {
+            var here = (turf)am.loc;
+            (x, y, lift) = body.Arc.At(body.Clock);
+            if (!fills && body.HeldX != 0 && body.HeldX == Math.Sign(vx))
+                (vx, body.Turn) = (0, body.Clock);
+            if (!fills && body.HeldY != 0 && body.HeldY == Math.Sign(vy))
+                (vy, body.Turn) = (0, body.Clock);
+
+            bool weightless = !Dm.truthy(am.has_gravity(here));
+            body.Blown = weightless && (body.Blown || Dm.num(Dm.world.time) - am.dm_blown_at <= atom_movable.BlownWindow);
+            bool floats = weightless && (body.Blown || !Dm.truthy(await am.Process_Spacemove(DirOf(Math.Sign(vx), Math.Sign(vy)), Dm.TRUE)));
+            (toX, toY) = (0, 0);
+            if (body.Force is { } force && !force.Acts(world, seam))
+                body.Force = null;
+            else if (body.Force != null)
+            {
+                double least = floats ? MotionMath.SubunitsPerTile * MotionMath.TickDeciseconds / LocomotionSeam.InertiaDelayFromRest(am) : 0;
+                (toX, toY) = LocomotionSeam.SpeedOf(world, seam, am, body.Force, Within(x, here.x), Within(y, here.y), (int)here.z, least, fills);
+                (toX, toY) = (toX / MotionMath.SubunitsPerTile, toY / MotionMath.SubunitsPerTile);
+            }
+            if (!floats || Math.Abs(toX) >= NoSpeed || Math.Abs(toY) >= NoSpeed)
+                body.Drift = null;
+            else if (body.Drift is not { } drift || Math.Abs(drift.X - vx) < NoSpeed && Math.Abs(drift.Y - vy) < NoSpeed)
+                (toX, toY, body.Drift) = (vx, vy, null); // nothing stops it
+            else
+            {
+                (toX, toY) = drift;
+                body.Drift = (Carried(toX, vx, body.HeldX, false), Carried(toY, vy, body.HeldY, false)); // (what holds it takes that speed)
+            }
+            (toX, toY) = (Carried(toX, vx, body.HeldX, fills), Carried(toY, vy, body.HeldY, fills));
+
+            (double offX, double offY) = (x - here.x, y - here.y);
+            bool ends = fills && toX == 0 && toY == 0;
+            int askX = ends ? Ends(am, here, offX, vx, body.HeldX, 1, 0) : Asks(offX, vx, toX, fills, body.FarX);
+            int askY = ends ? Ends(am, here, offY, vy, body.HeldY, 0, 1) : Asks(offY, vy, toY, fills, body.FarY);
+            waits = fills && (askX != 0 && askY == 0 && Math.Abs(offY) > TurnWay || askY != 0 && askX == 0 && Math.Abs(offX) > TurnWay);
+            if (waits)
+                (toX, toY) = (askX != 0 ? 0 : toX, askY != 0 ? 0 : toY); // it does not cut the corner
+            if (waits || askX == 0 && askY == 0 || guard == 4)
+                break;
+            if (!await Enter(body, here, askX, askY, weightless, vx, vy))
+                return false;
+        }
+
+        var on = (turf)am.loc;
+        double turnX = toX - body.AimX, turnY = toY - body.AimY;
+        if (body.Clock >= body.Turn - Epsilon || Math.Sqrt(turnX * turnX + turnY * turnY) > SameShare * Math.Sqrt(toX * toX + toY * toY))
+        {
+            (body.AimX, body.AimY) = (toX, toY);
+            body.Arc = fills ? ToMiddle(body, on, x, y, lift, vx, vy, toX, toY) : Loosely(body, on, x, y, lift, vx, vy, toX, toY, Friction(world));
+            body.Unmoved &= !body.Arc.IsMoving;
+            if (!body.Unmoved && (body.Arc.IsMoving || body.Again))
+                SetArc(am, body.Arc);
+        }
+
+        FlightArc arc = body.Arc;
+        body.Next = Math.Min(body.Turn, body.Force != null ? body.Clock + LookTicks : double.PositiveInfinity);
+        if (waits)
+            body.Next = Math.Min(body.Next, body.Clock + 2);
+        if (body.Again)
+            body.Next = Math.Min(body.Next, body.Clock + body.Tries);
+        foreach (int way in (ReadOnlySpan<int>)[1, -1])
+        {
+            if (!fills || Math.Sign(toX) == way)
+                body.Next = Math.Min(body.Next, arc.StartTick + WhenAt(body.Clock - arc.StartTick, way * (arc.X0 - on.x), way * arc.VX, way * arc.ToX, arc.RampTicks, AskAt(fills, body.FarX == way)));
+            if (!fills || Math.Sign(toY) == way)
+                body.Next = Math.Min(body.Next, arc.StartTick + WhenAt(body.Clock - arc.StartTick, way * (arc.Y0 - on.y), way * arc.VY, way * arc.ToY, arc.RampTicks, AskAt(fills, body.FarY == way)));
+        }
+        return true;
+    }
+
+    // Where it is on one axis (subunits), for the wind there: at its tile's very edge still on that tile.
+    private static int Within(double at, double tile) => MotionMath.Quantize((float)(Math.Abs(at - tile) <= 0.5 + There ? Math.Clamp(at, tile - OffTile, tile + OffTile) : at));
+
+    // The speed that carries it on one axis: none against what holds it; a big thing that goes the other way comes to a stop in a middle first.
+    private static double Carried(double to, double v, int held, bool fills)
+        => Math.Abs(to) < NoSpeed || held != 0 && held == Math.Sign(to) || fills && Math.Abs(v) > NoSpeed && v * to < 0 ? 0 : to;
+
+    // How far past the middle of its tile a slide asks for the next tile: at the edge itself for a hole.
+    private static double AskAt(bool fills, bool far) => far ? 0.5 : fills ? -BrakeWay : 0.5 - WallMargin;
+
+    // Which way a slide asks for its next tile on one axis, `off` from its tile's middle; 0 for not yet. A big thing goes only where it is carried, an item wherever it slides.
+    private static int Asks(double off, double v, double to, bool fills, int far)
+    {
+        int way = Math.Sign(fills || Math.Abs(v) < NoSpeed ? to : v);
+        return way != 0 && way * off >= AskAt(fills, far == way) - There ? way : 0;
+    }
+
+    // Which way a big thing that nothing carries any more goes on to the next tile on one axis (`east`, `north`): where the middle of its own is too near to brake evenly onto it.
+    private static int Ends(atom_movable am, turf here, double off, double v, int held, int east, int north)
+    {
+        int way = Math.Sign(v);
+        return Math.Abs(v) > SettleSpeed / 2 && way != held && -way * off < Math.Abs(v) * TakeTicks / 2 - There
+            && get_step(here, DirOf(way * east, way * north)) is turf next && !OpenBelow(am, next) ? way : 0;
+    }
+
+    // The next segment of a big thing: on an axis that nothing carries it goes on toward the middle of its tile and brakes evenly onto that at the end.
+    private static FlightArc ToMiddle(Body body, turf on, double x, double y, double lift, double vx, double vy, double toX, double toY)
+    {
+        double ticks = TakeTicks, turn = double.PositiveInfinity;
+        // the time an even braking from here on takes (0: it is carried on this axis, or in the middle)
+        double Brakes(double to, double way, double v)
+        {
+            if (to != 0 || Math.Abs(way) < There)
+                return 0;
+            double time = Math.Max(CentreTicks, 2 * Math.Abs(way) / Onward(way, v));
+            ticks = Math.Min(ticks, time);
+            turn = Math.Min(turn, time > TakeTicks + 1 ? (time - TakeTicks) / 2 : time);
+            return time;
+        }
+        (double wayX, double wayY) = (on.x - x, on.y - y);
+        (double ticksX, double ticksY) = (Brakes(toX, wayX, vx), Brakes(toY, wayY, vy));
+        body.Turn = body.Clock + turn;
+        if (toX == 0 && toY == 0 && ticksX == 0 && ticksY == 0)
+            return FlightArc.Rest(body.Clock, on.x, on.y, body.Arc.Z, (float)lift);
+        (double At, double V, double To) Goes(double at, double v, double to, double way, double time)
+            => to != 0 ? (at, v, to) : time == 0 ? (at + way, 0, 0) : (at, 2 * way / time, 2 * way / time * (time > TakeTicks + 1 ? 1 : 1 - ticks / time));
+        (x, vx, toX) = Goes(x, vx, toX, wayX, ticksX);
+        (y, vy, toY) = Goes(y, vy, toY, wayY, ticksY);
+        return new FlightArc(body.Clock, (float)x, (float)y, body.Arc.Z, (float)lift, (float)vx, (float)vy, 0f, 0f, (float)toX, (float)toY, (float)ticks);
+    }
+
+    // The next segment of an item or a body: friction stops it where nothing carries it, but not before it is on its own tile.
+    private static FlightArc Loosely(Body body, turf on, double x, double y, double lift, double vx, double vy, double toX, double toY, double friction)
+    {
+        bool stops = toX == 0 && toY == 0;
+        double ticks = stops ? Math.Sqrt(vx * vx + vy * vy) / friction : TakeTicks;
+        (double wayX, double wayY) = (toX == 0 ? Back(x - on.x) : 0, toY == 0 ? Back(y - on.y) : 0);
+        if (stops && wayX == 0 && wayY == 0 && ticks * friction < NoSpeed)
+        {
+            body.Turn = double.PositiveInfinity;
+            return FlightArc.Rest(body.Clock, (float)x, (float)y, body.Arc.Z, (float)lift);
+        }
+        ticks = Math.Max(ticks, Math.Max(wayX == 0 ? 0 : 2 * Math.Abs(wayX) / Onward(wayX, vx), wayY == 0 ? 0 : 2 * Math.Abs(wayY) / Onward(wayY, vy)));
+        if (wayX != 0 && vx * ticks / 2 / wayX < 1)
+            vx = 2 * wayX / ticks;
+        if (wayY != 0 && vy * ticks / 2 / wayY < 1)
+            vy = 2 * wayY / ticks;
+        body.Turn = stops || wayX != 0 || wayY != 0 ? body.Clock + ticks : double.PositiveInfinity;
+        return new FlightArc(body.Clock, (float)x, (float)y, body.Arc.Z, (float)lift, (float)vx, (float)vy, 0f, 0f, (float)toX, (float)toY, (float)ticks);
+    }
+
+    // The way onto its own tile on one axis, for an item `off` from the middle of it.
+    private static double Back(double off) => Math.Abs(off) <= OffTile ? 0 : Math.Sign(off) * OnTile - off;
+
+    // The speed on its way to a point: the one it has, if it has any that way.
+    private static double Onward(double way, double v) => v * Math.Sign(way) > 5 * NoSpeed ? Math.Abs(v) : SettleSpeed;
+
+    // When, in a segment's own ticks from `from` on, it comes to `reach` past the middle of its tile on one axis, going up (infinity: never). It starts `p0` past the middle.
+    private static double WhenAt(double from, double p0, double v, double to, double ramp, double reach)
+    {
+        if (ramp <= 0)
+            return double.PositiveInfinity; // at rest
+        double a = (to - v) / ramp;
+        double Place(double t) => p0 + (t < ramp ? v * t + a * t * t / 2 : (v + to) / 2 * ramp + to * (t - ramp));
+        // from when on it goes up
+        double start = (from < ramp ? v + a * from : to) > NoSpeed / 2 ? from : from < ramp && to > 0 ? Math.Max(from, -v / a) : double.PositiveInfinity;
+        if (double.IsPositiveInfinity(start) || Place(start) >= reach - Epsilon)
+            return start;
+        double root = v * v + 2 * a * (reach - p0), when = Math.Abs(a) < 1e-12 ? (reach - p0) / v : root >= 0 ? (Math.Sqrt(root) - v) / a : double.PositiveInfinity;
+        return when <= ramp ? Math.Max(start, when) : to > 0 ? Math.Max(start, ramp + (reach - Place(ramp)) / to) : double.PositiveInfinity;
+    }
+
+    private static float DirOf(int dirX, int dirY) => (dirX > 0 ? EAST : dirX < 0 ? WEST : 0) + (dirY > 0 ? NORTH : dirY < 0 ? SOUTH : 0);
+
+    // tg's Move into the next tile on one axis or both; a way it does not get is held until the next push. False when the thing slides on here no more: it falls, or is gone.
+    private async DmTask<bool> Enter(Body body, turf from, int dirX, int dirY, bool weightless, double vx, double vy)
+    {
+        atom_movable am = body.Thing;
+        float dir = DirOf(dirX, dirY);
+        (double x, double y, double lift) = body.Arc.At(body.Clock);
+        if (get_step(from, dir) is turf to)
+        {
+            if (!weightless && (body.FarX != dirX || body.FarY != dirY) && OpenBelow(am, to))
+            {
+                (body.FarX, body.FarY) = (dirX, dirY); // it goes on to the edge of a hole before it falls in
+                return true;
+            }
+            float inertia = am.inertia_moving;
+            (body.Bridging, am.inertia_moving) = (true, TRUE); // (tg's Moved starts no drift of its own beside the slide)
+            try
+            {
+                await am.Move(to, dir);
+            }
+            finally
+            {
+                (body.Bridging, am.inertia_moving) = (false, inertia);
+            }
+        }
+        if (!Drives(body))
+            return false; // (it was thrown by what it met)
+        if (QDELETED(am) || am.loc is not turf now)
+        {
+            Drop(body);
+            return false;
+        }
+        (body.FarX, body.FarY) = (0, 0);
+        int wentX = (int)(now.x - from.x), wentY = (int)(now.y - from.y), fell = (int)(from.z - now.z);
+        if (Climbed(now, get_step(from, DirOf(wentX, wentY)) as turf))
+        {
+            (body.Arc, body.Turn, body.Tries) = (new FlightArc(body.Clock, (float)x, (float)y, (int)now.z, 0f, (float)vx, (float)vy, 0f, 0f), body.Clock, 0);
+            return true;
+        }
+        bool astray = wentX != 0 && wentX != dirX || wentY != 0 && wentY != dirY;
+        if (astray || fell != 0 && LevelsBelow(now, get_step(from, DirOf(wentX, wentY)) as turf) == 0)
+        {
+            // tg took it elsewhere (a teleporter, the end of a space level): a weightless thing goes on from there
+            if (!weightless)
+            {
+                Drop(body);
+                return false;
+            }
+            (body.Arc, body.Turn) = (new FlightArc(body.Clock, now.x, now.y, (int)now.z, (float)lift, (float)vx, (float)vy, 0f, 0f), body.Clock);
+            return true;
+        }
+        if (fell > 0 || !ReferenceEquals(now, from) && Dm.truthy(am.has_gravity(now)) && (lift > FloorLift(now) + 0.5 || OpenBelow(am, now)))
+        {
+            Fall(body, x, y, lift + fell * LevelPixels, vx, vy, 0, now); // over open space, off a table, or into gravity from a height
+            return false;
+        }
+        (int heldX, int heldY) = (wentX != dirX ? dirX : 0, wentY != dirY ? dirY : 0);
+        if (heldX == 0 && heldY == 0)
+        {
+            body.Tries = 0;
+            return true;
+        }
+        (body.HeldX, body.HeldY) = (heldX != 0 ? heldX : body.HeldX, heldY != 0 ? heldY : body.HeldY);
+        if (body.Tries < MostTries && (heldX != 0 && MayClear(now, heldX, 0) || heldY != 0 && MayClear(now, 0, heldY)))
+            (body.Again, body.Tries) = (true, body.Tries + 1);
+        return true;
+    }
+
+    // Whether something that can move stands on the next tile.
+    private bool MayClear(turf from, int dirX, int dirY)
+        => get_step(from, DirOf(dirX, dirY)) is turf next && Dm.each<atom_movable>(next).Any(a => Dm.truthy(a.density) && (!Dm.truthy(a.anchored) || _bodies.ContainsKey(a.dm_id)));
+}

@@ -257,7 +257,7 @@ public class SpaceDriftTests
     [Fact]
     public void AnAtmosSensitiveThingSteppingIntoSpaceMovesOneTileAndItsTurfExposeFollowsIt()
     {
-        // Moved's newtonian_move (atoms_movable.dm:899) starts a drift that waits its delay, so atmos_sensitive's react_to_move
+        // Moved's newtonian_move (atoms_movable.dm:899) has it float off (DV416), not step on at once, so atmos_sensitive's react_to_move
         // (atmos_sensitive.dm:31) moves the canister's turf_expose to the one tile it stepped onto, never registering it twice
         var r = new T2Room(4304);
         r.In(() =>
@@ -275,7 +275,7 @@ public class SpaceDriftTests
         r.In(() =>
         {
             Assert.Equal(5f, canister.x);
-            Assert.NotNull(canister.drift_handler);
+            Assert.Null(canister.drift_handler);
         });
         r.Step(Second);
         Assert.True(r.In(() => canister.x) > 5, "the canister drifts on");

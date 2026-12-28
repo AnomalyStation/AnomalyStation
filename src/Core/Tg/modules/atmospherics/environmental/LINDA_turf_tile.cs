@@ -627,9 +627,6 @@ public partial class atom_movable : atom
     /// <summary>DEVIATION(DV412): the world.time of the wind's last push; a drift that starts within <see cref="BlownWindow"/> of it is blown (datum_drift_handler.dm_blown).</summary>
     public float dm_blown_at = -1000;
 
-    /// <summary>DV416: the tile and way (<c>FlightSeam.StopKey</c>) where its slide last met something it could not enter; -1: none.</summary>
-    public long dm_slide_stop = -1;
-
     /// <summary>DV412: how long after a push (deciseconds) a drift counts as the wind's.</summary>
     public const float BlownWindow = 20;
 
@@ -646,15 +643,10 @@ public partial class atom_movable : atom
         if (pressure_resistance > 0)
             move_prob = (Dm.num(pressure_difference) / pressure_resistance * PROBABILITY_BASE_PRECENT) - PROBABILITY_OFFSET;
         move_prob += Dm.num(pressure_resistance_prob_delta);
-        // DEVIATION(DV357): a walking capsule mob is carried by the wind at tg's mean pace (no roll) instead of a step
-        bool carried = this is mob_living && move_prob > PROBABILITY_OFFSET && (move_resist != INFINITY) && !Dm.truthy(anchored) && (max_force >= (move_resist * MOVE_FORCE_PUSH_RATIO))
-            && LocomotionSeam.Blow(this, Dm.num(direction), Dm.num(pressure_difference), move_prob);
-        // DEVIATION(DV416): an item slides along the floor at the step's mean pace (no roll); friction stops it. A thing that fills its
-        // tile (a crate, a locker, a machine) takes tg's step below: its slide reached the tile's edge before tg's Move said the next tile
-        // was taken, so it was drawn inside the crate or the wall it was blown against
-        if (!carried && this is obj_item && move_prob > PROBABILITY_OFFSET && (move_resist != INFINITY) && !Dm.truthy(anchored) && (max_force >= (move_resist * MOVE_FORCE_PUSH_RATIO)))
-            carried = FlightSeam.Push(this, Dm.num(direction), move_prob);
-        if (carried)
+        // DEVIATION(DV357, DV416): the wind carries a body or a thing at the step's mean pace (no roll) instead of the step below
+        bool loose = !Dm.truthy(anchored);
+        if ((loose ? move_prob > PROBABILITY_OFFSET && move_resist != INFINITY && max_force >= move_resist * MOVE_FORCE_PUSH_RATIO : max_force >= move_resist * MOVE_FORCE_FORCEPUSH_RATIO)
+            && LocomotionSeam.Blow(this, Dm.num(direction), Dm.num(pressure_difference), loose ? move_prob : 100))
         {
             last_high_pressure_movement_air_cycle = SSair.times_fired;
             dm_blown_at = Dm.num(world.time);

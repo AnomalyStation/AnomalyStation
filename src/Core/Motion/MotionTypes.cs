@@ -106,31 +106,35 @@ public readonly record struct Slide(int TargetX, int TargetY, ushort TicksLeft)
 }
 
 /// <summary>
-/// DEVIATION(DV1710): a stumble in progress, a drug's or a spasm's random step (tg's <c>step(mob, pick(GLOB.cardinals))</c>) played as a push
-/// of the walking capsule to one side over <see cref="Ticks"/> ticks, easing in and out, instead of a jump to the next tile. It is part of the
-/// state, so the client's prediction replays it from each server state as it replays a slide; the push waits <see cref="Lead"/> ticks first, so
-/// the client has the state before it starts and predicts it whole.
+/// A push in progress that carries a body over the ground for <see cref="Ticks"/> ticks, instead of tg's jump to the next tile. The body's own walk is added to it, and what
+/// stands in the way stops it as it stops a walk. It is part of the state, so the client's prediction replays it from each server state as it replays a slide.
+/// <para>
+/// DEVIATION(DV1710): a stumble, a drug's or a spasm's random step (tg's <c>step(mob, pick(GLOB.cardinals))</c>), goes to one side and eases in and out. It waits
+/// <see cref="Lead"/> ticks first, so the client has the state before it starts and predicts it whole.
+/// </para>
+/// <para>
+/// DEVIATION(DV2013): a shove (<paramref name="Shoves"/>), somebody else's force, starts at once with its full speed and slows down evenly. It carries one who cannot move too, and
+/// goes on over an edge.
+/// </para>
 /// </summary>
 /// <param name="DirX">The push's direction east, -127 to 127 (a unit vector times 127).</param>
 /// <param name="DirY">The direction north.</param>
 /// <param name="Reach">How far the whole push carries the capsule when nothing stops it, in 1/256 tile.</param>
-/// <param name="TicksLeft">Ticks until the push ends, its <see cref="Lead"/> included.</param>
-public readonly record struct Lurch(sbyte DirX, sbyte DirY, byte Reach, byte TicksLeft)
+/// <param name="TicksLeft">Ticks until the push ends, a stumble's <see cref="Lead"/> included.</param>
+/// <param name="Shoves">Whether it is a shove, not a stumble.</param>
+public readonly record struct Lurch(sbyte DirX, sbyte DirY, ushort Reach, byte TicksLeft, bool Shoves = false)
 {
     /// <summary>The ticks of a whole push (half a second at 20 ticks a second).</summary>
     public const byte Ticks = 10;
 
-    /// <summary>The ticks the push waits before it starts: a round trip of up to 0.4 s brings it to the client before it moves the capsule.</summary>
+    /// <summary>The ticks a stumble waits before it starts: a round trip of up to 0.4 s brings it to the client before it moves the capsule.</summary>
     public const byte Lead = 8;
 
     /// <summary>The ticks of a stumble from its start: the lead and the push.</summary>
     public const byte Total = Lead + Ticks;
 
     /// <summary>The reach of one of tg's random steps: half a tile (a metre), a stumble rather than tg's whole tile.</summary>
-    public const byte StepReach = 128;
-
-    // The profile's weights sum: min(k, Ticks + 1 - k) over k = 1 .. Ticks.
-    private const int WeightSum = (Ticks / 2) * (Ticks / 2 + 1);
+    public const ushort StepReach = 128;
 
     /// <summary>True while a push runs.</summary>
     public bool Active => TicksLeft > 0;
@@ -139,15 +143,22 @@ public readonly record struct Lurch(sbyte DirX, sbyte DirY, byte Reach, byte Tic
     /// A push of <paramref name="reach"/> subunits to the right (or the left) of a body facing <paramref name="yaw"/> (a compass bearing,
     /// 65536 per turn).
     /// </summary>
-    public static Lurch Sideways(ushort yaw, bool right, byte reach = StepReach)
+    public static Lurch Sideways(ushort yaw, bool right, ushort reach = StepReach)
     {
         (float fx, float fy) = MotionMath.Facing(yaw);
         float sx = right ? fy : -fy, sy = right ? -fx : fx; // the right of (fx, fy) on a map with y north
         return new Lurch((sbyte)MathF.Round(sx * 127), (sbyte)MathF.Round(sy * 127), reach, Total);
     }
 
+    /// <summary>A shove of <paramref name="reach"/> subunits along (<paramref name="east"/>, <paramref name="north"/>), of any length but 0; tg's tile is 256.</summary>
+    public static Lurch Shove(double east, double north, ushort reach = MotionMath.SubunitsPerTile)
+    {
+        double length = Math.Sqrt(east * east + north * north);
+        return new Lurch((sbyte)Math.Round(east / length * 127), (sbyte)Math.Round(north / length * 127), reach, Ticks, true);
+    }
+
     /// <summary>The tick of the push this one is, 1 to <see cref="Ticks"/>; 0 or less while it waits (and when none runs).</summary>
-    public int PushTick => Active ? Total - TicksLeft + 1 - Lead : 0;
+    public int PushTick => Active ? Ticks - TicksLeft + 1 : 0;
 
     /// <summary>This tick's share of the push, in subunits (integers only: the server and the prediction agree).</summary>
     public (int X, int Y) StepOf()
@@ -155,12 +166,76 @@ public readonly record struct Lurch(sbyte DirX, sbyte DirY, byte Reach, byte Tic
         int k = PushTick;
         if (k < 1)
             return (0, 0);
-        int weight = Math.Min(k, Ticks + 1 - k);
-        return (DirX * Reach * weight / (127 * WeightSum), DirY * Reach * weight / (127 * WeightSum));
+        int before = WayAfter(k - 1), after = WayAfter(k), whole = 127 * WayAfter(Ticks);
+        return (DirX * Reach * after / whole - DirX * Reach * before / whole, DirY * Reach * after / whole - DirY * Reach * before / whole);
     }
+
+    // How far it is after so many of its ticks, in shares of the whole way: a shove's ticks take 10, 9, 8 .. 1 of them, a stumble's 1 .. 5, 5 .. 1.
+    private int WayAfter(int ticks)
+        => Shoves ? ticks * (2 * Ticks + 1 - ticks)
+            : ticks <= Ticks / 2 ? ticks * (ticks + 1) : Ticks / 2 * (Ticks + 2) - (Ticks - ticks) * (Ticks - ticks + 1);
 
     /// <summary>The push after one more tick.</summary>
     public Lurch Next() => TicksLeft > 1 ? this with { TicksLeft = (byte)(TicksLeft - 1) } : default;
+}
+
+/// <summary>
+/// DEVIATION(DV357): what the wind and gravity pulls carry a body along with: a speed that changes evenly from knot to knot, a knot every <see cref="Period"/> ticks. The
+/// server sets a knot a whole period before the speed turns toward it (<see cref="Toward"/>), so a client that much behind still predicts the body exactly, and the body never
+/// starts, stops or turns with a jerk. Speeds are in 1/<see cref="Unit"/> subunit a tick.
+/// </summary>
+/// <param name="FromX">The speed east at the last knot.</param>
+/// <param name="FromY">The speed north at the last knot.</param>
+/// <param name="ToX">The speed east at the next knot.</param>
+/// <param name="ToY">The speed north at the next knot.</param>
+/// <param name="ThenX">The speed east at the knot after it.</param>
+/// <param name="ThenY">The speed north at the knot after it.</param>
+/// <param name="Tick">The ticks since the last knot, 0 to <see cref="Period"/> - 1.</param>
+public readonly record struct Flow(short FromX, short FromY, short ToX, short ToY, short ThenX, short ThenY, byte Tick = 0)
+{
+    /// <summary>The ticks from knot to knot: a round trip of about 0.15 s and the frames that wait on the server fit into them.</summary>
+    public const int Period = 6;
+
+    /// <summary>The parts of a subunit that speeds are counted in: a black hole draws a body at 4 subunits a tick.</summary>
+    public const int Unit = 16;
+
+    /// <summary>Whether it carries the body, now or from the next knot on.</summary>
+    public bool Active => FromX != 0 || FromY != 0 || ToX != 0 || ToY != 0 || ThenX != 0 || ThenY != 0;
+
+    /// <summary>A speed (subunits a tick) that goes on as it is.</summary>
+    public static Flow Steady(double x, double y)
+    {
+        (short sx, short sy) = (Speed(x), Speed(y));
+        return new Flow(sx, sy, sx, sy, sx, sy);
+    }
+
+    /// <summary>The flow with the knot after the next one set to a speed (subunits a tick); at a knot only (<see cref="Tick"/> 0), or a client would hear of it too late.</summary>
+    public Flow Toward(double x, double y) => this with { ThenX = Speed(x), ThenY = Speed(y) };
+
+    /// <summary>The flow of a body that something stands in the way of on an axis: its speed there is gone, and it takes on the next knot's from none.</summary>
+    public Flow Stopped(bool x, bool y)
+    {
+        Flow left = this with { FromX = x ? (short)0 : FromX, ToX = x ? (short)0 : ToX, FromY = y ? (short)0 : FromY, ToY = y ? (short)0 : ToY };
+        return left.Active ? left : default;
+    }
+
+    /// <summary>This tick's share of the way, in subunits (integers only: the server and the prediction agree).</summary>
+    public (int X, int Y) StepOf() => (WayAfter(FromX, ToX, Tick + 1) - WayAfter(FromX, ToX, Tick), WayAfter(FromY, ToY, Tick + 1) - WayAfter(FromY, ToY, Tick));
+
+    /// <summary>The flow after one more tick; past a knot the speed set last goes on until the server sets another.</summary>
+    public Flow Next()
+    {
+        if (!Active)
+            return default;
+        if (Tick + 1 < Period)
+            return this with { Tick = (byte)(Tick + 1) };
+        var next = new Flow(ToX, ToY, ThenX, ThenY, ThenX, ThenY);
+        return next.Active ? next : default;
+    }
+
+    private static int WayAfter(int from, int to, int ticks) => (2 * Period * from * ticks + (to - from) * ticks * ticks) / (2 * Period * Unit);
+
+    private static short Speed(double subunits) => (short)Math.Clamp(Math.Round(subunits * Unit), short.MinValue, short.MaxValue);
 }
 
 /// <summary>
@@ -198,6 +273,9 @@ public struct MotionState
     /// <summary>DV1710: a stumble in progress (<see cref="Lurch.Active"/>).</summary>
     public Lurch Lurch;
 
+    /// <summary>DV357 (protocol version 130): what the wind and gravity pulls carry it along with.</summary>
+    public Flow Flow;
+
     /// <summary>
     /// Ticks until the next attempt to step into a blocked face the player presses into (D105: "pressing into a blocked
     /// face calls Move at tg's move delay, so Bump works"); 0 means the next press attempts at once.
@@ -213,13 +291,22 @@ public struct MotionState
     /// <summary>DV263: the velocity north in 1/65536 tile a tick.</summary>
     public int VelY;
 
+    /// <summary>
+    /// Protocol version 128: how high the feet are over the floor of the level <see cref="Z"/>, in 1/256 tile: on a table, on a flight of stairs, in the air. More than a
+    /// level for a moment when the body has just come to a hole from the level above (MotionStep.Height.cs).
+    /// </summary>
+    public int Height;
+
+    /// <summary>Protocol version 128: the velocity up in 1/65536 tile a tick, negative while the body falls; 0 while something carries it.</summary>
+    public int VelH;
+
     /// <summary>The BYOND tile x of the centre: <c>floor((X + 128) / 256)</c>.</summary>
     public readonly int TileX => MotionMath.TileOf(X);
 
     /// <summary>The BYOND tile y of the centre.</summary>
     public readonly int TileY => MotionMath.TileOf(Y);
 
-    /// <summary>DV263: drops the velocity (tg moved the capsule, it cannot move, it left the floor).</summary>
+    /// <summary>DV263: drops the velocity over the ground (tg moved the capsule, it cannot move).</summary>
     public void Stop()
     {
         VelX = 0;
@@ -247,7 +334,7 @@ public struct MotionState
 /// <param name="NoClip">The dev noclip (the owner's play test, 2026-10-09): tg's <c>incorporeal_move</c> is <c>INCORPOREAL_MOVE_BASIC</c>, so only the map's edge stops the capsule and its crossings are tg's <c>forceMove</c> (<c>Process_Incorpmove</c>), DV29.</param>
 /// <param name="DriftX">DV69: a weightless capsule's drift east, subunits a tick: tg's drift (its <c>drift_handler</c>'s angle, a tile per loop delay), what moves it while no key moves it (protocol version 28).</param>
 /// <param name="DriftY">DV69: the drift north, subunits a tick.</param>
-/// <param name="OnClimbable">D239: the mob has tg's <c>TRAIT_ON_CLIMBABLE</c> (it stands on a table or a crate it climbed), so the tiles solid only through <c>climb_walkable</c> structures do not stop it (<see cref="ICollisionView.IsClimbWalkable"/>; protocol version 37).</param>
+/// <param name="Floats">Protocol version 128: the mob flies or floats (tg's <c>movement_type</c>): it does not fall through a hole it comes over, so the predictor does not guess that it does.</param>
 /// <param name="GravityMask">Protocol version 48: the 7 x 7 tiles around (<see cref="GravityX"/>, <see cref="GravityY"/>) on which the mob would be weightless, bit <c>(dy + 3) * 7 + dx + 3</c>; 0 when they are all alike. The predictor switches the driver and the speed where the capsule crosses into the other kind (<see cref="MotionPredictor.InGravityOf"/>).</param>
 /// <param name="GravityX">The tile the mask is centred on (the mob's tile when the parameters were made).</param>
 /// <param name="GravityY">The tile the mask is centred on, north.</param>
@@ -260,10 +347,6 @@ public struct MotionState
 /// <param name="ImpulseSpeed">Protocol version 51 (DV177), without a drift: the speed (subunits a tick, as the drift's) of the drift a push would start from rest where it surely drifts whatever its direction (no stabilizers, nothing to push off or a lit jetpack's <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c>), which the predictor gives its own push; 0 elsewhere.</param>
 /// <param name="Feel">DV263 (protocol version 66): the walking capsule's speed ramp and its slower backward and sideways speeds; the default is tg's (none).</param>
 /// <param name="Belt">DV347 (protocol version 69): the running conveyor belts around the mob that carry it; the default is none.</param>
-/// <param name="Wind">DV357 (protocol version 72): the space wind around the mob that blows it, a <see cref="BeltField"/> of each tile's wind direction and this mob's push speed; the default is none.</param>
-/// <param name="PullX">DV357 (protocol version 72): the tile a gravity pull (a singularity, a gravitational anomaly, a delaminating supermatter) draws the mob toward.</param>
-/// <param name="PullY">The pull's tile, north.</param>
-/// <param name="PullSpeed">The pull's speed, subunits a tick (0: none).</param>
 /// <param name="HaltsAtHandhold">Protocol version 89, with a drift: tg's drift halts where the mob can grab something (<c>after_move</c>'s <c>Process_Spacemove</c>: a player's mob without a lit jetpack's <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c> or DV412's blow), so the predictor halts it once a handhold is within <see cref="MotionMath.HandReach"/> (DV534).</param>
 /// <param name="SteersByHandhold">Protocol version 89 (DV534): the weightless mob steers only by something to push off (no jetpack's stabilizer, no pull, no
 /// <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c>), so the predictor lets the wish move it only while a handhold is within <see cref="MotionMath.HandReach"/>, and a step
@@ -277,13 +360,13 @@ public struct MotionState
 /// to either side and slows in waves (<see cref="MotionStep.Staggered"/>), the same in the server's step and the client's prediction.</param>
 /// <param name="Sway">DV1436 (protocol version 115): how dizzy the mob is, 0 to 255: the own first-person view sways by it.</param>
 /// <param name="Tremor">DV1436 (protocol version 115): how much the mob jitters, 0 to 255: the own first-person view trembles by it.</param>
-/// <param name="PassesBlob">Protocol version 124: tg's blob tiles (<c>pass_flags_self = PASSBLOB</c>) let this mover through (<c>PASSBLOB</c> in its <c>pass_flags</c>: the blob's creatures). Without it a blob tile is solid (<see cref="ICollisionView.IsBlob"/>).</param>
-/// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule enters a flaps tile (<see cref="ICollisionView.IsFlaps"/>).</param>
-public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool OnClimbable = false,
+/// <param name="Passes">Protocol version 127: tg's <c>pass_flags</c> of the mob: what has one of them in its <c>pass_flags_self</c> is not in its way (<see cref="WalkBox.Passes"/>: a table for a mouse, the blob for its creatures).</param>
+/// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule goes under them (<see cref="BoxKind.Flaps"/>).</param>
+public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool Floats = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, short ImpulseSpeed = 0, MoveFeel Feel = default, BeltField Belt = default,
-    BeltField Wind = default, int PullX = 0, int PullY = 0, short PullSpeed = 0, bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
-    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, bool PassesBlob = false)
+    bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0,
+    byte Stagger = 0, byte Sway = 0, byte Tremor = 0, ushort Passes = 0)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;
@@ -389,6 +472,9 @@ public static class MotionMath
 {
     /// <summary>Subunits per tile: the state is quantized to 1/256 tile (scope 2d).</summary>
     public const int SubunitsPerTile = 256;
+
+    /// <summary>The height of a level of so many millimetres in subunits (a tile is 2 m), rounded down: one number for the server and its clients.</summary>
+    public static int LevelHeight(int millimetres) => millimetres * SubunitsPerTile / 2000;
 
     /// <summary>DEVIATION(DV534): how far a weightless capsule's hand reaches, from its centre: half a tile (1 m at 2 m tiles).</summary>
     public const int HandReach = SubunitsPerTile / 2;

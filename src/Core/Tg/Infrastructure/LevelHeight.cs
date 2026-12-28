@@ -28,6 +28,9 @@ public sealed class LevelHeight
         Metres = metres;
     }
 
+    /// <summary>The height as the clients get it.</summary>
+    public int Millimetres => (int)Math.Round(Metres * 1000f);
+
     /// <summary>The height of a level of <paramref name="world"/> in tile pixels (the default's with no world).</summary>
     public static float Pixels(World world) => (world == null ? DefaultMetres : Of(world).Metres) * PixelsPerMetre;
 }

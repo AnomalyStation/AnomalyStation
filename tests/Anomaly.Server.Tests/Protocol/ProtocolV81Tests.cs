@@ -18,13 +18,14 @@ public class ProtocolV81Tests
         Assert.True(Codec.TryDecode(Codec.Encode(s), out Snapshot back, out ProtocolError error), error.ToString());
         Assert.Equal(Arc, back.Entities[0].Flight);
 
-        foreach (FlightArc arc in new[] { FlightArc.Rest(10.5, 5.8f, 8f, 1, 12f), FlightArc.None, Arc with { Friction = 0.006f, Gravity = 0f } })
+        foreach (FlightArc arc in new[] { FlightArc.Rest(10.5, 5.8f, 8f, 1, 12f), FlightArc.None, Arc with { VLift = 0f, Gravity = 0f, ToX = 0.1f, ToY = -0.05f, RampTicks = 10f },
+            FlightArc.Rest(10.5, 5.8f, 8f, 1, 0f) with { ToX = 0.1f, RampTicks = 10f }, Arc with { VX = 0f, VY = 0f } })
         {
             Delta d = Msg.Delta(11, changed: new[] { new EntityChange { Id = 4, Mask = NetField.Flight, Flight = arc } });
             Assert.True(Codec.TryDecode(Codec.Encode(d), out Delta changed, out error), error.ToString());
             Msg.AssertEqual(d, changed);
         }
-        foreach (FlightArc bad in new[] { Arc with { Gravity = -1f }, Arc with { VX = float.NaN }, Arc with { X0 = 1e6f } })
+        foreach (FlightArc bad in new[] { Arc with { Gravity = -1f }, Arc with { VX = float.NaN }, Arc with { X0 = 1e6f }, Arc with { ToX = float.NaN, RampTicks = 1f }, Arc with { RampTicks = float.PositiveInfinity } })
             Assert.Throws<ProtocolException>(() => Codec.Encode(Msg.Delta(11, changed: new[] { new EntityChange { Id = 4, Mask = NetField.Flight, Flight = bad } })));
     }
 
@@ -63,17 +64,23 @@ public class ProtocolV81Tests
     }
 
     [Fact]
-    public void AnArcIsAClosedFormItsFrictionStopsAndItsRestPointStays()
+    public void AnArcIsAClosedFormItsSpeedChangesEvenlyAndItsRestPointStays()
     {
         (double x, double y, double lift) = Arc.At(Arc.StartTick + 10);
         Assert.Equal(3 + 4, x, 4);
         Assert.Equal(8 - 1, y, 4);
         Assert.Equal(16 + 3.6 - 0.5 * 0.392 * 100, lift, 3);
-        var slide = new FlightArc(0, 4f, 8f, 1, 0f, 0.1f, 0f, 0f, 0f, 0.01f);
+        var slide = new FlightArc(0, 4f, 8f, 1, 0f, 0.1f, 0f, 0f, 0f, RampTicks: 10f);
         Assert.Equal(10, slide.StopTicks, 6);
-        Assert.Equal(4 + 0.5, slide.At(10).X, 6); // v^2 / 2f
+        Assert.Equal(4 + 0.375, slide.At(5).X, 6);
+        Assert.Equal(4 + 0.5, slide.At(10).X, 6); // half its speed on the way
         Assert.Equal(slide.At(10).X, slide.At(50).X, 9); // stopped
         Assert.Equal(0, slide.VelocityAt(20).VX);
+        var carried = FlightArc.Rest(0, 4f, 8f, 1, 0f) with { ToY = 0.1f, RampTicks = 10f };
+        Assert.True(carried.IsMoving);
+        Assert.Equal(double.PositiveInfinity, carried.StopTicks);
+        Assert.Equal((0.05, 0.1), (Math.Round(carried.VelocityAt(5).VY, 6), Math.Round(carried.VelocityAt(30).VY, 6)));
+        Assert.Equal(8 + 0.5 + 2, carried.At(30).Y, 6);
         FlightArc rest = FlightArc.Rest(3, 5.5f, 2f, 1, 12f);
         Assert.False(rest.IsMoving);
         Assert.Equal((5.5, 2.0, 12.0), rest.At(100));

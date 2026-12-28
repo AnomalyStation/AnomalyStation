@@ -30,6 +30,7 @@ public static partial class LocomotionSeam
         internal bool Busy;
         internal bool Bridging;
         internal int StrideTravel;
+        internal readonly Force Force = new(); // DV357
 
         // vehicle_move's cooldown_vehicle_move: the gate's answer holds until this tick, and its random direction (MECHA_INT_CONTROL_LOST).
         internal long GateAgainTick;
@@ -60,8 +61,16 @@ public static partial class LocomotionSeam
             h.Add(State.Slide.TargetY);
             h.Add((int)State.Slide.TicksLeft);
             h.Add((int)State.PressTimer);
+            if (Lean.Leans)
+            {
+                h.Add(Lean.X);
+                h.Add(Lean.Y);
+            }
             h.Add(State.VelX);
             h.Add(State.VelY);
+            h.Add(State.Height);
+            h.Add(State.VelH);
+            h.Add(Fall.Levels);
             h.Add(NextParams.TilesPerTick);
             h.Add(NextParams.CanMove);
             h.Add(Busy);
@@ -69,6 +78,8 @@ public static partial class LocomotionSeam
             h.Add(GateAgainTick);
             h.Add(GateAnswer);
             h.Add((int)GateDir);
+            Capsule.HashFlow(ref h, State.Flow);
+            Force.Hash(ref h);
             h.Add(ContactReady.Count);
             foreach (KeyValuePair<long, long> pair in ContactReady)
             {
@@ -77,10 +88,12 @@ public static partial class LocomotionSeam
             }
         }
 
-        // The tile the capsule stands for: a slide's target while it slides (tg already moved the mech there).
-        internal (int X, int Y, int Z) Tile => State.Slide.Active
-            ? (MotionMath.TileOf(State.Slide.TargetX), MotionMath.TileOf(State.Slide.TargetY), State.Z)
-            : (State.TileX, State.TileY, State.Z);
+        // DV2008: the tile the mech stands on for tg while its body leans over another.
+        internal Footing Lean;
+
+        internal readonly FallMark Fall = new();
+
+        internal (int X, int Y, int Z) Tile => TileOf(in State, Lean);
     }
 
     /// <summary>From now on the bridge walks <paramref name="mech"/> (its Initialize); a world without the locomotion phase keeps tg's tile steps.</summary>
@@ -171,7 +184,7 @@ public static partial class LocomotionSeam
                 continue;
             }
             if (!m.Busy)
-                FollowMech(m);
+                FollowMech(seam, m);
         }
     }
 
@@ -189,21 +202,26 @@ public static partial class LocomotionSeam
     }
 
     // The capsule follows a loc change tg made (a teleport, a drift, a push): tg's glide time for a neighbouring tile, else a snap.
-    private static void FollowMech(MechCapsule m)
+    private static void FollowMech(Seam seam, MechCapsule m)
     {
         turf here = get_turf(m.Mech) as turf;
         if (here == null)
             return;
         (int tx, int ty, int tz) = m.Tile;
-        if ((int)here.x == tx && (int)here.y == ty && (int)here.z == tz)
+        bool falls = m.Fall.New;
+        m.Fall.New = false;
+        if ((int)here.x == tx && (int)here.y == ty && (int)here.z == tz && !falls)
             return;
-        MotionStep.Displace(ref m.State, (int)here.x, (int)here.y, (int)here.z, GlideTicks(m.Mech.glide_size));
+        if ((int)here.z != tz && !falls)
+            m.Fall.Clear();
+        MotionStep.Displace(ref m.State, (int)here.x, (int)here.y, (int)here.z, GlideTicks(m.Mech.glide_size), seam.View, in MechBody, m.Lean.Leans ? 2 : 1, falls);
+        m.Lean = default;
     }
 
     private static MotionParams MechParamsOf(MechCapsule m, Seam seam, bool canMove)
     {
         float delay = Dm.num(m.Mech.movedelay);
-        return new MotionParams(MotionMath.TilesPerTickFor(delay, seam.SpeedScale), MotionMath.MechRadius, canMove, MoveDelayTicks(delay / seam.SpeedScale), Feel: seam.Feel);
+        return new MotionParams(MotionMath.TilesPerTickFor(delay, seam.SpeedScale), MotionMath.MechRadius, canMove, MoveDelayTicks(delay / seam.SpeedScale), Floats: Floats(m.Mech), Feel: seam.Feel);
     }
 
     private static async DmTask StepMech(World world, Seam seam, MechCapsule m)
@@ -212,7 +230,7 @@ public static partial class LocomotionSeam
         try
         {
             obj_vehicle_sealed_mecha mech = m.Mech;
-            FollowMech(m);
+            FollowMech(seam, m);
             ForgetOldMechContacts(m, world.Tick);
             MotionInput frame = m.Driver != null && seam.Capsules.TryGetValue(m.Driver.dm_id, out Capsule pilot) ? pilot.Frame : MotionInput.Idle(0, m.State.Yaw);
             byte wishDir = WishDir(frame.MoveX, frame.MoveY);
@@ -228,6 +246,14 @@ public static partial class LocomotionSeam
                 if (!QDELETED(mech))
                     m.NextParams = MechParamsOf(m, seam, false);
                 return;
+            }
+
+            if (MayStandUnder(world, mech, in m.State, m.Lean, out turf under, out byte side))
+            {
+                if (await MechMove(m, under, side, seam.SpeedScale))
+                    m.Lean = default;
+                if (QDELETED(mech) || mech.loc is not turf)
+                    return;
             }
 
             // tg's vehicle_move up to its step, at its cadence: the step's energy and the parts' messages come once a move delay
@@ -261,6 +287,8 @@ public static partial class LocomotionSeam
                     return;
             }
 
+            m.State.Flow = await FlowOf(world, seam, mech, m.Force, m.State, !Dm.truthy(mech.has_gravity()));
+            bool flows = m.State.Flow.Active;
             MotionParams parameters = MechParamsOf(m, seam, canMove);
             var events = new MotionEvents();
             int fromX = m.State.X, fromY = m.State.Y;
@@ -268,7 +296,7 @@ public static partial class LocomotionSeam
             MotionStep.Step(ref m.State, in frame, in parameters, seam.View, events, m.Id);
             if (!turns)
                 m.State.Yaw = yawBefore; // the replicated yaw is the armour's; a prediction steps its own view's, and only the position is reconciled
-            await ApplyMechEvents(world, seam, m, events, parameters, MovedDir(m.State.X - fromX, m.State.Y - fromY, wishDir));
+            await ApplyMechEvents(world, seam, m, events, parameters, MovedDir(m.State.X - fromX, m.State.Y - fromY, wishDir), flows);
             if (QDELETED(mech))
                 return;
             if (!m.State.Slide.Active)
@@ -281,7 +309,10 @@ public static partial class LocomotionSeam
                     mech.play_stepsound();
                 }
             }
-            FollowMech(m);
+            await Falls(world, seam, m.Fall, mech, m.State);
+            if (QDELETED(mech))
+                return;
+            FollowMech(seam, m);
             m.NextParams = MechParamsOf(m, seam, canMove);
         }
         finally
@@ -307,14 +338,15 @@ public static partial class LocomotionSeam
             m.ContactReady.Remove(id);
     }
 
-    // As ApplyEvents for a mob: a crossing is tg's Move, a refused one clamps the capsule back; a press is a Move into the blocked tile, so Bump runs
+    // As ApplyEvents for a mob: a crossing is tg's Move, a refused one clamps the capsule back; a press is the Bump of the thing in its way
     // (doors open by the occupants' access, try_bumpsmash); a contact is the Bump tg's dense mech gives a body in its way.
-    private static async DmTask ApplyMechEvents(World world, Seam seam, MechCapsule m, MotionEvents events, MotionParams parameters, byte movingDir)
+    private static async DmTask ApplyMechEvents(World world, Seam seam, MechCapsule m, MotionEvents events, MotionParams parameters, byte movingDir, bool flows)
     {
         obj_vehicle_sealed_mecha mech = m.Mech;
         int z = m.State.Z;
         bool moving = true;
         mech.capsule_bump_dir = movingDir;
+        atom_movable[] pressed = PressedThings(world, events, z);
         for (int i = 0; i < events.Count; i++)
         {
             if (QDELETED(mech))
@@ -326,28 +358,37 @@ public static partial class LocomotionSeam
                 {
                     if (!moving)
                         break;
-                    if (!MechStandsOn(mech, e.FromX, e.FromY, z))
+                    (int x, int y) = m.Lean.Of(e.FromX, e.FromY);
+                    if (!MechStandsOn(mech, x, y, z))
                     {
                         moving = false;
                         break;
                     }
-                    if (!await MechMove(m, locate(e.ToX, e.ToY, z), e.Dir, seam.SpeedScale))
+                    Passage passage = Cross(world, mech, new Footing(x, y), e.ToX, e.ToY, z, e.Dir, out turf to, out byte dir, out Footing then);
+                    if (passage == Passage.Stays || passage == Passage.Moves && await MechMove(m, to, dir, seam.SpeedScale, flows))
+                        m.Lean = then;
+                    else
                     {
                         moving = false;
-                        if (MechStandsOn(mech, e.FromX, e.FromY, z))
-                            MotionStep.ClampToTile(ref m.State, e.FromX, e.FromY, MotionMath.MechRadius);
+                        if (MechStandsOn(mech, x, y, z))
+                            MotionStep.ClampToTile(ref m.State, e.FromX, e.FromY, m.Lean.Leans ? 0f : MotionMath.MechRadius);
                     }
                     break;
                 }
                 case MotionEventKind.Pressing:
                 {
-                    if (!moving || !MechStandsOn(mech, e.FromX, e.FromY, z))
+                    (int x, int y) = m.Lean.Of(e.FromX, e.FromY);
+                    if (!moving || !MechStandsOn(mech, x, y, z) || Pressed(world, mech, in e, pressed?[i], z, out turf through) is not { } thing)
                         break;
-                    turf to = locate(e.ToX, e.ToY, z);
-                    if (to == null)
-                        break;
-                    if (await MechMove(m, to, e.Dir, seam.SpeedScale))
-                        moving = false; // the face was not blocked after all: the capsule follows loc
+                    if (through != null)
+                        moving &= !await MechMove(m, through, e.Dir, seam.SpeedScale); // tg lets it through: the capsule follows loc
+                    else
+                    {
+                        mech.set_glide_size(DELAY_TO_GLIDE_SIZE(Dm.num(mech.movedelay) / seam.SpeedScale));
+                        m.Bridging = true;
+                        try { await Attempt(mech, thing, x, y, e); }
+                        finally { m.Bridging = false; }
+                    }
                     break;
                 }
                 case MotionEventKind.Contact:
@@ -372,8 +413,8 @@ public static partial class LocomotionSeam
         => mech.loc is turf t && (int)t.x == x && (int)t.y == y && (int)t.z == z;
 
     // tg's step of the mech: vehicle_move's set_glide_size and Move, update_dir FALSE (DV15: the view owns dir). PASSMOB and PASSVEHICLE for the call: the bodies
-    // on the tile are capsules, met by the circles (DV16's reason). True when it stands on that turf after it.
-    private static async DmTask<bool> MechMove(MechCapsule m, turf to, byte dir, float speedScale)
+    // on the tile are capsules, met by the circles (DV16's reason). One in a flow starts no drift (DV357). True when it stands on that turf after it.
+    private static async DmTask<bool> MechMove(MechCapsule m, turf to, byte dir, float speedScale, bool flows = false)
     {
         if (to == null)
             return false;
@@ -383,6 +424,9 @@ public static partial class LocomotionSeam
         Dm.combine(ref mech.pass_flags, PASSMOB);
         Dm.combine(ref mech.pass_flags, PASSVEHICLE);
         m.Bridging = true;
+        float inertia = mech.inertia_moving;
+        if (flows)
+            mech.inertia_moving = TRUE;
         object moved;
         try
         {
@@ -392,6 +436,7 @@ public static partial class LocomotionSeam
         {
             m.Bridging = false;
             mech.pass_flags = pass;
+            mech.inertia_moving = inertia;
         }
         return Dm.truthy(moved) && ReferenceEquals(mech.loc, to);
     }

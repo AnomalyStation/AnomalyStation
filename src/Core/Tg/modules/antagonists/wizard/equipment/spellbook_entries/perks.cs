@@ -239,10 +239,10 @@ public partial class obj_effect_wizard_magnetism : obj_effect
         var things = Dm.sub(orange(5, wizard), orange(1, wizard));
         foreach (var item in Dm.each<obj>(things))
             if (!Dm.truthy(item.anchored))
-                Waiting.Detach(step_towards(item, wizard));
+                Waiting.Detach(LocomotionSeam.PullOrStep(item, wizard)); // DEVIATION(DV416)
         foreach (var living in Dm.each<mob_living>(things))
             if (living != wizard && !Dm.truthy(living.mob_negates_gravity()))
-                Waiting.Detach(step_towards(living, wizard));
+                Waiting.Detach(LocomotionSeam.PullOrStep(living, wizard)); // DEVIATION(DV357)
         return null;
     }
 

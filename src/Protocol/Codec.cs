@@ -54,8 +54,8 @@ public static partial class Codec
     private const int MinTurfRunBytes = 2;
 
     // The most bytes one list item takes, for the size estimates (ids at 10 bytes, every count at its widest).
-    private const int MaxEntityStateFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10;
-    private const int MaxEntityChangeFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10;
+    private const int MaxEntityStateFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
+    private const int MaxEntityChangeFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10 + 1;
     private const int MaxDespawnBytes = 10;
     private const int MaxTurfRunBytes = 5 + 5;
 
@@ -261,7 +261,7 @@ public static partial class Codec
         foreach (string type in message.TurfTypes)
             size += 10 + MaxUtf8(type, Limits.MaxTypePathBytes);
         return size + (long)message.Runs.Count * MaxTurfRunBytes + (long)message.AppearanceRuns.Count * MaxTurfRunBytes
-            + (message.SolidBits?.Length ?? 0) + MaxMapGridV3Size(message) + MaxMapGridV5Size(message) + CeilingBytes(message.Ceilings) + NoParallaxBytes(message) + LinkedBelowBytes(message) + MapLookBytes(message) + WallHeightBytes + TurfLightBytes(message.TurfLights);
+            + (message.SolidBits?.Length ?? 0) + MaxMapGridV3Size(message) + MaxMapGridV127Size(message) + MaxMapGridV5Size(message) + CeilingBytes(message.Ceilings) + NoParallaxBytes(message) + LinkedBelowBytes(message) + MapLookBytes(message) + WallHeightBytes + TurfLightBytes(message.TurfLights);
     }
 
     public static int Encode(MapGrid message, Span<byte> destination)
@@ -332,6 +332,7 @@ public static partial class Codec
         w.WriteVarUInt((ulong)bits.Length);
         w.WriteBytes(bits);
         WriteMapGridV3(ref w, message, cells);
+        WriteMapGridV127(ref w, message, cells);
         WriteMapGridV5(ref w, message, cells);
         foreach (var c in message.Ceilings)
             if (c.X > message.Width || c.Y > message.Height || c.Z > message.Levels) throw Bad("ceiling outside map");
@@ -428,6 +429,7 @@ public static partial class Codec
             }
 
             ReadMapGridV3(ref r, grid, cells);
+            ReadMapGridV127(ref r, grid, cells);
             ReadMapGridV5(ref r, grid, cells);
             ReadCeilings(ref r, grid.Ceilings, cells);
             foreach (var c in grid.Ceilings)
@@ -939,7 +941,7 @@ public static partial class Codec
 
     // [id diff] [varuint type] [varuint x] [varuint y] [varuint z] [u8 dir] [str name] [f32 glide] [varuint ticks since the last move]
     // [u8 flags: bit 0 capsule (position), bit 1 posture, bit 2 light, bit 3 entity flags (version 4); the rest zero]
-    //     if capsule: [u16 posX] [u16 posY] [u8 yaw]       if posture: [u8 posture]
+    //     if capsule: [u16 posX] [u16 posY] [u8 yaw] [u8 radius] (version 126)       if posture: [u8 posture]
     // [varuint appearance]   (a public table index, 0 for none)
     //     if light: a light      if entity flags: [u8 EntityFlags, not 0]
     // version 8: flags bit 4, a flick; version 9: bit 5, an animation; version 10: bit 6, a visual: [varuint host id, 0 for its turf]
@@ -967,7 +969,11 @@ public static partial class Codec
             {
                 WritePos(ref w, e.PosX, e.PosY);
                 w.WriteByte(e.Yaw);
+                w.WriteByte(e.Radius);
+                WriteHeight(ref w, e.Height);
             }
+            else if (e.Radius != 0 || e.Height != 0)
+                throw Bad("an entity without a position of its own has a body's radius or height");
 
             if (e.Posture != 0)
             {
@@ -1031,11 +1037,14 @@ public static partial class Codec
             byte flags = r.ReadByte();
 
             int posX = x * MotionMath.SubunitsPerTile, posY = y * MotionMath.SubunitsPerTile;
-            byte yaw = 0;
+            byte yaw = 0, radius = 0;
+            short height = 0;
             if ((flags & 1) != 0)
             {
                 ReadPos(ref r, out posX, out posY);
                 yaw = r.ReadByte();
+                radius = r.ReadByte();
+                height = ReadHeight(ref r);
             }
 
             byte posture = 0;
@@ -1106,7 +1115,9 @@ public static partial class Codec
                 HasPos = (flags & 1) != 0,
                 PosX = posX,
                 PosY = posY,
+                Height = height,
                 Yaw = yaw,
+                Radius = radius,
                 Posture = posture,
                 Appearance = appearance,
                 Light = light,
@@ -1144,7 +1155,7 @@ public static partial class Codec
         NetField.Pos, NetField.Yaw, NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.LastMoveTick,
         NetField.Appearance, NetField.Posture, NetField.Name, NetField.GlideSize, NetField.Light, NetField.Flags, NetField.Flick,
         NetField.Animation, NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight,
-        NetField.GasColour, NetField.Mount, NetField.VisChildren,
+        NetField.GasColour, NetField.Mount, NetField.VisChildren, NetField.Radius,
     };
 
     private static uint ToWireMask(NetField mask)
@@ -1172,7 +1183,10 @@ public static partial class Codec
             throw Bad("a change mask that is empty or holds a bit that is not a changeable field");
         w.WriteVarUInt(ToWireMask(mask));
         if ((mask & NetField.Pos) != 0)
+        {
             WritePos(ref w, change.PosX, change.PosY);
+            WriteHeight(ref w, change.Height);
+        }
         if ((mask & NetField.Yaw) != 0)
             w.WriteByte(change.Yaw);
         if ((mask & NetField.X) != 0)
@@ -1235,6 +1249,8 @@ public static partial class Codec
             WriteMount(ref w, change.Mount, change.Id);
         if ((mask & NetField.VisChildren) != 0)
             WriteChangedChildren(ref w, change.VisChildren);
+        if ((mask & NetField.Radius) != 0)
+            w.WriteByte(change.Radius);
     }
 
     // Version 10: a visual's host is the id of the entity it is drawn on, or 0 for its own turf; never itself, never negative.
@@ -1283,7 +1299,10 @@ public static partial class Codec
         NetField mask = FromWireMask((uint)bits);
         var change = new EntityChange { Id = id, Mask = mask };
         if ((mask & NetField.Pos) != 0)
+        {
             ReadPos(ref r, out change.PosX, out change.PosY);
+            change.Height = ReadHeight(ref r);
+        }
         if ((mask & NetField.Yaw) != 0)
             change.Yaw = r.ReadByte();
         if ((mask & NetField.X) != 0)
@@ -1346,6 +1365,8 @@ public static partial class Codec
             change.Mount = ReadMount(ref r, change.Id);
         if ((mask & NetField.VisChildren) != 0)
             change.VisChildren = ReadChangedChildren(ref r);
+        if ((mask & NetField.Radius) != 0)
+            change.Radius = r.ReadByte();
 
         return change;
     }

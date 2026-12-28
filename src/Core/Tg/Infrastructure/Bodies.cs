@@ -55,7 +55,7 @@ public sealed class Bodies
             level.Clear();
         foreach (atom_movable thing in All(_world))
         {
-            (double x, double y, int z, _) = PlaceOf(_world, thing);
+            (double x, double y, int z, _, _) = PlaceOf(_world, thing);
             _now[thing.dm_id] = (x, y, z);
             if (!_levels.TryGetValue(z, out List<Body> level))
                 _levels[z] = level = new List<Body>();
@@ -79,18 +79,39 @@ public sealed class Bodies
     }
 
     /// <summary>
-    /// The middle of a body (absolute tile pixels), its level and the way it faces: its capsule's, else its tile's and its <c>dir</c>'s. A capsule follows a teleport
-    /// only when the bodies move next, so one farther than a tile from its mob is not where the mob is.
+    /// The middle of a body (absolute tile pixels), its level, the way it faces and how high over the level's floor its feet are (tile pixels): its capsule's, else its
+    /// tile's, its <c>dir</c>'s and what it stands on. A capsule follows a teleport only when the bodies move next, so one farther than a tile from its mob is not where
+    /// the mob is.
     /// </summary>
-    internal static (double X, double Y, int Z, byte Yaw) PlaceOf(World world, atom_movable thing)
-        => LocomotionSeam.TryGetState(world, thing.dm_id, out MotionState state, out _) && thing.dm_loc_raw is turf on
-                && state.Z == (int)on.z && Math.Abs(state.TileX - on.x) <= 1 && Math.Abs(state.TileY - on.y) <= 1
-            ? (state.X / 8.0, state.Y / 8.0, state.Z, (byte)(state.Yaw >> 8))
-            : (Dm.num(thing.x) * ShotGeometry.PixelsPerTile, Dm.num(thing.y) * ShotGeometry.PixelsPerTile, (int)Dm.num(thing.z), ShotGeometry.YawOfDir((byte)Dm.num(thing.dir)));
+    internal static (double X, double Y, int Z, byte Yaw, double Up) PlaceOf(World world, atom_movable thing)
+    {
+        if (LocomotionSeam.TryGetState(world, thing.dm_id, out MotionState state, out _) && thing.dm_loc_raw is turf on
+                && state.Z == (int)on.z && Math.Abs(state.TileX - on.x) <= 1 && Math.Abs(state.TileY - on.y) <= 1)
+            return (state.X / 8.0, state.Y / 8.0, state.Z, (byte)(state.Yaw >> 8), state.Height / 8.0);
+        (double x, double y) = (Dm.num(thing.x) * ShotGeometry.PixelsPerTile, Dm.num(thing.y) * ShotGeometry.PixelsPerTile);
+        // (one buckled to a machine gun or a spike stands beside it, not on it)
+        double up = thing is mob_living or obj_vehicle && thing.dm_loc_raw is turf tile ? Under(world, tile, x, y, lying: false, out _, (thing as mob_living)?.buckled) : 0;
+        return (x, y, (int)Dm.num(thing.z), ShotGeometry.YawOfDir((byte)Dm.num(thing.dir)), up);
+    }
+
+    /// <summary>How high over its level's floor (tile pixels) a body is: its feet, a lying one on the bed or the table under it.</summary>
+    internal static double UpOf(World world, atom_movable body)
+    {
+        (double x, double y, int z, _, double up) = PlaceOf(world, body);
+        return body is mob_living living && DeadBasicLying.Lies(living)
+            ? Math.Max(up, Under(world, MapView.TurfAt(world, TileOf(x), TileOf(y), z), x, y, lying: true, out _)) : up;
+    }
+
+    /// <summary>The levels whose bodies a line on a level may meet: one on the stairs reaches into the next, and one seen a moment ago may have left for it.</summary>
+    internal static (int From, int To) LevelsAround(World world, int z) => (MapView.LinkedBelow(world, z) ? z - 1 : z, MapView.LinkedBelow(world, z + 1) ? z + 1 : z);
+
+    /// <summary>Whether a body at a point of a level may reach into <paramref name="level"/>: it is on it, or under a hole in its floor.</summary>
+    internal static bool ReachesInto(World world, int level, double x, double y, int z)
+        => z == level || z == level - 1 && MapView.TurfAt(world, TileOf(x), TileOf(y), z) is turf under && FlightSeam.OpensUp(under);
 
     /// <summary>
-    /// How high over its level's floor (tile pixels) a body at an absolute point stands or lies, as the client draws it: up the stairs' flight, on a table or what else
-    /// it climbed, a lying one on a bed (<paramref name="bed"/>, null for none).
+    /// How high over its level's floor (tile pixels) the thing under an absolute point holds a body, as the client draws it: the stairs' flight, a table or what else one
+    /// climbs, for a lying one a bed (<paramref name="bed"/>, null for none).
     /// </summary>
     internal static double Under(World world, turf on, double x, double y, bool lying, out ShapeIndex.Solid bed, atom_movable beside = null)
     {
@@ -119,10 +140,6 @@ public sealed class Bodies
         return top * 16;
     }
 
-    /// <summary>How high a standing body at a point of a level stands: one buckled to a machine gun or a spike stands beside it, not on it.</summary>
-    internal static double Under(World world, atom_movable body, double x, double y, int z)
-        => Under(world, MapView.TurfAt(world, TileOf(x), TileOf(y), z), x, y, lying: false, out _, (body as mob_living)?.buckled);
-
     /// <summary>
     /// The pixels a creature or an exosuit is drawn with, seen from a side (<paramref name="dir"/>, the frame shown); null when its icon has none in the table.
     /// </summary>
@@ -141,12 +158,12 @@ public sealed class Bodies
     private const float LyingHalfLength = 0.7f, LyingHalfWidth = 0.25f, LyingHeight = 0.5f;
 
     /// <summary>
-    /// The box a body lying at an absolute point fills, along its length (its own x points to the head, its z to the head's right), on what it lies on. A human is
-    /// drawn as a card that rolls toward the eye; the box is the body it stands for.
+    /// The box a body lying at an absolute point fills, along its length (its own x points to the head, its z to the head's right), on what it lies on
+    /// (<paramref name="feet"/>: how high its capsule is). A human is drawn as a card that rolls toward the eye; the box is the body it stands for.
     /// </summary>
-    internal static ShapePart LyingBox(World world, mob_living body, double x, double y, int z, byte yaw)
+    internal static ShapePart LyingBox(World world, mob_living body, double x, double y, int z, byte yaw, double feet)
     {
-        Rest rest = RestOf(world, body, x, y, z, yaw);
+        Rest rest = RestOf(world, body, x, y, z, yaw, feet);
         (float length, float width, float height) = (LyingHalfLength, LyingHalfWidth, LyingHeight);
         if (body is not mob_living_carbon && PictureOf(body, 2) is { } picture)
         {
@@ -169,7 +186,7 @@ public sealed class Bodies
     /// </summary>
     internal readonly record struct Rest(double X, double Y, double Up, double HeadEast, double HeadNorth, bool OnTop, string Bed);
 
-    internal static Rest RestOf(World world, mob_living body, double x, double y, int z, byte yaw)
+    internal static Rest RestOf(World world, mob_living body, double x, double y, int z, byte yaw, double feet)
     {
         turf on = MapView.TurfAt(world, TileOf(x), TileOf(y), z);
         double up = Under(world, on, x, y, lying: true, out ShapeIndex.Solid bed);
@@ -185,7 +202,7 @@ public sealed class Bodies
             }
             (x, y) = (x + (middle.X + 1) * 16 - bed.On.x * ShotGeometry.PixelsPerTile, y + (1 - middle.Z) * 16 - bed.On.y * ShotGeometry.PixelsPerTile);
         }
-        return new Rest(x, y, up, east, north, onTop, bed?.Model.Id);
+        return new Rest(x, y, Math.Max(up, feet), east, north, onTop, bed?.Model.Id);
     }
 
     /// <summary>The way a lying body's head points, east and north: along the bed it lies on, else the way it fell or crawls (<see cref="LyingFacing"/>).</summary>

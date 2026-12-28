@@ -191,7 +191,7 @@ public class FlightTests
     {
         var r = new T2Room(4404);
         obj_item it = HandsTests.Item(r, 4, 8, "paper");
-        Assert.True(r.In(() => FlightSeam.Push(it, EAST, 100)));
+        r.In(() => it.experience_pressure_difference(200f, EAST));
         var points = Track(r, it, 80);
         Assert.True(points.Count > 3);
         r.In(() =>
@@ -234,9 +234,9 @@ public class FlightTests
         r.AssertNoRuntimes();
     }
 
-    // Crates the air blew against each other were drawn inside one another: a thing that fills its tile moves by tg's tile steps
+    // Crates the air blew against each other were drawn inside one another: a thing that fills its tile leaves its middle only for a tile that is free
     [Fact]
-    public void ABigThingTheAirPushesStepsByTilesAndNeverIntoAnother()
+    public void ABigThingTheAirPushesNeverSlidesIntoAnother()
     {
         var r = new T2Room(4406);
         var blown = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(4, 8, 1)));
@@ -255,11 +255,7 @@ public class FlightTests
         for (int pass = 0; pass < 3; pass++)
         {
             r.In(() => blown.experience_pressure_difference(200f, EAST));
-            for (int i = 0; i < 4; i++)
-            {
-                r.In(() => Assert.True(blown.dm_flight.IsNone, "it slides off its tile's middle"));
-                r.Step();
-            }
+            r.Step(4);
         }
         r.In(() => Assert.True(Dm.num(blown.x) > 4, "the way is free and it was not blown on"));
         r.AssertNoRuntimes();

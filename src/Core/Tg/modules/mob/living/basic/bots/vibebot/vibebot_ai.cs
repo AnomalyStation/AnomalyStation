@@ -72,7 +72,7 @@ public partial class datum_bt_node_ai_behavior_vibebot_party : datum_bt_node_ai_
         mob_living living_target = controller.blackboard[target_key] as mob_living;
         if (QDELETED(living_target))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
-        if (Dm.num(get_dist(controller.pawn, living_target)) > 1)
+        if (!Reach.IsNear(controller.pawn, living_target)) // DEVIATION(DV2007)
             return AI_BEHAVIOR_INSTANT;
         datum_action_cooldown ability = controller.blackboard[ability_key] as datum_action_cooldown;
         if (ability != null)

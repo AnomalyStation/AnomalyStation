@@ -15,6 +15,14 @@ client's top-right corner, in its window title and in the first line of the serv
 - A fire alarm or a light switch reacts only to a click on itself, no longer to one anywhere on the wall it hangs on.
 - The crosshair reaches as far as you see, on every level: anything in view can be examined, pointed at and aimed at.
 - Shots and thrown items hit what they visibly touch: they pass between a chair's legs, over a table or beside a locker, and hit its door.
+- Animals, monsters and bots walk smoothly like players, with bodies as wide as they look, and pets step out of your way.
+- You walk past lockers, into doorways and round corners as they look: bodies stop at the things themselves, not at the edge of their tile.
+- A closing locker or scanner takes only someone who stands in it, not someone beside it.
+- You stand on tables and crates at their real height, step from one to the next, and fall by gravity with the speed you ran off the edge.
+- Stairs are real slopes with closed sides: walk up from the low end; whoever is high on them can be hit from the floor above.
+- A shove sends someone sliding two metres straight away from you: into a wall, a person or an open locker, or over an edge.
+- Peels, glass, traps and mines react when a foot comes down on them, not when somebody walks past; a mine blows when the foot leaves it.
+- Wind, gravity pulls and black holes carry people, items, crates and torn-out walls in one smooth motion, without jerks and pauses.
 - Space helmets and sealed MODsuit helmets show their rim around the first-person view; it slides down when put on and up when taken off.
 - A lowered welding mask shows its window frame around the view, in pixel art like the space helmet's rim.
 - A welding mask and other things that darken the view darken what you hold only half as much.
@@ -23,6 +31,9 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Buttons and signs no longer hang in the gap between two windows that stand back to back.
+- Plastic flaps hang across the passage they are in instead of along it.
+- An aimed shot by someone who stands on a table starts at their eyes, not lower.
+- The deployed blade of a tram's spoiler is no longer drawn a hundred thousand times too large.
 - Wall lamps no longer shine through their wall as bright circles on the floor and ceiling behind it on low graphics.
 - The exosuit fabricator prints mech parts and equipment: a Ripley can be built from the start of the round, the other mechs once researched.
 - A player who pulls a crate or a locker no longer hops up and down in other players' view.

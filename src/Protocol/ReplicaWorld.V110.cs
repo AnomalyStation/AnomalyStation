@@ -36,6 +36,8 @@ public sealed partial class ReplicaWorld
                 throw Bad("a map growth's turf type table does not extend the replica's");
         if (grid.BaseLights.Count < _baseLights.Count || grid.BaseLights.Count > Limits.MaxBaseLightEntries)
             throw Bad("a map growth's base-light table does not extend the replica's");
+        if (grid.Shapes.Count < _shapes.Count)
+            throw Bad("a map growth's table of shapes does not extend the replica's");
         if (grid.GasKinds.Count < _gasKinds.Count || grid.GasKinds.Count > Limits.MaxGasKinds)
             throw Bad("a map growth's gas kinds table does not extend the replica's");
         byte[] solid = grid.SolidBits ?? Array.Empty<byte>();
@@ -59,6 +61,7 @@ public sealed partial class ReplicaWorld
         foreach (ushort index in bases)
             if (index > grid.BaseLights.Count)
                 throw Bad("a map base-light index outside the table");
+        ushort[] shapes = ShapesOf(grid, sent);
         uint[] looks = null;
         uint maxLook = 0;
         if (grid.AppearanceRuns.Count > 0)
@@ -98,12 +101,16 @@ public sealed partial class ReplicaWorld
         _flags = growth.Relay(_flags) ?? new ushort[cells];
         _baseLightCells = growth.Relay(_baseLightCells) ?? new ushort[cells];
         _turfTypeCells = growth.Relay(_turfTypeCells) ?? new int[cells];
+        _shapeCells = growth.Relay(_shapeCells) ?? new ushort[cells];
         for (int k = 0; k < sent; k++)
         {
             _flags[fresh[k]] = flags[k];
             _baseLightCells[fresh[k]] = bases[k];
             _turfTypeCells[fresh[k]] = types[k];
+            _shapeCells[fresh[k]] = shapes[k];
         }
+        _shapes.Clear();
+        _shapes.AddRange(grid.Shapes);
         _turfTypes.Clear();
         _turfTypes.AddRange(grid.TurfTypes);
         _baseLights.Clear();
@@ -113,8 +120,7 @@ public sealed partial class ReplicaWorld
         growth.Rekey(_gasCells);
         growth.Rekey(_airflow);
         growth.Rekey(_airflowVents);
-        growth.Rekey(_passableGuess);
-        growth.Rekey(_solidGuess);
+        growth.Rekey(_cellGuess);
 
         // The map the replica holds now: the new size, the levels' traits as the message has them, the old look and wall height.
         _map = new MapGrid
@@ -157,6 +163,8 @@ public sealed partial class ReplicaWorld
         map.BaseLights.AddRange(_baseLights);
         AddRuns(map.BaseLightRuns, _baseLightCells.Length, i => _baseLightCells[i]);
         map.Starlight = _starlight;
+        map.Shapes.AddRange(_shapes);
+        AddRuns(map.ShapeRuns, _shapeCells.Length, i => _shapeCells[i]);
         map.GasKinds.AddRange(_gasKinds);
         map.GasCells.AddRange(GasCells.OrderBy(c => c.Z).ThenBy(c => c.Y).ThenBy(c => c.X).Select(c => new CellGasChange(c.X, c.Y, c.Z, c.Gases)));
         foreach (var c in _ceilings.OrderBy(e => e.Key.Item3).ThenBy(e => e.Key.Item2).ThenBy(e => e.Key.Item1))

@@ -523,7 +523,7 @@ public partial class GameScene
     // the ray from the own eye (the camera layer's: lower lying, a small body's own) through what the camera's ray hit (the ray's end without a hit)
     private PickRay EyeRay(in PickRay ray, float ox, float oy, int z, in PickHit _hit)
     {
-        double eastE = TileSpace.WorldX(ox), northE = -TileSpace.WorldZ(oy), upE = _session.Camera.EyeHeight;
+        double eastE = TileSpace.WorldX(ox), northE = -TileSpace.WorldZ(oy), upE = _session.Camera.EyeHeight + _eyeLift;
         double tx = _hit.IsHit ? _hit.HitEast : ray.OriginEast + ray.DirEast * ray.MaxMetres;
         double ty = _hit.IsHit ? _hit.HitNorth : ray.OriginNorth + ray.DirNorth * ray.MaxMetres;
         // (a hit on another level: its height is over that level's floor, D325)

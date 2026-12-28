@@ -2201,7 +2201,7 @@
         "Side panel trim.003": {"file": "structures/tram/tram_spoiler.glb", "node": "Side panel trim.003"},
         "Blade carriage": {"file": "structures/tram/tram_spoiler.glb", "node": "Blade carriage", "pivot": true, "move": [-0.56, 0.0, 0.56]},
         "Exposed sliding blade 00": {"file": "structures/tram/tram_spoiler.glb", "node": "Exposed sliding blade 00", "pivot": true, "openScale": [0.0, 0.0, 0.0], "exceptStates": ["tram-spoiler-deployed", "tram-spoiler-welded"]},
-        "Exposed sliding blade 11": {"file": "structures/tram/tram_spoiler.glb", "node": "Exposed sliding blade 11", "pivot": true, "openScale": [100000.0025, 100000.0025, 100000.0025], "states": ["tram-spoiler-deployed", "tram-spoiler-welded"]},
+        "Exposed sliding blade 11": {"file": "structures/tram/tram_spoiler.glb", "node": "Exposed sliding blade 11", "states": ["tram-spoiler-deployed", "tram-spoiler-welded"]},
         "Status welded seam": {"file": "structures/tram/tram_spoiler.glb", "node": "Status welded seam", "states": ["tram-spoiler-welded"]}
       }
     },
@@ -8449,6 +8449,7 @@
     {
       // tg's plastic flaps (plasticflaps.dm; structures/transport): a frame across the tile with four strips, a tile wide and a wall high.
       "id": "plastic_flaps",
+      "dir": { "acrossPassage": true },
       "icons": [ "icons/obj/structures.dmi" ],
       "states": [ "plasticflaps" ],
       "rule": "single",

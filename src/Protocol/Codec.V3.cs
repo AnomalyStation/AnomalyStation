@@ -28,7 +28,7 @@ public static partial class Codec
 
     private const int PartV3 = 32;
     private const int V3Flags = 1, V3NewBaseLights = 2, V3BaseLightChanges = 4, V3NewTurfTypes = 8, V3TurfTypeChanges = 16, V3Starlight = 32;
-    private const int V3All = 63;
+    private const int V3All = 255; // 64 and 128: the shapes (Codec.V127.cs)
 
     private static void WriteLight(ref WireWriter w, in LightState light)
     {
@@ -171,12 +171,12 @@ public static partial class Codec
 
     private static bool HasDeltaV3(Delta d) =>
         d.CellFlagsChanged.Count > 0 || d.NewBaseLights.Count > 0 || d.BaseLightChanged.Count > 0 || d.NewTurfTypes.Count > 0
-        || d.TurfTypeChanged.Count > 0 || d.StarlightChanged.HasValue;
+        || d.TurfTypeChanged.Count > 0 || d.StarlightChanged.HasValue || d.NewShapes.Count > 0 || d.CellShapeChanged.Count > 0;
 
     private static long MaxDeltaV3Size(Delta d) =>
         1 + 10 + 10 + (long)d.CellFlagsChanged.Count * (5 + 5 + 5 + 3) + 10 + 10 + (long)d.NewBaseLights.Count * 4
         + 10 + (long)d.BaseLightChanged.Count * (5 + 5 + 5 + 5) + 10 + 10 + MaxNewTurfTypeBytes(d)
-        + 10 + (long)d.TurfTypeChanged.Count * (5 + 5 + 5 + 5) + MaxLightBytes;
+        + 10 + (long)d.TurfTypeChanged.Count * (5 + 5 + 5 + 5) + MaxLightBytes + MaxDeltaV127Size(d);
 
     private static long MaxNewTurfTypeBytes(Delta d)
     {
@@ -186,13 +186,14 @@ public static partial class Codec
         return size;
     }
 
-    private static int V3CellChanges(Delta d) => d.CellFlagsChanged.Count + d.BaseLightChanged.Count + d.TurfTypeChanged.Count;
+    private static int V3CellChanges(Delta d) => d.CellFlagsChanged.Count + d.BaseLightChanged.Count + d.TurfTypeChanged.Count + d.CellShapeChanged.Count;
 
     private static void WriteDeltaV3(ref WireWriter w, Delta d)
     {
         int v3 = (d.CellFlagsChanged.Count > 0 ? V3Flags : 0) | (d.NewBaseLights.Count > 0 ? V3NewBaseLights : 0)
             | (d.BaseLightChanged.Count > 0 ? V3BaseLightChanges : 0) | (d.NewTurfTypes.Count > 0 ? V3NewTurfTypes : 0)
-            | (d.TurfTypeChanged.Count > 0 ? V3TurfTypeChanges : 0) | (d.StarlightChanged.HasValue ? V3Starlight : 0);
+            | (d.TurfTypeChanged.Count > 0 ? V3TurfTypeChanges : 0) | (d.StarlightChanged.HasValue ? V3Starlight : 0)
+            | (d.NewShapes.Count > 0 ? V3NewShapes : 0) | (d.CellShapeChanged.Count > 0 ? V3ShapeChanges : 0);
         w.WriteByte((byte)v3);
         if ((v3 & V3Flags) != 0)
         {
@@ -202,7 +203,7 @@ public static partial class Codec
                 if ((c.Flags & ~CellFlags.All) != 0)
                     throw Bad("a cell flags byte that sets bits that are not defined");
                 WriteCell(ref w, c.X, c.Y, c.Z);
-                w.WriteVarUInt(c.Flags); // a varint from version 124 (the blob bit, 256)
+                w.WriteVarUInt(c.Flags);
             }
         }
 
@@ -256,6 +257,7 @@ public static partial class Codec
 
         if ((v3 & V3Starlight) != 0)
             WriteLight(ref w, d.StarlightChanged.Value);
+        WriteDeltaV127(ref w, d, v3);
     }
 
     private static void ReadDeltaV3(ref WireReader r, Delta d, int cellBudget)
@@ -323,6 +325,7 @@ public static partial class Codec
         if ((v3 & V3TurfTypeChanges) != 0)
         {
             int n = r.ReadCount(cellBudget, MinCellChangeBytes);
+            cellBudget -= n;
             d.TurfTypeChanged.Capacity = n;
             for (int i = 0; i < n; i++)
             {
@@ -338,5 +341,6 @@ public static partial class Codec
 
         if ((v3 & V3Starlight) != 0)
             d.StarlightChanged = ReadLight(ref r);
+        ReadDeltaV127(ref r, d, v3, cellBudget);
     }
 }

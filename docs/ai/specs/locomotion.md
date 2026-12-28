@@ -22,7 +22,8 @@ Deviations: DV15, DV16, DV17 (`docs/ai/DEVIATIONS.md`). Basis: the M2 scout's re
   max(1, floor(slowdown / 0.5))` with waiting-model.md's epsilon. Running (`RUN_DELAY` 1.5 ds) is 1/3 tile per tick, 85
   subunits, 13.3 m/s; walking (`WALK_DELAY` 4 ds) is 1/8 tile per tick.
 - **The invariant** (D105): at the end of every tick the tile of a registered capsule's centre is its mob's `loc`; while
-  a slide runs, the slide's target tile is (tg already moved the mob there; the centre is on its way).
+  a slide runs, the slide's target tile is (tg already moved the mob there; the centre is on its way). A body whose centre is over a tile tg does not let its
+  mob onto (the niche before a shut door, the edge of a machine's tile) leans: its mob stays on the tile it came from, one beside its centre (DV2008).
 - **Determinism.** The controller does its collision work on the integer position; floats appear only where the wish is
   scaled and where a push-out direction is normalized, with `+ - * /` and `sqrt` only, and are quantized at once. The
   assembly references nothing and compiles optimized in every configuration. One machine: a replay is bit-equal to the
@@ -39,28 +40,21 @@ Deviations: DV15, DV16, DV17 (`docs/ai/DEVIATIONS.md`). Basis: the M2 scout's re
 3. `Thrown` (reserved) and `ZeroG` stop here: tg's tile steps move those mobs and the capsule only plays their slides.
 4. **Wish.** When `CanMove`, `(MoveX, MoveY)` with its length clamped to 127, times `TilesPerTick / 127`, quantized. No
    momentum: the speed is constant, the same in every direction (tg's diagonal step is about 6 % faster: DV15).
-5. **Tile sweep**, north/south first, then east/west (tg's diagonal order). Against tiles the capsule is the square of
-   half-side `Radius` (45 subunits): its leading face may reach a blocked line but never pass it. A line is blocked when
-   the tile across it is solid (`ICollisionView.IsSolid`; outside the map is solid) or the face is blocked
-   (`EdgesOf`, M3's border objects; `None` in M2). The other axis keeps its motion: the capsule slides along walls.
-6. **Press.** An axis stopped at a blocked face of the centre's own tile (not by a diagonal neighbour's corner), with the
-   wish within 45 degrees of the face's normal (`|along| >= |across|`; an exact diagonal into a corner presses both
-   faces), is a press. When the timer is 0 every pressed face gives a `Pressing` event (north/south first) and the timer is
-   set to `MoveDelayTicks`, so tg's `Bump` comes at tg's move delay, the first one at once (as tg's `client/Move` tries
-   the wall every `move_delay`).
-7. **Capsules** (a `Grounded` capsule that may move; a `Prone` one takes no part, D51). The view's standing capsules near
-   the path (in id order) are circles. A capsule touched (within one subunit) while the wish points toward its centre
-   is a `Contact` event. Then the mover is pushed out of every capsule it overlaps, along the line of the centres (a
-   coincident centre backs out along the wish, else north), up to four passes, each push swept against the tiles; if the
-   result still overlaps a capsule and the start did not, the capsule keeps its start (no motion into a body). A step as
-   long as two bodies' touch distance (90 subunits; a run is 85, so only a slowdown under the run delay or
-   `MOVE_SPEED_SCALE` above 1 gets there) could land past a capsule's centre and be pushed out on its far side, through the
-   body: such a step is cut into equal pieces, each shorter than that distance (a tile a tick at scale 4 is six), and every
-   piece is swept against the tiles and pushed out in turn (`PiecesOf`; M2 T2).
+5. **The way** (`MotionStep.Boxes.cs`, docs/ai/specs/real-3d-bodies.md part A). The body is a circle of `Radius` (45 subunits, 0.35 m). In its way are the boxes of the tiles around it
+   (`ICollisionView.ShapeAt`, a `WalkTile`: a wall's whole tile, a machine's own sides, a window's strip on a border) and, for a `Grounded` body
+   that may move, the circles of the standing bodies near it (a `Prone` one takes no part, D51). The way of the tick is cut into pieces of at most half the
+   radius. After each piece the body is pushed out of whatever it is deepest in, to the nearest point outside, up to eight times; when it is still in something, half the
+   piece is tried, then a quarter. So it glides along a row of things without catching on their joints, and fits a gap of 0.7 m. A box or a body it is in at the
+   start lets it leave, but not deeper; a box over its middle is not there for it. A body touched (within one subunit) while the wish points toward its centre is a `Contact` event.
+6. **Press.** A box that pushed the body back, that it still touches and that lies within 45 degrees of the wish (an exact diagonal into a corner: two). When the timer is 0 every one
+   gives a `Pressing` event with its tile, its thing on that tile (`Thing`) and the side of the body it is on, and the timer is set to `MoveDelayTicks`, so tg's `Bump` comes at tg's move delay, the
+   first one at once (as tg's `client/Move` tries the wall every `move_delay`). A door's box draws the body to the middle of its doorway (DV915).
+7. **Height** (`MotionStep.Height.cs`, docs/ai/specs/real-3d-bodies.md part B). `Height` is how high the feet are over the floor of the body's level, `VelH` the speed of a fall. After
+   each piece of the way the feet go to what carries them: the floor, a flight of stairs, the top of a box no more than a step (46 subunits, 0.36 m) higher. When that is more than a step
+   lower the body is in the air: it keeps its speed, takes no steering, falls by `Gravity` and lands. A box is in its way only between its feet and a step and its head.
+   Over the top of a flight and through a tile that is open below the level changes (`ChangeLevel` in the prediction, tg's own move on the server).
 8. **Crossings.** Every tile border the centre crossed between the start and the end is a `Crossed` event, one cardinal
-   step each, in the order the straight path meets them (exact rationals; a tie, an exact corner, gives north/south
-   first). If that order would step through a solid tile or a blocked face (the path cut a wall's corner that the sweep
-   went around), the sweep's own order is used (north/south first, else east/west first).
+   step each, in the order the straight path meets them (exact rationals; a tie, an exact corner, gives north/south first).
 
 Events come as: the crossings, then the presses, then the contacts. `ClampToTile` puts the centre back inside a tile
 (kept off its faces by the radius) and ends a slide. `Displace` starts a slide to a neighbouring tile's centre (cardinal
@@ -124,10 +118,8 @@ prediction alike, so a replay stays bit-exact:
   flipped: the jetpack's full speed); before each predicted or replayed frame `MotionPredictor.InGravityOf` turns the
   driver and the speed from the capsule's tile as the bridge does at the start of its step, so flying off a floor into
   space and back needs no correction. Whether the gate lets a weightless mob steer (a push-off backup) is not predicted.
-- **Climbing** (the owner's play test of 2026-10-27). A step off a table or crate onto a tile without one takes the
-  climber's `OnClimbable` away in the predictor (`climb_walkable`'s `on_climb_exit`), so the table stops the next frames
-  as it stops the server's. tg's climb itself (`do_climb`'s `forceMove`) is the server's move: a reconciliation whose
-  parameters newly say `OnClimbable` counts as carried, and the client does not shake the view for it.
+- **Climbing.** tg's climb (`do_climb`'s `forceMove`) is the server's move, a slide that ends on top of the thing. From there both sides walk by the heights: over whatever is as high, up a
+  step, off the edge. tg's `TRAIT_ON_CLIMBABLE` follows the feet (`LocomotionSeam.StandsOver`).
 - **Stepping off a floor into space** (protocol version 50, the owner's play test of 2026-10-27: leaving a platform and
   reaching another were corrected). With a gravity mask the parameters say whether tg's gate lets the mob steer on a
   weightless tile with nothing to push off (`OtherCanMove`: `PreviewSpacemove`'s answers that need no backup, a lit
@@ -194,7 +186,7 @@ the next tick (the private block, `TryGetState`), the contact cooldowns per othe
 mob, as BYOND runs `client/Move`; a step that slept is skipped until it returns):
 
 1. Deleted mobs leave the seam. The posture follows tg's `body_position` (`LYING_DOWN`: lying and prone).
-2. **Follow** (the displacement, scope 2a "moved by others"): if `loc` is not the capsule's tile, tg moved the mob (a shove,
+2. **Follow** (the displacement, scope 2a "moved by others"): if `loc` is not the capsule's tile (the one its mob stands on, for a body that leans: below), tg moved the mob (a shove,
    `forceMove`, a teleport, `PushAM`'s follow): a neighbouring turf slides the capsule over tg's glide time for one tile
    (`ceil(32 / glide_size)` ticks: 4 at tg's default `glide_size` 8), anything else snaps. A mob inside an object stands
    on the outer turf and takes no part in collisions; a wish then only runs the gate (tg's relay to the container). When the
@@ -249,7 +241,7 @@ mob, as BYOND runs `client/Move`; a step that slept is skipped until it returns)
    **intended_direction.** Each tick the bridge sets the client's `intended_direction` to the wish's BYOND direction (tg's
    `calculate_move_dir`, `bindings_atom.dm:40`), which the jetpack (`components/jetpack.dm:136`, `:192`), the mob swap
    (`living.dm:310`) and the scope read; `keyLoop` (SSinput) leaves a capsule mob alone, so it is never stepped twice.
-5. **Step** with tg's current slowdown, the speed scale and the server's collision view (`IsSolid` and the registered
+5. **Step** with tg's current slowdown, the speed scale and the server's collision view (`ShapeAt` and the registered
    standing capsules on a turf; the mover left out by its id).
 6. **Events**, in order, as tg calls (D105):
    - `Crossed`: tg's real `Move(new turf, dir, 0, update_dir = FALSE)` with `PASSMOB` added to the mob for that call and
@@ -263,26 +255,36 @@ mob, as BYOND runs `client/Move`; a step that slept is skipped until it returns)
      the crossing `Move` sets the mob's `glide_size` from the capsule's delay for a tile first (`client/Move`'s `:132`, "in case of
      pulled objects"), so the pulled thing glides a tile behind at the puller's speed; and the tail's pull turn faces the dense thing
      pulled (the crossing's direction turned around), which the facing step then leaves alone (`PullTurnsAround`).
-   - `Pressing`: `Move` into the blocked tile, the same way (so `turf/Enter` fails and `Bump` runs: walls, crates with
-     `PushAM` in later milestones, airlocks in M3). A press that moves the mob (a stale grid) is followed.
+   - `Pressing`: tg's `Bump` of the thing whose box stopped the body (`Pressed`, `Attempt`: the mob tries to leave its tile first when it stands beside that thing, as tg's
+     `Move` does, so the top of a flight and a pane on that side answer), a wall's turf for a wall. Where tg would let the body through what is in its way (`CanPass`: a
+     barrier, for those it is meant for), the press is tg's `Move` onto that tile, and the capsule follows.
    - `Contact`: `capsule_mob_bump` (MobBump's lines up to its swap and push, `living.dm:178-203`: the walk-intent stop,
      `COMSIG_LIVING_PRE_MOB_BUMP`, `COMSIG_LIVING_MOB_BUMP`, `COMSIG_LIVING_MOB_BUMPED`, the fire spread (a deferred leaf
      until M4b), the disease spread), at most once per move delay per pair. No swap and no walk-push (DV16, D51).
 7. Follow again (the invariant), and the parameters for the next tick.
 
-**Solidity** (`LocomotionSeam.IsSolid`, the one predicate of the controller's view and of `MapGrid` version 2's bits): a
-tile is solid when it is outside the map, its turf is dense, or a dense movable that is not a mob stands on it; an
-`ON_BORDER_1` object blocks a face, not the tile (M3). Mobs are capsules, not solid tiles. It reads the map raw and works
-inside the world and after `World.Step`.
+**Leaning (DV2008, `LocomotionSeam.Footing.cs`).** A body collides with boxes and tg's mob with whole tiles, so a body's centre can come over a tile tg refuses its mob: the
+niche before a shut door, the strip beside a machine. A crossing then asks (`Cross`): does something on that tile that is no full tile refuse the mob (`CanPass`)? If not, it is
+tg's `Move`, as ever. If so, the mob stays on the tile it came from and the body leans (`Capsule.Lean`), always over a tile beside its mob's; walking on along a row of machines, the mob goes
+along beside it, and where it cannot, the body gets no farther. `Tile` is the mob's tile, so `Follow`, the crossings and the presses start from there. Each tick a body that leans asks whether the tile under it
+opened (`MayStandUnder`: the door opened, the crate was pushed off) and then its mob comes there by tg's `Move`. A locker or a machine that closes takes a standing mob only when its body is
+over it (DV2009, `StandsAside`).
+
+**What a body meets** (`ShapeIndex.WalkAt`, the controller's view and the shapes `MapGrid` and the Deltas carry): the walk boxes of the dense things on a tile that are not mobs, or the whole tile for
+a dense turf and outside the map. An `ON_BORDER_1` object has its strip on its border. Mobs are capsules, not boxes. `LocomotionSeam.IsSolid` still says whether tg calls a tile
+solid (outside the map, a dense turf, a dense movable that is neither a mob nor on a border): the creatures' walks, the wall-mounted things and the light go by it.
 
 **Who is a capsule.** Every living mob that should be solid to players is registered: the players' mobs at join, and the
 dev spawn's dummies (with no client and no frames they stand still and keep tg's `dir`). An unregistered mob is no capsule
 obstacle (the crossing's `PASSMOB` passes its turf).
 
-**Shove (DV17).** `disarm` (M2 P1) reads the capsule centres through `TryGetState` for the direction; the target's `loc`
-change is followed by the bridge as a slide of the full tile over the target's glide time (a diagonal shove too).
+**Shove (DV2013).** `disarm` asks `LocomotionSeam.ShoveOf` which way the target's body goes (straight away from the shover's) and what it is driven into on the way of tg's tile, and starts the
+push (`Lurch.Shove`); the mob comes along by the crossings, as in a walk. Where there is no body to drive (weightless, buckled, a slide), the shove is tg's `Move` in the 8-sector direction of the two
+middles (DV17), followed as a slide of the full tile over the target's glide time.
 
 ### 4.1 Faces (M3 P5)
+
+(The capsule itself is stopped by the pane's box since protocol 127; the faces stay for everything that asks tg's question about a border: crossings, creatures' ways, the hand.)
 
 An `ON_BORDER_1` object blocks a **face**, not the tile. `LocomotionSeam.FacesOf(world, x, y, z)` is the union of
 `TileFaces.OfDir(dir)` of every dense movable on the turf that is not a mob and has `ON_BORDER_1` in `flags_1` (a window facing
@@ -316,8 +318,7 @@ whether the wish moves it this time, and `capsule_can_move` whether it moves at 
 `movedelay` (so the overclock and the Ripley's pressure steps change it at once), the feel the walker's. Crossings are `MechMove`:
 `Move` with PASSMOB and PASSVEHICLE added, the step sound only once a tile walked (`IsBridging` tells `on_move`); presses are `Move` and
 so `Bump`; a touch of another capsule is `mech.Bump(other)` with `capsule_bump_dir` the push direction. The armour's `dir` follows the
-driver's view yaw (`capsule_turn`, tg's turn sound) unless `capsule_facing_locked` (strafing). Mechs are not solid in `IsSolid` and
-`IsClimbWalkable`: they are capsule obstacles in `GatherCapsules`, on the server and in the client's replica (by type path).
+driver's view yaw (`capsule_turn`, tg's turn sound) unless `capsule_facing_locked` (strafing). Mechs are not solid in `IsSolid`: they are capsule obstacles in `GatherCapsules`, on the server and in the client's replica (by type path).
 
 The client: `OwnBody` is the mech while a mob drives or rides it, and the server sends it as the header's own entity, so the client
 predicts the mech's capsule (`TryGetState` of an occupant is the mech's, `CanMove` false for a passenger), hides it in first person, and
@@ -341,7 +342,7 @@ incapacitated check, `face_atom`, `next_move`, `IsObscured`, hands blocked, dire
   `move_delay` bookkeeping for capsule mobs; `dir` follows the yaw; the crossing `Move` passes `update_dir = FALSE`.
 - **DV16**: `PASSMOB` on the bridge's `Move` calls; capsules collide, lying ones do not; a contact runs MobBump's signal
   part only.
-- **DV17**: the shove on a shared tile, its direction from the capsule centres (P1's `disarm`).
+- **DV17**, **DV2013**: the shove on a shared tile, its direction from the capsule centres (P1's `disarm`); the push that drives the body.
 - **Proposed (a number the lead assigns)**: `IsObscured` reads the atom's own turf where tg reads `get_turf_pixel`
   (the 2D pixel offset of the atom's icon, which needs the `.dmi` metadata; a 3D click hits the atom itself).
 

@@ -109,7 +109,7 @@ public static class PieceBoxes
                 boxes[0] = new PieceBox(sheet.MinEast + placed.OffsetX, sheet.MinNorth + placed.OffsetY, sheet.MinUp, sheet.MaxEast + placed.OffsetX, sheet.MaxNorth + placed.OffsetY, sheet.MaxUp);
                 break;
             case RenderKind.Flap:
-                Local(boxes, -0.77, -0.06, 0.77, 0.06, 0, top, 0);
+                Local(boxes, -0.77, -0.06, 0.77, 0.06, 0, top, placed.Face);
                 break;
         }
         return boxes;

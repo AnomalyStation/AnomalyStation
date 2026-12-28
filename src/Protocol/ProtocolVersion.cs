@@ -79,9 +79,8 @@ public static class ProtocolVersion
     /// such an image in place of the picture of the entity it hangs on, for its holder alone (tg's delusions, the invisible effects of the hallucinations).
     /// Version 36 (M8y slice D, D230, MessagesV36.cs): a context hint carries its action (<see cref="ContextHint.Action"/>): a click, a drop of
     /// the own mob onto the target (the radial's Buckle) or the stop-pulling keybinding (its Stop pulling).
-    /// Version 37 (M8z, D243, MessagesV37.cs): a MapGrid cell's climb-walkable bit (<see cref="CellFlags.ClimbWalkable"/>) and the own
-    /// capsule's <see cref="Anomaly.Core.Motion.MotionParams.OnClimbable"/> (D239): the client predicts a climber walking over tables.
-    /// Also (M8z slice B, D238): a context hint's action may be a drop of the hinted mob onto the own mob
+    /// Version 37 (M8z, D243, MessagesV37.cs): a MapGrid cell's climb-walkable bit and the own capsule's OnClimbable (D239; both gone since
+    /// version 128). Also (M8z slice B, D238): a context hint's action may be a drop of the hinted mob onto the own mob
     /// (<see cref="ContextHintAction.DropOntoSelf"/>, the radial's Strip, tg's drag of a mob onto oneself).
     /// Version 38 (M9 slice A, MessagesV38.cs): speech. The Say action (tg's say window to the server, up to
     /// <see cref="Limits.MaxSayActionBytes"/>), the SayModal message (the server to the window) and the Runechat message (a runechat line, DV160).
@@ -295,7 +294,18 @@ public static class ProtocolVersion
     /// Version 125 (docs/ai/specs/protocol.md section 129; MessagesV125.cs): game text in the client's language. The <see cref="ActionKind.Language"/>
     /// action tells the server that the client shows a language other than English, and the server then sends its chat lines as
     /// <see cref="KeyedText"/>: the English line with the templates and arguments behind its parts. <see cref="EntityNamesMessage"/> does the same for things' names.
-    public const ushort Current = 125;
+    /// Version 126 (docs/ai/specs/protocol.md section 130; no new messages): an entity with a position of its own says how wide its body is
+    /// (<see cref="NetField.Radius"/>), so that the client's prediction meets a creature where the server does.
+    /// Version 127 (docs/ai/specs/protocol.md section 131; MessagesV127.cs): the boxes bodies collide with: a table of the tiles' shapes and every cell's number in it, and
+    /// the own mob's pass flags among its motion parameters; they replace the cell flags of versions 73 and 124 (flaps, blobs) and version 124's PassesBlob.
+    /// Version 128 (docs/ai/specs/protocol.md section 132): how high a body is. An entity's position and the own motion carry the height of the feet over the floor of their
+    /// level (<see cref="EntityState.Height"/>), a tile's shape says that it has no floor and which way its stairs go up (<see cref="Anomaly.Core.Motion.WalkTile"/>), and the
+    /// own parameters say that nothing makes the mob fall (<see cref="Anomaly.Core.Motion.MotionParams.Floats"/>); version 37's climb-walkable bits are gone.
+    /// Version 129 (docs/ai/specs/protocol.md section 133; no new messages): the push in the own motion state (version 121) may be a shove, and may reach farther than a tile.
+    /// Version 130 (docs/ai/specs/protocol.md section 134; no new messages): the own motion state carries what the wind and gravity pulls carry the body along with
+    /// (<see cref="Anomaly.Core.Motion.Flow"/>), in place of version 72's wind field and pull among the parameters, and a flight says how its speed changes over the ground
+    /// (<c>FlightArc.ToX</c>, <c>ToY</c>, <c>RampTicks</c>), in place of its friction.
+    public const ushort Current = 130;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

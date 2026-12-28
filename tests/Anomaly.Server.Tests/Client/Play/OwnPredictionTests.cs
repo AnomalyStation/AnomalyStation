@@ -26,7 +26,7 @@ public class OwnPredictionTests
         public bool IsSolid(int x, int y, int z) => x < 2 || y < 2 || x > 39 || y > 39 || z is < 1 or > 2;
         public TileEdges EdgesOf(int x, int y, int z) => TileEdges.None;
         public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into) { }
-        public int LevelShift(int x, int y, int z, byte dir) => x == 10 && y == 12 && z == 1 && dir == 1 ? 1 : 0;
+        public WalkTile ShapeAt(int x, int y, int z) => IsSolid(x, y, z) ? WalkTile.Wall : (x, y) != (10, 12) ? WalkTile.Empty : z == 1 ? new WalkTile([], rise: 1) : new WalkTile([], open: true);
     }
 
     [Theory]
@@ -35,17 +35,22 @@ public class OwnPredictionTests
     [InlineData(240)]
     public void TheDrawnPointPastTheTopStairIsOnTheLevelAbove(double fps)
     {
-        // DV370: the render-only partial step climbs as the tick's end will, so the eye never drops a level under the flight's top
+        // the render-only partial step climbs as the tick's end will, so the eye never drops a level under the flight's top; it rises evenly, no frame a jump
         var p = new OwnPrediction(new Stairs());
         p.OnOwnState(State(MotionState.AtTile(10, 10, 1)));
         bool climbed = false;
+        float last = 0f, most = MotionParams.DefaultRun.TilesPerTick * MotionMath.TicksPerSecond * TileSpace.TileSize / (float)fps * 1.2f; // the flight is as steep as it is long
         Run(p, 2.0, fps, MoveKeys.Forward, 0, _ => { }, _ =>
         {
-            (float _, float y, int z) = p.RenderPosition();
+            (float _, float y, int z) = p.RenderPosition(out float height);
             if ((int)MathF.Round(y) >= 13)
                 Assert.Equal(2, z);
             climbed |= z == 2;
+            float up = height + (z - 1) * TileSpace.LevelHeight;
+            Assert.InRange(up - last, -1e-3f, most);
+            last = up;
         });
+        Assert.Equal(TileSpace.LevelHeight, last, 3);
         Assert.True(climbed);
         Assert.Equal(2, p.Predicted.Z);
     }

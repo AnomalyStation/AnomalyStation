@@ -530,11 +530,10 @@ public static class ShotGeometry
             firer = cockpit;
         if (from != null && firer?.loc == from)
         {
-            (double fx, double fy, _, _) = Bodies.PlaceOf(world, firer);
+            (double fx, double fy, _, _, double up) = Bodies.PlaceOf(world, firer);
             p.pixel_x = (float)Math.Clamp(p.pixel_x + fx - from.x * PixelsPerTile, -PixelsPerTile / 2, PixelsPerTile / 2);
             p.pixel_y = (float)Math.Clamp(p.pixel_y + fy - from.y * PixelsPerTile, -PixelsPerTile / 2, PixelsPerTile / 2);
-            if (firer is mob or obj_vehicle)
-                height = Math.Min(height + Bodies.Under(world, firer, fx, fy, (int)from.z), CeilingPixels - 1);
+            height = Math.Min(height + up, CeilingPixels - 1);
         }
         (double x, double y) = PointOf(p);
         p.dm_shot = true;
@@ -573,13 +572,12 @@ public static class ShotGeometry
         if (target is mob_living or obj_vehicle)
         {
             var body = (atom_movable)target;
-            (x, y, _, _) = Bodies.PlaceOf(world, body);
+            (x, y, _, _, _) = Bodies.PlaceOf(world, body);
             bool lying = body is mob_living living && DeadBasicLying.Lies(living);
             // (a man's middle is known; the picture of anything else says how high its own is)
             Anomaly.Shapes.BodyPicture picture = lying || body is mob_living_carbon_human ? null : Bodies.PictureOf(body, 2);
             double middle = lying ? LyingMiddlePixels : picture != null ? (picture.Foot + picture.Height / 2) * 16 : UnaimedHeightPixels;
-            double under = lying ? Bodies.Under(world, body.loc as turf, x, y, lying: true, out _) : Bodies.Under(world, body, x, y, (int)body.z);
-            return (x + (picture?.East ?? 0f) * 16, y + (picture?.North ?? 0f) * 16, middle + under);
+            return (x + (picture?.East ?? 0f) * 16, y + (picture?.North ?? 0f) * 16, middle + Bodies.UpOf(world, body));
         }
         if (target is atom_movable thing && ShapeIndex.Of(world).Find(thing) is { Hit.Count: > 0 } solid)
         {
@@ -814,22 +812,22 @@ public static class ShotGeometry
         if (target is not mob_living_carbon carbon || !HasBodyFrame(carbon))
             return Crossing.NotApplicable;
         World world = World.Current;
-        (double cx, double cy, int cz, byte mobYaw) = SeenAt(p, target);
+        (double cx, double cy, int cz, byte mobYaw, double feet) = SeenAt(p, target);
         (double ux, double uy) = Heading(Dm.num(p.angle));
-        var line = new ShotLine.Line(p.dm_origin_x, p.dm_origin_y, p.dm_origin_h, ux, uy, p.dm_slope, 0);
+        var line = new ShotLine.Line(p.dm_origin_x, p.dm_origin_y, p.dm_origin_h + (p.z - cz) * CeilingPixels, ux, uy, p.dm_slope, 0); // (over the floor of the target's level)
         bool lying = target.body_position == LYING_DOWN;
         var mount = target.buckled as mob_living;
         if (lying && mount == null && p.dm_aimed)
-            return CrossCard(world, carbon, Bodies.RestOf(world, carbon, cx, cy, cz, mobYaw), mobYaw, line, out zone, out along, out normal);
+            return CrossCard(world, carbon, Bodies.RestOf(world, carbon, cx, cy, cz, mobYaw, feet), mobYaw, line, out zone, out along, out normal);
         if (lying && mount == null && carbon.overlays_standing?[BODYPARTS_LAYER] is DmList { Count: > 0 })
-            return CrossLying(world, carbon, Bodies.LyingBox(world, carbon, cx, cy, cz, mobYaw), line, out zone, out along, out normal);
+            return CrossLying(world, carbon, Bodies.LyingBox(world, carbon, cx, cy, cz, mobYaw, feet), line, out zone, out along, out normal);
         float scale = XenoSizes.ScaleOf(target, MobScale); // DV1713: a xenomorph is drawn at its own height
         // the picture's own offset is one on the ground; a rider's place on its mount is the client's (RiderPose)
         (float offsetX, float offsetY) = mount is mob_living_carbon_human ? RiderPose.Back((byte)Dm.num(target.dir), lying) : (target.pixel_x, mount == null ? target.pixel_y : 0f);
         (cx, cy) = (cx + offsetX * scale, cy + offsetY * scale);
         (along, double lateral, double height) = line.Across(cx, cy);
         normal = line.Round(lateral);
-        height -= Bodies.Under(world, target, cx, cy, cz);
+        height -= feet;
         int directions = DirectionsOf(carbon);
         byte dir = lying && mount == null ? LyingFrame(target, mobYaw, cx, cy, cx - ux, cy - uy, directions) : ChooseDir(mobYaw, cx, cy, cx - ux, cy - uy, directions);
         Affine? placement = PlacementOf(target);
@@ -960,11 +958,14 @@ public static class ShotGeometry
     public static string ZoneAt(mob_living_carbon carbon, byte dir, int iconX, int iconY)
         => GridOf(carbon, dir, null) is ZoneGrid grid ? grid.ZoneAt(iconX - 1, iconY - 1) : null;
 
-    /// <summary>Where a shot meets a body: its middle (absolute tile pixels) and level now, or where a rewound shot's shooter saw it (DV527), and the way it faces.</summary>
-    internal static (double X, double Y, int Z, byte Yaw) SeenAt(obj_projectile p, atom_movable target)
+    /// <summary>
+    /// Where a shot meets a body: its middle (absolute tile pixels), its level and the height of its feet now, or where a rewound shot's shooter saw it (DV527), and the
+    /// way it faces.
+    /// </summary>
+    internal static (double X, double Y, int Z, byte Yaw, double Up) SeenAt(obj_projectile p, atom_movable target)
     {
-        (double x, double y, int z, byte yaw) = Bodies.PlaceOf(World.Current, target);
-        return ShotRewind.TryPointFor(p, target, out double seenX, out double seenY, out int seenZ) ? (seenX, seenY, seenZ, yaw) : (x, y, z, yaw);
+        (double x, double y, int z, byte yaw, double up) = Bodies.PlaceOf(World.Current, target);
+        return ShotRewind.TryPointFor(p, target, out double seenX, out double seenY, out int seenZ, out double seenUp) ? (seenX, seenY, seenZ, yaw, seenUp) : (x, y, z, yaw, up);
     }
 
     private static bool IsLimp(mob_living target) => Dm.num(target.stat) != 0; // the replicator's limp posture bit: stat 0 is conscious

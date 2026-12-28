@@ -67,6 +67,9 @@ public sealed class OwnGlide
     private readonly double _defaultTilesPerTick;
     private readonly double _marginSeconds;
 
+    /// <summary>How fast the point closes on its aim (seconds: the time constant; <see cref="CloseSeconds"/> for the own body): a slow thing takes its time.</summary>
+    public double Closing { get; init; } = CloseSeconds;
+
     /// <summary>
     /// A glide; <paramref name="restSeconds"/> is the pause after which a step starts a new flight, <paramref name="defaultTilesPerTick"/> the speed
     /// before the steps' own rate is measured (BYOND's default glide for the own body; a slower thing, tg's singularity, passes its own pace),
@@ -197,7 +200,7 @@ public sealed class OwnGlide
             _schedule = end;
         else
             aim = Math.Min(end, _schedule - _rate * (_marginSeconds + MarginShare * stepSeconds));
-        double wanted = Math.Max(0, (stopped ? 0 : _rate) + (aim - _s) / CloseSeconds);
+        double wanted = Math.Max(0, (stopped ? 0 : _rate) + (aim - _s) / Closing);
         double brakeCap = Math.Sqrt(2 * Brake * Math.Max(0, end - _s));
         wanted = Math.Min(wanted, brakeCap);
         double change = Math.Clamp(wanted - _u, -Acceleration * seconds, Acceleration * seconds);

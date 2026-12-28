@@ -1,6 +1,6 @@
 # Real 3D: collision shapes, real distances, free bodies
 
-Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0, 1 and 2 are built and measured. The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
+Status: agreed with the owner on 2026-12-27 with the answers in section 10 (D483). Stages 0 to 3 are built and measured; of stage 4 the first three parts, bodies against boxes, bodies with a height, and pushes ([real-3d-bodies.md](real-3d-bodies.md)). The work is done in the branch `3d-enhancements`, apart from `main` and from the roadmap. The movement part builds on the
 study [12-full-3d.md](../research/12-full-3d.md). New here: a shape for every object, creatures without a player, and their
 navigation.
 
@@ -189,8 +189,8 @@ The movement code (`MotionStep`) gets:
   (random walks, the dog, the goose, the monkey) and get the same goal.
 - The speed is tg's delay per tile turned into metres a second, with the players' gathering and losing of speed.
 - **Steering** turns the goal into a direction every tick: toward the next point, away from walls and bodies close by. A
-  creature that has not moved for a second looks for a new way; after three failures it gives up and tg's AI picks something
-  else.
+  creature that has not moved for half a second tries the other side, after a second a new way. Its mind is told of every
+  firing of the order that got it nowhere, as of a step that failed; tg counts them and gives up by its own numbers.
 - **Sizes** come from the picture, with a list of exceptions: small (a mouse, 0.2 m), a person (0.35 m), large (up to
   0.9 m). Nothing gets wider than that, so whatever passes a one-tile door in tg still does.
 - **Who blocks whom** stays tg's `density`: mice and cockroaches block nobody. A friendly creature steps aside for a player,
@@ -266,8 +266,13 @@ limit in stage 5.
 - For aiming, the client works out the hit shapes itself and sends what it aimed at. The server checks the line, the
   distance and the shape on its side.
 - A position gains its height. Creatures far from a player are sent less often, because the traffic has no room left
-  (section 7).
-- The protocol changes, so bringing the branch to `main` means a release (`docs/versioning.md`).
+  (section 7): since stage 3 one more than 8 tiles from a player's eye goes out every other tick, and any body that came to
+  rest is repeated eight times in the second after, not twenty. The client draws a straight way between two positions up to
+  two ticks apart.
+- Since stage 3 every body tells how wide it is (protocol 126), so the client's own body stops at a mouse and at a goliath
+  where the server's does.
+- The protocol changes, so bringing the branch to `main` means a release (`docs/versioning.md`). The branch counts its
+  protocol up without releases; the number is taken anew when it goes to `main`.
 
 ## 6. The stages in detail
 
@@ -390,11 +395,26 @@ level 212 to 214, all asleep until a player comes (one player there wakes 4 on a
 Every device on the walls of MetaStation (1,267) and MetaStation Tall (1,269) that tg's hand reaches is in reach at 3 m; at
 2.3 m 41 and 37 of them were not, at 2 m 301 and 212.
 
+**A body for every creature** (stage 3, the same run with 100 bots on the station's 50 creatures): the bodies cost **0.9 ms a tick**
+of their 1.5 (the walks 0.6, the rest places and the rewind of shots 0.3), the traffic is 19.4 KB/s: a creature more than 16 m away is sent
+every other tick, and a body that stopped is repeated five times instead of twenty. The mean tick went from 18.2 to 19.3 ms, the
+worst 1 % of ticks from 28.6 to 29.4 ms, both without the 25 ticks beside the one full garbage collection of the run (up to 120 ms, as
+before the stage).
+
+**Bodies against boxes** (stage 4, its first part, the same run): 0.2 ms a tick more, the traffic is 19.2 to 19.8 KB/s, and the bots'
+predictions needed no correction. With the faster search for who hears a sound (below) the mean tick is 18.0 ms and the worst 1 % of ticks 27.7 ms.
+
+**Bodies with a height** (stage 4, its second part, the same run twice): 0.2 to 0.3 ms a tick more for the bodies; the mean tick is 18.0 and 18.7 ms, the worst 1 % of
+ticks 26.2 and 27.6 ms. The traffic was 19.9 KB/s in one run and 21.8 in the other: where the bots crowd together makes more of a difference than the heights, which cost
+a byte or two for a body that is off the floor. Where the bodies are is 8.4 KB/s of it. The average is at its limit, so a later stage that sends more has to save as much first.
+
 **What was slow and is not any more** (2026-12-28): the server had become 1.5 times slower since October, creatures or not. It
 rebuilt every player's list of commands each tick, copied and sorted every change once for every player, and collected its
 garbage in the middle of ticks, which cost those ticks 15 ms. The first two are done once now, and the garbage is collected in
-the wait between two ticks. Still known: footstep sounds search their way for every hearer (1.5 ms), texts for examining are
-made again (3 ms), and the allocation is twice October's.
+the wait between two ticks. Who hears a sound was asked with a whole view of 35 x 35 tiles for every listener, and every sound searched
+its way through the air for each of them: a crowd that gasped for air cost 100 to 200 ms every two seconds, an ordinary round 1.5 ms a tick.
+A listener with nothing in between is taken at once now, and the search is three times faster: the mean tick went from 19.6 to 18.0 ms. Still
+known: texts for examining are made again (3 ms), and the allocation is twice October's.
 
 ## 8. Earlier decisions this replaces
 

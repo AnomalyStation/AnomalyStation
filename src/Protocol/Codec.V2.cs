@@ -635,13 +635,14 @@ public static partial class Codec
     // if images:   [count added] { [varint id diff] [tableref appearance] [varuint attachedTo] }*   (then the same for changed)
     //              [count removed] { [varint id diff] }*      (version 4, at most 64 each; Codec.V4.cs)
 
+    private const byte ShoveBit = 128; // version 129: of a push's ticks left
     private const int OwnFlagMotion = 1;
     private const int OwnFlagTables = 2;
     private const int OwnFlagScreen = 4;
     private const int OwnFlagImages = 8; // version 4: the private images
     private const int OwnFlagsAll = 255; // version 22: OwnFlagLayer (16), Codec.V22.cs; version 23: OwnFlagBody (32), Codec.V23.cs; version 29: OwnFlagGamePlane (64), Codec.V29.cs; version 31: OwnFlagVision (128), Codec.V31.cs
 
-    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10 + 3 + 3 + 1; // version 101: the pulled world id and the view's turn; version 115: the unsteady mob's three bytes
+    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10 + 3 + 3 + 1 + 3; // version 101: the pulled world id and the view's turn; version 115: the unsteady mob's three bytes; version 127: the pass flags
     private const int MaxAppearanceFixedBytes = 5 + 5 + 5 + 1 + 4 + 80 + 1 + 4 + 5 + 10 + 10 + 24 + 5 + 1 + 5 + 5 + 5 + 5 + 5 + 5 + 5;
     private const int MaxScreenEntryFixedBytes = 10 + 5 + 5 + 1;
 
@@ -837,10 +838,12 @@ public static partial class Codec
             throw Bad("an unknown motion driver " + (byte)state.Driver);
         bool slide = state.Slide.Active;
         bool drift = parameters.DriftX != 0 || parameters.DriftY != 0;
-        w.WriteByte((byte)((byte)state.Posture | ((byte)state.Driver << 1) | (parameters.CanMove ? 8 : 0) | (slide ? 16 : 0) | (parameters.NoClip ? 32 : 0) | (drift ? 64 : 0) | (parameters.OnClimbable ? 128 : 0))); // 128: version 37, D239
+        w.WriteByte((byte)((byte)state.Posture | ((byte)state.Driver << 1) | (parameters.CanMove ? 8 : 0) | (slide ? 16 : 0) | (parameters.NoClip ? 32 : 0) | (drift ? 64 : 0) | (parameters.Floats ? 128 : 0))); // 128: version 128
         w.WriteVarInt(state.PressTimer);
         w.WriteVarInt(CheckVelocity(state.VelX)); // version 66 (DV263): the walking capsule's velocity
         w.WriteVarInt(CheckVelocity(state.VelY));
+        w.WriteVarInt(CheckOwnHeight(state.Height)); // version 128: how high the feet are, and the speed of a fall
+        w.WriteVarInt(CheckVelocity(state.VelH));
         if (slide)
         {
             WritePos(ref w, state.Slide.TargetX, state.Slide.TargetY);
@@ -850,17 +853,31 @@ public static partial class Codec
         {
             throw Bad("a slide that is not active carries a target");
         }
-        // version 121 (DV1710): a stumble in progress, its ticks left (0: none), then its direction and reach
-        w.WriteByte(state.Lurch.TicksLeft);
+        // version 121 (DV1710): a push in progress, its ticks left (0: none), then its direction and reach; version 129 (DV2013): the ticks' top bit for a shove
+        w.WriteByte((byte)(state.Lurch.TicksLeft | (state.Lurch.Shoves ? ShoveBit : 0)));
         if (state.Lurch.Active)
         {
             w.WriteByte((byte)state.Lurch.DirX);
             w.WriteByte((byte)state.Lurch.DirY);
-            w.WriteByte(state.Lurch.Reach);
+            w.WriteVarUInt(state.Lurch.Reach);
         }
         else if (state.Lurch != default)
         {
-            throw Bad("a stumble that is not active carries a push");
+            throw Bad("a push that is not active carries a way");
+        }
+        // version 130 (DV357): what the wind and pulls carry the body along with: the ticks since the last knot and one (0: nothing does), then the speeds at the three knots
+        Flow flow = state.Flow;
+        if (flow.Active ? flow.Tick >= Flow.Period : flow != default)
+            throw Bad("a flow past its knot, or without a speed");
+        w.WriteByte(flow.Active ? (byte)(flow.Tick + 1) : (byte)0);
+        if (flow.Active)
+        {
+            w.WriteVarInt(flow.FromX);
+            w.WriteVarInt(flow.FromY);
+            w.WriteVarInt(flow.ToX);
+            w.WriteVarInt(flow.ToY);
+            w.WriteVarInt(flow.ThenX);
+            w.WriteVarInt(flow.ThenY);
         }
 
         // version 120: the parameters follow only when they differ from the last ones sent (the packed byte's parameter bits are then unread)
@@ -904,15 +921,8 @@ public static partial class Codec
         w.WriteSingle(parameters.Feel.StrafeSlow);
         // version 69 (DV347): the running belts around, their speed first (0: none)
         WriteField(ref w, parameters.Belt, "belt");
-        // version 72 (DV357): the wind around, as the belts; then a gravity pull's speed (0: none) and its tile
-        WriteField(ref w, parameters.Wind, "wind");
-        w.WriteVarUInt((ulong)parameters.PullSpeed);
-        if (parameters.PullSpeed > 0)
-        {
-            w.WriteVarUInt(CheckCoordinate(parameters.PullX, Limits.MaxMapSize, "pull x"));
-            w.WriteVarUInt(CheckCoordinate(parameters.PullY, Limits.MaxMapSize, "pull y"));
-        }
-        w.WriteByte((byte)((parameters.PassesFlaps ? 1 : 0) | (parameters.PassesBlob ? 2 : 0))); // version 73 (DV360); version 124: bit 2, PassesBlob
+        w.WriteByte(parameters.PassesFlaps ? (byte)1 : (byte)0); // version 73 (DV360)
+        w.WriteVarUInt(parameters.Passes); // version 127
         // version 89 (DV534): the handhold flags; version 101: bit 4, what the mob pulls, [varuint world id] after the byte
         // version 101 (DV703): bit 8, Turn around's ask to turn the view, [byte number][u16 yaw] after the pulled world id
         // version 115 (DV1436): bit 16, the unsteady mob, [byte stagger][byte sway][byte tremor] after the view's turn
@@ -962,13 +972,15 @@ public static partial class Codec
         state.Driver = (MotionDriver)((packed >> 1) & 3);
         bool canMove = (packed & 8) != 0;
         bool noClip = (packed & 32) != 0;
-        bool onClimbable = (packed & 128) != 0; // version 37, D239
+        bool floats = (packed & 128) != 0; // version 128
         long pressTimer = r.ReadVarInt();
         if (pressTimer < short.MinValue || pressTimer > short.MaxValue)
             throw Bad("the own press timer is outside a 16-bit range");
         state.PressTimer = (short)pressTimer;
         state.VelX = ReadVelocity(ref r); // version 66
         state.VelY = ReadVelocity(ref r);
+        state.Height = (int)CheckOwnHeight(r.ReadVarInt()); // version 128
+        state.VelH = ReadVelocity(ref r);
         if ((packed & 16) != 0)
         {
             ReadPos(ref r, out int targetX, out int targetY);
@@ -977,15 +989,29 @@ public static partial class Codec
                 throw Bad("an active slide with ticks left outside 1 to 65535");
             state.Slide = new Slide(targetX, targetY, (ushort)ticks);
         }
-        byte lurchTicks = r.ReadByte(); // version 121 (DV1710)
-        if (lurchTicks > Lurch.Total)
-            throw Bad("a stumble with more ticks left than a whole one");
-        if (lurchTicks > 0)
+        byte push = r.ReadByte(); // version 121 (DV1710), 129 (DV2013)
+        if (push != 0)
         {
+            bool shoves = (push & ShoveBit) != 0;
+            int left = push & ~ShoveBit;
+            if (left == 0 || left > (shoves ? Lurch.Ticks : Lurch.Total))
+                throw Bad("a push with no ticks left, or more than a whole one");
             sbyte dirX = (sbyte)r.ReadByte(), dirY = (sbyte)r.ReadByte();
             if (dirX == sbyte.MinValue || dirY == sbyte.MinValue)
-                throw Bad("a stumble's direction outside -127 to 127");
-            state.Lurch = new Lurch(dirX, dirY, r.ReadByte(), lurchTicks);
+                throw Bad("a push's direction outside -127 to 127");
+            ulong reach = r.ReadVarUInt();
+            if (reach > ushort.MaxValue)
+                throw Bad("a push that reaches over the map");
+            state.Lurch = new Lurch(dirX, dirY, (ushort)reach, (byte)left, shoves);
+        }
+        byte knot = r.ReadByte(); // version 130 (DV357)
+        if (knot > Flow.Period)
+            throw Bad("a flow past its knot");
+        if (knot != 0)
+        {
+            state.Flow = new Flow(ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), ReadFlow(ref r), (byte)(knot - 1));
+            if (!state.Flow.Active)
+                throw Bad("a flow without a speed");
         }
 
         byte hasParams = r.ReadByte(); // version 120
@@ -1032,17 +1058,12 @@ public static partial class Codec
         ulong intentDelay = r.ReadVarUInt();
         if (intentDelay > (ulong)short.MaxValue)
             throw Bad("the own move delay after a walk/run toggle is outside a 16-bit range");
-        parameters = new MotionParams(tilesPerTick, radius, canMove, (short)delay, noClip, driftX, driftY, onClimbable, gravityMask, gravityX, gravityY, otherTilesPerTick,
+        parameters = new MotionParams(tilesPerTick, radius, canMove, (short)delay, noClip, driftX, driftY, floats, gravityMask, gravityX, gravityY, otherTilesPerTick,
             intentTilesPerTick, (short)intentDelay, otherCanMove, inertiaTilesPerTick, ReadUnblockTicks(ref r), ReadImpulse(ref r), ReadFeel(ref r), ReadBelt(ref r));
-        BeltField wind = ReadBelt(ref r); // version 72 (DV357)
-        ulong pullSpeed = r.ReadVarUInt();
-        if (pullSpeed > (ulong)short.MaxValue)
-            throw Bad("a pull speed outside a 16-bit range");
-        int pullX = pullSpeed == 0 ? 0 : ReadRanged(ref r, 1, Limits.MaxMapSize, "the pull's x");
-        int pullY = pullSpeed == 0 ? 0 : ReadRanged(ref r, 1, Limits.MaxMapSize, "the pull's y");
-        byte passesFlaps = r.ReadByte(); // version 73 (DV360); version 124: bit 2, PassesBlob
-        if (passesFlaps > 3)
-            throw Bad("the own flaps and blob flags have bits other than 1 and 2");
+        byte passesFlaps = r.ReadByte(); // version 73 (DV360)
+        if (passesFlaps > 1)
+            throw Bad("the own flaps flag has bits other than 1");
+        var passes = (ushort)ReadRanged(ref r, 0, ushort.MaxValue, "the own pass flags"); // version 127
         byte handhold = r.ReadByte(); // version 89 (DV534); version 101: bit 4, the pulled thing, and bit 8, the view's turn
         if (handhold > 31)
             throw Bad("the own handhold flags have bits other than 1, 2, 4, 8 and 16");
@@ -1069,7 +1090,7 @@ public static partial class Codec
         }
         parameters = parameters with
         {
-            Wind = wind, PullX = pullX, PullY = pullY, PullSpeed = (short)pullSpeed, PassesFlaps = (passesFlaps & 1) != 0, PassesBlob = (passesFlaps & 2) != 0,
+            PassesFlaps = passesFlaps != 0, Passes = passes,
             HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0, Pulling = pulling, TurnSeq = turnSeq, TurnYaw = turnYaw,
             Stagger = stagger, Sway = sway, Tremor = tremor,
         };
@@ -1099,6 +1120,16 @@ public static partial class Codec
         return v;
     }
 
+    // Version 128: the own feet over the floor of their level, subunits (below it in the tick a body falls through).
+    private static long CheckOwnHeight(long height)
+        => height is >= short.MinValue and <= short.MaxValue ? height : throw Bad("the own height is outside a 16-bit range");
+
+    // Version 128: how high an entity's feet are over the floor of its level, subunits.
+    private static void WriteHeight(ref WireWriter w, short height)
+        => w.WriteVarUInt(height >= 0 ? (ulong)height : throw Bad("a body below the floor of its level"));
+
+    private static short ReadHeight(ref WireReader r) => (short)ReadRanged(ref r, 0, short.MaxValue, "a body's height");
+
     private static int ReadVelocity(ref WireReader r)
     {
         long v = r.ReadVarInt();
@@ -1125,6 +1156,15 @@ public static partial class Codec
         if (ticks > (ulong)short.MaxValue)
             throw Bad("the own unblock ticks are outside a 16-bit range");
         return (short)ticks;
+    }
+
+    // Version 130: a flow's speed, in its units.
+    private static short ReadFlow(ref WireReader r)
+    {
+        long v = r.ReadVarInt();
+        if (v < short.MinValue || v > short.MaxValue)
+            throw Bad("a flow's speed outside a 16-bit range");
+        return (short)v;
     }
 
     // Version 51: the push speed, subunits a tick: at most the fastest speed (Limits.MaxTilesPerTick).
@@ -1166,12 +1206,6 @@ public static partial class Codec
             throw Bad("a belt speed outside 0 to " + Limits.MaxTilesPerTick + " tiles per tick");
         if (p.Belt.Speed == 0 ? p.Belt != default : !BeltCodes(p.Belt))
             throw Bad("a belt field with bits outside 9 x 9 cardinal directions, or without a speed");
-        if (p.Wind.Speed < 0 || p.Wind.Speed > maxDrift || p.PullSpeed < 0 || p.PullSpeed > maxDrift)
-            throw Bad("a wind or pull speed outside 0 to " + Limits.MaxTilesPerTick + " tiles per tick");
-        if (p.Wind.Speed == 0 ? p.Wind != default : !BeltCodes(p.Wind))
-            throw Bad("a wind field with bits outside 9 x 9 cardinal directions, or without a speed");
-        if (p.PullSpeed == 0 && (p.PullX != 0 || p.PullY != 0))
-            throw Bad("a pull's tile without a speed");
     }
 
     // Version 69: every tile of a belt field is none or one cardinal direction (codes 0 to 4), and no bit lies past the last tile.

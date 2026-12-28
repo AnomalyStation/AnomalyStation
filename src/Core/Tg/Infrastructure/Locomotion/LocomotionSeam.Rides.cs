@@ -44,6 +44,7 @@ public static partial class LocomotionSeam
             h.Add(State.X);
             h.Add(State.Y);
             h.Add(State.Z);
+            h.Add(State.Height);
             h.Add((int)State.Yaw);
             h.Add(State.Slide.TargetX);
             h.Add(State.Slide.TargetY);
@@ -150,6 +151,7 @@ public static partial class LocomotionSeam
             Radius = MotionMath.VehicleRadius,
             CanMove = canMove,
             MoveDelayTicks = MoveDelayTicks(delay / speedScale),
+            Floats = Floats(r.Vehicle),
             IntentTilesPerTick = 0f,
             IntentMoveDelayTicks = 0,
             Belt = default,
@@ -201,6 +203,22 @@ public static partial class LocomotionSeam
         return arrived;
     }
 
+    // tg's Bump of what a ridden vehicle's body presses, as its refused Move into it would.
+    private static async DmTask RideBump(RideCapsule r, atom thing, int x, int y, MotionEvent press, float speedScale)
+    {
+        if (RidingOf(r.Vehicle) is { } riding)
+            r.Vehicle.set_glide_size(DELAY_TO_GLIDE_SIZE(riding.vehicle_move_delay / speedScale));
+        r.Bridging = true;
+        try
+        {
+            await Attempt(r.Vehicle, thing, x, y, press);
+        }
+        finally
+        {
+            r.Bridging = false;
+        }
+    }
+
     // After the capsules followed their locs: each ride's place is its driver's capsule, else it follows tg's moves of the vehicle.
     private static void FollowRides(Seam seam)
     {
@@ -227,17 +245,24 @@ public static partial class LocomotionSeam
                 r.State.X = driver.State.X;
                 r.State.Y = driver.State.Y;
                 r.State.Z = driver.State.Z;
+                (r.State.Height, r.State.VelH) = (driver.State.Height, driver.State.VelH);
                 r.State.Slide = driver.State.Slide;
                 continue;
             }
             turf here = get_turf(vehicle) as turf;
             if (here == null)
                 continue;
+            if (FlightSeam.Of(World.Current).TryPlace(vehicle, out double slidX, out double slidY))
+            {
+                // the wind or a pull carries it, or it was thrown: it is where it is drawn
+                (r.State.X, r.State.Y, r.State.Z, r.State.Slide) = (MotionMath.Quantize((float)slidX), MotionMath.Quantize((float)slidY), (int)here.z, default);
+                continue;
+            }
             (int tx, int ty, int tz) = r.Tile;
             if ((int)here.x != tx || (int)here.y != ty || (int)here.z != tz)
-                MotionStep.Displace(ref r.State, (int)here.x, (int)here.y, (int)here.z, GlideTicks(vehicle.glide_size));
+                MotionStep.Displace(ref r.State, (int)here.x, (int)here.y, (int)here.z, GlideTicks(vehicle.glide_size), seam.View, in VehicleBody);
             if (r.State.Slide.Active)
-                MotionStep.AdvanceSlide(ref r.State); // nobody steps a vehicle no driver drives: its glide to where tg put it (a push) goes on here
+                MotionStep.AdvanceSlide(ref r.State, seam.View, in VehicleBody); // nobody steps a vehicle no driver drives: its glide to where tg put it (a push) goes on here
         }
     }
 

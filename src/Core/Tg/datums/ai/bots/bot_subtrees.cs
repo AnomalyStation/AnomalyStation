@@ -132,7 +132,7 @@ public partial class datum_bt_node_ai_behavior_bot_interact : datum_bt_node_ai_b
         atom target = controller.blackboard[target_key] as atom;
         if (QDELETED(target))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
-        if (Dm.num(get_dist(living_pawn, target)) > 1)
+        if (!Reach.IsNear(living_pawn, target)) // DEVIATION(DV2007)
             return AI_BEHAVIOR_INSTANT;
         Waiting.NoSleep(living_pawn.UnarmedAttack(target, proximity_flag: TRUE));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;

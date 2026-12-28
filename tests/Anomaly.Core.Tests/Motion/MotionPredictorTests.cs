@@ -195,7 +195,7 @@ public class MotionPredictorTests
         for (uint i = 0; i < 3; i++)
             predictor.Push(0, 0, 0, MotionInputFlags.None, Run, view);
         server.Apply(new MotionInput(1, 0, 0, 0, MotionInputFlags.None), Run, view);
-        MotionStep.Displace(ref server.State, 6, 5, 1, 4); // tg moved the mob a tile east after frame 1
+        Displace(ref server.State, 6, 5, 1, 4); // tg moved the mob a tile east after frame 1
         Reconciliation r = predictor.Reconcile(server.State, 1, Run, view);
         Assert.Equal(CorrectionKind.Smoothed, r.Kind); // the slide's first two shares: half a tile
         server.Apply(new MotionInput(2, 0, 0, 0, MotionInputFlags.None), Run, view);
@@ -215,7 +215,7 @@ public class MotionPredictorTests
             predictor.Push(0, 0, 0, MotionInputFlags.None, still, view);
         var server = new Server(start);
         server.Apply(new MotionInput(1, 0, 0, 0, MotionInputFlags.None), still, view);
-        MotionStep.Displace(ref server.State, 6, 6, 1, 3);
+        Displace(ref server.State, 6, 6, 1, 3);
         Reconciliation r = predictor.Reconcile(server.State, 1, still, view);
         Assert.True(r.ErrorTiles > MotionPredictor.SnapAboveTiles);
         Assert.Equal(CorrectionKind.Smoothed, r.Kind);

@@ -112,15 +112,20 @@ public class MotionStepTests
     }
 
     [Fact]
-    public void ACornerOfADiagonalNeighbourBlocksWithoutAPress()
+    public void ARoundBodySlipsPastTheCornerOfADiagonalNeighbourWithoutAPress()
     {
-        // The box near the top of row 5 overlaps row 6; the tile north-east is solid, the one east is open.
+        // It reaches into row 6 near the top of row 5; the tile north-east is solid, the one east is open.
         var view = new GridView().Solid(6, 6);
         MotionState s = MotionState.AtTile(5, 5, 1);
-        s.Y = C5 + 100; // box top 1425 overlaps row 6
-        List<MotionEvent> events = Step(ref s, Frame(127, 0), Run, view);
-        Assert.Equal(1408 - 45, s.X);
-        Assert.Empty(events); // tile (6, 5) is open: no Move attempt into it
+        s.Y = C5 + 100;
+        for (int i = 0; i < 4; i++)
+        {
+            List<MotionEvent> events = Step(ref s, Frame(127, 0), Run, view);
+            Assert.DoesNotContain(events, e => e.Kind == MotionEventKind.Pressing);
+            Assert.False(view.CircleInSolid(s.X, s.Y, 45));
+        }
+        Assert.Equal(6, s.TileX);
+        Assert.Equal(1408 - 45, s.Y); // it went round the corner, just far enough
     }
 
     [Fact]
@@ -174,14 +179,15 @@ public class MotionStepTests
     public void AStraightPathThroughAWallsCornerIsCrossedTheWayTheSweepWent()
     {
         // Fast (1 tile per tick) north-east from just west of a solid tile (6, 5): the straight path would cross into (6, 5)
-        // first; the sweep went north first, so the crossings are north, then east (never into the solid tile).
+        // first; the body goes along its side and round its corner, so the crossings are north, then east (never into the solid tile).
         var view = new GridView().Solid(6, 5);
         MotionState s = MotionState.AtTile(5, 5, 1);
         s.X = 1363;
         s.Y = 1300;
         MotionParams fast = Run with { TilesPerTick = 1f };
         List<MotionEvent> events = Step(ref s, Frame(127, 127), fast, view);
-        Assert.Equal((1544, 1481), (s.X, s.Y));
+        Assert.False(view.CircleInSolid(s.X, s.Y, 45));
+        Assert.True(s.X > 1408 && s.Y >= 1408 + 45, $"round the corner, at {s.X},{s.Y}");
         Assert.Equal(new[] { MotionDir.North, MotionDir.East }, events.Select(e => e.Dir).ToArray());
         Assert.Equal((5, 6), (events[0].ToX, events[0].ToY));
     }
@@ -281,7 +287,7 @@ public class MotionStepTests
     {
         var view = new GridView();
         MotionState s = MotionState.AtTile(5, 5, 1);
-        MotionStep.Displace(ref s, 6, 5, 1, glideTicks: 4);
+        Displace(ref s, 6, 5, 1, glideTicks: 4);
         Assert.True(s.Slide.Active);
         Assert.Equal((C5, C5), (s.X, s.Y)); // nothing moves until the next step
         var xs = new List<int>();
@@ -302,38 +308,38 @@ public class MotionStepTests
     public void ADiagonalNeighbourSlidesAFartherTileSnapsAndALevelAwayKeepsItsPlace()
     {
         MotionState d = MotionState.AtTile(5, 5, 1);
-        MotionStep.Displace(ref d, 6, 6, 1, 3);
+        Displace(ref d, 6, 6, 1, 3);
         Assert.Equal(new Slide(6 * 256, 6 * 256, 3), d.Slide);
 
         MotionState far = MotionState.AtTile(5, 5, 1);
         far.X += 20;
-        MotionStep.Displace(ref far, 9, 2, 1, 3);
+        Displace(ref far, 9, 2, 1, 3);
         Assert.Equal((9 * 256, 2 * 256, 1), (far.X, far.Y, far.Z));
         Assert.False(far.Slide.Active);
 
         // DV370: a level up onto the next tile (tg's stairs) keeps the capsule where it is, brought onto that tile's near edge
         MotionState up = MotionState.AtTile(5, 5, 1);
-        MotionStep.Displace(ref up, 5, 6, 2, 3);
+        Displace(ref up, 5, 6, 2, 3);
         Assert.Equal((5 * 256, 6 * 256 - 128, 2), (up.X, up.Y, up.Z));
         Assert.False(up.Slide.Active);
 
         // a fall to the tile below, one level or more, keeps its place on the tile; a farther tile on another level snaps to the centre
         MotionState fall = MotionState.AtTile(5, 5, 3);
         fall.X += 40;
-        MotionStep.Displace(ref fall, 5, 5, 1, 3);
+        Displace(ref fall, 5, 5, 1, 3);
         Assert.Equal((5 * 256 + 40, 5 * 256, 1), (fall.X, fall.Y, fall.Z));
         MotionState away = MotionState.AtTile(5, 5, 2);
         away.X += 40;
-        MotionStep.Displace(ref away, 5, 7, 1, 3);
+        Displace(ref away, 5, 7, 1, 3);
         Assert.Equal((5 * 256, 7 * 256, 1), (away.X, away.Y, away.Z));
 
         MotionState zero = MotionState.AtTile(5, 5, 1);
-        MotionStep.Displace(ref zero, 6, 5, 1, 0);
+        Displace(ref zero, 6, 5, 1, 0);
         Assert.Equal((6 * 256, C5), (zero.X, zero.Y));
 
         MotionState same = MotionState.AtTile(5, 5, 1);
         same.X += 30;
-        MotionStep.Displace(ref same, 5, 5, 1, 4);
+        Displace(ref same, 5, 5, 1, 4);
         Assert.Equal(C5 + 30, same.X);
         Assert.False(same.Slide.Active);
     }
@@ -343,10 +349,10 @@ public class MotionStepTests
     {
         var view = new GridView();
         MotionState s = MotionState.AtTile(5, 5, 1);
-        MotionStep.Displace(ref s, 6, 5, 1, 4);
+        Displace(ref s, 6, 5, 1, 4);
         Step(ref s, Frame(0, 0), Run, view);
         Step(ref s, Frame(0, 0), Run, view);
-        MotionStep.Displace(ref s, 7, 5, 1, 4); // a neighbour of the slide's target
+        Displace(ref s, 7, 5, 1, 4); // a neighbour of the slide's target
         Assert.Equal(new Slide(7 * 256, C5, 4), s.Slide);
         for (int i = 0; i < 4; i++) Step(ref s, Frame(0, 0), Run, view);
         Assert.Equal(7 * 256, s.X);

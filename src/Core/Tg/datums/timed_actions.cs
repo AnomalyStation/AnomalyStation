@@ -66,7 +66,7 @@ public partial class datum_timed_action : datum
 
     private void NotePlace(atom thing)
     {
-        if (thing is atom_movable { loc: turf } body && Bodies.PlaceOf(World.Current, body) is var (x, y, z, _))
+        if (thing is atom_movable { loc: turf } body && Bodies.PlaceOf(World.Current, body) is var (x, y, z, _, _))
             dm_places[body] = (x, y, z);
     }
 
@@ -74,7 +74,7 @@ public partial class datum_timed_action : datum
     {
         if (thing.loc is not turf || !dm_places.TryGetValue(thing, out (double X, double Y, int Z) began))
             return false;
-        (double x, double y, int z, _) = Bodies.PlaceOf(World.Current, thing);
+        (double x, double y, int z, _, _) = Bodies.PlaceOf(World.Current, thing);
         return z == began.Z && (x - began.X) * (x - began.X) + (y - began.Y) * (y - began.Y) <= StillPixels * StillPixels;
     }
 

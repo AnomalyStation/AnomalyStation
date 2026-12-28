@@ -127,10 +127,9 @@ public class BlobMinionTests
         r.In(() => Dm.@new<obj_structure_blob_normal>(locate(6, 7, 1), om));
 
         Assert.True(r.In(() => LocomotionSeam.IsSolid(r.World, 6, 5, 1)));
-        Assert.True(r.In(() => LocomotionSeam.IsBlob(r.World, 6, 5, 1)));
-        Assert.False(r.In(() => LocomotionSeam.IsBlob(r.World, 5, 5, 1)));
-        Assert.True(r.In(() => LocomotionSeam.PassesBlob(spore)));
-        Assert.False(r.In(() => LocomotionSeam.PassesBlob(crewman)));
+        ushort passes = r.In(() => ShapeIndex.Of(r.World).WalkAt(6, 5, 1).Boxes.Boxes[0].Passes);
+        Assert.NotEqual(0, r.In(() => LocomotionSeam.PassesOf(spore)) & passes);
+        Assert.Equal(0, r.In(() => LocomotionSeam.PassesOf(crewman)) & passes);
 
         r.In(() => Waiting.NoSleep(spore.Move(locate(6, 5, 1), Dm.EAST)));
         Assert.Same(r.In(() => locate(6, 5, 1)), r.In(() => spore.loc));

@@ -56,7 +56,7 @@ public enum NetField : uint
 
     /// <summary>
     /// Version 2: a capsule mob's continuous position, x and y in 1/256 tile (Anomaly.Core.Motion's units; <see cref="EntityState.PosX"/>,
-    /// <see cref="EntityState.PosY"/>), sent every tick it moves. Its tile is <see cref="X"/>, <see cref="Y"/> (the invariant
+    /// <see cref="EntityState.PosY"/>) and, since version 128, how high its feet are (<see cref="EntityState.Height"/>), sent every tick it moves. Its tile is <see cref="X"/>, <see cref="Y"/> (the invariant
     /// of the locomotion bridge). In version 2 <see cref="LastMoveTick"/> travels relative to the Delta's tick.
     /// </summary>
     Pos = 1 << 10,
@@ -160,8 +160,14 @@ public enum NetField : uint
     /// </summary>
     VisChildren = 1 << 26,
 
+    /// <summary>
+    /// Version 126: how wide the body of an entity with a position of its own is (<see cref="EntityState.Radius"/>, 1/256 tile): 0 for one that stops nobody and that
+    /// nobody stops (a mouse, a ghost).
+    /// </summary>
+    Radius = 1 << 27,
+
     /// <summary>The bits a change mask may hold (version 103): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
-    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount | VisChildren,
+    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount | VisChildren | Radius,
 
     /// <summary>Every field (version 34).</summary>
     All = Id | Type | Changeable | OwnMob,

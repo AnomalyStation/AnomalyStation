@@ -25,7 +25,6 @@ public sealed partial class ReplicaWorld
     private Dictionary<long, ScreenEntry> _screenView;
     private readonly HashSet<long> _hidden = new();
     private readonly Dictionary<long, DoorGuess> _doorGuess = new();
-    private readonly Dictionary<int, uint> _passableGuess = new();
 
     /// <summary>Version 43: the own mob's access (tg's <c>get_access()</c>), the server's last word; empty for none.</summary>
     public IReadOnlyList<string> OwnAccess { get; private set; } = Array.Empty<string>();
@@ -37,7 +36,7 @@ public sealed partial class ReplicaWorld
     public uint GuessFrame { get; set; }
 
     /// <summary>Whether any guess is laid over the server's state.</summary>
-    public bool HasGuesses => _screenGuess.Count > 0 || _hidden.Count > 0 || _doorGuess.Count > 0 || _passableGuess.Count > 0 || _solidGuess.Count > 0 || _placeGuess.Count > 0;
+    public bool HasGuesses => _screenGuess.Count > 0 || _hidden.Count > 0 || _doorGuess.Count > 0 || _cellGuess.Count > 0 || _placeGuess.Count > 0;
 
     // ---- the client's own table entries ----
 
@@ -152,7 +151,8 @@ public sealed partial class ReplicaWorld
         if (_map == null || IsOutsideMap(x, y, z))
             return;
         _doorGuess[door] = new DoorGuess(door, x, y, z, passableFrom);
-        _passableGuess[CellIndex(x, y, z)] = passableFrom;
+        ClearPassable(x, y, z);
+        GuessCell(x, y, z, new CellGuess(passableFrom, ShapeAt(x, y, z).Opened(), false));
     }
 
     /// <summary>The guessed icon state of a door (<see cref="DoorOpeningState"/>), or null when none is guessed.</summary>
@@ -173,7 +173,7 @@ public sealed partial class ReplicaWorld
     public void ClearPassable(int x, int y, int z)
     {
         if (_map != null && !IsOutsideMap(x, y, z))
-            _passableGuess.Remove(CellIndex(x, y, z));
+            DropCellGuesses(x, y, z, guess => !guess.Solid);
     }
 
     /// <summary>Whether the server's state (without the guesses) has the cell blocking capsules.</summary>
@@ -189,15 +189,16 @@ public sealed partial class ReplicaWorld
 
     /// <summary>
     /// A thing the own capsule pushed (tg's PushAM) from cell (<paramref name="fromX"/>, <paramref name="fromY"/>) to (<paramref name="toX"/>,
-    /// <paramref name="toY"/>) on level <paramref name="z"/>: for the frames from <paramref name="from"/> on the first cell is passable and the
-    /// second solid (<see cref="IsSolid"/>), until <see cref="ClearPushGuess"/>.
+    /// <paramref name="toY"/>) on level <paramref name="z"/>: for the frames from <paramref name="from"/> on its boxes (those of the first cell with
+    /// the number <paramref name="thing"/>) are on the second (<see cref="ShapeAt"/>, <see cref="IsSolid"/>), until <see cref="ClearPushGuess"/>.
     /// </summary>
-    public void GuessPushed(int fromX, int fromY, int toX, int toY, int z, uint from)
+    public void GuessPushed(int fromX, int fromY, int toX, int toY, int z, byte thing, uint from)
     {
         if (_map == null || IsOutsideMap(fromX, fromY, z) || IsOutsideMap(toX, toY, z))
             return;
-        _passableGuess[CellIndex(fromX, fromY, z)] = from;
-        _solidGuess[CellIndex(toX, toY, z)] = from;
+        WalkTile left = ShapeAt(fromX, fromY, z);
+        GuessCell(toX, toY, z, new CellGuess(from, ShapeAt(toX, toY, z).With(left, thing), true));
+        GuessCell(fromX, fromY, z, new CellGuess(from, left.Without(thing), false));
     }
 
     /// <summary>Drops a push guess of <see cref="GuessPushed"/> (each cell's only when a later guess has not replaced it).</summary>
@@ -205,14 +206,10 @@ public sealed partial class ReplicaWorld
     {
         if (_map == null || IsOutsideMap(fromX, fromY, z) || IsOutsideMap(toX, toY, z))
             return;
-        int a = CellIndex(fromX, fromY, z), b = CellIndex(toX, toY, z);
-        if (_passableGuess.TryGetValue(a, out uint pa) && pa == from)
-            _passableGuess.Remove(a);
-        if (_solidGuess.TryGetValue(b, out uint sb) && sb == from)
-            _solidGuess.Remove(b);
+        DropCellGuesses(fromX, fromY, z, guess => guess.From == from && !guess.Solid);
+        DropCellGuesses(toX, toY, z, guess => guess.From == from && guess.Solid);
     }
 
-    private readonly Dictionary<int, uint> _solidGuess = new();
     private readonly Dictionary<long, (int X, int Y, int Z, float GlideSize)> _placeGuess = new();
 
     /// <summary>
@@ -229,18 +226,8 @@ public sealed partial class ReplicaWorld
 
     internal EntityState Guessed(in EntityState state)
         => _placeGuess.TryGetValue(state.Id, out var at) && (at.X, at.Y, at.Z) != (state.X, state.Y, state.Z)
-            ? state with { X = at.X, Y = at.Y, Z = at.Z, PosX = at.X * MotionMath.SubunitsPerTile, PosY = at.Y * MotionMath.SubunitsPerTile, GlideSize = at.GlideSize }
+            ? state with { X = at.X, Y = at.Y, Z = at.Z, PosX = at.X * MotionMath.SubunitsPerTile, PosY = at.Y * MotionMath.SubunitsPerTile, Height = 0, GlideSize = at.GlideSize }
             : state;
-
-    // The newest guess that holds at GuessFrame wins: a cell a pushed thing left and then entered again (or entered then left) is what the later push made it.
-    private bool? Guessed(int cell)
-    {
-        uint pass = _passableGuess.Count > 0 && _passableGuess.TryGetValue(cell, out uint p) && GuessFrame >= p ? p : 0;
-        uint solid = _solidGuess.Count > 0 && _solidGuess.TryGetValue(cell, out uint s) && GuessFrame >= s ? s : 0;
-        if (pass == 0 && solid == 0)
-            return null;
-        return solid > pass;
-    }
 
     // A Snapshot (a resynchronisation) drops every guess: the hidden entities it still has come back, the guessed screen entries show the server's.
     private void ResetGuesses()
@@ -251,8 +238,7 @@ public sealed partial class ReplicaWorld
         long[] screen = _screenGuess.Keys.ToArray();
         _hidden.Clear();
         _doorGuess.Clear();
-        _passableGuess.Clear();
-        _solidGuess.Clear();
+        _cellGuess.Clear();
         _placeGuess.Clear();
         foreach (long id in hidden)
             if (_byId.TryGetValue(id, out ReplicaEntity entity))

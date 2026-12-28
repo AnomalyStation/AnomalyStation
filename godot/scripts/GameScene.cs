@@ -225,7 +225,7 @@ public partial class GameScene : Node3D
         int x = FovMask.Cell(p.X / TileSpace.TileSize + 0.5f), y = FovMask.Cell(-p.Z / TileSpace.TileSize + 0.5f), z = _ownZ;
         float floor = TileSpace.WorldY(z);
         if (OrbitFar) // the far camera: the own level's walls alone stop it, from the floor to the wall's top
-            return p.Y >= floor && p.Y <= floor + WorldScale.WallHeight + 0.15f && _feed.Replica.IsOpaque(x, y, z) && _feed.Replica.IsSolid(x, y, z);
+            return p.Y >= floor && p.Y <= floor + WorldScale.WallHeight + 0.15f && _feed.Replica.IsOpaque(x, y, z) && _feed.Replica.IsSolid(x, y, z) && _map.IsFilledAt(x, y, z, p);
         while (p.Y >= floor + TileSpace.LevelHeight)
         {
             if (_map.HasCeilingAt(x, y, z))
@@ -244,7 +244,7 @@ public partial class GameScene : Node3D
             z--;
             floor -= TileSpace.LevelHeight;
         }
-        return _map.StopsCamera(x, y, z);
+        return _map.StopsCamera(x, y, z) && _map.IsFilledAt(x, y, z, p);
     }
     private CameraRig _rig;
     private Anomaly.Client.Render.PhotoCamera _photoCamera;
@@ -383,9 +383,7 @@ public partial class GameScene : Node3D
         _entities.Rest = _map.TryRest; // things at rest lie on shelves and table tops (docs/ai/specs/models.md)
         _entities.OwnVomited += () => _session?.Camera.Heave(_rig.Pitch); // DV1437: the view bows as the own mob throws up
         _entities.LieOn = _map.TryLieOn; // DV127: bodies lie on beds, stretchers and tables
-        _entities.StandOn = _map.TryStandOn; // D239: climbers stand on tables and crates
         _entities.RampOn = _map.TryRampOn; // D325: things on the stairs are drawn up the flight (DV370)
-        _entities.OwnCanStandOn = () => _session.Prediction.Params.OnClimbable && !_session.Prediction.Params.NoClip;
         // The map is built: from now on a sheet first drawn mid-game is decoded on a worker thread, not in the frame (IconLibrary.Background).
         IconPrefetch.Start(textures.Library);
         _feed.ServerTextReceived += OnServerText;
@@ -965,25 +963,25 @@ public partial class GameScene : Node3D
             hasOwn = true;
             _ownSeen = true;
             _ownPose = pose;
-            // D239: on a table or a crate he climbed the eye rises with the body (EntityLayer's StandOn), standing only, to its drawn eyes,
-            // under the ceiling (DV154)
-            // DEVIATION(DV370): on the stairs the eye rises with the flight, to the level above at its far edge
-            if (_map.TryRampOn(pose.X, pose.Y, (int)MathF.Round(pose.Z), out float ramp))
+            // (the eye is over the feet, wherever they are: up the stairs, on a table, in a fall)
+            // DEVIATION(DV370): a ghost has no feet: over the stairs its eye rises with the flight
+            if (!pose.OnFeet && _map.TryRampOn(pose.X, pose.Y, (int)MathF.Round(pose.Z), out float ramp))
                 standHeight = ramp;
             // DEVIATION(DV890): carried over the shoulders or on a back, the eye rises with the body drawn on the carrier (whose spot the pose is)
             else if (_entities != null && _entities.TryRiderLift(own, out float riderLift))
                 standHeight = Math.Max(0f, riderLift);
-            else if (_session.Prediction.Params.OnClimbable && !_session.Prediction.Params.NoClip && !PostureBits.IsLying(pose.Posture) && _map.TryStandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float h))
+            // DEVIATION(DV154): on a table or a crate under a ceiling the eye is the drawn body's, which ends there
+            else if (pose.OnFeet && pose.Rise > 0f && !PostureBits.IsLying(pose.Posture)
+                && BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z))
             {
-                bool covered = BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
                 float ownEye = OwnBodyEye(own, false, pose) ?? CameraLayer.StandingEye;
-                standHeight = BodyEyes.RiseOn(h, ownEye, BodyEyes.CeilingFit(_bodyTop, h, covered), covered);
+                standHeight = BodyEyes.RiseOn(pose.Rise, ownEye, BodyEyes.CeilingFit(_bodyTop, pose.Rise, true), true) - pose.Rise;
             }
             // DV127: lying on a bed or a table the eye rises with the body drawn on its top (EntityLayer's LieOn)
             else if (PostureBits.IsLying(pose.Posture) && _session.Poses.DrawnMount(ownEntity)?.IsMob() != true
                 && PlayerSpritePose.SupportCell(ownEntity.TypePath, ownEntity.State, pose, ownEntity.FlightAt(_session.RenderTick)) is { } lieCell
                 && _map.TryLieOn(lieCell.X, lieCell.Y, lieCell.Z, out float lie))
-                standHeight = lie;
+                standHeight = pose.OnFeet ? Math.Max(0f, lie - Math.Max(0f, pose.Rise)) : lie;
             // a stool's sitter (chair.dm:336): the eye rises with the body its pixel_z raises
             if (_entities != null)
                 standHeight += _entities.SeatLiftOf(own);
@@ -993,8 +991,8 @@ public partial class GameScene : Node3D
             // In a locker (or any container) the own mob is no entity (ReplicatedFields.IsEntity: on a turf only), but the
             // private block still carries its capsule, kept on the container's turf (LocomotionSeam.Follow): the eye stays
             // there, as tg's view centres on the mob's turf, instead of falling to the map's corner.
-            (float x, float y, int z) = _session.Prediction.RenderPosition();
-            pose = new RenderPose(x, y, z, 0, MoveWish.YawByte(_session.Prediction.Yaw), 0);
+            (float x, float y, int z) = _session.Prediction.RenderPosition(out float feetAt);
+            pose = new RenderPose(x, y, z, 0, MoveWish.YawByte(_session.Prediction.Yaw), 0, feetAt, OnFeet: true);
             hasOwn = true;
         }
 
@@ -1133,6 +1131,7 @@ public partial class GameScene : Node3D
             _rig.Yaw = ObserverVision.Yaw(pose.Yaw);
             _rig.Pitch = 0f;
         }
+        _eyeLift = standHeight + pose.Rise;
         Vector3 feet = hasOwn ? new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + standHeight + pose.Rise, TileSpace.WorldZ(pose.Y)) : Vector3.Zero; // DV371: a level change's rise
         if (hasOwn && pose.Climb > 0f)
         {
@@ -2192,6 +2191,7 @@ public partial class GameScene : Node3D
 
     // D346: the own body's eye by its standing picture (BodyEyes), measured while it stands (a lying picture is turned), and what is over
     // its cell (a body taller than the walls stays under a ceiling); null for a human of normal height (a shorter one: Q17, its height filters).
+    private float _eyeLift; // how far the own eye is raised over the floor of its level beside its height over the feet, metres
     private long _bodyTopOf;
     private float _bodyTop;
 

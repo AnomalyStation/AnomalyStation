@@ -128,6 +128,11 @@ public sealed partial class Replicator : IReplicator
     private readonly Dictionary<Type, int> _turfTypeIndex = new();
     private (float Range, float Power, uint Rgba) _starlight;
     private int _baseLightsBefore, _turfTypesBefore;
+    // Version 127: the number of every tile's shape as the clients have it, in an append-only table of shapes.
+    private ushort[] _cellShape;
+    private readonly List<WalkTile> _shapes = new();
+    private readonly Dictionary<WalkTile, ushort> _shapeNumbers = new();
+    private int _shapesBefore;
     // Version 5: the gas every tile shows as the clients have it (null: none), the fixed table of gas kinds (tg's gas overlay
     // icon states) and the scratch list of a cell's overlays.
     private GasLevel[][] _cellGas;
@@ -147,7 +152,7 @@ public sealed partial class Replicator : IReplicator
     private readonly Dictionary<long, List<atom>> _visShownIn = new(); // an atom's id to the holders whose vis_contents held it when last read
     private readonly HashSet<long> _visHolderReads = new(); // the holders re-read for a changed look in this BuildDelta (a cycle ends)
     private readonly HashSet<long> _flagged = new(); // version 4: ids whose last sent entity flags are not None (a throw ends without a hint): polled every tick
-    private static readonly string[] CellPollPrefixes = { "/obj/machinery/door", "/obj/structure/mineral_door", "/obj/structure/plasticflaps" };
+    private static readonly string[] CellPollPrefixes = { "/obj/machinery/door", "/obj/structure/mineral_door" };
 
     private readonly Delta _delta = new();
     private byte[] _body = new byte[1024]; // the Delta body of the last tick (DeltaFrame.Body is valid until the next BuildDelta)
@@ -333,6 +338,8 @@ public sealed partial class Replicator : IReplicator
         _delta.NewTurfTypes.Clear();
         _delta.TurfTypeChanged.Clear();
         _delta.StarlightChanged = null;
+        _delta.NewShapes.Clear();
+        _delta.CellShapeChanged.Clear();
         _delta.CellGasChanged.Clear();
         _delta.TurfLightChanged.Clear();
         _delta.Tick = tick;
@@ -706,6 +713,8 @@ public sealed partial class Replicator : IReplicator
             AddRuns(grid.FlagRuns, SentCount(_cellFlags.Length), k => _cellFlags[At(k)]);
             grid.BaseLights.AddRange(_baseLights);
             AddRuns(grid.BaseLightRuns, SentCount(_cellBase.Length), k => _cellBase[At(k)]);
+            grid.Shapes.AddRange(_shapes);
+            AddRuns(grid.ShapeRuns, SentCount(_cellShape.Length), k => _cellShape[At(k)]);
             for (int k = 0; k < SentCount(_cellGas.Length); k++)
             {
                 int i = At(k);
@@ -738,7 +747,7 @@ public sealed partial class Replicator : IReplicator
             if (MapView.LinkedBelow(levels, z))
                 grid.LinkedBelowLevels.Add(z);
         grid.Look = MapLookOf(_world);
-        grid.WallHeightMillimetres = (int)Math.Round(LevelHeight.Of(_world).Metres * 1000f); // protocol 91: the clients build their world with it
+        grid.WallHeightMillimetres = LevelHeight.Of(_world).Millimetres; // protocol 91: the clients build their world with it
         return grid;
     }
 
@@ -982,11 +991,13 @@ public sealed partial class Replicator : IReplicator
             if (capsule || s.PosMode)
             {
                 int px, py;
+                short height = 0;
                 byte yaw = s.Yaw;
                 if (capsule)
                 {
                     px = Math.Clamp(state.X, MinPos, MaxPos);
                     py = Math.Clamp(state.Y, MinPos, MaxPos);
+                    height = WireHeight(state);
                     yaw = ReplicatedFields.WireYaw(movable, state.Yaw);
                 }
                 else
@@ -995,10 +1006,11 @@ public sealed partial class Replicator : IReplicator
                     py = s.Y * MotionMath.SubunitsPerTile;
                 }
                 bool becameCapsule = !s.PosMode;
-                if (becameCapsule || px != s.PosX || py != s.PosY)
+                if (becameCapsule || px != s.PosX || py != s.PosY || height != s.Height)
                 {
                     s.PosX = px;
                     s.PosY = py;
+                    s.Height = height;
                     motion |= NetField.Pos;
                 }
                 if (becameCapsule || yaw != s.Yaw)
@@ -1006,10 +1018,17 @@ public sealed partial class Replicator : IReplicator
                     s.Yaw = yaw;
                     motion |= NetField.Yaw;
                 }
+                byte radius = capsule ? ReplicatedFields.WireRadius(_world, movable) : (byte)0; // version 126
+                if (radius != s.Radius)
+                {
+                    s.Radius = radius;
+                    mask |= NetField.Radius;
+                }
                 if (becameCapsule)
                     mask |= motion;
                 else if (motion != NetField.None)
                     _moved[id] = tick;
+                s.Mindless = movable is mob { client: null };
                 s.PosMode = true;
             }
         }
@@ -1146,6 +1165,7 @@ public sealed partial class Replicator : IReplicator
             LastMoveTick = s.LastMoveTick,
             PosX = s.PosX,
             PosY = s.PosY,
+            Height = s.Height,
             Yaw = s.Yaw,
             Posture = s.Posture,
             Appearance = TableRef.Public(s.Appearance),
@@ -1163,6 +1183,7 @@ public sealed partial class Replicator : IReplicator
             GasColour = s.GasColour,
             Mount = s.Mount,
             VisChildren = s.VisChildren,
+            Radius = s.Radius,
         };
         if (s.Layer == 0 && _interest == null)
             _delta.Changed.Add(record);
@@ -1320,7 +1341,9 @@ public sealed partial class Replicator : IReplicator
                 s.PosMode = true;
                 s.PosX = Math.Clamp(state.X, MinPos, MaxPos);
                 s.PosY = Math.Clamp(state.Y, MinPos, MaxPos);
+                s.Height = WireHeight(state);
                 s.Yaw = ReplicatedFields.WireYaw(movable, state.Yaw);
+                s.Radius = ReplicatedFields.WireRadius(_world, movable);
             }
             s.MobListIndex = _mobSlots.Count;
             _mobSlots.Add(slot);
@@ -1444,11 +1467,15 @@ public sealed partial class Replicator : IReplicator
         return made.Equals(previous) ? previous : made;
     }
 
+    // Version 128: a body's feet over the floor of its level.
+    private static short WireHeight(in MotionState state) => (short)Math.Clamp(state.Height, 0, short.MaxValue);
+
     private static EntityState StateOf(in Shadow s) => new(s.Id, s.Type, s.X, s.Y, s.Z, s.Dir, s.WireName, s.Glide, s.LastMoveTick)
     {
         HasPos = s.PosMode,
         PosX = s.PosX,
         PosY = s.PosY,
+        Height = s.Height,
         Yaw = s.PosMode ? s.Yaw : (byte)0,
         Posture = s.Posture,
         Appearance = TableRef.Public(s.Appearance),
@@ -1467,6 +1494,7 @@ public sealed partial class Replicator : IReplicator
         GasColour = s.GasColour,
         Mount = s.Mount,
         VisChildren = s.VisChildren,
+        Radius = s.Radius,
     };
 
     private int SweepPerTick() => Math.Max(_minSweep, (_slotCount + _sweepDivisor - 1) / _sweepDivisor);
@@ -1520,6 +1548,9 @@ public sealed partial class Replicator : IReplicator
         _delta.FirstNewTurfType = _turfTypesBefore;
         for (int i = _turfTypesBefore; i < _turfTypePaths.Count; i++) _delta.NewTurfTypes.Add(_turfTypePaths[i]);
         _turfTypesBefore = _turfTypePaths.Count;
+        _delta.FirstNewShape = (uint)_shapesBefore + 1;
+        for (int i = _shapesBefore; i < _shapes.Count; i++) _delta.NewShapes.Add(_shapes[i]);
+        _shapesBefore = _shapes.Count;
     }
 
     // ---- the map's cells ----
@@ -1542,6 +1573,7 @@ public sealed partial class Replicator : IReplicator
             _cellBase = null;
             _cellTurfType = null;
             _cellGas = null;
+            _cellShape = null;
         }
         _width = MapView.Width(_world);
         _height = MapView.Height(_world);
@@ -1560,6 +1592,8 @@ public sealed partial class Replicator : IReplicator
         _cellTurfType = new int[cells];
         _cellGas = new GasLevel[cells][];
         _cellLight = new LightState[cells];
+        _cellShape = new ushort[cells];
+        ShapeIndex.Of(_world).TakeReshaped(); // (every cell is read below)
         if (_gasKindIndex.Count == 0)
         {
             IReadOnlyList<string> kinds = CellState.GasKinds();
@@ -1579,12 +1613,14 @@ public sealed partial class Replicator : IReplicator
         if (rebuild) return;
         _baseLightsBefore = _baseLights.Count;
         _turfTypesBefore = _turfTypePaths.Count;
+        _shapesBefore = _shapes.Count;
     }
 
     // Reads the cell's state from the world into the tables (a cell the clients do not have yet: BuildCells, GrowCells).
     private void ReadCell(int i, int x, int y, int z)
     {
-        if (_locomotion.IsSolid(_world, x, y, z)) _cellSolid[i >> 3] |= (byte)(1 << (i & 7));
+        bool solid = _locomotion.IsSolid(_world, x, y, z);
+        if (solid) _cellSolid[i >> 3] |= (byte)(1 << (i & 7));
         turf cell = MapView.TurfAt(_world, x, y, z);
         _cellAppearance[i] = cell == null ? 0 : _public.InternTop(cell, true); // (a turf has no Dir field of its own: its appearance keeps it)
         _cellFlags[i] = FlagsOf(x, y, z);
@@ -1592,6 +1628,7 @@ public sealed partial class Replicator : IReplicator
         _cellTurfType[i] = TurfTypeIndexOf(cell?.GetType() ?? typeof(turf));
         _cellGas[i] = GasOf(x, y, z);
         _cellLight[i] = TurfLightOf(cell);
+        _cellShape[i] = ShapeNumberOf(x, y, z, solid, _cellFlags[i]);
     }
 
     // Version 110: the world grew in the round (tg's SSmapping.add_new_zlevel, an admin's Load Away Mission; world.increase_max_x/y for a
@@ -1619,6 +1656,7 @@ public sealed partial class Replicator : IReplicator
         _cellTurfType = growth.Relay(_cellTurfType);
         _cellGas = growth.Relay(_cellGas);
         _cellLight = growth.Relay(_cellLight);
+        _cellShape = growth.Relay(_cellShape);
         for (int k = 0; k < _dirtyCells.Count; k++)
             _dirtyCells[k] = growth.Relocate(_dirtyCells[k]);
         _cellCursor = growth.Relocate(Math.Min(_cellCursor, _width * _height * _levels - 1));
@@ -1630,15 +1668,13 @@ public sealed partial class Replicator : IReplicator
         // the growth carries the tables whole, so the Delta adds only what comes after it
         _baseLightsBefore = _baseLights.Count;
         _turfTypesBefore = _turfTypePaths.Count;
+        _shapesBefore = _shapes.Count;
     }
 
-    // The flags of a tile (CellFlags): the faces LocomotionSeam gives the controller, tg's opacity, starlight, the climb-walkable bit (version 37), the blob bit (version 124).
+    // The flags of a tile (CellFlags): the faces LocomotionSeam gives the controller, tg's opacity, starlight.
     private ushort FlagsOf(int x, int y, int z)
     {
         int flags = (int)_locomotion.FacesOf(_world, x, y, z) & CellFlags.Faces;
-        if (_locomotion.IsClimbWalkable(_world, x, y, z)) flags |= CellFlags.ClimbWalkable;
-        if (_locomotion.IsFlaps(_world, x, y, z)) flags |= CellFlags.Flaps; // version 73 (DV360)
-        if (_locomotion.IsBlob(_world, x, y, z)) flags |= CellFlags.Blob; // version 124
         if (CellState.IsOpaque(_world, x, y, z)) flags |= CellFlags.Opaque;
         if (CellState.IsStarlit(_world, x, y, z)) flags |= CellFlags.Starlight;
         return (ushort)flags;
@@ -1679,6 +1715,19 @@ public sealed partial class Replicator : IReplicator
         return index;
     }
 
+    // The number of a tile's shape: 0 for one that is as its solid bit and its faces say (most tiles), and once the table is full.
+    private ushort ShapeNumberOf(int x, int y, int z, bool solid, ushort flags)
+    {
+        WalkTile shape = _locomotion.ShapeAt(_world, x, y, z);
+        if (shape.Equals(WalkTile.Of(solid, CellFlags.FacesOf(flags)))) return 0;
+        if (_shapeNumbers.TryGetValue(shape, out ushort number)) return number;
+        if (_shapes.Count >= Limits.MaxShapeEntries) return 0;
+        _shapes.Add(shape);
+        number = (ushort)_shapes.Count;
+        _shapeNumbers.Add(shape, number);
+        return number;
+    }
+
     // The turf type table index of a tile's runtime type; a new type extends the table (-1 at the cap).
     private int TurfTypeIndexOf(Type type)
     {
@@ -1701,7 +1750,6 @@ public sealed partial class Replicator : IReplicator
                 key |= 2 | ((int)TileFaces.OfDir((int)m.dir) << 4);
         }
         if (Dm.truthy(m.opacity)) key |= 4;
-        if (m is obj_structure_plasticflaps flaps && Dm.truthy(flaps.require_resting)) key |= 8; // the flaps bit (DV360)
         return key;
     }
 
@@ -1774,6 +1822,8 @@ public sealed partial class Replicator : IReplicator
                 _dirtyCells.Add(i);
             }
         }
+        foreach ((int x, int y, int z) in ShapeIndex.Of(_world).TakeReshaped())
+            MarkCell(x, y, z);
         for (int n = 0; n < _cellSweep; n++)
         {
             if (_cellCursor >= CellCount) _cellCursor = 0;
@@ -1785,7 +1835,8 @@ public sealed partial class Replicator : IReplicator
         if (_dirtyCells.Count == 0) return 0;
         _dirtyCells.Sort();
         int changes = 0, done = 0;
-        for (; done < _dirtyCells.Count && changes < Limits.MaxCellChangesPerDelta - 4 && _delta.NewTurfTypes.Count < Limits.MaxNewTurfTypesPerDelta; done++)
+        for (; done < _dirtyCells.Count && changes < Limits.MaxCellChangesPerDelta - 8 && _delta.NewTurfTypes.Count < Limits.MaxNewTurfTypesPerDelta
+            && _shapes.Count - _shapesBefore < Limits.MaxNewShapesPerDelta; done++)
         {
             int i = _dirtyCells[done];
             _cellMarked[i] = false;
@@ -1848,6 +1899,14 @@ public sealed partial class Replicator : IReplicator
                 _delta.TurfLightChanged.Add(new TurfLightChange(x, y, z, false, light));
                 changes++;
             }
+
+            ushort shape = ShapeNumberOf(x, y, z, solid, flags);
+            if (shape != _cellShape[i])
+            {
+                _cellShape[i] = shape;
+                _delta.CellShapeChanged.Add(new CellShapeChange(x, y, z, shape));
+                changes++;
+            }
         }
         _dirtyCells.RemoveRange(0, done); // what did not fit this Delta stays marked for the next
         if (changes > 0) _mapChanged = true;
@@ -1862,9 +1921,10 @@ public sealed partial class Replicator : IReplicator
         NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.Name, NetField.GlideSize, NetField.LastMoveTick,
         NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags, NetField.Flick, NetField.Animation,
         NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour, NetField.Mount, NetField.VisChildren,
+        NetField.Radius,
     };
 
-    private const int StampCount = 24;
+    private const int StampCount = 25;
 
     private static int StampIndex(NetField field)
     {
@@ -1890,11 +1950,13 @@ public sealed partial class Replicator : IReplicator
         public uint FullPileAppearance; // the powder pile covers its whole tile independently of its sprite's alpha
         public int PosX; // 1/256 tile; the tile centre until the entity is a capsule
         public int PosY;
+        public short Height; // the feet over the floor of its level, 1/256 tile; 0 until the entity is a capsule
         public byte Yaw;
         public byte Posture;
         public bool PosMode; // the entity has been a capsule mob: its records carry Pos
+        public bool Mindless; // a capsule mob without a player
         public bool IsMob;
-        public int CellKey; // what the entity contributes to its cell: bit 0 dense, 1 border face, 2 opaque, 3 flaps, 4-7 the face bits
+        public int CellKey; // what the entity contributes to its cell: bit 0 dense, 1 border face, 2 opaque, 4-7 the face bits
         public int CellPollIndex; // position in the cell-polled list (doors), -1 otherwise
         public LightState Light; // the light source as last sent
         public EntityFlags Flags; // the entity flags as last sent (version 4)
@@ -1912,6 +1974,7 @@ public sealed partial class Replicator : IReplicator
         public uint GasColour; // a pipe's gas colour as last sent, 0x01RRGGBB or 0 (version 102, DV822)
         public long Mount; // the mob it is buckled to as last sent, 0 for none (version 103, DV890)
         public ScreenChildren VisChildren; // the clickable vis_contents children as last sent, null for none (version 119)
+        public byte Radius; // the half width of its body as last sent, 1/256 tile, 0 for one in nobody's way (version 126)
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)
         public int Area; // M10 slice C: the interest's index of the entity's area, -1 for none (Replicator.Interest.cs)

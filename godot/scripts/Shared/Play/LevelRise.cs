@@ -19,8 +19,11 @@ public sealed class LevelRise
     /// <summary>Levels per second squared: a fall of one level takes 0.4 s.</summary>
     public const double Gravity = 12.5;
 
-    /// <summary>A change of the drawn height in one frame larger than this (levels) is a jump the rise eases.</summary>
+    /// <summary>A change of the drawn height in one frame larger than this (levels) is a jump the rise eases; in a long frame, one faster than <see cref="JumpSpeed"/>.</summary>
     public const double Jump = 0.2;
+
+    /// <summary>Levels a second: no fall is as fast.</summary>
+    public const double JumpSpeed = 8;
 
     /// <summary>A move farther than this (tiles) in one frame is a teleport: the thing is drawn where it now is.</summary>
     public const float Near = 1.5f;
@@ -31,6 +34,7 @@ public sealed class LevelRise
     private bool _known;
     private float _x, _y;
     private double _height; // the drawn height last frame, levels (level + ramp + rise)
+    private double _at; // the clock then
     private double _ease; // the eased difference when it started, levels (drawn minus target)
     private double _easeAt; // the clock when it started
     private RideState _ride;
@@ -38,7 +42,7 @@ public sealed class LevelRise
     private RideState _next; // the ride's next leg, announced before the drawn level changed for this one
 
     /// <summary>
-    /// The height to add to the drawn level's floor, metres: <paramref name="ramp"/> is the stairs' rise under the thing (metres, DV370),
+    /// The height to add to the drawn level's floor, metres: <paramref name="ramp"/> is how high the thing is over it already (metres: the stairs under it, DV370, or a body's own feet),
     /// <paramref name="ride"/> its newest announced ride, <paramref name="renderTick"/> the tick drawn, <paramref name="newestTick"/> the replica's newest, <paramref name="clock"/> real seconds.
     /// </summary>
     public float Rise(float x, float y, int z, float ramp, RideState ride, double renderTick, long newestTick, double clock)
@@ -71,14 +75,14 @@ public sealed class LevelRise
         bool near = _known && Math.Abs(x - _x) <= Near && Math.Abs(y - _y) <= Near;
         if (!near)
             _ease = 0;
-        else if (Math.Abs(target + Eased(clock) - _height) > Jump)
+        else if (Math.Abs(target + Eased(clock) - _height) > Math.Max(Jump, (clock - _at) * JumpSpeed))
         {
             _ease = _height - target;
             _easeAt = clock;
         }
         double offset = Eased(clock);
         _height = target + offset;
-        (_x, _y, _known) = (x, y, true);
+        (_x, _y, _at, _known) = (x, y, clock, true);
         return (float)((announced + offset) * level);
     }
 

@@ -43,7 +43,7 @@ public class ZeroGMotionTests
         Step(ref s, Frame(0, 0), Run, view);
         Assert.Equal(x, s.X);
         // a slide (a shove tg made: two tiles over 3 ticks each) plays before anything
-        MotionStep.Displace(ref s, 7, 5, 1, 3, 2);
+        Displace(ref s, 7, 5, 1, 3, 2);
         for (int i = 0; i < 6; i++)
             Step(ref s, Frame(0, 127), drifting, view);
         Assert.Equal((7 * 256, C5), (s.X, s.Y));
@@ -79,7 +79,7 @@ public class ZeroGMotionTests
         int tile = 5, last = s.X, ticks = 0;
         for (int step = 0; step < 8; step++)
         {
-            MotionStep.Displace(ref s, ++tile, 5, 1, 3, 2);
+            Displace(ref s, ++tile, 5, 1, 3, 2);
             Assert.Equal(tile * 256, s.Slide.TargetX); // the invariant: the slide's target is loc
             for (int t = 0; t < interval[step % 2]; t++, ticks++)
             {
@@ -99,22 +99,22 @@ public class ZeroGMotionTests
     public void Two_tiles_in_one_tick_slide_when_the_bridge_allows_two_and_snap_otherwise()
     {
         MotionState two = Weightless(5, 5);
-        MotionStep.Displace(ref two, 7, 5, 1, 3, 2);
+        Displace(ref two, 7, 5, 1, 3, 2);
         Assert.Equal(new Slide(7 * 256, C5, 6), two.Slide); // the glide time of each tile
         Assert.Equal(C5, two.X);
 
         MotionState diagonal = Weightless(5, 5);
-        MotionStep.Displace(ref diagonal, 6, 5, 1, 3, 2);
-        MotionStep.Displace(ref diagonal, 7, 7, 1, 3, 2); // counted from the tile it slides to: two tiles
+        Displace(ref diagonal, 6, 5, 1, 3, 2);
+        Displace(ref diagonal, 7, 7, 1, 3, 2); // counted from the tile it slides to: two tiles
         Assert.Equal(new Slide(7 * 256, 7 * 256, 6), diagonal.Slide);
 
         MotionState grounded = MotionState.AtTile(5, 5, 1);
-        MotionStep.Displace(ref grounded, 7, 5, 1, 3); // a walking capsule keeps the one-tile rule: a snap
+        Displace(ref grounded, 7, 5, 1, 3); // a walking capsule keeps the one-tile rule: a snap
         Assert.Equal((7 * 256, C5), (grounded.X, grounded.Y));
         Assert.False(grounded.Slide.Active);
 
         MotionState three = Weightless(5, 5);
-        MotionStep.Displace(ref three, 8, 5, 1, 3, 2);
+        Displace(ref three, 8, 5, 1, 3, 2);
         Assert.Equal(8 * 256, three.X); // three tiles are a teleport
         Assert.False(three.Slide.Active);
     }

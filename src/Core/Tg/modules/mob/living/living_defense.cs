@@ -756,11 +756,24 @@ public partial class mob_living : mob
             shove_dir = dv17_capsule_dir(target);
         turf target_shove_turf = get_step(target.loc, shove_dir);
         atom target_old_turf = target.loc;
+        // DEVIATION(DV2013): a body is driven straight away from the shover's, and what it comes up against on the way of tg's tile stops it, not what is on the next tile
+        bool drives = LocomotionSeam.ShoveOf(this, target, out Anomaly.Core.Motion.Lurch push, out atom into);
+        if (into != null)
+        {
+            target_shove_turf = get_turf(into);
+            shove_dir = get_dir(target.loc, target_shove_turf);
+        }
 
         //Are we hitting anything? or
         if (Dm.truthy(Dm.bitand(shove_flags, SHOVE_CAN_MOVE)))
         {
-            if (Dm.truthy(Dm.bitand((!Dm.truthy(target_shove_turf._listen_lookup?[COMSIG_LIVING_DISARM_PRESHOVE]) ? NONE : target_shove_turf._SendSignal(COMSIG_LIVING_DISARM_PRESHOVE, Dm.list(target_shove_turf, this, target, weapon))), COMSIG_LIVING_ACT_SOLID)))
+            if (drives && !LocomotionSeam.TakesIn(into))
+            {
+                LocomotionSeam.Push(target, push);
+                if (into != null)
+                    Dm.combine(ref shove_flags, into is obj { } side && Dm.truthy(Dm.bitand(side.flags_1, ON_BORDER_1)) ? Dm.bitor(SHOVE_BLOCKED, SHOVE_DIRECTIONAL_BLOCKED) : SHOVE_BLOCKED);
+            }
+            else if (!drives && Dm.truthy(Dm.bitand((!Dm.truthy(target_shove_turf._listen_lookup?[COMSIG_LIVING_DISARM_PRESHOVE]) ? NONE : target_shove_turf._SendSignal(COMSIG_LIVING_DISARM_PRESHOVE, Dm.list(target_shove_turf, this, target, weapon))), COMSIG_LIVING_ACT_SOLID)))
                 Dm.combine(ref shove_flags, SHOVE_BLOCKED);
             else
             {
@@ -774,7 +787,7 @@ public partial class mob_living : mob
             await target.setGrabState(GRAB_PASSIVE);
 
         //Directional checks to make sure that we're not shoving through a windoor or something like that
-        if (Dm.truthy(Dm.bitand(shove_flags, SHOVE_BLOCKED)) && (Dm.@in(shove_dir, GLOB.cardinals)))
+        if (!drives && Dm.truthy(Dm.bitand(shove_flags, SHOVE_BLOCKED)) && (Dm.@in(shove_dir, GLOB.cardinals)))
         {
             turf target_turf = get_turf(target);
             foreach (obj obj_content in Dm.each<obj>(target_turf))
@@ -801,7 +814,7 @@ public partial class mob_living : mob
         if (Dm.truthy(Dm.bitand(shove_flags, SHOVE_CAN_HIT_SOMETHING)))
         {
             //Don't hit people through windows, ok?
-            if (!Dm.truthy(Dm.bitand(shove_flags, SHOVE_DIRECTIONAL_BLOCKED)) && (Dm.truthy(Dm.bitand((!Dm.truthy(target_shove_turf._listen_lookup?[COMSIG_LIVING_DISARM_COLLIDE]) ? NONE : target_shove_turf._SendSignal(COMSIG_LIVING_DISARM_COLLIDE, Dm.list(target_shove_turf, this, target, shove_flags, weapon))), COMSIG_LIVING_SHOVE_HANDLED))))
+            if (!Dm.truthy(Dm.bitand(shove_flags, SHOVE_DIRECTIONAL_BLOCKED)) && Dm.truthy(Dm.bitand(collide(), COMSIG_LIVING_SHOVE_HANDLED)))
                 return;
             if ((Dm.truthy(Dm.bitand(shove_flags, SHOVE_BLOCKED))) && !Dm.truthy(Dm.bitand(shove_flags, Dm.bitor(SHOVE_KNOCKDOWN_BLOCKED, SHOVE_CAN_KICK_SIDE))))
             {
@@ -851,6 +864,14 @@ public partial class mob_living : mob
             await target.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH, 10 * SECONDS);
 
         log_combat(this, target, "shoved", append_message);
+
+        // What it is shoved into. DEVIATION(DV2013): a body that is driven into somebody meets them only, and one that has room meets nothing
+        object collide()
+        {
+            if (drives && into is null or mob)
+                return (into as mob_living_carbon_human)?.disarm_collision(target_shove_turf, this, target, shove_flags, weapon);
+            return !Dm.truthy(target_shove_turf._listen_lookup?[COMSIG_LIVING_DISARM_COLLIDE]) ? NONE : target_shove_turf._SendSignal(COMSIG_LIVING_DISARM_COLLIDE, Dm.list(target_shove_turf, this, target, shove_flags, weapon));
+        }
     }
 
     /// DEVIATION(DV17): whether the shover and the target are both capsule mobs (D105: living mobs that the locomotion seam

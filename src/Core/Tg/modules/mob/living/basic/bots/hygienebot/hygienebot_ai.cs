@@ -78,7 +78,7 @@ public partial class datum_bt_node_ai_behavior_wash_target : datum_bt_node_ai_be
         mob_living_basic living_pawn = controller.pawn as mob_living_basic;
         if (QDELETED(unclean_target))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
-        if (Dm.num(get_dist(living_pawn, unclean_target)) > 0)
+        if (LocomotionSeam.TilesTo(living_pawn, unclean_target) > 0) // DEVIATION(DV2007): by the metres between them
             return AI_BEHAVIOR_INSTANT;
         Waiting.NoSleep(living_pawn.melee_attack(unclean_target));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;

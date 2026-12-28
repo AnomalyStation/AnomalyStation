@@ -108,6 +108,7 @@ public partial class mob_living : mob
         unconscious_appearance = get_unconscious_appearance() as image;
         if (unconscious_appearance != null)
             Dm.append(ref GLOB.unconscious_appearances, unconscious_appearance);
+        LocomotionSeam.Embody(this); // DEVIATION(DV2006)
         return dot;
     }
 
@@ -311,6 +312,11 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:176
     public virtual async DmTask<object> MobBump(mob M = null)
     {
+        if (LocomotionSeam.IsTouching(this))
+        {
+            capsule_mob_bump(M); // DEVIATION(DV2006): two bodies touch, neither is swapped or pushed a tile on
+            return TRUE;
+        }
         //No bumping/swapping/pushing others if you are on walk intent
         if (move_intent == MOVE_INTENT_WALK)
             return TRUE;
@@ -513,6 +519,9 @@ public partial class mob_living : mob
         if (Dm.truthy(_listen_lookup?[COMSIG_LIVING_PUSHING_MOVABLE]))
             _SendSignal(COMSIG_LIVING_PUSHING_MOVABLE, Dm.list(this, AM));
         float dir_to_target = get_dir(this, AM);
+        // DEVIATION(DV2008): a body pushes the way it presses; its mob may stand at a corner of the thing, or on its tile
+        if (LocomotionSeam.PressSideOf(this) is > 0f and float side)
+            dir_to_target = side;
 
         // If there's no dir_to_target then the player is on the same turf as the atom they're trying to push.
         // This can happen when a player is stood on the same turf as a directional window. All attempts to push

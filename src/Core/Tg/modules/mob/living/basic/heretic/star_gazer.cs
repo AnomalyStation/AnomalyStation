@@ -366,7 +366,7 @@ public partial class obj_effect_abstract_gazer_beam_filling : obj_effect_abstrac
                 if (Dm.truthy(pulled_mob.mob_negates_gravity()))
                     continue;
             }
-            await step_towards(movable_atom, this);
+            await LocomotionSeam.PullOrStep(movable_atom, this); // DEVIATION(DV357)
         }
     }
 }

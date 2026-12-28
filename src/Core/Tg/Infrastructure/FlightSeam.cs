@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tg;
 // mob flies a ballistic arc (FlightArc) instead of tg's tile steps; every tile it crosses is still tg's own Move (so Bump, Cross, hitby,
 // catching and every throw_impact are tg's), tg's per-tick checks of /datum/thrownthing/tick stand, and it lands (tg's finalize) when it
 // touches the floor instead of at the target's tile or at maxrange. Open space under it lets it fall to the level below on its way; a
-// ceiling turns it back down. After a hit in the air it falls where it was; the air's push slides a thing along the floor and friction stops
-// it. Where it stops is kept as a rest point (atom_movable.dm_flight), drawn there until tg moves it again.
+// ceiling turns it back down. After a hit in the air it falls where it was; the wind and gravity pulls slide a thing along the floor
+// (FlightSeam.Slides) and friction stops it. Where it stops is kept as a rest point (atom_movable.dm_flight), drawn there until tg moves it again.
 
 public partial class atom_movable
 {
@@ -24,7 +24,7 @@ public partial class atom_movable
 }
 
 /// <summary>DV416: the free-motion bodies of a world (a Kernel extension): their physics, their tile crossings through tg, and what the replicator reads.</summary>
-public sealed class FlightSeam
+public sealed partial class FlightSeam
 {
     /// <summary>The name of the world phase that moves the bodies no throw drives (a fall after a hit, a slide).</summary>
     public const string PhaseName = "flight";
@@ -80,11 +80,19 @@ public sealed class FlightSeam
         public double Clock; // the tick the arc has been followed to
         public datum_thrownthing Throw;
         public bool Bridging; // the seam is moving it through tg now: its own Moved does not end it
-        public bool Centring; // a big thing's last slide onto its tile's middle (no tg moves)
         public Aim? Aimed; // DV2005: the crosshair a player threw it by
         public double Raise, LetGoAt, ArrivesAt; // DV2005: how far under the crosshair's line it was let go, and when that is made up
         public float ImpactLevels; // DV435: tg's fall it is in: the levels fallen, tg's zImpact due at the floor it falls to (0: none)
         public turf ImpactFrom; // DV435: the turf it fell from (zImpact's prev_turf)
+        public LocomotionSeam.Force Force; // what the wind and pulls do to it (null: nothing)
+        public (double X, double Y)? Drift; // the speed of a push that came while it floats (tiles a tick), until it has taken it on
+        public bool Blown; // DV412: the wind blew it into weightlessness: no handhold stops it
+        public double Next, Turn; // a slide's next event (its next tile, its stop, a look at what carries it), and when its segment has done what it was made for
+        public double AimX, AimY; // the speeds that carried it on each axis when its segment was made
+        public int HeldX, HeldY, Tries; // the way tg's Move was refused on each axis since the last push, and how often it has asked again
+        public int FarX, FarY; // it goes on to its tile's edge that way: open space lies ahead
+        public bool Again; // it asks again soon for the tile it was refused
+        public bool Unmoved; // a push found it at rest, and it has not moved yet: nothing is sent of it
     }
 
     // DV94's camera aim of a click (absolute tile pixels, degrees), and how many ticks ago the player saw what it is on (DV527).
@@ -192,7 +200,7 @@ public sealed class FlightSeam
             else
                 (sx, sy) = (Dm.num(m.x), Dm.num(m.y));
             bool lying = m.body_position == LYING_DOWN;
-            sl = aimed is { } eye ? Math.Clamp(eye.Up - 4, 2, CeilingPixels) : lying ? LyingHandPixels : HandPixels;
+            sl = Math.Clamp(aimed is { } eye ? eye.Up - 4 : Bodies.UpOf(world, m) + (lying ? LyingHandPixels : HandPixels), 2, CeilingPixels);
         }
 
         atom target = tt.initial_target?.resolve() as atom ?? tt.target_turf;
@@ -226,6 +234,7 @@ public sealed class FlightSeam
         {
             Thing = am,
             Kind = Kind.Throw,
+            Force = _bodies.GetValueOrDefault(am.dm_id)?.Force, // (it slides on by it when it has landed)
             Throw = tt,
             Clock = now,
             Aimed = aimed,
@@ -248,12 +257,12 @@ public sealed class FlightSeam
         double over = on == null ? 0 : (Dm.num(on.z) - z) * LevelPixels;
         if (target is mob_living or obj_vehicle && target.loc is turf)
         {
-            (double bx, double by, _, _) = Bodies.PlaceOf(world, (atom_movable)target);
+            (double bx, double by, _, _, _) = Bodies.PlaceOf(world, (atom_movable)target);
             (tx, ty) = (bx / FlightArc.PixelsPerTile, by / FlightArc.PixelsPerTile);
         }
         else if (target is atom_movable tm && !tm.dm_flight.IsNone && !tm.dm_flight.IsMoving)
             (tx, ty) = (tm.dm_flight.X0, tm.dm_flight.Y0);
-        double lift = target is mob_living ml ? (ml.body_position == LYING_DOWN ? LyingTargetPixels : MobTargetPixels) : 0;
+        double lift = target is mob_living ml ? (ml.body_position == LYING_DOWN ? LyingTargetPixels : MobTargetPixels) + Bodies.UpOf(world, ml) : 0;
         if (aimed is not { } aim)
             return (tx, ty, over + lift);
         double yaw = aim.Yaw * Math.PI / 180, pitch = aim.Pitch * Math.PI / 180, eye = aim.Up - over;
@@ -268,8 +277,8 @@ public sealed class FlightSeam
             return (fx, fy, over);
         }
         // a thing or a wall: the crosshair's point on its shape where the player saw it, or as far off as its middle when the line passes beside that
-        (double, double, int)? seen = aim.Rewind > 0 && on != null && target is atom_movable
-            && ShotRewind.TryPointAt(world, target.dm_id, world.Tick - aim.Rewind, out double sx, out double sy, out int sz) && sz == (int)Dm.num(on.z) ? (sx, sy, sz) : null;
+        (double, double, int, double)? seen = aim.Rewind > 0 && on != null && target is atom_movable
+            && ShotRewind.TryPointAt(world, target.dm_id, world.Tick - aim.Rewind, out double sx, out double sy, out int sz, out double su) && sz == (int)Dm.num(on.z) ? (sx, sy, sz, su) : null;
         if (on != null && Reach.PointOf(world, target, seen, ShotGeometry.ToMetres(aim.East, aim.North, eye), aim.Yaw, aim.Pitch) is { } point)
             return ((point.X + 1) / 2, (1 - point.Z) / 2, over + Math.Clamp(point.Y * PixelsPerMetre, 0, CeilingPixels));
         along = Math.Sqrt((tx - ex) * (tx - ex) + (ty - ey) * (ty - ey));
@@ -317,13 +326,18 @@ public sealed class FlightSeam
     // Follows the body's arc from its clock to `until`, stopping at each event (a tile crossing, the floor, the ceiling) to act on it.
     private async DmTask Advance(Body body, double until)
     {
-        for (int guard = 0; guard < 256 && body.Clock < until - Epsilon; guard++)
+        for (int guard = 0; guard < 256 && (body.Clock < until - Epsilon || body.Kind == Kind.Slide && body.Next <= until); guard++)
         {
             atom_movable am = body.Thing;
             // the last event let the body go (tg put the thing elsewhere: a space level's edge, a teleport): its arc is no longer where
             // the thing is; a throw still going on launches again from there on its next tick
             if (!_bodies.TryGetValue(am.dm_id, out Body live) || !ReferenceEquals(live, body))
                 return;
+            if (body.Kind == Kind.Slide)
+            {
+                await Slide(body, until);
+                continue;
+            }
             if (QDELETED(am) || am.loc is not turf here)
             {
                 Drop(body);
@@ -334,9 +348,10 @@ public sealed class FlightSeam
             (double x, double y, double lift) = arc.At(body.Clock);
             (double vx, double vy, double vl) = arc.VelocityAt(body.Clock);
 
-            // the next tile edge on each axis, the floor and the ceiling
-            double tx = EdgeTime(arc, body.Clock, x, vx, tileX, true);
-            double ty = EdgeTime(arc, body.Clock, y, vy, tileY, false);
+            // the next tile edge on each axis (what is not thrown asks for the next tile where its side would touch a wall, as a slide does), the floor and the ceiling
+            double edge = body.Kind == Kind.Fall && am is not mob ? 0.5 - WallMargin : 0.5;
+            double tx = EdgeTime(body.Clock, x, vx, tileX, edge);
+            double ty = EdgeTime(body.Clock, y, vy, tileY, edge);
             double floor = FloorLift(here);
             double tf = LiftTime(arc, body.Clock, lift, floor, down: true);
             bool roofed = Roofed(here);
@@ -344,8 +359,6 @@ public sealed class FlightSeam
                 : GET_TURF_ABOVE(here) is turf ? LiftTime(arc, body.Clock, lift, LevelPixels, down: false)
                 : double.PositiveInfinity; // nothing above (outside the station): nothing stops it
             double next = Math.Min(Math.Min(tx, ty), Math.Min(tf, tc));
-            if (body.Centring)
-                next = double.PositiveInfinity; // within its own tile, no events
 
             // DEVIATION(DV2005): the first thing its way meets, not what shares its tile
             if (body.Throw is { } thrown && ThrowLine.Decides(am))
@@ -367,7 +380,7 @@ public sealed class FlightSeam
             {
                 body.Clock = until;
                 PlaceCapsule(body);
-                if (!arc.IsMoving || (body.Kind != Kind.Throw && arc.Gravity == 0 && arc.VLift == 0 && body.Clock - arc.StartTick >= arc.StopTicks))
+                if (!arc.IsMoving)
                     await Rest(body);
                 return;
             }
@@ -388,26 +401,9 @@ public sealed class FlightSeam
         }
     }
 
-    // When the point reaches the edge of its tile on one axis (infinity: never in this segment)
-    private static double EdgeTime(FlightArc arc, double clock, double pos, double v, int tile, bool xAxis)
-    {
-        if (Math.Abs(v) < 1e-9)
-            return double.PositiveInfinity;
-        double edge = tile + (v > 0 ? 0.5 : -0.5);
-        double need = edge - pos; // the way left to the edge along this axis
-        double speed0 = xAxis ? arc.VX : arc.VY;
-        if (arc.Friction <= 0f)
-            return clock + Math.Max(0, need / v);
-        // with friction the axis covers speed0 * travel, travel(t) = t - f t^2 / (2 s)
-        double s = Math.Sqrt((double)arc.VX * arc.VX + (double)arc.VY * arc.VY);
-        double startPos = (xAxis ? arc.X0 : arc.Y0);
-        double travel = (edge - startPos) / speed0;
-        double disc = 1 - 2 * arc.Friction * travel / s;
-        if (disc < 0)
-            return double.PositiveInfinity;
-        double t = (1 - Math.Sqrt(disc)) * s / arc.Friction;
-        return Math.Max(clock, arc.StartTick + t);
-    }
+    // When the point comes to `edge` past the middle of its tile on one axis (infinity: never in this segment)
+    private static double EdgeTime(double clock, double pos, double v, int tile, double edge = 0.5)
+        => Math.Abs(v) < 1e-9 ? double.PositiveInfinity : clock + Math.Max(0, (tile + (v > 0 ? edge : -edge) - pos) / v);
 
     // When the lift reaches `level` going down (or up): infinity if it does not
     private static double LiftTime(FlightArc arc, double clock, double lift, double level, bool down)
@@ -464,10 +460,13 @@ public sealed class FlightSeam
         return !(Dm.truthy(here.zPassOut(UP)) && Dm.truthy(above.zPassIn(UP)));
     }
 
-    private void Restart(Body body, double x, double y, int z, double lift, double vx, double vy, double vl, double g, double friction = 0)
+    private void Restart(Body body, double x, double y, int z, double lift, double vx, double vy, double vl, double g)
     {
-        body.Arc = new FlightArc(body.Clock, (float)x, (float)y, z, (float)lift, (float)vx, (float)vy, (float)vl, (float)g, (float)friction);
+        body.Arc = new FlightArc(body.Clock, (float)x, (float)y, z, (float)lift, (float)vx, (float)vy, (float)vl, (float)g);
+        body.Unmoved = false;
         SetArc(body.Thing, body.Arc);
+        if (body.Arc.IsMoving)
+            body.Drift = null; // (tg gives it one as it changes levels: it goes on as it went)
     }
 
     private async DmTask Cross(Body body, int dirX, int dirY)
@@ -475,7 +474,7 @@ public sealed class FlightSeam
         atom_movable am = body.Thing;
         (double x, double y, double lift) = body.Arc.At(body.Clock);
         (double vx, double vy, double vl) = body.Arc.VelocityAt(body.Clock);
-        float dir = (dirX > 0 ? EAST : dirX < 0 ? WEST : 0) + (dirY > 0 ? NORTH : dirY < 0 ? SOUTH : 0);
+        float dir = DirOf(dirX, dirY);
         turf from = am.loc as turf;
         turf to = get_step(am, dir) as turf;
         bool moved = false;
@@ -492,7 +491,7 @@ public sealed class FlightSeam
         // DEVIATION(DV2005): it falls down before the tile of a dense thing its way leads into, or to the floor beside
         if (tt != null && ThrowLine.Decides(am))
         {
-            double leaves = Math.Min(EdgeTime(body.Arc, body.Clock, x, vx, (int)Dm.num(to.x), true), EdgeTime(body.Arc, body.Clock, y, vy, (int)Dm.num(to.y), false));
+            double leaves = Math.Min(EdgeTime(body.Clock, x, vx, (int)Dm.num(to.x)), EdgeTime(body.Clock, y, vy, (int)Dm.num(to.y)));
             double lands = LiftTime(body.Arc, body.Clock, lift, FloorLift(to), down: true);
             atom before = (await ThrowLine.First(tt, to, WayAt(body, body.Clock), WayAt(body, Math.Min(leaves, lands)), body.Aimed != null, 0, ahead: true))?.Thing;
             if (before != null || lands < leaves && Dm.each<atom_movable>(to).Any(a => KeepsOff(a, (obj_item)am)))
@@ -528,8 +527,14 @@ public sealed class FlightSeam
                 Fall(body, x, y, lift + fell * LevelPixels, vx, vy, vl, now);
                 return;
             }
-            fell = LevelsBelow(now, from);
-            if (!ReferenceEquals(now, from) && fell == 0)
+            if (Climbed(now, to))
+            {
+                Restart(body, x, y, (int)now.z, Math.Max(0, lift - LevelPixels), vx, vy, vl, body.Arc.Gravity);
+                return;
+            }
+            if (dirX != 0 && dirY != 0 && (ReferenceEquals(now, get_step(from, DirOf(dirX, 0))) || ReferenceEquals(now, get_step(from, DirOf(0, dirY)))))
+                (from, dirX, dirY) = (now, now.x == to.x ? 0 : dirX, now.y == to.y ? 0 : dirY); // half of a diagonal step: only the other half is shut
+            else if (!ReferenceEquals(now, from) && LevelsBelow(now, from) == 0)
             {
                 Drop(body); // something else put it elsewhere
                 return;
@@ -538,11 +543,7 @@ public sealed class FlightSeam
             if (tt != null && Dm.truthy(am.throwing))
                 await Finalize(tt);
             if (_bodies.ContainsKey(am.dm_id) && am.loc is turf still && (ReferenceEquals(still, from) || LevelsBelow(still, from) > 0))
-            {
-                if (tt == null && ReferenceEquals(still, from))
-                    am.dm_slide_stop = StopKey(from, dir);
                 StopAt(body, x, y, lift + LevelsBelow(still, from) * LevelPixels, Math.Min(vl, 0), dirX, dirY);
-            }
             return;
         }
         if (tt != null)
@@ -560,16 +561,10 @@ public sealed class FlightSeam
                 return;
             }
         }
-        // the air changes with the tile: gravity on or off; a slide off a table's edge, or over open space, falls
+        // the air changes with the tile: gravity on or off
         bool gravity = Dm.truthy(am.has_gravity(now));
-        if (body.Kind == Kind.Slide)
-        {
-            if (gravity && (lift > FloorLift(now) + 0.5 || OpenBelow(am, now)))
-                Fall(body, x, y, lift, vx, vy, 0, now);
-            return;
-        }
         if (gravity != (body.Arc.Gravity > 0))
-            Restart(body, x, y, body.Arc.Z, lift, vx, vy, gravity ? vl : 0, gravity ? Gravity(World.Current) : 0);
+            Restart(body, x, y, body.Arc.Z, lift, vx, vy, gravity || tt == null ? vl : 0, gravity ? Gravity(World.Current) : 0);
     }
 
     // What an item does not come to rest under or inside of (OutputSeam would have to move it off).
@@ -595,9 +590,6 @@ public sealed class FlightSeam
         return new ThrowLine.Point(x * FlightArc.PixelsPerTile, y * FlightArc.PixelsPerTile, lift + body.Raise * left);
     }
 
-    // A tile and a way out of it, as one number (atom_movable.dm_slide_stop)
-    private static long StopKey(turf t, float dir) => ((long)(byte)dir << 56) | ((long)Dm.num(t.z) << 40) | ((long)Dm.num(t.y) << 20) | (uint)Dm.num(t.x);
-
     // Levels `now` lies under `above` in one column (0: not under it)
     private static int LevelsBelow(turf now, turf above)
     {
@@ -605,6 +597,12 @@ public sealed class FlightSeam
             return 0;
         return Math.Max(0, (int)(Dm.num(above.z) - Dm.num(now.z)));
     }
+
+    // Whether tg's stairs took a step to `to` up to the level above it
+    private static bool Climbed(turf now, turf to) => now != null && to != null && now.z == to.z + 1 && now.x == to.x && now.y == to.y;
+
+    // How fast (tile pixels a tick) what lost the floor under it over a level without gravity comes down to that: 1.25 m a second.
+    private const double SinkPixels = 1;
 
     private static bool OpenBelow(atom_movable am, turf here) => GET_TURF_BELOW(here) is turf below && Dm.truthy(am.can_z_move(DOWN, here, below, 0));
 
@@ -624,10 +622,10 @@ public sealed class FlightSeam
             x = tileX + dirX * (0.5 - WallMargin);
         if (dirY != 0)
             y = tileY + dirY * (0.5 - WallMargin);
-        bool gravity = Dm.truthy(am.has_gravity(am.loc as turf));
+        bool gravity = Dm.truthy(am.has_gravity(am.loc as turf)), falls = gravity || body.Throw == null;
         body.Kind = Kind.Fall;
         body.Throw = null;
-        Restart(body, x, y, (int)Dm.num(am.z), lift, 0, 0, gravity ? vl : 0, gravity ? Gravity(World.Current) : 0);
+        Restart(body, x, y, (int)Dm.num(am.z), lift, 0, 0, falls ? vl : 0, gravity ? Gravity(World.Current) : 0);
     }
 
     private async DmTask Floor(Body body, turf here)
@@ -640,6 +638,7 @@ public sealed class FlightSeam
             // DV435: tg's zImpact as it reaches the floor it fell to: it falls on (tg's zFall to the next level), something takes it, or it lands (onZImpact)
             float levels = body.ImpactLevels;
             turf from = body.ImpactFrom;
+            FlightArc fell = body.Arc;
             (body.ImpactLevels, body.ImpactFrom) = (0, null);
             body.Bridging = true;
             try
@@ -650,7 +649,7 @@ public sealed class FlightSeam
             {
                 body.Bridging = false;
             }
-            if (body.ImpactLevels > 0 || !_bodies.ContainsKey(am.dm_id))
+            if (body.ImpactLevels > 0 || !Drives(body) || body.Arc != fell)
                 return; // it falls on below, or tg moved it
             if (QDELETED(am) || !ReferenceEquals(am.loc, here))
             {
@@ -677,7 +676,7 @@ public sealed class FlightSeam
                 Drop(body);
                 return;
             }
-            Restart(body, x, y, (int)Dm.num(below.z), lift + LevelPixels, vx, vy, vl, body.Arc.Gravity, body.Arc.Friction);
+            Restart(body, x, y, (int)Dm.num(below.z), lift + LevelPixels, vx, vy, vl, body.Arc.Gravity);
             return;
         }
         if (body.Throw is datum_thrownthing tt)
@@ -687,8 +686,7 @@ public sealed class FlightSeam
             await Finalize(tt);
             return;
         }
-        Restart(body, x, y, body.Arc.Z, lift, vx, vy, 0, 0, body.Kind == Kind.Slide ? body.Arc.Friction : Friction(World.Current));
-        body.Kind = Kind.Slide;
+        Slides(body, x, y, body.Arc.Z, lift, vx, vy);
     }
 
     private async DmTask Ceiling(Body body, turf here, bool roofed)
@@ -712,10 +710,10 @@ public sealed class FlightSeam
                 Drop(body);
                 return;
             }
-            Restart(body, x, y, (int)Dm.num(above.z), lift - LevelPixels, vx, vy, vl, body.Arc.Gravity, body.Arc.Friction);
+            Restart(body, x, y, (int)Dm.num(above.z), lift - LevelPixels, vx, vy, vl, body.Arc.Gravity);
             return;
         }
-        Restart(body, x, y, body.Arc.Z, Math.Min(lift, CeilingOf(am)), vx, vy, -Math.Abs(vl) * CeilingBounce, body.Arc.Gravity, body.Arc.Friction);
+        Restart(body, x, y, body.Arc.Z, Math.Min(lift, CeilingOf(am)), vx, vy, -Math.Abs(vl) * CeilingBounce, body.Arc.Gravity);
     }
 
     // The height of a level (tile pixels)
@@ -780,7 +778,7 @@ public sealed class FlightSeam
             await Rest(body);
     }
 
-    // It stopped: an item keeps its point; a big thing settles onto its tile's middle
+    // It stopped: an item keeps its point; a big thing settles onto its tile's middle; what the wind, a pull or a drift has hold of slides on
     private async DmTask Rest(Body body)
     {
         atom_movable am = body.Thing;
@@ -790,20 +788,27 @@ public sealed class FlightSeam
             return;
         }
         (double x, double y, double lift) = body.Arc.At(body.Clock);
+        if (body.Kind != Kind.Slide && (body.Force != null || body.Drift != null))
+        {
+            Slides(body, x, y, body.Arc.Z, lift, 0, 0);
+            return;
+        }
         _bodies.Remove(am.dm_id);
+        if (body.Unmoved)
+            return;
         int z = (int)Dm.num(here.z);
         bool weightless = !Dm.truthy(am.has_gravity(here));
         if (!weightless)
             lift = Math.Max(lift, FloorLift(here));
         if (am is mob_living landed && LocomotionSeam.HasCapsule(World.Current, landed))
         {
-            LocomotionSeam.PlaceInFlight(World.Current, landed, x, y);
+            LocomotionSeam.PlaceInFlight(World.Current, landed, x, y, lift);
             SetArc(am, FlightArc.None); // the capsule's own position from here on
             return;
         }
-        if (am is obj_item || body.Centring)
+        if (am is obj_item || body.Kind == Kind.Slide)
         {
-            SetArc(am, body.Centring ? FlightArc.None : FlightArc.Rest(body.Clock, (float)x, (float)y, z, (float)lift));
+            SetArc(am, am is obj_item ? FlightArc.Rest(body.Clock, (float)x, (float)y, z, (float)lift) : FlightArc.None); // (a big thing's slide ends in a middle)
             OutputSeam.NoteArrived(am); // DV1030: an item that comes to rest on a solid thing's tile is moved off it
             return;
         }
@@ -814,12 +819,9 @@ public sealed class FlightSeam
             SetArc(am, FlightArc.None);
             return;
         }
-        // a slide that stops on the middle: v0 = 2d / T, friction v0 / T
-        double v0 = 2 * d / CentreTicks;
-        var centring = new Body { Thing = am, Kind = Kind.Slide, Clock = body.Clock, Centring = true };
-        centring.Arc = new FlightArc(body.Clock, (float)x, (float)y, z, 0f, (float)(d < 1e-9 ? 0 : dx / d * v0), (float)(d < 1e-9 ? 0 : dy / d * v0), 0f, 0f, (float)(v0 / CentreTicks));
-        _bodies[am.dm_id] = centring;
-        SetArc(am, centring.Arc);
+        // (a big thing that nothing carries slides onto the middle)
+        Slides(body, x, y, z, 0, 0, 0);
+        _bodies[am.dm_id] = body;
         await DmTask.CompletedTask;
     }
 
@@ -828,8 +830,8 @@ public sealed class FlightSeam
     {
         if (body.Thing is not mob_living mob || QDELETED(mob))
             return;
-        (double x, double y, _) = body.Arc.At(body.Clock);
-        LocomotionSeam.PlaceInFlight(World.Current, mob, x, y);
+        (double x, double y, double lift) = body.Arc.At(body.Clock);
+        LocomotionSeam.PlaceInFlight(World.Current, mob, x, y, lift);
     }
 
     private void Drop(Body body)
@@ -838,6 +840,7 @@ public sealed class FlightSeam
         if (!QDELETED(body.Thing))
             SetArc(body.Thing, FlightArc.None);
     }
+
 
     private void SetArc(atom_movable am, FlightArc arc)
     {
@@ -856,15 +859,24 @@ public sealed class FlightSeam
         if (!rest.IsNone && !rest.IsMoving && rest.Z == (int)Dm.num(am.z))
             return (rest.X0, rest.Y0, rest.Lift0);
         if (am is mob_living mob && am.loc is turf && LocomotionSeam.TryGetState(World.Current, mob.dm_id, out MotionState capsule, out _))
-            return (capsule.X / (double)MotionMath.SubunitsPerTile, capsule.Y / (double)MotionMath.SubunitsPerTile, 0);
-        return (Dm.num(am.x), Dm.num(am.y), am.loc is turf t && Dm.truthy(am.has_gravity(t)) ? 0 : HandPixels);
+            return (capsule.X / (double)MotionMath.SubunitsPerTile, capsule.Y / (double)MotionMath.SubunitsPerTile, capsule.Height * FlightArc.PixelsPerTile / (double)MotionMath.SubunitsPerTile);
+        (double x, double y) = LiesAt(am);
+        return (x, y, am.loc is turf t && Dm.truthy(am.has_gravity(t)) ? 0 : HandPixels);
+    }
+
+    // Where a thing without a rest point is drawn on its tile (tiles): an item at its pixel offsets, all else in the middle
+    private static (double X, double Y) LiesAt(atom_movable am)
+    {
+        static double Off(object pixels) => Math.Clamp(Dm.num(pixels) / FlightArc.PixelsPerTile, -OnTile, OnTile);
+        return am is obj_item && am.loc is turf ? (Dm.num(am.x) + Off(am.pixel_x), Dm.num(am.y) + Off(am.pixel_y)) : (Dm.num(am.x), Dm.num(am.y));
     }
 
     // ---- tg's fall ----
 
-    /// <summary>DV435: whether <paramref name="thing"/> is falling to a tg impact the seam makes when it reaches a floor.</summary>
+    /// <summary>DV435: whether <paramref name="thing"/> is falling to a tg impact that comes when it reaches a floor.</summary>
     public static bool FallsToImpact(atom_movable thing)
-        => thing != null && World.CurrentOrNull is World world && Of(world)._bodies.TryGetValue(thing.dm_id, out Body b) && b.ImpactLevels > 0;
+        => thing != null && World.CurrentOrNull is World world
+            && (Of(world)._bodies.TryGetValue(thing.dm_id, out Body b) && b.ImpactLevels > 0 || LocomotionSeam.FallOf(world, thing) is { Levels: > 0f });
 
     /// <summary>
     /// DV435: the first of the next ticks (1 the next one) on which <paramref name="thing"/>'s tg fall has landed on the lowest floor its open column
@@ -887,7 +899,7 @@ public sealed class FlightSeam
     /// <summary>
     /// DEVIATION(DV435): tg's fall of <paramref name="falling"/> from <paramref name="from"/> to <paramref name="target"/> (turf.dm:372-373): tg's zMove
     /// now, and tg's zImpact (its damage, its spin, a fall on to the next level) when the thing, falling under gravity from where it was, reaches the
-    /// floor it fell to (Floor), not at once; at once where it does not fall down under gravity.
+    /// floor it fell to (Floor), not at once; at once where it does not fall down under gravity. A mob on its own feet falls with its body (<see cref="LocomotionSeam"/>).
     /// </summary>
     public static async DmTask FallTo(atom_movable falling, turf from, turf target, float levels)
     {
@@ -895,6 +907,7 @@ public sealed class FlightSeam
         FlightSeam seam = Of(world);
         // where it is before tg's move, which ends a rest point
         seam._bodies.TryGetValue(falling.dm_id, out Body body);
+        LocomotionSeam.FallMark own = body == null ? LocomotionSeam.FallOf(world, falling) : null;
         double x, y, lift, vx = 0, vy = 0, vl = 0;
         int z;
         if (body != null)
@@ -920,11 +933,26 @@ public sealed class FlightSeam
                 body.Bridging = false;
         }
         int below = (int)Dm.num(target.z);
+        if (own != null)
+            own.New = ReferenceEquals(falling.loc, target) && below < (int)Dm.num(from.z) && Dm.truthy(falling.has_gravity(target));
         // the top of the stairs takes a one-level fall at once (stairs.dm intercept_zImpact): a walker steps down onto the flight, it does not drop to the floor under it
         if (QDELETED(falling) || !ReferenceEquals(falling.loc, target) || below >= (int)Dm.num(from.z) || !Dm.truthy(falling.has_gravity(target))
             || levels == 1 && Dm.each<obj_structure_stairs>(target.contents).Any(s => Dm.truthy(s.isTerminator())))
         {
             await target.zImpact(falling, levels, from);
+            if (own == null && below < z && ReferenceEquals(falling.loc, target) && !Dm.truthy(falling.has_gravity(target)) && (body == null || seam.Drives(body)))
+            {
+                // out of gravity: it goes on as it went, and sinks to the lower level
+                if (body == null)
+                    seam._bodies[falling.dm_id] = body = new Body { Thing = falling, Clock = world.Tick };
+                body.Kind = body.Throw != null ? Kind.Throw : Kind.Fall;
+                seam.Restart(body, x, y, below, lift + (z - below) * LevelPixels, vx, vy, Math.Min(vl, -SinkPixels), 0);
+            }
+            return;
+        }
+        if (own != null)
+        {
+            (own.Thing, own.Levels, own.From) = (falling, levels, from);
             return;
         }
         if (body == null || !seam._bodies.ContainsKey(falling.dm_id))
@@ -933,7 +961,6 @@ public sealed class FlightSeam
             seam._bodies[falling.dm_id] = body;
         }
         body.Kind = body.Throw != null ? Kind.Throw : Kind.Fall;
-        body.Centring = false;
         seam.Restart(body, x, y, below, lift + (z - below) * LevelPixels, vx, vy, vl, Gravity(world));
         (body.ImpactLevels, body.ImpactFrom) = (levels, from);
     }
@@ -949,62 +976,9 @@ public sealed class FlightSeam
         if (thing?.loc is not turf here || seam._bodies.ContainsKey(thing.dm_id) || !Dm.truthy(thing.has_gravity(here)))
             return;
         (double x, double y, _) = seam.PointNow(thing, world.Tick);
-        var body = new Body { Thing = thing, Clock = world.Tick, Kind = Kind.Fall, Centring = false };
+        var body = new Body { Thing = thing, Clock = world.Tick, Kind = Kind.Fall };
         seam._bodies[thing.dm_id] = body;
         seam.Restart(body, x, y, (int)Dm.num(here.z), liftPixels, 0, 0, 0, Gravity(world));
-    }
-
-    // ---- the air's push ----
-
-    /// <summary>
-    /// DV416: the air pushes <paramref name="thing"/> (no mob) along <paramref name="direction"/> at <paramref name="moveProb"/> (tg's move
-    /// chance): instead of tg's chance of a tile step once an air pass, it slides at the step's mean pace (<paramref name="moveProb"/> percent of
-    /// a tile an air pass, as DV357 carries a walker) and friction stops it once the wind does. False where it does not slide (no gravity: tg's
-    /// step and drift stand).
-    /// </summary>
-    public static bool Push(atom_movable thing, float direction, float moveProb)
-    {
-        if (!Flies(thing) || thing.loc is not turf here || Dm.truthy(thing.throwing) || !Dm.truthy(thing.has_gravity(here)))
-            return false;
-        // its slide already met what stands that way: tg's step bumps it again and it stays put (a new slide would be drawn into it and back)
-        // shortcut: an obstacle taken away meanwhile lets tg's step move it a whole tile once, until a play test shows that seen
-        if (thing.dm_slide_stop == StopKey(here, direction))
-            return false;
-        World world = World.Current;
-        FlightSeam seam = Of(world);
-        double passTicks = Math.Max(1, DS2TICKS(Dm.num(SSair.wait)));
-        double friction = Friction(world);
-        double target = Math.Min(100, moveProb) / 100.0 / passTicks + friction * passTicks / 2; // the mean pace over the pass, friction made up
-        double ux = (Dm.truthy(Dm.bitand(direction, EAST)) ? 1 : 0) - (Dm.truthy(Dm.bitand(direction, WEST)) ? 1 : 0);
-        double uy = (Dm.truthy(Dm.bitand(direction, NORTH)) ? 1 : 0) - (Dm.truthy(Dm.bitand(direction, SOUTH)) ? 1 : 0);
-        double n = Math.Sqrt(ux * ux + uy * uy);
-        if (n == 0)
-            return false;
-        (ux, uy) = (ux / n, uy / n);
-        double now = world.Tick;
-        (double x, double y, double lift) = seam.PointNow(thing, now);
-        double vx = 0, vy = 0, vl = 0, g = 0;
-        if (seam._bodies.TryGetValue(thing.dm_id, out Body body))
-        {
-            if (body.Kind == Kind.Throw)
-                return false;
-            (vx, vy, vl) = body.Arc.VelocityAt(now);
-            g = body.Arc.Gravity;
-        }
-        else
-            body = new Body { Thing = thing, Clock = now };
-        double along = vx * ux + vy * uy;
-        if (along < target)
-        {
-            vx += (target - along) * ux;
-            vy += (target - along) * uy;
-        }
-        body.Centring = false;
-        body.Kind = g != 0 || vl != 0 ? Kind.Fall : Kind.Slide;
-        body.Clock = now;
-        seam._bodies[thing.dm_id] = body;
-        seam.Restart(body, x, y, (int)Dm.num(thing.z), lift, vx, vy, vl, g, body.Kind == Kind.Slide ? friction : 0);
-        return true;
     }
 
     // ---- the phase ----
@@ -1024,12 +998,25 @@ public sealed class FlightSeam
         if (seam._bodies.Count == 0)
         {
             seam._aims.Clear();
+            seam._pushed.Clear();
             return;
         }
-        foreach (long id in new List<long>(seam._bodies.Keys))
+        List<long> ids = [.. seam._pushed, .. seam._bodies.Keys];
+        seam._pushed.Clear();
+        foreach (long id in ids)
         {
             if (!seam._bodies.TryGetValue(id, out Body body))
                 continue;
+            if (body.Kind == Kind.Slide && Dm.truthy(body.Thing.pulledby))
+            {
+                seam.Drop(body); // somebody took hold of it
+                continue;
+            }
+            if (body.Kind == Kind.Slide && body.Next > world.Tick && body.Thing is not mob)
+            {
+                body.Clock = world.Tick; // nothing happens to it yet
+                continue;
+            }
             if (body.Throw != null)
             {
                 if (body.Throw.thrownthing == body.Thing && ReferenceEquals(body.Thing.throwing, body.Throw) && !QDELETED(body.Throw))
@@ -1076,8 +1063,15 @@ public sealed class FlightSeam
             h.Add(a.VY);
             h.Add(a.VLift);
             h.Add(a.Gravity);
-            h.Add(a.Friction);
-            h.Add(b.Centring);
+            h.Add(a.ToX);
+            h.Add(a.ToY);
+            h.Add(a.RampTicks);
+            h.Add(b.Next);
+            h.Add(b.HeldX);
+            h.Add(b.HeldY);
+            h.Add(b.Drift?.X ?? 0);
+            h.Add(b.Drift?.Y ?? 0);
+            b.Force?.Hash(ref h);
             h.Add(b.ImpactLevels);
         }
     }

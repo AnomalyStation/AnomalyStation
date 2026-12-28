@@ -1,0 +1,62 @@
+using Anomaly.Core.Motion;
+
+namespace Anomaly.Core.Tests.Motion;
+
+/// <summary>A test collision view of several levels, for the heights: every tile is an empty floor until something is put on it; outside the map is wall.</summary>
+internal sealed class LevelsView(int levels = 3, int size = 20) : ICollisionView
+{
+    private readonly Dictionary<(int X, int Y, int Z), WalkTile> _tiles = new();
+
+    public int LevelHeight { get; init; } = MotionMath.SubunitsPerTile;
+
+    /// <summary>The other bodies, with the level each is on.</summary>
+    public List<(int Z, CapsuleObstacle Body)> Bodies { get; } = new();
+
+    public WalkTile this[int x, int y, int z]
+    {
+        get => IsOutsideMap(x, y, z) ? WalkTile.Wall : _tiles.GetValueOrDefault((x, y, z), WalkTile.Empty);
+        set => _tiles[(x, y, z)] = value;
+    }
+
+    /// <summary>Puts a box on a tile, beside what is there: subunits from the tile's middle and from the floor.</summary>
+    public LevelsView Box(int x, int y, int z, int top, int west = -128, int south = -128, int east = 128, int north = 128, BoxKind kind = BoxKind.None, int bottom = 0)
+    {
+        WalkTile there = this[x, y, z];
+        var box = new WalkBox((short)west, (short)south, (short)east, (short)north, (short)bottom, (short)top, Kind: kind, Thing: (byte)(there.Boxes.Length + 1));
+        this[x, y, z] = new WalkTile([.. there.Boxes, box], there.Open, there.Rise);
+        return this;
+    }
+
+    public LevelsView Table(int x, int y, int z = 1, int top = GridView.TableTop) => Box(x, y, z, top, kind: BoxKind.Climbed);
+
+    public LevelsView Wall(int x, int y, int z = 1)
+    {
+        this[x, y, z] = WalkTile.Wall;
+        return this;
+    }
+
+    /// <summary>A tile without a floor.</summary>
+    public LevelsView Hole(int x, int y, int z)
+    {
+        this[x, y, z] = new WalkTile(this[x, y, z].Boxes.ToArray(), open: true);
+        return this;
+    }
+
+    /// <summary>A flight of stairs, with the hole above it that it leads up through.</summary>
+    public LevelsView Stairs(int x, int y, int z, byte up)
+    {
+        this[x, y, z] = new WalkTile(this[x, y, z].Boxes.ToArray(), rise: up);
+        return Hole(x, y, z + 1);
+    }
+
+    public WalkTile ShapeAt(int x, int y, int z) => this[x, y, z];
+
+    public bool IsSolid(int x, int y, int z) => this[x, y, z].Boxes.Length > 0;
+
+    public bool IsOutsideMap(int x, int y, int z) => x < 1 || y < 1 || z < 1 || x > size || y > size || z > levels;
+
+    public TileEdges EdgesOf(int x, int y, int z) => TileEdges.None;
+
+    public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
+        => into.AddRange(Bodies.Where(b => b.Z == z && b.Body.Id != exclude && Math.Abs(b.Body.X - x) <= range && Math.Abs(b.Body.Y - y) <= range).Select(b => b.Body));
+}

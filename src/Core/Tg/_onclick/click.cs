@@ -760,6 +760,7 @@ public partial class mob : atom_movable
             else
                 Waiting.NoSleep(setDir(WEST));
         }
+        LocomotionSeam.LookAt(this as mob_living, atom_to_face); // DEVIATION(DV2006)
     }
 }
 

@@ -71,6 +71,24 @@ public class StairShotTests
         Assert.Empty(log.Runtimes);
     }
 
+    // Bob in the middle of the flight stands a metre up: his head is over the floor of the level above, and a shot along that floor hits it
+    [Theory]
+    [InlineData(4, true)]
+    [InlineData(20, false)] // over his head, to the north wall
+    public void AShotFromTheLevelAboveHitsOneOnTheFlightWhoseHeadIsOverItsFloor(double up, bool hits)
+    {
+        World world = Boot(out TgTestWorld.Log log);
+        mob_living_carbon_human bob;
+        using (world.Enter())
+            bob = Dm.@new<mob_living_carbon_human>(locate(3, 3, 1));
+        obj_projectile p = Shoot(world, 3, 2, 2, 96, 64, up, 0, 0);
+        using (world.Enter())
+            Assert.Equal(hits, Dm.num(bob.get_fire_loss()) > 0f);
+        if (!hits)
+            Assert.Equal((3, 5, 2), Impact(world, p));
+        Assert.Empty(log.Runtimes);
+    }
+
     [Fact]
     public void AMobOnTheFlightIsHitWhereItIsDrawn()
     {

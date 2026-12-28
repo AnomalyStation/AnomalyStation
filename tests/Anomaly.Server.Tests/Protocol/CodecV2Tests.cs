@@ -314,6 +314,7 @@ public class CodecV2Tests
             {
                 X = 10 * 256 + 17, Y = 4 * 256 - 100, Z = 2, Yaw = 0xC000, Posture = Posture.Lying, Driver = MotionDriver.Prone,
                 Slide = new Slide(11 * 256, 4 * 256, 3), PressTimer = -2, VelX = -12345, VelY = 678, // version 66 (DV263)
+                Height = 143, VelH = -2409, // version 128
             },
             Params = new MotionParams(1f / 3f, 0.175f, true, 3, Feel: MoveFeel.Default),
             InputBufferDepth = 2,
@@ -408,7 +409,7 @@ public class CodecV2Tests
         Assert.Equal(Codec.EmptyOwnBlockBytes, Codec.EncodeOwnBlock(empty, buffer));
         var motion = new OwnBlock { HasMotion = true, Motion = MotionState.AtTile(10, 10, 1), Params = MotionParams.DefaultRun, InputBufferDepth = 1 };
         int length = Codec.EncodeOwnBlock(motion, buffer);
-        Assert.InRange(length, 20, 50); // version 122's guess limits byte; version 121's stumble byte (DV1710); version 120's parameters flag byte; about 16 bytes of state and 8 of parameters (scope 2d), the velocity and the feel's 10 (DV263), the flaps byte (DV360), the handhold halt byte (version 89)
+        Assert.InRange(length, 20, 53); // version 128's height and fall; version 127's pass flags; version 122's guess limits byte; version 121's stumble byte (DV1710); version 120's parameters flag byte; about 16 bytes of state and 8 of parameters (scope 2d), the velocity and the feel's 10 (DV263), the flaps byte (DV360), the handhold halt byte (version 89)
         Delta withMotion = Msg.Delta(1);
         withMotion.Own = motion;
         Assert.True(Codec.TryDecode(Codec.Encode(withMotion), out Delta d, out _));
@@ -560,6 +561,7 @@ public class CodecV2Tests
             r.VarUInt(1).String("/t").VarUInt(1).VarUInt(9).VarUInt(0);
             tail(r);
             r.VarUInt(0).VarUInt(0).VarUInt(0).Bytes(0, 0, 0, 0); // version 3: no flag runs, no base lights, no base-light runs, no starlight
+            r.VarUInt(0).VarUInt(0); // version 127: no shapes, no runs of them
             r.VarUInt(0).VarUInt(0); // version 5: no gas kinds, no gas cells
             r.VarUInt(0); // version 44: no ceiling cells
             r.VarUInt(0); // version 60: no levels without parallax
@@ -626,9 +628,9 @@ public class CodecV2Tests
             new EntityChange { Id = 4, Mask = NetField.Appearance, Appearance = TableRef.Public(300) },
         });
         byte[] body = Codec.EncodeDeltaBody(d);
-        // [0 first type] [0 types] [0 parts] [0 spawned] [2 changed] id 3 (zigzag 6), mask 0b11, pos 1000 and 2000 as u16 pairs, yaw 7;
+        // [0 first type] [0 types] [0 parts] [0 spawned] [2 changed] id 3 (zigzag 6), mask 0b11, pos 1000 and 2000 as u16 pairs, height 0, yaw 7;
         // id 4 (diff +1: zigzag 2), mask Appearance (wire bit 7 = 0x80: two bytes 0x80 0x01), appearance 300 (0xAC 0x02); [0 despawned]
-        Assert.Equal(new byte[] { 0, 0, 0, 0, 2, 6, 0b11, 0xE8, 0x03, 0xD0, 0x07, 7, 2, 0x80, 0x01, 0xAC, 0x02, 0, 0, 0, 0 }, body); // ... [0 ceilings] [0 sun] [0 turf lights]
+        Assert.Equal(new byte[] { 0, 0, 0, 0, 2, 6, 0b11, 0xE8, 0x03, 0xD0, 0x07, 0, 7, 2, 0x80, 0x01, 0xAC, 0x02, 0, 0, 0, 0 }, body); // ... [0 ceilings] [0 sun] [0 turf lights]
     }
 
     [Fact]

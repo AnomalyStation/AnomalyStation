@@ -374,7 +374,7 @@ public class CodecFuzzTests
             rng.Next(4) == 0 ? null : RandomString(rng, 12), rng.Next(3) == 0 ? 0f : (float)(rng.NextDouble() * 32), rng.NextInt64(0, tick + 1));
         e = e with { Posture = rng.Next(3) == 0 ? (byte)rng.Next(1, 8) : (byte)0, Appearance = TableRef.Public((uint)rng.Next(0, appearances + 1)) };
         if (rng.Next(3) == 0)
-            e = e with { HasPos = true, PosX = x * 256 + rng.Next(-127, 128), PosY = y * 256 + rng.Next(-127, 128), Yaw = (byte)rng.Next(256) };
+            e = e with { HasPos = true, PosX = x * 256 + rng.Next(-127, 128), PosY = y * 256 + rng.Next(-127, 128), Yaw = (byte)rng.Next(256), Height = (short)(rng.Next(3) == 0 ? rng.Next(0, 600) : 0) };
         if (rng.Next(3) == 0)
             e = e with { Light = RandomLight(rng) };
         if (rng.Next(3) == 0)
@@ -409,6 +409,7 @@ public class CodecFuzzTests
             LastMoveTick = rng.NextInt64(0, tick + 1),
             PosX = x * 256 + rng.Next(-127, 128),
             PosY = y * 256 + rng.Next(-127, 128),
+            Height = (short)(rng.Next(3) == 0 ? rng.Next(0, 600) : 0),
             Yaw = (byte)rng.Next(256),
             Posture = (byte)rng.Next(8),
             Appearance = TableRef.Public((uint)rng.Next(0, 5000)),
@@ -492,7 +493,7 @@ public class CodecFuzzTests
             {
                 X = rng.Next(128, 255 * 256), Y = rng.Next(128, 255 * 256), Z = rng.Next(1, 17), Yaw = (ushort)rng.Next(65536),
                 Posture = (Posture)rng.Next(2), Driver = (MotionDriver)rng.Next(4), PressTimer = (short)rng.Next(-5, 10),
-                VelX = rng.Next(-40000, 40001), VelY = rng.Next(-40000, 40001),
+                VelX = rng.Next(-40000, 40001), VelY = rng.Next(-40000, 40001), Height = rng.Next(-300, 600), VelH = rng.Next(-40000, 1),
             };
             if (rng.Next(3) == 0) own.Motion = own.Motion with { Slide = new Slide(rng.Next(128, 255 * 256), rng.Next(128, 255 * 256), (ushort)rng.Next(1, 20)) };
             own.Params = new MotionParams((float)(rng.NextDouble() * 2), (float)(rng.NextDouble() * 0.5), rng.Next(2) == 0, (short)rng.Next(0, 10),
@@ -574,7 +575,7 @@ public class CodecFuzzTests
             for (int i = rng.Next(0, 20); i > 0; i--)
             {
                 motionId += rng.Next(1, 5000);
-                motion.Entries.Add(new MotionEntry(motionId, rng.Next(256, 200 * 256), rng.Next(256, 200 * 256), (byte)rng.Next(256)));
+                motion.Entries.Add(new MotionEntry(motionId, rng.Next(256, 200 * 256), rng.Next(256, 200 * 256), (byte)rng.Next(256), (short)(rng.Next(4) == 0 ? rng.Next(0, 600) : 0)));
             }
             list.Add(Codec.Encode(motion));
 

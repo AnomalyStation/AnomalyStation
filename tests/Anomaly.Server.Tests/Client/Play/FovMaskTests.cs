@@ -64,6 +64,15 @@ public class FovMaskTests
     }
 
     [Fact]
+    public void ABodyInTheNicheBeforeAShutDoorDoesNotSeeThroughIt()
+    {
+        FovMask mask = Mask(WallColumn(), eyeX: 4.7f); // over the tile of the wall's shut door
+        Assert.True(mask.CellVisible(5, 10, 1));
+        Assert.True(mask.CellVisible(1, 14, 1));
+        Assert.False(mask.CellVisible(7, 10, 1));
+    }
+
+    [Fact]
     public void OutsideTheWindowAndOnOtherLevelsNothingIsSeen()
     {
         FovMask mask = Mask(new HashSet<(int, int)>(), radius: 4);

@@ -90,6 +90,7 @@ public class IncineratorControlsGameplayTests(ITestOutputHelper output)
         w.Run(2 * Second);
         int bootRuntimes = w.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
         In(w, () => ADD_TRAIT(me, TRAIT_GODMODE, "test")); // the chamber is siphoned around him
+        In(w, () => me.pressure_resistance = 1000); // and the air that rushes in does not blow him against the outer door, out of the console's reach
 
         // ---- the atmos incinerator's console, linked at its late init to its doors, dual-port vent and sensor
         var console = In(w, () => Dm.each<obj_machinery_airlock_controller_incinerator_atmos>(Dm.world).Single());

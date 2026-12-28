@@ -311,7 +311,7 @@ public partial class mob_living_basic : mob_living
     public virtual async DmTask hop_on_nearby_turf()
     {
         float dir = Dm.num(pick(GLOB.cardinals));
-        await Move(get_step(this, dir), dir);
+        await LocomotionSeam.WalkStep(this, get_step(this, dir), dir); // DEVIATION(DV2006)
         animate(this, Dm.named("pixel_y", 18), Dm.named("time", 0.4f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE), Dm.named("easing", Dm.bitor(CUBIC_EASING, EASE_OUT)));
         animate(Dm.named("pixel_y", -18), Dm.named("time", 0.4f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE), Dm.named("easing", Dm.bitor(CUBIC_EASING, EASE_IN)));
     }

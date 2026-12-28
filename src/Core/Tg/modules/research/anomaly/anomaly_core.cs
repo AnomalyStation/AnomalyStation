@@ -105,7 +105,7 @@ public partial class obj_item_assembly_signaler_anomaly_grav : obj_item_assembly
         }
         foreach (mob_living living in Dm.each<mob_living>(orange(2, get_turf(this))))
         {
-            if (!Dm.truthy(living.mob_negates_gravity()))
+            if (!Dm.truthy(living.mob_negates_gravity()) && !LocomotionSeam.PushToward(living, this)) // DEVIATION(DV2013)
                 await step_towards(living, this);
         }
     }
@@ -168,7 +168,8 @@ public partial class obj_item_assembly_signaler_anomaly_vortex : obj_item_assemb
                         await step_towards(@object, this);
                 }
                 foreach (mob_living living in Dm.each<mob_living>(turf.contents))
-                    await step_towards(living, this);
+                    if (!LocomotionSeam.PushToward(living, this)) // DEVIATION(DV2013)
+                        await step_towards(living, this);
             }
             if (prob(turf_destroy_chance))
             {

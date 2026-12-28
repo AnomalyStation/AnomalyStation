@@ -129,6 +129,8 @@ public sealed class AdminBuildModeGameplayTests : IDisposable
 
     private static void Click(RealHeadlessWorld w, RealHeadlessWorld.Player p, ClickTarget target, ClickButton button = ClickButton.Left, ClickModifiers modifiers = ClickModifiers.None)
     {
+        if (target.Kind == TargetKind.Entity && !p.Client.Replica.TryGet(target.Id, out _))
+            w.Run(Second / 2); // (a client can only click what it has been sent)
         Assert.True(p.Session.Click(target, button, modifiers));
         w.Run(Second / 2);
     }

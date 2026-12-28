@@ -93,7 +93,10 @@ public partial class datum_bt_node_ai_behavior_release_and_slip : datum_bt_node_
                 Dm.remove(ref possible_dirs, direction);
         }
         if (Dm.truthy(length(possible_dirs)))
-            Waiting.NoSleep(step(our_mob, Dm.num(pick(possible_dirs))));
+        {
+            float away = Dm.num(pick(possible_dirs));
+            Waiting.NoSleep(LocomotionSeam.WalkStep(our_mob, get_step(our_mob, away), away)); // DEVIATION(DV2006)
+        }
         Waiting.NoSleep(our_mob.stop_pulling());
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }
@@ -157,7 +160,7 @@ public partial class datum_bt_node_ai_behavior_play_with_clown : datum_bt_node_a
         mob_living living_target = controller.blackboard[target_key] as mob_living;
         if (QDELETED(living_target))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
-        if (Dm.num(get_dist(controller.pawn, living_target)) > 1)
+        if (!Reach.IsNear(controller.pawn, living_target)) // DEVIATION(DV2007)
             return AI_BEHAVIOR_INSTANT;
         mob_living living_pawn = controller.pawn as mob_living;
         living_pawn.manual_emote(I18n.T(Tx.celebrates_with, living_target));

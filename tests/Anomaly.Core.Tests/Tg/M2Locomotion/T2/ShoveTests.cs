@@ -12,9 +12,9 @@ using static Anomaly.Core.Tests.Tg.Wave4.Integration.Toy;
 namespace Anomaly.Core.Tests.Tg.M2Locomotion.T2;
 
 /// <summary>
-/// The shove (living_defense.dm:802-887, _species.dm:987-1031, DV17) on real bodies, with capsules: a right click on an adjacent
-/// human with an empty hand reaches species.spec_attack_hand and disarm; the target moves tg's full tile in the shove's
-/// direction (its capsule slides it over the glide time), against a dense object it is knocked down, otherwise staggered.
+/// The shove (living_defense.dm:802-887, _species.dm:987-1031, DV17, DV2013) on real bodies: a right click on a human in reach
+/// with an empty hand reaches species.spec_attack_hand and disarm; the target's body is driven tg's full tile straight away from the
+/// shover in half a second; against a dense object it is knocked down, otherwise staggered.
 /// Includes /datum/unit_test/disarm of combat.dm (the wall shove) in the capsule world.
 /// </summary>
 public class ShoveTests
@@ -52,15 +52,12 @@ public class ShoveTests
         // First disarm, world should now look like: Attacker --> Empty space --> Victim --> Wall
         r.Command(() => Waiting.NoSleep(victim.attack_hand(attacker, Modifiers(right: true))));
         r.Step();
+        Assert.True(r.State(victim).Lurch.Shoves);
+        r.Step(Lurch.Ticks);
         Assert.Equal(7, r.LocOf(victim).X); // "Victim wasn't moved back after being pushed" (loc.x == bottom_left.x + 2 there; +2 from the attacker here)
         Assert.False(Has(r, victim, Knockdown), "Victim was knocked down despite not being against a wall");
-
-        // the capsule is not teleported: it slides the full tile over tg's glide time (4 ticks)
-        MotionState s = r.State(victim);
-        Assert.True(s.Slide.Active);
-        r.AssertOnLoc(victim);
-        r.Step(4);
         Assert.Equal((7 * C, 5 * C), (r.State(victim).X, r.State(victim).Y));
+        r.AssertOnLoc(victim);
 
         r.Command(() => Waiting.NoSleep(attacker.forceMove(get_step(attacker, EAST))));
         r.Step();
@@ -68,33 +65,31 @@ public class ShoveTests
         // Second disarm, victim was against wall and should be down
         r.Command(() => Waiting.NoSleep(victim.attack_hand(attacker, Modifiers(right: true))));
         r.Step();
-        Assert.Equal(7, r.LocOf(victim).X); // "Victim was moved after being pushed against a wall"
         Assert.True(Has(r, victim, Knockdown), "Victim was not knocked down after being pushed against a wall");
-        r.Step();
+        r.Step(Lurch.Ticks);
+        Assert.Equal(7, r.LocOf(victim).X); // "Victim was moved after being pushed against a wall"
+        Assert.Equal((7 * C + 83, 5 * C), (r.State(victim).X, r.State(victim).Y)); // DV2013: its body went as far as the barricade
         Assert.Equal(Posture.Lying, r.State(victim).Posture); // knocked down: the capsule lies and is no obstacle
         r.AssertNoRuntimes();
     }
 
     [Fact]
-    public void ARightClickShoveSlidesTheTargetFourTicksAndStaggersItInTheOpen()
+    public void ARightClickShoveDrivesTheTargetForHalfASecondAndStaggersItInTheOpen()
     {
         var r = new T2Room(1302);
         mob_living_carbon_human b = r.Dummy(9, 8, name: "target");
         mob_living_carbon_human a = r.Join(8, 8, "Alice", name: "shover");
         r.Go(a, 0, 0, East, 2);
         RightClick(r, a, b);
-        Assert.Equal((10, 8, 1), r.LocOf(b));
-        MotionState first = r.State(b);
-        Assert.Equal(new Slide(10 * C, 8 * C, 3), first.Slide); // the first share was played in the tick of the shove
-        Assert.Equal(9 * C + 64, first.X);
-        var xs = new List<int>();
-        for (int i = 0; i < 3; i++)
+        var xs = new List<int> { r.State(b).X - 9 * C }; // the first share was played in the tick of the shove
+        while (r.State(b).Lurch.Active)
         {
             r.Step();
-            xs.Add(r.State(b).X);
+            xs.Add(r.State(b).X - 9 * C);
             r.AssertOnLoc(b);
         }
-        Assert.Equal(new[] { 9 * C + 128, 9 * C + 192, 10 * C }, xs);
+        Assert.Equal(new[] { 46, 88, 125, 158, 186, 209, 228, 242, 251, 256 }, xs);
+        Assert.Equal((10, 8, 1), r.LocOf(b));
         Assert.True(Has(r, b, Staggered), "an open floor shove staggers (living_defense.dm:883)");
         Assert.False(Has(r, b, Knockdown));
         // the melee cooldown of the shover: the next shove waits 16 ticks (CLICK_CD_MELEE)
@@ -110,8 +105,8 @@ public class ShoveTests
         mob_living_carbon_human a = r.Join(13, 8, "Alice", name: "shover");
         r.Go(a, 0, 0, East, 2);
         RightClick(r, a, b); // b to (15, 8): the last floor tile
+        r.Step(30); // past the melee cooldown (16 ticks) and the push
         Assert.Equal((15, 8, 1), r.LocOf(b));
-        r.Step(30); // past the melee cooldown (16 ticks) and the slide
         // the shover follows (walks east, adjacent), shoves again: the wall at x = 16
         r.Go(a, 127, 0, East, 6);
         Assert.True(Math.Abs(r.State(b).X - r.State(a).X) >= 80);
@@ -127,8 +122,7 @@ public class ShoveTests
     public void AShoveOnASharedTileGoesInTheDirectionOfTheCapsuleCentres()
     {
         // DV17 (D105, Q2): two players a metre apart share a 2 m tile; tg's same-turf refusal (can_disarm, and the species'
-        // own copy of it) does not apply to capsule mobs, the direction is the 8-sector direction of the centres (the bridge's
-        // 22.5-degree rule, lead decision at the M2 integration) and the target moves tg's full tile from its own turf
+        // own copy of it) does not apply to capsule mobs, and the target goes tg's full tile straight away from the shover (DV2013)
         var r = new T2Room(1304);
         mob_living_carbon_human a = r.Join(8, 8, "Alice", name: "shover");
         mob_living_carbon_human b = r.Dummy(8, 8, name: "target"); // same tile, the centres are pushed 90 apart
@@ -137,13 +131,12 @@ public class ShoveTests
         Assert.Equal(r.LocOf(a), r.LocOf(b));
         long dx = sb.X - sa.X, dy = sb.Y - sa.Y;
         Assert.True(dx * dx + dy * dy >= 90L * 90L - 180, $"the bodies did not separate: ({dx},{dy})");
-        // the direction the bridge's 8-sector rule gives (LocomotionSeam.SectorDir)
-        float expected = LocomotionSeam.SectorDir(dx, dy);
-        Assert.NotEqual(0f, expected);
-        var (tx, ty, _) = r.LocOf(b);
         RightClick(r, a, b);
-        (int nx, int ny, _) = r.LocOf(b);
-        Assert.Equal((tx + ((expected % 8) >= 4 ? 1 : 0) - (expected >= 8 ? 1 : 0), ty + (((int)expected & 1) != 0 ? 1 : 0) - (((int)expected & 2) != 0 ? 1 : 0)), (nx, ny));
+        r.Step(Lurch.Ticks);
+        MotionState to = r.State(b);
+        double length = Math.Sqrt(dx * dx + dy * dy);
+        Assert.InRange(to.X - sb.X - C * dx / length, -3, 3);
+        Assert.InRange(to.Y - sb.Y - C * dy / length, -3, 3);
         r.AssertOnLoc(b);
         r.AssertNoRuntimes();
     }

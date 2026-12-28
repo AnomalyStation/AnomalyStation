@@ -2476,6 +2476,7 @@ of the same target goes out again and its fresh hints replace the open radial's 
 
 ## 46. Version 37, slice C (M8z, D239: standing on tables)
 
+Since version 128 the bit and the flag are gone: bodies have a height ([section 132](#132-version-128-how-high-a-body-is)).
 
 ### 46.1 The rule
 
@@ -3012,6 +3013,7 @@ click builds: a taken layer, a second chosen layer, a loose fitting with and wit
 
 ## 73. Version 72 (DV357: the wind and gravity pulls around the own mob)
 
+(Version 130 took both out of the parameters: section 134.)
 
 **OwnBlock motion parameters** end with the space wind around the own mob (`MotionParams.Wind`, a `BeltField` laid out as version 69's
 belts: `[varuint speed]`, then the centre tile and four words; a tile's code is the wind's direction there, the speed this mob's push) and
@@ -3079,6 +3081,7 @@ climb drawn without a jump and with no misprediction).
 
 ## 79. Version 81 (DV416: free motion)
 
+(Version 130 has another end of the record, and a speed that changes evenly in place of the friction: section 134.)
 
 An entity's `Flight` field (`NetField.Flight`, bit 23; `Anomaly.Core.Motion.FlightArc`, Codec.V81.cs): one segment of a movable's free motion, sent when it starts (a throw, a hit, a bounce, a fall to another level, a landing, a push of the air): from `StartTick` (ticks with a fraction) the point is (`X0`, `Y0`) tiles plus the velocity times the time, `Lift0` tile pixels (32 to a level) above level `Z`'s floor plus `VLift` times the time less half `Gravity` times its square; a horizontal speed under `Friction` slows at that rate until it stops. A segment with no speed and no gravity is a rest point, kept while the thing lies there. On the wire `[varuint z]` (0: none) and then `[f32 start tick - message tick] [f32 x0] [f32 y0] [f32 lift0] [u8 moving]` and, when moving, `[f32 vx] [f32 vy] [f32 vlift] [f32 gravity] [f32 friction]` (finite, on the map's scale, no negative gravity or friction). In a change record it follows Tram; in an entity record it is bit 16 of the extension byte. The server polls a movable while it moves and once after each change. The client draws the segment under way at its render time (`ReplicaEntity.FlightAt`: the replica keeps the last six it replaced), its lift counted in the drawn height so a fall through a level is no jump; when it ends the tile glide starts from the point last drawn.
 
@@ -4184,29 +4187,84 @@ needs no entry in the language. A `Verbatim` argument is shown as it is: nothing
 
 Tests: `Protocol/ProtocolV125Tests`, `Protocol/ProtocolV38Tests`, `Integration/KeyedTextGameplayTests`, `Locale/I18nRecordTests` and `Locale/TextKeyTests` (core).
 
+## 130. Version 126 (how wide a body is)
 
+Every living mob walks with a body of its own (DV2006), from a mouse to a goliath, so an entity with a position of its own (flag bit 0 of its record) says how
+wide its body is: `NetField.Radius`, one byte, 1/256 tile, after the yaw in the record and alone in a change (`WireOrder` bit 24). 0 is a body in nobody's
+way, which nobody is in the way of either: a mob that is not dense or has `PASSMOB` (a mouse, a cleanbot), a ghost, and a friendly creature that lets a player
+through for a moment. A human's is 45 (0.35 m), a creature's about a third of its picture's width, from 26 to 115 (0.2 to 0.9 m), an exosuit's and a ridden vehicle's 77.
+An entity without a position of its own has none (the codec refuses one).
 
+The server reads it with the position (`ReplicatedFields.WireRadius`, `LocomotionSeam.BodyRadius`), the client's collision view takes it as the obstacle's
+radius (`ReplicaWorld.CollisionView.GatherCapsules`), where a type path decided before; an own body of width 0 meets no mob.
 
+Tests: `Protocol/ProtocolV126BodyTests`.
 
+## 131. Version 127 (the boxes a body collides with)
 
+A body collides with the boxes of things, not with whole tiles (DV2008, [real-3d-bodies.md](real-3d-bodies.md) part A). The client predicts its own body, so it has to have the same boxes: the server
+sends them, and the client never works them out from what it draws.
 
+- **A tile's shape** (`WalkTile`) is a list of up to 64 boxes: west, south, east, north (subunits from the middle of the tile), bottom and top (from the floor), tg's pass flags that go through it, what
+  kind of thing it is (`BoxKind`: one can stand on it, a door, plastic flaps, a shell around the tile) and whose it is among the things of the tile (`Thing`, from 1).
+- **MapGrid**: after the starlight the table of shapes and, as runs, every cell's number in it. 0 is a cell that is as its solid bit and its faces say (`WalkTile.Of`): most of them. The table is
+  append-only for the run, as the tables of appearances are.
+- **Delta**: the shapes the tick added (`FirstNewShape`, `NewShapes`), then the cells that got another number (`CellShapeChanged`). The server marks the tiles whose things changed
+  (`ShapeIndex.TakeReshaped`) and sends them within the budget of the cells, first of all.
+- **Own parameters**: `MotionParams.Passes`, tg's pass flags of the mob, in place of version 124's bit for a blob's minion. The cell flags for flaps (version 73) and for the blob (version 124) are gone: the
+  boxes say it.
 
+The client's guesses are of whole things: a door it opens takes the door's boxes off its cell, a crate it pushes takes the crate's along to the next (`ReplicaWorld.V127.cs`), until the server has
+answered.
 
+Limits: `MaxShapeEntries`, `MaxShapeBoxes`; a number past the table, a table that does not go on where it ended and a box that is not in its tile are malformed.
 
+Tests: `Protocol/ProtocolV127Tests`; the client's boxes equal the server's after random changes (`BoxCollisionGameplayTests`) and over whole maps (`ShapeAgreementTests`).
 
+## 132. Version 128 (how high a body is)
 
+A body has a height over the floor of its level (DV2012, [real-3d-bodies.md](real-3d-bodies.md) part B): it stands on a table, walks up a flight of stairs, falls. Heights are in subunits, 128 a
+metre.
 
+- **Own motion state**: after the velocity (`VelX`, `VelY`) come `Height` and `VelH`, the speed up, as varints; the height is held to 16 bits. It may be a little below 0 in the tick a body falls
+  through a level. Bit 7 of the parameters' byte is `Floats` (nothing pulls the body down through a hole); it was `OnClimbable`, which is gone.
+- **Entity record**: a body with a position has its height (varuint) after the radius. **Change**: `NetField.Pos` is the position and then the height.
+- **Motion**: an entry's first number is twice the step of the id, plus 1 when a height follows at the end of the entry. Most bodies are on the floor and cost what they did. A height that is
+  announced and is 0 is malformed.
+- **A tile's shape** (version 127) starts with a byte: bit 0 says that the tile is open below, the rest is the direction (1, 2, 4, 8) its flight of stairs goes up in, 0 without one.
+- **Cell flags**: `ClimbWalkable` (version 37) is gone.
 
+A body's level comes with the Delta and its height with the Motion of the same tick, and either may come first. The replica keeps the body as high in the world as it was until both are there
+(`ReplicaEntity.OnLevel`), and a change of level that goes on where the last sample was is drawn as one motion (`SampleInterpolator`). The client guesses nothing from the map any more: neither
+the stairs' rise nor a fall.
 
+Tests: `Protocol/ProtocolV128Tests`, `Protocol/ProtocolV42Tests` (the bytes of a Motion), `HeightGameplayTests`.
 
+## 133. Version 129 (a shove in the own motion)
 
+No new messages. The push in the own motion state (version 121) may be a shove (DV2013), somebody else's force, which starts at once and carries a body farther than a stumble does:
 
+- its byte of ticks left has the top bit set for a shove; the rest is 1 to 10 for a shove and 1 to 18 for a stumble;
+- its reach is a varuint of subunits (it was a byte), 65535 at the most.
 
+A push with no ticks left or with more than a whole one is malformed. Everybody else sees the shoved body's positions, as those of any walker.
 
+Tests: `Protocol/ProtocolV129Tests`, `ShoveGameplayTests`.
 
+## 134. Version 130 (a smooth wind and pull)
 
+No new messages. What the wind and gravity pulls do is told as a speed that changes evenly, and ahead of time:
 
+- The own motion state ends with a flow (DV357, `Flow`): a byte, the ticks since its last knot and one (0: nothing carries the body; at most 6, the
+  ticks from one knot to the next). When it is not 0, six varints follow: the speed east and north at the last knot, at the next one and at the one after
+  that, each a 16-bit count of sixteenths of a subunit a tick. Between two knots the speed changes evenly. The server sets the last of the three, and only
+  at a knot, so what changes is known 6 ticks before it acts. A flow past its knot, or one without any speed, is malformed.
+- The own motion parameters lost the wind field and the pull of version 72 (section 73).
+- A flight (`NetField.Flight`, section 79) has no friction any more; it says to what its speed over the ground changes. Its `moving` byte is a byte of
+  parts, each followed by its numbers in this order: 1 `[f32 vx] [f32 vy]`, 2 `[f32 vlift] [f32 gravity]`, 4 `[f32 to x] [f32 to y] [f32 ramp ticks]`: the speed
+  changes evenly to that one in that time and stays so. Any other bit is malformed. A thing at rest has none of them.
 
+Tests: `Protocol/ProtocolV130Tests`, `Protocol/ProtocolV81Tests`, `Integration/SmoothForcesGameplayTests`.
 
 
 

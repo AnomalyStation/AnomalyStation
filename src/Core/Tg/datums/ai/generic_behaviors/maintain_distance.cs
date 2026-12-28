@@ -43,7 +43,7 @@ public partial class datum_bt_node_ai_behavior_maintain_distance : datum_bt_node
 
         float minimum_distance = Dm.truthy(controller.blackboard[min_dist_key]) ? Dm.num(controller.blackboard[min_dist_key]) : 4;
         float maximum_distance = Dm.truthy(controller.blackboard[max_dist_key]) ? Dm.num(controller.blackboard[max_dist_key]) : 6;
-        float range = get_dist(controller.pawn, target);
+        float range = LocomotionSeam.TilesTo(controller.pawn, target); // DEVIATION(DV2007)
 
         if (range >= minimum_distance && range <= maximum_distance)
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED;
@@ -111,7 +111,7 @@ public partial class datum_bt_node_ai_behavior_maintain_distance_cover_minimum_d
     public override async DmTask<object> retreat(datum_ai_controller controller = null, atom target = null, object minimum_distance = null)
     {
         atom_movable pawn = controller.pawn as atom_movable;
-        float required_distance = Dm.num(minimum_distance) - get_dist(pawn, target);
+        float required_distance = MathF.Ceiling(Dm.num(minimum_distance) - LocomotionSeam.TilesTo(pawn, target)); // DEVIATION(DV2007)
         float best_distance = 0;
         turf chosen_turf = null;
         foreach (turf_open potential_turf in Dm.each<turf_open>(oview(required_distance, pawn)))

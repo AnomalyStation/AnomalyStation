@@ -90,6 +90,18 @@ public class InterpolationTests
     }
 
     [Fact]
+    public void ABodySentEveryOtherTickGoesOnAsSmoothlyAsOneSentInEach()
+    {
+        PoseSample[] all = Walk(100, 110);
+        PoseSample[] everyOther = all.Where(s => s.Tick % 2 == 0).ToArray();
+        for (double at = 100.125; at < 111; at += 0.25)
+        {
+            Assert.Equal(Eval(all, at, 110).X, Eval(everyOther, at, 110).X, 2);
+            Assert.Equal(Eval(all, at, 110).Moving, Eval(everyOther, at, 110).Moving);
+        }
+    }
+
+    [Fact]
     public void ATeleportOrALevelChangeJumpsAtTheSampleInsteadOfSliding()
     {
         var teleport = new[]

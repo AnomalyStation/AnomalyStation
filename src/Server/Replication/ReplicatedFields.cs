@@ -1,5 +1,7 @@
 using System.Text;
 using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using static Anomaly.Core.Tg.Defines;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
@@ -69,7 +71,7 @@ public static class ReplicatedFields
         new(NetField.GlideSize, "atom_movable.glide_size (an engine property)", "appearance changed (Glide)"),
         new(NetField.LastMoveTick, "the replicator's own observation: the tick in which X, Y or Z last changed, or the entity appeared", "moved"),
         new(NetField.OwnMob, "per connection, never in an entity record: the own entity id of the Welcome, Snapshot and Delta headers, which the host gives", null),
-        new(NetField.Pos, "the capsule mob's MotionState x and y (LocomotionSeam, M2 P4) in 1/256 tile; the tile centre once an entity has been a capsule and is not now", "polled every tick for every mob that is or was a capsule"),
+        new(NetField.Pos, "the capsule mob's MotionState x and y (LocomotionSeam, M2 P4) in 1/256 tile, and the height of its feet over the level's floor; the tile centre once an entity has been a capsule and is not now", "polled every tick for every mob that is or was a capsule"),
         new(NetField.Yaw, "the high byte of the capsule's MotionState.Yaw (a buckled mob's dir as a yaw, DV126)", "polled with Pos"),
         new(NetField.Posture, "mob_living.body_position, lying_angle and stat != CONSCIOUS (PostureBits); a dead basic mob is sent lying (DEVIATION(DV1082))", "appearance changed (tg's update_transform and update_appearance), polled for capsule mobs"),
         new(NetField.Appearance, "the atom's builtin appearance vars and its overlays and underlays (IDmAppearance), interned in the run's public appearance table", "appearance changed (every aspect but Dir, Glide and Name)"),
@@ -85,6 +87,7 @@ public static class ReplicatedFields
         new(NetField.Flight, "DV416: the port's dm_flight (FlightSeam): a thrown thing's ballistic arc, a fall, a slide the air pushes, the point it rests at; none off a turf or once tg moved it itself", "polled while FlightSeam announces it (a change, every tick while it moves)"),
         new(NetField.Tram, "DV403: a tram's trip, announced when it starts: the port's dm_tram_ride of the tram's platform (TramRides: dispatch_transport, a step off the schedule, the stops); none for any other movable", "polled every tick while TramRides holds the platform"),
         new(NetField.VisChildren, "BYOND's vis_contents of the movable: the children that take their own clicks (not VIS_INHERIT_ID or VIS_HIDE, mouse_opacity not 0) and are in something (the steak in a griddle), each as its id, its appearance drawn alone and mouse_opacity 2; none for none", "read with the appearance (a write to its vis_contents or a child's appearance change re-reads the holder)"),
+        new(NetField.Radius, "DV2006: the half width of a body that walks on its own (LocomotionSeam.BodyRadius: a human's is one for all, a creature's a third of its picture's width; an exosuit's and a ridden vehicle's are fixed), 0 for one that others walk through: not dense or PASSMOB as in tg, or a friendly creature that yields", "read with the position (a mob every tick)"),
         new(NetField.Shot, "D177: a shot's 3D line, the port's vars of tg's /obj/projectile (dm_origin_x, dm_origin_y, dm_origin_h, dm_slope and tg's angle) and of the effects a shot leaves (/obj/effect: its tracer, muzzle and impact); none for any other entity", "read with the entity (a projectile is read every tick it moves; the line changes on a turn in flight, set_angle)"),
     };
 
@@ -223,6 +226,13 @@ public static class ReplicatedFields
             foreach (mob_living rider in Dm.each_cast<mob_living>(movable.buckled_mobs))
                 puller ??= rider.pulledby;
         return puller != null && !ReferenceEquals(puller, movable) ? puller.dm_id : 0;
+    }
+
+    /// <summary>Version 126: how wide the body of a capsule is for others (1/256 tile), 0 for one in nobody's way.</summary>
+    public static byte WireRadius(World world, atom_movable movable)
+    {
+        float radius = movable is mob ? LocomotionSeam.BodyRadius(world, movable.dm_id) : movable is obj_vehicle_sealed_mecha ? MotionMath.MechRadius : MotionMath.VehicleRadius;
+        return (byte)MotionMath.Quantize(radius);
     }
 
     /// <summary>

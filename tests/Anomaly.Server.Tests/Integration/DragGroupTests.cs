@@ -197,7 +197,7 @@ public class DragGroupTests
         w.Run(5);
         Assert.Same(crate, In(w, () => me.pulling));
 
-        int over = 0, raised = 0; // frames he is drawn over a solid tile, and of them raised onto it, as EntityLayer decides it
+        int over = 0, raised = 0; // frames he is drawn over a solid tile, and of them raised onto it
         bool stood = false;
         w.AfterFrame = () =>
         {
@@ -205,7 +205,7 @@ public class DragGroupTests
             if (!replica.TryGet(me.dm_id, out ReplicaEntity e) || !o.Session.Poses.TryGetPose(e, out RenderPose pose))
                 return;
             bool solid = replica.IsSolid((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z);
-            stood = solid && PlayerSpritePose.StandsOnTop(replica, e.State, stood);
+            stood = pose.Rise > 0.3f;
             over += solid ? 1 : 0;
             raised += stood ? 1 : 0;
         };

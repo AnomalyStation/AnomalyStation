@@ -53,7 +53,7 @@ public partial class datum_bt_node_ai_behavior_move_to_target : datum_bt_node_ai
         }
         else if (!Dm.truthy(controller.movement.moving_controllers[controller]))
             controller.movement.start_moving_towards(controller, target, required_dist);
-        if (Dm.truthy(finish_on_arrival) && get_dist(controller.pawn, target) <= required_dist)
+        if (Dm.truthy(finish_on_arrival) && LocomotionSeam.TilesTo(controller.pawn, target) <= required_dist) // DEVIATION(DV2007)
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED;
         return AI_BEHAVIOR_INSTANT;
     }

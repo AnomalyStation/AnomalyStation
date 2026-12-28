@@ -174,19 +174,12 @@ public partial class EntityLayer : Node3D
     public RestResolver Rest { get; set; }
 
     /// <summary>The height a body lying on a tile is drawn at, above the floor (a bed's top: <see cref="MapRenderer.TryLieOn"/>, DV127); false: on the floor.</summary>
-    public delegate bool LieResolver(int x, int y, int z, out float height);
-
-    /// <summary>The resolver of where lying bodies lie; null: on the floor.</summary>
     public delegate bool LieSupportResolver(int x, int y, int z, out float height, out (string Model, float Yaw, Vector3 Offset) support);
     public LieSupportResolver LieOn { get; set; }
 
-    /// <summary>D239: the resolver of where standing mobs stand (a table's or a crate's top: <see cref="MapRenderer.TryStandOn"/>); null: on the floor.</summary>
-    public LieResolver StandOn { get; set; }
-
-    /// <summary>D325: the height a thing on a ramp is drawn at, by where on the tile it is (tg's stairs: <see cref="MapRenderer.TryRampOn"/>, DV370).</summary>
+    /// <summary>D325: the height a thing without a body of its own on a ramp is drawn at, by where on the tile it is (tg's stairs: <see cref="MapRenderer.TryRampOn"/>, DV370).</summary>
     public delegate bool RampResolver(float x, float y, int z, out float height);
     public RampResolver RampOn { get; set; }
-    public Func<bool> OwnCanStandOn { get; set; }
 
     /// <summary>DV900: true while the echolocation's view is on: the private images (the replica's visuals numbered below zero) are not drawn.</summary>
     public bool HideImages { get; set; }
@@ -546,9 +539,9 @@ public partial class EntityLayer : Node3D
             }
             e.Pose = new EntityPose(pose.X, pose.Y, pose.Z, pose.Dir);
             e.HasPose = true;
-            var position = new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + pose.Rise, TileSpace.WorldZ(pose.Y)); // DV371: a level change's rise
+            var position = new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + pose.Rise, TileSpace.WorldZ(pose.Y)); // a level change's rise (DV371), a body's feet on what it stands on
             // DEVIATION(DV370): on the stairs' flight a thing is drawn up it
-            if (RampOn != null && RampOn(pose.X, pose.Y, (int)MathF.Round(pose.Z), out float ramp))
+            if (!pose.OnFeet && RampOn != null && RampOn(pose.X, pose.Y, (int)MathF.Round(pose.Z), out float ramp))
                 position.Y += ramp;
             if (e.HasLast && deltaSeconds > 0.0005)
             {
@@ -562,11 +555,12 @@ public partial class EntityLayer : Node3D
             e.HasLast = true;
             GroundMotion motion = e.Ground.Motion(e.Entity, renderTick);
             e.GroundInFlight = motion == GroundMotion.Flight;
+            e.OffTile = !e.Entity.FlightAt(renderTick).IsNone && (e.Entity.IsMob() || PropKinds.IsItem(e.Entity.TypePath));
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
             e.LiesOnTop = false;
-            bool stood = e.StandsAt > 0f;
-            e.StandsAt = 0f;
+            float feet = pose.OnFeet ? Math.Max(0f, pose.Rise) : 0f; // (a lying body on a table is as high as its top already)
+            e.StandsAt = e.Mount != null || !PostureBits.IsLying(pose.Posture) ? feet : 0f;
             e.Support = default;
             var restCell = e.Entity.IsMob() && e.Mount == null && PostureBits.IsLying(pose.Posture)
                 ? PlayerSpritePose.SupportCell(e.Entity.TypePath, e.Entity.State, pose, e.Entity.FlightAt(renderTick))
@@ -583,7 +577,7 @@ public partial class EntityLayer : Node3D
             // (a buckled one by its server tile, its bed's: drawn with the bed mid-step, the tile it is drawn over may not be the bed's yet)
             else if (LieOn != null && restCell is { } lieCell && LieOn(lieCell.X, lieCell.Y, lieCell.Z, out float lieHeight, out e.Support))
             {
-                position += new Vector3(0f, lieHeight, 0f);
+                position += new Vector3(0f, Math.Max(0f, lieHeight - feet), 0f);
                 e.LiesOnTop = true;
                 (e.LastLieHeight, e.LastSupport, e.LastLieAt) = (lieHeight, e.Support, nowSeconds);
             }
@@ -597,16 +591,6 @@ public partial class EntityLayer : Node3D
                 position += new Vector3(0f, e.LastLieHeight, 0f);
                 e.Support = e.LastSupport;
                 e.LiesOnTop = true;
-            }
-            // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation); a rider
-            // (DV890), lying or not, is raised with his carrier's tile; one buckled to a machine gun or a spike stands beside it, not on it
-            else if (StandOn != null && e.Entity.IsMob() && !PostureBits.IsIncorporeal(pose.Posture)
-                && (e.Mount != null || !PostureBits.IsLying(pose.Posture) && !PostureBits.IsBuckled(e.Entity.State.Posture))
-                && StandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float standHeight)
-                && (e.Entity.Id == ownId ? OwnCanStandOn?.Invoke() != false : PlayerSpritePose.StandsOnTop(_replica, e.Entity.State, stood)))
-            {
-                position += new Vector3(0f, standHeight, 0f);
-                e.StandsAt = standHeight;
             }
             // the owner (2026-10-26): the arrow stands over the thing pointed at where the 3D view draws it (on a table, a mob's head)
             if (e.PointSpot is Vector3 pointSpot)
@@ -1342,12 +1326,12 @@ public partial class EntityLayer : Node3D
         Vector3 ground = Vector3.Zero;
         bool hasRoot = _tables.TryGetAppearance(own, out AppearanceEntry root);
         // D329: an item's offset is where tg put it on its tile (a table's placing at the clicked pixel, the drop key's point), not scaled with
-        // its picture; a thing on a flight's arc or at its rest point is drawn at that point (DV416), its offset not added
+        // its picture; an item on a flight's arc or at its rest point is drawn at that point (DV416), its offset not added (a bigger thing's arc is its tile's)
         float offsetScale = e.Ground.Bulky || !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) ? 1f : scale;
         // a body on a bed or a table lies across its top's middle: tg's lying pixel_y (-6, living.dm:750) pulls the 2D sprite onto the
         // table's drawn top, in 3D it put the body on the table's south edge
         int groundY = e.LiesOnTop ? 0 : root.PixelY;
-        if (hasRoot && (root.PixelX != 0 || groundY != 0) && e.Entity.State.Flight.IsNone)
+        if (hasRoot && (root.PixelX != 0 || groundY != 0) && !e.OffTile)
             ground = new Vector3(root.PixelX * (TileSpace.TileSize / 32f) * offsetScale, 0f, -groundY * (TileSpace.TileSize / 32f) * offsetScale);
         if (e.VisualFlat)
         {
@@ -3296,7 +3280,7 @@ public partial class EntityLayer : Node3D
 
     private sealed class Entry
     {
-        public float StandsAt; // how far over the floor it stands on a structure (StandOn), metres; 0 on the floor
+        public float StandsAt; // how far over the floor its feet are, metres
         public float MobScale; // the scale its mob picture was last drawn at (MobScaleOf), 0 before the first
         public float DrawnMobScale => MobScale > 0f ? MobScale : Entity.MobDrawScale();
         public float Stoop; // DV1713: how far the queen has stooped under a low roof, 0 to 1
@@ -3311,6 +3295,7 @@ public partial class EntityLayer : Node3D
         public bool OnSlot;
         public GroundSprite Ground;
         public bool GroundInFlight;
+        public bool OffTile; // an item or a mob drawn along a free motion or where one left it (DV416)
         public (string Model, float Yaw, Vector3 Offset) Support;
         public Raster CentredBody;
         public SpriteRect CentredRect;

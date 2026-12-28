@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using System.Numerics;
+using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
 using Anomaly.Shapes;
@@ -21,6 +22,12 @@ public class ShapeTests
         Assert.True(made == kept, "a model or its catalog entry changed: run `dotnet run --project tools/Anomaly.Tools.Shapes`. First difference: "
             + now.Except(before).Concat(before.Except(now)).FirstOrDefault()?.Split('\t').Take(2).Aggregate((a, b) => a + " " + b));
     }
+
+    // (such a shape would lie over the whole map and past it)
+    [Fact]
+    public void No_part_of_a_model_opens_to_a_gigantic_one()
+        => Assert.All(ModelCatalog.Parse(File.ReadAllText(Path.Combine(RepositoryRoot(), "godot", "assets", "models", "models.json"))).Entries.SelectMany(e => e.Parts.Values),
+            part => Assert.InRange(part.OpenScale.Length(), 0f, 20f));
 
     [Theory]
     [InlineData(0.20f, false)] // between its legs

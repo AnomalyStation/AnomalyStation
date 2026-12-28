@@ -24,38 +24,6 @@ public sealed partial class ReplicaWorld
             if (!IsLinkedBelow(z)) return false;
         return true;
     }
-    /// <summary>
-    /// D325, DV370: the own capsule's guess of tg's level change when its centre crosses from (x, y, z) across the face <paramref name="dir"/>
-    /// (<see cref="ICollisionView.LevelShift"/>): +1 off the top stair of a flight going that way with open space over it and a floor
-    /// beyond on the level above (stairs.dm isTerminator, stair_ascend); minus the levels it drops onto open space with nothing that holds
-    /// it (openspace.dm zPassOut: a lattice or a catwalk); else 0.
-    /// </summary>
-    public int LevelShiftGuess(int x, int y, int z, byte dir)
-    {
-        (int dx, int dy) = dir switch { MotionDir.North => (0, 1), MotionDir.South => (0, -1), MotionDir.East => (1, 0), MotionDir.West => (-1, 0), _ => (0, 0) };
-        if (dx == 0 && dy == 0)
-            return 0;
-        if (StairsAt(x, y, z, dir) && !StairsAt(x + dx, y + dy, z, dir))
-            return IsLinkedBelow(z + 1) && IsOpenSpace(x, y, z + 1) && !IsOpenSpace(x + dx, y + dy, z + 1) && TurfTypeAt(x + dx, y + dy, z + 1) != null ? 1 : 0;
-        int levels = 0;
-        for (int at = z; IsOpenSpace(x + dx, y + dy, at) && IsLinkedBelow(at) && !HoldsAbove(x + dx, y + dy, at) && TakesFall(x + dx, y + dy, at - 1); at--)
-            levels++;
-        return -levels;
-    }
-
-    // tg's zPassIn(DOWN): a closed turf takes no faller; DV398: nor does an open one under a full-tile window (a window on a solid cell)
-    private bool TakesFall(int x, int y, int z)
-    {
-        if (TurfTypeAt(x, y, z) is not string type || type.StartsWith("/turf/closed", StringComparison.Ordinal))
-            return false;
-        if (!IsSolid(x, y, z))
-            return true;
-        // DV1700: nor one under a stepladder, whose platform holds who stands over it (its BLOCK_Z_IN_DOWN)
-        foreach (ReplicaEntity e in Entities)
-            if (e.State.X == x && e.State.Y == y && e.State.Z == z && (IsOrUnder(e.TypePath, "/obj/structure/window") || IsOrUnder(e.TypePath, StepladderPath)))
-                return false;
-        return true;
-    }
 
     private const string StepladderPath = "/obj/structure/stepladder";
 
@@ -66,44 +34,6 @@ public sealed partial class ReplicaWorld
             if (e.State.X == x && e.State.Y == y && e.State.Z == z && IsOrUnder(e.TypePath, StepladderPath))
                 return e.State.Dir == 0 ? (byte)2 : e.State.Dir;
         return 0;
-    }
-
-    private bool IsOpenSpace(int x, int y, int z)
-        => TurfTypeAt(x, y, z) is string type && (type == "/turf/open/openspace" || type.StartsWith("/turf/open/openspace/", StringComparison.Ordinal));
-
-    // The stairs as of this tick: the own prediction asks at every step it takes, and a pass over every entity each time was a large part of a frame.
-    private readonly List<(int X, int Y, int Z, byte Dir)> _stairs = new();
-    private long _stairsScanned = long.MinValue;
-
-    private bool StairsAt(int x, int y, int z, byte dir)
-    {
-        if (_stairsScanned != Tick)
-        {
-            _stairsScanned = Tick;
-            _stairs.Clear();
-            foreach (ReplicaEntity e in Entities)
-            {
-                if (e.TypePath != "/obj/structure/stairs" && e.TypePath?.StartsWith("/obj/structure/stairs/", StringComparison.Ordinal) != true)
-                    continue;
-                EntityState s = e.State;
-                _stairs.Add((s.X, s.Y, s.Z, s.Dir));
-            }
-        }
-        foreach ((int X, int Y, int Z, byte Dir) s in _stairs)
-            if (s.X == x && s.Y == y && s.Z == z && s.Dir == dir)
-                return true;
-        return false;
-    }
-
-    // tg's BLOCK_Z_OUT_DOWN things hold what stands on open space: the lattice and catwalk, a ladder, an elevator's platform, a tram's floor (tram_floors.dm:194)
-    private bool HoldsAbove(int x, int y, int z)
-    {
-        foreach (ReplicaEntity e in Entities)
-            if (e.State.X == x && e.State.Y == y && e.State.Z == z
-                && (IsOrUnder(e.TypePath, "/obj/structure/lattice") || IsOrUnder(e.TypePath, "/obj/structure/ladder") || IsOrUnder(e.TypePath, "/obj/structure/transport/linear")
-                    || IsOrUnder(e.TypePath, "/obj/structure/thermoplastic")))
-                return true;
-        return false;
     }
 
     /// <summary>D325: whether an elevator's platform (tg's /obj/structure/transport/linear) or a ladder stands on the tile.</summary>

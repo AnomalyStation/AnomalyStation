@@ -69,6 +69,12 @@ public class BotsGameplayTests(ITestOutputHelper output)
         };
         w.Run(Second);
         int bootRuntimes = w.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
+        Action<Exception> sink = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e =>
+        {
+            sink?.Invoke(e);
+            output.WriteLine(e.ToString());
+        };
 
         // tg's Meta: three cleanbots, an autopatrol medbot, three MULEs, a repairbot and three secbots
         List<mob_living_basic_bot> bots = In(w, () => Dm.each<mob_living_basic_bot>().Where(b => b.z == 1 || get_area(b) is area_station).ToList());

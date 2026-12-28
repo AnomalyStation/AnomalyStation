@@ -74,6 +74,7 @@ public class ShapeAgreementTests(ITestOutputHelper output)
         Assert.Equal([], Stale(w.World));
         w.Run(100); // (airlocks shut again, the round goes on)
         Assert.Equal([], Stale(w.World));
+        Assert.Equal([], BoxCollisionGameplayTests.Different(w, replica)); // and the client's body collides with the same boxes
     }
 
     // What the index says of every thing on a turf, where that is not what the thing's own shape is now.

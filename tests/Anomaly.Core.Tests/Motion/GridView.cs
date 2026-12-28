@@ -11,7 +11,7 @@ internal sealed class GridView : ICollisionView
 {
     private readonly HashSet<(int X, int Y)> _solid = new();
     private readonly Dictionary<(int X, int Y), TileEdges> _edges = new();
-    private readonly HashSet<(int X, int Y)> _climbWalkable = new();
+    private readonly HashSet<(int X, int Y)> _tables = new();
 
     public GridView(int width = 20, int height = 20)
     {
@@ -34,15 +34,16 @@ internal sealed class GridView : ICollisionView
         return this;
     }
 
-    /// <summary>D239: a tile solid only through climb_walkable structures (a table).</summary>
+    /// <summary>How high a table is.</summary>
+    public const int TableTop = 109;
+
+    /// <summary>A table that fills its tile.</summary>
     public GridView Table(int x, int y)
     {
         _solid.Add((x, y));
-        _climbWalkable.Add((x, y));
+        _tables.Add((x, y));
         return this;
     }
-
-    public bool IsClimbWalkable(int x, int y, int z) => z == 1 && _climbWalkable.Contains((x, y));
 
     private readonly HashSet<(int X, int Y)> _flaps = new();
 
@@ -53,7 +54,6 @@ internal sealed class GridView : ICollisionView
         return this;
     }
 
-    public bool IsFlaps(int x, int y, int z) => z == 1 && _flaps.Contains((x, y));
 
     private readonly HashSet<(int X, int Y)> _blob = new();
 
@@ -65,7 +65,6 @@ internal sealed class GridView : ICollisionView
         return this;
     }
 
-    public bool IsBlob(int x, int y, int z) => z == 1 && _blob.Contains((x, y));
 
     private readonly HashSet<(int X, int Y)> _ladders = new();
 
@@ -110,6 +109,32 @@ internal sealed class GridView : ICollisionView
         return _solid.Contains((x, y));
     }
 
+    private readonly Dictionary<(int X, int Y), List<WalkBox>> _boxes = new();
+
+    /// <summary>A box on a tile that is not solid: subunits from its middle.</summary>
+    public GridView Box(int x, int y, int west, int south, int east, int north, BoxKind kind = BoxKind.None, byte thing = 1)
+    {
+        if (!_boxes.TryGetValue((x, y), out List<WalkBox> there))
+            _boxes[(x, y)] = there = new List<WalkBox>();
+        there.Add(new WalkBox((short)west, (short)south, (short)east, (short)north, 0, WalkTile.Full, Kind: kind, Thing: thing));
+        return this;
+    }
+
+    private const ushort PassBlob = 8;
+
+    public WalkTile ShapeAt(int x, int y, int z)
+    {
+        if (z == 1 && _boxes.TryGetValue((x, y), out List<WalkBox> boxes))
+            return new WalkTile(boxes.ToArray());
+        if (!IsSolid(x, y, z))
+            return z == 1 && _flaps.Contains((x, y)) ? Whole(BoxKind.Flaps) : WalkTile.Of(false, EdgesOf(x, y, z));
+        return z == 1 && _tables.Contains((x, y)) ? Whole(BoxKind.Climbed, top: TableTop) : z == 1 && _doors.Contains((x, y)) ? Whole(BoxKind.Door)
+            : z == 1 && _blob.Contains((x, y)) ? Whole(BoxKind.None, PassBlob) : WalkTile.Wall;
+    }
+
+    private static WalkTile Whole(BoxKind kind, ushort passes = 0, short top = WalkTile.Full)
+        => new([WalkTile.Wall.Boxes[0] with { Kind = kind, Passes = passes, Thing = 1, Top = top }]);
+
     public TileEdges EdgesOf(int x, int y, int z) => z == 1 && _edges.TryGetValue((x, y), out TileEdges e) ? e : TileEdges.None;
 
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)
@@ -123,20 +148,21 @@ internal sealed class GridView : ICollisionView
         }
     }
 
-    /// <summary>Whether the capsule's square (half-side r subunits) overlaps the interior of a solid tile.</summary>
-    public bool BoxInSolid(int cx, int cy, int r)
+    /// <summary>Whether the body's circle (r subunits) overlaps a box of a tile (touching is allowed).</summary>
+    public bool CircleInSolid(int cx, int cy, int r) => Nearest(cx, cy, r) < r;
+
+    /// <summary>How near the nearest box is to a point, r when none is nearer than that.</summary>
+    public double Nearest(int cx, int cy, int r)
     {
-        for (int tx = MotionMath.TileOf(cx - r) - 1; tx <= MotionMath.TileOf(cx + r) + 1; tx++)
-        {
-            for (int ty = MotionMath.TileOf(cy - r) - 1; ty <= MotionMath.TileOf(cy + r) + 1; ty++)
-            {
-                if (!IsSolid(tx, ty, 1)) continue;
-                int left = tx * 256 - 128, right = tx * 256 + 128, bottom = ty * 256 - 128, top = ty * 256 + 128;
-                bool overlap = cx - r < right && cx + r > left && cy - r < top && cy + r > bottom;
-                if (overlap) return true;
-            }
-        }
-        return false;
+        double nearest = r;
+        for (int tx = MotionMath.TileOf(cx - r); tx <= MotionMath.TileOf(cx + r); tx++)
+            for (int ty = MotionMath.TileOf(cy - r); ty <= MotionMath.TileOf(cy + r); ty++)
+                foreach (WalkBox box in ShapeAt(tx, ty, 1).Boxes)
+                {
+                    long dx = cx - Math.Clamp(cx, tx * 256 + box.West, tx * 256 + box.East), dy = cy - Math.Clamp(cy, ty * 256 + box.South, ty * 256 + box.North);
+                    nearest = Math.Min(nearest, Math.Sqrt(dx * dx + dy * dy));
+                }
+        return nearest;
     }
 
     /// <summary>Whether the capsule's circle overlaps a standing capsule (touching is allowed).</summary>
@@ -168,6 +194,10 @@ internal static class MotionTest
         return list;
     }
 
+    /// <summary>tg moved the body's mob over a floor with nothing on it.</summary>
+    public static void Displace(ref MotionState state, int x, int y, int z, ushort glideTicks, int reach = 1)
+        => MotionStep.Displace(ref state, x, y, z, glideTicks, new LevelsView(), in Run, reach);
+
     /// <summary>An FNV-1a hash of a state, for the determinism goldens.</summary>
     public static ulong Hash(ulong h, in MotionState s)
     {
@@ -181,6 +211,8 @@ internal static class MotionTest
         h = Mix(h, (uint)s.Slide.TargetY);
         h = Mix(h, s.Slide.TicksLeft);
         h = Mix(h, (uint)(ushort)s.PressTimer);
+        h = Mix(h, (uint)s.Height);
+        h = Mix(h, (uint)s.VelH);
         return h;
     }
 

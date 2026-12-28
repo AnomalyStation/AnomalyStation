@@ -201,7 +201,7 @@ internal static class Msg
             if ((e.Mask & NetField.Name) != 0) Assert.Equal(e.Name, a.Name);
             if ((e.Mask & NetField.GlideSize) != 0) Assert.Equal(e.GlideSize, a.GlideSize);
             if ((e.Mask & NetField.LastMoveTick) != 0) Assert.Equal(e.LastMoveTick, a.LastMoveTick);
-            if ((e.Mask & NetField.Pos) != 0) { Assert.Equal(e.PosX, a.PosX); Assert.Equal(e.PosY, a.PosY); }
+            if ((e.Mask & NetField.Pos) != 0) { Assert.Equal((e.PosX, e.PosY, e.Height), (a.PosX, a.PosY, a.Height)); }
             if ((e.Mask & NetField.Yaw) != 0) Assert.Equal(e.Yaw, a.Yaw);
             if ((e.Mask & NetField.Posture) != 0) Assert.Equal(e.Posture, a.Posture);
             if ((e.Mask & NetField.Appearance) != 0) Assert.Equal(e.Appearance, a.Appearance);
@@ -216,6 +216,7 @@ internal static class Msg
             if ((e.Mask & NetField.Flight) != 0) Assert.Equal(e.Flight, a.Flight); // version 81
             if ((e.Mask & NetField.GasColour) != 0) Assert.Equal(e.GasColour, a.GasColour); // version 102
             if ((e.Mask & NetField.Mount) != 0) Assert.Equal(e.Mount, a.Mount); // version 103
+            if ((e.Mask & NetField.Radius) != 0) Assert.Equal(e.Radius, a.Radius); // version 126
         }
     }
 

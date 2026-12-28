@@ -122,7 +122,7 @@ public partial class datum_bt_node_ai_behavior_idle_dog : datum_bt_node_ai_behav
             if (SPT_PROB(move_chance, seconds_per_tick) && Dm.truthy(Dm.bitand(living_pawn.mobility_flags, MOBILITY_MOVE)))
             {
                 object move_dir = pick(GLOB.alldirs);
-                Waiting.NoSleep(living_pawn.Move(get_step(living_pawn, Dm.num(move_dir)), Dm.num(move_dir)));
+                Waiting.NoSleep(LocomotionSeam.WalkStep(living_pawn, get_step(living_pawn, Dm.num(move_dir)), move_dir)); // DEVIATION(DV2006)
             }
             else if (SPT_PROB(2, seconds_per_tick))
             {

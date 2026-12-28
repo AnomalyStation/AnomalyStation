@@ -30,14 +30,14 @@ public static class MeleeGeometry
             (x, y) = (position.X / 8.0, position.Y / 8.0);
         double dx = Dm.num(target.x) * 32 - x, dy = Dm.num(target.y) * 32 - y;
         double distance = Math.Sqrt(dx * dx + dy * dy);
-        double height = ShotGeometry.UnaimedHeightPixels;
+        double from = ShotGeometry.UnaimedHeightPixels + Bodies.PlaceOf(World.Current, attacker).Up, height = from;
         if (attacker is mob user && user.dm_attack_target == target && user.dm_attack_tick == World.Current.Tick
             && ClientSeam.TryReadAim(user.dm_attack_modifiers, out _, out _, out double up, out _, out double pitch))
             height = Math.Clamp(up + Math.Tan(pitch * Math.PI / 180) * distance, 0, ShotGeometry.CeilingPixels);
         visual.dm_melee = true;
         visual.dm_origin_x = (float)x;
         visual.dm_origin_y = (float)y;
-        visual.dm_origin_h = ShotGeometry.UnaimedHeightPixels;
+        visual.dm_origin_h = (float)from;
         visual.dm_slope = distance > 0.01 ? (float)((height - visual.dm_origin_h) / distance) : 0;
         visual.dm_angle = (float)(Math.Atan2(dx, dy) * 180 / Math.PI);
     }

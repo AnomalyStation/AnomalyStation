@@ -84,7 +84,7 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
         {
             if (HAS_TRAIT(victim, TRAIT_IMMOBILIZED))
                 return dot;
-            Waiting.NoSleep(step(victim, Dm.num(pick(GLOB.cardinals))));
+            Waiting.NoSleep(LocomotionSeam.Stumble(victim)); // DEVIATION(DV1710): tg's step(victim, pick(GLOB.cardinals))
             to_chat(victim, span_warning(I18n.T(Tx.your_moves_on_its_own, current_bodypart.plaintext_zone)));
             return dot;
         }

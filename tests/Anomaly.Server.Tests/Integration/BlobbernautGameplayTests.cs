@@ -62,7 +62,7 @@ public class BlobbernautGameplayTests(ITestOutputHelper output)
         w.Run(2 * Second);
         var naut = Assert.IsType<mob_living_basic_blob_minion_blobbernaut_minion>(In(w, () => player.mob));
         Assert.Same(naut, In(w, () => factory.blobbernaut));
-        Assert.True((replica.CellFlagsAt(x + 2, y, z) & CellFlags.Blob) != 0, "the client knows the blob cell");
+        Assert.True((replica.ShapeAt(x + 2, y, z).Boxes[0].Passes & (int)Defines.PASSBLOB) != 0, "the client knows the blob cell");
 
         // it starts on its factory's tile and walks through the blob tile at x + 2 to x + 3
         p.Yaw = 0; // Right walks east

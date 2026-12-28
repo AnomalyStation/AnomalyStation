@@ -86,7 +86,7 @@ public partial class obj_effect_anomaly_bhole : obj_effect_anomaly
                     }
                 }
                 else
-                    await step_towards(O, this);
+                    await LocomotionSeam.PullOrStep(O, this); // DEVIATION(DV416)
             }
             foreach (mob_living M in Dm.each<mob_living>(T.contents))
                 await LocomotionSeam.PullOrStep(M, this); // DEVIATION(DV357)

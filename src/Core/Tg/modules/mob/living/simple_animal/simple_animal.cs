@@ -167,7 +167,7 @@ public partial class mob_living_simple_animal : mob_living
         float anydir = Dm.num(pick(GLOB.cardinals));
         if (Dm.truthy(await Process_Spacemove(anydir)))
         {
-            await Move(get_step(this, anydir), anydir);
+            await LocomotionSeam.WalkStep(this, get_step(this, anydir), anydir); // DEVIATION(DV2006)
             turns_since_move = 0;
         }
         return TRUE;

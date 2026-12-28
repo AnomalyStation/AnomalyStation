@@ -148,7 +148,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge : datum_action_co
     [SignalHandler]
     public virtual object on_move(atom source = null, atom new_loc = null, params object[] __extra)
     {
-        if (!Dm.truthy(actively_moving))
+        if (!Dm.truthy(actively_moving) && !LocomotionSeam.IsBridging(source as atom_movable)) // DEVIATION(DV2006): the body charges on between two firings of its loop
             return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
         Dm.@new<obj_effect_temp_visual_decoy_fading>(source.loc, source);
         Waiting.Detach(DestroySurroundings(source as atom_movable)); // INVOKE_ASYNC

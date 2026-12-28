@@ -40,7 +40,7 @@ public static class ShotRewind
 
     private const int Kept = MaxTicks + 2;
 
-    private readonly record struct Point(long Tick, int X, int Y, int Z);
+    private readonly record struct Point(long Tick, int X, int Y, int Z, int Height);
 
     private sealed class History
     {
@@ -56,10 +56,13 @@ public static class ShotRewind
     {
         History h = Of(world);
         h.LastTick = world.Tick;
-        foreach (long id in h.Points.Keys.Where(id => !capsules.ContainsKey(id)).ToList())
+        if (h.Points.Count != capsules.Count)
         {
-            h.Points.Remove(id);
-            h.Next.Remove(id);
+            foreach (long id in h.Points.Keys.Where(id => !capsules.ContainsKey(id)).ToList())
+            {
+                h.Points.Remove(id);
+                h.Next.Remove(id);
+            }
         }
         foreach ((long id, LocomotionSeam.Capsule c) in capsules)
         {
@@ -68,21 +71,29 @@ public static class ShotRewind
                 h.Points[id] = ring = new Point[Kept];
                 h.Next[id] = 0;
             }
+            else if (LocomotionSeam.Rests(world, c))
+                continue; // it is still at its last point
             int next = h.Next[id];
             Point last = ring[(next + Kept - 1) % Kept];
+            if (last.Tick != 0 && last.Tick < world.Tick - 1)
+            {
+                ring[next] = last = last with { Tick = world.Tick - 1 }; // it rested there until now
+                next = (next + 1) % Kept;
+            }
             c.Lie(last.Tick == world.Tick - 1 && last.Z == c.State.Z ? (c.State.X - last.X, c.State.Y - last.Y) : (0, 0));
-            ring[next] = new Point(world.Tick, c.State.X, c.State.Y, c.State.Z);
+            ring[next] = new Point(world.Tick, c.State.X, c.State.Y, c.State.Z, c.State.Height);
             h.Next[id] = (next + 1) % Kept;
         }
     }
 
     /// <summary>
     /// The centre (absolute tile pixels) mob <paramref name="mobId"/> had at <paramref name="tick"/> (a fraction between two kept ticks is
-    /// interpolated); false when the tick is the last kept one or later (its point now applies) or nothing was kept of it.
+    /// interpolated), its level and how high over that its feet were (<paramref name="up"/>); false when the tick is the last kept one or later (its point now applies) or
+    /// nothing was kept of it.
     /// </summary>
-    public static bool TryPointAt(World world, long mobId, double tick, out double x, out double y, out int z)
+    public static bool TryPointAt(World world, long mobId, double tick, out double x, out double y, out int z, out double up)
     {
-        x = y = 0;
+        x = y = up = 0;
         z = 0;
         History h = Of(world);
         if (tick >= h.LastTick || !h.Points.TryGetValue(mobId, out Point[] ring))
@@ -102,23 +113,26 @@ public static class ShotRewind
             return false;
         Point a = hasBefore ? before : after, b = hasAfter ? after : before; // older than the oldest kept: the oldest
         double f = b.Tick > a.Tick ? (tick - a.Tick) / (b.Tick - a.Tick) : 0;
-        if (a.Z != b.Z || Math.Abs(b.X - a.X) > JumpTiles * 256 || Math.Abs(b.Y - a.Y) > JumpTiles * 256)
-            f = f < 0.5 ? 0 : 1;
+        int level = MotionMath.LevelHeight(LevelHeight.Of(world).Millimetres), climbed = b.Height - a.Height + (b.Z - a.Z) * level;
+        // (up the stairs or down a hole one is about as high in the world after the change of level as before: the client draws that as one motion)
+        if (a.Z != b.Z && Math.Abs(climbed) > level * 3 / 4 || Math.Abs(b.X - a.X) > JumpTiles * 256 || Math.Abs(b.Y - a.Y) > JumpTiles * 256)
+            (a, f) = (f < 0.5 ? a : b, 0);
         x = (a.X + (b.X - a.X) * f) / 8.0;
         y = (a.Y + (b.Y - a.Y) * f) / 8.0;
-        z = f < 0.5 ? a.Z : b.Z;
+        up = (a.Height + climbed * f) / 8.0;
+        z = a.Z;
         return true;
     }
 
     /// <summary>The tick <paramref name="p"/> tests the others at now (its rewind before the world's tick), or null for a shot that is not rewound.</summary>
     public static double? TickOf(obj_projectile p) => p.dm_aimed && p.dm_rewind > 0 && World.Current is World world ? world.Tick - p.dm_rewind : null;
 
-    /// <summary>The centre <paramref name="p"/> tests <paramref name="target"/> at (absolute tile pixels, z), when the shot is rewound and the mob kept.</summary>
-    public static bool TryPointFor(obj_projectile p, atom_movable target, out double x, out double y, out int z)
+    /// <summary>The centre <paramref name="p"/> tests <paramref name="target"/> at (absolute tile pixels, z, the height of its feet), when the shot is rewound and the mob kept.</summary>
+    public static bool TryPointFor(obj_projectile p, atom_movable target, out double x, out double y, out int z, out double up)
     {
-        x = y = 0;
+        x = y = up = 0;
         z = 0;
-        return TickOf(p) is double tick && TryPointAt(World.Current, target.dm_id, tick, out x, out y, out z);
+        return TickOf(p) is double tick && TryPointAt(World.Current, target.dm_id, tick, out x, out y, out z, out up);
     }
 
 }

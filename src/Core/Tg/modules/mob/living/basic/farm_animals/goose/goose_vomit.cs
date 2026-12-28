@@ -165,7 +165,7 @@ public partial class datum_status_effect_goose_vomit : datum_status_effect
         {
             object move_dir = pick(GLOB.alldirs);
             atom destination_turf = get_step(owner, Dm.num(move_dir)) as atom;
-            await owner.Move(destination_turf, Dm.num(move_dir));
+            await LocomotionSeam.WalkStep(owner as atom_movable, destination_turf, move_dir); // DEVIATION(DV2006)
         }
     }
 

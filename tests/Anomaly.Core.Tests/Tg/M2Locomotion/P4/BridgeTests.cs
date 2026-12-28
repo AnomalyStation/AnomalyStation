@@ -457,7 +457,7 @@ public class BridgeTests
     }
 
     [Fact]
-    public void ADeletedOrUnregisteredMobLeavesTheSeam()
+    public void ADeletedMobLeavesTheSeamAndAnUnregisteredOneStandsStill()
     {
         var room = new CapsuleRoom(seed: 58);
         mob_living_carbon_human b = room.Dummy(6, 5);
@@ -465,9 +465,14 @@ public class BridgeTests
         room.Command(() => qdel(b));
         room.Step();
         Assert.False(LocomotionSeam.TryGetState(room.World, b.dm_id, out _, out _));
-        room.Command(() => LocomotionSeam.Unregister(c));
-        room.Step();
-        Assert.False(room.In(() => LocomotionSeam.IsRegistered(c)));
+        room.Command(() =>
+        {
+            LocomotionSeam.SetFrame(c, new MotionInput(1, 0, 127, 0, MotionInputFlags.None));
+            LocomotionSeam.Unregister(c);
+        });
+        room.Step(20);
+        Assert.True(LocomotionSeam.TryGetState(room.World, c.dm_id, out MotionState left, out _)); // DV2006: a living mob keeps its body
+        Assert.Equal((7, 5), (left.TileX, left.TileY));
         room.AssertNoRuntimes();
     }
 

@@ -161,6 +161,9 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
     /// <summary><see cref="NetField.Pos"/>: the centre's y in 1/256 tile.</summary>
     public int PosY { get; init; }
 
+    /// <summary><see cref="NetField.Pos"/>, version 128: how high the feet are over the floor of the level, 1/256 tile (up stairs, on a table, in a fall). Only an entity with <see cref="HasPos"/> has one.</summary>
+    public short Height { get; init; }
+
     /// <summary><see cref="NetField.Yaw"/>: where a capsule mob looks, the high byte of <c>MotionState.Yaw</c> (256 per turn, a compass bearing): the billboard's frame by viewer angle (D104). 0 for other entities.</summary>
     public byte Yaw { get; init; }
 
@@ -247,6 +250,11 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
 
     /// <summary><see cref="NetField.VisChildren"/>: the clickable vis_contents children, bottom to top, each drawn alone (public appearances); null for none.</summary>
     public ScreenChildren VisChildren { get; init; }
+
+    // ---- protocol version 126 ----
+
+    /// <summary><see cref="NetField.Radius"/>: the half width of its body, 1/256 tile, 0 for one in nobody's way. Only an entity with <see cref="HasPos"/> has one.</summary>
+    public byte Radius { get; init; }
 }
 
 /// <summary>
@@ -276,6 +284,9 @@ public struct EntityChange
 
     /// <summary><see cref="NetField.Pos"/>, y in 1/256 tile.</summary>
     public int PosY;
+
+    /// <summary><see cref="NetField.Pos"/>, the feet over the floor of the level in 1/256 tile.</summary>
+    public short Height;
 
     /// <summary><see cref="NetField.Yaw"/>.</summary>
     public byte Yaw;
@@ -353,6 +364,11 @@ public struct EntityChange
 
     /// <summary><see cref="NetField.VisChildren"/>: the clickable vis_contents children now, null when it has none.</summary>
     public ScreenChildren VisChildren;
+
+    // ---- protocol version 126 ----
+
+    /// <summary><see cref="NetField.Radius"/>: the half width of its body now, 1/256 tile, 0 when it is in nobody's way.</summary>
+    public byte Radius;
 }
 
 /// <summary>

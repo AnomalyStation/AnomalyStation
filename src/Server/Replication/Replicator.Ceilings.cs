@@ -42,7 +42,7 @@ public sealed partial class Replicator
         var ceilings = CeilingSystem.Of(_world);
         _delta.Ceilings.Clear();
         int room = Math.Max(0, Limits.MaxCellChangesPerDelta - _delta.SolidChanged.Count - _delta.TurfAppearanceChanged.Count - _delta.CellFlagsChanged.Count
-            - _delta.BaseLightChanged.Count - _delta.TurfTypeChanged.Count - _delta.CellGasChanged.Count - _delta.TurfLightChanged.Count);
+            - _delta.BaseLightChanged.Count - _delta.TurfTypeChanged.Count - _delta.CellGasChanged.Count - _delta.TurfLightChanged.Count - _delta.CellShapeChanged.Count);
         foreach (var p in _ceilingDirty.OrderBy(p => p.Z).ThenBy(p => p.Y).ThenBy(p => p.X).ToArray())
         {
             _ceilingDirty.Remove(p);

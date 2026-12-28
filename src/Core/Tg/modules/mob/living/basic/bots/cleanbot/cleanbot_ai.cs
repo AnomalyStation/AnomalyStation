@@ -61,7 +61,7 @@ public partial class datum_bt_node_ai_behavior_execute_clean : datum_bt_node_ai_
                 EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] execute_clean: target deleted", living_pawn));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         }
-        if (Dm.num(get_dist(living_pawn, target)) > 1)
+        if (!Reach.IsNear(living_pawn, target)) // DEVIATION(DV2007)
             return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED;
         if (EVLOG_ON(controller))
             EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] cleaning []", living_pawn, target), get_turf(target), "Cleaning");

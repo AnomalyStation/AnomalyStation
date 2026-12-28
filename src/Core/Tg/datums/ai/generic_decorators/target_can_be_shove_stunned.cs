@@ -42,6 +42,9 @@ public partial class datum_bt_node_decorator_target_can_be_shove_stunned : datum
     // tg: code/datums/ai/generic_decorators/target_can_be_shove_stunned.dm:27
     public virtual async DmTask<object> shove_will_knockdown(mob_living living_pawn = null, mob_living living_target = null)
     {
+        // DEVIATION(DV2013): a body is stopped by what it would come up against
+        if (LocomotionSeam.ShoveOf(living_pawn, living_target, out _, out atom into))
+            return Dm.num(into != null && !LocomotionSeam.TakesIn(into));
         float shove_dir = get_dir(living_pawn.loc, living_target.loc);
         turf target_turf = get_turf(living_target);
         turf shove_turf = get_step(target_turf, shove_dir);

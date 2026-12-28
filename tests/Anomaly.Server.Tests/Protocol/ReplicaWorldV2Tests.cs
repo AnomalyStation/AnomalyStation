@@ -207,7 +207,7 @@ public class ReplicaWorldV2Tests
     // ---- capsules ----
 
     private static EntityState Capsule(long id, int x, int y, int posX, int posY, byte posture = 0, int z = 1) =>
-        Msg.State(id, 0, x, y, z) with { HasPos = true, PosX = posX, PosY = posY, Yaw = 10, Posture = posture };
+        Msg.State(id, 0, x, y, z) with { HasPos = true, PosX = posX, PosY = posY, Yaw = 10, Radius = 45, Posture = posture };
 
     [Fact]
     public void ACapsuleKeepsItsContinuousPositionAndANonCapsuleFollowsItsTile()
@@ -267,7 +267,7 @@ public class ReplicaWorldV2Tests
         view.GatherCapsules(3 * 256, 3 * 256, 1, 2 * 256, exclude: 1, found);
         Assert.Equal(new long[] { 2, 4 }, found.Select(c => c.Id).ToArray());
         Assert.Equal(4 * 256 + 40, found[0].X);
-        Assert.Equal(MotionMath.DefaultRadius, found[0].Radius);
+        Assert.Equal(45, MotionMath.Quantize(found[0].Radius));
 
         // The newest received position, not an older sample.
         Delta d = Next(world);

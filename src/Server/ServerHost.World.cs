@@ -270,8 +270,8 @@ public sealed partial class ServerHost
         avatar ??= s.Client?.mob;
         if (!_config.Lobby && avatar is mob_dead_new_player && !_directJoins.Contains(s))
             _directJoins.Add(s);
-        if (avatar is mob_living living && !_locomotion.IsRegistered(avatar))
-            _locomotion.Register(living);
+        if (avatar is mob_living living)
+            _locomotion.Register(living); // (its body may have been there before the player)
         else if (avatar is mob_dead_observer joinedGhost && !_locomotion.IsRegistered(avatar))
             _locomotion.RegisterGhost(joinedGhost); // DV68: back into one's ghost
         else if (avatar is mob_eye_blob joinedOvermind && !_locomotion.IsRegistered(avatar))
@@ -892,12 +892,11 @@ public sealed partial class ServerHost
             return "";
         double east = a.East / 8.0, north = a.North / 8.0, up = a.Up / 1000.0 * 16.0; // 1/256 tile and millimetres to tile pixels
         double ownX = Dm.num(here.x) * ShotGeometry.PixelsPerTile, ownY = Dm.num(here.y) * ShotGeometry.PixelsPerTile;
+        double lift = 0; // the client's eye is over its feet: up the stairs, on a table, in a fall
         if (LocomotionSeam.TryGetState(World, m.dm_id, out Anomaly.Core.Motion.MotionState state, out _) && m.loc is turf)
-            (ownX, ownY) = (state.X / 8.0, state.Y / 8.0);
+            (ownX, ownY, lift) = (state.X / 8.0, state.Y / 8.0, state.Height / 8.0);
         bool lying = m is mob_living living && living.body_position == LYING_DOWN;
         double dx = east - ownX, dy = north - ownY;
-        // DV526: on the stairs' flight the client lifts the eye with the body
-        double lift = ShotGeometry.TryFlight(here, ownX, ownY, out double flight, out _) ? flight : 0;
         // DV1713: a xenomorph taller than a human (the queen's 3 m) sees from higher up: its eye is trusted up to its own height
         double highest = Math.Max(ShotGeometry.MaxStandingEyePixels, (XenoSizes.MetresOf(m) ?? 0f) * ShotGeometry.PixelsPerTile / 2f);
         if (dx * dx + dy * dy > ShotGeometry.MaxEyeOffsetPixels * ShotGeometry.MaxEyeOffsetPixels || up < 0 || up > lift + (lying ? ShotGeometry.MaxLyingEyePixels : highest))
@@ -1481,7 +1480,7 @@ public sealed partial class ServerHost
             _locomotion.RegisterBlobEye(overmind);
         // M10 slice F: tg's create_character and transfer_character move the key from the lobby's new player into the new crew
         // member: it becomes the player's capsule (D105)
-        else if (new_mob is mob_living body && !_locomotion.IsRegistered(body) && World.CurrentOrNull != null)
+        else if (new_mob is mob_living body && World.CurrentOrNull != null)
             _locomotion.Register(body);
     }
 

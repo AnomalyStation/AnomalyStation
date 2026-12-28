@@ -186,7 +186,8 @@ tg draws a closet's sprite facing the viewer and never sets its `dir`, so the wa
 server and replicated as any dir. The server reads the catalog's `"dir"` rules (`ModelDirRules`; `--models-catalog`, by default the repository's
 catalog found upward) and applies them to every atom tg initializes whose icon and state an entry draws (tg's
 `COMSIG_GLOB_ATOM_AFTER_POST_INIT`: the map's things and the ones made later; a GAGS thing by its key): `awayFromWall` makes it face away from the wall
-behind it (north first, then west, east, south; south when free-standing); every entry's things get `set_dir_on_move` FALSE, so that a push, a bump or a
+behind it (north first, then west, east, south; south when free-standing); `acrossPassage` hangs it across the passage it is in, by the rule doors
+stand by (`DoorAxis`): plastic flaps, which tg draws from the south wherever they are; every entry's things get `set_dir_on_move` FALSE, so that a push, a bump or a
 pull does not turn them (`"keepOnPush": false` opts out; never a vehicle); a free-standing entry's things (rules single, dir4, dir8, closet, crate,
 console; `"rotate": false` opts out) get tg's `simple_rotation`, Alt-click and Alt-right-click, the radial's "Rotate left" and "Rotate right" (a thing
 bolted down says "need to unwrench!"), unless the thing answers an Alt-click itself (a signal handler, a chair's own element, or a ported `click_alt`);

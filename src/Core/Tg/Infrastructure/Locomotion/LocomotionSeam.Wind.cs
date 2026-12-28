@@ -1,15 +1,16 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
+using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV357): the space wind and gravity pulls carry a walking capsule continuously. tg steps a mob a tile now and then
-// (experience_pressure_difference's step once an air pass, LINDA_turf_tile.dm:410; the singularity's, the gravitational anomaly's, the
-// vortex's, the supermatter's and the HFR's step_towards), which the client could not foresee: every push was a correction, and the body
-// jumped a tile and stood still. The bridge gives the push to the capsule as a speed instead (MotionParams.Wind and Pull), added to the
-// walker's own wish on the server and in its client's prediction alike, so it glides, is predicted and can be leaned against.
+// DEVIATION(DV357): the space wind and gravity pulls carry a body continuously. tg steps it a tile now and then (experience_pressure_difference's step once an air pass,
+// LINDA_turf_tile.dm:410; the singularity's, the gravitational anomaly's, the vortex's, the supermatter's and the HFR's step_towards): a jump and a pause each time, and no
+// client can foresee it. Here they are a speed that the body takes on and loses evenly (Motion.Flow), a knot of which is set a period before it acts, so that its client
+// predicts it exactly; the body's own wish is added, so it can lean against it. A weightless body with nothing to hold on to gets at least the speed of tg's drift, has no
+// drift beside the flow while it lasts, and drifts on when it ends.
 
 public static partial class LocomotionSeam
 {
@@ -19,11 +20,44 @@ public static partial class LocomotionSeam
     /// </summary>
     public const float MaxWindProb = 400f;
 
-    /// <summary>A gravity pull's pace before its own is measured (ticks a tile): the singularity's step a second.</summary>
-    public const int DefaultPullTicks = 20;
+    /// <summary>A gravity pull's pace before its own is measured (ticks a tile): the singularity's step every 1.5 s.</summary>
+    public const int DefaultPullTicks = 30;
 
     /// <summary>The longest pace a gravity pull is measured at (ticks a tile); its steps further apart than that are separate pulls.</summary>
-    public const int MaxPullTicks = 40;
+    public const int MaxPullTicks = 60;
+
+    // What the wind and a pull do to a body.
+    internal sealed class Force
+    {
+        // The wind's last push: its speed (subunits a tick) and the count of SSair's finished passes when it blew.
+        internal float WindSpeed;
+        internal long WindCycle;
+
+        // The pull: what it goes out from, its tile, its speed (subunits a tick), the tick of its last step and the tick it ends.
+        internal long PullBy;
+        internal int PullX, PullY, PullZ;
+        internal float PullSpeed;
+        internal long PullTick, PullUntil;
+
+        internal bool Acts(World world, Seam seam)
+            => WindSpeed > 0f && WindCycle >= seam.WindCycles - 1 && seam.Winds.Count > 0 || PullSpeed > 0f && world.Tick <= PullUntil;
+
+        internal void Hash(ref StateHasher h)
+        {
+            if (WindSpeed == 0f && PullSpeed == 0f)
+                return; // hashed only when set, as NoClip
+            h.Add(0x5750);
+            h.Add(WindSpeed);
+            h.Add(WindCycle);
+            h.Add(PullBy);
+            h.Add(PullX);
+            h.Add(PullY);
+            h.Add(PullZ);
+            h.Add(PullSpeed);
+            h.Add(PullTick);
+            h.Add(PullUntil);
+        }
+    }
 
     private static long WindKey(int x, int y, int z) => ((long)z << 40) | ((long)y << 20) | (uint)x;
 
@@ -56,42 +90,45 @@ public static partial class LocomotionSeam
 
     /// <summary>
     /// tg's wind pushes <paramref name="moving"/> toward <paramref name="direction"/> with <paramref name="moveProb"/> percent (its
-    /// <c>move_prob</c>) on a tile of <paramref name="difference"/> kPa: true when the bridge carries it (a walking capsule mob), which then
-    /// takes no tg step; the push holds through the next air pass.
+    /// <c>move_prob</c>) on a tile of <paramref name="difference"/> kPa: true when the bridge carries it (a body, <see cref="TryBody"/>), which then
+    /// takes no tg step; the push holds through the next air pass. A thing goes a tile a pass at the most, as tg's step takes it.
     /// </summary>
     public static bool Blow(atom_movable moving, float direction, float difference, float moveProb)
     {
         byte dir = (byte)direction;
-        if (!Cardinal(dir) || !TryWalkingCapsule(moving, out Seam seam, out Capsule c))
+        if (!Cardinal(dir) || !TryBody(moving, out _, out Seam seam, out Force force, out float scale))
             return false;
-        long key = WindKey(c.State.TileX, c.State.TileY, c.State.Z);
+        if (force == null || moving.loc is not turf on)
+            return true;
+        long key = WindKey((int)on.x, (int)on.y, (int)on.z);
         seam.Winds[key] = seam.NextWinds[key] = (dir, difference); // a push outside a pass (a test, an admin) blows its tile at once
         float waitTicks = Math.Max(1f, Dm.num(SSair?.wait) / MotionMath.TickDeciseconds); // a tile a pass at 100
-        float tiles = Math.Clamp(moveProb, 0f, MaxWindProb) / 100f / waitTicks * c.Scaled(seam.SpeedScale);
-        c.WindSpeed = (short)Math.Clamp(MotionMath.Quantize(tiles), 1, short.MaxValue);
-        c.WindCycle = seam.WindCycles;
+        float most = moving is mob_living or obj_vehicle_sealed_mecha || moving is obj_vehicle_ridden { buckled_mobs: not null } ? MaxWindProb : 100f;
+        force.WindSpeed = Math.Clamp(moveProb, 0f, most) / 100f / waitTicks * scale * MotionMath.SubunitsPerTile;
+        force.WindCycle = seam.WindCycles;
         return true;
     }
 
     /// <summary>
-    /// A gravity pull (tg's <c>step_towards(<paramref name="moving"/>, <paramref name="center"/>)</c>) of a walking capsule mob: true when
-    /// the bridge carries it toward the centre's tile at the pace the pull's steps come, and tg's step is not taken.
+    /// A gravity pull (tg's <c>step_towards(<paramref name="moving"/>, <paramref name="center"/>)</c>) of a body or a thing: true when
+    /// it is carried toward the centre's tile (on another level, toward the point over or under it) at the pace the pull's steps come, and tg's step is not taken.
     /// </summary>
     public static bool Pull(atom_movable moving, atom center)
     {
-        if (!TryWalkingCapsule(moving, out Seam seam, out Capsule c) || get_turf(center) is not turf t || (int)t.z != c.State.Z)
+        if (get_turf(center) is not turf t || !TryBody(moving, out World world, out _, out Force force, out float scale))
             return false;
-        long now = World.Current.Tick, since = now - c.PullTick;
-        if (c.PullSpeed == 0 || since != 0) // two pulls in one tick keep the pace
+        if (force == null)
+            return true;
+        long now = world.Tick, since = now - force.PullTick;
+        if (force.PullSpeed == 0f || since != 0) // two pulls in one tick keep the pace
         {
-            long pace = c.PullTick != 0 && since > 0 && since <= MaxPullTicks ? since : DefaultPullTicks;
-            c.PullSpeed = (short)Math.Clamp(MotionMath.Quantize(1f / pace * c.Scaled(seam.SpeedScale)), 1, short.MaxValue);
-            c.PullUntil = now + pace + (pace + 1) / 2;
-            c.PullTick = now;
+            long pace = force.PullBy == center.dm_id && since > 0 && since <= MaxPullTicks ? since : DefaultPullTicks;
+            force.PullSpeed = MotionMath.SubunitsPerTile / (float)pace * scale;
+            force.PullUntil = now + pace + (pace + 1) / 2;
+            force.PullTick = now;
+            force.PullBy = center.dm_id;
         }
-        c.PullX = (int)t.x;
-        c.PullY = (int)t.y;
-        c.PullZ = (int)t.z;
+        (force.PullX, force.PullY, force.PullZ) = ((int)t.x, (int)t.y, (int)moving.z);
         return true;
     }
 
@@ -99,54 +136,104 @@ public static partial class LocomotionSeam
     public static async DmTask<object> PullOrStep(atom_movable moving, atom center)
         => Pull(moving, center) ? Dm.TRUE : await Builtins.step_towards(moving, center);
 
-    // The wind and the pull that carry this capsule now (DV357), added to its parameters.
-    internal static MotionParams Carried(MotionParams parameters, Capsule c)
+    /// <summary>
+    /// DEVIATION(DV416): tg's newtonian_move of a thing with no body of its own: it floats off in one motion (<see cref="FlightSeam.Float"/>), at the speed tg's drift loop steps it at.
+    /// False where that loop has to: a mob, an exosuit, a vehicle that is driven, a room without the seam.
+    /// </summary>
+    public static bool Float(atom_movable thing, float angle, float newtons, float? most = null)
     {
-        parameters = ViewEffects.Unsteady(parameters, c.Mob as mob_living); // DEVIATION(DV1436)
-        if (c.WindSpeed == 0 && c.PullSpeed == 0)
-            return parameters;
-        bool walks = WalksOnGrid(c);
-        Seam seam = Seam.Of(World.Current);
-        BeltField wind = default;
-        if (walks && c.WindSpeed != 0 && c.WindCycle >= seam.WindCycles - 1 && seam.Winds.Count > 0)
-        {
-            int x0 = c.State.TileX, y0 = c.State.TileY, z = c.State.Z;
-            float resistance = c.Mob.pressure_resistance;
-            var field = new BeltField(0, 0, 0, 0, x0, y0, 0);
-            bool any = false;
-            for (int dy = -BeltField.Reach; dy <= BeltField.Reach; dy++)
-            {
-                for (int dx = -BeltField.Reach; dx <= BeltField.Reach; dx++)
-                {
-                    // tg's chance there without the mob's own changes (its moving, a wall beside it) above PROBABILITY_OFFSET: it may push
-                    if (!seam.Winds.TryGetValue(WindKey(x0 + dx, y0 + dy, z), out (byte Dir, float Difference) w)
-                        || (resistance > 0 && w.Difference / resistance * 75 - 25 <= 25 && (dx != 0 || dy != 0)))
-                        continue;
-                    field = field.With(dx, dy, w.Dir);
-                    any = true;
-                }
-            }
-            if (any)
-                wind = field with { Speed = c.WindSpeed };
-        }
-        bool pulled = walks && c.PullSpeed != 0 && World.Current.Tick <= c.PullUntil && c.PullZ == c.State.Z;
-        return parameters with { Wind = wind, PullX = pulled ? c.PullX : 0, PullY = pulled ? c.PullY : 0, PullSpeed = pulled ? c.PullSpeed : (short)0 };
+        if (thing is not obj || World.CurrentOrNull is not { } world || Seam.Of(world) is not { Installed: true } seam || seam.Mechs.ContainsKey(thing.dm_id)
+            || seam.Rides.TryGetValue(thing.dm_id, out RideCapsule ride) && ride.DriverId != 0)
+            return false;
+        if (most != null || thing.dm_flight.IsMoving)
+            newtons = Math.Clamp(newtons / thing.inertia_force_weight, 0, most ?? INERTIA_FORCE_CAP); // tg's newtonian_impulse
+        double radians = angle * Math.PI / 180;
+        return FlightSeam.Float(thing, Math.Sin(radians), Math.Cos(radians), newtons < 0.1f ? 0 : MotionMath.TickDeciseconds / InertiaDelayFromRest(thing, newtons));
     }
 
-    // A registered capsule mob that walks on a grid, which the wind and pulls carry (DV357): not weightless (DV69: tg's steps and drift
-    // move it there), buckled (what it is buckled to is moved) or through the dev noclip.
-    private static bool WalksOnGrid(Capsule c)
-        => c.OnGrid && !c.State.Slide.Active && !IsNoClip(c.Mob) && !Dm.truthy(c.Mob.buckled) && !UsesZeroG(c.Mob)
-           && (c.State.Driver == MotionDriver.Grounded || c.State.Driver == MotionDriver.Prone);
-
-    private static bool TryWalkingCapsule(atom_movable moving, out Seam seam, out Capsule c)
+    // What the wind or a pull takes hold of: a mob's own body, an exosuit's, its driver's for a vehicle that is driven, with what its speeds are scaled by; a thing by itself
+    // (FlightSeam.Slides), at tg's own pace. No force for a mob that sits on something: that is pushed itself. False for what tg goes on to step, and for a body nothing holds
+    // back (the dev noclip).
+    private static bool TryBody(atom_movable moving, out World world, out Seam seam, out Force force, out float scale)
     {
-        seam = null;
-        c = null;
-        World world = World.CurrentOrNull;
-        if (moving is not mob_living mob || world == null)
+        (world, seam, force, scale) = (World.CurrentOrNull, null, null, 1f);
+        if (world == null || moving?.dm_loc_raw is not turf)
             return false;
         seam = Seam.Of(world);
-        return seam.Capsules.TryGetValue(mob.dm_id, out c) && ReferenceEquals(c.Mob, mob) && WalksOnGrid(c);
+        scale = seam.SpeedScale;
+        switch (moving)
+        {
+            case obj_vehicle_sealed_mecha mech:
+                force = seam.Mechs.GetValueOrDefault(mech.dm_id)?.Force;
+                return force != null;
+            case obj_vehicle_ridden vehicle:
+                force = seam.Rides.TryGetValue(vehicle.dm_id, out RideCapsule r) && DriverCapsule(seam, r) is { } driver && driver.Id == r.DriverId ? driver.Force : null;
+                if (force == null)
+                    goto default;
+                return true;
+            case mob_living mob when seam.Capsules.TryGetValue(mob.dm_id, out Capsule c) && ReferenceEquals(c.Mob, mob) && !IsNoClip(mob):
+                if (!Dm.truthy(mob.buckled))
+                    (force, scale) = (c.Force, c.Scaled(scale));
+                c.WakeUntil = Math.Max(c.WakeUntil, world.Tick + WakeTicks);
+                return true;
+            default:
+                (force, scale) = (seam.Installed ? FlightSeam.ForceOn(moving) : null, 1f);
+                return force != null;
+        }
+    }
+
+    // What carries a body in its next step: at a knot of its flow, the knot after the next one is set to what the wind and a pull do to it now.
+    private static async DmTask<Flow> FlowOf(World world, Seam seam, atom_movable body, Force force, MotionState state, bool weightless)
+    {
+        Flow flow = state.Flow;
+        if (flow.Tick != 0 || !flow.Active && !force.Acts(world, seam))
+            return flow;
+        double speed = Math.Sqrt((double)flow.FromX * flow.FromX + (double)flow.FromY * flow.FromY) / Flow.Unit;
+        var angle = (float)((Math.Atan2(flow.FromX, flow.FromY) * 180 / Math.PI + 360) % 360);
+        bool floats = weightless && !Dm.truthy(await body.Process_Spacemove(speed > 0 ? Dm.num(angle2dir(angle)) : 0, Dm.TRUE));
+        double drift = floats ? MotionMath.SubunitsPerTile * MotionMath.TickDeciseconds / InertiaDelayFromRest(body) : 0; // tg's from rest
+        (double x, double y) = SpeedOf(world, seam, body, force, state.X, state.Y, state.Z, drift, steps: false);
+        bool calm = x == 0 && y == 0;
+        if (!floats || calm && !flow.Active)
+            return flow.Toward(x, y);
+        if (!flow.Active && body is mob_living mob)
+        {
+            (short east, short north) = DriftOf(mob);
+            flow = Flow.Steady(east, north);
+        }
+        if (body.drift_handler != null)
+            qdel(body.drift_handler);
+        if (!calm || speed == 0)
+            return flow.Toward(x, y);
+        // Nothing stops it: as soon as it is as fast as a drift, tg's takes it on, by the force that gives it that speed (get_loop_delay the other way round).
+        if (speed < drift - 1)
+            return flow.Toward(drift / speed * flow.FromX / Flow.Unit, drift / speed * flow.FromY / Flow.Unit);
+        var newtons = (float)((speed / drift - (1 - INERTIA_SPEED_COEF)) / INERTIA_SPEED_COEF);
+        return Dm.truthy(await body.newtonian_move(angle, drift_force: newtons)) ? default : flow.Toward(0, 0);
+    }
+
+    // The speed (subunits a tick) the wind of its tile and a pull give a body or a thing at (atX, atY), subunits, each at least `least`. A pull goes straight to the centre,
+    // or by tg's own `steps`, from tile to tile and across their corners, for what fills its tile.
+    internal static (double X, double Y) SpeedOf(World world, Seam seam, atom_movable body, Force force, int atX, int atY, int z, double least, bool steps)
+    {
+        double x = 0, y = 0;
+        if (force.WindSpeed > 0f && force.WindCycle >= seam.WindCycles - 1 && seam.Winds.TryGetValue(WindKey(MotionMath.TileOf(atX), MotionMath.TileOf(atY), z), out (byte Dir, float Difference) wind)
+            && !(body.pressure_resistance > 0 && wind.Difference / body.pressure_resistance * 75 - 25 <= 25)) // tg's chance to push it there (PROBABILITY_OFFSET)
+        {
+            double speed = Math.Max(force.WindSpeed, least);
+            (x, y) = wind.Dir switch { MotionDir.North => (0.0, speed), MotionDir.South => (0.0, -speed), MotionDir.East => (speed, 0.0), _ => (-speed, 0.0) };
+        }
+        if (force.PullSpeed > 0f && world.Tick <= force.PullUntil && force.PullZ == z)
+        {
+            if (steps)
+                return (x + Math.Sign(force.PullX - body.x) * Math.Max(force.PullSpeed, least), y + Math.Sign(force.PullY - body.y) * Math.Max(force.PullSpeed, least));
+            double east = force.PullX * MotionMath.SubunitsPerTile - atX, north = force.PullY * MotionMath.SubunitsPerTile - atY, way = Math.Sqrt(east * east + north * north);
+            if (way > 0)
+            {
+                double speed = Math.Min(Math.Max(force.PullSpeed, least), way / (2 * Flow.Period)); // (what is set now acts up to two periods later: it comes to rest in the middle)
+                (x, y) = (x + east / way * speed, y + north / way * speed);
+            }
+        }
+        return (x, y);
     }
 }

@@ -294,6 +294,10 @@ internal sealed class ChunkBatch
         return _meshBoxes[mesh] = box;
     }
 
+    // Around a shaped piece on its tile: its own height, and a door that rolls up into the level above.
+    private static Aabb PieceBox(Transform3D at)
+        => new(at.Origin - new Vector3(TileSpace.TileSize, 0.5f, TileSpace.TileSize), new Vector3(2f * TileSpace.TileSize, 2f * WorldScale.WallHeight + 0.5f, 2f * TileSpace.TileSize));
+
     private Aabb BoxOf(Mesh mesh, List<PropInstance> list)
     {
         Aabb part = MeshBox(mesh), box = list[0].Transform * part;
@@ -376,6 +380,10 @@ internal sealed class ChunkBatch
         node.Visible = true;
         bool model = mesh != _quadMesh && mesh != _pieceMesh;
         Aabb box = model && material == null && !_reached ? BoxOf(mesh, list) : Bounds;
+        if (mesh == _pieceMesh)
+            foreach (PropInstance p in list)
+                if (!box.HasPoint(p.Transform.Origin))
+                    box = box.Merge(PieceBox(p.Transform)); // one carried out of the chunk
         if (node.CustomAabb != box)
             node.CustomAabb = box;
         if (SmallPartRange > 0f && model)
@@ -478,10 +486,11 @@ internal sealed class ChunkBatch
         MultiMeshInstance3D node = NodeOf(instance);
         WriteTransform(node, instance, transform);
         // a part moved out of its batch's box (a door swung, a carried thing rode on) takes the box with it
-        if (!Dirty && !_reached && node != null && _multis.TryGetValue(node, out MultiMesh multi) && _boxes.TryGetValue(multi, out Aabb box) && box != Bounds)
+        bool piece = instance.Mesh < 0;
+        if (!Dirty && !_reached && node != null && _multis.TryGetValue(node, out MultiMesh multi) && _boxes.TryGetValue(multi, out Aabb box) && (piece || box != Bounds))
         {
-            Aabb now = transform * MeshBox(_modelMesh(instance.Mesh));
-            if (!box.Encloses(now))
+            Aabb now = piece ? PieceBox(transform) : transform * MeshBox(_modelMesh(instance.Mesh));
+            if (piece ? !box.HasPoint(transform.Origin) : !box.Encloses(now))
             {
                 _boxes[multi] = box = box.Merge(now.Grow(BoxGrowth));
                 node.CustomAabb = box;

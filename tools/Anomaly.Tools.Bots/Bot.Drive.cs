@@ -371,7 +371,7 @@ internal sealed class SelfExcludingView : ICollisionView
 
     public bool IsSolid(int x, int y, int z) => _inner.IsSolid(x, y, z);
 
-    public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
+    public WalkTile ShapeAt(int x, int y, int z) => _inner.ShapeAt(x, y, z);
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
 

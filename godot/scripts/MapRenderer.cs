@@ -1360,17 +1360,23 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (!_records.TryGetValue(entity.Id, out StaticRecord record))
             return false;
         RemoveRecord(record);
-        if (JoinsNeighbours(entity.TypePath))
-            _leftCells.Add(record.Cell); // M5 slice 5: a destroyed window or grille leaves its neighbours' arms toward it
+        LeaveCell(record, record.Cell);
+        return true;
+    }
+
+    // What a thing that is gone from the cell it was planned in leaves there: the arms of the windows and grilles beside it toward it, what stood on a table.
+    private void LeaveCell(StaticRecord record, (int X, int Y, int Z) cell)
+    {
+        if (JoinsNeighbours(record.Entity.TypePath))
+            _leftCells.Add(cell); // M5 slice 5: a destroyed window or grille leaves its neighbours' arms toward it
         if (record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.DirectionalWindow)
             _leftBorders.Add(record.Placed);
         if (record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.Table)
         {
-            if (!_byCell.TryGetValue(record.Cell, out List<StaticRecord> left) || !left.Any(o => o.Placed.Kind == PlacedKind.Piece && o.Placed.Shape == RenderKind.Table))
-                _plan.Index.Tables.Remove(record.Cell);
-            ReplaceOnTable(record.Cell, entity.Id);
+            if (!_byCell.TryGetValue(cell, out List<StaticRecord> left) || !left.Any(o => o.Placed.Kind == PlacedKind.Piece && o.Placed.Shape == RenderKind.Table))
+                _plan.Index.Tables.Remove(cell);
+            ReplaceOnTable(cell, record.Entity.Id);
         }
-        return true;
     }
 
     // A table that comes after the things on its tile (a chunk's things arrive in any order: the owner's report, 2026-10-20, a microwave under its table),
@@ -3084,13 +3090,18 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     Carry(record, s);
                 continue;
             }
-            // DV416: a thing set in free motion (a throw, a blast, the air's push): a model is carried in its batch along it, a picture handed to the entity layer
-            if (!s.Flight.IsNone && record.Placed.Kind != PlacedKind.Piece)
+            // DV416: a thing set in free motion (a throw, a blast, the wind, a gravity pull): a model or a shaped piece (a girder, a window) is carried in its batch
+            // along it, a piece until it is planned anew where it comes to rest (StepCarried); a picture is handed to the entity layer
+            bool piece = record.Placed.Kind == PlacedKind.Piece;
+            if (!s.Flight.IsNone || piece && _carried.Contains(record) && !_rideCarried.Contains(record))
             {
-                if (record.Model != null)
+                if (record.Model != null || piece)
                 {
-                    if (!_carried.Contains(record) || StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
+                    (int X, int Y, int Z) left = record.Cell;
+                    if (!_carried.Contains(record) || StaticPropRule.HasMoved(left, s.X, s.Y, s.Z))
                         Carry(record, s);
+                    if (piece && left != record.Cell && left == (record.Placed.X, record.Placed.Y, record.Placed.Z))
+                        LeaveCell(record, left);
                 }
                 else if (!_awaitingIcons.Contains(record)) // (one whose model's textures still decode waits for them)
                     (moved ??= new List<StaticRecord>()).Add(record);
@@ -3466,6 +3477,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 z = glide.Z;
             }
             Placed p = record.Placed;
+            if (p.Kind == PlacedKind.Item && !double.IsNaN(renderTick) && !record.Entity.FlightAt(renderTick).IsNone)
+                (x, y) = (x - p.OffsetX / TileSpace.TileSize, y - p.OffsetY / TileSpace.TileSize); // its own point on its tile is in its free motion, and in its place in the batch
             Vector3 before = record.CarryOffset;
             record.CarryOffset = new Vector3(TileSpace.WorldX(x) - TileSpace.WorldX(p.X), TileSpace.WorldY(z) - TileSpace.WorldY(p.Z) + rise, TileSpace.WorldZ(y) - TileSpace.WorldZ(p.Y));
             MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet: nodes of their own, placed where the model was
@@ -3604,6 +3617,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     /// <summary>The third-person camera stops short of the cell: a wall, a full-tile window, a closed opaque door; outside the map too.</summary>
     public bool StopsCamera(int x, int y, int z) => IsClosedAt(x, y, z) || _plan != null && _plan.Index.Windows.Contains((x, y, z)) || _replica == null || _replica.IsOpaque(x, y, z) && _replica.IsSolid(x, y, z); // opaque but passable (vines, curtains) does not stop it
+
+    /// <summary>True when what fills the cell is at the point: a wall fills all of it, a door or a window leaves a niche in which the own mob may stand.</summary>
+    public bool IsFilledAt(int x, int y, int z, Vector3 p)
+        => IsClosedAt(x, y, z) || _replica == null || _replica.ShapeAt(x, y, z).IsOver(p.X / TileSpace.TileSize + 0.5f - x, -p.Z / TileSpace.TileSize + 0.5f - y);
 
     /// <summary>D325: true when a level stands on level <paramref name="z"/>.</summary>
     public bool LevelAbove(int z) => _replica != null && z >= 1 && z < _levels && _replica.IsLinkedBelow(z + 1);

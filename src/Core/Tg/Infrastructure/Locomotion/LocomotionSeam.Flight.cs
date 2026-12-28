@@ -14,10 +14,10 @@ public static partial class LocomotionSeam
     internal static bool HasCapsule(World world, mob_living mob) => mob != null && Seam.Of(world).Capsules.ContainsKey(mob.dm_id);
 
     /// <summary>
-    /// DV416: the flight seam put <paramref name="mob"/> at (<paramref name="x"/>, <paramref name="y"/>) tiles on its level (on its loc's tile):
-    /// its capsule stands there, with no slide or speed of its own. False when it has no capsule.
+    /// DV416: the flight seam put <paramref name="mob"/> at (<paramref name="x"/>, <paramref name="y"/>) tiles on its level (on its loc's tile),
+    /// <paramref name="lift"/> tile pixels over its floor: its capsule stands there, with no slide or speed of its own. False when it has no capsule.
     /// </summary>
-    internal static bool PlaceInFlight(World world, mob_living mob, double x, double y)
+    internal static bool PlaceInFlight(World world, mob_living mob, double x, double y, double lift)
     {
         if (mob == null || !Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) || mob.loc is not turf here)
             return false;
@@ -31,8 +31,12 @@ public static partial class LocomotionSeam
         c.State.Z = (int)Dm.num(here.z);
         c.State.Slide = default;
         c.State.Lurch = default;
+        c.State.Flow = default;
+        c.Lean = default;
         c.State.VelX = 0;
         c.State.VelY = 0;
+        (c.State.Height, c.State.VelH) = (Math.Max(0, (int)Math.Round(lift * MotionMath.SubunitsPerTile / FlightArc.PixelsPerTile)), 0);
+        c.Fall.Clear();
         return true;
     }
 }

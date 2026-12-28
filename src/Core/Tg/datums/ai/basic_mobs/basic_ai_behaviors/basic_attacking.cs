@@ -166,7 +166,7 @@ public partial class datum_bt_node_ai_behavior_basic_ranged_attack : datum_bt_no
         if (!Dm.truthy(length(possible_turfs)))
             return;
         turf picked_turf = get_closest_atom(typeof(turf), possible_turfs, target) as turf;
-        await step(living_pawn, get_dir(living_pawn, picked_turf));
+        await LocomotionSeam.WalkStep(living_pawn, picked_turf, get_dir(living_pawn, picked_turf)); // DEVIATION(DV2006)
     }
 
     // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/basic_attacking.dm:131

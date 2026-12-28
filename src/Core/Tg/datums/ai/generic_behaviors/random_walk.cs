@@ -35,7 +35,7 @@ public partial class datum_bt_node_ai_behavior_idle_random_walk : datum_bt_node_
         if (!Dm.truthy(destination_turf?.can_cross_safely(living_pawn)))
             return FALSE;
 
-        await living_pawn.Move(destination_turf, move_dir);
+        await LocomotionSeam.WalkStep(living_pawn, destination_turf, move_dir); // DEVIATION(DV2006)
         return TRUE;
     }
 
@@ -67,7 +67,7 @@ public partial class datum_bt_node_ai_behavior_idle_random_walk : datum_bt_node_
             return FALSE;
 
         turf picked_turf = pick(possible_turfs) as turf;
-        await living_pawn.Move(picked_turf, get_dir(living_pawn, picked_turf));
+        await LocomotionSeam.WalkStep(living_pawn, picked_turf, get_dir(living_pawn, picked_turf)); // DEVIATION(DV2006)
         return TRUE;
     }
 

@@ -353,17 +353,34 @@ public class MultiZGameplayTests
             Dm.@new<obj_structure_stairs_north>(locate(3, 3, 1));
             Waiting.NoSleep(own.forceMove(locate(3, 2, 1)));
         }
+        RealHeadlessWorld.Player bob = w.Join("Watcher");
+        using (w.World.Enter())
+            Waiting.NoSleep(w.MobOf(bob).forceMove(locate(4, 2, 1)));
         w.Run(40);
         long Misses() => p.Counters.Corrections + p.Counters.Snaps + p.Counters.Mismatches;
+        // the flight is as steep as it is long, so nobody sees the body go up or down by more in a tick than it runs
+        const double steepest = 0.8;
+        HeightGameplayTests.Watch[] eyes = [new(p, own.dm_id, "the climber"), new(bob, own.dm_id, "the watcher")];
+        double[] high = [.. eyes.Select(e => e.Look())];
+        void Look(int way)
+        {
+            for (int i = 0; i < eyes.Length; i++)
+            {
+                double now = eyes[i].Look();
+                Assert.True((now - high[i]) * way > -1e-3 && eyes[i].Most < steepest, "from " + high[i] + " m to " + now);
+                high[i] = now;
+            }
+        }
 
         long before = Misses();
         p.Yaw = 0; // north
         p.Keys = MoveKeys.Forward;
         for (int i = 0; i < 80 && w.ServerState(p).Z != 2; i++)
-            w.Run(1);
-        w.Run(2);
+            w.Run(1, _ => Look(1));
+        w.Run(2, _ => Look(1));
         p.Keys = MoveKeys.None;
-        w.Run(20);
+        w.Run(20, _ => Look(1));
+        Assert.All(high, h => Assert.Equal(2 * TileSpace.LevelHeight, h, 3));
         MotionState server = w.ServerState(p);
         Assert.Equal(2, server.Z);
         Assert.Equal(4, server.TileY);
@@ -376,9 +393,10 @@ public class MultiZGameplayTests
         p.Yaw = Math.PI;
         p.Keys = MoveKeys.Forward;
         for (int i = 0; i < 80 && w.ServerState(p).TileY != 2; i++)
-            w.Run(1);
+            w.Run(1, _ => Look(-1));
         p.Keys = MoveKeys.None;
-        w.Run(20);
+        w.Run(20, _ => Look(-1));
+        Assert.All(high, h => Assert.Equal(TileSpace.LevelHeight, h, 3));
         server = w.ServerState(p);
         Assert.Equal((1, 2), (server.Z, server.TileY));
         Assert.Equal((server.X, server.Y, server.Z), (p.Session.Prediction.Predicted.X, p.Session.Prediction.Predicted.Y, p.Session.Prediction.Predicted.Z));

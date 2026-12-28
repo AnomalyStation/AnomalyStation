@@ -456,7 +456,7 @@ public partial class obj_machinery : obj
                 if (!Dm.truthy(can_be_occupant(atom as atom_movable)))
                     continue;
                 atom_movable current_atom = atom as atom_movable;
-                if (Dm.truthy(current_atom.has_buckled_mobs()))
+                if (Dm.truthy(current_atom.has_buckled_mobs()) || LocomotionSeam.StandsAside(current_atom)) // DEVIATION(DV2009)
                     continue;
                 if (isliving(current_atom))
                 {

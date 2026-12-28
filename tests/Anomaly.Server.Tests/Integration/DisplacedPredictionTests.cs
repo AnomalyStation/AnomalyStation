@@ -163,7 +163,7 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
         p.Keys = MoveKeys.None;
         kpa = 140f;
         var xs = new List<int>();
-        Run(w, p, Second, t => { Blow(t); xs.Add(p.Session.Prediction.Predicted.X); });
+        Run(w, p, 2 * Second, t => { Blow(t); xs.Add(p.Session.Prediction.Predicted.X); });
         int blown = w.ServerState(p).X;
         Run(w, p, Second);
         PredictionCounters after = p.Counters;
@@ -183,7 +183,7 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
     }
 
     // DV357: a gravity pull (the singularity's, an anomaly's step_towards once a second) draws a standing player toward its tile at its
-    // pace, gliding and predicted; it stops on the pull's tile.
+    // pace, gliding and predicted; it comes to rest in the middle of the pull's tile, slower and slower.
     [MetaServerFact]
     public void A_gravity_pull_draws_the_player_smoothly_and_predicted()
     {
@@ -195,9 +195,10 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
         w.Run(2 * Second);
         var center = In(w, () => (turf)locate(x0 - 4, y0, z));
 
+        const int Near = 26; // subunits, 0.2 m
         PredictionCounters before = p.Counters;
         var xs = new List<int>();
-        Run(w, p, 5 * Second, t =>
+        Run(w, p, 8 * Second, t =>
         {
             if (t % Second == 0)
                 In(w, () => Waiting.NoSleep(LocomotionSeam.PullOrStep(me, center)));
@@ -207,12 +208,12 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
         int stills = 0, first = xs.FindIndex(x => x != xs[0]);
         for (int i = Math.Max(1, first); i < xs.Count; i++)
         {
-            if (xs[i] == xs[i - 1] && xs[i] != xs[^1])
+            if (xs[i] == xs[i - 1] && Math.Abs(xs[i] - xs[^1]) > Near)
                 stills++;
         }
         int at = w.ServerState(p).X;
         output.WriteLine($"x {x0} -> {at / 256f:0.00}; still ticks {stills}; corrections {after.Corrections - before.Corrections}, snaps {after.Snaps - before.Snaps}");
-        Assert.Equal((x0 - 4) * 256, at);
+        Assert.InRange(at, (x0 - 4) * 256, (x0 - 4) * 256 + Near);
         Assert.InRange(stills, 0, 2);
         Assert.InRange(after.Corrections - before.Corrections, 0, 2);
         Assert.Equal(before.Snaps, after.Snaps);

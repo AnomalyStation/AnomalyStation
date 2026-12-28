@@ -3,9 +3,10 @@ namespace Anomaly.Protocol;
 // Version 42 (MessagesV42.cs, docs/ai/specs/protocol.md section 51):
 //
 //   Motion (server to client, Input): [u8 id = 22] [varuint tick] [varuint count]
-//                                     { [varuint id step] [u16 pos x] [u16 pos y] [u8 yaw] }*
+//                                     { [varuint id step * 2 + height bit] [u16 pos x] [u16 pos y] [u8 yaw] [varuint height, with the bit] }*
 //
-// The id step is the id minus the previous entry's (the first entry's is the id itself), so ids are positive and strictly increasing.
+// The id step is the id minus the previous entry's (the first entry's is the id itself), so ids are positive and strictly increasing. Version 128: the height bit
+// says that the body's feet are not on the floor of its level; nearly all are.
 // Every rule of the earlier codecs holds: TryDecode never throws, and a message that decodes encodes back to the same bytes.
 
 public static partial class Codec
@@ -24,9 +25,11 @@ public static partial class Codec
         {
             if (e.Id <= previous)
                 throw Bad("motion entries that are not in increasing id order");
-            w.WriteVarUInt((ulong)(e.Id - previous));
+            w.WriteVarUInt((ulong)(e.Id - previous) << 1 | (e.Height != 0 ? 1UL : 0));
             WritePos(ref w, e.PosX, e.PosY);
             w.WriteByte(e.Yaw);
+            if (e.Height != 0)
+                WriteHeight(ref w, e.Height);
             previous = e.Id;
         }
         return Finish(ref w, Limits.MaxMotionBytes);
@@ -57,12 +60,16 @@ public static partial class Codec
             long id = 0;
             for (int i = 0; i < count; i++)
             {
-                ulong step = r.ReadVarUInt();
+                ulong first = r.ReadVarUInt(), step = first >> 1;
                 if (step == 0 || step > (ulong)(long.MaxValue - id))
                     throw Bad("a motion entry whose id does not increase");
                 id += (long)step;
                 ReadPos(ref r, out int x, out int y);
-                decoded.Entries.Add(new MotionEntry(id, x, y, r.ReadByte()));
+                byte yaw = r.ReadByte();
+                short height = (first & 1) != 0 ? ReadHeight(ref r) : (short)0;
+                if (height == 0 && (first & 1) != 0)
+                    throw Bad("a motion entry flags a height of 0");
+                decoded.Entries.Add(new MotionEntry(id, x, y, yaw, height));
             }
             r.ExpectEnd();
             value = decoded;

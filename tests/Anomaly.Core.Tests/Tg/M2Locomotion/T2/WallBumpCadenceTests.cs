@@ -11,8 +11,8 @@ using static Anomaly.Core.Tests.Tg.Wave4.Integration.Toy;
 namespace Anomaly.Core.Tests.Tg.M2Locomotion.T2;
 
 /// <summary>
-/// Pressing into a blocked face (D105, scope 2a "Attempt"): the capsule stops at the face and calls tg's Move into the
-/// blocked tile at once and again at tg's move delay, so Enter fails and Bump runs. The expected cadence is a literal model
+/// Pressing into a box (D105, scope 2a "Attempt"): the capsule stops at it and tries tg's Move into it at once and again at tg's
+/// move delay: it tries to leave its tile and bumps into the thing the box is of. The expected cadence is a literal model
 /// of tg's client/Move (mob_movement.dm:47-52 and :94-127): an attempt happens on every tick whose world.time is not below
 /// move_delay, and a Move that bumps still advances move_delay by cached_multiplicative_slowdown from the recent
 /// move_delay (the fractional accumulation of :111-119), the way a held key bumps a wall in tg. The wall is the toy room's
@@ -104,13 +104,14 @@ public class WallBumpCadenceTests
         // (3925 clamps to 3923), and the second of them is the first press
         r.Go(m, 127, 0, East, 4);
         Assert.Equal(15 * T2Room.C + 128 - 45, r.State(m).X);
-        // a failed Move (move-chain 3g, "Enter fail"): ATTEMPTED_MOVE, Exit, CanPass, then the bump; nothing after Enter
+        // a failed Move (move-chain 3g, "Enter fail"): ATTEMPTED_MOVE, Exit, then the bump; nothing after Enter. Whether the thing
+        // lets the mover pass (CanPass) is asked first: only then is it a Move
         string[] chain = r.Trace.ToArray();
         Assert.Equal(new[]
         {
+            "tried_pass_turf (16,8) mover 8",
             "attempted mover (16,8) 4",
             "exit (15,8) mover 4",
-            "tried_pass_turf (16,8) mover 8",
             "bump mover (16,8)",     // COMSIG_MOVABLE_BUMP(src; bumped) with the wall turf
             "bumped (16,8) mover",   // bumped.Bumped(src) -> COMSIG_ATOM_BUMPED
         }, chain.Take(5));

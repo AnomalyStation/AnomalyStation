@@ -76,6 +76,7 @@ public sealed class FovMask
     /// </summary>
     public void Update(Func<int, int, int, bool> isOpaque, float eyeX, float eyeY, int z)
     {
+        (eyeX, eyeY) = Outside(isOpaque, eyeX, eyeY, z);
         int cx = Cell(eyeX), cy = Cell(eyeY);
         int ox = cx - Radius, oy = cy - Radius;
         bool moved = ox != OriginX || oy != OriginY || z != Z;
@@ -119,6 +120,19 @@ public sealed class FovMask
             }
         }
         TextureDirty = true;
+    }
+
+    // A body in the niche before a shut door is over the door's cell: it looks from the cell before it, not through the door.
+    private static (float X, float Y) Outside(Func<int, int, int, bool> isOpaque, float x, float y, int z)
+    {
+        int cx = Cell(x), cy = Cell(y);
+        if (!isOpaque(cx, cy, z))
+            return (x, y);
+        (float Way, float X, float Y) nearest = (float.MaxValue, x, y);
+        foreach ((int dx, int dy) in new[] { (0, 1), (0, -1), (1, 0), (-1, 0) })
+            if (0.5f - dx * (x - cx) - dy * (y - cy) is var way && way < nearest.Way && !isOpaque(cx + dx, cy + dy, z))
+                nearest = (way, dx == 0 ? x : cx + dx * 0.51f, dy == 0 ? y : cy + dy * 0.51f);
+        return (nearest.X, nearest.Y);
     }
 
     /// <summary>Whether the cell (<paramref name="x"/>, <paramref name="y"/>) on <paramref name="z"/> has anything in sight (false outside the window or on another level).</summary>

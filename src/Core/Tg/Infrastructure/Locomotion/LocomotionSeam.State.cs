@@ -33,10 +33,70 @@ public static partial class LocomotionSeam
         internal SortedDictionary<long, (byte Dir, float Difference)> Winds = new(), NextWinds = new();
         internal long WindCycles;
         internal readonly ServerView View;
+        private readonly CreatureView _sees;
+
+        // DV2006: whether the mobs made before the phase was added have their bodies; the bodies around the one that is steered
+        internal bool Embodied;
+        internal readonly List<CapsuleObstacle> Around = new();
+
+        // The bodies by squares of 4 tiles while the locomotion phase runs (a body that a step moves farther than a tile is missed until the next tick).
+        private const int Square = 4 * MotionMath.SubunitsPerTile;
+        private readonly Dictionary<(int, int, int), List<Capsule>> _squares = new();
+        private readonly List<Capsule> _found = new();
+        private bool _sorted;
 
         private Seam(World world)
         {
             View = new ServerView(world, this);
+            _sees = new CreatureView(world, View);
+        }
+
+        // The collision view of a creature (one object: used at once).
+        internal CreatureView Sees(Capsule c)
+        {
+            _sees.Mob = c.Mob;
+            return _sees;
+        }
+
+        internal void SortIntoSquares()
+        {
+            foreach (List<Capsule> square in _squares.Values)
+                square.Clear();
+            foreach (Capsule c in Capsules.Values)
+                Sort(c);
+            _sorted = true;
+        }
+
+        internal void ForgetSquares() => _sorted = false;
+
+        internal void Add(Capsule c)
+        {
+            Capsules.Add(c.Id, c);
+            if (_sorted)
+                Sort(c);
+        }
+
+        private void Sort(Capsule c)
+        {
+            (int, int, int) at = (c.State.X / Square, c.State.Y / Square, c.State.Z);
+            if (!_squares.TryGetValue(at, out List<Capsule> square))
+                _squares.Add(at, square = new List<Capsule>());
+            square.Add(c);
+        }
+
+        // The bodies that may be within the range of a point on both axes, in dm_id order.
+        internal IEnumerable<Capsule> Near(int x, int y, int z, int range)
+        {
+            if (!_sorted)
+                return Capsules.Values;
+            _found.Clear();
+            int r = range + MotionMath.SubunitsPerTile;
+            for (int sx = (x - r) / Square; sx <= (x + r) / Square; sx++)
+                for (int sy = (y - r) / Square; sy <= (y + r) / Square; sy++)
+                    if (_squares.TryGetValue((sx, sy, z), out List<Capsule> square))
+                        _found.AddRange(square);
+            _found.Sort(static (a, b) => a.Id.CompareTo(b.Id));
+            return _found;
         }
 
         internal static Seam Of(World world) => world.GetExtension(static w => new Seam(w));
@@ -154,6 +214,14 @@ public static partial class LocomotionSeam
         // DV535: a press of this step pushed what it pressed (PushAM): the step is taken again through the freed tile
         internal bool Pushed;
 
+        internal readonly FallMark Fall = new();
+        internal bool Stood; // whether its feet were ever put onto what it stands on
+        internal FootPlace? Feet; // where they were when what is under them was last looked at; null: what is there now does not count as stepped on
+
+        // DV2008: the tile its mob stands on while it leans over another; the side on which it presses what it bumps into (0: it bumps into nothing).
+        internal Footing Lean;
+        internal byte PressSide;
+
         // DV69: weightless, the gate's answer holds until this tick (tg's client/Move cadence: its push-off pushes once a step).
         internal long GateAgainTick;
         internal bool GateAnswer;
@@ -168,14 +236,24 @@ public static partial class LocomotionSeam
         internal byte TurnWish;
         internal byte TurnDir;
 
-        // DV357: the wind's push (Blow): its speed (subunits a tick) and the count of SSair's finished passes when it blew.
-        internal short WindSpeed;
-        internal long WindCycle;
+        internal readonly Force Force = new();
 
-        // DV357: a gravity pull (Pull): its tile, its speed (subunits a tick), the tick of its last step and the tick it ends.
-        internal int PullX, PullY, PullZ;
-        internal short PullSpeed;
-        internal long PullTick, PullUntil;
+        // DV2006: how wide the body is (tiles; 0 not measured yet), and the picture and the size it was measured at.
+        internal float Radius;
+        internal object SizedIcon;
+        internal float SizedAt;
+
+        // DV2006, a creature's: its walk, the way it turns to, the dir tg last gave it, and until when it is stepped though nothing moves it.
+        internal Walk Walk;
+        internal ushort Look;
+        internal byte DirSeen;
+        internal long WakeUntil;
+
+        // DV2006: its Bump of a body it touches runs; the way it steps aside for a friend and until when; since when one wants to pass, when last,
+        // and until when it lets everybody through.
+        internal bool Touching;
+        internal double AsideEast, AsideNorth;
+        internal long AsideUntil, MetSince, MetAt, YieldUntil;
 
         internal static Capsule Create(mob_living mob, float speedScale)
         {
@@ -189,8 +267,21 @@ public static partial class LocomotionSeam
             SyncPosture(c);
             c.Frame = MotionInput.Idle(0, yaw);
             c.Slowdown = Dm.num(mob.cached_multiplicative_slowdown);
-            c.NextParams = NextParamsOf(c, speedScale);
+            (c.Look, c.DirSeen) = (yaw, dir);
+            if (mob.client != null) // (only a player's client asks for them)
+                c.NextParams = NextParamsOf(c, speedScale);
             return c;
+        }
+
+        /// <summary>Puts the body where its mob is, for a player who comes into it.</summary>
+        internal void Enter(float speedScale)
+        {
+            if (Mob.loc is turf here && Tile != ((int)here.x, (int)here.y, (int)here.z))
+                (State, Lean, Stood) = (MotionState.AtTile((int)here.x, (int)here.y, (int)here.z, State.Yaw), default, false);
+            SyncPosture(this);
+            Walk = null;
+            (AsideUntil, YieldUntil) = (0, 0);
+            NextParams = NextParamsOf(this, speedScale);
         }
 
         internal void Hash(ref StateHasher h)
@@ -206,12 +297,24 @@ public static partial class LocomotionSeam
             h.Add(State.Slide.TargetY);
             h.Add((int)State.Slide.TicksLeft);
             h.Add((int)State.PressTimer);
+            if (Lean.Leans)
+            {
+                h.Add(Lean.X); // hashed only when set, as the lurch
+                h.Add(Lean.Y);
+            }
+            if (State.Height != 0 || State.VelH != 0 || Fall.Levels != 0f)
+            {
+                h.Add(0x4845); // hashed only when set, as the lurch
+                h.Add(State.Height);
+                h.Add(State.VelH);
+                h.Add(Fall.Levels);
+            }
             if (State.Lurch.Active)
             {
                 h.Add((int)State.Lurch.DirX); // DV1710: hashed only while one runs, so a world without one hashes as before
                 h.Add((int)State.Lurch.DirY);
                 h.Add((int)State.Lurch.Reach);
-                h.Add((int)State.Lurch.TicksLeft);
+                h.Add(State.Lurch.TicksLeft + (State.Lurch.Shoves ? 128 : 0));
             }
             if (State.VelX != 0 || State.VelY != 0)
             {
@@ -233,8 +336,10 @@ public static partial class LocomotionSeam
                 h.Add(OwnSpeed); // hashed only when set, as NoClip
             if (NextParams.NoClip)
                 h.Add(0x4E43); // hashed only when set, so the hashes of the worlds without a noclip capsule stay as they were
-            if (NextParams.OnClimbable)
-                h.Add(0x434C); // D239: hashed only when set, as NoClip
+            if (NextParams.Floats)
+                h.Add(0x464C); // hashed only when set, as NoClip
+            if (NextParams.Passes != 0)
+                h.Add((int)NextParams.Passes);
             if (NextParams.DriftX != 0 || NextParams.DriftY != 0)
             {
                 h.Add((int)NextParams.DriftX);
@@ -251,20 +356,6 @@ public static partial class LocomotionSeam
                 h.Add(NextParams.Belt.X);
                 h.Add(NextParams.Belt.Y);
                 h.Add((int)NextParams.Belt.Speed);
-            }
-            if (NextParams.Wind.Active || NextParams.PullSpeed != 0)
-            {
-                h.Add(0x574E); // DV357: hashed only when set, as NoClip
-                h.Add(NextParams.Wind.W0);
-                h.Add(NextParams.Wind.W1);
-                h.Add(NextParams.Wind.W2);
-                h.Add(NextParams.Wind.W3);
-                h.Add(NextParams.Wind.X);
-                h.Add(NextParams.Wind.Y);
-                h.Add((int)NextParams.Wind.Speed);
-                h.Add(NextParams.PullX);
-                h.Add(NextParams.PullY);
-                h.Add((int)NextParams.PullSpeed);
             }
             h.Add(Busy);
             if (CrossingInertiaAngle is float crossingAngle)
@@ -291,17 +382,14 @@ public static partial class LocomotionSeam
                 h.Add((int)TurnWish);
                 h.Add((int)TurnDir);
             }
-            if (WindSpeed != 0 || PullSpeed != 0)
+            HashFlow(ref h, State.Flow);
+            Force.Hash(ref h);
+            if (Walk != null || AsideUntil != 0 || YieldUntil != 0)
             {
-                h.Add(0x5750); // DV357: hashed only when set, as NoClip
-                h.Add((int)WindSpeed);
-                h.Add(WindCycle);
-                h.Add(PullX);
-                h.Add(PullY);
-                h.Add(PullZ);
-                h.Add((int)PullSpeed);
-                h.Add(PullTick);
-                h.Add(PullUntil);
+                h.Add(0x574B); // hashed only when set, as NoClip
+                Walk?.Hash(ref h);
+                h.Add(AsideUntil);
+                h.Add(YieldUntil);
             }
             h.Add(ContactReady.Count);
             foreach (KeyValuePair<long, long> pair in ContactReady)
@@ -311,18 +399,29 @@ public static partial class LocomotionSeam
             }
         }
 
-        // The tile the capsule stands for: a slide's target while it slides (tg already moved the mob there).
-        internal (int X, int Y, int Z) Tile => State.Slide.Active
-            ? (MotionMath.TileOf(State.Slide.TargetX), MotionMath.TileOf(State.Slide.TargetY), State.Z)
-            : (State.TileX, State.TileY, State.Z);
+        internal static void HashFlow(ref StateHasher h, Flow flow)
+        {
+            if (!flow.Active)
+                return; // hashed only when set, as NoClip
+            h.Add(0x574E);
+            h.Add((int)flow.FromX);
+            h.Add((int)flow.FromY);
+            h.Add((int)flow.ToX);
+            h.Add((int)flow.ToY);
+            h.Add((int)flow.ThenX);
+            h.Add((int)flow.ThenY);
+            h.Add((int)flow.Tick);
+        }
+
+        internal (int X, int Y, int Z) Tile => TileOf(in State, Lean);
 
         // On a turf (in a locker or in nullspace the capsule takes no part in collisions).
         internal bool OnGrid => Mob.loc is turf;
     }
 
     /// <summary>
-    /// The server's collision view (<see cref="CollisionView"/>): <see cref="IsSolid"/> over the world's map, no blocked
-    /// faces in M2, and the registered standing capsules on a turf (lying ones, D51, and those of deleted mobs are left
+    /// The server's collision view (<see cref="CollisionView"/>): the boxes of what stands on each tile (<see cref="ShapeIndex.WalkAt"/>),
+    /// <see cref="LocomotionSeam.IsSolid"/> over the world's map, and the registered standing capsules on a turf (lying ones, D51, and those of deleted mobs are left
     /// out), at their positions in the phase (the capsules stepped earlier in the tick are where their step left them).
     /// </summary>
     internal sealed class ServerView : ICollisionView
@@ -340,11 +439,9 @@ public static partial class LocomotionSeam
 
         public bool IsOutsideMap(int x, int y, int z) => MapView.TurfAt(_world, x, y, z) == null;
 
-        public bool IsClimbWalkable(int x, int y, int z) => LocomotionSeam.IsClimbWalkable(_world, x, y, z);
+        public WalkTile ShapeAt(int x, int y, int z) => ShapeIndex.Of(_world).WalkAt(x, y, z).Boxes;
 
-        public bool IsFlaps(int x, int y, int z) => LocomotionSeam.IsFlaps(_world, x, y, z);
-
-        public bool IsBlob(int x, int y, int z) => LocomotionSeam.IsBlob(_world, x, y, z);
+        public int LevelHeight => MotionMath.LevelHeight(Tg.LevelHeight.Of(_world).Millimetres);
 
         public bool LadderAt(int x, int y, int z) => LocomotionSeam.LadderAt(_world, x, y, z);
 
@@ -357,7 +454,9 @@ public static partial class LocomotionSeam
             ArgumentNullException.ThrowIfNull(into);
             // DV1719: the stepping mob's own vehicle is no obstacle to it
             object ownRide = _seam.Capsules.TryGetValue(exclude, out Capsule self) ? self.Mob.buckled : null;
-            foreach (Capsule c in _seam.Capsules.Values) // dm_id order
+            // DEVIATION(DV2006): one that is not dense or passes mobs (a mouse) goes through the others, and they through it
+            IEnumerable<Capsule> bodies = self != null && !Blocks(self.Mob) ? [] : _seam.Near(x, y, z, range);
+            foreach (Capsule c in bodies) // dm_id order
             {
                 if (c.Id == exclude || c.State.Z != z || c.State.Posture != Posture.Standing)
                     continue;
@@ -373,7 +472,8 @@ public static partial class LocomotionSeam
                     continue;
                 if (Math.Abs(c.State.X - x) > range || Math.Abs(c.State.Y - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(c.Id, c.State.X, c.State.Y, MotionMath.DefaultRadius));
+                if (BodyRadius(c) is > 0f and float radius)
+                    into.Add(new CapsuleObstacle(c.Id, c.State.X, c.State.Y, radius, c.State.Height));
             }
             foreach (MechCapsule m in _seam.Mechs.Values) // DV358: the exosuits, in dm_id order after the mobs
             {
@@ -381,7 +481,7 @@ public static partial class LocomotionSeam
                     continue;
                 if (Math.Abs(m.State.X - x) > range || Math.Abs(m.State.Y - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(m.Id, m.State.X, m.State.Y, MotionMath.MechRadius));
+                into.Add(new CapsuleObstacle(m.Id, m.State.X, m.State.Y, MotionMath.MechRadius, m.State.Height));
             }
             foreach (RideCapsule r in _seam.Rides.Values) // DV1719: the ridden vehicles, in dm_id order after the exosuits
             {
@@ -389,7 +489,7 @@ public static partial class LocomotionSeam
                     continue;
                 if (Math.Abs(r.State.X - x) > range || Math.Abs(r.State.Y - y) > range)
                     continue;
-                into.Add(new CapsuleObstacle(r.Id, r.State.X, r.State.Y, MotionMath.VehicleRadius));
+                into.Add(new CapsuleObstacle(r.Id, r.State.X, r.State.Y, MotionMath.VehicleRadius, r.State.Height));
             }
         }
     }

@@ -17,7 +17,7 @@ public class ProtocolV3ContractTests
         Assert.Equal((byte)TileEdges.East, CellFlags.FaceEast);
         Assert.Equal((byte)TileEdges.West, CellFlags.FaceWest);
         Assert.Equal(TileEdges.North | TileEdges.West, CellFlags.FacesOf((byte)(CellFlags.FaceNorth | CellFlags.FaceWest | CellFlags.Opaque | CellFlags.Starlight)));
-        Assert.Equal(0, CellFlags.All & ~(CellFlags.Faces | CellFlags.Opaque | CellFlags.Starlight | CellFlags.ClimbWalkable | CellFlags.Flaps | CellFlags.Blob)); // version 37 adds ClimbWalkable, 73 Flaps, 124 Blob
+        Assert.Equal(0, CellFlags.All & ~(CellFlags.Faces | CellFlags.Opaque | CellFlags.Starlight));
         Assert.Equal(0, CellFlags.Faces & (CellFlags.Opaque | CellFlags.Starlight));
     }
 

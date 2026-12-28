@@ -4,7 +4,7 @@ using static Anomaly.Core.Tests.Motion.MotionTest;
 namespace Anomaly.Core.Tests.Motion;
 
 /// <summary>
-/// DV915: a capsule walking at an angle into a closed door (<see cref="ICollisionView.DoorAt"/>) is held in front of it, drawn to the
+/// DV915: a capsule walking at an angle into a closed door (<see cref="BoxKind.Door"/>) is held in front of it, drawn to the
 /// doorway's middle, and walks in once it opens; against a wall the same walk still slides along it.
 /// </summary>
 public class DoorPressTests

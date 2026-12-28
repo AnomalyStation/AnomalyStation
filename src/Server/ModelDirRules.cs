@@ -15,7 +15,7 @@ namespace Anomaly.Server;
 /// thing faces, which the server owns because the way is the thing's <c>dir</c>. For the things whose icon (and icon state) an entry draws: a push, a
 /// bump or a pull does not turn them (<c>set_dir_on_move</c> FALSE, as tg's windows keep theirs; the owner, 2026-10-20: a 3D thing keeps its facing; an
 /// entry's <c>"dir": { "keepOnPush": false }</c> opts out), its <c>"dir"</c> object's <c>awayFromWall</c> makes them facing away from the wall behind
-/// them, and a free-standing model (rule single, dir4, dir8, closet, crate, console; <c>"rotate": false</c> opts out) gets tg's simple_rotation, its
+/// them, <c>acrossPassage</c> across the passage they hang in (plastic flaps), and a free-standing model (rule single, dir4, dir8, closet, crate, console; <c>"rotate": false</c> opts out) gets tg's simple_rotation, its
 /// Alt-click "Rotate left" and "Rotate right" (the radial's entries), unless it has an Alt-click of its own. Its <c>"output"</c> is where a machine's output
 /// flies out (DV1030, OutputSeam). The rest of an entry is the client's.
 /// </summary>
@@ -26,7 +26,7 @@ public sealed class ModelDirRules
 
     /// <summary>One entry's rule.</summary>
     public sealed record Rule(string Id, string[] Icons, string[] ExceptIcons, string[] States, bool AwayFromWall, bool KeepOnPush, bool Rotate = false,
-        MachineOutput Output = null)
+        MachineOutput Output = null, bool AcrossPassage = false)
     {
         /// <summary>True when the entry draws <paramref name="icon"/> in <paramref name="state"/> (as the client's catalog matches).</summary>
         public bool Draws(string icon, string state)
@@ -82,7 +82,8 @@ public sealed class ModelDirRules
                 hasDir && dir.TryGetProperty("awayFromWall", out JsonElement away) && away.GetBoolean(),
                 !(hasDir && dir.TryGetProperty("keepOnPush", out JsonElement keep) && !keep.GetBoolean()),
                 e.TryGetProperty("rotate", out JsonElement rotate) ? rotate.GetBoolean() : RotatableRules.Contains(kind, StringComparer.OrdinalIgnoreCase),
-                MachineOutput.Read(e)));
+                MachineOutput.Read(e),
+                hasDir && dir.TryGetProperty("acrossPassage", out JsonElement across) && across.GetBoolean()));
         }
         return new ModelDirRules(rules);
     }
@@ -128,6 +129,8 @@ public sealed class ModelDirRules
         // DEVIATION(DV508): not a thing whose map says the way it faces (the mapper turned it, or the random spawner that made it)
         if (rule.AwayFromWall && movable.loc is turf && !MapSeam.HasMapDir(movable))
             Waiting.NoSleep(movable.setDir(AwayFromWall(movable)));
+        if (rule.AcrossPassage && movable.loc is turf && !MapSeam.HasMapDir(movable))
+            Waiting.NoSleep(movable.setDir(AtomShapes.AcrossPassage(movable)));
         if (!rule.Rotate || a is not obj)
             return;
         // A thing keeps the Alt-clicks it answers itself; one whose Alt-click is its own (a canister's: the held tank comes out) turns by Alt-right-click

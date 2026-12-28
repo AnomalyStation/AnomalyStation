@@ -38,7 +38,7 @@ public partial class obj_effect_anomaly_grav : obj_effect_anomaly
         foreach (obj O in Dm.each<obj>(orange(4, this)))
         {
             if (!Dm.truthy(O.anchored))
-                await step_towards(O, this);
+                await LocomotionSeam.PullOrStep(O, this); // DEVIATION(DV416)
         }
         foreach (mob_living M in Dm.each<mob_living>(range(0, this)))
         {

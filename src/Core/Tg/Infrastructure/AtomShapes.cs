@@ -49,6 +49,16 @@ public static class AtomShapes
         return Walk(thing, on, probe, drawn, hit, into);
     }
 
+    /// <summary>DEVIATION(DV2010): the dir of plastic flaps that hang across the passage they are in, as a door would stand there (<see cref="DoorAxis"/>): SOUTH or EAST. More of them beside go on the row.</summary>
+    public static float AcrossPassage(atom flaps)
+    {
+        World world = World.Current;
+        PlanProbe probe = ProbeOf(world);
+        CellClass Class(int x, int y, int z)
+            => MapView.TurfAt(world, x, y, z) is { } cell && cell.dm_held.Any(t => t is obj_structure_plasticflaps) ? CellClass.Blocking : probe.Classify(x, y, z);
+        return DoorAxis.Choose((int)flaps.x, (int)flaps.y, (int)flaps.z, Class, null, Dir(flaps.dir)) == (byte)Dm.EAST ? Dm.EAST : Dm.SOUTH;
+    }
+
     /// <summary>What stays in the way where a door stands once it is open: the ends of its leaves.</summary>
     public static void WalkOpened(World world, obj_machinery_door door, List<ShapeBox> into)
     {
@@ -64,7 +74,9 @@ public static class AtomShapes
 
     internal static Stops Walk(atom_movable thing, turf on, PlanProbe probe, DrawnAs drawn, IReadOnlyList<ShapePart> hit, List<ShapeBox> into)
     {
-        bool dense = Dm.truthy(thing.density);
+        if (thing is obj_structure_fluff_airlock_filler { filled_airlock: not null })
+            return Stops.Nobody; // the leaves of its two tiles wide airlock reach over it
+        bool dense = Dm.truthy(thing.density) || LocomotionSeam.StopsTheStanding(thing);
         ShapeBox covers = hit.Count == 0 && Dm.truthy(Dm.bitand(thing.flags_1, Defines.ON_BORDER_1)) ? WalkShapes.Edge((int)on.x, (int)on.y, Dir(thing.dir)) : CoversOf(thing, on);
         return WalkShapes.Of(PathOf(thing), drawn, dense, covers, dense && drawn == DrawnAs.Model ? LineAt((int)on.x, (int)on.y, (int)on.z, probe) : WallLine.None, hit, into);
     }
@@ -77,6 +89,8 @@ public static class AtomShapes
 
     private static ShapeBox CoversOf(atom_movable thing, turf on)
     {
+        if (thing is obj_machinery_door door && Dm.truthy(door.multi_tile)) // two tiles wide, as get_adjusted_dir says
+            return ModelRules.SpansNorth(Dir(door.dir)) ? WalkShapes.Block((int)on.x, (int)on.y, deep: 2) : WalkShapes.Block((int)on.x, (int)on.y, wide: 2);
         int west = (int)MathF.Floor(thing.bound_x / 32f), south = (int)MathF.Floor(thing.bound_y / 32f);
         return WalkShapes.Block((int)on.x + west, (int)on.y + south,
             (int)MathF.Ceiling((thing.bound_x + thing.bound_width) / 32f) - west, (int)MathF.Ceiling((thing.bound_y + thing.bound_height) / 32f) - south);

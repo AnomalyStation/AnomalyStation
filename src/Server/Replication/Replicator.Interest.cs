@@ -269,6 +269,9 @@ public sealed partial class Replicator
 
         public bool SeesArea(int area) => area >= 0 && _rooms.Contains(area);
 
+        /// <summary>Whether a tile is within so many tiles of the session's eye, on its level.</summary>
+        public bool IsNear(int x, int y, int z, int tiles) => _hasEye && z == _eyeZ && Math.Abs(x - _eyeX) <= tiles && Math.Abs(y - _eyeY) <= tiles;
+
         public int QueuedCount => _queued.Count;
 
         /// <summary>The entities the session's client holds (interest on; tests and diagnostics).</summary>

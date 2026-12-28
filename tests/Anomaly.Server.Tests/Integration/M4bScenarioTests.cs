@@ -427,7 +427,7 @@ public class M4bScenarioTests
         w.Run(2);
         q.Session.Keybinding(KeybindingCode.ToggleThrowMode);
         w.Run(2);
-        Assert.True(q.Session.Click(new ClickTarget(TargetKind.Turf, 0, RoomX, RoomY, 1), ClickButton.Left, ClickModifiers.None));
+        Assert.True(q.Session.Click(new ClickTarget(TargetKind.Turf, 0, DoorX, RoomY, 1), ClickButton.Left, ClickModifiers.None)); // straight through the doorway: aslant it hits the frame
         w.Run(Second);
         _output.WriteLine($"the welder landed at {At(w, welder)} ({In(w, () => welder.loc.GetType().Name)})");
         // the extinguisher's hand, its safety off (extinguisher.dm:228 attack_self: the sprite shows the nozzle)

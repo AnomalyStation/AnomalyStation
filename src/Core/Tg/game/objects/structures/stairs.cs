@@ -20,11 +20,11 @@ namespace Anomaly.Core.Tg;
 public partial class obj_structure_stairs : obj_structure
 {
     // tg: code/game/objects/structures/stairs.dm:1  #define STAIR_TERMINATOR_AUTOMATIC 0 (file-local, rules 11)
-    private const float STAIR_TERMINATOR_AUTOMATIC = 0;
+    internal const float STAIR_TERMINATOR_AUTOMATIC = 0;
     // tg: code/game/objects/structures/stairs.dm:2  #define STAIR_TERMINATOR_NO 1
     private const float STAIR_TERMINATOR_NO = 1;
     // tg: code/game/objects/structures/stairs.dm:3  #define STAIR_TERMINATOR_YES 2
-    private const float STAIR_TERMINATOR_YES = 2;
+    internal const float STAIR_TERMINATOR_YES = 2;
     /// Range within which stair indicators will appear for approaching mobs
     // tg: code/game/objects/structures/stairs.dm:6  #define STAIR_INDICATOR_RANGE 3
     private const float STAIR_INDICATOR_RANGE = 3;
@@ -42,6 +42,7 @@ public partial class obj_structure_stairs : obj_structure
     {
         object dot = base.Initialize(mapload, __extra);
 
+        can_astar_pass = CANASTARPASS_ALWAYS_PROC;
         Dm.append(ref GLOB.stairs, this);
         if (Dm.truthy(force_open_above))
         {
@@ -302,6 +303,20 @@ public partial class obj_structure_stairs : obj_structure
         if (Dm.truthy(isTerminator()) && Dm.eq(get_dir(this, AM), dir))
             return FALSE;
         return await base.Cross(AM);
+    }
+
+    /// <summary>
+    /// DEVIATION(DV2011): a flight of stairs has closed sides, so a path goes over the side <paramref name="to_dir"/> of its tile only at its low end, or to the flight
+    /// beside it. (Up it, to the level above, no path leads.)
+    /// </summary>
+    public override object CanAStarPass(object to_dir = null, datum_can_pass_info pass_info = null)
+    {
+        ShapeIndex shapes = ShapeIndex.Of(World.Current);
+        byte rise = shapes.WalkAt((int)x, (int)y, (int)z).Boxes.Rise, side = (byte)Dm.num(to_dir);
+        if (rise == 0 || side == (byte)Dm.num(REVERSE_DIR(rise)))
+            return TRUE;
+        (int nx, int ny) = Anomaly.Core.Motion.TileFaces.Neighbour((int)x, (int)y, side);
+        return side != rise && shapes.WalkAt(nx, ny, (int)z).Boxes.Rise == rise ? TRUE : FALSE;
     }
 
     // tg: code/game/objects/structures/stairs.dm:284

@@ -1,6 +1,7 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
+using Anomaly.Core.Tests.M4bAudio;
 using Anomaly.Core.Tests.Tg.Boot;
 using Anomaly.Core.Tests.Tg.M3Maps.T2;
 using Anomaly.Core.Tg;
@@ -42,6 +43,39 @@ public class StairsAndLaddersTests
             Assert.Equal(before, Dm.num(bob.get_brute_loss()));
             Assert.Empty(log.Runtimes);
         }
+    }
+
+    // DV2011: the sides of a flight are closed, so a path from one side to the other goes round it, and one onto it comes to its low end
+    [Theory]
+    [InlineData(4)]
+    [InlineData(3)]
+    public void APathGoesRoundAFlightOfStairsAndOntoItAtItsLowEnd(int goal)
+    {
+        var r = new AudioRoom(5, 5, seed: 8112, levels: 2);
+        mob_living_carbon_human bob = r.Dummy(2, 3);
+        DmList path = null;
+        async DmTask Find() => path = await get_path_to(bob, locate(goal, 3, 1)) as DmList;
+        r.In(() =>
+        {
+            // the second level is over the first
+            SSmapping.z_list = Dm.list(Dm.@new<datum_space_level>(1, "below", Dm.list(Dm.kv(ZTRAIT_UP, 1))), Dm.@new<datum_space_level>(2, "above", Dm.list(Dm.kv(ZTRAIT_DOWN, -1))));
+            Dm.@new<obj_structure_stairs_north>(locate(3, 3, 1));
+        });
+        r.Step(4);
+        r.In(() => Waiting.Detach(Find()));
+        r.Step(100);
+        Assert.NotNull(path);
+        r.In(() =>
+        {
+            List<turf> way = Dm.each_cast<turf>(path).ToList();
+            string text = string.Join(" ", way.Select(t => t.x + "," + t.y));
+            Assert.True(way.Count > 0 && ReferenceEquals(way[^1], locate(goal, 3, 1)), text);
+            if (goal == 3)
+                Assert.True(way.Count > 1 && ReferenceEquals(way[^2], locate(3, 2, 1)), text);
+            else
+                Assert.DoesNotContain(locate(3, 3, 1), way);
+        });
+        r.AssertNoRuntimes();
     }
 
     [Fact]

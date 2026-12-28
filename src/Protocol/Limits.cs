@@ -217,6 +217,15 @@ public static class Limits
     /// <summary>Entries of the base-light table (<see cref="MapGrid.BaseLights"/> plus every Delta's new ones; Meta's 171 areas have a handful of distinct values).</summary>
     public const int MaxBaseLightEntries = 4096;
 
+    /// <summary>Entries of the table of shapes (<see cref="MapGrid.Shapes"/> plus every Delta's new ones; version 127).</summary>
+    public const int MaxShapeEntries = 16384;
+
+    /// <summary>The boxes of one shape (version 127).</summary>
+    public const int MaxShapeBoxes = 64;
+
+    /// <summary>New shapes in one Delta (version 127).</summary>
+    public const int MaxNewShapesPerDelta = 1024;
+
     /// <summary>Turf types of the map's turf type table including the ones the Deltas add (<see cref="Delta.NewTurfTypes"/>); the same cap as a type table.</summary>
     public const int MaxTurfTypeEntries = MaxTypeTableEntries;
 
@@ -592,12 +601,12 @@ public static class Limits
     /// <summary>Version 42: the largest <see cref="MotionMessage"/>, under the unreliable channel's single packet (Anomaly.Net's 1023 bytes).</summary>
     public const int MaxMotionBytes = 1000;
 
-    /// <summary>Version 42: the most bytes one <see cref="MotionEntry"/> takes (an id step of up to 10 bytes, the position's 4, the yaw's 1).</summary>
-    public const int MaxMotionEntryBytes = 15;
+    /// <summary>Version 42: the most bytes one <see cref="MotionEntry"/> takes (an id step of up to 10 bytes, the position's 4, the yaw's 1, the height's 3).</summary>
+    public const int MaxMotionEntryBytes = 18;
 
     /// <summary>
-    /// Version 42: how many ticks the server resends a capsule mob's position after it last changed, so that a lost Motion is covered by
-    /// the next ones (a second: at 2% loss twenty in a row are never all lost; a longer stall of the reliable channel is the case it covers).
+    /// Version 42: for how many ticks after it last changed the server names a capsule mob's position again, so that a lost Motion is covered
+    /// by the next ones (a second; not in every tick of it: at 2% loss eight of eight are never lost).
     /// </summary>
     public const int MotionResendTicks = 20;
 

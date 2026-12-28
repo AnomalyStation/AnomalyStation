@@ -782,8 +782,8 @@ internal sealed class FakeLocomotion : ILocomotionEntryPoints
     public void Register(mob_living mob)
     {
         Assert.NotNull(World.CurrentOrNull);
-        Assert.True(_registered.Add(mob.dm_id), "a mob registered twice");
-        Registrations.Add((World.Current.Tick, mob.dm_id));
+        if (_registered.Add(mob.dm_id)) // (a player also comes into a body that is there)
+            Registrations.Add((World.Current.Tick, mob.dm_id));
     }
 
     public void RegisterGhost(mob_dead_observer ghost)

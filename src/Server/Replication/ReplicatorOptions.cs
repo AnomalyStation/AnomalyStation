@@ -61,14 +61,8 @@ public interface ILocomotionView
     /// <summary>The blocked faces of the tile (<c>LocomotionSeam.FacesOf</c>, M3: the one predicate the controller and the client's prediction use); a default member, so a view that only has solidity keeps the seam's.</summary>
     TileEdges FacesOf(World world, int x, int y, int z) => LocomotionSeam.FacesOf(world, x, y, z);
 
-    /// <summary>Version 37 (D239): whether the tile is solid only through <c>climb_walkable</c> structures (<c>LocomotionSeam.IsClimbWalkable</c>, MapGrid's <c>CellFlags.ClimbWalkable</c>); a default member, as <see cref="FacesOf"/>.</summary>
-    bool IsClimbWalkable(World world, int x, int y, int z) => LocomotionSeam.IsClimbWalkable(world, x, y, z);
-
-    /// <summary>Version 73 (DV360): whether tg's plastic flaps that refuse a standing mob stand on the tile (<c>LocomotionSeam.IsFlaps</c>, MapGrid's <c>CellFlags.Flaps</c>); a default member, as <see cref="FacesOf"/>.</summary>
-    bool IsFlaps(World world, int x, int y, int z) => LocomotionSeam.IsFlaps(world, x, y, z);
-
-    /// <summary>Version 124: whether the tile is solid only through tg's blob tiles (<c>LocomotionSeam.IsBlob</c>, MapGrid's <c>CellFlags.Blob</c>); a default member, as <see cref="FacesOf"/>.</summary>
-    bool IsBlob(World world, int x, int y, int z) => LocomotionSeam.IsBlob(world, x, y, z);
+    /// <summary>Version 127: the boxes in the way of bodies on the tile (<see cref="ShapeIndex.WalkAt"/>, MapGrid's shapes); a default member, as <see cref="FacesOf"/>.</summary>
+    WalkTile ShapeAt(World world, int x, int y, int z) => ShapeIndex.Of(world).WalkAt(x, y, z).Boxes;
 }
 
 /// <summary>

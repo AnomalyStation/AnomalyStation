@@ -4,8 +4,8 @@ using static Anomaly.Core.Tests.Motion.MotionTest;
 namespace Anomaly.Core.Tests.Motion;
 
 /// <summary>
-/// tg's blob tiles (<see cref="ICollisionView.IsBlob"/>, <c>pass_flags_self = PASSBLOB</c>) stop a capsule as a wall; one with
-/// <see cref="MotionParams.PassesBlob"/> (a blob creature) walks through them, lying or standing, and a wall stays a wall for it.
+/// tg's blob tiles (<c>pass_flags_self = PASSBLOB</c>, <see cref="WalkBox.Passes"/>) stop a capsule as a wall; one with
+/// that flag in <see cref="MotionParams.Passes"/> (a blob creature) walks through them, lying or standing, and a wall stays a wall for it.
 /// </summary>
 public class BlobMotionTests
 {
@@ -29,10 +29,10 @@ public class BlobMotionTests
         Assert.Equal(5, WalkEast(ref lying, Run, view, 10));
 
         MotionState spore = MotionState.AtTile(5, 5, 1);
-        Assert.True(WalkEast(ref spore, Run with { PassesBlob = true }, view, 15) >= 8);
+        Assert.True(WalkEast(ref spore, Run with { Passes = 8 }, view, 15) >= 8);
 
         GridView walled = new GridView().Solid(6, 5);
         MotionState blocked = MotionState.AtTile(5, 5, 1);
-        Assert.Equal(5, WalkEast(ref blocked, Run with { PassesBlob = true }, walled, 10));
+        Assert.Equal(5, WalkEast(ref blocked, Run with { Passes = 8 }, walled, 10));
     }
 }

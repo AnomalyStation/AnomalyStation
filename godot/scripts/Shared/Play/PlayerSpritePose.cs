@@ -15,26 +15,22 @@ public static class PlayerSpritePose
     public static bool IsHuman(string path, byte posture, byte serverPosture = 0) =>
         !PostureBits.IsIncorporeal(posture) && !PostureBits.IsIncorporeal(serverPosture) && HumanPath(path);
 
+    // What bodies lie on is lower than this (metres): a body that falls past it is not on it yet.
+    private const float HighestSupport = 1.2f;
+
     /// <summary>The same support cell for the camera and body. A moving arc can outlast the latest snapshot's flight.</summary>
     public static (int X, int Y, int Z)? SupportCell(string path, in EntityState state, in RenderPose pose, in FlightArc arc)
     {
         if (!PostureBits.IsLying(pose.Posture))
             return null;
         if (HumanPath(path) && (PostureBits.IsIncorporeal(pose.Posture) || PostureBits.IsIncorporeal(state.Posture)
-            || arc.IsMoving || MathF.Abs(pose.Rise) >= 0.01f))
+            || arc.IsMoving || (pose.OnFeet ? pose.Rise > HighestSupport : MathF.Abs(pose.Rise) >= 0.01f)))
             return null;
         // The bed can be a tile ahead of its interpolated patient. A stationary arc is a valid landing point.
         return PostureBits.IsBuckled(state.Posture)
             ? (state.X, state.Y, state.Z)
             : ((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), pose.Z);
     }
-
-    /// <summary>
-    /// DEVIATION(DV154): whether another's standing body may be raised onto the structure on the tile it is drawn over. It is drawn a moment behind the
-    /// server, so a crate it pulls is already on the tile it is still drawn leaving: only one the server has on a solid tile climbed, and one
-    /// that <paramref name="stood"/> on a structure stays up until it is drawn off it.
-    /// </summary>
-    public static bool StandsOnTop(ReplicaWorld replica, in EntityState state, bool stood) => stood || replica.IsSolid(state.X, state.Y, state.Z);
 
     // Both pillows rise 75 mm above the mattress, the full depth of a human. Leave 10 mm above a
     // sheet (5 mm over the mattress), keeping the face clear of the pillow without raising the floor pose.

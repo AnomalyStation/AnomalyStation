@@ -16,8 +16,10 @@ namespace Anomaly.Client.Shared;
 /// <param name="Dir">tg's dir (NORTH 1, SOUTH 2, EAST 4, WEST 8; tile-driven movables and the fallback of the frame choice).</param>
 /// <param name="Yaw">Where a capsule mob looks, 0 to 255 per turn clockwise from north (NetField.Yaw), interpolated; the billboard picks its frame from the viewer's angle to it (D104).</param>
 /// <param name="Posture">tg's body position and lying angle (Anomaly.Protocol.PostureBits): lying mobs are drawn on a floor-aligned quad (D104).</param>
-/// <param name="Rise">DV371: metres above (below, negative) the level's floor while the entity changes level (<see cref="LevelRise"/>).</param>
-public readonly record struct RenderPose(float X, float Y, int Z, byte Dir, byte Yaw, byte Posture, float Rise = 0f, float Climb = 0f);
+/// <param name="Rise">Metres above (below, negative) the level's floor: while the entity changes level (DV371, <see cref="LevelRise"/>), and how high a body's feet are.</param>
+/// <param name="Climb">How far it is drawn climbing a ladder, 0 to 1 (<see cref="LadderPull"/>).</param>
+/// <param name="OnFeet">A body: <paramref name="Rise"/> already has what it stands on (the stairs, a table); any other thing is put onto the stairs under it by who draws it.</param>
+public readonly record struct RenderPose(float X, float Y, int Z, byte Dir, byte Yaw, byte Posture, float Rise = 0f, float Climb = 0f, bool OnFeet = false);
 
 /// <summary>
 /// The poses the renderer draws (M2 scope 2d, 1.6): every other entity from its samples at the render time (the newest

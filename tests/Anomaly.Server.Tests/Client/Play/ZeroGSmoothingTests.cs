@@ -26,7 +26,7 @@ public class ZeroGSmoothingTests
     private static MotionState At(int x, int y, MotionState from, ushort ticks)
     {
         MotionState s = from;
-        MotionStep.Displace(ref s, x, y, 1, ticks, 2);
+        MotionStep.Displace(ref s, x, y, 1, ticks, new ZeroGViewTests.Room(), MotionParams.DefaultRun, 2);
         return s;
     }
 

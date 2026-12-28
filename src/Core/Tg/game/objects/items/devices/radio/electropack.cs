@@ -87,7 +87,7 @@ public partial class obj_item_electropack : obj_item
             shock_cooldown = TRUE;
             _addtimer(Dm.@new<datum_callback>(this, nameof(reset_shock_cooldown)), 10 * SECONDS, file: "code/game/objects/items/devices/radio/electropack.dm", line: 71);
             mob_living L = loc as mob_living;
-            Waiting.Detach(step(L, Dm.num(pick(GLOB.cardinals))));
+            Waiting.Detach(LocomotionSeam.Stumble(L)); // DEVIATION(DV1710): tg's step(L, pick(GLOB.cardinals))
 
             to_chat(L, span_danger(I18n.T(Tx.you_feel_a_sharp_shock)));
             do_sparks(3, TRUE, L);

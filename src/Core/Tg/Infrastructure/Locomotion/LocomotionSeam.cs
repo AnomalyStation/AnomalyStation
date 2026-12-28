@@ -87,17 +87,26 @@ public static partial class LocomotionSeam
         Seam seam = Seam.Of(world);
         if (!seam.Installed)
             throw new InvalidOperationException("LocomotionSeam.Register: install the locomotion phase first (LocomotionSeam.Install).");
-        if (QDELETED(mob) || seam.Capsules.ContainsKey(mob.dm_id))
+        if (QDELETED(mob))
             return;
-        seam.Capsules.Add(mob.dm_id, Capsule.Create(mob, seam.SpeedScale));
+        if (!seam.Capsules.TryGetValue(mob.dm_id, out Capsule body))
+            seam.Add(Capsule.Create(mob, seam.SpeedScale));
+        else if (mob.client != null)
+            body.Enter(body.Scaled(seam.SpeedScale)); // DEVIATION(DV2006): the body was there before its player
     }
 
-    /// <summary>The bridge stops driving <paramref name="mob"/> (the session left, the mob died and was ghosted in M10, the mob was deleted); its state is dropped.</summary>
+    /// <summary>
+    /// The bridge stops driving <paramref name="mob"/> (the session left, the mob was deleted) and drops its state. A living mob keeps its body, which stands still
+    /// (<see cref="Embody"/>).
+    /// </summary>
     public static void Unregister(mob mob)
     {
         ArgumentNullException.ThrowIfNull(mob);
         Seam seam = Seam.Of(World.Current);
-        seam.Capsules.Remove(mob.dm_id);
+        if (mob is mob_living living && !QDELETED(mob) && HasBody(living) && seam.Capsules.TryGetValue(mob.dm_id, out Capsule c))
+            c.Frame = MotionInput.Idle(c.Frame.Seq, c.State.Yaw);
+        else
+            seam.Capsules.Remove(mob.dm_id);
         seam.Ghosts.Remove(mob.dm_id);
     }
 
@@ -126,7 +135,7 @@ public static partial class LocomotionSeam
         World world = World.CurrentOrNull;
         if (mob != null && world != null && mob.loc is turf && Seam.Of(world).Capsules.TryGetValue(mob.dm_id, out Capsule c) && ReferenceEquals(c.Mob, mob))
         {
-            c.State.Lurch = Motion.Lurch.Sideways(c.State.Yaw, Dm.prob(50), (byte)Math.Min(255, Motion.Lurch.StepReach * steps));
+            c.State.Lurch = Motion.Lurch.Sideways(c.State.Yaw, Dm.prob(50), (ushort)Math.Min(MotionMath.SubunitsPerTile, Motion.Lurch.StepReach * steps));
             return Dm.TRUE;
         }
         object moved = Dm.FALSE;
@@ -308,83 +317,24 @@ public static partial class LocomotionSeam
     public static bool BlocksFace(atom_movable movable)
         => Dm.truthy(Dm.bitand(movable.flags_1, ON_BORDER_1)) || movable is obj_structure_table table && Dm.truthy(table.is_flipped);
 
-    /// <summary>
-    /// D239 (MapGrid's <c>CellFlags.ClimbWalkable</c>, protocol version 37): whether the tile (x, y, z) is solid only through tg's
-    /// <c>climb_walkable</c> structures: its turf is not dense, and every dense non-mob movable that makes it <see cref="IsSolid"/> has the
-    /// element (tg's <c>can_allow_through</c> lets a mover with <c>TRAIT_ON_CLIMBABLE</c> pass it). A capsule with the trait
-    /// (<see cref="MotionParams.OnClimbable"/>) walks through such a tile; the controller's view and the client's prediction both use
-    /// exactly this. Read-only and raw like <see cref="IsSolid"/>; outside the map: false.
-    /// </summary>
-    public static bool IsClimbWalkable(World world, int x, int y, int z)
+    /// <summary>Whether a thing is one of tg's airtight plastic flaps (<c>require_resting</c>, plasticflaps.dm:203 <c>CanAllowThrough</c>): it is not dense, yet only one who lies gets under it.</summary>
+    internal static bool StopsTheStanding(atom_movable thing) => thing is obj_structure_plasticflaps flaps && Dm.truthy(flaps.require_resting);
+
+    /// <summary>What a body has to know of a thing in its way besides its box (<see cref="WalkBox.Kind"/>).</summary>
+    internal static BoxKind KindOf(atom_movable thing)
     {
-        ArgumentNullException.ThrowIfNull(world);
-        turf cell = MapView.TurfAt(world, x, y, z);
-        if (cell == null || Dm.truthy(cell.density))
-            return false;
-        bool any = false;
-        foreach (atom thing in cell.dm_held)
+        BoxKind kind = thing switch
         {
-            if (thing is mob or obj_vehicle_sealed_mecha || RidesFree(thing) || thing is not atom_movable movable)
-                continue;
-            if (!Dm.truthy(movable.density) || BlocksFace(movable))
-                continue;
-            if (ListenerOf<datum_element_climb_walkable>(movable, COMSIG_ATOM_TRIED_PASS) == null)
-                return false;
-            any = true;
-        }
-        return any;
+            obj_machinery_door_airlock or obj_machinery_door_window => BoxKind.Door,
+            obj_machinery_door_firedoor when !BlocksFace(thing) => BoxKind.Shell,
+            _ => StopsTheStanding(thing) ? BoxKind.Flaps : BoxKind.None,
+        };
+        // (tg's can_allow_through lets a mover with TRAIT_ON_CLIMBABLE pass them)
+        return ListenerOf<datum_element_climb_walkable>(thing, COMSIG_ATOM_TRIED_PASS) != null ? kind | BoxKind.Climbed : kind;
     }
 
-    /// <summary>
-    /// DV360 (MapGrid's <c>CellFlags.Flaps</c>, protocol version 73): whether tg's plastic flaps that refuse a standing mob
-    /// (<c>require_resting</c>, plasticflaps.dm:203 <c>CanAllowThrough</c>) stand on the tile (x, y, z). The flaps are not dense, so the tile is
-    /// not <see cref="IsSolid"/>; a standing capsule without <see cref="MotionParams.PassesFlaps"/> treats it as solid (the controller's view
-    /// and the client's prediction alike), and tg's <c>CanAllowThrough</c> stays the truth for the crossing <c>Move</c>. Read-only and raw
-    /// like <see cref="IsSolid"/>; outside the map: false.
-    /// </summary>
-    public static bool IsFlaps(World world, int x, int y, int z)
-    {
-        ArgumentNullException.ThrowIfNull(world);
-        turf cell = MapView.TurfAt(world, x, y, z);
-        if (cell == null)
-            return false;
-        foreach (atom thing in cell.dm_held)
-        {
-            if (thing is obj_structure_plasticflaps flaps && Dm.truthy(flaps.require_resting))
-                return true;
-        }
-        return false;
-    }
-
-    /// <summary>
-    /// MapGrid's <c>CellFlags.Blob</c> (protocol version 124): whether the tile (x, y, z) is solid only through things a <c>PASSBLOB</c> mover
-    /// passes (tg's blob tiles, <c>_blob.dm:11</c> <c>pass_flags_self = PASSBLOB</c>, which the base <c>CanAllowThrough</c> lets such a mover
-    /// through): its turf is not dense, and every dense non-mob movable that makes it <see cref="IsSolid"/> has <c>PASSBLOB</c> in its
-    /// <c>pass_flags_self</c>. A capsule with <see cref="MotionParams.PassesBlob"/> walks through such a tile; the controller's view and the
-    /// client's prediction both use exactly this. Read-only and raw like <see cref="IsSolid"/>; outside the map: false.
-    /// </summary>
-    public static bool IsBlob(World world, int x, int y, int z)
-    {
-        ArgumentNullException.ThrowIfNull(world);
-        turf cell = MapView.TurfAt(world, x, y, z);
-        if (cell == null || Dm.truthy(cell.density))
-            return false;
-        bool any = false;
-        foreach (atom thing in cell.dm_held)
-        {
-            if (thing is mob or obj_vehicle_sealed_mecha || RidesFree(thing) || thing is not atom_movable movable)
-                continue;
-            if (!Dm.truthy(movable.density) || BlocksFace(movable))
-                continue;
-            if (!Dm.truthy(Dm.bitand(movable.pass_flags_self, PASSBLOB)))
-                return false;
-            any = true;
-        }
-        return any;
-    }
-
-    /// <summary>Whether tg's blob tiles let <paramref name="mob"/> through: <c>PASSBLOB</c> in its <c>pass_flags</c> (the blob's creatures, <c>blob_minion.dm:53</c>).</summary>
-    internal static bool PassesBlob(mob_living mob) => Dm.truthy(Dm.bitand(mob.pass_flags, PASSBLOB));
+    /// <summary>tg's <c>pass_flags</c> of a mob, for its motion parameters: the things that have one of them in their <c>pass_flags_self</c> are not in its way.</summary>
+    internal static ushort PassesOf(mob_living mob) => (ushort)(int)mob.pass_flags;
 
     /// <summary>DV915: whether an airlock or a windoor stands on the tile (x, y, z) (<see cref="ICollisionView.DoorAt"/>). Outside the map: false.</summary>
     public static bool DoorAt(World world, int x, int y, int z)

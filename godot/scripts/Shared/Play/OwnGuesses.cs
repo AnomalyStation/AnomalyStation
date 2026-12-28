@@ -117,14 +117,14 @@ public sealed class OwnGuesses
     public void OnPressed(MotionEvent press, uint frame)
     {
         (int x, int y, int z) = _ownTile();
-        ReplicaEntity door = DoorAt(press.ToX, press.ToY, z);
+        ReplicaEntity door = PressesDoor(in press, z) ? DoorAt(press.ToX, press.ToY, z) : null;
         if (door == null)
             return;
         // door.dm Bumped: the mob's last bump is set before the access check, so any bump on a door restarts the cooldown
         bool cooling = _bumped && frame - _lastBump < BumpCooldownFrames;
         _bumped = true;
         _lastBump = frame;
-        if (cooling || !Opens(door.State.Door, press.FromX, press.FromY, press.ToX, press.ToY))
+        if (cooling || !Opens(door.State.Door, TileFaces.Opposite((TileEdges)press.Dir)))
             return;
         // door.dm Bumped: a hand-blocked mob opens by bumping only a door without requirements or on emergency access
         DoorState d = door.State.Door;
@@ -160,9 +160,9 @@ public sealed class OwnGuesses
         long thing = PushedBy(in press, z, frame);
         if (thing == 0)
             return false;
-        (int fx, int fy) = (2 * press.ToX - press.FromX, 2 * press.ToY - press.FromY);
+        (int fx, int fy) = TileFaces.Neighbour(press.ToX, press.ToY, press.Dir);
         _pushes.Add(new PushGuess(thing, press.ToX, press.ToY, fx, fy, z, frame, glideTicks));
-        _replica.GuessPushed(press.ToX, press.ToY, fx, fy, z, frame + 1);
+        _replica.GuessPushed(press.ToX, press.ToY, fx, fy, z, press.Thing, frame + 1);
         ShowPlace(thing);
         return true;
     }
@@ -173,12 +173,11 @@ public sealed class OwnGuesses
     // The thing the press pushes (0: none): a Pushable thing in the pressed cell, the cell beyond it open and no mob there.
     private long PushedBy(in MotionEvent press, int z, uint frame)
     {
-        if ((_replica.FacesOf(press.FromX, press.FromY, z) & (TileEdges)press.Dir) != 0 || !_replica.IsSolid(press.ToX, press.ToY, z))
+        // a window or a railing on the way stops the body before the thing behind it
+        if (!_replica.IsSolid(press.ToX, press.ToY, z) || _replica.FacesOf(press.ToX, press.ToY, z) != 0 && _replica.ShapeAt(press.ToX, press.ToY, z).IsPane(press.Thing))
             return 0;
-        (int dx, int dy) = (press.ToX - press.FromX, press.ToY - press.FromY);
-        int fx = press.ToX + dx, fy = press.ToY + dy;
-        var opposite = (TileEdges)(press.Dir switch { MotionDir.North => MotionDir.South, MotionDir.South => MotionDir.North, MotionDir.East => MotionDir.West, _ => MotionDir.East });
-        if ((_replica.FacesOf(press.ToX, press.ToY, z) & (TileEdges)press.Dir) != 0 || (_replica.FacesOf(fx, fy, z) & opposite) != 0 || _replica.IsSolid(fx, fy, z))
+        (int fx, int fy) = TileFaces.Neighbour(press.ToX, press.ToY, press.Dir);
+        if (TileFaces.IsFaceBlocked(_replica.CollisionView, press.ToX, press.ToY, z, press.Dir) || _replica.IsSolid(fx, fy, z))
             return 0;
         long thing = 0;
         foreach (ReplicaEntity e in _replica.Entities)
@@ -451,8 +450,9 @@ public sealed class OwnGuesses
             List<ScreenEntry> hands = Hands(out int active, out _);
             (int x, int y, _) = _ownTile();
             // version 122: a mob whose click does not reach the door's attack_hand (a xenomorph prying it) is not guessed opening it
-            if (active >= 0 && !ItemIn(hands[active], out _) && (_replica.Own.GuessLimits & OwnGuessLimits.NoDoorByHand) == 0
-                && Opens(target.State.Door, x, y, target.State.X, target.State.Y))
+            int doorX = target.State.X, doorY = target.State.Y;
+            TileEdges side = (y > doorY ? TileEdges.North : y < doorY ? TileEdges.South : 0) | (x > doorX ? TileEdges.East : x < doorX ? TileEdges.West : 0); // get_dir(door, opener)
+            if (active >= 0 && !ItemIn(hands[active], out _) && (_replica.Own.GuessLimits & OwnGuessLimits.NoDoorByHand) == 0 && Opens(target.State.Door, side))
                 OpenDoor(guess, target, action.FrameSeq);
             return;
         }
@@ -513,6 +513,17 @@ public sealed class OwnGuesses
 
     // ---- the doors ----
 
+    // Whether what stopped the body is a door (a firelock or a window may stand on a door's tile too).
+    private bool PressesDoor(in MotionEvent press, int z)
+    {
+        if (press.Thing == 0)
+            return true; // a view without boxes
+        foreach (WalkBox box in _replica.ShapeAt(press.ToX, press.ToY, z).Boxes)
+            if (box.Thing == press.Thing)
+                return (box.Kind & BoxKind.Door) != 0;
+        return false;
+    }
+
     private ReplicaEntity DoorAt(int x, int y, int z)
     {
         foreach (ReplicaEntity e in _replica.Entities)
@@ -529,15 +540,14 @@ public sealed class OwnGuesses
         guess.Cell = (s.X, s.Y, s.Z);
     }
 
-    // door.dm try_to_activate_door: openable now, and allowed (access.dm check_access_list, or emergency) or the unrestricted side.
-    private bool Opens(DoorState door, int fromX, int fromY, int doorX, int doorY)
+    // door.dm try_to_activate_door: openable now, and allowed (access.dm check_access_list, or emergency) or opened from its unrestricted side.
+    private bool Opens(DoorState door, TileEdges side)
     {
         if (door == null || (door.Flags & DoorFlags.Openable) == 0)
             return false;
         if ((door.Flags & DoorFlags.Emergency) != 0 || HasAccess(door, _replica.OwnAccess))
             return true;
-        int side = (fromY > doorY ? 1 : fromY < doorY ? 2 : 0) | (fromX > doorX ? 4 : fromX < doorX ? 8 : 0); // get_dir(door, opener)
-        return (side & door.UnresSides) != 0;
+        return ((int)side & door.UnresSides) != 0;
     }
 
     /// <summary>tg's <c>check_access_list</c>: every one of <c>req_access</c>, and one of <c>req_one_access</c> when it has any.</summary>

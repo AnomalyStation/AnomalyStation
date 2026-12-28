@@ -1,0 +1,146 @@
+namespace Anomaly.Core.Motion;
+
+// How high a body is (docs/ai/specs/real-3d-bodies.md, part B). Its feet are on the floor of its level, on a flight of stairs or on top of a box, or it falls. The floor of
+// its level always carries it here: that a tile has none is a change of level, which tg makes on the server and ChangeLevel foretells on a client.
+public static partial class MotionStep
+{
+    /// <summary>What a tick of falling adds to the speed down: 9.8 m/s2, in velocity units (<see cref="MotionMath.VelocityPerTile"/>).</summary>
+    public const int Gravity = 803;
+
+    /// <summary>How high a body steps up without a climb, and how deep down without leaving the ground: 0.36 m, in subunits.</summary>
+    public const int StepUp = 46;
+
+    /// <summary>The height of a body, standing or lying: 1.8 m, in subunits.</summary>
+    public const int BodyHeight = 230;
+
+    // How much farther out a tick moves a body that came beside a box from above.
+    private const int SlideOff = 16;
+
+    // A flight of stairs: it fills its tile, from the floor to the level above. Rise: the direction it goes up in, none when there is no flight.
+    private readonly record struct Flight(int X, int Y, byte Rise)
+    {
+        public bool Is => Rise != MotionDir.None;
+
+        // Whether a point is between its sides: on it, before it or past its top.
+        public bool Holds(int x, int y) => Rise is MotionDir.North or MotionDir.South ? MotionMath.TileOf(x) == X : MotionMath.TileOf(y) == Y;
+
+        // Whether a tile lies past its upper end.
+        public bool IsBefore(int x, int y) => Rise switch { MotionDir.North => y > Y, MotionDir.South => y < Y, MotionDir.East => x > X, _ => x < X };
+
+        // How high it is at such a point: before it as the floor, past its top as the level above.
+        public int HeightAt(int x, int y, int level)
+        {
+            int dx = x - X * MotionMath.SubunitsPerTile, dy = y - Y * MotionMath.SubunitsPerTile;
+            int along = Half + Rise switch { MotionDir.North => dy, MotionDir.South => -dy, MotionDir.East => dx, _ => -dx };
+            return Math.Clamp(along, 0, MotionMath.SubunitsPerTile) * level / MotionMath.SubunitsPerTile;
+        }
+    }
+
+    private ref partial struct Body
+    {
+        // The feet after a piece of the way: on what carries them there, unless that is too far below: the body has left the ground then.
+        private void Settle()
+        {
+            if (Air)
+                return;
+            int tx = MotionMath.TileOf(X), ty = MotionMath.TileOf(Y);
+            var flight = new Flight(tx, ty, _view.ShapeAt(tx, ty, _z).Rise);
+            bool along = flight.Is ? flight == _on : _on.Is && _on.Holds(X, Y); // it goes on along its flight, or off the end of it
+            if (along)
+                flight = _on;
+            int slope = flight.Is ? flight.HeightAt(X, Y, _level) : 0;
+            int carried = _weightless ? Math.Max(slope, Height) : Math.Max(slope, TopAt(_view, X, Y, _z, _radius, Height + Step, in _parameters, _lying));
+            if (carried < Height - StepUp && !along)
+            {
+                (Air, _on) = (true, default);
+                return;
+            }
+            Height = carried;
+            _on = flight.Is && carried == slope ? flight : default;
+        }
+
+        // A tick of falling, down to what is under the feet. Where the floor is missing it goes on below it: the body falls to the level below (ChangeLevel).
+        public readonly void Fall(ref MotionState state)
+        {
+            int carried = Math.Max(SlopeAt(_view, X, Y, _z), TopAt(_view, X, Y, _z, _radius, Height, in _parameters, _lying));
+            state.VelH -= Gravity;
+            state.Height = Height + (state.VelH >> 8);
+            if (state.Height <= carried && (carried > 0 || _parameters.Floats || !_view.ShapeAt(MotionMath.TileOf(X), MotionMath.TileOf(Y), _z).Open))
+                (state.Height, state.VelH) = (carried, 0);
+        }
+    }
+
+    // The highest top under any part of a body that is no higher than `limit`; 0, the floor, when there is none. What is as high as a level carries nobody.
+    private static int TopAt(ICollisionView view, int x, int y, int z, int radius, int limit, in MotionParams parameters, bool lying, BoxKind kind = BoxKind.None)
+    {
+        int top = 0;
+        if (limit <= 0)
+            return top;
+        for (int ty = MotionMath.TileOf(y - radius); ty <= MotionMath.TileOf(y + radius); ty++)
+            for (int tx = MotionMath.TileOf(x - radius); tx <= MotionMath.TileOf(x + radius); tx++)
+                foreach (ref readonly WalkBox box in view.ShapeAt(tx, ty, z).Boxes)
+                    if (box.Top > top && box.Top <= limit && box.Top < WalkTile.Full && (box.Kind & kind) == kind && Holds(in box, in parameters, lying)
+                        && Obstacle.Of(in box, tx, ty).Distance2(x, y) < (long)radius * radius && !view.LetsThrough(tx, ty, z, box.Thing))
+                        top = box.Top;
+        return top;
+    }
+
+    /// <summary>
+    /// How high a body stands at a point it is put to and did not walk to: on the flight of stairs there, on top of what one climbs (<see cref="BoxKind.Climbed"/>), else on
+    /// the floor.
+    /// </summary>
+    public static int RestHeight(ICollisionView view, int x, int y, int z, in MotionParams parameters, bool lying = false)
+    {
+        if (parameters.NoClip)
+            return 0;
+        return Math.Max(SlopeAt(view, x, y, z), TopAt(view, x, y, z, Math.Max(1, RadiusSubunits(parameters.Radius)), int.MaxValue, in parameters, lying, BoxKind.Climbed));
+    }
+
+    /// <summary>
+    /// The change of level a step brings: up over the top of a flight of stairs, down through a hole. On the server tg makes it (its stairs' <c>stair_ascend</c>, its
+    /// <c>zFall</c>) and the body follows its mob (<see cref="Displace(ref MotionState, int, int, int, ushort, ICollisionView, in MotionParams, int, bool)"/>); a client foretells it by this. Both
+    /// go by where the step ended, so they agree.
+    /// </summary>
+    /// <param name="first">The place of the step's first event in <paramref name="events"/>.</param>
+    public static void ChangeLevel(ref MotionState state, MotionEvents events, int first, in MotionParams parameters, ICollisionView view)
+    {
+        bool falls = state.Driver is MotionDriver.Grounded or MotionDriver.Prone && !parameters.NoClip && !parameters.Floats;
+        for (int i = first; i < events.Count; i++)
+        {
+            MotionEvent e = events[i];
+            if (e.Kind != MotionEventKind.Crossed)
+                continue;
+            bool up = view.ShapeAt(e.FromX, e.FromY, state.Z).Rise == e.Dir && view.ShapeAt(e.FromX, e.FromY, state.Z + 1).Open;
+            if (!up && !(falls && state.VelH == 0 && view.ShapeAt(e.ToX, e.ToY, state.Z).Open))
+                continue;
+            ToLevel(ref state, e.ToX, e.ToY, up ? 1 : -1, view);
+            return;
+        }
+        if (falls && state.Height <= 0 && state.VelH < 0 && view.ShapeAt(state.TileX, state.TileY, state.Z).Open)
+            ToLevel(ref state, state.TileX, state.TileY, -1, view);
+    }
+
+    // A level up or down, onto a tile: where the body is over the ground, and how high in the world, stay as they are (tg's mob is on that tile, so its middle is over it).
+    // Whose feet come to the upper end of a flight walks down it.
+    private static void ToLevel(ref MotionState state, int x, int y, int way, ICollisionView view)
+    {
+        int level = view.LevelHeight;
+        (int cx, int cy) = (x * MotionMath.SubunitsPerTile, y * MotionMath.SubunitsPerTile);
+        state.X = Math.Clamp(state.X, cx - Half, cx + Half - 1);
+        state.Y = Math.Clamp(state.Y, cy - Half, cy + Half - 1);
+        state.Z += way;
+        state.Height = way > 0 ? Math.Max(0, state.Height - level) : state.Height + level;
+        state.Slide = default;
+        int slope = way < 0 && state.VelH == 0 ? SlopeAt(view, state.X, state.Y, state.Z) : 0;
+        if (4 * slope >= 3 * level && state.Height <= level)
+            state.Height = slope;
+    }
+
+    // How high the flight of stairs under a point is; 0 without one.
+    private static int SlopeAt(ICollisionView view, int x, int y, int z)
+    {
+        int tx = MotionMath.TileOf(x), ty = MotionMath.TileOf(y);
+        byte rise = view.ShapeAt(tx, ty, z).Rise;
+        return rise != MotionDir.None ? new Flight(tx, ty, rise).HeightAt(x, y, view.LevelHeight) : 0;
+    }
+}

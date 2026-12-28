@@ -5,6 +5,7 @@ using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Shapes;
 
 namespace Anomaly.Core.Tg;
@@ -33,6 +34,18 @@ public sealed class ShapeIndex
 
         public Stops Stops { get; internal set; }
 
+        /// <summary>What a body has to know of its boxes (<see cref="WalkBox.Passes"/>, <see cref="WalkBox.Kind"/>).</summary>
+        internal ushort Passes;
+        internal BoxKind Boxes;
+
+        /// <summary>The side a flight of stairs leads up to (<see cref="WalkTile.Rise"/>), 0 for anything else.</summary>
+        internal byte Rise;
+
+        // Whether bodies meet the same as they met of another.
+        internal bool StandsLike(Solid other)
+            => Rise == (other?.Rise ?? 0) && (Stops != Stops.Everybody ? other == null || other.Stops != Stops.Everybody
+                : other != null && other.Stops == Stops.Everybody && Passes == other.Passes && Boxes == other.Boxes && Walk.SequenceEqual(other.Walk));
+
         /// <summary>The model it is drawn as, else null.</summary>
         internal ModelEntry Model => Drawn != DrawnAs.Model ? null : _model ??= ThingShapes.ModelOf(AtomShapes.LookOf(Thing));
 
@@ -48,15 +61,24 @@ public sealed class ShapeIndex
         internal (int X, int Y, int Z)[] Tiles = [];
     }
 
+    /// <summary>What is in the way of bodies on a tile, and whose it is: a box's <see cref="WalkBox.Thing"/> n is the n-th of the things.</summary>
+    public sealed record Ground(WalkTile Boxes, IReadOnlyList<atom_movable> Things)
+    {
+        public static readonly Ground Empty = new(WalkTile.Empty, []), Wall = new(WalkTile.Wall, []);
+    }
+
     private static readonly IReadOnlyList<Solid> Nothing = [];
 
     private readonly World _world;
     private readonly ModelPose.Surroundings _around;
     private readonly Dictionary<long, Solid> _things = new();
     private readonly Dictionary<(int X, int Y, int Z), List<Solid>> _tiles = new();
+    private readonly Dictionary<(int X, int Y, int Z), Ground> _grounds = new(); // of tiles with something on them
+    private readonly HashSet<(int X, int Y, int Z)> _reshaped = new();
     private readonly HashSet<long> _changed = new();
     private readonly HashSet<long> _rides = new();
     private readonly HashSet<(int X, int Y, int Z)> _rebuilt = new(); // tiles whose floor or wall is a new one
+    private readonly Dictionary<long, (int X, int Y, int Z)> _holders = new(); // what keeps one over a hole (a lattice, a ladder, a lift), and on which tile
     private Hints _hints;
     private long _newest;
 
@@ -93,6 +115,85 @@ public sealed class ShapeIndex
         return _tiles.TryGetValue((x, y, z), out there) ? there : Nothing;
     }
 
+    /// <summary>What is in the way of bodies on a tile.</summary>
+    public Ground WalkAt(int x, int y, int z)
+    {
+        if (MapView.TurfAt(_world, x, y, z) is not { } cell || Dm.truthy(cell.density))
+            return Ground.Wall;
+        IReadOnlyList<Solid> there = At(x, y, z);
+        if (there.Count == 0 && cell is not turf_open_openspace)
+            return Ground.Empty;
+        if (!_grounds.TryGetValue((x, y, z), out Ground ground))
+            _grounds.Add((x, y, z), ground = GroundOf(x, y, there, IsHole(cell, x, y, z)));
+        return ground;
+    }
+
+    // Whether one who comes onto the tile falls to the level below (tg's can_z_move down: zPassOut of the one tile, zPassIn of the other).
+    private bool IsHole(turf cell, int x, int y, int z)
+        => cell is turf_open_openspace && !Dm.truthy(cell.force_no_gravity) && MapView.LinkedBelow(_world, z) && MapView.TurfAt(_world, x, y, z - 1) is turf_open below
+            && !Holds(cell, Defines.BLOCK_Z_OUT_DOWN) && !Holds(below, Defines.BLOCK_Z_IN_DOWN);
+
+    private static bool Holds(turf cell, int flag)
+    {
+        foreach (atom thing in cell.dm_held)
+            if (thing is obj holder && ((int)Dm.num(holder.obj_flags) & flag) != 0)
+                return true;
+        return false;
+    }
+
+    /// <summary>The tiles on which bodies may meet something else than when this was last asked (the server sends those to the clients).</summary>
+    public (int X, int Y, int Z)[] TakeReshaped()
+    {
+        Refresh();
+        (int X, int Y, int Z)[] tiles = _reshaped.Count == 0 ? [] : _reshaped.ToArray();
+        _reshaped.Clear();
+        return tiles;
+    }
+
+    private static Ground GroundOf(int x, int y, IReadOnlyList<Solid> there, bool hole)
+    {
+        const int half = MotionMath.SubunitsPerTile / 2;
+        // a level's shapes count from the west and south edges of its first tile, bodies from the middles
+        int west = (x - 1) * MotionMath.SubunitsPerTile + half, south = (y - 1) * MotionMath.SubunitsPerTile + half;
+        var boxes = new List<(WalkBox Box, atom_movable Thing)>();
+        byte rise = 0;
+        foreach (Solid solid in there)
+        {
+            if (solid.Rise != 0 && ((int)solid.On.x, (int)solid.On.y) == (x, y))
+                rise = solid.Rise;
+            if (solid.Stops != Stops.Everybody)
+                continue;
+            foreach (ShapeBox box in solid.Walk)
+            {
+                (int w, int e) = (Math.Max(-half, box.X0 - west), Math.Min(half, box.X1 - west));
+                (int s, int n) = (Math.Max(-half, -box.Z1 - south), Math.Min(half, -box.Z0 - south));
+                if (w < e && s < n)
+                    boxes.Add((new WalkBox((short)w, (short)s, (short)e, (short)n, (short)Math.Max(0, box.Y0), (short)Math.Max(0, box.Y1), solid.Passes, solid.Boxes), solid.Thing));
+            }
+        }
+        if (boxes.Count == 0)
+            return rise == 0 && !hole ? Ground.Empty : new Ground(new WalkTile([], hole, rise), []);
+        // tiles that look alike are to be alike, whatever came first
+        (WalkBox Box, atom_movable Thing)[] sorted = boxes.OrderBy(b => b.Box.West).ThenBy(b => b.Box.South).ThenBy(b => b.Box.East).ThenBy(b => b.Box.North)
+            .ThenBy(b => b.Box.Bottom).ThenBy(b => b.Box.Top).ThenBy(b => b.Box.Passes).ThenBy(b => b.Box.Kind).ToArray();
+        var things = new List<atom_movable>();
+        var all = new WalkBox[Math.Min(sorted.Length, MostBoxes)];
+        for (int i = 0; i < all.Length; i++)
+        {
+            int number = things.IndexOf(sorted[i].Thing);
+            if (number < 0)
+            {
+                number = things.Count;
+                things.Add(sorted[i].Thing);
+            }
+            all[i] = sorted[i].Box with { Thing = (byte)(number + 1) };
+        }
+        return new Ground(new WalkTile(all, hole, rise), things);
+    }
+
+    // (a pile of a hundred crates on one tile is as solid as its first ones)
+    internal const int MostBoxes = 64;
+
     /// <summary>The shape of one thing; null for a thing without one (a picture nobody bumps into, a mob, a thing in a bag).</summary>
     public Solid Find(atom_movable thing)
     {
@@ -120,6 +221,8 @@ public sealed class ShapeIndex
             sinks.Replication = _hints = new Hints(this, sinks.Replication);
             _things.Clear();
             _tiles.Clear();
+            _grounds.Clear();
+            _holders.Clear();
             _newest = 0;
         }
         for (long high = _world.Objects.HighestId; _newest < high;)
@@ -145,7 +248,10 @@ public sealed class ShapeIndex
             Take(id, probe, beside);
         // A door's facing, a lamp's mount and a window's joints come from what stands around them.
         foreach ((int x, int y, int z) in _rebuilt)
+        {
             NoteAround(x, y, z, beside);
+            Reopen((x, y, z));
+        }
         foreach (long id in beside)
             if (!_changed.Contains(id))
                 Take(id, probe, null);
@@ -169,15 +275,49 @@ public sealed class ShapeIndex
         Note(x, y, z + 1);
     }
 
+    // A tile and the one above it may have a floor now, or none.
+    private void Reopen((int X, int Y, int Z) tile)
+    {
+        for (int z = tile.Z; z <= tile.Z + 1; z++)
+            if (MapView.TurfAt(_world, tile.X, tile.Y, z) != null)
+            {
+                _grounds.Remove((tile.X, tile.Y, z));
+                _reshaped.Add((tile.X, tile.Y, z));
+            }
+    }
+
+    // A thing that keeps one over a hole came, went or moved.
+    private void TakeHolder(long id, object known)
+    {
+        const int holds = Defines.BLOCK_Z_OUT_DOWN | Defines.BLOCK_Z_IN_DOWN;
+        (int X, int Y, int Z)? now = known is obj { dm_loc_raw: turf on } thing && ((int)Dm.num(thing.obj_flags) & holds) != 0 ? ((int)on.x, (int)on.y, (int)on.z) : null;
+        (int X, int Y, int Z)? before = _holders.TryGetValue(id, out (int, int, int) at) ? at : null;
+        if (now == before)
+            return;
+        if (before is { } left)
+            Reopen(left);
+        if (now is not { } tile)
+        {
+            _holders.Remove(id);
+            return;
+        }
+        _holders[id] = tile;
+        Reopen(tile);
+    }
+
     // Takes a thing's shape anew. A shaped piece that came, went or became another tells its neighbours.
     private void Take(long id, PlanProbe probe, HashSet<long> beside)
     {
         _things.Remove(id, out Solid before);
         if (before != null)
             foreach ((int, int, int) tile in before.Tiles)
+            {
                 if (_tiles.TryGetValue(tile, out List<Solid> there) && there.Remove(before) && there.Count == 0)
                     _tiles.Remove(tile);
+                _grounds.Remove(tile);
+            }
         Solid now = _world.Objects.TryGet(id, out object known) && known is atom_movable thing ? Shape(thing, probe) : null;
+        TakeHolder(id, known);
         if (LocomotionSeam.RidesFree(known))
             _rides.Add(id);
         else
@@ -190,7 +330,13 @@ public sealed class ShapeIndex
                 if (!_tiles.TryGetValue(tile, out List<Solid> there))
                     _tiles[tile] = there = new List<Solid>();
                 there.Add(now);
+                _grounds.Remove(tile);
             }
+        }
+        if (now == null ? before is { Stops: Stops.Everybody } or { Rise: not 0 } : !now.StandsLike(before))
+        {
+            _reshaped.UnionWith(before?.Tiles ?? []);
+            _reshaped.UnionWith(now?.Tiles ?? []);
         }
         if (beside == null || before?.Kind == now?.Kind && ReferenceEquals(before?.On, now?.On))
             return;
@@ -215,10 +361,18 @@ public sealed class ShapeIndex
         }
         var walk = new List<ShapeBox>();
         solid.Stops = AtomShapes.Walk(thing, on, probe, solid.Drawn, hit, walk);
-        if (hit.Count == 0 && walk.Count == 0)
+        solid.Rise = thing is obj_structure_stairs stairs ? RiseOf(stairs, on) : (byte)0;
+        if (hit.Count == 0 && walk.Count == 0 && solid.Rise == 0)
             return null;
+        if (solid.Stops == Stops.Everybody)
+        {
+            solid.Boxes = LocomotionSeam.KindOf(thing);
+            solid.Passes = (ushort)((int)thing.pass_flags_self & ~((int)Defines.LETPASSTHROW | (int)Defines.LETPASSCLICKS));
+        }
         (solid.Hit, solid.Walk) = (hit.ToArray(), walk.ToArray());
         var tiles = new HashSet<(int, int, int)>();
+        if (solid.Rise != 0)
+            tiles.Add(((int)on.x, (int)on.y, (int)on.z));
         foreach (ShapePart part in solid.Hit)
         {
             (Vector3 min, Vector3 max) = part.Bounds();
@@ -228,6 +382,23 @@ public sealed class ShapeIndex
             Cover(tiles, box.Min.X, -box.Max.Z, box.Max.X, -box.Min.Z, (int)on.z);
         solid.Tiles = tiles.ToArray();
         return solid;
+    }
+
+    // The side a flight leads up to: the last of its row does (tg's isTerminator). Without a level over it, it is a flat picture.
+    private byte RiseOf(obj_structure_stairs stairs, turf on)
+    {
+        if (!MapView.LinkedBelow(_world, (int)on.z + 1))
+            return 0;
+        byte dir = (byte)Dm.num(stairs.dir);
+        if (stairs.terminator_mode != obj_structure_stairs.STAIR_TERMINATOR_AUTOMATIC)
+            return stairs.terminator_mode == obj_structure_stairs.STAIR_TERMINATOR_YES ? dir : (byte)0;
+        (int nx, int ny) = TileFaces.Neighbour((int)on.x, (int)on.y, dir);
+        if (MapView.TurfAt(_world, nx, ny, (int)on.z) is not { } next)
+            return 0;
+        foreach (atom thing in next.dm_held)
+            if (thing is obj_structure_stairs more && (byte)Dm.num(more.dir) == dir)
+                return 0;
+        return dir;
     }
 
     // The tiles between two corners in metres (east, north). A shape that only touches a tile's edge, or stands a hair over it, is not in that tile.
@@ -264,7 +435,7 @@ public sealed class ShapeIndex
 
         public void Deleted(long id)
         {
-            if (index._things.ContainsKey(id))
+            if (index._things.ContainsKey(id) || index._holders.ContainsKey(id))
                 index._changed.Add(id);
             next?.Deleted(id);
         }

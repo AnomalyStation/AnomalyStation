@@ -37,6 +37,8 @@ public partial class datum_element_sideway_movement : datum_element
     [SignalHandler]
     public virtual void on_moved_from_loop(atom_movable source = null, datum_move_loop loop = null, object old_dir = null, object direction = null)
     {
+        if (LocomotionSeam.IsCreature(source))
+            return; // DEVIATION(DV2006): its body turns a shoulder the way it walks
         if (!Dm.truthy(CHECK_MOVE_LOOP_FLAGS(source, Dm.bitor(MOVEMENT_LOOP_OUTSIDE_CONTROL, MOVEMENT_LOOP_NO_DIR_UPDATE))))
             on_move(source, direction, old_dir);
     }

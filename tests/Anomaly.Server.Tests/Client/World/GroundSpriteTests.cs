@@ -270,7 +270,7 @@ public class GroundSpriteTests
     {
         var world = new ReplicaWorld();
         world.Apply(Msg.FlatMap(16, 16));
-        var slide = new FlightArc(10, 4, 3, 1, lift, 0.25f, 0, 0, 0, 0.125f);
+        var slide = new FlightArc(10, 4, 3, 1, lift, 0.25f, 0, 0, 0, RampTicks: 2);
         world.Apply(Msg.Snapshot(10, 0, 0, new[] { Card }, Msg.State(4, 0, 4, 3) with { Flight = slide }));
         Assert.True(world.TryGet(4, out ReplicaEntity item));
         var sprite = GroundSprite.For(Card);
@@ -290,12 +290,12 @@ public class GroundSpriteTests
 
     [Theory]
     [InlineData(false, 0f)] // A level, frictionless arc can still be a throw in zero gravity.
-    [InlineData(true, 0.01f)] // tg's thrown bit takes precedence.
-    public void Throws_still_defer_depth_and_furniture(bool thrown, float friction)
+    [InlineData(true, 25f)] // tg's thrown bit takes precedence.
+    public void Throws_still_defer_depth_and_furniture(bool thrown, float ramp)
     {
         var world = new ReplicaWorld();
         world.Apply(Msg.FlatMap(16, 16));
-        var arc = new FlightArc(10, 4, 3, 1, 0, 0.25f, 0, 0, 0, friction);
+        var arc = new FlightArc(10, 4, 3, 1, 0, 0.25f, 0, 0, 0, RampTicks: ramp);
         world.Apply(Msg.Snapshot(10, 0, 0, new[] { Card },
             Msg.State(4, 0, 4, 3, flagsOf: thrown ? EntityFlags.Thrown : EntityFlags.None) with { Flight = arc }));
         Assert.True(world.TryGet(4, out ReplicaEntity item));

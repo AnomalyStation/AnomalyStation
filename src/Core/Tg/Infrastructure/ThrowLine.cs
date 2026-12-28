@@ -43,8 +43,9 @@ internal static class ThrowLine
         foreach (ShapeIndex.Solid solid in ShapeIndex.Of(world).At((int)cell.x, (int)cell.y, (int)cell.z))
             if (solid.Thing != tt.thrownthing && (!ahead || Dm.truthy(solid.Thing.density)))
                 ShotLine.Test(solid, line, ahead && IsPane(solid.Thing) ? Math.Min(most, 2 * PaneDepth) : most, met);
-        if (!ahead)
-            foreach (Bodies.Body body in Bodies.Of(world).On((int)cell.z))
+        (int lowest, int highest) = ahead ? (0, -1) : Bodies.LevelsAround(world, (int)cell.z);
+        for (int level = lowest; level <= highest; level++)
+            foreach (Bodies.Body body in Bodies.Of(world).On(level))
                 Test(world, body, (int)cell.z, line, most, rewind, met);
         met.Sort((a, b) => a.At.CompareTo(b.At));
         foreach (ShotLine.Met m in met)
@@ -55,18 +56,19 @@ internal static class ThrowLine
 
     private static bool IsPane(atom_movable thing) => Dm.truthy(Dm.bitand(thing.flags_1, ON_BORDER_1));
 
-    private static void Test(World world, in Bodies.Body body, int level, in ShotLine.Line line, double most, float rewind, List<ShotLine.Met> met)
+    private static void Test(World world, in Bodies.Body body, int level, ShotLine.Line line, double most, float rewind, List<ShotLine.Met> met)
     {
         double near = most + 3 * ShotGeometry.PixelsPerTile;
         if (Math.Abs(body.X - line.X) > near || Math.Abs(body.Y - line.Y) > near || body.Thing.dm_loc_raw is not turf)
             return;
-        (double X, double Y, int Z) place = (body.X, body.Y, level);
-        if (rewind > 0 && ShotRewind.TryPointAt(world, body.Thing.dm_id, world.Tick - rewind, out double x, out double y, out int z)) // where the thrower saw it
-            place = (x, y, z);
-        if (place.Z != level)
+        (double x, double y, int z, _, double up) = Bodies.PlaceOf(world, body.Thing);
+        if (rewind > 0 && ShotRewind.TryPointAt(world, body.Thing.dm_id, world.Tick - rewind, out double seenX, out double seenY, out int seenZ, out double seenUp)) // where the thrower saw it
+            (x, y, z, up) = (seenX, seenY, seenZ, seenUp);
+        if (!Bodies.ReachesInto(world, level, x, y, z))
             return;
+        line = line with { H = line.H + (level - z) * ShotGeometry.CeilingPixels }; // over the floor of its level
         (bool hit, float at, System.Numerics.Vector3 normal) = (false, (float)most, default);
-        foreach (ShapePart part in Reach.Volume(world, body.Thing, place))
+        foreach (ShapePart part in Reach.Volume(world, body.Thing, (x, y, z, up)))
             for (double aside = -Beside; aside <= Beside; aside += Beside)
             {
                 ShotLine.Line beside = line.Shifted(line.Uy * aside, -line.Ux * aside);

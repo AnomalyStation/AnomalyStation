@@ -153,7 +153,7 @@ public static partial class LocomotionSeam
                 continue;
             }
             if (!g.Busy)
-                FollowGhost(g);
+                FollowGhost(seam, g);
         }
     }
 
@@ -163,7 +163,7 @@ public static partial class LocomotionSeam
         try
         {
             mob ghost = g.Mob;
-            FollowGhost(g); // tg moved it: an orbit, a teleport, a jump
+            FollowGhost(seam, g); // tg moved it: an orbit, a teleport, a jump
             MotionParams parameters = ParamsOf(ghost);
             var events = new MotionEvents();
             MotionStep.Step(ref g.State, in g.Frame, in parameters, seam.View, events, g.Id);
@@ -205,7 +205,7 @@ public static partial class LocomotionSeam
             }
             if (!QDELETED(ghost))
             {
-                FollowGhost(g);
+                FollowGhost(seam, g);
                 g.NextParams = ParamsOf(ghost);
             }
         }
@@ -255,7 +255,7 @@ public static partial class LocomotionSeam
     }
 
     // The ghost's capsule follows a loc change it did not make: it snaps (a ghost's moves are abstract_move, never glided by tg's delay).
-    private static void FollowGhost(GhostCapsule g)
+    private static void FollowGhost(Seam seam, GhostCapsule g)
     {
         turf here = get_turf(g.Mob) as turf;
         if (here == null)
@@ -263,6 +263,6 @@ public static partial class LocomotionSeam
         (int tx, int ty, int tz) = g.Tile;
         if ((int)here.x == tx && (int)here.y == ty && (int)here.z == tz)
             return;
-        MotionStep.Displace(ref g.State, (int)here.x, (int)here.y, (int)here.z, 0);
+        MotionStep.Displace(ref g.State, (int)here.x, (int)here.y, (int)here.z, 0, seam.View, in GhostBody);
     }
 }

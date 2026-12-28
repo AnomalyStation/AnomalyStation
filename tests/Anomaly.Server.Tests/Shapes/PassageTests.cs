@@ -130,7 +130,8 @@ public class PassageTests(ITestOutputHelper output)
         {
             foreach (obj thing in Dm.each<obj>(cell))
             {
-                if (thing is obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(thing) || !Dm.truthy(thing.density) || doorsOpen && thing is obj_machinery_door)
+                bool stops = Dm.truthy(thing.density) || thing is obj_structure_plasticflaps; // (a person who stands does not get through flaps, dense or not)
+                if (thing is obj_vehicle_sealed_mecha || LocomotionSeam.RidesFree(thing) || !stops || doorsOpen && thing is obj_machinery_door)
                     continue;
                 ShapeBox tile = WalkShapes.Block(x, y);
                 if (!LocomotionSeam.BlocksFace(thing))

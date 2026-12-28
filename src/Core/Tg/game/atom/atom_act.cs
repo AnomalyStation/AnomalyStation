@@ -360,7 +360,8 @@ public partial class atom : datum
     // tg: code/game/atom/atom_act.dm:157
     public virtual async DmTask hitby_react(atom_movable harmed_atom = null)
     {
-        if (Dm.truthy(harmed_atom) && isturf(harmed_atom.loc))
+        if (Dm.truthy(harmed_atom) && isturf(harmed_atom.loc)
+            && !LocomotionSeam.Float(harmed_atom, Dm.num(dir2angle(REVERSE_DIR(harmed_atom.dir))), 1 * NEWTONS)) // DEVIATION(DV416): it floats back, with no step of a tile first
             await step(harmed_atom, REVERSE_DIR(harmed_atom.dir));
     }
 }

@@ -157,7 +157,8 @@ public partial class mob_living : mob
     {
         if (istype(user, typeof(mob_living)) && !Dm.truthy(user.combat_mode))
         {
-            await step_away(this, mecha_attacker);
+            if (!LocomotionSeam.PushAway(this, mecha_attacker)) // DEVIATION(DV2013)
+                await step_away(this, mecha_attacker);
             log_combat(user, this, "pushed", mecha_attacker);
             visible_message(span_warning(I18n.T(Tx.pushes_out_of_the_way, mecha_attacker, this)),
                 span_warning(I18n.T(Tx.pushes_you_out_of_the_way, mecha_attacker)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling)), 5, Dm.list(mecha_attacker));
@@ -174,7 +175,7 @@ public partial class mob_living : mob
             return null;
 
         await mecha_attacker.do_attack_animation(this);
-        if (Dm.eq(mecha_attacker.damtype, BRUTE))
+        if (Dm.eq(mecha_attacker.damtype, BRUTE) && !LocomotionSeam.PushAway(this, mecha_attacker)) // DEVIATION(DV2013)
             await step_away(this, mecha_attacker, 15);
 
         float force = Dm.num(mecha_attacker.force);

@@ -568,7 +568,7 @@ public partial class obj_structure_closet : obj_structure
         }
         foreach (mob_living L in Dm.each<mob_living>(T))
         {
-            if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density))
+            if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density) && !LocomotionSeam.StandsAside(L)) // DEVIATION(DV2009)
             {
                 if (Dm.truthy(user))
                     to_chat(user, span_danger(I18n.T(Tx.theres_something_too_large_in_preventing, this)));
@@ -610,7 +610,7 @@ public partial class obj_structure_closet : obj_structure
             return;
         foreach (atom_movable AM in Dm.each<atom_movable>(location))
         {
-            if (AM != this && Dm.eq(await insert(AM, mapload), LOCKER_FULL)) // limit reached
+            if (AM != this && !LocomotionSeam.StandsAside(AM) && Dm.eq(await insert(AM, mapload), LOCKER_FULL)) // limit reached (DEVIATION(DV2009): only who stands in it)
             {
                 if (Dm.truthy(mapload)) // Yea, it's a mapping issue. Blame mappers.
                 {

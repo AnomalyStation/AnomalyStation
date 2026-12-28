@@ -40,8 +40,8 @@ public static partial class CellFlags
     /// <summary>A space cell whose starlight is on (tg's <c>enable_starlight</c>): a light source with <see cref="MapGrid.Starlight"/>'s values.</summary>
     public const byte Starlight = 32;
 
-    /// <summary>Every valid bit; a decoder refuses any other (version 37: <see cref="ClimbWalkable"/>; version 73: <see cref="Flaps"/>; version 124: <see cref="Blob"/>).</summary>
-    public const ushort All = Faces | Opaque | Starlight | ClimbWalkable | Flaps | Blob;
+    /// <summary>Every valid bit; a decoder refuses any other .</summary>
+    public const ushort All = Faces | Opaque | Starlight;
 
     /// <summary>The blocked faces of a flags byte.</summary>
     public static TileEdges FacesOf(ushort flags) => (TileEdges)(flags & Faces);

@@ -293,15 +293,14 @@ public class ReplicatorV2Tests
         Assert.Equal(6 * 256 - 100, e.State.PosX);
         Assert.Equal(run.World.World.Tick, e.State.LastMoveTick);
 
-        // A stopped mob is still named for Limits.MotionResendTicks ticks after its last change (a lost Motion is covered), then not.
-        for (int i = 1; i < Limits.MotionResendTicks; i++)
+        // A stopped mob is still named now and then for Limits.MotionResendTicks ticks after its last change (a lost Motion is covered), then not.
+        for (int i = 1; i <= Limits.MotionResendTicks; i++)
         {
             run.Step();
-            Assert.True(MotionOf(run, session, m, out MotionEntry again), "resend " + i);
-            Assert.Equal(6 * 256 - 100, again.PosX);
+            bool named = MotionOf(run, session, m, out MotionEntry again);
+            Assert.True(named == (i is 1 or 2 or 5 or 8 or 17), "resend " + i);
+            if (named) Assert.Equal(6 * 256 - 100, again.PosX);
         }
-        run.Step();
-        Assert.False(MotionOf(run, session, m, out _));
     }
 
     // Version 42: the session's Motion entry for the movable after the last Step, if any.

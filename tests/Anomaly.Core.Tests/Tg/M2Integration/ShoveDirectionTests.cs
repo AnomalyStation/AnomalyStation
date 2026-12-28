@@ -8,9 +8,7 @@ using static Anomaly.Core.Tg.Defines;
 namespace Anomaly.Core.Tests.Tg.M2Integration;
 
 /// <summary>
-/// DV17's shove direction between two capsule mobs (lead decision, M2 integration): the bridge's 8-sector rule at 22.5
-/// degrees (LocomotionSeam.SectorDir, the rule of the wish direction and the facing), so a mostly-east offset shoves east;
-/// tg's get_dir of the centres would shove diagonally at any off-axis offset.
+/// The way a shove drives a body (DV2013): straight away from the shover's middle, at any angle. Where tg's step moves the target (DV17), it goes by the bridge's 8-sector rule at 22.5 degrees.
 /// </summary>
 public class ShoveDirectionTests
 {
@@ -21,9 +19,9 @@ public class ShoveDirectionTests
     }
 
     [Theory]
-    [InlineData(1, 0)]  // 85 subunits south of the tile centre: the target is 18 degrees north of east, a shove east
-    [InlineData(2, 1)]  // 170 south (on the tile below): 34 degrees north of east, a shove north-east
-    public void AnOffAxisOffsetShovesByTheEightSectorRule(int ticksSouth, int expectedNorth)
+    [InlineData(1)]  // 85 subunits south of the tile's middle: the target is 18 degrees north of east
+    [InlineData(2)]  // 170 south (on the tile below): 34 degrees
+    public void ABodyIsShovedStraightAwayFromTheShover(int ticksSouth)
     {
         var r = new T2Room(1501);
         mob_living_carbon_human a = r.Join(8, 8, "Alice", name: "shover");
@@ -33,9 +31,13 @@ public class ShoveDirectionTests
         MotionState sa = r.State(a), sb = r.State(b);
         long dx = sb.X - sa.X, dy = sb.Y - sa.Y;
         Assert.True(dx > 0 && dy > 0, $"the offset is not north of east: ({dx},{dy})");
-        Assert.Equal(expectedNorth == 1, dy * 1000 > dx * 414); // the sector boundary at 22.5 degrees
         RightClick(r, a, b);
-        Assert.Equal((10, 8 + expectedNorth, 1), r.LocOf(b));
+        r.Step(Lurch.Ticks);
+        MotionState to = r.State(b);
+        double length = Math.Sqrt(dx * dx + dy * dy);
+        Assert.InRange(to.X - sb.X - 256 * dx / length, -3, 3);
+        Assert.InRange(to.Y - sb.Y - 256 * dy / length, -3, 3);
+        r.AssertOnLoc(b);
         r.AssertNoRuntimes();
     }
 

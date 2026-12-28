@@ -64,7 +64,8 @@ public partial class obj_item_crusher_trophy_tail_spike : obj_item_crusher_troph
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_megafauna.dm:40
     public virtual async DmTask pushback(mob_living target = null, mob_living user = null)
     {
-        if (!QDELETED(target) && !QDELETED(user) && (!Dm.truthy(target.anchored) || ismegafauna(target)) && target.move_resist < INFINITY) //megafauna will always be pushed
+        if (!QDELETED(target) && !QDELETED(user) && (!Dm.truthy(target.anchored) || ismegafauna(target)) && target.move_resist < INFINITY //megafauna will always be pushed
+            && !LocomotionSeam.PushAway(target, user)) // DEVIATION(DV2013)
             await step(target, get_dir(user, target));
     }
 }

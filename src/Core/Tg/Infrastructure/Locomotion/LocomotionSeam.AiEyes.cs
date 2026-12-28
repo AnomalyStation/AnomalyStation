@@ -111,7 +111,7 @@ public static partial class LocomotionSeam
                 seam.Eyes.Remove(id);
                 continue;
             }
-            FollowEye(e);
+            FollowEye(seam, e);
             (int bx, int by, int bz) = (e.State.X, e.State.Y, e.State.Z);
             bool granted = e.GrantTick == world.Tick && e.Eye is not mob_eye_camera_ai { ai.LensActive: true };
             MotionInput frame = granted ? e.Frame : MotionInput.Idle(e.Frame.Seq, e.Frame.Yaw);
@@ -137,7 +137,7 @@ public static partial class LocomotionSeam
                     break;
                 }
             }
-            FollowEye(e);
+            FollowEye(seam, e);
             GlideHologram(world, e, bx, by, bz);
         }
     }
@@ -182,11 +182,11 @@ public static partial class LocomotionSeam
     {
         foreach (EyeCapsule e in seam.Eyes.Values)
             if (!QDELETED(e.Eye))
-                FollowEye(e);
+                FollowEye(seam, e);
     }
 
     // The eye's capsule follows a setLoc it did not make (a camera click, view_core, a tracking jump): it snaps, as tg's setLoc does.
-    private static void FollowEye(EyeCapsule e)
+    private static void FollowEye(Seam seam, EyeCapsule e)
     {
         if (get_turf(e.Eye) is not turf here)
             return;
@@ -194,6 +194,6 @@ public static partial class LocomotionSeam
         int ty = e.State.Slide.Active ? MotionMath.TileOf(e.State.Slide.TargetY) : e.State.TileY;
         if ((int)here.x == tx && (int)here.y == ty && (int)here.z == e.State.Z)
             return;
-        MotionStep.Displace(ref e.State, (int)here.x, (int)here.y, (int)here.z, 0);
+        MotionStep.Displace(ref e.State, (int)here.x, (int)here.y, (int)here.z, 0, seam.View, in GhostBody);
     }
 }

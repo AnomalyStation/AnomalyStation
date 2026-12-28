@@ -11,8 +11,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// <summary>
 /// P8's headless prediction test rerun against the real server (M2 integration, item 6): the client's real stack
 /// (<see cref="RealHeadlessWorld"/>) and the booted tg world with the locomotion bridge, over the loopback at 0, 100 and 200 ms
-/// one way. Walking alone is never corrected and the replay is bit-equal; a shove costs the shoved player one to three
-/// corrections; the capsule moves at tg's run and walk speeds (RUN_DELAY 1.5, WALK_DELAY 4: 13.3 and 5 m/s at 2 m tiles).
+/// one way. Walking alone is never corrected and the replay is bit-equal; a shove costs the shoved player no
+/// correction (DV2013); the capsule moves at tg's run and walk speeds (RUN_DELAY 1.5, WALK_DELAY 4: 13.3 and 5 m/s at 2 m tiles).
 /// </summary>
 public class RealServerPredictionTests
 {
@@ -62,7 +62,7 @@ public class RealServerPredictionTests
     [InlineData(0)]
     [InlineData(2)]
     [InlineData(4)]
-    public void AShoveCostsTheShovedPlayerOneToThreeCorrections(int latencySteps)
+    public void AShoveCostsTheShovedPlayerNoCorrection(int latencySteps)
     {
         using var world = new RealHeadlessWorld(Net(latencySteps));
         RealHeadlessWorld.Player bob = world.Join("Bob", inputBufferTarget: latencySteps > 0 ? 2 : 1);
@@ -88,7 +88,7 @@ public class RealServerPredictionTests
             shoves++;
             long corrections = bob.Counters.Corrections + bob.Counters.Snaps - before;
             _output.WriteLine($"{latencySteps * 50} ms, shove {round + 1}: ({bx},{by}) -> ({ax},{ay}), corrections {corrections}, snaps {bob.Counters.Snaps}, max error {bob.Counters.MaxErrorTiles:0.00}");
-            Assert.InRange(corrections, 1, 3);
+            Assert.Equal(0, corrections);
             MotionState server = world.ServerState(bob);
             Assert.Equal((server.X, server.Y), (bob.Session.Prediction.Predicted.X, bob.Session.Prediction.Predicted.Y));
         }

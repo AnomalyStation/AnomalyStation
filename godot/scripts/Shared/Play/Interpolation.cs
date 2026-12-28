@@ -5,11 +5,12 @@ namespace Anomaly.Client.Shared;
 // How other entities are drawn (scope 2d, 1.6; replaces M1's tile glide, which is what produced the peak_speed hitch): a
 // capsule mob sends its continuous position in every tick it moves, so the client draws it from those samples at the render
 // time. A sample (T, p) says "after tick T the entity is at p"; the move of tick T happened during (T - 1, T]. So between two
-// samples of consecutive ticks the entity goes in a straight line, and between two samples that are further apart it stands
-// still until the last tick before the later one (it stopped, then started again), then moves.
+// samples at most StrideTicks apart the entity goes in a straight line (a far creature's position comes every other tick, and a
+// Motion can be lost), and between two samples that are further apart it stands still until the last tick before the later one
+// (it stopped, then started again), then moves.
 
-/// <summary>One state of a capsule mob at a server tick: continuous position in 1/256 tile, level, yaw (256 per turn) and posture.</summary>
-public readonly record struct PoseSample(long Tick, int PosX, int PosY, int Z, byte Yaw, byte Posture);
+/// <summary>One state of a capsule mob at a server tick: continuous position in 1/256 tile, level, yaw (256 per turn), posture and the height of its feet over the level's floor (1/256 tile).</summary>
+public readonly record struct PoseSample(long Tick, int PosX, int PosY, int Z, byte Yaw, byte Posture, int Height = 0);
 
 /// <summary>What the interpolation yields for one entity at one render time.</summary>
 /// <param name="X">BYOND x with a fraction (a tile centre is a whole number).</param>
@@ -17,8 +18,9 @@ public readonly record struct PoseSample(long Tick, int PosX, int PosY, int Z, b
 /// <param name="Z">The level.</param>
 /// <param name="Yaw">256 per turn, compass, with a fraction (the caller rounds).</param>
 /// <param name="Posture">tg's posture byte of the newest sample at or before the render time.</param>
-/// <param name="Moving">The entity is between two samples of consecutive ticks (it is moving now).</param>
-public readonly record struct SampledPose(float X, float Y, int Z, float Yaw, byte Posture, bool Moving);
+/// <param name="Moving">The entity is on its way between two samples (it is moving now).</param>
+/// <param name="Height">How high its feet are over the floor of <paramref name="Z"/>, tiles.</param>
+public readonly record struct SampledPose(float X, float Y, int Z, float Yaw, byte Posture, bool Moving, float Height = 0f);
 
 /// <summary>Settings of the interpolation.</summary>
 public sealed class InterpolationOptions
@@ -35,14 +37,18 @@ public static class SampleInterpolator
 {
     public const float SubunitsPerTile = 256f;
 
+    /// <summary>Two samples up to this many ticks apart belong to one move.</summary>
+    public const int StrideTicks = 2;
+
     /// <summary>
     /// The entity at <paramref name="renderTick"/>. <paramref name="newestFirst"/> are its kept samples, the newest first (at
     /// least one). <paramref name="latestTick"/> is the newest tick the client has heard of at all (the replica's tick): an
     /// entity whose newest sample is older than that has been standing still since, and one whose newest sample is that tick
     /// may have moved on in a Delta that is still on its way, so only then it is extrapolated, by at most
-    /// <see cref="InterpolationOptions.MaxExtrapolationTicks"/>.
+    /// <see cref="InterpolationOptions.MaxExtrapolationTicks"/>. <paramref name="level"/> is the height of a level (1/256 tile): a body that comes
+    /// to another one about as high in the world as it was (over the top of the stairs, through a hole) goes on as within a level.
     /// </summary>
-    public static bool TryEvaluate(ReadOnlySpan<PoseSample> newestFirst, double renderTick, long latestTick, InterpolationOptions options, out SampledPose pose)
+    public static bool TryEvaluate(ReadOnlySpan<PoseSample> newestFirst, double renderTick, long latestTick, InterpolationOptions options, out SampledPose pose, int level = (int)SubunitsPerTile)
     {
         int count = newestFirst.Length;
         if (count == 0)
@@ -54,20 +60,21 @@ public static class SampleInterpolator
         PoseSample newest = newestFirst[0];
         if (renderTick >= newest.Tick)
         {
-            float x = newest.PosX / SubunitsPerTile, y = newest.PosY / SubunitsPerTile;
+            float x = newest.PosX / SubunitsPerTile, y = newest.PosY / SubunitsPerTile, height = newest.Height / SubunitsPerTile;
             bool extrapolated = false;
             if (count >= 2 && newest.Tick == latestTick && renderTick > latestTick)
             {
                 PoseSample before = newestFirst[1];
-                if (newest.Tick - before.Tick == 1 && before.Z == newest.Z && !IsTeleport(before, newest, options))
+                if (newest.Tick - before.Tick <= StrideTicks && before.Z == newest.Z && !IsTeleport(before, newest, options))
                 {
-                    double extra = Math.Min(renderTick - latestTick, options.MaxExtrapolationTicks);
+                    double extra = Math.Min(renderTick - latestTick, options.MaxExtrapolationTicks) / (newest.Tick - before.Tick);
                     x += (float)((newest.PosX - before.PosX) * extra / SubunitsPerTile);
                     y += (float)((newest.PosY - before.PosY) * extra / SubunitsPerTile);
+                    height = Math.Max(0f, height + (float)((newest.Height - before.Height) * extra / SubunitsPerTile));
                     extrapolated = true;
                 }
             }
-            pose = new SampledPose(x, y, newest.Z, newest.Yaw, newest.Posture, extrapolated);
+            pose = new SampledPose(x, y, newest.Z, newest.Yaw, newest.Posture, extrapolated, height);
             return true;
         }
 
@@ -78,28 +85,29 @@ public static class SampleInterpolator
             PoseSample earlier = newestFirst[i + 1];
             if (earlier.Tick > renderTick)
                 continue;
-            // The move of `later` happens during (later.Tick - 1, later.Tick].
-            double moveStart = later.Tick - 1;
-            double u = renderTick <= moveStart ? 0.0 : (renderTick - moveStart);
+            // The move of `later` happens during the last tick before it, or since the sample just before it.
+            double moveStart = later.Tick - earlier.Tick <= StrideTicks ? earlier.Tick : later.Tick - 1;
+            double u = renderTick <= moveStart ? 0.0 : (renderTick - moveStart) / (later.Tick - moveStart);
             if (u > 1.0)
                 u = 1.0;
             float yaw = LerpYaw(earlier.Yaw, later.Yaw, (float)u);
-            if (later.Z != earlier.Z || IsTeleport(earlier, later, options))
+            int climbed = later.Height - earlier.Height + (later.Z - earlier.Z) * level;
+            if (later.Z != earlier.Z && Math.Abs(climbed) > level * 3 / 4 || IsTeleport(earlier, later, options))
             {
                 // No motion between the two: the entity is where it was until the later sample's tick.
-                pose = new SampledPose(earlier.PosX / SubunitsPerTile, earlier.PosY / SubunitsPerTile, earlier.Z, yaw, earlier.Posture, false);
+                pose = new SampledPose(earlier.PosX / SubunitsPerTile, earlier.PosY / SubunitsPerTile, earlier.Z, yaw, earlier.Posture, false, earlier.Height / SubunitsPerTile);
                 return true;
             }
             float px = (float)(earlier.PosX + (later.PosX - earlier.PosX) * u) / SubunitsPerTile;
             float py = (float)(earlier.PosY + (later.PosY - earlier.PosY) * u) / SubunitsPerTile;
-            bool moving = u > 0.0 && (later.PosX != earlier.PosX || later.PosY != earlier.PosY);
-            pose = new SampledPose(px, py, earlier.Z, yaw, earlier.Posture, moving);
+            bool moving = u > 0.0 && (later.PosX != earlier.PosX || later.PosY != earlier.PosY || climbed != 0);
+            pose = new SampledPose(px, py, earlier.Z, yaw, earlier.Posture, moving, (float)(earlier.Height + climbed * u) / SubunitsPerTile);
             return true;
         }
 
         // Before the oldest sample: the entity has just appeared.
         PoseSample oldest = newestFirst[count - 1];
-        pose = new SampledPose(oldest.PosX / SubunitsPerTile, oldest.PosY / SubunitsPerTile, oldest.Z, oldest.Yaw, oldest.Posture, false);
+        pose = new SampledPose(oldest.PosX / SubunitsPerTile, oldest.PosY / SubunitsPerTile, oldest.Z, oldest.Yaw, oldest.Posture, false, oldest.Height / SubunitsPerTile);
         return true;
     }
 

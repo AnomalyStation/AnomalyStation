@@ -31,16 +31,16 @@ public class WhitelistTests
     public void TheEntityRecordsHoldTheWhitelistAndNothingElse()
     {
         // An entity record is every field but OwnMob (a header value); a change record adds its mask. Pos is PosX, PosY and
-        // HasPos (the record's flag) in the state, PosX and PosY in a change; Flick is FlickAppearance and FlickTick in both; VisHost is IsVisual and VisHost in the state (version 10).
+        // HasPos (the record's flag) in the state, PosX and PosY in a change, and the Height over the floor in both; Flick is FlickAppearance and FlickTick in both; VisHost is IsVisual and VisHost in the state (version 10).
         string[] expected = Enum.GetValues<NetField>()
             .Where(f => f != NetField.None && f != NetField.OwnMob && f != NetField.Changeable && f != NetField.All && (f & (f - 1)) == 0)
             .Select(f => f.ToString()).OrderBy(n => n, StringComparer.Ordinal).ToArray();
         string[] state = typeof(EntityState).GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Select(p => p.Name).Select(n => n is "PosX" or "PosY" or "HasPos" ? "Pos" : n is "FlickAppearance" or "FlickTick" ? "Flick" : n is "IsVisual" ? "VisHost" : n).Distinct().OrderBy(n => n, StringComparer.Ordinal).ToArray();
+            .Select(p => p.Name).Select(n => n is "PosX" or "PosY" or "HasPos" or "Height" ? "Pos" : n is "FlickAppearance" or "FlickTick" ? "Flick" : n is "IsVisual" ? "VisHost" : n).Distinct().OrderBy(n => n, StringComparer.Ordinal).ToArray();
         // GlideSize / LastMoveTick are spelled the same in the records and the enum.
         Assert.Equal(expected, state);
         string[] change = typeof(EntityChange).GetFields(BindingFlags.Public | BindingFlags.Instance)
-            .Select(f => f.Name).Where(n => n != nameof(EntityChange.Mask)).Select(n => n is "PosX" or "PosY" ? "Pos" : n is "FlickAppearance" or "FlickTick" ? "Flick" : n).Distinct().OrderBy(n => n, StringComparer.Ordinal).ToArray();
+            .Select(f => f.Name).Where(n => n != nameof(EntityChange.Mask)).Select(n => n is "PosX" or "PosY" or "Height" ? "Pos" : n is "FlickAppearance" or "FlickTick" ? "Flick" : n).Distinct().OrderBy(n => n, StringComparer.Ordinal).ToArray();
         Assert.Equal(expected.Where(n => n != nameof(NetField.Type)), change);
     }
 

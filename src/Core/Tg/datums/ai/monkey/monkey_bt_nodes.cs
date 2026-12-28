@@ -544,7 +544,7 @@ public partial class datum_bt_node_ai_behavior_monkey_idle : datum_bt_node_ai_be
         if (SPT_PROB(25, seconds_per_tick) && Dm.truthy(Dm.bitand(living_pawn.mobility_flags, MOBILITY_MOVE)) && isturf(living_pawn.loc) && living_pawn.pulledby == null)
         {
             object move_dir = pick(GLOB.alldirs);
-            Waiting.NoSleep(living_pawn.Move(get_step(living_pawn, Dm.num(move_dir)), move_dir));
+            Waiting.NoSleep(LocomotionSeam.WalkStep(living_pawn, get_step(living_pawn, Dm.num(move_dir)), move_dir)); // DEVIATION(DV2006)
         }
         else if (SPT_PROB(5, seconds_per_tick))
             Waiting.Detach(living_pawn.emote(pick(controller.blackboard[BB_MONKEY_IDLE_COMMON_EMOTES] as DmList)));

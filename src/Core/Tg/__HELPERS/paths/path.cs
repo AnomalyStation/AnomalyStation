@@ -311,7 +311,8 @@ public partial class turf : atom
         else if (Dm.eq(destination_turf.pathing_pass_method, TURF_PATHING_PASS_NO))
             return TRUE;
 
-        directional_blocker_cache ??= typecacheof(Dm.list(typeof(obj_structure_window), typeof(obj_machinery_door_window), typeof(obj_structure_railing), typeof(obj_machinery_door_firedoor_border_only))) as DmList;
+        directional_blocker_cache ??= typecacheof(Dm.list(typeof(obj_structure_window), typeof(obj_machinery_door_window), typeof(obj_structure_railing), typeof(obj_machinery_door_firedoor_border_only),
+            typeof(obj_structure_stairs))) as DmList; // (its sides are closed, DEVIATION(DV2011))
         DmList blockers = directional_blocker_cache;
         // Source border object checks
         foreach (obj border in Dm.each<obj>(this))

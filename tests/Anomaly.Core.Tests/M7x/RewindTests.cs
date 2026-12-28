@@ -87,11 +87,11 @@ public class RewindTests
         r.In(() =>
         {
             long now = r.World.Tick;
-            Assert.False(ShotRewind.TryPointAt(r.World, bob.dm_id, now, out _, out _, out _)); // the last kept tick: where he is applies
-            Assert.True(ShotRewind.TryPointAt(r.World, bob.dm_id, now - 5, out double x, out double y, out int z));
+            Assert.False(ShotRewind.TryPointAt(r.World, bob.dm_id, now, out _, out _, out _, out _)); // the last kept tick: where he is applies
+            Assert.True(ShotRewind.TryPointAt(r.World, bob.dm_id, now - 5, out double x, out double y, out int z, out _));
             Assert.Equal((Target * 32.0, LineY * 32.0, 1), (x, y, z));
             // the move of two tiles between the kept ticks now - 2 and now - 1 is drawn, half way at now - 1.5
-            Assert.True(ShotRewind.TryPointAt(r.World, bob.dm_id, now - 1.5, out _, out y, out _));
+            Assert.True(ShotRewind.TryPointAt(r.World, bob.dm_id, now - 1.5, out _, out y, out _, out _));
             Assert.Equal((LineY + 1) * 32.0, y, 3);
         });
     }

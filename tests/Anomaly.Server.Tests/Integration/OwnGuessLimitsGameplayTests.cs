@@ -134,7 +134,7 @@ public class OwnGuessLimitsGameplayTests
 
             obj_item wrench;
             using (w.World.Enter())
-                wrench = Dm.@new<obj_item_wrench>(locate(10, 10, 1));
+                wrench = Dm.@new<obj_item_wrench>(locate(10, 11, 1)); // (the body stands in the doorway: a tile farther is out of its reach)
             w.Run(2 * Latency + 10);
             made = p.Session.Guesses.Made;
             ClickOn(w, p, wrench);

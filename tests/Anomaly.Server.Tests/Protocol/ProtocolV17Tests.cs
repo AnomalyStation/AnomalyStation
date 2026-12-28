@@ -178,7 +178,7 @@ public class ProtocolV17Tests
             }
             alice.ActionV4(Drop(TargetKind.Entity, bobMob.dm_id, TargetKind.Screen, his.dm_id));            // another player's HUD
             alice.ActionV4(Drop(TargetKind.Entity, 9_999_999, TargetKind.Entity, bobMob.dm_id));            // nothing at all
-            alice.ActionV4(Drop(TargetKind.Entity, bobMob.dm_id, TargetKind.Turf, 0, ox: 12, oy: 4, oz: 1)); // 8 tiles away
+            alice.ActionV4(Drop(TargetKind.Entity, bobMob.dm_id, TargetKind.Turf, 0, ox: 12, oy: 4, oz: 2)); // on a level that is not linked
             alice.ActionV4(Drop(TargetKind.Turf, 0, TargetKind.Entity, bobMob.dm_id, x: 200, y: 200, z: 1)); // outside the map
             server.Tick(2);
             Assert.Empty(server.Clients.Drops);

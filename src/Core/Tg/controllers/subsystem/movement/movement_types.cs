@@ -491,6 +491,8 @@ public partial class datum_move_loop_has_target_dist_bound_move_to : datum_move_
     // tg: code/controllers/subsystem/movement/movement_types.dm:613
     public override object move()
     {
+        if (LocomotionSeam.TryWalk(this, LocomotionSeam.WalkKind.Way, target, distance, out object walked))
+            return walked; // DEVIATION(DV2006)
         object dot = base.move();
         if (!Dm.truthy(dot))
             return dot;
@@ -555,6 +557,8 @@ public partial class datum_move_loop_has_target_dist_bound_move_away : datum_mov
     // tg: code/controllers/subsystem/movement/movement_types.dm:647
     public override object move()
     {
+        if (LocomotionSeam.TryWalk(this, LocomotionSeam.WalkKind.Away, target, distance, out object walked))
+            return walked; // DEVIATION(DV2006)
         object dot = base.move();
         if (!Dm.truthy(dot))
             return dot;
@@ -613,6 +617,8 @@ public partial class datum_move_loop_has_target_move_towards : datum_move_loop_h
     // tg: code/controllers/subsystem/movement/movement_types.dm:737
     public override object move()
     {
+        if (Dm.truthy(home) && LocomotionSeam.TryWalk(this, LocomotionSeam.WalkKind.Charge, target, 0f, out object walked))
+            return walked; // DEVIATION(DV2006)
         //Move our tickers forward a step, we're guaranteed at least one step forward because of how the code is written
         if (x_rate != 0) //Did you know that rounding by 0 throws a divide by 0 error?
             x_ticker = FLOOR(x_ticker + x_rate, x_rate);
@@ -750,6 +756,8 @@ public partial class datum_move_loop_has_target_move_towards_budget : datum_move
     // tg: code/controllers/subsystem/movement/movement_types.dm:839
     public override object move()
     {
+        if (LocomotionSeam.TryWalk(this, LocomotionSeam.WalkKind.Straight, target, 0f, out object walked))
+            return walked; // DEVIATION(DV2006)
         turf target_turf = get_step_towards(moving, target);
         atom old_loc = moving.loc;
         Waiting.NoSleep(moving.Move(target_turf, get_dir(moving, target_turf), FALSE, Dm.not(Dm.bitand(flags, MOVEMENT_LOOP_NO_DIR_UPDATE))));
@@ -968,6 +976,10 @@ public partial class datum_move_loop_has_target_jps : datum_move_loop_has_target
     // tg: code/controllers/subsystem/movement/movement_types.dm:446
     public override object move()
     {
+        // DEVIATION(DV2006): a creature's body walks along the path, which loses the points it has passed; without one it goes straight where it can
+        bool walks = LocomotionSeam.TryWalk(this, LocomotionSeam.WalkKind.Way, target, Dm.num(minimum_distance), out object walked);
+        if (walks && (!Dm.eq(walked, MOVELOOP_FAILURE) || LocomotionSeam.IsThere(moving)))
+            return walked;
         if (!Dm.truthy(length(movement_path)))
         {
             if (Dm.truthy(is_pathing))
@@ -979,6 +991,9 @@ public partial class datum_move_loop_has_target_jps : datum_move_loop_has_target
                 return MOVELOOP_FAILURE;
             }
         }
+
+        if (walks)
+            return handle_move_attempt_failure();
 
         turf next_step = movement_path[1] as turf;
         atom old_loc = moving.loc;

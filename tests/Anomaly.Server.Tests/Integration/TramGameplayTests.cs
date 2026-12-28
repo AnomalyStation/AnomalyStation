@@ -168,7 +168,7 @@ public class TramGameplayTests(ITestOutputHelper output)
         using (w.World.Enter())
         {
             tram = Tram();
-            Waiting.NoSleep(me.forceMove(locate(69, 8, 2))); // in the car, beside its plate
+            Waiting.NoSleep(me.forceMove(locate(69, 7, 2))); // in the car, beside its plate
             console = Dm.each<obj_machinery_computer_tram_controls>().First(c => c.x == 65);
             plate = Dm.each<obj_structure_sign_tram_plate>().Single();
         }

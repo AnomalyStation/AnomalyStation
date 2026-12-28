@@ -23,7 +23,7 @@ public partial class datum_bt_node_decorator_is_at_distance : datum_bt_node_deco
             return FALSE;
 
         atom_movable pawn = controller.pawn as atom_movable;
-        float dist = get_dist(pawn, target);
+        float dist = LocomotionSeam.TilesTo(pawn, target); // DEVIATION(DV2007)
         bool reachable = !Dm.truthy(require_reach) || Dm.truthy(await target.IsReachableBy(pawn));
 
         return Dm.num((maximum_distance == -1 || dist <= maximum_distance) && dist >= min_distance && reachable);

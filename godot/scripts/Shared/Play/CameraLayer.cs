@@ -217,7 +217,7 @@ public sealed class CameraLayer
     public static float StumbleLean(Lurch lurch, ushort yaw)
     {
         int k = lurch.PushTick;
-        if (k < 1)
+        if (k < 1 || lurch.Shoves)
             return 0f;
         float bearing = yaw / 65536f * 2f * MathF.PI;
         float side = (lurch.DirX * MathF.Cos(bearing) - lurch.DirY * MathF.Sin(bearing)) / 127f; // the view's right is (cos, -sin) in east and north

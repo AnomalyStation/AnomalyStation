@@ -882,7 +882,7 @@ public partial class atom : datum
     public virtual async DmTask<object> Entered(atom_movable arrived = null, atom old_loc = null, DmList old_locs = null)
     {
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_ENTERED]))
-            this._SendSignal(COMSIG_ATOM_ENTERED, Dm.list(this, arrived, old_loc, old_locs));
+            LocomotionSeam.SendCrossing(this, COMSIG_ATOM_ENTERED, arrived, Dm.list(this, arrived, old_loc, old_locs)); // DEVIATION(DV2014): not to what feet step on
         if (Dm.truthy(arrived._listen_lookup?[COMSIG_ATOM_ENTERING]))
             arrived._SendSignal(COMSIG_ATOM_ENTERING, Dm.list(arrived, this, old_loc, old_locs));
         return null;
@@ -917,7 +917,7 @@ public partial class atom : datum
     public virtual async DmTask<object> Exited(atom_movable gone = null, object direction = null)
     {
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_EXITED]))
-            this._SendSignal(COMSIG_ATOM_EXITED, Dm.list(this, gone, direction));
+            LocomotionSeam.SendCrossing(this, COMSIG_ATOM_EXITED, gone, Dm.list(this, gone, direction)); // DEVIATION(DV2014)
         if (Dm.truthy(gone._listen_lookup?[COMSIG_ATOM_EXITING]))
             gone._SendSignal(COMSIG_ATOM_EXITING, Dm.list(gone, this, direction));
         return null;

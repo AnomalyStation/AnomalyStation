@@ -25,15 +25,11 @@ public sealed class OwnExcludingView : ICollisionView
 
     public bool IsOutsideMap(int x, int y, int z) => _inner.IsOutsideMap(x, y, z);
 
-    public bool IsClimbWalkable(int x, int y, int z) => _inner.IsClimbWalkable(x, y, z);
+    public int LevelHeight => _inner.LevelHeight;
 
-    public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
-
-    public bool IsBlob(int x, int y, int z) => _inner.IsBlob(x, y, z);
+    public WalkTile ShapeAt(int x, int y, int z) => _inner.ShapeAt(x, y, z);
 
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
-
-    public int LevelShift(int x, int y, int z, byte dir) => _inner.LevelShift(x, y, z, dir);
 
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
@@ -63,28 +59,25 @@ public sealed class OwnExcludingView : ICollisionView
     }
 }
 
-// DV535: a view with one cell open: the drawn tick in progress walking on through a cell its press is guessed to push (the guess itself is
-// made only when the frame is pushed).
+// DV535: a view with one thing gone from its cell: the drawn tick in progress walking on after a thing its press is guessed to push (the guess
+// itself is made only when the frame is pushed).
 internal sealed class OpenCellView : ICollisionView
 {
     private readonly ICollisionView _inner;
     private readonly int _x, _y, _z;
+    private readonly byte _thing;
 
-    public OpenCellView(ICollisionView inner, int x, int y, int z) => (_inner, _x, _y, _z) = (inner, x, y, z);
+    public OpenCellView(ICollisionView inner, int x, int y, int z, byte thing) => (_inner, _x, _y, _z, _thing) = (inner, x, y, z, thing);
 
     public bool IsSolid(int x, int y, int z) => (x != _x || y != _y || z != _z) && _inner.IsSolid(x, y, z);
 
     public bool IsOutsideMap(int x, int y, int z) => _inner.IsOutsideMap(x, y, z);
 
-    public bool IsClimbWalkable(int x, int y, int z) => _inner.IsClimbWalkable(x, y, z);
+    public int LevelHeight => _inner.LevelHeight;
 
-    public bool IsFlaps(int x, int y, int z) => _inner.IsFlaps(x, y, z);
-
-    public bool IsBlob(int x, int y, int z) => _inner.IsBlob(x, y, z);
+    public WalkTile ShapeAt(int x, int y, int z) => (x, y, z) == (_x, _y, _z) ? _inner.ShapeAt(x, y, z).Without(_thing) : _inner.ShapeAt(x, y, z);
 
     public bool IsHandhold(int x, int y, int z) => _inner.IsHandhold(x, y, z);
-
-    public int LevelShift(int x, int y, int z, byte dir) => _inner.LevelShift(x, y, z, dir);
 
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
@@ -351,9 +344,12 @@ public sealed class OwnPrediction
     /// Where the own capsule is drawn, in tiles (BYOND coordinates with a fraction), and its level: the newest predicted
     /// state, plus the visible error still decaying, plus the partial step of the tick in progress.
     /// </summary>
-    public (float X, float Y, int Z) RenderPosition()
+    public (float X, float Y, int Z) RenderPosition() => RenderPosition(out _);
+
+    /// <summary><see cref="RenderPosition()"/>, and how high the feet are drawn over the floor of the level (metres): up a flight of stairs, on a table, in a fall.</summary>
+    public (float X, float Y, int Z) RenderPosition(out float height)
     {
-        (float x, float y, int z) = RenderPositionOffTram();
+        (float x, float y, int z) = RenderPositionOffTram(out height);
         // DEVIATION(DV403): on a moving tram, the share of its next step the tick in progress has reached (the step lands with the next frame)
         MotionState predicted = _predictor.Predicted;
         (float tx, float ty) = _view.TramDrawShift(predicted.TileX, predicted.TileY, predicted.Z, (float)Math.Clamp(_phase, 0.0, 1.0));
@@ -378,10 +374,11 @@ public sealed class OwnPrediction
             MotionEvent press = _renderEvents[i];
             if (press.Kind != MotionEventKind.Pressing || !WouldPush(in press, state.Z, frame))
                 continue;
-            if (MotionStep.WalksOnAfterPush(in state, _renderEvents, 0))
+            if (MotionStep.WalksOnAfterPush(in state, _renderEvents))
             {
-                PushingAhead = (press.ToX, press.ToY, state.Z, press.ToX - press.FromX, press.ToY - press.FromY);
-                MotionStep.StepAgain(ref state, in before, in input, in here, new OpenCellView(_view, press.ToX, press.ToY, state.Z), _renderEvents);
+                (int px, int py) = TileFaces.Neighbour(press.ToX, press.ToY, press.Dir);
+                PushingAhead = (press.ToX, press.ToY, state.Z, px - press.ToX, py - press.ToY);
+                MotionStep.StepAgain(ref state, in before, in input, in here, new OpenCellView(_view, press.ToX, press.ToY, state.Z, press.Thing), _renderEvents);
             }
             break;
         }
@@ -391,7 +388,14 @@ public sealed class OwnPrediction
     /// <summary>DV535: the cell the drawn tick in progress walks on through, guessed pushed one cell along (Dx, Dy) by the frame to come; null when none.</summary>
     public (int X, int Y, int Z, int Dx, int Dy)? PushingAhead { get; private set; }
 
-    private (float X, float Y, int Z) RenderPositionOffTram()
+    // How high the feet are over the floor of level z, metres, a share of the way from one state to the next (the visible error with it).
+    private float FeetBetween(in MotionState from, in MotionState to, int z, float share)
+    {
+        float a = from.Height + (from.Z - z) * _view.LevelHeight, b = to.Height + (to.Z - z) * _view.LevelHeight;
+        return ((a + (b - a) * share) / MotionMath.SubunitsPerTile + _predictor.VisualHeightOffset) * TileSpace.TileSize;
+    }
+
+    private (float X, float Y, int Z) RenderPositionOffTram(out float height)
     {
         PushingAhead = null;
         MotionState state = _predictor.Predicted;
@@ -402,11 +406,14 @@ public sealed class OwnPrediction
             // held key stepped it a whole share ahead, a jump of a tick each time a key went down or up).
             float share = (float)Math.Clamp(_phase, 0.0, 1.0) / state.Slide.TicksLeft;
             (float vx, float vy) = _predictor.VisualOffset;
+            MotionState slid = state;
+            MotionStep.AdvanceSlide(ref slid, _view, in _params);
+            height = FeetBetween(in state, in slid, state.Z, (float)Math.Clamp(_phase, 0.0, 1.0));
             return (MotionMath.ToTiles(state.X) + MotionMath.ToTiles(state.Slide.TargetX - state.X) * share + vx,
                 MotionMath.ToTiles(state.Y) + MotionMath.ToTiles(state.Slide.TargetY - state.Y) * share + vy, state.Z);
         }
         MotionParams here = MotionPredictor.InGravityOf(ref state, in _params);
-        if (here.Feel.Ramps && here.CanMove && state.Driver is MotionDriver.Grounded or MotionDriver.Prone)
+        if (state.Flow.Active || state.Driver is MotionDriver.Grounded or MotionDriver.Prone && (state.VelH != 0 || here.Feel.Ramps && here.CanMove)) // (who cannot move is blown along and falls all the same)
         {
             // DV263: the ramped velocity is no partial wish, so draw the share of the tick's whole step that has passed, the step taken with
             // the wish the frame will carry if the keys stay as they are; at the tick's end it is the step the frame makes.
@@ -416,20 +423,22 @@ public sealed class OwnPrediction
             MotionState next = state;
             _renderEvents.Clear();
             StepAhead(ref next, new MotionInput(0, MoveWish.ToWire(wholeE), MoveWish.ToWire(wholeN), _yaw, MotionInputFlags.None), in here);
-            MotionPredictor.ApplyLevelShift(ref next, _renderEvents, 0, here, _view);
+            MotionStep.ChangeLevel(ref next, _renderEvents, 0, in here, _view);
             (float rx, float ry) = _predictor.VisualOffset;
             float x = MotionMath.ToTiles(state.X) + MotionMath.ToTiles(next.X - state.X) * (float)phase;
             float y = MotionMath.ToTiles(state.Y) + MotionMath.ToTiles(next.Y - state.Y) * (float)phase;
             // D325, DV370: the drawn point past the top stair is on the level above, as the tick's end will put it (no drop under the flight)
             bool crossed = (int)MathF.Round(x) != state.TileX || (int)MathF.Round(y) != state.TileY;
-            return (x + rx, y + ry, crossed ? next.Z : state.Z);
+            int level = crossed ? next.Z : state.Z;
+            height = FeetBetween(in state, in next, level, (float)phase);
+            return (x + rx, y + ry, level);
         }
         if (here.CanMove && (east != 0 || north != 0))
         {
             var input = new MotionInput(0, east, north, _yaw, MotionInputFlags.None);
             _renderEvents.Clear();
             StepAhead(ref state, input, in here);
-            MotionPredictor.ApplyLevelShift(ref state, _renderEvents, 0, here, _view);
+            MotionStep.ChangeLevel(ref state, _renderEvents, 0, in here, _view);
         }
         else if (state.Driver == MotionDriver.ZeroG && (here.DriftX != 0 || here.DriftY != 0))
         {
@@ -439,6 +448,7 @@ public sealed class OwnPrediction
             MotionStep.Step(ref state, new MotionInput(0, 0, 0, _yaw, MotionInputFlags.None), part, _view, null);
         }
         (float ox, float oy) = _predictor.VisualOffset;
+        height = FeetBetween(in state, in state, state.Z, 0f);
         return (MotionMath.ToTiles(state.X) + ox, MotionMath.ToTiles(state.Y) + oy, state.Z);
     }
 

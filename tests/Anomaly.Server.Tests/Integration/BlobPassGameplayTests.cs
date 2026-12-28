@@ -48,7 +48,7 @@ public class BlobPassGameplayTests(ITestOutputHelper output)
         p.Yaw = 0; // Right walks east
         In(w, () => Dm.@new<obj_structure_blob_normal>(locate(x + 2, y, z)));
         w.Run(Second);
-        Assert.True((replica.CellFlagsAt(x + 2, y, z) & CellFlags.Blob) != 0, "the client knows the blob cell");
+        Assert.True((replica.ShapeAt(x + 2, y, z).Boxes[0].Passes & (int)Defines.PASSBLOB) != 0, "the client knows the blob cell");
 
         var before = p.Counters;
         p.Keys = MoveKeys.Right;

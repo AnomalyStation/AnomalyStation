@@ -29,7 +29,7 @@ public class MotionPropertyTests
                 MotionParams p = RandomParams(rng);
                 MotionInput frame = RandomFrame(rng, (uint)step);
                 List<MotionEvent> events = Step(ref s, frame, p, view);
-                Assert.False(view.BoxInSolid(s.X, s.Y, Radius), $"path {path} step {step}: inside a solid tile at {s.X},{s.Y}");
+                Assert.False(view.CircleInSolid(s.X, s.Y, Radius), $"path {path} step {step}: inside a solid tile at {s.X},{s.Y}");
                 Assert.False(view.InCapsule(s.X, s.Y, Radius), $"path {path} step {step}: inside a capsule at {s.X},{s.Y}");
                 Assert.False(view.IsSolid(s.TileX, s.TileY, 1), $"path {path} step {step}: centre on a solid tile");
                 // The crossings chain the old tile to the new one, one cardinal step each.
@@ -80,7 +80,7 @@ public class MotionPropertyTests
         Assert.Equal(PinnedRunHash, RecordedRunHash());
     }
 
-    internal const ulong PinnedRunHash = 0xb8306c9577ed07acUL; // moved by M2 T2's fix (steps as long as the touch distance are cut into pieces, locomotion.md section 2.7), then by the M2 integration's (a press only into a face that blocks the final tile, PressTargetTests)
+    internal const ulong PinnedRunHash = 0x5294d65913565720UL; // moved by the height in the state (docs/ai/specs/real-3d-bodies.md, part B)
 
     internal static ulong RecordedRunHash()
     {
@@ -92,7 +92,7 @@ public class MotionPropertyTests
             for (int i = 0; i < 100; i++)
             {
                 if (rng.Next(50) == 0)
-                    MotionStep.Displace(ref s, s.TileX + rng.Next(-1, 2), s.TileY + rng.Next(-1, 2), 1, (ushort)rng.Next(0, 6));
+                    Displace(ref s, s.TileX + rng.Next(-1, 2), s.TileY + rng.Next(-1, 2), 1, (ushort)rng.Next(0, 6));
                 List<MotionEvent> events = Step(ref s, RandomFrame(rng, (uint)i), RandomParams(rng), view);
                 h = Hash(h, s);
                 foreach (MotionEvent e in events)

@@ -626,7 +626,8 @@ public static partial class GlobalProcs
                 else
                     await X.throw_at(T, moving_power, 1);
             }
-            else
+            // DEVIATION(DV2013): both steps are one push of a body
+            else if (!(Dm.truthy(setting_type) ? LocomotionSeam.PushAway(X, T, moving_power > 1 ? 2 : 1) : LocomotionSeam.PushToward(X, T, moving_power > 1 ? 2 : 1)))
             {
                 if (Dm.truthy(setting_type))
                 {

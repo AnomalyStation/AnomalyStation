@@ -22,10 +22,10 @@ public class ProtocolV42Tests
     {
         var message = new MotionMessage { Tick = 300 };
         message.Entries.Add(new MotionEntry(5, 2 * 256 + 1, 3 * 256, 64));
-        message.Entries.Add(new MotionEntry(130, 4 * 256, 4 * 256 + 255, 0));
+        message.Entries.Add(new MotionEntry(130, 4 * 256, 4 * 256 + 255, 0, 200)); // on a table (version 128)
         byte[] bytes = Codec.Encode(message);
-        // id 22, tick 300 (varuint), count 2, then id steps 5 and 125, each with x, y (u16 little endian) and the yaw
-        Assert.Equal(new byte[] { 22, 0xAC, 0x02, 2, 5, 0x01, 0x02, 0x00, 0x03, 64, 125, 0x00, 0x04, 0xFF, 0x04, 0 }, bytes);
+        // id 22, tick 300 (varuint), count 2, then id steps 5 and 125, doubled, and 1 more for one with a height: each with x, y (u16 little endian), the yaw and the height
+        Assert.Equal(new byte[] { 22, 0xAC, 0x02, 2, 10, 0x01, 0x02, 0x00, 0x03, 64, 0xFB, 0x01, 0x00, 0x04, 0xFF, 0x04, 0, 0xC8, 0x01 }, bytes);
         Assert.True(Codec.TryDecode(bytes, out MotionMessage back, out ProtocolError error), error.ToString());
         Assert.Equal(300, back.Tick);
         Assert.Equal(message.Entries, back.Entries);
@@ -40,10 +40,12 @@ public class ProtocolV42Tests
         unordered.Entries.Add(new MotionEntry(9, 256, 256, 0));
         unordered.Entries.Add(new MotionEntry(9, 256, 256, 0));
         Assert.Throws<ProtocolException>(() => Codec.Encode(unordered));
-        // a zero id step on the wire, a position off the map, a truncated entry
+        // a zero id step on the wire, a position off the map, a truncated entry, a height that is none
+        Assert.True(Codec.TryDecode(new byte[] { 22, 1, 1, 6, 0, 1, 0, 1, 0 }, out MotionMessage _, out _));
         Assert.False(Codec.TryDecode(new byte[] { 22, 1, 1, 0, 0, 1, 0, 1, 0 }, out MotionMessage _, out _));
-        Assert.False(Codec.TryDecode(new byte[] { 22, 1, 1, 3, 0, 0, 0, 1, 0 }, out MotionMessage _, out _));
-        Assert.False(Codec.TryDecode(new byte[] { 22, 1, 1, 3, 0, 1, 0 }, out MotionMessage _, out _));
+        Assert.False(Codec.TryDecode(new byte[] { 22, 1, 1, 6, 0, 0, 0, 1, 0 }, out MotionMessage _, out _));
+        Assert.False(Codec.TryDecode(new byte[] { 22, 1, 1, 6, 0, 1, 0 }, out MotionMessage _, out _));
+        Assert.False(Codec.TryDecode(new byte[] { 22, 1, 1, 7, 0, 1, 0, 1, 0, 0 }, out MotionMessage _, out _));
     }
 
     private static ReplicaWorld ReplicaWithMob(out long id)

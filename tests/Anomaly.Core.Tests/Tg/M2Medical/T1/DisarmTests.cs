@@ -261,7 +261,7 @@ public class DisarmTests
         return (shover, target);
     }
 
-    /// <summary>The direction DV17 names: BYOND's get_dir (a sign test) from the shover's centre to the target's.</summary>
+    /// <summary>The way from the shover's middle to the target's, one step.</summary>
     private static (int Dx, int Dy) CentreDir(CapsuleRoom room, mob_living shover, mob_living target)
     {
         MotionState a = room.State(shover);
@@ -275,7 +275,7 @@ public class DisarmTests
     [InlineData(0, -127)]
     [InlineData(127, -127)]
     [InlineData(-127, -127)]
-    public void Dv17TwoCapsuleMobsOnOneTileShoveAlongTheLineOfTheirCentres(int moveX, int moveY)
+    public void TwoBodiesOnOneTileShoveAlongTheLineOfTheirMiddles(int moveX, int moveY)
     {
         var room = new CapsuleRoom(seed: 411);
         (mob_living_carbon_human shover, mob_living_carbon_human target) = SharedTile(room, 8, 8, (sbyte)moveX, (sbyte)moveY);
@@ -283,22 +283,28 @@ public class DisarmTests
         Assert.NotEqual((0, 0), (dx, dy));
         room.In(() =>
         {
-            // get_dir of the two turfs is 0 (one turf), so only the centres can give the shove a direction
+            // get_dir of the two turfs is 0 (one turf), so only the middles can give the shove a direction
             Assert.Equal(0f, Dm.num(get_dir(shover.loc, target.loc)));
-            // can_disarm's same-turf refusal does not apply to two capsule mobs (DV17)
+            // can_disarm's same-turf refusal does not apply to two bodies (DV17)
             Assert.True(Dm.truthy(shover.can_disarm(target)));
             Waiting.NoSleep(shover.disarm(target));
-            // the destination is the target's tile plus one step along that direction: tg's full tile
-            Assert.Same(locate(8 + dx, 8 + dy, 1), target.loc);
-            Assert.Same(locate(8, 8, 1), shover.loc);
             Assert.True(Has(target, typeof(datum_status_effect_staggered)));
             Assert.Equal(30f, Duration(target, typeof(datum_status_effect_staggered)));
         });
+        // DV2013: it slides tg's tile straight away from the shover, in half a second
+        MotionState by = room.State(shover), from = room.State(target);
+        double east = from.X - by.X, north = from.Y - by.Y, way = 256 / Math.Sqrt(east * east + north * north);
+        room.Walk(shover, 0, 0, Lurch.Ticks);
+        MotionState to = room.State(target);
+        Assert.InRange(to.X - from.X - east * way, -3, 3);
+        Assert.InRange(to.Y - from.Y - north * way, -3, 3);
+        Assert.Equal((MotionMath.TileOf(to.X), MotionMath.TileOf(to.Y)), room.Tile(target));
+        Assert.Equal((8, 8), room.Tile(shover));
         room.AssertNoRuntimes();
     }
 
     [Fact]
-    public void Dv17TheClickPathShovesOnASharedTileToo()
+    public void TheClickPathShovesOnASharedTileToo()
     {
         var room = new CapsuleRoom(seed: 412);
         (mob_living_carbon_human shover, mob_living_carbon_human target) = SharedTile(room, 8, 8, 127, 0);
@@ -309,9 +315,10 @@ public class DisarmTests
             modifiers[RIGHT_CLICK] = TRUE;
             // spec_attack_hand -> the species' disarm (_species.dm:987) has its own same-turf refusal, which DV17 lifts as well
             Waiting.NoSleep(target.attack_hand(shover, modifiers));
-            Assert.Same(locate(8 + dx, 8 + dy, 1), target.loc);
             Assert.True(Has(target, typeof(datum_status_effect_staggered)));
         });
+        room.Walk(shover, 0, 0, Lurch.Ticks);
+        Assert.Equal((8 + dx, 8 + dy), room.Tile(target));
         room.AssertNoRuntimes();
     }
 

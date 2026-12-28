@@ -69,7 +69,7 @@ public class LurchTests
     {
         MotionState s = MotionState.AtTile(5, 5, 1);
         s.Lurch = Lurch.Sideways(0, right: true);
-        MotionStep.Displace(ref s, 5, 6, 1, 2);
+        Displace(ref s, 5, 6, 1, 2);
         Assert.False(s.Lurch.Active);
     }
 

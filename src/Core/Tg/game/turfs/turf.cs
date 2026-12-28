@@ -594,9 +594,9 @@ public partial class turf : atom
         }
         if (!Dm.truthy(falling_from_move) && Dm.truthy(falling.currently_z_moving))
             return null;
-        if (FlightSeam.FallsToImpact(falling))
+        if (FlightSeam.FallsToImpact(falling) || Dm.truthy(falling_from_move) && LocomotionSeam.InTheAir(falling))
         {
-            falling.set_currently_z_moving(FALSE, TRUE); // DV435: already falling to its impact below (an open turf it drifted onto marked it)
+            falling.set_currently_z_moving(FALSE, TRUE); // DV435: already falling to its impact below, or off a table: an open turf it came over marked it
             return null;
         }
         if (!Dm.truthy(force) && !Dm.truthy(falling.can_z_move(direction, this, target, ZMOVE_FALL_FLAGS)))

@@ -645,7 +645,7 @@ public partial class obj : atom_movable
         if (move_resist == INFINITY)
             return null;
         if (!Dm.truthy(anchored) || Dm.num(current_size) >= STAGE_FIVE)
-            await step_towards(this, singularity);
+            await LocomotionSeam.PullOrStep(this, singularity); // DEVIATION(DV416)
         return null;
     }
 }

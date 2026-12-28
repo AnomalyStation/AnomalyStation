@@ -617,7 +617,7 @@ public sealed partial class FakeServer
             target.Knockdown(KnockdownWallTicks);
             return true;
         }
-        MotionStep.Displace(ref target.Motion, toX, toY, target.Motion.Z, ShoveGlideTicks);
+        MotionStep.Displace(ref target.Motion, toX, toY, target.Motion.Z, ShoveGlideTicks, _view, MotionParams.DefaultRun);
         return true;
     }
 
@@ -1136,7 +1136,7 @@ public sealed partial class FakeServer
         if (a.Z != b.Z) { c.Mask |= NetField.Z; c.Z = b.Z; }
         if (a.Dir != b.Dir) { c.Mask |= NetField.Dir; c.Dir = b.Dir; }
         if (a.LastMoveTick != b.LastMoveTick) { c.Mask |= NetField.LastMoveTick; c.LastMoveTick = b.LastMoveTick; }
-        if (a.PosX != b.PosX || a.PosY != b.PosY) { c.Mask |= NetField.Pos; c.PosX = b.PosX; c.PosY = b.PosY; }
+        if (a.PosX != b.PosX || a.PosY != b.PosY || a.Height != b.Height) { c.Mask |= NetField.Pos; c.PosX = b.PosX; c.PosY = b.PosY; c.Height = b.Height; }
         if (a.Yaw != b.Yaw) { c.Mask |= NetField.Yaw; c.Yaw = b.Yaw; }
         if (a.Posture != b.Posture) { c.Mask |= NetField.Posture; c.Posture = b.Posture; }
         if (a.Appearance != b.Appearance) { c.Mask |= NetField.Appearance; c.Appearance = b.Appearance; }
@@ -1669,7 +1669,7 @@ public sealed partial class FakeServer
                 if (m.IsStatic || m.Lying || m.Id == exclude || ReferenceEquals(m, _s._stepping) || m.Motion.Z != z)
                     continue;
                 if (Math.Abs(m.Motion.X - x) <= range && Math.Abs(m.Motion.Y - y) <= range)
-                    into.Add(new CapsuleObstacle(m.Id, m.Motion.X, m.Motion.Y, MotionMath.DefaultRadius));
+                    into.Add(new CapsuleObstacle(m.Id, m.Motion.X, m.Motion.Y, MotionMath.DefaultRadius, m.Motion.Height));
             }
         }
     }
@@ -1802,6 +1802,8 @@ public sealed partial class FakeServer
             return new EntityState(Id, IsStatic ? 1 : 0, Motion.TileX, Motion.TileY, Motion.Z, DirOfYaw(Motion.Yaw), Name, 0f, LastMoveTick)
             {
                 HasPos = !IsStatic,
+                Radius = IsStatic ? (byte)0 : (byte)MotionMath.Quantize(MotionMath.DefaultRadius),
+                Height = (short)(IsStatic ? 0 : Math.Max(0, Motion.Height)),
                 PosX = IsStatic ? Motion.TileX * MotionMath.SubunitsPerTile : Motion.X,
                 PosY = IsStatic ? Motion.TileY * MotionMath.SubunitsPerTile : Motion.Y,
                 Yaw = (byte)(Motion.Yaw >> 8),

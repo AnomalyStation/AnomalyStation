@@ -22,7 +22,7 @@ public partial class datum_bt_node_ai_behavior_befriend_target : datum_bt_node_a
         mob_living living_target = controller.blackboard[target_key] as mob_living;
         if (QDELETED(living_target))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
-        if (!Dm.truthy(long_range_friendship) && get_dist(living_pawn, living_target) > 1)
+        if (!Dm.truthy(long_range_friendship) && !Reach.IsNear(living_pawn, living_target)) // DEVIATION(DV2007)
             return AI_BEHAVIOR_INSTANT;
         Waiting.NoSleep(living_pawn.befriend(living_target));
         object befriend_text = controller.blackboard[befriend_message];

@@ -4,7 +4,7 @@ using static Anomaly.Core.Tests.Motion.MotionTest;
 namespace Anomaly.Core.Tests.Motion;
 
 /// <summary>
-/// DV360: tg's airtight plastic flaps (<see cref="ICollisionView.IsFlaps"/>) stop a standing capsule at their tile as a wall; a lying one, or
+/// DV360: tg's airtight plastic flaps (<see cref="BoxKind.Flaps"/>) stop a standing capsule at their tile as a wall; a lying one, or
 /// one with <see cref="MotionParams.PassesFlaps"/>, walks in, and a capsule already on a flaps tile walks out.
 /// </summary>
 public class FlapsMotionTests

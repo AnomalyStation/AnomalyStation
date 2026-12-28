@@ -110,7 +110,7 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
         if (Dm.truthy(chosen_dir))
         {
             chosen_dir = turn(target_dir, chosen_dir);
-            await Move(get_step(this, chosen_dir));
+            await LocomotionSeam.WalkStep(this, get_step(this, chosen_dir), chosen_dir, firm: true); // DEVIATION(DV2006)
             face_atom(target); //Looks better if they keep looking at you when dodging
         }
     }
@@ -386,7 +386,7 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
                 LoseTarget();
                 return 0;
             }
-            float target_distance = get_dist(target_from, target);
+            float target_distance = LocomotionSeam.TilesTo(target_from, target); // DEVIATION(DV2007)
             if (Dm.truthy(ranged)) //We ranged? Shoot at em
             {
                 if (!Dm.truthy(await target.Adjacent(target_from)) && ranged_cooldown <= world.time) //But make sure they're not in range for a melee attack and our range attack is off cooldown
@@ -621,7 +621,8 @@ public partial class mob_living_simple_animal_hostile : mob_living_simple_animal
     // tg: code/modules/mob/living/simple_animal/hostile/hostile.dm:484
     public override async DmTask<object> Move(atom newloc = null, object direction = null, float? glide_size_override = null, float? update_dir = null)
     {
-        if (Dm.truthy(dodging) && Dm.truthy(approaching_target) && prob(dodge_prob) && moving_diagonally == 0 && isturf(loc) && isturf(newloc))
+        if (Dm.truthy(dodging) && Dm.truthy(approaching_target) && prob(dodge_prob) && moving_diagonally == 0 && isturf(loc) && isturf(newloc)
+            && !LocomotionSeam.Swerve(this)) // DEVIATION(DV2006): a body swerves on its further way
             return await dodge(newloc, direction);
         else
             return await base.Move(newloc, direction, glide_size_override, update_dir);

@@ -43,9 +43,12 @@ public partial class datum_ai_movement_basic_avoidance : datum_ai_movement
     // tg: code/datums/ai/movement/ai_movement_basic_avoidance.dm:25
     public override object allowed_to_move(datum_move_loop source = null)
     {
-        turf target_turf = get_step_towards(source.moving, ((datum_move_loop_has_target)source).target);
-        if (!Dm.truthy(target_turf?.can_cross_safely(source.moving)))
-            return FALSE;
+        if (!LocomotionSeam.IsCreature(source.moving)) // DEVIATION(DV2006): a body's walk looks where it treads itself
+        {
+            turf target_turf = get_step_towards(source.moving, ((datum_move_loop_has_target)source).target);
+            if (!Dm.truthy(target_turf?.can_cross_safely(source.moving)))
+                return FALSE;
+        }
         return base.allowed_to_move(source);
     }
 }

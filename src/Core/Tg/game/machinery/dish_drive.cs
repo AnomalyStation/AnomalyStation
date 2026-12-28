@@ -178,7 +178,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
                     flick("synthesizer_beam", this);
                 }
                 else
-                    Waiting.NoSleep(step_towards(dish, this));
+                    Waiting.NoSleep(LocomotionSeam.PullOrStep(dish, this)); // DEVIATION(DV416)
             }
         }
         return null;
