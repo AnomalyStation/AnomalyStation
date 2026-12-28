@@ -179,21 +179,26 @@ public class ResearchTests
             mech.mecha_flags = Dm.bitor(mech.mecha_flags, PANEL_OPEN); // the Ripley's conversion kits ask for it
             var part = (obj_item_mecha_parts)Waiting.NoSleep(design.create_result(bob.loc as atom));
             Assert.True(Dm.truthy(Waiting.NoSleep(bob.put_in_hands(part))), design.type.Name + " in hand");
-            Waiting.NoSleep(part.try_attach_part(bob, mech, FALSE));
-            bool fits = part.loc == mech || QDELETED(mech); // a conversion kit replaces the exosuit
-            if (!QDELETED(part))
-                qdel(part);
-            foreach (obj_vehicle_sealed_mecha left in Dm.each<obj_vehicle_sealed_mecha>((locate(5, 4, 1) as turf).contents.Copy()))
-                qdel(left);
-            return fits;
+            try
+            {
+                Waiting.NoSleep(part.try_attach_part(bob, mech, FALSE));
+                return part.loc == mech || QDELETED(mech); // a conversion kit replaces the exosuit
+            }
+            finally
+            {
+                foreach (obj_vehicle_sealed_mecha left in Dm.each<obj_vehicle_sealed_mecha>((locate(5, 4, 1) as turf).contents.Copy()))
+                    qdel(left); // takes its equipment off first
+                if (!QDELETED(part))
+                    qdel(part);
+            }
         }
-        foreach (datum_design design in parts.Where(d => !Dm.ispath(d.build_path, typeof(obj_item_mecha_parts_chassis))))
+        Assert.All(parts.Where(d => !Dm.ispath(d.build_path, typeof(obj_item_mecha_parts_chassis))), design =>
         {
             bool fits = Dm.ispath(design.build_path, typeof(obj_item_mecha_parts_part))
                 ? steps.Contains(design.build_path)
                 : r.In(() => exosuits.Any(exosuit => GoesOn(design, exosuit)));
             Assert.True(fits, design.type.Name + " fits no exosuit");
-        }
+        });
         r.AssertNoRuntimes();
     }
 
