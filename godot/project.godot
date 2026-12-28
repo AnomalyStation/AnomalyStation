@@ -167,6 +167,10 @@ anomaly_sun_reach={
 "type": "float",
 "value": 0.0
 }
+anomaly_sun_direction={
+"type": "vec3",
+"value": Vector3(0, 1, 0)
+}
 anomaly_level_height={
 "type": "float",
 "value": 2.0

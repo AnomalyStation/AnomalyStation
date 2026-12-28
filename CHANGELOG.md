@@ -7,6 +7,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Sunlit walls in rooms two or more decks high no longer have a dark strip where one deck meets the next.
+- Sunlight on a wall under a ceiling no longer comes and goes as you walk toward it.
+
 ## [1.32.0-pre-alpha] - 2026-12-27
 
 ### Protocol
