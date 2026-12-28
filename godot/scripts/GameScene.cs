@@ -439,6 +439,8 @@ public partial class GameScene : Node3D
         _light.GasAt = _gasFog.At;
         _light.DoorFaceAt = _map.DoorFaceAt; // a closed door's cell is lit by its sides (DoorCellLight)
         _map.DoorFaceChanged += _light.DoorFaceChanged;
+        _light.LadderHoleAt = _map.LadderHoleAt; // the sun falls through a ladder's hatch
+        _map.LadderHoleChanged += _light.LadderHoleChanged;
         if (ReplicaHasLightState(_feed.Replica))
             _light.Attach(_feed, _rig.Camera);
         else

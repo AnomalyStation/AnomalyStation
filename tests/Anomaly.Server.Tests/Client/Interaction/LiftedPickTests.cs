@@ -43,6 +43,19 @@ public sealed class LiftedPickTests
         Assert.Equal((TargetKind.Turf, 3, 5, 2), (hit.Kind, hit.X, hit.Y, hit.Z));
     }
 
+    // The map editor frames a thing by the shapes on its own tile (MapRenderer.CollectStatic, onOwnCell).
+    [Fact]
+    public void ARaisedWebsShapeOnItsOwnTileIsWhereTheWebIsDrawn()
+    {
+        Placed web = WebAt(openAbove: true);
+        PickShape drawn = WebPicture(web);
+        PickShape own = LiftedPick.StandingPicture(web, 0, drawn.East, drawn.North, web.Height, SpriteRect.Of(32, 32, 0, 0).Times(web.Scale),
+            new ComposedRaster { Image = Raster.Solid(32, 32, 0xFFFFFFFF) });
+        Assert.Equal((1, 2), (own.TileZ, drawn.TileZ));
+        Assert.Equal((drawn.EntityId, drawn.East, drawn.North), (own.EntityId, own.East, own.North));
+        Assert.Equal(TileSpace.WorldY(drawn.TileZ) + drawn.Up, TileSpace.WorldY(own.TileZ) + own.Up, 4);
+    }
+
     // tg's cobweb1: threads in the upper left corner of an otherwise clear square.
     private static ComposedRaster CornerWeb()
     {

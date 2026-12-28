@@ -215,7 +215,7 @@ public class MultizDebugBreachTests
     }
 
     // the owner (2026-11-15): climbing the stairs froze the client for half a second (each level's sky mask looked up the whole stack, refilled at
-    // every change of level); the one pass down each column gives every cell what IsOpenToSky says
+    // every change of level); the one pass down each column gives every cell what SkyLight.At says
     [Fact]
     public void TheClientsOnePassSkyMaskOfTheStackIsEachCellsOwn()
     {
@@ -230,20 +230,22 @@ public class MultizDebugBreachTests
         int width = cells.MaxX + 1, size = width * (cells.MaxY + 1);
         var levels = Enumerable.Range(0, 13).Select(_ => new byte[size]).ToArray();
         cells.FillSkyStack(levels, 1);
-        int open = 0;
+        int open = 0, tall = 0;
         for (int z = 1; z <= 13; z++)
             for (int y = 1; y <= cells.MaxY; y++)
                 for (int x = 1; x <= cells.MaxX; x++)
                 {
-                    bool sky = cells.IsOpenToSky(x, y, z);
-                    Assert.True((levels[z - 1][y * width + x] == 255) == sky, $"({x},{y},{z})");
-                    open += sky ? 1 : 0;
+                    byte own = Anomaly.Client.Shared.Light.SkyLight.At(cells, x, y, z);
+                    Assert.True(levels[z - 1][y * width + x] == own, $"({x},{y},{z})");
+                    open += own == Anomaly.Client.Shared.Light.SkyLight.Open ? 1 : 0;
+                    tall += own == Anomaly.Client.Shared.Light.SkyLight.OpenAbove ? 1 : 0;
                 }
         Assert.True(open > 0);
+        Assert.True(tall > 0); // the atrium's lower decks
         // a column refilled alone writes only its own cells
         foreach (byte[] level in levels)
             Array.Clear(level);
         cells.FillSkyStack(levels, 1, 28, 32, 28, 32);
-        Assert.Equal(levels.Sum(l => l.Count(b => b != 0)), Enumerable.Range(1, 13).Count(z => cells.IsOpenToSky(28, 32, z)));
+        Assert.Equal(levels.Sum(l => l.Count(b => b != 0)), Enumerable.Range(1, 13).Count(z => Anomaly.Client.Shared.Light.SkyLight.At(cells, 28, 32, z) != 0));
     }
 }
