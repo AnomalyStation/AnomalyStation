@@ -47,6 +47,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A player who pulls a crate or a locker no longer hops up and down in other players' view.
 - The scrolling text of status displays runs off the left edge and comes in from the right one, instead of jumping back halfway.
 - The text of status displays fits their screens again: the letters are no longer cut off.
+- Ceilings of rooms two or more levels high no longer flicker between their tiles and dark plating, as in the deathmatch arena.
 - Wide two-tile glass airlocks can be aimed at, clicked and walked open on both halves, and their leaves' edges stay visible when open.
 
 ## [1.32.0-pre-alpha] - 2026-12-27

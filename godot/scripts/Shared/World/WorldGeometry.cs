@@ -51,7 +51,7 @@ public static class TileKitParts
     public static int HatchTurns(byte dir) => dir switch { ByondDirConst.West => 1, ByondDirConst.North => 2, ByondDirConst.East => 3, _ => 0 };
 
     /// <summary>
-    /// The station's outer skin, seen from outside it: the underside (6) of a floor or a wall with no turf of a linked level under it, a diagonal corner wall's
+    /// The station's outer skin, seen from outside it: the underside (6) of a floor or a wall with no linked level under it (there the cell under draws it, as its ceiling), a diagonal corner wall's
     /// triangle of it (8), and the roof (7), over a ceiling or a wall with none over it (a diagonal corner wall's triangle of it, 9). The tile parts above are one-sided, so without these the station was open
     /// from under it and from over its top level. turf_kit.gdshader draws them while its <c>hull</c> switch is on.
     /// </summary>
