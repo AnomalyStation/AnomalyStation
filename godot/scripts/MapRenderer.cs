@@ -739,7 +739,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     }
 
     // A tile's extra instances: the floor and the ceiling a diagonal wall's cut corner shows, and the station's outer skin (TileKitParts.Underside, Roof)
-    // where no turf of a linked level lies under a floor or a wall, or over a ceiling or a wall. Over a cut corner with its floor the underside and the roof are the
+    // where no linked level lies under a floor or a wall, and no turf of one over a ceiling or a wall. Over a cut corner with its floor the underside and the roof are the
     // whole tile's, so the wall's triangle of them is not drawn there too.
     private void AddUnderlayAndHull(List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> list, TileCell tile, int page, int layer)
     {
@@ -777,7 +777,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             (roofPage, roofLayer) = RoofLayer(over, roofPage, roofLayer);
             list.Add((tile with { Hull = HullFace.Roof }, roofPage, roofLayer, -1, default));
         }
-        if (TurfBelow(tile.X, tile.Y, tile.Z) || tile.Shape == TileShape.Floor && tile.TypeIndex >= 0 && tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[tile.TypeIndex]))
+        // on a linked level the cell under draws that itself, as its ceiling: an underside at the same height would fight with it
+        if (LevelAbove(tile.Z - 1) || tile.Shape == TileShape.Floor && tile.TypeIndex >= 0 && tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[tile.TypeIndex]))
             return;
         // the underside is the plating a floor tile is laid on and a wall stands on (ChunkPlanner.UnderLevelAbove)
         (int platingPage, int platingLayer) = _tileKit.LayerOf(ChunkPlanner.UnderLevelAbove(tile.X, tile.Y, tile.Z, tile.TypeIndex), _replica.TurfTypes);
@@ -795,8 +796,6 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     // ceiling. A real upper storey's floor has a ceiling of its own and stays.
     private bool IsRoof(int x, int y, int z) => LevelAbove(z - 1) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Open
         && !_replica.CeilingAt(x, y, z).Exists && KindOf(_replica.TurfTypeIndexAt(x, y, z - 1)) == TurfKind.Open;
-
-    private bool TurfBelow(int x, int y, int z) => LevelAbove(z - 1) && KindOf(_replica.TurfTypeIndexAt(x, y, z - 1)) != TurfKind.Void;
 
     private TurfKind KindOf(int type)
     {
